@@ -1,4 +1,4 @@
-/* MNEMOMATHS v21 — app.js (assemblé) */
+/* MNEMOMATHS v22 — app.js (assemblé) */
 /* ============================================================
    MNEMOMATHS — programme de l'application
    Les mathématiques à travers la mémoire, du CE1 à la 3e.
@@ -21,8 +21,9 @@
    v18 : diaporamas : même mise en scène que Mnemart (volets qui s'ouvrent et se referment, texte qui monte avec la voix). 
    v19 : les diaporamas des savants du CE entrent dans la progression : après l'exercice qui leur correspond, une case 🎬 Diaporama + ❓ Questions ; l'écran des résultats invite à voir le diaporama ; à la fin du film, le rideau propose les questions ; les questions comptent dans le bilan et les plus importantes rejoignent le quiz de cours. 
    v20 : les diaporamas des savants du CM (Gerbert, Stevin, Ératosthène, Archimède / Copernic, Galilée, Harvey, Volta) entrent dans la progression, avec leurs questions. 
-   v21 : quatre nouveaux diaporamas au CE pour les grandeurs (Huygens et l'horloge, Delambre et le mètre) et la géométrie (Dürer, la règle et le compas ; Monge et les solides) ; priorité des opérations : « les multiplications et les divisions » (la voix lisait « multiplications » à l'anglaise). */
-const APP_VERSION = 'v21';
+   v21 : quatre nouveaux diaporamas au CE pour les grandeurs (Huygens et l'horloge, Delambre et le mètre) et la géométrie (Dürer, la règle et le compas ; Monge et les solides) ; priorité des opérations : « les multiplications et les divisions » (la voix lisait « multiplications » à l'anglaise). 
+   v22 : « La séance… à quelle heure finit-elle ? » (et non finit-il) ; la calculatrice (4 opérations) apparaît partout où il y a le pavé de chiffres, y compris dans « Nombres et calculs » et pour écrire une heure. */
+const APP_VERSION = 'v22';
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
    v6 : les exercices et les quiz de cours du 6e – 5e (relatifs, calcul littéral, π, statistiques, probabilités, symétrie centrale…).
@@ -1178,7 +1179,7 @@ GEN.durees = (p) => {
     let e = `${fmtHeure(debut)}`;
     if (dh) e += ` + ${dh} h → ${fmtHeure(debut + 60 * dh)}`;
     if (dm) { const avant = debut + 60 * dh, jusqua = 60 - (avant % 60); e += (avant % 60) + dm >= 60 && avant % 60 ? `, puis ${jusqua} min pour arriver à ${fmtHeure(avant + jusqua)}, et encore ${dm - jusqua} min → ${fmtHeure(fin)}` : ` + ${dm} min → ${fmtHeure(fin)}`; }
-    return { enonce: `${ev} commence à <strong>${fmtHeure(debut)}</strong> et dure <strong>${fmtDuree(duree)}</strong>. À quelle heure finit-il ?`, saisie: { type: 'minutes', bonne: fin, h: true }, rep: fmtHeure(fin), notion,
+    return { enonce: `${ev} commence à <strong>${fmtHeure(debut)}</strong> et dure <strong>${fmtDuree(duree)}</strong>. À quelle heure finit-${/^La /.test(ev) ? 'elle' : 'il'} ?`, saisie: { type: 'minutes', bonne: fin, h: true }, rep: fmtHeure(fin), notion,
       explication: `On avance d'abord les heures, puis les minutes : ${e}. Il finit à <strong>${fmtHeure(fin)}</strong>.` };
   }
   if (type === 2) {
@@ -3471,7 +3472,7 @@ function showQuestion() {
   $('nat-instruction').textContent = q.saisie ? 'Écris ta réponse :' : 'Choisis la bonne réponse :';
   const z = $('mm-zone');
   if (q.saisie) {
-    const calc = q.saisie.type !== 'minutes' && !sansCalculatrice(q);   /* v14 : la petite calculatrice */
+    const calc = !sansCalculatrice(q);   /* v14 : la petite calculatrice ; v22 : partout, même pour écrire une heure (la touche « h » y est) */
     z.innerHTML = `<form class="mm-saisie" id="mm-form" autocomplete="off"><input id="mm-input" name="mm-reponse-calcul" type="text" inputmode="${q.saisie.h || q.saisie.neg ? 'text' : 'decimal'}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" aria-label="Ta réponse" placeholder="${q.saisie.h ? '15 h 45' : '?'}" />${q.saisie.unite ? `<span class="mm-unite">${q.saisie.unite}</span>` : ''}</form>
       <p id="mm-indice" class="mm-indice hidden" aria-live="polite"></p>
       ${calc ? '<p id="mm-calcul" class="mm-calcul hidden" aria-live="polite"></p>' : ''}
@@ -3513,7 +3514,7 @@ function montreIndice(t) { const el = $('mm-indice'); if (!el) return; el.innerH
 function valideSaisie() {
   if (game.repondu || game.fini) return;
   const q = game.questions[game.index], inp = $('mm-input');
-  if (q.saisie && q.saisie.type !== 'minutes' && !sansCalculatrice(q) && contientOperation(inp.value)) faisLeCalcul(inp);   /* v14 : un calcul dans la case est d'abord calculé */
+  if (q.saisie && !sansCalculatrice(q) && contientOperation(inp.value)) faisLeCalcul(inp);   /* v14 : un calcul dans la case est d'abord calculé */
   const brut = inp.value.trim();
   if (!brut) { montreIndice('Écris d\'abord ta réponse.'); return; }
   const val = q.saisie.type === 'minutes' ? lisMinutes(brut) : lisNombre(brut);
@@ -4610,9 +4611,7 @@ setAccountMode = function (mode) {
    On écrit le calcul dans la case (54 + 52), on appuie sur « = » : le résultat le remplace, et le calcul fait
    reste écrit au-dessus. « Valider » avec un calcul dans la case calcule d'abord, puis valide le résultat.
    Comme sur les calculatrices du collège, × et ÷ passent avant + et −.
-   Pourquoi pas partout : dans les exercices où le calcul est justement ce qu'on apprend (les tables, les additions,
-   la priorité des opérations…), la calculatrice donnerait la réponse. Elle y reste un simple pavé de chiffres ;
-   les problèmes, les grandeurs et la géométrie ont la calculatrice.
+   v22 : la calculatrice est partout où le pavé de chiffres apparaît (voir plus bas).
    ============================================================ */
 function sansCalculatrice(q) {
   if (typeof CALC_EXERCICES_SANS === 'undefined') return false;
@@ -4663,8 +4662,11 @@ function faisLeCalcul(inp) {
 function touchesCalculatrice(h, neg) {
   return ['7', '8', '9', '÷', '4', '5', '6', '×', '1', '2', '3', '−', '0', ',', '⌫', '+', 'C', ...(neg ? ['±'] : []), ...(h ? ['h'] : []), '='];
 }
-/* les exercices de « Nombres et calculs » où l'on apprend à calculer : pas de calculatrice (sauf les problèmes) */
-const CALC_EXERCICES_SANS = new Set(PARCOURS.nombres.filter((e) => e.gen && !['pb', 'cmpb'].includes(e.gen)).map((e) => e.gen));
+/* v22 (retour Stéphane : « à chaque fois qu'apparaît le pavé numérique, il faut que ce soit une calculette, avec les
+   4 opérations ; là, j'ai fait un exercice sans calculette, et ça manquait pour faire des règles de 3 ») :
+   la calculatrice est désormais partout, y compris dans « Nombres et calculs ». La liste des exercices sans calculatrice reste
+   possible, mais elle est vide. */
+const CALC_EXERCICES_SANS = new Set();
 /* ------------------------------------------------------------
    LES DIAPORAMAS DES SAVANTS — la liste (MNEMOMATHS)
    Chaque savant : niveau, nom, dates, domaine, l'essentiel à retenir (liste validée par Stéphane le 2 décembre 2026).

@@ -1,4 +1,4 @@
-/* MNEMOSCIENCES v22 — app.js (assemblé) */
+/* MNEMOSCIENCES v23 — app.js (assemblé) */
 /* ============================================================
    MNEMOSCIENCES — programme de l'application
    Les sciences à travers la mémoire, du CE1 à la 3e.
@@ -30,8 +30,9 @@
    v19 : les diaporamas des savants (bouton 🎬 en haut) : la liste par niveau et le film (Galilée), avec le rideau noir qui s'ouvre et se referme, comme dans Mnemart. 
    v20 : diaporamas : même mise en scène que Mnemart (volets qui s'ouvrent et se referment, texte qui monte avec la voix). 
    v21 : les diaporamas des savants du CE entrent dans la progression : après l'exercice qui leur correspond, une case 🎬 Diaporama + ❓ Questions ; l'écran des résultats invite à voir le diaporama ; à la fin du film, le rideau propose les questions ; les questions comptent dans le bilan et les plus importantes rejoignent le quiz de cours. 
-   v22 : les diaporamas des savants du CM (Gerbert, Stevin, Ératosthène, Archimède / Copernic, Galilée, Harvey, Volta) entrent dans la progression, avec leurs questions. */
-const APP_VERSION = 'v22';
+   v22 : les diaporamas des savants du CM (Gerbert, Stevin, Ératosthène, Archimède / Copernic, Galilée, Harvey, Volta) entrent dans la progression, avec leurs questions. 
+   v23 : la calculatrice apparaît aussi pour écrire une heure (partout où il y a le pavé de chiffres). */
+const APP_VERSION = 'v23';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -4092,7 +4093,7 @@ function showQuestion() {
   $('nat-instruction').textContent = q.saisie ? 'Écris ta réponse :' : 'Choisis la bonne réponse :';
   const z = $('mm-zone');
   if (q.saisie) {
-    const calc = q.saisie.type !== 'minutes' && !sansCalculatrice(q);   /* v14 : la petite calculatrice */
+    const calc = !sansCalculatrice(q);   /* v14 : la petite calculatrice ; v22 : partout, même pour écrire une heure (la touche « h » y est) */
     z.innerHTML = `<form class="mm-saisie" id="mm-form" autocomplete="off"><input id="mm-input" name="mm-reponse-calcul" type="text" inputmode="${q.saisie.h || q.saisie.neg ? 'text' : 'decimal'}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" aria-label="Ta réponse" placeholder="${q.saisie.h ? '15 h 45' : '?'}" />${q.saisie.unite ? `<span class="mm-unite">${q.saisie.unite}</span>` : ''}</form>
       <p id="mm-indice" class="mm-indice hidden" aria-live="polite"></p>
       ${calc ? '<p id="mm-calcul" class="mm-calcul hidden" aria-live="polite"></p>' : ''}
@@ -4134,7 +4135,7 @@ function montreIndice(t) { const el = $('mm-indice'); if (!el) return; el.innerH
 function valideSaisie() {
   if (game.repondu || game.fini) return;
   const q = game.questions[game.index], inp = $('mm-input');
-  if (q.saisie && q.saisie.type !== 'minutes' && !sansCalculatrice(q) && contientOperation(inp.value)) faisLeCalcul(inp);   /* v14 : un calcul dans la case est d'abord calculé */
+  if (q.saisie && !sansCalculatrice(q) && contientOperation(inp.value)) faisLeCalcul(inp);   /* v14 : un calcul dans la case est d'abord calculé */
   const brut = inp.value.trim();
   if (!brut) { montreIndice('Écris d\'abord ta réponse.'); return; }
   const val = q.saisie.type === 'minutes' ? lisMinutes(brut) : lisNombre(brut);
