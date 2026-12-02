@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <!-- MNEMÉDUCATION — portail v2 : la mosaïque des applications, comme à leur accueil -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MNEMÉDUCATION — Apprendre à travers la mémoire</title>
+  <meta name="description" content="Des jeux de mémoire pour apprendre l'orthographe, la grammaire, les mathématiques et les sciences, du CE1 à la 3e." />
+  <link rel="icon" href="icons/icone.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/icon-180.png" />
+  <meta name="theme-color" content="#9c7a4a" />
+  <style>
+    :root { --ink:#24313f; --muted:#65707d; --paper:#fffdf9; --canvas:#f1eee7; --accent:#9c7a4a; --accent-dark:#7a5c35; --border:#ded8cc; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; color:var(--ink); background:radial-gradient(circle at top right,#e7d4bd 0,transparent 32rem),var(--canvas); font-family:Georgia,"Times New Roman",serif; }
+
+    /* ---------- La mosaïque de fond : la même que dans les applications (floutée et pâlie, nette au survol),
+       mais faite d'images des quatre applications mêlées ---------- */
+    .bg-mosaic { position:fixed; inset:0; z-index:0; display:grid; grid-template-columns:repeat(4,1fr); grid-template-rows:repeat(3,1fr); gap:2px; overflow:hidden; }
+    .bg-tile { position:relative; overflow:hidden; background:#c9c1ae; cursor:pointer; }
+    .bg-tile::before { content:''; position:absolute; inset:0; pointer-events:none; mix-blend-mode:multiply; opacity:.55; z-index:1; background:#f0e6d2; transition:opacity .35s; }
+    .bg-tile:nth-child(even)::before { background:#e8d078; }
+    .bg-tile img { width:100%; height:100%; object-fit:cover; display:block; filter:blur(6px) grayscale(.3); opacity:.45; transform:scale(1.15); transition:filter .35s, opacity .35s, transform .35s; -webkit-user-drag:none; user-select:none; }
+    .bg-tile.touched { z-index:2; box-shadow:inset 0 0 0 3px var(--accent); }
+    .bg-tile.touched::before { opacity:0; }
+    .bg-tile.touched img { filter:blur(0) grayscale(0); opacity:1; transform:scale(1.3); }
+    @media (hover:hover) {
+      .bg-tile:hover { z-index:2; box-shadow:inset 0 0 0 3px var(--accent); }
+      .bg-tile:hover::before { opacity:0; }
+      .bg-tile:hover img { filter:blur(0) grayscale(0); opacity:1; transform:scale(1.3); }
+    }
+
+    /* ---------- Le panneau d'accueil, au centre, comme dans les applications ---------- */
+    main { position:relative; z-index:1; min-height:100vh; display:flex; padding:28px 16px; pointer-events:none; }
+    .welcome-panel { pointer-events:auto; max-width:700px; width:100%; margin:auto; padding:32px 46px 28px; text-align:center; background:rgba(255,253,249,.97); border:1px solid var(--border); box-shadow:0 16px 35px rgba(54,45,31,.08); border-radius:8px; }
+    .marque { margin:0; font-size:clamp(1.9rem, 5.5vw, 2.8rem); font-weight:400; letter-spacing:.06em; color:var(--ink); }
+    .marque span { color:var(--accent); }
+    .eyebrow { margin:8px 0 0; font-family:Arial,sans-serif; font-size:.95rem; font-weight:700; letter-spacing:.08em; color:var(--accent); }
+    .home-illustration { margin:22px 0 0; }
+    .home-illustration img { width:100%; max-height:420px; object-fit:cover; border-radius:6px; display:block; }
+    .home-illustration figcaption { margin-top:6px; font-size:.8rem; font-style:italic; color:var(--muted); }
+    .intro-banner { margin:22px 0 0; background:#f3e6c9; padding:14px 20px; border-radius:6px; font-family:Arial,sans-serif; font-size:.95rem; font-weight:700; line-height:1.48; text-align:justify; color:var(--ink); }
+    .grille { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:24px; }
+    .carte { display:flex; align-items:center; gap:14px; padding:12px 14px; background:#fff; border:1px solid var(--border); border-radius:8px; color:inherit; text-decoration:none; text-align:left; transition:transform .15s, box-shadow .15s, border-color .15s; }
+    .carte:hover, .carte:focus-visible { transform:translateY(-2px); box-shadow:0 10px 22px rgba(54,45,31,.14); border-color:var(--accent); outline:none; }
+    .carte img { width:64px; height:64px; flex:0 0 auto; border-radius:12px; box-shadow:0 3px 8px rgba(0,0,0,.18); }
+    .nom { margin:0; font-family:Arial,sans-serif; font-size:.98rem; font-weight:700; letter-spacing:.05em; }
+    .sujet { margin:3px 0 0; font-style:italic; color:var(--muted); font-size:.9rem; line-height:1.3; }
+    .niveaux { margin:3px 0 0; font-family:Arial,sans-serif; font-size:.78rem; color:var(--accent); font-weight:700; }
+    .aussi { margin:22px 0 10px; font-family:Arial,sans-serif; font-size:.74rem; font-weight:700; letter-spacing:.13em; color:var(--muted); }
+    .grille.art { grid-template-columns:minmax(0, 330px); justify-content:center; margin-top:0; }
+    .pied { margin:22px 0 0; font-family:Arial,sans-serif; font-size:.78rem; color:var(--muted); }
+
+    @media (max-width:640px) {
+      .bg-mosaic { grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(4,1fr); }
+      .bg-tile:hover img, .bg-tile.touched img { transform:none; }
+      .welcome-panel { padding:24px 16px 20px; }
+      .grille { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-mosaic" aria-hidden="true" id="bg-mosaic"></div>
+
+  <main>
+    <section class="welcome-panel">
+      <h1 class="marque">MNEM<span>É</span>DUCATION</h1>
+      <p class="eyebrow">Apprendre à travers la mémoire</p>
+
+      <!-- L'image d'accueil (choisie par Stéphane) : déposer le fichier sous assets/accueil.jpg et compléter la légende.
+           Tant qu'elle n'est pas là, le cadre ne s'affiche pas. -->
+      <figure class="home-illustration">
+        <img src="assets/accueil.jpg" alt="" onerror="this.closest('figure').style.display='none'" />
+        <figcaption></figcaption>
+      </figure>
+
+      <!-- Le petit texte sur la philosophie de l'éducation -->
+      <p class="intro-banner">Des jeux courts, au tableau noir, pour retenir durablement ce qu'on apprend à l'école : on observe, on répond, on se trompe, on comprend pourquoi, et l'on recommence jusqu'à savoir. Du CE1 à la 3e, en suivant les programmes de l'Éducation nationale.</p>
+
+      <div class="grille">
+        <a class="carte" href="ortho/">
+          <img src="ortho/icons/icon-192.png" alt="" />
+          <span><span class="nom" style="display:block">MNEMORTHO</span><span class="sujet" style="display:block">L'orthographe à travers la mémoire</span><span class="niveaux" style="display:block">CE1 – 3e</span></span>
+        </a>
+        <a class="carte" href="gram/">
+          <img src="gram/icons/icon-192.png" alt="" />
+          <span><span class="nom" style="display:block">MNEMOGRAM</span><span class="sujet" style="display:block">La grammaire à travers la mémoire</span><span class="niveaux" style="display:block">CE1 – 3e</span></span>
+        </a>
+        <a class="carte" href="maths/">
+          <img src="maths/icons/icon-192.png" alt="" />
+          <span><span class="nom" style="display:block">MNEMOMATHS</span><span class="sujet" style="display:block">Les mathématiques à travers la mémoire</span><span class="niveaux" style="display:block">CE1 – 3e</span></span>
+        </a>
+        <a class="carte" href="sciences/">
+          <img src="sciences/icons/icon-192.png" alt="" />
+          <span><span class="nom" style="display:block">MNEMOSCIENCES</span><span class="sujet" style="display:block">Les sciences à travers la mémoire</span><span class="niveaux" style="display:block">CE1 – 3e</span></span>
+        </a>
+      </div>
+
+      <p class="aussi">ET AUSSI</p>
+      <div class="grille art">
+        <a class="carte" href="https://mnemart.fr/">
+          <img src="icons/mnemart.png" alt="" />
+          <span><span class="nom" style="display:block">MNEMART</span><span class="sujet" style="display:block">L'histoire de l'art à travers la mémoire</span><span class="niveaux" style="display:block">Peinture et sculpture, du 15e au 20e siècle</span></span>
+        </a>
+      </div>
+
+      <p class="pied">Un seul compte pour toutes les applications.</p>
+    </section>
+  </main>
+
+  <script>
+    /* La mosaïque : douze cases, trois images de chacune des quatre applications, tirées au hasard à chaque visite.
+       Le motif des applications est fixe, pour que deux images d'une même application ne se touchent jamais. */
+    const IMAGES = {
+      ortho: ['Albert_Anker_-_Schreibender_Knabe_mit_Schwesterchen.jpg', 'Auerbach_open.jpg', 'Benozzo_Gozzoli_-_The_School_of_Tagaste_(detail)_-_WGA10286.jpg', 'BnF_Manuscrit_Français_273-74_-_Tite-Live_de_Versailles_Fol_7_Tite-Live_ou_son_traducteur_écrivant.jpg', 'Enfant_écrivant-Henriette_Browne.jpg', 'Friedrich_Boser_Kinder_mit_Schreibtafel.jpg', 'Il_dettato.jpg', 'Ivan_Gorochov_Writing_boy.jpg', 'Monkcopyistwoodcut.jpg'],
+      gram: ['ardoises.jpg', 'ecole-honduras.jpg', 'eleve-cahier.jpg', 'garcon-abc.jpg', 'grammaire-arts-liberaux.jpg', 'grammaire-pierrot.jpg', 'grammatica-campanile.jpg', 'grammatik-kinder.jpg', 'larive-fleury.jpg'],
+      maths: ['arithmetique-la-hyre.jpg', 'cmap-polytechnique.jpg', 'homme-de-vitruve.jpg', 'luca-pacioli.jpg', 'margarita-philosophica.jpg', 'pentagramme.jpg', 'pourcent.jpg', 'signes-calcul.jpg', 'tableau-noir.jpg'],
+      sciences: ['einstein.jpg', 'pasteur.jpg', 'quatre-savants.jpg', 'science-symbole.jpg'],
+    };
+    const MOTIF = ['ortho', 'gram', 'maths', 'sciences', 'maths', 'sciences', 'ortho', 'gram', 'gram', 'ortho', 'sciences', 'maths'];
+    const melange = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+    const tirage = Object.fromEntries(Object.entries(IMAGES).map(([k, v]) => [k, melange(v)]));
+    const c = document.getElementById('bg-mosaic');
+    c.innerHTML = MOTIF.map((app) => `<div class="bg-tile"><img src="${app}/assets/mosaique/${encodeURIComponent(tirage[app].shift())}" alt="" loading="lazy" draggable="false" onerror="this.style.visibility='hidden'" /></div>`).join('');
+    c.querySelectorAll('.bg-tile').forEach((tile) => {
+      tile.addEventListener('click', () => {
+        const was = tile.classList.contains('touched');
+        c.querySelectorAll('.bg-tile.touched').forEach((t) => t.classList.remove('touched'));
+        if (!was) tile.classList.add('touched');
+      });
+      tile.addEventListener('mouseenter', () => tile.classList.add('touched'));
+      tile.addEventListener('mouseleave', () => tile.classList.remove('touched'));
+    });
+  </script>
+</body>
+</html>

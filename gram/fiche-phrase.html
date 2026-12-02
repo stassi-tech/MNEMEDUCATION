@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MNEMOGRAM — Fiche phrase et propositions</title>
+<!--
+  UNE FICHE DE MNEMOGRAM, fabriquée par l'atelier de textes à partir d'un fichier Word.
+  Pour la modifier : modifier le Word, puis le redonner à l'atelier (outils\atelier-textes-mnemogram.html).
+  Le jeu lit, pour chaque nature ou fonction (data-code), la ligne « explication » : c'est ce qui s'affiche
+  sous les boutons et ce que dit la voix.
+-->
+<style>
+  body { margin:0; padding:24px 28px 40px; font-family:Arial,sans-serif; color:#000; background:#fff; line-height:1.45; }
+  h1 { font-family:Georgia,serif; font-size:1.5rem; margin:0 0 6px; }
+  .intro p { font-size:.95rem; margin:0 0 6px; }
+  .intro { margin:0 0 18px; }
+  h2 { font-size:1.05rem; margin:24px 0 8px; }
+  .nature { display:grid; grid-template-columns:220px 1fr; gap:4px 16px; padding:10px 0; border-top:1px solid #ccc; }
+  .nature .nom { grid-row:span 3; margin:0; font-size:1rem; }
+  .nature p { margin:0; font-size:.95rem; }
+  .nature .exemples { font-style:italic; }
+  .nature .exemples.formule { font-style:normal; font-weight:700; }
+  @media (max-width:600px) { body { padding:16px; } .nature { grid-template-columns:1fr; } .nature .nom { grid-row:auto; } }
+</style>
+</head>
+<body>
+  <h1>Fiche phrase et propositions</h1>
+  <div class="intro"><p>On appelle <strong>phrase</strong> un ensemble de mots limité, à l'écrit, par une <strong>majuscule</strong> et par un <strong>signe de ponctuation</strong> fort (point, point d'interrogation, point d'exclamation, points de suspension)&nbsp;: la virgule ne termine pas une phrase.</p><p>Une phrase comprend <strong>autant de propositions que de verbes conjugués</strong>. Une <strong>proposition</strong> est un groupe de mots centré sur un verbe conjugué. On reconnaît la <strong>subordonnée</strong> à la présence d'un <strong>mot grammatical à sa tête</strong> (<em>quand, que, quoi, qui, parce que…</em>).</p></div>
+
+  <h2>1. La syntaxe de la phrase</h2>
+    <section class="nature" data-code="PH.nom">
+      <h3 class="nom">La phrase nominale</h3>
+      <p class="exemples"><em>La pluie. Attention&nbsp;! Courage&nbsp;!</em></p>
+      <p class="explication">La phrase ne comprend <strong>pas de verbe</strong>&nbsp;: c'est une <strong>phrase non verbale</strong>. On l'appelle <strong>nominale</strong> quand elle est construite autour d'un <strong>nom</strong>.</p>
+      <p class="remarque">Une phrase nominale n'a pas de proposition.</p>
+    </section>
+    <section class="nature" data-code="PH.simple">
+      <h3 class="nom">La phrase verbale simple</h3>
+      <p class="exemples"><em>Il pleut&nbsp;! Tu ne vois pas la marche&nbsp;?</em></p>
+      <p class="explication">La phrase comprend <strong>un seul verbe conjugué</strong>&nbsp;: elle forme une seule proposition, une <strong>proposition indépendante</strong>.</p>
+    </section>
+    <section class="nature" data-code="PH.complexe">
+      <h3 class="nom">La phrase verbale complexe</h3>
+      <p class="exemples"><em>Il pleut et il fait froid&nbsp;! Quand on marche, on regarde devant soi.</em></p>
+      <p class="explication">La phrase comprend <strong>plusieurs verbes conjugués</strong>, donc <strong>plusieurs propositions</strong>.</p>
+    </section>
+
+  <h2>2. La nature des propositions</h2>
+    <section class="nature" data-code="PR.ind">
+      <h3 class="nom">La proposition indépendante</h3>
+      <p class="exemples"><em>Il pleut, il fait froid&nbsp;!</em> (deux propositions indépendantes)</p>
+      <p class="explication">Ce sont des propositions «&nbsp;<strong>célibataires</strong>&nbsp;»&nbsp;: elles n'ont pas besoin d'une autre proposition pour exister. On peut toujours les <strong>isoler</strong> du reste de la phrase par un point, sans que le reste de la phrase perde son sens.</p>
+      <p class="remarque">Des indépendantes peuvent être <strong>juxtaposées</strong> (séparées par la ponctuation&nbsp;: <em>Il pleut, il fait froid&nbsp;!</em>) ou <strong>coordonnées</strong> (reliées par une conjonction de coordination&nbsp;: <em>Il pleut et il fait froid&nbsp;!</em>).</p>
+    </section>
+    <section class="nature" data-code="PR.princ">
+      <h3 class="nom">La proposition principale</h3>
+      <p class="exemples"><em>Quand il pleut, **il fait froid**.</em></p>
+      <p class="explication">Principale et subordonnée sont des propositions «&nbsp;<strong>mariées</strong>&nbsp;»&nbsp;: elles ne peuvent pas exister l'une sans l'autre. La principale <strong>ne porte pas de mot grammatical en tête</strong>.</p>
+      <p class="remarque">Une principale peut avoir <strong>plusieurs subordonnées</strong>&nbsp;: <em>Quand il pleut et qu'il fait froid, je ne sors pas&nbsp;!</em> Une subordonnée peut avoir plusieurs principales&nbsp;: <em>Quand il pleut, je ne sors pas et je m'enferme chez moi&nbsp;!</em> Une proposition peut en couper une autre&nbsp;: <em>J'aime, quand il pleut, marcher dans le vent.</em></p>
+    </section>
+
+  <h2>3. Les propositions subordonnées</h2>
+    <section class="nature" data-code="PR.rel">
+      <h3 class="nom">La subordonnée relative</h3>
+      <p class="exemples"><em>L'homme **que tu aperçois** est mon frère&nbsp;!</em></p>
+      <p class="explication">Elle <strong>décrit un nom</strong> de la principale, son <strong>antécédent</strong>. Elle est introduite par un <strong>pronom relatif</strong>&nbsp;: <em>qui, que, quoi, dont, où, lequel, laquelle…</em></p>
+      <p class="remarque">Elle n'a qu'une fonction&nbsp;: <strong>complément de l'antécédent</strong>. Elle fait partie des expansions du nom, comme les adjectifs et les compléments du nom.</p>
+    </section>
+    <section class="nature" data-code="PR.compl">
+      <h3 class="nom">La subordonnée conjonctive complétive</h3>
+      <p class="exemples"><em>Je crois **que tu vas venir**&nbsp;!</em></p>
+      <p class="explication">Elle <strong>complète un verbe</strong> de la principale. Elle est introduite par la conjonction de subordination <strong>que</strong>.</p>
+      <p class="remarque">Elle est en général <strong>COD du verbe de la principale</strong>. Elle sert souvent à rapporter des paroles au style indirect, ou le point de vue d'un personnage.</p>
+    </section>
+    <section class="nature" data-code="PR.circ">
+      <h3 class="nom">La subordonnée conjonctive circonstancielle</h3>
+      <p class="exemples"><em>Je suis heureux **quand tu viens**&nbsp;!</em></p>
+      <p class="explication">Elle précise une <strong>circonstance</strong> de l'action exprimée par le verbe de la principale. Elle est introduite par un composé de «&nbsp;que&nbsp;», par <em>quand, comme, si</em>.</p>
+      <p class="remarque">Elle est <strong>complément circonstanciel du verbe de la principale</strong>&nbsp;: de temps (<em>quand, dès que, avant que, lorsque, après que, tandis que</em>), de cause (<em>parce que, puisque, vu que, étant donné que</em>), d'opposition (<em>bien que, quoique, même si</em>), de conséquence (<em>si bien que, si… que, tellement… que</em>), de but (<em>pour que, afin que</em>), d'hypothèse (<em>si, à la condition que</em>), de manière (<em>comme si</em>).</p>
+    </section>
+    <section class="nature" data-code="PR.interr">
+      <h3 class="nom">La subordonnée interrogative indirecte</h3>
+      <p class="exemples"><em>Je te demande **si tu vas venir**.</em></p>
+      <p class="explication">Elle contient une <strong>question posée au discours indirect</strong>. Elle est introduite par <em>si</em>, par un adjectif interrogatif (<em>quel…</em>), un pronom interrogatif (<em>lequel…</em>) ou un adverbe interrogatif (<em>pourquoi…</em>).</p>
+      <p class="remarque">Elle est en général <strong>COD du verbe de la principale</strong>. Comme la complétive, elle rapporte les paroles des personnages au style indirect.</p>
+    </section>
+    <section class="nature" data-code="PR.inf">
+      <h3 class="nom">La subordonnée infinitive</h3>
+      <p class="exemples"><em>J'entends **les élèves monter**.</em></p>
+      <p class="explication">Elle complète un <strong>verbe de perception</strong> (<em>voir, entendre, sentir…</em>) et indique le personnage et l'action perçus. Son verbe est à l'<strong>infinitif</strong>, avec son propre sujet.</p>
+      <p class="remarque">Elle est en général <strong>COD du verbe de la principale</strong>.</p>
+    </section>
+    <section class="nature" data-code="PR.part">
+      <h3 class="nom">La subordonnée participiale</h3>
+      <p class="exemples"><em>**Les élèves montant**, le professeur ouvre sa porte&nbsp;!</em></p>
+      <p class="explication">Elle comprend un verbe au <strong>participe</strong> et l'auteur de l'action de ce verbe, son propre sujet.</p>
+      <p class="remarque">Elle est en général <strong>complément circonstanciel</strong> de temps ou de manière, parfois de cause, du verbe de la principale.</p>
+    </section>
+
+</body>
+</html>
