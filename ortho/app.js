@@ -1,4 +1,4 @@
-/* MNEMORTHO v26 — app.js (assemblé) */
+/* MNEMORTHO v28 — app.js (assemblé) */
 /* ============================================================
    MNEMORTHO — programme de l'application
    L'orthographe à travers la mémoire, du CE1 à la 3e.
@@ -58,8 +58,10 @@
    v23 : bilan 2 en orthographe lexicale, à chaque niveau : le test de rapidité (le mot s'affiche 2, 5 ou 10 secondes, puis on l'écrit de mémoire).
    v24 : test de rapidité : le choix des secondes reste dans la marge pendant la partie, pour en changer sans revenir au début.
    v25 : la voix ne dit plus jamais « plus » ni « égale » : les formules du tableau (dé + coller = décoller) deviennent des phrases.
-   v26 : nouvelle adresse : mnemeducation.fr/ortho (le portail MNEMÉDUCATION). */
-const APP_VERSION = 'v26';
+   v26 : nouvelle adresse : mnemeducation.fr/ortho (le portail MNEMÉDUCATION).
+   v27 : deux images de la mosaïque renommées sans accent (bnf-tite-live.jpg, enfant-ecrivant-browne.jpg) : leurs noms accentués s'abîmaient à la décompression sous Windows.
+   v28 : mentions légales et contact de MNEMÉDUCATION (contact@mnemeducation.fr), case d'accord de l'adulte à la création du compte. */
+const APP_VERSION = 'v28';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -6457,9 +6459,9 @@ function showPanel(name) {
    deux images reviennent une seconde fois, loin de leur double, pour remplir la grille. */
 const BG_MOSAIC_CENTRE = 'Albert_Anker_-_Schreibender_Knabe_mit_Schwesterchen.jpg';
 const BG_MOSAIC_FILES = [
-  'Auerbach_open.jpg', 'Benozzo_Gozzoli_-_The_School_of_Tagaste_(detail)_-_WGA10286.jpg', 'Enfant_écrivant-Henriette_Browne.jpg', 'Il_dettato.jpg',
-  'BnF_Manuscrit_Français_273-74_-_Tite-Live_de_Versailles_Fol_7_Tite-Live_ou_son_traducteur_écrivant.jpg', 'Friedrich_Boser_Kinder_mit_Schreibtafel.jpg', 'Ivan_Gorochov_Writing_boy.jpg', 'Monkcopyistwoodcut.jpg',
-  'Enfant_écrivant-Henriette_Browne.jpg', 'Auerbach_open.jpg',
+  'Auerbach_open.jpg', 'Benozzo_Gozzoli_-_The_School_of_Tagaste_(detail)_-_WGA10286.jpg', 'enfant-ecrivant-browne.jpg', 'Il_dettato.jpg',
+  'bnf-tite-live.jpg', 'Friedrich_Boser_Kinder_mit_Schreibtafel.jpg', 'Ivan_Gorochov_Writing_boy.jpg', 'Monkcopyistwoodcut.jpg',
+  'enfant-ecrivant-browne.jpg', 'Auerbach_open.jpg',
 ];
 function initMosaic() {
   const c = $('bg-mosaic');
@@ -8190,3 +8192,16 @@ $('mc-photo-input').addEventListener('change', async (e) => {
   if (slot) { slot.querySelector('.f-photo').value = data; slot.querySelector('.photo-thumb').innerHTML = `<img src="${data}" alt="" />`; }
   try { await saveProfile(currentUser.uid, playerProfile); } catch (ex) { console.warn(ex); }
 });
+
+/* MNEMÉDUCATION : à la création d'un compte, l'adulte coche son accord (parent ou enseignant, politique de
+   confidentialité). Pourquoi : les joueurs ont moins de 15 ans ; la loi demande l'accord d'un titulaire de
+   l'autorité parentale. La case n'apparaît qu'en mode « Créer un compte », et elle y est obligatoire. */
+const mcModeCompte = setAccountMode;
+setAccountMode = function (mode) {
+  mcModeCompte(mode);
+  const row = $('account-consent-row'), box = $('account-consent');
+  if (!row || !box) return;
+  row.classList.toggle('hidden', mode !== 'register');
+  box.required = mode === 'register';
+  if (mode !== 'register') box.checked = false;
+};

@@ -1,4 +1,4 @@
-/* MNEMOSCIENCES v17 — app.js (assemblé) */
+/* MNEMOSCIENCES v18 — app.js (assemblé) */
 /* ============================================================
    MNEMOSCIENCES — programme de l'application
    Les sciences à travers la mémoire, du CE1 à la 3e.
@@ -25,8 +25,9 @@
    v14 : l'explication s'écrit sur le tableau ; les sorciers parlent dans la marge de droite ; option gaucher (marge à gauche).
    v15 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation, fiche du joueur, scores).
    v16 : le pavé devient une petite calculatrice (+ − × ÷, =, C), comme dans MNEMOMATHS.
-   v17 : nouvelle adresse : mnemeducation.fr/sciences (le portail MNEMÉDUCATION). */
-const APP_VERSION = 'v17';
+   v17 : nouvelle adresse : mnemeducation.fr/sciences (le portail MNEMÉDUCATION).
+   v18 : mentions légales et contact de MNEMÉDUCATION (contact@mnemeducation.fr), case d'accord de l'adulte à la création du compte. */
+const APP_VERSION = 'v18';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -5198,6 +5199,19 @@ $('mc-photo-input').addEventListener('change', async (e) => {
   if (slot) { slot.querySelector('.f-photo').value = data; slot.querySelector('.photo-thumb').innerHTML = `<img src="${data}" alt="" />`; }
   try { await saveProfile(currentUser.uid, playerProfile); } catch (ex) { console.warn(ex); }
 });
+
+/* MNEMÉDUCATION : à la création d'un compte, l'adulte coche son accord (parent ou enseignant, politique de
+   confidentialité). Pourquoi : les joueurs ont moins de 15 ans ; la loi demande l'accord d'un titulaire de
+   l'autorité parentale. La case n'apparaît qu'en mode « Créer un compte », et elle y est obligatoire. */
+const mcModeCompte = setAccountMode;
+setAccountMode = function (mode) {
+  mcModeCompte(mode);
+  const row = $('account-consent-row'), box = $('account-consent');
+  if (!row || !box) return;
+  row.classList.toggle('hidden', mode !== 'register');
+  box.required = mode === 'register';
+  if (mode !== 'register') box.checked = false;
+};
 /* ============================================================
    LA PETITE CALCULATRICE (MNEMOSCIENCES v16, comme dans MNEMOMATHS v14)
    Retour de Stéphane (sur MNEMOMATHS) : le pavé de chiffres ne faisait qu'écrire des chiffres ; pour trouver le troisième angle

@@ -1,4 +1,4 @@
-/* MNEMOGRAM v123 — app.js */
+/* MNEMOGRAM v124 — app.js */
 /* ============================================================
    MNEMOGRAM — programme de l'application
    Jeu 1 : Reconnaissance des natures.
@@ -17,11 +17,12 @@ function versLeTableau() {
   s.insertAdjacentHTML('beforeend', `<span class="mm-explic-tableau">${d.innerHTML}</span>`);
   d.innerHTML = '';
 }
-/* v123 : nouvelle adresse : mnemeducation.fr/gram (le portail MNEMÉDUCATION).
+/* v124 : mentions légales et contact de MNEMÉDUCATION (contact@mnemeducation.fr), case d'accord de l'adulte à la création du compte.
+   v123 : nouvelle adresse : mnemeducation.fr/gram (le portail MNEMÉDUCATION).
    v122 : la voix traduit en phrases les « + » et les « = » des formules (voir formulesEnMots).
    v121 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation,
    fiche du joueur, scores) ; le choix droitier / gaucher est aussi dans Mes paramètres techniques. */
-const APP_VERSION = 'v123';
+const APP_VERSION = 'v124';
 
 const $ = (id) => document.getElementById(id);
 
@@ -7510,3 +7511,16 @@ $('mc-photo-input').addEventListener('change', async (e) => {
   if (slot) { slot.querySelector('.f-photo').value = data; slot.querySelector('.photo-thumb').innerHTML = `<img src="${data}" alt="" />`; }
   try { await saveProfile(currentUser.uid, playerProfile); } catch (ex) { console.warn(ex); }
 });
+
+/* MNEMÉDUCATION : à la création d'un compte, l'adulte coche son accord (parent ou enseignant, politique de
+   confidentialité). Pourquoi : les joueurs ont moins de 15 ans ; la loi demande l'accord d'un titulaire de
+   l'autorité parentale. La case n'apparaît qu'en mode « Créer un compte », et elle y est obligatoire. */
+const mcModeCompte = setAccountMode;
+setAccountMode = function (mode) {
+  mcModeCompte(mode);
+  const row = $('account-consent-row'), box = $('account-consent');
+  if (!row || !box) return;
+  row.classList.toggle('hidden', mode !== 'register');
+  box.required = mode === 'register';
+  if (mode !== 'register') box.checked = false;
+};

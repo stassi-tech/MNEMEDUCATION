@@ -1,4 +1,4 @@
-/* MNEMOSCIENCES v17 — feuille de style */
+/* MNEMOSCIENCES v18 — feuille de style */
 /* ============================================================
    MNEMOGRAM — feuille de style
    Reprend l'interface de Mnemart (ambiance de base « Salon Renoir » : beige / bronze),
@@ -1039,3 +1039,7 @@ body.lefty .quiz-grid > * { direction:ltr; }
 .mm-touche.egal { background:var(--cta); border-color:var(--cta); color:#fff; }
 .mm-calcul { margin:8px 0 0; font:700 1rem Arial,sans-serif; color:var(--muted); text-align:right; }
 @media (hover:hover) { .mm-touche.egal:hover:not(:disabled) { background:var(--cta-dark); border-color:var(--cta-dark); color:#fff; } .mm-touche.op:hover:not(:disabled) { color:var(--ink); } }
+
+/* MNEMÉDUCATION : la case d'accord à la création du compte */
+.account-consent { display:flex; gap:10px; align-items:flex-start; font-family:Arial,sans-serif; font-size:.88rem; line-height:1.4; text-align:left; }
+.account-consent input { width:18px; height:18px; flex:0 0 auto; margin-top:2px; accent-color:var(--accent); }

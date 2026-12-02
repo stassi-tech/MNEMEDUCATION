@@ -1,4 +1,4 @@
-/* MNEMOMATHS v15 — app.js (assemblé) */
+/* MNEMOMATHS v16 — app.js (assemblé) */
 /* ============================================================
    MNEMOMATHS — programme de l'application
    Les mathématiques à travers la mémoire, du CE1 à la 3e.
@@ -15,8 +15,9 @@
    v12 : l'explication s'écrit sur le tableau ; les sorciers parlent dans la marge de droite ; option gaucher (marge à gauche).
    v13 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation, fiche du joueur, scores).
    v14 : le pavé devient une petite calculatrice (+ − × ÷, =, C), sauf dans les exercices où l'on apprend à calculer.
-   v15 : nouvelle adresse : mnemeducation.fr/maths (le portail MNEMÉDUCATION). */
-const APP_VERSION = 'v15';
+   v15 : nouvelle adresse : mnemeducation.fr/maths (le portail MNEMÉDUCATION).
+   v16 : mentions légales et contact de MNEMÉDUCATION (contact@mnemeducation.fr), case d'accord de l'adulte à la création du compte. */
+const APP_VERSION = 'v16';
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
    v6 : les exercices et les quiz de cours du 6e – 5e (relatifs, calcul littéral, π, statistiques, probabilités, symétrie centrale…).
@@ -4576,6 +4577,19 @@ $('mc-photo-input').addEventListener('change', async (e) => {
   if (slot) { slot.querySelector('.f-photo').value = data; slot.querySelector('.photo-thumb').innerHTML = `<img src="${data}" alt="" />`; }
   try { await saveProfile(currentUser.uid, playerProfile); } catch (ex) { console.warn(ex); }
 });
+
+/* MNEMÉDUCATION : à la création d'un compte, l'adulte coche son accord (parent ou enseignant, politique de
+   confidentialité). Pourquoi : les joueurs ont moins de 15 ans ; la loi demande l'accord d'un titulaire de
+   l'autorité parentale. La case n'apparaît qu'en mode « Créer un compte », et elle y est obligatoire. */
+const mcModeCompte = setAccountMode;
+setAccountMode = function (mode) {
+  mcModeCompte(mode);
+  const row = $('account-consent-row'), box = $('account-consent');
+  if (!row || !box) return;
+  row.classList.toggle('hidden', mode !== 'register');
+  box.required = mode === 'register';
+  if (mode !== 'register') box.checked = false;
+};
 /* ============================================================
    LA PETITE CALCULATRICE (MNEMOMATHS v14)
    Retour de Stéphane : le pavé de chiffres ne faisait qu'écrire des chiffres ; pour trouver le troisième angle

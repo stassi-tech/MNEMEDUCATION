@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr">
   <head>
-    <!-- MNEMOGRAM v123 -->
+    <!-- MNEMOGRAM v124 -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Jeux gratuits pour mémoriser les notions fondamentales de grammaire, dès 7 ans." />
@@ -15,7 +15,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="MNEMOGRAM" />
-    <link rel="stylesheet" href="style.css?v=123" />
+    <link rel="stylesheet" href="style.css?v=124" />
     <!-- Comptes : même service Firebase que Mnemart (connexion par e-mail), chargé en « defer » comme dans Mnemart -->
     <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
     <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -226,6 +226,8 @@
             <input id="account-password" type="password" autocomplete="current-password" required minlength="6" />
           </label>
           <div id="account-register-fields" class="hidden"></div>
+          <!-- MNEMÉDUCATION : l'accord de l'adulte à la création du compte (enfants de moins de 15 ans) -->
+          <label class="account-consent hidden" id="account-consent-row"><input type="checkbox" id="account-consent" /><span>Je suis le parent ou l'enseignant de l'enfant, et j'accepte la <a href="../confidentialite.html" target="_blank" rel="noopener" class="link-label">politique de confidentialité</a>.</span></label>
           <p id="account-error" class="account-error hidden"></p>
           <p id="account-notice" class="account-notice hidden"></p>
           <button type="submit" class="primary-button" id="account-submit-button">Se connecter</button>
@@ -327,11 +329,12 @@
       <div class="modal-card legal-card">
         <button type="button" class="modal-close-x" data-close="mentions-modal" aria-label="Fermer" title="Fermer">✕</button>
         <h2>Mentions légales</h2>
-        <p>© 2026 MNEMART, Tours, France. Contenu original : les phrases d'exemple, les explications, les jeux et les personnages ne peuvent être ni reproduits ni réutilisés sans autorisation.</p>
-        <p>Site à but non commercial, sans publicité, proposé à titre personnel et éducatif.</p>
-        <p>Les images de la page d'accueil sont issues de Wikimedia Commons et sont utilisées sous leurs licences respectives (domaine public ou Creative Commons selon les fichiers). Les sorciers sont des dessins originaux.</p>
-        <p>Les informations d'un compte (prénoms, photos, adresses e-mail, scores) ne sont visibles que par ce compte et servent seulement au jeu. Chacun peut les effacer lui-même, et supprimer son compte, dans 👤 Mon compte, rubrique « Mes données ».</p>
-        <p>Contact : <a href="mailto:contact@mnemart.fr" class="link-label">contact@mnemart.fr</a></p>
+        <p>© 2026 MNEMÉDUCATION, Tours, France. Contenu original : les exercices, les explications, les figures, les jeux et les personnages ne peuvent être ni reproduits ni réutilisés sans autorisation. Les enseignants et les familles peuvent librement l'utiliser avec leurs élèves ou leurs enfants, y compris en classe.</p>
+        <p>Site à but non commercial, sans publicité, proposé à titre personnel et éducatif. Hébergeur : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+        <p>Les images de la page d'accueil sont issues de Wikimedia Commons et sont utilisées sous leurs licences respectives (domaine public ou Creative Commons selon les fichiers). Les personnages sont des dessins originaux.</p>
+        <p>Le compte est créé par un adulte (parent ou enseignant). Ses informations (prénoms, photos, adresses e-mail, scores) ne sont visibles que par ce compte et servent seulement au jeu. Chacun peut les effacer lui-même, et supprimer son compte, dans 👤 Mon compte, rubrique « Mes données ».</p>
+        <p><a href="../mentions-legales.html" target="_blank" rel="noopener" class="link-label">Mentions légales complètes</a> · <a href="../confidentialite.html" target="_blank" rel="noopener" class="link-label">Politique de confidentialité</a></p>
+        <p>Contact : <a href="mailto:contact@mnemeducation.fr" class="link-label">contact@mnemeducation.fr</a></p>
       </div>
     </div>
     <div id="contact-modal" class="modal-backdrop hidden">
@@ -339,7 +342,7 @@
         <button type="button" class="modal-close-x" data-close="contact-modal" aria-label="Fermer" title="Fermer">✕</button>
         <h2>Contact</h2>
         <p>Pour toute question, suggestion ou signalement d'erreur, vous pouvez écrire à l'adresse suivante :</p>
-        <p><a href="mailto:contact@mnemart.fr" class="link-label">contact@mnemart.fr</a></p>
+        <p><a href="mailto:contact@mnemeducation.fr" class="link-label">contact@mnemeducation.fr</a></p>
       </div>
     </div>
 
@@ -396,21 +399,21 @@
     </div>
 
     <!-- v76 : les textes des exercices, fabriqués par l'atelier à partir des fichiers Word (s'ils manquent, l'application garde ses textes) -->
-    <script defer src="illustrations.js?v=123"></script>
-    <script defer src="illus-ce.js?v=123"></script>
-    <script defer src="textes-ce-mots.js?v=123"></script>
-    <script defer src="textes-ce-temps.js?v=123"></script>
-    <script defer src="textes-ce-phrase.js?v=123"></script>
-    <script defer src="textes-cm-mots.js?v=123"></script>
-    <script defer src="textes-cm-temps.js?v=123"></script>
-    <script defer src="textes-cm-phrase.js?v=123"></script>
-    <script defer src="textes-65-mots.js?v=123"></script>
-    <script defer src="textes-65-temps.js?v=123"></script>
-    <script defer src="textes-65-phrase.js?v=123"></script>
-    <script defer src="textes-43-phrase.js?v=123"></script>
-    <script defer src="textes-43-mots.js?v=123"></script>
-    <script defer src="textes-43-temps.js?v=123"></script>
-    <script defer src="app.js?v=123"></script>
-    <script defer src="quiz.js?v=123"></script>
+    <script defer src="illustrations.js?v=124"></script>
+    <script defer src="illus-ce.js?v=124"></script>
+    <script defer src="textes-ce-mots.js?v=124"></script>
+    <script defer src="textes-ce-temps.js?v=124"></script>
+    <script defer src="textes-ce-phrase.js?v=124"></script>
+    <script defer src="textes-cm-mots.js?v=124"></script>
+    <script defer src="textes-cm-temps.js?v=124"></script>
+    <script defer src="textes-cm-phrase.js?v=124"></script>
+    <script defer src="textes-65-mots.js?v=124"></script>
+    <script defer src="textes-65-temps.js?v=124"></script>
+    <script defer src="textes-65-phrase.js?v=124"></script>
+    <script defer src="textes-43-phrase.js?v=124"></script>
+    <script defer src="textes-43-mots.js?v=124"></script>
+    <script defer src="textes-43-temps.js?v=124"></script>
+    <script defer src="app.js?v=124"></script>
+    <script defer src="quiz.js?v=124"></script>
   </body>
 </html>
