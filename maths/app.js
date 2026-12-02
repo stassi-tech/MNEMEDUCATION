@@ -1,4 +1,4 @@
-/* MNEMOMATHS v20 — app.js (assemblé) */
+/* MNEMOMATHS v21 — app.js (assemblé) */
 /* ============================================================
    MNEMOMATHS — programme de l'application
    Les mathématiques à travers la mémoire, du CE1 à la 3e.
@@ -20,8 +20,9 @@
    v17 : les diaporamas des savants (bouton 🎬 en haut) : la liste par niveau et le film, avec le rideau noir qui s'ouvre et se referme, comme dans Mnemart. 
    v18 : diaporamas : même mise en scène que Mnemart (volets qui s'ouvrent et se referment, texte qui monte avec la voix). 
    v19 : les diaporamas des savants du CE entrent dans la progression : après l'exercice qui leur correspond, une case 🎬 Diaporama + ❓ Questions ; l'écran des résultats invite à voir le diaporama ; à la fin du film, le rideau propose les questions ; les questions comptent dans le bilan et les plus importantes rejoignent le quiz de cours. 
-   v20 : les diaporamas des savants du CM (Gerbert, Stevin, Ératosthène, Archimède / Copernic, Galilée, Harvey, Volta) entrent dans la progression, avec leurs questions. */
-const APP_VERSION = 'v20';
+   v20 : les diaporamas des savants du CM (Gerbert, Stevin, Ératosthène, Archimède / Copernic, Galilée, Harvey, Volta) entrent dans la progression, avec leurs questions. 
+   v21 : quatre nouveaux diaporamas au CE pour les grandeurs (Huygens et l'horloge, Delambre et le mètre) et la géométrie (Dürer, la règle et le compas ; Monge et les solides) ; priorité des opérations : « les multiplications et les divisions » (la voix lisait « multiplications » à l'anglaise). */
+const APP_VERSION = 'v21';
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
    v6 : les exercices et les quiz de cours du 6e – 5e (relatifs, calcul littéral, π, statistiques, probabilités, symétrie centrale…).
@@ -539,7 +540,7 @@ const PARCOURS = {
       consigne: `<strong>Bilan</strong> : tout ce que tu as appris au CM sur les nombres et les calculs, mélangé. Quatorze questions. ${regle}` },
     { jeu: 'cm-quiz-nb', quiz: 'cm-nombres', n: 12, titre: 'Quiz de cours : nombres et calculs', classes: ['cm'], quizCours: true, consigne: `<strong>Quiz de cours</strong> : 12 questions tirées au hasard parmi les définitions, les propriétés et les égalités à savoir par cœur. Ce sont toujours les mêmes questions qui reviennent : rejoue jusqu'à toutes les connaître ! ${regle}` },
     { jeu: '65-prio', gen: 'prio', titre: 'La priorité des opérations', classes: ['65'],
-      consigne: `D'abord les <strong>parenthèses</strong>, puis les <strong>multiplications et divisions</strong>, enfin les <strong>additions et soustractions</strong>. Calcule sans te laisser piéger par l'ordre d'écriture ! ${regle}` },
+      consigne: `D'abord les <strong>parenthèses</strong>, puis les <strong>multiplications et les divisions</strong>, enfin les <strong>additions et les soustractions</strong>. Calcule sans te laisser piéger par l'ordre d'écriture ! ${regle}` },
     { jeu: '65-divis', gen: 'divis', titre: 'Les critères de divisibilité', classes: ['65'],
       consigne: `Divisible par 2, 5, 10 : regarde le chiffre des unités. Par 3 ou 9 : additionne les chiffres. Par 4 : regarde les deux derniers chiffres. ${regle}` },
     { jeu: '65-frac', gen: 'frac65', titre: 'Les fractions', classes: ['65'],
@@ -2056,7 +2057,7 @@ GEN.prio = (p) => {
   ];
   const M = modeles[F];
   return { enonce: `Calcule :<br><strong>${M.e} = ?</strong>`, saisie: { type: 'nombre', bonne: M.r, neg: M.r < 0 }, rep: fmtN(M.r), notion, court: M.e,
-    explication: `${M.x}<br>L'ordre : d'abord les <strong>parenthèses</strong>, puis les <strong>multiplications et divisions</strong>, enfin les <strong>additions et soustractions</strong> (de gauche à droite).` };
+    explication: `${M.x}<br>L'ordre : d'abord les <strong>parenthèses</strong>, puis les <strong>multiplications et les divisions</strong>, enfin les <strong>additions et les soustractions</strong> (de gauche à droite).` };
 };
 
 /* --- Les critères de divisibilité --- */
@@ -4944,6 +4945,275 @@ const SAVANTS = [
    0,
    3
   ]
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Christiaan Huygens",
+  "dates": "1629 – 1695",
+  "domaine": "Mesure du temps, astronomie",
+  "retenir": "A inventé l'horloge à pendule (1656), bien plus précise que les horloges d'avant ; a découvert l'anneau de Saturne.",
+  "voix": "homme",
+  "id": "huygens",
+  "partie": "grandeurs",
+  "apres": "ce-heure",
+  "titre": "Christiaan Huygens et l'horloge à pendule",
+  "questions": [
+   {
+    "q": "Qu'a inventé Christiaan Huygens en 1656 ?",
+    "r": "l'horloge à pendule",
+    "f": [
+     "le sablier",
+     "le cadran solaire"
+    ],
+    "e": "Huygens a inventé <strong>l'horloge à pendule</strong>, bien plus précise que les horloges d'avant."
+   },
+   {
+    "q": "Avant Huygens, de combien les horloges pouvaient-elles se tromper en un jour ?",
+    "r": "d'un quart d'heure",
+    "f": [
+     "d'une seconde",
+     "d'une semaine"
+    ],
+    "e": "Elles avançaient ou retardaient d'<strong>un quart d'heure</strong> par jour ; celles de Huygens, de quelques secondes."
+   },
+   {
+    "q": "Combien de minutes y a-t-il dans un quart d'heure ?",
+    "r": 15,
+    "u": "min",
+    "e": "Une heure, c'est 60 minutes ; un quart d'heure, c'est <strong>15 minutes</strong>."
+   },
+   {
+    "q": "Quelle planète Huygens a-t-il vue entourée d'un anneau ?",
+    "r": "Saturne",
+    "f": [
+     "Mars",
+     "Vénus"
+    ],
+    "e": "Huygens a compris que <strong>Saturne</strong> est entourée d'un anneau."
+   },
+   {
+    "q": "Dans quel pays vivait Huygens ?",
+    "r": "aux Pays-Bas",
+    "f": [
+     "en Italie",
+     "en Espagne"
+    ],
+    "e": "Huygens est né à La Haye, <strong>aux Pays-Bas</strong>."
+   },
+   {
+    "q": "Sur une horloge, la grande aiguille indique…",
+    "r": "les minutes",
+    "f": [
+     "les heures",
+     "les jours"
+    ],
+    "e": "La <strong>grande aiguille</strong> indique les minutes ; la petite aiguille indique les heures."
+   }
+  ],
+  "cours": [
+   2,
+   5
+  ],
+  "portrait": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Caspar_Netscher_-_Christiaan_Huygens%2C_the_astronomer%2C_1671.jpg/1280px-Caspar_Netscher_-_Christiaan_Huygens%2C_the_astronomer%2C_1671.jpg",
+   "leg": "Christiaan Huygens, portrait par Caspar Netscher, 1671"
+  },
+  "texte": "Je m'appelle Christiaan Huygens. Je suis né en 1629 à La Haye, aux Pays-Bas. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Adriaen_Hanneman_-_Constantijn_Huygens_and_his-five-children.png/1280px-Adriaen_Hanneman_-_Constantijn_Huygens_and_his-five-children.png | Constantijn Huygens et ses cinq enfants, tableau d'Adriaen Hanneman, 1640 : Christiaan est en haut à droite | 5] Mon père était poète, et conseiller des princes. Il recevait chez nous de grands savants, comme le philosophe René Descartes. Avec mon frère, j'ai appris les mathématiques, le dessin, la musique, et à fabriquer des objets de mes mains. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Marine_sandglass_MMM.jpg/1280px-Marine_sandglass_MMM.jpg | Un sablier de marine | enchaîné 10] À mon époque, on mesurait le temps avec des sabliers, des cadrans solaires ou des horloges à poids. Mais ces horloges n'étaient pas précises : elles avançaient ou retardaient d'un quart d'heure par jour ! [image: https://upload.wikimedia.org/wikipedia/commons/0/06/Huygens_clock.png | L'horloge à pendule de Huygens, dessin de son livre, 1673 | enchaîné 10] Je savais que Galilée avait étudié les pendules : un pendule met presque toujours le même temps pour faire un aller et retour. En 1656, j'ai eu l'idée de régler une horloge avec un pendule. Mon horloge ne se trompait plus que de quelques secondes par jour ! [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Christiaan_Huygens_Clock_and_Horologii_Oscillatorii.jpg/1280px-Christiaan_Huygens_Clock_and_Horologii_Oscillatorii.jpg | Une des premières horloges à pendule de Huygens, et son livre, musée Boerhaave, Leyde | enchaîné 10] Un horloger de La Haye a fabriqué mes horloges, et elles se sont répandues dans toute l'Europe. Pendant près de trois cents ans, les horloges à pendule ont été les plus précises du monde. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Drawing_of_one_of_Huygens_first_balance_springs%2C_attached_to_a_balance_wheel.jpg/1280px-Drawing_of_one_of_Huygens_first_balance_springs%2C_attached_to_a_balance_wheel.jpg | Le ressort spiral de Huygens, dessin de 1676 | enchaîné 10] Plus tard, j'ai imaginé un petit ressort en spirale, qui permet de fabriquer des montres de poche précises. [image: https://upload.wikimedia.org/wikipedia/commons/6/69/Huygens_Systema_Saturnium.jpg | Saturne et son anneau, dans le livre de Huygens, 1659 | enchaîné 10] J'étais aussi astronome. Avec une lunette que j'avais construite avec mon frère, j'ai découvert le plus gros satellite de la planète Saturne, Titan, et j'ai compris que Saturne est entourée d'un anneau. Le roi Louis XIV m'a ensuite invité à Paris, où j'ai travaillé pendant quinze ans. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Hofwijck_westkant.JPG/1280px-Hofwijck_westkant.JPG | Hofwijck, la maison de campagne de la famille Huygens, près de La Haye | enchaîné 10] Je suis rentré aux Pays-Bas, et j'ai passé mes dernières années dans la maison de campagne de mon père. Je suis mort à La Haye en 1695. [retour | 5]"
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Jean-Baptiste Delambre",
+  "dates": "1749 – 1822",
+  "domaine": "Mesure, astronomie",
+  "retenir": "A mesuré, avec Pierre Méchain, la distance de Dunkerque à Barcelone pour fixer la longueur du mètre (1792-1798).",
+  "voix": "homme",
+  "id": "delambre",
+  "partie": "grandeurs",
+  "apres": "ce-long",
+  "titre": "Jean-Baptiste Delambre et la naissance du mètre",
+  "questions": [
+   {
+    "q": "Quelle mesure Delambre a-t-il aidé à créer ?",
+    "r": "le mètre",
+    "f": [
+     "le litre",
+     "l'heure"
+    ],
+    "e": "Delambre a mesuré le méridien pour fixer la longueur du <strong>mètre</strong>."
+   },
+   {
+    "q": "Combien de centimètres y a-t-il dans un mètre ?",
+    "r": 100,
+    "u": "cm",
+    "e": "1 mètre = <strong>100 centimètres</strong>."
+   },
+   {
+    "q": "Entre quelles villes Delambre et Méchain ont-ils mesuré la distance ?",
+    "r": "Dunkerque et Barcelone",
+    "f": [
+     "Paris et Lyon",
+     "Brest et Strasbourg"
+    ],
+    "e": "Ils ont mesuré la distance entre <strong>Dunkerque et Barcelone</strong>."
+   },
+   {
+    "q": "Avant le mètre, les mesures de longueur…",
+    "r": "changeaient d'une ville à l'autre",
+    "f": [
+     "étaient les mêmes partout",
+     "n'existaient pas"
+    ],
+    "e": "Les mesures <strong>changeaient d'une ville à l'autre</strong> : le mètre a mis tout le monde d'accord."
+   },
+   {
+    "q": "Combien de mètres y a-t-il dans un kilomètre ?",
+    "r": 1000,
+    "u": "m",
+    "e": "1 kilomètre = <strong>1 000 mètres</strong>."
+   }
+  ],
+  "cours": [
+   1,
+   4
+  ],
+  "portrait": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Delambre_-_from_the_original_by_Boilly_in_the_possession_of_Delambre%27s_family_at_Amiens_-_engraved_by_B._Holl._LCCN2004679001.jpg/1280px-Delambre_-_from_the_original_by_Boilly_in_the_possession_of_Delambre%27s_family_at_Amiens_-_engraved_by_B._Holl._LCCN2004679001.jpg",
+   "leg": "Jean-Baptiste Delambre, gravure d'après un portrait de Louis-Léopold Boilly"
+  },
+  "texte": "Je m'appelle Jean-Baptiste Delambre. Je suis né en 1749 à Amiens, en Picardie. Ma famille n'était pas riche, mais j'adorais apprendre. J'ai d'abord été professeur, puis je me suis passionné pour l'astronomie, que j'ai apprise avec un grand astronome, Jérôme de Lalande. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Dunkerque_beffroi_de_l%27%C3%A9glise_de_Saint-Eloi_en_2020.jpg/1280px-Dunkerque_beffroi_de_l%27%C3%A9glise_de_Saint-Eloi_en_2020.jpg | Le beffroi de Dunkerque, d'où est partie la mesure de Delambre | 5] Avant la Révolution, chaque région de France avait ses propres mesures : des pieds, des pouces, des aunes, des toises, et elles changeaient d'une ville à l'autre ! Pour tout simplifier, les savants ont décidé de créer une seule mesure de longueur pour tout le monde : le mètre. Il devait être égal à une partie précise du tour de la Terre. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Cercle_r%C3%A9p%C3%A9titeur_azimutal.jpg/1280px-Cercle_r%C3%A9p%C3%A9titeur_azimutal.jpg | Le cercle répétiteur, l'instrument qui mesure les angles, dessin de 1807 | enchaîné 10] En 1792, avec mon collègue Pierre Méchain, nous sommes partis mesurer la distance entre Dunkerque et Barcelone. Moi, je me suis chargé du nord, de Dunkerque à Rodez ; Méchain s'est chargé du sud. Nous montions en haut des clochers et des collines, et nous mesurions les angles entre ces points avec cet instrument. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Illustrations_de_Base_du_syst%C3%A8me_m%C3%A9trique_d%C3%A9cimal_-_%28Non_identifi%C3%A9%29_%3B_M%C3%A9chain%2C_Delambre%2C_aut._de_texte_-_btv1b26001383_%2801_of_10%29.jpg/1280px-Illustrations_de_Base_du_syst%C3%A8me_m%C3%A9trique_d%C3%A9cimal_-_%28Non_identifi%C3%A9%29_%3B_M%C3%A9chain%2C_Delambre%2C_aut._de_texte_-_btv1b26001383_%2801_of_10%29.jpg | Une planche du livre de Méchain et Delambre sur le mètre, 1806 | enchaîné 10] En reliant ces points, on dessine une longue chaîne de triangles. Avec les angles, et une seule longueur mesurée avec des règles posées bout à bout, on peut calculer toutes les distances : c'est la triangulation. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Cathedral_of_Our_Lady_of_Rodez_13.jpg/1280px-Cathedral_of_Our_Lady_of_Rodez_13.jpg | Le clocher de la cathédrale de Rodez, où se sont rejointes les deux mesures | enchaîné 10] C'était l'époque de la Révolution. Des habitants méfiants m'ont pris pour un espion, et ils m'ont même arrêté ! Il nous a fallu six ans de travail. Nos deux mesures se sont rejointes à Rodez en 1798. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Le_m%C3%A8tre_en_marbre_de_la_rue_Vaugirard_%C3%A0_Paris.jpg/1280px-Le_m%C3%A8tre_en_marbre_de_la_rue_Vaugirard_%C3%A0_Paris.jpg | Un mètre gravé dans le marbre, rue de Vaugirard, à Paris | enchaîné 10] Grâce à nos mesures, on a fabriqué un mètre en platine, le modèle officiel. Pour que chacun puisse vérifier ses règles, on a même installé des mètres en marbre dans les rues de Paris. [image: https://upload.wikimedia.org/wikipedia/commons/b/bc/M%C3%A8tre_%C3%A9talon_%2836%2C_rue_de_Vaugirard%2C_Paris%29.jpg | Le mètre de la rue de Vaugirard, à Paris, encore visible aujourd'hui | enchaîné 10] Le mètre a ensuite été adopté dans presque le monde entier. Ses unités vont de dix en dix : le millimètre, le centimètre, le décimètre, le mètre, et le kilomètre, qui vaut mille mètres. Je suis mort à Paris en 1822. [retour | 5]"
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Albrecht Dürer",
+  "dates": "1471 – 1528",
+  "domaine": "Géométrie, dessin",
+  "retenir": "Peintre et graveur, a écrit en 1525 un livre pour apprendre à tracer les figures à la règle et au compas.",
+  "voix": "homme",
+  "id": "durer",
+  "partie": "geometrie",
+  "apres": "ce-cercle",
+  "titre": "Albrecht Dürer, la règle et le compas",
+  "questions": [
+   {
+    "q": "Avec quels instruments Dürer apprenait-il à tracer les figures ?",
+    "r": "un compas et une règle",
+    "f": [
+     "un pinceau et une gomme",
+     "une loupe et une balance"
+    ],
+    "e": "Dürer traçait les figures avec <strong>un compas et une règle</strong>."
+   },
+   {
+    "q": "Quel instrument sert à tracer un cercle ?",
+    "r": "le compas",
+    "f": [
+     "l'équerre",
+     "la règle"
+    ],
+    "e": "On trace un cercle avec <strong>le compas</strong>."
+   },
+   {
+    "q": "Quel était le métier d'Albrecht Dürer ?",
+    "r": "peintre et graveur",
+    "f": [
+     "boulanger",
+     "marin"
+    ],
+    "e": "Dürer était <strong>peintre et graveur</strong>, et il aimait la géométrie."
+   },
+   {
+    "q": "Si l'on plie une figure le long de son axe de symétrie…",
+    "r": "les deux moitiés se superposent",
+    "f": [
+     "la figure disparaît",
+     "les deux moitiés sont différentes"
+    ],
+    "e": "Le long d'un axe de symétrie, <strong>les deux moitiés se superposent</strong> exactement."
+   },
+   {
+    "q": "Dans le carré magique de Dürer, chaque ligne et chaque colonne donnent…",
+    "r": "la même somme",
+    "f": [
+     "des sommes différentes",
+     "toujours zéro"
+    ],
+    "e": "Dans un carré magique, chaque ligne, chaque colonne et chaque diagonale donnent <strong>la même somme</strong> (34 chez Dürer)."
+   }
+  ],
+  "cours": [
+   1,
+   3
+  ],
+  "portrait": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Albrecht_D%C3%BCrer_-_1500_self-portrait_%28High_resolution_and_detail%29.jpg/1280px-Albrecht_D%C3%BCrer_-_1500_self-portrait_%28High_resolution_and_detail%29.jpg",
+   "leg": "Autoportrait d'Albrecht Dürer, 1500, Alte Pinakothek, Munich"
+  },
+  "texte": "Je m'appelle Albrecht Dürer. Je suis né en 1471 à Nuremberg, en Allemagne. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Durer-self-portrait-at-the-age-of-thirteen.jpg/1280px-Durer-self-portrait-at-the-age-of-thirteen.jpg | Autoportrait de Dürer à treize ans, dessin de 1484, Albertina, Vienne | 5] Mon père était orfèvre. Il m'a appris à travailler l'or, mais moi, je voulais dessiner. À treize ans, j'ai fait mon propre portrait, en me regardant dans un miroir. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/N%C3%BCrnberg_D%C3%BCrer-Haus_01.jpg/1280px-N%C3%BCrnberg_D%C3%BCrer-Haus_01.jpg | La maison de Dürer à Nuremberg | enchaîné 10] Je suis devenu peintre et graveur. J'ai voyagé en Italie, où j'ai découvert que les peintres se servaient de la géométrie pour dessiner juste. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Albrecht_D%C3%BCrer_-_Melencolia_I_-_Google_Art_Project_%28427760%29.jpg/1280px-Albrecht_D%C3%BCrer_-_Melencolia_I_-_Google_Art_Project_%28427760%29.jpg | Melencolia I, gravure de Dürer, 1514 | enchaîné 10] Dans mes gravures, j'ai placé des objets de géométrie : un compas, une sphère, un grand solide aux faces taillées, et même un carré magique, où chaque ligne, chaque colonne et chaque diagonale donnent la même somme : trente-quatre. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Duerer_Underweysung_der_Messung_005.jpg/1280px-Duerer_Underweysung_der_Messung_005.jpg | Le livre de Dürer sur la mesure avec le compas et la règle, 1525 | enchaîné 10] En 1525, j'ai écrit un livre pour apprendre aux artisans à tracer des figures avec un compas et une règle : des cercles, des triangles, des carrés, des étoiles. C'était l'un des premiers livres de géométrie écrits en allemand, et non en latin. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Duerer_Underweysung_der_Messung_063.jpg/1280px-Duerer_Underweysung_der_Messung_063.jpg | Des figures tracées au compas, dans le livre de Dürer, 1525 | enchaîné 10] Avec seulement un compas et une règle, on peut tracer des figures magnifiques et bien régulières : des rosaces, des pavages, des hexagones. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/IIllustration_from_D%C3%BCrers_Vier_Bucher_von_Menslicher_Proportion%2C_Nuremberg%2C_1528_MET_DP816818.jpg/1280px-IIllustration_from_D%C3%BCrers_Vier_Bucher_von_Menslicher_Proportion%2C_Nuremberg%2C_1528_MET_DP816818.jpg | Le corps humain mesuré, dans le livre de Dürer sur les proportions, 1528 | enchaîné 10] J'ai aussi mesuré le corps humain. Il a un axe de symétrie : la moitié gauche et la moitié droite se ressemblent, comme dans un miroir. [image: https://upload.wikimedia.org/wikipedia/commons/1/1a/D%C3%BCrer_-_Man_Drawing_a_Lute.jpg | Un appareil pour dessiner en perspective, gravure de Dürer, 1525 | enchaîné 10] J'ai même montré comment dessiner un objet en relief sur une feuille plate, grâce à un cadre et à un fil tendu. Je suis mort à Nuremberg en 1528. [retour | 5]"
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Gaspard Monge",
+  "dates": "1746 – 1818",
+  "domaine": "Géométrie",
+  "retenir": "A inventé la géométrie descriptive : dessiner un objet en vue de face et en vue de dessus ; a fondé l'École polytechnique.",
+  "voix": "homme",
+  "id": "monge",
+  "partie": "geometrie",
+  "apres": "ce-solides",
+  "titre": "Gaspard Monge dessine les solides",
+  "questions": [
+   {
+    "q": "Quelle méthode Gaspard Monge a-t-il inventée ?",
+    "r": "dessiner un objet vu de face et vu de dessus",
+    "f": [
+     "compter avec des jetons",
+     "mesurer le tour de la Terre"
+    ],
+    "e": "Monge dessinait les objets <strong>vus de face et vus de dessus</strong> : c'est la géométrie descriptive."
+   },
+   {
+    "q": "Combien de faces a un cube ?",
+    "r": 6,
+    "u": "faces",
+    "e": "Un cube a <strong>6 faces</strong>, toutes des carrés."
+   },
+   {
+    "q": "Quelle grande école Monge a-t-il fondée ?",
+    "r": "l'École polytechnique",
+    "f": [
+     "la Sorbonne",
+     "l'école maternelle"
+    ],
+    "e": "Monge a fondé <strong>l'École polytechnique</strong>, pour former les ingénieurs."
+   },
+   {
+    "q": "Qu'a dessiné Monge à seize ans ?",
+    "r": "le plan de sa ville",
+    "f": [
+     "un château fort",
+     "une carte du ciel"
+    ],
+    "e": "À seize ans, il a dessiné <strong>le plan de Beaune</strong>, sa ville."
+   },
+   {
+    "q": "Un solide dont les 6 faces sont des carrés s'appelle…",
+    "r": "un cube",
+    "f": [
+     "une pyramide",
+     "un cylindre"
+    ],
+    "e": "Un solide à 6 faces carrées est <strong>un cube</strong>."
+   }
+  ],
+  "cours": [
+   1,
+   4
+  ],
+  "portrait": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Jean-Baptiste_Mauzaisse_%E2%80%93_Gaspard_Monge%2C_Comte_de_Peluse_%281746-1818%29_Ch%C3%A2teau_de_Versailles.png/1280px-Jean-Baptiste_Mauzaisse_%E2%80%93_Gaspard_Monge%2C_Comte_de_Peluse_%281746-1818%29_Ch%C3%A2teau_de_Versailles.png",
+   "leg": "Gaspard Monge, portrait par Jean-Baptiste Mauzaisse, château de Versailles"
+  },
+  "texte": "Je m'appelle Gaspard Monge. Je suis né en 1746 à Beaune, en Bourgogne. Mon père était marchand. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Place_Monge%2C_Beaune_-_statue_of_Gaspard_Monge_%2834825505793%29.jpg/1280px-Place_Monge%2C_Beaune_-_statue_of_Gaspard_Monge_%2834825505793%29.jpg | La statue de Gaspard Monge à Beaune, sa ville natale | 5] Enfant, j'adorais fabriquer et dessiner. À seize ans, j'ai dessiné un grand plan de ma ville, en mesurant tout moi-même. Ce plan a été remarqué, et on m'a fait entrer à l'École du génie de Mézières, qui formait les officiers ingénieurs. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/EcoleGenieMezieresDetail.jpg/1280px-EcoleGenieMezieresDetail.jpg | L'ancienne École du génie de Mézières, dans les Ardennes | enchaîné 10] Les ingénieurs devaient représenter des forteresses, des murs et des bâtiments en relief, sur des feuilles toutes plates. C'était difficile, et les calculs étaient très longs. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Monge_-_G%C3%A9om%C3%A9trie_descriptive%2C_1799.djvu/page163-1280px-Monge_-_G%C3%A9om%C3%A9trie_descriptive%2C_1799.djvu.jpg | Une planche du livre de Monge, Géométrie descriptive, 1799 | enchaîné 10] J'ai trouvé une méthode : on dessine l'objet vu de face, et vu de dessus, l'un au-dessous de l'autre. Avec ces deux vues, on connaît toutes les mesures du solide. C'est la géométrie descriptive. Pendant longtemps, elle est restée un secret de l'armée ! [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Entr%C3%A9e_Ecole_polytechnique.JPG/1280px-Entr%C3%A9e_Ecole_polytechnique.JPG | L'ancienne entrée de l'École polytechnique, à Paris | enchaîné 10] Pendant la Révolution, j'ai fondé avec d'autres savants l'École polytechnique, pour former les ingénieurs. J'y ai enseigné ma méthode à des centaines d'élèves. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Gaspard_Monge_par_Andr%C3%A9_Dutertre.jpg/1280px-Gaspard_Monge_par_Andr%C3%A9_Dutertre.jpg | Gaspard Monge pendant l'expédition d'Égypte, dessin d'André Dutertre | enchaîné 10] J'ai accompagné le général Bonaparte en Égypte, avec de nombreux savants, pour étudier ce pays et ses monuments. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Tombeau_de_Gaspard_Monge_%281746%E2%80%931818%29_2.jpg/1280px-Tombeau_de_Gaspard_Monge_%281746%E2%80%931818%29_2.jpg | Le tombeau de Gaspard Monge, au Panthéon, à Paris | enchaîné 10] Je suis mort à Paris en 1818. Aujourd'hui encore, les architectes et les ingénieurs dessinent leurs objets en vue de face et en vue de dessus. [retour | 5]"
  },
  {
   "niveau": "CM1 – CM2",
