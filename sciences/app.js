@@ -1,4 +1,4 @@
-/* MNEMOSCIENCES v18 — app.js (assemblé) */
+/* MNEMOSCIENCES v19 — app.js (assemblé) */
 /* ============================================================
    MNEMOSCIENCES — programme de l'application
    Les sciences à travers la mémoire, du CE1 à la 3e.
@@ -26,8 +26,9 @@
    v15 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation, fiche du joueur, scores).
    v16 : le pavé devient une petite calculatrice (+ − × ÷, =, C), comme dans MNEMOMATHS.
    v17 : nouvelle adresse : mnemeducation.fr/sciences (le portail MNEMÉDUCATION).
-   v18 : mentions légales et contact de MNEMÉDUCATION (contact@mnemeducation.fr), case d'accord de l'adulte à la création du compte. */
-const APP_VERSION = 'v18';
+   v18 : mentions légales et contact de MNEMÉDUCATION (contact@mnemeducation.fr), case d'accord de l'adulte à la création du compte. 
+   v19 : les diaporamas des savants (bouton 🎬 en haut) : la liste par niveau et le film (Galilée), avec le rideau noir qui s'ouvre et se referme, comme dans Mnemart. */
+const APP_VERSION = 'v19';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -5270,3 +5271,312 @@ function faisLeCalcul(inp) {
 function touchesCalculatrice(h, neg) {
   return ['7', '8', '9', '÷', '4', '5', '6', '×', '1', '2', '3', '−', '0', ',', '⌫', '+', 'C', ...(neg ? ['±'] : []), ...(h ? ['h'] : []), '='];
 }
+/* ------------------------------------------------------------
+   LES DIAPORAMAS DES SAVANTS — la liste (MNEMOSCIENCES)
+   Chaque savant : niveau, nom, dates, domaine, l'essentiel à retenir (liste validée par Stéphane le 2 décembre 2026).
+   « texte » n'existe que pour les diaporamas déjà écrits ; les autres apparaissent comme « bientôt ».
+   Le texte s'écrit comme les bios de Mnemart : [image: lien | légende | durée], [retour | 5] pour revenir au portrait.
+   ------------------------------------------------------------ */
+const SAVANTS = [
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Antoni van Leeuwenhoek",
+  "dates": "1632 – 1723",
+  "domaine": "Biologie",
+  "retenir": "A fabriqué ses propres microscopes et a été le premier à voir des bactéries et des « animalcules » dans une goutte d'eau.",
+  "voix": "homme"
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Carl von Linné",
+  "dates": "1707 – 1778",
+  "domaine": "Classification",
+  "retenir": "A donné à chaque espèce un nom en deux mots latins, comme Homo sapiens.",
+  "voix": "homme"
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Benjamin Franklin",
+  "dates": "1706 – 1790",
+  "domaine": "Électricité",
+  "retenir": "A montré que la foudre est de l'électricité et inventé le paratonnerre.",
+  "voix": "homme"
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Louis Pasteur",
+  "dates": "1822 – 1895",
+  "domaine": "Microbiologie",
+  "retenir": "A montré que les microbes causent des maladies ; pasteurisation ; vaccin contre la rage.",
+  "voix": "homme"
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Nicolas Copernic",
+  "dates": "1473 – 1543",
+  "domaine": "Astronomie",
+  "retenir": "A proposé que la Terre tourne autour du Soleil, et non l'inverse.",
+  "voix": "homme"
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Galilée",
+  "dates": "1564 – 1642",
+  "domaine": "Astronomie, physique",
+  "retenir": "Avec sa lunette (1609-1610), a découvert les satellites de Jupiter et les montagnes de la Lune.",
+  "voix": "homme",
+  "texte": "Je suis né à Pise, en Italie, en 1564. Mon père était musicien, et il voulait que je devienne médecin. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Piazza_dei_Miracoli_%28Pisa%29_2023.jpg/1280px-Piazza_dei_Miracoli_%28Pisa%29_2023.jpg | La cathédrale et la tour penchée, Pise | 5]J'ai donc commencé des études de médecine à l'université de Pise. Mais ce sont les mathématiques qui me passionnaient, et je suis devenu professeur de mathématiques. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Pisa_cathedral_-_Galileo_lamp.jpg/1280px-Pisa_cathedral_-_Galileo_lamp.jpg | La lampe dite « de Galilée », cathédrale de Pise | enchaîné 10]J'ai étudié le mouvement des pendules. Qu'il se balance un peu ou beaucoup, un pendule met presque le même temps pour faire un aller et retour. Cette découverte a servi, plus tard, à fabriquer des horloges précises. [image: https://upload.wikimedia.org/wikipedia/commons/e/e7/Bertini_fresco_of_Galileo_Galilei_and_Doge_of_Venice.jpg | Galilée montre sa lunette au doge de Venise, fresque de Giuseppe Bertini, 1858 | enchaîné 10]En 1609, j'enseignais à Padoue, près de Venise. J'ai entendu parler d'un instrument venu de Hollande, qui permettait de voir de loin. Je l'ai fabriqué moi-même, en beaucoup plus puissant, et je l'ai présenté aux dirigeants de Venise. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Galilei_telescopes%2C_Museo_Galileo%2C_Florence%2C_Inv._242%2C_2428%2C_224088.jpg/1280px-Galilei_telescopes%2C_Museo_Galileo%2C_Florence%2C_Inv._242%2C_2428%2C_224088.jpg | Les lunettes de Galilée, Musée Galilée, Florence | enchaîné 10]Puis j'ai fait ce que personne n'avait encore fait : j'ai tourné ma lunette vers le ciel. [image: https://upload.wikimedia.org/wikipedia/commons/7/7a/Galileo_moon_phases.jpg | La Lune dessinée par Galilée, 1609 | enchaîné 10]J'ai vu que la Lune n'était pas lisse : elle a des montagnes et des creux, comme la Terre. [image: https://upload.wikimedia.org/wikipedia/commons/0/06/Galileo_Galilei_%281564_-_1642%29_-_A_di_7_di_Gennaio_1610_Giove_-_Manuscript_of_observations_of_Jupiter_and_its_satellites%2C_January_1610.jpg | Les notes de Galilée sur Jupiter et ses satellites, janvier 1610 | enchaîné 10]En janvier 1610, j'ai observé quatre petits points lumineux qui tournaient autour de la planète Jupiter : ce sont ses satellites. J'ai raconté toutes ces découvertes dans un petit livre, *Le Messager des étoiles*. [image: https://upload.wikimedia.org/wikipedia/commons/d/d0/Sidereus_Nuncius_Medicean_Stars.jpg | Les satellites de Jupiter, dans « Le Messager des étoiles », 1610 | enchaîné 10]Mes observations donnaient raison à l'astronome Copernic : la Terre n'est pas au centre du monde. Elle tourne sur elle-même, et autour du Soleil, comme les autres planètes. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Galileo_facing_the_Roman_Inquisition.jpg/1280px-Galileo_facing_the_Roman_Inquisition.jpg | Galilée devant l'Inquisition romaine, tableau de Cristiano Banti, 1857 | enchaîné 10]Mais l'Église enseignait que la Terre était immobile, au centre de tout. En 1633, j'ai été jugé à Rome. J'ai dû déclarer, à genoux, que je m'étais trompé, et j'ai été condamné à ne plus jamais sortir de ma maison, près de Florence. Là, même devenu aveugle, j'ai continué à travailler et à écrire. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Tomb_of_Galileo_Galilei%2C_Santa_Croce%2C_Florence%2C_224128.jpg/1280px-Tomb_of_Galileo_Galilei%2C_Santa_Croce%2C_Florence%2C_224128.jpg | Le tombeau de Galilée, basilique Santa Croce, Florence | enchaîné 10]Je suis mort près de Florence en 1642. [retour | 5]",
+  "portrait": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Justus_Sustermans_-_Portrait_of_Galileo_Galilei%2C_1636.jpg/1280px-Justus_Sustermans_-_Portrait_of_Galileo_Galilei%2C_1636.jpg",
+   "leg": "Galilée, portrait par Justus Sustermans, 1636"
+  }
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "William Harvey",
+  "dates": "1578 – 1657",
+  "domaine": "Médecine",
+  "retenir": "A montré en 1628 que le cœur fait circuler le sang dans tout le corps.",
+  "voix": "homme"
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Alessandro Volta",
+  "dates": "1745 – 1827",
+  "domaine": "Électricité",
+  "retenir": "A inventé la pile électrique en 1800 ; le volt porte son nom.",
+  "voix": "homme"
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Ibn al-Haytham",
+  "dates": "vers 965 – vers 1040",
+  "domaine": "Optique",
+  "retenir": "A expliqué la vision et la lumière par l'expérience, avec la chambre noire.",
+  "voix": "homme"
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Antoine Lavoisier",
+  "dates": "1743 – 1794",
+  "domaine": "Chimie",
+  "retenir": "« Rien ne se perd, rien ne se crée, tout se transforme » ; a nommé l'oxygène et l'hydrogène.",
+  "voix": "homme"
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Charles Darwin",
+  "dates": "1809 – 1882",
+  "domaine": "Biologie",
+  "retenir": "L'Origine des espèces (1859) : les espèces se transforment au fil du temps.",
+  "voix": "homme"
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Alfred Wegener",
+  "dates": "1880 – 1930",
+  "domaine": "Géologie",
+  "retenir": "A proposé en 1912 que les continents se déplacent.",
+  "voix": "homme"
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Isaac Newton",
+  "dates": "1643 – 1727",
+  "domaine": "Physique",
+  "retenir": "A expliqué la gravitation (1687) et montré que la lumière blanche contient toutes les couleurs.",
+  "voix": "homme"
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Dmitri Mendeleïev",
+  "dates": "1834 – 1907",
+  "domaine": "Chimie",
+  "retenir": "A rangé les éléments chimiques en tableau (1869) en laissant des cases vides pour ceux qu'on ne connaissait pas encore.",
+  "voix": "homme"
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Marie Curie",
+  "dates": "1867 – 1934",
+  "domaine": "Physique, chimie",
+  "retenir": "A découvert le polonium et le radium ; deux prix Nobel (physique 1903, chimie 1911).",
+  "voix": "femme"
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Gregor Mendel",
+  "dates": "1822 – 1884",
+  "domaine": "Génétique",
+  "retenir": "A découvert les lois de l'hérédité en croisant des petits pois (1865).",
+  "voix": "homme"
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Edward Jenner",
+  "dates": "1749 – 1823",
+  "domaine": "Médecine",
+  "retenir": "Premier vaccin, contre la variole, en 1796, grâce à la « vaccine » des vaches, qui a donné le mot « vaccin ».",
+  "voix": "homme"
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Michael Faraday",
+  "dates": "1791 – 1867",
+  "domaine": "Électricité",
+  "retenir": "A découvert comment produire du courant avec un aimant qui bouge (1831) : le principe des centrales.",
+  "voix": "homme"
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Albert Einstein",
+  "dates": "1879 – 1955",
+  "domaine": "Physique",
+  "retenir": "Théorie de la relativité, E = mc² ; prix Nobel 1921 pour son explication de l'effet photoélectrique.",
+  "voix": "homme"
+ }
+];
+/* ============================================================
+   LES DIAPORAMAS DES SAVANTS (bouton 🎬 du bandeau, comme dans Mnemart)
+   Pourquoi : la mémoire, ce n'est pas seulement celle des leçons ; c'est aussi celle de l'histoire des sciences.
+   Chaque savant raconte sa vie à la première personne, en images, comme les artistes de Mnemart.
+   - 🎬 ouvre la liste des diaporamas, rangée par niveau (onglets CE1 – CE2 … 4e – 3e) ;
+   - un diaporama s'ouvre comme dans Mnemart : un rideau noir avec le nom et les dates, qui s'ouvre en fondu,
+     puis le portrait, les images qui changent au fil du récit, le texte qui se surligne à mesure que la voix lit,
+     et le rideau qui se referme à la fin.
+   Le texte suit l'écriture des bios de Mnemart : [image: lien | légende | durée] et [retour | 5].
+   ============================================================ */
+const DIAPO_NIVEAUX = ['CE1 – CE2', 'CM1 – CM2', '6e – 5e', '4e – 3e'];
+let diapoOnglet = null;
+const diapoFilm = { sid: 0, actif: false, pause: false, i: 0, morceaux: [], savant: null, minuteurs: [] };
+
+/* la page Wikimedia Commons d'une image (pour les crédits), retrouvée à partir de son adresse */
+function diapoPageCommons(src) {
+  const m = String(src).split('?')[0].match(/\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/]+)/);
+  return m ? `https://commons.wikimedia.org/wiki/File:${m[1]}` : '';
+}
+/* découpe le texte en morceaux : chaque morceau = une image (ou le portrait) et la phrase dite pendant qu'elle est affichée */
+function diapoDecoupe(sav) {
+  const portrait = sav.portrait || { src: '', leg: '' };
+  const morceaux = []; let img = portrait;
+  String(sav.texte || '').split(/(\[(?:image|retour)[^\]]*\])/).forEach((m) => {
+    if (!m.trim()) return;
+    const im = m.match(/^\[image:\s*([^|]+)\|\s*([^|\]]+)/);
+    if (im) { img = { src: im[1].trim(), leg: im[2].trim() }; return; }
+    if (/^\[retour/.test(m)) { img = portrait; return; }
+    morceaux.push({ img, texte: m.trim() });
+  });
+  return morceaux;
+}
+
+/* ---------- la liste ---------- */
+function diapoConstruitListe() {
+  if ($('diapo-picker')) return;
+  document.body.insertAdjacentHTML('beforeend', `
+    <div id="diapo-picker" class="diapo-picker hidden" role="dialog" aria-modal="true" aria-label="Diaporamas des savants">
+      <div class="diapo-card">
+        <div class="diapo-head"><h2>🎬 Diaporamas</h2><button type="button" class="diapo-x" id="diapo-close" aria-label="Fermer" title="Fermer">✕</button></div>
+        <p class="diapo-intro">Les savants qui ont fait avancer la science racontent leur vie, en images. Choisissez un niveau, puis un savant.</p>
+        <div class="diapo-tabs" role="tablist">${DIAPO_NIVEAUX.map((n) => `<button type="button" class="diapo-tab" data-n="${n}" role="tab">${n}</button>`).join('')}</div>
+        <div class="diapo-list" id="diapo-list"></div>
+      </div>
+    </div>
+    <div id="diapo-film" class="diapo-film hidden" role="dialog" aria-modal="true" aria-label="Diaporama">
+      <button type="button" class="diapo-x diapo-film-x" id="diapo-film-close" aria-label="Fermer" title="Fermer">✕</button>
+      <div class="diapo-rideau" id="diapo-rideau"><div class="diapo-rideau-titre" id="diapo-rideau-titre"></div><div class="diapo-rideau-sous" id="diapo-rideau-sous"></div></div>
+      <div class="diapo-col diapo-col-portrait"><img id="diapo-portrait" alt="" /><p class="diapo-nom" id="diapo-nom"></p></div>
+      <div class="diapo-col diapo-col-image"><div class="diapo-images" id="diapo-images"></div><p class="diapo-legende" id="diapo-legende"></p><a class="diapo-credit" id="diapo-credit" href="#" target="_blank" rel="noopener">crédits de l'image</a></div>
+      <div class="diapo-col diapo-col-texte"><div class="diapo-texte" id="diapo-texte"></div>
+        <div class="diapo-boutons"><button type="button" id="diapo-pause" class="diapo-btn">⏸ Pause</button><button type="button" id="diapo-debut" class="diapo-btn">⟲ Recommencer</button></div></div>
+    </div>`);
+  $('diapo-close').addEventListener('click', () => $('diapo-picker').classList.add('hidden'));
+  $('diapo-picker').addEventListener('click', (e) => { if (e.target.id === 'diapo-picker') $('diapo-picker').classList.add('hidden'); });
+  document.querySelectorAll('.diapo-tab').forEach((t) => t.addEventListener('click', () => { diapoOnglet = t.dataset.n; diapoRemplit(); }));
+  $('diapo-film-close').addEventListener('click', diapoFerme);
+  $('diapo-pause').addEventListener('click', diapoPause);
+  $('diapo-debut').addEventListener('click', () => diapoLance(diapoFilm.savant));
+}
+function diapoRemplit() {
+  document.querySelectorAll('.diapo-tab').forEach((t) => t.classList.toggle('on', t.dataset.n === diapoOnglet));
+  const L = SAVANTS.filter((s) => s.niveau === diapoOnglet);
+  $('diapo-list').innerHTML = L.map((s, k) => `<button type="button" class="diapo-item${s.texte ? '' : ' bientot'}" data-k="${SAVANTS.indexOf(s)}"${s.texte ? '' : ' disabled'}>
+      <span class="nm">${esc(s.nom)} <span class="dt">${esc(s.dates)}</span><small>${esc(s.domaine)} — ${esc(s.retenir)}</small></span>
+      <span class="go">${s.texte ? '▶ Voir' : 'bientôt'}</span></button>`).join('') || '<p class="diapo-vide">Aucun diaporama pour ce niveau.</p>';
+  $('diapo-list').querySelectorAll('.diapo-item:not(.bientot)').forEach((b) => b.addEventListener('click', () => { $('diapo-picker').classList.add('hidden'); diapoLance(SAVANTS[+b.dataset.k]); }));
+}
+function diapoOuvreListe() {
+  diapoConstruitListe();
+  if (!diapoOnglet) { const avec = SAVANTS.find((s) => s.texte); diapoOnglet = avec ? avec.niveau : DIAPO_NIVEAUX[0]; }
+  diapoRemplit();
+  $('diapo-picker').classList.remove('hidden');
+}
+
+/* ---------- le film ---------- */
+function diapoMinuteur(f, ms) { diapoFilm.minuteurs.push(setTimeout(f, ms)); }
+function diapoStop() { diapoFilm.minuteurs.forEach(clearTimeout); diapoFilm.minuteurs = []; if ('speechSynthesis' in window) speechSynthesis.cancel(); }
+function diapoMontre(img) {
+  const box = $('diapo-images');
+  let el = [...box.children].find((e) => e.dataset.src === img.src);
+  if (!el && img.src) { el = new Image(); el.alt = ''; el.dataset.src = img.src; el.src = img.src; box.appendChild(el); }
+  [...box.children].forEach((e) => e.classList.toggle('on', e === el));
+  $('diapo-legende').textContent = img.leg || '';
+  const page = diapoPageCommons(img.src);
+  $('diapo-credit').classList.toggle('hidden', !page); if (page) $('diapo-credit').href = page;
+}
+function diapoLance(sav) {
+  if (!sav) return;
+  diapoConstruitListe(); diapoStop();
+  diapoFilm.sid += 1;
+  Object.assign(diapoFilm, { actif: true, pause: false, i: 0, savant: sav, morceaux: diapoDecoupe(sav) });
+  $('diapo-images').innerHTML = '';
+  $('diapo-portrait').src = (sav.portrait && sav.portrait.src) || '';
+  $('diapo-nom').innerHTML = `${esc(sav.nom)}<small>${esc(sav.dates)}</small>`;
+  $('diapo-texte').innerHTML = diapoFilm.morceaux.map((m, k) => `<span class="diapo-phrase" data-k="${k}">${esc(m.texte).replace(/\*([^*]+)\*/g, '<em>$1</em>')} </span>`).join('');
+  $('diapo-pause').textContent = '⏸ Pause';
+  /* le rideau : nom et dates sur fond noir, puis il s'ouvre en fondu (comme les films de Mnemart) */
+  const r = $('diapo-rideau');
+  $('diapo-rideau-titre').textContent = sav.nom; $('diapo-rideau-sous').textContent = sav.dates;
+  r.style.transition = 'none'; r.classList.add('on'); void r.offsetWidth; r.style.transition = '';
+  $('diapo-film').classList.remove('hidden');
+  diapoMontre(diapoFilm.morceaux[0] ? diapoFilm.morceaux[0].img : sav.portrait || {});
+  diapoMinuteur(() => r.classList.remove('on'), 3500);
+  diapoMinuteur(() => diapoDit(0), 4900);
+}
+function diapoDit(k) {
+  if (!diapoFilm.actif || diapoFilm.pause) return;
+  diapoFilm.i = k;
+  if (k >= diapoFilm.morceaux.length) {   /* la fin : retour au portrait, puis le rideau se referme */
+    diapoMontre(diapoFilm.savant.portrait || {});
+    document.querySelectorAll('.diapo-phrase').forEach((p) => p.classList.remove('lue'));
+    diapoMinuteur(() => { $('diapo-rideau-titre').textContent = ''; $('diapo-rideau-sous').textContent = ''; $('diapo-rideau').classList.add('on'); }, 2500);
+    return;
+  }
+  const m = diapoFilm.morceaux[k];
+  diapoMontre(m.img);
+  document.querySelectorAll('.diapo-phrase').forEach((p) => p.classList.toggle('lue', +p.dataset.k === k));
+  const cur = document.querySelector(`.diapo-phrase[data-k="${k}"]`);
+  if (cur) cur.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  const suite = () => diapoMinuteur(() => diapoDit(k + 1), 900);
+  if (!volumeLevel || !('speechSynthesis' in window)) { diapoMinuteur(() => diapoDit(k + 1), Math.max(4000, m.texte.length * 70)); return; }
+  speechSynthesis.cancel();
+  const v = pickFrenchVoice(diapoFilm.savant.voix || 'homme');
+  const t = (typeof lisibleParLaVoix === 'function' ? lisibleParLaVoix(m.texte) : m.texte).replace(/\*/g, '').replace(/[«»]/g, '');
+  const u = new SpeechSynthesisUtterance(fixPronunciation(t, v));
+  u.lang = 'fr-FR'; if (v) u.voice = v; u.volume = volumeLevel / 5; u.rate = 0.95;
+  const sid = diapoFilm.sid;
+  u.onend = () => { if (sid === diapoFilm.sid && diapoFilm.actif && !diapoFilm.pause) suite(); };
+  speechSynthesis.speak(u);
+}
+function diapoPause() {
+  if (!diapoFilm.actif) return;
+  diapoFilm.pause = !diapoFilm.pause;
+  $('diapo-pause').textContent = diapoFilm.pause ? '▶ Reprendre' : '⏸ Pause';
+  if (diapoFilm.pause) diapoStop(); else diapoDit(diapoFilm.i);   /* on reprend au début de la phrase en cours */
+}
+function diapoFerme() {
+  diapoFilm.actif = false; diapoStop();
+  $('diapo-film').classList.add('hidden');
+  diapoOuvreListe();   /* comme dans Mnemart : après un diaporama, on revient à la liste */
+}
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && diapoFilm.actif && !$('diapo-film').classList.contains('hidden')) diapoFerme(); });
+$('global-cinema-button')?.addEventListener('click', diapoOuvreListe);

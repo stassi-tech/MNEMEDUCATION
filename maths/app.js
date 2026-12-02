@@ -1,4 +1,4 @@
-/* MNEMOMATHS v16 — app.js (assemblé) */
+/* MNEMOMATHS v17 — app.js (assemblé) */
 /* ============================================================
    MNEMOMATHS — programme de l'application
    Les mathématiques à travers la mémoire, du CE1 à la 3e.
@@ -16,8 +16,9 @@
    v13 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation, fiche du joueur, scores).
    v14 : le pavé devient une petite calculatrice (+ − × ÷, =, C), sauf dans les exercices où l'on apprend à calculer.
    v15 : nouvelle adresse : mnemeducation.fr/maths (le portail MNEMÉDUCATION).
-   v16 : mentions légales et contact de MNEMÉDUCATION (contact@mnemeducation.fr), case d'accord de l'adulte à la création du compte. */
-const APP_VERSION = 'v16';
+   v16 : mentions légales et contact de MNEMÉDUCATION (contact@mnemeducation.fr), case d'accord de l'adulte à la création du compte. 
+   v17 : les diaporamas des savants (bouton 🎬 en haut) : la liste par niveau et le film, avec le rideau noir qui s'ouvre et se referme, comme dans Mnemart. */
+const APP_VERSION = 'v17';
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
    v6 : les exercices et les quiz de cours du 6e – 5e (relatifs, calcul littéral, π, statistiques, probabilités, symétrie centrale…).
@@ -4653,3 +4654,307 @@ function touchesCalculatrice(h, neg) {
 }
 /* les exercices de « Nombres et calculs » où l'on apprend à calculer : pas de calculatrice (sauf les problèmes) */
 const CALC_EXERCICES_SANS = new Set(PARCOURS.nombres.filter((e) => e.gen && !['pb', 'cmpb'].includes(e.gen)).map((e) => e.gen));
+/* ------------------------------------------------------------
+   LES DIAPORAMAS DES SAVANTS — la liste (MNEMOMATHS)
+   Chaque savant : niveau, nom, dates, domaine, l'essentiel à retenir (liste validée par Stéphane le 2 décembre 2026).
+   « texte » n'existe que pour les diaporamas déjà écrits ; les autres apparaissent comme « bientôt ».
+   Le texte s'écrit comme les bios de Mnemart : [image: lien | légende | durée], [retour | 5] pour revenir au portrait.
+   ------------------------------------------------------------ */
+const SAVANTS = [
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Al-Khwarizmi",
+  "dates": "vers 780 – vers 850",
+  "domaine": "Calcul, algèbre",
+  "retenir": "A fait connaître les chiffres venus de l'Inde, avec le zéro ; son nom a donné le mot « algorithme ».",
+  "voix": "homme"
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Fibonacci (Léonard de Pise)",
+  "dates": "vers 1170 – vers 1250",
+  "domaine": "Calcul",
+  "retenir": "A fait adopter en Europe les chiffres indo-arabes (Liber abaci, 1202), beaucoup plus pratiques que les chiffres romains pour calculer.",
+  "voix": "homme"
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "John Napier (Neper)",
+  "dates": "1550 – 1617",
+  "domaine": "Calcul",
+  "retenir": "A inventé les « bâtons de Neper », des réglettes pour multiplier sans se tromper, puis les logarithmes.",
+  "voix": "homme"
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Blaise Pascal",
+  "dates": "1623 – 1662",
+  "domaine": "Calcul, probabilités",
+  "retenir": "A inventé à 19 ans la Pascaline, l'une des premières machines à calculer, pour aider son père qui comptait les impôts.",
+  "voix": "homme"
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Gerbert d'Aurillac",
+  "dates": "vers 945 – 1003",
+  "domaine": "Calcul",
+  "retenir": "A utilisé un abaque à jetons marqués de chiffres arabes pour calculer ; devenu pape sous le nom de Sylvestre II en 999.",
+  "voix": "homme"
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Simon Stevin",
+  "dates": "1548 – 1620",
+  "domaine": "Calcul",
+  "retenir": "Dans La Disme (1585), a montré comment écrire et calculer avec les nombres à virgule.",
+  "voix": "homme"
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Archimède",
+  "dates": "vers 287 – 212 av. J.-C.",
+  "domaine": "Géométrie, mécanique",
+  "retenir": "A encadré π entre 3 + 10/71 et 3 + 1/7 ; a calculé des aires et des volumes.",
+  "voix": "homme"
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Ératosthène",
+  "dates": "vers 276 – vers 194 av. J.-C.",
+  "domaine": "Géographie, mesure",
+  "retenir": "A calculé le tour de la Terre en comparant les ombres à Syène et à Alexandrie.",
+  "voix": "homme"
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Euclide",
+  "dates": "vers 300 av. J.-C.",
+  "domaine": "Géométrie",
+  "retenir": "Ses Éléments ont servi de livre de géométrie pendant plus de deux mille ans.",
+  "voix": "homme"
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Hypatie",
+  "dates": "vers 355 – 415",
+  "domaine": "Géométrie, astronomie",
+  "retenir": "L'une des premières mathématiciennes connues ; enseignait les mathématiques et l'astronomie à Alexandrie.",
+  "voix": "femme"
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Brahmagupta",
+  "dates": "598 – vers 668",
+  "domaine": "Calcul",
+  "retenir": "A donné les premières règles de calcul avec les nombres négatifs (les « dettes ») et avec le zéro.",
+  "voix": "homme"
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Luca Pacioli",
+  "dates": "vers 1445 – 1517",
+  "domaine": "Calcul, géométrie",
+  "retenir": "Sa Summa (1494) a fait connaître le calcul et la comptabilité ; La Divine Proportion a été illustrée par Léonard de Vinci, son ami.",
+  "voix": "homme"
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "René Descartes",
+  "dates": "1596 – 1650",
+  "domaine": "Géométrie, algèbre",
+  "retenir": "A relié les nombres et les figures : un point se repère par deux nombres ; on lui doit l'écriture x, x².",
+  "voix": "homme"
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Pythagore",
+  "dates": "vers 580 – vers 495 av. J.-C.",
+  "domaine": "Géométrie, nombres",
+  "retenir": "A fondé une école où les nombres expliquaient le monde ; le théorème porte son nom, mais les Babyloniens le connaissaient déjà.",
+  "voix": "homme"
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Thalès",
+  "dates": "vers 625 – vers 547 av. J.-C.",
+  "domaine": "Géométrie",
+  "retenir": "A mesuré la hauteur d'une pyramide grâce à son ombre.",
+  "voix": "homme"
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Pierre de Fermat",
+  "dates": "1601 – 1665",
+  "domaine": "Nombres, probabilités",
+  "retenir": "Avec Pascal, en 1654, a posé par lettres les bases du calcul des probabilités, à propos de jeux de hasard.",
+  "voix": "homme"
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Leonhard Euler",
+  "dates": "1707 – 1783",
+  "domaine": "Analyse, nombres",
+  "retenir": "A imposé l'écriture f(x), et répandu les symboles π et e.",
+  "voix": "homme"
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Sophie Germain",
+  "dates": "1776 – 1831",
+  "domaine": "Nombres, élasticité",
+  "retenir": "A appris seule les mathématiques et travaillé sur les nombres premiers et la vibration des plaques.",
+  "voix": "femme"
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Ada Lovelace",
+  "dates": "1815 – 1852",
+  "domaine": "Programmation",
+  "retenir": "A écrit le premier programme destiné à une machine, la machine analytique de Charles Babbage.",
+  "voix": "femme"
+ }
+];
+/* ============================================================
+   LES DIAPORAMAS DES SAVANTS (bouton 🎬 du bandeau, comme dans Mnemart)
+   Pourquoi : la mémoire, ce n'est pas seulement celle des leçons ; c'est aussi celle de l'histoire des sciences.
+   Chaque savant raconte sa vie à la première personne, en images, comme les artistes de Mnemart.
+   - 🎬 ouvre la liste des diaporamas, rangée par niveau (onglets CE1 – CE2 … 4e – 3e) ;
+   - un diaporama s'ouvre comme dans Mnemart : un rideau noir avec le nom et les dates, qui s'ouvre en fondu,
+     puis le portrait, les images qui changent au fil du récit, le texte qui se surligne à mesure que la voix lit,
+     et le rideau qui se referme à la fin.
+   Le texte suit l'écriture des bios de Mnemart : [image: lien | légende | durée] et [retour | 5].
+   ============================================================ */
+const DIAPO_NIVEAUX = ['CE1 – CE2', 'CM1 – CM2', '6e – 5e', '4e – 3e'];
+let diapoOnglet = null;
+const diapoFilm = { sid: 0, actif: false, pause: false, i: 0, morceaux: [], savant: null, minuteurs: [] };
+
+/* la page Wikimedia Commons d'une image (pour les crédits), retrouvée à partir de son adresse */
+function diapoPageCommons(src) {
+  const m = String(src).split('?')[0].match(/\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/]+)/);
+  return m ? `https://commons.wikimedia.org/wiki/File:${m[1]}` : '';
+}
+/* découpe le texte en morceaux : chaque morceau = une image (ou le portrait) et la phrase dite pendant qu'elle est affichée */
+function diapoDecoupe(sav) {
+  const portrait = sav.portrait || { src: '', leg: '' };
+  const morceaux = []; let img = portrait;
+  String(sav.texte || '').split(/(\[(?:image|retour)[^\]]*\])/).forEach((m) => {
+    if (!m.trim()) return;
+    const im = m.match(/^\[image:\s*([^|]+)\|\s*([^|\]]+)/);
+    if (im) { img = { src: im[1].trim(), leg: im[2].trim() }; return; }
+    if (/^\[retour/.test(m)) { img = portrait; return; }
+    morceaux.push({ img, texte: m.trim() });
+  });
+  return morceaux;
+}
+
+/* ---------- la liste ---------- */
+function diapoConstruitListe() {
+  if ($('diapo-picker')) return;
+  document.body.insertAdjacentHTML('beforeend', `
+    <div id="diapo-picker" class="diapo-picker hidden" role="dialog" aria-modal="true" aria-label="Diaporamas des savants">
+      <div class="diapo-card">
+        <div class="diapo-head"><h2>🎬 Diaporamas</h2><button type="button" class="diapo-x" id="diapo-close" aria-label="Fermer" title="Fermer">✕</button></div>
+        <p class="diapo-intro">Les savants qui ont fait avancer la science racontent leur vie, en images. Choisissez un niveau, puis un savant.</p>
+        <div class="diapo-tabs" role="tablist">${DIAPO_NIVEAUX.map((n) => `<button type="button" class="diapo-tab" data-n="${n}" role="tab">${n}</button>`).join('')}</div>
+        <div class="diapo-list" id="diapo-list"></div>
+      </div>
+    </div>
+    <div id="diapo-film" class="diapo-film hidden" role="dialog" aria-modal="true" aria-label="Diaporama">
+      <button type="button" class="diapo-x diapo-film-x" id="diapo-film-close" aria-label="Fermer" title="Fermer">✕</button>
+      <div class="diapo-rideau" id="diapo-rideau"><div class="diapo-rideau-titre" id="diapo-rideau-titre"></div><div class="diapo-rideau-sous" id="diapo-rideau-sous"></div></div>
+      <div class="diapo-col diapo-col-portrait"><img id="diapo-portrait" alt="" /><p class="diapo-nom" id="diapo-nom"></p></div>
+      <div class="diapo-col diapo-col-image"><div class="diapo-images" id="diapo-images"></div><p class="diapo-legende" id="diapo-legende"></p><a class="diapo-credit" id="diapo-credit" href="#" target="_blank" rel="noopener">crédits de l'image</a></div>
+      <div class="diapo-col diapo-col-texte"><div class="diapo-texte" id="diapo-texte"></div>
+        <div class="diapo-boutons"><button type="button" id="diapo-pause" class="diapo-btn">⏸ Pause</button><button type="button" id="diapo-debut" class="diapo-btn">⟲ Recommencer</button></div></div>
+    </div>`);
+  $('diapo-close').addEventListener('click', () => $('diapo-picker').classList.add('hidden'));
+  $('diapo-picker').addEventListener('click', (e) => { if (e.target.id === 'diapo-picker') $('diapo-picker').classList.add('hidden'); });
+  document.querySelectorAll('.diapo-tab').forEach((t) => t.addEventListener('click', () => { diapoOnglet = t.dataset.n; diapoRemplit(); }));
+  $('diapo-film-close').addEventListener('click', diapoFerme);
+  $('diapo-pause').addEventListener('click', diapoPause);
+  $('diapo-debut').addEventListener('click', () => diapoLance(diapoFilm.savant));
+}
+function diapoRemplit() {
+  document.querySelectorAll('.diapo-tab').forEach((t) => t.classList.toggle('on', t.dataset.n === diapoOnglet));
+  const L = SAVANTS.filter((s) => s.niveau === diapoOnglet);
+  $('diapo-list').innerHTML = L.map((s, k) => `<button type="button" class="diapo-item${s.texte ? '' : ' bientot'}" data-k="${SAVANTS.indexOf(s)}"${s.texte ? '' : ' disabled'}>
+      <span class="nm">${esc(s.nom)} <span class="dt">${esc(s.dates)}</span><small>${esc(s.domaine)} — ${esc(s.retenir)}</small></span>
+      <span class="go">${s.texte ? '▶ Voir' : 'bientôt'}</span></button>`).join('') || '<p class="diapo-vide">Aucun diaporama pour ce niveau.</p>';
+  $('diapo-list').querySelectorAll('.diapo-item:not(.bientot)').forEach((b) => b.addEventListener('click', () => { $('diapo-picker').classList.add('hidden'); diapoLance(SAVANTS[+b.dataset.k]); }));
+}
+function diapoOuvreListe() {
+  diapoConstruitListe();
+  if (!diapoOnglet) { const avec = SAVANTS.find((s) => s.texte); diapoOnglet = avec ? avec.niveau : DIAPO_NIVEAUX[0]; }
+  diapoRemplit();
+  $('diapo-picker').classList.remove('hidden');
+}
+
+/* ---------- le film ---------- */
+function diapoMinuteur(f, ms) { diapoFilm.minuteurs.push(setTimeout(f, ms)); }
+function diapoStop() { diapoFilm.minuteurs.forEach(clearTimeout); diapoFilm.minuteurs = []; if ('speechSynthesis' in window) speechSynthesis.cancel(); }
+function diapoMontre(img) {
+  const box = $('diapo-images');
+  let el = [...box.children].find((e) => e.dataset.src === img.src);
+  if (!el && img.src) { el = new Image(); el.alt = ''; el.dataset.src = img.src; el.src = img.src; box.appendChild(el); }
+  [...box.children].forEach((e) => e.classList.toggle('on', e === el));
+  $('diapo-legende').textContent = img.leg || '';
+  const page = diapoPageCommons(img.src);
+  $('diapo-credit').classList.toggle('hidden', !page); if (page) $('diapo-credit').href = page;
+}
+function diapoLance(sav) {
+  if (!sav) return;
+  diapoConstruitListe(); diapoStop();
+  diapoFilm.sid += 1;
+  Object.assign(diapoFilm, { actif: true, pause: false, i: 0, savant: sav, morceaux: diapoDecoupe(sav) });
+  $('diapo-images').innerHTML = '';
+  $('diapo-portrait').src = (sav.portrait && sav.portrait.src) || '';
+  $('diapo-nom').innerHTML = `${esc(sav.nom)}<small>${esc(sav.dates)}</small>`;
+  $('diapo-texte').innerHTML = diapoFilm.morceaux.map((m, k) => `<span class="diapo-phrase" data-k="${k}">${esc(m.texte).replace(/\*([^*]+)\*/g, '<em>$1</em>')} </span>`).join('');
+  $('diapo-pause').textContent = '⏸ Pause';
+  /* le rideau : nom et dates sur fond noir, puis il s'ouvre en fondu (comme les films de Mnemart) */
+  const r = $('diapo-rideau');
+  $('diapo-rideau-titre').textContent = sav.nom; $('diapo-rideau-sous').textContent = sav.dates;
+  r.style.transition = 'none'; r.classList.add('on'); void r.offsetWidth; r.style.transition = '';
+  $('diapo-film').classList.remove('hidden');
+  diapoMontre(diapoFilm.morceaux[0] ? diapoFilm.morceaux[0].img : sav.portrait || {});
+  diapoMinuteur(() => r.classList.remove('on'), 3500);
+  diapoMinuteur(() => diapoDit(0), 4900);
+}
+function diapoDit(k) {
+  if (!diapoFilm.actif || diapoFilm.pause) return;
+  diapoFilm.i = k;
+  if (k >= diapoFilm.morceaux.length) {   /* la fin : retour au portrait, puis le rideau se referme */
+    diapoMontre(diapoFilm.savant.portrait || {});
+    document.querySelectorAll('.diapo-phrase').forEach((p) => p.classList.remove('lue'));
+    diapoMinuteur(() => { $('diapo-rideau-titre').textContent = ''; $('diapo-rideau-sous').textContent = ''; $('diapo-rideau').classList.add('on'); }, 2500);
+    return;
+  }
+  const m = diapoFilm.morceaux[k];
+  diapoMontre(m.img);
+  document.querySelectorAll('.diapo-phrase').forEach((p) => p.classList.toggle('lue', +p.dataset.k === k));
+  const cur = document.querySelector(`.diapo-phrase[data-k="${k}"]`);
+  if (cur) cur.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  const suite = () => diapoMinuteur(() => diapoDit(k + 1), 900);
+  if (!volumeLevel || !('speechSynthesis' in window)) { diapoMinuteur(() => diapoDit(k + 1), Math.max(4000, m.texte.length * 70)); return; }
+  speechSynthesis.cancel();
+  const v = pickFrenchVoice(diapoFilm.savant.voix || 'homme');
+  const t = (typeof lisibleParLaVoix === 'function' ? lisibleParLaVoix(m.texte) : m.texte).replace(/\*/g, '').replace(/[«»]/g, '');
+  const u = new SpeechSynthesisUtterance(fixPronunciation(t, v));
+  u.lang = 'fr-FR'; if (v) u.voice = v; u.volume = volumeLevel / 5; u.rate = 0.95;
+  const sid = diapoFilm.sid;
+  u.onend = () => { if (sid === diapoFilm.sid && diapoFilm.actif && !diapoFilm.pause) suite(); };
+  speechSynthesis.speak(u);
+}
+function diapoPause() {
+  if (!diapoFilm.actif) return;
+  diapoFilm.pause = !diapoFilm.pause;
+  $('diapo-pause').textContent = diapoFilm.pause ? '▶ Reprendre' : '⏸ Pause';
+  if (diapoFilm.pause) diapoStop(); else diapoDit(diapoFilm.i);   /* on reprend au début de la phrase en cours */
+}
+function diapoFerme() {
+  diapoFilm.actif = false; diapoStop();
+  $('diapo-film').classList.add('hidden');
+  diapoOuvreListe();   /* comme dans Mnemart : après un diaporama, on revient à la liste */
+}
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && diapoFilm.actif && !$('diapo-film').classList.contains('hidden')) diapoFerme(); });
+$('global-cinema-button')?.addEventListener('click', diapoOuvreListe);

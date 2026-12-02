@@ -1,4 +1,4 @@
-/* MNEMOMATHS v16 — feuille de style */
+/* MNEMOMATHS v17 — feuille de style */
 /* ============================================================
    MNEMOGRAM — feuille de style
    Reprend l'interface de Mnemart (ambiance de base « Salon Renoir » : beige / bronze),
@@ -1036,3 +1036,61 @@ body.lefty .quiz-grid > * { direction:ltr; }
 /* MNEMÉDUCATION : la case d'accord à la création du compte */
 .account-consent { display:flex; gap:10px; align-items:flex-start; font-family:Arial,sans-serif; font-size:.88rem; line-height:1.4; text-align:left; }
 .account-consent input { width:18px; height:18px; flex:0 0 auto; margin-top:2px; accent-color:var(--accent); }
+
+/* ---------- LES DIAPORAMAS DES SAVANTS (bouton 🎬) : la liste, puis le film, comme dans Mnemart ---------- */
+.diapo-picker { position:fixed; inset:0; z-index:400; background:rgba(20,16,12,.55); display:flex; align-items:flex-start; justify-content:center; padding:56px 12px 12px; }
+.diapo-picker.hidden, .diapo-film.hidden { display:none; }
+.diapo-card { background:var(--paper, #fffdf9); color:var(--ink, #24313f); border:1px solid var(--border, #ded8cc); border-radius:12px; box-shadow:0 12px 40px rgba(0,0,0,.35); width:min(760px,100%); max-height:calc(100vh - 80px); display:flex; flex-direction:column; padding:14px 16px 10px; font-family:Arial,sans-serif; }
+.diapo-head { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.diapo-head h2 { margin:0; font-family:Georgia,serif; font-size:1.25rem; }
+.diapo-x { width:32px; height:32px; border-radius:50%; border:1px solid var(--border, #ded8cc); background:var(--paper, #fffdf9); color:var(--ink, #24313f); cursor:pointer; font-size:.95rem; }
+.diapo-intro { margin:6px 0 10px; font-size:.82rem; color:var(--muted, #65707d); line-height:1.4; }
+.diapo-tabs { display:flex; gap:6px; margin-bottom:8px; }
+.diapo-tab { flex:1; padding:8px 6px; border:1px solid var(--border, #ded8cc); border-radius:8px; background:var(--paper, #fffdf9); cursor:pointer; font-size:.88rem; font-weight:700; color:var(--muted, #65707d); }
+.diapo-tab.on { background:var(--ink, #24313f); color:#fff; border-color:var(--ink, #24313f); }
+.diapo-list { overflow-y:auto; flex:1 1 auto; min-height:120px; border-top:1px solid var(--border, #ded8cc); padding-top:4px; }
+.diapo-item { display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; text-align:left; padding:9px 8px; border:0; border-bottom:1px solid rgba(0,0,0,.07); background:transparent; cursor:pointer; font-family:inherit; font-size:.95rem; color:var(--ink, #24313f); }
+@media (hover:hover) { .diapo-item:not(.bientot):hover { background:#f7f2ea; } }
+.diapo-item .nm { font-weight:700; min-width:0; }
+.diapo-item .dt { font-weight:400; color:var(--muted, #65707d); font-size:.85rem; margin-left:6px; }
+.diapo-item small { display:block; font-weight:400; color:var(--muted, #65707d); font-size:.76rem; margin-top:2px; line-height:1.35; }
+.diapo-item .go { flex:0 0 auto; font-size:.82rem; font-weight:700; color:var(--accent, #9c7a4a); white-space:nowrap; }
+.diapo-item.bientot { cursor:default; opacity:.55; }
+.diapo-item.bientot .go { color:var(--muted, #65707d); font-weight:400; font-style:italic; }
+.diapo-vide { padding:18px 6px; color:var(--muted, #65707d); }
+
+/* le film : trois colonnes sur ordinateur (portrait, image, texte), comme les bios de Mnemart */
+.diapo-film { position:fixed; inset:0; z-index:420; background:#111214; color:#eee; display:flex; }
+.diapo-film-x { position:absolute; top:12px; right:12px; z-index:9; }
+.diapo-col { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:0; padding:22px 18px; }
+.diapo-col-portrait { flex:0 0 26%; gap:12px; }
+.diapo-col-portrait img { max-width:100%; max-height:62vh; object-fit:contain; border-radius:6px; box-shadow:0 10px 30px rgba(0,0,0,.5); }
+.diapo-nom { margin:0; font-family:Georgia,serif; font-size:1.35rem; text-align:center; color:#fff; }
+.diapo-nom small { display:block; font-size:.8rem; font-style:italic; color:#bdbdbd; margin-top:4px; }
+.diapo-col-image { flex:0 0 40%; background:#0b0c0e; border-left:1px solid rgba(255,255,255,.08); border-right:1px solid rgba(255,255,255,.08); gap:10px; }
+.diapo-images { position:relative; width:100%; flex:1 1 auto; min-height:0; }
+.diapo-images img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; opacity:0; transition:opacity 1.6s ease; }
+.diapo-images img.on { opacity:1; }
+.diapo-legende { margin:0; font-family:Georgia,serif; font-style:italic; font-size:.85rem; color:#d0d0d0; text-align:center; min-height:1.2em; }
+.diapo-credit { font-family:Arial,sans-serif; font-size:.7rem; color:#9a9a9a; text-decoration:none; }
+.diapo-credit:hover { color:#fff; text-decoration:underline; }
+.diapo-credit.hidden { display:none; }
+.diapo-col-texte { flex:1 1 auto; align-items:stretch; justify-content:flex-start; padding-top:56px; }
+.diapo-texte { flex:1 1 auto; overflow-y:auto; font-family:Georgia,serif; font-size:1.08rem; line-height:1.7; color:#8d8d8d; padding-right:6px; }
+.diapo-phrase { transition:color .6s; }
+.diapo-phrase.lue { color:#fff; }
+.diapo-boutons { display:flex; gap:10px; justify-content:center; padding-top:12px; }
+.diapo-btn { font:700 .9rem Arial,sans-serif; padding:9px 16px; border-radius:6px; border:1px solid #c9a24a; background:transparent; color:#e8c66a; cursor:pointer; }
+/* le rideau noir : nom et dates, qui s'ouvre en fondu au début et se referme à la fin */
+.diapo-rideau { position:absolute; inset:0; z-index:8; background:#000; opacity:0; pointer-events:none; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:24px; text-align:center; transition:opacity 1.4s ease; }
+.diapo-rideau.on { opacity:1; pointer-events:auto; }
+.diapo-rideau-titre { font-family:Georgia,serif; font-size:clamp(1.8rem,5vw,3.2rem); color:#fff; letter-spacing:.02em; }
+.diapo-rideau-sous { font-family:Georgia,serif; font-style:italic; font-size:clamp(1rem,2.4vw,1.5rem); color:#c9c9c9; }
+/* sur téléphone : l'image en haut, le texte dessous (le portrait laisse sa place) */
+@media (max-width:760px) {
+  .diapo-film { flex-direction:column; }
+  .diapo-col-portrait { display:none; }
+  .diapo-col-image { flex:0 0 46%; border:0; padding:48px 10px 8px; }
+  .diapo-col-texte { padding:10px 16px 14px; flex:1 1 0; min-height:0; }
+  .diapo-texte { font-size:1rem; }
+}
