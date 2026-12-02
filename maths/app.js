@@ -1,4 +1,4 @@
-/* MNEMOMATHS v19 — app.js (assemblé) */
+/* MNEMOMATHS v20 — app.js (assemblé) */
 /* ============================================================
    MNEMOMATHS — programme de l'application
    Les mathématiques à travers la mémoire, du CE1 à la 3e.
@@ -19,8 +19,9 @@
    v16 : mentions légales et contact de MNEMÉDUCATION (contact@mnemeducation.fr), case d'accord de l'adulte à la création du compte. 
    v17 : les diaporamas des savants (bouton 🎬 en haut) : la liste par niveau et le film, avec le rideau noir qui s'ouvre et se referme, comme dans Mnemart. 
    v18 : diaporamas : même mise en scène que Mnemart (volets qui s'ouvrent et se referment, texte qui monte avec la voix). 
-   v19 : les diaporamas des savants du CE entrent dans la progression : après l'exercice qui leur correspond, une case 🎬 Diaporama + ❓ Questions ; l'écran des résultats invite à voir le diaporama ; à la fin du film, le rideau propose les questions ; les questions comptent dans le bilan et les plus importantes rejoignent le quiz de cours. */
-const APP_VERSION = 'v19';
+   v19 : les diaporamas des savants du CE entrent dans la progression : après l'exercice qui leur correspond, une case 🎬 Diaporama + ❓ Questions ; l'écran des résultats invite à voir le diaporama ; à la fin du film, le rideau propose les questions ; les questions comptent dans le bilan et les plus importantes rejoignent le quiz de cours. 
+   v20 : les diaporamas des savants du CM (Gerbert, Stevin, Ératosthène, Archimède / Copernic, Galilée, Harvey, Volta) entrent dans la progression, avec leurs questions. */
+const APP_VERSION = 'v20';
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
    v6 : les exercices et les quiz de cours du 6e – 5e (relatifs, calcul littéral, π, statistiques, probabilités, symétrie centrale…).
@@ -4950,7 +4951,67 @@ const SAVANTS = [
   "dates": "vers 945 – 1003",
   "domaine": "Calcul",
   "retenir": "A utilisé un abaque à jetons marqués de chiffres arabes pour calculer ; devenu pape sous le nom de Sylvestre II en 999.",
-  "voix": "homme"
+  "voix": "homme",
+  "id": "gerbert",
+  "partie": "nombres",
+  "apres": "cm-grands",
+  "titre": "Gerbert d'Aurillac, l'abaque et les chiffres",
+  "questions": [
+   {
+    "q": "Quel instrument de calcul Gerbert a-t-il fait connaître en Europe ?",
+    "r": "l'abaque",
+    "f": [
+     "la calculatrice",
+     "la règle graduée"
+    ],
+    "e": "Gerbert a fait connaître <strong>l'abaque</strong> : une table à colonnes où l'on pose des jetons marqués de chiffres."
+   },
+   {
+    "q": "Sur l'abaque, à quoi correspond chaque colonne ?",
+    "r": "à un rang : unités, dizaines, centaines…",
+    "f": [
+     "à une couleur",
+     "à un jour de la semaine"
+    ],
+    "e": "Chaque colonne est <strong>un rang</strong> : unités, dizaines, centaines, milliers… C'est la même idée que dans notre façon d'écrire les nombres."
+   },
+   {
+    "q": "Où Gerbert a-t-il étudié les mathématiques des savants arabes ?",
+    "r": "en Catalogne",
+    "f": [
+     "en Angleterre",
+     "en Russie"
+    ],
+    "e": "Gerbert a étudié <strong>en Catalogne</strong>, au nord de l'Espagne, où l'on traduisait les livres des savants arabes."
+   },
+   {
+    "q": "Sous quel nom Gerbert est-il devenu pape ?",
+    "r": "Sylvestre II",
+    "f": [
+     "Grégoire Ier",
+     "Jean XXIII"
+    ],
+    "e": "Gerbert est devenu pape sous le nom de <strong>Sylvestre II</strong>, en 999."
+   },
+   {
+    "q": "Dans un nombre, que vaut le chiffre placé au rang des milliers ?",
+    "r": "autant de fois 1 000",
+    "f": [
+     "autant de fois 100",
+     "autant de fois 10"
+    ],
+    "e": "Un chiffre au rang des milliers vaut <strong>autant de fois 1 000</strong> : dans 7 245, le 7 vaut 7 000."
+   }
+  ],
+  "cours": [
+   1,
+   4
+  ],
+  "portrait": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Aurillac_statue_Pape_Gerbert.jpg/1280px-Aurillac_statue_Pape_Gerbert.jpg",
+   "leg": "La statue de Gerbert à Aurillac, par David d'Angers, 1851 (on ne connaît pas son visage)"
+  },
+  "texte": "Je m'appelle Gerbert. Je suis né en Auvergne, il y a plus de mille ans, dans une famille modeste. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Saint_Gerald_abbey_church_of_Aurillac_16.jpg/1280px-Saint_Gerald_abbey_church_of_Aurillac_16.jpg | L'église de l'abbaye Saint-Géraud, à Aurillac | 5] Enfant, je suis entré à l'abbaye d'Aurillac. Les moines m'ont appris à lire et à écrire le latin. J'étais un élève si doué que l'abbé a voulu que j'aille étudier plus loin. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Monestir_de_Santa_Maria_de_Ripoll_%282%29.JPG/1280px-Monestir_de_Santa_Maria_de_Ripoll_%282%29.JPG | Le monastère de Ripoll, en Catalogne | enchaîné 10] Je suis parti en Catalogne, au nord de l'Espagne. Dans les monastères de ce pays, on lisait des livres de savants arabes, traduits en latin. J'y ai étudié les mathématiques et l'astronomie. [image: https://upload.wikimedia.org/wikipedia/commons/5/50/%C3%80bac_de_Gerbert.png | Une partie de l'abaque de Gerbert, avec nos chiffres d'aujourd'hui | enchaîné 10] J'ai fait connaître en Europe un instrument pour calculer : l'abaque. C'est une table partagée en colonnes : les unités, les dizaines, les centaines, les milliers, et ainsi de suite. Dans chaque colonne, on pose un jeton marqué d'un chiffre, de un à neuf. Une colonne vide joue le rôle du zéro. On calcule ainsi de très grands nombres, sans se perdre. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Facade_de_la_Cath%C3%A9drale_de_Reims_-_Parvis.jpg/1280px-Facade_de_la_Cath%C3%A9drale_de_Reims_-_Parvis.jpg | La cathédrale de Reims, reconstruite deux siècles après Gerbert | enchaîné 10] J'ai enseigné pendant des années à l'école de la cathédrale de Reims. Des élèves venaient de loin pour suivre mes leçons. Pour leur expliquer le ciel, j'ai construit des sphères qui montraient le mouvement des étoiles et des planètes. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Pope_Sylvester_II_%28Gerbert_d%27Aurillac%29_-_De_geometria.jpg/1280px-Pope_Sylvester_II_%28Gerbert_d%27Aurillac%29_-_De_geometria.jpg | Un traité de géométrie attribué à Gerbert, copié au XIIe siècle | enchaîné 10] J'ai écrit des leçons sur le calcul et sur la géométrie, que les moines ont recopiées pendant des siècles. Je suis devenu le maître du jeune empereur Otton, puis archevêque de Reims, puis de Ravenne, en Italie. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/San_giovanni_in_laterano%2C_interno%2C_navata_interna_dx%2C_cenotafio_di_silvestro_II%2C_m._1003%2C_01.jpg/1280px-San_giovanni_in_laterano%2C_interno%2C_navata_interna_dx%2C_cenotafio_di_silvestro_II%2C_m._1003%2C_01.jpg | Le monument de Sylvestre II, basilique Saint-Jean-de-Latran, Rome | enchaîné 10] En neuf cent quatre-vingt-dix-neuf, je suis devenu pape, sous le nom de Sylvestre II. J'ai été le premier pape français. Je suis mort à Rome en l'an mille trois. [retour | 5]"
  },
  {
   "niveau": "CM1 – CM2",
@@ -4958,7 +5019,67 @@ const SAVANTS = [
   "dates": "1548 – 1620",
   "domaine": "Calcul",
   "retenir": "Dans La Disme (1585), a montré comment écrire et calculer avec les nombres à virgule.",
-  "voix": "homme"
+  "voix": "homme",
+  "id": "stevin",
+  "partie": "nombres",
+  "apres": "cm-dec",
+  "titre": "Simon Stevin et les nombres à virgule",
+  "questions": [
+   {
+    "q": "Comment s'appelle le livre où Simon Stevin explique les nombres décimaux ?",
+    "r": "La Disme",
+    "f": [
+     "Le Liber abaci",
+     "Les Éléments"
+    ],
+    "e": "C'est <strong>La Disme</strong> (De Thiende en néerlandais), publiée en 1585."
+   },
+   {
+    "q": "Dans un nombre décimal, le premier chiffre après la virgule, ce sont…",
+    "r": "les dixièmes",
+    "f": [
+     "les centièmes",
+     "les dizaines"
+    ],
+    "e": "Juste après la virgule viennent <strong>les dixièmes</strong>, puis les centièmes, puis les millièmes."
+   },
+   {
+    "q": "Qu'a construit Simon Stevin pour le prince Maurice ?",
+    "r": "un char à voile",
+    "f": [
+     "une fusée",
+     "un sous-marin"
+    ],
+    "e": "Stevin a construit <strong>un char à voile</strong>, poussé par le vent sur la plage."
+   },
+   {
+    "q": "Stevin a proposé que les mesures et les monnaies soient comptées…",
+    "r": "par dix",
+    "f": [
+     "par douze",
+     "par soixante"
+    ],
+    "e": "Stevin voulait tout compter <strong>par dix</strong> : c'est le principe du système métrique."
+   },
+   {
+    "q": "Dans quelle ville Simon Stevin est-il né ?",
+    "r": "à Bruges",
+    "f": [
+     "à Paris",
+     "à Rome"
+    ],
+    "e": "Simon Stevin est né <strong>à Bruges</strong>, en Flandre (aujourd'hui en Belgique)."
+   }
+  ],
+  "cours": [
+   1,
+   3
+  ],
+  "portrait": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Simon-stevin.jpeg/1280px-Simon-stevin.jpeg",
+   "leg": "Simon Stevin, portrait anonyme du XVIIe siècle, université de Leyde"
+  },
+  "texte": "Je m'appelle Simon Stevin. Je suis né à Bruges, en Flandre, au milieu du seizième siècle. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Standbeeld_van_Simon_Stevin_door_Louis_Eug%C3%A8ne_Simonis_%281810-1893%29_-_Simon_Stevinplein%2C_Brugge.jpg/1280px-Standbeeld_van_Simon_Stevin_door_Louis_Eug%C3%A8ne_Simonis_%281810-1893%29_-_Simon_Stevinplein%2C_Brugge.jpg | La statue de Simon Stevin à Bruges, sur la place qui porte son nom | 5] J'ai d'abord travaillé dans le commerce, à Anvers : je tenais les comptes d'un marchand. Puis j'ai travaillé aux impôts, à Bruges. Tous ces calculs d'argent m'ont donné des idées. [image: https://upload.wikimedia.org/wikipedia/commons/f/f3/Leiden_1610.jpg | La bibliothèque de l'université de Leyde, gravure de 1610 | enchaîné 10] Je suis parti vivre aux Pays-Bas, à Leyde, où j'ai étudié à l'université. [image: https://upload.wikimedia.org/wikipedia/commons/b/bb/De_Thiende_%28title_page%29.jpg | De Thiende, le petit livre de Simon Stevin, 1585 | enchaîné 10] En 1585, j'ai publié un petit livre en néerlandais, *De Thiende*, que j'ai aussi traduit en français : *La Disme*. J'y ai expliqué comment écrire et calculer avec les nombres décimaux, ceux qui ont des chiffres après la virgule : les dixièmes, les centièmes, les millièmes. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Stevin-Thiende-page13.jpg/1280px-Stevin-Thiende-page13.jpg | Une page de De Thiende, 1585 | enchaîné 10] Je n'utilisais pas encore la virgule : je notais le rang de chaque chiffre avec un petit numéro entouré d'un cercle. Mais l'idée était là : avec les nombres décimaux, on calcule comme avec les nombres entiers, sans se battre avec les fractions. J'ai même proposé que les mesures, les poids et les pièces de monnaie soient tous comptés par dix. C'est ce que la France a fait deux siècles plus tard, avec le système métrique. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/De_zeilwagen_van_Simon_Stevin%2C_1602%2C_RP-P-OB-80.577.jpg/1280px-De_zeilwagen_van_Simon_Stevin%2C_1602%2C_RP-P-OB-80.577.jpg | Le char à voile de Simon Stevin, gravure du XVIIe siècle | enchaîné 10] Je suis devenu l'ingénieur et le professeur du prince Maurice de Nassau. J'ai construit des écluses, des moulins et des fortifications. En 1600, j'ai même construit un char à voile : poussé par le vent, il a filé sur la plage avec le prince et ses invités, plus vite que des chevaux au galop ! [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Clootcrans.jpg/1280px-Clootcrans.jpg | Le « collier de boules » de Stevin, sculpté sur sa statue à Bruges | enchaîné 10] J'ai aussi étudié les forces, avec un collier de boules posé sur deux pentes. Il ne peut pas se mettre à tourner tout seul, sinon il tournerait sans fin ! J'en ai tiré la règle des pentes. J'en étais si fier que j'ai mis ce dessin sur la première page de mon livre. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Raamstraat_47%2C_Den_Haag%2C_gevelsteen_Simon_Stevin.jpg/1280px-Raamstraat_47%2C_Den_Haag%2C_gevelsteen_Simon_Stevin.jpg | La plaque en l'honneur de Simon Stevin, sur sa maison de La Haye | enchaîné 10] Je suis mort aux Pays-Bas en 1620. [retour | 5]"
  },
  {
   "niveau": "CM1 – CM2",
@@ -4966,7 +5087,76 @@ const SAVANTS = [
   "dates": "vers 287 – 212 av. J.-C.",
   "domaine": "Géométrie, mécanique",
   "retenir": "A encadré π entre 3 + 10/71 et 3 + 1/7 ; a calculé des aires et des volumes.",
-  "voix": "homme"
+  "voix": "homme",
+  "id": "archimede",
+  "partie": "grandeurs",
+  "apres": "cm-vol",
+  "titre": "Archimède, Eurêka et les volumes",
+  "questions": [
+   {
+    "q": "Qu'a crié Archimède dans son bain ?",
+    "r": "Eurêka !",
+    "f": [
+     "Bravo !",
+     "Hourra !"
+    ],
+    "e": "Archimède a crié <strong>« Eurêka ! »</strong>, ce qui veut dire « J'ai trouvé ! »."
+   },
+   {
+    "q": "Que devait vérifier Archimède pour le roi Hiéron ?",
+    "r": "si sa couronne était en or pur",
+    "f": [
+     "si son palais était solide",
+     "si ses soldats étaient nombreux"
+    ],
+    "e": "Il devait vérifier <strong>si la couronne était en or pur</strong>, sans argent mélangé."
+   },
+   {
+    "q": "Avec quel outil peut-on soulever de très lourdes charges ?",
+    "r": "un levier",
+    "f": [
+     "une loupe",
+     "un compas"
+    ],
+    "e": "Avec <strong>un levier</strong> assez long et un point d'appui, on soulève des charges énormes."
+   },
+   {
+    "q": "Dans quelle île Archimède vivait-il ?",
+    "r": "en Sicile",
+    "f": [
+     "en Corse",
+     "en Crète"
+    ],
+    "e": "Archimède vivait à Syracuse, <strong>en Sicile</strong>."
+   },
+   {
+    "q": "Un objet plongé dans l'eau fait monter l'eau d'autant que…",
+    "r": "son volume",
+    "f": [
+     "sa couleur",
+     "sa longueur"
+    ],
+    "e": "L'eau monte d'autant que <strong>le volume</strong> de l'objet : c'est une façon de mesurer un volume."
+   },
+   {
+    "q": "Le tour d'un cercle mesure à peu près…",
+    "r": "un peu plus de 3 fois son diamètre",
+    "f": [
+     "2 fois son diamètre",
+     "10 fois son diamètre"
+    ],
+    "e": "Le tour d'un cercle mesure <strong>un peu plus de 3 fois son diamètre</strong> : c'est le nombre pi, environ 3,14."
+   }
+  ],
+  "cours": [
+   4,
+   5
+  ],
+  "portrait": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Domenico-Fetti_Archimedes_1620.jpg/1280px-Domenico-Fetti_Archimedes_1620.jpg",
+   "leg": "Archimède imaginé par Domenico Fetti, 1620 (on ne connaît pas son visage)"
+  },
+  "texte": "Je m'appelle Archimède. Je suis né à Syracuse, en Sicile, il y a plus de deux mille deux cents ans. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Lungomare_di_Levante_Ortigia._Syracuse%2C_Italy.jpg/1280px-Lungomare_di_Levante_Ortigia._Syracuse%2C_Italy.jpg | Syracuse, en Sicile, aujourd'hui | 5] Syracuse était alors une grande ville grecque. Mon père était astronome. Toute ma vie, j'ai écrit aux savants d'Alexandrie, en Égypte, pour leur envoyer mes découvertes. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Syrakosai_-_king_Hieron_II_-_274-216_BC_-_bronze_coin_-_head_of_Hieron_II_-_rider_-_M%C3%BCnchen_SMS_-_01_%28cropped%29.jpg/1280px-Syrakosai_-_king_Hieron_II_-_274-216_BC_-_bronze_coin_-_head_of_Hieron_II_-_rider_-_M%C3%BCnchen_SMS_-_01_%28cropped%29.jpg | Une pièce de monnaie de Hiéron II, roi de Syracuse | enchaîné 10] Un jour, le roi de Syracuse, Hiéron, m'a demandé de vérifier sa nouvelle couronne : était-elle en or pur, ou l'orfèvre avait-il mélangé de l'argent à l'or ? [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Archimede_bain.jpg/1280px-Archimede_bain.jpg | Archimède dans son bain, gravure sur bois du XVIe siècle | enchaîné 10] En entrant dans mon bain, j'ai vu l'eau monter. J'ai compris ! Un objet plongé dans l'eau fait monter l'eau d'autant que son volume. Je pouvais donc comparer le volume de la couronne à celui d'un morceau d'or pur du même poids. J'étais si heureux que je me suis écrié « Eurêka ! », ce qui veut dire « J'ai trouvé ! ». [image: https://upload.wikimedia.org/wikipedia/commons/5/51/Archimedes_lever_%28Small%29.jpg | Archimède soulève la Terre avec un levier, gravure de 1824 | enchaîné 10] J'ai étudié les leviers. Avec un levier assez long, on peut soulever des charges énormes. J'ai dit : « Donnez-moi un point d'appui, et je soulèverai le monde ! » [image: https://upload.wikimedia.org/wikipedia/commons/7/71/Illustration_of_the_ancient_water_pump_%28Archimedes%27_screw%29.jpg | La vis d'Archimède, qui fait monter l'eau | enchaîné 10] J'ai aussi fait connaître une grande vis enfermée dans un tube : quand on la tourne, elle fait monter l'eau. On l'appelle la vis d'Archimède, et on s'en sert encore aujourd'hui. [image: https://upload.wikimedia.org/wikipedia/commons/9/9b/Archimedes_Palimpsest.jpg | Une page d'un livre d'Archimède, recopiée au Moyen Âge | enchaîné 10] Mais ma vraie passion, c'étaient les mathématiques. J'ai calculé l'aire et le volume de nombreuses figures. J'ai montré que le tour d'un cercle mesure un peu plus de trois fois son diamètre : c'est le nombre que l'on appelle aujourd'hui pi. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Parigi_griffe.jpg/1280px-Parigi_griffe.jpg | La « main de fer » d'Archimède contre les navires romains, peinture de Giulio Parigi | enchaîné 10] Quand les Romains ont attaqué Syracuse, j'ai inventé des machines pour défendre la ville : des catapultes, et une grue géante qui agrippait les navires ennemis et les renversait. [image: https://upload.wikimedia.org/wikipedia/commons/f/f3/Death_of_Archimedes_%281815%29_by_Thomas_Degeorge.png | La mort d'Archimède, tableau de Thomas Degeorge, 1815 | enchaîné 10] Après deux ans de siège, les Romains sont entrés dans la ville, et j'ai été tué par un soldat romain. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Cicero_Discovering_the_Tomb_of_Archimedes_by_Benjamin_West.jpeg/1280px-Cicero_Discovering_the_Tomb_of_Archimedes_by_Benjamin_West.jpeg | Cicéron retrouve le tombeau d'Archimède, tableau de Benjamin West, 1804 | enchaîné 10] Sur mon tombeau, j'avais demandé que l'on sculpte une sphère dans un cylindre : c'était la découverte dont j'étais le plus fier. [retour | 5]"
  },
  {
   "niveau": "CM1 – CM2",
@@ -4974,7 +5164,65 @@ const SAVANTS = [
   "dates": "vers 276 – vers 194 av. J.-C.",
   "domaine": "Géographie, mesure",
   "retenir": "A calculé le tour de la Terre en comparant les ombres à Syène et à Alexandrie.",
-  "voix": "homme"
+  "voix": "homme",
+  "id": "eratosthene",
+  "partie": "grandeurs",
+  "apres": "cm-angle",
+  "titre": "Ératosthène mesure le tour de la Terre",
+  "questions": [
+   {
+    "q": "Qu'a mesuré Ératosthène ?",
+    "r": "le tour de la Terre",
+    "f": [
+     "la hauteur d'une pyramide",
+     "la distance de la Lune"
+    ],
+    "e": "Ératosthène a mesuré <strong>le tour de la Terre</strong>, sans quitter l'Égypte."
+   },
+   {
+    "q": "Qu'a-t-il observé à Alexandrie pour faire son calcul ?",
+    "r": "l'ombre d'un bâton au soleil",
+    "f": [
+     "les étoiles avec une lunette",
+     "la hauteur des vagues"
+    ],
+    "e": "Il a mesuré <strong>l'ombre d'un bâton</strong> et l'angle des rayons du Soleil."
+   },
+   {
+    "q": "Quelle célèbre bibliothèque dirigeait Ératosthène ?",
+    "r": "celle d'Alexandrie",
+    "f": [
+     "celle de Rome",
+     "celle d'Athènes"
+    ],
+    "e": "Ératosthène dirigeait <strong>la bibliothèque d'Alexandrie</strong>, en Égypte."
+   },
+   {
+    "q": "L'angle mesuré était un cinquantième de tour. Le tour de la Terre vaut donc combien de fois la distance entre les deux villes ?",
+    "v": "L'angle mesuré était un cinquantième de tour. Le tour de la Terre vaut donc combien de fois la distance entre les deux villes ?",
+    "r": 50,
+    "u": "fois",
+    "e": "Un cinquantième de tour : le tour complet vaut <strong>50 fois</strong> la distance entre Syène et Alexandrie."
+   },
+   {
+    "q": "Combien mesure à peu près le tour de la Terre ?",
+    "r": "40 000 km",
+    "f": [
+     "4 000 km",
+     "400 000 km"
+    ],
+    "e": "Le tour de la Terre mesure environ <strong>40 000 km</strong>."
+   }
+  ],
+  "cours": [
+   1,
+   4
+  ],
+  "portrait": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Eratosthenes_Teaching_in_Alexandria_%28Bernardo_Strozzi%2C_Montreal%29.jpg",
+   "leg": "Ératosthène enseignant à Alexandrie, tableau de Bernardo Strozzi, 1635 (on ne connaît pas son visage)"
+  },
+  "texte": "Je m'appelle Ératosthène. Je suis né à Cyrène, une ville grecque d'Afrique du Nord, il y a plus de deux mille deux cents ans. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Ancient_Glory_of_Cyrene-libya.jpg/1280px-Ancient_Glory_of_Cyrene-libya.jpg | Les ruines de Cyrène, en Libye | 5] Aujourd'hui, ma ville est en Libye. Jeune homme, je suis parti étudier à Athènes, en Grèce. [image: https://upload.wikimedia.org/wikipedia/commons/6/64/Ancientlibraryalex.jpg | La bibliothèque d'Alexandrie, imaginée par un graveur du XIXe siècle | enchaîné 10] Puis le roi d'Égypte, Ptolémée, m'a appelé à Alexandrie pour diriger la plus grande bibliothèque du monde. Elle contenait des milliers de rouleaux, venus de tous les pays connus. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Aswan_Nile_R03.jpg/1280px-Aswan_Nile_R03.jpg | Le Nil à Assouan, l'ancienne Syène | enchaîné 10] J'ai lu qu'à Syène, une ville du sud de l'Égypte, le jour le plus long de l'année, à midi, le Soleil éclaire le fond des puits. Les objets n'y ont pas d'ombre : le Soleil est juste au-dessus des têtes. [image: https://upload.wikimedia.org/wikipedia/commons/e/e0/Eratosthene_mesure_terre.png | Le calcul d'Ératosthène : les rayons du Soleil à Syène et à Alexandrie | enchaîné 10] Le même jour, à la même heure, à Alexandrie, un bâton planté bien droit faisait une petite ombre. J'ai mesuré l'angle des rayons du Soleil : un cinquantième de tour. Comme la Terre est ronde, la distance entre Syène et Alexandrie représente donc un cinquantième du tour de la Terre. [image: https://upload.wikimedia.org/wikipedia/commons/9/98/Eratosthenes.png | Les rayons du Soleil arrivent parallèles sur la Terre ronde | enchaîné 10] Entre les deux villes, il y avait cinq mille stades, une mesure de longueur de mon époque. Cinquante fois cinq mille, cela fait deux cent cinquante mille stades : c'est le tour de la Terre ! Mon résultat était très proche de la vraie mesure, environ quarante mille kilomètres. Et je n'avais pas quitté l'Égypte ! [image: https://upload.wikimedia.org/wikipedia/commons/b/b9/Sieve_of_Eratosthenes_animation.gif | Le crible d'Ératosthène : on barre les multiples, il reste les nombres premiers | enchaîné 10] En mathématiques, j'ai trouvé une méthode pour repérer les nombres premiers : on écrit les nombres, puis on barre les multiples de 2, de 3, de 5, de 7. Ceux qui restent sont les nombres premiers. On l'appelle le crible d'Ératosthène. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Mappa_di_Eratostene.jpg/1280px-Mappa_di_Eratostene.jpg | Le monde connu selon Ératosthène, reconstitution de 1883 | enchaîné 10] J'ai aussi dessiné une carte du monde connu, avec des lignes pour se repérer, et j'ai inventé le mot « géographie ». Je suis mort à Alexandrie, à plus de quatre-vingts ans. [retour | 5]"
  },
  {
   "niveau": "6e – 5e",
@@ -5355,7 +5603,8 @@ function diapoEntreeParcours(sav) {
     const cle = `sav-${s.id}`;
     QUIZ[cle] = s.questions;
     NOTION_QUIZ[cle] = `Diaporama : ${s.nom}`;
-    L.splice(k + 1, 0, {
+    let j = k + 1; while (L[j] && L[j].savant) j += 1;   /* deux savants après le même exercice : dans l'ordre de la liste */
+    L.splice(j, 0, {
       jeu: `${L[k].classes[0]}-sav-${s.id}`, savant: s.id, quiz: cle, n: s.questions.length, classes: L[k].classes.slice(),
       titre: s.titre || s.nom,
       consigne: `<strong>Questions sur le diaporama</strong> : ${s.questions.length} questions sur ${esc(s.nom)}. Si tu as un doute, revois d'abord le diaporama (bouton 🎬). Si tu te trompes, tu as droit à un deuxième essai. Chaque bonne réponse du premier coup vaut 1 point.`,

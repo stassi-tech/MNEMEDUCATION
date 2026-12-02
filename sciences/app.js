@@ -1,4 +1,4 @@
-/* MNEMOSCIENCES v21 — app.js (assemblé) */
+/* MNEMOSCIENCES v22 — app.js (assemblé) */
 /* ============================================================
    MNEMOSCIENCES — programme de l'application
    Les sciences à travers la mémoire, du CE1 à la 3e.
@@ -29,8 +29,9 @@
    v18 : mentions légales et contact de MNEMÉDUCATION (contact@mnemeducation.fr), case d'accord de l'adulte à la création du compte. 
    v19 : les diaporamas des savants (bouton 🎬 en haut) : la liste par niveau et le film (Galilée), avec le rideau noir qui s'ouvre et se referme, comme dans Mnemart. 
    v20 : diaporamas : même mise en scène que Mnemart (volets qui s'ouvrent et se referment, texte qui monte avec la voix). 
-   v21 : les diaporamas des savants du CE entrent dans la progression : après l'exercice qui leur correspond, une case 🎬 Diaporama + ❓ Questions ; l'écran des résultats invite à voir le diaporama ; à la fin du film, le rideau propose les questions ; les questions comptent dans le bilan et les plus importantes rejoignent le quiz de cours. */
-const APP_VERSION = 'v21';
+   v21 : les diaporamas des savants du CE entrent dans la progression : après l'exercice qui leur correspond, une case 🎬 Diaporama + ❓ Questions ; l'écran des résultats invite à voir le diaporama ; à la fin du film, le rideau propose les questions ; les questions comptent dans le bilan et les plus importantes rejoignent le quiz de cours. 
+   v22 : les diaporamas des savants du CM (Gerbert, Stevin, Ératosthène, Archimède / Copernic, Galilée, Harvey, Volta) entrent dans la progression, avec leurs questions. */
+const APP_VERSION = 'v22';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -5566,7 +5567,67 @@ const SAVANTS = [
   "dates": "1473 – 1543",
   "domaine": "Astronomie",
   "retenir": "A proposé que la Terre tourne autour du Soleil, et non l'inverse.",
-  "voix": "homme"
+  "voix": "homme",
+  "id": "copernic",
+  "partie": "technique",
+  "apres": "cm-terre2",
+  "titre": "Copernic met le Soleil au centre",
+  "questions": [
+   {
+    "q": "Selon Copernic, qu'y a-t-il au centre, autour duquel tournent les planètes ?",
+    "r": "le Soleil",
+    "f": [
+     "la Terre",
+     "la Lune"
+    ],
+    "e": "Pour Copernic, <strong>le Soleil</strong> est au centre, et la Terre tourne autour de lui."
+   },
+   {
+    "q": "La Terre fait le tour du Soleil en…",
+    "r": "un an",
+    "f": [
+     "un jour",
+     "un mois"
+    ],
+    "e": "La Terre tourne autour du Soleil en <strong>un an</strong>."
+   },
+   {
+    "q": "La Terre tourne sur elle-même en…",
+    "r": "un jour",
+    "f": [
+     "un an",
+     "une heure"
+    ],
+    "e": "La Terre tourne sur elle-même en <strong>un jour</strong> : c'est ce qui fait le jour et la nuit."
+   },
+   {
+    "q": "Dans quel pays Copernic est-il né ?",
+    "r": "en Pologne",
+    "f": [
+     "en Italie",
+     "en France"
+    ],
+    "e": "Copernic est né à Toruń, <strong>en Pologne</strong>."
+   },
+   {
+    "q": "Pourquoi le Soleil semble-t-il se lever et se coucher ?",
+    "r": "parce que la Terre tourne sur elle-même",
+    "f": [
+     "parce que le Soleil tourne autour de la Terre",
+     "parce que les nuages le cachent"
+    ],
+    "e": "C'est <strong>la Terre qui tourne sur elle-même</strong> : le Soleil semble bouger, mais c'est nous qui tournons."
+   }
+  ],
+  "cours": [
+   1,
+   2
+  ],
+  "portrait": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Nikolaus_Kopernikus_MOT.jpg/1280px-Nikolaus_Kopernikus_MOT.jpg",
+   "leg": "Nicolas Copernic, portrait de l'hôtel de ville de Toruń, vers 1580"
+  },
+  "texte": "Je m'appelle Nicolas Copernic. Je suis né en 1473 à Toruń, en Pologne. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Toru%C5%84%2C_Copernicus%27_house_-_panoramio.jpg/1280px-Toru%C5%84%2C_Copernicus%27_house_-_panoramio.jpg | La maison de Toruń où Copernic est né | 5] Mon père était marchand. Il est mort quand j'avais dix ans. C'est mon oncle, un évêque, qui s'est occupé de mon éducation. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Collegium_Maius_in_Krakow_01.jpg/1280px-Collegium_Maius_in_Krakow_01.jpg | Le Collegium Maius de l'université de Cracovie | enchaîné 10] J'ai étudié à l'université de Cracovie. C'est là que je me suis passionné pour l'astronomie. Puis je suis parti en Italie, pour étudier le droit et la médecine. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Frauenburger_Dom_2010.jpg/1280px-Frauenburger_Dom_2010.jpg | La cathédrale de Frombork, au bord de la mer Baltique | enchaîné 10] À mon retour, je me suis installé à Frombork, au nord de la Pologne. J'étais chanoine : je m'occupais des terres et de l'argent de la cathédrale. J'étais aussi médecin. [image: https://upload.wikimedia.org/wikipedia/commons/f/fa/Copernicus_Tower_in_Frombork.jpg | La tour dite « de Copernic », à Frombork | enchaîné 10] La nuit, j'observais le ciel. À mon époque, tout le monde pensait que la Terre était immobile, au centre du monde, et que le Soleil, la Lune, les planètes et les étoiles tournaient autour d'elle. [image: https://upload.wikimedia.org/wikipedia/commons/c/cb/De_Revolutionibus_ms_p9v.jpg | Le système de Copernic, dessiné de sa main : le Soleil au centre | enchaîné 10] Mais en calculant les mouvements des planètes, j'ai compris que tout devenait plus simple si l'on plaçait le Soleil au centre. La Terre est une planète comme les autres : elle tourne autour du Soleil en un an, et elle tourne sur elle-même en un jour. C'est pour cela que le Soleil semble se lever et se coucher. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Jan_Matejko-Astronomer_Copernicus-Conversation_with_God.jpg/1280px-Jan_Matejko-Astronomer_Copernicus-Conversation_with_God.jpg | L'astronome Copernic, tableau de Jan Matejko, 1872 | enchaîné 10] Cette idée était si nouvelle que j'ai attendu très longtemps avant de la publier. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/De_revolutionibus_orbium_coelestium_%28Nuremberg_Johann_Petreius_1543%29_title_page.jpg/1280px-De_revolutionibus_orbium_coelestium_%28Nuremberg_Johann_Petreius_1543%29_title_page.jpg | Le livre de Copernic, imprimé à Nuremberg en 1543 | enchaîné 10] Un jeune savant, Rheticus, est venu me voir et m'a convaincu. Mon livre, *Des révolutions des orbes célestes*, a été imprimé en 1543, l'année de ma mort. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Grabmal_Nikolaus_Kopernikus_Frauenburger_Dom_2010.jpg/1280px-Grabmal_Nikolaus_Kopernikus_Frauenburger_Dom_2010.jpg | La tombe de Copernic, cathédrale de Frombork | enchaîné 10] Je suis mort à Frombork, à soixante-dix ans. Plus tard, avec sa lunette, Galilée a montré que j'avais raison. [retour | 5]"
  },
  {
   "niveau": "CM1 – CM2",
@@ -5579,7 +5640,62 @@ const SAVANTS = [
   "portrait": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Justus_Sustermans_-_Portrait_of_Galileo_Galilei%2C_1636.jpg/1280px-Justus_Sustermans_-_Portrait_of_Galileo_Galilei%2C_1636.jpg",
    "leg": "Galilée, portrait par Justus Sustermans, 1636"
-  }
+  },
+  "id": "galilee",
+  "partie": "technique",
+  "apres": "cm-terre2",
+  "titre": "Galilée et sa lunette",
+  "questions": [
+   {
+    "q": "Quel instrument Galilée a-t-il tourné vers le ciel ?",
+    "r": "une lunette",
+    "f": [
+     "un microscope",
+     "une boussole"
+    ],
+    "e": "Galilée a tourné <strong>une lunette</strong> vers le ciel : personne ne l'avait fait avant lui."
+   },
+   {
+    "q": "Qu'a découvert Galilée autour de la planète Jupiter ?",
+    "r": "quatre satellites",
+    "f": [
+     "des anneaux de glace",
+     "une deuxième Terre"
+    ],
+    "e": "Galilée a découvert <strong>quatre satellites</strong> qui tournent autour de Jupiter."
+   },
+   {
+    "q": "Qu'a vu Galilée sur la Lune ?",
+    "r": "des montagnes et des creux",
+    "f": [
+     "des mers d'eau",
+     "des forêts"
+    ],
+    "e": "La Lune n'est pas lisse : Galilée y a vu <strong>des montagnes et des creux</strong>."
+   },
+   {
+    "q": "Galilée a donné raison à Copernic : c'est…",
+    "r": "la Terre qui tourne autour du Soleil",
+    "f": [
+     "le Soleil qui tourne autour de la Terre",
+     "la Lune qui est au centre"
+    ],
+    "e": "Comme Copernic, Galilée a montré que <strong>la Terre tourne autour du Soleil</strong>."
+   },
+   {
+    "q": "Pourquoi Galilée a-t-il été jugé à Rome ?",
+    "r": "parce que l'Église enseignait que la Terre était immobile",
+    "f": [
+     "parce qu'il avait volé une lunette",
+     "parce qu'il refusait de payer ses impôts"
+    ],
+    "e": "L'Église enseignait que <strong>la Terre était immobile</strong>, au centre de tout : Galilée a dû dire qu'il s'était trompé."
+   }
+  ],
+  "cours": [
+   1,
+   3
+  ]
  },
  {
   "niveau": "CM1 – CM2",
@@ -5587,7 +5703,67 @@ const SAVANTS = [
   "dates": "1578 – 1657",
   "domaine": "Médecine",
   "retenir": "A montré en 1628 que le cœur fait circuler le sang dans tout le corps.",
-  "voix": "homme"
+  "voix": "homme",
+  "id": "harvey",
+  "partie": "vivant",
+  "apres": "cm-respi",
+  "titre": "William Harvey et la circulation du sang",
+  "questions": [
+   {
+    "q": "Qu'a découvert William Harvey ?",
+    "r": "la circulation du sang",
+    "f": [
+     "les microbes",
+     "les vaccins"
+    ],
+    "e": "Harvey a découvert <strong>la circulation du sang</strong> : le sang tourne dans le corps, poussé par le cœur."
+   },
+   {
+    "q": "Le cœur fonctionne comme…",
+    "r": "une pompe",
+    "f": [
+     "un réservoir d'air",
+     "un filtre"
+    ],
+    "e": "Le cœur est <strong>une pompe</strong> : il pousse le sang dans tout le corps."
+   },
+   {
+    "q": "Le sang revient au cœur par…",
+    "r": "les veines",
+    "f": [
+     "les artères",
+     "les nerfs"
+    ],
+    "e": "Le sang part du cœur par les artères et <strong>revient par les veines</strong>."
+   },
+   {
+    "q": "À quoi servent les petites valves des veines ?",
+    "r": "à empêcher le sang de repartir en arrière",
+    "f": [
+     "à fabriquer le sang",
+     "à refroidir le sang"
+    ],
+    "e": "Les valves sont comme des clapets : elles <strong>empêchent le sang de repartir en arrière</strong>."
+   },
+   {
+    "q": "Dans quel pays vivait William Harvey ?",
+    "r": "en Angleterre",
+    "f": [
+     "en Espagne",
+     "en Allemagne"
+    ],
+    "e": "Harvey vivait <strong>en Angleterre</strong> ; il a étudié en Italie, à Padoue."
+   }
+  ],
+  "cours": [
+   1,
+   2
+  ],
+  "portrait": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Unknown_artist_-_William_Harvey_%281578%E2%80%931657%29_-_X183_-_Royal_College_of_Physicians.jpg",
+   "leg": "William Harvey, portrait anonyme, vers 1650, Collège royal des médecins, Londres"
+  },
+  "texte": "Je m'appelle William Harvey. Je suis né en 1578 à Folkestone, en Angleterre, au bord de la mer. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/William_Harvey_statue_in_Folkestone.jpg/1280px-William_Harvey_statue_in_Folkestone.jpg | La statue de William Harvey à Folkestone | 5] J'étais l'aîné de sept garçons. J'ai étudié à l'université de Cambridge. Puis je suis parti en Italie, à Padoue, où l'on enseignait la meilleure médecine d'Europe. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Padua_anatomical_theatre._Wellcome_M0015500.jpg/1280px-Padua_anatomical_theatre._Wellcome_M0015500.jpg | Le théâtre d'anatomie de l'université de Padoue | enchaîné 10] Dans ce théâtre, les étudiants regardaient leur professeur étudier l'intérieur du corps humain. Mon maître m'a montré que les veines ont de petites valves, comme des clapets. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Fotoreproductie_van_William_Harvey_demonstrating_to_Charles_I_the_circulation_of_the_blood_from_the_heart_of_a_deer_door_Robert_Hannah%2C_RP-F-2001-7-905-3.jpg/1280px-Fotoreproductie_van_William_Harvey_demonstrating_to_Charles_I_the_circulation_of_the_blood_from_the_heart_of_a_deer_door_Robert_Hannah%2C_RP-F-2001-7-905-3.jpg | William Harvey montre au roi Charles Ier le cœur d'une biche, d'après un tableau de Robert Hannah | enchaîné 10] Revenu à Londres, je suis devenu médecin à l'hôpital, puis médecin des rois Jacques Ier et Charles Ier. J'ai observé le cœur de très nombreux animaux, et j'en ai même montré un au roi. [image: https://upload.wikimedia.org/wikipedia/commons/d/d2/Title_page%2C_Harvey%2C_Exercitatio_anatomica%2C_1628_Wellcome_L0000182.jpg | Le livre de Harvey sur le mouvement du cœur et du sang, 1628 | enchaîné 10] À mon époque, on pensait que le foie fabriquait sans cesse du sang, et que ce sang se perdait dans le corps. En 1628, j'ai publié un livre qui montrait le contraire : le cœur est une pompe, et le sang circule. Il part du cœur par les artères, et il y revient par les veines. C'est la circulation du sang. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/William_Harvey_%281578-1657%29_Venenbild.jpg/1280px-William_Harvey_%281578-1657%29_Venenbild.jpg | Une expérience de Harvey : le bras serré par un lien, les veines gonflées | enchaîné 10] Une de mes preuves était simple : on serre le bras avec un lien. Les veines gonflent entre le lien et la main : le sang y remonte vers le cœur, et les valves l'empêchent de redescendre. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Royal_College_of_Physicians_-_bust_of_William_Harvey.jpg/1280px-Royal_College_of_Physicians_-_bust_of_William_Harvey.jpg | Le buste de William Harvey, Collège royal des médecins, Londres | enchaîné 10] J'ai aussi calculé la quantité de sang que le cœur pousse à chaque battement. En une heure, cela fait bien plus que le poids d'un homme ! Le foie ne pourrait jamais fabriquer autant de sang : c'est donc toujours le même sang qui tourne. Beaucoup de médecins se sont moqués de moi, mais peu à peu, ils ont reconnu que j'avais raison. Je suis mort près de Londres, à soixante-dix-neuf ans. [retour | 5]"
  },
  {
   "niveau": "CM1 – CM2",
@@ -5595,7 +5771,67 @@ const SAVANTS = [
   "dates": "1745 – 1827",
   "domaine": "Électricité",
   "retenir": "A inventé la pile électrique en 1800 ; le volt porte son nom.",
-  "voix": "homme"
+  "voix": "homme",
+  "id": "volta",
+  "partie": "matiere",
+  "apres": "cm-conv",
+  "titre": "Alessandro Volta invente la pile électrique",
+  "questions": [
+   {
+    "q": "Qu'a inventé Alessandro Volta en 1800 ?",
+    "r": "la pile électrique",
+    "f": [
+     "l'ampoule",
+     "le paratonnerre"
+    ],
+    "e": "Volta a inventé <strong>la pile électrique</strong>, qui donne un courant qui ne s'arrête pas."
+   },
+   {
+    "q": "De quoi était faite la pile de Volta ?",
+    "r": "de disques de cuivre et de zinc, et de carton mouillé d'eau salée",
+    "f": [
+     "de morceaux de bois et de pierre",
+     "de glaçons et de sel"
+    ],
+    "e": "La pile empilait <strong>des disques de cuivre et de zinc</strong>, séparés par du <strong>carton trempé dans l'eau salée</strong>."
+   },
+   {
+    "q": "Quelle unité porte le nom de Volta ?",
+    "r": "le volt",
+    "f": [
+     "le mètre",
+     "le litre"
+    ],
+    "e": "<strong>Le volt</strong> est l'unité de la tension électrique : une pile de 1,5 volt, une prise de 230 volts."
+   },
+   {
+    "q": "À qui Volta a-t-il présenté sa pile à Paris ?",
+    "r": "à Napoléon Bonaparte",
+    "f": [
+     "à Louis XIV",
+     "à Jules César"
+    ],
+    "e": "Volta a présenté sa pile à <strong>Napoléon Bonaparte</strong>, en 1801."
+   },
+   {
+    "q": "Dans une pile, l'énergie chimique se transforme en…",
+    "r": "énergie électrique",
+    "f": [
+     "énergie du vent",
+     "énergie musculaire"
+    ],
+    "e": "Une pile transforme l'énergie chimique en <strong>énergie électrique</strong>."
+   }
+  ],
+  "cours": [
+   2,
+   4
+  ],
+  "portrait": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/ETH-BIB-Volta%2C_Alessandro_%281745-1827%29-Portrait-Portr_02303.tif/lossy-page1-1280px-ETH-BIB-Volta%2C_Alessandro_%281745-1827%29-Portrait-Portr_02303.tif.jpg",
+   "leg": "Alessandro Volta, portrait gravé vers 1800, bibliothèque de l'ETH, Zurich"
+  },
+  "texte": "Je m'appelle Alessandro Volta. Je suis né en 1745 à Côme, en Italie, au bord d'un grand lac. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Tempio_Voltiano_in_Como_%281%29.jpg/1280px-Tempio_Voltiano_in_Como_%281%29.jpg | Le Temple voltien, le musée consacré à Volta, à Côme | 5] Tout jeune, je me suis passionné pour l'électricité, la grande curiosité de mon époque. J'ai écrit à des savants de toute l'Europe pour leur demander des conseils. [image: https://upload.wikimedia.org/wikipedia/commons/6/62/Electrophore_de_Volta.jpg | L'électrophore de Volta, gravure de 1904 | enchaîné 10] J'ai amélioré un appareil qui produit de l'électricité à volonté, grâce à une galette de résine que l'on frotte : l'électrophore. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Swamp.jpg/1280px-Swamp.jpg | Un marais | enchaîné 10] Un jour, au bord d'un lac, j'ai remué la vase d'un marais : des bulles sont montées. J'ai recueilli ce gaz, et j'ai vu qu'il brûlait. C'était le méthane, le gaz des marais. [image: https://upload.wikimedia.org/wikipedia/commons/d/d9/Aula_volta_pavia.jpg | La salle de cours de Volta, à l'université de Pavie | enchaîné 10] Je suis devenu professeur de physique à l'université de Pavie, près de Milan. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Luigi_Galvani_Experiment.jpeg/1280px-Luigi_Galvani_Experiment.jpeg | Les expériences de Galvani sur les grenouilles, 1791 | enchaîné 10] Un savant de Bologne, Galvani, avait vu des pattes de grenouille bouger quand on les touchait avec deux métaux. Il pensait que l'électricité venait de l'animal. Moi, je pensais qu'elle venait des deux métaux différents. [image: https://upload.wikimedia.org/wikipedia/commons/3/3a/Volta_batteries.jpg | Les dessins de la pile de Volta, publiés en 1800 | enchaîné 10] Pour le prouver, j'ai empilé des disques de cuivre et de zinc, séparés par des rondelles de carton trempées dans de l'eau salée. Et l'électricité est sortie, sans arrêt ! C'était la première pile électrique. Je l'ai annoncée en 1800, dans une lettre aux savants de Londres. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Pila_di_Volta_presso_il_Tempio_Voltiano_a_Como.jpg/1280px-Pila_di_Volta_presso_il_Tempio_Voltiano_a_Como.jpg | Une pile de Volta, au Temple voltien de Côme | enchaîné 10] Pour la première fois, on avait un courant électrique qui ne s'arrêtait pas. Dans ma pile, l'énergie chimique des métaux et de l'eau salée se transforme en énergie électrique. [image: https://upload.wikimedia.org/wikipedia/commons/0/0e/Painting_of_Volta_by_Bertini_%28photo%29.jpeg | Volta présente sa pile à Napoléon Bonaparte, tableau de Giuseppe Bertini | enchaîné 10] En 1801, à Paris, j'ai présenté ma pile à Napoléon Bonaparte. Il m'a remis une médaille d'or, et plus tard, il m'a fait comte. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Alessandro_volta_tomb.jpg/1280px-Alessandro_volta_tomb.jpg | La tombe d'Alessandro Volta, près de Côme | enchaîné 10] Je suis mort près de Côme en 1827. Aujourd'hui, l'unité de la tension électrique porte mon nom : le volt. [retour | 5]"
  },
  {
   "niveau": "6e – 5e",
@@ -5976,7 +6212,8 @@ function diapoEntreeParcours(sav) {
     const cle = `sav-${s.id}`;
     QUIZ[cle] = s.questions;
     NOTION_QUIZ[cle] = `Diaporama : ${s.nom}`;
-    L.splice(k + 1, 0, {
+    let j = k + 1; while (L[j] && L[j].savant) j += 1;   /* deux savants après le même exercice : dans l'ordre de la liste */
+    L.splice(j, 0, {
       jeu: `${L[k].classes[0]}-sav-${s.id}`, savant: s.id, quiz: cle, n: s.questions.length, classes: L[k].classes.slice(),
       titre: s.titre || s.nom,
       consigne: `<strong>Questions sur le diaporama</strong> : ${s.questions.length} questions sur ${esc(s.nom)}. Si tu as un doute, revois d'abord le diaporama (bouton 🎬). Si tu te trompes, tu as droit à un deuxième essai. Chaque bonne réponse du premier coup vaut 1 point.`,
