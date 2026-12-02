@@ -1,4 +1,4 @@
-/* MNEMOGRAM v125 — app.js */
+/* MNEMOGRAM v127 — app.js */
 /* ============================================================
    MNEMOGRAM — programme de l'application
    Jeu 1 : Reconnaissance des natures.
@@ -17,13 +17,15 @@ function versLeTableau() {
   s.insertAdjacentHTML('beforeend', `<span class="mm-explic-tableau">${d.innerHTML}</span>`);
   d.innerHTML = '';
 }
-/* v125 : les diaporamas des savants arrivent (bouton 🎬 en haut) ; premier film : Louis-Nicolas Bescherelle et l'art de conjuguer, après « les trois groupes de verbes » au CE, avec ses questions.
+/* v127 : diaporama d'Arnauld et Lancelot, la grammaire de Port-Royal (6e – 5e, après « Combien de propositions ? »), avec ses questions.
+   v126 : diaporama de Vaugelas et le bon usage (CM, après « Accorder dans le groupe nominal »), avec ses questions.
+   v125 : les diaporamas des savants arrivent (bouton 🎬 en haut) ; premier film : Louis-Nicolas Bescherelle et l'art de conjuguer, après « les trois groupes de verbes » au CE, avec ses questions.
    v124 : mentions légales et contact de MNEMÉDUCATION (contact@mnemeducation.fr), case d'accord de l'adulte à la création du compte.
    v123 : nouvelle adresse : mnemeducation.fr/gram (le portail MNEMÉDUCATION).
    v122 : la voix traduit en phrases les « + » et les « = » des formules (voir formulesEnMots).
    v121 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation,
    fiche du joueur, scores) ; le choix droitier / gaucher est aussi dans Mes paramètres techniques.*/
-const APP_VERSION = 'v125';
+const APP_VERSION = 'v127';
 
 const $ = (id) => document.getElementById(id);
 
@@ -7613,7 +7615,67 @@ const SAVANTS = [
   "dates": "1585 – 1650",
   "domaine": "Grammaire, bon usage",
   "voix": "homme",
-  "retenir": "Ses Remarques sur la langue françoise (1647) décrivent le « bon usage » de la langue."
+  "retenir": "Ses Remarques sur la langue françoise (1647) décrivent le « bon usage », la façon la plus soignée de parler et d'écrire.",
+  "id": "vaugelas",
+  "partie": "mots",
+  "apres": "cm-accgn",
+  "titre": "Vaugelas et le bon usage",
+  "portrait": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Claude_Favre_de_Vaugelas_-_Versailles_MV_2891.png",
+   "leg": "Claude Favre de Vaugelas, portrait peint après sa mort, château de Versailles"
+  },
+  "texte": "Je m'appelle Claude Favre de Vaugelas. Je suis né en 1585 à Meximieux, une petite ville près de Lyon. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Plaque_de_la_maison_natale_de_Vaugelas_%C3%A0_Meximieux.JPG/1280px-Plaque_de_la_maison_natale_de_Vaugelas_%C3%A0_Meximieux.JPG | La plaque de la maison natale de Vaugelas, à Meximieux | 5] Je suis venu vivre à Paris, près de la cour du roi. J'y ai écouté avec beaucoup d'attention comment parlaient les gens, et j'ai noté, jour après jour, ce qui me semblait juste et ce qui me semblait fautif. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Philippe_de_Champaigne_-_Portrait_de_Cardinal_Richelieu_%28NGL%29.jpg/1280px-Philippe_de_Champaigne_-_Portrait_de_Cardinal_Richelieu_%28NGL%29.jpg | Le cardinal de Richelieu, peint par Philippe de Champaigne | enchaîné 10] Le cardinal de Richelieu, le ministre du roi Louis XIII, a créé l'Académie française pour prendre soin de la langue. J'ai été l'un de ses premiers membres. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Le_dictionnaire_de_l%27Academie_fran%C3%A7oise_-_1694_-_T1_-_A-D.djvu/page1-1280px-Le_dictionnaire_de_l%27Academie_fran%C3%A7oise_-_1694_-_T1_-_A-D.djvu.jpg | Le frontispice du premier Dictionnaire de l'Académie française, publié en 1694 | enchaîné 10] L'Académie m'a confié son grand dictionnaire. Pendant quinze ans, j'ai travaillé sur les mots des premières lettres de l'alphabet. Ce dictionnaire n'a été publié que bien après ma mort. [image: https://upload.wikimedia.org/wikipedia/commons/0/09/Remarque_sur_la_langue_fran%C3%A7aise.jpeg | Le frontispice des Remarques sur la langue françoise de Vaugelas, en 1647 | enchaîné 10] En 1647, j'ai publié mes *Remarques sur la langue françoise*, utiles à ceux qui veulent bien parler et bien écrire. J'y ai décrit le bon usage : la façon de parler et d'écrire des gens les plus soigneux de mon temps. J'y ai donné beaucoup de conseils sur l'accord des mots, par exemple sur l'accord du participe passé. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/La_famille_de_Darius_aux_pieds_d%27Alexandre%2C_PPO3640%281%29.jpg/1280px-La_famille_de_Darius_aux_pieds_d%27Alexandre%2C_PPO3640%281%29.jpg | La famille de Darius aux pieds d'Alexandre, tapisserie d'après Charles Le Brun | enchaîné 10] Pendant trente ans, j'ai aussi traduit du latin un livre qui raconte la vie d'Alexandre le Grand, écrit par l'historien Quinte-Curce. Ma traduction a été publiée après ma mort. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Vaugelas_-_Remarques_sur_la_langue_fran%C3%A7oise%2C_tome_1%2C_1880.djvu/page1-1280px-Vaugelas_-_Remarques_sur_la_langue_fran%C3%A7oise%2C_tome_1%2C_1880.djvu.jpg | Une nouvelle édition des Remarques de Vaugelas, en 1880 | enchaîné 10] Je suis mort à Paris en 1650. Mais mes *Remarques* ont été lues et rééditées pendant des siècles. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quel livre Vaugelas a-t-il publié en 1647 ?",
+    "r": "les Remarques sur la langue françoise",
+    "f": [
+     "un livre de recettes",
+     "un atlas de la France"
+    ],
+    "e": "Il a publié ses <strong>Remarques sur la langue françoise</strong>, pour bien parler et bien écrire."
+   },
+   {
+    "q": "Pour Vaugelas, le « bon usage », c'est…",
+    "r": "la façon la plus soignée de parler et d'écrire",
+    "f": [
+     "la bonne façon d'utiliser un outil",
+     "la politesse à table"
+    ],
+    "e": "Le <strong>bon usage</strong>, c'est la façon de parler et d'écrire des gens les plus soigneux."
+   },
+   {
+    "q": "Qui a créé l'Académie française ?",
+    "r": "le cardinal de Richelieu",
+    "f": [
+     "Napoléon",
+     "Charlemagne"
+    ],
+    "e": "C'est <strong>le cardinal de Richelieu</strong>, ministre de Louis XIII."
+   },
+   {
+    "q": "Dans « des fleurs blanches », l'adjectif « blanches » s'accorde avec…",
+    "r": "le nom « fleurs »",
+    "f": [
+     "le déterminant « des » seulement",
+     "rien : il ne s'accorde pas"
+    ],
+    "e": "L'adjectif s'accorde en genre et en nombre avec <strong>le nom</strong> qu'il complète : <em>fleurs</em>, féminin pluriel."
+   },
+   {
+    "q": "Quel livre Vaugelas a-t-il traduit du latin pendant trente ans ?",
+    "r": "la vie d'Alexandre le Grand",
+    "f": [
+     "les fables de La Fontaine",
+     "la Bible"
+    ],
+    "e": "Il a traduit l'histoire d'<strong>Alexandre le Grand</strong>, écrite par Quinte-Curce."
+   }
+  ],
+  "cours": [
+   1,
+   3
+  ]
  },
  {
   "niveau": "6e – 5e",
@@ -7621,7 +7683,66 @@ const SAVANTS = [
   "dates": "XVIIe siècle",
   "domaine": "Grammaire",
   "voix": "homme",
-  "retenir": "La Grammaire de Port-Royal (1660) explique la langue par la logique de la pensée."
+  "retenir": "La Grammaire générale et raisonnée de Port-Royal (1660) explique les règles par la logique de la pensée : une proposition exprime un jugement.",
+  "id": "portroyal",
+  "partie": "phrase",
+  "apres": "c65-nbprop",
+  "titre": "Arnauld et Lancelot : la grammaire de Port-Royal",
+  "portrait": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Vue_perspective_de_l%27abbaye_de_Port-Royal_des_Champs_-_estampe_-_btv1b84049665.jpg/1280px-Vue_perspective_de_l%27abbaye_de_Port-Royal_des_Champs_-_estampe_-_btv1b84049665.jpg",
+   "leg": "L'abbaye de Port-Royal des Champs, près de Versailles, estampe du XVIIe siècle (on ne connaît pas le visage de Claude Lancelot)"
+  },
+  "texte": "Je m'appelle Claude Lancelot. Je suis né à Paris, et j'ai consacré ma vie à l'étude et à l'enseignement. [image: https://upload.wikimedia.org/wikipedia/commons/f/f6/Granges_de_Port-Royal_des_Champs_-_Les_Petites_%C3%89coles.png | Le bâtiment des Petites Écoles de Port-Royal des Champs | 5] Je suis venu vivre à Port-Royal, une abbaye près de Versailles. Avec des amis, j'y ai fondé les Petites Écoles. Nos élèves apprenaient à lire d'abord en français, et non en latin comme dans les autres écoles de l'époque. [image: https://upload.wikimedia.org/wikipedia/commons/b/b3/Jean_Racine_-_Versailles_MV_2926.jpg | Jean Racine, portrait d'après Jean-Baptiste Santerre, château de Versailles | enchaîné 10] L'un de nos élèves s'appelait Jean Racine. Il est devenu l'un des plus grands auteurs de théâtre de la langue française. Pour mes élèves, j'ai écrit des méthodes pour apprendre le latin, le grec, l'italien et l'espagnol, et aussi le *Jardin des racines grecques*. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Monsieur_Antoine_Arnauld_docteur_de_Sorbonne%2C_PA00354.jpg/1280px-Monsieur_Antoine_Arnauld_docteur_de_Sorbonne%2C_PA00354.jpg | Antoine Arnauld, gravure d'après Philippe de Champaigne | enchaîné 10] Mon ami Antoine Arnauld était un très grand savant. Ensemble, nous avons écrit une grammaire nouvelle. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Arnauld_-_Grammaire_g%C3%A9n%C3%A9rale_et_raisonn%C3%A9e%2C_contenant_les_fondemens_de_l%27art_de_parler%2C_expliqu%C3%A9s_d%27une_mani%C3%A8re_claire_.djvu/page7-1280px-Arnauld_-_Grammaire_g%C3%A9n%C3%A9rale_et_raisonn%C3%A9e%2C_contenant_les_fondemens_de_l%27art_de_parler%2C_expliqu%C3%A9s_d%27une_mani%C3%A8re_claire_.djvu.jpg | La page de titre de la Grammaire générale et raisonnée, édition de 1780 | enchaîné 10] En 1660 a paru notre *Grammaire générale et raisonnée*, qu'on appelle aussi la Grammaire de Port-Royal. Nous y avons expliqué les règles par la raison, c'est-à-dire par la façon dont on pense. Pour nous, une proposition exprime un jugement : on parle de quelque chose, le sujet, et on en dit quelque chose. Quand je dis « la terre est ronde », je juge que la terre est ronde. Une phrase peut contenir plusieurs jugements : elle contient alors plusieurs propositions. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Ve%C3%BCe_de_l%27Abbaye_de_Port_Royal%2C_de_l%27ordre_de_St_Bernard%2C_diocese_de_Paris%2C_a_une_lie%C3%BCe_de_Chevreuse_et_de_Trapes%2C_dans_le_Hurepoix_-_1709_-_dessin_-_Louis_Boudan_-_btv1b6901612f.jpg/1280px-Ve%C3%BCe_de_l%27Abbaye_de_Port_Royal%2C_de_l%27ordre_de_St_Bernard%2C_diocese_de_Paris%2C_a_une_lie%C3%BCe_de_Chevreuse_et_de_Trapes%2C_dans_le_Hurepoix_-_1709_-_dessin_-_Louis_Boudan_-_btv1b6901612f.jpg | L'abbaye de Port-Royal des Champs, dessinée par Louis Boudan en 1709 | enchaîné 10] Notre grammaire a été lue et étudiée dans toute l'Europe. J'ai fini ma vie en Bretagne, à Quimperlé, où je suis mort en 1695. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quel livre Arnauld et Lancelot ont-ils publié en 1660 ?",
+    "r": "la Grammaire générale et raisonnée",
+    "f": [
+     "les Remarques sur la langue françoise",
+     "le Dictionnaire de l'Académie"
+    ],
+    "e": "C'est la <strong>Grammaire générale et raisonnée</strong>, ou Grammaire de Port-Royal."
+   },
+   {
+    "q": "Dans quelle abbaye Lancelot a-t-il enseigné ?",
+    "r": "à Port-Royal des Champs",
+    "f": [
+     "au Mont-Saint-Michel",
+     "à Cluny"
+    ],
+    "e": "Il a enseigné aux <strong>Petites Écoles de Port-Royal</strong>, près de Versailles."
+   },
+   {
+    "q": "Quel grand auteur de théâtre a été élève à Port-Royal ?",
+    "r": "Jean Racine",
+    "f": [
+     "Molière",
+     "Victor Hugo"
+    ],
+    "e": "<strong>Jean Racine</strong> a été élève des Petites Écoles de Port-Royal."
+   },
+   {
+    "q": "Aux Petites Écoles, les élèves apprenaient à lire d'abord…",
+    "r": "en français",
+    "f": [
+     "en latin",
+     "en grec"
+    ],
+    "e": "Ils apprenaient à lire <strong>en français</strong>, ce qui était nouveau à l'époque."
+   },
+   {
+    "q": "Combien de propositions dans « Le chat dort et l'oiseau chante » ?",
+    "r": "deux",
+    "f": [
+     "une",
+     "trois"
+    ],
+    "e": "Deux verbes conjugués, <em>dort</em> et <em>chante</em> : <strong>deux propositions</strong>, deux jugements."
+   }
+  ],
+  "cours": [
+   4
+  ]
  },
  {
   "niveau": "4e – 3e",

@@ -1,4 +1,4 @@
-/* MNEMORTHO v29 — app.js (assemblé) */
+/* MNEMORTHO v31 — app.js (assemblé) */
 /* ============================================================
    MNEMORTHO — programme de l'application
    L'orthographe à travers la mémoire, du CE1 à la 3e.
@@ -61,8 +61,10 @@
    v26 : nouvelle adresse : mnemeducation.fr/ortho (le portail MNEMÉDUCATION).
    v27 : deux images de la mosaïque renommées sans accent (bnf-tite-live.jpg, enfant-ecrivant-browne.jpg) : leurs noms accentués s'abîmaient à la décompression sous Windows.
    v28 : mentions légales et contact de MNEMÉDUCATION (contact@mnemeducation.fr), case d'accord de l'adulte à la création du compte. 
-   v29 : les diaporamas des savants arrivent (bouton 🎬 en haut) ; premier film : Robert Estienne, l'imprimeur des premiers dictionnaires, après « la mémoire des mots » au CE, avec ses questions ; textes de 6e – 5e (orthographe lexicale) : explications reprises du fichier Word modifié par Stéphane (herbivore, insecticide, biographie, agriculteur, manuscrit, autobiographie, orthophoniste, pédiatre). */
-const APP_VERSION = 'v29';
+   v29 : les diaporamas des savants arrivent (bouton 🎬 en haut) ; premier film : Robert Estienne, l'imprimeur des premiers dictionnaires, après « la mémoire des mots » au CE, avec ses questions ; textes de 6e – 5e (orthographe lexicale) : explications reprises du fichier Word modifié par Stéphane (herbivore, insecticide, biographie, agriculteur, manuscrit, autobiographie, orthophoniste, pédiatre). 
+   v30 : diaporama d'Émile Littré, l'histoire des mots (CM, après « Les mots venus du latin »), avec ses questions. 
+   v31 : diaporama de Pierre Larousse (6e – 5e, après « Les radicaux latins et grecs »), avec ses questions. */
+const APP_VERSION = 'v31';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -8294,7 +8296,67 @@ const SAVANTS = [
   "dates": "1801 – 1881",
   "domaine": "Dictionnaire, histoire des mots",
   "voix": "homme",
-  "retenir": "Son Dictionnaire de la langue française raconte l'origine de chaque mot, souvent latine ou grecque."
+  "retenir": "Son Dictionnaire de la langue française donne, pour chaque mot, son étymologie : le mot latin ou grec d'où il vient.",
+  "id": "littre",
+  "partie": "lexique",
+  "apres": "cm-latin",
+  "titre": "Émile Littré et l'histoire des mots",
+  "portrait": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Maximilien-Paul-%C3%89mile_Littr%C3%A9_vers_1865.jpg/1280px-Maximilien-Paul-%C3%89mile_Littr%C3%A9_vers_1865.jpg",
+   "leg": "Émile Littré vers 1865, gravure d'après une photographie"
+  },
+  "texte": "Je m'appelle Émile Littré. Je suis né à Paris en 1801. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/F%C3%A9lix_Nadar_1820-1910_portraits_Emile_Littr%C3%A9.jpg/1280px-F%C3%A9lix_Nadar_1820-1910_portraits_Emile_Littr%C3%A9.jpg | Émile Littré photographié par Nadar | 5] J'ai été un très bon élève. J'ai étudié le latin et le grec, puis la médecine. J'ai traduit en français les livres d'Hippocrate, un célèbre médecin de la Grèce antique. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Littr%C3%A9_-_1863_-_A-C_-_page_de_titre.jpg/1280px-Littr%C3%A9_-_1863_-_A-C_-_page_de_titre.jpg | La page de titre du premier volume du Dictionnaire de la langue française, en 1863 | enchaîné 10] Puis je me suis lancé dans un immense travail : un dictionnaire de toute la langue française. J'y ai travaillé près de trente ans, aidé par ma femme et par ma fille. Le premier volume a paru en 1863, et le dernier, dix ans plus tard. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Littr%C3%A9_-_1863_-_A-C_-_page_941.jpg/1280px-Littr%C3%A9_-_1863_-_A-C_-_page_941.jpg | Une page du dictionnaire de Littré, avec la définition du mot « cyclone » | enchaîné 10] Pour chaque mot, j'ai donné ses différents sens, des phrases de grands écrivains qui l'emploient, son histoire, et surtout son étymologie : le mot latin ou grec d'où il vient. Par exemple, le mot « nuit » vient du latin « noctem ». C'est pour cela que le mot « nocturne », qui veut dire « de la nuit », a gardé le c et le t du latin. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Dictionnaire_Littr%C3%A9.JPG/1280px-Dictionnaire_Littr%C3%A9.JPG | Les quatre volumes du dictionnaire de Littré, édition de 1889 | enchaîné 10] Mes brouillons tenaient sur plus de quatre cent mille feuillets de papier, rangés dans huit caisses de bois. À la fin, mon dictionnaire a rempli quatre très gros volumes. Aujourd'hui encore, on l'appelle « le Littré ». [image: https://upload.wikimedia.org/wikipedia/commons/0/00/%C3%89mile_Littr%C3%A9_by_Andr%C3%A9_Gill.jpg | Émile Littré dessiné par le caricaturiste André Gill en 1879 | enchaîné 10] J'ai été élu à l'Académie française en 1871. Les dessinateurs de journaux s'amusaient à me représenter avec mes gros livres. [image: https://upload.wikimedia.org/wikipedia/commons/f/ff/Plaque_%C3%89mile_Littr%C3%A9%2C_44_rue_d%27Assas%2C_Paris_6.jpg | La plaque de la maison où Littré a vécu, rue d'Assas, à Paris | enchaîné 10] Je suis mort à Paris en 1881, dans ma maison de la rue d'Assas. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quel est le grand ouvrage d'Émile Littré ?",
+    "r": "un dictionnaire de la langue française",
+    "f": [
+     "un livre de cuisine",
+     "une carte du ciel"
+    ],
+    "e": "Littré a écrit un <strong>dictionnaire de la langue française</strong>, qu'on appelle « le Littré »."
+   },
+   {
+    "q": "L'étymologie d'un mot, c'est…",
+    "r": "son origine : le mot d'où il vient",
+    "f": [
+     "sa prononciation",
+     "son nombre de lettres"
+    ],
+    "e": "L'<strong>étymologie</strong>, c'est l'origine du mot, souvent un mot latin ou grec."
+   },
+   {
+    "q": "« Nuit » vient du latin « noctem ». Quel mot vient de la même racine ?",
+    "r": "nocturne",
+    "f": [
+     "nuage",
+     "noter"
+    ],
+    "e": "<em>Nocturne</em> (de la nuit) a gardé le <em>c</em> et le <em>t</em> du latin <em>noctem</em> : c'est la même <strong>famille</strong>."
+   },
+   {
+    "q": "Combien de temps Littré a-t-il travaillé à son dictionnaire ?",
+    "r": "près de trente ans",
+    "f": [
+     "un an",
+     "cent ans"
+    ],
+    "e": "Il y a travaillé <strong>près de trente ans</strong>."
+   },
+   {
+    "q": "Qui a aidé Littré à faire son dictionnaire ?",
+    "r": "sa femme et sa fille",
+    "f": [
+     "le roi",
+     "ses élèves de médecine"
+    ],
+    "e": "Il a été aidé par <strong>sa femme et sa fille</strong>."
+   }
+  ],
+  "cours": [
+   1,
+   2
+  ]
  },
  {
   "niveau": "6e – 5e",
@@ -8302,7 +8364,67 @@ const SAVANTS = [
   "dates": "1817 – 1875",
   "domaine": "Dictionnaires",
   "voix": "homme",
-  "retenir": "Instituteur, il a créé de grands dictionnaires ; sa devise : « Je sème à tout vent »."
+  "retenir": "Instituteur devenu éditeur, il a créé l'ancêtre du Petit Larousse (1856) et le Jardin des racines grecques et latines ; sa devise : « Je sème à tout vent ».",
+  "id": "larousse",
+  "partie": "lexique",
+  "apres": "65-radicaux",
+  "titre": "Pierre Larousse : « Je sème à tout vent »",
+  "portrait": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/8/88/Buste_Pierre_Larousse.jpg",
+   "leg": "Pierre Larousse, gravure d'après son buste"
+  },
+  "texte": "Je m'appelle Pierre Larousse. Je suis né en 1817 à Toucy, un bourg de Bourgogne. Mon père était charron et forgeron, et ma mère tenait une auberge. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Monument_Larousse_a_Toucy.jpg/1280px-Monument_Larousse_a_Toucy.jpg | Le monument à Pierre Larousse, à Toucy | 5] J'ai adoré l'école et les livres. À seize ans, j'ai obtenu une bourse pour aller étudier à Versailles et devenir maître d'école. Puis je suis revenu à Toucy, où j'ai été instituteur. [image: https://upload.wikimedia.org/wikipedia/commons/2/21/Cover_of_Larousse_French_dictionary.jpg | Le Nouveau Dictionnaire de la langue française de Pierre Larousse, 1856 | enchaîné 10] Je suis parti à Paris pour apprendre encore, dans les bibliothèques. En 1852, avec mon ami Augustin Boyer, un ancien instituteur comme moi, j'ai créé une maison d'édition. En 1856, j'y ai publié un petit dictionnaire, facile à consulter : c'est l'ancêtre du Petit Larousse. J'ai aussi écrit pour les élèves le *Jardin des racines grecques* et le *Jardin des racines latines* : on y apprend les radicaux grecs et latins, qui aident à comprendre et à bien écrire des milliers de mots. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Larousse_-_Grand_dictionnaire_universel_du_XIXe_si%C3%A8cle_-_Tome_1%2C_part._1%2C_A-Am.djvu/page1-1280px-Larousse_-_Grand_dictionnaire_universel_du_XIXe_si%C3%A8cle_-_Tome_1%2C_part._1%2C_A-Am.djvu.jpg | Le Grand Dictionnaire universel du XIXe siècle de Pierre Larousse, premier volume | enchaîné 10] Puis je me suis lancé dans un projet immense : le *Grand Dictionnaire universel du XIXe siècle*. Il a fini par compter quinze gros volumes et plus de vingt mille pages. Je voulais instruire tout le monde sur toutes choses. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Toucy-89-Larousse-01.JPG/1280px-Toucy-89-Larousse-01.JPG | La semeuse des dictionnaires Larousse, à l'entrée de Toucy | enchaîné 10] Ma devise était : « Je sème à tout vent ». Elle est devenue un dessin : une semeuse qui souffle sur une fleur de pissenlit, pour répandre le savoir partout. On la voit encore sur les dictionnaires Larousse. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Tombe_de_Pierre_Larousse_%281817%E2%80%931875%29.jpg/1280px-Tombe_de_Pierre_Larousse_%281817%E2%80%931875%29.jpg | La tombe de Pierre Larousse, au cimetière du Montparnasse, à Paris | enchaîné 10] Je suis mort à Paris en 1875, avant d'avoir vu terminé mon grand dictionnaire. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quel a été le premier métier de Pierre Larousse ?",
+    "r": "instituteur",
+    "f": [
+     "forgeron",
+     "imprimeur"
+    ],
+    "e": "Pierre Larousse a d'abord été <strong>instituteur</strong> à Toucy."
+   },
+   {
+    "q": "Quelle était la devise de Pierre Larousse ?",
+    "r": "« Je sème à tout vent »",
+    "f": [
+     "« Toujours plus loin »",
+     "« Lire, c'est grandir »"
+    ],
+    "e": "« <strong>Je sème à tout vent</strong> » : répandre le savoir partout, comme la semeuse qui souffle sur le pissenlit."
+   },
+   {
+    "q": "Quel dictionnaire de Larousse, publié en 1856, est l'ancêtre du Petit Larousse ?",
+    "r": "le Nouveau Dictionnaire de la langue française",
+    "f": [
+     "le Dictionnaire de l'Académie",
+     "le Littré"
+    ],
+    "e": "C'est le <strong>Nouveau Dictionnaire de la langue française</strong>, en 1856."
+   },
+   {
+    "q": "Le Jardin des racines grecques apprend…",
+    "r": "les radicaux qui viennent du grec",
+    "f": [
+     "à cultiver des plantes grecques",
+     "la cuisine grecque"
+    ],
+    "e": "On y apprend les <strong>radicaux grecs</strong>, qui servent à former beaucoup de mots français."
+   },
+   {
+    "q": "Dans « géographie », le radical grec « géo » veut dire…",
+    "r": "la terre",
+    "f": [
+     "l'eau",
+     "le feu"
+    ],
+    "e": "<em>Géo</em> veut dire <strong>la terre</strong> : la géographie décrit la terre ; la géologie l'étudie."
+   }
+  ],
+  "cours": [
+   3,
+   4
+  ]
  },
  {
   "niveau": "4e – 3e",
