@@ -1,4 +1,4 @@
-/* MNEMOSCIENCES v19 — app.js (assemblé) */
+/* MNEMOSCIENCES v20 — app.js (assemblé) */
 /* ============================================================
    MNEMOSCIENCES — programme de l'application
    Les sciences à travers la mémoire, du CE1 à la 3e.
@@ -27,8 +27,9 @@
    v16 : le pavé devient une petite calculatrice (+ − × ÷, =, C), comme dans MNEMOMATHS.
    v17 : nouvelle adresse : mnemeducation.fr/sciences (le portail MNEMÉDUCATION).
    v18 : mentions légales et contact de MNEMÉDUCATION (contact@mnemeducation.fr), case d'accord de l'adulte à la création du compte. 
-   v19 : les diaporamas des savants (bouton 🎬 en haut) : la liste par niveau et le film (Galilée), avec le rideau noir qui s'ouvre et se referme, comme dans Mnemart. */
-const APP_VERSION = 'v19';
+   v19 : les diaporamas des savants (bouton 🎬 en haut) : la liste par niveau et le film (Galilée), avec le rideau noir qui s'ouvre et se referme, comme dans Mnemart. 
+   v20 : diaporamas : même mise en scène que Mnemart (volets qui s'ouvrent et se referment, texte qui monte avec la voix). */
+const APP_VERSION = 'v20';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -5441,14 +5442,16 @@ const SAVANTS = [
    Pourquoi : la mémoire, ce n'est pas seulement celle des leçons ; c'est aussi celle de l'histoire des sciences.
    Chaque savant raconte sa vie à la première personne, en images, comme les artistes de Mnemart.
    - 🎬 ouvre la liste des diaporamas, rangée par niveau (onglets CE1 – CE2 … 4e – 3e) ;
-   - un diaporama s'ouvre comme dans Mnemart : un rideau noir avec le nom et les dates, qui s'ouvre en fondu,
-     puis le portrait, les images qui changent au fil du récit, le texte qui se surligne à mesure que la voix lit,
-     et le rideau qui se referme à la fin.
+   - un diaporama se déroule comme les films de Mnemart : un rideau noir avec le nom et les dates, qui s'ouvre en fondu ;
+     le portrait seul d'abord ; à la première image, les volets s'ouvrent (portrait | image | texte) ; le texte monte
+     doucement à mesure que la voix le lit, comme un générique ; à [retour], les volets se referment sur le portrait ;
+     à la fin, le rideau noir retombe.
    Le texte suit l'écriture des bios de Mnemart : [image: lien | légende | durée] et [retour | 5].
    ============================================================ */
 const DIAPO_NIVEAUX = ['CE1 – CE2', 'CM1 – CM2', '6e – 5e', '4e – 3e'];
 let diapoOnglet = null;
-const diapoFilm = { sid: 0, actif: false, pause: false, i: 0, morceaux: [], savant: null, minuteurs: [] };
+const diapoFilm = { sid: 0, actif: false, pause: false, fini: false, i: 0, morceaux: [], savant: null, minuteurs: [], raf: 0,
+  pos: 0, posVoix: 0, t0: 0, cps: 13, solo: true, imgCourante: '' };
 
 /* la page Wikimedia Commons d'une image (pour les crédits), retrouvée à partir de son adresse */
 function diapoPageCommons(src) {
@@ -5463,10 +5466,11 @@ function diapoDecoupe(sav) {
     if (!m.trim()) return;
     const im = m.match(/^\[image:\s*([^|]+)\|\s*([^|\]]+)/);
     if (im) { img = { src: im[1].trim(), leg: im[2].trim() }; return; }
-    if (/^\[retour/.test(m)) { img = portrait; return; }
+    if (/^\[retour/.test(m)) { img = portrait; const d = m.match(/\|\s*(\d+)/); morceaux.retourFinal = d ? +d[1] : 3; return; }
+    morceaux.retourFinal = 0;
     morceaux.push({ img, texte: m.trim() });
   });
-  return morceaux;
+  return morceaux;   /* retourFinal : un [retour] après la dernière phrase = les volets se referment sur le portrait avant la fin */
 }
 
 /* ---------- la liste ---------- */
@@ -5481,12 +5485,13 @@ function diapoConstruitListe() {
         <div class="diapo-list" id="diapo-list"></div>
       </div>
     </div>
-    <div id="diapo-film" class="diapo-film hidden" role="dialog" aria-modal="true" aria-label="Diaporama">
+    <div id="diapo-film" class="diapo-film diapo-solo hidden" role="dialog" aria-modal="true" aria-label="Diaporama">
       <button type="button" class="diapo-x diapo-film-x" id="diapo-film-close" aria-label="Fermer" title="Fermer">✕</button>
       <div class="diapo-rideau" id="diapo-rideau"><div class="diapo-rideau-titre" id="diapo-rideau-titre"></div><div class="diapo-rideau-sous" id="diapo-rideau-sous"></div></div>
-      <div class="diapo-col diapo-col-portrait"><img id="diapo-portrait" alt="" /><p class="diapo-nom" id="diapo-nom"></p></div>
+      <div class="diapo-col diapo-col-portrait"><img id="diapo-portrait" alt="" /><p class="diapo-legende diapo-legende-portrait" id="diapo-portrait-leg"></p></div>
       <div class="diapo-col diapo-col-image"><div class="diapo-images" id="diapo-images"></div><p class="diapo-legende" id="diapo-legende"></p><a class="diapo-credit" id="diapo-credit" href="#" target="_blank" rel="noopener">crédits de l'image</a></div>
-      <div class="diapo-col diapo-col-texte"><div class="diapo-texte" id="diapo-texte"></div>
+      <div class="diapo-col diapo-col-texte"><p class="diapo-nom" id="diapo-nom"></p>
+        <div class="diapo-defile" id="diapo-defile"><div class="diapo-pad" id="diapo-pad-haut"></div><div class="diapo-texte" id="diapo-texte"></div><div class="diapo-pad" id="diapo-pad-bas"></div></div>
         <div class="diapo-boutons"><button type="button" id="diapo-pause" class="diapo-btn">⏸ Pause</button><button type="button" id="diapo-debut" class="diapo-btn">⟲ Recommencer</button></div></div>
     </div>`);
   $('diapo-close').addEventListener('click', () => $('diapo-picker').classList.add('hidden'));
@@ -5514,69 +5519,158 @@ function diapoOuvreListe() {
 /* ---------- le film ---------- */
 function diapoMinuteur(f, ms) { diapoFilm.minuteurs.push(setTimeout(f, ms)); }
 function diapoStop() { diapoFilm.minuteurs.forEach(clearTimeout); diapoFilm.minuteurs = []; if ('speechSynthesis' in window) speechSynthesis.cancel(); }
+const DIAPO_VOLETS_MS = 1200;   /* durée d'ouverture et de fermeture des volets, comme dans Mnemart */
+/* les volets : « solo » = le portrait seul ; sinon portrait | image | texte. L'image change en fondu enchaîné. */
 function diapoMontre(img) {
+  const sav = diapoFilm.savant; const portrait = sav.portrait || {};
+  const film = $('diapo-film');
+  if (!img || !img.src || img.src === portrait.src) { film.classList.add('diapo-solo'); diapoFilm.solo = true; return; }
   const box = $('diapo-images');
   let el = [...box.children].find((e) => e.dataset.src === img.src);
-  if (!el && img.src) { el = new Image(); el.alt = ''; el.dataset.src = img.src; el.src = img.src; box.appendChild(el); }
+  if (!el) { el = new Image(); el.alt = ''; el.dataset.src = img.src; el.src = img.src; box.appendChild(el); }
+  const ouvre = diapoFilm.solo;
   [...box.children].forEach((e) => e.classList.toggle('on', e === el));
-  $('diapo-legende').textContent = img.leg || '';
-  const page = diapoPageCommons(img.src);
-  $('diapo-credit').classList.toggle('hidden', !page); if (page) $('diapo-credit').href = page;
+  if (ouvre) { film.classList.remove('diapo-solo'); diapoFilm.solo = false; }
+  diapoFilm.imgCourante = img.src;
+  const leg = $('diapo-legende'), cr = $('diapo-credit');
+  if (leg.textContent !== (img.leg || '')) {
+    [leg, cr].forEach((e) => { e.style.opacity = '0'; });
+    diapoMinuteur(() => {
+      leg.textContent = img.leg || '';
+      const page = diapoPageCommons(img.src);
+      cr.classList.toggle('hidden', !page); if (page) cr.href = page;
+      [leg, cr].forEach((e) => { e.style.opacity = '1'; });
+    }, ouvre ? DIAPO_VOLETS_MS : 800);
+  }
+}
+/* le texte : un seul bloc ; on garde la place de chaque caractère pour savoir où en est la voix */
+function diapoRendTexte() {
+  const box = $('diapo-texte'); box.textContent = '';
+  const noeuds = []; let pos = 0;
+  diapoFilm.morceaux.forEach((m, k) => {
+    m.debut = pos;
+    const p = document.createElement('span'); p.className = 'diapo-phrase';
+    String(m.texte).split(/(\*[^*]+\*)/).forEach((bout) => {
+      if (!bout) return;
+      const it = /^\*[^*]+\*$/.test(bout); const txt = it ? bout.slice(1, -1) : bout;
+      const n = document.createTextNode(txt);
+      if (it) { const em = document.createElement('em'); em.appendChild(n); p.appendChild(em); } else p.appendChild(n);
+      noeuds.push({ n, a: pos, b: pos + txt.length }); pos += txt.length;
+    });
+    m.fin = pos; m.plat = String(m.texte).replace(/\*/g, '');
+    p.appendChild(document.createTextNode(' ')); box.appendChild(p);
+  });
+  diapoFilm.noeuds = noeuds; diapoFilm.total = pos;
+}
+/* hauteur, dans la zone qui défile, d'un caractère du texte */
+function diapoY(off) {
+  const col = $('diapo-defile'); const N = diapoFilm.noeuds; if (!N || !N.length) return 0;
+  let t = N[N.length - 1], l = t.n.length;
+  for (const x of N) { if (off <= x.b) { t = x; l = Math.max(0, Math.min(x.n.length, off - x.a)); break; } }
+  const r = document.createRange(); r.setStart(t.n, l); r.setEnd(t.n, Math.min(t.n.length, l + 1));
+  const rc = r.getClientRects()[0] || r.getBoundingClientRect();
+  return rc.top - col.getBoundingClientRect().top + col.scrollTop;
+}
+/* place laissée au-dessus et au-dessous du texte : pendant le film, le texte part du bas et monte comme un générique */
+function diapoMarges() {
+  const col = $('diapo-defile'); if (!col) return;
+  const film = true;
+  $('diapo-pad-haut').style.height = Math.round(col.clientHeight * (film ? 0.9 : 0.02)) + 'px';
+  $('diapo-pad-bas').style.height = Math.round(col.clientHeight * (film ? 0.6 : 0.05)) + 'px';
+}
+/* à chaque image de l'écran : le texte monte doucement pour que la ligne lue reste à un peu plus de la moitié de la hauteur */
+function diapoImage() {
+  const F = diapoFilm; F.raf = 0;
+  if (!F.actif || F.fini) return;
+  const col = $('diapo-defile');
+  const parle = !F.pause && F.t0 && F.i < F.morceaux.length;
+  if (parle) {
+    const m = F.morceaux[F.i];
+    const estime = m.debut + Math.min(m.plat.length * 0.98, ((performance.now() - F.t0) / 1000) * F.cps);
+    const vise = Math.max(estime, F.posVoix);
+    F.pos = Math.max(F.pos, Math.min(m.fin, F.pos + (vise - F.pos) * 0.1));
+  }
+  const frac = window.innerWidth <= 760 ? 0.5 : 0.55;
+  const max = Math.max(0, col.scrollHeight - col.clientHeight);
+  const cible = Math.max(0, Math.min(max, diapoY(F.pos) - col.clientHeight * frac));
+  const d = cible - col.scrollTop;
+  col.scrollTop = Math.abs(d) < 0.6 ? cible : col.scrollTop + d * 0.08;
+  F.raf = requestAnimationFrame(diapoImage);
 }
 function diapoLance(sav) {
   if (!sav) return;
-  diapoConstruitListe(); diapoStop();
+  diapoConstruitListe(); diapoStop(); cancelAnimationFrame(diapoFilm.raf);
   diapoFilm.sid += 1;
-  Object.assign(diapoFilm, { actif: true, pause: false, i: 0, savant: sav, morceaux: diapoDecoupe(sav) });
-  $('diapo-images').innerHTML = '';
+  Object.assign(diapoFilm, { actif: true, pause: false, fini: false, i: 0, savant: sav, morceaux: diapoDecoupe(sav), pos: 0, posVoix: 0, t0: 0, solo: true, imgCourante: '' });
+  const film = $('diapo-film');
+  film.style.setProperty('--volets-ms', DIAPO_VOLETS_MS + 'ms');
+  film.classList.add('diapo-solo'); film.classList.add('diapo-en-film');
+  $('diapo-images').innerHTML = ''; $('diapo-legende').textContent = ''; $('diapo-credit').classList.add('hidden');
   $('diapo-portrait').src = (sav.portrait && sav.portrait.src) || '';
+  $('diapo-portrait-leg').textContent = (sav.portrait && sav.portrait.leg) || '';
   $('diapo-nom').innerHTML = `${esc(sav.nom)}<small>${esc(sav.dates)}</small>`;
-  $('diapo-texte').innerHTML = diapoFilm.morceaux.map((m, k) => `<span class="diapo-phrase" data-k="${k}">${esc(m.texte).replace(/\*([^*]+)\*/g, '<em>$1</em>')} </span>`).join('');
+  diapoRendTexte();
   $('diapo-pause').textContent = '⏸ Pause';
   /* le rideau : nom et dates sur fond noir, puis il s'ouvre en fondu (comme les films de Mnemart) */
   const r = $('diapo-rideau');
   $('diapo-rideau-titre').textContent = sav.nom; $('diapo-rideau-sous').textContent = sav.dates;
   r.style.transition = 'none'; r.classList.add('on'); void r.offsetWidth; r.style.transition = '';
-  $('diapo-film').classList.remove('hidden');
-  diapoMontre(diapoFilm.morceaux[0] ? diapoFilm.morceaux[0].img : sav.portrait || {});
-  diapoMinuteur(() => r.classList.remove('on'), 3500);
-  diapoMinuteur(() => diapoDit(0), 4900);
+  film.classList.remove('hidden');
+  diapoMarges(); $('diapo-defile').scrollTop = 0;
+  diapoMinuteur(() => r.classList.remove('on'), 4000);
+  diapoMinuteur(() => { diapoFilm.raf = requestAnimationFrame(diapoImage); diapoDit(0); }, 5000);
+}
+function diapoFin() {
+  const F = diapoFilm;
+  F.fini = true; F.i = F.morceaux.length; cancelAnimationFrame(F.raf); F.raf = 0;
+  /* un [retour] à la fin : les volets se referment sur le portrait, qu'on regarde quelques secondes */
+  const r = F.morceaux.retourFinal ? F.morceaux.retourFinal * 1000 : 0;
+  if (r) diapoMontre(F.savant.portrait || {});
+  /* comme dans Mnemart : fondu au noir, puis on revient tout seul à la liste des diaporamas */
+  diapoMinuteur(() => {
+    $('diapo-rideau-titre').textContent = ''; $('diapo-rideau-sous').textContent = '';
+    $('diapo-rideau').classList.add('on');
+  }, r + 1500);
+  diapoMinuteur(() => { if (F.actif && F.fini) diapoFerme(); }, r + 1500 + 1400 + 900);
 }
 function diapoDit(k) {
-  if (!diapoFilm.actif || diapoFilm.pause) return;
-  diapoFilm.i = k;
-  if (k >= diapoFilm.morceaux.length) {   /* la fin : retour au portrait, puis le rideau se referme */
-    diapoMontre(diapoFilm.savant.portrait || {});
-    document.querySelectorAll('.diapo-phrase').forEach((p) => p.classList.remove('lue'));
-    diapoMinuteur(() => { $('diapo-rideau-titre').textContent = ''; $('diapo-rideau-sous').textContent = ''; $('diapo-rideau').classList.add('on'); }, 2500);
-    return;
-  }
-  const m = diapoFilm.morceaux[k];
+  const F = diapoFilm;
+  if (!F.actif || F.pause) return;
+  F.i = k;
+  if (k >= F.morceaux.length) { diapoFin(); return; }
+  const m = F.morceaux[k];
   diapoMontre(m.img);
-  document.querySelectorAll('.diapo-phrase').forEach((p) => p.classList.toggle('lue', +p.dataset.k === k));
-  const cur = document.querySelector(`.diapo-phrase[data-k="${k}"]`);
-  if (cur) cur.scrollIntoView({ block: 'center', behavior: 'smooth' });
-  const suite = () => diapoMinuteur(() => diapoDit(k + 1), 900);
-  if (!volumeLevel || !('speechSynthesis' in window)) { diapoMinuteur(() => diapoDit(k + 1), Math.max(4000, m.texte.length * 70)); return; }
+  F.pos = Math.max(F.pos, m.debut); F.posVoix = m.debut; F.t0 = performance.now();
+  const suite = () => diapoMinuteur(() => diapoDit(k + 1), 700);
+  if (!volumeLevel || !('speechSynthesis' in window)) { F.cps = 13; diapoMinuteur(() => diapoDit(k + 1), Math.max(4000, m.plat.length * 77)); return; }
   speechSynthesis.cancel();
-  const v = pickFrenchVoice(diapoFilm.savant.voix || 'homme');
-  const t = (typeof lisibleParLaVoix === 'function' ? lisibleParLaVoix(m.texte) : m.texte).replace(/\*/g, '').replace(/[«»]/g, '');
-  const u = new SpeechSynthesisUtterance(fixPronunciation(t, v));
+  const v = pickFrenchVoice(F.savant.voix || 'homme');
+  const t = (typeof lisibleParLaVoix === 'function' ? lisibleParLaVoix(m.plat) : m.plat).replace(/[«»]/g, '');
+  const dit = fixPronunciation(t, v);
+  const u = new SpeechSynthesisUtterance(dit);
   u.lang = 'fr-FR'; if (v) u.voice = v; u.volume = volumeLevel / 5; u.rate = 0.95;
-  const sid = diapoFilm.sid;
-  u.onend = () => { if (sid === diapoFilm.sid && diapoFilm.actif && !diapoFilm.pause) suite(); };
+  const sid = F.sid; const ratio = m.plat.length / Math.max(1, dit.length);
+  u.onboundary = (e) => { if (sid === F.sid && typeof e.charIndex === 'number') F.posVoix = m.debut + Math.min(m.plat.length, e.charIndex * ratio); };
+  u.onend = () => {
+    if (sid !== F.sid || !F.actif || F.pause) return;
+    const dur = (performance.now() - F.t0) / 1000; if (dur > 1) F.cps = F.cps * 0.5 + (m.plat.length / dur) * 0.5;   /* vitesse réelle de cette voix */
+    F.posVoix = m.fin; suite();
+  };
   speechSynthesis.speak(u);
 }
 function diapoPause() {
-  if (!diapoFilm.actif) return;
-  diapoFilm.pause = !diapoFilm.pause;
-  $('diapo-pause').textContent = diapoFilm.pause ? '▶ Reprendre' : '⏸ Pause';
-  if (diapoFilm.pause) diapoStop(); else diapoDit(diapoFilm.i);   /* on reprend au début de la phrase en cours */
+  const F = diapoFilm;
+  if (!F.actif) return;
+  F.pause = !F.pause;
+  $('diapo-pause').textContent = F.pause ? '▶ Reprendre' : '⏸ Pause';
+  if (F.pause) diapoStop();
+  else { F.pos = F.morceaux[F.i] ? F.morceaux[F.i].debut : F.pos; diapoDit(F.i); }   /* on reprend au début de la phrase en cours */
 }
 function diapoFerme() {
-  diapoFilm.actif = false; diapoStop();
+  diapoFilm.actif = false; diapoStop(); cancelAnimationFrame(diapoFilm.raf); diapoFilm.raf = 0;
   $('diapo-film').classList.add('hidden');
   diapoOuvreListe();   /* comme dans Mnemart : après un diaporama, on revient à la liste */
 }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && diapoFilm.actif && !$('diapo-film').classList.contains('hidden')) diapoFerme(); });
+window.addEventListener('resize', () => { if (diapoFilm.actif) diapoMarges(); });
 $('global-cinema-button')?.addEventListener('click', diapoOuvreListe);
