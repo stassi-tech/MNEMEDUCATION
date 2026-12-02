@@ -1,4 +1,4 @@
-/* MNEMOMATHS v18 — feuille de style */
+/* MNEMOMATHS v19 — feuille de style */
 /* ============================================================
    MNEMOGRAM — feuille de style
    Reprend l'interface de Mnemart (ambiance de base « Salon Renoir » : beige / bronze),
@@ -1109,3 +1109,28 @@ body.lefty .quiz-grid > * { direction:ltr; }
   .diapo-film.diapo-en-film .diapo-defile { -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 14%, #000 66%, transparent 100%); mask-image:linear-gradient(to bottom, transparent 0, #000 14%, #000 66%, transparent 100%); }
   .diapo-boutons { margin:6px -16px 0; padding:6px 10px; }
 }
+/* l'écran de fin du film, sur le rideau noir : les questions, revoir, fermer */
+.diapo-fin { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:18px; }
+.diapo-fin.hidden { display:none; }
+.diapo-fin button { font:700 1rem Arial,sans-serif; padding:11px 20px; border-radius:8px; cursor:pointer; }
+.diapo-fin .diapo-fin-q { background:#e8c66a; color:#1a1408; border:1px solid #e8c66a; font-size:1.1rem; }
+.diapo-fin .diapo-fin-b { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.4); }
+@media (hover:hover) { .diapo-fin button:hover { filter:brightness(1.12); } }
+
+/* dans la liste des exercices : la case du savant, glissée après l'exercice qui lui correspond */
+.home-savant { display:flex; align-items:stretch; gap:14px; padding:12px; border-radius:6px; background:#17181b; color:#eee; border:1px solid #3a3326; box-shadow:0 3px 10px rgba(0,0,0,.18); text-align:left; }
+.home-savant img { flex:0 0 auto; width:78px; height:96px; object-fit:cover; object-position:center 20%; border-radius:4px; background:#000; }
+.home-savant .sav-clap { flex:0 0 auto; width:78px; display:flex; align-items:center; justify-content:center; font-size:2rem; }
+.home-savant .sav-corps { display:flex; flex-direction:column; gap:4px; min-width:0; flex:1 1 auto; font-family:Arial,sans-serif; }
+.home-savant .sav-titre { font-size:1rem; color:#e8c66a; }
+.home-savant .sav-titre strong { color:#fff; }
+.home-savant .sav-sous { font-family:Georgia,serif; font-style:italic; font-size:.88rem; color:#c9c9c9; }
+.home-savant .sav-boutons { display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding-top:6px; }
+.home-savant button, .results-savant button { font:700 .88rem Arial,sans-serif; padding:8px 12px; border-radius:6px; cursor:pointer; }
+.home-savant .sav-voir, .results-savant .sav-voir { background:#e8c66a; color:#1a1408; border:1px solid #e8c66a; }
+.home-savant .sav-q { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.4); }
+@media (hover:hover) { .home-savant button:hover, .results-savant button:hover { filter:brightness(1.12); } }
+/* à la fin d'un exercice : l'invitation à voir le diaporama du savant */
+.results-savant { margin:14px auto 4px; max-width:560px; padding:12px 14px; border-radius:6px; background:#17181b; color:#eee; text-align:center; font-family:Arial,sans-serif; }
+.results-savant p { margin:0 0 10px; line-height:1.4; }
+.results-savant strong { color:#e8c66a; }

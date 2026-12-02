@@ -1,4 +1,4 @@
-/* MNEMOMATHS v18 — app.js (assemblé) */
+/* MNEMOMATHS v19 — app.js (assemblé) */
 /* ============================================================
    MNEMOMATHS — programme de l'application
    Les mathématiques à travers la mémoire, du CE1 à la 3e.
@@ -18,8 +18,9 @@
    v15 : nouvelle adresse : mnemeducation.fr/maths (le portail MNEMÉDUCATION).
    v16 : mentions légales et contact de MNEMÉDUCATION (contact@mnemeducation.fr), case d'accord de l'adulte à la création du compte. 
    v17 : les diaporamas des savants (bouton 🎬 en haut) : la liste par niveau et le film, avec le rideau noir qui s'ouvre et se referme, comme dans Mnemart. 
-   v18 : diaporamas : même mise en scène que Mnemart (volets qui s'ouvrent et se referment, texte qui monte avec la voix). */
-const APP_VERSION = 'v18';
+   v18 : diaporamas : même mise en scène que Mnemart (volets qui s'ouvrent et se referment, texte qui monte avec la voix). 
+   v19 : les diaporamas des savants du CE entrent dans la progression : après l'exercice qui leur correspond, une case 🎬 Diaporama + ❓ Questions ; l'écran des résultats invite à voir le diaporama ; à la fin du film, le rideau propose les questions ; les questions comptent dans le bilan et les plus importantes rejoignent le quiz de cours. */
+const APP_VERSION = 'v19';
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
    v6 : les exercices et les quiz de cours du 6e – 5e (relatifs, calcul littéral, π, statistiques, probabilités, symétrie centrale…).
@@ -3336,15 +3337,17 @@ function dessinePortail() {
     let n = 0, nb = 0;
     const L0 = PARCOURS[partie].map((e, k) => ({ e, k })).filter(({ e }) => e.classes.includes(classeAccueil));
     const L = [...L0.filter(({ e }) => !e.bilan && !e.avenir && !e.quizCours), ...L0.filter(({ e }) => e.bilan), ...L0.filter(({ e }) => e.quizCours), ...L0.filter(({ e }) => e.avenir)];
-    const nEx = L.filter(({ e }) => !e.bilan && !e.avenir && !e.quizCours).length, premierBilan = L.findIndex(({ e }) => e.bilan), premierQuiz = L.findIndex(({ e }) => e.quizCours), premierAvenir = L.findIndex(({ e }) => e.avenir);
+    const nEx = L.filter(({ e }) => !e.bilan && !e.avenir && !e.quizCours && !e.savant).length, premierBilan = L.findIndex(({ e }) => e.bilan), premierQuiz = L.findIndex(({ e }) => e.quizCours), premierAvenir = L.findIndex(({ e }) => e.avenir);
     let nq = 0;
     const titreEx = nEx ? `<p class="home-etape"><strong>Apprendre pas à pas</strong> : ${nEx} exercices, une notion à la fois, avec des questions de plus en plus difficiles. Les questions changent à chaque partie.</p>` : '';
     const titreBilan = '<p class="home-etape"><strong>Faire le bilan</strong> : toutes les notions de la partie, mélangées.</p>';
     const titreQuiz = '<p class="home-etape"><strong>Retenir le cours</strong> : les questions de cours à savoir par cœur. Ce sont toujours les mêmes qui reviennent.</p>';
     const titreAvenir = '<p class="home-etape"><strong>Bientôt</strong> : les exercices prévus par le programme, qui arrivent.</p>';
     document.querySelector(`[data-liste="${partie}"]`).innerHTML = titreEx + L.map(({ e, k }, idx) => {
-      const nom = e.bilan ? `Bilan ${++nb}` : e.quizCours ? `Quiz ${++nq}` : e.avenir ? '' : `Exercice ${++n}`;
+      const nom = e.bilan ? `Bilan ${++nb}` : e.quizCours ? `Quiz ${++nq}` : e.avenir || e.savant ? '' : `Exercice ${++n}`;
       const avant = (idx === premierBilan ? titreBilan : '') + (idx === premierQuiz ? titreQuiz : '') + (idx === premierAvenir ? titreAvenir : '');
+      /* le diaporama d'un savant, glissé après l'exercice qui lui correspond (voir x-parcours-savants.js) */
+      if (e.savant) return avant + diapoCaseAccueil(e, partie, k);
       return avant + (e.avenir
         ? `<button type="button" class="home-mode-button avenir" disabled><span class="label">${e.titre}</span><span class="desc">bientôt</span></button>`
         : `<button type="button" class="home-mode-button${e.bilan ? ' bilan' : ''}${e.quizCours ? ' bilan quiz' : ''}" data-partie-ex="${partie}" data-k="${k}" data-nom="${nom}"><span class="label"><strong>${nom}</strong><br>${e.titre}</span></button>`);
@@ -3357,7 +3360,12 @@ function dessinePortail() {
   }));
   document.querySelectorAll('[data-partie-ex]').forEach((b) => b.addEventListener('click', () => {
     const p = b.dataset.partieEx, e = PARCOURS[p][Number(b.dataset.k)], C = CLASSES.find((c) => c.id === classeAccueil);
+    if (e.savant) { diapoOuvreQuestions(e, p); return; }
     openGame({ ...e, partie: p, titreComplet: `${C.nom} · ${PARTIES_NOM[p]} · ${b.dataset.nom.toLowerCase()} : ${e.titre}` });
+  }));
+  document.querySelectorAll('[data-savant-voir]').forEach((b) => b.addEventListener('click', () => {
+    const p = b.dataset.savantVoir, e = PARCOURS[p][Number(b.dataset.k)];
+    diapoLance(diapoSavant(e.savant), { depuis: "parcours" });
   }));
 }
 let partieAccueil = '';
@@ -4659,6 +4667,8 @@ const CALC_EXERCICES_SANS = new Set(PARCOURS.nombres.filter((e) => e.gen && !['p
    LES DIAPORAMAS DES SAVANTS — la liste (MNEMOMATHS)
    Chaque savant : niveau, nom, dates, domaine, l'essentiel à retenir (liste validée par Stéphane le 2 décembre 2026).
    « texte » n'existe que pour les diaporamas déjà écrits ; les autres apparaissent comme « bientôt ».
+   Niveau CE (2 décembre 2026) : « apres » = l'exercice après lequel le diaporama prend place dans la progression,
+   « questions » = le petit quiz sur le diaporama, « cours » = les questions qui rejoignent aussi le quiz de cours de la partie.
    Le texte s'écrit comme les bios de Mnemart : [image: lien | légende | durée], [retour | 5] pour revenir au portrait.
    ------------------------------------------------------------ */
 const SAVANTS = [
@@ -4668,7 +4678,73 @@ const SAVANTS = [
   "dates": "vers 780 – vers 850",
   "domaine": "Calcul, algèbre",
   "retenir": "A fait connaître les chiffres venus de l'Inde, avec le zéro ; son nom a donné le mot « algorithme ».",
-  "voix": "homme"
+  "voix": "homme",
+  "id": "khwarizmi",
+  "partie": "nombres",
+  "apres": "ce-num",
+  "titre": "Al-Khwarizmi et les dix chiffres",
+  "portrait": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/3/31/1983_CPA_5426.jpg",
+   "leg": "Al-Khwarizmi imaginé sur un timbre soviétique de 1983 (on ne connaît pas son visage)"
+  },
+  "texte": "Je m'appelle Muhammad al-Khwarizmi. J'ai vécu il y a plus de mille deux cents ans. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Statue_of_Muhammad_ibn_Musa_al-Khwarizmi_in_Urgench.jpg/1280px-Statue_of_Muhammad_ibn_Musa_al-Khwarizmi_in_Urgench.jpg | Statue d'al-Khwarizmi à Ourguentch, en Ouzbékistan, dans sa région natale | 5] Ma famille venait du Khwarezm, une région d'Asie centrale, au bord d'un grand fleuve. Mon nom veut dire « celui qui vient du Khwarezm ». [image: https://upload.wikimedia.org/wikipedia/commons/2/2c/Maqamat_hariri.jpg | Des savants dans une bibliothèque, peinture arabe de 1237 | enchaîné 10] Je suis allé vivre à Bagdad, une immense ville. Le calife, le chef du pays, y avait réuni des savants dans la Maison de la sagesse. Nous lisions et nous traduisions des livres venus de Grèce et de l'Inde, et nous en écrivions de nouveaux. [image: https://upload.wikimedia.org/wikipedia/commons/f/f4/The_Brahmi_numeral_system_and_its_descendants.png | Les chiffres indiens, et les chiffres qui en sont nés | enchaîné 10] Dans les livres venus de l'Inde, j'ai découvert une façon d'écrire les nombres avec seulement dix signes : les chiffres de un à neuf, et un signe pour dire « rien » : le zéro. Avec ces dix chiffres, on peut écrire tous les nombres, même les plus grands ! Tout dépend de la place de chaque chiffre : dans 324, le 3 vaut trois centaines, le 2 vaut deux dizaines, et le 4 vaut quatre unités. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Houghton_Typ_520.03.736_-_Margarita_philosophica.jpg/1280px-Houghton_Typ_520.03.736_-_Margarita_philosophica.jpg | Calculer avec des chiffres ou avec des jetons : une gravure de 1503 | enchaîné 10] J'ai écrit un livre pour expliquer comment additionner, soustraire, multiplier et diviser avec ces chiffres. C'était bien plus simple et bien plus rapide qu'avec des jetons ou des cailloux. [image: https://upload.wikimedia.org/wikipedia/commons/4/4f/Dixit_algorizmi_%28cropped%29.png | Le livre d'al-Khwarizmi traduit en latin : il commence par « Dixit Algorizmi » | enchaîné 10] Plus tard, mon livre a été traduit en latin, la langue des savants d'Europe. Il commençait par les mots « Dixit Algorizmi », c'est-à-dire « Al-Khwarizmi a dit ». C'est de mon nom qu'est venu le mot « algorithme » : une suite d'étapes à suivre, dans l'ordre, pour résoudre un problème. [image: https://upload.wikimedia.org/wikipedia/commons/a/a7/Evolution_of_Hindu-Arabic_numerals.jpg | Comment nos chiffres ont changé de forme au fil des siècles | enchaîné 10] Grâce à mes livres, ces chiffres ont voyagé jusqu'en Europe. On les appelle les « chiffres arabes », mais ils sont nés en Inde. Ce sont ceux que l'on utilise encore aujourd'hui. Je suis mort il y a plus de mille cent ans, mais mes chiffres, eux, sont toujours là ! [retour | 5]",
+  "questions": [
+   {
+    "q": "Combien de chiffres faut-il pour écrire tous les nombres ?",
+    "r": 10,
+    "u": "chiffres",
+    "e": "Avec <strong>dix chiffres</strong>, de 0 à 9, on écrit tous les nombres. C'est ce qu'al-Khwarizmi a fait connaître."
+   },
+   {
+    "q": "Dans quel pays sont nés nos chiffres ?",
+    "r": "en Inde",
+    "f": [
+     "en Arabie",
+     "en Italie"
+    ],
+    "e": "Nos chiffres sont nés <strong>en Inde</strong>. On les appelle « chiffres arabes » parce que les savants arabes, comme al-Khwarizmi, les ont fait connaître."
+   },
+   {
+    "q": "Dans quelle grande ville al-Khwarizmi a-t-il travaillé ?",
+    "r": "Bagdad",
+    "f": [
+     "Rome",
+     "Paris"
+    ],
+    "e": "Al-Khwarizmi a travaillé à <strong>Bagdad</strong>, dans la Maison de la sagesse, avec d'autres savants."
+   },
+   {
+    "q": "Quel mot vient du nom d'al-Khwarizmi ?",
+    "r": "algorithme",
+    "f": [
+     "alphabet",
+     "addition"
+    ],
+    "e": "Le mot <strong>algorithme</strong> vient de son nom : c'est une suite d'étapes à suivre pour résoudre un problème."
+   },
+   {
+    "q": "Quel chiffre veut dire « rien » ?",
+    "r": "le zéro",
+    "f": [
+     "le un",
+     "le neuf"
+    ],
+    "e": "<strong>Le zéro</strong> veut dire « rien ». Grâce à lui, on distingue 32, 302 et 320."
+   },
+   {
+    "q": "Dans 324, que vaut le chiffre 3 ?",
+    "r": "trois centaines",
+    "f": [
+     "trois unités",
+     "trois dizaines"
+    ],
+    "e": "Dans 324, le 3 est à la place des centaines : il vaut <strong>trois centaines</strong>, c'est-à-dire 300."
+   }
+  ],
+  "cours": [
+   1,
+   3
+  ]
  },
  {
   "niveau": "CE1 – CE2",
@@ -4676,7 +4752,64 @@ const SAVANTS = [
   "dates": "vers 1170 – vers 1250",
   "domaine": "Calcul",
   "retenir": "A fait adopter en Europe les chiffres indo-arabes (Liber abaci, 1202), beaucoup plus pratiques que les chiffres romains pour calculer.",
-  "voix": "homme"
+  "voix": "homme",
+  "id": "fibonacci",
+  "partie": "nombres",
+  "apres": "ce-pb",
+  "titre": "Fibonacci, les chiffres et les lapins",
+  "portrait": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Fibonacci5.jpg/1280px-Fibonacci5.jpg",
+   "leg": "Fibonacci imaginé par un graveur (on ne connaît pas son visage)"
+  },
+  "texte": "Je m'appelle Léonard, et je suis né à Pise, en Italie, il y a plus de huit cents ans. On m'appelle aussi Fibonacci, ce qui veut dire « le fils de Bonacci ». [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Piazza_dei_Miracoli_%28Pisa%29_2023.1.jpg/1280px-Piazza_dei_Miracoli_%28Pisa%29_2023.1.jpg | La cathédrale et la tour penchée de Pise | 5] Pise était alors une ville de marchands. Ses bateaux allaient faire du commerce dans tous les ports de la Méditerranée. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Port_de_B%C3%A9ja%C3%AFa.JPG/1280px-Port_de_B%C3%A9ja%C3%AFa.JPG | Le port de Béjaïa, en Algérie, l'ancienne ville de Bougie | enchaîné 10] Quand j'étais un jeune garçon, mon père travaillait pour les marchands de Pise à Bougie, un port d'Afrique du Nord ; aujourd'hui, c'est Béjaïa, en Algérie. Il m'a fait venir près de lui, pour que j'apprenne à compter. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/EuropeanFormOfArabianDigits.png/1280px-EuropeanFormOfArabianDigits.png | Les premières façons d'écrire nos chiffres en Europe | enchaîné 10] Là-bas, des maîtres m'ont appris les chiffres des Indiens : neuf chiffres, et le zéro. J'ai compris tout de suite que c'était bien plus pratique que les chiffres romains qu'on utilisait chez nous. Pour écrire trois mille huit cent quatre-vingt-huit en chiffres romains, il faut quinze lettres ! Avec les chiffres indiens, quatre chiffres suffisent. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Leonardo_da_Pisa.jpg/1280px-Leonardo_da_Pisa.jpg | La statue de Fibonacci, Camposanto de Pise, 1863 | enchaîné 10] De retour à Pise, j'ai écrit un gros livre, le *Liber abaci*, c'est-à-dire le « livre du calcul ». J'y ai expliqué aux marchands comment compter, partager les bénéfices et changer les monnaies, avec ces nouveaux chiffres. [image: https://upload.wikimedia.org/wikipedia/commons/0/04/Liber_abbaci_magliab_f124r.jpg | Une page du Liber abaci : la suite des lapins est écrite dans la marge | enchaîné 10] Dans ce livre, j'ai posé un petit problème de lapins. On part d'un couple de lapins. Chaque mois, chaque couple adulte donne naissance à un nouveau couple. Combien de couples y aura-t-il au bout d'un an ? On trouve la suite 1, 1, 2, 3, 5, 8, 13 : chaque nombre est la somme des deux précédents. Cette suite porte aujourd'hui mon nom. [image: https://upload.wikimedia.org/wikipedia/commons/a/a7/Evolution_of_Hindu-Arabic_numerals.jpg | Comment nos chiffres ont changé de forme au fil des siècles | enchaîné 10] Grâce à mon livre, les chiffres que vous utilisez aujourd'hui se sont répandus dans toute l'Europe. [retour | 5]",
+  "questions": [
+   {
+    "q": "Dans quelle ville italienne Fibonacci est-il né ?",
+    "r": "à Pise",
+    "f": [
+     "à Rome",
+     "à Venise"
+    ],
+    "e": "Fibonacci est né <strong>à Pise</strong> ; on l'appelle aussi Léonard de Pise."
+   },
+   {
+    "q": "Où Fibonacci a-t-il appris les chiffres des Indiens ?",
+    "r": "en Afrique du Nord",
+    "f": [
+     "en Inde",
+     "en Angleterre"
+    ],
+    "e": "Il les a appris à Bougie, un port d'<strong>Afrique du Nord</strong>, où travaillait son père."
+   },
+   {
+    "q": "Pourquoi les chiffres indiens sont-ils plus pratiques que les chiffres romains ?",
+    "r": "on écrit les nombres avec peu de chiffres et on calcule facilement",
+    "f": [
+     "ils sont plus jolis",
+     "ils ont plus de lettres"
+    ],
+    "e": "Avec dix chiffres seulement, <strong>on écrit tous les nombres en peu de signes, et on calcule facilement</strong>."
+   },
+   {
+    "q": "Quels animaux trouve-t-on dans le célèbre problème de Fibonacci ?",
+    "r": "des lapins",
+    "f": [
+     "des poules",
+     "des chevaux"
+    ],
+    "e": "C'est le problème <strong>des lapins</strong> : combien de couples au bout d'un an ?"
+   },
+   {
+    "v": "Dans la suite 1, 1, 2, 3, 5, 8, quel nombre vient ensuite ?",
+    "q": "Dans la suite 1, 1, 2, 3, 5, 8, …, quel nombre vient ensuite ?",
+    "r": 13,
+    "e": "Chaque nombre est la somme des deux précédents : 5 + 8 = <strong>13</strong>."
+   }
+  ],
+  "cours": [
+   3,
+   4
+  ]
  },
  {
   "niveau": "CE1 – CE2",
@@ -4684,7 +4817,67 @@ const SAVANTS = [
   "dates": "1550 – 1617",
   "domaine": "Calcul",
   "retenir": "A inventé les « bâtons de Neper », des réglettes pour multiplier sans se tromper, puis les logarithmes.",
-  "voix": "homme"
+  "voix": "homme",
+  "id": "napier",
+  "partie": "nombres",
+  "apres": "ce-tables",
+  "titre": "John Napier et ses bâtons pour multiplier",
+  "portrait": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/John_Napier_of_Merchiston%2C_1616.jpg/1280px-John_Napier_of_Merchiston%2C_1616.jpg",
+   "leg": "John Napier, portrait de 1616"
+  },
+  "texte": "Je m'appelle John Napier ; en France, on m'appelle Neper. Je suis né en 1550 en Écosse. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Merchiston_Tower%2C_Edinburgh.jpg/1280px-Merchiston_Tower%2C_Edinburgh.jpg | La tour de Merchiston, à Édimbourg, où Napier est né | 5] Je suis né dans ce château, la tour de Merchiston, près d'Édimbourg. J'étais le fils du seigneur. À treize ans, je suis parti étudier à l'université, puis j'ai voyagé en Europe. Revenu chez moi, je me suis occupé de mes terres. Mais ma grande passion, c'étaient les calculs. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Napier%27s_Bones.JPG/1280px-Napier%27s_Bones.JPG | Des bâtons de Neper en ivoire, vers 1650, musée national d'Écosse | enchaîné 10] À mon époque, les astronomes et les marins devaient faire d'énormes multiplications. C'était très long, et ils se trompaient souvent. J'ai voulu leur faciliter la vie. J'ai donc inventé des baguettes, avec les tables de multiplication gravées dessus : on les a appelées les « bâtons de Neper ». [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Batons_de_N%C3%A9per_P1090124.jpg/1280px-Batons_de_N%C3%A9per_P1090124.jpg | Des bâtons de Neper, musée des Arts et Métiers, Paris | enchaîné 10] Pour multiplier, on pose côte à côte les bâtons des chiffres du nombre. Puis on lit le résultat, en additionnant les chiffres voisins. Plus besoin de connaître toutes ses tables par cœur ! [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Napier%27s_calculating_tables.JPG/1280px-Napier%27s_calculating_tables.JPG | Une boîte de bâtons de Neper, vers 1680, musée national d'Écosse | enchaîné 10] Mes bâtons ont eu beaucoup de succès : on en a fabriqué partout, en bois ou en ivoire, rangés dans de jolies boîtes. [image: https://upload.wikimedia.org/wikipedia/commons/0/06/Logarithms_book_Napier.jpg | Le livre des logarithmes de Napier, 1614 | enchaîné 10] J'ai aussi travaillé pendant vingt ans sur une invention encore plus puissante : les logarithmes. Ce sont de grandes tables de nombres qui transforment une multiplication difficile en une simple addition. [image: https://upload.wikimedia.org/wikipedia/commons/1/14/A_page_from_Mirifici_logarithmorum_canonis_descriptio.jpg | Une page des tables de logarithmes de Napier, 1614 | enchaîné 10] Pendant près de trois cents ans, les savants, les astronomes et les ingénieurs ont calculé avec mes tables. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/St_Cuthbert_Napier.jpg/1280px-St_Cuthbert_Napier.jpg | La plaque en l'honneur de Napier, église Saint-Cuthbert, Édimbourg | enchaîné 10] Je suis mort à Édimbourg en 1617, l'année où mon livre sur les bâtons a été publié. [retour | 5]",
+  "questions": [
+   {
+    "q": "Comment s'appellent les baguettes inventées par John Napier ?",
+    "r": "les bâtons de Neper",
+    "f": [
+     "les bâtons de Pascal",
+     "les règles de Napier"
+    ],
+    "e": "Ce sont <strong>les bâtons de Neper</strong> : des baguettes avec les tables de multiplication gravées dessus."
+   },
+   {
+    "q": "À quoi servent les bâtons de Neper ?",
+    "r": "à multiplier",
+    "f": [
+     "à mesurer",
+     "à écrire"
+    ],
+    "e": "Les bâtons de Neper servent <strong>à multiplier</strong> sans se tromper."
+   },
+   {
+    "q": "Qu'est-ce qui était gravé sur les bâtons de Neper ?",
+    "r": "les tables de multiplication",
+    "f": [
+     "les lettres de l'alphabet",
+     "les jours de la semaine"
+    ],
+    "e": "Sur chaque bâton étaient gravées <strong>les tables de multiplication</strong> d'un chiffre."
+   },
+   {
+    "q": "Dans quel pays vivait John Napier ?",
+    "r": "en Écosse",
+    "f": [
+     "en France",
+     "en Italie"
+    ],
+    "e": "John Napier vivait <strong>en Écosse</strong>, près d'Édimbourg."
+   },
+   {
+    "q": "Qui avait besoin de faire d'énormes multiplications, à l'époque de Napier ?",
+    "r": "les astronomes et les marins",
+    "f": [
+     "les boulangers",
+     "les musiciens"
+    ],
+    "e": "<strong>Les astronomes et les marins</strong> faisaient de très longs calculs pour suivre les étoiles et se diriger en mer."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
  },
  {
   "niveau": "CE1 – CE2",
@@ -4692,7 +4885,64 @@ const SAVANTS = [
   "dates": "1623 – 1662",
   "domaine": "Calcul, probabilités",
   "retenir": "A inventé à 19 ans la Pascaline, l'une des premières machines à calculer, pour aider son père qui comptait les impôts.",
-  "voix": "homme"
+  "voix": "homme",
+  "id": "pascal",
+  "partie": "nombres",
+  "apres": "ce-addsous",
+  "titre": "Blaise Pascal et sa machine à calculer",
+  "portrait": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Blaise_Pascal_Versailles.JPG/1280px-Blaise_Pascal_Versailles.JPG",
+   "leg": "Blaise Pascal, copie d'un portrait de François Quesnel, château de Versailles"
+  },
+  "texte": "Je m'appelle Blaise Pascal. Je suis né en 1623 à Clermont, en Auvergne. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Cath%C3%A9drale_Notre-Dame-de-l%27Assomption_de_Clermont-Ferrand_01.jpg/1280px-Cath%C3%A9drale_Notre-Dame-de-l%27Assomption_de_Clermont-Ferrand_01.jpg | La cathédrale de Clermont-Ferrand, la ville natale de Pascal | 5] Ma mère est morte quand j'avais trois ans. C'est mon père, Étienne, qui nous a fait l'école à la maison, à mes deux sœurs et à moi. Puis nous sommes partis vivre à Paris. [image: https://upload.wikimedia.org/wikipedia/commons/b/b8/Leroux--scene_de_la_jeunesse_de_blaise_pascal--Cherbourg.jpg | Une scène de la jeunesse de Pascal, tableau d'Hector Leroux, 1869 | enchaîné 10] Mon père ne voulait pas que j'apprenne la géométrie trop tôt. Alors j'ai cherché tout seul les règles des figures, en traçant des ronds et des barres au charbon. Mon père, émerveillé, m'a ensuite laissé étudier les mathématiques. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Arts_et_Metiers_Pascaline_dsc03869.jpg/1280px-Arts_et_Metiers_Pascaline_dsc03869.jpg | Une pascaline signée par Pascal, musée des Arts et Métiers, Paris | enchaîné 10] Quand j'avais seize ans, mon père a été nommé à Rouen, en Normandie. Son travail était de calculer les impôts : des additions sans fin, jusque tard dans la nuit ! Pour l'aider, j'ai imaginé une machine à calculer. Je l'ai inventée à dix-neuf ans. On l'a appelée la pascaline. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Pascaline_-_top_view_and_mechanism.jpg/1280px-Pascaline_-_top_view_and_mechanism.jpg | La pascaline vue de dessus, et son mécanisme, dessin de 1779 | enchaîné 10] On tourne des roues pour inscrire les nombres. À l'intérieur, quand une roue passe de 9 à 0, elle fait avancer d'un cran la roue voisine : c'est la retenue, et la machine la fait toute seule ! [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Machine_de_Marguerite_P%C3%A9rier%2C_dite_aussi_Machine_de_Clermont-Ferrand.jpg/1280px-Machine_de_Marguerite_P%C3%A9rier%2C_dite_aussi_Machine_de_Clermont-Ferrand.jpg | La pascaline de Clermont-Ferrand, muséum Henri-Lecoq | enchaîné 10] J'ai amélioré ma machine pendant dix ans, et j'en ai fait construire une cinquantaine. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Puy_de_D%C3%B4me_near_Clermont-Ferrand_in_Auvergne_in_France.jpg/1280px-Puy_de_D%C3%B4me_near_Clermont-Ferrand_in_Auvergne_in_France.jpg | Le puy de Dôme, près de Clermont-Ferrand | enchaîné 10] J'ai aussi étudié l'air. J'ai demandé à mon beau-frère de monter au sommet du puy de Dôme, une montagne d'Auvergne, avec un tube rempli de mercure. [image: https://upload.wikimedia.org/wikipedia/commons/8/82/Florin_P%C3%A9rier_measuring_the_mercury_level_in_a_Torricelli_barometer_near_the_top_of_the_Puy_de_D%C3%B4me.jpg | L'expérience du puy de Dôme, gravure de 1867 | enchaîné 10] En haut de la montagne, le mercure est descendu dans le tube : c'est la preuve que l'air appuie moins fort en altitude. [image: https://upload.wikimedia.org/wikipedia/commons/1/1d/Epitaph_Blaise_Pascal_Saint-Etienne.jpg | L'épitaphe de Pascal, église Saint-Étienne-du-Mont, Paris | enchaîné 10] J'ai écrit aussi de grands livres de réflexion sur la vie. Je suis mort à Paris à trente-neuf ans. [retour | 5]",
+  "questions": [
+   {
+    "q": "Comment s'appelle la machine à calculer inventée par Blaise Pascal ?",
+    "r": "la pascaline",
+    "f": [
+     "la calculette",
+     "l'ordinateur"
+    ],
+    "e": "Blaise Pascal a inventé <strong>la pascaline</strong>, l'une des premières machines à calculer."
+   },
+   {
+    "q": "Pourquoi Pascal a-t-il inventé sa machine ?",
+    "r": "pour aider son père à calculer les impôts",
+    "f": [
+     "pour jouer avec ses sœurs",
+     "pour mesurer les montagnes"
+    ],
+    "e": "Son père passait ses nuits à additionner les impôts : Pascal a inventé sa machine <strong>pour l'aider</strong>."
+   },
+   {
+    "q": "Quel âge avait Pascal quand il a inventé sa machine ?",
+    "r": 19,
+    "u": "ans",
+    "e": "Pascal avait <strong>dix-neuf ans</strong> quand il a inventé la pascaline."
+   },
+   {
+    "q": "Dans la pascaline, quand une roue passe de 9 à 0, que fait-elle ?",
+    "r": "elle fait avancer la roue voisine",
+    "f": [
+     "elle s'arrête",
+     "elle recule"
+    ],
+    "e": "Elle fait avancer la roue voisine d'un cran : c'est <strong>la retenue</strong>, comme dans une addition posée."
+   },
+   {
+    "q": "Dans quelle région Pascal est-il né ?",
+    "r": "en Auvergne",
+    "f": [
+     "en Bretagne",
+     "en Provence"
+    ],
+    "e": "Pascal est né à Clermont, <strong>en Auvergne</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   3
+  ]
  },
  {
   "niveau": "CM1 – CM2",
@@ -4865,7 +5115,7 @@ function diapoConstruitListe() {
     </div>
     <div id="diapo-film" class="diapo-film diapo-solo hidden" role="dialog" aria-modal="true" aria-label="Diaporama">
       <button type="button" class="diapo-x diapo-film-x" id="diapo-film-close" aria-label="Fermer" title="Fermer">✕</button>
-      <div class="diapo-rideau" id="diapo-rideau"><div class="diapo-rideau-titre" id="diapo-rideau-titre"></div><div class="diapo-rideau-sous" id="diapo-rideau-sous"></div></div>
+      <div class="diapo-rideau" id="diapo-rideau"><div class="diapo-rideau-titre" id="diapo-rideau-titre"></div><div class="diapo-rideau-sous" id="diapo-rideau-sous"></div><div class="diapo-fin hidden" id="diapo-fin"></div></div>
       <div class="diapo-col diapo-col-portrait"><img id="diapo-portrait" alt="" /><p class="diapo-legende diapo-legende-portrait" id="diapo-portrait-leg"></p></div>
       <div class="diapo-col diapo-col-image"><div class="diapo-images" id="diapo-images"></div><p class="diapo-legende" id="diapo-legende"></p><a class="diapo-credit" id="diapo-credit" href="#" target="_blank" rel="noopener">crédits de l'image</a></div>
       <div class="diapo-col diapo-col-texte"><p class="diapo-nom" id="diapo-nom"></p>
@@ -4875,7 +5125,7 @@ function diapoConstruitListe() {
   $('diapo-close').addEventListener('click', () => $('diapo-picker').classList.add('hidden'));
   $('diapo-picker').addEventListener('click', (e) => { if (e.target.id === 'diapo-picker') $('diapo-picker').classList.add('hidden'); });
   document.querySelectorAll('.diapo-tab').forEach((t) => t.addEventListener('click', () => { diapoOnglet = t.dataset.n; diapoRemplit(); }));
-  $('diapo-film-close').addEventListener('click', diapoFerme);
+  $('diapo-film-close').addEventListener('click', () => diapoFerme());
   $('diapo-pause').addEventListener('click', diapoPause);
   $('diapo-debut').addEventListener('click', () => diapoLance(diapoFilm.savant));
 }
@@ -4975,8 +5225,9 @@ function diapoImage() {
   col.scrollTop = Math.abs(d) < 0.6 ? cible : col.scrollTop + d * 0.08;
   F.raf = requestAnimationFrame(diapoImage);
 }
-function diapoLance(sav) {
+function diapoLance(sav, opts) {
   if (!sav) return;
+  diapoFilm.depuis = (opts && opts.depuis) || 'liste';
   diapoConstruitListe(); diapoStop(); cancelAnimationFrame(diapoFilm.raf);
   diapoFilm.sid += 1;
   Object.assign(diapoFilm, { actif: true, pause: false, fini: false, i: 0, savant: sav, morceaux: diapoDecoupe(sav), pos: 0, posVoix: 0, t0: 0, solo: true, imgCourante: '' });
@@ -4992,6 +5243,7 @@ function diapoLance(sav) {
   /* le rideau : nom et dates sur fond noir, puis il s'ouvre en fondu (comme les films de Mnemart) */
   const r = $('diapo-rideau');
   $('diapo-rideau-titre').textContent = sav.nom; $('diapo-rideau-sous').textContent = sav.dates;
+  $('diapo-fin').classList.add('hidden'); $('diapo-fin').innerHTML = '';
   r.style.transition = 'none'; r.classList.add('on'); void r.offsetWidth; r.style.transition = '';
   film.classList.remove('hidden');
   diapoMarges(); $('diapo-defile').scrollTop = 0;
@@ -5004,12 +5256,29 @@ function diapoFin() {
   /* un [retour] à la fin : les volets se referment sur le portrait, qu'on regarde quelques secondes */
   const r = F.morceaux.retourFinal ? F.morceaux.retourFinal * 1000 : 0;
   if (r) diapoMontre(F.savant.portrait || {});
-  /* comme dans Mnemart : fondu au noir, puis on revient tout seul à la liste des diaporamas */
+  /* comme dans Mnemart : fondu au noir ; s'il y a des questions sur ce savant, le rideau les propose ;
+     sinon, on revient tout seul à la liste des diaporamas */
   diapoMinuteur(() => {
     $('diapo-rideau-titre').textContent = ''; $('diapo-rideau-sous').textContent = '';
     $('diapo-rideau').classList.add('on');
   }, r + 1500);
-  diapoMinuteur(() => { if (F.actif && F.fini) diapoFerme(); }, r + 1500 + 1400 + 900);
+  const e = typeof diapoEntreeParcours === 'function' ? diapoEntreeParcours(F.savant) : null;
+  if (e) diapoMinuteur(() => diapoFinQuestions(e.e, e.partie), r + 1500 + 1400 + 300);
+  else diapoMinuteur(() => { if (F.actif && F.fini) diapoFerme(); }, r + 1500 + 1400 + 900);
+}
+/* l'écran de fin, sur le rideau noir : répondre aux questions, revoir, ou fermer */
+function diapoFinQuestions(e, partie) {
+  const F = diapoFilm; if (!F.actif || !F.fini) return;
+  $('diapo-rideau-titre').textContent = F.savant.nom;
+  $('diapo-rideau-sous').textContent = 'As-tu bien tout retenu ?';
+  const fin = $('diapo-fin');
+  fin.innerHTML = `<button type="button" class="diapo-fin-q">❓ Réponds aux questions</button>
+    <button type="button" class="diapo-fin-b" data-a="revoir">⟲ Revoir le diaporama</button>
+    <button type="button" class="diapo-fin-b" data-a="fermer">✕ Fermer</button>`;
+  fin.classList.remove('hidden');
+  fin.querySelector('.diapo-fin-q').addEventListener('click', () => diapoOuvreQuestions(e, partie));
+  fin.querySelector('[data-a="revoir"]').addEventListener('click', () => diapoLance(F.savant, { depuis: F.depuis }));
+  fin.querySelector('[data-a="fermer"]').addEventListener('click', diapoFerme);
 }
 function diapoDit(k) {
   const F = diapoFilm;
@@ -5044,11 +5313,95 @@ function diapoPause() {
   if (F.pause) diapoStop();
   else { F.pos = F.morceaux[F.i] ? F.morceaux[F.i].debut : F.pos; diapoDit(F.i); }   /* on reprend au début de la phrase en cours */
 }
-function diapoFerme() {
+function diapoFerme(sansListe) {
   diapoFilm.actif = false; diapoStop(); cancelAnimationFrame(diapoFilm.raf); diapoFilm.raf = 0;
   $('diapo-film').classList.add('hidden');
-  diapoOuvreListe();   /* comme dans Mnemart : après un diaporama, on revient à la liste */
+  /* comme dans Mnemart : après un diaporama ouvert par 🎬, on revient à la liste ; ouvert depuis les exercices, on y revient */
+  if (sansListe !== true && diapoFilm.depuis !== 'parcours') diapoOuvreListe();
 }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && diapoFilm.actif && !$('diapo-film').classList.contains('hidden')) diapoFerme(); });
 window.addEventListener('resize', () => { if (diapoFilm.actif) diapoMarges(); });
 $('global-cinema-button')?.addEventListener('click', diapoOuvreListe);
+/* ============================================================
+   LES SAVANTS DANS LA PROGRESSION (niveau CE pour commencer)
+   Pourquoi : le diaporama d'un savant prend tout son sens juste après l'exercice qui lui correspond
+   (Pascal et sa machine à additionner après les additions, Napier et ses bâtons après les tables…).
+   Le parcours de l'élève devient : exercice → diaporama → questions sur le diaporama → bilan.
+   - chaque savant de y-savants.js qui porte « apres » (l'exercice après lequel il vient) et « questions »
+     est glissé dans la liste des exercices, juste après cet exercice : une case 🎬 Diaporama + ❓ Questions ;
+   - à la fin de l'exercice, l'écran des résultats propose de voir le diaporama ;
+   - à la fin du diaporama, le rideau noir propose de répondre aux questions ;
+   - les questions sont un petit quiz (comme les quiz de cours) : son score est enregistré et apparaît
+     dans le bilan de progression ; les questions marquées « cours » rejoignent aussi le quiz de cours de la partie.
+   ============================================================ */
+/* « de Pascal », mais « d'Al-Khwarizmi » */
+const diapoDe = (nom) => (/^[aeiouyéèêàâîôûh]/i.test(nom) ? "d'" : 'de ');
+function diapoSavant(id) { return SAVANTS.find((s) => s.id === id); }
+/* l'entrée de la progression qui correspond à un savant (et sa partie) */
+function diapoEntreeParcours(sav) {
+  if (!sav || !sav.id) return null;
+  for (const partie of PARTIES) {
+    const e = (PARCOURS[partie] || []).find((x) => x.savant === sav.id);
+    if (e) return { e, partie };
+  }
+  return null;
+}
+(function () {
+  SAVANTS.forEach((s) => {
+    if (!s.id || !s.apres || !s.questions || !s.partie || !PARCOURS[s.partie]) return;
+    const L = PARCOURS[s.partie];
+    const k = L.findIndex((x) => x.jeu === s.apres);
+    if (k < 0) return;
+    const cle = `sav-${s.id}`;
+    QUIZ[cle] = s.questions;
+    NOTION_QUIZ[cle] = `Diaporama : ${s.nom}`;
+    L.splice(k + 1, 0, {
+      jeu: `${L[k].classes[0]}-sav-${s.id}`, savant: s.id, quiz: cle, n: s.questions.length, classes: L[k].classes.slice(),
+      titre: s.titre || s.nom,
+      consigne: `<strong>Questions sur le diaporama</strong> : ${s.questions.length} questions sur ${esc(s.nom)}. Si tu as un doute, revois d'abord le diaporama (bouton 🎬). Si tu te trompes, tu as droit à un deuxième essai. Chaque bonne réponse du premier coup vaut 1 point.`,
+    });
+    /* les questions « à retenir » rejoignent le quiz de cours de la partie */
+    const cours = QUIZ[`${L[k].classes[0]}-${s.partie}`];
+    if (cours && s.cours) s.cours.forEach((i) => { if (s.questions[i]) cours.push(s.questions[i]); });
+  });
+})();
+/* l'étiquette au-dessus de la question : « Question sur le diaporama » plutôt que « Question de cours » */
+const diapoQuestionsQuiz0 = questionsQuiz;
+questionsQuiz = function (cle, n) {
+  const L = diapoQuestionsQuiz0(cle, n);
+  if (String(cle).startsWith('sav-')) L.forEach((q) => { q.enonce = q.enonce.replace('>Question de cours<', '>Question sur le diaporama<'); });
+  return L;
+};
+/* la case de l'accueil : 🎬 Diaporama (le film) et ❓ Questions (le petit quiz) */
+function diapoCaseAccueil(e, partie, k) {
+  const s = diapoSavant(e.savant) || {};
+  const img = s.portrait && s.portrait.src ? `<img src="${esc(s.portrait.src)}" alt="" loading="lazy" />` : '<span class="sav-clap">🎬</span>';
+  return `<div class="home-savant">${img}
+    <div class="sav-corps"><span class="sav-titre">🎬 Diaporama : <strong>${esc(s.nom || '')}</strong></span><span class="sav-sous">${esc(e.titre)}</span>
+    <span class="sav-boutons"><button type="button" class="sav-voir" data-savant-voir="${partie}" data-k="${k}">▶ Voir le diaporama</button><button type="button" class="sav-q" data-partie-ex="${partie}" data-k="${k}" data-nom="Questions">❓ Questions</button></span></div></div>`;
+}
+/* ouvrir les questions (depuis l'accueil ou depuis la fin du film) */
+function diapoOuvreQuestions(e, partie) {
+  if (diapoFilm.actif) diapoFerme(true);
+  $('diapo-picker')?.classList.add('hidden');
+  const C = CLASSES.find((c) => e.classes.includes(c.id)) || CLASSES[0];
+  openGame({ ...e, partie, titreComplet: `${C.nom} · ${PARTIES_NOM[partie]} · questions sur le diaporama : ${diapoSavant(e.savant)?.nom || ''}` });
+}
+/* à la fin d'un exercice : si un savant lui correspond, l'écran des résultats propose son diaporama ;
+   à la fin des questions, il propose de revoir le diaporama */
+const diapoShowResults0 = showResults;
+showResults = function () {
+  diapoShowResults0();
+  document.querySelectorAll('.results-savant').forEach((x) => x.remove());
+  const g = currentGame; if (!g) return;
+  const s = g.savant ? diapoSavant(g.savant) : SAVANTS.find((x) => x.apres && x.apres === g.jeu && x.questions);
+  if (!s) return;
+  const box = document.createElement('div'); box.className = 'results-savant';
+  box.innerHTML = g.savant
+    ? `<p>Revois le diaporama ${diapoDe(s.nom)}<strong>${esc(s.nom)}</strong> pour trouver les réponses qui t'ont échappé.</p><button type="button" class="sav-voir">🎬 Revoir le diaporama</button>`
+    : `<p>Tu viens de travailler une notion qu'a fait avancer <strong>${esc(s.nom)}</strong>. Découvre son histoire, puis réponds à quelques questions !</p><button type="button" class="sav-voir">🎬 Voir le diaporama</button>`;
+  box.querySelector('button').addEventListener('click', () => diapoLance(s, { depuis: 'parcours' }));
+  const btns = document.querySelector('#results-panel .results-buttons');
+  btns.parentNode.insertBefore(box, btns);
+};
+dessinePortail();

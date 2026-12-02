@@ -1,4 +1,4 @@
-/* MNEMOSCIENCES v20 — app.js (assemblé) */
+/* MNEMOSCIENCES v21 — app.js (assemblé) */
 /* ============================================================
    MNEMOSCIENCES — programme de l'application
    Les sciences à travers la mémoire, du CE1 à la 3e.
@@ -28,8 +28,9 @@
    v17 : nouvelle adresse : mnemeducation.fr/sciences (le portail MNEMÉDUCATION).
    v18 : mentions légales et contact de MNEMÉDUCATION (contact@mnemeducation.fr), case d'accord de l'adulte à la création du compte. 
    v19 : les diaporamas des savants (bouton 🎬 en haut) : la liste par niveau et le film (Galilée), avec le rideau noir qui s'ouvre et se referme, comme dans Mnemart. 
-   v20 : diaporamas : même mise en scène que Mnemart (volets qui s'ouvrent et se referment, texte qui monte avec la voix). */
-const APP_VERSION = 'v20';
+   v20 : diaporamas : même mise en scène que Mnemart (volets qui s'ouvrent et se referment, texte qui monte avec la voix). 
+   v21 : les diaporamas des savants du CE entrent dans la progression : après l'exercice qui leur correspond, une case 🎬 Diaporama + ❓ Questions ; l'écran des résultats invite à voir le diaporama ; à la fin du film, le rideau propose les questions ; les questions comptent dans le bilan et les plus importantes rejoignent le quiz de cours. */
+const APP_VERSION = 'v21';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -3958,15 +3959,17 @@ function dessinePortail() {
     let n = 0, nb = 0;
     const L0 = PARCOURS[partie].map((e, k) => ({ e, k })).filter(({ e }) => e.classes.includes(classeAccueil));
     const L = [...L0.filter(({ e }) => !e.bilan && !e.avenir && !e.quizCours), ...L0.filter(({ e }) => e.bilan), ...L0.filter(({ e }) => e.quizCours), ...L0.filter(({ e }) => e.avenir)];
-    const nEx = L.filter(({ e }) => !e.bilan && !e.avenir && !e.quizCours).length, premierBilan = L.findIndex(({ e }) => e.bilan), premierQuiz = L.findIndex(({ e }) => e.quizCours), premierAvenir = L.findIndex(({ e }) => e.avenir);
+    const nEx = L.filter(({ e }) => !e.bilan && !e.avenir && !e.quizCours && !e.savant).length, premierBilan = L.findIndex(({ e }) => e.bilan), premierQuiz = L.findIndex(({ e }) => e.quizCours), premierAvenir = L.findIndex(({ e }) => e.avenir);
     let nq = 0;
     const titreEx = nEx ? `<p class="home-etape"><strong>Apprendre pas à pas</strong> : ${nEx} exercices, une notion à la fois, avec des questions de plus en plus difficiles. Les questions changent à chaque partie.</p>` : '';
     const titreBilan = '<p class="home-etape"><strong>Faire le bilan</strong> : toutes les notions de la partie, mélangées.</p>';
     const titreQuiz = '<p class="home-etape"><strong>Retenir le cours</strong> : les questions de cours à savoir par cœur. Ce sont toujours les mêmes qui reviennent.</p>';
     const titreAvenir = '<p class="home-etape"><strong>Bientôt</strong> : les exercices prévus par le programme, qui arrivent.</p>';
     document.querySelector(`[data-liste="${partie}"]`).innerHTML = titreEx + L.map(({ e, k }, idx) => {
-      const nom = e.bilan ? `Bilan ${++nb}` : e.quizCours ? `Quiz ${++nq}` : e.avenir ? '' : `Exercice ${++n}`;
+      const nom = e.bilan ? `Bilan ${++nb}` : e.quizCours ? `Quiz ${++nq}` : e.avenir || e.savant ? '' : `Exercice ${++n}`;
       const avant = (idx === premierBilan ? titreBilan : '') + (idx === premierQuiz ? titreQuiz : '') + (idx === premierAvenir ? titreAvenir : '');
+      /* le diaporama d'un savant, glissé après l'exercice qui lui correspond (voir x-parcours-savants.js) */
+      if (e.savant) return avant + diapoCaseAccueil(e, partie, k);
       return avant + (e.avenir
         ? `<button type="button" class="home-mode-button avenir" disabled><span class="label">${e.titre}</span><span class="desc">bientôt</span></button>`
         : `<button type="button" class="home-mode-button${e.bilan ? ' bilan' : ''}${e.quizCours ? ' bilan quiz' : ''}" data-partie-ex="${partie}" data-k="${k}" data-nom="${nom}"><span class="label"><strong>${nom}</strong><br>${e.titre}</span></button>`);
@@ -3979,7 +3982,12 @@ function dessinePortail() {
   }));
   document.querySelectorAll('[data-partie-ex]').forEach((b) => b.addEventListener('click', () => {
     const p = b.dataset.partieEx, e = PARCOURS[p][Number(b.dataset.k)], C = CLASSES.find((c) => c.id === classeAccueil);
+    if (e.savant) { diapoOuvreQuestions(e, p); return; }
     openGame({ ...e, partie: p, titreComplet: `${C.nom} · ${PARTIES_NOM[p]} · ${b.dataset.nom.toLowerCase()} : ${e.titre}` });
+  }));
+  document.querySelectorAll('[data-savant-voir]').forEach((b) => b.addEventListener('click', () => {
+    const p = b.dataset.savantVoir, e = PARCOURS[p][Number(b.dataset.k)];
+    diapoLance(diapoSavant(e.savant), { depuis: "parcours" });
   }));
 }
 let partieAccueil = '';
@@ -5276,6 +5284,8 @@ function touchesCalculatrice(h, neg) {
    LES DIAPORAMAS DES SAVANTS — la liste (MNEMOSCIENCES)
    Chaque savant : niveau, nom, dates, domaine, l'essentiel à retenir (liste validée par Stéphane le 2 décembre 2026).
    « texte » n'existe que pour les diaporamas déjà écrits ; les autres apparaissent comme « bientôt ».
+   Niveau CE (2 décembre 2026) : « apres » = l'exercice après lequel le diaporama prend place dans la progression,
+   « questions » = le petit quiz sur le diaporama, « cours » = les questions qui rejoignent aussi le quiz de cours de la partie.
    Le texte s'écrit comme les bios de Mnemart : [image: lien | légende | durée], [retour | 5] pour revenir au portrait.
    ------------------------------------------------------------ */
 const SAVANTS = [
@@ -5285,7 +5295,66 @@ const SAVANTS = [
   "dates": "1632 – 1723",
   "domaine": "Biologie",
   "retenir": "A fabriqué ses propres microscopes et a été le premier à voir des bactéries et des « animalcules » dans une goutte d'eau.",
-  "voix": "homme"
+  "voix": "homme",
+  "id": "leeuwenhoek",
+  "partie": "vivant",
+  "apres": "ce-vivant",
+  "titre": "Leeuwenhoek et les êtres vivants invisibles",
+  "portrait": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Anthonie_van_Leeuwenhoek_%281632-1723%29._Natuurkundige_te_Delft_Rijksmuseum_SK-A-957.jpeg/1280px-Anthonie_van_Leeuwenhoek_%281632-1723%29._Natuurkundige_te_Delft_Rijksmuseum_SK-A-957.jpeg",
+   "leg": "Antoni van Leeuwenhoek, portrait par Jan Verkolje, Rijksmuseum, Amsterdam"
+  },
+  "texte": "Je m'appelle Antoni van Leeuwenhoek. Je suis né en 1632 à Delft, aux Pays-Bas. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Vermeer-view-of-delft.jpg/1280px-Vermeer-view-of-delft.jpg | Vue de Delft, tableau de Johannes Vermeer, Mauritshuis, La Haye | 5] À seize ans, je suis parti à Amsterdam pour apprendre le métier de marchand de tissus. Puis je suis revenu à Delft, ma ville, où j'ai ouvert ma boutique. Pour vérifier la finesse des étoffes, les marchands utilisaient des loupes. [image: https://upload.wikimedia.org/wikipedia/commons/d/de/Leeuwenhoek_Microscope.png | Réplique d'un microscope de Leeuwenhoek | enchaîné 10] Moi, j'ai appris à fabriquer mes propres lentilles, toutes petites, presque comme des perles de verre. Je les ai fixées entre deux plaques de métal : c'étaient mes microscopes. Ils grossissaient plus de deux cents fois ! [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Leiden_Museum_Boerhaave_single_lens_microscope_071815_06.jpg/1280px-Leiden_Museum_Boerhaave_single_lens_microscope_071815_06.jpg | Un microscope en argent de Leeuwenhoek, musée Boerhaave, Leyde | enchaîné 10] J'en ai fabriqué des centaines. Je regardais tout : la peau, le sang, les insectes, le bois, les graines. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Plate_XXVIII_-_Illustrations_to_Leeuwenhoeks_Letter_on_the_animalcules_found_on_Duckweed.jpg/1280px-Plate_XXVIII_-_Illustrations_to_Leeuwenhoeks_Letter_on_the_animalcules_found_on_Duckweed.jpg | Des « animalcules » dessinés pour une lettre de Leeuwenhoek, 1702 | enchaîné 10] En 1674, j'ai regardé une goutte d'eau d'un lac. Elle grouillait de minuscules êtres vivants, qui nageaient dans tous les sens ! Je les ai appelés des « animalcules », c'est-à-dire des petits animaux. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Vorticella_1.jpg/1280px-Vorticella_1.jpg | Des vorticelles, êtres vivants minuscules, vues au microscope aujourd'hui | enchaîné 10] Personne avant moi n'avait vu ces êtres vivants : ils sont bien trop petits pour nos yeux. Ils mangent, ils bougent, ils se reproduisent, comme tous les êtres vivants. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Bacteria_from_Leeuwenhoek%2C_Arcana_naturae%2C_1695_Wellcome_M0010661.jpg/1280px-Bacteria_from_Leeuwenhoek%2C_Arcana_naturae%2C_1695_Wellcome_M0010661.jpg | Des bactéries dessinées par Leeuwenhoek, dans un livre de 1695 | enchaîné 10] J'ai même gratté un peu de la pâte blanche qui se dépose sur les dents. Au microscope, j'y ai vu des êtres encore plus petits : ce sont les bactéries. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Antoni_van_Leeuwenhoek_letters_to_the_Royal_Society_3.jpg/1280px-Antoni_van_Leeuwenhoek_letters_to_the_Royal_Society_3.jpg | Des lettres de Leeuwenhoek à la Société royale de Londres | enchaîné 10] Je ne parlais que le néerlandais, et je n'avais pas fait d'études. Mais j'ai envoyé mes découvertes, avec des dessins, dans des centaines de lettres aux savants de la Société royale de Londres. En 1680, ils m'ont accueilli parmi eux. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Graf_Leeuwenhoek2.jpg/1280px-Graf_Leeuwenhoek2.jpg | La tombe de Leeuwenhoek, Vieille Église de Delft | enchaîné 10] J'ai continué à observer jusqu'à la fin de ma vie. Je suis mort à Delft à quatre-vingt-dix ans. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quel instrument Leeuwenhoek a-t-il fabriqué lui-même ?",
+    "r": "le microscope",
+    "f": [
+     "la lunette",
+     "le thermomètre"
+    ],
+    "e": "Leeuwenhoek a fabriqué ses propres <strong>microscopes</strong>, avec de toutes petites lentilles."
+   },
+   {
+    "q": "Qu'a vu Leeuwenhoek dans une goutte d'eau ?",
+    "r": "de minuscules êtres vivants",
+    "f": [
+     "des petits cailloux",
+     "rien du tout"
+    ],
+    "e": "Il a vu des <strong>êtres vivants minuscules</strong> qui nageaient : il les a appelés des « animalcules »."
+   },
+   {
+    "q": "Quel était le premier métier de Leeuwenhoek ?",
+    "r": "marchand de tissus",
+    "f": [
+     "médecin",
+     "boulanger"
+    ],
+    "e": "Leeuwenhoek était <strong>marchand de tissus</strong> à Delft, aux Pays-Bas."
+   },
+   {
+    "q": "Les bactéries sont-elles des êtres vivants ?",
+    "r": "oui",
+    "f": [
+     "non"
+    ],
+    "e": "<strong>Oui</strong> : les bactéries sont des êtres vivants, si petits qu'on ne les voit qu'au microscope."
+   },
+   {
+    "q": "Dans quel pays vivait Leeuwenhoek ?",
+    "r": "aux Pays-Bas",
+    "f": [
+     "en France",
+     "en Espagne"
+    ],
+    "e": "Leeuwenhoek vivait à Delft, <strong>aux Pays-Bas</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   3
+  ]
  },
  {
   "niveau": "CE1 – CE2",
@@ -5293,7 +5362,67 @@ const SAVANTS = [
   "dates": "1707 – 1778",
   "domaine": "Classification",
   "retenir": "A donné à chaque espèce un nom en deux mots latins, comme Homo sapiens.",
-  "voix": "homme"
+  "voix": "homme",
+  "id": "linne",
+  "partie": "vivant",
+  "apres": "ce-chaine",
+  "titre": "Linné, celui qui a donné un nom à chaque espèce",
+  "portrait": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Carl_von_Linn%C3%A9.jpg/1280px-Carl_von_Linn%C3%A9.jpg",
+   "leg": "Carl von Linné, portrait par Alexander Roslin, 1775"
+  },
+  "texte": "Je m'appelle Carl Linnaeus ; en France, on m'appelle Linné. Je suis né en 1707 en Suède, dans un petit village. Mon père était pasteur, et il adorait les plantes : il avait un jardin rempli de fleurs. Tout petit, je voulais connaître le nom de chaque plante. On m'appelait « le petit botaniste ». [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Linnaeus_-_%C3%96rtaboken%2C_early_manuscript%2C_1725.jpg/1280px-Linnaeus_-_%C3%96rtaboken%2C_early_manuscript%2C_1725.jpg | Le cahier de plantes de Linné, écrit en 1725 | 5] Jeune étudiant, j'ai rempli des cahiers de notes sur les plantes. Je les observais, je les dessinais, je les comparais. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Naturalis_Biodiversity_Center_-_Martin_Hoffman_-_Carl_von_Linn%C3%A9_%28Linnaeus%29_in_his_Lapland_costume_-_painting.jpg/1280px-Naturalis_Biodiversity_Center_-_Martin_Hoffman_-_Carl_von_Linn%C3%A9_%28Linnaeus%29_in_his_Lapland_costume_-_painting.jpg | Linné en costume lapon, tableau de Martin Hoffman, 1737 | enchaîné 10] En 1732, je suis parti explorer la Laponie, tout au nord de la Suède. J'ai parcouru des centaines de kilomètres, à pied et à cheval, et j'ai rapporté des plantes inconnues. Sur ce tableau, je porte le costume des Samis, le peuple de ce pays, et je tiens dans la main ma fleur préférée. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Linnaea_borealis_%28flower%29.JPG/1280px-Linnaea_borealis_%28flower%29.JPG | La linnée boréale, la fleur qui porte le nom de Linné | enchaîné 10] C'est une petite fleur des forêts du Nord. Un ami botaniste lui a donné mon nom : on l'appelle la linnée. [image: https://upload.wikimedia.org/wikipedia/commons/5/54/Linn%C3%A9-Systema_Naturae_1735.jpg | Systema Naturae, le livre de Linné, 1735 | enchaîné 10] En 1735, j'ai publié un livre, le *Systema Naturae*. J'y ai rangé les êtres vivants en grandes familles, comme on range des livres dans une bibliothèque : les plantes avec les plantes, les animaux avec les animaux, en groupes de plus en plus petits. [image: https://upload.wikimedia.org/wikipedia/commons/c/c4/Species_plantarum_001.jpg | Species plantarum, le livre où Linné a nommé les plantes, 1753 | enchaîné 10] Il y avait un problème : les savants donnaient aux plantes de très longs noms en latin, impossibles à retenir. Alors j'ai eu une idée simple : donner à chaque espèce un nom en deux mots, comme un nom de famille et un prénom. Le loup, par exemple, s'appelle *Canis lupus*. [image: https://upload.wikimedia.org/wikipedia/commons/a/ae/Linnaeus1758-title-page.jpg | Systema Naturae, dixième édition, 1758 | enchaîné 10] Même l'être humain a reçu son nom en deux mots : *Homo sapiens*, ce qui veut dire « l'homme sage ». [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Linn%C3%A9tr%C3%A4dg%C3%A5rden_September_2024_01.jpg/1280px-Linn%C3%A9tr%C3%A4dg%C3%A5rden_September_2024_01.jpg | Le jardin de Linné, à Uppsala, en Suède | enchaîné 10] J'ai été professeur à l'université d'Uppsala. Dans le jardin, j'ai cultivé des plantes venues du monde entier. Mes élèves sont partis explorer tous les continents, et m'ont rapporté des milliers de plantes et d'animaux. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Uppsala_Cathedral_-_Epitaph_of_Linnaeus.jpg/1280px-Uppsala_Cathedral_-_Epitaph_of_Linnaeus.jpg | La plaque en l'honneur de Linné, cathédrale d'Uppsala | enchaîné 10] Je suis mort à Uppsala à soixante-dix ans. [retour | 5]",
+  "questions": [
+   {
+    "q": "Qu'a fait Linné pour chaque espèce de plante et d'animal ?",
+    "r": "il lui a donné un nom en deux mots",
+    "f": [
+     "il l'a dessinée en couleurs",
+     "il l'a mangée"
+    ],
+    "e": "Linné a donné à chaque espèce <strong>un nom en deux mots</strong>, en latin, comme <em>Canis lupus</em> pour le loup."
+   },
+   {
+    "q": "Quel est le nom savant de l'être humain, donné par Linné ?",
+    "r": "Homo sapiens",
+    "f": [
+     "Canis lupus",
+     "Felis catus"
+    ],
+    "e": "L'être humain s'appelle <strong><em>Homo sapiens</em></strong>, « l'homme sage »."
+   },
+   {
+    "q": "Dans quel pays vivait Linné ?",
+    "r": "en Suède",
+    "f": [
+     "en Italie",
+     "en Espagne"
+    ],
+    "e": "Linné vivait <strong>en Suède</strong>, à Uppsala."
+   },
+   {
+    "q": "Comment appelait-on Linné quand il était petit ?",
+    "r": "le petit botaniste",
+    "f": [
+     "le petit savant",
+     "le petit jardinier"
+    ],
+    "e": "On l'appelait <strong>« le petit botaniste »</strong> : il voulait connaître le nom de toutes les plantes."
+   },
+   {
+    "q": "Ranger les êtres vivants en groupes qui se ressemblent, c'est…",
+    "r": "les classer",
+    "f": [
+     "les compter",
+     "les mesurer"
+    ],
+    "e": "Ranger les êtres vivants en groupes, c'est <strong>les classer</strong>. Linné a été l'un des premiers à le faire pour tous les êtres vivants."
+   }
+  ],
+  "cours": [
+   0,
+   4
+  ]
  },
  {
   "niveau": "CE1 – CE2",
@@ -5301,7 +5430,67 @@ const SAVANTS = [
   "dates": "1706 – 1790",
   "domaine": "Électricité",
   "retenir": "A montré que la foudre est de l'électricité et inventé le paratonnerre.",
-  "voix": "homme"
+  "voix": "homme",
+  "id": "franklin",
+  "partie": "technique",
+  "apres": "ce-circuit",
+  "titre": "Benjamin Franklin, la foudre et le paratonnerre",
+  "portrait": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Joseph_Siffrein_Duplessis_-_Benjamin_Franklin_-_Google_Art_Project.jpg/1280px-Joseph_Siffrein_Duplessis_-_Benjamin_Franklin_-_Google_Art_Project.jpg",
+   "leg": "Benjamin Franklin, portrait par Joseph Siffred Duplessis"
+  },
+  "texte": "Je m'appelle Benjamin Franklin. Je suis né en 1706 à Boston, en Amérique. Mon père a eu dix-sept enfants : j'étais le quinzième ! [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Milk_Street%2C_showing_birthplace_of_Benjamin_Franklin_-_DPLA_-_ce8267bb6f7c60308c21116df44ca366.jpg/1280px-Milk_Street%2C_showing_birthplace_of_Benjamin_Franklin_-_DPLA_-_ce8267bb6f7c60308c21116df44ca366.jpg | La rue de Boston où Franklin est né, image de 1865 | 5] Je ne suis allé à l'école que deux ans. À douze ans, je suis devenu apprenti chez mon grand frère, qui était imprimeur. J'ai appris à composer les pages, lettre par lettre, et j'ai lu tous les livres que je pouvais trouver. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Franklin_the_printer2.jpg/1280px-Franklin_the_printer2.jpg | Franklin imprimeur, tableau de Charles Mills, vers 1914 | enchaîné 10] À dix-sept ans, je suis parti à Philadelphie. J'y ai ouvert ma propre imprimerie, et j'ai publié un journal et un almanach. J'y ai aussi créé une bibliothèque où l'on pouvait emprunter des livres. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Benjamin_West%2C_English_%28born_America%29_-_Benjamin_Franklin_Drawing_Electricity_from_the_Sky_-_Google_Art_Project.jpg/1280px-Benjamin_West%2C_English_%28born_America%29_-_Benjamin_Franklin_Drawing_Electricity_from_the_Sky_-_Google_Art_Project.jpg | Franklin tire l'électricité du ciel, tableau de Benjamin West, vers 1816 | enchaîné 10] Je me suis passionné pour l'électricité, ce mystère qui produisait des étincelles. Je me suis demandé : et si les éclairs de l'orage étaient de l'électricité, eux aussi ? [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Franklin%27s_Experiment%2C_June_1752_Demonstrating_the_identity_of_Lightning_and_Electricity%2C_from_which_he_invented_the_Lightning_Rod_MET_DP-21537-001.jpg/1280px-Franklin%27s_Experiment%2C_June_1752_Demonstrating_the_identity_of_Lightning_and_Electricity%2C_from_which_he_invented_the_Lightning_Rod_MET_DP-21537-001.jpg | L'expérience du cerf-volant, gravure de Currier et Ives, 1876 | enchaîné 10] En 1752, pendant un orage, j'ai fait voler un cerf-volant avec mon fils. Au bout de la ficelle, j'avais attaché une clé en métal. Quand j'ai approché ma main, une étincelle a jailli de la clé : la foudre, c'est bien de l'électricité ! Attention : cette expérience était très dangereuse, il ne faut jamais la refaire. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Mod%C3%A8le_de_maison_en_t%C3%B4le_pour_tester_la_foudre_P1090136.jpg/1280px-Mod%C3%A8le_de_maison_en_t%C3%B4le_pour_tester_la_foudre_P1090136.jpg | Une maquette de maison pour étudier la foudre, musée des Arts et Métiers, Paris | enchaîné 10] Alors, j'ai inventé le paratonnerre : une tige de métal pointue, placée tout en haut des maisons, et reliée à la terre par un câble de métal. La foudre tombe sur la tige et descend dans la terre, sans brûler la maison. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Gay_Head_Light_-_with_Ben_Franklin_lightning_rod.jpg/1280px-Gay_Head_Light_-_with_Ben_Franklin_lightning_rod.jpg | Un paratonnerre au sommet d'un phare, aux États-Unis | enchaîné 10] Mes paratonnerres ont été installés sur les maisons, les églises, les phares et les bateaux. J'ai aussi inventé des lunettes pour voir à la fois de près et de loin, et un poêle qui chauffe mieux en brûlant moins de bois. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Declaration_of_Independence_%281819%29%2C_by_John_Trumbull.jpg/1280px-Declaration_of_Independence_%281819%29%2C_by_John_Trumbull.jpg | La Déclaration d'indépendance, tableau de John Trumbull, 1819 | enchaîné 10] En 1776, j'ai aidé à écrire la Déclaration d'indépendance : l'Amérique ne voulait plus obéir au roi d'Angleterre. Ce jour-là, les États-Unis sont nés. [image: https://upload.wikimedia.org/wikipedia/commons/6/66/Dr_Franklin_erh%C3%A4lt%2C_als_Gesandter_des_Americanischen_Frey_Staats%2C_seine_erste_Audienz_in_Frankreich%2C_zu_Versailles%2C_am_20ten_M%C3%A4rtz_1778.jpg | Franklin reçu à Versailles par le roi Louis XVI, 1778 | enchaîné 10] Puis je suis venu en France, pour demander l'aide du roi Louis XVI. Les Français m'ont accueilli comme une vedette ! [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Benjamin_Franklin%27s_grave_2010.JPG/1280px-Benjamin_Franklin%27s_grave_2010.JPG | La tombe de Franklin, à Philadelphie | enchaîné 10] Je suis mort à Philadelphie à quatre-vingt-quatre ans. [retour | 5]",
+  "questions": [
+   {
+    "q": "Qu'a découvert Franklin avec son cerf-volant ?",
+    "r": "que la foudre est de l'électricité",
+    "f": [
+     "que le vent est froid",
+     "que les nuages sont en coton"
+    ],
+    "e": "Franklin a montré que <strong>la foudre est de l'électricité</strong>. Attention : son expérience était très dangereuse !"
+   },
+   {
+    "q": "Quel objet Franklin a-t-il inventé pour protéger les maisons de la foudre ?",
+    "r": "le paratonnerre",
+    "f": [
+     "le parapluie",
+     "la pile électrique"
+    ],
+    "e": "Franklin a inventé <strong>le paratonnerre</strong> : une tige de métal qui conduit la foudre jusque dans la terre."
+   },
+   {
+    "q": "Pourquoi la tige du paratonnerre est-elle en métal ?",
+    "r": "parce que le métal laisse passer l'électricité",
+    "f": [
+     "parce que le métal est joli",
+     "parce que le métal est léger"
+    ],
+    "e": "Le métal est <strong>conducteur</strong> : il laisse passer l'électricité, qui descend ainsi dans la terre."
+   },
+   {
+    "q": "Quel était le premier métier de Franklin ?",
+    "r": "imprimeur",
+    "f": [
+     "boulanger",
+     "médecin"
+    ],
+    "e": "Franklin a commencé comme <strong>imprimeur</strong>, chez son grand frère."
+   },
+   {
+    "q": "Peut-on refaire l'expérience du cerf-volant pendant un orage ?",
+    "r": "non, jamais : c'est très dangereux",
+    "f": [
+     "oui, avec une clé",
+     "oui, si on porte des gants"
+    ],
+    "e": "<strong>Jamais !</strong> La foudre peut tuer. Pendant un orage, on s'abrite dans une maison."
+   }
+  ],
+  "cours": [
+   1,
+   2
+  ]
  },
  {
   "niveau": "CE1 – CE2",
@@ -5309,7 +5498,67 @@ const SAVANTS = [
   "dates": "1822 – 1895",
   "domaine": "Microbiologie",
   "retenir": "A montré que les microbes causent des maladies ; pasteurisation ; vaccin contre la rage.",
-  "voix": "homme"
+  "voix": "homme",
+  "id": "pasteur",
+  "partie": "vivant",
+  "apres": "ce-sante",
+  "titre": "Louis Pasteur, les microbes et les vaccins",
+  "portrait": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Louis_Pasteur%2C_foto_av_Paul_Nadar%2C_Crisco_edit.jpg/1280px-Louis_Pasteur%2C_foto_av_Paul_Nadar%2C_Crisco_edit.jpg",
+   "leg": "Louis Pasteur, photographie de Paul Nadar"
+  },
+  "texte": "Je m'appelle Louis Pasteur. Je suis né en 1822 à Dole, dans le Jura. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Maison_natale_Pasteur_Dole_1.jpg/1280px-Maison_natale_Pasteur_Dole_1.jpg | La maison natale de Pasteur, à Dole | 5] Mon père était tanneur : il travaillait les peaux des bêtes pour en faire du cuir. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Maison_Pasteur_%28Arbois%29.jpg/1280px-Maison_Pasteur_%28Arbois%29.jpg | La maison de la famille Pasteur, à Arbois | enchaîné 10] J'ai grandi à Arbois, une petite ville entourée de vignes. Élève, j'aimais surtout dessiner. Puis j'ai découvert la chimie, et j'en ai fait mon métier. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Albert_Edelfelt_-_Louis_Pasteur_-_1885.jpg/1280px-Albert_Edelfelt_-_Louis_Pasteur_-_1885.jpg | Pasteur dans son laboratoire, tableau d'Albert Edelfelt, 1885 | enchaîné 10] Dans mon laboratoire, j'ai étudié des êtres vivants invisibles à l'œil nu : les microbes. Certains sont utiles, d'autres rendent malades. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Ballons_mus%C3%A9e_Pasteur.jpg/1280px-Ballons_mus%C3%A9e_Pasteur.jpg | Les ballons à col de cygne de Pasteur, musée Pasteur, Paris | enchaîné 10] Beaucoup de gens pensaient que les microbes naissaient tout seuls dans la nourriture qui pourrit. Avec ces ballons au long cou tordu, j'ai montré que non : les microbes viennent de l'air et de ce qui nous entoure. Si les microbes ne peuvent pas entrer, le bouillon reste propre pendant des années. Pour que le vin et le lait se gardent mieux, j'ai aussi eu l'idée de les chauffer, sans les faire bouillir, pour tuer les microbes : c'est la pasteurisation. [image: https://upload.wikimedia.org/wikipedia/commons/4/48/Illustrations_des_travaux_de_Louis_Pasteur_sur_les_maladies_des_vers_%C3%A0_soie_-_P._Lackerbauer%2C_dess._-_btv1b32000135_%2803_of_16%29.jpg | Des vers à soie, dessin pour les travaux de Pasteur, 1870 | enchaîné 10] J'ai aussi aidé les éleveurs de vers à soie du sud de la France : une maladie tuait leurs vers, et j'ai trouvé comment l'arrêter. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Louis_Pasteur_in_Pouilly-le-Fort_%28Illustration_-_1881%29.jpg/1280px-Louis_Pasteur_in_Pouilly-le-Fort_%28Illustration_-_1881%29.jpg | Pasteur vaccine des moutons à Pouilly-le-Fort, 1881 | enchaîné 10] Ensuite, j'ai fabriqué des vaccins. Un vaccin apprend au corps à se défendre contre une maladie. En 1881, devant beaucoup de monde, j'ai vacciné des moutons contre une maladie mortelle. Les moutons vaccinés sont restés en bonne santé. [image: https://upload.wikimedia.org/wikipedia/commons/e/e5/Joseph_Meister.png | Joseph Meister, le premier enfant soigné contre la rage, 1885 | enchaîné 10] En 1885, une maman m'a amené son petit garçon, Joseph Meister. Il avait été mordu par un chien qui avait la rage, une maladie toujours mortelle. Avec deux médecins, nous lui avons fait des piqûres de mon vaccin, et Joseph a été sauvé ! [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Institut_Pasteur%2C_Paris_1.jpg/1280px-Institut_Pasteur%2C_Paris_1.jpg | L'Institut Pasteur, à Paris | enchaîné 10] Des gens du monde entier ont donné de l'argent pour construire l'Institut Pasteur, à Paris, pour que des chercheurs y combattent les maladies. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Crypte_Pasteur_d%C3%A9dicace.jpg/1280px-Crypte_Pasteur_d%C3%A9dicace.jpg | La crypte de l'Institut Pasteur, où se trouve le tombeau de Pasteur | enchaîné 10] Je suis mort près de Paris à soixante-douze ans. [retour | 5]",
+  "questions": [
+   {
+    "q": "Comment s'appellent les êtres vivants invisibles étudiés par Pasteur ?",
+    "r": "les microbes",
+    "f": [
+     "les insectes",
+     "les cellules de plantes"
+    ],
+    "e": "Pasteur a étudié <strong>les microbes</strong> : certains sont utiles, d'autres rendent malades."
+   },
+   {
+    "q": "À quoi sert un vaccin ?",
+    "r": "à apprendre au corps à se défendre contre une maladie",
+    "f": [
+     "à guérir un rhume en une minute",
+     "à faire grandir plus vite"
+    ],
+    "e": "Un vaccin <strong>apprend au corps à se défendre</strong> contre une maladie, avant qu'elle n'arrive."
+   },
+   {
+    "q": "Contre quelle maladie Pasteur a-t-il sauvé le petit Joseph Meister ?",
+    "r": "la rage",
+    "f": [
+     "la grippe",
+     "la varicelle"
+    ],
+    "e": "Joseph Meister avait été mordu par un chien enragé : Pasteur l'a sauvé de <strong>la rage</strong>."
+   },
+   {
+    "q": "Chauffer le lait sans le faire bouillir, pour tuer les microbes, s'appelle…",
+    "r": "la pasteurisation",
+    "f": [
+     "la vaccination",
+     "la cuisson"
+    ],
+    "e": "C'est <strong>la pasteurisation</strong>, du nom de Pasteur."
+   },
+   {
+    "q": "Dans quelle région Pasteur est-il né ?",
+    "r": "dans le Jura",
+    "f": [
+     "en Bretagne",
+     "en Normandie"
+    ],
+    "e": "Pasteur est né à Dole, <strong>dans le Jura</strong>, et il a grandi à Arbois."
+   }
+  ],
+  "cours": [
+   1,
+   3
+  ]
  },
  {
   "niveau": "CM1 – CM2",
@@ -5487,7 +5736,7 @@ function diapoConstruitListe() {
     </div>
     <div id="diapo-film" class="diapo-film diapo-solo hidden" role="dialog" aria-modal="true" aria-label="Diaporama">
       <button type="button" class="diapo-x diapo-film-x" id="diapo-film-close" aria-label="Fermer" title="Fermer">✕</button>
-      <div class="diapo-rideau" id="diapo-rideau"><div class="diapo-rideau-titre" id="diapo-rideau-titre"></div><div class="diapo-rideau-sous" id="diapo-rideau-sous"></div></div>
+      <div class="diapo-rideau" id="diapo-rideau"><div class="diapo-rideau-titre" id="diapo-rideau-titre"></div><div class="diapo-rideau-sous" id="diapo-rideau-sous"></div><div class="diapo-fin hidden" id="diapo-fin"></div></div>
       <div class="diapo-col diapo-col-portrait"><img id="diapo-portrait" alt="" /><p class="diapo-legende diapo-legende-portrait" id="diapo-portrait-leg"></p></div>
       <div class="diapo-col diapo-col-image"><div class="diapo-images" id="diapo-images"></div><p class="diapo-legende" id="diapo-legende"></p><a class="diapo-credit" id="diapo-credit" href="#" target="_blank" rel="noopener">crédits de l'image</a></div>
       <div class="diapo-col diapo-col-texte"><p class="diapo-nom" id="diapo-nom"></p>
@@ -5497,7 +5746,7 @@ function diapoConstruitListe() {
   $('diapo-close').addEventListener('click', () => $('diapo-picker').classList.add('hidden'));
   $('diapo-picker').addEventListener('click', (e) => { if (e.target.id === 'diapo-picker') $('diapo-picker').classList.add('hidden'); });
   document.querySelectorAll('.diapo-tab').forEach((t) => t.addEventListener('click', () => { diapoOnglet = t.dataset.n; diapoRemplit(); }));
-  $('diapo-film-close').addEventListener('click', diapoFerme);
+  $('diapo-film-close').addEventListener('click', () => diapoFerme());
   $('diapo-pause').addEventListener('click', diapoPause);
   $('diapo-debut').addEventListener('click', () => diapoLance(diapoFilm.savant));
 }
@@ -5597,8 +5846,9 @@ function diapoImage() {
   col.scrollTop = Math.abs(d) < 0.6 ? cible : col.scrollTop + d * 0.08;
   F.raf = requestAnimationFrame(diapoImage);
 }
-function diapoLance(sav) {
+function diapoLance(sav, opts) {
   if (!sav) return;
+  diapoFilm.depuis = (opts && opts.depuis) || 'liste';
   diapoConstruitListe(); diapoStop(); cancelAnimationFrame(diapoFilm.raf);
   diapoFilm.sid += 1;
   Object.assign(diapoFilm, { actif: true, pause: false, fini: false, i: 0, savant: sav, morceaux: diapoDecoupe(sav), pos: 0, posVoix: 0, t0: 0, solo: true, imgCourante: '' });
@@ -5614,6 +5864,7 @@ function diapoLance(sav) {
   /* le rideau : nom et dates sur fond noir, puis il s'ouvre en fondu (comme les films de Mnemart) */
   const r = $('diapo-rideau');
   $('diapo-rideau-titre').textContent = sav.nom; $('diapo-rideau-sous').textContent = sav.dates;
+  $('diapo-fin').classList.add('hidden'); $('diapo-fin').innerHTML = '';
   r.style.transition = 'none'; r.classList.add('on'); void r.offsetWidth; r.style.transition = '';
   film.classList.remove('hidden');
   diapoMarges(); $('diapo-defile').scrollTop = 0;
@@ -5626,12 +5877,29 @@ function diapoFin() {
   /* un [retour] à la fin : les volets se referment sur le portrait, qu'on regarde quelques secondes */
   const r = F.morceaux.retourFinal ? F.morceaux.retourFinal * 1000 : 0;
   if (r) diapoMontre(F.savant.portrait || {});
-  /* comme dans Mnemart : fondu au noir, puis on revient tout seul à la liste des diaporamas */
+  /* comme dans Mnemart : fondu au noir ; s'il y a des questions sur ce savant, le rideau les propose ;
+     sinon, on revient tout seul à la liste des diaporamas */
   diapoMinuteur(() => {
     $('diapo-rideau-titre').textContent = ''; $('diapo-rideau-sous').textContent = '';
     $('diapo-rideau').classList.add('on');
   }, r + 1500);
-  diapoMinuteur(() => { if (F.actif && F.fini) diapoFerme(); }, r + 1500 + 1400 + 900);
+  const e = typeof diapoEntreeParcours === 'function' ? diapoEntreeParcours(F.savant) : null;
+  if (e) diapoMinuteur(() => diapoFinQuestions(e.e, e.partie), r + 1500 + 1400 + 300);
+  else diapoMinuteur(() => { if (F.actif && F.fini) diapoFerme(); }, r + 1500 + 1400 + 900);
+}
+/* l'écran de fin, sur le rideau noir : répondre aux questions, revoir, ou fermer */
+function diapoFinQuestions(e, partie) {
+  const F = diapoFilm; if (!F.actif || !F.fini) return;
+  $('diapo-rideau-titre').textContent = F.savant.nom;
+  $('diapo-rideau-sous').textContent = 'As-tu bien tout retenu ?';
+  const fin = $('diapo-fin');
+  fin.innerHTML = `<button type="button" class="diapo-fin-q">❓ Réponds aux questions</button>
+    <button type="button" class="diapo-fin-b" data-a="revoir">⟲ Revoir le diaporama</button>
+    <button type="button" class="diapo-fin-b" data-a="fermer">✕ Fermer</button>`;
+  fin.classList.remove('hidden');
+  fin.querySelector('.diapo-fin-q').addEventListener('click', () => diapoOuvreQuestions(e, partie));
+  fin.querySelector('[data-a="revoir"]').addEventListener('click', () => diapoLance(F.savant, { depuis: F.depuis }));
+  fin.querySelector('[data-a="fermer"]').addEventListener('click', diapoFerme);
 }
 function diapoDit(k) {
   const F = diapoFilm;
@@ -5666,11 +5934,95 @@ function diapoPause() {
   if (F.pause) diapoStop();
   else { F.pos = F.morceaux[F.i] ? F.morceaux[F.i].debut : F.pos; diapoDit(F.i); }   /* on reprend au début de la phrase en cours */
 }
-function diapoFerme() {
+function diapoFerme(sansListe) {
   diapoFilm.actif = false; diapoStop(); cancelAnimationFrame(diapoFilm.raf); diapoFilm.raf = 0;
   $('diapo-film').classList.add('hidden');
-  diapoOuvreListe();   /* comme dans Mnemart : après un diaporama, on revient à la liste */
+  /* comme dans Mnemart : après un diaporama ouvert par 🎬, on revient à la liste ; ouvert depuis les exercices, on y revient */
+  if (sansListe !== true && diapoFilm.depuis !== 'parcours') diapoOuvreListe();
 }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && diapoFilm.actif && !$('diapo-film').classList.contains('hidden')) diapoFerme(); });
 window.addEventListener('resize', () => { if (diapoFilm.actif) diapoMarges(); });
 $('global-cinema-button')?.addEventListener('click', diapoOuvreListe);
+/* ============================================================
+   LES SAVANTS DANS LA PROGRESSION (niveau CE pour commencer)
+   Pourquoi : le diaporama d'un savant prend tout son sens juste après l'exercice qui lui correspond
+   (Pascal et sa machine à additionner après les additions, Napier et ses bâtons après les tables…).
+   Le parcours de l'élève devient : exercice → diaporama → questions sur le diaporama → bilan.
+   - chaque savant de y-savants.js qui porte « apres » (l'exercice après lequel il vient) et « questions »
+     est glissé dans la liste des exercices, juste après cet exercice : une case 🎬 Diaporama + ❓ Questions ;
+   - à la fin de l'exercice, l'écran des résultats propose de voir le diaporama ;
+   - à la fin du diaporama, le rideau noir propose de répondre aux questions ;
+   - les questions sont un petit quiz (comme les quiz de cours) : son score est enregistré et apparaît
+     dans le bilan de progression ; les questions marquées « cours » rejoignent aussi le quiz de cours de la partie.
+   ============================================================ */
+/* « de Pascal », mais « d'Al-Khwarizmi » */
+const diapoDe = (nom) => (/^[aeiouyéèêàâîôûh]/i.test(nom) ? "d'" : 'de ');
+function diapoSavant(id) { return SAVANTS.find((s) => s.id === id); }
+/* l'entrée de la progression qui correspond à un savant (et sa partie) */
+function diapoEntreeParcours(sav) {
+  if (!sav || !sav.id) return null;
+  for (const partie of PARTIES) {
+    const e = (PARCOURS[partie] || []).find((x) => x.savant === sav.id);
+    if (e) return { e, partie };
+  }
+  return null;
+}
+(function () {
+  SAVANTS.forEach((s) => {
+    if (!s.id || !s.apres || !s.questions || !s.partie || !PARCOURS[s.partie]) return;
+    const L = PARCOURS[s.partie];
+    const k = L.findIndex((x) => x.jeu === s.apres);
+    if (k < 0) return;
+    const cle = `sav-${s.id}`;
+    QUIZ[cle] = s.questions;
+    NOTION_QUIZ[cle] = `Diaporama : ${s.nom}`;
+    L.splice(k + 1, 0, {
+      jeu: `${L[k].classes[0]}-sav-${s.id}`, savant: s.id, quiz: cle, n: s.questions.length, classes: L[k].classes.slice(),
+      titre: s.titre || s.nom,
+      consigne: `<strong>Questions sur le diaporama</strong> : ${s.questions.length} questions sur ${esc(s.nom)}. Si tu as un doute, revois d'abord le diaporama (bouton 🎬). Si tu te trompes, tu as droit à un deuxième essai. Chaque bonne réponse du premier coup vaut 1 point.`,
+    });
+    /* les questions « à retenir » rejoignent le quiz de cours de la partie */
+    const cours = QUIZ[`${L[k].classes[0]}-${s.partie}`];
+    if (cours && s.cours) s.cours.forEach((i) => { if (s.questions[i]) cours.push(s.questions[i]); });
+  });
+})();
+/* l'étiquette au-dessus de la question : « Question sur le diaporama » plutôt que « Question de cours » */
+const diapoQuestionsQuiz0 = questionsQuiz;
+questionsQuiz = function (cle, n) {
+  const L = diapoQuestionsQuiz0(cle, n);
+  if (String(cle).startsWith('sav-')) L.forEach((q) => { q.enonce = q.enonce.replace('>Question de cours<', '>Question sur le diaporama<'); });
+  return L;
+};
+/* la case de l'accueil : 🎬 Diaporama (le film) et ❓ Questions (le petit quiz) */
+function diapoCaseAccueil(e, partie, k) {
+  const s = diapoSavant(e.savant) || {};
+  const img = s.portrait && s.portrait.src ? `<img src="${esc(s.portrait.src)}" alt="" loading="lazy" />` : '<span class="sav-clap">🎬</span>';
+  return `<div class="home-savant">${img}
+    <div class="sav-corps"><span class="sav-titre">🎬 Diaporama : <strong>${esc(s.nom || '')}</strong></span><span class="sav-sous">${esc(e.titre)}</span>
+    <span class="sav-boutons"><button type="button" class="sav-voir" data-savant-voir="${partie}" data-k="${k}">▶ Voir le diaporama</button><button type="button" class="sav-q" data-partie-ex="${partie}" data-k="${k}" data-nom="Questions">❓ Questions</button></span></div></div>`;
+}
+/* ouvrir les questions (depuis l'accueil ou depuis la fin du film) */
+function diapoOuvreQuestions(e, partie) {
+  if (diapoFilm.actif) diapoFerme(true);
+  $('diapo-picker')?.classList.add('hidden');
+  const C = CLASSES.find((c) => e.classes.includes(c.id)) || CLASSES[0];
+  openGame({ ...e, partie, titreComplet: `${C.nom} · ${PARTIES_NOM[partie]} · questions sur le diaporama : ${diapoSavant(e.savant)?.nom || ''}` });
+}
+/* à la fin d'un exercice : si un savant lui correspond, l'écran des résultats propose son diaporama ;
+   à la fin des questions, il propose de revoir le diaporama */
+const diapoShowResults0 = showResults;
+showResults = function () {
+  diapoShowResults0();
+  document.querySelectorAll('.results-savant').forEach((x) => x.remove());
+  const g = currentGame; if (!g) return;
+  const s = g.savant ? diapoSavant(g.savant) : SAVANTS.find((x) => x.apres && x.apres === g.jeu && x.questions);
+  if (!s) return;
+  const box = document.createElement('div'); box.className = 'results-savant';
+  box.innerHTML = g.savant
+    ? `<p>Revois le diaporama ${diapoDe(s.nom)}<strong>${esc(s.nom)}</strong> pour trouver les réponses qui t'ont échappé.</p><button type="button" class="sav-voir">🎬 Revoir le diaporama</button>`
+    : `<p>Tu viens de travailler une notion qu'a fait avancer <strong>${esc(s.nom)}</strong>. Découvre son histoire, puis réponds à quelques questions !</p><button type="button" class="sav-voir">🎬 Voir le diaporama</button>`;
+  box.querySelector('button').addEventListener('click', () => diapoLance(s, { depuis: 'parcours' }));
+  const btns = document.querySelector('#results-panel .results-buttons');
+  btns.parentNode.insertBefore(box, btns);
+};
+dessinePortail();
