@@ -1,4 +1,4 @@
-/* MNEMOGRAM v124 — feuille de style */
+/* MNEMOGRAM v125 — feuille de style */
 /* ============================================================
    MNEMOGRAM — feuille de style
    Reprend l'interface de Mnemart (ambiance de base « Salon Renoir » : beige / bronze),
@@ -978,3 +978,119 @@ body.lefty .quiz-grid > * { direction:ltr; }
 /* MNEMÉDUCATION : la case d'accord à la création du compte */
 .account-consent { display:flex; gap:10px; align-items:flex-start; font-family:Arial,sans-serif; font-size:.88rem; line-height:1.4; text-align:left; }
 .account-consent input { width:18px; height:18px; flex:0 0 auto; margin-top:2px; accent-color:var(--accent); }
+
+
+/* ---------- LES DIAPORAMAS DES SAVANTS (bouton 🎬) : la liste, puis le film, comme dans Mnemart ---------- */
+.diapo-picker { position:fixed; inset:0; z-index:400; background:rgba(20,16,12,.55); display:flex; align-items:flex-start; justify-content:center; padding:56px 12px 12px; }
+.diapo-picker.hidden, .diapo-film.hidden { display:none; }
+.diapo-card { background:var(--paper, #fffdf9); color:var(--ink, #24313f); border:1px solid var(--border, #ded8cc); border-radius:12px; box-shadow:0 12px 40px rgba(0,0,0,.35); width:min(760px,100%); max-height:calc(100vh - 80px); display:flex; flex-direction:column; padding:14px 16px 10px; font-family:Arial,sans-serif; }
+.diapo-head { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.diapo-head h2 { margin:0; font-family:Georgia,serif; font-size:1.25rem; }
+.diapo-x { width:32px; height:32px; border-radius:50%; border:1px solid var(--border, #ded8cc); background:var(--paper, #fffdf9); color:var(--ink, #24313f); cursor:pointer; font-size:.95rem; }
+.diapo-intro { margin:6px 0 10px; font-size:.82rem; color:var(--muted, #65707d); line-height:1.4; }
+.diapo-tabs { display:flex; gap:6px; margin-bottom:8px; }
+.diapo-tab { flex:1; padding:8px 6px; border:1px solid var(--border, #ded8cc); border-radius:8px; background:var(--paper, #fffdf9); cursor:pointer; font-size:.88rem; font-weight:700; color:var(--muted, #65707d); }
+.diapo-tab.on { background:var(--ink, #24313f); color:#fff; border-color:var(--ink, #24313f); }
+.diapo-list { overflow-y:auto; flex:1 1 auto; min-height:120px; border-top:1px solid var(--border, #ded8cc); padding-top:4px; }
+.diapo-item { display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; text-align:left; padding:9px 8px; border:0; border-bottom:1px solid rgba(0,0,0,.07); background:transparent; cursor:pointer; font-family:inherit; font-size:.95rem; color:var(--ink, #24313f); }
+@media (hover:hover) { .diapo-item:not(.bientot):hover { background:#f7f2ea; } }
+.diapo-item .nm { font-weight:700; min-width:0; }
+.diapo-item .dt { font-weight:400; color:var(--muted, #65707d); font-size:.85rem; margin-left:6px; }
+.diapo-item small { display:block; font-weight:400; color:var(--muted, #65707d); font-size:.76rem; margin-top:2px; line-height:1.35; }
+.diapo-item .go { flex:0 0 auto; font-size:.82rem; font-weight:700; color:var(--accent, #9c7a4a); white-space:nowrap; }
+.diapo-item.bientot { cursor:default; opacity:.55; }
+.diapo-item.bientot .go { color:var(--muted, #65707d); font-weight:400; font-style:italic; }
+.diapo-vide { padding:18px 6px; color:var(--muted, #65707d); }
+
+/* le film : trois colonnes sur ordinateur (portrait, image, texte), comme les bios de Mnemart */
+.diapo-film { position:fixed; inset:0; z-index:420; background:#111214; color:#eee; display:flex; overflow:hidden; }
+.diapo-film-x { position:absolute; top:12px; right:12px; z-index:9; }
+.diapo-col { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:0; min-height:0; padding:22px 18px; }
+.diapo-col-portrait { flex:0 0 30%; gap:10px; }
+.diapo-col-portrait img { max-width:100%; max-height:74vh; object-fit:contain; border-radius:6px; box-shadow:0 10px 30px rgba(0,0,0,.5); }
+.diapo-col-image { flex:0 0 38%; background:#0b0c0e; border-left:1px solid rgba(255,255,255,.08); border-right:1px solid rgba(255,255,255,.08); gap:10px; overflow:hidden; }
+/* les volets : au début, le portrait seul ; à la première image, l'écran s'ouvre en trois ; à [retour], il se referme sur le portrait */
+.diapo-col-portrait, .diapo-col-image { transition: flex-basis var(--volets-ms,1200ms) ease, padding var(--volets-ms,1200ms) ease, opacity var(--volets-ms,1200ms) ease, border-width var(--volets-ms,1200ms) ease; }
+.diapo-film.diapo-solo .diapo-col-portrait { flex:0 0 68%; }
+.diapo-film.diapo-solo .diapo-col-image { flex:0 0 0%; padding-left:0; padding-right:0; border-left-width:0; border-right-width:0; opacity:0; pointer-events:none; }
+.diapo-images { position:relative; width:100%; flex:1 1 auto; min-height:0; }
+.diapo-images img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; opacity:0; transition:opacity 1.6s ease; }
+.diapo-images img.on { opacity:1; }
+.diapo-legende { margin:0; font-family:Georgia,serif; font-style:italic; font-size:.85rem; color:#d0d0d0; text-align:center; min-height:1.2em; transition:opacity .8s ease; }
+.diapo-credit { font-family:Arial,sans-serif; font-size:.7rem; color:#9a9a9a; text-decoration:none; transition:opacity .8s ease; }
+.diapo-credit:hover { color:#fff; text-decoration:underline; }
+.diapo-credit.hidden { display:none; }
+/* la colonne du texte : le nom en haut, puis le texte qui monte doucement avec la voix, fondu en haut et en bas */
+.diapo-col-texte { flex:1 1 0; min-width:280px; align-items:stretch; justify-content:flex-start; padding:26px 22px 0 26px; }
+.diapo-nom { flex:0 0 auto; margin:0 40px 14px; font-family:Georgia,serif; font-size:clamp(1.12rem,1.3vw,1.55rem); text-align:center; color:#fff; }
+.diapo-nom small { display:block; font-size:.75em; font-style:italic; color:#bdbdbd; margin-top:4px; }
+.diapo-defile { flex:1 1 0; min-height:0; overflow-y:auto; overflow-x:hidden; scrollbar-width:none; }
+.diapo-defile::-webkit-scrollbar { display:none; }
+.diapo-film.diapo-en-film .diapo-defile { -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 12%, #000 56%, transparent 86%); mask-image:linear-gradient(to bottom, transparent 0, #000 12%, #000 56%, transparent 86%); }
+.diapo-texte { font-family:Georgia,serif; font-size:clamp(1.12rem,1.3vw,1.55rem); line-height:1.58; color:#ececec; padding-right:6px; hyphens:auto; -webkit-hyphens:auto; }
+.diapo-boutons { flex:0 0 auto; display:flex; gap:10px; justify-content:center; background:#000; margin:12px -22px 0 -26px; padding:10px 12px; border-top:1px solid rgba(255,255,255,.18); }
+.diapo-btn { font:700 .9rem Arial,sans-serif; padding:8px 16px; border-radius:6px; border:1px solid rgba(255,255,255,.35); background:transparent; color:#fff; cursor:pointer; }
+@media (hover:hover) { .diapo-btn:hover { background:rgba(255,255,255,.18); } }
+/* le rideau noir : nom et dates, qui s'ouvre en fondu au début et retombe à la fin */
+.diapo-rideau { position:absolute; inset:0; z-index:8; background:#000; opacity:0; pointer-events:none; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:24px; text-align:center; transition:opacity 1.4s ease; }
+.diapo-rideau.on { opacity:1; pointer-events:auto; }
+.diapo-rideau-titre { font-family:Georgia,serif; font-size:clamp(1.8rem,5vw,3.2rem); color:#fff; letter-spacing:.02em; }
+.diapo-rideau-sous { font-family:Georgia,serif; font-style:italic; font-size:clamp(1rem,2.4vw,1.5rem); color:#c9c9c9; }
+/* téléphone tenu debout : trois étages ; portrait seul au début, puis l'image prend sa place quand les volets s'ouvrent */
+@media (max-width:760px) {
+  .diapo-film { flex-direction:column; }
+  .diapo-col-portrait, .diapo-col-image { padding:0; border:0; background:#000; }
+  .diapo-col-portrait { flex:0 0 0%; opacity:0; }
+  .diapo-col-image { flex:0 0 52%; padding-top:44px; }
+  .diapo-film.diapo-solo .diapo-col-portrait { flex:0 0 52%; opacity:1; padding-top:44px; }
+  .diapo-film.diapo-solo .diapo-col-image { flex:0 0 0%; padding:0; }
+  .diapo-col-portrait img { max-height:100%; border-radius:0; box-shadow:none; }
+  .diapo-legende { font-size:.72rem; padding:4px 8px 0; }
+  .diapo-col-texte { min-width:0; padding:8px 16px 0; }
+  .diapo-nom { display:none; }
+  .diapo-texte { font-size:clamp(1.05rem,4.8vw,1.4rem); line-height:1.55; padding-right:0; }
+  .diapo-film.diapo-en-film .diapo-defile { -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 14%, #000 66%, transparent 100%); mask-image:linear-gradient(to bottom, transparent 0, #000 14%, #000 66%, transparent 100%); }
+  .diapo-boutons { margin:6px -16px 0; padding:6px 10px; }
+}
+/* l'écran de fin du film, sur le rideau noir : les questions, revoir, fermer */
+.diapo-fin { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:18px; }
+.diapo-fin.hidden { display:none; }
+.diapo-fin button { font:700 1rem Arial,sans-serif; padding:11px 20px; border-radius:8px; cursor:pointer; }
+.diapo-fin .diapo-fin-q { background:#e8c66a; color:#1a1408; border:1px solid #e8c66a; font-size:1.1rem; }
+.diapo-fin .diapo-fin-b { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.4); }
+@media (hover:hover) { .diapo-fin button:hover { filter:brightness(1.12); } }
+
+/* dans la liste des exercices : la case du savant, glissée après l'exercice qui lui correspond */
+.home-savant { display:flex; align-items:stretch; gap:14px; padding:12px; border-radius:6px; background:#17181b; color:#eee; border:1px solid #3a3326; box-shadow:0 3px 10px rgba(0,0,0,.18); text-align:left; }
+.home-savant img { flex:0 0 auto; width:78px; height:96px; object-fit:cover; object-position:center 20%; border-radius:4px; background:#000; }
+.home-savant .sav-clap { flex:0 0 auto; width:78px; display:flex; align-items:center; justify-content:center; font-size:2rem; }
+.home-savant .sav-corps { display:flex; flex-direction:column; gap:4px; min-width:0; flex:1 1 auto; font-family:Arial,sans-serif; }
+.home-savant .sav-titre { font-size:1rem; color:#e8c66a; }
+.home-savant .sav-titre strong { color:#fff; }
+.home-savant .sav-sous { font-family:Georgia,serif; font-style:italic; font-size:.88rem; color:#c9c9c9; }
+.home-savant .sav-boutons { display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding-top:6px; }
+.home-savant button, .results-savant button { font:700 .88rem Arial,sans-serif; padding:8px 12px; border-radius:6px; cursor:pointer; }
+.home-savant .sav-voir, .results-savant .sav-voir { background:#e8c66a; color:#1a1408; border:1px solid #e8c66a; }
+.home-savant .sav-q { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.4); }
+@media (hover:hover) { .home-savant button:hover, .results-savant button:hover { filter:brightness(1.12); } }
+/* à la fin d'un exercice : l'invitation à voir le diaporama du savant */
+.results-savant { margin:14px auto 4px; max-width:560px; padding:12px 14px; border-radius:6px; background:#17181b; color:#eee; text-align:center; font-family:Arial,sans-serif; }
+.results-savant p { margin:0 0 10px; line-height:1.4; }
+.results-savant strong { color:#e8c66a; }
+
+/* les questions sur le diaporama, dans une petite fenêtre (MNEMOGRAM) */
+.diapo-quiz-card { max-width: 640px; }
+.dq-q { font-size: 1.15rem; line-height: 1.45; margin: 10px 0 14px; }
+.dq-choix { display: flex; flex-direction: column; gap: 8px; }
+.dq-c { text-align: left; padding: 11px 14px; border-radius: 10px; border: 1.5px solid var(--line, #c9b89a); background: var(--card, #fffdf8); font: inherit; font-size: 1.05rem; cursor: pointer; }
+.dq-c:hover:not(:disabled) { border-color: var(--accent, #8a5a2b); }
+.dq-c.bon { background: #dff1dc; border-color: #3f8f3a; }
+.dq-c.faux { background: #f7dcdc; border-color: #b84a4a; text-decoration: line-through; }
+.dq-c:disabled { cursor: default; }
+.dq-expl { margin: 12px 0 6px; padding: 10px 12px; border-radius: 10px; background: rgba(138, 90, 43, 0.08); line-height: 1.45; }
+.dq-suite { margin-top: 10px; }
+.dq-score { font-size: 1.6rem; font-weight: 700; text-align: center; margin: 10px 0 0; }
+#diapo-quiz .diapo-fin { position: static; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; background: none; transform: none; }
+#diapo-quiz .diapo-fin-b { color: inherit; border: 1.5px solid var(--line, #c9b89a); background: transparent; font: 700 1rem Arial, sans-serif; padding: 10px 16px; border-radius: 8px; cursor: pointer; }
+#diapo-quiz .dq-suite { background: #e8c66a; color: #1a1408; border: 1px solid #d4af4f; font: 700 1.05rem Arial, sans-serif; padding: 10px 18px; border-radius: 8px; cursor: pointer; }
+#diapo-quiz .dq-c:disabled { color: inherit; opacity: .85; } #diapo-quiz .dq-c.bon:disabled { opacity: 1; }

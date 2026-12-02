@@ -1,4 +1,4 @@
-/* MNEMOGRAM v124 — app.js */
+/* MNEMOGRAM v125 — app.js */
 /* ============================================================
    MNEMOGRAM — programme de l'application
    Jeu 1 : Reconnaissance des natures.
@@ -17,12 +17,13 @@ function versLeTableau() {
   s.insertAdjacentHTML('beforeend', `<span class="mm-explic-tableau">${d.innerHTML}</span>`);
   d.innerHTML = '';
 }
-/* v124 : mentions légales et contact de MNEMÉDUCATION (contact@mnemeducation.fr), case d'accord de l'adulte à la création du compte.
+/* v125 : les diaporamas des savants arrivent (bouton 🎬 en haut) ; premier film : Louis-Nicolas Bescherelle et l'art de conjuguer, après « les trois groupes de verbes » au CE, avec ses questions.
+   v124 : mentions légales et contact de MNEMÉDUCATION (contact@mnemeducation.fr), case d'accord de l'adulte à la création du compte.
    v123 : nouvelle adresse : mnemeducation.fr/gram (le portail MNEMÉDUCATION).
    v122 : la voix traduit en phrases les « + » et les « = » des formules (voir formulesEnMots).
    v121 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation,
-   fiche du joueur, scores) ; le choix droitier / gaucher est aussi dans Mes paramètres techniques. */
-const APP_VERSION = 'v124';
+   fiche du joueur, scores) ; le choix droitier / gaucher est aussi dans Mes paramètres techniques.*/
+const APP_VERSION = 'v125';
 
 const $ = (id) => document.getElementById(id);
 
@@ -1403,8 +1404,9 @@ function dessinePortail() {
     const titreEx = n0 => `<p class="home-etape"><strong>Apprendre pas à pas</strong> : ${n0 >= 10 ? 'dix exercices' : 'des exercices'}, une notion à la fois, avec quatre textes de plus en plus longs.</p>`;
     const aCours = L.some(({ e }) => e.cours);
     const titreBilan = `<p class="home-etape"><strong>Faire le bilan</strong> : ${aCours ? 'le <strong>bilan de cours</strong> vérifie qu\'on <strong>sait sa leçon par cœur</strong> (des quiz, facile, moyen, difficile, qui changent à chaque fois) ; ' : ''}le bilan d'application 1 vérifie qu'on <strong>reconnaît</strong> tout ce qu'on a étudié ; le bilan d'application 2, qu'on sait l'<strong>utiliser</strong> à bon escient. Douze textes chacun, du plus court au plus long.</p>`;
-    const nEx = L.filter(({ e }) => !e.bilan).length;
+    const nEx = L.filter(({ e }) => !e.bilan && !e.savant).length;
     document.querySelector(`[data-liste="${partie}"]`).innerHTML = (premierBilan > 0 ? titreEx(nEx) : '') + L.map(({ e, k }, idx) => {
+      if (e.savant) return diapoCaseAccueil(e, partie, k);   /* v125 : le diaporama d'un savant, après l'exercice qui lui correspond */
       const nom = e.cours ? 'Bilan de cours' : e.bilan ? `Bilan d'application ${++nb}` : `Exercice ${++n}`;
       return (idx === premierBilan && premierBilan > 0 ? titreBilan : '') + (e.avenir
         ? `<button type="button" class="home-mode-button avenir" disabled><span class="label"><strong>${nom}</strong><br>${e.titre}</span><span class="desc">bientôt</span></button>`
@@ -1418,9 +1420,14 @@ function dessinePortail() {
   }));
   document.querySelectorAll('[data-partie-ex]').forEach((b) => b.addEventListener('click', () => {
     const p = b.dataset.partieEx, e = PARCOURS[p][Number(b.dataset.k)];
+    if (e.savant) { diapoOuvreQuestions(e, p); return; }
     const C = CLASSES.find((c) => c.id === classeAccueil);
     exerciceChoisi = { ...e, partie: p, titreComplet: `${C.nom} · ${PARTIES_NOM[p]} · ${b.dataset.nom.toLowerCase()} : ${e.titre}` };
     openGame(e.jeu);
+  }));
+  document.querySelectorAll('[data-savant-voir]').forEach((b) => b.addEventListener('click', () => {
+    const p = b.dataset.savantVoir, e = PARCOURS[p][Number(b.dataset.k)];
+    diapoLance(diapoSavant(e.savant), { depuis: 'parcours' });
   }));
 }
 
@@ -7524,3 +7531,494 @@ setAccountMode = function (mode) {
   box.required = mode === 'register';
   if (mode !== 'register') box.checked = false;
 };
+
+/* ------------------------------------------------------------
+   LES DIAPORAMAS DES SAVANTS — la liste (MNEMOGRAM)
+   Chaque savant : niveau, nom, dates, domaine, l'essentiel à retenir (liste validée par Stéphane le 2 décembre 2026).
+   « texte » n'existe que pour les diaporamas déjà écrits ; les autres apparaissent comme « bientôt ».
+   « apres » = l'exercice après lequel le diaporama prend place dans la progression ; « questions » = les questions sur le diaporama.
+   ------------------------------------------------------------ */
+const SAVANTS = [
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Louis-Nicolas Bescherelle",
+  "dates": "1802 – 1883",
+  "domaine": "Grammaire, conjugaison",
+  "voix": "homme",
+  "retenir": "Avec son frère Henri, a écrit des livres de grammaire et de conjugaison ; « le Bescherelle » porte encore son nom.",
+  "id": "bescherelle",
+  "partie": "temps",
+  "apres": "ce-groupes",
+  "titre": "Bescherelle et l'art de conjuguer",
+  "portrait": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Bescherelle_-_Grammaire_nationale.djvu/page1-1280px-Bescherelle_-_Grammaire_nationale.djvu.jpg",
+   "leg": "La Grammaire nationale des frères Bescherelle (pas de portrait disponible)"
+  },
+  "texte": "Je m'appelle Louis-Nicolas Bescherelle. Je suis né à Paris en 1802. [image: https://upload.wikimedia.org/wikipedia/commons/a/ad/Bescherelle-1880%2C_front.png | Un dictionnaire de Bescherelle, édition de 1880 | 5] J'ai étudié au collège Bourbon, à Paris. Puis j'ai travaillé dans les archives du Conseil d'État, et comme bibliothécaire au palais du Louvre : j'étais toujours entouré de livres. Avec mon frère Henri, j'ai écrit une grande grammaire, la *Grammaire nationale*. Pour chaque règle, nous avons donné des exemples tirés des grands écrivains. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Bescherelle_ain%C3%A9_-_Dictionnaire_national%2C_A1.png/1280px-Bescherelle_ain%C3%A9_-_Dictionnaire_national%2C_A1.png | Une page du Dictionnaire national de Bescherelle | enchaîné 10] En 1842, toujours avec mon frère, j'ai publié un livre tout entier consacré aux conjugaisons. Puis, en 1848, j'ai écrit *L'Art de conjuguer* : deux cent quinze modèles de conjugaison, rangés dans des tableaux, et une liste de six mille cinq cents verbes environ. Pour conjuguer un verbe, on cherche son modèle, et on fait pareil ! Aujourd'hui, on range les verbes en trois groupes : le premier groupe, avec les verbes comme chanter ; le deuxième groupe, avec les verbes comme finir, qui font « nous finissons » ; et le troisième groupe, avec tous les autres, comme prendre ou voir. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Tombeau_de_Louis-Nicolas_Bescherelle_%281802%E2%80%931883%29_1.jpg/1280px-Tombeau_de_Louis-Nicolas_Bescherelle_%281802%E2%80%931883%29_1.jpg | La tombe de Louis-Nicolas Bescherelle, à Valmondois, dans le Val-d'Oise | enchaîné 10] J'ai aussi écrit un grand dictionnaire. Je suis mort à Paris en 1883. Aujourd'hui encore, quand on cherche comment conjuguer un verbe, on ouvre « le Bescherelle », le livre qui porte mon nom. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quel livre porte encore le nom de Bescherelle ?",
+    "r": "un livre de conjugaison",
+    "f": [
+     "un atlas du monde",
+     "un livre de cuisine"
+    ],
+    "e": "« Le Bescherelle » est <strong>un livre de conjugaison</strong>."
+   },
+   {
+    "q": "Dans L'Art de conjuguer, pour conjuguer un verbe, on cherche…",
+    "r": "son modèle de conjugaison",
+    "f": [
+     "sa couleur",
+     "son nombre de lettres"
+    ],
+    "e": "On cherche <strong>le modèle</strong>, puis on conjugue le verbe de la même façon."
+   },
+   {
+    "q": "Le verbe « chanter » est un verbe du…",
+    "r": "premier groupe",
+    "f": [
+     "deuxième groupe",
+     "troisième groupe"
+    ],
+    "e": "Les verbes en -er (sauf aller) sont du <strong>premier groupe</strong>."
+   },
+   {
+    "q": "Le verbe « finir » (nous finissons) est un verbe du…",
+    "r": "deuxième groupe",
+    "f": [
+     "premier groupe",
+     "troisième groupe"
+    ],
+    "e": "Les verbes en -ir qui font -issons sont du <strong>deuxième groupe</strong>."
+   },
+   {
+    "q": "Avec qui Bescherelle a-t-il écrit la Grammaire nationale ?",
+    "r": "avec son frère Henri",
+    "f": [
+     "avec Victor Hugo",
+     "avec le roi"
+    ],
+    "e": "Il l'a écrite <strong>avec son frère Henri</strong>."
+   }
+  ],
+  "cours": [
+   2,
+   3
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Vaugelas",
+  "dates": "1585 – 1650",
+  "domaine": "Grammaire, bon usage",
+  "voix": "homme",
+  "retenir": "Ses Remarques sur la langue françoise (1647) décrivent le « bon usage » de la langue."
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Arnauld et Lancelot",
+  "dates": "XVIIe siècle",
+  "domaine": "Grammaire",
+  "voix": "homme",
+  "retenir": "La Grammaire de Port-Royal (1660) explique la langue par la logique de la pensée."
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Jean-François Champollion",
+  "dates": "1790 – 1832",
+  "domaine": "Écritures anciennes",
+  "voix": "homme",
+  "retenir": "A déchiffré les hiéroglyphes égyptiens en 1822, grâce à la pierre de Rosette."
+ }
+];
+const DIAPO_INTRO = 'Les savants qui ont fait l\'histoire de la grammaire racontent leur vie, en images.';
+
+/* ============================================================
+   LES DIAPORAMAS DES SAVANTS (bouton 🎬 du bandeau, comme dans Mnemart)
+   Pourquoi : la mémoire, ce n'est pas seulement celle des leçons ; c'est aussi celle de l'histoire des sciences.
+   Chaque savant raconte sa vie à la première personne, en images, comme les artistes de Mnemart.
+   - 🎬 ouvre la liste des diaporamas, rangée par niveau (onglets CE1 – CE2 … 4e – 3e) ;
+   - un diaporama se déroule comme les films de Mnemart : un rideau noir avec le nom et les dates, qui s'ouvre en fondu ;
+     le portrait seul d'abord ; à la première image, les volets s'ouvrent (portrait | image | texte) ; le texte monte
+     doucement à mesure que la voix le lit, comme un générique ; à [retour], les volets se referment sur le portrait ;
+     à la fin, le rideau noir retombe.
+   Le texte suit l'écriture des bios de Mnemart : [image: lien | légende | durée] et [retour | 5].
+   ============================================================ */
+const DIAPO_NIVEAUX = ['CE1 – CE2', 'CM1 – CM2', '6e – 5e', '4e – 3e'];
+let diapoOnglet = null;
+const diapoFilm = { sid: 0, actif: false, pause: false, fini: false, i: 0, morceaux: [], savant: null, minuteurs: [], raf: 0,
+  pos: 0, posVoix: 0, t0: 0, cps: 13, solo: true, imgCourante: '' };
+
+/* la page Wikimedia Commons d'une image (pour les crédits), retrouvée à partir de son adresse */
+function diapoPageCommons(src) {
+  const m = String(src).split('?')[0].match(/\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/]+)/);
+  return m ? `https://commons.wikimedia.org/wiki/File:${m[1]}` : '';
+}
+/* découpe le texte en morceaux : chaque morceau = une image (ou le portrait) et la phrase dite pendant qu'elle est affichée */
+function diapoDecoupe(sav) {
+  const portrait = sav.portrait || { src: '', leg: '' };
+  const morceaux = []; let img = portrait;
+  String(sav.texte || '').split(/(\[(?:image|retour)[^\]]*\])/).forEach((m) => {
+    if (!m.trim()) return;
+    const im = m.match(/^\[image:\s*([^|]+)\|\s*([^|\]]+)/);
+    if (im) { img = { src: im[1].trim(), leg: im[2].trim() }; return; }
+    if (/^\[retour/.test(m)) { img = portrait; const d = m.match(/\|\s*(\d+)/); morceaux.retourFinal = d ? +d[1] : 3; return; }
+    morceaux.retourFinal = 0;
+    morceaux.push({ img, texte: m.trim() });
+  });
+  return morceaux;   /* retourFinal : un [retour] après la dernière phrase = les volets se referment sur le portrait avant la fin */
+}
+
+/* ---------- la liste ---------- */
+function diapoConstruitListe() {
+  if ($('diapo-picker')) return;
+  document.body.insertAdjacentHTML('beforeend', `
+    <div id="diapo-picker" class="diapo-picker hidden" role="dialog" aria-modal="true" aria-label="Diaporamas des savants">
+      <div class="diapo-card">
+        <div class="diapo-head"><h2>🎬 Diaporamas</h2><button type="button" class="diapo-x" id="diapo-close" aria-label="Fermer" title="Fermer">✕</button></div>
+        <p class="diapo-intro">${typeof DIAPO_INTRO === 'string' ? DIAPO_INTRO : 'Les savants qui ont fait avancer la science racontent leur vie, en images.'} Choisissez un niveau, puis un savant.</p>
+        <div class="diapo-tabs" role="tablist">${DIAPO_NIVEAUX.map((n) => `<button type="button" class="diapo-tab" data-n="${n}" role="tab">${n}</button>`).join('')}</div>
+        <div class="diapo-list" id="diapo-list"></div>
+      </div>
+    </div>
+    <div id="diapo-film" class="diapo-film diapo-solo hidden" role="dialog" aria-modal="true" aria-label="Diaporama">
+      <button type="button" class="diapo-x diapo-film-x" id="diapo-film-close" aria-label="Fermer" title="Fermer">✕</button>
+      <div class="diapo-rideau" id="diapo-rideau"><div class="diapo-rideau-titre" id="diapo-rideau-titre"></div><div class="diapo-rideau-sous" id="diapo-rideau-sous"></div><div class="diapo-fin hidden" id="diapo-fin"></div></div>
+      <div class="diapo-col diapo-col-portrait"><img id="diapo-portrait" alt="" /><p class="diapo-legende diapo-legende-portrait" id="diapo-portrait-leg"></p></div>
+      <div class="diapo-col diapo-col-image"><div class="diapo-images" id="diapo-images"></div><p class="diapo-legende" id="diapo-legende"></p><a class="diapo-credit" id="diapo-credit" href="#" target="_blank" rel="noopener">crédits de l'image</a></div>
+      <div class="diapo-col diapo-col-texte"><p class="diapo-nom" id="diapo-nom"></p>
+        <div class="diapo-defile" id="diapo-defile"><div class="diapo-pad" id="diapo-pad-haut"></div><div class="diapo-texte" id="diapo-texte"></div><div class="diapo-pad" id="diapo-pad-bas"></div></div>
+        <div class="diapo-boutons"><button type="button" id="diapo-pause" class="diapo-btn">⏸ Pause</button><button type="button" id="diapo-debut" class="diapo-btn">⟲ Recommencer</button></div></div>
+    </div>`);
+  $('diapo-close').addEventListener('click', () => $('diapo-picker').classList.add('hidden'));
+  $('diapo-picker').addEventListener('click', (e) => { if (e.target.id === 'diapo-picker') $('diapo-picker').classList.add('hidden'); });
+  document.querySelectorAll('.diapo-tab').forEach((t) => t.addEventListener('click', () => { diapoOnglet = t.dataset.n; diapoRemplit(); }));
+  $('diapo-film-close').addEventListener('click', () => diapoFerme());
+  $('diapo-pause').addEventListener('click', diapoPause);
+  $('diapo-debut').addEventListener('click', () => diapoLance(diapoFilm.savant));
+}
+function diapoRemplit() {
+  document.querySelectorAll('.diapo-tab').forEach((t) => t.classList.toggle('on', t.dataset.n === diapoOnglet));
+  const L = SAVANTS.filter((s) => s.niveau === diapoOnglet);
+  $('diapo-list').innerHTML = L.map((s, k) => `<button type="button" class="diapo-item${s.texte ? '' : ' bientot'}" data-k="${SAVANTS.indexOf(s)}"${s.texte ? '' : ' disabled'}>
+      <span class="nm">${esc(s.nom)} <span class="dt">${esc(s.dates)}</span><small>${esc(s.domaine)} — ${esc(s.retenir)}</small></span>
+      <span class="go">${s.texte ? '▶ Voir' : 'bientôt'}</span></button>`).join('') || '<p class="diapo-vide">Aucun diaporama pour ce niveau.</p>';
+  $('diapo-list').querySelectorAll('.diapo-item:not(.bientot)').forEach((b) => b.addEventListener('click', () => { $('diapo-picker').classList.add('hidden'); diapoLance(SAVANTS[+b.dataset.k]); }));
+}
+function diapoOuvreListe() {
+  diapoConstruitListe();
+  if (!diapoOnglet) { const avec = SAVANTS.find((s) => s.texte); diapoOnglet = avec ? avec.niveau : DIAPO_NIVEAUX[0]; }
+  diapoRemplit();
+  $('diapo-picker').classList.remove('hidden');
+}
+
+/* ---------- le film ---------- */
+function diapoMinuteur(f, ms) { diapoFilm.minuteurs.push(setTimeout(f, ms)); }
+function diapoStop() { diapoFilm.minuteurs.forEach(clearTimeout); diapoFilm.minuteurs = []; if ('speechSynthesis' in window) speechSynthesis.cancel(); }
+const DIAPO_VOLETS_MS = 1200;   /* durée d'ouverture et de fermeture des volets, comme dans Mnemart */
+/* les volets : « solo » = le portrait seul ; sinon portrait | image | texte. L'image change en fondu enchaîné. */
+function diapoMontre(img) {
+  const sav = diapoFilm.savant; const portrait = sav.portrait || {};
+  const film = $('diapo-film');
+  if (!img || !img.src || img.src === portrait.src) { film.classList.add('diapo-solo'); diapoFilm.solo = true; return; }
+  const box = $('diapo-images');
+  let el = [...box.children].find((e) => e.dataset.src === img.src);
+  if (!el) { el = new Image(); el.alt = ''; el.dataset.src = img.src; el.src = img.src; box.appendChild(el); }
+  const ouvre = diapoFilm.solo;
+  [...box.children].forEach((e) => e.classList.toggle('on', e === el));
+  if (ouvre) { film.classList.remove('diapo-solo'); diapoFilm.solo = false; }
+  diapoFilm.imgCourante = img.src;
+  const leg = $('diapo-legende'), cr = $('diapo-credit');
+  if (leg.textContent !== (img.leg || '')) {
+    [leg, cr].forEach((e) => { e.style.opacity = '0'; });
+    diapoMinuteur(() => {
+      leg.textContent = img.leg || '';
+      const page = diapoPageCommons(img.src);
+      cr.classList.toggle('hidden', !page); if (page) cr.href = page;
+      [leg, cr].forEach((e) => { e.style.opacity = '1'; });
+    }, ouvre ? DIAPO_VOLETS_MS : 800);
+  }
+}
+/* le texte : un seul bloc ; on garde la place de chaque caractère pour savoir où en est la voix */
+function diapoRendTexte() {
+  const box = $('diapo-texte'); box.textContent = '';
+  const noeuds = []; let pos = 0;
+  diapoFilm.morceaux.forEach((m, k) => {
+    m.debut = pos;
+    const p = document.createElement('span'); p.className = 'diapo-phrase';
+    String(m.texte).split(/(\*[^*]+\*)/).forEach((bout) => {
+      if (!bout) return;
+      const it = /^\*[^*]+\*$/.test(bout); const txt = it ? bout.slice(1, -1) : bout;
+      const n = document.createTextNode(txt);
+      if (it) { const em = document.createElement('em'); em.appendChild(n); p.appendChild(em); } else p.appendChild(n);
+      noeuds.push({ n, a: pos, b: pos + txt.length }); pos += txt.length;
+    });
+    m.fin = pos; m.plat = String(m.texte).replace(/\*/g, '');
+    p.appendChild(document.createTextNode(' ')); box.appendChild(p);
+  });
+  diapoFilm.noeuds = noeuds; diapoFilm.total = pos;
+}
+/* hauteur, dans la zone qui défile, d'un caractère du texte */
+function diapoY(off) {
+  const col = $('diapo-defile'); const N = diapoFilm.noeuds; if (!N || !N.length) return 0;
+  let t = N[N.length - 1], l = t.n.length;
+  for (const x of N) { if (off <= x.b) { t = x; l = Math.max(0, Math.min(x.n.length, off - x.a)); break; } }
+  const r = document.createRange(); r.setStart(t.n, l); r.setEnd(t.n, Math.min(t.n.length, l + 1));
+  const rc = r.getClientRects()[0] || r.getBoundingClientRect();
+  return rc.top - col.getBoundingClientRect().top + col.scrollTop;
+}
+/* place laissée au-dessus et au-dessous du texte : pendant le film, le texte part du bas et monte comme un générique */
+function diapoMarges() {
+  const col = $('diapo-defile'); if (!col) return;
+  const film = true;
+  $('diapo-pad-haut').style.height = Math.round(col.clientHeight * (film ? 0.9 : 0.02)) + 'px';
+  $('diapo-pad-bas').style.height = Math.round(col.clientHeight * (film ? 0.6 : 0.05)) + 'px';
+}
+/* à chaque image de l'écran : le texte monte doucement pour que la ligne lue reste à un peu plus de la moitié de la hauteur */
+function diapoImage() {
+  const F = diapoFilm; F.raf = 0;
+  if (!F.actif || F.fini) return;
+  const col = $('diapo-defile');
+  const parle = !F.pause && F.t0 && F.i < F.morceaux.length;
+  if (parle) {
+    const m = F.morceaux[F.i];
+    const estime = m.debut + Math.min(m.plat.length * 0.98, ((performance.now() - F.t0) / 1000) * F.cps);
+    const vise = Math.max(estime, F.posVoix);
+    F.pos = Math.max(F.pos, Math.min(m.fin, F.pos + (vise - F.pos) * 0.1));
+  }
+  const frac = window.innerWidth <= 760 ? 0.5 : 0.55;
+  const max = Math.max(0, col.scrollHeight - col.clientHeight);
+  const cible = Math.max(0, Math.min(max, diapoY(F.pos) - col.clientHeight * frac));
+  const d = cible - col.scrollTop;
+  col.scrollTop = Math.abs(d) < 0.6 ? cible : col.scrollTop + d * 0.08;
+  F.raf = requestAnimationFrame(diapoImage);
+}
+function diapoLance(sav, opts) {
+  if (!sav) return;
+  diapoFilm.depuis = (opts && opts.depuis) || 'liste';
+  diapoConstruitListe(); diapoStop(); cancelAnimationFrame(diapoFilm.raf);
+  diapoFilm.sid += 1;
+  Object.assign(diapoFilm, { actif: true, pause: false, fini: false, i: 0, savant: sav, morceaux: diapoDecoupe(sav), pos: 0, posVoix: 0, t0: 0, solo: true, imgCourante: '' });
+  const film = $('diapo-film');
+  film.style.setProperty('--volets-ms', DIAPO_VOLETS_MS + 'ms');
+  film.classList.add('diapo-solo'); film.classList.add('diapo-en-film');
+  $('diapo-images').innerHTML = ''; $('diapo-legende').textContent = ''; $('diapo-credit').classList.add('hidden');
+  $('diapo-portrait').src = (sav.portrait && sav.portrait.src) || '';
+  $('diapo-portrait-leg').textContent = (sav.portrait && sav.portrait.leg) || '';
+  $('diapo-nom').innerHTML = `${esc(sav.nom)}<small>${esc(sav.dates)}</small>`;
+  diapoRendTexte();
+  $('diapo-pause').textContent = '⏸ Pause';
+  /* le rideau : nom et dates sur fond noir, puis il s'ouvre en fondu (comme les films de Mnemart) */
+  const r = $('diapo-rideau');
+  $('diapo-rideau-titre').textContent = sav.nom; $('diapo-rideau-sous').textContent = sav.dates;
+  $('diapo-fin').classList.add('hidden'); $('diapo-fin').innerHTML = '';
+  r.style.transition = 'none'; r.classList.add('on'); void r.offsetWidth; r.style.transition = '';
+  film.classList.remove('hidden');
+  diapoMarges(); $('diapo-defile').scrollTop = 0;
+  diapoMinuteur(() => r.classList.remove('on'), 4000);
+  diapoMinuteur(() => { diapoFilm.raf = requestAnimationFrame(diapoImage); diapoDit(0); }, 5000);
+}
+function diapoFin() {
+  const F = diapoFilm;
+  F.fini = true; F.i = F.morceaux.length; cancelAnimationFrame(F.raf); F.raf = 0;
+  /* un [retour] à la fin : les volets se referment sur le portrait, qu'on regarde quelques secondes */
+  const r = F.morceaux.retourFinal ? F.morceaux.retourFinal * 1000 : 0;
+  if (r) diapoMontre(F.savant.portrait || {});
+  /* comme dans Mnemart : fondu au noir ; s'il y a des questions sur ce savant, le rideau les propose ;
+     sinon, on revient tout seul à la liste des diaporamas */
+  diapoMinuteur(() => {
+    $('diapo-rideau-titre').textContent = ''; $('diapo-rideau-sous').textContent = '';
+    $('diapo-rideau').classList.add('on');
+  }, r + 1500);
+  const e = typeof diapoEntreeParcours === 'function' ? diapoEntreeParcours(F.savant) : null;
+  if (e) diapoMinuteur(() => diapoFinQuestions(e.e, e.partie), r + 1500 + 1400 + 300);
+  else diapoMinuteur(() => { if (F.actif && F.fini) diapoFerme(); }, r + 1500 + 1400 + 900);
+}
+/* l'écran de fin, sur le rideau noir : répondre aux questions, revoir, ou fermer */
+function diapoFinQuestions(e, partie) {
+  const F = diapoFilm; if (!F.actif || !F.fini) return;
+  $('diapo-rideau-titre').textContent = F.savant.nom;
+  $('diapo-rideau-sous').textContent = 'As-tu bien tout retenu ?';
+  const fin = $('diapo-fin');
+  fin.innerHTML = `<button type="button" class="diapo-fin-q">❓ Réponds aux questions</button>
+    <button type="button" class="diapo-fin-b" data-a="revoir">⟲ Revoir le diaporama</button>
+    <button type="button" class="diapo-fin-b" data-a="fermer">✕ Fermer</button>`;
+  fin.classList.remove('hidden');
+  fin.querySelector('.diapo-fin-q').addEventListener('click', () => diapoOuvreQuestions(e, partie));
+  fin.querySelector('[data-a="revoir"]').addEventListener('click', () => diapoLance(F.savant, { depuis: F.depuis }));
+  fin.querySelector('[data-a="fermer"]').addEventListener('click', diapoFerme);
+}
+function diapoDit(k) {
+  const F = diapoFilm;
+  if (!F.actif || F.pause) return;
+  F.i = k;
+  if (k >= F.morceaux.length) { diapoFin(); return; }
+  const m = F.morceaux[k];
+  diapoMontre(m.img);
+  F.pos = Math.max(F.pos, m.debut); F.posVoix = m.debut; F.t0 = performance.now();
+  const suite = () => diapoMinuteur(() => diapoDit(k + 1), 700);
+  if (!volumeLevel || !('speechSynthesis' in window)) { F.cps = 13; diapoMinuteur(() => diapoDit(k + 1), Math.max(4000, m.plat.length * 77)); return; }
+  speechSynthesis.cancel();
+  const v = pickFrenchVoice(F.savant.voix || 'homme');
+  const t = (typeof lisibleParLaVoix === 'function' ? lisibleParLaVoix(m.plat) : m.plat).replace(/[«»]/g, '');
+  const dit = fixPronunciation(t, v);
+  const u = new SpeechSynthesisUtterance(dit);
+  u.lang = 'fr-FR'; if (v) u.voice = v; u.volume = volumeLevel / 5; u.rate = 0.95;
+  const sid = F.sid; const ratio = m.plat.length / Math.max(1, dit.length);
+  u.onboundary = (e) => { if (sid === F.sid && typeof e.charIndex === 'number') F.posVoix = m.debut + Math.min(m.plat.length, e.charIndex * ratio); };
+  u.onend = () => {
+    if (sid !== F.sid || !F.actif || F.pause) return;
+    const dur = (performance.now() - F.t0) / 1000; if (dur > 1) F.cps = F.cps * 0.5 + (m.plat.length / dur) * 0.5;   /* vitesse réelle de cette voix */
+    F.posVoix = m.fin; suite();
+  };
+  speechSynthesis.speak(u);
+}
+function diapoPause() {
+  const F = diapoFilm;
+  if (!F.actif) return;
+  F.pause = !F.pause;
+  $('diapo-pause').textContent = F.pause ? '▶ Reprendre' : '⏸ Pause';
+  if (F.pause) diapoStop();
+  else { F.pos = F.morceaux[F.i] ? F.morceaux[F.i].debut : F.pos; diapoDit(F.i); }   /* on reprend au début de la phrase en cours */
+}
+function diapoFerme(sansListe) {
+  diapoFilm.actif = false; diapoStop(); cancelAnimationFrame(diapoFilm.raf); diapoFilm.raf = 0;
+  $('diapo-film').classList.add('hidden');
+  /* comme dans Mnemart : après un diaporama ouvert par 🎬, on revient à la liste ; ouvert depuis les exercices, on y revient */
+  if (sansListe !== true && diapoFilm.depuis !== 'parcours') diapoOuvreListe();
+}
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && diapoFilm.actif && !$('diapo-film').classList.contains('hidden')) diapoFerme(); });
+window.addEventListener('resize', () => { if (diapoFilm.actif) diapoMarges(); });
+$('global-cinema-button')?.addEventListener('click', diapoOuvreListe);
+
+/* ============================================================
+   LES QUESTIONS SUR LE DIAPORAMA, DANS UNE PETITE FENÊTRE (pour MNEMOGRAM)
+   Pourquoi : MNEMOGRAM a son propre moteur de quiz (les bilans de cours, en trois niveaux), très différent de celui
+   de MNEMOMATHS. Plutôt que de le tordre, les questions d'un savant se posent ici, dans une fenêtre à part :
+   un choix parmi trois, un deuxième essai si l'on se trompe, l'explication après chaque réponse, puis le score.
+   Le score est enregistré comme une partie (il apparaît dans le bilan de progression).
+   ============================================================ */
+const diapoQ = { sav: null, L: [], i: 0, score: 0, essais: 0, fini: false };
+function diapoQuizConstruit() {
+  if ($('diapo-quiz')) return;
+  document.body.insertAdjacentHTML('beforeend', `
+    <div id="diapo-quiz" class="diapo-picker hidden" role="dialog" aria-modal="true" aria-label="Questions sur le diaporama">
+      <div class="diapo-card diapo-quiz-card">
+        <div class="diapo-head"><h2 id="dq-titre">Questions</h2><button type="button" class="diapo-x" id="dq-close" aria-label="Fermer" title="Fermer">✕</button></div>
+        <p class="diapo-intro" id="dq-progres"></p>
+        <div id="dq-corps"></div>
+      </div>
+    </div>`);
+  $('dq-close').addEventListener('click', () => $('diapo-quiz').classList.add('hidden'));
+}
+function diapoQuiz(sav) {
+  if (!sav || !sav.questions) return;
+  if (typeof diapoFilm !== 'undefined' && diapoFilm.actif) diapoFerme(true);
+  $('diapo-picker')?.classList.add('hidden');
+  diapoQuizConstruit();
+  const mel = (a) => { const b = a.slice(); for (let k = b.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [b[k], b[j]] = [b[j], b[k]]; } return b; };
+  Object.assign(diapoQ, { sav, L: mel(sav.questions), i: 0, score: 0, fini: false });
+  $('dq-titre').textContent = `❓ ${sav.nom}`;
+  $('diapo-quiz').classList.remove('hidden');
+  diapoQuizQuestion();
+}
+function diapoQuizQuestion() {
+  const q = diapoQ.L[diapoQ.i]; diapoQ.essais = 0;
+  $('dq-progres').textContent = `Question ${diapoQ.i + 1} sur ${diapoQ.L.length} · ${diapoQ.score} bonne${diapoQ.score > 1 ? 's' : ''} réponse${diapoQ.score > 1 ? 's' : ''}`;
+  const choix = [q.r, ...(q.f || [])].sort(() => Math.random() - 0.5);
+  $('dq-corps').innerHTML = `<p class="dq-q">${q.q}</p><div class="dq-choix">${choix.map((c) => `<button type="button" class="dq-c" data-v="${esc(String(c))}">${esc(String(c))}</button>`).join('')}</div><p class="dq-expl hidden" id="dq-expl"></p>`;
+  $('dq-corps').querySelectorAll('.dq-c').forEach((b) => b.addEventListener('click', () => diapoQuizRepond(b)));
+  if (typeof speak === 'function') speak((q.v || q.q).replace(/<[^>]+>/g, '').replace(/…/g, ', '), 'femme', 'phrase');
+}
+function diapoQuizRepond(b) {
+  const q = diapoQ.L[diapoQ.i]; if (b.disabled) return;
+  const bon = b.dataset.v === String(q.r);
+  diapoQ.essais += 1;
+  if (!bon && diapoQ.essais < 2) { b.classList.add('faux'); b.disabled = true; $('dq-expl').textContent = 'Ce n\'est pas ça : essaie encore !'; $('dq-expl').classList.remove('hidden'); return; }
+  if (bon && diapoQ.essais === 1) diapoQ.score += 1;
+  $('dq-corps').querySelectorAll('.dq-c').forEach((x) => { x.disabled = true; if (x.dataset.v === String(q.r)) x.classList.add('bon'); });
+  const e = $('dq-expl'); e.innerHTML = `${bon ? '✔ Bravo ! ' : '✘ '}${q.e}`; e.classList.remove('hidden');
+  if (typeof speak === 'function') speak(q.e.replace(/<[^>]+>/g, ''), 'femme', 'phrase');
+  const suite = document.createElement('button'); suite.type = 'button'; suite.className = 'diapo-fin-q dq-suite';
+  suite.textContent = diapoQ.i + 1 < diapoQ.L.length ? 'Question suivante →' : 'Voir mon score';
+  suite.addEventListener('click', () => { diapoQ.i += 1; if (diapoQ.i < diapoQ.L.length) diapoQuizQuestion(); else diapoQuizFin(); });
+  $('dq-corps').appendChild(suite);
+}
+function diapoQuizFin() {
+  const s = diapoQ.score, n = diapoQ.L.length, sav = diapoQ.sav;
+  $('dq-progres').textContent = '';
+  $('dq-corps').innerHTML = `<p class="dq-score">${s} bonne${s > 1 ? 's' : ''} réponse${s > 1 ? 's' : ''} sur ${n}</p>
+    <p class="dq-q">${s === n ? 'Un sans-faute : bravo !' : s >= Math.ceil(n * 0.6) ? 'Très bien ! Revois le diaporama pour tout retenir.' : 'Revois le diaporama, puis réessaie : tu feras mieux !'}</p>
+    <div class="diapo-fin"><button type="button" class="diapo-fin-b" data-a="revoir">🎬 Revoir le diaporama</button><button type="button" class="diapo-fin-b" data-a="encore">⟲ Refaire les questions</button><button type="button" class="diapo-fin-b" data-a="fermer">✕ Fermer</button></div>`;
+  $('dq-corps').querySelector('[data-a="revoir"]').addEventListener('click', () => { $('diapo-quiz').classList.add('hidden'); diapoLance(sav, { depuis: 'parcours' }); });
+  $('dq-corps').querySelector('[data-a="encore"]').addEventListener('click', () => diapoQuiz(sav));
+  $('dq-corps').querySelector('[data-a="fermer"]').addEventListener('click', () => $('diapo-quiz').classList.add('hidden'));
+  /* le score est enregistré comme une partie : il apparaît dans le bilan de progression */
+  try { if (typeof saveScore === 'function') saveScore({ jeu: `Diaporama : ${sav.nom}`, niveau: 0, score: s, total: n, erreurs: [], parNature: {}, date: new Date().toISOString() }); } catch (e) {}
+}
+
+/* ============================================================
+   LES SAVANTS DANS LA PROGRESSION — version MNEMOGRAM (même principe que MNEMOMATHS, questions dans une petite fenêtre)
+   Pourquoi : le diaporama d'un savant prend tout son sens juste après l'exercice qui lui correspond
+   (Pascal et sa machine à additionner après les additions, Napier et ses bâtons après les tables…).
+   Le parcours de l'élève devient : exercice → diaporama → questions sur le diaporama → bilan.
+   - chaque savant de y-savants.js qui porte « apres » (l'exercice après lequel il vient) et « questions »
+     est glissé dans la liste des exercices, juste après cet exercice : une case 🎬 Diaporama + ❓ Questions ;
+   - à la fin de l'exercice, l'écran des résultats propose de voir le diaporama ;
+   - à la fin du diaporama, le rideau noir propose de répondre aux questions ;
+   - les questions sont un petit quiz (comme les quiz de cours) : son score est enregistré et apparaît
+     dans le bilan de progression ; les questions marquées « cours » rejoignent aussi le quiz de cours de la partie.
+   ============================================================ */
+/* « de Pascal », mais « d'Al-Khwarizmi » */
+const diapoDe = (nom) => (/^[aeiouyéèêàâîôûh]/i.test(nom) ? "d'" : 'de ');
+function diapoSavant(id) { return SAVANTS.find((s) => s.id === id); }
+/* l'entrée de la progression qui correspond à un savant (et sa partie) */
+function diapoEntreeParcours(sav) {
+  if (!sav || !sav.id) return null;
+  for (const partie of Object.keys(PARCOURS)) {
+    const e = (PARCOURS[partie] || []).find((x) => x.savant === sav.id);
+    if (e) return { e, partie };
+  }
+  return null;
+}
+(function () {
+  SAVANTS.forEach((s) => {
+    if (!s.id || !s.apres || !s.questions || !s.partie || !PARCOURS[s.partie]) return;
+    const L = PARCOURS[s.partie];
+    const k = L.findIndex((x) => x.jeu === s.apres);
+    if (k < 0) return;
+    let j = k + 1; while (L[j] && L[j].savant) j += 1;   /* deux savants après le même exercice : dans l'ordre de la liste */
+    L.splice(j, 0, {
+      jeu: `${L[k].classes[0]}-sav-${s.id}`, savant: s.id, classes: L[k].classes.slice(),
+      titre: s.titre || s.nom,
+      consigne: `<strong>Questions sur le diaporama</strong> : ${s.questions.length} questions sur ${esc(s.nom)}. Si tu as un doute, revois d'abord le diaporama (bouton 🎬). Si tu te trompes, tu as droit à un deuxième essai. Chaque bonne réponse du premier coup vaut 1 point.`,
+    });
+  });
+})();
+/* la case de l'accueil : 🎬 Diaporama (le film) et ❓ Questions (le petit quiz) */
+function diapoCaseAccueil(e, partie, k) {
+  const s = diapoSavant(e.savant) || {};
+  const img = s.portrait && s.portrait.src ? `<img src="${esc(s.portrait.src)}" alt="" loading="lazy" />` : '<span class="sav-clap">🎬</span>';
+  return `<div class="home-savant">${img}
+    <div class="sav-corps"><span class="sav-titre">🎬 Diaporama : <strong>${esc(s.nom || '')}</strong></span><span class="sav-sous">${esc(e.titre)}</span>
+    <span class="sav-boutons"><button type="button" class="sav-voir" data-savant-voir="${partie}" data-k="${k}">▶ Voir le diaporama</button><button type="button" class="sav-q" data-partie-ex="${partie}" data-k="${k}" data-nom="Questions">❓ Questions</button></span></div></div>`;
+}
+/* ouvrir les questions : dans MNEMOGRAM, elles se posent dans la petite fenêtre (x-diapo-quiz.js) */
+function diapoOuvreQuestions(e) { diapoQuiz(diapoSavant(e.savant)); }
+/* à la fin d'un exercice : si un savant lui correspond, l'écran des résultats propose son diaporama ;
+   à la fin des questions, il propose de revoir le diaporama */
+const diapoShowResults0 = showResults;
+showResults = function () {
+  diapoShowResults0();
+  document.querySelectorAll('.results-savant').forEach((x) => x.remove());
+  const g = (typeof exerciceChoisi !== 'undefined' && exerciceChoisi) || null; if (!g) return;
+  const s = SAVANTS.find((x) => x.apres && x.apres === g.jeu && x.questions);
+  if (!s) return;
+  const box = document.createElement('div'); box.className = 'results-savant';
+  box.innerHTML = `<p>Tu viens de travailler une notion qu'a fait avancer <strong>${esc(s.nom)}</strong>. Découvre son histoire, puis réponds à quelques questions !</p><button type="button" class="sav-voir">🎬 Voir le diaporama</button>`;
+  box.querySelector('button').addEventListener('click', () => diapoLance(s, { depuis: 'parcours' }));
+  const btns = document.querySelector('#results-panel .results-buttons');
+  btns.parentNode.insertBefore(box, btns);
+};
+dessinePortail();

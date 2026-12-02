@@ -1,4 +1,4 @@
-/* MNEMORTHO v28 — app.js (assemblé) */
+/* MNEMORTHO v29 — app.js (assemblé) */
 /* ============================================================
    MNEMORTHO — programme de l'application
    L'orthographe à travers la mémoire, du CE1 à la 3e.
@@ -60,8 +60,9 @@
    v25 : la voix ne dit plus jamais « plus » ni « égale » : les formules du tableau (dé + coller = décoller) deviennent des phrases.
    v26 : nouvelle adresse : mnemeducation.fr/ortho (le portail MNEMÉDUCATION).
    v27 : deux images de la mosaïque renommées sans accent (bnf-tite-live.jpg, enfant-ecrivant-browne.jpg) : leurs noms accentués s'abîmaient à la décompression sous Windows.
-   v28 : mentions légales et contact de MNEMÉDUCATION (contact@mnemeducation.fr), case d'accord de l'adulte à la création du compte. */
-const APP_VERSION = 'v28';
+   v28 : mentions légales et contact de MNEMÉDUCATION (contact@mnemeducation.fr), case d'accord de l'adulte à la création du compte. 
+   v29 : les diaporamas des savants arrivent (bouton 🎬 en haut) ; premier film : Robert Estienne, l'imprimeur des premiers dictionnaires, après « la mémoire des mots » au CE, avec ses questions ; textes de 6e – 5e (orthographe lexicale) : explications reprises du fichier Word modifié par Stéphane (herbivore, insecticide, biographie, agriculteur, manuscrit, autobiographie, orthophoniste, pédiatre). */
+const APP_VERSION = 'v29';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -4063,23 +4064,23 @@ reecrit(B_HOMOLEX2, [
    v9 : LES EXPLICATIONS DES EXERCICES D'ORTHOGRAPHE LEXICALE DE 6e – 5e, RÉÉCRITES EN PHRASES
    ============================================================ */
 reecrit(B_RADICAUX, [
-  "Le suffixe <strong>vore</strong> vient du latin <em>vorare</em>, « dévorer ». Le radical <em>herbi</em> (l'herbe) + le suffixe <em>vore</em> = <em>herbivore</em>, qui mange de l'herbe. De même : <em>carnivore, insectivore</em>.",
-  "Le suffixe <strong>cide</strong> vient du latin <em>caedere</em>, « tuer ». Le radical <em>insecti</em> + le suffixe <em>cide</em> = <em>insecticide</em>. De même : <em>pesticide, herbicide</em>.",
+  "Le suffixe <strong>vore</strong> vient du latin <em>vorare</em>, « dévorer ». Le radical <em>herbi</em> (l'herbe) + le suffixe <em>vore</em> = <em>herbivore</em>, qui mange de l'herbe. Sont formés avec le même suffixe les adjectifs <em>carnivore</em> et <em>insectivore</em>.",
+  "Le suffixe <strong>cide</strong> vient du latin <em>caedere</em>, « tuer ». Le radical <em>insecti</em> + le suffixe <em>cide</em> = <em>insecticide</em>. Sont formés avec le même suffixe les noms <em>pesticide</em> et <em>herbicide</em>.",
   "Le radical latin <strong>aqua</strong> veut dire « l'eau » : l'aquarelle est une peinture à l'eau ; l'aqueduc conduit (latin <em>ducere</em>) l'eau.",
   "Le radical grec <strong>hydr</strong>, avec un y, vient de <em>hudôr</em>, « l'eau ». C'est l'équivalent grec du radical latin <em>aqua</em>.",
-  "Le radical grec <strong>bio</strong> vient de <em>bios</em>, « la vie ». La biographie (suffixe <em>graphie</em>, écrire) raconte la vie de quelqu'un.",
-  "Le radical latin <strong>agri</strong> vient de <em>ager, agri</em>, « le champ ». L'agriculteur cultive le champ ; de même : <em>agricole</em>.",
-  "Le mot <strong>manuscrit</strong> est formé de deux radicaux latins : <em>manus</em> (la main) + <em>scriptus</em> (écrit). Un manuscrit est écrit à la main.",
+  "Le radical grec <strong>bio</strong> vient de <em>bios</em>, « la vie ». Une biographie (suffixe <em>graphie</em>, écrire) raconte la vie de quelqu'un.",
+  "Le radical latin <strong>agri</strong> vient de <em>ager, agri</em>, « le champ ». L'agriculteur cultive le champ. Les travaux <em>agricoles</em> sont les travaux des champs.",
+  "Le mot <strong>manuscrit</strong> est formé de deux radicaux latins : <em>manus</em> (la main) + <em>scriptus</em> (écrit). Un manuscrit est un document écrit à la main.",
   "Le mot <strong>microphone</strong> est formé de deux radicaux grecs : <em>micro</em> (petit) + <em>phone</em> (la voix, le son).",
-  "Le préfixe grec <strong>auto</strong> vient de <em>autos</em>, « soi-même ». L'autobiographie est la vie (<em>bio</em>) écrite (<em>graphie</em>) par soi-même.",
+  "Le préfixe grec <strong>auto</strong> vient de <em>autos</em>, « soi-même ». Une autobiographie est le fait d'écrire (<em>graphie</em>) sa vie (<em>bio</em>) soi-même.",
   "Le mot <strong>quadrupède</strong> est formé du préfixe latin <em>quadru</em> (quatre) et du radical <em>pède</em> (latin <em>pes, pedis</em>, le pied). Un bipède marche sur deux pieds.",
   "Le radical latin <strong>cent</strong> vient de <em>centum</em> : un centenaire a cent ans ; un centimètre est la centième partie du mètre.",
   "Le mot <strong>philosophe</strong> est formé du préfixe grec <em>philo</em> (qui aime) et du radical <em>sophe</em> (grec <em>sophia</em>, la sagesse) : le philosophe aime la sagesse.",
   "Le radical grec <strong>anthropo</strong> vient de <em>anthrôpos</em>, « l'être humain ». Le philanthrope (préfixe <em>phil</em>, qui aime) aime les êtres humains et les aide.",
   "Le mot <strong>chlorophylle</strong> est formé de deux radicaux grecs : <em>chloro</em> (vert) + <em>phylle</em> (la feuille). Son étymologie grecque explique le ch prononcé [k], le ph et le y.",
   "Le radical grec <strong>hém</strong> vient de <em>haima</em>, « le sang » : l'hématome, l'hémorragie (où le sang jaillit, d'où le rr et le h).",
-  "Le mot <strong>orthophoniste</strong> est formé du préfixe grec <em>ortho</em> (correct) et du radical <em>phon</em> (la voix) : il aide à bien prononcer.",
-  "Le radical grec <strong>péd</strong> vient de <em>pais, paidos</em>, « l'enfant » : le pédiatre soigne les enfants. Attention, le radical latin <em>péd</em> (le pied) est un homophone : la <em>pédicure</em>.",
+  "Le mot <strong>orthophoniste</strong> est formé du préfixe grec <em>ortho</em> (correct) et du radical <em>phon</em> (la voix) : l'orthophoniste rééduque les défauts de communication orale.",
+  "Le radical grec <strong>péd</strong> vient de <em>pais, paidos</em>, « l'enfant » : le pédiatre soigne les enfants. Attention, le radical latin <em>péd</em> (le pied) est un homophone, comme dans le mot <em>pédicure</em>.",
   "Le mot <strong>géologie</strong> est formé du radical grec <em>géo</em> (la terre) et du suffixe <em>logie</em> (l'étude).",
   "Le préfixe latin <strong>omni</strong> vient de <em>omnis</em>, « tout » : l'omnivore mange de tout ; ce qui est omniprésent est présent partout.",
   "Le mot <strong>polyglotte</strong> est formé du préfixe grec <em>poly</em> (nombreux) et du radical <em>glotte</em> (la langue) : qui parle plusieurs langues.",
@@ -6152,9 +6153,9 @@ oralMots(B_MOTS65, ORAL_MOTS_SOUDES);
 
 /* ---------- 6e – 5e : radicaux, suffixes, paronymes, pluriels ---------- */
 oralNo(B_RADICAUX, {
-  0: "Le suffixe vore vient du latin vorare, dévorer. Le radical herbi, l'herbe, auquel on ajoute le suffixe vore, donne herbivore : qui mange de l'herbe. De même, on dit carnivore et insectivore.",
-  1: "Le suffixe cide vient du latin caedere, tuer. Le radical insecti, auquel on ajoute le suffixe cide, donne insecticide. De même, on dit pesticide et herbicide.",
-  6: "Le mot manuscrit est formé de deux radicaux latins : manus, la main, et scriptus, écrit. Un manuscrit est écrit à la main.",
+  0: "Le suffixe vore vient du latin vorare, dévorer. Le radical herbi, l'herbe, auquel on ajoute le suffixe vore, donne herbivore : qui mange de l'herbe. Sont formés avec le même suffixe les adjectifs carnivore et insectivore.",
+  1: "Le suffixe cide vient du latin caedere, tuer. Le radical insecti, auquel on ajoute le suffixe cide, donne insecticide. Sont formés avec le même suffixe les noms pesticide et herbicide.",
+  6: "Le mot manuscrit est formé de deux radicaux latins : manus, la main, et scriptus, écrit. Un manuscrit est un document écrit à la main.",
   7: "Le mot microphone est formé de deux radicaux grecs : micro, petit, et phone, la voix, le son. Le microphone rend plus forte une petite voix.",
   13: "Le mot chlorophylle est formé de deux radicaux grecs : chloro, vert, et phylle, la feuille. Son étymologie grecque explique le c, h qui se prononce k, le p, h et le y.",
 });
@@ -6412,15 +6413,17 @@ function dessinePortail() {
     let n = 0, nb = 0;
     const L0 = PARCOURS[partie].map((e, k) => ({ e, k })).filter(({ e }) => e.classes.includes(classeAccueil));
     const L = [...L0.filter(({ e }) => !e.bilan && !e.avenir && !e.quizCours), ...L0.filter(({ e }) => e.bilan), ...L0.filter(({ e }) => e.quizCours), ...L0.filter(({ e }) => e.avenir)];
-    const nEx = L.filter(({ e }) => !e.bilan && !e.avenir && !e.quizCours).length, premierBilan = L.findIndex(({ e }) => e.bilan), premierQuiz = L.findIndex(({ e }) => e.quizCours), premierAvenir = L.findIndex(({ e }) => e.avenir);
+    const nEx = L.filter(({ e }) => !e.bilan && !e.avenir && !e.quizCours && !e.savant).length, premierBilan = L.findIndex(({ e }) => e.bilan), premierQuiz = L.findIndex(({ e }) => e.quizCours), premierAvenir = L.findIndex(({ e }) => e.avenir);
     let nq = 0;
     const titreEx = nEx ? `<p class="home-etape"><strong>Apprendre pas à pas</strong> : ${nEx} exercices, une notion à la fois, avec des questions de plus en plus difficiles. Les questions changent à chaque partie.</p>` : '';
     const titreBilan = '<p class="home-etape"><strong>Faire le bilan</strong> : toutes les notions de la partie, mélangées.</p>';
     const titreQuiz = '<p class="home-etape"><strong>Retenir le cours</strong> : les questions de cours à savoir par cœur. Ce sont toujours les mêmes qui reviennent.</p>';
     const titreAvenir = '<p class="home-etape"><strong>Bientôt</strong> : les exercices prévus par le programme, qui arrivent.</p>';
     document.querySelector(`[data-liste="${partie}"]`).innerHTML = titreEx + L.map(({ e, k }, idx) => {
-      const nom = e.bilan ? `Bilan ${++nb}` : e.quizCours ? `Quiz ${++nq}` : e.avenir ? '' : `Exercice ${++n}`;
+      const nom = e.bilan ? `Bilan ${++nb}` : e.quizCours ? `Quiz ${++nq}` : e.avenir || e.savant ? '' : `Exercice ${++n}`;
       const avant = (idx === premierBilan ? titreBilan : '') + (idx === premierQuiz ? titreQuiz : '') + (idx === premierAvenir ? titreAvenir : '');
+      /* le diaporama d'un savant, glissé après l'exercice qui lui correspond (voir x-parcours-savants.js) */
+      if (e.savant) return avant + diapoCaseAccueil(e, partie, k);
       return avant + (e.avenir
         ? `<button type="button" class="home-mode-button avenir" disabled><span class="label">${e.titre}</span><span class="desc">bientôt</span></button>`
         : `<button type="button" class="home-mode-button${e.bilan ? ' bilan' : ''}${e.quizCours ? ' bilan quiz' : ''}" data-partie-ex="${partie}" data-k="${k}" data-nom="${nom}"><span class="label"><strong>${nom}</strong><br>${e.titre}</span></button>`);
@@ -6433,7 +6436,12 @@ function dessinePortail() {
   }));
   document.querySelectorAll('[data-partie-ex]').forEach((b) => b.addEventListener('click', () => {
     const p = b.dataset.partieEx, e = PARCOURS[p][Number(b.dataset.k)], C = CLASSES.find((c) => c.id === classeAccueil);
+    if (e.savant) { diapoOuvreQuestions(e, p); return; }
     openGame({ ...e, partie: p, titreComplet: `${C.nom} · ${PARTIES_NOM[p]} · ${b.dataset.nom.toLowerCase()} : ${e.titre}` });
+  }));
+  document.querySelectorAll('[data-savant-voir]').forEach((b) => b.addEventListener('click', () => {
+    const p = b.dataset.savantVoir, e = PARCOURS[p][Number(b.dataset.k)];
+    diapoLance(diapoSavant(e.savant), { depuis: "parcours" });
   }));
 }
 let partieAccueil = '';
@@ -8205,3 +8213,445 @@ setAccountMode = function (mode) {
   box.required = mode === 'register';
   if (mode !== 'register') box.checked = false;
 };
+/* ------------------------------------------------------------
+   LES DIAPORAMAS DES SAVANTS — la liste (MNEMORTHO)
+   Chaque savant : niveau, nom, dates, domaine, l'essentiel à retenir (liste validée par Stéphane le 2 décembre 2026).
+   « texte » n'existe que pour les diaporamas déjà écrits ; les autres apparaissent comme « bientôt ».
+   « apres » = l'exercice après lequel le diaporama prend place dans la progression ; « questions » = les questions sur le diaporama.
+   ------------------------------------------------------------ */
+const SAVANTS = [
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Robert Estienne",
+  "dates": "1503 – 1559",
+  "domaine": "Imprimerie, dictionnaires",
+  "voix": "homme",
+  "retenir": "Imprimeur du roi François Ier ; a publié en 1539 l'un des premiers dictionnaires où les mots français viennent en premier.",
+  "id": "estienne",
+  "partie": "lexique",
+  "apres": "ce-histoire",
+  "titre": "Robert Estienne, l'imprimeur des premiers dictionnaires",
+  "portrait": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Portret_van_Robert_I_Estienne_Beroemde_hervormers_%28serietitel%29_Icones_virorum_nostra_patrumq._memoria_illustrium_%28serietitel%29%2C_RP-P-OB-55.218.jpg/1280px-Portret_van_Robert_I_Estienne_Beroemde_hervormers_%28serietitel%29_Icones_virorum_nostra_patrumq._memoria_illustrium_%28serietitel%29%2C_RP-P-OB-55.218.jpg",
+   "leg": "Robert Estienne, gravure de 1599, Rijksmuseum, Amsterdam"
+  },
+  "texte": "Je m'appelle Robert Estienne. Je suis né à Paris en 1503. Mon père était imprimeur : j'ai grandi au milieu des livres. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/De_uitvinding_van_de_boekdrukkunst%2C_objectno_PK.OPB.0186.005.jpg/1280px-De_uitvinding_van_de_boekdrukkunst%2C_objectno_PK.OPB.0186.005.jpg | Un atelier d'imprimerie, gravure d'après Jan van der Straet, vers 1600 | 5] Dans l'atelier, on plaçait une à une de petites lettres de métal pour former les mots et les lignes, puis on pressait le papier sur l'encre. J'ai appris ce métier, et j'ai aussi appris le latin, le grec et l'hébreu. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/D%C3%A9tail%2C_Fran%C3%A7ois_Ier_et_Marguerite_de_Navarre%2C_sa_s%C5%93ur%2C_visitent_l%E2%80%99imprimerie_de_Robert_Estienne%2C_Jean-Paul_Laurens.jpg/1280px-D%C3%A9tail%2C_Fran%C3%A7ois_Ier_et_Marguerite_de_Navarre%2C_sa_s%C5%93ur%2C_visitent_l%E2%80%99imprimerie_de_Robert_Estienne%2C_Jean-Paul_Laurens.jpg | La visite du roi François Ier dans l'imprimerie de Robert Estienne, imaginée par Jean-Paul Laurens en 1899 | enchaîné 10] Je suis devenu un grand imprimeur. Le roi François Ier, qui aimait les livres, m'a nommé imprimeur du roi. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Page_of_Robert_Estienne%27s_Dictionaire_fran%C3%A7oislatin_1549.jpg/1280px-Page_of_Robert_Estienne%27s_Dictionaire_fran%C3%A7oislatin_1549.jpg | Une page du dictionnaire français-latin de Robert Estienne, édition de 1549 | enchaîné 10] En 1539, j'ai publié un dictionnaire où les mots français venaient en premier, rangés dans l'ordre de l'alphabet, avec leur traduction en latin. C'est l'un des premiers dictionnaires de la langue française. [image: https://upload.wikimedia.org/wikipedia/commons/8/8a/M%C3%A9daillon_Robert_Estienne.jpg | Un médaillon en l'honneur de Robert Estienne, vers 1895 | enchaîné 10] En écrivant les mots français, j'ai souvent gardé des lettres qui rappellent le mot latin d'où ils viennent, même si on ne les entend pas. C'est pour cela qu'on écrit encore le p de « temps », qui vient du latin « tempus », et le h de « homme », qui vient de « homo » : ces lettres sont la mémoire des mots. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Garamond_Vraye_Parangonne_type_from_Plantin_specimen_c._1585_page_10_%28cropped%29.jpg/1280px-Garamond_Vraye_Parangonne_type_from_Plantin_specimen_c._1585_page_10_%28cropped%29.jpg | Des lettres dessinées par Claude Garamond, dans un catalogue de caractères de 1585 | enchaîné 10] Pour mes livres, le graveur Claude Garamond a dessiné de très belles lettres. Aujourd'hui encore, des caractères d'imprimerie portent son nom. [image: https://upload.wikimedia.org/wikipedia/commons/5/58/Gospel_Estienne_1550.jpg | Une page du Nouveau Testament en grec, imprimé par Robert Estienne en 1550 | enchaîné 10] J'ai aussi imprimé la Bible. J'ai eu l'idée de numéroter ses petits passages, les versets, pour qu'on les retrouve facilement. [image: https://upload.wikimedia.org/wikipedia/commons/8/86/Noli_Altum_Sapere.jpg | La marque des imprimeurs Estienne, un olivier, reprise par un imprimeur du XVIIe siècle | enchaîné 10] Ma marque d'imprimeur était un olivier. À la fin de ma vie, je suis parti à Genève, en Suisse, où j'ai continué à imprimer. Je suis mort à Genève en 1559. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quel était le métier de Robert Estienne ?",
+    "r": "imprimeur",
+    "f": [
+     "boulanger",
+     "peintre"
+    ],
+    "e": "Robert Estienne était <strong>imprimeur</strong>, comme son père."
+   },
+   {
+    "q": "Qu'a publié Robert Estienne en 1539 ?",
+    "r": "l'un des premiers dictionnaires français",
+    "f": [
+     "un livre de cuisine",
+     "une carte du monde"
+    ],
+    "e": "Il a publié <strong>l'un des premiers dictionnaires</strong> où les mots français viennent en premier."
+   },
+   {
+    "q": "Pourquoi écrit-on un p dans « temps », alors qu'on ne l'entend pas ?",
+    "r": "parce que le mot vient du latin « tempus »",
+    "f": [
+     "parce que c'est plus joli",
+     "parce qu'on l'entendait au Moyen Âge en anglais"
+    ],
+    "e": "Le p de <em>temps</em> rappelle le latin <em>tempus</em> : c'est <strong>la mémoire du mot</strong> (on le retrouve dans <em>temporaire</em>)."
+   },
+   {
+    "q": "Une lettre qu'on écrit mais qu'on n'entend pas, comme le h de « homme », s'appelle…",
+    "r": "une lettre muette",
+    "f": [
+     "une lettre double",
+     "une majuscule"
+    ],
+    "e": "C'est <strong>une lettre muette</strong> : on l'écrit, mais on ne l'entend pas."
+   },
+   {
+    "q": "Quel roi a nommé Robert Estienne imprimeur du roi ?",
+    "r": "François Ier",
+    "f": [
+     "Louis XIV",
+     "Napoléon"
+    ],
+    "e": "C'est <strong>François Ier</strong>, un roi qui aimait les livres."
+   }
+  ],
+  "cours": [
+   2,
+   3
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Émile Littré",
+  "dates": "1801 – 1881",
+  "domaine": "Dictionnaire, histoire des mots",
+  "voix": "homme",
+  "retenir": "Son Dictionnaire de la langue française raconte l'origine de chaque mot, souvent latine ou grecque."
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Pierre Larousse",
+  "dates": "1817 – 1875",
+  "domaine": "Dictionnaires",
+  "voix": "homme",
+  "retenir": "Instituteur, il a créé de grands dictionnaires ; sa devise : « Je sème à tout vent »."
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Nina Catach",
+  "dates": "1923 – 1997",
+  "domaine": "Histoire de l'orthographe",
+  "voix": "femme",
+  "retenir": "Linguiste, elle a étudié l'histoire de l'orthographe française et ses règles."
+ }
+];
+const DIAPO_INTRO = 'Les savants qui ont fait l\'histoire des mots et de leur orthographe racontent leur vie, en images.';
+/* ============================================================
+   LES DIAPORAMAS DES SAVANTS (bouton 🎬 du bandeau, comme dans Mnemart)
+   Pourquoi : la mémoire, ce n'est pas seulement celle des leçons ; c'est aussi celle de l'histoire des sciences.
+   Chaque savant raconte sa vie à la première personne, en images, comme les artistes de Mnemart.
+   - 🎬 ouvre la liste des diaporamas, rangée par niveau (onglets CE1 – CE2 … 4e – 3e) ;
+   - un diaporama se déroule comme les films de Mnemart : un rideau noir avec le nom et les dates, qui s'ouvre en fondu ;
+     le portrait seul d'abord ; à la première image, les volets s'ouvrent (portrait | image | texte) ; le texte monte
+     doucement à mesure que la voix le lit, comme un générique ; à [retour], les volets se referment sur le portrait ;
+     à la fin, le rideau noir retombe.
+   Le texte suit l'écriture des bios de Mnemart : [image: lien | légende | durée] et [retour | 5].
+   ============================================================ */
+const DIAPO_NIVEAUX = ['CE1 – CE2', 'CM1 – CM2', '6e – 5e', '4e – 3e'];
+let diapoOnglet = null;
+const diapoFilm = { sid: 0, actif: false, pause: false, fini: false, i: 0, morceaux: [], savant: null, minuteurs: [], raf: 0,
+  pos: 0, posVoix: 0, t0: 0, cps: 13, solo: true, imgCourante: '' };
+
+/* la page Wikimedia Commons d'une image (pour les crédits), retrouvée à partir de son adresse */
+function diapoPageCommons(src) {
+  const m = String(src).split('?')[0].match(/\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/]+)/);
+  return m ? `https://commons.wikimedia.org/wiki/File:${m[1]}` : '';
+}
+/* découpe le texte en morceaux : chaque morceau = une image (ou le portrait) et la phrase dite pendant qu'elle est affichée */
+function diapoDecoupe(sav) {
+  const portrait = sav.portrait || { src: '', leg: '' };
+  const morceaux = []; let img = portrait;
+  String(sav.texte || '').split(/(\[(?:image|retour)[^\]]*\])/).forEach((m) => {
+    if (!m.trim()) return;
+    const im = m.match(/^\[image:\s*([^|]+)\|\s*([^|\]]+)/);
+    if (im) { img = { src: im[1].trim(), leg: im[2].trim() }; return; }
+    if (/^\[retour/.test(m)) { img = portrait; const d = m.match(/\|\s*(\d+)/); morceaux.retourFinal = d ? +d[1] : 3; return; }
+    morceaux.retourFinal = 0;
+    morceaux.push({ img, texte: m.trim() });
+  });
+  return morceaux;   /* retourFinal : un [retour] après la dernière phrase = les volets se referment sur le portrait avant la fin */
+}
+
+/* ---------- la liste ---------- */
+function diapoConstruitListe() {
+  if ($('diapo-picker')) return;
+  document.body.insertAdjacentHTML('beforeend', `
+    <div id="diapo-picker" class="diapo-picker hidden" role="dialog" aria-modal="true" aria-label="Diaporamas des savants">
+      <div class="diapo-card">
+        <div class="diapo-head"><h2>🎬 Diaporamas</h2><button type="button" class="diapo-x" id="diapo-close" aria-label="Fermer" title="Fermer">✕</button></div>
+        <p class="diapo-intro">${typeof DIAPO_INTRO === 'string' ? DIAPO_INTRO : 'Les savants qui ont fait avancer la science racontent leur vie, en images.'} Choisissez un niveau, puis un savant.</p>
+        <div class="diapo-tabs" role="tablist">${DIAPO_NIVEAUX.map((n) => `<button type="button" class="diapo-tab" data-n="${n}" role="tab">${n}</button>`).join('')}</div>
+        <div class="diapo-list" id="diapo-list"></div>
+      </div>
+    </div>
+    <div id="diapo-film" class="diapo-film diapo-solo hidden" role="dialog" aria-modal="true" aria-label="Diaporama">
+      <button type="button" class="diapo-x diapo-film-x" id="diapo-film-close" aria-label="Fermer" title="Fermer">✕</button>
+      <div class="diapo-rideau" id="diapo-rideau"><div class="diapo-rideau-titre" id="diapo-rideau-titre"></div><div class="diapo-rideau-sous" id="diapo-rideau-sous"></div><div class="diapo-fin hidden" id="diapo-fin"></div></div>
+      <div class="diapo-col diapo-col-portrait"><img id="diapo-portrait" alt="" /><p class="diapo-legende diapo-legende-portrait" id="diapo-portrait-leg"></p></div>
+      <div class="diapo-col diapo-col-image"><div class="diapo-images" id="diapo-images"></div><p class="diapo-legende" id="diapo-legende"></p><a class="diapo-credit" id="diapo-credit" href="#" target="_blank" rel="noopener">crédits de l'image</a></div>
+      <div class="diapo-col diapo-col-texte"><p class="diapo-nom" id="diapo-nom"></p>
+        <div class="diapo-defile" id="diapo-defile"><div class="diapo-pad" id="diapo-pad-haut"></div><div class="diapo-texte" id="diapo-texte"></div><div class="diapo-pad" id="diapo-pad-bas"></div></div>
+        <div class="diapo-boutons"><button type="button" id="diapo-pause" class="diapo-btn">⏸ Pause</button><button type="button" id="diapo-debut" class="diapo-btn">⟲ Recommencer</button></div></div>
+    </div>`);
+  $('diapo-close').addEventListener('click', () => $('diapo-picker').classList.add('hidden'));
+  $('diapo-picker').addEventListener('click', (e) => { if (e.target.id === 'diapo-picker') $('diapo-picker').classList.add('hidden'); });
+  document.querySelectorAll('.diapo-tab').forEach((t) => t.addEventListener('click', () => { diapoOnglet = t.dataset.n; diapoRemplit(); }));
+  $('diapo-film-close').addEventListener('click', () => diapoFerme());
+  $('diapo-pause').addEventListener('click', diapoPause);
+  $('diapo-debut').addEventListener('click', () => diapoLance(diapoFilm.savant));
+}
+function diapoRemplit() {
+  document.querySelectorAll('.diapo-tab').forEach((t) => t.classList.toggle('on', t.dataset.n === diapoOnglet));
+  const L = SAVANTS.filter((s) => s.niveau === diapoOnglet);
+  $('diapo-list').innerHTML = L.map((s, k) => `<button type="button" class="diapo-item${s.texte ? '' : ' bientot'}" data-k="${SAVANTS.indexOf(s)}"${s.texte ? '' : ' disabled'}>
+      <span class="nm">${esc(s.nom)} <span class="dt">${esc(s.dates)}</span><small>${esc(s.domaine)} — ${esc(s.retenir)}</small></span>
+      <span class="go">${s.texte ? '▶ Voir' : 'bientôt'}</span></button>`).join('') || '<p class="diapo-vide">Aucun diaporama pour ce niveau.</p>';
+  $('diapo-list').querySelectorAll('.diapo-item:not(.bientot)').forEach((b) => b.addEventListener('click', () => { $('diapo-picker').classList.add('hidden'); diapoLance(SAVANTS[+b.dataset.k]); }));
+}
+function diapoOuvreListe() {
+  diapoConstruitListe();
+  if (!diapoOnglet) { const avec = SAVANTS.find((s) => s.texte); diapoOnglet = avec ? avec.niveau : DIAPO_NIVEAUX[0]; }
+  diapoRemplit();
+  $('diapo-picker').classList.remove('hidden');
+}
+
+/* ---------- le film ---------- */
+function diapoMinuteur(f, ms) { diapoFilm.minuteurs.push(setTimeout(f, ms)); }
+function diapoStop() { diapoFilm.minuteurs.forEach(clearTimeout); diapoFilm.minuteurs = []; if ('speechSynthesis' in window) speechSynthesis.cancel(); }
+const DIAPO_VOLETS_MS = 1200;   /* durée d'ouverture et de fermeture des volets, comme dans Mnemart */
+/* les volets : « solo » = le portrait seul ; sinon portrait | image | texte. L'image change en fondu enchaîné. */
+function diapoMontre(img) {
+  const sav = diapoFilm.savant; const portrait = sav.portrait || {};
+  const film = $('diapo-film');
+  if (!img || !img.src || img.src === portrait.src) { film.classList.add('diapo-solo'); diapoFilm.solo = true; return; }
+  const box = $('diapo-images');
+  let el = [...box.children].find((e) => e.dataset.src === img.src);
+  if (!el) { el = new Image(); el.alt = ''; el.dataset.src = img.src; el.src = img.src; box.appendChild(el); }
+  const ouvre = diapoFilm.solo;
+  [...box.children].forEach((e) => e.classList.toggle('on', e === el));
+  if (ouvre) { film.classList.remove('diapo-solo'); diapoFilm.solo = false; }
+  diapoFilm.imgCourante = img.src;
+  const leg = $('diapo-legende'), cr = $('diapo-credit');
+  if (leg.textContent !== (img.leg || '')) {
+    [leg, cr].forEach((e) => { e.style.opacity = '0'; });
+    diapoMinuteur(() => {
+      leg.textContent = img.leg || '';
+      const page = diapoPageCommons(img.src);
+      cr.classList.toggle('hidden', !page); if (page) cr.href = page;
+      [leg, cr].forEach((e) => { e.style.opacity = '1'; });
+    }, ouvre ? DIAPO_VOLETS_MS : 800);
+  }
+}
+/* le texte : un seul bloc ; on garde la place de chaque caractère pour savoir où en est la voix */
+function diapoRendTexte() {
+  const box = $('diapo-texte'); box.textContent = '';
+  const noeuds = []; let pos = 0;
+  diapoFilm.morceaux.forEach((m, k) => {
+    m.debut = pos;
+    const p = document.createElement('span'); p.className = 'diapo-phrase';
+    String(m.texte).split(/(\*[^*]+\*)/).forEach((bout) => {
+      if (!bout) return;
+      const it = /^\*[^*]+\*$/.test(bout); const txt = it ? bout.slice(1, -1) : bout;
+      const n = document.createTextNode(txt);
+      if (it) { const em = document.createElement('em'); em.appendChild(n); p.appendChild(em); } else p.appendChild(n);
+      noeuds.push({ n, a: pos, b: pos + txt.length }); pos += txt.length;
+    });
+    m.fin = pos; m.plat = String(m.texte).replace(/\*/g, '');
+    p.appendChild(document.createTextNode(' ')); box.appendChild(p);
+  });
+  diapoFilm.noeuds = noeuds; diapoFilm.total = pos;
+}
+/* hauteur, dans la zone qui défile, d'un caractère du texte */
+function diapoY(off) {
+  const col = $('diapo-defile'); const N = diapoFilm.noeuds; if (!N || !N.length) return 0;
+  let t = N[N.length - 1], l = t.n.length;
+  for (const x of N) { if (off <= x.b) { t = x; l = Math.max(0, Math.min(x.n.length, off - x.a)); break; } }
+  const r = document.createRange(); r.setStart(t.n, l); r.setEnd(t.n, Math.min(t.n.length, l + 1));
+  const rc = r.getClientRects()[0] || r.getBoundingClientRect();
+  return rc.top - col.getBoundingClientRect().top + col.scrollTop;
+}
+/* place laissée au-dessus et au-dessous du texte : pendant le film, le texte part du bas et monte comme un générique */
+function diapoMarges() {
+  const col = $('diapo-defile'); if (!col) return;
+  const film = true;
+  $('diapo-pad-haut').style.height = Math.round(col.clientHeight * (film ? 0.9 : 0.02)) + 'px';
+  $('diapo-pad-bas').style.height = Math.round(col.clientHeight * (film ? 0.6 : 0.05)) + 'px';
+}
+/* à chaque image de l'écran : le texte monte doucement pour que la ligne lue reste à un peu plus de la moitié de la hauteur */
+function diapoImage() {
+  const F = diapoFilm; F.raf = 0;
+  if (!F.actif || F.fini) return;
+  const col = $('diapo-defile');
+  const parle = !F.pause && F.t0 && F.i < F.morceaux.length;
+  if (parle) {
+    const m = F.morceaux[F.i];
+    const estime = m.debut + Math.min(m.plat.length * 0.98, ((performance.now() - F.t0) / 1000) * F.cps);
+    const vise = Math.max(estime, F.posVoix);
+    F.pos = Math.max(F.pos, Math.min(m.fin, F.pos + (vise - F.pos) * 0.1));
+  }
+  const frac = window.innerWidth <= 760 ? 0.5 : 0.55;
+  const max = Math.max(0, col.scrollHeight - col.clientHeight);
+  const cible = Math.max(0, Math.min(max, diapoY(F.pos) - col.clientHeight * frac));
+  const d = cible - col.scrollTop;
+  col.scrollTop = Math.abs(d) < 0.6 ? cible : col.scrollTop + d * 0.08;
+  F.raf = requestAnimationFrame(diapoImage);
+}
+function diapoLance(sav, opts) {
+  if (!sav) return;
+  diapoFilm.depuis = (opts && opts.depuis) || 'liste';
+  diapoConstruitListe(); diapoStop(); cancelAnimationFrame(diapoFilm.raf);
+  diapoFilm.sid += 1;
+  Object.assign(diapoFilm, { actif: true, pause: false, fini: false, i: 0, savant: sav, morceaux: diapoDecoupe(sav), pos: 0, posVoix: 0, t0: 0, solo: true, imgCourante: '' });
+  const film = $('diapo-film');
+  film.style.setProperty('--volets-ms', DIAPO_VOLETS_MS + 'ms');
+  film.classList.add('diapo-solo'); film.classList.add('diapo-en-film');
+  $('diapo-images').innerHTML = ''; $('diapo-legende').textContent = ''; $('diapo-credit').classList.add('hidden');
+  $('diapo-portrait').src = (sav.portrait && sav.portrait.src) || '';
+  $('diapo-portrait-leg').textContent = (sav.portrait && sav.portrait.leg) || '';
+  $('diapo-nom').innerHTML = `${esc(sav.nom)}<small>${esc(sav.dates)}</small>`;
+  diapoRendTexte();
+  $('diapo-pause').textContent = '⏸ Pause';
+  /* le rideau : nom et dates sur fond noir, puis il s'ouvre en fondu (comme les films de Mnemart) */
+  const r = $('diapo-rideau');
+  $('diapo-rideau-titre').textContent = sav.nom; $('diapo-rideau-sous').textContent = sav.dates;
+  $('diapo-fin').classList.add('hidden'); $('diapo-fin').innerHTML = '';
+  r.style.transition = 'none'; r.classList.add('on'); void r.offsetWidth; r.style.transition = '';
+  film.classList.remove('hidden');
+  diapoMarges(); $('diapo-defile').scrollTop = 0;
+  diapoMinuteur(() => r.classList.remove('on'), 4000);
+  diapoMinuteur(() => { diapoFilm.raf = requestAnimationFrame(diapoImage); diapoDit(0); }, 5000);
+}
+function diapoFin() {
+  const F = diapoFilm;
+  F.fini = true; F.i = F.morceaux.length; cancelAnimationFrame(F.raf); F.raf = 0;
+  /* un [retour] à la fin : les volets se referment sur le portrait, qu'on regarde quelques secondes */
+  const r = F.morceaux.retourFinal ? F.morceaux.retourFinal * 1000 : 0;
+  if (r) diapoMontre(F.savant.portrait || {});
+  /* comme dans Mnemart : fondu au noir ; s'il y a des questions sur ce savant, le rideau les propose ;
+     sinon, on revient tout seul à la liste des diaporamas */
+  diapoMinuteur(() => {
+    $('diapo-rideau-titre').textContent = ''; $('diapo-rideau-sous').textContent = '';
+    $('diapo-rideau').classList.add('on');
+  }, r + 1500);
+  const e = typeof diapoEntreeParcours === 'function' ? diapoEntreeParcours(F.savant) : null;
+  if (e) diapoMinuteur(() => diapoFinQuestions(e.e, e.partie), r + 1500 + 1400 + 300);
+  else diapoMinuteur(() => { if (F.actif && F.fini) diapoFerme(); }, r + 1500 + 1400 + 900);
+}
+/* l'écran de fin, sur le rideau noir : répondre aux questions, revoir, ou fermer */
+function diapoFinQuestions(e, partie) {
+  const F = diapoFilm; if (!F.actif || !F.fini) return;
+  $('diapo-rideau-titre').textContent = F.savant.nom;
+  $('diapo-rideau-sous').textContent = 'As-tu bien tout retenu ?';
+  const fin = $('diapo-fin');
+  fin.innerHTML = `<button type="button" class="diapo-fin-q">❓ Réponds aux questions</button>
+    <button type="button" class="diapo-fin-b" data-a="revoir">⟲ Revoir le diaporama</button>
+    <button type="button" class="diapo-fin-b" data-a="fermer">✕ Fermer</button>`;
+  fin.classList.remove('hidden');
+  fin.querySelector('.diapo-fin-q').addEventListener('click', () => diapoOuvreQuestions(e, partie));
+  fin.querySelector('[data-a="revoir"]').addEventListener('click', () => diapoLance(F.savant, { depuis: F.depuis }));
+  fin.querySelector('[data-a="fermer"]').addEventListener('click', diapoFerme);
+}
+function diapoDit(k) {
+  const F = diapoFilm;
+  if (!F.actif || F.pause) return;
+  F.i = k;
+  if (k >= F.morceaux.length) { diapoFin(); return; }
+  const m = F.morceaux[k];
+  diapoMontre(m.img);
+  F.pos = Math.max(F.pos, m.debut); F.posVoix = m.debut; F.t0 = performance.now();
+  const suite = () => diapoMinuteur(() => diapoDit(k + 1), 700);
+  if (!volumeLevel || !('speechSynthesis' in window)) { F.cps = 13; diapoMinuteur(() => diapoDit(k + 1), Math.max(4000, m.plat.length * 77)); return; }
+  speechSynthesis.cancel();
+  const v = pickFrenchVoice(F.savant.voix || 'homme');
+  const t = (typeof lisibleParLaVoix === 'function' ? lisibleParLaVoix(m.plat) : m.plat).replace(/[«»]/g, '');
+  const dit = fixPronunciation(t, v);
+  const u = new SpeechSynthesisUtterance(dit);
+  u.lang = 'fr-FR'; if (v) u.voice = v; u.volume = volumeLevel / 5; u.rate = 0.95;
+  const sid = F.sid; const ratio = m.plat.length / Math.max(1, dit.length);
+  u.onboundary = (e) => { if (sid === F.sid && typeof e.charIndex === 'number') F.posVoix = m.debut + Math.min(m.plat.length, e.charIndex * ratio); };
+  u.onend = () => {
+    if (sid !== F.sid || !F.actif || F.pause) return;
+    const dur = (performance.now() - F.t0) / 1000; if (dur > 1) F.cps = F.cps * 0.5 + (m.plat.length / dur) * 0.5;   /* vitesse réelle de cette voix */
+    F.posVoix = m.fin; suite();
+  };
+  speechSynthesis.speak(u);
+}
+function diapoPause() {
+  const F = diapoFilm;
+  if (!F.actif) return;
+  F.pause = !F.pause;
+  $('diapo-pause').textContent = F.pause ? '▶ Reprendre' : '⏸ Pause';
+  if (F.pause) diapoStop();
+  else { F.pos = F.morceaux[F.i] ? F.morceaux[F.i].debut : F.pos; diapoDit(F.i); }   /* on reprend au début de la phrase en cours */
+}
+function diapoFerme(sansListe) {
+  diapoFilm.actif = false; diapoStop(); cancelAnimationFrame(diapoFilm.raf); diapoFilm.raf = 0;
+  $('diapo-film').classList.add('hidden');
+  /* comme dans Mnemart : après un diaporama ouvert par 🎬, on revient à la liste ; ouvert depuis les exercices, on y revient */
+  if (sansListe !== true && diapoFilm.depuis !== 'parcours') diapoOuvreListe();
+}
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && diapoFilm.actif && !$('diapo-film').classList.contains('hidden')) diapoFerme(); });
+window.addEventListener('resize', () => { if (diapoFilm.actif) diapoMarges(); });
+$('global-cinema-button')?.addEventListener('click', diapoOuvreListe);
+/* ============================================================
+   LES SAVANTS DANS LA PROGRESSION (niveau CE pour commencer)
+   Pourquoi : le diaporama d'un savant prend tout son sens juste après l'exercice qui lui correspond
+   (Pascal et sa machine à additionner après les additions, Napier et ses bâtons après les tables…).
+   Le parcours de l'élève devient : exercice → diaporama → questions sur le diaporama → bilan.
+   - chaque savant de y-savants.js qui porte « apres » (l'exercice après lequel il vient) et « questions »
+     est glissé dans la liste des exercices, juste après cet exercice : une case 🎬 Diaporama + ❓ Questions ;
+   - à la fin de l'exercice, l'écran des résultats propose de voir le diaporama ;
+   - à la fin du diaporama, le rideau noir propose de répondre aux questions ;
+   - les questions sont un petit quiz (comme les quiz de cours) : son score est enregistré et apparaît
+     dans le bilan de progression ; les questions marquées « cours » rejoignent aussi le quiz de cours de la partie.
+   ============================================================ */
+/* « de Pascal », mais « d'Al-Khwarizmi » */
+const diapoDe = (nom) => (/^[aeiouyéèêàâîôûh]/i.test(nom) ? "d'" : 'de ');
+function diapoSavant(id) { return SAVANTS.find((s) => s.id === id); }
+/* l'entrée de la progression qui correspond à un savant (et sa partie) */
+function diapoEntreeParcours(sav) {
+  if (!sav || !sav.id) return null;
+  for (const partie of PARTIES) {
+    const e = (PARCOURS[partie] || []).find((x) => x.savant === sav.id);
+    if (e) return { e, partie };
+  }
+  return null;
+}
+(function () {
+  SAVANTS.forEach((s) => {
+    if (!s.id || !s.apres || !s.questions || !s.partie || !PARCOURS[s.partie]) return;
+    const L = PARCOURS[s.partie];
+    const k = L.findIndex((x) => x.jeu === s.apres);
+    if (k < 0) return;
+    const cle = `sav-${s.id}`;
+    QUIZ[cle] = s.questions;
+    NOTION_QUIZ[cle] = `Diaporama : ${s.nom}`;
+    let j = k + 1; while (L[j] && L[j].savant) j += 1;   /* deux savants après le même exercice : dans l'ordre de la liste */
+    L.splice(j, 0, {
+      jeu: `${L[k].classes[0]}-sav-${s.id}`, savant: s.id, quiz: cle, n: s.questions.length, classes: L[k].classes.slice(),
+      titre: s.titre || s.nom,
+      consigne: `<strong>Questions sur le diaporama</strong> : ${s.questions.length} questions sur ${esc(s.nom)}. Si tu as un doute, revois d'abord le diaporama (bouton 🎬). Si tu te trompes, tu as droit à un deuxième essai. Chaque bonne réponse du premier coup vaut 1 point.`,
+    });
+    /* les questions « à retenir » rejoignent le quiz de cours de la partie */
+    const cours = QUIZ[`${L[k].classes[0]}-${s.partie}`];
+    if (cours && s.cours) s.cours.forEach((i) => { if (s.questions[i]) cours.push(s.questions[i]); });
+  });
+})();
+/* l'étiquette au-dessus de la question : « Question sur le diaporama » plutôt que « Question de cours » */
+const diapoQuestionsQuiz0 = questionsQuiz;
+questionsQuiz = function (cle, n) {
+  const L = diapoQuestionsQuiz0(cle, n);
+  if (String(cle).startsWith('sav-')) L.forEach((q) => { q.enonce = q.enonce.replace('>Question de cours<', '>Question sur le diaporama<'); });
+  return L;
+};
+/* la case de l'accueil : 🎬 Diaporama (le film) et ❓ Questions (le petit quiz) */
+function diapoCaseAccueil(e, partie, k) {
+  const s = diapoSavant(e.savant) || {};
+  const img = s.portrait && s.portrait.src ? `<img src="${esc(s.portrait.src)}" alt="" loading="lazy" />` : '<span class="sav-clap">🎬</span>';
+  return `<div class="home-savant">${img}
+    <div class="sav-corps"><span class="sav-titre">🎬 Diaporama : <strong>${esc(s.nom || '')}</strong></span><span class="sav-sous">${esc(e.titre)}</span>
+    <span class="sav-boutons"><button type="button" class="sav-voir" data-savant-voir="${partie}" data-k="${k}">▶ Voir le diaporama</button><button type="button" class="sav-q" data-partie-ex="${partie}" data-k="${k}" data-nom="Questions">❓ Questions</button></span></div></div>`;
+}
+/* ouvrir les questions (depuis l'accueil ou depuis la fin du film) */
+function diapoOuvreQuestions(e, partie) {
+  if (diapoFilm.actif) diapoFerme(true);
+  $('diapo-picker')?.classList.add('hidden');
+  const C = CLASSES.find((c) => e.classes.includes(c.id)) || CLASSES[0];
+  openGame({ ...e, partie, titreComplet: `${C.nom} · ${PARTIES_NOM[partie]} · questions sur le diaporama : ${diapoSavant(e.savant)?.nom || ''}` });
+}
+/* à la fin d'un exercice : si un savant lui correspond, l'écran des résultats propose son diaporama ;
+   à la fin des questions, il propose de revoir le diaporama */
+const diapoShowResults0 = showResults;
+showResults = function () {
+  diapoShowResults0();
+  document.querySelectorAll('.results-savant').forEach((x) => x.remove());
+  const g = currentGame; if (!g) return;
+  const s = g.savant ? diapoSavant(g.savant) : SAVANTS.find((x) => x.apres && x.apres === g.jeu && x.questions);
+  if (!s) return;
+  const box = document.createElement('div'); box.className = 'results-savant';
+  box.innerHTML = g.savant
+    ? `<p>Revois le diaporama ${diapoDe(s.nom)}<strong>${esc(s.nom)}</strong> pour trouver les réponses qui t'ont échappé.</p><button type="button" class="sav-voir">🎬 Revoir le diaporama</button>`
+    : `<p>Tu viens de travailler une notion qu'a fait avancer <strong>${esc(s.nom)}</strong>. Découvre son histoire, puis réponds à quelques questions !</p><button type="button" class="sav-voir">🎬 Voir le diaporama</button>`;
+  box.querySelector('button').addEventListener('click', () => diapoLance(s, { depuis: 'parcours' }));
+  const btns = document.querySelector('#results-panel .results-buttons');
+  btns.parentNode.insertBefore(box, btns);
+};
+dessinePortail();

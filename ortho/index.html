@@ -6,7 +6,7 @@
     <meta name="description" content="Jeux gratuits pour mémoriser l'orthographe du français, les mots et les règles, du CE1 à la 3e." />
     <title>MNEMORTHO — L'orthographe à travers la mémoire</title>
     <meta name="theme-color" content="#9c7a4a" />
-    <!-- MNEMORTHO v28 : même ossature que MNEMOMATHS et MNEMOGRAM (bandeau, ambiances, comptes, scores, bilan) -->
+    <!-- MNEMORTHO v29 : même ossature que MNEMOMATHS et MNEMOGRAM (bandeau, ambiances, comptes, scores, bilan) -->
     <!-- v8 : installation comme une application (même méthode que Mnemart) : icône sur l'écran d'accueil,
          ouverture en plein écran sans la barre du navigateur. -->
     <link rel="manifest" href="manifest.json" />
@@ -15,7 +15,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="MNEMORTHO" />
-    <link rel="stylesheet" href="style.css?v=28" />
+    <link rel="stylesheet" href="style.css?v=29" />
     <!-- Comptes : même service Firebase que Mnemart (connexion par e-mail), chargé en « defer » comme dans Mnemart -->
     <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
     <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -41,6 +41,7 @@
           <button type="button" class="volume-bar" data-level="5" style="height:22px"></button>
         </div>
         <button type="button" id="global-fullscreen-button" class="global-topbar-button" aria-label="Plein écran" title="Plein écran">⛶</button>
+        <button type="button" id="global-cinema-button" class="global-topbar-button" aria-label="Diaporamas des savants" title="Diaporamas des savants">🎬</button>
         <button type="button" id="global-fiche-button" class="global-topbar-button" aria-label="Les fiches aide-mémoire" title="Les fiches aide-mémoire">📖</button>
         <!-- v15 : comme dans Mnemart, l'apparence, puis l'aide et le contact, puis le compte et la sortie de la session -->
         <button type="button" id="global-ambiance-button" class="global-topbar-button" aria-label="Changer l'ambiance" title="Changer l'ambiance">🎨</button>
@@ -371,6 +372,6 @@
       <div id="report-send" class="report-send no-print"></div>
     </div>
 
-    <script defer src="app.js?v=28"></script>
+    <script defer src="app.js?v=29"></script>
   </body>
 </html>
