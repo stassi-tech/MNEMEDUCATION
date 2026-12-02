@@ -1,4 +1,4 @@
-/* MNEMOMATHS v25 — app.js (assemblé) */
+/* MNEMOMATHS v27 — app.js (assemblé) */
 /* ============================================================
    MNEMOMATHS — programme de l'application
    Les mathématiques à travers la mémoire, du CE1 à la 3e.
@@ -25,8 +25,10 @@
    v22 : « La séance… à quelle heure finit-elle ? » (et non finit-il) ; la calculatrice (4 opérations) apparaît partout où il y a le pavé de chiffres, y compris dans « Nombres et calculs » et pour écrire une heure. 
    v23 : diaporamas des savants de 6e – 5e, répartis dans les trois domaines (Brahmagupta, Descartes / Pacioli, Florence Nightingale / Euclide, Hypatie). 
    v24 : diaporamas des savants de 4e – 3e (Pythagore, Thalès, Euler / Fermat / Sophie Germain, Ada Lovelace), avec leurs questions. 
-   v25 : les réalisations qui parlent à la première personne, à côté des savants (« Je suis la carte de Cassini », « Je suis la tour Eiffel », « Je suis l'ordinateur ») : deux colonnes dans la liste 🎬, un bouton 🏗 dans la progression, leurs questions s'ajoutent à celles du savant. */
-const APP_VERSION = 'v25';
+   v25 : les réalisations qui parlent à la première personne, à côté des savants (« Je suis la carte de Cassini », « Je suis la tour Eiffel », « Je suis l'ordinateur ») : deux colonnes dans la liste 🎬, un bouton 🏗 dans la progression, leurs questions s'ajoutent à celles du savant. 
+   v26 : les réalisations des savants du CE à la 5e : la calculatrice (Pascal), la règle à calcul (Napier), l'horloge de précision (Huygens), le mètre (Delambre), le dessin technique (Monge), la vis d'Archimède, l'écran (Descartes), l'hôpital moderne (Nightingale). 
+   v27 : Platon et les solides parfaits, au CM après « Les solides » (la géométrie du CM a enfin son savant). */
+const APP_VERSION = 'v27';
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
    v6 : les exercices et les quiz de cours du 6e – 5e (relatifs, calcul littéral, π, statistiques, probabilités, symétrie centrale…).
@@ -4884,6 +4886,40 @@ const SAVANTS = [
   "cours": [
    0,
    1
+  ],
+  "realisations": [
+   {
+    "rid": "reglecalcul",
+    "nom": "La règle à calcul",
+    "titre": "Je suis la règle à calcul",
+    "dates": "de 1622 à 1975 environ",
+    "voix": "femme",
+    "portrait": {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Sinus_Aristo_slide_rule.jpg/1280px-Sinus_Aristo_slide_rule.jpg",
+     "leg": "Une règle à calcul"
+    },
+    "texte": "Je suis la règle à calcul. Pendant trois cent cinquante ans, j'ai été la meilleure amie des ingénieurs. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Mirifici_Logarithmorum_canonis_Descriptio.jpg/1280px-Mirifici_Logarithmorum_canonis_Descriptio.jpg | Le livre des logarithmes de John Napier, 1614 | 5] Après ses bâtons pour multiplier, John Napier a inventé en 1614 les logarithmes : des nombres magiques qui permettent de remplacer une multiplication difficile par une simple addition. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/1959_engineering_slide_rule_Aristo_Nr_967U_by_German_company_Dennert_and_Pape_Aristo_Werke.jpg/1280px-1959_engineering_slide_rule_Aristo_Nr_967U_by_German_company_Dennert_and_Pape_Aristo_Werke.jpg | Une règle à calcul d'ingénieur, fabriquée en Allemagne en 1959 | enchaîné 10] Quelques années plus tard, un savant anglais, William Oughtred, a eu l'idée de graver ces logarithmes sur deux règles qui glissent l'une contre l'autre. J'étais née ! On fait glisser la réglette, on lit le résultat : la multiplication est faite. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/HP_35_Calculator.jpg/1280px-HP_35_Calculator.jpg | La calculatrice de poche, qui a remplacé la règle à calcul dans les années 1970 | enchaîné 10] Avec moi, on a calculé des ponts, des avions et des fusées. Les astronautes des missions Apollo m'ont même emportée vers la Lune. Puis, dans les années 1970, les calculatrices de poche m'ont remplacée. Aujourd'hui, je dors dans les tiroirs, et dans les musées. [retour | 5]",
+    "questions": [
+     {
+      "q": "À quoi servait la règle à calcul ?",
+      "r": "à faire rapidement des multiplications",
+      "f": [
+       "à tracer des cercles",
+       "à mesurer la température"
+      ],
+      "e": "Elle servait à <strong>multiplier</strong> vite, grâce aux logarithmes."
+     },
+     {
+      "q": "Qu'est-ce qui a remplacé la règle à calcul dans les années 1970 ?",
+      "r": "la calculatrice de poche",
+      "f": [
+       "le boulier",
+       "la Pascaline"
+      ],
+      "e": "C'est <strong>la calculatrice de poche</strong>."
+     }
+    ]
+   }
   ]
  },
  {
@@ -4949,6 +4985,40 @@ const SAVANTS = [
   "cours": [
    0,
    3
+  ],
+  "realisations": [
+   {
+    "rid": "calculatrice",
+    "nom": "La calculatrice",
+    "titre": "Je suis la calculatrice",
+    "dates": "depuis 1642",
+    "voix": "femme",
+    "portrait": {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/HP_35_Calculator.jpg/1280px-HP_35_Calculator.jpg",
+     "leg": "La HP-35, première calculatrice scientifique de poche, 1972"
+    },
+    "texte": "Je suis la calculatrice. Aujourd'hui, je tiens dans votre poche, et même dans votre téléphone. Mais je suis née il y a près de quatre cents ans. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Arts_et_Metiers_Pascaline_dsc03869.jpg/1280px-Arts_et_Metiers_Pascaline_dsc03869.jpg | Une Pascaline, au musée des Arts et Métiers, à Paris | 5] Mon ancêtre, c'est la Pascaline, inventée par Blaise Pascal en 1642. Elle faisait des additions et des soustractions avec des roues dentées. Elle était belle, mais très chère, et on en a fabriqué très peu. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Arithmom%C3%A8tre_de_Thomas_de_Colmar.jpg/1280px-Arithmom%C3%A8tre_de_Thomas_de_Colmar.jpg | L'arithmomètre de Thomas de Colmar | enchaîné 10] Au XIXe siècle, un Français, Thomas de Colmar, a inventé l'arithmomètre, qui savait aussi multiplier et diviser. On l'a fabriqué par milliers, pour les banques, les assurances et les bureaux. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Vintage_Texas_Instruments_Model_TI-1025_LED_Handheld_Electronic_Calculator%2C_Made_in_the_USA%2C_Circa_the_1970s_%288713081297%29.jpg/1280px-Vintage_Texas_Instruments_Model_TI-1025_LED_Handheld_Electronic_Calculator%2C_Made_in_the_USA%2C_Circa_the_1970s_%288713081297%29.jpg | Une calculatrice électronique de poche des années 1970 | enchaîné 10] Dans les années 1970, grâce aux petits circuits électroniques, je suis devenue assez petite pour tenir dans la main, puis assez bon marché pour entrer dans les cartables. Aujourd'hui, je calcule en un éclair ce que la Pascaline mettait des minutes à faire. [retour | 5]",
+    "questions": [
+     {
+      "q": "Quel est l'ancêtre de la calculatrice ?",
+      "r": "la Pascaline",
+      "f": [
+       "la boussole",
+       "l'horloge"
+      ],
+      "e": "C'est <strong>la Pascaline</strong>, inventée par Blaise Pascal en 1642."
+     },
+     {
+      "q": "Avec quoi la Pascaline calculait-elle ?",
+      "r": "avec des roues dentées",
+      "f": [
+       "avec de l'électricité",
+       "avec des cailloux"
+      ],
+      "e": "Avec des <strong>roues dentées</strong>, qui tournaient d'un cran à chaque chiffre."
+     }
+    ]
+   }
   ]
  },
  {
@@ -5023,7 +5093,41 @@ const SAVANTS = [
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Caspar_Netscher_-_Christiaan_Huygens%2C_the_astronomer%2C_1671.jpg/1280px-Caspar_Netscher_-_Christiaan_Huygens%2C_the_astronomer%2C_1671.jpg",
    "leg": "Christiaan Huygens, portrait par Caspar Netscher, 1671"
   },
-  "texte": "Je m'appelle Christiaan Huygens. Je suis né en 1629 à La Haye, aux Pays-Bas. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Adriaen_Hanneman_-_Constantijn_Huygens_and_his-five-children.png/1280px-Adriaen_Hanneman_-_Constantijn_Huygens_and_his-five-children.png | Constantijn Huygens et ses cinq enfants, tableau d'Adriaen Hanneman, 1640 : Christiaan est en haut à droite | 5] Mon père était poète, et conseiller des princes. Il recevait chez nous de grands savants, comme le philosophe René Descartes. Avec mon frère, j'ai appris les mathématiques, le dessin, la musique, et à fabriquer des objets de mes mains. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Marine_sandglass_MMM.jpg/1280px-Marine_sandglass_MMM.jpg | Un sablier de marine | enchaîné 10] À mon époque, on mesurait le temps avec des sabliers, des cadrans solaires ou des horloges à poids. Mais ces horloges n'étaient pas précises : elles avançaient ou retardaient d'un quart d'heure par jour ! [image: https://upload.wikimedia.org/wikipedia/commons/0/06/Huygens_clock.png | L'horloge à pendule de Huygens, dessin de son livre, 1673 | enchaîné 10] Je savais que Galilée avait étudié les pendules : un pendule met presque toujours le même temps pour faire un aller et retour. En 1656, j'ai eu l'idée de régler une horloge avec un pendule. Mon horloge ne se trompait plus que de quelques secondes par jour ! [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Christiaan_Huygens_Clock_and_Horologii_Oscillatorii.jpg/1280px-Christiaan_Huygens_Clock_and_Horologii_Oscillatorii.jpg | Une des premières horloges à pendule de Huygens, et son livre, musée Boerhaave, Leyde | enchaîné 10] Un horloger de La Haye a fabriqué mes horloges, et elles se sont répandues dans toute l'Europe. Pendant près de trois cents ans, les horloges à pendule ont été les plus précises du monde. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Drawing_of_one_of_Huygens_first_balance_springs%2C_attached_to_a_balance_wheel.jpg/1280px-Drawing_of_one_of_Huygens_first_balance_springs%2C_attached_to_a_balance_wheel.jpg | Le ressort spiral de Huygens, dessin de 1676 | enchaîné 10] Plus tard, j'ai imaginé un petit ressort en spirale, qui permet de fabriquer des montres de poche précises. [image: https://upload.wikimedia.org/wikipedia/commons/6/69/Huygens_Systema_Saturnium.jpg | Saturne et son anneau, dans le livre de Huygens, 1659 | enchaîné 10] J'étais aussi astronome. Avec une lunette que j'avais construite avec mon frère, j'ai découvert le plus gros satellite de la planète Saturne, Titan, et j'ai compris que Saturne est entourée d'un anneau. Le roi Louis XIV m'a ensuite invité à Paris, où j'ai travaillé pendant quinze ans. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Hofwijck_westkant.JPG/1280px-Hofwijck_westkant.JPG | Hofwijck, la maison de campagne de la famille Huygens, près de La Haye | enchaîné 10] Je suis rentré aux Pays-Bas, et j'ai passé mes dernières années dans la maison de campagne de mon père. Je suis mort à La Haye en 1695. [retour | 5]"
+  "texte": "Je m'appelle Christiaan Huygens. Je suis né en 1629 à La Haye, aux Pays-Bas. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Adriaen_Hanneman_-_Constantijn_Huygens_and_his-five-children.png/1280px-Adriaen_Hanneman_-_Constantijn_Huygens_and_his-five-children.png | Constantijn Huygens et ses cinq enfants, tableau d'Adriaen Hanneman, 1640 : Christiaan est en haut à droite | 5] Mon père était poète, et conseiller des princes. Il recevait chez nous de grands savants, comme le philosophe René Descartes. Avec mon frère, j'ai appris les mathématiques, le dessin, la musique, et à fabriquer des objets de mes mains. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Marine_sandglass_MMM.jpg/1280px-Marine_sandglass_MMM.jpg | Un sablier de marine | enchaîné 10] À mon époque, on mesurait le temps avec des sabliers, des cadrans solaires ou des horloges à poids. Mais ces horloges n'étaient pas précises : elles avançaient ou retardaient d'un quart d'heure par jour ! [image: https://upload.wikimedia.org/wikipedia/commons/0/06/Huygens_clock.png | L'horloge à pendule de Huygens, dessin de son livre, 1673 | enchaîné 10] Je savais que Galilée avait étudié les pendules : un pendule met presque toujours le même temps pour faire un aller et retour. En 1656, j'ai eu l'idée de régler une horloge avec un pendule. Mon horloge ne se trompait plus que de quelques secondes par jour ! [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Christiaan_Huygens_Clock_and_Horologii_Oscillatorii.jpg/1280px-Christiaan_Huygens_Clock_and_Horologii_Oscillatorii.jpg | Une des premières horloges à pendule de Huygens, et son livre, musée Boerhaave, Leyde | enchaîné 10] Un horloger de La Haye a fabriqué mes horloges, et elles se sont répandues dans toute l'Europe. Pendant près de trois cents ans, les horloges à pendule ont été les plus précises du monde. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Drawing_of_one_of_Huygens_first_balance_springs%2C_attached_to_a_balance_wheel.jpg/1280px-Drawing_of_one_of_Huygens_first_balance_springs%2C_attached_to_a_balance_wheel.jpg | Le ressort spiral de Huygens, dessin de 1676 | enchaîné 10] Plus tard, j'ai imaginé un petit ressort en spirale, qui permet de fabriquer des montres de poche précises. [image: https://upload.wikimedia.org/wikipedia/commons/6/69/Huygens_Systema_Saturnium.jpg | Saturne et son anneau, dans le livre de Huygens, 1659 | enchaîné 10] J'étais aussi astronome. Avec une lunette que j'avais construite avec mon frère, j'ai découvert le plus gros satellite de la planète Saturne, Titan, et j'ai compris que Saturne est entourée d'un anneau. Le roi Louis XIV m'a ensuite invité à Paris, où j'ai travaillé pendant quinze ans. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Hofwijck_westkant.JPG/1280px-Hofwijck_westkant.JPG | Hofwijck, la maison de campagne de la famille Huygens, près de La Haye | enchaîné 10] Je suis rentré aux Pays-Bas, et j'ai passé mes dernières années dans la maison de campagne de mon père. Je suis mort à La Haye en 1695. [retour | 5]",
+  "realisations": [
+   {
+    "rid": "horloge",
+    "nom": "L'horloge de précision",
+    "titre": "Je suis l'horloge de précision",
+    "dates": "depuis 1656",
+    "voix": "femme",
+    "portrait": {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/2/27/Huygens_first_pendulum_clock.png",
+     "leg": "La première horloge à pendule, inventée par Christiaan Huygens"
+    },
+    "texte": "Je suis l'horloge de précision. Avant Christiaan Huygens, les horloges se trompaient d'un quart d'heure par jour. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Christiaan_Huygens_Clock_and_Horologii_Oscillatorii.jpg/1280px-Christiaan_Huygens_Clock_and_Horologii_Oscillatorii.jpg | Une horloge à pendule de Huygens et son livre | 5] En 1656, Huygens m'a donné un pendule, qui se balance toujours au même rythme. Je ne me suis plus trompée que de quelques secondes par jour. [image: https://upload.wikimedia.org/wikipedia/commons/0/0d/Harrison_H4_chronometer.jpg | Le chronomètre de marine H4 de John Harrison, 1761, à Greenwich | enchaîné 10] Mais sur un bateau qui bouge, un pendule ne marche pas. Un horloger anglais, John Harrison, a construit des montres très précises, qui permettaient aux marins de savoir où ils étaient sur la mer. [image: https://upload.wikimedia.org/wikipedia/commons/b/bd/Seiko_Astron.jpg | La Seiko Astron, la première montre à quartz vendue dans le commerce, 1969 | enchaîné 10] Au XXe siècle, on a remplacé le pendule par un petit cristal de quartz, qui vibre plus de trente mille fois par seconde. Puis sont venues les horloges atomiques. [image: https://upload.wikimedia.org/wikipedia/commons/4/43/NIST-F2_cesium_fountain_atomic_clock.jpg | Une horloge atomique | enchaîné 10] Aujourd'hui, les horloges atomiques se trompent de moins d'une seconde en des millions d'années. Elles règlent vos téléphones, les satellites et Internet. [retour | 5]",
+    "questions": [
+     {
+      "q": "Qu'a ajouté Huygens aux horloges, en 1656 ?",
+      "r": "un pendule",
+      "f": [
+       "une sonnerie",
+       "un écran"
+      ],
+      "e": "Le <strong>pendule</strong> se balance toujours au même rythme."
+     },
+     {
+      "q": "Avant le pendule, une horloge pouvait se tromper chaque jour de…",
+      "r": "un quart d'heure",
+      "f": [
+       "une seconde",
+       "une semaine"
+      ],
+      "e": "D'environ <strong>un quart d'heure</strong> par jour !"
+     }
+    ]
+   }
+  ]
  },
  {
   "niveau": "CE1 – CE2",
@@ -5085,7 +5189,41 @@ const SAVANTS = [
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Delambre_-_from_the_original_by_Boilly_in_the_possession_of_Delambre%27s_family_at_Amiens_-_engraved_by_B._Holl._LCCN2004679001.jpg/1280px-Delambre_-_from_the_original_by_Boilly_in_the_possession_of_Delambre%27s_family_at_Amiens_-_engraved_by_B._Holl._LCCN2004679001.jpg",
    "leg": "Jean-Baptiste Delambre, gravure d'après un portrait de Louis-Léopold Boilly"
   },
-  "texte": "Je m'appelle Jean-Baptiste Delambre. Je suis né en 1749 à Amiens, en Picardie. Ma famille n'était pas riche, mais j'adorais apprendre. J'ai d'abord été professeur, puis je me suis passionné pour l'astronomie, que j'ai apprise avec un grand astronome, Jérôme de Lalande. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Dunkerque_beffroi_de_l%27%C3%A9glise_de_Saint-Eloi_en_2020.jpg/1280px-Dunkerque_beffroi_de_l%27%C3%A9glise_de_Saint-Eloi_en_2020.jpg | Le beffroi de Dunkerque, d'où est partie la mesure de Delambre | 5] Avant la Révolution, chaque région de France avait ses propres mesures : des pieds, des pouces, des aunes, des toises, et elles changeaient d'une ville à l'autre ! Pour tout simplifier, les savants ont décidé de créer une seule mesure de longueur pour tout le monde : le mètre. Il devait être égal à une partie précise du tour de la Terre. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Cercle_r%C3%A9p%C3%A9titeur_azimutal.jpg/1280px-Cercle_r%C3%A9p%C3%A9titeur_azimutal.jpg | Le cercle répétiteur, l'instrument qui mesure les angles, dessin de 1807 | enchaîné 10] En 1792, avec mon collègue Pierre Méchain, nous sommes partis mesurer la distance entre Dunkerque et Barcelone. Moi, je me suis chargé du nord, de Dunkerque à Rodez ; Méchain s'est chargé du sud. Nous montions en haut des clochers et des collines, et nous mesurions les angles entre ces points avec cet instrument. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Illustrations_de_Base_du_syst%C3%A8me_m%C3%A9trique_d%C3%A9cimal_-_%28Non_identifi%C3%A9%29_%3B_M%C3%A9chain%2C_Delambre%2C_aut._de_texte_-_btv1b26001383_%2801_of_10%29.jpg/1280px-Illustrations_de_Base_du_syst%C3%A8me_m%C3%A9trique_d%C3%A9cimal_-_%28Non_identifi%C3%A9%29_%3B_M%C3%A9chain%2C_Delambre%2C_aut._de_texte_-_btv1b26001383_%2801_of_10%29.jpg | Une planche du livre de Méchain et Delambre sur le mètre, 1806 | enchaîné 10] En reliant ces points, on dessine une longue chaîne de triangles. Avec les angles, et une seule longueur mesurée avec des règles posées bout à bout, on peut calculer toutes les distances : c'est la triangulation. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Cathedral_of_Our_Lady_of_Rodez_13.jpg/1280px-Cathedral_of_Our_Lady_of_Rodez_13.jpg | Le clocher de la cathédrale de Rodez, où se sont rejointes les deux mesures | enchaîné 10] C'était l'époque de la Révolution. Des habitants méfiants m'ont pris pour un espion, et ils m'ont même arrêté ! Il nous a fallu six ans de travail. Nos deux mesures se sont rejointes à Rodez en 1798. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Le_m%C3%A8tre_en_marbre_de_la_rue_Vaugirard_%C3%A0_Paris.jpg/1280px-Le_m%C3%A8tre_en_marbre_de_la_rue_Vaugirard_%C3%A0_Paris.jpg | Un mètre gravé dans le marbre, rue de Vaugirard, à Paris | enchaîné 10] Grâce à nos mesures, on a fabriqué un mètre en platine, le modèle officiel. Pour que chacun puisse vérifier ses règles, on a même installé des mètres en marbre dans les rues de Paris. [image: https://upload.wikimedia.org/wikipedia/commons/b/bc/M%C3%A8tre_%C3%A9talon_%2836%2C_rue_de_Vaugirard%2C_Paris%29.jpg | Le mètre de la rue de Vaugirard, à Paris, encore visible aujourd'hui | enchaîné 10] Le mètre a ensuite été adopté dans presque le monde entier. Ses unités vont de dix en dix : le millimètre, le centimètre, le décimètre, le mètre, et le kilomètre, qui vaut mille mètres. Je suis mort à Paris en 1822. [retour | 5]"
+  "texte": "Je m'appelle Jean-Baptiste Delambre. Je suis né en 1749 à Amiens, en Picardie. Ma famille n'était pas riche, mais j'adorais apprendre. J'ai d'abord été professeur, puis je me suis passionné pour l'astronomie, que j'ai apprise avec un grand astronome, Jérôme de Lalande. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Dunkerque_beffroi_de_l%27%C3%A9glise_de_Saint-Eloi_en_2020.jpg/1280px-Dunkerque_beffroi_de_l%27%C3%A9glise_de_Saint-Eloi_en_2020.jpg | Le beffroi de Dunkerque, d'où est partie la mesure de Delambre | 5] Avant la Révolution, chaque région de France avait ses propres mesures : des pieds, des pouces, des aunes, des toises, et elles changeaient d'une ville à l'autre ! Pour tout simplifier, les savants ont décidé de créer une seule mesure de longueur pour tout le monde : le mètre. Il devait être égal à une partie précise du tour de la Terre. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Cercle_r%C3%A9p%C3%A9titeur_azimutal.jpg/1280px-Cercle_r%C3%A9p%C3%A9titeur_azimutal.jpg | Le cercle répétiteur, l'instrument qui mesure les angles, dessin de 1807 | enchaîné 10] En 1792, avec mon collègue Pierre Méchain, nous sommes partis mesurer la distance entre Dunkerque et Barcelone. Moi, je me suis chargé du nord, de Dunkerque à Rodez ; Méchain s'est chargé du sud. Nous montions en haut des clochers et des collines, et nous mesurions les angles entre ces points avec cet instrument. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Illustrations_de_Base_du_syst%C3%A8me_m%C3%A9trique_d%C3%A9cimal_-_%28Non_identifi%C3%A9%29_%3B_M%C3%A9chain%2C_Delambre%2C_aut._de_texte_-_btv1b26001383_%2801_of_10%29.jpg/1280px-Illustrations_de_Base_du_syst%C3%A8me_m%C3%A9trique_d%C3%A9cimal_-_%28Non_identifi%C3%A9%29_%3B_M%C3%A9chain%2C_Delambre%2C_aut._de_texte_-_btv1b26001383_%2801_of_10%29.jpg | Une planche du livre de Méchain et Delambre sur le mètre, 1806 | enchaîné 10] En reliant ces points, on dessine une longue chaîne de triangles. Avec les angles, et une seule longueur mesurée avec des règles posées bout à bout, on peut calculer toutes les distances : c'est la triangulation. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Cathedral_of_Our_Lady_of_Rodez_13.jpg/1280px-Cathedral_of_Our_Lady_of_Rodez_13.jpg | Le clocher de la cathédrale de Rodez, où se sont rejointes les deux mesures | enchaîné 10] C'était l'époque de la Révolution. Des habitants méfiants m'ont pris pour un espion, et ils m'ont même arrêté ! Il nous a fallu six ans de travail. Nos deux mesures se sont rejointes à Rodez en 1798. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Le_m%C3%A8tre_en_marbre_de_la_rue_Vaugirard_%C3%A0_Paris.jpg/1280px-Le_m%C3%A8tre_en_marbre_de_la_rue_Vaugirard_%C3%A0_Paris.jpg | Un mètre gravé dans le marbre, rue de Vaugirard, à Paris | enchaîné 10] Grâce à nos mesures, on a fabriqué un mètre en platine, le modèle officiel. Pour que chacun puisse vérifier ses règles, on a même installé des mètres en marbre dans les rues de Paris. [image: https://upload.wikimedia.org/wikipedia/commons/b/bc/M%C3%A8tre_%C3%A9talon_%2836%2C_rue_de_Vaugirard%2C_Paris%29.jpg | Le mètre de la rue de Vaugirard, à Paris, encore visible aujourd'hui | enchaîné 10] Le mètre a ensuite été adopté dans presque le monde entier. Ses unités vont de dix en dix : le millimètre, le centimètre, le décimètre, le mètre, et le kilomètre, qui vaut mille mètres. Je suis mort à Paris en 1822. [retour | 5]",
+  "realisations": [
+   {
+    "rid": "metre",
+    "nom": "Le mètre",
+    "titre": "Je suis le mètre",
+    "dates": "depuis 1799",
+    "voix": "homme",
+    "portrait": {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Le_m%C3%A8tre_en_marbre_de_la_rue_Vaugirard_%C3%A0_Paris.jpg/1280px-Le_m%C3%A8tre_en_marbre_de_la_rue_Vaugirard_%C3%A0_Paris.jpg",
+     "leg": "Le mètre étalon en marbre de la rue de Vaugirard, à Paris"
+    },
+    "texte": "Je suis le mètre. Avant moi, chaque région de France avait ses propres mesures : le pied, la toise, l'aune. On ne s'y retrouvait pas. [image: https://upload.wikimedia.org/wikipedia/commons/b/bc/M%C3%A8tre_%C3%A9talon_%2836%2C_rue_de_Vaugirard%2C_Paris%29.jpg | Le mètre étalon de la rue de Vaugirard, installé pendant la Révolution | 5] Après le grand voyage de Delambre et Méchain, de Dunkerque à Barcelone, ma longueur a été fixée en 1799. Pour que chacun puisse me voir, on a gravé des mètres dans le marbre, sur les murs de Paris. Deux d'entre eux sont encore là. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/BIPM_-_Pavillon_de_Breteuil_-_vue_globale.jpg/1280px-BIPM_-_Pavillon_de_Breteuil_-_vue_globale.jpg | Le pavillon de Breteuil, siège du Bureau international des poids et mesures, près de Paris | enchaîné 10] En 1875, dix-sept pays ont signé à Paris la convention du Mètre. Depuis, je suis gardé près de Paris, au Bureau international des poids et mesures. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Platinum-Iridium_meter_bar.jpg/1280px-Platinum-Iridium_meter_bar.jpg | Le prototype international du mètre, en platine et iridium, 1889 | enchaîné 10] En 1889, on m'a fabriqué en métal précieux, du platine et de l'iridium, pour que je ne bouge jamais. Aujourd'hui, je suis défini par la vitesse de la lumière. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Blue_tape_measure.jpg/1280px-Blue_tape_measure.jpg | Un mètre ruban | enchaîné 10] On se sert de moi presque partout dans le monde, pour mesurer un tissu, une maison, une course ou la distance jusqu'à la Lune. [retour | 5]",
+    "questions": [
+     {
+      "q": "Avant le mètre, quelles mesures utilisait-on en France ?",
+      "r": "le pied, la toise, l'aune",
+      "f": [
+       "le centimètre et le kilomètre",
+       "le litre et le gramme"
+      ],
+      "e": "Chaque région avait ses mesures : <strong>le pied, la toise, l'aune</strong>…"
+     },
+     {
+      "q": "Où peut-on encore voir un mètre étalon de la Révolution ?",
+      "r": "sur un mur de Paris, rue de Vaugirard",
+      "f": [
+       "au sommet de la tour Eiffel",
+       "sur la Lune"
+      ],
+      "e": "Rue de Vaugirard, à Paris, <strong>gravé dans le marbre</strong>."
+     }
+    ]
+   }
+  ]
  },
  {
   "niveau": "CE1 – CE2",
@@ -5218,7 +5356,41 @@ const SAVANTS = [
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Jean-Baptiste_Mauzaisse_%E2%80%93_Gaspard_Monge%2C_Comte_de_Peluse_%281746-1818%29_Ch%C3%A2teau_de_Versailles.png/1280px-Jean-Baptiste_Mauzaisse_%E2%80%93_Gaspard_Monge%2C_Comte_de_Peluse_%281746-1818%29_Ch%C3%A2teau_de_Versailles.png",
    "leg": "Gaspard Monge, portrait par Jean-Baptiste Mauzaisse, château de Versailles"
   },
-  "texte": "Je m'appelle Gaspard Monge. Je suis né en 1746 à Beaune, en Bourgogne. Mon père était marchand. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Place_Monge%2C_Beaune_-_statue_of_Gaspard_Monge_%2834825505793%29.jpg/1280px-Place_Monge%2C_Beaune_-_statue_of_Gaspard_Monge_%2834825505793%29.jpg | La statue de Gaspard Monge à Beaune, sa ville natale | 5] Enfant, j'adorais fabriquer et dessiner. À seize ans, j'ai dessiné un grand plan de ma ville, en mesurant tout moi-même. Ce plan a été remarqué, et on m'a fait entrer à l'École du génie de Mézières, qui formait les officiers ingénieurs. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/EcoleGenieMezieresDetail.jpg/1280px-EcoleGenieMezieresDetail.jpg | L'ancienne École du génie de Mézières, dans les Ardennes | enchaîné 10] Les ingénieurs devaient représenter des forteresses, des murs et des bâtiments en relief, sur des feuilles toutes plates. C'était difficile, et les calculs étaient très longs. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Monge_-_G%C3%A9om%C3%A9trie_descriptive%2C_1799.djvu/page163-1280px-Monge_-_G%C3%A9om%C3%A9trie_descriptive%2C_1799.djvu.jpg | Une planche du livre de Monge, Géométrie descriptive, 1799 | enchaîné 10] J'ai trouvé une méthode : on dessine l'objet vu de face, et vu de dessus, l'un au-dessous de l'autre. Avec ces deux vues, on connaît toutes les mesures du solide. C'est la géométrie descriptive. Pendant longtemps, elle est restée un secret de l'armée ! [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Entr%C3%A9e_Ecole_polytechnique.JPG/1280px-Entr%C3%A9e_Ecole_polytechnique.JPG | L'ancienne entrée de l'École polytechnique, à Paris | enchaîné 10] Pendant la Révolution, j'ai fondé avec d'autres savants l'École polytechnique, pour former les ingénieurs. J'y ai enseigné ma méthode à des centaines d'élèves. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Gaspard_Monge_par_Andr%C3%A9_Dutertre.jpg/1280px-Gaspard_Monge_par_Andr%C3%A9_Dutertre.jpg | Gaspard Monge pendant l'expédition d'Égypte, dessin d'André Dutertre | enchaîné 10] J'ai accompagné le général Bonaparte en Égypte, avec de nombreux savants, pour étudier ce pays et ses monuments. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Tombeau_de_Gaspard_Monge_%281746%E2%80%931818%29_2.jpg/1280px-Tombeau_de_Gaspard_Monge_%281746%E2%80%931818%29_2.jpg | Le tombeau de Gaspard Monge, au Panthéon, à Paris | enchaîné 10] Je suis mort à Paris en 1818. Aujourd'hui encore, les architectes et les ingénieurs dessinent leurs objets en vue de face et en vue de dessus. [retour | 5]"
+  "texte": "Je m'appelle Gaspard Monge. Je suis né en 1746 à Beaune, en Bourgogne. Mon père était marchand. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Place_Monge%2C_Beaune_-_statue_of_Gaspard_Monge_%2834825505793%29.jpg/1280px-Place_Monge%2C_Beaune_-_statue_of_Gaspard_Monge_%2834825505793%29.jpg | La statue de Gaspard Monge à Beaune, sa ville natale | 5] Enfant, j'adorais fabriquer et dessiner. À seize ans, j'ai dessiné un grand plan de ma ville, en mesurant tout moi-même. Ce plan a été remarqué, et on m'a fait entrer à l'École du génie de Mézières, qui formait les officiers ingénieurs. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/EcoleGenieMezieresDetail.jpg/1280px-EcoleGenieMezieresDetail.jpg | L'ancienne École du génie de Mézières, dans les Ardennes | enchaîné 10] Les ingénieurs devaient représenter des forteresses, des murs et des bâtiments en relief, sur des feuilles toutes plates. C'était difficile, et les calculs étaient très longs. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Monge_-_G%C3%A9om%C3%A9trie_descriptive%2C_1799.djvu/page163-1280px-Monge_-_G%C3%A9om%C3%A9trie_descriptive%2C_1799.djvu.jpg | Une planche du livre de Monge, Géométrie descriptive, 1799 | enchaîné 10] J'ai trouvé une méthode : on dessine l'objet vu de face, et vu de dessus, l'un au-dessous de l'autre. Avec ces deux vues, on connaît toutes les mesures du solide. C'est la géométrie descriptive. Pendant longtemps, elle est restée un secret de l'armée ! [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Entr%C3%A9e_Ecole_polytechnique.JPG/1280px-Entr%C3%A9e_Ecole_polytechnique.JPG | L'ancienne entrée de l'École polytechnique, à Paris | enchaîné 10] Pendant la Révolution, j'ai fondé avec d'autres savants l'École polytechnique, pour former les ingénieurs. J'y ai enseigné ma méthode à des centaines d'élèves. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Gaspard_Monge_par_Andr%C3%A9_Dutertre.jpg/1280px-Gaspard_Monge_par_Andr%C3%A9_Dutertre.jpg | Gaspard Monge pendant l'expédition d'Égypte, dessin d'André Dutertre | enchaîné 10] J'ai accompagné le général Bonaparte en Égypte, avec de nombreux savants, pour étudier ce pays et ses monuments. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Tombeau_de_Gaspard_Monge_%281746%E2%80%931818%29_2.jpg/1280px-Tombeau_de_Gaspard_Monge_%281746%E2%80%931818%29_2.jpg | Le tombeau de Gaspard Monge, au Panthéon, à Paris | enchaîné 10] Je suis mort à Paris en 1818. Aujourd'hui encore, les architectes et les ingénieurs dessinent leurs objets en vue de face et en vue de dessus. [retour | 5]",
+  "realisations": [
+   {
+    "rid": "dessintechnique",
+    "nom": "Le dessin technique",
+    "titre": "Je suis le dessin technique",
+    "dates": "depuis 1795",
+    "voix": "homme",
+    "portrait": {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Seattle_-_University_Bridge_blueprint%2C_1915_%2849781358396%29.jpg/1280px-Seattle_-_University_Bridge_blueprint%2C_1915_%2849781358396%29.jpg",
+     "leg": "Le plan d'un pont, à Seattle, en 1915"
+    },
+    "texte": "Je suis le dessin technique, le langage des ingénieurs. Avec moi, on peut fabriquer un objet sans l'avoir jamais vu. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Monge_-_G%C3%A9om%C3%A9trie_descriptive%2C_1799.djvu/page163-1280px-Monge_-_G%C3%A9om%C3%A9trie_descriptive%2C_1799.djvu.jpg | Une planche de la Géométrie descriptive de Gaspard Monge, 1799 | 5] C'est Gaspard Monge qui m'a inventé : il a montré comment dessiner un objet en vue de face, en vue de dessus et en vue de côté, pour connaître exactement toutes ses mesures. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Seattle_-_University_Bridge_blueprint%2C_1915_%2849781358396%29.jpg/1280px-Seattle_-_University_Bridge_blueprint%2C_1915_%2849781358396%29.jpg | Le plan d'un pont, tiré en bleu, 1915 | enchaîné 10] Pendant deux siècles, on m'a tracé à la main, à la règle et au compas, sur de grandes feuilles. On copiait ces plans sur du papier bleu. Grâce à moi, on a construit des ponts, des machines et des bateaux. [image: https://upload.wikimedia.org/wikipedia/commons/6/66/FreeCAD_PartDesign_Pad.png | Une pièce dessinée en trois dimensions sur un ordinateur | enchaîné 10] Aujourd'hui, je suis dessiné sur ordinateur, en trois dimensions. On peut faire tourner l'objet à l'écran, le regarder de face, de dessus, de côté, comme le voulait Monge. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/3D_Printing.jpg/1280px-3D_Printing.jpg | Une imprimante 3D | enchaîné 10] Et même, on peut m'envoyer à une imprimante 3D, qui fabrique l'objet couche par couche. [retour | 5]",
+    "questions": [
+     {
+      "q": "Comment Monge dessinait-il un objet ?",
+      "r": "en vue de face, de dessus et de côté",
+      "f": [
+       "seulement de face",
+       "en couleurs"
+      ],
+      "e": "Plusieurs <strong>vues</strong> : de face, de dessus, de côté."
+     },
+     {
+      "q": "Aujourd'hui, les ingénieurs dessinent souvent…",
+      "r": "sur ordinateur, en trois dimensions",
+      "f": [
+       "sur du sable",
+       "avec de la craie"
+      ],
+      "e": "Sur <strong>ordinateur, en 3D</strong>."
+     }
+    ]
+   }
+  ]
  },
  {
   "niveau": "CM1 – CM2",
@@ -5431,7 +5603,41 @@ const SAVANTS = [
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Domenico-Fetti_Archimedes_1620.jpg/1280px-Domenico-Fetti_Archimedes_1620.jpg",
    "leg": "Archimède imaginé par Domenico Fetti, 1620 (on ne connaît pas son visage)"
   },
-  "texte": "Je m'appelle Archimède. Je suis né à Syracuse, en Sicile, il y a plus de deux mille deux cents ans. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Lungomare_di_Levante_Ortigia._Syracuse%2C_Italy.jpg/1280px-Lungomare_di_Levante_Ortigia._Syracuse%2C_Italy.jpg | Syracuse, en Sicile, aujourd'hui | 5] Syracuse était alors une grande ville grecque. Mon père était astronome. Toute ma vie, j'ai écrit aux savants d'Alexandrie, en Égypte, pour leur envoyer mes découvertes. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Syrakosai_-_king_Hieron_II_-_274-216_BC_-_bronze_coin_-_head_of_Hieron_II_-_rider_-_M%C3%BCnchen_SMS_-_01_%28cropped%29.jpg/1280px-Syrakosai_-_king_Hieron_II_-_274-216_BC_-_bronze_coin_-_head_of_Hieron_II_-_rider_-_M%C3%BCnchen_SMS_-_01_%28cropped%29.jpg | Une pièce de monnaie de Hiéron II, roi de Syracuse | enchaîné 10] Un jour, le roi de Syracuse, Hiéron, m'a demandé de vérifier sa nouvelle couronne : était-elle en or pur, ou l'orfèvre avait-il mélangé de l'argent à l'or ? [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Archimede_bain.jpg/1280px-Archimede_bain.jpg | Archimède dans son bain, gravure sur bois du XVIe siècle | enchaîné 10] En entrant dans mon bain, j'ai vu l'eau monter. J'ai compris ! Un objet plongé dans l'eau fait monter l'eau d'autant que son volume. Je pouvais donc comparer le volume de la couronne à celui d'un morceau d'or pur du même poids. J'étais si heureux que je me suis écrié « Eurêka ! », ce qui veut dire « J'ai trouvé ! ». [image: https://upload.wikimedia.org/wikipedia/commons/5/51/Archimedes_lever_%28Small%29.jpg | Archimède soulève la Terre avec un levier, gravure de 1824 | enchaîné 10] J'ai étudié les leviers. Avec un levier assez long, on peut soulever des charges énormes. J'ai dit : « Donnez-moi un point d'appui, et je soulèverai le monde ! » [image: https://upload.wikimedia.org/wikipedia/commons/7/71/Illustration_of_the_ancient_water_pump_%28Archimedes%27_screw%29.jpg | La vis d'Archimède, qui fait monter l'eau | enchaîné 10] J'ai aussi fait connaître une grande vis enfermée dans un tube : quand on la tourne, elle fait monter l'eau. On l'appelle la vis d'Archimède, et on s'en sert encore aujourd'hui. [image: https://upload.wikimedia.org/wikipedia/commons/9/9b/Archimedes_Palimpsest.jpg | Une page d'un livre d'Archimède, recopiée au Moyen Âge | enchaîné 10] Mais ma vraie passion, c'étaient les mathématiques. J'ai calculé l'aire et le volume de nombreuses figures. J'ai montré que le tour d'un cercle mesure un peu plus de trois fois son diamètre : c'est le nombre que l'on appelle aujourd'hui pi. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Parigi_griffe.jpg/1280px-Parigi_griffe.jpg | La « main de fer » d'Archimède contre les navires romains, peinture de Giulio Parigi | enchaîné 10] Quand les Romains ont attaqué Syracuse, j'ai inventé des machines pour défendre la ville : des catapultes, et une grue géante qui agrippait les navires ennemis et les renversait. [image: https://upload.wikimedia.org/wikipedia/commons/f/f3/Death_of_Archimedes_%281815%29_by_Thomas_Degeorge.png | La mort d'Archimède, tableau de Thomas Degeorge, 1815 | enchaîné 10] Après deux ans de siège, les Romains sont entrés dans la ville, et j'ai été tué par un soldat romain. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Cicero_Discovering_the_Tomb_of_Archimedes_by_Benjamin_West.jpeg/1280px-Cicero_Discovering_the_Tomb_of_Archimedes_by_Benjamin_West.jpeg | Cicéron retrouve le tombeau d'Archimède, tableau de Benjamin West, 1804 | enchaîné 10] Sur mon tombeau, j'avais demandé que l'on sculpte une sphère dans un cylindre : c'était la découverte dont j'étais le plus fier. [retour | 5]"
+  "texte": "Je m'appelle Archimède. Je suis né à Syracuse, en Sicile, il y a plus de deux mille deux cents ans. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Lungomare_di_Levante_Ortigia._Syracuse%2C_Italy.jpg/1280px-Lungomare_di_Levante_Ortigia._Syracuse%2C_Italy.jpg | Syracuse, en Sicile, aujourd'hui | 5] Syracuse était alors une grande ville grecque. Mon père était astronome. Toute ma vie, j'ai écrit aux savants d'Alexandrie, en Égypte, pour leur envoyer mes découvertes. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Syrakosai_-_king_Hieron_II_-_274-216_BC_-_bronze_coin_-_head_of_Hieron_II_-_rider_-_M%C3%BCnchen_SMS_-_01_%28cropped%29.jpg/1280px-Syrakosai_-_king_Hieron_II_-_274-216_BC_-_bronze_coin_-_head_of_Hieron_II_-_rider_-_M%C3%BCnchen_SMS_-_01_%28cropped%29.jpg | Une pièce de monnaie de Hiéron II, roi de Syracuse | enchaîné 10] Un jour, le roi de Syracuse, Hiéron, m'a demandé de vérifier sa nouvelle couronne : était-elle en or pur, ou l'orfèvre avait-il mélangé de l'argent à l'or ? [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Archimede_bain.jpg/1280px-Archimede_bain.jpg | Archimède dans son bain, gravure sur bois du XVIe siècle | enchaîné 10] En entrant dans mon bain, j'ai vu l'eau monter. J'ai compris ! Un objet plongé dans l'eau fait monter l'eau d'autant que son volume. Je pouvais donc comparer le volume de la couronne à celui d'un morceau d'or pur du même poids. J'étais si heureux que je me suis écrié « Eurêka ! », ce qui veut dire « J'ai trouvé ! ». [image: https://upload.wikimedia.org/wikipedia/commons/5/51/Archimedes_lever_%28Small%29.jpg | Archimède soulève la Terre avec un levier, gravure de 1824 | enchaîné 10] J'ai étudié les leviers. Avec un levier assez long, on peut soulever des charges énormes. J'ai dit : « Donnez-moi un point d'appui, et je soulèverai le monde ! » [image: https://upload.wikimedia.org/wikipedia/commons/7/71/Illustration_of_the_ancient_water_pump_%28Archimedes%27_screw%29.jpg | La vis d'Archimède, qui fait monter l'eau | enchaîné 10] J'ai aussi fait connaître une grande vis enfermée dans un tube : quand on la tourne, elle fait monter l'eau. On l'appelle la vis d'Archimède, et on s'en sert encore aujourd'hui. [image: https://upload.wikimedia.org/wikipedia/commons/9/9b/Archimedes_Palimpsest.jpg | Une page d'un livre d'Archimède, recopiée au Moyen Âge | enchaîné 10] Mais ma vraie passion, c'étaient les mathématiques. J'ai calculé l'aire et le volume de nombreuses figures. J'ai montré que le tour d'un cercle mesure un peu plus de trois fois son diamètre : c'est le nombre que l'on appelle aujourd'hui pi. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Parigi_griffe.jpg/1280px-Parigi_griffe.jpg | La « main de fer » d'Archimède contre les navires romains, peinture de Giulio Parigi | enchaîné 10] Quand les Romains ont attaqué Syracuse, j'ai inventé des machines pour défendre la ville : des catapultes, et une grue géante qui agrippait les navires ennemis et les renversait. [image: https://upload.wikimedia.org/wikipedia/commons/f/f3/Death_of_Archimedes_%281815%29_by_Thomas_Degeorge.png | La mort d'Archimède, tableau de Thomas Degeorge, 1815 | enchaîné 10] Après deux ans de siège, les Romains sont entrés dans la ville, et j'ai été tué par un soldat romain. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Cicero_Discovering_the_Tomb_of_Archimedes_by_Benjamin_West.jpeg/1280px-Cicero_Discovering_the_Tomb_of_Archimedes_by_Benjamin_West.jpeg | Cicéron retrouve le tombeau d'Archimède, tableau de Benjamin West, 1804 | enchaîné 10] Sur mon tombeau, j'avais demandé que l'on sculpte une sphère dans un cylindre : c'était la découverte dont j'étais le plus fier. [retour | 5]",
+  "realisations": [
+   {
+    "rid": "visarchimede",
+    "nom": "La vis d'Archimède",
+    "titre": "Je suis la vis d'Archimède",
+    "dates": "depuis l'Antiquité",
+    "voix": "femme",
+    "portrait": {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/IMG_1729_Gemaal_met_schroef_van_Archimedes_bij_Kinderdijk.JPG/1280px-IMG_1729_Gemaal_met_schroef_van_Archimedes_bij_Kinderdijk.JPG",
+     "leg": "Une vis d'Archimède moderne, dans une station de pompage de Kinderdijk, aux Pays-Bas"
+    },
+    "texte": "Je suis la vis d'Archimède. J'ai plus de deux mille ans, et je travaille encore. [image: https://upload.wikimedia.org/wikipedia/commons/7/71/Illustration_of_the_ancient_water_pump_%28Archimedes%27_screw%29.jpg | Une vis d'Archimède, dessin ancien | 5] Je suis un grand tube incliné avec, à l'intérieur, une hélice. Quand on me fait tourner, l'eau monte d'un pas à chaque tour, du bas vers le haut. Pendant des siècles, on m'a tournée à la main pour arroser les champs, en Égypte et autour de la Méditerranée. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/IMG_1729_Gemaal_met_schroef_van_Archimedes_bij_Kinderdijk.JPG/1280px-IMG_1729_Gemaal_met_schroef_van_Archimedes_bij_Kinderdijk.JPG | Une vis d'Archimède dans une station de pompage, aux Pays-Bas | enchaîné 10] Aujourd'hui, aux Pays-Bas, où une grande partie du pays est plus basse que la mer, de gigantesques vis d'Archimède pompent l'eau pour garder les terres au sec. [image: https://upload.wikimedia.org/wikipedia/commons/d/dd/Archimedes_screws%2C_Princes_Drive_sewage_pumping_station%2C_Leamington_-_geograph.org.uk_-_5642638.jpg | Des vis d'Archimède dans une station d'épuration, en Angleterre | enchaîné 10] Je travaille aussi dans les stations d'épuration, où je fais monter les eaux usées pour qu'on les nettoie. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Archimedean_Screw_Hydropower_-_geograph.org.uk_-_7110720.jpg/1280px-Archimedean_Screw_Hydropower_-_geograph.org.uk_-_7110720.jpg | Une vis d'Archimède qui fabrique de l'électricité, en Angleterre | enchaîné 10] Et maintenant, on me fait aussi tourner à l'envers : l'eau de la rivière descend en me faisant tourner, et je produis de l'électricité. [retour | 5]",
+    "questions": [
+     {
+      "q": "À quoi sert la vis d'Archimède ?",
+      "r": "à faire monter l'eau",
+      "f": [
+       "à visser des planches",
+       "à mesurer la pluie"
+      ],
+      "e": "Elle fait <strong>monter l'eau</strong> d'un pas à chaque tour."
+     },
+     {
+      "q": "Où utilise-t-on encore de grandes vis d'Archimède ?",
+      "r": "aux Pays-Bas, pour pomper l'eau",
+      "f": [
+       "dans les avions",
+       "dans les téléphones"
+      ],
+      "e": "Aux <strong>Pays-Bas</strong>, pour garder les terres au sec."
+     }
+    ]
+   }
+  ]
  },
  {
   "niveau": "CM1 – CM2",
@@ -5498,6 +5704,74 @@ const SAVANTS = [
    "leg": "Ératosthène enseignant à Alexandrie, tableau de Bernardo Strozzi, 1635 (on ne connaît pas son visage)"
   },
   "texte": "Je m'appelle Ératosthène. Je suis né à Cyrène, une ville grecque d'Afrique du Nord, il y a plus de deux mille deux cents ans. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Ancient_Glory_of_Cyrene-libya.jpg/1280px-Ancient_Glory_of_Cyrene-libya.jpg | Les ruines de Cyrène, en Libye | 5] Aujourd'hui, ma ville est en Libye. Jeune homme, je suis parti étudier à Athènes, en Grèce. [image: https://upload.wikimedia.org/wikipedia/commons/6/64/Ancientlibraryalex.jpg | La bibliothèque d'Alexandrie, imaginée par un graveur du XIXe siècle | enchaîné 10] Puis le roi d'Égypte, Ptolémée, m'a appelé à Alexandrie pour diriger la plus grande bibliothèque du monde. Elle contenait des milliers de rouleaux, venus de tous les pays connus. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Aswan_Nile_R03.jpg/1280px-Aswan_Nile_R03.jpg | Le Nil à Assouan, l'ancienne Syène | enchaîné 10] J'ai lu qu'à Syène, une ville du sud de l'Égypte, le jour le plus long de l'année, à midi, le Soleil éclaire le fond des puits. Les objets n'y ont pas d'ombre : le Soleil est juste au-dessus des têtes. [image: https://upload.wikimedia.org/wikipedia/commons/e/e0/Eratosthene_mesure_terre.png | Le calcul d'Ératosthène : les rayons du Soleil à Syène et à Alexandrie | enchaîné 10] Le même jour, à la même heure, à Alexandrie, un bâton planté bien droit faisait une petite ombre. J'ai mesuré l'angle des rayons du Soleil : un cinquantième de tour. Comme la Terre est ronde, la distance entre Syène et Alexandrie représente donc un cinquantième du tour de la Terre. [image: https://upload.wikimedia.org/wikipedia/commons/9/98/Eratosthenes.png | Les rayons du Soleil arrivent parallèles sur la Terre ronde | enchaîné 10] Entre les deux villes, il y avait cinq mille stades, une mesure de longueur de mon époque. Cinquante fois cinq mille, cela fait deux cent cinquante mille stades : c'est le tour de la Terre ! Mon résultat était très proche de la vraie mesure, environ quarante mille kilomètres. Et je n'avais pas quitté l'Égypte ! [image: https://upload.wikimedia.org/wikipedia/commons/b/b9/Sieve_of_Eratosthenes_animation.gif | Le crible d'Ératosthène : on barre les multiples, il reste les nombres premiers | enchaîné 10] En mathématiques, j'ai trouvé une méthode pour repérer les nombres premiers : on écrit les nombres, puis on barre les multiples de 2, de 3, de 5, de 7. Ceux qui restent sont les nombres premiers. On l'appelle le crible d'Ératosthène. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Mappa_di_Eratostene.jpg/1280px-Mappa_di_Eratostene.jpg | Le monde connu selon Ératosthène, reconstitution de 1883 | enchaîné 10] J'ai aussi dessiné une carte du monde connu, avec des lignes pour se repérer, et j'ai inventé le mot « géographie ». Je suis mort à Alexandrie, à plus de quatre-vingts ans. [retour | 5]"
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Platon",
+  "dates": "vers 428 – vers 348 av. J.-C.",
+  "domaine": "Géométrie, philosophie",
+  "retenir": "Philosophe grec, a fondé l'Académie, une école où l'on étudiait la géométrie ; les cinq solides réguliers portent son nom.",
+  "voix": "homme",
+  "id": "platon",
+  "partie": "geometrie",
+  "apres": "cm-solides",
+  "titre": "Platon et les solides parfaits",
+  "questions": [
+   {
+    "q": "Combien un cube a-t-il de faces ?",
+    "r": "6",
+    "f": [
+     "4",
+     "8"
+    ],
+    "e": "Un cube a <strong>6 faces</strong> carrées."
+   },
+   {
+    "q": "Combien un cube a-t-il d'arêtes ?",
+    "r": "12",
+    "f": [
+     "6",
+     "8"
+    ],
+    "e": "Un cube a <strong>12 arêtes</strong> et 8 sommets."
+   },
+   {
+    "q": "Comment s'appelait l'école fondée par Platon ?",
+    "r": "l'Académie",
+    "f": [
+     "le Lycée",
+     "la Sorbonne"
+    ],
+    "e": "C'est <strong>l'Académie</strong>, dans un jardin d'Athènes."
+   },
+   {
+    "q": "Combien y a-t-il de solides de Platon ?",
+    "r": "5",
+    "f": [
+     "3",
+     "12"
+    ],
+    "e": "Il y a <strong>5</strong> solides de Platon."
+   },
+   {
+    "q": "Qui était le maître de Platon ?",
+    "r": "Socrate",
+    "f": [
+     "Archimède",
+     "Pythagore"
+    ],
+    "e": "Son maître était <strong>Socrate</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ],
+  "portrait": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Plato_Silanion_Musei_Capitolini_MC1377.jpg/1280px-Plato_Silanion_Musei_Capitolini_MC1377.jpg",
+   "leg": "Platon, copie romaine d'un portrait sculpté de son vivant par Silanion, musées du Capitole, Rome"
+  },
+  "texte": "Je m'appelle Platon. Je suis né à Athènes, en Grèce, il y a près de deux mille quatre cents ans. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/20101024_Acropolis_panoramic_view_from_Areopagus_hill_Athens_Greece.jpg/1280px-20101024_Acropolis_panoramic_view_from_Areopagus_hill_Athens_Greece.jpg | L'Acropole d'Athènes aujourd'hui | 5] Athènes était une grande cité, avec ses temples sur la colline de l'Acropole. Jeune homme, j'ai suivi les leçons d'un sage, Socrate, qui posait sans cesse des questions pour faire réfléchir. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Socrate_du_Louvre.jpg/1280px-Socrate_du_Louvre.jpg | Socrate, le maître de Platon, buste romain du musée du Louvre | enchaîné 10] J'ai écrit des livres où Socrate discute avec ses amis : on les appelle des dialogues. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Plato%27s_Academy_mosaic_from_Pompeii.jpg/1280px-Plato%27s_Academy_mosaic_from_Pompeii.jpg | Des philosophes réunis autour d'une sphère, mosaïque de Pompéi qui représente l'Académie de Platon | enchaîné 10] Puis j'ai fondé une école dans un jardin d'Athènes : l'Académie. On y étudiait surtout la géométrie, que je trouvais indispensable pour apprendre à raisonner. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Models_of_four_platonic_solids.JPG/1280px-Models_of_four_platonic_solids.JPG | Des modèles de quatre solides de Platon : le tétraèdre, l'octaèdre, le cube et l'icosaèdre | enchaîné 10] Dans un de mes livres, le Timée, j'ai parlé de cinq solides parfaits : toutes leurs faces sont des polygones réguliers identiques. Le cube a six faces carrées, huit sommets et douze arêtes. Le tétraèdre a quatre faces triangulaires ; l'octaèdre en a huit ; l'icosaèdre en a vingt. Le dodécaèdre a douze faces en forme de pentagone. On les appelle aujourd'hui les solides de Platon. [image: https://upload.wikimedia.org/wikipedia/commons/9/9b/Kepler-1619-pl-3.jpg | Les cinq solides de Platon dessinés par l'astronome Johannes Kepler, 1619 | enchaîné 10] J'ai associé chacun d'eux à un élément : le cube à la terre, le tétraèdre au feu, l'octaèdre à l'air, l'icosaèdre à l'eau, et le dodécaèdre à l'Univers tout entier. Bien plus tard, l'astronome Kepler les a dessinés. [image: https://upload.wikimedia.org/wikipedia/commons/9/98/Sanzio_01_Plato_Aristotle.jpg | Platon et son élève Aristote, dans L'École d'Athènes de Raphaël, au Vatican | enchaîné 10] Je suis mort à Athènes, très âgé. Mon élève le plus célèbre s'appelait Aristote. Le peintre Raphaël nous a représentés ensemble. [retour | 5]"
  },
  {
   "niveau": "6e – 5e",
@@ -5831,7 +6105,41 @@ const SAVANTS = [
    "src": "https://upload.wikimedia.org/wikipedia/commons/7/73/Frans_Hals_-_Portret_van_Ren%C3%A9_Descartes.jpg",
    "leg": "René Descartes, d'après Frans Hals, vers 1649"
   },
-  "texte": "Je m'appelle René Descartes. Je suis né en 1596 en Touraine, dans un village qui porte aujourd'hui mon nom. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Maison_de_Ren%C3%A9_DESCARTES_-_Jean-Charles_GUILLO.JPG/1280px-Maison_de_Ren%C3%A9_DESCARTES_-_Jean-Charles_GUILLO.JPG | La maison natale de Descartes, dans la ville de Descartes, en Indre-et-Loire | 5] Ma mère est morte quand j'avais un an. Mon père m'a envoyé au collège des jésuites de La Flèche. J'y ai aimé par-dessus tout les mathématiques, parce que leurs raisonnements sont sûrs. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Page_de_titre_de_la_premi%C3%A8re_%C3%A9dition_du_discours_de_la_m%C3%A9thode.jpg/1280px-Page_de_titre_de_la_premi%C3%A8re_%C3%A9dition_du_discours_de_la_m%C3%A9thode.jpg | Le Discours de la méthode, 1637 | enchaîné 10] Après des études de droit, j'ai voyagé, et j'ai même été soldat. Puis je me suis installé en Hollande, où j'ai pu travailler en paix pendant plus de vingt ans. En 1637, j'ai publié le *Discours de la méthode*. J'y explique comment bien raisonner : douter de ce qui n'est pas certain, découper chaque difficulté en petits morceaux, et avancer du plus simple au plus compliqué. [image: https://upload.wikimedia.org/wikipedia/commons/6/6d/Page9-Descartes_La_G%C3%A9om%C3%A9trie.jpg | Une page de La Géométrie de Descartes, 1637 : on y voit les lettres x, y et z | enchaîné 10] Avec ce livre, j'ai publié *La Géométrie*. J'y ai noté les nombres inconnus avec les dernières lettres de l'alphabet, x, y et z, et les nombres connus avec les premières, a, b et c. J'ai aussi écrit les puissances comme aujourd'hui : x au carré, x au cube. On peut ainsi calculer avec des lettres comme avec des nombres. [image: https://upload.wikimedia.org/wikipedia/commons/0/0c/DescartesLaGeometrieIntroPage.jpg | La première page de La Géométrie, 1637 | enchaîné 10] Surtout, j'ai relié les nombres et les figures : un point peut être repéré par deux nombres, et une ligne peut être décrite par un calcul. C'est pourquoi on parle aujourd'hui de repère cartésien, d'après mon nom. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Dispute_of_Queen_Cristina_Vasa_and_Rene_Descartes.png/1280px-Dispute_of_Queen_Cristina_Vasa_and_Rene_Descartes.png | Descartes à la cour de la reine Christine de Suède, tableau de Nils Forsberg, 1884 | enchaîné 10] On connaît aussi ma phrase : « Je pense, donc je suis. » En 1649, la reine Christine de Suède m'a invité à Stockholm, pour que je lui donne des leçons à cinq heures du matin, dans le froid de l'hiver. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Rene_Descartes_monument_in_the_Adolf_Fredriks_Kyrka_Stockholm_2.jpg/1280px-Rene_Descartes_monument_in_the_Adolf_Fredriks_Kyrka_Stockholm_2.jpg | Le monument à Descartes, église Adolf-Frédéric, Stockholm | enchaîné 10] Je suis tombé malade, et je suis mort à Stockholm, quelques mois après mon arrivée. [retour | 5]"
+  "texte": "Je m'appelle René Descartes. Je suis né en 1596 en Touraine, dans un village qui porte aujourd'hui mon nom. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Maison_de_Ren%C3%A9_DESCARTES_-_Jean-Charles_GUILLO.JPG/1280px-Maison_de_Ren%C3%A9_DESCARTES_-_Jean-Charles_GUILLO.JPG | La maison natale de Descartes, dans la ville de Descartes, en Indre-et-Loire | 5] Ma mère est morte quand j'avais un an. Mon père m'a envoyé au collège des jésuites de La Flèche. J'y ai aimé par-dessus tout les mathématiques, parce que leurs raisonnements sont sûrs. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Page_de_titre_de_la_premi%C3%A8re_%C3%A9dition_du_discours_de_la_m%C3%A9thode.jpg/1280px-Page_de_titre_de_la_premi%C3%A8re_%C3%A9dition_du_discours_de_la_m%C3%A9thode.jpg | Le Discours de la méthode, 1637 | enchaîné 10] Après des études de droit, j'ai voyagé, et j'ai même été soldat. Puis je me suis installé en Hollande, où j'ai pu travailler en paix pendant plus de vingt ans. En 1637, j'ai publié le *Discours de la méthode*. J'y explique comment bien raisonner : douter de ce qui n'est pas certain, découper chaque difficulté en petits morceaux, et avancer du plus simple au plus compliqué. [image: https://upload.wikimedia.org/wikipedia/commons/6/6d/Page9-Descartes_La_G%C3%A9om%C3%A9trie.jpg | Une page de La Géométrie de Descartes, 1637 : on y voit les lettres x, y et z | enchaîné 10] Avec ce livre, j'ai publié *La Géométrie*. J'y ai noté les nombres inconnus avec les dernières lettres de l'alphabet, x, y et z, et les nombres connus avec les premières, a, b et c. J'ai aussi écrit les puissances comme aujourd'hui : x au carré, x au cube. On peut ainsi calculer avec des lettres comme avec des nombres. [image: https://upload.wikimedia.org/wikipedia/commons/0/0c/DescartesLaGeometrieIntroPage.jpg | La première page de La Géométrie, 1637 | enchaîné 10] Surtout, j'ai relié les nombres et les figures : un point peut être repéré par deux nombres, et une ligne peut être décrite par un calcul. C'est pourquoi on parle aujourd'hui de repère cartésien, d'après mon nom. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Dispute_of_Queen_Cristina_Vasa_and_Rene_Descartes.png/1280px-Dispute_of_Queen_Cristina_Vasa_and_Rene_Descartes.png | Descartes à la cour de la reine Christine de Suède, tableau de Nils Forsberg, 1884 | enchaîné 10] On connaît aussi ma phrase : « Je pense, donc je suis. » En 1649, la reine Christine de Suède m'a invité à Stockholm, pour que je lui donne des leçons à cinq heures du matin, dans le froid de l'hiver. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Rene_Descartes_monument_in_the_Adolf_Fredriks_Kyrka_Stockholm_2.jpg/1280px-Rene_Descartes_monument_in_the_Adolf_Fredriks_Kyrka_Stockholm_2.jpg | Le monument à Descartes, église Adolf-Frédéric, Stockholm | enchaîné 10] Je suis tombé malade, et je suis mort à Stockholm, quelques mois après mon arrivée. [retour | 5]",
+  "realisations": [
+   {
+    "rid": "ecran",
+    "nom": "L'écran",
+    "titre": "Je suis l'écran",
+    "dates": "XXe – XXIe siècle",
+    "voix": "homme",
+    "portrait": {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/LCD_subpixels.jpg/1280px-LCD_subpixels.jpg",
+     "leg": "Les petits points de couleur d'un écran, vus de très près"
+    },
+    "texte": "Je suis l'écran : celui de la télévision, de l'ordinateur, du téléphone. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Television_set_from_the_early_1950s.jpg/1280px-Television_set_from_the_early_1950s.jpg | Un poste de télévision des années 1950 | 5] Dans les années 1950, je suis entré dans les maisons, en noir et blanc, dans une grosse caisse de bois. [image: https://upload.wikimedia.org/wikipedia/commons/a/ae/Real_2-space_as_square_grid.png | Un quadrillage : chaque case est repérée par deux nombres | enchaîné 10] Si vous me regardez de très près, vous verrez que je suis fait de millions de petits points, rangés en lignes et en colonnes : les pixels. Chaque pixel est repéré par deux nombres, son numéro de colonne et son numéro de ligne, exactement comme un point dans le repère de René Descartes. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/LCD_subpixels.jpg/1280px-LCD_subpixels.jpg | Les pixels rouges, verts et bleus d'un écran | enchaîné 10] Chaque pixel est lui-même fait de trois minuscules lumières : une rouge, une verte, une bleue. En les mélangeant, je fabrique toutes les couleurs. Un ordinateur me dit, pour chaque couple de nombres, quelle couleur allumer : c'est ainsi que naissent les images, les films et les jeux vidéo. [retour | 5]",
+    "questions": [
+     {
+      "q": "Comment repère-t-on un pixel sur un écran ?",
+      "r": "par deux nombres : sa colonne et sa ligne",
+      "f": [
+       "par une seule lettre",
+       "par sa couleur seulement"
+      ],
+      "e": "Par <strong>deux nombres</strong>, comme un point dans un repère."
+     },
+     {
+      "q": "Quelles sont les trois couleurs de lumière d'un pixel ?",
+      "r": "rouge, vert et bleu",
+      "f": [
+       "jaune, rouge et noir",
+       "blanc, gris et noir"
+      ],
+      "e": "<strong>Rouge, vert, bleu</strong> : mélangées, elles font toutes les couleurs."
+     }
+    ]
+   }
+  ]
  },
  {
   "niveau": "6e – 5e",
@@ -5899,7 +6207,41 @@ const SAVANTS = [
    "src": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Florence_Nightingale_%28H_Hering_NPG_x82368%29.jpg",
    "leg": "Florence Nightingale, photographie de Henry Hering, vers 1860"
   },
-  "texte": "Je m'appelle Florence Nightingale. Je suis née en 1820 à Florence, en Italie : mes parents anglais, qui voyageaient, m'ont donné le nom de cette ville. [image: https://upload.wikimedia.org/wikipedia/commons/a/a1/Embley_Park.jpg | Embley Park, la maison de famille de Florence Nightingale, en Angleterre | 5] J'ai grandi en Angleterre, dans une famille riche. Mon père m'a appris lui-même les mathématiques, que j'adorais. Mais je voulais être utile : je voulais devenir infirmière, un métier très mal vu pour une jeune fille de mon milieu. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Nightingale_receiving_the_Wounded_at_Scutari_by_Jerry_BarrettFXD.jpg/1280px-Nightingale_receiving_the_Wounded_at_Scutari_by_Jerry_BarrettFXD.jpg | Florence Nightingale reçoit les blessés à Scutari, tableau de Jerry Barrett | enchaîné 10] En 1854, pendant la guerre de Crimée, je suis partie avec trente-huit infirmières soigner les soldats anglais, dans un grand hôpital près de Constantinople. C'était terrible : les malades étaient entassés, sans eau propre, au milieu de la saleté. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Crimean_War%3B_Florence_Nightingale_at_Scutari_Hospital%2C_1856%2C_Wellcome_V0015400.jpg/1280px-Crimean_War%3B_Florence_Nightingale_at_Scutari_Hospital%2C_1856%2C_Wellcome_V0015400.jpg | Florence Nightingale à l'hôpital de Scutari, 1856 | enchaîné 10] La nuit, je passais voir les malades avec une lampe : les soldats m'ont surnommée « la dame à la lampe ». J'ai fait nettoyer l'hôpital, laver le linge et améliorer la nourriture. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Nightingale-mortality.jpg/1280px-Nightingale-mortality.jpg | Le diagramme de Florence Nightingale, 1858 : chaque part représente un mois | enchaîné 10] Surtout, j'ai compté. Mois après mois, j'ai noté le nombre de soldats morts, et la cause de chaque mort. Les chiffres étaient clairs : beaucoup plus de soldats mouraient de maladies dues à la saleté que de leurs blessures ! [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Diagram_of_the_Causes_of_Mortality_in_the_Army_in_the_East._%28IA_dr_diagram-of-the-causes-of-mortality-in-the-army-in-the-east-10563002%29.jpg/1280px-Diagram_of_the_Causes_of_Mortality_in_the_Army_in_the_East._%28IA_dr_diagram-of-the-causes-of-mortality-in-the-army-in-the-east-10563002%29.jpg | Le diagramme des causes de mortalité dans l'armée d'Orient, par Florence Nightingale | enchaîné 10] Pour convaincre les ministres, j'ai dessiné un graphique en forme de fleur : chaque part représente un mois, et sa taille montre le nombre de morts. Un dessin se comprend plus vite qu'un tableau de nombres. En 1858, je suis devenue la première femme membre de la Société royale de statistique. [image: https://upload.wikimedia.org/wikipedia/commons/2/29/Florence_Nightingale_monument_London.jpg | La statue de Florence Nightingale, à Londres | enchaîné 10] J'ai ensuite fondé à Londres une école d'infirmières, et mes idées sur l'hygiène ont sauvé des milliers de vies. Je suis morte à Londres, à quatre-vingt-dix ans. [retour | 5]"
+  "texte": "Je m'appelle Florence Nightingale. Je suis née en 1820 à Florence, en Italie : mes parents anglais, qui voyageaient, m'ont donné le nom de cette ville. [image: https://upload.wikimedia.org/wikipedia/commons/a/a1/Embley_Park.jpg | Embley Park, la maison de famille de Florence Nightingale, en Angleterre | 5] J'ai grandi en Angleterre, dans une famille riche. Mon père m'a appris lui-même les mathématiques, que j'adorais. Mais je voulais être utile : je voulais devenir infirmière, un métier très mal vu pour une jeune fille de mon milieu. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Nightingale_receiving_the_Wounded_at_Scutari_by_Jerry_BarrettFXD.jpg/1280px-Nightingale_receiving_the_Wounded_at_Scutari_by_Jerry_BarrettFXD.jpg | Florence Nightingale reçoit les blessés à Scutari, tableau de Jerry Barrett | enchaîné 10] En 1854, pendant la guerre de Crimée, je suis partie avec trente-huit infirmières soigner les soldats anglais, dans un grand hôpital près de Constantinople. C'était terrible : les malades étaient entassés, sans eau propre, au milieu de la saleté. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Crimean_War%3B_Florence_Nightingale_at_Scutari_Hospital%2C_1856%2C_Wellcome_V0015400.jpg/1280px-Crimean_War%3B_Florence_Nightingale_at_Scutari_Hospital%2C_1856%2C_Wellcome_V0015400.jpg | Florence Nightingale à l'hôpital de Scutari, 1856 | enchaîné 10] La nuit, je passais voir les malades avec une lampe : les soldats m'ont surnommée « la dame à la lampe ». J'ai fait nettoyer l'hôpital, laver le linge et améliorer la nourriture. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Nightingale-mortality.jpg/1280px-Nightingale-mortality.jpg | Le diagramme de Florence Nightingale, 1858 : chaque part représente un mois | enchaîné 10] Surtout, j'ai compté. Mois après mois, j'ai noté le nombre de soldats morts, et la cause de chaque mort. Les chiffres étaient clairs : beaucoup plus de soldats mouraient de maladies dues à la saleté que de leurs blessures ! [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Diagram_of_the_Causes_of_Mortality_in_the_Army_in_the_East._%28IA_dr_diagram-of-the-causes-of-mortality-in-the-army-in-the-east-10563002%29.jpg/1280px-Diagram_of_the_Causes_of_Mortality_in_the_Army_in_the_East._%28IA_dr_diagram-of-the-causes-of-mortality-in-the-army-in-the-east-10563002%29.jpg | Le diagramme des causes de mortalité dans l'armée d'Orient, par Florence Nightingale | enchaîné 10] Pour convaincre les ministres, j'ai dessiné un graphique en forme de fleur : chaque part représente un mois, et sa taille montre le nombre de morts. Un dessin se comprend plus vite qu'un tableau de nombres. En 1858, je suis devenue la première femme membre de la Société royale de statistique. [image: https://upload.wikimedia.org/wikipedia/commons/2/29/Florence_Nightingale_monument_London.jpg | La statue de Florence Nightingale, à Londres | enchaîné 10] J'ai ensuite fondé à Londres une école d'infirmières, et mes idées sur l'hygiène ont sauvé des milliers de vies. Je suis morte à Londres, à quatre-vingt-dix ans. [retour | 5]",
+  "realisations": [
+   {
+    "rid": "hopital",
+    "nom": "L'hôpital moderne",
+    "titre": "Je suis l'hôpital moderne",
+    "dates": "depuis 1860",
+    "voix": "femme",
+    "portrait": {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/%22Florence_Nightingale%22_ward%2C_St._Thomas%27s_Hospital_Wellcome_L0014151.jpg/1280px-%22Florence_Nightingale%22_ward%2C_St._Thomas%27s_Hospital_Wellcome_L0014151.jpg",
+     "leg": "Une salle Florence Nightingale à l'hôpital Saint-Thomas, à Londres"
+    },
+    "texte": "Je suis l'hôpital moderne, propre, aéré, où l'on soigne avec des infirmières formées. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/%27One_of_the_wards_in_the_hospital_at_Scutari%27._Wellcome_M0007724_-_restoration%2C_cropped.jpg/1280px-%27One_of_the_wards_in_the_hospital_at_Scutari%27._Wellcome_M0007724_-_restoration%2C_cropped.jpg | Une salle de l'hôpital de Scutari, pendant la guerre de Crimée | 5] Avant Florence Nightingale, les hôpitaux étaient souvent sales et mal aérés. Beaucoup de malades mouraient de maladies attrapées à l'hôpital même. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Diagram_of_the_Causes_of_Mortality_in_the_Army_in_the_East._%28IA_dr_diagram-of-the-causes-of-mortality-in-the-army-in-the-east-10563002%29.jpg/1280px-Diagram_of_the_Causes_of_Mortality_in_the_Army_in_the_East._%28IA_dr_diagram-of-the-causes-of-mortality-in-the-army-in-the-east-10563002%29.jpg | Le diagramme de Florence Nightingale sur les causes de mortalité dans l'armée, 1858 | enchaîné 10] Avec ses diagrammes, Florence Nightingale a montré que l'hygiène sauvait des vies. Les médecins et les gouvernements ont été convaincus : on a construit des salles plus claires et plus aérées, avec de l'eau propre. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/%22Florence_Nightingale%22_ward%2C_St._Thomas%27s_Hospital_Wellcome_L0014151.jpg/1280px-%22Florence_Nightingale%22_ward%2C_St._Thomas%27s_Hospital_Wellcome_L0014151.jpg | Une salle de l'hôpital Saint-Thomas, à Londres | enchaîné 10] En 1860, elle a ouvert à Londres l'une des premières écoles d'infirmières. Les infirmières sont devenues des professionnelles formées. Aujourd'hui, le jour de son anniversaire, le 12 mai, est la Journée internationale des infirmières. Et dans les hôpitaux, on compte encore tout, avec des statistiques, pour soigner mieux. [retour | 5]",
+    "questions": [
+     {
+      "q": "Qu'a montré Florence Nightingale avec ses diagrammes ?",
+      "r": "que l'hygiène sauvait des vies",
+      "f": [
+       "que les hôpitaux coûtaient trop cher",
+       "que les soldats mangeaient mal"
+      ],
+      "e": "Elle a montré que <strong>l'hygiène</strong> sauvait des vies."
+     },
+     {
+      "q": "Quel jour est la Journée internationale des infirmières ?",
+      "r": "le 12 mai, son anniversaire",
+      "f": [
+       "le 1er janvier",
+       "le 14 juillet"
+      ],
+      "e": "Le <strong>12 mai</strong>, jour de naissance de Florence Nightingale."
+     }
+    ]
+   }
+  ]
  },
  {
   "niveau": "4e – 3e",

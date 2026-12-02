@@ -1,4 +1,4 @@
-/* MNEMOSCIENCES v25 — app.js (assemblé) */
+/* MNEMOSCIENCES v27 — app.js (assemblé) */
 /* ============================================================
    MNEMOSCIENCES — programme de l'application
    Les sciences à travers la mémoire, du CE1 à la 3e.
@@ -33,8 +33,10 @@
    v22 : les diaporamas des savants du CM (Gerbert, Stevin, Ératosthène, Archimède / Copernic, Galilée, Harvey, Volta) entrent dans la progression, avec leurs questions. 
    v23 : la calculatrice apparaît aussi pour écrire une heure (partout où il y a le pavé de chiffres). 
    v24 : diaporamas des savants de 6e – 5e, répartis dans les trois domaines (Ibn al-Haytham, Lavoisier / Hooke, Darwin / Wegener). 
-   v25 : diaporamas des savants de 4e – 3e (Newton, Mendeleïev, Marie Curie, Faraday / Mendel, Jenner / Einstein) et leurs réalisations qui parlent à la première personne (le satellite, le gallium, la radiothérapie, la centrale électrique, le blé moderne, l'éradication de la variole, le GPS). */
-const APP_VERSION = 'v25';
+   v25 : diaporamas des savants de 4e – 3e (Newton, Mendeleïev, Marie Curie, Faraday / Mendel, Jenner / Einstein) et leurs réalisations qui parlent à la première personne (le satellite, le gallium, la radiothérapie, la centrale électrique, le blé moderne, l'éradication de la variole, le GPS). 
+   v26 : les réalisations des savants du CE à la 5e : la pasteurisation (Pasteur), la batterie (Volta), le télescope spatial (Galilée), l'appareil photo (Ibn al-Haytham), le recyclage (Lavoisier), le microscope électronique (Leeuwenhoek), le paratonnerre (Franklin), la transfusion sanguine (Harvey). 
+   v27 : Anders Celsius et le thermomètre, au CE après « Les changements d'état de l'eau » (la matière du CE a enfin son savant). */
+const APP_VERSION = 'v27';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -5358,6 +5360,40 @@ const SAVANTS = [
   "cours": [
    0,
    3
+  ],
+  "realisations": [
+   {
+    "rid": "microscope",
+    "nom": "Le microscope électronique",
+    "titre": "Je suis le microscope électronique",
+    "dates": "depuis 1931",
+    "voix": "homme",
+    "portrait": {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Misc_pollen_colorized.jpg",
+     "leg": "Des grains de pollen vus au microscope électronique (couleurs ajoutées)"
+    },
+    "texte": "Je suis le microscope électronique. Je vois des choses mille fois plus petites que ce que voyait Leeuwenhoek. [image: https://upload.wikimedia.org/wikipedia/commons/d/de/Leeuwenhoek_Microscope.png | Un microscope de Leeuwenhoek | 5] Antoni van Leeuwenhoek grossissait les choses environ deux cent cinquante fois, avec une seule petite lentille de verre. Il a vu les bactéries. Mais avec la lumière, on ne peut pas voir plus petit qu'environ un millième de millimètre. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Ernst_Ruska_Electron_Microscope_-_Deutsches_Museum_-_Munich.jpg/1280px-Ernst_Ruska_Electron_Microscope_-_Deutsches_Museum_-_Munich.jpg | L'un des premiers microscopes électroniques d'Ernst Ruska, au Deutsches Museum de Munich | enchaîné 10] En 1931, en Allemagne, Ernst Ruska et Max Knoll ont eu l'idée de remplacer la lumière par des électrons, de minuscules grains d'électricité. Je suis né ainsi. Aujourd'hui, je peux grossir plus d'un million de fois. [image: https://upload.wikimedia.org/wikipedia/commons/2/2a/Misc_pollen_colorized.jpg | Des grains de pollen de fleurs, au microscope électronique | enchaîné 10] Grâce à moi, on a vu pour la première fois les virus, bien plus petits que les bactéries. On peut même apercevoir des atomes. Je sers aux médecins, aux biologistes et aux fabricants de puces électroniques. [retour | 5]",
+    "questions": [
+     {
+      "q": "Par quoi le microscope électronique remplace-t-il la lumière ?",
+      "r": "par des électrons",
+      "f": [
+       "par du son",
+       "par de la chaleur"
+      ],
+      "e": "Il utilise des <strong>électrons</strong> au lieu de la lumière."
+     },
+     {
+      "q": "Quels êtres a-t-on vus pour la première fois au microscope électronique ?",
+      "r": "les virus",
+      "f": [
+       "les éléphants",
+       "les poissons"
+      ],
+      "e": "Les <strong>virus</strong>, bien plus petits que les bactéries."
+     }
+    ]
+   }
   ]
  },
  {
@@ -5494,6 +5530,40 @@ const SAVANTS = [
   "cours": [
    1,
    2
+  ],
+  "realisations": [
+   {
+    "rid": "paratonnerre",
+    "nom": "Le paratonnerre",
+    "titre": "Je suis le paratonnerre",
+    "dates": "depuis 1752",
+    "voix": "homme",
+    "portrait": {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Lightning_striking_the_Eiffel_Tower_-_NOAA.jpg",
+     "leg": "La foudre tombe sur la tour Eiffel, le 3 juin 1902"
+    },
+    "texte": "Je suis le paratonnerre. Je suis une simple tige de métal, mais je protège les maisons, les églises et les tours. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Franklin%27s_Experiment%2C_June_1752_Demonstrating_the_identity_of_Lightning_and_Electricity%2C_from_which_he_invented_the_Lightning_Rod_MET_DP-21537-001.jpg/1280px-Franklin%27s_Experiment%2C_June_1752_Demonstrating_the_identity_of_Lightning_and_Electricity%2C_from_which_he_invented_the_Lightning_Rod_MET_DP-21537-001.jpg | L'expérience du cerf-volant de Benjamin Franklin, en 1752, gravure du XIXe siècle | 5] Benjamin Franklin a compris que la foudre est de l'électricité. Il a eu l'idée de placer en haut des bâtiments une pointe de métal, reliée au sol par un câble. Quand la foudre tombe, elle passe par moi et s'enfonce dans la terre, sans mettre le feu à la maison. [image: https://upload.wikimedia.org/wikipedia/commons/d/d7/Lightning_striking_the_Eiffel_Tower_-_NOAA.jpg | La foudre tombe sur la tour Eiffel, en 1902 | enchaîné 10] La tour Eiffel est souvent frappée par la foudre. Grâce aux paratonnerres et à sa structure en fer reliée au sol, elle n'est jamais abîmée. [image: https://upload.wikimedia.org/wikipedia/commons/5/52/Lightning_rod_and_its_shadow.JPG | Un paratonnerre au sommet d'un immeuble | enchaîné 10] Sur la Terre, la foudre tombe des dizaines de fois chaque seconde. Aujourd'hui, je protège les immeubles, les éoliennes et les clochers. Et les avions, frappés eux aussi, laissent passer la foudre par leur coque de métal. [retour | 5]",
+    "questions": [
+     {
+      "q": "Que fait un paratonnerre quand la foudre tombe ?",
+      "r": "il la conduit sans danger jusqu'au sol",
+      "f": [
+       "il la renvoie vers le ciel",
+       "il l'éteint avec de l'eau"
+      ],
+      "e": "La foudre passe par la tige et le câble, puis <strong>s'enfonce dans le sol</strong>."
+     },
+     {
+      "q": "Qui a inventé le paratonnerre ?",
+      "r": "Benjamin Franklin",
+      "f": [
+       "Alessandro Volta",
+       "Isaac Newton"
+      ],
+      "e": "<strong>Benjamin Franklin</strong>, en 1752."
+     }
+    ]
+   }
   ]
  },
  {
@@ -5562,7 +5632,109 @@ const SAVANTS = [
   "cours": [
    1,
    3
+  ],
+  "realisations": [
+   {
+    "rid": "pasteurisation",
+    "nom": "La pasteurisation",
+    "titre": "Je suis la pasteurisation",
+    "dates": "depuis 1865",
+    "voix": "femme",
+    "portrait": {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Pasteurized_milk_-Japan.jpg",
+     "leg": "Une bouteille de lait pasteurisé"
+    },
+    "texte": "Je suis la pasteurisation. Grâce à moi, le lait que vous buvez ne vous rend pas malade. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Ballons_mus%C3%A9e_Pasteur.jpg/1280px-Ballons_mus%C3%A9e_Pasteur.jpg | Les ballons à col de cygne de Louis Pasteur, au musée Pasteur | 5] Louis Pasteur a montré que de minuscules êtres vivants, les microbes, font tourner le vin, la bière et le lait. Pour les détruire, il a eu une idée simple : chauffer le liquide, sans le faire bouillir, puis le refroidir vite. On m'a donné son nom. [image: https://upload.wikimedia.org/wikipedia/commons/9/98/Milk_pasteurizing_plant%2C_Montreal%2C_1933.jpg | Une usine de pasteurisation du lait, à Montréal, en 1933 | enchaîné 10] À la fin du XIXe siècle, on a commencé à pasteuriser le lait dans de grandes usines. Les maladies transmises par le lait, qui tuaient beaucoup de jeunes enfants, ont fortement reculé. [image: https://upload.wikimedia.org/wikipedia/commons/0/01/Milk-bottle.jpg | Une bouteille de lait | enchaîné 10] Aujourd'hui, on chauffe le lait à soixante-douze degrés pendant quinze secondes. Et je protège aussi les jus de fruits, les soupes et bien d'autres aliments. [retour | 5]",
+    "questions": [
+     {
+      "q": "Que fait la pasteurisation ?",
+      "r": "elle détruit les microbes en chauffant l'aliment",
+      "f": [
+       "elle rend le lait sucré",
+       "elle refroidit le lait pour toujours"
+      ],
+      "e": "On <strong>chauffe</strong> l'aliment pour détruire les microbes, puis on le refroidit."
+     },
+     {
+      "q": "La pasteurisation porte le nom de…",
+      "r": "Louis Pasteur",
+      "f": [
+       "Marie Curie",
+       "Edward Jenner"
+      ],
+      "e": "Elle porte le nom de <strong>Louis Pasteur</strong>."
+     }
+    ]
+   }
   ]
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Anders Celsius",
+  "dates": "1701 – 1744",
+  "domaine": "Température, astronomie",
+  "retenir": "A créé en 1742 l'échelle de température en cent degrés, entre la glace qui fond et l'eau qui bout.",
+  "voix": "homme",
+  "id": "celsius",
+  "partie": "matiere",
+  "apres": "ce-eau",
+  "titre": "Anders Celsius et le thermomètre",
+  "questions": [
+   {
+    "q": "À quelle température la glace fond-elle ?",
+    "r": "0 °C",
+    "f": [
+     "100 °C",
+     "10 °C"
+    ],
+    "e": "La glace fond à <strong>0 °C</strong>."
+   },
+   {
+    "q": "À quelle température l'eau bout-elle ?",
+    "r": "100 °C",
+    "f": [
+     "0 °C",
+     "50 °C"
+    ],
+    "e": "L'eau bout à <strong>100 °C</strong>."
+   },
+   {
+    "q": "Quand l'eau bout, elle se transforme en…",
+    "r": "vapeur",
+    "f": [
+     "glace",
+     "sable"
+    ],
+    "e": "L'eau qui bout devient de la <strong>vapeur</strong>."
+   },
+   {
+    "q": "Dans l'échelle de Celsius au début, l'eau qui bout était à…",
+    "r": "0 degré",
+    "f": [
+     "100 degrés",
+     "1 000 degrés"
+    ],
+    "e": "Au début, c'était <strong>à l'envers</strong> : 0 pour l'eau qui bout !"
+   },
+   {
+    "q": "Dans quel pays vivait Anders Celsius ?",
+    "r": "en Suède",
+    "f": [
+     "en Italie",
+     "en Espagne"
+    ],
+    "e": "Il vivait <strong>en Suède</strong>, à Uppsala."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ],
+  "portrait": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Anders-Celsius.jpeg/1280px-Anders-Celsius.jpeg",
+   "leg": "Anders Celsius, portrait d'Olof Arenius"
+  },
+  "texte": "Je m'appelle Anders Celsius. Je suis né en Suède, à Uppsala, en 1701. [image: https://upload.wikimedia.org/wikipedia/commons/3/32/UppsalaCelsiusObservatory_Busser.jpg | L'observatoire de Celsius, à Uppsala, gravure ancienne | 5] Je suis devenu professeur d'astronomie dans ma ville, et j'y ai fait construire un observatoire pour regarder les étoiles. [image: https://upload.wikimedia.org/wikipedia/commons/a/ac/Maupertuis_map.jpg | La carte de l'expédition en Laponie, à laquelle Celsius a participé | enchaîné 10] Je suis parti avec des savants français tout au nord de la Suède, en Laponie, pour mesurer la forme de la Terre. Nous avons montré qu'elle est un peu aplatie aux pôles. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Melting_ice_thermometer.jpg/1280px-Melting_ice_thermometer.jpg | Un thermomètre dans de la glace qui fond : il indique zéro degré | enchaîné 10] En 1742, j'ai proposé une façon simple de mesurer la température. J'ai choisi deux repères faciles à retrouver : la glace qui fond, et l'eau qui bout. Entre les deux, j'ai partagé le thermomètre en cent petits degrés. [image: https://upload.wikimedia.org/wikipedia/commons/8/8e/Water_boiling_in_a_pot_on_a_stove.jpg | De l'eau qui bout dans une casserole : cent degrés | enchaîné 10] Dans mon échelle, l'eau qui bout était à zéro, et la glace à cent ! Après ma mort, d'autres savants l'ont retournée. Aujourd'hui, la glace fond à zéro degré, et l'eau bout à cent degrés. Je suis mort à Uppsala en 1744. Quand on dit qu'il fait vingt degrés, on parle en degrés Celsius. [retour | 5]"
  },
  {
   "niveau": "CM1 – CM2",
@@ -5698,6 +5870,40 @@ const SAVANTS = [
   "cours": [
    1,
    3
+  ],
+  "realisations": [
+   {
+    "rid": "telescopespatial",
+    "nom": "Le télescope spatial",
+    "titre": "Je suis le télescope spatial",
+    "dates": "depuis 1990",
+    "voix": "homme",
+    "portrait": {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Hubble_Space_Telescope_over_Earth_%28during_the_STS-109_mission%29.jpg/1280px-Hubble_Space_Telescope_over_Earth_%28during_the_STS-109_mission%29.jpg",
+     "leg": "Le télescope spatial Hubble, au-dessus de la Terre"
+    },
+    "texte": "Je suis le télescope spatial. Je regarde l'Univers depuis l'espace, au-dessus des nuages et de l'air qui trouble la vue. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Galilei_telescopes%2C_Museo_Galileo%2C_Florence%2C_Inv._242%2C_2428%2C_224088.jpg/1280px-Galilei_telescopes%2C_Museo_Galileo%2C_Florence%2C_Inv._242%2C_2428%2C_224088.jpg | Les lunettes de Galilée, au musée Galilée de Florence | 5] Mon ancêtre, c'est la petite lunette de Galilée. En 1610, avec elle, il a découvert les satellites de Jupiter et les montagnes de la Lune. Après lui, les astronomes ont construit des instruments de plus en plus grands. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Hubble_Space_Telescope_over_Earth_%28during_the_STS-109_mission%29.jpg/1280px-Hubble_Space_Telescope_over_Earth_%28during_the_STS-109_mission%29.jpg | Le télescope spatial Hubble, en orbite autour de la Terre | enchaîné 10] En 1990, on a envoyé dans l'espace le télescope Hubble, grand comme un autobus. Pendant plus de trente ans, il a photographié des galaxies lointaines et aidé à mesurer l'âge de l'Univers. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/James_Webb_Primary_Mirror.jpg/1280px-James_Webb_Primary_Mirror.jpg | Le grand miroir doré du télescope James Webb, en préparation | enchaîné 10] En 2021, son successeur, le télescope James Webb, est parti encore plus loin, à un million et demi de kilomètres de la Terre. Son miroir doré mesure six mètres et demi. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Carina_Nebula_field_JWST_NIRCam.jpg/1280px-Carina_Nebula_field_JWST_NIRCam.jpg | La nébuleuse de la Carène, photographiée par le télescope James Webb | enchaîné 10] Aujourd'hui, je vois des étoiles en train de naître et des galaxies nées peu après le début de l'Univers. Galilée n'aurait jamais imaginé de telles images. [retour | 5]",
+    "questions": [
+     {
+      "q": "Pourquoi place-t-on un télescope dans l'espace ?",
+      "r": "pour voir sans l'air qui trouble la vue",
+      "f": [
+       "pour qu'il soit plus près du Soleil",
+       "parce qu'il n'y a pas de place sur Terre"
+      ],
+      "e": "Au-dessus de <strong>l'atmosphère</strong>, les images sont bien plus nettes."
+     },
+     {
+      "q": "Quel est le nom du célèbre télescope spatial lancé en 1990 ?",
+      "r": "Hubble",
+      "f": [
+       "Spoutnik",
+       "Apollo"
+      ],
+      "e": "C'est le télescope <strong>Hubble</strong>."
+     }
+    ]
+   }
   ]
  },
  {
@@ -5766,7 +5972,41 @@ const SAVANTS = [
    "src": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Unknown_artist_-_William_Harvey_%281578%E2%80%931657%29_-_X183_-_Royal_College_of_Physicians.jpg",
    "leg": "William Harvey, portrait anonyme, vers 1650, Collège royal des médecins, Londres"
   },
-  "texte": "Je m'appelle William Harvey. Je suis né en 1578 à Folkestone, en Angleterre, au bord de la mer. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/William_Harvey_statue_in_Folkestone.jpg/1280px-William_Harvey_statue_in_Folkestone.jpg | La statue de William Harvey à Folkestone | 5] J'étais l'aîné de sept garçons. J'ai étudié à l'université de Cambridge. Puis je suis parti en Italie, à Padoue, où l'on enseignait la meilleure médecine d'Europe. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Padua_anatomical_theatre._Wellcome_M0015500.jpg/1280px-Padua_anatomical_theatre._Wellcome_M0015500.jpg | Le théâtre d'anatomie de l'université de Padoue | enchaîné 10] Dans ce théâtre, les étudiants regardaient leur professeur étudier l'intérieur du corps humain. Mon maître m'a montré que les veines ont de petites valves, comme des clapets. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Fotoreproductie_van_William_Harvey_demonstrating_to_Charles_I_the_circulation_of_the_blood_from_the_heart_of_a_deer_door_Robert_Hannah%2C_RP-F-2001-7-905-3.jpg/1280px-Fotoreproductie_van_William_Harvey_demonstrating_to_Charles_I_the_circulation_of_the_blood_from_the_heart_of_a_deer_door_Robert_Hannah%2C_RP-F-2001-7-905-3.jpg | William Harvey montre au roi Charles Ier le cœur d'une biche, d'après un tableau de Robert Hannah | enchaîné 10] Revenu à Londres, je suis devenu médecin à l'hôpital, puis médecin des rois Jacques Ier et Charles Ier. J'ai observé le cœur de très nombreux animaux, et j'en ai même montré un au roi. [image: https://upload.wikimedia.org/wikipedia/commons/d/d2/Title_page%2C_Harvey%2C_Exercitatio_anatomica%2C_1628_Wellcome_L0000182.jpg | Le livre de Harvey sur le mouvement du cœur et du sang, 1628 | enchaîné 10] À mon époque, on pensait que le foie fabriquait sans cesse du sang, et que ce sang se perdait dans le corps. En 1628, j'ai publié un livre qui montrait le contraire : le cœur est une pompe, et le sang circule. Il part du cœur par les artères, et il y revient par les veines. C'est la circulation du sang. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/William_Harvey_%281578-1657%29_Venenbild.jpg/1280px-William_Harvey_%281578-1657%29_Venenbild.jpg | Une expérience de Harvey : le bras serré par un lien, les veines gonflées | enchaîné 10] Une de mes preuves était simple : on serre le bras avec un lien. Les veines gonflent entre le lien et la main : le sang y remonte vers le cœur, et les valves l'empêchent de redescendre. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Royal_College_of_Physicians_-_bust_of_William_Harvey.jpg/1280px-Royal_College_of_Physicians_-_bust_of_William_Harvey.jpg | Le buste de William Harvey, Collège royal des médecins, Londres | enchaîné 10] J'ai aussi calculé la quantité de sang que le cœur pousse à chaque battement. En une heure, cela fait bien plus que le poids d'un homme ! Le foie ne pourrait jamais fabriquer autant de sang : c'est donc toujours le même sang qui tourne. Beaucoup de médecins se sont moqués de moi, mais peu à peu, ils ont reconnu que j'avais raison. Je suis mort près de Londres, à soixante-dix-neuf ans. [retour | 5]"
+  "texte": "Je m'appelle William Harvey. Je suis né en 1578 à Folkestone, en Angleterre, au bord de la mer. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/William_Harvey_statue_in_Folkestone.jpg/1280px-William_Harvey_statue_in_Folkestone.jpg | La statue de William Harvey à Folkestone | 5] J'étais l'aîné de sept garçons. J'ai étudié à l'université de Cambridge. Puis je suis parti en Italie, à Padoue, où l'on enseignait la meilleure médecine d'Europe. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Padua_anatomical_theatre._Wellcome_M0015500.jpg/1280px-Padua_anatomical_theatre._Wellcome_M0015500.jpg | Le théâtre d'anatomie de l'université de Padoue | enchaîné 10] Dans ce théâtre, les étudiants regardaient leur professeur étudier l'intérieur du corps humain. Mon maître m'a montré que les veines ont de petites valves, comme des clapets. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Fotoreproductie_van_William_Harvey_demonstrating_to_Charles_I_the_circulation_of_the_blood_from_the_heart_of_a_deer_door_Robert_Hannah%2C_RP-F-2001-7-905-3.jpg/1280px-Fotoreproductie_van_William_Harvey_demonstrating_to_Charles_I_the_circulation_of_the_blood_from_the_heart_of_a_deer_door_Robert_Hannah%2C_RP-F-2001-7-905-3.jpg | William Harvey montre au roi Charles Ier le cœur d'une biche, d'après un tableau de Robert Hannah | enchaîné 10] Revenu à Londres, je suis devenu médecin à l'hôpital, puis médecin des rois Jacques Ier et Charles Ier. J'ai observé le cœur de très nombreux animaux, et j'en ai même montré un au roi. [image: https://upload.wikimedia.org/wikipedia/commons/d/d2/Title_page%2C_Harvey%2C_Exercitatio_anatomica%2C_1628_Wellcome_L0000182.jpg | Le livre de Harvey sur le mouvement du cœur et du sang, 1628 | enchaîné 10] À mon époque, on pensait que le foie fabriquait sans cesse du sang, et que ce sang se perdait dans le corps. En 1628, j'ai publié un livre qui montrait le contraire : le cœur est une pompe, et le sang circule. Il part du cœur par les artères, et il y revient par les veines. C'est la circulation du sang. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/William_Harvey_%281578-1657%29_Venenbild.jpg/1280px-William_Harvey_%281578-1657%29_Venenbild.jpg | Une expérience de Harvey : le bras serré par un lien, les veines gonflées | enchaîné 10] Une de mes preuves était simple : on serre le bras avec un lien. Les veines gonflent entre le lien et la main : le sang y remonte vers le cœur, et les valves l'empêchent de redescendre. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Royal_College_of_Physicians_-_bust_of_William_Harvey.jpg/1280px-Royal_College_of_Physicians_-_bust_of_William_Harvey.jpg | Le buste de William Harvey, Collège royal des médecins, Londres | enchaîné 10] J'ai aussi calculé la quantité de sang que le cœur pousse à chaque battement. En une heure, cela fait bien plus que le poids d'un homme ! Le foie ne pourrait jamais fabriquer autant de sang : c'est donc toujours le même sang qui tourne. Beaucoup de médecins se sont moqués de moi, mais peu à peu, ils ont reconnu que j'avais raison. Je suis mort près de Londres, à soixante-dix-neuf ans. [retour | 5]",
+  "realisations": [
+   {
+    "rid": "transfusion",
+    "nom": "La transfusion sanguine",
+    "titre": "Je suis la transfusion sanguine",
+    "dates": "depuis 1901",
+    "voix": "femme",
+    "portrait": {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Blood_Donation_Bag.jpg/1280px-Blood_Donation_Bag.jpg",
+     "leg": "Une poche de sang, juste après un don"
+    },
+    "texte": "Je suis la transfusion sanguine : je donne à un malade ou à un blessé le sang d'une autre personne. [image: https://upload.wikimedia.org/wikipedia/commons/d/d2/Title_page%2C_Harvey%2C_Exercitatio_anatomica%2C_1628_Wellcome_L0000182.jpg | Le livre de William Harvey sur la circulation du sang, 1628 | 5] Tout a commencé quand William Harvey a montré que le sang circule dans tout le corps, poussé par le cœur. Quelques années plus tard, des médecins ont essayé de faire passer du sang d'un animal à un homme. Mais c'était très dangereux, et on a arrêté. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Blood_Donation_Bag.jpg/1280px-Blood_Donation_Bag.jpg | Une poche de sang donné | enchaîné 10] En 1901, un médecin autrichien, Karl Landsteiner, a découvert qu'il existe plusieurs groupes sanguins : A, B, AB et O. On ne peut pas mélanger n'importe quels sangs. Dès lors, je suis devenue sûre, et j'ai sauvé des millions de vies. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Gu%C3%A9reins_-_Camion_EFS_don_du_sang_%28juin_2018%29.jpg/1280px-Gu%C3%A9reins_-_Camion_EFS_don_du_sang_%28juin_2018%29.jpg | Un camion de collecte pour le don du sang, dans l'Ain | enchaîné 10] Aujourd'hui, je dépends de la générosité des donneurs. En France, des milliers de personnes donnent leur sang chaque jour, gratuitement, pour soigner des blessés, des personnes opérées et des malades. [retour | 5]",
+    "questions": [
+     {
+      "q": "Qu'a découvert Karl Landsteiner en 1901 ?",
+      "r": "les groupes sanguins",
+      "f": [
+       "la circulation du sang",
+       "les vaccins"
+      ],
+      "e": "Les <strong>groupes sanguins</strong> : A, B, AB et O."
+     },
+     {
+      "q": "Qui a montré que le cœur fait circuler le sang dans tout le corps ?",
+      "r": "William Harvey",
+      "f": [
+       "Louis Pasteur",
+       "Galilée"
+      ],
+      "e": "<strong>William Harvey</strong>, en 1628."
+     }
+    ]
+   }
+  ]
  },
  {
   "niveau": "CM1 – CM2",
@@ -5834,7 +6074,41 @@ const SAVANTS = [
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/ETH-BIB-Volta%2C_Alessandro_%281745-1827%29-Portrait-Portr_02303.tif/lossy-page1-1280px-ETH-BIB-Volta%2C_Alessandro_%281745-1827%29-Portrait-Portr_02303.tif.jpg",
    "leg": "Alessandro Volta, portrait gravé vers 1800, bibliothèque de l'ETH, Zurich"
   },
-  "texte": "Je m'appelle Alessandro Volta. Je suis né en 1745 à Côme, en Italie, au bord d'un grand lac. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Tempio_Voltiano_in_Como_%281%29.jpg/1280px-Tempio_Voltiano_in_Como_%281%29.jpg | Le Temple voltien, le musée consacré à Volta, à Côme | 5] Tout jeune, je me suis passionné pour l'électricité, la grande curiosité de mon époque. J'ai écrit à des savants de toute l'Europe pour leur demander des conseils. [image: https://upload.wikimedia.org/wikipedia/commons/6/62/Electrophore_de_Volta.jpg | L'électrophore de Volta, gravure de 1904 | enchaîné 10] J'ai amélioré un appareil qui produit de l'électricité à volonté, grâce à une galette de résine que l'on frotte : l'électrophore. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Swamp.jpg/1280px-Swamp.jpg | Un marais | enchaîné 10] Un jour, au bord d'un lac, j'ai remué la vase d'un marais : des bulles sont montées. J'ai recueilli ce gaz, et j'ai vu qu'il brûlait. C'était le méthane, le gaz des marais. [image: https://upload.wikimedia.org/wikipedia/commons/d/d9/Aula_volta_pavia.jpg | La salle de cours de Volta, à l'université de Pavie | enchaîné 10] Je suis devenu professeur de physique à l'université de Pavie, près de Milan. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Luigi_Galvani_Experiment.jpeg/1280px-Luigi_Galvani_Experiment.jpeg | Les expériences de Galvani sur les grenouilles, 1791 | enchaîné 10] Un savant de Bologne, Galvani, avait vu des pattes de grenouille bouger quand on les touchait avec deux métaux. Il pensait que l'électricité venait de l'animal. Moi, je pensais qu'elle venait des deux métaux différents. [image: https://upload.wikimedia.org/wikipedia/commons/3/3a/Volta_batteries.jpg | Les dessins de la pile de Volta, publiés en 1800 | enchaîné 10] Pour le prouver, j'ai empilé des disques de cuivre et de zinc, séparés par des rondelles de carton trempées dans de l'eau salée. Et l'électricité est sortie, sans arrêt ! C'était la première pile électrique. Je l'ai annoncée en 1800, dans une lettre aux savants de Londres. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Pila_di_Volta_presso_il_Tempio_Voltiano_a_Como.jpg/1280px-Pila_di_Volta_presso_il_Tempio_Voltiano_a_Como.jpg | Une pile de Volta, au Temple voltien de Côme | enchaîné 10] Pour la première fois, on avait un courant électrique qui ne s'arrêtait pas. Dans ma pile, l'énergie chimique des métaux et de l'eau salée se transforme en énergie électrique. [image: https://upload.wikimedia.org/wikipedia/commons/0/0e/Painting_of_Volta_by_Bertini_%28photo%29.jpeg | Volta présente sa pile à Napoléon Bonaparte, tableau de Giuseppe Bertini | enchaîné 10] En 1801, à Paris, j'ai présenté ma pile à Napoléon Bonaparte. Il m'a remis une médaille d'or, et plus tard, il m'a fait comte. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Alessandro_volta_tomb.jpg/1280px-Alessandro_volta_tomb.jpg | La tombe d'Alessandro Volta, près de Côme | enchaîné 10] Je suis mort près de Côme en 1827. Aujourd'hui, l'unité de la tension électrique porte mon nom : le volt. [retour | 5]"
+  "texte": "Je m'appelle Alessandro Volta. Je suis né en 1745 à Côme, en Italie, au bord d'un grand lac. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Tempio_Voltiano_in_Como_%281%29.jpg/1280px-Tempio_Voltiano_in_Como_%281%29.jpg | Le Temple voltien, le musée consacré à Volta, à Côme | 5] Tout jeune, je me suis passionné pour l'électricité, la grande curiosité de mon époque. J'ai écrit à des savants de toute l'Europe pour leur demander des conseils. [image: https://upload.wikimedia.org/wikipedia/commons/6/62/Electrophore_de_Volta.jpg | L'électrophore de Volta, gravure de 1904 | enchaîné 10] J'ai amélioré un appareil qui produit de l'électricité à volonté, grâce à une galette de résine que l'on frotte : l'électrophore. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Swamp.jpg/1280px-Swamp.jpg | Un marais | enchaîné 10] Un jour, au bord d'un lac, j'ai remué la vase d'un marais : des bulles sont montées. J'ai recueilli ce gaz, et j'ai vu qu'il brûlait. C'était le méthane, le gaz des marais. [image: https://upload.wikimedia.org/wikipedia/commons/d/d9/Aula_volta_pavia.jpg | La salle de cours de Volta, à l'université de Pavie | enchaîné 10] Je suis devenu professeur de physique à l'université de Pavie, près de Milan. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Luigi_Galvani_Experiment.jpeg/1280px-Luigi_Galvani_Experiment.jpeg | Les expériences de Galvani sur les grenouilles, 1791 | enchaîné 10] Un savant de Bologne, Galvani, avait vu des pattes de grenouille bouger quand on les touchait avec deux métaux. Il pensait que l'électricité venait de l'animal. Moi, je pensais qu'elle venait des deux métaux différents. [image: https://upload.wikimedia.org/wikipedia/commons/3/3a/Volta_batteries.jpg | Les dessins de la pile de Volta, publiés en 1800 | enchaîné 10] Pour le prouver, j'ai empilé des disques de cuivre et de zinc, séparés par des rondelles de carton trempées dans de l'eau salée. Et l'électricité est sortie, sans arrêt ! C'était la première pile électrique. Je l'ai annoncée en 1800, dans une lettre aux savants de Londres. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Pila_di_Volta_presso_il_Tempio_Voltiano_a_Como.jpg/1280px-Pila_di_Volta_presso_il_Tempio_Voltiano_a_Como.jpg | Une pile de Volta, au Temple voltien de Côme | enchaîné 10] Pour la première fois, on avait un courant électrique qui ne s'arrêtait pas. Dans ma pile, l'énergie chimique des métaux et de l'eau salée se transforme en énergie électrique. [image: https://upload.wikimedia.org/wikipedia/commons/0/0e/Painting_of_Volta_by_Bertini_%28photo%29.jpeg | Volta présente sa pile à Napoléon Bonaparte, tableau de Giuseppe Bertini | enchaîné 10] En 1801, à Paris, j'ai présenté ma pile à Napoléon Bonaparte. Il m'a remis une médaille d'or, et plus tard, il m'a fait comte. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Alessandro_volta_tomb.jpg/1280px-Alessandro_volta_tomb.jpg | La tombe d'Alessandro Volta, près de Côme | enchaîné 10] Je suis mort près de Côme en 1827. Aujourd'hui, l'unité de la tension électrique porte mon nom : le volt. [retour | 5]",
+  "realisations": [
+   {
+    "rid": "batterie",
+    "nom": "La batterie",
+    "titre": "Je suis la batterie",
+    "dates": "depuis 1800",
+    "voix": "femme",
+    "portrait": {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/18650_and_21700_lithium_ion_battery_cell.jpg/1280px-18650_and_21700_lithium_ion_battery_cell.jpg",
+     "leg": "Des cellules de batterie au lithium"
+    },
+    "texte": "Je suis la batterie. Je garde l'électricité en réserve, pour que vous puissiez l'emporter partout. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Pila_di_Volta_presso_il_Tempio_Voltiano_a_Como.jpg/1280px-Pila_di_Volta_presso_il_Tempio_Voltiano_a_Como.jpg | Une pile de Volta, au Temple voltien de Côme, en Italie | 5] Mon ancêtre, c'est la pile d'Alessandro Volta, en 1800 : des disques de métal empilés, séparés par du carton mouillé d'eau salée. Mais quand elle était usée, il fallait la jeter. [image: https://upload.wikimedia.org/wikipedia/commons/5/56/Gaston_Plante_portrait.jpg | Gaston Planté, l'inventeur de l'accumulateur | enchaîné 10] En 1859, un physicien français, Gaston Planté, a inventé l'accumulateur au plomb : une pile qu'on peut recharger. On en trouve encore dans presque toutes les voitures, pour faire démarrer le moteur. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/18650_and_21700_lithium_ion_battery_cell.jpg/1280px-18650_and_21700_lithium_ion_battery_cell.jpg | Des cellules de batterie au lithium | enchaîné 10] À la fin du XXe siècle sont arrivées les batteries au lithium, légères et puissantes. Elles font marcher vos téléphones, vos ordinateurs portables et les vélos électriques. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Electric_Car_recharging.jpg/1280px-Electric_Car_recharging.jpg | Une voiture électrique en train de se recharger, à Berlin | enchaîné 10] Aujourd'hui, de grosses batteries font même rouler les voitures électriques, et elles gardent en réserve l'électricité des éoliennes et des panneaux solaires. [retour | 5]",
+    "questions": [
+     {
+      "q": "Quel est l'ancêtre de la batterie ?",
+      "r": "la pile de Volta",
+      "f": [
+       "la lampe à huile",
+       "la boussole"
+      ],
+      "e": "C'est <strong>la pile de Volta</strong>, inventée en 1800."
+     },
+     {
+      "q": "Qu'a inventé Gaston Planté en 1859 ?",
+      "r": "une pile qu'on peut recharger",
+      "f": [
+       "l'ampoule électrique",
+       "le téléphone"
+      ],
+      "e": "L'<strong>accumulateur</strong> : une pile qu'on peut recharger."
+     }
+    ]
+   }
+  ]
  },
  {
   "niveau": "6e – 5e",
@@ -5902,7 +6176,41 @@ const SAVANTS = [
    "src": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Ibn_al-Haytham_crop.jpg",
    "leg": "Ibn al-Haytham imaginé sur une gravure de 1647 (on ne connaît pas son visage)"
   },
-  "texte": "Je m'appelle Ibn al-Haytham. Je suis né à Bassora, en Irak, il y a plus de mille ans. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Cairo_-_Islamic_district_-_Al_Azhar_Mosque_and_University.JPG/1280px-Cairo_-_Islamic_district_-_Al_Azhar_Mosque_and_University.JPG | La mosquée al-Azhar, au Caire, fondée à l'époque d'Ibn al-Haytham | 5] Je suis parti vivre au Caire, en Égypte, l'une des grandes villes savantes du monde. J'y ai passé le reste de ma vie à étudier, et à recopier des livres de mathématiques pour gagner ma vie. [image: https://upload.wikimedia.org/wikipedia/commons/f/f2/Alhazen1652.png | L'œil d'après Ibn al-Haytham, dans une copie de son Livre d'optique | enchaîné 10] Avant moi, beaucoup de savants pensaient que l'œil envoyait des rayons pour voir les objets. J'ai montré le contraire : c'est la lumière, venue d'une source comme le Soleil, qui est renvoyée par les objets et qui entre dans l'œil. [image: https://upload.wikimedia.org/wikipedia/commons/5/57/1545_gemma_frisius_-_camera_obscura_-_121704_1_1.png | Une chambre noire, dessin de 1545 : l'image du Soleil se forme à l'envers | enchaîné 10] J'ai fait des expériences avec une chambre noire : une pièce sombre, percée d'un petit trou. L'image de ce qui est dehors apparaît sur le mur d'en face, à l'envers. Cela prouve que la lumière se propage en ligne droite. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Thesaurus_opticus_Titelblatt.jpg/1280px-Thesaurus_opticus_Titelblatt.jpg | La page de titre de l'édition latine de son livre, 1572 : des miroirs, un arc-en-ciel, des ombres | enchaîné 10] J'ai étudié les miroirs, les ombres, l'arc-en-ciel et les éclipses. Et surtout, je vérifiais chaque idée par une expérience avant de la croire vraie : c'est la méthode des scientifiques d'aujourd'hui. Mon *Livre d'optique* a été traduit en latin, et les savants d'Europe l'ont étudié pendant des siècles. Je suis mort au Caire, à plus de soixante-dix ans. [retour | 5]"
+  "texte": "Je m'appelle Ibn al-Haytham. Je suis né à Bassora, en Irak, il y a plus de mille ans. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Cairo_-_Islamic_district_-_Al_Azhar_Mosque_and_University.JPG/1280px-Cairo_-_Islamic_district_-_Al_Azhar_Mosque_and_University.JPG | La mosquée al-Azhar, au Caire, fondée à l'époque d'Ibn al-Haytham | 5] Je suis parti vivre au Caire, en Égypte, l'une des grandes villes savantes du monde. J'y ai passé le reste de ma vie à étudier, et à recopier des livres de mathématiques pour gagner ma vie. [image: https://upload.wikimedia.org/wikipedia/commons/f/f2/Alhazen1652.png | L'œil d'après Ibn al-Haytham, dans une copie de son Livre d'optique | enchaîné 10] Avant moi, beaucoup de savants pensaient que l'œil envoyait des rayons pour voir les objets. J'ai montré le contraire : c'est la lumière, venue d'une source comme le Soleil, qui est renvoyée par les objets et qui entre dans l'œil. [image: https://upload.wikimedia.org/wikipedia/commons/5/57/1545_gemma_frisius_-_camera_obscura_-_121704_1_1.png | Une chambre noire, dessin de 1545 : l'image du Soleil se forme à l'envers | enchaîné 10] J'ai fait des expériences avec une chambre noire : une pièce sombre, percée d'un petit trou. L'image de ce qui est dehors apparaît sur le mur d'en face, à l'envers. Cela prouve que la lumière se propage en ligne droite. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Thesaurus_opticus_Titelblatt.jpg/1280px-Thesaurus_opticus_Titelblatt.jpg | La page de titre de l'édition latine de son livre, 1572 : des miroirs, un arc-en-ciel, des ombres | enchaîné 10] J'ai étudié les miroirs, les ombres, l'arc-en-ciel et les éclipses. Et surtout, je vérifiais chaque idée par une expérience avant de la croire vraie : c'est la méthode des scientifiques d'aujourd'hui. Mon *Livre d'optique* a été traduit en latin, et les savants d'Europe l'ont étudié pendant des siècles. Je suis mort au Caire, à plus de soixante-dix ans. [retour | 5]",
+  "realisations": [
+   {
+    "rid": "photo",
+    "nom": "L'appareil photo",
+    "titre": "Je suis l'appareil photo",
+    "dates": "depuis 1827",
+    "voix": "homme",
+    "portrait": {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Susse_Fr%C3%A8res_Daguerreotype_camera_1839.jpg/1280px-Susse_Fr%C3%A8res_Daguerreotype_camera_1839.jpg",
+     "leg": "Un appareil photo de 1839, le daguerréotype"
+    },
+    "texte": "Je suis l'appareil photo. Au fond, je ne suis qu'une boîte noire percée d'un trou, comme la chambre noire d'Ibn al-Haytham. [image: https://upload.wikimedia.org/wikipedia/commons/5/57/1545_gemma_frisius_-_camera_obscura_-_121704_1_1.png | Une chambre noire, dessin de 1545 | 5] Ibn al-Haytham avait compris que la lumière d'un paysage, entrant par un petit trou dans une pièce sombre, dessine une image renversée sur le mur. Pendant des siècles, les peintres se sont servis de cette chambre noire pour dessiner. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/View_from_the_Window_at_Le_Gras%2C_Joseph_Nic%C3%A9phore_Ni%C3%A9pce.jpg/1280px-View_from_the_Window_at_Le_Gras%2C_Joseph_Nic%C3%A9phore_Ni%C3%A9pce.jpg | Point de vue du Gras, la plus ancienne photographie conservée, prise par Nicéphore Niépce vers 1827 | enchaîné 10] Mais l'image s'effaçait dès qu'on fermait le trou. Vers 1827, un Français, Nicéphore Niépce, a réussi à la fixer sur une plaque de métal : c'est la plus ancienne photographie conservée. Il a fallu plusieurs jours de pose ! [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Susse_Fr%C3%A8res_Daguerreotype_camera_1839.jpg/1280px-Susse_Fr%C3%A8res_Daguerreotype_camera_1839.jpg | Un appareil daguerréotype de 1839 | enchaîné 10] En 1839, son associé Louis Daguerre a rendu le procédé plus rapide : le daguerréotype. Puis, en 1888, l'appareil Kodak a permis à tout le monde de prendre des photos. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/SAMSUNG_Galaxy_S22_Ultra_REAR_CAMERA_MODULES.jpg/1280px-SAMSUNG_Galaxy_S22_Ultra_REAR_CAMERA_MODULES.jpg | Les appareils photo d'un téléphone d'aujourd'hui | enchaîné 10] Aujourd'hui, je suis si petit que je tiens dans vos téléphones. La lumière entre toujours par un petit trou, comme chez Ibn al-Haytham, mais elle tombe sur un capteur électronique, fait de millions de petits points. [retour | 5]",
+    "questions": [
+     {
+      "q": "Qui a pris la plus ancienne photographie conservée ?",
+      "r": "Nicéphore Niépce",
+      "f": [
+       "Ibn al-Haytham",
+       "Louis Pasteur"
+      ],
+      "e": "<strong>Nicéphore Niépce</strong>, vers 1827."
+     },
+     {
+      "q": "Dans une chambre noire, l'image qui se forme sur le mur est…",
+      "r": "renversée",
+      "f": [
+       "en couleurs inventées",
+       "invisible"
+      ],
+      "e": "L'image est <strong>renversée</strong>, car la lumière se propage en ligne droite."
+     }
+    ]
+   }
+  ]
  },
  {
   "niveau": "6e – 5e",
@@ -5970,7 +6278,41 @@ const SAVANTS = [
    "src": "https://upload.wikimedia.org/wikipedia/commons/d/d8/David_-_Portrait_of_Monsieur_Lavoisier_%28cropped%292.jpg",
    "leg": "Antoine Lavoisier, détail du tableau de Jacques-Louis David, 1788"
   },
-  "texte": "Je m'appelle Antoine Lavoisier. Je suis né à Paris en 1743. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Portrait_of_Antoine-Laurent_Lavoisier_and_his_wife.jpg/1280px-Portrait_of_Antoine-Laurent_Lavoisier_and_his_wife.jpg | Antoine et Marie-Anne Lavoisier, tableau de Jacques-Louis David, 1788, Metropolitan Museum, New York | 5] J'ai étudié le droit, mais ma passion, c'était la chimie. J'ai épousé Marie-Anne Paulze. Elle m'aidait dans toutes mes expériences : elle prenait des notes, traduisait des livres anglais, et dessinait mes instruments. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Laboratoire-de-Lavoisier.jpg/1280px-Laboratoire-de-Lavoisier.jpg | Le laboratoire de Lavoisier, reconstitué au musée des Arts et Métiers, à Paris | enchaîné 10] Dans mon laboratoire, je pesais tout, avant et après chaque expérience, avec des balances très précises. Et j'ai fait une découverte : quand des corps se transforment dans un récipient bien fermé, la masse totale ne change pas. [image: https://upload.wikimedia.org/wikipedia/commons/f/f4/Lavoisier_decomposition_air.png | Une expérience de Lavoisier sur l'air, dessinée par Marie-Anne Lavoisier | enchaîné 10] Rien ne se perd, rien ne se crée : la matière se transforme, mais sa masse se conserve. C'est la conservation de la masse. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Illustrations_de_Trait%C3%A9_%C3%A9l%C3%A9mentaire_de_chimie%2C_pr%C3%A9sent%C3%A9_dans_un_ordre_nouveau_et_d%27apr%C3%A8s_les_d%C3%A9couvertes_modernes%2C_avec_figures_-_Paulze_Lavoisier%2C_grav._%3B_Antoine_Laurent_de_Lavoiser%2C_aut._du_texte_-_btv1b21000856_%2801_of_15%29.jpg/1280px-thumbnail.jpg | Une planche du Traité élémentaire de chimie, gravée par Marie-Anne Lavoisier | enchaîné 10] J'ai montré que l'air contient un gaz qui permet de brûler et de respirer : je l'ai appelé l'oxygène. Et j'ai prouvé que l'eau n'est pas une matière simple : elle est faite de deux gaz, l'hydrogène et l'oxygène. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/M%C3%A9thode_de_Nomenclature_Chimique-4.jpg/1280px-M%C3%A9thode_de_Nomenclature_Chimique-4.jpg | La Méthode de nomenclature chimique, 1787 | enchaîné 10] Avec d'autres chimistes, j'ai donné aux substances des noms clairs et logiques, ceux qu'on utilise encore aujourd'hui. J'avais aussi travaillé pour la Ferme générale, qui récoltait les impôts. Pendant la Révolution, j'ai été condamné pour cela, et guillotiné à Paris, à cinquante ans. [retour | 5]"
+  "texte": "Je m'appelle Antoine Lavoisier. Je suis né à Paris en 1743. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Portrait_of_Antoine-Laurent_Lavoisier_and_his_wife.jpg/1280px-Portrait_of_Antoine-Laurent_Lavoisier_and_his_wife.jpg | Antoine et Marie-Anne Lavoisier, tableau de Jacques-Louis David, 1788, Metropolitan Museum, New York | 5] J'ai étudié le droit, mais ma passion, c'était la chimie. J'ai épousé Marie-Anne Paulze. Elle m'aidait dans toutes mes expériences : elle prenait des notes, traduisait des livres anglais, et dessinait mes instruments. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Laboratoire-de-Lavoisier.jpg/1280px-Laboratoire-de-Lavoisier.jpg | Le laboratoire de Lavoisier, reconstitué au musée des Arts et Métiers, à Paris | enchaîné 10] Dans mon laboratoire, je pesais tout, avant et après chaque expérience, avec des balances très précises. Et j'ai fait une découverte : quand des corps se transforment dans un récipient bien fermé, la masse totale ne change pas. [image: https://upload.wikimedia.org/wikipedia/commons/f/f4/Lavoisier_decomposition_air.png | Une expérience de Lavoisier sur l'air, dessinée par Marie-Anne Lavoisier | enchaîné 10] Rien ne se perd, rien ne se crée : la matière se transforme, mais sa masse se conserve. C'est la conservation de la masse. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Illustrations_de_Trait%C3%A9_%C3%A9l%C3%A9mentaire_de_chimie%2C_pr%C3%A9sent%C3%A9_dans_un_ordre_nouveau_et_d%27apr%C3%A8s_les_d%C3%A9couvertes_modernes%2C_avec_figures_-_Paulze_Lavoisier%2C_grav._%3B_Antoine_Laurent_de_Lavoiser%2C_aut._du_texte_-_btv1b21000856_%2801_of_15%29.jpg/1280px-thumbnail.jpg | Une planche du Traité élémentaire de chimie, gravée par Marie-Anne Lavoisier | enchaîné 10] J'ai montré que l'air contient un gaz qui permet de brûler et de respirer : je l'ai appelé l'oxygène. Et j'ai prouvé que l'eau n'est pas une matière simple : elle est faite de deux gaz, l'hydrogène et l'oxygène. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/M%C3%A9thode_de_Nomenclature_Chimique-4.jpg/1280px-M%C3%A9thode_de_Nomenclature_Chimique-4.jpg | La Méthode de nomenclature chimique, 1787 | enchaîné 10] Avec d'autres chimistes, j'ai donné aux substances des noms clairs et logiques, ceux qu'on utilise encore aujourd'hui. J'avais aussi travaillé pour la Ferme générale, qui récoltait les impôts. Pendant la Révolution, j'ai été condamné pour cela, et guillotiné à Paris, à cinquante ans. [retour | 5]",
+  "realisations": [
+   {
+    "rid": "recyclage",
+    "nom": "Le recyclage",
+    "titre": "Je suis le recyclage",
+    "dates": "XXe – XXIe siècle",
+    "voix": "femme",
+    "portrait": {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Recycling_bins_Drammen.jpg/1280px-Recycling_bins_Drammen.jpg",
+     "leg": "Des conteneurs de tri, en Norvège"
+    },
+    "texte": "Je suis le recyclage. Je donne une nouvelle vie à ce que vous jetez. [image: https://upload.wikimedia.org/wikipedia/commons/f/f4/Lavoisier_decomposition_air.png | Une expérience de Lavoisier sur l'air | 5] Antoine Lavoisier a montré que, dans une transformation chimique, la masse totale ne change pas : la matière ne disparaît pas, elle change seulement de forme. On résume souvent son idée ainsi : rien ne se perd, rien ne se crée, tout se transforme. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Recycling_bins_Drammen.jpg/1280px-Recycling_bins_Drammen.jpg | Des conteneurs pour trier les déchets | enchaîné 10] C'est exactement mon principe. Quand vous triez vos déchets, le verre, le papier, le plastique et le métal partent dans des usines où ils deviennent une matière première nouvelle. [image: https://upload.wikimedia.org/wikipedia/commons/8/8f/Recycling_of_glass_bottles%2C_cans_and_tins._-_geograph.org.uk_-_1202977.jpg | Des bouteilles de verre et des boîtes de conserve triées pour être recyclées | enchaîné 10] Le verre peut être fondu et refondu sans fin : une bouteille redevient une bouteille. Avec des canettes en aluminium, on fabrique de nouvelles canettes, et même des vélos. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Compost_bin_with_compost.jpg/1280px-Compost_bin_with_compost.jpg | Un composteur, avec des épluchures | enchaîné 10] Même les épluchures se transforment : dans un composteur, de petits êtres vivants en font de la terre pour le jardin. Rien ne se perd, tout se transforme, comme disait Lavoisier. [retour | 5]",
+    "questions": [
+     {
+      "q": "Quelle phrase résume l'idée de Lavoisier ?",
+      "r": "« Rien ne se perd, rien ne se crée, tout se transforme »",
+      "f": [
+       "« Tout se jette »",
+       "« La matière disparaît en brûlant »"
+      ],
+      "e": "<strong>Rien ne se perd, rien ne se crée, tout se transforme</strong>."
+     },
+     {
+      "q": "Quel matériau peut être recyclé sans fin ?",
+      "r": "le verre",
+      "f": [
+       "les épluchures",
+       "le papier brûlé"
+      ],
+      "e": "Le <strong>verre</strong> se refond sans fin : une bouteille redevient une bouteille."
+     }
+    ]
+   }
+  ]
  },
  {
   "niveau": "6e – 5e",
