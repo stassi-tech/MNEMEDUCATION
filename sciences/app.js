@@ -1,4 +1,4 @@
-/* MNEMOSCIENCES v23 — app.js (assemblé) */
+/* MNEMOSCIENCES v24 — app.js (assemblé) */
 /* ============================================================
    MNEMOSCIENCES — programme de l'application
    Les sciences à travers la mémoire, du CE1 à la 3e.
@@ -31,8 +31,9 @@
    v20 : diaporamas : même mise en scène que Mnemart (volets qui s'ouvrent et se referment, texte qui monte avec la voix). 
    v21 : les diaporamas des savants du CE entrent dans la progression : après l'exercice qui leur correspond, une case 🎬 Diaporama + ❓ Questions ; l'écran des résultats invite à voir le diaporama ; à la fin du film, le rideau propose les questions ; les questions comptent dans le bilan et les plus importantes rejoignent le quiz de cours. 
    v22 : les diaporamas des savants du CM (Gerbert, Stevin, Ératosthène, Archimède / Copernic, Galilée, Harvey, Volta) entrent dans la progression, avec leurs questions. 
-   v23 : la calculatrice apparaît aussi pour écrire une heure (partout où il y a le pavé de chiffres). */
-const APP_VERSION = 'v23';
+   v23 : la calculatrice apparaît aussi pour écrire une heure (partout où il y a le pavé de chiffres). 
+   v24 : diaporamas des savants de 6e – 5e, répartis dans les trois domaines (Ibn al-Haytham, Lavoisier / Hooke, Darwin / Wegener). */
+const APP_VERSION = 'v24';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -5840,7 +5841,67 @@ const SAVANTS = [
   "dates": "vers 965 – vers 1040",
   "domaine": "Optique",
   "retenir": "A expliqué la vision et la lumière par l'expérience, avec la chambre noire.",
-  "voix": "homme"
+  "voix": "homme",
+  "id": "alhaytham",
+  "partie": "matiere",
+  "apres": "65-lumiere",
+  "titre": "Ibn al-Haytham et la lumière",
+  "questions": [
+   {
+    "q": "Selon Ibn al-Haytham, comment voit-on un objet ?",
+    "r": "la lumière renvoyée par l'objet entre dans l'œil",
+    "f": [
+     "l'œil envoie des rayons vers l'objet",
+     "l'objet devine qu'on le regarde"
+    ],
+    "e": "On voit un objet quand <strong>la lumière qu'il renvoie entre dans l'œil</strong>."
+   },
+   {
+    "q": "Dans une chambre noire, l'image de l'extérieur apparaît…",
+    "r": "à l'envers",
+    "f": [
+     "à l'endroit et en couleurs",
+     "seulement la nuit"
+    ],
+    "e": "L'image se forme <strong>à l'envers</strong>, parce que la lumière passe en ligne droite par le petit trou."
+   },
+   {
+    "q": "Dans un milieu transparent et homogène, la lumière se propage…",
+    "r": "en ligne droite",
+    "f": [
+     "en zigzag",
+     "en cercle"
+    ],
+    "e": "La lumière se propage <strong>en ligne droite</strong>."
+   },
+   {
+    "q": "Le Soleil, qui produit sa propre lumière, est…",
+    "r": "une source primaire de lumière",
+    "f": [
+     "un objet diffusant",
+     "un miroir"
+    ],
+    "e": "Le Soleil est <strong>une source primaire</strong> : il produit sa lumière. La Lune, elle, renvoie la lumière du Soleil."
+   },
+   {
+    "q": "Dans quelle ville Ibn al-Haytham a-t-il passé la plus grande partie de sa vie ?",
+    "r": "au Caire",
+    "f": [
+     "à Paris",
+     "à Athènes"
+    ],
+    "e": "Il a vécu <strong>au Caire</strong>, en Égypte."
+   }
+  ],
+  "cours": [
+   2,
+   3
+  ],
+  "portrait": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Ibn_al-Haytham_crop.jpg",
+   "leg": "Ibn al-Haytham imaginé sur une gravure de 1647 (on ne connaît pas son visage)"
+  },
+  "texte": "Je m'appelle Ibn al-Haytham. Je suis né à Bassora, en Irak, il y a plus de mille ans. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Cairo_-_Islamic_district_-_Al_Azhar_Mosque_and_University.JPG/1280px-Cairo_-_Islamic_district_-_Al_Azhar_Mosque_and_University.JPG | La mosquée al-Azhar, au Caire, fondée à l'époque d'Ibn al-Haytham | 5] Je suis parti vivre au Caire, en Égypte, l'une des grandes villes savantes du monde. J'y ai passé le reste de ma vie à étudier, et à recopier des livres de mathématiques pour gagner ma vie. [image: https://upload.wikimedia.org/wikipedia/commons/f/f2/Alhazen1652.png | L'œil d'après Ibn al-Haytham, dans une copie de son Livre d'optique | enchaîné 10] Avant moi, beaucoup de savants pensaient que l'œil envoyait des rayons pour voir les objets. J'ai montré le contraire : c'est la lumière, venue d'une source comme le Soleil, qui est renvoyée par les objets et qui entre dans l'œil. [image: https://upload.wikimedia.org/wikipedia/commons/5/57/1545_gemma_frisius_-_camera_obscura_-_121704_1_1.png | Une chambre noire, dessin de 1545 : l'image du Soleil se forme à l'envers | enchaîné 10] J'ai fait des expériences avec une chambre noire : une pièce sombre, percée d'un petit trou. L'image de ce qui est dehors apparaît sur le mur d'en face, à l'envers. Cela prouve que la lumière se propage en ligne droite. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Thesaurus_opticus_Titelblatt.jpg/1280px-Thesaurus_opticus_Titelblatt.jpg | La page de titre de l'édition latine de son livre, 1572 : des miroirs, un arc-en-ciel, des ombres | enchaîné 10] J'ai étudié les miroirs, les ombres, l'arc-en-ciel et les éclipses. Et surtout, je vérifiais chaque idée par une expérience avant de la croire vraie : c'est la méthode des scientifiques d'aujourd'hui. Mon *Livre d'optique* a été traduit en latin, et les savants d'Europe l'ont étudié pendant des siècles. Je suis mort au Caire, à plus de soixante-dix ans. [retour | 5]"
  },
  {
   "niveau": "6e – 5e",
@@ -5848,7 +5909,67 @@ const SAVANTS = [
   "dates": "1743 – 1794",
   "domaine": "Chimie",
   "retenir": "« Rien ne se perd, rien ne se crée, tout se transforme » ; a nommé l'oxygène et l'hydrogène.",
-  "voix": "homme"
+  "voix": "homme",
+  "id": "lavoisier",
+  "partie": "matiere",
+  "apres": "65-particules",
+  "titre": "Lavoisier : rien ne se perd, rien ne se crée",
+  "questions": [
+   {
+    "q": "Lors d'une transformation dans un récipient fermé, la masse totale…",
+    "r": "se conserve",
+    "f": [
+     "augmente",
+     "diminue"
+    ],
+    "e": "La masse totale <strong>se conserve</strong> : « rien ne se perd, rien ne se crée »."
+   },
+   {
+    "q": "Quel gaz, qui permet de brûler et de respirer, Lavoisier a-t-il nommé ?",
+    "r": "l'oxygène",
+    "f": [
+     "l'azote",
+     "l'hélium"
+    ],
+    "e": "Lavoisier a nommé <strong>l'oxygène</strong>."
+   },
+   {
+    "q": "De quels gaz l'eau est-elle faite ?",
+    "r": "d'hydrogène et d'oxygène",
+    "f": [
+     "d'azote et de carbone",
+     "de vapeur et de fumée"
+    ],
+    "e": "L'eau est faite <strong>d'hydrogène et d'oxygène</strong>."
+   },
+   {
+    "q": "Qui aidait Lavoisier dans ses expériences ?",
+    "r": "sa femme, Marie-Anne",
+    "f": [
+     "le roi Louis XVI",
+     "Benjamin Franklin"
+    ],
+    "e": "<strong>Marie-Anne Lavoisier</strong> prenait les notes, traduisait et dessinait les instruments."
+   },
+   {
+    "q": "Quel instrument Lavoisier utilisait-il sans cesse ?",
+    "r": "la balance",
+    "f": [
+     "la boussole",
+     "le télescope"
+    ],
+    "e": "Lavoisier pesait tout avec <strong>des balances</strong> très précises."
+   }
+  ],
+  "cours": [
+   0,
+   2
+  ],
+  "portrait": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/d/d8/David_-_Portrait_of_Monsieur_Lavoisier_%28cropped%292.jpg",
+   "leg": "Antoine Lavoisier, détail du tableau de Jacques-Louis David, 1788"
+  },
+  "texte": "Je m'appelle Antoine Lavoisier. Je suis né à Paris en 1743. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Portrait_of_Antoine-Laurent_Lavoisier_and_his_wife.jpg/1280px-Portrait_of_Antoine-Laurent_Lavoisier_and_his_wife.jpg | Antoine et Marie-Anne Lavoisier, tableau de Jacques-Louis David, 1788, Metropolitan Museum, New York | 5] J'ai étudié le droit, mais ma passion, c'était la chimie. J'ai épousé Marie-Anne Paulze. Elle m'aidait dans toutes mes expériences : elle prenait des notes, traduisait des livres anglais, et dessinait mes instruments. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Laboratoire-de-Lavoisier.jpg/1280px-Laboratoire-de-Lavoisier.jpg | Le laboratoire de Lavoisier, reconstitué au musée des Arts et Métiers, à Paris | enchaîné 10] Dans mon laboratoire, je pesais tout, avant et après chaque expérience, avec des balances très précises. Et j'ai fait une découverte : quand des corps se transforment dans un récipient bien fermé, la masse totale ne change pas. [image: https://upload.wikimedia.org/wikipedia/commons/f/f4/Lavoisier_decomposition_air.png | Une expérience de Lavoisier sur l'air, dessinée par Marie-Anne Lavoisier | enchaîné 10] Rien ne se perd, rien ne se crée : la matière se transforme, mais sa masse se conserve. C'est la conservation de la masse. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Illustrations_de_Trait%C3%A9_%C3%A9l%C3%A9mentaire_de_chimie%2C_pr%C3%A9sent%C3%A9_dans_un_ordre_nouveau_et_d%27apr%C3%A8s_les_d%C3%A9couvertes_modernes%2C_avec_figures_-_Paulze_Lavoisier%2C_grav._%3B_Antoine_Laurent_de_Lavoiser%2C_aut._du_texte_-_btv1b21000856_%2801_of_15%29.jpg/1280px-thumbnail.jpg | Une planche du Traité élémentaire de chimie, gravée par Marie-Anne Lavoisier | enchaîné 10] J'ai montré que l'air contient un gaz qui permet de brûler et de respirer : je l'ai appelé l'oxygène. Et j'ai prouvé que l'eau n'est pas une matière simple : elle est faite de deux gaz, l'hydrogène et l'oxygène. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/M%C3%A9thode_de_Nomenclature_Chimique-4.jpg/1280px-M%C3%A9thode_de_Nomenclature_Chimique-4.jpg | La Méthode de nomenclature chimique, 1787 | enchaîné 10] Avec d'autres chimistes, j'ai donné aux substances des noms clairs et logiques, ceux qu'on utilise encore aujourd'hui. J'avais aussi travaillé pour la Ferme générale, qui récoltait les impôts. Pendant la Révolution, j'ai été condamné pour cela, et guillotiné à Paris, à cinquante ans. [retour | 5]"
  },
  {
   "niveau": "6e – 5e",
@@ -5856,7 +5977,67 @@ const SAVANTS = [
   "dates": "1809 – 1882",
   "domaine": "Biologie",
   "retenir": "L'Origine des espèces (1859) : les espèces se transforment au fil du temps.",
-  "voix": "homme"
+  "voix": "homme",
+  "id": "darwin",
+  "partie": "vivant",
+  "apres": "65-parente",
+  "titre": "Charles Darwin et l'arbre du vivant",
+  "questions": [
+   {
+    "q": "Sur quel navire Darwin a-t-il fait le tour du monde ?",
+    "r": "le Beagle",
+    "f": [
+     "le Titanic",
+     "la Santa Maria"
+    ],
+    "e": "Darwin a voyagé cinq ans sur <strong>le Beagle</strong>."
+   },
+   {
+    "q": "Dans quelles îles Darwin a-t-il observé tortues et pinsons ?",
+    "r": "les îles Galápagos",
+    "f": [
+     "les îles Canaries",
+     "les îles Britanniques"
+    ],
+    "e": "Aux <strong>îles Galápagos</strong>, dans le Pacifique."
+   },
+   {
+    "q": "Deux espèces qui partagent un ancêtre commun récent sont…",
+    "r": "proches parentes",
+    "f": [
+     "sans aucun lien",
+     "toujours identiques"
+    ],
+    "e": "Plus l'ancêtre commun est récent, plus les espèces sont <strong>proches parentes</strong>."
+   },
+   {
+    "q": "Comment s'appelle le grand livre de Darwin ?",
+    "r": "L'Origine des espèces",
+    "f": [
+     "Micrographia",
+     "Les Éléments"
+    ],
+    "e": "C'est <strong>L'Origine des espèces</strong>, publié en 1859."
+   },
+   {
+    "q": "Selon Darwin, au fil des générations, les espèces…",
+    "r": "se transforment",
+    "f": [
+     "ne changent jamais",
+     "disparaissent toutes"
+    ],
+    "e": "Les espèces <strong>se transforment</strong> au fil des générations : c'est l'évolution."
+   }
+  ],
+  "cours": [
+   2,
+   4
+  ],
+  "portrait": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Charles_Darwin_by_G._Richmond.png/1280px-Charles_Darwin_by_G._Richmond.png",
+   "leg": "Charles Darwin, portrait par George Richmond, vers 1840"
+  },
+  "texte": "Je m'appelle Charles Darwin. Je suis né en 1809 à Shrewsbury, en Angleterre. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Charles_Darwin_1816.jpg/1280px-Charles_Darwin_1816.jpg | Charles Darwin à sept ans, dessin d'Ellen Sharples, 1816 | 5] Enfant, je collectionnais les coquillages, les insectes et les cailloux. J'ai commencé des études de médecine, mais je ne supportais pas les opérations. Alors j'ai étudié pour devenir pasteur, tout en passant mon temps avec les naturalistes. [image: https://upload.wikimedia.org/wikipedia/commons/2/22/HMS_Beagle_by_Conrad_Martens.jpg | Le Beagle, le navire de Darwin, peint par Conrad Martens | enchaîné 10] En 1831, à vingt-deux ans, je suis parti sur un navire, le *Beagle*, pour un voyage autour du monde qui a duré cinq ans. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Gal%C3%A1pagos_giant_tortoise%2C_head_profile_%28Chelonoidis_niger_hoodensis%29.jpg/1280px-Gal%C3%A1pagos_giant_tortoise%2C_head_profile_%28Chelonoidis_niger_hoodensis%29.jpg | Une tortue géante des îles Galápagos | enchaîné 10] Aux îles Galápagos, dans l'océan Pacifique, j'ai remarqué que les tortues géantes n'étaient pas tout à fait les mêmes d'une île à l'autre. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Darwin%27s_finches_by_Gould.jpg/1280px-Darwin%27s_finches_by_Gould.jpg | Les pinsons des Galápagos, dessinés par John Gould | enchaîné 10] Les pinsons non plus : leurs becs avaient des formes différentes selon ce qu'ils mangeaient. Je me suis demandé : et si toutes ces espèces descendaient d'ancêtres communs, et s'étaient transformées peu à peu ? [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Darwin_Tree_1837.png/1280px-Darwin_Tree_1837.png | Le premier arbre de parenté dessiné par Darwin dans son carnet, 1837 | enchaîné 10] En 1837, j'ai dessiné un arbre dans mon carnet : chaque branche est une espèce, et les espèces voisines partagent un ancêtre commun. Plus deux espèces sont proches sur l'arbre, plus elles sont parentes. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Origin_of_Species_1859_title_page.jpg/1280px-Origin_of_Species_1859_title_page.jpg | L'Origine des espèces, 1859 | enchaîné 10] Pendant plus de vingt ans, j'ai rassemblé des preuves. En 1859, j'ai publié *L'Origine des espèces* : les espèces se transforment au fil des générations, et les individus les mieux adaptés à leur milieu ont plus de descendants. C'est la sélection naturelle. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Editorial_cartoon_depicting_Charles_Darwin_as_an_ape_%281871%29.jpg/1280px-Editorial_cartoon_depicting_Charles_Darwin_as_an_ape_%281871%29.jpg | Une caricature de Darwin en singe, 1871 | enchaîné 10] Mon idée a fait scandale, et on s'est beaucoup moqué de moi. Mais peu à peu, les savants ont été convaincus. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Darwin_Westminster_Abbey_London_England.jpg/1280px-Darwin_Westminster_Abbey_London_England.jpg | La tombe de Darwin, à l'abbaye de Westminster, à Londres | enchaîné 10] Je suis mort en 1882, dans ma maison de campagne, près de Londres. On m'a enterré à l'abbaye de Westminster. [retour | 5]"
  },
  {
   "niveau": "6e – 5e",
@@ -5864,7 +6045,135 @@ const SAVANTS = [
   "dates": "1880 – 1930",
   "domaine": "Géologie",
   "retenir": "A proposé en 1912 que les continents se déplacent.",
-  "voix": "homme"
+  "voix": "homme",
+  "id": "wegener",
+  "partie": "technique",
+  "apres": "65-systsol",
+  "titre": "Alfred Wegener et les continents qui bougent",
+  "questions": [
+   {
+    "q": "Qu'a proposé Alfred Wegener en 1912 ?",
+    "r": "que les continents se déplacent",
+    "f": [
+     "que la Terre est plate",
+     "que la Lune tourne autour du Soleil"
+    ],
+    "e": "Wegener a proposé que <strong>les continents se déplacent</strong> lentement."
+   },
+   {
+    "q": "Quels continents s'emboîtent comme les pièces d'un puzzle ?",
+    "r": "l'Afrique et l'Amérique du Sud",
+    "f": [
+     "l'Europe et l'Australie",
+     "l'Asie et l'Antarctique"
+    ],
+    "e": "Les côtes de <strong>l'Afrique et de l'Amérique du Sud</strong> s'emboîtent."
+   },
+   {
+    "q": "Comment s'appelle le continent unique d'autrefois ?",
+    "r": "la Pangée",
+    "f": [
+     "l'Atlantide",
+     "la Gondole"
+    ],
+    "e": "C'est <strong>la Pangée</strong>, il y a environ 200 millions d'années."
+   },
+   {
+    "q": "Quelle preuve Wegener a-t-il trouvée ?",
+    "r": "les mêmes fossiles de part et d'autre de l'Atlantique",
+    "f": [
+     "des traces de pneus",
+     "des photos prises de l'espace"
+    ],
+    "e": "On retrouve <strong>les mêmes fossiles et les mêmes roches</strong> des deux côtés de l'océan."
+   },
+   {
+    "q": "La surface de la Terre est formée de…",
+    "r": "grandes plaques qui bougent lentement",
+    "f": [
+     "un seul bloc immobile",
+     "glace partout"
+    ],
+    "e": "La surface de la Terre est faite de <strong>plaques qui bougent</strong> de quelques centimètres par an."
+   }
+  ],
+  "cours": [
+   2,
+   4
+  ],
+  "portrait": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/6/65/Alfred_Wegener_ca.1924-30.jpg",
+   "leg": "Alfred Wegener, photographie des années 1920"
+  },
+  "texte": "Je m'appelle Alfred Wegener. Je suis né à Berlin, en Allemagne, en 1880. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Alfred-Wegener-Gedenktafel%2C_Wallstra%C3%9Fe_42%2C_Berlin-Mitte%2C_533-639.jpg/1280px-Alfred-Wegener-Gedenktafel%2C_Wallstra%C3%9Fe_42%2C_Berlin-Mitte%2C_533-639.jpg | La plaque en l'honneur d'Alfred Wegener, à Berlin | 5] J'ai étudié l'astronomie, puis je me suis passionné pour la météorologie, la science du temps qu'il fait. Avec mon frère, j'ai battu un record : nous sommes restés plus de cinquante-deux heures en ballon dans le ciel ! [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Wegener_Expedition-1912_008.jpg/1280px-Wegener_Expedition-1912_008.jpg | L'expédition au Groenland à laquelle Wegener a participé, 1912 | enchaîné 10] J'ai participé à plusieurs expéditions au Groenland, pour étudier le climat et la glace. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Pangaea_200Ma.jpg/1280px-Pangaea_200Ma.jpg | Les continents réunis en un seul, la Pangée, il y a deux cents millions d'années (carte moderne) | enchaîné 10] En regardant une carte du monde, j'ai remarqué que les côtes de l'Afrique et de l'Amérique du Sud s'emboîtent comme les pièces d'un puzzle. En 1912, j'ai proposé une idée qui paraissait folle : autrefois, tous les continents étaient réunis en un seul. Puis ils se sont séparés, et ils dérivent lentement. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Mesosaurus_brasiliensis_NTM_I02048.jpg/1280px-Mesosaurus_brasiliensis_NTM_I02048.jpg | Un fossile de mésosaure, un petit reptile retrouvé au Brésil et en Afrique du Sud | enchaîné 10] J'avais des preuves : on retrouve les mêmes fossiles des deux côtés de l'océan Atlantique, comme celui de ce petit reptile qui ne pouvait pas traverser la mer. On retrouve aussi les mêmes roches, comme si on avait déchiré une page de journal en deux. [image: https://upload.wikimedia.org/wikipedia/commons/1/1c/De_Wegener_Kontinente_018.jpg | Une page du livre de Wegener sur la formation des continents et des océans | enchaîné 10] J'ai expliqué tout cela dans un livre. Mais la plupart des géologues se sont moqués de moi : je ne savais pas expliquer quelle force fait bouger les continents. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Wegener_Expedition-1930_026_%28retuschiert%29.jpg/1280px-Wegener_Expedition-1930_026_%28retuschiert%29.jpg | Alfred Wegener (à gauche) et Rasmus Villumsen au Groenland, novembre 1930 | enchaîné 10] En 1930, au cours d'une nouvelle expédition au Groenland, je suis mort dans le froid, à cinquante ans. Trente ans plus tard, les savants ont découvert que la surface de la Terre est faite de grandes plaques qui bougent : j'avais raison ! [retour | 5]"
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Robert Hooke",
+  "dates": "1635 – 1703",
+  "domaine": "Biologie, physique",
+  "retenir": "A observé au microscope de petites cases dans le liège et les a appelées « cellules » (Micrographia, 1665).",
+  "voix": "homme",
+  "id": "hooke",
+  "partie": "vivant",
+  "apres": "65-cellule",
+  "titre": "Robert Hooke et les cellules",
+  "questions": [
+   {
+    "q": "Quel nom Hooke a-t-il donné aux petites cases qu'il a vues dans le liège ?",
+    "r": "des cellules",
+    "f": [
+     "des grains",
+     "des alvéoles"
+    ],
+    "e": "Hooke les a appelées <strong>des cellules</strong>, comme les chambres des moines."
+   },
+   {
+    "q": "Quel instrument Hooke a-t-il amélioré ?",
+    "r": "le microscope",
+    "f": [
+     "la lunette",
+     "le baromètre"
+    ],
+    "e": "Hooke a amélioré <strong>le microscope</strong>, avec un meilleur éclairage."
+   },
+   {
+    "q": "Tous les êtres vivants sont faits…",
+    "r": "de cellules",
+    "f": [
+     "de cristaux",
+     "de liège"
+    ],
+    "e": "Tous les êtres vivants sont faits <strong>de cellules</strong> : une seule chez la bactérie, des milliards chez l'être humain."
+   },
+   {
+    "q": "Avec quel instrument observe-t-on les cellules ?",
+    "r": "le microscope",
+    "f": [
+     "la loupe seule",
+     "le télescope"
+    ],
+    "e": "Les cellules sont si petites qu'on les observe <strong>au microscope</strong>."
+   },
+   {
+    "q": "Comment s'appelle le livre de dessins au microscope de Hooke ?",
+    "r": "Micrographia",
+    "f": [
+     "Le Livre d'optique",
+     "L'Origine des espèces"
+    ],
+    "e": "C'est <strong>Micrographia</strong>, publié en 1665."
+   }
+  ],
+  "cours": [
+   2,
+   3
+  ],
+  "portrait": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/0/08/Micrographia_title_page.gif",
+   "leg": "La page de titre de Micrographia, 1665 (on ne connaît aucun portrait de Robert Hooke)"
+  },
+  "texte": "Je m'appelle Robert Hooke. Je suis né en 1635 sur l'île de Wight, en Angleterre. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/All_Saints%27_Church%2C_Freshwater%2C_Isle_of_Wight%2C_England_01.jpg/1280px-All_Saints%27_Church%2C_Freshwater%2C_Isle_of_Wight%2C_England_01.jpg | L'église de Freshwater, sur l'île de Wight, où le père de Hooke était pasteur | 5] Mon père était pasteur. Enfant, j'étais souvent malade, alors je restais à la maison à fabriquer des maquettes et des horloges en bois. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/ReplIca_of_the_Hooke-Boyle_Air_Pump.jpg/1280px-ReplIca_of_the_Hooke-Boyle_Air_Pump.jpg | Une réplique de la pompe à air de Boyle et Hooke, 1659 | enchaîné 10] À Oxford, je suis devenu l'assistant du savant Robert Boyle, et je lui ai construit une pompe à air pour étudier le vide. [image: https://upload.wikimedia.org/wikipedia/commons/c/c2/Hooke-microscope.png | Le microscope de Robert Hooke, dans son livre Micrographia, 1665 | enchaîné 10] Puis je suis devenu le responsable des expériences de la Société royale de Londres. J'ai amélioré le microscope, avec une lampe et une boule remplie d'eau pour bien éclairer les objets. [image: https://upload.wikimedia.org/wikipedia/commons/0/0d/Micrographia_Schem_11.jpg | Les « cellules » du liège, dessinées par Hooke, 1665 | enchaîné 10] En 1665, j'ai publié *Micrographia*, un livre de dessins faits au microscope. En observant une fine tranche de liège, j'ai vu une multitude de petites cases, comme les chambres des moines dans un monastère. Je les ai appelées des « cellules ». Aujourd'hui, on sait que tous les êtres vivants sont faits de cellules. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/HookeFlea01.jpg/1280px-HookeFlea01.jpg | Une puce dessinée par Hooke, dans Micrographia, 1665 | enchaîné 10] J'ai aussi dessiné une puce, un pou, l'œil d'une mouche, si grands et si précis que les lecteurs n'en revenaient pas ! [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/The_Monument_to_the_Great_Fire_of_London.JPG/1280px-The_Monument_to_the_Great_Fire_of_London.JPG | Le Monument au grand incendie de Londres, construit par Christopher Wren et Robert Hooke | enchaîné 10] Après le grand incendie de Londres, en 1666, j'ai aidé l'architecte Christopher Wren à reconstruire la ville. Je suis mort à Londres en 1703. [retour | 5]"
  },
  {
   "niveau": "4e – 3e",

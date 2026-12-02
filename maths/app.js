@@ -1,4 +1,4 @@
-/* MNEMOMATHS v22 — app.js (assemblé) */
+/* MNEMOMATHS v23 — app.js (assemblé) */
 /* ============================================================
    MNEMOMATHS — programme de l'application
    Les mathématiques à travers la mémoire, du CE1 à la 3e.
@@ -22,8 +22,9 @@
    v19 : les diaporamas des savants du CE entrent dans la progression : après l'exercice qui leur correspond, une case 🎬 Diaporama + ❓ Questions ; l'écran des résultats invite à voir le diaporama ; à la fin du film, le rideau propose les questions ; les questions comptent dans le bilan et les plus importantes rejoignent le quiz de cours. 
    v20 : les diaporamas des savants du CM (Gerbert, Stevin, Ératosthène, Archimède / Copernic, Galilée, Harvey, Volta) entrent dans la progression, avec leurs questions. 
    v21 : quatre nouveaux diaporamas au CE pour les grandeurs (Huygens et l'horloge, Delambre et le mètre) et la géométrie (Dürer, la règle et le compas ; Monge et les solides) ; priorité des opérations : « les multiplications et les divisions » (la voix lisait « multiplications » à l'anglaise). 
-   v22 : « La séance… à quelle heure finit-elle ? » (et non finit-il) ; la calculatrice (4 opérations) apparaît partout où il y a le pavé de chiffres, y compris dans « Nombres et calculs » et pour écrire une heure. */
-const APP_VERSION = 'v22';
+   v22 : « La séance… à quelle heure finit-elle ? » (et non finit-il) ; la calculatrice (4 opérations) apparaît partout où il y a le pavé de chiffres, y compris dans « Nombres et calculs » et pour écrire une heure. 
+   v23 : diaporamas des savants de 6e – 5e, répartis dans les trois domaines (Brahmagupta, Descartes / Pacioli, Florence Nightingale / Euclide, Hypatie). */
+const APP_VERSION = 'v23';
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
    v6 : les exercices et les quiz de cours du 6e – 5e (relatifs, calcul littéral, π, statistiques, probabilités, symétrie centrale…).
@@ -5502,7 +5503,67 @@ const SAVANTS = [
   "dates": "vers 300 av. J.-C.",
   "domaine": "Géométrie",
   "retenir": "Ses Éléments ont servi de livre de géométrie pendant plus de deux mille ans.",
-  "voix": "homme"
+  "voix": "homme",
+  "id": "euclide",
+  "partie": "geometrie",
+  "apres": "65-medi",
+  "titre": "Euclide et les Éléments",
+  "questions": [
+   {
+    "q": "Comment s'appelle le grand livre de géométrie d'Euclide ?",
+    "r": "les Éléments",
+    "f": [
+     "la Summa",
+     "le Discours de la méthode"
+    ],
+    "e": "Euclide a écrit <strong>les Éléments</strong>, en treize livres."
+   },
+   {
+    "q": "Dans quelle ville Euclide a-t-il enseigné ?",
+    "r": "à Alexandrie",
+    "f": [
+     "à Rome",
+     "à Babylone"
+    ],
+    "e": "Euclide a enseigné <strong>à Alexandrie</strong>, en Égypte."
+   },
+   {
+    "q": "La médiatrice d'un segment est la droite…",
+    "r": "perpendiculaire au segment en son milieu",
+    "f": [
+     "parallèle au segment",
+     "qui passe par une seule extrémité"
+    ],
+    "e": "La médiatrice est <strong>perpendiculaire au segment en son milieu</strong> ; ses points sont à égale distance des extrémités."
+   },
+   {
+    "q": "Avec quels instruments Euclide construit-il ses figures ?",
+    "r": "la règle et le compas",
+    "f": [
+     "l'équerre et le rapporteur",
+     "la balance et le mètre"
+    ],
+    "e": "Euclide construit tout avec <strong>la règle et le compas</strong>."
+   },
+   {
+    "q": "Par deux points distincts, il passe…",
+    "r": "une seule droite",
+    "f": [
+     "deux droites",
+     "une infinité de droites"
+    ],
+    "e": "Par deux points distincts passe <strong>une seule droite</strong>."
+   }
+  ],
+  "cours": [
+   2,
+   4
+  ],
+  "portrait": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Euklid2.jpg",
+   "leg": "Euclide imaginé par Juste de Gand, vers 1474 (on ne connaît pas son visage)"
+  },
+  "texte": "Je m'appelle Euclide. J'ai enseigné les mathématiques à Alexandrie, en Égypte, il y a plus de deux mille trois cents ans. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Pharos_of_Alexandria%2C_reconstruction_2021.jpg/1280px-Pharos_of_Alexandria%2C_reconstruction_2021.jpg | Le phare d'Alexandrie, l'une des sept merveilles du monde (reconstitution) | 5] Le roi Ptolémée avait fait de sa ville la capitale des savants, avec une immense bibliothèque, et un phare géant à l'entrée du port. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/School_of_Athens_Raphael_detail_01.jpg/1280px-School_of_Athens_Raphael_detail_01.jpg | Un savant traçant une figure au compas, dans L'École d'Athènes de Raphaël, 1511 | enchaîné 10] J'ai rassemblé tout ce que l'on savait en géométrie dans un grand ouvrage en treize livres : les *Éléments*. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/P._Oxy._I_29.jpg/1280px-P._Oxy._I_29.jpg | Un fragment de papyrus des Éléments d'Euclide, recopié vers l'an 100, trouvé en Égypte | enchaîné 10] Je commence par des définitions : le point, la droite, le cercle. Puis quelques règles admises par tous, comme celle-ci : par deux points, il passe une seule droite. Et à partir de là, je démontre tout le reste, pas à pas, sans rien laisser au hasard. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Euclide%2C_Elementa_geometriae%2C_1482.jpg/1280px-Euclide%2C_Elementa_geometriae%2C_1482.jpg | La première édition imprimée des Éléments, Venise, 1482 | enchaîné 10] Avec seulement une règle et un compas, je montre comment construire un triangle équilatéral, partager un segment en deux parties égales, ou tracer la droite perpendiculaire à un segment en son milieu : c'est la médiatrice. Tous ses points sont à la même distance des deux extrémités du segment. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Ricci_Guangqi_2.jpg/1280px-Ricci_Guangqi_2.jpg | Matteo Ricci et Xu Guangqi, qui ont traduit les Éléments en chinois en 1607, gravure de 1667 | enchaîné 10] Mes Éléments ont été recopiés, traduits en arabe, en latin et même en chinois, puis imprimés. Pendant plus de deux mille ans, c'est avec mon livre que l'on a appris la géométrie dans le monde entier. [retour | 5]"
  },
  {
   "niveau": "6e – 5e",
@@ -5510,7 +5571,64 @@ const SAVANTS = [
   "dates": "vers 355 – 415",
   "domaine": "Géométrie, astronomie",
   "retenir": "L'une des premières mathématiciennes connues ; enseignait les mathématiques et l'astronomie à Alexandrie.",
-  "voix": "femme"
+  "voix": "femme",
+  "id": "hypatie",
+  "partie": "geometrie",
+  "apres": "65-angles",
+  "titre": "Hypatie, mathématicienne d'Alexandrie",
+  "questions": [
+   {
+    "q": "Qui a appris les mathématiques à Hypatie ?",
+    "r": "son père, Théon",
+    "f": [
+     "sa mère",
+     "Euclide"
+    ],
+    "e": "Son père, <strong>Théon</strong>, mathématicien et astronome, lui a tout appris."
+   },
+   {
+    "q": "Dans quelle ville Hypatie enseignait-elle ?",
+    "r": "à Alexandrie",
+    "f": [
+     "à Athènes",
+     "à Rome"
+    ],
+    "e": "Hypatie enseignait <strong>à Alexandrie</strong>, en Égypte."
+   },
+   {
+    "q": "Avec un astrolabe, on mesure la hauteur des étoiles grâce à…",
+    "r": "des angles",
+    "f": [
+     "des poids",
+     "des volumes"
+    ],
+    "e": "L'astrolabe mesure <strong>des angles</strong>, pour connaître l'heure ou se repérer."
+   },
+   {
+    "q": "Un angle se mesure en…",
+    "r": "degrés",
+    "f": [
+     "centimètres",
+     "litres"
+    ],
+    "e": "Un angle se mesure en <strong>degrés</strong>, avec un rapporteur."
+   },
+   {
+    "q": "Un angle droit mesure…",
+    "r": 90,
+    "u": "°",
+    "e": "Un angle droit mesure <strong>90°</strong> ; un angle plat, 180°."
+   }
+  ],
+  "cours": [
+   3,
+   4
+  ],
+  "portrait": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/0/07/Hypatia_portrait.png",
+   "leg": "Hypatie imaginée par Jules Maurice Gaspard, 1908 (on ne connaît pas son visage)"
+  },
+  "texte": "Je m'appelle Hypatie. Je suis née à Alexandrie, en Égypte, il y a plus de mille six cents ans. [image: https://upload.wikimedia.org/wikipedia/commons/3/3a/Ptolemaicsystem-small.png | Le monde selon Ptolémée : la Terre au centre, entourée des planètes et des étoiles | 5] Mon père, Théon, était mathématicien et astronome. Il m'a tout appris. Ensemble, nous avons étudié et expliqué les livres des grands savants, comme ceux de l'astronome Ptolémée. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Letter_of_Synesius_to_Hypatia_b2.jpg/1280px-Letter_of_Synesius_to_Hypatia_b2.jpg | Une lettre de Synésios à Hypatie, dans une ancienne édition imprimée | enchaîné 10] Je suis devenue professeure à Alexandrie. Des élèves venaient de loin pour m'écouter. L'un d'eux, Synésios, devenu évêque, m'a écrit des lettres que l'on a conservées. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Astrolabio_%2816787706916%29.jpg/1280px-Astrolabio_%2816787706916%29.jpg | Un astrolabe arabe fabriqué à Tolède en 1067 | enchaîné 10] Dans ces lettres, il raconte que je lui ai appris à construire un astrolabe : un instrument qui mesure la hauteur des étoiles par des angles, pour connaître l'heure ou se repérer. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Euclid_Vat_ms_no_190_I_prop_47.jpg/1280px-Euclid_Vat_ms_no_190_I_prop_47.jpg | Une page des Éléments d'Euclide, dans un manuscrit grec du IXe siècle | enchaîné 10] J'ai aussi étudié les courbes que l'on obtient en coupant un cône, et les problèmes de nombres du savant Diophante. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Pharos_of_Alexandria%2C_reconstruction_2021.jpg/1280px-Pharos_of_Alexandria%2C_reconstruction_2021.jpg | Le phare d'Alexandrie (reconstitution) | enchaîné 10] Dans ma ville, les disputes entre religions sont devenues violentes. En 415, j'ai été tuée par une foule en colère. Je suis l'une des premières femmes mathématiciennes dont on connaît le nom. [retour | 5]"
  },
  {
   "niveau": "6e – 5e",
@@ -5518,7 +5636,67 @@ const SAVANTS = [
   "dates": "598 – vers 668",
   "domaine": "Calcul",
   "retenir": "A donné les premières règles de calcul avec les nombres négatifs (les « dettes ») et avec le zéro.",
-  "voix": "homme"
+  "voix": "homme",
+  "id": "brahmagupta",
+  "partie": "nombres",
+  "apres": "65-rel",
+  "titre": "Brahmagupta, le zéro et les nombres négatifs",
+  "questions": [
+   {
+    "q": "Comment Brahmagupta appelait-il les nombres négatifs ?",
+    "r": "les dettes",
+    "f": [
+     "les fortunes",
+     "les zéros"
+    ],
+    "e": "Brahmagupta appelait les nombres négatifs <strong>les dettes</strong>, et les positifs les fortunes."
+   },
+   {
+    "q": "Le produit de deux nombres négatifs est…",
+    "r": "positif",
+    "f": [
+     "négatif",
+     "toujours nul"
+    ],
+    "e": "« Le produit de deux dettes est une fortune » : (−3) × (−2) = <strong>+6</strong>, un nombre positif."
+   },
+   {
+    "q": "Un nombre multiplié par zéro donne…",
+    "r": "zéro",
+    "f": [
+     "ce nombre",
+     "un"
+    ],
+    "e": "Tout nombre multiplié par zéro donne <strong>zéro</strong> : 7 × 0 = 0."
+   },
+   {
+    "q": "Dans quel pays vivait Brahmagupta ?",
+    "r": "en Inde",
+    "f": [
+     "en Grèce",
+     "en Chine"
+    ],
+    "e": "Brahmagupta vivait <strong>en Inde</strong>, il y a près de 1 400 ans."
+   },
+   {
+    "q": "Dans quelle ville son livre a-t-il été traduit en arabe ?",
+    "r": "à Bagdad",
+    "f": [
+     "à Rome",
+     "à Paris"
+    ],
+    "e": "Son livre a été traduit en arabe <strong>à Bagdad</strong>, puis le calcul indien est passé en Europe."
+   }
+  ],
+  "cours": [
+   1,
+   2
+  ],
+  "portrait": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Bas-relief_of_Brahmagupta.jpg/1280px-Bas-relief_of_Brahmagupta.jpg",
+   "leg": "Brahmagupta imaginé sur un bas-relief moderne, à Delhi (on ne connaît pas son visage)"
+  },
+  "texte": "Je m'appelle Brahmagupta. Je suis né en Inde en 598, il y a près de mille quatre cents ans. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Vedh_Shala%2C_Ujjain_01.jpg/1280px-Vedh_Shala%2C_Ujjain_01.jpg | L'observatoire d'Ujjain, la ville des astronomes indiens (construit plus tard, au XVIIIe siècle) | 5] J'ai vécu dans le nord-ouest de l'Inde, et j'ai dirigé l'observatoire d'Ujjain, la grande ville des astronomes indiens. [image: https://upload.wikimedia.org/wikipedia/commons/1/18/P%E1%B9%9Bth%C5%ABdhaka%E2%80%99s_10th_century_commentary_on_Brahmagupta%E2%80%99s_Br%C4%81hmasphu%E1%B9%ADasiddh%C4%81nta.jpg | Une copie d'un commentaire du livre de Brahmagupta | enchaîné 10] En 628, à trente ans, j'ai écrit un grand livre d'astronomie et de mathématiques. Je l'ai écrit en vers, pour que l'on puisse l'apprendre par cœur. [image: https://upload.wikimedia.org/wikipedia/commons/6/63/Bakhshali_manuscript.jpg | Le manuscrit de Bakhshali, où le zéro est noté par un point | enchaîné 10] En Inde, on écrivait déjà les nombres avec dix chiffres, et un petit signe pour le vide. Moi, j'ai traité le zéro comme un vrai nombre, avec ses règles : un nombre plus zéro reste ce nombre ; un nombre moins lui-même donne zéro ; un nombre multiplié par zéro donne zéro. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/0121521_Chaturbhuj_Temple%2C_Gwalior_Fort%2C_Madhya_Pradesh_37_%28where_is_zero_in_this_Hindu_inscription%29.jpg/1280px-0121521_Chaturbhuj_Temple%2C_Gwalior_Fort%2C_Madhya_Pradesh_37_%28where_is_zero_in_this_Hindu_inscription%29.jpg | Une inscription du temple de Gwalior, en Inde : l'un des plus anciens zéros gravés dans la pierre (IXe siècle) | enchaîné 10] J'ai aussi donné les règles des nombres négatifs. Je les appelais les « dettes », et les nombres positifs, les « fortunes ». Une dette retirée de zéro devient une fortune. Le produit de deux dettes est une fortune ; le produit d'une dette par une fortune est une dette. [image: https://upload.wikimedia.org/wikipedia/commons/2/2c/Maqamat_hariri.jpg | Des savants dans une bibliothèque, peinture arabe de 1237 | enchaîné 10] Plus d'un siècle après ma mort, mon livre a été traduit en arabe à Bagdad. C'est ainsi que les savants arabes, comme al-Khwarizmi, ont appris le calcul indien, avant de le transmettre à l'Europe. [retour | 5]"
  },
  {
   "niveau": "6e – 5e",
@@ -5526,7 +5704,64 @@ const SAVANTS = [
   "dates": "vers 1445 – 1517",
   "domaine": "Calcul, géométrie",
   "retenir": "Sa Summa (1494) a fait connaître le calcul et la comptabilité ; La Divine Proportion a été illustrée par Léonard de Vinci, son ami.",
-  "voix": "homme"
+  "voix": "homme",
+  "id": "pacioli",
+  "partie": "grandeurs",
+  "apres": "65-prop",
+  "titre": "Luca Pacioli, la règle de trois et Léonard de Vinci",
+  "questions": [
+   {
+    "q": "Comment s'appelle la méthode qui permet de trouver le prix de 5 objets quand on connaît le prix de 3 ?",
+    "r": "la règle de trois",
+    "f": [
+     "la règle des signes",
+     "la preuve par neuf"
+    ],
+    "e": "C'est <strong>la règle de trois</strong> : on passe par le prix d'un objet, puis on multiplie."
+   },
+   {
+    "q": "Si 3 cahiers coûtent 6 €, combien coûtent 5 cahiers ?",
+    "r": 10,
+    "u": "€",
+    "e": "Un cahier coûte 6 ÷ 3 = 2 €, donc 5 cahiers coûtent 5 × 2 = <strong>10 €</strong>."
+   },
+   {
+    "q": "Quel grand artiste a illustré un livre de Pacioli ?",
+    "r": "Léonard de Vinci",
+    "f": [
+     "Michel-Ange",
+     "Raphaël"
+    ],
+    "e": "<strong>Léonard de Vinci</strong>, son ami, a dessiné les solides de La Divine Proportion."
+   },
+   {
+    "q": "Quelle méthode, encore utilisée aujourd'hui, Pacioli a-t-il expliquée ?",
+    "r": "la comptabilité en partie double",
+    "f": [
+     "la vaccination",
+     "la triangulation"
+    ],
+    "e": "Pacioli a expliqué <strong>la comptabilité en partie double</strong>, utilisée par les comptables."
+   },
+   {
+    "q": "En quelle langue Pacioli a-t-il écrit la Summa, pour que les marchands la lisent ?",
+    "r": "en italien",
+    "f": [
+     "en latin",
+     "en grec"
+    ],
+    "e": "Il l'a écrite <strong>en italien</strong>, la langue des marchands, et non en latin."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ],
+  "portrait": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Pacioli.jpg/1280px-Pacioli.jpg",
+   "leg": "Luca Pacioli, portrait attribué à Jacopo de' Barbari, 1495, musée de Capodimonte, Naples"
+  },
+  "texte": "Je m'appelle Luca Pacioli. Je suis né à Sansepolcro, en Toscane, au milieu du quinzième siècle. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Sansepolcro_%E2%80%93_Piazza_Garibaldi.jpg/1280px-Sansepolcro_%E2%80%93_Piazza_Garibaldi.jpg | Sansepolcro, la ville natale de Pacioli, gravure de 1897 | 5] Dans ma ville vivait un grand peintre qui était aussi mathématicien, Piero della Francesca. Il m'a fait découvrir la géométrie. Jeune homme, j'ai été le précepteur des fils d'un riche marchand de Venise, et j'y ai appris le commerce. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Titelbladet_till_%22Summa_de_arithmetica_...%22.jpg/1280px-Titelbladet_till_%22Summa_de_arithmetica_...%22.jpg | La Summa de Pacioli, dans une réédition de 1523 | enchaîné 10] Je suis devenu moine franciscain, et professeur de mathématiques dans plusieurs villes d'Italie. En 1494, j'ai fait imprimer à Venise un énorme livre, la *Summa*. On y trouvait tout ce qu'il fallait savoir en calcul, en géométrie et en proportions. Je l'ai écrit en italien, et non en latin, pour que les marchands puissent le lire. [image: https://upload.wikimedia.org/wikipedia/commons/3/3f/Pacioli_-_Summa_de_arithmetica_geometria%2C_1523_-_1363187.jpeg | Une page de la Summa, dans une réédition de 1523 | enchaîné 10] On y trouve la règle de trois, dont les marchands se servaient sans cesse. Si trois pièces de tissu coûtent douze ducats, combien coûtent cinq pièces ? On cherche d'abord le prix d'une pièce, puis on multiplie. J'y ai aussi expliqué la comptabilité en partie double, la méthode des marchands vénitiens pour noter chaque somme deux fois : ce que l'on reçoit, et ce que l'on doit. Les comptables l'utilisent encore. [image: https://upload.wikimedia.org/wikipedia/commons/1/18/Leonardo_polyhedra.png | Des solides dessinés par Léonard de Vinci pour le livre de Pacioli | enchaîné 10] À Milan, j'ai rencontré Léonard de Vinci, et nous sommes devenus amis. Il a dessiné pour mon livre *La Divine Proportion* de magnifiques solides, qu'on croirait faits de baguettes. [image: https://upload.wikimedia.org/wikipedia/commons/1/12/De_divina_proportione_-_Vigintisex_Basium_Planum_Vacuum.jpg | Un solide à vingt-six faces, dessiné par Léonard de Vinci, 1509 | enchaîné 10] La divine proportion, c'est une façon de partager une longueur en deux parties qui paraît particulièrement harmonieuse, et que les artistes ont beaucoup admirée. Je suis mort dans ma ville natale en 1517. [retour | 5]"
  },
  {
   "niveau": "6e – 5e",
@@ -5534,7 +5769,135 @@ const SAVANTS = [
   "dates": "1596 – 1650",
   "domaine": "Géométrie, algèbre",
   "retenir": "A relié les nombres et les figures : un point se repère par deux nombres ; on lui doit l'écriture x, x².",
-  "voix": "homme"
+  "voix": "homme",
+  "id": "descartes",
+  "partie": "nombres",
+  "apres": "65-litt",
+  "titre": "René Descartes et la lettre x",
+  "questions": [
+   {
+    "q": "Quelle lettre Descartes utilisait-il pour un nombre inconnu ?",
+    "r": "x",
+    "f": [
+     "a",
+     "n"
+    ],
+    "e": "Descartes notait les inconnues avec les dernières lettres : <strong>x</strong>, y et z."
+   },
+   {
+    "q": "Comment s'appelle le livre de Descartes sur la façon de bien raisonner ?",
+    "r": "le Discours de la méthode",
+    "f": [
+     "les Éléments",
+     "la Summa"
+    ],
+    "e": "C'est le <strong>Discours de la méthode</strong>, publié en 1637."
+   },
+   {
+    "q": "Quelle phrase célèbre est de Descartes ?",
+    "r": "« Je pense, donc je suis. »",
+    "f": [
+     "« Eurêka ! »",
+     "« Et pourtant, elle tourne ! »"
+    ],
+    "e": "Descartes a écrit : <strong>« Je pense, donc je suis. »</strong>"
+   },
+   {
+    "q": "Dans l'expression 3x, que veut dire 3x ?",
+    "r": "3 × x",
+    "f": [
+     "3 + x",
+     "33"
+    ],
+    "e": "3x veut dire <strong>3 × x</strong> : on n'écrit pas le signe × devant une lettre."
+   },
+   {
+    "q": "x × x s'écrit aussi…",
+    "r": "x²",
+    "f": [
+     "2x",
+     "xx2"
+    ],
+    "e": "x × x = <strong>x²</strong> (x au carré), comme l'écrivait déjà Descartes."
+   }
+  ],
+  "cours": [
+   3,
+   4
+  ],
+  "portrait": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/7/73/Frans_Hals_-_Portret_van_Ren%C3%A9_Descartes.jpg",
+   "leg": "René Descartes, d'après Frans Hals, vers 1649"
+  },
+  "texte": "Je m'appelle René Descartes. Je suis né en 1596 en Touraine, dans un village qui porte aujourd'hui mon nom. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Maison_de_Ren%C3%A9_DESCARTES_-_Jean-Charles_GUILLO.JPG/1280px-Maison_de_Ren%C3%A9_DESCARTES_-_Jean-Charles_GUILLO.JPG | La maison natale de Descartes, dans la ville de Descartes, en Indre-et-Loire | 5] Ma mère est morte quand j'avais un an. Mon père m'a envoyé au collège des jésuites de La Flèche. J'y ai aimé par-dessus tout les mathématiques, parce que leurs raisonnements sont sûrs. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Page_de_titre_de_la_premi%C3%A8re_%C3%A9dition_du_discours_de_la_m%C3%A9thode.jpg/1280px-Page_de_titre_de_la_premi%C3%A8re_%C3%A9dition_du_discours_de_la_m%C3%A9thode.jpg | Le Discours de la méthode, 1637 | enchaîné 10] Après des études de droit, j'ai voyagé, et j'ai même été soldat. Puis je me suis installé en Hollande, où j'ai pu travailler en paix pendant plus de vingt ans. En 1637, j'ai publié le *Discours de la méthode*. J'y explique comment bien raisonner : douter de ce qui n'est pas certain, découper chaque difficulté en petits morceaux, et avancer du plus simple au plus compliqué. [image: https://upload.wikimedia.org/wikipedia/commons/6/6d/Page9-Descartes_La_G%C3%A9om%C3%A9trie.jpg | Une page de La Géométrie de Descartes, 1637 : on y voit les lettres x, y et z | enchaîné 10] Avec ce livre, j'ai publié *La Géométrie*. J'y ai noté les nombres inconnus avec les dernières lettres de l'alphabet, x, y et z, et les nombres connus avec les premières, a, b et c. J'ai aussi écrit les puissances comme aujourd'hui : x au carré, x au cube. On peut ainsi calculer avec des lettres comme avec des nombres. [image: https://upload.wikimedia.org/wikipedia/commons/0/0c/DescartesLaGeometrieIntroPage.jpg | La première page de La Géométrie, 1637 | enchaîné 10] Surtout, j'ai relié les nombres et les figures : un point peut être repéré par deux nombres, et une ligne peut être décrite par un calcul. C'est pourquoi on parle aujourd'hui de repère cartésien, d'après mon nom. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Dispute_of_Queen_Cristina_Vasa_and_Rene_Descartes.png/1280px-Dispute_of_Queen_Cristina_Vasa_and_Rene_Descartes.png | Descartes à la cour de la reine Christine de Suède, tableau de Nils Forsberg, 1884 | enchaîné 10] On connaît aussi ma phrase : « Je pense, donc je suis. » En 1649, la reine Christine de Suède m'a invité à Stockholm, pour que je lui donne des leçons à cinq heures du matin, dans le froid de l'hiver. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Rene_Descartes_monument_in_the_Adolf_Fredriks_Kyrka_Stockholm_2.jpg/1280px-Rene_Descartes_monument_in_the_Adolf_Fredriks_Kyrka_Stockholm_2.jpg | Le monument à Descartes, église Adolf-Frédéric, Stockholm | enchaîné 10] Je suis tombé malade, et je suis mort à Stockholm, quelques mois après mon arrivée. [retour | 5]"
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Florence Nightingale",
+  "dates": "1820 – 1910",
+  "domaine": "Statistiques",
+  "retenir": "Infirmière, a montré par des statistiques et des diagrammes que l'hygiène sauvait des vies (guerre de Crimée, 1854-1856).",
+  "voix": "femme",
+  "id": "nightingale",
+  "partie": "grandeurs",
+  "apres": "65-stat",
+  "titre": "Florence Nightingale, les statistiques qui sauvent des vies",
+  "questions": [
+   {
+    "q": "Qu'ont montré les statistiques de Florence Nightingale ?",
+    "r": "que beaucoup de soldats mouraient de maladies dues à la saleté",
+    "f": [
+     "que les soldats mouraient surtout de froid",
+     "que les hôpitaux étaient trop propres"
+    ],
+    "e": "Ses chiffres ont montré que <strong>les maladies dues à la saleté</strong> tuaient plus que les blessures."
+   },
+   {
+    "q": "Quel surnom les soldats ont-ils donné à Florence Nightingale ?",
+    "r": "la dame à la lampe",
+    "f": [
+     "la dame aux chiffres",
+     "la dame en blanc"
+    ],
+    "e": "Elle passait la nuit avec une lampe : c'était <strong>la dame à la lampe</strong>."
+   },
+   {
+    "q": "Pour présenter clairement des données, on peut utiliser…",
+    "r": "un diagramme",
+    "f": [
+     "un poème",
+     "une recette"
+    ],
+    "e": "Un <strong>diagramme</strong> (en bâtons, circulaire…) rend les données faciles à comparer."
+   },
+   {
+    "q": "Quel était le métier de Florence Nightingale ?",
+    "r": "infirmière",
+    "f": [
+     "professeure de piano",
+     "capitaine de navire"
+    ],
+    "e": "Florence Nightingale était <strong>infirmière</strong>, et passionnée de mathématiques."
+   },
+   {
+    "q": "Dans un diagramme circulaire, une part plus grande représente…",
+    "r": "un effectif plus grand",
+    "f": [
+     "un effectif plus petit",
+     "toujours la moitié"
+    ],
+    "e": "Plus la part est grande, plus <strong>l'effectif est grand</strong>."
+   }
+  ],
+  "cours": [
+   2,
+   4
+  ],
+  "portrait": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Florence_Nightingale_%28H_Hering_NPG_x82368%29.jpg",
+   "leg": "Florence Nightingale, photographie de Henry Hering, vers 1860"
+  },
+  "texte": "Je m'appelle Florence Nightingale. Je suis née en 1820 à Florence, en Italie : mes parents anglais, qui voyageaient, m'ont donné le nom de cette ville. [image: https://upload.wikimedia.org/wikipedia/commons/a/a1/Embley_Park.jpg | Embley Park, la maison de famille de Florence Nightingale, en Angleterre | 5] J'ai grandi en Angleterre, dans une famille riche. Mon père m'a appris lui-même les mathématiques, que j'adorais. Mais je voulais être utile : je voulais devenir infirmière, un métier très mal vu pour une jeune fille de mon milieu. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Nightingale_receiving_the_Wounded_at_Scutari_by_Jerry_BarrettFXD.jpg/1280px-Nightingale_receiving_the_Wounded_at_Scutari_by_Jerry_BarrettFXD.jpg | Florence Nightingale reçoit les blessés à Scutari, tableau de Jerry Barrett | enchaîné 10] En 1854, pendant la guerre de Crimée, je suis partie avec trente-huit infirmières soigner les soldats anglais, dans un grand hôpital près de Constantinople. C'était terrible : les malades étaient entassés, sans eau propre, au milieu de la saleté. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Crimean_War%3B_Florence_Nightingale_at_Scutari_Hospital%2C_1856%2C_Wellcome_V0015400.jpg/1280px-Crimean_War%3B_Florence_Nightingale_at_Scutari_Hospital%2C_1856%2C_Wellcome_V0015400.jpg | Florence Nightingale à l'hôpital de Scutari, 1856 | enchaîné 10] La nuit, je passais voir les malades avec une lampe : les soldats m'ont surnommée « la dame à la lampe ». J'ai fait nettoyer l'hôpital, laver le linge et améliorer la nourriture. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Nightingale-mortality.jpg/1280px-Nightingale-mortality.jpg | Le diagramme de Florence Nightingale, 1858 : chaque part représente un mois | enchaîné 10] Surtout, j'ai compté. Mois après mois, j'ai noté le nombre de soldats morts, et la cause de chaque mort. Les chiffres étaient clairs : beaucoup plus de soldats mouraient de maladies dues à la saleté que de leurs blessures ! [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Diagram_of_the_Causes_of_Mortality_in_the_Army_in_the_East._%28IA_dr_diagram-of-the-causes-of-mortality-in-the-army-in-the-east-10563002%29.jpg/1280px-Diagram_of_the_Causes_of_Mortality_in_the_Army_in_the_East._%28IA_dr_diagram-of-the-causes-of-mortality-in-the-army-in-the-east-10563002%29.jpg | Le diagramme des causes de mortalité dans l'armée d'Orient, par Florence Nightingale | enchaîné 10] Pour convaincre les ministres, j'ai dessiné un graphique en forme de fleur : chaque part représente un mois, et sa taille montre le nombre de morts. Un dessin se comprend plus vite qu'un tableau de nombres. En 1858, je suis devenue la première femme membre de la Société royale de statistique. [image: https://upload.wikimedia.org/wikipedia/commons/2/29/Florence_Nightingale_monument_London.jpg | La statue de Florence Nightingale, à Londres | enchaîné 10] J'ai ensuite fondé à Londres une école d'infirmières, et mes idées sur l'hygiène ont sauvé des milliers de vies. Je suis morte à Londres, à quatre-vingt-dix ans. [retour | 5]"
  },
  {
   "niveau": "4e – 3e",
