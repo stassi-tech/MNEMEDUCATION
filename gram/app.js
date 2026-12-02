@@ -1,4 +1,4 @@
-/* MNEMOGRAM v127 — app.js */
+/* MNEMOGRAM v129 — app.js */
 /* ============================================================
    MNEMOGRAM — programme de l'application
    Jeu 1 : Reconnaissance des natures.
@@ -17,7 +17,9 @@ function versLeTableau() {
   s.insertAdjacentHTML('beforeend', `<span class="mm-explic-tableau">${d.innerHTML}</span>`);
   d.innerHTML = '';
 }
-/* v127 : diaporama d'Arnauld et Lancelot, la grammaire de Port-Royal (6e – 5e, après « Combien de propositions ? »), avec ses questions.
+/* v129 : le diaporama de Bescherelle s'ouvre et se referme sur son visage (le médaillon de sa tombe, trouvé par Stéphane).
+   v128 : diaporama de Champollion et les hiéroglyphes (4e – 3e, après « Les homophones grammaticaux »), avec ses questions.
+   v127 : diaporama d'Arnauld et Lancelot, la grammaire de Port-Royal (6e – 5e, après « Combien de propositions ? »), avec ses questions.
    v126 : diaporama de Vaugelas et le bon usage (CM, après « Accorder dans le groupe nominal »), avec ses questions.
    v125 : les diaporamas des savants arrivent (bouton 🎬 en haut) ; premier film : Louis-Nicolas Bescherelle et l'art de conjuguer, après « les trois groupes de verbes » au CE, avec ses questions.
    v124 : mentions légales et contact de MNEMÉDUCATION (contact@mnemeducation.fr), case d'accord de l'adulte à la création du compte.
@@ -25,7 +27,7 @@ function versLeTableau() {
    v122 : la voix traduit en phrases les « + » et les « = » des formules (voir formulesEnMots).
    v121 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation,
    fiche du joueur, scores) ; le choix droitier / gaucher est aussi dans Mes paramètres techniques.*/
-const APP_VERSION = 'v127';
+const APP_VERSION = 'v129';
 
 const $ = (id) => document.getElementById(id);
 
@@ -7553,10 +7555,10 @@ const SAVANTS = [
   "apres": "ce-groupes",
   "titre": "Bescherelle et l'art de conjuguer",
   "portrait": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Bescherelle_-_Grammaire_nationale.djvu/page1-1280px-Bescherelle_-_Grammaire_nationale.djvu.jpg",
-   "leg": "La Grammaire nationale des frères Bescherelle (pas de portrait disponible)"
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Tombeau_de_Louis-Nicolas_Bescherelle_%281802%E2%80%931883%29_4.jpg/1280px-Tombeau_de_Louis-Nicolas_Bescherelle_%281802%E2%80%931883%29_4.jpg",
+   "leg": "Le médaillon de Louis-Nicolas Bescherelle sur sa tombe, à Valmondois"
   },
-  "texte": "Je m'appelle Louis-Nicolas Bescherelle. Je suis né à Paris en 1802. [image: https://upload.wikimedia.org/wikipedia/commons/a/ad/Bescherelle-1880%2C_front.png | Un dictionnaire de Bescherelle, édition de 1880 | 5] J'ai étudié au collège Bourbon, à Paris. Puis j'ai travaillé dans les archives du Conseil d'État, et comme bibliothécaire au palais du Louvre : j'étais toujours entouré de livres. Avec mon frère Henri, j'ai écrit une grande grammaire, la *Grammaire nationale*. Pour chaque règle, nous avons donné des exemples tirés des grands écrivains. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Bescherelle_ain%C3%A9_-_Dictionnaire_national%2C_A1.png/1280px-Bescherelle_ain%C3%A9_-_Dictionnaire_national%2C_A1.png | Une page du Dictionnaire national de Bescherelle | enchaîné 10] En 1842, toujours avec mon frère, j'ai publié un livre tout entier consacré aux conjugaisons. Puis, en 1848, j'ai écrit *L'Art de conjuguer* : deux cent quinze modèles de conjugaison, rangés dans des tableaux, et une liste de six mille cinq cents verbes environ. Pour conjuguer un verbe, on cherche son modèle, et on fait pareil ! Aujourd'hui, on range les verbes en trois groupes : le premier groupe, avec les verbes comme chanter ; le deuxième groupe, avec les verbes comme finir, qui font « nous finissons » ; et le troisième groupe, avec tous les autres, comme prendre ou voir. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Tombeau_de_Louis-Nicolas_Bescherelle_%281802%E2%80%931883%29_1.jpg/1280px-Tombeau_de_Louis-Nicolas_Bescherelle_%281802%E2%80%931883%29_1.jpg | La tombe de Louis-Nicolas Bescherelle, à Valmondois, dans le Val-d'Oise | enchaîné 10] J'ai aussi écrit un grand dictionnaire. Je suis mort à Paris en 1883. Aujourd'hui encore, quand on cherche comment conjuguer un verbe, on ouvre « le Bescherelle », le livre qui porte mon nom. [retour | 5]",
+  "texte": "Je m'appelle Louis-Nicolas Bescherelle. Je suis né à Paris en 1802. [image: https://upload.wikimedia.org/wikipedia/commons/a/ad/Bescherelle-1880%2C_front.png | Un dictionnaire de Bescherelle, édition de 1880 | 5] J'ai étudié au collège Bourbon, à Paris. Puis j'ai travaillé dans les archives du Conseil d'État, et comme bibliothécaire au palais du Louvre : j'étais toujours entouré de livres. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Bescherelle_-_Grammaire_nationale.djvu/page1-1280px-Bescherelle_-_Grammaire_nationale.djvu.jpg | La Grammaire nationale des frères Bescherelle | enchaîné 10] Avec mon frère Henri, j'ai écrit une grande grammaire, la *Grammaire nationale*. Pour chaque règle, nous avons donné des exemples tirés des grands écrivains. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Bescherelle_ain%C3%A9_-_Dictionnaire_national%2C_A1.png/1280px-Bescherelle_ain%C3%A9_-_Dictionnaire_national%2C_A1.png | Une page du Dictionnaire national de Bescherelle | enchaîné 10] En 1842, toujours avec mon frère, j'ai publié un livre tout entier consacré aux conjugaisons. Puis, en 1848, j'ai écrit *L'Art de conjuguer* : deux cent quinze modèles de conjugaison, rangés dans des tableaux, et une liste de six mille cinq cents verbes environ. Pour conjuguer un verbe, on cherche son modèle, et on fait pareil ! Aujourd'hui, on range les verbes en trois groupes : le premier groupe, avec les verbes comme chanter ; le deuxième groupe, avec les verbes comme finir, qui font « nous finissons » ; et le troisième groupe, avec tous les autres, comme prendre ou voir. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Tombeau_de_Louis-Nicolas_Bescherelle_%281802%E2%80%931883%29_1.jpg/1280px-Tombeau_de_Louis-Nicolas_Bescherelle_%281802%E2%80%931883%29_1.jpg | La tombe de Louis-Nicolas Bescherelle, à Valmondois, dans le Val-d'Oise | enchaîné 10] J'ai aussi écrit un grand dictionnaire. Je suis mort à Paris en 1883. Aujourd'hui encore, quand on cherche comment conjuguer un verbe, on ouvre « le Bescherelle », le livre qui porte mon nom. [retour | 5]",
   "questions": [
    {
     "q": "Quel livre porte encore le nom de Bescherelle ?",
@@ -7750,7 +7752,67 @@ const SAVANTS = [
   "dates": "1790 – 1832",
   "domaine": "Écritures anciennes",
   "voix": "homme",
-  "retenir": "A déchiffré les hiéroglyphes égyptiens en 1822, grâce à la pierre de Rosette."
+  "retenir": "A déchiffré les hiéroglyphes égyptiens en 1822 grâce à la pierre de Rosette : ils mêlent des signes pour les sons et des signes pour le sens.",
+  "id": "champollion",
+  "partie": "mots",
+  "apres": "c43-homo",
+  "titre": "Champollion déchiffre les hiéroglyphes",
+  "portrait": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Jean-Fran%C3%A7ois_Champollion%2C_by_L%C3%A9on_Cogniet.jpg/1280px-Jean-Fran%C3%A7ois_Champollion%2C_by_L%C3%A9on_Cogniet.jpg",
+   "leg": "Jean-François Champollion, portrait par Léon Cogniet, 1831, musée du Louvre"
+  },
+  "texte": "Je m'appelle Jean-François Champollion. Je suis né en 1790 à Figeac, une petite ville du Lot. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Museum_Champollion_in_Figeac_01.jpg/1280px-Museum_Champollion_in_Figeac_01.jpg | Le musée Champollion, les écritures du monde, à Figeac | 5] La maison où je suis né est aujourd'hui un musée consacré aux écritures du monde. Enfant, j'étais déjà passionné par les langues. [image: https://upload.wikimedia.org/wikipedia/commons/3/3b/Jacques-Joseph_Champollion-Figeac_young.jpg | Jacques-Joseph Champollion-Figeac, le frère aîné de Jean-François | enchaîné 10] Mon frère aîné, Jacques-Joseph, m'a fait étudier à Grenoble. J'y ai appris le latin, le grec, l'hébreu, l'arabe, et surtout le copte, la langue des chrétiens d'Égypte, qui descend de l'égyptien ancien. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Rosetta_Stone.JPG/1280px-Rosetta_Stone.JPG | La pierre de Rosette, au British Museum, à Londres | enchaîné 10] En 1799, des soldats français ont découvert en Égypte une pierre gravée : la pierre de Rosette. Elle porte le même texte écrit trois fois : en hiéroglyphes, dans une autre écriture égyptienne, le démotique, et en grec. Grâce au grec, que l'on savait lire, on pouvait comparer les trois textes. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Lettre_%C3%A0_M._Dacier_%281822%29.jpg/1280px-Lettre_%C3%A0_M._Dacier_%281822%29.jpg | La Lettre à M. Dacier de Champollion, en 1822 | enchaîné 10] Le 14 septembre 1822, j'ai enfin compris le système des hiéroglyphes. J'ai couru voir mon frère en criant : « Je tiens l'affaire ! ». Quelques jours plus tard, j'ai expliqué ma découverte dans ma *Lettre à Monsieur Dacier*. [image: https://upload.wikimedia.org/wikipedia/commons/f/f4/Jean-Fran%C3%A7ois_Champollion_-_Lettre_%C3%A0_M._Dacier_relative_%C3%A0_l%27alphabet_des_hi%C3%A9roglyphes_phon%C3%A9tiques%2C_p.56.jpg | Les noms des rois et des reines écrits en hiéroglyphes, dans la Lettre à M. Dacier | enchaîné 10] J'ai découvert que les hiéroglyphes mélangent des signes qui notent des sons, comme nos lettres, et des signes qui notent le sens, ou qui aident à distinguer des mots. Notre orthographe fait un peu la même chose : dans « il a » et « à la maison », ou dans « ses » et « ces », l'écriture distingue des mots qui se prononcent pareil. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Angelelli_Franco-Tuscan_Expedition_to_Egypt.jpg/1280px-Angelelli_Franco-Tuscan_Expedition_to_Egypt.jpg | Champollion et ses compagnons pendant l'expédition en Égypte, peints par Giuseppe Angelelli | enchaîné 10] Entre 1828 et 1829, j'ai enfin voyagé en Égypte. J'ai pu lire moi-même les inscriptions des temples et des tombeaux. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Champollion_grave.jpg/1280px-Champollion_grave.jpg | La tombe de Champollion, au cimetière du Père-Lachaise, à Paris | enchaîné 10] Je suis mort à Paris en 1832, à quarante et un ans. Ma *Grammaire égyptienne* a été publiée après ma mort par mon frère. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quelle écriture Champollion a-t-il déchiffrée ?",
+    "r": "les hiéroglyphes égyptiens",
+    "f": [
+     "l'alphabet grec",
+     "les runes des Vikings"
+    ],
+    "e": "Il a déchiffré les <strong>hiéroglyphes</strong> égyptiens, en 1822."
+   },
+   {
+    "q": "Quelle pierre l'a aidé à les déchiffrer ?",
+    "r": "la pierre de Rosette",
+    "f": [
+     "la pierre philosophale",
+     "la pierre de Carnac"
+    ],
+    "e": "La <strong>pierre de Rosette</strong> porte le même texte en hiéroglyphes, en démotique et en grec."
+   },
+   {
+    "q": "Pourquoi la pierre de Rosette était-elle si utile ?",
+    "r": "le même texte y est aussi écrit en grec",
+    "f": [
+     "elle est gravée en français",
+     "c'est une carte de l'Égypte"
+    ],
+    "e": "On savait lire <strong>le grec</strong> : on pouvait donc comparer."
+   },
+   {
+    "q": "Les hiéroglyphes mélangent…",
+    "r": "des signes pour les sons et des signes pour le sens",
+    "f": [
+     "seulement des dessins d'animaux",
+     "seulement des lettres, comme notre alphabet"
+    ],
+    "e": "Comme notre orthographe, ils combinent des signes pour <strong>les sons</strong> et des signes pour <strong>le sens</strong>."
+   },
+   {
+    "q": "Dans « Il a faim », pourquoi écrit-on « a » sans accent ?",
+    "r": "c'est le verbe avoir : on peut dire « il avait faim »",
+    "f": [
+     "c'est une préposition",
+     "c'est un nom"
+    ],
+    "e": "On remplace par <em>avait</em> : c'est le <strong>verbe avoir</strong>. Avec l'accent, <em>à</em> est une préposition."
+   }
+  ],
+  "cours": [
+   3,
+   4
+  ]
  }
 ];
 const DIAPO_INTRO = 'Les savants qui ont fait l\'histoire de la grammaire racontent leur vie, en images.';

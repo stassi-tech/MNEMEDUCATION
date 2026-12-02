@@ -1,4 +1,4 @@
-/* MNEMORTHO v31 — app.js (assemblé) */
+/* MNEMORTHO v32 — app.js (assemblé) */
 /* ============================================================
    MNEMORTHO — programme de l'application
    L'orthographe à travers la mémoire, du CE1 à la 3e.
@@ -63,8 +63,9 @@
    v28 : mentions légales et contact de MNEMÉDUCATION (contact@mnemeducation.fr), case d'accord de l'adulte à la création du compte. 
    v29 : les diaporamas des savants arrivent (bouton 🎬 en haut) ; premier film : Robert Estienne, l'imprimeur des premiers dictionnaires, après « la mémoire des mots » au CE, avec ses questions ; textes de 6e – 5e (orthographe lexicale) : explications reprises du fichier Word modifié par Stéphane (herbivore, insecticide, biographie, agriculteur, manuscrit, autobiographie, orthophoniste, pédiatre). 
    v30 : diaporama d'Émile Littré, l'histoire des mots (CM, après « Les mots venus du latin »), avec ses questions. 
-   v31 : diaporama de Pierre Larousse (6e – 5e, après « Les radicaux latins et grecs »), avec ses questions. */
-const APP_VERSION = 'v31';
+   v31 : diaporama de Pierre Larousse (6e – 5e, après « Les radicaux latins et grecs »), avec ses questions. 
+   v32 : diaporama de Nina Catach, l'histoire de l'orthographe (4e – 3e, après « L'étymologie : doublets et lettres étymologiques »), avec ses questions. */
+const APP_VERSION = 'v32';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -8432,7 +8433,67 @@ const SAVANTS = [
   "dates": "1923 – 1997",
   "domaine": "Histoire de l'orthographe",
   "voix": "femme",
-  "retenir": "Linguiste, elle a étudié l'histoire de l'orthographe française et ses règles."
+  "retenir": "Linguiste, elle a montré que l'orthographe française est un « plurisystème » : des lettres pour les sons, pour la grammaire, pour distinguer les mots et pour garder leur histoire.",
+  "id": "catach",
+  "partie": "lexique",
+  "apres": "43-etymo",
+  "titre": "Nina Catach et l'histoire de l'orthographe",
+  "portrait": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Nina_Catach_en_1994.jpg",
+   "leg": "Nina Catach en 1994, à la sortie de son Dictionnaire historique de l'orthographe française"
+  },
+  "texte": "Je m'appelle Nina Catach. Je suis née en 1923 au Caire, en Égypte. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Egypt._Cairo_and_Memphis%2C_etc._Cairo._Mosque_of_Ibn_Tulun._Taken_from_the_Citadel_LOC_matpc.02909.jpg/1280px-Egypt._Cairo_and_Memphis%2C_etc._Cairo._Mosque_of_Ibn_Tulun._Taken_from_the_Citadel_LOC_matpc.02909.jpg | Le Caire, photographie du début du XXe siècle | 5] Je suis devenue linguiste, c'est-à-dire une savante qui étudie la langue. Je me suis passionnée pour l'histoire de l'orthographe française. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Page_of_Robert_Estienne%27s_Dictionaire_fran%C3%A7oislatin_1549.jpg/1280px-Page_of_Robert_Estienne%27s_Dictionaire_fran%C3%A7oislatin_1549.jpg | Une page du dictionnaire français-latin de Robert Estienne, en 1549 | enchaîné 10] J'ai d'abord étudié l'orthographe des écrivains et des imprimeurs de la Renaissance, comme Robert Estienne. Beaucoup de lettres étymologiques sont entrées dans nos mots à cette époque, et un peu avant. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Si%C3%A8ge_du_CNRS_rue_Michel-Ange_Paris.jpg/1280px-Si%C3%A8ge_du_CNRS_rue_Michel-Ange_Paris.jpg | Le siège du CNRS, à Paris | enchaîné 10] En 1962, j'ai fondé au CNRS, le Centre national de la recherche scientifique, une équipe de chercheurs consacrée à l'histoire et à la structure de l'orthographe française. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Le_dictionnaire_de_l%27Academie_fran%C3%A7oise_-_1694_-_T1_-_A-D.djvu/page1-1280px-Le_dictionnaire_de_l%27Academie_fran%C3%A7oise_-_1694_-_T1_-_A-D.djvu.jpg | Le frontispice du premier Dictionnaire de l'Académie française, en 1694 | enchaîné 10] J'ai montré que notre orthographe n'est pas faite au hasard : c'est un plurisystème. Certaines lettres notent des sons. D'autres donnent des informations de grammaire, comme le s du pluriel ou le e, n, t de « ils chantent », qu'on n'entend pas. D'autres encore distinguent des mots qui se prononcent pareil, comme « vert », « verre », « ver » et « vers ». Et beaucoup gardent la mémoire du mot : le t de « vert », on l'entend dans le féminin « verte ». [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Orthographe_recommandee.png/1280px-Orthographe_recommandee.png | Le logo de l'orthographe recommandée, qui signale les textes écrits avec les rectifications de 1990 | enchaîné 10] J'ai fait partie du groupe d'experts qui a préparé les rectifications de l'orthographe, publiées en 1990. Depuis, on peut écrire « ognon » comme « oignon », ou « évènement » avec un accent grave, comme on le prononce. Les deux orthographes sont acceptées. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/David_et_Nina_Catach_tombe.jpg/1280px-David_et_Nina_Catach_tombe.jpg | La tombe de Nina Catach et de son mari David, au cimetière du Père-Lachaise, à Paris | enchaîné 10] J'ai aussi dirigé un *Dictionnaire historique de l'orthographe française*. Je suis morte à Paris en 1997. [retour | 5]",
+  "questions": [
+   {
+    "q": "Qu'a étudié Nina Catach toute sa vie ?",
+    "r": "l'histoire de l'orthographe française",
+    "f": [
+     "les volcans d'Égypte",
+     "la musique du Moyen Âge"
+    ],
+    "e": "Elle était linguiste, spécialiste de <strong>l'histoire de l'orthographe</strong> française."
+   },
+   {
+    "q": "Le s de « les chats », qu'on n'entend pas, donne une information…",
+    "r": "de grammaire : le pluriel",
+    "f": [
+     "sur la prononciation",
+     "sur l'étymologie grecque"
+    ],
+    "e": "C'est une marque <strong>grammaticale</strong> : elle indique le pluriel."
+   },
+   {
+    "q": "« Vert », « verre », « ver », « vers » sont des…",
+    "r": "homophones, que l'orthographe distingue",
+    "f": [
+     "synonymes",
+     "antonymes"
+    ],
+    "e": "Ils se prononcent pareil : ce sont des <strong>homophones</strong>. L'orthographe permet de les distinguer à l'écrit."
+   },
+   {
+    "q": "Quelle graphie les rectifications de 1990 acceptent-elles ?",
+    "r": "« ognon »",
+    "f": [
+     "« onion »",
+     "« oygnon »"
+    ],
+    "e": "Depuis 1990, <strong>ognon</strong> est accepté à côté de <em>oignon</em>."
+   },
+   {
+    "q": "Pourquoi écrit-on un t à la fin de « vert » ?",
+    "r": "on l'entend au féminin « verte »",
+    "f": [
+     "par hasard",
+     "parce que le mot vient du grec"
+    ],
+    "e": "La consonne muette du masculin s'entend au <strong>féminin</strong> : <em>vert</em>, <em>verte</em>."
+   }
+  ],
+  "cours": [
+   1,
+   4
+  ]
  }
 ];
 const DIAPO_INTRO = 'Les savants qui ont fait l\'histoire des mots et de leur orthographe racontent leur vie, en images.';
