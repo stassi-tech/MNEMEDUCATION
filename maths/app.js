@@ -1,4 +1,4 @@
-/* MNEMOMATHS v23 — app.js (assemblé) */
+/* MNEMOMATHS v25 — app.js (assemblé) */
 /* ============================================================
    MNEMOMATHS — programme de l'application
    Les mathématiques à travers la mémoire, du CE1 à la 3e.
@@ -23,8 +23,10 @@
    v20 : les diaporamas des savants du CM (Gerbert, Stevin, Ératosthène, Archimède / Copernic, Galilée, Harvey, Volta) entrent dans la progression, avec leurs questions. 
    v21 : quatre nouveaux diaporamas au CE pour les grandeurs (Huygens et l'horloge, Delambre et le mètre) et la géométrie (Dürer, la règle et le compas ; Monge et les solides) ; priorité des opérations : « les multiplications et les divisions » (la voix lisait « multiplications » à l'anglaise). 
    v22 : « La séance… à quelle heure finit-elle ? » (et non finit-il) ; la calculatrice (4 opérations) apparaît partout où il y a le pavé de chiffres, y compris dans « Nombres et calculs » et pour écrire une heure. 
-   v23 : diaporamas des savants de 6e – 5e, répartis dans les trois domaines (Brahmagupta, Descartes / Pacioli, Florence Nightingale / Euclide, Hypatie). */
-const APP_VERSION = 'v23';
+   v23 : diaporamas des savants de 6e – 5e, répartis dans les trois domaines (Brahmagupta, Descartes / Pacioli, Florence Nightingale / Euclide, Hypatie). 
+   v24 : diaporamas des savants de 4e – 3e (Pythagore, Thalès, Euler / Fermat / Sophie Germain, Ada Lovelace), avec leurs questions. 
+   v25 : les réalisations qui parlent à la première personne, à côté des savants (« Je suis la carte de Cassini », « Je suis la tour Eiffel », « Je suis l'ordinateur ») : deux colonnes dans la liste 🎬, un bouton 🏗 dans la progression, leurs questions s'ajoutent à celles du savant. */
+const APP_VERSION = 'v25';
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
    v6 : les exercices et les quiz de cours du 6e – 5e (relatifs, calcul littéral, π, statistiques, probabilités, symétrie centrale…).
@@ -5905,7 +5907,67 @@ const SAVANTS = [
   "dates": "vers 580 – vers 495 av. J.-C.",
   "domaine": "Géométrie, nombres",
   "retenir": "A fondé une école où les nombres expliquaient le monde ; le théorème porte son nom, mais les Babyloniens le connaissaient déjà.",
-  "voix": "homme"
+  "voix": "homme",
+  "id": "pythagore",
+  "partie": "geometrie",
+  "apres": "43-pyth",
+  "titre": "Pythagore et le triangle rectangle",
+  "questions": [
+   {
+    "q": "Dans un triangle rectangle, le côté le plus long s'appelle…",
+    "r": "l'hypoténuse",
+    "f": [
+     "la médiane",
+     "la hauteur"
+    ],
+    "e": "Le côté opposé à l'angle droit, le plus long, est <strong>l'hypoténuse</strong>."
+   },
+   {
+    "q": "Les côtés de l'angle droit mesurent 3 cm et 4 cm. L'hypoténuse mesure…",
+    "r": "5 cm",
+    "f": [
+     "7 cm",
+     "6 cm"
+    ],
+    "e": "3² + 4² = 9 + 16 = 25, et √25 = <strong>5</strong>."
+   },
+   {
+    "q": "Où Pythagore a-t-il fondé son école ?",
+    "r": "à Crotone, dans le sud de l'Italie",
+    "f": [
+     "à Athènes",
+     "à Alexandrie"
+    ],
+    "e": "Son école était <strong>à Crotone</strong>, une ville grecque du sud de l'Italie."
+   },
+   {
+    "q": "Qui connaissait déjà des triangles rectangles « en nombres » bien avant Pythagore ?",
+    "r": "les Babyloniens",
+    "f": [
+     "les Romains",
+     "les Vikings"
+    ],
+    "e": "Les scribes de <strong>Babylone</strong> les écrivaient sur des tablettes d'argile."
+   },
+   {
+    "q": "La diagonale d'un carré de côté 1 mesure…",
+    "r": "√2",
+    "f": [
+     "2",
+     "1,5"
+    ],
+    "e": "1² + 1² = 2 : la diagonale mesure <strong>√2</strong>, qui n'est pas une fraction."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ],
+  "portrait": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Bust_of_Pythagoras_at_the_Capitoline_Museum.jpg/1280px-Bust_of_Pythagoras_at_the_Capitoline_Museum.jpg",
+   "leg": "Buste de Pythagore, copie romaine d'un original grec, musées du Capitole, à Rome (on ne connaît pas son vrai visage)"
+  },
+  "texte": "Je m'appelle Pythagore. Je suis né sur l'île de Samos, en Grèce, il y a environ deux mille six cents ans. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Pythagoras_Monument%2C_Pythagoreion%2C_Samos%2C_Greece_01.JPG/1280px-Pythagoras_Monument%2C_Pythagoreion%2C_Samos%2C_Greece_01.JPG | Le monument à Pythagore, dans le port de Pythagóreio, sur l'île de Samos | 5] J'ai beaucoup voyagé pour apprendre. Puis je me suis installé à Crotone, une ville grecque du sud de l'Italie. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Bronnikov_gimnpifagoreizev.jpg/1280px-Bronnikov_gimnpifagoreizev.jpg | Les pythagoriciens saluent le lever du Soleil, tableau de Fiodor Bronnikov, 1869 | enchaîné 10] Là, j'ai fondé une école. Mes disciples, les pythagoriciens, vivaient ensemble et étudiaient la musique, les astres et surtout les nombres. Pour nous, les nombres expliquaient le monde : les notes de musique qui sonnent bien ensemble correspondent à des rapports de nombres simples. [image: https://upload.wikimedia.org/wikipedia/commons/c/c2/Plimpton_322.jpg | La tablette d'argile Plimpton 322, écrite à Babylone il y a environ trois mille huit cents ans | enchaîné 10] Le théorème qui porte mon nom était connu bien avant moi. À Babylone, des scribes avaient déjà écrit sur des tablettes d'argile des listes de nombres qui forment des triangles rectangles. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Byrne_1847_Satz_des_Pythagoras_Hochformat.jpg/1280px-Byrne_1847_Satz_des_Pythagoras_Hochformat.jpg | Le théorème de Pythagore illustré en couleurs par Oliver Byrne, dans une édition d'Euclide de 1847 | enchaîné 10] Dans un triangle rectangle, le carré de l'hypoténuse, le côté le plus long, est égal à la somme des carrés des deux autres côtés. Si les côtés de l'angle droit mesurent trois et quatre, l'hypoténuse mesure cinq, car neuf plus seize font vingt-cinq. Avec une corde à nœuds, on peut ainsi tracer un angle droit sur le sol. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/YBC-7289-OBV-labeled.jpg/1280px-YBC-7289-OBV-labeled.jpg | La tablette babylonienne YBC 7289 : un carré, ses diagonales, et une valeur de la racine carrée de deux | enchaîné 10] Mais le théorème cache une surprise. La diagonale d'un carré de côté un mesure la racine carrée de deux, un nombre qui ne peut pas s'écrire sous forme de fraction. Cette découverte, faite dans mon école, a beaucoup troublé mes disciples. [retour | 5]"
  },
  {
   "niveau": "4e – 3e",
@@ -5913,7 +5975,67 @@ const SAVANTS = [
   "dates": "vers 625 – vers 547 av. J.-C.",
   "domaine": "Géométrie",
   "retenir": "A mesuré la hauteur d'une pyramide grâce à son ombre.",
-  "voix": "homme"
+  "voix": "homme",
+  "id": "thales",
+  "partie": "geometrie",
+  "apres": "43-thales",
+  "titre": "Thalès mesure la pyramide",
+  "questions": [
+   {
+    "q": "Comment Thalès a-t-il mesuré la hauteur de la pyramide ?",
+    "r": "grâce à son ombre",
+    "f": [
+     "en grimpant au sommet",
+     "avec une très longue corde"
+    ],
+    "e": "Il a comparé <strong>l'ombre</strong> de la pyramide à celle d'un bâton."
+   },
+   {
+    "q": "Thalès est né à…",
+    "r": "Milet",
+    "f": [
+     "Athènes",
+     "Rome"
+    ],
+    "e": "Il est né à <strong>Milet</strong>, une ville grecque de la côte de l'actuelle Turquie."
+   },
+   {
+    "q": "Dans la configuration de Thalès, les deux triangles ont…",
+    "r": "des côtés proportionnels",
+    "f": [
+     "la même aire",
+     "des côtés égaux"
+    ],
+    "e": "L'un est un agrandissement de l'autre : leurs côtés sont <strong>proportionnels</strong>."
+   },
+   {
+    "q": "Un bâton de 1 m a une ombre de 2 m. Au même moment, l'ombre d'un arbre mesure 10 m. L'arbre mesure…",
+    "r": "5 m",
+    "f": [
+     "10 m",
+     "20 m"
+    ],
+    "e": "L'ombre est deux fois plus longue que l'objet : l'arbre mesure 10 ÷ 2 = <strong>5 m</strong>."
+   },
+   {
+    "q": "Quel phénomène Thalès a-t-il annoncé ?",
+    "r": "une éclipse de Soleil",
+    "f": [
+     "un tremblement de terre",
+     "le passage d'une comète"
+    ],
+    "e": "Il a annoncé <strong>une éclipse de Soleil</strong>."
+   }
+  ],
+  "cours": [
+   2,
+   3
+  ],
+  "portrait": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Thales_of_Miletus._Line_engraving._Wellcome_V0005773.jpg/1280px-Thales_of_Miletus._Line_engraving._Wellcome_V0005773.jpg",
+   "leg": "Thalès de Milet, gravure imaginée bien après sa mort (on ne connaît pas son visage)"
+  },
+  "texte": "Je m'appelle Thalès. Je suis né à Milet, une ville grecque sur la côte de l'actuelle Turquie, il y a plus de deux mille six cents ans. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Miletus_-_Ancient_Greek_theatre_01.jpg/1280px-Miletus_-_Ancient_Greek_theatre_01.jpg | Les ruines du théâtre antique de Milet, en Turquie | 5] Milet était un grand port de commerce. J'y ai été marchand, astronome et savant. Les Grecs m'ont compté parmi les Sept Sages. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/All_Gizah_Pyramids.jpg/1280px-All_Gizah_Pyramids.jpg | Les pyramides de Gizeh, en Égypte | enchaîné 10] J'ai voyagé en Égypte. Là, j'ai mesuré la hauteur de la grande pyramide sans monter dessus, grâce à son ombre. J'ai planté un bâton dans le sol et j'ai attendu le moment où l'ombre du bâton était aussi longue que le bâton lui-même. À cet instant, l'ombre de la pyramide était, elle aussi, égale à sa hauteur. Le bâton et son ombre, la pyramide et son ombre forment deux triangles de même forme : l'un est un agrandissement de l'autre, et leurs côtés sont proportionnels. C'est l'idée du théorème qui porte mon nom. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Solar_eclipse_1999_4.jpg/1280px-Solar_eclipse_1999_4.jpg | Une éclipse totale de Soleil, photographiée en France en 1999 | enchaîné 10] J'ai aussi annoncé une éclipse de Soleil. Elle a eu lieu pendant une bataille, et les deux armées, effrayées par la nuit en plein jour, ont arrêté de se battre. [retour | 5]"
  },
  {
   "niveau": "4e – 3e",
@@ -5921,7 +6043,67 @@ const SAVANTS = [
   "dates": "1601 – 1665",
   "domaine": "Nombres, probabilités",
   "retenir": "Avec Pascal, en 1654, a posé par lettres les bases du calcul des probabilités, à propos de jeux de hasard.",
-  "voix": "homme"
+  "voix": "homme",
+  "id": "fermat",
+  "partie": "grandeurs",
+  "apres": "43-proba",
+  "titre": "Pierre de Fermat et les probabilités",
+  "questions": [
+   {
+    "q": "Quel était le métier de Pierre de Fermat ?",
+    "r": "magistrat",
+    "f": [
+     "médecin",
+     "soldat"
+    ],
+    "e": "Il était <strong>magistrat</strong> au parlement de Toulouse."
+   },
+   {
+    "q": "Avec quel savant Fermat a-t-il posé les bases des probabilités ?",
+    "r": "Blaise Pascal",
+    "f": [
+     "Isaac Newton",
+     "Galilée"
+    ],
+    "e": "Avec <strong>Blaise Pascal</strong>, par lettres, en 1654."
+   },
+   {
+    "q": "On lance un dé à six faces. La probabilité d'obtenir 4 est…",
+    "r": "1/6",
+    "f": [
+     "1/4",
+     "4/6"
+    ],
+    "e": "Une face sur six : <strong>1/6</strong>."
+   },
+   {
+    "q": "Une probabilité est toujours comprise entre…",
+    "r": "0 et 1",
+    "f": [
+     "0 et 100",
+     "1 et 6"
+    ],
+    "e": "Entre <strong>0</strong> (impossible) et <strong>1</strong> (certain)."
+   },
+   {
+    "q": "Comment Fermat partageait-il ses découvertes ?",
+    "r": "par lettres",
+    "f": [
+     "dans des journaux",
+     "à la télévision"
+    ],
+    "e": "Il les partageait <strong>par lettres</strong> avec les savants d'Europe."
+   }
+  ],
+  "cours": [
+   2,
+   3
+  ],
+  "portrait": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Pierre_de_Fermat_par_Fran%C3%A7ois_de_Poilly.png/1280px-Pierre_de_Fermat_par_Fran%C3%A7ois_de_Poilly.png",
+   "leg": "Pierre de Fermat, gravure de François de Poilly, vers 1679"
+  },
+  "texte": "Je m'appelle Pierre de Fermat. Je suis né à Beaumont-de-Lomagne, près de Toulouse, au début du XVIIe siècle. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Geburtshaus_Strassenseite2.JPG/1280px-Geburtshaus_Strassenseite2.JPG | La maison natale de Fermat, à Beaumont-de-Lomagne | 5] J'ai étudié le droit, et je suis devenu magistrat au parlement de Toulouse : je jugeais des procès. Les mathématiques étaient ma passion, pendant mes loisirs. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Capitole_Toulouse_-_Salle_des_Illustres_-_Fermat_et_sa_muse_-_Th%C3%A9ophile_Barrau_1898.jpg/1280px-Capitole_Toulouse_-_Salle_des_Illustres_-_Fermat_et_sa_muse_-_Th%C3%A9ophile_Barrau_1898.jpg | Fermat et sa muse, sculpture de Théophile Barrau, 1898, au Capitole de Toulouse | enchaîné 10] Je n'ai presque rien publié. Je partageais mes découvertes par lettres avec les savants de toute l'Europe. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Blaise_Pascal_Versailles.JPG/1280px-Blaise_Pascal_Versailles.JPG | Blaise Pascal, portrait du château de Versailles | enchaîné 10] En 1654, Blaise Pascal m'a écrit pour résoudre un problème posé par un joueur : comment partager équitablement l'argent d'une partie interrompue avant la fin ? En nous écrivant, nous avons posé ensemble les bases du calcul des probabilités. Une probabilité est un nombre compris entre zéro et un. Quand on lance un dé, chaque face a une chance sur six de sortir : sa probabilité est un sixième. [image: https://upload.wikimedia.org/wikipedia/commons/4/47/Diophantus-II-8-Fermat.jpg | Le livre de Diophante, publié par le fils de Fermat en 1670, avec les remarques de son père | enchaîné 10] Dans la marge d'un livre ancien de Diophante, j'ai écrit que j'avais trouvé une démonstration vraiment merveilleuse, mais que la marge était trop étroite pour la contenir. Je suis mort à Castres en 1665. [retour | 5]"
  },
  {
   "niveau": "4e – 3e",
@@ -5929,7 +6111,110 @@ const SAVANTS = [
   "dates": "1707 – 1783",
   "domaine": "Analyse, nombres",
   "retenir": "A imposé l'écriture f(x), et répandu les symboles π et e.",
-  "voix": "homme"
+  "voix": "homme",
+  "id": "euler",
+  "partie": "geometrie",
+  "apres": "43-trigo",
+  "titre": "Leonhard Euler, le sinus et le cosinus",
+  "questions": [
+   {
+    "q": "Dans un triangle rectangle, le cosinus d'un angle aigu est égal à…",
+    "r": "côté adjacent ÷ hypoténuse",
+    "f": [
+     "côté opposé ÷ hypoténuse",
+     "hypoténuse ÷ côté adjacent"
+    ],
+    "e": "cos = <strong>adjacent ÷ hypoténuse</strong> ; sin = opposé ÷ hypoténuse."
+   },
+   {
+    "q": "Dans un triangle rectangle, le sinus d'un angle aigu est égal à…",
+    "r": "côté opposé ÷ hypoténuse",
+    "f": [
+     "côté adjacent ÷ hypoténuse",
+     "côté opposé ÷ côté adjacent"
+    ],
+    "e": "sin = <strong>opposé ÷ hypoténuse</strong> ; opposé ÷ adjacent, c'est la tangente."
+   },
+   {
+    "q": "Dans quelle ville Euler est-il né ?",
+    "r": "à Bâle, en Suisse",
+    "f": [
+     "à Paris",
+     "à Vienne"
+    ],
+    "e": "Il est né <strong>à Bâle</strong>, en Suisse."
+   },
+   {
+    "q": "Quelle écriture Euler a-t-il rendue habituelle ?",
+    "r": "f(x) pour une fonction",
+    "f": [
+     "le signe = pour l'égalité",
+     "le signe % pour les pourcentages"
+    ],
+    "e": "C'est l'écriture <strong>f(x)</strong>, et aussi la lettre π."
+   },
+   {
+    "q": "Que s'est-il passé à la fin de sa vie ?",
+    "r": "il est devenu presque aveugle, mais a continué à calculer",
+    "f": [
+     "il a arrêté les mathématiques",
+     "il est devenu roi de Prusse"
+    ],
+    "e": "Presque <strong>aveugle</strong>, il a continué à calculer de tête et à dicter."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ],
+  "portrait": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Leonhard_Euler_-_Jakob_Emanuel_Handmann_%28Kunstmuseum_Basel%29.jpg/1280px-Leonhard_Euler_-_Jakob_Emanuel_Handmann_%28Kunstmuseum_Basel%29.jpg",
+   "leg": "Leonhard Euler, portrait par Jakob Emanuel Handmann, 1753, musée des Beaux-Arts de Bâle"
+  },
+  "texte": "Je m'appelle Leonhard Euler. Je suis né à Bâle, en Suisse, en 1707. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Kunstkamera_SPB.jpg/1280px-Kunstkamera_SPB.jpg | La Kunstkamera, à Saint-Pétersbourg, où se réunissait l'Académie des sciences | 5] Mon père voulait que je devienne pasteur, mais le grand mathématicien Jean Bernoulli a remarqué mon talent. À vingt ans, je suis parti travailler à l'Académie des sciences de Saint-Pétersbourg, en Russie. Plus tard, j'ai travaillé vingt-cinq ans à Berlin, puis je suis revenu à Saint-Pétersbourg. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Introductio_in_analysin_infinitorum._T._1_-_Leonhard_Euler%2C_1748_%28title_page%29.jpg/1280px-Introductio_in_analysin_infinitorum._T._1_-_Leonhard_Euler%2C_1748_%28title_page%29.jpg | La page de titre de l'Introduction à l'analyse de l'infini d'Euler, 1748 | enchaîné 10] En 1748, dans un grand livre écrit en latin, j'ai présenté le sinus et le cosinus comme des nombres que l'on calcule à partir d'un angle, avec les notations que vous utilisez encore aujourd'hui. Dans un triangle rectangle, le cosinus d'un angle aigu, c'est le côté adjacent divisé par l'hypoténuse ; le sinus, c'est le côté opposé divisé par l'hypoténuse. J'ai aussi rendu habituelle l'écriture f de x pour une fonction, et la lettre pi pour le nombre trois virgule quatorze. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Leonhard_Euler_by_Darbes.jpg/1280px-Leonhard_Euler_by_Darbes.jpg | Leonhard Euler à soixante et onze ans, portrait par Joseph Friedrich August Darbes, 1778 | enchaîné 10] J'ai écrit plus de huit cents livres et articles, sur les nombres, la géométrie, la mécanique, l'astronomie et même la musique. Vers la fin de ma vie, je suis devenu presque aveugle. J'ai continué à calculer de tête et à dicter mes travaux. Je suis mort à Saint-Pétersbourg en 1783. [retour | 5]",
+  "realisations": [
+   {
+    "rid": "cassini",
+    "nom": "La carte de Cassini",
+    "titre": "Je suis la carte de Cassini",
+    "dates": "XVIIIe siècle",
+    "voix": "femme",
+    "portrait": {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/1756_%E2%80%93_Carte_des_Environs_de_Paris._Premi%C3%A8re_feuille%2C_dress%C3%A9e_par_Cassini.jpg/1280px-1756_%E2%80%93_Carte_des_Environs_de_Paris._Premi%C3%A8re_feuille%2C_dress%C3%A9e_par_Cassini.jpg",
+     "leg": "La première feuille de la carte de Cassini : Paris et ses environs, 1756"
+    },
+    "texte": "Je suis la carte de Cassini, la première carte de toute la France dessinée avec la géométrie. [image: https://upload.wikimedia.org/wikipedia/commons/6/68/C%C3%A9sar-Fran%C3%A7ois_Cassini_de_Thury.jpg | César-François Cassini de Thury, qui a dirigé la carte de France | 5] Au milieu du XVIIIe siècle, le roi Louis XV a demandé à l'astronome César-François Cassini de Thury de dessiner le royaume avec précision. Plusieurs générations de Cassini, de père en fils, ont travaillé à la mesure de la France. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Nouvelle_carte_qui_comprend_les_principaux_triangles_qui_servent_de_fondement_%C3%A0_la_description_g%C3%A9om%C3%A9trique_de_la_France_LOC_2004629162.jpg/1280px-Nouvelle_carte_qui_comprend_les_principaux_triangles_qui_servent_de_fondement_%C3%A0_la_description_g%C3%A9om%C3%A9trique_de_la_France_LOC_2004629162.jpg | La carte des grands triangles qui ont servi de fondement à la carte de France | enchaîné 10] On ne pouvait pas mesurer toutes les distances avec une chaîne d'arpenteur. Alors les géomètres ont couvert la France d'un immense réseau de triangles. Du haut des clochers et des collines, ils ont visé d'autres clochers et mesuré des angles. Il suffisait de mesurer avec soin un seul côté : grâce à la trigonométrie, les sinus et les cosinus, ils ont calculé toutes les autres longueurs. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Tableau_D%27Assemblage_De_La_Carte_De_France_%28IA_dr_tableau-dassemblage-de-la-carte-de-france-10191002%29.jpg/1280px-Tableau_D%27Assemblage_De_La_Carte_De_France_%28IA_dr_tableau-dassemblage-de-la-carte-de-france-10191002%29.jpg | Le tableau d'assemblage des feuilles de la carte de France | enchaîné 10] Je suis faite de plus de cent quatre-vingts feuilles, qu'on assemble comme un grand puzzle. Un centimètre sur mes feuilles représente un peu moins d'un kilomètre sur le terrain. J'ai été terminée au début du XIXe siècle. Pour la première fois, on pouvait voir chaque village, chaque route et chaque rivière du pays à sa vraie place. Les cartes qui m'ont suivie ont elles aussi été construites sur des réseaux de triangles. Aujourd'hui, on peut encore me consulter sur Internet, et comparer mes villages à ceux d'aujourd'hui. [retour | 5]",
+    "questions": [
+     {
+      "q": "Quelle méthode les géomètres de la carte de Cassini ont-ils utilisée ?",
+      "r": "un immense réseau de triangles",
+      "f": [
+       "des photographies prises d'avion",
+       "des satellites"
+      ],
+      "e": "Ils ont couvert la France d'un <strong>réseau de triangles</strong> : c'est la triangulation."
+     },
+     {
+      "q": "D'où mesuraient-ils souvent les angles ?",
+      "r": "du haut des clochers",
+      "f": [
+       "du fond des rivières",
+       "d'une montgolfière"
+      ],
+      "e": "Ils visaient d'un <strong>clocher</strong> à l'autre."
+     },
+     {
+      "q": "Pour calculer les longueurs à partir des angles, ils ont utilisé…",
+      "r": "la trigonométrie",
+      "f": [
+       "les probabilités",
+       "les statistiques"
+      ],
+      "e": "Avec un côté mesuré et des angles, la <strong>trigonométrie</strong> donne toutes les longueurs."
+     }
+    ]
+   }
+  ]
  },
  {
   "niveau": "4e – 3e",
@@ -5937,7 +6222,110 @@ const SAVANTS = [
   "dates": "1776 – 1831",
   "domaine": "Nombres, élasticité",
   "retenir": "A appris seule les mathématiques et travaillé sur les nombres premiers et la vibration des plaques.",
-  "voix": "femme"
+  "voix": "femme",
+  "id": "germain",
+  "partie": "nombres",
+  "apres": "43-arith",
+  "titre": "Sophie Germain, « Monsieur Le Blanc »",
+  "questions": [
+   {
+    "q": "Sous quel nom Sophie Germain écrivait-elle aux savants ?",
+    "r": "Monsieur Le Blanc",
+    "f": [
+     "Monsieur Le Noir",
+     "Madame Lagrange"
+    ],
+    "e": "Elle signait <strong>Monsieur Le Blanc</strong>, un nom d'homme."
+   },
+   {
+    "q": "Un nombre premier a exactement…",
+    "r": "deux diviseurs : 1 et lui-même",
+    "f": [
+     "un seul diviseur",
+     "trois diviseurs"
+    ],
+    "e": "Un nombre premier a <strong>exactement deux diviseurs</strong> : 1 et lui-même."
+   },
+   {
+    "q": "Lequel de ces nombres est premier ?",
+    "r": "23",
+    "f": [
+     "21",
+     "27"
+    ],
+    "e": "<strong>23</strong> n'a que 1 et 23 comme diviseurs ; 21 = 3 × 7 et 27 = 3 × 9."
+   },
+   {
+    "q": "Pourquoi Sophie Germain n'a-t-elle pas pu suivre les cours de l'École polytechnique ?",
+    "r": "elle était interdite aux femmes",
+    "f": [
+     "elle habitait trop loin",
+     "elle était trop jeune"
+    ],
+    "e": "L'École polytechnique était <strong>interdite aux femmes</strong>."
+   },
+   {
+    "q": "Quel prix a-t-elle gagné en 1816 ?",
+    "r": "le grand prix de l'Académie des sciences",
+    "f": [
+     "le prix Nobel",
+     "une médaille olympique"
+    ],
+    "e": "Le <strong>grand prix de l'Académie des sciences</strong>, pour l'étude des plaques élastiques."
+   }
+  ],
+  "cours": [
+   1,
+   2
+  ],
+  "portrait": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Ch%C3%A9garay_-_Sophie_Germain.png/1280px-Ch%C3%A9garay_-_Sophie_Germain.png",
+   "leg": "Sophie Germain, dessin de Berthe Chégaray d'après un portrait d'elle jeune, publié en 1895"
+  },
+  "texte": "Je m'appelle Sophie Germain. Je suis née à Paris en 1776. [image: https://upload.wikimedia.org/wikipedia/commons/8/8b/Germain.jpeg | Sophie Germain, d'après un médaillon | 5] J'avais treize ans quand la Révolution a commencé. Enfermée chez moi, j'ai lu dans la bibliothèque de mon père l'histoire d'Archimède, et j'ai décidé de devenir mathématicienne. Mes parents s'y opposaient : la nuit, j'étudiais en cachette, à la lumière d'une bougie. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Portrait_de_Joseph-Louis_Lagrange_%281736-1813%29%2C_g%C3%A9om%C3%A8tre%2C_S434.jpg/1280px-Portrait_de_Joseph-Louis_Lagrange_%281736-1813%29%2C_g%C3%A9om%C3%A8tre%2C_S434.jpg | Joseph-Louis Lagrange, professeur à l'École polytechnique | enchaîné 10] Les femmes n'avaient pas le droit d'entrer à l'École polytechnique. Je me suis procuré les cours, et j'ai envoyé mes devoirs au professeur Lagrange sous un nom d'homme : Monsieur Le Blanc. Lagrange a été si étonné qu'il a voulu me rencontrer. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Carl_Friedrich_Gauss_1840_by_Jensen.jpg/1280px-Carl_Friedrich_Gauss_1840_by_Jensen.jpg | Carl Friedrich Gauss, portrait par Christian Albrecht Jensen, 1840 | enchaîné 10] J'ai aussi écrit au grand mathématicien allemand Carl Friedrich Gauss, toujours sous le nom de Monsieur Le Blanc, pour lui parler de mes recherches sur les nombres premiers. Un nombre premier n'a que deux diviseurs : un et lui-même, comme deux, trois, cinq, onze ou vingt-trois. Certains nombres premiers que j'ai étudiés portent aujourd'hui mon nom. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Germain_-_Recherches_sur_la_th%C3%A9orie_des_surfaces_%C3%A9lastiques%2C_1821_%28page_113_crop%29.jpg/1280px-Germain_-_Recherches_sur_la_th%C3%A9orie_des_surfaces_%C3%A9lastiques%2C_1821_%28page_113_crop%29.jpg | Une figure de l'ouvrage de Sophie Germain sur les surfaces élastiques, 1821 | enchaîné 10] En 1816, j'ai gagné le grand prix de l'Académie des sciences, pour mes travaux sur les vibrations des plaques élastiques. J'ai été la première femme à le recevoir. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Grave%2C_Sophie_Germain.jpg/1280px-Grave%2C_Sophie_Germain.jpg | La tombe de Sophie Germain, au cimetière du Père-Lachaise, à Paris | enchaîné 10] Je suis morte à Paris en 1831. [retour | 5]",
+  "realisations": [
+   {
+    "rid": "toureiffel",
+    "nom": "La tour Eiffel",
+    "titre": "Je suis la tour Eiffel",
+    "dates": "1889",
+    "voix": "femme",
+    "portrait": {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Tour_Eiffel_Wikimedia_Commons.jpg/1280px-Tour_Eiffel_Wikimedia_Commons.jpg",
+     "leg": "La tour Eiffel vue du Champ-de-Mars, à Paris"
+    },
+    "texte": "Je suis la tour Eiffel. J'ai été construite à Paris pour l'Exposition universelle de 1889, qui fêtait les cent ans de la Révolution française. [image: https://upload.wikimedia.org/wikipedia/commons/8/87/Gustave_Eiffel_1888_Nadar_%28cropped%29.jpg | Gustave Eiffel photographié par Nadar en 1888 | 5] Je porte le nom de l'ingénieur Gustave Eiffel, dont l'entreprise m'a construite. Deux de ses ingénieurs, Maurice Koechlin et Émile Nouguier, ont eu l'idée de mon dessin. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Louis-Emile_Durandelle%2C_The_Eiffel_Tower_-_State_of_the_Construction%2C_1888.jpg/1280px-Louis-Emile_Durandelle%2C_The_Eiffel_Tower_-_State_of_the_Construction%2C_1888.jpg | La tour Eiffel en construction, photographiée par Louis-Émile Durandelle en 1888 | enchaîné 10] Mon chantier a duré un peu plus de deux ans. Je suis faite de plus de dix-huit mille pièces de fer, assemblées par deux millions et demi de rivets. [image: https://upload.wikimedia.org/wikipedia/commons/f/f7/La_construction_de_la_Tour_Eiffel_en_1888.jpg | Le chantier de la tour Eiffel en 1888 | enchaîné 10] Chaque pièce a été calculée à l'avance. Les ingénieurs savaient comment le fer se déforme un peu sous le poids et sous la force du vent, puis reprend sa forme : c'est l'élasticité. Sophie Germain a été l'une des premières à mettre cette science en équations. Grâce à ces calculs, je peux me balancer de quelques centimètres sous le vent sans jamais tomber. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Les_savants_de_la_Tour_Eiffel.jpg/1280px-Les_savants_de_la_Tour_Eiffel.jpg | Des noms de savants gravés sur la frise du premier étage de la tour Eiffel | enchaîné 10] Sur ma frise, Gustave Eiffel a fait graver les noms de soixante-douze savants français, comme Navier et Cauchy, qui ont travaillé sur l'élasticité. Le nom de Sophie Germain n'y figure pas : aucune femme n'a été choisie. [image: https://upload.wikimedia.org/wikipedia/commons/5/5c/Eiffel_Tower_and_Exposition_Universelle_at_night%2C_Paris%2C_1889.jpg | La tour Eiffel illuminée pendant l'Exposition universelle de 1889 | enchaîné 10] Avec mes trois cents mètres, j'ai été pendant une quarantaine d'années le plus haut monument du monde. Aujourd'hui, je sers encore d'antenne pour la radio et la télévision, et je reçois des millions de visiteurs chaque année. [retour | 5]",
+    "questions": [
+     {
+      "q": "Pour quel événement la tour Eiffel a-t-elle été construite ?",
+      "r": "l'Exposition universelle de 1889",
+      "f": [
+       "les Jeux olympiques de 1924",
+       "le couronnement de Napoléon"
+      ],
+      "e": "Pour <strong>l'Exposition universelle de 1889</strong>, cent ans après la Révolution."
+     },
+     {
+      "q": "Le fer qui se déforme un peu sous une force, puis reprend sa forme : c'est…",
+      "r": "l'élasticité",
+      "f": [
+       "la gravité",
+       "la radioactivité"
+      ],
+      "e": "C'est <strong>l'élasticité</strong>, que Sophie Germain a été l'une des premières à mettre en équations."
+     },
+     {
+      "q": "Pourquoi le nom de Sophie Germain n'est-il pas gravé sur la tour ?",
+      "r": "aucune femme n'a été choisie parmi les 72 savants",
+      "f": [
+       "elle était étrangère",
+       "elle n'avait rien découvert"
+      ],
+      "e": "Parmi les 72 noms, <strong>aucune femme</strong> n'a été choisie."
+     }
+    ]
+   }
+  ]
  },
  {
   "niveau": "4e – 3e",
@@ -5945,7 +6333,110 @@ const SAVANTS = [
   "dates": "1815 – 1852",
   "domaine": "Programmation",
   "retenir": "A écrit le premier programme destiné à une machine, la machine analytique de Charles Babbage.",
-  "voix": "femme"
+  "voix": "femme",
+  "id": "lovelace",
+  "partie": "nombres",
+  "apres": "43-fonc",
+  "titre": "Ada Lovelace, le premier programme",
+  "questions": [
+   {
+    "q": "Qu'a écrit Ada Lovelace en 1843 ?",
+    "r": "le premier programme informatique publié",
+    "f": [
+     "le premier roman policier",
+     "le premier dictionnaire anglais"
+    ],
+    "e": "Dans ses notes, elle a écrit <strong>le premier programme informatique</strong> publié."
+   },
+   {
+    "q": "Pour quelle machine ?",
+    "r": "la machine analytique de Charles Babbage",
+    "f": [
+     "la machine à vapeur de James Watt",
+     "la Pascaline"
+    ],
+    "e": "Pour <strong>la machine analytique</strong> imaginée par Charles Babbage."
+   },
+   {
+    "q": "Comment cette machine devait-elle recevoir ses instructions ?",
+    "r": "par des cartes perforées",
+    "f": [
+     "par la voix",
+     "par un clavier"
+    ],
+    "e": "Par des <strong>cartes perforées</strong>, comme les métiers à tisser Jacquard."
+   },
+   {
+    "q": "Une fonction f associe à chaque nombre x…",
+    "r": "un seul nombre, noté f(x)",
+    "f": [
+     "plusieurs nombres",
+     "toujours le nombre 0"
+    ],
+    "e": "À chaque x, une fonction associe <strong>un seul</strong> nombre f(x)."
+   },
+   {
+    "q": "Si f(x) = 2x + 1, alors f(3) = …",
+    "r": "7",
+    "f": [
+     "6",
+     "5"
+    ],
+    "e": "f(3) = 2 × 3 + 1 = <strong>7</strong>."
+   }
+  ],
+  "cours": [
+   3,
+   4
+  ],
+  "portrait": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Ada_Lovelace_Chalon_portrait.jpg",
+   "leg": "Ada Lovelace, portrait par Alfred Edward Chalon, vers 1840"
+  },
+  "texte": "Je m'appelle Ada Lovelace. Je suis née à Londres en 1815. [image: https://upload.wikimedia.org/wikipedia/commons/3/3c/Byron_1813_by_Phillips.jpg | Lord Byron, le père d'Ada, portrait par Thomas Phillips, 1813 | 5] Mon père était le célèbre poète Lord Byron, mais je ne l'ai presque pas connu. Ma mère m'a fait étudier les mathématiques et les sciences dès l'enfance. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Babbage_Difference_Engine.jpg/1280px-Babbage_Difference_Engine.jpg | La machine à différences de Charles Babbage, construite d'après ses plans par le Science Museum de Londres | enchaîné 10] À dix-sept ans, j'ai rencontré l'inventeur Charles Babbage. Il avait imaginé une énorme machine à calculer, faite de roues dentées. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Analytical_engine_trial_model%2C_Charles_Babbage%2C_1834-1871_-_Science_Museum%2C_London_-_DSC05565.jpg/1280px-Analytical_engine_trial_model%2C_Charles_Babbage%2C_1834-1871_-_Science_Museum%2C_London_-_DSC05565.jpg | Une partie de la machine analytique de Babbage, Science Museum, Londres | enchaîné 10] Puis il a imaginé une machine encore plus extraordinaire, la machine analytique, capable de suivre une suite d'instructions. Il n'a pu en construire qu'une petite partie. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/A_Jacquard_loom_showing_information_punchcards%2C_National_Museum_of_Scotland.jpg/1280px-A_Jacquard_loom_showing_information_punchcards%2C_National_Museum_of_Scotland.jpg | Un métier à tisser Jacquard et ses cartes perforées, musée national d'Écosse | enchaîné 10] Les instructions devaient être données par des cartes perforées, comme celles des métiers à tisser de Jacquard, qui commandent les dessins des tissus. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Diagram_for_the_computation_of_Bernoulli_numbers.jpg/1280px-Diagram_for_the_computation_of_Bernoulli_numbers.jpg | Le tableau d'Ada Lovelace pour calculer les nombres de Bernoulli, 1843 | enchaîné 10] En 1843, j'ai traduit un article sur cette machine, et j'y ai ajouté de longues notes. Dans l'une d'elles, j'ai écrit étape par étape comment la machine pouvait calculer une suite de nombres compliqués : c'est le premier programme informatique publié. Une machine comme celle-là reçoit des nombres et en calcule d'autres selon une règle, comme une fonction : on lui donne x, elle rend f de x. J'ai aussi compris qu'elle pourrait travailler sur autre chose que des nombres, par exemple sur la musique. Je suis morte à Londres en 1852, à trente-six ans. [retour | 5]",
+  "realisations": [
+   {
+    "rid": "ordinateur",
+    "nom": "L'ordinateur",
+    "titre": "Je suis l'ordinateur",
+    "dates": "XXe – XXIe siècle",
+    "voix": "homme",
+    "portrait": {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Glen_Beck_and_Betty_Snyder_program_the_ENIAC_in_building_328_at_the_Ballistic_Research_Laboratory.jpg/1280px-Glen_Beck_and_Betty_Snyder_program_the_ENIAC_in_building_328_at_the_Ballistic_Research_Laboratory.jpg",
+     "leg": "L'ENIAC, l'un des premiers ordinateurs électroniques, programmé par Glen Beck et Betty Snyder, aux États-Unis"
+    },
+    "texte": "Je suis l'ordinateur. Ada Lovelace a rêvé de moi en 1843, quand elle a écrit le premier programme pour la machine de Charles Babbage. Mais il a fallu attendre un siècle pour que je naisse vraiment. [image: https://upload.wikimedia.org/wikipedia/commons/1/16/Classic_shot_of_the_ENIAC.jpg | L'ENIAC, aux États-Unis, dans les années 1940 | 5] En 1946, aux États-Unis, l'un de mes premiers ancêtres électroniques, l'ENIAC, pesait près de trente tonnes et remplissait une grande salle. Il contenait près de dix-huit mille lampes électroniques, qui chauffaient beaucoup et grillaient souvent. Ce sont des femmes qui ont été ses premières programmeuses. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/A_replica_of_the_first_working_transistor.jpg/1280px-A_replica_of_the_first_working_transistor.jpg | Une copie du premier transistor, inventé en 1947 | enchaîné 10] En 1947, des chercheurs américains ont inventé le transistor, un tout petit interrupteur électronique sans pièce mobile. Il a remplacé les lampes. [image: https://upload.wikimedia.org/wikipedia/commons/3/30/Intel_4004_open.jpg | Le microprocesseur Intel 4004, 1971 | enchaîné 10] En 1971, on a réussi à graver tout un cerveau de calcul sur une puce de silicium plus petite qu'un ongle : le microprocesseur. Le premier contenait deux mille trois cents transistors. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Apple_II_at_Mus%C3%A9e_Bolo.jpg/1280px-Apple_II_at_Mus%C3%A9e_Bolo.jpg | Un ordinateur personnel Apple II, au musée Bolo de Lausanne | enchaîné 10] À la fin des années 1970, je suis entré dans les maisons et dans les écoles : je suis devenu l'ordinateur personnel. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/BalticServers_data_center.jpg/1280px-BalticServers_data_center.jpg | Une salle de serveurs informatiques | enchaîné 10] Aujourd'hui, je suis partout : dans vos téléphones, les voitures, les hôpitaux, et dans d'immenses salles de serveurs qui font fonctionner Internet. Un téléphone contient des milliards de transistors. Mais je fais toujours ce qu'avait compris Ada Lovelace : je suis des instructions, un programme, étape par étape. [retour | 5]",
+    "questions": [
+     {
+      "q": "En 1946, l'ENIAC fonctionnait avec…",
+      "r": "des lampes électroniques",
+      "f": [
+       "des transistors",
+       "des roues dentées"
+      ],
+      "e": "Il contenait près de 18 000 <strong>lampes électroniques</strong>."
+     },
+     {
+      "q": "Le transistor, inventé en 1947, est…",
+      "r": "un tout petit interrupteur électronique",
+      "f": [
+       "une grosse lampe",
+       "un écran"
+      ],
+      "e": "Le <strong>transistor</strong> est un minuscule interrupteur sans pièce mobile."
+     },
+     {
+      "q": "Un microprocesseur, c'est…",
+      "r": "un circuit de calcul gravé sur une puce de silicium",
+      "f": [
+       "un très petit clavier",
+       "une pile électrique"
+      ],
+      "e": "C'est tout un <strong>circuit de calcul</strong> gravé sur une puce."
+     }
+    ]
+   }
+  ]
  }
 ];
 /* ============================================================
@@ -5961,6 +6452,20 @@ const SAVANTS = [
    ============================================================ */
 const DIAPO_NIVEAUX = ['CE1 – CE2', 'CM1 – CM2', '6e – 5e', '4e – 3e'];
 let diapoOnglet = null;
+/* LES RÉALISATIONS (v. décembre 2026) : à côté de chaque savant, ce que sa science a fait naître et qui parle à la première
+   personne, comme le pont de Kafka (« Je suis la tour Eiffel », « Je suis l'ordinateur »). Comme dans Mnemart, où la bio
+   de l'artiste et ses œuvres se répondent en deux colonnes, la liste montre le savant à gauche et la réalisation à droite.
+   Une réalisation se joue comme un diaporama ; ses questions s'ajoutent à celles du savant (un seul petit quiz). */
+function diapoReal(sav, j) { const r = sav && (sav.realisations || [])[j || 0]; return r ? { ...r, id: sav.id, savantDe: sav } : null; }
+SAVANTS.forEach((s) => {
+  if (s._realQ || !s.questions) return; s._realQ = true;
+  (s.realisations || []).forEach((r) => { if (r.texte && r.questions) s.questions = s.questions.concat(r.questions); });
+});
+document.addEventListener('click', (ev) => {
+  const b = ev.target.closest && ev.target.closest('[data-real-voir]'); if (!b) return;
+  const s = SAVANTS.find((x) => x.id === b.dataset.realVoir);
+  const r = diapoReal(s, +(b.dataset.j || 0)); if (r) { $('diapo-picker')?.classList.add('hidden'); diapoLance(r, { depuis: b.dataset.depuis || 'parcours' }); }
+});
 const diapoFilm = { sid: 0, actif: false, pause: false, fini: false, i: 0, morceaux: [], savant: null, minuteurs: [], raf: 0,
   pos: 0, posVoix: 0, t0: 0, cps: 13, solo: true, imgCourante: '' };
 
@@ -5991,7 +6496,7 @@ function diapoConstruitListe() {
     <div id="diapo-picker" class="diapo-picker hidden" role="dialog" aria-modal="true" aria-label="Diaporamas des savants">
       <div class="diapo-card">
         <div class="diapo-head"><h2>🎬 Diaporamas</h2><button type="button" class="diapo-x" id="diapo-close" aria-label="Fermer" title="Fermer">✕</button></div>
-        <p class="diapo-intro">Les savants qui ont fait avancer la science racontent leur vie, en images. Choisissez un niveau, puis un savant.</p>
+        <p class="diapo-intro">${typeof DIAPO_INTRO === 'string' ? DIAPO_INTRO : 'Les savants qui ont fait avancer la science racontent leur vie, en images.'} Choisissez un niveau, puis un savant.</p>
         <div class="diapo-tabs" role="tablist">${DIAPO_NIVEAUX.map((n) => `<button type="button" class="diapo-tab" data-n="${n}" role="tab">${n}</button>`).join('')}</div>
         <div class="diapo-list" id="diapo-list"></div>
       </div>
@@ -6015,9 +6520,13 @@ function diapoConstruitListe() {
 function diapoRemplit() {
   document.querySelectorAll('.diapo-tab').forEach((t) => t.classList.toggle('on', t.dataset.n === diapoOnglet));
   const L = SAVANTS.filter((s) => s.niveau === diapoOnglet);
-  $('diapo-list').innerHTML = L.map((s, k) => `<button type="button" class="diapo-item${s.texte ? '' : ' bientot'}" data-k="${SAVANTS.indexOf(s)}"${s.texte ? '' : ' disabled'}>
+  $('diapo-list').innerHTML = L.map((s) => {
+    const r = (s.realisations || []).filter((x) => x.texte);
+    return `<div class="diapo-ligne${r.length ? ' avec-real' : ''}"><button type="button" class="diapo-item${s.texte ? '' : ' bientot'}" data-k="${SAVANTS.indexOf(s)}"${s.texte ? '' : ' disabled'}>
       <span class="nm">${esc(s.nom)} <span class="dt">${esc(s.dates)}</span><small>${esc(s.domaine)} — ${esc(s.retenir)}</small></span>
-      <span class="go">${s.texte ? '▶ Voir' : 'bientôt'}</span></button>`).join('') || '<p class="diapo-vide">Aucun diaporama pour ce niveau.</p>';
+      <span class="go">${s.texte ? '▶ Voir' : 'bientôt'}</span></button>${r.map((x, j) => `<button type="button" class="diapo-item diapo-real" data-real-voir="${esc(s.id)}" data-j="${j}" data-depuis="liste">
+      <span class="nm">🏗 ${esc(x.titre || x.nom)} <span class="dt">${esc(x.dates || '')}</span></span><span class="go">▶ Voir</span></button>`).join('')}</div>`;
+  }).join('') || '<p class="diapo-vide">Aucun diaporama pour ce niveau.</p>';
   $('diapo-list').querySelectorAll('.diapo-item:not(.bientot)').forEach((b) => b.addEventListener('click', () => { $('diapo-picker').classList.add('hidden'); diapoLance(SAVANTS[+b.dataset.k]); }));
 }
 function diapoOuvreListe() {
@@ -6155,11 +6664,13 @@ function diapoFinQuestions(e, partie) {
   $('diapo-rideau-titre').textContent = F.savant.nom;
   $('diapo-rideau-sous').textContent = 'As-tu bien tout retenu ?';
   const fin = $('diapo-fin');
-  fin.innerHTML = `<button type="button" class="diapo-fin-q">❓ Réponds aux questions</button>
+  const real = !F.savant.savantDe && (F.savant.realisations || []).find((x) => x.texte);
+  fin.innerHTML = (real ? `<button type="button" class="diapo-fin-q diapo-fin-real" data-real-voir="${esc(F.savant.id)}" data-j="${F.savant.realisations.indexOf(real)}" data-depuis="${F.depuis}">🏗 Et maintenant : ${esc(real.titre || real.nom)}</button>` : '')
+    + `<button type="button" class="diapo-fin-q">❓ Réponds aux questions</button>
     <button type="button" class="diapo-fin-b" data-a="revoir">⟲ Revoir le diaporama</button>
     <button type="button" class="diapo-fin-b" data-a="fermer">✕ Fermer</button>`;
   fin.classList.remove('hidden');
-  fin.querySelector('.diapo-fin-q').addEventListener('click', () => diapoOuvreQuestions(e, partie));
+  fin.querySelector('.diapo-fin-q:not(.diapo-fin-real)').addEventListener('click', () => diapoOuvreQuestions(e, partie));
   fin.querySelector('[data-a="revoir"]').addEventListener('click', () => diapoLance(F.savant, { depuis: F.depuis }));
   fin.querySelector('[data-a="fermer"]').addEventListener('click', diapoFerme);
 }
@@ -6262,7 +6773,7 @@ function diapoCaseAccueil(e, partie, k) {
   const img = s.portrait && s.portrait.src ? `<img src="${esc(s.portrait.src)}" alt="" loading="lazy" />` : '<span class="sav-clap">🎬</span>';
   return `<div class="home-savant">${img}
     <div class="sav-corps"><span class="sav-titre">🎬 Diaporama : <strong>${esc(s.nom || '')}</strong></span><span class="sav-sous">${esc(e.titre)}</span>
-    <span class="sav-boutons"><button type="button" class="sav-voir" data-savant-voir="${partie}" data-k="${k}">▶ Voir le diaporama</button><button type="button" class="sav-q" data-partie-ex="${partie}" data-k="${k}" data-nom="Questions">❓ Questions</button></span></div></div>`;
+    <span class="sav-boutons"><button type="button" class="sav-voir" data-savant-voir="${partie}" data-k="${k}">▶ Voir le diaporama</button><button type="button" class="sav-q" data-partie-ex="${partie}" data-k="${k}" data-nom="Questions">❓ Questions</button>${(s.realisations || []).filter((x) => x.texte).map((x) => `<button type="button" class="sav-real" data-real-voir="${esc(s.id)}" data-j="${s.realisations.indexOf(x)}">🏗 ${esc(x.titre || x.nom)}</button>`).join('')}</span></div></div>`;
 }
 /* ouvrir les questions (depuis l'accueil ou depuis la fin du film) */
 function diapoOuvreQuestions(e, partie) {

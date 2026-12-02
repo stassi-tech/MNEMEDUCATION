@@ -1,4 +1,4 @@
-/* MNEMOMATHS v23 — feuille de style */
+/* MNEMOMATHS v25 — feuille de style */
 /* ============================================================
    MNEMOGRAM — feuille de style
    Reprend l'interface de Mnemart (ambiance de base « Salon Renoir » : beige / bronze),
@@ -1037,6 +1037,7 @@ body.lefty .quiz-grid > * { direction:ltr; }
 .account-consent { display:flex; gap:10px; align-items:flex-start; font-family:Arial,sans-serif; font-size:.88rem; line-height:1.4; text-align:left; }
 .account-consent input { width:18px; height:18px; flex:0 0 auto; margin-top:2px; accent-color:var(--accent); }
 
+
 /* ---------- LES DIAPORAMAS DES SAVANTS (bouton 🎬) : la liste, puis le film, comme dans Mnemart ---------- */
 .diapo-picker { position:fixed; inset:0; z-index:400; background:rgba(20,16,12,.55); display:flex; align-items:flex-start; justify-content:center; padding:56px 12px 12px; }
 .diapo-picker.hidden, .diapo-film.hidden { display:none; }
@@ -1134,3 +1135,13 @@ body.lefty .quiz-grid > * { direction:ltr; }
 .results-savant { margin:14px auto 4px; max-width:560px; padding:12px 14px; border-radius:6px; background:#17181b; color:#eee; text-align:center; font-family:Arial,sans-serif; }
 .results-savant p { margin:0 0 10px; line-height:1.4; }
 .results-savant strong { color:#e8c66a; }
+
+/* les réalisations : le savant à gauche, ce que sa science a fait naître à droite (comme bio | œuvre dans Mnemart) */
+.diapo-ligne { display:grid; grid-template-columns:1fr; border-bottom:1px solid rgba(0,0,0,.07); }
+.diapo-ligne .diapo-item { border-bottom:0; }
+.diapo-ligne.avec-real { grid-template-columns:3fr 2fr; }
+.diapo-real { background:rgba(232,198,106,.12); border-left:3px solid #e8c66a !important; }
+.diapo-real .nm { font-style:italic; }
+@media (max-width:760px) { .diapo-ligne.avec-real { grid-template-columns:1fr; } }
+.home-savant .sav-real { background:transparent; color:#e8c66a; border:1px solid #e8c66a; font-weight:700; }
+.diapo-fin .diapo-fin-real { background:transparent; color:#e8c66a; border:1px solid #e8c66a; }

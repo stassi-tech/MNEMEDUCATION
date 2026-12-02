@@ -1,4 +1,4 @@
-/* MNEMOSCIENCES v24 — app.js (assemblé) */
+/* MNEMOSCIENCES v25 — app.js (assemblé) */
 /* ============================================================
    MNEMOSCIENCES — programme de l'application
    Les sciences à travers la mémoire, du CE1 à la 3e.
@@ -32,8 +32,9 @@
    v21 : les diaporamas des savants du CE entrent dans la progression : après l'exercice qui leur correspond, une case 🎬 Diaporama + ❓ Questions ; l'écran des résultats invite à voir le diaporama ; à la fin du film, le rideau propose les questions ; les questions comptent dans le bilan et les plus importantes rejoignent le quiz de cours. 
    v22 : les diaporamas des savants du CM (Gerbert, Stevin, Ératosthène, Archimède / Copernic, Galilée, Harvey, Volta) entrent dans la progression, avec leurs questions. 
    v23 : la calculatrice apparaît aussi pour écrire une heure (partout où il y a le pavé de chiffres). 
-   v24 : diaporamas des savants de 6e – 5e, répartis dans les trois domaines (Ibn al-Haytham, Lavoisier / Hooke, Darwin / Wegener). */
-const APP_VERSION = 'v24';
+   v24 : diaporamas des savants de 6e – 5e, répartis dans les trois domaines (Ibn al-Haytham, Lavoisier / Hooke, Darwin / Wegener). 
+   v25 : diaporamas des savants de 4e – 3e (Newton, Mendeleïev, Marie Curie, Faraday / Mendel, Jenner / Einstein) et leurs réalisations qui parlent à la première personne (le satellite, le gallium, la radiothérapie, la centrale électrique, le blé moderne, l'éradication de la variole, le GPS). */
+const APP_VERSION = 'v25';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -6181,7 +6182,110 @@ const SAVANTS = [
   "dates": "1643 – 1727",
   "domaine": "Physique",
   "retenir": "A expliqué la gravitation (1687) et montré que la lumière blanche contient toutes les couleurs.",
-  "voix": "homme"
+  "voix": "homme",
+  "id": "newton",
+  "partie": "matiere",
+  "apres": "43-forces",
+  "titre": "Isaac Newton et la gravitation",
+  "questions": [
+   {
+    "q": "Qu'a observé Newton avec un prisme ?",
+    "r": "la lumière blanche contient toutes les couleurs",
+    "f": [
+     "la lumière est toujours jaune",
+     "le prisme fabrique de la lumière"
+    ],
+    "e": "Le prisme sépare la <strong>lumière blanche</strong> en toutes les couleurs de l'arc-en-ciel."
+   },
+   {
+    "q": "Selon Newton, la force qui fait tomber la pomme est la même que celle qui…",
+    "r": "retient la Lune autour de la Terre",
+    "f": [
+     "fait souffler le vent",
+     "fait briller le Soleil"
+    ],
+    "e": "C'est la <strong>gravitation universelle</strong>."
+   },
+   {
+    "q": "Le poids d'un objet, c'est…",
+    "r": "la force avec laquelle la Terre l'attire",
+    "f": [
+     "la quantité de matière qu'il contient",
+     "son volume"
+    ],
+    "e": "Le <strong>poids</strong> est une force (en newtons) ; la masse est la quantité de matière (en kilogrammes)."
+   },
+   {
+    "q": "Sur la Lune, la masse d'un astronaute…",
+    "r": "reste la même",
+    "f": [
+     "devient six fois plus petite",
+     "devient nulle"
+    ],
+    "e": "La <strong>masse</strong> ne change pas ; c'est le poids qui diminue, car la Lune attire moins."
+   },
+   {
+    "q": "Comment s'appelle le grand livre de Newton, publié en 1687 ?",
+    "r": "les Principia",
+    "f": [
+     "l'Encyclopédie",
+     "le Discours de la méthode"
+    ],
+    "e": "Ce sont les <strong>Principia</strong>, où il explique la gravitation."
+   }
+  ],
+  "cours": [
+   2,
+   3
+  ],
+  "portrait": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Portrait_of_Sir_Isaac_Newton%2C_1689.jpg/1280px-Portrait_of_Sir_Isaac_Newton%2C_1689.jpg",
+   "leg": "Isaac Newton à quarante-six ans, portrait par Godfrey Kneller, 1689"
+  },
+  "texte": "Je m'appelle Isaac Newton. Je suis né en Angleterre, dans le Lincolnshire, le jour de Noël 1642. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Woolsthorpe_Manor_-_west_facade.jpg/1280px-Woolsthorpe_Manor_-_west_facade.jpg | Woolsthorpe Manor, la maison natale de Newton, dans le Lincolnshire | 5] J'ai étudié à l'université de Cambridge. Mais en 1665, une épidémie de peste a fermé l'université, et je suis rentré dans ma maison de campagne. Pendant près de deux ans, seul, j'ai fait mes plus grandes découvertes. Un jour, en voyant tomber une pomme dans le jardin, je me suis demandé si la force qui attire la pomme vers le sol était la même que celle qui retient la Lune autour de la Terre. [image: https://upload.wikimedia.org/wikipedia/commons/d/db/Newton_telescope_replica_1668.jpg | Une copie du premier télescope à miroir de Newton, 1668 | enchaîné 10] J'ai aussi étudié la lumière. Avec un prisme de verre, j'ai montré que la lumière blanche du Soleil contient toutes les couleurs de l'arc-en-ciel. Et j'ai construit un nouveau télescope, qui utilise un miroir au lieu de lentilles. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Newton%27s_Principia_title_page.png/1280px-Newton%27s_Principia_title_page.png | La page de titre des Principia de Newton, 1687 | enchaîné 10] En 1687, j'ai publié mon grand livre, les Principia. J'y ai expliqué la gravitation universelle : tous les objets s'attirent, la Terre et la pomme, le Soleil et les planètes. Cette attraction est d'autant plus forte que les objets ont une grande masse et qu'ils sont proches. Le poids d'un objet, c'est la force avec laquelle la Terre l'attire ; sa masse, c'est la quantité de matière, qui ne change pas, même sur la Lune. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Detail_of_Newton_monument%2C_Westminster_Abbey.jpg/1280px-Detail_of_Newton_monument%2C_Westminster_Abbey.jpg | Le monument de Newton, dans l'abbaye de Westminster, à Londres | enchaîné 10] J'ai présidé la Société royale de Londres, et j'ai dirigé la fabrication des pièces de monnaie du royaume. Je suis mort à Londres en 1727. J'ai été enterré dans l'abbaye de Westminster, parmi les rois. [retour | 5]",
+  "realisations": [
+   {
+    "rid": "satellite",
+    "nom": "Le satellite",
+    "titre": "Je suis le satellite",
+    "dates": "depuis 1957",
+    "voix": "homme",
+    "portrait": {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/International_Space_Station_star_trails_-_JSC2012E039800.jpg/1280px-International_Space_Station_star_trails_-_JSC2012E039800.jpg",
+     "leg": "La Terre vue depuis la Station spatiale internationale, avec les traînées des étoiles"
+    },
+    "texte": "Je suis le satellite artificiel. Je tourne autour de la Terre, et je ne tombe pas. Ou plutôt, je tombe sans cesse, mais je vais si vite que la Terre s'arrondit sous moi avant que je l'atteigne. [image: https://upload.wikimedia.org/wikipedia/commons/9/95/Voyager_Golden_Record_110._Page_of_book_%28Newton%2C_System_of_the_World%29.png | Le dessin du canon de Newton, dans son Système du monde | 5] C'est Isaac Newton qui m'a imaginé le premier. Il a dessiné un canon placé au sommet d'une très haute montagne. Si l'on tire le boulet assez fort, il retombe toujours vers la Terre, mais il fait le tour de la planète sans jamais la toucher : il est en orbite, comme la Lune. [image: https://upload.wikimedia.org/wikipedia/commons/0/07/Sputnik_1_satellite_replica.png | Une copie de Spoutnik 1, le premier satellite artificiel, 1957 | enchaîné 10] Il a fallu attendre deux cent soixante-dix ans et des fusées assez puissantes pour que je naisse. Le 4 octobre 1957, le premier d'entre nous, Spoutnik 1, a été lancé par l'Union soviétique. C'était une boule de métal avec quatre antennes, qui faisait bip, bip, en tournant autour de la Terre en une heure et demie. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Meteosat_1_Musee_du_Bourget_P1020355.JPG/1280px-Meteosat_1_Musee_du_Bourget_P1020355.JPG | Une maquette de Meteosat 1, premier satellite météorologique européen, 1977, au musée de l'Air et de l'Espace du Bourget | enchaîné 10] Depuis, nous sommes des milliers. Certains observent les nuages pour prévoir le temps, d'autres transmettent la télévision et le téléphone, d'autres encore vous guident sur les routes. Et pour calculer ma trajectoire, les ingénieurs utilisent toujours la loi de la gravitation de Newton. [retour | 5]",
+    "questions": [
+     {
+      "q": "Pourquoi un satellite ne tombe-t-il pas sur la Terre ?",
+      "r": "il va si vite qu'il tourne autour en tombant sans cesse",
+      "f": [
+       "il n'a pas de poids",
+       "il est accroché à un fil invisible"
+      ],
+      "e": "Il est en <strong>orbite</strong> : il tombe, mais va assez vite pour faire le tour de la Terre."
+     },
+     {
+      "q": "Quel a été le premier satellite artificiel ?",
+      "r": "Spoutnik 1, en 1957",
+      "f": [
+       "la Lune",
+       "Apollo 11, en 1969"
+      ],
+      "e": "<strong>Spoutnik 1</strong>, lancé le 4 octobre 1957."
+     },
+     {
+      "q": "Qui a imaginé le premier un boulet en orbite ?",
+      "r": "Isaac Newton",
+      "f": [
+       "Galilée",
+       "Jules Verne"
+      ],
+      "e": "<strong>Newton</strong>, avec son canon au sommet d'une montagne."
+     }
+    ]
+   }
+  ]
  },
  {
   "niveau": "4e – 3e",
@@ -6189,7 +6293,110 @@ const SAVANTS = [
   "dates": "1834 – 1907",
   "domaine": "Chimie",
   "retenir": "A rangé les éléments chimiques en tableau (1869) en laissant des cases vides pour ceux qu'on ne connaissait pas encore.",
-  "voix": "homme"
+  "voix": "homme",
+  "id": "mendeleiev",
+  "partie": "matiere",
+  "apres": "43-combustion",
+  "titre": "Mendeleïev range les éléments",
+  "questions": [
+   {
+    "q": "Qu'a créé Mendeleïev en 1869 ?",
+    "r": "un tableau des éléments chimiques",
+    "f": [
+     "une machine à vapeur",
+     "un vaccin"
+    ],
+    "e": "Il a rangé les éléments dans un <strong>tableau</strong> : le tableau périodique."
+   },
+   {
+    "q": "Pourquoi Mendeleïev a-t-il laissé des cases vides ?",
+    "r": "pour des éléments pas encore découverts",
+    "f": [
+     "par manque de place",
+     "pour faire joli"
+    ],
+    "e": "Il a <strong>prévu</strong> des éléments inconnus, découverts plus tard."
+   },
+   {
+    "q": "Une molécule d'eau est formée de…",
+    "r": "deux atomes d'hydrogène et un atome d'oxygène",
+    "f": [
+     "un atome d'hydrogène et deux atomes d'oxygène",
+     "un seul atome d'eau"
+    ],
+    "e": "H₂O : <strong>deux</strong> atomes d'hydrogène, <strong>un</strong> atome d'oxygène."
+   },
+   {
+    "q": "Tous les corps sont faits…",
+    "r": "d'atomes assemblés en molécules",
+    "f": [
+     "de cellules",
+     "de lumière"
+    ],
+    "e": "La matière est faite d'<strong>atomes</strong>, souvent assemblés en <strong>molécules</strong>."
+   },
+   {
+    "q": "Dans quelle région Mendeleïev est-il né ?",
+    "r": "en Sibérie",
+    "f": [
+     "en Écosse",
+     "en Provence"
+    ],
+    "e": "Il est né à Tobolsk, <strong>en Sibérie</strong>."
+   }
+  ],
+  "cours": [
+   2,
+   3
+  ],
+  "portrait": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Medeleeff_by_repin.jpg",
+   "leg": "Dmitri Mendeleïev, aquarelle d'Ilia Répine, 1885"
+  },
+  "texte": "Je m'appelle Dmitri Mendeleïev. Je suis né en 1834 à Tobolsk, en Sibérie, dans une très grande famille. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Tobolsk_Kremlin_panorama.jpg/1280px-Tobolsk_Kremlin_panorama.jpg | La ville de Tobolsk, en Sibérie | 5] Mon père est mort quand j'étais enfant. Ma mère a traversé la Russie avec moi pour que je puisse faire des études, jusqu'à Saint-Pétersbourg. Je suis devenu professeur de chimie dans cette ville. [image: https://upload.wikimedia.org/wikipedia/commons/3/35/Mendeleev%27s_1871_periodic_table.jpg | Le tableau des éléments de Mendeleïev, version de 1871 | enchaîné 10] On connaissait alors une soixantaine d'éléments chimiques, comme l'hydrogène, l'oxygène, le carbone ou le fer. Tous les corps sont faits d'atomes de ces éléments, assemblés en molécules : l'eau, par exemple, est faite de deux atomes d'hydrogène et d'un atome d'oxygène. En 1869, j'ai rangé les éléments dans un tableau, par masse croissante, en mettant ensemble ceux qui se ressemblent. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/0450Hb._Portrait_of_Dmitry_Ivanovich_Mendeleyev_at_his_desk%2C_1886_%28Yaroshenko_N.A.%29.jpg/1280px-0450Hb._Portrait_of_Dmitry_Ivanovich_Mendeleyev_at_his_desk%2C_1886_%28Yaroshenko_N.A.%29.jpg | Mendeleïev à son bureau, portrait par Nikolaï Iarochenko, 1886 | enchaîné 10] Mon idée la plus audacieuse a été de laisser des cases vides dans mon tableau. J'ai annoncé que des éléments encore inconnus viendraient les remplir, et j'ai décrit leurs propriétés à l'avance. Quelques années plus tard, on les a découverts, exactement comme je l'avais prévu. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Ilya_Repin%2C_The_Solar_Eclipse_of_1887_%28Dmitri_Ivanovich_Mendeleev_on_the_aerostat%29.jpg/1280px-Ilya_Repin%2C_The_Solar_Eclipse_of_1887_%28Dmitri_Ivanovich_Mendeleev_on_the_aerostat%29.jpg | Mendeleïev s'envole en ballon pour observer l'éclipse de Soleil de 1887, tableau d'Ilia Répine | enchaîné 10] J'étais curieux de tout. En 1887, je suis monté seul dans un ballon pour observer une éclipse de Soleil au-dessus des nuages. Je suis mort à Saint-Pétersbourg en 1907. [retour | 5]",
+  "realisations": [
+   {
+    "rid": "gallium",
+    "nom": "Le gallium",
+    "titre": "Je suis le gallium",
+    "dates": "découvert en 1875",
+    "voix": "homme",
+    "portrait": {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/9/92/Gallium_crystals.jpg",
+     "leg": "Des cristaux de gallium pur"
+    },
+    "texte": "Je suis le gallium, un métal argenté. Mendeleïev m'a annoncé avant que quiconque m'ait vu. [image: https://upload.wikimedia.org/wikipedia/commons/3/35/Mendeleev%27s_1871_periodic_table.jpg | Le tableau de Mendeleïev, où une case attendait le gallium sous l'aluminium | 5] En 1871, dans son tableau, il m'a laissé une case vide, sous l'aluminium. Il m'a appelé eka-aluminium, et il a décrit à l'avance ma masse, ma densité et la façon dont je me comporte. [image: https://upload.wikimedia.org/wikipedia/commons/6/69/Lecoq_de_Boisbaudran.jpg | Paul-Émile Lecoq de Boisbaudran, le chimiste français qui a découvert le gallium | enchaîné 10] En 1875, un chimiste français, Paul-Émile Lecoq de Boisbaudran, m'a découvert dans un minerai. Il m'a donné le nom de gallium, en souvenir de la Gaule, l'ancien nom de la France. [image: https://upload.wikimedia.org/wikipedia/commons/e/e7/Spectre_electrique_du_Chlorure_de_Gallium.jpeg | Le spectre lumineux du gallium, dessiné par Lecoq de Boisbaudran, 1877 | enchaîné 10] Il m'a reconnu grâce à la lumière que j'émets quand on me chauffe : deux raies violettes que personne n'avait jamais vues. Mes propriétés étaient presque exactement celles que Mendeleïev avait prévues. Son tableau est devenu célèbre. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Blue_and_white_led_lights_next_to_a_bush.JPG/1280px-Blue_and_white_led_lights_next_to_a_bush.JPG | Des lampes à LED | enchaîné 10] Aujourd'hui, je suis partout autour de vous. Associé à l'azote, je fabrique la lumière bleue et blanche des LED, dans les lampes, les écrans et les téléphones. Et je fonds dans la main : vers trente degrés, je deviens liquide. [retour | 5]",
+    "questions": [
+     {
+      "q": "Comment Mendeleïev avait-il appelé le gallium avant sa découverte ?",
+      "r": "l'eka-aluminium",
+      "f": [
+       "le mendélévium",
+       "l'argent bleu"
+      ],
+      "e": "Il l'appelait <strong>eka-aluminium</strong>, car sa case était sous l'aluminium."
+     },
+     {
+      "q": "D'où vient le nom « gallium » ?",
+      "r": "de la Gaule, l'ancien nom de la France",
+      "f": [
+       "du mot « galet »",
+       "d'un poisson"
+      ],
+      "e": "Lecoq de Boisbaudran l'a nommé d'après <strong>la Gaule</strong>."
+     },
+     {
+      "q": "Où trouve-t-on du gallium aujourd'hui ?",
+      "r": "dans les LED des lampes et des écrans",
+      "f": [
+       "dans le sel de cuisine",
+       "dans l'air que l'on respire"
+      ],
+      "e": "Le gallium sert à fabriquer la lumière des <strong>LED</strong>."
+     }
+    ]
+   }
+  ]
  },
  {
   "niveau": "4e – 3e",
@@ -6197,7 +6404,110 @@ const SAVANTS = [
   "dates": "1867 – 1934",
   "domaine": "Physique, chimie",
   "retenir": "A découvert le polonium et le radium ; deux prix Nobel (physique 1903, chimie 1911).",
-  "voix": "femme"
+  "voix": "femme",
+  "id": "curie",
+  "partie": "matiere",
+  "apres": "43-atome",
+  "titre": "Marie Curie et la radioactivité",
+  "questions": [
+   {
+    "q": "Pourquoi Marie Curie a-t-elle appelé un élément « polonium » ?",
+    "r": "en souvenir de la Pologne, son pays",
+    "f": [
+     "à cause du pôle Nord",
+     "en l'honneur de son mari"
+    ],
+    "e": "Le <strong>polonium</strong> rappelle la Pologne, son pays natal."
+   },
+   {
+    "q": "Combien de prix Nobel Marie Curie a-t-elle reçus ?",
+    "r": "deux",
+    "f": [
+     "un",
+     "trois"
+    ],
+    "e": "<strong>Deux</strong> : physique en 1903, chimie en 1911."
+   },
+   {
+    "q": "Un atome est formé…",
+    "r": "d'un noyau et d'électrons qui tournent autour",
+    "f": [
+     "seulement d'électrons",
+     "de cellules"
+    ],
+    "e": "Un atome = un <strong>noyau</strong> au centre et des <strong>électrons</strong> autour."
+   },
+   {
+    "q": "La radioactivité, c'est…",
+    "r": "des noyaux d'atomes qui se transforment en émettant des rayons",
+    "f": [
+     "l'électricité des orages",
+     "la lumière des étoiles"
+    ],
+    "e": "Dans la <strong>radioactivité</strong>, le noyau de l'atome se transforme et émet des rayons."
+   },
+   {
+    "q": "Comment appelait-on les voitures de radiologie de Marie Curie ?",
+    "r": "les petites Curies",
+    "f": [
+     "les Curie-mobiles",
+     "les ambulances Nobel"
+    ],
+    "e": "On les appelait <strong>les petites Curies</strong>."
+   }
+  ],
+  "cours": [
+   2,
+   3
+  ],
+  "portrait": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Marie_Curie_c1920.jpg/1280px-Marie_Curie_c1920.jpg",
+   "leg": "Marie Curie vers 1920"
+  },
+  "texte": "Je m'appelle Marie Curie. Je suis née à Varsovie, en Pologne, en 1867. Je m'appelais alors Maria Skłodowska. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Maria_Sklodowska-Curie_birthplace_mural.jpg/1280px-Maria_Sklodowska-Curie_birthplace_mural.jpg | Une peinture murale sur la maison natale de Marie Curie, à Varsovie | 5] À cette époque, les filles n'avaient pas le droit d'entrer à l'université en Pologne. J'ai suivi des cours en cachette, puis j'ai travaillé comme préceptrice pour payer les études de ma sœur. Enfin, à vingt-quatre ans, je suis partie à Paris étudier la physique à la Sorbonne. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Marie_and_Pierre_Curie_%28centre%29_in_their_laboratory%2C_Paris_Wellcome_V0030700.jpg/1280px-Marie_and_Pierre_Curie_%28centre%29_in_their_laboratory%2C_Paris_Wellcome_V0030700.jpg | Marie et Pierre Curie dans leur laboratoire, à Paris | enchaîné 10] À Paris, j'ai épousé le physicien Pierre Curie. Ensemble, nous avons étudié d'étranges rayons qui sortent de certaines matières. J'ai appelé ce phénomène la radioactivité : des atomes dont le noyau se transforme en émettant des rayons. En 1898, nous avons découvert deux nouveaux éléments : le polonium, que j'ai nommé ainsi en souvenir de la Pologne, et le radium, qui brille dans le noir. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Marie_Sk%C5%82odowska-Curie%27s_Nobel_Prize_in_Chemistry_1911.jpg/1280px-Marie_Sk%C5%82odowska-Curie%27s_Nobel_Prize_in_Chemistry_1911.jpg | Le diplôme du prix Nobel de chimie de Marie Curie, 1911 | enchaîné 10] En 1903, j'ai reçu le prix Nobel de physique avec Pierre et Henri Becquerel. Pierre est mort dans un accident en 1906. J'ai continué seule, et je suis devenue la première femme professeur à la Sorbonne. En 1911, j'ai reçu un second prix Nobel, de chimie cette fois. [image: https://upload.wikimedia.org/wikipedia/commons/3/3d/Marie_Curie_-_Mobile_X-Ray-Unit.jpg | Marie Curie au volant d'une voiture de radiologie, pendant la Première Guerre mondiale | enchaîné 10] Pendant la Première Guerre mondiale, j'ai équipé des voitures d'appareils de radiographie, pour voir les éclats d'obus dans le corps des soldats blessés. On les appelait les petites Curies. Je suis morte en 1934, malade d'avoir tant manipulé les rayons. [retour | 5]",
+  "realisations": [
+   {
+    "rid": "radiotherapie",
+    "nom": "La radiothérapie",
+    "titre": "Je suis la radiothérapie",
+    "dates": "depuis 1900 environ",
+    "voix": "femme",
+    "portrait": {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/e/ea/TrueBeam.jpg",
+     "leg": "Un appareil moderne de radiothérapie, dans un hôpital"
+    },
+    "texte": "Je suis la radiothérapie. Je soigne certaines maladies graves, comme des cancers, avec des rayons. [image: https://upload.wikimedia.org/wikipedia/commons/4/4a/Coffret_contenant_1g_de_radium%2C_Institut_Curie.jpg | Le coffret de plomb contenant un gramme de radium offert à Marie Curie en 1921, Institut Curie | 5] Je suis née peu après la découverte du radium par Marie et Pierre Curie. Les médecins ont remarqué que ses rayons détruisaient les cellules malades, qui se multiplient trop vite. On a d'abord appelé ce traitement la curiethérapie. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/The_Radium_Institute%2C_Paris._Wellcome_M0015303.jpg/1280px-The_Radium_Institute%2C_Paris._Wellcome_M0015303.jpg | L'Institut du radium, à Paris | enchaîné 10] Pour me développer, Marie Curie a fondé à Paris l'Institut du radium : d'un côté, un laboratoire de physique et de chimie, dirigé par elle ; de l'autre, un laboratoire de médecine, pour soigner les malades. Aujourd'hui, c'est l'Institut Curie. [image: https://upload.wikimedia.org/wikipedia/commons/e/ea/TrueBeam.jpg | Un accélérateur de radiothérapie moderne | enchaîné 10] Aujourd'hui, on n'utilise plus guère le radium. De grandes machines produisent des rayons très précis, que les ordinateurs dirigent exactement sur la tumeur, en épargnant le mieux possible les cellules saines. Chaque année, je participe à la guérison de nombreux malades. [retour | 5]",
+    "questions": [
+     {
+      "q": "À quoi sert la radiothérapie ?",
+      "r": "à soigner certains cancers avec des rayons",
+      "f": [
+       "à voir les os",
+       "à vacciner contre la grippe"
+      ],
+      "e": "La <strong>radiothérapie</strong> détruit les cellules malades avec des rayons."
+     },
+     {
+      "q": "Quel institut Marie Curie a-t-elle fondé à Paris ?",
+      "r": "l'Institut du radium, aujourd'hui Institut Curie",
+      "f": [
+       "l'Institut Pasteur",
+       "la Sorbonne"
+      ],
+      "e": "L'<strong>Institut du radium</strong>, devenu l'Institut Curie."
+     },
+     {
+      "q": "Pourquoi faut-il diriger les rayons très précisément ?",
+      "r": "pour épargner les cellules saines",
+      "f": [
+       "pour économiser l'électricité",
+       "pour que la machine ne chauffe pas"
+      ],
+      "e": "Les rayons doivent toucher la tumeur en <strong>épargnant les cellules saines</strong>."
+     }
+    ]
+   }
+  ]
  },
  {
   "niveau": "4e – 3e",
@@ -6205,7 +6515,110 @@ const SAVANTS = [
   "dates": "1822 – 1884",
   "domaine": "Génétique",
   "retenir": "A découvert les lois de l'hérédité en croisant des petits pois (1865).",
-  "voix": "homme"
+  "voix": "homme",
+  "id": "mendel",
+  "partie": "vivant",
+  "apres": "43-genetique",
+  "titre": "Gregor Mendel et l'hérédité",
+  "questions": [
+   {
+    "q": "Avec quelles plantes Mendel a-t-il fait ses expériences ?",
+    "r": "des petits pois",
+    "f": [
+     "des roses",
+     "du blé"
+    ],
+    "e": "Il a croisé des milliers de <strong>petits pois</strong>."
+   },
+   {
+    "q": "Pois jaunes croisés avec pois verts : tous les enfants sont jaunes. On dit que le caractère « jaune » est…",
+    "r": "dominant",
+    "f": [
+     "récessif",
+     "absent"
+    ],
+    "e": "Le caractère qui s'exprime est <strong>dominant</strong> ; celui qui se cache est récessif."
+   },
+   {
+    "q": "Où se trouvent les gènes ?",
+    "r": "sur les chromosomes, dans le noyau des cellules",
+    "f": [
+     "dans le sang seulement",
+     "dans les feuilles seulement"
+    ],
+    "e": "Les <strong>gènes</strong> sont portés par les <strong>chromosomes</strong>, dans le noyau."
+   },
+   {
+    "q": "Chaque caractère est transmis par…",
+    "r": "deux éléments, un du père et un de la mère",
+    "f": [
+     "un seul élément, venant du père",
+     "aucun élément"
+    ],
+    "e": "On reçoit <strong>deux versions</strong> de chaque gène, une de chaque parent."
+   },
+   {
+    "q": "Quel était le métier de Mendel ?",
+    "r": "moine",
+    "f": [
+     "soldat",
+     "boulanger"
+    ],
+    "e": "Mendel était <strong>moine</strong>, puis abbé, à Brno."
+   }
+  ],
+  "cours": [
+   1,
+   2
+  ],
+  "portrait": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/8/87/Gregor_Mendel_portrait.jpg",
+   "leg": "Gregor Mendel, photographie"
+  },
+  "texte": "Je m'appelle Gregor Mendel. Je suis né en 1822 dans une famille de paysans, en Silésie, une région qui fait aujourd'hui partie de la République tchèque. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Mendelovo_muzeum.jpg/1280px-Mendelovo_muzeum.jpg | L'abbaye de Brno, et les fondations de la serre de Mendel | 5] Je suis devenu moine à l'abbaye Saint-Thomas de Brno. Les moines m'ont envoyé étudier les sciences à l'université de Vienne. Puis j'ai enseigné, et j'ai cultivé un grand potager dans le jardin de l'abbaye. [image: https://upload.wikimedia.org/wikipedia/commons/b/be/Gregor_Mendel_-_characteristics_of_pea_plants_-_english.png | Les caractères des petits pois étudiés par Mendel : forme et couleur des graines, couleur des fleurs, forme et couleur des gousses, taille des plantes | enchaîné 10] Pendant huit ans, j'ai cultivé des milliers de plants de petits pois. J'ai croisé des pois à graines jaunes avec des pois à graines vertes. Tous leurs enfants avaient des graines jaunes : le jaune domine le vert. Mais à la génération suivante, le vert est réapparu, dans un quart des plantes environ. J'ai compris que chaque caractère est transmis par deux éléments, l'un venant du père, l'autre de la mère. [image: https://upload.wikimedia.org/wikipedia/commons/c/c3/Mendel_paper.jpg | La première page de l'article de Mendel sur l'hérédité, 1866 | enchaîné 10] J'ai présenté mes résultats en 1865, puis je les ai publiés. Presque personne ne les a compris de mon vivant. Ces éléments que j'avais devinés, on les appelle aujourd'hui des gènes. Ils sont portés par les chromosomes, dans le noyau de chaque cellule. Je suis devenu l'abbé de mon monastère. Je suis mort à Brno en 1884. [retour | 5]",
+  "realisations": [
+   {
+    "rid": "ble",
+    "nom": "Le blé moderne",
+    "titre": "Je suis le blé moderne",
+    "dates": "XXe siècle",
+    "voix": "homme",
+    "portrait": {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Wheat_close-up.JPG/1280px-Wheat_close-up.JPG",
+     "leg": "Des épis de blé"
+    },
+    "texte": "Je suis le blé moderne. Depuis dix mille ans, les paysans choisissent leurs plus belles graines pour les semer l'année suivante. Mais ils le faisaient sans connaître les lois de l'hérédité. [image: https://upload.wikimedia.org/wikipedia/commons/b/be/Gregor_Mendel_-_characteristics_of_pea_plants_-_english.png | Les caractères des petits pois étudiés par Mendel | 5] Quand on a redécouvert les lois de Gregor Mendel, au début du XXe siècle, les chercheurs ont compris comment les caractères passent des parents aux enfants. Ils ont pu croiser les plantes de façon réfléchie, pour réunir dans une même variété les qualités de deux parents. [image: https://upload.wikimedia.org/wikipedia/commons/d/d7/Norman_Borlaug_%282004%29.jpg | Norman Borlaug, le père de la révolution verte, en 2004 | enchaîné 10] Au Mexique, l'agronome américain Norman Borlaug a croisé des milliers de variétés. Il a créé des blés à tige courte, qui ne se couchent pas sous le poids des grains, et qui résistent à une maladie, la rouille. Dans les années 1960, ces blés ont permis de nourrir beaucoup plus de monde en Inde et au Pakistan. En 1970, il a reçu le prix Nobel de la paix. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/The_combine_Claas_Lexion_584_in_the_wheat_harvest.jpg/1280px-The_combine_Claas_Lexion_584_in_the_wheat_harvest.jpg | La moisson du blé, en Allemagne | enchaîné 10] Aujourd'hui, je nourris une grande partie de l'humanité : le pain, les pâtes, la semoule viennent de moi. Les chercheurs continuent de me croiser pour que je résiste à la sécheresse et que j'aie besoin de moins d'engrais. [retour | 5]",
+    "questions": [
+     {
+      "q": "Grâce aux lois de Mendel, les chercheurs ont pu…",
+      "r": "croiser les plantes de façon réfléchie",
+      "f": [
+       "faire pousser le blé sans eau",
+       "supprimer toutes les maladies"
+      ],
+      "e": "Ils savent comment les <strong>caractères</strong> se transmettent, et peuvent les réunir par croisement."
+     },
+     {
+      "q": "Qui a créé des blés à tige courte et résistants, et reçu le prix Nobel de la paix ?",
+      "r": "Norman Borlaug",
+      "f": [
+       "Louis Pasteur",
+       "Gregor Mendel"
+      ],
+      "e": "<strong>Norman Borlaug</strong>, prix Nobel de la paix en 1970."
+     },
+     {
+      "q": "Pourquoi des blés à tige courte ?",
+      "r": "ils ne se couchent pas sous le poids des grains",
+      "f": [
+       "ils poussent plus vite en hiver",
+       "ils sont plus jolis"
+      ],
+      "e": "Une tige courte <strong>résiste mieux</strong> au poids d'épis bien remplis."
+     }
+    ]
+   }
+  ]
  },
  {
   "niveau": "4e – 3e",
@@ -6213,7 +6626,110 @@ const SAVANTS = [
   "dates": "1749 – 1823",
   "domaine": "Médecine",
   "retenir": "Premier vaccin, contre la variole, en 1796, grâce à la « vaccine » des vaches, qui a donné le mot « vaccin ».",
-  "voix": "homme"
+  "voix": "homme",
+  "id": "jenner",
+  "partie": "vivant",
+  "apres": "43-immuno",
+  "titre": "Edward Jenner, le premier vaccin",
+  "questions": [
+   {
+    "q": "D'où vient le mot « vaccin » ?",
+    "r": "du latin « vacca », la vache",
+    "f": [
+     "du grec « vakos », la piqûre",
+     "du nom d'un médecin"
+    ],
+    "e": "<em>Vacca</em> veut dire <strong>la vache</strong> : le premier vaccin venait de la vaccine des vaches."
+   },
+   {
+    "q": "Contre quelle maladie Jenner a-t-il créé le premier vaccin ?",
+    "r": "la variole",
+    "f": [
+     "la rage",
+     "la grippe"
+    ],
+    "e": "Contre <strong>la variole</strong>, en 1796."
+   },
+   {
+    "q": "Comment s'appelait le garçon vacciné par Jenner ?",
+    "r": "James Phipps",
+    "f": [
+     "Joseph Meister",
+     "Isaac Newton"
+    ],
+    "e": "<strong>James Phipps</strong>, huit ans (Joseph Meister est le garçon soigné par Pasteur)."
+   },
+   {
+    "q": "Un vaccin permet au corps…",
+    "r": "d'apprendre à se défendre contre un microbe",
+    "f": [
+     "de tuer tous les microbes d'un coup",
+     "de ne plus avoir de globules blancs"
+    ],
+    "e": "Le vaccin entraîne le système immunitaire : il en garde la <strong>mémoire</strong>."
+   },
+   {
+    "q": "Après un vaccin, le corps fabrique plus vite…",
+    "r": "des anticorps contre ce microbe",
+    "f": [
+     "des globules rouges",
+     "des hormones de croissance"
+    ],
+    "e": "Il produit rapidement des <strong>anticorps</strong> adaptés à ce microbe."
+   }
+  ],
+  "cours": [
+   3,
+   4
+  ],
+  "portrait": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/8/85/Edward_Jenner_by_James_Northcote.jpg",
+   "leg": "Edward Jenner, portrait par James Northcote, 1803"
+  },
+  "texte": "Je m'appelle Edward Jenner. Je suis né en 1749 à Berkeley, un village de la campagne anglaise. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Edward_Jenner_Museum%2C_The_Chantry%2C_Church_Lane%2C_Berkeley%2C_England-9March2010.jpg/1280px-Edward_Jenner_Museum%2C_The_Chantry%2C_Church_Lane%2C_Berkeley%2C_England-9March2010.jpg | La maison de Jenner à Berkeley, aujourd'hui un musée | 5] J'ai appris la médecine à Londres, puis je suis revenu à Berkeley pour soigner les gens de la campagne. À cette époque, la variole était une maladie terrible : elle tuait beaucoup de monde et laissait des cicatrices sur le visage. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/The_hand_of_Sarah_Nelmes_infected_with_the_cowpox._Wellcome_L0043484.jpg/1280px-The_hand_of_Sarah_Nelmes_infected_with_the_cowpox._Wellcome_L0043484.jpg | La main de la fermière Sarah Nelmes, atteinte de la vaccine, dessinée dans le livre de Jenner | enchaîné 10] Les fermières disaient que celles qui avaient attrapé la vaccine, une maladie bénigne des vaches, n'attrapaient jamais la variole. J'ai voulu le vérifier. En 1796, j'ai prélevé un peu de liquide sur la main d'une fermière, Sarah Nelmes, malade de la vaccine. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Edward_Jenner_vaccinating_a_boy._Oil_painting_by_E.-E._Hille_Wellcome_L0029093.jpg/1280px-Edward_Jenner_vaccinating_a_boy._Oil_painting_by_E.-E._Hille_Wellcome_L0029093.jpg | Jenner vaccine un enfant, tableau d'Eugène-Ernest Hillemacher | enchaîné 10] Je l'ai introduit dans une petite écorchure sur le bras d'un garçon de huit ans, James Phipps. Quelques semaines plus tard, je l'ai mis en contact avec la variole : il n'est pas tombé malade. Son corps avait appris à se défendre. C'était le premier vaccin. [image: https://upload.wikimedia.org/wikipedia/commons/0/07/An_inquiry_into_the_causes_and_effects_of_the_variolae_vaccinae.JPG | Le livre de Jenner sur la vaccine, 1798 | enchaîné 10] En 1798, j'ai publié mes observations. Le mot vaccin vient du latin vacca, qui veut dire la vache. La vaccination s'est répandue dans le monde entier. Je suis mort à Berkeley en 1823. [retour | 5]",
+  "realisations": [
+   {
+    "rid": "variole",
+    "nom": "L'éradication de la variole",
+    "titre": "Je suis l'éradication de la variole",
+    "dates": "1980",
+    "voix": "femme",
+    "portrait": {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Smallpox_vaccination%2C_statue_outside_the_WHO_HQ_entrance%2C_Geneva.JPG/1280px-Smallpox_vaccination%2C_statue_outside_the_WHO_HQ_entrance%2C_Geneva.JPG",
+     "leg": "La statue de la vaccination contre la variole, devant le siège de l'Organisation mondiale de la santé, à Genève"
+    },
+    "texte": "Je suis l'éradication de la variole. Je suis la première victoire de l'humanité tout entière sur une maladie : depuis 1980, la variole n'existe plus nulle part sur Terre. [image: https://upload.wikimedia.org/wikipedia/commons/0/07/An_inquiry_into_the_causes_and_effects_of_the_variolae_vaccinae.JPG | Le livre d'Edward Jenner sur la vaccine, 1798 | 5] Tout a commencé en 1796, avec le vaccin d'Edward Jenner. Pendant le XIXe siècle, la vaccination s'est répandue, et la variole a reculé dans de nombreux pays. Mais au milieu du XXe siècle, elle tuait encore des millions de personnes chaque année, surtout dans les pays pauvres. [image: https://upload.wikimedia.org/wikipedia/commons/8/86/Smallpox_eradication_team.jpg | Des médecins du programme mondial d'éradication de la variole, en 1966 | enchaîné 10] En 1967, l'Organisation mondiale de la santé a lancé un grand programme. Des milliers de vaccinateurs ont parcouru les villages d'Afrique et d'Asie. Dès qu'un malade était signalé, ils vaccinaient toutes les personnes autour de lui, pour arrêter la maladie. [image: https://upload.wikimedia.org/wikipedia/commons/5/52/Smallpox_Eradication_Logo.jpg | Le sceau de l'Organisation mondiale de la santé : variole zéro, 26 octobre 1979 | enchaîné 10] Le dernier malade a été soigné en Somalie, en octobre 1977. Il a guéri. Deux ans plus tard, on n'avait trouvé aucun autre cas. En mai 1980, l'Organisation mondiale de la santé a déclaré la variole éradiquée. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Smallpox_vaccination%2C_statue_outside_the_WHO_HQ_entrance%2C_Geneva.JPG/1280px-Smallpox_vaccination%2C_statue_outside_the_WHO_HQ_entrance%2C_Geneva.JPG | La statue de la vaccination contre la variole, à Genève | enchaîné 10] Aujourd'hui, on n'a plus besoin de se faire vacciner contre la variole : elle a disparu. Je montre ce que la science et la coopération entre les pays peuvent accomplir. [retour | 5]",
+    "questions": [
+     {
+      "q": "Depuis quand la variole a-t-elle disparu de la Terre ?",
+      "r": "depuis 1980",
+      "f": [
+       "depuis 1796",
+       "elle existe toujours"
+      ],
+      "e": "L'OMS a déclaré la variole <strong>éradiquée en 1980</strong>."
+     },
+     {
+      "q": "Quelle organisation a mené le programme d'éradication ?",
+      "r": "l'Organisation mondiale de la santé",
+      "f": [
+       "la Croix-Rouge seulement",
+       "l'armée française"
+      ],
+      "e": "C'est l'<strong>Organisation mondiale de la santé</strong> (OMS)."
+     },
+     {
+      "q": "Que faisaient les vaccinateurs autour d'un malade ?",
+      "r": "ils vaccinaient toutes les personnes autour de lui",
+      "f": [
+       "ils fermaient les écoles du pays",
+       "ils brûlaient le village"
+      ],
+      "e": "Ils <strong>vaccinaient tout l'entourage</strong> pour arrêter la maladie."
+     }
+    ]
+   }
+  ]
  },
  {
   "niveau": "4e – 3e",
@@ -6221,7 +6737,110 @@ const SAVANTS = [
   "dates": "1791 – 1867",
   "domaine": "Électricité",
   "retenir": "A découvert comment produire du courant avec un aimant qui bouge (1831) : le principe des centrales.",
-  "voix": "homme"
+  "voix": "homme",
+  "id": "faraday",
+  "partie": "matiere",
+  "apres": "43-energie",
+  "titre": "Michael Faraday et l'électricité",
+  "questions": [
+   {
+    "q": "Quel était le premier métier de Faraday ?",
+    "r": "apprenti relieur",
+    "f": [
+     "médecin",
+     "marin"
+    ],
+    "e": "Il était <strong>apprenti relieur</strong> et lisait les livres qu'il reliait."
+   },
+   {
+    "q": "Qu'a découvert Faraday en 1831 ?",
+    "r": "l'induction : un aimant qui bouge crée un courant",
+    "f": [
+     "la radioactivité",
+     "la gravitation"
+    ],
+    "e": "L'<strong>induction électromagnétique</strong> : un aimant en mouvement près d'une bobine crée un courant."
+   },
+   {
+    "q": "Un alternateur convertit…",
+    "r": "de l'énergie de mouvement en énergie électrique",
+    "f": [
+     "de l'énergie électrique en lumière",
+     "de la chaleur en mouvement"
+    ],
+    "e": "L'<strong>alternateur</strong> transforme l'énergie cinétique (mouvement) en énergie électrique."
+   },
+   {
+    "q": "Comment Faraday est-il devenu l'assistant de Davy ?",
+    "r": "en lui envoyant ses notes de cours, reliées",
+    "f": [
+     "en gagnant un concours",
+     "parce que son père le connaissait"
+    ],
+    "e": "Il a envoyé à Davy <strong>ses notes reliées</strong>."
+   },
+   {
+    "q": "Pour qui Faraday donnait-il des conférences à Noël ?",
+    "r": "pour les jeunes",
+    "f": [
+     "pour le roi",
+     "pour les marins"
+    ],
+    "e": "Ses conférences de Noël étaient destinées <strong>aux jeunes</strong>."
+   }
+  ],
+  "cours": [
+   1,
+   2
+  ],
+  "portrait": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Thomas_Phillips_%281770-1845%29_-_Michael_Faraday_-_NPG_269_-_National_Portrait_Gallery.jpg",
+   "leg": "Michael Faraday, portrait par Thomas Phillips, vers 1842, National Portrait Gallery, Londres"
+  },
+  "texte": "Je m'appelle Michael Faraday. Je suis né près de Londres en 1791, dans une famille pauvre. Mon père était forgeron. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Michael_Faraday_Apprentice_plaque.jpg/1280px-Michael_Faraday_Apprentice_plaque.jpg | La plaque sur la maison où Faraday a été apprenti relieur, à Londres | 5] À quatorze ans, je suis devenu apprenti chez un relieur, qui fabriquait les couvertures des livres. J'ai lu tous les livres que je reliais, surtout ceux qui parlaient de chimie et d'électricité. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/M_Faraday_Lab_H_Moore.jpg/1280px-M_Faraday_Lab_H_Moore.jpg | Le laboratoire de Faraday à la Royal Institution, aquarelle de Harriet Moore | enchaîné 10] Un jour, on m'a offert des places pour écouter les conférences du grand chimiste Humphry Davy. J'ai recopié mes notes au propre, je les ai reliées et je les lui ai envoyées. Il m'a pris comme assistant à la Royal Institution de Londres. J'y ai travaillé toute ma vie. [image: https://upload.wikimedia.org/wikipedia/commons/4/40/Faraday_ring_transformer.jpg | L'anneau de fer avec lequel Faraday a découvert l'induction, en 1831 | enchaîné 10] En 1831, j'ai découvert l'induction électromagnétique : quand on approche ou qu'on éloigne un aimant d'une bobine de fil de cuivre, un courant électrique apparaît dans la bobine. Le mouvement se transforme en électricité. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Faraday_disk_generator.jpg/1280px-Faraday_disk_generator.jpg | Le disque de Faraday, la première machine à produire du courant | enchaîné 10] Avec un disque de cuivre qui tourne entre les branches d'un aimant, j'ai fabriqué la première génératrice de courant. C'est le principe de l'alternateur : il convertit l'énergie de mouvement en énergie électrique. [image: https://upload.wikimedia.org/wikipedia/commons/b/b3/Faraday_Michael_Christmas_lecture.jpg | Michael Faraday donne une conférence de Noël à la Royal Institution | enchaîné 10] J'aimais expliquer la science aux enfants. Chaque année, à Noël, je donnais des conférences pour les jeunes. Je suis mort près de Londres en 1867. Aujourd'hui, l'unité qui mesure la capacité des condensateurs, le farad, porte mon nom. [retour | 5]",
+  "realisations": [
+   {
+    "rid": "centrale",
+    "nom": "La centrale électrique",
+    "titre": "Je suis la centrale électrique",
+    "dates": "depuis 1882",
+    "voix": "femme",
+    "portrait": {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Turbine_hall_at_Parker_Dam_1973.jpg/1280px-Turbine_hall_at_Parker_Dam_1973.jpg",
+     "leg": "La salle des alternateurs d'une centrale hydroélectrique"
+    },
+    "texte": "Je suis la centrale électrique. C'est moi qui fabrique l'électricité qui arrive dans vos maisons. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/GrammeMachine.jpg/1280px-GrammeMachine.jpg | La machine de Zénobe Gramme, l'une des premières dynamos industrielles, 1871 | 5] Mon secret, c'est la découverte de Michael Faraday : un aimant qui tourne près d'une bobine de cuivre produit un courant électrique. Quarante ans après lui, l'inventeur belge Zénobe Gramme a construit l'une des premières machines capables de produire beaucoup de courant. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Edward_Dean_Adams_Power_Plant_-_Niagara_Falls%2C_NY.jpg/1280px-Edward_Dean_Adams_Power_Plant_-_Niagara_Falls%2C_NY.jpg | La centrale Edward Dean Adams, aux chutes du Niagara, aux États-Unis | enchaîné 10] À la fin du XIXe siècle, mes premières grandes sœurs ont été construites. Aux chutes du Niagara, l'eau qui tombe a fait tourner d'immenses alternateurs, et le courant est parti par des câbles éclairer des villes entières. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Turbine_hall_at_Parker_Dam_1973.jpg/1280px-Turbine_hall_at_Parker_Dam_1973.jpg | Les alternateurs d'un barrage hydroélectrique | enchaîné 10] Aujourd'hui encore, presque toutes les centrales fonctionnent comme le disque de Faraday. Dans un barrage, c'est l'eau qui fait tourner l'alternateur. Dans une centrale nucléaire ou thermique, c'est la vapeur. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Middelgrunden_wind_farm_2009-07-01_edit_filtered.jpg/1280px-Middelgrunden_wind_farm_2009-07-01_edit_filtered.jpg | Un parc d'éoliennes en mer, au Danemark | enchaîné 10] Dans une éolienne, c'est le vent. Quand vous allumez une lampe, souvenez-vous d'un apprenti relieur qui lisait les livres qu'il fabriquait. [retour | 5]",
+    "questions": [
+     {
+      "q": "Dans presque toutes les centrales, le courant est produit par…",
+      "r": "un alternateur qui tourne",
+      "f": [
+       "une pile géante",
+       "un panneau de verre"
+      ],
+      "e": "Un <strong>alternateur</strong> : un aimant qui tourne près de bobines, comme chez Faraday."
+     },
+     {
+      "q": "Dans un barrage, qu'est-ce qui fait tourner l'alternateur ?",
+      "r": "l'eau",
+      "f": [
+       "le vent",
+       "le soleil"
+      ],
+      "e": "C'est la force de <strong>l'eau</strong> qui tombe."
+     },
+     {
+      "q": "Dans une éolienne, l'alternateur est entraîné par…",
+      "r": "le vent",
+      "f": [
+       "la vapeur",
+       "le charbon"
+      ],
+      "e": "C'est <strong>le vent</strong> qui fait tourner les pales."
+     }
+    ]
+   }
+  ]
  },
  {
   "niveau": "4e – 3e",
@@ -6229,7 +6848,110 @@ const SAVANTS = [
   "dates": "1879 – 1955",
   "domaine": "Physique",
   "retenir": "Théorie de la relativité, E = mc² ; prix Nobel 1921 pour son explication de l'effet photoélectrique.",
-  "voix": "homme"
+  "voix": "homme",
+  "id": "einstein",
+  "partie": "technique",
+  "apres": "43-connecte",
+  "titre": "Albert Einstein, le temps et la lumière",
+  "questions": [
+   {
+    "q": "Quelle est la formule la plus célèbre d'Einstein ?",
+    "r": "E = mc²",
+    "f": [
+     "F = ma",
+     "U = RI"
+    ],
+    "e": "<strong>E = mc²</strong> : un peu de masse contient une énorme énergie."
+   },
+   {
+    "q": "Où travaillait Einstein en 1905 ?",
+    "r": "au bureau des brevets de Berne",
+    "f": [
+     "à l'université de Paris",
+     "dans une banque"
+    ],
+    "e": "Il était employé au <strong>bureau des brevets</strong> de Berne."
+   },
+   {
+    "q": "Pourquoi Einstein a-t-il reçu le prix Nobel ?",
+    "r": "pour son explication de la lumière",
+    "f": [
+     "pour la bombe atomique",
+     "pour la découverte des microbes"
+    ],
+    "e": "Pour son explication de <strong>la lumière</strong> (l'effet photoélectrique)."
+   },
+   {
+    "q": "Selon Einstein, le temps…",
+    "r": "dépend de la vitesse à laquelle on se déplace",
+    "f": [
+     "est le même pour tout le monde, partout",
+     "s'arrête la nuit"
+    ],
+    "e": "C'est la <strong>relativité</strong> : le temps dépend du mouvement."
+   },
+   {
+    "q": "Que s'est-il passé pendant l'éclipse de 1919 ?",
+    "r": "on a mesuré que la lumière est déviée par le Soleil",
+    "f": [
+     "on a vu une nouvelle planète",
+     "le Soleil s'est éteint"
+    ],
+    "e": "On a vu la lumière des étoiles <strong>déviée</strong> par le Soleil."
+   }
+  ],
+  "cours": [
+   0,
+   3
+  ],
+  "portrait": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Einstein_1921_by_F_Schmutzer_-_restoration.jpg/1280px-Einstein_1921_by_F_Schmutzer_-_restoration.jpg",
+   "leg": "Albert Einstein en 1921, photographie de Ferdinand Schmutzer"
+  },
+  "texte": "Je m'appelle Albert Einstein. Je suis né en 1879 à Ulm, en Allemagne. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Albert_Einstein_ETH-Bib_Portr_05937.jpg/1280px-Albert_Einstein_ETH-Bib_Portr_05937.jpg | Einstein au bureau des brevets de Berne, en Suisse, vers 1905 | 5] J'ai fait mes études à Zurich, en Suisse. Ensuite, je n'ai pas trouvé de poste à l'université : je suis devenu employé au bureau des brevets de Berne, où j'examinais les inventions des autres. Le soir, je réfléchissais à la physique. [image: https://upload.wikimedia.org/wikipedia/commons/b/be/Annalen_der_Physik_ToC_June_1905.jpg | Le sommaire de la revue Annalen der Physik, en 1905, avec un article d'Einstein | enchaîné 10] En 1905, j'ai publié plusieurs articles qui ont changé la physique. J'ai montré que la lumière est faite de petits grains d'énergie, que l'on appelle aujourd'hui des photons. J'ai expliqué que le temps ne s'écoule pas de la même façon pour tout le monde : il dépend de la vitesse à laquelle on se déplace. Et j'ai écrit une formule célèbre, E égale m c au carré : un peu de masse contient une énorme quantité d'énergie. [image: https://upload.wikimedia.org/wikipedia/commons/3/37/1919_eclipse_positive.jpg | Une photographie de l'éclipse de Soleil de 1919, qui a confirmé la théorie d'Einstein | enchaîné 10] En 1915, j'ai expliqué que la gravitation courbe l'espace et le temps, et que même la lumière est déviée par le Soleil. En 1919, pendant une éclipse, des astronomes l'ont mesuré. Je suis devenu célèbre dans le monde entier. J'ai reçu le prix Nobel de physique de l'année 1921, pour mon explication de la lumière. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Albert_Einstein_Head_cleaned.jpg/1280px-Albert_Einstein_Head_cleaned.jpg | Albert Einstein en 1947, aux États-Unis | enchaîné 10] En 1933, j'ai quitté l'Allemagne, où les nazis persécutaient les Juifs. Je suis parti aux États-Unis, à Princeton, où j'ai continué mes recherches. Je suis mort à Princeton en 1955. [retour | 5]",
+  "realisations": [
+   {
+    "rid": "gps",
+    "nom": "Le GPS",
+    "titre": "Je suis le GPS",
+    "dates": "depuis 1995",
+    "voix": "homme",
+    "portrait": {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/e/e2/GPS-constellation-3D-NOAA.jpg",
+     "leg": "Les satellites GPS en orbite autour de la Terre"
+    },
+    "texte": "Je suis le GPS, le système qui vous dit où vous êtes, à quelques mètres près, partout sur la Terre. [image: https://upload.wikimedia.org/wikipedia/commons/8/8d/GPS_Satellite_NASA_art-iif.jpg | Un satellite GPS en orbite, vue d'artiste | 5] Je suis fait d'une trentaine de satellites, qui tournent à vingt mille kilomètres d'altitude. Chacun envoie sans arrêt un message : voici où je suis, et voici l'heure exacte. Votre téléphone reçoit les messages de plusieurs satellites, et calcule sa position à partir du temps mis par chaque message pour arriver. [image: https://upload.wikimedia.org/wikipedia/commons/4/43/NIST-F2_cesium_fountain_atomic_clock.jpg | Une horloge atomique au césium, aux États-Unis | enchaîné 10] Pour cela, il faut connaître l'heure avec une précision incroyable. Mes satellites portent des horloges atomiques, qui se trompent de moins d'un milliardième de seconde. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Einstein_1921_by_F_Schmutzer_-_restoration.jpg/1280px-Einstein_1921_by_F_Schmutzer_-_restoration.jpg | Albert Einstein en 1921 | enchaîné 10] Et c'est là qu'Albert Einstein m'est indispensable. Il a montré que le temps ne s'écoule pas à la même vitesse partout : là-haut, parce que mes satellites vont vite et qu'ils sont loin de la Terre, leurs horloges avancent d'environ trente-huit millionièmes de seconde par jour. Ça paraît minuscule. Mais si on ne corrigeait pas ce décalage, je me tromperais de plus de dix kilomètres chaque jour ! Ainsi, chaque fois que vous suivez un itinéraire sur votre téléphone, la théorie de la relativité travaille pour vous. [retour | 5]",
+    "questions": [
+     {
+      "q": "Comment un téléphone calcule-t-il sa position avec le GPS ?",
+      "r": "grâce au temps mis par les messages de plusieurs satellites",
+      "f": [
+       "en regardant les étoiles",
+       "grâce à la boussole"
+      ],
+      "e": "Il mesure le <strong>temps de trajet</strong> des messages de plusieurs satellites."
+     },
+     {
+      "q": "Pourquoi les horloges des satellites GPS doivent-elles être corrigées ?",
+      "r": "parce que le temps ne s'écoule pas pareil là-haut",
+      "f": [
+       "parce qu'elles sont mal fabriquées",
+       "à cause du froid"
+      ],
+      "e": "C'est la <strong>relativité</strong> d'Einstein : le temps dépend de la vitesse et de la gravitation."
+     },
+     {
+      "q": "Sans cette correction, l'erreur du GPS serait chaque jour de…",
+      "r": "plus de dix kilomètres",
+      "f": [
+       "un millimètre",
+       "un mètre"
+      ],
+      "e": "Plus de <strong>dix kilomètres</strong> par jour !"
+     }
+    ]
+   }
+  ]
  }
 ];
 /* ============================================================
@@ -6245,6 +6967,20 @@ const SAVANTS = [
    ============================================================ */
 const DIAPO_NIVEAUX = ['CE1 – CE2', 'CM1 – CM2', '6e – 5e', '4e – 3e'];
 let diapoOnglet = null;
+/* LES RÉALISATIONS (v. décembre 2026) : à côté de chaque savant, ce que sa science a fait naître et qui parle à la première
+   personne, comme le pont de Kafka (« Je suis la tour Eiffel », « Je suis l'ordinateur »). Comme dans Mnemart, où la bio
+   de l'artiste et ses œuvres se répondent en deux colonnes, la liste montre le savant à gauche et la réalisation à droite.
+   Une réalisation se joue comme un diaporama ; ses questions s'ajoutent à celles du savant (un seul petit quiz). */
+function diapoReal(sav, j) { const r = sav && (sav.realisations || [])[j || 0]; return r ? { ...r, id: sav.id, savantDe: sav } : null; }
+SAVANTS.forEach((s) => {
+  if (s._realQ || !s.questions) return; s._realQ = true;
+  (s.realisations || []).forEach((r) => { if (r.texte && r.questions) s.questions = s.questions.concat(r.questions); });
+});
+document.addEventListener('click', (ev) => {
+  const b = ev.target.closest && ev.target.closest('[data-real-voir]'); if (!b) return;
+  const s = SAVANTS.find((x) => x.id === b.dataset.realVoir);
+  const r = diapoReal(s, +(b.dataset.j || 0)); if (r) { $('diapo-picker')?.classList.add('hidden'); diapoLance(r, { depuis: b.dataset.depuis || 'parcours' }); }
+});
 const diapoFilm = { sid: 0, actif: false, pause: false, fini: false, i: 0, morceaux: [], savant: null, minuteurs: [], raf: 0,
   pos: 0, posVoix: 0, t0: 0, cps: 13, solo: true, imgCourante: '' };
 
@@ -6275,7 +7011,7 @@ function diapoConstruitListe() {
     <div id="diapo-picker" class="diapo-picker hidden" role="dialog" aria-modal="true" aria-label="Diaporamas des savants">
       <div class="diapo-card">
         <div class="diapo-head"><h2>🎬 Diaporamas</h2><button type="button" class="diapo-x" id="diapo-close" aria-label="Fermer" title="Fermer">✕</button></div>
-        <p class="diapo-intro">Les savants qui ont fait avancer la science racontent leur vie, en images. Choisissez un niveau, puis un savant.</p>
+        <p class="diapo-intro">${typeof DIAPO_INTRO === 'string' ? DIAPO_INTRO : 'Les savants qui ont fait avancer la science racontent leur vie, en images.'} Choisissez un niveau, puis un savant.</p>
         <div class="diapo-tabs" role="tablist">${DIAPO_NIVEAUX.map((n) => `<button type="button" class="diapo-tab" data-n="${n}" role="tab">${n}</button>`).join('')}</div>
         <div class="diapo-list" id="diapo-list"></div>
       </div>
@@ -6299,9 +7035,13 @@ function diapoConstruitListe() {
 function diapoRemplit() {
   document.querySelectorAll('.diapo-tab').forEach((t) => t.classList.toggle('on', t.dataset.n === diapoOnglet));
   const L = SAVANTS.filter((s) => s.niveau === diapoOnglet);
-  $('diapo-list').innerHTML = L.map((s, k) => `<button type="button" class="diapo-item${s.texte ? '' : ' bientot'}" data-k="${SAVANTS.indexOf(s)}"${s.texte ? '' : ' disabled'}>
+  $('diapo-list').innerHTML = L.map((s) => {
+    const r = (s.realisations || []).filter((x) => x.texte);
+    return `<div class="diapo-ligne${r.length ? ' avec-real' : ''}"><button type="button" class="diapo-item${s.texte ? '' : ' bientot'}" data-k="${SAVANTS.indexOf(s)}"${s.texte ? '' : ' disabled'}>
       <span class="nm">${esc(s.nom)} <span class="dt">${esc(s.dates)}</span><small>${esc(s.domaine)} — ${esc(s.retenir)}</small></span>
-      <span class="go">${s.texte ? '▶ Voir' : 'bientôt'}</span></button>`).join('') || '<p class="diapo-vide">Aucun diaporama pour ce niveau.</p>';
+      <span class="go">${s.texte ? '▶ Voir' : 'bientôt'}</span></button>${r.map((x, j) => `<button type="button" class="diapo-item diapo-real" data-real-voir="${esc(s.id)}" data-j="${j}" data-depuis="liste">
+      <span class="nm">🏗 ${esc(x.titre || x.nom)} <span class="dt">${esc(x.dates || '')}</span></span><span class="go">▶ Voir</span></button>`).join('')}</div>`;
+  }).join('') || '<p class="diapo-vide">Aucun diaporama pour ce niveau.</p>';
   $('diapo-list').querySelectorAll('.diapo-item:not(.bientot)').forEach((b) => b.addEventListener('click', () => { $('diapo-picker').classList.add('hidden'); diapoLance(SAVANTS[+b.dataset.k]); }));
 }
 function diapoOuvreListe() {
@@ -6439,11 +7179,13 @@ function diapoFinQuestions(e, partie) {
   $('diapo-rideau-titre').textContent = F.savant.nom;
   $('diapo-rideau-sous').textContent = 'As-tu bien tout retenu ?';
   const fin = $('diapo-fin');
-  fin.innerHTML = `<button type="button" class="diapo-fin-q">❓ Réponds aux questions</button>
+  const real = !F.savant.savantDe && (F.savant.realisations || []).find((x) => x.texte);
+  fin.innerHTML = (real ? `<button type="button" class="diapo-fin-q diapo-fin-real" data-real-voir="${esc(F.savant.id)}" data-j="${F.savant.realisations.indexOf(real)}" data-depuis="${F.depuis}">🏗 Et maintenant : ${esc(real.titre || real.nom)}</button>` : '')
+    + `<button type="button" class="diapo-fin-q">❓ Réponds aux questions</button>
     <button type="button" class="diapo-fin-b" data-a="revoir">⟲ Revoir le diaporama</button>
     <button type="button" class="diapo-fin-b" data-a="fermer">✕ Fermer</button>`;
   fin.classList.remove('hidden');
-  fin.querySelector('.diapo-fin-q').addEventListener('click', () => diapoOuvreQuestions(e, partie));
+  fin.querySelector('.diapo-fin-q:not(.diapo-fin-real)').addEventListener('click', () => diapoOuvreQuestions(e, partie));
   fin.querySelector('[data-a="revoir"]').addEventListener('click', () => diapoLance(F.savant, { depuis: F.depuis }));
   fin.querySelector('[data-a="fermer"]').addEventListener('click', diapoFerme);
 }
@@ -6546,7 +7288,7 @@ function diapoCaseAccueil(e, partie, k) {
   const img = s.portrait && s.portrait.src ? `<img src="${esc(s.portrait.src)}" alt="" loading="lazy" />` : '<span class="sav-clap">🎬</span>';
   return `<div class="home-savant">${img}
     <div class="sav-corps"><span class="sav-titre">🎬 Diaporama : <strong>${esc(s.nom || '')}</strong></span><span class="sav-sous">${esc(e.titre)}</span>
-    <span class="sav-boutons"><button type="button" class="sav-voir" data-savant-voir="${partie}" data-k="${k}">▶ Voir le diaporama</button><button type="button" class="sav-q" data-partie-ex="${partie}" data-k="${k}" data-nom="Questions">❓ Questions</button></span></div></div>`;
+    <span class="sav-boutons"><button type="button" class="sav-voir" data-savant-voir="${partie}" data-k="${k}">▶ Voir le diaporama</button><button type="button" class="sav-q" data-partie-ex="${partie}" data-k="${k}" data-nom="Questions">❓ Questions</button>${(s.realisations || []).filter((x) => x.texte).map((x) => `<button type="button" class="sav-real" data-real-voir="${esc(s.id)}" data-j="${s.realisations.indexOf(x)}">🏗 ${esc(x.titre || x.nom)}</button>`).join('')}</span></div></div>`;
 }
 /* ouvrir les questions (depuis l'accueil ou depuis la fin du film) */
 function diapoOuvreQuestions(e, partie) {
