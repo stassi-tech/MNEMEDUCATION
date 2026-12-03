@@ -1,4 +1,4 @@
-/* MNEMOGRAM v129 — app.js */
+/* MNEMOGRAM v130 — app.js */
 /* ============================================================
    MNEMOGRAM — programme de l'application
    Jeu 1 : Reconnaissance des natures.
@@ -17,7 +17,9 @@ function versLeTableau() {
   s.insertAdjacentHTML('beforeend', `<span class="mm-explic-tableau">${d.innerHTML}</span>`);
   d.innerHTML = '';
 }
-/* v129 : le diaporama de Bescherelle s'ouvre et se referme sur son visage (le médaillon de sa tombe, trouvé par Stéphane).
+/* v130 : guillemets et ? ! : ; insécables partout ; texte des diaporamas justifié ;
+   v130 : correction du quiz de cours : une bonne réponse contenant « » ou « ? » (ex. « Qui est-ce qui… ? ») était comptée fausse ; le bouton « Écouter la question » ne recouvre plus la fin de l'explication sur téléphone.
+   v129 : le diaporama de Bescherelle s'ouvre et se referme sur son visage (le médaillon de sa tombe, trouvé par Stéphane).
    v128 : diaporama de Champollion et les hiéroglyphes (4e – 3e, après « Les homophones grammaticaux »), avec ses questions.
    v127 : diaporama d'Arnauld et Lancelot, la grammaire de Port-Royal (6e – 5e, après « Combien de propositions ? »), avec ses questions.
    v126 : diaporama de Vaugelas et le bon usage (CM, après « Accorder dans le groupe nominal »), avec ses questions.
@@ -27,7 +29,7 @@ function versLeTableau() {
    v122 : la voix traduit en phrases les « + » et les « = » des formules (voir formulesEnMots).
    v121 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation,
    fiche du joueur, scores) ; le choix droitier / gaucher est aussi dans Mes paramètres techniques.*/
-const APP_VERSION = 'v129';
+const APP_VERSION = 'v130';
 
 const $ = (id) => document.getElementById(id);
 
@@ -1743,7 +1745,9 @@ function showQuestion() {
 
 const recentMessages = [];
 /* v12 : espaces insécables à la française (guillemets, ! ? : ;), pour qu'un « » ou un ! ne passe jamais seul à la ligne. */
-const nbspFr = (h) => String(h).replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»').replace(/ ([!?:;])/g, '\u00a0$1');
+/* v130 : les espaces insécables ne touchent plus que le texte, jamais l'intérieur des balises : sinon la bonne réponse
+   cachée dans data-c (« Qui est-ce qui… ? ») recevait une espace insécable et ne correspondait plus à la réponse attendue. */
+const nbspFr = (h) => String(h).replace(/(<[^>]*>)|([^<]+)/g, (m, tag, txt) => tag || txt.replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»').replace(/ ([!?:;])/g, '\u00a0$1'));
 const capitalize = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 /* Choisit un message du personnage : avec une fiche d'enfant, les messages personnalisés reviennent
    souvent (environ 3 fois sur 4), mais pas toujours, pour ne pas lasser. Un adulte différent de la fiche
@@ -8205,3 +8209,40 @@ showResults = function () {
   btns.parentNode.insertBefore(box, btns);
 };
 dessinePortail();
+/* =========================================================
+   LES ESPACES INSÉCABLES (3 déc. 2026)
+   Un guillemet ne doit jamais rester seul en fin ou en début de ligne : « le petit botaniste ».
+   On remplace l'espace qui suit « et celle qui précède » (et celle devant ? ! : ;) par une espace
+   insécable, dans tout le texte affiché, au fur et à mesure qu'il apparaît.
+   On ne touche qu'au texte visible (jamais aux attributs comme data-c, qui servent à corriger),
+   et un caractère est remplacé par un seul caractère : les positions du texte ne bougent pas
+   (la voix des diaporamas s'en sert pour suivre la lecture).
+   ========================================================= */
+(function () {
+  const NB = ' ';
+  const SAUTE = /^(SCRIPT|STYLE|TEXTAREA|INPUT|CODE|PRE)$/;
+  const insecable = (t) => t
+    .replace(/«[ \t\n]/g, '«' + NB)
+    .replace(/[ \t\n]»/g, NB + '»')
+    .replace(/[ \t]([?!:;])(?=[\s »)]|$)/g, NB + '$1');
+  const corrige = (n) => {
+    if (!n) return;
+    if (n.nodeType === 3) {
+      const p = n.parentNode; if (p && SAUTE.test(p.nodeName)) return;
+      const d = n.data; if (!/[«»?!:;]/.test(d)) return;
+      const r = insecable(d); if (r !== d) n.data = r;
+      return;
+    }
+    if (n.nodeType !== 1 || SAUTE.test(n.nodeName) || n.isContentEditable) return;
+    const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT);
+    let t; while ((t = w.nextNode())) corrige(t);
+  };
+  const demarre = () => {
+    corrige(document.body);
+    new MutationObserver((liste) => liste.forEach((m) => {
+      if (m.type === 'characterData') corrige(m.target);
+      else m.addedNodes.forEach(corrige);
+    })).observe(document.body, { childList: true, subtree: true, characterData: true });
+  };
+  if (document.body) demarre(); else document.addEventListener('DOMContentLoaded', demarre);
+})();

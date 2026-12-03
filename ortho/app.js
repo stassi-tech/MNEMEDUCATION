@@ -1,4 +1,4 @@
-/* MNEMORTHO v32 — app.js (assemblé) */
+/* MNEMORTHO v33 — app.js (assemblé) */
 /* ============================================================
    MNEMORTHO — programme de l'application
    L'orthographe à travers la mémoire, du CE1 à la 3e.
@@ -64,8 +64,13 @@
    v29 : les diaporamas des savants arrivent (bouton 🎬 en haut) ; premier film : Robert Estienne, l'imprimeur des premiers dictionnaires, après « la mémoire des mots » au CE, avec ses questions ; textes de 6e – 5e (orthographe lexicale) : explications reprises du fichier Word modifié par Stéphane (herbivore, insecticide, biographie, agriculteur, manuscrit, autobiographie, orthophoniste, pédiatre). 
    v30 : diaporama d'Émile Littré, l'histoire des mots (CM, après « Les mots venus du latin »), avec ses questions. 
    v31 : diaporama de Pierre Larousse (6e – 5e, après « Les radicaux latins et grecs »), avec ses questions. 
-   v32 : diaporama de Nina Catach, l'histoire de l'orthographe (4e – 3e, après « L'étymologie : doublets et lettres étymologiques »), avec ses questions. */
-const APP_VERSION = 'v32';
+   v32 : diaporama de Nina Catach, l'histoire de l'orthographe (4e – 3e, après « L'étymologie : doublets et lettres étymologiques »), avec ses questions. 
+   v33 : correction de la voix : « 4 côtés » n'est plus lu « 4 centimes ôtés » (et « 4 h » suivi d'une lettre n'est plus lu « heures ») ; le bouton « Écouter la question » ne recouvre plus la fin de l'explication sur téléphone ; la voix lit aussi chaque question dès qu'elle s'affiche ; château : le s disparu se retrouve dans « castel », pas dans « châtelain », qui garde l'accent (texte du tableau et voix corrigés) ; une lettre citée seule se dit par son nom (« on double le m. » n'est plus lu « le monsieur »).
+   v33 : dans la case du savant, l'ordre des boutons est : le diaporama, la réalisation, puis les questions
+   (elles portent sur les deux films ; à la fin du 1er film, on propose d'abord la réalisation)
+   v33 : guillemets et ? ! : ; insécables partout (un « ne reste plus seul en bout de ligne) ;
+   le texte des diaporamas est justifié */
+const APP_VERSION = 'v33';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -425,8 +430,17 @@ const VOICE_STYLES = {
 };
 /* v7 : la voix lisait « -oser » lettre par lettre : on retire les tirets des terminaisons et des préfixes
    (-oser, -tion, ad-), les crochets des sons ([è]) et les flèches, avant de lui donner le texte */
-function lisibleParLaVoix(t) {
+/* 3 déc. 2026 : une lettre citée seule se dit par son nom : « on double le m. » était lu « on double le monsieur »
+   (M. = monsieur). On ne touche qu'aux lettres entre guillemets ou après « le, du, un, au, double… ». */
+const NOMS_LETTRES = { b: 'bé', c: 'cé', d: 'dé', f: 'èf', g: 'gé', h: 'ache', j: 'ji', k: 'ka', l: 'èl', m: 'èm', n: 'èn', p: 'pé', q: 'ku', r: 'èr', s: 'èsse', t: 'té', v: 'vé', w: 'double vé', x: 'ixe', y: 'i grec', z: 'zèd' };
+const nomLettre = (l) => NOMS_LETTRES[l.toLowerCase()] || l;
+function lettresDites(t) {
   return String(t || '')
+    .replace(/«[\s\u00a0\u202f]*(?:<[^>]+>)*([b-df-hj-np-tv-zB-DF-HJ-NP-TV-Z])(?:<\/[^>]+>)*[\s\u00a0\u202f]*»/g, (m, l) => `« ${nomLettre(l)} »`)
+    .replace(/(^|[\s(])(le|du|un|au|deux|double|ce|son|leur|des|les)\s+(?:<[^>]+>)*([b-df-hj-np-tv-zB-DF-HJ-NP-TV-Z])(?:<\/[^>]+>)*(?=[\s.,;:!?)]|$)/gi, (m, d, art, l) => `${d}${art} ${nomLettre(l)}`);
+}
+function lisibleParLaVoix(t) {
+  return lettresDites(t)
     .replace(/<\/?(?:strong|em|b|i|u|span|mark|sup|sub|small)\b[^>]*>/gi, '')   /* v14 : une balise dans un mot ne le coupe pas */
     .replace(/(^|[\s(«"'/,;:])-(?=\p{L})/gu, '$1')
     .replace(/\s*[«»“”]\s*/g, ' ')   /* v13 : les guillemets ne se disent pas ; certaines voix lisaient mal le mot cité */
@@ -480,8 +494,8 @@ function voixMaths(t) {
   s = s.replace(/(\d+(?:,\d+)?) ?°C/g, (m, n) => `${n} degré${n === '1' || n === '0' ? '' : 's'}`).replace(/°C/g, 'degrés').replace(/→/g, ', ');                     /* 3 452 → 3452 : la voix lit le nombre entier */
   s = s.replace(/(\d+)\s*\/\s*(\d+)/g, (m, a, b) => fracMots(Number(a), Number(b)));
   const nb = (n, mot) => `${n} ${n === '1' ? mot.replace(/s$/, '') : mot}`;
-  s = s.replace(/(\d+) h (\d+)/g, (m, h, mi) => `${nb(h, 'heures')} ${mi}`).replace(/(\d+) h\b/g, (m, h) => nb(h, 'heures'));
-  s = s.replace(/(\d+(?:,\d+)?) ?€/g, (m, n) => nb(n, 'euros')).replace(/(\d+) c\b/g, (m, n) => nb(n, 'centimes'));
+  s = s.replace(/(\d+) h (\d+)/g, (m, h, mi) => `${nb(h, 'heures')} ${mi}`).replace(/(\d+) h(?![\p{L}\p{N}])/gu, (m, h) => nb(h, 'heures'));   /* 3 déc. 2026 : pas de lettre juste après (« 4 hélices » ne devient pas « 4 heures élices ») */
+  s = s.replace(/(\d+(?:,\d+)?) ?€/g, (m, n) => nb(n, 'euros')).replace(/(\d+) c(?![\p{L}\p{N}])/gu, (m, n) => nb(n, 'centimes'));   /* 3 déc. 2026 : « 4 côtés » n'est plus lu « 4 centimes ôtés » */
   s = s.replace(/(\d+(?:,\d+)?) ?(cm|dm|m)²/g, (m, n, u) => `${nb(n, UNITES_DITES[u])} carrés`).replace(/(\d+(?:,\d+)?) ?(cm|dm|m)³/g, (m, n, u) => `${nb(n, UNITES_DITES[u])} cubes`);
   s = s.replace(/(?<![\p{L}])(cm|dm|m)²/gu, (m, u) => `${UNITES_DITES[u]} carrés`).replace(/(?<![\p{L}])(cm|dm|m)³/gu, (m, u) => `${UNITES_DITES[u]} cubes`).replace(/km\/h/g, 'kilomètres par heure').replace(/(\d+) %/g, '$1 pour cent');
   /* une abréviation n'est remplacée que si elle est isolée : pas de lettre juste après (le « m » de « mètres » reste tel quel) */
@@ -618,7 +632,7 @@ const PARCOURS = {
     { jeu: 'cm-affixes', gen: 'affixes', titre: 'Les préfixes et les suffixes qui changent l\'orthographe', classes: ['cm'],
       consigne: `Pourquoi deux l à illisible, deux r à irréel, deux p à apporter ? Parce que le préfixe s'est collé au radical en se transformant. Et pourquoi permission avec ss, mais invention avec t ? Regarde la famille du verbe ! ${regle}` },
     { jeu: 'cm-latin', gen: 'latin', titre: 'Les mots venus du latin', classes: ['cm'],
-      consigne: `Le p de temps, le g de doigt, l'accent de château : ces lettres viennent du latin (tempus, digitus, castellum). On les retrouve dans les mots savants de la même famille : temporaire, digital, châtelain. ${regle}` },
+      consigne: `Le p de temps, le g de doigt, l'accent de château : ces lettres viennent du latin (tempus, digitus, castellum). On les retrouve dans les mots savants de la même famille : temporaire, digital, castel. ${regle}` },
     { jeu: 'cm-grec', gen: 'grec', titre: 'Les mots venus du grec', classes: ['cm'],
       consigne: `ph, th, ch qui se dit [k], y : ce sont les traces du grec. Géographie, téléphone, chronomètre, thermomètre : découvre ce que veulent dire ces morceaux de mots. ${regle}` },
     { jeu: 'cm-doubles', gen: 'doubles', titre: 'Les consonnes doubles', classes: ['cm'],
@@ -1283,7 +1297,7 @@ const EXPLIC_MOTS = {
   "éléphant": "<strong>éléphant</strong> vient du grec <em>elephas</em> : le ph reproduit la lettre grecque phi.",
   "forêt": "<strong>forêt</strong> s'écrivait autrefois <em>forest</em> : l'accent circonflexe remplace le s disparu, qu'on retrouve dans <em>forestier</em>.",
   "fête": "<strong>fête</strong> s'écrivait autrefois <em>feste</em> : l'accent circonflexe remplace le s disparu, qu'on retrouve dans <em>festival</em> et <em>festin</em>.",
-  "château": "<strong>château</strong> vient du latin <em>castellum</em> et s'écrivait autrefois <em>chastel</em> : l'accent circonflexe remplace le s, qu'on retrouve dans <em>châtelain</em> et <em>castel</em>.",
+  "château": "<strong>château</strong> vient du latin <em>castellum</em> et s'écrivait autrefois <em>chastel</em> : l'accent circonflexe remplace le s, qu'on retrouve dans <em>castel</em> ; <em>châtelain</em>, de la même famille, garde l'accent circonflexe.",
   "tête": "<strong>tête</strong> vient du latin <em>testa</em> et s'écrivait autrefois <em>teste</em> : l'accent circonflexe remplace le s disparu.",
   "fenêtre": "<strong>fenêtre</strong> vient du latin <em>fenestra</em> : l'accent circonflexe remplace le s, qu'on retrouve dans <em>défenestrer</em>.",
   "oiseau": "<strong>oiseau</strong> vient du latin <em>avicellus</em>, « petit oiseau ». Il se termine par <em>eau</em>, comme beaucoup de noms : <em>bateau, chapeau</em>.",
@@ -1790,7 +1804,7 @@ const B_LATIN = [
   QX('Un <strong>aquarium</strong>, une <strong>aquarelle</strong> : <em>aqua</em> veut dire…', 'l\'eau', ['le ciel', 'la couleur'], '<em>aqua</em>, en latin, c\'est l\'eau : <em>aquarium, aquatique, aquarelle</em> (peinture à l\'eau).'),
   QX('<strong>Pédale</strong>, <strong>piéton</strong>, <strong>pédestre</strong> viennent du latin <em>pes, pedis</em>, qui veut dire…', 'le pied', ['la pédale', 'le père'], '<em>pes, pedis</em> : le pied. Le pédalier, le piédestal, la randonnée pédestre…'),
   QX('<strong>Scribe</strong>, <strong>inscription</strong>, <strong>manuscrit</strong> viennent du latin <em>scribere</em>, qui veut dire…', 'écrire', ['dessiner', 'crier'], '<em>scribere</em> : écrire. Le mot <em>écrire</em> lui-même en vient : le s latin est tombé, il reste <em>é</em>.', 1),
-  QX('<strong>Château</strong> vient du latin <em>castellum</em>. L\'accent circonflexe remplace…', 'le s de castellum', ['le l de castellum', 'rien'], '<em>castellum</em> → <em>chastel</em> → <strong>château</strong> : le s a disparu, l\'accent le rappelle. On le retrouve dans <em>châtelain</em>… et dans l\'anglais <em>castle</em> !'),
+  QX('<strong>Château</strong> vient du latin <em>castellum</em>. L\'accent circonflexe remplace…', 'le s de castellum', ['le l de castellum', 'rien'], '<em>castellum</em> → <em>chastel</em> → <strong>château</strong> : le s a disparu, l\'accent le rappelle. On retrouve ce s dans <em>castel</em>… et dans l\'anglais <em>castle</em> ! <em>châtelain</em>, lui, garde l\'accent.'),
   QX('Le s disparu de <strong>hôpital</strong> se retrouve dans…', 'hospitalier', ['hôpitaux', 'hôte'], 'Du latin <em>hospitalis</em> : <em>hôpital, hospitalier, hospitaliser</em>.'),
   QX('Le s disparu de <strong>bête</strong> se retrouve dans…', 'bestiole', ['bêtise', 'betterave'], 'Du latin <em>bestia</em> : <em>bête, bestiole, bestial</em>.'),
   QX('Le s disparu de <strong>tempête</strong> se retrouve dans…', 'tempétueux', ['temporaire', 'tempérer'], 'Autrefois <em>tempeste</em> : le s de l\'anglais <em>tempest</em> !', 1),
@@ -3848,7 +3862,7 @@ reecrit(B_HISTOIRE, [
   null,
   "<strong>fête</strong> s'écrivait autrefois <em>feste</em> : l'accent circonflexe remplace le s qui a disparu. On le retrouve dans les mots de la même famille : <em>festival, festin</em>.",
   "<strong>forêt</strong> s'écrivait autrefois <em>forest</em> : l'accent circonflexe remplace le s qui a disparu. On le retrouve dans un mot de la même famille : <em>forestier</em>.",
-  "L'étymologie de <strong>château</strong> est le mot latin <em>castellum</em>, qui a donné l'ancien mot <em>chastel</em> : l'accent remplace le s, qu'on retrouve dans <em>châtelain</em>.",
+  "L'étymologie de <strong>château</strong> est le mot latin <em>castellum</em>, qui a donné l'ancien mot <em>chastel</em> : l'accent remplace le s, qu'on retrouve dans <em>castel</em> ; <em>châtelain</em>, de la même famille, garde l'accent.",
   null,
   "L'étymologie de <strong>fenêtre</strong> est le mot latin <em>fenestra</em> : l'accent circonflexe remplace le s, qu'on retrouve dans un mot de la même famille : <em>défenestrer</em>.",
   "L'étymologie de <strong>bête</strong> est le mot latin <em>bestia</em> : l'accent remplace le s, qu'on retrouve dans les mots de la même famille : <em>bestiole, bestial</em>.",
@@ -3940,7 +3954,7 @@ reecrit(B_LATIN, [
   "Le radical latin <strong>aqua</strong> veut dire « l'eau » : il donne les mots savants <em>aquarium, aquatique, aquarelle</em> (peinture à l'eau).",
   "Le radical latin <strong>pes, pedis</strong> veut dire « le pied » : il donne <em>pédale, pédestre, piédestal</em>.",
   "Le radical latin <strong>scribere</strong> veut dire « écrire » : <em>scribe, inscription, manuscrit</em>. Le mot <em>écrire</em> lui-même en vient : le s latin est tombé, il reste é.",
-  "L'étymologie de <strong>château</strong> est le latin <em>castellum</em>, qui a donné <em>chastel</em> : le s a disparu, l'accent le rappelle. On le retrouve dans <em>châtelain</em>.",
+  "L'étymologie de <strong>château</strong> est le latin <em>castellum</em>, qui a donné <em>chastel</em> : le s a disparu, l'accent le rappelle. On retrouve ce s dans <em>castel</em> ; <em>châtelain</em>, lui, garde l'accent.",
   "L'étymologie de <strong>hôpital</strong> est le latin <em>hospitalis</em> : le s disparu se retrouve dans les mots de la même famille : <em>hospitalier, hospitaliser</em>.",
   "L'étymologie de <strong>bête</strong> est le latin <em>bestia</em> : le s disparu se retrouve dans <em>bestiole, bestial</em>.",
   "<strong>tempête</strong> s'écrivait autrefois <em>tempeste</em> : le s disparu se retrouve dans le mot de la même famille <em>tempétueux</em>… et dans l'anglais <em>tempest</em>.",
@@ -5678,7 +5692,7 @@ oral(B_HISTOIRE, [
   "Le mot fantôme vient d'un mot grec, mais il est passé par le vieux français, qui l'a écrit avec un f. Seuls les mots savants, fabriqués plus tard, ont gardé le p, h du grec, comme phénomène.",
   "Le mot fête s'écrivait autrefois feste. Le s a disparu, et l'accent circonflexe a pris sa place. On retrouve ce s dans les mots de la même famille : festival et festin.",
   "Le mot forêt s'écrivait autrefois forest. Le s a disparu, et l'accent circonflexe a pris sa place. On retrouve ce s dans un mot de la même famille : forestier.",
-  "Le mot château vient du mot latin castellum, qui a donné en vieux français chastel. L'accent circonflexe remplace le s, qu'on retrouve dans châtelain.",
+  "Le mot château vient du mot latin castellum, qui a donné en vieux français chastel. L'accent circonflexe remplace le s, qu'on retrouve dans castel. Châtelain, de la même famille, garde l'accent circonflexe.",
   "Le mot gâteau s'écrivait autrefois gastel. L'accent circonflexe remplace le s qui a disparu, et la fin du mot est devenue e, a, u, comme pour château.",
   "Le mot fenêtre vient du mot latin fenestra. L'accent circonflexe remplace le s, qu'on retrouve dans un mot de la même famille : défenestrer.",
   "Le mot bête vient du mot latin bestia. L'accent circonflexe remplace le s, qu'on retrouve dans les mots de la même famille : bestiole et bestial.",
@@ -5790,7 +5804,7 @@ oralMots(B_MOTSCE, {
   "éléphant": "Éléphant vient du mot grec elephas. Le p, h reproduit une lettre grecque, le phi.",
   "forêt": "Forêt s'écrivait autrefois forest. Le s a disparu, et l'accent circonflexe a pris sa place. On retrouve ce s dans forestier.",
   "fête": "Fête s'écrivait autrefois feste. Le s a disparu, et l'accent circonflexe a pris sa place. On retrouve ce s dans festival et festin.",
-  "château": "Château vient du mot latin castellum, et s'écrivait autrefois chastel. L'accent circonflexe remplace le s, qu'on retrouve dans châtelain.",
+  "château": "Château vient du mot latin castellum, et s'écrivait autrefois chastel. L'accent circonflexe remplace le s, qu'on retrouve dans castel. Châtelain, de la même famille, garde l'accent circonflexe.",
   "tête": "Tête vient du mot latin testa, et s'écrivait autrefois teste. L'accent circonflexe remplace le s qui a disparu.",
   "fenêtre": "Fenêtre vient du mot latin fenestra. L'accent circonflexe remplace le s, qu'on retrouve dans défenestrer.",
   "oiseau": "Oiseau vient d'un mot latin qui voulait dire petit oiseau. Il se termine par e, a, u, comme beaucoup de noms : bateau, chapeau.",
@@ -6559,6 +6573,9 @@ function showQuestion() {
   $('nat-correction').classList.add('hidden');
   $('nat-verdict-square').className = 'verdict-square';
   $('nat-instruction').textContent = q.saisie ? (q.saisie.type === 'mot' ? 'Écris le mot :' : 'Écris ta réponse :') : 'Choisis la bonne réponse :';
+  /* 3 déc. 2026 : la voix lit aussi la question elle-même, dès qu'elle s'affiche (la dictée de mots a déjà sa propre voix,
+     et le test de rapidité reste silencieux) ; si le son est coupé, elle se tait. */
+  if (!(q.saisie && q.saisie.type === 'mot') && !q.rapide && volumeLevel) setTimeout(() => { if (game.questions[game.index] === q && !game.repondu) speak(voixMaths(q.voix || q.enonce), 'femme', 'phrase'); }, 450);
   const z = $('mm-zone');
   if (q.saisie && q.saisie.type === 'mot') {
     /* la dictée de mots : la voix dit le mot dans sa phrase ; on l'écrit, avec les lettres accentuées sous la case */
@@ -8510,6 +8527,20 @@ const DIAPO_INTRO = 'Les savants qui ont fait l\'histoire des mots et de leur or
    ============================================================ */
 const DIAPO_NIVEAUX = ['CE1 – CE2', 'CM1 – CM2', '6e – 5e', '4e – 3e'];
 let diapoOnglet = null;
+/* LES RÉALISATIONS (v. décembre 2026) : à côté de chaque savant, ce que sa science a fait naître et qui parle à la première
+   personne, comme le pont de Kafka (« Je suis la tour Eiffel », « Je suis l'ordinateur »). Comme dans Mnemart, où la bio
+   de l'artiste et ses œuvres se répondent en deux colonnes, la liste montre le savant à gauche et la réalisation à droite.
+   Une réalisation se joue comme un diaporama ; ses questions s'ajoutent à celles du savant (un seul petit quiz). */
+function diapoReal(sav, j) { const r = sav && (sav.realisations || [])[j || 0]; return r ? { ...r, id: sav.id, savantDe: sav } : null; }
+SAVANTS.forEach((s) => {
+  if (s._realQ || !s.questions) return; s._realQ = true;
+  (s.realisations || []).forEach((r) => { if (r.texte && r.questions) s.questions = s.questions.concat(r.questions); });
+});
+document.addEventListener('click', (ev) => {
+  const b = ev.target.closest && ev.target.closest('[data-real-voir]'); if (!b) return;
+  const s = SAVANTS.find((x) => x.id === b.dataset.realVoir);
+  const r = diapoReal(s, +(b.dataset.j || 0)); if (r) { $('diapo-picker')?.classList.add('hidden'); diapoLance(r, { depuis: b.dataset.depuis || 'parcours' }); }
+});
 const diapoFilm = { sid: 0, actif: false, pause: false, fini: false, i: 0, morceaux: [], savant: null, minuteurs: [], raf: 0,
   pos: 0, posVoix: 0, t0: 0, cps: 13, solo: true, imgCourante: '' };
 
@@ -8564,9 +8595,13 @@ function diapoConstruitListe() {
 function diapoRemplit() {
   document.querySelectorAll('.diapo-tab').forEach((t) => t.classList.toggle('on', t.dataset.n === diapoOnglet));
   const L = SAVANTS.filter((s) => s.niveau === diapoOnglet);
-  $('diapo-list').innerHTML = L.map((s, k) => `<button type="button" class="diapo-item${s.texte ? '' : ' bientot'}" data-k="${SAVANTS.indexOf(s)}"${s.texte ? '' : ' disabled'}>
+  $('diapo-list').innerHTML = L.map((s) => {
+    const r = (s.realisations || []).filter((x) => x.texte);
+    return `<div class="diapo-ligne${r.length ? ' avec-real' : ''}"><button type="button" class="diapo-item${s.texte ? '' : ' bientot'}" data-k="${SAVANTS.indexOf(s)}"${s.texte ? '' : ' disabled'}>
       <span class="nm">${esc(s.nom)} <span class="dt">${esc(s.dates)}</span><small>${esc(s.domaine)} — ${esc(s.retenir)}</small></span>
-      <span class="go">${s.texte ? '▶ Voir' : 'bientôt'}</span></button>`).join('') || '<p class="diapo-vide">Aucun diaporama pour ce niveau.</p>';
+      <span class="go">${s.texte ? '▶ Voir' : 'bientôt'}</span></button>${r.map((x, j) => `<button type="button" class="diapo-item diapo-real" data-real-voir="${esc(s.id)}" data-j="${j}" data-depuis="liste">
+      <span class="nm">🏗 ${esc(x.titre || x.nom)} <span class="dt">${esc(x.dates || '')}</span></span><span class="go">▶ Voir</span></button>`).join('')}</div>`;
+  }).join('') || '<p class="diapo-vide">Aucun diaporama pour ce niveau.</p>';
   $('diapo-list').querySelectorAll('.diapo-item:not(.bientot)').forEach((b) => b.addEventListener('click', () => { $('diapo-picker').classList.add('hidden'); diapoLance(SAVANTS[+b.dataset.k]); }));
 }
 function diapoOuvreListe() {
@@ -8704,11 +8739,14 @@ function diapoFinQuestions(e, partie) {
   $('diapo-rideau-titre').textContent = F.savant.nom;
   $('diapo-rideau-sous').textContent = 'As-tu bien tout retenu ?';
   const fin = $('diapo-fin');
-  fin.innerHTML = `<button type="button" class="diapo-fin-q">❓ Réponds aux questions</button>
+  const real = !F.savant.savantDe && (F.savant.realisations || []).find((x) => x.texte);
+  fin.innerHTML = (real ? `<button type="button" class="diapo-fin-q diapo-fin-real" data-real-voir="${esc(F.savant.id)}" data-j="${F.savant.realisations.indexOf(real)}" data-depuis="${F.depuis}">🏗 Et maintenant : ${esc(real.titre || real.nom)}</button>` : '')
+    + (real ? '' : `<button type="button" class="diapo-fin-q">❓ Réponds aux questions</button>`) + `
     <button type="button" class="diapo-fin-b" data-a="revoir">⟲ Revoir le diaporama</button>
     <button type="button" class="diapo-fin-b" data-a="fermer">✕ Fermer</button>`;
   fin.classList.remove('hidden');
-  fin.querySelector('.diapo-fin-q').addEventListener('click', () => diapoOuvreQuestions(e, partie));
+  /* s'il y a une réalisation, les questions portent aussi sur elle : on les propose seulement après le 2e film (3 déc. 2026) */
+  fin.querySelector('.diapo-fin-q:not(.diapo-fin-real)')?.addEventListener('click', () => diapoOuvreQuestions(e, partie));
   fin.querySelector('[data-a="revoir"]').addEventListener('click', () => diapoLance(F.savant, { depuis: F.depuis }));
   fin.querySelector('[data-a="fermer"]').addEventListener('click', diapoFerme);
 }
@@ -8805,13 +8843,14 @@ questionsQuiz = function (cle, n) {
   if (String(cle).startsWith('sav-')) L.forEach((q) => { q.enonce = q.enonce.replace('>Question de cours<', '>Question sur le diaporama<'); });
   return L;
 };
-/* la case de l'accueil : 🎬 Diaporama (le film) et ❓ Questions (le petit quiz) */
+/* la case de l'accueil : 🎬 Diaporama (le film), 🏗 la réalisation (le 2e film), puis ❓ Questions :
+   les questions portent sur les deux films, donc elles viennent en dernier (3 déc. 2026) */
 function diapoCaseAccueil(e, partie, k) {
   const s = diapoSavant(e.savant) || {};
   const img = s.portrait && s.portrait.src ? `<img src="${esc(s.portrait.src)}" alt="" loading="lazy" />` : '<span class="sav-clap">🎬</span>';
   return `<div class="home-savant">${img}
     <div class="sav-corps"><span class="sav-titre">🎬 Diaporama : <strong>${esc(s.nom || '')}</strong></span><span class="sav-sous">${esc(e.titre)}</span>
-    <span class="sav-boutons"><button type="button" class="sav-voir" data-savant-voir="${partie}" data-k="${k}">▶ Voir le diaporama</button><button type="button" class="sav-q" data-partie-ex="${partie}" data-k="${k}" data-nom="Questions">❓ Questions</button></span></div></div>`;
+    <span class="sav-boutons"><button type="button" class="sav-voir" data-savant-voir="${partie}" data-k="${k}">▶ Voir le diaporama</button>${(s.realisations || []).filter((x) => x.texte).map((x) => `<button type="button" class="sav-real" data-real-voir="${esc(s.id)}" data-j="${s.realisations.indexOf(x)}">🏗 ${esc(x.titre || x.nom)}</button>`).join('')}<button type="button" class="sav-q" data-partie-ex="${partie}" data-k="${k}" data-nom="Questions">❓ ${(s.realisations || []).some((x) => x.texte) ? 'Questions sur les deux films' : 'Questions'}</button></span></div></div>`;
 }
 /* ouvrir les questions (depuis l'accueil ou depuis la fin du film) */
 function diapoOuvreQuestions(e, partie) {
@@ -8838,3 +8877,40 @@ showResults = function () {
   btns.parentNode.insertBefore(box, btns);
 };
 dessinePortail();
+/* =========================================================
+   LES ESPACES INSÉCABLES (3 déc. 2026)
+   Un guillemet ne doit jamais rester seul en fin ou en début de ligne : « le petit botaniste ».
+   On remplace l'espace qui suit « et celle qui précède » (et celle devant ? ! : ;) par une espace
+   insécable, dans tout le texte affiché, au fur et à mesure qu'il apparaît.
+   On ne touche qu'au texte visible (jamais aux attributs comme data-c, qui servent à corriger),
+   et un caractère est remplacé par un seul caractère : les positions du texte ne bougent pas
+   (la voix des diaporamas s'en sert pour suivre la lecture).
+   ========================================================= */
+(function () {
+  const NB = ' ';
+  const SAUTE = /^(SCRIPT|STYLE|TEXTAREA|INPUT|CODE|PRE)$/;
+  const insecable = (t) => t
+    .replace(/«[ \t\n]/g, '«' + NB)
+    .replace(/[ \t\n]»/g, NB + '»')
+    .replace(/[ \t]([?!:;])(?=[\s »)]|$)/g, NB + '$1');
+  const corrige = (n) => {
+    if (!n) return;
+    if (n.nodeType === 3) {
+      const p = n.parentNode; if (p && SAUTE.test(p.nodeName)) return;
+      const d = n.data; if (!/[«»?!:;]/.test(d)) return;
+      const r = insecable(d); if (r !== d) n.data = r;
+      return;
+    }
+    if (n.nodeType !== 1 || SAUTE.test(n.nodeName) || n.isContentEditable) return;
+    const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT);
+    let t; while ((t = w.nextNode())) corrige(t);
+  };
+  const demarre = () => {
+    corrige(document.body);
+    new MutationObserver((liste) => liste.forEach((m) => {
+      if (m.type === 'characterData') corrige(m.target);
+      else m.addedNodes.forEach(corrige);
+    })).observe(document.body, { childList: true, subtree: true, characterData: true });
+  };
+  if (document.body) demarre(); else document.addEventListener('DOMContentLoaded', demarre);
+})();

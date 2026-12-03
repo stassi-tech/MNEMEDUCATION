@@ -1,4 +1,4 @@
-/* MNEMOMATHS v27 — app.js (assemblé) */
+/* MNEMOMATHS v28 — app.js (assemblé) */
 /* ============================================================
    MNEMOMATHS — programme de l'application
    Les mathématiques à travers la mémoire, du CE1 à la 3e.
@@ -27,8 +27,13 @@
    v24 : diaporamas des savants de 4e – 3e (Pythagore, Thalès, Euler / Fermat / Sophie Germain, Ada Lovelace), avec leurs questions. 
    v25 : les réalisations qui parlent à la première personne, à côté des savants (« Je suis la carte de Cassini », « Je suis la tour Eiffel », « Je suis l'ordinateur ») : deux colonnes dans la liste 🎬, un bouton 🏗 dans la progression, leurs questions s'ajoutent à celles du savant. 
    v26 : les réalisations des savants du CE à la 5e : la calculatrice (Pascal), la règle à calcul (Napier), l'horloge de précision (Huygens), le mètre (Delambre), le dessin technique (Monge), la vis d'Archimède, l'écran (Descartes), l'hôpital moderne (Nightingale). 
-   v27 : Platon et les solides parfaits, au CM après « Les solides » (la géométrie du CM a enfin son savant). */
-const APP_VERSION = 'v27';
+   v27 : Platon et les solides parfaits, au CM après « Les solides » (la géométrie du CM a enfin son savant). 
+   v28 : correction de la voix : « 4 côtés » n'est plus lu « 4 centimes ôtés » (et « 4 h » suivi d'une lettre n'est plus lu « heures ») ; le bouton « Écouter la question » ne recouvre plus la fin de l'explication sur téléphone ; la voix lit aussi chaque question dès qu'elle s'affiche.
+   v28 : dans la case du savant, l'ordre des boutons est : le diaporama, la réalisation, puis les questions
+   (elles portent sur les deux films ; à la fin du 1er film, on propose d'abord la réalisation)
+   v28 : guillemets et ? ! : ; insécables partout (un « ne reste plus seul en bout de ligne) ;
+   le texte des diaporamas est justifié */
+const APP_VERSION = 'v28';
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
    v6 : les exercices et les quiz de cours du 6e – 5e (relatifs, calcul littéral, π, statistiques, probabilités, symétrie centrale…).
@@ -412,8 +417,8 @@ function voixMaths(t) {
   s = s.replace(/(\d) (?=\d{3}\b)/g, '$1');                     /* 3 452 → 3452 : la voix lit le nombre entier */
   s = s.replace(/(\d+)\s*\/\s*(\d+)/g, (m, a, b) => fracMots(Number(a), Number(b)));
   const nb = (n, mot) => `${n} ${n === '1' ? mot.replace(/s$/, '') : mot}`;
-  s = s.replace(/(\d+) h (\d+)/g, (m, h, mi) => `${nb(h, 'heures')} ${mi}`).replace(/(\d+) h\b/g, (m, h) => nb(h, 'heures'));
-  s = s.replace(/(\d+(?:,\d+)?) ?€/g, (m, n) => nb(n, 'euros')).replace(/(\d+) c\b/g, (m, n) => nb(n, 'centimes'));
+  s = s.replace(/(\d+) h (\d+)/g, (m, h, mi) => `${nb(h, 'heures')} ${mi}`).replace(/(\d+) h(?![\p{L}\p{N}])/gu, (m, h) => nb(h, 'heures'));   /* 3 déc. 2026 : pas de lettre juste après (« 4 hélices » ne devient pas « 4 heures élices ») */
+  s = s.replace(/(\d+(?:,\d+)?) ?€/g, (m, n) => nb(n, 'euros')).replace(/(\d+) c(?![\p{L}\p{N}])/gu, (m, n) => nb(n, 'centimes'));   /* 3 déc. 2026 : « 4 côtés » n'est plus lu « 4 centimes ôtés » */
   s = s.replace(/(\d+(?:,\d+)?) ?(cm|dm|m)²/g, (m, n, u) => `${nb(n, UNITES_DITES[u])} carrés`).replace(/(\d+(?:,\d+)?) ?(cm|dm|m)³/g, (m, n, u) => `${nb(n, UNITES_DITES[u])} cubes`);
   s = s.replace(/(?<![\p{L}])(cm|dm|m)²/gu, (m, u) => `${UNITES_DITES[u]} carrés`).replace(/(?<![\p{L}])(cm|dm|m)³/gu, (m, u) => `${UNITES_DITES[u]} cubes`).replace(/km\/h/g, 'kilomètres par heure').replace(/(\d+) %/g, '$1 pour cent');
   /* une abréviation n'est remplacée que si elle est isolée : pas de lettre juste après (le « m » de « mètres » reste tel quel) */
@@ -3475,6 +3480,9 @@ function showQuestion() {
   $('nat-correction').classList.add('hidden');
   $('nat-verdict-square').className = 'verdict-square';
   $('nat-instruction').textContent = q.saisie ? 'Écris ta réponse :' : 'Choisis la bonne réponse :';
+  /* 3 déc. 2026 : la voix lit aussi la question elle-même, dès qu'elle s'affiche (la dictée de mots a déjà sa propre voix,
+     et le test de rapidité reste silencieux) ; si le son est coupé, elle se tait. */
+  if (!(q.saisie && q.saisie.type === 'mot') && !q.rapide && volumeLevel) setTimeout(() => { if (game.questions[game.index] === q && !game.repondu) speak(voixMaths(q.voix || q.enonce), 'femme', 'phrase'); }, 450);
   const z = $('mm-zone');
   if (q.saisie) {
     const calc = !sansCalculatrice(q);   /* v14 : la petite calculatrice ; v22 : partout, même pour écrire une heure (la touche « h » y est) */
@@ -7008,11 +7016,12 @@ function diapoFinQuestions(e, partie) {
   const fin = $('diapo-fin');
   const real = !F.savant.savantDe && (F.savant.realisations || []).find((x) => x.texte);
   fin.innerHTML = (real ? `<button type="button" class="diapo-fin-q diapo-fin-real" data-real-voir="${esc(F.savant.id)}" data-j="${F.savant.realisations.indexOf(real)}" data-depuis="${F.depuis}">🏗 Et maintenant : ${esc(real.titre || real.nom)}</button>` : '')
-    + `<button type="button" class="diapo-fin-q">❓ Réponds aux questions</button>
+    + (real ? '' : `<button type="button" class="diapo-fin-q">❓ Réponds aux questions</button>`) + `
     <button type="button" class="diapo-fin-b" data-a="revoir">⟲ Revoir le diaporama</button>
     <button type="button" class="diapo-fin-b" data-a="fermer">✕ Fermer</button>`;
   fin.classList.remove('hidden');
-  fin.querySelector('.diapo-fin-q:not(.diapo-fin-real)').addEventListener('click', () => diapoOuvreQuestions(e, partie));
+  /* s'il y a une réalisation, les questions portent aussi sur elle : on les propose seulement après le 2e film (3 déc. 2026) */
+  fin.querySelector('.diapo-fin-q:not(.diapo-fin-real)')?.addEventListener('click', () => diapoOuvreQuestions(e, partie));
   fin.querySelector('[data-a="revoir"]').addEventListener('click', () => diapoLance(F.savant, { depuis: F.depuis }));
   fin.querySelector('[data-a="fermer"]').addEventListener('click', diapoFerme);
 }
@@ -7109,13 +7118,14 @@ questionsQuiz = function (cle, n) {
   if (String(cle).startsWith('sav-')) L.forEach((q) => { q.enonce = q.enonce.replace('>Question de cours<', '>Question sur le diaporama<'); });
   return L;
 };
-/* la case de l'accueil : 🎬 Diaporama (le film) et ❓ Questions (le petit quiz) */
+/* la case de l'accueil : 🎬 Diaporama (le film), 🏗 la réalisation (le 2e film), puis ❓ Questions :
+   les questions portent sur les deux films, donc elles viennent en dernier (3 déc. 2026) */
 function diapoCaseAccueil(e, partie, k) {
   const s = diapoSavant(e.savant) || {};
   const img = s.portrait && s.portrait.src ? `<img src="${esc(s.portrait.src)}" alt="" loading="lazy" />` : '<span class="sav-clap">🎬</span>';
   return `<div class="home-savant">${img}
     <div class="sav-corps"><span class="sav-titre">🎬 Diaporama : <strong>${esc(s.nom || '')}</strong></span><span class="sav-sous">${esc(e.titre)}</span>
-    <span class="sav-boutons"><button type="button" class="sav-voir" data-savant-voir="${partie}" data-k="${k}">▶ Voir le diaporama</button><button type="button" class="sav-q" data-partie-ex="${partie}" data-k="${k}" data-nom="Questions">❓ Questions</button>${(s.realisations || []).filter((x) => x.texte).map((x) => `<button type="button" class="sav-real" data-real-voir="${esc(s.id)}" data-j="${s.realisations.indexOf(x)}">🏗 ${esc(x.titre || x.nom)}</button>`).join('')}</span></div></div>`;
+    <span class="sav-boutons"><button type="button" class="sav-voir" data-savant-voir="${partie}" data-k="${k}">▶ Voir le diaporama</button>${(s.realisations || []).filter((x) => x.texte).map((x) => `<button type="button" class="sav-real" data-real-voir="${esc(s.id)}" data-j="${s.realisations.indexOf(x)}">🏗 ${esc(x.titre || x.nom)}</button>`).join('')}<button type="button" class="sav-q" data-partie-ex="${partie}" data-k="${k}" data-nom="Questions">❓ ${(s.realisations || []).some((x) => x.texte) ? 'Questions sur les deux films' : 'Questions'}</button></span></div></div>`;
 }
 /* ouvrir les questions (depuis l'accueil ou depuis la fin du film) */
 function diapoOuvreQuestions(e, partie) {
@@ -7142,3 +7152,40 @@ showResults = function () {
   btns.parentNode.insertBefore(box, btns);
 };
 dessinePortail();
+/* =========================================================
+   LES ESPACES INSÉCABLES (3 déc. 2026)
+   Un guillemet ne doit jamais rester seul en fin ou en début de ligne : « le petit botaniste ».
+   On remplace l'espace qui suit « et celle qui précède » (et celle devant ? ! : ;) par une espace
+   insécable, dans tout le texte affiché, au fur et à mesure qu'il apparaît.
+   On ne touche qu'au texte visible (jamais aux attributs comme data-c, qui servent à corriger),
+   et un caractère est remplacé par un seul caractère : les positions du texte ne bougent pas
+   (la voix des diaporamas s'en sert pour suivre la lecture).
+   ========================================================= */
+(function () {
+  const NB = ' ';
+  const SAUTE = /^(SCRIPT|STYLE|TEXTAREA|INPUT|CODE|PRE)$/;
+  const insecable = (t) => t
+    .replace(/«[ \t\n]/g, '«' + NB)
+    .replace(/[ \t\n]»/g, NB + '»')
+    .replace(/[ \t]([?!:;])(?=[\s »)]|$)/g, NB + '$1');
+  const corrige = (n) => {
+    if (!n) return;
+    if (n.nodeType === 3) {
+      const p = n.parentNode; if (p && SAUTE.test(p.nodeName)) return;
+      const d = n.data; if (!/[«»?!:;]/.test(d)) return;
+      const r = insecable(d); if (r !== d) n.data = r;
+      return;
+    }
+    if (n.nodeType !== 1 || SAUTE.test(n.nodeName) || n.isContentEditable) return;
+    const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT);
+    let t; while ((t = w.nextNode())) corrige(t);
+  };
+  const demarre = () => {
+    corrige(document.body);
+    new MutationObserver((liste) => liste.forEach((m) => {
+      if (m.type === 'characterData') corrige(m.target);
+      else m.addedNodes.forEach(corrige);
+    })).observe(document.body, { childList: true, subtree: true, characterData: true });
+  };
+  if (document.body) demarre(); else document.addEventListener('DOMContentLoaded', demarre);
+})();

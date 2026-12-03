@@ -1,5 +1,5 @@
 /* ============================================================
-   MNEMORTHO v32 — feuille de style
+   MNEMORTHO v33 — feuille de style
    Reprend l'interface de Mnemart (ambiance de base « Salon Renoir » : beige / bronze),
    bandeau fixe en haut, mosaïque floutée à l'accueil, grille de jeu en deux colonnes.
    ============================================================ */
@@ -1265,3 +1265,10 @@ body.lefty .quiz-grid > * { direction:ltr; }
 .results-savant { margin:14px auto 4px; max-width:560px; padding:12px 14px; border-radius:6px; background:#17181b; color:#eee; text-align:center; font-family:Arial,sans-serif; }
 .results-savant p { margin:0 0 10px; line-height:1.4; }
 .results-savant strong { color:#e8c66a; }
+
+/* 3 déc. 2026 : le bouton « 🔊 Écouter la question » est posé en bas du tableau : on lui réserve sa place,
+   pour qu'il ne recouvre plus la fin de l'explication (surtout sur téléphone). */
+.sentence-card { padding-bottom:64px; }
+
+/* le texte des diaporamas est justifié des deux côtés (3 déc. 2026) */
+.diapo-texte { text-align:justify; }
