@@ -1,4 +1,4 @@
-/* MNEMOMATHS v35 — app.js (assemblé) */
+/* MNEMOMATHS v36 — app.js (assemblé) */
 /* ============================================================
    MNEMOMATHS — programme de l'application
    Les mathématiques à travers la mémoire, du CE1 à la 3e.
@@ -47,8 +47,9 @@
    v34 : tables à voix haute, « Je répète » : on dit toute la ligne (« 2 fois 3 égale 6 ») et le micro écoute en continu,
    comme dans « Je récite » ; un nombre dit seul et déformé (« si » pour six, « dis » pour dix, « oui » pour huit) est compris
    v35 : « Bilan » et « Quiz » sans numéro quand il n'y en a qu'un ; quiz de culture (Quiz 2) sur les films de chaque page ;
-   « Savoir ses tables par cœur 🎤 » passe des exercices au Bilan 2 (CE et CM) */
-const APP_VERSION = 'v35';
+   « Savoir ses tables par cœur 🎤 » passe des exercices au Bilan 2 (CE et CM)
+   v36 : la voix ne coupe plus un mot mis en couleur (« l'air » n'est plus lu « elle, air ») */
+const APP_VERSION = 'v36';
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
    v6 : les exercices et les quiz de cours du 6e – 5e (relatifs, calcul littéral, π, statistiques, probabilités, symétrie centrale…).
@@ -428,7 +429,8 @@ if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => {};
 const UNITES_DITES = { mm: 'millimètres', cm: 'centimètres', dm: 'décimètres', m: 'mètres', dam: 'décamètres', hm: 'hectomètres', km: 'kilomètres', mg: 'milligrammes', cg: 'centigrammes', dg: 'décigrammes', g: 'grammes', dag: 'décagrammes', hg: 'hectogrammes', kg: 'kilogrammes', mL: 'millilitres', cL: 'centilitres', dL: 'décilitres', L: 'litres', daL: 'décalitres', hL: 'hectolitres', kL: 'kilolitres', min: 'minutes', s: 'secondes' };
 const UNITES_RE = '(?:dam|daL|dag|hm|hg|hL|kL|km|kg|mm|mg|mL|cm|cg|cL|dm|dg|dL|min|m|g|L|s)';
 function voixMaths(t) {
-  let s = String(t || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/[  ]/g, ' ');
+  /* 3 déc. 2026 : une balise de mise en forme ne coupe pas un mot (« l'<strong>air</strong> » était lu « elle, air ») */
+  let s = String(t || '').replace(/<\/?(?:strong|em|b|i|u|span|mark|sup|sub|small)\b[^>]*>/gi, '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/[  ]/g, ' ');
   s = s.replace(/(\d) (?=\d{3}\b)/g, '$1');                     /* 3 452 → 3452 : la voix lit le nombre entier */
   s = s.replace(/(\d+)\s*\/\s*(\d+)/g, (m, a, b) => fracMots(Number(a), Number(b)));
   const nb = (n, mot) => `${n} ${n === '1' ? mot.replace(/s$/, '') : mot}`;

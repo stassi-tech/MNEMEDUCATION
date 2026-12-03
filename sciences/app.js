@@ -1,4 +1,4 @@
-/* MNEMOSCIENCES v31 — app.js (assemblé) */
+/* MNEMOSCIENCES v34 — app.js (assemblé) */
 /* ============================================================
    MNEMOSCIENCES — programme de l'application
    Les sciences à travers la mémoire, du CE1 à la 3e.
@@ -44,8 +44,11 @@
    v29 : quiz : « changer l'ordre des nombres d'une multiplication » au lieu de « retourner une multiplication »
    v30 : bouton 🏫 « En classe : sans compte, sans risque » dans le bandeau (aussi visible sur téléphone) : ce que l'ordinateur garde,
    ce qui n'est gardé nulle part, la règle pour l'enseignant (ne pas se connecter sur les ordinateurs de la classe), et quoi dire aux enfants
-   v31 : « Bilan » et « Quiz » sans numéro quand il n'y en a qu'un ; quiz de culture (Quiz 2) sur les films de chaque page */
-const APP_VERSION = 'v31';
+   v31 : « Bilan » et « Quiz » sans numéro quand il n'y en a qu'un ; quiz de culture (Quiz 2) sur les films de chaque page
+   v32 : la voix ne coupe plus un mot mis en couleur (« l'air » n'est plus lu « elle, air »)
+   v33 : quiz : les questions en flèche (« Gaz → liquide : c'est… ») deviennent des phrases (« Le passage de l'état gazeux à l'état liquide s'appelle… »)
+   v34 : CE, matière et énergie : nouveau film « Du moulin à l'éolienne » (le moulin parle), avec ses questions, après « Mouvements et énergie » */
+const APP_VERSION = 'v34';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -428,7 +431,8 @@ if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => {};
 const UNITES_DITES = { mm: 'millimètres', cm: 'centimètres', dm: 'décimètres', m: 'mètres', dam: 'décamètres', hm: 'hectomètres', km: 'kilomètres', mg: 'milligrammes', cg: 'centigrammes', dg: 'décigrammes', g: 'grammes', dag: 'décagrammes', hg: 'hectogrammes', kg: 'kilogrammes', mL: 'millilitres', cL: 'centilitres', dL: 'décilitres', L: 'litres', daL: 'décalitres', hL: 'hectolitres', kL: 'kilolitres', min: 'minutes', s: 'secondes', V: 'volts' };
 const UNITES_RE = '(?:dam|daL|dag|hm|hg|hL|kL|km|kg|mm|mg|mL|cm|cg|cL|dm|dg|dL|min|m|g|L|s|V)';
 function voixMaths(t) {
-  let s = String(t || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/[  ]/g, ' ');
+  /* 3 déc. 2026 : une balise de mise en forme ne coupe pas un mot (« l'<strong>air</strong> » était lu « elle, air ») */
+  let s = String(t || '').replace(/<\/?(?:strong|em|b|i|u|span|mark|sup|sub|small)\b[^>]*>/gi, '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/[  ]/g, ' ');
   s = s.replace(/(\d) (?=\d{3}\b)/g, '$1');
   /* MNEMOSCIENCES : les degrés, et les flèches des chaînes (« herbe → lapin ») lues comme une pause */
   s = s.replace(/(\d+(?:,\d+)?) ?°C/g, (m, n) => `${n} degré${n === '1' || n === '0' ? '' : 's'}`).replace(/°C/g, 'degrés').replace(/→/g, ', ');                     /* 3 452 → 3452 : la voix lit le nombre entier */
@@ -2466,10 +2470,10 @@ const QUIZ = {
     { q: 'La surface d\'un liquide au repos est…', r: 'plane et horizontale', f: ['bosselée', 'verticale'], e: 'Au repos, la surface d\'un liquide est <strong>plane et horizontale</strong>.' },
     { q: 'La glace, c\'est de l\'eau à l\'état…', r: 'solide', f: ['liquide', 'gazeux'], e: 'La glace est de l\'eau <strong>solide</strong>.' },
     { q: 'La vapeur d\'eau, c\'est de l\'eau à l\'état…', r: 'gazeux', f: ['solide', 'liquide'], e: 'La vapeur d\'eau est de l\'eau à l\'état de <strong>gaz</strong> : elle est invisible.' },
-    { q: 'Solide → liquide : c\'est…', r: 'la fusion', f: ['la solidification', 'la condensation'], e: 'La glace fond : c\'est la <strong>fusion</strong>.' },
-    { q: 'Liquide → solide : c\'est…', r: 'la solidification', f: ['la fusion', 'la vaporisation'], e: 'L\'eau gèle : c\'est la <strong>solidification</strong>.' },
-    { q: 'Liquide → gaz : c\'est…', r: 'la vaporisation', f: ['la condensation', 'la fusion'], e: 'L\'eau s\'évapore ou bout : c\'est la <strong>vaporisation</strong>.' },
-    { q: 'Gaz → liquide : c\'est…', r: 'la condensation', f: ['la vaporisation', 'la solidification'], e: 'La buée sur une vitre froide : c\'est la <strong>condensation</strong>.' },
+    { q: 'Le passage de l\'état solide à l\'état liquide s\'appelle…', r: 'la fusion', f: ['la solidification', 'la condensation'], e: 'La glace fond : c\'est la <strong>fusion</strong>.' },
+    { q: 'Le passage de l\'état liquide à l\'état solide s\'appelle…', r: 'la solidification', f: ['la fusion', 'la vaporisation'], e: 'L\'eau gèle : c\'est la <strong>solidification</strong>.' },
+    { q: 'Le passage de l\'état liquide à l\'état gazeux s\'appelle…', r: 'la vaporisation', f: ['la condensation', 'la fusion'], e: 'L\'eau s\'évapore ou bout : c\'est la <strong>vaporisation</strong>.' },
+    { q: 'Le passage de l\'état gazeux à l\'état liquide s\'appelle…', r: 'la condensation', f: ['la vaporisation', 'la solidification'], e: 'La buée sur une vitre froide : c\'est la <strong>condensation</strong>.' },
     { q: 'La glace fond (et l\'eau gèle) à…', r: 0, u: '°C', e: 'La température de fusion de la glace est <strong>0 °C</strong>.', v: 'La glace fond, et l\'eau gèle, à combien de degrés ?' },
     { q: 'L\'eau bout à…', r: 100, u: '°C', e: 'L\'eau bout à <strong>100 °C</strong>.', v: 'L\'eau bout à combien de degrés ?' },
     { q: 'On mesure la température avec…', r: 'un thermomètre', f: ['une balance', 'un chronomètre'], e: 'Le <strong>thermomètre</strong> mesure la température en degrés Celsius (°C).' },
@@ -2704,7 +2708,7 @@ Object.assign(QUIZ, {
   '43-vivant': [
     { q: 'La surface de la Terre est découpée en…', r: 'plaques', f: ['cubes', 'couches immobiles'], e: 'En <strong>plaques lithosphériques</strong>.' },
     { q: 'Le point de la surface au-dessus du foyer d\'un séisme est…', r: 'l\'épicentre', f: ['le cratère', 'la faille'], e: 'L\'<strong>épicentre</strong>.' },
-    { q: 'Une plaque qui plonge sous une autre : c\'est…', r: 'la subduction', f: ['la dorsale', 'la collision'], e: 'La <strong>subduction</strong>.' },
+    { q: 'Quand une plaque plonge sous une autre, on parle de…', r: 'la subduction', f: ['la dorsale', 'la collision'], e: 'La <strong>subduction</strong>.' },
     { q: 'Une reproduction avec un seul parent, sans gamètes, est…', r: 'asexuée', f: ['sexuée'], e: '<strong>Asexuée</strong>.' },
     { q: 'Les messagers chimiques transportés par le sang sont…', r: 'les hormones', f: ['les neurones', 'les anticorps'], e: 'Les <strong>hormones</strong>.' },
     { q: 'Les cellules nerveuses sont…', r: 'les neurones', f: ['les lymphocytes', 'les gamètes'], e: 'Les <strong>neurones</strong>.' },
@@ -3414,10 +3418,10 @@ const SCENES_QUIZ_CE = {
   'La surface d\'un liquide au repos est…': ['cuisine', [e('verreEau', 50, 4)]],
   'La glace, c\'est de l\'eau à l\'état…': ['neige', [e('glacon', 50, 3)]],
   'La vapeur d\'eau, c\'est de l\'eau à l\'état…': ['cuisine', [e('casserole', 50, 3), e('vapeur', 50, 1.8, {}, 120)]],
-  'Solide → liquide : c\'est…': [['neige', [e('glacon', 50, 2.6)]], ['jardin', [e('flaque', 50, 1.4)]]],
-  'Liquide → solide : c\'est…': [['jardin', [e('flaque', 50, 1.4)]], ['neige', [e('lacGele', 50, 1.2)]]],
-  'Liquide → gaz : c\'est…': [['cuisine', [e('verreEau', 50, 2.6)]], ['cuisine', [e('vapeur', 50, 2.2, {}, 150)]]],
-  'Gaz → liquide : c\'est…': ['maison', [e('fenetre', 50, 2.2), e('gouttes', 50, 1.6, {}, 110)]],
+  'Le passage de l\'état solide à l\'état liquide s\'appelle…': [['neige', [e('glacon', 50, 2.6)]], ['jardin', [e('flaque', 50, 1.4)]]],
+  'Le passage de l\'état liquide à l\'état solide s\'appelle…': [['jardin', [e('flaque', 50, 1.4)]], ['neige', [e('lacGele', 50, 1.2)]]],
+  'Le passage de l\'état liquide à l\'état gazeux s\'appelle…': [['cuisine', [e('verreEau', 50, 2.6)]], ['cuisine', [e('vapeur', 50, 2.2, {}, 150)]]],
+  'Le passage de l\'état gazeux à l\'état liquide s\'appelle…': ['maison', [e('fenetre', 50, 2.2), e('gouttes', 50, 1.6, {}, 110)]],
   'La glace fond (et l\'eau gèle) à…': ['neige', [e('glacon', 40, 2.4), e('thermo', 75, 1.8, {}, 200)]],
   'L\'eau bout à…': ['cuisine', [e('casserole', 45, 3), e('vapeur', 45, 1.8, {}, 120), e('thermo', 85, 1.6, {}, 200)]],
   'On mesure la température avec…': ['maison', [e('leo', 50, 1.6)]],
@@ -5754,6 +5758,66 @@ const SAVANTS = [
   "texte": "Je m'appelle Anders Celsius. Je suis né en Suède, à Uppsala, en 1701. [image: https://upload.wikimedia.org/wikipedia/commons/3/32/UppsalaCelsiusObservatory_Busser.jpg | L'observatoire de Celsius, à Uppsala, gravure ancienne | 5] Je suis devenu professeur d'astronomie dans ma ville, et j'y ai fait construire un observatoire pour regarder les étoiles. [image: https://upload.wikimedia.org/wikipedia/commons/a/ac/Maupertuis_map.jpg | La carte de l'expédition en Laponie, à laquelle Celsius a participé | enchaîné 10] Je suis parti avec des savants français tout au nord de la Suède, en Laponie, pour mesurer la forme de la Terre. Nous avons montré qu'elle est un peu aplatie aux pôles. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Melting_ice_thermometer.jpg/1280px-Melting_ice_thermometer.jpg | Un thermomètre dans de la glace qui fond : il indique zéro degré | enchaîné 10] En 1742, j'ai proposé une façon simple de mesurer la température. J'ai choisi deux repères faciles à retrouver : la glace qui fond, et l'eau qui bout. Entre les deux, j'ai partagé le thermomètre en cent petits degrés. [image: https://upload.wikimedia.org/wikipedia/commons/8/8e/Water_boiling_in_a_pot_on_a_stove.jpg | De l'eau qui bout dans une casserole : cent degrés | enchaîné 10] Dans mon échelle, l'eau qui bout était à zéro, et la glace à cent ! Après ma mort, d'autres savants l'ont retournée. Aujourd'hui, la glace fond à zéro degré, et l'eau bout à cent degrés. Je suis mort à Uppsala en 1744. Quand on dit qu'il fait vingt degrés, on parle en degrés Celsius. [retour | 5]"
  },
  {
+  "niveau": "CE1 – CE2",
+  "nom": "Le moulin à vent",
+  "dates": "du Moyen Âge à aujourd'hui",
+  "domaine": "Énergie : la force du vent",
+  "retenir": "Le moulin à vent transformait la force du vent pour moudre le blé ; l'éolienne la transforme en électricité.",
+  "voix": "homme",
+  "id": "moulin",
+  "partie": "matiere",
+  "apres": "ce-mouv",
+  "titre": "Du moulin à l'éolienne",
+  "questions": [
+   {
+    "q": "Autrefois, à quoi servait le moulin à vent ?",
+    "r": "à écraser le blé pour faire de la farine",
+    "f": [
+     "à fabriquer de l'électricité",
+     "à pomper du pétrole"
+    ],
+    "e": "La meule du moulin écrasait le <strong>blé</strong> pour faire de la <strong>farine</strong>."
+   },
+   {
+    "q": "Qu'est-ce qui fait tourner les ailes du moulin et les pales de l'éolienne ?",
+    "r": "le vent",
+    "f": [
+     "l'eau",
+     "un moteur"
+    ],
+    "e": "C'est la force du <strong>vent</strong> qui les fait tourner."
+   },
+   {
+    "q": "Que produit une éolienne ?",
+    "r": "de l'électricité",
+    "f": [
+     "de la farine",
+     "de l'essence"
+    ],
+    "e": "Une éolienne transforme la force du vent en <strong>électricité</strong>."
+   },
+   {
+    "q": "Pourquoi dit-on que le vent est une énergie renouvelable ?",
+    "r": "parce qu'il ne s'épuise jamais",
+    "f": [
+     "parce qu'il coûte cher",
+     "parce qu'il fait de la fumée"
+    ],
+    "e": "Le vent revient toujours : c'est une énergie <strong>renouvelable</strong>, qui ne s'épuise pas."
+   }
+  ],
+  "cours": [
+   1,
+   2
+  ],
+  "portrait": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/MoulinHauville.jpg/1280px-MoulinHauville.jpg",
+   "leg": "Le moulin de pierre d'Hauville, en Normandie"
+  },
+  "texte": "Je suis le moulin à vent. Depuis des siècles, je transforme la force du vent en mouvement. Aujourd'hui, je suis devenu éolienne. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/MoulinHauville.jpg/1280px-MoulinHauville.jpg | Le moulin de pierre d'Hauville, en Normandie | 5] Au Moyen Âge, des moines m'ont construit en pierre, en Normandie, sur une colline où le vent souffle fort. Le vent poussait mes grandes ailes de toile, et je me mettais à tourner. [image: https://upload.wikimedia.org/wikipedia/commons/4/4c/Sch%C3%A9ma_fonctionnel_du_moulin_%C3%A0_vent.jpg | L'intérieur d'un moulin à vent : les ailes font tourner la meule | enchaîné 10] À l'intérieur, mes ailes faisaient tourner un axe, puis des roues dentées, puis une grosse meule de pierre. La meule écrasait les grains de blé pour faire de la farine. Avec la farine, le boulanger faisait le pain. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Constable_-_A_windmill_and_a_flock_of_sheep%2C_173-1888.jpg/1280px-Constable_-_A_windmill_and_a_flock_of_sheep%2C_173-1888.jpg | John Constable, Un moulin à vent et un troupeau de moutons | enchaîné 10] J'étais partout dans les campagnes, et les peintres m'ont souvent représenté, comme l'Anglais John Constable. Mais quand le vent ne soufflait pas, le meunier devait attendre. [image: https://upload.wikimedia.org/wikipedia/commons/5/55/Wind_turbine_1888_Charles_Brush.jpg | L'éolienne de Charles Brush, à Cleveland, aux États-Unis | enchaîné 10] En 1888, aux États-Unis, l'inventeur Charles Brush a eu une idée : mes ailes n'ont plus tourné une meule, mais une machine qui fabrique de l'électricité. Grâce au vent, il a éclairé toute sa maison. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Clamanges_-_Parc_eolien.JPG/1280px-Clamanges_-_Parc_eolien.JPG | Des éoliennes à Clamanges, dans la Marne | enchaîné 10] Aujourd'hui, je suis une éolienne. Je suis très haute, en métal, et j'ai trois longues pales. Quand le vent les fait tourner, je produis de l'électricité, sans fumée. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Parc_%C3%A9olien_en_mer_de_Saint-Nazaire.jpg/1280px-Parc_%C3%A9olien_en_mer_de_Saint-Nazaire.jpg | Le parc éolien en mer de Saint-Nazaire | enchaîné 10] On m'installe même en mer, où le vent souffle plus fort et plus souvent. Depuis 2022, au large de Saint-Nazaire, quatre-vingts éoliennes comme moi tournent dans la mer. Le vent est une énergie renouvelable : il ne s'épuise jamais. [retour | 5]",
+  "invention": true
+ },
+ {
   "niveau": "CM1 – CM2",
   "nom": "Nicolas Copernic",
   "dates": "1473 – 1543",
@@ -7648,7 +7712,7 @@ function diapoEntreeParcours(sav) {
     QUIZ[cle] = sav.flatMap((s) => s.questions);
     NOTION_QUIZ[cle] = 'Culture : les savants et leurs inventions';
     const n = Math.min(12, QUIZ[cle].length);
-    const avecReal = sav.some((s) => (s.realisations || []).some((r) => r.texte));
+    const avecReal = sav.some((s) => s.invention || (s.realisations || []).some((r) => r.texte));   /* « invention » : un film qui n'est pas un savant (le moulin) */
     const noms = sav.map((s) => s.nom.replace(/ \(.*\)$/, ''));
     const liste = `${noms.slice(0, -1).join(', ')} et ${noms[noms.length - 1]}`;
     const e = {
