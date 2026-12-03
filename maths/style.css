@@ -1,4 +1,4 @@
-/* MNEMOMATHS v28 — feuille de style */
+/* MNEMOMATHS v29 — feuille de style */
 /* ============================================================
    MNEMOGRAM — feuille de style
    Reprend l'interface de Mnemart (ambiance de base « Salon Renoir » : beige / bronze),
@@ -1152,3 +1152,8 @@ body.lefty .quiz-grid > * { direction:ltr; }
 
 /* le texte des diaporamas est justifié des deux côtés (3 déc. 2026) */
 .diapo-texte { text-align:justify; }
+
+/* le calcul mental (3 déc. 2026) : les touches d'opération sont là, mais grisées ; allumées quand la calculette vient aider */
+.mm-clavier .mm-touche.eteinte { opacity:.3; cursor:not-allowed; filter:grayscale(1); }
+.mm-clavier .mm-touche.allumee { box-shadow:0 0 0 3px #e8c66a; animation:calc-allume 1.2s ease-in-out 3; }
+@keyframes calc-allume { 50% { box-shadow:0 0 0 6px rgba(232,198,106,.35); } }

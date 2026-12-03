@@ -1,4 +1,4 @@
-/* MNEMOMATHS v28 — app.js (assemblé) */
+/* MNEMOMATHS v29 — app.js (assemblé) */
 /* ============================================================
    MNEMOMATHS — programme de l'application
    Les mathématiques à travers la mémoire, du CE1 à la 3e.
@@ -32,8 +32,11 @@
    v28 : dans la case du savant, l'ordre des boutons est : le diaporama, la réalisation, puis les questions
    (elles portent sur les deux films ; à la fin du 1er film, on propose d'abord la réalisation)
    v28 : guillemets et ? ! : ; insécables partout (un « ne reste plus seul en bout de ligne) ;
-   le texte des diaporamas est justifié */
-const APP_VERSION = 'v28';
+   le texte des diaporamas est justifié
+   v29 : calcul mental : dans les exercices du CE et ceux de « Nombres et calculs », les touches + − × ÷ = sont grisées ;
+   après deux mauvaises réponses de tête, la calculette s'allume le temps d'une question (« Utilise la calculette… ») ;
+   « Comparer les nombres » (CE) posait des questions de vitesse : son générateur était écrasé par celui de 4e – 3e */
+const APP_VERSION = 'v29';
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
    v6 : les exercices et les quiz de cours du 6e – 5e (relatifs, calcul littéral, π, statistiques, probabilités, symétrie centrale…).
@@ -629,13 +632,13 @@ const PARCOURS = {
       consigne: `Événement contraire, deux épreuves (pièces, dés, tirages avec ou sans remise) : pense à l\'arbre et multiplie le long des branches. ${regle}` },
     { jeu: '43-stat', gen: 'stat43', titre: 'Médiane, étendue et moyenne pondérée', classes: ['43'],
       consigne: `Range les valeurs pour trouver la médiane, calcule l\'étendue et la moyenne avec des coefficients. ${regle}` },
-    { jeu: '43-comp', gen: 'comp', titre: 'Les grandeurs composées : vitesse, débit, masse volumique', classes: ['43'],
+    { jeu: '43-comp', gen: 'comp43', titre: 'Les grandeurs composées : vitesse, débit, masse volumique', classes: ['43'],
       consigne: `Vitesse = distance ÷ durée (la durée en heures !), conversions entre km/h et m/s, débit et masse volumique. ${regle}` },
     { jeu: '43-vol', gen: 'vol43', titre: 'Volumes de la pyramide, du cône et de la boule', classes: ['43'],
       consigne: `Pyramide et cône : un tiers de la base × la hauteur. Boule : 4/3 × π × r³. Prends π ≈ 3,14 et arrondis au dixième quand on te le demande. ${regle}` },
     { jeu: '43-pct', gen: 'pct43', titre: 'Les évolutions en pourcentage', classes: ['43'],
       consigne: `Le coefficient multiplicateur : augmenter de 20 %, c\'est multiplier par 1,2 ; baisser de 20 %, par 0,8. ${regle}` },
-    { jeu: '43-bilan-gr', mix: ['proba43', 'stat43', 'comp', 'vol43', 'pct43'], n: 12, titre: 'Tout sur les grandeurs et les mesures', classes: ['43'], bilan: true,
+    { jeu: '43-bilan-gr', mix: ['proba43', 'stat43', 'comp43', 'vol43', 'pct43'], n: 12, titre: 'Tout sur les grandeurs et les mesures', classes: ['43'], bilan: true,
       consigne: `<strong>Bilan</strong> : tout ce que tu as appris en 4e et en 3e sur les grandeurs, les statistiques et les probabilités, mélangé. ${regle}` },
     { jeu: '43-quiz-gr', quiz: '43-grandeurs', n: 12, titre: 'Quiz de cours : grandeurs et mesures', classes: ['43'], quizCours: true, consigne: `<strong>Quiz de cours</strong> : 12 questions tirées au hasard parmi les définitions, les propriétés et les formules à savoir par cœur. Ce sont toujours les mêmes questions qui reviennent : rejoue jusqu'à toutes les connaître ! ${regle}` },
   ],
@@ -2758,8 +2761,10 @@ GEN.proba43 = (p) => {
     explication: `Fréquence = ${k} ÷ ${n} = <strong>${fmtN(k / n)}</strong>. La probabilité théorique est 1/6 ≈ 0,17 : plus on fait de lancers, plus la fréquence se rapproche de la probabilité.` };
 };
 
-/* --- Grandeurs composées : vitesse, débit, masse volumique --- */
-GEN.comp = (p) => {
+/* --- Grandeurs composées : vitesse, débit, masse volumique ---
+   3 déc. 2026 : s'appelait GEN.comp, comme « Comparer les nombres » du CE ; il écrasait celui du CE,
+   qui posait donc des questions de vitesse. Il a maintenant son propre nom. */
+GEN.comp43 = (p) => {
   const notion = 'Les grandeurs composées';
   const type = pick(p < 0.4 ? [0, 1, 2] : [0, 1, 2, 3, 4]);
   if (type === 0) {
@@ -3457,7 +3462,7 @@ const scoreLabel = (n) => `${fmtPts(n)} bonne${n > 1 ? 's' : ''} réponse${n > 1
 function startGame() {
   if (!currentGame) return;
   game.questions = fabriqueQuestions(currentGame);
-  game.index = 0; game.score = 0; game.fini = false; game.erreurs = []; game.parNotion = {};
+  game.index = 0; game.score = 0; game.fini = false; game.ratesTete = 0; game.calcAide = null; game.erreurs = []; game.parNotion = {};
   showPanel('natures');
   $('nat-ready-screen').classList.add('hidden');
   $('nat-quiz-grid').classList.remove('hidden');
@@ -3486,10 +3491,15 @@ function showQuestion() {
   const z = $('mm-zone');
   if (q.saisie) {
     const calc = !sansCalculatrice(q);   /* v14 : la petite calculatrice ; v22 : partout, même pour écrire une heure (la touche « h » y est) */
+    /* 3 déc. 2026 : calcul mental (voir x-calculette.js) : touches d'opération grisées, sauf si la calculette a été allumée pour aider */
+    if (typeof game.calcAide === 'number' && game.calcAide !== game.index) game.calcAide = null;
+    const aideOuverte = calc && calculMental(q) && game.calcAide === 'prochaine';
+    if (aideOuverte) game.calcAide = game.index;
+    const eteinte = calc && calcEteinte(q);
     z.innerHTML = `<form class="mm-saisie" id="mm-form" autocomplete="off"><input id="mm-input" name="mm-reponse-calcul" type="text" inputmode="${q.saisie.h || q.saisie.neg ? 'text' : 'decimal'}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" aria-label="Ta réponse" placeholder="${q.saisie.h ? '15 h 45' : '?'}" />${q.saisie.unite ? `<span class="mm-unite">${q.saisie.unite}</span>` : ''}</form>
       <p id="mm-indice" class="mm-indice hidden" aria-live="polite"></p>
       ${calc ? '<p id="mm-calcul" class="mm-calcul hidden" aria-live="polite"></p>' : ''}
-      <div class="mm-clavier${calc ? ' calc' : (q.saisie.h || q.saisie.neg ? ' avec-h' : '')}">${(calc ? touchesCalculatrice : touchesClavier)(q.saisie.h, q.saisie.neg).map((t) => `<button type="button" class="mm-touche${/^[+−×÷]$/.test(t) && calc ? ' op' : ''}${t === '=' ? ' egal' : ''}" data-t="${t}"${t === '=' ? ` style="grid-column:span ${3 - (q.saisie.neg ? 1 : 0) - (q.saisie.h ? 1 : 0)}"` : ''}>${t}</button>`).join('')}</div>
+      <div class="mm-clavier${calc ? ' calc' : (q.saisie.h || q.saisie.neg ? ' avec-h' : '')}">${(calc ? touchesCalculatrice : touchesClavier)(q.saisie.h, q.saisie.neg).map((t) => `<button type="button" class="mm-touche${/^[+−×÷]$/.test(t) && calc ? ' op' : ''}${t === '=' ? ' egal' : ''}${eteinte && /^[+−×÷=]$/.test(t) ? ' eteinte' : ''}${aideOuverte && /^[+−×÷=]$/.test(t) ? ' allumee' : ''}" data-t="${t}"${eteinte && /^[+−×÷=]$/.test(t) ? ' disabled title="Calcul mental : calcule dans ta tête"' : ''}${t === '=' ? ` style="grid-column:span ${3 - (q.saisie.neg ? 1 : 0) - (q.saisie.h ? 1 : 0)}"` : ''}>${t}</button>`).join('')}</div>
       <button type="button" class="primary-button mm-valider" id="mm-valider">Valider ✓</button>`;
     const inp = $('mm-input');
     z.querySelectorAll('.mm-touche').forEach((b) => b.addEventListener('click', () => {
@@ -3517,6 +3527,7 @@ function showQuestion() {
     setTimeout(nettoie, 300);
     $('mm-valider').addEventListener('click', valideSaisie);
     if (window.matchMedia('(hover:hover)').matches) setTimeout(() => inp.focus(), 50);
+    if (aideOuverte) montreIndice(CALC_AIDE);
   } else {
     z.innerHTML = `<p id="mm-indice" class="mm-indice hidden" aria-live="polite"></p><div class="nature-buttons mm-choix${q.choix.length > 3 && q.choix.every((c) => c.html.length < 40) ? ' deux' : ''}">${q.choix.map((c) => `<button type="button" class="nature-button" data-v="${String(c.v).replace(/"/g, '&quot;')}">${c.html}</button>`).join('')}</div>`;
     z.querySelectorAll('.nature-button').forEach((b) => b.addEventListener('click', () => valideChoix(b.dataset.v, b)));
@@ -3527,6 +3538,8 @@ function montreIndice(t) { const el = $('mm-indice'); if (!el) return; el.innerH
 function valideSaisie() {
   if (game.repondu || game.fini) return;
   const q = game.questions[game.index], inp = $('mm-input');
+  const mental = !sansCalculatrice(q) && calcEteinte(q);
+  if (mental && contientOperation(inp.value)) { montreIndice('C\'est du <strong>calcul mental</strong> : calcule dans ta tête, et écris seulement le résultat.'); return; }
   if (q.saisie && !sansCalculatrice(q) && contientOperation(inp.value)) faisLeCalcul(inp);   /* v14 : un calcul dans la case est d'abord calculé */
   const brut = inp.value.trim();
   if (!brut) { montreIndice('Écris d\'abord ta réponse.'); return; }
@@ -3535,11 +3548,17 @@ function valideSaisie() {
   /* v6 : q.saisie.tol = l'écart permis (pour les calculs avec π arrondis) */
   const juste = Math.abs(val - q.saisie.bonne) <= (q.saisie.tol || 1e-9);
   const montre = (v) => (q.saisie.type === 'minutes' ? fmtHeure(v) : fmtN(v));
-  if (juste) { inp.value = montre(val); repondu(true); return; }
+  if (juste) { if (mental) game.ratesTete = 0; inp.value = montre(val); repondu(true); return; }
   erreur(montre(val));
   inp.classList.remove('secoue'); void inp.offsetWidth; inp.classList.add('secoue');
   if (game.essais >= 2) { inp.value = montre(q.saisie.bonne); inp.classList.add('montree'); repondu(false); }
   else { montreIndice(`Ce n'est pas <strong>${montre(val)}</strong>${q.saisie.unite ? ` ${q.saisie.unite}` : ''}. Réfléchis encore, et réessaie !`); inp.select(); }
+  /* 3 déc. 2026 : deux mauvaises réponses de tête → la calculette s'allume (tout de suite si la question est encore ouverte,
+     sinon pour la question suivante), le temps d'une question */
+  if (mental) {
+    game.ratesTete = (game.ratesTete || 0) + 1;
+    if (game.ratesTete >= 2) { game.ratesTete = 0; if (game.repondu) game.calcAide = 'prochaine'; else allumeCalculette(true); }
+  }
 }
 function valideChoix(v, btn) {
   if (game.repondu || game.fini) return;
@@ -4680,6 +4699,30 @@ function touchesCalculatrice(h, neg) {
    la calculatrice est désormais partout, y compris dans « Nombres et calculs ». La liste des exercices sans calculatrice reste
    possible, mais elle est vide. */
 const CALC_EXERCICES_SANS = new Set();
+/* 3 déc. 2026 (retour Stéphane) : le CALCUL MENTAL. La calculette reste affichée partout, mais dans les exercices où
+   l'on calcule de tête, ses touches d'opération (+ − × ÷ =) sont grisées : sinon, c'est trop simple.
+   Ce sont tous les exercices du CE, et ceux de « Nombres et calculs » à tous les niveaux (bilans compris).
+   Après deux mauvaises réponses de tête, la calculette s'allume, le temps d'une question :
+   « Utilise la calculette, tu vas peut-être mieux comprendre. » Puis elle s'éteint de nouveau. */
+let CALC_MENTAL = null;
+function calculMental(q) {
+  if (!CALC_MENTAL) {
+    CALC_MENTAL = new Set();
+    if (PARCOURS.nombres) Object.keys(PARCOURS).forEach((partie) => (PARCOURS[partie] || []).forEach((e) => {
+      if (partie === 'nombres' || (e.classes || []).includes('ce')) (e.mix || (e.gen ? [e.gen] : [])).forEach((g) => CALC_MENTAL.add(g));
+    }));
+  }
+  return !!q && CALC_MENTAL.has(q.gen);
+}
+const CALC_AIDE = '🧮 Utilise la calculette, tu vas peut-être mieux comprendre.';
+/* la calculette est-elle éteinte pour cette question ? */
+const calcEteinte = (q) => calculMental(q) && game.calcAide !== game.index;
+function allumeCalculette(dire) {
+  document.querySelectorAll('#mm-zone .mm-touche.eteinte').forEach((b) => { b.disabled = false; b.classList.remove('eteinte'); b.classList.add('allumee'); });
+  game.calcAide = game.index;
+  montreIndice(CALC_AIDE);
+  if (dire && volumeLevel) speak(voixMaths(CALC_AIDE.replace('🧮 ', '')), 'femme', 'phrase');
+}
 /* ------------------------------------------------------------
    LES DIAPORAMAS DES SAVANTS — la liste (MNEMOMATHS)
    Chaque savant : niveau, nom, dates, domaine, l'essentiel à retenir (liste validée par Stéphane le 2 décembre 2026).
