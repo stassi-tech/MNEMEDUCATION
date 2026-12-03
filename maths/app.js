@@ -1,4 +1,4 @@
-/* MNEMOMATHS v34 — app.js (assemblé) */
+/* MNEMOMATHS v35 — app.js (assemblé) */
 /* ============================================================
    MNEMOMATHS — programme de l'application
    Les mathématiques à travers la mémoire, du CE1 à la 3e.
@@ -45,8 +45,10 @@
    v33 : tables à voix haute : un raté de la reconnaissance vocale (« network », fréquent sur ordinateur) ne bloque plus,
    le micro se rouvre tout seul ; bouton 🔄 Recommencer, et « ▶ Reprendre où j'en étais » quand ça bloque vraiment
    v34 : tables à voix haute, « Je répète » : on dit toute la ligne (« 2 fois 3 égale 6 ») et le micro écoute en continu,
-   comme dans « Je récite » ; un nombre dit seul et déformé (« si » pour six, « dis » pour dix, « oui » pour huit) est compris */
-const APP_VERSION = 'v34';
+   comme dans « Je récite » ; un nombre dit seul et déformé (« si » pour six, « dis » pour dix, « oui » pour huit) est compris
+   v35 : « Bilan » et « Quiz » sans numéro quand il n'y en a qu'un ; quiz de culture (Quiz 2) sur les films de chaque page ;
+   « Savoir ses tables par cœur 🎤 » passe des exercices au Bilan 2 (CE et CM) */
+const APP_VERSION = 'v35';
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
    v6 : les exercices et les quiz de cours du 6e – 5e (relatifs, calcul littéral, π, statistiques, probabilités, symétrie centrale…).
@@ -539,8 +541,6 @@ const PARCOURS = {
       consigne: `Calcule des additions et des soustractions, d'abord de tête, puis en posant l'opération (sur ton ardoise ou sur une feuille). Après chaque réponse, tu verras comment faire le calcul. ${regle}` },
     { jeu: 'ce-tables', gen: 'tables', titre: 'Les tables de multiplication', classes: ['ce'],
       consigne: `Des questions sur les tables de multiplication, à savoir <strong>par cœur</strong> : d'abord les tables de 2, 3, 4 et 5 (CE1), puis celles de 6, 7, 8 et 9 (CE2). Après chaque réponse, une astuce t'aide à t'en souvenir. ${regle}` },
-    /* 3 déc. 2026 : dire les tables à voix haute, au micro (voir x-tables-orales.js) */
-    { jeu: 'ce-tables-dire', oral: true, titre: 'Dire les tables à voix haute 🎤', classes: ['ce', 'cm'] },
     { jeu: 'ce-mult', gen: 'mult', titre: 'Multiplier et partager', classes: ['ce'],
       consigne: `Multiplie par 10 et par 100, cherche le double et la moitié, calcule des multiplications posées, et partage en parts égales. ${regle}` },
     { jeu: 'ce-frac', gen: 'frac', titre: 'Les fractions', classes: ['ce'],
@@ -593,6 +593,9 @@ const PARCOURS = {
     { jeu: '43-bilan-nb', mix: ['mul43', 'puis', 'dev', 'equ', 'arith', 'fonc'], n: 12, titre: 'Tout sur les nombres et les calculs', classes: ['43'], bilan: true,
       consigne: `<strong>Bilan</strong> : tout ce que tu as appris en 4e et en 3e sur les nombres et les calculs, mélangé. ${regle}` },
     { jeu: '43-quiz-nb', quiz: '43-nombres', n: 12, titre: 'Quiz de cours : nombres et calculs', classes: ['43'], quizCours: true, consigne: `<strong>Quiz de cours</strong> : 12 questions tirées au hasard parmi les définitions, les propriétés et les formules à savoir par cœur. Ce sont toujours les mêmes questions qui reviennent : rejoue jusqu'à toutes les connaître ! ${regle}` },
+    /* 3 déc. 2026 : dire les tables à voix haute, au micro (voir x-tables-orales.js) ; d'abord un exercice, puis, à la
+       demande de Stéphane, un bilan (« c'est plus qu'un exercice ») : Bilan 2 au CE et au CM */
+    { jeu: 'ce-tables-dire', oral: true, bilan: true, titre: 'Savoir ses tables par cœur 🎤 : les dire à voix haute', classes: ['ce', 'cm'] },
   ],
   grandeurs: [
     { jeu: 'ce-heure', gen: 'heure', titre: 'Lire l\'heure', classes: ['ce'],
@@ -3370,12 +3373,17 @@ function dessinePortail() {
     const L = [...L0.filter(({ e }) => !e.bilan && !e.avenir && !e.quizCours), ...L0.filter(({ e }) => e.bilan), ...L0.filter(({ e }) => e.quizCours), ...L0.filter(({ e }) => e.avenir)];
     const nEx = L.filter(({ e }) => !e.bilan && !e.avenir && !e.quizCours && !e.savant).length, premierBilan = L.findIndex(({ e }) => e.bilan), premierQuiz = L.findIndex(({ e }) => e.quizCours), premierAvenir = L.findIndex(({ e }) => e.avenir);
     let nq = 0;
+    const nBilans = L.filter(({ e }) => e.bilan).length, nQuiz = L.filter(({ e }) => e.quizCours).length;
     const titreEx = nEx ? `<p class="home-etape"><strong>Apprendre pas à pas</strong> : ${nEx} exercices, une notion à la fois, avec des questions de plus en plus difficiles. Les questions changent à chaque partie.</p>` : '';
-    const titreBilan = '<p class="home-etape"><strong>Faire le bilan</strong> : toutes les notions de la partie, mélangées.</p>';
-    const titreQuiz = '<p class="home-etape"><strong>Retenir le cours</strong> : les questions de cours à savoir par cœur. Ce sont toujours les mêmes qui reviennent.</p>';
+    const avecTables = L.some(({ e }) => e.oral), avecCulture = L.some(({ e }) => e.culture);
+    const titreBilan = `<p class="home-etape"><strong>Faire le bilan</strong> : toutes les notions de la partie, mélangées${avecTables ? ', et les tables à savoir par cœur' : ''}.</p>`;
+    const titreQuiz = avecCulture
+      ? '<p class="home-etape"><strong>Retenir</strong> : le quiz de cours (les questions à savoir par cœur, toujours les mêmes) et le quiz de culture (les savants et les inventions des films de cette page).</p>'
+      : '<p class="home-etape"><strong>Retenir le cours</strong> : les questions de cours à savoir par cœur. Ce sont toujours les mêmes qui reviennent.</p>';
     const titreAvenir = '<p class="home-etape"><strong>Bientôt</strong> : les exercices prévus par le programme, qui arrivent.</p>';
     document.querySelector(`[data-liste="${partie}"]`).innerHTML = titreEx + L.map(({ e, k }, idx) => {
-      const nom = e.bilan ? `Bilan ${++nb}` : e.quizCours ? `Quiz ${++nq}` : e.avenir || e.savant ? '' : `Exercice ${++n}`;
+      /* 3 déc. 2026 : « Bilan » et « Quiz » tout court quand il n'y en a qu'un ; numérotés quand il y en a plusieurs */
+      const nom = e.bilan ? (nBilans > 1 ? `Bilan ${++nb}` : 'Bilan') : e.quizCours ? (nQuiz > 1 ? `Quiz ${++nq}` : 'Quiz') : e.avenir || e.savant ? '' : `Exercice ${++n}`;
       const avant = (idx === premierBilan ? titreBilan : '') + (idx === premierQuiz ? titreQuiz : '') + (idx === premierAvenir ? titreAvenir : '');
       /* le diaporama d'un savant, glissé après l'exercice qui lui correspond (voir x-parcours-savants.js) */
       if (e.savant) return avant + diapoCaseAccueil(e, partie, k);
@@ -7171,11 +7179,37 @@ function diapoEntreeParcours(sav) {
     if (cours && s.cours) s.cours.forEach((i) => { if (s.questions[i]) cours.push(s.questions[i]); });
   });
 })();
+/* 3 déc. 2026 (idée de Stéphane) : le QUIZ DE CULTURE. Après le quiz de cours de chaque page (un niveau, un domaine),
+   un quiz qui reprend les questions de tous les films de la page : les savants et leurs réalisations. Il vient en
+   « Quiz 2 », après le quiz de cours, et seulement s'il y a au moins deux films sur la page. */
+(function () {
+  if (typeof CLASSES === 'undefined') return;
+  Object.keys(PARCOURS).forEach((partie) => CLASSES.forEach((C) => {
+    const L = PARCOURS[partie];
+    const sav = L.filter((e) => e.savant && e.classes.includes(C.id)).map((e) => diapoSavant(e.savant)).filter((s) => s && s.questions && s.questions.length);
+    if (sav.length < 2) return;
+    const cle = `cult-${C.id}-${partie}`;
+    QUIZ[cle] = sav.flatMap((s) => s.questions);
+    NOTION_QUIZ[cle] = 'Culture : les savants et leurs inventions';
+    const n = Math.min(12, QUIZ[cle].length);
+    const avecReal = sav.some((s) => (s.realisations || []).some((r) => r.texte));
+    const noms = sav.map((s) => s.nom.replace(/ \(.*\)$/, ''));
+    const liste = `${noms.slice(0, -1).join(', ')} et ${noms[noms.length - 1]}`;
+    const e = {
+      jeu: `${C.id}-cult-${partie}`, quiz: cle, n, classes: [C.id], quizCours: true, culture: true,
+      titre: avecReal ? 'Quiz de culture : les savants et leurs inventions' : 'Quiz de culture : les savants',
+      consigne: `<strong>Quiz de culture</strong> : ${n} questions tirées au hasard parmi celles des ${sav.length} films de cette page (${esc(liste)}). Si tu as un doute, revois d'abord les films (bouton 🎬). Si tu te trompes, tu as droit à un deuxième essai. Chaque bonne réponse du premier coup vaut 1 point.`,
+    };
+    let k = -1; L.forEach((x, i) => { if (x.quizCours && !x.culture && x.classes.includes(C.id)) k = i; });
+    if (k >= 0) L.splice(k + 1, 0, e); else L.push(e);
+  }));
+})();
 /* l'étiquette au-dessus de la question : « Question sur le diaporama » plutôt que « Question de cours » */
 const diapoQuestionsQuiz0 = questionsQuiz;
 questionsQuiz = function (cle, n) {
   const L = diapoQuestionsQuiz0(cle, n);
   if (String(cle).startsWith('sav-')) L.forEach((q) => { q.enonce = q.enonce.replace('>Question de cours<', '>Question sur le diaporama<'); });
+  if (String(cle).startsWith('cult-')) L.forEach((q) => { q.enonce = q.enonce.replace('>Question de cours<', '>Question de culture<'); });
   return L;
 };
 /* la case de l'accueil : 🎬 Diaporama (le film), 🏗 la réalisation (le 2e film), puis ❓ Questions :

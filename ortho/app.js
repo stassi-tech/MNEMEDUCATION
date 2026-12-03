@@ -1,4 +1,4 @@
-/* MNEMORTHO v34 — app.js (assemblé) */
+/* MNEMORTHO v35 — app.js (assemblé) */
 /* ============================================================
    MNEMORTHO — programme de l'application
    L'orthographe à travers la mémoire, du CE1 à la 3e.
@@ -71,8 +71,9 @@
    v33 : guillemets et ? ! : ; insécables partout (un « ne reste plus seul en bout de ligne) ;
    le texte des diaporamas est justifié
    v34 : bouton 🏫 « En classe : sans compte, sans risque » dans le bandeau (aussi visible sur téléphone) : ce que l'ordinateur garde,
-   ce qui n'est gardé nulle part, la règle pour l'enseignant (ne pas se connecter sur les ordinateurs de la classe), et quoi dire aux enfants */
-const APP_VERSION = 'v34';
+   ce qui n'est gardé nulle part, la règle pour l'enseignant (ne pas se connecter sur les ordinateurs de la classe), et quoi dire aux enfants
+   v35 : « Bilan » et « Quiz » sans numéro quand il n'y en a qu'un */
+const APP_VERSION = 'v35';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -6434,12 +6435,17 @@ function dessinePortail() {
     const L = [...L0.filter(({ e }) => !e.bilan && !e.avenir && !e.quizCours), ...L0.filter(({ e }) => e.bilan), ...L0.filter(({ e }) => e.quizCours), ...L0.filter(({ e }) => e.avenir)];
     const nEx = L.filter(({ e }) => !e.bilan && !e.avenir && !e.quizCours && !e.savant).length, premierBilan = L.findIndex(({ e }) => e.bilan), premierQuiz = L.findIndex(({ e }) => e.quizCours), premierAvenir = L.findIndex(({ e }) => e.avenir);
     let nq = 0;
+    const nBilans = L.filter(({ e }) => e.bilan).length, nQuiz = L.filter(({ e }) => e.quizCours).length;
     const titreEx = nEx ? `<p class="home-etape"><strong>Apprendre pas à pas</strong> : ${nEx} exercices, une notion à la fois, avec des questions de plus en plus difficiles. Les questions changent à chaque partie.</p>` : '';
-    const titreBilan = '<p class="home-etape"><strong>Faire le bilan</strong> : toutes les notions de la partie, mélangées.</p>';
-    const titreQuiz = '<p class="home-etape"><strong>Retenir le cours</strong> : les questions de cours à savoir par cœur. Ce sont toujours les mêmes qui reviennent.</p>';
+    const avecTables = L.some(({ e }) => e.oral), avecCulture = L.some(({ e }) => e.culture);
+    const titreBilan = `<p class="home-etape"><strong>Faire le bilan</strong> : toutes les notions de la partie, mélangées${avecTables ? ', et les tables à savoir par cœur' : ''}.</p>`;
+    const titreQuiz = avecCulture
+      ? '<p class="home-etape"><strong>Retenir</strong> : le quiz de cours (les questions à savoir par cœur, toujours les mêmes) et le quiz de culture (les savants et les inventions des films de cette page).</p>'
+      : '<p class="home-etape"><strong>Retenir le cours</strong> : les questions de cours à savoir par cœur. Ce sont toujours les mêmes qui reviennent.</p>';
     const titreAvenir = '<p class="home-etape"><strong>Bientôt</strong> : les exercices prévus par le programme, qui arrivent.</p>';
     document.querySelector(`[data-liste="${partie}"]`).innerHTML = titreEx + L.map(({ e, k }, idx) => {
-      const nom = e.bilan ? `Bilan ${++nb}` : e.quizCours ? `Quiz ${++nq}` : e.avenir || e.savant ? '' : `Exercice ${++n}`;
+      /* 3 déc. 2026 : « Bilan » et « Quiz » tout court quand il n'y en a qu'un ; numérotés quand il y en a plusieurs */
+      const nom = e.bilan ? (nBilans > 1 ? `Bilan ${++nb}` : 'Bilan') : e.quizCours ? (nQuiz > 1 ? `Quiz ${++nq}` : 'Quiz') : e.avenir || e.savant ? '' : `Exercice ${++n}`;
       const avant = (idx === premierBilan ? titreBilan : '') + (idx === premierQuiz ? titreQuiz : '') + (idx === premierAvenir ? titreAvenir : '');
       /* le diaporama d'un savant, glissé après l'exercice qui lui correspond (voir x-parcours-savants.js) */
       if (e.savant) return avant + diapoCaseAccueil(e, partie, k);
@@ -8838,11 +8844,37 @@ function diapoEntreeParcours(sav) {
     if (cours && s.cours) s.cours.forEach((i) => { if (s.questions[i]) cours.push(s.questions[i]); });
   });
 })();
+/* 3 déc. 2026 (idée de Stéphane) : le QUIZ DE CULTURE. Après le quiz de cours de chaque page (un niveau, un domaine),
+   un quiz qui reprend les questions de tous les films de la page : les savants et leurs réalisations. Il vient en
+   « Quiz 2 », après le quiz de cours, et seulement s'il y a au moins deux films sur la page. */
+(function () {
+  if (typeof CLASSES === 'undefined') return;
+  Object.keys(PARCOURS).forEach((partie) => CLASSES.forEach((C) => {
+    const L = PARCOURS[partie];
+    const sav = L.filter((e) => e.savant && e.classes.includes(C.id)).map((e) => diapoSavant(e.savant)).filter((s) => s && s.questions && s.questions.length);
+    if (sav.length < 2) return;
+    const cle = `cult-${C.id}-${partie}`;
+    QUIZ[cle] = sav.flatMap((s) => s.questions);
+    NOTION_QUIZ[cle] = 'Culture : les savants et leurs inventions';
+    const n = Math.min(12, QUIZ[cle].length);
+    const avecReal = sav.some((s) => (s.realisations || []).some((r) => r.texte));
+    const noms = sav.map((s) => s.nom.replace(/ \(.*\)$/, ''));
+    const liste = `${noms.slice(0, -1).join(', ')} et ${noms[noms.length - 1]}`;
+    const e = {
+      jeu: `${C.id}-cult-${partie}`, quiz: cle, n, classes: [C.id], quizCours: true, culture: true,
+      titre: avecReal ? 'Quiz de culture : les savants et leurs inventions' : 'Quiz de culture : les savants',
+      consigne: `<strong>Quiz de culture</strong> : ${n} questions tirées au hasard parmi celles des ${sav.length} films de cette page (${esc(liste)}). Si tu as un doute, revois d'abord les films (bouton 🎬). Si tu te trompes, tu as droit à un deuxième essai. Chaque bonne réponse du premier coup vaut 1 point.`,
+    };
+    let k = -1; L.forEach((x, i) => { if (x.quizCours && !x.culture && x.classes.includes(C.id)) k = i; });
+    if (k >= 0) L.splice(k + 1, 0, e); else L.push(e);
+  }));
+})();
 /* l'étiquette au-dessus de la question : « Question sur le diaporama » plutôt que « Question de cours » */
 const diapoQuestionsQuiz0 = questionsQuiz;
 questionsQuiz = function (cle, n) {
   const L = diapoQuestionsQuiz0(cle, n);
   if (String(cle).startsWith('sav-')) L.forEach((q) => { q.enonce = q.enonce.replace('>Question de cours<', '>Question sur le diaporama<'); });
+  if (String(cle).startsWith('cult-')) L.forEach((q) => { q.enonce = q.enonce.replace('>Question de cours<', '>Question de culture<'); });
   return L;
 };
 /* la case de l'accueil : 🎬 Diaporama (le film), 🏗 la réalisation (le 2e film), puis ❓ Questions :
