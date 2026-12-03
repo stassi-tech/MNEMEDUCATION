@@ -1,4 +1,4 @@
-/* MNEMOMATHS v32 — app.js (assemblé) */
+/* MNEMOMATHS v33 — app.js (assemblé) */
 /* ============================================================
    MNEMOMATHS — programme de l'application
    Les mathématiques à travers la mémoire, du CE1 à la 3e.
@@ -41,8 +41,10 @@
    v31 : « Dire les tables à voix haute 🎤 » (CE et CM) : j'écoute, je répète (la voix dit le début, l'enfant dit le résultat
    au micro), je récite tout seul (l'application suit, arrête à la première erreur et fait répéter la ligne)
    v32 : bouton 🏫 « En classe : sans compte, sans risque » dans le bandeau (aussi visible sur téléphone) : ce que l'ordinateur garde,
-   ce qui n'est gardé nulle part, la règle pour l'enseignant (ne pas se connecter sur les ordinateurs de la classe), et quoi dire aux enfants */
-const APP_VERSION = 'v32';
+   ce qui n'est gardé nulle part, la règle pour l'enseignant (ne pas se connecter sur les ordinateurs de la classe), et quoi dire aux enfants
+   v33 : tables à voix haute : un raté de la reconnaissance vocale (« network », fréquent sur ordinateur) ne bloque plus,
+   le micro se rouvre tout seul ; bouton 🔄 Recommencer, et « ▶ Reprendre où j'en étais » quand ça bloque vraiment */
+const APP_VERSION = 'v33';
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
    v6 : les exercices et les quiz de cours du 6e – 5e (relatifs, calcul littéral, π, statistiques, probabilités, symétrie centrale…).
@@ -7209,7 +7211,7 @@ showResults = function () {
 };
 dessinePortail();
 /* ============================================================
-   DIRE LES TABLES À VOIX HAUTE (MNEMOMATHS v31, 3 déc. 2026)
+   DIRE LES TABLES À VOIX HAUTE (MNEMOMATHS v31, 3 déc. 2026 ; v33 : ratés de connexion réessayés, 🔄 Recommencer)
    Retour de Stéphane : « les fameuses tables d'addition et de multiplication qu'on ne fait plus apprendre ;
    j'aimerais que les joueurs puissent les entendre et les répéter, et que l'application les arrête et les corrige ».
    Trois moments :
@@ -7320,12 +7322,21 @@ function toEcouteUneFois(jeton) {
     setTimeout(() => { if (!fini && jeton === TO.jeton) { try { r.stop(); } catch (e) {} } }, 9000);
   });
 }
+const TO_PASSAGER = ['network', 'aborted', 'start'];
+/* quand ça bloque : on coupe tout, on dit pourquoi, et on propose de reprendre ou de recommencer */
+function toBloque(texte, reprise) {
+  const mode = TO.mode;
+  toArrete(); TO.dernier = mode;
+  toMessage(`${texte}<span class="to-relance">${reprise && mode === 'recite' ? '<button type="button" class="to-choix" data-relance="reprendre">▶ Reprendre où j\'en étais</button>' : ''}<button type="button" class="to-choix" data-relance="recommencer">🔄 Recommencer</button></span>`, 'faux');
+}
 const TO_ERREURS = {
   'not-allowed': 'Le micro n\'est pas autorisé. Autorise-le dans le navigateur (le petit cadenas ou la caméra à côté de l\'adresse), puis recommence.',
   'service-not-allowed': 'Le micro n\'est pas autorisé dans ce navigateur. Essaie avec Chrome ou Safari.',
   absent: 'Ce navigateur ne sait pas écouter. Pour réciter au micro, ouvre le site avec <strong>Chrome</strong> (ou <strong>Safari</strong> sur iPhone et iPad).',
   'audio-capture': 'Je ne trouve pas de micro sur cet appareil.',
-  network: 'Pour écouter, le navigateur a besoin d\'internet. Vérifie la connexion.',
+  network: 'La reconnaissance vocale ne répond plus (elle passe par internet). Vérifie la connexion, puis reprends.',
+  aborted: 'Le micro s\'est arrêté.',
+  start: 'Le micro n\'a pas pu démarrer.',
 };
 
 /* --- 👂 J'écoute --- */
@@ -7350,9 +7361,10 @@ async function toRepete() {
   toArrete(); TO.actif = true; TO.mode = 'repete'; const j = TO.jeton;
   document.querySelector('.to-mode[data-mode="repete"]').classList.add('on');
   toDessine(); toCache(true); TO.fautes = 0; toEntendu('');
-  if (!RECO) { toMessage(TO_ERREURS.absent, 'faux'); TO.actif = false; return; }
+  if (!RECO) { toBloque(TO_ERREURS.absent); return; }
   toMessage('Je dis le début, tu dis le résultat.');
   await toDis('Je dis le début, tu dis le résultat.');
+  let reseau = 0;
   for (let b = 1; b <= 10; b += 1) {
     let essais = 0, rates = 0;
     for (;;) {
@@ -7363,7 +7375,11 @@ async function toRepete() {
       if (j !== TO.jeton) return;
       const r = await toEcouteUneFois(j);
       if (j !== TO.jeton) return;
-      if (r.erreur && TO_ERREURS[r.erreur]) { toMessage(TO_ERREURS[r.erreur], 'faux'); TO.actif = false; return; }
+      /* v33 : un raté de connexion ou de micro (« network », « aborted ») arrive de temps en temps : on réessaie
+         sans rien dire, trois fois de suite au plus, avant d'afficher le message (avec le bouton 🔄 Recommencer) */
+      if (r.erreur && TO_PASSAGER.includes(r.erreur) && reseau < 3) { reseau += 1; await toAttends(500 * reseau); continue; }
+      if (r.erreur && TO_ERREURS[r.erreur]) { toBloque(TO_ERREURS[r.erreur]); return; }
+      reseau = 0;
       const ns = r.erreur ? [] : (r.alternatives || []).map((a) => toNombresDans(a));
       const bon = toRes(b);
       if (ns.some((L) => L.length && L[L.length - 1] === bon)) { toLigne(b, 'juste'); await toDis('Oui.'); break; }
@@ -7372,7 +7388,7 @@ async function toRepete() {
         rates += 1;
         toMessage('Je n\'ai pas bien entendu. Dis le résultat bien fort.', 'attention');
         await toDis(rates > 1 ? 'Je n\'entends pas bien. Approche-toi du téléphone, et dis le résultat bien fort.' : 'Je n\'ai pas bien entendu. Recommence.');
-        if (rates >= 4) { toMessage('Je n\'arrive pas à t\'entendre. Vérifie le micro, puis recommence.', 'faux'); TO.actif = false; return; }
+        if (rates >= 4) { toBloque('Je n\'arrive pas à t\'entendre. Vérifie le micro, puis appuie sur 🔄 Recommencer.'); return; }
         continue;
       }
       essais += 1; TO.fautes += 1;
@@ -7391,15 +7407,17 @@ async function toRepete() {
 /* --- 🎤 Je récite tout seul : l'enfant dit toute la table, on le suit ligne par ligne ---
    Le micro reste ouvert (écoute continue) : chaque bout de phrase reconnu est vérifié aussitôt.
    À la première erreur, on coupe le micro, la voix dit la bonne ligne, et on rouvre le micro. */
-async function toRecite() {
+async function toRecite(reprise) {
+  const garde = reprise ? { i: TO.i, fautes: TO.fautes } : null;
   toArrete(); TO.actif = true; TO.mode = 'recite'; const j = TO.jeton;
   document.querySelector('.to-mode[data-mode="recite"]').classList.add('on');
-  toDessine(); toCache(true); TO.fautes = 0; TO.i = 1; TO.tampon = []; TO.pause = false; TO.silences = 0; toEntendu('');
-  if (!RECO) { toMessage(TO_ERREURS.absent, 'faux'); TO.actif = false; return; }
-  const dep = `Récite la table de ${TO.table}, tout seul. Je t'écoute, et je t'arrête si tu te trompes.`;
+  if (garde) { TO.i = garde.i; TO.fautes = garde.fautes; } else { toDessine(); toCache(true); TO.fautes = 0; TO.i = 1; }
+  TO.tampon = []; TO.pause = false; TO.silences = 0; TO.reseau = 0; toEntendu('');
+  if (!RECO) { toBloque(TO_ERREURS.absent); return; }
+  const dep = garde ? `On reprend : ${TO.table} ${toMot()} ${TO.i}.` : `Récite la table de ${TO.table}, tout seul. Je t'écoute, et je t'arrête si tu te trompes.`;
   toMessage(dep); await toDis(dep);
   if (j !== TO.jeton) return;
-  toLigne(1, 'courante'); toMessage('🎤 À toi !');
+  toLigne(TO.i, 'courante'); toMessage('🎤 À toi !');
   TO.entendu = Date.now();
   toReciteEcoute(j);
   /* le silence : au bout de 7 secondes sans rien, on souffle le début de la ligne */
@@ -7407,7 +7425,7 @@ async function toRecite() {
     if (j !== TO.jeton || !TO.actif) { clearInterval(veille); return; }
     if (TO.pause || Date.now() - TO.entendu < 7000) return;
     TO.silences += 1; TO.entendu = Date.now();
-    if (TO.silences >= 4) { clearInterval(veille); toArrete(); toMessage('Je n\'entends plus rien. Appuie sur 🎤 pour recommencer.', 'attention'); return; }
+    if (TO.silences >= 4) { clearInterval(veille); toBloque('Je n\'entends plus rien.', true); return; }
     await toSouffle(j, `Continue : <strong>${TO.table} ${TO.op} ${TO.i} = …</strong>`, `Continue : ${TO.table} ${toMot()} ${TO.i}.`, 'attention');
   }, 1000);
 }
@@ -7418,19 +7436,26 @@ function toReciteEcoute(j) {
   TO.rec = r;
   r.onresult = (ev) => {
     if (TO.rec !== r || TO.pause) return;
-    TO.entendu = Date.now();
+    TO.entendu = Date.now(); TO.reseau = 0;
     for (let k = ev.resultIndex; k < ev.results.length; k += 1) {
       const res = ev.results[k];
       toEntendu(res[0].transcript);
       if (res.isFinal) toReciteTraite(j, [...res].map((x) => x.transcript));
     }
   };
+  /* v33 : « network » (la connexion à la reconnaissance vocale a eu un raté) ou « aborted » arrivent de temps en temps,
+     surtout sur ordinateur : on rouvre le micro un peu plus tard, jusqu'à 4 fois de suite, avant d'abandonner */
   r.onerror = (ev) => {
     if (TO.rec !== r) return;
-    if (TO_ERREURS[ev.error]) { toArrete(); toMessage(TO_ERREURS[ev.error], 'faux'); }
+    if (TO_PASSAGER.includes(ev.error) && TO.reseau < 4) {
+      TO.reseau += 1; r._relance = true; TO.rec = null; toMicro(false);
+      setTimeout(() => { if (j === TO.jeton && TO.actif && !TO.pause) toReciteEcoute(j); }, 600 * TO.reseau);
+      return;
+    }
+    if (TO_ERREURS[ev.error]) toBloque(TO_ERREURS[ev.error], true);
   };
-  r.onend = () => { if (TO.rec === r && j === TO.jeton && TO.actif && !TO.pause) setTimeout(() => toReciteEcoute(j), 120); };
-  try { r.start(); toMicro(true); } catch (e) { setTimeout(() => toReciteEcoute(j), 400); }
+  r.onend = () => { if (!r._relance && TO.rec === r && j === TO.jeton && TO.actif && !TO.pause) setTimeout(() => toReciteEcoute(j), 250); };
+  try { r.start(); toMicro(true); } catch (e) { TO.rec = null; setTimeout(() => toReciteEcoute(j), 700); }
 }
 /* on coupe le micro, la voix parle, puis on le rouvre */
 async function toSouffle(j, html, dit, genre) {
@@ -7505,6 +7530,7 @@ function ouvreTablesOrales(op) {
         <button type="button" class="to-mode" data-mode="repete">🗣 Je répète</button>
         <button type="button" class="to-mode" data-mode="recite">🎤 Je récite tout seul</button>
       </div>
+      <button type="button" class="to-recommence" title="Tout arrêter et recommencer">🔄 Recommencer</button>
       <div class="to-tableau"><p id="to-titre" class="to-titre"></p><ol id="to-lignes" class="to-lignes"></ol></div>
       <p id="to-micro" class="to-micro"></p>
       <p id="to-message" class="to-message"></p>
@@ -7516,7 +7542,10 @@ function ouvreTablesOrales(op) {
       const o = ev.target.closest('[data-op]'), n = ev.target.closest('[data-table]'), m = ev.target.closest('[data-mode]');
       if (o) { toArrete(); TO.op = o.dataset.op; toDessine(); toMessage('Choisis : 👂 écouter, 🗣 répéter, ou 🎤 réciter.'); toEntendu(''); }
       if (n) { toArrete(); TO.table = Number(n.dataset.table); toDessine(); toMessage('Choisis : 👂 écouter, 🗣 répéter, ou 🎤 réciter.'); toEntendu(''); }
-      if (m) { const md = m.dataset.mode; if (TO.mode === md) { toArrete(); toMessage(''); return; } ({ ecoute: toEcoute, repete: toRepete, recite: toRecite })[md](); }
+      const rl = ev.target.closest('[data-relance]');
+      if (rl) { const md = TO.dernier || 'recite'; if (rl.dataset.relance === 'reprendre') toRecite(true); else ({ ecoute: toEcoute, repete: toRepete, recite: toRecite })[md](); return; }
+      if (ev.target.closest('.to-recommence')) { const md = TO.mode || TO.dernier; toArrete(); toEntendu(''); if (md) ({ ecoute: toEcoute, repete: toRepete, recite: toRecite })[md](); else { toDessine(); toMessage('Choisis : 👂 écouter, 🗣 répéter, ou 🎤 réciter.'); } return; }
+      if (m) { const md = m.dataset.mode; TO.dernier = md; if (TO.mode === md && TO.actif) { toArrete(); toMessage(''); return; }   /* un 2e appui pendant qu'il tourne l'arrête */ ({ ecoute: toEcoute, repete: toRepete, recite: toRecite })[md](); }
     });
   }
   if (op) TO.op = op;

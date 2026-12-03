@@ -1,4 +1,4 @@
-/* MNEMOMATHS v32 — feuille de style */
+/* MNEMOMATHS v33 — feuille de style */
 /* ============================================================
    MNEMOGRAM — feuille de style
    Reprend l'interface de Mnemart (ambiance de base « Salon Renoir » : beige / bronze),
@@ -1196,3 +1196,6 @@ body.to-ouvert { overflow:hidden; }
 .classe-card .classe-resume { font-size:1.05rem; background:#f3ecdc; border-left:4px solid var(--accent, #9c7a4a); padding:10px 14px; border-radius:6px; }
 .classe-card .classe-enfants { font-family:Georgia,serif; font-style:italic; font-size:1.08rem; background:#eef5ee; border-left:4px solid #15734b; padding:10px 14px; border-radius:6px; }
 .classe-card .classe-liens { margin-top:18px; font-size:.9rem; }
+/* v33 : 🔄 Recommencer, et les boutons de reprise quand ça bloque */
+.to-recommence { display:block; margin:8px 0 0 auto; border:1px solid #d8c8ad; background:#fff; color:var(--cta-dark); border-radius:8px; padding:6px 12px; font-weight:700; cursor:pointer; font-family:inherit; font-size:.92rem; }
+.to-relance { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
