@@ -1,4 +1,4 @@
-/* MNEMOMATHS v29 — app.js (assemblé) */
+/* MNEMOMATHS v30 — app.js (assemblé) */
 /* ============================================================
    MNEMOMATHS — programme de l'application
    Les mathématiques à travers la mémoire, du CE1 à la 3e.
@@ -34,9 +34,11 @@
    v28 : guillemets et ? ! : ; insécables partout (un « ne reste plus seul en bout de ligne) ;
    le texte des diaporamas est justifié
    v29 : calcul mental : dans les exercices du CE et ceux de « Nombres et calculs », les touches + − × ÷ = sont grisées ;
-   après deux mauvaises réponses de tête, la calculette s'allume le temps d'une question (« Utilise la calculette… ») ;
+   v30 : calcul mental, suite : trois essais ; la fausse réponse s'affiche en rouge puis s'efface ; après la 1re, « donne une autre
+   réponse » ; après la 2e, la calculette s'allume pour le 3e essai, puis s'éteint à la question suivante ;
+   tables : pas de rappel « 2 × 2 = 2 × 2 » quand les deux nombres sont pareils, et « changer l'ordre » au lieu de « retourner » ;
    « Comparer les nombres » (CE) posait des questions de vitesse : son générateur était écrasé par celui de 4e – 3e */
-const APP_VERSION = 'v29';
+const APP_VERSION = 'v30';
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
    v6 : les exercices et les quiz de cours du 6e – 5e (relatifs, calcul littéral, π, statistiques, probabilités, symétrie centrale…).
@@ -1062,7 +1064,8 @@ GEN.tables = (p) => {
   const table = pick(p < 0.5 ? [2, 3, 4, 5] : [6, 7, 8, 9]), autre = rnd(p < 0.2 ? 1 : 2, 10);
   const [a, b] = Math.random() < 0.5 ? [table, autre] : [autre, table];
   const r = a * b;
-  const rappel = `${astuceTable(a, b)}<br>N'oublie pas : ${a} × ${b} = ${b} × ${a}. On peut retourner la multiplication.`;
+  /* 3 déc. 2026 : pas de rappel « 2 × 2 = 2 × 2 » quand les deux nombres sont pareils ; « retourner » devient « changer l'ordre » */
+  const rappel = a === b ? astuceTable(a, b) : `${astuceTable(a, b)}<br>N'oublie pas : ${a} × ${b} = ${b} × ${a}. On peut changer l'ordre des deux nombres, le résultat est le même.`;
   if (p >= 0.7 && Math.random() < 0.5) return {
     enonce: `Complète :<br><strong>${a} × <span class="mm-trou">…</span> = ${r}</strong>`, saisie: { type: 'nombre', bonne: b }, rep: String(b), notion,
     explication: `${a} × <strong>${b}</strong> = ${r}. ${rappel}`, court: `${a} × … = ${r}`, voix: `Complète : ${a} fois combien égale ${r} ?`,
@@ -3061,7 +3064,7 @@ const QUIZ = {
     { q: 'Multiplier un nombre par 10, c\'est…', r: 'écrire un 0 à sa droite', f: ['ajouter 10', 'enlever un 0'], e: 'Multiplier par 10, c\'est <strong>écrire un 0 à droite</strong> : les unités deviennent des dizaines (23 × 10 = 230).' },
     { q: 'Le double d\'un nombre, c\'est…', r: 'ce nombre ajouté à lui-même', f: ['ce nombre multiplié par 10', 'la moitié de ce nombre'], e: 'Le double, c\'est le nombre <strong>ajouté à lui-même</strong>, ou multiplié par 2 : le double de 7 est 14.' },
     { q: 'La moitié d\'un nombre, c\'est…', r: 'ce nombre partagé en 2 parts égales', f: ['ce nombre multiplié par 2', 'ce nombre moins 2'], e: 'La moitié, c\'est une des <strong>2 parts égales</strong> : la moitié de 14 est 7.' },
-    { q: 'Est-ce que 3 × 8 = 8 × 3 ?', r: 'oui, toujours', f: ['non, jamais', 'seulement pour les petits nombres'], e: '<strong>Oui</strong> : on peut toujours retourner une multiplication, le résultat ne change pas. 3 × 8 = 8 × 3 = 24.' },
+    { q: 'Est-ce que 3 × 8 = 8 × 3 ?', r: 'oui, toujours', f: ['non, jamais', 'seulement pour les petits nombres'], e: '<strong>Oui</strong> : on peut toujours changer l\'ordre des nombres d\'une multiplication, le résultat ne change pas. 3 × 8 = 8 × 3 = 24.' },
     { q: 'Pour vérifier une soustraction, on peut faire…', r: 'une addition', f: ['une multiplication', 'une autre soustraction'], e: 'On vérifie avec <strong>une addition</strong> : si 52 − 17 = 35, alors 35 + 17 = 52.' },
     { q: 'Partager 12 en 3 parts égales s\'écrit…', r: '12 ÷ 3', f: ['12 − 3', '12 × 3'], e: 'Partager en parts égales, c\'est <strong>diviser</strong> : 12 ÷ 3 = 4.' },
     { q: 'Dans une fraction, le nombre du bas indique…', r: 'en combien de parts égales on partage', f: ['combien de parts on prend', 'la taille de chaque part'], e: 'Le nombre du bas dit <strong>en combien de parts égales</strong> on partage l\'unité ; le nombre du haut dit combien on en prend.' },
@@ -3462,7 +3465,7 @@ const scoreLabel = (n) => `${fmtPts(n)} bonne${n > 1 ? 's' : ''} réponse${n > 1
 function startGame() {
   if (!currentGame) return;
   game.questions = fabriqueQuestions(currentGame);
-  game.index = 0; game.score = 0; game.fini = false; game.ratesTete = 0; game.calcAide = null; game.erreurs = []; game.parNotion = {};
+  game.index = 0; game.score = 0; game.fini = false; game.calcAide = null; game.erreurs = []; game.parNotion = {};
   showPanel('natures');
   $('nat-ready-screen').classList.add('hidden');
   $('nat-quiz-grid').classList.remove('hidden');
@@ -3493,8 +3496,7 @@ function showQuestion() {
     const calc = !sansCalculatrice(q);   /* v14 : la petite calculatrice ; v22 : partout, même pour écrire une heure (la touche « h » y est) */
     /* 3 déc. 2026 : calcul mental (voir x-calculette.js) : touches d'opération grisées, sauf si la calculette a été allumée pour aider */
     if (typeof game.calcAide === 'number' && game.calcAide !== game.index) game.calcAide = null;
-    const aideOuverte = calc && calculMental(q) && game.calcAide === 'prochaine';
-    if (aideOuverte) game.calcAide = game.index;
+    const aideOuverte = false;
     const eteinte = calc && calcEteinte(q);
     z.innerHTML = `<form class="mm-saisie" id="mm-form" autocomplete="off"><input id="mm-input" name="mm-reponse-calcul" type="text" inputmode="${q.saisie.h || q.saisie.neg ? 'text' : 'decimal'}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" aria-label="Ta réponse" placeholder="${q.saisie.h ? '15 h 45' : '?'}" />${q.saisie.unite ? `<span class="mm-unite">${q.saisie.unite}</span>` : ''}</form>
       <p id="mm-indice" class="mm-indice hidden" aria-live="polite"></p>
@@ -3527,7 +3529,6 @@ function showQuestion() {
     setTimeout(nettoie, 300);
     $('mm-valider').addEventListener('click', valideSaisie);
     if (window.matchMedia('(hover:hover)').matches) setTimeout(() => inp.focus(), 50);
-    if (aideOuverte) montreIndice(CALC_AIDE);
   } else {
     z.innerHTML = `<p id="mm-indice" class="mm-indice hidden" aria-live="polite"></p><div class="nature-buttons mm-choix${q.choix.length > 3 && q.choix.every((c) => c.html.length < 40) ? ' deux' : ''}">${q.choix.map((c) => `<button type="button" class="nature-button" data-v="${String(c.v).replace(/"/g, '&quot;')}">${c.html}</button>`).join('')}</div>`;
     z.querySelectorAll('.nature-button').forEach((b) => b.addEventListener('click', () => valideChoix(b.dataset.v, b)));
@@ -3548,18 +3549,22 @@ function valideSaisie() {
   /* v6 : q.saisie.tol = l'écart permis (pour les calculs avec π arrondis) */
   const juste = Math.abs(val - q.saisie.bonne) <= (q.saisie.tol || 1e-9);
   const montre = (v) => (q.saisie.type === 'minutes' ? fmtHeure(v) : fmtN(v));
-  if (juste) { if (mental) game.ratesTete = 0; inp.value = montre(val); repondu(true); return; }
+  if (juste) { inp.classList.remove('faux'); inp.value = montre(val); repondu(true); return; }
   erreur(montre(val));
   inp.classList.remove('secoue'); void inp.offsetWidth; inp.classList.add('secoue');
-  if (game.essais >= 2) { inp.value = montre(q.saisie.bonne); inp.classList.add('montree'); repondu(false); }
-  else { montreIndice(`Ce n'est pas <strong>${montre(val)}</strong>${q.saisie.unite ? ` ${q.saisie.unite}` : ''}. Réfléchis encore, et réessaie !`); inp.select(); }
-  /* 3 déc. 2026 : deux mauvaises réponses de tête → la calculette s'allume (tout de suite si la question est encore ouverte,
-     sinon pour la question suivante), le temps d'une question */
-  if (mental) {
-    game.ratesTete = (game.ratesTete || 0) + 1;
-    if (game.ratesTete >= 2) { game.ratesTete = 0; if (game.repondu) game.calcAide = 'prochaine'; else allumeCalculette(true); }
-  }
+  if (game.essais >= essaisMax(q)) { inp.classList.remove('faux'); inp.value = montre(q.saisie.bonne); inp.classList.add('montree'); repondu(false); return; }
+  /* 3 déc. 2026 (retour Stéphane) : la fausse réponse s'affiche en rouge un instant, puis s'efface toute seule :
+     on n'a plus à l'effacer pour en écrire une autre. */
+  const fausse = inp.value;
+  inp.classList.add('faux');
+  setTimeout(() => { if (game.questions[game.index] === q && !game.repondu && inp.value === fausse) { inp.value = ''; inp.classList.remove('faux'); if (window.matchMedia('(hover:hover)').matches) inp.focus(); } }, 1100);
+  const pas = `Ce n'est pas <strong>${montre(val)}</strong>${q.saisie.unite ? ` ${q.saisie.unite}` : ''}.`;
+  /* calcul mental : 1re erreur → « donne une autre réponse » ; 2e erreur → la calculette s'allume pour une 3e chance */
+  if (mental && game.essais >= 2) allumeCalculette(true, pas);
+  else montreIndice(`${pas} ${mental ? 'Donne une autre réponse !' : 'Réfléchis encore, et réessaie !'}`);
 }
+/* le nombre d'essais : 2, et 3 dans les exercices de calcul mental (le 3e avec la calculette) */
+const essaisMax = (q) => (q && q.saisie && !sansCalculatrice(q) && calculMental(q) ? 3 : 2);
 function valideChoix(v, btn) {
   if (game.repondu || game.fini) return;
   const q = game.questions[game.index];
@@ -3579,7 +3584,7 @@ function erreur(choisie) {
   const q = game.questions[game.index];
   if (game.essais === 0) game.erreurs.push({ question: q.court || voixMaths(q.voix || q.enonce).slice(0, 90), bonne: q.rep, choisie, notion: q.notion });
   game.essais += 1;
-  if (game.essais < 2) { showCharacter('bad'); retireSorcier(3000); }
+  if (game.essais < essaisMax(q)) { showCharacter('bad'); retireSorcier(3000); }
 }
 /* Le sorcier se place sur le tableau, par-dessus la figure (thermomètre, schéma…). Après une erreur, le joueur
    doit la revoir pour réessayer : le sorcier s'en va donc tout seul au bout de quelques secondes, ou dès que
@@ -4702,8 +4707,9 @@ const CALC_EXERCICES_SANS = new Set();
 /* 3 déc. 2026 (retour Stéphane) : le CALCUL MENTAL. La calculette reste affichée partout, mais dans les exercices où
    l'on calcule de tête, ses touches d'opération (+ − × ÷ =) sont grisées : sinon, c'est trop simple.
    Ce sont tous les exercices du CE, et ceux de « Nombres et calculs » à tous les niveaux (bilans compris).
-   Après deux mauvaises réponses de tête, la calculette s'allume, le temps d'une question :
-   « Utilise la calculette, tu vas peut-être mieux comprendre. » Puis elle s'éteint de nouveau. */
+   Dans ces exercices, on a trois essais : après la 1re erreur, « donne une autre réponse » ; après la 2e, la calculette
+   s'allume pour le 3e essai (« Utilise la calculette pour trouver la solution »), et elle s'éteint à la question suivante.
+   Ça apprend aussi à se servir de la calculette. */
 let CALC_MENTAL = null;
 function calculMental(q) {
   if (!CALC_MENTAL) {
@@ -4714,14 +4720,14 @@ function calculMental(q) {
   }
   return !!q && CALC_MENTAL.has(q.gen);
 }
-const CALC_AIDE = '🧮 Utilise la calculette, tu vas peut-être mieux comprendre.';
+const CALC_AIDE = '🧮 Utilise la calculette pour trouver la solution : écris le calcul, puis appuie sur « = ».';
 /* la calculette est-elle éteinte pour cette question ? */
 const calcEteinte = (q) => calculMental(q) && game.calcAide !== game.index;
-function allumeCalculette(dire) {
+function allumeCalculette(dire, avant) {
   document.querySelectorAll('#mm-zone .mm-touche.eteinte').forEach((b) => { b.disabled = false; b.classList.remove('eteinte'); b.classList.add('allumee'); });
   game.calcAide = game.index;
-  montreIndice(CALC_AIDE);
-  if (dire && volumeLevel) speak(voixMaths(CALC_AIDE.replace('🧮 ', '')), 'femme', 'phrase');
+  montreIndice(`${avant ? `${avant}<br>` : ''}${CALC_AIDE}`);
+  if (dire && volumeLevel) setTimeout(() => speak(voixMaths('Utilise la calculette pour trouver la solution.'), 'femme', 'phrase'), 1500);
 }
 /* ------------------------------------------------------------
    LES DIAPORAMAS DES SAVANTS — la liste (MNEMOMATHS)

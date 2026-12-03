@@ -1,4 +1,4 @@
-/* MNEMOSCIENCES v28 — app.js (assemblé) */
+/* MNEMOSCIENCES v29 — app.js (assemblé) */
 /* ============================================================
    MNEMOSCIENCES — programme de l'application
    Les sciences à travers la mémoire, du CE1 à la 3e.
@@ -40,8 +40,9 @@
    v28 : dans la case du savant, l'ordre des boutons est : le diaporama, la réalisation, puis les questions
    (elles portent sur les deux films ; à la fin du 1er film, on propose d'abord la réalisation)
    v28 : guillemets et ? ! : ; insécables partout (un « ne reste plus seul en bout de ligne) ;
-   le texte des diaporamas est justifié */
-const APP_VERSION = 'v28';
+   le texte des diaporamas est justifié
+   v29 : quiz : « changer l'ordre des nombres d'une multiplication » au lieu de « retourner une multiplication » */
+const APP_VERSION = 'v29';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
