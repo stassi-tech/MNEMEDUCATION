@@ -1,4 +1,4 @@
-/* MNEMOGRAM v130 — feuille de style */
+/* MNEMOGRAM v131 — feuille de style */
 /* ============================================================
    MNEMOGRAM — feuille de style
    Reprend l'interface de Mnemart (ambiance de base « Salon Renoir » : beige / bronze),
@@ -1101,3 +1101,8 @@ body.lefty .quiz-grid > * { direction:ltr; }
 
 /* le texte des diaporamas est justifié des deux côtés (3 déc. 2026) */
 .diapo-texte { text-align:justify; }
+
+/* 🏫 En classe (3 déc. 2026) */
+.classe-card .classe-resume { font-size:1.05rem; background:#f3ecdc; border-left:4px solid var(--accent, #9c7a4a); padding:10px 14px; border-radius:6px; }
+.classe-card .classe-enfants { font-family:Georgia,serif; font-style:italic; font-size:1.08rem; background:#eef5ee; border-left:4px solid #15734b; padding:10px 14px; border-radius:6px; }
+.classe-card .classe-liens { margin-top:18px; font-size:.9rem; }

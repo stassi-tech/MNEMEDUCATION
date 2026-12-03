@@ -1,4 +1,4 @@
-/* MNEMOMATHS v30 — app.js (assemblé) */
+/* MNEMOMATHS v32 — app.js (assemblé) */
 /* ============================================================
    MNEMOMATHS — programme de l'application
    Les mathématiques à travers la mémoire, du CE1 à la 3e.
@@ -37,8 +37,12 @@
    v30 : calcul mental, suite : trois essais ; la fausse réponse s'affiche en rouge puis s'efface ; après la 1re, « donne une autre
    réponse » ; après la 2e, la calculette s'allume pour le 3e essai, puis s'éteint à la question suivante ;
    tables : pas de rappel « 2 × 2 = 2 × 2 » quand les deux nombres sont pareils, et « changer l'ordre » au lieu de « retourner » ;
-   « Comparer les nombres » (CE) posait des questions de vitesse : son générateur était écrasé par celui de 4e – 3e */
-const APP_VERSION = 'v30';
+   « Comparer les nombres » (CE) posait des questions de vitesse : son générateur était écrasé par celui de 4e – 3e
+   v31 : « Dire les tables à voix haute 🎤 » (CE et CM) : j'écoute, je répète (la voix dit le début, l'enfant dit le résultat
+   au micro), je récite tout seul (l'application suit, arrête à la première erreur et fait répéter la ligne)
+   v32 : bouton 🏫 « En classe : sans compte, sans risque » dans le bandeau (aussi visible sur téléphone) : ce que l'ordinateur garde,
+   ce qui n'est gardé nulle part, la règle pour l'enseignant (ne pas se connecter sur les ordinateurs de la classe), et quoi dire aux enfants */
+const APP_VERSION = 'v32';
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
    v6 : les exercices et les quiz de cours du 6e – 5e (relatifs, calcul littéral, π, statistiques, probabilités, symétrie centrale…).
@@ -531,6 +535,8 @@ const PARCOURS = {
       consigne: `Calcule des additions et des soustractions, d'abord de tête, puis en posant l'opération (sur ton ardoise ou sur une feuille). Après chaque réponse, tu verras comment faire le calcul. ${regle}` },
     { jeu: 'ce-tables', gen: 'tables', titre: 'Les tables de multiplication', classes: ['ce'],
       consigne: `Des questions sur les tables de multiplication, à savoir <strong>par cœur</strong> : d'abord les tables de 2, 3, 4 et 5 (CE1), puis celles de 6, 7, 8 et 9 (CE2). Après chaque réponse, une astuce t'aide à t'en souvenir. ${regle}` },
+    /* 3 déc. 2026 : dire les tables à voix haute, au micro (voir x-tables-orales.js) */
+    { jeu: 'ce-tables-dire', oral: true, titre: 'Dire les tables à voix haute 🎤', classes: ['ce', 'cm'] },
     { jeu: 'ce-mult', gen: 'mult', titre: 'Multiplier et partager', classes: ['ce'],
       consigne: `Multiplie par 10 et par 100, cherche le double et la moitié, calcule des multiplications posées, et partage en parts égales. ${regle}` },
     { jeu: 'ce-frac', gen: 'frac', titre: 'Les fractions', classes: ['ce'],
@@ -3382,6 +3388,7 @@ function dessinePortail() {
   document.querySelectorAll('[data-partie-ex]').forEach((b) => b.addEventListener('click', () => {
     const p = b.dataset.partieEx, e = PARCOURS[p][Number(b.dataset.k)], C = CLASSES.find((c) => c.id === classeAccueil);
     if (e.savant) { diapoOuvreQuestions(e, p); return; }
+    if (e.oral) { ouvreTablesOrales(); return; }   /* 3 déc. 2026 : les tables dites au micro */
     openGame({ ...e, partie: p, titreComplet: `${C.nom} · ${PARTIES_NOM[p]} · ${b.dataset.nom.toLowerCase()} : ${e.titre}` });
   }));
   document.querySelectorAll('[data-savant-voir]').forEach((b) => b.addEventListener('click', () => {
@@ -4475,7 +4482,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 (function menuSmartphone() {
   const centre = document.querySelector('#global-topbar .topbar-zone-center');
   if (!centre) return;
-  const garder = ['global-back-button', 'global-home-button'];
+  const garder = ['global-back-button', 'global-home-button', 'global-classe-button'];   /* 3 déc. 2026 : 🏫 reste visible sur téléphone */
   const ranges = [...centre.querySelectorAll('button.global-topbar-button')].filter((b) => !garder.includes(b.id));
   ranges.forEach((b) => b.classList.add('dans-le-menu'));
   const ouvrir = document.createElement('button');
@@ -7201,6 +7208,372 @@ showResults = function () {
   btns.parentNode.insertBefore(box, btns);
 };
 dessinePortail();
+/* ============================================================
+   DIRE LES TABLES À VOIX HAUTE (MNEMOMATHS v31, 3 déc. 2026)
+   Retour de Stéphane : « les fameuses tables d'addition et de multiplication qu'on ne fait plus apprendre ;
+   j'aimerais que les joueurs puissent les entendre et les répéter, et que l'application les arrête et les corrige ».
+   Trois moments :
+     👂 J'écoute         la voix lit la table, chaque ligne s'allume au tableau ;
+     🗣 Je répète        la voix dit « 2 fois 3 », l'enfant répond « 6 » au micro ;
+     🎤 Je récite seul   l'enfant dit toute la table ; à la première erreur, la voix l'arrête, dit la bonne ligne,
+                          et il la répète avant de continuer.
+   La reconnaissance vocale est celle du navigateur (Chrome, Safari) : rien n'est enregistré, le son devient du texte
+   (« 2 fois 3 égale 6 »), et l'application n'y cherche que les nombres. Elle est indulgente : quand elle n'a pas
+   compris, elle redemande, sans compter de faute. Ce qu'elle a entendu s'affiche en petit sous le tableau.
+   ============================================================ */
+const TO = { op: '×', table: 2, mode: null, actif: false, i: 0, rec: null, tampon: [], fautes: 0, jeton: 0, pause: false, entendu: 0, silences: 0 };
+const RECO = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+
+/* --- les nombres dits en lettres : « deux », « douze », « soixante-dix-sept », « quatre-vingts »… jusqu'à 100 --- */
+const TO_NOMBRES = (() => {
+  const u = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize'];
+  const d = { 20: 'vingt', 30: 'trente', 40: 'quarante', 50: 'cinquante', 60: 'soixante' };
+  const nom = (n) => {
+    if (n <= 16) return [u[n]];
+    if (n < 20) return [`dix-${u[n - 10]}`];
+    if (n === 100) return ['cent'];
+    if (n < 70) { const dz = n - (n % 10), r = n % 10; return r === 0 ? [d[dz]] : r === 1 ? [`${d[dz]} et un`, `${d[dz]}-et-un`] : [`${d[dz]}-${u[r]}`]; }
+    if (n < 80) { const r = n - 60; return r === 11 ? ['soixante et onze', 'soixante-et-onze'] : nom(r).map((x) => `soixante-${x}`); }
+    const r = n - 80; if (r === 0) return ['quatre-vingts', 'quatre-vingt'];
+    return nom(r).map((x) => `quatre-vingt-${x}`);
+  };
+  const L = [];
+  for (let n = 0; n <= 100; n += 1) nom(n).forEach((x) => { L.push([x, n]); L.push([x.replace(/-/g, ' '), n]); });
+  return L.sort((a, b) => b[0].length - a[0].length);   /* les plus longs d'abord : « dix-sept » avant « dix » */
+})();
+/* les nombres d'une phrase, dans l'ordre (en chiffres ou en lettres) */
+function toNombresDans(t) {
+  let s = ` ${String(t || '').toLowerCase().replace(/[’']/g, ' ')} `;
+  TO_NOMBRES.forEach(([mot, n]) => { s = s.replace(new RegExp(`(?<![\\p{L}])${mot}(?![\\p{L}-])`, 'gu'), ` ${n} `); });
+  return (s.match(/\d+/g) || []).map(Number).filter((n) => n <= 1000);
+}
+
+/* --- la voix : une phrase, et on attend qu'elle soit finie (pour que le micro ne s'entende pas lui-même) --- */
+function toDis(texte) {
+  return new Promise((ok) => {
+    if (!('speechSynthesis' in window)) { ok(); return; }
+    speechSynthesis.cancel();
+    const v = pickFrenchVoice('femme');
+    const u = new SpeechSynthesisUtterance(fixPronunciation(texte, v));
+    u.lang = 'fr-FR'; if (v) u.voice = v;
+    u.volume = (volumeLevel || 3) / 5;   /* ici, la voix est indispensable : même coupée, elle parle doucement */
+    u.rate = 0.95; u.pitch = 1;
+    let fini = false; const fin = () => { if (!fini) { fini = true; ok(); } };
+    u.onend = fin; u.onerror = fin;
+    setTimeout(fin, 900 + texte.length * 110);   /* au cas où le navigateur oublierait de dire « fini » */
+    speechSynthesis.speak(u);
+  });
+}
+const toAttends = (ms) => new Promise((ok) => setTimeout(ok, ms));
+
+/* --- la table --- */
+const toRes = (b) => (TO.op === '×' ? TO.table * b : TO.table + b);
+const toMot = () => (TO.op === '×' ? 'fois' : 'plus');
+const toLigneDite = (b) => `${TO.table} ${toMot()} ${b} égale ${toRes(b)}`;
+function toDessine() {
+  const pan = $('to-panneau'); if (!pan) return;
+  pan.querySelector('.to-ops').innerHTML = [['+', 'Addition'], ['×', 'Multiplication']].map(([o, n]) => `<button type="button" class="to-choix${TO.op === o ? ' on' : ''}" data-op="${o}">${n}</button>`).join('');
+  pan.querySelector('.to-tables').innerHTML = Array.from({ length: 10 }, (_, k) => k + 1).map((n) => `<button type="button" class="to-choix to-n${TO.table === n ? ' on' : ''}" data-table="${n}">${n}</button>`).join('');
+  $('to-titre').textContent = `La table ${TO.op === '×' ? 'de multiplication' : "d'addition"} de ${TO.table}`;
+  $('to-lignes').innerHTML = Array.from({ length: 10 }, (_, k) => k + 1).map((b) => `<li data-b="${b}"><span class="to-calc">${TO.table} ${TO.op} ${b} =</span> <span class="to-res">${toRes(b)}</span></li>`).join('');
+  toCache(false);
+}
+/* dans « je répète » et « je récite », les résultats sont cachés jusqu'à ce qu'on les dise */
+function toCache(oui) { $('to-lignes').classList.toggle('cache', oui); }
+function toLigne(b, etat) {
+  const li = document.querySelector(`#to-lignes li[data-b="${b}"]`); if (!li) return;
+  if (etat === 'courante') { document.querySelectorAll('#to-lignes li.courante').forEach((x) => x.classList.remove('courante')); li.classList.add('courante'); li.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+  else { li.classList.remove('courante'); li.classList.add(etat); }
+}
+function toMessage(t, genre) { const m = $('to-message'); m.innerHTML = t || ''; m.className = `to-message${genre ? ` ${genre}` : ''}`; }
+function toEntendu(t) { $('to-entendu').textContent = t ? `J'ai entendu : « ${t} »` : ''; }
+function toMicro(on) { $('to-micro').classList.toggle('on', !!on); $('to-micro').textContent = on ? '🎤 Je t\'écoute…' : ''; }
+
+/* --- arrêter tout (changer de table, fermer, ou passer à un autre moment) --- */
+function toArrete() {
+  TO.actif = false; TO.jeton += 1; TO.mode = null;
+  try { TO.rec && TO.rec.abort(); } catch (e) {}
+  TO.rec = null;
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  toMicro(false);
+  document.querySelectorAll('.to-mode').forEach((b) => b.classList.remove('on'));
+}
+
+/* --- écouter une phrase au micro ; renvoie { texte, alternatives } ou { erreur } --- */
+function toEcouteUneFois(jeton) {
+  return new Promise((ok) => {
+    if (!RECO) { ok({ erreur: 'absent' }); return; }
+    const r = new RECO();
+    r.lang = 'fr-FR'; r.interimResults = true; r.maxAlternatives = 5; r.continuous = false;
+    TO.rec = r;
+    let alts = [], fini = false, dernier = '';
+    const fin = (x) => { if (fini) return; fini = true; toMicro(false); ok(x); };
+    r.onresult = (ev) => {
+      dernier = [...ev.results].map((res) => res[0].transcript).join(' ');
+      toEntendu(dernier);
+      const res = ev.results[ev.results.length - 1];
+      if (res.isFinal) alts = [...res].map((a) => a.transcript);
+    };
+    r.onerror = (ev) => fin({ erreur: ev.error || 'erreur' });
+    r.onend = () => fin(alts.length ? { texte: alts[0], alternatives: alts } : dernier ? { texte: dernier, alternatives: [dernier] } : { erreur: 'no-speech' });
+    try { r.start(); toMicro(true); } catch (e) { fin({ erreur: 'start' }); }
+    setTimeout(() => { if (!fini && jeton === TO.jeton) { try { r.stop(); } catch (e) {} } }, 9000);
+  });
+}
+const TO_ERREURS = {
+  'not-allowed': 'Le micro n\'est pas autorisé. Autorise-le dans le navigateur (le petit cadenas ou la caméra à côté de l\'adresse), puis recommence.',
+  'service-not-allowed': 'Le micro n\'est pas autorisé dans ce navigateur. Essaie avec Chrome ou Safari.',
+  absent: 'Ce navigateur ne sait pas écouter. Pour réciter au micro, ouvre le site avec <strong>Chrome</strong> (ou <strong>Safari</strong> sur iPhone et iPad).',
+  'audio-capture': 'Je ne trouve pas de micro sur cet appareil.',
+  network: 'Pour écouter, le navigateur a besoin d\'internet. Vérifie la connexion.',
+};
+
+/* --- 👂 J'écoute --- */
+async function toEcoute() {
+  toArrete(); TO.actif = true; TO.mode = 'ecoute'; const j = TO.jeton;
+  document.querySelector('.to-mode[data-mode="ecoute"]').classList.add('on');
+  toDessine(); toMessage('Écoute bien, et répète dans ta tête.'); toEntendu('');
+  await toDis(`La table ${TO.op === '×' ? 'de multiplication' : "d'addition"} de ${TO.table}.`);
+  for (let b = 1; b <= 10; b += 1) {
+    if (j !== TO.jeton) return;
+    toLigne(b, 'courante');
+    await toDis(toLigneDite(b)); await toAttends(350);
+  }
+  if (j !== TO.jeton) return;
+  document.querySelectorAll('#to-lignes li.courante').forEach((x) => x.classList.remove('courante'));
+  toMessage('À toi maintenant : essaie <strong>🗣 Je répète</strong>.'); TO.actif = false;
+  document.querySelector('.to-mode[data-mode="ecoute"]').classList.remove('on');
+}
+
+/* --- 🗣 Je répète : la voix dit « 2 fois 3 », l'enfant dit le résultat --- */
+async function toRepete() {
+  toArrete(); TO.actif = true; TO.mode = 'repete'; const j = TO.jeton;
+  document.querySelector('.to-mode[data-mode="repete"]').classList.add('on');
+  toDessine(); toCache(true); TO.fautes = 0; toEntendu('');
+  if (!RECO) { toMessage(TO_ERREURS.absent, 'faux'); TO.actif = false; return; }
+  toMessage('Je dis le début, tu dis le résultat.');
+  await toDis('Je dis le début, tu dis le résultat.');
+  for (let b = 1; b <= 10; b += 1) {
+    let essais = 0, rates = 0;
+    for (;;) {
+      if (j !== TO.jeton) return;
+      toLigne(b, 'courante');
+      toMessage(`${TO.table} ${TO.op} ${b} = <strong>?</strong>`);
+      await toDis(`${TO.table} ${toMot()} ${b}`);
+      if (j !== TO.jeton) return;
+      const r = await toEcouteUneFois(j);
+      if (j !== TO.jeton) return;
+      if (r.erreur && TO_ERREURS[r.erreur]) { toMessage(TO_ERREURS[r.erreur], 'faux'); TO.actif = false; return; }
+      const ns = r.erreur ? [] : (r.alternatives || []).map((a) => toNombresDans(a));
+      const bon = toRes(b);
+      if (ns.some((L) => L.length && L[L.length - 1] === bon)) { toLigne(b, 'juste'); await toDis('Oui.'); break; }
+      const entendu = ns.find((L) => L.length);
+      if (!entendu) {   /* rien compris : on redemande, sans faute */
+        rates += 1;
+        toMessage('Je n\'ai pas bien entendu. Dis le résultat bien fort.', 'attention');
+        await toDis(rates > 1 ? 'Je n\'entends pas bien. Approche-toi du téléphone, et dis le résultat bien fort.' : 'Je n\'ai pas bien entendu. Recommence.');
+        if (rates >= 4) { toMessage('Je n\'arrive pas à t\'entendre. Vérifie le micro, puis recommence.', 'faux'); TO.actif = false; return; }
+        continue;
+      }
+      essais += 1; TO.fautes += 1;
+      toMessage(`Non : <strong>${TO.table} ${TO.op} ${b} = ${bon}</strong>. Répète.`, 'faux');
+      await toDis(`Non. ${toLigneDite(b)}. Répète.`);
+      if (essais >= 2) { toLigne(b, 'aide'); break; }
+    }
+  }
+  if (j !== TO.jeton) return;
+  toCache(false); TO.actif = false;
+  document.querySelector('.to-mode[data-mode="repete"]').classList.remove('on');
+  const t = TO.fautes ? `Fini ! ${TO.fautes} erreur${TO.fautes > 1 ? 's' : ''}. Recommence pour la dire sans faute.` : 'Bravo, sans aucune erreur ! Essaie maintenant de la réciter tout seul.';
+  toMessage(t, TO.fautes ? '' : 'juste'); await toDis(t);
+}
+
+/* --- 🎤 Je récite tout seul : l'enfant dit toute la table, on le suit ligne par ligne ---
+   Le micro reste ouvert (écoute continue) : chaque bout de phrase reconnu est vérifié aussitôt.
+   À la première erreur, on coupe le micro, la voix dit la bonne ligne, et on rouvre le micro. */
+async function toRecite() {
+  toArrete(); TO.actif = true; TO.mode = 'recite'; const j = TO.jeton;
+  document.querySelector('.to-mode[data-mode="recite"]').classList.add('on');
+  toDessine(); toCache(true); TO.fautes = 0; TO.i = 1; TO.tampon = []; TO.pause = false; TO.silences = 0; toEntendu('');
+  if (!RECO) { toMessage(TO_ERREURS.absent, 'faux'); TO.actif = false; return; }
+  const dep = `Récite la table de ${TO.table}, tout seul. Je t'écoute, et je t'arrête si tu te trompes.`;
+  toMessage(dep); await toDis(dep);
+  if (j !== TO.jeton) return;
+  toLigne(1, 'courante'); toMessage('🎤 À toi !');
+  TO.entendu = Date.now();
+  toReciteEcoute(j);
+  /* le silence : au bout de 7 secondes sans rien, on souffle le début de la ligne */
+  const veille = setInterval(async () => {
+    if (j !== TO.jeton || !TO.actif) { clearInterval(veille); return; }
+    if (TO.pause || Date.now() - TO.entendu < 7000) return;
+    TO.silences += 1; TO.entendu = Date.now();
+    if (TO.silences >= 4) { clearInterval(veille); toArrete(); toMessage('Je n\'entends plus rien. Appuie sur 🎤 pour recommencer.', 'attention'); return; }
+    await toSouffle(j, `Continue : <strong>${TO.table} ${TO.op} ${TO.i} = …</strong>`, `Continue : ${TO.table} ${toMot()} ${TO.i}.`, 'attention');
+  }, 1000);
+}
+function toReciteEcoute(j) {
+  if (j !== TO.jeton || !TO.actif || TO.pause) return;
+  const r = new RECO();
+  r.lang = 'fr-FR'; r.interimResults = true; r.maxAlternatives = 5; r.continuous = true;
+  TO.rec = r;
+  r.onresult = (ev) => {
+    if (TO.rec !== r || TO.pause) return;
+    TO.entendu = Date.now();
+    for (let k = ev.resultIndex; k < ev.results.length; k += 1) {
+      const res = ev.results[k];
+      toEntendu(res[0].transcript);
+      if (res.isFinal) toReciteTraite(j, [...res].map((x) => x.transcript));
+    }
+  };
+  r.onerror = (ev) => {
+    if (TO.rec !== r) return;
+    if (TO_ERREURS[ev.error]) { toArrete(); toMessage(TO_ERREURS[ev.error], 'faux'); }
+  };
+  r.onend = () => { if (TO.rec === r && j === TO.jeton && TO.actif && !TO.pause) setTimeout(() => toReciteEcoute(j), 120); };
+  try { r.start(); toMicro(true); } catch (e) { setTimeout(() => toReciteEcoute(j), 400); }
+}
+/* on coupe le micro, la voix parle, puis on le rouvre */
+async function toSouffle(j, html, dit, genre) {
+  TO.pause = true; const r = TO.rec; TO.rec = null;
+  try { r && r.abort(); } catch (e) {}
+  toMicro(false); toMessage(html, genre);
+  await toDis(dit);
+  if (j !== TO.jeton) return;
+  TO.pause = false; TO.entendu = Date.now(); toReciteEcoute(j);
+}
+async function toReciteTraite(j, alts) {
+  if (j !== TO.jeton || TO.pause) return;
+  TO.silences = 0;
+  /* on prend la meilleure des propositions du navigateur : celle qui fait avancer le plus loin, sans faute si possible */
+  let m = null;
+  alts.forEach((a) => {
+    const res = toSuis(TO.tampon.concat(toNombresDans(a)), TO.i);
+    if (!m || res.i > m.i || (res.i === m.i && !res.faute && m.faute)) m = res;
+  });
+  for (let b = TO.i; b < m.i; b += 1) toLigne(b, 'juste');
+  TO.i = m.i; TO.tampon = m.reste;
+  if (TO.i > 10) { await toReciteFin(j); return; }
+  toLigne(TO.i, 'courante');
+  if (!m.faute) { toMessage('🎤 Continue…'); return; }
+  const b = m.faute.b; TO.fautes += 1; TO.tampon = [];
+  const html = m.faute.saute ? `Tu as oublié une ligne : <strong>${TO.table} ${TO.op} ${b} = ${toRes(b)}</strong>. Répète-la, puis continue.` : `Arrête ! <strong>${TO.table} ${TO.op} ${b} = ${toRes(b)}</strong>, pas ${m.faute.dit}. Répète cette ligne, puis continue.`;
+  await toSouffle(j, html, `${m.faute.saute ? 'Tu as oublié une ligne.' : 'Arrête !'} ${toLigneDite(b)}. Répète cette ligne, puis continue.`, 'faux');
+}
+async function toReciteFin(j) {
+  const r = TO.rec; TO.rec = null; TO.actif = false;
+  try { r && r.abort(); } catch (e) {}
+  toMicro(false); toCache(false);
+  document.querySelector('.to-mode[data-mode="recite"]').classList.remove('on');
+  document.querySelectorAll('#to-lignes li.courante').forEach((x) => x.classList.remove('courante'));
+  const t = TO.fautes ? `Tu es allé jusqu'au bout ! ${TO.fautes} erreur${TO.fautes > 1 ? 's' : ''} : recommence pour la réciter sans faute.` : `Bravo ! Tu sais la table de ${TO.table} par cœur.`;
+  toMessage(t, TO.fautes ? '' : 'juste'); await toDis(t);
+}
+/* suit les nombres entendus (2, 3, 6, 2, 4, 8…) à partir de la ligne i ;
+   renvoie la ligne où l'on est arrivé, les nombres en attente (une ligne pas finie), et la faute éventuelle */
+function toSuis(ns, i) {
+  let k = 0;
+  while (i <= 10 && k < ns.length) {
+    const reste = ns.length - k, x = ns[k], y = ns[k + 1], z = ns[k + 2];
+    const debut = (p, q) => (p === TO.table && q === i) || (p === i && q === TO.table);
+    if (reste >= 2 && debut(x, y)) {
+      if (reste < 3) return { i, reste: ns.slice(k) };
+      if (z === toRes(i)) { i += 1; k += 3; continue; }
+      return { i, reste: [], faute: { b: i, dit: z } };
+    }
+    /* le début de la ligne s'est perdu (« 3 égale 6 ») : on accepte le dernier nombre et le résultat */
+    if (reste >= 2 && x === i && y === toRes(i) && !(reste >= 3 && debut(y, z))) { i += 1; k += 2; continue; }
+    /* il a commencé une autre ligne : il a sauté la ligne i (ou s'est trompé de nombre) */
+    if (reste >= 2 && x === TO.table && y > i && y <= 10) return { i, reste: [], faute: { b: i, saute: true } };
+    if (reste === 1 && (x === TO.table || x === i)) return { i, reste: ns.slice(k) };
+    k += 1;   /* un nombre qui ne colle à rien : on l'ignore */
+  }
+  return { i, reste: [] };
+}
+
+/* --- le panneau --- */
+function ouvreTablesOrales(op) {
+  if (!$('to-panneau')) {
+    const d = document.createElement('div');
+    d.id = 'to-panneau'; d.className = 'to-panneau hidden'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
+    d.innerHTML = `<div class="to-carte">
+      <button type="button" class="to-ferme" aria-label="Fermer">✕</button>
+      <h2>Dire les tables à voix haute</h2>
+      <div class="to-ops"></div>
+      <div class="to-tables"></div>
+      <div class="to-modes">
+        <button type="button" class="to-mode" data-mode="ecoute">👂 J'écoute</button>
+        <button type="button" class="to-mode" data-mode="repete">🗣 Je répète</button>
+        <button type="button" class="to-mode" data-mode="recite">🎤 Je récite tout seul</button>
+      </div>
+      <div class="to-tableau"><p id="to-titre" class="to-titre"></p><ol id="to-lignes" class="to-lignes"></ol></div>
+      <p id="to-micro" class="to-micro"></p>
+      <p id="to-message" class="to-message"></p>
+      <p id="to-entendu" class="to-entendu"></p>
+    </div>`;
+    document.body.appendChild(d);
+    d.querySelector('.to-ferme').addEventListener('click', fermeTablesOrales);
+    d.addEventListener('click', (ev) => {
+      const o = ev.target.closest('[data-op]'), n = ev.target.closest('[data-table]'), m = ev.target.closest('[data-mode]');
+      if (o) { toArrete(); TO.op = o.dataset.op; toDessine(); toMessage('Choisis : 👂 écouter, 🗣 répéter, ou 🎤 réciter.'); toEntendu(''); }
+      if (n) { toArrete(); TO.table = Number(n.dataset.table); toDessine(); toMessage('Choisis : 👂 écouter, 🗣 répéter, ou 🎤 réciter.'); toEntendu(''); }
+      if (m) { const md = m.dataset.mode; if (TO.mode === md) { toArrete(); toMessage(''); return; } ({ ecoute: toEcoute, repete: toRepete, recite: toRecite })[md](); }
+    });
+  }
+  if (op) TO.op = op;
+  toArrete(); toDessine();
+  toMessage('Choisis une table, puis : 👂 écouter, 🗣 répéter, ou 🎤 réciter.'); toEntendu('');
+  $('to-panneau').classList.remove('hidden');
+  document.body.classList.add('to-ouvert');
+}
+function fermeTablesOrales() { toArrete(); $('to-panneau')?.classList.add('hidden'); document.body.classList.remove('to-ouvert'); }
+document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && $('to-panneau') && !$('to-panneau').classList.contains('hidden')) fermeTablesOrales(); });
+/* ============================================================
+   🏫 EN CLASSE : SANS COMPTE, SANS RISQUE (3 déc. 2026)
+   Retour de Stéphane : des enseignants veulent utiliser les applications en séance. Il faut une explication
+   très claire, dans le bandeau du haut, pour que les adultes sachent ce qui est gardé (et ce qui ne l'est pas),
+   et puissent dire aux enfants qu'ils ne risquent rien. Le bouton 🏫 est dans index.html ; le panneau est fait ici,
+   le même pour les quatre applications.
+   ============================================================ */
+(function enClasse() {
+  const b = document.getElementById('global-classe-button');
+  if (!b) return;
+  const nomApp = (typeof MC_APP === 'string' ? MC_APP : 'mnemeducation').toUpperCase();
+  const micro = typeof ouvreTablesOrales === 'function';
+  const html = `<div class="modal-card legal-card info-card classe-card">
+    <button type="button" class="modal-close-x" data-close="classe-modal" aria-label="Fermer" title="Fermer">✕</button>
+    <h2>🏫 En classe : sans compte, sans risque</h2>
+    <p class="classe-resume">${nomApp} s'utilise <b>sans compte</b>. Il suffit d'ouvrir la page et de jouer : on ne demande à l'enfant <b>ni son nom, ni son âge, ni son adresse</b>. Rien de ce qu'il fait n'est envoyé sur internet${micro ? ' (sauf, si on l\'utilise, le micro : voir plus bas)' : ''}. Le site est gratuit, sans publicité, sans mesure d'audience et sans pistage.</p>
+
+    <h3>Ce que l'ordinateur garde</h3>
+    <p>Seulement des <b>réglages</b>, dans la mémoire du navigateur de cet appareil : le volume et la voix choisie, l'ambiance (les couleurs), droitier ou gaucher, le dernier niveau ouvert et, pour varier les exercices, le dernier texte proposé. C'est tout.</p>
+    <h3>Ce qui n'est gardé nulle part</h3>
+    <p>Sans compte, <b>les scores et les erreurs ne sont pas enregistrés</b> : le résultat s'affiche à la fin de la partie, puis disparaît. Aucun prénom, aucune photo, aucune trace qui permettrait de savoir quel enfant a joué.</p>
+
+    <h3>Pour l'enseignant : une seule règle</h3>
+    <p><b>Sur les ordinateurs de la classe, ne vous connectez pas à votre compte.</b> Une connexion reste ouverte : les enfants suivants joueraient dans votre compte, verraient votre fiche et ajouteraient leurs scores aux vôtres. Si vous vous êtes connecté, déconnectez-vous avec 🚪 avant de laisser la place. Le compte est fait pour un usage à la maison, créé par un parent.</p>
+    ${micro ? `<h3>Le micro (« Dire les tables à voix haute »)</h3>
+    <p>Il est <b>facultatif</b> : le navigateur demande d'abord l'autorisation, qu'on peut refuser. La voix n'est ni enregistrée ni conservée. Pour la transformer en texte, le navigateur peut envoyer le son à son fabricant (Google pour Chrome, Apple pour Safari), le temps de la reconnaissance. Si vous préférez l'éviter, la partie « 👂 J'écoute » marche sans micro.</p>` : ''}
+    <h3>À dire aux enfants</h3>
+    <p class="classe-enfants">« Ici, personne ne te demande ton nom. Tu peux te tromper autant que tu veux : tes erreurs ne sont gardées nulle part, elles servent seulement à apprendre. Rien de ce que tu fais ne part sur internet. »</p>
+
+    <h3>Pour être tout à fait complet</h3>
+    <p>Comme la plupart des sites, la page charge quelques fichiers techniques chez Google (ceux qui servent aux comptes). Google voit alors l'adresse internet de l'établissement, mais rien sur l'enfant.</p>
+    <p class="classe-liens"><a href="../confidentialite.html" target="_blank" rel="noopener">Politique de confidentialité</a> · <a href="../mentions-legales.html" target="_blank" rel="noopener">Mentions légales</a> · <a href="mailto:contact@mnemeducation.fr">contact@mnemeducation.fr</a></p>
+  </div>`;
+  b.addEventListener('click', () => {
+    let m = document.getElementById('classe-modal');
+    if (!m) {
+      m = document.createElement('div');
+      m.id = 'classe-modal'; m.className = 'modal-backdrop hidden';
+      m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'En classe : sans compte, sans risque');
+      m.innerHTML = html;
+      document.body.appendChild(m);
+      m.addEventListener('click', (e) => { if (e.target === m || e.target.closest('[data-close]')) m.classList.add('hidden'); });
+    }
+    m.classList.remove('hidden');
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.getElementById('classe-modal')?.classList.add('hidden'); });
+})();
 /* =========================================================
    LES ESPACES INSÉCABLES (3 déc. 2026)
    Un guillemet ne doit jamais rester seul en fin ou en début de ligne : « le petit botaniste ».

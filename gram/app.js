@@ -1,4 +1,4 @@
-/* MNEMOGRAM v130 — app.js */
+/* MNEMOGRAM v131 — app.js */
 /* ============================================================
    MNEMOGRAM — programme de l'application
    Jeu 1 : Reconnaissance des natures.
@@ -17,7 +17,8 @@ function versLeTableau() {
   s.insertAdjacentHTML('beforeend', `<span class="mm-explic-tableau">${d.innerHTML}</span>`);
   d.innerHTML = '';
 }
-/* v130 : guillemets et ? ! : ; insécables partout ; texte des diaporamas justifié ;
+/* v131 : bouton 🏫 « En classe : sans compte, sans risque » dans le bandeau (aussi visible sur téléphone) ;
+   v130 : guillemets et ? ! : ; insécables partout ; texte des diaporamas justifié ;
    v130 : correction du quiz de cours : une bonne réponse contenant « » ou « ? » (ex. « Qui est-ce qui… ? ») était comptée fausse ; le bouton « Écouter la question » ne recouvre plus la fin de l'explication sur téléphone.
    v129 : le diaporama de Bescherelle s'ouvre et se referme sur son visage (le médaillon de sa tombe, trouvé par Stéphane).
    v128 : diaporama de Champollion et les hiéroglyphes (4e – 3e, après « Les homophones grammaticaux »), avec ses questions.
@@ -29,7 +30,7 @@ function versLeTableau() {
    v122 : la voix traduit en phrases les « + » et les « = » des formules (voir formulesEnMots).
    v121 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation,
    fiche du joueur, scores) ; le choix droitier / gaucher est aussi dans Mes paramètres techniques.*/
-const APP_VERSION = 'v130';
+const APP_VERSION = 'v131';
 
 const $ = (id) => document.getElementById(id);
 
@@ -7374,7 +7375,7 @@ if (/[?&#]ecoute\b/.test(location.search + location.hash)) ouvreEcoute();
 (function menuSmartphone() {
   const centre = document.querySelector('#global-topbar .topbar-zone-center');
   if (!centre) return;
-  const garder = ['global-back-button', 'global-home-button'];
+  const garder = ['global-back-button', 'global-home-button', 'global-classe-button'];   /* 3 déc. 2026 : 🏫 reste visible sur téléphone */
   const ranges = [...centre.querySelectorAll('button.global-topbar-button')].filter((b) => !garder.includes(b.id));
   ranges.forEach((b) => b.classList.add('dans-le-menu'));
   const ouvrir = document.createElement('button');
@@ -8245,4 +8246,51 @@ dessinePortail();
     })).observe(document.body, { childList: true, subtree: true, characterData: true });
   };
   if (document.body) demarre(); else document.addEventListener('DOMContentLoaded', demarre);
+})();
+/* ============================================================
+   🏫 EN CLASSE : SANS COMPTE, SANS RISQUE (3 déc. 2026)
+   Retour de Stéphane : des enseignants veulent utiliser les applications en séance. Il faut une explication
+   très claire, dans le bandeau du haut, pour que les adultes sachent ce qui est gardé (et ce qui ne l'est pas),
+   et puissent dire aux enfants qu'ils ne risquent rien. Le bouton 🏫 est dans index.html ; le panneau est fait ici,
+   le même pour les quatre applications.
+   ============================================================ */
+(function enClasse() {
+  const b = document.getElementById('global-classe-button');
+  if (!b) return;
+  const nomApp = (typeof MC_APP === 'string' ? MC_APP : 'mnemeducation').toUpperCase();
+  const micro = typeof ouvreTablesOrales === 'function';
+  const html = `<div class="modal-card legal-card info-card classe-card">
+    <button type="button" class="modal-close-x" data-close="classe-modal" aria-label="Fermer" title="Fermer">✕</button>
+    <h2>🏫 En classe : sans compte, sans risque</h2>
+    <p class="classe-resume">${nomApp} s'utilise <b>sans compte</b>. Il suffit d'ouvrir la page et de jouer : on ne demande à l'enfant <b>ni son nom, ni son âge, ni son adresse</b>. Rien de ce qu'il fait n'est envoyé sur internet${micro ? ' (sauf, si on l\'utilise, le micro : voir plus bas)' : ''}. Le site est gratuit, sans publicité, sans mesure d'audience et sans pistage.</p>
+
+    <h3>Ce que l'ordinateur garde</h3>
+    <p>Seulement des <b>réglages</b>, dans la mémoire du navigateur de cet appareil : le volume et la voix choisie, l'ambiance (les couleurs), droitier ou gaucher, le dernier niveau ouvert et, pour varier les exercices, le dernier texte proposé. C'est tout.</p>
+    <h3>Ce qui n'est gardé nulle part</h3>
+    <p>Sans compte, <b>les scores et les erreurs ne sont pas enregistrés</b> : le résultat s'affiche à la fin de la partie, puis disparaît. Aucun prénom, aucune photo, aucune trace qui permettrait de savoir quel enfant a joué.</p>
+
+    <h3>Pour l'enseignant : une seule règle</h3>
+    <p><b>Sur les ordinateurs de la classe, ne vous connectez pas à votre compte.</b> Une connexion reste ouverte : les enfants suivants joueraient dans votre compte, verraient votre fiche et ajouteraient leurs scores aux vôtres. Si vous vous êtes connecté, déconnectez-vous avec 🚪 avant de laisser la place. Le compte est fait pour un usage à la maison, créé par un parent.</p>
+    ${micro ? `<h3>Le micro (« Dire les tables à voix haute »)</h3>
+    <p>Il est <b>facultatif</b> : le navigateur demande d'abord l'autorisation, qu'on peut refuser. La voix n'est ni enregistrée ni conservée. Pour la transformer en texte, le navigateur peut envoyer le son à son fabricant (Google pour Chrome, Apple pour Safari), le temps de la reconnaissance. Si vous préférez l'éviter, la partie « 👂 J'écoute » marche sans micro.</p>` : ''}
+    <h3>À dire aux enfants</h3>
+    <p class="classe-enfants">« Ici, personne ne te demande ton nom. Tu peux te tromper autant que tu veux : tes erreurs ne sont gardées nulle part, elles servent seulement à apprendre. Rien de ce que tu fais ne part sur internet. »</p>
+
+    <h3>Pour être tout à fait complet</h3>
+    <p>Comme la plupart des sites, la page charge quelques fichiers techniques chez Google (ceux qui servent aux comptes). Google voit alors l'adresse internet de l'établissement, mais rien sur l'enfant.</p>
+    <p class="classe-liens"><a href="../confidentialite.html" target="_blank" rel="noopener">Politique de confidentialité</a> · <a href="../mentions-legales.html" target="_blank" rel="noopener">Mentions légales</a> · <a href="mailto:contact@mnemeducation.fr">contact@mnemeducation.fr</a></p>
+  </div>`;
+  b.addEventListener('click', () => {
+    let m = document.getElementById('classe-modal');
+    if (!m) {
+      m = document.createElement('div');
+      m.id = 'classe-modal'; m.className = 'modal-backdrop hidden';
+      m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'En classe : sans compte, sans risque');
+      m.innerHTML = html;
+      document.body.appendChild(m);
+      m.addEventListener('click', (e) => { if (e.target === m || e.target.closest('[data-close]')) m.classList.add('hidden'); });
+    }
+    m.classList.remove('hidden');
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.getElementById('classe-modal')?.classList.add('hidden'); });
 })();
