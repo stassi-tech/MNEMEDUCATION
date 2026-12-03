@@ -1,4 +1,4 @@
-/* MNEMOMATHS v33 — app.js (assemblé) */
+/* MNEMOMATHS v34 — app.js (assemblé) */
 /* ============================================================
    MNEMOMATHS — programme de l'application
    Les mathématiques à travers la mémoire, du CE1 à la 3e.
@@ -43,8 +43,10 @@
    v32 : bouton 🏫 « En classe : sans compte, sans risque » dans le bandeau (aussi visible sur téléphone) : ce que l'ordinateur garde,
    ce qui n'est gardé nulle part, la règle pour l'enseignant (ne pas se connecter sur les ordinateurs de la classe), et quoi dire aux enfants
    v33 : tables à voix haute : un raté de la reconnaissance vocale (« network », fréquent sur ordinateur) ne bloque plus,
-   le micro se rouvre tout seul ; bouton 🔄 Recommencer, et « ▶ Reprendre où j'en étais » quand ça bloque vraiment */
-const APP_VERSION = 'v33';
+   le micro se rouvre tout seul ; bouton 🔄 Recommencer, et « ▶ Reprendre où j'en étais » quand ça bloque vraiment
+   v34 : tables à voix haute, « Je répète » : on dit toute la ligne (« 2 fois 3 égale 6 ») et le micro écoute en continu,
+   comme dans « Je récite » ; un nombre dit seul et déformé (« si » pour six, « dis » pour dix, « oui » pour huit) est compris */
+const APP_VERSION = 'v34';
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
    v6 : les exercices et les quiz de cours du 6e – 5e (relatifs, calcul littéral, π, statistiques, probabilités, symétrie centrale…).
@@ -7244,7 +7246,11 @@ const TO_NOMBRES = (() => {
   return L.sort((a, b) => b[0].length - a[0].length);   /* les plus longs d'abord : « dix-sept » avant « dix » */
 })();
 /* les nombres d'une phrase, dans l'ordre (en chiffres ou en lettres) */
-function toNombresDans(t) {
+const TO_SEULS = { si: 6, scie: 6, cis: 6, sis: 6, six: 6, dis: 10, dit: 10, dix: 10, de: 2, deux: 2, oui: 8, huit: 8, set: 7, cette: 7, cet: 7, sept: 7, sans: 100, sang: 100, cent: 100, saint: 5, sain: 5, cinq: 5, hein: 1, un: 1, neuf: 9, trois: 3, quatre: 4, onze: 11, douze: 12, treize: 13, quatorze: 14, quinze: 15, seize: 16, vin: 20, vingt: 20, vain: 20, trente: 30 };
+function toNombresDans(t, seul) {
+  /* une réponse d'un seul mot, que la reconnaissance a déformée (« si » pour six, « dis » pour dix, « oui » pour huit) */
+  const mots = String(t || '').toLowerCase().replace(/[.,!?;:«»"]/g, ' ').trim().split(/\s+/).filter(Boolean);
+  if (seul && mots.length && mots.length <= 2 && TO_SEULS[mots[mots.length - 1]] !== undefined && !/\d/.test(t)) return [TO_SEULS[mots[mots.length - 1]]];
   let s = ` ${String(t || '').toLowerCase().replace(/[’']/g, ' ')} `;
   TO_NOMBRES.forEach(([mot, n]) => { s = s.replace(new RegExp(`(?<![\\p{L}])${mot}(?![\\p{L}-])`, 'gu'), ` ${n} `); });
   return (s.match(/\d+/g) || []).map(Number).filter((n) => n <= 1000);
@@ -7293,7 +7299,8 @@ function toMicro(on) { $('to-micro').classList.toggle('on', !!on); $('to-micro')
 
 /* --- arrêter tout (changer de table, fermer, ou passer à un autre moment) --- */
 function toArrete() {
-  TO.actif = false; TO.jeton += 1; TO.mode = null;
+  if (TO.resoudre) { const f = TO.resoudre; TO.resoudre = null; f({ stop: true }); }
+  TO.actif = false; TO.jeton += 1; TO.mode = null; TO.surFinal = null; TO.surParole = null;
   try { TO.rec && TO.rec.abort(); } catch (e) {}
   TO.rec = null;
   if ('speechSynthesis' in window) speechSynthesis.cancel();
@@ -7356,44 +7363,54 @@ async function toEcoute() {
   document.querySelector('.to-mode[data-mode="ecoute"]').classList.remove('on');
 }
 
-/* --- 🗣 Je répète : la voix dit « 2 fois 3 », l'enfant dit le résultat --- */
+/* --- 🗣 Je répète : la voix dit « 2 fois 3 », l'enfant dit toute la ligne (« 2 fois 3 égale 6 ») ou le résultat ---
+   v34 (retour Stéphane : « sur Je répète, la voix dit sans arrêt Je n'entends pas ») : avant, le micro s'ouvrait pour
+   un seul mot, après la voix. Un nombre dit tout seul est trop court pour la reconnaissance vocale : « six » devient
+   « si », « dix » devient « dis », « huit » devient « oui », ou n'est pas entendu du tout, et le début se perd pendant que
+   le micro démarre. Maintenant, on écoute comme dans « Je récite » (micro continu, long), on demande de dire toute la
+   ligne (la phrase donne le contexte, et le résultat arrive après « égale », quand le micro est bien ouvert), et on
+   reconnaît aussi les nombres seuls déformés (si, dis, oui…). */
 async function toRepete() {
   toArrete(); TO.actif = true; TO.mode = 'repete'; const j = TO.jeton;
   document.querySelector('.to-mode[data-mode="repete"]').classList.add('on');
-  toDessine(); toCache(true); TO.fautes = 0; toEntendu('');
+  toDessine(); toCache(true); TO.fautes = 0; TO.reseau = 0; toEntendu('');
   if (!RECO) { toBloque(TO_ERREURS.absent); return; }
-  toMessage('Je dis le début, tu dis le résultat.');
-  await toDis('Je dis le début, tu dis le résultat.');
-  let reseau = 0;
+  const dep = 'Je dis le début, et toi, tu dis toute la ligne, avec le résultat.';
+  toMessage(dep); await toParle(j, dep);
   for (let b = 1; b <= 10; b += 1) {
-    let essais = 0, rates = 0;
+    let essais = 0, silences = 0, rien = 0;
     for (;;) {
       if (j !== TO.jeton) return;
       toLigne(b, 'courante');
-      toMessage(`${TO.table} ${TO.op} ${b} = <strong>?</strong>`);
-      await toDis(`${TO.table} ${toMot()} ${b}`);
+      toMessage(`${TO.table} ${TO.op} ${b} = <strong>?</strong> &nbsp;<span class="to-aide">Dis : « ${TO.table} ${toMot()} ${b} égale … »</span>`);
+      await toParle(j, `${TO.table} ${toMot()} ${b} ?`);
       if (j !== TO.jeton) return;
-      const r = await toEcouteUneFois(j);
-      if (j !== TO.jeton) return;
-      /* v33 : un raté de connexion ou de micro (« network », « aborted ») arrive de temps en temps : on réessaie
-         sans rien dire, trois fois de suite au plus, avant d'afficher le message (avec le bouton 🔄 Recommencer) */
-      if (r.erreur && TO_PASSAGER.includes(r.erreur) && reseau < 3) { reseau += 1; await toAttends(500 * reseau); continue; }
-      if (r.erreur && TO_ERREURS[r.erreur]) { toBloque(TO_ERREURS[r.erreur]); return; }
-      reseau = 0;
-      const ns = r.erreur ? [] : (r.alternatives || []).map((a) => toNombresDans(a));
+      const r = await toAttendsReponse(j, 8000);
+      if (j !== TO.jeton || r.stop) return;
       const bon = toRes(b);
-      if (ns.some((L) => L.length && L[L.length - 1] === bon)) { toLigne(b, 'juste'); await toDis('Oui.'); break; }
-      const entendu = ns.find((L) => L.length);
-      if (!entendu) {   /* rien compris : on redemande, sans faute */
-        rates += 1;
-        toMessage('Je n\'ai pas bien entendu. Dis le résultat bien fort.', 'attention');
-        await toDis(rates > 1 ? 'Je n\'entends pas bien. Approche-toi du téléphone, et dis le résultat bien fort.' : 'Je n\'ai pas bien entendu. Recommence.');
-        if (rates >= 4) { toBloque('Je n\'arrive pas à t\'entendre. Vérifie le micro, puis appuie sur 🔄 Recommencer.'); return; }
+      if (r.silence) {
+        silences += 1;
+        if (silences >= 3) { toBloque('Je n\'entends rien. Vérifie que le micro est autorisé et branché, puis appuie sur 🔄 Recommencer.'); return; }
+        toMessage('Je n\'ai rien entendu. Dis toute la ligne, bien fort.', 'attention');
+        await toParle(j, 'Je n\'ai rien entendu. Dis toute la ligne, bien fort.');
         continue;
       }
+      silences = 0;
+      const listes = r.alternatives.map((x) => toNombresDans(x, true)).filter((L) => L.length);
+      if (listes.some((L) => L[L.length - 1] === bon)) { toLigne(b, 'juste'); await toParle(j, 'Oui.'); break; }
+      /* il a dit le début (« 2 fois 3 ») sans le résultat : ce n'est pas une faute, on lui demande la fin */
+      const debutSeul = listes.length && listes.every((L) => L.length >= 2 && ((L[L.length - 2] === TO.table && L[L.length - 1] === b) || (L[L.length - 2] === b && L[L.length - 1] === TO.table)));
+      if (!listes.length || debutSeul) {
+        rien += 1;
+        if (rien >= 4) { toBloque('Je n\'arrive pas à comprendre ce que tu dis. Rapproche-toi du micro, puis appuie sur 🔄 Recommencer.'); return; }
+        const t = debutSeul ? 'Et le résultat ? Dis toute la ligne.' : 'Je n\'ai pas bien compris. Dis toute la ligne, bien fort.';
+        toMessage(t, 'attention'); await toParle(j, t);
+        continue;
+      }
+      const dit = listes[0][listes[0].length - 1];
       essais += 1; TO.fautes += 1;
-      toMessage(`Non : <strong>${TO.table} ${TO.op} ${b} = ${bon}</strong>. Répète.`, 'faux');
-      await toDis(`Non. ${toLigneDite(b)}. Répète.`);
+      toMessage(`Non, pas ${dit} : <strong>${TO.table} ${TO.op} ${b} = ${bon}</strong>. Répète.`, 'faux');
+      await toParle(j, `Non. ${toLigneDite(b)}. Répète.`);
       if (essais >= 2) { toLigne(b, 'aide'); break; }
     }
   }
@@ -7403,11 +7420,37 @@ async function toRepete() {
   const t = TO.fautes ? `Fini ! ${TO.fautes} erreur${TO.fautes > 1 ? 's' : ''}. Recommence pour la dire sans faute.` : 'Bravo, sans aucune erreur ! Essaie maintenant de la réciter tout seul.';
   toMessage(t, TO.fautes ? '' : 'juste'); await toDis(t);
 }
-
+/* la voix parle, micro fermé (pour qu'il ne s'entende pas lui-même) */
+async function toParle(j, texte) {
+  TO.pause = true; const r = TO.rec; TO.rec = null;
+  if (r) { r._relance = true; try { r.abort(); } catch (e) {} }
+  toMicro(false);
+  await toDis(texte);
+  if (j === TO.jeton) TO.pause = false;
+}
+/* ouvre le micro (écoute continue) et attend une phrase où il y a au moins un nombre ; ou le silence */
+function toAttendsReponse(j, ms) {
+  return new Promise((ok) => {
+    let fini = false, tempo = null;
+    const fin = (x) => { if (fini) return; fini = true; clearTimeout(tempo); TO.surFinal = null; TO.resoudre = null; TO.pause = true; const r = TO.rec; TO.rec = null; if (r) { r._relance = true; try { r.abort(); } catch (e) {} } toMicro(false); ok(x); };
+    TO.resoudre = fin;
+    let gardees = [];
+    TO.surFinal = (alts) => {
+      gardees = gardees.concat(alts);
+      if (alts.some((x) => toNombresDans(x, true).length)) fin({ alternatives: alts });
+    };
+    const relance = () => { clearTimeout(tempo); tempo = setTimeout(() => fin(gardees.length ? { alternatives: gardees } : { silence: true }), ms); };
+    TO.surParole = relance;   /* tant qu'il parle, on attend encore */
+    relance();
+    TO.pause = false; TO.entendu = Date.now();
+    toReciteEcoute(j);
+  });
+}
 /* --- 🎤 Je récite tout seul : l'enfant dit toute la table, on le suit ligne par ligne ---
    Le micro reste ouvert (écoute continue) : chaque bout de phrase reconnu est vérifié aussitôt.
    À la première erreur, on coupe le micro, la voix dit la bonne ligne, et on rouvre le micro. */
 async function toRecite(reprise) {
+  TO.surFinal = null; TO.surParole = null;
   const garde = reprise ? { i: TO.i, fautes: TO.fautes } : null;
   toArrete(); TO.actif = true; TO.mode = 'recite'; const j = TO.jeton;
   document.querySelector('.to-mode[data-mode="recite"]').classList.add('on');
@@ -7440,7 +7483,8 @@ function toReciteEcoute(j) {
     for (let k = ev.resultIndex; k < ev.results.length; k += 1) {
       const res = ev.results[k];
       toEntendu(res[0].transcript);
-      if (res.isFinal) toReciteTraite(j, [...res].map((x) => x.transcript));
+      if (TO.surParole) TO.surParole();
+      if (res.isFinal) (TO.surFinal || ((alts) => toReciteTraite(j, alts)))([...res].map((x) => x.transcript));
     }
   };
   /* v33 : « network » (la connexion à la reconnaissance vocale a eu un raté) ou « aborted » arrivent de temps en temps,
