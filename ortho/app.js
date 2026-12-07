@@ -1,4 +1,4 @@
-/* MNEMORTHO v38 — app.js (assemblé) */
+/* MNEMORTHO v39 — app.js (assemblé) */
 /* ============================================================
    MNEMORTHO — programme de l'application
    L'orthographe à travers la mémoire, du CE1 à la 3e.
@@ -80,8 +80,9 @@
    v37 : bilan de progression simplifié : par domaine, la réussite aux exercices d'entraînement, au bilan d'application,
    au bilan de connaissance et au bilan de culture ;
    des conseils précis (« tu réussis très bien…, moins bien… ») et deux questions à poser (« Est-ce que je progresse en… ? », « Où dois-je travailler ? »)    v38 : nouvelle page pour se connecter ou s'inscrire, avec trois choix : « Vous avez un compte », « Créer un compte en tant qu'adulte » (e-mail, mot de passe, prénom), « Créer un compte pour votre enfant » (la fiche complète).
+   v39 : texte à corriger : une fois corrigé, le mot fautif disparaît et la bonne orthographe (étiquette verte) prend sa place, avec l'étiquette rose de la règle en dessous ; la flèche d'accord ne part plus vers le coin de l'écran.
 */
-const APP_VERSION = 'v38';
+const APP_VERSION = 'v39';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -6299,7 +6300,8 @@ function dessineCorrige() {
     const r = R[i];
     if (!r) return `<span class="co-w${CO.sel === i ? ' sel' : ''}" data-i="${i}">${esc(t.t)}</span>`;
     const lab = (cl, txt, ok, h) => `<span class="co-lab ${cl}${ok ? '' : ' corrige'}">${h || esc(txt)}</span>`;
-    return `<span class="co-mot${r.revele ? ' revele' : ''}">${r.corr ? lab('vert', t.faute.bonne, r.corrOk, motEnRouge(t.faute.bonne, { autres: [t.t] })) : '<span class="co-lab vide"></span>'}<span class="co-w fait${r.corr ? ' barre' : ''}" data-i="${i}">${esc(t.t)}</span>${r.regle ? lab('rouge', REGLES[t.faute.code].court, r.regleOk) : '<span class="co-lab vide"></span>'}</span>`;
+    /* v38 (demande de Stéphane) : une fois corrigé, le mot fautif disparaît ; l'étiquette verte (la bonne orthographe) prend sa place */
+    return `<span class="co-mot${r.revele ? ' revele' : ''}"><span class="co-lab vide"></span>${r.corr ? `<span class="co-w fait remplace" data-i="${i}">${lab('vert', t.faute.bonne, r.corrOk, motEnRouge(t.faute.bonne, { autres: [t.t] }))}</span>` : `<span class="co-w fait" data-i="${i}">${esc(t.t)}</span>`}${r.regle ? lab('rouge', REGLES[t.faute.code].court, r.regleOk) : '<span class="co-lab vide"></span>'}</span>`;
   }).join('');
   const trouvees = Object.values(R).filter((r) => r.trouve).length;
   $('nat-sentence').innerHTML = `<span class="co-titre">${esc(CO.T0.titre)} <span class="co-source">${CO.T0.source}</span></span><span class="co-texte">${html}</span>`;
@@ -6381,6 +6383,8 @@ function valideRegle(c, btn) {
   } else btn.classList.add('correct');
   const ok = c === bonne && CO.ess === 0;
   Object.assign(CO.res[i], { regle: true, regleOk: ok });
+  dessineCorrige();   /* v39 : l'étiquette rose apparaît tout de suite sous la bonne orthographe */
+  document.querySelector(`#nat-sentence .co-w[data-i="${i}"]`)?.classList.add('sel');
   if (ok) game.score += 0.5;
   const pts = (CO.res[i].corrOk ? 0.5 : 0) + (ok ? 0.5 : 0);
   const n = REGLES[bonne].nom, tn = game.parNotion[n] || (game.parNotion[n] = { c: 0, p: 0 });
@@ -6393,7 +6397,7 @@ function valideRegle(c, btn) {
   $('mm-zone').innerHTML = `<div class="co-explic"><p class="co-explic-tete"><span class="co-ex vert">${motEnRouge(t.faute.bonne, { autres: [t.t] })}</span> <span class="co-ex rouge">${REGLES[bonne].court}</span></p><p class="co-explic-texte">${guillemetsInsecables(sansFleches(ex))}</p><button type="button" id="co-suite" class="primary-button">Continuer →</button></div>`;
   /* v13 : la voix explique, et les flèches se tracent dans le texte au moment où elle parle de l'accord */
   effaceFleches(); nouvellesFleches();
-  parleExplication(ex, pts === 1, cibleCorrige(i));
+  parleExplication(ex, pts === 1, () => cibleCorrige(i));
   const suite = () => {
     if (!CO || CO.fini || CO.etat !== 'explique') return;
     if ('speechSynthesis' in window) speechSynthesis.cancel();
@@ -6424,7 +6428,7 @@ function montreExplication(i) {
   const f = CO.toks[i].faute, ex = f.ex || explicationParDefaut(f.code);
   $('mm-zone').innerHTML = `<div class="co-explic"><p class="co-explic-tete"><span class="co-ex vert">${motEnRouge(f.bonne, { autres: [CO.toks[i].t] })}</span> <span class="co-ex rouge">${REGLES[f.code].court}</span></p><p class="co-explic-texte">${guillemetsInsecables(sansFleches(ex))}</p></div>`;
   effaceFleches(); nouvellesFleches();
-  parleExplication(ex, false, cibleCorrige(i));
+  parleExplication(ex, false, () => cibleCorrige(i));
 }
 /* la correction (étiquette verte) au-dessus du mot fautif : c'est là qu'arrive la flèche */
 function cibleCorrige(i) {
@@ -7907,6 +7911,10 @@ function dessineFleche(spec, cible) {
   box.flechesFaites = box.flechesFaites || new Set();
   if (box.flechesFaites.has(spec)) return;
   box.flechesFaites.add(spec);
+  /* v38 : la cible peut être donnée par une fonction : on la cherche au moment de tracer, car le texte a pu être
+     redessiné entre-temps (sinon la flèche partait vers le coin de l'écran) */
+  if (typeof cible === 'function') cible = cible();
+  if (cible && cible.nodeType && !cible.isConnected) cible = null;
   /* ⟦=sont⟧ : la voix signale un mot (le verbe être…) : on le souligne seulement, sans flèche */
   const signal = spec.startsWith('=');
   if (signal) spec = spec.slice(1);

@@ -1,5 +1,5 @@
 /* ============================================================
-   MNEMORTHO v38 — feuille de style
+   MNEMORTHO v39 — feuille de style
    Reprend l'interface de Mnemart (ambiance de base « Salon Renoir » : beige / bronze),
    bandeau fixe en haut, mosaïque floutée à l'accueil, grille de jeu en deux colonnes.
    ============================================================ */
@@ -1304,3 +1304,7 @@ body.lefty .quiz-grid > * { direction:ltr; }
 .ins-txt b { font-size:1.05rem; }
 .ins-txt small { font-size:.85rem; opacity:.8; }
 .ins-note { margin-top:4px; }
+
+/* v39 : le texte à corriger — une fois corrigé, le mot fautif disparaît : l'étiquette verte prend sa place, à la taille du texte */
+.co-w.remplace { cursor:default; padding:0; }
+.co-w.remplace .co-lab.vert { font:700 .9em Georgia,serif; padding:0 6px; display:inline-block; line-height:1.3; }
