@@ -1,4 +1,4 @@
-/* MNEMOGRAM v133 — app.js */
+/* MNEMOGRAM v134 — app.js */
 /* ============================================================
    MNEMOGRAM — programme de l'application
    Jeu 1 : Reconnaissance des natures.
@@ -17,6 +17,7 @@ function versLeTableau() {
   s.insertAdjacentHTML('beforeend', `<span class="mm-explic-tableau">${d.innerHTML}</span>`);
   d.innerHTML = '';
 }
+/* v134 : nouvelle page pour se connecter ou s'inscrire, avec trois choix : « Vous avez un compte », « Créer un compte en tant qu'adulte » (e-mail, mot de passe, prénom), « Créer un compte pour votre enfant » (la fiche complète). */
 /* v133 : bilan de progression simplifié : pour chaque domaine (les mots, les temps et les modes, la phrase), le % aux exercices d'entraînement, au bilan d'application, au bilan de connaissance et au bilan de culture ; des conseils précis, et deux questions à poser à l'application (« Est-ce que je progresse en… ? », « Où dois-je davantage travailler ? »). */
 /* v132 : voix (« est-il », « -t-il », liaisons), compliments variés, « Dommage » au lieu de « Grrr… Raté », « petits mots » remplacés par les vrais noms ;
    v131 : bouton 🏫 « En classe : sans compte, sans risque » dans le bandeau (aussi visible sur téléphone) ;
@@ -32,7 +33,7 @@ function versLeTableau() {
    v122 : la voix traduit en phrases les « + » et les « = » des formules (voir formulesEnMots).
    v121 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation,
    fiche du joueur, scores) ; le choix droitier / gaucher est aussi dans Mes paramètres techniques.*/
-const APP_VERSION = 'v133';
+const APP_VERSION = 'v134';
 
 const $ = (id) => document.getElementById(id);
 
@@ -8477,3 +8478,92 @@ CONSEILS_NOTIONS.unshift(
   [/verbe|temps|mode|présent|passé|futur|imparfait|conditionnel|subjonctif|impératif|groupe/i, 'Trouve d\'abord l\'infinitif du verbe, puis demande-toi quand se passe l\'action.'],
   [/^nom/i, 'Un nom peut avoir un déterminant devant lui : essaie « le », « la » ou « un ».'],
 );
+/* ============================================================
+   L'INSCRIPTION EN TROIS CHOIX (7 déc. 2026, demande de Stéphane)
+   Quand on touche « Se connecter / Créer un compte », la fenêtre propose d'abord trois choix :
+     🔑 Vous avez un compte              → la connexion (e-mail et mot de passe) ;
+     🧑 Créer un compte en tant qu'adulte → la procédure simple : e-mail, mot de passe, prénom ;
+     🧒 Créer un compte pour votre enfant → la fiche complète de l'enfant (photo, proches, options).
+   Le lien du bas ramène toujours aux trois choix. Le même module sert dans les quatre applications.
+   ============================================================ */
+(function () {
+  const modal = document.getElementById('account-modal');
+  const form = document.getElementById('account-form');
+  if (!modal || !form || typeof setAccountMode !== 'function') return;
+  const el = (id) => document.getElementById(id);
+
+  const choix = document.createElement('div');
+  choix.id = 'account-choix'; choix.className = 'account-choix hidden';
+  choix.innerHTML = `
+    <button type="button" class="ins-choix" data-ins="login"><span class="ins-ico" aria-hidden="true">🔑</span><span class="ins-txt"><b>Vous avez un compte</b><small>Se connecter avec l'adresse e-mail et le mot de passe du compte.</small></span></button>
+    <button type="button" class="ins-choix" data-ins="adulte"><span class="ins-ico" aria-hidden="true">🧑</span><span class="ins-txt"><b>Créer un compte en tant qu'adulte</b><small>Pour jouer vous-même : votre adresse e-mail, un mot de passe et votre prénom.</small></span></button>
+    <button type="button" class="ins-choix" data-ins="register"><span class="ins-ico" aria-hidden="true">🧒</span><span class="ins-txt"><b>Créer un compte pour votre enfant</b><small>La fiche de l'enfant : son prénom, sa photo, et les proches qui recevront ses résultats.</small></span></button>
+    <p class="modal-hint ins-note">Le compte est commun à MNEMORTHO, MNEMOGRAM, MNEMOMATHS, MNEMOSCIENCES et MNEMART : la même adresse e-mail et le même mot de passe servent partout.</p>`;
+  form.parentNode.insertBefore(choix, form);
+
+  const toggle = el('account-toggle-mode');
+  const autres = () => [form, el('account-forgot-row'), toggle && toggle.parentNode].filter(Boolean);
+  const emailTexte = () => { const l = el('account-email')?.closest('label'); return l && [...l.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim()); };
+  const consentSpan = el('account-consent-row')?.querySelector('span');
+  const consentEnfant = consentSpan ? consentSpan.innerHTML : '';
+  const consentAdulte = 'J\'accepte la <a href="../confidentialite.html" target="_blank" rel="noopener" class="link-label">politique de confidentialité</a>.';
+
+  let direct = false;
+  window.insModeAdulte = false;
+  const base = setAccountMode;
+  setAccountMode = function (mode) {
+    /* « login » demandé de l'extérieur (bouton 👤, bloc du compte) : d'abord les trois choix */
+    if (mode === 'login' && !direct) {
+      base('login');
+      window.insModeAdulte = false;
+      el('account-modal-title').textContent = 'Votre compte';
+      choix.classList.remove('hidden');
+      autres().forEach((x) => x.classList.add('hidden'));
+      return;
+    }
+    direct = false;
+    choix.classList.add('hidden');
+    autres().forEach((x) => x.classList.remove('hidden'));
+    window.insModeAdulte = mode === 'adulte';
+    base(mode === 'adulte' ? 'register' : mode);
+    const t = emailTexte();
+    if (t) t.textContent = (mode === 'register' ? 'Adresse e-mail d\'un parent' : mode === 'adulte' ? 'Votre adresse e-mail' : 'Adresse e-mail') + '\n            ';
+    if (consentSpan) consentSpan.innerHTML = mode === 'adulte' ? consentAdulte : consentEnfant;
+    if (toggle) toggle.textContent = '← Revenir aux trois choix';
+    if (mode === 'register') el('account-modal-title').textContent = 'Créer le compte de votre enfant';
+    if (mode === 'adulte') {
+      el('account-modal-title').textContent = 'Créer un compte adulte';
+      const reg = el('account-register-fields');
+      reg.innerHTML = `
+        <fieldset class="account-fieldset" id="reg-enfant-box">
+          <legend>Vous</legend>
+          <input type="hidden" class="f-photo" value="" />
+          <div class="account-row">
+            <label>Prénom<input type="text" id="reg-enfant-prenom" autocomplete="given-name" required /></label>
+            <label>Nom (facultatif)<input type="text" id="reg-enfant-nom" autocomplete="family-name" /></label>
+          </div>
+        </fieldset>
+        <div class="hidden" id="reg-adultes"></div>
+        <p class="modal-hint">Vous pourrez ajouter une photo, et les proches qui recevront vos résultats, dans 👤 Mon compte.</p>`;
+    }
+  };
+  /* la fiche d'un compte adulte : pas de proches, pas de sorciers ni d'envoi au départ (modifiables ensuite) */
+  const lireFiche = readProfileFields;
+  readProfileFields = function (prefix) {
+    const p = lireFiche(prefix);
+    if (prefix === 'reg' && window.insModeAdulte) { p.compte = 'adulte'; p.adultes = []; p.options = { sorciers: false, envoi: false }; }
+    return p;
+  };
+  choix.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ins]'); if (!b) return;
+    direct = true;
+    setAccountMode(b.dataset.ins);
+    el('account-email')?.focus();
+  });
+  /* le lien du bas : toujours retour aux trois choix (on passe avant l'ancien « Pas encore de compte ? ») */
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest || !e.target.closest('#account-toggle-mode')) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    setAccountMode('login');
+  }, true);
+})();

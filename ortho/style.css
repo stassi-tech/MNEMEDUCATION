@@ -1,5 +1,5 @@
 /* ============================================================
-   MNEMORTHO v37 — feuille de style
+   MNEMORTHO v38 — feuille de style
    Reprend l'interface de Mnemart (ambiance de base « Salon Renoir » : beige / bronze),
    bandeau fixe en haut, mosaïque floutée à l'accueil, grille de jeu en deux colonnes.
    ============================================================ */
@@ -1294,3 +1294,13 @@ body.lefty .quiz-grid > * { direction:ltr; }
 .rp-q-reponse { min-height:1.4em; font-style:italic; color:#3b2a1a; }
 .rp-pas-encore { font-size:.78rem; white-space:nowrap; }
 @media print { .rp-questions { display:none; } }
+
+/* l'inscription en trois choix (7 déc. 2026) */
+.account-choix { display:grid; gap:12px; margin-top:8px; }
+.ins-choix { display:flex; align-items:center; gap:14px; text-align:left; width:100%; padding:14px 16px; border:2px solid #d9c7a7; border-radius:14px; background:#fffaf0; color:#3b2a1a; cursor:pointer; font:inherit; transition:border-color .15s, transform .15s; }
+.ins-choix:hover, .ins-choix:focus-visible { border-color:#9c7a4a; transform:translateY(-1px); }
+.ins-ico { font-size:2rem; line-height:1; flex:none; }
+.ins-txt { display:flex; flex-direction:column; gap:3px; }
+.ins-txt b { font-size:1.05rem; }
+.ins-txt small { font-size:.85rem; opacity:.8; }
+.ins-note { margin-top:4px; }
