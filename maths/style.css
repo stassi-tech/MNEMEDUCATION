@@ -1,4 +1,4 @@
-/* MNEMOMATHS v40 — feuille de style */
+/* MNEMOMATHS v41 — feuille de style */
 /* ============================================================
    MNEMOGRAM — feuille de style
    Reprend l'interface de Mnemart (ambiance de base « Salon Renoir » : beige / bronze),
@@ -1257,3 +1257,9 @@ body.to-ouvert { overflow:hidden; }
 .ct-table th.ct-virg, .ct-table td.ct-virg { border-right:4px solid #c62828; }
 .ct-table th.ct-virg::after { content:' ,'; color:#c62828; }
 .ct-efface { margin-top:6px; font:inherit; font-size:.85rem; background:none; border:0; color:#8a6a2f; text-decoration:underline; cursor:pointer; padding:0; }
+
+/* le métier d'architecte (CE) : la photo du bâtiment sur le tableau (8 déc. 2026) */
+.archi-photo { display:flex; flex-direction:column; align-items:center; margin:6px auto 0; }
+.archi-photo img { display:block; max-width:min(560px, 100%); max-height:300px; object-fit:contain; border-radius:8px; border:4px solid #f4ecd8; box-shadow:0 3px 10px rgba(0,0,0,.4); background:#f4ecd8; }
+.archi-photo figcaption { font:400 .75rem Georgia,serif; margin-top:4px; }
+.archi-photo figcaption a { color:#ffe066; }

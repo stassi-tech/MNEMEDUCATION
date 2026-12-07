@@ -1,4 +1,4 @@
-/* MNEMOMATHS v40 — app.js (assemblé) */
+/* MNEMOMATHS v41 — app.js (assemblé) */
 /* ============================================================
    MNEMOMATHS — programme de l'application
    Les mathématiques à travers la mémoire, du CE1 à la 3e.
@@ -57,8 +57,9 @@
    au bilan de connaissance et au bilan de culture ;
    des conseils précis (« tu réussis très bien…, moins bien… ») et deux questions à poser (« Est-ce que je progresse en… ? », « Où dois-je travailler ? »)    v39 : nouvelle page pour se connecter ou s'inscrire, avec trois choix : « Vous avez un compte », « Créer un compte en tant qu'adulte » (e-mail, mot de passe, prénom), « Créer un compte pour votre enfant » (la fiche complète).
    v40 : pour les conversions, plus de calculette : un tableau de conversion où l'on écrit les chiffres (1 case par unité, 2 pour les aires, 3 pour les volumes ; toucher une unité place la virgule) ; la voix dit les unités en entier (« de décimètre à mètre », listes d'unités), et « 22 × 100 » n'est plus lu « fois 10 puissance 0 » (les puissances 10<sup>4</sup> sont dites « 10 puissance 4 »).
+   v41 : nouvel exercice en géométrie CE, juste après « Les solides » : « Le métier d'architecte : les formes des bâtiments » (de vraies photos de monuments : pyramides de Khéops, de Chichén Itzá et du Louvre, coupole du Panthéon, Géode, Atomium, Palais Bulles, Maison carrée, Parthénon, Grande Arche, tour de Pise, château Saint-Ange, trulli ; et des questions sur le métier d'architecte)
 */
-const APP_VERSION = 'v40';
+const APP_VERSION = 'v41';
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
    v6 : les exercices et les quiz de cours du 6e – 5e (relatifs, calcul littéral, π, statistiques, probabilités, symétrie centrale…).
@@ -698,6 +699,8 @@ const PARCOURS = {
       consigne: `Regarde la figure dessinée sur l'ardoise et choisis son nom. Compte ses côtés, regarde s'ils ont la même longueur et si ses angles sont droits. Choisis toujours le <strong>nom le plus précis</strong> : un carré est aussi un rectangle, mais on l'appelle carré ! ${regle}` },
     { jeu: 'ce-solides', gen: 'solides', titre: 'Les solides', classes: ['ce'],
       consigne: `Reconnais le cube, le pavé droit, la boule, le cylindre, le cône et la pyramide, et compte leurs faces et leurs sommets. Les traits en pointillés sont les arêtes cachées, celles qu'on ne verrait pas. ${regle}` },
+    { jeu: 'ce-archi', gen: 'archi', titre: 'Le métier d\'architecte : les formes des bâtiments', classes: ['ce'],
+      consigne: `L'<strong>architecte</strong> imagine les bâtiments et dessine leurs plans. Depuis toujours, les hommes ont donné des formes de solides à leurs lieux sacrés : des <strong>pyramides</strong> (en Égypte, chez les Mayas), des <strong>coupoles</strong> en forme de demi-boule, des temples en <strong>pavé droit</strong>. Nos maisons sont souvent des pavés droits ou des cubes, mais la <strong>boule</strong> peut aussi inspirer un architecte. Regarde la photo et trouve le solide. ${regle}` },
     { jeu: 'ce-angle', gen: 'angle', titre: 'L\'angle droit', classes: ['ce'],
       consigne: `Est-ce un <strong>angle droit</strong> ? Imagine que tu poses le coin de ton équerre sur le sommet de l'angle. Si l'angle est plus fermé que l'équerre, il est plus petit qu'un angle droit ; s'il est plus ouvert, il est plus grand. ${regle}` },
     { jeu: 'ce-sym', gen: 'sym', titre: 'La symétrie', classes: ['ce'],
@@ -1581,6 +1584,74 @@ GEN.repere = (p) => {
     explication: `Chaque flèche fait avancer le robot d'une case : ${mots.join(', puis ')}. Il arrive sur la case <strong>${arrivee}</strong>.` };
 };
 
+/* ============================================================
+   LE MÉTIER D'ARCHITECTE : LES FORMES DES BÂTIMENTS (CE) — 8 déc. 2026, idée de Stéphane
+   Prolongement de « Les solides » : les civilisations ont imaginé leurs lieux sacrés en pyramide (Égypte,
+   Mayas), en coupole, c'est-à-dire en demi-boule (le Panthéon de Rome), en pavé droit (les temples grecs et
+   romains) ; nos maisons sont des pavés droits ou des cubes, mais la boule peut aussi inspirer (le Palais
+   Bulles). L'élève reconnaît le solide dans une vraie photo (Wikimedia Commons), puis répond à quelques
+   questions sur le métier d'architecte.
+   ============================================================ */
+const ARCHI_SOLIDES = [
+  { v: 'cube', html: 'Un cube' }, { v: 'pave', html: 'Un pavé droit' }, { v: 'boule', html: 'Une boule' },
+  { v: 'cylindre', html: 'Un cylindre' }, { v: 'cone', html: 'Un cône' }, { v: 'pyramide', html: 'Une pyramide' },
+];
+const ARCHI_NOM = Object.fromEntries(ARCHI_SOLIDES.map((s) => [s.v, s.html.toLowerCase()]));
+const ARCHI_PHOTOS = [
+  { f: 'Great Pyramid of Giza.jpg', nom: 'Le tombeau du roi Khéops, en Égypte', r: 'pyramide',
+    e: 'Il y a environ 4 500 ans, les Égyptiens ont bâti le tombeau de leur roi Khéops en forme de <strong>pyramide</strong> : une base carrée et quatre faces triangulaires qui montent vers le ciel.' },
+  { f: 'El Castillo Stitch 2008 Edit 1.jpg', nom: 'Le temple de Kukulcán à Chichén Itzá, au Mexique', r: 'pyramide',
+    e: 'Les Mayas ont élevé leurs temples au sommet de <strong>pyramides</strong> à marches : un escalier monte sur chaque face jusqu\'au temple.' },
+  { f: 'Louvre Museum Wikimedia Commons.jpg', nom: 'L\'entrée du musée du Louvre, à Paris', r: 'pyramide',
+    e: 'En 1989, l\'architecte Ieoh Ming Pei a imaginé une <strong>pyramide</strong> de verre pour l\'entrée du musée du Louvre : la forme la plus ancienne, avec un matériau moderne.' },
+  { f: 'Pantheon (Rome) - Dome exterior.jpg', nom: 'La coupole du Panthéon, à Rome', r: 'boule', question: 'Cette coupole, c\'est la moitié de quel solide ?',
+    e: 'Une coupole, c\'est la moitié d\'une <strong>boule</strong> : une demi-boule. Les Romains ont posé celle du Panthéon sur un grand cylindre, il y a presque 2 000 ans.' },
+  { f: 'Paris Parc de la Villette La Géode 01.jpg', nom: 'La Géode, à Paris', r: 'boule',
+    e: 'La Géode est une grande <strong>boule</strong> de miroirs, imaginée par l\'architecte Adrien Fainsilber. À l\'intérieur, on regarde des films sur un écran en demi-boule.' },
+  { f: 'The Atomium, Brussels - 54578545913.jpg', nom: 'L\'Atomium, à Bruxelles', r: 'boule',
+    e: 'L\'Atomium est fait de neuf <strong>boules</strong> reliées par des tubes, des cylindres. Il représente les atomes d\'un morceau de fer, grossis des milliards de fois.' },
+  { f: 'Théoule-sur-Mer-Miramar, Le Paleis Bulles - panoramio.jpg', nom: 'Le Palais Bulles, à Théoule-sur-Mer', r: 'boule',
+    e: 'L\'architecte Antti Lovag n\'aimait pas les angles droits : il a imaginé une maison faite de <strong>boules</strong>, comme des bulles posées sur la colline, au bord de la mer.' },
+  { f: 'Maison Carrée Nîmes.jpg', nom: 'La Maison carrée, à Nîmes', r: 'pave',
+    e: 'Malgré son nom, ce n\'est pas un cube : ce temple romain est un <strong>pavé droit</strong> entouré de colonnes, avec un toit à deux pentes. Les Romains l\'ont construit il y a plus de 2 000 ans.' },
+  { f: 'Parthenon from west.jpg', nom: 'Le Parthénon, à Athènes', r: 'pave',
+    e: 'Les Grecs ont bâti leurs temples en forme de <strong>pavé droit</strong>, entouré de colonnes. Le Parthénon était le temple de la déesse Athéna.' },
+  { f: 'Grande Arche, France - April 2011.jpg', nom: 'La Grande Arche de la Défense, près de Paris', r: 'cube',
+    e: 'L\'architecte Otto von Spreckelsen a imaginé un immense <strong>cube</strong> creux, comme une fenêtre ouverte sur la ville : il est presque aussi haut que large et que profond.' },
+  { f: 'The Leaning Tower of Pisa SB.jpeg', nom: 'La tour penchée de Pise, en Italie', r: 'cylindre',
+    e: 'La tour de Pise est un <strong>cylindre</strong> entouré de colonnes. Le sol était trop mou : elle a commencé à pencher pendant sa construction.' },
+  { f: 'Castel Sant\'Angelo at dusk, Rome, Italy.jpg', nom: 'Le château Saint-Ange, à Rome', r: 'cylindre',
+    e: 'Ce château est d\'abord le tombeau de l\'empereur Hadrien : un énorme <strong>cylindre</strong> de pierre, posé sur une base carrée.' },
+  { f: 'Trulli in Alberobello 3.jpg', nom: 'Les trulli d\'Alberobello, en Italie', r: 'cone',
+    e: 'Ces petites maisons de pierre ont un toit en forme de <strong>cône</strong>, fait de pierres posées les unes sur les autres, sans ciment.' },
+];
+const ARCHI_QUESTIONS = [
+  ['Qui imagine un bâtiment et dessine ses plans ?', 'l\'architecte', ['le maçon', 'le peintre'], 'C\'est l\'<strong>architecte</strong> : il imagine le bâtiment, choisit ses formes et dessine les plans. Ensuite, le maçon et les autres ouvriers le construisent.'],
+  ['Les Égyptiens ont bâti les tombeaux de leurs rois en forme de…', 'pyramide', ['boule', 'cylindre'], 'Les tombeaux des pharaons sont des <strong>pyramides</strong>, comme celle de Khéops : leurs faces montent vers le ciel.'],
+  ['Une coupole a la forme…', 'd\'une demi-boule', ['d\'un cube', 'd\'une pyramide'], 'Une coupole, c\'est la moitié d\'une boule : une <strong>demi-boule</strong>, comme celle du Panthéon de Rome.'],
+  ['Les Grecs et les Romains ont construit leurs temples en forme de…', 'pavé droit', ['boule', 'cône'], 'Leurs temples, comme le Parthénon ou la Maison carrée de Nîmes, sont des <strong>pavés droits</strong> entourés de colonnes.'],
+  ['La plupart des maisons ont la forme…', 'd\'un pavé droit ou d\'un cube', ['d\'une boule', 'd\'un cône'], 'Un <strong>pavé droit</strong> ou un <strong>cube</strong> se construit facilement, se meuble bien et s\'empile : on y ajoute un toit à deux pentes.'],
+  ['Le Palais Bulles, imaginé par l\'architecte Antti Lovag, est fait de…', 'boules', ['cubes', 'pyramides'], 'Antti Lovag n\'aimait pas les angles droits : sa maison est faite de <strong>boules</strong>, comme des bulles.'],
+  ['Avec quel instrument l\'architecte trace-t-il les angles droits de ses plans ?', 'l\'équerre', ['le compas', 'le thermomètre'], 'L\'<strong>équerre</strong> sert à tracer les angles droits ; le compas sert à tracer les cercles.'],
+  ['Un cylindre posé debout fait penser à…', 'une tour', ['une pyramide', 'un toit à deux pentes'], 'Beaucoup de <strong>tours</strong> sont des cylindres, comme la tour de Pise ou les tours des châteaux forts.'],
+];
+const archiPhoto = (f, l) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f.replace(/ /g, '_'))}?width=${l}`;
+let archiVus = [];
+GEN.archi = (p) => {
+  const notion = 'Le métier d\'architecte';
+  if (p < 0.02) archiVus = [];
+  if (Math.random() < 0.65) {
+    const libres = ARCHI_PHOTOS.filter((x) => !archiVus.includes(x.f));
+    const P = pick(libres.length ? libres : ARCHI_PHOTOS); archiVus.push(P.f);
+    const choix = shuffle(ARCHI_SOLIDES.filter((s) => s.v !== P.r)).slice(0, 2).concat(ARCHI_SOLIDES.find((s) => s.v === P.r));
+    const Q = P.question || 'Quel solide l\'architecte a-t-il choisi ?';
+    return { enonce: `${P.nom}.<br>${Q}`, voix: `${P.nom}. ${Q}`,
+      figure: `<figure class="archi-photo"><img src="${archiPhoto(P.f, 640)}" alt="${esc(P.nom)}" /><figcaption><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(P.f.replace(/ /g, '_'))}" target="_blank" rel="noopener">photo Wikimedia Commons</a></figcaption></figure>`,
+      choix: shuffle(choix), bonne: P.r, rep: ARCHI_NOM[P.r], notion, explication: P.e };
+  }
+  const [q, r, faux, e] = pick(ARCHI_QUESTIONS);
+  return { enonce: q, choix: shuffle([r, ...faux]).map((x) => ({ v: x, html: capitalize(x) })), bonne: r, rep: r, notion, explication: e };
+};
 
 /* ============================================================
    CM1 – CM2 : NOMBRES ET CALCULS
