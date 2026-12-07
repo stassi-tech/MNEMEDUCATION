@@ -1,4 +1,4 @@
-/* MNEMOMATHS v37 — app.js (assemblé) */
+/* MNEMOMATHS v38 — app.js (assemblé) */
 /* ============================================================
    MNEMOMATHS — programme de l'application
    Les mathématiques à travers la mémoire, du CE1 à la 3e.
@@ -52,8 +52,11 @@
    v37 : voix : « est-il », « reçoit-il », « dure-t-il » ne sont plus lus « était-il » ni « té-il » ; liaisons de « cent ans », « un an » ;
    « mœurs », « multiplications », « logarithmes » ; compliments variés et « Dommage » au lieu de « Grrr… Raté » ;
    les signes (> < × ≤ ² ³) et les conversions se disent en mots ; tableau de conversion 📏 ; cercle : plus de trait jaune pour le centre ;
-   quadrillage : « le dessin du trèfle » ; « L'atelier… dure-t-il » */
-const APP_VERSION = 'v37';
+   quadrillage : « le dessin du trèfle » ; « L'atelier… dure-t-il »
+   v38 : bilan de progression simplifié : par domaine, la réussite aux exercices d'entraînement, au bilan d'application,
+   au bilan de connaissance et au bilan de culture ;
+   des conseils précis (« tu réussis très bien…, moins bien… ») et deux questions à poser (« Est-ce que je progresse en… ? », « Où dois-je travailler ? ») */
+const APP_VERSION = 'v38';
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
    v6 : les exercices et les quiz de cours du 6e – 5e (relatifs, calcul littéral, π, statistiques, probabilités, symétrie centrale…).
@@ -4220,9 +4223,9 @@ function buildBilan(scores) {
         <div><strong>${A.questions}</strong><span>questions</span></div>
         <div><strong>${taux} %</strong><span>trouvées du premier coup</span></div>
       </div>
-      <div class="rp-cards">${cards}</div>
+      ${bilanDomainesHtml(A.list)}
       ${notionsHtml}
-      <section class="rp-section rp-next"><h3>Ton prochain défi</h3><ul class="rp-list">${defis.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
+      ${bilanConseilsHtml(A)}
       <p class="rp-closing">${E.prenom ? esc(E.prenom) + ', continue' : 'Continue'} à compter, à mesurer et à observer : chaque partie rend ta mémoire plus forte.</p>
       <div class="rp-bottom">
         <span class="rp-foot">Établi le ${esc(fmtDate(new Date()))}<br>d'après les scores de ton compte</span>
@@ -4236,7 +4239,7 @@ function bilanMessage(scores) {
   const E = playerProfile?.enfant?.prenom || '';
   const taux = A.questions ? Math.round((A.bonnes / A.questions) * 100) : 0;
   const l = [`Mon bilan sur MNEMOMATHS : ${A.list.length} partie${A.list.length > 1 ? 's' : ''}, ${taux} % des réponses trouvées du premier coup.`, ''];
-  A.exercices.forEach((r) => l.push(`- ${r.jeu} : ${r.avg} % en moyenne sur ${r.count} partie${r.count > 1 ? 's' : ''}${r.diff !== undefined ? ` (${r.early} % au début, ${r.recent} % récemment)` : ''}.`));
+  { const T = bilanParDomaine(A.list); PARTIES.forEach((p) => { l.push(`${PARTIES_NOM[p]} :`); BILAN_TYPES.forEach(([t, nom]) => { const c = T[p][t]; l.push(`- ${nom} : ${c.n ? Math.round((c.s / c.n) * 100) + ' %' : 'pas encore fait'}`); }); }); }
   const aRevoir = A.parNotion.filter((x) => x.pct < 75).sort((a, b) => a.pct - b.pct).slice(0, 4);
   if (aRevoir.length) { l.push('', 'À revoir :'); aRevoir.forEach((x) => l.push(`- ${x.nom} : ${x.pct} %`)); }
   l.push('', 'Mes dernières parties :');
@@ -7785,6 +7788,130 @@ if (typeof showQuestion === 'function') {
   };
 }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.getElementById('conv-modal')?.classList.add('hidden'); });
+/* ============================================================
+   LE BILAN DE PROGRESSION, PAR DOMAINE (7 déc. 2026, demande de Stéphane)
+   Pour chaque domaine, quatre chiffres seulement :
+     % de réussite aux exercices d'entraînement,
+     % au bilan d'application (les bilans qui mélangent les notions, et les tables par cœur),
+     % au bilan de connaissance (les quiz de cours),
+     % au bilan de culture (le quiz de culture et les questions des films).
+   Un pourcentage = les bonnes réponses du premier coup ÷ toutes les questions, sur toutes les parties jouées.
+   ============================================================ */
+const BILAN_TYPES = [
+  ['entrainement', 'Exercices d\'entraînement'],
+  ['application', 'Bilan d\'application'],
+  ['connaissance', 'Bilan de connaissance'],
+  ['culture', 'Bilan de culture'],
+];
+function bilanTypeDe(e) {
+  if (!e) return null;
+  if (e.culture || e.savant) return 'culture';
+  if (e.quizCours || (e.bilan && e.cours)) return 'connaissance';
+  if (e.bilan || e.tab) return 'application';
+  return 'entrainement';
+}
+function bilanOuEst(jeu) {
+  for (const p of PARTIES) {
+    const e = (PARCOURS[p] || []).find((x) => x.jeu === jeu);
+    if (e) return { partie: p, type: bilanTypeDe(e) };
+  }
+  /* MNEMOGRAM : un jeu qui n'est pas dans la progression, mais qui dit à quelle partie il appartient */
+  if (typeof GAMES !== 'undefined' && GAMES[jeu]) {
+    const p = GAMES[jeu].partie || (typeof partieParNiveau === 'function' ? partieParNiveau(GAMES[jeu].niveau) : null);
+    if (PARTIES.includes(p)) return { partie: p, type: bilanTypeDe(GAMES[jeu]) };
+  }
+  return null;
+}
+function bilanParDomaine(list) {
+  const T = {};
+  PARTIES.forEach((p) => { T[p] = {}; BILAN_TYPES.forEach(([t]) => { T[p][t] = { s: 0, n: 0, parties: 0 }; }); });
+  list.forEach((r) => {
+    const o = bilanOuEst(typeof exerciceDeScore === 'function' ? exerciceDeScore(r) : r.exercice);
+    if (!o || !r.total) return;
+    const c = T[o.partie][o.type]; c.s += r.score || 0; c.n += r.total; c.parties += 1;
+  });
+  return T;
+}
+function bilanDomainesHtml(list) {
+  const T = bilanParDomaine(list);
+  const bar = (pct) => `<span class="rp-bar"><span style="width:${Math.max(2, Math.min(100, pct))}%"></span></span>`;
+  return `<section class="rp-section rp-domaines">${PARTIES.map((p) => `
+    <div class="rp-domaine">
+      <h3>${esc(PARTIES_NOM[p])}</h3>
+      ${BILAN_TYPES.map(([t, nom]) => {
+        const c = T[p][t];
+        if (!c.n) return `<div class="rp-line rp-vide"><span class="rp-line-label">${nom}</span><span class="rp-pas-encore">pas encore fait</span></div>`;
+        const pct = Math.round((c.s / c.n) * 100);
+        return `<div class="rp-line"><span class="rp-line-label">${nom}</span>${bar(pct)}<span class="rp-line-pct">${pct} %</span></div>`;
+      }).join('')}
+    </div>`).join('')}
+  </section>`;
+}
+
+/* ============================================================
+   LES CONSEILS PRÉCIS, ET LES QUESTIONS À L'APPLICATION (7 déc. 2026, demande de Stéphane)
+   « Tu es très fort en addition, moins en multiplication : il faut apprendre davantage tes tables. »
+   Puis l'enfant peut demander : « Est-ce que je progresse en … ? » et « Où dois-je travailler le plus ? »
+   L'application répond à partir des scores gardés dans le compte (notion par notion, au début et récemment).
+   ============================================================ */
+const CONSEILS_NOTIONS = [
+  [/table/i, 'Il faut apprendre davantage tes tables : récite-les chaque jour à voix haute, avec le bilan « Savoir ses tables par cœur 🎤 ».'],
+  [/fraction/i, 'Reprends la fiche 📖 sur les fractions, et dessine les parts : le dénominateur dit en combien on partage, le numérateur combien on en prend.'],
+  [/conver|mesure|longueur|masse|contenance|volume|aire|dur[ée]e|heure/i, 'Sers-toi du tableau de conversion 📏 et refais l\'exercice lentement, en plaçant chaque chiffre dans sa colonne.'],
+  [/addition|soustraction|multipli|division|calcul|nombre/i, 'Fais quelques calculs de tête chaque jour : la rapidité vient avec la régularité.'],
+  [/accord|pluriel|féminin|sujet|terminaison/i, 'Avant d\'écrire la terminaison, cherche d\'abord le mot qui commande l\'accord.'],
+  [/homophone|a ou à|et ou est|on ou ont|son ou sont|ses|ces/i, 'Avant de choisir, essaie le truc du remplacement : « avait », « était », « mon »…'],
+  [/préfixe|suffixe|famille|radical|étymolog/i, 'Cherche le radical du mot, puis un mot de la même famille : il t\'aide à l\'écrire.'],
+  [/vivant|animal|plante|corps|digestion|chaîne/i, 'Revois le film et la fiche 📖, puis explique la notion à voix haute, avec tes mots.'],
+];
+const conseilPour = (nom) => (CONSEILS_NOTIONS.find(([re]) => re.test(nom)) || [null, 'Relis la fiche 📖 de la leçon, puis refais l\'exercice.'])[1];
+/* la réussite d'une notion au début et récemment (les parties dans l'ordre des dates) */
+function progresNotion(list, nom) {
+  const parts = list.filter((r) => r.parNotion && r.parNotion[nom]).map((r) => r.parNotion[nom]);
+  const p = (l) => { const c = l.reduce((t, v) => t + (v.c || 0), 0), n = l.reduce((t, v) => t + (v.p || 0), 0); return n ? Math.round((c / n) * 100) : null; };
+  if (parts.length < 2) return { n: parts.length, total: p(parts) };
+  const k = Math.max(1, Math.floor(parts.length / 2));
+  return { n: parts.length, total: p(parts), debut: p(parts.slice(0, k)), recent: p(parts.slice(-k)) };
+}
+function bilanConseilsHtml(A) {
+  window.__bilanList = A.list;
+  const N = A.parNotion;
+  const NC = N.filter((x) => !/savant|culture|diaporama|film/i.test(x.nom));   /* les conseils portent sur les notions du programme */
+  const fortes = NC.filter((x) => x.pct >= 80), faibles = NC.filter((x) => x.pct < 70).sort((a, b) => a.pct - b.pct);
+  const conseils = [];
+  if (fortes.length && faibles.length) conseils.push(`Tu réussis très bien « ${fortes[0].nom} » (${fortes[0].pct} %), moins bien « ${faibles[0].nom} » (${faibles[0].pct} %). ${conseilPour(faibles[0].nom)}`);
+  else if (faibles.length) conseils.push(`« ${faibles[0].nom} » te donne encore du mal (${faibles[0].pct} %). ${conseilPour(faibles[0].nom)}`);
+  else if (fortes.length) conseils.push(`Tu réussis très bien « ${fortes[0].nom} » (${fortes[0].pct} %)${fortes[1] ? ` et « ${fortes[1].nom} » (${fortes[1].pct} %)` : ''}. Essaie maintenant un bilan, ou l'onglet du niveau suivant !`);
+  faibles.slice(1, 3).forEach((x) => conseils.push(`« ${x.nom} » (${x.pct} %) : ${conseilPour(x.nom).replace(/^./, (c) => c.toLowerCase())}`));
+  if (!conseils.length) conseils.push('Joue encore quelques parties : tes conseils apparaîtront ici.');
+  const choix = N.slice().sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+  return `<section class="rp-section rp-next"><h3>Mes conseils</h3><ul class="rp-list">${conseils.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
+    ${choix.length ? `<section class="rp-section rp-questions"><h3>Pose une question</h3>
+      <div class="rp-q-ligne"><span>Est-ce que je progresse en</span>
+        <select id="rp-q-notion">${choix.map((x) => `<option>${esc(x.nom)}</option>`).join('')}</select>
+        <button type="button" class="rp-q-bouton" data-bq="progres">❓ Demander</button></div>
+      <div class="rp-q-ligne"><button type="button" class="rp-q-bouton" data-bq="ou">❓ Où dois-je davantage travailler ?</button></div>
+      <p class="rp-q-reponse" id="rp-q-reponse" aria-live="polite"></p></section>` : ''}`;
+}
+function reponseBilan(type) {
+  const list = window.__bilanList || [];
+  const out = document.getElementById('rp-q-reponse'); if (!out) return;
+  if (type === 'progres') {
+    const nom = document.getElementById('rp-q-notion')?.value;
+    const P = progresNotion(list, nom);
+    if (P.debut == null) out.textContent = `Pour « ${nom} », tu n'as joué qu'une fois : ${P.total} % de bonnes réponses. Rejoue, et je pourrai comparer.`;
+    else if (P.recent > P.debut) out.textContent = `Oui ! En « ${nom} », tes résultats sont montés de ${P.debut} % au début à ${P.recent} % récemment. Continue comme ça !`;
+    else if (P.recent < P.debut) out.textContent = `Pas encore : en « ${nom} », tu avais ${P.debut} % au début, et ${P.recent} % récemment. ${conseilPour(nom)}`;
+    else out.textContent = `En « ${nom} », tu restes stable, à ${P.recent} %. ${P.recent >= 80 ? 'C\'est très bien !' : conseilPour(nom)}`;
+  } else {
+    const nat = {};
+    list.forEach((r) => Object.entries(r.parNotion || {}).forEach(([k, v]) => { const t = nat[k] || (nat[k] = { c: 0, p: 0 }); t.c += v.c || 0; t.p += v.p || 0; }));
+    const L = Object.entries(nat).filter(([, v]) => v.p >= 2).map(([nom, v]) => ({ nom, pct: Math.round((v.c / v.p) * 100) })).sort((a, b) => a.pct - b.pct).slice(0, 3);
+    out.textContent = L.length && L[0].pct < 80 ? `Travaille d'abord ${L.filter((x) => x.pct < 80).map((x) => `« ${x.nom} » (${x.pct} %)`).join(', puis ')}. ${conseilPour(L[0].nom)}` : 'Partout, tu dépasses 80 % : bravo ! Passe aux bilans, ou à l\'onglet du niveau suivant.';
+  }
+  if (typeof speak === 'function' && typeof volumeLevel !== 'undefined' && volumeLevel) speak(out.textContent, 'femme', 'phrase');
+}
+document.addEventListener('click', (ev) => { const b = ev.target.closest && ev.target.closest('[data-bq]'); if (b) reponseBilan(b.dataset.bq); });
 /* =========================================================
    LES ESPACES INSÉCABLES (3 déc. 2026)
    Un guillemet ne doit jamais rester seul en fin ou en début de ligne : « le petit botaniste ».

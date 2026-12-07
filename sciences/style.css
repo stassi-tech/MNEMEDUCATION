@@ -1,4 +1,4 @@
-/* MNEMOSCIENCES v35 — feuille de style */
+/* MNEMOSCIENCES v36 — feuille de style */
 /* ============================================================
    MNEMOGRAM — feuille de style
    Reprend l'interface de Mnemart (ambiance de base « Salon Renoir » : beige / bronze),
@@ -1179,3 +1179,20 @@ body.lefty .quiz-grid > * { direction:ltr; }
 .conv-table th { background:#f3ecdc; }
 .conv-table th.conv-vue { background:#e8c66a; outline:3px solid #b3392d; outline-offset:-3px; }
 .conv-note { margin:6px 0 0; font-size:.92rem; }
+
+/* le bilan de progression par domaine (7 déc. 2026) */
+.rp-domaines { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px; }
+.rp-domaine { border:1px solid #d9c7a7; border-radius:10px; padding:10px 14px; background:rgba(255,255,255,.5); }
+.rp-domaine h3 { margin:0 0 8px; }
+.rp-domaine .rp-line { margin:6px 0; }
+.rp-pas-encore { flex:1; text-align:right; font-style:italic; color:#9a8a76; font-size:.9rem; }
+.rp-domaine .rp-line { grid-template-columns:165px 1fr 40px; font-size:.8rem; }
+.rp-domaine .rp-vide .rp-pas-encore { grid-column:2 / 4; text-align:left; }
+
+/* poser une question à l application (7 déc. 2026) */
+.rp-questions .rp-q-ligne { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:6px 0; font-family:Georgia,serif; }
+.rp-questions select { font:inherit; padding:4px 6px; border:1px solid #c9b48c; border-radius:6px; max-width:100%; }
+.rp-q-bouton { border:1px solid #9c7a4a; background:#fffaf0; color:#5a3d1e; border-radius:8px; padding:6px 12px; font-weight:700; cursor:pointer; font-family:inherit; }
+.rp-q-reponse { min-height:1.4em; font-style:italic; color:#3b2a1a; }
+.rp-pas-encore { font-size:.78rem; white-space:nowrap; }
+@media print { .rp-questions { display:none; } }
