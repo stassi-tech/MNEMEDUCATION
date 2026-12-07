@@ -1,4 +1,4 @@
-/* MNEMOMATHS v39 — app.js (assemblé) */
+/* MNEMOMATHS v40 — app.js (assemblé) */
 /* ============================================================
    MNEMOMATHS — programme de l'application
    Les mathématiques à travers la mémoire, du CE1 à la 3e.
@@ -56,8 +56,9 @@
    v38 : bilan de progression simplifié : par domaine, la réussite aux exercices d'entraînement, au bilan d'application,
    au bilan de connaissance et au bilan de culture ;
    des conseils précis (« tu réussis très bien…, moins bien… ») et deux questions à poser (« Est-ce que je progresse en… ? », « Où dois-je travailler ? »)    v39 : nouvelle page pour se connecter ou s'inscrire, avec trois choix : « Vous avez un compte », « Créer un compte en tant qu'adulte » (e-mail, mot de passe, prénom), « Créer un compte pour votre enfant » (la fiche complète).
+   v40 : pour les conversions, plus de calculette : un tableau de conversion où l'on écrit les chiffres (1 case par unité, 2 pour les aires, 3 pour les volumes ; toucher une unité place la virgule) ; la voix dit les unités en entier (« de décimètre à mètre », listes d'unités), et « 22 × 100 » n'est plus lu « fois 10 puissance 0 » (les puissances 10<sup>4</sup> sont dites « 10 puissance 4 »).
 */
-const APP_VERSION = 'v39';
+const APP_VERSION = 'v40';
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
    v6 : les exercices et les quiz de cours du 6e – 5e (relatifs, calcul littéral, π, statistiques, probabilités, symétrie centrale…).
@@ -441,30 +442,36 @@ if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => {};
    La voix lit mal les signes et les abréviations : on les écrit en toutes lettres avant de la faire parler.
    « 7 × 8 = ? » → « 7 fois 8 égale combien ? » ; « 3 cm » → « 3 centimètres » ; « 3 h 15 » → « 3 heures 15 ».
    ------------------------------------------------------------ */
-const UNITES_DITES = { mm: 'millimètres', cm: 'centimètres', dm: 'décimètres', m: 'mètres', dam: 'décamètres', hm: 'hectomètres', km: 'kilomètres', mg: 'milligrammes', cg: 'centigrammes', dg: 'décigrammes', g: 'grammes', dag: 'décagrammes', hg: 'hectogrammes', kg: 'kilogrammes', mL: 'millilitres', cL: 'centilitres', dL: 'décilitres', L: 'litres', daL: 'décalitres', hL: 'hectolitres', kL: 'kilolitres', min: 'minutes', s: 'secondes' };
+const UNITES_DITES = { mm: 'millimètres', cm: 'centimètres', dm: 'décimètres', m: 'mètres', dam: 'décamètres', hm: 'hectomètres', km: 'kilomètres', mg: 'milligrammes', cg: 'centigrammes', dg: 'décigrammes', g: 'grammes', dag: 'décagrammes', hg: 'hectogrammes', kg: 'kilogrammes', mL: 'millilitres', cL: 'centilitres', dL: 'décilitres', L: 'litres', daL: 'décalitres', hL: 'hectolitres', kL: 'kilolitres', min: 'minutes', s: 'secondes', h: 'heures' };
 const UNITES_RE = '(?:dam|daL|dag|hm|hg|hL|kL|km|kg|mm|mg|mL|cm|cg|cL|dm|dg|dL|min|m|g|L|s)';
 function voixMaths(t) {
   /* 3 déc. 2026 : une balise de mise en forme ne coupe pas un mot (« l'<strong>air</strong> » était lu « elle, air ») */
-  let s = String(t || '').replace(/<\/?(?:strong|em|b|i|u|span|mark|sup|sub|small)\b[^>]*>/gi, '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/[  ]/g, ' ');
+  let s = String(t || '').replace(/<sup>\s*([^<]*?)\s*<\/sup>/gi, (m, e) => ` puissance ${e.replace(/[−-]/g, 'moins ').replace(/\?/g, 'combien')} `)   /* 8 déc. 2026 : 10<sup>4</sup> se dit « 10 puissance 4 » (avant, il devenait « 104 ») */
+    .replace(/<\/?(?:strong|em|b|i|u|span|mark|sup|sub|small)\b[^>]*>/gi, '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/[  ]/g, ' ');
   /* 7 déc. 2026 : les signes écrits en code HTML (« &gt; », « &times; »…) n'étaient pas lus : on les remet en signes,
      puis on dit les signes en mots (> < ≤ ≥ ≠ ≈ × ÷ √ π, les puissances ² ³) */
   s = s.replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&amp;/g, '&').replace(/&times;/g, '×').replace(/&divide;/g, '÷').replace(/&minus;/g, '−')
     .replace(/&le;/g, '≤').replace(/&ge;/g, '≥').replace(/&ne;/g, '≠').replace(/&asymp;/g, '≈').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'")
     .replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (m, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&[a-z]+;/gi, ' ');
   s = s.replace(/≤/g, ' est plus petit ou égal à ').replace(/≥/g, ' est plus grand ou égal à ').replace(/≠/g, ' est différent de ').replace(/≈/g, ' environ ')
-    .replace(/√\s*/g, ' racine carrée de ').replace(/π/g, ' pi ').replace(/(\d)\s*×\s*10\s*\^?\s*(\d+)/g, '$1 fois 10 puissance $2')
+    .replace(/√\s*/g, ' racine carrée de ').replace(/π/g, ' pi ').replace(/(\d)\s*×\s*10\s*\^\s*(-?\d+)/g, '$1 fois 10 puissance $2')   /* 8 déc. 2026 : seulement avec ^ (« 22 × 100 » était lu « 22 fois 10 puissance 0 ») */
     .replace(/(\d|\))²/g, '$1 au carré').replace(/(\d|\))³/g, '$1 au cube').replace(/(\d) ?°(?!C)/g, '$1 degrés');
   s = s.replace(/(\d) (?=\d{3}\b)/g, '$1');
   /* 7 déc. 2026 (Stéphane) : « Convertis : 50 cm³ = … mL » se dit « Combien font 50 centimètres cubes en millilitres ? » */
   s = s.replace(/(?:Convertis|Complète)\s*:?\s*([\d,]+(?:\s\d{3})*)\s*([\p{L}³²]+(?:\/[\p{L}]+)?)\s*=\s*…\s*([\p{L}³²]+(?:\/[\p{L}]+)?)\.?/u, (m, n, u1, u2) => `Combien font ${n} ${u1} en ${u2} ?`);
   s = s.replace(/m\/s(?![\p{L}])/gu, 'mètres par seconde');
-  s = s.replace(new RegExp(`(?<![\\p{L}])en (${UNITES_RE})(?![\\p{L}\\p{N}²³])`, 'gu'), (m, u) => `en ${UNITES_DITES[u]}`);                     /* 3 452 → 3452 : la voix lit le nombre entier */
+  s = s.replace(new RegExp(`(?<![\\p{L}])en (${UNITES_RE}|h)(?![\\p{L}\\p{N}²³])`, 'gu'), (m, u) => `en ${UNITES_DITES[u]}`);   /* 8 déc. 2026 : « en h » → « en heures » */                     /* 3 452 → 3452 : la voix lit le nombre entier */
   s = s.replace(/(\d+)\s*\/\s*(\d+)/g, (m, a, b) => fracMots(Number(a), Number(b)));
   const nb = (n, mot) => `${n} ${n === '1' ? mot.replace(/s$/, '') : mot}`;
   s = s.replace(/(\d+) h (\d+)/g, (m, h, mi) => `${nb(h, 'heures')} ${mi}`).replace(/(\d+) h(?![\p{L}\p{N}])/gu, (m, h) => nb(h, 'heures'));   /* 3 déc. 2026 : pas de lettre juste après (« 4 hélices » ne devient pas « 4 heures élices ») */
   s = s.replace(/(\d+(?:,\d+)?) ?€/g, (m, n) => nb(n, 'euros')).replace(/(\d+) c(?![\p{L}\p{N}])/gu, (m, n) => nb(n, 'centimes'));   /* 3 déc. 2026 : « 4 côtés » n'est plus lu « 4 centimes ôtés » */
   s = s.replace(/(\d+(?:,\d+)?) ?(cm|dm|m)²/g, (m, n, u) => `${nb(n, UNITES_DITES[u])} carrés`).replace(/(\d+(?:,\d+)?) ?(cm|dm|m)³/g, (m, n, u) => `${nb(n, UNITES_DITES[u])} cubes`);
   s = s.replace(/(?<![\p{L}])(cm|dm|m)²/gu, (m, u) => `${UNITES_DITES[u]} carrés`).replace(/(?<![\p{L}])(cm|dm|m)³/gu, (m, u) => `${UNITES_DITES[u]} cubes`).replace(/km\/h/g, 'kilomètres par heure').replace(/(\d+) %/g, '$1 pour cent');
+  /* 8 déc. 2026 (Stéphane) : à l'oral, les unités se disent en entier : « de dm à m » → « de décimètres à mètres » ;
+     de même dans une liste d'unités (km, hm, dam…) ou « kg… mg » */
+  s = s.replace(new RegExp(`(?<![\\p{L}])(de|d'|à|vers|du|des|les|aux|par|en) (${UNITES_RE}|h)(?![\\p{L}\\p{N}²³])`, 'gu'), (m, d, u) => `${d} ${/^(des|les|aux|en)$/.test(d) ? UNITES_DITES[u] : UNITES_DITES[u].replace(/s$/, '')}`);   /* « de décimètre à mètre » : au singulier */
+  s = s.replace(new RegExp(`(?<![\\p{L}])(${UNITES_RE})…\\s*(${UNITES_RE})(?![\\p{L}\\p{N}])`, 'gu'), (m, a, b) => `des ${UNITES_DITES[a]} aux ${UNITES_DITES[b]}`);
+  for (let k = 0; k < 2; k += 1) s = s.replace(new RegExp(`([(,]\\s*)(${UNITES_RE})(?=\\s*[,)])`, 'gu'), (m, a, u) => `${a}${UNITES_DITES[u]}`);
   /* une abréviation n'est remplacée que si elle est isolée : pas de lettre juste après (le « m » de « mètres » reste tel quel) */
   const fin = '(?![\\p{L}\\p{N}])';
   s = s.replace(new RegExp(`(\\d+(?:,\\d+)?) ?(${UNITES_RE})${fin}`, 'gu'), (m, n, u) => nb(n, UNITES_DITES[u]));
@@ -7783,12 +7790,55 @@ if (typeof showQuestion === 'function') {
         b.addEventListener('click', () => ouvreConversion(q));
         const clavier = zone.querySelector('.mm-clavier');
         if (clavier) clavier.insertAdjacentElement('beforebegin', b); else zone.appendChild(b);
+        /* 8 déc. 2026 (Stéphane) : pour une conversion, pas de calculette, mais un tableau où l'on écrit les chiffres */
+        const T = tableAEcrire(q);
+        if (T && clavier) { clavier.replaceWith(tableAEcrireEl(T, convUnites(q))); zone.querySelector('#mm-calcul')?.remove(); }
       }
     } catch (e) {}
     return r;
   };
 }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.getElementById('conv-modal')?.classList.add('hidden'); });
+
+/* ============================================================
+   LE TABLEAU À REMPLIR (8 déc. 2026, demande de Stéphane)
+   Pour une conversion, la calculette laisse la place à un tableau de conversion où l'élève écrit lui-même
+   les chiffres, un chiffre par case : une case par unité pour les longueurs, les masses et les contenances,
+   deux pour les aires (m²), trois pour les volumes (m³), comme dans les manuels. Toucher le nom d'une unité
+   place (ou retire) la virgule juste après elle. Les deux unités de la question sont entourées.
+   C'est un brouillon : la réponse s'écrit toujours dans la case du haut.
+   ============================================================ */
+function tableAEcrire(q) {
+  const vues = convUnites(q);
+  if (vues.length < 2) return null;
+  return CONV_TABLES.find((T) => vues.every((u) => T.u.includes(u))) || null;
+}
+function tableAEcrireEl(T, vues) {
+  const n = T.id === 'vol' ? 3 : T.id === 'aire' ? 2 : 1;
+  const d = document.createElement('div');
+  d.className = 'ct-ecrire';
+  d.innerHTML = `<p class="ct-titre">Écris les chiffres, un par case. Touche une unité pour placer la virgule après elle.</p>
+    <table class="ct-table ct-${n}"><tr>${T.u.map((u, i) => `<th colspan="${n}" data-i="${i}" class="${vues.includes(u) ? 'conv-vue' : ''}" title="Placer la virgule après ${u}">${u}</th>`).join('')}</tr>
+    <tr>${T.u.map((u, i) => Array.from({ length: n }, (x, k) => `<td class="${k === n - 1 ? 'ct-fin' : ''}" data-i="${i}"><input type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="${u}" /></td>`).join('')).join('')}</tr></table>
+    <button type="button" class="ct-efface">Effacer le tableau</button>`;
+  const cases = [...d.querySelectorAll('input')];
+  cases.forEach((c, k) => {
+    c.addEventListener('input', () => { c.value = c.value.replace(/[^0-9]/g, '').slice(-1); if (c.value && cases[k + 1]) cases[k + 1].focus(); });
+    c.addEventListener('keydown', (e) => {
+      if (e.key === 'Backspace' && !c.value && cases[k - 1]) { e.preventDefault(); cases[k - 1].value = ''; cases[k - 1].focus(); }
+      else if (e.key === 'ArrowLeft' && cases[k - 1]) cases[k - 1].focus();
+      else if (e.key === 'ArrowRight' && cases[k + 1]) cases[k + 1].focus();
+      else if (e.key === 'Enter') e.preventDefault();
+    });
+  });
+  d.querySelectorAll('th').forEach((th) => th.addEventListener('click', () => {
+    const i = th.dataset.i, deja = th.classList.contains('ct-virg');
+    d.querySelectorAll('.ct-virg').forEach((x) => x.classList.remove('ct-virg'));
+    if (!deja) { th.classList.add('ct-virg'); d.querySelectorAll(`td.ct-fin[data-i="${i}"]`).forEach((x) => x.classList.add('ct-virg')); }
+  }));
+  d.querySelector('.ct-efface').addEventListener('click', () => { cases.forEach((c) => { c.value = ''; }); d.querySelectorAll('.ct-virg').forEach((x) => x.classList.remove('ct-virg')); cases[0].focus(); });
+  return d;
+}
 /* ============================================================
    LE BILAN DE PROGRESSION, PAR DOMAINE (7 déc. 2026, demande de Stéphane)
    Pour chaque domaine, quatre chiffres seulement :

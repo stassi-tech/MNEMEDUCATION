@@ -1,4 +1,4 @@
-/* MNEMOMATHS v39 — feuille de style */
+/* MNEMOMATHS v40 — feuille de style */
 /* ============================================================
    MNEMOGRAM — feuille de style
    Reprend l'interface de Mnemart (ambiance de base « Salon Renoir » : beige / bronze),
@@ -1242,3 +1242,18 @@ body.to-ouvert { overflow:hidden; }
 .ins-txt b { font-size:1.05rem; }
 .ins-txt small { font-size:.85rem; opacity:.8; }
 .ins-note { margin-top:4px; }
+
+/* le tableau de conversion à remplir, à la place de la calculette (8 déc. 2026) */
+.ct-ecrire { margin:10px 0 4px; }
+.ct-titre { font-size:.82rem; color:var(--muted,#666); margin:0 0 6px; line-height:1.3; }
+.ct-table { width:100%; border-collapse:collapse; table-layout:fixed; }
+.ct-table th { font:700 .78rem Arial,sans-serif; padding:5px 0; border:1px solid #b9a27a; background:#fbf6ea; cursor:pointer; }
+.ct-table th.conv-vue { background:#ffe9a3; outline:2px solid #c48a12; outline-offset:-2px; }
+.ct-table td { border:1px solid #d9c9a8; padding:0; height:42px; }
+.ct-table td.ct-fin { border-right:2px solid #8a6a2f; }
+.ct-table td input { width:100%; height:100%; border:0; background:transparent; text-align:center; font:700 1.3rem Arial,sans-serif; padding:0; color:var(--ink,#222); }
+.ct-table td input:focus { background:#fff6d6; outline:none; }
+.ct-table.ct-2 td input, .ct-table.ct-3 td input { font-size:1.05rem; }
+.ct-table th.ct-virg, .ct-table td.ct-virg { border-right:4px solid #c62828; }
+.ct-table th.ct-virg::after { content:' ,'; color:#c62828; }
+.ct-efface { margin-top:6px; font:inherit; font-size:.85rem; background:none; border:0; color:#8a6a2f; text-decoration:underline; cursor:pointer; padding:0; }

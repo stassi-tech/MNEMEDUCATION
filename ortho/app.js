@@ -1,4 +1,4 @@
-/* MNEMORTHO v39 — app.js (assemblé) */
+/* MNEMORTHO v40 — app.js (assemblé) */
 /* ============================================================
    MNEMORTHO — programme de l'application
    L'orthographe à travers la mémoire, du CE1 à la 3e.
@@ -81,8 +81,9 @@
    au bilan de connaissance et au bilan de culture ;
    des conseils précis (« tu réussis très bien…, moins bien… ») et deux questions à poser (« Est-ce que je progresse en… ? », « Où dois-je travailler ? »)    v38 : nouvelle page pour se connecter ou s'inscrire, avec trois choix : « Vous avez un compte », « Créer un compte en tant qu'adulte » (e-mail, mot de passe, prénom), « Créer un compte pour votre enfant » (la fiche complète).
    v39 : texte à corriger : une fois corrigé, le mot fautif disparaît et la bonne orthographe (étiquette verte) prend sa place, avec l'étiquette rose de la règle en dessous ; la flèche d'accord ne part plus vers le coin de l'écran.
+   v40 : la voix dit les unités en entier (« de décimètre à mètre », listes d'unités), et « 22 × 100 » n'est plus lu « fois 10 puissance 0 » (les puissances 10<sup>4</sup> sont dites « 10 puissance 4 »).
 */
-const APP_VERSION = 'v39';
+const APP_VERSION = 'v40';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -500,7 +501,7 @@ if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => {};
    La voix lit mal les signes et les abréviations : on les écrit en toutes lettres avant de la faire parler.
    « 7 × 8 = ? » → « 7 fois 8 égale combien ? » ; « 3 cm » → « 3 centimètres » ; « 3 h 15 » → « 3 heures 15 ».
    ------------------------------------------------------------ */
-const UNITES_DITES = { mm: 'millimètres', cm: 'centimètres', dm: 'décimètres', m: 'mètres', dam: 'décamètres', hm: 'hectomètres', km: 'kilomètres', mg: 'milligrammes', cg: 'centigrammes', dg: 'décigrammes', g: 'grammes', dag: 'décagrammes', hg: 'hectogrammes', kg: 'kilogrammes', mL: 'millilitres', cL: 'centilitres', dL: 'décilitres', L: 'litres', daL: 'décalitres', hL: 'hectolitres', kL: 'kilolitres', min: 'minutes', s: 'secondes', V: 'volts' };
+const UNITES_DITES = { mm: 'millimètres', cm: 'centimètres', dm: 'décimètres', m: 'mètres', dam: 'décamètres', hm: 'hectomètres', km: 'kilomètres', mg: 'milligrammes', cg: 'centigrammes', dg: 'décigrammes', g: 'grammes', dag: 'décagrammes', hg: 'hectogrammes', kg: 'kilogrammes', mL: 'millilitres', cL: 'centilitres', dL: 'décilitres', L: 'litres', daL: 'décalitres', hL: 'hectolitres', kL: 'kilolitres', min: 'minutes', s: 'secondes', V: 'volts', h: 'heures' };
 const UNITES_RE = '(?:dam|daL|dag|hm|hg|hL|kL|km|kg|mm|mg|mL|cm|cg|cL|dm|dg|dL|min|m|g|L|s|V)';
 /* v25 : traduit en mots les formules du tableau (« dé + coller = décoller ») pour que la voix fasse une vraie phrase */
 function formulesEnMots(s) {
@@ -516,14 +517,15 @@ function formulesEnMots(s) {
 function voixMaths(t) {
   /* v14 : une balise de mise en forme (gras, rouge…) collée dans un mot (« <strong>lait</strong>ier ») ne doit pas le couper :
      on l'enlève sans mettre d'espace, sinon la voix lisait « lait… ier » en morceaux. Les balises de bloc (br, p, div…) restent des pauses. */
-  let s = String(t || '').replace(/<\/?(?:strong|em|b|i|u|span|mark|sup|sub|small)\b[^>]*>/gi, '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/[  ]/g, ' ');
+  let s = String(t || '').replace(/<sup>\s*([^<]*?)\s*<\/sup>/gi, (m, e) => ` puissance ${e.replace(/[−-]/g, 'moins ').replace(/\?/g, 'combien')} `)   /* 8 déc. 2026 : 10<sup>4</sup> se dit « 10 puissance 4 » (avant, il devenait « 104 ») */
+    .replace(/<\/?(?:strong|em|b|i|u|span|mark|sup|sub|small)\b[^>]*>/gi, '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/[  ]/g, ' ');
   /* 7 déc. 2026 : les signes écrits en code HTML (« &gt; », « &times; »…) n'étaient pas lus : on les remet en signes,
      puis on dit les signes en mots (> < ≤ ≥ ≠ ≈ × ÷ √ π, les puissances ² ³) */
   s = s.replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&amp;/g, '&').replace(/&times;/g, '×').replace(/&divide;/g, '÷').replace(/&minus;/g, '−')
     .replace(/&le;/g, '≤').replace(/&ge;/g, '≥').replace(/&ne;/g, '≠').replace(/&asymp;/g, '≈').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'")
     .replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (m, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&[a-z]+;/gi, ' ');
   s = s.replace(/≤/g, ' est plus petit ou égal à ').replace(/≥/g, ' est plus grand ou égal à ').replace(/≠/g, ' est différent de ').replace(/≈/g, ' environ ')
-    .replace(/√\s*/g, ' racine carrée de ').replace(/π/g, ' pi ').replace(/(\d)\s*×\s*10\s*\^?\s*(\d+)/g, '$1 fois 10 puissance $2')
+    .replace(/√\s*/g, ' racine carrée de ').replace(/π/g, ' pi ').replace(/(\d)\s*×\s*10\s*\^\s*(-?\d+)/g, '$1 fois 10 puissance $2')   /* 8 déc. 2026 : seulement avec ^ (« 22 × 100 » était lu « 22 fois 10 puissance 0 ») */
     .replace(/(\d|\))²/g, '$1 au carré').replace(/(\d|\))³/g, '$1 au cube').replace(/(\d) ?°(?!C)/g, '$1 degrés');
   s = s.replace(/(\d) (?=\d{3}\b)/g, '$1');
   /* MNEMORTHO : les degrés, et les flèches des chaînes (« herbe → lapin ») lues comme une pause */
@@ -534,6 +536,11 @@ function voixMaths(t) {
   s = s.replace(/(\d+(?:,\d+)?) ?€/g, (m, n) => nb(n, 'euros')).replace(/(\d+) c(?![\p{L}\p{N}])/gu, (m, n) => nb(n, 'centimes'));   /* 3 déc. 2026 : « 4 côtés » n'est plus lu « 4 centimes ôtés » */
   s = s.replace(/(\d+(?:,\d+)?) ?(cm|dm|m)²/g, (m, n, u) => `${nb(n, UNITES_DITES[u])} carrés`).replace(/(\d+(?:,\d+)?) ?(cm|dm|m)³/g, (m, n, u) => `${nb(n, UNITES_DITES[u])} cubes`);
   s = s.replace(/(?<![\p{L}])(cm|dm|m)²/gu, (m, u) => `${UNITES_DITES[u]} carrés`).replace(/(?<![\p{L}])(cm|dm|m)³/gu, (m, u) => `${UNITES_DITES[u]} cubes`).replace(/km\/h/g, 'kilomètres par heure').replace(/(\d+) %/g, '$1 pour cent');
+  /* 8 déc. 2026 (Stéphane) : à l'oral, les unités se disent en entier : « de dm à m » → « de décimètres à mètres » ;
+     de même dans une liste d'unités (km, hm, dam…) ou « kg… mg » */
+  s = s.replace(new RegExp(`(?<![\\p{L}])(de|d'|à|vers|du|des|les|aux|par|en) (${UNITES_RE}|h)(?![\\p{L}\\p{N}²³])`, 'gu'), (m, d, u) => `${d} ${/^(des|les|aux|en)$/.test(d) ? UNITES_DITES[u] : UNITES_DITES[u].replace(/s$/, '')}`);   /* « de décimètre à mètre » : au singulier */
+  s = s.replace(new RegExp(`(?<![\\p{L}])(${UNITES_RE})…\\s*(${UNITES_RE})(?![\\p{L}\\p{N}])`, 'gu'), (m, a, b) => `des ${UNITES_DITES[a]} aux ${UNITES_DITES[b]}`);
+  for (let k = 0; k < 2; k += 1) s = s.replace(new RegExp(`([(,]\\s*)(${UNITES_RE})(?=\\s*[,)])`, 'gu'), (m, a, u) => `${a}${UNITES_DITES[u]}`);
   /* une abréviation n'est remplacée que si elle est isolée : pas de lettre juste après (le « m » de « mètres » reste tel quel) */
   const fin = '(?![\\p{L}\\p{N}])';
   s = s.replace(new RegExp(`(\\d+(?:,\\d+)?) ?(${UNITES_RE})${fin}`, 'gu'), (m, n, u) => nb(n, UNITES_DITES[u]));
