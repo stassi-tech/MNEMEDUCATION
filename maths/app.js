@@ -1,4 +1,4 @@
-/* MNEMOMATHS v36 — app.js (assemblé) */
+/* MNEMOMATHS v37 — app.js (assemblé) */
 /* ============================================================
    MNEMOMATHS — programme de l'application
    Les mathématiques à travers la mémoire, du CE1 à la 3e.
@@ -48,8 +48,12 @@
    comme dans « Je récite » ; un nombre dit seul et déformé (« si » pour six, « dis » pour dix, « oui » pour huit) est compris
    v35 : « Bilan » et « Quiz » sans numéro quand il n'y en a qu'un ; quiz de culture (Quiz 2) sur les films de chaque page ;
    « Savoir ses tables par cœur 🎤 » passe des exercices au Bilan 2 (CE et CM)
-   v36 : la voix ne coupe plus un mot mis en couleur (« l'air » n'est plus lu « elle, air ») */
-const APP_VERSION = 'v36';
+   v36 : la voix ne coupe plus un mot mis en couleur (« l'air » n'est plus lu « elle, air »)
+   v37 : voix : « est-il », « reçoit-il », « dure-t-il » ne sont plus lus « était-il » ni « té-il » ; liaisons de « cent ans », « un an » ;
+   « mœurs », « multiplications », « logarithmes » ; compliments variés et « Dommage » au lieu de « Grrr… Raté » ;
+   les signes (> < × ≤ ² ³) et les conversions se disent en mots ; tableau de conversion 📏 ; cercle : plus de trait jaune pour le centre ;
+   quadrillage : « le dessin du trèfle » ; « L'atelier… dure-t-il » */
+const APP_VERSION = 'v37';
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
    v6 : les exercices et les quiz de cours du 6e – 5e (relatifs, calcul littéral, π, statistiques, probabilités, symétrie centrale…).
@@ -120,13 +124,13 @@ const CHARACTERS = {
     nom: 'Maître Retenue', camp: 'bad', voix: 'homme',
     messages: [
       'Hum… Ce n\'est pas ça. Refais ton calcul et recommence.',
-      'Grrr… Raté ! Mais je suis sûr que tu peux trouver.',
+      'Dommage ! Ce n\'est pas la bonne réponse, mais je suis sûr que tu peux trouver.',
       'Pas tout à fait… Allez, encore un petit effort !',
       'Tss tss… Réfléchis encore un peu, tu vas y arriver.',
     ],
     perso: [
       'Hum… Ce n\'est pas ça, {E}. Refais ton calcul et recommence.',
-      'Grrr… Raté, {E} ! Mais je suis sûr que tu peux trouver.',
+      'Dommage, {E} ! Ce n\'est pas la bonne réponse, mais je suis sûr que tu peux trouver.',
       'Allez {E}, encore un petit effort !',
     ],
     famille: [
@@ -139,7 +143,7 @@ const CHARACTERS = {
       'Oh là là… Ce n\'est pas la bonne réponse. Recommence !',
       'Perdu ! Mais ne te décourage pas, essaie encore.',
       'Hmm… Relis bien la question, et réessaie.',
-      'Raté ! Courage, la bonne réponse n\'est pas loin.',
+      'Dommage ! Courage, la bonne réponse n\'est pas loin.',
     ],
     perso: [
       'Oh là là, {E}… Ce n\'est pas la bonne réponse. Recommence !',
@@ -147,7 +151,7 @@ const CHARACTERS = {
       'Courage {E}, la bonne réponse n\'est pas loin !',
     ],
     famille: [
-      'Raté, {E}… Mais {adulte} compte sur toi : essaie encore !',
+      'Dommage, {E}… Mais {adulte} compte sur toi : essaie encore !',
     ],
   },
 };
@@ -310,6 +314,9 @@ const PRON_COMMUNE = {
   'nez orange': 'né orange', 'chacun aura': 'chacun, aura',
   'chassent': 'chasse', 'montons': 'mon-tons', 'gelaient': 'jelè', 'levons': 'leuvons',
   'les os': 'lé zo', 'des os': 'dé zo', 'ses os': 'sé zo',
+  /* 7 déc. 2026 : signalés par Stéphane (mots lus à l'anglaise, liaisons oubliées) */
+  'mœurs': 'meurs', 'moeurs': 'meurs', 'multiplications': 'multiplicassion', 'logarithmes': 'logaritme', 'logarithme': 'logaritme',
+  'cent ans': 'sen tan', 'cents ans': 'sen zan', 'un an': 'un nan',
 };
 const PRON_PAR_VOIX = {
   'français france': { 'paul': '' },
@@ -393,7 +400,11 @@ function fixPronunciation(text, voice) {
   const SIGLES = { COD: 'cé-o-dé', COI: 'cé-o-i', COS: 'cé-o-èss', CC: 'cé-cé', CCL: 'cé-cé-èl', GN: 'gé-ène', GNS: 'gé-ène-èss', GV: 'gé-vé', CDN: 'cé-dé-ène' };
   out = out.replace(/(?<![\p{L}])(COD|COI|COS|CCL|CC|GNS|GN|GV|CDN)(?![\p{L}])/gu, (m) => SIGLES[m]);
   /* v92 : sujet inversé après un verbe en -t ou -d : on écrit la liaison pour la voix (répondit-elle → répondi-t-elle) */
-  out = out.replace(/(\p{L}{2,}?)[td]-(il|elle|on|ils|elles)(?![\p{L}])/giu, '$1-t-$2');
+  /* 7 déc. 2026 : le sujet inversé (« est-il », « reçoit-il », « rend-on », « dure-t-il ») : la voix lisait « es-t-il »
+     comme « était-il », et « -t-il » comme « té-il ». On écrit ce qu'on entend : « è til », « reçoi til », « ren ton », « dure til ». */
+  out = out.replace(/-t-(il|elle|on|ils|elles)(?![\p{L}])/giu, ' t$1');
+  out = out.replace(/(?<![\p{L}])est-(il|elle|on|ils|elles)(?![\p{L}])/giu, 'è t$1');
+  out = out.replace(/(\p{L}{2,}?)[td]-(il|elle|on|ils|elles)(?![\p{L}])/giu, '$1 t$2');
   return out;
 }
 
@@ -431,7 +442,19 @@ const UNITES_RE = '(?:dam|daL|dag|hm|hg|hL|kL|km|kg|mm|mg|mL|cm|cg|cL|dm|dg|dL|m
 function voixMaths(t) {
   /* 3 déc. 2026 : une balise de mise en forme ne coupe pas un mot (« l'<strong>air</strong> » était lu « elle, air ») */
   let s = String(t || '').replace(/<\/?(?:strong|em|b|i|u|span|mark|sup|sub|small)\b[^>]*>/gi, '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/[  ]/g, ' ');
-  s = s.replace(/(\d) (?=\d{3}\b)/g, '$1');                     /* 3 452 → 3452 : la voix lit le nombre entier */
+  /* 7 déc. 2026 : les signes écrits en code HTML (« &gt; », « &times; »…) n'étaient pas lus : on les remet en signes,
+     puis on dit les signes en mots (> < ≤ ≥ ≠ ≈ × ÷ √ π, les puissances ² ³) */
+  s = s.replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&amp;/g, '&').replace(/&times;/g, '×').replace(/&divide;/g, '÷').replace(/&minus;/g, '−')
+    .replace(/&le;/g, '≤').replace(/&ge;/g, '≥').replace(/&ne;/g, '≠').replace(/&asymp;/g, '≈').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'")
+    .replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (m, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&[a-z]+;/gi, ' ');
+  s = s.replace(/≤/g, ' est plus petit ou égal à ').replace(/≥/g, ' est plus grand ou égal à ').replace(/≠/g, ' est différent de ').replace(/≈/g, ' environ ')
+    .replace(/√\s*/g, ' racine carrée de ').replace(/π/g, ' pi ').replace(/(\d)\s*×\s*10\s*\^?\s*(\d+)/g, '$1 fois 10 puissance $2')
+    .replace(/(\d|\))²/g, '$1 au carré').replace(/(\d|\))³/g, '$1 au cube').replace(/(\d) ?°(?!C)/g, '$1 degrés');
+  s = s.replace(/(\d) (?=\d{3}\b)/g, '$1');
+  /* 7 déc. 2026 (Stéphane) : « Convertis : 50 cm³ = … mL » se dit « Combien font 50 centimètres cubes en millilitres ? » */
+  s = s.replace(/(?:Convertis|Complète)\s*:?\s*([\d,]+(?:\s\d{3})*)\s*([\p{L}³²]+(?:\/[\p{L}]+)?)\s*=\s*…\s*([\p{L}³²]+(?:\/[\p{L}]+)?)\.?/u, (m, n, u1, u2) => `Combien font ${n} ${u1} en ${u2} ?`);
+  s = s.replace(/m\/s(?![\p{L}])/gu, 'mètres par seconde');
+  s = s.replace(new RegExp(`(?<![\\p{L}])en (${UNITES_RE})(?![\\p{L}\\p{N}²³])`, 'gu'), (m, u) => `en ${UNITES_DITES[u]}`);                     /* 3 452 → 3452 : la voix lit le nombre entier */
   s = s.replace(/(\d+)\s*\/\s*(\d+)/g, (m, a, b) => fracMots(Number(a), Number(b)));
   const nb = (n, mot) => `${n} ${n === '1' ? mot.replace(/s$/, '') : mot}`;
   s = s.replace(/(\d+) h (\d+)/g, (m, h, mi) => `${nb(h, 'heures')} ${mi}`).replace(/(\d+) h(?![\p{L}\p{N}])/gu, (m, h) => nb(h, 'heures'));   /* 3 déc. 2026 : pas de lettre juste après (« 4 hélices » ne devient pas « 4 heures élices ») */
@@ -887,7 +910,7 @@ function figCercle(element, rot) {
   let s = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="rgba(255,255,255,.05)" stroke="${CRAIE}" stroke-width="3.5"/>`;
   if (element === 'rayon') s += `<line x1="${cx}" y1="${cy}" x2="${P[0]}" y2="${P[1]}" stroke="${JAUNE}" stroke-width="5" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="3" fill="${CRAIE}"/>`;
   if (element === 'diametre') s += `<line x1="${Q[0]}" y1="${Q[1]}" x2="${P[0]}" y2="${P[1]}" stroke="${JAUNE}" stroke-width="5" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="3" fill="${CRAIE}"/>`;
-  if (element === 'centre') s += `<circle cx="${cx}" cy="${cy}" r="8" fill="${JAUNE}"/><path d="M${cx - 16} ${cy - 16} l-14 -14" stroke="${JAUNE}" stroke-width="3" stroke-linecap="round"/>`;
+  if (element === 'centre') s += `<circle cx="${cx}" cy="${cy}" r="8" fill="${JAUNE}"/>`;   /* 7 déc. 2026 : sans le petit trait jaune, qu'on prenait pour un rayon */
   return svgArdoise(300, 220, s, 'Un cercle');
 }
 
@@ -1215,7 +1238,7 @@ GEN.durees = (p) => {
   }
   if (type === 2) {
     const debut = rnd(8, 16) * 60 + pick([0, 15, 30]), duree = pick([15, 20, 30, 40, 45, 50, 60, 75, 90]), fin = debut + duree;
-    return { enonce: `La récréation des grands commence à <strong>${fmtHeure(debut)}</strong> et finit à <strong>${fmtHeure(fin)}</strong>. Combien de <strong>minutes</strong> dure-t-elle ?`.replace('La récréation des grands', pick(['La récréation', 'L\'atelier de peinture', 'La sortie au parc', 'Le goûter'])),
+    return { enonce: `La récréation des grands commence à <strong>${fmtHeure(debut)}</strong> et finit à <strong>${fmtHeure(fin)}</strong>. Combien de <strong>minutes</strong> dure-t-elle ?`.replace(/^La récréation des grands([\s\S]*)dure-t-elle/, (m, milieu) => { const [nom, il] = pick([['La récréation', 'elle'], ['L\'atelier de peinture', 'il'], ['La sortie au parc', 'elle'], ['Le goûter', 'il']]); return `${nom}${milieu}dure-t-${il}`; }),   /* 7 déc. 2026 : « l'atelier… dure-t-il », pas « dure-t-elle » */
       saisie: { type: 'nombre', bonne: duree, unite: 'min' }, rep: `${duree} minutes`, notion,
       explication: `On compte de ${fmtHeure(debut)} à ${fmtHeure(fin)} : ${duree >= 60 ? `1 heure (60 min)${duree > 60 ? ` et encore ${duree - 60} min` : ''}` : `${duree} minutes`}. Cela dure <strong>${duree} minutes</strong>.` };
   }
@@ -1520,7 +1543,9 @@ GEN.repere = (p) => {
     const opts = new Set([bonne]);
     [[c + 1, l], [c - 1, l], [c, l + 1], [c, l - 1], [l, c]].forEach(([x, y]) => { if (opts.size < 4 && x >= 0 && y >= 0 && x < n && y < n) opts.add(nomCase(x, y, n)); });
     while (opts.size < 4) opts.add(nomCase(rnd(0, n - 1), rnd(0, n - 1), n));
-    return { enonce: `Dans quelle case est le dessin <span class="mm-ico-txt">${ic}</span> ?`, figure: figQuadrillage(n, n, [], { reperes: true, icones: [[c, l, ic]] }), choix: shuffle([...opts]).map((v) => ({ v, html: v })), bonne, rep: bonne, notion,
+    /* 7 déc. 2026 : la voix lisait « trèfle noir » pour un trèfle blanc : elle dit simplement le nom du dessin */
+    const icNom = { '★': 'de l\'étoile', '♥': 'du cœur', '☀': 'du soleil', '♣': 'du trèfle' }[ic];
+    return { enonce: `Dans quelle case est le dessin <span class="mm-ico-txt">${ic}</span> ?`, voix: `Dans quelle case est le dessin ${icNom} ?`, figure: figQuadrillage(n, n, [], { reperes: true, icones: [[c, l, ic]] }), choix: shuffle([...opts]).map((v) => ({ v, html: v })), bonne, rep: bonne, notion,
       explication: `On descend jusqu'aux lettres : le dessin est dans la colonne <strong>${'ABCDE'[c]}</strong>. On va vers la gauche jusqu'aux nombres : il est sur la ligne <strong>${n - l}</strong>. Sa case est <strong>${bonne}</strong> : d'abord la lettre, puis le nombre.` };
   }
   /* les déplacements du robot */
@@ -3661,8 +3686,15 @@ function chooseMessage(ch) {
   const r = Math.random();
   if (enfant && adultes.length && r < 0.3) { const a = pick(adultes); return { tpl: pick(ch.famille), adulte: a, photo: a.photo || playerProfile.enfant.photo }; }
   if (enfant && r < 0.75) return { tpl: pick(ch.perso), photo: playerProfile.enfant.photo };
+  /* 7 déc. 2026 (Stéphane) : des compliments plus variés ; pour les quiz et les bilans, des félicitations plus posées */
+  if (ch.camp === 'good' && Math.random() < 0.45) {
+    const quiz = typeof currentGame !== 'undefined' && currentGame && (currentGame.quizCours || currentGame.bilan || currentGame.qz);
+    return { tpl: pick(quiz && Math.random() < 0.5 ? COMPLIMENTS_QUIZ : COMPLIMENTS_COURTS) };
+  }
   return { tpl: pick(ch.messages) };
 }
+const COMPLIMENTS_COURTS = ['Excellent !', 'Bravo !', 'Parfait !', 'C\'est bien !', 'Réponse exacte !', 'C\'est parfait !'];
+const COMPLIMENTS_QUIZ = ['Félicitations pour ta réussite.', 'Je tiens à te féliciter pour le travail accompli.'];
 function fillMessage(tpl, rep, adulte) {
   let msg = tpl;
   if (rep) msg = msg.replace('{rep}', rep).replace('{Rep}', capitalize(rep));
@@ -7194,7 +7226,7 @@ function diapoEntreeParcours(sav) {
     QUIZ[cle] = sav.flatMap((s) => s.questions);
     NOTION_QUIZ[cle] = 'Culture : les savants et leurs inventions';
     const n = Math.min(12, QUIZ[cle].length);
-    const avecReal = sav.some((s) => (s.realisations || []).some((r) => r.texte));
+    const avecReal = sav.some((s) => s.invention || (s.realisations || []).some((r) => r.texte));   /* « invention » : un film qui n'est pas un savant (le moulin) */
     const noms = sav.map((s) => s.nom.replace(/ \(.*\)$/, ''));
     const liste = `${noms.slice(0, -1).join(', ')} et ${noms[noms.length - 1]}`;
     const e = {
@@ -7683,6 +7715,76 @@ document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && $('to-
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.getElementById('classe-modal')?.classList.add('hidden'); });
 })();
+/* ============================================================
+   📏 LE TABLEAU DE CONVERSION (7 déc. 2026, idée de Stéphane)
+   « Dès qu'on demande une conversion, mettre à disposition le tableau de conversion, de même qu'on met à
+   disposition la calculette. » Un bouton 📏 apparaît sous la case de réponse quand la question demande de
+   convertir ; il ouvre les tableaux (longueurs, masses, contenances, volumes), avec la ligne de la question
+   mise en avant et ses deux unités entourées.
+   ============================================================ */
+const CONV_TABLES = [
+  { id: 'long', titre: 'Les longueurs', u: ['km', 'hm', 'dam', 'm', 'dm', 'cm', 'mm'], note: 'Chaque unité vaut <strong>10 fois</strong> celle qui est à sa droite : 1 m = 10 dm = 100 cm = 1 000 mm.' },
+  { id: 'masse', titre: 'Les masses', u: ['kg', 'hg', 'dag', 'g', 'dg', 'cg', 'mg'], note: 'Chaque unité vaut <strong>10 fois</strong> celle qui est à sa droite : 1 kg = 1 000 g ; 1 g = 1 000 mg.' },
+  { id: 'cont', titre: 'Les contenances', u: ['kL', 'hL', 'daL', 'L', 'dL', 'cL', 'mL'], note: 'Chaque unité vaut <strong>10 fois</strong> celle qui est à sa droite : 1 L = 10 dL = 100 cL = 1 000 mL.' },
+  { id: 'vol', titre: 'Les volumes', u: ['m³', 'dm³', 'cm³', 'mm³'], note: 'Chaque unité vaut <strong>1 000 fois</strong> celle qui est à sa droite. Et pour passer aux contenances : <strong>1 dm³ = 1 L</strong>, <strong>1 cm³ = 1 mL</strong>.' },
+  { id: 'aire', titre: 'Les aires', u: ['km²', 'hm²', 'dam²', 'm²', 'dm²', 'cm²', 'mm²'], note: 'Chaque unité vaut <strong>100 fois</strong> celle qui est à sa droite : 1 m² = 100 dm² = 10 000 cm².' },
+];
+/* les unités citées dans la question (dans l'ordre où elles apparaissent) */
+function convUnites(q) {
+  const t = String(q.enonce || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ') + (q.saisie?.unite ? ` ${q.saisie.unite}` : '');
+  const toutes = CONV_TABLES.flatMap((T) => T.u).sort((a, b) => b.length - a.length);
+  const vues = [];
+  const re = new RegExp(`(?<![\\p{L}])(${toutes.join('|')})(?![\\p{L}²³])`, 'gu');
+  let m; while ((m = re.exec(t))) if (!vues.includes(m[1])) vues.push(m[1]);
+  return vues;
+}
+function estConversion(q) {
+  if (!q || !q.saisie) return false;
+  const t = String(q.enonce || '').replace(/<[^>]+>/g, ' ');
+  return /Convertis|conversion/i.test(t + ' ' + (q.notion || '')) || (/=\s*…/.test(t) && convUnites(q).length >= 2);
+}
+function ouvreConversion(q) {
+  const vues = convUnites(q || {});
+  let m = document.getElementById('conv-modal');
+  if (!m) {
+    m = document.createElement('div');
+    m.id = 'conv-modal'; m.className = 'modal-backdrop hidden'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Tableau de conversion');
+    document.body.appendChild(m);
+    m.addEventListener('click', (e) => { if (e.target === m || e.target.closest('[data-close]')) m.classList.add('hidden'); });
+  }
+  const utiles = CONV_TABLES.filter((T) => T.u.some((u) => vues.includes(u)));
+  const liste = utiles.length ? utiles.concat(CONV_TABLES.filter((T) => !utiles.includes(T))) : CONV_TABLES;
+  m.innerHTML = `<div class="modal-card conv-card">
+    <button type="button" class="modal-close-x" data-close="conv-modal" aria-label="Fermer" title="Fermer">✕</button>
+    <h2>📏 Le tableau de conversion</h2>
+    <p class="conv-aide">Place le chiffre des unités dans la colonne de l'unité de départ, puis lis le nombre dans la colonne de l'unité demandée (ajoute des zéros si besoin).</p>
+    ${liste.map((T, i) => `<div class="conv-bloc${utiles.includes(T) ? ' conv-utile' : ''}${!utiles.includes(T) && utiles.length ? ' conv-replie' : ''}">
+      <h3>${T.titre}</h3>
+      <table class="conv-table"><tr>${T.u.map((u) => `<th class="${vues.includes(u) ? 'conv-vue' : ''}">${u}</th>`).join('')}</tr><tr>${T.u.map(() => '<td></td>').join('')}</tr></table>
+      <p class="conv-note">${T.note}</p></div>`).join('')}
+  </div>`;
+  m.classList.remove('hidden');
+}
+/* le bouton 📏, sous la case de réponse, pour chaque question de conversion */
+if (typeof showQuestion === 'function') {
+  const showQuestionSansConversion = showQuestion;
+  showQuestion = function showQuestionAvecConversion(...args) {
+    const r = showQuestionSansConversion.apply(this, args);
+    try {
+      const q = game.questions[game.index];
+      const zone = document.getElementById('mm-zone');
+      if (estConversion(q) && zone && !zone.querySelector('.conv-bouton')) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'conv-bouton'; b.innerHTML = '📏 Tableau de conversion';
+        b.addEventListener('click', () => ouvreConversion(q));
+        const clavier = zone.querySelector('.mm-clavier');
+        if (clavier) clavier.insertAdjacentElement('beforebegin', b); else zone.appendChild(b);
+      }
+    } catch (e) {}
+    return r;
+  };
+}
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.getElementById('conv-modal')?.classList.add('hidden'); });
 /* =========================================================
    LES ESPACES INSÉCABLES (3 déc. 2026)
    Un guillemet ne doit jamais rester seul en fin ou en début de ligne : « le petit botaniste ».

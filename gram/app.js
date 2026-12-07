@@ -1,4 +1,4 @@
-/* MNEMOGRAM v131 — app.js */
+/* MNEMOGRAM v132 — app.js */
 /* ============================================================
    MNEMOGRAM — programme de l'application
    Jeu 1 : Reconnaissance des natures.
@@ -17,7 +17,8 @@ function versLeTableau() {
   s.insertAdjacentHTML('beforeend', `<span class="mm-explic-tableau">${d.innerHTML}</span>`);
   d.innerHTML = '';
 }
-/* v131 : bouton 🏫 « En classe : sans compte, sans risque » dans le bandeau (aussi visible sur téléphone) ;
+/* v132 : voix (« est-il », « -t-il », liaisons), compliments variés, « Dommage » au lieu de « Grrr… Raté », « petits mots » remplacés par les vrais noms ;
+   v131 : bouton 🏫 « En classe : sans compte, sans risque » dans le bandeau (aussi visible sur téléphone) ;
    v130 : guillemets et ? ! : ; insécables partout ; texte des diaporamas justifié ;
    v130 : correction du quiz de cours : une bonne réponse contenant « » ou « ? » (ex. « Qui est-ce qui… ? ») était comptée fausse ; le bouton « Écouter la question » ne recouvre plus la fin de l'explication sur téléphone.
    v129 : le diaporama de Bescherelle s'ouvre et se referme sur son visage (le médaillon de sa tombe, trouvé par Stéphane).
@@ -30,7 +31,7 @@ function versLeTableau() {
    v122 : la voix traduit en phrases les « + » et les « = » des formules (voir formulesEnMots).
    v121 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation,
    fiche du joueur, scores) ; le choix droitier / gaucher est aussi dans Mes paramètres techniques.*/
-const APP_VERSION = 'v131';
+const APP_VERSION = 'v132';
 
 const $ = (id) => document.getElementById(id);
 
@@ -65,7 +66,7 @@ const NATURES = [
     explication: "L'adverbe précise comment, quand ou combien : vite, demain, très, ne… pas.",
     exemples: 'demain, joyeusement, bientôt, pourquoi, ne… pas, trop, assez, très' },
   { code: 'P',  nom: 'Préposition', article: 'une préposition', groupe: 'invariables',
-    explication: "La préposition est un petit mot qui sert de lien : à, de, dans, sur, avec, pour, sous…",
+    explication: "La préposition est un mot invariable qui sert de lien : à, de, dans, sur, avec, pour, sous…",
     exemples: 'à, de, dans, par, pour, sur, avec' },
   { code: 'CC', nom: 'Conjonction de coordination', article: 'une conjonction de coordination', groupe: 'invariables',
     explication: "La conjonction de coordination relie deux mots ou deux morceaux de phrase : mais, ou, et, donc, or, ni, car.",
@@ -135,11 +136,11 @@ const FONCTIONS = [
     q: (v) => `Qui est-ce qui ${v} ?` },
   { code: 'F.cod', court: 'COD', nom: "Complément d'objet direct (COD)", article: 'un COD', groupe: 'fnom',
     exemples: 'verbe d\'action + quoi ? = COD',
-    explication: "Le COD complète le verbe directement, sans petit mot entre les deux. On le trouve avec la question « quoi ? » (ou « qui ? ») après le verbe : *La fille mange quoi ?* → *une pomme*.",
+    explication: "Le COD complète le verbe directement, sans préposition entre les deux. On le trouve avec la question « quoi ? » (ou « qui ? ») après le verbe : *La fille mange quoi ?* → *une pomme*.",
     q: (v) => `${v} + quoi ?` },
   { code: 'F.coi', court: 'COI', nom: "Complément d'objet indirect (COI)", article: 'un COI', groupe: 'fnom',
     exemples: 'verbe d\'action + de quoi ? à quoi ? = COI',
-    explication: "Le COI complète le verbe avec un petit mot entre les deux (*à*, *de*). On le trouve avec la question « à quoi ? » ou « de quoi ? » après le verbe : *Je parle à qui ?* → *à mon ami*.",
+    explication: "Le COI complète le verbe avec une préposition entre les deux (*à*, *de*). On le trouve avec la question « à quoi ? » ou « de quoi ? » après le verbe : *Je parle à qui ?* → *à mon ami*.",
     q: (v, p) => `${v} + ${p === 'de' || p === 'd\'' ? 'de qui ? de quoi' : 'à qui ? à quoi'} ?` },
   { code: 'F.cos', court: 'COS', nom: "Complément d'objet second (COS)", article: 'un COS', groupe: 'fnom',
     exemples: 'verbe + COD + de quoi ? à quoi ? = COS',
@@ -197,7 +198,7 @@ const FONCTIONS = [
     q: (v) => `Avec qui, sans qui ${v} ?` },
   { code: 'F.cdn', court: 'Complément du nom', nom: 'Complément du nom', article: 'un complément du nom', groupe: 'fgn',
     exemples: 'nom + de (d\', du) + nom = complément du nom',
-    explication: "Le complément du nom complète un nom ; il est relié à lui par un petit mot (*de*, *d'*, *du*) : *le chat de mon voisin*, *un jus d'orange*. Il fait partie du groupe nominal.",
+    explication: "Le complément du nom complète un nom ; il est relié à lui par une préposition (*de*, *d'*, *du*) : *le chat de mon voisin*, *un jus d'orange*. Il fait partie du groupe nominal.",
     q: () => '' },
   { code: 'F.epi', court: 'Épithète', nom: 'Épithète', article: 'un adjectif épithète', groupe: 'fadj',
     exemples: 'nom + adjectif collé à lui = épithète',
@@ -741,13 +742,13 @@ const CHARACTERS = {
     nom: 'Maître Rature', camp: 'bad', voix: 'homme',
     messages: [
       'Hum… Ce n\'est pas ça. Relis bien la phrase et recommence.',
-      'Grrr… Raté ! Mais je suis sûr que tu peux trouver.',
+      'Dommage ! Ce n\'est pas la bonne réponse, mais je suis sûr que tu peux trouver.',
       'Pas tout à fait… Allez, encore un petit effort !',
       'Tss tss… Réfléchis encore un peu, tu vas y arriver.',
     ],
     perso: [
       'Hum… Ce n\'est pas ça, {E}. Relis bien la phrase et recommence.',
-      'Grrr… Raté, {E} ! Mais je suis sûr que tu peux trouver.',
+      'Dommage, {E} ! Ce n\'est pas la bonne réponse, mais je suis sûr que tu peux trouver.',
       'Allez {E}, encore un petit effort !',
     ],
     famille: [
@@ -760,7 +761,7 @@ const CHARACTERS = {
       'Oh là là… Ce n\'est pas la bonne réponse. Recommence !',
       'Perdu ! Mais ne te décourage pas, essaie encore.',
       'Hmm… Regarde bien le mot qui clignote, et réessaie.',
-      'Raté ! Courage, la bonne réponse n\'est pas loin.',
+      'Dommage ! Courage, la bonne réponse n\'est pas loin.',
     ],
     perso: [
       'Oh là là, {E}… Ce n\'est pas la bonne réponse. Recommence !',
@@ -768,7 +769,7 @@ const CHARACTERS = {
       'Courage {E}, la bonne réponse n\'est pas loin !',
     ],
     famille: [
-      'Raté, {E}… Mais {adulte} compte sur toi : essaie encore !',
+      'Dommage, {E}… Mais {adulte} compte sur toi : essaie encore !',
     ],
   },
 };
@@ -923,6 +924,9 @@ const PRON_COMMUNE = {
   'nez orange': 'né orange', 'chacun aura': 'chacun, aura',
   'chassent': 'chasse', 'montons': 'mon-tons', 'gelaient': 'jelè', 'levons': 'leuvons',
   'les os': 'lé zo', 'des os': 'dé zo', 'ses os': 'sé zo',
+  /* 7 déc. 2026 : signalés par Stéphane (mots lus à l'anglaise, liaisons oubliées) */
+  'mœurs': 'meurs', 'moeurs': 'meurs', 'multiplications': 'multiplicassion', 'logarithmes': 'logaritme', 'logarithme': 'logaritme',
+  'cent ans': 'sen tan', 'cents ans': 'sen zan', 'un an': 'un nan',
 };
 const PRON_PAR_VOIX = {
   'français france': { 'paul': '' },
@@ -1008,7 +1012,11 @@ function fixPronunciation(text, voice) {
   const LETTRES = { a: 'a', b: 'bé', c: 'cé', d: 'dé', e: 'e', é: 'é', è: 'è', f: 'èf', g: 'gé', h: 'ache', i: 'i', j: 'ji', k: 'ka', l: 'èl', m: 'èm', n: 'ène', o: 'o', p: 'pé', q: 'ku', r: 'èr', s: 'èss', t: 'té', u: 'u', v: 'vé', x: 'iks', y: 'i grec', z: 'zèd' };
   out = out.replace(/(^|[\s«(])-([a-zéè]{1,4})(?![\p{L}-])/gu, (m, av, t) => av + [...t].map((c) => LETTRES[c] || c).join(', '));
   /* v92 : sujet inversé après un verbe en -t ou -d : on écrit la liaison pour la voix (répondit-elle → répondi-t-elle) */
-  out = out.replace(/(\p{L}{2,}?)[td]-(il|elle|on|ils|elles)(?![\p{L}])/giu, '$1-t-$2');
+  /* 7 déc. 2026 : le sujet inversé (« est-il », « reçoit-il », « rend-on », « dure-t-il ») : la voix lisait « es-t-il »
+     comme « était-il », et « -t-il » comme « té-il ». On écrit ce qu'on entend : « è til », « reçoi til », « ren ton », « dure til ». */
+  out = out.replace(/-t-(il|elle|on|ils|elles)(?![\p{L}])/giu, ' t$1');
+  out = out.replace(/(?<![\p{L}])est-(il|elle|on|ils|elles)(?![\p{L}])/giu, 'è t$1');
+  out = out.replace(/(\p{L}{2,}?)[td]-(il|elle|on|ils|elles)(?![\p{L}])/giu, '$1 t$2');
   return out;
 }
 
@@ -1078,7 +1086,7 @@ const PARCOURS = {
       tmQuestion: 'est-ce un <strong>nom commun</strong> ou un <strong>nom propre</strong> ?', tmBilan: 'Un <strong>nom commun</strong> désigne n\'importe quel être ou objet d\'une même sorte (<em>un chat, une ville</em>) : il a un déterminant devant lui. Un <strong>nom propre</strong> désigne un être ou un lieu unique (<em>Moustache, Paris, la Seine</em>) : il commence toujours par une <strong>majuscule</strong>.',
       consigne: 'Des <strong>noms</strong> sont soulignés. Appuie sur chacun et dis si c\'est un <strong>nom commun</strong> (<em>un chat, une ville</em>) ou un <strong>nom propre</strong> (<em>Moustache, Paris</em>), qui commence par une majuscule. Chaque bonne réponse du premier coup vaut 1 point.' },
     { jeu: 'ce-dets', titre: 'Trouver les déterminants', classes: ['ce'],
-      consigne: 'Dans ce petit texte, touche tous les <strong>déterminants</strong> : ce sont les petits mots placés devant le nom (<em>le, la, les, un, une, des, mon, ta, ses, ce, cette, ces…</em>). Chaque déterminant trouvé vaut 1 point ; si tu touches un autre mot, tu perds un demi-point.' },
+      consigne: 'Dans ce petit texte, touche tous les <strong>déterminants</strong> : ce sont les mots placés devant le nom (<em>le, la, les, un, une, des, mon, ta, ses, ce, cette, ces…</em>). Chaque déterminant trouvé vaut 1 point ; si tu touches un autre mot, tu perds un demi-point.' },
     { jeu: 'ce-det3', titre: 'Les natures de déterminants', classes: ['ce'], tmNiv: 'ce-det3', sansMode: true, tmListe: 'det3',
       tmQuestion: 'quelle sorte de <strong>déterminant</strong> ?', tmBilan: 'Les <strong>articles</strong> : <em>le, la, l\', les</em> (articles définis), <em>un, une, des</em> (articles indéfinis). Les <strong>déterminants possessifs</strong> disent à qui est la chose : <em>mon, ton, son, ma, ta, sa, mes, tes, ses, notre, votre, leur, nos, vos, leurs</em>. Les <strong>déterminants démonstratifs</strong> montrent la chose : <em>ce, cet, cette, ces</em>.',
       consigne: 'Des <strong>déterminants</strong> sont soulignés. Pour chacun, dis si c\'est un <strong>article</strong> (<em>le, la, les, un, une, des</em>), un <strong>déterminant possessif</strong> (<em>mon, ta, ses, leur…</em> : à qui est-ce ?) ou un <strong>déterminant démonstratif</strong> (<em>ce, cette, ces</em> : on montre). Chaque bonne réponse du premier coup vaut 1 point.' },
@@ -1098,7 +1106,7 @@ const PARCOURS = {
     { jeu: 'ce-ccp', titre: 'Les compléments de phrase', classes: ['ce'],
       consigne: 'Trouve les <strong>compléments de phrase</strong> : ils disent <strong>où</strong>, <strong>quand</strong> ou <strong>comment</strong> se passe l\'action. On peut les <strong>déplacer</strong> ou les <strong>supprimer</strong> : la phrase garde son sens (<em>Ce matin, je me lève → Je me lève ce matin → Je me lève</em>). Touche <strong>un seul mot</strong> : le nom commun (<em>matin</em>) ou l\'adverbe (<em>vite</em>). Chaque complément trouvé vaut 1 point ; si tu touches un autre mot, tu perds un demi-point.' },
     { jeu: 'ce-nat5', titre: 'Nom commun, nom propre, déterminant, adjectif qualificatif, verbe ou pronom ?', classes: ['ce'], tmNiv: 'ce-nat5', sansMode: true, svNat: true, tmListe: 'nat5',
-      tmQuestion: 'quelle est sa <strong>nature</strong> ?', tmBilan: 'Le <strong>nom commun</strong> désigne une personne, un animal, une chose (<em>un chat, une maison</em>) ; le <strong>nom propre</strong> désigne une personne ou un lieu unique et commence par une majuscule (<em>Léo, Paris</em>) ; le <strong>déterminant</strong> est le petit mot devant le nom (<em>le, une, mon, ce</em>) ; l\'<strong>adjectif</strong> dit comment est le nom ; le <strong>verbe</strong> dit ce qu\'on fait ou ce qui se passe, et il change avec le moment ; le <strong>pronom</strong> remplace un nom (<em>il, elle, nous, le, les</em>).',
+      tmQuestion: 'quelle est sa <strong>nature</strong> ?', tmBilan: 'Le <strong>nom commun</strong> désigne une personne, un animal, une chose (<em>un chat, une maison</em>) ; le <strong>nom propre</strong> désigne une personne ou un lieu unique et commence par une majuscule (<em>Léo, Paris</em>) ; le <strong>déterminant</strong> est le mot placé devant le nom (<em>le, une, mon, ce</em>) ; l\'<strong>adjectif</strong> dit comment est le nom ; le <strong>verbe</strong> dit ce qu\'on fait ou ce qui se passe, et il change avec le moment ; le <strong>pronom</strong> remplace un nom (<em>il, elle, nous, le, les</em>).',
       consigne: 'Pour chaque phrase, trois étapes, toujours dans cet ordre. <strong>1.</strong> Trouve d\'abord le <strong>verbe</strong> et touche-le. <strong>2.</strong> Trouve son <strong>sujet</strong> : pose la question « Qui est-ce qui… ? », touche <strong>un seul mot</strong>, puis dis sa <strong>nature</strong>. <strong>3.</strong> Donne la <strong>nature</strong> des autres mots soulignés : <strong>nom commun</strong>, <strong>nom propre</strong>, <strong>déterminant</strong>, <strong>adjectif qualificatif</strong>, <strong>verbe</strong> ou <strong>pronom</strong>. Chaque mot vaut 1 point s\'il est trouvé du premier coup.' },
     { jeu: 'ce-bilannat', titre: 'Reconnaître la nature des mots', classes: ['ce'], bilan: true, tmNiv: 'ce-bilannat', sansMode: true, svNat: true, tmListe: 'nat5',
       tmQuestion: 'quelle est sa <strong>nature</strong> ?', tmBilan: 'Tu as reconnu les grandes natures de mots. Le <strong>nom commun</strong> désigne une personne, un animal, une chose ; le <strong>nom propre</strong> désigne un être ou un lieu unique, avec une majuscule ; le <strong>déterminant</strong> l\'annonce (<em>le, une, mon, ce</em>) ; l\'<strong>adjectif</strong> dit comment il est ; le <strong>verbe</strong> dit l\'action et change avec le moment ; le <strong>pronom</strong> remplace un nom.',
@@ -1196,7 +1204,7 @@ const PARCOURS = {
       consigne: 'Dans ce petit texte, touche tous les <strong>verbes conjugués</strong>. Pour les reconnaître, change le moment de la phrase : le mot qui change, c\'est le verbe (<em>il court → hier il courait</em>). Chaque verbe trouvé vaut 1 point ; si tu touches un mot qui n\'est pas un verbe conjugué, tu perds un demi-point.' },
     { jeu: 'ce-inf', titre: 'Trouver l\'infinitif du verbe', classes: ['ce'] },
     { jeu: 'ce-quand', titre: 'Passé, présent ou futur : quand se passe l\'action ?', classes: ['ce'], tmNiv: 'ce-quand', sansMode: true, tmListe: 'quand',
-      tmQuestion: 'quand se passe l\'action de ce verbe ?', tmBilan: 'Pour savoir <strong>quand se passe l\'action</strong>, on regarde les petits mots qui donnent le moment (<em>hier, aujourd\'hui, demain, autrefois, bientôt</em>) et la forme du verbe : <strong>passé</strong> (<em>il a fait, il faisait</em>), <strong>présent</strong> (<em>il fait</em>), <strong>futur</strong> (<em>il fera</em>).',
+      tmQuestion: 'quand se passe l\'action de ce verbe ?', tmBilan: 'Pour savoir <strong>quand se passe l\'action</strong>, on regarde les adverbes et les groupes de mots qui donnent le moment (<em>hier, aujourd\'hui, demain, autrefois, bientôt</em>) et la forme du verbe : <strong>passé</strong> (<em>il a fait, il faisait</em>), <strong>présent</strong> (<em>il fait</em>), <strong>futur</strong> (<em>il fera</em>).',
       consigne: 'Dans ce petit texte, des <strong>verbes</strong> sont soulignés. Pour chacun, dis <strong>quand se passe l\'action</strong> : dans le <strong>passé</strong>, au <strong>présent</strong> (maintenant) ou dans le <strong>futur</strong>. Aide-toi des mots <em>hier, aujourd\'hui, demain</em>. Chaque verbe vaut 1 point.' },
     { jeu: 'ce-pres', titre: 'Le présent', classes: ['ce'] },
     { jeu: 'ce-fut', titre: 'Le futur', classes: ['ce'] },
@@ -1304,7 +1312,7 @@ const PARCOURS = {
     { jeu: 'ce-paroles', titre: 'Les paroles des personnages', classes: ['ce'],
       consigne: 'Dans une histoire, les personnages parlent. On écrit leurs paroles <strong>entre guillemets</strong> « … » : c\'est le <strong>discours direct</strong>. Touche toutes les <strong>paroles des personnages</strong>. Chaque parole trouvée vaut 1 point ; si tu touches un mot du récit, tu perds un demi-point.' },
     { jeu: 'ce-guill', titre: 'Placer les guillemets', classes: ['ce'],
-      consigne: 'Dans cette histoire, les personnages parlent, mais on a oublié les <strong>guillemets</strong> « … ». Touche les <strong>paroles</strong> de chaque personnage : les guillemets viendront les entourer. Les petits mots qui disent qui parle (<em>dit Léo, demande Lina</em>) font partie du récit : ne les touche pas. Chaque parole trouvée vaut 1 point ; si tu touches un mot du récit, tu perds un demi-point.' },
+      consigne: 'Dans cette histoire, les personnages parlent, mais on a oublié les <strong>guillemets</strong> « … ». Touche les <strong>paroles</strong> de chaque personnage : les guillemets viendront les entourer. Les mots qui disent qui parle (<em>dit Léo, demande Lina</em>) font partie du récit : ne les touche pas. Chaque parole trouvée vaut 1 point ; si tu touches un mot du récit, tu perds un demi-point.' },
     { jeu: 'ce-tirets', titre: 'Le dialogue avec des tirets', classes: ['ce'], tmNiv: 'ce-tirets', sansMode: true, tmListe: 'locut',
       tmQuestion: 'qui parle ?', tmBilan: 'Dans un <strong>dialogue</strong>, on peut écrire les paroles sans guillemets à chaque fois : chaque <strong>réplique</strong> commence par un <strong>tiret</strong>, et chaque nouveau tiret annonce que <strong>l\'autre personnage</strong> répond. On n\'écrit pas toujours le nom de celui qui parle : on le devine, parce que les deux personnages parlent chacun à leur tour.',
       consigne: 'Léo et Lina discutent. Leurs paroles ne sont pas entre guillemets : chaque <strong>réplique</strong> commence par un <strong>tiret</strong> (—), et le nom de celui qui parle n\'est pas toujours écrit. Chaque nouveau tiret annonce que l\'autre répond. Pour chaque réplique soulignée, dis <strong>qui parle</strong> : <strong>Léo</strong> ou <strong>Lina</strong>. Chaque bonne réponse du premier coup vaut 1 point.' },
@@ -1759,8 +1767,15 @@ function chooseMessage(ch) {
   const r = Math.random();
   if (enfant && adultes.length && r < 0.3) { const a = pick(adultes); return { tpl: pick(ch.famille), adulte: a, photo: a.photo || playerProfile.enfant.photo }; }
   if (enfant && r < 0.75) return { tpl: pick(ch.perso), photo: playerProfile.enfant.photo };
+  /* 7 déc. 2026 (Stéphane) : des compliments plus variés ; pour les quiz et les bilans, des félicitations plus posées */
+  if (ch.camp === 'good' && Math.random() < 0.45) {
+    const quiz = typeof currentGame !== 'undefined' && currentGame && (currentGame.quizCours || currentGame.bilan || currentGame.qz);
+    return { tpl: pick(quiz && Math.random() < 0.5 ? COMPLIMENTS_QUIZ : COMPLIMENTS_COURTS) };
+  }
   return { tpl: pick(ch.messages) };
 }
+const COMPLIMENTS_COURTS = ['Excellent !', 'Bravo !', 'Parfait !', 'C\'est bien !', 'Réponse exacte !', 'C\'est parfait !'];
+const COMPLIMENTS_QUIZ = ['Félicitations pour ta réussite.', 'Je tiens à te féliciter pour le travail accompli.'];
 function fillMessage(tpl, nature, adulte) {
   let msg = tpl;
   if (nature) msg = msg.replace('{nature}', nature.article).replace('{Nature}', capitalize(nature.article));
@@ -2414,7 +2429,7 @@ const CARTES_GV = {
     const k = gnState.objet, inf = infV(q);
     if (k === 'F.att') return { vert: false, texte: `Le sujet « ${motV(q, q.a.suj.i)} » est-il décrit par un attribut, c'est-à-dire un mot qui lui attribue une caractéristique ?`, choix: ['oui', 'non'] };
     if (k === 'F.cod') return { vert: false, texte: `Le verbe « ${inf} » a-t-il un mot de fonction COD, qui répondrait à la question « ${inf} + quoi ? » et qui désignerait ${OBJET} sur lequel porte l'action ${deInf(inf)} ?`, choix: ['oui', 'non'] };
-    if (k === 'F.coi') return { vert: false, texte: `Le verbe « ${inf} » a-t-il un mot de fonction COI, qui répondrait à la question « ${inf} + à qui ? à quoi ? de quoi ? » et qui désignerait ${OBJET} sur lequel porte l'action ${deInf(inf)}, relié au verbe par un petit mot ?`, choix: ['oui', 'non'] };
+    if (k === 'F.coi') return { vert: false, texte: `Le verbe « ${inf} » a-t-il un mot de fonction COI, qui répondrait à la question « ${inf} + à qui ? à quoi ? de quoi ? » et qui désignerait ${OBJET} sur lequel porte l'action ${deInf(inf)}, relié au verbe par une préposition ?`, choix: ['oui', 'non'] };
     return { vert: false, texte: `Le verbe « ${inf} » a-t-il aussi un mot de fonction COS, qui répondrait à la question « ${inf} quelque chose + à qui ? à quoi ? de qui ? de quoi ? » et qui désignerait un second objet (la personne ou la chose destinataire de l'action) ?`, choix: ['oui', 'non'] };
   },
   obj: (q) => ({ vert: false, texte: gnState.objet === 'F.att' ? `Appuie sur l'attribut du sujet « ${motV(q, q.a.suj.i)} ».` : `Appuie sur le ${NOM_FN[gnState.objet]} du verbe « ${infV(q)} ».` }),
@@ -2568,7 +2583,7 @@ function resumeGV(q, html) {
   if (a.cos) r.push(`Elle a aussi un second objet, ${groupe(a.cos)} ; c'est le COS, le complément d'objet second${qr(a.cos, `${texteV(q, a.cod)} à qui`).replace(` ${texteV(q, a.cod)} à qui`, ` ${texteV(q, a.cod)} à qui`)}`.replace(/([^.])$/, '$1.'));
   if (a.coi) {
     const lui = /^Pr\./.test(mots[a.coi.i].tag);
-    r.push(`Cette action ${deInf(inf)} porte sur un objet (la personne ou la chose destinataire de l'action), ${groupe(a.coi)} ; c'est le COI, le complément d'objet indirect, ${lui ? `car ${g(motV(q, a.coi.i))} veut dire ${g('à ' + motV(q, a.coi.i))}` : 'relié au verbe par un petit mot'}.`);
+    r.push(`Cette action ${deInf(inf)} porte sur un objet (la personne ou la chose destinataire de l'action), ${groupe(a.coi)} ; c'est le COI, le complément d'objet indirect, ${lui ? `car ${g(motV(q, a.coi.i))} veut dire ${g('à ' + motV(q, a.coi.i))}` : 'relié au verbe par une préposition'}.`);
   }
   if (!a.cod && !a.coi) r.push(`Ici, cette action ${deInf(inf)} ne porte sur aucun objet : il n'y a ni COD ni COI.`);
   /* « qui explique quand le boulanger fabrique le pain » */
@@ -3794,11 +3809,11 @@ const TVCFG = {
     non: (w) => `Non : « ${esc(w)} » n'est pas un verbe conjugué${/(er|ir|re)$/.test(w) && w.length > 3 ? ' (si c\'est un verbe, il est à l\'infinitif)' : ''}`,
     fin: 'Pour trouver le <strong>verbe conjugué</strong>, change le moment de la phrase : le mot qui change, c\'est le verbe (<em>il court → hier il courait → demain il courra</em>). On peut aussi l\'encadrer avec « ne… pas » : <em>il ne court pas</em>. L\'<strong>infinitif</strong> (<em>nager, pêcher</em>) est le nom du verbe : il n\'est pas conjugué.' },
   'ce-noms': { instr: 'Trouve les noms communs et les noms propres', u: ['nom', 'noms'], m: true, carte: 'Touche dans le texte tous les <strong>noms communs</strong> et tous les <strong>noms propres</strong>.', aide: 'Un nom désigne une personne, un animal, une chose ou une idée : on peut mettre devant lui <em>le, la, un, une</em> (<em>la pluie, un dragon</em>). Les <strong>noms propres</strong> (<em>Léa, Paris</em>) commencent par une majuscule : ce sont aussi des noms.', ok: (w) => (/^(Léa|Tom|Lina|Pirate|Paul|Juliette)$/.test(w) ? `Oui, « ${esc(w)} » est un nom propre !` : `Oui, « ${esc(w)} » est un nom commun !`),
-    non: (w) => `Non : « ${esc(w)} » n'est ni un nom commun, ni un nom propre${/^(le|la|les|un|une|des|mon|ma|mes|ton|ta|tes|son|sa|ses|ce|cette|ces|nos|notre|leur|leurs)$/i.test(w) ? ' : c\'est le petit mot qui l\'annonce, le déterminant' : ''}`,
+    non: (w) => `Non : « ${esc(w)} » n'est ni un nom commun, ni un nom propre${/^(le|la|les|un|une|des|mon|ma|mes|ton|ta|tes|son|sa|ses|ce|cette|ces|nos|notre|leur|leurs)$/i.test(w) ? ' : c\'est le déterminant, qui annonce le nom' : ''}`,
     fin: 'Le <strong>nom</strong> désigne une personne, un animal, une chose ou une idée. Pour le reconnaître, on essaie de mettre <em>le, la, un</em> ou <em>une</em> devant lui. Les <strong>noms propres</strong> (prénoms, noms de villes, de pays, d\'animaux familiers) commencent par une majuscule.' },
-  'ce-dets': { instr: 'Trouve les déterminants', u: ['déterminant', 'déterminants'], m: true, carte: 'Touche dans le texte tous les <strong>déterminants</strong>.', aide: 'Le déterminant est le petit mot placé <strong>devant le nom</strong> : <em>le, la, les, un, une, des, mon, ta, ses, leur, ce, cette, ces…</em> Il annonce le nom et dit s\'il est masculin ou féminin, singulier ou pluriel.', ok: 'Oui, c\'est un déterminant !',
+  'ce-dets': { instr: 'Trouve les déterminants', u: ['déterminant', 'déterminants'], m: true, carte: 'Touche dans le texte tous les <strong>déterminants</strong>.', aide: 'Le déterminant est le mot placé <strong>devant le nom</strong> : <em>le, la, les, un, une, des, mon, ta, ses, leur, ce, cette, ces…</em> Il annonce le nom et dit s\'il est masculin ou féminin, singulier ou pluriel.', ok: 'Oui, c\'est un déterminant !',
     non: (w) => `Non : « ${esc(w)} » n'est pas un déterminant`,
-    fin: 'Le <strong>déterminant</strong> est le petit mot qui se place <strong>devant le nom</strong> pour l\'annoncer : les articles (<em>le, la, les, un, une, des</em>), les possessifs (<em>mon, ta, ses, leur…</em>), les démonstratifs (<em>ce, cette, ces</em>). Il porte le genre et le nombre du nom.' },
+    fin: 'Le <strong>déterminant</strong> est le mot qui se place <strong>devant le nom</strong> pour l\'annoncer : les articles (<em>le, la, les, un, une, des</em>), les possessifs (<em>mon, ta, ses, leur…</em>), les démonstratifs (<em>ce, cette, ces</em>). Il porte le genre et le nombre du nom.' },
   'ce-adjs': { instr: 'Trouve les adjectifs qualificatifs', u: ['adjectif qualificatif', 'adjectifs qualificatifs'], m: true, carte: 'Touche dans le texte tous les <strong>adjectifs qualificatifs</strong>.', aide: 'L\'adjectif dit <strong>comment est</strong> le nom : sa couleur, sa taille, son caractère… Il est à côté du nom (<em>un chat <strong>noir</strong>, une <strong>petite</strong> souris</em>) ou après le verbe <em>être</em> (<em>le ciel est <strong>bleu</strong></em>). Il s\'accorde avec le nom.', ok: 'Oui, c\'est un adjectif !',
     non: (w) => `Non : « ${esc(w)} » n'est pas un adjectif`,
     fin: 'L\'<strong>adjectif</strong> dit <strong>comment est</strong> le nom. On peut l\'enlever sans que la phrase soit fausse (<em>un chat noir → un chat</em>), ou le mettre après <em>être</em> (<em>le chat est noir</em>). Il prend le genre et le nombre du nom : <em>des fleurs rouges</em>, <em>une grande girafe</em>.' },
@@ -3810,14 +3825,14 @@ const TVCFG = {
     fin: 'Pour trouver le <strong>sujet</strong>, on pose la question « <strong>Qui est-ce qui</strong>… ? » (ou « <strong>Qu\'est-ce qui</strong>… ? ») devant le verbe. Le sujet commande l\'accord du verbe : <em>le chat dort, les chats dorment</em>. On peut l\'encadrer avec « <strong>c\'est… qui</strong> » : <em>c\'est le chat qui dort</em>.' },
 };
 Object.assign(TVCFG, {
-  'ce-paroles': { fem: true, instr: 'Trouve les paroles des personnages', u: ['parole', 'paroles'], carte: 'Touche toutes les <strong>paroles des personnages</strong>.', aide: 'Les paroles sont écrites <strong>entre guillemets</strong> « … ». Juste à côté, de petits mots disent qui parle (<em>dit Léo, demande-t-elle</em>) : ils font partie du récit, pas des paroles.', ok: 'Oui, ce sont des paroles d\'un personnage !',
+  'ce-paroles': { fem: true, instr: 'Trouve les paroles des personnages', u: ['parole', 'paroles'], carte: 'Touche toutes les <strong>paroles des personnages</strong>.', aide: 'Les paroles sont écrites <strong>entre guillemets</strong> « … ». Juste à côté, des mots disent qui parle (<em>dit Léo, demande-t-elle</em>) : ils font partie du récit, pas des paroles.', ok: 'Oui, ce sont des paroles d\'un personnage !',
     non: (w) => `Non : « ${esc(w)} » fait partie du récit, ce n'est pas une parole entre guillemets`,
     fin: 'Quand on écrit les paroles d\'un personnage telles qu\'il les a dites, on les met <strong>entre guillemets</strong> « … » : c\'est le <strong>discours direct</strong>. Un petit groupe de mots dit souvent qui parle et comment : <em>dit-il, demande-t-elle, crie Léo</em>. Dans un dialogue, chaque nouvelle réplique change de personnage.' },
   'ce-ccp': { instr: 'Trouve les compléments de phrase', u: ['complément', 'compléments'], carte: 'Touche le mot principal de chaque <strong>complément de phrase</strong> : un nom commun (<em>matin</em>) ou un adverbe (<em>vite</em>).', aide: 'Ils disent <strong>où</strong>, <strong>quand</strong> ou <strong>comment</strong> se passe l\'action. On peut les <strong>déplacer</strong> ou les <strong>supprimer</strong> : la phrase garde son sens. Dans <em>dans la cuisine</em>, touche seulement le nom commun <em>cuisine</em>.', ok: 'Oui, c\'est un complément de phrase !',
     non: (w) => `Non : « ${esc(w)} » ne fait pas partie d'un complément de phrase. Essaie de le déplacer ou de le supprimer`,
     fin: 'Les <strong>compléments de phrase</strong> disent <strong>où</strong> (<em>dans le jardin</em>), <strong>quand</strong> (<em>ce matin</em>) ou <strong>comment</strong> (<em>doucement</em>) se passe l\'action. On les reconnaît parce qu\'on peut les <strong>déplacer</strong> (<em>Ce matin, je me lève → Je me lève ce matin</em>) ou les <strong>supprimer</strong> (<em>Je me lève</em>). Placés en tête de phrase, ils sont souvent suivis d\'une virgule.' },
 });
-TVCFG['ce-guill'] = { guill: true, fem: true, instr: 'Place les guillemets autour des paroles', u: ['parole', 'paroles'], carte: 'Touche les <strong>paroles</strong> de chaque personnage : les guillemets « … » viendront les entourer.', aide: 'Cherche ce que dit le personnage, mot pour mot. Les petits mots qui disent qui parle et comment (<em>dit Léo, crie Lina, demande maman</em>) font partie du récit : ils restent en dehors des guillemets.', ok: 'Oui !',
+TVCFG['ce-guill'] = { guill: true, fem: true, instr: 'Place les guillemets autour des paroles', u: ['parole', 'paroles'], carte: 'Touche les <strong>paroles</strong> de chaque personnage : les guillemets « … » viendront les entourer.', aide: 'Cherche ce que dit le personnage, mot pour mot. Les mots qui disent qui parle et comment (<em>dit Léo, crie Lina, demande maman</em>) font partie du récit : ils restent en dehors des guillemets.', ok: 'Oui !',
   non: (w) => `Non : « ${esc(w)} » fait partie du récit, ce n'est pas une parole d'un personnage`,
   fin: 'On met les paroles d\'un personnage <strong>entre guillemets</strong> « … », telles qu\'il les a dites : c\'est le <strong>discours direct</strong>. Les mots qui disent qui parle (<em>dit Léo, crie Lina</em>) appartiennent au récit : ils restent hors des guillemets. Quand la parole vient juste après « : », elle commence par une majuscule.' };
 TVCFG['cm-paroles'] = { instr: 'Trouve les répliques du dialogue', u: ['réplique', 'répliques'], carte: 'Touche toutes les <strong>répliques</strong> des personnages.', aide: 'Dans un dialogue, chaque réplique commence par un <strong>tiret</strong> (—). Les petits groupes qui disent qui parle (<em>crie-t-il, demande Théo</em>) appartiennent au récit : ne les touche pas.', ok: 'Oui, c\'est une réplique !',

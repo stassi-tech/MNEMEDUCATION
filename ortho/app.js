@@ -1,4 +1,4 @@
-/* MNEMORTHO v35 — app.js (assemblé) */
+/* MNEMORTHO v36 — app.js (assemblé) */
 /* ============================================================
    MNEMORTHO — programme de l'application
    L'orthographe à travers la mémoire, du CE1 à la 3e.
@@ -72,8 +72,12 @@
    le texte des diaporamas est justifié
    v34 : bouton 🏫 « En classe : sans compte, sans risque » dans le bandeau (aussi visible sur téléphone) : ce que l'ordinateur garde,
    ce qui n'est gardé nulle part, la règle pour l'enseignant (ne pas se connecter sur les ordinateurs de la classe), et quoi dire aux enfants
-   v35 : « Bilan » et « Quiz » sans numéro quand il n'y en a qu'un */
-const APP_VERSION = 'v35';
+   v35 : « Bilan » et « Quiz » sans numéro quand il n'y en a qu'un
+   v36 : voix : « est-il », « reçoit-il », « dure-t-il » ne sont plus lus « était-il » ni « té-il » ; liaisons de « cent ans », « un an » ;
+   « mœurs », « multiplications », « logarithmes » ; compliments variés et « Dommage » au lieu de « Grrr… Raté » ;
+   la voix lit l'explication écrite ; les terminaisons citées s'épellent (« e, r », « e, z ») ; natures grammaticales des homophones ;
+   « petits mots » remplacés par les vrais noms ; règle 2 et règle 3 complétées ; consignes des préfixes savants rédigées */
+const APP_VERSION = 'v36';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -139,13 +143,13 @@ const CHARACTERS = {
     nom: 'Maître Pâté', camp: 'bad', voix: 'homme',
     messages: [
       'Splotch… Ce n\'est pas ça. Réfléchis encore et recommence.',
-      'Grrr… Raté ! Mais je suis sûr que tu peux trouver.',
+      'Dommage ! Ce n\'est pas la bonne réponse, mais je suis sûr que tu peux trouver.',
       'Pas tout à fait… Allez, encore un petit effort !',
       'Tss tss… Relis bien, tu vas y arriver.',
     ],
     perso: [
       'Splotch… Ce n\'est pas ça, {E}. Réfléchis encore et recommence.',
-      'Grrr… Raté, {E} ! Mais je suis sûr que tu peux trouver.',
+      'Dommage, {E} ! Ce n\'est pas la bonne réponse, mais je suis sûr que tu peux trouver.',
       'Allez {E}, encore un petit effort !',
     ],
     famille: [
@@ -158,7 +162,7 @@ const CHARACTERS = {
       'Oh là là… Ce n\'est pas la bonne réponse. Recommence !',
       'Perdu ! Mais ne te décourage pas, essaie encore.',
       'Hmm… Relis bien la question, et réessaie.',
-      'Raté ! Courage, la bonne écriture n\'est pas loin.',
+      'Dommage ! Courage, la bonne écriture n\'est pas loin.',
     ],
     perso: [
       'Oh là là, {E}… Ce n\'est pas la bonne réponse. Recommence !',
@@ -166,7 +170,7 @@ const CHARACTERS = {
       'Courage {E}, la bonne écriture n\'est pas loin !',
     ],
     famille: [
-      'Raté, {E}… Mais {adulte} compte sur toi : essaie encore !',
+      'Dommage, {E}… Mais {adulte} compte sur toi : essaie encore !',
     ],
   },
 };
@@ -336,6 +340,9 @@ const PRON_COMMUNE = {
   'nez orange': 'né orange', 'chacun aura': 'chacun, aura',
   'chassent': 'chasse', 'montons': 'mon-tons', 'gelaient': 'jelè', 'levons': 'leuvons',
   'les os': 'lé zo', 'des os': 'dé zo', 'ses os': 'sé zo',
+  /* 7 déc. 2026 : signalés par Stéphane (mots lus à l'anglaise, liaisons oubliées) */
+  'mœurs': 'meurs', 'moeurs': 'meurs', 'multiplications': 'multiplicassion', 'logarithmes': 'logaritme', 'logarithme': 'logaritme',
+  'cent ans': 'sen tan', 'cents ans': 'sen zan', 'un an': 'un nan',
 };
 const PRON_PAR_VOIX = {
   'français france': { 'paul': '' },
@@ -419,7 +426,11 @@ function fixPronunciation(text, voice) {
   const SIGLES = { COD: 'cé-o-dé', COI: 'cé-o-i', COS: 'cé-o-èss', CC: 'cé-cé', CCL: 'cé-cé-èl', GN: 'gé-ène', GNS: 'gé-ène-èss', GV: 'gé-vé', CDN: 'cé-dé-ène' };
   out = out.replace(/(?<![\p{L}])(COD|COI|COS|CCL|CC|GNS|GN|GV|CDN)(?![\p{L}])/gu, (m) => SIGLES[m]);
   /* v92 : sujet inversé après un verbe en -t ou -d : on écrit la liaison pour la voix (répondit-elle → répondi-t-elle) */
-  out = out.replace(/(\p{L}{2,}?)[td]-(il|elle|on|ils|elles)(?![\p{L}])/giu, '$1-t-$2');
+  /* 7 déc. 2026 : le sujet inversé (« est-il », « reçoit-il », « rend-on », « dure-t-il ») : la voix lisait « es-t-il »
+     comme « était-il », et « -t-il » comme « té-il ». On écrit ce qu'on entend : « è til », « reçoi til », « ren ton », « dure til ». */
+  out = out.replace(/-t-(il|elle|on|ils|elles)(?![\p{L}])/giu, ' t$1');
+  out = out.replace(/(?<![\p{L}])est-(il|elle|on|ils|elles)(?![\p{L}])/giu, 'è t$1');
+  out = out.replace(/(\p{L}{2,}?)[td]-(il|elle|on|ils|elles)(?![\p{L}])/giu, '$1 t$2');
   return out;
 }
 
@@ -435,10 +446,19 @@ const VOICE_STYLES = {
    (-oser, -tion, ad-), les crochets des sons ([è]) et les flèches, avant de lui donner le texte */
 /* 3 déc. 2026 : une lettre citée seule se dit par son nom : « on double le m. » était lu « on double le monsieur »
    (M. = monsieur). On ne touche qu'aux lettres entre guillemets ou après « le, du, un, au, double… ». */
-const NOMS_LETTRES = { b: 'bé', c: 'cé', d: 'dé', f: 'èf', g: 'gé', h: 'ache', j: 'ji', k: 'ka', l: 'èl', m: 'èm', n: 'èn', p: 'pé', q: 'ku', r: 'èr', s: 'èsse', t: 'té', v: 'vé', w: 'double vé', x: 'ixe', y: 'i grec', z: 'zèd' };
+const NOMS_LETTRES = { b: 'bé', c: 'cé', d: 'dé', f: 'èf', g: 'gé', h: 'ache', j: 'ji', k: 'ka', l: 'èl', m: 'èm', n: 'èn', p: 'pé', q: 'ku', r: 'èr', s: 'esse', t: 'té', v: 'vé', w: 'double vé', x: 'ixe', y: 'i grec', z: 'zèd' };
 const nomLettre = (l) => NOMS_LETTRES[l.toLowerCase()] || l;
-function lettresDites(t) {
+/* 7 déc. 2026 : une terminaison citée (« er », « ez », « ent »…) s'épelle lettre par lettre ; « œ » se dit « o, e collés » */
+const GROUPES_EPELES = new Set(['er', 'ez', 'ent', 'nt', 'ts', 'ds', 'ss', 'rr', 'll', 'mm', 'nn', 'tt', 'pp', 'ff', 'cc', 'gg', 'gu', 'qu', 'ch', 'ph', 'th', 'sc', 'eau', 'eaux', 'aux', 'oeu', 'œu']);
+const NOM_LETTRE_EPELEE = (l) => ({ e: 'e', a: 'a', i: 'i', o: 'o', u: 'u', y: 'i grec', é: 'é', è: 'è' }[l] || NOMS_LETTRES[l] || l);
+function groupesEpeles(t) {
   return String(t || '')
+    .replace(/«[\s\u00a0\u202f]*(?:<[^>]+>)*(œ)(?:<\/[^>]+>)*[\s\u00a0\u202f]*»/gi, '« o, e collés »')
+    .replace(/(?<![\p{L}])(?:<[^>]+>)*œ(?:<\/[^>]+>)*(?![\p{L}])/gu, 'o, e collés')
+    .replace(/«[\s\u00a0\u202f]*(?:<[^>]+>)*([a-zœ]{2,4})(?:<\/[^>]+>)*[\s\u00a0\u202f]*»/gi, (m, g) => (GROUPES_EPELES.has(g.toLowerCase()) ? `« ${[...g.toLowerCase()].map(NOM_LETTRE_EPELEE).join(', ')} »` : m));
+}
+function lettresDites(t) {
+  return groupesEpeles(t)
     .replace(/«[\s\u00a0\u202f]*(?:<[^>]+>)*([b-df-hj-np-tv-zB-DF-HJ-NP-TV-Z])(?:<\/[^>]+>)*[\s\u00a0\u202f]*»/g, (m, l) => `« ${nomLettre(l)} »`)
     .replace(/(^|[\s(])(le|du|un|au|deux|double|ce|son|leur|des|les)\s+(?:<[^>]+>)*([b-df-hj-np-tv-zB-DF-HJ-NP-TV-Z])(?:<\/[^>]+>)*(?=[\s.,;:!?)]|$)/gi, (m, d, art, l) => `${d}${art} ${nomLettre(l)}`);
 }
@@ -492,6 +512,14 @@ function voixMaths(t) {
   /* v14 : une balise de mise en forme (gras, rouge…) collée dans un mot (« <strong>lait</strong>ier ») ne doit pas le couper :
      on l'enlève sans mettre d'espace, sinon la voix lisait « lait… ier » en morceaux. Les balises de bloc (br, p, div…) restent des pauses. */
   let s = String(t || '').replace(/<\/?(?:strong|em|b|i|u|span|mark|sup|sub|small)\b[^>]*>/gi, '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/[  ]/g, ' ');
+  /* 7 déc. 2026 : les signes écrits en code HTML (« &gt; », « &times; »…) n'étaient pas lus : on les remet en signes,
+     puis on dit les signes en mots (> < ≤ ≥ ≠ ≈ × ÷ √ π, les puissances ² ³) */
+  s = s.replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&amp;/g, '&').replace(/&times;/g, '×').replace(/&divide;/g, '÷').replace(/&minus;/g, '−')
+    .replace(/&le;/g, '≤').replace(/&ge;/g, '≥').replace(/&ne;/g, '≠').replace(/&asymp;/g, '≈').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'")
+    .replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (m, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&[a-z]+;/gi, ' ');
+  s = s.replace(/≤/g, ' est plus petit ou égal à ').replace(/≥/g, ' est plus grand ou égal à ').replace(/≠/g, ' est différent de ').replace(/≈/g, ' environ ')
+    .replace(/√\s*/g, ' racine carrée de ').replace(/π/g, ' pi ').replace(/(\d)\s*×\s*10\s*\^?\s*(\d+)/g, '$1 fois 10 puissance $2')
+    .replace(/(\d|\))²/g, '$1 au carré').replace(/(\d|\))³/g, '$1 au cube').replace(/(\d) ?°(?!C)/g, '$1 degrés');
   s = s.replace(/(\d) (?=\d{3}\b)/g, '$1');
   /* MNEMORTHO : les degrés, et les flèches des chaînes (« herbe → lapin ») lues comme une pause */
   s = s.replace(/(\d+(?:,\d+)?) ?°C/g, (m, n) => `${n} degré${n === '1' || n === '0' ? '' : 's'}`).replace(/°C/g, 'degrés').replace(/→/g, ', ');                     /* 3 452 → 3452 : la voix lit le nombre entier */
@@ -1638,7 +1666,7 @@ const B_R1CE = [
   PH('Les oiseaux se sont … sur le toit.', 'posés', ['poser'], '« Ils se sont <em>vendus</em> » : on entend « vendu », donc c\'est le participe passé (ici au pluriel : <strong>posés</strong>).', 1),
   PH('Ne laisse pas … le lait !', 'déborder', ['débordé'], '« Ne laisse pas <em>vendre</em> » : <strong>er</strong>.', 1),
   PH('J\'ai fini de … mes devoirs.', 'recopier', ['recopié'], '« J\'ai fini de <em>vendre</em> » : <strong>er</strong>.', 1),
-  PH('Vous … les mains avant de manger.', 'lavez', ['laver', 'lavé'], 'Avec <em>vous</em>, le verbe se termine par <strong>ez</strong> : vous lavez.', 1),
+  PH('Vous vous … les mains avant de manger.', 'lavez', ['laver', 'lavé'], 'Avec <em>vous</em>, le verbe se termine par <strong>ez</strong> : vous vous lavez.', 1),
   /* v5 : ajouts pour arriver à une trentaine de questions */
   PH("Le maître va … la leçon.", "expliquer", ["expliqué"], "« Le maître va <em>vendre</em> » : <strong>er</strong>.", 0),
   PH("Le maître a … la leçon.", "expliqué", ["expliquer"], "« Le maître a <em>vendu</em> » : <strong>é</strong>.", 0),
@@ -2921,37 +2949,39 @@ const B_ETYMO = [
 GEN.etymo = genBanque(B_ETYMO, 'L\'étymologie : doublets et lettres étymologiques');
 
 /* --- Les préfixes savants et leurs pièges --- */
+/* 7 déc. 2026 (Stéphane) : « il faut davantage rédiger la consigne » : chaque question nomme le préfixe par son sens
+   et son origine, le radical ou le mot de base, et ce que veut dire le mot obtenu */
 const B_PREFIXES = [
-  QX("Le contraire de <strong>moral</strong> (qui ne se soucie pas de la morale), c'est…", "amoral", ["ammoral", "anmoral"], "Le <strong>a-</strong> privatif grec : <em>amoral, apolitique</em> ; <strong>an-</strong> devant une voyelle : <em>anormal, analphabète</em>.", 0),
-  QX("Qui ne sait ni lire ni écrire : un…", "analphabète", ["inalphabète", "aalphabète"], "<em>an-</em> (privatif grec, devant une voyelle) + <em>alphabet</em>.", 0),
-  QX("Un mauvais fonctionnement, c'est un…", "dysfonctionnement", ["disfonctionnement", "difonctionnement"], "<strong>dys-</strong> (grec : mal, difficile) : <em>dyslexie, dysfonctionnement</em>. Ne pas confondre avec <em>dis-</em> (séparation : <em>disparaître</em>).", 1),
-  QX("Mettre une date antérieure sur une lettre : …", "antidater", ["antédater", "antydater"], "Exception : <em>antidater</em> (anti- = avant ici). En général <strong>anté-</strong> = avant (<em>antérieur</em>), <strong>anti-</strong> = contre (<em>antivol</em>).", 1),
-  QX("Un objet qui empêche le vol : un…", "antivol", ["antévol", "entivol"], "<strong>anti-</strong> = contre.", 0),
-  QX("Ce qui vient avant, dans le temps : …", "antérieur", ["antirieur", "antérrieur"], "<strong>anté-</strong> = avant : <em>antérieur, antécédent</em> ; <strong>anti-</strong> = contre.", 0),
-  QX("La moitié d'une sphère : un…", "hémisphère", ["démisphère", "émisphère"], "<strong>hémi-</strong> (grec : demi) : <em>hémisphère, hémicycle</em>.", 0),
-  QX("Entre plusieurs nations : …", "international", ["intranational", "entrenational"], "<strong>inter-</strong> = entre ; <strong>intra-</strong> = à l'intérieur (<em>intraveineux</em>).", 0),
-  QX("À l'intérieur d'un muscle : une piqûre…", "intramusculaire", ["intermusculaire", "intremusculaire"], "<strong>intra-</strong> = dedans.", 1),
-  QX("Avec + <strong>porter</strong> donne…", "comporter", ["conporter", "cooporter"], "<strong>con-</strong> devient <strong>com-</strong> devant m, b, p : <em>combattre, comporter</em>.", 0),
-  QX("Avec + <strong>laborer</strong> (travailler) donne…", "collaborer", ["colaborer", "conlaborer"], "<strong>con-</strong> devient <strong>col-</strong> devant l : deux l.", 0),
-  QX("Avec + <strong>respondre</strong> donne…", "correspondre", ["corespondre", "conrespondre"], "<strong>con-</strong> devient <strong>cor-</strong> devant r : deux r.", 0),
-  QX("Avec + <strong>exister</strong> donne…", "coexister", ["conexister", "coéxister"], "<strong>co-</strong> devant une voyelle : <em>coexister, coopérer</em>.", 1),
-  QX("Rendre commode, ajuster : …", "accommoder", ["acommoder", "accomoder"], "<em>ad</em> + <em>commode</em> : deux c, deux m. Un piège célèbre !", 1),
-  QX("Donner son accord : …", "acquiescer", ["aquiescer", "acquiesser"], "<em>ad</em> + <em>quiescere</em> (se reposer) : <strong>cq</strong>, et <strong>sc</strong>.", 1),
-  QX("Enlever les arbres : …", "déboiser", ["déboisser", "desboiser"], "<strong>dé-</strong> (enlever) + <em>bois</em>.", 0),
-  QX("Rendre lisible de nouveau ou lire une deuxième fois : …", "relire", ["rélire", "rrelire"], "<strong>re-</strong> sans accent devant une consonne : <em>relire, refaire</em> ; <strong>ré-</strong> devant une voyelle : <em>réécrire</em>.", 0),
-  QX("Écrire de nouveau : …", "réécrire", ["reécrire", "récrire seulement"], "<strong>ré-</strong> devant une voyelle (on admet aussi <em>récrire</em>).", 1),
-  QX("Pas content, mécontent ; mal adroit : …", "maladroit", ["malladroit", "méladroit"], "<strong>mal-</strong> : <em>maladroit, malhonnête</em> ; <strong>mé-</strong> : <em>mécontent, méconnaître</em>.", 0),
-  QX("Ce qui entoure : le…", "périmètre", ["pérymètre", "parimètre"], "<strong>péri-</strong> (grec : autour) : <em>périphérie, périmètre</em>.", 0),
-  QX("Placé au-dessus : …", "superposé", ["suprposé", "superposer"], "<strong>super-, supra-</strong> = au-dessus.", 0),
-  QX("Mettre en ordre de nouveau : …", "réorganiser", ["reorganiser", "rorganiser"], "<strong>ré-</strong> devant une voyelle : accent aigu.", 0),
-  QX("Qu'on ne peut pas lire : …", "illisible", ["inlisible", "ilisible"], "<em>in-</em> → <em>il-</em> devant l.", 0),
-  QX("Qu'on ne peut pas réparer : …", "irréparable", ["inréparable", "iréparable"], "<em>in-</em> → <em>ir-</em> devant r.", 0),
-  QX("Qui n'est pas mangeable : …", "immangeable", ["inmangeable", "imangeable"], "<em>in-</em> → <em>im-</em> devant m : deux m.", 0),
-  QX("Mettre en terre : …", "enterrer", ["anterrer", "enterer"], "<strong>en-</strong> + <em>terre</em> : deux r.", 0),
-  QX("Rendre plus beau : …", "embellir", ["enbellir", "embélir"], "<strong>en-</strong> devient <strong>em-</strong> devant b, m, p.", 0),
-  QX("Sortir de l'eau, en émerger, c'est le contraire d'…", "immerger", ["imerger", "inmerger"], "<em>in</em> (dans) + <em>mergere</em> : <em>immerger</em> ; <em>e</em> (hors de) : <em>émerger</em>.", 1),
-  QX("Avant l'histoire : la…", "préhistoire", ["prohistoire", "priistoire"], "<strong>pré-</strong> = avant (<em>préhistoire, prévoir</em>) ; <strong>pro-</strong> = en avant, pour (<em>projeter, promouvoir</em>).", 0),
-  QX("Mettre hors de la loi : …", "proscrire", ["prescrire", "perscrire"], "<em>proscrire</em> = interdire ; <em>prescrire</em> = ordonner (le médecin prescrit).", 1),
+  QX("Le préfixe d'origine grecque qui marque l'absence (le privatif, qui signifie « sans »), ajouté à l'adjectif « moral », donne par dérivation l'adjectif qui qualifie celui qui ne se soucie pas de la morale : …", "amoral", ["ammoral", "anmoral"], "Le <strong>a-</strong> privatif grec : <em>amoral, apolitique</em> ; <strong>an-</strong> devant une voyelle : <em>anormal, analphabète</em>.", 0),
+  QX("Le préfixe privatif d'origine grecque, qui signifie « sans », ajouté au nom « alphabet », donne par dérivation le nom de la personne qui ne sait ni lire ni écrire : un…", "analphabète", ["inalphabète", "aalphabète"], "<em>an-</em> (privatif grec, devant une voyelle) + <em>alphabet</em>.", 0),
+  QX("Le préfixe d'origine grecque qui signifie « mal, difficile », ajouté au nom « fonctionnement », donne par dérivation le nom d'un mauvais fonctionnement : un…", "dysfonctionnement", ["disfonctionnement", "difonctionnement"], "<strong>dys-</strong> (grec : mal, difficile) : <em>dyslexie, dysfonctionnement</em>. Ne pas confondre avec <em>dis-</em> (séparation : <em>disparaître</em>).", 1),
+  QX("Le préfixe d'origine latine qui signifie ici « avant », ajouté au verbe « dater », donne par dérivation le verbe qui veut dire « mettre sur une lettre une date antérieure » : …", "antidater", ["antédater", "antydater"], "Exception : <em>antidater</em> (anti- = avant ici). En général <strong>anté-</strong> = avant (<em>antérieur</em>), <strong>anti-</strong> = contre (<em>antivol</em>).", 1),
+  QX("Le préfixe d'origine grecque qui signifie « contre », ajouté au nom « vol », donne par dérivation le nom de l'objet qui empêche le vol : un…", "antivol", ["antévol", "entivol"], "<strong>anti-</strong> = contre.", 0),
+  QX("Le préfixe d'origine latine qui signifie « avant » a donné l'adjectif qui qualifie ce qui vient avant, dans le temps : …", "antérieur", ["antirieur", "antérrieur"], "<strong>anté-</strong> = avant : <em>antérieur, antécédent</em> ; <strong>anti-</strong> = contre.", 0),
+  QX("Le préfixe d'origine grecque qui signifie « demi », ajouté au nom « sphère », donne par dérivation le nom de la moitié d'une sphère : un…", "hémisphère", ["démisphère", "émisphère"], "<strong>hémi-</strong> (grec : demi) : <em>hémisphère, hémicycle</em>.", 0),
+  QX("Le préfixe d'origine latine qui signifie « entre », ajouté à l'adjectif « national », donne par dérivation l'adjectif qui qualifie ce qui se passe entre plusieurs nations : …", "international", ["intranational", "entrenational"], "<strong>inter-</strong> = entre ; <strong>intra-</strong> = à l'intérieur (<em>intraveineux</em>).", 0),
+  QX("Le préfixe d'origine latine qui signifie « à l'intérieur », ajouté à l'adjectif « musculaire », donne par dérivation l'adjectif qui qualifie une piqûre faite à l'intérieur d'un muscle : une piqûre…", "intramusculaire", ["intermusculaire", "intremusculaire"], "<strong>intra-</strong> = dedans.", 1),
+  QX("Le préfixe d'origine latine qui signifie « avec », ajouté au verbe « porter », donne par dérivation le verbe : …", "comporter", ["conporter", "cooporter"], "<strong>con-</strong> devient <strong>com-</strong> devant m, b, p : <em>combattre, comporter</em>.", 0),
+  QX("Le préfixe d'origine latine qui signifie « avec », le radical d'origine latine « labor », qui signifie « le travail », et le suffixe « er » donnent par dérivation le verbe : …", "collaborer", ["colaborer", "conlaborer"], "<strong>con-</strong> devient <strong>col-</strong> devant l : deux l.", 0),
+  QX("Le préfixe d'origine latine qui signifie « avec », ajouté au verbe « répondre » (en latin, « respondere »), donne le verbe : …", "correspondre", ["corespondre", "conrespondre"], "<strong>con-</strong> devient <strong>cor-</strong> devant r : deux r.", 0),
+  QX("Le préfixe d'origine latine qui signifie « avec », ajouté au verbe « exister », donne par dérivation le verbe : …", "coexister", ["conexister", "coéxister"], "<strong>co-</strong> devant une voyelle : <em>coexister, coopérer</em>.", 1),
+  QX("Le préfixe d'origine latine « ad » (vers), ajouté à l'adjectif « commode » et au suffixe « er », donne par dérivation le verbe qui veut dire « rendre commode, ajuster » : …", "accommoder", ["acommoder", "accomoder"], "<em>ad</em> + <em>commode</em> : deux c, deux m. Un piège célèbre !", 1),
+  QX("Le préfixe d'origine latine « ad », ajouté au verbe latin « quiescere » (se reposer), a donné le verbe qui veut dire « donner son accord » : …", "acquiescer", ["aquiescer", "acquiesser"], "<em>ad</em> + <em>quiescere</em> (se reposer) : <strong>cq</strong>, et <strong>sc</strong>.", 1),
+  QX("Le préfixe qui signifie « enlever », ajouté au nom « bois » et au suffixe « er », donne par dérivation le verbe qui veut dire « enlever les arbres » : …", "déboiser", ["déboisser", "desboiser"], "<strong>dé-</strong> (enlever) + <em>bois</em>.", 0),
+  QX("Le préfixe qui signifie « de nouveau », ajouté au verbe « lire », donne par dérivation le verbe qui veut dire « lire une deuxième fois » : …", "relire", ["rélire", "rrelire"], "<strong>re-</strong> sans accent devant une consonne : <em>relire, refaire</em> ; <strong>ré-</strong> devant une voyelle : <em>réécrire</em>.", 0),
+  QX("Le préfixe qui signifie « de nouveau », ajouté au verbe « écrire », donne par dérivation le verbe qui veut dire « écrire de nouveau » : …", "réécrire", ["reécrire", "récrire seulement"], "<strong>ré-</strong> devant une voyelle (on admet aussi <em>récrire</em>).", 1),
+  QX("Le préfixe qui signifie « mal », ajouté à l'adjectif « adroit », donne par dérivation l'adjectif contraire d'« adroit » : …", "maladroit", ["malladroit", "méladroit"], "<strong>mal-</strong> : <em>maladroit, malhonnête</em> ; <strong>mé-</strong> : <em>mécontent, méconnaître</em>.", 0),
+  QX("Le préfixe d'origine grecque qui signifie « autour », ajouté au nom « mètre » (la mesure), donne par dérivation le nom de la ligne qui fait le tour d'une figure : le…", "périmètre", ["pérymètre", "parimètre"], "<strong>péri-</strong> (grec : autour) : <em>périphérie, périmètre</em>.", 0),
+  QX("Le préfixe d'origine latine qui signifie « au-dessus », ajouté au participe passé « posé », donne par dérivation l'adjectif qui veut dire « placé au-dessus » : …", "superposé", ["suprposé", "superposer"], "<strong>super-, supra-</strong> = au-dessus.", 0),
+  QX("Le préfixe qui signifie « de nouveau », ajouté au verbe « organiser », donne par dérivation le verbe qui veut dire « mettre en ordre de nouveau » : …", "réorganiser", ["reorganiser", "rorganiser"], "<strong>ré-</strong> devant une voyelle : accent aigu.", 0),
+  QX("Le préfixe d'origine latine qui marque le contraire, ajouté à l'adjectif « lisible », donne par dérivation l'adjectif qui qualifie ce qu'on ne peut pas lire : …", "illisible", ["inlisible", "ilisible"], "<em>in-</em> → <em>il-</em> devant l.", 0),
+  QX("Le préfixe d'origine latine qui marque le contraire, ajouté à l'adjectif « réparable », donne par dérivation l'adjectif qui qualifie ce qu'on ne peut pas réparer : …", "irréparable", ["inréparable", "iréparable"], "<em>in-</em> → <em>ir-</em> devant r.", 0),
+  QX("Le préfixe d'origine latine qui marque le contraire, ajouté à l'adjectif « mangeable », donne par dérivation l'adjectif qui qualifie ce qu'on ne peut pas manger : …", "immangeable", ["inmangeable", "imangeable"], "<em>in-</em> → <em>im-</em> devant m : deux m.", 0),
+  QX("Le préfixe qui signifie « dans », ajouté au nom « terre » et au suffixe « er », donne par dérivation le verbe qui veut dire « mettre en terre » : …", "enterrer", ["anterrer", "enterer"], "<strong>en-</strong> + <em>terre</em> : deux r.", 0),
+  QX("Le préfixe qui signifie « dans, rendre », ajouté à l'adjectif « bel » (beau) et au suffixe « ir », donne par dérivation le verbe qui veut dire « rendre plus beau » : …", "embellir", ["enbellir", "embélir"], "<strong>en-</strong> devient <strong>em-</strong> devant b, m, p.", 0),
+  QX("Le préfixe d'origine latine qui signifie « dans », ajouté au verbe latin « mergere » (plonger), a donné le verbe qui veut dire « plonger dans un liquide », le contraire d'« émerger » : …", "immerger", ["imerger", "inmerger"], "<em>in</em> (dans) + <em>mergere</em> : <em>immerger</em> ; <em>e</em> (hors de) : <em>émerger</em>.", 1),
+  QX("Le préfixe d'origine latine qui signifie « avant », ajouté au nom « histoire », donne par dérivation le nom de la longue période d'avant l'histoire : la…", "préhistoire", ["prohistoire", "priistoire"], "<strong>pré-</strong> = avant (<em>préhistoire, prévoir</em>) ; <strong>pro-</strong> = en avant, pour (<em>projeter, promouvoir</em>).", 0),
+  QX("Le verbe latin « proscribere », formé avec le préfixe « pro » (devant, en public), a donné le verbe qui veut dire « mettre hors de la loi, interdire » : …", "proscrire", ["prescrire", "perscrire"], "<em>proscrire</em> = interdire ; <em>prescrire</em> = ordonner (le médecin prescrit).", 1),
 ];
 GEN.prefixes = genBanque(B_PREFIXES, 'Les préfixes savants et leurs pièges');
 
@@ -4153,19 +4183,19 @@ reecrit(B_SUFFIXES, [
    Pourquoi : « Le sujet est les enfants : -ent » est une note de cours ; un enfant qui bloque a besoin qu'on
    lui parle : quelle question se poser, quel mot regarder, et pourquoi la réponse s'écrit ainsi.
    ⟦mot⟧ : une flèche part de ce mot de la phrase vers la réponse, au moment où la voix l'explique.
-   ⟦=mot⟧ : la voix signale ce mot (un verbe, un petit mot qui commande) : il est souligné.
+   ⟦=mot⟧ : la voix signale ce mot (un verbe, un mot qui commande) : il est souligné.
    ============================================================ */
 
 /* --- a/à, et/est, on/ont, son/sont : le truc du remplacement --- */
 const avait = (phrase, ok) => (ok
-  ? `Pour choisir entre « a » et « à », essaie de dire « avait » à la place. Ici, « ${phrase} », ça marche ! C'est donc le verbe avoir, et tu l'écris « a », sans accent.`
-  : `Pour choisir entre « a » et « à », essaie de dire « avait » à la place. Ici, « ${phrase} », ça ne veut rien dire ! Ce n'est donc pas le verbe avoir : tu écris « à », avec un accent.`);
-const etaitEst = (phrase) => `Pour choisir entre « et » et « est », essaie de dire « était » à la place. Ici, « ${phrase} », ça marche ! C'est donc le verbe être : tu écris « est ».`;
-const etPuis = (phrase) => `Pour choisir entre « et » et « est », essaie de dire « et puis » à la place. Ici, « ${phrase} », ça marche : le mot sert à relier deux choses. Tu écris donc « et ».`;
-const onIl = (phrase) => `Pour choisir entre « on » et « ont », essaie de dire « il » à la place. Ici, « ${phrase} », ça marche ! Tu écris donc « on », comme « il », sans « t ».`;
-const avaient = (phrase) => `Pour choisir entre « on » et « ont », essaie de dire « avaient » à la place. Ici, « ${phrase} », ça marche ! C'est donc le verbe avoir : tu écris « ont », avec un « t ».`;
-const sonMon = (phrase) => `Pour choisir entre « son » et « sont », essaie de dire « mon » à la place. Ici, « ${phrase} », ça marche ! C'est un petit mot qui va avec le nom : tu écris « son », sans « t ».`;
-const etaient = (phrase) => `Pour choisir entre « son » et « sont », essaie de dire « étaient » à la place. Ici, « ${phrase} », ça marche ! C'est donc le verbe être : tu écris « sont », avec un « t ».`;
+  ? `Pour choisir entre « a », la forme du verbe avoir, et la préposition « à », avec un accent, essaie de dire « avait » à la place. Ici, « ${phrase} », ça marche ! C'est donc le verbe avoir, et tu l'écris « a », sans accent.`
+  : `Pour choisir entre « a », la forme du verbe avoir, et la préposition « à », avec un accent, essaie de dire « avait » à la place. Ici, « ${phrase} », ça ne veut rien dire ! Ce n'est donc pas le verbe avoir, c'est la préposition : tu écris « à », avec un accent.`);
+const etaitEst = (phrase) => `Pour choisir entre la conjonction de coordination « et » et « est », la forme du verbe être, essaie de dire « était » à la place. Ici, « ${phrase} », ça marche ! C'est donc le verbe être : tu écris « est ». Écoute aussi le son : la conjonction de coordination « et » se prononce [é], le verbe « est » se prononce [è].`;
+const etPuis = (phrase) => `Pour choisir entre la conjonction de coordination « et » et « est », la forme du verbe être, essaie de dire « et puis » à la place. Ici, « ${phrase} », ça marche : le mot relie deux mots ou deux groupes de mots, c'est la conjonction de coordination. Tu écris donc « et ». Écoute aussi le son : la conjonction « et » se prononce [é], le verbe « est » se prononce [è].`;
+const onIl = (phrase) => `Pour choisir entre le pronom personnel « on » et « ont », la forme du verbe avoir, essaie de dire « il » à la place. Ici, « ${phrase} », ça marche ! C'est donc le pronom personnel sujet : tu écris « on », comme « il », sans « t ».`;
+const avaient = (phrase) => `Pour choisir entre le pronom personnel « on » et « ont », la forme du verbe avoir, essaie de dire « avaient » à la place. Ici, « ${phrase} », ça marche ! C'est donc le verbe avoir : tu écris « ont », avec un « t ».`;
+const sonMon = (phrase) => `Pour choisir entre le déterminant possessif « son » et « sont », la forme du verbe être, essaie de dire « mon » à la place. Ici, « ${phrase} », ça marche ! C'est donc le déterminant possessif, placé devant le nom : tu écris « son », sans « t ».`;
+const etaient = (phrase) => `Pour choisir entre le déterminant possessif « son » et « sont », la forme du verbe être, essaie de dire « étaient » à la place. Ici, « ${phrase} », ça marche ! C'est donc le verbe être : tu écris « sont », avec un « t ».`;
 
 reecrit(B_HOMO, [
   avait('Léo avait un chien', true),
@@ -4213,7 +4243,7 @@ reecrit(B_R1CE, [
   vendu('tu as vendu', 'as'),
   vendre('maman veut vendre', 'veut'),
   vendu('papa a vendu', 'a'),
-  vendre('je commence à vendre', 'à', "Retiens bien : après les petits mots « à » et « de », le verbe est toujours à l'infinitif."),
+  vendre('je commence à vendre', 'à', "Retiens bien : après les prépositions « à » et « de », le verbe est toujours à l'infinitif."),
   vendu('elle a vendu', 'a'),
   vendu("il s'est vendu", 'est', "Après le verbe être, on trouve le participe passé."),
   vendre("il est l'heure de se vendre", 'de'),
@@ -4228,7 +4258,7 @@ reecrit(B_R1CE, [
   `Remplace le verbe par « vendu » : « ils se sont vendus », ça marche. C'est donc le participe passé, avec « é ». Et comme il va avec le verbe être, il s'accorde avec ⟦oiseaux⟧ « les oiseaux », qui sont plusieurs : tu écris « posé<strong>s</strong> ».`,
   vendre('ne laisse pas vendre', 'laisse'),
   vendre("j'ai fini de vendre", 'de'),
-  `Ici, ce n'est ni « é » ni « er ». Regarde le sujet : c'est ⟦Vous⟧ « vous ». Avec « vous », le verbe se termine presque toujours par « ez » : vous lav<strong>ez</strong>, vous chantez, vous jouez.`,
+  `Ici, ce n'est ni « é » ni « er ». Regarde le sujet : c'est ⟦Vous⟧ « vous », le pronom personnel de la 2e personne du pluriel. Avec « vous », le verbe se termine presque toujours par « ez » : vous vous lav<strong>ez</strong>, vous chantez, vous jouez.`,
   vendre('le maître va vendre', 'va'),
   vendu('le maître a vendu', 'a'),
   vendre('tu vas vendre', 'vas'),
@@ -4238,18 +4268,19 @@ reecrit(B_R1CE, [
 ]);
 
 /* --- Règle 2 : le verbe s'accorde avec son sujet --- */
-const quiEst = (qui, sujet, pronom, fin) => `Demande-toi : qui est-ce qui ${qui} ? Ce sont ⟦${sujet}⟧ « ${sujet} ». On peut les remplacer par « ${pronom} ». ${fin}`;
+/* 7 déc. 2026 (Stéphane) : on nomme le sujet, le pronom et la personne, et on prévient que certains verbes font « ont » */
+const quiEst = (qui, sujet, pronom, fin) => `Demande-toi : qui est-ce qui ${qui} ? Tu trouves alors le sujet : ce sont les ⟦${sujet}⟧ « ${sujet} ». On peut les remplacer par le pronom personnel de la 3e personne du pluriel « ${pronom} ». ${fin} Mais certains verbes se terminent par « ont » : ils vont, ils font.`;
 reecrit(B_R2CE, [
-  quiEst('joue dans la cour', 'enfants', 'ils', "Avec « ils », le verbe prend la terminaison « ent », qu'on écrit mais qu'on n'entend pas : ils jou<strong>ent</strong>."),
+  quiEst('joue dans la cour', 'enfants', 'ils', "À la 3e personne du pluriel, les verbes se terminent le plus souvent par « ent », qu'on écrit mais qu'on n'entend pas : ils jou<strong>ent</strong>."),
   `Demande-toi : qui est-ce qui dort sur le lit ? C'est ⟦chat⟧ « le chat », un seul chat : on peut dire « il ». Avec « il », on écrit « il dor<strong>t</strong> », avec un « t ».`,
   `Regarde le sujet : c'est ⟦Tu⟧ « tu ». Avec « tu », le verbe se termine toujours par un « s », même si on ne l'entend pas : tu chante<strong>s</strong>.`,
   `Regarde le sujet : c'est ⟦Nous⟧ « nous ». Avec « nous », le verbe se termine par « ons » : nous all<strong>ons</strong>.`,
   `Regarde le sujet : c'est ⟦Vous⟧ « vous ». Avec « vous », le verbe se termine par « ez » : vous mett<strong>ez</strong>.`,
-  quiEst('lit le journal', 'parents', 'ils', 'Avec « ils », on écrit « ils lis<strong>ent</strong> ».'),
+  quiEst('lit le journal', 'parents', 'ils', 'À la 3e personne du pluriel, les verbes se terminent le plus souvent par « ent » : ils lis<strong>ent</strong>.'),
   `Regarde le sujet : c'est ⟦Je⟧ « je ». Avec « je », un verbe comme « manger » se termine par un « e » au présent : je mang<strong>e</strong>. Pas de « s » : le « s » est pour « tu ».`,
-  quiEst('vole dans le ciel', 'oiseaux', 'ils', 'Le verbe prend donc « ent », qui ne s\'entend pas : ils vol<strong>ent</strong>.'),
+  quiEst('vole dans le ciel', 'oiseaux', 'ils', 'À la 3e personne du pluriel, les verbes se terminent le plus souvent par « ent », qui ne s\'entend pas : ils vol<strong>ent</strong>.'),
   `Demande-toi : qui est-ce qui fait ses devoirs ? C'est ⟦sœur⟧ « ma sœur » : on peut dire « elle ». Avec « elle », on écrit « elle fai<strong>t</strong> », avec un « t ».`,
-  quiEst('saute à la corde', 'filles', 'elles', 'Avec « elles », le verbe prend « ent » : elles saut<strong>ent</strong>.'),
+  quiEst('saute à la corde', 'filles', 'elles', 'À la 3e personne du pluriel, les verbes se terminent le plus souvent par « ent » : elles saut<strong>ent</strong>.'),
   `Regarde le sujet : c'est ⟦Tu⟧ « tu ». Le verbe « vouloir » est un peu spécial : avec « tu », il se termine par un « x », comme avec « je » : tu veu<strong>x</strong>.`,
   `Demande-toi : qui est-ce qui souffle ? C'est ⟦vent⟧ « le vent », on peut dire « il ». Avec « il », le verbe se termine par un « e » : il souffl<strong>e</strong>.`,
   `Demande-toi : qui est-ce qui joue ? Il y a deux personnes : ⟦Léo⟧ Léo et ⟦Lina⟧ Lina. Deux personnes, c'est « ils » : le verbe prend « ent ». Tu écris « ils jou<strong>ent</strong> ».`,
@@ -4263,7 +4294,7 @@ reecrit(B_R2CE, [
   `Regarde le sujet : c'est ⟦Elles⟧ « elles ». Le verbe « faire » est un peu spécial : avec « elles », on écrit « elles f<strong>ont</strong> ».`,
   `Demande-toi : qui est-ce qui dort ? Il y en a deux : ⟦chien⟧ mon chien et ⟦chat⟧ mon chat. Deux animaux, c'est « ils » : tu écris « ils dorm<strong>ent</strong> ».`,
   `Demande-toi : qui est-ce qui raconte ? C'est ⟦maître⟧ « le maître », on peut dire « il ». Avec « il », le verbe se termine par un « e » : il racont<strong>e</strong>.`,
-  quiEst('mange dans le pré', 'vaches', 'elles', 'Avec « elles », le verbe prend « ent » : elles mang<strong>ent</strong>.'),
+  quiEst('mange dans le pré', 'vaches', 'elles', 'À la 3e personne du pluriel, les verbes se terminent le plus souvent par « ent » : elles mang<strong>ent</strong>.'),
   `Regarde le sujet : c'est ⟦Nous⟧ « nous ». Avec « nous », le verbe se termine par « ons » : nous mett<strong>ons</strong>.`,
   `Regarde le sujet : c'est ⟦Vous⟧ « vous ». Avec « vous », le verbe se termine par « ez » : vous cri<strong>ez</strong>.`,
   `Regarde le sujet : c'est ⟦Je⟧ « je ». Le verbe « aller » est très irrégulier : je vais, tu vas, il va. Avec « je », tu écris donc « vai<strong>s</strong> ».`,
@@ -4273,12 +4304,12 @@ reecrit(B_R2CE, [
 ]);
 
 /* --- Règle 3 : l'adjectif et le nom s'accordent --- */
-const avecNom = (nom, genre, fin) => `L'adjectif s'accorde avec le nom qu'il décrit. Ici, il décrit ⟦${nom}⟧ « ${nom} », ${genre}. ${fin}`;
+const avecNom = (nom, genre, fin) => `L'adjectif s'accorde avec le nom qu'il décrit. Ici, il décrit ${/[sx]$/.test(nom) ? 'les' : 'la'} ⟦${nom}⟧ « ${nom} », ${genre}. ${fin}`;
 reecrit(B_R3CE, [
   avecNom('chats', 'qui sont plusieurs : c\'est un pluriel', 'Au pluriel, l\'adjectif prend un « s » : des chats noir<strong>s</strong>.'),
   avecNom('robe', 'qui est un nom féminin : on dit « une » robe', 'Au féminin, l\'adjectif prend un « e » : une robe bleu<strong>e</strong>.'),
-  `Ici, c'est le nom qu'il faut accorder. Le petit mot ⟦les⟧ « les » montre qu'il y en a plusieurs : c'est un pluriel. Le nom prend donc un « s » : les petites fille<strong>s</strong>.`,
-  avecNom('chevaux', 'qui sont plusieurs', 'Au pluriel, « beau » ne prend pas un « s » mais un « x » : des beau<strong>x</strong> chevaux, comme des oiseaux.'),
+  `Ici, c'est le nom qu'il faut accorder. Le déterminant ⟦les⟧ « les » montre qu'il y en a plusieurs : c'est un pluriel. Le nom prend donc un « s » : les petites fille<strong>s</strong>.`,
+  avecNom('chevaux', 'qui sont plusieurs', 'Au pluriel, « beau » ne prend pas un « s » mais un « x » : des beau<strong>x</strong> chevaux. C\'est le cas des adjectifs qui se terminent par « eau » : un homme nouveau, des hommes nouveaux. Et les adjectifs qui se terminent par « al » font « aux » : un homme normal, des hommes normaux.'),
   avecNom('maison', 'qui est un nom féminin : on dit « une » maison', 'Au féminin, l\'adjectif prend un « e » : une grand<strong>e</strong> maison. Écoute : avec le « e », on entend le « d » !'),
   avecNom('arbres', 'au masculin pluriel', 'L\'adjectif prend donc un « s » : les grand<strong>s</strong> arbres.'),
   avecNom('fleurs', 'qui sont plusieurs', 'L\'adjectif prend donc un « s » : des fleurs jaune<strong>s</strong>. Attention : « jaunent » n\'existe pas, ce serait un verbe !'),
@@ -4308,8 +4339,8 @@ reecrit(B_R3CE, [
 ]);
 
 /* --- Règle 5 : ses ou ces ? --- */
-const montre = (quoi) => `Pour choisir entre « ses » et « ces », demande-toi si on montre quelque chose. Ici, on montre ${quoi} : on pourrait dire « ${quoi.replace(/^les /, 'ces ')}-là ». Tu écris donc « ces », avec un « c », comme dans « ce » et « cette ».`;
-const sesDe = (quoi, de, nom) => `Pour choisir entre « ses » et « ces », demande-toi à qui sont ${quoi}. Ce sont ${quoi} ${de} ⟦${nom}⟧ ${nom} : les siens. Tu écris donc « ses », avec un « s », comme dans « son » et « sa ».`;
+const montre = (quoi) => `Pour choisir entre le déterminant possessif « ses » et le déterminant démonstratif « ces », demande-toi si on montre quelque chose. Ici, on montre ${quoi} : on pourrait dire « ${quoi.replace(/^les /, 'ces ')}-là ». Tu écris donc « ces », le déterminant démonstratif, avec un « c », comme dans « ce » et « cette ».`;
+const sesDe = (quoi, de, nom) => `Pour choisir entre le déterminant possessif « ses » et le déterminant démonstratif « ces », demande-toi à qui sont ${quoi}. Ce sont ${quoi} ${de} ⟦${nom}⟧ ${nom} : les siens. Tu écris donc « ses », le déterminant possessif, avec un « s », comme dans « son » et « sa ».`;
 reecrit(B_R5CE, [
   sesDe('les pattes', 'du', 'chat'),
   montre('les nuages'),
@@ -4339,7 +4370,7 @@ reecrit(B_R5CE, [
   sesDe('les dents', 'du', 'loup'),
   montre('les musiciens'),
   sesDe('les affaires', 'de', 'Léo'),
-  `Pour choisir entre « ses » et « ces », demande-toi si on montre quelque chose. Ici, on montre un moment : ces jours-ci, les jours où nous sommes. Tu écris donc « ces », avec un « c ».`,
+  `Pour choisir entre le déterminant possessif « ses » et le déterminant démonstratif « ces », demande-toi si on montre quelque chose. Ici, on montre un moment : ces jours-ci, les jours où nous sommes. Tu écris donc « ces », le déterminant démonstratif, avec un « c ».`,
   sesDe('les tomates', 'de', 'voisine').replace('de ⟦voisine⟧ voisine', 'de ⟦voisine⟧ ma voisine'),
 ]);
 /* ============================================================
@@ -4361,11 +4392,11 @@ reecrit(B_HOMO2, [
   `Ici, « leur » est placé devant le nom ⟦petits⟧ « petits », qui est au pluriel : les oiseaux ont plusieurs petits. Devant un nom au pluriel, « leur » prend un « s » : leur<strong>s</strong> petits.`,
   `Regarde bien : « leur » est placé devant le verbe ⟦=ai⟧ « ai ». Il veut dire « à eux » : je leur ai raconté, c'est-à-dire j'ai raconté à eux. Placé devant un verbe, « leur » ne prend jamais de « s ».`,
   `Le mot sert à dire « pas ceci, et pas cela » : ni le froid, ni la pluie. Dans ce cas, tu écris « ni », en un seul mot.`,
-  `Ici, il y a deux petits mots : « ne », qui fait la négation, et « y », qui veut dire « là-bas ». Je ne vais pas là-bas, je n'y vais pas. Tu écris donc « n'y », avec une apostrophe.`,
+  `Ici, il y a deux mots : l'adverbe « ne », qui fait la négation, et le pronom « y », qui veut dire « là-bas ». Je ne vais pas là-bas, je n'y vais pas. Tu écris donc « n'y », avec une apostrophe.`,
   `Essaie de mettre « il » à la place de « elle » : « je crois qu'il est parti », ça marche ! C'est donc « que » suivi du pronom « elle » : tu écris « qu'elle », avec une apostrophe.`,
   `Ici, le mot est placé devant le nom ⟦journée⟧ « journée », et il sert à s'exclamer. « Journée » est un nom féminin : une journée. Tu écris donc « quel<strong>le</strong> ».`,
   `Le mot veut dire le contraire de « avec » : il est parti, et il n'a pas dit au revoir. Tu écris « sans », en un seul mot.`,
-  `Essaie de dire « je m'en approche » : ça marche ! Il y a donc deux petits mots, « se » et « en » : il s'approche d'elle, il s'en approche. Tu écris « s'en », avec une apostrophe.`,
+  `Essaie de dire « je m'en approche » : ça marche ! Il y a donc deux pronoms, « se » et « en » : il s'approche d'elle, il s'en approche. Tu écris « s'en », avec une apostrophe.`,
   `Demande-toi à qui sont les affaires. Ce sont les miennes : tu écris « mes », comme « mon » et « ma ».`,
   `Le mot sert à opposer deux idées : il fait beau, et pourtant il fait froid. Pour une opposition, tu écris « mais ».`,
   `Essaie de dire « mettait » à la place : « il mettait la table », ça marche ! C'est le verbe mettre avec ⟦Il⟧ « il » : tu écris « me<strong>t</strong> », avec un « t ».`,
@@ -4377,7 +4408,7 @@ reecrit(B_HOMO2, [
   `Le mot veut dire « pas beaucoup » : nous avons peu de pain. Tu écris « peu », sans « t » ni « x ».`,
   `Essaie de dire « l'avait » : « le chien l'avait poursuivi », ça marche ! « L' » remplace le chat, et « a » est le verbe avoir. Tu écris donc « l'a ».`,
   `« Leur » est placé devant le nom ⟦cartables⟧ « cartables », au pluriel : ils ont chacun un cartable, cela fait plusieurs cartables. Tu peux dire « ses cartables » : tu écris donc « leur<strong>s</strong> », avec un « s ».`,
-  `Ici, on dit qu'il n'y a pas de vent. Il y a deux petits mots : « ne », pour la négation, et « y ». Tu écris donc « n'y », avec une apostrophe.`,
+  `Ici, on dit qu'il n'y a pas de vent. Il y a deux mots : l'adverbe « ne », pour la négation, et le pronom « y ». Tu écris donc « n'y », avec une apostrophe.`,
 ]);
 
 /* --- Règle 1 au CM : é, er, ez, ou l'imparfait --- */
@@ -4488,7 +4519,7 @@ reecrit(B_R3CM, [
 
 /* --- Règle 4 au CM : se ou ce ? --- */
 const seMe = (phrase, sujet) => `Pour choisir entre « se » et « ce », essaie de dire la phrase avec « je » : « ${phrase} ». Ça marche ! C'est donc un verbe qui se construit avec « me », « te », « se ». Avec ⟦${sujet}⟧ « ${sujet.toLowerCase()} », tu écris « se », avec un « s ».`;
-const ceNom = (nom) => `Regarde le mot qui suit : c'est le nom ⟦${nom}⟧ « ${nom} ». Devant un nom, on écrit « ce », avec un « c » : c'est un petit mot qui sert à montrer, comme « cette » ou « ces ».`;
+const ceNom = (nom) => `Regarde le mot qui suit : c'est le nom ⟦${nom}⟧ « ${nom} ». Devant un nom, on écrit « ce », avec un « c » : c'est le déterminant démonstratif, qui sert à montrer, comme « cette » ou « ces ».`;
 const ceQui = (mot) => `Regarde le mot qui suit : c'est ⟦=${mot}⟧ « ${mot} ». Devant « qui », « que » ou « dont », on écrit toujours « ce », avec un « c » : ce qui, ce que, ce dont. Ici, « ce » veut dire « la chose ».`;
 reecrit(B_R4CM, [
   seMe('je me lave les mains', 'Il'),
@@ -4643,7 +4674,7 @@ reecrit(B_R9CM, [
 reecrit(B_HOMO3, [
   `Le mot indique un moment : lorsqu'il fait beau, nous sortons. Quand tu peux dire « lorsque », tu écris « quand », avec un « d ».`,
   `Ici, le mot veut dire « en ce qui concerne » : en ce qui me concerne, je reste ici. Dans ce sens, on écrit « quant », avec un « t », et il est toujours suivi de « à », « au » ou « aux ».`,
-  `Le petit mot remplace « des bonbons » : je ne veux pas de bonbons, je n'en veux pas. C'est le pronom « en », qui s'écrit « e, n ».`,
+  `Ce pronom remplace « des bonbons » : je ne veux pas de bonbons, je n'en veux pas. C'est le pronom « en », qui s'écrit « e, n ».`,
   `Ici, il y a deux mots collés par l'apostrophe : « que » et « en ». La phrase veut dire : que penses-tu de cela ? Tu écris donc « qu'en ».`,
   `Le mot veut dire « de préférence » : je choisis le thé de préférence au café. Dans ce sens, tu écris « plutôt », en un seul mot.`,
   `Le mot veut dire le contraire de « plus tard » : il est arrivé avant l'heure prévue. Dans ce sens, tu écris « plus tôt », en deux mots.`,
@@ -4658,13 +4689,13 @@ reecrit(B_HOMO3, [
   `C'est le verbe savoir. Regarde le sujet : c'est ⟦Il⟧ « il ». Avec « il », on écrit « il sai<strong>t</strong> », avec un « t ».`,
   `Regarde le mot qui suit : c'est ⟦=qu⟧ « qu'il ». Devant « que », on écrit toujours « ce », avec un « c » : ce que, c'est-à-dire « la chose que ».`,
   `Le mot « si » est placé devant ⟦=il⟧ « il ». Devant « il », « si » perd son « i » et prend une apostrophe : « s'il ».`,
-  `Le petit mot veut dire « à cela » : je pense souvent à ce voyage. C'est le pronom « y ».`,
+  `Ce pronom veut dire « à cela » : je pense souvent à ce voyage. C'est le pronom « y ».`,
   `Le mot veut dire « et pas » : il n'a pas faim, et pas soif non plus. On écrit « ni... ni... ».`,
-  `Le petit mot remplace ⟦décision⟧ « ta décision », un nom féminin : je respecterai ta décision, je la respecterai. C'est le pronom « la », sans accent.`,
+  `Ce pronom remplace ⟦décision⟧ « ta décision », un nom féminin : je respecterai ta décision, je la respecterai. C'est le pronom « la », sans accent.`,
   `« Tous » est placé devant ⟦jours⟧ « les jours », un nom masculin pluriel. Il s'accorde avec ce nom : tou<strong>s</strong>.`,
   `Essaie de dire la phrase avec « je » : « je m'en suis rendu compte ». On dit « m'en », donc ici il y a « se » et « en » : il s'en est rendu compte. Tu écris « s'en ».`,
   `Ici, il y a « ce », qui veut dire « cela », et « en » : cela en est fini. Tu écris donc « c'en », avec un « c ».`,
-  `Le petit mot remplace quelque chose dont on a parlé : tu veux encore de cela. C'est le pronom « en ».`,
+  `Ce pronom remplace quelque chose dont on a parlé : tu veux encore de cela. C'est le pronom « en ».`,
   `Le mot veut dire « plus » : j'ai plus envie de partir. Dans ce sens, tu écris « davantage », en un seul mot.`,
   `Ici, « avantage » est un nom : un avantage, un atout. Il est précédé de « d' », qui veut dire « de » : pas d'avantage.`,
   `Le mot veut dire « plusieurs », et il est placé devant ⟦livres⟧ « livres », un nom au pluriel. Il s'accorde donc : quelque<strong>s</strong>.`,
@@ -5016,17 +5047,17 @@ reecrit(B_HOMO4, [
   `Le mot veut dire « probablement » : il viendra probablement demain. Dans ce sens, tu écris « peut-être », avec un trait d'union.`,
   `Essaie de dire « pourrait être » : « cela pourrait être vrai », ça marche ! Ce sont donc deux verbes, « pouvoir » et « être ». Tu écris « peut être », en deux mots, sans trait d'union.`,
   `Le mot veut dire « tellement » : il a tellement travaillé qu'il est épuisé. Dans ce sens, tu écris « tant ».`,
-  `Essaie de dire la phrase avec « je » : « je vais m'en chercher un ». Il y a donc deux petits mots, « te » et « en » : tu écris « t'en ».`,
+  `Essaie de dire la phrase avec « je » : « je vais m'en chercher un ». Il y a donc deux pronoms, « te » et « en » : tu écris « t'en ».`,
   `« La plupart » veut dire « la plus grande partie ». Il s'écrit en un seul mot : plupart.`,
   `Ici, le mot est un nom, précédé de « ce » : un différend, c'est un désaccord, une dispute. Le nom s'écrit avec un « d » à la fin. « Différent », avec un « t », est l'adjectif qui veut dire « pas pareil ».`,
-  `Le petit mot veut dire « de cela » : il ne parle jamais de cela. C'est le pronom « en », qu'on écrit « e, n ».`,
+  `Ce pronom veut dire « de cela » : il ne parle jamais de cela. C'est le pronom « en », qu'on écrit « e, n ».`,
   `Regarde bien : « leur » est placé devant le verbe ⟦=donne⟧ « donne ». Il veut dire « à eux » : je donne des nouvelles à mes amis. Devant un verbe, « leur » ne prend jamais de « s ».`,
   `Ici, « leur » est placé devant le nom ⟦affaires⟧ « affaires », qui est au pluriel : ils ont plusieurs affaires. Devant un nom au pluriel, il prend un « s » : leur<strong>s</strong>.`,
   `Le mot veut dire le contraire de « avec » : il a agi, et il n'a pas tenu compte des conseils. Tu écris « sans ».`,
   `Essaie avec « je » : « je ne m'en soucie guère ». On dit « m'en », donc il y a « se » et « en » : tu écris « s'en », avec un « s ».`,
   `Ici, il y a « ce », qui veut dire « cela », et « en » : cela en est trop. Tu écris « c'en », avec un « c ».`,
   `Le mot relie la phrase à ⟦homme⟧ « un homme », et il veut dire « de qui » : il faut se méfier de cet homme. Le pronom relatif qui remplace « de » s'écrit « dont », avec un « t ».`,
-  `Il y a trois petits mots : « ne », « y » et « en » : il n'y en a plus. Le pronom « en » s'écrit « e, n ».`,
+  `Il y a trois mots : l'adverbe de négation « ne » et les deux pronoms « y » et « en » : il n'y en a plus. Le pronom « en » s'écrit « e, n ».`,
   `Le mot reprend ⟦maison⟧ « la maison » et veut dire « de laquelle » : je t'ai parlé de la maison. Tu écris « dont », avec un « t ».`,
   `Le mot veut dire « par conséquent » : je pense, et par conséquent je suis. Tu écris « donc », avec un « c ».`,
   `Le mot veut dire « en ce qui concerne » : en ce qui concerne la suite. Dans ce sens, tu écris « quant », avec un « t », toujours suivi de « à », « au » ou « aux ».`,
@@ -5317,8 +5348,8 @@ reexplique('ce', 0, [
   `Essaie de dire « et puis » : « cette galette et puis ce petit pot de beurre », ça marche ! Le mot relie deux choses : tu écris « et ».`,
   tVendre('le loup voudrait bien la vendre'),
   `Demande-toi : qui est-ce qui travaille ? Ce sont ⟦bûcherons⟧ « des bûcherons ». Ils sont plusieurs, c'est « ils » : le verbe prend « ent », travaill<strong>ent</strong>.`,
-  `Le petit mot ⟦les⟧ « les » montre qu'il y a plusieurs maisons : c'est un pluriel. Le nom prend donc un « s » : maison<strong>s</strong>.`,
-  `Le petit mot ⟦les⟧ « les » montre qu'il y a plusieurs papillons : c'est un pluriel. Le nom prend donc un « s » : papillon<strong>s</strong>.`,
+  `Le déterminant ⟦les⟧ « les » montre qu'il y a plusieurs maisons : c'est un pluriel. Le nom prend donc un « s » : maison<strong>s</strong>.`,
+  `Le déterminant ⟦les⟧ « les » montre qu'il y a plusieurs papillons : c'est un pluriel. Le nom prend donc un « s » : papillon<strong>s</strong>.`,
   `Demande-toi à qui sont les cheveux. Ce sont ceux de la ⟦fille⟧ petite fille : les siens. Pour dire « à elle », tu écris « ses », avec un « s ».`,
   tAvait('le loup avait couru jusqu\'à la maison'),
   `Demande-toi : qui est-ce qui frappe ? C'est ⟦Il⟧ « il », le loup. Avec « il », le verbe se termine par un « e », sans « s » : il frapp<strong>e</strong>.`,
@@ -5502,7 +5533,7 @@ reexplique('65', 3, [
   `L'auxiliaire est ⟦=avait⟧ « avoir ». Le pirate avait caché quoi ? ⟦trésor⟧ « son trésor », placé après le verbe. Le participe ne s'accorde donc pas avec « l'île » : caché, sans « e ».`,
   `Demande-toi : qui décida ? Le docteur ⟦Livesey⟧ Livesey et le chevalier Trelawney : ils sont deux, c'est « ils ». Au passé simple, le verbe se termine par « èrent » : décid<strong>èrent</strong>.`,
   `Le texte décrit Silver : c'est une description dans le passé, à l'imparfait. Le verbe être, avec ⟦Silver⟧ Silver, donne « il ét<strong>ait</strong> ».`,
-  `Essaie de dire « mon » : « sur mon épaule », ça marche ! C'est le petit mot qui va avec le nom ⟦épaule⟧ « épaule » : tu écris « son », sans « t ». On ne peut pas dire « sur étaient épaule ».`,
+  `Essaie de dire « mon » : « sur mon épaule », ça marche ! C'est le déterminant possessif, placé devant le nom ⟦épaule⟧ « épaule » : tu écris « son », sans « t ». On ne peut pas dire « sur étaient épaule ».`,
   `Pour choisir entre le singulier et le pluriel, demande-toi : un tonneau plein de quoi ? De nombreuses pommes, qu'on peut compter. Tu mets le pluriel : pomme<strong>s</strong>.`,
   tVendre('j\'entendis Silver vendre'),
   tMe('je voulais me révolter', ['Il', ' « il »']),
@@ -5538,7 +5569,7 @@ reexplique('43', 0, [
 reexplique('43', 1, [
   `Demande-toi : qui suivait la route ? C'est ⟦homme⟧ « un homme », une seule personne : c'est « il ». À l'imparfait, avec « il », le verbe se termine par « ait » : suiv<strong>ait</strong>.`,
   `L'auxiliaire est ⟦=avait⟧ « avoir ». Il avait perdu quoi ? « sa place », placé après le verbe. Le participe ne s'accorde donc pas : perdu, sans « e ».`,
-  `Le mot veut dire « et pas » : il n'avait pas de famille, et pas d'argent. On écrit « ni... ni... », en un seul petit mot.`,
+  `Le mot veut dire « et pas » : il n'avait pas de famille, et pas d'argent. On écrit « ni... ni... », c'est la conjonction de coordination « ni », répétée.`,
   `Demande-toi : qu'est-ce qui soufflait ? C'est ⟦vent⟧ « le vent glacé », c'est « il ». « De mars » ne fait que préciser. À l'imparfait, le verbe se termine par « ait » : souffl<strong>ait</strong>.`,
   `Le participe décrit ⟦mains⟧ « ses mains », comme un adjectif, au féminin pluriel. Il prend un « e » et un « s » : gercé<strong>es</strong>.`,
   `L'adjectif décrit ⟦feux⟧ « des feux », au masculin pluriel. Il prend un « s » : rouge<strong>s</strong>.`,
@@ -5761,7 +5792,7 @@ oralMots(B_MOTSCE, {
   "pendant": "Pendant vient du verbe pendre. C'est pour cela qu'il se termine par a, n, t.",
   "avant": "Avant vient d'un mot latin qui voulait dire devant. Il s'écrit avec a, n, comme dans antérieur.",
   "après": "Après est formé de à et de près. Il garde l'accent grave et le s muet de près.",
-  "avec": "Avec se termine par un c, qu'on prononce. C'est un petit mot invariable très fréquent : il faut le reconnaître d'un coup d'œil.",
+  "avec": "Avec se termine par un c, qu'on prononce. C'est une préposition, un mot invariable très fréquent : il faut le reconnaître d'un coup d'œil.",
   "chez": "Chez vient du mot latin casa, qui veut dire la maison. Chez moi, c'est dans ma maison. Il se termine par un z muet.",
   "dans": "Dans vient du latin, et voulait dire : de l'intérieur. Il se termine par un s muet.",
   "sans": "Sans vient du mot latin sine. Il se termine par un s muet, comme dans.",
@@ -5773,7 +5804,7 @@ oralMots(B_MOTSCE, {
   "encore": "Encore vient d'une expression latine qui voulait dire : d'ici jusqu'à l'heure. Il se termine par un e.",
   "déjà": "Déjà est formé de dès et de ja, qui voulait dire déjà en vieux français. C'est pour cela qu'il porte deux accents.",
   "dehors": "Dehors est formé de de et de hors. Il garde le h et le s de hors.",
-  "ici": "Ici vient du latin. C'est un petit mot invariable de trois lettres : i, c, i.",
+  "ici": "Ici vient du latin. C'est un adverbe, un mot invariable de trois lettres : i, c, i.",
   "parce que": "Parce que s'écrit en deux mots : parce, puis que. Il veut dire : pour cette raison que.",
   "quand": "Quand vient du mot latin quando, qui voulait dire lorsque. Il garde le d du latin, qu'on entend parfois devant une voyelle : quand il vient.",
   "combien": "Combien est formé de com, qui voulait dire comme, et de bien. On écrit un m devant le b.",
@@ -6737,8 +6768,15 @@ function chooseMessage(ch) {
   const r = Math.random();
   if (enfant && adultes.length && r < 0.3) { const a = pick(adultes); return { tpl: pick(ch.famille), adulte: a, photo: a.photo || playerProfile.enfant.photo }; }
   if (enfant && r < 0.75) return { tpl: pick(ch.perso), photo: playerProfile.enfant.photo };
+  /* 7 déc. 2026 (Stéphane) : des compliments plus variés ; pour les quiz et les bilans, des félicitations plus posées */
+  if (ch.camp === 'good' && Math.random() < 0.45) {
+    const quiz = typeof currentGame !== 'undefined' && currentGame && (currentGame.quizCours || currentGame.bilan || currentGame.qz);
+    return { tpl: pick(quiz && Math.random() < 0.5 ? COMPLIMENTS_QUIZ : COMPLIMENTS_COURTS) };
+  }
   return { tpl: pick(ch.messages) };
 }
+const COMPLIMENTS_COURTS = ['Excellent !', 'Bravo !', 'Parfait !', 'C\'est bien !', 'Réponse exacte !', 'C\'est parfait !'];
+const COMPLIMENTS_QUIZ = ['Félicitations pour ta réussite.', 'Je tiens à te féliciter pour le travail accompli.'];
 function fillMessage(tpl, rep, adulte) {
   let msg = tpl;
   if (rep) msg = msg.replace('{rep}', rep).replace('{Rep}', capitalize(rep));
@@ -6751,7 +6789,10 @@ function fillMessage(tpl, rep, adulte) {
   return msg;
 }
 /* v15 : la voix lit la version orale de l'explication quand il y en a une (des phrases complètes, sans formules) */
-const explicationBrute = () => String(game.questions[game.index]?.oral || game.questions[game.index]?.explication || '').replace(/<table[\s\S]*?<\/table>/g, ' ').replace(/•/g, '');
+/* 7 déc. 2026 (Stéphane) : « quand les phrases sont bien rédigées à l'écrit, la voix doit les redire telles quelles ».
+   La voix lit donc l'explication écrite ; elle ne garde sa version orale que si l'écrit est une formule (+, =, →). */
+const ecritEnFormule = (e) => /[+=→]/.test(String(e || '').replace(/<[^>]+>/g, '').replace(/⟦[^⟧]*⟧/g, ''));
+const explicationBrute = () => String((() => { const q = game.questions[game.index] || {}; return q.oral && (!q.explication || ecritEnFormule(q.explication)) ? q.oral : (q.explication || q.oral || ''); })()).replace(/<table[\s\S]*?<\/table>/g, ' ').replace(/•/g, '');
 const explicationDite = () => voixMaths(sansFleches(explicationBrute()));
 function showCharacter(camp) {
   const corr = !$('nat-correction').classList.contains('hidden');
@@ -8857,7 +8898,7 @@ function diapoEntreeParcours(sav) {
     QUIZ[cle] = sav.flatMap((s) => s.questions);
     NOTION_QUIZ[cle] = 'Culture : les savants et leurs inventions';
     const n = Math.min(12, QUIZ[cle].length);
-    const avecReal = sav.some((s) => (s.realisations || []).some((r) => r.texte));
+    const avecReal = sav.some((s) => s.invention || (s.realisations || []).some((r) => r.texte));   /* « invention » : un film qui n'est pas un savant (le moulin) */
     const noms = sav.map((s) => s.nom.replace(/ \(.*\)$/, ''));
     const liste = `${noms.slice(0, -1).join(', ')} et ${noms[noms.length - 1]}`;
     const e = {

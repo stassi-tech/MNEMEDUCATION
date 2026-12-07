@@ -1,4 +1,4 @@
-/* MNEMOSCIENCES v34 — app.js (assemblé) */
+/* MNEMOSCIENCES v35 — app.js (assemblé) */
 /* ============================================================
    MNEMOSCIENCES — programme de l'application
    Les sciences à travers la mémoire, du CE1 à la 3e.
@@ -47,8 +47,11 @@
    v31 : « Bilan » et « Quiz » sans numéro quand il n'y en a qu'un ; quiz de culture (Quiz 2) sur les films de chaque page
    v32 : la voix ne coupe plus un mot mis en couleur (« l'air » n'est plus lu « elle, air »)
    v33 : quiz : les questions en flèche (« Gaz → liquide : c'est… ») deviennent des phrases (« Le passage de l'état gazeux à l'état liquide s'appelle… »)
-   v34 : CE, matière et énergie : nouveau film « Du moulin à l'éolienne » (le moulin parle), avec ses questions, après « Mouvements et énergie » */
-const APP_VERSION = 'v34';
+   v34 : CE, matière et énergie : nouveau film « Du moulin à l'éolienne » (le moulin parle), avec ses questions, après « Mouvements et énergie »
+   v35 : voix : « est-il », « reçoit-il », « dure-t-il » ne sont plus lus « était-il » ni « té-il » ; liaisons de « cent ans », « un an » ;
+   « mœurs », « multiplications », « logarithmes » ; compliments variés et « Dommage » au lieu de « Grrr… Raté » ;
+   explications sans flèches, en phrases ; la flèche se dit « est mangé par », « donne » ou « puis » ; conversions dites en mots ; tableau de conversion 📏 */
+const APP_VERSION = 'v35';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -114,13 +117,13 @@ const CHARACTERS = {
     nom: 'Maître Court-Circuit', camp: 'bad', voix: 'homme',
     messages: [
       'Bzzz… Ce n\'est pas ça. Réfléchis encore et recommence.',
-      'Grrr… Raté ! Mais je suis sûr que tu peux trouver.',
+      'Dommage ! Ce n\'est pas la bonne réponse, mais je suis sûr que tu peux trouver.',
       'Pas tout à fait… Allez, encore un petit effort !',
       'Tss tss… Observe bien, tu vas y arriver.',
     ],
     perso: [
       'Bzzz… Ce n\'est pas ça, {E}. Réfléchis encore et recommence.',
-      'Grrr… Raté, {E} ! Mais je suis sûr que tu peux trouver.',
+      'Dommage, {E} ! Ce n\'est pas la bonne réponse, mais je suis sûr que tu peux trouver.',
       'Allez {E}, encore un petit effort !',
     ],
     famille: [
@@ -133,7 +136,7 @@ const CHARACTERS = {
       'Oh là là… Ce n\'est pas la bonne réponse. Recommence !',
       'Perdu ! Mais ne te décourage pas, essaie encore.',
       'Hmm… Relis bien la question, et réessaie.',
-      'Raté ! Courage, la bonne piste n\'est pas loin.',
+      'Dommage ! Courage, la bonne piste n\'est pas loin.',
     ],
     perso: [
       'Oh là là, {E}… Ce n\'est pas la bonne réponse. Recommence !',
@@ -141,7 +144,7 @@ const CHARACTERS = {
       'Courage {E}, la bonne piste n\'est pas loin !',
     ],
     famille: [
-      'Raté, {E}… Mais {adulte} compte sur toi : essaie encore !',
+      'Dommage, {E}… Mais {adulte} compte sur toi : essaie encore !',
     ],
   },
 };
@@ -312,6 +315,9 @@ const PRON_COMMUNE = {
   'nez orange': 'né orange', 'chacun aura': 'chacun, aura',
   'chassent': 'chasse', 'montons': 'mon-tons', 'gelaient': 'jelè', 'levons': 'leuvons',
   'les os': 'lé zo', 'des os': 'dé zo', 'ses os': 'sé zo',
+  /* 7 déc. 2026 : signalés par Stéphane (mots lus à l'anglaise, liaisons oubliées) */
+  'mœurs': 'meurs', 'moeurs': 'meurs', 'multiplications': 'multiplicassion', 'logarithmes': 'logaritme', 'logarithme': 'logaritme',
+  'cent ans': 'sen tan', 'cents ans': 'sen zan', 'un an': 'un nan',
 };
 const PRON_PAR_VOIX = {
   'français france': { 'paul': '' },
@@ -395,7 +401,11 @@ function fixPronunciation(text, voice) {
   const SIGLES = { COD: 'cé-o-dé', COI: 'cé-o-i', COS: 'cé-o-èss', CC: 'cé-cé', CCL: 'cé-cé-èl', GN: 'gé-ène', GNS: 'gé-ène-èss', GV: 'gé-vé', CDN: 'cé-dé-ène' };
   out = out.replace(/(?<![\p{L}])(COD|COI|COS|CCL|CC|GNS|GN|GV|CDN)(?![\p{L}])/gu, (m) => SIGLES[m]);
   /* v92 : sujet inversé après un verbe en -t ou -d : on écrit la liaison pour la voix (répondit-elle → répondi-t-elle) */
-  out = out.replace(/(\p{L}{2,}?)[td]-(il|elle|on|ils|elles)(?![\p{L}])/giu, '$1-t-$2');
+  /* 7 déc. 2026 : le sujet inversé (« est-il », « reçoit-il », « rend-on », « dure-t-il ») : la voix lisait « es-t-il »
+     comme « était-il », et « -t-il » comme « té-il ». On écrit ce qu'on entend : « è til », « reçoi til », « ren ton », « dure til ». */
+  out = out.replace(/-t-(il|elle|on|ils|elles)(?![\p{L}])/giu, ' t$1');
+  out = out.replace(/(?<![\p{L}])est-(il|elle|on|ils|elles)(?![\p{L}])/giu, 'è t$1');
+  out = out.replace(/(\p{L}{2,}?)[td]-(il|elle|on|ils|elles)(?![\p{L}])/giu, '$1 t$2');
   return out;
 }
 
@@ -433,9 +443,24 @@ const UNITES_RE = '(?:dam|daL|dag|hm|hg|hL|kL|km|kg|mm|mg|mL|cm|cg|cL|dm|dg|dL|m
 function voixMaths(t) {
   /* 3 déc. 2026 : une balise de mise en forme ne coupe pas un mot (« l'<strong>air</strong> » était lu « elle, air ») */
   let s = String(t || '').replace(/<\/?(?:strong|em|b|i|u|span|mark|sup|sub|small)\b[^>]*>/gi, '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/[  ]/g, ' ');
+  /* 7 déc. 2026 : les signes écrits en code HTML (« &gt; », « &times; »…) n'étaient pas lus : on les remet en signes,
+     puis on dit les signes en mots (> < ≤ ≥ ≠ ≈ × ÷ √ π, les puissances ² ³) */
+  s = s.replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&amp;/g, '&').replace(/&times;/g, '×').replace(/&divide;/g, '÷').replace(/&minus;/g, '−')
+    .replace(/&le;/g, '≤').replace(/&ge;/g, '≥').replace(/&ne;/g, '≠').replace(/&asymp;/g, '≈').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'")
+    .replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (m, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&[a-z]+;/gi, ' ');
+  s = s.replace(/≤/g, ' est plus petit ou égal à ').replace(/≥/g, ' est plus grand ou égal à ').replace(/≠/g, ' est différent de ').replace(/≈/g, ' environ ')
+    .replace(/√\s*/g, ' racine carrée de ').replace(/π/g, ' pi ').replace(/(\d)\s*×\s*10\s*\^?\s*(\d+)/g, '$1 fois 10 puissance $2')
+    .replace(/(\d|\))²/g, '$1 au carré').replace(/(\d|\))³/g, '$1 au cube').replace(/(\d) ?°(?!C)/g, '$1 degrés');
   s = s.replace(/(\d) (?=\d{3}\b)/g, '$1');
+  /* 7 déc. 2026 (Stéphane) : « Convertis : 50 cm³ = … mL » se dit « Combien font 50 centimètres cubes en millilitres ? » */
+  s = s.replace(/(?:Convertis|Complète)\s*:?\s*([\d,]+(?:\s\d{3})*)\s*([\p{L}³²]+(?:\/[\p{L}]+)?)\s*=\s*…\s*([\p{L}³²]+(?:\/[\p{L}]+)?)\.?/u, (m, n, u1, u2) => `Combien font ${n} ${u1} en ${u2} ?`);
+  s = s.replace(/m\/s(?![\p{L}])/gu, 'mètres par seconde');
+  s = s.replace(new RegExp(`(?<![\\p{L}])en (${UNITES_RE})(?![\\p{L}\\p{N}²³])`, 'gu'), (m, u) => `en ${UNITES_DITES[u]}`);
   /* MNEMOSCIENCES : les degrés, et les flèches des chaînes (« herbe → lapin ») lues comme une pause */
-  s = s.replace(/(\d+(?:,\d+)?) ?°C/g, (m, n) => `${n} degré${n === '1' || n === '0' ? '' : 's'}`).replace(/°C/g, 'degrés').replace(/→/g, ', ');                     /* 3 452 → 3452 : la voix lit le nombre entier */
+  s = s.replace(/(\d+(?:,\d+)?) ?°C/g, (m, n) => `${n} degré${n === '1' || n === '0' ? '' : 's'}`).replace(/°C/g, 'degrés')
+    /* 7 déc. 2026 : la flèche se dit selon ce qu'elle veut dire : « est mangé par » dans une chaîne alimentaire,
+       « donne » dans une équation de chimie, « puis » dans une suite d'étapes */
+    .replace(/→/g, /est mang[ée]+ par/.test(s) ? ' est mangé par ' : /[₂₃₄⁺⁻]|[A-Z][a-z]? ?\+/.test(s) ? ' donne ' : ', puis, ');                     /* 3 452 → 3452 : la voix lit le nombre entier */
   s = s.replace(/(\d+)\s*\/\s*(\d+)/g, (m, a, b) => fracMots(Number(a), Number(b)));
   const nb = (n, mot) => `${n} ${n === '1' ? mot.replace(/s$/, '') : mot}`;
   s = s.replace(/(\d+) h (\d+)/g, (m, h, mi) => `${nb(h, 'heures')} ${mi}`).replace(/(\d+) h(?![\p{L}\p{N}])/gu, (m, h) => nb(h, 'heures'));   /* 3 déc. 2026 : pas de lettre juste après (« 4 hélices » ne devient pas « 4 heures élices ») */
@@ -1186,7 +1211,7 @@ GEN.sante = genBanque(B_SANTE, 'Grandir et rester en bonne santé');
 const B_CYCLE = [
   { q: 'La <strong>chenille</strong> devient…', r: 'un papillon', f: ['une abeille', 'un ver de terre'], e: 'La chenille se transforme en chrysalide, puis en <strong>papillon</strong> : c\'est une métamorphose.' },
   { q: 'Le <strong>têtard</strong> devient…', r: 'une grenouille', f: ['un poisson', 'un serpent'], e: 'Le têtard vit dans l\'eau ; ses pattes poussent, sa queue disparaît, il devient une <strong>grenouille</strong>.' },
-  { q: 'Le changement complet de forme pendant la croissance s\'appelle…', r: 'la métamorphose', f: ['la germination', 'la respiration'], e: 'La <strong>métamorphose</strong> : le petit ne ressemble pas du tout à l\'adulte (chenille → papillon, têtard → grenouille).' },
+  { q: 'Le changement complet de forme pendant la croissance s\'appelle…', r: 'la métamorphose', f: ['la germination', 'la respiration'], e: 'La <strong>métamorphose</strong> : le petit ne ressemble pas du tout à l\'adulte. La chenille devient un papillon, le têtard devient une grenouille.' },
   { q: 'Dans l\'ordre, le papillon passe par…', r: 'œuf → chenille → chrysalide → papillon', f: ['chenille → œuf → papillon → chrysalide', 'papillon → chrysalide → chenille → œuf'], e: 'L\'<strong>œuf</strong> donne une <strong>chenille</strong>, qui mange et grandit, puis s\'enferme dans une <strong>chrysalide</strong> d\'où sort le <strong>papillon</strong>.' },
   { q: 'Un chaton…', r: 'ressemble déjà à un chat adulte et grandit peu à peu', f: ['passe par une chrysalide', 'vit d\'abord dans l\'eau'], e: 'Le chaton ressemble déjà à ses parents : sa croissance est <strong>continue</strong>, sans métamorphose.' },
   { q: 'Lequel grandit <strong>sans métamorphose</strong> ?', r: 'le chien', f: ['le papillon', 'la grenouille'], e: 'Le chiot ressemble déjà à un chien adulte : <strong>croissance continue</strong>. Le papillon et la grenouille, eux, changent de forme.' },
@@ -1448,17 +1473,17 @@ const B_MOUV2 = [
 GEN.mouv2 = genMixte(B_MOUV2, 'Décrire un mouvement', fabTrajectoire, 0.55);
 
 const B_CONV = [
-  { q: 'Une lampe de poche transforme l\'énergie électrique de la pile en…', r: 'lumière', f: ['mouvement', 'son'], e: 'L\'ampoule est un <strong>convertisseur</strong> : énergie électrique → <strong>lumière</strong> (et un peu de chaleur).' },
-  { q: 'Le moteur d\'un ventilateur transforme l\'électricité en…', r: 'mouvement', f: ['lumière', 'froid'], e: 'Le moteur électrique : énergie électrique → énergie de <strong>mouvement</strong>.' },
-  { q: 'Un radiateur électrique transforme l\'électricité en…', r: 'chaleur', f: ['lumière', 'son'], e: 'Énergie électrique → énergie <strong>thermique</strong> (de la chaleur).' },
-  { q: 'Un haut-parleur transforme l\'électricité en…', r: 'son', f: ['chaleur seulement', 'lumière'], e: 'Énergie électrique → <strong>son</strong> : la membrane vibre et fait vibrer l\'air.' },
-  { q: 'Un panneau solaire transforme la lumière en…', r: 'électricité', f: ['chaleur seulement', 'mouvement'], e: 'Lumière du Soleil → énergie <strong>électrique</strong>.' },
-  { q: 'Dans une chaîne d\'énergie, l\'ordre est :', r: 'source → convertisseur → forme d\'énergie utile', f: ['convertisseur → source → énergie', 'énergie → source → convertisseur'], e: 'Exemple : pile (<strong>source</strong>) → ampoule (<strong>convertisseur</strong>) → lumière (<strong>énergie utile</strong>).', n: 1 },
+  { q: 'Une lampe de poche transforme l\'énergie électrique de la pile en…', r: 'lumière', f: ['mouvement', 'son'], e: 'L\'ampoule est un <strong>convertisseur</strong> : il transforme l\'énergie électrique en <strong>lumière</strong> (et en un peu de chaleur).' },
+  { q: 'Le moteur d\'un ventilateur transforme l\'électricité en…', r: 'mouvement', f: ['lumière', 'froid'], e: 'Le moteur électrique transforme l\'énergie électrique en énergie de <strong>mouvement</strong>.' },
+  { q: 'Un radiateur électrique transforme l\'électricité en…', r: 'chaleur', f: ['lumière', 'son'], e: 'Le radiateur transforme l\'énergie électrique en énergie <strong>thermique</strong>, c\'est-à-dire en chaleur.' },
+  { q: 'Un haut-parleur transforme l\'électricité en…', r: 'son', f: ['chaleur seulement', 'lumière'], e: 'Le haut-parleur transforme l\'énergie électrique en <strong>son</strong> : sa membrane vibre et fait vibrer l\'air.' },
+  { q: 'Un panneau solaire transforme la lumière en…', r: 'électricité', f: ['chaleur seulement', 'mouvement'], e: 'Le panneau solaire transforme la lumière du Soleil en énergie <strong>électrique</strong>.' },
+  { q: 'Dans une chaîne d\'énergie, l\'ordre est :', r: 'source → convertisseur → forme d\'énergie utile', f: ['convertisseur → source → énergie', 'énergie → source → convertisseur'], e: 'Par exemple, la pile est la <strong>source</strong>, l\'ampoule est le <strong>convertisseur</strong>, et la lumière est l\'<strong>énergie utile</strong>.', n: 1 },
   { q: 'Dans la chaîne « vent → éolienne → électricité », l\'éolienne est…', r: 'le convertisseur', f: ['la source', 'l\'énergie utile'], e: 'Le vent est la <strong>source</strong>, l\'éolienne le <strong>convertisseur</strong>, l\'électricité la forme d\'énergie obtenue.', n: 1 },
   { q: 'Une ampoule chauffe un peu en éclairant. Cette chaleur est…', r: 'une énergie perdue', f: ['le but de l\'ampoule', 'impossible'], e: 'Le but est la lumière ; la chaleur est de l\'énergie <strong>perdue</strong>. Les ampoules LED en perdent beaucoup moins : elles consomment moins.', n: 1 },
-  { q: 'Dans une voiture à essence, le moteur transforme l\'énergie du carburant en…', r: 'mouvement (et beaucoup de chaleur perdue)', f: ['lumière', 'électricité seulement'], e: 'Carburant (<strong>source</strong>) → moteur (<strong>convertisseur</strong>) → <strong>mouvement</strong>. Le moteur chauffe beaucoup : une grande partie de l\'énergie est perdue en chaleur.', n: 1 },
-  { q: 'Une dynamo de vélo transforme le mouvement de la roue en…', r: 'électricité', f: ['chaleur seulement', 'son'], e: 'Mouvement → énergie <strong>électrique</strong> : la dynamo allume le phare quand on pédale.', n: 1 },
-  { q: 'Un grille-pain transforme l\'électricité en…', r: 'chaleur', f: ['mouvement', 'son'], e: 'Ses fils rougissent et chauffent : énergie électrique → énergie <strong>thermique</strong>.' },
+  { q: 'Dans une voiture à essence, le moteur transforme l\'énergie du carburant en…', r: 'mouvement (et beaucoup de chaleur perdue)', f: ['lumière', 'électricité seulement'], e: 'Le carburant est la <strong>source</strong>, le moteur est le <strong>convertisseur</strong>, et il produit du <strong>mouvement</strong>. Le moteur chauffe beaucoup : une grande partie de l\'énergie est perdue en chaleur.', n: 1 },
+  { q: 'Une dynamo de vélo transforme le mouvement de la roue en…', r: 'électricité', f: ['chaleur seulement', 'son'], e: 'La dynamo transforme le mouvement de la roue en énergie <strong>électrique</strong> : elle allume le phare quand on pédale.', n: 1 },
+  { q: 'Un grille-pain transforme l\'électricité en…', r: 'chaleur', f: ['mouvement', 'son'], e: 'Ses fils rougissent et chauffent : il transforme l\'énergie électrique en énergie <strong>thermique</strong>.' },
 ];
 GEN.conv = genBanque(B_CONV, 'Les chaînes d\'énergie');
 
@@ -1522,7 +1547,7 @@ const B_DECOMPO = [
   { q: 'Le compost sert à…', r: 'nourrir les plantes du jardin', f: ['fabriquer du plastique', 'nourrir les chats'], e: 'Le <strong>compost</strong> rend aux plantes les sels minéraux contenus dans les déchets : la matière est <strong>recyclée</strong>.' },
   { q: 'Une bouteille en plastique jetée dans la nature…', r: 'met des centaines d\'années à se dégrader', f: ['se décompose en un mois', 'devient du compost'], e: 'Les décomposeurs ne savent pas « manger » le plastique : il reste des <strong>centaines d\'années</strong>.', n: 1 },
   { q: 'Les champignons et les bactéries du sol…', r: 'décomposent la matière morte', f: ['fabriquent de la lumière', 'mangent les cailloux'], e: 'Invisibles ou presque, ils sont les plus grands <strong>décomposeurs</strong> : ils transforment les restes en sels minéraux.', n: 1 },
-  { q: 'Grâce aux décomposeurs, la matière des êtres morts…', r: 'retourne au sol et nourrit de nouvelles plantes', f: ['disparaît complètement', 'devient du pétrole tout de suite'], e: 'C\'est un <strong>cycle</strong> : plante → animal → restes → décomposeurs → sels minéraux → plante. Rien ne se perd.', n: 1 },
+  { q: 'Grâce aux décomposeurs, la matière des êtres morts…', r: 'retourne au sol et nourrit de nouvelles plantes', f: ['disparaît complètement', 'devient du pétrole tout de suite'], e: 'C\'est un <strong>cycle</strong> : la plante est mangée par l\'animal ; les restes sont décomposés par les décomposeurs, qui les transforment en sels minéraux ; ces sels nourrissent de nouvelles plantes. Rien ne se perd.', n: 1 },
   { q: 'Sans décomposeurs, la forêt…', r: 'serait couverte de feuilles et de cadavres', f: ['pousserait plus vite', 'ne changerait pas'], e: 'Les décomposeurs « nettoient » le sol et <strong>recyclent</strong> la matière : sans eux, les plantes manqueraient de sels minéraux.', n: 1 },
   { q: 'Une épluchure de banane dans le compost se décompose plus vite quand…', r: 'il fait doux et humide', f: ['il gèle', 'elle est dans un sac fermé'], e: 'Les décomposeurs aiment la <strong>chaleur douce</strong>, l\'<strong>humidité</strong> et l\'air.', n: 1 },
 ];
@@ -1843,7 +1868,7 @@ const B_CIRC65 = [
   { q: 'Dans un circuit en série, si une lampe grille…', r: 'toutes les lampes s\'éteignent', f: ['les autres brillent encore', 'les autres brillent plus fort'], e: 'En <strong>série</strong>, il n\'y a qu\'une boucle : elle est coupée, plus rien ne fonctionne.' },
   { q: 'Les lampes et les prises d\'une maison sont branchées…', r: 'en dérivation', f: ['en série'], e: 'En <strong>dérivation</strong>, chaque appareil fonctionne même si on en éteint un autre.' },
   { q: 'Un appareil électrique qui fonctionne chauffe toujours un peu. Cette chaleur est…', r: 'de l\'énergie perdue (énergie thermique)', f: ['de l\'énergie créée', 'impossible'], e: 'L\'énergie ne disparaît pas et ne se crée pas : une partie devient de la <strong>chaleur</strong>, souvent inutile. On parle de pertes.', n: 1 },
-  { q: 'L\'énergie peut-elle disparaître ?', r: 'Non, elle se transforme', f: ['Oui, elle s\'use'], e: 'L\'énergie se <strong>conserve</strong> : elle passe d\'une forme à une autre (électrique → lumière + chaleur), mais elle ne disparaît pas.', n: 1 },
+  { q: 'L\'énergie peut-elle disparaître ?', r: 'Non, elle se transforme', f: ['Oui, elle s\'use'], e: 'L\'énergie se <strong>conserve</strong> : elle passe d\'une forme à une autre (l\'énergie électrique d\'une lampe devient de la lumière et de la chaleur), mais elle ne disparaît pas.', n: 1 },
   { q: 'Deux lampes en série, avec une seule pile, brillent…', r: 'moins fort qu\'une seule lampe', f: ['plus fort qu\'une seule lampe', 'exactement pareil'], e: 'En série, les lampes se <strong>partagent</strong> la tension de la pile : chacune brille moins.', n: 1 },
 ];
 GEN.circuits65 = genMixte(B_CIRC65, 'Circuits en série et en dérivation', fabDeuxLampes, 0.7);
@@ -1966,7 +1991,7 @@ GEN.effort = genMixte(B_EFFORT, 'Le corps humain et l\'effort', fabPouls, 0.35);
 
 const B_PLANTES = [
   { q: 'Une plante verte fabrique sa matière grâce à…', r: 'la photosynthèse', f: ['la digestion', 'la fermentation'], e: 'La <strong>photosynthèse</strong> : avec la lumière, la plante fabrique ses sucres à partir d\'eau et de dioxyde de carbone.' },
-  { q: 'Pour la photosynthèse, la plante a besoin de lumière, d\'eau et…', r: 'de dioxyde de carbone', f: ['de dioxygène', 'de sucre'], e: 'Lumière + eau + <strong>dioxyde de carbone</strong> (+ sels minéraux) → matière de la plante (sucres) + dioxygène.' },
+  { q: 'Pour la photosynthèse, la plante a besoin de lumière, d\'eau et…', r: 'de dioxyde de carbone', f: ['de dioxygène', 'de sucre'], e: 'Avec la lumière, l\'eau, le <strong>dioxyde de carbone</strong> et les sels minéraux, la plante fabrique sa matière (des sucres) et rejette du dioxygène.' },
   { q: 'La photosynthèse rejette…', r: 'du dioxygène', f: ['du dioxyde de carbone', 'de la fumée'], e: 'Les plantes <strong>produisent le dioxygène</strong> que nous respirons.' },
   { q: 'Les plantes prélèvent l\'eau et les sels minéraux par…', r: 'les racines', f: ['les fleurs', 'les feuilles seulement'], e: 'Les <strong>poils absorbants</strong> des racines prélèvent l\'eau et les sels minéraux du sol.' },
   { q: 'Le dioxyde de carbone entre dans la feuille par…', r: 'de petits orifices, les stomates', f: ['les racines', 'les fleurs'], e: 'Sous la feuille, les <strong>stomates</strong> laissent entrer le dioxyde de carbone et sortir le dioxygène et la vapeur d\'eau.', n: 1 },
@@ -2203,7 +2228,7 @@ const B_COMBUSTION = [
   { q: 'La formule chimique du dioxyde de carbone est…', r: 'CO₂', f: ['O₂', 'H₂O'], e: '<strong>CO₂</strong> : 1 atome de carbone et 2 atomes d\'oxygène.', v: 'La formule chimique du dioxyde de carbone est…' },
   { q: 'La formule chimique du dioxygène est…', r: 'O₂', f: ['CO₂', 'H₂'], e: '<strong>O₂</strong> : 2 atomes d\'oxygène.' },
   { q: 'Pour qu\'une combustion ait lieu, il faut un combustible, de la chaleur et…', r: 'un comburant (le dioxygène)', f: ['de l\'eau', 'du dioxyde de carbone'], e: 'C\'est le <strong>triangle du feu</strong> : combustible, comburant (dioxygène), énergie d\'activation (chaleur). Enlever un des trois éteint le feu.' },
-  { q: 'La combustion du carbone (charbon) dans le dioxygène produit…', r: 'du dioxyde de carbone', f: ['de l\'eau', 'du dioxygène'], e: 'Carbone + dioxygène → <strong>dioxyde de carbone</strong>. On le met en évidence avec l\'eau de chaux, qui se trouble.' },
+  { q: 'La combustion du carbone (charbon) dans le dioxygène produit…', r: 'du dioxyde de carbone', f: ['de l\'eau', 'du dioxygène'], e: 'Le carbone réagit avec le dioxygène et forme du <strong>dioxyde de carbone</strong>. On le met en évidence avec l\'eau de chaux, qui se trouble.' },
   { q: 'L\'eau de chaux se trouble en présence de…', r: 'dioxyde de carbone', f: ['dioxygène', 'vapeur d\'eau'], e: 'L\'<strong>eau de chaux</strong> est le test du dioxyde de carbone.' },
   { q: 'Lors d\'une transformation chimique, les atomes…', r: 'se conservent : ils se réarrangent', f: ['disparaissent', 'se créent'], e: 'Les atomes ne disparaissent pas et ne se créent pas : ils se <strong>réorganisent</strong> en de nouvelles molécules. C\'est pourquoi la masse se conserve.', n: 1 },
   { q: 'Lors d\'une combustion en récipient fermé, la masse totale…', r: 'reste la même', f: ['diminue', 'augmente'], e: 'Les atomes se conservent : la <strong>masse totale se conserve</strong> (Lavoisier : « Rien ne se perd, rien ne se crée, tout se transforme »).', n: 1 },
@@ -2367,7 +2392,7 @@ const B_ENJEUX = [
   { q: 'La biodiversité diminue surtout à cause…', r: 'de la destruction des milieux, de la pollution et du changement climatique', f: ['des parcs nationaux', 'du recyclage'], e: 'Les principales menaces : <strong>destruction des habitats</strong>, surexploitation, pollution, espèces invasives, climat.' },
   { q: 'Le développement durable cherche à…', r: 'répondre aux besoins d\'aujourd\'hui sans compromettre ceux des générations futures', f: ['produire le plus possible tout de suite', 'arrêter toute activité humaine'], e: 'Trois piliers : <strong>environnement</strong>, <strong>économie</strong>, <strong>social</strong>.', n: 1 },
   { q: 'L\'empreinte carbone, c\'est…', r: 'la quantité de gaz à effet de serre émise par une activité ou une personne', f: ['la trace laissée par une chaussure', 'la quantité de charbon dans le sol'], e: 'On la mesure en tonnes d\'<strong>équivalent CO₂</strong> : transports, alimentation, logement, achats.', n: 1 },
-  { q: 'L\'acidification des océans est due…', r: 'au CO₂ de l\'air qui se dissout dans l\'eau de mer', f: ['au sel', 'aux poissons'], e: 'Plus de CO₂ dans l\'air → plus dans l\'eau → pH plus bas : les coraux et les coquillages en souffrent.', n: 1 },
+  { q: 'L\'acidification des océans est due…', r: 'au CO₂ de l\'air qui se dissout dans l\'eau de mer', f: ['au sel', 'aux poissons'], e: 'Plus il y a de CO₂ dans l\'air, plus il s\'en dissout dans l\'eau, et plus le pH baisse : les coraux et les coquillages en souffrent.', n: 1 },
   { q: 'Lequel réduit le plus son empreinte carbone ?', r: 'prendre le train plutôt que l\'avion', f: ['prendre l\'avion pour un court trajet', 'laisser le chauffage à fond fenêtres ouvertes'], e: 'Le <strong>train</strong> émet bien moins de CO₂ par voyageur que l\'avion ou la voiture.', n: 1 },
   { q: 'Les énergies renouvelables sont par exemple…', r: 'le solaire, l\'éolien, l\'hydraulique', f: ['le pétrole, le charbon', 'le gaz naturel'], e: 'Elles se renouvellent à notre échelle de temps et émettent <strong>peu de CO₂</strong>.' },
   { q: 'Le GIEC est…', r: 'un groupe de scientifiques qui étudie le changement climatique', f: ['une entreprise pétrolière', 'un parc national'], e: 'Le <strong>GIEC</strong> rassemble et évalue les travaux scientifiques sur le climat.', n: 1 },
@@ -2495,9 +2520,9 @@ const QUIZ = {
     { q: 'Un animal qui mange d\'autres animaux est…', r: 'carnivore', f: ['herbivore', 'omnivore'], e: '<strong>Carnivore</strong> : il mange de la viande.' },
     { q: 'Un animal qui mange de tout est…', r: 'omnivore', f: ['herbivore', 'carnivore'], e: '<strong>Omnivore</strong> : végétaux et animaux.' },
     { q: 'Une chaîne alimentaire commence toujours par…', r: 'un végétal', f: ['un carnivore', 'un omnivore'], e: 'Au début de toute chaîne : un <strong>végétal</strong>.' },
-    { q: 'Dans une chaîne alimentaire, la flèche veut dire…', r: '« est mangé par »', f: ['« mange »', '« ressemble à »'], e: 'herbe → lapin : l\'herbe <strong>est mangée par</strong> le lapin.' },
-    { q: 'Le changement complet de forme d\'un animal en grandissant s\'appelle…', r: 'la métamorphose', f: ['la germination', 'la digestion'], e: 'Chenille → papillon, têtard → grenouille : c\'est la <strong>métamorphose</strong>.' },
-    { q: 'La chenille, avant de devenir papillon, s\'enferme dans…', r: 'une chrysalide', f: ['une coquille', 'un terrier'], e: 'Œuf → chenille → <strong>chrysalide</strong> → papillon.' },
+    { q: 'Dans une chaîne alimentaire, la flèche veut dire…', r: '« est mangé par »', f: ['« mange »', '« ressemble à »'], e: 'Dans la chaîne « herbe, lapin », l\'herbe <strong>est mangée par</strong> le lapin.' },
+    { q: 'Le changement complet de forme d\'un animal en grandissant s\'appelle…', r: 'la métamorphose', f: ['la germination', 'la digestion'], e: 'La chenille devient un papillon, le têtard devient une grenouille : c\'est la <strong>métamorphose</strong>.' },
+    { q: 'La chenille, avant de devenir papillon, s\'enferme dans…', r: 'une chrysalide', f: ['une coquille', 'un terrier'], e: 'L\'œuf donne une chenille ; la chenille s\'enferme dans une <strong>chrysalide</strong>, d\'où sort le papillon.' },
     { q: 'Un animal qui pond des œufs est…', r: 'ovipare', f: ['vivipare'], e: '<strong>Ovipare</strong> : il pond des œufs.' },
     { q: 'Un animal dont le petit se développe dans le ventre de sa mère est…', r: 'vivipare', f: ['ovipare'], e: '<strong>Vivipare</strong> : le petit naît vivant.' },
     { q: 'Quand une graine commence à pousser, elle…', r: 'germe', f: ['fleurit', 'fane'], e: 'La graine <strong>germe</strong>.' },
@@ -2560,8 +2585,8 @@ Object.assign(QUIZ, {
     { q: 'La ligne suivie par un objet en mouvement s\'appelle…', r: 'la trajectoire', f: ['la vitesse', 'la chronophotographie'], e: 'La <strong>trajectoire</strong> : rectiligne, circulaire ou curviligne.' },
     { q: 'Une trajectoire en ligne droite est…', r: 'rectiligne', f: ['circulaire', 'curviligne'], e: 'Ligne droite : <strong>rectiligne</strong>.' },
     { q: 'Un mouvement à vitesse constante est…', r: 'uniforme', f: ['accéléré', 'ralenti'], e: 'Vitesse constante : mouvement <strong>uniforme</strong>.' },
-    { q: 'Dans une chaîne d\'énergie, l\'ampoule d\'une lampe de poche est…', r: 'le convertisseur', f: ['la source', 'l\'énergie utile'], e: 'Pile (source) → ampoule (<strong>convertisseur</strong>) → lumière.' },
-    { q: 'Un moteur électrique transforme l\'électricité en…', r: 'mouvement', f: ['lumière', 'son'], e: 'Énergie électrique → <strong>mouvement</strong>.' },
+    { q: 'Dans une chaîne d\'énergie, l\'ampoule d\'une lampe de poche est…', r: 'le convertisseur', f: ['la source', 'l\'énergie utile'], e: 'La pile est la source, l\'ampoule est le <strong>convertisseur</strong> : elle transforme l\'énergie électrique en lumière.' },
+    { q: 'Un moteur électrique transforme l\'électricité en…', r: 'mouvement', f: ['lumière', 'son'], e: 'Le moteur transforme l\'énergie électrique en <strong>mouvement</strong>.' },
     { q: 'Le téléphone portable utilise des signaux…', r: 'radio', f: ['sonores', 'lumineux'], e: 'Des <strong>ondes radio</strong>, invisibles.' },
     { q: 'Un signal sert à…', r: 'transmettre une information', f: ['produire de l\'énergie'], e: 'Un signal transporte une <strong>information</strong>.' },
     { q: 'Le son peut-il se propager dans le vide ?', r: 'Non', f: ['Oui'], e: 'Le son a besoin de matière : <strong>pas de son dans le vide</strong>.' },
@@ -4249,8 +4274,15 @@ function chooseMessage(ch) {
   const r = Math.random();
   if (enfant && adultes.length && r < 0.3) { const a = pick(adultes); return { tpl: pick(ch.famille), adulte: a, photo: a.photo || playerProfile.enfant.photo }; }
   if (enfant && r < 0.75) return { tpl: pick(ch.perso), photo: playerProfile.enfant.photo };
+  /* 7 déc. 2026 (Stéphane) : des compliments plus variés ; pour les quiz et les bilans, des félicitations plus posées */
+  if (ch.camp === 'good' && Math.random() < 0.45) {
+    const quiz = typeof currentGame !== 'undefined' && currentGame && (currentGame.quizCours || currentGame.bilan || currentGame.qz);
+    return { tpl: pick(quiz && Math.random() < 0.5 ? COMPLIMENTS_QUIZ : COMPLIMENTS_COURTS) };
+  }
   return { tpl: pick(ch.messages) };
 }
+const COMPLIMENTS_COURTS = ['Excellent !', 'Bravo !', 'Parfait !', 'C\'est bien !', 'Réponse exacte !', 'C\'est parfait !'];
+const COMPLIMENTS_QUIZ = ['Félicitations pour ta réussite.', 'Je tiens à te féliciter pour le travail accompli.'];
 function fillMessage(tpl, rep, adulte) {
   let msg = tpl;
   if (rep) msg = msg.replace('{rep}', rep).replace('{Rep}', capitalize(rep));
@@ -7813,6 +7845,76 @@ dessinePortail();
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.getElementById('classe-modal')?.classList.add('hidden'); });
 })();
+/* ============================================================
+   📏 LE TABLEAU DE CONVERSION (7 déc. 2026, idée de Stéphane)
+   « Dès qu'on demande une conversion, mettre à disposition le tableau de conversion, de même qu'on met à
+   disposition la calculette. » Un bouton 📏 apparaît sous la case de réponse quand la question demande de
+   convertir ; il ouvre les tableaux (longueurs, masses, contenances, volumes), avec la ligne de la question
+   mise en avant et ses deux unités entourées.
+   ============================================================ */
+const CONV_TABLES = [
+  { id: 'long', titre: 'Les longueurs', u: ['km', 'hm', 'dam', 'm', 'dm', 'cm', 'mm'], note: 'Chaque unité vaut <strong>10 fois</strong> celle qui est à sa droite : 1 m = 10 dm = 100 cm = 1 000 mm.' },
+  { id: 'masse', titre: 'Les masses', u: ['kg', 'hg', 'dag', 'g', 'dg', 'cg', 'mg'], note: 'Chaque unité vaut <strong>10 fois</strong> celle qui est à sa droite : 1 kg = 1 000 g ; 1 g = 1 000 mg.' },
+  { id: 'cont', titre: 'Les contenances', u: ['kL', 'hL', 'daL', 'L', 'dL', 'cL', 'mL'], note: 'Chaque unité vaut <strong>10 fois</strong> celle qui est à sa droite : 1 L = 10 dL = 100 cL = 1 000 mL.' },
+  { id: 'vol', titre: 'Les volumes', u: ['m³', 'dm³', 'cm³', 'mm³'], note: 'Chaque unité vaut <strong>1 000 fois</strong> celle qui est à sa droite. Et pour passer aux contenances : <strong>1 dm³ = 1 L</strong>, <strong>1 cm³ = 1 mL</strong>.' },
+  { id: 'aire', titre: 'Les aires', u: ['km²', 'hm²', 'dam²', 'm²', 'dm²', 'cm²', 'mm²'], note: 'Chaque unité vaut <strong>100 fois</strong> celle qui est à sa droite : 1 m² = 100 dm² = 10 000 cm².' },
+];
+/* les unités citées dans la question (dans l'ordre où elles apparaissent) */
+function convUnites(q) {
+  const t = String(q.enonce || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ') + (q.saisie?.unite ? ` ${q.saisie.unite}` : '');
+  const toutes = CONV_TABLES.flatMap((T) => T.u).sort((a, b) => b.length - a.length);
+  const vues = [];
+  const re = new RegExp(`(?<![\\p{L}])(${toutes.join('|')})(?![\\p{L}²³])`, 'gu');
+  let m; while ((m = re.exec(t))) if (!vues.includes(m[1])) vues.push(m[1]);
+  return vues;
+}
+function estConversion(q) {
+  if (!q || !q.saisie) return false;
+  const t = String(q.enonce || '').replace(/<[^>]+>/g, ' ');
+  return /Convertis|conversion/i.test(t + ' ' + (q.notion || '')) || (/=\s*…/.test(t) && convUnites(q).length >= 2);
+}
+function ouvreConversion(q) {
+  const vues = convUnites(q || {});
+  let m = document.getElementById('conv-modal');
+  if (!m) {
+    m = document.createElement('div');
+    m.id = 'conv-modal'; m.className = 'modal-backdrop hidden'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Tableau de conversion');
+    document.body.appendChild(m);
+    m.addEventListener('click', (e) => { if (e.target === m || e.target.closest('[data-close]')) m.classList.add('hidden'); });
+  }
+  const utiles = CONV_TABLES.filter((T) => T.u.some((u) => vues.includes(u)));
+  const liste = utiles.length ? utiles.concat(CONV_TABLES.filter((T) => !utiles.includes(T))) : CONV_TABLES;
+  m.innerHTML = `<div class="modal-card conv-card">
+    <button type="button" class="modal-close-x" data-close="conv-modal" aria-label="Fermer" title="Fermer">✕</button>
+    <h2>📏 Le tableau de conversion</h2>
+    <p class="conv-aide">Place le chiffre des unités dans la colonne de l'unité de départ, puis lis le nombre dans la colonne de l'unité demandée (ajoute des zéros si besoin).</p>
+    ${liste.map((T, i) => `<div class="conv-bloc${utiles.includes(T) ? ' conv-utile' : ''}${!utiles.includes(T) && utiles.length ? ' conv-replie' : ''}">
+      <h3>${T.titre}</h3>
+      <table class="conv-table"><tr>${T.u.map((u) => `<th class="${vues.includes(u) ? 'conv-vue' : ''}">${u}</th>`).join('')}</tr><tr>${T.u.map(() => '<td></td>').join('')}</tr></table>
+      <p class="conv-note">${T.note}</p></div>`).join('')}
+  </div>`;
+  m.classList.remove('hidden');
+}
+/* le bouton 📏, sous la case de réponse, pour chaque question de conversion */
+if (typeof showQuestion === 'function') {
+  const showQuestionSansConversion = showQuestion;
+  showQuestion = function showQuestionAvecConversion(...args) {
+    const r = showQuestionSansConversion.apply(this, args);
+    try {
+      const q = game.questions[game.index];
+      const zone = document.getElementById('mm-zone');
+      if (estConversion(q) && zone && !zone.querySelector('.conv-bouton')) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'conv-bouton'; b.innerHTML = '📏 Tableau de conversion';
+        b.addEventListener('click', () => ouvreConversion(q));
+        const clavier = zone.querySelector('.mm-clavier');
+        if (clavier) clavier.insertAdjacentElement('beforebegin', b); else zone.appendChild(b);
+      }
+    } catch (e) {}
+    return r;
+  };
+}
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.getElementById('conv-modal')?.classList.add('hidden'); });
 /* =========================================================
    LES ESPACES INSÉCABLES (3 déc. 2026)
    Un guillemet ne doit jamais rester seul en fin ou en début de ligne : « le petit botaniste ».

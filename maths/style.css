@@ -1,4 +1,4 @@
-/* MNEMOMATHS v36 — feuille de style */
+/* MNEMOMATHS v37 — feuille de style */
 /* ============================================================
    MNEMOGRAM — feuille de style
    Reprend l'interface de Mnemart (ambiance de base « Salon Renoir » : beige / bronze),
@@ -1200,3 +1200,18 @@ body.to-ouvert { overflow:hidden; }
 .to-recommence { display:block; margin:8px 0 0 auto; border:1px solid #d8c8ad; background:#fff; color:var(--cta-dark); border-radius:8px; padding:6px 12px; font-weight:700; cursor:pointer; font-family:inherit; font-size:.92rem; }
 .to-relance { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
 .to-message .to-aide { font-size:.88rem; color:#8a7a66; font-style:italic; }
+
+/* 📏 le tableau de conversion (7 déc. 2026) */
+.conv-bouton { display:block; width:100%; margin:8px 0; padding:9px 10px; border:2px solid var(--cta, #7a4a2a); border-radius:10px; background:#fffaf0; color:var(--cta-dark, #4a2c17); font-weight:700; font-size:.98rem; cursor:pointer; font-family:inherit; }
+.conv-card { max-width:760px; }
+.conv-card .conv-aide { font-size:.95rem; color:#5a4a3a; }
+.conv-bloc { margin:14px 0 6px; }
+.conv-bloc h3 { margin:0 0 6px; font-size:1.05rem; }
+.conv-bloc.conv-replie { opacity:.55; }
+.conv-bloc.conv-replie .conv-note { display:none; }
+.conv-table { border-collapse:collapse; width:100%; table-layout:fixed; }
+.conv-table th, .conv-table td { border:1.5px solid #b9a27f; text-align:center; padding:6px 2px; font-size:1rem; }
+.conv-table td { height:30px; background:#fffdf8; }
+.conv-table th { background:#f3ecdc; }
+.conv-table th.conv-vue { background:#e8c66a; outline:3px solid #b3392d; outline-offset:-3px; }
+.conv-note { margin:6px 0 0; font-size:.92rem; }
