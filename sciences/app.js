@@ -1,4 +1,4 @@
-/* MNEMOSCIENCES v39 — app.js (assemblé) */
+/* MNEMOSCIENCES v40 — app.js (assemblé) */
 /* ============================================================
    MNEMOSCIENCES — programme de l'application
    Les sciences à travers la mémoire, du CE1 à la 3e.
@@ -56,8 +56,9 @@
    des conseils précis (« tu réussis très bien…, moins bien… ») et deux questions à poser (« Est-ce que je progresse en… ? », « Où dois-je travailler ? »)    v37 : nouvelle page pour se connecter ou s'inscrire, avec trois choix : « Vous avez un compte », « Créer un compte en tant qu'adulte » (e-mail, mot de passe, prénom), « Créer un compte pour votre enfant » (la fiche complète).
    v38 : de vraies photos (Wikimedia Commons) dans les corrections du vivant, sous l'explication et à côté des dessins : chrysalide, chenille, têtard, germination, ver de terre, abeille, squelette…
    v39 : pour les conversions, le même tableau à remplir à la place de la calculette ; la voix dit les unités en entier (« de décimètre à mètre », listes d'unités), et « 22 × 100 » n'est plus lu « fois 10 puissance 0 » (les puissances 10<sup>4</sup> sont dites « 10 puissance 4 »).
+   v40 : le quiz de culture s'appelle « Quiz de culture : savants, métiers, œuvres d'art… »
 */
-const APP_VERSION = 'v39';
+const APP_VERSION = 'v40';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -4022,7 +4023,7 @@ function dessinePortail() {
     const avecTables = L.some(({ e }) => e.oral), avecCulture = L.some(({ e }) => e.culture);
     const titreBilan = `<p class="home-etape"><strong>Faire le bilan</strong> : toutes les notions de la partie, mélangées${avecTables ? ', et les tables à savoir par cœur' : ''}.</p>`;
     const titreQuiz = avecCulture
-      ? '<p class="home-etape"><strong>Retenir</strong> : le quiz de cours (les questions à savoir par cœur, toujours les mêmes) et le quiz de culture (les savants et les inventions des films de cette page).</p>'
+      ? '<p class="home-etape"><strong>Retenir</strong> : le quiz de cours (les questions à savoir par cœur, toujours les mêmes) et le quiz de culture (savants, métiers, œuvres d\'art… de cette page).</p>'
       : '<p class="home-etape"><strong>Retenir le cours</strong> : les questions de cours à savoir par cœur. Ce sont toujours les mêmes qui reviennent.</p>';
     const titreAvenir = '<p class="home-etape"><strong>Bientôt</strong> : les exercices prévus par le programme, qui arrivent.</p>';
     document.querySelector(`[data-liste="${partie}"]`).innerHTML = titreEx + L.map(({ e, k }, idx) => {
@@ -7751,18 +7752,19 @@ function diapoEntreeParcours(sav) {
   Object.keys(PARCOURS).forEach((partie) => CLASSES.forEach((C) => {
     const L = PARCOURS[partie];
     const sav = L.filter((e) => e.savant && e.classes.includes(C.id)).map((e) => diapoSavant(e.savant)).filter((s) => s && s.questions && s.questions.length);
-    if (sav.length < 2) return;
+    /* 8 déc. 2026 (Stéphane) : les prolongements (métiers, œuvres d'art…) rejoignent aussi le quiz de culture */
+    const prol = L.filter((e) => e.prolongement && e.quizCulture && QUIZ[e.quizCulture] && e.classes.includes(C.id));
+    if (sav.length + prol.length < 2) return;
     const cle = `cult-${C.id}-${partie}`;
-    QUIZ[cle] = sav.flatMap((s) => s.questions);
-    NOTION_QUIZ[cle] = 'Culture : les savants et leurs inventions';
+    QUIZ[cle] = [...sav.flatMap((s) => s.questions), ...prol.flatMap((e) => QUIZ[e.quizCulture])];
+    NOTION_QUIZ[cle] = 'Culture : savants, métiers, œuvres d\'art…';
     const n = Math.min(12, QUIZ[cle].length);
-    const avecReal = sav.some((s) => s.invention || (s.realisations || []).some((r) => r.texte));   /* « invention » : un film qui n'est pas un savant (le moulin) */
-    const noms = sav.map((s) => s.nom.replace(/ \(.*\)$/, ''));
+    const noms = [...sav.map((s) => s.nom.replace(/ \(.*\)$/, '')), ...prol.map((e) => e.titre.split(' : ')[0].toLowerCase())];
     const liste = `${noms.slice(0, -1).join(', ')} et ${noms[noms.length - 1]}`;
     const e = {
       jeu: `${C.id}-cult-${partie}`, quiz: cle, n, classes: [C.id], quizCours: true, culture: true,
-      titre: avecReal ? 'Quiz de culture : les savants et leurs inventions' : 'Quiz de culture : les savants',
-      consigne: `<strong>Quiz de culture</strong> : ${n} questions tirées au hasard parmi celles des ${sav.length} films de cette page (${esc(liste)}). Si tu as un doute, revois d'abord les films (bouton 🎬). Si tu te trompes, tu as droit à un deuxième essai. Chaque bonne réponse du premier coup vaut 1 point.`,
+      titre: 'Quiz de culture : savants, métiers, œuvres d\'art…',
+      consigne: `<strong>Quiz de culture</strong> : ${n} questions tirées au hasard parmi celles des films et des prolongements de cette page (${esc(liste)}). Si tu as un doute, revois d'abord les films (bouton 🎬). Si tu te trompes, tu as droit à un deuxième essai. Chaque bonne réponse du premier coup vaut 1 point.`,
     };
     let k = -1; L.forEach((x, i) => { if (x.quizCours && !x.culture && x.classes.includes(C.id)) k = i; });
     if (k >= 0) L.splice(k + 1, 0, e); else L.push(e);
@@ -7987,7 +7989,7 @@ const BILAN_TYPES = [
 ];
 function bilanTypeDe(e) {
   if (!e) return null;
-  if (e.culture || e.savant) return 'culture';
+  if (e.culture || e.savant || e.prolongement) return 'culture';
   if (e.quizCours || (e.bilan && e.cours)) return 'connaissance';
   if (e.bilan || e.tab) return 'application';
   return 'entrainement';
