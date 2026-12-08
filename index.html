@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MNEMÉDUCATION — Apprendre à travers la mémoire</title>
-  <meta name="description" content="Des jeux de mémoire pour apprendre l'orthographe, la grammaire, les mathématiques et les sciences, du CE1 à la 3e." />
+  <meta name="description" content="Des jeux de mémoire pour apprendre l'orthographe, la grammaire, la lecture et l'écriture des textes, les mathématiques et les sciences, du CE1 à la 3e." />
   <link rel="icon" href="icons/icone.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icons/icon-180.png" />
   <meta name="theme-color" content="#9c7a4a" />
@@ -87,6 +87,10 @@
           <img src="gram/icons/icon-192.png" alt="" />
           <span><span class="nom" style="display:block">MNEMOGRAM</span><span class="sujet" style="display:block">La grammaire à travers la mémoire</span><span class="niveaux" style="display:block">CE1 – 3e</span></span>
         </a>
+        <a class="carte" href="textes/">
+          <img src="textes/icons/icon-192.png" alt="" />
+          <span><span class="nom" style="display:block">MNEMOTEXTES</span><span class="sujet" style="display:block">Les textes à travers la mémoire</span><span class="niveaux" style="display:block">CE1 – 3e</span></span>
+        </a>
         <a class="carte" href="maths/">
           <img src="maths/icons/icon-192.png" alt="" />
           <span><span class="nom" style="display:block">MNEMOMATHS</span><span class="sujet" style="display:block">Les mathématiques à travers la mémoire</span><span class="niveaux" style="display:block">CE1 – 3e</span></span>
@@ -110,19 +114,21 @@
   </main>
 
   <script>
-    /* La mosaïque : douze cases, trois images de chacune des quatre applications, tirées au hasard à chaque visite.
+    /* La mosaïque : douze cases, des images des cinq applications, tirées au hasard à chaque visite.
+       MNEMOTEXTES : ses images (portraits d'écrivains) viennent directement de Wikimedia Commons.
        Le motif des applications est fixe, pour que deux images d'une même application ne se touchent jamais. */
     const IMAGES = {
       ortho: ['Albert_Anker_-_Schreibender_Knabe_mit_Schwesterchen.jpg', 'Auerbach_open.jpg', 'Benozzo_Gozzoli_-_The_School_of_Tagaste_(detail)_-_WGA10286.jpg', 'bnf-tite-live.jpg', 'enfant-ecrivant-browne.jpg', 'Friedrich_Boser_Kinder_mit_Schreibtafel.jpg', 'Il_dettato.jpg', 'Ivan_Gorochov_Writing_boy.jpg', 'Monkcopyistwoodcut.jpg'],
       gram: ['ardoises.jpg', 'ecole-honduras.jpg', 'eleve-cahier.jpg', 'garcon-abc.jpg', 'grammaire-arts-liberaux.jpg', 'grammaire-pierrot.jpg', 'grammatica-campanile.jpg', 'grammatik-kinder.jpg', 'larive-fleury.jpg'],
       maths: ['arithmetique-la-hyre.jpg', 'cmap-polytechnique.jpg', 'homme-de-vitruve.jpg', 'luca-pacioli.jpg', 'margarita-philosophica.jpg', 'pentagramme.jpg', 'pourcent.jpg', 'signes-calcul.jpg', 'tableau-noir.jpg'],
+      textes: ['Hyacinthe Rigaud - Portrait de Jean de La Fontaine (1621-1695), poète - P2441 - Musée Carnavalet.jpg', 'Pierre Mignard - Portrait de Jean-Baptiste Poquelin dit Molière (1622-1673) - Google Art Project (cropped).jpg', 'Cliché Bertall - Victor Hugo - Google Art Project.jpg', 'Carjat Arthur Rimbaud 1872.jpg', 'The Scribe at Work.jpg'],
       sciences: ['einstein.jpg', 'pasteur.jpg', 'quatre-savants.jpg', 'science-symbole.jpg'],
     };
-    const MOTIF = ['ortho', 'gram', 'maths', 'sciences', 'maths', 'sciences', 'ortho', 'gram', 'gram', 'ortho', 'sciences', 'maths'];
+    const MOTIF = ['ortho', 'gram', 'maths', 'sciences', 'textes', 'sciences', 'ortho', 'gram', 'gram', 'textes', 'sciences', 'maths'];
     const melange = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
     const tirage = Object.fromEntries(Object.entries(IMAGES).map(([k, v]) => [k, melange(v)]));
     const c = document.getElementById('bg-mosaic');
-    c.innerHTML = MOTIF.map((app) => `<div class="bg-tile"><img src="${app}/assets/mosaique/${encodeURIComponent(tirage[app].shift())}" alt="" loading="lazy" draggable="false" onerror="this.style.visibility='hidden'" /></div>`).join('');
+    c.innerHTML = MOTIF.map((app) => `<div class="bg-tile"><img src="${app === 'textes' ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(tirage[app].shift())}?width=400` : `${app}/assets/mosaique/${encodeURIComponent(tirage[app].shift())}`}" alt="" loading="lazy" draggable="false" onerror="this.style.visibility='hidden'" /></div>`).join('');
     c.querySelectorAll('.bg-tile').forEach((tile) => {
       tile.addEventListener('click', () => {
         const was = tile.classList.contains('touched');

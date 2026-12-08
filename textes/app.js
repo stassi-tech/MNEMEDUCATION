@@ -1,0 +1,4245 @@
+/* MNEMOTEXTES v1 — app.js (assemblé) */
+/* ============================================================
+   MNEMOTEXTES — programme de l'application
+   Lire, écrire et dire des textes, du CE1 à la 3e (8 déc. 2026, projet de Stéphane).
+   Même ossature que MNEMORTHO, MNEMOGRAM, MNEMOMATHS et MNEMOSCIENCES (bandeau, ambiances, comptes, scores, bilan).
+   Trois parties à chaque niveau :
+     Lire     : comprendre un texte ; reconnaître son genre (le contenu de l'histoire : conte, fable, policier…)
+                et son registre (l'impression qu'il laisse : comique, pathétique, tragique…) — on ne les confond pas ;
+     Écrire   : écrire à la manière du modèle, par une écriture guidée que l'application corrige ;
+     Dire     : apprendre des textes par cœur et les réciter au micro (comme les tables de MNEMOMATHS).
+   Tous les textes cités sont du domaine public (auteurs morts depuis plus de 70 ans) ou écrits pour l'application.
+   ============================================================ */
+'use strict';
+
+/* Numéro de version affiché à l'écran (bandeau du haut) : à augmenter à chaque modification.
+   v1 : l'ossature (copie du moteur de MNEMORTHO v42) ; les quatre niveaux, Lire, Écrire, Dire ; la récitation au micro ;
+        les premiers films d'écrivains ; la mosaïque de portraits d'écrivains.
+*/
+const APP_VERSION = 'v1';
+
+
+const $ = (id) => document.getElementById(id);
+const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const fmtPts = (n) => String(Math.round((n || 0) * 10) / 10).replace('.', ',');
+const capitalize = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+/* espaces insécables à la française (guillemets, ! ? : ;) */
+const nbspFr = (h) => String(h).replace(/« /g, '« ').replace(/ »/g, ' »').replace(/ ([!?:;])/g, ' $1');
+
+/* ------------------------------------------------------------
+   LES QUATRE PERSONNAGES (dessins originaux, dans l'esprit d'une école de sorciers)
+   Deux gentils : Maître Plume et Dame Loupe. Deux grincheux : Maître Pâté (la tache d'encre) et Dame Étourderie.
+   Trois sortes de messages par personnage :
+   - « messages » : pour tout le monde (joueur sans compte) ;
+   - « perso » : avec le prénom de l'enfant ({E}) ;
+   - « famille » : avec un adulte de la fiche ({adulte} = « ton papa Marc », {Adulte} = « Ton papa Marc »,
+     {fier} = fier / fière selon l'adulte).
+   {rep} = la bonne réponse (« beaucoup », « ses »).
+   ------------------------------------------------------------ */
+const CHARACTERS = {
+  plume: {
+    nom: 'Maître Plume', camp: 'good', voix: 'homme',
+    messages: [
+      'Bravo ! C\'est bien {rep} !',
+      'Magnifique ! Ma plume en frétille de joie !',
+      'Exactement ! {Rep}, tu l\'as trouvé !',
+      'Quelle mémoire ! Je suis fier de toi.',
+      'Parfait ! Pas une seule faute !',
+    ],
+    perso: [
+      '{E}, c\'est parfait, tu as réussi !',
+      '{E}, tu lis comme un vrai lecteur !',
+      'Bravo {E} ! C\'est bien {rep} !',
+      'Bien observé, {E} !',
+    ],
+    famille: [
+      'Bravo {E} ! {Adulte} sera {fier} de toi !',
+      '{Adulte} sera très {fier} de toi, {E} !',
+    ],
+  },
+  loupe: {
+    nom: 'Dame Loupe', camp: 'good', voix: 'femme',
+    messages: [
+      'Bravo ! C\'est bien {rep} !',
+      'Formidable ! Tu deviens un vrai lecteur !',
+      'Oui ! {Rep} ! Tu as tout compris.',
+      'Superbe ! Continue comme ça !',
+      'Excellent ! Aucune faute n\'échappe à ta loupe !',
+    ],
+    perso: [
+      '{E}, c\'est parfait, tu as réussi !',
+      'Formidable, {E} ! C\'est bien {rep} !',
+      '{E}, tu es une vraie tête chercheuse !',
+      'Superbe, {E} ! Continue comme ça !',
+    ],
+    famille: [
+      '{Adulte} sera très {fier} de toi, {E} !',
+      'Bravo {E} ! Il faudra raconter ça à {adulte} !',
+    ],
+  },
+  pate: {
+    nom: 'Maître Pâté', camp: 'bad', voix: 'homme',
+    messages: [
+      'Splotch… Ce n\'est pas ça. Réfléchis encore et recommence.',
+      'Dommage ! Ce n\'est pas la bonne réponse, mais je suis sûr que tu peux trouver.',
+      'Pas tout à fait… Allez, encore un petit effort !',
+      'Tss tss… Relis bien, tu vas y arriver.',
+    ],
+    perso: [
+      'Splotch… Ce n\'est pas ça, {E}. Réfléchis encore et recommence.',
+      'Dommage, {E} ! Ce n\'est pas la bonne réponse, mais je suis sûr que tu peux trouver.',
+      'Allez {E}, encore un petit effort !',
+    ],
+    famille: [
+      'Pas tout à fait, {E}… {Adulte} sait que tu peux trouver !',
+    ],
+  },
+  etourdie: {
+    nom: 'Dame Étourderie', camp: 'bad', voix: 'femme',
+    messages: [
+      'Oh là là… Ce n\'est pas la bonne réponse. Recommence !',
+      'Perdu ! Mais ne te décourage pas, essaie encore.',
+      'Hmm… Relis bien la question, et réessaie.',
+      'Dommage ! Courage, la bonne écriture n\'est pas loin.',
+    ],
+    perso: [
+      'Oh là là, {E}… Ce n\'est pas la bonne réponse. Recommence !',
+      'Perdu, {E} ! Mais ne te décourage pas, essaie encore.',
+      'Courage {E}, la bonne écriture n\'est pas loin !',
+    ],
+    famille: [
+      'Dommage, {E}… Mais {adulte} compte sur toi : essaie encore !',
+    ],
+  },
+};
+
+/* Dessins en SVG : un sorcier et une sorcière gentils, un sorcier et une sorcière grincheux.
+   Sur leurs robes, des lettres et des accents à la place des étoiles. */
+function characterSvg(id) {
+  const peauClaire = '#f6cfa8', peauPale = '#efe2cf';
+  const signe = (x, y, t, s, c) => `<text x="${x}" y="${y}" font-family="Georgia,serif" font-weight="700" font-size="${s}" fill="${c}" text-anchor="middle">${t}</text>`;
+  const atome = (x, y, r, c) => `<g fill="none" stroke="${c}" stroke-width="2.2"><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.36}"/><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.36}" transform="rotate(60 ${x} ${y})"/><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.36}" transform="rotate(-60 ${x} ${y})"/></g><circle cx="${x}" cy="${y}" r="${r * 0.2}" fill="${c}"/>`;
+  const tache = (x, y, r, c) => `<path d="M${x - r} ${y} q${r * 0.2} ${-r} ${r} ${-r} q${r * 0.9} ${r * 0.1} ${r} ${r} q${-r * 0.1} ${r * 0.9} ${-r} ${r} q${-r * 0.7} ${-r * 0.2} ${-r} ${-r}Z" fill="${c}"/><circle cx="${x + r * 1.3}" cy="${y + r * 0.6}" r="${r * 0.25}" fill="${c}"/><circle cx="${x - r * 1.2}" cy="${y - r * 0.7}" r="${r * 0.18}" fill="${c}"/>`;
+  const eclair = (x, y, s, c) => `<path d="M${x} ${y} l${-6 * s} ${12 * s} h${6 * s} l${-4 * s} ${12 * s} l${12 * s} ${-16 * s} h${-6 * s} l${4 * s} ${-8 * s} Z" fill="${c}"/>`;
+  if (id === 'plume') {
+    return `<svg class="character" viewBox="0 0 220 320" xmlns="http://www.w3.org/2000/svg" aria-label="Maître Plume">
+      <path d="M60 165 Q40 240 34 318 H186 Q180 240 160 165 Z" fill="#284b8f"/>
+      <path d="M100 168 L110 318 H120 L114 168Z" fill="#1f3b72"/>
+      ${signe(66, 258, 'é', 24, '#f2c94c')}${signe(150, 238, 'ç', 24, '#f2c94c')}${signe(144, 300, 'â', 22, '#f2c94c')}${signe(78, 306, 'ph', 20, '#f2c94c')}
+      <path d="M150 190 Q178 205 186 180" stroke="#284b8f" stroke-width="20" fill="none" stroke-linecap="round"/>
+      <path d="M184 190 Q192 120 216 62 Q222 104 204 146 Q196 168 188 192 Z" fill="#fbfbf7" stroke="#c9b59a" stroke-width="2"/>
+      <path d="M186 190 Q198 130 214 70" stroke="#c9b59a" stroke-width="2" fill="none"/>
+      <path d="M200 100 l10 -6 M198 116 l12 -6 M196 132 l11 -6 M193 148 l9 -5" stroke="#c9b59a" stroke-width="1.6"/>
+      <path d="M183 192 l-3 10" stroke="#2b2118" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="186" cy="184" r="10" fill="${peauClaire}"/>
+      <circle cx="110" cy="128" r="34" fill="${peauClaire}"/>
+      <path d="M78 132 Q74 210 110 236 Q146 210 142 132 Q132 160 110 160 Q88 160 78 132Z" fill="#fbfbf7" stroke="#e2e2da" stroke-width="2"/>
+      <path d="M92 150 Q110 140 128 150 Q118 158 110 152 Q102 158 92 150Z" fill="#fbfbf7" stroke="#e2e2da" stroke-width="1.5"/>
+      <path d="M100 163 Q110 170 120 163" stroke="#b5544a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="97" cy="126" r="11" fill="none" stroke="#c9a227" stroke-width="3"/><circle cx="123" cy="126" r="11" fill="none" stroke="#c9a227" stroke-width="3"/>
+      <line x1="108" y1="126" x2="112" y2="126" stroke="#c9a227" stroke-width="3"/>
+      <path d="M92 127 Q97 122 102 127" stroke="#3a2a20" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M118 127 Q123 122 128 127" stroke="#3a2a20" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M88 112 Q96 106 104 110" stroke="#e8e8e0" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M116 110 Q124 106 132 112" stroke="#e8e8e0" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="110" cy="138" rx="5" ry="6" fill="#eab08a"/>
+      <circle cx="88" cy="142" r="5" fill="#f4a3a3" opacity=".6"/><circle cx="132" cy="142" r="5" fill="#f4a3a3" opacity=".6"/>
+      <ellipse cx="110" cy="100" rx="62" ry="12" fill="#1f3b72"/>
+      <path d="M68 98 Q90 60 104 20 Q112 2 140 6 Q122 12 120 34 Q132 70 152 98Z" fill="#284b8f"/>
+      <path d="M72 92 Q110 82 150 92 L148 99 Q110 89 74 99Z" fill="#f2c94c"/>
+      ${signe(112, 74, 'A', 26, '#f2c94c')}
+    </svg>`;
+  }
+  if (id === 'loupe') {
+    return `<svg class="character" viewBox="0 0 220 320" xmlns="http://www.w3.org/2000/svg" aria-label="Dame Loupe">
+      <path d="M58 175 Q40 250 30 318 H190 Q180 250 162 175 Z" fill="#8a3f8f"/>
+      <path d="M86 175 L110 230 L134 175Z" fill="#f2e6c9"/>
+      <path d="M30 318 Q110 300 190 318" stroke="#f2c94c" stroke-width="5" fill="none"/>
+      <path d="M56 274 q8 -22 22 -24 q-2 18 -22 24z M66 262 l-6 16" fill="#7ee07e" stroke="#f2c94c" stroke-width="1.5"/>
+      ${signe(152, 282, 'Aa', 24, '#f2c94c')}
+      <path d="M150 200 Q180 210 190 184" stroke="#8a3f8f" stroke-width="18" fill="none" stroke-linecap="round"/>
+      <line x1="192" y1="178" x2="178" y2="150" stroke="#7a5530" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="172" cy="128" r="23" fill="#dff3f7" fill-opacity=".45" stroke="#f2c94c" stroke-width="6"/>
+      <path d="M160 120 q6 -8 14 -8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+      <circle cx="191" cy="182" r="9" fill="${peauClaire}"/>
+      <path d="M72 120 Q66 190 84 200 L136 200 Q154 190 148 120Z" fill="#2b2118"/>
+      <circle cx="110" cy="132" r="33" fill="${peauClaire}"/>
+      <path d="M78 122 Q90 98 112 104 Q132 100 142 124 Q128 112 110 114 Q92 112 78 122Z" fill="#2b2118"/>
+      <path d="M95 130 Q100 124 105 130" stroke="#3a2a20" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M115 130 Q120 124 125 130" stroke="#3a2a20" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M93 125 l-3 -3 M127 125 l3 -3" stroke="#3a2a20" stroke-width="2" stroke-linecap="round"/>
+      <path d="M100 148 Q110 158 120 148" stroke="#c0392b" stroke-width="3.5" fill="#e8746a" stroke-linecap="round"/>
+      <circle cx="90" cy="142" r="6" fill="#f4a3a3" opacity=".7"/><circle cx="130" cy="142" r="6" fill="#f4a3a3" opacity=".7"/>
+      <ellipse cx="110" cy="104" rx="64" ry="12" fill="#5e2a63"/>
+      <path d="M70 102 Q92 66 104 28 Q110 10 136 16 Q118 22 120 40 Q130 74 150 102Z" fill="#8a3f8f"/>
+      <path d="M74 96 Q110 86 148 96 L147 104 Q110 94 75 104Z" fill="#1f8a7a"/>
+      <circle cx="116" cy="62" r="7" fill="none" stroke="#f2c94c" stroke-width="2.5"/><circle cx="116" cy="62" r="2.5" fill="#f2c94c"/>
+      <path d="M116 51 v-4 M116 73 v4 M105 62 h-4 M127 62 h4" stroke="#f2c94c" stroke-width="2" stroke-linecap="round"/>
+    </svg>`;
+  }
+  if (id === 'pate') {
+    return `<svg class="character" viewBox="0 0 220 320" xmlns="http://www.w3.org/2000/svg" aria-label="Maître Pâté">
+      <path d="M62 165 Q44 240 36 318 H184 Q176 240 158 165 Z" fill="#23272d"/>
+      <path d="M92 165 L110 200 L128 165Z" fill="#7a2e2e"/>
+      <path d="M70 200 Q110 230 150 200 Q140 220 110 226 Q80 220 70 200Z" fill="#1a1d22"/>
+      <path d="M150 210 Q120 222 100 214" stroke="#23272d" stroke-width="18" fill="none" stroke-linecap="round"/>
+      <path d="M70 210 Q100 222 120 214" stroke="#2b3037" stroke-width="18" fill="none" stroke-linecap="round"/>
+      <path d="M146 246 Q146 232 160 232 H178 Q192 232 192 246 V272 H146 Z" fill="#3b4a6b" stroke="#9aa0a6" stroke-width="3"/><rect x="156" y="222" width="26" height="12" rx="3" fill="#9aa0a6"/>
+      ${tache(166, 256, 9, '#0d1b3a')}${tache(128, 226, 8, '#1b2a55')}${tache(198, 206, 6, '#1b2a55')}
+      <path d="M76 118 Q70 175 80 182 L92 182 L92 130Z M144 118 Q150 175 140 182 L128 182 L128 130Z" fill="#15171a"/>
+      <circle cx="110" cy="130" r="32" fill="${peauPale}"/>
+      <path d="M78 128 Q80 96 110 96 Q140 96 142 128 Q132 108 110 108 Q88 108 78 128Z" fill="#15171a"/>
+      <path d="M92 120 L106 126 M128 120 L114 126" stroke="#15171a" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="99" cy="131" r="3.5" fill="#15171a"/><circle cx="121" cy="131" r="3.5" fill="#15171a"/>
+      <path d="M110 128 Q118 146 108 150" stroke="#c9b59a" stroke-width="3" fill="#e6d3bb" stroke-linejoin="round"/>
+      <path d="M99 160 Q110 153 121 160" stroke="#6b3a34" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="110" cy="100" rx="56" ry="10" fill="#15171a"/>
+      <path d="M74 98 Q94 64 106 26 Q112 10 150 30 Q124 28 122 44 Q130 74 146 98Z" fill="#23272d"/>
+      <path d="M76 92 Q110 84 144 92 L143 98 Q110 90 77 98Z" fill="#7a2e2e"/>
+      ${tache(112, 64, 8, '#9aa0a6')}
+    </svg>`;
+  }
+  /* etourdie */
+  return `<svg class="character" viewBox="0 0 220 320" xmlns="http://www.w3.org/2000/svg" aria-label="Dame Étourderie">
+      <path d="M60 172 Q42 248 32 318 H188 Q178 248 160 172 Z" fill="#3f4a23"/>
+      <path d="M88 172 L110 196 L132 172Z" fill="#2a3117"/>
+      <path d="M32 318 Q110 304 188 318" stroke="#7a8a3f" stroke-width="5" fill="none"/>
+      ${signe(70, 262, '?', 26, '#c9b46a')}${signe(148, 296, 'é?', 22, '#c9b46a')}
+      <path d="M152 200 Q176 196 178 164" stroke="#3f4a23" stroke-width="18" fill="none" stroke-linecap="round"/>
+      <circle cx="184" cy="128" r="26" fill="#f4f1e6" stroke="#c9a227" stroke-width="5"/>
+      <path d="M184 106 v6 M184 144 v6 M162 128 h6 M200 128 h6" stroke="#7a8a3f" stroke-width="2.5"/>
+      <path d="M184 128 L170 112 L186 124 Z" fill="#c0392b"/><path d="M184 128 L198 146 L182 132 Z" fill="#5e6266"/>
+      <path d="M156 100 q-8 -10 2 -16 M212 100 q8 -10 -2 -16" stroke="#c9b46a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <circle cx="178" cy="160" r="9" fill="${peauPale}"/>
+      <path d="M72 128 Q66 176 82 182 L138 182 Q154 176 148 128Z" fill="#9aa0a6"/>
+      <circle cx="110" cy="132" r="32" fill="${peauPale}"/>
+      <path d="M78 126 Q86 100 110 102 Q134 100 142 126 Q128 112 110 114 Q92 112 78 126Z" fill="#b3b8bd"/>
+      <path d="M92 120 L106 124 M128 120 L114 124" stroke="#5e6266" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="99" cy="131" r="3.5" fill="#2a3117"/><circle cx="121" cy="131" r="3.5" fill="#2a3117"/>
+      <path d="M110 130 Q126 148 112 152" stroke="#c9b59a" stroke-width="3" fill="#e6d3bb" stroke-linejoin="round"/>
+      <circle cx="120" cy="146" r="2.6" fill="#a08a6a"/>
+      <path d="M100 162 Q110 156 120 162" stroke="#6b3a54" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="110" cy="104" rx="60" ry="11" fill="#2a3117"/>
+      <path d="M72 102 Q90 70 100 40 Q104 24 96 8 Q120 14 120 40 Q128 76 148 102Z" fill="#3f4a23"/>
+      <path d="M76 96 Q110 88 146 96 L145 103 Q110 95 77 103Z" fill="#7a8a3f"/>
+      ${signe(112, 76, '✗', 18, '#c9b46a')}
+    </svg>`;
+}
+/* ------------------------------------------------------------
+   VOIX DE SYNTHÈSE (5 niveaux de volume, 0 = muet), réglage gardé d'une visite à l'autre
+   ------------------------------------------------------------ */
+let volumeLevel = 3;
+try { const v = localStorage.getItem('mnemotextes-volume'); if (v !== null) volumeLevel = Number(v); } catch (e) {}
+function refreshVolumeBars() {
+  document.querySelectorAll('.volume-bar').forEach((b) => b.classList.toggle('on', Number(b.dataset.level) <= volumeLevel));
+}
+document.querySelectorAll('.volume-bar').forEach((b) => b.addEventListener('click', () => {
+  const lvl = Number(b.dataset.level);
+  volumeLevel = (lvl === volumeLevel) ? lvl - 1 : lvl;   /* un clic sur la dernière barre allumée baisse d'un cran (jusqu'à muet) */
+  try { localStorage.setItem('mnemotextes-volume', String(volumeLevel)); } catch (e) {}
+  refreshVolumeBars();
+  if (volumeLevel === 0 && 'speechSynthesis' in window) speechSynthesis.cancel();
+}));
+refreshVolumeBars();
+
+function pickFrenchVoice(prefer) {
+  if (!('speechSynthesis' in window)) return null;
+  const voices = speechSynthesis.getVoices().filter((v) => /^fr/i.test(v.lang));
+  if (!voices.length) return null;
+  const fr = voices.filter((v) => /fr[-_]FR/i.test(v.lang));
+  const pool = fr.length ? fr : voices;
+  const femmes = /(amélie|amelie|audrey|aurélie|aurelie|julie|marie|denise|hortense|virginie|céline|celine|léa|lea|female|femme)/i;
+  const hommes = /(thomas|paul|henri|claude|nicolas|mathieu|daniel|male|homme)/i;
+  const re = prefer === 'femme' ? femmes : hommes;
+  return pool.find((v) => re.test(v.name)) || pool[0];
+}
+/* ------------------------------------------------------------
+   PRONONCIATION (v6) : même principe que Mnemart et son atelier phonétique.
+   PRON_COMMUNE : écritures valables pour toutes les voix (« sœur » → « seur », sinon certaines voix disent « sourd »).
+   PRON_PAR_VOIX : écritures propres à une voix, repérée par un morceau de son nom ; '' = lire le mot tel quel.
+   Point de départ : les réglages de l'atelier de Mnemart pour les mots que MNEMOGRAM utilise. Les exports de
+   l'atelier MNEMOGRAM (bouton « Copier pour Claude ») viendront compléter ces deux tables.
+   Un nom commun se dit pareil au singulier et au pluriel : régler « sœur » règle aussi « sœurs ».
+   ------------------------------------------------------------ */
+const PRON_COMMUNE = {
+  'sœur': 'seur',
+  'soeur': 'seur',
+  'poisson': 'Pouasson',
+  'paul': 'pol',
+  /* v104 : export de l'atelier de prononciation du 25 novembre */
+  'claquaient': 'clakè', 'claquais': 'clakè', 'claquait': 'clakè',
+  'colomb': 'colon', 'gizeh': 'guizé', 'juteuses': 'jutt-euse',
+  'moyen âge': 'moyen-âge', 'oeuf': 'euf', 'oeufs': 'eux', 'œuf': 'euf', 'œufs': 'eux',
+  'sandwich': 'sand-witch', 'semer': 'semé', 'trampoline': 'tranpoline',
+  /* v104 : liaisons oubliées ou fautives signalées par Stéphane, et mots mal lus */
+  'sommes allés': 'sommes zallés', 'sommes allées': 'sommes zallées',
+  "s'est assis": "s'est tassis", "s'est assise": "s'est tassise",
+  'vont à': 'von ta', 'fait un': 'fai tun', 'en amérique': 'en nAmérique',
+  'nez orange': 'né orange', 'chacun aura': 'chacun, aura',
+  'chassent': 'chasse', 'montons': 'mon-tons', 'gelaient': 'jelè', 'levons': 'leuvons',
+  'les os': 'lé zo', 'des os': 'dé zo', 'ses os': 'sé zo',
+  /* 7 déc. 2026 : signalés par Stéphane (mots lus à l'anglaise, liaisons oubliées) */
+  'mœurs': 'meurs', 'moeurs': 'meurs', 'multiplications': 'multiplicassion', 'logarithmes': 'logaritme', 'logarithme': 'logaritme',
+  'cent ans': 'sen tan', 'cents ans': 'sen zan', 'un an': 'un nan',
+};
+const PRON_PAR_VOIX = {
+  'français france': { 'paul': '' },
+  'français canada': { 'paul': '' },
+  'hortense': { 'paul': '', 'sandwich': 'sandwitch' },
+  'julie': { 'paul': '', 'sandwich': 'sandwitch' },
+  'paul': { 'paul': '', 'sandwich': 'sandwitch' },
+  'vivienne': { 'poisson': 'Poisson', 'juteuses': 'juteuse' },
+  'rémy': { 'poisson': 'Poisson', 'juteuses': 'juteuse' },
+  'jean': { 'juteuses': 'juteuse' }, 'antoine': { 'juteuses': 'juteuse' }, 'thierry': { 'juteuses': 'juteuse' },
+  'denise': { 'juteuses': 'juteuse' }, 'henri': { 'juteuses': 'juteuse' }, 'eloise': { 'juteuses': 'juteuse' },
+};
+const sansAccents = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[()\-_]+/g, ' ').replace(/\s+/g, ' ').trim();
+function pronOverrides(voice) {
+  const name = sansAccents(voice?.name);
+  if (!name) return null;
+  /* toutes les entrées qui correspondent à cette voix, de la plus vague (« hortense ») à la plus précise
+     (« Microsoft Hortense - French (France) », nom complet donné par l'atelier) : la plus précise l'emporte */
+  const hits = Object.keys(PRON_PAR_VOIX).filter((part) => name.includes(sansAccents(part))).sort((a, b) => a.length - b.length);
+  return hits.length ? Object.assign({}, ...hits.map((h) => PRON_PAR_VOIX[h])) : null;
+}
+/* ATELIER DE PRONONCIATION COMMUN AUX TROIS APPLICATIONS (MNEMOGRAM, MNEMOMATHS, MNEMOTEXTES)
+   Quand Stéphane règle un mot dans l'atelier, l'atelier publie ses écritures dans Firebase
+   (document public prononciations/commun). Chaque application les ajoute à ses propres tables :
+   d'abord la copie gardée sur l'appareil (pour le hors connexion), puis la version à jour dès que
+   Firebase répond. Pas besoin de passer par une nouvelle version de l'application. */
+const PRON_CLE_LOCALE = 'mnemo-prononciations-publiees';
+function appliquePronPubliee(d) {
+  if (!d || typeof d !== 'object') return;
+  Object.assign(PRON_COMMUNE, d.c || {});
+  Object.entries(d.v || {}).forEach(([voix, table]) => { PRON_PAR_VOIX[voix] = Object.assign({}, PRON_PAR_VOIX[voix] || {}, table); });
+}
+try { appliquePronPubliee(JSON.parse(localStorage.getItem(PRON_CLE_LOCALE) || 'null')); } catch (e) {}
+function chargePronPubliee(base) {
+  if (!base) return;
+  base.collection('prononciations').doc('commun').get().then((s) => {
+    if (!s.exists) return;
+    const d = s.data(), garde = { c: d.c || {}, v: d.v || {} };
+    appliquePronPubliee(garde);
+    try { localStorage.setItem(PRON_CLE_LOCALE, JSON.stringify(garde)); } catch (e) {}
+  }).catch((e) => console.warn('Prononciations publiées', e.code || e));
+}
+const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/* v104 : quelques règles générales, valables pour tous les textes, avant la table des mots */
+const LETTRE_DITE = { a: 'a', b: 'bé', c: 'cé', d: 'dé', e: 'eu', é: 'é', è: 'è', ê: 'ê', f: 'èf', g: 'jé', h: 'ache', i: 'i', î: 'i', j: 'ji', k: 'ka', l: 'èl', m: 'èm', n: 'èn', o: 'o', ô: 'ô', p: 'pé', q: 'ku', r: 'èr', s: 'èss', t: 'té', u: 'u', û: 'u', v: 'vé', w: 'double vé', x: 'iks', y: 'i grec', z: 'zèd', ç: 'cé cédille', â: 'â' };
+const GENT_NOMS = new Set(['argent', 'agent', 'agents', 'urgent', 'sergent', 'régent', 'négligent', 'intelligent', 'diligent', 'indulgent', 'émergent', 'gent', 'entregent', 'contingent', 'tangent', 'convergent', 'divergent']);
+function reglesPrononciation(out) {
+  /* une terminaison écrite seule (-ez, -ons, -ent, -er) se lit lettre par lettre : « e, z » et non « é » */
+  out = out.replace(/(^|[\s«(])-([a-zàâçéèêîôûœ]{1,5})(?=[\s»,.;:)!?]|$)/giu, (m, a, t) => `${a}${[...t.toLowerCase()].map((l) => LETTRE_DITE[l] || l).join(', ')}`);
+  /* futur et conditionnel en -rr- (courir, mourir, pouvoir, voir, envoyer, acquérir) : on fait entendre le double r */
+  out = out.replace(/(?<![\p{L}])(\p{L}*?(?:cour|mour|pour|ver|enver|acquer))r(ai|as|a|ons|ez|ont|ais|ait|ions|iez|aient)(?![\p{L}])/giu, '$1-r$2');
+  /* les verbes en -ger au pluriel (rangent, rechargent) : la voix les lisait comme des participes (« rangeant ») */
+  out = out.replace(/(?<![\p{L}])(\p{L}+)gent(?![\p{L}])/giu, (m, b) => (GENT_NOMS.has(m.toLowerCase()) ? m : `${b}ge`));
+  /* dix et six : « di » devant une consonne, « diz » devant une voyelle, « disse » en fin de groupe */
+  /* MNEMOTEXTES : devant « plus, moins, fois, divisé, égale, et demi », on dit « disse », « sisse » (six plus quatre) */
+  out = out.replace(/(?<![\p{L}\p{N}-])(dix|six|10|6)(?![\p{L}\p{N},.-])(\s+)?(\p{L})?/giu, (m, n, sp, l, pos, all) => {
+    const base = /^(dix|10)$/i.test(n) ? 'di' : 'si';
+    if (sp && l && /^(plus|moins|fois|divis|égal|egal|font|fait|et demi)/i.test(all.slice(pos + n.length + sp.length))) return `${base}sse${sp}${l}`;
+    if (!sp || !l) return `${base}sse${sp || ''}${l || ''}`;
+    if (/[aeiouyéèêàâîôûœh]/i.test(l)) return `${base}z ${l}`;
+    return `${base} ${l}`;
+  });
+  /* sigles des classes */
+  out = out.replace(/(?<![\p{L}])(CP|CE1|CE2|CM1|CM2)(?![\p{L}\p{N}])/gu, (m) => ({ CP: 'cé-pé', CE1: 'cé-eu un', CE2: 'cé-eu deux', CM1: 'cé-èm un', CM2: 'cé-èm deux' }[m]));
+  /* le point d'interrogation collé au dernier mot : certaines voix montent alors mieux le ton */
+  out = out.replace(/\s+([?!])/g, '$1');
+  return out;
+}
+function fixPronunciation(text, voice) {
+  let out = reglesPrononciation(String(text || ''));
+  const NB = '(?<![\\p{L}\\p{N}])', NA = '(?![\\p{L}\\p{N}])';
+  const vo = pronOverrides(voice) || {};
+  const keys = [...new Set([...Object.keys(PRON_COMMUNE), ...Object.keys(vo)])].sort((a, b) => b.length - a.length);   /* expressions avant les mots seuls */
+  keys.forEach((k) => {
+    const right = Object.prototype.hasOwnProperty.call(vo, k) ? vo[k] : PRON_COMMUNE[k];
+    if (right === '' || right === undefined) return;
+    const pluriel = /\s/.test(k) ? '' : '(?:s|x)?';
+    out = out.replace(new RegExp(`${NB}${reEsc(k)}${pluriel}${NA}`, 'giu'), right);
+  });
+  /* v102 : les sigles se lisent lettre par lettre (COD et non « code », COI et non « quoi ») */
+  const SIGLES = { COD: 'cé-o-dé', COI: 'cé-o-i', COS: 'cé-o-èss', CC: 'cé-cé', CCL: 'cé-cé-èl', GN: 'gé-ène', GNS: 'gé-ène-èss', GV: 'gé-vé', CDN: 'cé-dé-ène' };
+  out = out.replace(/(?<![\p{L}])(COD|COI|COS|CCL|CC|GNS|GN|GV|CDN)(?![\p{L}])/gu, (m) => SIGLES[m]);
+  /* v92 : sujet inversé après un verbe en -t ou -d : on écrit la liaison pour la voix (répondit-elle → répondi-t-elle) */
+  /* 7 déc. 2026 : le sujet inversé (« est-il », « reçoit-il », « rend-on », « dure-t-il ») : la voix lisait « es-t-il »
+     comme « était-il », et « -t-il » comme « té-il ». On écrit ce qu'on entend : « è til », « reçoi til », « ren ton », « dure til ». */
+  out = out.replace(/-t-(il|elle|on|ils|elles)(?![\p{L}])/giu, ' t$1');
+  out = out.replace(/(?<![\p{L}])est-(il|elle|on|ils|elles)(?![\p{L}])/giu, 'è t$1');
+  out = out.replace(/(\p{L}{2,}?)[td]-(il|elle|on|ils|elles)(?![\p{L}])/giu, '$1 t$2');
+  return out;
+}
+
+/* v5 : voix plus dynamiques. Les sorciers parlent vite et avec entrain (débit 1,25 ; voix un peu plus aiguë
+   pour les gentils, un peu plus grave pour les grincheux). La phrase de l'exercice, elle, reste lue à un débit
+   normal (1,05), pour que l'enfant ait le temps de suivre les mots. */
+const VOICE_STYLES = {
+  good: { rate: 1.25, pitch: 1.2 },
+  bad: { rate: 1.2, pitch: 0.9 },
+  phrase: { rate: 1.05, pitch: 1 },
+};
+/* v7 : la voix lisait « -oser » lettre par lettre : on retire les tirets des terminaisons et des préfixes
+   (-oser, -tion, ad-), les crochets des sons ([è]) et les flèches, avant de lui donner le texte */
+/* 3 déc. 2026 : une lettre citée seule se dit par son nom : « on double le m. » était lu « on double le monsieur »
+   (M. = monsieur). On ne touche qu'aux lettres entre guillemets ou après « le, du, un, au, double… ». */
+const NOMS_LETTRES = { b: 'bé', c: 'cé', d: 'dé', f: 'èf', g: 'gé', h: 'ache', j: 'ji', k: 'ka', l: 'èl', m: 'èm', n: 'èn', p: 'pé', q: 'ku', r: 'èr', s: 'esse', t: 'té', v: 'vé', w: 'double vé', x: 'ixe', y: 'i grec', z: 'zèd' };
+const nomLettre = (l) => NOMS_LETTRES[l.toLowerCase()] || l;
+/* 7 déc. 2026 : une terminaison citée (« er », « ez », « ent »…) s'épelle lettre par lettre ; « œ » se dit « o, e collés » */
+const GROUPES_EPELES = new Set(['er', 'ez', 'ent', 'nt', 'ts', 'ds', 'ss', 'rr', 'll', 'mm', 'nn', 'tt', 'pp', 'ff', 'cc', 'gg', 'gu', 'qu', 'ch', 'ph', 'th', 'sc', 'eau', 'eaux', 'aux', 'oeu', 'œu']);
+const NOM_LETTRE_EPELEE = (l) => ({ e: 'e', a: 'a', i: 'i', o: 'o', u: 'u', y: 'i grec', é: 'é', è: 'è' }[l] || NOMS_LETTRES[l] || l);
+function groupesEpeles(t) {
+  return String(t || '')
+    .replace(/«[\s\u00a0\u202f]*(?:<[^>]+>)*(œ)(?:<\/[^>]+>)*[\s\u00a0\u202f]*»/gi, '« o, e collés »')
+    .replace(/(?<![\p{L}])(?:<[^>]+>)*œ(?:<\/[^>]+>)*(?![\p{L}])/gu, 'o, e collés')
+    .replace(/«[\s\u00a0\u202f]*(?:<[^>]+>)*([a-zœ]{2,4})(?:<\/[^>]+>)*[\s\u00a0\u202f]*»/gi, (m, g) => (GROUPES_EPELES.has(g.toLowerCase()) ? `« ${[...g.toLowerCase()].map(NOM_LETTRE_EPELEE).join(', ')} »` : m));
+}
+function lettresDites(t) {
+  return groupesEpeles(t)
+    .replace(/«[\s\u00a0\u202f]*(?:<[^>]+>)*([b-df-hj-np-tv-zB-DF-HJ-NP-TV-Z])(?:<\/[^>]+>)*[\s\u00a0\u202f]*»/g, (m, l) => `« ${nomLettre(l)} »`)
+    .replace(/(^|[\s(])(le|du|un|au|deux|double|ce|son|leur|des|les)\s+(?:<[^>]+>)*([b-df-hj-np-tv-zB-DF-HJ-NP-TV-Z])(?:<\/[^>]+>)*(?=[\s.,;:!?)]|$)/gi, (m, d, art, l) => `${d}${art} ${nomLettre(l)}`);
+}
+function lisibleParLaVoix(t) {
+  return lettresDites(t)
+    .replace(/<\/?(?:strong|em|b|i|u|span|mark|sup|sub|small)\b[^>]*>/gi, '')   /* v14 : une balise dans un mot ne le coupe pas */
+    .replace(/(^|[\s(«"'/,;:])-(?=\p{L})/gu, '$1')
+    .replace(/\s*[«»“”]\s*/g, ' ')   /* v13 : les guillemets ne se disent pas ; certaines voix lisaient mal le mot cité */
+    .replace(/(\p{L})-(?=[\s,.;:!?)»/]|$)/gu, '$1')
+    .replace(/\[([^\]\s]{1,4})\]/g, '$1')
+    .replace(/\s*→\s*/g, ', ')
+    .replace(/[\s\S]*/, (x) => (typeof formulesEnMots === 'function' ? formulesEnMots(x) : x))   /* v25 : ni « plus » ni « égale » */
+    .replace(/\s+\/\s+/g, ', ');
+}
+function speak(text, prefer, style = 'good', enchaine = false, auDebut = null) {
+  if (!volumeLevel || !('speechSynthesis' in window)) return;
+  if (!enchaine) speechSynthesis.cancel();   /* enchaine = true : se dit après la phrase en cours, sans la couper */
+  const v = pickFrenchVoice(prefer);
+  const u = new SpeechSynthesisUtterance(fixPronunciation(lisibleParLaVoix(text), v).replace(/…/g, ', '));
+  u.lang = 'fr-FR';
+  if (v) u.voice = v;
+  const st = VOICE_STYLES[style] || VOICE_STYLES.good;
+  u.volume = volumeLevel / 5;
+  u.rate = st.rate;
+  u.pitch = st.pitch;
+  if (auDebut) u.onstart = auDebut;   /* v13 : pour faire apparaître une flèche au moment où la voix arrive à ce morceau */
+  speechSynthesis.speak(u);
+}
+if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => {};
+
+
+/* ------------------------------------------------------------
+   LA VOIX ET LES MATHÉMATIQUES
+   La voix lit mal les signes et les abréviations : on les écrit en toutes lettres avant de la faire parler.
+   « 7 × 8 = ? » → « 7 fois 8 égale combien ? » ; « 3 cm » → « 3 centimètres » ; « 3 h 15 » → « 3 heures 15 ».
+   ------------------------------------------------------------ */
+const UNITES_DITES = { mm: 'millimètres', cm: 'centimètres', dm: 'décimètres', m: 'mètres', dam: 'décamètres', hm: 'hectomètres', km: 'kilomètres', mg: 'milligrammes', cg: 'centigrammes', dg: 'décigrammes', g: 'grammes', dag: 'décagrammes', hg: 'hectogrammes', kg: 'kilogrammes', mL: 'millilitres', cL: 'centilitres', dL: 'décilitres', L: 'litres', daL: 'décalitres', hL: 'hectolitres', kL: 'kilolitres', min: 'minutes', s: 'secondes', V: 'volts', h: 'heures' };
+const UNITES_RE = '(?:dam|daL|dag|hm|hg|hL|kL|km|kg|mm|mg|mL|cm|cg|cL|dm|dg|dL|min|m|g|L|s|V)';
+/* v25 : traduit en mots les formules du tableau (« dé + coller = décoller ») pour que la voix fasse une vraie phrase */
+function formulesEnMots(s) {
+  return String(s || '')
+    .replace(/\(\s*=\s*/g, "(c'est-à-dire ")
+    .replace(/([^,.;:()?!«»]+?)\s\+\s([^,.;:()!=«»]+?)\s=\s/g, '$1, suivi de $2, donne ')   /* dé + coller = décoller → dé, suivi de coller, donne décoller */
+    .replace(/\s=\s/g, ", c'est-à-dire ")
+    .replace(/\s\+\s/g, ', suivi de ')
+    .replace(/suivi de (le|les) /g, (m, a) => (a === 'le' ? 'suivi du ' : 'suivi des '))
+    .replace(/suivi de (verbe|nom|sujet|pronom|déterminant|participe|complément|radical|préfixe|suffixe|mot)\b/g, 'suivi du $1')
+    .replace(/suivi de (adjectif|adverbe|infinitif|auxiliaire|attribut)\b/g, "suivi de l'$1");
+}
+function voixMaths(t) {
+  /* v14 : une balise de mise en forme (gras, rouge…) collée dans un mot (« <strong>lait</strong>ier ») ne doit pas le couper :
+     on l'enlève sans mettre d'espace, sinon la voix lisait « lait… ier » en morceaux. Les balises de bloc (br, p, div…) restent des pauses. */
+  let s = String(t || '').replace(/<sup>\s*([^<]*?)\s*<\/sup>/gi, (m, e) => ` puissance ${e.replace(/[−-]/g, 'moins ').replace(/\?/g, 'combien')} `)   /* 8 déc. 2026 : 10<sup>4</sup> se dit « 10 puissance 4 » (avant, il devenait « 104 ») */
+    .replace(/<\/?(?:strong|em|b|i|u|span|mark|sup|sub|small)\b[^>]*>/gi, '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/[  ]/g, ' ');
+  /* 7 déc. 2026 : les signes écrits en code HTML (« &gt; », « &times; »…) n'étaient pas lus : on les remet en signes,
+     puis on dit les signes en mots (> < ≤ ≥ ≠ ≈ × ÷ √ π, les puissances ² ³) */
+  s = s.replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&amp;/g, '&').replace(/&times;/g, '×').replace(/&divide;/g, '÷').replace(/&minus;/g, '−')
+    .replace(/&le;/g, '≤').replace(/&ge;/g, '≥').replace(/&ne;/g, '≠').replace(/&asymp;/g, '≈').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'")
+    .replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (m, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&[a-z]+;/gi, ' ');
+  s = s.replace(/≤/g, ' est plus petit ou égal à ').replace(/≥/g, ' est plus grand ou égal à ').replace(/≠/g, ' est différent de ').replace(/≈/g, ' environ ')
+    .replace(/√\s*/g, ' racine carrée de ').replace(/π/g, ' pi ').replace(/(\d)\s*×\s*10\s*\^\s*(-?\d+)/g, '$1 fois 10 puissance $2')   /* 8 déc. 2026 : seulement avec ^ (« 22 × 100 » était lu « 22 fois 10 puissance 0 ») */
+    .replace(/(\d|\))²/g, '$1 au carré').replace(/(\d|\))³/g, '$1 au cube').replace(/(\d) ?°(?!C)/g, '$1 degrés');
+  s = s.replace(/(\d) (?=\d{3}\b)/g, '$1');
+  /* MNEMORTHO : les degrés, et les flèches des chaînes (« herbe → lapin ») lues comme une pause */
+  s = s.replace(/(\d+(?:,\d+)?) ?°C/g, (m, n) => `${n} degré${n === '1' || n === '0' ? '' : 's'}`).replace(/°C/g, 'degrés').replace(/→/g, ', ');                     /* 3 452 → 3452 : la voix lit le nombre entier */
+  s = s.replace(/(\d+)\s*\/\s*(\d+)/g, (m, a, b) => fracMots(Number(a), Number(b)));
+  const nb = (n, mot) => `${n} ${n === '1' ? mot.replace(/s$/, '') : mot}`;
+  s = s.replace(/(\d+) h (\d+)/g, (m, h, mi) => `${nb(h, 'heures')} ${mi}`).replace(/(\d+) h(?![\p{L}\p{N}])/gu, (m, h) => nb(h, 'heures'));   /* 3 déc. 2026 : pas de lettre juste après (« 4 hélices » ne devient pas « 4 heures élices ») */
+  s = s.replace(/(\d+(?:,\d+)?) ?€/g, (m, n) => nb(n, 'euros')).replace(/(\d+) c(?![\p{L}\p{N}])/gu, (m, n) => nb(n, 'centimes'));   /* 3 déc. 2026 : « 4 côtés » n'est plus lu « 4 centimes ôtés » */
+  s = s.replace(/(\d+(?:,\d+)?) ?(cm|dm|m)²/g, (m, n, u) => `${nb(n, UNITES_DITES[u])} carrés`).replace(/(\d+(?:,\d+)?) ?(cm|dm|m)³/g, (m, n, u) => `${nb(n, UNITES_DITES[u])} cubes`);
+  s = s.replace(/(?<![\p{L}])(cm|dm|m)²/gu, (m, u) => `${UNITES_DITES[u]} carrés`).replace(/(?<![\p{L}])(cm|dm|m)³/gu, (m, u) => `${UNITES_DITES[u]} cubes`).replace(/km\/h/g, 'kilomètres par heure').replace(/(\d+) %/g, '$1 pour cent');
+  /* 8 déc. 2026 (Stéphane) : à l'oral, les unités se disent en entier : « de dm à m » → « de décimètres à mètres » ;
+     de même dans une liste d'unités (km, hm, dam…) ou « kg… mg » */
+  s = s.replace(new RegExp(`(?<![\\p{L}])(de|d'|à|vers|du|des|les|aux|par|en) (${UNITES_RE}|h)(?![\\p{L}\\p{N}²³])`, 'gu'), (m, d, u) => `${d} ${/^(des|les|aux|en)$/.test(d) ? UNITES_DITES[u] : UNITES_DITES[u].replace(/s$/, '')}`);   /* « de décimètre à mètre » : au singulier */
+  s = s.replace(new RegExp(`(?<![\\p{L}])(${UNITES_RE})…\\s*(${UNITES_RE})(?![\\p{L}\\p{N}])`, 'gu'), (m, a, b) => `des ${UNITES_DITES[a]} aux ${UNITES_DITES[b]}`);
+  for (let k = 0; k < 2; k += 1) s = s.replace(new RegExp(`([(,]\\s*)(${UNITES_RE})(?=\\s*[,)])`, 'gu'), (m, a, u) => `${a}${UNITES_DITES[u]}`);
+  /* une abréviation n'est remplacée que si elle est isolée : pas de lettre juste après (le « m » de « mètres » reste tel quel) */
+  const fin = '(?![\\p{L}\\p{N}])';
+  s = s.replace(new RegExp(`(\\d+(?:,\\d+)?) ?(${UNITES_RE})${fin}`, 'gu'), (m, n, u) => nb(n, UNITES_DITES[u]));
+  s = s.replace(new RegExp(`combien de (${UNITES_RE})${fin}`, 'gu'), (m, u) => `combien de ${UNITES_DITES[u]}`);
+  s = formulesEnMots(s);   /* v25 : en orthographe, « + » et « = » se disent en phrase, jamais « plus » ni « égale » */
+  s = s.replace(/×/g, ' fois ').replace(/÷/g, ' divisé par ').replace(/\+/g, ' plus ').replace(/−/g, ' moins ').replace(/ - /g, ' moins ');
+  s = s.replace(/= ?\?/g, ' égale combien ?').replace(/=/g, ' égale ').replace(/</g, ' est plus petit que ').replace(/>/g, ' est plus grand que ');
+  s = s.replace(/…/g, ' ').replace(/\?/g, ' ?').replace(/\s+/g, ' ').trim();
+  return s;
+}
+
+/* ------------------------------------------------------------
+   LES NOMBRES EN LETTRES (orthographe traditionnelle, celle des manuels de CE)
+   ------------------------------------------------------------ */
+const U_MOTS = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize'];
+const D_MOTS = ['', '', 'vingt', 'trente', 'quarante', 'cinquante', 'soixante'];
+function moins100(n) {
+  if (n < 17) return U_MOTS[n];
+  if (n < 20) return `dix-${U_MOTS[n - 10]}`;
+  const d = Math.floor(n / 10), u = n % 10;
+  if (d === 7) return u === 1 ? 'soixante et onze' : `soixante-${moins100(10 + u)}`;
+  if (d === 8) return u === 0 ? 'quatre-vingts' : `quatre-vingt-${U_MOTS[u]}`;
+  if (d === 9) return `quatre-vingt-${moins100(10 + u)}`;
+  return D_MOTS[d] + (u === 0 ? '' : u === 1 ? ' et un' : `-${U_MOTS[u]}`);
+}
+function moins1000(n, devantMille) {
+  const c = Math.floor(n / 100), r = n % 100;
+  let s = '';
+  if (c) s = (c > 1 ? `${U_MOTS[c]} ` : '') + 'cent' + (c > 1 && r === 0 && !devantMille ? 's' : '');
+  if (r) {
+    let m = moins100(r);
+    if (devantMille && m === 'quatre-vingts') m = 'quatre-vingt';
+    s += (s ? ' ' : '') + m;
+  }
+  return s;
+}
+function enLettres(n) {
+  if (n === 0) return 'zéro';
+  const mi = Math.floor(n / 1000), r = n % 1000;
+  return [mi ? (mi === 1 ? 'mille' : `${moins1000(mi, true)} mille`) : '', r ? moins1000(r, false) : ''].filter(Boolean).join(' ');
+}
+/* les fractions en mots : « un quart », « trois cinquièmes » */
+const FRAC_NOMS = { 2: 'demi', 3: 'tiers', 4: 'quart', 5: 'cinquième', 6: 'sixième', 7: 'septième', 8: 'huitième', 9: 'neuvième', 10: 'dixième', 12: 'douzième' };
+function fracMots(n, d) {
+  const nom = FRAC_NOMS[d] || `${enLettres(d)}ième`;
+  return `${n === 1 ? 'un' : enLettres(n)} ${nom}${n > 1 && !/s$/.test(nom) ? 's' : ''}`;
+}
+const fracHtml = (n, d) => `<span class="frac"><span>${n}</span><span>${d}</span></span>`;
+
+/* ------------------------------------------------------------
+   ÉCRIRE ET LIRE LES NOMBRES
+   À l'écran : espace fine entre les classes (3 452), virgule pour les décimaux (4,50).
+   L'élève peut écrire « 3452 », « 3 452 », « 4.5 » ou « 4,50 » : on compare la valeur.
+   ------------------------------------------------------------ */
+const NNBSP = ' ';
+function fmtN(x, dec) {
+  let s = dec != null ? Number(x).toFixed(dec) : String(Math.round(x * 1000) / 1000);
+  let [ent, frac] = s.split('.');
+  const neg = ent.startsWith('-'); if (neg) ent = ent.slice(1);
+  if (ent.length > 3) ent = ent.replace(/\B(?=(\d{3})+(?!\d))/g, NNBSP);
+  return (neg ? '−' : '') + ent + (frac ? `,${frac}` : '');
+}
+const fmtEuros = (c) => (c % 100 ? `${fmtN(c / 100, 2)} €` : `${fmtN(c / 100)} €`);
+const fmtHeure = (min) => { const h = Math.floor(min / 60) % 24, m = min % 60; return m ? `${h} h ${String(m).padStart(2, '0')}` : `${h} h`; };
+const fmtDuree = (min) => { const h = Math.floor(min / 60), m = min % 60; return h && m ? `${h} h ${m} min` : h ? `${h} h` : `${m} min`; };
+function lisNombre(s) {
+  /* v6 : le signe moins peut être tapé « - » ou « − » (touche du clavier de l'écran) */
+  const t = String(s || '').replace(/[\s\u202f\u00a0]/g, '').replace(/[−–]/g, '-').replace(',', '.').replace(/(€|°|[a-zA-Zé²³]+)$/, '');
+  return /^-?\d+(\.\d+)?$/.test(t) ? Number(t) : NaN;
+}
+/* une heure ou une durée écrite par l'élève : « 15 h 45 », « 15h45 », « 15:45 », « 1 h 15 min », « 90 min » */
+function lisMinutes(s) {
+  const t = String(s || '').toLowerCase().replace(/[\s  ]/g, '');
+  let m = t.match(/^(\d{1,2})(?:h|:)(\d{1,2})?(?:min)?$/); if (m) return Number(m[1]) * 60 + Number(m[2] || 0);
+  m = t.match(/^(\d+)min$/); if (m) return Number(m[1]);
+  return NaN;
+}
+const normTexte = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[\s  ]/g, '');
+
+/* ------------------------------------------------------------
+   MNEMOTEXTES — LE PORTAIL DES NIVEAUX
+   Quatre onglets (CE, CM, 6e – 5e, 4e – 3e) au-dessus de trois parties : Lire, Écrire, Dire.
+   gen : le fabricant de questions (GEN), appelé avec le niveau ; mix : un bilan ; quiz : un quiz de cours ;
+   recite : un texte à apprendre par cœur et à réciter au micro (voir x-recitation.js).
+   Rappel de Stéphane : le GENRE se reconnaît au contenu de l'histoire (conte, fable, policier, fantastique…) ;
+   le REGISTRE, c'est l'impression que laisse le texte (comique, pathétique, tragique, lyrique…). Ne pas les confondre.
+   ------------------------------------------------------------ */
+const CLASSES = [
+  { id: 'ce', nom: 'CE1 – CE2', cycle: 'cycle 2' },
+  { id: 'cm', nom: 'CM1 – CM2', cycle: 'cycle 3' },
+  { id: '65', nom: '6e – 5e', cycle: 'fin du cycle 3, début du cycle 4' },
+  { id: '43', nom: '4e – 3e', cycle: 'cycle 4' },
+];
+const PARTIES = ['lire', 'ecrire', 'dire'];
+const PARTIES_NOM = { lire: 'Lire et comprendre', ecrire: 'Écrire à la manière du modèle', dire: 'Dire et réciter' };
+const regle = '<strong>Si tu te trompes, tu as droit à un deuxième essai.</strong> Chaque bonne réponse du premier coup vaut 1 point.';
+const NIV = { ce: 'CE', cm: 'CM', 65: '6e – 5e', 43: '4e – 3e' };
+/* une entrée de recitation : le texte vient de RECITATIONS (t-dire.js) */
+const rec = (cls, id, titre) => ({ jeu: `${cls}-dire-${id}`, recite: id, titre: `Par cœur : ${titre}`, classes: [cls],
+  consigne: `<strong>Apprendre par cœur</strong> : d'abord 👂 <strong>j'écoute</strong> le texte, ligne après ligne ; puis 🗣 <strong>je répète</strong> chaque ligne après la voix ; enfin 🎤 <strong>je récite tout seul</strong>, au micro. Si je me trompe, la voix m'arrête, me redit la bonne ligne, et je la répète avant de continuer. Le micro marche avec <strong>Chrome</strong> (ou Safari sur iPhone et iPad).` });
+
+const PARCOURS = {
+  lire: [
+    /* ---------- CE ---------- */
+    { jeu: 'ce-comprendre', gen: 'comprendre', niv: 'ce', titre: 'Comprendre une histoire', classes: ['ce'],
+      consigne: `Lis bien le texte : qui sont les personnages ? où et quand se passe l'histoire ? que se passe-t-il, et pourquoi ? Tu peux relire le texte autant de fois que tu veux avant de répondre. ${regle}` },
+    { jeu: 'ce-genres', gen: 'genre', niv: 'ce', titre: 'Le genre : conte, fable, poème ou documentaire ?', classes: ['ce'],
+      consigne: `Le <strong>genre</strong> d'un texte se reconnaît à ce qu'il raconte. Un <strong>conte</strong> commence souvent par « Il était une fois » et a des personnages merveilleux (fée, ogre, loup qui parle). Une <strong>fable</strong> raconte une petite histoire d'animaux et se termine par une leçon, la morale. Un <strong>poème</strong> est écrit en lignes, les vers, qui souvent riment. Un <strong>documentaire</strong> n'invente rien : il explique le vrai monde. ${regle}` },
+    { jeu: 'ce-registres', gen: 'registre', niv: 'ce', titre: 'L\'impression : drôle, triste, effrayant ou merveilleux ?', classes: ['ce'],
+      consigne: `Un texte laisse une <strong>impression</strong> : il peut faire rire, rendre triste, faire peur ou émerveiller. C'est son <strong>registre</strong>. Attention : ce n'est pas la même chose que le genre ! Un conte peut être drôle ou faire peur. ${regle}` },
+    { jeu: 'ce-reprises', gen: 'reprises', niv: 'ce', titre: 'Qui est « il » ? Les mots qui remplacent un personnage', classes: ['ce'],
+      consigne: `Dans une histoire, on ne répète pas toujours le nom du personnage : on le remplace par « il », « elle », « le petit garçon », « l'animal »… Pour bien comprendre, il faut savoir de qui on parle. ${regle}` },
+    { jeu: 'ce-bilan-lire', mix: ['comprendre', 'genre', 'registre', 'reprises'], niv: 'ce', n: 12, titre: 'Tout sur la lecture', classes: ['ce'], bilan: true,
+      consigne: `<strong>Bilan</strong> : comprendre un texte, son genre, son impression, et savoir de qui on parle, mélangés. Douze questions. ${regle}` },
+    { jeu: 'ce-quiz-lire', quiz: 'ce-lire', n: 10, titre: 'Quiz de cours : lire', classes: ['ce'], quizCours: true,
+      consigne: '<strong>Quiz de cours</strong> : les mots à connaître pour parler des textes (conte, fable, morale, vers, rime, personnage, titre…). Ce sont toujours les mêmes questions : à la fin, tu les sauras par cœur.' },
+    /* ---------- CM ---------- */
+    { jeu: 'cm-comprendre', gen: 'comprendre', niv: 'cm', titre: 'Comprendre un récit', classes: ['cm'],
+      consigne: `Lis le texte attentivement. Certaines réponses sont écrites dans le texte ; d'autres, il faut les <strong>deviner</strong> à partir d'indices (c'est l'inférence) : ce que ressent un personnage, pourquoi il agit ainsi. ${regle}` },
+    { jeu: 'cm-genres', gen: 'genre', niv: 'cm', titre: 'Les genres : conte, fable, mythe, théâtre, aventure, policier…', classes: ['cm'],
+      consigne: `Le <strong>genre</strong> dépend de ce que raconte le texte : un <strong>mythe</strong> raconte les dieux et les héros de l'Antiquité ; un <strong>récit d'aventure</strong>, des voyages et des dangers ; un <strong>récit policier</strong>, une enquête ; le <strong>théâtre</strong> est écrit pour être joué, avec des répliques. ${regle}` },
+    { jeu: 'cm-registres', gen: 'registre', niv: 'cm', titre: 'Les registres : comique, pathétique, dramatique, merveilleux', classes: ['cm'],
+      consigne: `Le <strong>registre</strong>, c'est l'impression que laisse le texte. <strong>Comique</strong> : il fait rire. <strong>Pathétique</strong> : il fait pitié, il émeut. <strong>Dramatique</strong> : il crée de la tension, on a peur pour les personnages. <strong>Merveilleux</strong> : il émerveille, avec de la magie. Ne confonds pas avec le genre : un récit policier (genre) peut être comique ou dramatique (registre). ${regle}` },
+    { jeu: 'cm-narrateur', gen: 'narrateur', niv: 'cm', titre: 'Qui raconte ? Le narrateur et les personnages', classes: ['cm'],
+      consigne: `Le <strong>narrateur</strong> est celui qui raconte. S'il dit « je » et participe à l'histoire, le récit est <strong>à la première personne</strong>. S'il dit « il » ou « elle », le récit est <strong>à la troisième personne</strong>. Le narrateur n'est pas l'auteur : l'auteur écrit, le narrateur raconte. ${regle}` },
+    { jeu: 'cm-bilan-lire', mix: ['comprendre', 'genre', 'registre', 'narrateur'], niv: 'cm', n: 12, titre: 'Tout sur la lecture (CM)', classes: ['cm'], bilan: true,
+      consigne: `<strong>Bilan</strong> : comprendre, genres, registres et narrateur, mélangés. Douze questions. ${regle}` },
+    { jeu: 'cm-quiz-lire', quiz: 'cm-lire', n: 10, titre: 'Quiz de cours : lire (CM)', classes: ['cm'], quizCours: true,
+      consigne: '<strong>Quiz de cours</strong> : les mots à connaître (genre, registre, narrateur, inférence, mythe, morale, strophe…). Toujours les mêmes questions.' },
+    /* ---------- 6e – 5e ---------- */
+    { jeu: '65-comprendre', gen: 'comprendre', niv: '65', titre: 'Lire un texte littéraire', classes: ['65'],
+      consigne: `Des extraits de grandes œuvres (Homère, Perrault, Molière, Hugo…). Lis-les attentivement : les questions portent sur ce qui est écrit, sur ce qu'il faut comprendre entre les lignes, et sur le sens des mots dans leur contexte. ${regle}` },
+    { jeu: '65-genres', gen: 'genre', niv: '65', titre: 'Les genres : épopée, conte, fable, théâtre, roman de chevalerie…', classes: ['65'],
+      consigne: `Le <strong>genre</strong> se reconnaît au contenu de l'histoire et à sa forme : l'<strong>épopée</strong> chante les exploits d'un héros (l'Odyssée) ; le <strong>roman de chevalerie</strong> raconte les chevaliers du Moyen Âge ; la <strong>comédie</strong> est une pièce de théâtre qui finit bien. ${regle}` },
+    { jeu: '65-registres', gen: 'registre', niv: '65', titre: 'Les registres : comique, pathétique, épique, lyrique, merveilleux', classes: ['65'],
+      consigne: `Le <strong>registre</strong>, c'est l'impression que laisse le texte. <strong>Épique</strong> : il grandit les exploits d'un héros. <strong>Lyrique</strong> : il exprime les sentiments de celui qui parle (souvent « je »). <strong>Pathétique</strong> : il émeut, fait pitié. <strong>Comique</strong> : il fait rire. Une épopée (genre) est souvent épique (registre) ; mais un poème (genre) peut être lyrique ou comique. ${regle}` },
+    { jeu: '65-theatre', gen: 'theatre', niv: '65', titre: 'Le théâtre : réplique, tirade, monologue, didascalie, aparté', classes: ['65'],
+      consigne: `Au théâtre, les personnages parlent sans narrateur. Une <strong>réplique</strong> est ce que dit un personnage ; une <strong>tirade</strong>, une longue réplique ; un <strong>monologue</strong>, un personnage seul qui parle ; un <strong>aparté</strong>, une phrase que les autres personnages ne sont pas censés entendre ; les <strong>didascalies</strong> sont les indications pour les acteurs. ${regle}` },
+    { jeu: '65-bilan-lire', mix: ['comprendre', 'genre', 'registre', 'theatre'], niv: '65', n: 12, titre: 'Tout sur la lecture (6e – 5e)', classes: ['65'], bilan: true,
+      consigne: `<strong>Bilan</strong> : lecture, genres, registres et théâtre, mélangés. Douze questions. ${regle}` },
+    { jeu: '65-quiz-lire', quiz: '65-lire', n: 10, titre: 'Quiz de cours : lire (6e – 5e)', classes: ['65'], quizCours: true,
+      consigne: '<strong>Quiz de cours</strong> : les mots à connaître (épopée, comédie, tirade, didascalie, lyrique, épique, comparaison, personnification…). Toujours les mêmes questions.' },
+    /* ---------- 4e – 3e ---------- */
+    { jeu: '43-comprendre', gen: 'comprendre', niv: '43', titre: 'Analyser un texte', classes: ['43'],
+      consigne: `Des extraits de Maupassant, Hugo, Rimbaud, Baudelaire, Racine, Zola… Les questions portent sur le sens, sur les procédés d'écriture et sur l'effet produit sur le lecteur. ${regle}` },
+    { jeu: '43-genres', gen: 'genre', niv: '43', titre: 'Les genres : nouvelle réaliste, fantastique, tragédie, autobiographie…', classes: ['43'],
+      consigne: `Le <strong>genre</strong> se reconnaît au contenu : la <strong>nouvelle réaliste</strong> montre la société telle qu'elle est ; la <strong>nouvelle fantastique</strong> fait hésiter entre une explication naturelle et une explication surnaturelle ; l'<strong>autobiographie</strong> raconte la vie de l'auteur ; la <strong>tragédie</strong> met en scène des héros écrasés par le destin. ${regle}` },
+    { jeu: '43-registres', gen: 'registre', niv: '43', titre: 'Les registres : tragique, pathétique, lyrique, épique, satirique, polémique', classes: ['43'],
+      consigne: `Le <strong>registre</strong>, c'est l'impression que laisse le texte, l'effet qu'il cherche à produire. <strong>Tragique</strong> : le héros ne peut échapper à son destin. <strong>Satirique</strong> : il se moque pour critiquer. <strong>Polémique</strong> : il attaque, il combat une idée. Un genre n'est pas un registre : le policier, le fantastique comme genre, la tragédie sont des genres ; le tragique est un registre, qu'on peut trouver ailleurs que dans une tragédie. ${regle}` },
+    { jeu: '43-figures', gen: 'figures', niv: '43', titre: 'Les figures de style', classes: ['43'],
+      consigne: `Une <strong>figure de style</strong> est une façon d'écrire qui frappe l'esprit : la comparaison (avec « comme »), la métaphore (sans outil de comparaison), la personnification, l'hyperbole (l'exagération), l'anaphore (la répétition en début de phrase ou de vers), l'antithèse (deux idées opposées). ${regle}` },
+    { jeu: '43-bilan-lire', mix: ['comprendre', 'genre', 'registre', 'figures'], niv: '43', n: 12, titre: 'Tout sur la lecture (4e – 3e)', classes: ['43'], bilan: true,
+      consigne: `<strong>Bilan</strong> : analyse, genres, registres et figures de style, mélangés. Douze questions. ${regle}` },
+    { jeu: '43-quiz-lire', quiz: '43-lire', n: 10, titre: 'Quiz de cours : lire (4e – 3e)', classes: ['43'], quizCours: true,
+      consigne: '<strong>Quiz de cours</strong> : les mots à connaître (registres, figures de style, réalisme, fantastique, autobiographie, alexandrin, sonnet…). Toujours les mêmes questions.' },
+  ],
+  ecrire: [
+    { jeu: 'ce-ordre', gen: 'ordre', niv: 'ce', titre: 'Remettre l\'histoire dans l\'ordre', classes: ['ce'],
+      consigne: `Une histoire suit un ordre : le <strong>début</strong> (qui ? où ? quand ?), un <strong>problème</strong>, ce que font les personnages, puis la <strong>fin</strong>. Les phrases sont mélangées : retrouve le bon ordre. ${regle}` },
+    { jeu: 'ce-maniere', gen: 'maniere', niv: 'ce', titre: 'Écrire à la manière d\'un conte ou d\'une fable', classes: ['ce'],
+      consigne: `Un conte commence par « Il était une fois » ; une fable se termine par une morale. Choisis le début, la phrase ou la fin qui va avec le modèle. ${regle}` },
+    { jeu: 'ce-liens', gen: 'liens', niv: 'ce', titre: 'Les mots pour enchaîner : d\'abord, ensuite, soudain, enfin', classes: ['ce'],
+      consigne: `Pour qu'une histoire se suive bien, on utilise des mots qui disent l'ordre et le temps : d'abord, ensuite, puis, soudain, alors, enfin, le lendemain… Choisis le bon mot. ${regle}` },
+    { jeu: 'ce-bilan-ecrire', mix: ['ordre', 'maniere', 'liens'], niv: 'ce', n: 10, titre: 'Tout sur l\'écriture', classes: ['ce'], bilan: true,
+      consigne: `<strong>Bilan</strong> : l'ordre de l'histoire, la manière du conte et de la fable, les mots pour enchaîner. ${regle}` },
+    { jeu: 'cm-ordre', gen: 'ordre', niv: 'cm', titre: 'Le schéma du récit', classes: ['cm'],
+      consigne: `Un récit suit souvent cinq étapes : la <strong>situation initiale</strong>, l'<strong>élément perturbateur</strong> (le problème), les <strong>péripéties</strong> (les aventures), l'<strong>élément de résolution</strong>, la <strong>situation finale</strong>. Retrouve l'étape, ou l'ordre des phrases. ${regle}` },
+    { jeu: 'cm-maniere', gen: 'maniere', niv: 'cm', titre: 'Écrire à la manière du modèle : conte, fable, récit d\'aventure', classes: ['cm'],
+      consigne: `Chaque genre a ses habitudes : formules du conte, morale de la fable, suspense du récit d'aventure. Choisis la phrase qui continue le texte en respectant son genre et son registre. ${regle}` },
+    { jeu: 'cm-dialogue', gen: 'dialogue', niv: 'cm', titre: 'Faire parler les personnages : le dialogue', classes: ['cm'],
+      consigne: `Dans un récit, le dialogue s'ouvre par des <strong>guillemets</strong> « », chaque changement de personnage est marqué par un <strong>tiret</strong>, et des verbes de parole (dit, demanda, s'écria, murmura) montrent comment on parle. ${regle}` },
+    { jeu: 'cm-bilan-ecrire', mix: ['ordre', 'maniere', 'dialogue'], niv: 'cm', n: 10, titre: 'Tout sur l\'écriture (CM)', classes: ['cm'], bilan: true,
+      consigne: `<strong>Bilan</strong> : le schéma du récit, la manière du modèle, le dialogue. ${regle}` },
+    { jeu: '65-maniere', gen: 'maniere', niv: '65', titre: 'Écrire à la manière du modèle : épopée, fable, comédie', classes: ['65'],
+      consigne: `Prolonge le texte en respectant son genre et son registre : une épopée grandit le héros, une fable finit par une morale, une comédie fait rire. Choisis la suite qui convient. ${regle}` },
+    { jeu: '65-decrire', gen: 'decrire', niv: '65', titre: 'Décrire : un lieu, un personnage, avec des images', classes: ['65'],
+      consigne: `Une bonne description choisit un <strong>ordre</strong> (de près à loin, de haut en bas), fait appel aux <strong>cinq sens</strong>, et utilise des <strong>comparaisons</strong> pour faire voir. Choisis la phrase qui décrit le mieux. ${regle}` },
+    { jeu: '65-transformer', gen: 'transformer', niv: '65', titre: 'Transformer un texte : changer de narrateur, de temps, de registre', classes: ['65'],
+      consigne: `Réécrire un texte, c'est changer un seul élément et garder le reste : passer de « il » à « je », du présent au passé, d'un registre à un autre. Choisis la bonne transformation. ${regle}` },
+    { jeu: '65-bilan-ecrire', mix: ['maniere', 'decrire', 'transformer'], niv: '65', n: 10, titre: 'Tout sur l\'écriture (6e – 5e)', classes: ['65'], bilan: true,
+      consigne: `<strong>Bilan</strong> : écrire à la manière du modèle, décrire, transformer. ${regle}` },
+    { jeu: '43-maniere', gen: 'maniere', niv: '43', titre: 'Écrire à la manière de : réalisme, fantastique, autobiographie', classes: ['43'],
+      consigne: `Prolonge le texte en gardant son genre et son registre : le détail vrai du réalisme, l'hésitation du fantastique, le « je » qui se souvient dans l'autobiographie. ${regle}` },
+    { jeu: '43-argumenter', gen: 'argumenter', niv: '43', titre: 'Argumenter : thèse, arguments, exemples, connecteurs', classes: ['43'],
+      consigne: `Pour convaincre, on défend une <strong>thèse</strong> (une opinion) avec des <strong>arguments</strong> (des raisons), appuyés sur des <strong>exemples</strong>, et reliés par des <strong>connecteurs logiques</strong> (car, donc, cependant, en effet, de plus). ${regle}` },
+    { jeu: '43-figures-ecrire', gen: 'figuresEcrire', niv: '43', titre: 'Écrire avec des figures de style', classes: ['43'],
+      consigne: `Transforme une phrase banale en image : une comparaison, une métaphore, une personnification, une hyperbole. Choisis la phrase qui utilise la figure demandée. ${regle}` },
+    { jeu: '43-bilan-ecrire', mix: ['maniere', 'argumenter', 'figuresEcrire'], niv: '43', n: 10, titre: 'Tout sur l\'écriture (4e – 3e)', classes: ['43'], bilan: true,
+      consigne: `<strong>Bilan</strong> : écrire à la manière de, argumenter, écrire avec des figures. ${regle}` },
+  ],
+  dire: [
+    rec('ce', 'grenouille', 'La Grenouille qui se veut faire aussi grosse que le Bœuf (La Fontaine)'),
+    rec('ce', 'corbeau', 'Le Corbeau et le Renard (La Fontaine)'),
+    rec('ce', 'cigale', 'La Cigale et la Fourmi (La Fontaine)'),
+    rec('cm', 'chaperon', 'Le début du Petit Chaperon rouge (Perrault)'),
+    rec('cm', 'loup-agneau', 'Le Loup et l\'Agneau, le début (La Fontaine)'),
+    rec('cm', 'ciel-toit', 'Le ciel est, par-dessus le toit (Verlaine)'),
+    rec('65', 'chanson-automne', 'Chanson d\'automne (Verlaine)'),
+    rec('65', 'demain', 'Demain, dès l\'aube (Hugo)'),
+    rec('65', 'mignonne', 'Mignonne, allons voir si la rose (Ronsard)'),
+    rec('43', 'dormeur', 'Le Dormeur du val (Rimbaud)'),
+    rec('43', 'albatros', 'L\'Albatros, les deux premières strophes (Baudelaire)'),
+    rec('43', 'mirabeau', 'Le Pont Mirabeau, le début (Apollinaire)'),
+  ],
+};
+
+/* ------------------------------------------------------------
+   LES FIGURES, DESSINÉES À LA CRAIE SUR L'ARDOISE
+   Craie blanche pour les traits, craies de couleur pour ce qu'on regarde.
+   ------------------------------------------------------------ */
+const CRAIE = '#f4f1e6', JAUNE = '#ffe066', ROSE = '#ff9ec7', BLEU = '#8fd3ff', VERT = '#9be59b', ROUGE = '#ff7a6b';
+const svgArdoise = (w, h, corps, label) => `<svg class="mm-svg" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label || ''}">${corps}</svg>`;
+const txt = (x, y, t, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.ancre || 'middle'}" dominant-baseline="middle" font-family="Comic Sans MS, Chalkboard SE, cursive" font-size="${o.taille || 16}" font-weight="${o.gras ? 700 : 400}" fill="${o.c || CRAIE}">${t}</text>`;
+const pts = (P) => P.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+function tourne(P, deg, cx, cy) {
+  const a = (deg * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a);
+  return P.map(([x, y]) => [cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c]);
+}
+/* une marque d'angle droit (petit carré) au sommet B, entre les côtés BA et BC */
+function marqueDroit(A, B, C, t = 12, c = JAUNE) {
+  const u = (P) => { const dx = P[0] - B[0], dy = P[1] - B[1], l = Math.hypot(dx, dy); return [dx / l, dy / l]; };
+  const [ax, ay] = u(A), [cx, cy] = u(C);
+  return `<path d="M${B[0] + ax * t} ${B[1] + ay * t} L${B[0] + (ax + cx) * t} ${B[1] + (ay + cy) * t} L${B[0] + cx * t} ${B[1] + cy * t}" fill="none" stroke="${c}" stroke-width="2"/>`;
+}
+
+/* --- l'horloge : la petite aiguille avance aussi avec les minutes --- */
+function figHorloge(h, m) {
+  const cx = 110, cy = 110, R = 92;
+  let s = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="rgba(255,255,255,.06)" stroke="${CRAIE}" stroke-width="4"/>`;
+  for (let i = 0; i < 60; i += 1) {
+    const a = (i * 6 * Math.PI) / 180, l = i % 5 ? 5 : 11;
+    s += `<line x1="${cx + Math.sin(a) * (R - 3)}" y1="${cy - Math.cos(a) * (R - 3)}" x2="${cx + Math.sin(a) * (R - 3 - l)}" y2="${cy - Math.cos(a) * (R - 3 - l)}" stroke="${CRAIE}" stroke-width="${i % 5 ? 1.2 : 2.5}"/>`;
+  }
+  for (let k = 1; k <= 12; k += 1) { const a = (k * 30 * Math.PI) / 180; s += txt(cx + Math.sin(a) * (R - 26), cy - Math.cos(a) * (R - 26) + 1, k, { taille: 18, gras: true }); }
+  const ah = (((h % 12) + m / 60) * 30 * Math.PI) / 180, am = (m * 6 * Math.PI) / 180;
+  s += `<line x1="${cx}" y1="${cy}" x2="${cx + Math.sin(ah) * 50}" y2="${cy - Math.cos(ah) * 50}" stroke="${ROSE}" stroke-width="8" stroke-linecap="round"/>`;
+  s += `<line x1="${cx}" y1="${cy}" x2="${cx + Math.sin(am) * 76}" y2="${cy - Math.cos(am) * 76}" stroke="${BLEU}" stroke-width="5" stroke-linecap="round"/>`;
+  s += `<circle cx="${cx}" cy="${cy}" r="6" fill="${CRAIE}"/>`;
+  return svgArdoise(220, 220, s, 'Une horloge à aiguilles');
+}
+
+/* --- une fraction : disque en secteurs, ou bande en parts --- */
+function figFraction(n, d, forme) {
+  let s = '';
+  if (forme === 'disque') {
+    const cx = 110, cy = 100, R = 80;
+    for (let i = 0; i < d; i += 1) {
+      const a0 = (i / d) * 2 * Math.PI - Math.PI / 2, a1 = ((i + 1) / d) * 2 * Math.PI - Math.PI / 2;
+      const p0 = [cx + R * Math.cos(a0), cy + R * Math.sin(a0)], p1 = [cx + R * Math.cos(a1), cy + R * Math.sin(a1)];
+      s += `<path d="M${cx} ${cy} L${p0[0]} ${p0[1]} A${R} ${R} 0 ${1 / d > 0.5 ? 1 : 0} 1 ${p1[0]} ${p1[1]} Z" fill="${i < n ? JAUNE : 'rgba(255,255,255,.05)'}" fill-opacity="${i < n ? 0.92 : 1}" stroke="${CRAIE}" stroke-width="3"/>`;
+    }
+    return svgArdoise(220, 200, s, 'Un disque partagé en parts égales');
+  }
+  const W = 300, x0 = 10, h = 70, y0 = 40, w = W / d;
+  for (let i = 0; i < d; i += 1) s += `<rect x="${x0 + i * w}" y="${y0}" width="${w}" height="${h}" fill="${i < n ? JAUNE : 'rgba(255,255,255,.05)'}" fill-opacity="${i < n ? 0.92 : 1}" stroke="${CRAIE}" stroke-width="3"/>`;
+  return svgArdoise(320, 150, s, 'Une bande partagée en parts égales');
+}
+
+/* --- les billets et les pièces --- */
+function figMonnaie(valeurs) {
+  let s = '', x = 14, y = 16, hLigne = 0;
+  const W = 340;
+  valeurs.forEach((v) => {
+    if (v >= 500) {
+      const w = 96, h = 52; if (x + w > W) { x = 14; y += hLigne + 12; hLigne = 0; }
+      const c = { 500: '#9aa7b1', 1000: '#e8908a', 2000: '#7fa6d8', 5000: '#e3a35f' }[v];
+      s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${c}" stroke="${CRAIE}" stroke-width="2.5"/><rect x="${x + 6}" y="${y + 6}" width="${w - 12}" height="${h - 12}" rx="3" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.2"/>${txt(x + w / 2, y + h / 2 + 1, `${v / 100} €`, { taille: 20, gras: true, c: '#1b2a22' })}`;
+      x += w + 10; hLigne = Math.max(hLigne, h);
+    } else {
+      const r = { 1: 13, 2: 14, 5: 16, 10: 15, 20: 17, 50: 19, 100: 21, 200: 23 }[v];
+      if (x + 2 * r > W) { x = 14; y += hLigne + 12; hLigne = 0; }
+      const cuivre = v < 10, euro = v >= 100;
+      const fond = cuivre ? '#c8774a' : euro ? '#d9c37a' : '#e2c24f';
+      s += `<circle cx="${x + r}" cy="${y + r}" r="${r}" fill="${fond}" stroke="${CRAIE}" stroke-width="2"/>${euro ? `<circle cx="${x + r}" cy="${y + r}" r="${r - 6}" fill="${v === 100 ? '#c9cfd4' : '#d9c37a'}" stroke="${v === 100 ? '#d9c37a' : '#c9cfd4'}" stroke-width="3"/>` : ''}${txt(x + r, y + r + 1, euro ? `${v / 100} €` : `${v} c`, { taille: euro ? 13 : 11, gras: true, c: '#2b2118' })}`;
+      x += 2 * r + 10; hLigne = Math.max(hLigne, 2 * r);
+    }
+  });
+  return svgArdoise(W + 14, y + hLigne + 16, s, 'Des billets et des pièces');
+}
+
+/* --- un polygone avec la longueur de ses côtés --- */
+function figPolygone(P, longueurs, o = {}) {
+  const cx = P.reduce((t, p) => t + p[0], 0) / P.length, cy = P.reduce((t, p) => t + p[1], 0) / P.length;
+  let s = `<polygon points="${pts(P)}" fill="rgba(255,255,255,.06)" stroke="${CRAIE}" stroke-width="3.5" stroke-linejoin="round"/>`;
+  if (longueurs) P.forEach((A, i) => {
+    const B = P[(i + 1) % P.length], mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2;
+    const dx = mx - cx, dy = my - cy, l = Math.hypot(dx, dy) || 1;
+    if (longueurs[i] != null) s += txt(mx + (dx / l) * 22, my + (dy / l) * 16, longueurs[i], { taille: 16, gras: true, c: JAUNE });
+  });
+  (o.droits || []).forEach((k) => { s += marqueDroit(P[(k + P.length - 1) % P.length], P[k], P[(k + 1) % P.length], 12, o.couleurDroit || CRAIE); });
+  return svgArdoise(o.w || 320, o.h || 240, s, o.label || 'Une figure');
+}
+/* un triangle dont les côtés mesurent a, b, c (en cm), dessiné à l'échelle */
+function pointsTriangle(a, b, c, echelle) {
+  /* A en (0,0), B en (c,0), C trouvé par la loi des cosinus */
+  const x = (b * b + c * c - a * a) / (2 * c), y = Math.sqrt(Math.max(0, b * b - x * x));
+  return [[0, 0], [c * echelle, 0], [x * echelle, -y * echelle]];
+}
+function centre(P, W, H) {
+  const xs = P.map((p) => p[0]), ys = P.map((p) => p[1]);
+  const dx = (W - (Math.max(...xs) + Math.min(...xs))) / 2, dy = (H - (Math.max(...ys) + Math.min(...ys))) / 2;
+  return P.map(([x, y]) => [x + dx, y + dy]);
+}
+
+/* --- les solides, en perspective (les arêtes cachées en pointillés) --- */
+function figSolide(type) {
+  const cache = `stroke="${CRAIE}" stroke-width="2" stroke-dasharray="6 6" fill="none"`;
+  const vu = `stroke="${CRAIE}" stroke-width="3.5" fill="rgba(255,255,255,.07)" stroke-linejoin="round"`;
+  let s = '';
+  if (type === 'cube' || type === 'pave') {
+    const w = type === 'cube' ? 110 : 170, h = 110, p = type === 'cube' ? 110 : 70, dx = p * 0.45, dy = p * 0.4;
+    const x0 = 160 - (w + dx) / 2, y0 = 70 + (110 - h) / 2 + dy / 2 - 20;
+    const A = [x0, y0 + dy], B = [x0 + w, y0 + dy], C = [x0 + w, y0 + dy + h], D = [x0, y0 + dy + h];
+    const E = [x0 + dx, y0], F = [x0 + w + dx, y0], G = [x0 + w + dx, y0 + h], Hh = [x0 + dx, y0 + h];
+    s += `<path d="M${Hh} L${E} M${Hh} L${G} M${Hh} L${D}" ${cache}/>`;
+    s += `<polygon points="${pts([A, B, C, D])}" ${vu}/><polygon points="${pts([A, E, F, B])}" ${vu}/><polygon points="${pts([B, F, G, C])}" ${vu}/>`;
+  } else if (type === 'boule') {
+    s += `<circle cx="160" cy="110" r="80" ${vu}/><path d="M80 110 A80 24 0 0 0 240 110" stroke="${CRAIE}" stroke-width="2.5" fill="none"/><path d="M80 110 A80 24 0 0 1 240 110" ${cache}/>`;
+    s += `<ellipse cx="128" cy="78" rx="18" ry="10" fill="rgba(255,255,255,.25)" transform="rotate(-30 128 78)"/>`;
+  } else if (type === 'cylindre') {
+    s += `<path d="M95 50 L95 170 A65 20 0 0 0 225 170 L225 50" ${vu}/><ellipse cx="160" cy="50" rx="65" ry="20" ${vu}/><path d="M95 170 A65 20 0 0 1 225 170" ${cache}/>`;
+  } else if (type === 'cone') {
+    s += `<path d="M160 30 L92 170 A68 20 0 0 0 228 170 Z" ${vu}/><path d="M92 170 A68 20 0 0 1 228 170" ${cache}/>`;
+  } else if (type === 'pyramide') {
+    const S = [160, 28], A = [90, 175], B = [205, 185], C = [240, 150], D = [125, 140];
+    s += `<path d="M${D} L${A} M${D} L${C} M${D} L${S}" ${cache}/>`;
+    s += `<polygon points="${pts([S, A, B])}" ${vu}/><polygon points="${pts([S, B, C])}" ${vu}/>`;
+  }
+  return svgArdoise(320, 220, s, 'Un solide');
+}
+
+/* --- un angle : deux demi-droites de même origine ; avec l'équerre en pointillés pour la correction --- */
+function figAngle(deg, rot, avecEquerre) {
+  const O = [130, 165], L = 150;
+  const bout = (a) => [O[0] + L * Math.cos((a * Math.PI) / 180), O[1] - L * Math.sin((a * Math.PI) / 180)];
+  const A = bout(rot), B = bout(rot + deg);
+  let s = `<path d="M${A[0]} ${A[1]} L${O[0]} ${O[1]} L${B[0]} ${B[1]}" fill="none" stroke="${CRAIE}" stroke-width="4" stroke-linecap="round"/>`;
+  const r = 30, a0 = (rot * Math.PI) / 180, a1 = ((rot + deg) * Math.PI) / 180;
+  s += `<path d="M${O[0] + r * Math.cos(a0)} ${O[1] - r * Math.sin(a0)} A${r} ${r} 0 0 0 ${O[0] + r * Math.cos(a1)} ${O[1] - r * Math.sin(a1)}" fill="none" stroke="${JAUNE}" stroke-width="3"/>`;
+  s += `<circle cx="${O[0]}" cy="${O[1]}" r="4" fill="${CRAIE}"/>`;
+  if (avecEquerre) {
+    const E1 = [O[0] + 95 * Math.cos(a0), O[1] - 95 * Math.sin(a0)], E2 = [O[0] + 95 * Math.cos(a0 + Math.PI / 2), O[1] - 95 * Math.sin(a0 + Math.PI / 2)];
+    s += `<polygon points="${pts([O, E1, E2])}" fill="rgba(143,211,255,.18)" stroke="${BLEU}" stroke-width="2.5" stroke-dasharray="7 5"/>${marqueDroit(E1, O, E2, 14, BLEU)}`;
+  }
+  return svgArdoise(300, 200, s, 'Un angle');
+}
+
+/* --- le quadrillage : cases coloriées et axe en pointillés --- */
+function figQuadrillage(nc, nl, cases, o = {}) {
+  const t = Math.min(34, Math.floor(300 / nc)), W = nc * t + 2 * 30, H = nl * t + 2 * 30, x0 = 30, y0 = 24;
+  let s = '';
+  for (let i = 0; i <= nc; i += 1) s += `<line x1="${x0 + i * t}" y1="${y0}" x2="${x0 + i * t}" y2="${y0 + nl * t}" stroke="rgba(244,241,230,.35)" stroke-width="1.2"/>`;
+  for (let j = 0; j <= nl; j += 1) s += `<line x1="${x0}" y1="${y0 + j * t}" x2="${x0 + nc * t}" y2="${y0 + j * t}" stroke="rgba(244,241,230,.35)" stroke-width="1.2"/>`;
+  cases.forEach(([c, l, coul]) => { s += `<rect x="${x0 + c * t + 2}" y="${y0 + l * t + 2}" width="${t - 4}" height="${t - 4}" rx="3" fill="${coul || JAUNE}" fill-opacity=".8"/>`; });
+  (o.erreurs || []).forEach(([c, l]) => { s += `<rect x="${x0 + c * t + 1}" y="${y0 + l * t + 1}" width="${t - 2}" height="${t - 2}" rx="3" fill="none" stroke="${ROUGE}" stroke-width="3.5"/>`; });
+  if (o.axeV != null) s += `<line x1="${x0 + o.axeV * t}" y1="${y0 - 14}" x2="${x0 + o.axeV * t}" y2="${y0 + nl * t + 14}" stroke="${ROSE}" stroke-width="3.5" stroke-dasharray="9 6"/>`;
+  if (o.axeH != null) s += `<line x1="${x0 - 14}" y1="${y0 + o.axeH * t}" x2="${x0 + nc * t + 14}" y2="${y0 + o.axeH * t}" stroke="${ROSE}" stroke-width="3.5" stroke-dasharray="9 6"/>`;
+  if (o.reperes) {
+    for (let i = 0; i < nc; i += 1) s += txt(x0 + i * t + t / 2, y0 + nl * t + 15, 'ABCDEFGH'[i], { taille: 15, gras: true, c: JAUNE });
+    for (let j = 0; j < nl; j += 1) s += txt(x0 - 14, y0 + j * t + t / 2, nl - j, { taille: 15, gras: true, c: JAUNE });
+  }
+  (o.icones || []).forEach(([c, l, ic]) => { s += txt(x0 + c * t + t / 2, y0 + l * t + t / 2 + 1, ic, { taille: t * 0.62 }); });
+  (o.chemin || []).length > 1 && (s += `<polyline points="${o.chemin.map(([c, l]) => `${x0 + c * t + t / 2},${y0 + l * t + t / 2}`).join(' ')}" fill="none" stroke="${VERT}" stroke-width="3.5" stroke-dasharray="6 5" stroke-linecap="round"/>`);
+  return svgArdoise(W, H + 6, s, 'Un quadrillage');
+}
+
+/* --- le cercle : centre, rayon, diamètre --- */
+function figCercle(element, rot) {
+  const cx = 150, cy = 110, R = 85, a = (rot * Math.PI) / 180;
+  const P = [cx + R * Math.cos(a), cy - R * Math.sin(a)], Q = [cx - R * Math.cos(a), cy + R * Math.sin(a)];
+  let s = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="rgba(255,255,255,.05)" stroke="${CRAIE}" stroke-width="3.5"/>`;
+  if (element === 'rayon') s += `<line x1="${cx}" y1="${cy}" x2="${P[0]}" y2="${P[1]}" stroke="${JAUNE}" stroke-width="5" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="3" fill="${CRAIE}"/>`;
+  if (element === 'diametre') s += `<line x1="${Q[0]}" y1="${Q[1]}" x2="${P[0]}" y2="${P[1]}" stroke="${JAUNE}" stroke-width="5" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="3" fill="${CRAIE}"/>`;
+  if (element === 'centre') s += `<circle cx="${cx}" cy="${cy}" r="8" fill="${JAUNE}"/><path d="M${cx - 16} ${cy - 16} l-14 -14" stroke="${JAUNE}" stroke-width="3" stroke-linecap="round"/>`;
+  return svgArdoise(300, 220, s, 'Un cercle');
+}
+
+/* --- les instruments de géométrie (pour les choix) --- */
+const INSTRUMENTS = {
+  'la règle': `<svg class="mm-ico" viewBox="0 0 120 40"><rect x="4" y="10" width="112" height="22" rx="3" fill="#f2c94c" stroke="#8a6d1f" stroke-width="2"/>${[...Array(11)].map((_, i) => `<line x1="${10 + i * 10}" y1="10" x2="${10 + i * 10}" y2="${i % 5 ? 17 : 21}" stroke="#8a6d1f" stroke-width="1.5"/>`).join('')}</svg>`,
+  'l\'équerre': `<svg class="mm-ico" viewBox="0 0 60 60"><path d="M6 6 L6 54 L54 54 Z M14 24 L14 46 L36 46 Z" fill="#8fd3ff" fill-rule="evenodd" stroke="#2c6f96" stroke-width="2" stroke-linejoin="round"/></svg>`,
+  'le compas': `<svg class="mm-ico" viewBox="0 0 60 60"><line x1="30" y1="10" x2="16" y2="54" stroke="#7f8a94" stroke-width="4" stroke-linecap="round"/><line x1="30" y1="10" x2="44" y2="54" stroke="#7f8a94" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="9" r="5" fill="#f2c94c" stroke="#8a6d1f" stroke-width="1.5"/></svg>`,
+};
+
+/* --- une petite opération posée, pour les explications --- */
+function opPosee(a, b, signe, res, retenues) {
+  const L = Math.max(String(a).length, String(b).length + 1, String(res).length);
+  const ligne = (s, pre = '') => `<tr><td class="op-signe">${pre}</td>${String(s).padStart(L, ' ').split('').map((c) => `<td>${c.trim()}</td>`).join('')}</tr>`;
+  const ret = retenues ? `<tr class="op-ret"><td></td>${retenues.padStart(L, ' ').split('').map((c) => `<td>${c.trim()}</td>`).join('')}</tr>` : '';
+  return `<table class="op-posee">${ret}${ligne(a)}${ligne(b, signe)}<tr class="op-trait"><td colspan="${L + 1}"></td></tr>${ligne(res)}</table>`;
+}
+/* --- le tableau des milliers, centaines, dizaines, unités --- */
+function tableauNum(x, surligne) {
+  const ch = String(x).padStart(4, '0').split(''), noms = ['milliers', 'centaines', 'dizaines', 'unités'];
+  const debut = String(x).length >= 4 ? 0 : 4 - String(x).length;
+  return `<table class="tab-num"><tr>${noms.slice(debut).map((n, i) => `<th class="${surligne === i + debut ? 'on' : ''}">${n}</th>`).join('')}</tr><tr>${ch.slice(debut).map((c, i) => `<td class="${surligne === i + debut ? 'on' : ''}">${c}</td>`).join('')}</tr></table>`;
+}
+
+/* ============================================================
+   MNEMOTEXTES : LE TIRAGE DES QUESTIONS
+   ============================================================ */
+const GEN = {};
+/* le trou dans une phrase */
+const T = '<span class="mm-trou">…</span>';
+
+/* --- Le tirage dans une banque ---
+   Chaque question de banque : { q: énoncé, r: bonne réponse, f: [mauvaises réponses], e: explication,
+   n: 0 (facile, 1re année du cycle) ou 1 (plus difficile, 2e année), v: phrase lue,
+   mot: true pour une réponse à écrire (dictée de mots), aussi: [autres graphies acceptées] }.
+   Au début de la partie on tire surtout des questions faciles, à la fin surtout des difficiles. */
+function genBanque(B, notion) {
+  /* la banque se souvient des questions qu'elle vient de poser, pour ne pas les reposer de sitôt */
+  let recents = [];
+  return (p) => {
+    const neuf = (L) => L.filter((x) => !recents.includes(x));
+    const faciles = B.filter((x) => !x.n), dures = B.filter((x) => x.n);
+    const voulu = p < 0.45 ? faciles : dures;
+    let L = neuf(voulu);
+    if (!L.length || Math.random() < 0.15) L = neuf(B);
+    if (!L.length) L = B;
+    const x = pick(L);
+    recents = [...recents, x].slice(-(B.length - 1));
+    return depuisBanque(x, notion);
+  };
+}
+function depuisBanque(x, notion) {
+  const base = { enonce: x.q, explication: x.e, oral: x.o, notion, voix: x.v, img: x.img, court: x.q.replace(/<[^>]+>/g, '').slice(0, 90) };
+  if (x.mot) return { ...base, saisie: { type: 'mot', bonnes: [x.r, ...(x.aussi || [])] }, dire: x.dire, rep: x.r };
+  if (typeof x.r === 'number') return { ...base, saisie: { type: 'nombre', bonne: x.r, unite: x.u, neg: x.r < 0, tol: x.tol }, rep: `${fmtN(x.r)}${x.u ? ` ${x.u}` : ''}` };
+  return { ...base, choix: shuffle([x.r, ...x.f]).map((v) => ({ v, html: v })), bonne: x.r, rep: x.r };
+}
+/* une partie avec des questions fabriquées (fonction) et des questions de banque, mélangées */
+function genMixte(B, notion, fab, part = 0.4) {
+  const g = genBanque(B, notion);
+  return (p) => (Math.random() >= part ? g(p) : fab(p));
+}
+/* comparer deux écritures : on ignore les espaces en trop, la majuscule du début et la forme de l'apostrophe,
+   mais pas les accents ni les lettres (c'est justement ce qu'on apprend) */
+const normMot = (s) => String(s || '').normalize('NFC').replace(/[’ʼ`´]/g, '\'').replace(/\s+/g, ' ').trim().replace(/^./, (c) => c.toLowerCase());
+/* ============================================================
+   MNEMOTEXTES — LES TEXTES À LIRE ET LEURS QUESTIONS
+   Domaine public (La Fontaine, Perrault, Daudet, Homère traduit par Leconte de Lisle, Molière, Hugo, Maupassant,
+   Rimbaud, Baudelaire, Zola), ou textes écrits pour l'application (signalés « texte écrit pour MNEMOTEXTES »).
+   Chaque question : [question, bonne réponse, [deux mauvaises réponses], explication].
+   ============================================================ */
+const MNEMO = 'texte écrit pour MNEMOTEXTES';
+const TEXTES = {
+  ce: [
+    { titre: 'Le Corbeau et le Renard', source: 'Jean de La Fontaine, <em>Fables</em>, 1668', vers: true, texte: `Maître Corbeau, sur un arbre perché,
+Tenait en son bec un fromage.
+Maître Renard, par l'odeur alléché,
+Lui tint à peu près ce langage :
+« Hé ! bonjour, Monsieur du Corbeau.
+Que vous êtes joli ! que vous me semblez beau !
+Sans mentir, si votre ramage
+Se rapporte à votre plumage,
+Vous êtes le Phénix des hôtes de ces bois. »
+À ces mots le Corbeau ne se sent pas de joie ;
+Et pour montrer sa belle voix,
+Il ouvre un large bec, laisse tomber sa proie.
+Le Renard s'en saisit, et dit : « Mon bon Monsieur,
+Apprenez que tout flatteur
+Vit aux dépens de celui qui l'écoute :
+Cette leçon vaut bien un fromage, sans doute. »
+Le Corbeau, honteux et confus,
+Jura, mais un peu tard, qu'on ne l'y prendrait plus.`, q: [
+      ['Que tient le Corbeau dans son bec ?', 'un fromage', ['une galette', 'un morceau de pain'], 'Le deuxième vers le dit : il « tenait en son bec <strong>un fromage</strong> ».'],
+      ['Pourquoi le Renard fait-il des compliments au Corbeau ?', 'pour lui prendre son fromage', ['parce qu\'il le trouve vraiment beau', 'pour devenir son ami'], 'Le Renard est « par l\'odeur alléché » : il veut le fromage. Ses compliments sont un piège : il flatte le Corbeau <strong>pour lui prendre son fromage</strong>.'],
+      ['Que se passe-t-il quand le Corbeau ouvre son bec pour chanter ?', 'il laisse tomber le fromage', ['il chante très bien', 'il s\'envole'], 'Il « ouvre un large bec, <strong>laisse tomber sa proie</strong> » : le fromage tombe, et le Renard s\'en saisit.'],
+      ['Que veut dire « tout flatteur vit aux dépens de celui qui l\'écoute » ?', 'celui qui fait des compliments en profite', ['il faut toujours écouter les compliments', 'les flatteurs sont pauvres'], 'C\'est la <strong>morale</strong> : celui qui fait de faux compliments <strong>en profite</strong>, aux dépens de celui qui le croit.'],
+      ['À la fin, comment se sent le Corbeau ?', 'honteux', ['fier', 'content'], 'Le Corbeau est « <strong>honteux</strong> et confus » : il a compris qu\'il s\'est fait avoir.'],
+      ['Quel est le genre de ce texte ?', 'une fable', ['un conte', 'un documentaire'], 'Des animaux qui parlent, une petite histoire, et une leçon, la morale : c\'est une <strong>fable</strong>.'],
+    ] },
+    { titre: 'Le secret de Lou', source: MNEMO, texte: `Ce matin-là, Lou se réveilla très tôt. Dehors, il neigeait. Elle enfila ses bottes rouges et courut dans le jardin. Près du vieux pommier, elle découvrit de petites traces dans la neige. « Qui est passé par ici ? » se demanda-t-elle. Elle suivit les traces jusqu'à la cabane du jardin. Là, blotti dans un panier, un chaton tout gris tremblait de froid. Lou le prit dans ses bras et le ramena à la maison. Depuis ce jour, Flocon ne la quitte plus.`, q: [
+      ['À quel moment de l\'année se passe l\'histoire ?', 'en hiver', ['en été', 'au printemps'], 'Il <strong>neige</strong> et le chaton tremble de froid : nous sommes <strong>en hiver</strong>. Le texte ne le dit pas, mais les indices le montrent.'],
+      ['Où Lou découvre-t-elle les traces ?', 'près du vieux pommier', ['devant la maison', 'dans la cabane'], 'Le texte le dit : « <strong>Près du vieux pommier</strong>, elle découvrit de petites traces dans la neige. »'],
+      ['Qui a laissé les traces dans la neige ?', 'un chaton', ['un renard', 'un oiseau'], 'Les traces mènent à la cabane, où Lou trouve <strong>un chaton</strong> tout gris.'],
+      ['Pourquoi le chaton tremble-t-il ?', 'parce qu\'il a froid', ['parce qu\'il a peur de Lou', 'parce qu\'il a faim'], 'Le texte le dit : il « tremblait <strong>de froid</strong> ».'],
+      ['Qui est Flocon ?', 'le chaton', ['le chien de Lou', 'le frère de Lou'], 'À la fin, <strong>Flocon</strong>, c\'est le nom donné <strong>au chaton</strong> : il ne quitte plus Lou.'],
+      ['Pourquoi le chaton s\'appelle-t-il Flocon ?', 'parce que Lou l\'a trouvé dans la neige', ['parce qu\'il est tout blanc', 'parce qu\'il aime le froid'], 'Lou l\'a <strong>trouvé un jour de neige</strong> : un flocon, c\'est un petit morceau de neige. (Le chaton est gris, pas blanc !)'],
+    ] },
+    { titre: 'Le Petit Chaperon rouge (le début)', source: 'Charles Perrault, <em>Contes</em>, 1697', texte: `Il était une fois une petite fille de Village, la plus jolie qu'on eût su voir ; sa mère en était folle, et sa mère-grand plus folle encore. Cette bonne femme lui fit faire un petit chaperon rouge, qui lui seyait si bien, que partout on l'appelait le Petit Chaperon rouge. Un jour, sa mère, ayant cuit et fait des galettes, lui dit : « Va voir comment se porte ta mère-grand, car on m'a dit qu'elle était malade. Porte-lui une galette et ce petit pot de beurre. » Le petit Chaperon rouge partit aussitôt pour aller chez sa mère-grand, qui demeurait dans un autre Village.`, q: [
+      ['Pourquoi appelle-t-on la petite fille « le Petit Chaperon rouge » ?', 'parce qu\'elle porte un petit chaperon rouge', ['parce qu\'elle a les cheveux roux', 'parce qu\'elle aime les fraises'], 'Sa mère-grand lui a fait faire <strong>un petit chaperon rouge</strong>, une sorte de capuche, qui lui va si bien qu\'on l\'appelle ainsi.'],
+      ['Que veut dire « mère-grand » ?', 'grand-mère', ['grande sœur', 'marraine'], 'C\'est l\'ancienne façon de dire <strong>grand-mère</strong> : ce conte a plus de trois cents ans.'],
+      ['Pourquoi sa mère l\'envoie-t-elle chez sa mère-grand ?', 'parce que la mère-grand est malade', ['pour qu\'elle apprenne à cuisiner', 'parce que c\'est son anniversaire'], 'La mère dit : « on m\'a dit qu\'elle <strong>était malade</strong> ».'],
+      ['Que doit porter le Petit Chaperon rouge ?', 'une galette et un petit pot de beurre', ['un panier de fraises', 'un bouquet de fleurs'], '« Porte-lui <strong>une galette et ce petit pot de beurre</strong>. »'],
+      ['Quels mots montrent que c\'est un conte ?', '« Il était une fois »', ['« Un jour, sa mère »', '« dans un autre Village »'], '<strong>« Il était une fois »</strong> : c\'est la formule qui ouvre les contes.'],
+      ['Où habite la mère-grand ?', 'dans un autre village', ['dans la même maison', 'dans un château'], 'Elle « demeurait <strong>dans un autre Village</strong> » : demeurer veut dire habiter.'],
+    ] },
+    { titre: 'Le hérisson', source: MNEMO, texte: `Le hérisson est un petit mammifère. Son dos est couvert de piquants : il en a environ six mille ! Quand il a peur, il se roule en boule. Le hérisson chasse la nuit : il mange des insectes, des limaces et des vers de terre. En hiver, quand il fait froid et qu'il n'y a plus d'insectes, il s'endort dans un nid de feuilles : il hiberne jusqu'au printemps.`, q: [
+      ['Combien de piquants le hérisson a-t-il, environ ?', 'six mille', ['six cents', 'soixante'], 'Le texte le dit : « il en a environ <strong>six mille</strong> ! »'],
+      ['Que fait le hérisson quand il a peur ?', 'il se roule en boule', ['il s\'enfuit très vite', 'il creuse un trou'], '« Quand il a peur, <strong>il se roule en boule</strong> » : ses piquants le protègent.'],
+      ['Quand le hérisson chasse-t-il ?', 'la nuit', ['le matin', 'à midi'], '« Le hérisson chasse <strong>la nuit</strong>. »'],
+      ['Que veut dire « il hiberne » ?', 'il dort tout l\'hiver', ['il part dans un pays chaud', 'il change de couleur'], 'Hiberner, c\'est <strong>dormir tout l\'hiver</strong>, jusqu\'au printemps, quand il n\'y a plus rien à manger.'],
+      ['Ce texte est-il une histoire inventée ?', 'non, il explique le vrai monde', ['oui, c\'est un conte', 'oui, c\'est une fable'], 'Il n\'y a pas de personnage ni d\'histoire : le texte <strong>explique</strong> comment vit le hérisson. C\'est un <strong>documentaire</strong>.'],
+    ] },
+  ],
+  cm: [
+    { titre: 'La Chèvre de monsieur Seguin (le début)', source: 'Alphonse Daudet, <em>Lettres de mon moulin</em>, 1869', texte: `M. Seguin n'avait jamais eu de bonheur avec ses chèvres. Il les perdait toutes de la même façon : un beau matin, elles cassaient leur corde, s'en allaient dans la montagne, et là-haut le loup les mangeait. Ni les caresses de leur maître, ni la peur du loup, rien ne les retenait. C'étaient, paraît-il, des chèvres indépendantes, voulant à tout prix le grand air et la liberté.`, q: [
+      ['Que veut dire « n\'avait jamais eu de bonheur avec ses chèvres » ?', 'il n\'avait jamais eu de chance avec elles', ['il n\'aimait pas ses chèvres', 'ses chèvres étaient tristes'], 'Ici, « bonheur » veut dire <strong>chance</strong> : toutes ses chèvres finissaient mal.'],
+      ['Que finissait-il par arriver à chaque chèvre ?', 'le loup la mangeait dans la montagne', ['elle tombait malade', 'elle revenait le soir'], 'Elles cassaient leur corde, partaient dans la montagne, et « là-haut <strong>le loup les mangeait</strong> ».'],
+      ['Pourquoi les chèvres partaient-elles ?', 'elles voulaient la liberté', ['elles avaient faim', 'leur maître était méchant'], 'Elles voulaient « à tout prix le grand air et <strong>la liberté</strong> », malgré les caresses de leur maître.'],
+      ['Que peut-on deviner pour la prochaine chèvre de M. Seguin ?', 'elle risque de partir à son tour', ['elle restera toujours dans l\'enclos', 'elle mangera le loup'], 'C\'est une <strong>inférence</strong> : toutes les chèvres sont parties de la même façon ; le lecteur devine que la suivante risque d\'en faire autant.'],
+      ['Que montrent les mots « paraît-il » ?', 'le narrateur rapporte ce qu\'on dit', ['le narrateur a vu les chèvres', 'c\'est M. Seguin qui parle'], 'Avec « <strong>paraît-il</strong> », le narrateur rapporte ce qu\'on raconte, sans l\'affirmer lui-même.'],
+    ] },
+    { titre: 'La tempête', source: MNEMO, texte: `Le vent se leva d'un coup. En quelques minutes, le ciel devint noir comme de l'encre et les vagues grossirent. Je m'agrippai au mât de toutes mes forces. Le capitaine hurlait des ordres que personne n'entendait. Soudain, une vague énorme balaya le pont et emporta notre dernier canot. Je fermai les yeux. Quand je les rouvris, la mer s'était calmée, et, au loin, une ligne verte se dessinait : une île.`, q: [
+      ['Qui raconte cette histoire ?', 'un personnage qui était sur le bateau', ['le capitaine', 'un narrateur qui n\'est pas dans l\'histoire'], 'Le narrateur dit « <strong>je</strong> » : il était sur le bateau, il participe à l\'histoire. C\'est un récit à la première personne.'],
+      ['Que ressent le narrateur pendant la tempête ?', 'de la peur', ['de la joie', 'de l\'ennui'], 'Il ne le dit pas, mais on le devine : il s\'<strong>agrippe</strong> au mât et <strong>ferme les yeux</strong>. C\'est une inférence.'],
+      ['Quel mot annonce un événement brusque ?', 'soudain', ['quand', 'au loin'], '<strong>Soudain</strong> annonce un événement brusque et inattendu : la vague énorme.'],
+      ['« Le ciel devint noir comme de l\'encre » : de quoi s\'agit-il ?', 'une comparaison', ['une morale', 'une réplique'], 'Le ciel est comparé à l\'encre avec le mot « <strong>comme</strong> » : c\'est une <strong>comparaison</strong>, qui aide à voir.'],
+      ['Que découvre le narrateur à la fin ?', 'une île', ['un autre bateau', 'le port'], '« Au loin, une ligne verte se dessinait : <strong>une île</strong>. »'],
+      ['À quel genre appartient ce texte ?', 'un récit d\'aventure', ['un récit policier', 'une fable'], 'Un voyage, un danger, la découverte d\'une île : c\'est un <strong>récit d\'aventure</strong>.'],
+    ] },
+    { titre: 'Le Loup et l\'Agneau (le début)', source: 'Jean de La Fontaine, <em>Fables</em>, 1668', vers: true, texte: `La raison du plus fort est toujours la meilleure :
+Nous l'allons montrer tout à l'heure.
+Un Agneau se désaltérait
+Dans le courant d'une onde pure.
+Un Loup survient à jeun, qui cherchait aventure,
+Et que la faim en ces lieux attirait.
+« Qui te rend si hardi de troubler mon breuvage ?
+Dit cet animal plein de rage :
+Tu seras châtié de ta témérité. »`, q: [
+      ['Où se trouve la morale de cette fable ?', 'au début', ['à la fin', 'il n\'y en a pas'], 'Ici, La Fontaine annonce la morale <strong>dès le premier vers</strong> : « La raison du plus fort est toujours la meilleure ».'],
+      ['Que fait l\'Agneau ?', 'il boit dans un ruisseau', ['il dort dans un pré', 'il cherche sa mère'], '« Se désaltérer », c\'est <strong>boire</strong> pour calmer sa soif ; « une onde pure », c\'est une eau claire.'],
+      ['Que veut dire « à jeun » ?', 'qui n\'a pas mangé', ['qui est très jeune', 'qui est fatigué'], 'Être <strong>à jeun</strong>, c\'est n\'avoir rien mangé : le Loup a faim.'],
+      ['Pourquoi le Loup accuse-t-il l\'Agneau ?', 'pour avoir un prétexte pour le manger', ['parce que l\'Agneau a vraiment sali l\'eau', 'pour lui faire peur et s\'en aller'], 'Le Loup a faim : son accusation est un <strong>prétexte</strong>. C\'est ce que dit la morale : le plus fort trouve toujours une « raison ».'],
+      ['Que veut dire la morale ?', 'le plus fort impose sa loi, même injuste', ['le plus fort a toujours raison, c\'est juste', 'il faut être fort pour gagner'], 'La Fontaine dénonce l\'injustice : <strong>le plus fort impose sa loi</strong>, même quand il a tort.'],
+    ] },
+    { titre: 'Le voleur de tarte', source: MNEMO, texte: `Quand le commissaire Bastide entra dans la cuisine, la fenêtre était grande ouverte et la tarte aux pommes avait disparu. Sur le rebord, il remarqua de la farine et une petite plume grise. Dans le jardin, des empreintes menaient jusqu'au poulailler. Le commissaire sourit : « Inutile de chercher plus loin, dit-il. Notre voleur a des ailes ! »`, q: [
+      ['Quels indices le commissaire trouve-t-il ?', 'de la farine, une plume grise et des empreintes', ['un gant et une lettre', 'des miettes sur la table'], 'Il remarque <strong>de la farine</strong> et <strong>une plume grise</strong> sur le rebord, puis <strong>des empreintes</strong> jusqu\'au poulailler.'],
+      ['Qui est le voleur ?', 'un oiseau du poulailler', ['le cuisinier', 'un enfant de la maison'], 'Une plume, des empreintes vers le poulailler, « un voleur qui a des ailes » : c\'est <strong>une poule ou un oiseau du poulailler</strong>. Le texte ne le dit pas : il faut le déduire des indices.'],
+      ['À quel genre appartient ce texte ?', 'un récit policier', ['un conte', 'un mythe'], 'Un commissaire, un vol, des indices, une enquête : c\'est un <strong>récit policier</strong>.'],
+      ['Quel est le registre de ce texte ?', 'comique', ['tragique', 'pathétique'], 'La fin fait sourire : le voleur est un oiseau ! Le registre est <strong>comique</strong>. Un récit policier (genre) n\'est pas toujours dramatique.'],
+      ['Que désigne « le rebord » ?', 'le bord de la fenêtre', ['le bord de la tarte', 'le bord du jardin'], 'C\'est le <strong>rebord de la fenêtre</strong> grande ouverte, par où le voleur est passé.'],
+    ] },
+  ],
+  65: [
+    { titre: 'L\'Odyssée (le début)', source: 'Homère, <em>L\'Odyssée</em>, traduction de Leconte de Lisle, 1867', texte: `Dis-moi, Muse, cet homme subtil qui erra si longtemps, après qu'il eut renversé la citadelle sacrée de Troie. Et il vit les cités de peuples nombreux, et il connut leur esprit ; et, dans son cœur, il endura beaucoup de maux, sur la mer, pour sa propre vie et le retour de ses compagnons.`, q: [
+      ['Qui est « cet homme subtil » ?', 'Ulysse', ['Achille', 'Hercule'], 'C\'est <strong>Ulysse</strong>, le héros de l\'Odyssée, célèbre pour sa ruse (le cheval de Troie).'],
+      ['À qui s\'adresse le poète ?', 'à la Muse', ['à Ulysse', 'aux dieux de l\'Olympe'], '« Dis-moi, <strong>Muse</strong> » : le poète demande à la Muse, déesse de l\'inspiration, de l\'aider à chanter le héros.'],
+      ['Que veut dire « subtil » ici ?', 'rusé, ingénieux', ['très fort', 'très beau'], 'Ulysse est <strong>rusé</strong> : c\'est son intelligence, plus que sa force, qui le sauve.'],
+      ['Quelle ville Ulysse a-t-il renversée ?', 'Troie', ['Athènes', 'Rome'], 'Ulysse a pris la citadelle de <strong>Troie</strong> grâce à la ruse du cheval de bois.'],
+      ['Quel est le registre de ce début ?', 'épique', ['comique', 'lyrique'], 'Le texte grandit les exploits et les souffrances d\'un héros : c\'est le registre <strong>épique</strong>.'],
+      ['À quel genre appartient l\'Odyssée ?', 'l\'épopée', ['le roman policier', 'la fable'], 'Un long poème qui chante les exploits d\'un héros et l\'intervention des dieux : c\'est une <strong>épopée</strong>.'],
+    ] },
+    { titre: 'L\'Avare (acte IV, scène 7)', source: 'Molière, <em>L\'Avare</em>, 1668', texte: `HARPAGON. <em>(Il crie au voleur dès le jardin, et vient sans chapeau.)</em> Au voleur ! au voleur ! à l'assassin ! au meurtrier ! Justice, juste Ciel ! je suis perdu, je suis assassiné, on m'a coupé la gorge, on m'a dérobé mon argent. Qui peut-ce être ? Qu'est-il devenu ? Où est-il ? Où se cache-t-il ? Que ferai-je pour le trouver ? Où courir ? Où ne pas courir ?`, q: [
+      ['Qu\'a-t-on volé à Harpagon ?', 'son argent', ['son chapeau', 'sa maison'], '« On m\'a dérobé <strong>mon argent</strong> » : sa cassette pleine d\'or.'],
+      ['Harpagon a-t-il vraiment été assassiné ?', 'non, il exagère', ['oui, il est blessé', 'on ne le sait pas'], 'Il <strong>exagère</strong> : perdre son argent, pour cet avare, c\'est comme mourir. C\'est une hyperbole, qui fait rire.'],
+      ['Comment appelle-t-on la phrase en italique entre parenthèses ?', 'une didascalie', ['une réplique', 'un aparté'], 'C\'est une <strong>didascalie</strong> : une indication pour l\'acteur, qui n\'est pas dite sur scène.'],
+      ['Harpagon est seul en scène et parle longtemps : c\'est…', 'un monologue', ['un dialogue', 'un aparté'], 'Un personnage seul qui parle, c\'est un <strong>monologue</strong>.'],
+      ['Quel est le registre de cette scène ?', 'comique', ['tragique', 'épique'], 'Les exagérations et les questions qui s\'enchaînent font rire : le registre est <strong>comique</strong>. L\'Avare est une comédie.'],
+    ] },
+    { titre: 'Demain, dès l\'aube', source: 'Victor Hugo, <em>Les Contemplations</em>, 1856', vers: true, texte: `Demain, dès l'aube, à l'heure où blanchit la campagne,
+Je partirai. Vois-tu, je sais que tu m'attends.
+J'irai par la forêt, j'irai par la montagne.
+Je ne puis demeurer loin de toi plus longtemps.
+
+Je marcherai les yeux fixés sur mes pensées,
+Sans rien voir au dehors, sans entendre aucun bruit,
+Seul, inconnu, le dos courbé, les mains croisées,
+Triste, et le jour pour moi sera comme la nuit.
+
+Je ne regarderai ni l'or du soir qui tombe,
+Ni les voiles au loin descendant vers Harfleur,
+Et quand j'arriverai, je mettrai sur ta tombe
+Un bouquet de houx vert et de bruyère en fleur.`, q: [
+      ['Où va le poète, à la fin ?', 'sur une tombe', ['à un rendez-vous d\'amour', 'au bord de la mer'], 'Le dernier vers révèle tout : « je mettrai <strong>sur ta tombe</strong> ». Hugo va sur la tombe de sa fille Léopoldine, morte noyée.'],
+      ['Pourquoi le lecteur est-il surpris à la fin ?', 'on croyait à un rendez-vous, c\'est un deuil', ['le poète change d\'avis', 'il fait nuit'], '« Je sais que tu m\'attends » fait penser à un rendez-vous : la chute révèle que <strong>la personne est morte</strong>.'],
+      ['Quel est le registre de ce poème ?', 'lyrique', ['comique', 'épique'], 'Le poète dit « je » et exprime ses sentiments, son chagrin : c\'est le registre <strong>lyrique</strong>.'],
+      ['« Le jour pour moi sera comme la nuit » : de quoi s\'agit-il ?', 'une comparaison', ['une didascalie', 'une morale'], 'Avec « <strong>comme</strong> », le jour est comparé à la nuit : le chagrin assombrit tout.'],
+      ['Combien de syllabes ont les vers de ce poème ?', 'douze : ce sont des alexandrins', ['huit : des octosyllabes', 'dix : des décasyllabes'], 'De-main-dès-l\'au-be-à-l\'heu-re-où-blan-chit-la-cam-pa(gne) : <strong>douze</strong> syllabes. Un vers de douze syllabes est un <strong>alexandrin</strong>.'],
+    ] },
+    { titre: 'Le Renard et la Cigogne (le début)', source: 'Jean de La Fontaine, <em>Fables</em>, 1668', vers: true, texte: `Compère le Renard se mit un jour en frais,
+Et retint à dîner commère la Cigogne.
+Le régal fut petit, et sans beaucoup d'apprêts :
+Le galand pour toute besogne
+Avait un brouet clair ; il vivait chichement.
+Ce brouet fut par lui servi sur une assiette :
+La Cigogne au long bec n'en put attraper miette ;
+Et le drôle eut lapé le tout en un moment.`, q: [
+      ['Pourquoi la Cigogne ne peut-elle rien manger ?', 'la soupe est servie dans une assiette plate', ['elle n\'a pas faim', 'le Renard a tout mangé avant elle'], 'Avec son <strong>long bec</strong>, la Cigogne ne peut rien attraper dans <strong>une assiette plate</strong> : c\'est le piège du Renard.'],
+      ['Que veut dire « il vivait chichement » ?', 'il dépensait le moins possible', ['il vivait heureux', 'il vivait seul'], 'Vivre <strong>chichement</strong>, c\'est dépenser très peu, par avarice.'],
+      ['Qui est « le drôle » à la fin ?', 'le Renard', ['la Cigogne', 'le brouet'], '« <strong>Le drôle</strong> », ici, c\'est le coquin : <strong>le Renard</strong>, qui lape tout.'],
+      ['Que va faire la Cigogne, dans la suite de la fable ?', 'rendre la pareille au Renard', ['pardonner et oublier', 'manger le Renard'], 'La Cigogne invitera le Renard et servira le repas dans un vase au long col : il ne pourra rien manger. La morale : « <strong>Trompeurs, attendez-vous à la pareille</strong> ».'],
+      ['Quel est le registre de ce début ?', 'comique', ['pathétique', 'tragique'], 'Le Renard radin et la Cigogne qui n\'attrape « miette » font sourire : le registre est <strong>comique</strong>.'],
+    ] },
+  ],
+  43: [
+    { titre: 'Le Horla (le début)', source: 'Guy de Maupassant, <em>Le Horla</em>, 1887', texte: `8 mai. — Quelle journée admirable ! J'ai passé toute la matinée étendu sur l'herbe, devant ma maison, sous l'énorme platane qui la couvre, l'abrite et l'ombrage tout entière. J'aime ce pays, et j'aime y vivre parce que j'y ai mes racines, ces profondes et délicates racines, qui attachent un homme à la terre où sont nés et morts ses aïeux.`, q: [
+      ['Sous quelle forme ce récit est-il écrit ?', 'un journal intime', ['une lettre', 'une pièce de théâtre'], 'Une date (« 8 mai »), un « je » qui note ses impressions du jour : c\'est un <strong>journal intime</strong>.'],
+      ['Que veut dire « aïeux » ?', 'ancêtres', ['voisins', 'enfants'], 'Les <strong>aïeux</strong>, ce sont les ancêtres : les parents, grands-parents et ceux d\'avant.'],
+      ['« J\'y ai mes racines » : comment comprendre ce mot ?', 'au sens figuré : ce qui l\'attache à son pays', ['au sens propre : des racines d\'arbre', 'comme une maladie'], 'C\'est une <strong>métaphore</strong> : comme un arbre, l\'homme est attaché à la terre de sa famille.'],
+      ['Quel est le registre de ce début ?', 'lyrique, heureux', ['tragique', 'polémique'], 'Le narrateur exprime son bonheur et son amour du pays : registre <strong>lyrique</strong>. La suite va basculer dans l\'angoisse.'],
+      ['Le Horla est une nouvelle fantastique : qu\'est-ce que cela veut dire ?', 'le narrateur hésite entre folie et surnaturel', ['il y a des fées et des magiciens', 'tout est inventé pour faire rire'], 'Dans le <strong>fantastique</strong>, le personnage (et le lecteur) hésite : est-il fou, ou un être invisible existe-t-il vraiment ? Ce n\'est pas le merveilleux des contes.'],
+    ] },
+    { titre: 'Le Dormeur du val', source: 'Arthur Rimbaud, 1870', vers: true, texte: `C'est un trou de verdure où chante une rivière
+Accrochant follement aux herbes des haillons
+D'argent ; où le soleil, de la montagne fière,
+Luit : c'est un petit val qui mousse de rayons.
+
+Un soldat jeune, bouche ouverte, tête nue,
+Et la nuque baignant dans le frais cresson bleu,
+Dort ; il est étendu dans l'herbe, sous la nue,
+Pâle dans son lit vert où la lumière pleut.
+
+Les pieds dans les glaïeuls, il dort. Souriant comme
+Sourirait un enfant malade, il fait un somme :
+Nature, berce-le chaudement : il a froid.
+
+Les parfums ne font pas frissonner sa narine ;
+Il dort dans le soleil, la main sur sa poitrine
+Tranquille. Il a deux trous rouges au côté droit.`, q: [
+      ['Que comprend-on au dernier vers ?', 'le soldat est mort', ['le soldat se réveille', 'le soldat est blessé mais vivant'], '« Deux trous rouges au côté droit » : deux balles. Le soldat ne dort pas, <strong>il est mort</strong>. C\'est la chute du poème.'],
+      ['Quelle est la forme de ce poème ?', 'un sonnet', ['une fable', 'une ballade'], 'Deux strophes de quatre vers (quatrains), puis deux de trois vers (tercets) : c\'est un <strong>sonnet</strong>.'],
+      ['« Où chante une rivière » : quelle figure de style ?', 'une personnification', ['une comparaison', 'une hyperbole'], 'La rivière « chante » comme une personne : c\'est une <strong>personnification</strong>.'],
+      ['Quels indices annoncent la fin, avant le dernier vers ?', '« pâle », « enfant malade », « il a froid »', ['« trou de verdure », « rivière »', '« soleil », « rayons »'], 'Il est <strong>pâle</strong>, sourit comme un <strong>enfant malade</strong>, <strong>a froid</strong> en plein soleil : le lecteur attentif devine.'],
+      ['Que dénonce Rimbaud dans ce poème ?', 'la guerre, qui tue les jeunes gens', ['la pollution des rivières', 'la paresse des soldats'], 'Écrit pendant la guerre de 1870, le poème oppose la nature pleine de vie à ce jeune soldat mort : il <strong>dénonce la guerre</strong>.'],
+    ] },
+    { titre: 'Germinal (le début)', source: 'Émile Zola, <em>Germinal</em>, 1885', texte: `Dans la plaine rase, sous la nuit sans étoiles, d'une obscurité et d'une épaisseur d'encre, un homme suivait seul la grande route de Marchiennes à Montsou, dix kilomètres de pavé coupant tout droit, à travers les champs de betteraves.`, q: [
+      ['Quelle impression laisse ce début ?', 'une impression de noirceur et de solitude', ['une impression de fête', 'une impression de chaleur'], 'La nuit « sans étoiles », l\'obscurité « d\'encre », l\'homme « seul » : tout est <strong>noir et désolé</strong>.'],
+      ['« Une obscurité et une épaisseur d\'encre » : quelle figure ?', 'une métaphore', ['une personnification', 'une antithèse'], 'La nuit est assimilée à de l\'encre, sans « comme » : c\'est une <strong>métaphore</strong>.'],
+      ['À quel mouvement appartient Germinal ?', 'le naturalisme, prolongement du réalisme', ['le romantisme', 'le surréalisme'], 'Zola est le chef du <strong>naturalisme</strong> : il montre la société, ici les mineurs, avec précision, comme un savant.'],
+      ['Pourquoi Zola donne-t-il des noms de lieux et des distances précises ?', 'pour faire vrai, comme dans la réalité', ['pour rendre le texte comique', 'pour faire peur au lecteur'], 'Les détails précis (Marchiennes, Montsou, dix kilomètres) donnent un <strong>effet de réel</strong> : c\'est la marque du réalisme.'],
+    ] },
+    { titre: 'L\'Albatros', source: 'Charles Baudelaire, <em>Les Fleurs du mal</em>, 1861', vers: true, texte: `Souvent, pour s'amuser, les hommes d'équipage
+Prennent des albatros, vastes oiseaux des mers,
+Qui suivent, indolents compagnons de voyage,
+Le navire glissant sur les gouffres amers.
+
+À peine les ont-ils déposés sur les planches,
+Que ces rois de l'azur, maladroits et honteux,
+Laissent piteusement leurs grandes ailes blanches
+Comme des avirons traîner à côté d'eux.
+
+Le Poète est semblable au prince des nuées
+Qui hante la tempête et se rit de l'archer ;
+Exilé sur le sol au milieu des huées,
+Ses ailes de géant l'empêchent de marcher.`, q: [
+      ['« Ces rois de l\'azur » : quelle figure de style ?', 'une métaphore', ['une comparaison', 'une hyperbole'], 'Les albatros sont appelés « rois de l\'azur », sans outil de comparaison : c\'est une <strong>métaphore</strong>, qui dit leur majesté dans le ciel.'],
+      ['« Comme des avirons » : quelle figure de style ?', 'une comparaison', ['une métaphore', 'une personnification'], 'Avec « <strong>comme</strong> », les ailes sont comparées à des rames : c\'est une <strong>comparaison</strong>.'],
+      ['À qui le poète est-il comparé ?', 'à l\'albatros', ['aux marins', 'à l\'archer'], '« Le Poète est semblable au prince des nuées » : comme l\'<strong>albatros</strong>, il est magnifique dans le ciel de la poésie, mais maladroit parmi les hommes.'],
+      ['Quel contraste le poème met-il en valeur ?', 'la grandeur dans le ciel, la maladresse sur le pont', ['le jour et la nuit', 'l\'été et l\'hiver'], 'Rois de l\'azur, mais « maladroits et honteux » sur les planches : c\'est une <strong>antithèse</strong>.'],
+      ['Que représentent les marins qui se moquent ?', 'la foule qui ne comprend pas le poète', ['les amis du poète', 'les ennemis de l\'albatros dans la nature'], 'Les « huées » des marins, c\'est <strong>la foule</strong> qui se moque de ce qu\'elle ne comprend pas.'],
+    ] },
+  ],
+};
+/* ============================================================
+   MNEMOTEXTES — LIRE ET COMPRENDRE
+   Les fabricants de questions (GEN) : comprendre, genre, registre, reprises (CE), narrateur (CM),
+   théâtre (6e – 5e), figures de style (4e – 3e). Le niveau vient de l'exercice choisi (currentGame.niv).
+   Rappel : le GENRE = le contenu de l'histoire ; le REGISTRE = l'impression qu'elle laisse.
+   ============================================================ */
+const nivJeu = () => (typeof currentGame !== 'undefined' && currentGame && currentGame.niv) || 'ce';
+const capTx = (s) => String(s).charAt(0).toUpperCase() + String(s).slice(1);
+/* une question à choix : la bonne réponse et deux ou trois mauvaises */
+const qcm = (enonce, r, faux, e, o = {}) => ({ enonce, choix: shuffle([r, ...faux]).map((x) => ({ v: x, html: capTx(x) })), bonne: r, rep: r, explication: e, ...o });
+/* le texte, présenté comme une page (les vers gardent leurs retours à la ligne) */
+function txBloc(T) {
+  const corps = T.vers ? T.texte.split('\n').map((l) => (l.trim() ? `<span class="tx-vers">${l}</span>` : '<span class="tx-blanc"></span>')).join('') : T.texte.split('\n').map((p) => `<span class="tx-par">${p}</span>`).join('');
+  return `<div class="tx-texte${T.vers ? ' tx-poeme' : ''}"><p class="tx-titre">${T.titre}</p><div class="tx-corps">${corps}</div><p class="tx-source">${T.source}</p></div>`;
+}
+/* tire une question pas encore posée dans la partie (les doublons sont aussi évités par le moteur) */
+const piocher = (L) => pick(L);
+
+GEN.comprendre = () => {
+  const T = pick(TEXTES[nivJeu()]);
+  const [q, r, f, e] = pick(T.q);
+  return qcm(`${txBloc(T)}<p class="tx-question">${q}</p>`, r, f, e, { voix: q, notion: 'Comprendre un texte' });
+};
+
+/* ---------- LE GENRE : ce que raconte le texte ---------- */
+const GENRES = {
+  ce: { choix: ['un conte', 'une fable', 'un poème', 'un documentaire', 'une pièce de théâtre', 'une lettre'], items: [
+    ['Il était une fois une princesse qui vivait dans un château de glace. Une méchante fée lui jeta un sort : elle dormirait cent ans…', 'un conte', '« Il était une fois », une princesse, une fée, un sort : c\'est un <strong>conte</strong>, une histoire merveilleuse.'],
+    ['Un lièvre se moquait d\'une tortue : « Tu es si lente ! » La tortue le défia à la course… et gagna. Rien ne sert de courir ; il faut partir à point.', 'une fable', 'Des animaux qui parlent, une courte histoire et une leçon à la fin, la <strong>morale</strong> : c\'est une <strong>fable</strong>.'],
+    ['Le petit chat dort au soleil,<br>Il fait un rêve de merveille ;<br>Il voit des souris par milliers<br>Danser autour de l\'encrier.', 'un poème', 'Des lignes courtes, les <strong>vers</strong>, qui riment (soleil/merveille, milliers/encrier) : c\'est un <strong>poème</strong>.'],
+    ['Les abeilles vivent dans une ruche. Une seule reine pond les œufs ; les ouvrières fabriquent le miel avec le nectar des fleurs.', 'un documentaire', 'Pas d\'histoire inventée : le texte <strong>explique</strong> comment vivent les abeilles. C\'est un <strong>documentaire</strong>.'],
+    ['LE ROI. — Qui frappe à ma porte ?<br>LE BERGER, <em>en tremblant</em>. — C\'est moi, Majesté. J\'ai retrouvé votre couronne.', 'une pièce de théâtre', 'Des noms de personnages devant ce qu\'ils disent, une indication en italique pour l\'acteur : c\'est une <strong>pièce de théâtre</strong>, écrite pour être jouée.'],
+    ['Cher Papi,<br>Je suis bien arrivé à la mer. Hier, j\'ai pêché un crabe ! Je t\'embrasse très fort.<br>Ton petit-fils, Jules', 'une lettre', 'On écrit à quelqu\'un (« Cher Papi »), on donne des nouvelles, on signe à la fin : c\'est une <strong>lettre</strong>.'],
+    ['Il était une fois un ogre qui mangeait les petits enfants. Un jour, sept frères se perdirent dans la forêt et arrivèrent chez lui…', 'un conte', 'Un ogre, des enfants perdus dans la forêt, « Il était une fois » : c\'est un <strong>conte</strong>.'],
+    ['La Cigale, ayant chanté tout l\'été, se trouva fort dépourvue quand la bise fut venue…', 'une fable', 'C\'est le début d\'une <strong>fable</strong> de La Fontaine : des animaux, une petite histoire, et bientôt une morale.'],
+    ['Le loup gris vit en meute. Il peut parcourir plus de quarante kilomètres en une nuit pour chasser.', 'un documentaire', 'Le texte donne des informations vraies sur le loup : c\'est un <strong>documentaire</strong>. Dans un conte, le loup parlerait !'],
+    ['Il pleut sur la ville,<br>Il pleut sur les toits,<br>Et la petite pluie<br>Chante pour toi.', 'un poème', 'Des vers courts, des répétitions (« Il pleut »), une musique : c\'est un <strong>poème</strong>.'],
+  ] },
+  cm: { choix: ['un conte', 'une fable', 'un mythe', 'un récit d\'aventure', 'un récit policier', 'une pièce de théâtre', 'un poème', 'un récit de science-fiction'], items: [
+    ['Zeus, le roi des dieux, régnait sur l\'Olympe. Un jour, Prométhée lui vola le feu pour l\'offrir aux hommes…', 'un mythe', 'Des dieux de l\'Antiquité, une histoire qui explique l\'origine des choses (ici, le feu) : c\'est un <strong>mythe</strong>.'],
+    ['Le navire s\'éloignait des côtes. Devant nous, l\'océan inconnu ; derrière, la civilisation. Nous partions à la recherche de l\'île au trésor.', 'un récit d\'aventure', 'Un voyage, l\'inconnu, un trésor à trouver : c\'est un <strong>récit d\'aventure</strong>.'],
+    ['L\'inspecteur se pencha sur le corps. Pas de trace de lutte, la porte fermée de l\'intérieur… Qui avait pu entrer ?', 'un récit policier', 'Un inspecteur, un crime, une énigme à résoudre : c\'est un <strong>récit policier</strong>. Le policier est un genre, puisqu\'il est lié à un type d\'histoire : l\'enquête.'],
+    ['En l\'an 3020, la fusée quitta la Terre pour la planète Kepler. À bord, les robots veillaient sur les passagers endormis.', 'un récit de science-fiction', 'Le futur, une fusée, des robots, une planète lointaine : c\'est un <strong>récit de science-fiction</strong>, qui imagine ce que la science pourrait rendre possible.'],
+    ['Il était une fois un meunier qui ne laissa pour tout héritage à son plus jeune fils qu\'un chat. Mais ce chat savait parler…', 'un conte', '« Il était une fois », un chat qui parle (le Chat botté) : c\'est un <strong>conte</strong>.'],
+    ['ARGAN. — Toinette !<br>TOINETTE, <em>entrant</em>. — Me voilà, me voilà, Monsieur.', 'une pièce de théâtre', 'Des noms de personnages en majuscules, des répliques, une didascalie en italique : c\'est du <strong>théâtre</strong>.'],
+    ['Le Lion, terreur des forêts, chargé d\'ans et pleurant son antique prouesse… La morale : quand on est faible, chacun vous attaque.', 'une fable', 'Des animaux qui représentent les hommes, et une <strong>morale</strong> : c\'est une <strong>fable</strong>.'],
+    ['Héraclès dut accomplir douze travaux : tuer le lion de Némée, l\'hydre de Lerne aux têtes qui repoussaient…', 'un mythe', 'Un héros grec, fils de Zeus, et ses exploits légendaires : c\'est un <strong>mythe</strong>.'],
+    ['Le ciel est, par-dessus le toit,<br>Si bleu, si calme !<br>Un arbre, par-dessus le toit,<br>Berce sa palme.', 'un poème', 'Des vers, des rimes, des répétitions : c\'est un <strong>poème</strong> (de Paul Verlaine).'],
+    ['Le détective examina la tasse de thé : une odeur d\'amande amère. « Du poison, murmura-t-il. Et seul le jardinier avait la clé. »', 'un récit policier', 'Un détective, un indice, un suspect : c\'est un <strong>récit policier</strong>.'],
+  ] },
+  65: { choix: ['une épopée', 'un roman de chevalerie', 'une comédie', 'une fable', 'un conte', 'un poème lyrique', 'un récit fantastique', 'un récit d\'aventure'], items: [
+    ['Chante, déesse, la colère d\'Achille, fils de Pélée, colère funeste qui causa tant de maux aux Grecs…', 'une épopée', 'Un long poème qui invoque une déesse et chante les exploits et les malheurs d\'un héros de la guerre de Troie : c\'est une <strong>épopée</strong> (l\'Iliade).'],
+    ['Le chevalier Lancelot traversa le pont de l\'épée, tranchant comme une lame, pour délivrer la reine Guenièvre.', 'un roman de chevalerie', 'Un chevalier, une épreuve, une reine à délivrer, le Moyen Âge : c\'est un <strong>roman de chevalerie</strong> (Chrétien de Troyes).'],
+    ['SGANARELLE. — Ah ! Monsieur, voilà qui est bien parlé. Mais je ne suis pas médecin !<br>VALÈRE. — Vous l\'êtes, vous dis-je ! Et on vous battra jusqu\'à ce que vous l\'avouiez.', 'une comédie', 'Une pièce de théâtre avec des quiproquos et des coups de bâton, qui fait rire et finit bien : c\'est une <strong>comédie</strong> (Molière).'],
+    ['Je suis triste ce soir ; le vent pleure à ma porte,<br>Et je pense à celle qui ne reviendra plus.', 'un poème lyrique', 'Un « je » qui exprime ses sentiments, en vers : c\'est un <strong>poème lyrique</strong>.'],
+    ['La nuit, dans la vieille maison, j\'entendis des pas au grenier. Pourtant, j\'habitais seul. Rêvais-je ? Devenais-je fou ?', 'un récit fantastique', 'Un événement étrange dans le monde réel, et le narrateur qui hésite entre folie et surnaturel : c\'est un <strong>récit fantastique</strong>.'],
+    ['Robinson regarda autour de lui : la mer de tous côtés. Il était seul sur une île déserte, sans arme ni nourriture.', 'un récit d\'aventure', 'Un naufragé, une île déserte, la survie : c\'est un <strong>récit d\'aventure</strong>.'],
+    ['Ulysse et ses compagnons arrivèrent dans l\'île du Cyclope, géant à l\'œil unique, fils de Poséidon.', 'une épopée', 'Un héros, un monstre, les dieux : c\'est un épisode d\'<strong>épopée</strong> (l\'Odyssée).'],
+    ['Perceval, jeune garçon élevé dans la forêt, vit passer cinq chevaliers aux armures étincelantes et les prit pour des anges.', 'un roman de chevalerie', 'Des chevaliers, un jeune héros qui va devenir chevalier : c\'est un <strong>roman de chevalerie</strong>.'],
+    ['Il était une fois une jeune fille que sa marâtre faisait travailler du matin au soir ; on l\'appelait Cendrillon.', 'un conte', '« Il était une fois », une méchante belle-mère, une héroïne malheureuse que la magie va sauver : c\'est un <strong>conte</strong>.'],
+    ['Le chêne un jour dit au roseau : « Vous avez bien sujet d\'accuser la nature… » Le vent souffla : le chêne fut déraciné, le roseau plia et ne rompit pas.', 'une fable', 'Des plantes qui parlent et une leçon sur l\'orgueil : c\'est une <strong>fable</strong>.'],
+  ] },
+  43: { choix: ['une nouvelle réaliste', 'une nouvelle fantastique', 'une tragédie', 'une autobiographie', 'un roman d\'anticipation', 'un récit policier', 'un sonnet', 'une comédie'], items: [
+    ['Mme Loisel était de ces jolies filles nées, comme par une erreur du destin, dans une famille d\'employés. Elle souffrait de la pauvreté de son logement, de la misère des murs.', 'une nouvelle réaliste', 'Une femme ordinaire, la vie modeste d\'une famille d\'employés, des détails vrais : c\'est une <strong>nouvelle réaliste</strong> (La Parure, Maupassant).'],
+    ['Quelqu\'un avait bu l\'eau de ma carafe pendant que je dormais. J\'avais fermé ma porte à clé. Était-ce moi ? Était-ce un autre ? Je sentais que je devenais fou.', 'une nouvelle fantastique', 'Un fait inexplicable, et le narrateur qui hésite entre la folie et un être invisible : c\'est une <strong>nouvelle fantastique</strong> (Le Horla).'],
+    ['Je suis né à Paris, en 1905. Mon père est mort quand j\'avais quinze mois ; ma mère est retournée vivre chez ses parents.', 'une autobiographie', 'L\'auteur raconte sa propre vie, à la première personne, depuis sa naissance : c\'est une <strong>autobiographie</strong>.'],
+    ['RODRIGUE. — Ô cruel souvenir de ma gloire passée !<br>Si je venge mon père, je perds celle que j\'aime ; si je ne le venge pas, je perds l\'honneur.', 'une tragédie', 'Un héros pris entre deux devoirs impossibles à concilier : c\'est une pièce <strong>tragique</strong>, une <strong>tragédie</strong> (ici, le dilemme du Cid de Corneille, résumé).'],
+    ['En 2440, les villes n\'avaient plus de pauvres ; les machines travaillaient à la place des hommes, et chacun lisait le journal sur un écran lumineux.', 'un roman d\'anticipation', 'Le récit imagine le futur de la société : c\'est un roman d\'<strong>anticipation</strong>, cousin de la science-fiction.'],
+    ['Holmes examina la canne : « Son propriétaire est un médecin de campagne, gaucher, qui possède un chien. » Watson n\'en revenait pas.', 'un récit policier', 'Un détective qui déduit tout de petits indices : c\'est un <strong>récit policier</strong>. Le policier est un genre, pas un registre !'],
+    ['Quatorze vers : deux quatrains, deux tercets, et une chute qui frappe le lecteur.', 'un sonnet', 'Deux strophes de quatre vers et deux de trois vers : c\'est la forme du <strong>sonnet</strong>.'],
+    ['La nuit, la statue de bronze descendit de son socle et marcha jusqu\'à la chambre du jeune homme. Au matin, on le trouva mort, une marque de doigts sur la poitrine.', 'une nouvelle fantastique', 'Une statue qui s\'anime peut-être, une mort inexplicable : c\'est une <strong>nouvelle fantastique</strong> (La Vénus d\'Ille, Mérimée).'],
+    ['Gervaise attendait Lantier jusqu\'à deux heures du matin, dans la chambre étroite de l\'hôtel, au-dessus du boulevard où passaient les ouvriers.', 'une nouvelle réaliste', 'Des ouvriers, un hôtel modeste, une attente précise : c\'est un récit <strong>réaliste</strong> (Zola parle même de naturalisme).'],
+    ['ALCESTE. — Je veux qu\'on soit sincère, et qu\'en homme d\'honneur, on ne lâche aucun mot qui ne parte du cœur.<br>PHILINTE. — Mais quand on vous embrasse, il faut bien rendre la pareille…', 'une comédie', 'Des personnages qui débattent, un caractère excessif dont on sourit : c\'est une <strong>comédie</strong> (Le Misanthrope, Molière).'],
+  ] },
+};
+GEN.genre = () => {
+  const G = GENRES[nivJeu()], [t, r, e] = pick(G.items);
+  const faux = shuffle(G.choix.filter((x) => x !== r)).slice(0, 3);
+  return qcm(`<div class="tx-texte tx-court">${t}</div><p class="tx-question">À quel <strong>genre</strong> appartient ce texte ?</p>`, r, faux, e, { voix: 'À quel genre appartient ce texte ?', notion: 'Le genre' });
+};
+
+/* ---------- LE REGISTRE : l'impression que laisse le texte ---------- */
+const REGISTRES = {
+  ce: { choix: ['drôle (registre comique)', 'triste', 'qui fait peur', 'qui émerveille (registre merveilleux)'], items: [
+    ['Le roi voulut s\'asseoir sur son trône, mais le chat avait pris sa place. Le roi s\'assit… sur le chat ! « Miaou ! » cria le chat, et le roi sauta jusqu\'au plafond.', 'drôle (registre comique)', 'Le roi assis sur le chat, qui saute jusqu\'au plafond : c\'est fait pour faire rire. Le registre est <strong>comique</strong>.'],
+    ['Le petit chien attendit son maître devant la porte. Il attendit le soir, puis la nuit. Mais son maître ne revint jamais.', 'triste', 'Le chien seul qui attend un maître qui ne reviendra pas : le texte rend <strong>triste</strong>.'],
+    ['Dans la forêt noire, quelque chose craqua derrière lui. Deux yeux jaunes brillaient entre les arbres. Le loup approchait.', 'qui fait peur', 'La nuit, la forêt, les yeux jaunes, le loup qui approche : le texte <strong>fait peur</strong>.'],
+    ['La fée toucha la citrouille de sa baguette, et la citrouille se changea en un magnifique carrosse doré, tiré par six chevaux blancs.', 'qui émerveille (registre merveilleux)', 'Une fée, de la magie, un carrosse doré : le texte <strong>émerveille</strong>. C\'est le registre <strong>merveilleux</strong>.'],
+    ['Le clown voulut saluer, glissa sur une peau de banane, fit trois culbutes et atterrit dans le seau d\'eau.', 'drôle (registre comique)', 'Les chutes du clown sont faites pour faire rire : registre <strong>comique</strong>.'],
+    ['L\'oiseau blessé ne pouvait plus voler. Ses amis partirent vers le sud, et il resta seul dans le froid.', 'triste', 'L\'oiseau seul, abandonné dans le froid : le texte rend <strong>triste</strong>.'],
+    ['La porte du grenier grinça toute seule. Une voix murmura dans le noir : « Qui ose entrer chez moi ? »', 'qui fait peur', 'Une porte qui s\'ouvre seule, une voix dans le noir : le texte <strong>fait peur</strong>.'],
+    ['Au fond du lac vivait une sirène aux cheveux d\'argent. Quand elle chantait, les poissons dansaient et les fleurs s\'ouvraient.', 'qui émerveille (registre merveilleux)', 'Une sirène, une musique magique : le texte <strong>émerveille</strong>.'],
+  ] },
+  cm: { choix: ['comique', 'pathétique', 'dramatique', 'merveilleux'], items: [
+    ['Monsieur Dupont chercha ses lunettes partout : sous le lit, dans le frigo, dans la niche du chien. Elles étaient sur son nez.', 'comique', 'Chercher partout des lunettes qu\'on a sur le nez : c\'est fait pour faire rire. Registre <strong>comique</strong>.'],
+    ['La petite marchande d\'allumettes grelottait dans la neige. Personne ne lui avait rien acheté de la journée, et elle n\'osait pas rentrer chez elle.', 'pathétique', 'L\'enfant pauvre, seule dans le froid : le texte cherche à émouvoir, à faire pitié. Registre <strong>pathétique</strong>.'],
+    ['La corde craqua. Le grimpeur glissa, se rattrapa d\'une main à une racine. Sous lui, cent mètres de vide. La racine commençait à céder…', 'dramatique', 'Un danger, une tension qui monte : on a peur pour le personnage. Registre <strong>dramatique</strong>.'],
+    ['Le génie sortit de la lampe dans un nuage d\'or : « Maître, fais trois vœux, et ils seront exaucés ! »', 'merveilleux', 'Un génie, une lampe magique, des vœux : le texte émerveille par la magie. Registre <strong>merveilleux</strong>.'],
+    ['Le commissaire, très fier de lui, arrêta le coupable… qui était son propre reflet dans le miroir.', 'comique', 'Le commissaire qui arrête son reflet : on rit. C\'est un récit policier (genre) au registre <strong>comique</strong>.'],
+    ['Le vieux cheval, qui avait travaillé toute sa vie, fut vendu à la ferme voisine. Il regarda longtemps son pré, avant qu\'on l\'emmène.', 'pathétique', 'Le vieux cheval qui quitte son pré : on a pitié de lui. Registre <strong>pathétique</strong>.'],
+    ['Le feu gagnait l\'étage. Derrière la porte bloquée, on entendait les cris des enfants. Les pompiers n\'arrivaient toujours pas.', 'dramatique', 'Un incendie, des enfants en danger, l\'attente : la tension est forte. Registre <strong>dramatique</strong>.'],
+    ['Quand la princesse posa le pied sur le pont de cristal, mille étoiles s\'allumèrent sous ses pas.', 'merveilleux', 'Un pont de cristal, des étoiles qui s\'allument : c\'est magique. Registre <strong>merveilleux</strong>.'],
+  ] },
+  65: { choix: ['comique', 'pathétique', 'épique', 'lyrique', 'merveilleux'], items: [
+    ['Seul contre cent guerriers, Roland frappait de sa bonne épée Durendal ; à chaque coup, dix ennemis tombaient.', 'épique', 'Un héros seul contre cent, des exploits grandis jusqu\'à l\'exagération : c\'est le registre <strong>épique</strong>.'],
+    ['Ô mon amour perdu, chaque soir je t\'attends, et le vent qui soupire a la voix de ton nom.', 'lyrique', 'Un « je » qui exprime son amour et son chagrin, avec musique : c\'est le registre <strong>lyrique</strong>.'],
+    ['L\'enfant mourait de faim dans la mansarde glacée ; sa mère n\'avait plus rien à lui donner que ses larmes.', 'pathétique', 'L\'enfant affamé, la mère impuissante : le texte cherche à faire pitié. Registre <strong>pathétique</strong>.'],
+    ['Le médecin prit le pouls de Géronte… à son propre bras. « Hum ! dit-il, votre fille est bien malade. »', 'comique', 'Un médecin ridicule qui se trompe de bras : on rit. Registre <strong>comique</strong>, comme dans les comédies de Molière.'],
+    ['La fée Mélusine déploya ses ailes et s\'envola par la fenêtre, laissant derrière elle un parfum de rose.', 'merveilleux', 'Une fée, la magie acceptée comme normale : registre <strong>merveilleux</strong>.'],
+    ['Ulysse banda l\'arc que nul prétendant n\'avait pu tendre, et sa flèche traversa les douze haches.', 'épique', 'Le héros qui réussit l\'exploit impossible : registre <strong>épique</strong>.'],
+    ['Mignonne, allons voir si la rose, qui ce matin avait déclose sa robe de pourpre au soleil…', 'lyrique', 'Le poète s\'adresse à celle qu\'il aime et exprime ses sentiments sur le temps qui passe : registre <strong>lyrique</strong> (Ronsard).'],
+    ['Le vieux soldat revint au village après vingt ans de guerre. Personne ne le reconnut, pas même sa fille.', 'pathétique', 'Le vieil homme que personne ne reconnaît : on a pitié de lui. Registre <strong>pathétique</strong>.'],
+  ] },
+  43: { choix: ['tragique', 'pathétique', 'lyrique', 'épique', 'satirique', 'polémique', 'comique'], items: [
+    ['Phèdre le savait : cet amour la condamnait. Les dieux l\'avaient voulu, et rien ne pourrait la sauver de son destin.', 'tragique', 'L\'héroïne sait qu\'elle ne peut échapper à son destin voulu par les dieux : c\'est le registre <strong>tragique</strong>.'],
+    ['Les médecins de la cour, en robe noire et chapeau pointu, parlaient latin pour cacher qu\'ils ne savaient rien ; et le malade mourait guéri, selon les règles.', 'satirique', 'L\'auteur se moque des médecins pour critiquer leur ignorance : c\'est le registre <strong>satirique</strong>.'],
+    ['J\'accuse le général Mercier de s\'être rendu complice d\'une des plus grandes iniquités du siècle !', 'polémique', 'L\'auteur attaque violemment, nommément, pour combattre une injustice : c\'est le registre <strong>polémique</strong> (Zola, « J\'accuse… ! », 1898).'],
+    ['Ô souvenirs ! printemps ! aurore ! Doux rayon triste et réchauffant ! Quand elle était petite encore, que sa sœur était tout enfant…', 'lyrique', 'Le poète exprime son émotion, ses souvenirs, avec des exclamations : registre <strong>lyrique</strong> (Hugo).'],
+    ['La mère, à genoux près du petit lit vide, serrait encore le jouet de son enfant mort.', 'pathétique', 'La douleur de la mère est montrée pour émouvoir le lecteur : registre <strong>pathétique</strong>.'],
+    ['Les soldats de l\'an II, pieds nus, sans pain, sourds aux lâches alarmes, allaient, superbes, vers la gloire.', 'épique', 'Des soldats grandis en héros, une foule en marche vers la gloire : registre <strong>épique</strong>.'],
+    ['Œdipe chercha le meurtrier du roi pour sauver Thèbes ; il découvrit que c\'était lui-même, et que l\'oracle s\'était accompli.', 'tragique', 'Plus le héros cherche à échapper à l\'oracle, plus il l\'accomplit : c\'est le registre <strong>tragique</strong>.'],
+    ['Monsieur Jourdain apprit avec joie qu\'il faisait de la prose depuis plus de quarante ans sans le savoir.', 'comique', 'Le bourgeois naïf qui s\'émerveille de faire de la prose : on rit de lui. Registre <strong>comique</strong> (Molière).'],
+  ] },
+};
+GEN.registre = () => {
+  const R = REGISTRES[nivJeu()], [t, r, e] = pick(R.items);
+  const faux = shuffle(R.choix.filter((x) => x !== r)).slice(0, 3);
+  const q = nivJeu() === 'ce' ? 'Quelle <strong>impression</strong> laisse ce texte ?' : 'Quel est le <strong>registre</strong> de ce texte ?';
+  return qcm(`<div class="tx-texte tx-court">${t}</div><p class="tx-question">${q}</p>`, r, faux, e, { voix: q.replace(/<[^>]+>/g, ''), notion: 'Le registre' });
+};
+
+/* ---------- CE : qui est « il » ? (les reprises) ---------- */
+const REPRISES = [
+  ['Le petit ours sortit de sa grotte. <strong>Il</strong> avait très faim après son long sommeil.', 'il', 'le petit ours', ['la grotte', 'le sommeil'], '« Il » remplace <strong>le petit ours</strong> : c\'est lui qui avait faim après l\'hiver.'],
+  ['Léa a perdu son chat. <strong>Elle</strong> le cherche partout dans le quartier.', 'elle', 'Léa', ['le chat', 'le quartier'], '« Elle » remplace <strong>Léa</strong> : c\'est Léa qui cherche son chat.'],
+  ['Léa a perdu son chat. Elle <strong>le</strong> cherche partout dans le quartier.', 'le', 'le chat', ['Léa', 'le quartier'], '« Le », devant le verbe, remplace <strong>le chat</strong> : c\'est le chat que Léa cherche.'],
+  ['Le loup aperçut le Petit Chaperon rouge. <strong>La fillette</strong> ne se méfiait pas.', 'la fillette', 'le Petit Chaperon rouge', ['le loup', 'la mère-grand'], '« La fillette » est une autre façon de nommer <strong>le Petit Chaperon rouge</strong>.'],
+  ['Tom et Nina jouaient au ballon. Soudain, <strong>ils</strong> entendirent un bruit de verre cassé.', 'ils', 'Tom et Nina', ['les voisins', 'le ballon et la vitre'], '« Ils » remplace <strong>Tom et Nina</strong> : ce sont eux qui entendent le bruit.'],
+  ['Le renard s\'approcha du poulailler. <strong>Le rusé animal</strong> attendait que le fermier s\'endorme.', 'le rusé animal', 'le renard', ['le fermier', 'le poulailler'], '« Le rusé animal » désigne <strong>le renard</strong> : on évite de répéter son nom.'],
+  ['La reine regarda son miroir. « Miroir, dis-moi qui est la plus belle », <strong>lui</strong> demanda-t-elle.', 'lui', 'le miroir', ['la reine', 'Blanche-Neige'], '« Lui » remplace <strong>le miroir</strong> : c\'est au miroir que la reine pose la question.'],
+  ['Mamie a fait un gâteau au chocolat. Les enfants <strong>l\'</strong>ont mangé en cinq minutes !', 'l\'', 'le gâteau', ['Mamie', 'le chocolat'], '« L\' » remplace <strong>le gâteau</strong> : c\'est le gâteau que les enfants ont mangé.'],
+  ['Le chevalier monta sur son cheval. <strong>Le jeune homme</strong> partit combattre le dragon.', 'le jeune homme', 'le chevalier', ['le cheval', 'le dragon'], '« Le jeune homme » désigne <strong>le chevalier</strong>.'],
+  ['Les oiseaux construisent leur nid. <strong>Ils</strong> y pondront bientôt leurs œufs.', 'ils', 'les oiseaux', ['les œufs', 'les nids'], '« Ils » remplace <strong>les oiseaux</strong> : ce sont eux qui pondront.'],
+];
+GEN.reprises = () => {
+  const [t, mot, r, faux, e] = pick(REPRISES);
+  return qcm(`<div class="tx-texte tx-court">${t}</div><p class="tx-question">Qui est désigné par « ${mot} » ?</p>`, r, faux, e, { voix: `Qui est désigné par ${mot} ?`, notion: 'Les reprises' });
+};
+
+/* ---------- CM : qui raconte ? ---------- */
+const NARRATEURS = [
+  ['Je n\'oublierai jamais ce jour d\'été où j\'ai trouvé la vieille carte dans le grenier de mon grand-père.', 'un narrateur personnage, qui dit « je »', ['un narrateur extérieur, qui dit « il »', 'il n\'y a pas de narrateur'], 'Le narrateur dit « <strong>je</strong> » et vit l\'histoire : c\'est un <strong>narrateur personnage</strong>, le récit est à la première personne.'],
+  ['Le jeune garçon trouva une vieille carte dans le grenier de son grand-père. Il la déplia avec précaution.', 'un narrateur extérieur, qui dit « il »', ['un narrateur personnage, qui dit « je »', 'c\'est le grand-père qui raconte'], 'Le narrateur raconte l\'histoire d\'un autre (« <strong>il</strong> ») sans y participer : récit à la troisième personne.'],
+  ['Nous avons marché toute la nuit. Au matin, nous avons aperçu les tours du château.', 'un narrateur personnage, qui dit « nous »', ['un narrateur extérieur', 'le château'], 'Avec « <strong>nous</strong> », le narrateur fait partie du groupe : il est personnage de l\'histoire.'],
+  ['Robinson Crusoé a écrit son histoire. Mais qui l\'a vraiment écrite ?', 'l\'auteur, Daniel Defoe ; Robinson est le narrateur', ['Robinson lui-même, qui a existé', 'personne'], 'Il ne faut pas confondre : <strong>l\'auteur</strong> (Daniel Defoe) a écrit le livre ; <strong>le narrateur</strong> (Robinson) raconte l\'histoire.'],
+  ['« Viens ici ! » cria le capitaine. Le mousse accourut en tremblant.', 'un narrateur extérieur, qui rapporte les paroles', ['le capitaine', 'le mousse'], 'Le narrateur rapporte ce que dit le capitaine et ce que fait le mousse, sans être dans l\'histoire : narrateur <strong>extérieur</strong>.'],
+  ['Moi, Poil de Carotte, je n\'ai jamais été le préféré de ma mère.', 'un narrateur personnage, qui dit « je »', ['un narrateur extérieur', 'la mère'], '« <strong>Moi</strong>, je » : le personnage raconte lui-même son histoire.'],
+  ['Dans « Le Petit Prince », qui raconte : l\'aviateur ou le petit prince ?', 'l\'aviateur, qui dit « je »', ['le petit prince', 'le renard'], 'C\'est <strong>l\'aviateur</strong> qui raconte, à la première personne, sa rencontre avec le petit prince.'],
+  ['Il était une fois un roi et une reine qui étaient si fâchés de n\'avoir point d\'enfants…', 'un narrateur extérieur, qui dit « il »', ['la reine', 'le roi'], 'Dans les contes, le narrateur est le plus souvent <strong>extérieur</strong> : il raconte l\'histoire des autres.'],
+];
+GEN.narrateur = () => {
+  const [t, r, f, e] = pick(NARRATEURS);
+  return qcm(`<div class="tx-texte tx-court">${t}</div><p class="tx-question">Qui raconte ?</p>`, r, f, e, { voix: 'Qui raconte ?', notion: 'Le narrateur' });
+};
+
+/* ---------- 6e – 5e : le théâtre ---------- */
+const THEATRE = [
+  ['HARPAGON, <em>à part</em>. — Il me semble qu\'il me regarde la bourse…', 'un aparté', ['un monologue', 'une tirade'], '« <em>À part</em> » : Harpagon parle pour le public, l\'autre personnage n\'est pas censé l\'entendre. C\'est un <strong>aparté</strong>.'],
+  ['<em>(Il entre en courant, un bâton à la main.)</em>', 'une didascalie', ['une réplique', 'un aparté'], 'En italique, entre parenthèses : c\'est une <strong>didascalie</strong>, une indication de mise en scène pour l\'acteur.'],
+  ['Un personnage, seul en scène, parle à voix haute pour exprimer ce qu\'il pense.', 'un monologue', ['un dialogue', 'un aparté'], 'Un personnage seul qui parle : c\'est un <strong>monologue</strong>.'],
+  ['Un personnage parle longuement, sans être interrompu, devant les autres personnages.', 'une tirade', ['une stichomythie', 'une didascalie'], 'Une longue réplique, devant d\'autres personnages : c\'est une <strong>tirade</strong>.'],
+  ['Une pièce de théâtre qui fait rire, avec des personnages ordinaires, et qui finit bien.', 'une comédie', ['une tragédie', 'une épopée'], 'Elle fait rire et finit bien : c\'est une <strong>comédie</strong> (Molière en a écrit beaucoup).'],
+  ['Une pièce de théâtre dont les héros, souvent des rois, sont écrasés par le destin, et qui finit mal.', 'une tragédie', ['une comédie', 'une farce'], 'Des héros nobles, un destin inévitable, une fin malheureuse : c\'est une <strong>tragédie</strong> (Racine, Corneille).'],
+  ['Les grandes parties d\'une pièce de théâtre s\'appellent…', 'des actes', ['des chapitres', 'des strophes'], 'Une pièce est divisée en <strong>actes</strong>, eux-mêmes divisés en <strong>scènes</strong>.'],
+  ['Chaque fois qu\'un personnage entre ou sort, on change de…', 'scène', ['acte', 'chapitre'], 'On change de <strong>scène</strong> à chaque entrée ou sortie d\'un personnage.'],
+  ['SGANARELLE. — Je ne suis pas médecin.<br>VALÈRE. — Vous l\'êtes.<br>SGANARELLE. — Je ne le suis pas.<br>VALÈRE. — Vous l\'êtes !', 'une stichomythie, des répliques très courtes qui s\'enchaînent', ['une tirade', 'un monologue'], 'Des répliques très courtes, du tac au tac : c\'est une <strong>stichomythie</strong>. Ici, elle fait rire.'],
+  ['Ce que dit un personnage, d\'une seule traite, au théâtre, s\'appelle…', 'une réplique', ['une didascalie', 'un vers'], 'Chaque prise de parole d\'un personnage est une <strong>réplique</strong>.'],
+];
+GEN.theatre = () => {
+  const [t, r, f, e] = pick(THEATRE);
+  const q = /^[A-ZÉ]{3,}|^</.test(t) ? 'Comment appelle-t-on ce passage ?' : 'De quoi s\'agit-il ?';
+  return qcm(`<div class="tx-texte tx-court">${t}</div><p class="tx-question">${q}</p>`, r, f, e, { voix: q, notion: 'Le théâtre' });
+};
+
+/* ---------- 4e – 3e : les figures de style ---------- */
+const FIGURES = [
+  ['Ses yeux brillaient comme deux étoiles.', 'une comparaison', 'Deux éléments rapprochés par un outil de comparaison, « <strong>comme</strong> » : c\'est une <strong>comparaison</strong>.'],
+  ['Ses yeux étaient deux étoiles.', 'une métaphore', 'Les yeux sont assimilés aux étoiles <strong>sans outil de comparaison</strong> : c\'est une <strong>métaphore</strong>.'],
+  ['Le vent hurlait sa colère contre les volets.', 'une personnification', 'Le vent « hurle sa colère » comme une personne : c\'est une <strong>personnification</strong>.'],
+  ['Je te l\'ai dit mille fois !', 'une hyperbole', '« Mille fois » est une <strong>exagération</strong> : c\'est une <strong>hyperbole</strong>.'],
+  ['Paris ! Paris outragé ! Paris brisé ! Paris martyrisé ! mais Paris libéré !', 'une anaphore', 'Le même mot, « <strong>Paris</strong> », est répété en début de chaque groupe : c\'est une <strong>anaphore</strong> (de Gaulle, 1944).'],
+  ['Il est si petit et pourtant si grand.', 'une antithèse', 'Deux idées opposées, petit et grand, sont rapprochées : c\'est une <strong>antithèse</strong>.'],
+  ['Le Poète est semblable au prince des nuées.', 'une comparaison', '« <strong>Semblable à</strong> » est un outil de comparaison : c\'est une <strong>comparaison</strong> (Baudelaire).'],
+  ['Il est rusé comme un vieux renard.', 'une comparaison', 'Avec « <strong>comme</strong> », l\'homme est comparé au renard, l\'animal rusé des fables : c\'est une <strong>comparaison</strong>.'],
+  ['La rivière chante dans le trou de verdure.', 'une personnification', 'La rivière « chante » comme une personne : c\'est une <strong>personnification</strong>.'],
+  ['Je meurs de soif.', 'une hyperbole', 'On ne meurt pas vraiment : c\'est une <strong>exagération</strong>, une <strong>hyperbole</strong>.'],
+  ['Cette obscure clarté qui tombe des étoiles…', 'un oxymore', 'Deux mots contraires sont collés l\'un à l\'autre (« obscure » et « clarté ») : c\'est un <strong>oxymore</strong> (Corneille).'],
+  ['La vie est un long fleuve tranquille.', 'une métaphore', 'La vie est assimilée à un fleuve, sans outil de comparaison : c\'est une <strong>métaphore</strong>.'],
+];
+const FIG_NOMS = ['une comparaison', 'une métaphore', 'une personnification', 'une hyperbole', 'une anaphore', 'une antithèse', 'un oxymore'];
+GEN.figures = () => {
+  const [t, r, e] = pick(FIGURES);
+  const faux = shuffle(FIG_NOMS.filter((x) => x !== r)).slice(0, 3);
+  return qcm(`<div class="tx-texte tx-court">« ${t} »</div><p class="tx-question">Quelle <strong>figure de style</strong> reconnais-tu ?</p>`, r, faux, e, { voix: `${t} Quelle figure de style reconnais-tu ?`, notion: 'Les figures de style' });
+};
+/* ============================================================
+   MNEMOTEXTES — ÉCRIRE À LA MANIÈRE DU MODÈLE (écriture guidée, corrigée par l'application)
+   ordre (CE, CM), maniere (tous niveaux), liens (CE), dialogue (CM), decrire et transformer (6e – 5e),
+   argumenter et figuresEcrire (4e – 3e).
+   ============================================================ */
+
+/* ---------- remettre l'histoire dans l'ordre ---------- */
+const HISTOIRES = {
+  ce: [
+    { t: 'La galette', p: ['Il était une fois une petite poule qui trouva des grains de blé.', 'Elle demanda à ses amis : « Qui veut m\'aider à les semer ? » Personne ne voulut.', 'Alors elle sema, récolta et fit cuire une belle galette toute seule.', 'Quand la galette fut prête, tous voulurent en manger ; mais la petite poule la mangea avec ses poussins.'] },
+    { t: 'Le chaton perdu', p: ['Un matin, Tom trouva un chaton dans son jardin.', 'Le chaton miaulait : il avait perdu sa maman.', 'Tom chercha partout dans le quartier avec lui.', 'Enfin, derrière la boulangerie, la maman chatte attendait : le chaton courut vers elle.'] },
+    { t: 'Le géant et le soleil', p: ['Il était une fois un géant qui vivait au sommet d\'une montagne.', 'Un jour, il décida d\'attraper le soleil pour l\'avoir rien qu\'à lui.', 'Il tendit le bras, mais le soleil lui brûla les doigts.', 'Depuis ce jour, le géant se contente de regarder le soleil se lever.'] },
+    { t: 'La fusée en carton', p: ['Pendant les vacances, Inès construisit une fusée en carton.', 'Le soir, elle s\'installa dedans et ferma les yeux.', 'Elle rêva qu\'elle s\'envolait jusqu\'à la Lune et y rencontrait un petit lapin blanc.', 'Au matin, elle se réveilla dans sa fusée, avec un grand sourire.'] },
+  ],
+  cm: [
+    { t: 'Le trésor du phare', p: ['Dans un petit port de Bretagne vivait un vieux gardien de phare, qui s\'ennuyait un peu.', 'Une nuit de tempête, il découvrit, sous une dalle du phare, une carte couverte d\'étranges signes.', 'Il suivit les indices de la carte : la grotte des mouettes, le rocher du chien, la vieille épave.', 'Au fond de l\'épave, il trouva enfin un coffre plein de lettres d\'amour, écrites par le premier gardien.', 'Depuis, il les lit chaque soir aux enfants du port, et ne s\'ennuie plus jamais.'] },
+    { t: 'Le dragon qui avait peur', p: ['Dans une caverne vivait un dragon qui avait peur de tout, même de son ombre.', 'Un jour, les villageois vinrent lui demander de chasser un loup qui terrorisait leurs moutons.', 'Le dragon trembla, se cacha, s\'enfuit, puis revint, encouragé par une petite fille.', 'Face au loup, il éternua de peur : une flamme jaillit, et le loup s\'enfuit pour toujours.', 'Le dragon devint le héros du village, même s\'il a toujours un peu peur de son ombre.'] },
+    { t: 'L\'horloge arrêtée', p: ['Au village, la grande horloge sonnait les heures depuis cent ans.', 'Un matin, elle s\'arrêta net, et plus personne ne savait l\'heure.', 'Le boulanger, l\'instituteur et le maire essayèrent de la réparer, sans succès.', 'Une petite horlogère venue de la ville découvrit qu\'un nid d\'hirondelles bloquait les rouages.', 'L\'horloge repartit, et les hirondelles s\'installèrent dans un nid tout neuf, juste à côté.'] },
+  ],
+};
+const ETAPES_CM = ['la situation initiale', 'l\'élément perturbateur', 'les péripéties', 'l\'élément de résolution', 'la situation finale'];
+const LETTRES = ['A', 'B', 'C', 'D', 'E'];
+GEN.ordre = () => {
+  const niv = nivJeu() === 'ce' ? 'ce' : 'cm', H = pick(HISTOIRES[niv]);
+  if (niv === 'cm' && Math.random() < 0.55) {
+    const k = rnd(0, 4);
+    return qcm(`<div class="tx-texte tx-court"><p class="tx-titre">${H.t}</p>« ${H.p[k]} »</div><p class="tx-question">Dans le schéma du récit, cette phrase est…</p>`, ETAPES_CM[k], shuffle(ETAPES_CM.filter((x, i) => i !== k)).slice(0, 2),
+      `C'est <strong>${ETAPES_CM[k]}</strong>. ${['On présente le personnage et le lieu, avant que tout bascule.', 'C\'est l\'événement qui vient tout bouleverser.', 'Ce sont les actions et les aventures du personnage.', 'C\'est l\'événement qui règle le problème.', 'C\'est la nouvelle situation, à la fin du récit.'][k]}`,
+      { voix: `${H.p[k]} Dans le schéma du récit, cette phrase est…`, notion: 'Le schéma du récit' });
+  }
+  /* les phrases mélangées, à remettre dans l'ordre */
+  const n = H.p.length, ordre = shuffle(H.p.map((x, i) => i)), lettreDe = {};
+  ordre.forEach((iOrig, pos) => { lettreDe[iOrig] = LETTRES[pos]; });
+  const bonne = H.p.map((x, i) => lettreDe[i]).join(' – ');
+  const opts = new Set([bonne]);
+  while (opts.size < 3) { const o = shuffle(H.p.map((x, i) => lettreDe[i])); if (o[0] !== lettreDe[0] || Math.random() < 0.3) opts.add(o.join(' – ')); }
+  const liste = ordre.map((iOrig, pos) => `<span class="tx-par"><strong>${LETTRES[pos]}.</strong> ${H.p[iOrig]}</span>`).join('');
+  return { enonce: `<div class="tx-texte"><p class="tx-titre">${H.t}</p><div class="tx-corps">${liste}</div></div><p class="tx-question">Dans quel ordre faut-il mettre les phrases ?</p>`,
+    voix: 'Les phrases de l\'histoire sont mélangées. Dans quel ordre faut-il les mettre ?',
+    choix: shuffle([...opts]).map((v) => ({ v, html: v })), bonne, rep: bonne, notion: 'L\'ordre du récit',
+    explication: `Le bon ordre est <strong>${bonne}</strong> : ${niv === 'ce' ? 'le début présente le personnage, puis vient le problème, ce qu\'il fait, et enfin la fin de l\'histoire' : 'situation initiale, élément perturbateur, péripéties, résolution, situation finale'}. Les mots comme « un jour », « alors », « enfin » t'aident à retrouver l'ordre.` };
+};
+
+/* ---------- écrire à la manière du modèle : choisir la suite qui respecte le genre et le registre ---------- */
+const MANIERES = {
+  ce: [
+    ['Tu écris un conte. Quelle est la meilleure première phrase ?', 'Il était une fois un petit lutin qui vivait sous un champignon.', ['Le lutin est un animal qui mange des feuilles.', 'Hier, j\'ai mangé une pizza avec mes copains.'], 'Un conte commence souvent par <strong>« Il était une fois »</strong> et présente un personnage merveilleux.'],
+    ['Tu écris une fable. Quelle phrase peut être sa morale ?', 'Il ne faut pas se moquer des plus petits que soi.', ['Le renard mange des poules.', 'Il était une fois un renard.'], 'La <strong>morale</strong> est une leçon pour tout le monde, à la fin de la fable : « Il ne faut pas… ».'],
+    ['Tu écris un conte. Quelle est la meilleure dernière phrase ?', 'Ils vécurent heureux et eurent beaucoup d\'enfants.', ['Il était une fois une princesse.', 'Le château mesure trente mètres de haut.'], 'Une formule de fin de conte : <strong>« Ils vécurent heureux… »</strong>.'],
+    ['Tu écris un documentaire sur le chat. Quelle phrase convient ?', 'Le chat dort entre douze et seize heures par jour.', ['Le chat Pacha parlait aux étoiles.', 'Il était une fois un chat botté.'], 'Un documentaire donne des <strong>informations vraies</strong>, sans inventer.'],
+    ['Tu écris un poème. Quel vers rime avec « Le soleil se lève sur la colline » ?', 'Et chante doucement la petite Pauline.', ['Et le chat dort sous la table.', 'Le soir, il fait très froid.'], 'Colline / Pauline : les deux vers finissent par le même son, <strong>[ine]</strong> : ils riment.'],
+    ['Tu écris une histoire qui fait peur. Quelle phrase convient ?', 'Dans le noir, une main glacée se posa sur son épaule.', ['Le clown fit une grimace et tout le monde rit.', 'La fée transforma la citrouille en carrosse.'], 'La main glacée dans le noir <strong>fait peur</strong> ; les autres phrases font rire ou émerveillent.'],
+    ['Tu écris une histoire drôle. Quelle phrase convient ?', 'Le loup ouvrit sa grande bouche… et éternua si fort qu\'il s\'envola.', ['Le loup dévora la pauvre grand-mère.', 'Le loup gris vit en meute dans les forêts.'], 'Un loup qui s\'envole en éternuant, c\'est <strong>drôle</strong> : registre comique.'],
+  ],
+  cm: [
+    ['Voici le début : « Il était une fois un roi qui avait trois fils. » Quelle suite garde le genre du conte ?', 'Avant de mourir, il leur dit : « Celui qui me rapportera l\'oiseau d\'or aura mon royaume. »', ['Le roi prit le métro pour aller au bureau.', 'Le roi mesure un mètre quatre-vingts.'], 'Une épreuve à réussir, un oiseau d\'or : on reste dans le <strong>merveilleux du conte</strong>.'],
+    ['Voici le début d\'une fable : « Une grenouille voulut devenir aussi grosse qu\'un bœuf. » Quelle morale convient ?', 'Qui veut paraître plus qu\'il n\'est finit par se perdre.', ['Les grenouilles vivent dans les mares.', 'Le bœuf est un animal de la ferme.'], 'La <strong>morale</strong> tire la leçon de l\'histoire : vouloir paraître plus grand qu\'on n\'est mène à la catastrophe.'],
+    ['Récit d\'aventure : « Le radeau dérivait depuis trois jours. » Quelle suite crée du suspense ?', 'Soudain, à l\'horizon, une voile noire apparut : des pirates !', ['Ils mangèrent une bonne soupe et allèrent se coucher.', 'Le radeau est fait de bois et de corde.'], 'Le mot <strong>« soudain »</strong> et la menace des pirates créent le <strong>suspense</strong>, propre au récit d\'aventure.'],
+    ['Récit policier : « Le collier avait disparu du coffre-fort. » Quelle suite convient ?', 'Sur le tapis, l\'inspecteur ramassa un bouton doré arraché à une veste.', ['Une fée rendit le collier en agitant sa baguette.', 'Les colliers sont faits de perles.'], 'Un <strong>indice</strong> découvert par l\'enquêteur : c\'est la marque du récit policier. La fée serait hors du genre.'],
+    ['Tu veux un registre comique. Quelle phrase choisis-tu ?', 'Le magicien voulut faire apparaître un lapin… et sortit de son chapeau sa propre grand-mère.', ['Le magicien, seul et malade, pleurait son lapin disparu.', 'Le magicien fit apparaître un château de diamants.'], 'La grand-mère dans le chapeau fait rire : registre <strong>comique</strong>. La deuxième phrase est pathétique, la troisième merveilleuse.'],
+    ['Tu veux un registre pathétique. Quelle phrase choisis-tu ?', 'Le petit orphelin regardait, derrière la vitre, les familles réunies autour du sapin.', ['Le petit garçon glissa sur une peau de banane.', 'Le petit garçon combattit trois dragons à la fois.'], 'L\'enfant seul qui regarde le bonheur des autres fait pitié : registre <strong>pathétique</strong>.'],
+    ['Mythe : « Pourquoi y a-t-il des saisons ? » Quelle explication est un mythe ?', 'Quand Perséphone descend aux Enfers, sa mère Déméter pleure, et la terre devient froide.', ['La Terre tourne autour du Soleil en étant penchée.', 'Les saisons changent tous les trois mois.'], 'Le <strong>mythe</strong> explique le monde par les dieux. La deuxième réponse est l\'explication scientifique.'],
+  ],
+  65: [
+    ['Épopée : « Ulysse vit le Cyclope s\'avancer. » Quelle suite garde le registre épique ?', 'Le héros, sans trembler, saisit le pieu brûlant et l\'enfonça dans l\'œil du géant.', ['Ulysse eut un peu peur et alla se cacher sous son lit.', 'Le Cyclope est une créature de la mythologie grecque.'], 'Le héros courageux, l\'exploit grandi : registre <strong>épique</strong>.'],
+    ['Fable à la manière de La Fontaine : quelle morale convient à l\'histoire d\'un lièvre trop sûr de lui, battu par une tortue ?', 'Rien ne sert de courir ; il faut partir à point.', ['Les lièvres courent plus vite que les tortues.', 'Il était une fois un lièvre.'], 'C\'est la morale de La Fontaine : la persévérance vaut mieux que la vitesse.'],
+    ['Comédie : le faux médecin Sganarelle examine la fille de Géronte, qui ne parle plus. Quelle réplique continue dans le registre comique ?', 'GÉRONTE. — « Je voudrais bien que vous me pussiez dire d\'où cela vient. » SGANARELLE. — « Il n\'est rien plus aisé : cela vient de ce qu\'elle a perdu la parole. »', ['GÉRONTE. — « Ma fille va mourir, et je mourrai de douleur. »', 'GÉRONTE. — « Le mutisme est un trouble de la parole. »'], 'L\'explication ridicule du faux médecin fait rire : registre <strong>comique</strong> (Molière, <em>Le Médecin malgré lui</em>).'],
+    ['Roman de chevalerie : « Le chevalier arriva devant le pont de l\'épée. » Quelle suite convient ?', 'Sans hésiter, il ôta ses gantelets et s\'avança sur la lame tranchante, pour l\'amour de sa dame.', ['Il prit l\'autoroute jusqu\'au château.', 'Les ponts sont construits en pierre ou en métal.'], 'Une épreuve, le courage, l\'amour courtois : on reste dans le <strong>roman de chevalerie</strong>.'],
+    ['Poème lyrique : quel vers exprime les sentiments du poète ?', 'Mon cœur est un oiseau qui s\'envole vers toi.', ['L\'oiseau est un vertébré à plumes.', 'Il y avait douze oiseaux sur la branche.'], 'Le « <strong>je</strong> » qui exprime son amour, avec une image : registre <strong>lyrique</strong>.'],
+    ['Récit fantastique : « La nuit, j\'entendis gratter à ma porte. » Quelle suite garde l\'hésitation du fantastique ?', 'J\'ouvris : il n\'y avait personne. Pourtant, sur le parquet, de petites traces humides menaient jusqu\'à mon lit.', ['J\'ouvris : c\'était mon chat, qui voulait rentrer.', 'J\'ouvris : une fée me donna trois vœux.'], 'Rien n\'est expliqué, le doute reste : c\'est le <strong>fantastique</strong>. Le chat explique tout (réel) ; la fée relève du merveilleux.'],
+  ],
+  43: [
+    ['Nouvelle réaliste : « Mathilde rentra du bal. » Quelle suite est réaliste ?', 'Elle monta les six étages de l\'escalier sombre et retrouva sa petite chambre aux murs tachés d\'humidité.', ['Une fée l\'attendait pour transformer sa robe en ailes.', 'Elle s\'envola jusqu\'à la Lune.'], 'Des détails vrais, précis, ordinaires (six étages, murs tachés) : c\'est le <strong>réalisme</strong>.'],
+    ['Nouvelle fantastique : « Le portrait de mon aïeul me regardait. » Quelle suite garde l\'hésitation ?', 'Ses yeux semblaient me suivre dans la pièce. Était-ce un effet de la lumière, ou ma fatigue ?', ['Le portrait sortit du cadre et m\'invita à danser.', 'Le portrait avait été peint en 1820 par un artiste local.'], 'Le narrateur <strong>hésite</strong> entre une explication naturelle et le surnaturel : c\'est le <strong>fantastique</strong>.'],
+    ['Autobiographie : quelle phrase convient ?', 'Je revois encore la cuisine de ma grand-mère, l\'odeur des confitures, et la toile cirée où je faisais mes devoirs.', ['Il revit la cuisine de sa grand-mère.', 'Les cuisines anciennes avaient des toiles cirées.'], 'L\'autobiographie raconte sa propre vie, au « <strong>je</strong> », avec des souvenirs précis.'],
+    ['Registre tragique : quelle réplique convient ?', '« Quoi que je fasse, je suis perdu : les dieux ont parlé, et nul ne leur échappe. »', ['« Je suis perdu… mais j\'ai retrouvé mes clés ! »', '« Je suis perdu, prenons un plan de la ville. »'], 'Le héros sait qu\'il ne peut échapper au <strong>destin</strong> : registre <strong>tragique</strong>.'],
+    ['Registre satirique : quelle phrase convient ?', 'Le ministre, qui n\'avait jamais lu un livre, inaugura la bibliothèque avec un discours sur l\'amour de la lecture.', ['Le ministre inaugura la bibliothèque.', 'Le ministre pleura devant la bibliothèque détruite.'], 'L\'ironie souligne le ridicule du ministre pour le <strong>critiquer</strong> : registre <strong>satirique</strong>.'],
+    ['Registre lyrique : quelle phrase convient ?', 'Ô mer, toi qui berças mon enfance, rends-moi les jours où je courais sur tes plages !', ['La mer recouvre soixante et onze pour cent de la Terre.', 'Il alla à la plage et se baigna.'], 'Le « je » qui s\'adresse à la mer et exprime sa nostalgie : registre <strong>lyrique</strong>.'],
+  ],
+};
+GEN.maniere = () => {
+  const [q, r, f, e] = pick(MANIERES[nivJeu()]);
+  return qcm(`<p class="tx-question">${q}</p>`, r, f, e, { voix: q, notion: 'Écrire à la manière du modèle' });
+};
+
+/* ---------- CE : les mots pour enchaîner ---------- */
+const MOTS_LIENS = [
+  ['<strong>…</strong>, le petit cochon construisit une maison de paille.', 'D\'abord', ['Enfin', 'Le soir'], 'C\'est la première action de l\'histoire : on commence par <strong>« D\'abord »</strong>.'],
+  ['Le loup souffla, souffla, et <strong>…</strong> la maison s\'envola.', 'soudain', ['d\'abord', 'hier'], '<strong>« Soudain »</strong> montre que quelque chose arrive brusquement.'],
+  ['Les trois petits cochons se réfugièrent dans la maison de briques. <strong>…</strong>, ils vécurent tranquilles.', 'Enfin', ['D\'abord', 'Soudain'], 'C\'est la fin de l\'histoire : <strong>« Enfin »</strong>.'],
+  ['Elle prit son cartable, <strong>…</strong> elle ferma la porte et partit à l\'école.', 'puis', ['d\'abord', 'il était une fois'], '<strong>« Puis »</strong> enchaîne deux actions l\'une après l\'autre.'],
+  ['Le chat vit la souris. <strong>…</strong>, il bondit pour l\'attraper.', 'Alors', ['Il était une fois', 'D\'abord'], '<strong>« Alors »</strong> montre ce qui se passe à cause de ce qui précède.'],
+  ['Ils partirent en voyage. <strong>…</strong>, ils arrivèrent au bord de la mer.', 'Le lendemain', ['Il était une fois', 'Soudain d\'abord'], '<strong>« Le lendemain »</strong> indique que le temps a passé : un jour plus tard.'],
+  ['<strong>…</strong> une petite fille qui s\'appelait Boucle d\'or.', 'Il était une fois', ['Enfin', 'Puis'], 'C\'est le début d\'un conte : <strong>« Il était une fois »</strong>.'],
+  ['Il mangea sa soupe, <strong>…</strong> il alla se coucher.', 'ensuite', ['il était une fois', 'soudain d\'abord'], '<strong>« Ensuite »</strong> indique l\'action qui vient après.'],
+  ['Le ciel était bleu. <strong>…</strong>, un gros nuage noir cacha le soleil.', 'Tout à coup', ['D\'abord', 'Il était une fois'], '<strong>« Tout à coup »</strong> annonce un changement brusque, comme « soudain ».'],
+  ['Elle chercha sa clé partout. <strong>…</strong>, elle la trouva dans sa poche !', 'Finalement', ['D\'abord', 'Il était une fois'], '<strong>« Finalement »</strong> annonce le résultat, à la fin.'],
+];
+GEN.liens = () => {
+  const [t, r, f, e] = pick(MOTS_LIENS);
+  return qcm(`<div class="tx-texte tx-court">${t}</div><p class="tx-question">Quel mot faut-il mettre à la place des points ?</p>`, r, f, e, { voix: 'Quel mot faut-il mettre à la place des points ?', notion: 'Les mots pour enchaîner' });
+};
+
+/* ---------- CM : le dialogue ---------- */
+const DIALOGUES = [
+  ['Quelle phrase est bien ponctuée ?', '« Viens vite ! cria Léo. Le bateau va partir. »', ['Viens vite ! cria Léo. Le bateau va partir.', '« Viens vite » ! cria Léo « Le bateau va partir ».'], 'Les paroles sont entre <strong>guillemets</strong> « » ; la petite phrase « cria Léo », au milieu, reste à l\'intérieur des guillemets.'],
+  ['Pour montrer qu\'un autre personnage prend la parole, on met…', 'un tiret, en allant à la ligne', ['une virgule', 'un point d\'interrogation'], 'Dans un dialogue, on va à la ligne et on met un <strong>tiret</strong> (—) à chaque changement de personnage.'],
+  ['Quel verbe de parole montre que le personnage parle très bas ?', 'murmura', ['hurla', 's\'écria'], '<strong>Murmurer</strong>, c\'est parler très bas. Hurler et s\'écrier, c\'est parler fort.'],
+  ['Quel verbe de parole montre que le personnage pose une question ?', 'demanda', ['affirma', 'ordonna'], '<strong>Demander</strong> introduit une question.'],
+  ['Quel verbe de parole montre que le personnage est en colère ?', 'gronda', ['chuchota', 'répondit gentiment'], '<strong>Gronder</strong> montre la colère.'],
+  ['« J\'ai gagné ! … Inès en sautant de joie. » Quel verbe convient ?', 's\'écria', ['soupira', 'murmura'], 'Inès saute de joie : elle <strong>s\'écrie</strong>, elle parle fort et avec enthousiasme.'],
+  ['« Je n\'y arriverai jamais… … Hugo, découragé. » Quel verbe convient ?', 'soupira', ['s\'esclaffa', 'cria'], 'Hugo est découragé : il <strong>soupire</strong>.'],
+  ['Dans « — Où vas-tu ? demanda la mère. », que montre « demanda la mère » ?', 'qui parle', ['à qui on parle', 'où l\'on va'], 'C\'est l\'<strong>incise</strong> : elle indique <strong>qui parle</strong> et comment.'],
+];
+GEN.dialogue = () => {
+  const [q, r, f, e] = pick(DIALOGUES);
+  return qcm(`<p class="tx-question">${q}</p>`, r, f, e, { voix: q, notion: 'Le dialogue' });
+};
+
+/* ---------- 6e – 5e : décrire ---------- */
+const DESCRIRE = [
+  ['Pour décrire une pièce, quel ordre est le plus clair ?', 'de l\'entrée vers le fond de la pièce', ['au hasard, comme cela vient', 'en commençant par le plus petit objet'], 'Une description suit un <strong>ordre</strong> : de près à loin, de gauche à droite, de haut en bas… Le lecteur s\'y retrouve.'],
+  ['Quelle phrase fait appel à l\'odorat ?', 'Une odeur de pain chaud montait de la boulangerie.', ['Le ciel était d\'un bleu éclatant.', 'On entendait les cloches de l\'église.'], 'L\'<strong>odeur</strong> du pain : c\'est le sens de l\'odorat. Une bonne description utilise les cinq sens.'],
+  ['Quelle phrase fait appel à l\'ouïe ?', 'Le parquet craquait sous nos pas.', ['La soupe était brûlante.', 'Le mur était couvert de lierre.'], 'Le parquet qui <strong>craque</strong> : c\'est un bruit, le sens de l\'<strong>ouïe</strong>.'],
+  ['Quelle description du personnage est la plus précise ?', 'Un vieil homme voûté, au manteau rapiécé, avançait en s\'appuyant sur une canne de bois noueux.', ['Un homme marchait.', 'Un homme était là, il était vieux.'], 'Des <strong>adjectifs</strong> et des détails précis (voûté, rapiécé, noueux) font voir le personnage.'],
+  ['Quelle phrase contient une comparaison qui fait voir le paysage ?', 'Les champs de blé ondulaient comme une mer dorée.', ['Les champs de blé étaient grands.', 'Il y avait du blé dans les champs.'], 'La <strong>comparaison</strong> (comme une mer dorée) fait voir le mouvement et la couleur du blé.'],
+  ['Pour décrire un château vu de loin, puis de près, on commence par…', 'sa silhouette sur la colline', ['la serrure de la porte', 'les fourchettes de la cuisine'], 'On va <strong>du général au particulier</strong> : d\'abord la silhouette, puis les détails en s\'approchant.'],
+  ['Quelle phrase fait appel au toucher ?', 'L\'écorce du vieux chêne était rugueuse sous mes doigts.', ['Le chêne était immense.', 'Un oiseau chantait dans le chêne.'], 'Rugueuse « sous mes doigts » : c\'est le <strong>toucher</strong>.'],
+  ['Dans une description, quel temps emploie-t-on le plus souvent, dans un récit au passé ?', 'l\'imparfait', ['le passé simple', 'le futur'], 'La description, c\'est le décor : on l\'écrit à l\'<strong>imparfait</strong>. Les actions, au <strong>passé simple</strong>.'],
+];
+GEN.decrire = () => { const [q, r, f, e] = pick(DESCRIRE); return qcm(`<p class="tx-question">${q}</p>`, r, f, e, { voix: q, notion: 'Décrire' }); };
+
+/* ---------- 6e – 5e : transformer ---------- */
+const TRANSFORMER = [
+  ['« Il ouvrit la porte et entra dans la cuisine. » Récris-la à la première personne.', 'J\'ouvris la porte et entrai dans la cuisine.', ['Il ouvre la porte et entre dans la cuisine.', 'Nous ouvrirons la porte et entrerons dans la cuisine.'], 'À la <strong>première personne</strong>, « il » devient « je » : j\'ouvris, j\'entrai. Le temps (passé simple) ne change pas.'],
+  ['« Je marche dans la forêt. » Récris-la au passé, dans un récit.', 'Je marchais dans la forêt.', ['Je marcherai dans la forêt.', 'Il marche dans la forêt.'], 'Au passé, pour une action qui dure (le décor, l\'habitude), on emploie l\'<strong>imparfait</strong> : je marchais.'],
+  ['« Le chat dort sur le canapé. » Transforme-la dans un registre comique.', 'Le chat dort sur le canapé, les quatre pattes en l\'air, en ronflant comme un tracteur.', ['Le chat dort sur le canapé, seul et malade.', 'Le chat dort, et les étoiles chantent pour lui.'], 'Les pattes en l\'air et le ronflement « comme un tracteur » font rire : registre <strong>comique</strong>.'],
+  ['« Le chat dort sur le canapé. » Transforme-la dans un registre pathétique.', 'Le vieux chat, que plus personne ne caressait, dormait seul sur le canapé de la maison vide.', ['Le chat dort, et ronfle comme un tracteur.', 'Le chat dort sur un nuage d\'or.'], 'Le vieux chat seul, abandonné : on a pitié de lui. Registre <strong>pathétique</strong>.'],
+  ['Récris au discours indirect : Il dit : « Je suis fatigué. »', 'Il dit qu\'il était fatigué.', ['Il dit : je suis fatigué.', 'Il dit qu\'il est fatigué, a-t-il dit.'], 'Au <strong>discours indirect</strong>, les paroles sont rapportées dans une subordonnée (« que… ») et « je » devient « il ».'],
+  ['« Nous partons demain. » Récris-la à la troisième personne du pluriel.', 'Ils partent demain.', ['Il part demain.', 'Nous partirons demain.'], 'Troisième personne du pluriel : <strong>ils</strong>. Le verbe s\'accorde : ils partent.'],
+  ['« Il s\'avança vers le dragon. » Rends-la épique.', 'Le héros, plus grand que les tours, s\'avança vers le dragon qui faisait trembler la terre.', ['Il s\'avança vers le dragon, un peu inquiet.', 'Il s\'avança vers le dragon en bâillant.'], 'L\'exagération grandit le héros et le monstre : registre <strong>épique</strong>.'],
+];
+GEN.transformer = () => { const [q, r, f, e] = pick(TRANSFORMER); return qcm(`<p class="tx-question">${q}</p>`, r, f, e, { voix: q, notion: 'Transformer un texte' }); };
+
+/* ---------- 4e – 3e : argumenter ---------- */
+const ARGUMENTER = [
+  ['« Les écrans abîment le sommeil des enfants. » Cette phrase est…', 'un argument', ['un exemple', 'un connecteur'], 'C\'est une <strong>raison</strong> qui appuie une thèse (il faut limiter les écrans) : c\'est un <strong>argument</strong>.'],
+  ['« Il faut limiter le temps passé sur les écrans. » Cette phrase est…', 'une thèse', ['un exemple', 'un argument'], 'C\'est l\'<strong>opinion</strong> défendue : la <strong>thèse</strong>.'],
+  ['« Mon cousin, qui joue jusqu\'à minuit, s\'endort en classe. » Cette phrase est…', 'un exemple', ['une thèse', 'un connecteur'], 'Un cas précis qui illustre l\'argument : c\'est un <strong>exemple</strong>.'],
+  ['« Les écrans fatiguent les yeux ; … , ils empêchent de bien dormir. » Quel connecteur ajoute un argument ?', 'de plus', ['cependant', 'donc'], '<strong>De plus</strong> (ou en outre) ajoute un nouvel argument.'],
+  ['« Les écrans sont utiles pour apprendre ; … , il ne faut pas en abuser. » Quel connecteur marque une opposition ?', 'cependant', ['de plus', 'en effet'], '<strong>Cependant</strong> (ou pourtant, mais) marque une <strong>opposition</strong>, une concession.'],
+  ['« Il faut lire chaque jour ; … , la lecture enrichit le vocabulaire. » Quel connecteur introduit une explication ?', 'en effet', ['pourtant', 'donc'], '<strong>En effet</strong> (ou car) introduit une explication, une cause.'],
+  ['« La lecture enrichit le vocabulaire ; … , il faut lire chaque jour. » Quel connecteur introduit une conséquence ?', 'donc', ['cependant', 'car'], '<strong>Donc</strong> (ou c\'est pourquoi) introduit la <strong>conséquence</strong>.'],
+  ['Quel argument défend le mieux la thèse « Il faut protéger les forêts » ?', 'Les forêts abritent la moitié des espèces vivantes et produisent de l\'oxygène.', ['Les forêts sont vertes.', 'J\'aime me promener le dimanche.'], 'Un bon argument est une <strong>raison solide</strong>, générale, qui prouve la thèse.'],
+  ['Dans une lettre pour convaincre le maire, quelle formule de fin convient ?', 'Je vous prie d\'agréer, Monsieur le Maire, l\'expression de mes salutations respectueuses.', ['Salut, à plus !', 'Gros bisous.'], 'Une lettre officielle demande une <strong>formule de politesse</strong> adaptée au destinataire.'],
+  ['Pour réfuter un argument adverse, on peut commencer par…', 'Certes…, mais…', ['Il était une fois…', 'Premièrement, deuxièmement, troisièmement…'], '« <strong>Certes</strong>… <strong>mais</strong>… » : on reconnaît une part de vrai à l\'adversaire, puis on le réfute. C\'est une concession.'],
+];
+GEN.argumenter = () => { const [q, r, f, e] = pick(ARGUMENTER); return qcm(`<p class="tx-question">${q}</p>`, r, f, e, { voix: q, notion: 'Argumenter' }); };
+
+/* ---------- 4e – 3e : écrire avec des figures ---------- */
+const FIG_ECRIRE = [
+  ['Transforme « La lune est ronde » en <strong>comparaison</strong>.', 'La lune est ronde comme une pièce d\'or.', ['La lune est une pièce d\'or.', 'La lune sourit aux enfants.'], 'Une <strong>comparaison</strong> utilise un outil : comme, tel, semblable à…'],
+  ['Transforme « La lune est ronde » en <strong>métaphore</strong>.', 'La lune, pièce d\'or perdue dans le ciel, brillait.', ['La lune est ronde comme une pièce d\'or.', 'La lune est très très ronde.'], 'Une <strong>métaphore</strong> assimile sans outil de comparaison.'],
+  ['Transforme « Le vent souffle » en <strong>personnification</strong>.', 'Le vent gémit et frappe aux carreaux.', ['Le vent souffle à cent kilomètres à l\'heure.', 'Le vent souffle comme une tempête.'], 'Le vent « gémit et frappe » comme une personne : <strong>personnification</strong>.'],
+  ['Transforme « Il fait chaud » en <strong>hyperbole</strong>.', 'Il fait une chaleur à faire fondre les pierres.', ['Il fait chaud comme en été.', 'Il fait chaud, mais il fait froid.'], 'Faire fondre les pierres : c\'est une <strong>exagération</strong>, une hyperbole.'],
+  ['Écris une <strong>anaphore</strong> pour parler de la mer.', 'La mer qui gronde, la mer qui berce, la mer qui nous attend.', ['La mer est bleue comme le ciel.', 'La mer est immense.'], 'Le même groupe, « <strong>la mer</strong> », est répété en tête : c\'est une <strong>anaphore</strong>.'],
+  ['Écris une <strong>antithèse</strong> sur la ville.', 'Le jour, la ville crie ; la nuit, elle se tait.', ['La ville crie comme une foule.', 'La ville est très grande.'], 'Le jour et la nuit, crier et se taire : deux idées <strong>opposées</strong>, c\'est une antithèse.'],
+  ['Transforme « Le soleil se couche » en <strong>métaphore</strong>.', 'Le soleil, braise rouge, s\'éteint dans la mer.', ['Le soleil se couche comme une braise.', 'Le soleil se couche très tôt.'], 'Le soleil est assimilé à une braise, sans « comme » : <strong>métaphore</strong>.'],
+];
+GEN.figuresEcrire = () => { const [q, r, f, e] = pick(FIG_ECRIRE); return qcm(`<p class="tx-question">${q}</p>`, r, f, e, { voix: q.replace(/<[^>]+>/g, ''), notion: 'Écrire avec des figures' }); };
+/* ============================================================
+   MNEMOTEXTES — DIRE ET RÉCITER : LES TEXTES À APPRENDRE PAR CŒUR
+   Tous du domaine public. Une ligne = un vers (ou une phrase, pour la prose).
+   ============================================================ */
+const RECITATIONS = {
+  grenouille: { titre: 'La Grenouille qui se veut faire aussi grosse que le Bœuf', auteur: 'Jean de La Fontaine', source: 'Fables, 1668', texte: `Une Grenouille vit un Bœuf
+Qui lui sembla de belle taille.
+Elle, qui n'était pas grosse en tout comme un œuf,
+Envieuse, s'étend, et s'enfle, et se travaille
+Pour égaler l'animal en grosseur,
+Disant : « Regardez bien, ma sœur ;
+Est-ce assez ? dites-moi ; n'y suis-je point encore ?
+— Nenni. — M'y voici donc ? — Point du tout. — M'y voilà ?
+— Vous n'en approchez point. » La chétive pécore
+S'enfla si bien qu'elle creva.
+Le monde est plein de gens qui ne sont pas plus sages :
+Tout bourgeois veut bâtir comme les grands seigneurs,
+Tout petit prince a des ambassadeurs,
+Tout marquis veut avoir des pages.` },
+  corbeau: { titre: 'Le Corbeau et le Renard', auteur: 'Jean de La Fontaine', source: 'Fables, 1668', texte: `Maître Corbeau, sur un arbre perché,
+Tenait en son bec un fromage.
+Maître Renard, par l'odeur alléché,
+Lui tint à peu près ce langage :
+« Hé ! bonjour, Monsieur du Corbeau.
+Que vous êtes joli ! que vous me semblez beau !
+Sans mentir, si votre ramage
+Se rapporte à votre plumage,
+Vous êtes le Phénix des hôtes de ces bois. »
+À ces mots le Corbeau ne se sent pas de joie ;
+Et pour montrer sa belle voix,
+Il ouvre un large bec, laisse tomber sa proie.
+Le Renard s'en saisit, et dit : « Mon bon Monsieur,
+Apprenez que tout flatteur
+Vit aux dépens de celui qui l'écoute :
+Cette leçon vaut bien un fromage, sans doute. »
+Le Corbeau, honteux et confus,
+Jura, mais un peu tard, qu'on ne l'y prendrait plus.` },
+  cigale: { titre: 'La Cigale et la Fourmi', auteur: 'Jean de La Fontaine', source: 'Fables, 1668', texte: `La Cigale, ayant chanté
+Tout l'été,
+Se trouva fort dépourvue
+Quand la bise fut venue :
+Pas un seul petit morceau
+De mouche ou de vermisseau.
+Elle alla crier famine
+Chez la Fourmi sa voisine,
+La priant de lui prêter
+Quelque grain pour subsister
+Jusqu'à la saison nouvelle.
+« Je vous paierai, lui dit-elle,
+Avant l'Oût, foi d'animal,
+Intérêt et principal. »
+La Fourmi n'est pas prêteuse :
+C'est là son moindre défaut.
+« Que faisiez-vous au temps chaud ?
+Dit-elle à cette emprunteuse.
+— Nuit et jour à tout venant
+Je chantais, ne vous déplaise.
+— Vous chantiez ? j'en suis fort aise.
+Eh bien ! dansez maintenant. »` },
+  chaperon: { titre: 'Le Petit Chaperon rouge (le début)', auteur: 'Charles Perrault', source: 'Contes, 1697', texte: `Il était une fois une petite fille de Village,
+la plus jolie qu'on eût su voir ;
+sa mère en était folle,
+et sa mère-grand plus folle encore.
+Cette bonne femme lui fit faire un petit chaperon rouge,
+qui lui seyait si bien,
+que partout on l'appelait le Petit Chaperon rouge.` },
+  'loup-agneau': { titre: 'Le Loup et l\'Agneau (le début)', auteur: 'Jean de La Fontaine', source: 'Fables, 1668', texte: `La raison du plus fort est toujours la meilleure :
+Nous l'allons montrer tout à l'heure.
+Un Agneau se désaltérait
+Dans le courant d'une onde pure.
+Un Loup survient à jeun, qui cherchait aventure,
+Et que la faim en ces lieux attirait.
+« Qui te rend si hardi de troubler mon breuvage ?
+Dit cet animal plein de rage :
+Tu seras châtié de ta témérité.
+— Sire, répond l'Agneau, que Votre Majesté
+Ne se mette pas en colère ;
+Mais plutôt qu'elle considère
+Que je me vas désaltérant
+Dans le courant,
+Plus de vingt pas au-dessous d'Elle ;
+Et que par conséquent, en aucune façon,
+Je ne puis troubler sa boisson. »` },
+  'ciel-toit': { titre: 'Le ciel est, par-dessus le toit', auteur: 'Paul Verlaine', source: 'Sagesse, 1881', texte: `Le ciel est, par-dessus le toit,
+Si bleu, si calme !
+Un arbre, par-dessus le toit,
+Berce sa palme.
+
+La cloche, dans le ciel qu'on voit,
+Doucement tinte.
+Un oiseau sur l'arbre qu'on voit
+Chante sa plainte.
+
+Mon Dieu, mon Dieu, la vie est là,
+Simple et tranquille.
+Cette paisible rumeur-là
+Vient de la ville.
+
+— Qu'as-tu fait, ô toi que voilà
+Pleurant sans cesse,
+Dis, qu'as-tu fait, toi que voilà,
+De ta jeunesse ?` },
+  'chanson-automne': { titre: 'Chanson d\'automne', auteur: 'Paul Verlaine', source: 'Poèmes saturniens, 1866', texte: `Les sanglots longs
+Des violons
+De l'automne
+Blessent mon cœur
+D'une langueur
+Monotone.
+
+Tout suffocant
+Et blême, quand
+Sonne l'heure,
+Je me souviens
+Des jours anciens
+Et je pleure ;
+
+Et je m'en vais
+Au vent mauvais
+Qui m'emporte
+Deçà, delà,
+Pareil à la
+Feuille morte.` },
+  demain: { titre: 'Demain, dès l\'aube', auteur: 'Victor Hugo', source: 'Les Contemplations, 1856', texte: `Demain, dès l'aube, à l'heure où blanchit la campagne,
+Je partirai. Vois-tu, je sais que tu m'attends.
+J'irai par la forêt, j'irai par la montagne.
+Je ne puis demeurer loin de toi plus longtemps.
+
+Je marcherai les yeux fixés sur mes pensées,
+Sans rien voir au dehors, sans entendre aucun bruit,
+Seul, inconnu, le dos courbé, les mains croisées,
+Triste, et le jour pour moi sera comme la nuit.
+
+Je ne regarderai ni l'or du soir qui tombe,
+Ni les voiles au loin descendant vers Harfleur,
+Et quand j'arriverai, je mettrai sur ta tombe
+Un bouquet de houx vert et de bruyère en fleur.` },
+  mignonne: { titre: 'Mignonne, allons voir si la rose', auteur: 'Pierre de Ronsard', source: 'Odes, 1553', texte: `Mignonne, allons voir si la rose
+Qui ce matin avait déclose
+Sa robe de pourpre au soleil,
+A point perdu cette vesprée
+Les plis de sa robe pourprée,
+Et son teint au vôtre pareil.
+
+Las ! voyez comme en peu d'espace,
+Mignonne, elle a dessus la place
+Las ! las ! ses beautés laissé choir !
+Ô vraiment marâtre Nature,
+Puis qu'une telle fleur ne dure
+Que du matin jusques au soir !
+
+Donc, si vous me croyez, mignonne,
+Tandis que votre âge fleuronne
+En sa plus verte nouveauté,
+Cueillez, cueillez votre jeunesse :
+Comme à cette fleur la vieillesse
+Fera ternir votre beauté.` },
+  dormeur: { titre: 'Le Dormeur du val', auteur: 'Arthur Rimbaud', source: '1870', texte: `C'est un trou de verdure où chante une rivière
+Accrochant follement aux herbes des haillons
+D'argent ; où le soleil, de la montagne fière,
+Luit : c'est un petit val qui mousse de rayons.
+
+Un soldat jeune, bouche ouverte, tête nue,
+Et la nuque baignant dans le frais cresson bleu,
+Dort ; il est étendu dans l'herbe, sous la nue,
+Pâle dans son lit vert où la lumière pleut.
+
+Les pieds dans les glaïeuls, il dort. Souriant comme
+Sourirait un enfant malade, il fait un somme :
+Nature, berce-le chaudement : il a froid.
+
+Les parfums ne font pas frissonner sa narine ;
+Il dort dans le soleil, la main sur sa poitrine
+Tranquille. Il a deux trous rouges au côté droit.` },
+  albatros: { titre: 'L\'Albatros (les deux premières strophes)', auteur: 'Charles Baudelaire', source: 'Les Fleurs du mal, 1861', texte: `Souvent, pour s'amuser, les hommes d'équipage
+Prennent des albatros, vastes oiseaux des mers,
+Qui suivent, indolents compagnons de voyage,
+Le navire glissant sur les gouffres amers.
+
+À peine les ont-ils déposés sur les planches,
+Que ces rois de l'azur, maladroits et honteux,
+Laissent piteusement leurs grandes ailes blanches
+Comme des avirons traîner à côté d'eux.` },
+  mirabeau: { titre: 'Le Pont Mirabeau (le début)', auteur: 'Guillaume Apollinaire', source: 'Alcools, 1913', texte: `Sous le pont Mirabeau coule la Seine
+Et nos amours
+Faut-il qu'il m'en souvienne
+La joie venait toujours après la peine
+
+Vienne la nuit sonne l'heure
+Les jours s'en vont je demeure
+
+Les mains dans les mains restons face à face
+Tandis que sous
+Le pont de nos bras passe
+Des éternels regards l'onde si lasse
+
+Vienne la nuit sonne l'heure
+Les jours s'en vont je demeure` },
+};
+/* ============================================================
+   MNEMOTEXTES — LES QUIZ DE COURS : 10 questions tirées d'une banque fixe
+   (les mots du cours à savoir : genres, registres, narrateur, théâtre, figures de style).
+   Chaque question : { q, r (bonne réponse), f (mauvaises réponses), e (explication), v (phrase lue) }
+   Rappel : le GENRE dit de quoi parle le texte et sous quelle forme (conte, fable, roman policier…) ;
+   le REGISTRE dit l'impression qu'il laisse au lecteur (comique, dramatique, tragique…).
+   ============================================================ */
+const QUIZ = {
+  'ce-lire': [
+    { q: 'Le <strong>titre</strong> d\'un texte sert à…', r: 'dire de quoi il va parler', f: ['dire qui l\'a écrit', 'compter les lignes'], e: 'Le titre annonce le sujet. Le nom de l\'<strong>auteur</strong>, lui, dit qui a écrit le texte.' },
+    { q: 'L\'<strong>auteur</strong> d\'un texte, c\'est…', r: 'la personne qui l\'a écrit', f: ['le personnage principal', 'la personne qui le lit'], e: 'Jean de La Fontaine est l\'auteur de la fable <em>Le Corbeau et le Renard</em>.' },
+    { q: 'Un <strong>conte</strong> commence souvent par…', r: '« Il était une fois »', f: ['« Cher ami »', '« Ingrédients »'], e: 'Le conte raconte une histoire inventée, souvent merveilleuse, qui commence par <em>Il était une fois</em>.' },
+    { q: 'Une <strong>fable</strong> est une courte histoire qui se termine par…', r: 'une leçon, la morale', f: ['une recette', 'une devinette'], e: 'La fable donne une leçon de vie : c\'est la <strong>morale</strong>. Ses personnages sont souvent des animaux.' },
+    { q: 'Un <strong>poème</strong> est écrit…', r: 'en vers, souvent avec des rimes', f: ['en longues phrases sans retour à la ligne', 'avec des numéros'], e: 'Chaque ligne d\'un poème est un <strong>vers</strong>. Les vers qui finissent par le même son <strong>riment</strong>.' },
+    { q: 'Un groupe de vers séparé des autres par un blanc s\'appelle…', r: 'une strophe', f: ['un paragraphe', 'un chapitre'], e: 'Dans un poème, les vers sont regroupés en <strong>strophes</strong>.' },
+    { q: 'Les <strong>personnages</strong> d\'une histoire, ce sont…', r: 'ceux qui agissent dans l\'histoire', f: ['les mots difficiles', 'les lecteurs'], e: 'Le corbeau et le renard sont les personnages de la fable.' },
+    { q: 'Le <strong>personnage principal</strong>, c\'est celui…', r: 'dont on parle le plus', f: ['qui arrive en dernier', 'qui a le nom le plus long'], e: 'L\'histoire tourne autour de lui : on le suit du début à la fin.' },
+    { q: 'Pour ne pas répéter « le loup », le texte peut écrire…', r: '« il » ou « l\'animal »', f: ['« elle »', '« nous »'], e: 'Ce sont des <strong>reprises</strong> : un pronom (<em>il</em>) ou un autre groupe nominal (<em>l\'animal</em>, <em>la bête</em>).' },
+    { q: 'Un texte <strong>drôle</strong> nous donne envie…', r: 'de rire', f: ['de pleurer', 'd\'avoir peur'], e: 'Un texte drôle appartient au registre <strong>comique</strong>.' },
+    { q: 'Une histoire se raconte souvent dans l\'ordre…', r: 'début, problème, fin', f: ['fin, début, problème', 'problème, fin, début'], e: 'Au début, tout va bien ; puis un <strong>problème</strong> arrive ; à la <strong>fin</strong>, il est résolu.' },
+    { q: 'Les <strong>guillemets</strong> « … » montrent…', r: 'qu\'un personnage parle', f: ['qu\'on pose une question', 'que l\'histoire est finie'], e: 'Les paroles des personnages sont placées entre guillemets ; le <strong>tiret</strong> montre qu\'un autre personnage prend la parole.' },
+  ],
+  'cm-lire': [
+    { q: 'Le <strong>genre</strong> d\'un texte dit…', r: 'quelle sorte de texte c\'est : conte, fable, roman policier…', f: ['l\'impression qu\'il nous laisse', 'le nombre de pages'], e: 'Le genre dépend du contenu et de la forme. L\'impression laissée, c\'est le <strong>registre</strong>.' },
+    { q: 'Le <strong>registre</strong> d\'un texte dit…', r: 'l\'impression qu\'il laisse au lecteur', f: ['la sorte de texte', 'l\'époque où il a été écrit'], e: 'Rire : registre <strong>comique</strong>. Pitié : <strong>pathétique</strong>. Suspense : <strong>dramatique</strong>.' },
+    { q: 'Dans un <strong>roman policier</strong>, on cherche…', r: 'le coupable d\'un crime ou d\'un vol', f: ['un trésor magique', 'la morale'], e: 'Un enquêteur rassemble des <strong>indices</strong> pour trouver le coupable.' },
+    { q: 'Le registre <strong>merveilleux</strong>, c\'est quand…', r: 'la magie paraît naturelle dans l\'histoire', f: ['l\'histoire fait rire', 'l\'histoire est vraie'], e: 'Fées, animaux qui parlent, objets magiques : personne ne s\'en étonne dans le conte.' },
+    { q: 'Le registre <strong>pathétique</strong> fait naître…', r: 'la pitié, l\'émotion', f: ['le rire', 'la peur des fantômes'], e: 'La petite chèvre de M. Seguin, seule face au loup, nous émeut : c\'est pathétique.' },
+    { q: 'Le registre <strong>dramatique</strong> crée…', r: 'du suspense : on se demande ce qui va arriver', f: ['une leçon', 'une description'], e: 'Une tempête, une poursuite : l\'action est tendue, on tremble pour les personnages.' },
+    { q: 'Quand le narrateur dit « je » et participe à l\'histoire, le récit est…', r: 'à la première personne', f: ['à la troisième personne', 'au présent'], e: 'Le narrateur est alors un <strong>personnage</strong> de l\'histoire.' },
+    { q: 'Quand le narrateur raconte avec « il » ou « elle », le récit est…', r: 'à la troisième personne', f: ['à la première personne', 'en vers'], e: 'Le narrateur raconte de l\'extérieur l\'histoire de ses personnages.' },
+    { q: 'Le <strong>narrateur</strong>, c\'est…', r: 'celui qui raconte l\'histoire', f: ['celui qui l\'a écrite', 'celui qui l\'illustre'], e: 'Attention : l\'<strong>auteur</strong> écrit le livre, le <strong>narrateur</strong> raconte dans le livre.' },
+    { q: 'La <strong>morale</strong> de la fable est…', r: 'la leçon à retenir', f: ['le titre', 'le premier vers'], e: '« Apprenez que tout flatteur vit aux dépens de celui qui l\'écoute » : c\'est la morale du <em>Corbeau et le Renard</em>.' },
+    { q: 'Le <strong>schéma narratif</strong> d\'un récit commence par…', r: 'la situation initiale', f: ['le dénouement', 'la situation finale'], e: 'Situation initiale, élément perturbateur, péripéties, dénouement, situation finale.' },
+    { q: 'L\'<strong>élément perturbateur</strong>, c\'est…', r: 'l\'événement qui lance l\'histoire', f: ['la fin heureuse', 'le nom du héros'], e: 'Le loup apparaît, la tempête éclate : tout bascule, l\'aventure commence.' },
+  ],
+  '65-lire': [
+    { q: 'Le <strong>genre</strong> et le <strong>registre</strong>, c\'est…', r: 'deux choses différentes : la sorte de texte, et l\'impression qu\'il laisse', f: ['la même chose', 'deux noms de l\'auteur'], e: 'Une pièce de théâtre (genre) peut être comique ou tragique (registre).' },
+    { q: 'Le registre <strong>épique</strong> raconte…', r: 'les exploits d\'un héros, en les grandissant', f: ['les sentiments d\'un poète', 'une petite histoire drôle'], e: 'L\'<em>Odyssée</em> d\'Homère raconte les aventures extraordinaires d\'Ulysse.' },
+    { q: 'Le registre <strong>lyrique</strong> exprime…', r: 'les sentiments personnels', f: ['des exploits guerriers', 'une enquête'], e: '« Demain, dès l\'aube… » : Victor Hugo exprime son chagrin. On y trouve souvent « je ».' },
+    { q: 'Une <strong>épopée</strong>, c\'est…', r: 'un long récit des exploits d\'un héros', f: ['une courte fable', 'une recette ancienne'], e: 'L\'<em>Iliade</em> et l\'<em>Odyssée</em> sont des épopées.' },
+    { q: 'Au théâtre, une <strong>réplique</strong>, c\'est…', r: 'ce que dit un personnage avant qu\'un autre parle', f: ['le décor', 'le titre de la pièce'], e: 'Les répliques s\'enchaînent : c\'est le <strong>dialogue</strong> théâtral.' },
+    { q: 'Les <strong>didascalies</strong> sont…', r: 'les indications pour jouer, souvent en italique', f: ['les paroles des personnages', 'les applaudissements'], e: 'Elles disent qui parle, ses gestes, son ton : « <em>Il crie</em> ».' },
+    { q: 'Un long discours d\'un personnage seul sur scène est…', r: 'un monologue', f: ['un dialogue', 'une didascalie'], e: 'Le monologue d\'Harpagon dans <em>L\'Avare</em> (acte IV, scène 7) est célèbre.' },
+    { q: 'Une pièce de théâtre est découpée en…', r: 'actes et scènes', f: ['chapitres et paragraphes', 'strophes et vers'], e: 'Une nouvelle scène commence quand un personnage entre ou sort.' },
+    { q: 'Une <strong>comédie</strong> se termine en général…', r: 'bien, et fait rire', f: ['par la mort du héros', 'sans dialogue'], e: 'Molière a écrit des comédies : <em>L\'Avare</em>, <em>Le Bourgeois gentilhomme</em>.' },
+    { q: 'Un <strong>alexandrin</strong> est un vers de…', r: 'douze syllabes', f: ['huit syllabes', 'dix syllabes'], e: '« De-main, dès l\'aube, à l\'heu-re où blan-chit la cam-pagne » : douze syllabes.' },
+    { q: 'Une <strong>comparaison</strong> rapproche deux choses avec…', r: 'un mot comme « comme », « tel », « pareil à »', f: ['aucun mot de comparaison', 'un point d\'exclamation'], e: '« Il est rusé <strong>comme</strong> un renard » : comparaison.' },
+    { q: 'Une <strong>métaphore</strong> rapproche deux choses…', r: 'sans mot de comparaison', f: ['avec « comme »', 'en répétant un mot'], e: '« Ce garçon est un renard » : on dit qu\'il <em>est</em> un renard, sans « comme ».' },
+  ],
+  '43-lire': [
+    { q: 'Le registre <strong>tragique</strong> montre…', r: 'un personnage écrasé par un destin auquel il ne peut échapper', f: ['une situation qui fait rire', 'une description de paysage'], e: 'Dans la tragédie, le héros lutte en vain : la fatalité l\'emporte.' },
+    { q: 'Le registre <strong>satirique</strong>…', r: 'se moque des défauts de la société pour les dénoncer', f: ['exprime le chagrin', 'raconte des exploits'], e: 'La satire fait rire, mais pour critiquer : Voltaire, La Bruyère.' },
+    { q: 'Le registre <strong>polémique</strong>…', r: 'attaque une idée ou une personne avec vigueur', f: ['décrit calmement', 'émerveille le lecteur'], e: 'Un pamphlet, un discours violent contre l\'injustice sont polémiques.' },
+    { q: 'Le registre <strong>fantastique</strong> fait hésiter le lecteur entre…', r: 'une explication naturelle et une explication surnaturelle', f: ['le rire et les larmes', 'deux coupables'], e: 'Dans <em>Le Horla</em> de Maupassant, le narrateur est-il fou, ou un être invisible le hante-t-il ?' },
+    { q: 'Le <strong>naturalisme</strong> (Zola) cherche à montrer…', r: 'la réalité, même dure, comme une étude scientifique', f: ['un monde de fées', 'des héros parfaits'], e: '<em>Germinal</em> décrit la vie des mineurs avec une grande précision.' },
+    { q: 'Une <strong>personnification</strong>…', r: 'prête des traits humains à une chose ou un animal', f: ['exagère beaucoup', 'oppose deux mots contraires'], e: '« La rivière chante » : la rivière agit comme une personne.' },
+    { q: 'Une <strong>hyperbole</strong>…', r: 'exagère pour frapper l\'esprit', f: ['atténue la réalité', 'répète le début des vers'], e: '« Je meurs de faim », « mille fois merci ».' },
+    { q: 'Un <strong>oxymore</strong> réunit…', r: 'deux mots de sens contraires', f: ['deux mots qui riment', 'deux phrases identiques'], e: '« Cette obscure clarté » (Corneille) : obscur et clair sont contraires.' },
+    { q: 'Une <strong>anaphore</strong>, c\'est…', r: 'la répétition d\'un mot en début de vers ou de phrase', f: ['une question sans réponse', 'un mot de comparaison'], e: '« Rome, l\'unique objet… / Rome, à qui… / Rome… » (Corneille).' },
+    { q: 'Un <strong>sonnet</strong> est un poème de…', r: 'quatorze vers : deux quatrains et deux tercets', f: ['douze vers', 'quatre strophes de quatre vers'], e: '<em>Le Dormeur du val</em> de Rimbaud est un sonnet.' },
+    { q: 'Dans un texte <strong>argumentatif</strong>, la <strong>thèse</strong> est…', r: 'l\'idée que l\'auteur défend', f: ['un exemple', 'le titre'], e: 'Les <strong>arguments</strong> soutiennent la thèse ; les <strong>exemples</strong> illustrent les arguments.' },
+    { q: 'Un <strong>argument</strong> se distingue d\'un <strong>exemple</strong> parce qu\'il…', r: 'donne une raison, alors que l\'exemple illustre', f: ['est toujours plus court', 'se trouve à la fin'], e: '« Lire enrichit le vocabulaire » (argument) ; « en lisant Jules Verne, j\'ai appris le mot <em>scaphandre</em> » (exemple).' },
+  ],
+};
+const NOTION_QUIZ = { 'ce-lire': 'Cours CE : lire', 'cm-lire': 'Cours CM : lire', '65-lire': 'Cours 6e – 5e : lire', '43-lire': 'Cours 4e – 3e : lire' };
+function questionsQuiz(cle, n) {
+  return shuffle(QUIZ[cle]).slice(0, n).map((x) => {
+    const base = { enonce: `<span class="mm-cours">Question de cours</span>${x.q.replace(/…/, '<span class="mm-trou">…</span>')}`, voix: x.v || x.q.replace(/<[^>]+>/g, '').replace(/…/g, ''), explication: x.e, oral: x.o, notion: NOTION_QUIZ[cle], court: x.q.replace(/<[^>]+>/g, '') };
+    return { ...base, choix: shuffle([x.r, ...x.f]).map((v) => ({ v, html: v })), bonne: x.r, rep: x.r };
+  });
+}
+/* ============================================================
+   MNEMOTEXTES : LE TABLEAU, SANS LES LETTRES ROUGES DE MNEMORTHO
+   Ici, on lit des textes d'auteurs : on ne colore pas leurs lettres. On garde seulement les guillemets insécables,
+   pour que « et » ne se retrouvent jamais seuls en début ou en fin de ligne.
+   ============================================================ */
+function guillemetsInsecables(html) { return String(html).replace(/«(?:\s|&nbsp;)*/g, '« ').replace(/(?:\s|&nbsp;)*»/g, ' »'); }
+function presenteTableau(html) { return guillemetsInsecables(html); }
+function ecritSurTableau() {}
+const LEGENDE_TABLEAU = '';
+let rapideMinuteur = null;   /* le test de rapidité de MNEMORTHO n'existe pas ici */
+function imageDuMot() { return ''; }   /* pas d'image de mot dans MNEMOTEXTES */
+function rougitCitations() {}
+
+/* ------------------------------------------------------------
+   L'ACCUEIL : les quatre onglets de niveau, les trois parties, la liste des exercices
+   ------------------------------------------------------------ */
+let classeAccueil = (() => { try { return localStorage.getItem('mnemotextes-classe') || 'ce'; } catch (e) { return 'ce'; } })();
+if (!CLASSES.some((c) => c.id === classeAccueil)) classeAccueil = 'ce';
+function dessinePortail() {
+  const C = CLASSES.find((c) => c.id === classeAccueil);
+  $('home-classes').innerHTML = CLASSES.map((c) => `<button type="button" class="classe-onglet${c.id === classeAccueil ? ' on' : ''}" data-classe="${c.id}" role="tab" aria-selected="${c.id === classeAccueil}">${c.nom}</button>`).join('');
+  $('home-classes-note').textContent = `Exercices pour le ${C.cycle}. Les autres onglets restent ouverts : tu peux aller voir plus facile ou plus difficile.`;
+  PARTIES.forEach((partie) => {
+    let n = 0, nb = 0;
+    const L0 = PARCOURS[partie].map((e, k) => ({ e, k })).filter(({ e }) => e.classes.includes(classeAccueil));
+    const L = [...L0.filter(({ e }) => !e.bilan && !e.avenir && !e.quizCours), ...L0.filter(({ e }) => e.bilan), ...L0.filter(({ e }) => e.quizCours), ...L0.filter(({ e }) => e.avenir)];
+    const nEx = L.filter(({ e }) => !e.bilan && !e.avenir && !e.quizCours && !e.savant).length, premierBilan = L.findIndex(({ e }) => e.bilan), premierQuiz = L.findIndex(({ e }) => e.quizCours), premierAvenir = L.findIndex(({ e }) => e.avenir);
+    let nq = 0;
+    const nBilans = L.filter(({ e }) => e.bilan).length, nQuiz = L.filter(({ e }) => e.quizCours).length;
+    const titreEx = nEx ? `<p class="home-etape"><strong>Apprendre pas à pas</strong> : ${nEx} exercices, une notion à la fois, avec des questions de plus en plus difficiles. Les questions changent à chaque partie.</p>` : '';
+    const avecTables = L.some(({ e }) => e.oral), avecCulture = L.some(({ e }) => e.culture);
+    const titreBilan = `<p class="home-etape"><strong>Faire le bilan</strong> : toutes les notions de la partie, mélangées${avecTables ? ', et les tables à savoir par cœur' : ''}.</p>`;
+    const titreQuiz = avecCulture
+      ? '<p class="home-etape"><strong>Retenir</strong> : le quiz de cours (les questions à savoir par cœur, toujours les mêmes) et le quiz de culture (savants, métiers, œuvres d\'art… de cette page).</p>'
+      : '<p class="home-etape"><strong>Retenir le cours</strong> : les questions de cours à savoir par cœur. Ce sont toujours les mêmes qui reviennent.</p>';
+    const titreAvenir = '<p class="home-etape"><strong>Bientôt</strong> : les exercices prévus par le programme, qui arrivent.</p>';
+    document.querySelector(`[data-liste="${partie}"]`).innerHTML = titreEx + L.map(({ e, k }, idx) => {
+      /* 3 déc. 2026 : « Bilan » et « Quiz » tout court quand il n'y en a qu'un ; numérotés quand il y en a plusieurs */
+      const nom = e.bilan ? (nBilans > 1 ? `Bilan ${++nb}` : 'Bilan') : e.quizCours ? (nQuiz > 1 ? `Quiz ${++nq}` : 'Quiz') : e.avenir || e.savant ? '' : `Exercice ${++n}`;
+      const avant = (idx === premierBilan ? titreBilan : '') + (idx === premierQuiz ? titreQuiz : '') + (idx === premierAvenir ? titreAvenir : '');
+      /* le diaporama d'un savant, glissé après l'exercice qui lui correspond (voir x-parcours-savants.js) */
+      if (e.savant) return avant + diapoCaseAccueil(e, partie, k);
+      return avant + (e.avenir
+        ? `<button type="button" class="home-mode-button avenir" disabled><span class="label">${e.titre}</span><span class="desc">bientôt</span></button>`
+        : `<button type="button" class="home-mode-button${e.bilan ? ' bilan' : ''}${e.quizCours ? ' bilan quiz' : ''}" data-partie-ex="${partie}" data-k="${k}" data-nom="${nom}"><span class="label"><strong>${nom}</strong><br>${e.titre}</span></button>`);
+    }).join('') || '<p class="sous">Pas encore d\'exercice à ce niveau.</p>';
+  });
+  document.querySelectorAll('[data-classe]').forEach((b) => b.addEventListener('click', () => {
+    classeAccueil = b.dataset.classe;
+    try { localStorage.setItem('mnemotextes-classe', classeAccueil); } catch (e) {}
+    dessinePortail();
+  }));
+  document.querySelectorAll('[data-partie-ex]').forEach((b) => b.addEventListener('click', () => {
+    const p = b.dataset.partieEx, e = PARCOURS[p][Number(b.dataset.k)], C = CLASSES.find((c) => c.id === classeAccueil);
+    if (e.savant) { diapoOuvreQuestions(e, p); return; }
+    openGame({ ...e, partie: p, titreComplet: `${C.nom} · ${PARTIES_NOM[p]} · ${b.dataset.nom.toLowerCase()} : ${e.titre}` });
+  }));
+  document.querySelectorAll('[data-savant-voir]').forEach((b) => b.addEventListener('click', () => {
+    const p = b.dataset.savantVoir, e = PARCOURS[p][Number(b.dataset.k)];
+    diapoLance(diapoSavant(e.savant), { depuis: "parcours" });
+  }));
+}
+let partieAccueil = '';
+function montrePartie(p) {
+  partieAccueil = p || '';
+  $('home-parties').classList.toggle('choisie', !!partieAccueil);
+  document.querySelectorAll('#home-parties .home-partie').forEach((b) => { const on = b.dataset.partie === partieAccueil; b.classList.toggle('on', on); b.setAttribute('aria-current', on ? 'true' : 'false'); });
+  PARTIES.forEach((k) => $(`home-${k}`).classList.toggle('hidden', partieAccueil !== k));
+  window.scrollTo(0, partieAccueil ? $('home-classes').getBoundingClientRect().top + window.scrollY - 70 : 0);
+}
+document.querySelectorAll('[data-partie]').forEach((b) => b.addEventListener('click', () => montrePartie(b.dataset.partie)));
+function showPanel(name) {
+  $('welcome-panel').classList.toggle('hidden', name !== 'welcome');
+  $('natures-panel').classList.toggle('hidden', name !== 'natures');
+  $('results-panel').classList.toggle('hidden', name !== 'results');
+  $('bg-mosaic').classList.toggle('hidden', name !== 'welcome');
+  document.body.classList.toggle('in-exercise', name !== 'welcome');
+  window.scrollTo(0, 0);
+}
+
+/* Mosaïque de l'accueil, floutée et pâlie, nette au survol, comme dans Mnemart.
+   MNEMOTEXTES : au centre, sur deux cases, « Le scribe au travail » ; autour, les portraits des écrivains.
+   Les images viennent directement de Wikimedia Commons (pas de copie dans le dossier assets). */
+const mosaUrl = (f, l) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f)}?width=${l}`;
+const BG_MOSAIC_CENTRE = 'The Scribe at Work.jpg';
+const BG_MOSAIC_FILES = [
+  'Hyacinthe Rigaud - Portrait de Jean de La Fontaine (1621-1695), poète - P2441 - Musée Carnavalet.jpg',
+  'Portrait de Charles Perrault par Charles Le Brun.jpg',
+  'Pierre Mignard - Portrait de Jean-Baptiste Poquelin dit Molière (1622-1673) - Google Art Project (cropped).jpg',
+  'Cliché Bertall - Victor Hugo - Google Art Project.jpg',
+  'Nadar Alphonse Daudet.jpg',
+  'Guy de Maupassant fotograferad av Félix Nadar 1888.jpg',
+  'Manet, Edouard - Portrait of Emile Zola.jpg',
+  'Carjat Arthur Rimbaud 1872.jpg',
+  'Étienne Carjat, Portrait of Charles Baudelaire, circa 1862.jpg',
+  'Félix Nadar 1820-1910 portraits Jules Verne (restoration).jpg',
+];
+function initMosaic() {
+  const c = $('bg-mosaic');
+  const tuile = (f, cl) => `<div class="bg-tile${cl ? ` ${cl}` : ''}"><img src="${mosaUrl(f, cl ? 900 : 400)}" alt="" loading="lazy" draggable="false" onerror="this.style.visibility='hidden';" /></div>`;
+  c.innerHTML = tuile(BG_MOSAIC_CENTRE, 'bg-centre') + BG_MOSAIC_FILES.map((f) => tuile(f)).join('');
+  c.querySelectorAll('.bg-tile').forEach((tile) => {
+    tile.addEventListener('click', () => {
+      const was = tile.classList.contains('touched');
+      c.querySelectorAll('.bg-tile.touched').forEach((t) => t.classList.remove('touched'));
+      if (!was) tile.classList.add('touched');
+    });
+    tile.addEventListener('mouseenter', () => tile.classList.add('touched'));
+    tile.addEventListener('mouseleave', () => tile.classList.remove('touched'));
+  });
+}
+
+/* ------------------------------------------------------------
+   LE JEU
+   Une partie = 10 questions (12 ou 14 pour un bilan), fabriquées au moment où l'on appuie sur « Démarrer ».
+   Erreur : un sorcier grincheux encourage à recommencer (2e essai) ; après deux erreurs, la bonne réponse
+   s'affiche. Le score compte les réponses trouvées du premier coup.
+   ------------------------------------------------------------ */
+let currentGame = null;
+const game = { questions: [], index: 0, score: 0, essais: 0, fini: false, repondu: false, erreurs: [], parNotion: {} };
+function fabriqueQuestions(e) {
+  if (e.quiz) return questionsQuiz(e.quiz, e.n || 12);
+  if (e.rapide) return questionsRapides(e);   /* v23 : le test de rapidité */
+  const n = e.n || 10, ordre = e.mix ? shuffle(e.mix) : [e.gen], vus = new Set(), L = [];
+  for (let k = 0; k < n; k += 1) {
+    const p = n > 1 ? k / (n - 1) : 0, g = ordre[k % ordre.length];
+    let q, cle, essai = 0;
+    do { q = GEN[g](p); cle = `${q.enonce}|${q.rep}|${q.figure || ''}`; essai += 1; } while (vus.has(cle) && essai < 30);
+    vus.add(cle); L.push(q);
+  }
+  return L;
+}
+function openGame(e) {
+  currentGame = e;
+  $('nat-ready-explanation').innerHTML = (e.consigne || '') + (e.rapide ? rapideChoixHtml() : '') + (e.corrige ? '' : LEGENDE_TABLEAU);
+  $('nat-game-title').textContent = e.titreComplet || e.titre;
+  showPanel('natures');
+  $('nat-ready-screen').classList.remove('hidden');
+  $('nat-quiz-grid').classList.add('hidden');
+  $('nat-quiz-grid').classList.remove('co-mode');
+  $('nat-listen-button').textContent = e.corrige ? '🔊 Écouter le texte' : '🔊 Écouter la question';
+  $('nat-progress-label').textContent = e.corrige ? 'Le texte à corriger' : `Question 1 / ${e.n || 10}`;
+  $('nat-score-label').textContent = scoreLabel(0);
+  $('nat-progress-bar').style.width = '0';
+}
+const scoreLabel = (n) => `${fmtPts(n)} bonne${n > 1 ? 's' : ''} réponse${n > 1 ? 's' : ''}`;
+function startGame() {
+  if (!currentGame) return;
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  if (currentGame.recite) { ouvreRecitation(currentGame); return; }   /* MNEMOTEXTES : un texte à réciter ouvre le panneau du micro */
+  if (currentGame.corrige) { startCorrige(currentGame); return; }
+  $('nat-quiz-grid').classList.remove('co-mode');
+  game.questions = fabriqueQuestions(currentGame);
+  game.index = 0; game.score = 0; game.fini = false; game.erreurs = []; game.parNotion = {};
+  showPanel('natures');
+  $('nat-ready-screen').classList.add('hidden');
+  $('nat-quiz-grid').classList.remove('hidden');
+  showQuestion();
+}
+function updateProgress() {
+  $('nat-progress-label').textContent = `Question ${game.index + 1} / ${game.questions.length}`;
+  $('nat-score-label').textContent = scoreLabel(game.score);
+  $('nat-progress-bar').style.width = `${(game.index / game.questions.length) * 100}%`;
+}
+const touchesClavier = (h, neg) => ['7', '8', '9', '4', '5', '6', '1', '2', '3', ',', '0', '⌫', ...(h ? ['h'] : []), ...(neg ? ['−'] : [])];
+function showQuestion() {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  nouvellesFleches();
+  const q = game.questions[game.index];
+  game.essais = 0; game.repondu = false;
+  clearTimeout(rapideMinuteur);
+  $('nat-listen-button').classList.remove('hidden');
+  $('mm-zone').classList.remove('rapide-cache');
+  if (!q.rapide) $('rapide-marge')?.remove();
+  $('nat-sentence').innerHTML = `<span class="mm-enonce">${presenteTableau(nbspFr(q.enonce.replace(/^(?:Écris le mot que tu entends :|Quelle est la bonne écriture \?)<br>/, '')))}</span>${q.figure ? `<span class="mm-figure">${q.figure}</span>` : ''}`;
+  clearTimeout(minuteurSorcier);
+  $('nat-character-stage').innerHTML = '';
+  $('nat-character-stage').classList.remove('part');
+  $('nat-correction').classList.add('hidden');
+  $('nat-verdict-square').className = 'verdict-square';
+  $('nat-instruction').textContent = q.saisie ? (q.saisie.type === 'mot' ? 'Écris le mot :' : 'Écris ta réponse :') : 'Choisis la bonne réponse :';
+  /* 3 déc. 2026 : la voix lit aussi la question elle-même, dès qu'elle s'affiche (la dictée de mots a déjà sa propre voix,
+     et le test de rapidité reste silencieux) ; si le son est coupé, elle se tait. */
+  if (!(q.saisie && q.saisie.type === 'mot') && !q.rapide && volumeLevel) setTimeout(() => { if (game.questions[game.index] === q && !game.repondu) speak(voixMaths(q.voix || q.enonce), 'femme', 'phrase'); }, 450);
+  const z = $('mm-zone');
+  if (q.saisie && q.saisie.type === 'mot') {
+    /* la dictée de mots : la voix dit le mot dans sa phrase ; on l'écrit, avec les lettres accentuées sous la case */
+    z.innerHTML = `${champMot('mm-input', 'écris le mot ici')}<p id="mm-indice" class="mm-indice hidden" aria-live="polite"></p>
+      ${q.rapide ? '' : '<button type="button" class="secondary-button mm-reecoute" id="mm-reecoute">🔊 Réécouter le mot</button>'}
+      <button type="button" class="primary-button mm-valider" id="mm-valider">Valider ✓</button>`;
+    const inp = $('mm-input');
+    inp.value = '';
+    brancheAccents(inp);
+    const dis = () => { const prev = volumeLevel; if (!volumeLevel) volumeLevel = 3; speak(q.dire, 'femme', 'phrase'); volumeLevel = prev; };
+    $('mm-reecoute')?.addEventListener('click', dis);
+    $('mm-input-form').addEventListener('submit', (ev) => { ev.preventDefault(); valideSaisie(); });
+    $('mm-valider').addEventListener('click', valideSaisie);
+    if (!q.rapide) { setTimeout(dis, 350); if (window.matchMedia('(hover:hover)').matches) setTimeout(() => inp.focus(), 50); }
+  } else if (q.saisie) {
+    z.innerHTML = `<form class="mm-saisie" id="mm-form" autocomplete="off"><input id="mm-input" name="mm-reponse-calcul" type="text" inputmode="${q.saisie.h || q.saisie.neg ? 'text' : 'decimal'}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" aria-label="Ta réponse" placeholder="${q.saisie.h ? '15 h 45' : '?'}" />${q.saisie.unite ? `<span class="mm-unite">${q.saisie.unite}</span>` : ''}</form>
+      <p id="mm-indice" class="mm-indice hidden" aria-live="polite"></p>
+      <div class="mm-clavier${q.saisie.h || q.saisie.neg ? ' avec-h' : ''}">${touchesClavier(q.saisie.h, q.saisie.neg).map((t) => `<button type="button" class="mm-touche" data-t="${t}">${t}</button>`).join('')}</div>
+      <button type="button" class="primary-button mm-valider" id="mm-valider">Valider ✓</button>`;
+    const inp = $('mm-input');
+    z.querySelectorAll('.mm-touche').forEach((b) => b.addEventListener('click', () => {
+      if (game.repondu) return;
+      const t = b.dataset.t;
+      if (t === '⌫') inp.value = inp.value.slice(0, -1);
+      else if (t === 'h') inp.value = `${inp.value.trim()} h `;
+      else if (t === '−') inp.value = inp.value.startsWith('−') ? inp.value.slice(1) : `−${inp.value}`; /* v6 : change le signe */
+      else inp.value += t;
+    }));
+    /* v4 : comme dans MNEMOGRAM, la case est dans son propre petit formulaire, sans aucun champ de mot de passe :
+       Chrome ne la rattache donc plus au formulaire de connexion et n'y propose plus l'identifiant enregistré. */
+    inp.value = '';
+    inp.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); valideSaisie(); } });
+    $('mm-form').addEventListener('submit', (ev) => { ev.preventDefault(); valideSaisie(); });
+    /* au cas où un navigateur forcerait malgré tout un remplissage : on efface ce qui ressemble à un identifiant
+       (un @, ou un mot de 4 lettres ou plus). v5 : « 4,50 € », « 12 cm », « 15 h 45 », « 90 min » restent permis. */
+    const nettoie = () => { if (/@/.test(inp.value) || /\p{L}{4,}/u.test(inp.value)) inp.value = ''; };
+    inp.addEventListener('input', nettoie);
+    inp.addEventListener('change', nettoie);
+    setTimeout(nettoie, 300);
+    $('mm-valider').addEventListener('click', valideSaisie);
+    if (window.matchMedia('(hover:hover)').matches) setTimeout(() => inp.focus(), 50);
+  } else {
+    z.innerHTML = `<p id="mm-indice" class="mm-indice hidden" aria-live="polite"></p><div class="nature-buttons mm-choix${q.choix.length > 3 && q.choix.every((c) => c.html.length < 40) ? ' deux' : ''}">${q.choix.map((c) => `<button type="button" class="nature-button" data-v="${String(c.v).replace(/"/g, '&quot;')}">${c.html}</button>`).join('')}</div>`;
+    z.querySelectorAll('.nature-button').forEach((b) => b.addEventListener('click', () => valideChoix(b.dataset.v, b)));
+  }
+  updateProgress();
+  if (q.rapide) rapideMontre(q);   /* v23 : le mot s'affiche quelques secondes, puis disparaît */
+}
+function montreIndice(t) { const el = $('mm-indice'); if (!el) return; el.innerHTML = t; el.classList.remove('hidden'); }
+function valideSaisie() {
+  if (game.repondu || game.fini) return;
+  const q = game.questions[game.index], inp = $('mm-input'), brut = inp.value.trim();
+  if (!brut) { montreIndice('Écris d\'abord ta réponse.'); return; }
+  if (q.saisie.type === 'mot') {
+    const juste = q.saisie.bonnes.some((b) => normMot(b) === normMot(brut));
+    if (juste) { repondu(true); return; }
+    erreur(brut);
+    inp.classList.remove('secoue'); void inp.offsetWidth; inp.classList.add('secoue');
+    if (game.essais >= 2) { inp.value = q.saisie.bonnes[0]; inp.classList.add('montree'); repondu(false); }
+    else { montreIndice(q.rapide ? `Ce n'est pas « <strong>${esc(brut)}</strong> ». Revois le mot dans ta tête, et réessaie !` : `Ce n'est pas « <strong>${esc(brut)}</strong> ». Écoute encore le mot, et réessaie !`); inp.select(); }
+    return;
+  }
+  const val = q.saisie.type === 'minutes' ? lisMinutes(brut) : lisNombre(brut);
+  if (Number.isNaN(val)) { montreIndice(q.saisie.type === 'minutes' ? 'Écris une heure, par exemple <strong>15 h 45</strong>.' : 'Écris seulement un nombre, par exemple <strong>56</strong> ou <strong>4,50</strong>.'); return; }
+  /* v6 : q.saisie.tol = l'écart permis (pour les calculs avec π arrondis) */
+  const juste = Math.abs(val - q.saisie.bonne) <= (q.saisie.tol || 1e-9);
+  const montre = (v) => (q.saisie.type === 'minutes' ? fmtHeure(v) : fmtN(v));
+  if (juste) { inp.value = montre(val); repondu(true); return; }
+  erreur(montre(val));
+  inp.classList.remove('secoue'); void inp.offsetWidth; inp.classList.add('secoue');
+  if (game.essais >= 2) { inp.value = montre(q.saisie.bonne); inp.classList.add('montree'); repondu(false); }
+  else { montreIndice(`Ce n'est pas <strong>${montre(val)}</strong>${q.saisie.unite ? ` ${q.saisie.unite}` : ''}. Réfléchis encore, et réessaie !`); inp.select(); }
+}
+function valideChoix(v, btn) {
+  if (game.repondu || game.fini) return;
+  const q = game.questions[game.index];
+  if (v === String(q.bonne)) { btn.classList.add('correct'); repondu(true); return; }
+  if ((q.aussi || []).includes(v)) {
+    btn.classList.add('faded'); btn.disabled = true;
+    const t = 'C\'est vrai, mais il existe un nom <strong>plus précis</strong> ! Cherche encore.';
+    montreIndice(t); speak(voixMaths(t), 'femme', 'good');
+    return;
+  }
+  erreur(btn.textContent.trim());
+  btn.classList.add('wrong'); btn.disabled = true;
+  if (game.essais >= 2) { document.querySelector(`#mm-zone .nature-button[data-v="${String(q.bonne).replace(/"/g, '\\"')}"]`)?.classList.add('correct'); repondu(false); }
+  else montreIndice('Ce n\'est pas la bonne réponse. Réfléchis encore, et réessaie !');
+}
+function erreur(choisie) {
+  const q = game.questions[game.index];
+  if (game.essais === 0) game.erreurs.push({ question: q.court || voixMaths(q.voix || q.enonce).slice(0, 90), bonne: q.rep, choisie, notion: q.notion });
+  game.essais += 1;
+  if (game.essais < 2) { showCharacter('bad'); retireSorcier(3000); }
+}
+/* Le sorcier se place sur le tableau, par-dessus la figure (thermomètre, schéma…). Après une erreur, le joueur
+   doit la revoir pour réessayer : le sorcier s'en va donc tout seul au bout de quelques secondes, ou dès que
+   le joueur touche une réponse ou une touche du clavier. */
+let minuteurSorcier = null;
+function retireSorcier(delai = 0) {
+  /* v13 : le sorcier ne se met plus sur le tableau mais dans la marge de droite, sous la réponse : il ne cache plus
+     ni l'explication ni le dessin. Il n'a donc plus besoin de partir tout seul ; il part seulement quand le joueur
+     touche une réponse, une touche, ou passe à la question suivante. */
+  if (delai > 0) return;
+  clearTimeout(minuteurSorcier);
+  minuteurSorcier = setTimeout(() => {
+    const st = $('nat-character-stage');
+    if (!st.firstChild || st.classList.contains('part')) return;
+    st.classList.add('part');
+    setTimeout(() => { if (st.classList.contains('part')) { st.innerHTML = ''; st.classList.remove('part'); } }, 400);
+  }, delai);
+}
+document.addEventListener('pointerdown', (e) => { if (e.target.closest('#mm-zone') && !game.repondu) retireSorcier(); });
+document.addEventListener('keydown', () => { if (!game.repondu && $('nat-character-stage')?.firstChild) retireSorcier(); });
+function repondu(juste) {
+  const q = game.questions[game.index];
+  game.repondu = true;
+  if (juste && game.essais === 0) game.score += 1;
+  const t = game.parNotion[q.notion] || (game.parNotion[q.notion] = { c: 0, p: 0 });
+  t.p += 1; if (juste && game.essais === 0) t.c += 1;
+  document.querySelectorAll('#mm-zone button').forEach((b) => { b.disabled = true; if (!b.classList.contains('correct') && !b.classList.contains('wrong') && b.classList.contains('nature-button')) b.classList.add('faded'); });
+  const inp = $('mm-input'); if (inp) { inp.readOnly = true; inp.classList.add(juste ? 'juste' : 'montree'); }
+  $('mm-indice')?.classList.add('hidden');
+  if (q.figureCorrection) { const f = document.querySelector('#nat-sentence .mm-figure'); if (f) f.innerHTML = q.figureCorrection; }
+  ecritSurTableau(q);   /* v7 : le mot s'écrit sur le tableau, lettres difficiles en rouge */
+  /* v7 : l'explication s'écrit sur le tableau, en grand, et non plus dans le petit encart */
+  const img = imageDuMot(q);   /* v8 : une image pour retenir le mot, s'il y en a une */
+  $('nat-sentence').insertAdjacentHTML('beforeend', `<span class="mm-explic-tableau">${img ? `<span class="mm-image-mot">${img}</span>` : ''}${presenteTableau(nbspFr(sansFleches(q.explication)))}</span>`);
+  rougitCitations();
+  $('nat-correction-details').innerHTML = '';
+  $('nat-correction').classList.remove('hidden');
+  $('nat-verdict-square').className = `verdict-square ${juste ? (game.essais === 0 ? 'correct' : 'half') : 'wrong'}`;
+  $('nat-score-label').textContent = scoreLabel(game.score);
+  $('nat-next-button').textContent = game.index + 1 < game.questions.length ? 'Suivant →' : 'Voir mon score →';
+  showCharacter(juste ? 'good' : 'bad');
+  /* s'il y a une figure (souvent complétée par la correction), le sorcier la libère au bout de 4 secondes */
+  retireSorcier(q.figure || q.figureCorrection ? 4000 : 3500);   /* v7 : le sorcier libère le tableau, où l'explication est écrite */
+  setTimeout(() => $('nat-next-button').focus({ preventScroll: true }), 60);
+}
+function nextQuestion() {
+  if (currentGame?.corrige) { if (CO?.fini && !game.fini) showResults(); return; }
+  if (!game.repondu) return;
+  if (game.index + 1 < game.questions.length) { game.index += 1; showQuestion(); }
+  else showResults();
+}
+
+/* Les sorciers : un message tiré au hasard, personnalisé avec le prénom et les proches quand il y a un compte */
+const recentMessages = [];
+function chooseMessage(ch) {
+  const enfant = playerProfile?.enfant?.prenom;
+  const adultes = (playerProfile?.adultes || []).filter((a) => a.lien);
+  const r = Math.random();
+  if (enfant && adultes.length && r < 0.3) { const a = pick(adultes); return { tpl: pick(ch.famille), adulte: a, photo: a.photo || playerProfile.enfant.photo }; }
+  if (enfant && r < 0.75) return { tpl: pick(ch.perso), photo: playerProfile.enfant.photo };
+  /* 7 déc. 2026 (Stéphane) : des compliments plus variés ; pour les quiz et les bilans, des félicitations plus posées */
+  if (ch.camp === 'good' && Math.random() < 0.45) {
+    const quiz = typeof currentGame !== 'undefined' && currentGame && (currentGame.quizCours || currentGame.bilan || currentGame.qz);
+    return { tpl: pick(quiz && Math.random() < 0.5 ? COMPLIMENTS_QUIZ : COMPLIMENTS_COURTS) };
+  }
+  return { tpl: pick(ch.messages) };
+}
+const COMPLIMENTS_COURTS = ['Excellent !', 'Bravo !', 'Parfait !', 'C\'est bien !', 'Réponse exacte !', 'C\'est parfait !'];
+const COMPLIMENTS_QUIZ = ['Félicitations pour ta réussite.', 'Je tiens à te féliciter pour le travail accompli.'];
+function fillMessage(tpl, rep, adulte) {
+  let msg = tpl;
+  if (rep) msg = msg.replace('{rep}', rep).replace('{Rep}', capitalize(rep));
+  msg = msg.replace(/\{E\}/g, playerProfile?.enfant?.prenom || '');
+  if (adulte) {
+    const l = LIENS[adulte.lien] || LIENS.papa;
+    const ga = adulte.prenom ? `${l.ton} ${adulte.prenom}` : l.ton;
+    msg = msg.replace('{adulte}', ga).replace('{Adulte}', capitalize(ga)).replace('{fier}', l.f ? 'fière' : 'fier');
+  }
+  return msg;
+}
+/* v15 : la voix lit la version orale de l'explication quand il y en a une (des phrases complètes, sans formules) */
+/* 7 déc. 2026 (Stéphane) : « quand les phrases sont bien rédigées à l'écrit, la voix doit les redire telles quelles ».
+   La voix lit donc l'explication écrite ; elle ne garde sa version orale que si l'écrit est une formule (+, =, →). */
+const ecritEnFormule = (e) => /[+=→]/.test(String(e || '').replace(/<[^>]+>/g, '').replace(/⟦[^⟧]*⟧/g, ''));
+const explicationBrute = () => String((() => { const q = game.questions[game.index] || {}; return q.oral && (!q.explication || ecritEnFormule(q.explication)) ? q.oral : (q.explication || q.oral || ''); })()).replace(/<table[\s\S]*?<\/table>/g, ' ').replace(/•/g, '');
+const explicationDite = () => voixMaths(sansFleches(explicationBrute()));
+function showCharacter(camp) {
+  const corr = !$('nat-correction').classList.contains('hidden');
+  if (!optSorciers(playerProfile)) {
+    $('nat-character-stage').innerHTML = '';
+    if (corr) parleExplication(explicationBrute());
+    return;
+  }
+  const id = pick(Object.keys(CHARACTERS).filter((k) => CHARACTERS[k].camp === camp)), ch = CHARACTERS[id];
+  const rep = camp === 'good' ? game.questions[game.index]?.rep : '';
+  let msg = '', photo = '';
+  for (let essai = 0; essai < 8; essai += 1) {
+    const choix = chooseMessage(ch);
+    msg = fillMessage(choix.tpl, rep, choix.adulte); photo = choix.photo || '';
+    if (/\{[rR]ep\}/.test(msg)) continue;
+    if (!recentMessages.includes(msg)) break;
+  }
+  if (/\{[rR]ep\}/.test(msg)) msg = pick(ch.messages.filter((m) => !/\{[rR]ep\}/.test(m)));
+  recentMessages.push(msg); if (recentMessages.length > 4) recentMessages.shift();
+  clearTimeout(minuteurSorcier);
+  const stage = $('nat-character-stage');
+  stage.className = `character-stage ${camp}`;
+  stage.innerHTML = `<div class="bubble${photo ? ' has-photo' : ''}">${photo ? `<img class="bubble-photo" src="${photo}" alt="" />` : ''}<div><span class="who">${ch.nom}</span>${nbspFr(msg)}</div></div>${characterSvg(id)}`;
+  speak(voixMaths(msg), ch.voix, camp);
+  if (corr) parleExplication(explicationBrute(), true);
+}
+
+/* La fin de la partie */
+function showResults() {
+  game.fini = true;
+  const n = game.questions.length, s = game.score, content = s >= Math.ceil(n * 0.6);
+  const id = content ? pick(['plume', 'loupe']) : pick(['pate', 'etourdie']);
+  const pe = playerProfile?.enfant?.photo;
+  $('results-character').innerHTML = characterSvg(id) + (pe ? `<img class="results-photo" src="${pe}" alt="" />` : '');
+  $('results-title').textContent = currentGame.corrige ? `${fmtPts(s)} point${s > 1 ? 's' : ''} sur ${n}` : `${fmtPts(s)} bonne${s > 1 ? 's' : ''} réponse${s > 1 ? 's' : ''} sur ${n}`;
+  const E = playerProfile?.enfant?.prenom;
+  const adultes = (playerProfile?.adultes || []).filter((a) => a.lien);
+  const a = adultes.length ? pick(adultes) : null;
+  const famille = a ? ` ${fillMessage('{Adulte} sera très {fier} de toi !', null, a)}` : '';
+  const parole = s === n ? (E ? `Un sans-faute, ${E} ! Tu as tout compris !${famille}` : 'Un sans-faute ! Tu es un grand sorcier des textes !')
+    : content ? (E ? `Très bien, ${E} ! Encore une partie, et tu sauras tout par cœur.${famille}` : 'Très bien ! Encore une partie, et tu sauras tout par cœur.')
+    : (E ? `Hum… Ce n'est pas encore ça, ${E}. Mais si tu rejoues, je suis sûr que tu feras mieux !` : 'Hum… Ce n\'est pas encore ça. Mais si tu rejoues, je suis sûr que tu feras mieux !');
+  const sorciers = optSorciers(playerProfile);
+  if (!sorciers) $('results-character').innerHTML = pe ? `<img class="results-photo" src="${pe}" alt="" />` : '';
+  const texte = sorciers ? `${CHARACTERS[id].nom} : « ${parole} »` : (s === n ? 'Un sans-faute : bravo !' : content ? 'Très bien : encore une partie, et vous saurez tout par cœur.' : 'Rejouez : chaque partie aide à mieux retenir.');
+  $('results-text').textContent = texte;
+  lastResult = { jeu: currentGame.titreComplet || currentGame.titre, exercice: currentGame.jeu, score: s, total: n, erreurs: game.erreurs.slice(), parNotion: game.parNotion, date: new Date().toISOString() };
+  saveScore(lastResult);
+  renderSendBox();
+  showPanel('results');
+  if (sorciers) speak(texte.replace(/^[^:]+: /, '').replace(/[«»]/g, ''), CHARACTERS[id].voix, content ? 'good' : 'bad');
+}
+
+
+/* ------------------------------------------------------------
+   SCORES : enregistrés dans le compte (users/{identifiant}/mnemotextes), et envoyés par e-mail à la famille
+   (par la messagerie de l'appareil : le site n'a pas de serveur, il ne peut pas expédier un e-mail tout seul).
+   ------------------------------------------------------------ */
+const SITE_URL = 'https://mnemeducation.fr/textes/';
+let lastResult = null;
+async function saveScore(r) {
+  if (!currentUser || !db) return;
+  const id = `score-${Date.now()}`;
+  try {
+    await db.collection('users').doc(currentUser.uid).collection('mnemotextes').doc(id)
+      .set({ type: 'score', ...r, creeLe: firebase.firestore.FieldValue.serverTimestamp() });
+  } catch (e) { console.warn('Enregistrement du score', e); }
+}
+async function loadScores() {
+  if (!currentUser || !db) return [];
+  try {
+    const snap = await db.collection('users').doc(currentUser.uid).collection('mnemotextes').where('type', '==', 'score').get();
+    return snap.docs.map((d) => ({ ...d.data(), _id: d.id })).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  } catch (e) { console.warn('Lecture des scores', e); return []; }
+}
+const ligneErreur = (e) => `- ${e.question} : c'était ${e.bonne}, et j'avais répondu ${e.choisie}.`;
+function scoreMessage(r) {
+  const E = playerProfile?.enfant?.prenom || '';
+  const l = [`J'ai fait l'exercice « ${r.jeu} » sur MNEMOTEXTES.`, `Mon score : ${r.score} bonne${r.score > 1 ? 's' : ''} réponse${r.score > 1 ? 's' : ''} du premier coup sur ${r.total}.`];
+  if ((r.erreurs || []).length) { l.push('', 'Mes erreurs :'); r.erreurs.forEach((e) => l.push(ligneErreur(e))); } else l.push('', 'Aucune erreur !');
+  l.push('', E, SITE_URL);
+  return l.join('\n');
+}
+function renderSendBox() {
+  const box = $('results-send');
+  if (!currentUser) { box.innerHTML = '<p class="send-hint">Avec un compte, tu pourras envoyer ton score à ta famille.</p>'; return; }
+  if (!optEnvoi(playerProfile)) { box.innerHTML = ''; return; }
+  box.innerHTML = sendBoxHtml('esend', 'Envoyer mon score à :').replace('dans ta fiche (ci-dessus)', 'dans « Mon compte » 👤');
+  const E = playerProfile?.enfant?.prenom;
+  wireSendBox('esend', () => `${E ? E + ' : ' : ''}mon score sur MNEMOTEXTES (${fmtPts(lastResult.score)}/${lastResult.total})`, async () => scoreMessage(lastResult));
+}
+
+/* ------------------------------------------------------------
+   LES FICHES (bouton 📖) : trois aide-mémoire, un par domaine, dans des fichiers à part (fiche-matiere.html,
+   fiche-vivant.html, fiche-technique.html) que Stéphane peut modifier librement.
+   Pendant un exercice, la fiche de sa partie s'ouvre d'abord.
+   ------------------------------------------------------------ */
+function showFiche(nom) {
+  $('fiche-frame').src = `${nom}?v=${Date.now()}`;
+  document.querySelectorAll('.fiche-tab').forEach((b) => b.classList.toggle('on', b.dataset.fiche === nom));
+}
+function openFiche() {
+  const enJeu = currentGame && $('welcome-panel').classList.contains('hidden');
+  const p = enJeu ? currentGame.partie : partieAccueil;
+  showFiche(`fiche-${p || 'lire'}.html`);
+  $('fiche-modal').classList.remove('hidden');
+}
+document.querySelectorAll('.fiche-tab').forEach((b) => b.addEventListener('click', () => showFiche(b.dataset.fiche)));
+
+/* ------------------------------------------------------------
+   COMPTES (Firebase, le même service que Mnemart)
+   Pourquoi le même : la connexion par e-mail fonctionne déjà pour Mnemart, il n'y a rien de nouveau
+   à configurer. Les données de MNEMOTEXTES sont rangées à part, dans
+   users/{identifiant}/mnemotextes/profil : elles ne se mélangent pas aux scores de Mnemart.
+   Le compte est créé par un adulte (son e-mail), pour un enfant : la fiche contient le prénom et le nom
+   de l'enfant, et un ou deux adultes (lien, prénom, nom) dont les prénoms servent aux encouragements.
+   Une copie de la fiche est gardée dans le navigateur, au cas où le service serait momentanément injoignable.
+   ------------------------------------------------------------ */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCIc15-0fy_OziKdcOHAv-CYxOku9iFX94",
+  authDomain: "quiz-art-7378d.firebaseapp.com",
+  projectId: "quiz-art-7378d",
+  storageBucket: "quiz-art-7378d.firebasestorage.app",
+  messagingSenderId: "489975323244",
+  appId: "1:489975323244:web:d7070100f3a0e63cec9649",
+};
+/* Lien de l'adulte avec l'enfant : « ton / ta » et accord de « fier / fière ». */
+const LIENS = {
+  papa: { label: 'Papa', ton: 'ton papa', f: false },
+  maman: { label: 'Maman', ton: 'ta maman', f: true },
+  papi: { label: 'Papi', ton: 'ton papi', f: false },
+  mamie: { label: 'Mamie', ton: 'ta mamie', f: true },
+  grandpere: { label: 'Grand-père', ton: 'ton grand-père', f: false },
+  grandmere: { label: 'Grand-mère', ton: 'ta grand-mère', f: true },
+  parrain: { label: 'Parrain', ton: 'ton parrain', f: false },
+  marraine: { label: 'Marraine', ton: 'ta marraine', f: true },
+  tonton: { label: 'Tonton', ton: 'ton tonton', f: false },
+  tata: { label: 'Tata', ton: 'ta tata', f: true },
+  oncle: { label: 'Oncle', ton: 'ton oncle', f: false },
+  tante: { label: 'Tante', ton: 'ta tante', f: true },
+  frere: { label: 'Frère', ton: 'ton frère', f: false },
+  soeur: { label: 'Sœur', ton: 'ta sœur', f: true },
+  cousin: { label: 'Cousin', ton: 'ton cousin', f: false },
+  cousine: { label: 'Cousine', ton: 'ta cousine', f: true },
+  ami: { label: 'Ami', ton: 'ton ami', f: false },
+  amie: { label: 'Amie', ton: 'ton amie', f: true },
+};
+let auth = null, db = null, currentUser = null, playerProfile = null, accountMode = 'login';
+const firebaseReady = typeof firebase !== 'undefined';
+if (firebaseReady) {
+  try {
+    firebase.initializeApp(FIREBASE_CONFIG);
+    auth = firebase.auth();
+    db = firebase.firestore();
+    try { db.settings({ experimentalAutoDetectLongPolling: true }); } catch (e) {}
+    /* v8 : hors connexion, Firestore garde une copie des scores sur l'appareil ; un score fait sans internet
+       attend dans cette réserve et part tout seul quand la connexion revient. */
+    db.enablePersistence({ synchronizeTabs: true }).catch((e) => console.warn('Mode hors connexion des scores', e.code));
+  } catch (e) { console.warn('Firebase', e); }
+}
+/* les écritures publiées par l'atelier de prononciation (voir appliquePronPubliee) */
+chargePronPubliee(db);
+
+/* Champs de la fiche (servent à l'inscription ET à « Mon compte ») */
+function lienOptions(sel) {
+  return '<option value="">— lien —</option>' + Object.entries(LIENS).map(([k, l]) => `<option value="${k}"${k === sel ? ' selected' : ''}>${l.label}</option>`).join('');
+}
+const esc = (t) => String(t || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+/* v5 : la famille est une liste ouverte. Chaque proche a un lien, un prénom, un nom et, s'il le veut,
+   une adresse e-mail : c'est à ces adresses que l'enfant peut envoyer ses scores. */
+/* v7 : une photo par personne (le joueur et chacun de ses proches). La photo est réduite sur l'appareil
+   (carré de 240 pixels) avant d'être rangée dans la fiche du compte : elle reste privée, visible seulement
+   quand on est connecté à ce compte. */
+function photoSlotHtml(photo) {
+  return `<div class="photo-slot">
+      <span class="photo-thumb">${photo ? `<img src="${photo}" alt="" />` : '<span class="photo-empty">🙂</span>'}</span>
+      <input type="hidden" class="f-photo" value="${photo ? esc(photo) : ''}" />
+      <label class="photo-pick secondary-button">📷 ${photo ? 'Changer la photo' : 'Ajouter une photo'}<input type="file" accept="image/*" class="f-photo-file" /></label>
+      <button type="button" class="photo-del link-label${photo ? '' : ' hidden'}">Retirer</button>
+    </div>`;
+}
+function resizePhoto(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const T = 240, c = document.createElement('canvas'); c.width = T; c.height = T;
+      const side = Math.min(img.width, img.height);
+      c.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, T, T);
+      URL.revokeObjectURL(url);
+      resolve(c.toDataURL('image/jpeg', 0.82));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('image')); };
+    img.src = url;
+  });
+}
+/* Boutons photo d'un formulaire (inscription ou Mon compte), branchés une fois sur le conteneur. */
+function wirePhotos(container) {
+  if (container.dataset.photosWired) return;
+  container.dataset.photosWired = '1';
+  container.addEventListener('change', async (e) => {
+    const input = e.target.closest('.f-photo-file'); if (!input || !input.files[0]) return;
+    const slot = input.closest('.photo-slot');
+    try {
+      const data = await resizePhoto(input.files[0]);
+      slot.querySelector('.f-photo').value = data;
+      slot.querySelector('.photo-thumb').innerHTML = `<img src="${data}" alt="" />`;
+      slot.querySelector('.photo-pick').firstChild.textContent = '📷 Changer la photo';
+      slot.querySelector('.photo-del').classList.remove('hidden');
+    } catch (ex) { alert('Cette image ne peut pas être lue. Essayez une photo au format JPEG ou PNG.'); }
+    input.value = '';
+  });
+  container.addEventListener('click', (e) => {
+    const del = e.target.closest('.photo-del'); if (!del) return;
+    const slot = del.closest('.photo-slot');
+    slot.querySelector('.f-photo').value = '';
+    slot.querySelector('.photo-thumb').innerHTML = '<span class="photo-empty">🙂</span>';
+    slot.querySelector('.photo-pick').firstChild.textContent = '📷 Ajouter une photo';
+    del.classList.add('hidden');
+  });
+}
+function adulteRowHtml(a, n) {
+  return `
+    <fieldset class="account-fieldset adulte-row" data-adulte-row>
+      <legend>${n === 1 ? 'Un parent ou un proche (facultatif)' : 'Un autre proche'}</legend>
+      <button type="button" class="adulte-remove" title="Retirer ce proche" aria-label="Retirer ce proche">✕</button>
+      ${photoSlotHtml(a?.photo)}
+      <div class="account-row-3">
+        <label>Lien<select class="f-lien">${lienOptions(a?.lien)}</select></label>
+        <label>Prénom (facultatif)<input type="text" class="f-prenom" value="${esc(a?.prenom)}" autocomplete="off" /></label>
+        <label>Nom<input type="text" class="f-nom" value="${esc(a?.nom)}" autocomplete="off" /></label>
+      </div>
+      <label class="f-email-label">E-mail (pour recevoir les résultats, facultatif)<input type="email" class="f-email" value="${esc(a?.email)}" autocomplete="off" /></label>
+    </fieldset>`;
+}
+function profileFieldsHtml(prefix, p, withConsent) {
+  const adultes = (p?.adultes && p.adultes.length) ? p.adultes : [null];
+  return `
+    <fieldset class="account-fieldset" id="${prefix}-enfant-box">
+      <legend>Le joueur</legend>
+      ${photoSlotHtml(p?.enfant?.photo)}
+      <div class="account-row">
+        <label>Prénom<input type="text" id="${prefix}-enfant-prenom" value="${esc(p?.enfant?.prenom)}" autocomplete="off" required /></label>
+        <label>Nom<input type="text" id="${prefix}-enfant-nom" value="${esc(p?.enfant?.nom)}" autocomplete="off" /></label>
+      </div>
+    </fieldset>
+    <div class="adultes-list" id="${prefix}-adultes">${adultes.map((a, i) => adulteRowHtml(a, i + 1)).join('')}</div>
+    <button type="button" class="secondary-button add-adulte" id="${prefix}-add-adulte">+ Ajouter un proche (papi, mamie, tonton…)</button>
+    <!-- v12 : deux options à cocher -->
+    <label class="account-option"><input type="checkbox" id="${prefix}-opt-sorciers"${optSorciers(p) ? ' checked' : ''} />
+      <span><b>Les sorciers encouragent le joueur</b> (option plutôt réservée aux enfants).<br>Après chaque réponse, un sorcier apparaît ; les prénoms servent à personnaliser ses encouragements (« Joseph, tu es un champion de l'orthographe ! », « Ton papa Marc sera fier de toi ! »).</span></label>
+    <label class="account-option"><input type="checkbox" id="${prefix}-opt-envoi"${optEnvoi(p) ? ' checked' : ''} />
+      <span><b>Envoyer les résultats par e-mail</b>.<br>Les adresses e-mail des proches servent seulement à leur envoyer les scores et le bilan de progression.</span></label>
+    ${withConsent ? `<label class="account-consent"><input type="checkbox" id="${prefix}-consent" required /><span>Je suis le parent ou l'adulte responsable de cet enfant, et je crée ce compte pour lui.</span></label>` : ''}`;
+}
+/* v12 : options du compte. Sans compte, ou pour une fiche plus ancienne, les deux sont actives. */
+function optSorciers(p) { return p?.options?.sorciers !== false; }
+function optEnvoi(p) { return p?.options?.envoi !== false; }
+/* Boutons « + Ajouter un proche » et « ✕ » (au moins un proche reste toujours). */
+function wireAdultes(prefix) {
+  const list = $(`${prefix}-adultes`);
+  /* v12 : sans l'option « Envoyer les résultats par e-mail », les cases e-mail des proches sont masquées. */
+  const opt = $(`${prefix}-opt-envoi`);
+  const syncMail = () => list.classList.toggle('no-envoi', !!opt && !opt.checked);
+  opt?.addEventListener('change', syncMail); syncMail();
+  const renumber = () => list.querySelectorAll('[data-adulte-row]').forEach((row, i) => {
+    row.querySelector('legend').textContent = i === 0 ? 'Un parent ou un proche (facultatif)' : 'Un autre proche';
+    row.querySelector('.adulte-remove').classList.toggle('hidden', list.children.length === 1);
+  });
+  $(`${prefix}-add-adulte`).addEventListener('click', () => {
+    list.insertAdjacentHTML('beforeend', adulteRowHtml(null, 2));
+    renumber();
+    list.lastElementChild.querySelector('.f-lien').focus();
+  });
+  list.addEventListener('click', (e) => {
+    const b = e.target.closest('.adulte-remove'); if (!b) return;
+    if (list.children.length > 1) b.closest('[data-adulte-row]').remove();
+    renumber();
+  });
+  renumber();
+}
+function readProfileFields(prefix) {
+  const v = (id) => ($(`${prefix}-${id}`)?.value || '').trim();
+  const adultes = [...$(`${prefix}-adultes`).querySelectorAll('[data-adulte-row]')].map((row) => ({
+    lien: row.querySelector('.f-lien').value,
+    prenom: row.querySelector('.f-prenom').value.trim(),
+    nom: row.querySelector('.f-nom').value.trim(),
+    email: row.querySelector('.f-email').value.trim(),
+    photo: row.querySelector('.f-photo').value || '',
+  })).filter((a) => a.prenom || a.lien || a.email);
+  const photoEnfant = $(`${prefix}-enfant-box`)?.querySelector('.f-photo').value || '';
+  return { enfant: { prenom: v('enfant-prenom'), nom: v('enfant-nom'), photo: photoEnfant }, adultes,
+    options: { sorciers: !!$(`${prefix}-opt-sorciers`)?.checked, envoi: !!$(`${prefix}-opt-envoi`)?.checked } };
+}
+function checkProfile(p) {
+  if (!p.enfant.prenom) return 'Indiquez le prénom du joueur.';
+  /* v8 : les proches sont facultatifs, leur prénom aussi (« Ton papa sera fier de toi » marche sans prénom). */
+  if (p.adultes.some((a) => a.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.email))) return 'Une des adresses e-mail n\'est pas valide.';
+  return '';
+}
+
+const localKey = (uid) => `mnemotextes-profil-${uid}`;
+async function loadProfile(uid) {
+  let p = null;
+  try { const snap = await db.collection('users').doc(uid).collection('mnemotextes').doc('profil').get(); if (snap.exists) p = snap.data(); } catch (e) { console.warn('Lecture de la fiche', e); }
+  if (!p) { try { p = JSON.parse(localStorage.getItem(localKey(uid)) || 'null'); } catch (e) {} }
+  return p;
+}
+async function saveProfile(uid, p) {
+  try { localStorage.setItem(localKey(uid), JSON.stringify(p)); } catch (e) {}
+  await db.collection('users').doc(uid).collection('mnemotextes').doc('profil')
+    .set({ ...p, misAJour: firebase.firestore.FieldValue.serverTimestamp() });
+}
+
+function updateAccountBar() {
+  const slot = $('home-account-slot'), label = $('home-account-label'), mail = $('home-account-email'), sw = $('home-account-switch');
+  if (!auth) {
+    label.textContent = 'Comptes indisponibles pour l\'instant';
+    slot.classList.add('is-disabled'); sw.classList.add('hidden'); mail.classList.add('hidden');
+    return;
+  }
+  slot.classList.remove('is-disabled'); sw.classList.remove('hidden');
+  if (currentUser) {
+    label.textContent = playerProfile?.enfant?.prenom ? `Compte de ${playerProfile.enfant.prenom}` : 'Mon compte';
+    const ph = playerProfile?.enfant?.photo;
+    $('home-account-photo').innerHTML = ph ? `<img src="${ph}" alt="" />` : '';
+    $('home-account-photo').classList.toggle('hidden', !ph);
+    mail.textContent = currentUser.email; mail.classList.remove('hidden');
+    sw.classList.add('is-connected'); sw.setAttribute('aria-checked', 'true'); sw.title = 'Se déconnecter';
+  } else {
+    label.textContent = 'Se connecter / Créer un compte';
+    $('home-account-photo').classList.add('hidden');
+    mail.classList.add('hidden');
+    sw.classList.remove('is-connected'); sw.setAttribute('aria-checked', 'false'); sw.title = 'Se connecter';
+  }
+}
+
+function setAccountMode(mode) {
+  accountMode = mode;
+  $('account-modal-title').textContent = mode === 'login' ? 'Se connecter' : 'Créer un compte';
+  $('account-submit-button').textContent = mode === 'login' ? 'Se connecter' : 'Créer le compte';
+  $('account-toggle-mode').textContent = mode === 'login' ? 'Pas encore de compte ? Créez-en un' : 'Déjà un compte ? Connectez-vous';
+  $('account-forgot-row').classList.toggle('hidden', mode !== 'login');
+  $('account-password').setAttribute('autocomplete', mode === 'login' ? 'current-password' : 'new-password');
+  const reg = $('account-register-fields');
+  if (mode === 'register') { reg.innerHTML = profileFieldsHtml('reg', null, true); reg.classList.remove('hidden'); reg.style.display = 'grid'; reg.style.gap = '12px'; wireAdultes('reg'); wirePhotos(reg); }
+  else { reg.innerHTML = ''; reg.classList.add('hidden'); }
+  $('account-error').classList.add('hidden'); $('account-notice').classList.add('hidden');
+}
+function openAccount() {
+  if (!auth) return;
+  if (currentUser) openProfile(false);
+  else { setAccountMode('login'); $('account-modal').classList.remove('hidden'); }
+}
+/* « Mon compte » : la fiche de l'enfant, modifiable. first = true juste après une connexion sans fiche
+   (par exemple un parent qui avait déjà un compte Mnemart avec la même adresse). */
+function openProfile(first) {
+  $('profile-modal-title').textContent = first ? 'La fiche du joueur' : 'Mon compte';
+  $('profile-intro').textContent = first ? 'Votre compte est prêt. Complétez la fiche du joueur pour que les sorciers puissent l\'encourager par son prénom.' : '';
+  $('profile-intro').classList.toggle('hidden', !first);
+  $('profile-fields').innerHTML = profileFieldsHtml('pro', playerProfile, false);
+  $('profile-fields').style.display = 'grid'; $('profile-fields').style.gap = '12px';
+  wireAdultes('pro');
+  wirePhotos($('profile-fields'));
+  renderScoreHistory();
+  $('profile-email-row').textContent = currentUser ? `Connecté avec l'adresse ${currentUser.email}` : '';
+  $('profile-error').classList.add('hidden'); $('profile-notice').classList.add('hidden');
+  $('profile-modal').classList.remove('hidden');
+}
+
+/* le nom de l'exercice, tel qu'il est enregistré avec le score */
+function scoreType(jeu) { return jeu || 'Exercice'; }
+/* Mes derniers scores, dans la fenêtre Mon compte */
+async function renderScoreHistory() {
+  const box = $('profile-scores');
+  if (!box) return;
+  box.innerHTML = '';
+  const scores = await loadScores();
+  if (!scores.length) { box.innerHTML = '<p class="send-hint">Pas encore de score enregistré.</p>'; $('profile-send').innerHTML = ''; return; }
+  /* v12 : bilan de progression, puis (si l'option est cochée) deux envois bien distincts :
+     l'envoi des scores (la liste des dernières parties) et l'envoi du bilan de progression (le résumé). */
+  const avecMail = (playerProfile?.adultes || []).filter((a) => a.email);
+  let h = `<div class="send-block"><p class="send-title">🏅 Bilan de progression</p><button type="button" class="primary-button bilan-button" id="open-bilan">Voir mon bilan de progression</button></div>`;
+  if (optEnvoi(playerProfile)) {
+    h += !avecMail.length ? '<p class="send-hint">Pour envoyer tes résultats, ajoute l\'adresse e-mail d\'un proche dans « La fiche du joueur ».</p>' : `
+      <div class="send-block"><p class="send-title">✉️ Envoi par e-mail à :</p>
+        <p class="send-hint send-howto">Le message s'ouvre déjà écrit, avec les adresses : il ne reste qu'à cliquer sur « Envoyer ».</p>
+        <div class="send-list" id="psend-list">${avecMail.map((a) => `<label class="send-person"><input type="checkbox" value="${esc(a.email)}" checked />${a.photo ? `<img class="send-photo" src="${a.photo}" alt="" />` : ''}<span>${esc(LIENS[a.lien]?.label || a.email)}${a.prenom ? ' ' + esc(a.prenom) : ''}</span></label>`).join('')}</div>
+        <div class="send-row"><span>Envoi des scores</span><button type="button" class="primary-button" id="pscore-gmail">✉️ Gmail</button><button type="button" class="secondary-button" id="pscore-mail">Autre messagerie</button></div>
+        <div class="send-row"><span>Envoi du bilan de progression</span><button type="button" class="primary-button" id="pbilan-gmail">✉️ Gmail</button><button type="button" class="secondary-button" id="pbilan-mail">Autre messagerie</button></div>
+      </div>`;
+  }
+  $('profile-send').innerHTML = h;
+  $('open-bilan').addEventListener('click', openBilan);
+  if (optEnvoi(playerProfile) && avecMail.length) {
+    const E = playerProfile?.enfant?.prenom;
+    wireSendButtons('psend-list', 'pscore', () => `${E ? E + ' : ' : ''}mes scores sur MNEMOTEXTES`, async () => scoresMessage(await loadScores()));
+    wireSendButtons('psend-list', 'pbilan', bilanSubject, async () => bilanMessage(await loadScores()));
+  }
+  box.innerHTML = '<p class="send-title">Derniers scores</p><ul class="score-list">' + scores.slice(0, 10).map((r) => {
+    const d = new Date(r.date);
+    const quand = isNaN(d) ? '' : d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) + ', ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+    return `<li><span>${esc(scoreType(r.jeu))}</span><span>${quand}</span><strong>${fmtPts(r.score)} / ${r.total}</strong><button type="button" class="score-del" data-id="${esc(r._id)}" title="Effacer ce score" aria-label="Effacer ce score">✕</button></li>`;
+  }).join('') + '</ul>';
+  /* v8 : chaque score peut être effacé (après confirmation). */
+  box.querySelectorAll('.score-del').forEach((b) => b.addEventListener('click', async () => {
+    if (!confirm('Effacer ce score ?')) return;
+    try { await db.collection('users').doc(currentUser.uid).collection('mnemotextes').doc(b.dataset.id).delete(); }
+    catch (e) { alert('Le score n\'a pas pu être effacé. Réessayez.'); return; }
+    renderScoreHistory();
+  }));
+}
+
+function bilanEmblem() {
+  const leaves = [];
+  for (let i = 0; i < 10; i++) {
+    const th = 105 + i * (150 / 9), rad = th * Math.PI / 180;
+    const x = 60 + 45 * Math.cos(rad), y = 60 + 45 * Math.sin(rad), rot = th + (i % 2 ? 28 : -28);
+    leaves.push(`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="3" ry="7.5" transform="rotate(${rot.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="url(#rpg)"/>`);
+    leaves.push(`<ellipse cx="${(120 - x).toFixed(1)}" cy="${y.toFixed(1)}" rx="3" ry="7.5" transform="rotate(${(-rot).toFixed(0)} ${(120 - x).toFixed(1)} ${y.toFixed(1)})" fill="url(#rpg)"/>`);
+  }
+  return `<svg class="rp-emblem" viewBox="0 0 120 120" aria-hidden="true">
+    <defs><linearGradient id="rpg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6c978"/><stop offset=".5" stop-color="#b08d4c"/><stop offset="1" stop-color="#7a5c35"/></linearGradient></defs>
+    ${leaves.join('')}
+    <circle cx="60" cy="60" r="31" fill="#fffaf0" stroke="url(#rpg)" stroke-width="3"/>
+    <circle cx="60" cy="60" r="26" fill="none" stroke="#c9a85c" stroke-width=".8"/>
+    <text x="60" y="70" text-anchor="middle" font-family="Georgia,serif" font-size="28" font-weight="700" fill="#7a5c35">M</text>
+  </svg>`;
+}
+function bilanCorners() {
+  const c = `<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M2 58 V2 H58" fill="none" stroke="#b08d4c" stroke-width="2.2"/><path d="M9 58 V9 H58" fill="none" stroke="#d9c08a" stroke-width="1"/><path d="M2 2 C20 6 28 14 30 30 C14 28 6 20 2 2 Z" fill="#b08d4c" opacity=".85"/><circle cx="36" cy="36" r="2.4" fill="#b08d4c"/></svg>`;
+  return ['tl', 'tr', 'bl', 'br'].map((p) => `<span class="rp-corner rp-${p}">${c}</span>`).join('');
+}
+function bilanSeal() {
+  return `<svg class="rp-seal" viewBox="0 0 80 80" aria-hidden="true">
+    <defs><radialGradient id="rps" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#f0d98f"/><stop offset=".6" stop-color="#b08d4c"/><stop offset="1" stop-color="#7a5c35"/></radialGradient></defs>
+    <path d="M26 56 L18 78 L30 72 L36 78 L40 58 Z" fill="#8a5449"/><path d="M54 56 L62 78 L50 72 L44 78 L40 58 Z" fill="#a8665a"/>
+    <path d="M40 4 l5 5 7-2 3 7 7 2-1 7 6 4-4 6 3 7-7 3-1 7-7-1-5 6-5-5-7 1-1-7-7-3 3-7-4-6 6-4-1-7 7-2 3-7 7 2z" fill="url(#rps)" transform="translate(0,2)"/>
+    <circle cx="40" cy="38" r="19" fill="none" stroke="#fff3cf" stroke-width="1.2" opacity=".8"/>
+    <text x="40" y="46" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-weight="700" fill="#fff3cf">M</text>
+  </svg>`;
+}
+/* Analyse des scores : réussite par niveau (et progrès), par nature, confusions les plus fréquentes. */
+
+/* ------------------------------------------------------------
+   BILAN DE PROGRESSION (le « diplôme », comme dans MNEMOGRAM) : réussite par exercice (et progrès),
+   notions bien connues et notions à revoir.
+   ------------------------------------------------------------ */
+const pctOf = (r) => (r.total ? (r.score / r.total) * 100 : 0);
+const avg = (l) => (l.length ? l.reduce((t, r) => t + pctOf(r), 0) / l.length : 0);
+const fmtDate = (d) => d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+function analyseScores(scores) {
+  const list = scores.slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const dates = list.map((r) => new Date(r.date)).filter((d) => !isNaN(d));
+  const parJeu = {};
+  list.forEach((r) => { (parJeu[r.jeu] || (parJeu[r.jeu] = [])).push(r); });
+  const exercices = Object.entries(parJeu).map(([jeu, l]) => {
+    const res = { jeu, count: l.length, avg: Math.round(avg(l)) };
+    if (l.length >= 4) { const k = Math.min(5, Math.floor(l.length / 2)); res.early = Math.round(avg(l.slice(0, k))); res.recent = Math.round(avg(l.slice(-k))); res.diff = res.recent - res.early; }
+    return res;
+  });
+  const nat = {};
+  list.forEach((r) => Object.entries(r.parNotion || {}).forEach(([k, v]) => { const t = nat[k] || (nat[k] = { c: 0, p: 0 }); t.c += v.c || 0; t.p += v.p || 0; }));
+  const parNotion = Object.entries(nat).filter(([, v]) => v.p >= 2).map(([nom, v]) => ({ nom, pct: Math.round((v.c / v.p) * 100), p: v.p })).sort((a, b) => b.pct - a.pct);
+  return {
+    list, exercices, parNotion, first: dates[0], last: dates[dates.length - 1],
+    jours: new Set(dates.map((d) => d.toDateString())).size,
+    questions: list.reduce((t, r) => t + (r.total || 0), 0),
+    bonnes: list.reduce((t, r) => t + (r.score || 0), 0),
+  };
+}
+function buildBilan(scores) {
+  const A = analyseScores(scores);
+  const E = playerProfile?.enfant || {};
+  const nom = [E.prenom, E.nom].filter(Boolean).join(' ');
+  const taux = A.questions ? Math.round((A.bonnes / A.questions) * 100) : 0;
+  const bar = (pct) => `<span class="rp-bar"><span style="width:${Math.max(2, Math.min(100, pct))}%"></span></span>`;
+  const line = (label, pct) => `<div class="rp-line"><span class="rp-line-label">${esc(label)}</span>${bar(pct)}<span class="rp-line-pct">${pct} %</span></div>`;
+  const cards = A.exercices.map((r) => `
+    <div class="rp-card">
+      <div class="rp-card-title">${esc(r.jeu)}</div>
+      <div class="rp-card-big">${r.avg} %</div>
+      <div class="rp-card-sub">moyenne sur ${r.count} partie${r.count > 1 ? 's' : ''}</div>
+      ${r.diff !== undefined ? `<div class="rp-card-trend ${r.diff > 0 ? 'up' : r.diff < 0 ? 'down' : ''}">${r.diff > 0 ? '▲ +' + r.diff : r.diff < 0 ? '▼ ' + r.diff : '= stable'} pts<br><span>${r.early} % au début → ${r.recent} % récemment</span></div>` : ''}
+    </div>`).join('');
+  const reussies = A.parNotion.filter((x) => x.pct >= 75), aRevoir = A.parNotion.filter((x) => x.pct < 75).sort((a, b) => a.pct - b.pct);
+  const defis = aRevoir.slice(0, 3).map((x) => `Revoir « ${x.nom} » (${x.pct} %) : relis la fiche 📖, puis rejoue.`);
+  if (!defis.length) defis.push('Essayer un bilan, ou passer à l\'onglet du niveau suivant !');
+  const intro = taux >= 80 ? `Bravo ! Tu as trouvé ${taux} % des réponses du premier coup : tu connais très bien tes leçons de lecture et d'écriture.`
+    : taux >= 60 ? `Tu as trouvé ${taux} % des réponses du premier coup : c'est un beau travail. Continue, les notions deviennent de plus en plus faciles.`
+    : `Tu as trouvé ${taux} % des réponses du premier coup. Chaque partie t'aide à mieux retenir : l'important est de continuer.`;
+  const notionsHtml = A.parNotion.length ? `<div class="rp-cols">
+      <div class="rp-col"><h3>Ce que tu connais bien</h3>${reussies.length ? reussies.slice(0, 8).map((x) => line(x.nom, x.pct)).join('') : '<p class="rp-empty">Bientôt !</p>'}</div>
+      <div class="rp-col"><h3>Ce qu'il faut revoir</h3>${aRevoir.length ? aRevoir.slice(0, 8).map((x) => line(x.nom, x.pct)).join('') : '<p class="rp-empty">Rien : bravo !</p>'}</div>
+    </div>` : '';
+  return `${bilanCorners()}
+    <div class="rp-frame"></div>
+    <div class="rp-inner">
+      <div class="rp-header">
+        ${bilanEmblem()}
+        <div class="rp-eyebrow">MNEMOTEXTES</div>
+        <h2>Bilan de progression</h2>
+        <div class="rp-decor"><span></span><i>❖</i><span></span></div>
+        <div class="rp-award">${nom ? 'est décerné avec félicitations à' : 'est décerné avec félicitations'}</div>
+        ${nom ? `<div class="rp-name">${esc(nom)}</div>` : ''}
+        ${A.first ? `<div class="rp-period">${fmtDate(A.first) === fmtDate(A.last) ? 'le ' + esc(fmtDate(A.first)) : `du ${esc(fmtDate(A.first))} au ${esc(fmtDate(A.last))}`}</div>` : ''}
+      </div>
+      <p class="rp-intro">${esc(intro)}</p>
+      <div class="rp-figures">
+        <div><strong>${A.list.length}</strong><span>partie${A.list.length > 1 ? 's' : ''}</span></div>
+        <div><strong>${A.jours}</strong><span>jour${A.jours > 1 ? 's' : ''} de pratique</span></div>
+        <div><strong>${A.questions}</strong><span>questions</span></div>
+        <div><strong>${taux} %</strong><span>trouvées du premier coup</span></div>
+      </div>
+      ${bilanDomainesHtml(A.list)}
+      ${notionsHtml}
+      ${bilanConseilsHtml(A)}
+      <p class="rp-closing">${E.prenom ? esc(E.prenom) + ', continue' : 'Continue'} à compter, à mesurer et à observer : chaque partie rend ta mémoire plus forte.</p>
+      <div class="rp-bottom">
+        <span class="rp-foot">Établi le ${esc(fmtDate(new Date()))}<br>d'après les scores de ton compte</span>
+        ${bilanSeal()}
+        <span class="rp-foot rp-sign">Les textes à travers la mémoire<br><strong>MNEMOTEXTES</strong></span>
+      </div>
+    </div>`;
+}
+function bilanMessage(scores) {
+  const A = analyseScores(scores);
+  const E = playerProfile?.enfant?.prenom || '';
+  const taux = A.questions ? Math.round((A.bonnes / A.questions) * 100) : 0;
+  const l = [`Mon bilan sur MNEMOTEXTES : ${A.list.length} partie${A.list.length > 1 ? 's' : ''}, ${taux} % des réponses trouvées du premier coup.`, ''];
+  { const T = bilanParDomaine(A.list); PARTIES.forEach((p) => { l.push(`${PARTIES_NOM[p]} :`); BILAN_TYPES.forEach(([t, nom]) => { const c = T[p][t]; l.push(`- ${nom} : ${c.n ? Math.round((c.s / c.n) * 100) + ' %' : 'pas encore fait'}`); }); }); }
+  const aRevoir = A.parNotion.filter((x) => x.pct < 75).sort((a, b) => a.pct - b.pct).slice(0, 4);
+  if (aRevoir.length) { l.push('', 'À revoir :'); aRevoir.forEach((x) => l.push(`- ${x.nom} : ${x.pct} %`)); }
+  l.push('', 'Mes dernières parties :');
+  A.list.slice(-10).reverse().forEach((r) => { const d = new Date(r.date); l.push(`- ${isNaN(d) ? '' : d.toLocaleDateString('fr-FR') + ' : '}${scoreType(r.jeu)}, ${fmtPts(r.score)} / ${r.total}`); });
+  l.push('', E, SITE_URL);
+  return l.join('\n');
+}
+function sendBoxHtml(idPrefix, intro) {
+  const avecMail = (playerProfile?.adultes || []).filter((a) => a.email);
+  if (!avecMail.length) return '<p class="send-hint">Pour envoyer tes scores, ajoute l\'adresse e-mail d\'un proche dans ta fiche (ci-dessus).</p>';
+  return `<p class="send-title">${intro}</p>
+    <p class="send-hint send-howto">Le message s'ouvre déjà écrit, avec les adresses : il ne reste qu'à cliquer sur « Envoyer ».</p>
+    <div class="send-list" id="${idPrefix}-list">${avecMail.map((a) => `<label class="send-person"><input type="checkbox" value="${esc(a.email)}" checked />${a.photo ? `<img class="send-photo" src="${a.photo}" alt="" />` : ''}<span>${esc(LIENS[a.lien]?.label || '')} ${esc(a.prenom || '')}</span></label>`).join('')}</div>
+    <div class="send-buttons">
+      <button type="button" class="primary-button" id="${idPrefix}-gmail">✉️ Envoyer avec Gmail</button>
+      <button type="button" class="secondary-button" id="${idPrefix}-mail">Autre messagerie</button>
+    </div>`;
+}
+function scoresMessage(scores) {
+  const E = playerProfile?.enfant?.prenom || '';
+  const list = scores.slice(0, 10);
+  const l = ['Mes derniers scores sur MNEMOTEXTES :', ''];
+  list.forEach((r) => { const d = new Date(r.date); l.push(`- ${isNaN(d) ? '' : d.toLocaleDateString('fr-FR') + ' : '}${scoreType(r.jeu)}, ${r.score} bonne${r.score > 1 ? 's' : ''} réponse${r.score > 1 ? 's' : ''} sur ${r.total}`); });
+  const last = list[0];
+  if (last && (last.erreurs || []).length) { l.push('', 'Mes erreurs à la dernière partie :'); last.erreurs.forEach((e) => l.push(ligneErreur(e))); }
+  l.push('', E, SITE_URL);
+  return l.join('\n');
+}
+function ouvreMail(to, sujet, corps, gmail) {
+  if (!to.length) return;
+  if (gmail) window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to.join(','))}&su=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`, '_blank', 'noopener');
+  else location.href = `mailto:${to.join(',')}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`;
+}
+function wireSendButtons(listId, idPrefix, getSubject, getBody) {
+  const to = () => [...document.querySelectorAll(`#${listId} input:checked`)].map((c) => c.value);
+  $(`${idPrefix}-gmail`)?.addEventListener('click', async () => ouvreMail(to(), getSubject(), await getBody(), true));
+  $(`${idPrefix}-mail`)?.addEventListener('click', async () => ouvreMail(to(), getSubject(), await getBody(), false));
+}
+const wireSendBox = (idPrefix, getSubject, getBody) => wireSendButtons(`${idPrefix}-list`, idPrefix, getSubject, getBody);
+const bilanSubject = () => `${playerProfile?.enfant?.prenom ? playerProfile.enfant.prenom + ' : ' : ''}mon bilan sur MNEMOTEXTES`;
+async function openBilan() {
+  const overlay = $('report-overlay'), sheet = $('report-sheet');
+  sheet.innerHTML = '<p class="rp-loading">Préparation de ton bilan…</p>';
+  $('report-send').innerHTML = '';
+  overlay.classList.remove('hidden');
+  const scores = await loadScores();
+  if (!scores.length) { sheet.innerHTML = '<p class="rp-loading">Pas encore de score enregistré : termine une partie, et ton bilan apparaîtra ici.</p>'; return; }
+  sheet.innerHTML = buildBilan(scores);
+  if (optEnvoi(playerProfile)) {
+    $('report-send').innerHTML = sendBoxHtml('rsend', 'Envoi du bilan de progression à :');
+    wireSendBox('rsend', bilanSubject, async () => bilanMessage(scores));
+  }
+}
+
+/* ------------------------------------------------------------
+   v13 : « MES DONNÉES » — chacun efface lui-même ses scores, ses données MNEMOTEXTES, ou son compte entier,
+   sans avoir à écrire au contact.
+   Le compte est commun avec MNEMOMATHS, MNEMOGRAM et MNEMART (même service Firebase) : le supprimer efface aussi leurs données
+   (scores et atelier) et l'accès aux deux sites. Par sécurité, Firebase demande alors le mot de passe.
+   ------------------------------------------------------------ */
+async function deleteCollection(name, filtre) {
+  const snap = await db.collection('users').doc(currentUser.uid).collection(name).get();
+  const docs = filtre ? snap.docs.filter((d) => filtre(d.data(), d.id)) : snap.docs;
+  for (const d of docs) await d.ref.delete();
+  return docs.length;
+}
+function setDataMsg(kind, t) { const el = $('data-msg'); el.className = kind === 'ok' ? 'account-notice' : 'account-error'; el.textContent = t; el.classList.remove('hidden'); }
+function wireMesDonnees() {
+  $('data-del-scores').addEventListener('click', async () => {
+    if (!currentUser || !confirm('Effacer tous les scores MNEMOTEXTES de ce compte ? Le bilan de progression repartira de zéro.')) return;
+    try { const n = await deleteCollection('mnemotextes', (d) => d.type === 'score'); setDataMsg('ok', `${n} score${n > 1 ? 's' : ''} effacé${n > 1 ? 's' : ''}.`); renderScoreHistory(); }
+    catch (e) { setDataMsg('err', 'Les scores n\'ont pas pu être effacés. Réessayez.'); }
+  });
+  $('data-del-mnemotextes').addEventListener('click', async () => {
+    if (!currentUser || !confirm('Effacer toutes vos données MNEMOTEXTES : la fiche du joueur, les photos, les proches et tous les scores ?\n\nLe compte lui-même est gardé (vous pourrez toujours vous connecter, ici, sur MNEMOGRAM et sur MNEMART).')) return;
+    try {
+      await deleteCollection('mnemotextes');
+      try { localStorage.removeItem(localKey(currentUser.uid)); } catch (e) {}
+      playerProfile = null; updateAccountBar();
+      $('profile-modal').classList.add('hidden');
+      openProfile(true);
+    } catch (e) { setDataMsg('err', 'Les données n\'ont pas pu être effacées. Réessayez.'); }
+  });
+  $('data-del-account').addEventListener('click', () => { $('data-del-account-box').classList.toggle('hidden'); $('data-password').focus(); });
+  $('data-del-account-confirm').addEventListener('click', async () => {
+    const pw = $('data-password').value;
+    if (!pw) { setDataMsg('err', 'Écrivez votre mot de passe pour confirmer.'); return; }
+    if (!confirm('Dernière vérification : supprimer définitivement ce compte, pour MNEMOTEXTES, MNEMOMATHS, MNEMOGRAM ET MNEMART ? Cette action ne peut pas être annulée.')) return;
+    try {
+      const cred = firebase.auth.EmailAuthProvider.credential(currentUser.email, pw);
+      await currentUser.reauthenticateWithCredential(cred);
+      for (const c of ['mnemotextes', 'mnemortho', 'mnemosciences', 'mnemomaths', 'mnemogram', 'scores', 'atelier']) { try { await deleteCollection(c); } catch (e) { console.warn('Effacement', c, e); } }
+      try { localStorage.removeItem(localKey(currentUser.uid)); } catch (e) {}
+      await currentUser.delete();
+      $('profile-modal').classList.add('hidden');
+      alert('Votre compte a été supprimé. Merci d\'avoir joué avec MNEMOTEXTES !');
+    } catch (e) {
+      setDataMsg('err', e?.code === 'auth/wrong-password' || e?.code === 'auth/invalid-credential' ? 'Mot de passe incorrect : le compte n\'a pas été supprimé.' : 'Le compte n\'a pas pu être supprimé. Réessayez.');
+    }
+  });
+}
+
+function authErrorMessage(error) {
+  const map = {
+    'auth/email-already-in-use': 'Un compte existe déjà avec cette adresse e-mail (peut-être un compte Mnemart : c\'est le même). Connectez-vous avec, puis complétez la fiche du joueur.',
+    'auth/invalid-email': 'Adresse e-mail invalide.',
+    'auth/weak-password': 'Le mot de passe doit contenir au moins 6 caractères.',
+    'auth/user-not-found': 'Aucun compte ne correspond à cette adresse e-mail.',
+    'auth/wrong-password': 'Mot de passe incorrect.',
+    'auth/invalid-credential': 'E-mail ou mot de passe incorrect.',
+    'auth/operation-not-supported-in-this-environment': 'Les comptes ne fonctionnent que sur le site en ligne (pas en ouvrant le fichier directement sur l\'ordinateur).',
+    'auth/network-request-failed': 'Pas de connexion à Internet. Réessayez.',
+  };
+  return map[error?.code] || 'Une erreur est survenue. Réessayez.';
+}
+
+function wireAccount() {
+  $('home-account-slot').addEventListener('click', openAccount);
+  $('home-account-slot').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openAccount(); } });
+  $('global-account-button').addEventListener('click', openAccount);
+  $('home-account-switch').addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (!auth) return;
+    if (currentUser) auth.signOut(); else openAccount();
+  });
+  document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => $(b.dataset.close).classList.add('hidden')));
+  $('account-toggle-mode').addEventListener('click', () => setAccountMode(accountMode === 'login' ? 'register' : 'login'));
+  $('account-forgot-button').addEventListener('click', async () => {
+    const email = $('account-email').value.trim();
+    const err = $('account-error'), ok = $('account-notice');
+    err.classList.add('hidden'); ok.classList.add('hidden');
+    if (!email) { err.textContent = 'Écrivez d\'abord votre adresse e-mail ci-dessus, puis recliquez sur « Mot de passe oublié ? ».'; err.classList.remove('hidden'); return; }
+    try { await auth.sendPasswordResetEmail(email); ok.textContent = `Un e-mail de réinitialisation a été envoyé à ${email} (pensez à regarder dans les spams).`; ok.classList.remove('hidden'); }
+    catch (e) { err.textContent = authErrorMessage(e); err.classList.remove('hidden'); }
+  });
+  $('account-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const err = $('account-error');
+    err.classList.add('hidden');
+    const email = $('account-email').value.trim(), password = $('account-password').value;
+    try {
+      if (accountMode === 'login') {
+        await auth.signInWithEmailAndPassword(email, password);
+      } else {
+        const p = readProfileFields('reg');
+        const pb = checkProfile(p); if (pb) { err.textContent = pb; err.classList.remove('hidden'); return; }
+        pendingProfile = p;   /* enregistrée dès que la connexion est établie (voir onAuthStateChanged) */
+        await auth.createUserWithEmailAndPassword(email, password);
+      }
+      $('account-modal').classList.add('hidden');
+      $('account-form').reset();
+    } catch (ex) { pendingProfile = null; err.textContent = authErrorMessage(ex); err.classList.remove('hidden'); }
+  });
+  $('profile-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const err = $('profile-error'), ok = $('profile-notice');
+    err.classList.add('hidden'); ok.classList.add('hidden');
+    const p = readProfileFields('pro');
+    const pb = checkProfile(p); if (pb) { err.textContent = pb; err.classList.remove('hidden'); return; }
+    playerProfile = p; updateAccountBar();
+    try { await saveProfile(currentUser.uid, p); ok.textContent = 'Fiche enregistrée.'; ok.classList.remove('hidden'); setTimeout(mcAccueil, 900); }
+    catch (ex) { console.warn(ex); ok.textContent = 'Fiche gardée sur cet appareil (l\'enregistrement en ligne a échoué, il sera retenté à la prochaine modification).'; ok.classList.remove('hidden'); }
+  });
+  $('profile-logout-button').addEventListener('click', () => { $('profile-modal').classList.add('hidden'); auth.signOut(); });
+  wireMesDonnees();
+  auth.onAuthStateChanged(async (user) => {
+    currentUser = user;
+    playerProfile = null;
+    if (user) {
+      if (pendingProfile) {
+        playerProfile = pendingProfile; pendingProfile = null;
+        try { await saveProfile(user.uid, playerProfile); } catch (ex) { console.warn('Enregistrement de la fiche', ex); }
+      } else {
+        playerProfile = await loadProfile(user.uid);
+        if (!playerProfile) openProfile(true);
+      }
+    }
+    updateAccountBar();
+  });
+}
+let pendingProfile = null;
+/* ============================================================
+   v13 : LES FLÈCHES D'ACCORD, AU RYTHME DE LA VOIX
+   Pourquoi : un accord se comprend quand on VOIT d'où vient la marque. Quand la voix dit « on accorde donc
+   l'adjectif avec le sujet élèves », une flèche rouge part de « élèves » et vient se poser sur la réponse.
+   Comment : dans le texte d'une explication, ⟦élèves⟧ marque l'endroit où la flèche doit apparaître (de
+   « élèves » vers la réponse écrite au tableau) ; ⟦tu>as⟧ trace une flèche entre deux mots de la phrase.
+   La marque ne s'affiche pas. La voix lit l'explication en morceaux, et chaque flèche apparaît au moment
+   précis où la voix commence le morceau qui suit sa marque. Sans le son, les flèches apparaissent l'une
+   après l'autre.
+   ============================================================ */
+const MARQUE_FLECHE = /⟦([^⟧]+)⟧/g;
+const sansFleches = (t) => String(t || '').replace(MARQUE_FLECHE, '');
+const NS_SVG = 'http://www.w3.org/2000/svg';
+let tourFleches = 0;   /* change à chaque nouvelle question : les flèches en retard d'une question précédente ne s'affichent pas */
+function nouvellesFleches() { tourFleches += 1; const b = $('nat-sentence'); if (b) b.flechesFaites = null; }
+function zonesPhrase() { return [...document.querySelectorAll('#nat-sentence .mm-enonce, #nat-sentence .co-texte')]; }
+function motSurTableau(mot, cible) {
+  if (!mot) return cible || document.querySelector('#nat-sentence .mm-ecrit');
+  const re = new RegExp(`(?<![\\p{L}])${reEsc(mot.trim())}(?![\\p{L}])`, 'iu');
+  const trouves = [];
+  zonesPhrase().forEach((zone) => {
+    const w = document.createTreeWalker(zone, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => (n.parentElement.closest('.mm-explic-tableau, .mm-ecrit, .mm-aide, .co-lab, .co-ex') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+    });
+    let n;
+    while ((n = w.nextNode())) {
+      const m = re.exec(n.textContent);
+      if (m) { const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length); trouves.push(r); }
+    }
+  });
+  if (!trouves.length) return null;
+  if (!cible || trouves.length === 1) return trouves[0];
+  /* plusieurs fois le même mot (un texte à corriger) : on prend celui qui est le plus près de la réponse, avant elle de préférence */
+  const c = cible.getBoundingClientRect();
+  const dist = (r) => { const b = r.getBoundingClientRect(); const avant = (b.top < c.top - 4 || (Math.abs(b.top - c.top) < 6 && b.left < c.left)) ? 0 : 400; return Math.hypot(b.left - c.left, (b.top - c.top) * 3) + avant; };
+  return trouves.sort((x, y) => dist(x) - dist(y))[0];
+}
+function effaceFleches() { document.querySelectorAll('#nat-sentence svg.mm-fleches').forEach((s) => s.remove()); }
+function dessineFleche(spec, cible) { 
+  const box = $('nat-sentence');
+  if (!box || !spec) return;
+  /* une flèche n'est tracée qu'une fois (la voix et la minuterie de secours peuvent la demander toutes les deux) */
+  box.flechesFaites = box.flechesFaites || new Set();
+  if (box.flechesFaites.has(spec)) return;
+  box.flechesFaites.add(spec);
+  /* v38 : la cible peut être donnée par une fonction : on la cherche au moment de tracer, car le texte a pu être
+     redessiné entre-temps (sinon la flèche partait vers le coin de l'écran) */
+  if (typeof cible === 'function') cible = cible();
+  if (cible && cible.nodeType && !cible.isConnected) cible = null;
+  /* ⟦=sont⟧ : la voix signale un mot (le verbe être…) : on le souligne seulement, sans flèche */
+  const signal = spec.startsWith('=');
+  if (signal) spec = spec.slice(1);
+  const [de, vers] = spec.split('>');
+  const b = vers ? motSurTableau(vers, cible) : (cible || document.querySelector('#nat-sentence .mm-ecrit'));
+  const a = motSurTableau(de, b && b.getBoundingClientRect ? (b.nodeType ? b : null) : null);
+  if (!a || !b) return;
+  let svg = box.querySelector('svg.mm-fleches');
+  if (!svg) {
+    svg = document.createElementNS(NS_SVG, 'svg'); svg.setAttribute('class', 'mm-fleches');
+    svg.innerHTML = '<defs><marker id="mm-pointe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#ff3b3b"/></marker></defs>';
+    box.appendChild(svg);
+  }
+  const B = box.getBoundingClientRect();
+  svg.setAttribute('width', box.scrollWidth); svg.setAttribute('height', box.scrollHeight);
+  const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+  const ox = box.scrollLeft - B.left, oy = box.scrollTop - B.top;
+  const x1 = ra.left + ra.width / 2 + ox, y1 = ra.top + oy + 2, x2 = rb.left + rb.width / 2 + ox, y2 = rb.top + oy + 2;
+  const haut = Math.min(y1, y2) - 26 - Math.min(40, Math.abs(x2 - x1) * 0.08);
+  const trait = (d, fin) => { const p = document.createElementNS(NS_SVG, 'path'); p.setAttribute('d', d); p.setAttribute('class', 'mm-fleche'); if (fin) p.setAttribute('marker-end', 'url(#mm-pointe)'); svg.appendChild(p); return p; };
+  /* le mot d'où vient l'accord est souligné, puis la flèche part de lui */
+  trait(`M${ra.left + ox} ${ra.bottom + oy + 3} H${ra.right + ox}`);
+  if (signal) return;
+  trait(`M${x1} ${y1} Q${(x1 + x2) / 2} ${haut} ${x2} ${y2 - 4}`, true);
+}
+/* la voix lit l'explication ; les flèches arrivent au bon moment */
+function parleExplication(texte, enchaine = false, cible = null) {
+  const morceaux = String(texte || '').split(MARQUE_FLECHE);   /* texte, marque, texte, marque, texte… */
+  const fleches = morceaux.filter((x, i) => i % 2);
+  if (!volumeLevel || !('speechSynthesis' in window)) { const t0 = tourFleches; fleches.forEach((f, i) => setTimeout(() => { if (t0 === tourFleches) dessineFleche(f, cible); }, 700 + i * 1200)); return; }
+  let enAttente = [], avant = 0;
+  const tour = tourFleches;
+  /* secours : si la voix ne signale pas le début d'un morceau (certains navigateurs), la flèche vient quand même,
+     à peu près au moment où la voix devrait en être là (environ 14 lettres par seconde) */
+  morceaux.forEach((m, i) => { if (i % 2) { const f = m; setTimeout(() => { if (tour === tourFleches) dessineFleche(f, cible); }, 1500 + (avant / 14) * 1000); } else avant += m.length; });
+  morceaux.forEach((m, i) => {
+    if (i % 2) { enAttente.push(m); return; }
+    const dit = voixMaths(m).trim();   /* les marques ⟦…⟧ ne passent pas par voixMaths (qui lirait « = » comme « égale ») */
+    if (!dit) return;
+    const aDessiner = enAttente; enAttente = [];
+    speak(dit, 'femme', 'phrase', enchaine, aDessiner.length ? () => { if (tour === tourFleches) aDessiner.forEach((f) => dessineFleche(f, cible)); } : null);
+    enchaine = true;
+  });
+}
+
+/* ------------------------------------------------------------
+   DÉMARRAGE
+   ------------------------------------------------------------ */
+$('global-version-badge').textContent = APP_VERSION;
+initMosaic();
+dessinePortail();
+$('nat-start-button').addEventListener('click', startGame);
+$('nat-next-button').addEventListener('click', nextQuestion);
+/* Entrée : passer à la question suivante quand la correction est affichée */
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && game.repondu && !$('nat-correction').classList.contains('hidden') && !$('natures-panel').classList.contains('hidden') && document.activeElement?.id !== 'mm-input') { e.preventDefault(); nextQuestion(); }
+});
+/* le bouton de la voix lit la question (avec ses nombres et ses signes dits en mots) */
+$('nat-listen-button').addEventListener('click', () => {
+  const q = game.questions[game.index]; if (!q) return;
+  const prev = volumeLevel; if (!volumeLevel) volumeLevel = 3;
+  speak(voixMaths(q.voix || q.enonce), 'femme', 'phrase');
+  volumeLevel = prev;
+});
+$('results-replay').addEventListener('click', startGame);
+$('results-home').addEventListener('click', () => { showPanel('welcome'); montrePartie(currentGame?.partie || ''); });
+/* la flèche ← du bandeau revient à la page précédente : elle ferme d'abord une fenêtre ouverte ;
+   sinon partie en cours → écran « Démarrer le jeu », écran « Démarrer » → page de la partie, partie → accueil. */
+function goBack() {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  if (!$('report-overlay').classList.contains('hidden')) { $('report-overlay').classList.add('hidden'); return; }
+  if (!$('ambiance-picker').classList.contains('hidden')) { $('ambiance-picker').classList.add('hidden'); return; }
+  const ouvertes = [...document.querySelectorAll('.modal-backdrop:not(.hidden)')];
+  if (ouvertes.length) { ouvertes[ouvertes.length - 1].classList.add('hidden'); return; }
+  if (!$('natures-panel').classList.contains('hidden') && $('nat-ready-screen').classList.contains('hidden')) { openGame(currentGame); return; }
+  if (!$('welcome-panel').classList.contains('hidden') && partieAccueil) { montrePartie(''); return; }
+  showPanel('welcome');
+  if (currentGame && !partieAccueil) montrePartie(currentGame.partie || '');
+}
+$('global-back-button').addEventListener('click', goBack);
+function majHauteurBandeau() { const t = document.querySelector('.topbar-banner'); if (t) document.documentElement.style.setProperty('--topbar-h', `${t.offsetHeight}px`); }
+window.addEventListener('resize', majHauteurBandeau); majHauteurBandeau();
+$('global-home-button').addEventListener('click', () => { if ('speechSynthesis' in window) speechSynthesis.cancel(); showPanel('welcome'); montrePartie(''); });
+$('global-fullscreen-button').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen?.(); else document.documentElement.requestFullscreen?.(); });
+$('global-fiche-button').addEventListener('click', openFiche);
+$('report-close').addEventListener('click', () => $('report-overlay').classList.add('hidden'));
+$('open-mentions-legales').addEventListener('click', () => $('mentions-modal').classList.remove('hidden'));
+$('open-contact').addEventListener('click', () => $('contact-modal').classList.remove('hidden'));
+$('global-info-button').addEventListener('click', () => $('info-modal').classList.remove('hidden'));
+$('global-contact-button').addEventListener('click', () => $('contact-modal').classList.remove('hidden'));
+$('global-quit-button').addEventListener('click', () => {
+  if (!confirm(currentUser ? 'Quitter la session ? La partie en cours s\'arrête et le compte se déconnecte.' : 'Quitter la session ? La partie en cours s\'arrête.')) return;
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  game.fini = true;
+  if (auth && currentUser) auth.signOut();
+  showPanel('welcome'); montrePartie('');
+});
+/* les ambiances de Mnemart (les couleurs du site), gardées sur l'appareil */
+function applyAmbiance(v) { if (v) document.body.setAttribute('data-ambiance', v); else document.body.removeAttribute('data-ambiance'); }
+let ambiance = ''; try { ambiance = localStorage.getItem('mnemotextes-ambiance') || ''; } catch (e) {}
+applyAmbiance(ambiance);
+$('global-ambiance-button').addEventListener('click', (e) => {
+  e.stopPropagation();
+  const p = $('ambiance-picker');
+  if (p.classList.contains('hidden')) { const r = document.querySelector(`input[name="ambiance"][value="${ambiance}"]`); if (r) r.checked = true; }
+  p.classList.toggle('hidden');
+});
+document.querySelectorAll('input[name="ambiance"]').forEach((r) => r.addEventListener('change', () => {
+  if (!r.checked) return;
+  ambiance = r.value; applyAmbiance(ambiance);
+  try { localStorage.setItem('mnemotextes-ambiance', ambiance); } catch (e) {}
+}));
+/* v19 : DROITIER OU GAUCHER (comme dans MNEMART) — la marge (consigne, réponses, sorciers) passe à droite ou à gauche
+   du tableau. Pourquoi : un gaucher qui touche l'écran ou tient la souris de la main gauche ne doit pas cacher le
+   tableau avec son bras. Le choix est gardé sur l'appareil, sous le même nom pour MNEMOGRAM, MNEMOMATHS,
+   MNEMOSCIENCES et MNEMOTEXTES (même site) : il suffit de le régler une fois. */
+function applyLateralite(gaucher) { document.body.classList.toggle('lefty', !!gaucher); }
+let gaucher = false; try { gaucher = localStorage.getItem('handedness') === 'lefty'; } catch (e) {}
+applyLateralite(gaucher);
+document.querySelectorAll('input[name="lateralite"]').forEach((r) => {
+  r.checked = (r.value === 'gauche') === gaucher;
+  r.addEventListener('change', () => {
+    if (!r.checked) return;
+    gaucher = r.value === 'gauche'; applyLateralite(gaucher);
+    try { localStorage.setItem('handedness', gaucher ? 'lefty' : 'righty'); } catch (e) {}
+  });
+});
+document.addEventListener('click', (e) => { const p = $('ambiance-picker'); if (!p.classList.contains('hidden') && !p.contains(e.target) && e.target.id !== 'global-ambiance-button') p.classList.add('hidden'); });
+['mentions-modal', 'contact-modal', 'info-modal'].forEach((id) => {
+  $(id).addEventListener('click', (e) => { if (e.target.id === id || e.target.closest('[data-close]')) $(id).classList.add('hidden'); });
+});
+$('report-print').addEventListener('click', () => window.print());
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('report-overlay').classList.add('hidden'); });
+$('fiche-close').addEventListener('click', () => $('fiche-modal').classList.add('hidden'));
+$('fiche-modal').addEventListener('click', (e) => { if (e.target.id === 'fiche-modal') $('fiche-modal').classList.add('hidden'); });
+if (auth) wireAccount();
+updateAccountBar();
+showPanel('welcome');
+
+/* v8 : HORS CONNEXION. Le « service worker » (sw.js) range une copie de l'application sur l'appareil
+   à la première visite, puis la sert quand internet manque. */
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch((e) => console.warn('Hors connexion', e)));
+}
+
+/* ---------- MENU ☰ SUR SMARTPHONE (comme dans Mnemart) ----------
+   Sur un petit écran, le bandeau du haut ne garde que la flèche de retour, la maison, le volume
+   et le menu ☰ ; les autres icônes (plein écran, fiches, ambiance, aide, contact, compte, sortie)
+   passent dans ce menu. Le menu est construit à partir des boutons du bandeau eux-mêmes : chaque
+   entrée « appuie » sur le bouton d'origine, il n'y a donc qu'une seule logique pour chaque action.
+   Sur ordinateur, rien ne change (le CSS cache le ☰ et laisse les icônes à leur place). */
+(function menuSmartphone() {
+  const centre = document.querySelector('#global-topbar .topbar-zone-center');
+  if (!centre) return;
+  const garder = ['global-back-button', 'global-home-button', 'global-classe-button'];   /* 3 déc. 2026 : 🏫 reste visible sur téléphone */
+  const ranges = [...centre.querySelectorAll('button.global-topbar-button')].filter((b) => !garder.includes(b.id));
+  ranges.forEach((b) => b.classList.add('dans-le-menu'));
+  const ouvrir = document.createElement('button');
+  ouvrir.type = 'button'; ouvrir.id = 'hamburger-button'; ouvrir.className = 'global-topbar-button hamburger-button';
+  ouvrir.textContent = '☰'; ouvrir.setAttribute('aria-label', 'Menu'); ouvrir.title = 'Menu';
+  const volume = document.getElementById('global-volume-bars');
+  if (volume) volume.after(ouvrir); else centre.appendChild(ouvrir);
+  const menu = document.createElement('div');
+  menu.id = 'hamburger-menu'; menu.className = 'hamburger-menu hidden'; menu.setAttribute('role', 'menu');
+  document.getElementById('global-topbar').appendChild(menu);
+  const fermer = () => menu.classList.add('hidden');
+  /* les entrées sont refaites à chaque ouverture : un bouton caché à ce moment-là (par exemple
+     « Quitter la session » quand personne n'est connecté) n'apparaît pas dans le menu */
+  ouvrir.addEventListener('click', (ev) => {
+    ev.stopPropagation();
+    if (!menu.classList.contains('hidden')) { fermer(); return; }
+    menu.innerHTML = '';
+    ranges.filter((b) => !b.classList.contains('hidden') && b.style.display !== 'none').forEach((b) => {
+      const it = document.createElement('button');
+      it.type = 'button'; it.className = 'hamburger-item'; it.setAttribute('role', 'menuitem');
+      it.innerHTML = `<span class="hamburger-icone">${b.textContent.trim()}</span>${b.getAttribute('aria-label') || b.title}`;
+      /* stopPropagation : sinon ce clic remonterait jusqu'à la page et serait pris pour un « clic
+         à l'extérieur », qui refermerait aussitôt le panneau qu'on vient d'ouvrir (ambiance…) */
+      it.addEventListener('click', (e) => { e.stopPropagation(); fermer(); b.click(); });
+      menu.appendChild(it);
+    });
+    menu.classList.remove('hidden');
+  });
+  document.addEventListener('click', (ev) => { if (!menu.contains(ev.target)) fermer(); });
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') fermer(); });
+})();
+/* ------------------------------------------------------------
+   MON COMPTE, SUR LE MODÈLE DE MNEMART (v22 de MNEMOTEXTES)
+   Pourquoi : Stéphane veut, dans toutes les applications MNEMO, le même chemin que dans Mnemart :
+   une page d'accueil du compte (photo, adresse, quatre boutons), puis une page par sujet, avec
+   « Effacer la sélection » et « Retour à la page d'accueil de mon compte ».
+   Ce qui n'a pas de sens ici a été retiré (chronomètre, drapeaux, micro, configurations enregistrées) ;
+   à la place des configurations, la fiche du joueur (prénoms des proches pour les sorciers, e-mails).
+   Les réglages communs à toutes les applications MNEMO (même site) sont rangés sous le même nom :
+   « handedness » (droitier / gaucher, comme Mnemart) et « mnemo-voix » (la voix choisie).
+   ------------------------------------------------------------ */
+const MC_APP = 'mnemotextes';
+const MC_SECTIONS = ['mc-tech', 'mc-esthetique', 'mc-fiche', 'mc-scores'];
+const MC_SEQUENCE = ['mc-tech', 'mc-esthetique'];   /* comme dans Mnemart : les flèches passent de l'un à l'autre */
+const MC_TITRES = { 'mc-tech': 'Mes paramètres techniques', 'mc-esthetique': "Personnalisation de l'interface", 'mc-fiche': 'La fiche du joueur', 'mc-scores': 'Mes scores' };
+
+/* La voix choisie dans « Mes paramètres techniques » passe avant le choix automatique. */
+const mcVoixAuto = pickFrenchVoice;
+pickFrenchVoice = function (prefer) {
+  let nom = ''; try { nom = localStorage.getItem('mnemo-voix') || ''; } catch (e) {}
+  if (nom && 'speechSynthesis' in window) { const v = speechSynthesis.getVoices().find((x) => x.name === nom); if (v) return v; }
+  return mcVoixAuto(prefer);
+};
+
+function mcAccueil() {
+  $('mc-menu').classList.remove('hidden');
+  $('mc-nav').classList.add('hidden');
+  MC_SECTIONS.forEach((id) => $(id).classList.add('hidden'));
+  $('profile-modal').querySelector('.modal-card').scrollTop = 0;
+}
+function mcSection(id) {
+  $('mc-menu').classList.add('hidden');
+  MC_SECTIONS.forEach((s) => $(s).classList.toggle('hidden', s !== id));
+  const i = MC_SEQUENCE.indexOf(id);
+  /* le titre de la page est toujours affiché ; les flèches seulement entre les deux pages de réglages */
+  $('mc-nav').classList.remove('hidden');
+  $('mc-nav-label').textContent = MC_TITRES[id];
+  $('mc-prev').style.visibility = i > 0 ? 'visible' : 'hidden';
+  $('mc-next').style.visibility = i > -1 && i < MC_SEQUENCE.length - 1 ? 'visible' : 'hidden';
+  if (id === 'mc-tech') mcRemplitTech();
+  if (id === 'mc-esthetique') { const r = document.querySelector(`input[name="pf-ambiance"][value="${ambiance}"]`); if (r) r.checked = true; }
+  if (id === 'mc-scores') renderScoreHistory();
+  $('profile-modal').querySelector('.modal-card').scrollTop = 0;
+}
+function mcPhoto() {
+  const ph = playerProfile?.enfant?.photo;
+  $('mc-photo').innerHTML = ph ? `<img src="${ph}" alt="" />` : '📷';
+  $('mc-photo-label').textContent = ph ? 'Changer la photo' : 'Ajouter une photo';
+}
+function mcRemplitTech() {
+  $('pf-audio').checked = volumeLevel > 0;
+  const voix = ('speechSynthesis' in window) ? speechSynthesis.getVoices().filter((v) => /^fr/i.test(v.lang)) : [];
+  let choisie = ''; try { choisie = localStorage.getItem('mnemo-voix') || ''; } catch (e) {}
+  $('pf-voice').innerHTML = voix.length
+    ? '<option value="">Automatique</option>' + voix.map((v) => `<option value="${esc(v.name)}"${v.name === choisie ? ' selected' : ''}>${esc(v.name)}</option>`).join('')
+    : '<option value="">Voix par défaut du système</option>';
+  $('pf-handedness').value = document.body.classList.contains('lefty') ? 'left' : 'right';
+}
+function mcVolume(n) {
+  volumeLevel = n;
+  try { localStorage.setItem(`${MC_APP}-volume`, String(n)); } catch (e) {}
+  refreshVolumeBars();
+  if (!n && 'speechSynthesis' in window) speechSynthesis.cancel();
+}
+function mcLateralite(g) {
+  gaucher = g; applyLateralite(g);
+  try { localStorage.setItem('handedness', g ? 'lefty' : 'righty'); } catch (e) {}
+  /* le même choix se trouve aussi dans le menu 🎨 (Disposition) : on le tient à jour */
+  document.querySelectorAll('input[name="lateralite"]').forEach((r) => { r.checked = (r.value === 'gauche') === g; });
+}
+function mcAmbiance(v) {
+  ambiance = v; applyAmbiance(v);
+  const r = document.querySelector(`input[name="ambiance"][value="${v}"]`); if (r) r.checked = true;
+  try { localStorage.setItem(`${MC_APP}-ambiance`, v); } catch (e) {}
+}
+
+/* « Mon compte » ouvre maintenant la page d'accueil du compte ; juste après une connexion sans fiche
+   (first = true), on va directement à la fiche du joueur, comme avant. */
+const mcOuvreFiche = openProfile;
+openProfile = function (first) {
+  mcOuvreFiche(first);
+  $('profile-modal-title').textContent = 'MON COMPTE';
+  $('profile-email-row').textContent = currentUser?.email || '';
+  mcPhoto();
+  if (first) mcSection('mc-fiche'); else mcAccueil();
+};
+
+document.querySelectorAll('.mc-menu-btn').forEach((b) => b.addEventListener('click', () => mcSection(b.dataset.target)));
+$('mc-prev').addEventListener('click', () => { const i = MC_SEQUENCE.indexOf(MC_SECTIONS.find((s) => !$(s).classList.contains('hidden'))); if (i > 0) mcSection(MC_SEQUENCE[i - 1]); });
+$('mc-next').addEventListener('click', () => { const i = MC_SEQUENCE.indexOf(MC_SECTIONS.find((s) => !$(s).classList.contains('hidden'))); if (i > -1 && i < MC_SEQUENCE.length - 1) mcSection(MC_SEQUENCE[i + 1]); });
+document.querySelectorAll('.mc-retour').forEach((b) => b.addEventListener('click', mcAccueil));
+document.querySelectorAll('.mc-efface').forEach((b) => b.addEventListener('click', () => {
+  if (b.closest('#mc-tech')) {
+    mcVolume(3);
+    try { localStorage.removeItem('mnemo-voix'); } catch (e) {}
+    mcLateralite(false);
+    mcRemplitTech();
+  } else {
+    mcAmbiance('');
+    const r = document.querySelector('input[name="pf-ambiance"][value=""]'); if (r) r.checked = true;
+  }
+}));
+$('pf-audio').addEventListener('change', () => mcVolume($('pf-audio').checked ? (volumeLevel || 3) : 0));
+$('pf-voice').addEventListener('change', () => {
+  try { if ($('pf-voice').value) localStorage.setItem('mnemo-voix', $('pf-voice').value); else localStorage.removeItem('mnemo-voix'); } catch (e) {}
+  speak('Voici la voix choisie.', 'femme');
+});
+$('pf-handedness').addEventListener('change', () => mcLateralite($('pf-handedness').value === 'left'));
+document.querySelectorAll('input[name="pf-ambiance"]').forEach((r) => r.addEventListener('change', () => { if (r.checked) mcAmbiance(r.value); }));
+/* la photo du haut est celle du joueur (la même que dans sa fiche) */
+$('mc-photo-input').addEventListener('change', async (e) => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f || !currentUser) return;
+  let data;
+  try { data = await resizePhoto(f); } catch (ex) { alert('Cette image ne peut pas être lue. Essayez une photo au format JPEG ou PNG.'); return; }
+  playerProfile = { ...(playerProfile || { adultes: [] }), enfant: { ...(playerProfile?.enfant || {}), photo: data } };
+  mcPhoto(); updateAccountBar();
+  const slot = $('profile-fields').querySelector('#pro-enfant-box .photo-slot');
+  if (slot) { slot.querySelector('.f-photo').value = data; slot.querySelector('.photo-thumb').innerHTML = `<img src="${data}" alt="" />`; }
+  try { await saveProfile(currentUser.uid, playerProfile); } catch (ex) { console.warn(ex); }
+});
+
+/* MNEMÉDUCATION : à la création d'un compte, l'adulte coche son accord (parent ou enseignant, politique de
+   confidentialité). Pourquoi : les joueurs ont moins de 15 ans ; la loi demande l'accord d'un titulaire de
+   l'autorité parentale. La case n'apparaît qu'en mode « Créer un compte », et elle y est obligatoire. */
+const mcModeCompte = setAccountMode;
+setAccountMode = function (mode) {
+  mcModeCompte(mode);
+  const row = $('account-consent-row'), box = $('account-consent');
+  if (!row || !box) return;
+  row.classList.toggle('hidden', mode !== 'register');
+  box.required = mode === 'register';
+  if (mode !== 'register') box.checked = false;
+};
+/* ------------------------------------------------------------
+   MNEMOTEXTES — LES DIAPORAMAS DES ÉCRIVAINS (le bouton 🎬, comme les savants des autres applications)
+   Chaque écrivain raconte sa vie à la première personne, au passé composé, en images (Wikimedia Commons).
+   « apres » = l'exercice après lequel le diaporama prend place ; « questions » = les questions sur le diaporama ;
+   « cours » = les numéros des questions qui rejoignent aussi le quiz de cours.
+   Pour commencer, un écrivain par niveau : La Fontaine (CE), Perrault (CM), Molière (6e – 5e), Hugo (4e – 3e).
+   ------------------------------------------------------------ */
+const cm = (f, l = 1280) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f)}?width=${l}`;
+const SAVANTS = [
+  {
+    niveau: 'CE1 – CE2', nom: 'Jean de La Fontaine', dates: '1621 – 1695', domaine: 'Fables', voix: 'homme',
+    retenir: 'Poète du XVIIe siècle ; a écrit environ deux cent quarante fables en vers, où les animaux nous donnent des leçons.',
+    id: 'lafontaine', partie: 'lire', apres: 'ce-genres', titre: 'Jean de La Fontaine, le poète des fables',
+    portrait: { src: cm('Hyacinthe Rigaud - Portrait de Jean de La Fontaine (1621-1695), poète - P2441 - Musée Carnavalet.jpg'), leg: 'Jean de La Fontaine, portrait attribué à Hyacinthe Rigaud, musée Carnavalet, Paris' },
+    texte: `Je m'appelle Jean de La Fontaine. Je suis né en 1621 à Château-Thierry, une petite ville au bord de la Marne. [image: ${cm('Château-Thierry - Musée Jean de la Fontaine.jpg')} | Ma maison natale à Château-Thierry, devenue aujourd'hui un musée | 8] Mon père s'occupait des forêts et des rivières pour le roi. Enfant, j'aimais rêver dans la campagne et regarder les animaux. [image: ${cm('Vaux le vicomte 1.jpg')} | Le château de Vaux-le-Vicomte, chez Nicolas Fouquet | 8] Plus tard, je suis parti à Paris. Un homme très riche, Nicolas Fouquet, m'a protégé : il me versait une pension pour que je puisse écrire des poèmes. [image: ${cm('Tardieu-oudry -La Fontaine-Le corbeau et le renard.jpg')} | Le Corbeau et le Renard, gravure d'après Jean-Baptiste Oudry | 8] En 1668, j'ai publié mon premier recueil de fables. J'ai repris de vieilles histoires du Grec Ésope, et je les ai racontées en vers, avec des rimes. [image: ${cm('Jean-Baptiste Oudry - Le loup et l\'agneau.jpg')} | Le Loup et l'Agneau, peint par Jean-Baptiste Oudry | 8] Dans mes fables, les animaux parlent comme des hommes. Le renard est rusé, le loup est cruel, l'agneau est faible. Chacun ressemble à une sorte de personne que l'on rencontre dans la vie. [image: ${cm('Gustave Doré, La Cigale et la Fourmi.jpg')} | La Cigale et la Fourmi, illustrée par Gustave Doré | 8] Chaque fable se termine par une leçon, la morale. J'ai voulu instruire en amusant. En tout, j'ai composé environ deux cent quarante fables. Je suis entré à l'Académie française, et je suis mort à Paris en 1695. Aujourd'hui encore, les enfants récitent mes fables par cœur. [retour | 5]`,
+    questions: [
+      { q: 'Qu\'a écrit Jean de La Fontaine ?', r: 'des fables', f: ['des romans policiers', 'des dictionnaires'], e: 'Il a écrit environ deux cent quarante <strong>fables</strong> en vers.' },
+      { q: 'Dans ses fables, qui parle comme des hommes ?', r: 'les animaux', f: ['les arbres seulement', 'les rois seulement'], e: 'Le renard, le loup, la cigale, la fourmi… Chacun ressemble à un genre de personne.' },
+      { q: 'Comment s\'appelle la leçon à la fin d\'une fable ?', r: 'la morale', f: ['le refrain', 'le titre'], e: 'La fable instruit en amusant : la <strong>morale</strong> donne la leçon.' },
+      { q: 'À quel auteur grec La Fontaine a-t-il emprunté de vieilles histoires ?', r: 'Ésope', f: ['Homère', 'Molière'], e: 'Ésope racontait déjà des fables d\'animaux, en prose, il y a plus de deux mille cinq cents ans.' },
+      { q: 'Où est né Jean de La Fontaine ?', r: 'à Château-Thierry', f: ['à Marseille', 'à Rome'], e: 'Sa maison natale, au bord de la Marne, est devenue un musée.' },
+    ],
+    cours: [2],
+  },
+  {
+    niveau: 'CM1 – CM2', nom: 'Charles Perrault', dates: '1628 – 1703', domaine: 'Contes', voix: 'homme',
+    retenir: 'A publié en 1697 les Histoires ou contes du temps passé : Le Petit Chaperon rouge, Cendrillon, Le Chat botté…',
+    id: 'perrault', partie: 'lire', apres: 'cm-genres', titre: 'Charles Perrault, l\'écrivain des contes',
+    portrait: { src: cm('Portrait de Charles Perrault par Charles Le Brun.jpg'), leg: 'Charles Perrault, portrait attribué à Charles Le Brun' },
+    texte: `Je m'appelle Charles Perrault. Je suis né à Paris en 1628, dans une famille de sept enfants. J'ai fait de longues études, et je suis devenu avocat. [image: ${cm('Claude Lefebvre - Portrait of Jean-Baptiste Colbert - WGA12628.jpg')} | Jean-Baptiste Colbert, ministre de Louis XIV, peint par Claude Lefebvre | 8] Ensuite, j'ai travaillé pour Colbert, le ministre du roi Louis XIV. Je l'ai aidé à choisir les artistes qui ont décoré les palais du roi, et j'ai suivi la construction de Versailles. Je suis aussi entré à l'Académie française. [image: ${cm('Perrault (1697) - Frontispice - Clouzier.png')} | Une vieille femme raconte des contes, image du livre de mil six cent quatre-vingt-dix-sept | 8] À la fin de ma vie, j'ai eu une idée nouvelle : écrire les contes que les nourrices racontaient aux enfants au coin du feu. En 1697, j'ai publié un petit livre, les Histoires ou contes du temps passé. [image: ${cm('GustaveDore She was astonished to see how her grandmother looked.1.jpg')} | Le Petit Chaperon rouge, illustré par Gustave Doré | 8] Dans ce livre, on trouve Le Petit Chaperon rouge. Dans ma version, le loup mange la petite fille, et une morale avertit les enfants de se méfier des inconnus trop aimables. [image: ${cm('Gustave Dore le chat botte.jpg')} | Le Chat botté, illustré par Gustave Doré | 8] On y trouve aussi Le Chat botté, un chat malin qui rend son maître riche. [image: ${cm('Gustave dore cendrillon4.jpg')} | Cendrillon, illustrée par Gustave Doré | 8] Et puis Cendrillon, La Belle au bois dormant, Barbe bleue, le Petit Poucet. Ce sont des contes merveilleux : les fées et la magie y paraissent naturelles. Je suis mort à Paris en 1703. Mes contes ont fait le tour du monde. [retour | 5]`,
+    questions: [
+      { q: 'Quel genre de textes Charles Perrault a-t-il rendu célèbre ?', r: 'des contes', f: ['des fables', 'des pièces de théâtre'], e: 'En 1697, il a publié les <em>Histoires ou contes du temps passé</em>.' },
+      { q: 'Lequel de ces contes est de Charles Perrault ?', r: 'Le Petit Chaperon rouge', f: ['Le Corbeau et le Renard', 'L\'Avare'], e: 'Il a aussi écrit <em>Cendrillon</em>, <em>Le Chat botté</em>, <em>Le Petit Poucet</em>.' },
+      { q: 'Pour quel roi Charles Perrault a-t-il travaillé, auprès du ministre Colbert ?', r: 'Louis XIV', f: ['François Ier', 'Napoléon'], e: 'Il a suivi les grands travaux du roi, et la construction de Versailles.' },
+      { q: 'D\'où viennent les histoires de ses contes ?', r: 'des contes racontés aux enfants au coin du feu', f: ['des journaux', 'des livres de science'], e: 'Perrault a mis par écrit des histoires que l\'on se racontait de vive voix.' },
+      { q: 'Dans les contes de Perrault, la magie et les fées appartiennent au registre…', r: 'merveilleux', f: ['comique', 'policier'], e: 'Le merveilleux : personne ne s\'étonne de la magie dans l\'histoire.' },
+    ],
+    cours: [4],
+  },
+  {
+    niveau: '6e – 5e', nom: 'Molière', dates: '1622 – 1673', domaine: 'Théâtre, comédie', voix: 'homme',
+    retenir: 'Jean-Baptiste Poquelin, dit Molière : comédien, chef de troupe et auteur de comédies (L\'Avare, Le Bourgeois gentilhomme, Le Malade imaginaire).',
+    id: 'moliere', partie: 'lire', apres: '65-theatre', titre: 'Molière, le maître de la comédie',
+    portrait: { src: cm('Pierre Mignard - Portrait de Jean-Baptiste Poquelin dit Molière (1622-1673) - Google Art Project (cropped).jpg'), leg: 'Molière, portrait par Pierre Mignard, musée Condé, Chantilly' },
+    texte: `Mon vrai nom est Jean-Baptiste Poquelin. Je suis né à Paris en 1622. Mon père était tapissier du roi, et il voulait que je prenne sa suite. Mais moi, j'aimais le théâtre. [image: ${cm('Plaque Illustre-Théâtre, 12 rue Mazarine, Paris 6.jpg')} | La plaque de l'Illustre Théâtre, rue Mazarine, à Paris | 8] À vingt et un ans, avec la comédienne Madeleine Béjart et quelques amis, j'ai fondé une troupe : l'Illustre Théâtre. C'est à ce moment que j'ai choisi le nom de Molière. La troupe n'a pas eu de succès, et j'ai même été emprisonné pour dettes. [image: ${cm('Louis XIV et Molière déjeunant à Versailles.jpg')} | Louis XIV et Molière déjeunant à Versailles, tableau de Jean-Léon Gérôme | 8] Alors nous sommes partis sur les routes, et pendant treize ans nous avons joué dans les villes de province. Revenu à Paris, j'ai plu au jeune roi Louis XIV, qui m'a protégé et m'a confié des fêtes à Versailles. J'étais à la fois comédien, chef de troupe et auteur. [image: ${cm('Oeuvres de Molière -Le malade imaginaire - Bret - Isidore Stanislas Helman.jpg')} | Une scène du Malade imaginaire, gravure du XVIIIe siècle | 8] J'ai écrit plus de trente comédies. Dans L'Avare, je me moque d'un vieil homme qui aime son argent plus que tout ; dans Le Bourgeois gentilhomme, d'un riche marchand qui veut jouer au noble. J'ai voulu corriger les défauts des hommes en les faisant rire. Le 17 février 1673, j'ai joué le rôle principal du Malade imaginaire. Pendant la représentation, j'ai été pris d'un malaise, et je suis mort quelques heures plus tard. Aujourd'hui, on appelle le français « la langue de Molière ». [retour | 5]`,
+    questions: [
+      { q: 'Quel était le vrai nom de Molière ?', r: 'Jean-Baptiste Poquelin', f: ['Jean de La Fontaine', 'Pierre Corneille'], e: 'Il a pris le nom de Molière quand il a fondé sa troupe.' },
+      { q: 'Quel genre de pièces Molière a-t-il surtout écrit ?', r: 'des comédies', f: ['des tragédies', 'des épopées'], e: '<em>L\'Avare</em>, <em>Le Bourgeois gentilhomme</em>, <em>Le Malade imaginaire</em> sont des comédies.' },
+      { q: 'Quel roi a protégé Molière ?', r: 'Louis XIV', f: ['Henri IV', 'Louis XVI'], e: 'Le jeune Louis XIV lui a confié des fêtes à Versailles.' },
+      { q: 'Dans L\'Avare, de quoi Molière se moque-t-il ?', r: 'd\'un homme qui aime son argent plus que tout', f: ['d\'un médecin', 'd\'un roi cruel'], e: 'Harpagon, l\'avare, cache sa cassette d\'or dans son jardin.' },
+      { q: 'Que voulait faire Molière avec ses comédies ?', r: 'corriger les défauts des hommes en les faisant rire', f: ['faire peur', 'raconter des exploits'], e: 'Rire des défauts, c\'est apprendre à les reconnaître.' },
+    ],
+    cours: [1],
+  },
+  {
+    niveau: '4e – 3e', nom: 'Victor Hugo', dates: '1802 – 1885', domaine: 'Poésie, roman, théâtre', voix: 'homme',
+    retenir: 'Grand écrivain du XIXe siècle : poèmes (Les Contemplations), romans (Notre-Dame de Paris, Les Misérables), théâtre ; exilé pendant près de vingt ans.',
+    id: 'hugo', partie: 'lire', apres: '43-registres', titre: 'Victor Hugo, poète, romancier et homme engagé',
+    portrait: { src: cm('Cliché Bertall - Victor Hugo - Google Art Project.jpg'), leg: 'Victor Hugo, photographie de Bertall' },
+    texte: `Je m'appelle Victor Hugo. Je suis né à Besançon en 1802. Mon père était général dans les armées de Napoléon. [image: ${cm('Achille Devéria, Victor Hugo, 1829, NGA 208390.jpg')} | Victor Hugo à vingt-sept ans, par Achille Devéria | 8] Très jeune, j'ai voulu devenir écrivain. À vingt ans, j'ai publié mes premiers poèmes, et je suis devenu le chef des écrivains romantiques, qui voulaient libérer la littérature des vieilles règles. [image: ${cm('Notre-Dame de Paris, Livre II, chapitre IV Esmeralda, Phœbus et Quasimodo, 2017.0.4026.jpg')} | Esmeralda et Quasimodo, une illustration de Notre-Dame de Paris | 8] En 1831, j'ai publié Notre-Dame de Paris, l'histoire de Quasimodo, le sonneur de cloches au grand cœur, et de la belle Esmeralda. Ce roman a aidé à sauver la cathédrale, qu'on laissait tomber en ruine. [image: ${cm('Léopoldine Hugo à 13 ans 1837.jpg')} | Léopoldine, la fille aînée de Victor Hugo, à treize ans | 8] En 1843, ma fille Léopoldine s'est noyée dans la Seine, à Villequier. Ce malheur m'a brisé. Des années plus tard, j'ai écrit pour elle « Demain, dès l'aube », un poème lyrique de mon recueil Les Contemplations. [image: ${cm('Victor Hugo à Hauteville House - Guernesey.jpg')} | Hauteville House, ma maison d'exil à Guernesey | 8] Je me suis aussi engagé en politique. Je me suis opposé à Napoléon III, qui avait pris le pouvoir par la force, et j'ai dû quitter la France. J'ai vécu en exil pendant près de vingt ans, sur l'île de Guernesey. [image: ${cm('Les Misérables Jean Valjean et Cosette, 2337.jpg')} | Jean Valjean et Cosette, personnages des Misérables | 8] C'est là que j'ai achevé Les Misérables, le roman de Jean Valjean, un ancien forçat, et de la petite Cosette. J'y ai dénoncé la misère et l'injustice. [image: ${cm('Funérailles de Victor Hugo, Arc de Triomphe, PH9612.jpg')} | Le cercueil de Victor Hugo sous l'Arc de triomphe, en juin dix-huit cent quatre-vingt-cinq | 8] Je suis mort à Paris en 1885. Plus d'un million de personnes ont suivi mon cercueil jusqu'au Panthéon. [retour | 5]`,
+    questions: [
+      { q: 'Lequel de ces romans Victor Hugo a-t-il écrit ?', r: 'Les Misérables', f: ['Germinal', 'Le Horla'], e: 'Il a aussi écrit <em>Notre-Dame de Paris</em>. <em>Germinal</em> est de Zola, <em>Le Horla</em> de Maupassant.' },
+      { q: 'Pour qui Victor Hugo a-t-il écrit « Demain, dès l\'aube » ?', r: 'pour sa fille Léopoldine, morte noyée', f: ['pour le roi', 'pour un ami marin'], e: 'C\'est un poème <strong>lyrique</strong> : il exprime le chagrin d\'un père.' },
+      { q: 'Pourquoi Victor Hugo a-t-il vécu en exil ?', r: 'parce qu\'il s\'opposait à Napoléon III', f: ['parce qu\'il était ruiné', 'pour soigner sa santé'], e: 'Il a vécu près de vingt ans à Guernesey, une île anglo-normande.' },
+      { q: 'À quel mouvement littéraire Victor Hugo appartient-il ?', r: 'le romantisme', f: ['le naturalisme', 'le classicisme'], e: 'Les romantiques voulaient libérer la littérature des vieilles règles et exprimer les sentiments.' },
+      { q: 'Qui est Quasimodo ?', r: 'le sonneur de cloches de Notre-Dame de Paris', f: ['un forçat évadé', 'un roi de France'], e: 'Le forçat, c\'est Jean Valjean, dans <em>Les Misérables</em>.' },
+    ],
+    cours: [3],
+  },
+];
+const DIAPO_INTRO = 'Les écrivains racontent leur vie, en images.';
+/* ============================================================
+   LES DIAPORAMAS DES SAVANTS (bouton 🎬 du bandeau, comme dans Mnemart)
+   Pourquoi : la mémoire, ce n'est pas seulement celle des leçons ; c'est aussi celle de l'histoire des sciences.
+   Chaque savant raconte sa vie à la première personne, en images, comme les artistes de Mnemart.
+   - 🎬 ouvre la liste des diaporamas, rangée par niveau (onglets CE1 – CE2 … 4e – 3e) ;
+   - un diaporama se déroule comme les films de Mnemart : un rideau noir avec le nom et les dates, qui s'ouvre en fondu ;
+     le portrait seul d'abord ; à la première image, les volets s'ouvrent (portrait | image | texte) ; le texte monte
+     doucement à mesure que la voix le lit, comme un générique ; à [retour], les volets se referment sur le portrait ;
+     à la fin, le rideau noir retombe.
+   Le texte suit l'écriture des bios de Mnemart : [image: lien | légende | durée] et [retour | 5].
+   ============================================================ */
+const DIAPO_NIVEAUX = ['CE1 – CE2', 'CM1 – CM2', '6e – 5e', '4e – 3e'];
+let diapoOnglet = null;
+/* LES RÉALISATIONS (v. décembre 2026) : à côté de chaque savant, ce que sa science a fait naître et qui parle à la première
+   personne, comme le pont de Kafka (« Je suis la tour Eiffel », « Je suis l'ordinateur »). Comme dans Mnemart, où la bio
+   de l'artiste et ses œuvres se répondent en deux colonnes, la liste montre le savant à gauche et la réalisation à droite.
+   Une réalisation se joue comme un diaporama ; ses questions s'ajoutent à celles du savant (un seul petit quiz). */
+function diapoReal(sav, j) { const r = sav && (sav.realisations || [])[j || 0]; return r ? { ...r, id: sav.id, savantDe: sav } : null; }
+SAVANTS.forEach((s) => {
+  if (s._realQ || !s.questions) return; s._realQ = true;
+  (s.realisations || []).forEach((r) => { if (r.texte && r.questions) s.questions = s.questions.concat(r.questions); });
+});
+document.addEventListener('click', (ev) => {
+  const b = ev.target.closest && ev.target.closest('[data-real-voir]'); if (!b) return;
+  const s = SAVANTS.find((x) => x.id === b.dataset.realVoir);
+  const r = diapoReal(s, +(b.dataset.j || 0)); if (r) { $('diapo-picker')?.classList.add('hidden'); diapoLance(r, { depuis: b.dataset.depuis || 'parcours' }); }
+});
+const diapoFilm = { sid: 0, actif: false, pause: false, fini: false, i: 0, morceaux: [], savant: null, minuteurs: [], raf: 0,
+  pos: 0, posVoix: 0, t0: 0, cps: 13, solo: true, imgCourante: '' };
+
+/* la page Wikimedia Commons d'une image (pour les crédits), retrouvée à partir de son adresse */
+function diapoPageCommons(src) {
+  const m = String(src).split('?')[0].match(/\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/]+)/);
+  return m ? `https://commons.wikimedia.org/wiki/File:${m[1]}` : '';
+}
+/* découpe le texte en morceaux : chaque morceau = une image (ou le portrait) et la phrase dite pendant qu'elle est affichée */
+function diapoDecoupe(sav) {
+  const portrait = sav.portrait || { src: '', leg: '' };
+  const morceaux = []; let img = portrait;
+  String(sav.texte || '').split(/(\[(?:image|retour)[^\]]*\])/).forEach((m) => {
+    if (!m.trim()) return;
+    const im = m.match(/^\[image:\s*([^|]+)\|\s*([^|\]]+)/);
+    if (im) { img = { src: im[1].trim(), leg: im[2].trim() }; return; }
+    if (/^\[retour/.test(m)) { img = portrait; const d = m.match(/\|\s*(\d+)/); morceaux.retourFinal = d ? +d[1] : 3; return; }
+    morceaux.retourFinal = 0;
+    morceaux.push({ img, texte: m.trim() });
+  });
+  return morceaux;   /* retourFinal : un [retour] après la dernière phrase = les volets se referment sur le portrait avant la fin */
+}
+
+/* ---------- la liste ---------- */
+function diapoConstruitListe() {
+  if ($('diapo-picker')) return;
+  document.body.insertAdjacentHTML('beforeend', `
+    <div id="diapo-picker" class="diapo-picker hidden" role="dialog" aria-modal="true" aria-label="Diaporamas des savants">
+      <div class="diapo-card">
+        <div class="diapo-head"><h2>🎬 Diaporamas</h2><button type="button" class="diapo-x" id="diapo-close" aria-label="Fermer" title="Fermer">✕</button></div>
+        <p class="diapo-intro">${typeof DIAPO_INTRO === 'string' ? DIAPO_INTRO : 'Les savants qui ont fait avancer la science racontent leur vie, en images.'} Choisissez un niveau, puis un savant.</p>
+        <div class="diapo-tabs" role="tablist">${DIAPO_NIVEAUX.map((n) => `<button type="button" class="diapo-tab" data-n="${n}" role="tab">${n}</button>`).join('')}</div>
+        <div class="diapo-list" id="diapo-list"></div>
+      </div>
+    </div>
+    <div id="diapo-film" class="diapo-film diapo-solo hidden" role="dialog" aria-modal="true" aria-label="Diaporama">
+      <button type="button" class="diapo-x diapo-film-x" id="diapo-film-close" aria-label="Fermer" title="Fermer">✕</button>
+      <div class="diapo-rideau" id="diapo-rideau"><div class="diapo-rideau-titre" id="diapo-rideau-titre"></div><div class="diapo-rideau-sous" id="diapo-rideau-sous"></div><div class="diapo-fin hidden" id="diapo-fin"></div></div>
+      <div class="diapo-col diapo-col-portrait"><img id="diapo-portrait" alt="" /><p class="diapo-legende diapo-legende-portrait" id="diapo-portrait-leg"></p></div>
+      <div class="diapo-col diapo-col-image"><div class="diapo-images" id="diapo-images"></div><p class="diapo-legende" id="diapo-legende"></p><a class="diapo-credit" id="diapo-credit" href="#" target="_blank" rel="noopener">crédits de l'image</a></div>
+      <div class="diapo-col diapo-col-texte"><p class="diapo-nom" id="diapo-nom"></p>
+        <div class="diapo-defile" id="diapo-defile"><div class="diapo-pad" id="diapo-pad-haut"></div><div class="diapo-texte" id="diapo-texte"></div><div class="diapo-pad" id="diapo-pad-bas"></div></div>
+        <div class="diapo-boutons"><button type="button" id="diapo-pause" class="diapo-btn">⏸ Pause</button><button type="button" id="diapo-debut" class="diapo-btn">⟲ Recommencer</button></div></div>
+    </div>`);
+  $('diapo-close').addEventListener('click', () => $('diapo-picker').classList.add('hidden'));
+  $('diapo-picker').addEventListener('click', (e) => { if (e.target.id === 'diapo-picker') $('diapo-picker').classList.add('hidden'); });
+  document.querySelectorAll('.diapo-tab').forEach((t) => t.addEventListener('click', () => { diapoOnglet = t.dataset.n; diapoRemplit(); }));
+  $('diapo-film-close').addEventListener('click', () => diapoFerme());
+  $('diapo-pause').addEventListener('click', diapoPause);
+  $('diapo-debut').addEventListener('click', () => diapoLance(diapoFilm.savant));
+}
+function diapoRemplit() {
+  document.querySelectorAll('.diapo-tab').forEach((t) => t.classList.toggle('on', t.dataset.n === diapoOnglet));
+  const L = SAVANTS.filter((s) => s.niveau === diapoOnglet);
+  $('diapo-list').innerHTML = L.map((s) => {
+    const r = (s.realisations || []).filter((x) => x.texte);
+    return `<div class="diapo-ligne${r.length ? ' avec-real' : ''}"><button type="button" class="diapo-item${s.texte ? '' : ' bientot'}" data-k="${SAVANTS.indexOf(s)}"${s.texte ? '' : ' disabled'}>
+      <span class="nm">${esc(s.nom)} <span class="dt">${esc(s.dates)}</span><small>${esc(s.domaine)} — ${esc(s.retenir)}</small></span>
+      <span class="go">${s.texte ? '▶ Voir' : 'bientôt'}</span></button>${r.map((x, j) => `<button type="button" class="diapo-item diapo-real" data-real-voir="${esc(s.id)}" data-j="${j}" data-depuis="liste">
+      <span class="nm">🏗 ${esc(x.titre || x.nom)} <span class="dt">${esc(x.dates || '')}</span></span><span class="go">▶ Voir</span></button>`).join('')}</div>`;
+  }).join('') || '<p class="diapo-vide">Aucun diaporama pour ce niveau.</p>';
+  $('diapo-list').querySelectorAll('.diapo-item:not(.bientot)').forEach((b) => b.addEventListener('click', () => { $('diapo-picker').classList.add('hidden'); diapoLance(SAVANTS[+b.dataset.k]); }));
+}
+function diapoOuvreListe() {
+  diapoConstruitListe();
+  if (!diapoOnglet) { const avec = SAVANTS.find((s) => s.texte); diapoOnglet = avec ? avec.niveau : DIAPO_NIVEAUX[0]; }
+  diapoRemplit();
+  $('diapo-picker').classList.remove('hidden');
+}
+
+/* ---------- le film ---------- */
+function diapoMinuteur(f, ms) { diapoFilm.minuteurs.push(setTimeout(f, ms)); }
+function diapoStop() { diapoFilm.minuteurs.forEach(clearTimeout); diapoFilm.minuteurs = []; if ('speechSynthesis' in window) speechSynthesis.cancel(); }
+const DIAPO_VOLETS_MS = 1200;   /* durée d'ouverture et de fermeture des volets, comme dans Mnemart */
+/* les volets : « solo » = le portrait seul ; sinon portrait | image | texte. L'image change en fondu enchaîné. */
+function diapoMontre(img) {
+  const sav = diapoFilm.savant; const portrait = sav.portrait || {};
+  const film = $('diapo-film');
+  if (!img || !img.src || img.src === portrait.src) { film.classList.add('diapo-solo'); diapoFilm.solo = true; return; }
+  const box = $('diapo-images');
+  let el = [...box.children].find((e) => e.dataset.src === img.src);
+  if (!el) { el = new Image(); el.alt = ''; el.dataset.src = img.src; el.src = img.src; box.appendChild(el); }
+  const ouvre = diapoFilm.solo;
+  [...box.children].forEach((e) => e.classList.toggle('on', e === el));
+  if (ouvre) { film.classList.remove('diapo-solo'); diapoFilm.solo = false; }
+  diapoFilm.imgCourante = img.src;
+  const leg = $('diapo-legende'), cr = $('diapo-credit');
+  if (leg.textContent !== (img.leg || '')) {
+    [leg, cr].forEach((e) => { e.style.opacity = '0'; });
+    diapoMinuteur(() => {
+      leg.textContent = img.leg || '';
+      const page = diapoPageCommons(img.src);
+      cr.classList.toggle('hidden', !page); if (page) cr.href = page;
+      [leg, cr].forEach((e) => { e.style.opacity = '1'; });
+    }, ouvre ? DIAPO_VOLETS_MS : 800);
+  }
+}
+/* le texte : un seul bloc ; on garde la place de chaque caractère pour savoir où en est la voix */
+function diapoRendTexte() {
+  const box = $('diapo-texte'); box.textContent = '';
+  const noeuds = []; let pos = 0;
+  diapoFilm.morceaux.forEach((m, k) => {
+    m.debut = pos;
+    const p = document.createElement('span'); p.className = 'diapo-phrase';
+    String(m.texte).split(/(\*[^*]+\*)/).forEach((bout) => {
+      if (!bout) return;
+      const it = /^\*[^*]+\*$/.test(bout); const txt = it ? bout.slice(1, -1) : bout;
+      const n = document.createTextNode(txt);
+      if (it) { const em = document.createElement('em'); em.appendChild(n); p.appendChild(em); } else p.appendChild(n);
+      noeuds.push({ n, a: pos, b: pos + txt.length }); pos += txt.length;
+    });
+    m.fin = pos; m.plat = String(m.texte).replace(/\*/g, '');
+    p.appendChild(document.createTextNode(' ')); box.appendChild(p);
+  });
+  diapoFilm.noeuds = noeuds; diapoFilm.total = pos;
+}
+/* hauteur, dans la zone qui défile, d'un caractère du texte */
+function diapoY(off) {
+  const col = $('diapo-defile'); const N = diapoFilm.noeuds; if (!N || !N.length) return 0;
+  let t = N[N.length - 1], l = t.n.length;
+  for (const x of N) { if (off <= x.b) { t = x; l = Math.max(0, Math.min(x.n.length, off - x.a)); break; } }
+  const r = document.createRange(); r.setStart(t.n, l); r.setEnd(t.n, Math.min(t.n.length, l + 1));
+  const rc = r.getClientRects()[0] || r.getBoundingClientRect();
+  return rc.top - col.getBoundingClientRect().top + col.scrollTop;
+}
+/* place laissée au-dessus et au-dessous du texte : pendant le film, le texte part du bas et monte comme un générique */
+function diapoMarges() {
+  const col = $('diapo-defile'); if (!col) return;
+  const film = true;
+  $('diapo-pad-haut').style.height = Math.round(col.clientHeight * (film ? 0.9 : 0.02)) + 'px';
+  $('diapo-pad-bas').style.height = Math.round(col.clientHeight * (film ? 0.6 : 0.05)) + 'px';
+}
+/* à chaque image de l'écran : le texte monte doucement pour que la ligne lue reste à un peu plus de la moitié de la hauteur */
+function diapoImage() {
+  const F = diapoFilm; F.raf = 0;
+  if (!F.actif || F.fini) return;
+  const col = $('diapo-defile');
+  const parle = !F.pause && F.t0 && F.i < F.morceaux.length;
+  if (parle) {
+    const m = F.morceaux[F.i];
+    const estime = m.debut + Math.min(m.plat.length * 0.98, ((performance.now() - F.t0) / 1000) * F.cps);
+    const vise = Math.max(estime, F.posVoix);
+    F.pos = Math.max(F.pos, Math.min(m.fin, F.pos + (vise - F.pos) * 0.1));
+  }
+  const frac = window.innerWidth <= 760 ? 0.5 : 0.55;
+  const max = Math.max(0, col.scrollHeight - col.clientHeight);
+  const cible = Math.max(0, Math.min(max, diapoY(F.pos) - col.clientHeight * frac));
+  const d = cible - col.scrollTop;
+  col.scrollTop = Math.abs(d) < 0.6 ? cible : col.scrollTop + d * 0.08;
+  F.raf = requestAnimationFrame(diapoImage);
+}
+function diapoLance(sav, opts) {
+  if (!sav) return;
+  diapoFilm.depuis = (opts && opts.depuis) || 'liste';
+  diapoConstruitListe(); diapoStop(); cancelAnimationFrame(diapoFilm.raf);
+  diapoFilm.sid += 1;
+  Object.assign(diapoFilm, { actif: true, pause: false, fini: false, i: 0, savant: sav, morceaux: diapoDecoupe(sav), pos: 0, posVoix: 0, t0: 0, solo: true, imgCourante: '' });
+  const film = $('diapo-film');
+  film.style.setProperty('--volets-ms', DIAPO_VOLETS_MS + 'ms');
+  film.classList.add('diapo-solo'); film.classList.add('diapo-en-film');
+  $('diapo-images').innerHTML = ''; $('diapo-legende').textContent = ''; $('diapo-credit').classList.add('hidden');
+  $('diapo-portrait').src = (sav.portrait && sav.portrait.src) || '';
+  $('diapo-portrait-leg').textContent = (sav.portrait && sav.portrait.leg) || '';
+  $('diapo-nom').innerHTML = `${esc(sav.nom)}<small>${esc(sav.dates)}</small>`;
+  diapoRendTexte();
+  $('diapo-pause').textContent = '⏸ Pause';
+  /* le rideau : nom et dates sur fond noir, puis il s'ouvre en fondu (comme les films de Mnemart) */
+  const r = $('diapo-rideau');
+  $('diapo-rideau-titre').textContent = sav.nom; $('diapo-rideau-sous').textContent = sav.dates;
+  $('diapo-fin').classList.add('hidden'); $('diapo-fin').innerHTML = '';
+  r.style.transition = 'none'; r.classList.add('on'); void r.offsetWidth; r.style.transition = '';
+  film.classList.remove('hidden');
+  diapoMarges(); $('diapo-defile').scrollTop = 0;
+  diapoMinuteur(() => r.classList.remove('on'), 4000);
+  diapoMinuteur(() => { diapoFilm.raf = requestAnimationFrame(diapoImage); diapoDit(0); }, 5000);
+}
+function diapoFin() {
+  const F = diapoFilm;
+  F.fini = true; F.i = F.morceaux.length; cancelAnimationFrame(F.raf); F.raf = 0;
+  /* un [retour] à la fin : les volets se referment sur le portrait, qu'on regarde quelques secondes */
+  const r = F.morceaux.retourFinal ? F.morceaux.retourFinal * 1000 : 0;
+  if (r) diapoMontre(F.savant.portrait || {});
+  /* comme dans Mnemart : fondu au noir ; s'il y a des questions sur ce savant, le rideau les propose ;
+     sinon, on revient tout seul à la liste des diaporamas */
+  diapoMinuteur(() => {
+    $('diapo-rideau-titre').textContent = ''; $('diapo-rideau-sous').textContent = '';
+    $('diapo-rideau').classList.add('on');
+  }, r + 1500);
+  const e = typeof diapoEntreeParcours === 'function' ? diapoEntreeParcours(F.savant) : null;
+  if (e) diapoMinuteur(() => diapoFinQuestions(e.e, e.partie), r + 1500 + 1400 + 300);
+  else diapoMinuteur(() => { if (F.actif && F.fini) diapoFerme(); }, r + 1500 + 1400 + 900);
+}
+/* l'écran de fin, sur le rideau noir : répondre aux questions, revoir, ou fermer */
+function diapoFinQuestions(e, partie) {
+  const F = diapoFilm; if (!F.actif || !F.fini) return;
+  $('diapo-rideau-titre').textContent = F.savant.nom;
+  $('diapo-rideau-sous').textContent = 'As-tu bien tout retenu ?';
+  const fin = $('diapo-fin');
+  const real = !F.savant.savantDe && (F.savant.realisations || []).find((x) => x.texte);
+  fin.innerHTML = (real ? `<button type="button" class="diapo-fin-q diapo-fin-real" data-real-voir="${esc(F.savant.id)}" data-j="${F.savant.realisations.indexOf(real)}" data-depuis="${F.depuis}">🏗 Et maintenant : ${esc(real.titre || real.nom)}</button>` : '')
+    + (real ? '' : `<button type="button" class="diapo-fin-q">❓ Réponds aux questions</button>`) + `
+    <button type="button" class="diapo-fin-b" data-a="revoir">⟲ Revoir le diaporama</button>
+    <button type="button" class="diapo-fin-b" data-a="fermer">✕ Fermer</button>`;
+  fin.classList.remove('hidden');
+  /* s'il y a une réalisation, les questions portent aussi sur elle : on les propose seulement après le 2e film (3 déc. 2026) */
+  fin.querySelector('.diapo-fin-q:not(.diapo-fin-real)')?.addEventListener('click', () => diapoOuvreQuestions(e, partie));
+  fin.querySelector('[data-a="revoir"]').addEventListener('click', () => diapoLance(F.savant, { depuis: F.depuis }));
+  fin.querySelector('[data-a="fermer"]').addEventListener('click', diapoFerme);
+}
+function diapoDit(k) {
+  const F = diapoFilm;
+  if (!F.actif || F.pause) return;
+  F.i = k;
+  if (k >= F.morceaux.length) { diapoFin(); return; }
+  const m = F.morceaux[k];
+  diapoMontre(m.img);
+  F.pos = Math.max(F.pos, m.debut); F.posVoix = m.debut; F.t0 = performance.now();
+  const suite = () => diapoMinuteur(() => diapoDit(k + 1), 700);
+  if (!volumeLevel || !('speechSynthesis' in window)) { F.cps = 13; diapoMinuteur(() => diapoDit(k + 1), Math.max(4000, m.plat.length * 77)); return; }
+  speechSynthesis.cancel();
+  const v = pickFrenchVoice(F.savant.voix || 'homme');
+  const t = (typeof lisibleParLaVoix === 'function' ? lisibleParLaVoix(m.plat) : m.plat).replace(/[«»]/g, '');
+  const dit = fixPronunciation(t, v);
+  const u = new SpeechSynthesisUtterance(dit);
+  u.lang = 'fr-FR'; if (v) u.voice = v; u.volume = volumeLevel / 5; u.rate = 0.95;
+  const sid = F.sid; const ratio = m.plat.length / Math.max(1, dit.length);
+  u.onboundary = (e) => { if (sid === F.sid && typeof e.charIndex === 'number') F.posVoix = m.debut + Math.min(m.plat.length, e.charIndex * ratio); };
+  u.onend = () => {
+    if (sid !== F.sid || !F.actif || F.pause) return;
+    const dur = (performance.now() - F.t0) / 1000; if (dur > 1) F.cps = F.cps * 0.5 + (m.plat.length / dur) * 0.5;   /* vitesse réelle de cette voix */
+    F.posVoix = m.fin; suite();
+  };
+  speechSynthesis.speak(u);
+}
+function diapoPause() {
+  const F = diapoFilm;
+  if (!F.actif) return;
+  F.pause = !F.pause;
+  $('diapo-pause').textContent = F.pause ? '▶ Reprendre' : '⏸ Pause';
+  if (F.pause) diapoStop();
+  else { F.pos = F.morceaux[F.i] ? F.morceaux[F.i].debut : F.pos; diapoDit(F.i); }   /* on reprend au début de la phrase en cours */
+}
+function diapoFerme(sansListe) {
+  diapoFilm.actif = false; diapoStop(); cancelAnimationFrame(diapoFilm.raf); diapoFilm.raf = 0;
+  $('diapo-film').classList.add('hidden');
+  /* comme dans Mnemart : après un diaporama ouvert par 🎬, on revient à la liste ; ouvert depuis les exercices, on y revient */
+  if (sansListe !== true && diapoFilm.depuis !== 'parcours') diapoOuvreListe();
+}
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && diapoFilm.actif && !$('diapo-film').classList.contains('hidden')) diapoFerme(); });
+window.addEventListener('resize', () => { if (diapoFilm.actif) diapoMarges(); });
+$('global-cinema-button')?.addEventListener('click', diapoOuvreListe);
+/* ============================================================
+   SUR LES BOUTONS DE L'ACCUEIL : CE QUE L'ENFANT A DÉJÀ FAIT (8 déc. 2026, demande de Stéphane)
+   Pourquoi : un enfant ne sait pas toujours dire ce qu'il a fait. En petit, sur chaque bouton : combien de fois
+   il a fait l'exercice, et sa moyenne. Un bouton sans cette ligne n'a pas encore été fait.
+   Les scores viennent du compte (comme le bilan) ; sans compte, rien ne s'affiche.
+   ============================================================ */
+let portailScores = null, portailScoresUid = null, portailScoresEnCours = null;
+function portailStats(list) {
+  const S = {};
+  (list || []).forEach((r) => {
+    const id = typeof exerciceDeScore === 'function' ? exerciceDeScore(r) : r.exercice;
+    if (!id || !r.total) return;
+    const t = S[id] || (S[id] = { n: 0, s: 0, t: 0 });
+    t.n += 1; t.s += Number(r.score) || 0; t.t += Number(r.total) || 0;
+  });
+  return S;
+}
+async function portailChargeScores() {
+  if (typeof currentUser === 'undefined' || !currentUser) { portailScores = null; portailScoresUid = null; return null; }
+  if (portailScores && portailScoresUid === currentUser.uid) return portailScores;
+  if (!portailScoresEnCours) portailScoresEnCours = loadScores().then((l) => { portailScores = l; portailScoresUid = currentUser && currentUser.uid; portailScoresEnCours = null; return l; });
+  return portailScoresEnCours;
+}
+async function portailMarque() {
+  document.querySelectorAll('.home-stat').forEach((x) => x.remove());
+  const list = await portailChargeScores();
+  if (!list || !list.length) return;
+  const S = portailStats(list);
+  document.querySelectorAll('[data-partie-ex][data-k]').forEach((b) => {
+    const e = (PARCOURS[b.dataset.partieEx] || [])[Number(b.dataset.k)];
+    const t = e && S[e.jeu];
+    if (!t) return;
+    const pct = t.t ? Math.round((t.s / t.t) * 100) : 0;
+    const sp = document.createElement('span');
+    sp.className = 'home-stat' + (pct >= 80 ? ' bien' : pct >= 50 ? ' moyen' : ' faible');
+    sp.textContent = `✓ fait ${t.n} fois · moyenne ${pct} %`;
+    sp.title = `Déjà fait ${t.n} fois, avec en moyenne ${pct} % de bonnes réponses du premier coup`;
+    (b.querySelector('.label') || b).appendChild(sp);
+  });
+}
+/* à chaque dessin de l'accueil (changement d'onglet, retour à l'accueil) */
+const portailDessine0 = dessinePortail;
+dessinePortail = function () { portailDessine0.apply(this, arguments); portailMarque(); };
+/* un nouveau score : on l'ajoute tout de suite */
+const portailSave0 = saveScore;
+saveScore = async function (r) { const x = await portailSave0(r); if (portailScores && r) portailScores.unshift({ ...r }); portailMarque(); return x; };
+/* connexion ou déconnexion : on relit les scores */
+(function attendsCompte() {
+  let dernier = null;
+  setInterval(() => {
+    const uid = typeof currentUser !== 'undefined' && currentUser ? currentUser.uid : null;
+    if (uid !== dernier) { dernier = uid; portailScores = null; portailMarque(); }
+  }, 1500);
+})();
+/* ============================================================
+   LES SAVANTS DANS LA PROGRESSION (niveau CE pour commencer)
+   Pourquoi : le diaporama d'un savant prend tout son sens juste après l'exercice qui lui correspond
+   (Pascal et sa machine à additionner après les additions, Napier et ses bâtons après les tables…).
+   Le parcours de l'élève devient : exercice → diaporama → questions sur le diaporama → bilan.
+   - chaque savant de y-savants.js qui porte « apres » (l'exercice après lequel il vient) et « questions »
+     est glissé dans la liste des exercices, juste après cet exercice : une case 🎬 Diaporama + ❓ Questions ;
+   - à la fin de l'exercice, l'écran des résultats propose de voir le diaporama ;
+   - à la fin du diaporama, le rideau noir propose de répondre aux questions ;
+   - les questions sont un petit quiz (comme les quiz de cours) : son score est enregistré et apparaît
+     dans le bilan de progression ; les questions marquées « cours » rejoignent aussi le quiz de cours de la partie.
+   ============================================================ */
+/* « de Pascal », mais « d'Al-Khwarizmi » */
+const diapoDe = (nom) => (/^[aeiouyéèêàâîôûh]/i.test(nom) ? "d'" : 'de ');
+function diapoSavant(id) { return SAVANTS.find((s) => s.id === id); }
+/* l'entrée de la progression qui correspond à un savant (et sa partie) */
+function diapoEntreeParcours(sav) {
+  if (!sav || !sav.id) return null;
+  for (const partie of PARTIES) {
+    const e = (PARCOURS[partie] || []).find((x) => x.savant === sav.id);
+    if (e) return { e, partie };
+  }
+  return null;
+}
+(function () {
+  SAVANTS.forEach((s) => {
+    if (!s.id || !s.apres || !s.questions || !s.partie || !PARCOURS[s.partie]) return;
+    const L = PARCOURS[s.partie];
+    const k = L.findIndex((x) => x.jeu === s.apres);
+    if (k < 0) return;
+    const cle = `sav-${s.id}`;
+    QUIZ[cle] = s.questions;
+    NOTION_QUIZ[cle] = `Diaporama : ${s.nom}`;
+    let j = k + 1; while (L[j] && (L[j].savant || L[j].avantSavant)) j += 1;   /* 8 déc. 2026 : un prolongement marqué « avantSavant » reste avant le film */   /* deux savants après le même exercice : dans l'ordre de la liste */
+    L.splice(j, 0, {
+      jeu: `${L[k].classes[0]}-sav-${s.id}`, savant: s.id, quiz: cle, n: s.questions.length, classes: L[k].classes.slice(),
+      titre: s.titre || s.nom,
+      consigne: `<strong>Questions sur le diaporama</strong> : ${s.questions.length} questions sur ${esc(s.nom)}. Si tu as un doute, revois d'abord le diaporama (bouton 🎬). Si tu te trompes, tu as droit à un deuxième essai. Chaque bonne réponse du premier coup vaut 1 point.`,
+    });
+    /* les questions « à retenir » rejoignent le quiz de cours de la partie */
+    const cours = QUIZ[`${L[k].classes[0]}-${s.partie}`];
+    if (cours && s.cours) s.cours.forEach((i) => { if (s.questions[i]) cours.push(s.questions[i]); });
+  });
+})();
+/* 3 déc. 2026 (idée de Stéphane) : le QUIZ DE CULTURE. Après le quiz de cours de chaque page (un niveau, un domaine),
+   un quiz qui reprend les questions de tous les films de la page : les savants et leurs réalisations. Il vient en
+   « Quiz 2 », après le quiz de cours, et seulement s'il y a au moins deux films sur la page. */
+(function () {
+  if (typeof CLASSES === 'undefined') return;
+  Object.keys(PARCOURS).forEach((partie) => CLASSES.forEach((C) => {
+    const L = PARCOURS[partie];
+    const sav = L.filter((e) => e.savant && e.classes.includes(C.id)).map((e) => diapoSavant(e.savant)).filter((s) => s && s.questions && s.questions.length);
+    /* 8 déc. 2026 (Stéphane) : les prolongements (métiers, œuvres d'art…) rejoignent aussi le quiz de culture */
+    const prol = L.filter((e) => e.prolongement && e.quizCulture && QUIZ[e.quizCulture] && e.classes.includes(C.id));
+    if (sav.length + prol.length < 2) return;
+    const cle = `cult-${C.id}-${partie}`;
+    QUIZ[cle] = [...sav.flatMap((s) => s.questions), ...prol.flatMap((e) => QUIZ[e.quizCulture])];
+    NOTION_QUIZ[cle] = 'Culture : savants, métiers, œuvres d\'art…';
+    const n = Math.min(12, QUIZ[cle].length);
+    const noms = [...sav.map((s) => s.nom.replace(/ \(.*\)$/, '')), ...prol.map((e) => e.titre.split(' : ')[0].toLowerCase())];
+    const liste = `${noms.slice(0, -1).join(', ')} et ${noms[noms.length - 1]}`;
+    const e = {
+      jeu: `${C.id}-cult-${partie}`, quiz: cle, n, classes: [C.id], quizCours: true, culture: true,
+      titre: 'Quiz de culture : savants, métiers, œuvres d\'art…',
+      consigne: `<strong>Quiz de culture</strong> : ${n} questions tirées au hasard parmi celles des films et des prolongements de cette page (${esc(liste)}). Si tu as un doute, revois d'abord les films (bouton 🎬). Si tu te trompes, tu as droit à un deuxième essai. Chaque bonne réponse du premier coup vaut 1 point.`,
+    };
+    let k = -1; L.forEach((x, i) => { if (x.quizCours && !x.culture && x.classes.includes(C.id)) k = i; });
+    if (k >= 0) L.splice(k + 1, 0, e); else L.push(e);
+  }));
+})();
+/* l'étiquette au-dessus de la question : « Question sur le diaporama » plutôt que « Question de cours » */
+const diapoQuestionsQuiz0 = questionsQuiz;
+questionsQuiz = function (cle, n) {
+  const L = diapoQuestionsQuiz0(cle, n);
+  if (String(cle).startsWith('sav-')) L.forEach((q) => { q.enonce = q.enonce.replace('>Question de cours<', '>Question sur le diaporama<'); });
+  if (String(cle).startsWith('cult-')) L.forEach((q) => { q.enonce = q.enonce.replace('>Question de cours<', '>Question de culture<'); });
+  return L;
+};
+/* la case de l'accueil : 🎬 Diaporama (le film), 🏗 la réalisation (le 2e film), puis ❓ Questions :
+   les questions portent sur les deux films, donc elles viennent en dernier (3 déc. 2026) */
+function diapoCaseAccueil(e, partie, k) {
+  const s = diapoSavant(e.savant) || {};
+  const img = s.portrait && s.portrait.src ? `<img src="${esc(s.portrait.src)}" alt="" loading="lazy" />` : '<span class="sav-clap">🎬</span>';
+  return `<div class="home-savant">${img}
+    <div class="sav-corps"><span class="sav-titre">🎬 Diaporama : <strong>${esc(s.nom || '')}</strong></span><span class="sav-sous">${esc(e.titre)}</span>
+    <span class="sav-boutons"><button type="button" class="sav-voir" data-savant-voir="${partie}" data-k="${k}">▶ Voir le diaporama</button>${(s.realisations || []).filter((x) => x.texte).map((x) => `<button type="button" class="sav-real" data-real-voir="${esc(s.id)}" data-j="${s.realisations.indexOf(x)}">🏗 ${esc(x.titre || x.nom)}</button>`).join('')}<button type="button" class="sav-q" data-partie-ex="${partie}" data-k="${k}" data-nom="Questions">❓ ${(s.realisations || []).some((x) => x.texte) ? 'Questions sur les deux films' : 'Questions'}</button></span></div></div>`;
+}
+/* ouvrir les questions (depuis l'accueil ou depuis la fin du film) */
+function diapoOuvreQuestions(e, partie) {
+  if (diapoFilm.actif) diapoFerme(true);
+  $('diapo-picker')?.classList.add('hidden');
+  const C = CLASSES.find((c) => e.classes.includes(c.id)) || CLASSES[0];
+  openGame({ ...e, partie, titreComplet: `${C.nom} · ${PARTIES_NOM[partie]} · questions sur le diaporama : ${diapoSavant(e.savant)?.nom || ''}` });
+}
+/* à la fin d'un exercice : si un savant lui correspond, l'écran des résultats propose son diaporama ;
+   à la fin des questions, il propose de revoir le diaporama */
+const diapoShowResults0 = showResults;
+showResults = function () {
+  diapoShowResults0();
+  document.querySelectorAll('.results-savant').forEach((x) => x.remove());
+  const g = currentGame; if (!g) return;
+  const s = g.savant ? diapoSavant(g.savant) : SAVANTS.find((x) => x.apres && x.apres === g.jeu && x.questions);
+  if (!s) return;
+  const box = document.createElement('div'); box.className = 'results-savant';
+  box.innerHTML = g.savant
+    ? `<p>Revois le diaporama ${diapoDe(s.nom)}<strong>${esc(s.nom)}</strong> pour trouver les réponses qui t'ont échappé.</p><button type="button" class="sav-voir">🎬 Revoir le diaporama</button>`
+    : `<p>Tu viens de travailler une notion qu'a fait avancer <strong>${esc(s.nom)}</strong>. Découvre son histoire, puis réponds à quelques questions !</p><button type="button" class="sav-voir">🎬 Voir le diaporama</button>`;
+  box.querySelector('button').addEventListener('click', () => diapoLance(s, { depuis: 'parcours' }));
+  const btns = document.querySelector('#results-panel .results-buttons');
+  btns.parentNode.insertBefore(box, btns);
+};
+dessinePortail();
+/* ============================================================
+   🏫 EN CLASSE : SANS COMPTE, SANS RISQUE (3 déc. 2026)
+   Retour de Stéphane : des enseignants veulent utiliser les applications en séance. Il faut une explication
+   très claire, dans le bandeau du haut, pour que les adultes sachent ce qui est gardé (et ce qui ne l'est pas),
+   et puissent dire aux enfants qu'ils ne risquent rien. Le bouton 🏫 est dans index.html ; le panneau est fait ici,
+   le même pour les quatre applications.
+   ============================================================ */
+(function enClasse() {
+  const b = document.getElementById('global-classe-button');
+  if (!b) return;
+  const nomApp = (typeof MC_APP === 'string' ? MC_APP : 'mnemeducation').toUpperCase();
+  const micro = typeof ouvreTablesOrales === 'function';
+  const html = `<div class="modal-card legal-card info-card classe-card">
+    <button type="button" class="modal-close-x" data-close="classe-modal" aria-label="Fermer" title="Fermer">✕</button>
+    <h2>🏫 En classe : sans compte, sans risque</h2>
+    <p class="classe-resume">${nomApp} s'utilise <b>sans compte</b>. Il suffit d'ouvrir la page et de jouer : on ne demande à l'enfant <b>ni son nom, ni son âge, ni son adresse</b>. Rien de ce qu'il fait n'est envoyé sur internet${micro ? ' (sauf, si on l\'utilise, le micro : voir plus bas)' : ''}. Le site est gratuit, sans publicité, sans mesure d'audience et sans pistage.</p>
+
+    <h3>Ce que l'ordinateur garde</h3>
+    <p>Seulement des <b>réglages</b>, dans la mémoire du navigateur de cet appareil : le volume et la voix choisie, l'ambiance (les couleurs), droitier ou gaucher, le dernier niveau ouvert et, pour varier les exercices, le dernier texte proposé. C'est tout.</p>
+    <h3>Ce qui n'est gardé nulle part</h3>
+    <p>Sans compte, <b>les scores et les erreurs ne sont pas enregistrés</b> : le résultat s'affiche à la fin de la partie, puis disparaît. Aucun prénom, aucune photo, aucune trace qui permettrait de savoir quel enfant a joué.</p>
+
+    <h3>Pour l'enseignant : une seule règle</h3>
+    <p><b>Sur les ordinateurs de la classe, ne vous connectez pas à votre compte.</b> Une connexion reste ouverte : les enfants suivants joueraient dans votre compte, verraient votre fiche et ajouteraient leurs scores aux vôtres. Si vous vous êtes connecté, déconnectez-vous avec 🚪 avant de laisser la place. Le compte est fait pour un usage à la maison, créé par un parent.</p>
+    ${micro ? `<h3>Le micro (« Dire les tables à voix haute »)</h3>
+    <p>Il est <b>facultatif</b> : le navigateur demande d'abord l'autorisation, qu'on peut refuser. La voix n'est ni enregistrée ni conservée. Pour la transformer en texte, le navigateur peut envoyer le son à son fabricant (Google pour Chrome, Apple pour Safari), le temps de la reconnaissance. Si vous préférez l'éviter, la partie « 👂 J'écoute » marche sans micro.</p>` : ''}
+    <h3>À dire aux enfants</h3>
+    <p class="classe-enfants">« Ici, personne ne te demande ton nom. Tu peux te tromper autant que tu veux : tes erreurs ne sont gardées nulle part, elles servent seulement à apprendre. Rien de ce que tu fais ne part sur internet. »</p>
+
+    <h3>Pour être tout à fait complet</h3>
+    <p>Comme la plupart des sites, la page charge quelques fichiers techniques chez Google (ceux qui servent aux comptes). Google voit alors l'adresse internet de l'établissement, mais rien sur l'enfant.</p>
+    <p class="classe-liens"><a href="../confidentialite.html" target="_blank" rel="noopener">Politique de confidentialité</a> · <a href="../mentions-legales.html" target="_blank" rel="noopener">Mentions légales</a> · <a href="mailto:contact@mnemeducation.fr">contact@mnemeducation.fr</a></p>
+  </div>`;
+  b.addEventListener('click', () => {
+    let m = document.getElementById('classe-modal');
+    if (!m) {
+      m = document.createElement('div');
+      m.id = 'classe-modal'; m.className = 'modal-backdrop hidden';
+      m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'En classe : sans compte, sans risque');
+      m.innerHTML = html;
+      document.body.appendChild(m);
+      m.addEventListener('click', (e) => { if (e.target === m || e.target.closest('[data-close]')) m.classList.add('hidden'); });
+    }
+    m.classList.remove('hidden');
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.getElementById('classe-modal')?.classList.add('hidden'); });
+})();
+/* ============================================================
+   LE BILAN DE PROGRESSION, PAR DOMAINE (7 déc. 2026, demande de Stéphane)
+   Pour chaque domaine, quatre chiffres seulement :
+     % de réussite aux exercices d'entraînement,
+     % au bilan d'application (les bilans qui mélangent les notions, et les tables par cœur),
+     % au bilan de connaissance (les quiz de cours),
+     % au bilan de culture (le quiz de culture et les questions des films).
+   Un pourcentage = les bonnes réponses du premier coup ÷ toutes les questions, sur toutes les parties jouées.
+   ============================================================ */
+const BILAN_TYPES = [
+  ['entrainement', 'Exercices d\'entraînement'],
+  ['application', 'Bilan d\'application'],
+  ['connaissance', 'Bilan de connaissance'],
+  ['culture', 'Bilan de culture'],
+];
+function bilanTypeDe(e) {
+  if (!e) return null;
+  if (e.culture || e.savant || e.prolongement) return 'culture';
+  if (e.quizCours || (e.bilan && e.cours)) return 'connaissance';
+  if (e.bilan || e.tab) return 'application';
+  return 'entrainement';
+}
+function bilanOuEst(jeu) {
+  for (const p of PARTIES) {
+    const e = (PARCOURS[p] || []).find((x) => x.jeu === jeu);
+    if (e) return { partie: p, type: bilanTypeDe(e) };
+  }
+  /* MNEMOGRAM : un jeu qui n'est pas dans la progression, mais qui dit à quelle partie il appartient */
+  if (typeof GAMES !== 'undefined' && GAMES[jeu]) {
+    const p = GAMES[jeu].partie || (typeof partieParNiveau === 'function' ? partieParNiveau(GAMES[jeu].niveau) : null);
+    if (PARTIES.includes(p)) return { partie: p, type: bilanTypeDe(GAMES[jeu]) };
+  }
+  return null;
+}
+function bilanParDomaine(list) {
+  const T = {};
+  PARTIES.forEach((p) => { T[p] = {}; BILAN_TYPES.forEach(([t]) => { T[p][t] = { s: 0, n: 0, parties: 0 }; }); });
+  list.forEach((r) => {
+    const o = bilanOuEst(typeof exerciceDeScore === 'function' ? exerciceDeScore(r) : r.exercice);
+    if (!o || !r.total) return;
+    const c = T[o.partie][o.type]; c.s += r.score || 0; c.n += r.total; c.parties += 1;
+  });
+  return T;
+}
+function bilanDomainesHtml(list) {
+  const T = bilanParDomaine(list);
+  const bar = (pct) => `<span class="rp-bar"><span style="width:${Math.max(2, Math.min(100, pct))}%"></span></span>`;
+  return `<section class="rp-section rp-domaines">${PARTIES.map((p) => `
+    <div class="rp-domaine">
+      <h3>${esc(PARTIES_NOM[p])}</h3>
+      ${BILAN_TYPES.map(([t, nom]) => {
+        const c = T[p][t];
+        if (!c.n) return `<div class="rp-line rp-vide"><span class="rp-line-label">${nom}</span><span class="rp-pas-encore">pas encore fait</span></div>`;
+        const pct = Math.round((c.s / c.n) * 100);
+        return `<div class="rp-line"><span class="rp-line-label">${nom}</span>${bar(pct)}<span class="rp-line-pct">${pct} %</span></div>`;
+      }).join('')}
+    </div>`).join('')}
+  </section>`;
+}
+
+/* ============================================================
+   LES CONSEILS PRÉCIS, ET LES QUESTIONS À L'APPLICATION (7 déc. 2026, demande de Stéphane)
+   « Tu es très fort en addition, moins en multiplication : il faut apprendre davantage tes tables. »
+   Puis l'enfant peut demander : « Est-ce que je progresse en … ? » et « Où dois-je travailler le plus ? »
+   L'application répond à partir des scores gardés dans le compte (notion par notion, au début et récemment).
+   ============================================================ */
+const CONSEILS_NOTIONS = [
+  [/table/i, 'Il faut apprendre davantage tes tables : récite-les chaque jour à voix haute, avec le bilan « Savoir ses tables par cœur 🎤 ».'],
+  [/fraction/i, 'Reprends la fiche 📖 sur les fractions, et dessine les parts : le dénominateur dit en combien on partage, le numérateur combien on en prend.'],
+  [/conver|mesure|longueur|masse|contenance|volume|aire|dur[ée]e|heure/i, 'Sers-toi du tableau de conversion 📏 et refais l\'exercice lentement, en plaçant chaque chiffre dans sa colonne.'],
+  [/addition|soustraction|multipli|division|calcul|nombre/i, 'Fais quelques calculs de tête chaque jour : la rapidité vient avec la régularité.'],
+  [/accord|pluriel|féminin|sujet|terminaison/i, 'Avant d\'écrire la terminaison, cherche d\'abord le mot qui commande l\'accord.'],
+  [/homophone|a ou à|et ou est|on ou ont|son ou sont|ses|ces/i, 'Avant de choisir, essaie le truc du remplacement : « avait », « était », « mon »…'],
+  [/préfixe|suffixe|famille|radical|étymolog/i, 'Cherche le radical du mot, puis un mot de la même famille : il t\'aide à l\'écrire.'],
+  [/vivant|animal|plante|corps|digestion|chaîne/i, 'Revois le film et la fiche 📖, puis explique la notion à voix haute, avec tes mots.'],
+];
+const conseilPour = (nom) => (CONSEILS_NOTIONS.find(([re]) => re.test(nom)) || [null, 'Relis la fiche 📖 de la leçon, puis refais l\'exercice.'])[1];
+/* la réussite d'une notion au début et récemment (les parties dans l'ordre des dates) */
+function progresNotion(list, nom) {
+  const parts = list.filter((r) => r.parNotion && r.parNotion[nom]).map((r) => r.parNotion[nom]);
+  const p = (l) => { const c = l.reduce((t, v) => t + (v.c || 0), 0), n = l.reduce((t, v) => t + (v.p || 0), 0); return n ? Math.round((c / n) * 100) : null; };
+  if (parts.length < 2) return { n: parts.length, total: p(parts) };
+  const k = Math.max(1, Math.floor(parts.length / 2));
+  return { n: parts.length, total: p(parts), debut: p(parts.slice(0, k)), recent: p(parts.slice(-k)) };
+}
+function bilanConseilsHtml(A) {
+  window.__bilanList = A.list;
+  const N = A.parNotion;
+  const NC = N.filter((x) => !/savant|culture|diaporama|film/i.test(x.nom));   /* les conseils portent sur les notions du programme */
+  const fortes = NC.filter((x) => x.pct >= 80), faibles = NC.filter((x) => x.pct < 70).sort((a, b) => a.pct - b.pct);
+  const conseils = [];
+  if (fortes.length && faibles.length) conseils.push(`Tu réussis très bien « ${fortes[0].nom} » (${fortes[0].pct} %), moins bien « ${faibles[0].nom} » (${faibles[0].pct} %). ${conseilPour(faibles[0].nom)}`);
+  else if (faibles.length) conseils.push(`« ${faibles[0].nom} » te donne encore du mal (${faibles[0].pct} %). ${conseilPour(faibles[0].nom)}`);
+  else if (fortes.length) conseils.push(`Tu réussis très bien « ${fortes[0].nom} » (${fortes[0].pct} %)${fortes[1] ? ` et « ${fortes[1].nom} » (${fortes[1].pct} %)` : ''}. Essaie maintenant un bilan, ou l'onglet du niveau suivant !`);
+  faibles.slice(1, 3).forEach((x) => conseils.push(`« ${x.nom} » (${x.pct} %) : ${conseilPour(x.nom).replace(/^./, (c) => c.toLowerCase())}`));
+  if (!conseils.length) conseils.push('Joue encore quelques parties : tes conseils apparaîtront ici.');
+  const choix = N.slice().sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+  return `<section class="rp-section rp-next"><h3>Mes conseils</h3><ul class="rp-list">${conseils.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
+    ${choix.length ? `<section class="rp-section rp-questions"><h3>Pose une question</h3>
+      <div class="rp-q-ligne"><span>Est-ce que je progresse en</span>
+        <select id="rp-q-notion">${choix.map((x) => `<option>${esc(x.nom)}</option>`).join('')}</select>
+        <button type="button" class="rp-q-bouton" data-bq="progres">❓ Demander</button></div>
+      <div class="rp-q-ligne"><button type="button" class="rp-q-bouton" data-bq="ou">❓ Où dois-je davantage travailler ?</button></div>
+      <p class="rp-q-reponse" id="rp-q-reponse" aria-live="polite"></p></section>` : ''}`;
+}
+function reponseBilan(type) {
+  const list = window.__bilanList || [];
+  const out = document.getElementById('rp-q-reponse'); if (!out) return;
+  if (type === 'progres') {
+    const nom = document.getElementById('rp-q-notion')?.value;
+    const P = progresNotion(list, nom);
+    if (P.debut == null) out.textContent = `Pour « ${nom} », tu n'as joué qu'une fois : ${P.total} % de bonnes réponses. Rejoue, et je pourrai comparer.`;
+    else if (P.recent > P.debut) out.textContent = `Oui ! En « ${nom} », tes résultats sont montés de ${P.debut} % au début à ${P.recent} % récemment. Continue comme ça !`;
+    else if (P.recent < P.debut) out.textContent = `Pas encore : en « ${nom} », tu avais ${P.debut} % au début, et ${P.recent} % récemment. ${conseilPour(nom)}`;
+    else out.textContent = `En « ${nom} », tu restes stable, à ${P.recent} %. ${P.recent >= 80 ? 'C\'est très bien !' : conseilPour(nom)}`;
+  } else {
+    const nat = {};
+    list.forEach((r) => Object.entries(r.parNotion || {}).forEach(([k, v]) => { const t = nat[k] || (nat[k] = { c: 0, p: 0 }); t.c += v.c || 0; t.p += v.p || 0; }));
+    const L = Object.entries(nat).filter(([, v]) => v.p >= 2).map(([nom, v]) => ({ nom, pct: Math.round((v.c / v.p) * 100) })).sort((a, b) => a.pct - b.pct).slice(0, 3);
+    out.textContent = L.length && L[0].pct < 80 ? `Travaille d'abord ${L.filter((x) => x.pct < 80).map((x) => `« ${x.nom} » (${x.pct} %)`).join(', puis ')}. ${conseilPour(L[0].nom)}` : 'Partout, tu dépasses 80 % : bravo ! Passe aux bilans, ou à l\'onglet du niveau suivant.';
+  }
+  if (typeof speak === 'function' && typeof volumeLevel !== 'undefined' && volumeLevel) speak(out.textContent, 'femme', 'phrase');
+}
+document.addEventListener('click', (ev) => { const b = ev.target.closest && ev.target.closest('[data-bq]'); if (b) reponseBilan(b.dataset.bq); });
+/* ============================================================
+   L'INSCRIPTION EN TROIS CHOIX (7 déc. 2026, demande de Stéphane)
+   Quand on touche « Se connecter / Créer un compte », la fenêtre propose d'abord trois choix :
+     🔑 Vous avez un compte              → la connexion (e-mail et mot de passe) ;
+     🧑 Créer un compte en tant qu'adulte → la procédure simple : e-mail, mot de passe, prénom ;
+     🧒 Créer un compte pour votre enfant → la fiche complète de l'enfant (photo, proches, options).
+   Le lien du bas ramène toujours aux trois choix. Le même module sert dans les quatre applications.
+   ============================================================ */
+(function () {
+  const modal = document.getElementById('account-modal');
+  const form = document.getElementById('account-form');
+  if (!modal || !form || typeof setAccountMode !== 'function') return;
+  const el = (id) => document.getElementById(id);
+
+  const choix = document.createElement('div');
+  choix.id = 'account-choix'; choix.className = 'account-choix hidden';
+  choix.innerHTML = `
+    <button type="button" class="ins-choix" data-ins="login"><span class="ins-ico" aria-hidden="true">🔑</span><span class="ins-txt"><b>Vous avez un compte</b><small>Se connecter avec l'adresse e-mail et le mot de passe du compte.</small></span></button>
+    <button type="button" class="ins-choix" data-ins="adulte"><span class="ins-ico" aria-hidden="true">🧑</span><span class="ins-txt"><b>Créer un compte en tant qu'adulte</b><small>Pour jouer vous-même : votre adresse e-mail, un mot de passe et votre prénom.</small></span></button>
+    <button type="button" class="ins-choix" data-ins="register"><span class="ins-ico" aria-hidden="true">🧒</span><span class="ins-txt"><b>Créer un compte pour votre enfant</b><small>La fiche de l'enfant : son prénom, sa photo, et les proches qui recevront ses résultats.</small></span></button>
+    <p class="modal-hint ins-note">Le compte est commun à MNEMOTEXTES, MNEMOGRAM, MNEMOMATHS, MNEMOSCIENCES et MNEMART : la même adresse e-mail et le même mot de passe servent partout.</p>`;
+  form.parentNode.insertBefore(choix, form);
+
+  const toggle = el('account-toggle-mode');
+  const autres = () => [form, el('account-forgot-row'), toggle && toggle.parentNode].filter(Boolean);
+  const emailTexte = () => { const l = el('account-email')?.closest('label'); return l && [...l.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim()); };
+  const consentSpan = el('account-consent-row')?.querySelector('span');
+  const consentEnfant = consentSpan ? consentSpan.innerHTML : '';
+  const consentAdulte = 'J\'accepte la <a href="../confidentialite.html" target="_blank" rel="noopener" class="link-label">politique de confidentialité</a>.';
+
+  let direct = false;
+  window.insModeAdulte = false;
+  const base = setAccountMode;
+  setAccountMode = function (mode) {
+    /* « login » demandé de l'extérieur (bouton 👤, bloc du compte) : d'abord les trois choix */
+    if (mode === 'login' && !direct) {
+      base('login');
+      window.insModeAdulte = false;
+      el('account-modal-title').textContent = 'Votre compte';
+      choix.classList.remove('hidden');
+      autres().forEach((x) => x.classList.add('hidden'));
+      return;
+    }
+    direct = false;
+    choix.classList.add('hidden');
+    autres().forEach((x) => x.classList.remove('hidden'));
+    window.insModeAdulte = mode === 'adulte';
+    base(mode === 'adulte' ? 'register' : mode);
+    const t = emailTexte();
+    if (t) t.textContent = (mode === 'register' ? 'Adresse e-mail d\'un parent' : mode === 'adulte' ? 'Votre adresse e-mail' : 'Adresse e-mail') + '\n            ';
+    if (consentSpan) consentSpan.innerHTML = mode === 'adulte' ? consentAdulte : consentEnfant;
+    if (toggle) toggle.textContent = '← Revenir aux trois choix';
+    if (mode === 'register') el('account-modal-title').textContent = 'Créer le compte de votre enfant';
+    if (mode === 'adulte') {
+      el('account-modal-title').textContent = 'Créer un compte adulte';
+      const reg = el('account-register-fields');
+      reg.innerHTML = `
+        <fieldset class="account-fieldset" id="reg-enfant-box">
+          <legend>Vous</legend>
+          <input type="hidden" class="f-photo" value="" />
+          <div class="account-row">
+            <label>Prénom<input type="text" id="reg-enfant-prenom" autocomplete="given-name" required /></label>
+            <label>Nom (facultatif)<input type="text" id="reg-enfant-nom" autocomplete="family-name" /></label>
+          </div>
+        </fieldset>
+        <div class="hidden" id="reg-adultes"></div>
+        <p class="modal-hint">Vous pourrez ajouter une photo, et les proches qui recevront vos résultats, dans 👤 Mon compte.</p>`;
+    }
+  };
+  /* la fiche d'un compte adulte : pas de proches, pas de sorciers ni d'envoi au départ (modifiables ensuite) */
+  const lireFiche = readProfileFields;
+  readProfileFields = function (prefix) {
+    const p = lireFiche(prefix);
+    if (prefix === 'reg' && window.insModeAdulte) { p.compte = 'adulte'; p.adultes = []; p.options = { sorciers: false, envoi: false }; }
+    return p;
+  };
+  choix.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ins]'); if (!b) return;
+    direct = true;
+    setAccountMode(b.dataset.ins);
+    el('account-email')?.focus();
+  });
+  /* le lien du bas : toujours retour aux trois choix (on passe avant l'ancien « Pas encore de compte ? ») */
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest || !e.target.closest('#account-toggle-mode')) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    setAccountMode('login');
+  }, true);
+})();
+/* =========================================================
+   LES ESPACES INSÉCABLES (3 déc. 2026)
+   Un guillemet ne doit jamais rester seul en fin ou en début de ligne : « le petit botaniste ».
+   On remplace l'espace qui suit « et celle qui précède » (et celle devant ? ! : ;) par une espace
+   insécable, dans tout le texte affiché, au fur et à mesure qu'il apparaît.
+   On ne touche qu'au texte visible (jamais aux attributs comme data-c, qui servent à corriger),
+   et un caractère est remplacé par un seul caractère : les positions du texte ne bougent pas
+   (la voix des diaporamas s'en sert pour suivre la lecture).
+   ========================================================= */
+(function () {
+  const NB = ' ';
+  const SAUTE = /^(SCRIPT|STYLE|TEXTAREA|INPUT|CODE|PRE)$/;
+  const insecable = (t) => t
+    .replace(/«[ \t\n]/g, '«' + NB)
+    .replace(/[ \t\n]»/g, NB + '»')
+    .replace(/[ \t]([?!:;])(?=[\s »)]|$)/g, NB + '$1');
+  const corrige = (n) => {
+    if (!n) return;
+    if (n.nodeType === 3) {
+      const p = n.parentNode; if (p && SAUTE.test(p.nodeName)) return;
+      const d = n.data; if (!/[«»?!:;]/.test(d)) return;
+      const r = insecable(d); if (r !== d) n.data = r;
+      return;
+    }
+    if (n.nodeType !== 1 || SAUTE.test(n.nodeName) || n.isContentEditable) return;
+    const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT);
+    let t; while ((t = w.nextNode())) corrige(t);
+  };
+  const demarre = () => {
+    corrige(document.body);
+    new MutationObserver((liste) => liste.forEach((m) => {
+      if (m.type === 'characterData') corrige(m.target);
+      else m.addedNodes.forEach(corrige);
+    })).observe(document.body, { childList: true, subtree: true, characterData: true });
+  };
+  if (document.body) demarre(); else document.addEventListener('DOMContentLoaded', demarre);
+})();
+/* ============================================================
+   MNEMOTEXTES — RÉCITER AU MICRO (sur le modèle des tables de MNEMOMATHS)
+   Trois moments :
+     👂 J'écoute           la voix lit le texte, chaque ligne s'allume ;
+     🗣 Je répète           la voix dit une ligne, l'enfant la répète au micro ;
+     🎤 Je récite tout seul le texte est caché ; l'enfant le dit. À la première erreur, la voix l'arrête, redit la bonne
+                            ligne, et il la répète avant de continuer. Il peut dire une ou plusieurs lignes d'un souffle.
+   La reconnaissance vocale est celle du navigateur (Chrome, Safari) : rien n'est enregistré. Elle est indulgente :
+   il suffit que l'essentiel des mots de la ligne soit reconnu (les mots anciens, « nenni », « pécore », sont mal
+   compris par la machine) ; quand elle n'a rien entendu, elle réécoute sans compter de faute.
+   À la fin de « Je récite tout seul », le score (lignes justes du premier coup) entre dans le bilan.
+   ============================================================ */
+const RE = { e: null, T: null, lignes: [], mode: null, jeton: 0, rec: null, etats: [], aide: false };
+const RE_RECO = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+const reMots = (s) => String(s || '').toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').normalize('NFD').replace(/[̀-ͯ]/g, '')
+  .replace(/[’']/g, ' ').replace(/[^a-z0-9\s-]/g, ' ').replace(/-/g, ' ').split(/\s+/).filter(Boolean);
+/* la part des mots attendus retrouvés dans le même ordre (plus longue sous-suite commune) */
+function reScore(attendu, entendu) {
+  const a = reMots(attendu), b = reMots(entendu);
+  if (!a.length) return 1;
+  const L = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+  for (let i = 1; i <= a.length; i += 1) for (let j = 1; j <= b.length; j += 1) L[i][j] = a[i - 1] === b[j - 1] ? L[i - 1][j - 1] + 1 : Math.max(L[i - 1][j], L[i][j - 1]);
+  return L[a.length][b.length] / a.length;
+}
+const reAttends = (ms) => new Promise((ok) => setTimeout(ok, ms));
+function reDis(texte) {
+  return new Promise((ok) => {
+    if (!('speechSynthesis' in window)) { ok(); return; }
+    speechSynthesis.cancel();
+    const v = pickFrenchVoice(RE.T && RE.T.voix === 'femme' ? 'femme' : 'homme');
+    const u = new SpeechSynthesisUtterance(fixPronunciation(String(texte).replace(/[«»—]/g, ' '), v));
+    u.lang = 'fr-FR'; if (v) u.voice = v;
+    u.volume = Math.max(2, volumeLevel || 3) / 5; u.rate = 0.9; u.pitch = 1;
+    let fini = false; const fin = () => { if (!fini) { fini = true; ok(); } };
+    u.onend = fin; u.onerror = fin; setTimeout(fin, 1200 + texte.length * 110);
+    speechSynthesis.speak(u);
+  });
+}
+function reMessage(t, genre) { const m = $('re-message'); if (m) { m.innerHTML = t || ''; m.className = `to-message${genre ? ` ${genre}` : ''}`; } }
+function reEntendu(t) { const m = $('re-entendu'); if (m) m.textContent = t ? `J'ai entendu : « ${t} »` : ''; }
+function reMicro(on) { const m = $('re-micro'); if (m) { m.classList.toggle('on', !!on); m.textContent = on ? '🎤 Je t\'écoute…' : ''; } }
+function reArrete() {
+  RE.jeton += 1; RE.mode = null;
+  try { RE.rec && RE.rec.abort(); } catch (e) {}
+  RE.rec = null;
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  reMicro(false);
+  document.querySelectorAll('#re-panneau .to-mode').forEach((b) => b.classList.remove('on'));
+}
+/* le texte : une ligne par vers ; les lignes vides séparent les strophes */
+function reDessine(cache) {
+  const ol = $('re-lignes'); if (!ol) return;
+  let k = -1;
+  ol.innerHTML = RE.T.texte.split('\n').map((l) => {
+    if (!l.trim()) return '<li class="re-blanc"></li>';
+    k += 1;
+    const debut = l.split(/\s+/).slice(0, 2).join(' ');
+    return `<li data-i="${k}" class="re-ligne${RE.etats[k] ? ` ${RE.etats[k]}` : ''}"><span class="re-plein">${l}</span><span class="re-masque">${RE.aide ? `${debut} …` : '…'}</span></li>`;
+  }).join('');
+  ol.classList.toggle('cache', !!cache);
+}
+function reLigne(i, etat) {
+  const li = document.querySelector(`#re-lignes li[data-i="${i}"]`); if (!li) return;
+  if (etat === 'courante') { document.querySelectorAll('#re-lignes li.courante').forEach((x) => x.classList.remove('courante')); li.classList.add('courante'); li.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+  else { li.classList.remove('courante'); li.classList.remove('juste', 'faux', 'aide'); li.classList.add(etat); RE.etats[i] = etat; }
+}
+/* écouter une fois au micro : { texte, alternatives } ou { erreur } */
+function reEcouteUneFois(jeton) {
+  return new Promise((ok) => {
+    if (!RE_RECO) { ok({ erreur: 'absent' }); return; }
+    const r = new RE_RECO();
+    r.lang = 'fr-FR'; r.interimResults = true; r.maxAlternatives = 5; r.continuous = false;
+    RE.rec = r;
+    let alts = [], fini = false, dernier = '';
+    const fin = (x) => { if (fini) return; fini = true; reMicro(false); ok(x); };
+    r.onresult = (ev) => {
+      dernier = [...ev.results].map((res) => res[0].transcript).join(' ');
+      reEntendu(dernier);
+      const res = ev.results[ev.results.length - 1];
+      if (res.isFinal) alts = [...res].map((a) => a.transcript);
+    };
+    r.onerror = (ev) => fin({ erreur: ev.error || 'erreur' });
+    r.onend = () => fin(alts.length ? { texte: alts[0], alternatives: alts } : dernier ? { texte: dernier, alternatives: [dernier] } : { erreur: 'no-speech' });
+    try { r.start(); reMicro(true); } catch (e) { fin({ erreur: 'start' }); }
+    setTimeout(() => { if (!fini && jeton === RE.jeton) { try { r.stop(); } catch (e) {} } }, 14000);
+  });
+}
+const RE_ERREURS = {
+  'not-allowed': 'Le micro n\'est pas autorisé. Autorise-le dans le navigateur (le petit cadenas à côté de l\'adresse), puis recommence.',
+  'service-not-allowed': 'Le micro n\'est pas autorisé dans ce navigateur. Essaie avec Chrome ou Safari.',
+  absent: 'Ce navigateur ne sait pas écouter. Pour réciter au micro, ouvre le site avec <strong>Chrome</strong> (ou <strong>Safari</strong> sur iPhone et iPad). Tu peux quand même écouter le texte (👂).',
+  'audio-capture': 'Je ne trouve pas de micro sur cet appareil.',
+  network: 'La reconnaissance vocale ne répond plus (elle passe par internet). Vérifie la connexion, puis recommence.',
+};
+/* écoute, en réessayant quand le navigateur n'a rien entendu ; renvoie null si on arrête */
+async function reEcoute(j) {
+  for (let essai = 0; essai < 6; essai += 1) {
+    if (j !== RE.jeton) return null;
+    const r = await reEcouteUneFois(j);
+    if (j !== RE.jeton) return null;
+    if (!r.erreur) return r;
+    if (['no-speech', 'aborted'].includes(r.erreur)) { if (essai === 2) reMessage('Je n\'entends rien. Parle bien fort, près de l\'appareil.'); continue; }
+    if (r.erreur === 'network' && essai < 2) { await reAttends(600); continue; }
+    reMessage(RE_ERREURS[r.erreur] || 'Le micro s\'est arrêté. Appuie de nouveau sur le bouton pour recommencer.', 'erreur');
+    reArrete(); return null;
+  }
+  reMessage('Je n\'entends toujours rien. Appuie de nouveau sur le bouton quand tu es prêt.', 'erreur'); reArrete(); return null;
+}
+const reMeilleur = (attendu, r) => Math.max(...(r.alternatives || [r.texte]).map((t) => reScore(attendu, t)));
+
+/* 👂 J'écoute */
+async function reEcouteTexte() {
+  reArrete(); RE.mode = 'ecoute'; const j = RE.jeton;
+  document.querySelector('#re-panneau .to-mode[data-mode="ecoute"]').classList.add('on');
+  RE.etats = []; reDessine(false); reMessage('Écoute bien, et suis le texte des yeux.'); reEntendu('');
+  await reDis(`${RE.T.titre}, de ${RE.T.auteur}.`);
+  for (let i = 0; i < RE.lignes.length; i += 1) {
+    if (j !== RE.jeton) return;
+    reLigne(i, 'courante'); await reDis(RE.lignes[i]); await reAttends(250);
+  }
+  if (j === RE.jeton) { document.querySelectorAll('#re-lignes li.courante').forEach((x) => x.classList.remove('courante')); reMessage('Maintenant, à toi : 🗣 <strong>je répète</strong> chaque ligne après la voix.', 'ok'); RE.mode = null; document.querySelectorAll('#re-panneau .to-mode').forEach((b) => b.classList.remove('on')); }
+}
+/* 🗣 Je répète */
+async function reRepete() {
+  reArrete(); RE.mode = 'repete'; const j = RE.jeton;
+  document.querySelector('#re-panneau .to-mode[data-mode="repete"]').classList.add('on');
+  RE.etats = []; reDessine(false); reEntendu('');
+  if (!RE_RECO) { reMessage(RE_ERREURS.absent, 'erreur'); reArrete(); return; }
+  reMessage('Écoute la ligne, puis répète-la.');
+  for (let i = 0; i < RE.lignes.length; i += 1) {
+    reLigne(i, 'courante');
+    let reussi = false;
+    for (let essai = 0; essai < 2 && !reussi; essai += 1) {
+      if (j !== RE.jeton) return;
+      await reDis(RE.lignes[i]);
+      const r = await reEcoute(j); if (!r) return;
+      if (reMeilleur(RE.lignes[i], r) >= 0.6) { reussi = true; reLigne(i, essai ? 'aide' : 'juste'); reMessage(pick(['Bien !', 'Très bien !', 'Parfait !', 'Bravo !']), 'ok'); }
+      else if (essai === 0) reMessage('Presque ! Écoute encore une fois.');
+    }
+    if (!reussi) { reLigne(i, 'faux'); reMessage('On continue ; tu la retravailleras.'); }
+  }
+  if (j === RE.jeton) { reMessage('Tu as répété tout le texte ! Quand tu te sens prêt : 🎤 <strong>je récite tout seul</strong>.', 'ok'); RE.mode = null; document.querySelectorAll('#re-panneau .to-mode').forEach((b) => b.classList.remove('on')); }
+}
+/* 🎤 Je récite tout seul */
+async function reRecite() {
+  reArrete(); RE.mode = 'recite'; const j = RE.jeton;
+  document.querySelector('#re-panneau .to-mode[data-mode="recite"]').classList.add('on');
+  RE.etats = []; reDessine(true); reEntendu('');
+  if (!RE_RECO) { reMessage(RE_ERREURS.absent, 'erreur'); reArrete(); return; }
+  reMessage('À toi ! Récite le texte. Tu peux dire une ligne, ou plusieurs d\'un seul souffle.');
+  await reDis('À toi ! Récite le texte.');
+  let i = 0, justes = 0;
+  while (i < RE.lignes.length) {
+    if (j !== RE.jeton) return;
+    reLigne(i, 'courante');
+    const r = await reEcoute(j); if (!r) return;
+    /* une ou plusieurs lignes d'un souffle : on garde le plus grand nombre de lignes bien dites */
+    let k = 0;
+    for (let n = Math.min(4, RE.lignes.length - i); n >= 1; n -= 1) {
+      if (reMeilleur(RE.lignes.slice(i, i + n).join(' '), r) >= 0.7) { k = n; break; }
+    }
+    if (k) { for (let x = 0; x < k; x += 1) { reLigne(i + x, 'juste'); justes += 1; } i += k; reMessage('Continue !', 'ok'); continue; }
+    /* une erreur : la voix arrête, redit la bonne ligne, et l'enfant la répète */
+    reLigne(i, 'courante');
+    reMessage(`Attention ! La bonne ligne, c'est : <strong>${RE.lignes[i]}</strong>. Répète-la.`, 'erreur');
+    document.querySelector(`#re-lignes li[data-i="${i}"]`)?.classList.add('montre');
+    await reDis(`Attention. Écoute : ${RE.lignes[i]}. Répète.`);
+    const r2 = await reEcoute(j); if (!r2) return;
+    reLigne(i, reMeilleur(RE.lignes[i], r2) >= 0.6 ? 'aide' : 'faux');
+    i += 1;
+    reMessage('Bien. Continue la suite.');
+  }
+  if (j !== RE.jeton) return;
+  RE.mode = null; document.querySelectorAll('#re-panneau .to-mode').forEach((b) => b.classList.remove('on'));
+  const n = RE.lignes.length, pct = Math.round((justes / n) * 100);
+  const bravo = justes === n ? 'Tu sais ce texte par cœur, sans une seule erreur ! Bravo !' : pct >= 80 ? 'Très bien : tu le sais presque par cœur. Encore une fois, et ce sera parfait.' : 'C\'est un bon début. Réécoute le texte, répète-le, puis réessaie.';
+  reMessage(`<strong>${justes} lignes sur ${n}</strong> justes du premier coup. ${bravo}`, 'ok');
+  await reDis(`${justes} lignes sur ${n}. ${bravo}`);
+  /* le score entre dans le bilan, comme un exercice */
+  lastResult = { jeu: RE.e.titreComplet || RE.e.titre, exercice: RE.e.jeu, score: justes, total: n, erreurs: [], parNotion: { 'Réciter par cœur': { c: justes, p: n - justes } }, date: new Date().toISOString() };
+  try { saveScore(lastResult); } catch (e) {}
+}
+function ouvreRecitation(e) {
+  RE.e = e; RE.T = RECITATIONS[e.recite]; if (!RE.T) return;
+  RE.lignes = RE.T.texte.split('\n').filter((l) => l.trim());
+  if (!$('re-panneau')) {
+    const d = document.createElement('div');
+    d.id = 're-panneau'; d.className = 'to-panneau hidden'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
+    d.innerHTML = `<div class="to-carte re-carte">
+      <button type="button" class="to-ferme" aria-label="Fermer">✕</button>
+      <h2 id="re-titre"></h2><p id="re-auteur" class="re-auteur"></p>
+      <div class="to-modes">
+        <button type="button" class="to-mode" data-mode="ecoute">👂 J'écoute</button>
+        <button type="button" class="to-mode" data-mode="repete">🗣 Je répète</button>
+        <button type="button" class="to-mode" data-mode="recite">🎤 Je récite tout seul</button>
+      </div>
+      <label class="re-aide"><input type="checkbox" id="re-aide" /> Dans « Je récite », montrer le début de chaque ligne</label>
+      <div class="to-tableau re-tableau"><ol id="re-lignes" class="re-lignes"></ol></div>
+      <p id="re-micro" class="to-micro"></p>
+      <p id="re-message" class="to-message"></p>
+      <p id="re-entendu" class="to-entendu"></p>
+    </div>`;
+    document.body.appendChild(d);
+    d.querySelector('.to-ferme').addEventListener('click', fermeRecitation);
+    d.querySelector('#re-aide').addEventListener('change', (ev) => { RE.aide = ev.target.checked; const c = $('re-lignes').classList.contains('cache'); reDessine(c); });
+    d.addEventListener('click', (ev) => {
+      const m = ev.target.closest('[data-mode]'); if (!m) return;
+      const md = m.dataset.mode;
+      if (RE.mode === md) { reArrete(); reMessage(''); return; }   /* un deuxième appui arrête */
+      ({ ecoute: reEcouteTexte, repete: reRepete, recite: reRecite })[md]();
+    });
+  }
+  reArrete(); RE.etats = [];
+  $('re-titre').textContent = RE.T.titre;
+  $('re-auteur').textContent = `${RE.T.auteur}, ${RE.T.source}`;
+  reDessine(false);
+  reMessage('Commence par 👂 <strong>j\'écoute</strong>, puis 🗣 <strong>je répète</strong>, et enfin 🎤 <strong>je récite tout seul</strong>.'); reEntendu('');
+  $('re-panneau').classList.remove('hidden');
+  document.body.classList.add('to-ouvert');
+}
+function fermeRecitation() { reArrete(); $('re-panneau')?.classList.add('hidden'); document.body.classList.remove('to-ouvert'); }
+document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && $('re-panneau') && !$('re-panneau').classList.contains('hidden')) fermeRecitation(); });
+/* le bouton « Démarrer » d'un texte à réciter ouvre ce panneau : voir startGame (h-moteur). */

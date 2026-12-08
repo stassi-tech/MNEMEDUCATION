@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Jeux gratuits pour lire, comprendre, écrire et réciter des textes, du CE1 à la 3e." />
+    <title>MNEMOTEXTES — Les textes à travers la mémoire</title>
+    <meta name="theme-color" content="#7a5a3a" />
+    <!-- MNEMOTEXTES v1 : même ossature que MNEMORTHO, MNEMOMATHS et MNEMOGRAM (bandeau, ambiances, comptes, scores, bilan) -->
+    <!-- v8 : installation comme une application (même méthode que Mnemart) : icône sur l'écran d'accueil,
+         ouverture en plein écran sans la barre du navigateur. -->
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="MNEMOTEXTES" />
+    <link rel="stylesheet" href="style.css?v=1" />
+    <!-- Comptes : même service Firebase que Mnemart (connexion par e-mail), chargé en « defer » comme dans Mnemart -->
+    <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  </head>
+  <body>
+    <!-- Même principe que la mosaïque de Mnemart : des cases floutées et pâlies, nettes au survol. -->
+    <div class="bg-mosaic" aria-hidden="true" id="bg-mosaic"></div>
+
+    <div class="topbar-banner" id="global-topbar">
+      <div class="topbar-zone topbar-zone-left"></div>
+      <div class="topbar-zone topbar-zone-center">
+        <!-- v19 : flèche de retour à la page précédente -->
+        <button type="button" id="global-back-button" class="global-topbar-button" aria-label="Revenir à la page précédente" title="Revenir à la page précédente">←</button>
+        <button type="button" id="global-home-button" class="global-topbar-button" aria-label="Retour à l'accueil" title="Retour à l'accueil">🏠</button>
+        <!-- Barres de volume de la voix de synthèse (5 niveaux, comme dans Mnemart) : la voix lit
+             la phrase quand on le demande, et les paroles des sorciers. -->
+        <div id="global-volume-bars" role="group" aria-label="Volume de la voix" title="Volume de la voix">
+          <button type="button" class="volume-bar" data-level="1" style="height:8px"></button>
+          <button type="button" class="volume-bar" data-level="2" style="height:12px"></button>
+          <button type="button" class="volume-bar" data-level="3" style="height:16px"></button>
+          <button type="button" class="volume-bar" data-level="4" style="height:19px"></button>
+          <button type="button" class="volume-bar" data-level="5" style="height:22px"></button>
+        </div>
+        <button type="button" id="global-fullscreen-button" class="global-topbar-button" aria-label="Plein écran" title="Plein écran">⛶</button>
+        <button type="button" id="global-cinema-button" class="global-topbar-button" aria-label="Diaporamas des écrivains" title="Diaporamas des écrivains">🎬</button>
+        <button type="button" id="global-fiche-button" class="global-topbar-button" aria-label="Les fiches aide-mémoire" title="Les fiches aide-mémoire">📖</button>
+        <!-- v15 : comme dans Mnemart, l'apparence, puis l'aide et le contact, puis le compte et la sortie de la session -->
+        <button type="button" id="global-ambiance-button" class="global-topbar-button" aria-label="Changer l'ambiance" title="Changer l'ambiance">🎨</button>
+        <button type="button" id="global-classe-button" class="global-topbar-button" aria-label="En classe : sans compte, sans risque" title="En classe : sans compte, sans risque">🏫</button>
+        <button type="button" id="global-info-button" class="global-topbar-button" aria-label="Comment fonctionne l'application" title="Comment fonctionne l'application">ℹ️</button>
+        <button type="button" id="global-contact-button" class="global-topbar-button" aria-label="Contact" title="Contact">✉️</button>
+        <button type="button" id="global-account-button" class="global-topbar-button" aria-label="Mon compte" title="Mon compte">👤</button>
+        <button type="button" id="global-quit-button" class="global-topbar-button" aria-label="Quitter la session" title="Quitter la session (fin de la partie et déconnexion)">🚪</button>
+        <span id="global-version-badge" class="global-version-badge" aria-hidden="true"></span>
+      </div>
+      <div class="topbar-zone topbar-zone-right"></div>
+    </div>
+
+    <!-- v15 : choix de l'ambiance (les mêmes que dans Mnemart) -->
+    <div id="ambiance-picker" class="ambiance-picker hidden" role="dialog" aria-label="Ambiance">
+      <p class="ambiance-title">Ambiance</p>
+      <label><input type="radio" name="ambiance" value="gothique" /><span>Gothique international</span></label>
+      <label><input type="radio" name="ambiance" value="renaissance" /><span>Galerie Renaissance</span></label>
+      <label><input type="radio" name="ambiance" value="versailles" /><span>Château de Versailles</span></label>
+      <label><input type="radio" name="ambiance" value="ermitage" /><span>Ermitage Rococo</span></label>
+      <label><input type="radio" name="ambiance" value="wedgwood" /><span>Pure Wedgwood</span></label>
+      <label><input type="radio" name="ambiance" value="pitti" /><span>Romantique Pitti</span></label>
+      <label><input type="radio" name="ambiance" value="" /><span>Salon Renoir</span></label>
+      <label><input type="radio" name="ambiance" value="bauhaus" /><span>Bauhaus</span></label>
+      <label><input type="radio" name="ambiance" value="space" /><span>Space Age</span></label>
+      <!-- v19 : droitier ou gaucher : de quel côté se met la marge (consigne, réponses, sorciers) ; v22 : aussi dans Mon compte -->
+      <p class="ambiance-title lateralite-titre">Disposition</p>
+      <label><input type="radio" name="lateralite" value="droite" checked /><span>Marge à droite (droitier)</span></label>
+      <label><input type="radio" name="lateralite" value="gauche" /><span>Marge à gauche (gaucher)</span></label>
+    </div>
+
+    <div class="app-shell">
+      <main class="main-content">
+
+        <!-- ===================== ACCUEIL ===================== -->
+        <section id="welcome-panel" class="welcome-panel">
+          <p class="app-brand-name">MNEMOTEXTES</p>
+          <p class="eyebrow home-eyebrow">Les textes à travers la mémoire</p>
+          <h1 class="home-tagline">Lire, écrire et réciter en jouant,<br>c'est possible.</h1>
+
+          <figure class="home-illustration">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Scribe%20at%20Work.jpg?width=900" alt="Un scribe écrit, assis à sa table de travail, entouré de livres" onerror="this.closest('figure').style.display='none'" />
+            <figcaption><em>Le scribe au travail</em> (<em>The Scribe at Work</em>), Wikimedia Commons.</figcaption>
+          </figure>
+
+          <p class="intro-banner">Maître Plume et Dame Loupe t'attendent pour t'apprendre à lire comme un détective, à écrire comme un auteur et à réciter comme un comédien. Les écrivains (La Fontaine, Perrault, Molière, Hugo…) te racontent leur vie. Attention : Maître Pâté et Dame Étourderie guettent la moindre erreur… Mais ils veulent seulement que tu réussisses !</p>
+
+          <div class="home-mode-buttons">
+            <!-- les quatre niveaux, au-dessus des trois parties : lire, écrire, dire -->
+            <div class="home-classes" id="home-classes" role="tablist" aria-label="Niveau"></div>
+            <p class="home-classes-note" id="home-classes-note"></p>
+            <div class="home-games-row home-parties" id="home-parties">
+              <button type="button" class="home-mode-button home-partie" data-partie="lire"><span class="label"><strong>Lire et comprendre</strong><br>des textes expliqués : genres, registres, narrateur…</span></button>
+              <button type="button" class="home-mode-button home-partie" data-partie="ecrire"><span class="label"><strong>Écrire à la manière du modèle</strong><br>l'ordre du récit, les liens, le dialogue, la description…</span></button>
+              <button type="button" class="home-mode-button home-partie" data-partie="dire"><span class="label"><strong>Dire et réciter</strong><br>apprendre un texte par cœur et le réciter au micro</span></button>
+            </div>
+            <div class="home-section hidden" id="home-lire">
+              <h2 class="home-section-title">Lire et comprendre</h2>
+              <div class="home-games-row" data-liste="lire"></div>
+              <button type="button" class="link-label home-retour" data-partie="">← Revenir aux trois parties</button>
+            </div>
+            <div class="home-section hidden" id="home-ecrire">
+              <h2 class="home-section-title">Écrire à la manière du modèle</h2>
+              <div class="home-games-row" data-liste="ecrire"></div>
+              <button type="button" class="link-label home-retour" data-partie="">← Revenir aux trois parties</button>
+            </div>
+            <div class="home-section hidden" id="home-dire">
+              <h2 class="home-section-title">Dire et réciter</h2>
+              <div class="home-games-row" data-liste="dire"></div>
+              <button type="button" class="link-label home-retour" data-partie="">← Revenir aux trois parties</button>
+            </div>
+            <!-- Bloc compte, repris de Mnemart : libellé + e-mail + interrupteur connecté/déconnecté -->
+            <div class="home-mode-button account-hub-slot" id="home-account-slot" role="button" tabindex="0">
+              <span class="home-account-photo hidden" id="home-account-photo"></span>
+              <span class="label" id="home-account-label">Se connecter / Créer un compte</span>
+              <span class="account-slot-email hidden" id="home-account-email"></span>
+              <span class="account-connect-switch" id="home-account-switch" role="switch" tabindex="0" aria-checked="false" title="Se connecter">
+                <span class="account-connect-knob"></span>
+              </span>
+            </div>
+          </div>
+
+          <p class="copyright-notice">© 2026 MNEMART, Tours, France — <button type="button" class="link-label" id="open-mentions-legales">mentions légales</button> — <button type="button" class="link-label" id="open-contact">contact</button></p>
+        </section>
+
+        <!-- ===================== JEU 1 : RECONNAISSANCE DES NATURES ===================== -->
+        <section id="natures-panel" class="quiz-panel hidden">
+          <div class="progress-row">
+            <span><span class="quiz-reference" id="nat-game-title">MNEMOTEXTES</span> — <span id="nat-progress-label">Question 1 / 10</span></span>
+            <span id="nat-score-label" class="score-summary-highlight">0 bonne réponse</span>
+          </div>
+          <div class="progress-track"><div class="progress-bar" id="nat-progress-bar"></div></div>
+
+          <div id="nat-ready-screen" class="ready-screen">
+            <div class="ready-card">
+              <p class="ready-explanation" id="nat-ready-explanation"></p>
+              <p class="ready-title">Ce jeu t'attend.</p>
+              <button type="button" class="primary-button" id="nat-start-button">Démarrer le jeu →</button>
+            </div>
+          </div>
+
+          <div class="quiz-grid hidden" id="nat-quiz-grid">
+            <div class="artwork-column">
+              <figure class="artwork-card sentence-card" id="nat-sentence-card">
+                <p class="sentence mm-ardoise" id="nat-sentence"></p>
+                <button type="button" class="listen-button" id="nat-listen-button" title="Écouter la question">🔊 Écouter la question</button>
+              </figure>
+            </div>
+            <section class="answer-card" aria-label="Ta réponse">
+              <h2 id="nat-instruction">Écris ta réponse :</h2>
+              <!-- la zone de réponse : une case à remplir avec son clavier, ou des boutons à choisir -->
+              <div id="mm-zone"></div>
+              <div id="nat-correction" class="hidden">
+                <div class="correction-details" id="nat-correction-details"></div>
+                <div class="verdict-row">
+                  <span id="nat-verdict-square" class="verdict-square"></span>
+                  <button type="button" class="primary-button" id="nat-next-button">Suivant →</button>
+                </div>
+              </div>
+              <!-- v13 : les sorciers parlent ici, dans la marge, et non plus sur le tableau -->
+              <div class="character-stage" id="nat-character-stage" aria-live="polite"></div>
+            </section>
+          </div>
+        </section>
+
+        <!-- ===================== RÉSULTATS ===================== -->
+        <section id="results-panel" class="welcome-panel hidden">
+          <p class="app-brand-name">Partie terminée</p>
+          <div class="results-character" id="results-character"></div>
+          <h2 id="results-title"></h2>
+          <p id="results-text"></p>
+          <div class="results-send" id="results-send"></div>
+          <div class="results-buttons">
+            <button type="button" class="primary-button" id="results-replay">Rejouer</button>
+            <button type="button" class="secondary-button" id="results-home">Retour à l'accueil</button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Fiche des natures (bouton 📖 du bandeau), reprise de la fiche « Classe et fonctions des mots » -->
+    <div id="fiche-modal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <button type="button" class="modal-close-x" id="fiche-close" aria-label="Fermer" title="Fermer">✕</button>
+        <div class="fiche-tabs" id="fiche-tabs">
+          <button type="button" class="fiche-tab on" data-fiche="fiche-lire.html">Fiche lire</button>
+          <button type="button" class="fiche-tab" data-fiche="fiche-ecrire.html">Fiche écrire</button>
+          <button type="button" class="fiche-tab" data-fiche="fiche-dire.html">Fiche réciter</button>
+        </div>
+        <iframe id="fiche-frame" class="fiche-frame" title="Les fiches aide-mémoire"></iframe>
+      </div>
+    </div>
+
+
+    <!-- ===================== COMPTE : CONNEXION / INSCRIPTION ===================== -->
+    <div id="account-modal" class="modal-backdrop hidden">
+      <div class="modal-card account-card">
+        <button type="button" class="modal-close-x" data-close="account-modal" aria-label="Fermer" title="Fermer">✕</button>
+        <h2 id="account-modal-title">Se connecter</h2>
+        <form id="account-form" class="account-form">
+          <label>Adresse e-mail d'un parent
+            <input id="account-email" type="email" autocomplete="email" required />
+          </label>
+          <label>Mot de passe
+            <input id="account-password" type="password" autocomplete="current-password" required minlength="6" />
+          </label>
+          <div id="account-register-fields" class="hidden"></div>
+          <!-- MNEMÉDUCATION : l'accord de l'adulte à la création du compte (enfants de moins de 15 ans) -->
+          <label class="account-consent hidden" id="account-consent-row"><input type="checkbox" id="account-consent" /><span>Je suis le parent ou l'enseignant de l'enfant, et j'accepte la <a href="../confidentialite.html" target="_blank" rel="noopener" class="link-label">politique de confidentialité</a>.</span></label>
+          <p id="account-error" class="account-error hidden"></p>
+          <p id="account-notice" class="account-notice hidden"></p>
+          <button type="submit" class="primary-button" id="account-submit-button">Se connecter</button>
+        </form>
+        <p class="modal-hint" id="account-forgot-row"><button type="button" id="account-forgot-button" class="link-label">Mot de passe oublié ?</button></p>
+        <p class="modal-hint"><button type="button" id="account-toggle-mode" class="link-label">Pas encore de compte ? Créez-en un</button></p>
+      </div>
+    </div>
+
+    <!-- ===================== MON COMPTE (v22 : même chemin que dans Mnemart) ===================== -->
+    <div id="profile-modal" class="modal-backdrop hidden">
+      <div class="modal-card account-card mc-card">
+        <button type="button" class="modal-close-x" data-close="profile-modal" aria-label="Fermer" title="Fermer">✕</button>
+        <p class="mc-eyebrow" id="profile-modal-title">MON COMPTE</p>
+        <div class="mc-haut">
+          <label class="mc-photo-pick">
+            <span class="mc-photo" id="mc-photo">📷</span>
+            <span class="mc-photo-label" id="mc-photo-label">Ajouter une photo</span>
+            <input type="file" id="mc-photo-input" accept="image/*" class="hidden" />
+          </label>
+          <p class="mc-email" id="profile-email-row"></p>
+        </div>
+        <p class="account-intro" id="profile-intro"></p>
+
+        <div class="mc-grille" id="mc-menu">
+          <button type="button" class="mc-menu-btn" data-target="mc-tech">Mes paramètres techniques</button>
+          <button type="button" class="mc-menu-btn" data-target="mc-esthetique">Personnalisation de l'interface</button>
+          <button type="button" class="mc-menu-btn" data-target="mc-fiche">La fiche du joueur</button>
+          <button type="button" class="mc-menu-btn" data-target="mc-scores">Mes scores</button>
+        </div>
+
+        <div class="mc-nav hidden" id="mc-nav">
+          <button type="button" class="mc-fleche" id="mc-prev" aria-label="Page précédente">←</button>
+          <span class="mc-menu-btn mc-courant" id="mc-nav-label"></span>
+          <button type="button" class="mc-fleche" id="mc-next" aria-label="Page suivante">→</button>
+        </div>
+
+        <div class="mc-section hidden" id="mc-tech">
+          <label class="mc-option"><input type="checkbox" id="pf-audio" /><span>Lecture audio (voix de synthèse)</span></label>
+          <div class="mc-ligne"><span>Voix utilisée :</span><select id="pf-voice"></select></div>
+          <div class="mc-ligne"><span>Emplacement des boutons :</span>
+            <select id="pf-handedness"><option value="right">Droite (droitier)</option><option value="left">Gauche (gaucher)</option></select></div>
+          <button type="button" class="mc-bouton-vert mc-efface">Effacer la sélection</button>
+          <button type="button" class="mc-bouton-vert mc-retour">Retour à la page d'accueil de mon compte</button>
+        </div>
+
+        <div class="mc-section hidden" id="mc-esthetique">
+          <p class="mc-aide">Change l'apparence de l'application : le fond et les couleurs. Ce sont les ambiances de Mnemart.</p>
+          <label class="mc-option"><input type="radio" name="pf-ambiance" value="gothique" /><span>Gothique international — or et bleu lapis-lazuli (réf. enluminures, 15e siècle)</span></label>
+          <label class="mc-option"><input type="radio" name="pf-ambiance" value="renaissance" /><span>Galerie Renaissance — terre cuite et or vieilli (réf. palais florentins)</span></label>
+          <label class="mc-option"><input type="radio" name="pf-ambiance" value="versailles" /><span>Château de Versailles — or et marbre veiné (réf. Galerie des Glaces)</span></label>
+          <label class="mc-option"><input type="radio" name="pf-ambiance" value="ermitage" /><span>Ermitage Rococo — bleu impérial et or (réf. Saint-Pétersbourg)</span></label>
+          <label class="mc-option"><input type="radio" name="pf-ambiance" value="wedgwood" /><span>Pure Wedgwood — bleu pâle et camée crème</span></label>
+          <label class="mc-option"><input type="radio" name="pf-ambiance" value="pitti" /><span>Romantique Pitti — velours et or (réf. Palazzo Pitti, Florence)</span></label>
+          <label class="mc-option"><input type="radio" name="pf-ambiance" value="" /><span>Salon Renoir — touches impressionnistes, bronze et beige</span></label>
+          <label class="mc-option"><input type="radio" name="pf-ambiance" value="bauhaus" /><span>Bauhaus — cercle, triangle, carré (réf. MoMA, New York)</span></label>
+          <label class="mc-option"><input type="radio" name="pf-ambiance" value="space" /><span>Space Age — orbite et chrome (réf. Guggenheim, New York)</span></label>
+          <button type="button" class="mc-bouton-vert mc-efface">Effacer la sélection</button>
+          <button type="button" class="mc-bouton-vert mc-retour">Retour à la page d'accueil de mon compte</button>
+        </div>
+
+        <div class="mc-section hidden" id="mc-fiche">
+          <form id="profile-form" class="account-form">
+            <div id="profile-fields"></div>
+            <p id="profile-error" class="account-error hidden"></p>
+            <p id="profile-notice" class="account-notice hidden"></p>
+            <button type="submit" class="primary-button">Enregistrer</button>
+          </form>
+          <!-- v13 : chacun gère lui-même ses données -->
+          <details class="mes-donnees">
+            <summary>Mes données : effacer mes scores ou supprimer mon compte</summary>
+            <div class="mes-donnees-body">
+              <button type="button" class="secondary-button" id="data-del-scores">Effacer tous mes scores</button>
+              <button type="button" class="secondary-button" id="data-del-mnemotextes">Effacer mes données MNEMOTEXTES (fiche, photos, proches, scores)</button>
+              <button type="button" class="danger-button" id="data-del-account">Supprimer mon compte (MNEMOTEXTES, MNEMORTHO, MNEMOGRAM, MNEMOMATHS, MNEMOSCIENCES et MNEMART)</button>
+              <div class="hidden data-del-account-box" id="data-del-account-box">
+                <p>Le compte est commun à MNEMOTEXTES, MNEMORTHO, MNEMOGRAM, MNEMOMATHS, MNEMOSCIENCES et MNEMART : le supprimer efface toutes les données de ces sites et l'accès à tous vos espaces. Pour confirmer, écrivez votre mot de passe :</p>
+                <input type="password" id="data-password" autocomplete="current-password" />
+                <button type="button" class="danger-button" id="data-del-account-confirm">Supprimer définitivement mon compte</button>
+              </div>
+              <p id="data-msg" class="hidden"></p>
+            </div>
+          </details>
+          <button type="button" class="mc-bouton-vert mc-retour">Retour à la page d'accueil de mon compte</button>
+        </div>
+
+        <div class="mc-section hidden" id="mc-scores">
+          <div class="profile-scores" id="profile-scores"></div>
+          <div class="profile-send" id="profile-send"></div>
+          <button type="button" class="mc-bouton-vert mc-retour">Retour à la page d'accueil de mon compte</button>
+        </div>
+        <!-- la déconnexion se fait avec 🚪, comme dans Mnemart -->
+        <button type="button" id="profile-logout-button" class="hidden">Se déconnecter</button>
+      </div>
+    </div>
+
+    <!-- v12 : mentions légales et contact, comme sur Mnemart (même intitulé, même adresse) -->
+    <div id="mentions-modal" class="modal-backdrop hidden">
+      <div class="modal-card legal-card">
+        <button type="button" class="modal-close-x" data-close="mentions-modal" aria-label="Fermer" title="Fermer">✕</button>
+        <h2>Mentions légales</h2>
+        <p>© 2026 MNEMÉDUCATION, Tours, France. Contenu original : les exercices, les explications, les figures, les jeux et les personnages ne peuvent être ni reproduits ni réutilisés sans autorisation. Les enseignants et les familles peuvent librement l'utiliser avec leurs élèves ou leurs enfants, y compris en classe.</p>
+        <p>Site à but non commercial, sans publicité, proposé à titre personnel et éducatif. Hébergeur : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+        <p>Les images de la page d'accueil sont issues de Wikimedia Commons et sont utilisées sous leurs licences respectives (domaine public ou Creative Commons selon les fichiers). Les personnages sont des dessins originaux.</p>
+        <p>Le compte est créé par un adulte (parent ou enseignant). Ses informations (prénoms, photos, adresses e-mail, scores) ne sont visibles que par ce compte et servent seulement au jeu. Chacun peut les effacer lui-même, et supprimer son compte, dans 👤 Mon compte, rubrique « Mes données ».</p>
+        <p><a href="../mentions-legales.html" target="_blank" rel="noopener" class="link-label">Mentions légales complètes</a> · <a href="../confidentialite.html" target="_blank" rel="noopener" class="link-label">Politique de confidentialité</a></p>
+        <p>Contact : <a href="mailto:contact@mnemeducation.fr" class="link-label">contact@mnemeducation.fr</a></p>
+      </div>
+    </div>
+    <div id="contact-modal" class="modal-backdrop hidden">
+      <div class="modal-card legal-card">
+        <button type="button" class="modal-close-x" data-close="contact-modal" aria-label="Fermer" title="Fermer">✕</button>
+        <h2>Contact</h2>
+        <p>Pour toute question, suggestion ou signalement d'erreur, vous pouvez écrire à l'adresse suivante :</p>
+        <p><a href="mailto:contact@mnemeducation.fr" class="link-label">contact@mnemeducation.fr</a></p>
+      </div>
+    </div>
+
+    <!-- v15 : « Comment fonctionne l'application » (bouton ℹ️) -->
+    <div id="info-modal" class="modal-backdrop hidden">
+      <div class="modal-card legal-card info-card">
+        <button type="button" class="modal-close-x" data-close="info-modal" aria-label="Fermer" title="Fermer">✕</button>
+        <h2>Comment fonctionne l'application</h2>
+        <p>MNEMOTEXTES aide à lire, comprendre, écrire et réciter des textes, du CE1 à la 3e, en suivant les programmes officiels de français. Les textes sont des extraits d'auteurs classiques (La Fontaine, Perrault, Molière, Hugo, Daudet, Maupassant, Zola, Rimbaud, Baudelaire, Apollinaire…), tous dans le domaine public, et quelques petits textes écrits pour l'application. Elle fonctionne sur ordinateur, tablette et smartphone.</p>
+        <h3>Les niveaux et les trois parties</h3>
+        <p>En haut de l'accueil, quatre onglets : CE1 – CE2, CM1 – CM2, 6e – 5e, 4e – 3e. Sous les onglets, trois parties : <b>Lire et comprendre</b> (comprendre un texte, reconnaître son genre et son registre, le narrateur, le théâtre, les figures de style), <b>Écrire à la manière du modèle</b> (remettre un récit dans l'ordre, continuer un texte comme l'auteur, relier les phrases, écrire un dialogue, décrire, argumenter) et <b>Dire et réciter</b> (des poèmes et des textes à apprendre par cœur).</p>
+        <h3>Genre et registre : deux choses différentes</h3>
+        <p>Le <b>genre</b> dit quelle sorte de texte on lit, d'après son contenu et sa forme : un conte, une fable, un roman policier, une pièce de théâtre, un poème. Le <b>registre</b> dit l'impression que le texte laisse au lecteur : il fait rire (comique), il émeut (pathétique), il tient en haleine (dramatique), il montre un héros écrasé par le destin (tragique)… Une même pièce de théâtre peut être comique ou tragique.</p>
+        <h3>Les exercices</h3>
+        <ul>
+          <li><b>Lire</b> : le texte s'affiche à gauche ; la voix peut le lire. Les questions changent à chaque partie et deviennent plus difficiles au fil de la partie.</li>
+          <li><b>Écrire</b> : on choisit la suite qui ressemble le plus au modèle (même temps, même personne, même ton), on remet les étapes d'une histoire dans l'ordre, on choisit le bon mot de liaison. Chaque choix est corrigé et expliqué.</li>
+          <li><b>Réciter</b> : 👂 j'écoute le texte, 🗣 je le répète ligne par ligne au micro, puis 🎤 je le récite tout seul. Si je me trompe, la voix m'arrête, me redit la bonne ligne, et je la répète. La reconnaissance vocale demande <b>Chrome</b> (ou Safari sur iPhone et iPad) et l'autorisation du micro ; rien n'est enregistré.</li>
+          <li><b>Les quiz de cours</b> : à la fin de la partie Lire, 10 questions de cours (genres, registres, figures de style…), tirées d'une banque fixe, pour finir par les savoir par cœur.</li>
+          <li><b>Les écrivains</b> (bouton 🎬) : chaque écrivain raconte sa vie, en images ; puis quelques questions sur le diaporama.</li>
+        </ul>
+        <p>Une partie compte 10 questions (12 pour un bilan). En cas d'erreur, on a droit à un deuxième essai ; après deux erreurs, la bonne réponse s'affiche. Le score compte les réponses trouvées du premier coup.</p>
+        <h3>Le bandeau du haut</h3>
+        <ul>
+          <li>← revenir à la page précédente (ou fermer la fenêtre ouverte) · 🏠 retour à l'accueil · barres : volume de la voix (le bouton 🔊 sous l'ardoise fait lire la question) · ⛶ plein écran</li>
+          <li>📖 les trois fiches aide-mémoire (lire ; écrire ; réciter), à relire à tout moment · 🎨 l'ambiance (les couleurs du site)</li>
+          <li>ℹ️ cette aide · ✉️ le contact · 👤 mon compte · 🚪 quitter la session (fin de la partie et déconnexion, pour laisser la place à un autre joueur)</li>
+        </ul>
+        <h3>Le compte</h3>
+        <p>Le compte n'est pas obligatoire pour jouer, mais il garde les scores. Il est commun avec MNEMORTHO, MNEMOGRAM, MNEMOMATHS, MNEMOSCIENCES et MNEMART : la même adresse e-mail et le même mot de passe servent pour les six sites. Un compte d'enfant est créé par un adulte. La fiche du compte contient :</p>
+        <ul>
+          <li><b>le joueur</b> : prénom, nom et, si l'on veut, une photo ;</li>
+          <li><b>des proches</b>, facultatifs (papa, maman, papi, mamie…) : lien, prénom, photo et adresse e-mail ;</li>
+          <li><b>l'option « Les sorciers encouragent le joueur »</b>, plutôt réservée aux enfants : quatre sorciers apparaissent après chaque réponse, et les prénoms servent à personnaliser leurs encouragements (« Joseph, tu lis comme un vrai lecteur ! », « Ton papa Marc sera fier de toi ! ») ; décochée, seule l'explication s'affiche ;</li>
+          <li><b>l'option « Envoyer les résultats par e-mail »</b> : elle permet d'envoyer aux proches les scores (la liste des dernières parties) ou le bilan de progression (le résumé), par Gmail ou par la messagerie de l'appareil ; le message s'ouvre déjà écrit, il ne reste qu'à cliquer sur « Envoyer ».</li>
+        </ul>
+        <h3>Les scores et le bilan</h3>
+        <p>Dans 👤 Mon compte : la liste des derniers scores (chacun peut être effacé avec ✕) et le <b>bilan de progression</b>, un petit diplôme qui montre la réussite à chaque exercice, les notions bien connues et celles à revoir ; il s'imprime ou s'enregistre en PDF.</p>
+        <h3>Mes données</h3>
+        <p>En bas de Mon compte, la rubrique « Mes données » permet d'effacer soi-même tous ses scores, toutes ses données MNEMOTEXTES, ou de supprimer son compte (pour MNEMOTEXTES, MNEMORTHO, MNEMOGRAM, MNEMOMATHS, MNEMOSCIENCES et MNEMART).</p>
+        <h3>Installer MNEMOTEXTES comme une application</h3>
+        <p>Sur iPhone : dans Safari, bouton Partager, puis « Sur l'écran d'accueil ». Sur ordinateur, dans Chrome : l'icône d'installation à droite de la barre d'adresse.</p>
+      </div>
+    </div>
+
+    <!-- v11 : bilan de progression (diplôme imprimable / PDF), comme dans Mnemart -->
+    <div id="report-overlay" class="report-overlay hidden">
+      <div class="report-toolbar no-print">
+        <button type="button" id="report-print" class="primary-button">Imprimer / Enregistrer en PDF</button>
+        <button type="button" id="report-close" class="secondary-button">Fermer</button>
+      </div>
+      <div id="report-sheet" class="report-sheet"></div>
+      <div id="report-send" class="report-send no-print"></div>
+    </div>
+
+    <script defer src="app.js?v=1"></script>
+  </body>
+</html>
