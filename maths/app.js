@@ -1,4 +1,4 @@
-/* MNEMOMATHS v45 — app.js (assemblé) */
+/* MNEMOMATHS v46 — app.js (assemblé) */
 /* ============================================================
    MNEMOMATHS — programme de l'application
    Les mathématiques à travers la mémoire, du CE1 à la 3e.
@@ -62,8 +62,9 @@
    v43 : métier d'architecte : la photo de la Maison carrée montre maintenant tout le temple (avant, un détail des colonnes)
    v44 : « Le métier d'architecte » devient un prolongement : une case noire comme les savants, avec « Répondre au questionnaire » (ce n'est plus un exercice numéroté) ; question « De quel solide l'architecte s'est-il inspiré ? » ; nouvelles photos (Parthénon, trulli, maisons-cubes de Rotterdam à la place de la Grande Arche), la coupole de Florence de Brunelleschi ; le quiz de culture s'appelle « savants, métiers, œuvres d'art… » et reprend aussi les questions des prolongements
    v45 : nouveau prolongement en géométrie CE, après « Se repérer sur un quadrillage » : « La bataille navale : un jeu de repérage » (histoire et règles, puis à l'eau / touché / coulé sur une grille) ; sur les boutons de l'accueil, en petit : combien de fois l'exercice a été fait et la moyenne (avec un compte)
+   v46 : nouveau prolongement en grandeurs et mesures CE, avant le film sur Huygens : « Lire l'heure avant les horloges » (cadran solaire, clepsydre, bougie graduée, sablier ; photos Wikimedia Commons, un cadran solaire dessiné dont on lit l'heure d'après l'ombre, une bougie qui fond)
 */
-const APP_VERSION = 'v45';
+const APP_VERSION = 'v46';
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
    v6 : les exercices et les quiz de cours du 6e – 5e (relatifs, calcul littéral, π, statistiques, probabilités, symétrie centrale…).
@@ -642,6 +643,8 @@ const PARCOURS = {
   grandeurs: [
     { jeu: 'ce-heure', gen: 'heure', titre: 'Lire l\'heure', classes: ['ce'],
       consigne: `Regarde l'horloge et choisis l'heure qu'elle indique. La <strong>petite aiguille</strong> montre les heures, la <strong>grande aiguille</strong> montre les minutes. On commence par les heures et les demi-heures, puis les quarts d'heure, puis les minutes. ${regle}` },
+    { jeu: 'ce-temps-ancien', gen: 'tempsAncien', prolongement: true, avantSavant: true, quizCulture: 'prol-temps', icone: '⏳', vignette: 'Cadran solaire (Herrlisheim-près-Colmar).jpg', titre: 'Lire l\'heure avant les horloges : cadran solaire, clepsydre, bougie, sablier', classes: ['ce'],
+      consigne: `Avant les horloges et les montres, comment savait-on l'heure ? Il y a plus de 3 000 ans, les Égyptiens regardaient l'<strong>ombre d'un bâton</strong> : c'est le <strong>cadran solaire</strong>. La nuit, on utilisait la <strong>clepsydre</strong>, une horloge à eau : l'eau s'écoule par un petit trou, toujours à la même vitesse. Au Moyen Âge, on brûlait aussi des <strong>bougies graduées</strong>, et on retournait des <strong>sabliers</strong>. Puis, en 1656, Christiaan Huygens a inventé l'horloge à pendule. ${regle}` },
     { jeu: 'ce-durees', gen: 'durees', titre: 'Les durées et le calendrier', classes: ['ce'],
       consigne: `Combien de minutes dans une heure ? À quelle heure finit le film ? Quel jour serons-nous dans trois jours ? Pour écrire une heure, tape par exemple <strong>15 h 45</strong> (la touche « h » est sur le clavier). ${regle}` },
     { jeu: 'ce-long', gen: 'long', titre: 'Les longueurs', classes: ['ce'],
@@ -3411,6 +3414,108 @@ GEN.bataille = (p) => {
   return { enonce: `Voici la grille de l'adversaire, avec ses bateaux en bleu. 💥 = déjà touché. On tire en <strong>${nom}</strong> (🎯). Que répond l'adversaire ?`,
     voix: `Voici la grille de l'adversaire, avec ses bateaux en bleu. On tire en ${nom}. Que répond l'adversaire ?`,
     figure: figQuadrillage(BN_N, BN_N, cases, { reperes: true, icones }), choix: BN_REPONSES, bonne: sorte, rep: BN_REPONSES.find((x) => x.v === sorte).html.replace(/^\S+ /, ''), notion, explication: expl };
+};
+/* ============================================================
+   PROLONGEMENT (CE) : LIRE L'HEURE AVANT LES HORLOGES — 8 déc. 2026, idée de Stéphane
+   Après « Lire l'heure », avant le film sur Christiaan Huygens (l'horloge à pendule vient après) :
+   le cadran solaire, la clepsydre (horloge à eau), la bougie graduée, le sablier. De vraies photos (Wikimedia Commons),
+   et deux dessins pour comprendre le fonctionnement : l'ombre du cadran solaire, la bougie qui fond.
+   ============================================================ */
+const TA_NOMS = { cadran: 'Un cadran solaire', clepsydre: 'Une clepsydre (horloge à eau)', bougie: 'Une bougie graduée', sablier: 'Un sablier' };
+const TA_PHOTOS = [
+  { f: 'Cadran solaire (Herrlisheim-près-Colmar).jpg', nom: 'Sur le mur d\'une maison, en Alsace', r: 'cadran',
+    e: 'C\'est un <strong>cadran solaire</strong>. L\'ombre de la tige tourne avec le soleil et se pose sur les traits des heures.' },
+  { f: 'Sundial in Peony Garden - Longwood Gardens - DSC01015.JPG', nom: 'Dans un jardin', r: 'cadran',
+    e: 'C\'est un <strong>cadran solaire</strong> posé à plat. Le triangle de métal fait une ombre qui tourne au cours de la journée.' },
+  { f: 'Tower of the Winds Athen.jpg', nom: 'La tour des Vents, à Athènes, il y a plus de 2 000 ans', r: 'clepsydre', question: 'Sur ses murs, il y avait des cadrans solaires. Et la nuit, ou quand il y avait des nuages, quel instrument donnait l\'heure à l\'intérieur ?',
+    e: 'À l\'intérieur, une <strong>clepsydre</strong>, une horloge à eau, donnait l\'heure quand le soleil ne brillait pas. Sur les murs, huit cadrans solaires servaient pendant la journée.' },
+  { f: 'AGMA Clepsydre.jpg', nom: 'Deux vases de terre cuite, retrouvés à Athènes', r: 'clepsydre',
+    e: 'C\'est une <strong>clepsydre</strong>. Le vase du haut se vide par un petit trou dans celui du bas. Au tribunal, à Athènes, elle mesurait le temps de parole : quand le vase était vide, l\'orateur devait se taire.' },
+  { f: 'Kerzenuhr.jpg', nom: 'Une bougie dans son support', r: 'bougie',
+    e: 'C\'est une <strong>bougie graduée</strong>. Elle brûle toujours à la même vitesse : chaque trait qui fond, c\'est une heure qui passe. On s\'en servait au Moyen Âge, même la nuit.' },
+  { f: 'Wooden hourglass 3.jpg', nom: 'Deux ampoules de verre', r: 'sablier',
+    e: 'C\'est un <strong>sablier</strong>. Le sable passe par un trou étroit, toujours à la même vitesse. Quand tout est tombé, on le retourne : il mesure encore la même durée.' },
+  { f: 'Ambrogio Lorenzetti 003-detail-Temperance.jpg', nom: 'Une peinture d\'Ambrogio Lorenzetti, à Sienne, en 1338', r: 'sablier', question: 'Que tient cette femme dans sa main ?',
+    e: 'Elle tient un <strong>sablier</strong>. C\'est l\'une des plus anciennes images de sablier : il est apparu en Europe au Moyen Âge.' },
+];
+const TA_QUESTIONS = [
+  { q: 'Quel est le plus ancien instrument pour connaître l\'heure ?', r: 'le cadran solaire', f: ['la montre', 'le sablier'], e: 'Il y a plus de 3 000 ans, les Égyptiens lisaient déjà l\'heure grâce à l\'ombre d\'un bâton : c\'est le <strong>cadran solaire</strong>.' },
+  { q: 'Comment marche un cadran solaire ?', r: 'l\'ombre d\'une tige tourne avec le soleil', f: ['un ressort fait tourner une aiguille', 'du sable coule dans un trou'], e: 'Le soleil se déplace dans le ciel ; l\'<strong>ombre de la tige</strong> tourne avec lui et se pose sur les traits des heures.' },
+  { q: 'À quelle heure l\'ombre du cadran solaire est-elle la plus courte ?', r: 'à midi', f: ['le matin', 'le soir'], e: 'À <strong>midi</strong>, le soleil est le plus haut dans le ciel : l\'ombre est la plus courte.' },
+  { q: 'Pourquoi le cadran solaire ne sert-il à rien la nuit ?', r: 'sans soleil, il n\'y a pas d\'ombre', f: ['il a besoin de pluie', 'il faut le retourner'], e: 'Le cadran solaire lit l\'ombre du soleil : la nuit, ou quand il y a de gros nuages, <strong>il n\'y a pas d\'ombre</strong>.' },
+  { q: 'Avec quoi les Égyptiens et les Grecs mesuraient-ils le temps la nuit ?', r: 'une clepsydre, une horloge à eau', f: ['un cadran solaire', 'une montre'], e: 'La <strong>clepsydre</strong> marche de jour comme de nuit : l\'eau s\'écoule par un petit trou, toujours à la même vitesse.' },
+  { q: 'Dans une clepsydre, comment sait-on combien de temps a passé ?', r: 'on regarde le niveau de l\'eau', f: ['on écoute le bruit de l\'eau', 'on regarde la couleur de l\'eau'], e: 'Le <strong>niveau de l\'eau</strong> baisse régulièrement ; des traits sur la paroi indiquent les heures.' },
+  { q: 'À Athènes, au tribunal, à quoi servait la clepsydre ?', r: 'à limiter le temps de parole', f: ['à arroser les plantes', 'à donner à boire aux juges'], e: 'Chaque orateur parlait <strong>pendant que l\'eau coulait</strong> : quand le vase était vide, il devait se taire.' },
+  { q: 'Comment marche une bougie graduée ?', r: 'elle brûle toujours à la même vitesse', f: ['elle change de couleur chaque heure', 'elle s\'éteint toute seule à midi'], e: 'Elle fond <strong>toujours à la même vitesse</strong> : chaque trait qui disparaît, c\'est une heure qui passe.' },
+  { q: 'Que fait-on quand tout le sable du sablier est tombé ?', r: 'on le retourne', f: ['on rajoute du sable', 'on le jette'], e: 'On le <strong>retourne</strong> : le sable recommence à couler, et le sablier mesure encore la même durée.' },
+  { q: 'Sur les bateaux, à quoi servait le sablier ?', r: 'à mesurer les tours de garde des marins', f: ['à lester le bateau', 'à trouver le nord'], e: 'Sur les navires, on retournait le sablier à chaque fois qu\'il était vide, pour compter le temps des <strong>tours de garde</strong>.' },
+  { q: 'Quelle invention, en 1656, a rendu les horloges bien plus précises ?', r: 'l\'horloge à pendule de Huygens', f: ['le sablier', 'la bougie graduée'], e: 'En 1656, Christiaan Huygens invente l\'<strong>horloge à pendule</strong> : elle se trompe de moins d\'une minute par jour. Tu le découvriras dans le film juste après.' },
+];
+QUIZ['prol-temps'] = TA_QUESTIONS;
+NOTION_QUIZ['prol-temps'] = 'Lire l\'heure avant les horloges';
+const taPhoto = (f, l) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f.replace(/ /g, '_'))}?width=${l}`;
+const taFigure = (f, nom) => `<figure class="archi-photo"><img src="${taPhoto(f, 640)}" alt="${esc(nom)}" /><figcaption><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.replace(/ /g, '_'))}" target="_blank" rel="noopener">photo Wikimedia Commons</a></figcaption></figure>`;
+
+/* le cadran solaire vu d'en haut (simplifié : les heures sont également espacées) ; l'ombre montre l'heure h */
+function figCadranSolaire(h) {
+  const cx = 200, cy = 200, R = 165, ang = (k) => Math.PI - ((k - 6) / 12) * Math.PI;   /* 6 h à gauche, midi en haut, 18 h à droite */
+  let s = `<path d="M ${cx - R} ${cy} A ${R} ${R} 0 0 1 ${cx + R} ${cy} Z" fill="rgba(244,241,230,.08)" stroke="${CRAIE}" stroke-width="3"/>`;
+  for (let k = 6; k <= 18; k += 1) {
+    const a = ang(k), x1 = cx + 30 * Math.cos(a), y1 = cy - 30 * Math.sin(a), x2 = cx + (R - 4) * Math.cos(a), y2 = cy - (R - 4) * Math.sin(a);
+    s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="rgba(244,241,230,.45)" stroke-width="1.5"/>`;
+    s += txt(cx + (R + 18) * Math.cos(a), cy - (R + 18) * Math.sin(a) + 2, k, { taille: 15, gras: true, c: JAUNE });
+  }
+  /* l'ombre : un triangle sombre le long de la ligne de l'heure h ; le soleil est de l'autre côté */
+  const a = ang(h), L = R - 12, px = cx + L * Math.cos(a), py = cy - L * Math.sin(a), nx = -Math.sin(a) * 9, ny = -Math.cos(a) * 9;
+  s += `<polygon points="${cx + nx},${cy + ny} ${cx - nx},${cy - ny} ${px},${py}" fill="#0b1712" fill-opacity=".85" stroke="#000" stroke-width="1"/>`;
+  s += `<rect x="${cx - 9}" y="${cy - 9}" width="18" height="18" rx="3" fill="${ROSE}"/>`;
+  const sa = a + Math.PI, sx = cx + 120 * Math.cos(sa), sy = Math.min(cy + 40, cy - 120 * Math.sin(sa));
+  s += txt(Math.max(22, Math.min(378, sx)), Math.max(30, sy), '☀️', { taille: 30 });
+  return svgArdoise(400, 260, s, 'Un cadran solaire vu d\'en haut');
+}
+/* la bougie graduée : n traits (une heure chacun), dont « fondu » ont déjà disparu */
+function figBougie(n, fondu) {
+  const x = 165, w = 70, h1 = 26, base = 300, haut = base - n * h1, top = haut + fondu * h1;
+  let s = `<rect x="${x}" y="${haut}" width="${w}" height="${fondu * h1}" fill="none" stroke="rgba(244,241,230,.35)" stroke-width="2" stroke-dasharray="6 5"/>`;
+  s += `<rect x="${x}" y="${top}" width="${w}" height="${base - top}" fill="#f6efd9" stroke="${CRAIE}" stroke-width="2"/>`;
+  for (let k = 1; k < n; k += 1) {
+    const y = haut + k * h1;
+    s += y > top ? `<line x1="${x}" y1="${y}" x2="${x + w}" y2="${y}" stroke="#c0392b" stroke-width="2.5"/>` : `<line x1="${x}" y1="${y}" x2="${x + w}" y2="${y}" stroke="#ff7a6b" stroke-width="2" stroke-dasharray="5 4" opacity=".8"/>`;   /* les traits déjà fondus, en pointillés : on compte les morceaux */
+  }
+  s += `<line x1="${x + w / 2}" y1="${top}" x2="${x + w / 2}" y2="${top - 12}" stroke="#333" stroke-width="3"/>`;
+  s += `<path d="M ${x + w / 2} ${top - 44} C ${x + w / 2 + 14} ${top - 26}, ${x + w / 2 + 10} ${top - 12}, ${x + w / 2} ${top - 12} C ${x + w / 2 - 10} ${top - 12}, ${x + w / 2 - 14} ${top - 26}, ${x + w / 2} ${top - 44} Z" fill="#ffb02e" stroke="#ff7a00" stroke-width="2"/>`;
+  s += `<rect x="${x - 25}" y="${base}" width="${w + 50}" height="14" rx="4" fill="#8a6a2f"/>`;
+  s += txt(x + w + 70, haut + 12, 'au début', { taille: 13, c: CRAIE });
+  s += `<line x1="${x + w + 8}" y1="${haut}" x2="${x + w + 32}" y2="${haut}" stroke="${CRAIE}" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+  return svgArdoise(400, base + 30, s, 'Une bougie graduée');
+}
+GEN.tempsAncien = (p) => {
+  const notion = 'Lire l\'heure avant les horloges';
+  const r = Math.random();
+  if (r < 0.3) {
+    /* l'heure du cadran solaire */
+    const h = rnd(7, 17), opts = new Set([h]);
+    while (opts.size < 3) { const x = h + pick([-2, -1, 1, 2]); if (x >= 6 && x <= 18) opts.add(x); }
+    return { enonce: 'Voici un cadran solaire vu d\'en haut. L\'ombre de la tige (en noir) montre l\'heure. Quelle heure est-il ?',
+      figure: figCadranSolaire(h), choix: shuffle([...opts]).map((x) => ({ v: String(x), html: `${x} h` })), bonne: String(h), rep: `${h} heures`, notion,
+      explication: `L'ombre se pose sur le trait du <strong>${h}</strong> : il est <strong>${h} h</strong>. Le soleil est de l'autre côté : ${h < 12 ? 'le matin, il est à l\'est, et l\'ombre part vers l\'ouest' : h > 12 ? 'l\'après-midi, il est à l\'ouest, et l\'ombre part vers l\'est' : 'à midi, il est au sud, et l\'ombre, la plus courte de la journée, part vers le nord'}.` };
+  }
+  if (r < 0.5) {
+    /* la bougie graduée */
+    const n = rnd(6, 8), fondu = rnd(1, n - 2), debut = pick([18, 19, 20]);
+    const opts = new Set([fondu]); while (opts.size < 3) { const x = fondu + pick([-1, 1, 2]); if (x >= 1 && x < n) opts.add(x); }
+    return { enonce: `Une bougie graduée a été allumée à <strong>${debut} h</strong>. Entre deux traits rouges, il y a une heure. Combien d'heures se sont écoulées ?`,
+      voix: `Une bougie graduée a été allumée à ${debut} heures. Entre deux traits rouges, il y a une heure. Combien d'heures se sont écoulées ?`,
+      figure: figBougie(n, fondu), choix: shuffle([...opts]).map((x) => ({ v: String(x), html: `${x} heure${x > 1 ? 's' : ''}` })), bonne: String(fondu), rep: `${fondu} heure${fondu > 1 ? 's' : ''}`, notion,
+      explication: `La partie en pointillés a fondu : elle compte <strong>${fondu}</strong> morceau${fondu > 1 ? 'x' : ''} entre deux traits, donc ${fondu} heure${fondu > 1 ? 's' : ''}. Il est ${debut} h + ${fondu} h = ${debut + fondu < 24 ? `<strong>${debut + fondu} h</strong>` : debut + fondu === 24 ? '24 h, c\'est-à-dire <strong>minuit</strong>' : `${debut + fondu} h, c'est-à-dire <strong>${debut + fondu - 24} h du matin</strong>`}.` };
+  }
+  if (r < 0.8) {
+    const P = pick(TA_PHOTOS), Q = P.question || 'Quel est cet instrument pour mesurer le temps ?';
+    return { enonce: `${P.nom}.<br>${Q}`, voix: `${P.nom}. ${Q}`, figure: taFigure(P.f, P.nom),
+      choix: shuffle(Object.entries(TA_NOMS)).map(([v, html]) => ({ v, html })), bonne: P.r, rep: TA_NOMS[P.r].toLowerCase(), notion, explication: P.e };
+  }
+  const Q = pick(TA_QUESTIONS);
+  return { enonce: Q.q, choix: shuffle([Q.r, ...Q.f]).map((x) => ({ v: x, html: capitalize(x) })), bonne: Q.r, rep: Q.r, notion, explication: Q.e };
 };
 
 /* --- Les quiz de cours du 6e – 5e (même principe que ceux du CE et du CM) --- */
@@ -7448,7 +7553,7 @@ function diapoEntreeParcours(sav) {
     const cle = `sav-${s.id}`;
     QUIZ[cle] = s.questions;
     NOTION_QUIZ[cle] = `Diaporama : ${s.nom}`;
-    let j = k + 1; while (L[j] && L[j].savant) j += 1;   /* deux savants après le même exercice : dans l'ordre de la liste */
+    let j = k + 1; while (L[j] && (L[j].savant || L[j].avantSavant)) j += 1;   /* 8 déc. 2026 : un prolongement marqué « avantSavant » reste avant le film */   /* deux savants après le même exercice : dans l'ordre de la liste */
     L.splice(j, 0, {
       jeu: `${L[k].classes[0]}-sav-${s.id}`, savant: s.id, quiz: cle, n: s.questions.length, classes: L[k].classes.slice(),
       titre: s.titre || s.nom,
