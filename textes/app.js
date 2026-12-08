@@ -1,4 +1,4 @@
-/* MNEMOTEXTES v5 — app.js (assemblé) */
+/* MNEMOTEXTES v6 — app.js (assemblé) */
 /* ============================================================
    MNEMOTEXTES — programme de l'application
    Lire, écrire et dire des textes, du CE1 à la 3e (8 déc. 2026, projet de Stéphane).
@@ -22,8 +22,13 @@
         avec une illustration ; la voix lit le texte, puis toutes les questions portent sur lui ; la fois suivante, un autre texte.
    v5 : ÉCRIRE, un exercice = un texte modèle (les mêmes quatre pavés et les mêmes textes que Lire) : remettre un passage
         dans l'ordre, retrouver le mot de liaison ou la rime effacés, choisir la phrase qui imite le mieux l'auteur.
+   v6 : des textes d'auteurs seulement (Perrault, Colette, Molière, Hugo, Fabre, Verne, Labiche, Ségur, Daudet…) ;
+        deux nouveaux genres, la LETTRE et la BANDE DESSINÉE (Benjamin Rabier, Töpffer) ; le texte en plein tableau,
+        lignes numérotées, la question dans la marge ; une question pour citer une ligne ; « Quels mots montrent que ce
+        texte fait partie du genre des contes ? » ; à la fin, un bilan (notions en jaune), la présentation orale
+        enregistrée et comparée au bilan, et la suite du texte.
 */
-const APP_VERSION = 'v5';
+const APP_VERSION = 'v6';
 
 
 const $ = (id) => document.getElementById(id);
@@ -576,7 +581,8 @@ const CLASSES = [
   { id: '43', nom: '4e – 3e', cycle: 'cycle 4' },
 ];
 const PARTIES = ['lire', 'ecrire', 'dire'];
-const GENRES_LECTURE_TITRES = { recit: 'Lire un récit : contes, aventures, enquêtes…', poesie: 'Lire un poème', theatre: 'Lire une scène de théâtre', doc: 'Lire un documentaire' };
+const GENRES_LECTURE_TITRES = { recit: 'Lire un récit : contes, aventures, souvenirs…', poesie: 'Lire un poème', theatre: 'Lire une scène de théâtre', lettre: 'Lire une lettre', bd: 'Lire une bande dessinée', doc: 'Lire un documentaire' };
+const GENRES_6 = ['recit', 'poesie', 'theatre', 'lettre', 'bd', 'doc'];   /* v6 : la lettre et la BD, à tous les niveaux */
 const PARTIES_NOM = { lire: 'Lire et comprendre', ecrire: 'Écrire à la manière du modèle', dire: 'Dire et réciter' };
 const regle = '<strong>Si tu te trompes, tu as droit à un deuxième essai.</strong> Chaque bonne réponse du premier coup vaut 1 point.';
 const NIV = { ce: 'CE', cm: 'CM', 65: '6e – 5e', 43: '4e – 3e' };
@@ -588,18 +594,18 @@ const PARCOURS = {
   /* v4 (8 déc. 2026, demande de Stéphane) : un exercice = un texte. Quatre pavés par niveau (récits, poèmes, théâtre,
      documentaires) ; à chaque partie, un autre texte du pavé (t-lectures.js), lu par la voix, puis des questions sur lui seul. */
   lire: CLASSES.flatMap((C) => [
-    ...['recit', 'poesie', 'theatre', 'doc'].map((g) => ({
-      jeu: `${C.id}-${{ recit: 'recits', poesie: 'poemes', theatre: 'theatre', doc: 'docs' }[g]}`, lecture: g, niv: C.id, classes: [C.id],
+    ...GENRES_6.map((g) => ({
+      jeu: `${C.id}-${{ recit: 'recits', poesie: 'poemes', theatre: 'theatre', lettre: 'lettres', bd: 'bd', doc: 'docs' }[g]}`, lecture: g, niv: C.id, classes: [C.id],
       titre: `${GENRES_LECTURE_TITRES[g]}`,
-      consigne: `<strong>Un texte, rien qu'un texte.</strong> La voix lit d'abord le texte : suis-le des yeux, et regarde l'illustration. Ensuite viennent les questions, toutes sur ce texte. Tu peux le relire, ou le réécouter avec le bouton 🔊, autant que tu veux. La prochaine fois, ce sera un autre texte. ${regle}`,
+      consigne: `<strong>Un texte, rien qu'un texte.</strong> La voix lit d'abord le texte : suis-le des yeux. Les lignes sont numérotées : tu en auras besoin pour citer le texte. Les questions sont dans la marge, toutes sur ce texte. À la fin, un petit bilan te présente le texte, et tu le présentes à ton tour, au micro. La prochaine fois, ce sera un autre texte. ${regle}`,
     })),
     { jeu: `${C.id}-quiz-lire`, quiz: `${C.id}-lire`, n: 10, titre: C.id === 'ce' ? 'Quiz de cours : lire' : `Quiz de cours : lire (${C.nom})`, classes: [C.id], quizCours: true,
       consigne: '<strong>Quiz de cours</strong> : les mots à connaître pour parler des textes (genres, registres, vers, strophe, réplique, didascalie…). Ce sont toujours les mêmes questions : à la fin, tu les sauras par cœur.' },
   ]),
   /* v5 (8 déc. 2026) : écrire, un exercice = un texte modèle (les mêmes textes que pour Lire), voir t-ecrire-modele.js */
-  ecrire: CLASSES.flatMap((C) => ['recit', 'poesie', 'theatre', 'doc'].map((g) => ({
+  ecrire: CLASSES.flatMap((C) => GENRES_6.map((g) => ({
     jeu: `${C.id}-ecrire-${g}`, lecture: g, ecriture: true, niv: C.id, classes: [C.id],
-    titre: { recit: 'Écrire un récit à la manière du modèle', poesie: 'Écrire un poème à la manière du modèle', theatre: 'Écrire une scène de théâtre à la manière du modèle', doc: 'Écrire un documentaire à la manière du modèle' }[g],
+    titre: { recit: 'Écrire un récit à la manière du modèle', poesie: 'Écrire un poème à la manière du modèle', theatre: 'Écrire une scène de théâtre à la manière du modèle', lettre: 'Écrire une lettre à la manière du modèle', bd: 'Écrire une bande dessinée à la manière du modèle', doc: 'Écrire un documentaire à la manière du modèle' }[g],
     consigne: `<strong>Un modèle, rien qu'un modèle.</strong> La voix lit d'abord le texte modèle. Ensuite, tous les exercices portent sur lui : remettre un passage dans l'ordre, retrouver un mot effacé, et choisir la phrase qui imite le mieux l'auteur (même temps, même personne, même ton). La prochaine fois, ce sera un autre modèle. ${regle}`,
   }))),
   dire: [
@@ -1632,7 +1638,7 @@ Vienne la nuit sonne l'heure
 Les jours s'en vont je demeure` },
 };
 /* ============================================================
-   MNEMOTEXTES v4 — LIRE : UN EXERCICE = UN TEXTE (demande de Stéphane, 8 déc. 2026)
+   MNEMOTEXTES v4 (données reprises en v6) — LIRE : UN EXERCICE = UN TEXTE (demande de Stéphane, 8 déc. 2026)
    À chaque niveau, quatre pavés : les récits, les poèmes, le théâtre, les documentaires.
    Quand l'élève ouvre un pavé, l'application choisit UN texte (un autre à chaque fois), l'affiche avec une
    illustration, la voix le lit, puis viennent les questions sur ce texte seulement.
@@ -1644,6 +1650,8 @@ const GENRES_LECTURE = {
   recit: { nom: 'Les récits', titre: 'Lire un récit', icone: '📖' },
   poesie: { nom: 'Les poèmes', titre: 'Lire un poème', icone: '🪶' },
   theatre: { nom: 'Le théâtre', titre: 'Lire une scène de théâtre', icone: '🎭' },
+  lettre: { nom: 'Les lettres', titre: 'Lire une lettre', icone: '✉️' },
+  bd: { nom: 'Les bandes dessinées', titre: 'Lire une bande dessinée', icone: '💬' },
   doc: { nom: 'Les documentaires', titre: 'Lire un documentaire', icone: '🔎' },
 };
 /* reprendre un texte déjà écrit (TEXTES, RECITATIONS), en lui ajoutant une image et des questions */
@@ -1655,7 +1663,8 @@ const lxRecit = (id, plus = {}) => {
 };
 const SCENE = (lignes) => lignes.trim().split('\n').map((l) => l.trim()).join('\n');
 
-const LECTURES = {
+/* v6 : ces anciennes lectures ne sont plus proposées telles quelles ; t-corpus.js en reprend certaines (avec leurs questions) */
+const LECTURES_V5 = {
   /* =================================== CE1 – CE2 =================================== */
   ce: {
     recit: [
@@ -2145,58 +2154,6 @@ Ces travaux ont rendu Paris plus sain et plus beau. Mais ils ont aussi chassé l
   },
 };
 
-/* ------------------------------------------------------------
-   LE TEXTE DE LA PARTIE : choisi parmi ceux du pavé, en évitant ceux déjà lus (mémoire de l'appareil)
-   ------------------------------------------------------------ */
-const lxId = (T) => T.id || T.titre;
-function lxChoisit(niv, genre, quoi = 'lu') {
-  const L = LECTURES[niv][genre], cle = `mnemotextes-${quoi}-${niv}-${genre}`;
-  let lus = []; try { lus = JSON.parse(localStorage.getItem(cle) || '[]'); } catch (e) {}
-  lus = lus.filter((id) => L.some((T) => lxId(T) === id));
-  const jamais = L.filter((T) => !lus.includes(lxId(T)));
-  const T = jamais.length ? pick(jamais) : L.find((T) => lxId(T) === lus[0]);   /* sinon le plus anciennement lu */
-  lus = lus.filter((id) => id !== lxId(T)).concat(lxId(T));
-  try { localStorage.setItem(cle, JSON.stringify(lus)); } catch (e) {}
-  return T;
-}
-/* le texte, tel qu'on l'affiche sur le tableau (avec son illustration) */
-function lxBloc(T) {
-  const ligne = (l) => {
-    if (!l.trim()) return '<span class="tx-blanc"></span>';
-    if (T.theatre) {
-      const m = l.match(/^([A-ZÀÂÉÈÊÎÔÛÇ' .]+?)(,\s*<em>.*?<\/em>)?\.\s—\s(.*)$/);
-      if (m) return `<span class="tx-replique"><span class="tx-perso">${m[1]}</span>${m[2] || ''}. — ${m[3].replace(/ \/ /g, '<br><span class="tx-retrait"></span>')}</span>`;
-      return `<span class="tx-didasc">${l}</span>`;
-    }
-    return T.vers ? `<span class="tx-vers">${l}</span>` : `<span class="tx-par">${l}</span>`;
-  };
-  const illu = T.img ? `<figure class="tx-illu"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(T.img)}?width=500" alt="" loading="lazy" onerror="this.closest('figure').remove()" /><figcaption>${T.leg || ''}</figcaption></figure>` : '';
-  const genre = T.theatre ? ' tx-theatre' : T.vers ? ' tx-poeme' : '';
-  return `<div class="tx-texte tx-lecture${genre}">${illu}<p class="tx-titre">${T.titre}</p><div class="tx-corps">${T.texte.split('\n').map(ligne).join('')}</div><p class="tx-source">${T.source}</p><button type="button" class="tx-ecoute" onclick="lxEcoute()">🔊 Écouter le texte</button></div>`;
-}
-/* ce que dit la voix : le texte sans balises, sans les noms en majuscules criés, et sans les barres de vers */
-function lxVoix(T) {
-  return T.texte.split('\n').filter((l) => l.trim()).map((l) => {
-    let s = l.replace(/<[^>]+>/g, '').replace(/ \/ /g, ' ');
-    if (T.theatre) s = s.replace(/^([A-ZÀÂÉÈÊÎÔÛÇ' .]+?)(,[^.]*)?\.\s—\s/, (x, nom) => `${nom.toLowerCase().replace(/(^|\s)\S/g, (c) => c.toUpperCase())} : `);
-    return /[.!?:;…»,]$/.test(s.trim()) ? s : `${s},`;
-  }).join(' ');
-}
-let LX_TEXTE = null;
-function lxEcoute() { if (LX_TEXTE) speak(`${LX_TEXTE.titre}. ${lxVoix(LX_TEXTE)}`, 'femme', 'phrase'); }
-/* les questions de la partie : toutes sur le même texte */
-function questionsLecture(e) {
-  const T = lxChoisit(e.niv, e.lecture);
-  LX_TEXTE = T;
-  e.titreComplet = `${(e.titreBase || (e.titreBase = e.titreComplet || e.titre))} — « ${T.titre.replace(/<[^>]+>/g, '')} »`;
-  const bloc = lxBloc(T);
-  return T.q.map(([q, r, f, ex], k) => ({
-    enonce: `${bloc}<p class="tx-question">${q}</p>`,
-    voix: k === 0 ? `${T.titre}. ${lxVoix(T)}. Première question : ${q}` : q,
-    choix: shuffle([r, ...f]).map((v) => ({ v, html: v })), bonne: r, rep: r,
-    explication: ex, notion: GENRES_LECTURE[e.lecture].titre, court: q,
-  }));
-}
 /* ============================================================
    MNEMOTEXTES v5 — ÉCRIRE À LA MANIÈRE DU MODÈLE : UN EXERCICE = UN TEXTE MODÈLE (demande de Stéphane, 8 déc. 2026)
    Mêmes quatre pavés que pour Lire (récits, poèmes, théâtre, documentaires), avec les mêmes textes comme modèles.
@@ -2423,15 +2380,20 @@ const lxSon = (m) => m.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').re
 /* 1. remettre dans l'ordre un passage du modèle */
 function lxOrdre(T) {
   let morceaux, quoi;
+  if (T.bd && T.cases.length >= 3) return lxOrdreMorceaux(T, T.cases.map((c) => c.replace(/ \/ /g, ' ')), 'les légendes des cases');
+  if (T.bd) T = { ...T, bd: false, texte: T.cases.map((c) => c.replace(/ \/ /g, ' ')).join('\n') };   /* peu de cases : on mélange les phrases des légendes */
   const lignes = T.texte.split('\n').filter((l) => l.trim());
-  if (T.theatre) { morceaux = lignes.filter((l) => /^[A-ZÀÂÉÈÊÎÔÛÇ' .]+?(,.*?)?\.\s—\s/.test(l)).map((l) => l.replace(/ \/ /g, ' ')); quoi = 'les répliques'; }
+  if (T.theatre) { morceaux = lignes.filter((l) => /^[A-ZÀÂÉÈÊÎÔÛÇ' .-]+?(,.*?)?\.\s—\s/.test(l)).map((l) => l.replace(/ \/ /g, ' ')); quoi = 'les répliques'; }
   else if (T.vers) { morceaux = lignes; quoi = 'les vers'; }
   else { morceaux = (lignes.join(' ').match(/[^.!?…]+[.!?…]+(\s*»)?/g) || []).map((s) => s.trim()).filter((s) => s.length > 15 && s.length < 220); quoi = 'les phrases'; }
   /* texte court (une seule réplique, une seule phrase) : on mélange ses phrases, ou ses vers, ou ses morceaux de phrase */
-  const brut = lignes.filter((l) => !/^<em>/.test(l)).map((l) => lxPropre(l).replace(/^[A-ZÀÂÉÈÊÎÔÛÇ' .]+?(,[^.]*)?\.\s—\s/, '')).join(' ');
+  const brut = lignes.filter((l) => !/^<em>/.test(l)).map((l) => lxPropre(l).replace(/^[A-ZÀÂÉÈÊÎÔÛÇ' .-]+?(,[^.]*)?\.\s—\s/, '')).join(' ');
   if (morceaux.length < 3 && T.theatre && / \/ /.test(T.texte)) { morceaux = brut.split(' / ').map((x) => x.trim()).filter((x) => x.length > 8); quoi = 'les vers'; }
   if (morceaux.length < 3) { morceaux = (brut.match(/[^.!?…]+[.!?…]+(\s*»)?/g) || []).map((x) => x.trim()).filter((x) => x.length > 8); quoi = 'les phrases'; }
   if (morceaux.length < 3) { morceaux = (brut.match(/[^,;:]+[,;:.!?…]+/g) || []).map((x) => x.trim()).filter((x) => x.length > 12); quoi = 'les morceaux de phrase'; }
+  return lxOrdreMorceaux(T, morceaux, quoi);
+}
+function lxOrdreMorceaux(T, morceaux, quoi) {
   if (morceaux.length < 3) return null;
   const n = Math.min(4, morceaux.length), d = rnd(0, morceaux.length - n), M = morceaux.slice(d, d + n);
   const ordre = shuffle(M.map((x, i) => i)), lettreDe = {};
@@ -2476,23 +2438,1145 @@ function lxRime(T) {
     choix: shuffle([bon, ...faux]).map((v) => ({ v, html: v })), bonne: bon, rep: bon, notion: 'La rime',
     explication: `Le poète avait écrit <strong>« ${bon} »</strong>, qui rime avec « ${fins[j]} » : les deux mots finissent par le même son. Pour écrire un poème, on cherche des mots qui riment.` };
 }
-/* une partie d'écriture : le modèle, puis les exercices sur lui */
+/* une partie d'écriture : le modèle, puis les exercices sur lui (v6 : la question dans la marge, le modèle numéroté) */
+const lxVersMarge = (q, illu) => {
+  if (!q) return q;
+  const m = q.enonce.match(/<p class="tx-question">([\s\S]*?)<\/p>/);
+  return m ? { ...q, enonce: q.enonce.replace(m[0], ''), marge: m[1], illu, explicMarge: true } : q;
+};
 function questionsEcriture(e) {
   const T = lxChoisit(e.niv, e.lecture, 'ecrit');
   LX_TEXTE = T;
   e.titreComplet = `${(e.titreBase || (e.titreBase = e.titreComplet || e.titre))} — modèle : « ${lxPropre(T.titre)} »`;
-  const bloc = lxBloc(T);
-  const imiter = (IMITER[lxId(T)] || []).map(([q, r, f, ex]) => ({
-    enonce: `${bloc}<p class="tx-question">${q}</p>`, voix: q, choix: shuffle([r, ...f]).map((v) => ({ v, html: v })), bonne: r, rep: r,
-    explication: ex, notion: 'Écrire à la manière du modèle', court: q,
-  }));
-  const auto = [lxOrdre(T), T.vers && !T.theatre ? lxRime(T) : (!T.theatre ? lxLien(T) : null), lxOrdre(T)].filter(Boolean);
+  const bloc = lxBloc(T, e.niv), illu = lxIllu(T), I = lxIndex(T, e.niv);
+  const imiter = (T.imiter && T.imiter.length ? T.imiter : IMITER[lxId(T)] || []).map((x) => ({ ...lxQuestionMarge(T, e.niv, bloc, illu, I, x), notion: 'Écrire à la manière du modèle' }));
+  const auto = [lxOrdre(T), T.bd ? null : T.vers && !T.theatre ? lxRime(T) : (!T.theatre ? lxLien(T) : null), lxOrdre(T)].filter(Boolean).map((q) => lxVersMarge(q, illu));
   /* l'ordre : d'abord imiter (avec le modèle sous les yeux), puis les exercices sur des passages, puis le second « imiter » */
-  const L = [imiter[0], auto[0], auto[1], imiter[1], auto[2]].filter(Boolean);
+  const L = [imiter[0], auto[0], auto[1], imiter[1], auto[2], imiter[2]].filter(Boolean);
   const vus = new Set(); const Q = L.filter((q) => { const k = q.enonce + q.bonne; if (vus.has(k)) return false; vus.add(k); return true; });
-  if (Q[0]) { Q[0].enonce = Q[0].enonce.includes('tx-lecture') ? Q[0].enonce : `${bloc}${Q[0].enonce}`; Q[0].voix = `Voici le modèle. ${lxPropre(T.titre)}. ${lxVoix(T)}. Première question : ${Q[0].voix}`; }
+  if (Q[0]) {
+    if (!Q[0].enonce.includes('tx-lecture')) Q[0].enonce = `${bloc}${Q[0].enonce}`;
+    Q[0].voix = `Voici le modèle. ${lxPropre(T.titre)}. ${lxVoix(T)}. Première question : ${Q[0].marge || Q[0].voix}`;
+  }
   return Q;
 }
+/* ============================================================
+   MNEMOTEXTES v6 — LE CORPUS : uniquement des textes d'auteurs, dans le domaine public (demande de Stéphane, 8 déc. 2026)
+   Six sortes de textes : récits, poèmes, théâtre, lettres, bandes dessinées, documentaires.
+   Les extraits ont été recopiés sur Wikisource (texte vérifié) ; quand l'orthographe ancienne gênerait la lecture
+   (« avoit », « étoit »), elle est modernisée, et la source le dit.
+   Pour chaque texte :
+     q       : les questions de lecture [question, bonne réponse, [deux mauvaises], explication]
+     bilan   : le petit bilan de compréhension, avec les notions de lecture en jaune (<span class="terme">…</span>),
+               que l'élève reprend ensuite à l'oral (« Je vais vous présenter ce texte : … »)
+     suite   : { resume, texte } — ce qu'on propose d'écouter à la fin (la suite, ou un résumé puis la fin)
+     imiter  : deux questions d'écriture « à la manière du modèle »
+     bd      : pour une bande dessinée, la planche (img) et ses légendes, case par case (cases)
+   ============================================================ */
+const T_ = (s) => `<span class="terme">${s}</span>`;
+const CORPUS = {
+  /* ====================================== CE1 – CE2 ====================================== */
+  ce: {
+    recit: [
+      { id: 'chatbotte', titre: 'Le Chat botté (le début)', source: 'Charles Perrault, <em>Contes</em>, 1697', img: 'Walter Crane-Cat02.jpg', leg: 'Le Chat botté, illustré par Walter Crane (vers 1874)',
+        texte: `Un meunier ne laissa pour tous biens, à trois enfants qu'il avait, que son moulin, son âne et son chat. Les partages furent bientôt faits. L'aîné eut le moulin, le second eut l'âne, et le plus jeune n'eut que le chat.
+Ce dernier ne pouvait se consoler d'avoir un si pauvre lot : « Mes frères, disait-il, pourront gagner leur vie honnêtement en se mettant ensemble ; pour moi, lorsque j'aurai mangé mon chat, et que je me serai fait un manchon de sa peau, il faudra que je meure de faim. »
+Le Chat, qui entendait ce discours, mais qui n'en fit pas semblant, lui dit d'un air posé et sérieux : « Ne vous affligez point, mon maître ; vous n'avez qu'à me donner un sac et me faire faire une paire de bottes pour aller dans les broussailles, et vous verrez que vous n'êtes pas si mal partagé que vous croyez. »`,
+        q: [
+          ['Que laisse le meunier à ses trois enfants ?', 'un moulin, un âne et un chat', ['une maison et de l\'argent', 'un château et des chevaux'], 'Le texte le dit au début : « son moulin, son âne et son chat ».'],
+          ['Qui reçoit le chat ?', 'le plus jeune fils', ['l\'aîné', 'le second'], '« Le plus jeune n\'eut que le chat. »'],
+          ['Pourquoi le plus jeune fils est-il triste ?', 'il pense qu\'il va mourir de faim avec un simple chat', ['il n\'aime pas les chats', 'ses frères sont méchants'], 'Il pense qu\'un chat ne lui permettra pas de gagner sa vie : « il faudra que je meure de faim ».'],
+          ['Que demande le Chat à son maître ?', 'un sac et une paire de bottes', ['un chapeau et une épée', 'à manger'], 'Il demande « un sac » et « une paire de bottes » : d\'où son nom, le Chat botté.'],
+          ['Qu\'a d\'étonnant ce chat ?', 'il parle comme une personne', ['il est très gros', 'il sait voler'], 'Un chat qui parle et qui a des idées : c\'est le <strong>merveilleux</strong> du conte.'],
+          ['Quels mots montrent que ce texte fait partie du genre des contes ?', 'un animal qui parle, un meunier et ses trois fils, un héritage', ['des chiffres et des explications', 'des vers qui riment'], 'Des personnages de conte (le meunier, les trois fils) et un animal qui parle : c\'est un <strong>conte</strong>.'],
+          ['Quelle impression laisse le Chat ?', 'il est malin et rassurant', ['il est triste', 'il fait peur'], 'Il parle « d\'un air posé et sérieux » : on devine qu\'il a un plan. On a envie de connaître la suite !'],
+        ],
+        bilan: `Ce texte est le début d'un ${T_('conte')} écrit par ${T_('Charles Perrault')}. Les ${T_('personnages')} sont un meunier, ses trois fils et un chat. Au début, le plus jeune fils n'hérite que du chat et croit qu'il va mourir de faim. Mais le Chat ${T_('parle')} : il demande un sac et des bottes, et promet d'aider son maître. Un animal qui parle, c'est le ${T_('merveilleux')} du conte.`,
+        suite: { resume: 'Dans la suite, le Chat attrape des lapins et des perdrix et les offre au roi, de la part de son maître, qu\'il appelle « le marquis de Carabas ». Écoute comment le Chat se rend chez le roi.', texte: `Lorsque le Chat eut ce qu'il avait demandé, il se botta bravement, et, mettant son sac à son cou, il en prit les cordons avec ses deux pattes de devant, et s'en alla dans une garenne où il y avait grand nombre de lapins. Il mit du son et des lasserons dans son sac, et s'étendant comme s'il eût été mort, il attendit que quelque jeune lapin, peu instruit encore des ruses de ce monde, vînt se fourrer dans son sac pour manger ce qu'il y avait mis.` },
+        imiter: [
+          ['Quelle phrase continue le conte dans le style de Perrault ?', 'Le Chat se botta bravement, et s\'en alla dans une garenne où il y avait grand nombre de lapins.', ['Le Chat prit le bus pour aller au supermarché.', 'Le chat est un animal domestique.'], 'On garde le <strong>passé simple</strong> et le ton du conte. (C\'est d\'ailleurs la vraie suite.)'],
+          ['Tu inventes un autre conte sur le même modèle. Quel début choisis-tu ?', 'Un fermier ne laissa à ses trois filles que sa vache, sa chèvre et son coq.', ['Hier, j\'ai vu une vache dans un pré.', 'La vache donne du lait.'], 'Même <strong>situation de départ</strong> : un héritage partagé entre trois enfants, dont un animal.'],
+        ] },
+      { id: 'claudine', titre: 'Où sont les enfants ?', source: 'Colette, <em>La Maison de Claudine</em>, 1922', img: 'Mary Cassatt - Children in a Garden (The Nurse) - Google Art Project.jpg', leg: 'Enfants dans un jardin, peint par Mary Cassatt en 1878',
+        texte: `Il arrivait qu'un livre, ouvert sur le dallage de la terrasse ou sur l'herbe, une corde à sauter serpentant dans une allée, ou un minuscule jardin bordé de cailloux, planté de têtes de fleurs, révélassent autrefois la présence des enfants. Mais ces signes ne s'accompagnaient presque jamais du cri, du rire enfantins.
+C'est alors que paraissait, sous l'arceau de fer ancien que la glycine versait à gauche, ma mère, ronde et petite. Elle scrutait la verdure massive, levait la tête et jetait par les airs son appel : « Les enfants ! Où sont les enfants ? »
+Où ? nulle part. L'appel traversait le jardin, heurtait le grand mur de la remise à foin, et revenait, en écho très faible et comme épuisé : « Hou… enfants… »
+Nulle part. Cependant au-dessus d'elle, parmi le feuillage du noyer, brillait le visage triangulaire et penché d'un enfant allongé, comme un matou, sur une grosse branche, et qui se taisait.`,
+        q: [
+          ['Qui raconte cette histoire ?', 'une des enfants, devenue grande', ['la mère', 'un chat'], 'Elle dit « <strong>ma</strong> mère » : la narratrice est une des enfants. C\'est Colette elle-même, qui se souvient de son enfance.'],
+          ['Quels objets montrent que des enfants jouent dans le jardin ?', 'un livre, une corde à sauter, un petit jardin de cailloux', ['des voitures et un ballon', 'une poupée et un vélo'], 'Le texte cite « un livre », « une corde à sauter », « un minuscule jardin bordé de cailloux ».'],
+          ['Que crie la mère ?', '« Les enfants ! Où sont les enfants ? »', ['« À table ! »', '« Au secours ! »'], 'Elle « jetait par les airs son appel : Les enfants ! Où sont les enfants ? ».'],
+          ['Qu\'est-ce qu\'un écho ?', 'un son qui revient après avoir heurté un mur', ['un cri d\'oiseau', 'une réponse des enfants'], 'L\'appel « heurtait le grand mur » et « revenait » : c\'est un <strong>écho</strong>. Seul l\'écho répond : « Hou… enfants… »'],
+          ['Où se cache l\'enfant ?', 'dans le noyer, sur une grosse branche', ['dans la maison', 'derrière la remise'], '« Parmi le feuillage du noyer », sur une grosse branche.'],
+          ['« Allongé, comme un matou » : de quelle figure de style s\'agit-il ?', 'une comparaison', ['une rime', 'une question'], 'Le mot « <strong>comme</strong> » compare l\'enfant à un matou, un gros chat : c\'est une <strong>comparaison</strong>.'],
+          ['À quel genre de textes appartient ce texte ?', 'un récit de souvenirs d\'enfance', ['un conte de fées', 'un documentaire'], 'Colette raconte des choses qu\'elle a vécues, enfant : ce sont des <strong>souvenirs</strong>, un récit vrai.'],
+        ],
+        bilan: `Ce texte est un ${T_('récit')} de ${T_('souvenirs')} écrit par ${T_('Colette')}. La ${T_('narratrice')} se souvient de son enfance, dans la grande maison de famille. La mère cherche ses enfants dans le jardin et crie : « Où sont les enfants ? ». Seul l'${T_('écho')} répond, car les enfants se cachent et se taisent, comme l'enfant allongé dans le noyer, « ${T_('comme')} un matou ».`,
+        suite: { texte: `Une mère moins myope eût-elle deviné, dans les révérences précipitées qu'échangeaient les cimes jumelles des deux sapins, une impulsion étrangère à celle des brusques bourrasques d'octobre… Et dans la lucarne carrée, au-dessous de la poulie à fourrage, n'eût-elle pas aperçu, en clignant les yeux, ces deux taches pâles dans le foin : le visage d'un jeune garçon et son livre ? Mais elle avait renoncé à nous découvrir, et désespéré de nous atteindre.` },
+        imiter: [
+          ['Quelle phrase imite la comparaison « allongé, comme un matou » ?', 'Ma sœur dormait dans le foin, roulée en boule comme un chaton.', ['Ma sœur dormait dans le foin.', 'Le foin est de l\'herbe séchée.'], 'Une attitude d\'enfant comparée à celle d\'un animal, avec « <strong>comme</strong> ».'],
+          ['Tu racontes un souvenir d\'enfance à la manière de Colette. Quel début choisis-tu ?', 'Le dimanche, ma grand-mère nous appelait du haut de l\'escalier, et nous ne répondions jamais.', ['Il était une fois une sorcière.', 'Le dimanche est le septième jour de la semaine.'], 'Un <strong>souvenir</strong> raconté à la première personne, avec un détail de la vie de famille.'],
+        ] },
+    ],
+    poesie: [
+      { from: ['ce', 'Le Corbeau et le Renard'], img: 'Fables-02-corbeau.jpg', leg: 'Le Corbeau et le Renard, illustré par Benjamin Rabier (1906)',
+        bilan: `Ce texte est une ${T_('fable')} écrite en ${T_('vers')} par ${T_('Jean de La Fontaine')}. Il y a deux ${T_('personnages')} : le Corbeau, qui tient un fromage, et le Renard. Le Renard ${T_('flatte')} le Corbeau ; le Corbeau ouvre le bec pour chanter et laisse tomber le fromage. La ${T_('morale')} : tout flatteur vit aux dépens de celui qui l'écoute.` },
+      { recite: 'cigale', img: 'Fables-01-cigale.jpg', leg: 'La Cigale et la Fourmi, illustrées par Benjamin Rabier (1906)',
+        bilan: `Ce texte est une ${T_('fable')} en ${T_('vers')} de ${T_('Jean de La Fontaine')}. Les deux ${T_('personnages')} sont la Cigale et la Fourmi. La Cigale a chanté tout l'été ; l'hiver venu, elle n'a plus rien à manger et demande à la Fourmi de lui prêter du grain. La Fourmi refuse et se moque d'elle : « Eh bien ! dansez maintenant. » La ${T_('morale')} n'est pas écrite : c'est au lecteur de la trouver.`,
+        suite: { resume: 'Sais-tu que le savant Jean-Henri Fabre s\'est moqué de cette fable ? Il dit que les cigales ne vivent plus en hiver, et qu\'elles ne mangent ni grain, ni mouche, ni vermisseau. Tu le liras en CM, dans les documentaires.' } },
+      { recite: 'grenouille', img: 'Fables-04-grenouill&boeuf.jpg', leg: 'La Grenouille et le Bœuf, illustrés par Benjamin Rabier (1906)',
+        bilan: `Ce texte est une ${T_('fable')} en ${T_('vers')} de ${T_('Jean de La Fontaine')}. Une Grenouille ${T_('envieuse')} veut devenir aussi grosse qu'un Bœuf ; elle se gonfle tant qu'elle éclate. La ${T_('morale')} : beaucoup de gens veulent imiter les plus grands qu'eux, et cela finit mal.` },
+    ],
+    theatre: [
+      { id: 'diner', titre: 'Le dîner est en retard', source: 'Colette, <em>Dialogues de bêtes</em>, 1904', theatre: true, img: 'French bulldog head, Josselin 01.jpg', leg: 'Un bouledogue français, comme Toby-Chien',
+        texte: SCENE(`
+<em>Un salon à la campagne. La fin d'une journée d'été. Kiki-la-Doucette, le chat, et Toby-Chien, le chien, dorment d'un somme peu convaincu.</em>
+KIKI-LA-DOUCETTE, <em>hautain</em>. — Tu ronfles.
+TOBY-CHIEN, <em>qui ne dormait pas pour de vrai</em>. — Non, c'est toi.
+KIKI-LA-DOUCETTE. — Pas du tout. Moi, je fais ronron.
+TOBY-CHIEN. — C'est la même chose.
+KIKI-LA-DOUCETTE, <em>dédaignant la discussion</em>. — Dieu merci ! non. <em>(Un silence.)</em> J'ai faim. On n'entend pas remuer les assiettes à côté. Est-ce qu'il n'est pas l'heure de dîner ?
+TOBY-CHIEN, <em>il se lève et étire longuement ses pattes de devant</em>. — Je ne sais pas. J'ai faim.
+KIKI-LA-DOUCETTE. — Où est-Elle ? Comment n'es-tu pas dans ses jupes ?
+TOBY-CHIEN, <em>embarrassé</em>. — Elle est dans le jardin, je crois ; Elle ramasse des mirabelles.
+KIKI-LA-DOUCETTE. — Elle t'a grondé, je parie… Qu'est-ce que tu as fait encore ?
+TOBY-CHIEN, <em>gêné</em>. — Elle m'a dit de retourner au salon, parce que… parce que je mangeais aussi des mirabelles.`),
+        q: [
+          ['Qui sont Kiki-la-Doucette et Toby-Chien ?', 'un chat et un chien', ['deux enfants', 'deux chats'], 'Les noms le disent : Kiki est le chat (il fait ronron), Toby est le chien.'],
+          ['De quoi se disputent-ils au début ?', 'pour savoir qui ronfle', ['pour une balle', 'pour une place sur le canapé'], '« Tu ronfles. — Non, c\'est toi. » Chacun accuse l\'autre.'],
+          ['Pourquoi ont-ils faim et s\'inquiètent-ils ?', 'le dîner est en retard', ['ils sont malades', 'ils n\'aiment pas leur repas'], 'Le titre le dit : <strong>le dîner est en retard</strong>. On n\'entend pas les assiettes.'],
+          ['Qui est « Elle », avec une majuscule ?', 'leur maîtresse', ['une chatte', 'la cuisinière'], 'Elle, c\'est la <strong>maîtresse</strong> des bêtes. La majuscule montre combien elle est importante pour eux.'],
+          ['Pourquoi Toby a-t-il été grondé ?', 'il mangeait des mirabelles', ['il a cassé une assiette', 'il a mordu le chat'], '« Je mangeais aussi des mirabelles » : un chien gourmand de fruits !'],
+          ['À quoi servent les mots en italique, comme « hautain » ou « gêné » ?', 'à dire comment le personnage parle ou ce qu\'il fait', ['à donner le titre', 'à dire ce que pense l\'auteur'], 'Ce sont les <strong>didascalies</strong> : elles disent le ton et les gestes.'],
+          ['À quel genre de textes appartient ce texte ?', 'un dialogue de théâtre', ['un documentaire sur les animaux', 'un poème'], 'Le nom de celui qui parle, un tiret, sa réplique : on le lit comme une <strong>scène de théâtre</strong>.'],
+        ],
+        bilan: `Ce texte est un ${T_('dialogue')}, écrit comme une ${T_('scène de théâtre')}, par ${T_('Colette')}. Les deux ${T_('personnages')} sont des animaux : Kiki-la-Doucette, le chat, et Toby-Chien, le chien. Ils se disputent pour savoir qui ronfle, puis s'inquiètent : le dîner est en retard. Les ${T_('didascalies')}, en italique, disent leurs gestes et leur ton. La scène est ${T_('comique')}.`,
+        suite: { texte: `KIKI-LA-DOUCETTE. — C'est bien fait ! Tu as des goûts ignobles, — des goûts d'homme.
+TOBY-CHIEN, froissé. — Dis donc, je ne mange pas du poisson gâté, moi !` },
+        imiter: [
+          ['Quelle réplique de Kiki garde son caractère hautain ?', 'KIKI-LA-DOUCETTE. — Un chat ne ronfle jamais. Un chat médite.', ['KIKI-LA-DOUCETTE. — Pardon, Toby, tu as raison.', 'KIKI-LA-DOUCETTE. — Le chat est un félin.'], 'Kiki est <strong>fier</strong> et méprisant : il se croit au-dessus du chien.'],
+          ['Quelle didascalie convient quand la maîtresse arrive enfin ?', 'Elle entre, un panier de mirabelles à la main. Les deux bêtes se précipitent.', ['Elle dit : « Voilà le dîner ! »', 'Il était une fois une maîtresse.'], 'Une <strong>didascalie</strong> décrit ce qu\'on voit : les entrées, les gestes.'],
+        ] },
+      { id: 'malade', titre: 'Le Malade imaginaire (acte I, scènes 1 et 2)', source: 'Molière, <em>Le Malade imaginaire</em>, 1673 (extrait, avec des coupures […])', theatre: true, img: 'Honoré Daumier - The Hypochondriac (Le Malade imaginaire) - BF75 - Barnes Foundation.jpg', leg: 'Le Malade imaginaire, peint par Honoré Daumier (Barnes Foundation)',
+        texte: SCENE(`
+<em>Argan, qui se croit toujours malade, est seul dans sa chambre. Il appelle sa servante, Toinette.</em>
+ARGAN. — Il n'y a personne. J'ai beau dire : on me laisse toujours seul. <em>(Après avoir sonné une sonnette qui est sur la table.)</em> Ils n'entendent point, et ma sonnette ne fait pas assez de bruit. Drelin, drelin, drelin. Point d'affaire. Drelin, drelin, drelin. Ils sont sourds… Toinette. Drelin, drelin, drelin. Tout comme si je ne sonnais point. […] Drelin, drelin, drelin. Ah ! mon Dieu ! Ils me laisseront ici mourir. Drelin, drelin, drelin.
+TOINETTE, <em>en entrant</em>. — On y va.
+ARGAN. — Ah ! […]
+TOINETTE, <em>faisant semblant de s'être cogné la tête</em>. — Diantre soit fait de votre impatience ! Vous pressez si fort les personnes, que je me suis donné un grand coup de la tête contre la carne d'un volet.
+ARGAN, <em>en colère</em>. — Ah ! traîtresse !…
+TOINETTE, <em>interrompant Argan</em>. — Ah !
+ARGAN. — Il y a…
+TOINETTE. — Ah !
+ARGAN. — Il y a une heure…
+TOINETTE. — Ah !
+ARGAN. — Tu m'as laissé…
+TOINETTE. — Ah !`),
+        q: [
+          ['Qui appelle, et qui doit venir ?', 'Argan appelle sa servante Toinette', ['Toinette appelle son maître', 'Argan appelle le médecin'], 'Argan sonne et appelle « Toinette », sa <strong>servante</strong>.'],
+          ['Que veut dire « Drelin, drelin, drelin » ?', 'c\'est le bruit de la sonnette', ['c\'est un chant', 'c\'est le nom de la servante'], 'C\'est une <strong>onomatopée</strong> : un mot qui imite un bruit, ici celui de la sonnette.'],
+          ['Pourquoi Toinette fait-elle semblant de s\'être cogné la tête ?', 'pour qu\'Argan ne puisse pas la gronder', ['parce qu\'elle a vraiment mal', 'pour aller chez le médecin'], 'Elle prend les devants : c\'est lui qui l\'a pressée ! La didascalie dit qu\'elle « fait <strong>semblant</strong> ».'],
+          ['Pourquoi Toinette répète-t-elle « Ah ! » ?', 'pour couper la parole à Argan et l\'empêcher de la gronder', ['parce qu\'elle a peur', 'parce qu\'elle chante'], 'À chaque fois qu\'Argan commence, elle l\'<strong>interrompt</strong> : il ne peut jamais finir sa phrase.'],
+          ['Argan est-il vraiment en train de mourir ?', 'non, il exagère', ['oui, il est très malade', 'on ne sait pas'], 'Il croit qu\'on le laissera « mourir » parce qu\'on ne vient pas assez vite : il <strong>exagère</strong>. C\'est un malade… imaginaire !'],
+          ['Que signifient les crochets […] dans le texte ?', 'qu\'un passage a été coupé', ['qu\'on ne sait pas lire ce mot', 'que le personnage se tait'], 'Les <strong>crochets</strong> […] montrent qu\'on a enlevé un morceau du texte original.'],
+          ['À quel genre de textes appartient ce texte ?', 'une comédie, pièce de théâtre qui fait rire', ['une tragédie', 'un conte'], 'Molière a écrit des <strong>comédies</strong>. Ici, on rit des répétitions et de la ruse de la servante.'],
+        ],
+        bilan: `Ce texte est un extrait d'une ${T_('comédie')} de ${T_('Molière')}, Le Malade imaginaire. Les deux ${T_('personnages')} sont Argan, qui se croit toujours malade, et sa ${T_('servante')} Toinette. Argan sonne pour appeler Toinette : « Drelin, drelin », une ${T_('onomatopée')}. Quand il veut la gronder, elle fait semblant de s'être cogné la tête et l'${T_('interrompt')} sans cesse : c'est le ${T_('comique de répétition')}.`,
+        suite: { texte: `ARGAN. — Tais-toi donc, coquine, que je te querelle.
+TOINETTE. — Çamon, ma foi, j'en suis d'avis, après ce que je me suis fait.
+ARGAN. — Tu m'as fait égosiller, carogne.
+TOINETTE. — Et vous m'avez fait, vous, casser la tête : l'un vaut bien l'autre. Quitte à quitte, si vous voulez.
+ARGAN. — Quoi ! coquine…
+TOINETTE. — Si vous querellez, je pleurerai.` },
+        imiter: [
+          ['Quelle réplique de Toinette continue le jeu de la scène ?', 'TOINETTE. — Ah ! ma pauvre tête !', ['TOINETTE. — Pardon, monsieur, je vous écoute.', 'TOINETTE. — La sonnette est sur la table.'], 'Toinette continue de se plaindre pour <strong>couper la parole</strong> à son maître.'],
+          ['Tu écris une scène sur le même modèle : un enfant appelle sa mère qui ne vient pas. Quelle réplique choisis-tu ?', 'LOUIS. — Maman ! Maman ! Toc, toc, toc. Personne. Maman ! Toc, toc, toc.', ['LOUIS. — Maman est partie au marché.', 'Il était une fois Louis.'], 'On garde l\'<strong>onomatopée</strong> répétée (toc, toc, toc), comme « drelin, drelin ».'],
+        ] },
+    ],
+    lettre: [
+      { id: 'sophie', titre: 'À ma petite-fille Élisabeth', source: 'Comtesse de Ségur, <em>Les Malheurs de Sophie</em>, 1858 (la lettre au début du livre)', img: 'Léopoldine au Livre d\'Heures, 768.jpg', leg: 'Une petite fille qui lit, peinte par Auguste de Châtillon en 1835',
+        texte: `À ma petite-fille Élisabeth Fresneau
+Chère enfant, tu me dis souvent : Oh ! grand'mère, que je vous aime ! vous êtes si bonne ! Grand'mère n'a pas toujours été bonne, et il y a bien des enfants qui ont été méchants comme elle et qui se sont corrigés comme elle.
+Voici des histoires vraies d'une petite fille que grand'mère a beaucoup connue dans son enfance ; elle était colère, elle est devenue douce ; elle était gourmande, elle est devenue sobre ; elle était menteuse, elle est devenue sincère ; elle était voleuse, elle est devenue honnête ; enfin, elle était méchante, elle est devenue bonne. Grand'mère a tâché de faire de même. Faites comme elle, mes chers petits enfants ; cela vous sera facile, à vous qui n'avez pas tous les défauts de Sophie.
+Comtesse de Ségur, née Rostopchine.`,
+        q: [
+          ['Qui écrit cette lettre ?', 'une grand-mère, la comtesse de Ségur', ['une petite fille', 'Sophie'], 'La lettre est signée : « <strong>Comtesse de Ségur</strong> ». Elle parle d\'elle-même en disant « grand\'mère ».'],
+          ['À qui est-elle adressée ?', 'à sa petite-fille Élisabeth', ['à Sophie', 'à sa fille'], 'Le début le dit : « À ma petite-fille Élisabeth Fresneau ». C\'est le <strong>destinataire</strong>.'],
+          ['Quels défauts avait la petite fille de l\'histoire ?', 'elle était colère, gourmande, menteuse', ['elle était timide et paresseuse', 'elle était triste'], '« Elle était colère… gourmande… menteuse… voleuse… méchante. »'],
+          ['Qu\'est devenue la petite fille en grandissant ?', 'douce, sobre, sincère, honnête et bonne', ['encore plus méchante', 'très riche'], 'Chaque défaut est corrigé : elle est devenue <strong>bonne</strong>.'],
+          ['Qui est en réalité cette petite fille de l\'histoire ?', 'Sophie, c\'est la grand-mère elle-même quand elle était petite', ['Élisabeth', 'une amie de la grand-mère'], '« Grand\'mère n\'a pas toujours été bonne » : la comtesse de Ségur se cache derrière Sophie.'],
+          ['Que conseille la grand-mère à ses petits-enfants ?', 'de se corriger de leurs défauts', ['de ne jamais lire', 'de partir en voyage'], '« Faites comme elle » : corrigez-vous, comme Sophie.'],
+          ['À quel genre de textes appartient ce texte ?', 'une lettre', ['un poème', 'une pièce de théâtre'], 'Un <strong>destinataire</strong> (« À ma petite-fille »), une formule (« Chère enfant »), une <strong>signature</strong> : c\'est une lettre.'],
+        ],
+        bilan: `Ce texte est une ${T_('lettre')} écrite par la ${T_('comtesse de Ségur')} à sa petite-fille Élisabeth : c'est le ${T_('destinataire')}. Elle présente son livre, Les Malheurs de Sophie : l'histoire vraie d'une petite fille pleine de défauts, qui s'est corrigée. On devine que Sophie, c'est la grand-mère quand elle était petite. La lettre finit par une ${T_('signature')}.`,
+        imiter: [
+          ['Tu écris une lettre à ton grand-père. Quel début choisis-tu ?', 'Cher grand-père, tu me demandes souvent ce que je fais à l\'école.', ['Il était une fois un grand-père.', 'Le grand-père est le père du père.'], 'Une lettre commence par une <strong>formule d\'appel</strong> au destinataire : « Cher grand-père ».'],
+          ['Quelle phrase imite l\'énumération « elle était colère, elle est devenue douce » ?', 'Il était bavard, il est devenu attentif ; il était paresseux, il est devenu courageux.', ['Il était bavard et paresseux.', 'Il est très gentil.'], 'Même <strong>construction répétée</strong> : un défaut, puis la qualité qui le remplace.'],
+        ] },
+      { id: 'hugo-amiens', titre: 'À Léopoldine', source: 'Victor Hugo, lettre à sa fille Léopoldine, Amiens, 3 août 1835 (<em>Correspondance</em>)', img: 'Léopoldine au Livre d\'Heures, 768.jpg', leg: 'Léopoldine Hugo, peinte par Auguste de Châtillon en 1835',
+        texte: `Je t'écris sur de bien vilain papier, ma Didine, mais je voudrais y mettre tant de jolies choses que ce vilain papier devînt charmant pour toi.
+J'espère que tu as été bien sage, bien douce, bien tranquille, bien bonne avec ta mère qui est si bonne.
+En attendant que je te revoie, il faut que tu me remplaces près d'elle, et que tu lui tiennes lieu aussi de tous les autres chers petits enfants qui sont tristes à Paris, pendant que tu es heureuse à Angers.
+Quand tu les reverras, tu embrasseras pour moi Charlot sur ses deux bonnes joues, Toto sur le front et Dédé sur sa jolie petite bouche. Je t'aime bien, ma Didine.
+Ton petit papa,
+V.`,
+        q: [
+          ['Qui écrit cette lettre, et à qui ?', 'Victor Hugo, à sa fille Léopoldine', ['Léopoldine, à son père', 'Victor Hugo, à sa femme'], 'Il signe « Ton petit papa » ; il écrit à « ma Didine », le petit nom de sa fille <strong>Léopoldine</strong>.'],
+          ['Que pense Victor Hugo de son papier ?', 'qu\'il est vilain', ['qu\'il est très beau', 'qu\'il est trop petit'], '« Je t\'écris sur de bien vilain papier » ; mais il veut le rendre « charmant » avec de jolies choses.'],
+          ['Que demande-t-il à sa fille ?', 'd\'être sage et de remplacer son père auprès de sa mère', ['de lui écrire un poème', 'de rentrer à Paris'], '« Il faut que tu me remplaces près d\'elle. »'],
+          ['Qui sont Charlot, Toto et Dédé ?', 'les frères et la sœur de Léopoldine', ['des chiens', 'des amis de Victor Hugo'], 'Ce sont les autres enfants de Victor Hugo, appelés par leurs petits noms.'],
+          ['Que montrent les petits noms, comme « Didine » ?', 'la tendresse du père', ['la colère du père', 'que le père a oublié les vrais noms'], 'On donne des petits noms à ceux qu\'on <strong>aime</strong>.'],
+          ['Où se trouve Léopoldine pendant ce temps ?', 'à Angers', ['à Paris', 'à Amiens'], '« Pendant que tu es heureuse à <strong>Angers</strong>. » Le père, lui, écrit d\'Amiens.'],
+          ['À quel genre de textes appartient ce texte ?', 'une lettre', ['un conte', 'un documentaire'], 'Un père écrit à sa fille, avec un lieu, une date et une <strong>signature</strong> : c\'est une lettre.'],
+        ],
+        bilan: `Ce texte est une ${T_('lettre')} de ${T_('Victor Hugo')} à sa fille Léopoldine, qu'il appelle « ma Didine ». Le père est en voyage, à Amiens ; sa fille est à Angers. Il lui demande d'être sage, de le remplacer auprès de sa mère et d'embrasser ses frères et sa sœur. Les ${T_('petits noms')} montrent la ${T_('tendresse')} du père. La lettre finit par une ${T_('signature')} : « Ton petit papa ».`,
+        imiter: [
+          ['Quelle formule de fin imite celle de Victor Hugo ?', 'Je t\'embrasse fort, mon Lulu. Ta grande sœur, Inès.', ['Fin.', 'Veuillez agréer, monsieur, mes salutations distinguées.'], 'Une lettre à un proche finit par une <strong>formule affectueuse</strong> et une <strong>signature</strong>.'],
+          ['Quelle phrase imite « tu embrasseras pour moi Charlot sur ses deux bonnes joues » ?', 'Tu caresseras pour moi le chat sur sa petite tête.', ['Le chat a une petite tête.', 'Embrasse tout le monde.'], 'Même <strong>construction</strong> : « tu… pour moi… sur… », avec un détail tendre.'],
+        ] },
+      { id: 'hugo-treport', titre: 'Du Tréport, à Léopoldine', source: 'Victor Hugo, lettre à sa fille Léopoldine, Le Tréport, 6 août 1835 (<em>Correspondance</em>)', img: 'Léopoldine au Livre d\'Heures, 768.jpg', leg: 'Léopoldine Hugo, peinte par Auguste de Châtillon en 1835',
+        texte: `Du Tréport, 6 août 1835.
+Merci de ta bonne petite lettre, ma Poupée ; je serai bien heureux le jour où je t'en remercierai sur tes deux joues.
+Je suis au bord de la mer, c'est bien beau ; mais si tu étais dessus avec ta mère et les autres petits, cela me paraîtrait bien laid.
+Je suis charmé de l'histoire des vaches qui ont donné à boire à ton grand-papa. Je te dirais bien de les embrasser de ma part, mais tu ne les as plus là sous la main.
+Adieu, à bientôt, ma Didinette ; écris-moi, et dis à ta maman qu'elle te donne un baiser et la somme de dix sous.
+Ton petit papa,
+V.`,
+        q: [
+          ['D\'où Victor Hugo écrit-il ?', 'du Tréport, au bord de la mer', ['de Paris', 'd\'Angers'], 'Le lieu est écrit en haut : « Du <strong>Tréport</strong> ». Il dit : « Je suis au bord de la mer ».'],
+          ['À quoi Victor Hugo répond-il ?', 'à une lettre de sa fille', ['à un journal', 'à une invitation'], '« Merci de ta bonne petite lettre » : il <strong>répond</strong> à sa fille.'],
+          ['Pourquoi la mer lui paraîtrait-elle laide ?', 'c\'est une plaisanterie : il veut dire qu\'elle serait encore plus belle avec sa famille', ['parce qu\'il pleut', 'parce qu\'il n\'aime pas la mer'], 'C\'est une façon tendre et drôle de dire que sa famille lui manque.'],
+          ['Quelle histoire a raconté Léopoldine ?', 'des vaches qui ont donné à boire au grand-père', ['un voyage en bateau', 'une chute de cheval'], '« L\'histoire des vaches qui ont donné à boire à ton grand-papa. »'],
+          ['Qu\'est-ce que Léopoldine doit recevoir de sa maman ?', 'un baiser et dix sous', ['un livre', 'une poupée'], '« Dis à ta maman qu\'elle te donne un baiser et la somme de dix sous. »'],
+          ['« Ma Poupée », « ma Didinette » : comment appelle-t-on ces mots ?', 'des petits noms affectueux', ['des injures', 'des noms de lieux'], 'Ce sont des <strong>mots affectueux</strong>, pour dire la tendresse.'],
+          ['À quel genre de textes appartient ce texte ?', 'une lettre', ['un poème', 'un récit d\'aventure'], 'Une date, un lieu, un destinataire, une signature : c\'est une <strong>lettre</strong>.'],
+        ],
+        bilan: `Ce texte est une ${T_('lettre')} de ${T_('Victor Hugo')} à sa fille Léopoldine. Il écrit du Tréport, au bord de la mer, et ${T_('répond')} à une lettre de sa fille. Il plaisante avec tendresse : la mer lui paraîtrait laide si sa famille n'était pas là. Les ${T_('mots affectueux')} (« ma Poupée », « ma Didinette ») et la ${T_('signature')} « Ton petit papa » montrent son amour.`,
+        imiter: [
+          ['Quelle phrase commence une lettre de réponse, comme celle de Victor Hugo ?', 'Merci de ta jolie carte, mon petit frère ; elle m\'a fait bien plaisir.', ['Bonjour.', 'Je vais te raconter une histoire.'], 'On <strong>remercie</strong> d\'abord pour la lettre reçue.'],
+          ['Tu racontes tes vacances dans une lettre. Quelle phrase choisis-tu ?', 'Je suis à la montagne, c\'est bien beau ; mais sans toi, cela me paraît moins beau.', ['La montagne est un relief élevé.', 'Il était une fois une montagne.'], 'On dit <strong>où l\'on est</strong>, et on montre que le destinataire nous manque.'],
+        ] },
+    ],
+    bd: [
+      { id: 'gourmands', titre: 'Ingéniosité de deux jeunes gourmands', source: 'Benjamin Rabier, image d\'Épinal (Imagerie Pellerin, n° 220), 1897', bd: true,
+        img: "Série aux armes d'Epinal. N° 220, Histoires & scènes humoristiques, contes moraux, merveilleux. Ingéniosité de deux jeunes gourmands - estampe - Benjamin Rabier - btv1b6938947p.jpg",
+        leg: 'Une planche de Benjamin Rabier, en huit cases, imprimée à Épinal',
+        cases: [
+          `Voyez ces deux gamins : l'un d'eux, par pénitence, / Vient d'être mis sous clef, et son nom est Hurlu ; / L'autre qui, muni d'une arbalète, s'avance, / Le croiriez-vous ? Eh ! bien, on l'appelle Berlu.`,
+          `Juste au-dessous d'Hurlu, sur un bord de fenêtre, / Trop bas pour l'un, trop haut pour l'autre, un beau gâteau / S'étale sous les yeux des gourmands et fait naître / Mille projets divers dans leur petit cerveau.`,
+          `Auprès de la brioche, Hurlu soudain avise / Un soufflet tout gonflé reposant sur l'appui : / « J'ai trouvé ! » clame-t-il, et bien vite il le vise / Avec le pot de fleurs placé tout près de lui.`,
+          `Bien touché ! Brusquement comprimé par le vase, / Le soufflet a produit un courant d'air si grand / Que, soulevant soudain le gâteau sur sa base, / Il le lance tout droit vers Berlu qui l'attend.`,
+          `De l'objet convoité Berlu propriétaire / Le contemple d'abord d'un air épanoui ; / Mais il en faut pourtant faire part au confrère, / Et là vous allez voir qu'il est malin aussi.`,
+          `Il le partage en deux, arme son arbalète, / Puis, en guise de flèche, en dispose un morceau / Sur la corde tendue, et voilà qu'il s'apprête / À décocher ce trait d'un genre tout nouveau.`,
+          `Bien visé ! Bien visé ! C'est un tireur habile, / N'est-ce pas, mes enfants, que notre ami Berlu ! / Vous voyez en effet son friand projectile / Arriver là-haut juste entre les mains d'Hurlu.`,
+          `Et les voilà contents, Hurlu, Berlu, deux diables / Dont, vous en conviendrez, l'ingéniosité, / Tout en leur procurant un festin délectable, / Méritait de passer à la postérité.`,
+        ],
+        q: [
+          ['Combien cette planche compte-t-elle de cases ?', 'huit', ['quatre', 'douze'], 'Deux rangées de quatre images : <strong>huit cases</strong>. Chaque image d\'une bande dessinée s\'appelle une <strong>case</strong> (ou une vignette).'],
+          ['Comment s\'appellent les deux gamins ?', 'Hurlu et Berlu', ['Pierre et Paul', 'Toto et Titi'], 'Case 1 : Hurlu est enfermé, Berlu a une arbalète.'],
+          ['Pourquoi Hurlu est-il enfermé dans sa chambre ?', 'il est puni', ['il est malade', 'il dort'], '« Par pénitence » : il est <strong>puni</strong>, « mis sous clef ».'],
+          ['Où se trouve le gâteau au début ?', 'sur le bord d\'une fenêtre, entre les deux garçons', ['dans la cuisine', 'dans les mains de Berlu'], 'Case 2 : « trop bas pour l\'un, trop haut pour l\'autre ».'],
+          ['Comment le gâteau arrive-t-il jusqu\'à Berlu ?', 'Hurlu fait tomber un pot de fleurs sur un soufflet, qui souffle le gâteau', ['un oiseau l\'apporte', 'Berlu grimpe au mur'], 'Cases 3 et 4 : le pot écrase le soufflet, le courant d\'air <strong>lance</strong> le gâteau.'],
+          ['Comment Berlu partage-t-il le gâteau ?', 'il en tire un morceau à Hurlu avec son arbalète', ['il le mange tout seul', 'il le jette par terre'], 'Cases 6 et 7 : le morceau de gâteau sert de <strong>flèche</strong> !'],
+          ['Comment s\'appelle le texte écrit sous chaque case ?', 'une légende', ['une bulle', 'un titre'], 'Ici, le texte est <strong>sous</strong> l\'image : c\'est une <strong>légende</strong>. Les bulles, au-dessus des personnages, viendront plus tard.'],
+          ['Quelle impression laisse cette histoire ?', 'elle est drôle et ingénieuse', ['elle est triste', 'elle fait peur'], 'Les ruses des deux gourmands font <strong>rire</strong> : c\'est une histoire <strong>comique</strong>.'],
+        ],
+        bilan: `Ce texte est une ${T_('histoire en images')}, l'ancêtre de la ${T_('bande dessinée')}, dessinée par ${T_('Benjamin Rabier')} en 1897. Elle compte huit ${T_('cases')}, avec une ${T_('légende')} en vers sous chaque image. Deux gamins gourmands, Hurlu, puni dans sa chambre, et Berlu, avec son arbalète, inventent des ruses pour attraper et partager un gâteau. L'histoire est ${T_('comique')}.`,
+        imiter: [
+          ['Tu ajoutes une neuvième case. Quelle légende garde le style des autres ?', 'Mais voici que la mère, entendant ce tapage, / Accourt : « Qui m\'a volé mon gâteau du dimanche ? »', ['Fin de l\'histoire.', 'Le gâteau était au chocolat.'], 'Les légendes sont en <strong>vers</strong>, avec des rimes, et la suite de l\'histoire.'],
+          ['Quelle bulle pourrait dire Hurlu, à la case 3, si c\'était une bande dessinée moderne ?', '« J\'ai trouvé ! »', ['« Il le contemple d\'un air épanoui. »', '« Hurlu est puni. »'], 'Une <strong>bulle</strong> contient les paroles du personnage. La légende, elle, raconte.'],
+        ] },
+    ],
+    doc: [
+      { id: 'herisson', titre: 'Le hérisson', source: 'Jean-Henri Fabre, <em>Les Auxiliaires</em>, 1873 (chapitre VII)', img: 'Erinaceus europaeus (Linnaeus, 1758).jpg', leg: 'Un hérisson d\'Europe',
+        texte: `Dans son jardin, enclos de murs, l'oncle Paul laissait errer une paire de hérissons apportés depuis quelques années des collines voisines. Un soir, les enfants les aperçurent trottinant dans un carré de laitues.
+« Pourquoi l'oncle, demanda Émile, a-t-il mis ces animaux dans le jardin, et nous a-t-il recommandé de les laisser tranquilles si nous venions à les rencontrer ? — Sans doute pour faire la guerre aux insectes nuisibles, répondit Jules. Tiens, regarde : en voilà un qui fouille le sol de son petit museau noir. Chut ! taisons-nous et voyons ce qu'il cherche. »
+Les enfants s'accroupirent derrière une ramée de pois pour ne pas être vus. Le hérisson, tantôt grattant avec les pattes, tantôt fouillant du bout du museau, finit par déterrer une grosse larve blanche. Les enfants accoururent pour examiner le gibier capturé. Le hérisson surpris se hâta de se rouler en boule partout garnie de piquants. Dans le ver déterré, Jules reconnut sans peine une larve de hanneton.`,
+        q: [
+          ['Où vivent les hérissons de l\'oncle Paul ?', 'dans son jardin, entouré de murs', ['dans une cage', 'dans la forêt'], '« Dans son jardin, enclos de murs », l\'oncle les laisse errer.'],
+          ['Pourquoi l\'oncle a-t-il mis des hérissons dans son jardin ?', 'pour qu\'ils mangent les insectes nuisibles', ['pour faire joli', 'pour les vendre'], 'Jules le devine : « pour faire la guerre aux insectes nuisibles ». Le hérisson est un <strong>auxiliaire</strong> du jardinier.'],
+          ['Pourquoi les enfants se cachent-ils ?', 'pour observer le hérisson sans le déranger', ['pour jouer à cache-cache', 'parce qu\'ils ont peur'], 'Ils s\'accroupissent « pour ne pas être vus » : on <strong>observe</strong> les animaux en silence.'],
+          ['Avec quoi le hérisson cherche-t-il sa nourriture ?', 'avec ses pattes et son museau', ['avec ses piquants', 'avec sa queue'], '« Tantôt grattant avec les pattes, tantôt fouillant du bout du museau. »'],
+          ['Que trouve le hérisson dans la terre ?', 'une larve de hanneton', ['une carotte', 'un caillou'], 'Une grosse larve blanche : Jules reconnaît « une larve de hanneton », qui mange les racines des plantes.'],
+          ['Que fait le hérisson quand les enfants arrivent ?', 'il se roule en boule', ['il s\'enfuit en courant', 'il mord'], 'Surpris, « il se hâta de se rouler en boule » : ses <strong>piquants</strong> le protègent.'],
+          ['À quel genre de textes appartient ce texte ?', 'un documentaire, raconté comme une petite histoire', ['un conte merveilleux', 'une fable'], 'Fabre, un savant, <strong>explique</strong> la vraie vie du hérisson à travers une scène avec des enfants : c\'est un <strong>documentaire</strong>.'],
+        ],
+        bilan: `Ce texte est un ${T_('documentaire')} écrit par le savant ${T_('Jean-Henri Fabre')} pour les enfants. Il ${T_('explique')} la vie du hérisson à travers une petite scène : l'oncle Paul et des enfants ${T_('observent')} un hérisson dans le jardin. Il déterre une larve de hanneton, qui abîme les plantes, puis se roule en boule. Le hérisson est un ${T_('auxiliaire')} : il aide le jardinier.`,
+        imiter: [
+          ['Quelle phrase pourrait être ajoutée au documentaire ?', 'Le hérisson chasse surtout la nuit, quand les limaces sortent.', ['Le hérisson Pic rêvait de voler.', 'Le hérisson est trop mignon.'], 'Un <strong>fait vrai</strong>, sans inventer ni donner son avis.'],
+          ['Tu écris un documentaire sur la coccinelle, à la manière de Fabre. Quel début choisis-tu ?', 'Un matin, les enfants virent une coccinelle grimper sur un rosier couvert de pucerons.', ['Il était une fois une coccinelle magique.', 'La coccinelle est mon insecte préféré.'], 'Comme Fabre, on part d\'une <strong>observation</strong> dans le jardin.'],
+        ] },
+      { id: 'taupe', titre: 'La taupe', source: 'Jean-Henri Fabre, <em>Les Auxiliaires</em>, 1873 (chapitre IX)', img: 'Talpa europaea MHNT.jpg', leg: 'Une taupe d\'Europe (Muséum de Toulouse)',
+        texte: `L'oncle Paul venait de prendre au piège une taupe qui, depuis quelques jours, bouleversait plantations et semis dans un coin du jardin. Il faisait remarquer aux enfants la noire fourrure de la bête, plus douce que le plus fin velours ; il leur montrait son museau apte à fouiller, ses pattes de devant, larges pelles qui remuent la terre avec une étonnante rapidité, ses yeux réduits à des points à peu près sans usage, son râtelier surtout, armé de dents si terribles d'aspect.
+Paul. — C'est grand dommage que la taupe nous porte préjudice par ses fouilles, car il n'y a pas au monde de destructeur de vermine plus acharné.
+Louis. — J'ai toujours ouï dire et j'ai cru jusqu'ici que la taupe se nourrissait d'herbages, de racines principalement, et qu'elle creusait sous terre afin de s'en procurer.
+Paul. — Rappelez-vous la phrase qui résume nos premières conversations : Montre-moi tes dents, et je dirai ce que tu manges.`,
+        q: [
+          ['Pourquoi l\'oncle Paul a-t-il pris la taupe ?', 'elle abîmait les plantations du jardin', ['pour en faire un animal de compagnie', 'pour la manger'], 'Elle « bouleversait plantations et semis » en creusant.'],
+          ['À quoi Fabre compare-t-il les pattes de devant de la taupe ?', 'à de larges pelles', ['à des ailes', 'à des griffes de chat'], '« Ses pattes de devant, larges <strong>pelles</strong> qui remuent la terre. »'],
+          ['Comment sont les yeux de la taupe ?', 'tout petits, presque inutiles', ['très grands', 'rouges'], '« Ses yeux réduits à des points à peu près sans usage » : sous terre, elle n\'en a pas besoin.'],
+          ['Que croyait Louis ?', 'que la taupe mangeait des racines', ['que la taupe mangeait des oiseaux', 'que la taupe ne mangeait rien'], 'Louis croyait qu\'elle mangeait « des herbages, des racines » : c\'est une <strong>idée fausse</strong>.'],
+          ['Que mange vraiment la taupe ?', 'des vers et des insectes : c\'est une chasseuse de « vermine »', ['des racines', 'des carottes'], 'L\'oncle dit qu\'il n\'y a pas « de destructeur de vermine plus acharné ».'],
+          ['« Montre-moi tes dents, et je dirai ce que tu manges » : que veut dire cette phrase ?', 'les dents d\'un animal montrent ce qu\'il mange', ['il faut se brosser les dents', 'les taupes mordent'], 'Des dents pointues pour la viande, des dents plates pour les plantes : les <strong>dents</strong> sont un indice.'],
+          ['À quel genre de textes appartient ce texte ?', 'un documentaire', ['un conte', 'une fable'], 'Le texte <strong>explique</strong> et corrige une idée fausse, avec un savant et des enfants : c\'est un documentaire.'],
+        ],
+        bilan: `Ce texte est un ${T_('documentaire')} de ${T_('Jean-Henri Fabre')}. L'oncle Paul montre aux enfants une taupe : ses pattes en forme de pelles, ses yeux minuscules, ses dents pointues. Louis croyait que la taupe mangeait des racines : c'est une ${T_('idée fausse')}. Ses ${T_('dents')} montrent qu'elle mange des vers et des insectes. Le texte ${T_('explique')} et ${T_('corrige')} une erreur.`,
+        imiter: [
+          ['Quelle phrase imite la comparaison « ses pattes de devant, larges pelles » ?', 'Ses oreilles, larges éventails, chassent les mouches.', ['Ses oreilles sont grandes.', 'L\'éléphant a des oreilles.'], 'On compare une partie du corps à un <strong>outil</strong>, comme Fabre.'],
+          ['Quelle phrase corrige une idée fausse, comme le fait le texte ?', 'On croit que les chauves-souris sont aveugles ; en réalité, elles voient, mais elles se guident surtout à l\'oreille.', ['Les chauves-souris font peur.', 'Il était une fois une chauve-souris.'], 'Le modèle oppose <strong>ce qu\'on croit</strong> et <strong>ce qui est vrai</strong>.'],
+        ] },
+      { id: 'chauves', titre: 'Les chauves-souris', source: 'Jean-Henri Fabre, <em>Les Auxiliaires</em>, 1873 (chapitre IV)', img: 'Haeckel Chiroptera.jpg', leg: 'Des chauves-souris, dessinées par Ernst Haeckel en 1904',
+        texte: `Paul. — Les chauves-souris, de quoi se nourrissent-elles, s'il vous plaît ? qui de vous trois pourra me le dire ?
+À cette question de l'oncle, Émile parut se recueillir, fermant les yeux et se grattant le front ; mais aucune idée ne vint. Jules et Louis ne surent non plus que répondre.
+Paul. — Personne ne le sait, tant mieux ; vous aurez alors la satisfaction de le trouver vous-mêmes d'après la forme des dents.
+Jules. — Ces deux crocs aigus annoncent, ce me semble, un animal carnassier.
+Louis. — J'en suis sûr maintenant : la chauve-souris se nourrit de proie.
+Émile. — C'est un chasseur avide de carnage. Le chat n'a pas des dents plus féroces d'aspect.
+Paul. — Tout cela est fort juste. Oui, la chauve-souris est un chasseur, un mangeur de proie vivante, un petit ogre à qui toujours il faut de la chair fraîche. La tête d'une chauve-souris n'est guère plus grosse qu'une forte noisette.`,
+        q: [
+          ['Quelle question l\'oncle Paul pose-t-il aux enfants ?', 'de quoi se nourrissent les chauves-souris', ['où dorment les chauves-souris', 'combien d\'ailes elles ont'], 'Sa première phrase : « de quoi se nourrissent-elles ? »'],
+          ['Comment les enfants vont-ils trouver la réponse ?', 'en observant la forme des dents', ['en lisant un livre', 'en demandant à leur maman'], '« Vous aurez la satisfaction de le trouver vous-mêmes d\'après la forme des <strong>dents</strong>. »'],
+          ['Qu\'est-ce qu\'un animal carnassier ?', 'un animal qui mange de la viande, des proies', ['un animal qui mange des plantes', 'un animal qui dort le jour'], 'Les « crocs aigus » sont ceux d\'un <strong>carnassier</strong>, un mangeur de proies.'],
+          ['À quel animal Émile compare-t-il la chauve-souris ?', 'au chat', ['au chien', 'à l\'oiseau'], '« Le chat n\'a pas des dents plus féroces d\'aspect. »'],
+          ['Pourquoi l\'oncle appelle-t-il la chauve-souris « un petit ogre » ?', 'pour dire qu\'elle mange beaucoup de proies vivantes, malgré sa petite taille', ['parce qu\'elle mange les enfants', 'parce qu\'elle est géante'], 'C\'est une <strong>image</strong> drôle : un ogre, mais tout petit, avec une tête grosse comme une noisette.'],
+          ['Comment ce texte est-il présenté ?', 'comme un dialogue entre l\'oncle et les enfants', ['comme un poème', 'comme une liste de chiffres'], 'Les noms (Paul, Jules, Louis, Émile) puis leurs paroles : c\'est un <strong>dialogue</strong>.'],
+          ['À quel genre de textes appartient ce texte ?', 'un documentaire, sous forme de dialogue', ['une pièce de théâtre comique', 'un conte'], 'Le dialogue sert à <strong>expliquer</strong> comment vivent les chauves-souris : c\'est un documentaire.'],
+        ],
+        bilan: `Ce texte est un ${T_('documentaire')} de ${T_('Jean-Henri Fabre')}, écrit sous forme de ${T_('dialogue')}. L'oncle Paul pose une question aux enfants : de quoi se nourrissent les chauves-souris ? En observant leurs ${T_('dents')}, les enfants trouvent la réponse : ce sont des ${T_('carnassiers')}, des chasseurs d'insectes. L'oncle les appelle « un petit ogre » : c'est une ${T_('image')}.`,
+        imiter: [
+          ['Quelle question l\'oncle pourrait-il poser ensuite, à la manière du texte ?', 'Paul. — Et à quel moment de la journée chassent-elles, qui de vous me le dira ?', ['Paul. — Allez jouer, maintenant.', 'Paul. — Les chauves-souris sont noires.'], 'L\'oncle fait <strong>chercher</strong> les enfants par des questions : c\'est sa méthode.'],
+          ['Quelle image imite « un petit ogre à qui toujours il faut de la chair fraîche » pour parler de la mésange ?', 'un petit gendarme du jardin, qui arrête les chenilles', ['un petit oiseau', 'un oiseau bleu et jaune'], 'Une <strong>image</strong> drôle qui fait comprendre le rôle de l\'animal.'],
+        ] },
+    ],
+  },
+  /* ====================================== CM1 – CM2 ====================================== */
+  cm: {
+    recit: [
+      { from: ['cm', 'La Chèvre de monsieur Seguin (le début)'], img: 'Etude de chevre - Rosa Bonheur.jpg', leg: 'Une chèvre, étude de Rosa Bonheur',
+        bilan: `Ce texte est le début d'un ${T_('conte')} d'${T_('Alphonse Daudet')}, tiré des Lettres de mon moulin. Monsieur Seguin perd toutes ses chèvres : elles cassent leur corde et partent dans la montagne, où le loup les mange. Le ${T_('narrateur')} explique qu'elles voulaient « le grand air et la liberté ». Ce début fait craindre le pire pour la prochaine chèvre : on peut faire une ${T_('hypothèse')} sur la suite.`,
+        suite: { resume: 'Monsieur Seguin achète une nouvelle chèvre, Blanquette, toute jeune et douce. Mais elle aussi rêve de la montagne. Un jour, elle s\'échappe, découvre la liberté… et, le soir, rencontre le loup. Elle se bat toute la nuit, avec courage, puis, au matin, le loup la mange.' } },
+      { id: 'ilemyst', titre: 'L\'Île mystérieuse (le début)', source: 'Jules Verne, <em>L\'Île mystérieuse</em>, 1874-1875', img: "'The Mysterious Island' by Jules Férat 004.jpg", leg: 'Une illustration de Jules Férat pour L\'Île mystérieuse',
+        texte: `« Remontons-nous ?
+— Non ! Au contraire ! Nous descendons !
+— Pis que cela, monsieur Cyrus ! Nous tombons !
+— Pour Dieu ! Jetez du lest !
+— Voilà le dernier sac vidé !
+— Le ballon se relève-t-il ?
+— Non !
+— J'entends comme un clapotement de vagues !
+— La mer est sous la nacelle !
+— Elle ne doit pas être à cinq cents pieds de nous ! »
+Alors une voix puissante déchira l'air, et ces mots retentirent :
+« Dehors tout ce qui pèse !… tout ! et à la grâce de Dieu ! »
+Telles sont les paroles qui éclataient en l'air, au-dessus de ce vaste désert d'eau du Pacifique, vers quatre heures du soir, dans la journée du 23 mars 1865.`,
+        q: [
+          ['Où se trouvent les personnages ?', 'dans la nacelle d\'un ballon, au-dessus de la mer', ['sur un bateau', 'sur une île'], 'Ils parlent du « ballon » et de « la nacelle », et « la mer est sous la nacelle ».'],
+          ['Quel est leur problème ?', 'le ballon tombe vers la mer', ['ils sont perdus dans le désert', 'ils n\'ont plus d\'eau'], '« Nous descendons ! … Nous tombons ! »'],
+          ['Pourquoi jettent-ils du lest ?', 'pour alléger le ballon et le faire remonter', ['pour nourrir les poissons', 'pour faire du bruit'], 'Le <strong>lest</strong>, ce sont des sacs de sable : en les jetant, le ballon devient plus léger.'],
+          ['Pourquoi le texte commence-t-il par des répliques sans dire qui parle ?', 'pour nous plonger tout de suite dans l\'action et le danger', ['parce que l\'auteur a oublié', 'parce que c\'est un poème'], 'On entend des cris avant de savoir qui crie : c\'est un début <strong>in medias res</strong>, « au milieu de l\'action ».'],
+          ['Au-dessus de quel océan se passe la scène ?', 'le Pacifique', ['l\'Atlantique', 'la Méditerranée'], '« Au-dessus de ce vaste désert d\'eau du <strong>Pacifique</strong>. »'],
+          ['« Ce vaste désert d\'eau » : de quelle figure s\'agit-il ?', 'une métaphore : la mer est vue comme un désert', ['une comparaison avec « comme »', 'une rime'], 'Sans mot de comparaison, la mer immense et vide devient un <strong>désert</strong> : c\'est une métaphore.'],
+          ['Quel est le registre de ce début ?', 'dramatique : on tremble pour les personnages', ['comique', 'lyrique'], 'Le danger, les exclamations, l\'urgence : le début est <strong>dramatique</strong>.'],
+          ['À quel genre de textes appartient ce texte ?', 'un roman d\'aventure', ['une fable', 'un documentaire'], 'Un ballon dans la tempête, des héros en danger : c\'est un <strong>roman d\'aventure</strong> de Jules Verne.'],
+        ],
+        bilan: `Ce texte est le début d'un ${T_('roman d\'aventure')} de ${T_('Jules Verne')}, L'Île mystérieuse. Il commence ${T_('au milieu de l\'action')}, par des répliques : cinq passagers d'un ballon tombent vers l'océan Pacifique, pendant une tempête, en 1865. Ils jettent tout ce qui pèse pour remonter. Le ${T_('registre')} est ${T_('dramatique')} : on a peur pour eux.`,
+        suite: { resume: 'Le ballon finit par s\'écraser sur une côte inconnue : une île du Pacifique. Les naufragés de l\'air, guidés par l\'ingénieur Cyrus Smith, vont devoir tout reconstruire, et découvrir que l\'île cache un mystère.' },
+        imiter: [
+          ['Quelle réplique continue la scène dans le même style ?', '— Coupez les cordes de la nacelle ! Accrochons-nous au filet !', ['— Quelle belle journée !', '— Le ballon est fait de soie.'], 'Des répliques <strong>courtes</strong>, des exclamations : on garde l\'urgence du danger.'],
+          ['Tu commences un récit d\'aventure au milieu de l\'action, comme Jules Verne. Quel début choisis-tu ?', '« Plus vite ! Ils nous rattrapent ! — Je ne vois plus le sentier ! »', ['Il faisait beau, et Paul se leva tranquillement.', 'Ce livre parle de la jungle.'], 'On commence par des <strong>paroles</strong> pleines de danger, avant d\'expliquer.'],
+        ] },
+      { id: 'lupin', titre: 'L\'Arrestation d\'Arsène Lupin (le début)', source: 'Maurice Leblanc, <em>Arsène Lupin, gentleman-cambrioleur</em>, 1907', img: 'Arsene Lupin 1907 French edition.jpg', leg: 'La couverture de la première édition d\'Arsène Lupin, gentleman-cambrioleur (1907)',
+        texte: `Or, le second jour, à cinq cents milles des côtes françaises, par une après-midi orageuse, le télégraphe sans fil nous transmettait une dépêche dont voici la teneur :
+« Arsène Lupin à votre bord, première classe, cheveux blonds, blessure avant-bras droit, voyage seul, sous le nom de R… »
+À ce moment précis, un coup de tonnerre violent éclata dans le ciel sombre. Les ondes électriques furent interrompues. Le reste de la dépêche ne nous parvint pas. Du nom sous lequel se cachait Arsène Lupin, on ne sut que l'initiale.
+Arsène Lupin parmi nous ! l'insaisissable cambrioleur dont on racontait les prouesses dans tous les journaux depuis des mois ! Arsène Lupin, le fantaisiste gentleman qui n'opère que dans les châteaux et les salons. Arsène Lupin, l'homme aux mille déguisements : tour à tour chauffeur, ténor, bookmaker, fils de famille, adolescent, vieillard, commis-voyageur marseillais, médecin russe, torero espagnol !`,
+        q: [
+          ['Où se passe l\'histoire ?', 'sur un grand bateau, en pleine mer', ['dans un train', 'dans un château'], '« À cinq cents milles des côtes françaises » : on est sur un <strong>paquebot</strong> qui traverse l\'océan.'],
+          ['Quelle nouvelle apporte le télégraphe sans fil ?', 'Arsène Lupin est à bord', ['une tempête arrive', 'le bateau va couler'], '« Arsène Lupin à votre bord. »'],
+          ['Quels indices donne la dépêche sur Lupin ?', 'première classe, cheveux blonds, blessure au bras droit, voyage seul, nom commençant par R', ['il porte un chapeau noir', 'il est très grand'], 'Ce sont des <strong>indices</strong> pour le reconnaître parmi les passagers.'],
+          ['Pourquoi ne connaît-on pas son nom entier ?', 'un coup de tonnerre a interrompu la dépêche', ['Lupin a volé la dépêche', 'le capitaine l\'a déchirée'], 'Le tonnerre coupe les ondes : on ne sait que l\'<strong>initiale</strong>, R.'],
+          ['Qu\'est-ce qu\'un « gentleman-cambrioleur » ?', 'un voleur élégant et poli', ['un policier anglais', 'un capitaine de bateau'], 'Lupin vole, mais avec élégance, dans « les châteaux et les salons ».'],
+          ['Pourquoi Lupin est-il « l\'homme aux mille déguisements » ?', 'il prend toutes sortes d\'apparences pour ne pas être reconnu', ['il a mille costumes de fête', 'il travaille au théâtre'], 'Chauffeur, ténor, vieillard, médecin russe… L\'<strong>énumération</strong> montre qu\'il peut être n\'importe qui.'],
+          ['Qui raconte l\'histoire ?', 'un passager du bateau, qui dit « nous »', ['Arsène Lupin, qui dit « je »', 'le capitaine'], '« Nous transmettait », « parmi nous » : le narrateur est l\'un des passagers.'],
+          ['À quel genre de textes appartient ce texte ?', 'un récit policier', ['un conte merveilleux', 'une fable'], 'Un célèbre voleur caché parmi les passagers, des indices : c\'est un <strong>récit policier</strong>.'],
+        ],
+        bilan: `Ce texte est le début d'un ${T_('récit policier')} de ${T_('Maurice Leblanc')}. Sur un paquebot, en pleine mer, une dépêche annonce qu'Arsène Lupin, le célèbre ${T_('gentleman-cambrioleur')}, est à bord. Elle donne des ${T_('indices')}, mais un coup de tonnerre coupe le message : on ne connaît que l'initiale de son nom, R. Le ${T_('narrateur')} est un passager. Le ${T_('suspense')} commence : qui est Lupin ?`,
+        suite: { resume: 'Les passagers soupçonnent tous ceux dont le nom commence par R. Le narrateur se lie avec une jeune femme, Miss Nelly. À l\'arrivée à New York, le policier Ganimard attend Lupin sur le quai… et c\'est le narrateur lui-même qu\'il arrête : le narrateur, c\'était Arsène Lupin !' },
+        imiter: [
+          ['Tu ajoutes un indice dans la dépêche. Lequel garde le style télégraphique ?', 'Porte chevalière or, main gauche.', ['Il porte une jolie bague en or à la main gauche, je crois.', 'Lupin est très gentil.'], 'Une <strong>dépêche</strong> est très courte : pas de phrases complètes, seulement l\'essentiel.'],
+          ['Quelle énumération imite « tour à tour chauffeur, ténor, bookmaker… » ?', 'tour à tour boulanger, marin, professeur, clown, évêque !', ['il était boulanger', 'boulanger'], 'Une <strong>énumération</strong> de métiers très différents montre qu\'il peut être n\'importe qui.'],
+        ] },
+    ],
+    poesie: [
+      { recite: 'loup-agneau', img: 'Fables-22-loup&agneau.jpg', leg: 'Le Loup et l\'Agneau, illustrés par Benjamin Rabier (1906)', qFrom: ['cm', 'Le Loup et l\''],
+        bilan: `Ce texte est une ${T_('fable')} en ${T_('vers')} de ${T_('Jean de La Fontaine')}. Elle commence par sa ${T_('morale')} : « La raison du plus fort est toujours la meilleure ». Un Loup affamé accuse injustement un Agneau qui boit dans un ruisseau, pour avoir une raison de le manger. L'Agneau se défend avec logique, mais le plus fort impose sa loi. Le registre est ${T_('pathétique')}.` },
+      { recite: 'ciel-toit', img: 'Vue de toits (Effet de neige) - Gustave Caillebotte.jpg', leg: 'Vue de toits, effet de neige, peinte par Gustave Caillebotte en 1878',
+        bilan: `Ce texte est un ${T_('poème')} de ${T_('Paul Verlaine')}, écrit en prison. Par-dessus le toit, le poète voit le ciel calme et un arbre, il entend une cloche et un oiseau. La vie, dehors, est simple et tranquille. À la fin, il se reproche d'avoir gâché sa jeunesse. Le poème exprime ses sentiments : le ${T_('registre')} est ${T_('lyrique')}. Il est construit en ${T_('strophes')}.` },
+      { from: ['65', 'Le Renard et la Cigogne (le début)'], img: 'Jean-Baptiste Oudry - Renard et la cigogne (1747).jpg', leg: 'Le Renard et la Cigogne, peints par Jean-Baptiste Oudry en 1747',
+        bilan: `Ce texte est le début d'une ${T_('fable')} en ${T_('vers')} de ${T_('Jean de La Fontaine')}. Le Renard, avare, invite la Cigogne à dîner et lui sert une soupe claire dans une assiette plate : avec son long bec, elle ne peut rien manger. Le Renard s'est moqué d'elle ; on devine que la Cigogne va se venger. Le registre est ${T_('comique')}.`,
+        suite: { resume: 'La Cigogne invite à son tour le Renard, et sert le repas dans un vase au long col étroit : le Renard, avec son museau, ne peut rien attraper. La morale : « Trompeurs, c\'est pour vous que j\'écris : attendez-vous à la pareille. »' } },
+    ],
+    theatre: [
+      { useLecture: ['cm', 'theatre', 'medecin'],
+        bilan: `Ce texte est le début d'une ${T_('comédie')} de ${T_('Molière')}, Le Médecin malgré lui. Les deux ${T_('personnages')}, Sganarelle et sa femme Martine, se ${T_('disputent')} : chacun veut être le maître. Sganarelle, simple faiseur de fagots, se vante d'être savant parce qu'il a servi un médecin. Chaque prise de parole est une ${T_('réplique')}.`,
+        suite: { resume: 'Pour se venger de son mari, qui l\'a battue, Martine fait croire à deux serviteurs que Sganarelle est un grand médecin… qui n\'avoue son talent que si on le bat à coups de bâton ! Sganarelle devient ainsi médecin malgré lui.' } },
+      { id: 'grammaire', titre: 'La Grammaire (scène 1)', source: 'Eugène Labiche et Alphonse Jolly, <em>La Grammaire</em>, 1867', theatre: true, img: 'Hortense Haudebourt-Lescot - A Commedia dell\'arte street play, 1820.jpg', leg: 'Une comédie jouée dans la rue, peinte par Hortense Haudebourt-Lescot en 1820',
+        texte: SCENE(`
+<em>Un salon de campagne. Au lever du rideau, Jean, le domestique, range de la vaisselle devant un buffet.</em>
+JEAN. — L'ennui de la vaisselle, quand on l'a rangée, c'est qu'il faut la déranger.
+<em>Un saladier lui échappe des mains et se casse.</em>
+MACHUT, <em>entrant</em>. — Paf !
+JEAN. — Sacrebleu ! le saladier doré !
+MACHUT. — Tu travailles bien, toi !
+JEAN. — Ah ! ce n'est que le vétérinaire !… Vous m'avez fait peur.
+MACHUT. — Qu'est-ce que va dire M. Caboussat, ton maître, en voyant cette fabrique de castagnettes ?
+JEAN, <em>ramassant les morceaux</em>. — Il ne la verra pas… j'enterre les morceaux au fond du jardin… j'ai là une petite fosse… près de l'abricotier… c'est propre et gazonné.
+BLANCHE, <em>entrant</em>. — Jean ! <em>(Apercevant Machut.)</em> Ah ! bonjour, monsieur Machut. <em>(À Jean.)</em> Tu n'as pas vu le saladier doré ?
+JEAN, <em>cachant les morceaux dans son tablier</em>. — Non, mademoiselle.
+BLANCHE. — Je le cherche pour y mettre des fraises. C'est étonnant, la quantité de vaisselle qui disparaît…
+JEAN. — On ne casse pourtant rien…`),
+        q: [
+          ['Que casse Jean au début de la scène ?', 'le saladier doré', ['une assiette', 'une carafe'], 'Le saladier lui échappe : « Sacrebleu ! le saladier doré ! »'],
+          ['Qui est Machut ?', 'le vétérinaire', ['le maître de Jean', 'le frère de Blanche'], 'Jean le dit : « Ah ! ce n\'est que le <strong>vétérinaire</strong> ! »'],
+          ['« Paf ! » : comment appelle-t-on ce mot ?', 'une onomatopée', ['une didascalie', 'une rime'], '« Paf ! » imite le bruit du saladier qui se casse : c\'est une <strong>onomatopée</strong>.'],
+          ['Que fait Jean des morceaux de vaisselle cassée ?', 'il les enterre au fond du jardin', ['il les recolle', 'il les montre à son maître'], '« J\'enterre les morceaux au fond du jardin… près de l\'abricotier. »'],
+          ['Pourquoi la réplique « On ne casse pourtant rien… » fait-elle rire ?', 'Jean ment, alors que le public vient de le voir casser le saladier', ['Jean est sincère', 'Blanche le croit cassé'], 'Le public sait la vérité, Blanche non : c\'est un <strong>comique de situation</strong>.'],
+          ['« Cette fabrique de castagnettes » : de quoi Machut se moque-t-il ?', 'du bruit de la vaisselle que Jean casse', ['de la musique', 'de la cuisine'], 'Les morceaux qui s\'entrechoquent font penser à des <strong>castagnettes</strong> : c\'est une image moqueuse.'],
+          ['À quel genre de textes appartient ce texte ?', 'une comédie', ['une tragédie', 'un documentaire'], 'Un domestique maladroit qui ment pour cacher ses bêtises : c\'est une <strong>comédie</strong>.'],
+        ],
+        bilan: `Ce texte est le début d'une ${T_('comédie')} d'${T_('Eugène Labiche')}, La Grammaire. Jean, le domestique, casse le saladier doré et enterre les morceaux au fond du jardin. Quand Blanche cherche le saladier, il ${T_('ment')} : « On ne casse pourtant rien… ». Le public sait la vérité : c'est un ${T_('comique de situation')}. « Paf ! » est une ${T_('onomatopée')}.`,
+        suite: { resume: 'Dans la suite, on apprend que le maître de Jean, monsieur Caboussat, veut devenir président du comice agricole… mais il cache un terrible secret : il ne connaît pas l\'orthographe ! Sa fille Blanche écrit tous ses discours à sa place.' },
+        imiter: [
+          ['Quelle réplique de Jean garde son caractère de menteur maladroit ?', 'JEAN. — Le saladier ? Il est peut-être parti en vacances…', ['JEAN. — Pardon, mademoiselle, je l\'ai cassé.', 'JEAN. — Le saladier est en porcelaine.'], 'Jean <strong>ment</strong> avec des excuses absurdes : c\'est drôle.'],
+          ['Quelle didascalie convient si Blanche découvre les morceaux ?', 'Blanche aperçoit un morceau doré qui dépasse du tablier de Jean.', ['Blanche dit : « Je vois un morceau. »', 'Blanche est une jeune fille.'], 'La <strong>didascalie</strong> décrit ce qu\'on voit sur scène.'],
+        ] },
+      { id: 'perrichon', titre: 'Le Voyage de monsieur Perrichon (acte II, scène 7)', source: 'Eugène Labiche et Édouard Martin, <em>Le Voyage de monsieur Perrichon</em>, 1860', theatre: true, img: 'Molière le Médecin malgré lui.jpg', leg: 'Une gravure de théâtre ancienne',
+        texte: SCENE(`
+<em>Dans une auberge, au pied de la mer de Glace, un glacier des Alpes. Monsieur Perrichon, un riche carrossier en voyage, veut écrire une belle pensée sur le livre des voyageurs.</em>
+<em>Il s'assied à droite et écrit.</em>
+DANIEL, <em>à part</em>. — Il paraît qu'il a trouvé sa pensée… la jolie pensée.
+PERRICHON, <em>achevant d'écrire</em>. — Là !… voilà ce que c'est ! <em>(Lisant avec emphase.)</em> « Que l'homme est petit quand on le contemple du haut de la mère de Glace ! »
+DANIEL. — Sapristi ! c'est fort !
+ARMAND, <em>à part</em>. — Courtisan !
+PERRICHON, <em>modestement</em>. — Ce n'est pas l'idée de tout le monde.
+DANIEL, <em>à part</em>. — Ni l'orthographe ; il a écrit mère, r, e !
+PERRICHON, <em>à l'aubergiste, lui montrant le livre ouvert sur la table</em>. — Prenez garde ! c'est frais !`),
+        q: [
+          ['Où se passe la scène ?', 'dans une auberge des Alpes, près de la mer de Glace', ['au bord de la mer', 'à Paris'], 'La didascalie le dit : « au pied de la <strong>mer de Glace</strong>, un glacier des Alpes ».'],
+          ['Que veut faire Perrichon ?', 'écrire une belle pensée sur le livre des voyageurs', ['acheter un glacier', 'partir en bateau'], 'Il veut laisser « une jolie pensée » sur le livre de l\'auberge.'],
+          ['Quelle faute d\'orthographe fait Perrichon ?', 'il écrit « mère » au lieu de « mer »', ['il écrit « glasse »', 'il oublie une majuscule'], '« Mère » (la maman) et « mer » (l\'eau) sont des <strong>homophones</strong> : ils se prononcent pareil.'],
+          ['Que veut dire « à part » dans les didascalies ?', 'le personnage parle pour lui, les autres ne l\'entendent pas', ['le personnage sort de scène', 'le personnage crie'], 'C\'est un <strong>aparté</strong> : seul le public entend.'],
+          ['Que pense vraiment Daniel de la pensée de Perrichon ?', 'il s\'en moque, en aparté', ['il l\'admire sincèrement', 'il ne l\'a pas lue'], 'Tout haut : « c\'est fort ! » ; tout bas, il se moque de l\'orthographe. C\'est un <strong>double langage</strong>.'],
+          ['« Lisant avec emphase » : que veut dire « emphase » ?', 'avec un ton solennel, exagéré', ['à voix basse', 'en pleurant'], 'Perrichon est très <strong>fier</strong> de lui : il lit avec emphase, et cela le rend ridicule.'],
+          ['À quel genre de textes appartient ce texte ?', 'une comédie', ['un roman d\'aventure', 'un poème'], 'Un bourgeois vaniteux et ridicule, des moqueries : c\'est une <strong>comédie</strong>.'],
+        ],
+        bilan: `Ce texte est un extrait d'une ${T_('comédie')} d'${T_('Eugène Labiche')}. Monsieur Perrichon, un riche bourgeois en voyage dans les Alpes, écrit une pensée solennelle sur le livre de l'auberge… avec une faute : « mère de Glace ». « Mer » et « mère » sont des ${T_('homophones')}. Daniel le flatte tout haut et se moque de lui en ${T_('aparté')}. Perrichon est ${T_('vaniteux')} et ridicule.`,
+        imiter: [
+          ['Quelle pensée solennelle et ridicule Perrichon pourrait-il écrire ensuite ?', '« Que la montagne est haute quand on la regarde d\'en bas ! »', ['« J\'ai bien mangé. »', '« La montagne fait trois mille mètres. »'], 'Une <strong>évidence</strong> dite avec emphase : c\'est le comique de Perrichon.'],
+          ['Quel aparté peut ajouter Armand ?', 'ARMAND, à part. — Pauvre Perrichon… il ne sait même pas écrire « mer » !', ['ARMAND. — Bravo, monsieur Perrichon !', 'ARMAND, criant. — Il a fait une faute !'], 'L\'<strong>aparté</strong> est dit pour le public seul.'],
+        ] },
+    ],
+    lettre: [
+      { id: 'installation', titre: 'Installation', source: 'Alphonse Daudet, <em>Lettres de mon moulin</em>, 1869 (la première lettre)', img: "'Le Moulin d'Alphonse Daudet à Fontvieille', June 1888 by Vincent van Gogh.jpg", leg: 'Le moulin d\'Alphonse Daudet à Fontvieille, dessiné par Vincent van Gogh en 1888',
+        texte: `Ce sont les lapins qui ont été étonnés !… Depuis si longtemps qu'ils voyaient la porte du moulin fermée, les murs et la plate-forme envahis par les herbes, ils avaient fini par croire que la race des meuniers était éteinte, et, trouvant la place bonne, ils en avaient fait quelque chose comme un quartier général. La nuit de mon arrivée, il y en avait bien, sans mentir, une vingtaine assis en rond sur la plate-forme, en train de se chauffer les pattes à un rayon de lune… Le temps d'entrouvrir une lucarne, frrt ! voilà le bivouac en déroute, et tous ces petits derrières blancs qui détalent, la queue en l'air, dans le fourré. J'espère bien qu'ils reviendront.
+Quelqu'un de très étonné aussi, en me voyant, c'est le locataire du premier, un vieux hibou sinistre, à tête de penseur, qui habite le moulin depuis plus de vingt ans. Il m'a regardé un moment avec son œil rond ; puis, tout effaré de ne pas me reconnaître, il s'est mis à faire : « Hou ! hou ! » et à secouer péniblement ses ailes grises de poussière.`,
+        q: [
+          ['Où vient de s\'installer le narrateur ?', 'dans un vieux moulin abandonné', ['dans un château', 'dans une ferme'], 'Les lapins voyaient « la porte du <strong>moulin</strong> fermée » depuis longtemps.'],
+          ['Pourquoi les lapins sont-ils étonnés ?', 'ils croyaient qu\'il n\'y avait plus de meunier', ['ils n\'ont jamais vu d\'homme', 'il fait nuit'], 'Ils croyaient « que la race des meuniers était éteinte ».'],
+          ['Que font les lapins la nuit de son arrivée ?', 'ils sont assis en rond, au clair de lune', ['ils dorment', 'ils mangent les murs'], '« Une vingtaine assis en rond… en train de se chauffer les pattes à un rayon de lune. » L\'image est <strong>drôle</strong>.'],
+          ['« Frrt ! » : comment appelle-t-on ce mot ?', 'une onomatopée', ['une rime', 'un nom de lapin'], '« Frrt ! » imite le bruit des lapins qui s\'enfuient : c\'est une <strong>onomatopée</strong>.'],
+          ['Qui est « le locataire du premier » ?', 'un vieux hibou', ['un meunier', 'un voisin'], 'C\'est « un vieux hibou sinistre, à tête de penseur », qui habite le moulin depuis vingt ans. Daudet parle de lui comme d\'une personne.'],
+          ['Que montre la phrase « J\'espère bien qu\'ils reviendront » ?', 'le narrateur aime les animaux et veut partager le moulin avec eux', ['il veut les chasser', 'il a peur des lapins'], 'Il est <strong>amusé</strong> et <strong>tendre</strong> avec les bêtes.'],
+          ['À quel genre de textes appartient ce texte ?', 'une lettre, dans un livre de lettres', ['une pièce de théâtre', 'une fable'], 'Ce texte ouvre les <strong>Lettres de mon moulin</strong> : Daudet écrit à ses amis parisiens pour raconter sa vie en Provence.'],
+        ],
+        bilan: `Ce texte est la première ${T_('lettre')} des Lettres de mon moulin, écrites par ${T_('Alphonse Daudet')}. Le ${T_('narrateur')}, qui dit « je », vient de s'installer dans un vieux moulin de Provence. Il raconte avec humour l'étonnement des habitants : les lapins, qui s'enfuient (« frrt ! », une ${T_('onomatopée')}), et un vieux hibou, « le locataire du premier ». Il parle des animaux comme de personnes : c'est une ${T_('personnification')}.`,
+        suite: { texte: `N'importe ! tel qu'il est, avec ses yeux clignotants et sa mine renfrognée, ce locataire silencieux me plaît encore mieux qu'un autre, et je me suis empressé de lui renouveler son bail.` },
+        imiter: [
+          ['Tu écris à un ami pour raconter ton arrivée dans une maison de vacances. Quel début imite Daudet ?', 'Ce sont les hirondelles qui ont été surprises ! Elles croyaient la maison à elles.', ['La maison de vacances a quatre chambres.', 'Cher ami, je vais bien.'], 'Comme Daudet, on commence par l\'<strong>étonnement des animaux</strong>, avec humour.'],
+          ['Quelle phrase imite la façon dont Daudet parle du hibou comme d\'une personne ?', 'Le voisin du grenier, un vieux chat grincheux, m\'a regardé de haut.', ['Il y a un chat dans le grenier.', 'Le chat est un animal.'], 'On présente l\'animal comme un <strong>voisin</strong> : c\'est une personnification.'],
+        ] },
+      { id: 'hugo-etaples', titre: 'J\'ai tracé ton nom sur le sable', source: 'Victor Hugo, lettre à sa fille Léopoldine, Étaples, 3 septembre 1837 (<em>Correspondance</em>)', img: 'Léopoldine au Livre d\'Heures, 768.jpg', leg: 'Léopoldine Hugo, peinte par Auguste de Châtillon en 1835',
+        texte: `Étaples, près Boulogne-sur-Mer, 3 septembre, 9 heures du soir.
+J'ai passé Dunkerque, j'ai passé Calais, j'ai passé Boulogne-sur-Mer, ma Didine bien-aimée, et j'ai déjà relu bien des fois tes deux gentilles petites lettres. Je viens de me promener au bord de la mer en pensant à toi, mon pauvre petit ange. J'ai cueilli pour toi cette fleur dans la dune. C'est une pensée sauvage qu'a arrosée plus d'une fois l'écume de l'océan. Garde-la pour l'amour de ton petit père qui t'aime tant.
+Et puis, mon ange, j'ai tracé ton nom sur le sable : Didi. La vague de la haute mer l'effacera cette nuit, mais ce que rien n'effacera, c'est l'amour que ton père a pour toi.
+Ton petit père,
+V.`,
+        q: [
+          ['D\'où Victor Hugo écrit-il cette lettre ?', 'd\'Étaples, au bord de la mer', ['de Paris', 'de Calais'], 'Le lieu et la date sont en haut de la lettre : « <strong>Étaples</strong>, près Boulogne-sur-Mer ».'],
+          ['Quelles villes a-t-il traversées ?', 'Dunkerque, Calais et Boulogne-sur-Mer', ['Paris et Lyon', 'Rouen et Le Havre'], '« J\'ai passé Dunkerque, j\'ai passé Calais, j\'ai passé Boulogne-sur-Mer » : la répétition de « j\'ai passé » montre le long voyage.'],
+          ['Que glisse-t-il dans la lettre ?', 'une fleur cueillie dans la dune', ['un coquillage', 'une photographie'], '« J\'ai cueilli pour toi cette fleur dans la dune. »'],
+          ['Une « pensée » : quels sont les deux sens de ce mot ici ?', 'une fleur, et une pensée pour sa fille', ['un livre et une idée', 'une vague et un nuage'], 'La <strong>pensée</strong> est une fleur ; c\'est aussi le fait de penser à quelqu\'un. Hugo joue sur les deux sens.'],
+          ['Qu\'a-t-il écrit sur le sable ?', 'le nom de sa fille, « Didi »', ['son propre nom', 'un poème'], '« J\'ai tracé ton nom sur le sable : Didi. »'],
+          ['Que veut dire la dernière phrase avant la signature ?', 'la mer effacera le nom, mais jamais l\'amour du père', ['le père oubliera sa fille', 'il faut éviter la mer la nuit'], 'Le nom s\'efface, l\'amour reste : c\'est une <strong>opposition</strong> pleine de tendresse.'],
+          ['À quel genre de textes appartient ce texte ?', 'une lettre', ['un récit d\'aventure', 'une fable'], 'Un lieu, une date, un destinataire (« ma Didine »), une signature : c\'est une <strong>lettre</strong>.'],
+        ],
+        bilan: `Ce texte est une ${T_('lettre')} de ${T_('Victor Hugo')} à sa fille Léopoldine. Il voyage au bord de la mer, à Étaples. Il lui envoie une fleur, une « pensée » : le mot a deux ${T_('sens')}. Il a écrit son nom sur le sable ; la mer l'effacera, mais pas son amour : c'est une ${T_('opposition')}. La lettre commence par un ${T_('lieu')} et une ${T_('date')}, et finit par une ${T_('signature')}.`,
+        suite: { texte: `Tout le jour je regardais les églises et les peintures, et puis, le soir, je regardais le ciel, et je songeais encore à toi, ma Didine, en voyant cette belle constellation, ce beau chariot de Dieu, que je t'ai appris à distinguer parmi les étoiles. Vois, mon enfant, comme Dieu est grand, et comme nous sommes petits : où nous mettons des taches d'encre, il pose des soleils.` },
+        imiter: [
+          ['Quelle phrase imite « J\'ai passé Dunkerque, j\'ai passé Calais, j\'ai passé Boulogne » ?', 'J\'ai vu Lyon, j\'ai vu Marseille, j\'ai vu Nice.', ['Je suis allé dans plusieurs villes.', 'Lyon est une grande ville.'], 'Une <strong>répétition</strong> du même verbe pour dire le long voyage.'],
+          ['Quelle phrase imite l\'opposition « La vague l\'effacera, mais ce que rien n\'effacera, c\'est l\'amour » ?', 'Le vent emportera cette feuille, mais rien n\'emportera mon amitié pour toi.', ['Le vent emporte les feuilles.', 'Je t\'aime beaucoup.'], 'Une chose fragile <strong>opposée</strong> à un sentiment qui dure.'],
+        ] },
+      { id: 'hugo-juin', titre: 'Je te réponds tout de suite', source: 'Victor Hugo, lettre à sa fille Léopoldine, 25 juin 1839 (<em>Correspondance</em>)', img: 'Léopoldine au Livre d\'Heures, 768.jpg', leg: 'Léopoldine Hugo, peinte par Auguste de Châtillon en 1835',
+        texte: `Mardi, 25 juin, 8 h. du soir.
+Je te réponds tout de suite, chère enfant, afin que cette lettre t'arrive avant ton départ. Ton petit billet m'a fait bien plaisir. Tu t'amuses, tu es contente, cela suffit à tes parents, ma fille ; nous te sentons heureuse, nous sommes heureux.
+Il ne faut pas t'étonner si ta bonne mère ne t'a pas écrit. Elle est bien occupée, tu le sais. Elle a toute la maison à tenir, et elle passe tous les jours quatre heures à faire travailler ce pauvre ange de Dédé.
+Moi je te remercie d'avoir copié ces vers. J'ai pris quelques heures aux promenades, aux jeux, aux causeries sous les arbres ; mais puisque cela ne t'a pas ennuyée, je suis content. Cela t'a fait penser à ton père qui n'a besoin de rien pour penser à toi.`,
+        q: [
+          ['Pourquoi Victor Hugo répond-il « tout de suite » ?', 'pour que la lettre arrive avant le départ de sa fille', ['parce qu\'il est en colère', 'parce qu\'il part en voyage'], '« Afin que cette lettre t\'arrive avant ton départ. »'],
+          ['Qu\'est-ce qui suffit au bonheur des parents ?', 'savoir leur fille heureuse', ['recevoir de l\'argent', 'qu\'elle rentre vite'], '« Tu t\'amuses, tu es contente, cela suffit à tes parents. »'],
+          ['Pourquoi la mère n\'a-t-elle pas écrit ?', 'elle est très occupée par la maison et par Dédé', ['elle est fâchée', 'elle est en voyage'], 'Elle a « toute la maison à tenir » et fait travailler Dédé quatre heures par jour.'],
+          ['Qui est Dédé ?', 'la petite sœur de Léopoldine', ['le chien de la famille', 'la cuisinière'], 'Dédé, c\'est Adèle, la plus jeune des enfants : la mère la « fait travailler ».'],
+          ['Qu\'a fait Léopoldine pour son père ?', 'elle a copié des vers', ['elle a dessiné', 'elle a cuisiné'], '« Je te remercie d\'avoir copié ces vers » : les poèmes de son père.'],
+          ['Que veut dire « ton père qui n\'a besoin de rien pour penser à toi » ?', 'il pense à elle tout le temps, sans qu\'on le lui rappelle', ['il l\'a oubliée', 'il veut un cadeau'], 'C\'est une façon tendre de dire qu\'elle est <strong>toujours</strong> dans ses pensées.'],
+          ['À quel genre de textes appartient ce texte ?', 'une lettre', ['un poème', 'un documentaire'], 'Une date, une heure, une réponse à un « petit billet » : c\'est une <strong>lettre</strong>.'],
+        ],
+        bilan: `Ce texte est une ${T_('lettre')} de ${T_('Victor Hugo')} à sa fille Léopoldine. Il ${T_('répond')} tout de suite à son « petit billet », pour que la lettre arrive avant son départ. Il est heureux de la savoir heureuse, explique pourquoi sa mère n'a pas écrit, et la remercie d'avoir copié ses vers. La dernière phrase montre sa ${T_('tendresse')}. La lettre commence par une ${T_('date')} et une ${T_('heure')}.`,
+        imiter: [
+          ['Tu réponds à une lettre. Quel début imite celui de Victor Hugo ?', 'Je te réponds tout de suite, chère cousine, pour que ma lettre arrive avant ton anniversaire.', ['Bonjour cousine.', 'Les lettres arrivent par la poste.'], 'On dit qu\'on <strong>répond</strong>, et pourquoi on se dépêche.'],
+          ['Quelle phrase de fin imite « ton père qui n\'a besoin de rien pour penser à toi » ?', 'ta sœur, qui n\'a pas besoin d\'une photo pour se souvenir de ton sourire', ['ta sœur', 'à bientôt'], 'Une <strong>phrase tendre</strong>, qui dit qu\'on pense à l\'autre sans cesse.'],
+        ] },
+    ],
+    bd: [
+      { id: 'piege', titre: 'Un drôle de piège', source: 'Benjamin Rabier, image d\'Épinal (Imagerie Pellerin, n° 369)', bd: true,
+        img: "Série aux armes d'Epinal. N° 369, Histoires & scènes humoristiques, contes moraux, merveilleux. Un drôle de piège - estampe - Benjamin Rabier - btv1b55001822s.jpg",
+        leg: 'Une planche de Benjamin Rabier, en six cases, imprimée à Épinal',
+        cases: [
+          `Un pigeon mort, un bloc de bois, une corde, une bougie et un âne… c'est tout ; avec cela vous êtes sûr de votre affaire. Après avoir attaché le pigeon mort et la bougie allumée aux deux extrémités de la corde, puis l'âne à un piquet, vous adoptez le dispositif figuré ci-dessus, en ayant soin de bien calculer vos distances.`,
+          `L'âne, sentant une douce chaleur vers le creux de l'estomac, sommeille paisiblement en faisant sa digestion. Maître Renard, n'entendant aucun bruit, se glisse sournoisement entre l'âne et le bloc. Après quelques instants d'attente, le prudent animal se dresse et jette sur le pigeon des regards de convoitise.`,
+          `Succombant à la tentation, il se décide enfin à sauter sur le bloc, et à saisir sa proie, qu'il tire violemment à lui… c'est là le moment psychologique : grâce à sa disposition, la corde entraîne la bougie, qui, glissant entre les pattes du bourricot, vient passer juste sous l'extrémité de sa queue, et met ainsi le feu à la touffe de poils qui en fait l'ornement.`,
+          `Cette sensation aussi douloureuse qu'inattendue trouble désagréablement Maître Aliboron dans sa somnolence ; son mécontentement se traduit par une formidable ruade, qui, si les distances ont été convenablement calculées, atteint le renard en plein corps et l'envoie, broyé, à plusieurs pieds dans les airs.`,
+          `Et si, en outre, vous avez eu l'ingénieuse idée de placer votre piège à portée convenable du baquet d'eau qui sert aux ébats de vos canards, il y a des chances pour que le résultat soit plus complet encore, le renard pouvant fort bien, avec la guigne qui le poursuit, y piquer une tête en retombant.`,
+          `Il vous suffit alors de le cueillir, à la grande joie de toute la basse-cour. Comme je vous le disais, c'est donc un piège très simple : le tout est de savoir s'en servir…`,
+        ],
+        q: [
+          ['Que veut-on attraper avec ce piège ?', 'un renard qui mange les volailles', ['un lapin', 'un loup'], 'Le titre de la planche le dit : se débarrasser d\'un renard « qui a la mauvaise habitude de dévorer vos volailles ».'],
+          ['Que met-on sur le bloc de bois pour attirer le renard ?', 'un pigeon mort', ['un morceau de fromage', 'une poule vivante'], 'Case 1 : le pigeon mort est attaché à un bout de la corde.'],
+          ['Qu\'y a-t-il à l\'autre bout de la corde ?', 'une bougie allumée, sous la queue de l\'âne', ['une cloche', 'une pierre'], 'Cases 1 et 3 : quand le renard tire le pigeon, la bougie glisse sous la queue de l\'âne.'],
+          ['Que fait l\'âne quand la bougie lui brûle la queue ?', 'une formidable ruade', ['il s\'enfuit', 'il se met à braire'], 'Case 4 : l\'âne lance une <strong>ruade</strong>, un grand coup de pattes arrière, qui envoie le renard en l\'air.'],
+          ['Où tombe le renard ?', 'dans le baquet d\'eau des canards', ['sur le toit', 'dans la forêt'], 'Case 5 : il pique une tête dans le <strong>baquet</strong> des canards.'],
+          ['« Maître Aliboron » : qui désigne-t-on ainsi ?', 'l\'âne', ['le renard', 'le fermier'], 'C\'est un vieux surnom de l\'<strong>âne</strong>, que La Fontaine emploie déjà. Le renard, lui, est « Maître Renard ».'],
+          ['Le texte s\'adresse au lecteur (« vous »). Pourquoi ?', 'pour faire comme un mode d\'emploi, de façon comique', ['parce que c\'est une lettre', 'parce que le lecteur est un renard'], 'La planche imite un <strong>mode d\'emploi</strong> sérieux pour un piège farfelu : c\'est ce qui fait rire.'],
+          ['Combien de cases compte la planche ?', 'six', ['quatre', 'dix'], 'Trois rangées de deux images : six <strong>cases</strong>, chacune avec sa <strong>légende</strong> dessous.'],
+        ],
+        bilan: `Ce texte est une ${T_('histoire en images')}, l'ancêtre de la ${T_('bande dessinée')}, de ${T_('Benjamin Rabier')}. En six ${T_('cases')}, avec une ${T_('légende')} sous chaque image, elle explique comme un ${T_('mode d\'emploi')} un piège farfelu : le renard tire un pigeon mort, une bougie brûle la queue de l'âne, l'âne lance une ruade et le renard tombe dans le baquet des canards. L'histoire est ${T_('comique')}.`,
+        imiter: [
+          ['Quelle légende imite le ton de mode d\'emploi de la planche ?', 'Prenez ensuite un seau d\'eau, placez-le avec soin au-dessus de la porte, et attendez le visiteur.', ['Le renard est roux.', 'Il était une fois un renard.'], 'Des <strong>verbes à l\'impératif</strong> (« prenez », « placez ») et le « vous » : le ton du mode d\'emploi.'],
+          ['Quelle bulle pourrait dire le renard à la case 4, dans une BD moderne ?', '« Aïïïe ! »', ['« L\'âne lance une ruade. »', '« Maître Aliboron sommeille. »'], 'Une <strong>bulle</strong> contient les paroles ou les cris du personnage ; la légende raconte.'],
+        ] },
+    ],
+    doc: [
+      { id: 'cigalefabre', titre: 'La Cigale et la Fourmi, vues par un savant', source: 'Jean-Henri Fabre, <em>Souvenirs entomologiques</em>, cinquième série, 1897', img: 'Lyristes plebejus3.jpg', leg: 'Une cigale de Provence',
+        texte: `Qui ne connaît, au moins de nom, la Cigale ? Sa réputation de chanteuse passionnée, imprévoyante de l'avenir, a servi de thème à nos premiers exercices de mémoire. En de petits vers, aisément appris, on nous la montre fort dépourvue quand la bise est venue et courant crier famine chez la Fourmi, sa voisine.
+La plupart ignorent le chant de la Cigale, cantonnée dans la région de l'olivier : nous savons tous, grands et petits, sa déconvenue auprès de la Fourmi.
+L'enfant est le conservateur par excellence. Avec lui se conserveront les grossiers non-sens qui font le tissu de la fable : la Cigale souffrira toujours de la faim quand viendront les froids, bien qu'il n'y ait plus de Cigales en hiver ; elle demandera toujours l'aumône de quelques grains de blé, nourriture incompatible avec son délicat suçoir ; en suppliante, elle fera la quête de mouches et de vermisseaux, elle qui ne mange jamais.`,
+        q: [
+          ['De quelle fable parle Fabre ?', 'La Cigale et la Fourmi, de La Fontaine', ['Le Corbeau et le Renard', 'Le Loup et l\'Agneau'], 'Il cite la Cigale « fort dépourvue quand la bise est venue », chez la Fourmi.'],
+          ['Où vit la cigale, d\'après Fabre ?', 'dans le Midi, la région de l\'olivier', ['partout en France', 'dans les montagnes'], 'Elle est « cantonnée dans la région de l\'olivier » : le sud de la France.'],
+          ['Quelle première erreur de la fable Fabre relève-t-il ?', 'il n\'y a plus de cigales en hiver', ['les cigales ne chantent pas', 'les fourmis n\'existent pas'], 'La Cigale ne peut pas avoir faim l\'hiver : « il n\'y a plus de Cigales en hiver ».'],
+          ['Pourquoi la cigale ne peut-elle pas manger de grains de blé ?', 'elle n\'a pas de mâchoires, mais un suçoir', ['elle n\'aime pas le blé', 'le blé est trop cher'], 'Son « délicat <strong>suçoir</strong> » lui sert à aspirer la sève des arbres.'],
+          ['Que veut dire « l\'enfant est le conservateur par excellence » ?', 'ce qu\'un enfant apprend par cœur, il le garde toute sa vie', ['les enfants aiment les vieilles choses', 'les enfants gardent leurs jouets'], 'Les fables apprises enfant restent en mémoire, même quand elles disent des choses fausses.'],
+          ['Que cherche à montrer ce texte ?', 'que la fable se trompe sur la vraie vie de la cigale', ['que La Fontaine est un mauvais poète', 'que les fourmis sont méchantes'], 'Fabre <strong>corrige</strong> les erreurs scientifiques de la fable.'],
+          ['À quel genre de textes appartient ce texte ?', 'un documentaire scientifique', ['une fable', 'un conte'], 'Un savant, l\'entomologiste Fabre, <strong>explique</strong> la vraie vie d\'un insecte : c\'est un documentaire.'],
+        ],
+        bilan: `Ce texte est un ${T_('documentaire')} du savant ${T_('Jean-Henri Fabre')}, spécialiste des insectes. Il parle de la fable de La Fontaine, La Cigale et la Fourmi, que tous les enfants apprennent par cœur, et en ${T_('corrige')} les erreurs : il n'y a plus de cigales en hiver, et la cigale, qui a un ${T_('suçoir')}, ne mange ni grain, ni mouche, ni vermisseau. Il distingue la ${T_('fiction')} de la ${T_('réalité')}.`,
+        suite: { texte: `À qui revient la responsabilité de ces étranges erreurs ? La Fontaine, qui nous charme dans la plupart de ses fables par une exquise finesse d'observation, est ici bien mal inspiré. Il connaît à fond ses premiers sujets, le Renard, le Loup, le Chat, le Bouc, le Corbeau, le Rat, la Belette et tant d'autres. Mais la Cigale est étrangère là où gambade Jeannot Lapin ; La Fontaine ne l'a jamais entendue, ne l'a jamais vue.` },
+        imiter: [
+          ['Quelle phrase corrige une autre fable, à la manière de Fabre ?', 'Le corbeau ne mange guère de fromage, et il chante fort mal : le renard le savait bien !', ['Le corbeau est noir et le renard est roux.', 'Il était une fois un corbeau.'], 'On oppose la <strong>fable</strong> et la <strong>réalité</strong> observée par le savant.'],
+          ['Quelle phrase pourrait être ajoutée au documentaire ?', 'Seul le mâle chante, en faisant vibrer de petites membranes sur son ventre.', ['La cigale chante pour être heureuse.', 'Les cigales sont jolies.'], 'Un <strong>fait vrai</strong> et précis sur l\'insecte.'],
+        ] },
+      { id: 'hirondelles', titre: 'Les hirondelles', source: 'Jean-Henri Fabre, <em>Les Auxiliaires</em>, 1873 (chapitre XXIX)', img: 'Barn Swallow (Hirundo rustica) (10).jpg', leg: 'Des hirondelles rustiques',
+        texte: `Voici des tribus qui se livrent à la grande chasse aérienne, qui poursuivent au vol, dans les plaines de l'air, moucherons, phalènes, teignes, cousins, scarabées. Il leur faut un bec court, mais très largement ouvert, qui happe sûrement les moucherons au passage, un bec où la proie s'engouffre toute seule sans que l'oiseau ralentisse un instant son essor. Mais il faut avant tout des ailes infatigables, rapides, que ne lasse pas la fuite désespérée d'un gibier lancé à toute vitesse. Bec démesurément fendu, ailes excessives, tel doit être en résumé l'oiseau des grandes chasses aériennes.
+En tête est l'hirondelle, chauve-souris du plein jour, comme la chauve-souris est l'hirondelle des premières ombres de la nuit. L'une et l'autre chassent les insectes volants ; elles les poursuivent en des allées et des venues sans fin, croisées et recroisées de mille façons.`,
+        q: [
+          ['Que chassent les hirondelles ?', 'des insectes volants', ['des souris', 'des poissons'], 'Moucherons, phalènes, teignes, cousins : des <strong>insectes</strong>, attrapés en vol.'],
+          ['Comment est le bec de l\'hirondelle ?', 'court, mais très largement ouvert', ['long et pointu', 'crochu'], 'Un bec « court, mais très largement ouvert », où « la proie s\'engouffre toute seule ».'],
+          ['Pourquoi lui faut-il des ailes infatigables ?', 'pour poursuivre longtemps des insectes rapides', ['pour porter de lourdes proies', 'pour nager'], 'Il faut suivre « la fuite désespérée d\'un gibier lancé à toute vitesse ».'],
+          ['Que veut dire « l\'hirondelle, chauve-souris du plein jour » ?', 'elle chasse les insectes le jour, comme la chauve-souris la nuit', ['elle dort la tête en bas', 'elle a des ailes de peau'], 'Fabre <strong>compare</strong> les deux chasseuses d\'insectes : l\'une de jour, l\'autre de nuit.'],
+          ['« Les plaines de l\'air » : de quelle figure s\'agit-il ?', 'une métaphore', ['une comparaison avec « comme »', 'une onomatopée'], 'Le ciel devient une <strong>plaine</strong> où l\'on chasse : c\'est une métaphore.'],
+          ['Comment le texte est-il organisé ?', 'il décrit d\'abord ce qu\'il faut à un chasseur volant, puis présente l\'hirondelle', ['il raconte une histoire', 'il donne une liste de chiffres'], 'D\'abord les <strong>caractéristiques</strong> (bec, ailes), puis l\'<strong>exemple</strong> : l\'hirondelle.'],
+          ['À quel genre de textes appartient ce texte ?', 'un documentaire', ['un poème', 'une lettre'], 'Il <strong>explique</strong> comment l\'hirondelle est faite pour chasser : c\'est un documentaire.'],
+        ],
+        bilan: `Ce texte est un ${T_('documentaire')} de ${T_('Jean-Henri Fabre')}. Il ${T_('explique')} ce qu'il faut à un oiseau pour chasser les insectes en vol : un bec court mais très large, et des ailes infatigables. L'hirondelle en est le meilleur exemple : c'est « la chauve-souris du plein jour », une ${T_('comparaison')}. « Les plaines de l'air » est une ${T_('métaphore')}.`,
+        imiter: [
+          ['Quelle phrase imite « l\'hirondelle, chauve-souris du plein jour » ?', 'le hibou, aigle de la nuit', ['le hibou, oiseau de nuit', 'le hibou est gris'], 'Même construction : un animal comparé à un autre, <strong>d\'un autre moment</strong>.'],
+          ['Quelle phrase pourrait être ajoutée au documentaire ?', 'À l\'automne, les hirondelles partent pour l\'Afrique, où les insectes ne manquent pas.', ['Les hirondelles sont mes oiseaux préférés.', 'Une hirondelle magique parlait aux enfants.'], 'Un <strong>fait vrai</strong> : la migration.'],
+        ] },
+    ],
+  },
+  /* ====================================== 6e – 5e ====================================== */
+  65: {
+    recit: [
+      { from: ['65', 'L\'Odyssée (le début)'], img: 'John William Waterhouse - Ulysses and the Sirens - Google Art Project.jpg', leg: 'Ulysse et les Sirènes, peint par John William Waterhouse en 1891',
+        bilan: `Ce texte est le début de l'${T_('Odyssée')}, une ${T_('épopée')} d'${T_('Homère')}, traduite par Leconte de Lisle. Le poète ${T_('invoque')} la Muse, déesse de l'inspiration, pour chanter Ulysse, « cet homme subtil », c'est-à-dire rusé, qui a pris Troie et erré longtemps sur la mer avant de rentrer chez lui. Le ${T_('registre')} est ${T_('épique')}.`,
+        suite: { resume: 'Après la guerre de Troie, Ulysse met dix ans à rentrer à Ithaque. Il affronte le Cyclope, la magicienne Circé, les Sirènes, la tempête. Pendant ce temps, sa femme Pénélope repousse les prétendants. À la fin, Ulysse rentre déguisé en mendiant, se fait reconnaître et chasse les prétendants.' } },
+      { id: 'cyclope', titre: 'Ulysse et le Cyclope', source: 'Homère, <em>L\'Odyssée</em>, chant IX, traduction de Leconte de Lisle, 1867 (extrait)', img: 'Jakob Jordaens 009.jpg', leg: 'Ulysse dans la caverne de Polyphème, peint par Jacob Jordaens vers 1635',
+        texte: `Le soir, le Kyklôps revint, ramenant ses troupeaux du pâturage ; et, aussitôt, il les poussa tous dans la vaste caverne. Puis, il plaça l'énorme pierre devant l'entrée. Ayant achevé tout ce travail à la hâte, il saisit de nouveau deux de mes compagnons et prépara son repas. Alors, tenant dans mes mains une coupe de vin noir, je m'approchai du Kyklôps et je lui dis :
+— Kyklôps, prends et bois ce vin après avoir mangé des chairs humaines, afin de savoir quel breuvage renfermait notre nef.
+Je parlai ainsi, et il prit et but plein de joie ; puis, ayant bu le doux breuvage, il m'en demanda de nouveau :
+— Donne-m'en encore, cher, et dis-moi promptement ton nom, afin que je te fasse un présent hospitalier dont tu te réjouisses.
+Il parla ainsi, et de nouveau je lui donnai ce vin ardent. Et je lui en offris trois fois, et trois fois il le but dans sa démence. Mais dès que le vin eut troublé son esprit, alors je lui parlai ainsi en paroles flatteuses :
+— Kyklôps, tu me demandes mon nom illustre. Je te le dirai, et tu me feras le présent hospitalier que tu m'as promis. Mon nom est Personne. Mon père et ma mère et tous mes compagnons me nomment Personne.
+Je parlai ainsi, et, dans son âme farouche, il me répondit :
+— Je mangerai Personne après tous ses compagnons, tous les autres avant lui. Ceci sera le présent hospitalier que je te ferai.`,
+        q: [
+          ['Qui raconte cet épisode ?', 'Ulysse lui-même, qui dit « je »', ['le Cyclope', 'un compagnon d\'Ulysse'], '« Je m\'approchai du Kyklôps » : dans ce chant, Ulysse raconte ses aventures à la <strong>première personne</strong>.'],
+          ['Qu\'est-ce que le Kyklôps ?', 'un Cyclope, un géant qui n\'a qu\'un œil', ['un dieu de la mer', 'un navire'], 'Leconte de Lisle garde l\'orthographe grecque : <strong>Kyklôps</strong>, le Cyclope Polyphème.'],
+          ['Pourquoi Ulysse et ses compagnons ne peuvent-ils pas sortir ?', 'une énorme pierre ferme l\'entrée de la caverne', ['ils sont attachés', 'la mer monte'], '« Il plaça l\'énorme pierre devant l\'entrée. »'],
+          ['Pourquoi Ulysse fait-il boire du vin au Cyclope ?', 'pour l\'enivrer et le rendre moins méfiant', ['pour lui faire plaisir', 'pour le soigner'], '« Dès que le vin eut troublé son esprit » : Ulysse prépare sa <strong>ruse</strong>.'],
+          ['Pourquoi Ulysse dit-il s\'appeler « Personne » ?', 'pour que les autres Cyclopes ne comprennent pas qui l\'attaque', ['pour être modeste', 'parce qu\'il a oublié son nom'], 'Plus tard, le Cyclope criera « Personne me tue ! », et ses voisins ne viendront pas l\'aider.'],
+          ['Quel est le « présent hospitalier » promis par le Cyclope ?', 'manger Ulysse en dernier', ['un trésor', 'un bateau'], 'C\'est un cadeau terrible et ironique : « Je mangerai Personne après tous ses compagnons ».'],
+          ['Quelle qualité d\'Ulysse ce passage met-il en valeur ?', 'la ruse', ['la force', 'la beauté'], 'Ulysse ne peut pas vaincre le géant par la force : il le vainc par la <strong>ruse</strong>.'],
+          ['À quel genre de textes appartient ce texte ?', 'l\'épopée', ['le roman policier', 'la fable'], 'Un héros, un monstre, des exploits racontés en grand : c\'est une <strong>épopée</strong>.'],
+        ],
+        bilan: `Ce texte est un extrait de l'${T_('Odyssée')}, l'${T_('épopée')} d'${T_('Homère')}. ${T_('Ulysse')} raconte lui-même, à la ${T_('première personne')}, comment il a été enfermé avec ses compagnons dans la caverne du Cyclope, qui les dévore. Il l'enivre avec du vin et lui dit s'appeler « Personne » : c'est une ${T_('ruse')}. Le Cyclope promet, comme cadeau, de le manger en dernier. Le registre est ${T_('épique')}.`,
+        suite: { resume: 'Quand le Cyclope s\'endort, Ulysse et ses compagnons lui crèvent son œil unique avec un pieu durci au feu. Polyphème hurle « Personne me tue ! », et les autres Cyclopes, croyant qu\'il délire, repartent. Le lendemain, les Grecs s\'échappent cachés sous le ventre des moutons.' },
+        imiter: [
+          ['Quelle phrase garde le style de la traduction de Leconte de Lisle ?', 'Il parla ainsi, et le sommeil qui dompte tout le saisit.', ['Il dit ça et s\'endormit direct.', 'Le Cyclope dort.'], 'Les formules qui reviennent (« Il parla ainsi », « Je parlai ainsi ») sont typiques de l\'<strong>épopée</strong>.'],
+          ['Tu inventes une autre ruse de héros, avec un jeu de mots sur un nom. Laquelle ?', 'Je dis à la sorcière : « Mon nom est Rien. » Et quand elle cria « Rien m\'a trompée ! », on rit d\'elle.', ['Je frappai la sorcière avec mon épée.', 'Je m\'enfuis en courant.'], 'Même <strong>jeu de mots</strong> sur le nom, comme « Personne ».'],
+        ] },
+      { id: 'renart', titre: 'Renart et les marchands de poisson', source: 'Paulin Paris, <em>Les Aventures de maître Renart et d\'Ysengrin son compère</em>, 1861, d\'après le <em>Roman de Renart</em> (orthographe modernisée)', img: 'ProcesDeRenart-BNF.jpg', leg: 'Renart, dans un manuscrit du Roman de Renart (Moyen Âge)',
+        texte: `Renart n'avait pas toujours le temps à souhait. Quand le doux temps d'été faisait place au rigoureux hiver, il était souvent à bout de provisions. Un de ces tristes jours de profonde disette, il sortit de Maupertuis, déterminé à n'y rentrer que les poches gonflées.
+Enfin il entend un mouvement de roues. C'étaient des marchands qui revenaient des bords de la mer, ramenant des harengs frais ; leurs paniers crevaient sous le poids des anguilles et des lamproies.
+Son plan est bientôt fait : il rampe sans être aperçu jusqu'au milieu du chemin, il s'étend et se vautre, jambes écartées, dents rechignées, la langue pantelante, sans mouvement et sans haleine. La voiture avance ; un des marchands regarde, voit un corps immobile : « C'est un goupil, dit l'autre ; descendons, emparons-nous-en. » Ils le poussent du pied, le pincent et le tirent ; et comme ils le voient immobile, ils ne doutent pas qu'il ne soit mort. « Que peut valoir sa pelisse ? — Quatre livres, dit l'un. — Dites cinq, reprend l'autre. Jetons-le sur la charrette. »
+Ainsi dit, ainsi fait. Pendant qu'ils se promettent de découdre, en arrivant, la robe de Renart, celui-ci ne s'en inquiète guère ; il sait qu'entre faire et dire il y a souvent un long trajet.`,
+        q: [
+          ['Pourquoi Renart sort-il de chez lui ?', 'c\'est l\'hiver et il n\'a plus de provisions', ['il veut se promener', 'il cherche un ami'], '« Il était souvent à bout de provisions » ; c\'est un jour de « profonde disette ».'],
+          ['Comment s\'appelle le terrier de Renart ?', 'Maupertuis', ['Malebranche', 'Ysengrin'], '« Il sortit de <strong>Maupertuis</strong> », son château-terrier.'],
+          ['Que transportent les marchands ?', 'des harengs, des anguilles et des lamproies', ['du blé', 'des poules'], 'Ils reviennent de la mer avec du <strong>poisson</strong>.'],
+          ['Quelle ruse utilise Renart ?', 'il fait le mort au milieu du chemin', ['il se déguise en marchand', 'il achète le poisson'], 'Il s\'étend « sans mouvement et sans haleine » : il <strong>fait le mort</strong>.'],
+          ['Qu\'est-ce qu\'un goupil ?', 'un renard, dans l\'ancien français', ['un loup', 'un chien'], 'Au Moyen Âge, le renard s\'appelait le <strong>goupil</strong>. Le nom « Renart » est devenu si célèbre qu\'il a remplacé le mot !'],
+          ['Pourquoi les marchands le prennent-ils ?', 'pour vendre sa fourrure', ['pour le soigner', 'pour l\'enterrer'], '« Que peut valoir sa pelisse ? » La <strong>pelisse</strong>, c\'est sa fourrure.'],
+          ['« Entre faire et dire il y a souvent un long trajet » : que pense Renart ?', 'les marchands parlent, mais il ne les laissera pas faire', ['il va être tué', 'il a peur'], 'C\'est un <strong>proverbe</strong> : ce qu\'on annonce ne se réalise pas toujours.'],
+          ['À quel genre de textes appartient ce texte ?', 'un récit du Moyen Âge, avec des animaux qui agissent comme des hommes', ['un documentaire sur les renards', 'une lettre'], 'Le <strong>Roman de Renart</strong> raconte, au Moyen Âge, les ruses d\'un renard rusé.'],
+        ],
+        bilan: `Ce texte est un épisode du ${T_('Roman de Renart')}, un ${T_('récit du Moyen Âge')}, raconté en français moderne par Paulin Paris. En plein hiver, Renart a faim. Il fait le mort au milieu du chemin ; des marchands de poisson le jettent sur leur charrette pour vendre sa fourrure. Mais Renart est ${T_('rusé')}, et il pense déjà à la suite. Le ${T_('registre')} est ${T_('comique')}.`,
+        suite: { texte: `Sans perdre de temps, il étend la patte sur le bord d'un panier, et tire à lui deux douzaines des plus beaux harengs. Dans le panier voisin frétillaient les anguilles : il en passe plusieurs dans des ardillons d'osier, s'en fait une triple ceinture, et se coule sans bruit hors de la voiture. « Dieu vous maintienne en joie, beaux vendeurs de poisson ! leur cria-t-il. J'ai fait avec vous un partage de frère : j'ai mangé vos plus gros harengs et j'emporte vos meilleures anguilles ; mais je laisse le plus grand nombre. »` },
+        imiter: [
+          ['Tu écris une autre ruse de Renart. Quelle phrase imite le modèle ?', 'Son plan est bientôt fait : il se roule dans la farine et se fait passer pour un agneau.', ['Renart acheta des poules au marché.', 'Le renard vit dans la forêt.'], 'Même formule que le modèle (« Son plan est bientôt fait ») et une <strong>ruse</strong> de déguisement.'],
+          ['Quelle réplique moqueuse imite celle de Renart aux marchands ?', '« Merci, berger ! Gardez la laine, j\'emporte les agneaux ! »', ['« Pardon, berger. »', '« Au revoir. »'], 'Renart <strong>se moque</strong> de ses victimes en partant.'],
+        ] },
+    ],
+    poesie: [
+      { from: ['65', 'Demain, dès l\'aube'], img: 'Villequier.JPG', leg: 'Villequier, au bord de la Seine, où repose Léopoldine Hugo',
+        bilan: `Ce texte est un ${T_('poème')} de ${T_('Victor Hugo')}, tiré des Contemplations. Le poète annonce un long voyage à pied, à l'aube, sans rien regarder autour de lui. On croit à un rendez-vous amoureux ; mais le dernier vers révèle qu'il va sur une ${T_('tombe')} : celle de sa fille Léopoldine, noyée. Le ${T_('registre')} est ${T_('lyrique')}. Les vers sont des ${T_('alexandrins')}.` },
+      { recite: 'mignonne', img: 'Redoute - Rosa gallica pontiana.jpg', leg: 'Une rose, peinte par Pierre-Joseph Redouté',
+        bilan: `Ce texte est un ${T_('poème')} de ${T_('Pierre de Ronsard')}, poète de la Renaissance. Il invite une jeune fille à aller voir une rose : le matin, elle était belle ; le soir, elle a fané. La rose est un ${T_('symbole')} de la jeunesse, qui passe vite. Le poète conseille de profiter de sa jeunesse : « Cueillez votre jeunesse ». Le ${T_('registre')} est ${T_('lyrique')}.` },
+      { recite: 'chanson-automne', img: 'Levitan Autumn leaves 1879 gtg.jpg', leg: 'Feuilles d\'automne, peintes par Isaac Levitan en 1879',
+        bilan: `Ce texte est un ${T_('poème')} de ${T_('Paul Verlaine')}. Le son des violons de l'automne semble pleurer ; le poète, triste, se souvient du passé et se sent emporté comme une feuille morte : c'est une ${T_('comparaison')}. Les vers très courts donnent une ${T_('musique')} lente. Le ${T_('registre')} est ${T_('lyrique')} : le poète exprime sa ${T_('mélancolie')}.` },
+    ],
+    theatre: [
+      { from: ['65', 'L\'Avare (acte IV, scène 7)'], theatre: true, img: 'Harpagon, dans la piece de l\'Avare (de Moliere) (BM 1871,1209.2550).jpg', leg: 'Harpagon, dans L\'Avare de Molière, gravure (British Museum)',
+        bilan: `Ce texte est un ${T_('monologue')} tiré de L'Avare, une ${T_('comédie')} de ${T_('Molière')}. Harpagon, le vieil avare, découvre qu'on lui a volé sa cassette d'argent. Affolé, il crie au voleur, croit qu'on l'a assassiné et pose des questions sans réponse. La ${T_('didascalie')} dit ses gestes. Il ${T_('exagère')} tant qu'il en devient comique.`,
+        suite: { texte: `HARPAGON. — N'est-il point là ? n'est-il point ici ? Qui est-ce ? Arrête. Rends-moi mon argent, coquin… Ah ! c'est moi. Mon esprit est troublé, et j'ignore où je suis, qui je suis, et ce que je fais.` } },
+      { useLecture: ['65', 'theatre', 'jourdain'],
+        bilan: `Ce texte est un extrait d'une ${T_('comédie')} de ${T_('Molière')}, Le Bourgeois gentilhomme. Monsieur Jourdain, un riche bourgeois qui veut devenir un homme de qualité, prend des leçons avec un maître de philosophie. Il découvre que tout ce qu'il dit est de la ${T_('prose')}, et qu'il en fait depuis quarante ans sans le savoir. Sa ${T_('naïveté')} fait rire : c'est un ${T_('comique de caractère')}.` },
+      { useLecture: ['65', 'theatre', 'scapin'],
+        bilan: `Ce texte est un extrait d'une ${T_('comédie')} de ${T_('Molière')}, Les Fourberies de Scapin. Le valet ${T_('rusé')} Scapin fait croire au vieux Géronte que son fils a été enlevé par un Turc, pour lui soutirer cinq cents écus. Géronte, ${T_('avare')}, répète sans cesse : « Que diable allait-il faire dans cette galère ? ». C'est un ${T_('comique de répétition')}.` },
+    ],
+    lettre: [
+      { id: 'sevigne', titre: 'La chose la plus étonnante', source: 'Madame de Sévigné, lettre à monsieur de Coulanges, 15 décembre 1670 (extrait)', img: 'Léopoldine au Livre d\'Heures, 768.jpg', leg: 'Une jeune femme qui lit, peinte par Auguste de Châtillon en 1835',
+        texte: `Je m'en vais vous mander la chose la plus étonnante, la plus surprenante, la plus merveilleuse, la plus miraculeuse, la plus triomphante, la plus étourdissante, la plus inouïe, la plus singulière, la plus extraordinaire, la plus incroyable, la plus imprévue, la plus grande, la plus petite, la plus rare, la plus commune, la plus éclatante, la plus secrète jusqu'à aujourd'hui, la plus brillante, la plus digne d'envie ; une chose que nous ne saurions croire à Paris, comment la pourrait-on croire à Lyon ? une chose qui fait crier miséricorde à tout le monde ; une chose enfin qui se fera dimanche, où ceux qui la verront croiront avoir la berlue. Je ne puis me résoudre à la dire, devinez-la, je vous le donne en trois ; jetez-vous votre langue aux chiens ? Hé bien ! il faut donc vous la dire : M. de Lauzun épouse dimanche au Louvre, devinez qui ? Je vous le donne en quatre, je vous le donne en dix, je vous le donne en cent.`,
+        q: [
+          ['Que veut dire « Je m\'en vais vous mander » ?', 'je vais vous annoncer par lettre', ['je vais vous commander', 'je vais vous demander'], 'Au dix-septième siècle, « <strong>mander</strong> », c\'est faire savoir, par lettre.'],
+          ['Que remarque-t-on dans la première phrase ?', 'une très longue énumération d\'adjectifs', ['une question', 'des rimes'], 'La plus étonnante, la plus surprenante, la plus merveilleuse… C\'est une <strong>énumération</strong>, et une <strong>hyperbole</strong>.'],
+          ['« La plus grande, la plus petite » : que remarque-t-on ?', 'des mots de sens contraires, pour s\'amuser', ['une erreur de l\'autrice', 'une rime'], 'Elle associe des <strong>contraires</strong> : c\'est un jeu, pour piquer la curiosité.'],
+          ['Pourquoi Madame de Sévigné retarde-t-elle la nouvelle ?', 'pour créer du suspense et amuser son correspondant', ['parce qu\'elle l\'a oubliée', 'parce que c\'est un secret d\'État'], '« Devinez-la, je vous le donne en trois » : elle fait <strong>attendre</strong>, comme dans un jeu.'],
+          ['Que veut dire « jetez-vous votre langue aux chiens ? »', 'renoncez-vous à deviner ?', ['avez-vous faim ?', 'êtes-vous fâché ?'], 'C\'est l\'ancienne forme de l\'expression « donner sa langue au chat ».'],
+          ['Quelle est la nouvelle, enfin ?', 'Monsieur de Lauzun se marie dimanche au Louvre', ['le roi est mort', 'la guerre est déclarée'], '« M. de Lauzun épouse dimanche au Louvre »… et elle fait encore deviner avec qui !'],
+          ['À quel genre de textes appartient ce texte ?', 'une lettre', ['une pièce de théâtre', 'un roman'], 'Madame de Sévigné est célèbre pour ses <strong>lettres</strong>, vivantes et pleines d\'esprit.'],
+        ],
+        bilan: `Ce texte est une ${T_('lettre')} de ${T_('Madame de Sévigné')}, écrivaine du dix-septième siècle. Elle annonce une nouvelle extraordinaire de la cour : le mariage de monsieur de Lauzun. Mais elle retarde la nouvelle pour créer du ${T_('suspense')}, avec une longue ${T_('énumération')} d'adjectifs, des ${T_('hyperboles')} et un jeu de devinettes. Le ton est vif et ${T_('plein d\'esprit')}.`,
+        suite: { texte: `Il épouse, dimanche, au Louvre, avec la permission du roi, Mademoiselle, la grande Mademoiselle, Mademoiselle, petite-fille de Henri IV, cousine germaine du roi ; Mademoiselle, destinée au trône. Voilà un beau sujet de discourir. Si vous criez, si vous êtes hors de vous-mêmes, si vous dites que nous avons menti, que cela est faux, qu'on se moque de vous, nous trouverons que vous avez raison ; nous en avons fait autant que vous.` },
+        imiter: [
+          ['Quelle phrase imite le début de la lettre pour annoncer une nouvelle à un ami ?', 'Je vais t\'annoncer la nouvelle la plus folle, la plus drôle, la plus inattendue de l\'année !', ['Je vais te dire une nouvelle.', 'Il fait beau aujourd\'hui.'], 'Une <strong>énumération</strong> de superlatifs pour piquer la curiosité.'],
+          ['Quelle phrase imite le jeu de devinette ?', 'Devine qui a gagné le concours ? Je te le donne en dix, je te le donne en cent !', ['Paul a gagné le concours.', 'Le concours était difficile.'], 'On fait <strong>attendre</strong> le lecteur, comme Madame de Sévigné.'],
+        ] },
+      { id: 'hugo-marseille', titre: 'On s\'en va, et l\'on revient', source: 'Victor Hugo, lettre à sa fille Léopoldine, Marseille, 3 octobre 1839 (<em>Correspondance</em>)', img: 'Léopoldine au Livre d\'Heures, 768.jpg', leg: 'Léopoldine Hugo, peinte par Auguste de Châtillon en 1835',
+        texte: `Marseille, 3 octobre.
+J'ai lu tes deux bonnes lettres, ma Didine, et elles m'ont donné bien de la joie. Tout ce que je vois, le beau ciel, les belles montagnes, la belle mer, tout cela n'est rien, vois-tu. Ma cheminée, mon vieux canapé bleu et vous tous sur mes genoux, cela vaut mieux que les Alpes et la Méditerranée. Je le sens bien profondément en ce moment où je suis seul lisant tes chères petites lettres avec les larmes aux yeux.
+Dans une quinzaine de jours, je vous reverrai, je vous embrasserai, nous en aurons pour longtemps à être ensemble et je serai bien heureux.
+Vois-tu, chère fille, on s'en va, parce qu'on a besoin de distraction, et l'on revient, parce qu'on a besoin de bonheur.`,
+        q: [
+          ['D\'où Victor Hugo écrit-il ?', 'de Marseille', ['de Paris', 'des Alpes'], 'Le lieu est en tête de la lettre : <strong>Marseille</strong>.'],
+          ['Qu\'est-ce qui vaut mieux, pour lui, que les Alpes et la Méditerranée ?', 'sa maison et ses enfants sur ses genoux', ['un bon repas', 'ses livres'], '« Ma cheminée, mon vieux canapé bleu et vous tous sur mes genoux. »'],
+          ['« Le beau ciel, les belles montagnes, la belle mer, tout cela n\'est rien » : que veut-il dire ?', 'les paysages ne remplacent pas sa famille', ['il n\'aime pas voyager', 'il fait mauvais'], 'Il <strong>oppose</strong> les beautés du voyage et le bonheur simple de la famille.'],
+          ['Dans quel état est-il en lisant les lettres de sa fille ?', 'ému, les larmes aux yeux', ['en colère', 'indifférent'], '« Avec les larmes aux yeux » : il est <strong>ému</strong>.'],
+          ['Quand reverra-t-il sa famille ?', 'dans une quinzaine de jours', ['demain', 'dans un an'], '« Dans une quinzaine de jours, je vous reverrai. »'],
+          ['Que veut dire la dernière phrase ?', 'on voyage pour se distraire, mais le vrai bonheur est chez soi', ['il ne faut jamais voyager', 'il faut toujours partir'], '« On s\'en va… parce qu\'on a besoin de distraction, et l\'on revient, parce qu\'on a besoin de bonheur. » C\'est une <strong>maxime</strong>, une phrase qui résume une vérité.'],
+          ['À quel genre de textes appartient ce texte ?', 'une lettre', ['un poème', 'un récit d\'aventure'], 'Un lieu, une date, un destinataire (« ma Didine ») : c\'est une <strong>lettre</strong>.'],
+        ],
+        bilan: `Ce texte est une ${T_('lettre')} de ${T_('Victor Hugo')} à sa fille Léopoldine, écrite pendant un voyage, à Marseille. Il ${T_('oppose')} les beaux paysages, le ciel, la mer, les montagnes, au bonheur simple d'être chez lui avec ses enfants. Ému, il annonce son retour. La lettre finit par une ${T_('maxime')} : « on s'en va, parce qu'on a besoin de distraction, et l'on revient, parce qu'on a besoin de bonheur ». Le ${T_('registre')} est ${T_('lyrique')}.`,
+        imiter: [
+          ['Quelle maxime imite celle de Victor Hugo ?', 'On lit pour s\'évader, et l\'on ferme le livre pour vivre.', ['J\'aime lire.', 'Les livres sont utiles.'], 'Deux mouvements <strong>opposés</strong> et leur raison, en une phrase équilibrée.'],
+          ['Quelle phrase imite « tout cela n\'est rien, vois-tu » ?', 'Les jouets, les écrans, les vacances, tout cela n\'est rien à côté d\'un fou rire avec toi.', ['J\'ai beaucoup de jouets.', 'Les vacances sont finies.'], 'Une <strong>énumération</strong>, puis une opposition qui met en valeur ce qui compte vraiment.'],
+        ] },
+    ],
+    bd: [
+      { id: 'finfinet', titre: 'La capture du lapin de garenne, ou les ressources de Monsieur Finfinet', source: 'Benjamin Rabier, image d\'Épinal (Imagerie Pellerin, n° 209), 1897', bd: true,
+        img: "Série aux armes d'Epinal. N° 209, Histoires & scènes humoristiques, contes moraux, merveilleux. La capture du lapin de garenne ou Les ressources de Monsieur Finfinet - estampe - Benjamin Rabier - btv1b6938951k.jpg",
+        leg: 'Une planche muette de Benjamin Rabier, en six cases, avec un texte sous l\'ensemble',
+        cases: [
+          `Monsieur Finfinet est homme de ressources. A-t-il du monde à dîner, vite il installe son piège à lapins, dont le mécanisme dénote chez son inventeur une certaine dose d'ingéniosité ! Les éléments de ce mécanisme sont des plus ordinaires : un panier, une carotte disposée dedans, une corde et un chien dressé ; quant à l'agencement, sur un terrain qui doit évidemment y être approprié, le mieux est encore de vous le figurer.`,
+          `Voyons alors le truc en action : le lapin sans défiance flaire la carotte et entre dans le panier. C'est le moment précis où le chien, sollicité à la fois par son instinct et une injonction pressante de son maître, intervient en se lançant sur l'intrus. Or le poids du chien fait monter le panier, et la longueur de la corde est calculée pour que, quand le chien touche terre, le panier soit à portée de la main de Monsieur Finfinet qui se hâte d'appréhender son contenu par les oreilles…. et voilà !… il n'y a plus qu'à préparer la gibelotte.`,
+        ],
+        q: [
+          ['Pourquoi Monsieur Finfinet installe-t-il son piège ?', 'il a du monde à dîner', ['il veut un animal de compagnie', 'il veut protéger son jardin'], '« A-t-il du monde à dîner, vite il installe son piège. »'],
+          ['Quels sont les éléments du piège ?', 'un panier, une carotte, une corde et un chien dressé', ['une cage et du fromage', 'un filet et un fusil'], 'Le texte les énumère : des éléments « des plus ordinaires ».'],
+          ['Où se trouve le chien au début ?', 'en haut du rocher, attaché à la corde', ['dans le panier', 'à côté du lapin'], 'Sur les premières cases, le chien est couché en haut, au bout de la corde qui passe sur une branche.'],
+          ['Que se passe-t-il quand le chien saute sur le lapin ?', 'son poids fait monter le panier où le lapin est entré', ['le panier tombe dans la rivière', 'le lapin s\'enfuit'], 'C\'est le principe de la <strong>poulie</strong> : le chien descend, le panier monte.'],
+          ['Où attend Monsieur Finfinet ?', 'caché en haut du rocher, pour attraper le panier', ['dans sa cuisine', 'derrière un arbre en bas'], 'Dernière case : il apparaît en haut et prend le lapin « par les oreilles ».'],
+          ['Qu\'est-ce qu\'une « gibelotte » ?', 'un plat de lapin cuit dans une sauce au vin', ['un piège', 'un panier'], 'La <strong>gibelotte</strong> est un ragoût de lapin : le dîner est prêt !'],
+          ['Qu\'a de particulier cette planche ?', 'les cases sont muettes : le texte est en dessous, d\'un seul bloc', ['chaque case a une bulle', 'il n\'y a aucun texte'], 'Les six cases n\'ont ni bulle ni légende : on comprend l\'histoire par les <strong>images</strong>, le texte explique en dessous.'],
+          ['Quel est le registre de cette histoire ?', 'comique', ['tragique', 'lyrique'], 'Un piège ingénieux et farfelu : c\'est <strong>comique</strong>.'],
+        ],
+        bilan: `Ce texte est une ${T_('histoire en images')}, ancêtre de la ${T_('bande dessinée')}, de ${T_('Benjamin Rabier')}. Les six ${T_('cases')} sont ${T_('muettes')} : l'histoire se lit dans les images, et un texte l'explique en dessous. Monsieur Finfinet, qui a du monde à dîner, attrape un lapin avec un piège ingénieux : quand le chien saute sur le lapin, son poids fait monter le panier. Le ${T_('registre')} est ${T_('comique')}.`,
+        imiter: [
+          ['Tu ajoutes une septième case. Quelle légende garde le ton du texte ?', 'Hélas ! ce jour-là, le chien, trop gourmand, mangea la carotte avant le lapin…', ['Le lapin est un rongeur.', 'Fin.'], 'On garde l\'<strong>humour</strong> et le ton du narrateur qui commente.'],
+          ['Quelle bulle pourrait dire Monsieur Finfinet à la dernière case ?', '« Et voilà notre dîner ! »', ['« Le chien saute sur le lapin. »', '« Monsieur Finfinet est homme de ressources. »'], 'Une <strong>bulle</strong> contient les paroles du personnage, au présent.'],
+        ] },
+    ],
+    doc: [
+      { id: 'olympie', titre: 'Olympie', source: 'Pierre de Coubertin, <em>Olympie</em>, article de la <em>Revue pour les Français</em>, 1906 (extrait)', img: 'Discobolus in National Roman Museum Palazzo Massimo alle Terme.JPG', leg: 'Le Discobole, copie romaine d\'une statue grecque de Myron, Rome',
+        texte: `Dans la partie centrale du Péloponnèse, au pied du mont Kronion, au confluent de l'Alphée et du Cladeos, gisent dans leur glorieuse déchéance les ruines d'Olympie, la cité sainte de l'athlétisme antique.
+L'existence d'Olympie embrasse une période de 1170 ans, soit de 776 avant J.-C. à 394 après J.-C. En somme, ce n'était pas une ville ; dans l'intervalle des Jeux olympiques qui avaient lieu tous les quatre ans, on n'y venait qu'en pèlerinage ou pour visiter. C'est à la ville d'Élis qu'appartenait la haute administration des Jeux. C'est là que se faisaient les engagements : il fallait pour concourir être libre, n'avoir commis ni crime, ni impiété.
+Puis, tandis que les « messagers de Zeus » parcouraient le monde grec proclamant la trêve sainte, juges, athlètes, chars, chevaux réunis à Élis se rendaient en cortège à Olympie par la voie sacrée.
+Il devait faire chaud car les Jeux se célébraient à la pleine lune qui suit le solstice d'été.`,
+        q: [
+          ['Où se trouve Olympie ?', 'en Grèce, dans le Péloponnèse', ['en Italie', 'en Égypte'], '« Dans la partie centrale du <strong>Péloponnèse</strong> », au sud de la Grèce.'],
+          ['Combien de temps a duré l\'histoire d\'Olympie ?', 'mille cent soixante-dix ans', ['cent ans', 'dix siècles exactement'], 'De 776 avant J.-C. à 394 après J.-C. : 1170 ans.'],
+          ['Tous les combien avaient lieu les Jeux ?', 'tous les quatre ans', ['tous les ans', 'tous les dix ans'], 'Comme aujourd\'hui : <strong>tous les quatre ans</strong>.'],
+          ['Que fallait-il pour pouvoir concourir ?', 'être libre, et n\'avoir commis ni crime ni impiété', ['être riche', 'être né à Olympie'], 'Les esclaves et les criminels n\'avaient pas le droit de concourir.'],
+          ['Que proclamaient les « messagers de Zeus » ?', 'la trêve sainte', ['la victoire d\'un athlète', 'la guerre'], 'La <strong>trêve</strong> : on arrêtait les guerres pour que chacun puisse venir aux Jeux.'],
+          ['Qui a écrit ce texte ?', 'Pierre de Coubertin, qui a recréé les Jeux olympiques modernes', ['un athlète grec', 'Homère'], 'Coubertin a fondé les Jeux olympiques modernes en 1894 : il connaît bien leur histoire.'],
+          ['À quel genre de textes appartient ce texte ?', 'un documentaire historique', ['une épopée', 'un mythe'], 'Des lieux, des dates, des faits : le texte <strong>informe</strong> sur l\'histoire des Jeux.'],
+        ],
+        bilan: `Ce texte est un ${T_('documentaire')} ${T_('historique')} écrit par ${T_('Pierre de Coubertin')}, le fondateur des Jeux olympiques modernes. Il présente Olympie, en Grèce, « la cité sainte de l'athlétisme antique » : des ${T_('dates')}, des ${T_('lieux')}, des règles (il fallait être libre pour concourir), la ${T_('trêve')} sainte. Le texte ${T_('informe')} avec précision.`,
+        imiter: [
+          ['Quelle phrase pourrait être ajoutée au documentaire ?', 'Le vainqueur recevait une simple couronne d\'olivier sauvage.', ['Les Jeux, c\'était génial.', 'Un athlète nommé Léon rêvait de gagner.'], 'Un <strong>fait historique</strong> précis.'],
+          ['Tu présentes un autre lieu, comme Coubertin présente Olympie. Quel début choisis-tu ?', 'Au bord du Nil, au sud du Caire, se dressent les pyramides de Gizeh, tombeaux des pharaons.', ['J\'ai visité l\'Égypte.', 'Il était une fois un pharaon.'], 'Comme le modèle : <strong>situer</strong> le lieu, puis dire ce qu\'il était.'],
+        ] },
+      { id: 'notredame', titre: 'La façade de Notre-Dame', source: 'Victor Hugo, <em>Notre-Dame de Paris</em>, 1831, livre III, chapitre 1 (extrait)', img: 'Facade de la Cathédrale de Reims - Parvis.jpg', leg: 'La façade d\'une cathédrale gothique (Notre-Dame de Reims)',
+        texte: `Il est, à coup sûr, peu de plus belles pages architecturales que cette façade où, successivement et à la fois, les trois portails creusés en ogive, le cordon brodé et dentelé des vingt-huit niches royales, l'immense rosace centrale flanquée de ses deux fenêtres latérales, la haute et frêle galerie d'arcades à trèfle qui porte une lourde plate-forme sur ses fines colonnettes, enfin les deux noires et massives tours avec leurs auvents d'ardoise, parties harmonieuses d'un tout magnifique, superposées en cinq étages gigantesques, se développent à l'œil, en foule et sans trouble, avec leurs innombrables détails de statuaire, de sculpture et de ciselure ; vaste symphonie en pierre, pour ainsi dire ; œuvre colossale d'un homme et d'un peuple.`,
+        q: [
+          ['Que décrit Victor Hugo ?', 'la façade de la cathédrale Notre-Dame de Paris', ['un château fort', 'une maison'], 'Le titre du roman et le texte : « cette <strong>façade</strong> », avec ses tours et ses portails.'],
+          ['Combien de portails y a-t-il ?', 'trois', ['un', 'cinq'], '« Les <strong>trois portails</strong> creusés en ogive. »'],
+          ['Qu\'est-ce qu\'une rosace ?', 'un grand vitrail rond, en forme de fleur', ['une tour', 'une porte'], 'L\'<strong>immense rosace</strong> est au centre de la façade.'],
+          ['Combien d\'étages compte la façade, selon Hugo ?', 'cinq', ['deux', 'dix'], '« Superposées en cinq étages gigantesques. »'],
+          ['Dans quel ordre la description est-elle faite ?', 'de bas en haut : portails, galerie des rois, rosace, galerie, tours', ['de haut en bas', 'de gauche à droite'], 'L\'œil monte des portails jusqu\'aux tours : la description suit un <strong>ordre</strong>.'],
+          ['« Vaste symphonie en pierre » : de quelle figure s\'agit-il ?', 'une métaphore : la façade est comparée à une musique', ['une comparaison avec « comme »', 'une onomatopée'], 'Les parties s\'accordent comme les instruments d\'un orchestre : c\'est une <strong>métaphore</strong>.'],
+          ['Que veut dire « œuvre colossale d\'un homme et d\'un peuple » ?', 'la cathédrale a été bâtie par un architecte et par tout un peuple d\'ouvriers', ['un seul homme l\'a construite', 'le peuple l\'a détruite'], 'Hugo rend hommage à tous ceux qui l\'ont <strong>bâtie</strong>.'],
+          ['À quel genre de textes appartient ce texte ?', 'une description, dans un roman', ['un poème', 'une lettre'], 'Dans son <strong>roman</strong>, Hugo s\'arrête pour <strong>décrire</strong> la cathédrale, avec admiration.'],
+        ],
+        bilan: `Ce texte est une ${T_('description')} tirée d'un ${T_('roman')} de ${T_('Victor Hugo')}, Notre-Dame de Paris. Hugo décrit la façade de la cathédrale ${T_('de bas en haut')} : les trois portails, la galerie des rois, la rosace, la galerie d'arcades, les deux tours. La longue phrase imite la façade elle-même. « Vaste symphonie en pierre » est une ${T_('métaphore')}. Hugo exprime son ${T_('admiration')} pour ce monument du ${T_('Moyen Âge')}.`,
+        imiter: [
+          ['Quelle métaphore imite « vaste symphonie en pierre » pour parler d\'une forêt ?', 'immense cathédrale de feuillage', ['grande forêt verte', 'beaucoup d\'arbres'], 'On compare la forêt à un <strong>monument</strong>, sans mot de comparaison.'],
+          ['Tu décris un château de bas en haut, comme Hugo. Quelle phrase choisis-tu ?', 'D\'abord le pont-levis et les douves, puis les remparts crénelés, enfin le donjon qui domine tout.', ['Le château est grand.', 'J\'aime les châteaux.'], 'On suit un <strong>ordre</strong>, avec des mots d\'organisation : d\'abord, puis, enfin.'],
+        ] },
+      { id: 'carcassonne', titre: 'La situation de Carcassonne', source: 'Eugène Viollet-le-Duc, <em>La Cité de Carcassonne</em>, 1853 (édition de 1890)', img: 'Ramparts of the historic fortified city of Carcassone 05.jpg', leg: 'Les remparts de la cité de Carcassonne',
+        texte: `Le plateau sur lequel est assise la Cité de Carcassonne commande la vallée de l'Aude, qui coule au pied de ce plateau, et par conséquent la route naturelle de Narbonne à Toulouse. Il s'élève entre la Montagne-Noire, derniers contreforts des Cévennes, et les versants des Pyrénées, précisément au sommet de l'angle que forme la rivière de l'Aude en quittant ces versants abrupts, pour se détourner vers l'Est. Carcassonne se trouve ainsi à cheval sur la seule vallée qui conduise de la Méditerranée à l'Océan et à l'entrée des défilés qui pénètrent en Espagne.`,
+        q: [
+          ['Sur quoi la Cité de Carcassonne est-elle bâtie ?', 'sur un plateau', ['au fond d\'une vallée', 'sur une île'], '« Le <strong>plateau</strong> sur lequel est assise la Cité. »'],
+          ['Quelle rivière coule au pied de Carcassonne ?', 'l\'Aude', ['la Seine', 'le Rhône'], '« La vallée de l\'<strong>Aude</strong>, qui coule au pied de ce plateau. »'],
+          ['Que veut dire « commande la vallée » ?', 'domine et contrôle la vallée', ['donne des ordres à la vallée', 'achète la vallée'], 'D\'en haut, on <strong>surveille</strong> le passage : c\'est un lieu stratégique.'],
+          ['Entre quelles montagnes se trouve Carcassonne ?', 'la Montagne-Noire et les Pyrénées', ['les Alpes et le Jura', 'les Vosges et les Alpes'], 'Entre la Montagne-Noire, au nord, et les Pyrénées, au sud.'],
+          ['Pourquoi la position de Carcassonne est-elle importante ?', 'elle contrôle la seule vallée entre la Méditerranée et l\'Océan, et la route de l\'Espagne', ['il y fait beau', 'il y a de l\'or'], 'C\'est un <strong>passage obligé</strong> : qui tient Carcassonne contrôle la route.'],
+          ['Qui a écrit ce texte ?', 'Viollet-le-Duc, l\'architecte qui a restauré la Cité', ['un chevalier du Moyen Âge', 'un touriste'], 'Ce texte vient du rapport de 1853 qui a sauvé la Cité de la démolition.'],
+          ['À quel genre de textes appartient ce texte ?', 'un documentaire, de géographie et d\'histoire', ['un récit de chevalerie', 'un poème'], 'Il <strong>explique</strong>, avec des noms de lieux précis, pourquoi Carcassonne a été bâtie là.'],
+        ],
+        bilan: `Ce texte est un ${T_('documentaire')} de l'architecte ${T_('Viollet-le-Duc')}, qui a restauré la Cité de Carcassonne. Il ${T_('explique')} pourquoi la ville a été bâtie là : sur un ${T_('plateau')} qui domine la vallée de l'Aude, entre la Montagne-Noire et les Pyrénées, elle contrôle la seule route entre la Méditerranée et l'Océan, et l'entrée de l'Espagne. C'est une position ${T_('stratégique')}.`,
+        imiter: [
+          ['Quelle phrase pourrait être ajoutée au documentaire ?', 'C\'est pourquoi, dès l\'Antiquité, les Romains y ont établi un poste fortifié.', ['Carcassonne, c\'est trop beau.', 'Un chevalier y vivait.'], 'Une <strong>conséquence</strong> logique, introduite par « c\'est pourquoi ».'],
+          ['Tu expliques la situation d\'une autre ville, comme Viollet-le-Duc. Quel début choisis-tu ?', 'La ville de Lyon est assise au confluent du Rhône et de la Saône, sur la grande route du nord au sud.', ['Lyon est une jolie ville.', 'J\'habite à Lyon.'], 'On <strong>situe</strong> la ville par rapport aux rivières et aux routes.'],
+        ] },
+    ],
+  },
+  /* ====================================== 4e – 3e ====================================== */
+  43: {
+    recit: [
+      { from: ['43', 'Le Horla (le début)'], img: 'Horla-Apparition.png', leg: 'Une illustration du Horla de Maupassant (édition de 1908)',
+        bilan: `Ce texte est le début d'une ${T_('nouvelle fantastique')} de ${T_('Guy de Maupassant')}, Le Horla, écrite sous la forme d'un ${T_('journal intime')}. Le ${T_('narrateur')} décrit une journée heureuse, dans sa maison, au bord de la Seine, où il a ses racines. Ce calme du début fera mieux ressortir l'angoisse qui va suivre : le ${T_('fantastique')} fait hésiter entre folie et surnaturel.`,
+        suite: { resume: 'Quelques jours plus tard, le narrateur se sent malade et angoissé. La nuit, il sent un être invisible peser sur lui ; l\'eau de sa carafe disparaît. Il appelle cet être « le Horla ». Il finit par mettre le feu à sa maison pour le détruire… et se demande s\'il ne devra pas se tuer lui-même. Le lecteur ne saura jamais s\'il est fou ou non.' } },
+      { from: ['43', 'Germinal (le début)'], img: 'Mineur par Constantin Meunier (Charleroi) - 03.jpg', leg: 'Un mineur, sculpté par Constantin Meunier (Charleroi)',
+        bilan: `Ce texte est le début d'un ${T_('roman naturaliste')} d'${T_('Émile Zola')}, Germinal. Un homme seul marche dans la nuit noire, sur une route droite, à travers une plaine nue. Le ${T_('décor')} est précis (Marchiennes, Montsou, dix kilomètres de pavé) pour faire vrai. La ${T_('métaphore')} « une épaisseur d'encre » rend la nuit oppressante. Le registre est ${T_('réaliste')} et sombre.`,
+        suite: { resume: 'L\'homme s\'appelle Étienne Lantier. Il cherche du travail et entre à la mine du Voreux. Il découvre la misère des mineurs et mènera une grande grève, qui finira tragiquement.' } },
+      { from: ['43', 'parure'], img: 'La Parure - Gil Blas.jpg', leg: 'La Parure, dans le journal Gil Blas',
+        bilan: `Ce texte est le début d'une ${T_('nouvelle réaliste')} de ${T_('Guy de Maupassant')}, La Parure. Il présente l'héroïne, une jolie jeune femme née dans une famille d'employés, sans dot, qui a épousé un petit commis. Elle se croit faite pour le luxe. La ${T_('gradation')} « connue, comprise, aimée, épousée » montre ses rêves. Le regard du ${T_('narrateur')} est ${T_('ironique')}.`,
+        suite: { resume: 'Invitée à un bal, Mathilde emprunte une rivière de diamants à son amie Madame Forestier… et la perd. Pour la remplacer, le couple s\'endette et travaille durement pendant dix ans. Un jour, Mathilde, usée, revoit son amie et lui raconte tout. Voici la fin.', texte: `« Oh ! ma pauvre Mathilde ! Mais la mienne était fausse. Elle valait au plus cinq cents francs !… »` } },
+    ],
+    poesie: [
+      { from: ['43', 'Le Dormeur du val'], img: 'Gustave Courbet - The Source of the Loue - WGA05511.jpg', leg: 'La Source de la Loue, peinte par Gustave Courbet vers 1864',
+        bilan: `Ce texte est un ${T_('sonnet')} d'${T_('Arthur Rimbaud')}, écrit en 1870, pendant la guerre. Il décrit un jeune soldat qui semble dormir dans un val plein de lumière, où « chante une rivière » : une ${T_('personnification')}. Des indices inquiètent (« pâle », « malade »). Le dernier vers, une ${T_('chute')}, révèle qu'il est mort. Rimbaud ${T_('dénonce')} la guerre. Le registre est ${T_('pathétique')}.` },
+      { from: ['43', 'L\'Albatros'], img: 'Wandering Albatross- east of the Tasman Peninsula.jpg', leg: 'Un albatros hurleur en vol, au large de la Tasmanie',
+        bilan: `Ce texte est un ${T_('poème')} de ${T_('Charles Baudelaire')}, tiré des Fleurs du mal. Des marins capturent un albatros pour s'amuser : majestueux dans le ciel, « roi de l'azur » (une ${T_('métaphore')}), il est maladroit et ridicule sur le pont. Le poète se compare à lui : ses ailes de géant l'empêchent de marcher parmi les hommes. C'est une ${T_('allégorie')} du poète. Le registre est ${T_('lyrique')}.` },
+      { recite: 'mirabeau', img: 'Paris 16e - Pont Mirabeau - La Ville de Paris (Jean-Antoine Injalbert) 01.jpg', leg: 'Une statue du pont Mirabeau, à Paris, par Jean-Antoine Injalbert',
+        bilan: `Ce texte est un ${T_('poème')} de ${T_('Guillaume Apollinaire')}, tiré d'Alcools. La Seine qui coule sous le pont Mirabeau devient l'image du ${T_('temps qui passe')} et de l'amour perdu. Le poème n'a ${T_('aucune ponctuation')} : les vers coulent comme l'eau. Le ${T_('refrain')} « Vienne la nuit sonne l'heure / Les jours s'en vont je demeure » oppose le temps qui fuit et le poète qui reste. Le registre est ${T_('lyrique')}.` },
+    ],
+    theatre: [
+      { useLecture: ['43', 'theatre', 'cid'],
+        bilan: `Ce texte est un extrait d'une ${T_('tragi-comédie')} de ${T_('Pierre Corneille')}, Le Cid, écrite en ${T_('alexandrins')}. Don Diègue, vieux et giflé par le Comte, demande à son fils Rodrigue de le venger. Mais le Comte est le père de Chimène, que Rodrigue aime : c'est le ${T_('dilemme cornélien')}, entre l'${T_('honneur')} et l'amour.`,
+        suite: { resume: 'Rodrigue choisit l\'honneur : il tue le Comte en duel. Chimène, qui l\'aime toujours, réclame pourtant sa mort au roi. Rodrigue part combattre les Maures et revient en héros : le roi lui donne le nom de « Cid ». À la fin, le roi laisse espérer le mariage de Rodrigue et de Chimène.' } },
+      { useLecture: ['43', 'theatre', 'ruyblas'],
+        bilan: `Ce texte est le début d'une ${T_('tirade')} tirée de Ruy Blas, un ${T_('drame romantique')} de ${T_('Victor Hugo')}. Ruy Blas, devenu ministre, surprend les autres ministres en train de se partager les richesses de l'Espagne. « Bon appétit, messieurs ! » est ${T_('ironique')}, comme « Ô ministres intègres ! » (une ${T_('antiphrase')}). Il ${T_('dénonce')} leur corruption : le registre est ${T_('polémique')}.` },
+      { useLecture: ['43', 'theatre', 'cyrano'],
+        bilan: `Ce texte est le début de la célèbre ${T_('tirade')} du nez, dans Cyrano de Bergerac, une ${T_('comédie héroïque')} d'${T_('Edmond Rostand')}. Un vicomte s'est moqué du grand nez de Cyrano ; Cyrano lui répond qu'il aurait pu dire bien mieux, « en variant le ton », et se moque de lui-même avec ${T_('esprit')}. « C'est un roc ! … c'est un pic ! … c'est un cap ! » est une ${T_('gradation')}. Le registre est ${T_('comique')}.` },
+    ],
+    lettre: [
+      { id: 'persanes', titre: 'Comment peut-on être Persan ?', source: 'Montesquieu, <em>Lettres persanes</em>, 1721, lettre 30 (orthographe modernisée)', img: 'Léopoldine au Livre d\'Heures, 768.jpg', leg: 'Une jeune femme qui lit, peinte par Auguste de Châtillon en 1835',
+        texte: `Rica à Ibben, à Smyrne.
+Les habitants de Paris sont d'une curiosité qui va jusqu'à l'extravagance. Lorsque j'arrivai, je fus regardé comme si j'avais été envoyé du ciel : vieillards, hommes, femmes, enfants, tous voulaient me voir. Si je sortais, tout le monde se mettait aux fenêtres ; si j'étais aux Tuileries, je voyais aussitôt un cercle se former autour de moi ; si j'étais aux spectacles, je trouvais d'abord cent lorgnettes dressées contre ma figure : enfin jamais homme n'a tant été vu que moi. Je souriais quelquefois d'entendre des gens qui n'étaient presque jamais sortis de leur chambre, qui disaient entre eux : Il faut avouer qu'il a l'air bien persan. Chose admirable ! Je trouvais de mes portraits partout ; je me voyais multiplié dans toutes les boutiques, sur toutes les cheminées, tant on craignait de ne m'avoir pas assez vu.`,
+        q: [
+          ['Qui écrit cette lettre, et à qui ?', 'Rica, un Persan, à son ami Ibben', ['Montesquieu à un ami parisien', 'un Parisien à un Persan'], 'En tête : « <strong>Rica à Ibben</strong> ». Montesquieu invente des lettres écrites par des voyageurs persans.'],
+          ['Que reproche Rica aux Parisiens ?', 'une curiosité excessive', ['leur méchanceté', 'leur pauvreté'], '« Une curiosité qui va jusqu\'à l\'<strong>extravagance</strong>. »'],
+          ['Que montre l\'énumération « vieillards, hommes, femmes, enfants » ?', 'que tout le monde, sans exception, veut le voir', ['que Paris est peuplé', 'qu\'il aime les enfants'], 'L\'<strong>énumération</strong> grossit l\'effet : tout Paris est curieux.'],
+          ['Pourquoi la remarque « Il faut avouer qu\'il a l\'air bien persan » est-elle comique ?', 'ceux qui la font n\'ont jamais vu de Persan', ['Rica n\'est pas persan', 'elle est méchante'], 'Des gens « presque jamais sortis de leur chambre » jugent de l\'air persan : c\'est <strong>absurde</strong>.'],
+          ['« Je me voyais multiplié dans toutes les boutiques » : que dénonce Montesquieu ?', 'l\'engouement des Parisiens pour la mode et l\'exotisme', ['la peinture', 'les marchands'], 'Le Persan devient une <strong>mode</strong> : on vend ses portraits partout.'],
+          ['Pourquoi Montesquieu fait-il parler un Persan ?', 'pour regarder la société française avec un œil étranger et la critiquer', ['parce qu\'il était persan', 'pour apprendre le persan'], 'C\'est le <strong>regard étranger</strong> : ce qui nous semble normal devient étrange, et critiquable.'],
+          ['Quel est le registre de cette lettre ?', 'satirique : elle se moque pour critiquer', ['tragique', 'lyrique'], 'Montesquieu se moque des Parisiens pour dénoncer leurs travers : c\'est la <strong>satire</strong>.'],
+          ['À quel genre de textes appartient ce texte ?', 'une lettre, dans un roman épistolaire', ['un journal intime', 'une pièce de théâtre'], 'Les Lettres persanes sont un <strong>roman épistolaire</strong> : un roman fait de lettres.'],
+        ],
+        bilan: `Ce texte est une ${T_('lettre')} tirée des Lettres persanes, un ${T_('roman épistolaire')} de ${T_('Montesquieu')}, philosophe des ${T_('Lumières')}. Rica, un Persan en visite à Paris, raconte à son ami la ${T_('curiosité')} extravagante des Parisiens, qui veulent tous le voir. Grâce à ce ${T_('regard étranger')}, Montesquieu se moque de la société française : le registre est ${T_('satirique')}.`,
+        suite: { texte: `Tant d'honneurs ne laissent pas d'être à charge : je ne me croyais pas un homme si curieux et si rare. Cela me fit résoudre à quitter l'habit persan et à en endosser un à l'européenne, pour voir s'il resterait encore dans ma physionomie quelque chose d'admirable. Libre de tous les ornements étrangers, je me vis apprécié au plus juste. Mais si quelqu'un, par hasard, apprenait à la compagnie que j'étais Persan, j'entendais aussitôt autour de moi un bourdonnement : « Ah ! ah ! Monsieur est Persan ? C'est une chose bien extraordinaire ! Comment peut-on être Persan ? »` },
+        imiter: [
+          ['Tu écris une lettre d\'un extraterrestre en visite sur Terre, à la manière de Montesquieu. Quel début choisis-tu ?', 'Les Terriens sont d\'une étrange manie : ils regardent sans cesse un petit rectangle lumineux qu\'ils tiennent dans la main.', ['Les Terriens sont gentils.', 'La Terre est une planète.'], 'Le <strong>regard étranger</strong> rend étrange une habitude ordinaire, pour la critiquer.'],
+          ['Quelle phrase imite l\'énumération « vieillards, hommes, femmes, enfants, tous voulaient me voir » ?', 'parents, élèves, professeurs, voisins, tous voulaient me parler', ['beaucoup de gens voulaient me parler', 'les gens me parlaient'], 'Une <strong>énumération</strong> qui insiste sur « tous ».'],
+        ] },
+      { id: 'jaccuse', titre: 'J\'accuse…! (la fin)', source: 'Émile Zola, lettre au président de la République Félix Faure, <em>L\'Aurore</em>, 13 janvier 1898', img: 'Victor Hugo by Étienne Carjat 1876 - full.jpg', leg: 'Un écrivain engagé du XIXe siècle (Victor Hugo, photographié par Étienne Carjat)',
+        texte: `J'accuse le lieutenant-colonel du Paty de Clam d'avoir été l'ouvrier diabolique de l'erreur judiciaire, en inconscient, je veux le croire, et d'avoir ensuite défendu son œuvre néfaste, depuis trois ans, par les machinations les plus saugrenues et les plus coupables.
+J'accuse le général Mercier de s'être rendu complice, tout au moins par faiblesse d'esprit, d'une des plus grandes iniquités du siècle.
+En portant ces accusations, je n'ignore pas que je me mets sous le coup des articles 30 et 31 de la loi sur la presse du 29 juillet 1881, qui punit les délits de diffamation. Et c'est volontairement que je m'expose.
+Je n'ai qu'une passion, celle de la lumière, au nom de l'humanité qui a tant souffert et qui a droit au bonheur. Ma protestation enflammée n'est que le cri de mon âme. Qu'on ose donc me traduire en cour d'assises et que l'enquête ait lieu au grand jour !
+J'attends.
+Veuillez agréer, monsieur le Président, l'assurance de mon profond respect.
+ÉMILE ZOLA`,
+        q: [
+          ['À qui Zola adresse-t-il cette lettre ?', 'au président de la République', ['à Dreyfus', 'à un ami'], 'La formule finale le dit : « Veuillez agréer, <strong>monsieur le Président</strong> ».'],
+          ['Où cette lettre a-t-elle été publiée ?', 'dans un journal, L\'Aurore', ['dans un livre', 'elle n\'a jamais été publiée'], 'C\'est une <strong>lettre ouverte</strong> : publiée dans un journal, elle s\'adresse aussi à tous les lecteurs.'],
+          ['Quelle figure de style donne sa force au texte ?', 'l\'anaphore « J\'accuse… »', ['la comparaison', 'la rime'], 'La répétition de « J\'accuse » en tête de phrase est une <strong>anaphore</strong> : elle martèle les accusations.'],
+          ['De quoi Zola accuse-t-il les militaires ?', 'd\'avoir fait condamner un innocent et de le cacher', ['d\'avoir perdu une guerre', 'd\'avoir volé de l\'argent'], 'C\'est l\'affaire Dreyfus : un capitaine innocent condamné. Zola parle d\'« erreur judiciaire ».'],
+          ['Que risque Zola en écrivant cette lettre ?', 'un procès pour diffamation', ['rien du tout', 'de perdre son métier de journaliste'], 'Il cite lui-même la loi sur la presse : il s\'expose « volontairement » à un <strong>procès</strong>.'],
+          ['« Je n\'ai qu\'une passion, celle de la lumière » : que veut dire Zola ?', 'il veut que la vérité soit connue de tous', ['il aime le soleil', 'il veut de l\'électricité'], 'La <strong>lumière</strong> est une métaphore de la vérité et de la justice.'],
+          ['Quel est le registre de ce texte ?', 'polémique : il attaque avec force pour défendre la justice', ['comique', 'lyrique'], 'Zola attaque nommément des coupables : c\'est le registre <strong>polémique</strong>, celui du combat.'],
+          ['À quel genre de textes appartient ce texte ?', 'une lettre ouverte, un texte argumentatif', ['un roman', 'un poème'], 'Une lettre publiée dans un journal pour convaincre l\'opinion : c\'est une <strong>lettre ouverte</strong>.'],
+        ],
+        bilan: `Ce texte est la fin de « J'accuse…! », une ${T_('lettre ouverte')} d'${T_('Émile Zola')} au président de la République, publiée dans le journal L'Aurore en 1898, pendant l'${T_('affaire Dreyfus')}. Zola accuse nommément des militaires d'avoir fait condamner un innocent. L'${T_('anaphore')} « J'accuse » martèle ses accusations. Il sait qu'il risque un procès, et l'accepte au nom de la ${T_('vérité')}. Le registre est ${T_('polémique')}.`,
+        suite: { resume: 'Zola est condamné pour diffamation et doit s\'exiler un an en Angleterre. Mais sa lettre relance l\'affaire : Dreyfus est finalement innocenté et réintégré dans l\'armée en 1906.' },
+        imiter: [
+          ['Quelle phrase imite l\'anaphore de Zola pour défendre une cause ?', 'Je demande que les rivières soient protégées. Je demande que les forêts soient sauvées. Je demande qu\'on écoute les savants.', ['Il faut protéger la nature.', 'J\'aime la nature.'], 'La <strong>répétition</strong> en début de phrase donne de la force à l\'argumentation.'],
+          ['Quelle phrase imite la fin solennelle de Zola ?', 'Qu\'on ose donc me répondre, et que le débat ait lieu au grand jour ! J\'attends.', ['Merci de m\'avoir lu.', 'Voilà, c\'est tout.'], 'Un <strong>défi</strong> lancé à l\'adversaire, puis une phrase très courte.'],
+        ] },
+    ],
+    bd: [
+      { id: 'jabot', titre: 'Histoire de Monsieur Jabot (planche 11)', source: 'Rodolphe Töpffer, <em>Histoire de Monsieur Jabot</em>, Genève, 1833', bd: true,
+        img: 'Jabot p 11.jpg', leg: 'Une planche de Rodolphe Töpffer, l\'inventeur de l\'histoire en images (1833)',
+        cases: [
+          `Malheureusement Mr Jabot glisse au plus beau moment.`,
+          `Ce qui cause du dérangement dans le reste de la galope.`,
+        ],
+        q: [
+          ['Qui est Rodolphe Töpffer ?', 'un écrivain et dessinateur suisse, considéré comme l\'inventeur de la bande dessinée', ['un peintre de la Renaissance', 'un photographe'], 'Dès 1833, Töpffer invente l\'<strong>histoire en images</strong> : des cases qui se suivent, avec un texte sous chacune.'],
+          ['Que fait Monsieur Jabot dans la première case ?', 'il glisse en dansant', ['il chante', 'il se marie'], 'La légende le dit : « Mr Jabot <strong>glisse</strong> au plus beau moment ».'],
+          ['Qu\'est-ce que la « galope » ?', 'une danse rapide, au bal', ['une course de chevaux', 'un plat'], 'Le galop, ou « galope », est une <strong>danse</strong> très vive du dix-neuvième siècle.'],
+          ['Que montre la deuxième case ?', 'tous les danseurs tombent les uns sur les autres', ['Monsieur Jabot se relève seul', 'le bal s\'arrête calmement'], 'La chute de Jabot provoque une <strong>réaction en chaîne</strong> : c\'est le « dérangement ».'],
+          ['Pourquoi « du dérangement » est-il drôle ?', 'c\'est un mot faible pour décrire une énorme chute collective', ['c\'est un mot vulgaire', 'c\'est une faute'], 'C\'est une <strong>litote</strong> : on dit moins pour faire entendre plus. Le contraste entre le texte et l\'image fait rire.'],
+          ['Comment le texte et l\'image travaillent-ils ensemble ?', 'le texte est bref, l\'image montre ce qu\'il ne dit pas', ['le texte répète exactement l\'image', 'il n\'y a pas de texte'], 'Dans la bande dessinée, le <strong>texte</strong> et l\'<strong>image</strong> se complètent.'],
+          ['Que se moque Töpffer, à travers Monsieur Jabot ?', 'd\'un homme vaniteux qui veut briller dans le beau monde', ['des enfants', 'des chevaux'], 'Monsieur Jabot veut se faire remarquer dans les salons : c\'est une <strong>satire</strong> du bourgeois prétentieux.'],
+          ['À quel genre de textes appartient ce texte ?', 'une histoire en images, l\'ancêtre de la bande dessinée', ['un poème', 'une lettre'], 'Des <strong>cases</strong> qui se suivent, avec une <strong>légende</strong> : c\'est l\'histoire en images, inventée par Töpffer.'],
+        ],
+        bilan: `Ce texte est une planche de l'${T_('Histoire de Monsieur Jabot')}, de ${T_('Rodolphe Töpffer')}, considéré comme l'${T_('inventeur de la bande dessinée')}. En deux ${T_('cases')}, avec une ${T_('légende')} manuscrite sous chacune, Monsieur Jabot glisse au bal et entraîne tous les danseurs dans sa chute. La légende dit peu (« du dérangement », une ${T_('litote')}) ; l'image montre tout. Töpffer fait la ${T_('satire')} d'un bourgeois vaniteux.`,
+        imiter: [
+          ['Quelle légende imite le style de Töpffer pour une case suivante ?', 'Mr Jabot, pour réparer sa gloire, propose une contredanse.', ['Mr Jabot est tombé et il a eu mal au dos, il pleure beaucoup.', 'Fin.'], 'Une légende <strong>brève</strong>, au ton sérieux, qui laisse l\'image faire rire.'],
+          ['Quelle légende utilise une litote, comme « du dérangement » ?', 'Le piano en garde un léger souvenir.', ['Le piano est complètement cassé en mille morceaux.', 'Le piano est noir.'], 'Une <strong>litote</strong> : dire peu pour faire comprendre beaucoup.'],
+          ['Tu racontes en deux cases une autre mésaventure de Monsieur Jabot. Quelle légende, pour la première case, garde le ton de Töpffer ?', 'Mr Jabot, voulant saluer la dame, recule d\'un pas de trop.', ['Oh là là, Jabot va tomber, c\'est trop drôle !', 'Jabot est un personnage de bande dessinée.'], 'Töpffer écrit des légendes <strong>courtes et sérieuses</strong>, au présent, qui annoncent la catastrophe sans en rire : c\'est l\'image qui fait rire.'],
+        ] },
+    ],
+    doc: [
+      { useLecture: ['43', 'doc', 'misere'],
+        bilan: `Ce texte est un extrait d'un ${T_('discours')} de ${T_('Victor Hugo')} à l'Assemblée nationale, en 1849. Sa ${T_('thèse')} : on peut détruire la misère. Il fait d'abord une ${T_('concession')} (la souffrance existera toujours), puis rejette les mots trop faibles pour affirmer « détruire ». L'${T_('analogie')} avec la lèpre, qui a disparu, sert d'${T_('argument')}. C'est un texte ${T_('argumentatif')}, au registre ${T_('polémique')}.` },
+      { id: 'baudelaire', titre: 'Le public moderne et la photographie', source: 'Charles Baudelaire, <em>Salon de 1859</em> (extrait)', img: 'Boulevard du Temple by Daguerre.jpg', leg: 'Le boulevard du Temple, à Paris, photographié par Louis Daguerre en 1838',
+        texte: `En matière de peinture et de statuaire, le Credo actuel des gens du monde est celui-ci : « Je crois à la nature et je ne crois qu'à la nature. Je crois que l'art est et ne peut être que la reproduction exacte de la nature. Ainsi l'industrie qui nous donnerait un résultat identique à la nature serait l'art absolu. » Un Dieu vengeur a exaucé les vœux de cette multitude. Daguerre fut son Messie. Et alors elle se dit : « Puisque la photographie nous donne toutes les garanties désirables d'exactitude (ils croient cela, les insensés !), l'art, c'est la photographie. » À partir de ce moment, la société immonde se rua, comme un seul Narcisse, pour contempler sa triviale image sur le métal.
+Il faut donc que la photographie rentre dans son véritable devoir, qui est d'être la servante des sciences et des arts, mais la très humble servante, comme l'imprimerie et la sténographie, qui n'ont ni créé ni suppléé la littérature.`,
+        q: [
+          ['Quelle idée Baudelaire attaque-t-il ?', 'que l\'art doit être la copie exacte de la nature', ['que la peinture est inutile', 'que la nature est laide'], 'Il résume le « Credo » du public : l\'art serait « la reproduction exacte de la nature ».'],
+          ['Pourquoi, selon ce public, la photographie serait-elle l\'art absolu ?', 'parce qu\'elle reproduit la nature exactement', ['parce qu\'elle coûte cher', 'parce qu\'elle est en couleur'], 'Si l\'art est une copie exacte, la machine qui copie le mieux devient l\'art.'],
+          ['« Daguerre fut son Messie » : quel est le ton de cette phrase ?', 'ironique : Baudelaire se moque de cette adoration', ['admiratif', 'neutre'], 'Il emploie des mots religieux (Credo, Dieu, Messie) pour se <strong>moquer</strong> de ce culte.'],
+          ['« Comme un seul Narcisse » : que reproche Baudelaire au public ?', 'de s\'admirer lui-même, par vanité', ['d\'aimer les fleurs', 'd\'être triste'], 'Narcisse, dans le mythe, tombe amoureux de son reflet : le public se rue pour voir son propre portrait.'],
+          ['Quel rôle Baudelaire accorde-t-il à la photographie ?', 'être la servante des sciences et des arts', ['remplacer la peinture', 'disparaître'], 'Elle doit rester « la très humble <strong>servante</strong> », comme l\'imprimerie.'],
+          ['Quel est le registre de ce texte ?', 'polémique et satirique', ['lyrique', 'merveilleux'], 'Il attaque avec violence (« les insensés », « la société immonde ») : c\'est <strong>polémique</strong>.'],
+          ['À quel genre de textes appartient ce texte ?', 'un texte argumentatif, une critique d\'art', ['un poème', 'un récit'], 'Baudelaire défend une <strong>thèse</strong> sur l\'art : c\'est un texte argumentatif.'],
+        ],
+        bilan: `Ce texte est un ${T_('texte argumentatif')} de ${T_('Charles Baudelaire')}, tiré de sa critique du Salon de 1859. Sa ${T_('thèse')} : l'art n'est pas la copie exacte de la nature, et la photographie ne doit être que « la servante des sciences et des arts ». Il se moque du public avec ${T_('ironie')} (« Daguerre fut son Messie ») et une ${T_('allusion')} au mythe de Narcisse. Le registre est ${T_('polémique')}.`,
+        imiter: [
+          ['Quelle phrase imite l\'ironie de « Daguerre fut son Messie » pour parler des écrans ?', 'Le smartphone fut son prophète, et le like sa prière.', ['Les gens aiment leur smartphone.', 'Le smartphone a été inventé en 2007.'], 'On emploie des <strong>mots religieux</strong> pour se moquer d\'un engouement.'],
+          ['Quelle phrase imite la thèse « la photographie doit être la servante des sciences et des arts » ?', 'L\'ordinateur doit rester l\'outil de l\'écrivain, et non écrire à sa place.', ['L\'ordinateur est utile.', 'J\'aime les ordinateurs.'], 'Une <strong>thèse</strong> nette, qui fixe la place d\'une invention.'],
+        ] },
+    ],
+  },
+};
+
+/* ------------------------------------------------------------
+   LES TEXTES REPRIS : une entrée du corpus peut renvoyer à un texte déjà saisi
+     from       : [niveau, titre ou id] — dans les anciennes lectures (LECTURES_V5), sinon dans TEXTES
+     recite     : un poème des récitations (RECITATIONS), avec les questions des anciennes lectures
+     useLecture : [niveau, genre, id] — une ancienne lecture entière
+   Les questions et les exercices d'écriture (IMITER) viennent du texte d'origine ; l'image, la légende, le bilan
+   et la suite viennent de l'entrée du corpus.
+   ------------------------------------------------------------ */
+const lxTousV5 = () => Object.values(LECTURES_V5).flatMap((N) => Object.values(N).flat());
+function lxResout(E, niv) {
+  const tous = lxTousV5();
+  const cle = (T) => T.id || T.titre;
+  let O = null;
+  if (E.useLecture) { const [n, g, id] = E.useLecture; O = LECTURES_V5[n][g].find((T) => cle(T) === id); }
+  else if (E.recite) { const R = RECITATIONS[E.recite]; O = tous.find((T) => T.texte === R.texte) || lxRecit(E.recite, { q: [] }); }
+  else if (E.from) {
+    const [n, x] = E.from;
+    O = (LECTURES_V5[n] && Object.values(LECTURES_V5[n]).flat().find((T) => cle(T) === x)) || tous.find((T) => cle(T) === x);
+    if (!O) { const T = (TEXTES[n] || []).find((t) => t.titre === x); if (T) O = { ...T }; }
+  }
+  if (!E.useLecture && !E.recite && !E.from) return { ...E, q: lxGenreQuestions(E.q || []) };
+  if (!O) { console.warn('MNEMOTEXTES : texte introuvable', E); return null; }
+  const { from, recite, useLecture, qFrom, ...plus } = E;
+  const id = cle(O);
+  return { ...O, ...plus, id, q: lxGenreQuestions(O.q || []), imiter: E.imiter || IMITER[id] || IMITER[O.titre] || [] };
+}
+
+/* ------------------------------------------------------------
+   LES QUESTIONS DE GENRE (demande de Stéphane) : « Quels mots montrent que ce texte fait partie du genre des contes ? »
+   Quand l'explication donne les indices (« Des animaux qui parlent, une leçon : c'est une fable »), la question devient
+   celle-là, et la bonne réponse, ce sont ces indices. Sinon : « À quel genre de textes appartient ce texte ? »
+   ------------------------------------------------------------ */
+const GENRE_PLURIEL = { conte: 'des contes', fable: 'des fables', 'poème': 'des poèmes', 'récit': 'des récits', documentaire: 'des documentaires',
+  'théâtre': 'du théâtre', lettre: 'des lettres', nouvelle: 'des nouvelles', roman: 'des romans', 'comédie': 'des comédies', 'tragédie': 'des tragédies', 'légende': 'des légendes', 'épopée': 'des épopées' };
+const GENRE_INDICES = {
+  conte: '« Il était une fois », une fée, un animal qui parle', fable: 'des animaux qui parlent, une morale',
+  'poème': 'des vers, des rimes, des strophes', 'théâtre': 'des noms de personnages, des répliques, des didascalies',
+  documentaire: 'des informations vraies, des chiffres, des explications', lettre: 'une date, un destinataire, une signature',
+  'récit': 'un narrateur qui raconte des événements au passé', 'épopée': 'un héros, des exploits, des dieux',
+};
+const lxSansBalises = (s) => String(s).replace(/<[^>]+>/g, '');
+function lxGenreQuestions(Q) {
+  return Q.map((x) => {
+    const [q, r, f, ex] = x;
+    if (!/genre/i.test(q) || /^Quels mots montrent/.test(q)) return x;
+    const m = String(ex).match(/^(.{8,150}?)\s:\s(?:c'est|ce sont)\s(?:un |une |des |du |le |la )?(?:texte de |vrai |petit |petite )?(?:<strong>)?([a-zéèêàçô]+)/i);
+    const g = m && m[2].toLowerCase(), indices = m && lxSansBalises(m[1]).trim();
+    if (g && GENRE_PLURIEL[g] && indices.split(/,| et /).length >= 2 && !/^(Le|La|Les|Il|Elle|On|Ce|Cette)\s/.test(indices) && !/\b(raconte|explique)\b/.test(indices)) {
+      const faux = shuffle(Object.keys(GENRE_INDICES).filter((k) => k !== g && !(g === 'fable' && k === 'poème') && !(g === 'poème' && k === 'fable'))).slice(0, 2).map((k) => GENRE_INDICES[k]);
+      const bon = /^(Des|Un|Une|Deux|Trois)\s/.test(indices) ? indices.charAt(0).toLowerCase() + indices.slice(1) : indices;
+      return [`Quels mots montrent que ce texte fait partie du genre ${GENRE_PLURIEL[g]} ?`, bon, faux, ex];
+    }
+    return ['À quel genre de textes appartient ce texte ?', r, f, ex];
+  });
+}
+
+/* LECTURES : les textes de chaque pavé, prêts à l'emploi */
+const LECTURES = Object.fromEntries(Object.entries(CORPUS).map(([niv, G]) => [niv,
+  Object.fromEntries(Object.entries(G).map(([g, L]) => [g, L.map((E) => lxResout(E, niv)).filter(Boolean)]))]));
+/* ============================================================
+   MNEMOTEXTES v6 — LIRE UN TEXTE COMME AU COLLÈGE (demande de Stéphane, 8 déc. 2026)
+   - Le texte occupe tout le tableau noir, ses lignes sont numérotées (pour apprendre à citer : « … » (ligne 4)).
+     Les lignes sont coupées à une largeur fixe, comme dans un livre ; un vers n'est jamais coupé en deux.
+     La taille des lettres s'ajuste pour que tout le texte tienne sur le tableau.
+   - La question est dans la marge, avec les réponses en dessous ; l'illustration aussi ; l'explication aussi.
+     Ainsi, le texte reste sous les yeux, toujours à la même place.
+   - Une question demande de retrouver le numéro d'une ligne : c'est le réflexe des citations.
+   - Pour une bande dessinée, la planche est sur le tableau, et l'on parle de « case 3 » au lieu de « ligne 3 ».
+   ============================================================ */
+const lxId = (T) => T.id || T.titre;
+function lxChoisit(niv, genre, quoi = 'lu') {
+  const L = LECTURES[niv][genre], cle = `mnemotextes-${quoi}-${niv}-${genre}`;
+  let lus = []; try { lus = JSON.parse(localStorage.getItem(cle) || '[]'); } catch (e) {}
+  lus = lus.filter((id) => L.some((T) => lxId(T) === id));
+  const jamais = L.filter((T) => !lus.includes(lxId(T)));
+  const T = jamais.length ? pick(jamais) : L.find((T) => lxId(T) === lus[0]);   /* sinon le plus anciennement lu */
+  lus = lus.filter((id) => id !== lxId(T)).concat(lxId(T));
+  try { localStorage.setItem(cle, JSON.stringify(lus)); } catch (e) {}
+  return T;
+}
+
+/* ---------- la largeur d'une ligne (en signes), selon la classe ---------- */
+const LX_LARGEUR = { ce: 50, cm: 58, 65: 64, 43: 64 };
+const LX_REPLIQUE = /^([A-ZÀÂÉÈÊÎÔÛÇ' .-]+?)(,\s*<em>.*?<\/em>)?\.\s—\s(.*)$/;
+
+/* couper un morceau de texte (avec ses balises <em>, <strong>) en lignes d'au plus W signes visibles */
+function lxCoupe(html, W, retrait = 0) {
+  const t = html.replace(/<[^>]+>/g, (b) => b.replace(/ /g, '\u0001')).replace(/ (?=[:;!?»])/g, '\u00a0').replace(/« /g, '«\u00a0');
+  const mots = t.split(/ +/).filter(Boolean);
+  const lignes = []; let cur = [], long = retrait, ouvertes = [];
+  const ferme = () => ouvertes.slice().reverse().map((b) => `</${b}>`).join('');
+  const rouvre = () => ouvertes.map((b) => `<${b}>`).join('');
+  let debut = '';
+  mots.forEach((m) => {
+    const vis = lxSansBalises(m).length;
+    if (cur.length && long + 1 + vis > W) { lignes.push(debut + cur.join(' ') + ferme()); debut = rouvre(); cur = []; long = 0; }
+    cur.push(m); long += (cur.length > 1 ? 1 : 0) + vis;
+    for (const [, f, b] of m.matchAll(/<(\/?)(em|strong|i|b)\b[^>]*>/g)) { if (f) ouvertes.splice(ouvertes.lastIndexOf(b), 1); else ouvertes.push(b); }
+  });
+  if (cur.length) lignes.push(debut + cur.join(' ') + ferme());
+  return lignes.map((l) => l.replace(/\u0001/g, ' '));
+}
+
+/* les lignes du texte : [{ html, type, n, plain }] — type : par (prose), vers, perso, didasc, blanc */
+function lxLignes(T, niv) {
+  if (T._lignes && T._lignesNiv === niv) return T._lignes;
+  const W = LX_LARGEUR[niv] || 60, out = [];
+  const ajoute = (html, type) => out.push({ html, type });
+  T.texte.split('\n').forEach((l) => {
+    if (!l.trim()) { ajoute('', 'blanc'); return; }
+    if (T.theatre) {
+      const m = l.match(LX_REPLIQUE);
+      if (m) {
+        const tete = `<span class="tx-perso">${m[1]}</span>${m[2] || ''}. — `;
+        if (/ \/ /.test(m[3])) {
+          const V = m[3].split(' / ');
+          ajoute(tete + V[0], 'perso'); V.slice(1).forEach((v) => ajoute(v, 'vers'));
+        } else {
+          const L = lxCoupe(`${tete.replace(/ — $/, '')} —\u00a0${m[3]}`, W);
+          L.forEach((x, i) => ajoute(x, i ? 'par' : 'perso'));
+        }
+        return;
+      }
+      lxCoupe(l, W).forEach((x) => ajoute(x, 'didasc'));
+      return;
+    }
+    if (T.vers) { ajoute(l, 'vers'); return; }
+    lxCoupe(l, W, 3).forEach((x, i) => ajoute(x, i ? 'par' : 'alinea'));
+  });
+  let n = 0;
+  out.forEach((L) => { if (L.type !== 'blanc') { n += 1; L.n = n; } L.plain = lxSansBalises(L.html); });
+  T._lignes = out; T._lignesNiv = niv;
+  return out;
+}
+
+/* ---------- l'illustration, dans la marge ---------- */
+const lxImg = (f, w) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f)}?width=${w}`;
+function lxIllu(T) {
+  if (!T.img || T.bd) return '';
+  return `<figure class="tx-illu tx-illu-marge"><img src="${lxImg(T.img, 480)}" alt="" loading="lazy" onerror="this.closest('figure').remove()" /><figcaption>${T.leg || ''}</figcaption></figure>`;
+}
+
+/* ---------- le texte sur le tableau ---------- */
+function lxBloc(T, niv) {
+  const pied = `<p class="tx-source">${T.source}</p><button type="button" class="tx-ecoute" onclick="lxEcoute()">🔊 Écouter le texte</button>`;
+  if (T.bd) {
+    const cases = T.cases.map((c, i) => `<li><span class="tx-n tx-ncase">case ${i + 1}</span><span class="tx-c">${c.replace(/ \/ /g, '<br>')}</span></li>`).join('');
+    return `<div class="tx-texte tx-lecture tx-bd"><p class="tx-titre">${T.titre}</p>
+      <a class="tx-planche" href="${lxImg(T.img, 2400)}" target="_blank" rel="noopener" title="Agrandir la planche"><img src="${lxImg(T.img, 1400)}" alt="${lxSansBalises(T.leg || T.titre)}" /><span class="tx-loupe">🔍 Agrandir</span></a>
+      <ol class="tx-cases">${cases}</ol>${pied}</div>`;
+  }
+  const L = lxLignes(T, niv || currentGame?.niv || 'cm');
+  const lignes = L.map((x) => (x.type === 'blanc' ? '<div class="tx-l txl-blanc"></div>'
+    : `<div class="tx-l txl-${x.type}"><span class="tx-n${x.n % 5 ? '' : ' tx-n5'}">${x.n}</span><span class="tx-c">${x.html}</span></div>`)).join('');
+  const genre = T.theatre ? ' tx-theatre' : T.vers ? ' tx-poeme' : '';
+  return `<div class="tx-texte tx-lecture tx-numerote${genre}"><p class="tx-titre">${T.titre}</p><div class="tx-lignes">${lignes}</div>${pied}</div>`;
+}
+
+/* ---------- ce que dit la voix ---------- */
+function lxVoix(T) {
+  if (T.bd) return T.cases.map((c, i) => `Case ${i + 1}. ${lxSansBalises(c).replace(/ \/ /g, ' ')}`).join(' ');
+  return T.texte.split('\n').filter((l) => l.trim()).map((l) => {
+    let s = l.replace(/<[^>]+>/g, '').replace(/ \/ /g, ' ');
+    if (T.theatre) s = s.replace(/^([A-ZÀÂÉÈÊÎÔÛÇ' .-]+?)(,[^.]*)?\.\s—\s/, (x, nom) => `${nom.toLowerCase().replace(/(^|\s)\S/g, (c) => c.toUpperCase())} : `);
+    return /[.!?:;…»,]$/.test(s.trim()) ? s : `${s},`;
+  }).join(' ');
+}
+/* une longue lecture : phrase par phrase, à la suite (certains navigateurs coupent les très longues phrases) */
+function lxDis(texte, voix = 'femme', apres = false) {
+  if (!volumeLevel || !('speechSynthesis' in window)) return;
+  if (!apres) speechSynthesis.cancel();   /* apres = true : après ce que dit déjà la voix (le sorcier) */
+  const morceaux = lxSansBalises(texte).match(/[^.!?…]+[.!?…]+[»"]?\s*|[^.!?…]+$/g) || [texte];
+  morceaux.forEach((m) => { if (m.trim()) speak(m.trim(), voix, 'phrase', true); });
+}
+let LX_TEXTE = null;
+function lxEcoute() { if (LX_TEXTE) lxDis(`${lxSansBalises(LX_TEXTE.titre)}. ${lxVoix(LX_TEXTE)}`); }
+
+/* ---------- les citations : retrouver une ligne ---------- */
+const lxNorm = (s) => lxSansBalises(s).replace(/[  ]/g, ' ').replace(/\s\/\s/g, ' ').replace(/[’]/g, '\'').toLowerCase()
+  .replace(/[^\p{L}\p{N}' ]+/gu, ' ').replace(/\s+/g, ' ').trim();
+function lxIndex(T, niv) {
+  const unites = T.bd ? T.cases.map((c, i) => ({ n: i + 1, plain: c })) : lxLignes(T, niv).filter((x) => x.n);
+  let joint = '', debuts = [];
+  unites.forEach((u) => { debuts.push([joint.length, u.n]); joint += `${lxNorm(u.plain)} `; });
+  return { joint, debuts, unites };
+}
+function lxOu(I, citation) {
+  const c = lxNorm(citation);
+  if (c.split(' ').length < 2) return null;
+  const k = I.joint.indexOf(c);
+  if (k < 0 || I.joint.indexOf(c, k + 1) >= 0) return null;   /* introuvable, ou présent deux fois */
+  const ligne = (pos) => { let n = null; for (const [d, m] of I.debuts) { if (d <= pos) n = m; else break; } return n; };
+  return [ligne(k), ligne(k + c.length - 1)];
+}
+/* ajoute « (ligne 4) » après chaque citation de l'explication qu'on retrouve dans le texte */
+function lxAjouteLignes(ex, I, bd) {
+  return String(ex || '').replace(/«\s?((?:(?!»).){6,}?)\s?»(?!\s*\((?:ligne|case))/g, (tout, cit) => {
+    const o = lxOu(I, cit);
+    if (!o) return tout;
+    const mot = bd ? 'case' : 'ligne';
+    return `${tout} (${o[0] === o[1] ? `${mot} ${o[0]}` : `${mot}s ${o[0]} et ${o[1]}`})`;
+  });
+}
+/* la question de citation : « À quelle ligne peut-on lire : … ? » */
+function lxQuestionLigne(T, niv) {
+  const I = lxIndex(T, niv), bd = !!T.bd, max = I.unites.length;
+  if (max < 4) return null;
+  const candidates = I.unites.filter((u) => lxNorm(u.plain).split(' ').length >= (T.vers ? 3 : 5) && u.n > 1);
+  for (let essai = 0; essai < 20 && candidates.length; essai += 1) {
+    const u = pick(candidates);
+    const mots = lxSansBalises(u.plain).replace(/ \/ /g, ' ').replace(/[ ]/g, ' ').trim().split(/\s+/);
+    const n = Math.min(mots.length, rnd(T.vers ? 3 : 4, 7)), d = rnd(0, mots.length - n);
+    const frag = mots.slice(d, d + n).join(' ').replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+    const o = lxOu(I, frag);
+    if (!o || o[0] !== u.n) continue;
+    const faux = shuffle([-3, -2, -1, 1, 2, 3].map((k) => u.n + k).filter((k) => k >= 1 && k <= max)).slice(0, 2);
+    const mot = bd ? 'case' : 'ligne', bon = `${mot} ${u.n}`;
+    const q = bd ? `Dans quelle case lit-on : « ${frag} » ?` : `À quelle ligne peut-on lire : « ${frag} » ?`;
+    return { marge: q, voix: bd ? `Dans quelle case lit-on : ${frag} ?` : `À quelle ligne peut-on lire : ${frag} ?`,
+      choix: shuffle([bon, ...faux.map((k) => `${mot} ${k}`)]).map((v) => ({ v, html: v })), bonne: bon, rep: bon, notion: 'Citer le texte', court: q,
+      explication: bd ? `C'est dans la <strong>case ${u.n}</strong>. Pour parler d'une bande dessinée, on dit dans quelle case se trouve ce dont on parle.`
+        : `C'est à la <strong>ligne ${u.n}</strong>. Pour citer un texte, on recopie les mots exacts entre guillemets, puis on donne le numéro de la ligne : « ${frag} » (ligne ${u.n}).` };
+  }
+  return null;
+}
+
+/* ---------- une question « dans la marge » : le texte sur le tableau, le reste à côté ---------- */
+function lxQuestionMarge(T, niv, bloc, illu, I, [q, r, f, ex]) {
+  return { enonce: bloc, marge: q, illu, ajuste: true, explicMarge: true, voix: q,
+    choix: shuffle([r, ...f]).map((v) => ({ v, html: v })), bonne: r, rep: r,
+    explication: lxAjouteLignes(ex, I, T.bd), court: q };
+}
+
+/* les questions de la partie : toutes sur le même texte */
+function questionsLecture(e) {
+  const T = lxChoisit(e.niv, e.lecture);
+  LX_TEXTE = T;
+  e.titreComplet = `${(e.titreBase || (e.titreBase = e.titreComplet || e.titre))} — « ${lxSansBalises(T.titre)} »`;
+  const bloc = lxBloc(T, e.niv), illu = lxIllu(T), I = lxIndex(T, e.niv);
+  const Q = T.q.map((x) => ({ ...lxQuestionMarge(T, e.niv, bloc, illu, I, x), notion: GENRES_LECTURE[e.lecture].titre }));
+  const cite = lxQuestionLigne(T, e.niv);
+  if (cite) Q.splice(Math.min(3, Q.length), 0, { ...cite, enonce: bloc, illu, ajuste: true, explicMarge: true });
+  if (Q[0]) Q[0].voix = `${lxSansBalises(T.titre)}. ${lxVoix(T)}. Première question : ${Q[0].marge}`;
+  return Q;
+}
+
+/* ---------- la taille des lettres : tout le texte tient sur le tableau ---------- */
+function lxAjuste() {
+  const el = document.querySelector('#nat-sentence .tx-lignes');
+  const card = $('nat-sentence-card');
+  if (!el) { card?.classList.remove('tx-plein'); return; }
+  card.classList.add('tx-plein');
+  /* la hauteur libre jusqu'en bas de l'écran (sur un téléphone, on ne s'occupe que de la largeur) */
+  const petit = window.innerWidth < 700;
+  const haut = petit ? 1e6 : Math.max(320, window.innerHeight - (el.getBoundingClientRect().top + window.scrollY) - 95);
+  let a = 10, b = 30;
+  for (let k = 0; k < 9; k += 1) {
+    const m = (a + b) / 2;
+    el.style.fontSize = `${m}px`;
+    if (el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= haut) a = m; else b = m;
+  }
+  el.style.fontSize = `${Math.floor(a * 10) / 10}px`;
+}
+window.addEventListener('resize', () => { clearTimeout(lxAjuste.t); lxAjuste.t = setTimeout(lxAjuste, 150); });
 /* ============================================================
    MNEMOTEXTES — LES QUIZ DE COURS : 10 questions tirées d'une banque fixe
    (les mots du cours à savoir : genres, registres, narrateur, théâtre, figures de style).
@@ -2748,6 +3832,10 @@ function showQuestion() {
   $('nat-correction').classList.add('hidden');
   $('nat-verdict-square').className = 'verdict-square';
   $('nat-instruction').textContent = q.saisie ? (q.saisie.type === 'mot' ? 'Écris le mot :' : 'Écris ta réponse :') : 'Choisis la bonne réponse :';
+  /* v6 : la question de lecture est dans la marge, au-dessus des réponses ; le tableau ne montre que le texte */
+  $('nat-instruction').classList.toggle('tx-marge-q', !!q.marge);
+  if (q.marge) $('nat-instruction').innerHTML = presenteTableau(nbspFr(q.marge));
+  if (q.ajuste || q.marge) requestAnimationFrame(lxAjuste); else $('nat-sentence-card').classList.remove('tx-plein');
   /* 3 déc. 2026 : la voix lit aussi la question elle-même, dès qu'elle s'affiche (la dictée de mots a déjà sa propre voix,
      et le test de rapidité reste silencieux) ; si le son est coupé, elle se tait. */
   if (!(q.saisie && q.saisie.type === 'mot') && !q.rapide && volumeLevel) setTimeout(() => { if (game.questions[game.index] === q && !game.repondu) speak(voixMaths(q.voix || q.enonce), 'femme', 'phrase'); }, 450);
@@ -2793,7 +3881,7 @@ function showQuestion() {
     $('mm-valider').addEventListener('click', valideSaisie);
     if (window.matchMedia('(hover:hover)').matches) setTimeout(() => inp.focus(), 50);
   } else {
-    z.innerHTML = `<p id="mm-indice" class="mm-indice hidden" aria-live="polite"></p><div class="nature-buttons mm-choix${q.choix.length > 3 && q.choix.every((c) => c.html.length < 40) ? ' deux' : ''}">${q.choix.map((c) => `<button type="button" class="nature-button" data-v="${String(c.v).replace(/"/g, '&quot;')}">${c.html}</button>`).join('')}</div>`;
+    z.innerHTML = `${q.illu || ''}<p id="mm-indice" class="mm-indice hidden" aria-live="polite"></p><div class="nature-buttons mm-choix${q.choix.length > 3 && q.choix.every((c) => c.html.length < 40) ? ' deux' : ''}">${q.choix.map((c) => `<button type="button" class="nature-button" data-v="${String(c.v).replace(/"/g, '&quot;')}">${c.html}</button>`).join('')}</div>`;
     z.querySelectorAll('.nature-button').forEach((b) => b.addEventListener('click', () => valideChoix(b.dataset.v, b)));
   }
   updateProgress();
@@ -2877,7 +3965,8 @@ function repondu(juste) {
   ecritSurTableau(q);   /* v7 : le mot s'écrit sur le tableau, lettres difficiles en rouge */
   /* v7 : l'explication s'écrit sur le tableau, en grand, et non plus dans le petit encart */
   const img = imageDuMot(q);   /* v8 : une image pour retenir le mot, s'il y en a une */
-  $('nat-sentence').insertAdjacentHTML('beforeend', `<span class="mm-explic-tableau">${img ? `<span class="mm-image-mot">${img}</span>` : ''}${presenteTableau(nbspFr(sansFleches(q.explication)))}</span>`);
+  if (q.explicMarge) $('mm-zone').insertAdjacentHTML('beforeend', `<div class="tx-explic">${presenteTableau(nbspFr(sansFleches(q.explication)))}</div>`);
+  else $('nat-sentence').insertAdjacentHTML('beforeend', `<span class="mm-explic-tableau">${img ? `<span class="mm-image-mot">${img}</span>` : ''}${presenteTableau(nbspFr(sansFleches(q.explication)))}</span>`);
   rougitCitations();
   $('nat-correction-details').innerHTML = '';
   $('nat-correction').classList.remove('hidden');
@@ -2979,6 +4068,7 @@ function showResults() {
   saveScore(lastResult);
   renderSendBox();
   showPanel('results');
+  lxBilanFin(sorciers);   /* v6 : le bilan du texte, la présentation orale, la suite */
   if (sorciers) speak(texte.replace(/^[^:]+: /, '').replace(/[«»]/g, ''), CHARACTERS[id].voix, content ? 'good' : 'bad');
 }
 
@@ -5058,3 +6148,157 @@ function ouvreRecitation(e) {
 function fermeRecitation() { reArrete(); $('re-panneau')?.classList.add('hidden'); document.body.classList.remove('to-ouvert'); }
 document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && $('re-panneau') && !$('re-panneau').classList.contains('hidden')) fermeRecitation(); });
 /* le bouton « Démarrer » d'un texte à réciter ouvre ce panneau : voir startGame (h-moteur). */
+/* ============================================================
+   MNEMOTEXTES v6 — LE BILAN DU TEXTE, PUIS LA PRÉSENTATION ORALE (demande de Stéphane, 8 déc. 2026)
+   À la fin des questions de lecture :
+   1. un petit bilan s'affiche (« Ce texte est une fable écrite par… »), avec les notions de lecture en jaune,
+      celles qu'on retrouve dans le quiz de cours ; la voix le lit ;
+   2. l'élève présente le texte à son tour, à voix haute, en commençant par « Je vais vous présenter ce texte : » ;
+      l'application l'enregistre (pour qu'il se réécoute) et écrit ce qu'il dit (la reconnaissance vocale) ;
+      puis elle compare : quelles notions du bilan a-t-il employées ?
+   3. on peut écouter la suite du texte (ou un résumé, puis la fin).
+   L'enregistrement reste sur l'appareil : il n'est envoyé nulle part.
+   ============================================================ */
+const BO = { rec: null, media: null, flux: null, morceaux: [], final: '', provisoire: '', actif: false, url: null };
+
+function lxBilanFin() {
+  boArrete();
+  $('tx-bilan')?.remove();
+  const T = LX_TEXTE;
+  if (!currentGame || !currentGame.lecture || currentGame.ecriture || !T || !T.bilan) return;
+  const suite = T.suite && (T.suite.resume || T.suite.texte);
+  $('results-text').insertAdjacentHTML('afterend', `<section id="tx-bilan" class="tx-bilan">
+    <h3>📋 Le bilan du texte</h3>
+    <p class="tx-bilan-texte">${T.bilan}</p>
+    <p class="tx-bilan-aide">Les mots en jaune sont les <strong>notions de lecture</strong> : tu les retrouveras dans le quiz de cours.</p>
+    <div class="tx-bilan-boutons">
+      <button type="button" class="secondary-button" id="tx-bilan-ecoute">🔊 Écouter le bilan</button>
+      <button type="button" class="primary-button" id="tx-bilan-oral">🎤 À toi : présente ce texte</button>
+      ${suite ? `<button type="button" class="secondary-button" id="tx-bilan-suite">📖 ${T.suite.texte ? (T.suite.resume ? 'Un résumé, puis la fin' : 'Écouter la suite') : 'Que se passe-t-il ensuite ?'}</button>` : ''}
+    </div>
+    <div id="tx-oral" class="tx-oral hidden"></div>
+    <div id="tx-suite" class="tx-suite hidden"></div>
+  </section>`);
+  $('tx-bilan-ecoute').addEventListener('click', () => lxDis(T.bilan));
+  $('tx-bilan-oral').addEventListener('click', boOuvre);
+  $('tx-bilan-suite')?.addEventListener('click', boSuite);
+  /* la voix lit le bilan après ce que dit le sorcier */
+  setTimeout(() => { if ($('tx-bilan') && !BO.actif) lxDis(`Voici le bilan du texte. ${T.bilan}`, 'femme', true); }, 300);
+}
+
+/* ---------- la suite du texte ---------- */
+function boSuite() {
+  const S = LX_TEXTE.suite, el = $('tx-suite');
+  el.innerHTML = `${S.resume ? `<p class="tx-suite-resume">${S.resume}</p>` : ''}${S.texte ? `<p class="tx-suite-titre">${S.resume ? 'Et voici la fin, telle que l\'auteur l\'a écrite :' : 'La suite, telle que l\'auteur l\'a écrite :'}</p><blockquote class="tx-suite-texte">${S.texte.replace(/\n/g, '<br>').replace(/ \/ /g, '<br>')}</blockquote>` : ''}`;
+  el.classList.remove('hidden');
+  lxDis(`${S.resume || ''} ${S.texte ? `${S.resume ? 'Et voici la fin.' : 'Voici la suite.'} ${lxSansBalises(S.texte).replace(/ \/ /g, ' ')}` : ''}`);
+  el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+/* ---------- la présentation orale ---------- */
+function boOuvre() {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  const el = $('tx-oral');
+  const peutEcrire = !!RE_RECO, peutEnregistrer = !!(navigator.mediaDevices && window.MediaRecorder);
+  el.classList.remove('hidden');
+  el.innerHTML = `<p class="tx-oral-consigne">Relis le bilan, puis cache-le si tu veux, et présente le texte avec tes mots. Commence par :<br><strong>« Je vais vous présenter ce texte : … »</strong></p>
+    ${!peutEcrire ? '<p class="tx-oral-avert">Ce navigateur ne sait pas écrire ce que tu dis (il faut Chrome, Edge, Safari ou Samsung Internet). Tu peux quand même t\'enregistrer et te réécouter.</p>' : ''}
+    ${!peutEnregistrer && !peutEcrire ? '<p class="tx-oral-avert">Ce navigateur ne permet pas d\'utiliser le micro.</p>' : `
+    <div class="tx-oral-boutons">
+      <button type="button" class="secondary-button" id="tx-oral-cache">🙈 Cacher le bilan</button>
+      <button type="button" class="primary-button" id="tx-oral-go">🎤 Je commence</button>
+    </div>
+    <p class="tx-oral-direct hidden" id="tx-oral-direct" aria-live="polite"></p>
+    <div id="tx-oral-resultat"></div>`}`;
+  $('tx-oral-cache')?.addEventListener('click', (ev) => {
+    const b = document.querySelector('#tx-bilan .tx-bilan-texte'); b.classList.toggle('tx-cache');
+    ev.target.textContent = b.classList.contains('tx-cache') ? '👀 Montrer le bilan' : '🙈 Cacher le bilan';
+  });
+  $('tx-oral-go')?.addEventListener('click', () => (BO.actif ? boFin() : boDebut()));
+  el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+async function boDebut() {
+  const go = $('tx-oral-go');
+  BO.final = ''; BO.provisoire = ''; BO.morceaux = []; BO.actif = true;
+  if (BO.url) { URL.revokeObjectURL(BO.url); BO.url = null; }
+  $('tx-oral-resultat').innerHTML = '';
+  go.textContent = '⏹ J\'ai fini'; go.classList.add('tx-rec');
+  const direct = $('tx-oral-direct'); direct.classList.remove('hidden'); direct.textContent = '🔴 Je t\'écoute…';
+  /* 1. l'enregistrement du son, pour se réécouter */
+  if (navigator.mediaDevices && window.MediaRecorder) {
+    try {
+      BO.flux = await navigator.mediaDevices.getUserMedia({ audio: true });
+      BO.media = new MediaRecorder(BO.flux);
+      BO.media.ondataavailable = (ev) => { if (ev.data && ev.data.size) BO.morceaux.push(ev.data); };
+      BO.media.onstop = boMontre;
+      BO.media.start();
+    } catch (e) { BO.media = null; }
+  }
+  /* 2. la reconnaissance vocale, pour écrire ce qui est dit (elle s'arrête parfois après un silence : on la relance) */
+  if (RE_RECO) boReco();
+  if (!BO.media && !BO.rec) { boArrete(); direct.textContent = 'Le micro n\'est pas accessible. Vérifie que tu as autorisé le micro pour ce site.'; go.textContent = '🎤 Je commence'; go.classList.remove('tx-rec'); }
+}
+function boReco() {
+  const r = new RE_RECO();
+  r.lang = 'fr-FR'; r.interimResults = true; r.continuous = true;
+  r.onresult = (ev) => {
+    let prov = '';
+    for (let i = ev.resultIndex; i < ev.results.length; i += 1) {
+      if (ev.results[i].isFinal) BO.final += `${ev.results[i][0].transcript.trim()} `; else prov += ev.results[i][0].transcript;
+    }
+    BO.provisoire = prov;
+    const d = $('tx-oral-direct'); if (d) d.textContent = `🔴 ${BO.final}${prov}` || '🔴 Je t\'écoute…';
+  };
+  r.onerror = (ev) => { if (ev.error === 'not-allowed' || ev.error === 'audio-capture') BO.rec = null; };
+  r.onend = () => { if (BO.actif && BO.rec === r) { try { r.start(); } catch (e) { BO.rec = null; } } };
+  BO.rec = r;
+  try { r.start(); } catch (e) { BO.rec = null; }
+}
+function boArrete() {
+  BO.actif = false;
+  const r = BO.rec; BO.rec = null; if (r) { try { r.stop(); } catch (e) {} }
+  if (BO.media && BO.media.state !== 'inactive') { try { BO.media.stop(); } catch (e) {} }
+  if (BO.flux) { BO.flux.getTracks().forEach((t) => t.stop()); BO.flux = null; }
+}
+function boFin() {
+  const go = $('tx-oral-go');
+  go.textContent = '🎤 Recommencer'; go.classList.remove('tx-rec');
+  const avecSon = BO.media && BO.media.state !== 'inactive';
+  boArrete();
+  $('tx-oral-direct').classList.add('hidden');
+  if (!avecSon) setTimeout(boMontre, 400);   /* sinon, boMontre est appelé quand l'enregistrement est prêt */
+}
+
+/* la comparaison : les notions du bilan (en jaune) que l'élève a employées */
+const boNorm = (s) => lxSansBalises(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+function boCite(notion, dit) {
+  const n = boNorm(notion), d = ` ${boNorm(dit)} `;
+  if (!n) return false;
+  if (d.includes(` ${n} `) || d.includes(` ${n}s `) || d.includes(` ${n.replace(/e$/, '')}`)) return true;
+  const mots = n.split(' ').filter((m) => m.length > 3);
+  return mots.length > 1 && mots.filter((m) => d.includes(m.slice(0, Math.max(4, m.length - 2)))).length >= Math.ceil(mots.length * 0.6);
+}
+function boMontre() {
+  const res = $('tx-oral-resultat'); if (!res) return;
+  const dit = `${BO.final}${BO.provisoire}`.trim();
+  let audio = '';
+  if (BO.morceaux.length) { BO.url = URL.createObjectURL(new Blob(BO.morceaux, { type: BO.morceaux[0].type || 'audio/webm' })); audio = `<p class="tx-oral-titre">🔊 Ta présentation :</p><audio controls src="${BO.url}"></audio>`; }
+  const notions = [...new Set([...LX_TEXTE.bilan.matchAll(/<span class="terme">([\s\S]*?)<\/span>/g)].map((m) => lxSansBalises(m[1])))];
+  const debutOk = /je vais vous presenter ce texte/.test(boNorm(dit));
+  let compare = '';
+  if (dit) {
+    const ok = notions.filter((x) => boCite(x, dit));
+    compare = `<p class="tx-oral-titre">✍️ Ce que tu as dit :</p><blockquote class="tx-oral-ecrit">${dit}</blockquote>
+      <p class="tx-oral-titre">📋 Comparé au bilan :</p>
+      <p class="tx-oral-debut">${debutOk ? '✓ Tu as bien commencé par « Je vais vous présenter ce texte ».' : '✗ Pense à commencer par « Je vais vous présenter ce texte : … ».'}</p>
+      <ul class="tx-oral-notions">${notions.map((x) => `<li class="${ok.includes(x) ? 'oui' : 'non'}">${ok.includes(x) ? '✓' : '✗'} <span class="terme">${x}</span></li>`).join('')}</ul>
+      <p class="tx-oral-score">Tu as employé <strong>${ok.length}</strong> notion${ok.length > 1 ? 's' : ''} sur ${notions.length}.${ok.length === notions.length ? ' Bravo, rien ne manque !' : ok.length >= notions.length / 2 ? ' C\'est bien ! Recommence en ajoutant celles qui manquent.' : ' Relis le bilan, et recommence.'}</p>`;
+  } else if (RE_RECO) compare = '<p class="tx-oral-avert">Je n\'ai rien pu écrire. Parle un peu plus fort, près du micro, et recommence.</p>';
+  res.innerHTML = `${audio}${compare}<div class="tx-oral-boutons"><button type="button" class="secondary-button" id="tx-oral-bilan">🔊 Réécouter le bilan d'origine</button></div>`;
+  $('tx-oral-bilan').addEventListener('click', () => lxDis(LX_TEXTE.bilan));
+  res.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  try { if (dit) localStorage.setItem(`mnemotextes-oral-${lxId(LX_TEXTE)}`, JSON.stringify({ date: new Date().toISOString(), dit })); } catch (e) {}
+}
+/* on quitte les résultats : on coupe le micro */
+document.addEventListener('click', (ev) => { if (BO.actif && ev.target.closest && ev.target.closest('#results-replay, #results-home')) boArrete(); });

@@ -1,5 +1,5 @@
 /* ============================================================
-   MNEMOTEXTES v5 — feuille de style
+   MNEMOTEXTES v6 — feuille de style
    Reprend l'interface de Mnemart (ambiance de base « Salon Renoir » : beige / bronze),
    bandeau fixe en haut, mosaïque floutée à l'accueil, grille de jeu en deux colonnes.
    ============================================================ */
@@ -368,7 +368,7 @@ h1,h2,h3,p { margin-top:0; }
 .welcome-panel, .modal-card, .ready-card, .correction-details, .report-send, .ambiance-picker { --ink:#24313f; --muted:#65707d; --paper:#fffdf9; --border:#ded8cc; color:#24313f; }
 .welcome-panel .eyebrow, .welcome-panel .app-brand-name { color:var(--accent); }
 
-body:not([data-ambiance]).in-exercise { background:#ece0c8 url('assets/renoir-fond.jpg') center/cover no-repeat fixed; }
+body:not([data-ambiance]).in-exercise { background:#ece0c8; }   /* v6 : l'image de fond de MNEMORTHO n'existe pas ici */
 
 body[data-ambiance="pitti"] { --accent:#c9a24a; --accent-dark:#8a6a24; --cta:#8a1c2c; --cta-dark:#6b1420; }
 body[data-ambiance="pitti"] .bg-tile:nth-child(odd)::before { background:#6b7f3a; }
@@ -1409,3 +1409,61 @@ body.to-ouvert { overflow:hidden; }
 .tx-retrait { display:inline-block; width:1.6em; }
 .tx-lecture.tx-poeme .tx-corps { width:auto; margin:0; padding-left:.6em; } .tx-lecture .tx-titre { text-align:left; }
 .tx-trou { display:inline-block; min-width:3.5em; border-bottom:2px dashed #b3392d; color:#b3392d; text-align:center; font-weight:700; }
+
+/* ===== MNEMOTEXTES v6 : le texte en plein tableau, lignes numérotées ; la question dans la marge ; le bilan ===== */
+.sentence-card.tx-plein { padding:16px 14px 58px; min-height:calc(100vh - 150px); justify-content:flex-start; }
+.sentence-card.tx-plein .mm-ardoise { align-items:stretch; }
+.tx-texte.tx-numerote, .tx-texte.tx-bd { max-width:none; width:100%; max-height:none; background:transparent; color:#f6f1e3; box-shadow:none; padding:4px 6px 0; border-radius:0; font-family:Georgia,"Times New Roman",serif; }
+.mm-enonce .tx-numerote strong, .mm-enonce .tx-numerote em, .mm-enonce .tx-bd strong, .mm-enonce .tx-bd em { color:inherit; }
+.tx-numerote .tx-titre, .tx-bd .tx-titre { color:#ffe066; text-align:center; font-size:clamp(1.05rem,1.8vw,1.45rem); margin:0 0 .5em; }
+.tx-lignes { display:block; width:100%; overflow-x:auto; overflow-y:hidden; font-size:20px; line-height:1.42; }
+.tx-l { display:flex; align-items:baseline; white-space:nowrap; min-height:1.42em; }
+.tx-l.txl-blanc { min-height:.6em; height:.6em; }
+.tx-n { flex:0 0 2.4em; text-align:right; padding-right:.9em; font:400 .62em Arial,sans-serif; color:rgba(255,255,255,.42); user-select:none; }
+.tx-n.tx-n5 { color:#ffe066; font-weight:700; }
+.tx-c { white-space:pre; }
+.txl-alinea .tx-c { padding-left:1.6em; }
+.tx-numerote .tx-perso { color:#ffc8a0; }
+.tx-numerote .txl-didasc .tx-c, .mm-enonce .tx-numerote .tx-didasc em, .mm-enonce .tx-numerote em { color:#d8cfb8; font-style:italic; }
+.tx-numerote.tx-theatre .txl-vers .tx-c { padding-left:1.6em; }
+.tx-numerote .tx-source, .tx-bd .tx-source { color:rgba(255,255,255,.6); }
+.tx-numerote .tx-ecoute, .tx-bd .tx-ecoute { background:transparent; color:#fff; border-color:rgba(255,255,255,.45); }
+.tx-numerote .tx-ecoute:hover, .tx-bd .tx-ecoute:hover { background:rgba(255,255,255,.12); }
+/* la bande dessinée : la planche, puis les légendes case par case */
+.tx-planche { position:relative; display:block; margin:0 auto 10px; width:fit-content; max-width:100%; cursor:zoom-in; }
+.tx-planche img { display:block; max-width:100%; max-height:62vh; background:#f3ead6; border-radius:3px; box-shadow:0 3px 10px rgba(0,0,0,.45); }
+.tx-loupe { position:absolute; right:8px; bottom:8px; background:rgba(0,0,0,.65); color:#fff; font:700 .8rem Arial,sans-serif; padding:4px 9px; border-radius:12px; }
+.tx-cases { list-style:none; margin:0; padding:0; columns:2 24em; column-gap:1.6em; font-size:clamp(.95rem,1.4vw,1.15rem); line-height:1.38; }
+.tx-cases li { break-inside:avoid; display:flex; align-items:baseline; margin:0 0 .5em; }
+.tx-ncase { flex:0 0 4.2em; font-size:.75em; color:#ffe066; white-space:nowrap; }
+.tx-cases .tx-c { white-space:normal; }
+/* la marge : la question, l'illustration, l'explication */
+#nat-instruction.tx-marge-q { font:700 clamp(1.08rem,1.6vw,1.35rem)/1.35 Georgia,"Times New Roman",serif; color:#2b2219; text-align:left; margin-bottom:10px; }
+.tx-illu.tx-illu-marge { float:none; width:100%; margin:0 0 10px; }
+.tx-illu.tx-illu-marge img { max-height:190px; }
+.tx-explic { margin:12px 0 4px; padding:10px 12px; background:#fbf3df; border-left:4px solid #c9a24a; border-radius:4px; font-size:1rem; line-height:1.45; color:#2b2219; text-align:left; }
+.tx-explic strong { color:#8a4b12; }
+/* le bilan du texte, sur la page des résultats */
+.tx-bilan { margin:14px auto 6px; max-width:44em; text-align:left; }
+.tx-bilan h3 { margin:0 0 8px; font-size:1.15rem; }
+.tx-bilan-texte { margin:0; padding:14px 16px; background:#22352b; color:#fff; border:6px solid #7a5530; border-radius:6px; color:#fff !important; font:1.08rem/1.55 Georgia,"Times New Roman",serif; transition:filter .2s; }
+.tx-bilan-texte.tx-cache { filter:blur(7px); user-select:none; }
+.tx-bilan-texte .terme, .tx-oral-notions .terme { color:#ffe066 !important; font-weight:700; }
+.tx-bilan-aide { margin:6px 0 10px; font-size:.88rem; color:#6b5c48; }
+.tx-bilan-boutons, .tx-oral-boutons { display:flex; flex-wrap:wrap; gap:8px; margin:6px 0; }
+.tx-oral, .tx-suite { margin-top:12px; padding:12px 14px; background:#fbf7ec; border:1px solid #e2d4b4; border-radius:8px; }
+.tx-oral-consigne { margin:0 0 8px; }
+.tx-oral-avert { color:#a33; font-size:.92rem; }
+.tx-oral-direct { min-height:2.4em; padding:8px 10px; background:#fff; border:1px dashed #c9b48a; border-radius:6px; font-style:italic; }
+.primary-button.tx-rec { background:#b3261e; animation:txPulse 1.2s infinite; }
+@keyframes txPulse { 50% { opacity:.75; } }
+.tx-oral-titre { margin:12px 0 4px; font-weight:700; }
+.tx-oral audio { width:100%; }
+.tx-oral-ecrit, .tx-suite-texte { margin:0; padding:8px 12px; background:#fff; border-left:4px solid #c9a24a; font:1rem/1.5 Georgia,serif; }
+.tx-oral-notions { list-style:none; margin:4px 0; padding:8px 12px; background:#22352b; border-radius:6px; columns:2 12em; }
+.tx-oral-notions li { color:#fff; margin:2px 0; }
+.tx-oral-notions li.non { opacity:.6; }
+.tx-oral-notions li.oui::first-letter { color:#7ddc7d; }
+.tx-suite-resume { margin:0 0 8px; }
+.tx-suite-titre { margin:6px 0 4px; font-weight:700; }
+@media (max-width:640px) { .sentence-card.tx-plein { min-height:0; padding:10px 6px 54px; } .tx-n { flex-basis:2em; padding-right:.5em; } }
