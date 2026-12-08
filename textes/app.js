@@ -1,4 +1,4 @@
-/* MNEMOTEXTES v9 — app.js (assemblé) */
+/* MNEMOTEXTES v10 — app.js (assemblé) */
 /* ============================================================
    MNEMOTEXTES — programme de l'application
    Lire, écrire et dire des textes, du CE1 à la 3e (8 déc. 2026, projet de Stéphane).
@@ -36,8 +36,11 @@
         la fin de cette histoire ? ») ; la flèche ← revient à la page précédente du bilan.
    v9 : après les questions, une seule page de bilan (lu par la voix, à réécouter, à savoir reformuler soi-même) ;
         plus d'enregistrement de la présentation orale ni de « fin de l'histoire ».
+   v10 : la page du bilan : la voix explique d'abord qu'on va apprendre à rédiger le bilan d'un texte (à l'écrit ou à
+         l'oral), lit le bilan, puis le fait disparaître en disant « tu dois pouvoir le reformuler toi-même » ; un bouton
+         le fait réapparaître ou disparaître, pour s'entraîner.
 */
-const APP_VERSION = 'v9';
+const APP_VERSION = 'v10';
 
 
 const $ = (id) => document.getElementById(id);
@@ -6399,7 +6402,7 @@ function fermeRecitation() { reArrete(); $('re-panneau')?.classList.add('hidden'
 document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && $('re-panneau') && !$('re-panneau').classList.contains('hidden')) fermeRecitation(); });
 /* le bouton « Démarrer » d'un texte à réciter ouvre ce panneau : voir startGame (h-moteur). */
 /* ============================================================
-   MNEMOTEXTES v9 — APRÈS LES QUESTIONS : LA PAGE DU BILAN (demande de Stéphane, 9 déc. 2026)
+   MNEMOTEXTES v9-v10 — APRÈS LES QUESTIONS : LA PAGE DU BILAN (demande de Stéphane, 9 déc. 2026)
    Une seule page : le bilan du texte, avec les notions de lecture en jaune, que la voix lit et qu'on peut réécouter.
    On insiste : ce bilan, il faut savoir le reformuler soi-même, avec ses mots. Pas d'enregistrement (trop compliqué),
    pas de « fin de l'histoire ». Puis le score habituel. La flèche ← revient du score au bilan.
@@ -6419,7 +6422,18 @@ function lxBilanFin() {
   boPageBilan();
 }
 
-/* ---------- la page du bilan ---------- */
+/* ---------- la page du bilan ----------
+   v10 : la voix explique d'abord ce qu'on va faire (apprendre à rédiger le bilan d'un texte, à l'écrit ou à l'oral),
+   puis lit le bilan ; quand elle dit « tu dois pouvoir le reformuler toi-même », le bilan se brouille.
+   Un bouton le fait réapparaître ou disparaître, autant de fois qu'on veut, pour s'entraîner à le redire. */
+const BO_INTRO = 'À partir de la lecture que tu viens de faire, tu vas apprendre à rédiger le bilan d\'un texte, à l\'écrit ou à l\'oral. Écoute bien ce bilan : les mots en jaune sont les mots de la lecture, ceux que tu dois réutiliser.';
+const BO_CONSIGNE = 'Ce bilan, tu dois pouvoir le reformuler toi-même, avec tes propres mots. Il disparaît : essaie de le redire à voix haute, ou de l\'écrire. Tu peux le faire réapparaître pour vérifier, puis le cacher de nouveau.';
+function boCache(oui) {
+  const b = document.querySelector('#tx-bilan .tx-bilan-texte'), bt = $('tx-bilan-cache');
+  if (!b || !bt) return;
+  b.classList.toggle('tx-cache', oui);
+  bt.textContent = oui ? '👀 Faire réapparaître le bilan' : '🙈 Faire disparaître le bilan';
+}
 function boPageBilan() {
   const T = LX_TEXTE, el = $('tx-bilan');
   BO.page = 1; BO.jeton += 1;
@@ -6427,19 +6441,31 @@ function boPageBilan() {
   $('results-panel').classList.add('tx-mode');   /* on ne montre que le bilan */
   el.innerHTML = `${boGalerie(boImages(T, 0, 2))}
     <h2 class="tx-bilan-h">📋 Le bilan du texte</h2>
-    <p class="tx-bilan-intro">Voici un <strong>texte bilan</strong> sur ce passage, un extrait d'œuvre. ${boVoix() ? 'Écoute-le' : 'Lis-le'} bien :
-      les <span class="tx-jaune">mots en jaune</span> sont les mots de la lecture, ceux que tu dois savoir réutiliser.</p>
+    <p class="tx-bilan-intro">À partir de la lecture que tu viens de faire, tu vas apprendre à <strong>rédiger le bilan d'un texte</strong>, à l'écrit ou à l'oral.
+      Les <span class="tx-jaune">mots en jaune</span> sont les mots de la lecture, ceux que tu dois réutiliser.</p>
     <p class="tx-bilan-texte">${T.bilan}</p>
-    <div class="tx-bilan-boutons tx-centre"><button type="button" class="secondary-button" id="tx-bilan-ecoute">${boVoix() ? '🔊 Réécouter le bilan' : '📖 Relis le bilan'}</button></div>
+    <div class="tx-bilan-boutons tx-centre">
+      <button type="button" class="secondary-button" id="tx-bilan-ecoute">${boVoix() ? '🔊 Réécouter le bilan' : '📖 Relis le bilan'}</button>
+      <button type="button" class="secondary-button" id="tx-bilan-cache">🙈 Faire disparaître le bilan</button></div>
     <p class="tx-bilan-consigne">💬 <strong>Ce bilan, tu dois pouvoir le reformuler toi-même</strong>, avec tes propres mots, en réutilisant les mots en jaune.
-      Entraîne-toi à le redire à voix haute, sans le regarder, en commençant par : « Je vais vous présenter ce texte : … »</p>
+      Fais-le disparaître, redis-le à voix haute (ou écris-le) en commençant par « Je vais vous présenter ce texte : … », puis fais-le réapparaître pour vérifier. Recommence jusqu'à le savoir.</p>
     <div class="tx-bilan-boutons tx-centre"><button type="button" class="primary-button tx-gros" id="tx-score">Voir mon score ➜</button></div>`;
-  $('tx-bilan-ecoute').addEventListener('click', () => lxDis(T.bilan));
+  $('tx-bilan-ecoute').addEventListener('click', () => { BO.jeton += 1; boCache(false); lxDis(T.bilan); });
+  $('tx-bilan-cache').addEventListener('click', () => { BO.jeton += 1; boCache(!document.querySelector('#tx-bilan .tx-bilan-texte').classList.contains('tx-cache')); });
   $('tx-score').addEventListener('click', boScore);
   window.scrollTo(0, 0);
-  const j = BO.jeton;
-  if (boVoix()) setTimeout(() => {
-    if (BO.page === 1 && j === BO.jeton) lxDis(`${T.bilan} Ce bilan, tu dois pouvoir le reformuler toi-même, avec tes propres mots.`);
+  if (!boVoix()) return;
+  const j = BO.jeton, encore = () => BO.page === 1 && j === BO.jeton;
+  /* la consigne, puis le bilan, puis « tu dois pouvoir le reformuler » : à ce moment-là, le bilan disparaît */
+  setTimeout(() => {
+    if (!encore()) return;
+    lxDis(BO_INTRO, 'femme', false, () => {
+      if (!encore()) return;
+      lxDis(T.bilan, 'femme', true, () => {
+        if (!encore()) return;
+        speak(BO_CONSIGNE, 'femme', 'phrase', true, () => { if (encore()) boCache(true); });
+      });
+    });
   }, 600);
 }
 /* ---------- le score habituel ---------- */
