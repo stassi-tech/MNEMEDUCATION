@@ -1,4 +1,4 @@
-/* MNEMOTEXTES v4 — app.js (assemblé) */
+/* MNEMOTEXTES v5 — app.js (assemblé) */
 /* ============================================================
    MNEMOTEXTES — programme de l'application
    Lire, écrire et dire des textes, du CE1 à la 3e (8 déc. 2026, projet de Stéphane).
@@ -20,8 +20,10 @@
         si l'enfant a déjà une fiche dans une autre application de Mneméducation, MNEMOTEXTES la reprend.
    v4 : LIRE, un exercice = un texte. Quatre pavés par niveau (récits, poèmes, théâtre, documentaires), trois textes chacun,
         avec une illustration ; la voix lit le texte, puis toutes les questions portent sur lui ; la fois suivante, un autre texte.
+   v5 : ÉCRIRE, un exercice = un texte modèle (les mêmes quatre pavés et les mêmes textes que Lire) : remettre un passage
+        dans l'ordre, retrouver le mot de liaison ou la rime effacés, choisir la phrase qui imite le mieux l'auteur.
 */
-const APP_VERSION = 'v4';
+const APP_VERSION = 'v5';
 
 
 const $ = (id) => document.getElementById(id);
@@ -594,40 +596,12 @@ const PARCOURS = {
     { jeu: `${C.id}-quiz-lire`, quiz: `${C.id}-lire`, n: 10, titre: C.id === 'ce' ? 'Quiz de cours : lire' : `Quiz de cours : lire (${C.nom})`, classes: [C.id], quizCours: true,
       consigne: '<strong>Quiz de cours</strong> : les mots à connaître pour parler des textes (genres, registres, vers, strophe, réplique, didascalie…). Ce sont toujours les mêmes questions : à la fin, tu les sauras par cœur.' },
   ]),
-  ecrire: [
-    { jeu: 'ce-ordre', gen: 'ordre', niv: 'ce', titre: 'Remettre l\'histoire dans l\'ordre', classes: ['ce'],
-      consigne: `Une histoire suit un ordre : le <strong>début</strong> (qui ? où ? quand ?), un <strong>problème</strong>, ce que font les personnages, puis la <strong>fin</strong>. Les phrases sont mélangées : retrouve le bon ordre. ${regle}` },
-    { jeu: 'ce-maniere', gen: 'maniere', niv: 'ce', titre: 'Écrire à la manière d\'un conte ou d\'une fable', classes: ['ce'],
-      consigne: `Un conte commence par « Il était une fois » ; une fable se termine par une morale. Choisis le début, la phrase ou la fin qui va avec le modèle. ${regle}` },
-    { jeu: 'ce-liens', gen: 'liens', niv: 'ce', titre: 'Les mots pour enchaîner : d\'abord, ensuite, soudain, enfin', classes: ['ce'],
-      consigne: `Pour qu'une histoire se suive bien, on utilise des mots qui disent l'ordre et le temps : d'abord, ensuite, puis, soudain, alors, enfin, le lendemain… Choisis le bon mot. ${regle}` },
-    { jeu: 'ce-bilan-ecrire', mix: ['ordre', 'maniere', 'liens'], niv: 'ce', n: 10, titre: 'Tout sur l\'écriture', classes: ['ce'], bilan: true,
-      consigne: `<strong>Bilan</strong> : l'ordre de l'histoire, la manière du conte et de la fable, les mots pour enchaîner. ${regle}` },
-    { jeu: 'cm-ordre', gen: 'ordre', niv: 'cm', titre: 'Le schéma du récit', classes: ['cm'],
-      consigne: `Un récit suit souvent cinq étapes : la <strong>situation initiale</strong>, l'<strong>élément perturbateur</strong> (le problème), les <strong>péripéties</strong> (les aventures), l'<strong>élément de résolution</strong>, la <strong>situation finale</strong>. Retrouve l'étape, ou l'ordre des phrases. ${regle}` },
-    { jeu: 'cm-maniere', gen: 'maniere', niv: 'cm', titre: 'Écrire à la manière du modèle : conte, fable, récit d\'aventure', classes: ['cm'],
-      consigne: `Chaque genre a ses habitudes : formules du conte, morale de la fable, suspense du récit d'aventure. Choisis la phrase qui continue le texte en respectant son genre et son registre. ${regle}` },
-    { jeu: 'cm-dialogue', gen: 'dialogue', niv: 'cm', titre: 'Faire parler les personnages : le dialogue', classes: ['cm'],
-      consigne: `Dans un récit, le dialogue s'ouvre par des <strong>guillemets</strong> « », chaque changement de personnage est marqué par un <strong>tiret</strong>, et des verbes de parole (dit, demanda, s'écria, murmura) montrent comment on parle. ${regle}` },
-    { jeu: 'cm-bilan-ecrire', mix: ['ordre', 'maniere', 'dialogue'], niv: 'cm', n: 10, titre: 'Tout sur l\'écriture (CM)', classes: ['cm'], bilan: true,
-      consigne: `<strong>Bilan</strong> : le schéma du récit, la manière du modèle, le dialogue. ${regle}` },
-    { jeu: '65-maniere', gen: 'maniere', niv: '65', titre: 'Écrire à la manière du modèle : épopée, fable, comédie', classes: ['65'],
-      consigne: `Prolonge le texte en respectant son genre et son registre : une épopée grandit le héros, une fable finit par une morale, une comédie fait rire. Choisis la suite qui convient. ${regle}` },
-    { jeu: '65-decrire', gen: 'decrire', niv: '65', titre: 'Décrire : un lieu, un personnage, avec des images', classes: ['65'],
-      consigne: `Une bonne description choisit un <strong>ordre</strong> (de près à loin, de haut en bas), fait appel aux <strong>cinq sens</strong>, et utilise des <strong>comparaisons</strong> pour faire voir. Choisis la phrase qui décrit le mieux. ${regle}` },
-    { jeu: '65-transformer', gen: 'transformer', niv: '65', titre: 'Transformer un texte : changer de narrateur, de temps, de registre', classes: ['65'],
-      consigne: `Réécrire un texte, c'est changer un seul élément et garder le reste : passer de « il » à « je », du présent au passé, d'un registre à un autre. Choisis la bonne transformation. ${regle}` },
-    { jeu: '65-bilan-ecrire', mix: ['maniere', 'decrire', 'transformer'], niv: '65', n: 10, titre: 'Tout sur l\'écriture (6e – 5e)', classes: ['65'], bilan: true,
-      consigne: `<strong>Bilan</strong> : écrire à la manière du modèle, décrire, transformer. ${regle}` },
-    { jeu: '43-maniere', gen: 'maniere', niv: '43', titre: 'Écrire à la manière de : réalisme, fantastique, autobiographie', classes: ['43'],
-      consigne: `Prolonge le texte en gardant son genre et son registre : le détail vrai du réalisme, l'hésitation du fantastique, le « je » qui se souvient dans l'autobiographie. ${regle}` },
-    { jeu: '43-argumenter', gen: 'argumenter', niv: '43', titre: 'Argumenter : thèse, arguments, exemples, connecteurs', classes: ['43'],
-      consigne: `Pour convaincre, on défend une <strong>thèse</strong> (une opinion) avec des <strong>arguments</strong> (des raisons), appuyés sur des <strong>exemples</strong>, et reliés par des <strong>connecteurs logiques</strong> (car, donc, cependant, en effet, de plus). ${regle}` },
-    { jeu: '43-figures-ecrire', gen: 'figuresEcrire', niv: '43', titre: 'Écrire avec des figures de style', classes: ['43'],
-      consigne: `Transforme une phrase banale en image : une comparaison, une métaphore, une personnification, une hyperbole. Choisis la phrase qui utilise la figure demandée. ${regle}` },
-    { jeu: '43-bilan-ecrire', mix: ['maniere', 'argumenter', 'figuresEcrire'], niv: '43', n: 10, titre: 'Tout sur l\'écriture (4e – 3e)', classes: ['43'], bilan: true,
-      consigne: `<strong>Bilan</strong> : écrire à la manière de, argumenter, écrire avec des figures. ${regle}` },
-  ],
+  /* v5 (8 déc. 2026) : écrire, un exercice = un texte modèle (les mêmes textes que pour Lire), voir t-ecrire-modele.js */
+  ecrire: CLASSES.flatMap((C) => ['recit', 'poesie', 'theatre', 'doc'].map((g) => ({
+    jeu: `${C.id}-ecrire-${g}`, lecture: g, ecriture: true, niv: C.id, classes: [C.id],
+    titre: { recit: 'Écrire un récit à la manière du modèle', poesie: 'Écrire un poème à la manière du modèle', theatre: 'Écrire une scène de théâtre à la manière du modèle', doc: 'Écrire un documentaire à la manière du modèle' }[g],
+    consigne: `<strong>Un modèle, rien qu'un modèle.</strong> La voix lit d'abord le texte modèle. Ensuite, tous les exercices portent sur lui : remettre un passage dans l'ordre, retrouver un mot effacé, et choisir la phrase qui imite le mieux l'auteur (même temps, même personne, même ton). La prochaine fois, ce sera un autre modèle. ${regle}`,
+  }))),
   dire: [
     rec('ce', 'grenouille', 'La Grenouille qui se veut faire aussi grosse que le Bœuf (La Fontaine)'),
     rec('ce', 'corbeau', 'Le Corbeau et le Renard (La Fontaine)'),
@@ -2175,8 +2149,8 @@ Ces travaux ont rendu Paris plus sain et plus beau. Mais ils ont aussi chassé l
    LE TEXTE DE LA PARTIE : choisi parmi ceux du pavé, en évitant ceux déjà lus (mémoire de l'appareil)
    ------------------------------------------------------------ */
 const lxId = (T) => T.id || T.titre;
-function lxChoisit(niv, genre) {
-  const L = LECTURES[niv][genre], cle = `mnemotextes-lu-${niv}-${genre}`;
+function lxChoisit(niv, genre, quoi = 'lu') {
+  const L = LECTURES[niv][genre], cle = `mnemotextes-${quoi}-${niv}-${genre}`;
   let lus = []; try { lus = JSON.parse(localStorage.getItem(cle) || '[]'); } catch (e) {}
   lus = lus.filter((id) => L.some((T) => lxId(T) === id));
   const jamais = L.filter((T) => !lus.includes(lxId(T)));
@@ -2222,6 +2196,302 @@ function questionsLecture(e) {
     choix: shuffle([r, ...f]).map((v) => ({ v, html: v })), bonne: r, rep: r,
     explication: ex, notion: GENRES_LECTURE[e.lecture].titre, court: q,
   }));
+}
+/* ============================================================
+   MNEMOTEXTES v5 — ÉCRIRE À LA MANIÈRE DU MODÈLE : UN EXERCICE = UN TEXTE MODÈLE (demande de Stéphane, 8 déc. 2026)
+   Mêmes quatre pavés que pour Lire (récits, poèmes, théâtre, documentaires), avec les mêmes textes comme modèles.
+   Une partie : le modèle s'affiche, la voix le lit, puis tous les exercices d'écriture portent sur lui :
+   - remettre dans l'ordre un passage du modèle (phrases, vers ou répliques mélangés) ;
+   - retrouver le mot de liaison effacé (récits, documentaires) ou le mot qui fait la rime (poèmes) ;
+   - choisir la suite, la phrase ou le vers qui imite le mieux le modèle (questions écrites à la main, ci-dessous).
+   ============================================================ */
+
+/* ---------- les questions écrites pour chaque modèle : [question, bonne réponse, [deux mauvaises], explication] ---------- */
+const IMITER = {
+  /* ----- CE ----- */
+  'Le Petit Chaperon rouge (le début)': [
+    ['Pour continuer le conte, quelle phrase garde le style de Perrault ?', 'En passant dans un bois, elle rencontra compère le Loup, qui eut bien envie de la manger.', ['Elle prit le bus pour aller plus vite.', 'Le loup est un mammifère carnivore qui vit en meute.'], 'Le modèle raconte au <strong>passé simple</strong> (« partit »), avec des mots anciens et un personnage de conte : le Loup.'],
+    ['Tu inventes un autre conte sur le même modèle. Quel début choisis-tu ?', 'Il était une fois un petit garçon de Village, le plus malin qu\'on eût su voir.', ['Hier, au supermarché, j\'ai vu un petit garçon.', 'Le village compte trois cents habitants.'], 'On reprend la formule <strong>« Il était une fois »</strong> et la même tournure que Perrault (« la plus jolie qu\'on eût su voir »).'],
+  ],
+  'Le secret de Lou': [
+    ['Tu écris une suite. Quelle phrase garde le temps et le personnage du modèle ?', 'Le lendemain, Lou installa un coussin près du radiateur pour Flocon.', ['Demain, Lou installera un coussin.', 'Les chats aiment dormir près du radiateur.'], 'Le modèle raconte au <strong>passé simple</strong> (« se réveilla », « découvrit ») avec Lou comme héroïne.'],
+    ['Tu écris une histoire semblable, avec un autre animal. Quel début choisis-tu ?', 'Ce soir-là, Max entendit un petit bruit dans le grenier.', ['Le grenier est la pièce située sous le toit.', 'Je vais te raconter une histoire drôle.'], 'Le modèle commence par un <strong>moment</strong> (« Ce matin-là »), un <strong>personnage</strong> et un <strong>mystère</strong>.'],
+  ],
+  'dragon': [
+    ['Tu écris une autre histoire drôle sur le même modèle. Quelle phrase choisis-tu ?', 'Le plus féroce des loups avait un secret : il avait peur des souris !', ['Le loup est un animal sauvage.', 'Le loup dévora trois moutons et s\'endormit.'], 'Comme Barnabé, un animal terrible qui a une <strong>peur étonnante</strong> : c\'est ce contraste qui fait rire.'],
+    ['Quelle fin ressemble à celle du modèle ?', 'Depuis ce jour, le loup le plus féroce de la forêt a une amie : une petite souris.', ['Et le loup mourut de peur.', 'Fin.'], 'Le modèle finit par <strong>« Depuis ce jour »</strong> et une <strong>chute</strong> drôle et tendre.'],
+  ],
+  'Le Corbeau et le Renard': [
+    ['Tu écris une fable sur le même modèle. Quelle morale choisis-tu ?', 'Apprenez que le menteur vit aux dépens de celui qui le croit.', ['Le corbeau est un oiseau noir.', 'Il était une fois un renard.'], 'On imite la morale de La Fontaine : <strong>« Apprenez que… »</strong>, une leçon pour tout le monde.'],
+    ['Quel vers peut rimer avec « Maître Lapin, dans son terrier caché, » ?', 'Par un bruit de pas fut soudain effrayé.', ['Mangeait une carotte.', 'Dormait tranquillement.'], 'Cach<strong>é</strong> / effray<strong>é</strong> : même son à la fin, comme perch<strong>é</strong> / allé<strong>ché</strong>.'],
+  ],
+  'La Cigale et la Fourmi': [
+    ['Tu réécris la fable avec d\'autres animaux. Quel début choisis-tu ?', 'Le Lézard, ayant dormi / Tout l\'été au soleil…', ['Les lézards aiment le soleil.', 'Il était une fois un lézard très gentil.'], 'On garde la même <strong>construction</strong> : un animal, ce qu\'il a fait tout l\'été, en vers.'],
+    ['Quelle réplique imite la réponse moqueuse de la Fourmi ?', '« Vous dormiez ? j\'en suis fort aise. Eh bien ! réveillez-vous maintenant. »', ['« Oh, pauvre de vous ! Prenez tout. »', '« Je ne sais pas. »'], 'Même <strong>ironie</strong> que « Vous chantiez ? j\'en suis fort aise. Eh bien ! dansez maintenant. »'],
+  ],
+  'La Grenouille qui se veut faire aussi grosse que le Bœuf': [
+    ['Tu écris une fable semblable. Quel début choisis-tu ?', 'Une Souris vit un Éléphant / Qui lui sembla de belle taille.', ['Les souris ont peur des chats.', 'L\'éléphant est le plus grand animal terrestre.'], 'Un petit animal envieux d\'un très grand : la même <strong>situation</strong>, et le même vers repris.'],
+    ['Quelle phrase imite la morale « Tout bourgeois veut bâtir comme les grands seigneurs » ?', 'Tout écolier veut briller comme les champions.', ['Les écoliers vont à l\'école.', 'Il ne faut pas manger trop vite.'], 'Même <strong>construction</strong> : « Tout… veut… comme… », pour dire qu\'on imite les plus grands.'],
+  ],
+  'dent': [
+    ['Tu ajoutes une réplique à Léo. Laquelle garde son caractère et sa façon de parler ?', 'LÉO. — Papa ! Ve crois que ve l\'entends, la fouris !', ['LÉO. — Je dors profondément, cher père.', 'LÉO. — La souris est un rongeur.'], 'Léo <strong>zozote</strong> (« ve », « fouris ») et ne peut pas s\'empêcher de parler : c\'est ce qui rend la scène drôle.'],
+    ['Quelle didascalie peut-on ajouter quand Léo se réveille le matin ?', 'Le matin. Léo soulève son oreiller et pousse un cri de joie.', ['Léo dit : « J\'ai une pièce ! »', 'Il était une fois un matin.'], 'Une <strong>didascalie</strong> dit ce qu\'on voit et ce que font les personnages, sans réplique.'],
+  ],
+  'glaces': [
+    ['Tu ajoutes une réplique au marchand. Laquelle continue la scène de façon comique ?', 'LE MARCHAND. — Une échelle, non. Mais j\'ai un parachute, si elle tombe !', ['LE MARCHAND. — Cela fait deux euros, merci.', 'LE MARCHAND. — La glace est faite avec du lait.'], 'On garde l\'<strong>exagération</strong> qui fait rire : une glace si haute qu\'il faudrait un parachute.'],
+    ['Tu écris une scène semblable chez le boulanger. Quel début choisis-tu ?', 'TOM. — Bonjour, madame. Je voudrais un gâteau. Non, deux ! Non, attendez…', ['Le boulanger se lève à quatre heures.', 'Il était une fois un boulanger.'], 'Même <strong>forme</strong> (nom, tiret, réplique) et même <strong>comique</strong> : un enfant qui ne sait pas choisir.'],
+  ],
+  'cochons': [
+    ['Quelle didascalie convient avant que le Loup essaie la cheminée ?', 'Le Loup grimpe sur le toit, en soufflant et en grognant.', ['Le Loup dit : « Je vais grimper ! »', 'Les loups vivent dans la forêt.'], 'La <strong>didascalie</strong> décrit une action, sans que personne ne parle.'],
+    ['Quelle réplique du Loup, dite « au public », garde l\'esprit du modèle ?', 'LE LOUP, au public. — Finalement, la soupe aux légumes, ce n\'est pas si mauvais…', ['LE LOUP. — Je vais vous manger tous !', 'LE PETIT COCHON. — Au secours !'], 'Le Loup s\'adresse aux spectateurs et <strong>renonce</strong> à manger le cochon : c\'est drôle, comme « Je crois que je vais devenir végétarien ».'],
+  ],
+  'Le hérisson': [
+    ['Tu écris un documentaire sur un autre animal. Quelle phrase imite le modèle ?', 'L\'écureuil est un petit rongeur. En automne, il cache des noisettes pour l\'hiver.', ['Il était une fois un écureuil.', 'L\'écureuil était mon meilleur ami.'], 'Comme le modèle, on donne des <strong>informations vraies</strong>, au <strong>présent</strong>.'],
+    ['Quelle phrase pourrait être ajoutée au documentaire sur le hérisson ?', 'Le hérisson peut parcourir deux kilomètres en une nuit.', ['Le hérisson Pic rêvait de voler.', 'Le hérisson est très mignon, je l\'adore.'], 'Un documentaire ajoute un <strong>fait précis</strong>, sans inventer ni donner son avis.'],
+  ],
+  'castor': [
+    ['Quelle phrase pourrait être ajoutée au documentaire sur le castor ?', 'Le castor peut rester sous l\'eau pendant un quart d\'heure.', ['Un jour, le castor Toto perdit ses dents.', 'Le castor est l\'animal le plus gentil du monde.'], 'Un <strong>fait précis</strong>, au présent : c\'est le ton du documentaire.'],
+    ['Tu présentes un autre animal bâtisseur. Quel début choisis-tu ?', 'L\'hirondelle construit son nid avec de la boue et de la paille.', ['Il était une fois une hirondelle.', 'J\'ai vu une hirondelle hier.'], 'Comme le modèle : un animal, ce qu\'il construit, et avec quoi.'],
+  ],
+  'abeille': [
+    ['Quelle phrase pourrait être ajoutée au documentaire sur les abeilles ?', 'Pour indiquer où se trouvent les fleurs, l\'abeille fait une danse devant les autres.', ['L\'abeille Maya part à l\'aventure.', 'Les abeilles sont méchantes, elles piquent.'], 'Une <strong>information vraie</strong> et étonnante, sans jugement : le ton du documentaire.'],
+    ['Comment le modèle finit-il, et quelle fin l\'imite pour un texte sur les vers de terre ?', 'Grâce aux vers de terre, la terre reste légère : sans eux, les plantes pousseraient beaucoup moins bien !', ['Les vers de terre, c\'est dégoûtant.', 'Fin du texte.'], 'Le modèle finit en expliquant <strong>à quoi servent</strong> les abeilles. On fait de même pour les vers de terre.'],
+  ],
+  /* ----- CM ----- */
+  'La Chèvre de monsieur Seguin (le début)': [
+    ['Quelle suite garde le ton du conteur Daudet ?', 'Celle-ci était une petite chèvre blanche, si jolie avec ses yeux doux et sa barbiche de sous-officier !', ['La chèvre est un mammifère ruminant.', 'Bref, la chèvre partit.'], 'Daudet raconte comme un <strong>conteur</strong> qui parle au lecteur, avec tendresse et humour.'],
+    ['Tu écris un début semblable, sur un autre maître. Quel début choisis-tu ?', 'M. Bruno n\'avait jamais eu de chance avec ses chats : tous finissaient par partir courir les toits.', ['Les chats aiment les toits.', 'Il était une fois un roi.'], 'On garde la <strong>construction</strong> du modèle : un maître malchanceux, et des animaux qui veulent la liberté.'],
+  ],
+  'La tempête': [
+    ['Quelle suite garde le récit à la première personne et au passé ?', 'Je nageai jusqu\'au rivage, à bout de forces, et m\'effondrai sur le sable.', ['Il nagera jusqu\'au rivage.', 'Une île est une terre entourée d\'eau.'], 'Le modèle dit « <strong>je</strong> » et raconte au <strong>passé simple</strong>.'],
+    ['Quelle phrase imite la comparaison « le ciel devint noir comme de l\'encre » ?', 'La mer devint blanche comme du lait.', ['La mer était agitée.', 'La mer est salée.'], 'Même construction : <strong>adjectif + comme + nom</strong>.'],
+  ],
+  'Le voleur de tarte': [
+    ['Tu écris une autre enquête sur le même modèle. Quel indice choisis-tu ?', 'Sur le gâteau, il restait l\'empreinte de petites dents pointues.', ['Une fée avait fait disparaître le gâteau.', 'Le gâteau était délicieux.'], 'Une enquête repose sur des <strong>indices</strong> que l\'enquêteur observe.'],
+    ['Quelle fin imite la chute du modèle ?', 'Le commissaire sourit : « Inutile de chercher plus loin. Notre voleur a des moustaches et miaule ! »', ['Le commissaire ne trouva jamais le voleur.', 'Le commissaire rentra chez lui.'], 'Une <strong>chute</strong> drôle, où l\'enquêteur devine que le voleur est un animal.'],
+  ],
+  'Le Loup et l\'Agneau (le début)': [
+    ['Tu écris une fable qui commence par sa morale, comme celle-ci. Quel premier vers choisis-tu ?', 'Le plus malin n\'est pas toujours le plus fort :', ['Il était une fois un loup.', 'Le loup a de grandes dents.'], 'La Fontaine commence par la <strong>morale</strong> (« La raison du plus fort… ») avant de la montrer.'],
+    ['Quelle réplique imite la fausse accusation du Loup ?', '« Tu as mangé mes noisettes l\'an dernier ! — Comment l\'aurais-je fait, si je ne suis pas né ? »', ['« Bonjour, cher Agneau. »', '« Je vais rentrer chez moi. »'], 'Comme le Loup, on <strong>accuse sans raison</strong>, et la victime se défend avec logique.'],
+  ],
+  'Le ciel est, par-dessus le toit': [
+    ['Quel vers imite « Le ciel est, par-dessus le toit, / Si bleu, si calme ! » ?', 'La mer est, derrière la dune, / Si douce, si lente !', ['La mer est grande.', 'J\'aime la mer et la plage.'], 'Même <strong>construction</strong> : un élément, un lieu, puis deux adjectifs répétés avec « si ».'],
+    ['Quelle question finale imite celle du poète ?', 'Dis, qu\'as-tu fait, toi que voilà, / De ton enfance ?', ['Quelle heure est-il ?', 'As-tu mangé ?'], 'Le poète se parle à lui-même et <strong>regrette</strong> : « Qu\'as-tu fait… / De ta jeunesse ? »'],
+  ],
+  'Le Renard et la Cigogne (le début)': [
+    ['Quelle suite imite la vengeance de la Cigogne ?', 'La Cigogne l\'invita, et servit le repas dans un vase au long col étroit.', ['La Cigogne pardonna au Renard.', 'La cigogne est un oiseau migrateur.'], 'C\'est la suite de la fable : la Cigogne <strong>rend la pareille</strong> au Renard.'],
+    ['Quelle morale peut-on écrire pour cette fable ?', 'Trompeurs, c\'est pour vous que j\'écris : attendez-vous à la pareille.', ['Les renards aiment la soupe.', 'Il faut manger lentement.'], 'C\'est la vraie morale de La Fontaine : qui trompe sera <strong>trompé à son tour</strong>.'],
+  ],
+  'medecin': [
+    ['Quelle réplique de Martine garde le ton de la dispute ?', 'MARTINE. — Un faiseur de fagots, qui se vante d\'être savant ! Voyez le beau docteur !', ['MARTINE. — Tu as raison, mon chéri.', 'MARTINE. — Les fagots sont faits de bois.'], 'Martine <strong>se moque</strong> de son mari : la dispute continue, c\'est le ressort comique.'],
+    ['Quelle didascalie convient pour la suite, quand Sganarelle se fâche ?', 'Sganarelle prend un bâton et menace Martine.', ['Sganarelle dit qu\'il est fâché.', 'Il était une fois Sganarelle.'], 'Une <strong>didascalie</strong> indique une action. (Dans la pièce, Sganarelle bat Martine, qui se vengera.)'],
+  ],
+  'proces': [
+    ['Quelle réplique de Renart garde son caractère de rusé ?', 'RENART. — Majesté, ces jambons étaient tombés du ciel : je les ai seulement ramassés.', ['RENART. — Pardon, j\'avoue tout.', 'RENART. — Je suis un renard roux.'], 'Renart <strong>ment</strong> avec aplomb : c\'est ce qui fait rire.'],
+    ['Quel aparté peut-on donner à Ysengrin ?', 'YSENGRIN, à part. — Un jour, je l\'attraperai, ce coquin…', ['YSENGRIN. — Bonjour à tous.', 'YSENGRIN, criant à tous. — Je suis furieux !'], 'Un <strong>aparté</strong> est dit pour le public seul : « à part ».'],
+  ],
+  'interro': [
+    ['Quelle question de l\'inspectrice imite sa méthode ?', 'L\'INSPECTRICE. — Et ces brins de paille sur votre veste, ils viennent aussi de vos fleurs ?', ['L\'INSPECTRICE. — Vous avez l\'air gentil.', 'L\'INSPECTRICE. — Quel temps fait-il ?'], 'L\'inspectrice confronte le suspect à un <strong>indice</strong> précis.'],
+    ['Quelle didascalie montre que le suspect est troublé ?', 'Il essuie la sueur de son front et regarde la porte.', ['Il est très content.', 'Il dit qu\'il a peur.'], 'Un <strong>geste</strong> montre le trouble sans le dire : c\'est le rôle de la didascalie.'],
+  ],
+  'volcans': [
+    ['Quelle phrase pourrait être ajoutée au documentaire ?', 'Le plus grand volcan du système solaire, l\'Olympus Mons, se trouve sur la planète Mars.', ['Un jour, le volcan se réveilla en colère.', 'Les volcans, c\'est trop bien !'], 'Un <strong>fait vrai</strong> et précis, au présent, sans avis personnel.'],
+    ['Tu écris un documentaire sur les tremblements de terre. Quelle phrase imite le modèle ?', 'Sous nos pieds, les grandes plaques de roche bougent lentement ; quand elles se cassent, le sol tremble.', ['Il était une fois un tremblement de terre.', 'J\'ai eu très peur.'], 'Comme le modèle, on part de <strong>sous nos pieds</strong> et on explique la cause.'],
+  ],
+  'chateau': [
+    ['Quelle phrase pourrait être ajoutée au documentaire ?', 'Les fenêtres des tours étaient étroites : on les appelle des meurtrières.', ['Le chevalier Hugo tomba amoureux.', 'Les châteaux sont magnifiques.'], 'Un <strong>mot technique</strong> expliqué, comme « les remparts », « les douves ».'],
+    ['Tu écris un documentaire sur une abbaye. Quel début imite le modèle ?', 'Au Moyen Âge, les moines vivent dans une abbaye, autour d\'un cloître.', ['Il était une fois un moine.', 'J\'ai visité une abbaye.'], 'Même début : <strong>une époque, des personnes, un lieu</strong>.'],
+  ],
+  'dinosaures': [
+    ['Quelle phrase pourrait être ajoutée au documentaire ?', 'Le plus grand dinosaure connu mesurait plus de trente mètres de long.', ['Le dinosaure Rex était mon ami.', 'Les dinosaures sont terrifiants.'], 'Un <strong>fait précis</strong> et vérifié.'],
+    ['Quelle phrase imite la façon dont le modèle montre que la science se corrige ?', 'On croyait que les tyrannosaures se tenaient droits ; on sait aujourd\'hui qu\'ils marchaient penchés.', ['Les tyrannosaures étaient méchants.', 'Un tyrannosaure mangea un savant.'], 'Le modèle oppose <strong>ce qu\'on croyait</strong> et <strong>ce qu\'on sait aujourd\'hui</strong>.'],
+  ],
+  /* ----- 6e – 5e ----- */
+  'L\'Odyssée (le début)': [
+    ['Tu écris le début d\'une épopée sur le même modèle. Lequel choisis-tu ?', 'Dis-moi, Muse, cette femme courageuse qui traversa les déserts pour sauver son peuple.', ['Je vais vous raconter ma journée.', 'Il était une fois une petite fille.'], 'On garde l\'<strong>invocation à la Muse</strong> et un héros grandi : c\'est le registre épique.'],
+    ['Quel adjectif, comme « subtil » pour Ulysse, convient pour présenter Achille, le guerrier ?', 'invincible', ['gentil', 'fatigué'], 'L\'épopée donne au héros une <strong>qualité</strong> qui le grandit : Ulysse est rusé, Achille est invincible.'],
+  ],
+  'cyclope': [
+    ['Quelle phrase garde le registre épique du récit ?', 'Le géant poussa un cri si terrible que la montagne entière en trembla.', ['Le géant eut un peu mal.', 'Le Cyclope mesure environ cinq mètres.'], 'L\'épique <strong>grandit</strong> les choses : un cri qui fait trembler une montagne.'],
+    ['Tu inventes une autre ruse d\'Ulysse. Laquelle ressemble à celle du modèle ?', 'Ulysse dit à la magicienne qu\'il s\'appelait « Rien », et quand elle cria « Rien m\'a trompée ! », on rit d\'elle.', ['Ulysse frappa la magicienne avec son épée.', 'Ulysse s\'enfuit en courant.'], 'Même <strong>jeu de mots</strong> sur le nom, comme « Personne ».'],
+  ],
+  'renart': [
+    ['Tu écris une autre ruse de Renart. Quelle phrase imite le modèle ?', 'Renart se roula dans la farine et se fit passer pour un agneau auprès du berger.', ['Renart acheta des poules au marché.', 'Le renard est un animal de la forêt.'], 'Renart <strong>trompe</strong> par un déguisement ou une comédie, comme quand il fait le mort.'],
+    ['Quelle réplique de Renart, en s\'enfuyant, imite le modèle ?', '« Merci, berger ! Gardez la laine, je garde les agneaux ! »', ['« Pardon, berger. »', '« Au revoir. »'], 'Même <strong>construction moqueuse</strong> : « Gardez…, je garde… ».'],
+  ],
+  'Demain, dès l\'aube': [
+    ['Quel vers imite « Je marcherai les yeux fixés sur mes pensées » ?', 'J\'avancerai le cœur rempli de souvenirs.', ['Je marcherai vite.', 'Il marchait dans la forêt.'], 'Même <strong>futur</strong>, même <strong>« je »</strong>, et un complément qui dit les sentiments : c\'est lyrique.'],
+    ['Tu écris un poème lyrique. Quel vers choisis-tu ?', 'Je sens encore ta main dans la mienne, ô mon ami perdu.', ['Le train part à huit heures.', 'Le chevalier tua le dragon.'], 'Le registre <strong>lyrique</strong> exprime les sentiments de celui qui parle.'],
+  ],
+  'Mignonne, allons voir si la rose': [
+    ['Quel vers imite le début de Ronsard ?', 'Mignonne, allons voir si le lys / Qui ce matin brillait si blanc…', ['Mignonne, viens manger.', 'Le lys est une fleur blanche.'], 'Même <strong>invitation</strong> et même image : une fleur qui sera fanée le soir.'],
+    ['Quelle phrase dit la même leçon que le poème ?', 'Profite de ta jeunesse, car elle passe aussi vite qu\'une fleur.', ['Il faut arroser les roses.', 'Les roses piquent.'], 'Le poème invite à <strong>profiter de la jeunesse</strong> avant qu\'elle ne fane.'],
+  ],
+  'Chanson d\'automne': [
+    ['Quels vers, très courts comme ceux de Verlaine, gardent la même musique ?', 'La pluie / Qui pleure / Sans bruit / Sur l\'heure', ['La pluie tombe fort sur la ville et sur les champs ce soir.', 'Il pleut.'], 'Des vers de <strong>deux ou trois syllabes</strong>, avec des rimes : la même musique lente.'],
+    ['Quelle image imite « pareil à la feuille morte » ?', 'Pareil au nuage / Que le vent déchire', ['Comme un lion', 'Pareil à un champion'], 'Une image de <strong>fragilité</strong>, emportée par le vent : même mélancolie.'],
+  ],
+  'L\'Avare (acte IV, scène 7)': [
+    ['Quelle suite garde le ton affolé d\'Harpagon ?', 'Arrête. Rends-moi mon argent, coquin… Ah ! c\'est moi. Mon esprit est troublé, et j\'ignore où je suis, qui je suis, et ce que je fais.', ['Bon, ce n\'est pas grave.', 'Je vais compter mon argent calmement.'], 'Harpagon est si <strong>affolé</strong> qu\'il s\'attrape lui-même le bras en croyant tenir le voleur : c\'est la vraie suite du monologue.'],
+    ['Tu écris un monologue semblable pour un gourmand qui a perdu son gâteau. Quel début choisis-tu ?', 'Au voleur ! au voleur ! On m\'a pris mon gâteau ! Qui ? Où ? Où courir ?', ['J\'ai perdu mon gâteau, c\'est dommage.', 'Le gâteau était au chocolat.'], 'Mêmes <strong>exclamations</strong> et mêmes <strong>questions</strong> en rafale : le comique du modèle.'],
+  ],
+  'jourdain': [
+    ['Quelle réplique imite la naïveté de Monsieur Jourdain ?', 'MONSIEUR JOURDAIN. — Quoi ? quand je marche, je fais de la promenade ? Que de choses je sais sans le savoir !', ['MONSIEUR JOURDAIN. — Je connaissais déjà la prose.', 'MONSIEUR JOURDAIN. — Au revoir, maître.'], 'Monsieur Jourdain s\'<strong>émerveille</strong> d\'une évidence : c\'est ce qui fait rire.'],
+    ['Quelle définition imite la phrase du maître : « Tout ce qui n\'est point prose est vers… » ?', 'Tout ce qui n\'est point debout est assis ; et tout ce qui n\'est point assis est debout.', ['La prose est une manière d\'écrire.', 'Les vers riment.'], 'Même <strong>construction en miroir</strong>, solennelle pour une évidence : c\'est comique.'],
+  ],
+  'scapin': [
+    ['Quelle réplique de Géronte garde le comique de répétition ?', 'GÉRONTE. — Mais que diable allait-il faire dans cette galère ?', ['GÉRONTE. — Voici l\'argent, tout de suite.', 'GÉRONTE. — Je vais réfléchir.'], 'La réplique revient encore : c\'est le <strong>comique de répétition</strong>.'],
+    ['Tu écris une scène semblable avec un avare qui doit payer un médecin. Quelle réplique choisis-tu ?', '« Que diable allait-il faire sous cette pluie ? »', ['« Voici cent écus, docteur. »', '« Mon fils est malade. »'], 'On transpose la <strong>réplique-refrain</strong> : l\'avare cherche un coupable plutôt que de payer.'],
+  ],
+  'olympie': [
+    ['Quelle phrase pourrait être ajoutée au documentaire ?', 'Les femmes mariées n\'avaient pas le droit d\'assister aux Jeux.', ['Le coureur Léon rêvait de gagner.', 'Les Jeux étaient très amusants.'], 'Un <strong>fait historique</strong>, sans personnage inventé ni avis.'],
+    ['Tu écris un documentaire sur les Jeux d\'aujourd\'hui. Quel début imite le modèle ?', 'Les Jeux olympiques modernes ont été recréés en 1896, à Athènes, grâce à Pierre de Coubertin.', ['Il était une fois un champion.', 'J\'adore regarder les Jeux.'], 'Comme le modèle : <strong>une date, un lieu, une origine</strong>.'],
+  ],
+  'cathedrale': [
+    ['Quelle phrase pourrait être ajoutée au documentaire ?', 'La grande rose de la façade est un vitrail rond, en forme de fleur.', ['Le maçon Pierre tomba de l\'échafaudage.', 'Les cathédrales sont trop belles.'], 'Un <strong>mot technique</strong> expliqué : c\'est la méthode du modèle.'],
+    ['Quelle phrase imite la façon dont le modèle explique un « secret » de construction ?', 'Le secret des pyramides, c\'est la rampe : un grand plan incliné pour monter les blocs.', ['Les pyramides sont en Égypte.', 'Les pyramides sont mystérieuses.'], 'Le modèle annonce <strong>« Leur secret, c\'est… »</strong> puis explique.'],
+  ],
+  'carcassonne': [
+    ['Quelle phrase pourrait être ajoutée au documentaire ?', 'Pour entrer dans la cité, on passe la porte Narbonnaise, défendue par deux grosses tours.', ['Le chevalier Bernard aimait Carcassonne.', 'Carcassonne, c\'est la plus belle ville.'], 'Un <strong>détail précis</strong> sur le monument.'],
+    ['Quelle phrase imite la façon dont le modèle nuance l\'œuvre de Viollet-le-Duc ?', 'Il a sauvé la cité, mais il a parfois inventé des détails.', ['Il a tout fait parfaitement.', 'Il a tout raté.'], 'Le modèle donne une <strong>qualité</strong> et une <strong>limite</strong> : il nuance.'],
+  ],
+  /* ----- 4e – 3e ----- */
+  'Le Horla (le début)': [
+    ['Quelle suite garde la forme du journal intime ?', '12 mai. — J\'ai un peu de fièvre depuis quelques jours ; je me sens souffrant, ou plutôt je me sens triste.', ['Le lendemain, il eut de la fièvre.', 'La fièvre est une hausse de la température du corps.'], 'Une <strong>date</strong>, un tiret, et « <strong>je</strong> » : c\'est la forme du journal. (C\'est la vraie suite du Horla.)'],
+    ['Quelle phrase installe le fantastique, sur le modèle de la nouvelle ?', 'Cette nuit, la carafe pleine près de mon lit était vide au réveil ; je n\'avais pourtant rien bu.', ['Cette nuit, un dragon est entré par la fenêtre.', 'Cette nuit, j\'ai bien dormi.'], 'Un fait <strong>inexplicable</strong> mais pas impossible : le lecteur hésite entre folie et surnaturel.'],
+  ],
+  'Germinal (le début)': [
+    ['Quelle suite garde l\'écriture naturaliste de Zola ?', 'Le vent soufflait, glacé, venu des marais ; l\'homme serrait contre lui son veston de coton usé.', ['Soudain, une fée apparut.', 'Il faisait nuit. Fin.'], 'Des <strong>détails concrets</strong> et précis sur la pauvreté et le froid : c\'est le naturalisme.'],
+    ['Quelle phrase imite la métaphore « une obscurité et une épaisseur d\'encre » ?', 'Un silence de plomb pesait sur la plaine.', ['Il faisait très silencieux.', 'On n\'entendait rien.'], 'On donne au silence le <strong>poids du plomb</strong>, comme à la nuit l\'épaisseur de l\'encre.'],
+  ],
+  'parure': [
+    ['Quelle suite garde le regard réaliste et ironique de Maupassant ?', 'Elle souffrait sans cesse, se sentant née pour toutes les délicatesses et tous les luxes.', ['Elle était très heureuse dans son petit appartement.', 'Un jour, une fée la rendit riche.'], 'Maupassant montre le <strong>rêve de luxe</strong> et la frustration de l\'héroïne. (C\'est la vraie suite.)'],
+    ['Quelle gradation imite « connue, comprise, aimée, épousée » ?', 'remarqué, invité, admiré, adoré', ['grand, petit, gros', 'rouge, vert, bleu'], 'Une <strong>gradation</strong> : chaque mot va plus loin que le précédent.'],
+  ],
+  'Le Dormeur du val': [
+    ['Quel vers imite la personnification « où chante une rivière » ?', 'Où sourit une source au pied des grands rochers', ['Où coule une rivière froide', 'Où il y a de l\'eau'], 'La source « <strong>sourit</strong> » comme une personne : c\'est une personnification.'],
+    ['Quelle chute imite celle du poème, qui révèle la vérité au dernier vers ?', 'Il a deux trous rouges au côté droit.', ['Il dort tranquillement au soleil.', 'Il se réveille et rentre chez lui.'], 'C\'est le dernier vers de Rimbaud : la <strong>chute</strong> révèle brutalement la mort.'],
+  ],
+  'L\'Albatros': [
+    ['Quelle métaphore imite « ces rois de l\'azur » pour parler des aigles ?', 'ces princes des sommets', ['ces gros oiseaux', 'ces oiseaux qui volent'], 'Une <strong>métaphore</strong> royale qui grandit l\'oiseau dans son élément.'],
+    ['Quel vers imite le contraste du poème entre la grandeur et le ridicule ?', 'Lui, si fier dans les airs, comme il est gauche à terre !', ['Il vole très haut.', 'Il marche sur le pont.'], 'Le poème oppose la <strong>majesté</strong> en vol et la <strong>maladresse</strong> sur le pont.'],
+  ],
+  'Le Pont Mirabeau (le début)': [
+    ['Quel refrain imite celui d\'Apollinaire ?', 'Passe le vent tourne la page / Les ans s\'en vont je suis le même', ['Il fait beau aujourd\'hui', 'Le vent souffle sur Paris'], 'Même <strong>construction</strong> sans ponctuation, et la même opposition : le temps passe, moi je reste.'],
+    ['Pourquoi le modèle n\'a-t-il pas de ponctuation, et que faut-il faire pour l\'imiter ?', 'écrire sans ponctuation, pour que les vers coulent comme l\'eau', ['mettre un point à chaque vers', 'écrire en prose'], 'Apollinaire a <strong>supprimé la ponctuation</strong> : on l\'imite en faisant de même.'],
+  ],
+  'cid': [
+    ['Quel alexandrin imite le dilemme de Rodrigue ?', 'Il faut venger un père, et perdre une maîtresse.', ['Je vais aller me promener.', 'Mon père est très vieux.'], 'C\'est un vers des stances de Rodrigue : deux devoirs <strong>opposés</strong>, en douze syllabes.'],
+    ['Quelle réplique imite la question brève de Don Diègue ?', 'Mon fils, es-tu bien prêt ?', ['Mon fils, voudrais-tu, s\'il te plaît, m\'écouter un instant ?', 'Bonjour.'], 'Une question <strong>courte et solennelle</strong>, qui met l\'honneur à l\'épreuve.'],
+  ],
+  'ruyblas': [
+    ['Quelle exclamation imite l\'ironie de « Ô ministres intègres ! » ?', 'Ô juges impartiaux, qui vendez vos sentences !', ['Ô ministres malhonnêtes !', 'Bonjour, messieurs les juges.'], 'Un compliment <strong>démenti</strong> aussitôt : c\'est l\'antiphrase ironique.'],
+    ['Quelle phrase imite la personnification « l\'Espagne agonisante pleure » ?', 'la France affamée appelle au secours', ['la France est un pays', 'les Français ont faim'], 'Le pays devient une <strong>personne</strong> qui souffre et appelle.'],
+  ],
+  'cyrano': [
+    ['Quel vers ajouter à la tirade, sur le même modèle ?', 'Gracieux : « Aimez-vous à ce point les oiseaux / Que paternellement vous vous préoccupâtes / De tendre ce perchoir à leurs petites pattes ? »', ['« Votre nez est grand. »', '« Je n\'aime pas votre nez. »'], 'C\'est un vrai passage de la tirade : un <strong>ton</strong> annoncé, puis une moquerie pleine d\'esprit.'],
+    ['Quelle gradation imite « C\'est un roc ! … c\'est un pic ! … c\'est un cap ! … C\'est une péninsule ! » ?', 'C\'est une colline ! … une montagne ! … C\'est l\'Himalaya !', ['C\'est un nez.', 'C\'est petit, moyen, grand.'], 'Une <strong>gradation hyperbolique</strong> : chaque mot est plus énorme que le précédent.'],
+  ],
+  'misere': [
+    ['Quelle phrase imite la concession de Hugo : « Je ne suis pas de ceux qui croient… mais je suis de ceux qui… » ?', 'Je ne dis pas qu\'on rendra tout le monde savant ; mais je dis qu\'on peut apprendre à lire à chaque enfant.', ['Tout le monde doit savoir lire.', 'Les enfants ne lisent plus.'], 'On <strong>concède</strong> un point pour mieux affirmer sa thèse : c\'est la stratégie du discours.'],
+    ['Quel argument par analogie imite « la misère peut disparaître comme la lèpre a disparu » ?', 'l\'ignorance peut reculer comme la variole a reculé', ['l\'ignorance est un problème', 'il faut construire des écoles'], 'On s\'appuie sur un <strong>exemple réussi</strong> pour montrer que c\'est possible.'],
+  ],
+  'photo': [
+    ['Quelle phrase pourrait être ajoutée au documentaire ?', 'En 1888, l\'appareil Kodak a permis à chacun de prendre des photos : « Appuyez sur le bouton, nous faisons le reste. »', ['La photo, c\'est magique.', 'Daguerre était très gentil.'], 'Un <strong>fait daté</strong>, dans l\'ordre chronologique du texte.'],
+    ['Tu écris un documentaire sur l\'invention du cinéma. Quel début imite le modèle ?', 'En 1895, à Paris, les frères Lumière ont présenté la première projection publique de cinéma.', ['Il était une fois deux frères.', 'J\'adore le cinéma.'], 'Comme le modèle : <strong>une date, un lieu, des inventeurs</strong>.'],
+  ],
+  'haussmann': [
+    ['Quelle phrase pourrait être ajoutée, dans la partie des critiques ?', 'Des quartiers anciens, avec leurs maisons du Moyen Âge, ont disparu pour toujours.', ['Haussmann était un homme formidable.', 'Paris est la plus belle ville du monde.'], 'Le modèle <strong>nuance</strong> : on ajoute une critique fondée sur un fait.'],
+    ['Quelle phrase imite la façon dont le texte annonce une critique ?', 'Ces travaux ont rendu la ville plus moderne. Mais ils ont aussi coûté une fortune.', ['Ces travaux étaient parfaits.', 'Ces travaux étaient nuls.'], 'Le connecteur <strong>« Mais »</strong> fait passer des avantages aux inconvénients.'],
+  ],
+};
+
+/* ---------- les mots de liaison qu'on efface dans un modèle (récits et documentaires) ---------- */
+const LX_LIENS = [
+  ['Soudain', 'temps', 'marque un événement brusque, inattendu'], ['Puis', 'temps', 'marque la suite des actions'], ['Ensuite', 'temps', 'marque la suite des actions'],
+  ['Enfin', 'temps', 'marque la dernière étape'], ['Le lendemain', 'temps', 'marque le jour suivant'], ['Depuis ce jour', 'temps', 'marque le point de départ d\'une nouvelle situation'],
+  ['Alors', 'conséquence', 'introduit ce qui arrive à cause de ce qui précède'], ['Ainsi', 'conséquence', 'introduit une conséquence'], ['donc', 'conséquence', 'introduit une conséquence'],
+  ['Mais', 'opposition', 'marque une opposition, un retournement'], ['Pourtant', 'opposition', 'marque une opposition inattendue'], ['mais', 'opposition', 'marque une opposition'],
+  ['car', 'cause', 'introduit une explication, une cause'], ['Quand', 'temps', 'situe une action dans le temps'], ['Au milieu', 'lieu', 'situe dans l\'espace'],
+];
+const LX_AUTRES = { temps: ['Pourtant', 'Car', 'Au contraire'], conséquence: ['Pourtant', 'Car', 'Hier'], opposition: ['Ensuite', 'Donc', 'Ainsi'], cause: ['mais', 'puis', 'pourtant'], lieu: ['Pourtant', 'Donc', 'Car'] };
+
+const lxPropre = (s) => String(s).replace(/<[^>]+>/g, '');
+const lxFinMot = (l) => (lxPropre(l).replace(/[\s.,;:!?…»«—-]+$/g, '').match(/[\p{L}']+$/u) || [''])[0];
+const lxSon = (m) => m.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/(e|es|ent|s|x|t|d)$/, '').slice(-2);
+
+/* 1. remettre dans l'ordre un passage du modèle */
+function lxOrdre(T) {
+  let morceaux, quoi;
+  const lignes = T.texte.split('\n').filter((l) => l.trim());
+  if (T.theatre) { morceaux = lignes.filter((l) => /^[A-ZÀÂÉÈÊÎÔÛÇ' .]+?(,.*?)?\.\s—\s/.test(l)).map((l) => l.replace(/ \/ /g, ' ')); quoi = 'les répliques'; }
+  else if (T.vers) { morceaux = lignes; quoi = 'les vers'; }
+  else { morceaux = (lignes.join(' ').match(/[^.!?…]+[.!?…]+(\s*»)?/g) || []).map((s) => s.trim()).filter((s) => s.length > 15 && s.length < 220); quoi = 'les phrases'; }
+  /* texte court (une seule réplique, une seule phrase) : on mélange ses phrases, ou ses vers, ou ses morceaux de phrase */
+  const brut = lignes.filter((l) => !/^<em>/.test(l)).map((l) => lxPropre(l).replace(/^[A-ZÀÂÉÈÊÎÔÛÇ' .]+?(,[^.]*)?\.\s—\s/, '')).join(' ');
+  if (morceaux.length < 3 && T.theatre && / \/ /.test(T.texte)) { morceaux = brut.split(' / ').map((x) => x.trim()).filter((x) => x.length > 8); quoi = 'les vers'; }
+  if (morceaux.length < 3) { morceaux = (brut.match(/[^.!?…]+[.!?…]+(\s*»)?/g) || []).map((x) => x.trim()).filter((x) => x.length > 8); quoi = 'les phrases'; }
+  if (morceaux.length < 3) { morceaux = (brut.match(/[^,;:]+[,;:.!?…]+/g) || []).map((x) => x.trim()).filter((x) => x.length > 12); quoi = 'les morceaux de phrase'; }
+  if (morceaux.length < 3) return null;
+  const n = Math.min(4, morceaux.length), d = rnd(0, morceaux.length - n), M = morceaux.slice(d, d + n);
+  const ordre = shuffle(M.map((x, i) => i)), lettreDe = {};
+  ordre.forEach((iOrig, pos) => { lettreDe[iOrig] = LETTRES[pos]; });
+  const bonne = M.map((x, i) => lettreDe[i]).join(' – ');
+  const opts = new Set([bonne]); let essai = 0;
+  while (opts.size < 3 && essai < 50) { opts.add(shuffle(M.map((x, i) => lettreDe[i])).join(' – ')); essai += 1; }
+  const liste = ordre.map((iOrig, pos) => `<span class="tx-par"><strong>${LETTRES[pos]}.</strong> ${M[iOrig]}</span>`).join('');
+  return { enonce: `<div class="tx-texte tx-court"><p class="tx-titre">${T.titre}</p><div class="tx-corps">${liste}</div></div><p class="tx-question">Voici un passage du modèle, avec ${quoi} dans le désordre. Dans quel ordre l'auteur les a-t-il écrits ?</p>`,
+    voix: `Voici un passage du modèle, avec ${quoi} dans le désordre. Dans quel ordre l'auteur les a-t-il écrits ?`,
+    choix: shuffle([...opts]).map((v) => ({ v, html: v })), bonne, rep: bonne, notion: 'Remettre un texte dans l\'ordre',
+    explication: `L'ordre de l'auteur est <strong>${bonne}</strong> : ${M.map((m) => `« ${lxPropre(m).slice(0, 60)}${lxPropre(m).length > 60 ? '…' : ''} »`).join(', puis ')}. Pour retrouver l'ordre, on cherche ce qui commence (qui ? où ?), les mots de liaison et les reprises (il, elle, ce…).` };
+}
+/* 2a. le mot de liaison effacé (récits, documentaires) */
+function lxLien(T) {
+  const trouves = LX_LIENS.filter(([m]) => new RegExp(`(^|[\\s«(])${m}(?=[\\s,])`).test(T.texte));
+  if (!trouves.length) return null;
+  const [m, role, sens] = pick(trouves);
+  const re = new RegExp(`(^|[\\s«(])${m}(?=[\\s,])`);
+  const texte = T.texte.replace(re, (x, avant) => `${avant}<span class="tx-trou">…</span>`);
+  const corps = texte.split('\n').map((p) => `<span class="tx-par">${p}</span>`).join('');
+  const faux = shuffle(LX_AUTRES[role].filter((f) => f.toLowerCase() !== m.toLowerCase())).slice(0, 2);
+  return { enonce: `<div class="tx-texte"><p class="tx-titre">${T.titre}</p><div class="tx-corps">${corps}</div></div><p class="tx-question">Un mot de liaison a été effacé. Lequel l'auteur avait-il écrit ?</p>`,
+    voix: 'Un mot de liaison a été effacé. Lequel l\'auteur avait-il écrit ?',
+    choix: shuffle([m, ...faux]).map((v) => ({ v, html: v })), bonne: m, rep: m, notion: 'Les mots de liaison',
+    explication: `L'auteur avait écrit <strong>« ${m} »</strong> : ce mot ${sens}. Pour bien enchaîner ses phrases, on choisit le mot de liaison selon le sens.` };
+}
+/* 2b. le mot qui fait la rime (poèmes) */
+function lxRime(T) {
+  const lignes = T.texte.split('\n').filter((l) => l.trim()), fins = lignes.map(lxFinMot);
+  const paires = [];
+  for (let i = 1; i < lignes.length; i += 1) for (let j = Math.max(0, i - 3); j < i; j += 1) {
+    if (fins[i].length > 2 && fins[j].length > 2 && fins[i].toLowerCase() !== fins[j].toLowerCase() && lxSon(fins[i]) === lxSon(fins[j])) paires.push([j, i]);
+  }
+  if (!paires.length) return null;
+  const [j, i] = pick(paires), bon = fins[i];
+  const reserve = Object.values(RECITATIONS).flatMap((R) => R.texte.split('\n').map(lxFinMot)).filter((w) => w.length > 3 && lxSon(w) !== lxSon(bon) && /^[a-zàâéèêîôûç]/.test(w));
+  const faux = []; for (const w of shuffle(reserve)) { if (!faux.some((f) => lxSon(f) === lxSon(w))) faux.push(w); if (faux.length === 2) break; }
+  const corps = lignes.map((l, k) => `<span class="tx-vers">${k === i ? l.replace(new RegExp(`${bon}([^\\p{L}]*)$`, 'u'), '<span class="tx-trou">…</span>$1') : l}</span>`).join('');
+  return { enonce: `<div class="tx-texte tx-poeme"><p class="tx-titre">${T.titre}</p><div class="tx-corps">${corps}</div></div><p class="tx-question">Le dernier mot d'un vers a été effacé. Lequel fait la rime avec « ${fins[j]} » ?</p>`,
+    voix: `Le dernier mot d'un vers a été effacé. Lequel fait la rime avec ${fins[j]} ?`,
+    choix: shuffle([bon, ...faux]).map((v) => ({ v, html: v })), bonne: bon, rep: bon, notion: 'La rime',
+    explication: `Le poète avait écrit <strong>« ${bon} »</strong>, qui rime avec « ${fins[j]} » : les deux mots finissent par le même son. Pour écrire un poème, on cherche des mots qui riment.` };
+}
+/* une partie d'écriture : le modèle, puis les exercices sur lui */
+function questionsEcriture(e) {
+  const T = lxChoisit(e.niv, e.lecture, 'ecrit');
+  LX_TEXTE = T;
+  e.titreComplet = `${(e.titreBase || (e.titreBase = e.titreComplet || e.titre))} — modèle : « ${lxPropre(T.titre)} »`;
+  const bloc = lxBloc(T);
+  const imiter = (IMITER[lxId(T)] || []).map(([q, r, f, ex]) => ({
+    enonce: `${bloc}<p class="tx-question">${q}</p>`, voix: q, choix: shuffle([r, ...f]).map((v) => ({ v, html: v })), bonne: r, rep: r,
+    explication: ex, notion: 'Écrire à la manière du modèle', court: q,
+  }));
+  const auto = [lxOrdre(T), T.vers && !T.theatre ? lxRime(T) : (!T.theatre ? lxLien(T) : null), lxOrdre(T)].filter(Boolean);
+  /* l'ordre : d'abord imiter (avec le modèle sous les yeux), puis les exercices sur des passages, puis le second « imiter » */
+  const L = [imiter[0], auto[0], auto[1], imiter[1], auto[2]].filter(Boolean);
+  const vus = new Set(); const Q = L.filter((q) => { const k = q.enonce + q.bonne; if (vus.has(k)) return false; vus.add(k); return true; });
+  if (Q[0]) { Q[0].enonce = Q[0].enonce.includes('tx-lecture') ? Q[0].enonce : `${bloc}${Q[0].enonce}`; Q[0].voix = `Voici le modèle. ${lxPropre(T.titre)}. ${lxVoix(T)}. Première question : ${Q[0].voix}`; }
+  return Q;
 }
 /* ============================================================
    MNEMOTEXTES — LES QUIZ DE COURS : 10 questions tirées d'une banque fixe
@@ -2417,6 +2687,7 @@ let currentGame = null;
 const game = { questions: [], index: 0, score: 0, essais: 0, fini: false, repondu: false, erreurs: [], parNotion: {} };
 function fabriqueQuestions(e) {
   if (e.quiz) return questionsQuiz(e.quiz, e.n || 12);
+  if (e.ecriture) return questionsEcriture(e);   /* MNEMOTEXTES v5 : un modèle par partie */
   if (e.lecture) return questionsLecture(e);   /* MNEMOTEXTES v4 : un texte par partie */
   if (e.rapide) return questionsRapides(e);   /* v23 : le test de rapidité */
   const n = e.n || 10, ordre = e.mix ? shuffle(e.mix) : [e.gen], vus = new Set(), L = [];
@@ -2437,7 +2708,7 @@ function openGame(e) {
   $('nat-quiz-grid').classList.add('hidden');
   $('nat-quiz-grid').classList.remove('co-mode');
   $('nat-listen-button').textContent = e.corrige ? '🔊 Écouter le texte' : '🔊 Écouter la question';
-  $('nat-progress-label').textContent = e.corrige ? 'Le texte à corriger' : e.lecture ? 'Un texte, puis des questions' : `Question 1 / ${e.n || 10}`;
+  $('nat-progress-label').textContent = e.corrige ? 'Le texte à corriger' : e.ecriture ? 'Un modèle, puis des exercices' : e.lecture ? 'Un texte, puis des questions' : `Question 1 / ${e.n || 10}`;
   $('nat-score-label').textContent = scoreLabel(0);
   $('nat-progress-bar').style.width = '0';
 }

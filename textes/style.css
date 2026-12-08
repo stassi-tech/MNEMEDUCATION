@@ -1,5 +1,5 @@
 /* ============================================================
-   MNEMOTEXTES v4 — feuille de style
+   MNEMOTEXTES v5 — feuille de style
    Reprend l'interface de Mnemart (ambiance de base « Salon Renoir » : beige / bronze),
    bandeau fixe en haut, mosaïque floutée à l'accueil, grille de jeu en deux colonnes.
    ============================================================ */
@@ -1408,3 +1408,4 @@ body.to-ouvert { overflow:hidden; }
 @media (max-width:640px) { .tx-illu { float:none; width:100%; margin:0 0 8px; } .tx-illu img { max-height:200px; } }
 .tx-retrait { display:inline-block; width:1.6em; }
 .tx-lecture.tx-poeme .tx-corps { width:auto; margin:0; padding-left:.6em; } .tx-lecture .tx-titre { text-align:left; }
+.tx-trou { display:inline-block; min-width:3.5em; border-bottom:2px dashed #b3392d; color:#b3392d; text-align:center; font-weight:700; }

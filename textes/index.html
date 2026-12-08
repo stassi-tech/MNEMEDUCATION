@@ -6,7 +6,7 @@
     <meta name="description" content="Jeux gratuits pour lire, comprendre, écrire et réciter des textes, du CE1 à la 3e." />
     <title>MNEMOTEXTES — Les textes à travers la mémoire</title>
     <meta name="theme-color" content="#7a5a3a" />
-    <!-- MNEMOTEXTES v4 : même ossature que MNEMORTHO, MNEMOMATHS et MNEMOGRAM (bandeau, ambiances, comptes, scores, bilan) -->
+    <!-- MNEMOTEXTES v5 : même ossature que MNEMORTHO, MNEMOMATHS et MNEMOGRAM (bandeau, ambiances, comptes, scores, bilan) -->
     <!-- v8 : installation comme une application (même méthode que Mnemart) : icône sur l'écran d'accueil,
          ouverture en plein écran sans la barre du navigateur. -->
     <link rel="manifest" href="manifest.json" />
@@ -15,7 +15,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="MNEMOTEXTES" />
-    <link rel="stylesheet" href="style.css?v=4" />
+    <link rel="stylesheet" href="style.css?v=5" />
     <!-- Comptes : même service Firebase que Mnemart (connexion par e-mail), chargé en « defer » comme dans Mnemart -->
     <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
     <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -95,7 +95,7 @@
             <p class="home-classes-note" id="home-classes-note"></p>
             <div class="home-games-row home-parties" id="home-parties">
               <button type="button" class="home-mode-button home-partie" data-partie="lire"><span class="label"><strong>Lire et comprendre</strong><br>récits, poèmes, théâtre, documentaires : un texte à la fois</span></button>
-              <button type="button" class="home-mode-button home-partie" data-partie="ecrire"><span class="label"><strong>Écrire à la manière du modèle</strong><br>l'ordre du récit, les liens, le dialogue, la description…</span></button>
+              <button type="button" class="home-mode-button home-partie" data-partie="ecrire"><span class="label"><strong>Écrire à la manière du modèle</strong><br>un modèle à la fois : l'ordre, les liens, la rime, imiter l'auteur</span></button>
               <button type="button" class="home-mode-button home-partie" data-partie="dire"><span class="label"><strong>Dire et réciter</strong><br>apprendre un texte par cœur et le réciter au micro</span></button>
             </div>
             <div class="home-section hidden" id="home-lire">
@@ -337,13 +337,13 @@
         <h2>Comment fonctionne l'application</h2>
         <p>MNEMOTEXTES aide à lire, comprendre, écrire et réciter des textes, du CE1 à la 3e, en suivant les programmes officiels de français. Les textes sont des extraits d'auteurs classiques (La Fontaine, Perrault, Molière, Hugo, Daudet, Maupassant, Zola, Rimbaud, Baudelaire, Apollinaire…), tous dans le domaine public, et quelques petits textes écrits pour l'application. Elle fonctionne sur ordinateur, tablette et smartphone.</p>
         <h3>Les niveaux et les trois parties</h3>
-        <p>En haut de l'accueil, quatre onglets : CE1 – CE2, CM1 – CM2, 6e – 5e, 4e – 3e. Sous les onglets, trois parties : <b>Lire et comprendre</b> (récits, poèmes, théâtre et documentaires : un texte par exercice, lu par la voix, puis des questions sur lui), <b>Écrire à la manière du modèle</b> (remettre un récit dans l'ordre, continuer un texte comme l'auteur, relier les phrases, écrire un dialogue, décrire, argumenter) et <b>Dire et réciter</b> (des poèmes et des textes à apprendre par cœur).</p>
+        <p>En haut de l'accueil, quatre onglets : CE1 – CE2, CM1 – CM2, 6e – 5e, 4e – 3e. Sous les onglets, trois parties : <b>Lire et comprendre</b> (récits, poèmes, théâtre et documentaires : un texte par exercice, lu par la voix, puis des questions sur lui), <b>Écrire à la manière du modèle</b> (un texte modèle par exercice : remettre dans l'ordre, retrouver le mot effacé, imiter l'auteur) et <b>Dire et réciter</b> (des poèmes et des textes à apprendre par cœur).</p>
         <h3>Genre et registre : deux choses différentes</h3>
         <p>Le <b>genre</b> dit quelle sorte de texte on lit, d'après son contenu et sa forme : un conte, une fable, un roman policier, une pièce de théâtre, un poème. Le <b>registre</b> dit l'impression que le texte laisse au lecteur : il fait rire (comique), il émeut (pathétique), il tient en haleine (dramatique), il montre un héros écrasé par le destin (tragique)… Une même pièce de théâtre peut être comique ou tragique.</p>
         <h3>Les exercices</h3>
         <ul>
           <li><b>Lire</b> : à chaque niveau, quatre pavés, un par sorte de texte : <b>les récits</b> (contes, aventures, enquêtes), <b>les poèmes</b>, <b>le théâtre</b> et <b>les documentaires</b>. Un exercice porte sur <b>un seul texte</b>, illustré : la voix le lit d'abord, puis toutes les questions portent sur lui (ce qui est écrit, ce qu'il faut deviner, le genre, le registre). La fois suivante, le pavé propose un autre texte.</li>
-          <li><b>Écrire</b> : on choisit la suite qui ressemble le plus au modèle (même temps, même personne, même ton), on remet les étapes d'une histoire dans l'ordre, on choisit le bon mot de liaison. Chaque choix est corrigé et expliqué.</li>
+          <li><b>Écrire</b> : les mêmes quatre pavés (récits, poèmes, théâtre, documentaires) et les mêmes textes, qui servent cette fois de <b>modèles</b>. Un exercice porte sur <b>un seul modèle</b> : la voix le lit, puis l'élève remet un passage dans l'ordre, retrouve un mot effacé (le mot de liaison, ou le mot qui fait la rime) et choisit la phrase qui imite le mieux l'auteur. Chaque choix est corrigé et expliqué.</li>
           <li><b>Réciter</b> : 👂 j'écoute le texte, 🗣 je le répète ligne par ligne au micro, puis 🎤 je le récite tout seul. Si je me trompe, la voix m'arrête, me redit la bonne ligne, et je la répète. Voir plus bas : « Le micro ».</li>
           <li><b>Les quiz de cours</b> : à la fin de la partie Lire, 10 questions de cours (genres, registres, figures de style…), tirées d'une banque fixe, pour finir par les savoir par cœur.</li>
           <li><b>Les écrivains</b> (bouton 🎬) : chaque écrivain raconte sa vie, en images ; puis quelques questions sur le diaporama.</li>
@@ -391,6 +391,6 @@
       <div id="report-send" class="report-send no-print"></div>
     </div>
 
-    <script defer src="app.js?v=4"></script>
+    <script defer src="app.js?v=5"></script>
   </body>
 </html>
