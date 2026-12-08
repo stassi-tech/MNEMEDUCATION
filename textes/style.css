@@ -1,5 +1,5 @@
 /* ============================================================
-   MNEMOTEXTES v3 — feuille de style
+   MNEMOTEXTES v4 — feuille de style
    Reprend l'interface de Mnemart (ambiance de base « Salon Renoir » : beige / bronze),
    bandeau fixe en haut, mosaïque floutée à l'accueil, grille de jeu en deux colonnes.
    ============================================================ */
@@ -1390,3 +1390,21 @@ body.to-ouvert { overflow:hidden; }
 .home-parties { grid-template-columns:1fr 1fr 1fr; }
 .home-parties .home-partie .label { font-size:.92rem; }
 @media (max-width:640px) { .home-parties { grid-template-columns:1fr; } }
+
+/* ============================================================
+   MNEMOTEXTES v4 — UN TEXTE PAR EXERCICE : l'illustration, le théâtre, le bouton pour réécouter
+   ============================================================ */
+.tx-lecture { max-height:58vh; }
+.tx-illu { float:right; width:min(38%,280px); margin:2px 0 8px 14px; }
+.tx-illu img { display:block; width:100%; max-height:260px; object-fit:contain; background:#efe6d2; border-radius:4px; box-shadow:0 2px 6px rgba(0,0,0,.25); }
+.tx-illu figcaption { margin-top:4px; font-size:.72em; line-height:1.3; font-style:italic; color:#7a6a55; text-align:center; }
+.tx-theatre .tx-replique { display:block; margin:0 0 .45em; }
+.tx-perso { font-variant:small-caps; font-weight:700; letter-spacing:.03em; color:#6b3f1d; }
+.tx-didasc { display:block; margin:0 0 .45em; font-style:italic; color:#6b5c48; }
+.mm-enonce .tx-didasc, .mm-enonce .tx-theatre em { color:#6b5c48; font-style:italic; }
+.tx-barre { color:#b59a6a; padding:0 .1em; }
+.tx-ecoute { clear:both; display:block; margin:8px auto 0; border:1px solid #c9b48a; background:#fff; color:#6b3f1d; border-radius:16px; padding:5px 14px; font:700 .85rem Arial,sans-serif; cursor:pointer; }
+.tx-ecoute:hover { background:#f3e6c9; }
+@media (max-width:640px) { .tx-illu { float:none; width:100%; margin:0 0 8px; } .tx-illu img { max-height:200px; } }
+.tx-retrait { display:inline-block; width:1.6em; }
+.tx-lecture.tx-poeme .tx-corps { width:auto; margin:0; padding-left:.6em; } .tx-lecture .tx-titre { text-align:left; }

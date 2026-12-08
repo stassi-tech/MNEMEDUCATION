@@ -1,4 +1,4 @@
-/* MNEMOTEXTES v3 — app.js (assemblé) */
+/* MNEMOTEXTES v4 — app.js (assemblé) */
 /* ============================================================
    MNEMOTEXTES — programme de l'application
    Lire, écrire et dire des textes, du CE1 à la 3e (8 déc. 2026, projet de Stéphane).
@@ -18,8 +18,10 @@
    v2 : l'aide (ℹ️) et la fiche « réciter » disent quels navigateurs savent écouter au micro (Chrome, Edge, Safari avec la dictée, Samsung Internet ; pas Firefox ni Opera).
    v3 : la fiche du joueur ne s'ouvre plus toute seule à l'ouverture de l'application (on la remplit dans « Mon compte ») ;
         si l'enfant a déjà une fiche dans une autre application de Mneméducation, MNEMOTEXTES la reprend.
+   v4 : LIRE, un exercice = un texte. Quatre pavés par niveau (récits, poèmes, théâtre, documentaires), trois textes chacun,
+        avec une illustration ; la voix lit le texte, puis toutes les questions portent sur lui ; la fois suivante, un autre texte.
 */
-const APP_VERSION = 'v3';
+const APP_VERSION = 'v4';
 
 
 const $ = (id) => document.getElementById(id);
@@ -572,6 +574,7 @@ const CLASSES = [
   { id: '43', nom: '4e – 3e', cycle: 'cycle 4' },
 ];
 const PARTIES = ['lire', 'ecrire', 'dire'];
+const GENRES_LECTURE_TITRES = { recit: 'Lire un récit : contes, aventures, enquêtes…', poesie: 'Lire un poème', theatre: 'Lire une scène de théâtre', doc: 'Lire un documentaire' };
 const PARTIES_NOM = { lire: 'Lire et comprendre', ecrire: 'Écrire à la manière du modèle', dire: 'Dire et réciter' };
 const regle = '<strong>Si tu te trompes, tu as droit à un deuxième essai.</strong> Chaque bonne réponse du premier coup vaut 1 point.';
 const NIV = { ce: 'CE', cm: 'CM', 65: '6e – 5e', 43: '4e – 3e' };
@@ -580,60 +583,17 @@ const rec = (cls, id, titre) => ({ jeu: `${cls}-dire-${id}`, recite: id, titre: 
   consigne: `<strong>Apprendre par cœur</strong> : d'abord 👂 <strong>j'écoute</strong> le texte, ligne après ligne ; puis 🗣 <strong>je répète</strong> chaque ligne après la voix ; enfin 🎤 <strong>je récite tout seul</strong>, au micro. Si je me trompe, la voix m'arrête, me redit la bonne ligne, et je la répète avant de continuer. Le micro marche avec <strong>Chrome</strong> (ou Safari sur iPhone et iPad).` });
 
 const PARCOURS = {
-  lire: [
-    /* ---------- CE ---------- */
-    { jeu: 'ce-comprendre', gen: 'comprendre', niv: 'ce', titre: 'Comprendre une histoire', classes: ['ce'],
-      consigne: `Lis bien le texte : qui sont les personnages ? où et quand se passe l'histoire ? que se passe-t-il, et pourquoi ? Tu peux relire le texte autant de fois que tu veux avant de répondre. ${regle}` },
-    { jeu: 'ce-genres', gen: 'genre', niv: 'ce', titre: 'Le genre : conte, fable, poème ou documentaire ?', classes: ['ce'],
-      consigne: `Le <strong>genre</strong> d'un texte se reconnaît à ce qu'il raconte. Un <strong>conte</strong> commence souvent par « Il était une fois » et a des personnages merveilleux (fée, ogre, loup qui parle). Une <strong>fable</strong> raconte une petite histoire d'animaux et se termine par une leçon, la morale. Un <strong>poème</strong> est écrit en lignes, les vers, qui souvent riment. Un <strong>documentaire</strong> n'invente rien : il explique le vrai monde. ${regle}` },
-    { jeu: 'ce-registres', gen: 'registre', niv: 'ce', titre: 'L\'impression : drôle, triste, effrayant ou merveilleux ?', classes: ['ce'],
-      consigne: `Un texte laisse une <strong>impression</strong> : il peut faire rire, rendre triste, faire peur ou émerveiller. C'est son <strong>registre</strong>. Attention : ce n'est pas la même chose que le genre ! Un conte peut être drôle ou faire peur. ${regle}` },
-    { jeu: 'ce-reprises', gen: 'reprises', niv: 'ce', titre: 'Qui est « il » ? Les mots qui remplacent un personnage', classes: ['ce'],
-      consigne: `Dans une histoire, on ne répète pas toujours le nom du personnage : on le remplace par « il », « elle », « le petit garçon », « l'animal »… Pour bien comprendre, il faut savoir de qui on parle. ${regle}` },
-    { jeu: 'ce-bilan-lire', mix: ['comprendre', 'genre', 'registre', 'reprises'], niv: 'ce', n: 12, titre: 'Tout sur la lecture', classes: ['ce'], bilan: true,
-      consigne: `<strong>Bilan</strong> : comprendre un texte, son genre, son impression, et savoir de qui on parle, mélangés. Douze questions. ${regle}` },
-    { jeu: 'ce-quiz-lire', quiz: 'ce-lire', n: 10, titre: 'Quiz de cours : lire', classes: ['ce'], quizCours: true,
-      consigne: '<strong>Quiz de cours</strong> : les mots à connaître pour parler des textes (conte, fable, morale, vers, rime, personnage, titre…). Ce sont toujours les mêmes questions : à la fin, tu les sauras par cœur.' },
-    /* ---------- CM ---------- */
-    { jeu: 'cm-comprendre', gen: 'comprendre', niv: 'cm', titre: 'Comprendre un récit', classes: ['cm'],
-      consigne: `Lis le texte attentivement. Certaines réponses sont écrites dans le texte ; d'autres, il faut les <strong>deviner</strong> à partir d'indices (c'est l'inférence) : ce que ressent un personnage, pourquoi il agit ainsi. ${regle}` },
-    { jeu: 'cm-genres', gen: 'genre', niv: 'cm', titre: 'Les genres : conte, fable, mythe, théâtre, aventure, policier…', classes: ['cm'],
-      consigne: `Le <strong>genre</strong> dépend de ce que raconte le texte : un <strong>mythe</strong> raconte les dieux et les héros de l'Antiquité ; un <strong>récit d'aventure</strong>, des voyages et des dangers ; un <strong>récit policier</strong>, une enquête ; le <strong>théâtre</strong> est écrit pour être joué, avec des répliques. ${regle}` },
-    { jeu: 'cm-registres', gen: 'registre', niv: 'cm', titre: 'Les registres : comique, pathétique, dramatique, merveilleux', classes: ['cm'],
-      consigne: `Le <strong>registre</strong>, c'est l'impression que laisse le texte. <strong>Comique</strong> : il fait rire. <strong>Pathétique</strong> : il fait pitié, il émeut. <strong>Dramatique</strong> : il crée de la tension, on a peur pour les personnages. <strong>Merveilleux</strong> : il émerveille, avec de la magie. Ne confonds pas avec le genre : un récit policier (genre) peut être comique ou dramatique (registre). ${regle}` },
-    { jeu: 'cm-narrateur', gen: 'narrateur', niv: 'cm', titre: 'Qui raconte ? Le narrateur et les personnages', classes: ['cm'],
-      consigne: `Le <strong>narrateur</strong> est celui qui raconte. S'il dit « je » et participe à l'histoire, le récit est <strong>à la première personne</strong>. S'il dit « il » ou « elle », le récit est <strong>à la troisième personne</strong>. Le narrateur n'est pas l'auteur : l'auteur écrit, le narrateur raconte. ${regle}` },
-    { jeu: 'cm-bilan-lire', mix: ['comprendre', 'genre', 'registre', 'narrateur'], niv: 'cm', n: 12, titre: 'Tout sur la lecture (CM)', classes: ['cm'], bilan: true,
-      consigne: `<strong>Bilan</strong> : comprendre, genres, registres et narrateur, mélangés. Douze questions. ${regle}` },
-    { jeu: 'cm-quiz-lire', quiz: 'cm-lire', n: 10, titre: 'Quiz de cours : lire (CM)', classes: ['cm'], quizCours: true,
-      consigne: '<strong>Quiz de cours</strong> : les mots à connaître (genre, registre, narrateur, inférence, mythe, morale, strophe…). Toujours les mêmes questions.' },
-    /* ---------- 6e – 5e ---------- */
-    { jeu: '65-comprendre', gen: 'comprendre', niv: '65', titre: 'Lire un texte littéraire', classes: ['65'],
-      consigne: `Des extraits de grandes œuvres (Homère, Perrault, Molière, Hugo…). Lis-les attentivement : les questions portent sur ce qui est écrit, sur ce qu'il faut comprendre entre les lignes, et sur le sens des mots dans leur contexte. ${regle}` },
-    { jeu: '65-genres', gen: 'genre', niv: '65', titre: 'Les genres : épopée, conte, fable, théâtre, roman de chevalerie…', classes: ['65'],
-      consigne: `Le <strong>genre</strong> se reconnaît au contenu de l'histoire et à sa forme : l'<strong>épopée</strong> chante les exploits d'un héros (l'Odyssée) ; le <strong>roman de chevalerie</strong> raconte les chevaliers du Moyen Âge ; la <strong>comédie</strong> est une pièce de théâtre qui finit bien. ${regle}` },
-    { jeu: '65-registres', gen: 'registre', niv: '65', titre: 'Les registres : comique, pathétique, épique, lyrique, merveilleux', classes: ['65'],
-      consigne: `Le <strong>registre</strong>, c'est l'impression que laisse le texte. <strong>Épique</strong> : il grandit les exploits d'un héros. <strong>Lyrique</strong> : il exprime les sentiments de celui qui parle (souvent « je »). <strong>Pathétique</strong> : il émeut, fait pitié. <strong>Comique</strong> : il fait rire. Une épopée (genre) est souvent épique (registre) ; mais un poème (genre) peut être lyrique ou comique. ${regle}` },
-    { jeu: '65-theatre', gen: 'theatre', niv: '65', titre: 'Le théâtre : réplique, tirade, monologue, didascalie, aparté', classes: ['65'],
-      consigne: `Au théâtre, les personnages parlent sans narrateur. Une <strong>réplique</strong> est ce que dit un personnage ; une <strong>tirade</strong>, une longue réplique ; un <strong>monologue</strong>, un personnage seul qui parle ; un <strong>aparté</strong>, une phrase que les autres personnages ne sont pas censés entendre ; les <strong>didascalies</strong> sont les indications pour les acteurs. ${regle}` },
-    { jeu: '65-bilan-lire', mix: ['comprendre', 'genre', 'registre', 'theatre'], niv: '65', n: 12, titre: 'Tout sur la lecture (6e – 5e)', classes: ['65'], bilan: true,
-      consigne: `<strong>Bilan</strong> : lecture, genres, registres et théâtre, mélangés. Douze questions. ${regle}` },
-    { jeu: '65-quiz-lire', quiz: '65-lire', n: 10, titre: 'Quiz de cours : lire (6e – 5e)', classes: ['65'], quizCours: true,
-      consigne: '<strong>Quiz de cours</strong> : les mots à connaître (épopée, comédie, tirade, didascalie, lyrique, épique, comparaison, personnification…). Toujours les mêmes questions.' },
-    /* ---------- 4e – 3e ---------- */
-    { jeu: '43-comprendre', gen: 'comprendre', niv: '43', titre: 'Analyser un texte', classes: ['43'],
-      consigne: `Des extraits de Maupassant, Hugo, Rimbaud, Baudelaire, Racine, Zola… Les questions portent sur le sens, sur les procédés d'écriture et sur l'effet produit sur le lecteur. ${regle}` },
-    { jeu: '43-genres', gen: 'genre', niv: '43', titre: 'Les genres : nouvelle réaliste, fantastique, tragédie, autobiographie…', classes: ['43'],
-      consigne: `Le <strong>genre</strong> se reconnaît au contenu : la <strong>nouvelle réaliste</strong> montre la société telle qu'elle est ; la <strong>nouvelle fantastique</strong> fait hésiter entre une explication naturelle et une explication surnaturelle ; l'<strong>autobiographie</strong> raconte la vie de l'auteur ; la <strong>tragédie</strong> met en scène des héros écrasés par le destin. ${regle}` },
-    { jeu: '43-registres', gen: 'registre', niv: '43', titre: 'Les registres : tragique, pathétique, lyrique, épique, satirique, polémique', classes: ['43'],
-      consigne: `Le <strong>registre</strong>, c'est l'impression que laisse le texte, l'effet qu'il cherche à produire. <strong>Tragique</strong> : le héros ne peut échapper à son destin. <strong>Satirique</strong> : il se moque pour critiquer. <strong>Polémique</strong> : il attaque, il combat une idée. Un genre n'est pas un registre : le policier, le fantastique comme genre, la tragédie sont des genres ; le tragique est un registre, qu'on peut trouver ailleurs que dans une tragédie. ${regle}` },
-    { jeu: '43-figures', gen: 'figures', niv: '43', titre: 'Les figures de style', classes: ['43'],
-      consigne: `Une <strong>figure de style</strong> est une façon d'écrire qui frappe l'esprit : la comparaison (avec « comme »), la métaphore (sans outil de comparaison), la personnification, l'hyperbole (l'exagération), l'anaphore (la répétition en début de phrase ou de vers), l'antithèse (deux idées opposées). ${regle}` },
-    { jeu: '43-bilan-lire', mix: ['comprendre', 'genre', 'registre', 'figures'], niv: '43', n: 12, titre: 'Tout sur la lecture (4e – 3e)', classes: ['43'], bilan: true,
-      consigne: `<strong>Bilan</strong> : analyse, genres, registres et figures de style, mélangés. Douze questions. ${regle}` },
-    { jeu: '43-quiz-lire', quiz: '43-lire', n: 10, titre: 'Quiz de cours : lire (4e – 3e)', classes: ['43'], quizCours: true,
-      consigne: '<strong>Quiz de cours</strong> : les mots à connaître (registres, figures de style, réalisme, fantastique, autobiographie, alexandrin, sonnet…). Toujours les mêmes questions.' },
-  ],
+  /* v4 (8 déc. 2026, demande de Stéphane) : un exercice = un texte. Quatre pavés par niveau (récits, poèmes, théâtre,
+     documentaires) ; à chaque partie, un autre texte du pavé (t-lectures.js), lu par la voix, puis des questions sur lui seul. */
+  lire: CLASSES.flatMap((C) => [
+    ...['recit', 'poesie', 'theatre', 'doc'].map((g) => ({
+      jeu: `${C.id}-${{ recit: 'recits', poesie: 'poemes', theatre: 'theatre', doc: 'docs' }[g]}`, lecture: g, niv: C.id, classes: [C.id],
+      titre: `${GENRES_LECTURE_TITRES[g]}`,
+      consigne: `<strong>Un texte, rien qu'un texte.</strong> La voix lit d'abord le texte : suis-le des yeux, et regarde l'illustration. Ensuite viennent les questions, toutes sur ce texte. Tu peux le relire, ou le réécouter avec le bouton 🔊, autant que tu veux. La prochaine fois, ce sera un autre texte. ${regle}`,
+    })),
+    { jeu: `${C.id}-quiz-lire`, quiz: `${C.id}-lire`, n: 10, titre: C.id === 'ce' ? 'Quiz de cours : lire' : `Quiz de cours : lire (${C.nom})`, classes: [C.id], quizCours: true,
+      consigne: '<strong>Quiz de cours</strong> : les mots à connaître pour parler des textes (genres, registres, vers, strophe, réplique, didascalie…). Ce sont toujours les mêmes questions : à la fin, tu les sauras par cœur.' },
+  ]),
   ecrire: [
     { jeu: 'ce-ordre', gen: 'ordre', niv: 'ce', titre: 'Remettre l\'histoire dans l\'ordre', classes: ['ce'],
       consigne: `Une histoire suit un ordre : le <strong>début</strong> (qui ? où ? quand ?), un <strong>problème</strong>, ce que font les personnages, puis la <strong>fin</strong>. Les phrases sont mélangées : retrouve le bon ordre. ${regle}` },
@@ -1698,6 +1658,572 @@ Vienne la nuit sonne l'heure
 Les jours s'en vont je demeure` },
 };
 /* ============================================================
+   MNEMOTEXTES v4 — LIRE : UN EXERCICE = UN TEXTE (demande de Stéphane, 8 déc. 2026)
+   À chaque niveau, quatre pavés : les récits, les poèmes, le théâtre, les documentaires.
+   Quand l'élève ouvre un pavé, l'application choisit UN texte (un autre à chaque fois), l'affiche avec une
+   illustration, la voix le lit, puis viennent les questions sur ce texte seulement.
+   Les textes sont dans le domaine public, ou écrits pour l'application (« texte écrit pour MNEMOTEXTES »).
+   Chaque question : [question, bonne réponse, [deux mauvaises réponses], explication].
+   img : un fichier de Wikimedia Commons ; leg : sa légende.
+   ============================================================ */
+const GENRES_LECTURE = {
+  recit: { nom: 'Les récits', titre: 'Lire un récit', icone: '📖' },
+  poesie: { nom: 'Les poèmes', titre: 'Lire un poème', icone: '🪶' },
+  theatre: { nom: 'Le théâtre', titre: 'Lire une scène de théâtre', icone: '🎭' },
+  doc: { nom: 'Les documentaires', titre: 'Lire un documentaire', icone: '🔎' },
+};
+/* reprendre un texte déjà écrit (TEXTES, RECITATIONS), en lui ajoutant une image et des questions */
+const lxTexte = (niv, titre, plus = {}) => { const T = TEXTES[niv].find((t) => t.titre === titre); return { ...T, ...plus, q: [...T.q, ...(plus.q || [])] }; };
+const lxRecit = (id, plus = {}) => {
+  const R = RECITATIONS[id];
+  const src = /^\d+$/.test(R.source) ? `${R.auteur}, ${R.source}` : `${R.auteur}, <em>${R.source.replace(/, (\d+)$/, '</em>, $1')}`;
+  return { titre: R.titre, source: src, vers: true, texte: R.texte, ...plus };
+};
+const SCENE = (lignes) => lignes.trim().split('\n').map((l) => l.trim()).join('\n');
+
+const LECTURES = {
+  /* =================================== CE1 – CE2 =================================== */
+  ce: {
+    recit: [
+      lxTexte('ce', 'Le Petit Chaperon rouge (le début)', { img: 'Little Red Riding Hood Gustav Doré illustration for Charles Perrault - Il libro delle fate, Longanesi, Milano, 1891.jpg', leg: 'Le Petit Chaperon rouge, gravure de Gustave Doré (1862)', q: [
+        ['À quel genre appartient ce texte ?', 'un conte', ['un documentaire', 'une pièce de théâtre'], '« Il était une fois », une petite fille, un voyage chez la mère-grand : c\'est un <strong>conte</strong>.'],
+      ] }),
+      lxTexte('ce', 'Le secret de Lou', { img: 'Felis catus-cat on snow.jpg', leg: 'Un chat dans la neige', q: [
+        ['Quel est le genre de ce texte ?', 'une histoire inventée, un récit', ['un documentaire sur les chats', 'un poème'], 'Le texte raconte ce qui arrive à un personnage, Lou : c\'est un <strong>récit</strong>.'],
+        ['Quelle impression laisse la fin de l\'histoire ?', 'elle est douce et heureuse', ['elle fait peur', 'elle est triste'], 'Lou sauve le chaton, qui ne la quitte plus : la fin est <strong>heureuse</strong>.'],
+      ] }),
+      { id: 'dragon', titre: 'Le dragon qui avait peur du noir', source: MNEMO, img: 'Paolo Uccello - Saint George and the Dragon (National Gallery).jpg', leg: 'Saint Georges et le dragon, peint par Paolo Uccello vers 1470', texte: `Au sommet d'une montagne vivait un dragon nommé Barnabé. Il avait des ailes immenses, des griffes pointues, et il crachait du feu. Tous les chevaliers du royaume tremblaient devant lui.
+Mais Barnabé avait un secret : il avait peur du noir ! Chaque soir, quand le soleil se couchait, il allumait de petits feux tout autour de sa grotte.
+Une nuit, une grosse pluie éteignit tous ses feux. Barnabé se mit à pleurer de grosses larmes fumantes. Une petite luciole passait par là. « Ne pleure pas, lui dit-elle, je vais t'éclairer. » Elle se posa sur le bout de son nez, et toute la nuit, elle brilla pour lui.
+Depuis ce jour, le plus terrible des dragons a une veilleuse : une luciole.`, q: [
+        ['Où vit le dragon Barnabé ?', 'au sommet d\'une montagne', ['au fond d\'un lac', 'dans un château'], 'Le texte commence ainsi : « <strong>Au sommet d\'une montagne</strong> vivait un dragon ».'],
+        ['Quel est le secret de Barnabé ?', 'il a peur du noir', ['il ne sait pas cracher du feu', 'il aime les chevaliers'], '« Il avait un secret : <strong>il avait peur du noir</strong> ! » C\'est drôle pour un dragon si terrible.'],
+        ['Pourquoi Barnabé allume-t-il des feux chaque soir ?', 'pour ne pas être dans le noir', ['pour faire cuire son dîner', 'pour faire peur aux chevaliers'], 'Il allume des feux quand le soleil se couche, parce qu\'il a <strong>peur du noir</strong>.'],
+        ['Qu\'est-ce qui éteint les feux ?', 'une grosse pluie', ['le vent', 'un chevalier'], '« Une nuit, <strong>une grosse pluie</strong> éteignit tous ses feux. »'],
+        ['Qui vient aider Barnabé ?', 'une petite luciole', ['une fée', 'un chevalier'], 'Une <strong>luciole</strong> est un petit insecte qui brille dans la nuit.'],
+        ['Que veut dire « une veilleuse » ?', 'une petite lumière qu\'on laisse allumée la nuit', ['une personne qui surveille le château', 'une bougie d\'anniversaire'], 'Beaucoup d\'enfants ont une <strong>veilleuse</strong> dans leur chambre. Barnabé, lui, a une luciole !'],
+        ['À quel genre appartient ce texte ?', 'un conte', ['un documentaire', 'une fable avec une morale'], 'Un dragon, une luciole qui parle : c\'est une histoire inventée, merveilleuse, un <strong>conte</strong>.'],
+        ['Quelle impression laisse ce texte ?', 'il est drôle et tendre', ['il fait très peur', 'il est triste'], 'Un dragon terrible qui a peur du noir, c\'est <strong>drôle</strong> ; et la luciole qui l\'aide, c\'est <strong>tendre</strong>.'],
+      ] },
+    ],
+    poesie: [
+      lxTexte('ce', 'Le Corbeau et le Renard', { img: 'Tardieu-oudry -La Fontaine-Le corbeau et le renard.jpg', leg: 'Le Corbeau et le Renard, gravure d\'après Jean-Baptiste Oudry (1755)', q: [
+        ['Comment appelle-t-on chaque ligne de ce poème ?', 'un vers', ['une phrase', 'un paragraphe'], 'Un poème est écrit en <strong>vers</strong> : on va à la ligne même si la phrase n\'est pas finie.'],
+        ['Quels mots riment ?', '« perché » et « alléché »', ['« Corbeau » et « fromage »', '« Renard » et « langage »'], 'Perch<strong>é</strong>, allé<strong>ché</strong> : ils finissent par le même son, ils <strong>riment</strong>.'],
+      ] }),
+      lxRecit('cigale', { img: 'Grandville - Fables de La Fontaine - 01-01 . La cigale et la fourmi.jpg', leg: 'La Cigale et la Fourmi, dessinées par Grandville (1838)', q: [
+        ['Qu\'a fait la Cigale pendant tout l\'été ?', 'elle a chanté', ['elle a travaillé', 'elle a dormi'], '« La Cigale, ayant <strong>chanté</strong> / Tout l\'été » : elle n\'a pas fait de provisions.'],
+        ['Que veut dire « la bise fut venue » ?', 'le vent froid de l\'hiver est arrivé', ['un baiser est arrivé', 'la fourmi est venue'], 'La <strong>bise</strong>, c\'est le vent froid du nord : l\'<strong>hiver</strong> est là.'],
+        ['Que demande la Cigale à la Fourmi ?', 'de lui prêter un peu de grain', ['de chanter avec elle', 'de lui donner une maison'], 'Elle la prie « de lui <strong>prêter</strong> / Quelque grain pour subsister », c\'est-à-dire pour vivre.'],
+        ['« La Fourmi n\'est pas prêteuse » : que veut dire cette phrase ?', 'elle n\'aime pas prêter', ['elle n\'a rien à prêter', 'elle est pressée'], 'La Fourmi <strong>refuse de prêter</strong> : c\'est son défaut, dit La Fontaine.'],
+        ['Que répond la Fourmi à la fin ?', '« Eh bien ! dansez maintenant »', ['« Je vous donne tout »', '« Revenez demain »'], 'Elle se moque de la Cigale : tu as chanté, eh bien, <strong>danse</strong> maintenant ! Elle refuse de l\'aider.'],
+        ['Quel est le genre de ce texte ?', 'une fable, écrite en vers', ['un conte', 'un documentaire sur les insectes'], 'Des animaux qui parlent, une petite histoire, une leçon : c\'est une <strong>fable</strong>, et elle est écrite en vers, comme un poème.'],
+      ] }),
+      lxRecit('grenouille', { img: 'Grandville - Fables de La Fontaine - 01-03 . La grenouille qui veut se faire aussi grosse que le bœuf.jpg', leg: 'La Grenouille et le Bœuf, dessinés par Grandville (1838)', q: [
+        ['Que veut faire la Grenouille ?', 'devenir aussi grosse que le Bœuf', ['devenir amie avec le Bœuf', 'sauter plus haut que le Bœuf'], 'Le titre le dit : elle veut se faire <strong>aussi grosse que le Bœuf</strong>.'],
+        ['Que fait-elle pour y arriver ?', 'elle se gonfle', ['elle mange beaucoup', 'elle monte sur un rocher'], 'Elle « s\'étend, et <strong>s\'enfle</strong> » : elle se gonfle d\'air.'],
+        ['Que veut dire « Nenni » ?', 'non', ['oui', 'peut-être'], '« <strong>Nenni</strong> », c\'est une vieille façon de dire <strong>non</strong>. La sœur répond : non, pas encore !'],
+        ['Que se passe-t-il à la fin ?', 'la Grenouille éclate', ['la Grenouille devient grosse comme le Bœuf', 'le Bœuf se met à rire'], '« Elle s\'enfla si bien qu\'elle <strong>creva</strong> » : elle a éclaté.'],
+        ['Qui la Grenouille envie-t-elle ?', 'le Bœuf', ['sa sœur', 'les seigneurs'], 'Elle est « envieuse » : elle veut ce que <strong>le Bœuf</strong> a, sa grande taille.'],
+        ['Quelle est la leçon de cette fable ?', 'il ne faut pas vouloir paraître plus grand qu\'on n\'est', ['il faut manger beaucoup', 'les bœufs sont méchants'], 'La morale : beaucoup de gens veulent <strong>imiter les plus grands</strong>, et cela finit mal.'],
+      ] }),
+    ],
+    theatre: [
+      { id: 'dent', titre: 'La dent de Léo', source: MNEMO, theatre: true, img: "Hortense Haudebourt-Lescot - A Commedia dell'arte street play, 1820.jpg", leg: 'Une comédie jouée dans la rue, peinte par Hortense Haudebourt-Lescot en 1820', texte: SCENE(`
+<em>Le soir, dans la chambre de Léo. Papa entre.</em>
+PAPA. — Alors, Léo, tu dors ?
+LÉO, <em>la main sur la bouche</em>. — Ve peux pas dormir, papa. Ma dent bouve.
+PAPA. — Ta dent bouge ? Montre-moi. <em>(Il regarde.)</em> Oh ! Elle va tomber cette nuit, c'est sûr.
+LÉO. — Et la petite fouris, elle va venir ?
+PAPA. — Bien sûr. Mais seulement si tu dors.
+LÉO, <em>il ferme les yeux très fort</em>. — Ve dors ! Ve dors déjà !
+PAPA, <em>en riant</em>. — Un dormeur qui parle, je n'en ai jamais vu…
+<em>Papa sort sur la pointe des pieds.</em>`), q: [
+        ['Combien de personnages parlent dans cette scène ?', 'deux : Léo et son papa', ['un seul : Léo', 'trois : Léo, papa et la souris'], 'Les noms écrits avant chaque réplique montrent qui parle : <strong>PAPA</strong> et <strong>LÉO</strong>. La souris est seulement nommée.'],
+        ['Pourquoi Léo dit-il « ve » au lieu de « je » ?', 'parce que sa dent bouge et qu\'il parle mal', ['parce qu\'il est enrhumé', 'parce qu\'il est très petit'], 'Léo a <strong>la main sur la bouche</strong> et une dent qui bouge : il zozote. C\'est ce qui rend la scène drôle.'],
+        ['Qui doit venir pendant la nuit ?', 'la petite souris', ['le Père Noël', 'le dentiste'], 'Quand une dent de lait tombe, la tradition dit que <strong>la petite souris</strong> la remplace par un cadeau.'],
+        ['À quoi servent les mots écrits en italique, comme « Il regarde » ?', 'à dire aux acteurs ce qu\'ils doivent faire', ['à dire ce que pense le public', 'à donner le titre'], 'Ce sont les <strong>didascalies</strong> : elles disent où on est, ce que font les personnages, comment ils parlent. On ne les dit pas à voix haute.'],
+        ['Pourquoi Papa rit-il à la fin ?', 'parce que Léo dit « je dors » alors qu\'il parle', ['parce que la dent est tombée', 'parce que la souris est arrivée'], 'Quelqu\'un qui dort ne peut pas dire « je dors » ! C\'est un <strong>dormeur qui parle</strong>.'],
+        ['Ce texte est écrit…', 'pour être joué par des acteurs : c\'est du théâtre', ['pour expliquer les dents : c\'est un documentaire', 'en vers : c\'est un poème'], 'Des personnages qui parlent, des didascalies : c\'est un texte de <strong>théâtre</strong>.'],
+        ['Quelle impression laisse cette scène ?', 'elle est drôle', ['elle fait peur', 'elle est triste'], 'Léo qui zozote et qui fait semblant de dormir : c\'est <strong>drôle</strong>, c\'est le registre comique.'],
+      ] },
+      { id: 'glaces', titre: 'Chez le marchand de glaces', source: MNEMO, theatre: true, img: 'Marionnettes des Champs-Élysées.jpg', leg: 'Le théâtre de marionnettes des Champs-Élysées, à Paris', texte: SCENE(`
+<em>Une plage, en été. Un marchand de glaces derrière sa charrette. Une petite fille, Zoé, s'approche.</em>
+ZOÉ. — Bonjour, monsieur. Je voudrais une glace, s'il vous plaît.
+LE MARCHAND. — Avec plaisir ! Quel parfum ? J'ai vanille, chocolat, fraise, citron et pistache.
+ZOÉ. — Hum… Vanille. Non, chocolat ! Non, attendez… fraise !
+LE MARCHAND. — Fraise, très bien.
+ZOÉ. — Oh, et pistache ! Et citron aussi !
+LE MARCHAND, <em>il empile les boules</em>. — Fraise, pistache, citron… Et voilà !
+ZOÉ, <em>elle regarde la glace, toute haute</em>. — Euh… Monsieur ? Vous auriez une cuillère ? Et une échelle ?`), q: [
+        ['Où se passe la scène ?', 'sur une plage', ['dans une cuisine', 'à l\'école'], 'La didascalie du début le dit : « <strong>Une plage, en été</strong>. »'],
+        ['Quel est le problème de Zoé ?', 'elle n\'arrive pas à choisir un parfum', ['elle n\'a pas d\'argent', 'elle n\'aime pas les glaces'], 'Vanille, non chocolat, non fraise… <strong>Elle change sans cesse d\'avis</strong>.'],
+        ['Combien de boules a la glace de Zoé à la fin ?', 'trois', ['une', 'cinq'], 'Fraise, pistache, citron : <strong>trois boules</strong>, empilées.'],
+        ['Pourquoi Zoé demande-t-elle une échelle ?', 'pour plaisanter : sa glace est très haute', ['pour monter dans la charrette', 'parce qu\'elle est tombée'], 'Bien sûr, on n\'a pas besoin d\'une vraie échelle : c\'est une <strong>exagération</strong> pour faire rire.'],
+        ['Comment sait-on qui parle ?', 'le nom du personnage est écrit avant ce qu\'il dit', ['grâce aux guillemets', 'grâce au narrateur'], 'Au théâtre, il n\'y a pas de narrateur : on écrit le <strong>nom du personnage</strong>, puis sa <strong>réplique</strong>.'],
+        ['« Il empile les boules » : comment appelle-t-on ces mots en italique ?', 'une didascalie', ['une réplique', 'une rime'], 'Une <strong>didascalie</strong> dit ce que fait le personnage. L\'acteur ne la prononce pas : il la joue.'],
+        ['Quelle impression laisse cette scène ?', 'elle est drôle', ['elle est triste', 'elle fait peur'], 'Une petite fille qui ne sait pas choisir et une glace géante : c\'est <strong>comique</strong>.'],
+      ] },
+      { id: 'cochons', titre: 'Le loup et le troisième petit cochon', source: MNEMO + ', d\'après un conte traditionnel', theatre: true, img: 'Guignol - marionnette traditionnelle du théâtre de Guignol - btv1b550128875 (06 of 11).jpg', leg: 'Guignol, marionnette traditionnelle de Lyon', texte: SCENE(`
+<em>Devant la maison de briques du troisième petit cochon. Le Loup frappe à la porte.</em>
+LE LOUP, <em>d'une voix très douce</em>. — Petit cochon, petit cochon, laisse-moi entrer !
+LE PETIT COCHON, <em>derrière la porte</em>. — Non, non, par les poils de mon petit menton !
+LE LOUP, <em>en colère</em>. — Alors je vais souffler, et ta maison va s'envoler !
+<em>Le Loup souffle, souffle, souffle… La maison ne bouge pas.</em>
+LE LOUP, <em>tout essoufflé</em>. — Ouf… Pff… Elle est solide, ta maison.
+LE PETIT COCHON. — Elle est en briques, monsieur le Loup ! Mes frères avaient construit en paille et en bois. Moi, j'ai pris mon temps.
+LE LOUP, <em>au public</em>. — Je crois que je vais devenir végétarien.`), q: [
+        ['Que veut le Loup ?', 'entrer dans la maison du petit cochon', ['devenir l\'ami du cochon', 'construire une maison'], '« Laisse-moi <strong>entrer</strong> ! » Le Loup veut entrer… pour manger le cochon.'],
+        ['Pourquoi la maison ne s\'envole-t-elle pas ?', 'parce qu\'elle est en briques', ['parce que le Loup ne souffle pas', 'parce qu\'elle est attachée'], 'Les maisons en paille et en bois s\'étaient envolées. Celle-ci est <strong>en briques</strong>, solide.'],
+        ['Que montre la didascalie « d\'une voix très douce » ?', 'le Loup fait semblant d\'être gentil', ['le Loup est malade', 'le Loup est fatigué'], 'Le Loup prend <strong>une voix douce</strong> pour tromper le cochon. Plus loin, il est « en colère ».'],
+        ['À qui parle le Loup dans sa dernière réplique ?', 'au public', ['au petit cochon', 'à ses frères'], 'La didascalie le dit : « <strong>au public</strong> ». Le Loup se tourne vers les spectateurs.'],
+        ['Que veut dire « végétarien » ?', 'qui ne mange pas de viande', ['qui mange beaucoup', 'qui aime les maisons'], 'Le Loup renonce à manger des cochons ! Il deviendra <strong>végétarien</strong> : c\'est drôle.'],
+        ['De quel conte vient cette scène ?', 'Les Trois Petits Cochons', ['Le Petit Chaperon rouge', 'Cendrillon'], 'Trois frères cochons, des maisons en paille, en bois et en briques : c\'est le conte des <strong>Trois Petits Cochons</strong>.'],
+        ['Quelle impression laisse cette scène ?', 'elle est drôle', ['elle fait très peur', 'elle est triste'], 'Le Loup tout essoufflé, qui veut devenir végétarien : c\'est <strong>comique</strong>.'],
+      ] },
+    ],
+    doc: [
+      lxTexte('ce', 'Le hérisson', { img: 'Erinaceus europaeus (Linnaeus, 1758).jpg', leg: 'Un hérisson d\'Europe', q: [
+        ['Le hérisson est…', 'un mammifère', ['un insecte', 'un oiseau'], 'Le texte le dit dès la première phrase : c\'est un petit <strong>mammifère</strong>.'],
+        ['Que mange le hérisson ?', 'des insectes, des limaces et des vers de terre', ['des fruits et des graines', 'des souris'], 'Il chasse la nuit et mange <strong>des insectes, des limaces et des vers de terre</strong>.'],
+      ] }),
+      { id: 'castor', titre: 'Le castor, un animal bâtisseur', source: MNEMO, img: 'Bever - Eurasian beaver - Castor fiber 6.jpg', leg: 'Un castor d\'Europe', texte: `Le castor est le plus grand rongeur d'Europe. Il peut peser vingt kilos ! Il vit au bord des rivières.
+Ses dents de devant sont orange et très solides : elles ne s'arrêtent jamais de pousser. Avec elles, le castor abat des arbres.
+Avec les branches et la boue, il construit un barrage sur la rivière. L'eau monte et forme un petit lac. Au milieu, il bâtit sa maison, la hutte. On y entre par une porte cachée sous l'eau : ainsi, le renard ne peut pas y entrer.
+Sa queue plate, couverte d'écailles, lui sert de gouvernail quand il nage.`, q: [
+        ['Le castor est…', 'un rongeur', ['un poisson', 'un oiseau'], 'Le texte le dit : c\'est <strong>le plus grand rongeur</strong> d\'Europe. Un rongeur a de grandes dents de devant.'],
+        ['Que fait le castor avec ses dents ?', 'il abat des arbres', ['il attrape des poissons', 'il creuse la terre'], 'Ses dents sont si solides qu\'il <strong>abat des arbres</strong>.'],
+        ['Que construit-il avec les branches et la boue ?', 'un barrage', ['un nid dans un arbre', 'un terrier'], 'Il construit un <strong>barrage</strong> : l\'eau monte et forme un petit lac.'],
+        ['Comment s\'appelle sa maison ?', 'la hutte', ['le terrier', 'le nid'], 'Au milieu du lac, il bâtit sa <strong>hutte</strong>.'],
+        ['Pourquoi la porte de la hutte est-elle sous l\'eau ?', 'pour que le renard ne puisse pas entrer', ['pour que l\'eau entre', 'pour aller plus vite'], 'Le renard ne nage pas sous l\'eau : la porte cachée <strong>protège</strong> le castor.'],
+        ['À quoi lui sert sa queue plate ?', 'à se diriger quand il nage', ['à se défendre', 'à porter les branches'], 'Elle lui sert de <strong>gouvernail</strong> : comme un bateau, il se dirige avec.'],
+        ['Ce texte est…', 'un documentaire : il explique le vrai monde', ['un conte inventé', 'un poème'], 'Rien n\'est inventé : le texte <strong>explique</strong> comment vit le castor. C\'est un <strong>documentaire</strong>.'],
+      ] },
+      { id: 'abeille', titre: 'La vie des abeilles', source: MNEMO, img: 'Apis mellifera 2 Luc Viatour.JPG', leg: 'Une abeille butine une fleur de lavande', texte: `Les abeilles vivent en grandes familles : une ruche peut abriter cinquante mille abeilles !
+Dans chaque ruche, il y a une seule reine. Elle pond des œufs toute la journée. Les ouvrières font tout le reste : elles nettoient la ruche, nourrissent les petits et vont butiner les fleurs.
+En butinant, l'abeille aspire le nectar, un jus sucré caché au fond des fleurs. De retour à la ruche, elle le transforme en miel.
+En passant de fleur en fleur, l'abeille transporte aussi le pollen. Grâce à elle, les fleurs donnent des fruits : sans les abeilles, il y aurait beaucoup moins de pommes et de cerises !`, q: [
+        ['Combien d\'abeilles peut abriter une ruche ?', 'cinquante mille', ['cinquante', 'cinq cents'], 'Le texte le dit : une ruche peut abriter <strong>cinquante mille</strong> abeilles.'],
+        ['Combien y a-t-il de reines dans une ruche ?', 'une seule', ['deux', 'des centaines'], 'Il y a <strong>une seule reine</strong> : elle pond les œufs.'],
+        ['Qui va butiner les fleurs ?', 'les ouvrières', ['la reine', 'les petits'], 'Les <strong>ouvrières</strong> font tout le travail, et vont butiner.'],
+        ['Qu\'est-ce que le nectar ?', 'un jus sucré au fond des fleurs', ['une sorte de miel', 'une poudre jaune'], 'Le <strong>nectar</strong> est un jus sucré. La poudre jaune, c\'est le pollen.'],
+        ['Que devient le nectar dans la ruche ?', 'du miel', ['de la cire', 'du pollen'], 'L\'abeille <strong>transforme le nectar en miel</strong>.'],
+        ['Pourquoi les abeilles sont-elles utiles aux arbres fruitiers ?', 'elles transportent le pollen, et les fleurs donnent des fruits', ['elles mangent les insectes', 'elles arrosent les fleurs'], 'En transportant le <strong>pollen</strong> de fleur en fleur, elles aident les fleurs à devenir des fruits.'],
+        ['Ce texte est…', 'un documentaire', ['un conte', 'une fable'], 'Il explique la vraie vie des abeilles, sans rien inventer : c\'est un <strong>documentaire</strong>.'],
+      ] },
+    ],
+  },
+  /* =================================== CM1 – CM2 =================================== */
+  cm: {
+    recit: [
+      lxTexte('cm', 'La Chèvre de monsieur Seguin (le début)', { img: 'Etude de chevre - Rosa Bonheur.jpg', leg: 'Une chèvre, étude de Rosa Bonheur', q: [
+        ['Quel est le genre de ce texte ?', 'un conte', ['un documentaire sur les chèvres', 'une pièce de théâtre'], 'Daudet raconte une histoire inventée, avec un loup et une chèvre qui pense comme une personne : c\'est un <strong>conte</strong>.'],
+        ['Quelle impression laisse ce début ?', 'de l\'inquiétude : on devine que la prochaine chèvre est en danger', ['de la joie', 'du rire'], 'Toutes les chèvres finissent mangées par le loup : on a <strong>peur pour la suite</strong>. Le conte finira de façon pathétique.'],
+      ] }),
+      lxTexte('cm', 'La tempête', { img: 'Aivazovsky, Ivan - The Ninth Wave.jpg', leg: 'La Neuvième Vague, peinte par Ivan Aïvazovski en 1850', q: [
+        ['Le récit est raconté…', 'à la première personne : le narrateur dit « je »', ['à la troisième personne : le narrateur dit « il »', 'par le capitaine'], '« <strong>Je</strong> m\'agrippai au mât » : le narrateur est un personnage de l\'histoire.'],
+        ['Quel est le registre de ce texte ?', 'dramatique : on tremble pour le narrateur', ['comique', 'merveilleux'], 'La tempête, la vague, le danger : le texte crée du suspense. Il est <strong>dramatique</strong>.'],
+      ] }),
+      lxTexte('cm', 'Le voleur de tarte', { img: 'Sherlock Holmes & Watson - The Greek Interpreter - Sidney Paget.jpg', leg: 'Sherlock Holmes et le docteur Watson, dessinés par Sidney Paget en 1893', q: [
+        ['Qui mène l\'enquête ?', 'le commissaire Bastide', ['le fermier', 'une poule'], 'C\'est le <strong>commissaire Bastide</strong> qui observe les indices.'],
+        ['Pourquoi le commissaire dit-il « notre voleur a des ailes » ?', 'les indices montrent que le voleur est un oiseau', ['le voleur s\'est envolé en avion', 'le voleur est un ange'], 'La plume grise et les empreintes vers le poulailler : le voleur est <strong>un oiseau</strong> du poulailler !'],
+      ] }),
+    ],
+    poesie: [
+      lxRecit('loup-agneau', { img: 'Jean-Baptiste Oudry - Le loup et l\'agneau.jpg', leg: 'Le Loup et l\'Agneau, peints par Jean-Baptiste Oudry', q: TEXTES.cm.find((t) => t.titre.startsWith('Le Loup et l')).q.concat([
+        ['Quel est le registre de cette fable ?', 'pathétique : l\'Agneau innocent est la victime', ['comique', 'merveilleux'], 'L\'Agneau n\'a rien fait, et il est mangé : on a <strong>pitié</strong> de lui. C\'est pathétique.'],
+      ]) }),
+      lxRecit('ciel-toit', { img: 'Vue de toits (Effet de neige) - Gustave Caillebotte.jpg', leg: 'Vue de toits, effet de neige, peinte par Gustave Caillebotte en 1878', q: [
+        ['Que voit le poète par-dessus le toit ?', 'le ciel, bleu et calme', ['la mer', 'la pluie'], '« Le ciel est, par-dessus le toit, / Si <strong>bleu</strong>, si <strong>calme</strong> ! »'],
+        ['Quels bruits entend-il ?', 'une cloche et un oiseau', ['une voiture et un chien', 'des enfants qui jouent'], 'Une <strong>cloche</strong> « doucement tinte » et un <strong>oiseau</strong> « chante sa plainte ».'],
+        ['Où se trouve le poète quand il écrit ce poème ?', 'enfermé, en prison', ['sur un bateau', 'dans une forêt'], 'Verlaine a écrit ce poème <strong>en prison</strong> : il ne voit le ciel que par-dessus le toit. D\'où sa tristesse.'],
+        ['Que regrette le poète à la fin ?', 'sa jeunesse gâchée', ['ses vacances', 'son chat'], '« Qu\'as-tu fait, ô toi que voilà, / De ta <strong>jeunesse</strong> ? » Il se reproche ce qu\'il en a fait.'],
+        ['Quel est le registre de ce poème ?', 'lyrique et mélancolique : il exprime la tristesse du poète', ['comique', 'épique'], 'Le poète exprime ses <strong>sentiments</strong>, sa tristesse : c\'est le registre <strong>lyrique</strong>.'],
+        ['Comment appelle-t-on un groupe de vers séparé par un blanc ?', 'une strophe', ['un paragraphe', 'un chapitre'], 'Dans un poème, les vers sont groupés en <strong>strophes</strong>.'],
+      ] }),
+      lxTexte('65', 'Le Renard et la Cigogne (le début)', { img: 'Jean-Baptiste Oudry - Renard et la cigogne (1747).jpg', leg: 'Le Renard et la Cigogne, peints par Jean-Baptiste Oudry en 1747', q: [
+        ['Quel est le genre de ce texte ?', 'une fable, en vers', ['un conte', 'un documentaire'], 'Des animaux qui parlent, une petite histoire en vers, et bientôt une morale : c\'est une <strong>fable</strong>.'],
+      ] }),
+    ],
+    theatre: [
+      { id: 'medecin', titre: 'Le Médecin malgré lui (acte I, scène 1)', source: 'Molière, <em>Le Médecin malgré lui</em>, 1666', theatre: true, img: 'Molière le Médecin malgré lui.jpg', leg: 'Le Médecin malgré lui, gravure ancienne', texte: SCENE(`
+SGANARELLE. — Non, je te dis que je n'en veux rien faire, et que c'est à moi de parler et d'être le maître.
+MARTINE. — Et je te dis, moi, que je veux que tu vives à ma fantaisie, et que je ne me suis point mariée avec toi pour souffrir tes fredaines.
+SGANARELLE. — Ô la grande fatigue que d'avoir une femme !
+MARTINE. — Voyez un peu l'habile homme !
+SGANARELLE. — Oui, habile homme : trouve-moi un faiseur de fagots qui sache, comme moi, raisonner des choses, qui ait servi six ans un fameux médecin, et qui ait su, dans son jeune âge, son rudiment par cœur.`), q: [
+        ['Qui sont Sganarelle et Martine ?', 'un mari et sa femme', ['un père et sa fille', 'un médecin et sa malade'], '« Je ne me suis point <strong>mariée</strong> avec toi » : ce sont <strong>mari et femme</strong>.'],
+        ['Que font-ils au début de la pièce ?', 'ils se disputent', ['ils se marient', 'ils soignent un malade'], 'Chacun veut être le maître : ils <strong>se disputent</strong>. C\'est une scène de ménage.'],
+        ['Quel est le métier de Sganarelle ?', 'faiseur de fagots : il coupe du bois', ['médecin', 'boulanger'], 'Il se dit lui-même « <strong>faiseur de fagots</strong> » : il fait des fagots, des paquets de petit bois.'],
+        ['De quoi Sganarelle se vante-t-il ?', 'd\'avoir servi un fameux médecin et d\'être savant', ['d\'être très riche', 'd\'être très fort'], 'Il a <strong>servi six ans un médecin</strong> : il se croit savant. Ce détail prépare la suite : on le fera passer pour un médecin !'],
+        ['Que veut dire « vivre à ma fantaisie » ?', 'vivre comme je le veux', ['vivre dans un rêve', 'vivre loin de moi'], 'Martine veut que son mari vive <strong>comme elle le veut</strong>.'],
+        ['Comment s\'appelle ce qu\'un personnage dit avant qu\'un autre lui réponde ?', 'une réplique', ['une didascalie', 'un vers'], 'Chaque prise de parole est une <strong>réplique</strong>. Les répliques s\'enchaînent : c\'est le dialogue.'],
+        ['Quel est le genre de ce texte ?', 'une comédie, pièce de théâtre qui fait rire', ['une tragédie', 'un roman'], 'Molière a écrit des <strong>comédies</strong> : des pièces de théâtre qui font rire et finissent bien.'],
+      ] },
+      { id: 'proces', titre: 'Le procès du Renard', source: MNEMO + ', d\'après le Roman de Renart', theatre: true, img: 'ProcesDeRenart-BNF.jpg', leg: 'Le procès de Renart, enluminure d\'un manuscrit du Moyen Âge (Bibliothèque nationale de France)', texte: SCENE(`
+<em>La cour du roi Noble, le lion. Tous les animaux sont réunis. Renart est amené devant le trône.</em>
+NOBLE, <em>d'une voix puissante</em>. — Renart, tu es accusé d'avoir volé les jambons d'Ysengrin le loup. Qu'as-tu à dire ?
+RENART, <em>la main sur le cœur</em>. — Majesté, je suis innocent comme un agneau qui vient de naître !
+YSENGRIN, <em>furieux</em>. — Menteur ! On a trouvé du jambon dans ton terrier !
+RENART. — Bien sûr, j'en garde toujours pour l'offrir à mes amis… Ysengrin, veux-tu goûter ?
+<em>Les animaux éclatent de rire. Ysengrin devient rouge de colère.</em>
+NOBLE, <em>à part</em>. — Ce Renart est un coquin… mais qu'il a de l'esprit !`), q: [
+        ['Qui est le roi des animaux ?', 'Noble, le lion', ['Ysengrin, le loup', 'Renart'], 'La didascalie le dit : « la cour du roi <strong>Noble, le lion</strong> ».'],
+        ['De quoi Renart est-il accusé ?', 'd\'avoir volé les jambons d\'Ysengrin', ['d\'avoir mangé un agneau', 'd\'avoir menti au roi'], 'Le roi le dit : il est accusé d\'avoir <strong>volé les jambons</strong> d\'Ysengrin.'],
+        ['« Innocent comme un agneau qui vient de naître » : de quelle figure de style s\'agit-il ?', 'une comparaison', ['une métaphore', 'une rime'], 'L\'outil « <strong>comme</strong> » relie Renart et l\'agneau : c\'est une <strong>comparaison</strong>. Et c\'est drôle, venant d\'un voleur !'],
+        ['Comment Renart se défend-il ?', 'il ment et fait rire tout le monde', ['il avoue tout', 'il s\'enfuit'], 'Il prétend garder le jambon pour l\'offrir… et en propose à sa victime ! Il <strong>ruse</strong> et fait rire.'],
+        ['Que veut dire « à part » dans la dernière didascalie ?', 'le roi parle pour lui, les autres ne l\'entendent pas', ['le roi sort de scène', 'le roi parle très fort'], 'Un <strong>aparté</strong> : le personnage dit une phrase que seuls les spectateurs entendent.'],
+        ['Que pense le roi de Renart ?', 'c\'est un coquin, mais il est très malin', ['il est innocent', 'il est bête'], '« Un <strong>coquin</strong>… mais qu\'il a de l\'<strong>esprit</strong> ! » Le roi admire sa ruse.'],
+        ['Quel est le registre de cette scène ?', 'comique', ['tragique', 'pathétique'], 'Le mensonge énorme de Renart, le rire des animaux, la colère d\'Ysengrin : la scène est <strong>comique</strong>.'],
+      ] },
+      { id: 'interro', titre: 'L\'interrogatoire', source: MNEMO, theatre: true, img: 'Sherlock Holmes & Watson - The Adventure of the Empty House - Sidney Paget.jpg', leg: 'Sherlock Holmes, dessiné par Sidney Paget en 1903', texte: SCENE(`
+<em>Le bureau de l'inspectrice Martin. Le jardinier, Monsieur Ronce, est assis en face d'elle.</em>
+L'INSPECTRICE. — Monsieur Ronce, le collier de la comtesse a disparu hier soir, vers neuf heures. Où étiez-vous ?
+M. RONCE. — Moi ? J'étais chez moi, inspectrice. Je dormais, comme tous les soirs.
+L'INSPECTRICE. — Vous dormiez ? Pourtant, il a plu toute la soirée, et vos bottes sont pleines de boue fraîche.
+M. RONCE, <em>il cache ses pieds sous la chaise</em>. — Euh… J'ai arrosé mes fleurs.
+L'INSPECTRICE. — Sous la pluie ? À neuf heures du soir ?
+M. RONCE, <em>il baisse la tête</em>. — … Bon. Je vais tout vous dire.`), q: [
+        ['Qu\'est-ce qui a disparu ?', 'le collier de la comtesse', ['les bottes du jardinier', 'des fleurs'], 'L\'inspectrice le dit : <strong>le collier de la comtesse</strong> a disparu.'],
+        ['Que prétend le jardinier ?', 'qu\'il dormait chez lui', ['qu\'il était au jardin', 'qu\'il était chez la comtesse'], 'Il dit : « <strong>Je dormais</strong>, comme tous les soirs. »'],
+        ['Quel indice montre qu\'il ment ?', 'ses bottes pleines de boue fraîche', ['son collier', 'son chapeau mouillé'], 'S\'il avait dormi, ses bottes ne seraient pas pleines de <strong>boue fraîche</strong> : il est sorti sous la pluie.'],
+        ['Que montre la didascalie « il cache ses pieds sous la chaise » ?', 'il est gêné : il a quelque chose à cacher', ['il a froid aux pieds', 'il veut dormir'], 'Ce geste montre sa <strong>gêne</strong> : il ne veut pas qu\'on regarde ses bottes.'],
+        ['Pourquoi l\'explication « j\'ai arrosé mes fleurs » est-elle absurde ?', 'on n\'arrose pas sous la pluie, la nuit', ['il n\'a pas de fleurs', 'les fleurs n\'aiment pas l\'eau'], 'Il pleuvait, et il était neuf heures du soir : <strong>personne n\'arrose dans ces conditions</strong>.'],
+        ['Quel est le genre de cette histoire ?', 'une histoire policière, jouée au théâtre', ['un conte merveilleux', 'une fable'], 'Une disparition, une enquêtrice, des indices, un suspect : c\'est une <strong>enquête policière</strong>, écrite comme une scène de théâtre.'],
+        ['Quel est le registre de cette scène ?', 'dramatique : on attend de savoir la vérité', ['lyrique', 'merveilleux'], 'Les questions précises, le suspect qui se trouble : la tension monte jusqu\'à l\'aveu. C\'est <strong>dramatique</strong>.'],
+      ] },
+    ],
+    doc: [
+      { id: 'volcans', titre: 'Les volcans', source: MNEMO, img: 'Joseph Wright of Derby - Vesuvius from Portici.jpg', leg: 'Le Vésuve en éruption, peint par Joseph Wright of Derby vers 1774', texte: `Sous nos pieds, à des dizaines de kilomètres de profondeur, il fait si chaud que les roches fondent : elles forment le magma.
+Le magma est plus léger que les roches qui l'entourent : il monte lentement vers la surface. Quand il trouve une fissure, il jaillit : c'est une éruption. Le magma qui sort s'appelle alors la lave.
+Certains volcans sont calmes : la lave coule comme une rivière de feu. D'autres sont explosifs : ils projettent des cendres et des blocs de roche très haut dans le ciel.
+En l'an soixante-dix-neuf, le Vésuve, en Italie, a enseveli la ville romaine de Pompéi sous les cendres. Les archéologues l'ont retrouvée presque intacte, dix-sept siècles plus tard.`, q: [
+        ['Comment s\'appelle la roche fondue sous la terre ?', 'le magma', ['la lave', 'le cratère'], 'Sous la terre, c\'est le <strong>magma</strong> ; quand il sort, on l\'appelle la <strong>lave</strong>.'],
+        ['Pourquoi le magma monte-t-il ?', 'parce qu\'il est plus léger que les roches autour', ['parce qu\'il est attiré par le soleil', 'parce que la pluie le pousse'], 'Le texte l\'explique : il est <strong>plus léger</strong>, alors il monte.'],
+        ['Comment appelle-t-on la sortie du magma ?', 'une éruption', ['un tremblement de terre', 'une avalanche'], 'Quand le magma jaillit, c\'est une <strong>éruption</strong>.'],
+        ['Que projettent les volcans explosifs ?', 'des cendres et des blocs de roche', ['de l\'eau chaude', 'de la neige'], 'Ils projettent <strong>des cendres et des blocs de roche</strong>.'],
+        ['Quelle ville le Vésuve a-t-il ensevelie ?', 'Pompéi', ['Rome', 'Paris'], 'En soixante-dix-neuf, la ville romaine de <strong>Pompéi</strong> a été ensevelie sous les cendres.'],
+        ['Ce texte est…', 'un documentaire scientifique', ['un récit d\'aventure', 'un conte'], 'Il explique un phénomène réel, sans personnage inventé : c\'est un <strong>documentaire</strong>.'],
+      ] },
+      { id: 'chateau', titre: 'La vie au château fort', source: MNEMO, img: 'Les Très Riches Heures du duc de Berry septembre.jpg', leg: 'Le château de Saumur, dans les Très Riches Heures du duc de Berry, vers 1440', texte: `Au Moyen Âge, le seigneur vit dans un château fort. D'abord en bois, les châteaux sont construits en pierre à partir du onzième siècle.
+Le château est fait pour se défendre. Il est entouré de hauts murs, les remparts, et souvent d'un fossé rempli d'eau, les douves. Pour entrer, il faut passer sur le pont-levis, qu'on relève en cas d'attaque.
+Au centre se dresse le donjon, la plus haute tour. C'est là que vit la famille du seigneur, et c'est le dernier refuge si l'ennemi entre.
+Autour du château, les paysans cultivent les terres du seigneur. En échange de leur travail, il doit les protéger : en cas de guerre, ils se réfugient derrière les remparts.`, q: [
+        ['Qui vit dans le château fort ?', 'le seigneur et sa famille', ['les paysans', 'le roi seulement'], 'Le <strong>seigneur</strong> vit dans le château, avec sa famille, dans le donjon.'],
+        ['Comment s\'appellent les hauts murs du château ?', 'les remparts', ['les douves', 'le donjon'], 'Les murs sont les <strong>remparts</strong> ; le fossé plein d\'eau, ce sont les <strong>douves</strong>.'],
+        ['À quoi sert le pont-levis ?', 'à empêcher l\'ennemi d\'entrer, en le relevant', ['à traverser la rivière', 'à monter dans le donjon'], 'On <strong>relève</strong> le pont-levis en cas d\'attaque : l\'ennemi ne peut plus passer.'],
+        ['Qu\'est-ce que le donjon ?', 'la plus haute tour, au centre', ['la porte du château', 'la cave'], 'Le <strong>donjon</strong> est la plus haute tour, le dernier refuge.'],
+        ['Que doit le seigneur aux paysans ?', 'il doit les protéger', ['il doit leur donner le château', 'il doit leur payer un salaire'], 'En échange de leur travail, il doit les <strong>protéger</strong>.'],
+        ['À quelle période se passe ce qui est décrit ?', 'au Moyen Âge', ['dans l\'Antiquité', 'aujourd\'hui'], 'Le texte le dit dès le début : <strong>au Moyen Âge</strong>.'],
+        ['Ce texte est…', 'un documentaire historique', ['un récit de chevalerie inventé', 'une pièce de théâtre'], 'Il explique comment on vivait vraiment au Moyen Âge : c\'est un <strong>documentaire</strong> d\'histoire.'],
+      ] },
+      { id: 'dinosaures', titre: 'Sur la piste des dinosaures', source: MNEMO, img: 'Concept drawing of Crystal Palace Dinosaurs (1854).jpg', leg: 'Les dinosaures du Crystal Palace, à Londres : le dessin de leurs sculptures, en 1854', texte: `Les dinosaures ont vécu sur la Terre pendant plus de cent cinquante millions d'années. Ils ont disparu il y a soixante-six millions d'années, bien avant l'apparition des premiers hommes.
+Comment le sait-on ? Grâce aux fossiles : des os, des dents, des œufs ou des empreintes, transformés en pierre au fil du temps. Les savants qui les étudient sont les paléontologues.
+Au dix-neuvième siècle, on connaissait encore très mal les dinosaures. À Londres, en 1854, on en a sculpté de grandeur nature : l'iguanodon y ressemble à un gros lézard à quatre pattes, avec une corne sur le nez. Aujourd'hui, on sait que cette « corne » était en fait… un pouce !
+Les découvertes continuent : on sait maintenant que beaucoup de dinosaures avaient des plumes, et que les oiseaux sont leurs descendants.`, q: [
+        ['Il y a combien de temps les dinosaures ont-ils disparu ?', 'soixante-six millions d\'années', ['six mille ans', 'cent ans'], 'Ils ont disparu il y a <strong>soixante-six millions d\'années</strong>, bien avant les premiers hommes.'],
+        ['Qu\'est-ce qu\'un fossile ?', 'un reste d\'animal ou de plante transformé en pierre', ['un dinosaure vivant', 'un dessin ancien'], 'Os, dents, œufs, empreintes <strong>transformés en pierre</strong> : ce sont les fossiles.'],
+        ['Comment s\'appellent les savants qui étudient les fossiles ?', 'les paléontologues', ['les astronomes', 'les archéologues'], 'Ce sont les <strong>paléontologues</strong>. (Les archéologues, eux, étudient les traces des hommes.)'],
+        ['Quelle erreur faisait-on sur l\'iguanodon en 1854 ?', 'on prenait son pouce pour une corne sur le nez', ['on le croyait vivant', 'on pensait qu\'il volait'], 'Sa « corne » était en réalité <strong>un pouce</strong> ! Les savants se trompent parfois, puis corrigent.'],
+        ['Qui sont les descendants des dinosaures ?', 'les oiseaux', ['les lézards', 'les crocodiles'], 'On sait aujourd\'hui que <strong>les oiseaux</strong> descendent des dinosaures.'],
+        ['Ce texte est…', 'un documentaire', ['un récit inventé', 'un poème'], 'Il présente des connaissances scientifiques et leur histoire : c\'est un <strong>documentaire</strong>.'],
+      ] },
+    ],
+  },
+  /* =================================== 6e – 5e =================================== */
+  65: {
+    recit: [
+      lxTexte('65', 'L\'Odyssée (le début)', { img: 'John William Waterhouse - Ulysses and the Sirens - Google Art Project.jpg', leg: 'Ulysse et les Sirènes, peint par John William Waterhouse en 1891', q: [
+        ['Qui raconte, dans ce début ?', 'le poète, qui demande l\'aide de la Muse', ['Ulysse lui-même', 'Troie'], 'C\'est le <strong>poète</strong> (Homère) qui parle : il invoque la Muse pour chanter Ulysse.'],
+      ] }),
+      { id: 'cyclope', titre: 'Ulysse chez le Cyclope', source: MNEMO + ', d\'après Homère, <em>L\'Odyssée</em>, chant IX', img: 'Jakob Jordaens 009.jpg', leg: 'Ulysse dans la caverne de Polyphème, peint par Jacob Jordaens vers 1635', texte: `Ulysse et ses compagnons, poussés par la tempête, abordèrent l'île des Cyclopes, des géants qui n'ont qu'un œil au milieu du front. Ils entrèrent dans une immense caverne remplie de fromages.
+Le soir, le maître des lieux rentra avec ses moutons : c'était Polyphème, un Cyclope énorme. Il ferma l'entrée avec un rocher que vingt chariots n'auraient pu déplacer, aperçut les étrangers, en saisit deux et les dévora.
+Ulysse, au lieu de trembler, réfléchit. Il offrit au géant un vin très fort. « Quel est ton nom ? demanda Polyphème. — Mon nom est Personne », répondit Ulysse. Le Cyclope but, et s'endormit lourdement.
+Alors les Grecs enfoncèrent un pieu brûlant dans son œil unique. Polyphème hurla ; les autres Cyclopes accoururent : « Qui t'attaque ? — Personne ! Personne me tue ! » Croyant qu'il délirait, ils repartirent.
+Le lendemain, cachés sous le ventre des moutons, Ulysse et ses compagnons sortirent de la caverne.`, q: [
+        ['Qu\'ont de particulier les Cyclopes ?', 'un seul œil au milieu du front', ['quatre bras', 'des ailes'], 'Les Cyclopes sont des géants qui n\'ont <strong>qu\'un œil</strong> au milieu du front.'],
+        ['Pourquoi Ulysse et ses compagnons ne peuvent-ils pas sortir ?', 'un rocher énorme ferme la caverne', ['la porte est fermée à clé', 'la mer monte'], 'Polyphème ferme l\'entrée avec un <strong>rocher</strong> que vingt chariots n\'auraient pu déplacer.'],
+        ['Pourquoi Ulysse dit-il s\'appeler « Personne » ?', 'pour que les autres Cyclopes ne comprennent pas qui attaque', ['parce qu\'il a oublié son nom', 'pour être poli'], 'Quand Polyphème crie « <strong>Personne</strong> me tue ! », les autres croient que personne ne l\'attaque. C\'est la <strong>ruse</strong> d\'Ulysse.'],
+        ['Comment les Grecs sortent-ils de la caverne ?', 'cachés sous le ventre des moutons', ['en volant', 'en creusant un tunnel'], 'Le Cyclope aveugle tâte le dos des moutons ; les Grecs sont <strong>sous leur ventre</strong>.'],
+        ['Quelle qualité d\'Ulysse ce récit met-il en valeur ?', 'la ruse, l\'intelligence', ['la force', 'la beauté'], 'Ulysse ne peut pas vaincre le géant par la force : il le vainc par la <strong>ruse</strong>.'],
+        ['À quel genre appartient l\'Odyssée ?', 'l\'épopée', ['le roman policier', 'le documentaire'], 'Un long récit des exploits d\'un héros, avec des créatures merveilleuses et des dieux : c\'est une <strong>épopée</strong>.'],
+        ['Quel est le registre de ce récit ?', 'épique : il grandit les exploits d\'un héros', ['lyrique', 'comique seulement'], 'Un géant, un danger mortel, un héros qui triomphe : c\'est <strong>épique</strong>. (Le jeu de mots sur « Personne » ajoute un peu de comique.)'],
+      ] },
+      { id: 'renart', titre: 'Renart et les anguilles', source: MNEMO + ', d\'après le <em>Roman de Renart</em> (XIIe siècle)', img: 'RenartPuisDet.jpg', leg: 'Renart, dans un manuscrit du Roman de Renart (Moyen Âge)', texte: `C'était l'hiver. Renart n'avait plus rien à manger, et sa famille mourait de faim. Au bord du chemin, il vit arriver la charrette de deux marchands de poissons, chargée de paniers d'anguilles et de harengs.
+Renart eut une idée. Il se coucha au milieu du chemin, les pattes en l'air, la langue pendante, comme s'il était mort. « Regarde, un renard mort ! dit un marchand. Sa fourrure vaut bien quelques sous ! » Ils le jetèrent sur la charrette, au milieu des poissons.
+Pendant que les marchands bavardaient, Renart, sans bruit, avala des harengs et se passa autour du cou des colliers d'anguilles. Puis il sauta de la charrette.
+« Merci, messieurs ! leur cria-t-il. Gardez la fourrure, je garde les anguilles ! » Et il s'enfuit vers son terrier, où sa femme Hermeline et ses enfants l'accueillirent avec joie.`, q: [
+        ['Pourquoi Renart cherche-t-il de la nourriture ?', 'c\'est l\'hiver et sa famille meurt de faim', ['il veut faire une fête', 'il veut vendre des poissons'], 'Le texte commence ainsi : <strong>c\'est l\'hiver</strong>, et sa famille <strong>meurt de faim</strong>.'],
+        ['Quelle ruse Renart utilise-t-il ?', 'il fait semblant d\'être mort', ['il se déguise en marchand', 'il achète les poissons'], 'Il se couche les pattes en l\'air, la langue pendante : il <strong>fait le mort</strong>.'],
+        ['Pourquoi les marchands le prennent-ils sur la charrette ?', 'pour vendre sa fourrure', ['pour le soigner', 'pour le manger'], '« Sa <strong>fourrure</strong> vaut bien quelques sous ! » Ils pensent en tirer de l\'argent.'],
+        ['Qui est Hermeline ?', 'la femme de Renart', ['une marchande', 'une anguille'], 'Hermeline est <strong>la femme de Renart</strong>, qui l\'attend au terrier.'],
+        ['Que montre la dernière phrase de Renart aux marchands ?', 'il se moque d\'eux', ['il les remercie sincèrement', 'il s\'excuse'], '« Gardez la fourrure, je garde les anguilles ! » Il <strong>se moque</strong> d\'eux : ce sont eux qui ont été dupés.'],
+        ['De quand date le Roman de Renart ?', 'du Moyen Âge', ['de l\'Antiquité', 'du vingtième siècle'], 'Le Roman de Renart a été écrit au <strong>Moyen Âge</strong>, à partir du douzième siècle.'],
+        ['Quel est le registre de ce récit ?', 'comique', ['tragique', 'lyrique'], 'Le rusé qui trompe les naïfs et se moque d\'eux : c\'est <strong>comique</strong>.'],
+      ] },
+    ],
+    poesie: [
+      lxTexte('65', 'Demain, dès l\'aube', { img: 'Villequier.JPG', leg: 'Villequier, au bord de la Seine, où repose Léopoldine Hugo', q: [
+        ['Combien de strophes compte ce poème ?', 'trois', ['quatre', 'deux'], 'Le poème compte <strong>trois strophes</strong> de quatre vers : trois quatrains.'],
+      ] }),
+      lxRecit('mignonne', { img: 'Redoute - Rosa gallica pontiana.jpg', leg: 'Une rose, peinte par Pierre-Joseph Redouté (début du XIXe siècle)', q: [
+        ['À qui parle le poète ?', 'à une jeune fille, sa « Mignonne »', ['à une rose', 'à un ami'], 'Il s\'adresse à une jeune fille qu\'il appelle « <strong>Mignonne</strong> ».'],
+        ['Que propose le poète au début ?', 'd\'aller voir une rose', ['de cueillir des fruits', 'de faire un voyage'], '« Mignonne, allons voir si la <strong>rose</strong>… »'],
+        ['Qu\'est-il arrivé à la rose le soir ?', 'elle a perdu sa beauté', ['elle s\'est ouverte', 'elle a été cueillie'], 'Le matin, elle était belle ; le soir, ses <strong>beautés sont tombées</strong>.'],
+        ['Que représente la rose dans ce poème ?', 'la jeunesse et la beauté, qui passent vite', ['l\'amour éternel', 'le jardin du poète'], 'La rose qui fane en un jour montre que <strong>la jeunesse passe vite</strong>.'],
+        ['Que conseille le poète à la fin ?', 'de profiter de sa jeunesse', ['de planter des roses', 'de rester chez soi'], '« <strong>Cueillez</strong> votre jeunesse » : profitez-en avant qu\'elle ne fane.'],
+        ['Quel est le registre de ce poème ?', 'lyrique', ['épique', 'comique'], 'Le poète exprime ses sentiments et une méditation sur le temps : c\'est <strong>lyrique</strong>.'],
+      ] }),
+      lxRecit('chanson-automne', { img: 'Levitan Autumn leaves 1879 gtg.jpg', leg: 'Feuilles d\'automne, peintes par Isaac Levitan en 1879', q: [
+        ['Quelle saison évoque ce poème ?', 'l\'automne', ['le printemps', 'l\'été'], 'Le titre et les « violons de l\'<strong>automne</strong> » le disent.'],
+        ['« Les sanglots longs des violons » : à quoi le son des violons est-il comparé ?', 'à des pleurs', ['à des rires', 'à des chants d\'oiseaux'], 'Les <strong>sanglots</strong>, ce sont des pleurs : la musique semble pleurer.'],
+        ['Les vers de ce poème sont…', 'très courts', ['très longs', 'tous de douze syllabes'], 'Les vers ont seulement <strong>quatre ou trois syllabes</strong> : cela donne une musique lente et triste.'],
+        ['À quoi le poète se compare-t-il à la fin ?', 'à une feuille morte emportée par le vent', ['à un violon', 'à un arbre'], '« Pareil à la / <strong>Feuille morte</strong> » : il se sent emporté, sans force.'],
+        ['Quel sentiment exprime le poète ?', 'la tristesse, la mélancolie', ['la colère', 'la joie'], 'Pleurs, souvenirs, feuille morte : c\'est la <strong>mélancolie</strong>.'],
+        ['Quel est le registre de ce poème ?', 'lyrique', ['comique', 'épique'], 'Le poète exprime ses sentiments personnels : c\'est <strong>lyrique</strong>.'],
+      ] }),
+    ],
+    theatre: [
+      lxTexte('65', 'L\'Avare (acte IV, scène 7)', { theatre: true, img: 'Harpagon, dans la piece de l\'Avare (de Moliere) (BM 1871,1209.2550).jpg', leg: 'Harpagon, dans L\'Avare de Molière, gravure (British Museum)', q: [
+        ['Pourquoi Harpagon pose-t-il tant de questions sans réponse ?', 'il est affolé et ne sait plus quoi faire', ['il interroge le public pour un jeu', 'il fait un exercice de grammaire'], 'Qui ? Où ? Que faire ? Ces questions montrent son <strong>affolement</strong>.'],
+      ] }),
+      { id: 'jourdain', titre: 'Le Bourgeois gentilhomme (acte II, scène 4)', source: 'Molière, <em>Le Bourgeois gentilhomme</em>, 1670', theatre: true, img: 'Man en vrouw in duel met degens Le Bourgeois Gentil-Homme (titel op object), RP-P-OB-66.278.jpg', leg: 'Une scène du Bourgeois gentilhomme, gravure ancienne (Rijksmuseum)', texte: SCENE(`
+MAÎTRE DE PHILOSOPHIE. — Tout ce qui n'est point prose est vers ; et tout ce qui n'est point vers est prose.
+MONSIEUR JOURDAIN. — Et comme l'on parle, qu'est-ce que c'est donc que cela ?
+MAÎTRE DE PHILOSOPHIE. — De la prose.
+MONSIEUR JOURDAIN. — Quoi ? quand je dis : « Nicole, apportez-moi mes pantoufles, et me donnez mon bonnet de nuit », c'est de la prose ?
+MAÎTRE DE PHILOSOPHIE. — Oui, Monsieur.
+MONSIEUR JOURDAIN. — Par ma foi ! il y a plus de quarante ans que je dis de la prose sans que j'en susse rien, et je vous suis le plus obligé du monde de m'avoir appris cela.`), q: [
+        ['Qui donne une leçon à Monsieur Jourdain ?', 'le maître de philosophie', ['Nicole', 'un médecin'], 'C\'est le <strong>maître de philosophie</strong>, l\'un des professeurs que Monsieur Jourdain paie.'],
+        ['Qu\'est-ce que la prose ?', 'la façon d\'écrire et de parler ordinaire, sans vers', ['la poésie', 'une langue étrangère'], 'La <strong>prose</strong>, c\'est le langage ordinaire, qui n\'est pas découpé en vers.'],
+        ['Qu\'apprend Monsieur Jourdain avec étonnement ?', 'qu\'il fait de la prose depuis toujours', ['qu\'il est poète', 'qu\'il parle mal'], 'Il découvre qu\'il « dit de la prose » depuis <strong>plus de quarante ans</strong> sans le savoir.'],
+        ['Pourquoi cette scène fait-elle rire ?', 'Monsieur Jourdain s\'émerveille d\'une chose très simple', ['le maître tombe par terre', 'Nicole se met en colère'], 'Il est ébahi par une évidence : son <strong>naïveté</strong> fait rire. C\'est le comique de caractère.'],
+        ['Que veut Monsieur Jourdain, le « bourgeois gentilhomme » ?', 'devenir un noble, un homme de qualité', ['devenir professeur', 'devenir pauvre'], 'Bourgeois riche, il veut <strong>imiter les nobles</strong> : d\'où ses leçons de danse, d\'armes et de philosophie.'],
+        ['Cette pièce est écrite…', 'en prose', ['en vers', 'en alexandrins'], 'Justement : les personnages parlent <strong>en prose</strong>, comme dans la vie.'],
+        ['Quel est le genre de cette pièce ?', 'une comédie', ['une tragédie', 'une épopée'], 'Molière se moque d\'un personnage ridicule pour faire rire : c\'est une <strong>comédie</strong>.'],
+      ] },
+      { id: 'scapin', titre: 'Les Fourberies de Scapin (acte II, scène 7)', source: 'Molière, <em>Les Fourberies de Scapin</em>, 1671 (extrait)', theatre: true, img: 'Daumier - Scapin, 1860-1862.jpg', leg: 'Scapin, peint par Honoré Daumier vers 1860', texte: SCENE(`
+<em>Scapin fait croire au vieux Géronte que son fils Léandre a été enlevé par un Turc, sur une galère, et que le Turc réclame cinq cents écus.</em>
+SCAPIN. — C'est à vous, Monsieur, d'aviser promptement aux moyens de sauver des fers un fils que vous aimez avec tant de tendresse.
+GÉRONTE. — Que diable allait-il faire dans cette galère ?
+SCAPIN. — Il ne songeait pas à ce qui est arrivé.
+GÉRONTE. — Va-t'en, Scapin, va-t'en vite dire à ce Turc que je vais envoyer la justice après lui.
+SCAPIN. — La justice en pleine mer ! Vous moquez-vous des gens ?
+GÉRONTE. — Que diable allait-il faire dans cette galère ?`), q: [
+        ['Qui est Scapin ?', 'un valet rusé', ['le fils de Géronte', 'un Turc'], 'Scapin est un <strong>valet</strong> plein de ruses : le titre parle de ses « fourberies », ses tromperies.'],
+        ['Que réclame le Turc, d\'après Scapin ?', 'cinq cents écus', ['une galère', 'Géronte lui-même'], 'Il réclame une rançon de <strong>cinq cents écus</strong>. En vérité, Scapin a tout inventé pour tirer de l\'argent au vieil avare.'],
+        ['Quelle réplique Géronte répète-t-il ?', '« Que diable allait-il faire dans cette galère ? »', ['« Au voleur ! »', '« Va-t\'en, Scapin »'], 'Il la répète sans cesse : c\'est un <strong>comique de répétition</strong>. La réplique est devenue proverbiale.'],
+        ['Pourquoi Géronte répète-t-il cette question au lieu de payer ?', 'il est avare et ne veut pas donner son argent', ['il est sourd', 'il ne comprend pas le français'], 'Plutôt que de payer pour sauver son fils, il se lamente : il est <strong>avare</strong>.'],
+        ['Pourquoi l\'idée d\'envoyer « la justice en pleine mer » est-elle ridicule ?', 'on ne peut pas poursuivre un bateau en haute mer avec des juges', ['la mer est trop froide', 'le Turc est un juge'], 'Scapin se moque : la justice ne peut rien <strong>en pleine mer</strong>. Géronte cherche n\'importe quelle solution pour ne pas payer.'],
+        ['À quoi sert la phrase en italique au début ?', 'à expliquer la situation avant la scène', ['à dire une réplique', 'à donner la morale'], 'C\'est une <strong>didascalie</strong> ajoutée pour comprendre ce qui se passe avant l\'extrait.'],
+        ['Quel est le registre de cette scène ?', 'comique', ['tragique', 'lyrique'], 'Le valet rusé qui berne le vieil avare, la répétition : c\'est <strong>comique</strong>.'],
+      ] },
+    ],
+    doc: [
+      { id: 'olympie', titre: 'Les Jeux olympiques de l\'Antiquité', source: MNEMO, img: 'Discobolus in National Roman Museum Palazzo Massimo alle Terme.JPG', leg: 'Le Discobole, copie romaine d\'une statue grecque de Myron (Ve siècle avant notre ère), Rome', texte: `Les premiers Jeux olympiques ont eu lieu en Grèce, à Olympie, en 776 avant notre ère, selon la tradition. Ils se déroulaient tous les quatre ans, en l'honneur de Zeus, le roi des dieux.
+Pendant les Jeux, une trêve sacrée était proclamée : les cités grecques arrêtaient de se faire la guerre, pour que les athlètes et les spectateurs puissent voyager sans danger.
+Les épreuves étaient la course à pied, la lutte, le pugilat, ancêtre de la boxe, les courses de chars, et le pentathlon : course, saut, lancer du disque, lancer du javelot et lutte. Les athlètes concouraient nus.
+Le vainqueur ne recevait ni or ni argent, mais une couronne d'olivier. Dans sa cité, pourtant, il devenait un héros : on composait des poèmes en son honneur et on sculptait sa statue.`, q: [
+        ['Où avaient lieu les Jeux olympiques ?', 'à Olympie, en Grèce', ['à Rome', 'à Athènes'], 'Le nom des Jeux vient de la ville d\'<strong>Olympie</strong>, en Grèce.'],
+        ['En l\'honneur de quel dieu étaient-ils organisés ?', 'Zeus', ['Apollon', 'Poséidon'], 'Les Jeux honoraient <strong>Zeus</strong>, le roi des dieux.'],
+        ['Qu\'était la trêve sacrée ?', 'un arrêt des guerres pendant les Jeux', ['une course sacrée', 'une prière à Zeus'], 'Les cités <strong>arrêtaient de se faire la guerre</strong> pour que chacun puisse venir aux Jeux.'],
+        ['Qu\'est-ce que le pentathlon ?', 'une épreuve de cinq disciplines', ['une course de chars', 'un combat de boxe'], 'Penta veut dire « cinq » en grec : course, saut, disque, javelot et lutte, <strong>cinq épreuves</strong>.'],
+        ['Que recevait le vainqueur ?', 'une couronne d\'olivier', ['une médaille d\'or', 'un sac d\'argent'], 'Il recevait seulement une <strong>couronne d\'olivier</strong>, mais une gloire immense.'],
+        ['Que montre la statue du Discobole ?', 'un athlète qui lance le disque', ['un dieu grec', 'un soldat'], 'Le <strong>Discobole</strong>, c\'est le lanceur de disque, l\'une des épreuves du pentathlon.'],
+        ['Ce texte est…', 'un documentaire historique', ['un mythe', 'une épopée'], 'Il présente des faits d\'histoire, sans personnage inventé : c\'est un <strong>documentaire</strong>.'],
+      ] },
+      { id: 'cathedrale', titre: 'Les cathédrales gothiques', source: MNEMO, img: 'Facade de la Cathédrale de Reims - Parvis.jpg', leg: 'La façade de la cathédrale Notre-Dame de Reims', texte: `À partir du douzième siècle, on construit en France de grandes cathédrales d'un style nouveau, qu'on appellera plus tard « gothique » : Saint-Denis, Chartres, Reims, Amiens.
+Leur secret, c'est la croisée d'ogives : des arcs de pierre qui se croisent sous la voûte et répartissent son poids sur des piliers. À l'extérieur, les arcs-boutants épaulent les murs. Ainsi, les murs n'ont plus besoin d'être épais : on peut les percer de grandes fenêtres.
+Ces fenêtres sont fermées par des vitraux, des morceaux de verre coloré assemblés avec du plomb. Ils racontent la Bible en images à des fidèles qui, pour la plupart, ne savaient pas lire.
+Bâtir une cathédrale demandait souvent plus d'un siècle de travail, et des centaines d'ouvriers : tailleurs de pierre, charpentiers, verriers, sculpteurs.`, q: [
+        ['À partir de quand construit-on les cathédrales gothiques ?', 'à partir du douzième siècle', ['dans l\'Antiquité', 'au vingtième siècle'], 'Le texte le dit : <strong>à partir du douzième siècle</strong>, en plein Moyen Âge.'],
+        ['À quoi sert la croisée d\'ogives ?', 'à répartir le poids de la voûte sur des piliers', ['à décorer les fenêtres', 'à faire sonner les cloches'], 'Les arcs de pierre qui se croisent <strong>répartissent le poids</strong> de la voûte.'],
+        ['Que permettent les arcs-boutants ?', 'des murs moins épais, percés de grandes fenêtres', ['des tours plus hautes', 'des cloches plus lourdes'], 'Les arcs-boutants épaulent les murs : ils peuvent être plus minces, avec de <strong>grandes fenêtres</strong>.'],
+        ['Qu\'est-ce qu\'un vitrail ?', 'des morceaux de verre coloré assemblés avec du plomb', ['un tableau peint sur le mur', 'une statue de pierre'], 'Le <strong>vitrail</strong> est fait de verre coloré tenu par du plomb.'],
+        ['Pourquoi les vitraux racontent-ils la Bible en images ?', 'la plupart des fidèles ne savaient pas lire', ['les images étaient moins chères', 'les livres étaient interdits'], 'Les images permettaient de comprendre les histoires <strong>sans savoir lire</strong>.'],
+        ['Combien de temps durait souvent la construction ?', 'plus d\'un siècle', ['quelques mois', 'dix ans'], 'Bâtir une cathédrale demandait souvent <strong>plus d\'un siècle</strong>.'],
+        ['Ce texte est…', 'un documentaire', ['un récit de chevalerie', 'un poème'], 'Il explique, avec des mots techniques définis, comment on bâtissait : c\'est un <strong>documentaire</strong>.'],
+      ] },
+      { id: 'carcassonne', titre: 'Carcassonne, une ville fortifiée', source: MNEMO, img: 'Ramparts of the historic fortified city of Carcassone 05.jpg', leg: 'Les remparts de la cité de Carcassonne', texte: `Sur une colline du sud de la France se dresse la cité de Carcassonne. Avec ses deux enceintes de remparts, longues de trois kilomètres, et ses cinquante-deux tours, c'est l'une des plus grandes villes fortifiées d'Europe.
+Les premiers murs ont été construits par les Romains. Au Moyen Âge, la cité a été agrandie et renforcée : entre les deux enceintes, un espace découvert, les lices, permettait de piéger les assaillants.
+Au dix-neuvième siècle, la cité tombait en ruine, et l'on pensait la démolir. L'architecte Viollet-le-Duc l'a restaurée entre 1853 et 1879. Il lui a rendu ses tours, mais il a parfois imaginé ce qu'il ne savait pas : les toits pointus d'ardoise, par exemple, ressemblent plus aux châteaux du nord qu'à ceux du Midi.
+Aujourd'hui, Carcassonne est inscrite au patrimoine mondial de l'Unesco, et des millions de visiteurs viennent chaque année parcourir ses remparts.`, q: [
+        ['Combien Carcassonne a-t-elle d\'enceintes de remparts ?', 'deux', ['une', 'cinq'], 'La cité a <strong>deux enceintes</strong>, avec cinquante-deux tours.'],
+        ['Qui a construit les premiers murs ?', 'les Romains', ['les Grecs', 'Viollet-le-Duc'], 'Les premiers murs sont <strong>romains</strong> ; ils ont été renforcés au Moyen Âge.'],
+        ['À quoi servaient les lices ?', 'à piéger les assaillants entre les deux enceintes', ['à organiser des fêtes', 'à garder les chevaux'], 'Les assaillants qui franchissaient la première enceinte étaient <strong>piégés</strong> à découvert.'],
+        ['Qui a restauré la cité au dix-neuvième siècle ?', 'l\'architecte Viollet-le-Duc', ['un roi de France', 'les Romains'], '<strong>Viollet-le-Duc</strong> l\'a restaurée, et l\'a sauvée de la démolition.'],
+        ['Quel reproche peut-on faire à cette restauration ?', 'Viollet-le-Duc a imaginé des détails, comme les toits d\'ardoise', ['il a démoli des tours', 'il a construit trop vite'], 'Il a parfois <strong>inventé</strong> : les toits pointus d\'ardoise ne sont pas ceux du Midi.'],
+        ['Ce texte est…', 'un documentaire', ['un récit de chevalerie', 'une pièce de théâtre'], 'Il présente un monument réel et son histoire : c\'est un <strong>documentaire</strong>.'],
+      ] },
+    ],
+  },
+  /* =================================== 4e – 3e =================================== */
+  43: {
+    recit: [
+      lxTexte('43', 'Le Horla (le début)', { img: 'Horla-Apparition.png', leg: 'Une illustration du Horla de Maupassant (édition de 1908)', q: [
+        ['Quel est le genre du Horla ?', 'une nouvelle fantastique', ['un roman policier', 'une fable'], 'Un récit court, où le narrateur sera hanté par un être invisible : c\'est une <strong>nouvelle fantastique</strong>.'],
+      ] }),
+      lxTexte('43', 'Germinal (le début)', { img: 'Mineur par Constantin Meunier (Charleroi) - 03.jpg', leg: 'Un mineur, sculpté par Constantin Meunier (Charleroi)', q: [
+        ['Quel est le genre de Germinal ?', 'un roman naturaliste', ['une épopée', 'une nouvelle fantastique'], 'Zola veut montrer la vie des mineurs avec la précision d\'un savant : c\'est un <strong>roman naturaliste</strong>.'],
+        ['Que suggère ce personnage seul dans la nuit ?', 'un homme perdu, sans abri ni travail', ['un voyageur heureux', 'un soldat en mission'], 'Seul, sur une route droite, dans le noir : c\'est un homme <strong>démuni</strong>. Il s\'appelle Étienne Lantier et cherche du travail.'],
+      ] }),
+      { id: 'parure', titre: 'La Parure (le début)', source: 'Guy de Maupassant, <em>La Parure</em>, 1884', img: 'La Parure - Gil Blas.jpg', leg: 'La Parure, dans le journal Gil Blas', texte: `C'était une de ces jolies et charmantes filles, nées, comme par une erreur du destin, dans une famille d'employés. Elle n'avait pas de dot, pas d'espérances, aucun moyen d'être connue, comprise, aimée, épousée par un homme riche et distingué ; et elle se laissa marier avec un petit commis du ministère de l'Instruction publique.`, q: [
+        ['Dans quel milieu est née l\'héroïne ?', 'dans une famille d\'employés, modeste', ['dans une famille noble', 'dans une famille de paysans'], 'Elle est née « dans une famille d\'<strong>employés</strong> » : un milieu modeste.'],
+        ['« Comme par une erreur du destin » : que pense l\'héroïne ?', 'qu\'elle méritait une vie plus riche', ['qu\'elle est heureuse', 'qu\'elle a eu de la chance'], 'Elle se croit faite pour le luxe : sa naissance modeste lui semble une <strong>erreur</strong>.'],
+        ['Qu\'est-ce qu\'une dot ?', 'l\'argent qu\'une jeune fille apportait en se mariant', ['un bijou', 'un diplôme'], 'Au dix-neuvième siècle, la <strong>dot</strong> était la somme apportée par la famille de la mariée.'],
+        ['« Connue, comprise, aimée, épousée » : quel procédé reconnaît-on ?', 'une gradation, une énumération qui monte', ['une comparaison', 'une antithèse'], 'Les verbes s\'enchaînent jusqu\'au rêve suprême, « épousée » par un riche : c\'est une <strong>gradation</strong>.'],
+        ['Qui épouse-t-elle finalement ?', 'un petit commis de ministère', ['un homme riche et distingué', 'un ministre'], '« Elle se laissa marier avec un <strong>petit commis</strong> » : un employé de bureau modeste.'],
+        ['« Elle se laissa marier » : que suggère cette expression ?', 'elle subit ce mariage sans enthousiasme', ['elle est folle de joie', 'elle choisit son mari avec soin'], 'Elle « se laisse » faire : ce mariage est une <strong>résignation</strong>, pas un choix amoureux.'],
+        ['À quel mouvement littéraire appartient Maupassant ?', 'le réalisme', ['le romantisme', 'le classicisme'], 'Maupassant peint la société telle qu\'elle est, avec ses rêves et ses humiliations : c\'est le <strong>réalisme</strong>.'],
+      ] },
+    ],
+    poesie: [
+      lxTexte('43', 'Le Dormeur du val', { img: 'Gustave Courbet - The Source of the Loue - WGA05511.jpg', leg: 'La Source de la Loue, peinte par Gustave Courbet vers 1864', q: [
+        ['Quel est le registre dominant à la fin du poème ?', 'pathétique et tragique : un jeune soldat est mort', ['comique', 'merveilleux'], 'La découverte du soldat mort bouleverse le lecteur : le poème devient <strong>pathétique</strong>.'],
+      ] }),
+      lxTexte('43', 'L\'Albatros', { img: 'Wandering Albatross- east of the Tasman Peninsula.jpg', leg: 'Un albatros hurleur en vol, au large de la Tasmanie', q: [
+        ['Quel est le registre de ce poème ?', 'lyrique : le poète parle de sa propre condition', ['comique', 'épique'], 'Le poète se reconnaît dans l\'oiseau : il exprime sa <strong>souffrance</strong> d\'être incompris. C\'est lyrique.'],
+      ] }),
+      lxRecit('mirabeau', { img: 'Paris 16e - Pont Mirabeau - La Ville de Paris (Jean-Antoine Injalbert) 01.jpg', leg: 'Une statue du pont Mirabeau, à Paris, par Jean-Antoine Injalbert', q: [
+        ['Que voit couler le poète sous le pont Mirabeau ?', 'la Seine', ['le Rhône', 'la Loire'], '« Sous le pont Mirabeau coule <strong>la Seine</strong> » : le pont est à Paris.'],
+        ['Qu\'est-ce que la Seine qui coule représente ?', 'le temps qui passe et l\'amour qui s\'en va', ['la joie de vivre', 'la guerre'], 'L\'eau qui coule sans revenir, c\'est <strong>le temps</strong>, et l\'amour perdu.'],
+        ['Que remarque-t-on dans la ponctuation du poème ?', 'il n\'y a aucune ponctuation', ['il y a beaucoup de points d\'exclamation', 'chaque vers finit par un point'], 'Apollinaire a <strong>supprimé la ponctuation</strong> : les vers coulent comme l\'eau.'],
+        ['« Vienne la nuit sonne l\'heure / Les jours s\'en vont je demeure » : comment appelle-t-on ces vers qui reviennent ?', 'un refrain', ['une rime', 'une strophe'], 'Ils reviennent entre les strophes, comme dans une chanson : c\'est un <strong>refrain</strong>.'],
+        ['« Les jours s\'en vont je demeure » : quelle opposition le poète exprime-t-il ?', 'le temps passe, mais lui reste avec son chagrin', ['le jour et la nuit', 'la ville et la campagne'], 'Tout s\'en va, lui <strong>demeure</strong> : c\'est une <strong>antithèse</strong> qui dit la solitude.'],
+        ['Quel est le registre de ce poème ?', 'lyrique', ['épique', 'satirique'], 'Le poète exprime la mélancolie d\'un amour perdu : c\'est <strong>lyrique</strong>.'],
+      ] }),
+    ],
+    theatre: [
+      { id: 'cid', titre: 'Le Cid (acte I, scène 5)', source: 'Pierre Corneille, <em>Le Cid</em>, 1637 (extrait)', theatre: true, vers: true, img: 'Rodrigue as-tu du coeur? (Le Cid) LACMA 54.71.72.jpg', leg: '« Rodrigue, as-tu du cœur ? », caricature d\'Honoré Daumier (XIXe siècle)', texte: SCENE(`
+<em>Don Diègue, vieux et glorieux guerrier, vient d'être giflé par le Comte, le père de Chimène, que son fils Rodrigue aime.</em>
+DON DIÈGUE. — Rodrigue, as-tu du cœur ?
+DON RODRIGUE. — Tout autre que mon père / L'éprouverait sur l'heure.
+DON DIÈGUE. — Agréable colère ! / Digne ressentiment à ma douleur bien doux ! / Je reconnais mon sang à ce noble courroux ; / Ma jeunesse revit en cette ardeur si prompte. / Viens, mon fils, viens, mon sang, viens réparer ma honte ; / Viens me venger.
+DON RODRIGUE. — De quoi ?
+DON DIÈGUE. — D'un affront si cruel, / Qu'à l'honneur de tous deux il porte un coup mortel : / D'un soufflet.`), q: [
+        ['Que veut dire « as-tu du cœur ? » ici ?', 'as-tu du courage ?', ['es-tu amoureux ?', 'es-tu malade ?'], 'Au dix-septième siècle, le <strong>cœur</strong> désigne aussi le <strong>courage</strong>.'],
+        ['Pourquoi Rodrigue répond-il « Tout autre que mon père l\'éprouverait sur l\'heure » ?', 'il se sent offensé par la question, et le prouverait à tout autre', ['il refuse d\'aider son père', 'il ne comprend pas la question'], 'Douter de son courage est une insulte : tout autre que son père, il le <strong>provoquerait en duel</strong>.'],
+        ['Qu\'est-ce qu\'un « soufflet » ?', 'une gifle', ['un coup d\'épée', 'une insulte écrite'], 'Le <strong>soufflet</strong> est une gifle : un affront terrible pour un noble.'],
+        ['Que demande Don Diègue à son fils ?', 'de le venger', ['de partir à la guerre', 'd\'épouser Chimène'], '« Viens <strong>me venger</strong> » : trop vieux pour se battre, il confie sa vengeance à son fils.'],
+        ['Pourquoi cette vengeance est-elle un dilemme tragique pour Rodrigue ?', 'il devra combattre le père de la femme qu\'il aime', ['il ne sait pas se battre', 'il a peur de son père'], 'L\'offenseur est le père de <strong>Chimène</strong> : venger son père, c\'est perdre son amour. C\'est le célèbre <strong>dilemme cornélien</strong>.'],
+        ['Comment sont écrits ces vers ?', 'en alexandrins, partagés entre les personnages', ['en vers de huit syllabes', 'en prose'], 'Les vers ont <strong>douze syllabes</strong> ; certains sont partagés entre deux répliques (« Rodrigue, as-tu du cœur ? — Tout autre que mon père »).'],
+        ['À quel genre appartient Le Cid ?', 'la tragi-comédie, proche de la tragédie', ['la farce', 'le roman'], 'Corneille l\'a appelée <strong>tragi-comédie</strong> : des héros nobles, un dilemme, mais une fin heureuse.'],
+      ] },
+      { id: 'ruyblas', titre: 'Ruy Blas (acte III, scène 2)', source: 'Victor Hugo, <em>Ruy Blas</em>, 1838 (le début de la tirade)', theatre: true, vers: true, img: 'Ruy Blas 3e costume, 3178.jpg', leg: 'Un costume de Ruy Blas, dessin du XIXe siècle (Maison de Victor Hugo)', texte: SCENE(`
+<em>Ruy Blas, devenu ministre, surprend les autres ministres en train de se partager les richesses de l'Espagne.</em>
+RUY BLAS. — Bon appétit, messieurs ! — Ô ministres intègres ! / Conseillers vertueux ! voilà votre façon / De servir, serviteurs qui pillez la maison ! / Donc vous n'avez pas honte et vous choisissez l'heure, / L'heure sombre où l'Espagne agonisante pleure ! / Donc vous n'avez ici pas d'autres intérêts / Que remplir votre poche et vous enfuir après !`), q: [
+        ['À qui s\'adresse Ruy Blas ?', 'aux ministres du roi', ['au roi', 'au peuple'], 'Il interpelle les <strong>ministres</strong> : « Bon appétit, messieurs ! »'],
+        ['« Bon appétit, messieurs ! » : quel est le sens de cette formule ?', 'elle est ironique : les ministres dévorent les richesses du pays', ['Ruy Blas les invite à dîner', 'Ruy Blas a faim'], 'Ils ne mangent pas : ils <strong>pillent</strong>. La politesse est <strong>ironique</strong>.'],
+        ['« Ô ministres intègres ! Conseillers vertueux ! » : quelle figure reconnaît-on ?', 'l\'antiphrase : dire le contraire de ce qu\'on pense', ['la comparaison', 'la personnification'], 'Ruy Blas pense qu\'ils sont malhonnêtes : il dit « intègres » pour dire le contraire. C\'est une <strong>antiphrase</strong>, une forme d\'ironie.'],
+        ['« L\'Espagne agonisante pleure » : quelle figure de style ?', 'une personnification', ['une antithèse', 'une hyperbole seulement'], 'Le pays est présenté comme une <strong>personne mourante</strong> qui pleure.'],
+        ['Que reproche Ruy Blas aux ministres ?', 'de penser à s\'enrichir au lieu de servir le pays', ['d\'être trop vieux', 'de faire la guerre'], 'Ils n\'ont « pas d\'autres intérêts / Que <strong>remplir leur poche</strong> ».'],
+        ['Comment appelle-t-on une longue réplique comme celle-ci ?', 'une tirade', ['un aparté', 'une stichomythie'], 'Une longue réplique, adressée à d\'autres personnages présents, est une <strong>tirade</strong>.'],
+        ['Quel est le registre de cette tirade ?', 'polémique et satirique : elle attaque et dénonce', ['comique seulement', 'lyrique'], 'Ruy Blas <strong>dénonce</strong> avec violence la corruption : c\'est un registre <strong>polémique</strong>.'],
+      ] },
+      { id: 'cyrano', titre: 'Cyrano de Bergerac (acte I, scène 4)', source: 'Edmond Rostand, <em>Cyrano de Bergerac</em>, 1897 (le début de la tirade du nez)', theatre: true, vers: true, img: 'M. Coquelin aîné. Porte Saint-Martin. Cyrano de Bergerac - btv1b53215826b.jpg', leg: 'Constant Coquelin, le premier Cyrano, au théâtre de la Porte-Saint-Martin en 1897 (Bibliothèque nationale de France)', texte: SCENE(`
+<em>Un vicomte prétentieux a voulu se moquer de Cyrano : « Vous… vous avez un nez… heu… un nez… très grand. »</em>
+CYRANO. — Ah ! non ! c'est un peu court, jeune homme ! / On pouvait dire… Oh ! Dieu ! … bien des choses en somme… / En variant le ton, — par exemple, tenez : / Agressif : « Moi, monsieur, si j'avais un tel nez, / Il faudrait sur-le-champ que je me l'amputasse ! » / Amical : « Mais il doit tremper dans votre tasse : / Pour boire, faites-vous fabriquer un hanap ! » / Descriptif : « C'est un roc ! … c'est un pic ! … c'est un cap ! / Que dis-je, c'est un cap ? … C'est une péninsule ! »`), q: [
+        ['Que reproche Cyrano au vicomte ?', 'sa moquerie est trop courte, trop pauvre', ['il a été trop méchant', 'il a menti'], '« C\'est un peu <strong>court</strong>, jeune homme ! » Le vicomte manque d\'esprit.'],
+        ['Que fait Cyrano dans cette tirade ?', 'il se moque lui-même de son nez, mieux que le vicomte', ['il pleure sur son nez', 'il provoque le vicomte en duel immédiatement'], 'Il montre tout ce qu\'on aurait pu dire, « en variant le ton » : il <strong>se moque de lui-même</strong> avec plus d\'esprit.'],
+        ['« C\'est un roc ! … c\'est un pic ! … c\'est un cap ! … C\'est une péninsule ! » : quelle figure reconnaît-on ?', 'une gradation hyperbolique', ['une litote', 'une personnification'], 'Chaque mot est plus grand que le précédent : c\'est une <strong>gradation</strong>, une exagération (hyperbole) de plus en plus forte.'],
+        ['Qu\'est-ce qu\'un « hanap » ?', 'une grande coupe à boire', ['un chapeau', 'une épée'], 'Le <strong>hanap</strong> est une grande coupe : le nez tremperait dans une tasse ordinaire !'],
+        ['« Agressif », « Amical », « Descriptif » : à quoi servent ces mots ?', 'ils annoncent chaque ton de la moquerie', ['ce sont des noms de personnages', 'ce sont des didascalies pour l\'éclairage'], 'Cyrano <strong>varie le ton</strong> : chaque mot annonce une façon différente de se moquer.'],
+        ['Quel est le registre de cette tirade ?', 'comique, avec beaucoup d\'esprit', ['tragique', 'pathétique'], 'Le jeu sur les mots et les exagérations font <strong>rire</strong> : c\'est comique.'],
+        ['Que révèle ce passage sur Cyrano ?', 'sa fierté et son esprit brillant', ['sa timidité', 'sa méchanceté'], 'Il retourne l\'insulte avec <strong>panache</strong> : fierté et virtuosité des mots.'],
+      ] },
+    ],
+    doc: [
+      { id: 'misere', titre: 'Discours sur la misère (extrait)', source: 'Victor Hugo, discours à l\'Assemblée nationale, 9 juillet 1849', img: 'Victor Hugo by Étienne Carjat 1876 - full.jpg', leg: 'Victor Hugo, photographié par Étienne Carjat en 1876', texte: `Je ne suis pas, messieurs, de ceux qui croient qu'on peut supprimer la souffrance en ce monde ; la souffrance est une loi divine ; mais je suis de ceux qui pensent et qui affirment qu'on peut détruire la misère.
+Remarquez-le bien, messieurs, je ne dis pas diminuer, amoindrir, limiter, circonscrire, je dis détruire. La misère est une maladie du corps social comme la lèpre était une maladie du corps humain ; la misère peut disparaître comme la lèpre a disparu.`, q: [
+        ['À qui Victor Hugo s\'adresse-t-il ?', 'aux députés de l\'Assemblée', ['à ses lecteurs', 'aux pauvres'], '« <strong>Messieurs</strong> » : il parle aux <strong>députés</strong>, à l\'Assemblée nationale.'],
+        ['Quelle est la thèse de Victor Hugo ?', 'on peut détruire la misère', ['on peut supprimer toute souffrance', 'la misère est une fatalité'], 'Sa thèse : « on peut <strong>détruire la misère</strong> ».'],
+        ['Que distingue-t-il soigneusement ?', 'la souffrance, inévitable, et la misère, qu\'on peut détruire', ['les riches et les pauvres', 'la lèpre et la peste'], 'Il <strong>concède</strong> que la souffrance existera toujours, pour mieux affirmer que la misère, elle, peut disparaître.'],
+        ['« Diminuer, amoindrir, limiter, circonscrire » : pourquoi cette énumération ?', 'pour rejeter les solutions timides et insister sur « détruire »', ['pour montrer son vocabulaire', 'pour décrire la misère'], 'Il écarte les mots trop faibles pour frapper avec le seul qui compte : <strong>détruire</strong>.'],
+        ['« La misère est une maladie du corps social comme la lèpre » : quel est le rôle de cette comparaison ?', 'convaincre que la misère peut disparaître, comme la lèpre', ['faire peur aux députés', 'parler de médecine'], 'Puisque la lèpre a disparu, la misère le peut aussi : c\'est un <strong>argument par analogie</strong>.'],
+        ['Ce texte est…', 'un discours argumentatif', ['un récit', 'un poème lyrique'], 'Hugo défend une thèse avec des arguments, pour convaincre : c\'est un texte <strong>argumentatif</strong>.'],
+        ['Quel est son registre ?', 'polémique et oratoire : il veut convaincre et émouvoir', ['comique', 'merveilleux'], 'Ton solennel, adresses aux députés, répétitions : c\'est l\'<strong>éloquence</strong> d\'un orateur engagé.'],
+      ] },
+      { id: 'photo', titre: 'L\'invention de la photographie', source: MNEMO, img: 'Boulevard du Temple by Daguerre.jpg', leg: 'Le boulevard du Temple, à Paris, photographié par Louis Daguerre en 1838', texte: `En 1826 ou 1827, à sa fenêtre de Saint-Loup-de-Varennes, en Bourgogne, Nicéphore Niépce a obtenu la plus ancienne photographie conservée : une vue de toits et d'arbres. La pose avait duré de longues heures.
+Louis Daguerre, son associé, a perfectionné le procédé. Le daguerréotype, présenté à Paris en 1839, donnait en quelques minutes une image très précise sur une plaque de cuivre argentée. Mais c'était une image unique, impossible à reproduire.
+En 1838, Daguerre a photographié le boulevard du Temple, à Paris. La rue était pleine de voitures et de passants ; pourtant, elle paraît vide : tout ce qui bougeait a disparu pendant la longue pose. Seul un homme qui se faisait cirer les chaussures, immobile assez longtemps, est resté sur l'image. C'est le plus ancien portrait humain que l'on connaisse en photographie.
+La photographie a bouleversé la peinture : libérés de l'obligation de reproduire exactement la réalité, les peintres impressionnistes ont cherché à peindre la lumière et les sensations.`, q: [
+        ['Qui a réalisé la plus ancienne photographie conservée ?', 'Nicéphore Niépce', ['Louis Daguerre', 'Claude Monet'], 'C\'est <strong>Nicéphore Niépce</strong>, en Bourgogne.'],
+        ['Qu\'est-ce que le daguerréotype ?', 'une image unique sur une plaque de cuivre argentée', ['un appareil de cinéma', 'une peinture à l\'huile'], 'Le <strong>daguerréotype</strong> donne une image précise mais <strong>unique</strong>, sur cuivre argenté.'],
+        ['Pourquoi le boulevard du Temple paraît-il vide ?', 'la pose était longue : ce qui bougeait n\'a pas laissé de trace', ['la photo a été prise la nuit', 'la rue était fermée'], 'Pendant la <strong>longue pose</strong>, voitures et passants ont bougé : ils ont disparu de l\'image.'],
+        ['Pourquoi un homme apparaît-il sur la photo ?', 'il est resté immobile pendant qu\'on lui cirait les chaussures', ['il a posé exprès', 'c\'était Daguerre lui-même'], 'Il est resté <strong>immobile</strong> assez longtemps pour s\'imprimer sur la plaque.'],
+        ['Quelle a été la conséquence de la photographie sur la peinture ?', 'les impressionnistes ont cherché à peindre la lumière et les sensations', ['la peinture a disparu', 'les peintres ont copié les photos'], 'Libérés de la copie exacte du réel, les peintres ont exploré <strong>la lumière et les sensations</strong>.'],
+        ['Comment le texte est-il organisé ?', 'dans l\'ordre chronologique', ['du plus important au moins important', 'par ordre alphabétique'], 'De Niépce à l\'impressionnisme : le texte suit l\'<strong>ordre chronologique</strong>.'],
+        ['Ce texte est…', 'un documentaire, explicatif', ['un récit fantastique', 'un texte polémique'], 'Il explique une invention et ses conséquences : c\'est un texte <strong>explicatif</strong>, un documentaire.'],
+      ] },
+      { id: 'haussmann', titre: 'Paris transformé par Haussmann', source: MNEMO, img: 'Charles Marville, Mairie du 11e Arrondissement.jpg', leg: 'Une rue de Paris photographiée par Charles Marville, photographe de la ville sous Haussmann', texte: `Au milieu du dix-neuvième siècle, Paris est une ville étouffante : ruelles étroites et sombres, maisons insalubres, pas d'égouts. Le choléra y fait des milliers de morts.
+En 1853, l'empereur Napoléon III confie au préfet Haussmann la transformation de la capitale. En dix-sept ans, des milliers d'immeubles anciens sont démolis. On perce de larges boulevards rectilignes, bordés d'immeubles de pierre aux façades alignées, avec leur balcon au deuxième et au cinquième étage.
+Haussmann fait aussi construire des égouts, des fontaines, des gares, et aménager des parcs, comme les Buttes-Chaumont.
+Ces travaux ont rendu Paris plus sain et plus beau. Mais ils ont aussi chassé les ouvriers vers les faubourgs, car les loyers des nouveaux immeubles étaient trop chers. Et certains y ont vu une arrière-pensée : des boulevards larges et droits sont difficiles à barrer de barricades, et faciles à parcourir pour la troupe.`, q: [
+        ['Pourquoi fallait-il transformer Paris ?', 'la ville était insalubre et le choléra tuait des milliers de gens', ['la ville était trop petite pour l\'empereur', 'il fallait construire une tour'], 'Ruelles sombres, pas d\'égouts, <strong>choléra</strong> : la ville était <strong>insalubre</strong>.'],
+        ['Qui a confié les travaux à Haussmann ?', 'l\'empereur Napoléon III', ['le roi Louis XIV', 'le général de Gaulle'], 'En 1853, <strong>Napoléon III</strong> confie ces travaux au préfet Haussmann.'],
+        ['Que reconnaît-on à un immeuble haussmannien ?', 'des façades de pierre alignées, avec des balcons au deuxième et au cinquième étage', ['des murs de brique rouge', 'des toits de chaume'], 'Pierre, façades alignées, <strong>balcons au deuxième et au cinquième</strong> : le style haussmannien.'],
+        ['Quelle conséquence sociale le texte souligne-t-il ?', 'les ouvriers ont été chassés vers les faubourgs', ['les ouvriers sont devenus riches', 'les nobles ont quitté Paris'], 'Les loyers trop chers ont <strong>chassé les ouvriers</strong> vers les faubourgs.'],
+        ['Quelle « arrière-pensée » certains ont-ils prêtée à Haussmann ?', 'empêcher les barricades et faciliter le passage de la troupe', ['faire de la place pour les voitures', 'construire des églises'], 'De larges boulevards sont <strong>difficiles à barricader</strong> : un argument politique, celui du maintien de l\'ordre.'],
+        ['Comment le texte présente-t-il les travaux ?', 'en donnant leurs avantages et leurs inconvénients', ['seulement en les louant', 'seulement en les critiquant'], 'Il montre les <strong>bienfaits</strong> (santé, beauté) puis les <strong>critiques</strong> : il nuance.'],
+        ['Ce texte est…', 'un documentaire historique', ['un récit réaliste', 'un poème'], 'Il explique et analyse des faits historiques : c\'est un <strong>documentaire</strong>.'],
+      ] },
+    ],
+  },
+};
+
+/* ------------------------------------------------------------
+   LE TEXTE DE LA PARTIE : choisi parmi ceux du pavé, en évitant ceux déjà lus (mémoire de l'appareil)
+   ------------------------------------------------------------ */
+const lxId = (T) => T.id || T.titre;
+function lxChoisit(niv, genre) {
+  const L = LECTURES[niv][genre], cle = `mnemotextes-lu-${niv}-${genre}`;
+  let lus = []; try { lus = JSON.parse(localStorage.getItem(cle) || '[]'); } catch (e) {}
+  lus = lus.filter((id) => L.some((T) => lxId(T) === id));
+  const jamais = L.filter((T) => !lus.includes(lxId(T)));
+  const T = jamais.length ? pick(jamais) : L.find((T) => lxId(T) === lus[0]);   /* sinon le plus anciennement lu */
+  lus = lus.filter((id) => id !== lxId(T)).concat(lxId(T));
+  try { localStorage.setItem(cle, JSON.stringify(lus)); } catch (e) {}
+  return T;
+}
+/* le texte, tel qu'on l'affiche sur le tableau (avec son illustration) */
+function lxBloc(T) {
+  const ligne = (l) => {
+    if (!l.trim()) return '<span class="tx-blanc"></span>';
+    if (T.theatre) {
+      const m = l.match(/^([A-ZÀÂÉÈÊÎÔÛÇ' .]+?)(,\s*<em>.*?<\/em>)?\.\s—\s(.*)$/);
+      if (m) return `<span class="tx-replique"><span class="tx-perso">${m[1]}</span>${m[2] || ''}. — ${m[3].replace(/ \/ /g, '<br><span class="tx-retrait"></span>')}</span>`;
+      return `<span class="tx-didasc">${l}</span>`;
+    }
+    return T.vers ? `<span class="tx-vers">${l}</span>` : `<span class="tx-par">${l}</span>`;
+  };
+  const illu = T.img ? `<figure class="tx-illu"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(T.img)}?width=500" alt="" loading="lazy" onerror="this.closest('figure').remove()" /><figcaption>${T.leg || ''}</figcaption></figure>` : '';
+  const genre = T.theatre ? ' tx-theatre' : T.vers ? ' tx-poeme' : '';
+  return `<div class="tx-texte tx-lecture${genre}">${illu}<p class="tx-titre">${T.titre}</p><div class="tx-corps">${T.texte.split('\n').map(ligne).join('')}</div><p class="tx-source">${T.source}</p><button type="button" class="tx-ecoute" onclick="lxEcoute()">🔊 Écouter le texte</button></div>`;
+}
+/* ce que dit la voix : le texte sans balises, sans les noms en majuscules criés, et sans les barres de vers */
+function lxVoix(T) {
+  return T.texte.split('\n').filter((l) => l.trim()).map((l) => {
+    let s = l.replace(/<[^>]+>/g, '').replace(/ \/ /g, ' ');
+    if (T.theatre) s = s.replace(/^([A-ZÀÂÉÈÊÎÔÛÇ' .]+?)(,[^.]*)?\.\s—\s/, (x, nom) => `${nom.toLowerCase().replace(/(^|\s)\S/g, (c) => c.toUpperCase())} : `);
+    return /[.!?:;…»,]$/.test(s.trim()) ? s : `${s},`;
+  }).join(' ');
+}
+let LX_TEXTE = null;
+function lxEcoute() { if (LX_TEXTE) speak(`${LX_TEXTE.titre}. ${lxVoix(LX_TEXTE)}`, 'femme', 'phrase'); }
+/* les questions de la partie : toutes sur le même texte */
+function questionsLecture(e) {
+  const T = lxChoisit(e.niv, e.lecture);
+  LX_TEXTE = T;
+  e.titreComplet = `${(e.titreBase || (e.titreBase = e.titreComplet || e.titre))} — « ${T.titre.replace(/<[^>]+>/g, '')} »`;
+  const bloc = lxBloc(T);
+  return T.q.map(([q, r, f, ex], k) => ({
+    enonce: `${bloc}<p class="tx-question">${q}</p>`,
+    voix: k === 0 ? `${T.titre}. ${lxVoix(T)}. Première question : ${q}` : q,
+    choix: shuffle([r, ...f]).map((v) => ({ v, html: v })), bonne: r, rep: r,
+    explication: ex, notion: GENRES_LECTURE[e.lecture].titre, court: q,
+  }));
+}
+/* ============================================================
    MNEMOTEXTES — LES QUIZ DE COURS : 10 questions tirées d'une banque fixe
    (les mots du cours à savoir : genres, registres, narrateur, théâtre, figures de style).
    Chaque question : { q, r (bonne réponse), f (mauvaises réponses), e (explication), v (phrase lue) }
@@ -1891,6 +2417,7 @@ let currentGame = null;
 const game = { questions: [], index: 0, score: 0, essais: 0, fini: false, repondu: false, erreurs: [], parNotion: {} };
 function fabriqueQuestions(e) {
   if (e.quiz) return questionsQuiz(e.quiz, e.n || 12);
+  if (e.lecture) return questionsLecture(e);   /* MNEMOTEXTES v4 : un texte par partie */
   if (e.rapide) return questionsRapides(e);   /* v23 : le test de rapidité */
   const n = e.n || 10, ordre = e.mix ? shuffle(e.mix) : [e.gen], vus = new Set(), L = [];
   for (let k = 0; k < n; k += 1) {
@@ -1910,7 +2437,7 @@ function openGame(e) {
   $('nat-quiz-grid').classList.add('hidden');
   $('nat-quiz-grid').classList.remove('co-mode');
   $('nat-listen-button').textContent = e.corrige ? '🔊 Écouter le texte' : '🔊 Écouter la question';
-  $('nat-progress-label').textContent = e.corrige ? 'Le texte à corriger' : `Question 1 / ${e.n || 10}`;
+  $('nat-progress-label').textContent = e.corrige ? 'Le texte à corriger' : e.lecture ? 'Un texte, puis des questions' : `Question 1 / ${e.n || 10}`;
   $('nat-score-label').textContent = scoreLabel(0);
   $('nat-progress-bar').style.width = '0';
 }
@@ -3237,7 +3764,7 @@ const SAVANTS = [
   {
     niveau: 'CE1 – CE2', nom: 'Jean de La Fontaine', dates: '1621 – 1695', domaine: 'Fables', voix: 'homme',
     retenir: 'Poète du XVIIe siècle ; a écrit environ deux cent quarante fables en vers, où les animaux nous donnent des leçons.',
-    id: 'lafontaine', partie: 'lire', apres: 'ce-genres', titre: 'Jean de La Fontaine, le poète des fables',
+    id: 'lafontaine', partie: 'lire', apres: 'ce-poemes', titre: 'Jean de La Fontaine, le poète des fables',
     portrait: { src: cm('Hyacinthe Rigaud - Portrait de Jean de La Fontaine (1621-1695), poète - P2441 - Musée Carnavalet.jpg'), leg: 'Jean de La Fontaine, portrait attribué à Hyacinthe Rigaud, musée Carnavalet, Paris' },
     texte: `Je m'appelle Jean de La Fontaine. Je suis né en 1621 à Château-Thierry, une petite ville au bord de la Marne. [image: ${cm('Château-Thierry - Musée Jean de la Fontaine.jpg')} | Ma maison natale à Château-Thierry, devenue aujourd'hui un musée | 8] Mon père s'occupait des forêts et des rivières pour le roi. Enfant, j'aimais rêver dans la campagne et regarder les animaux. [image: ${cm('Vaux le vicomte 1.jpg')} | Le château de Vaux-le-Vicomte, chez Nicolas Fouquet | 8] Plus tard, je suis parti à Paris. Un homme très riche, Nicolas Fouquet, m'a protégé : il me versait une pension pour que je puisse écrire des poèmes. [image: ${cm('Tardieu-oudry -La Fontaine-Le corbeau et le renard.jpg')} | Le Corbeau et le Renard, gravure d'après Jean-Baptiste Oudry | 8] En 1668, j'ai publié mon premier recueil de fables. J'ai repris de vieilles histoires du Grec Ésope, et je les ai racontées en vers, avec des rimes. [image: ${cm('Jean-Baptiste Oudry - Le loup et l\'agneau.jpg')} | Le Loup et l'Agneau, peint par Jean-Baptiste Oudry | 8] Dans mes fables, les animaux parlent comme des hommes. Le renard est rusé, le loup est cruel, l'agneau est faible. Chacun ressemble à une sorte de personne que l'on rencontre dans la vie. [image: ${cm('Gustave Doré, La Cigale et la Fourmi.jpg')} | La Cigale et la Fourmi, illustrée par Gustave Doré | 8] Chaque fable se termine par une leçon, la morale. J'ai voulu instruire en amusant. En tout, j'ai composé environ deux cent quarante fables. Je suis entré à l'Académie française, et je suis mort à Paris en 1695. Aujourd'hui encore, les enfants récitent mes fables par cœur. [retour | 5]`,
     questions: [
@@ -3252,7 +3779,7 @@ const SAVANTS = [
   {
     niveau: 'CM1 – CM2', nom: 'Charles Perrault', dates: '1628 – 1703', domaine: 'Contes', voix: 'homme',
     retenir: 'A publié en 1697 les Histoires ou contes du temps passé : Le Petit Chaperon rouge, Cendrillon, Le Chat botté…',
-    id: 'perrault', partie: 'lire', apres: 'cm-genres', titre: 'Charles Perrault, l\'écrivain des contes',
+    id: 'perrault', partie: 'lire', apres: 'cm-recits', titre: 'Charles Perrault, l\'écrivain des contes',
     portrait: { src: cm('Portrait de Charles Perrault par Charles Le Brun.jpg'), leg: 'Charles Perrault, portrait attribué à Charles Le Brun' },
     texte: `Je m'appelle Charles Perrault. Je suis né à Paris en 1628, dans une famille de sept enfants. J'ai fait de longues études, et je suis devenu avocat. [image: ${cm('Claude Lefebvre - Portrait of Jean-Baptiste Colbert - WGA12628.jpg')} | Jean-Baptiste Colbert, ministre de Louis XIV, peint par Claude Lefebvre | 8] Ensuite, j'ai travaillé pour Colbert, le ministre du roi Louis XIV. Je l'ai aidé à choisir les artistes qui ont décoré les palais du roi, et j'ai suivi la construction de Versailles. Je suis aussi entré à l'Académie française. [image: ${cm('Perrault (1697) - Frontispice - Clouzier.png')} | Une vieille femme raconte des contes, image du livre de mil six cent quatre-vingt-dix-sept | 8] À la fin de ma vie, j'ai eu une idée nouvelle : écrire les contes que les nourrices racontaient aux enfants au coin du feu. En 1697, j'ai publié un petit livre, les Histoires ou contes du temps passé. [image: ${cm('GustaveDore She was astonished to see how her grandmother looked.1.jpg')} | Le Petit Chaperon rouge, illustré par Gustave Doré | 8] Dans ce livre, on trouve Le Petit Chaperon rouge. Dans ma version, le loup mange la petite fille, et une morale avertit les enfants de se méfier des inconnus trop aimables. [image: ${cm('Gustave Dore le chat botte.jpg')} | Le Chat botté, illustré par Gustave Doré | 8] On y trouve aussi Le Chat botté, un chat malin qui rend son maître riche. [image: ${cm('Gustave dore cendrillon4.jpg')} | Cendrillon, illustrée par Gustave Doré | 8] Et puis Cendrillon, La Belle au bois dormant, Barbe bleue, le Petit Poucet. Ce sont des contes merveilleux : les fées et la magie y paraissent naturelles. Je suis mort à Paris en 1703. Mes contes ont fait le tour du monde. [retour | 5]`,
     questions: [
@@ -3282,7 +3809,7 @@ const SAVANTS = [
   {
     niveau: '4e – 3e', nom: 'Victor Hugo', dates: '1802 – 1885', domaine: 'Poésie, roman, théâtre', voix: 'homme',
     retenir: 'Grand écrivain du XIXe siècle : poèmes (Les Contemplations), romans (Notre-Dame de Paris, Les Misérables), théâtre ; exilé pendant près de vingt ans.',
-    id: 'hugo', partie: 'lire', apres: '43-registres', titre: 'Victor Hugo, poète, romancier et homme engagé',
+    id: 'hugo', partie: 'lire', apres: '43-poemes', titre: 'Victor Hugo, poète, romancier et homme engagé',
     portrait: { src: cm('Cliché Bertall - Victor Hugo - Google Art Project.jpg'), leg: 'Victor Hugo, photographie de Bertall' },
     texte: `Je m'appelle Victor Hugo. Je suis né à Besançon en 1802. Mon père était général dans les armées de Napoléon. [image: ${cm('Achille Devéria, Victor Hugo, 1829, NGA 208390.jpg')} | Victor Hugo à vingt-sept ans, par Achille Devéria | 8] Très jeune, j'ai voulu devenir écrivain. À vingt ans, j'ai publié mes premiers poèmes, et je suis devenu le chef des écrivains romantiques, qui voulaient libérer la littérature des vieilles règles. [image: ${cm('Notre-Dame de Paris, Livre II, chapitre IV Esmeralda, Phœbus et Quasimodo, 2017.0.4026.jpg')} | Esmeralda et Quasimodo, une illustration de Notre-Dame de Paris | 8] En 1831, j'ai publié Notre-Dame de Paris, l'histoire de Quasimodo, le sonneur de cloches au grand cœur, et de la belle Esmeralda. Ce roman a aidé à sauver la cathédrale, qu'on laissait tomber en ruine. [image: ${cm('Léopoldine Hugo à 13 ans 1837.jpg')} | Léopoldine, la fille aînée de Victor Hugo, à treize ans | 8] En 1843, ma fille Léopoldine s'est noyée dans la Seine, à Villequier. Ce malheur m'a brisé. Des années plus tard, j'ai écrit pour elle « Demain, dès l'aube », un poème lyrique de mon recueil Les Contemplations. [image: ${cm('Victor Hugo à Hauteville House - Guernesey.jpg')} | Hauteville House, ma maison d'exil à Guernesey | 8] Je me suis aussi engagé en politique. Je me suis opposé à Napoléon III, qui avait pris le pouvoir par la force, et j'ai dû quitter la France. J'ai vécu en exil pendant près de vingt ans, sur l'île de Guernesey. [image: ${cm('Les Misérables Jean Valjean et Cosette, 2337.jpg')} | Jean Valjean et Cosette, personnages des Misérables | 8] C'est là que j'ai achevé Les Misérables, le roman de Jean Valjean, un ancien forçat, et de la petite Cosette. J'y ai dénoncé la misère et l'injustice. [image: ${cm('Funérailles de Victor Hugo, Arc de Triomphe, PH9612.jpg')} | Le cercueil de Victor Hugo sous l'Arc de triomphe, en juin dix-huit cent quatre-vingt-cinq | 8] Je suis mort à Paris en 1885. Plus d'un million de personnes ont suivi mon cercueil jusqu'au Panthéon. [retour | 5]`,
     questions: [
