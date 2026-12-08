@@ -1,4 +1,4 @@
-/* MNEMOTEXTES v1 — app.js (assemblé) */
+/* MNEMOTEXTES v3 — app.js (assemblé) */
 /* ============================================================
    MNEMOTEXTES — programme de l'application
    Lire, écrire et dire des textes, du CE1 à la 3e (8 déc. 2026, projet de Stéphane).
@@ -15,8 +15,11 @@
 /* Numéro de version affiché à l'écran (bandeau du haut) : à augmenter à chaque modification.
    v1 : l'ossature (copie du moteur de MNEMORTHO v42) ; les quatre niveaux, Lire, Écrire, Dire ; la récitation au micro ;
         les premiers films d'écrivains ; la mosaïque de portraits d'écrivains.
+   v2 : l'aide (ℹ️) et la fiche « réciter » disent quels navigateurs savent écouter au micro (Chrome, Edge, Safari avec la dictée, Samsung Internet ; pas Firefox ni Opera).
+   v3 : la fiche du joueur ne s'ouvre plus toute seule à l'ouverture de l'application (on la remplit dans « Mon compte ») ;
+        si l'enfant a déjà une fiche dans une autre application de Mneméducation, MNEMOTEXTES la reprend.
 */
-const APP_VERSION = 'v1';
+const APP_VERSION = 'v3';
 
 
 const $ = (id) => document.getElementById(id);
@@ -2434,6 +2437,20 @@ async function loadProfile(uid) {
   let p = null;
   try { const snap = await db.collection('users').doc(uid).collection('mnemotextes').doc('profil').get(); if (snap.exists) p = snap.data(); } catch (e) { console.warn('Lecture de la fiche', e); }
   if (!p) { try { p = JSON.parse(localStorage.getItem(localKey(uid)) || 'null'); } catch (e) {} }
+  /* v3 : pas encore de fiche ici ? On reprend celle des autres applications de Mneméducation (même compte, même enfant),
+     d'abord sur l'appareil, puis en ligne. */
+  if (!p) {
+    for (const app of ['mnemortho', 'mnemogram', 'mnemomaths', 'mnemosciences']) {
+      try { p = JSON.parse(localStorage.getItem(`${app}-profil-${uid}`) || 'null'); } catch (e) {}
+      if (p) break;
+    }
+  }
+  if (!p) {
+    for (const app of ['mnemortho', 'mnemogram', 'mnemomaths', 'mnemosciences']) {
+      try { const snap = await db.collection('users').doc(uid).collection(app).doc('profil').get(); if (snap.exists) { p = snap.data(); break; } } catch (e) {}
+    }
+  }
+  if (p) { delete p.misAJour; try { localStorage.setItem(localKey(uid), JSON.stringify(p)); } catch (e) {} }
   return p;
 }
 async function saveProfile(uid, p) {
@@ -2833,7 +2850,7 @@ function wireAccount() {
         try { await saveProfile(user.uid, playerProfile); } catch (ex) { console.warn('Enregistrement de la fiche', ex); }
       } else {
         playerProfile = await loadProfile(user.uid);
-        if (!playerProfile) openProfile(true);
+        /* v3 : la fiche du joueur ne s'ouvre plus toute seule au démarrage ; on la remplit dans « Mon compte » 👤. */
       }
     }
     updateAccountBar();
@@ -4027,7 +4044,7 @@ document.addEventListener('click', (ev) => { const b = ev.target.closest && ev.t
      🗣 Je répète           la voix dit une ligne, l'enfant la répète au micro ;
      🎤 Je récite tout seul le texte est caché ; l'enfant le dit. À la première erreur, la voix l'arrête, redit la bonne
                             ligne, et il la répète avant de continuer. Il peut dire une ou plusieurs lignes d'un souffle.
-   La reconnaissance vocale est celle du navigateur (Chrome, Safari) : rien n'est enregistré. Elle est indulgente :
+   La reconnaissance vocale est celle du navigateur (Chrome, Edge, Safari, Samsung Internet ; pas Firefox) : l'application n'enregistre pas la voix. Elle est indulgente :
    il suffit que l'essentiel des mots de la ligne soit reconnu (les mots anciens, « nenni », « pécore », sont mal
    compris par la machine) ; quand elle n'a rien entendu, elle réécoute sans compter de faute.
    À la fin de « Je récite tout seul », le score (lignes justes du premier coup) entre dans le bilan.
@@ -4109,8 +4126,8 @@ function reEcouteUneFois(jeton) {
 }
 const RE_ERREURS = {
   'not-allowed': 'Le micro n\'est pas autorisé. Autorise-le dans le navigateur (le petit cadenas à côté de l\'adresse), puis recommence.',
-  'service-not-allowed': 'Le micro n\'est pas autorisé dans ce navigateur. Essaie avec Chrome ou Safari.',
-  absent: 'Ce navigateur ne sait pas écouter. Pour réciter au micro, ouvre le site avec <strong>Chrome</strong> (ou <strong>Safari</strong> sur iPhone et iPad). Tu peux quand même écouter le texte (👂).',
+  'service-not-allowed': 'Le micro n\'est pas autorisé dans ce navigateur. Essaie avec Chrome, Edge ou Safari.',
+  absent: 'Ce navigateur ne sait pas écouter. Pour réciter au micro, ouvre le site avec <strong>Chrome</strong> ou <strong>Edge</strong> (ou <strong>Safari</strong> sur Mac, iPhone et iPad, avec la dictée activée). Firefox ne sait pas écouter. Tu peux quand même écouter le texte (👂).',
   'audio-capture': 'Je ne trouve pas de micro sur cet appareil.',
   network: 'La reconnaissance vocale ne répond plus (elle passe par internet). Vérifie la connexion, puis recommence.',
 };

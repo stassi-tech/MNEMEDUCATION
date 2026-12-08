@@ -6,7 +6,7 @@
     <meta name="description" content="Jeux gratuits pour lire, comprendre, écrire et réciter des textes, du CE1 à la 3e." />
     <title>MNEMOTEXTES — Les textes à travers la mémoire</title>
     <meta name="theme-color" content="#7a5a3a" />
-    <!-- MNEMOTEXTES v1 : même ossature que MNEMORTHO, MNEMOMATHS et MNEMOGRAM (bandeau, ambiances, comptes, scores, bilan) -->
+    <!-- MNEMOTEXTES v3 : même ossature que MNEMORTHO, MNEMOMATHS et MNEMOGRAM (bandeau, ambiances, comptes, scores, bilan) -->
     <!-- v8 : installation comme une application (même méthode que Mnemart) : icône sur l'écran d'accueil,
          ouverture en plein écran sans la barre du navigateur. -->
     <link rel="manifest" href="manifest.json" />
@@ -15,7 +15,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="MNEMOTEXTES" />
-    <link rel="stylesheet" href="style.css?v=1" />
+    <link rel="stylesheet" href="style.css?v=3" />
     <!-- Comptes : même service Firebase que Mnemart (connexion par e-mail), chargé en « defer » comme dans Mnemart -->
     <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
     <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -344,11 +344,20 @@
         <ul>
           <li><b>Lire</b> : le texte s'affiche à gauche ; la voix peut le lire. Les questions changent à chaque partie et deviennent plus difficiles au fil de la partie.</li>
           <li><b>Écrire</b> : on choisit la suite qui ressemble le plus au modèle (même temps, même personne, même ton), on remet les étapes d'une histoire dans l'ordre, on choisit le bon mot de liaison. Chaque choix est corrigé et expliqué.</li>
-          <li><b>Réciter</b> : 👂 j'écoute le texte, 🗣 je le répète ligne par ligne au micro, puis 🎤 je le récite tout seul. Si je me trompe, la voix m'arrête, me redit la bonne ligne, et je la répète. La reconnaissance vocale demande <b>Chrome</b> (ou Safari sur iPhone et iPad) et l'autorisation du micro ; rien n'est enregistré.</li>
+          <li><b>Réciter</b> : 👂 j'écoute le texte, 🗣 je le répète ligne par ligne au micro, puis 🎤 je le récite tout seul. Si je me trompe, la voix m'arrête, me redit la bonne ligne, et je la répète. Voir plus bas : « Le micro ».</li>
           <li><b>Les quiz de cours</b> : à la fin de la partie Lire, 10 questions de cours (genres, registres, figures de style…), tirées d'une banque fixe, pour finir par les savoir par cœur.</li>
           <li><b>Les écrivains</b> (bouton 🎬) : chaque écrivain raconte sa vie, en images ; puis quelques questions sur le diaporama.</li>
         </ul>
         <p>Une partie compte 10 questions (12 pour un bilan). En cas d'erreur, on a droit à un deuxième essai ; après deux erreurs, la bonne réponse s'affiche. Le score compte les réponses trouvées du premier coup.</p>
+        <h3>Le micro</h3>
+        <p>Pour réciter, l'application écoute grâce à la reconnaissance vocale du navigateur, et tous ne la proposent pas :</p>
+        <ul>
+          <li><b>Chrome</b> (ordinateur, Android) et <b>Edge</b> (ordinateur) : oui, c'est ce qui marche le mieux ;</li>
+          <li><b>Safari</b> (Mac, iPhone, iPad) : oui, à condition que la dictée soit activée dans les réglages de l'appareil (Réglages, Général, Clavier, Dictée) ;</li>
+          <li><b>Samsung Internet</b> : oui ;</li>
+          <li><b>Firefox</b> et <b>Opera</b> : non. Tout le reste de l'application fonctionne, mais pas la récitation au micro.</li>
+        </ul>
+        <p>La première fois, le navigateur demande l'autorisation d'utiliser le micro : il faut répondre « Autoriser » (en cas de refus par erreur, le petit cadenas à gauche de l'adresse permet de changer d'avis). La reconnaissance vocale passe par internet (les serveurs de Google, d'Apple ou de Microsoft, selon le navigateur) : il faut être connecté. MNEMOTEXTES, de son côté, n'enregistre ni la voix ni le son : seul le score est gardé. Il vaut mieux parler fort et clairement, près de l'appareil, dans une pièce calme.</p>
         <h3>Le bandeau du haut</h3>
         <ul>
           <li>← revenir à la page précédente (ou fermer la fenêtre ouverte) · 🏠 retour à l'accueil · barres : volume de la voix (le bouton 🔊 sous l'ardoise fait lire la question) · ⛶ plein écran</li>
@@ -368,7 +377,7 @@
         <h3>Mes données</h3>
         <p>En bas de Mon compte, la rubrique « Mes données » permet d'effacer soi-même tous ses scores, toutes ses données MNEMOTEXTES, ou de supprimer son compte (pour MNEMOTEXTES, MNEMORTHO, MNEMOGRAM, MNEMOMATHS, MNEMOSCIENCES et MNEMART).</p>
         <h3>Installer MNEMOTEXTES comme une application</h3>
-        <p>Sur iPhone : dans Safari, bouton Partager, puis « Sur l'écran d'accueil ». Sur ordinateur, dans Chrome : l'icône d'installation à droite de la barre d'adresse.</p>
+        <p>Sur iPhone : dans Safari, bouton Partager, puis « Sur l'écran d'accueil ». Sur ordinateur, dans Chrome ou Edge : l'icône d'installation à droite de la barre d'adresse.</p>
       </div>
     </div>
 
@@ -382,6 +391,6 @@
       <div id="report-send" class="report-send no-print"></div>
     </div>
 
-    <script defer src="app.js?v=1"></script>
+    <script defer src="app.js?v=3"></script>
   </body>
 </html>
