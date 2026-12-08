@@ -1,4 +1,4 @@
-/* MNEMOMATHS v41 — app.js (assemblé) */
+/* MNEMOMATHS v43 — app.js (assemblé) */
 /* ============================================================
    MNEMOMATHS — programme de l'application
    Les mathématiques à travers la mémoire, du CE1 à la 3e.
@@ -58,8 +58,10 @@
    des conseils précis (« tu réussis très bien…, moins bien… ») et deux questions à poser (« Est-ce que je progresse en… ? », « Où dois-je travailler ? »)    v39 : nouvelle page pour se connecter ou s'inscrire, avec trois choix : « Vous avez un compte », « Créer un compte en tant qu'adulte » (e-mail, mot de passe, prénom), « Créer un compte pour votre enfant » (la fiche complète).
    v40 : pour les conversions, plus de calculette : un tableau de conversion où l'on écrit les chiffres (1 case par unité, 2 pour les aires, 3 pour les volumes ; toucher une unité place la virgule) ; la voix dit les unités en entier (« de décimètre à mètre », listes d'unités), et « 22 × 100 » n'est plus lu « fois 10 puissance 0 » (les puissances 10<sup>4</sup> sont dites « 10 puissance 4 »).
    v41 : nouvel exercice en géométrie CE, juste après « Les solides » : « Le métier d'architecte : les formes des bâtiments » (de vraies photos de monuments : pyramides de Khéops, de Chichén Itzá et du Louvre, coupole du Panthéon, Géode, Atomium, Palais Bulles, Maison carrée, Parthénon, Grande Arche, tour de Pise, château Saint-Ange, trulli ; et des questions sur le métier d'architecte)
+   v42 : la voix ne dit plus « combien » pour des points de suspension en fin de phrase (« La plupart des maisons ont la forme… »)
+   v43 : métier d'architecte : la photo de la Maison carrée montre maintenant tout le temple (avant, un détail des colonnes)
 */
-const APP_VERSION = 'v41';
+const APP_VERSION = 'v43';
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
    v6 : les exercices et les quiz de cours du 6e – 5e (relatifs, calcul littéral, π, statistiques, probabilités, symétrie centrale…).
@@ -478,6 +480,7 @@ function voixMaths(t) {
   s = s.replace(new RegExp(`(\\d+(?:,\\d+)?) ?(${UNITES_RE})${fin}`, 'gu'), (m, n, u) => nb(n, UNITES_DITES[u]));
   s = s.replace(new RegExp(`…\\s*(${UNITES_RE})${fin}`, 'gu'), (m, u) => `combien de ${UNITES_DITES[u]}`);
   s = s.replace(new RegExp(`combien de (${UNITES_RE})${fin}`, 'gu'), (m, u) => `combien de ${UNITES_DITES[u]}`);
+  s = s.replace(/(\p{L})\s*…(?=\s*$|\s*[.?!;:])/gu, '$1.');   /* 8 déc. 2026 : « ont la forme… » (phrase à compléter) : pas de « combien », juste une pause */
   s = s.replace(/…\s*(?=[a-zàâéèêîôûç])(?!de\b)/gi, 'combien de ');
   s = s.replace(/×/g, ' fois ').replace(/÷/g, ' divisé par ').replace(/\+/g, ' plus ').replace(/−/g, ' moins ').replace(/ - /g, ' moins ');
   s = s.replace(/= ?\?/g, ' égale combien ?').replace(/=/g, ' égale ').replace(/</g, ' est plus petit que ').replace(/>/g, ' est plus grand que ');
@@ -1612,7 +1615,7 @@ const ARCHI_PHOTOS = [
     e: 'L\'Atomium est fait de neuf <strong>boules</strong> reliées par des tubes, des cylindres. Il représente les atomes d\'un morceau de fer, grossis des milliards de fois.' },
   { f: 'Théoule-sur-Mer-Miramar, Le Paleis Bulles - panoramio.jpg', nom: 'Le Palais Bulles, à Théoule-sur-Mer', r: 'boule',
     e: 'L\'architecte Antti Lovag n\'aimait pas les angles droits : il a imaginé une maison faite de <strong>boules</strong>, comme des bulles posées sur la colline, au bord de la mer.' },
-  { f: 'Maison Carrée Nîmes.jpg', nom: 'La Maison carrée, à Nîmes', r: 'pave',
+  { f: 'Maison Carree in Nimes (16).jpg', nom: 'La Maison carrée, à Nîmes', r: 'pave',
     e: 'Malgré son nom, ce n\'est pas un cube : ce temple romain est un <strong>pavé droit</strong> entouré de colonnes, avec un toit à deux pentes. Les Romains l\'ont construit il y a plus de 2 000 ans.' },
   { f: 'Parthenon from west.jpg', nom: 'Le Parthénon, à Athènes', r: 'pave',
     e: 'Les Grecs ont bâti leurs temples en forme de <strong>pavé droit</strong>, entouré de colonnes. Le Parthénon était le temple de la déesse Athéna.' },
