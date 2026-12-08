@@ -1,5 +1,5 @@
 /* ============================================================
-   MNEMOTEXTES v10 — feuille de style
+   MNEMOTEXTES v11 — feuille de style
    Reprend l'interface de Mnemart (ambiance de base « Salon Renoir » : beige / bronze),
    bandeau fixe en haut, mosaïque floutée à l'accueil, grille de jeu en deux colonnes.
    ============================================================ */
@@ -1500,3 +1500,6 @@ body.to-ouvert { overflow:hidden; }
 
 /* v10 : le bilan est justifié, comme le texte */
 .tx-bilan .tx-bilan-texte, .tx-bilan-intro, .tx-bilan-consigne { text-align:justify; }
+/* v11 : au théâtre, la petite introduction est à part, au-dessus de la scène */
+.tx-intro-scene { margin:0 auto 14px; max-width:58em; padding:8px 14px; border:1px dashed rgba(255,255,255,.35); border-radius:8px; color:#d8cfb8; font-size:clamp(.95rem,1.25vw,1.12rem); line-height:1.45; text-align:justify; }
+.tx-intro-tit { display:inline-block; margin-right:6px; padding:1px 8px; border-radius:10px; background:rgba(255,224,102,.16); color:#ffe066; font:700 .78em Arial,sans-serif; font-style:normal; letter-spacing:.03em; text-transform:uppercase; }

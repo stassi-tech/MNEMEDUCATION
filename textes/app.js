@@ -1,4 +1,4 @@
-/* MNEMOTEXTES v10 — app.js (assemblé) */
+/* MNEMOTEXTES v11 — app.js (assemblé) */
 /* ============================================================
    MNEMOTEXTES — programme de l'application
    Lire, écrire et dire des textes, du CE1 à la 3e (8 déc. 2026, projet de Stéphane).
@@ -39,8 +39,10 @@
    v10 : la page du bilan : la voix explique d'abord qu'on va apprendre à rédiger le bilan d'un texte (à l'écrit ou à
          l'oral), lit le bilan, puis le fait disparaître en disant « tu dois pouvoir le reformuler toi-même » ; un bouton
          le fait réapparaître ou disparaître, pour s'entraîner.
+   v11 : au théâtre, la voix ne lit que les répliques (ni les noms, ni les didascalies) ; l'introduction de la scène
+         est à part, dans un encadré « Avant la scène » ; « les mots-clés de la lecture » sur la page du bilan.
 */
-const APP_VERSION = 'v10';
+const APP_VERSION = 'v11';
 
 
 const $ = (id) => document.getElementById(id);
@@ -3599,7 +3601,8 @@ function lxChoisit(niv, genre, quoi = 'lu') {
 
 /* ---------- la largeur d'une ligne (en signes), selon la classe ---------- */
 const LX_LARGEUR = { ce: 50, cm: 58, 65: 64, 43: 64 };
-const LX_REPLIQUE = /^([A-ZÀÂÉÈÊÎÔÛÇ' .-]+?)(,\s*<em>.*?<\/em>)?\.\s—\s(.*)$/;
+/* une réplique : « NOM. — texte », « NOM, <em>didascalie</em>. — texte » ou « NOM. <em>(didascalie)</em> texte » */
+const LX_REPLIQUE = /^([A-ZÀÂÉÈÊÎÔÛÇ' .-]+?)(,\s*<em>.*?<\/em>)?\.\s(—\s|(?=<em>))(.*)$/;
 
 /* couper un morceau de texte (avec ses balises <em>, <strong>) en lignes d'au plus W signes visibles */
 function lxCoupe(html, W, retrait = 0) {
@@ -3624,21 +3627,24 @@ function lxLignes(T, niv) {
   const W = T._W || LX_LARGEUR[niv] || 60, out = [];
   if (T._lignes && T._lignesW === W) return T._lignes;
   const ajoute = (html, type, fin = true) => out.push({ html, type, fin });   /* fin : dernière ligne d'un paragraphe (non justifiée) */
+  let avantScene = !!T.theatre;   /* v11 : au théâtre, ce qui précède la première réplique est une petite introduction, à part */
   T.texte.split('\n').forEach((l) => {
-    if (!l.trim()) { ajoute('', 'blanc'); return; }
+    if (!l.trim()) { if (!avantScene) ajoute('', 'blanc'); return; }
     if (T.theatre) {
       const m = l.match(LX_REPLIQUE);
       if (m) {
-        const tete = `<span class="tx-perso">${m[1]}</span>${m[2] || ''}. — `;
-        if (/ \/ /.test(m[3])) {
-          const V = m[3].split(' / ');
+        avantScene = false;
+        const sep = m[3] ? ' — ' : ' ', tete = `<span class="tx-perso">${m[1]}</span>${m[2] || ''}.${sep}`;
+        if (/ \/ /.test(m[4])) {
+          const V = m[4].split(' / ');
           ajoute(tete + V[0], 'perso'); V.slice(1).forEach((v) => ajoute(v, 'vers'));
         } else {
-          const L = lxCoupe(`${tete.replace(/ — $/, '')} —\u00a0${m[3]}`, W);
+          const L = lxCoupe(`${tete.trimEnd()}${m[3] ? '\u00a0' : ' '}${m[4]}`, W);
           L.forEach((x, i) => ajoute(x, i ? 'par' : 'perso', i === L.length - 1));
         }
         return;
       }
+      if (avantScene) { ajoute(l, 'intro'); return; }
       const D = lxCoupe(l, W); D.forEach((x, i) => ajoute(x, 'didasc', i === D.length - 1));
       return;
     }
@@ -3646,7 +3652,7 @@ function lxLignes(T, niv) {
     const P = lxCoupe(l, W, 3); P.forEach((x, i) => ajoute(x, i ? 'par' : 'alinea', i === P.length - 1));
   });
   let n = 0;
-  out.forEach((L) => { if (L.type !== 'blanc') { n += 1; L.n = n; } L.plain = lxSansBalises(L.html); });
+  out.forEach((L) => { if (L.type !== 'blanc' && L.type !== 'intro') { n += 1; L.n = n; } L.plain = lxSansBalises(L.html); });
   T._lignes = out; T._lignesW = W;
   return out;
 }
@@ -3658,13 +3664,14 @@ function lxChoisitLargeur(T, niv) {
   if (T.bd || window.innerWidth < 700) return;
   const card = document.getElementById('nat-sentence-card');
   const larg = (card && card.offsetWidth > 300 ? card.offsetWidth : Math.min(window.innerWidth - 40, 1510) - 390) - 60;
-  const haut = Math.max(320, window.innerHeight - 345);
+  const intro = T.theatre ? lxSansBalises(T.texte.split('\n').filter((l) => l.trim() && !LX_REPLIQUE.test(l)).slice(0, 1).join(' ')) : '';
+  const haut = Math.max(320, window.innerHeight - 345 - (intro ? Math.ceil((intro.length * 9) / larg) * 26 + 30 : 0));
   const ctx = document.createElement('canvas').getContext('2d');
   ctx.font = '100px Georgia, "Times New Roman", serif';
   let best = null;
   for (let W = 30; W <= 140; W += 2) {
     T._W = W; T._lignes = null;
-    const L = lxLignes(T, niv);
+    const L = lxLignes(T, niv).filter((l) => l.type !== 'intro');   /* l'introduction d'une scène est à part */
     const em = Math.max(...L.map((l) => ctx.measureText(l.plain).width / 100 + (l.type === 'alinea' || (T.theatre && l.type === 'vers') ? 1.6 : 0)));
     const nb = L.filter((l) => l.n).length, bl = L.length - nb;
     const f = Math.min(larg / (em + 2.6), haut / (nb * 1.42 + bl * 0.6), 56);
@@ -3699,21 +3706,25 @@ function lxBloc(T, niv) {
       <a class="tx-planche" href="${lxImg(T.img, 2400)}" target="_blank" rel="noopener" title="Agrandir la planche"><img src="${lxImg(T.img, 1400)}" alt="${lxSansBalises(T.leg || T.titre)}" /><span class="tx-loupe">🔍 Agrandir</span></a>
       <ol class="tx-cases">${cases}</ol>${pied}</div>`;
   }
-  const L = lxLignes(T, niv || currentGame?.niv || 'cm');
+  const L0 = lxLignes(T, niv || currentGame?.niv || 'cm');
+  const intro = L0.filter((x) => x.type === 'intro').map((x) => x.html).join(' ');
+  const L = L0.filter((x) => x.type !== 'intro');
   const lignes = L.map((x) => (x.type === 'blanc' ? '<div class="tx-l txl-blanc"></div>'
     : `<div class="tx-l txl-${x.type}${x.fin ? '' : ' txl-just'}"><span class="tx-n${x.n % 5 ? '' : ' tx-n5'}">${x.n}</span><span class="tx-c">${x.html}</span></div>`)).join('');
   const genre = T.theatre ? ' tx-theatre' : T.vers ? ' tx-poeme' : '';
-  return `<div class="tx-texte tx-lecture tx-numerote${genre}"><p class="tx-titre">${T.titre}</p><div class="tx-lignes${T._cols === 2 ? ' tx-2col' : ''}">${lignes}</div>${pied}</div>`;
+  return `<div class="tx-texte tx-lecture tx-numerote${genre}"><p class="tx-titre">${T.titre}</p>${intro ? `<div class="tx-intro-scene"><span class="tx-intro-tit">Avant la scène</span> ${intro}</div>` : ''}<div class="tx-lignes${T._cols === 2 ? ' tx-2col' : ''}">${lignes}</div>${pied}</div>`;
 }
 
 /* ---------- ce que dit la voix ---------- */
 function lxVoix(T) {
   if (T.bd) return T.cases.map((c, i) => `Case ${i + 1}. ${lxSansBalises(c).replace(/ \/ /g, ' ')}`).join(' ');
-  return T.texte.split('\n').filter((l) => l.trim()).map((l) => {
-    let s = l.replace(/<[^>]+>/g, '').replace(/ \/ /g, ' ');
-    if (T.theatre) s = s.replace(/^([A-ZÀÂÉÈÊÎÔÛÇ' .-]+?)(,[^.]*)?\.\s—\s/, (x, nom) => `${nom.toLowerCase().replace(/(^|\s)\S/g, (c) => c.toUpperCase())} : `);
-    return /[.!?:;…»,]$/.test(s.trim()) ? s : `${s},`;
-  }).join(' ');
+  const fin = (s) => (/[.!?:;…»,]$/.test(s.trim()) ? s : `${s},`);
+  if (T.theatre) {   /* v11 : la voix ne lit que les répliques : ni les noms des personnages, ni les didascalies, ni l'introduction */
+    return T.texte.split('\n').map((l) => l.match(LX_REPLIQUE)).filter(Boolean)
+      .map((m) => fin(lxSansBalises(m[4].replace(/<em>[\s\S]*?<\/em>/g, ' ')).replace(/ \/ /g, ' ').replace(/\s+/g, ' ').trim()))
+      .filter((s) => s.replace(/[,\s]/g, '')).join(' ');
+  }
+  return T.texte.split('\n').filter((l) => l.trim()).map((l) => fin(l.replace(/<[^>]+>/g, '').replace(/ \/ /g, ' '))).join(' ');
 }
 /* une longue lecture : phrase par phrase, à la suite (certains navigateurs coupent les très longues phrases) */
 function lxDis(texte, voix = 'femme', apres = false, fin = null) {
@@ -6426,7 +6437,7 @@ function lxBilanFin() {
    v10 : la voix explique d'abord ce qu'on va faire (apprendre à rédiger le bilan d'un texte, à l'écrit ou à l'oral),
    puis lit le bilan ; quand elle dit « tu dois pouvoir le reformuler toi-même », le bilan se brouille.
    Un bouton le fait réapparaître ou disparaître, autant de fois qu'on veut, pour s'entraîner à le redire. */
-const BO_INTRO = 'À partir de la lecture que tu viens de faire, tu vas apprendre à rédiger le bilan d\'un texte, à l\'écrit ou à l\'oral. Écoute bien ce bilan : les mots en jaune sont les mots de la lecture, ceux que tu dois réutiliser.';
+const BO_INTRO = 'À partir de la lecture que tu viens de faire, tu vas apprendre à rédiger le bilan d\'un texte, à l\'écrit ou à l\'oral. Écoute bien ce bilan : les mots en jaune sont les mots-clés de la lecture, ceux que tu dois réutiliser.';
 const BO_CONSIGNE = 'Ce bilan, tu dois pouvoir le reformuler toi-même, avec tes propres mots. Il disparaît : essaie de le redire à voix haute, ou de l\'écrire. Tu peux le faire réapparaître pour vérifier, puis le cacher de nouveau.';
 function boCache(oui) {
   const b = document.querySelector('#tx-bilan .tx-bilan-texte'), bt = $('tx-bilan-cache');
@@ -6442,12 +6453,12 @@ function boPageBilan() {
   el.innerHTML = `${boGalerie(boImages(T, 0, 2))}
     <h2 class="tx-bilan-h">📋 Le bilan du texte</h2>
     <p class="tx-bilan-intro">À partir de la lecture que tu viens de faire, tu vas apprendre à <strong>rédiger le bilan d'un texte</strong>, à l'écrit ou à l'oral.
-      Les <span class="tx-jaune">mots en jaune</span> sont les mots de la lecture, ceux que tu dois réutiliser.</p>
+      Les <span class="tx-jaune">mots en jaune</span> sont les mots-clés de la lecture, ceux que tu dois réutiliser.</p>
     <p class="tx-bilan-texte">${T.bilan}</p>
     <div class="tx-bilan-boutons tx-centre">
       <button type="button" class="secondary-button" id="tx-bilan-ecoute">${boVoix() ? '🔊 Réécouter le bilan' : '📖 Relis le bilan'}</button>
       <button type="button" class="secondary-button" id="tx-bilan-cache">🙈 Faire disparaître le bilan</button></div>
-    <p class="tx-bilan-consigne">💬 <strong>Ce bilan, tu dois pouvoir le reformuler toi-même</strong>, avec tes propres mots, en réutilisant les mots en jaune.
+    <p class="tx-bilan-consigne">💬 <strong>Ce bilan, tu dois pouvoir le reformuler toi-même</strong>, avec tes propres mots, en réutilisant les mots-clés en jaune.
       Fais-le disparaître, redis-le à voix haute (ou écris-le) en commençant par « Je vais vous présenter ce texte : … », puis fais-le réapparaître pour vérifier. Recommence jusqu'à le savoir.</p>
     <div class="tx-bilan-boutons tx-centre"><button type="button" class="primary-button tx-gros" id="tx-score">Voir mon score ➜</button></div>`;
   $('tx-bilan-ecoute').addEventListener('click', () => { BO.jeton += 1; boCache(false); lxDis(T.bilan); });
