@@ -1,5 +1,5 @@
 /* ============================================================
-   MNEMOTEXTES v6 — feuille de style
+   MNEMOTEXTES v7 — feuille de style
    Reprend l'interface de Mnemart (ambiance de base « Salon Renoir » : beige / bronze),
    bandeau fixe en haut, mosaïque floutée à l'accueil, grille de jeu en deux colonnes.
    ============================================================ */
@@ -1440,7 +1440,7 @@ body.to-ouvert { overflow:hidden; }
 /* la marge : la question, l'illustration, l'explication */
 #nat-instruction.tx-marge-q { font:700 clamp(1.08rem,1.6vw,1.35rem)/1.35 Georgia,"Times New Roman",serif; color:#2b2219; text-align:left; margin-bottom:10px; }
 .tx-illu.tx-illu-marge { float:none; width:100%; margin:0 0 10px; }
-.tx-illu.tx-illu-marge img { max-height:190px; }
+.tx-illu.tx-illu-marge img { max-height:300px; width:100%; object-fit:contain; }
 .tx-explic { margin:12px 0 4px; padding:10px 12px; background:#fbf3df; border-left:4px solid #c9a24a; border-radius:4px; font-size:1rem; line-height:1.45; color:#2b2219; text-align:left; }
 .tx-explic strong { color:#8a4b12; }
 /* le bilan du texte, sur la page des résultats */
@@ -1467,3 +1467,24 @@ body.to-ouvert { overflow:hidden; }
 .tx-suite-resume { margin:0 0 8px; }
 .tx-suite-titre { margin:6px 0 4px; font-weight:700; }
 @media (max-width:640px) { .sentence-card.tx-plein { min-height:0; padding:10px 6px 54px; } .tx-n { flex-basis:2em; padding-right:.5em; } }
+
+/* ===== MNEMOTEXTES v7 : la page du bilan en trois étapes, plus d'images ===== */
+#results-panel.tx-mode { max-width:980px; }
+#results-panel.tx-mode > :not(#tx-bilan) { display:none !important; }
+.tx-bilan-h { text-align:center; margin:10px 0 8px; font-size:1.5rem; }
+.tx-bilan-intro { font-size:1.08rem; line-height:1.5; }
+.tx-jaune { background:#22352b; color:#ffe066; font-weight:700; padding:0 6px; border-radius:4px; }
+.tx-galerie { display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin:0 0 6px; }
+.tx-galerie .tx-illu-page { flex:1 1 260px; max-width:440px; margin:0; }
+.tx-illu-page img { width:100%; max-height:320px; object-fit:contain; background:#f3ead6; border-radius:6px; box-shadow:0 2px 8px rgba(0,0,0,.18); }
+.tx-illu-page figcaption, .tx-illu-suite figcaption { font-size:.8rem; font-style:italic; color:#6b5c48; text-align:center; margin-top:4px; }
+.tx-gros { font-size:1.2rem; padding:14px 28px; }
+.tx-centre { justify-content:center; }
+.tx-lien { background:none; border:0; color:#8a6a45; text-decoration:underline; cursor:pointer; font-size:.9rem; }
+.tx-passer { text-align:right; margin:16px 0 0; }
+.tx-bilan .tx-bilan-texte { font-size:1.18rem; }
+.tx-suite-bloc { overflow:hidden; margin:0 0 14px; }
+.tx-illu-suite { float:right; width:42%; margin:0 0 8px 16px; }
+.tx-illu-suite img { width:100%; max-height:280px; object-fit:contain; border-radius:6px; }
+.tx-suite-resume { font-size:1.08rem; line-height:1.5; }
+@media (max-width:640px) { .tx-illu-suite { float:none; width:100%; margin:0 0 8px; } }

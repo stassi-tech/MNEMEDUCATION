@@ -1,4 +1,4 @@
-/* MNEMOTEXTES v6 — app.js (assemblé) */
+/* MNEMOTEXTES v7 — app.js (assemblé) */
 /* ============================================================
    MNEMOTEXTES — programme de l'application
    Lire, écrire et dire des textes, du CE1 à la 3e (8 déc. 2026, projet de Stéphane).
@@ -27,8 +27,12 @@
         lignes numérotées, la question dans la marge ; une question pour citer une ligne ; « Quels mots montrent que ce
         texte fait partie du genre des contes ? » ; à la fin, un bilan (notions en jaune), la présentation orale
         enregistrée et comparée au bilan, et la suite du texte.
+   v7 : le texte remplit tout le tableau noir (la largeur des lignes s'adapte à l'écran) ; la première question porte
+        toujours sur le narrateur ; la citation à relever est une expression courte, liée à la question qui suit ;
+        plusieurs images par texte ; après les questions, une page « Composer un bilan » (écouter deux fois, puis
+        « Fais ton propre bilan »), puis « Veux-tu connaître la fin de cette histoire ? », puis le score.
 */
-const APP_VERSION = 'v6';
+const APP_VERSION = 'v7';
 
 
 const $ = (id) => document.getElementById(id);
@@ -425,8 +429,8 @@ function lisibleParLaVoix(t) {
     .replace(/[\s\S]*/, (x) => (typeof formulesEnMots === 'function' ? formulesEnMots(x) : x))   /* v25 : ni « plus » ni « égale » */
     .replace(/\s+\/\s+/g, ', ');
 }
-function speak(text, prefer, style = 'good', enchaine = false, auDebut = null) {
-  if (!volumeLevel || !('speechSynthesis' in window)) return;
+function speak(text, prefer, style = 'good', enchaine = false, auDebut = null, aLaFin = null) {
+  if (!volumeLevel || !('speechSynthesis' in window)) { if (aLaFin) aLaFin(); return; }
   if (!enchaine) speechSynthesis.cancel();   /* enchaine = true : se dit après la phrase en cours, sans la couper */
   const v = pickFrenchVoice(prefer);
   const u = new SpeechSynthesisUtterance(fixPronunciation(lisibleParLaVoix(text), v).replace(/…/g, ', '));
@@ -436,6 +440,7 @@ function speak(text, prefer, style = 'good', enchaine = false, auDebut = null) {
   u.volume = volumeLevel / 5;
   u.rate = st.rate;
   u.pitch = st.pitch;
+  if (aLaFin) { u.onend = aLaFin; u.onerror = aLaFin; }   /* MNEMOTEXTES v7 : savoir quand la voix a fini (le bilan écouté deux fois) */
   if (auDebut) u.onstart = auDebut;   /* v13 : pour faire apparaître une flèche au moment où la voix arrive à ce morceau */
   speechSynthesis.speak(u);
 }
@@ -2448,18 +2453,207 @@ function questionsEcriture(e) {
   const T = lxChoisit(e.niv, e.lecture, 'ecrit');
   LX_TEXTE = T;
   e.titreComplet = `${(e.titreBase || (e.titreBase = e.titreComplet || e.titre))} — modèle : « ${lxPropre(T.titre)} »`;
+  lxChoisitLargeur(T, e.niv);
   const bloc = lxBloc(T, e.niv), illu = lxIllu(T), I = lxIndex(T, e.niv);
   const imiter = (T.imiter && T.imiter.length ? T.imiter : IMITER[lxId(T)] || []).map((x) => ({ ...lxQuestionMarge(T, e.niv, bloc, illu, I, x), notion: 'Écrire à la manière du modèle' }));
   const auto = [lxOrdre(T), T.bd ? null : T.vers && !T.theatre ? lxRime(T) : (!T.theatre ? lxLien(T) : null), lxOrdre(T)].filter(Boolean).map((q) => lxVersMarge(q, illu));
   /* l'ordre : d'abord imiter (avec le modèle sous les yeux), puis les exercices sur des passages, puis le second « imiter » */
   const L = [imiter[0], auto[0], auto[1], imiter[1], auto[2], imiter[2]].filter(Boolean);
   const vus = new Set(); const Q = L.filter((q) => { const k = q.enonce + q.bonne; if (vus.has(k)) return false; vus.add(k); return true; });
+  Q.forEach((q, k) => { if (q.marge) q.illu = lxIllu(T, k); });
   if (Q[0]) {
     if (!Q[0].enonce.includes('tx-lecture')) Q[0].enonce = `${bloc}${Q[0].enonce}`;
     Q[0].voix = `Voici le modèle. ${lxPropre(T.titre)}. ${lxVoix(T)}. Première question : ${Q[0].marge || Q[0].voix}`;
   }
   return Q;
 }
+/* ============================================================
+   MNEMOTEXTES v7 — LA PREMIÈRE QUESTION PORTE TOUJOURS SUR LE NARRATEUR (demande de Stéphane)
+   Qui raconte ? un personnage (qui dit « je »), ou l'écrivain lui-même (qui raconte avec « il »).
+   Au théâtre, personne ne raconte : les personnages parlent. Dans une lettre, c'est celui qui l'écrit.
+   [question, bonne réponse, [deux réponses fausses], explication]
+   ============================================================ */
+const NQ = { recit: 'Qui raconte cette histoire ?', fable: 'Qui raconte cette fable ?', poeme: 'Qui parle dans ce poème ?', lettre: 'Qui écrit cette lettre ?',
+  bd: 'Qui raconte l\'histoire, sous les images ?', doc: 'Qui nous donne ces informations ?' };
+const nFable = (a, b) => [NQ.fable, 'le fabuliste, Jean de La Fontaine', [`${a}, qui dit « je »`, b],
+  `Ce n'est pas un des animaux : c'est <strong>La Fontaine</strong> qui raconte, avec « il » et « elle ». Les animaux, eux, ne parlent que dans leurs répliques.`];
+const nHugo = [NQ.lettre, 'Victor Hugo, qui écrit à sa fille Léopoldine', ['Léopoldine, qui écrit à son père', 'un personnage inventé par Hugo'],
+  'C\'est une vraie lettre : en voyage, <strong>Victor Hugo</strong> écrit à sa fille. Celui qui dit « je », c\'est l\'écrivain lui-même.'];
+const nRabier = (faux) => [NQ.bd, 'l\'auteur, Benjamin Rabier, dans les légendes', faux,
+  'Les légendes parlent des personnages avec « il », et s\'adressent même au lecteur : c\'est <strong>l\'auteur</strong> qui raconte, de l\'extérieur.'];
+const NARRATEUR = {
+  /* 4e – 3e */
+  'Le Horla (le début)': [NQ.recit, 'le personnage principal, qui dit « je » dans son journal', ['Guy de Maupassant, qui raconte sa propre vie', 'un narrateur extérieur, qui dit « il »'],
+    'Le texte commence par une date, « 8 mai » : c\'est un <strong>journal</strong>, et le personnage dit « je ». Ce n\'est pas Maupassant : c\'est un personnage qu\'il a inventé.'],
+  'Germinal (le début)': [NQ.recit, 'l\'écrivain, Émile Zola, qui raconte avec « il »', ['l\'homme qui marche, qui dit « je »', 'un mineur de la fosse'],
+    'Le narrateur ne dit pas « je » : il raconte de l\'extérieur ce que fait « un homme ». C\'est l\'écrivain, <strong>Zola</strong>, qui raconte.'],
+  parure: [NQ.recit, 'l\'écrivain, Guy de Maupassant, qui raconte avec « elle »', ['Mathilde, l\'héroïne, qui dit « je »', 'le mari de Mathilde'],
+    'Le narrateur parle de l\'héroïne avec « elle » : ce n\'est pas un personnage. C\'est l\'écrivain, <strong>Maupassant</strong>, qui raconte.'],
+  'Le Dormeur du val': [NQ.poeme, 'le poète, Arthur Rimbaud, qui décrit ce qu\'il voit', ['le soldat endormi', 'la rivière'],
+    'Le soldat ne parle pas : c\'est le <strong>poète</strong> qui le regarde et le décrit, jusqu\'au dernier vers.'],
+  "L'Albatros": [NQ.poeme, 'le poète, Charles Baudelaire, qui raconte une scène de bateau', ['l\'albatros lui-même', 'un marin de l\'équipage'],
+    'Le poème parle des marins avec « les hommes d\'équipage », « ils » : c\'est le <strong>poète</strong> qui raconte, puis qui se compare à l\'albatros.'],
+  'Le Pont Mirabeau (le début)': [NQ.poeme, 'le poète, qui dit « je » et se souvient d\'un amour', ['la Seine', 'le pont Mirabeau'],
+    '« Faut-il qu\'il <strong>m\'</strong>en souvienne » : le <strong>poète</strong> parle à la première personne de son amour passé.'],
+  persanes: [NQ.lettre, 'Rica, un voyageur persan inventé par Montesquieu', ['Montesquieu lui-même, en son nom', 'un habitant de Paris'],
+    '« Rica à Ibben » : la lettre est écrite par un <strong>personnage</strong>. Montesquieu invente des Persans qui regardent les Français avec étonnement.'],
+  jaccuse: [NQ.lettre, 'Émile Zola lui-même, qui dit « j\'accuse »', ['un personnage de roman inventé par Zola', 'le président de la République'],
+    'C\'est une vraie lettre, publiée dans un journal : <strong>Zola</strong> parle en son nom et répète « J\'accuse ».'],
+  jabot: [NQ.bd, 'l\'auteur, Rodolphe Töpffer, dans les légendes', ['Monsieur Jabot, qui dit « je »', 'la dame avec qui il danse'],
+    'Les légendes disent « Mr Jabot glisse » : c\'est <strong>l\'auteur</strong> qui raconte, de l\'extérieur.'],
+  misere: ['Qui parle dans ce texte ?', 'Victor Hugo lui-même, devant les députés', ['un personnage de roman', 'un pauvre de Paris'],
+    '« Je ne suis pas, messieurs… » : c\'est un <strong>discours</strong>. Victor Hugo parle en son nom, à l\'Assemblée.'],
+  baudelaire: ['Qui donne son avis dans ce texte ?', 'Charles Baudelaire lui-même, qui juge les peintres', ['un peintre de 1859', 'un personnage inventé'],
+    'Baudelaire écrit ici en <strong>critique d\'art</strong> : c\'est lui qui donne son avis, en son nom.'],
+  /* 6e – 5e */
+  "L'Odyssée (le début)": [NQ.recit, 'le poète, Homère, qui demande à la Muse de l\'aider', ['Ulysse, qui dit « je »', 'la déesse Athéna'],
+    '« Dis-moi, Muse » : le <strong>poète</strong> s\'adresse à la Muse pour qu\'elle l\'aide à raconter ; il parle d\'Ulysse avec « il ».'],
+  cyclope: [NQ.recit, 'Ulysse lui-même, qui dit « je »', ['Homère, avec « il »', 'le Cyclope'],
+    'Dans ce chant, Ulysse raconte lui-même ses aventures : le narrateur dit « je » et « mes compagnons ». C\'est un <strong>personnage</strong> qui raconte.'],
+  renart: [NQ.recit, 'l\'écrivain, Paulin Paris, qui raconte avec « il »', ['Renart, qui dit « je »', 'Isengrin, le loup'],
+    'Le narrateur parle de Renart avec « il » : ce n\'est pas un personnage. C\'est <strong>l\'écrivain</strong> qui raconte.'],
+  "Demain, dès l'aube": [NQ.poeme, 'le poète, Victor Hugo, qui dit « je »', ['sa fille Léopoldine', 'un promeneur inconnu'],
+    '« <strong>Je</strong> partirai » : c\'est le poète qui parle, et il s\'adresse à sa fille morte, « tu ».'],
+  'Mignonne, allons voir si la rose': [NQ.poeme, 'le poète, qui parle à une jeune fille', ['la rose', 'la jeune fille'],
+    '« Mignonne, allons voir » : le <strong>poète</strong>, Ronsard, s\'adresse à une jeune fille qu\'il aime.'],
+  "Chanson d'automne": [NQ.poeme, 'le poète, Paul Verlaine, qui dit « mon cœur »', ['les violons', 'l\'automne'],
+    '« Blessent <strong>mon</strong> cœur » : c\'est le <strong>poète</strong> qui parle de sa tristesse.'],
+  sevigne: [NQ.lettre, 'Madame de Sévigné elle-même, qui écrit à un cousin', ['un personnage inventé', 'monsieur de Coulanges'],
+    'C\'est une vraie lettre : <strong>Madame de Sévigné</strong> dit « je » et écrit à monsieur de Coulanges, qui la recevra.'],
+  'hugo-marseille': nHugo,
+  finfinet: nRabier(['Monsieur Finfinet, qui dit « je »', 'un des lapins']),
+  olympie: [NQ.doc, 'l\'auteur, Pierre de Coubertin, qui explique', ['un athlète grec de l\'Antiquité', 'un personnage de légende'],
+    'C\'est un <strong>article</strong> : Pierre de Coubertin, qui a fait renaître les Jeux olympiques, explique ce qu\'était Olympie.'],
+  notredame: [NQ.doc, 'l\'écrivain, Victor Hugo, qui décrit la cathédrale', ['Quasimodo, le sonneur de cloches', 'un architecte du Moyen Âge'],
+    'Dans son roman, <strong>Victor Hugo</strong> s\'arrête pour décrire lui-même la cathédrale et donner son avis.'],
+  carcassonne: [NQ.doc, 'l\'architecte Viollet-le-Duc, qui l\'a étudiée', ['un chevalier du Moyen Âge', 'un habitant de la Cité'],
+    '<strong>Viollet-le-Duc</strong> a restauré la Cité : il explique, en savant, comment elle était défendue.'],
+  /* CE1 – CE2 */
+  chatbotte: [NQ.recit, 'l\'écrivain, Charles Perrault, qui raconte avec « il »', ['le Chat botté, qui dit « je »', 'le plus jeune fils du meunier'],
+    'Le narrateur dit « le meunier », « le Chat » : il n\'est pas dans l\'histoire. C\'est <strong>Perrault</strong> qui raconte ; les personnages, eux, parlent entre guillemets : « Mes frères… ».'],
+  'Le Corbeau et le Renard': nFable('le Corbeau', 'le Renard'),
+  'La Cigale et la Fourmi': nFable('la Cigale', 'la Fourmi'),
+  'La Grenouille qui se veut faire aussi grosse que le Bœuf': nFable('la Grenouille', 'le Bœuf'),
+  sophie: [NQ.lettre, 'la comtesse de Ségur, qui écrit à sa petite-fille', ['Sophie, l\'héroïne du livre', 'Élisabeth, la petite-fille'],
+    'Au début du livre, <strong>la comtesse de Ségur</strong> écrit à sa petite-fille Élisabeth : « Chère enfant ». C\'est elle qui dit « je ».'],
+  'hugo-amiens': nHugo, 'hugo-treport': nHugo,
+  gourmands: nRabier(['Hurlu, le gamin puni', 'les deux gamins, qui disent « nous »']),
+  herisson: [NQ.doc, 'l\'écrivain, Jean-Henri Fabre, qui raconte avec « il »', ['l\'oncle Paul, qui dit « je »', 'le hérisson'],
+    'Le narrateur parle de « l\'oncle Paul » avec « il » : c\'est <strong>Fabre</strong>, le savant, qui raconte et nous instruit.'],
+  taupe: [NQ.doc, 'l\'oncle Paul, un personnage inventé par Jean-Henri Fabre', ['la taupe elle-même', 'un des enfants'],
+    'Fabre a inventé <strong>l\'oncle Paul</strong>, qui explique la nature à ses neveux : c\'est par sa voix que le savant nous instruit.'],
+  chauves: [NQ.doc, 'l\'oncle Paul, un personnage inventé par Jean-Henri Fabre', ['une chauve-souris, qui dit « je »', 'un des enfants'],
+    'Fabre a inventé <strong>l\'oncle Paul</strong>, qui répond aux questions de ses neveux : c\'est par sa voix que le savant nous instruit.'],
+  /* CM1 – CM2 */
+  'La Chèvre de monsieur Seguin (le début)': [NQ.recit, 'l\'écrivain, Alphonse Daudet, qui raconte avec « il »', ['Blanquette, la chèvre, qui dit « je »', 'monsieur Seguin'],
+    'Le narrateur parle de « monsieur Seguin » et de sa chèvre avec « il » et « elle » : c\'est <strong>Daudet</strong> qui raconte.'],
+  ilemyst: [NQ.recit, 'l\'écrivain, Jules Verne, qui raconte avec « ils »', ['Cyrus Smith, le chef des naufragés', 'le ballon'],
+    'Les naufragés parlent entre guillemets, mais le récit dit « ils » : c\'est <strong>Jules Verne</strong> qui raconte.'],
+  "Le Loup et l'Agneau (le début)": nFable('le Loup', 'l\'Agneau'),
+  'Le ciel est, par-dessus le toit': [NQ.poeme, 'le poète, qui regarde le ciel de sa fenêtre', ['l\'arbre', 'la cloche'],
+    'C\'est le <strong>poète</strong>, Verlaine, qui décrit ce qu\'il voit de sa fenêtre, puis se parle à lui-même : « Qu\'as-tu fait, ô toi que voilà ».'],
+  'Le Renard et la Cigogne (le début)': nFable('le Renard', 'la Cigogne'),
+  installation: [NQ.lettre, 'Alphonse Daudet, qui s\'installe dans son moulin', ['un lapin du moulin', 'le hibou'],
+    '« Il <strong>m\'</strong>a regardé » : c\'est <strong>Daudet</strong> qui dit « je » et raconte son arrivée au moulin.'],
+  'hugo-etaples': nHugo, 'hugo-juin': nHugo,
+  piege: nRabier(['le renard', 'l\'âne']),
+  cigalefabre: [NQ.doc, 'Jean-Henri Fabre, un savant qui a observé lui-même les cigales', ['la Cigale de la fable', 'Jean de La Fontaine'],
+    'C\'est <strong>Fabre</strong> qui parle : il a passé des années à observer les cigales, et il corrige la fable.'],
+  hirondelles: [NQ.doc, 'l\'auteur, Jean-Henri Fabre, qui nous explique', ['une hirondelle, qui dit « je »', 'un chasseur'],
+    'C\'est le savant, <strong>Fabre</strong>, qui explique comment vivent les hirondelles.'],
+};
+/* au théâtre : personne ne raconte, les personnages parlent (on cite les deux premiers) */
+function lxNarrateurTheatre(T) {
+  const noms = [...new Set([...T.texte.matchAll(/^([A-ZÀÂÉÈÊÎÔÛÇ' .-]+?)(?:,\s*<em>.*?<\/em>)?\.\s—\s/gm)].map((m) => m[1].trim()))]
+    .slice(0, 2).map((n) => n.toLowerCase().replace(/(^|[\s'-])\S/g, (c) => c.toUpperCase()));
+  return ['Qui raconte cette scène ?', 'personne : les personnages parlent eux-mêmes', [`l'auteur, ${lxSansBalises(T.source).split(',')[0]}, qui dit « je »`, 'un narrateur caché derrière le décor'],
+    `Au théâtre, il n'y a pas de narrateur : ce sont les <strong>personnages</strong> qui parlent${noms.length ? `, ici ${noms.join(' et ')}` : ''}. L'auteur écrit leurs répliques et les didascalies.`];
+}
+const LX_DEJA_NARRATEUR = /^(Qui raconte|Qui parle|Qui écrit|Le récit est raconté|Qui nous)/;
+function lxAvecNarrateur(T, genre) {
+  const Q = T.q || [];
+  const deja = Q.findIndex((x) => LX_DEJA_NARRATEUR.test(x[0]));
+  if (deja >= 0) return [Q[deja], ...Q.filter((x, i) => i !== deja)];   /* la question écrite avec le texte passe en premier */
+  const N = NARRATEUR[T.id] || (T.theatre || genre === 'theatre' ? lxNarrateurTheatre(T) : null);
+  if (!N) console.warn('MNEMOTEXTES : pas de question sur le narrateur pour', T.id);
+  return N ? [N, ...Q] : Q;
+}
+
+/* v7 : l'expression à faire relever, quand les explications n'en citent pas (sinon, elles suffisent) */
+const CITE = {
+  'Le Pont Mirabeau (le début)': ['coule la Seine', 'Le poème commence au bord du fleuve.'],
+  persanes: ['cent lorgnettes', 'Rica se sent observé de partout.'],
+  misere: ['supprimer la souffrance', 'Victor Hugo commence par dire ce qui est impossible.'],
+  "Chanson d'automne": ['vent mauvais', 'Le poète se compare à une feuille morte.'],
+  cyclope: ['une coupe de vin noir', 'Ulysse a une ruse : il fait boire le Cyclope.'],
+  jourdain: ['quarante ans', 'Monsieur Jourdain fait une découverte.'],
+  taupe: ['noire fourrure', 'L\'oncle Paul décrit la taupe.'],
+  medecin: ['faiseur de fagots', 'Sganarelle dit quel est son métier.'],
+};
+/* ============================================================
+   MNEMOTEXTES v7 — DES ILLUSTRATIONS EN PLUS (demande de Stéphane : « chaque page très illustrée »)
+   Toutes sur Wikimedia Commons, dans le domaine public. La première image du texte reste celle du corpus (img) ;
+   celles-ci changent à chaque question, puis illustrent le bilan et la fin de l'histoire.
+   [fichier, légende]
+   ============================================================ */
+const IMAGES = {
+  chatbotte: [['Walter Crane-Cat01.jpg', 'Le meunier, ses fils, l\'âne et le chat (Walter Crane, vers 1874)'], ['Walter Crane-Cat03.jpg', 'Le Chat offre un lapin au roi (Walter Crane)'],
+    ['Walter Crane-Cat04.jpg', 'Le marquis de Carabas se baigne dans la rivière (Walter Crane)'], ['Walter Crane-Cat05.jpg', 'Le Chat devant l\'ogre (Walter Crane)'],
+    ['Walter Crane-Cat06.jpg', 'Le mariage du marquis et de la princesse (Walter Crane)'], ['Maxfield Parrish - Puss-in-Boots (1913).jpg', 'Le Chat botté, par Maxfield Parrish (1913)'],
+    ['Le chat botté (1900) (14593392890).jpg', 'Le Chat botté dans un livre d\'images de 1900']],
+  claudine: [['Mary Cassatt - Childhood in a Garden - 1901.jpg', 'Une enfance au jardin (Mary Cassatt, 1901)'], ['Cassatt Mary Fillette au Grand Chapeau 1908.jpg', 'Fillette au grand chapeau (Mary Cassatt, 1908)']],
+  'Le Corbeau et le Renard': [['Grandville - Fables de La Fontaine - 01-02 . Le corbeau et le renard.jpg', 'Le Corbeau et le Renard, par Grandville (1838)']],
+  'La Cigale et la Fourmi': [['Avelot - Fables de La Fontaine - La cigale et la fourmi.jpg', 'La Cigale et la Fourmi, par Henri Avelot'], ['Fables de La Fontaine - Epinal - La Cigale et la Fourmi.jpg', 'La Cigale et la Fourmi, image d\'Épinal'],
+    ['Grandville - Fables de La Fontaine - 01-01 . La cigale et la fourmi.jpg', 'La Cigale et la Fourmi, par Grandville (1838)']],
+  'La Grenouille qui se veut faire aussi grosse que le Bœuf': [['Grandville - Fables de La Fontaine - 01-03 . La grenouille qui veut se faire aussi grosse que le bœuf.jpg', 'La Grenouille et le Bœuf, par Grandville (1838)']],
+  "Le Loup et l'Agneau (le début)": [['Gustave Moreau-Le Loup et l Agneau-Cat. 300.jpg', 'Le Loup et l\'Agneau, par Gustave Moreau']],
+  'Le Renard et la Cigogne (le début)': [['Jean-Baptiste Oudry - Renard et la cigogne (1747).jpg', 'Le Renard et la Cigogne, par Jean-Baptiste Oudry (1747)'], ['Grandville - Fables de La Fontaine - 01-18 . Le Renard et la Cigogne.jpg', 'Le Renard et la Cigogne, par Grandville (1838)']],
+  diner: [['Lait pur de la Vingeanne stérilisé - affiche - Steinlen - btv1b9012737n.jpg', 'Une fillette et ses chats, affiche de Steinlen (1894)'], ['Rabier - Fables de La Fontaine - La Querelle des Chiens et des Chats et celle des Chats et des Souris.jpg', 'Chiens et chats, par Benjamin Rabier']],
+  malade: [['Illustration pour Le Malade imaginaire - dessin - Maxime Dethomas - btv1b53267356x (1 of 2).jpg', 'Le Malade imaginaire, dessin de Maxime Dethomas'], ['Le fauteuil du Malade Imaginaire dans lequel Molière serait mort, Paris Musées 20231013094616.jpg', 'Le fauteuil où Molière jouait Argan']],
+  sophie: [['Ségur - Les Malheurs de Sophie 0031.jpg', 'Sophie, dessinée par Horace Castelli (1858)'], ['Ségur - Les Malheurs de Sophie 0103.jpg', 'Une page des Malheurs de Sophie (Castelli)'], ['Ségur - Les Malheurs de Sophie 0241.jpg', 'Sophie et sa maman (Castelli)']],
+  'hugo-amiens': [['Auguste de Chatillon - Léopoldine Hugo.jpg', 'Léopoldine Hugo enfant, peinte par Auguste de Châtillon'], ['Jules Victor Génisson - Interior da Catedral de Amiens - 1842.jpg', 'La cathédrale d\'Amiens, peinte par Génisson (1842)']],
+  'hugo-treport': [['Auguste de Chatillon - Léopoldine Hugo.jpg', 'Léopoldine Hugo enfant, peinte par Auguste de Châtillon'], ['Théodore Caruelle d’Aligny - Vue du Tréport - Fondation Custodia.jpg', 'Le Tréport, peint par Caruelle d\'Aligny'], ['Alexei Bogoliubov - Treport.jpg', 'Le Tréport, peint par Bogolioubov']],
+  'hugo-etaples': [['Auguste de Chatillon - Léopoldine Hugo.jpg', 'Léopoldine Hugo enfant, peinte par Auguste de Châtillon'], ['Boudin - Le port d\'Étaples.jpg', 'Le port d\'Étaples, peint par Eugène Boudin'], ['Charles-François Daubigny - Bateaux sur la côte à Étaples (1871).jpg', 'Bateaux à Étaples, par Daubigny (1871)']],
+  'hugo-juin': [['Auguste de Chatillon - Léopoldine Hugo.jpg', 'Léopoldine Hugo enfant, peinte par Auguste de Châtillon']],
+  'hugo-marseille': [['Auguste de Chatillon - Léopoldine Hugo.jpg', 'Léopoldine Hugo enfant, peinte par Auguste de Châtillon'], ['Marseille port c1825.jpg', 'Le port de Marseille, vers 1825'], ['L\'entrée du Vieux-Port vue des jardins du Pharo - Jean-Baptiste OLIVE.jpg', 'L\'entrée du Vieux-Port de Marseille (Jean-Baptiste Olive)']],
+  herisson: [['Hase und Igel (2).jpg', 'Le lièvre et le hérisson, un vieux conte illustré'], ['Hase und Igel (1).jpg', 'Le hérisson du conte du lièvre et du hérisson']],
+  taupe: [['Talpa vulgaris.jpg', 'La taupe, dans un livre d\'histoire naturelle']],
+  chauves: [['Brehm\'s Life of animals - a complete natural history for popular home instruction and for the use of schools (1895) (20412637135).jpg', 'Des chauves-souris, dans La Vie des animaux de Brehm (1895)']],
+  'La Chèvre de monsieur Seguin (le début)': [['Two mountain goats in a landscape - Rosa Bonheur.jpg', 'Deux chèvres dans la montagne, par Rosa Bonheur'], ['Chèvre de monsieur Seguin.jpg', 'Une chèvre blanche, comme Blanquette']],
+  ilemyst: [["'The Mysterious Island' by Jules Férat 005.jpg", 'L\'Île mystérieuse, gravure de Jules Férat'], ["'The Mysterious Island' by Jules Férat 006.jpg", 'Les naufragés (Jules Férat)'], ["'The Mysterious Island' by Jules Férat 008.jpg", 'Sur l\'île (Jules Férat)']],
+  'Le ciel est, par-dessus le toit': [['Eugène Carrière, Paul Verlaine (1890), oil on canvas, 149.8x 121.9 cm., Musée du Louvre, Paris.jpg', 'Paul Verlaine, peint par Eugène Carrière (1890)']],
+  medecin: [['Molière le Médecin malgré lui.jpg', 'Le Médecin malgré lui, une gravure ancienne']],
+  grammaire: [['La Grammaire de Labiche - acteurs.jpg', 'Les acteurs de La Grammaire, dessinés en 1867']],
+  perrichon: [['Horror und Delight-Turner-The Mer de Glace, Looking up to the Aiguille de Tacul DSC2115 (cropped).jpg', 'La mer de Glace, peinte par Turner']],
+  installation: [['Le moulin de Daudet (Fontvieille, 13).jpg', 'Le moulin de Daudet, à Fontvieille'], ['Moulin de Daudet.jpg', 'Le moulin, aujourd\'hui']],
+  cigalefabre: [['Cicada orni illustration.png', 'La cigale de Provence'], ['Cykada.jpg', 'Une cigale sur un tronc']],
+  hirondelles: [['GouldBirdsEuropeIIChimney Swallow.jpg', 'L\'hirondelle, peinte pour les Oiseaux d\'Europe de John Gould'], ['Histoire naturelle des oiseaux (1780) (14565354609).jpg', 'Des hirondelles, dans un livre de Buffon (1780)']],
+  "L'Odyssée (le début)": [['Giovanni Domenico Tiepolo - The Procession of the Trojan Horse in Troy - WGA22382.jpg', 'Le cheval de Troie entre dans la ville (Tiepolo, vers 1760)']],
+  cyclope: [['Turner - Ulysses deriding Polyphemus 1829.jpg', 'Ulysse s\'enfuit et se moque du Cyclope (Turner, 1829)']],
+  renart: [['ProcesDeRenart-BNF.jpg', 'Le procès de Renart, dans un manuscrit du Moyen Âge'], ['RenartPuisDet.jpg', 'Renart, dans un manuscrit du Moyen Âge'], ['Reineke Fuchs - Kaulbach (150110108).jpg', 'Renart le goupil, par Wilhelm von Kaulbach']],
+  "Demain, dès l'aube": [['Auguste de Chatillon - Léopoldine Hugo.jpg', 'Léopoldine Hugo enfant, peinte par Auguste de Châtillon'], ['Dessins de Victor Hugo 1863 (31010623).jpg', 'Un dessin de Victor Hugo']],
+  'Mignonne, allons voir si la rose': [['Bouquet of Roses with an Anenome by Pierre-Joseph Redouté.jpg', 'Des roses, peintes par Pierre-Joseph Redouté'], ['Elisa Emilie Lemire - A bouquet of Bourbon Roses.jpg', 'Un bouquet de roses (Élisa Lemire)']],
+  "Chanson d'automne": [['Pissarro - autumn-landscape-near-pontoise.jpg', 'Paysage d\'automne près de Pontoise (Camille Pissarro)'], ['Paysage à Louveciennes, automne.jpg', 'Louveciennes en automne (Camille Pissarro)']],
+  "L'Avare (acte IV, scène 7)": [['Avare.jpg', 'L\'Avare, une gravure ancienne']],
+  jourdain: [['Illustration pour Le Bourgeois gentilhomme - portrait du Maître à danser - dessin - Maxime Dethomas - btv1b53267357c (1 of 2).jpg', 'Le maître à danser de monsieur Jourdain (Maxime Dethomas)']],
+  sevigne: [['Jean Petitot - Madame de Sévigné - Louvre.png', 'Madame de Sévigné, par Jean Petitot'], ['Marquise de Sévigné Gallica.jpg', 'Madame de Sévigné, une gravure ancienne']],
+  olympie: [['Reconstruction drawing of the Temple of Zeus, Olympia, Greece, Victor Laloux, 1883.jpg', 'Le temple de Zeus à Olympie, tel qu\'on l\'imaginait en 1883 (Victor Laloux)'], ['Reconstruction drawing of the Temple of Zeus, Olympia, Greece (01).jpg', 'La façade du temple de Zeus (Victor Laloux)']],
+  notredame: [['Maximilien Luce Notre-Dame de Paris 1900.jpg', 'Notre-Dame de Paris, par Maximilien Luce (1900)'], ['Notre Dame, Paris by David Roberts, RA.jpg', 'La façade de Notre-Dame, par David Roberts']],
+  carcassonne: [['Beaux-Arts de Carcassonne - La Cité de Carcassonne - Emile Roumens.jpg', 'La Cité de Carcassonne, peinte par Émile Roumens'], ['André Blondel - Cité de Carcassonne.jpg', 'La Cité de Carcassonne, par André Blondel']],
+  'Le Horla (le début)': [['Le Horla - J\'allume une bougie. Je suis seul.jpg', '« J\'allume une bougie. Je suis seul. » (édition de 1908)'], ['Guy de Maupassant le Horla-edition1908.jpg', 'Le Horla, une édition de 1908']],
+  'Germinal (le début)': [['The mining village illustration from Germinal by Emile Zola（Drawing by Jules Férat）.jpg', 'Le coron, le village des mineurs (Jules Férat)'], ['Front cover illustration of Germinal by Emile Zola（Drawing by Jules Férat）.jpg', 'Germinal, couverture dessinée par Jules Férat']],
+  parure: [['La Parure - Gil Blas.jpg', 'La Parure, dans le journal Gil Blas']],
+  'Le Dormeur du val': [['Photo manuscrit Le dormeur du Val.JPG', 'Le Dormeur du val, écrit de la main de Rimbaud']],
+  "L'Albatros": [['The birds of America (Pl. 454) (8594217119).jpg', 'Un albatros, peint par Audubon']],
+  'Le Pont Mirabeau (le début)': [['Pont Mirabeau, Paris 16e.jpg', 'Le pont Mirabeau, à Paris']],
+  cid: [['Massenet - Le Cid - Scene - The Victrola book of the opera.jpg', 'Une scène du Cid']],
+  ruyblas: [['Ruy Blas Ruy Blas, Don Salluste et la Reine, 2017.0.1945.2.jpg', 'Ruy Blas, don Salluste et la reine'], ['8. Ruy Blas, acte III, scène III Ruy Blas s\'agenouillant devant la reine, 2013.7.1h.jpg', 'Ruy Blas à genoux devant la reine']],
+  cyrano: [['Benoît-Constant Coquelin dressed as Cyrano de Bergerac.jpg', 'Coquelin, le premier Cyrano (1897)'], ['M. Coquelin aîné. Porte Saint-Martin. Cyrano de Bergerac - btv1b53215826b.jpg', 'Coquelin dans le rôle de Cyrano']],
+  persanes: [['Print, Gazette du Bon Ton (Journal of Good Taste), Vol. 2, No. 10, La Dernière Lettre Persane (The Last Persian Letter), Plate 73, 1920 (CH 18614935).jpg', '« La dernière lettre persane », Gazette du Bon Ton (1920)']],
+  jaccuse: [['L\'aurore. Deuxième année. Numéro 87. Jeudi 13 janvier 1898. J\'accuse. Paris Musées 20231001210027.jpg', 'Le journal L\'Aurore du 13 janvier 1898']],
+  misere: [['Victor Hugo Né à Besançon en 1804 Membre de l\'Assemblée législative (1849) - estampe - btv1b53014108v.jpg', 'Victor Hugo, député en 1849']],
+  baudelaire: [['Gustave Courbet - Portrait of Baudelaire - WGA05490.jpg', 'Charles Baudelaire, peint par Gustave Courbet']],
+};
 /* ============================================================
    MNEMOTEXTES v6 — LE CORPUS : uniquement des textes d'auteurs, dans le domaine public (demande de Stéphane, 8 déc. 2026)
    Six sortes de textes : récits, poèmes, théâtre, lettres, bandes dessinées, documentaires.
@@ -2478,7 +2672,7 @@ const CORPUS = {
   /* ====================================== CE1 – CE2 ====================================== */
   ce: {
     recit: [
-      { id: 'chatbotte', titre: 'Le Chat botté (le début)', source: 'Charles Perrault, <em>Contes</em>, 1697', img: 'Walter Crane-Cat02.jpg', leg: 'Le Chat botté, illustré par Walter Crane (vers 1874)',
+      { id: 'chatbotte', cite: ['pauvre lot', 'Le plus jeune fils n\'est pas content de sa part d\'héritage.', 'Pourquoi le plus jeune'], titre: 'Le Chat botté (le début)', source: 'Charles Perrault, <em>Contes</em>, 1697', img: 'Walter Crane-Cat02.jpg', leg: 'Le Chat botté, illustré par Walter Crane (vers 1874)',
         texte: `Un meunier ne laissa pour tous biens, à trois enfants qu'il avait, que son moulin, son âne et son chat. Les partages furent bientôt faits. L'aîné eut le moulin, le second eut l'âne, et le plus jeune n'eut que le chat.
 Ce dernier ne pouvait se consoler d'avoir un si pauvre lot : « Mes frères, disait-il, pourront gagner leur vie honnêtement en se mettant ensemble ; pour moi, lorsque j'aurai mangé mon chat, et que je me serai fait un manchon de sa peau, il faudra que je meure de faim. »
 Le Chat, qui entendait ce discours, mais qui n'en fit pas semblant, lui dit d'un air posé et sérieux : « Ne vous affligez point, mon maître ; vous n'avez qu'à me donner un sac et me faire faire une paire de bottes pour aller dans les broussailles, et vous verrez que vous n'êtes pas si mal partagé que vous croyez. »`,
@@ -3371,7 +3565,8 @@ function lxGenreQuestions(Q) {
 
 /* LECTURES : les textes de chaque pavé, prêts à l'emploi */
 const LECTURES = Object.fromEntries(Object.entries(CORPUS).map(([niv, G]) => [niv,
-  Object.fromEntries(Object.entries(G).map(([g, L]) => [g, L.map((E) => lxResout(E, niv)).filter(Boolean)]))]));
+  Object.fromEntries(Object.entries(G).map(([g, L]) => [g, L.map((E) => lxResout(E, niv)).filter(Boolean)
+    .map((T) => ({ ...T, q: lxAvecNarrateur(T, g) }))]))]));   /* v7 : la première question porte sur le narrateur */
 /* ============================================================
    MNEMOTEXTES v6 — LIRE UN TEXTE COMME AU COLLÈGE (demande de Stéphane, 8 déc. 2026)
    - Le texte occupe tout le tableau noir, ses lignes sont numérotées (pour apprendre à citer : « … » (ligne 4)).
@@ -3418,8 +3613,8 @@ function lxCoupe(html, W, retrait = 0) {
 
 /* les lignes du texte : [{ html, type, n, plain }] — type : par (prose), vers, perso, didasc, blanc */
 function lxLignes(T, niv) {
-  if (T._lignes && T._lignesNiv === niv) return T._lignes;
-  const W = LX_LARGEUR[niv] || 60, out = [];
+  const W = T._W || LX_LARGEUR[niv] || 60, out = [];
+  if (T._lignes && T._lignesW === W) return T._lignes;
   const ajoute = (html, type) => out.push({ html, type });
   T.texte.split('\n').forEach((l) => {
     if (!l.trim()) { ajoute('', 'blanc'); return; }
@@ -3444,15 +3639,43 @@ function lxLignes(T, niv) {
   });
   let n = 0;
   out.forEach((L) => { if (L.type !== 'blanc') { n += 1; L.n = n; } L.plain = lxSansBalises(L.html); });
-  T._lignes = out; T._lignesNiv = niv;
+  T._lignes = out; T._lignesW = W;
   return out;
+}
+
+/* v7 : la largeur des lignes est choisie pour que le texte remplisse TOUT le tableau noir (les lettres les plus grandes
+   possible, en largeur comme en hauteur). Elle est fixée au début de la partie : les numéros de ligne ne bougent plus. */
+function lxChoisitLargeur(T, niv) {
+  T._W = null; T._lignes = null;
+  if (T.bd || window.innerWidth < 700) return;
+  const card = document.getElementById('nat-sentence-card');
+  const larg = (card && card.offsetWidth > 300 ? card.offsetWidth : Math.min(window.innerWidth - 40, 1510) - 390) - 60;
+  const haut = Math.max(320, window.innerHeight - 310);
+  const ctx = document.createElement('canvas').getContext('2d');
+  ctx.font = '100px Georgia, "Times New Roman", serif';
+  let best = null;
+  for (let W = 30; W <= 140; W += 2) {
+    T._W = W; T._lignes = null;
+    const L = lxLignes(T, niv);
+    const em = Math.max(...L.map((l) => ctx.measureText(l.plain).width / 100 + (l.type === 'alinea' || (T.theatre && l.type === 'vers') ? 1.6 : 0)));
+    const nb = L.filter((l) => l.n).length, bl = L.length - nb;
+    const f = Math.min(larg / (em + 2.6), haut / (nb * 1.42 + bl * 0.6), 40);
+    if (!best || f > best.f + 0.05) best = { W, f };
+    if (T.vers && !T.theatre) break;   /* un poème : la largeur ne change rien, un vers n'est jamais coupé */
+  }
+  T._W = best.W; T._lignes = null;
 }
 
 /* ---------- l'illustration, dans la marge ---------- */
 const lxImg = (f, w) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f)}?width=${w}`;
-function lxIllu(T) {
-  if (!T.img || T.bd) return '';
-  return `<figure class="tx-illu tx-illu-marge"><img src="${lxImg(T.img, 480)}" alt="" loading="lazy" onerror="this.closest('figure').remove()" /><figcaption>${T.leg || ''}</figcaption></figure>`;
+/* v7 : plusieurs images par texte ; elles changent d'une question à l'autre */
+const lxImages = (T) => [...(T.img && !T.bd ? [[T.img, T.leg || '']] : []), ...(IMAGES[T.id] || [])];
+function lxFigure([f, leg], w = 520, cls = 'tx-illu tx-illu-marge') {
+  return `<figure class="${cls}"><img src="${lxImg(f, w)}" alt="" loading="lazy" onerror="this.closest('figure').remove()" /><figcaption>${leg}</figcaption></figure>`;
+}
+function lxIllu(T, k = 0) {
+  const I = lxImages(T);
+  return I.length ? lxFigure(I[k % I.length]) : '';
 }
 
 /* ---------- le texte sur le tableau ---------- */
@@ -3481,11 +3704,11 @@ function lxVoix(T) {
   }).join(' ');
 }
 /* une longue lecture : phrase par phrase, à la suite (certains navigateurs coupent les très longues phrases) */
-function lxDis(texte, voix = 'femme', apres = false) {
-  if (!volumeLevel || !('speechSynthesis' in window)) return;
+function lxDis(texte, voix = 'femme', apres = false, fin = null) {
+  if (!volumeLevel || !('speechSynthesis' in window)) { if (fin) fin(); return; }
   if (!apres) speechSynthesis.cancel();   /* apres = true : après ce que dit déjà la voix (le sorcier) */
-  const morceaux = lxSansBalises(texte).match(/[^.!?…]+[.!?…]+[»"]?\s*|[^.!?…]+$/g) || [texte];
-  morceaux.forEach((m) => { if (m.trim()) speak(m.trim(), voix, 'phrase', true); });
+  const morceaux = (lxSansBalises(texte).match(/[^.!?…]+[.!?…]+[»"]?\s*|[^.!?…]+$/g) || [texte]).filter((m) => m.trim());
+  morceaux.forEach((m, i) => speak(m.trim(), voix, 'phrase', true, null, i === morceaux.length - 1 ? fin : null));   /* fin : quand tout est lu */
 }
 let LX_TEXTE = null;
 function lxEcoute() { if (LX_TEXTE) lxDis(`${lxSansBalises(LX_TEXTE.titre)}. ${lxVoix(LX_TEXTE)}`); }
@@ -3501,9 +3724,10 @@ function lxIndex(T, niv) {
 }
 function lxOu(I, citation) {
   const c = lxNorm(citation);
-  if (c.split(' ').length < 2) return null;
-  const k = I.joint.indexOf(c);
-  if (k < 0 || I.joint.indexOf(c, k + 1) >= 0) return null;   /* introuvable, ou présent deux fois */
+  if (c.split(' ').length < 2 && c.length < 5) return null;
+  const J = ` ${I.joint}`, k0 = J.indexOf(` ${c} `);
+  if (k0 < 0 || J.indexOf(` ${c} `, k0 + 1) >= 0) return null;   /* introuvable, ou présent deux fois (mots entiers) */
+  const k = k0;
   const ligne = (pos) => { let n = null; for (const [d, m] of I.debuts) { if (d <= pos) n = m; else break; } return n; };
   return [ligne(k), ligne(k + c.length - 1)];
 }
@@ -3516,25 +3740,36 @@ function lxAjouteLignes(ex, I, bd) {
     return `${tout} (${o[0] === o[1] ? `${mot} ${o[0]}` : `${mot}s ${o[0]} et ${o[1]}`})`;
   });
 }
-/* la question de citation : « À quelle ligne peut-on lire : … ? » */
-function lxQuestionLigne(T, niv) {
+/* v7 : la question de citation forme un tout avec les autres : on fait relever une expression courte que la question
+   suivante commente (« pauvre lot », dans Le Chat botté). On la prend dans les citations des explications, ou dans T.cite. */
+function lxCitation(T, niv, Q) {
   const I = lxIndex(T, niv), bd = !!T.bd, max = I.unites.length;
-  if (max < 4) return null;
-  const candidates = I.unites.filter((u) => lxNorm(u.plain).split(' ').length >= (T.vers ? 3 : 5) && u.n > 1);
-  for (let essai = 0; essai < 20 && candidates.length; essai += 1) {
-    const u = pick(candidates);
-    const mots = lxSansBalises(u.plain).replace(/ \/ /g, ' ').replace(/[ ]/g, ' ').trim().split(/\s+/);
-    const n = Math.min(mots.length, rnd(T.vers ? 3 : 4, 7)), d = rnd(0, mots.length - n);
-    const frag = mots.slice(d, d + n).join(' ').replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
-    const o = lxOu(I, frag);
-    if (!o || o[0] !== u.n) continue;
-    const faux = shuffle([-3, -2, -1, 1, 2, 3].map((k) => u.n + k).filter((k) => k >= 1 && k <= max)).slice(0, 2);
-    const mot = bd ? 'case' : 'ligne', bon = `${mot} ${u.n}`;
-    const q = bd ? `Dans quelle case lit-on : « ${frag} » ?` : `À quelle ligne peut-on lire : « ${frag} » ?`;
-    return { marge: q, voix: bd ? `Dans quelle case lit-on : ${frag} ?` : `À quelle ligne peut-on lire : ${frag} ?`,
-      choix: shuffle([bon, ...faux.map((k) => `${mot} ${k}`)]).map((v) => ({ v, html: v })), bonne: bon, rep: bon, notion: 'Citer le texte', court: q,
-      explication: bd ? `C'est dans la <strong>case ${u.n}</strong>. Pour parler d'une bande dessinée, on dit dans quelle case se trouve ce dont on parle.`
-        : `C'est à la <strong>ligne ${u.n}</strong>. Pour citer un texte, on recopie les mots exacts entre guillemets, puis on donne le numéro de la ligne : « ${frag} » (ligne ${u.n}).` };
+  if (max < 3) return null;
+  const cands = [];
+  const cite = T.cite || CITE[T.id];
+  if (cite) {
+    const [c, intro = '', devant] = [].concat(cite), k = devant ? Q.findIndex((x) => x[0].startsWith(devant)) : -1;
+    cands.push({ c, intro, avant: k >= 0 ? k : Math.min(2, Q.length) });
+  }
+  Q.forEach(([q, r, f, ex], i) => {
+    if (i === 0) return;
+    for (const m of `${q} ${ex}`.matchAll(/«\s?((?:(?!»).){3,60}?)\s?»/g)) {
+      const c = lxSansBalises(m[1]).replace(/[ ]/g, ' ').replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '').trim();
+      const n = c.split(/\s+/).length;
+      if (n <= 5) cands.push({ c, avant: i, poids: n >= 2 && n <= 4 ? 0 : 1 });
+    }
+  });
+  cands.sort((a, b) => (a.intro !== undefined ? -1 : 0) - (b.intro !== undefined ? -1 : 0) || (a.poids || 0) - (b.poids || 0));
+  for (const K of cands) {
+    const o = lxOu(I, K.c);
+    if (!o) continue;   /* une expression à cheval sur deux lignes : on demande où elle commence */
+    const n = o[0], mot = bd ? 'case' : 'ligne', un = !/\s/.test(K.c);
+    const faux = shuffle([-3, -2, -1, 1, 2, 3].map((k) => n + k).filter((k) => k >= 1 && k <= max)).slice(0, 2);
+    const bon = `${mot} ${n}`;
+    const q = `${K.intro ? `${K.intro} ` : ''}Relève ${un ? 'le mot' : 'les mots'} « ${K.c} » dans le texte : ${bd ? 'dans quelle case' : 'à quelle ligne'} ${un ? 'est-il' : 'sont-ils'} ?`;
+    return { avant: K.avant, q: { marge: q, voix: q.replace(/[«»]/g, ''), notion: 'Citer le texte', court: q,
+      choix: shuffle([bon, ...faux.map((k) => `${mot} ${k}`)]).map((v) => ({ v, html: v })), bonne: bon, rep: bon,
+      explication: `« ${K.c} » (<strong>${mot} ${n}</strong>). Pour citer un texte, on recopie les mots exacts entre guillemets, puis on donne le numéro de la ${mot}.` } };
   }
   return null;
 }
@@ -3551,10 +3786,12 @@ function questionsLecture(e) {
   const T = lxChoisit(e.niv, e.lecture);
   LX_TEXTE = T;
   e.titreComplet = `${(e.titreBase || (e.titreBase = e.titreComplet || e.titre))} — « ${lxSansBalises(T.titre)} »`;
-  const bloc = lxBloc(T, e.niv), illu = lxIllu(T), I = lxIndex(T, e.niv);
-  const Q = T.q.map((x) => ({ ...lxQuestionMarge(T, e.niv, bloc, illu, I, x), notion: GENRES_LECTURE[e.lecture].titre }));
-  const cite = lxQuestionLigne(T, e.niv);
-  if (cite) Q.splice(Math.min(3, Q.length), 0, { ...cite, enonce: bloc, illu, ajuste: true, explicMarge: true });
+  lxChoisitLargeur(T, e.niv);
+  const bloc = lxBloc(T, e.niv), I = lxIndex(T, e.niv);
+  const Q = T.q.map((x) => ({ ...lxQuestionMarge(T, e.niv, bloc, '', I, x), notion: GENRES_LECTURE[e.lecture].titre }));
+  const cite = lxCitation(T, e.niv, T.q);
+  if (cite) Q.splice(cite.avant, 0, { ...cite.q, enonce: bloc, ajuste: true, explicMarge: true });
+  Q.forEach((q, k) => { q.illu = lxIllu(T, k); });   /* une image différente à chaque question */
   if (Q[0]) Q[0].voix = `${lxSansBalises(T.titre)}. ${lxVoix(T)}. Première question : ${Q[0].marge}`;
   return Q;
 }
@@ -3568,7 +3805,7 @@ function lxAjuste() {
   /* la hauteur libre jusqu'en bas de l'écran (sur un téléphone, on ne s'occupe que de la largeur) */
   const petit = window.innerWidth < 700;
   const haut = petit ? 1e6 : Math.max(320, window.innerHeight - (el.getBoundingClientRect().top + window.scrollY) - 95);
-  let a = 10, b = 30;
+  let a = 10, b = 40;
   for (let k = 0; k < 9; k += 1) {
     const m = (a + b) / 2;
     el.style.fontSize = `${m}px`;
@@ -6149,73 +6386,77 @@ function fermeRecitation() { reArrete(); $('re-panneau')?.classList.add('hidden'
 document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && $('re-panneau') && !$('re-panneau').classList.contains('hidden')) fermeRecitation(); });
 /* le bouton « Démarrer » d'un texte à réciter ouvre ce panneau : voir startGame (h-moteur). */
 /* ============================================================
-   MNEMOTEXTES v6 — LE BILAN DU TEXTE, PUIS LA PRÉSENTATION ORALE (demande de Stéphane, 8 déc. 2026)
-   À la fin des questions de lecture :
-   1. un petit bilan s'affiche (« Ce texte est une fable écrite par… »), avec les notions de lecture en jaune,
-      celles qu'on retrouve dans le quiz de cours ; la voix le lit ;
-   2. l'élève présente le texte à son tour, à voix haute, en commençant par « Je vais vous présenter ce texte : » ;
-      l'application l'enregistre (pour qu'il se réécoute) et écrit ce qu'il dit (la reconnaissance vocale) ;
-      puis elle compare : quelles notions du bilan a-t-il employées ?
-   3. on peut écouter la suite du texte (ou un résumé, puis la fin).
+   MNEMOTEXTES v7 — APRÈS LES QUESTIONS : COMPOSER UN BILAN, PUIS LA FIN DE L'HISTOIRE (demande de Stéphane)
+   Page 1 : on ne voit que le bilan. « Tu vas apprendre maintenant à composer un texte bilan… » ; les mots en jaune
+            sont ceux à réutiliser. Le joueur l'écoute (ou le relit) deux fois ; ensuite le bilan se brouille et il ne reste
+            qu'un bouton : « Fais ton propre bilan ». Il s'enregistre ; l'application écrit ce qu'il a dit, le lui fait
+            réécouter, et compte les notions du bilan qu'il a employées.
+   Page 2 : « Veux-tu connaître la fin de cette histoire ? » : un petit résumé, puis la fin, lue par la voix, avec des images.
+   Page 3 : le score habituel (le sorcier, Rejouer, Retour à l'accueil).
    L'enregistrement reste sur l'appareil : il n'est envoyé nulle part.
    ============================================================ */
-const BO = { rec: null, media: null, flux: null, morceaux: [], final: '', provisoire: '', actif: false, url: null };
+const BO = { rec: null, media: null, flux: null, morceaux: [], final: '', provisoire: '', actif: false, url: null, lu: 0, jeton: 0 };
+const boImages = (T, de, n) => { const I = lxImages(T); return I.length ? Array.from({ length: Math.min(n, I.length) }, (x, k) => I[(de + k) % I.length]) : []; };
+const boGalerie = (L, cls = 'tx-galerie') => (L.length ? `<div class="${cls}">${L.map((x) => lxFigure(x, 640, 'tx-illu tx-illu-page')).join('')}</div>` : '');
 
 function lxBilanFin() {
   boArrete();
   $('tx-bilan')?.remove();
+  $('results-panel').classList.remove('tx-mode');
   const T = LX_TEXTE;
   if (!currentGame || !currentGame.lecture || currentGame.ecriture || !T || !T.bilan) return;
-  const suite = T.suite && (T.suite.resume || T.suite.texte);
-  $('results-text').insertAdjacentHTML('afterend', `<section id="tx-bilan" class="tx-bilan">
-    <h3>📋 Le bilan du texte</h3>
+  $('results-panel').classList.add('tx-mode');   /* on ne montre que le bilan */
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  BO.lu = 0;
+  const voix = !!volumeLevel && 'speechSynthesis' in window;
+  $('results-panel').insertAdjacentHTML('beforeend', `<section id="tx-bilan" class="tx-bilan">
+    ${boGalerie(boImages(T, 0, 2))}
+    <h2 class="tx-bilan-h">📋 Composer un bilan</h2>
+    <p class="tx-bilan-intro">Tu vas apprendre maintenant à composer un <strong>texte bilan</strong> sur un passage, un extrait d'œuvre.
+      ${voix ? 'Écoute' : 'Lis'} le texte bilan qu'on te propose : les <span class="tx-jaune">mots en jaune</span> sont les mots que tu dois réutiliser dans ton propre bilan.</p>
     <p class="tx-bilan-texte">${T.bilan}</p>
-    <p class="tx-bilan-aide">Les mots en jaune sont les <strong>notions de lecture</strong> : tu les retrouveras dans le quiz de cours.</p>
-    <div class="tx-bilan-boutons">
-      <button type="button" class="secondary-button" id="tx-bilan-ecoute">🔊 Écouter le bilan</button>
-      <button type="button" class="primary-button" id="tx-bilan-oral">🎤 À toi : présente ce texte</button>
-      ${suite ? `<button type="button" class="secondary-button" id="tx-bilan-suite">📖 ${T.suite.texte ? (T.suite.resume ? 'Un résumé, puis la fin' : 'Écouter la suite') : 'Que se passe-t-il ensuite ?'}</button>` : ''}
-    </div>
+    <div class="tx-bilan-boutons" id="tx-b-ecoute"><button type="button" class="primary-button" id="tx-bilan-ecoute"></button></div>
     <div id="tx-oral" class="tx-oral hidden"></div>
-    <div id="tx-suite" class="tx-suite hidden"></div>
+    <p class="tx-passer"><button type="button" class="tx-lien" id="tx-passer">Passer cette étape ➜</button></p>
   </section>`);
-  $('tx-bilan-ecoute').addEventListener('click', () => lxDis(T.bilan));
-  $('tx-bilan-oral').addEventListener('click', boOuvre);
-  $('tx-bilan-suite')?.addEventListener('click', boSuite);
-  /* la voix lit le bilan après ce que dit le sorcier */
-  setTimeout(() => { if ($('tx-bilan') && !BO.actif) lxDis(`Voici le bilan du texte. ${T.bilan}`, 'femme', true); }, 300);
+  boEtiquette();
+  $('tx-bilan-ecoute').addEventListener('click', boEcoute);
+  $('tx-passer').addEventListener('click', boPageFin);
+  if (voix) setTimeout(boEcoute, 700);   /* la première écoute commence d'elle-même */
+  window.scrollTo(0, 0);
 }
-
-/* ---------- la suite du texte ---------- */
-function boSuite() {
-  const S = LX_TEXTE.suite, el = $('tx-suite');
-  el.innerHTML = `${S.resume ? `<p class="tx-suite-resume">${S.resume}</p>` : ''}${S.texte ? `<p class="tx-suite-titre">${S.resume ? 'Et voici la fin, telle que l\'auteur l\'a écrite :' : 'La suite, telle que l\'auteur l\'a écrite :'}</p><blockquote class="tx-suite-texte">${S.texte.replace(/\n/g, '<br>').replace(/ \/ /g, '<br>')}</blockquote>` : ''}`;
-  el.classList.remove('hidden');
-  lxDis(`${S.resume || ''} ${S.texte ? `${S.resume ? 'Et voici la fin.' : 'Voici la suite.'} ${lxSansBalises(S.texte).replace(/ \/ /g, ' ')}` : ''}`);
-  el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+function boEtiquette() {
+  const b = $('tx-bilan-ecoute'); if (!b) return;
+  const voix = !!volumeLevel && 'speechSynthesis' in window;
+  b.textContent = `${voix ? '🔊 Écouter le bilan' : '📖 J\'ai lu le bilan'} (${Math.min(BO.lu + 1, 2)} sur 2)`;
+}
+/* une écoute (ou une lecture) du bilan ; au bout de deux, le bilan se brouille et le micro apparaît */
+function boEcoute() {
+  const b = $('tx-bilan-ecoute'); if (!b || b.disabled) return;
+  b.disabled = true; b.textContent = '🔊 J\'écoute le bilan…';
+  const j = ++BO.jeton;
+  lxDis(LX_TEXTE.bilan, 'femme', false, () => {
+    if (j !== BO.jeton || !$('tx-bilan-ecoute')) return;
+    BO.lu += 1; b.disabled = false;
+    if (BO.lu >= 2) boOuvre(); else boEtiquette();
+  });
 }
 
 /* ---------- la présentation orale ---------- */
 function boOuvre() {
-  if ('speechSynthesis' in window) speechSynthesis.cancel();
-  const el = $('tx-oral');
+  const el = $('tx-oral'), bilan = document.querySelector('#tx-bilan .tx-bilan-texte');
+  bilan.classList.add('tx-cache');
+  $('tx-b-ecoute').remove();
   const peutEcrire = !!RE_RECO, peutEnregistrer = !!(navigator.mediaDevices && window.MediaRecorder);
   el.classList.remove('hidden');
-  el.innerHTML = `<p class="tx-oral-consigne">Relis le bilan, puis cache-le si tu veux, et présente le texte avec tes mots. Commence par :<br><strong>« Je vais vous présenter ce texte : … »</strong></p>
+  el.innerHTML = `<p class="tx-oral-consigne">À toi ! Fais ton propre bilan, à voix haute, en réutilisant les mots en jaune. Commence par :<br><strong>« Je vais vous présenter ce texte : … »</strong></p>
     ${!peutEcrire ? '<p class="tx-oral-avert">Ce navigateur ne sait pas écrire ce que tu dis (il faut Chrome, Edge, Safari ou Samsung Internet). Tu peux quand même t\'enregistrer et te réécouter.</p>' : ''}
     ${!peutEnregistrer && !peutEcrire ? '<p class="tx-oral-avert">Ce navigateur ne permet pas d\'utiliser le micro.</p>' : `
-    <div class="tx-oral-boutons">
-      <button type="button" class="secondary-button" id="tx-oral-cache">🙈 Cacher le bilan</button>
-      <button type="button" class="primary-button" id="tx-oral-go">🎤 Je commence</button>
-    </div>
+    <div class="tx-oral-boutons"><button type="button" class="primary-button tx-gros" id="tx-oral-go">🎤 Fais ton propre bilan</button></div>
     <p class="tx-oral-direct hidden" id="tx-oral-direct" aria-live="polite"></p>
     <div id="tx-oral-resultat"></div>`}`;
-  $('tx-oral-cache')?.addEventListener('click', (ev) => {
-    const b = document.querySelector('#tx-bilan .tx-bilan-texte'); b.classList.toggle('tx-cache');
-    ev.target.textContent = b.classList.contains('tx-cache') ? '👀 Montrer le bilan' : '🙈 Cacher le bilan';
-  });
   $('tx-oral-go')?.addEventListener('click', () => (BO.actif ? boFin() : boDebut()));
-  el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  speak('À toi ! Fais ton propre bilan. Commence par : je vais vous présenter ce texte.', 'femme', 'phrase');
 }
 
 async function boDebut() {
@@ -6283,7 +6524,7 @@ function boMontre() {
   const res = $('tx-oral-resultat'); if (!res) return;
   const dit = `${BO.final}${BO.provisoire}`.trim();
   let audio = '';
-  if (BO.morceaux.length) { BO.url = URL.createObjectURL(new Blob(BO.morceaux, { type: BO.morceaux[0].type || 'audio/webm' })); audio = `<p class="tx-oral-titre">🔊 Ta présentation :</p><audio controls src="${BO.url}"></audio>`; }
+  if (BO.morceaux.length) { BO.url = URL.createObjectURL(new Blob(BO.morceaux, { type: BO.morceaux[0].type || 'audio/webm' })); audio = `<p class="tx-oral-titre">🔊 Réécoute ton bilan :</p><audio controls src="${BO.url}"></audio>`; }
   const notions = [...new Set([...LX_TEXTE.bilan.matchAll(/<span class="terme">([\s\S]*?)<\/span>/g)].map((m) => lxSansBalises(m[1])))];
   const debutOk = /je vais vous presenter ce texte/.test(boNorm(dit));
   let compare = '';
@@ -6294,11 +6535,57 @@ function boMontre() {
       <p class="tx-oral-debut">${debutOk ? '✓ Tu as bien commencé par « Je vais vous présenter ce texte ».' : '✗ Pense à commencer par « Je vais vous présenter ce texte : … ».'}</p>
       <ul class="tx-oral-notions">${notions.map((x) => `<li class="${ok.includes(x) ? 'oui' : 'non'}">${ok.includes(x) ? '✓' : '✗'} <span class="terme">${x}</span></li>`).join('')}</ul>
       <p class="tx-oral-score">Tu as employé <strong>${ok.length}</strong> notion${ok.length > 1 ? 's' : ''} sur ${notions.length}.${ok.length === notions.length ? ' Bravo, rien ne manque !' : ok.length >= notions.length / 2 ? ' C\'est bien ! Recommence en ajoutant celles qui manquent.' : ' Relis le bilan, et recommence.'}</p>`;
+    speak(`Tu as employé ${ok.length} notion${ok.length > 1 ? 's' : ''} sur ${notions.length}.`, 'femme', 'phrase');
   } else if (RE_RECO) compare = '<p class="tx-oral-avert">Je n\'ai rien pu écrire. Parle un peu plus fort, près du micro, et recommence.</p>';
-  res.innerHTML = `${audio}${compare}<div class="tx-oral-boutons"><button type="button" class="secondary-button" id="tx-oral-bilan">🔊 Réécouter le bilan d'origine</button></div>`;
+  document.querySelector('#tx-bilan .tx-bilan-texte')?.classList.remove('tx-cache');   /* pour comparer avec le bilan d'origine */
+  res.innerHTML = `${audio}${compare}<div class="tx-oral-boutons"><button type="button" class="secondary-button" id="tx-oral-bilan">🔊 Réécouter le bilan d'origine</button>
+    <button type="button" class="primary-button" id="tx-continuer">Continuer ➜</button></div>`;
   $('tx-oral-bilan').addEventListener('click', () => lxDis(LX_TEXTE.bilan));
+  $('tx-continuer').addEventListener('click', boPageFin);
+  $('tx-passer')?.remove();
   res.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   try { if (dit) localStorage.setItem(`mnemotextes-oral-${lxId(LX_TEXTE)}`, JSON.stringify({ date: new Date().toISOString(), dit })); } catch (e) {}
+}
+
+/* ---------- page 2 : la fin de l'histoire ---------- */
+function boPageFin() {
+  boArrete();
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  const T = LX_TEXTE, S = T.suite, el = $('tx-bilan');
+  if (!S || !(S.resume || S.texte)) { boScore(); return; }
+  const histoire = ['recit', 'bd', 'theatre', 'poesie'].includes(currentGame.lecture);
+  const titre = histoire ? 'Veux-tu connaître la fin de cette histoire ?' : 'Veux-tu connaître la suite de ce texte ?';
+  el.innerHTML = `${boGalerie(boImages(T, 2, 2))}
+    <h2 class="tx-bilan-h">📖 ${titre}</h2>
+    <div class="tx-bilan-boutons tx-centre"><button type="button" class="primary-button tx-gros" id="tx-fin-oui">Oui !</button>
+      <button type="button" class="secondary-button" id="tx-fin-non">Non, merci</button></div>
+    <div id="tx-suite" class="tx-suite hidden"></div>`;
+  $('tx-fin-oui').addEventListener('click', boSuite);
+  $('tx-fin-non').addEventListener('click', boScore);
+  speak(titre, 'femme', 'phrase');
+  window.scrollTo(0, 0);
+}
+function boSuite() {
+  const T = LX_TEXTE, S = T.suite, el = $('tx-suite');
+  $('tx-fin-oui').closest('.tx-bilan-boutons').remove();
+  const img = boImages(T, 4, 2);
+  el.innerHTML = `${S.resume ? `<div class="tx-suite-bloc">${img[0] ? lxFigure(img[0], 520, 'tx-illu tx-illu-suite') : ''}<p class="tx-suite-titre">En résumé…</p><p class="tx-suite-resume">${S.resume}</p></div>` : ''}
+    ${S.texte ? `<div class="tx-suite-bloc">${img[1] && S.resume ? lxFigure(img[1], 520, 'tx-illu tx-illu-suite') : ''}<p class="tx-suite-titre">Écoute la suite, telle que l\'auteur l\'a écrite :</p>
+      <blockquote class="tx-suite-texte">${S.texte.replace(/\n/g, '<br>').replace(/ \/ /g, '<br>')}</blockquote></div>` : ''}
+    <div class="tx-bilan-boutons tx-centre"><button type="button" class="secondary-button" id="tx-suite-ecoute">🔊 Réécouter</button><button type="button" class="primary-button" id="tx-score">Voir mon score ➜</button></div>`;
+  el.classList.remove('hidden');
+  const dis = () => lxDis(`${S.resume || ''} ${S.texte ? `Voici la suite, telle que l\'auteur l\'a écrite. ${lxSansBalises(S.texte).replace(/ \/ /g, ' ')}` : ''}`);
+  $('tx-suite-ecoute').addEventListener('click', dis);
+  $('tx-score').addEventListener('click', boScore);
+  dis();
+}
+/* ---------- page 3 : le score habituel ---------- */
+function boScore() {
+  boArrete();
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  $('tx-bilan')?.remove();
+  $('results-panel').classList.remove('tx-mode');
+  window.scrollTo(0, 0);
 }
 /* on quitte les résultats : on coupe le micro */
 document.addEventListener('click', (ev) => { if (BO.actif && ev.target.closest && ev.target.closest('#results-replay, #results-home')) boArrete(); });
