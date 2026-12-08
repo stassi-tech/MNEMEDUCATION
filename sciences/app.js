@@ -1,4 +1,4 @@
-/* MNEMOSCIENCES v40 — app.js (assemblé) */
+/* MNEMOSCIENCES v41 — app.js (assemblé) */
 /* ============================================================
    MNEMOSCIENCES — programme de l'application
    Les sciences à travers la mémoire, du CE1 à la 3e.
@@ -57,8 +57,9 @@
    v38 : de vraies photos (Wikimedia Commons) dans les corrections du vivant, sous l'explication et à côté des dessins : chrysalide, chenille, têtard, germination, ver de terre, abeille, squelette…
    v39 : pour les conversions, le même tableau à remplir à la place de la calculette ; la voix dit les unités en entier (« de décimètre à mètre », listes d'unités), et « 22 × 100 » n'est plus lu « fois 10 puissance 0 » (les puissances 10<sup>4</sup> sont dites « 10 puissance 4 »).
    v40 : le quiz de culture s'appelle « Quiz de culture : savants, métiers, œuvres d'art… »
+   v41 : sur les boutons de l'accueil, en petit : combien de fois l'exercice a été fait et la moyenne (avec un compte)
 */
-const APP_VERSION = 'v40';
+const APP_VERSION = 'v41';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -7700,6 +7701,60 @@ function diapoFerme(sansListe) {
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && diapoFilm.actif && !$('diapo-film').classList.contains('hidden')) diapoFerme(); });
 window.addEventListener('resize', () => { if (diapoFilm.actif) diapoMarges(); });
 $('global-cinema-button')?.addEventListener('click', diapoOuvreListe);
+/* ============================================================
+   SUR LES BOUTONS DE L'ACCUEIL : CE QUE L'ENFANT A DÉJÀ FAIT (8 déc. 2026, demande de Stéphane)
+   Pourquoi : un enfant ne sait pas toujours dire ce qu'il a fait. En petit, sur chaque bouton : combien de fois
+   il a fait l'exercice, et sa moyenne. Un bouton sans cette ligne n'a pas encore été fait.
+   Les scores viennent du compte (comme le bilan) ; sans compte, rien ne s'affiche.
+   ============================================================ */
+let portailScores = null, portailScoresUid = null, portailScoresEnCours = null;
+function portailStats(list) {
+  const S = {};
+  (list || []).forEach((r) => {
+    const id = typeof exerciceDeScore === 'function' ? exerciceDeScore(r) : r.exercice;
+    if (!id || !r.total) return;
+    const t = S[id] || (S[id] = { n: 0, s: 0, t: 0 });
+    t.n += 1; t.s += Number(r.score) || 0; t.t += Number(r.total) || 0;
+  });
+  return S;
+}
+async function portailChargeScores() {
+  if (typeof currentUser === 'undefined' || !currentUser) { portailScores = null; portailScoresUid = null; return null; }
+  if (portailScores && portailScoresUid === currentUser.uid) return portailScores;
+  if (!portailScoresEnCours) portailScoresEnCours = loadScores().then((l) => { portailScores = l; portailScoresUid = currentUser && currentUser.uid; portailScoresEnCours = null; return l; });
+  return portailScoresEnCours;
+}
+async function portailMarque() {
+  document.querySelectorAll('.home-stat').forEach((x) => x.remove());
+  const list = await portailChargeScores();
+  if (!list || !list.length) return;
+  const S = portailStats(list);
+  document.querySelectorAll('[data-partie-ex][data-k]').forEach((b) => {
+    const e = (PARCOURS[b.dataset.partieEx] || [])[Number(b.dataset.k)];
+    const t = e && S[e.jeu];
+    if (!t) return;
+    const pct = t.t ? Math.round((t.s / t.t) * 100) : 0;
+    const sp = document.createElement('span');
+    sp.className = 'home-stat' + (pct >= 80 ? ' bien' : pct >= 50 ? ' moyen' : ' faible');
+    sp.textContent = `✓ fait ${t.n} fois · moyenne ${pct} %`;
+    sp.title = `Déjà fait ${t.n} fois, avec en moyenne ${pct} % de bonnes réponses du premier coup`;
+    (b.querySelector('.label') || b).appendChild(sp);
+  });
+}
+/* à chaque dessin de l'accueil (changement d'onglet, retour à l'accueil) */
+const portailDessine0 = dessinePortail;
+dessinePortail = function () { portailDessine0.apply(this, arguments); portailMarque(); };
+/* un nouveau score : on l'ajoute tout de suite */
+const portailSave0 = saveScore;
+saveScore = async function (r) { const x = await portailSave0(r); if (portailScores && r) portailScores.unshift({ ...r }); portailMarque(); return x; };
+/* connexion ou déconnexion : on relit les scores */
+(function attendsCompte() {
+  let dernier = null;
+  setInterval(() => {
+    const uid = typeof currentUser !== 'undefined' && currentUser ? currentUser.uid : null;
+    if (uid !== dernier) { dernier = uid; portailScores = null; portailMarque(); }
+  }, 1500);
+})();
 /* ============================================================
    LES SAVANTS DANS LA PROGRESSION (niveau CE pour commencer)
    Pourquoi : le diaporama d'un savant prend tout son sens juste après l'exercice qui lui correspond

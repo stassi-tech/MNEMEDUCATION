@@ -1,4 +1,4 @@
-/* MNEMOMATHS v44 — feuille de style */
+/* MNEMOMATHS v45 — feuille de style */
 /* ============================================================
    MNEMOGRAM — feuille de style
    Reprend l'interface de Mnemart (ambiance de base « Salon Renoir » : beige / bronze),
@@ -1265,3 +1265,10 @@ body.to-ouvert { overflow:hidden; }
 .archi-photo figcaption a { color:#ffe066; }
 /* la case d'un prolongement (métier, œuvre d'art…) : comme celle d'un savant (8 déc. 2026) */
 .home-prolong img { object-position:center; }
+
+/* sur les boutons de l'accueil : déjà fait combien de fois, et la moyenne (8 déc. 2026) */
+.home-stat { display:block; margin-top:6px; font:700 .72rem/1.2 Arial,sans-serif; letter-spacing:.01em; padding:2px 8px; border-radius:10px; width:fit-content; margin-left:auto; margin-right:auto; }
+.home-stat.bien { background:#d9f2df; color:#14532d; }
+.home-stat.moyen { background:#fff1c2; color:#6b4e00; }
+.home-stat.faible { background:#ffe0db; color:#8a1f12; }
+.home-savant .home-stat { margin:4px 0 0; }

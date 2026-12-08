@@ -1,4 +1,4 @@
-/* MNEMOGRAM v134 — app.js */
+/* MNEMOGRAM v135 — app.js */
 /* ============================================================
    MNEMOGRAM — programme de l'application
    Jeu 1 : Reconnaissance des natures.
@@ -17,6 +17,7 @@ function versLeTableau() {
   s.insertAdjacentHTML('beforeend', `<span class="mm-explic-tableau">${d.innerHTML}</span>`);
   d.innerHTML = '';
 }
+/* v135 : sur les boutons de l'accueil, en petit : combien de fois l'exercice a été fait et la moyenne (avec un compte). */
 /* v134 : nouvelle page pour se connecter ou s'inscrire, avec trois choix : « Vous avez un compte », « Créer un compte en tant qu'adulte » (e-mail, mot de passe, prénom), « Créer un compte pour votre enfant » (la fiche complète). */
 /* v133 : bilan de progression simplifié : pour chaque domaine (les mots, les temps et les modes, la phrase), le % aux exercices d'entraînement, au bilan d'application, au bilan de connaissance et au bilan de culture ; des conseils précis, et deux questions à poser à l'application (« Est-ce que je progresse en… ? », « Où dois-je davantage travailler ? »). */
 /* v132 : voix (« est-il », « -t-il », liaisons), compliments variés, « Dommage » au lieu de « Grrr… Raté », « petits mots » remplacés par les vrais noms ;
@@ -33,7 +34,7 @@ function versLeTableau() {
    v122 : la voix traduit en phrases les « + » et les « = » des formules (voir formulesEnMots).
    v121 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation,
    fiche du joueur, scores) ; le choix droitier / gaucher est aussi dans Mes paramètres techniques.*/
-const APP_VERSION = 'v134';
+const APP_VERSION = 'v135';
 
 const $ = (id) => document.getElementById(id);
 
@@ -8566,4 +8567,58 @@ CONSEILS_NOTIONS.unshift(
     e.stopImmediatePropagation(); e.preventDefault();
     setAccountMode('login');
   }, true);
+})();
+/* ============================================================
+   SUR LES BOUTONS DE L'ACCUEIL : CE QUE L'ENFANT A DÉJÀ FAIT (8 déc. 2026, demande de Stéphane)
+   Pourquoi : un enfant ne sait pas toujours dire ce qu'il a fait. En petit, sur chaque bouton : combien de fois
+   il a fait l'exercice, et sa moyenne. Un bouton sans cette ligne n'a pas encore été fait.
+   Les scores viennent du compte (comme le bilan) ; sans compte, rien ne s'affiche.
+   ============================================================ */
+let portailScores = null, portailScoresUid = null, portailScoresEnCours = null;
+function portailStats(list) {
+  const S = {};
+  (list || []).forEach((r) => {
+    const id = typeof exerciceDeScore === 'function' ? exerciceDeScore(r) : r.exercice;
+    if (!id || !r.total) return;
+    const t = S[id] || (S[id] = { n: 0, s: 0, t: 0 });
+    t.n += 1; t.s += Number(r.score) || 0; t.t += Number(r.total) || 0;
+  });
+  return S;
+}
+async function portailChargeScores() {
+  if (typeof currentUser === 'undefined' || !currentUser) { portailScores = null; portailScoresUid = null; return null; }
+  if (portailScores && portailScoresUid === currentUser.uid) return portailScores;
+  if (!portailScoresEnCours) portailScoresEnCours = loadScores().then((l) => { portailScores = l; portailScoresUid = currentUser && currentUser.uid; portailScoresEnCours = null; return l; });
+  return portailScoresEnCours;
+}
+async function portailMarque() {
+  document.querySelectorAll('.home-stat').forEach((x) => x.remove());
+  const list = await portailChargeScores();
+  if (!list || !list.length) return;
+  const S = portailStats(list);
+  document.querySelectorAll('[data-partie-ex][data-k]').forEach((b) => {
+    const e = (PARCOURS[b.dataset.partieEx] || [])[Number(b.dataset.k)];
+    const t = e && S[e.jeu];
+    if (!t) return;
+    const pct = t.t ? Math.round((t.s / t.t) * 100) : 0;
+    const sp = document.createElement('span');
+    sp.className = 'home-stat' + (pct >= 80 ? ' bien' : pct >= 50 ? ' moyen' : ' faible');
+    sp.textContent = `✓ fait ${t.n} fois · moyenne ${pct} %`;
+    sp.title = `Déjà fait ${t.n} fois, avec en moyenne ${pct} % de bonnes réponses du premier coup`;
+    (b.querySelector('.label') || b).appendChild(sp);
+  });
+}
+/* à chaque dessin de l'accueil (changement d'onglet, retour à l'accueil) */
+const portailDessine0 = dessinePortail;
+dessinePortail = function () { portailDessine0.apply(this, arguments); portailMarque(); };
+/* un nouveau score : on l'ajoute tout de suite */
+const portailSave0 = saveScore;
+saveScore = async function (r) { const x = await portailSave0(r); if (portailScores && r) portailScores.unshift({ ...r }); portailMarque(); return x; };
+/* connexion ou déconnexion : on relit les scores */
+(function attendsCompte() {
+  let dernier = null;
+  setInterval(() => {
+    const uid = typeof currentUser !== 'undefined' && currentUser ? currentUser.uid : null;
+    if (uid !== dernier) { dernier = uid; portailScores = null; portailMarque(); }
+  }, 1500);
 })();

@@ -1,4 +1,4 @@
-/* MNEMOMATHS v44 — app.js (assemblé) */
+/* MNEMOMATHS v45 — app.js (assemblé) */
 /* ============================================================
    MNEMOMATHS — programme de l'application
    Les mathématiques à travers la mémoire, du CE1 à la 3e.
@@ -61,8 +61,9 @@
    v42 : la voix ne dit plus « combien » pour des points de suspension en fin de phrase (« La plupart des maisons ont la forme… »)
    v43 : métier d'architecte : la photo de la Maison carrée montre maintenant tout le temple (avant, un détail des colonnes)
    v44 : « Le métier d'architecte » devient un prolongement : une case noire comme les savants, avec « Répondre au questionnaire » (ce n'est plus un exercice numéroté) ; question « De quel solide l'architecte s'est-il inspiré ? » ; nouvelles photos (Parthénon, trulli, maisons-cubes de Rotterdam à la place de la Grande Arche), la coupole de Florence de Brunelleschi ; le quiz de culture s'appelle « savants, métiers, œuvres d'art… » et reprend aussi les questions des prolongements
+   v45 : nouveau prolongement en géométrie CE, après « Se repérer sur un quadrillage » : « La bataille navale : un jeu de repérage » (histoire et règles, puis à l'eau / touché / coulé sur une grille) ; sur les boutons de l'accueil, en petit : combien de fois l'exercice a été fait et la moyenne (avec un compte)
 */
-const APP_VERSION = 'v44';
+const APP_VERSION = 'v45';
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
    v6 : les exercices et les quiz de cours du 6e – 5e (relatifs, calcul littéral, π, statistiques, probabilités, symétrie centrale…).
@@ -713,6 +714,8 @@ const PARCOURS = {
       consigne: `Reconnais le <strong>centre</strong>, un <strong>rayon</strong> et un <strong>diamètre</strong> du cercle, et choisis le bon instrument : la règle, l'équerre ou le compas. ${regle}` },
     { jeu: 'ce-repere', gen: 'repere', titre: 'Se repérer sur un quadrillage', classes: ['ce'],
       consigne: `Pour nommer une case, on donne d'abord la <strong>lettre de sa colonne</strong>, puis le <strong>numéro de sa ligne</strong> : B3, c'est la colonne B et la ligne 3. Ensuite, suis les déplacements du robot. ${regle}` },
+    { jeu: 'ce-bataille', gen: 'bataille', prolongement: true, quizCulture: 'prol-bataille', icone: '🚢', genre: 'Un loisir', titre: 'La bataille navale : un jeu de repérage', classes: ['ce'],
+      consigne: `La <strong>bataille navale</strong> se joue sur du papier quadrillé depuis plus de cent ans. Chaque joueur cache ses bateaux sur sa grille, en ligne ou en colonne, sans qu'ils se touchent. À tour de rôle, on annonce une case, avec une <strong>lettre</strong> et un <strong>nombre</strong>, comme <strong>B4</strong>. L'adversaire répond « <strong>à l'eau</strong> » s'il n'y a rien, « <strong>touché</strong> » si un bateau est sur la case, et « <strong>coulé</strong> » quand toutes les cases du bateau ont été touchées. Le premier qui coule toute la flotte de l'autre a gagné ! ${regle}` },
     { jeu: 'ce-bilan-geo', mix: ['figures', 'solides', 'angle', 'sym', 'cercle', 'repere'], n: 12, titre: 'Tout sur l\'espace et la géométrie', classes: ['ce'], bilan: true,
       consigne: `<strong>Bilan</strong> : tout ce que tu as appris sur l'espace et la géométrie, mélangé. Douze questions. ${regle}` },
     { jeu: 'ce-quiz-geo', quiz: 'ce-geometrie', n: 12, titre: 'Quiz de cours : espace et géométrie', classes: ['ce'], quizCours: true, consigne: `<strong>Quiz de cours</strong> : 12 questions tirées au hasard parmi les définitions, les propriétés et les égalités à savoir par cœur. Ce sont toujours les mêmes questions qui reviennent : rejoue jusqu'à toutes les connaître ! ${regle}` },
@@ -3324,6 +3327,91 @@ GEN.archi = (p) => {
   const Q = pick(ARCHI_QUESTIONS);
   return { enonce: Q.q, figure: Q.photo ? archiFigure(Q.photo, Q.legende) : undefined, choix: shuffle([Q.r, ...Q.f]).map((x) => ({ v: x, html: capitalize(x) })), bonne: Q.r, rep: Q.r, notion, explication: Q.e };
 };
+/* ============================================================
+   PROLONGEMENT (CE) : LA BATAILLE NAVALE, UN JEU DE REPÉRAGE — 8 déc. 2026, idée de Stéphane
+   Après « Se repérer sur un quadrillage » : un loisir né d'un principe mathématique (nommer une case par une lettre
+   et un nombre). Un peu d'histoire dans la consigne, puis des cas précis sur une grille de 8 × 8 :
+   le tir est-il « à l'eau », « touché » ou « coulé » ? quelle case a été visée ? et quelques questions sur les règles.
+   ============================================================ */
+const BN_N = 8;
+const BN_COUL = '#7fa7c9';   /* les bateaux : gris-bleu */
+/* place des bateaux en ligne ou en colonne, sans qu'ils se touchent */
+function bnFlotte(longueurs) {
+  for (let essai = 0; essai < 200; essai += 1) {
+    const occ = new Set(), bateaux = [];
+    let ok = true;
+    for (const L of longueurs) {
+      let pose = null;
+      for (let t = 0; t < 100 && !pose; t += 1) {
+        const hor = Math.random() < 0.5, c = rnd(0, hor ? BN_N - L : BN_N - 1), l = rnd(0, hor ? BN_N - 1 : BN_N - L);
+        const cases = Array.from({ length: L }, (x, i) => (hor ? [c + i, l] : [c, l + i]));
+        const libre = cases.every(([x, y]) => [-1, 0, 1].every((dx) => [-1, 0, 1].every((dy) => !occ.has(`${x + dx},${y + dy}`))));
+        if (libre) pose = cases;
+      }
+      if (!pose) { ok = false; break; }
+      pose.forEach(([x, y]) => occ.add(`${x},${y}`));
+      bateaux.push(pose);
+    }
+    if (ok) return { bateaux, occ };
+  }
+  return null;
+}
+const bnNom = (c, l) => nomCase(c, l, BN_N);
+const BN_REPONSES = [{ v: 'eau', html: '🌊 À l\'eau' }, { v: 'touche', html: '💥 Touché' }, { v: 'coule', html: '🔥 Coulé' }];
+const BN_QUESTIONS = [
+  { q: 'Dans la bataille navale, comment désigne-t-on une case ?', r: 'par une lettre et un nombre, comme B4', f: ['par une couleur', 'par un seul nombre'], e: 'Chaque case a son nom : la <strong>lettre</strong> de sa colonne et le <strong>nombre</strong> de sa ligne, comme <strong>B4</strong>. C\'est ce qu\'on apprend en se repérant sur un quadrillage.' },
+  { q: 'Que répond l\'adversaire quand le tir tombe sur une case vide ?', r: 'à l\'eau', f: ['touché', 'coulé'], e: 'Quand il n\'y a pas de bateau sur la case visée, l\'adversaire répond « <strong>à l\'eau</strong> ».' },
+  { q: 'Quand l\'adversaire répond-il « coulé » ?', r: 'quand toutes les cases du bateau ont été touchées', f: ['dès qu\'une case du bateau est touchée', 'quand le tir tombe à côté du bateau'], e: 'Un bateau est <strong>coulé</strong> quand <strong>toutes ses cases</strong> ont été touchées. Avant, l\'adversaire répond seulement « touché ».' },
+  { q: 'Peut-on placer un bateau en diagonale ?', r: 'non, seulement en ligne ou en colonne', f: ['oui, comme on veut', 'oui, mais seulement le plus grand'], e: 'Les bateaux se placent <strong>en ligne</strong> (horizontalement) ou <strong>en colonne</strong> (verticalement), jamais en diagonale.' },
+  { q: 'Combien de cases occupe le porte-avions, le plus grand bateau ?', r: '5 cases', f: ['2 cases', '3 cases'], e: 'Le <strong>porte-avions</strong> occupe <strong>5 cases</strong>. Puis viennent le croiseur (4 cases), le contre-torpilleur et le sous-marin (3 cases chacun), et le torpilleur (2 cases).' },
+  { q: 'Pourquoi chaque joueur a-t-il deux grilles ?', r: 'une pour ses bateaux, une pour noter ses tirs', f: ['pour jouer deux fois plus vite', 'une pour le matin, une pour l\'après-midi'], e: 'Sur la première grille, on place <strong>ses bateaux</strong>. Sur la seconde, on note <strong>ses tirs</strong> chez l\'adversaire : à l\'eau ou touché. Ainsi, on ne tire pas deux fois au même endroit.' },
+  { q: 'Depuis combien de temps joue-t-on à la bataille navale sur du papier quadrillé ?', r: 'plus de cent ans', f: ['dix ans', 'deux mille ans'], e: 'On y joue sur du papier quadrillé depuis <strong>plus de cent ans</strong>, depuis l\'époque de la Première Guerre mondiale. Le jeu en plastique, avec ses petits bateaux, est arrivé en 1967.' },
+  { q: 'Après un « touché », où vaut-il mieux tirer ?', r: 'sur une case voisine, à côté de la case touchée', f: ['très loin, à l\'autre bout de la grille', 'sur la même case'], e: 'Le bateau touché continue <strong>à côté</strong> : on tire sur une case voisine (à droite, à gauche, au-dessus ou au-dessous) pour trouver dans quel sens il est placé.' },
+];
+QUIZ['prol-bataille'] = BN_QUESTIONS;
+NOTION_QUIZ['prol-bataille'] = 'La bataille navale';
+GEN.bataille = (p) => {
+  const notion = 'La bataille navale';
+  const r = Math.random();
+  if (r < 0.2) {
+    const Q = pick(BN_QUESTIONS);
+    return { enonce: Q.q, choix: shuffle([Q.r, ...Q.f]).map((x) => ({ v: x, html: capitalize(x) })), bonne: Q.r, rep: Q.r, notion, explication: Q.e };
+  }
+  const F = bnFlotte([4, 3, 3, 2]);
+  const cases = [...F.occ].map((k) => k.split(',').map(Number)).map(([c, l]) => [c, l, BN_COUL]);
+  if (r < 0.4) {
+    /* quelle case a été visée ? */
+    const c = rnd(0, BN_N - 1), l = rnd(0, BN_N - 1), bonne = bnNom(c, l), opts = new Set([bonne]);
+    [[c + 1, l], [c - 1, l], [c, l + 1], [c, l - 1], [l, c]].forEach(([x, y]) => { if (opts.size < 4 && x >= 0 && y >= 0 && x < BN_N && y < BN_N) opts.add(bnNom(x, y)); });
+    while (opts.size < 4) opts.add(bnNom(rnd(0, BN_N - 1), rnd(0, BN_N - 1)));
+    return { enonce: 'Le joueur a tiré sur la case marquée 🎯. Quelle case a-t-il annoncée ?', voix: 'Le joueur a tiré sur la case marquée par la cible. Quelle case a-t-il annoncée ?',
+      figure: figQuadrillage(BN_N, BN_N, cases, { reperes: true, icones: [[c, l, '🎯']] }), choix: shuffle([...opts]).map((v) => ({ v, html: v })), bonne, rep: bonne, notion,
+      explication: `On descend jusqu'aux lettres : colonne <strong>${'ABCDEFGH'[c]}</strong>. On va vers la gauche jusqu'aux nombres : ligne <strong>${BN_N - l}</strong>. Le joueur a annoncé <strong>${bonne}</strong>.` };
+  }
+  /* à l'eau, touché ou coulé ? */
+  const sorte = pick(['eau', 'eau', 'touche', 'touche', 'coule']);
+  let cible, deja = [];
+  if (sorte === 'eau') {
+    const vides = []; for (let c = 0; c < BN_N; c += 1) for (let l = 0; l < BN_N; l += 1) if (!F.occ.has(`${c},${l}`)) vides.push([c, l]);
+    cible = pick(vides);
+    if (Math.random() < 0.5) deja = [pick(F.bateaux)[0]];   /* un tir réussi plus tôt, pour qu'on ne réponde pas au hasard */
+  } else {
+    const B = pick(F.bateaux);
+    const k = rnd(0, B.length - 1); cible = B[k];
+    deja = sorte === 'coule' ? B.filter((x, i) => i !== k) : B.filter((x, i) => i !== k).slice(0, rnd(0, B.length - 2));
+  }
+  const nom = bnNom(cible[0], cible[1]);
+  const icones = [...deja.map(([c, l]) => [c, l, '💥']), [cible[0], cible[1], '🎯']];
+  const L = sorte === 'eau' ? 0 : F.bateaux.find((b) => b.some(([c, l]) => c === cible[0] && l === cible[1])).length;
+  const expl = {
+    eau: `Il n'y a pas de bateau sur la case <strong>${nom}</strong> : l'adversaire répond « <strong>à l'eau</strong> ».`,
+    touche: `Il y a un bateau de ${L} cases sur <strong>${nom}</strong>, mais toutes ses cases ne sont pas encore touchées : l'adversaire répond « <strong>touché</strong> ».`,
+    coule: `C'était la dernière case encore intacte de ce bateau de ${L} cases : toutes ses cases sont touchées, l'adversaire répond « <strong>coulé</strong> ».`,
+  }[sorte];
+  return { enonce: `Voici la grille de l'adversaire, avec ses bateaux en bleu. 💥 = déjà touché. On tire en <strong>${nom}</strong> (🎯). Que répond l'adversaire ?`,
+    voix: `Voici la grille de l'adversaire, avec ses bateaux en bleu. On tire en ${nom}. Que répond l'adversaire ?`,
+    figure: figQuadrillage(BN_N, BN_N, cases, { reperes: true, icones }), choix: BN_REPONSES, bonne: sorte, rep: BN_REPONSES.find((x) => x.v === sorte).html.replace(/^\S+ /, ''), notion, explication: expl };
+};
 
 /* --- Les quiz de cours du 6e – 5e (même principe que ceux du CE et du CM) --- */
 Object.assign(QUIZ, {
@@ -3534,9 +3622,9 @@ function dessinePortail() {
 /* la case d'un prolongement : vignette, titre, et un seul bouton « Répondre au questionnaire » */
 function prolongCaseAccueil(e, partie, k) {
   const [t, sous] = e.titre.split(' : ');
-  const img = e.vignette ? `<img src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(e.vignette.replace(/ /g, '_'))}?width=200" alt="" loading="lazy" />` : '<span class="sav-clap">🏛</span>';
+  const img = e.vignette ? `<img src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(e.vignette.replace(/ /g, '_'))}?width=200" alt="" loading="lazy" />` : `<span class="sav-clap">${e.icone || '🏛'}</span>`;
   return `<div class="home-savant home-prolong">${img}
-    <div class="sav-corps"><span class="sav-titre">🏛 Prolongement : <strong>${esc(t)}</strong></span>${sous ? `<span class="sav-sous">${esc(sous)}</span>` : ''}
+    <div class="sav-corps"><span class="sav-titre">${e.icone || '🏛'} Prolongement : <strong>${esc(t)}</strong></span>${sous ? `<span class="sav-sous">${esc(sous)}</span>` : ''}
     <span class="sav-boutons"><button type="button" class="sav-voir" data-partie-ex="${partie}" data-k="${k}" data-nom="Prolongement">❓ Répondre au questionnaire</button></span></div></div>`;
 }
 let partieAccueil = '';
@@ -7273,6 +7361,60 @@ function diapoFerme(sansListe) {
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && diapoFilm.actif && !$('diapo-film').classList.contains('hidden')) diapoFerme(); });
 window.addEventListener('resize', () => { if (diapoFilm.actif) diapoMarges(); });
 $('global-cinema-button')?.addEventListener('click', diapoOuvreListe);
+/* ============================================================
+   SUR LES BOUTONS DE L'ACCUEIL : CE QUE L'ENFANT A DÉJÀ FAIT (8 déc. 2026, demande de Stéphane)
+   Pourquoi : un enfant ne sait pas toujours dire ce qu'il a fait. En petit, sur chaque bouton : combien de fois
+   il a fait l'exercice, et sa moyenne. Un bouton sans cette ligne n'a pas encore été fait.
+   Les scores viennent du compte (comme le bilan) ; sans compte, rien ne s'affiche.
+   ============================================================ */
+let portailScores = null, portailScoresUid = null, portailScoresEnCours = null;
+function portailStats(list) {
+  const S = {};
+  (list || []).forEach((r) => {
+    const id = typeof exerciceDeScore === 'function' ? exerciceDeScore(r) : r.exercice;
+    if (!id || !r.total) return;
+    const t = S[id] || (S[id] = { n: 0, s: 0, t: 0 });
+    t.n += 1; t.s += Number(r.score) || 0; t.t += Number(r.total) || 0;
+  });
+  return S;
+}
+async function portailChargeScores() {
+  if (typeof currentUser === 'undefined' || !currentUser) { portailScores = null; portailScoresUid = null; return null; }
+  if (portailScores && portailScoresUid === currentUser.uid) return portailScores;
+  if (!portailScoresEnCours) portailScoresEnCours = loadScores().then((l) => { portailScores = l; portailScoresUid = currentUser && currentUser.uid; portailScoresEnCours = null; return l; });
+  return portailScoresEnCours;
+}
+async function portailMarque() {
+  document.querySelectorAll('.home-stat').forEach((x) => x.remove());
+  const list = await portailChargeScores();
+  if (!list || !list.length) return;
+  const S = portailStats(list);
+  document.querySelectorAll('[data-partie-ex][data-k]').forEach((b) => {
+    const e = (PARCOURS[b.dataset.partieEx] || [])[Number(b.dataset.k)];
+    const t = e && S[e.jeu];
+    if (!t) return;
+    const pct = t.t ? Math.round((t.s / t.t) * 100) : 0;
+    const sp = document.createElement('span');
+    sp.className = 'home-stat' + (pct >= 80 ? ' bien' : pct >= 50 ? ' moyen' : ' faible');
+    sp.textContent = `✓ fait ${t.n} fois · moyenne ${pct} %`;
+    sp.title = `Déjà fait ${t.n} fois, avec en moyenne ${pct} % de bonnes réponses du premier coup`;
+    (b.querySelector('.label') || b).appendChild(sp);
+  });
+}
+/* à chaque dessin de l'accueil (changement d'onglet, retour à l'accueil) */
+const portailDessine0 = dessinePortail;
+dessinePortail = function () { portailDessine0.apply(this, arguments); portailMarque(); };
+/* un nouveau score : on l'ajoute tout de suite */
+const portailSave0 = saveScore;
+saveScore = async function (r) { const x = await portailSave0(r); if (portailScores && r) portailScores.unshift({ ...r }); portailMarque(); return x; };
+/* connexion ou déconnexion : on relit les scores */
+(function attendsCompte() {
+  let dernier = null;
+  setInterval(() => {
+    const uid = typeof currentUser !== 'undefined' && currentUser ? currentUser.uid : null;
+    if (uid !== dernier) { dernier = uid; portailScores = null; portailMarque(); }
+  }, 1500);
+})();
 /* ============================================================
    LES SAVANTS DANS LA PROGRESSION (niveau CE pour commencer)
    Pourquoi : le diaporama d'un savant prend tout son sens juste après l'exercice qui lui correspond
