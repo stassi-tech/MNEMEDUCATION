@@ -1,4 +1,4 @@
-/* MNEMOTEXTES v8 — app.js (assemblé) */
+/* MNEMOTEXTES v9 — app.js (assemblé) */
 /* ============================================================
    MNEMOTEXTES — programme de l'application
    Lire, écrire et dire des textes, du CE1 à la 3e (8 déc. 2026, projet de Stéphane).
@@ -34,8 +34,10 @@
    v8 : le texte est justifié (sans barre de défilement) ; le bilan a trois pages bien séparées (1. écouter le bilan
         deux fois, puis « Fais toi-même ton propre bilan » ; 2. s'enregistrer et être corrigé ; 3. « Veux-tu connaître
         la fin de cette histoire ? ») ; la flèche ← revient à la page précédente du bilan.
+   v9 : après les questions, une seule page de bilan (lu par la voix, à réécouter, à savoir reformuler soi-même) ;
+        plus d'enregistrement de la présentation orale ni de « fin de l'histoire ».
 */
-const APP_VERSION = 'v8';
+const APP_VERSION = 'v9';
 
 
 const $ = (id) => document.getElementById(id);
@@ -6397,232 +6399,60 @@ function fermeRecitation() { reArrete(); $('re-panneau')?.classList.add('hidden'
 document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && $('re-panneau') && !$('re-panneau').classList.contains('hidden')) fermeRecitation(); });
 /* le bouton « Démarrer » d'un texte à réciter ouvre ce panneau : voir startGame (h-moteur). */
 /* ============================================================
-   MNEMOTEXTES v7 — APRÈS LES QUESTIONS : COMPOSER UN BILAN, PUIS LA FIN DE L'HISTOIRE (demande de Stéphane)
-   Page 1 : on ne voit que le bilan (v8 : trois pages distinctes, et la flèche ← revient à la page précédente). « Tu vas apprendre maintenant à composer un texte bilan… » ; les mots en jaune
-            sont ceux à réutiliser. Le joueur l'écoute (ou le relit) deux fois ; ensuite le bilan se brouille et il ne reste
-            qu'un bouton : « Fais ton propre bilan ». Il s'enregistre ; l'application écrit ce qu'il a dit, le lui fait
-            réécouter, et compte les notions du bilan qu'il a employées.
-   Page 2 : « Veux-tu connaître la fin de cette histoire ? » : un petit résumé, puis la fin, lue par la voix, avec des images.
-   Page 3 : le score habituel (le sorcier, Rejouer, Retour à l'accueil).
-   L'enregistrement reste sur l'appareil : il n'est envoyé nulle part.
+   MNEMOTEXTES v9 — APRÈS LES QUESTIONS : LA PAGE DU BILAN (demande de Stéphane, 9 déc. 2026)
+   Une seule page : le bilan du texte, avec les notions de lecture en jaune, que la voix lit et qu'on peut réécouter.
+   On insiste : ce bilan, il faut savoir le reformuler soi-même, avec ses mots. Pas d'enregistrement (trop compliqué),
+   pas de « fin de l'histoire ». Puis le score habituel. La flèche ← revient du score au bilan.
    ============================================================ */
-const BO = { rec: null, media: null, flux: null, morceaux: [], final: '', provisoire: '', actif: false, url: null, lu: 0, jeton: 0, page: 0 };
+const BO = { page: 0, jeton: 0 };
 const boImages = (T, de, n) => { const I = lxImages(T); return I.length ? Array.from({ length: Math.min(n, I.length) }, (x, k) => I[(de + k) % I.length]) : []; };
-const boGalerie = (L, cls = 'tx-galerie') => (L.length ? `<div class="${cls}">${L.map((x) => lxFigure(x, 640, 'tx-illu tx-illu-page')).join('')}</div>` : '');
+const boGalerie = (L) => (L.length ? `<div class="tx-galerie">${L.map((x) => lxFigure(x, 640, 'tx-illu tx-illu-page')).join('')}</div>` : '');
+const boVoix = () => !!volumeLevel && 'speechSynthesis' in window;
 
 function lxBilanFin() {
-  boArrete();
   $('tx-bilan')?.remove();
   $('results-panel').classList.remove('tx-mode');
   BO.page = 0;
   const T = LX_TEXTE;
   if (!currentGame || !currentGame.lecture || currentGame.ecriture || !T || !T.bilan) return;
   $('results-panel').insertAdjacentHTML('beforeend', '<section id="tx-bilan" class="tx-bilan"></section>');
-  BO.lu = 0;
-  boPage1();
+  boPageBilan();
 }
-const boVoix = () => !!volumeLevel && 'speechSynthesis' in window;
-function boEntre(n) {   /* changer de page : on coupe le micro et la voix, on remonte en haut */
-  boArrete(); BO.jeton += 1;
+
+/* ---------- la page du bilan ---------- */
+function boPageBilan() {
+  const T = LX_TEXTE, el = $('tx-bilan');
+  BO.page = 1; BO.jeton += 1;
   if ('speechSynthesis' in window) speechSynthesis.cancel();
-  BO.page = n;
-  $('results-panel').classList.add('tx-mode');   /* on ne montre que la page du bilan */
-  window.scrollTo(0, 0);
-  return $('tx-bilan');
-}
-
-/* ---------- page 1 : écouter (ou relire) deux fois le bilan ---------- */
-function boPage1() {
-  const T = LX_TEXTE, el = boEntre(1);
+  $('results-panel').classList.add('tx-mode');   /* on ne montre que le bilan */
   el.innerHTML = `${boGalerie(boImages(T, 0, 2))}
-    <h2 class="tx-bilan-h">📋 Composer un bilan</h2>
-    <p class="tx-bilan-intro">Tu vas apprendre maintenant à composer un <strong>texte bilan</strong> sur un passage, un extrait d'œuvre.
-      ${boVoix() ? 'Écoute' : 'Lis'} le texte bilan qu'on te propose : les <span class="tx-jaune">mots en jaune</span> sont les mots que tu dois réutiliser dans ton propre bilan.</p>
+    <h2 class="tx-bilan-h">📋 Le bilan du texte</h2>
+    <p class="tx-bilan-intro">Voici un <strong>texte bilan</strong> sur ce passage, un extrait d'œuvre. ${boVoix() ? 'Écoute-le' : 'Lis-le'} bien :
+      les <span class="tx-jaune">mots en jaune</span> sont les mots de la lecture, ceux que tu dois savoir réutiliser.</p>
     <p class="tx-bilan-texte">${T.bilan}</p>
-    <div class="tx-bilan-boutons"><button type="button" class="secondary-button" id="tx-bilan-ecoute"></button></div>
-    <div class="tx-bilan-boutons tx-centre ${BO.lu >= 2 ? '' : 'hidden'}" id="tx-vers-2"><button type="button" class="primary-button tx-gros" id="tx-aller-2">🎤 Fais toi-même ton propre bilan ➜</button></div>
-    <p class="tx-passer"><button type="button" class="tx-lien" id="tx-passer">Passer à l'étape suivante ➜</button></p>`;
-  boEtiquette();
-  $('tx-bilan-ecoute').addEventListener('click', boEcoute);
-  $('tx-aller-2').addEventListener('click', boPage2);
-  $('tx-passer').addEventListener('click', boPage2);
-  if (BO.lu >= 2) $('tx-passer').closest('p').remove();
-  if (boVoix() && BO.lu === 0) setTimeout(() => { if (BO.page === 1) boEcoute(); }, 700);   /* la première écoute commence d'elle-même */
-}
-function boEtiquette() {
-  const b = $('tx-bilan-ecoute'); if (!b) return;
-  b.textContent = BO.lu >= 2 ? (boVoix() ? '🔊 Réécouter le bilan' : '📖 Relire le bilan')
-    : `${boVoix() ? '🔊 Écouter le bilan' : '📖 J\'ai lu le bilan'} (${BO.lu + 1} sur 2)`;
-}
-function boEcoute() {
-  const b = $('tx-bilan-ecoute'); if (!b || b.disabled) return;
-  b.disabled = true; b.textContent = '🔊 J\'écoute le bilan…';
-  const j = ++BO.jeton;
-  lxDis(LX_TEXTE.bilan, 'femme', false, () => {
-    if (j !== BO.jeton || BO.page !== 1 || !$('tx-bilan-ecoute')) return;
-    BO.lu += 1; b.disabled = false; boEtiquette();
-    if (BO.lu >= 2) {   /* lu deux fois : en bas de la page, le bouton pour faire son propre bilan */
-      $('tx-vers-2').classList.remove('hidden'); $('tx-passer')?.closest('p').remove();
-      $('tx-vers-2').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      if (j === BO.jeton) speak('Maintenant, fais toi-même ton propre bilan.', 'femme', 'phrase');
-    }
-  });
-}
-
-/* ---------- page 2 : faire son propre bilan, au micro ---------- */
-function boPage2() {
-  const T = LX_TEXTE, el = boEntre(2);
-  const peutEcrire = !!RE_RECO, peutEnregistrer = !!(navigator.mediaDevices && window.MediaRecorder);
-  el.innerHTML = `${boGalerie(boImages(T, 2, 2))}
-    <h2 class="tx-bilan-h">🎤 Fais ton propre bilan</h2>
-    <p class="tx-oral-consigne">À toi ! Présente le texte à voix haute, en réutilisant les mots en jaune. Commence par :<br><strong>« Je vais vous présenter ce texte : … »</strong></p>
-    <p class="tx-bilan-texte tx-cache" aria-hidden="true">${T.bilan}</p>
-    <div id="tx-oral" class="tx-oral">
-    ${!peutEcrire ? '<p class="tx-oral-avert">Ce navigateur ne sait pas écrire ce que tu dis (il faut Chrome, Edge, Safari ou Samsung Internet). Tu peux quand même t\'enregistrer et te réécouter.</p>' : ''}
-    ${!peutEnregistrer && !peutEcrire ? '<p class="tx-oral-avert">Ce navigateur ne permet pas d\'utiliser le micro.</p>' : `
-      <div class="tx-oral-boutons tx-centre"><button type="button" class="primary-button tx-gros" id="tx-oral-go">🎤 Je commence</button></div>
-      <p class="tx-oral-direct hidden" id="tx-oral-direct" aria-live="polite"></p>
-      <div id="tx-oral-resultat"></div>`}
-    </div>
-    <p class="tx-passer"><button type="button" class="tx-lien" id="tx-passer">Passer à l'étape suivante ➜</button></p>`;
-  $('tx-oral-go')?.addEventListener('click', () => (BO.actif ? boFin() : boDebut()));
-  $('tx-passer').addEventListener('click', boPage3);
-  speak('À toi ! Fais ton propre bilan. Commence par : je vais vous présenter ce texte.', 'femme', 'phrase');
-}
-
-async function boDebut() {
-  const go = $('tx-oral-go');
-  BO.final = ''; BO.provisoire = ''; BO.morceaux = []; BO.actif = true;
-  if (BO.url) { URL.revokeObjectURL(BO.url); BO.url = null; }
-  $('tx-oral-resultat').innerHTML = '';
-  go.textContent = '⏹ J\'ai fini'; go.classList.add('tx-rec');
-  const direct = $('tx-oral-direct'); direct.classList.remove('hidden'); direct.textContent = '🔴 Je t\'écoute…';
-  /* 1. l'enregistrement du son, pour se réécouter */
-  if (navigator.mediaDevices && window.MediaRecorder) {
-    try {
-      BO.flux = await navigator.mediaDevices.getUserMedia({ audio: true });
-      BO.media = new MediaRecorder(BO.flux);
-      BO.media.ondataavailable = (ev) => { if (ev.data && ev.data.size) BO.morceaux.push(ev.data); };
-      BO.media.onstop = boMontre;
-      BO.media.start();
-    } catch (e) { BO.media = null; }
-  }
-  /* 2. la reconnaissance vocale, pour écrire ce qui est dit (elle s'arrête parfois après un silence : on la relance) */
-  if (RE_RECO) boReco();
-  if (!BO.media && !BO.rec) { boArrete(); direct.textContent = 'Le micro n\'est pas accessible. Vérifie que tu as autorisé le micro pour ce site.'; go.textContent = '🎤 Je commence'; go.classList.remove('tx-rec'); }
-}
-function boReco() {
-  const r = new RE_RECO();
-  r.lang = 'fr-FR'; r.interimResults = true; r.continuous = true;
-  r.onresult = (ev) => {
-    let prov = '';
-    for (let i = ev.resultIndex; i < ev.results.length; i += 1) {
-      if (ev.results[i].isFinal) BO.final += `${ev.results[i][0].transcript.trim()} `; else prov += ev.results[i][0].transcript;
-    }
-    BO.provisoire = prov;
-    const d = $('tx-oral-direct'); if (d) d.textContent = `🔴 ${BO.final}${prov}` || '🔴 Je t\'écoute…';
-  };
-  r.onerror = (ev) => { if (ev.error === 'not-allowed' || ev.error === 'audio-capture') BO.rec = null; };
-  r.onend = () => { if (BO.actif && BO.rec === r) { try { r.start(); } catch (e) { BO.rec = null; } } };
-  BO.rec = r;
-  try { r.start(); } catch (e) { BO.rec = null; }
-}
-function boArrete() {
-  BO.actif = false;
-  const r = BO.rec; BO.rec = null; if (r) { try { r.stop(); } catch (e) {} }
-  if (BO.media && BO.media.state !== 'inactive') { try { BO.media.stop(); } catch (e) {} }
-  if (BO.flux) { BO.flux.getTracks().forEach((t) => t.stop()); BO.flux = null; }
-}
-function boFin() {
-  const go = $('tx-oral-go');
-  go.textContent = '🎤 Recommencer'; go.classList.remove('tx-rec');
-  const avecSon = BO.media && BO.media.state !== 'inactive';
-  boArrete();
-  $('tx-oral-direct').classList.add('hidden');
-  if (!avecSon) setTimeout(boMontre, 400);   /* sinon, boMontre est appelé quand l'enregistrement est prêt */
-}
-
-const boNorm = (s) => lxSansBalises(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
-function boCite(notion, dit) {
-  const n = boNorm(notion), d = ` ${boNorm(dit)} `;
-  if (!n) return false;
-  if (d.includes(` ${n} `) || d.includes(` ${n}s `) || d.includes(` ${n.replace(/e$/, '')}`)) return true;
-  const mots = n.split(' ').filter((m) => m.length > 3);
-  return mots.length > 1 && mots.filter((m) => d.includes(m.slice(0, Math.max(4, m.length - 2)))).length >= Math.ceil(mots.length * 0.6);
-}
-function boMontre() {
-  const res = $('tx-oral-resultat'); if (!res) return;
-  const dit = `${BO.final}${BO.provisoire}`.trim();
-  let audio = '';
-  if (BO.morceaux.length) { BO.url = URL.createObjectURL(new Blob(BO.morceaux, { type: BO.morceaux[0].type || 'audio/webm' })); audio = `<p class="tx-oral-titre">🔊 Réécoute ton bilan :</p><audio controls src="${BO.url}"></audio>`; }
-  const notions = [...new Set([...LX_TEXTE.bilan.matchAll(/<span class="terme">([\s\S]*?)<\/span>/g)].map((m) => lxSansBalises(m[1])))];
-  const debutOk = /je vais vous presenter ce texte/.test(boNorm(dit));
-  let compare = '';
-  if (dit) {
-    const ok = notions.filter((x) => boCite(x, dit));
-    compare = `<p class="tx-oral-titre">✍️ Ce que tu as dit :</p><blockquote class="tx-oral-ecrit">${dit}</blockquote>
-      <p class="tx-oral-titre">📋 Comparé au bilan :</p>
-      <p class="tx-oral-debut">${debutOk ? '✓ Tu as bien commencé par « Je vais vous présenter ce texte ».' : '✗ Pense à commencer par « Je vais vous présenter ce texte : … ».'}</p>
-      <ul class="tx-oral-notions">${notions.map((x) => `<li class="${ok.includes(x) ? 'oui' : 'non'}">${ok.includes(x) ? '✓' : '✗'} <span class="terme">${x}</span></li>`).join('')}</ul>
-      <p class="tx-oral-score">Tu as employé <strong>${ok.length}</strong> notion${ok.length > 1 ? 's' : ''} sur ${notions.length}.${ok.length === notions.length ? ' Bravo, rien ne manque !' : ok.length >= notions.length / 2 ? ' C\'est bien ! Recommence en ajoutant celles qui manquent.' : ' Relis le bilan, et recommence.'}</p>`;
-    speak(`Tu as employé ${ok.length} notion${ok.length > 1 ? 's' : ''} sur ${notions.length}.`, 'femme', 'phrase');
-  } else if (RE_RECO) compare = '<p class="tx-oral-avert">Je n\'ai rien pu écrire. Parle un peu plus fort, près du micro, et recommence.</p>';
-  document.querySelector('#tx-bilan .tx-bilan-texte')?.classList.remove('tx-cache');   /* pour comparer avec le bilan d'origine */
-  res.innerHTML = `${audio}${compare}<div class="tx-oral-boutons"><button type="button" class="secondary-button" id="tx-oral-bilan">🔊 Réécouter le bilan d'origine</button>
-    <button type="button" class="primary-button" id="tx-continuer">Continuer ➜</button></div>`;
-  $('tx-oral-bilan').addEventListener('click', () => lxDis(LX_TEXTE.bilan));
-  $('tx-continuer').addEventListener('click', boPage3);
-  $('tx-passer')?.remove();
-  res.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  try { if (dit) localStorage.setItem(`mnemotextes-oral-${lxId(LX_TEXTE)}`, JSON.stringify({ date: new Date().toISOString(), dit })); } catch (e) {}
-}
-
-/* ---------- page 2 : la fin de l'histoire ---------- */
-/* ---------- page 3 : « Veux-tu connaître la fin de cette histoire ? » ---------- */
-function boPage3() {
-  const T = LX_TEXTE, S = T.suite;
-  if (!S || !(S.resume || S.texte)) { boScore(); return; }
-  const el = boEntre(3);
-  const histoire = ['recit', 'bd', 'theatre', 'poesie'].includes(currentGame.lecture);
-  const titre = histoire ? 'Veux-tu connaître la fin de cette histoire ?' : 'Veux-tu connaître la suite de ce texte ?';
-  el.innerHTML = `${boGalerie(boImages(T, 4, 2))}
-    <h2 class="tx-bilan-h">📖 ${titre}</h2>
-    <div class="tx-bilan-boutons tx-centre"><button type="button" class="primary-button tx-gros" id="tx-fin-oui">Oui !</button>
-      <button type="button" class="secondary-button" id="tx-fin-non">Non, merci</button></div>
-    <div id="tx-suite" class="tx-suite hidden"></div>`;
-  $('tx-fin-oui').addEventListener('click', boSuite);
-  $('tx-fin-non').addEventListener('click', boScore);
-  speak(titre, 'femme', 'phrase');
-}
-function boSuite() {
-  const T = LX_TEXTE, S = T.suite, el = $('tx-suite');
-  $('tx-fin-oui').closest('.tx-bilan-boutons').remove();
-  const img = boImages(T, 6, 2);
-  el.innerHTML = `${S.resume ? `<div class="tx-suite-bloc">${img[0] ? lxFigure(img[0], 520, 'tx-illu tx-illu-suite') : ''}<p class="tx-suite-titre">En résumé…</p><p class="tx-suite-resume">${S.resume}</p></div>` : ''}
-    ${S.texte ? `<div class="tx-suite-bloc">${img[1] && S.resume ? lxFigure(img[1], 520, 'tx-illu tx-illu-suite') : ''}<p class="tx-suite-titre">Écoute la suite, telle que l\'auteur l\'a écrite :</p>
-      <blockquote class="tx-suite-texte">${S.texte.replace(/\n/g, '<br>').replace(/ \/ /g, '<br>')}</blockquote></div>` : ''}
-    <div class="tx-bilan-boutons tx-centre"><button type="button" class="secondary-button" id="tx-suite-ecoute">🔊 Réécouter</button><button type="button" class="primary-button" id="tx-score">Voir mon score ➜</button></div>`;
-  el.classList.remove('hidden');
-  const dis = () => lxDis(`${S.resume || ''} ${S.texte ? `Voici la suite, telle que l\'auteur l\'a écrite. ${lxSansBalises(S.texte).replace(/ \/ /g, ' ')}` : ''}`);
-  $('tx-suite-ecoute').addEventListener('click', dis);
+    <div class="tx-bilan-boutons tx-centre"><button type="button" class="secondary-button" id="tx-bilan-ecoute">${boVoix() ? '🔊 Réécouter le bilan' : '📖 Relis le bilan'}</button></div>
+    <p class="tx-bilan-consigne">💬 <strong>Ce bilan, tu dois pouvoir le reformuler toi-même</strong>, avec tes propres mots, en réutilisant les mots en jaune.
+      Entraîne-toi à le redire à voix haute, sans le regarder, en commençant par : « Je vais vous présenter ce texte : … »</p>
+    <div class="tx-bilan-boutons tx-centre"><button type="button" class="primary-button tx-gros" id="tx-score">Voir mon score ➜</button></div>`;
+  $('tx-bilan-ecoute').addEventListener('click', () => lxDis(T.bilan));
   $('tx-score').addEventListener('click', boScore);
-  dis();
+  window.scrollTo(0, 0);
+  const j = BO.jeton;
+  if (boVoix()) setTimeout(() => {
+    if (BO.page === 1 && j === BO.jeton) lxDis(`${T.bilan} Ce bilan, tu dois pouvoir le reformuler toi-même, avec tes propres mots.`);
+  }, 600);
 }
-/* ---------- page 3 : le score habituel ---------- */
-/* ---------- page 4 : le score habituel ---------- */
+/* ---------- le score habituel ---------- */
 function boScore() {
-  boEntre(4);
+  BO.page = 2; BO.jeton += 1;
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
   $('results-panel').classList.remove('tx-mode');
   $('tx-bilan').innerHTML = '';
+  window.scrollTo(0, 0);
 }
-/* la flèche ← du bandeau : revenir à la page précédente du bilan (renvoie true si elle l'a fait) */
+/* la flèche ← du bandeau : du score, revenir au bilan (renvoie true si elle l'a fait) */
 function boRetour() {
-  if (!$('tx-bilan') || !BO.page || $('results-panel').classList.contains('hidden')) return false;
-  const S = LX_TEXTE?.suite, aSuite = !!(S && (S.resume || S.texte));
-  if (BO.page === 4) { if (aSuite) boPage3(); else boPage2(); return true; }
-  if (BO.page === 3) { boPage2(); return true; }
-  if (BO.page === 2) { boPage1(); return true; }
-  return false;
+  if (!$('tx-bilan') || BO.page !== 2 || $('results-panel').classList.contains('hidden')) return false;
+  boPageBilan();
+  return true;
 }
-/* on quitte les résultats : on coupe le micro */
-document.addEventListener('click', (ev) => { if (BO.actif && ev.target.closest && ev.target.closest('#results-replay, #results-home')) boArrete(); });
