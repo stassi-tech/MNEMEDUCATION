@@ -1,5 +1,5 @@
 /* ============================================================
-   MNEMOTEXTES v7 — feuille de style
+   MNEMOTEXTES v8 — feuille de style
    Reprend l'interface de Mnemart (ambiance de base « Salon Renoir » : beige / bronze),
    bandeau fixe en haut, mosaïque floutée à l'accueil, grille de jeu en deux colonnes.
    ============================================================ */
@@ -1411,17 +1411,20 @@ body.to-ouvert { overflow:hidden; }
 .tx-trou { display:inline-block; min-width:3.5em; border-bottom:2px dashed #b3392d; color:#b3392d; text-align:center; font-weight:700; }
 
 /* ===== MNEMOTEXTES v6 : le texte en plein tableau, lignes numérotées ; la question dans la marge ; le bilan ===== */
-.sentence-card.tx-plein { padding:16px 14px 58px; min-height:calc(100vh - 150px); justify-content:flex-start; }
+.sentence-card.tx-plein { padding:16px 14px 58px; min-height:calc(100vh - 180px); justify-content:flex-start; }
 .sentence-card.tx-plein .mm-ardoise { align-items:stretch; }
 .tx-texte.tx-numerote, .tx-texte.tx-bd { max-width:none; width:100%; max-height:none; background:transparent; color:#f6f1e3; box-shadow:none; padding:4px 6px 0; border-radius:0; font-family:Georgia,"Times New Roman",serif; }
 .mm-enonce .tx-numerote strong, .mm-enonce .tx-numerote em, .mm-enonce .tx-bd strong, .mm-enonce .tx-bd em { color:inherit; }
 .tx-numerote .tx-titre, .tx-bd .tx-titre { color:#ffe066; text-align:center; font-size:clamp(1.05rem,1.8vw,1.45rem); margin:0 0 .5em; }
-.tx-lignes { display:block; width:100%; overflow-x:auto; overflow-y:hidden; font-size:20px; line-height:1.42; }
+.tx-lignes { display:block; width:fit-content; max-width:100%; margin:0 auto; overflow:hidden; font-size:20px; line-height:1.42; }
 .tx-l { display:flex; align-items:baseline; white-space:nowrap; min-height:1.42em; }
 .tx-l.txl-blanc { min-height:.6em; height:.6em; }
 .tx-n { flex:0 0 2.4em; text-align:right; padding-right:.9em; font:400 .62em Arial,sans-serif; color:rgba(255,255,255,.42); user-select:none; }
 .tx-n.tx-n5 { color:#ffe066; font-weight:700; }
-.tx-c { white-space:pre; }
+.tx-c { flex:1 1 auto; white-space:nowrap; }
+/* v8 : le texte est justifié (sauf la dernière ligne de chaque paragraphe), comme dans un livre */
+.tx-l.txl-just .tx-c { white-space:normal; text-align:justify; text-align-last:justify; }
+.tx-lignes.tx-mesure .tx-c { white-space:nowrap !important; }
 .txl-alinea .tx-c { padding-left:1.6em; }
 .tx-numerote .tx-perso { color:#ffc8a0; }
 .tx-numerote .txl-didasc .tx-c, .mm-enonce .tx-numerote .tx-didasc em, .mm-enonce .tx-numerote em { color:#d8cfb8; font-style:italic; }
@@ -1488,3 +1491,6 @@ body.to-ouvert { overflow:hidden; }
 .tx-illu-suite img { width:100%; max-height:280px; object-fit:contain; border-radius:6px; }
 .tx-suite-resume { font-size:1.08rem; line-height:1.5; }
 @media (max-width:640px) { .tx-illu-suite { float:none; width:100%; margin:0 0 8px; } }
+/* v8 : un poème aux vers courts et nombreux s'écrit sur deux colonnes, pour remplir le tableau (les vers ne sont jamais coupés) */
+.tx-lignes.tx-2col { width:100%; column-count:2; column-gap:3em; }
+.tx-lignes.tx-2col .tx-l { break-inside:avoid; }
