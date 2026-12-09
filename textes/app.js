@@ -1,4 +1,4 @@
-/* MNEMOTEXTES v12 — app.js (assemblé) */
+/* MNEMOTEXTES v13 — app.js (assemblé) */
 /* ============================================================
    MNEMOTEXTES — programme de l'application
    Lire, écrire et dire des textes, du CE1 à la 3e (8 déc. 2026, projet de Stéphane).
@@ -43,8 +43,11 @@
          est à part, dans un encadré « Avant la scène » ; « les mots-clés de la lecture » sur la page du bilan.
    v12 : deux parties seulement : Lire et comprendre (récits, poèmes, théâtre, lettres, documentaires) et Dire et réciter ;
          « Écrire à la manière du modèle » et la bande dessinée sont retirés pour l'instant.
+   v13 : textes plus longs (environ 20, 30, 40 et 50 lignes du CE à la 3e), questions dans l'ordre forme → narrateur →
+         sens → procédés d'écriture, deux colonnes et lettres de 15 px au moins pour les longs textes, 8 nouveaux diaporamas
+         d'écrivains, quiz de culture du niveau et quiz de culture cumulatif.
 */
-const APP_VERSION = 'v12';
+const APP_VERSION = 'v13';
 
 
 const $ = (id) => document.getElementById(id);
@@ -2111,7 +2114,7 @@ DON DIÈGUE. — D'un affront si cruel, / Qu'à l'honneur de tous deux il porte 
       ] },
       { id: 'ruyblas', titre: 'Ruy Blas (acte III, scène 2)', source: 'Victor Hugo, <em>Ruy Blas</em>, 1838 (le début de la tirade)', theatre: true, vers: true, img: 'Ruy Blas 3e costume, 3178.jpg', leg: 'Un costume de Ruy Blas, dessin du XIXe siècle (Maison de Victor Hugo)', texte: SCENE(`
 <em>Ruy Blas, devenu ministre, surprend les autres ministres en train de se partager les richesses de l'Espagne.</em>
-RUY BLAS. — Bon appétit, messieurs ! — Ô ministres intègres ! / Conseillers vertueux ! voilà votre façon / De servir, serviteurs qui pillez la maison ! / Donc vous n'avez pas honte et vous choisissez l'heure, / L'heure sombre où l'Espagne agonisante pleure ! / Donc vous n'avez ici pas d'autres intérêts / Que remplir votre poche et vous enfuir après !`), q: [
+RUY BLAS. — Bon appétit, messieurs ! — Ô ministres intègres ! / Conseillers vertueux ! voilà votre façon / De servir, serviteurs qui pillez la maison ! / Donc vous n'avez pas honte et vous choisissez l'heure, / L'heure sombre où l'Espagne agonisante pleure ! / Donc vous n'avez ici pas d'autres intérêts / Que d'emplir votre poche et vous enfuir après !`), q: [
         ['À qui s\'adresse Ruy Blas ?', 'aux ministres du roi', ['au roi', 'au peuple'], 'Il interpelle les <strong>ministres</strong> : « Bon appétit, messieurs ! »'],
         ['« Bon appétit, messieurs ! » : quel est le sens de cette formule ?', 'elle est ironique : les ministres dévorent les richesses du pays', ['Ruy Blas les invite à dîner', 'Ruy Blas a faim'], 'Ils ne mangent pas : ils <strong>pillent</strong>. La politesse est <strong>ironique</strong>.'],
         ['« Ô ministres intègres ! Conseillers vertueux ! » : quelle figure reconnaît-on ?', 'l\'antiphrase : dire le contraire de ce qu\'on pense', ['la comparaison', 'la personnification'], 'Ruy Blas pense qu\'ils sont malhonnêtes : il dit « intègres » pour dire le contraire. C\'est une <strong>antiphrase</strong>, une forme d\'ironie.'],
@@ -2666,6 +2669,513 @@ const IMAGES = {
   misere: [['Victor Hugo Né à Besançon en 1804 Membre de l\'Assemblée législative (1849) - estampe - btv1b53014108v.jpg', 'Victor Hugo, député en 1849']],
   baudelaire: [['Gustave Courbet - Portrait of Baudelaire - WGA05490.jpg', 'Charles Baudelaire, peint par Gustave Courbet']],
 };
+/* ============================================================
+   MNEMOTEXTES v13 — DES TEXTES PLUS LONGS, DE NIVEAU EN NIVEAU (demande de Stéphane, 9 déc. 2026)
+   Environ 20 lignes au CE, 30 au CM, 40 en 6e – 5e, 50 en 4e – 3e (« En 3e, on étudie des textes de 60 à 80 lignes »).
+   La suite de chaque extrait est reprise sur Wikisource, mot pour mot (l'orthographe ancienne de certaines éditions
+   est modernisée : « étoit » → « était »). Quelques répliques sont coupées quand elles ne conviennent pas à l'âge.
+   Les poèmes et les lettres complets restent tels quels : on ne coupe pas un poème pour l'allonger.
+   SUITES[id] = [façon de raccorder, texte]
+     nl : à la ligne ;  espace : à la suite, dans le même paragraphe ;
+     colle : on enlève le point final, la phrase continue (« … en Espagne par Limoux… ») ;
+     virgule / pointvirgule : le point final devient une virgule ou un point-virgule ;
+     slash : au théâtre en vers, la première ligne continue la réplique (« / » sépare les vers) ;
+     avant : le texte est placé AVANT l'extrait (le début de la lettre de Zola).
+   ============================================================ */
+const SUITES = {
+  'La Chèvre de monsieur Seguin (le début)': ['nl', `Le brave M. Seguin, qui ne comprenait rien au caractère de ses bêtes, était consterné. Il disait :
+— C'est fini ; les chèvres s'ennuient chez moi, je n'en garderai pas une.
+Cependant il ne se découragea pas, et, après avoir perdu six chèvres de la même manière, il en acheta une septième ; seulement, cette fois, il eut soin de la prendre toute jeune, pour qu'elle s'habituât mieux à demeurer chez lui.
+Ah ! Gringoire, qu'elle était jolie la petite chèvre de M. Seguin ! qu'elle était jolie avec ses yeux doux, sa barbiche de sous-officier, ses sabots noirs et luisants, ses cornes zébrées et ses longs poils blancs qui lui faisaient une houppelande ! C'était presque aussi charmant que le cabri d'Esméralda, tu te rappelles, Gringoire ? — et puis, docile, caressante, se laissant traire sans bouger, sans mettre son pied dans l'écuelle. Un amour de petite chèvre…
+M. Seguin avait derrière sa maison un clos entouré d'aubépines. C'est là qu'il mit sa nouvelle pensionnaire. Il l'attacha à un pieu, au plus bel endroit du pré, en ayant soin de lui laisser beaucoup de corde, et de temps en temps il venait voir si elle était bien. La chèvre se trouvait très heureuse et broutait l'herbe de si bon cœur que M. Seguin était ravi.
+— Enfin, pensait le pauvre homme, en voilà une qui ne s'ennuiera pas chez moi !
+M. Seguin se trompait, sa chèvre s'ennuya.`],
+  installation: ['colle', `; — ces diables de penseurs ! ça ne se brosse jamais… N'importe ! tel qu'il est, avec ses yeux clignotants et sa mine renfrognée, ce locataire silencieux me plaît encore mieux qu'un autre, et je me suis empressé de lui renouveler son bail. Il garde comme dans le passé tout le haut du moulin avec une entrée par le toit ; moi je me réserve la pièce du bas, une petite pièce blanchie à la chaux, basse et voûtée comme un réfectoire de couvent.
+C'est de là que je vous écris, ma porte grande ouverte, au bon soleil.
+Un joli bois de pins tout étincelant de lumière dégringole devant moi jusqu'au bas de la côte. À l'horizon, les Alpilles découpent leurs crêtes fines… Pas de bruit… À peine, de loin en loin, un son de fifre, un courlis dans les lavandes, un grelot de mules sur la route… Tout ce beau paysage provençal ne vit que par la lumière.`],
+  cigalefabre: ['nl', `À qui revient la responsabilité de ces étranges erreurs ?
+La Fontaine, qui nous charme dans la plupart de ses fables par une exquise finesse d'observation, est ici bien mal inspiré. Il connaît à fond ses premiers sujets, le Renard, le Loup, le Chat, le Bouc, le Corbeau, le Rat, la Belette et tant d'autres, dont il nous raconte les faits et gestes avec une délicieuse précision de détails. Ce sont des personnages du pays, des voisins, des commensaux. Leur vie publique et privée se passe sous ses yeux : mais la Cigale est étrangère là où gambade Jeannot Lapin ; La Fontaine ne l'a jamais entendue, ne l'a jamais vue. Pour lui, la célèbre chanteuse est certainement une sauterelle.
+Grandville, dont le crayon rivalise de fine malice avec le texte illustré, commet la même confusion. Dans son dessin, voici la Fourmi costumée en laborieuse ménagère.`],
+  hirondelles: ['colle', `; elles les gobent dans leur large gosier et passent outre sans un instant d'arrêt. Mais de combien l'hirondelle l'emporte en grâces de formes, en prestesse de vol, sur son collaborateur nocturne, la triste chauve-souris ! Si la comparaison est possible pour les services rendus et la manière de chasser, sous tout autre rapport elle n'est plus permise.
+« Le vol est l'état naturel de l'hirondelle, je dirais presque son état nécessaire. Elle mange en volant, elle boit en volant, se baigne en volant et quelquefois donne à manger à ses petits en volant. Elle coule dans l'air sans effort, avec aisance ; elle sent que l'air est son domaine ; elle en parcourt toutes les dimensions et dans tous les sens, comme pour en jouir dans tous les détails, et le plaisir de cette jouissance se marque par de petits cris de gaieté. »`],
+  ilemyst: ['nl', `Personne n'a sans doute oublié le terrible coup de vent de nord-est qui se déchaîna au milieu de l'équinoxe de cette année, et pendant lequel le baromètre tomba à sept cent dix millimètres. Ce fut un ouragan, sans intermittence, qui dura du 18 au 26 mars. Les ravages qu'il produisit furent immenses en Amérique, en Europe, en Asie, sur une zone large de dix-huit cents milles, qui se dessinait obliquement à l'équateur, depuis le trente-cinquième parallèle nord jusqu'au quarantième parallèle sud ! Villes renversées, forêts déracinées, rivages dévastés par des montagnes d'eau qui se précipitaient comme des mascarets, navires jetés à la côte, que les relevés du Bureau-Veritas chiffrèrent par centaines, territoires entiers nivelés par des trombes qui broyaient tout sur leur passage, plusieurs milliers de personnes écrasées sur terre ou englouties en mer : tels furent les témoignages de sa fureur, qui furent laissés après lui par ce formidable ouragan. Il dépassait en désastres ceux qui ravagèrent si épouvantablement la Havane et la Guadeloupe, l'un le 25 octobre 1810, l'autre le 26 juillet 1825.
+Or, au moment même où tant de catastrophes s'accomplissaient sur terre et sur mer, un drame, non moins saisissant, se jouait dans les airs bouleversés.`],
+  lupin: ['nl', `Qu'on se rende bien compte de ceci : Arsène Lupin allant et venant dans le cadre relativement restreint d'un transatlantique, que dis-je ! dans ce petit coin des premières où l'on se retrouvait à tout instant, dans cette salle à manger, dans ce salon, dans ce fumoir ! Arsène Lupin, c'était peut-être ce monsieur… ou celui-là… mon voisin de table… mon compagnon de cabine…
+— Et cela va durer encore cinq fois vingt-quatre heures ! s'écria le lendemain miss Nelly Underdown, mais c'est intolérable ! J'espère bien qu'on va l'arrêter.
+Et s'adressant à moi :
+— Voyons, vous, monsieur d'Andrézy, qui êtes déjà au mieux avec le commandant, vous ne savez rien ?
+J'aurais bien voulu savoir quelque chose pour plaire à miss Nelly ! C'était une de ces magnifiques créatures qui, partout où elles sont, occupent aussitôt la place la plus en vue. Leur beauté autant que leur fortune éblouit. Elles ont une cour, des fervents, des enthousiastes.`],
+  "Le Loup et l'Agneau (le début)": ['nl', `« Tu la troubles, reprit cette bête cruelle,
+Et je sais que de moi tu médis l'an passé.
+— Comment l'aurais-je fait si je n'étais pas né ?
+Reprit l'Agneau ; je tette encor ma mère.
+— Si ce n'est toi, c'est donc ton frère.
+— Je n'en ai point. — C'est donc quelqu'un des tiens :
+Car vous ne m'épargnez guère,
+Vous, vos bergers et vos chiens.
+On me l'a dit : il faut que je me venge. »
+Là-dessus, au fond des forêts
+Le Loup l'emporte, et puis le mange,
+Sans autre forme de procès.`],
+  'Le Renard et la Cigogne (le début)': ['nl', `Pour se venger de cette tromperie,
+À quelque temps de là, la Cigogne le prie.
+« Volontiers, lui dit-il ; car avec mes amis
+Je ne fais point cérémonie. »
+À l'heure dite, il courut au logis
+De la Cigogne son hôtesse ;
+Loua très fort sa politesse ;
+Trouva le dîner cuit à point :
+Bon appétit surtout ; Renards n'en manquent point.
+Il se réjouissait à l'odeur de la viande
+Mise en menus morceaux, et qu'il croyait friande.
+On servit, pour l'embarrasser,
+En un vase à long col et d'étroite embouchure.
+Le bec de la Cigogne y pouvait bien passer ;
+Mais le museau du sire était d'autre mesure.
+Il lui fallut à jeun retourner au logis,
+Honteux comme un Renard qu'une Poule aurait pris,
+Serrant la queue, et portant bas l'oreille.
+Trompeurs, c'est pour vous que j'écris :
+Attendez-vous à la pareille.`],
+  medecin: ['nl', `MARTINE. — Peste du fou fieffé !
+SGANARELLE. — Peste de la carogne !
+MARTINE. — Que maudits soient l'heure et le jour où je m'avisai d'aller dire oui !
+SGANARELLE. — Que maudit soit le bec cornu de notaire qui me fit signer ma ruine !
+MARTINE. — C'est bien à toi, vraiment, à te plaindre de cette affaire ! Devrais-tu être un seul moment sans rendre grâces au ciel de m'avoir pour ta femme ? et méritais-tu d'épouser une femme comme moi ?
+SGANARELLE. — Baste, laissons là ce chapitre. Il suffit que nous savons ce que nous savons, et que tu fus bien heureuse de me trouver.
+MARTINE. — Qu'appelles-tu bien heureuse de te trouver ? Un homme qui me réduit à l'hôpital, un débauché, un traître, qui me mange tout ce que j'ai !…
+SGANARELLE. — Tu as menti : j'en bois une partie.
+MARTINE. — Qui me vend, pièce à pièce, tout ce qui est dans le logis !…
+SGANARELLE. — C'est vivre de ménage.
+MARTINE. — Qui m'a ôté jusqu'au lit que j'avais !…
+SGANARELLE. — Tu t'en lèveras plus matin.`],
+  grammaire: ['nl', `<em>Scène 2. Jean, Machut.</em>
+MACHUT. — Ah bien, tu as de l'aplomb, toi !
+JEAN. — Dame, si elle savait que son saladier est cassé… ça lui ferait de la peine, à cette demoiselle.
+MACHUT. — Ah çà ! je viens pour la vache…
+JEAN. — Oh ! c'est inutile.
+MACHUT. — Pourquoi ?
+JEAN. — Elle est morte… Il paraît qu'elle avait avalé un petit morceau de carafe… mal enterré.
+MACHUT. — Ah ! voilà ! tu ne creuses pas assez.
+JEAN. — C'est vrai… mais il fait si chaud depuis un mois !
+MACHUT. — Ah çà ! c'est aujourd'hui le grand jour ! ton maître doit être dans tous ses états.
+JEAN. — Pourquoi ?
+MACHUT. — C'est dans deux heures qu'on va élire le président du comice agricole d'Arpajon.
+JEAN. — Croyez-vous que M. Caboussat soit renommé ?
+MACHUT. — Je n'en doute pas.`],
+  perrichon: ['nl', `L'AUBERGISTE. — Le guide attend ces messieurs avec les bâtons ferrés.
+PERRICHON. — Allons ! en route !
+DANIEL. — En route !
+<em>Scène 8. Armand, puis l'aubergiste et le commandant.</em>
+ARMAND. — Quel singulier revirement chez Daniel ! Ces dames sont là… elles ne peuvent tarder à sortir, je veux les voir… leur parler… <em>(S'asseyant vers la cheminée et prenant un journal.)</em> Je vais les attendre.
+L'AUBERGISTE. — Par ici, monsieur…
+LE COMMANDANT. — Je ne reste qu'une minute… je repars à l'instant pour la mer de Glace… <em>(S'asseyant devant la table sur laquelle est resté le registre ouvert.)</em> Faites-moi servir un grog au kirsch, je vous prie.
+L'AUBERGISTE. — Tout de suite, monsieur.
+LE COMMANDANT. — Ah ! ah ! le livre des voyageurs ! Voyons !… <em>(Lisant.)</em> « Que l'homme est petit quand on le contemple du haut de la <em>mère</em> de Glace !… » <em>Signé</em> Perrichon… <em>Mère !</em> Voilà un monsieur qui mérite une leçon d'orthographe.`],
+  'hugo-juin': ['nl', `À jeudi, ma Didine bien-aimée. Tu vas nous revenir, et cette idée remplit la maison de joie. À jeudi, mon ange.`],
+  "L'Odyssée (le début)": ['espace', `Mais il ne les sauva point, contre son désir ; et ils périrent par leur impiété, les insensés ! ayant mangé les bœufs de Hèlios Hypérionade. Et ce dernier leur ravit l'heure du retour. Dis-moi une partie de ces choses, Déesse, fille de Zeus.
+Tous ceux qui avaient évité la noire mort, échappés de la guerre et de la mer, étaient rentrés dans leurs demeures ; mais Odysseus restait seul, loin de son pays et de sa femme, et la vénérable Nymphe Kalypsô, la très noble Déesse, le retenait dans ses grottes creuses, le désirant pour mari. Et quand le temps vint, après le déroulement des années, où les Dieux voulurent qu'il revît sa demeure en Ithakè, même alors il devait subir des combats au milieu des siens. Et tous les Dieux le prenaient en pitié, excepté Poseidaôn, qui était toujours irrité contre le divin Odysseus, jusqu'à ce qu'il fût rentré dans son pays.
+Et Poseidaôn était allé chez les Aithiopiens qui habitent au loin et sont partagés en deux peuples, dont l'un regarde du côté de Hypériôn, au couchant, et l'autre au levant. Et le Dieu y était allé pour une hécatombe de taureaux et d'agneaux. Et comme il se réjouissait, assis à ce repas, les autres Dieux étaient réunis dans la demeure royale de Zeus Olympien. Et le Père des hommes et des Dieux commença de leur parler, se rappelant dans son cœur l'irréprochable Aigisthos que l'illustre Orestès Agamemnonide avait tué. Se souvenant de cela, il dit ces paroles aux Immortels :
+— Ah ! combien les hommes accusent les Dieux ! Ils disent que leurs maux viennent de nous, et, seuls, ils aggravent leur destinée par leur démence. Maintenant, voici qu'Aigisthos, contre le destin, a épousé la femme de l'Atréide et a tué ce dernier, sachant quelle serait sa mort terrible ; car nous l'avions prévenu par Herméias, le vigilant tueur d'Argos, de ne point tuer Agamemnôn et de ne point désirer sa femme, de peur que l'Atréide Orestès se vengeât, ayant grandi et désirant revoir son pays. Herméias parla ainsi, mais son conseil salutaire n'a point persuadé l'esprit d'Aigisthos, et, maintenant, celui-ci a tout expié d'un coup.`],
+  cyclope: ['nl', `Il parla ainsi, et il tomba à la renverse, et il gisait, courbant son cou monstrueux, et le sommeil qui dompte tout le saisit. Aussitôt je mis l'épieu sous la cendre, pour l'échauffer ; et je rassurai mes compagnons, afin qu'épouvantés, ils ne m'abandonnassent pas. Puis, comme l'épieu d'olivier, bien que vert, allait s'enflammer dans le feu, car il brûlait violemment, alors je le retirai du feu. Et mes compagnons étaient autour de moi, et un Daimôn nous inspira un grand courage. Ayant saisi l'épieu d'olivier aigu par le bout, ils l'enfoncèrent dans l'œil du Kyklôps, et moi, appuyant dessus, je le tournais, comme un constructeur de nefs troue le bois avec une tarière, tandis que ses compagnons la fixent des deux côtés avec une courroie, et qu'elle tourne sans s'arrêter. Ainsi nous tournions l'épieu enflammé dans son œil.`],
+  renart: ['espace', `Sans perdre de temps, il étend la patte sur le bord d'un panier, se dresse doucement, dérange la couverture, et tire à lui deux douzaines des plus beaux harengs. Ce fut pour aviser avant tout à la grosse faim qui le travaillait. D'ailleurs il ne se pressa pas, peut-être même eut-il le loisir de regretter l'absence de sel ; mais il n'avait pas intention de se contenter de si peu. Dans le panier voisin frétillaient les anguilles : il en attira vers lui cinq à six des plus belles ; la difficulté était de les emporter, car il n'avait plus faim. Que fait-il ? Il aperçoit dans la charrette une botte de ces ardillons d'osier qui servent à embrocher les poissons : il en prend deux ou trois, les passe dans la tête des anguilles, puis se roule de façon à former de ces ardillons une triple ceinture, dont il rapproche les extrémités en tresse. Il s'agissait maintenant de quitter la voiture ; ce fut un jeu pour lui : seulement il attendit que l'ornière vînt trancher sur le vert gazon, pour se couler sans bruit et sans risque de laisser après lui les anguilles.
+Et cela fait, il aurait eu regret d'épargner un brocart aux voituriers. « Dieu vous maintienne en joie, beaux vendeurs de poisson ! leur cria-t-il. J'ai fait avec vous un partage de frère : j'ai mangé vos plus gros harengs et j'emporte vos meilleures anguilles ; mais je laisse le plus grand nombre. »`],
+  "L'Avare (acte IV, scène 7)": ['espace', `N'est-il point là ? n'est-il point ici ? Qui est-ce ? Arrête. <em>(À lui-même, se prenant par le bras.)</em> Rends-moi mon argent, coquin… Ah ! c'est moi ! Mon esprit est troublé, et j'ignore où je suis, qui je suis, et ce que je fais. Hélas ! mon pauvre argent ! mon pauvre argent ! mon cher ami ! on m'a privé de toi ; et puisque tu m'es enlevé, j'ai perdu mon support, ma consolation, ma joie : tout est fini pour moi, et je n'ai plus que faire au monde. Sans toi, il m'est impossible de vivre. C'en est fait ; je n'en puis plus ; je me meurs ; je suis mort ; je suis enterré. N'y a-t-il personne qui veuille me ressusciter, en me rendant mon cher argent, ou en m'apprenant qui l'a pris ? Euh ! que dites-vous ? Ce n'est personne. Il faut, qui que ce soit qui ait fait le coup, qu'avec beaucoup de soin on ait épié l'heure ; et l'on a choisi justement le temps que je parlais à mon traître de fils. Sortons. Je veux aller quérir la justice, et faire donner la question à toute ma maison ; à servantes, à valets, à fils, à fille, et à moi aussi. Que de gens assemblés ! Je ne jette mes regards sur personne qui ne me donne des soupçons, et tout me semble mon voleur. Hé ! de quoi est-ce qu'on parle là ? de celui qui m'a dérobé ? Quel bruit fait-on là-haut ? Est-ce mon voleur qui y est ? De grâce, si l'on sait des nouvelles de mon voleur, je supplie que l'on m'en dise. N'est-il point caché là parmi vous ? Ils me regardent tous, et se mettent à rire. Vous verrez qu'ils ont part, sans doute, au vol que l'on m'a fait. Allons, vite, des commissaires, des archers, des prévôts, des juges, des gênes, des potences, et des bourreaux ! Je veux faire pendre tout le monde ; et si je ne retrouve mon argent, je me pendrai moi-même après.`],
+  jourdain: ['espace', `Je voudrais donc lui mettre dans un billet : <em>Belle marquise, vos beaux yeux me font mourir d'amour</em> ; mais je voudrais que cela fût mis d'une manière galante, que cela fût tourné gentiment.
+LE MAÎTRE DE PHILOSOPHIE. — Mettre que les feux de ses yeux réduisent votre cœur en cendres ; que vous souffrez nuit et jour pour elle les violences d'un…
+MONSIEUR JOURDAIN. — Non, non, non, je ne veux point tout cela. Je ne veux que ce que je vous ai dit : <em>Belle marquise, vos beaux yeux me font mourir d'amour</em>.
+LE MAÎTRE DE PHILOSOPHIE. — Il faut bien étendre un peu la chose.
+MONSIEUR JOURDAIN. — Non, vous dis-je. Je ne veux que ces seules paroles-là dans le billet, mais tournées à la mode, bien arrangées comme il faut. Je vous prie de me dire un peu, pour voir, les diverses manières dont on les peut mettre.
+LE MAÎTRE DE PHILOSOPHIE. — On les peut mettre premièrement comme vous avez dit : <em>Belle marquise, vos beaux yeux me font mourir d'amour</em>. Ou bien : <em>D'amour mourir me font, belle marquise, vos beaux yeux</em>. Ou bien : <em>Vos yeux beaux d'amour me font, belle marquise, mourir</em>. Ou bien : <em>Mourir vos beaux yeux, belle marquise, d'amour me font</em>. Ou bien : <em>Me font vos yeux beaux mourir, belle marquise, d'amour</em>.
+MONSIEUR JOURDAIN. — Mais de toutes ces façons-là, laquelle est la meilleure ?
+LE MAÎTRE DE PHILOSOPHIE. — Celle que vous avez dite : <em>Belle marquise, vos beaux yeux me font mourir d'amour</em>.
+MONSIEUR JOURDAIN. — Cependant je n'ai point étudié, et j'ai fait cela tout du premier coup. Je vous remercie de tout mon cœur, et vous prie de venir demain de bonne heure.
+LE MAÎTRE DE PHILOSOPHIE. — Je n'y manquerai pas.`],
+  scapin: ['nl', `SCAPIN. — Une méchante destinée conduit quelquefois les personnes.
+GÉRONTE. — Il faut, Scapin, il faut que tu fasses ici l'action d'un serviteur fidèle.
+SCAPIN. — Quoi, Monsieur ?
+GÉRONTE. — Que tu ailles dire à ce Turc qu'il me renvoie mon fils, et que tu te mettes à sa place jusqu'à ce que j'aie amassé la somme qu'il demande.
+SCAPIN. — Hé ! Monsieur, songez-vous à ce que vous dites ? et vous figurez-vous que ce Turc ait si peu de sens que d'aller recevoir un misérable comme moi à la place de votre fils ?
+GÉRONTE. — Que diable allait-il faire dans cette galère ?
+SCAPIN. — Il ne devinait pas ce malheur. Songez, monsieur, qu'il ne m'a donné que deux heures.
+GÉRONTE. — Tu dis qu'il demande…
+SCAPIN. — Cinq cents écus.
+GÉRONTE. — Cinq cents écus ! N'a-t-il point de conscience ?
+SCAPIN. — Vraiment oui, de la conscience à un Turc !
+GÉRONTE. — Sait-il bien ce que c'est que cinq cents écus ?
+SCAPIN. — Oui, monsieur ; il sait que c'est mille cinq cents livres.
+GÉRONTE. — Croit-il, le traître, que mille cinq cents livres se trouvent dans le pas d'un cheval ?
+SCAPIN. — Ce sont des gens qui n'entendent point de raison.
+GÉRONTE. — Mais que diable allait-il faire à cette galère ?
+SCAPIN. — Il est vrai. Mais quoi ! on ne prévoyait pas les choses. De grâce, Monsieur, dépêchez !
+GÉRONTE. — Tiens, voilà la clef de mon armoire.
+SCAPIN. — Bon.
+GÉRONTE. — Tu l'ouvriras.
+SCAPIN. — Fort bien.
+GÉRONTE. — Tu trouveras une grosse clef du côté gauche, qui est celle de mon grenier.
+SCAPIN. — Oui.
+GÉRONTE. — Tu iras prendre toutes les hardes qui sont dans cette grande manne, et tu les vendras aux fripiers, pour aller racheter mon fils.
+SCAPIN. — Eh, Monsieur ! rêvez-vous ? Je n'aurais pas cent francs de tout ce que vous dites ; et, de plus, vous savez le peu de temps qu'on m'a donné.
+GÉRONTE. — Mais que diable allait-il faire à cette galère ?
+SCAPIN. — Oh ! que de paroles perdues ! Laissez là cette galère, et songez que le temps presse, et que vous courez risque de perdre votre fils. Hélas ! mon pauvre maître ! peut-être que je ne te verrai de ma vie, et qu'à l'heure que je parle, on t'emmène esclave en Alger. Mais le ciel me sera témoin que j'ai fait pour toi tout ce que j'ai pu ; et que, si tu manques à être racheté, il n'en faut accuser que le peu d'amitié d'un père.`],
+  sevigne: ['espace', `Madame de Coulanges dit : Voilà qui est bien difficile à deviner ! c'est madame de la Vallière. Point du tout, madame. C'est donc mademoiselle de Retz ? Point du tout ; vous êtes bien provinciale. Ah ! vraiment, nous sommes bien bêtes, dites-vous : c'est mademoiselle Colbert. Encore moins. C'est assurément mademoiselle de Créqui. Vous n'y êtes pas. Il faut donc à la fin vous le dire : il épouse, dimanche, au Louvre, avec la permission du roi, mademoiselle, mademoiselle de… mademoiselle, devinez le nom ; il épouse Mademoiselle, ma foi ! par ma foi ! ma foi jurée ! Mademoiselle, la grande Mademoiselle, Mademoiselle, fille de feu Monsieur, Mademoiselle, petite-fille de Henri IV, mademoiselle d'Eu, mademoiselle de Dombes, mademoiselle de Montpensier, mademoiselle d'Orléans, Mademoiselle, cousine germaine du roi ; Mademoiselle, destinée au trône ; Mademoiselle, le seul parti de France qui fût digne de Monsieur. Voilà un beau sujet de discourir.
+Si vous criez, si vous êtes hors de vous-mêmes, si vous dites que nous avons menti, que cela est faux, qu'on se moque de vous, que voilà une belle raillerie, que cela est bien fade à imaginer ; si enfin vous nous dites des injures, nous trouverons que vous avez raison ; nous en avons fait autant que vous. Adieu ; les lettres qui seront portées par cet ordinaire vous feront voir si nous disons vrai ou non.`],
+  'hugo-marseille': ['nl', `Continue d'être bonne et douce et de faire ma joie. Sois attentive et tendre avec ton excellente mère. Elle vous aime tant et elle est si digne d'être aimée.
+Toutes les nuits je regarde les étoiles comme nous faisions le soir sur le balcon de la place Royale, et je pense à toi, ma Didine. Je vois avec plaisir que tu aimes et que tu comprends la nature. La nature, c'est le visage du bon Dieu. Il nous regarde par là, et c'est là que nous pouvons lire sa pensée.
+Au moment où cette lettre te parviendra, vous serez sur le point de partir pour Paris. Peut-être même serez-vous déjà partis. Moi aussi, dans quelques jours, je vais commencer mon mouvement de retour. Je laisserai derrière moi le beau temps et le beau soleil, mais devant moi je t'aurai, ma Didine bien-aimée, je vous aurai tous. Toute ma vie est dans vous. Je t'embrasse, chère enfant.
+Écris-moi tout de suite à Chalon-sur-Saône, poste restante.`],
+  olympie: ['colle', ` (fin juin ou début de juillet). Cette date avancée n'effrayait personne. Bientôt arrivaient les ambassades des cités grecques, les invités de marque et leurs suites, puis les artistes, les hommes de lettres, les commerçants, en quête de commandes fructueuses ou d'affaires avantageuses et encore la théorie des « m'as-tu vu ? ». Une foire énorme s'installait sur les rives de l'Alphée mais hors de l'enceinte ou Altis : Olympie proprement dite conservait ainsi pendant les fêtes sa sereine beauté et sa majesté tranquille.
+Au début, les Jeux ne duraient qu'un jour ; mais le nombre des concurrents augmentait sans cesse ; il arriva qu'en l'an 472 on ne put finir que fort avant dans la nuit et, dès lors, la durée réglementaire fut de cinq jours. Le premier jour se passait en cérémonies et en sacrifices ; de riches offrandes étaient présentées à tous les autels ; on procédait également au tirage au sort pour l'ordre des concours et les athlètes prêtaient serment devant la statue de Zeus. Le deuxième et le troisième jour avaient lieu les courses à pied (fond et vitesse), la lutte, le ceste, le pugilat, le pancrace ; les éphèbes concouraient d'abord et les adultes ensuite. Pour éviter la chaleur, on commençait dès l'aube. Bien avant le lever du soleil, le stade d'Olympie, long de 211 mètres, large de 32 et pouvant contenir 40 000 spectateurs, était rempli de monde.
+Sitôt que les premiers rayons de l'astre passant la cime des montagnes d'Arcadie éclairaient la plaine, des fanfares retentissaient et le cortège officiel, les juges vêtus de pourpre, les ambassadeurs, les invités prenaient place sur les gradins.`],
+  notredame: ['pointvirgule', `tout ensemble une et complexe comme les Iliades et les Romanceros dont elle est sœur ; produit prodigieux de la cotisation de toutes les forces d'une époque, où sur chaque pierre on voit saillir en cent façons la fantaisie de l'ouvrier disciplinée par le génie de l'artiste ; sorte de création humaine, en un mot, puissante et féconde comme la création divine dont elle semble avoir dérobé le double caractère : variété, éternité.
+Et ce que nous disons ici de la façade, il faut le dire de l'église entière ; et ce que nous disons de l'église cathédrale de Paris, il faut le dire de toutes les églises de la chrétienté au moyen âge. Tout se tient dans cet art venu de lui-même, logique et bien proportionné. Mesurer l'orteil du pied, c'est mesurer le géant.
+Revenons à la façade de Notre-Dame, telle qu'elle nous apparaît encore à présent, quand nous allons pieusement admirer la grave et puissante cathédrale, qui terrifie, au dire de ses chroniqueurs.
+Trois choses importantes manquent aujourd'hui à cette façade. D'abord le degré de onze marches qui l'exhaussait jadis au-dessus du sol ; ensuite la série inférieure de statues qui occupait les niches des trois portails, et la série supérieure des vingt-huit plus anciens rois de France, qui garnissait la galerie du premier étage, à partir de Childebert jusqu'à Philippe-Auguste, tenant en main « la pomme impériale ».
+Le degré, c'est le temps qui l'a fait disparaître en élevant d'un progrès irrésistible et lent le niveau du sol de la Cité. Mais, tout en faisant dévorer une à une, par cette marée montante du pavé de Paris, les onze marches qui ajoutaient à la hauteur majestueuse de l'édifice, le temps a rendu à l'église plus peut-être qu'il ne lui a ôté, car c'est le temps qui a répandu sur la façade cette sombre couleur des siècles qui fait de la vieillesse des monuments l'âge de leur beauté.`],
+  carcassonne: ['colle', `par Limoux, Alet, Quillan, Mont-Louis, Livia, Puicerda ou Campredon.
+Les Romains. — Vers l'an 636 de Rome, le Sénat, sur l'avis de Lucius Crassus, ayant décidé qu'une Colonie Romaine serait établie à Narbonne, la lisière des Pyrénées fut bientôt munie de postes importants afin de conserver les passages en Espagne et de défendre le cours des rivières. Les peuples Volkes-Tectosages n'ayant pas opposé de résistance aux armées romaines, la République accorda aux habitants de Carcassonne, de Lodève, de Nîmes, de Pézenas et de Toulouse la faculté de se gouverner suivant leurs lois et sous leurs magistrats. L'an 70 avant J.-C., Carcassonne fut placée au nombre des Cités nobles ou élues. On ne sait quelle fut la destinée de Carcassonne depuis cette époque jusqu'au IVe siècle. Elle jouit, comme toutes les villes de la Gaule méridionale, d'une paix profonde ; mais après les désastres de l'Empire, elle ne fut plus considérée que comme une citadelle.
+En 350 les Francs s'en emparèrent, mais peu après les Romains y rentrèrent.
+Les Visigoths. — En 407, les Goths pénétrèrent dans la Narbonnaise première, ravagèrent cette province, passèrent en Espagne, et, en 436, Théodoric, roi des Visigoths, s'empara de Carcassonne. Par le traité de paix qu'il conclut avec l'Empire en 439, il demeura possesseur de cette ville, de tout son territoire et de la Novempopulanie, située à l'ouest de Toulouse.
+En 508, Clovis mit le siège devant Carcassonne et fut obligé de lever son camp sans avoir pu s'emparer de la ville.`],
+  'Le Horla (le début)': ['virgule', `qui l'attachent à ce qu'on pense et à ce qu'on mange, aux usages comme aux nourritures, aux locutions locales, aux intonations des paysans, aux odeurs du sol, des villages et de l'air lui-même.
+J'aime ma maison où j'ai grandi. De mes fenêtres, je vois la Seine qui coule, le long de mon jardin, derrière la route, presque chez moi, la grande et large Seine, qui va de Rouen au Havre, couverte de bateaux qui passent.
+À gauche, là-bas, Rouen, la vaste ville aux toits bleus, sous le peuple pointu des clochers gothiques. Ils sont innombrables, frêles ou larges, dominés par la flèche de fonte de la cathédrale, et pleins de cloches qui sonnent dans l'air bleu des belles matinées, jetant jusqu'à moi leur doux et lointain bourdonnement de fer, leur chant d'airain que la brise m'apporte, tantôt plus fort et tantôt plus affaibli, suivant qu'elle s'éveille ou s'assoupit.
+Comme il faisait bon ce matin !
+Vers onze heures, un long convoi de navires, traînés par un remorqueur, gros comme une mouche, et qui râlait de peine en vomissant une fumée épaisse, défila devant ma grille.
+Après deux goélettes anglaises, dont le pavillon rouge ondoyait sur le ciel, venait un superbe trois-mâts brésilien, tout blanc, admirablement propre et luisant. Je le saluai, je ne sais pourquoi, tant ce navire me fit plaisir à voir.
+12 mai. — J'ai un peu de fièvre depuis quelques jours ; je me sens souffrant, ou plutôt je me sens triste.
+D'où viennent ces influences mystérieuses qui changent en découragement notre bonheur et notre confiance en détresse. On dirait que l'air, l'air invisible est plein d'inconnaissables Puissances, dont nous subissons les voisinages mystérieux. Je m'éveille plein de gaîté, avec des envies de chanter dans la gorge. — Pourquoi ? — Je descends le long de l'eau ; et soudain, après une courte promenade, je rentre désolé, comme si quelque malheur m'attendait chez moi. — Pourquoi ? — Est-ce un frisson de froid qui, frôlant ma peau, a ébranlé mes nerfs et assombri mon âme ? Est-ce la forme des nuages, ou la couleur du jour, la couleur des choses, si variable, qui, passant par mes yeux, a troublé ma pensée ? Sait-on ? Tout ce qui nous entoure, tout ce que nous voyons sans le regarder, tout ce que nous frôlons sans le connaître, tout ce que nous touchons sans le palper, tout ce que nous rencontrons sans le distinguer, a sur nous, sur nos organes et, par eux, sur nos idées, sur notre cœur lui-même, des effets rapides, surprenants et inexplicables ?
+Comme il est profond, ce mystère de l'Invisible ! Nous ne le pouvons sonder avec nos sens misérables, avec nos yeux qui ne savent apercevoir ni le trop petit, ni le trop grand, ni le trop près, ni le trop loin, ni les habitants d'une étoile, ni les habitants d'une goutte d'eau… avec nos oreilles qui nous trompent, car elles nous transmettent les vibrations de l'air en notes sonores. Elles sont des fées qui font ce miracle de changer en bruit ce mouvement et par cette métamorphose donnent naissance à la musique, qui rend chantante l'agitation muette de la nature… avec notre odorat, plus faible que celui du chien… avec notre goût, qui peut à peine discerner l'âge d'un vin !`],
+  'Germinal (le début)': ['espace', `Devant lui, il ne voyait même pas le sol noir, et il n'avait la sensation de l'immense horizon plat que par les souffles du vent de mars, des rafales larges comme sur une mer, glacées d'avoir balayé des lieues de marais et de terres nues. Aucune ombre d'arbre ne tachait le ciel, le pavé se déroulait avec la rectitude d'une jetée, au milieu de l'embrun aveuglant des ténèbres.
+L'homme était parti de Marchiennes vers deux heures. Il marchait d'un pas allongé, grelottant sous le coton aminci de sa veste et de son pantalon de velours. Un petit paquet, noué dans un mouchoir à carreaux, le gênait beaucoup ; et il le serrait contre ses flancs, tantôt d'un coude, tantôt de l'autre, pour glisser au fond de ses poches les deux mains à la fois, des mains gourdes que les lanières du vent d'est faisaient saigner. Une seule idée occupait sa tête vide d'ouvrier sans travail et sans gîte, l'espoir que le froid serait moins vif après le lever du jour. Depuis une heure, il avançait ainsi, lorsque sur la gauche, à deux kilomètres de Montsou, il aperçut des feux rouges, trois brasiers brûlant au plein air, et comme suspendus. D'abord, il hésita, pris de crainte ; puis, il ne put résister au besoin douloureux de se chauffer un instant les mains.
+Un chemin creux s'enfonçait. Tout disparut. L'homme avait à droite une palissade, quelque mur de grosses planches fermant une voie ferrée ; tandis qu'un talus d'herbe s'élevait à gauche, surmonté de pignons confus, d'une vision de village aux toitures basses et uniformes. Il fit environ deux cents pas. Brusquement, à un coude du chemin, les feux reparurent près de lui, sans qu'il comprît davantage comment ils brûlaient si haut dans le ciel mort, pareils à des lunes fumeuses. Mais, au ras du sol, un autre spectacle venait de l'arrêter. C'était une masse lourde, un tas écrasé de constructions, d'où se dressait la silhouette d'une cheminée d'usine ; de rares lueurs sortaient des fenêtres encrassées, cinq ou six lanternes tristes étaient pendues dehors, à des charpentes dont les bois noircis alignaient vaguement des profils de tréteaux gigantesques ; et, de cette apparition fantastique, noyée de nuit et de fumée, une seule voix montait, la respiration grosse et longue d'un échappement de vapeur, qu'on ne voyait point.
+Alors, l'homme reconnut une fosse. Il fut repris de honte : à quoi bon ? il n'y aurait pas de travail. Au lieu de se diriger vers les bâtiments, il se risqua enfin à gravir le terri, sur lequel brûlaient les trois feux de houille, dans des corbeilles de fonte, pour éclairer et réchauffer la besogne. Les ouvriers de la coupe à terre avaient dû travailler tard, on sortait encore les déblais inutiles. Maintenant, il entendait les moulineurs pousser les trains sur les tréteaux, il distinguait des ombres vivantes culbutant les berlines, près de chaque feu.
+— Bonjour, dit-il en s'approchant d'une des corbeilles.
+Tournant le dos au brasier, le charretier était debout, un vieillard vêtu d'un tricot de laine violette, coiffé d'une casquette en poil de lapin ; pendant que son cheval, un gros cheval jaune, attendait, dans une immobilité de pierre, qu'on eût vidé les six berlines montées par lui. Le manœuvre employé au culbuteur, un gaillard roux et efflanqué, ne se pressait guère, pesait sur le levier d'une main endormie. Et, là-haut, le vent redoublait, une bise glaciale, dont les grandes haleines régulières passaient comme des coups de faux.`],
+  parure: ['nl', `Elle fut simple ne pouvant être parée, mais malheureuse comme une déclassée ; car les femmes n'ont point de caste ni de race, leur beauté, leur grâce et leur charme leur servant de naissance et de famille. Leur finesse native, leur instinct d'élégance, leur souplesse d'esprit, sont leur seule hiérarchie, et font des filles du peuple les égales des plus grandes dames.
+Elle souffrait sans cesse, se sentant née pour toutes les délicatesses et tous les luxes. Elle souffrait de la pauvreté de son logement, de la misère des murs, de l'usure des sièges, de la laideur des étoffes. Toutes ces choses, dont une autre femme de sa caste ne se serait même pas aperçue, la torturaient et l'indignaient. La vue de la petite Bretonne qui faisait son humble ménage éveillait en elle des regrets désolés et des rêves éperdus. Elle songeait aux antichambres muettes, capitonnées avec des tentures orientales, éclairées par de hautes torchères de bronze, et aux deux grands valets en culotte courte qui dorment dans les larges fauteuils, assoupis par la chaleur lourde du calorifère. Elle songeait aux grands salons vêtus de soie ancienne, aux meubles fins portant des bibelots inestimables, et aux petits salons coquets, parfumés, faits pour la causerie de cinq heures avec les amis les plus intimes, les hommes connus et recherchés dont toutes les femmes envient et désirent l'attention.
+Quand elle s'asseyait, pour dîner, devant la table ronde couverte d'une nappe de trois jours, en face de son mari qui découvrait la soupière en déclarant d'un air enchanté : « Ah ! le bon pot-au-feu ! je ne sais rien de meilleur que cela… », elle songeait aux dîners fins, aux argenteries reluisantes, aux tapisseries peuplant les murailles de personnages anciens et d'oiseaux étranges au milieu d'une forêt de féerie ; elle songeait aux plats exquis servis en des vaisselles merveilleuses, aux galanteries chuchotées et écoutées avec un sourire de sphinx, tout en mangeant la chair rose d'une truite ou des ailes de gélinotte.
+Elle n'avait pas de toilettes, pas de bijoux, rien. Et elle n'aimait que cela ; elle se sentait faite pour cela. Elle eût tant désiré plaire, être enviée, être séduisante et recherchée.
+Elle avait une amie riche, une camarade de couvent qu'elle ne voulait plus aller voir, tant elle souffrait en revenant. Et elle pleurait pendant des jours entiers, de chagrin, de regret, de désespoir et de détresse.
+Or, un soir, son mari rentra, l'air glorieux, et tenant à la main une large enveloppe.
+— Tiens, dit-il, voici quelque chose pour toi.
+Elle déchira vivement le papier et en tira une carte qui portait ces mots :
+« Le ministre de l'Instruction publique et Mme Georges Ramponneau prient M. et Mme Loisel de leur faire l'honneur de venir passer la soirée à l'hôtel du ministère, le lundi 18 janvier. »`],
+  'Le Pont Mirabeau (le début)': ['nl', `
+L'amour s'en va comme cette eau courante
+L'amour s'en va
+Comme la vie est lente
+Et comme l'Espérance est violente
+
+Vienne la nuit sonne l'heure
+Les jours s'en vont je demeure
+
+Passent les jours et passent les semaines
+Ni temps passé
+Ni les amours reviennent
+Sous le pont Mirabeau coule la Seine
+
+Vienne la nuit sonne l'heure
+Les jours s'en vont je demeure`],
+  cid: ['slash', `L'insolent en eût perdu la vie ; / Mais mon âge a trompé ma généreuse envie : / Et ce fer que mon bras ne peut plus soutenir, / Je le remets au tien pour venger et punir. / Va contre un arrogant éprouver ton courage : / Ce n'est que dans le sang qu'on lave un tel outrage ; / Meurs ou tue. Au surplus, pour ne te point flatter, / Je te donne à combattre un homme à redouter : / Je l'ai vu, tout couvert de sang et de poussière, / Porter partout l'effroi dans une armée entière. / J'ai vu par sa valeur cent escadrons rompus ; / Et pour t'en dire encor quelque chose de plus, / Plus que brave soldat, plus que grand capitaine, / C'est…
+DON RODRIGUE. — De grâce, achevez.
+DON DIÈGUE. — Le père de Chimène.
+DON RODRIGUE. — Le…
+DON DIÈGUE. — Ne réplique point, je connais ton amour ; / Mais qui peut vivre infâme est indigne du jour. / Plus l'offenseur est cher, et plus grande est l'offense. / Enfin tu sais l'affront, et tu tiens la vengeance : / Je ne te dis plus rien. Venge-moi, venge-toi ; / Montre-toi digne fils d'un père tel que moi. / Accablé des malheurs où le destin me range, / Je vais les déplorer : va, cours, vole, et nous venge.
+<em>Scène 6. Don Rodrigue, seul.</em>
+DON RODRIGUE. — Percé jusques au fond du cœur / D'une atteinte imprévue aussi bien que mortelle, / Misérable vengeur d'une juste querelle, / Et malheureux objet d'une injuste rigueur, / Je demeure immobile, et mon âme abattue / Cède au coup qui me tue. / Si près de voir mon feu récompensé, / Ô Dieu, l'étrange peine ! / En cet affront mon père est l'offensé, / Et l'offenseur le père de Chimène ! / Que je sens de rudes combats ! / Contre mon propre honneur mon amour s'intéresse : / Il faut venger un père, et perdre une maîtresse : / L'un m'anime le cœur, l'autre retient mon bras. / Réduit au triste choix ou de trahir ma flamme, / Ou de vivre en infâme, / Des deux côtés mon mal est infini. / Ô Dieu, l'étrange peine ! / Faut-il laisser un affront impuni ? / Faut-il punir le père de Chimène ?`],
+  ruyblas: ['slash', `Mais voyez. — Du ponant jusques à l'orient, / L'Europe, qui vous hait, vous regarde en riant. / Comme si votre roi n'était plus qu'un fantôme, / La Hollande et l'Anglais partagent ce royaume ; / Rome vous trompe ; il faut ne risquer qu'à demi / Une armée en Piémont, quoique pays ami ; / La Savoie et son duc sont pleins de précipices ; / La France, pour vous prendre, attend des jours propices ; / L'Autriche aussi vous guette. — Et l'infant bavarois / Se meurt, vous le savez. — Quant à vos vice-rois, / Médina, fou d'amour, emplit Naples d'esclandres, / Vaudémont vend Milan, Leganez perd les Flandres. / Quel remède à cela ? — L'État est indigent ; / L'État est épuisé de troupes et d'argent ; / Nous avons sur la mer, où Dieu met ses colères, / Perdu trois cents vaisseaux, sans compter les galères ! / Et vous osez !… — Messieurs, en vingt ans, songez-y, / Le peuple, — j'en ai fait le compte, et c'est ainsi ! — / Portant sa charge énorme et sous laquelle il ploie, / Pour vous, pour vos plaisirs, […] / Le peuple misérable, et qu'on pressure encor, / A sué quatre cent trente millions d'or ! / Et ce n'est pas assez ! et vous voulez, mes maîtres !… — / Ah ! j'ai honte pour vous ! — Au dedans, routiers, reîtres, / Vont battant le pays et brûlant la moisson. / L'escopette est braquée au coin de tout buisson. / Comme si c'était peu de la guerre des princes, / Guerre entre les couvents, guerre entre les provinces, / Tous voulant dévorer leur voisin éperdu, / Morsures d'affamés sur un vaisseau perdu !`],
+  cyrano: ['slash', `Curieux : « De quoi sert cette oblongue capsule ? / D'écritoire, monsieur, ou de boîte à ciseaux ? » / Gracieux : « Aimez-vous à ce point les oiseaux / Que paternellement vous vous préoccupâtes / De tendre ce perchoir à leurs petites pattes ? » / Truculent : « Çà, monsieur, lorsque vous pétunez, / La vapeur du tabac vous sort-elle du nez / Sans qu'un voisin ne crie au feu de cheminée ? » / Prévenant : « Gardez-vous, votre tête entraînée / Par ce poids, de tomber en avant sur le sol ! » / Tendre : « Faites-lui faire un petit parasol / De peur que sa couleur au soleil ne se fane ! » / Pédant : « L'animal seul, monsieur, qu'Aristophane / Appelle Hippocampelephantocamélos / Dut avoir sous le front tant de chair sur tant d'os ! » / Cavalier : « Quoi, l'ami, ce croc est à la mode ? / Pour pendre son chapeau, c'est vraiment très commode ! » / Emphatique : « Aucun vent ne peut, nez magistral, / T'enrhumer tout entier, excepté le mistral ! » / Dramatique : « C'est la Mer Rouge quand il saigne ! » / Admiratif : « Pour un parfumeur, quelle enseigne ! » / Lyrique : « Est-ce une conque, êtes-vous un triton ? » / Naïf : « Ce monument, quand le visite-t-on ? » / Respectueux : « Souffrez, monsieur, qu'on vous salue, / C'est là ce qui s'appelle avoir pignon sur rue ! » / Campagnard : « Hé, ardé ! C'est-y un nez ? Nanain ! / C'est queuqu'navet géant ou ben queuqu'melon nain ! » / Militaire : « Pointez contre cavalerie ! » / Pratique : « Voulez-vous le mettre en loterie ? / Assurément, monsieur, ce sera le gros lot ! » / Enfin parodiant Pyrame en un sanglot : / « Le voilà donc ce nez qui des traits de son maître / A détruit l'harmonie ! Il en rougit, le traître ! » / — Voilà ce qu'à peu près, mon cher, vous m'auriez dit / Si vous aviez un peu de lettres et d'esprit : / Mais d'esprit, ô le plus lamentable des êtres, / Vous n'en eûtes jamais un atome, et de lettres / Vous n'avez que les trois qui forment le mot : sot ! / Eussiez-vous eu, d'ailleurs, l'invention qu'il faut / Pour pouvoir là, devant ces nobles galeries, / Me servir toutes ces folles plaisanteries, / Que vous n'en eussiez pas articulé le quart / De la moitié du commencement d'une, car / Je me les sers moi-même, avec assez de verve, / Mais je ne permets pas qu'un autre me les serve.`],
+  persanes: ['nl', `Tant d'honneurs ne laissent pas d'être à charge : je ne me croyais pas un homme si curieux et si rare ; et, quoique j'aie très bonne opinion de moi, je ne me serais jamais imaginé que je dusse troubler le repos d'une grande ville où je n'étais point connu. Cela me fit résoudre à quitter l'habit persan et à en endosser un à l'européenne, pour voir s'il resterait encore dans ma physionomie quelque chose d'admirable. Cet essai me fit connaître ce que je valais réellement : libre de tous les ornements étrangers, je me vis apprécié au plus juste. J'eus sujet de me plaindre de mon tailleur, qui m'avait fait perdre en un instant l'attention et l'estime publique : car j'entrai tout à coup dans un néant affreux. Je demeurais quelquefois une heure dans une compagnie sans qu'on m'eût regardé, et qu'on m'eût mis en occasion d'ouvrir la bouche. Mais, si quelqu'un, par hasard, apprenait à la compagnie que j'étais Persan, j'entendais aussitôt autour de moi un bourdonnement : « Ah ! ah ! Monsieur est Persan ? c'est une chose bien extraordinaire ! Comment peut-on être Persan ? »`],
+  jaccuse: ['avant', `Monsieur le Président,
+Me permettez-vous, dans ma gratitude pour le bienveillant accueil que vous m'avez fait un jour, d'avoir le souci de votre juste gloire et de vous dire que votre étoile, si heureuse jusqu'ici, est menacée de la plus honteuse, de la plus ineffaçable des taches ?
+Vous êtes sorti sain et sauf des basses calomnies, vous avez conquis les cœurs. Vous apparaissez rayonnant dans l'apothéose de cette fête patriotique que l'alliance russe a été pour la France, et vous vous préparez à présider au solennel triomphe de notre Exposition universelle, qui couronnera notre grand siècle de travail, de vérité et de liberté. Mais quelle tache de boue sur votre nom — j'allais dire sur votre règne — que cette abominable affaire Dreyfus ! Un conseil de guerre vient, par ordre, d'oser acquitter un Esterhazy, soufflet suprême à toute vérité, à toute justice. Et c'est fini, la France a sur la joue cette souillure, l'histoire écrira que c'est sous votre présidence qu'un tel crime social a pu être commis.
+Puisqu'ils ont osé, j'oserai aussi, moi. La vérité, je la dirai, car j'ai promis de la dire, si la justice, régulièrement saisie, ne la faisait pas, pleine et entière. Mon devoir est de parler, je ne veux pas être complice. Mes nuits seraient hantées par le spectre de l'innocent qui expie là-bas, dans la plus affreuse des tortures, un crime qu'il n'a pas commis.
+Et c'est à vous, monsieur le Président, que je la crierai, cette vérité, de toute la force de ma révolte d'honnête homme. Pour votre honneur, je suis convaincu que vous l'ignorez. Et à qui donc dénoncerai-je la tourbe malfaisante des vrais coupables, si ce n'est à vous, le premier magistrat du pays ?
+[…]
+Telle est donc la simple vérité, monsieur le Président, et elle est effroyable, elle restera pour votre présidence une souillure. Je me doute bien que vous n'avez aucun pouvoir en cette affaire, que vous êtes le prisonnier de la Constitution et de votre entourage. Vous n'en avez pas moins un devoir d'homme, auquel vous songerez, et que vous remplirez. Ce n'est pas, d'ailleurs, que je désespère le moins du monde du triomphe. Je le répète avec une certitude plus véhémente : la vérité est en marche, et rien ne l'arrêtera. C'est d'aujourd'hui seulement que l'affaire commence, puisque aujourd'hui seulement les positions sont nettes : d'une part, les coupables qui ne veulent pas que la lumière se fasse ; de l'autre, les justiciers qui donneront leur vie pour qu'elle soit faite. Quand on enferme la vérité sous terre, elle s'y amasse, elle y prend une force telle d'explosion, que, le jour où elle éclate, elle fait tout sauter avec elle. On verra bien si l'on ne vient pas de préparer, pour plus tard, le plus retentissant des désastres.
+Mais cette lettre est longue, monsieur le Président, et il est temps de conclure.`],
+  misere: ['nl', `Détruire la misère ! oui, cela est possible. Les législateurs et les gouvernants doivent y songer sans cesse ; car, en pareille matière, tant que le possible n'est pas fait, le devoir n'est pas rempli.
+La misère, messieurs, j'aborde ici le vif de la question, voulez-vous savoir où elle en est, la misère ? Voulez-vous savoir jusqu'où elle peut aller, jusqu'où elle va, je ne dis pas en Irlande, je ne dis pas au moyen âge, je dis en France, je dis à Paris, et au temps où nous vivons ? Voulez-vous des faits ?
+Mon Dieu, je n'hésite pas à les citer, ces faits. Ils sont tristes, mais nécessaires à révéler ; et tenez, s'il faut dire toute ma pensée, je voudrais qu'il sortît de cette assemblée, et au besoin j'en ferai la proposition formelle, une grande et solennelle enquête sur la situation vraie des classes laborieuses et souffrantes en France. Je voudrais que tous les faits éclatassent au grand jour. Comment veut-on guérir le mal si l'on ne sonde pas les plaies ?
+Voici donc ces faits.
+Il y a dans Paris, dans ces faubourgs de Paris que le vent de l'émeute soulevait naguère si aisément, il y a des rues, des maisons, des cloaques, où des familles, des familles entières, vivent pêle-mêle, hommes, femmes, jeunes filles, enfants, n'ayant pour lits, n'ayant pour couvertures, j'ai presque dit pour vêtements, que des monceaux infects de chiffons en fermentation, ramassés dans la fange du coin des bornes, espèce de fumier des villes, où des créatures humaines s'enfouissent toutes vivantes pour échapper au froid de l'hiver.
+Voilà un fait. En voici d'autres. Ces jours derniers, un homme, mon Dieu, un malheureux homme de lettres, car la misère n'épargne pas plus les professions libérales que les professions manuelles, un malheureux homme est mort de faim, mort de faim à la lettre, et l'on a constaté, après sa mort, qu'il n'avait pas mangé depuis six jours. Voulez-vous quelque chose de plus douloureux encore ? Le mois passé, pendant la recrudescence du choléra, on a trouvé une mère et ses quatre enfants qui cherchaient leur nourriture dans les débris immondes et pestilentiels des charniers de Montfaucon !
+Eh bien, messieurs, je dis que ce sont là des choses qui ne doivent pas être ; je dis que la société doit dépenser toute sa force, toute sa sollicitude, toute son intelligence, toute sa volonté, pour que de telles choses ne soient pas !`],
+  baudelaire: ['espace', `Qu'elle enrichisse rapidement l'album du voyageur et rende à ses yeux la précision qui manquerait à sa mémoire, qu'elle orne la bibliothèque du naturaliste, exagère les animaux microscopiques, fortifie même de quelques renseignements les hypothèses de l'astronome ; qu'elle soit enfin le secrétaire et le garde-note de quiconque a besoin dans sa profession d'une absolue exactitude matérielle, jusque-là rien de mieux. Qu'elle sauve de l'oubli les ruines pendantes, les livres, les estampes et les manuscrits que le temps dévore, les choses précieuses dont la forme va disparaître et qui demandent une place dans les archives de notre mémoire, elle sera remerciée et applaudie. Mais s'il lui est permis d'empiéter sur le domaine de l'impalpable et de l'imaginaire, sur tout ce qui ne vaut que parce que l'homme y ajoute de son âme, alors malheur à nous !
+Je sais bien que plusieurs me diront : « La maladie que vous venez d'expliquer est celle des imbéciles. Quel homme, digne du nom d'artiste, et quel amateur véritable a jamais confondu l'art avec l'industrie ? » Je le sais, et cependant je leur demanderai à mon tour s'ils croient à la contagion du bien et du mal, à l'action des foules sur les individus et à l'obéissance involontaire, forcée, de l'individu à la foule. Que l'artiste agisse sur le public, et que le public réagisse sur l'artiste, c'est une loi incontestable et irrésistible ; d'ailleurs les faits, terribles témoins, sont faciles à étudier ; on peut constater le désastre. De jour en jour l'art diminue le respect de lui-même, se prosterne devant la réalité extérieure, et le peintre devient de plus en plus enclin à peindre, non pas ce qu'il rêve, mais ce qu'il voit. Cependant c'est un bonheur de rêver, et c'était une gloire d'exprimer ce qu'on rêvait ; mais que dis-je ! connaît-il encore ce bonheur ?
+L'observateur de bonne foi affirmera-t-il que l'invasion de la photographie et la grande folie industrielle sont tout à fait étrangères à ce résultat déplorable ? Est-il permis de supposer qu'un peuple dont les yeux s'accoutument à considérer les résultats d'une science matérielle comme les produits du beau n'a pas singulièrement, au bout d'un certain temps, diminué la faculté de juger et de sentir ce qu'il y a de plus éthéré et de plus immatériel ?`],
+};
+/* raccorder la suite à l'extrait */
+function lxAllonge(T) {
+  const S = SUITES[T.id];
+  if (!S) return T;
+  const [mode, suite] = S;
+  let t = T.texte.replace(/\s+$/, '');
+  if (mode === 'avant') t = `${suite}\n${t}`;
+  else if (mode === 'nl') t = `${t}\n${suite}`;
+  else if (mode === 'espace') t = `${t} ${suite}`;
+  else if (mode === 'colle') t = `${t.replace(/\.$/, '')}${/^\s/.test(suite) ? '' : ' '}${suite}`;
+  else if (mode === 'virgule') t = `${t.replace(/\.$/, ',')} ${suite}`;
+  else if (mode === 'pointvirgule') t = `${t.replace(/\.$/, ' ;')} ${suite}`;
+  else if (mode === 'slash') { const [a, ...r] = suite.split('\n'); t = [`${t} / ${a}`, ...r].join('\n'); }
+  return { ...T, texte: t };
+}
+/* ============================================================
+   MNEMOTEXTES v13 — LES QUESTIONS DANS L'ORDRE DU COLLÈGE (demande de Stéphane, 9 déc. 2026)
+   1. La forme : à quoi reconnaît-on le genre (paragraphes, vers, répliques, lettre, documentaire) ?
+   2. Le narrateur (ou, au théâtre, qui parle).
+   3. Le sous-genre (fable, conte, comédie…), puis le sens : personnages, enjeu, puis sentiments, motivations, sens second.
+   4. Les procédés d'écriture : un au CE (la comparaison d'abord), puis de plus en plus, jusqu'à trois en 4e – 3e.
+      Ils serviront plus tard de modèles d'écriture : chaque explication dit le nom du procédé et à quoi il sert.
+   ============================================================ */
+
+/* 1. LA FORME DU TEXTE */
+const FORMES = {
+  recit: ['un récit', 'des paragraphes qui racontent une histoire, avec des personnages'],
+  poesie: ['un poème', 'des vers, souvent des rimes, regroupés en strophes'],
+  theatre: ['du théâtre', 'des noms de personnages, des répliques et des didascalies'],
+  lettre: ['une lettre', 'quelqu\'un qui écrit à une personne précise et lui dit « tu » ou « vous »'],
+  doc: ['un documentaire', 'des paragraphes qui donnent des informations vraies et des explications'],
+};
+const FORMES_EXPLIC = {
+  recit: 'Le texte est écrit en <strong>paragraphes</strong>, et il <strong>raconte une histoire</strong> avec des personnages : c\'est un <strong>récit</strong>.',
+  poesie: 'Le texte est écrit en <strong>vers</strong> : chaque ligne commence par une majuscule et ne va pas jusqu\'au bout de la page. Les vers riment souvent, et ils sont groupés en <strong>strophes</strong> : c\'est un <strong>poème</strong>.',
+  theatre: 'On voit le <strong>nom des personnages</strong> avant chaque <strong>réplique</strong>, et des <strong>didascalies</strong> (en italique) qui disent comment jouer : c\'est un texte de <strong>théâtre</strong>, écrit pour être joué.',
+  lettre: 'Quelqu\'un écrit à une <strong>personne précise</strong> : il lui parle directement, avec « tu » ou « vous ». Souvent, il y a un lieu, une date, une formule pour saluer et une signature : c\'est une <strong>lettre</strong>.',
+  doc: 'Le texte est écrit en <strong>paragraphes</strong>, mais il ne raconte pas une histoire inventée : il donne des <strong>informations vraies</strong> et des <strong>explications</strong>. C\'est un <strong>documentaire</strong>.',
+};
+function lxQuestionForme(T, genre) {
+  const [nom, signes] = FORMES[genre];
+  const autres = shuffle(Object.keys(FORMES).filter((g) => g !== genre)).slice(0, 2);
+  let ex = FORMES_EXPLIC[genre];
+  if (genre === 'theatre' && T.vers) ex += ' Ici, les répliques sont en plus écrites en <strong>vers</strong> : c\'est du théâtre en vers.';
+  if (genre === 'theatre' && /\s\/\s/.test(T.texte)) ex += ' Ici, les répliques sont en plus écrites en <strong>vers</strong> (le signe « / » sépare les vers) : c\'est du théâtre en vers.';
+  if (genre === 'poesie' && /Fontaine/.test(T.source || '')) ex += ' Ce poème raconte aussi une petite histoire : c\'est une fable.';
+  return ['Regarde d\'abord la forme du texte. À quoi vois-tu son genre ?', `${nom} : ${signes}`,
+    autres.map((g) => `${FORMES[g][0]} : ${FORMES[g][1]}`), ex];
+}
+
+/* 4. LES PROCÉDÉS D'ÉCRITURE, texte par texte */
+const PROCEDES = {
+  /* ---------- CE : un procédé, la comparaison d'abord ---------- */
+  chatbotte: [['Le plus jeune fils dit : « Mes frères, disait-il, pourront gagner leur vie… ». À quoi servent les guillemets « … » ?', 'à montrer qu\'un personnage parle', ['à montrer un titre', 'à montrer que c\'est la fin'], 'Les <strong>guillemets</strong> ouvrent et ferment les <strong>paroles d\'un personnage</strong>. Quand tu écris une histoire, utilise-les pour faire parler tes personnages.']],
+  claudine: [['« un enfant allongé, comme un matou, sur une grosse branche » : à quoi l\'enfant est-il comparé ?', 'à un chat', ['à une branche', 'à un oiseau'], 'Un matou, c\'est un chat. L\'enfant est allongé sur la branche <strong>comme</strong> un chat : c\'est une <strong>comparaison</strong>. Le mot « comme » rapproche deux choses qui se ressemblent, pour qu\'on voie mieux la scène.']],
+  'Le Corbeau et le Renard': [['« Que vous êtes joli ! que vous me semblez beau ! » Pourquoi le Renard emploie-t-il des points d\'exclamation ?', 'pour faire croire qu\'il admire le Corbeau', ['parce qu\'il pose une question', 'parce qu\'il est en colère'], 'Le <strong>point d\'exclamation</strong> montre un sentiment fort, ici l\'<strong>admiration</strong>. Mais c\'est une admiration fausse : le Renard flatte le Corbeau pour avoir le fromage.']],
+  'La Cigale et la Fourmi': [['La Cigale et la Fourmi parlent comme des personnes. Comment appelle-t-on ce procédé ?', 'une personnification', ['une comparaison', 'une rime'], 'Donner à un animal ou à une chose des actions humaines (parler, prêter, danser), c\'est une <strong>personnification</strong>. Les fables l\'utilisent pour parler des défauts des hommes.']],
+  'La Grenouille qui se veut faire aussi grosse que le Bœuf': [['« Elle, qui n\'était pas grosse en tout comme un œuf » : à quoi la Grenouille est-elle comparée ?', 'à un œuf', ['à un bœuf', 'à une pomme'], 'La Grenouille n\'est pas plus grosse qu\'<strong>un œuf</strong> : c\'est une <strong>comparaison</strong>, avec le mot « comme ». Elle montre combien la Grenouille est petite à côté du Bœuf.']],
+  diner: [['Dans « KIKI-LA-DOUCETTE, hautain », à quoi sert le mot « hautain » ?', 'à dire comment le personnage parle', ['à dire le nom du personnage', 'à dire où se passe la scène'], '« Hautain », « gêné », « embarrassé » : ce sont des <strong>didascalies</strong>. Elles disent à l\'acteur <strong>comment</strong> jouer le personnage. On ne les lit pas à voix haute.']],
+  malade: [['« Drelin, drelin, drelin » : que représentent ces mots ?', 'le bruit de la sonnette', ['le nom de la servante', 'une chanson'], 'Un mot qui imite un bruit s\'appelle une <strong>onomatopée</strong>. Argan la <strong>répète</strong> sans arrêt : cette répétition fait rire, et elle montre son impatience.']],
+  sophie: [['« elle était colère, elle est devenue douce ; elle était gourmande, elle est devenue sobre » : qu\'est-ce qui se répète ?', 'la même construction : « elle était… elle est devenue… »', ['le même défaut', 'le même prénom'], 'La phrase reprend plusieurs fois la <strong>même construction</strong>. Cette <strong>répétition</strong> montre bien le changement : chaque défaut devient une qualité.']],
+  'hugo-amiens': [['« bien sage, bien douce, bien tranquille, bien bonne » : quel mot Victor Hugo répète-t-il ?', 'bien', ['sage', 'douce'], 'Victor Hugo <strong>répète</strong> le mot « bien » devant chaque qualité. Cette <strong>répétition</strong> insiste : il veut que sa fille soit très gentille avec sa mère.']],
+  'hugo-treport': [['« c\'est bien beau ; mais […] cela me paraîtrait bien laid » : quels mots Victor Hugo oppose-t-il ?', 'beau et laid', ['mer et papa', 'lettre et joues'], 'Victor Hugo <strong>oppose</strong> deux mots contraires, « beau » et « laid ». Il veut dire que la mer n\'est rien pour lui sans sa famille : <strong>l\'opposition</strong> rend son idée plus forte.']],
+  herisson: [['« Le hérisson surpris se hâta de se rouler en boule » : à quoi ressemble alors le hérisson ?', 'à une boule couverte de piquants', ['à une larve blanche', 'à une laitue'], 'L\'auteur dit que le hérisson se roule « en boule » : c\'est une <strong>image</strong>. Elle aide le lecteur à voir l\'animal, roulé sur lui-même pour se protéger.']],
+  taupe: [['La fourrure de la taupe est « plus douce que le plus fin velours ». À quoi est-elle comparée ?', 'au velours', ['à la terre', 'aux dents'], 'L\'oncle Paul <strong>compare</strong> la fourrure à du <strong>velours</strong>, un tissu très doux. Une <strong>comparaison</strong> aide à imaginer ce qu\'on ne peut pas toucher.']],
+  chauves: [['« La tête d\'une chauve-souris n\'est guère plus grosse qu\'une forte noisette. » À quoi la tête est-elle comparée ?', 'à une noisette', ['à un ogre', 'à un chat'], 'La tête est <strong>comparée</strong> à une <strong>noisette</strong> : on voit tout de suite qu\'elle est toute petite. Les documentaires utilisent des <strong>comparaisons</strong> pour donner une idée de la taille.']],
+
+  /* ---------- CM : deux procédés ---------- */
+  'La Chèvre de monsieur Seguin (le début)': [
+    ['« qu\'elle était jolie la petite chèvre de M. Seguin ! qu\'elle était jolie avec ses yeux doux » : pourquoi le narrateur répète-t-il « qu\'elle était jolie » ?', 'pour insister sur la beauté de la chèvre', ['parce qu\'il a oublié', 'pour se moquer de la chèvre'], 'La <strong>répétition</strong> et le <strong>point d\'exclamation</strong> montrent l\'admiration du narrateur : il insiste sur la beauté de la chèvre.'],
+    ['« Ah ! Gringoire, qu\'elle était jolie » : à qui le narrateur parle-t-il ?', 'à Gringoire, un ami à qui il écrit', ['à la chèvre', 'à M. Seguin'], 'Le narrateur s\'adresse directement à <strong>Gringoire</strong>, son ami poète : c\'est une <strong>apostrophe</strong>. L\'histoire de la chèvre est une leçon qu\'il veut lui donner.'],
+  ],
+  ilemyst: [
+    ['« des montagnes d\'eau » : que veut montrer cette image ?', 'que les vagues étaient immenses', ['qu\'il y avait des montagnes dans la mer', 'qu\'il faisait très froid'], 'Les vagues ne sont pas de vraies montagnes : c\'est une <strong>image</strong> (une métaphore) qui <strong>exagère</strong> pour montrer leur hauteur terrible.'],
+    ['« Villes renversées, forêts déracinées, rivages dévastés… » : comment appelle-t-on cette liste ?', 'une énumération', ['une comparaison', 'un dialogue'], 'Une liste de mots ou de groupes de mots, c\'est une <strong>énumération</strong>. Ici, elle accumule les dégâts pour montrer la puissance de l\'ouragan.'],
+  ],
+  lupin: [
+    ['« Arsène Lupin, c\'était peut-être ce monsieur… ou celui-là… mon voisin de table… » : que montrent les points de suspension ?', 'que le narrateur cherche et que tout le monde peut être Lupin', ['que le narrateur a fini de parler', 'que Lupin est arrêté'], 'Les <strong>points de suspension</strong> montrent une pensée qui hésite. Le narrateur regarde autour de lui : n\'importe qui pourrait être le voleur. Cela crée du <strong>suspense</strong>.'],
+    ['« — Voyons, vous, monsieur d\'Andrézy… » : comment le narrateur fait-il parler miss Nelly ?', 'avec un tiret, au discours direct', ['sans rapporter ses paroles', 'dans une lettre'], 'Le <strong>tiret</strong> annonce que quelqu\'un parle : on entend ses paroles exactes, c\'est le <strong>discours direct</strong>. Il rend la scène vivante.'],
+  ],
+  "Le Loup et l'Agneau (le début)": [
+    ['« Si ce n\'est toi, c\'est donc ton frère. » puis « C\'est donc quelqu\'un des tiens » : que montre la répétition de « c\'est donc » ?', 'que le Loup cherche n\'importe quel prétexte', ['que le Loup a raison', 'que l\'Agneau a un frère'], 'L\'Agneau répond juste à chaque accusation, alors le Loup en invente une autre : la <strong>répétition</strong> de « c\'est donc » montre sa <strong>mauvaise foi</strong>.'],
+    ['« La raison du plus fort est toujours la meilleure » : comment appelle-t-on cette phrase ?', 'la morale', ['le titre', 'une didascalie'], 'La <strong>morale</strong> donne la leçon de la fable. Ici, elle est au début : La Fontaine annonce ce que l\'histoire va prouver.'],
+  ],
+  'Le ciel est, par-dessus le toit': [
+    ['« par-dessus le toit », « qu\'on voit », « toi que voilà » reviennent deux fois. Quel effet ces répétitions produisent-elles ?', 'une musique douce, comme une chanson', ['un effet de colère', 'un effet comique'], 'Les mots qui reviennent font comme le <strong>refrain</strong> d\'une chanson : la <strong>répétition</strong> donne au poème une musique calme et triste.'],
+    ['« ô toi que voilà / Pleurant sans cesse » : à qui le poète parle-t-il ?', 'à lui-même', ['à l\'oiseau', 'à la ville'], 'Le poète s\'adresse à <strong>lui-même</strong>, comme à un autre : c\'est une <strong>apostrophe</strong>. Il se reproche d\'avoir gâché sa jeunesse.'],
+  ],
+  'Le Renard et la Cigogne (le début)': [
+    ['« Honteux comme un Renard qu\'une Poule aurait pris » : pourquoi cette comparaison est-elle drôle ?', 'd\'habitude, c\'est le renard qui prend la poule', ['parce que les poules sont honteuses', 'parce que le Renard aime les poules'], 'La <strong>comparaison</strong> renverse les rôles : le chasseur se fait prendre par sa proie. C\'est exactement ce qui arrive au Renard, trompé à son tour.'],
+    ['« Trompeurs, c\'est pour vous que j\'écris » : à qui La Fontaine s\'adresse-t-il ?', 'aux trompeurs, à tous ceux qui jouent des tours', ['à la Cigogne', 'au Renard seulement'], 'La Fontaine parle directement à ses lecteurs, les « trompeurs » : c\'est une <strong>apostrophe</strong>, qui introduit la <strong>morale</strong>.'],
+  ],
+  medecin: [
+    ['« Peste du fou fieffé ! — Peste de la carogne ! » Pourquoi est-ce drôle ?', 'Sganarelle répond avec les mêmes mots que sa femme', ['les deux personnages sont d\'accord', 'Sganarelle s\'excuse'], 'Sganarelle reprend la même <strong>construction</strong> que Martine pour lui renvoyer l\'insulte : les répliques se répondent comme une balle qu\'on se renvoie. C\'est le <strong>comique de mots</strong>.'],
+    ['Martine dit : « un débauché, un traître, qui me mange tout ce que j\'ai ! » Sganarelle répond : « j\'en bois une partie. » Que fait-il ?', 'il joue sur les mots au lieu de s\'excuser', ['il avoue qu\'il a tort', 'il change de sujet'], '« Manger son bien », c\'est dépenser tout son argent. Sganarelle prend le mot au pied de la lettre : il ne mange pas tout, il en <strong>boit</strong> une partie. Ce <strong>jeu de mots</strong> fait rire.'],
+  ],
+  grammaire: [['« Il paraît qu\'elle avait avalé un petit morceau de carafe… mal enterré. » Qu\'est-ce qui fait rire ?', 'Jean avoue sans le vouloir qu\'il cache la vaisselle cassée', ['la vache est malade', 'Machut est triste'], 'Jean enterre la vaisselle qu\'il casse, et cela finit par tuer la vache ! Ce qui fait rire, c\'est la <strong>situation</strong> absurde : c\'est le <strong>comique de situation</strong>.']],
+  perrichon: [['« du haut de la mère de Glace » : pourquoi le commandant se moque-t-il de Perrichon ?', 'il a écrit « mère » au lieu de « mer »', ['il a fait un dessin raté', 'il a oublié de signer'], '« Mer » et « mère » se prononcent pareil : ce sont des <strong>homonymes</strong>. La faute montre que Perrichon veut paraître savant, mais fait des fautes. C\'est le <strong>comique de mots</strong>.']],
+  installation: [
+    ['« une petite pièce blanchie à la chaux, basse et voûtée comme un réfectoire de couvent » : à quoi la pièce est-elle comparée ?', 'à la salle à manger d\'un couvent', ['à un moulin', 'à une forêt de pins'], 'Un réfectoire est la salle où les moines prennent leurs repas. La <strong>comparaison</strong> fait voir une pièce simple, blanche, calme.'],
+    ['« un son de fifre, un courlis dans les lavandes, un grelot de mules sur la route » : que fait le narrateur dans cette énumération ?', 'il fait entendre les petits bruits de la campagne', ['il décrit son moulin', 'il se plaint du bruit'], 'L\'<strong>énumération</strong> fait entendre, un à un, les rares bruits : on sent le grand calme de la Provence.'],
+  ],
+  'hugo-etaples': [
+    ['« La vague de la haute mer l\'effacera cette nuit, mais ce que rien n\'effacera, c\'est l\'amour » : quel mot Victor Hugo reprend-il ?', 'effacer', ['vague', 'nuit'], 'Le nom tracé sur le sable s\'efface ; l\'amour, lui, ne s\'efface pas. Victor Hugo <strong>reprend</strong> le verbe pour <strong>opposer</strong> les deux : son amour durera toujours.'],
+    ['Victor Hugo appelle sa fille « mon pauvre petit ange ». Que veut dire cette image ?', 'qu\'elle est douce et précieuse pour lui', ['qu\'elle a des ailes', 'qu\'elle est très sage en classe'], 'Sa fille n\'est pas un vrai ange : c\'est une <strong>image</strong> (une métaphore) qui montre combien il la trouve douce et combien il l\'aime.'],
+  ],
+  'hugo-juin': [
+    ['« nous te sentons heureuse, nous sommes heureux » : qu\'est-ce que Victor Hugo veut montrer ?', 'que le bonheur de sa fille fait le bonheur des parents', ['que les parents sont tristes', 'que sa fille doit rentrer'], 'Le même mot revient : « heureuse », « heureux ». Cette <strong>répétition</strong> relie le bonheur de la fille à celui des parents.'],
+    ['« cette idée remplit la maison de joie » : que veut dire cette image ?', 'toute la famille est contente qu\'elle revienne', ['la maison est trop petite', 'on prépare une fête'], 'La joie ne peut pas vraiment « remplir » une maison : c\'est une <strong>image</strong>. Elle montre que la joie est partout, chez tout le monde.'],
+  ],
+  cigalefabre: [
+    ['« Pour lui, la célèbre chanteuse est certainement une sauterelle. » Qui est « la célèbre chanteuse » ?', 'la Cigale', ['la Fourmi', 'une chanteuse d\'opéra'], 'Fabre remplace le mot « cigale » par une expression qui la décrit : « la célèbre chanteuse ». C\'est une <strong>périphrase</strong>. Elle évite une répétition et ajoute un peu d\'humour.'],
+    ['« le Renard, le Loup, le Chat, le Bouc, le Corbeau, le Rat, la Belette » : pourquoi cette liste ?', 'pour montrer tous les animaux que La Fontaine connaît bien', ['pour montrer les animaux du jardin de Fabre', 'pour faire une rime'], 'L\'<strong>énumération</strong> montre que La Fontaine connaît très bien beaucoup d\'animaux… mais pas la cigale.'],
+  ],
+  hirondelles: [
+    ['L\'hirondelle est la « chauve-souris du plein jour ». Pourquoi ?', 'les deux attrapent les insectes en volant, l\'une le jour, l\'autre le soir', ['elles se ressemblent beaucoup', 'elles dorment la tête en bas'], 'L\'auteur <strong>rapproche</strong> deux animaux qui font le même travail : chasser les insectes en vol. C\'est une <strong>image</strong> qui aide à comprendre.'],
+    ['« Elle mange en volant, elle boit en volant, se baigne en volant » : quel est l\'effet de la répétition ?', 'elle montre que l\'hirondelle fait tout en volant', ['elle montre que l\'hirondelle est fatiguée', 'elle montre que l\'hirondelle vole mal'], 'La <strong>répétition</strong> de « en volant » insiste : le vol est toute la vie de l\'hirondelle.'],
+  ],
+
+  /* ---------- 6e – 5e : deux ou trois procédés ---------- */
+  "L'Odyssée (le début)": [
+    ['« le divin Odysseus », « le Père des hommes et des Dieux » : comment appelle-t-on ces expressions qui accompagnent un nom ?', 'des épithètes', ['des onomatopées', 'des didascalies'], 'Homère accompagne souvent un nom d\'une expression qui le caractérise : ce sont des <strong>épithètes</strong> (on dit « épithètes homériques »). Elles reviennent comme des formules et aidaient les poètes à réciter.'],
+    ['« Dis-moi une partie de ces choses, Déesse, fille de Zeus » : à qui le poète s\'adresse-t-il ?', 'à la Muse, la déesse qui inspire les poètes', ['à Athéna, pour qu\'elle sauve Ulysse', 'à Pénélope'], 'Le poète demande à la Muse de lui raconter l\'histoire : c\'est une <strong>invocation</strong>, au début des épopées.'],
+  ],
+  cyclope: [
+    ['« je le tournais, comme un constructeur de nefs troue le bois avec une tarière » : à quoi Ulysse compare-t-il son geste ?', 'au travail d\'un charpentier de bateaux', ['à un forgeron', 'à un berger'], 'C\'est une <strong>comparaison</strong> longue et précise, typique de l\'épopée. Elle fait voir le geste : l\'épieu tourne dans l\'œil comme un outil qui perce le bois.'],
+    ['« le sommeil qui dompte tout le saisit » : que fait ici le sommeil ?', 'il agit comme une personne qui attrape le Cyclope', ['il fait peur à Ulysse', 'il ne fait rien'], 'Le sommeil « saisit » le Cyclope, comme un lutteur : c\'est une <strong>personnification</strong>. Même le géant est vaincu par plus fort que lui.'],
+  ],
+  renart: [
+    ['« Que fait-il ? » : pourquoi le narrateur pose-t-il cette question ?', 'pour créer du suspense avant de raconter la ruse', ['parce qu\'il ne sait pas', 'pour parler aux marchands'], 'Le narrateur pose une question au lecteur et y répond aussitôt : cela crée un petit <strong>suspense</strong> et rend le récit vivant.'],
+    ['« J\'ai fait avec vous un partage de frère : j\'ai mangé vos plus gros harengs et j\'emporte vos meilleures anguilles » : comment Renart parle-t-il ?', 'avec ironie : il dit « partage de frère » alors qu\'il a tout volé', ['avec tristesse', 'avec respect'], 'Renart dit le contraire de ce qu\'il pense : c\'est de l\'<strong>ironie</strong>. Il se moque des marchands qu\'il vient de voler.'],
+  ],
+  "Demain, dès l'aube": [
+    ['« le jour pour moi sera comme la nuit » : que veut dire cette comparaison ?', 'le poète est si triste qu\'il ne voit plus la lumière', ['le poète marchera la nuit', 'il fera très sombre ce jour-là'], 'La <strong>comparaison</strong> rapproche deux <strong>contraires</strong>, le jour et la nuit : le chagrin éteint tout.'],
+    ['« J\'irai par la forêt, j\'irai par la montagne. » Quel procédé reconnais-tu ?', 'une répétition en début de groupe (une anaphore)', ['une comparaison', 'une onomatopée'], 'Reprendre les mêmes mots au début de plusieurs groupes, c\'est une <strong>anaphore</strong>. Elle montre la détermination du poète : rien ne l\'arrêtera.'],
+    ['« Je ne regarderai ni l\'or du soir qui tombe » : que désigne « l\'or du soir » ?', 'la lumière dorée du coucher du soleil', ['des pièces d\'or', 'des bijoux'], 'C\'est une <strong>métaphore</strong> : la lumière du soir est appelée « or » à cause de sa couleur. Le poète refuse cette beauté : il ne pense qu\'à sa fille.'],
+  ],
+  'Mignonne, allons voir si la rose': [
+    ['La rose « avait déclose / Sa robe de pourpre au soleil » : quel procédé reconnais-tu ?', 'une personnification : la rose porte une robe', ['une comparaison avec le mot « comme »', 'une onomatopée'], 'La rose a une « robe », un « teint » : elle est décrite comme une jeune femme. C\'est une <strong>personnification</strong>.'],
+    ['« Comme à cette fleur la vieillesse / Fera ternir votre beauté » : que compare le poète ?', 'la jeune fille et la rose', ['le matin et le soir', 'la nature et le soleil'], 'La <strong>comparaison</strong> annonce que la beauté de la jeune fille passera aussi vite que celle de la rose : il faut profiter de sa jeunesse.'],
+  ],
+  "Chanson d'automne": [
+    ['« Pareil à la / Feuille morte » : à quoi le poète se compare-t-il ?', 'à une feuille morte emportée par le vent', ['à un violon', 'à l\'automne'], '« Pareil à » introduit une <strong>comparaison</strong>. Le poète se sent faible, emporté « deçà, delà », sans pouvoir résister.'],
+    ['« Les sanglots longs / Des violons / De l\'automne » : que désignent ces violons ?', 'le vent d\'automne qui gémit', ['un orchestre qui joue', 'des oiseaux'], 'Le vent qui siffle est appelé « violons » et ses plaintes « sanglots » : c\'est une <strong>métaphore</strong>. On entend aussi les sons « on » répétés (longs, violons, monotone) : c\'est une <strong>assonance</strong>, la musique de la tristesse.'],
+  ],
+  "L'Avare (acte IV, scène 7)": [
+    ['« je me meurs ; je suis mort ; je suis enterré » : comment ces mots sont-ils rangés ?', 'du plus faible au plus fort (une gradation)', ['dans le désordre', 'du plus fort au plus faible'], 'Chaque mot va plus loin que le précédent : c\'est une <strong>gradation</strong>. Harpagon exagère, et cette exagération fait rire.'],
+    ['« Rends-moi mon argent, coquin… Ah ! c\'est moi ! » Que se passe-t-il ?', 'Harpagon s\'attrape lui-même par le bras en croyant tenir le voleur', ['Harpagon attrape le voleur', 'Harpagon retrouve son argent'], 'Harpagon se prend par le bras : la didascalie le dit. Ce geste absurde montre sa folie. C\'est le <strong>comique de geste</strong>.'],
+    ['« des commissaires, des archers, des prévôts, des juges, des gênes, des potences, et des bourreaux ! » Quel procédé reconnais-tu ?', 'une énumération', ['une comparaison', 'une question'], 'L\'<strong>énumération</strong>, de plus en plus violente, montre qu\'Harpagon perd toute mesure : il veut punir le monde entier.'],
+  ],
+  jourdain: [
+    ['« Belle marquise, vos beaux yeux me font mourir d\'amour » revient dans tous les ordres. Pourquoi est-ce drôle ?', 'on répète la même phrase en mélangeant les mots, et elle devient absurde', ['parce que la marquise répond', 'parce que la phrase est triste'], 'Les mots sont <strong>répétés</strong> dans un ordre de plus en plus bizarre : c\'est le <strong>comique de répétition</strong> et le <strong>comique de mots</strong>.'],
+    ['Monsieur Jourdain découvre qu\'il dit de la prose depuis quarante ans. Qu\'est-ce que cela montre de lui ?', 'il est naïf et veut paraître savant', ['il est très savant', 'il se moque du maître'], 'Monsieur Jourdain s\'émerveille d\'une chose banale : sa <strong>naïveté</strong> fait rire. C\'est le <strong>comique de caractère</strong>.'],
+  ],
+  scapin: [
+    ['Géronte répète « Que diable allait-il faire dans cette galère ? ». Comment appelle-t-on ce procédé ?', 'le comique de répétition', ['le comique de geste', 'une comparaison'], 'La même réplique revient plusieurs fois : c\'est le <strong>comique de répétition</strong>. Il montre que Géronte n\'accepte pas de payer.'],
+    ['« Croit-il, le traître, que mille cinq cents livres se trouvent dans le pas d\'un cheval ? » Que veut dire Géronte ?', 'que l\'argent ne se trouve pas par terre, au hasard', ['qu\'il a perdu son cheval', 'que le Turc est à cheval'], 'C\'est une <strong>expression imagée</strong> : on ne trouve pas de l\'argent par terre. Géronte, avare, trouve la somme énorme.'],
+  ],
+  sevigne: [
+    ['La lettre commence par une longue suite d\'adjectifs : « la plus étonnante, la plus surprenante… ». Pourquoi ?', 'pour exciter la curiosité avant d\'annoncer la nouvelle', ['parce que la nouvelle est triste', 'pour faire une rime'], 'Cette <strong>accumulation</strong> de superlatifs fait attendre le lecteur : Mme de Sévigné crée du <strong>suspense</strong>.'],
+    ['« Mademoiselle, ma foi ! par ma foi ! ma foi jurée ! » : que montre la répétition ?', 'que la nouvelle est si incroyable qu\'il faut jurer qu\'elle est vraie', ['que Mme de Sévigné est fâchée', 'que la lettre est finie'], 'La <strong>répétition</strong> de « ma foi » imite la voix de quelqu\'un qui jure : on entend l\'étonnement et la joie de raconter.'],
+  ],
+  'hugo-marseille': [
+    ['« La nature, c\'est le visage du bon Dieu. » Quel procédé reconnais-tu ?', 'une métaphore', ['une énumération', 'une onomatopée'], 'Victor Hugo dit que la nature <strong>est</strong> le visage de Dieu, sans le mot « comme » : c\'est une <strong>métaphore</strong>. Regarder la nature, c\'est voir Dieu.'],
+    ['« Je laisserai derrière moi le beau temps […] mais devant moi je t\'aurai » : quels mots s\'opposent ?', 'derrière et devant', ['beau temps et soleil', 'moi et toi'], 'L\'<strong>opposition</strong> derrière / devant montre ce qui compte : il quitte le soleil sans regret, puisqu\'il va retrouver sa fille.'],
+  ],
+  olympie: [
+    ['« la théorie des « m\'as-tu vu ? » » : pourquoi l\'auteur emploie-t-il cette expression ?', 'pour se moquer de ceux qui viennent seulement pour se montrer', ['pour poser une vraie question', 'pour citer un athlète'], '« M\'as-tu vu ? » est une expression familière, entre guillemets : l\'auteur se moque gentiment des curieux. C\'est une touche d\'<strong>humour</strong> dans un documentaire.'],
+    ['« Le stade d\'Olympie, long de 211 mètres, large de 32 et pouvant contenir 40 000 spectateurs » : à quoi servent ces nombres ?', 'à donner des informations précises', ['à raconter une histoire', 'à faire une comparaison'], 'Un documentaire donne des <strong>chiffres précis</strong> : ils prouvent que l\'information est vraie et aident à imaginer la taille du stade.'],
+  ],
+  notredame: [
+    ['« cette marée montante du pavé de Paris » : que compare Victor Hugo ?', 'le sol de la ville qui monte peu à peu et la mer qui monte', ['les pavés et les bateaux', 'la cathédrale et un phare'], 'Le sol de Paris s\'élève lentement et recouvre les marches, comme la marée recouvre la plage : c\'est une <strong>métaphore</strong>.'],
+    ['« Mesurer l\'orteil du pied, c\'est mesurer le géant. » Que veut dire cette phrase ?', 'une petite partie permet de comprendre tout l\'ensemble', ['les géants ont de grands pieds', 'il faut mesurer la cathédrale'], 'C\'est une <strong>image</strong> : comme un orteil donne la taille du géant, la façade fait comprendre toute la cathédrale, et tout l\'art du Moyen Âge.'],
+  ],
+  carcassonne: [
+    ['À quoi servent « Les Romains. — » et « Les Visigoths. — » ?', 'à annoncer chaque partie, comme des titres', ['à faire parler des personnages', 'à donner des dates'], 'Ce sont des <strong>intertitres</strong> : ils découpent le documentaire en parties. Les parties suivent l\'ordre du temps : c\'est un plan <strong>chronologique</strong>.'],
+    ['Pourquoi le texte donne-t-il des dates précises (436, 439, 508) ?', 'pour situer chaque événement dans le temps', ['pour faire un calcul', 'pour donner l\'âge de l\'auteur'], 'Un texte d\'histoire s\'appuie sur des <strong>dates</strong> : elles prouvent les faits et montrent l\'ordre des événements.'],
+  ],
+
+  /* ---------- 4e – 3e : trois procédés, plus systématiques ---------- */
+  'Le Horla (le début)': [
+    ['« 12 mai. — » : quelle forme le récit prend-il ?', 'celle d\'un journal intime', ['celle d\'une lettre', 'celle d\'une pièce de théâtre'], 'Les <strong>dates</strong> et le « je » montrent un <strong>journal intime</strong>. Le lecteur suit jour après jour ce que vit le narrateur, et il ne sait que ce que le narrateur sait.'],
+    ['« tout ce que nous voyons sans le regarder, tout ce que nous frôlons sans le connaître… » : quel procédé reconnais-tu ?', 'une anaphore', ['une comparaison', 'une onomatopée'], 'La reprise de « tout ce que » au début de chaque groupe est une <strong>anaphore</strong>. Elle donne le sentiment d\'un monde invisible qui nous entoure de partout.'],
+    ['« un remorqueur, gros comme une mouche » : que montre cette comparaison ?', 'que le bateau est très loin', ['que le bateau est minuscule', 'que le bateau est sale'], 'La <strong>comparaison</strong> traduit ce que voit le narrateur : de loin, le remorqueur paraît tout petit. Elle installe aussi l\'idée que nos sens nous trompent.'],
+  ],
+  'Germinal (le début)': [
+    ['« la respiration grosse et longue d\'un échappement de vapeur » : comment la mine est-elle présentée ?', 'comme un monstre vivant qui respire', ['comme une maison accueillante', 'comme une ruine abandonnée'], 'La mine « respire » : c\'est une <strong>personnification</strong>. Zola fait de la mine un monstre, qui dévorera les hommes.'],
+    ['« une bise glaciale, dont les grandes haleines régulières passaient comme des coups de faux » : qu\'évoque cette comparaison ?', 'la mort, car la faux est l\'outil de la Mort', ['la moisson joyeuse', 'un orage d\'été'], 'La faux coupe les blés, et c\'est l\'arme de la Mort. La <strong>comparaison</strong> rend le froid violent et menaçant.'],
+    ['« le pavé se déroulait avec la rectitude d\'une jetée, au milieu de l\'embrun aveuglant des ténèbres » : quelle image Zola développe-t-il ?', 'la plaine comme une mer', ['la plaine comme une forêt', 'la plaine comme une ville'], 'Jetée, embrun, et plus haut « rafales larges comme sur une mer » : l\'image de la mer revient d\'un bout à l\'autre. C\'est une <strong>métaphore filée</strong>.'],
+  ],
+  parure: [
+    ['« Elle songeait aux antichambres muettes… Elle songeait aux grands salons… » : quel procédé reconnais-tu ?', 'une anaphore', ['une comparaison', 'une question rhétorique'], 'La reprise de « Elle songeait » est une <strong>anaphore</strong>. Elle montre que Mathilde rêve sans fin d\'une vie de luxe.'],
+    ['« Ah ! le bon pot-au-feu ! » face à « la chair rose d\'une truite ou des ailes de gélinotte » : quel est le procédé ?', 'une opposition entre la vie simple et le luxe rêvé', ['une comparaison avec « comme »', 'une répétition'], 'Maupassant <strong>oppose</strong> le plat simple qui ravit le mari et les mets fins dont rêve Mathilde. Cette <strong>antithèse</strong> montre qu\'ils ne vivent pas dans le même monde.'],
+    ['« avec un sourire de sphinx » : qu\'évoque cette image ?', 'un sourire mystérieux', ['un sourire triste', 'un sourire méchant'], 'Le sphinx est une créature mystérieuse de l\'Antiquité : l\'<strong>image</strong> donne au sourire quelque chose d\'énigmatique, comme dans les rêves de Mathilde.'],
+  ],
+  'Le Dormeur du val': [
+    ['« C\'est un trou de verdure où chante une rivière » : quel procédé reconnais-tu ?', 'une personnification', ['une comparaison', 'une gradation'], 'La rivière « chante » : c\'est une <strong>personnification</strong>. La nature est vivante, joyeuse, ce qui rend la fin plus cruelle.'],
+    ['« Nature, berce-le chaudement : il a froid. » À qui le poète parle-t-il ?', 'à la Nature', ['au soldat', 'au lecteur'], 'Le poète s\'adresse à la Nature comme à une mère : c\'est une <strong>apostrophe</strong>. Le froid annonce déjà la mort.'],
+    ['« Il a deux trous rouges au côté droit. » Pourquoi ce dernier vers est-il si fort ?', 'il révèle d\'un coup que le soldat est mort', ['il décrit les fleurs', 'il annonce que le soldat se réveille'], 'Tout le poème semble décrire un jeune homme endormi ; le dernier vers révèle la vérité. C\'est une <strong>chute</strong>, qui crée un choc.'],
+  ],
+  "L'Albatros": [
+    ['Les ailes de l\'albatros traînent « comme des avirons » : que montre cette comparaison ?', 'que ses grandes ailes sont lourdes et inutiles sur le pont', ['qu\'il vole très vite', 'qu\'il aide les marins'], 'Les avirons sont les rames d\'un bateau : la <strong>comparaison</strong> montre l\'oiseau maladroit, ses ailes traînant par terre.'],
+    ['« Le Poète est semblable au prince des nuées » : que fait Baudelaire dans cette strophe ?', 'il explique que l\'albatros représente le poète', ['il décrit un autre oiseau', 'il parle d\'un roi'], 'Toute l\'histoire de l\'albatros était une image du poète : c\'est une <strong>allégorie</strong>. La <strong>comparaison</strong> (« semblable à ») la révèle à la fin.'],
+    ['« Ses ailes de géant l\'empêchent de marcher. » Qu\'y a-t-il de paradoxal ?', 'ce qui fait sa grandeur dans le ciel le rend ridicule sur terre', ['ses ailes sont trop petites', 'il ne sait pas voler'], 'Ce qui est une force devient une faiblesse : c\'est un <strong>paradoxe</strong>. Le poète, génial dans son art, est maladroit parmi les hommes.'],
+  ],
+  'Le Pont Mirabeau (le début)': [
+    ['« Vienne la nuit sonne l\'heure / Les jours s\'en vont je demeure » revient plusieurs fois. Comment appelle-t-on ces vers ?', 'un refrain', ['une morale', 'une strophe de conclusion'], 'Les vers qui reviennent entre les strophes forment un <strong>refrain</strong>, comme dans une chanson. Ils marquent le temps qui passe, toujours pareil.'],
+    ['« L\'amour s\'en va comme cette eau courante » : que compare le poète ?', 'l\'amour qui passe et la Seine qui coule', ['l\'amour et le pont', 'la nuit et le jour'], 'La <strong>comparaison</strong> relie l\'amour perdu au fleuve : l\'un et l\'autre passent sans revenir.'],
+  ],
+  cid: [
+    ['« va, cours, vole, et nous venge » : comment les verbes sont-ils rangés ?', 'du plus lent au plus rapide (une gradation)', ['dans le désordre', 'du plus rapide au plus lent'], 'Aller, courir, voler : chaque verbe va plus vite que le précédent. Cette <strong>gradation</strong> montre l\'urgence de la vengeance.'],
+    ['« L\'un m\'anime le cœur, l\'autre retient mon bras » : que montre ce vers ?', 'le dilemme de Rodrigue, partagé entre l\'honneur et l\'amour', ['que Rodrigue est blessé', 'que Rodrigue a deux ennemis'], 'Les deux moitiés du vers s\'opposent : c\'est une <strong>antithèse</strong>. Rodrigue doit choisir entre son père et Chimène : c\'est un <strong>dilemme</strong> tragique.'],
+    ['« Ô Dieu, l\'étrange peine ! » revient dans les stances. Quel est l\'effet de ce refrain ?', 'il fait entendre la plainte de Rodrigue', ['il fait rire', 'il annonce une bonne nouvelle'], 'Ce vers revient comme un <strong>refrain</strong> : c\'est une <strong>exclamation</strong> de douleur, qui rythme le monologue de Rodrigue.'],
+  ],
+  ruyblas: [
+    ['« Ô ministres intègres ! / Conseillers vertueux ! » Ruy Blas pense-t-il vraiment que les ministres sont honnêtes ?', 'non : il dit le contraire de ce qu\'il pense', ['oui, il les admire', 'il ne sait pas'], 'Ruy Blas dit « intègres » et « vertueux » pour des voleurs : c\'est une <strong>antiphrase</strong>, une forme d\'<strong>ironie</strong>. Elle rend sa colère plus cinglante.'],
+    ['« Et vous osez !… » : que montrent l\'exclamation et les points de suspension ?', 'une indignation si forte que la phrase reste inachevée', ['une hésitation', 'une question'], 'L\'<strong>exclamation</strong> inachevée montre que Ruy Blas étouffe de colère : c\'est le ton de l\'<strong>indignation</strong>.'],
+    ['« Morsures d\'affamés sur un vaisseau perdu ! » : qu\'évoque cette image ?', 'des gens qui se dévorent entre eux, comme des naufragés', ['un festin sur un bateau', 'une bataille navale'], 'C\'est une <strong>métaphore</strong> : l\'Espagne est un navire en perdition où chacun dévore son voisin.'],
+  ],
+  cyrano: [
+    ['« C\'est un roc !… c\'est un pic !… c\'est un cap ! / Que dis-je, c\'est un cap ?… C\'est une péninsule ! » Comment ces mots sont-ils rangés ?', 'de plus en plus grand (une gradation)', ['de plus en plus petit', 'dans le désordre'], 'Le roc, le pic, le cap, la péninsule : chaque mot est plus grand que le précédent. Cette <strong>gradation</strong> et cette <strong>hyperbole</strong> font rire.'],
+    ['« Curieux », « Gracieux », « Truculent », « Pédant »… : que fait Cyrano dans cette tirade ?', 'il dit la même chose sur son nez sur tous les tons possibles', ['il décrit des personnages', 'il insulte chacun des spectateurs'], 'Cyrano fait varier le <strong>ton</strong> (le registre) de chaque moquerie : c\'est une <strong>énumération</strong> virtuose, qui montre son esprit.'],
+    ['« Vous n\'avez que les trois qui forment le mot : sot ! » Comment appelle-t-on ce mot final qui frappe ?', 'une chute (ou une pointe)', ['un refrain', 'une didascalie'], 'La tirade finit sur un mot bref et cinglant : c\'est une <strong>pointe</strong>, une <strong>chute</strong>. Cyrano retourne la moquerie contre le vicomte.'],
+  ],
+  persanes: [
+    ['« je fus regardé comme si j\'avais été envoyé du ciel » : quel procédé reconnais-tu ?', 'une hyperbole (une exagération)', ['une litote', 'une onomatopée'], 'Rica exagère l\'effet qu\'il produit : c\'est une <strong>hyperbole</strong>. Elle montre la curiosité excessive des Parisiens.'],
+    ['« j\'entrai tout à coup dans un néant affreux » : que veut dire Rica ?', 'que, sans son habit persan, plus personne ne fait attention à lui', ['qu\'il est tombé dans un trou', 'qu\'il est très malade'], 'Le « néant » est une <strong>image</strong> exagérée : Rica n\'existe plus aux yeux des autres. Les Parisiens ne s\'intéressent qu\'aux apparences.'],
+    ['« Comment peut-on être Persan ? » Que critique Montesquieu avec cette question finale ?', 'les Parisiens qui jugent les étrangers sans les comprendre', ['les Persans', 'les tailleurs'], 'La question est drôle et absurde : c\'est une <strong>chute</strong> <strong>ironique</strong>. Montesquieu fait la <strong>satire</strong> des Parisiens, à travers le regard d\'un étranger.'],
+  ],
+  jaccuse: [
+    ['« la vérité est en marche, et rien ne l\'arrêtera » : quel procédé reconnais-tu ?', 'une personnification', ['une antithèse', 'une onomatopée'], 'La vérité « marche » comme une personne : c\'est une <strong>personnification</strong>. Elle exprime la confiance de Zola.'],
+    ['« Quand on enferme la vérité sous terre, elle s\'y amasse, elle y prend une force telle d\'explosion… » : quelle image Zola développe-t-il ?', 'la vérité comme une poudre qui finit par exploser', ['la vérité comme une plante', 'la vérité comme un trésor caché'], 'Enfermer, s\'amasser, explosion, éclater, tout sauter : l\'image se poursuit d\'un mot à l\'autre. C\'est une <strong>métaphore filée</strong>.'],
+  ],
+  misere: [
+    ['« La misère est une maladie du corps social comme la lèpre était une maladie du corps humain » : que veut prouver Victor Hugo avec cette comparaison ?', 'que la misère peut disparaître, comme la lèpre a disparu', ['que la misère est contagieuse', 'que les pauvres sont malades'], 'La <strong>comparaison</strong> sert d\'<strong>argument</strong> : puisqu\'on a vaincu la lèpre, on peut vaincre la misère.'],
+    ['« Voulez-vous savoir où elle en est, la misère ? […] Voulez-vous des faits ? » : à quoi servent ces questions ?', 'à capter l\'attention des députés avant de donner les faits', ['à demander l\'avis des députés', 'à montrer qu\'Hugo ne sait pas'], 'Hugo n\'attend pas de réponse : ce sont des <strong>questions rhétoriques</strong>. Elles préparent le choc des faits qui suivent.'],
+    ['« un malheureux homme est mort de faim, mort de faim à la lettre » : pourquoi répéter « mort de faim » ?', 'pour insister : ce n\'est pas une façon de parler, c\'est vrai', ['parce qu\'il a oublié', 'pour faire une rime'], 'La <strong>répétition</strong>, renforcée par « à la lettre », insiste sur l\'horreur du fait : l\'homme est vraiment mort de faim.'],
+  ],
+  baudelaire: [
+    ['« la société immonde se rua, comme un seul Narcisse, pour contempler sa triviale image » : que reproche Baudelaire ?', 'la société ne pense qu\'à admirer sa propre image', ['la société n\'aime pas les photographes', 'la société est trop pauvre'], 'Narcisse, dans la mythologie, tombe amoureux de son reflet. La <strong>comparaison</strong> dénonce la vanité du public, fasciné par sa propre image.'],
+    ['Baudelaire dit que la photographie doit être « la servante des sciences et des arts ». Quel procédé reconnais-tu ?', 'une personnification (une métaphore)', ['une comparaison avec « comme »', 'une hyperbole'], 'La photographie devient une <strong>servante</strong> : c\'est une <strong>métaphore</strong> qui la personnifie. Elle doit aider l\'art, pas le remplacer.'],
+    ['« alors malheur à nous ! » : quel est le ton de cette phrase ?', 'un ton polémique et inquiet', ['un ton joyeux', 'un ton neutre'], 'L\'<strong>exclamation</strong> traduit la colère et l\'inquiétude : le texte est <strong>polémique</strong>, il attaque une idée.'],
+  ],
+};
+const PROCEDES_NB = { ce: 1, cm: 2, '65': 3, '43': 3 };
+
+/* le questionnaire, dans l'ordre : forme, narrateur, sous-genre, sens, procédés */
+function lxQuestionnaire(T, genre, niv) {
+  const Q = lxAvecNarrateur(T, genre);
+  if (!FORMES[genre]) return Q;   /* la BD, qui n'est plus proposée */
+  const narr = Q.length && (Q.length > (T.q || []).length || LX_DEJA_NARRATEUR.test(Q[0][0])) ? [Q[0]] : [];
+  const reste = Q.slice(narr.length);
+  const doublon = (x) => /genre (des poèmes|du théâtre|des lettres|des documentaires|des récits)/.test(x[0])
+    || /^(un |une |du |le )?(poème|récit|lettre|documentaire|théâtre|texte de théâtre)s?$/i.test(lxSansBalises(x[1]).trim());
+  const sousGenre = reste.filter((x) => /genre/i.test(x[0]) && !doublon(x)).map((x) => (/^À quel genre/.test(x[0]) ? ['Plus précisément, quel genre de texte est-ce ?', ...x.slice(1)] : x));
+  const FIG = /figure|procédé|comparai|personnifi|métaphore|onomatopée|anaphore|gradation|hyperbole|antithèse|répétition/i;
+  const sens = reste.filter((x) => !/genre/i.test(x[0]) && !FIG.test(x[0]));
+  const figDeja = reste.filter((x) => !/genre/i.test(x[0]) && FIG.test(x[0]));
+  const cle = (s) => lxSansBalises(s).toLowerCase().replace(/[^a-zàâäéèêëîïôöùûüç]+/g, ' ').trim();
+  const dejaVu = (x) => [...x[0].matchAll(/«\s?([^«»]+?)\s?»/g)].some((m) => {
+    const mots = cle(m[1]).split(' ').filter((w) => w.length > 1);
+    return reste.some((y) => { const c = ` ${cle(`${y[0]} ${y[1]}`)} `;
+      return mots.some((w, i) => i + 2 < mots.length && c.includes(` ${mots.slice(i, i + 3).join(' ')} `)); });
+  });
+  const miens = (PROCEDES[T.id] || []).filter((x) => !dejaVu(x));
+  if (!PROCEDES[T.id]) console.warn('MNEMOTEXTES : pas de question sur les procédés pour', T.id);
+  const nb = Math.max(PROCEDES_NB[niv] || 1, figDeja.length);
+  const P = [...figDeja, ...miens].slice(0, nb);
+  return [lxQuestionForme(T, genre), ...narr, ...sousGenre, ...sens, ...P];
+}
 /* ============================================================
    MNEMOTEXTES v6 — LE CORPUS : uniquement des textes d'auteurs, dans le domaine public (demande de Stéphane, 8 déc. 2026)
    Six sortes de textes : récits, poèmes, théâtre, lettres, bandes dessinées, documentaires.
@@ -3577,8 +4087,8 @@ function lxGenreQuestions(Q) {
 
 /* LECTURES : les textes de chaque pavé, prêts à l'emploi */
 const LECTURES = Object.fromEntries(Object.entries(CORPUS).map(([niv, G]) => [niv,
-  Object.fromEntries(Object.entries(G).map(([g, L]) => [g, L.map((E) => lxResout(E, niv)).filter(Boolean)
-    .map((T) => ({ ...T, q: lxAvecNarrateur(T, g) }))]))]));   /* v7 : la première question porte sur le narrateur */
+  Object.fromEntries(Object.entries(G).map(([g, L]) => [g, L.map((E) => lxResout(E, niv)).filter(Boolean).map(lxAllonge)
+    .map((T) => ({ ...T, q: lxQuestionnaire(T, g, niv) }))]))]));   /* v7 : la première question porte sur le narrateur */
 /* ============================================================
    MNEMOTEXTES v6 — LIRE UN TEXTE COMME AU COLLÈGE (demande de Stéphane, 8 déc. 2026)
    - Le texte occupe tout le tableau noir, ses lignes sont numérotées (pour apprendre à citer : « … » (ligne 4)).
@@ -3671,20 +4181,34 @@ function lxChoisitLargeur(T, niv) {
   const ctx = document.createElement('canvas').getContext('2d');
   ctx.font = '100px Georgia, "Times New Roman", serif';
   let best = null;
-  for (let W = 30; W <= 140; W += 2) {
+  const C = [];   /* v13 : toutes les mises en page possibles */
+  /* v13 : au théâtre en vers, la première ligne d'une réplique (le nom et le premier vers) n'est jamais coupée */
+  const Wmin = T.theatre && /\s\/\s/.test(T.texte) ? Math.max(30, ...T.texte.split('\n').filter((l) => LX_REPLIQUE.test(l)).map((l) => lxSansBalises(l.split(' / ')[0]).length + 1)) : 30;
+  for (let W = Wmin + (Wmin % 2); W <= 140; W += 2) {
     T._W = W; T._lignes = null;
     const L = lxLignes(T, niv).filter((l) => l.type !== 'intro');   /* l'introduction d'une scène est à part */
     const em = Math.max(...L.map((l) => ctx.measureText(l.plain).width / 100 + (l.type === 'alinea' || (T.theatre && l.type === 'vers') ? 1.6 : 0)));
     const nb = L.filter((l) => l.n).length, bl = L.length - nb;
-    const f = Math.min(larg / (em + 2.6), haut / (nb * 1.42 + bl * 0.6), 56);
-    if (!best || f > best.f + 0.05 || (f >= 55.9 && best.f >= 55.9)) best = { W, f };   /* au plus gros : les lignes les plus longues */
+    const fw = larg / (em + 2.6), f = Math.min(fw, haut / (nb * 1.42 + bl * 0.6), 56);
+    C.push({ W, cols: 1, f, fw, h: nb * 1.42 + bl * 0.6 });
+    if (!best || f > best.f + 0.05 || (f >= 55.9 && best.f >= 55.9)) best = { W, f, cols: 1 };   /* au plus gros : les lignes les plus longues */
     if (T.vers && !T.theatre) {   /* un poème : un vers n'est jamais coupé ; s'il y a beaucoup de vers courts, deux colonnes */
       const f2 = Math.min((larg - 3 * 30) / 2 / (em + 2.6), haut / (Math.ceil(nb / 2) * 1.42 + bl * 0.3), 56);
       if (nb >= 10 && f2 > f * 1.2) T._cols = 2;
       break;
     }
+    if (nb >= 26) {   /* v13 : un texte long se lit mieux sur deux colonnes, en plus gros */
+      const fw2 = (larg - 3 * 30) / 2 / (em + 2.6), h2 = Math.ceil(nb / 2) * 1.42 + bl * 0.6, f2 = Math.min(fw2, haut / h2, 56);
+      C.push({ W, cols: 2, f: f2, fw: fw2, h: h2 });
+      if (f2 > best.f * 1.15) best = { W, f: f2, cols: 2 };
+    }
+  }
+  if (best.f < 15.5 && C.length > 1) {   /* trop long pour l'écran : des lettres de 15 px au moins, et le moins de hauteur possible */
+    const ok = C.filter((c) => c.fw >= 16);
+    if (ok.length) best = ok.reduce((x, y) => (y.h < x.h - 0.01 ? y : x));
   }
   T._W = best.W; T._lignes = null;
+  if (best.cols === 2) T._cols = 2;
 }
 
 /* ---------- l'illustration, dans la marge ---------- */
@@ -3830,7 +4354,7 @@ function lxAjuste() {
   /* la hauteur libre jusqu'en bas de l'écran (sur un téléphone, on ne s'occupe que de la largeur) */
   const petit = window.innerWidth < 700;
   const haut = petit ? 1e6 : Math.max(320, window.innerHeight - (el.getBoundingClientRect().top + window.scrollY) - 152);
-  let a = 10, b = 56;
+  let a = petit ? 10 : 15, b = 56;   /* v13 : jamais plus petit que 15 px ; un long texte descend plus bas, et la page défile */
   el.classList.add('tx-mesure');   /* pendant la mesure, aucune ligne ne doit passer à la ligne */
   for (let k = 0; k < 9; k += 1) {
     const m = (a + b) / 2;
@@ -5385,6 +5909,8 @@ setAccountMode = function (mode) {
    « apres » = l'exercice après lequel le diaporama prend place ; « questions » = les questions sur le diaporama ;
    « cours » = les numéros des questions qui rejoignent aussi le quiz de cours.
    Pour commencer, un écrivain par niveau : La Fontaine (CE), Perrault (CM), Molière (6e – 5e), Hugo (4e – 3e).
+   v13 : d'autres écrivains du corpus, au fur et à mesure : Colette et Fabre (CE), Daudet et Verne (CM), Homère et
+   Madame de Sévigné (6e – 5e), Maupassant et Zola (4e – 3e).
    ------------------------------------------------------------ */
 const cm = (f, l = 1280) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f)}?width=${l}`;
 const SAVANTS = [
@@ -5396,7 +5922,7 @@ const SAVANTS = [
     texte: `Je m'appelle Jean de La Fontaine. Je suis né en 1621 à Château-Thierry, une petite ville au bord de la Marne. [image: ${cm('Château-Thierry - Musée Jean de la Fontaine.jpg')} | Ma maison natale à Château-Thierry, devenue aujourd'hui un musée | 8] Mon père s'occupait des forêts et des rivières pour le roi. Enfant, j'aimais rêver dans la campagne et regarder les animaux. [image: ${cm('Vaux le vicomte 1.jpg')} | Le château de Vaux-le-Vicomte, chez Nicolas Fouquet | 8] Plus tard, je suis parti à Paris. Un homme très riche, Nicolas Fouquet, m'a protégé : il me versait une pension pour que je puisse écrire des poèmes. [image: ${cm('Tardieu-oudry -La Fontaine-Le corbeau et le renard.jpg')} | Le Corbeau et le Renard, gravure d'après Jean-Baptiste Oudry | 8] En 1668, j'ai publié mon premier recueil de fables. J'ai repris de vieilles histoires du Grec Ésope, et je les ai racontées en vers, avec des rimes. [image: ${cm('Jean-Baptiste Oudry - Le loup et l\'agneau.jpg')} | Le Loup et l'Agneau, peint par Jean-Baptiste Oudry | 8] Dans mes fables, les animaux parlent comme des hommes. Le renard est rusé, le loup est cruel, l'agneau est faible. Chacun ressemble à une sorte de personne que l'on rencontre dans la vie. [image: ${cm('Gustave Doré, La Cigale et la Fourmi.jpg')} | La Cigale et la Fourmi, illustrée par Gustave Doré | 8] Chaque fable se termine par une leçon, la morale. J'ai voulu instruire en amusant. En tout, j'ai composé environ deux cent quarante fables. Je suis entré à l'Académie française, et je suis mort à Paris en 1695. Aujourd'hui encore, les enfants récitent mes fables par cœur. [retour | 5]`,
     questions: [
       { q: 'Qu\'a écrit Jean de La Fontaine ?', r: 'des fables', f: ['des romans policiers', 'des dictionnaires'], e: 'Il a écrit environ deux cent quarante <strong>fables</strong> en vers.' },
-      { q: 'Dans ses fables, qui parle comme des hommes ?', r: 'les animaux', f: ['les arbres seulement', 'les rois seulement'], e: 'Le renard, le loup, la cigale, la fourmi… Chacun ressemble à un genre de personne.' },
+      { q: 'Dans les fables de La Fontaine, qui parle comme des hommes ?', r: 'les animaux', f: ['les arbres seulement', 'les rois seulement'], e: 'Le renard, le loup, la cigale, la fourmi… Chacun ressemble à un genre de personne.' },
       { q: 'Comment s\'appelle la leçon à la fin d\'une fable ?', r: 'la morale', f: ['le refrain', 'le titre'], e: 'La fable instruit en amusant : la <strong>morale</strong> donne la leçon.' },
       { q: 'À quel auteur grec La Fontaine a-t-il emprunté de vieilles histoires ?', r: 'Ésope', f: ['Homère', 'Molière'], e: 'Ésope racontait déjà des fables d\'animaux, en prose, il y a plus de deux mille cinq cents ans.' },
       { q: 'Où est né Jean de La Fontaine ?', r: 'à Château-Thierry', f: ['à Marseille', 'à Rome'], e: 'Sa maison natale, au bord de la Marne, est devenue un musée.' },
@@ -5413,7 +5939,7 @@ const SAVANTS = [
       { q: 'Quel genre de textes Charles Perrault a-t-il rendu célèbre ?', r: 'des contes', f: ['des fables', 'des pièces de théâtre'], e: 'En 1697, il a publié les <em>Histoires ou contes du temps passé</em>.' },
       { q: 'Lequel de ces contes est de Charles Perrault ?', r: 'Le Petit Chaperon rouge', f: ['Le Corbeau et le Renard', 'L\'Avare'], e: 'Il a aussi écrit <em>Cendrillon</em>, <em>Le Chat botté</em>, <em>Le Petit Poucet</em>.' },
       { q: 'Pour quel roi Charles Perrault a-t-il travaillé, auprès du ministre Colbert ?', r: 'Louis XIV', f: ['François Ier', 'Napoléon'], e: 'Il a suivi les grands travaux du roi, et la construction de Versailles.' },
-      { q: 'D\'où viennent les histoires de ses contes ?', r: 'des contes racontés aux enfants au coin du feu', f: ['des journaux', 'des livres de science'], e: 'Perrault a mis par écrit des histoires que l\'on se racontait de vive voix.' },
+      { q: 'D\'où viennent les histoires des contes de Perrault ?', r: 'des contes racontés aux enfants au coin du feu', f: ['des journaux', 'des livres de science'], e: 'Perrault a mis par écrit des histoires que l\'on se racontait de vive voix.' },
       { q: 'Dans les contes de Perrault, la magie et les fées appartiennent au registre…', r: 'merveilleux', f: ['comique', 'policier'], e: 'Le merveilleux : personne ne s\'étonne de la magie dans l\'histoire.' },
     ],
     cours: [4],
@@ -5444,9 +5970,130 @@ const SAVANTS = [
       { q: 'Pour qui Victor Hugo a-t-il écrit « Demain, dès l\'aube » ?', r: 'pour sa fille Léopoldine, morte noyée', f: ['pour le roi', 'pour un ami marin'], e: 'C\'est un poème <strong>lyrique</strong> : il exprime le chagrin d\'un père.' },
       { q: 'Pourquoi Victor Hugo a-t-il vécu en exil ?', r: 'parce qu\'il s\'opposait à Napoléon III', f: ['parce qu\'il était ruiné', 'pour soigner sa santé'], e: 'Il a vécu près de vingt ans à Guernesey, une île anglo-normande.' },
       { q: 'À quel mouvement littéraire Victor Hugo appartient-il ?', r: 'le romantisme', f: ['le naturalisme', 'le classicisme'], e: 'Les romantiques voulaient libérer la littérature des vieilles règles et exprimer les sentiments.' },
-      { q: 'Qui est Quasimodo ?', r: 'le sonneur de cloches de Notre-Dame de Paris', f: ['un forçat évadé', 'un roi de France'], e: 'Le forçat, c\'est Jean Valjean, dans <em>Les Misérables</em>.' },
+      { q: 'Dans le roman de Victor Hugo, qui est Quasimodo ?', r: 'le sonneur de cloches de Notre-Dame de Paris', f: ['un forçat évadé', 'un roi de France'], e: 'Le forçat, c\'est Jean Valjean, dans <em>Les Misérables</em>.' },
     ],
     cours: [3],
+  },
+  /* ---------- v13 (9 déc. 2026) : d'autres écrivains du corpus, au fur et à mesure ---------- */
+  {
+    niveau: 'CE1 – CE2', nom: 'Colette', dates: '1873 – 1954', domaine: 'Récits, souvenirs, animaux', voix: 'femme',
+    retenir: 'Sidonie-Gabrielle Colette : romancière ; a raconté son enfance (La Maison de Claudine) et fait parler les bêtes (Dialogues de bêtes).',
+    id: 'colette', partie: 'lire', apres: 'ce-recits', titre: 'Colette, l\'enfance et les bêtes',
+    portrait: { src: cm("(Barcelona) Portrait de la romancière Colette - Jacques-Emile Blanche - Barcelone Museu Nacional d'Art de Catalunya.jpg"), leg: 'Colette, portrait par Jacques-Émile Blanche, musée national d\'Art de Catalogne, Barcelone' },
+    texte: `Je m'appelle Sidonie-Gabrielle Colette, mais tout le monde m'appelle simplement Colette. Je suis née en 1873 à Saint-Sauveur-en-Puisaye, un village de Bourgogne. [image: ${cm('Maison natale de Colette en avril 2013.jpg')} | Ma maison natale, à Saint-Sauveur-en-Puisaye | 8] Dans cette maison, il y avait un grand jardin, des chats, des chiens, et ma mère, que j'appelais Sido. Elle m'a appris à regarder les fleurs, les bêtes et le ciel. Bien plus tard, j'ai raconté cette enfance heureuse dans La Maison de Claudine. [image: ${cm('Théophile Alexandre Steinlen - Chat sur un fauteuil - Piscine Roubaix.jpg')} | Un chat sur un fauteuil, peint par Théophile Alexandre Steinlen | 8] J'ai toujours vécu entourée d'animaux. En 1904, j'ai écrit les Dialogues de bêtes : un chat, Kiki-la-Doucette, et un chien, Toby-Chien, y parlent comme des personnes. Moi, je les écoutais vraiment ! [image: ${cm("(Barcelona) Portrait de la romancière Colette - Jacques-Emile Blanche - Barcelone Museu Nacional d'Art de Catalunya.jpg")} | Colette, peinte par Jacques-Émile Blanche | 8] J'ai écrit de nombreux romans, et j'ai même été actrice de music-hall. J'ai été la première femme à présider l'Académie Goncourt, qui donne chaque année un grand prix littéraire. Je suis morte à Paris en 1954, et la France m'a fait des funérailles nationales. [retour | 5]`,
+    questions: [
+      { q: 'Quel livre de Colette raconte son enfance ?', r: 'La Maison de Claudine', f: ['Le Chat botté', 'Les Fables'], e: 'Dans <em>La Maison de Claudine</em>, Colette raconte la maison, le jardin et sa mère, Sido.' },
+      { q: 'Dans les Dialogues de bêtes de Colette, qui parle ?', r: 'un chat et un chien', f: ['un corbeau et un renard', 'une cigale et une fourmi'], e: 'Kiki-la-Doucette, le chat, et Toby-Chien, le chien, parlent comme des personnes.' },
+      { q: 'Comment Colette appelait-elle sa mère ?', r: 'Sido', f: ['Claudine', 'Kiki'], e: 'Sido lui a appris à regarder la nature et les bêtes.' },
+      { q: 'Dans quelle région Colette est-elle née ?', r: 'en Bourgogne', f: ['en Provence', 'en Bretagne'], e: 'Elle est née à Saint-Sauveur-en-Puisaye, un village de Bourgogne.' },
+      { q: 'Quelle « première » Colette a-t-elle réalisée ?', r: 'la première femme à présider l\'Académie Goncourt', f: ['la première femme pilote', 'la première femme médecin'], e: 'L\'Académie Goncourt décerne chaque année un grand prix littéraire.' },
+    ],
+    cours: [1],
+  },
+  {
+    niveau: 'CE1 – CE2', nom: 'Jean-Henri Fabre', dates: '1823 – 1915', domaine: 'Sciences naturelles, documentaires', voix: 'homme',
+    retenir: 'Naturaliste et instituteur ; a observé toute sa vie les insectes (Souvenirs entomologiques) et écrit des livres de sciences pour les enfants.',
+    id: 'fabre', partie: 'lire', apres: 'ce-docs', titre: 'Jean-Henri Fabre, l\'observateur des insectes',
+    portrait: { src: cm('Jean Henri Fabre Nadar.jpg'), leg: 'Jean-Henri Fabre, photographié par Nadar' },
+    texte: `Je m'appelle Jean-Henri Fabre. Je suis né en 1823 à Saint-Léons, un village de l'Aveyron. Mes parents étaient de pauvres paysans. Tout petit, je passais des heures à regarder les insectes dans les prés. [image: ${cm('Jean Henri Fabre Nadar.jpg')} | Jean-Henri Fabre, photographié par Nadar | 8] J'ai beaucoup travaillé à l'école, et je suis devenu instituteur, puis professeur. J'ai appris presque tout seul les mathématiques et les sciences naturelles. [image: ${cm('Harmas de Jean-Henri Fabre à Sérignan.jpg')} | L'Harmas, ma maison et mon jardin à Sérignan, en Provence | 8] J'ai aussi écrit des livres de sciences pour les enfants. Dans Les Auxiliaires, l'oncle Paul explique à ses neveux quels animaux aident le jardinier : le hérisson, la taupe, la chauve-souris, l'hirondelle. [image: ${cm("J. H Fabre dans l'Harmas de Sérignan-du-Comtat.jpg")} | Jean-Henri Fabre dans son jardin de l'Harmas | 8] En 1879, je me suis installé à Sérignan, dans une maison avec un grand jardin plein d'insectes, que j'ai appelé l'Harmas. Pendant trente ans, j'y ai observé les abeilles, les scarabées, les cigales. J'ai raconté tout ce que j'ai vu dans mes Souvenirs entomologiques. Je suis mort à Sérignan en 1915. On m'a surnommé « l'Homère des insectes ». [retour | 5]`,
+    questions: [
+      { q: 'Quels animaux Jean-Henri Fabre a-t-il observés toute sa vie ?', r: 'les insectes', f: ['les poissons', 'les lions'], e: 'Abeilles, scarabées, cigales : il a raconté ses observations dans les <em>Souvenirs entomologiques</em>.' },
+      { q: 'Quel était le métier de Jean-Henri Fabre ?', r: 'instituteur, puis professeur', f: ['médecin', 'marin'], e: 'Fils de paysans pauvres, il a appris presque seul les sciences.' },
+      { q: 'Comment s\'appelle la maison de Fabre, avec son jardin plein d\'insectes ?', r: 'l\'Harmas', f: ['le Moulin', 'le Louvre'], e: 'Il s\'y est installé en 1879, à Sérignan, en Provence.' },
+      { q: 'Dans Les Auxiliaires de Fabre, qui explique les animaux aux enfants ?', r: 'l\'oncle Paul', f: ['le Chat botté', 'monsieur Seguin'], e: 'L\'oncle Paul montre aux enfants les animaux utiles au jardinier.' },
+      { q: 'Quel surnom a-t-on donné à Fabre ?', r: 'l\'Homère des insectes', f: ['le roi des fables', 'le père des contes'], e: 'Il a raconté la vie des insectes comme un grand poète raconte des aventures.' },
+    ],
+    cours: [0],
+  },
+  {
+    niveau: 'CM1 – CM2', nom: 'Alphonse Daudet', dates: '1840 – 1897', domaine: 'Contes, récits', voix: 'homme',
+    retenir: 'Écrivain provençal du XIXe siècle : Lettres de mon moulin (La Chèvre de monsieur Seguin), Le Petit Chose, Tartarin de Tarascon.',
+    id: 'daudet', partie: 'lire', apres: 'cm-lettres', titre: 'Alphonse Daudet, le conteur de la Provence',
+    portrait: { src: cm('Nadar Alphonse Daudet.jpg'), leg: 'Alphonse Daudet, photographié par Nadar' },
+    texte: `Je m'appelle Alphonse Daudet. Je suis né à Nîmes, dans le sud de la France, en 1840. Ma famille a été ruinée quand j'étais enfant, et j'ai dû travailler très jeune comme surveillant dans un collège. [image: ${cm('Nadar Alphonse Daudet.jpg')} | Alphonse Daudet, photographié par Nadar | 8] À dix-sept ans, je suis parti à Paris rejoindre mon frère, pour devenir écrivain. J'ai raconté ces années difficiles dans Le Petit Chose. [image: ${cm('Le moulin de Daudet (Fontvieille, 13).jpg')} | Le moulin de Fontvieille, qu'on appelle aujourd'hui le moulin de Daudet | 8] J'aimais retourner en Provence. À Fontvieille, près d'Arles, je séjournais chez des amis, et je me promenais sur la colline des moulins. C'est là que j'ai imaginé les Lettres de mon moulin : un écrivain s'installe dans un vieux moulin et écrit à ses amis de Paris. [image: ${cm('La Chèvre de monsieur Seguin de Daudet.jpg')} | La Chèvre de monsieur Seguin, dans une édition illustrée des Lettres de mon moulin | 8] Dans ce livre, il y a La Chèvre de monsieur Seguin, la petite chèvre qui veut la liberté et qui se bat toute la nuit contre le loup. J'ai aussi inventé Tartarin de Tarascon, un Provençal vantard qui part chasser le lion. Je suis mort à Paris en 1897. [retour | 5]`,
+    questions: [
+      { q: 'Dans quel livre se trouve La Chèvre de monsieur Seguin ?', r: 'les Lettres de mon moulin', f: ['les Fables', 'les Contes du temps passé'], e: 'Un écrivain installé dans un moulin écrit à ses amis de Paris.' },
+      { q: 'De quelle région Alphonse Daudet raconte-t-il la vie ?', r: 'la Provence', f: ['la Bretagne', 'l\'Alsace'], e: 'Né à Nîmes, il aimait Fontvieille, près d\'Arles, et ses moulins.' },
+      { q: 'Quel personnage vantard Daudet a-t-il inventé ?', r: 'Tartarin de Tarascon', f: ['Arsène Lupin', 'Monsieur Jourdain'], e: 'Tartarin part chasser le lion… et se ridiculise.' },
+      { q: 'Dans quel livre Daudet raconte-t-il sa jeunesse difficile ?', r: 'Le Petit Chose', f: ['Le Horla', 'L\'Île mystérieuse'], e: 'Il y raconte ses débuts comme surveillant dans un collège.' },
+      { q: 'Chez Daudet, contre qui la chèvre de monsieur Seguin se bat-elle ?', r: 'contre le loup', f: ['contre un renard', 'contre un ours'], e: 'Elle se bat toute la nuit, pour sa liberté.' },
+    ],
+    cours: [0],
+  },
+  {
+    niveau: 'CM1 – CM2', nom: 'Jules Verne', dates: '1828 – 1905', domaine: 'Romans d\'aventures', voix: 'homme',
+    retenir: 'Auteur des Voyages extraordinaires : Vingt mille lieues sous les mers, Le Tour du monde en quatre-vingts jours, L\'Île mystérieuse.',
+    id: 'verne', partie: 'lire', apres: 'cm-recits', titre: 'Jules Verne, l\'inventeur des voyages extraordinaires',
+    portrait: { src: cm('Félix Nadar 1820-1910 portraits Jules Verne (restoration).jpg'), leg: 'Jules Verne, photographié par Nadar' },
+    texte: `Je m'appelle Jules Verne. Je suis né à Nantes en 1828, dans un grand port. Enfant, je regardais partir les bateaux, et je rêvais de voyages autour du monde. [image: ${cm('Félix Nadar 1820-1910 portraits Jules Verne (restoration).jpg')} | Jules Verne, photographié par Nadar | 8] Mon père voulait que je devienne avocat comme lui. Je suis allé étudier le droit à Paris, mais j'ai surtout écrit des pièces de théâtre. Puis j'ai rencontré l'éditeur Pierre-Jules Hetzel. Ensemble, nous avons créé une grande collection : les Voyages extraordinaires. [image: ${cm('Nautilus Neuville.JPG')} | Le Nautilus, illustration d'Alphonse de Neuville pour Vingt mille lieues sous les mers | 8] Mes héros partent en ballon, sous la mer, au centre de la Terre ou vers la Lune. Dans Vingt mille lieues sous les mers, le capitaine Nemo commande un sous-marin, le Nautilus. Dans Le Tour du monde en quatre-vingts jours, Phileas Fogg fait le tour de la Terre pour gagner un pari. [image: ${cm("L' Ile Mysterieuse Jules Ferat.jpg")} | Une illustration de Jules Férat pour L'Île mystérieuse | 8] Dans L'Île mystérieuse, des naufragés arrivent en ballon sur une île déserte, et ils survivent grâce à la science. Je me renseignais beaucoup sur les sciences et les techniques de mon temps. [image: ${cm('Amiens Maison Jules Verne 1.jpg')} | Ma maison à Amiens, avec sa tour | 8] J'ai vécu longtemps à Amiens, où j'ai été conseiller municipal. J'ai écrit plus de soixante romans. Je suis mort à Amiens en 1905. [retour | 5]`,
+    questions: [
+      { q: 'Comment s\'appelle le sous-marin du capitaine Nemo ?', r: 'le Nautilus', f: ['le Titanic', 'la Calypso'], e: 'On le découvre dans <em>Vingt mille lieues sous les mers</em>.' },
+      { q: 'Comment s\'appelle la collection des romans de Jules Verne ?', r: 'les Voyages extraordinaires', f: ['les Contes du temps passé', 'les Lettres de mon moulin'], e: 'Il l\'a créée avec son éditeur, Pierre-Jules Hetzel.' },
+      { q: 'Dans L\'Île mystérieuse, comment les naufragés survivent-ils ?', r: 'grâce à la science', f: ['grâce à la magie', 'grâce à des pirates'], e: 'Jules Verne se renseignait beaucoup sur les sciences de son temps.' },
+      { q: 'Dans quelle ville Jules Verne est-il né ?', r: 'à Nantes', f: ['à Marseille', 'à Lyon'], e: 'Un grand port : enfant, il regardait partir les bateaux.' },
+      { q: 'Chez Jules Verne, pourquoi Phileas Fogg fait-il le tour du monde ?', r: 'pour gagner un pari', f: ['pour fuir la police', 'pour trouver un trésor'], e: 'Il doit faire le tour de la Terre en quatre-vingts jours.' },
+    ],
+    cours: [1],
+  },
+  {
+    niveau: '6e – 5e', nom: 'Homère', dates: 'VIIIe siècle av. J.-C.', domaine: 'Épopée', voix: 'homme',
+    retenir: 'Poète grec, à qui l\'on attribue l\'Iliade (la guerre de Troie) et l\'Odyssée (le retour d\'Ulysse) : les deux plus anciennes épopées grecques.',
+    id: 'homere', partie: 'lire', apres: '65-recits', titre: 'Homère, le chanteur de l\'Odyssée',
+    portrait: { src: cm('Homer herma Louvre Ma5053.jpg'), leg: 'Homère, buste d\'époque romaine, musée du Louvre' },
+    texte: `Les Grecs m'appellent Homère. Je suis le plus ancien poète de la Grèce, et de ma vie, je ne vous dirai presque rien : sept villes se disputent l'honneur de m'avoir vu naître. [image: ${cm('Homer herma Louvre Ma5053.jpg')} | Un buste d'Homère sculpté à l'époque romaine, au musée du Louvre | 8] À mon époque, les poèmes ne se lisaient pas : ils se chantaient. Les poètes, qu'on appelait des aèdes, allaient de palais en palais, et récitaient de très longs récits en vers, en s'accompagnant d'une lyre. Ils les savaient par cœur. [image: ${cm('Turner - Ulysses deriding Polyphemus 1829.jpg')} | Ulysse se moque du Cyclope Polyphème, tableau de William Turner | 8] On m'attribue deux épopées. L'Iliade raconte la guerre de Troie et la colère du héros Achille. L'Odyssée raconte le long retour d'Ulysse, le roi d'Ithaque, après la guerre : il lui faut dix ans pour rentrer chez lui. [image: ${cm('Odysseus Sirens BM E440.jpg')} | Ulysse attaché au mât pour écouter les Sirènes, vase grec du British Museum | 8] Ulysse est rusé : il aveugle le Cyclope, il se fait attacher au mât de son navire pour écouter le chant des Sirènes sans mourir. Le dieu Poséidon le poursuit de sa colère, mais la déesse Athéna le protège. [image: ${cm('Francesco Primaticcio - Ulysses and Penelope - WGA18409.jpg')} | Ulysse et Pénélope enfin réunis, peints par le Primatice | 8] À la fin, Ulysse retrouve sa femme Pénélope, qui l'a attendu pendant vingt ans. Depuis près de trois mille ans, on lit et on traduit mes poèmes dans le monde entier. [retour | 5]`,
+    questions: [
+      { q: 'Que raconte l\'Odyssée ?', r: 'le long retour d\'Ulysse chez lui, après la guerre de Troie', f: ['la guerre de Troie et la colère d\'Achille', 'la fondation de Rome'], e: 'La guerre de Troie et la colère d\'Achille, c\'est l\'<em>Iliade</em>.' },
+      { q: 'Au temps d\'Homère, comment s\'appelaient les poètes qui chantaient les épopées ?', r: 'des aèdes', f: ['des troubadours', 'des comédiens'], e: 'Ils récitaient par cœur, en s\'accompagnant d\'une lyre.' },
+      { q: 'Dans l\'Odyssée d\'Homère, quelle est la principale qualité d\'Ulysse ?', r: 'la ruse', f: ['la force', 'la naïveté'], e: 'Il aveugle le Cyclope et échappe aux Sirènes grâce à sa ruse.' },
+      { q: 'Dans l\'Odyssée, quel dieu poursuit Ulysse de sa colère ?', r: 'Poséidon', f: ['Zeus', 'Apollon'], e: 'Poséidon, dieu de la mer, est le père du Cyclope Polyphème. Athéna, elle, protège Ulysse.' },
+      { q: 'Dans l\'Odyssée, qui attend Ulysse pendant vingt ans ?', r: 'sa femme Pénélope', f: ['la nymphe Calypso', 'la magicienne Circé'], e: 'Pénélope est restée fidèle à Ulysse, à Ithaque.' },
+    ],
+    cours: [0],
+  },
+  {
+    niveau: '6e – 5e', nom: 'Madame de Sévigné', dates: '1626 – 1696', domaine: 'Lettres', voix: 'femme',
+    retenir: 'Marquise du XVIIe siècle, célèbre pour ses lettres, surtout à sa fille, Madame de Grignan : elles racontent la vie à la cour de Louis XIV.',
+    id: 'sevigne', partie: 'lire', apres: '65-lettres', titre: 'Madame de Sévigné, la reine des lettres',
+    portrait: { src: cm('N°15 Robert Nanteuil Portrait de la Marquise de Sévigné Pastel (Musée Carnavalet, Paris). CP1477.jpg'), leg: 'Madame de Sévigné, d\'après un pastel de Robert Nanteuil, musée Carnavalet' },
+    texte: `Je m'appelle Marie de Rabutin-Chantal. Je suis née à Paris en 1626. J'ai perdu mes parents très jeune, et c'est un oncle qui m'a élevée. Il m'a fait donner une très bonne éducation. [image: ${cm('N°15 Robert Nanteuil Portrait de la Marquise de Sévigné Pastel (Musée Carnavalet, Paris). CP1477.jpg')} | Mon portrait, d'après un pastel de Robert Nanteuil | 8] À dix-huit ans, j'ai épousé le marquis de Sévigné : je suis devenue la marquise de Sévigné. Mais mon mari a été tué en duel quelques années plus tard, et je suis restée seule avec mes deux enfants. [image: ${cm('Château des Rochers-Sévigné.jpg')} | Le château des Rochers, ma maison en Bretagne | 8] Ma fille s'est mariée avec le comte de Grignan, et elle est partie vivre en Provence. Elle me manquait tant que je lui ai écrit presque chaque jour, pendant plus de vingt ans. [image: ${cm('Hôtel de Carnavalet - jardin.jpg')} | L'hôtel Carnavalet, à Paris, où j'ai habité ; c'est aujourd'hui un musée | 8] Dans mes lettres, je racontais tout : les fêtes de la cour de Louis XIV, les mariages, les nouvelles de Paris, comme un journal. Je les écrivais comme on parle, avec vivacité. Je suis morte en Provence, chez ma fille, en 1696. Mes lettres ont été publiées après ma mort, et on les lit encore comme des chefs-d'œuvre. [retour | 5]`,
+    questions: [
+      { q: 'À qui Madame de Sévigné a-t-elle écrit le plus de lettres ?', r: 'à sa fille', f: ['au roi Louis XIV', 'à son mari'], e: 'Sa fille, Madame de Grignan, vivait en Provence. Elle lui écrivait presque chaque jour.' },
+      { q: 'Sous quel roi Madame de Sévigné a-t-elle vécu ?', r: 'Louis XIV', f: ['Henri IV', 'Napoléon'], e: 'Elle raconte les fêtes et les nouvelles de la cour de Louis XIV.' },
+      { q: 'De quoi parlent les lettres de Madame de Sévigné ?', r: 'des nouvelles de Paris et de la cour', f: ['de voyages en mer', 'de sciences'], e: 'Ses lettres sont comme un journal de son époque.' },
+      { q: 'Quand les lettres de Madame de Sévigné ont-elles été publiées ?', r: 'après sa mort', f: ['chaque semaine, dans un journal', 'avant son mariage'], e: 'Elles n\'étaient pas écrites pour être publiées, mais pour sa fille.' },
+      { q: 'Comment Madame de Sévigné écrivait-elle ?', r: 'comme on parle, avec vivacité', f: ['en vers, avec des rimes', 'en latin'], e: 'C\'est ce naturel qui fait le charme de ses lettres.' },
+    ],
+    cours: [0],
+  },
+  {
+    niveau: '4e – 3e', nom: 'Guy de Maupassant', dates: '1850 – 1893', domaine: 'Nouvelles, romans', voix: 'homme',
+    retenir: 'Élève de Flaubert ; auteur de plus de trois cents nouvelles, réalistes (La Parure, Boule de suif) ou fantastiques (Le Horla), et de romans (Bel-Ami).',
+    id: 'maupassant', partie: 'lire', apres: '43-recits', titre: 'Guy de Maupassant, le maître de la nouvelle',
+    portrait: { src: cm('Guy de Maupassant - photo atelier Nadar.jpg'), leg: 'Guy de Maupassant, photographié par l\'atelier Nadar' },
+    texte: `Je m'appelle Guy de Maupassant. Je suis né en Normandie en 1850, au château de Miromesnil, près de Dieppe. [image: ${cm('Château de Miromesnil 1.jpg')} | Le château de Miromesnil, où je suis né | 8] J'ai grandi à Étretat, au bord de la mer, avec ma mère. J'aimais la campagne normande, les paysans, les pêcheurs : on les retrouve dans beaucoup de mes histoires. [image: ${cm('Gustave Flaubert portrait photo.jpg')} | Gustave Flaubert, mon maître, photographié par Nadar | 8] Après la guerre de 1870, je suis devenu employé de bureau dans des ministères, à Paris. Le dimanche, j'allais voir le grand écrivain Gustave Flaubert, un ami de ma mère. Il corrigeait mes textes et m'apprenait à regarder le monde avec précision. [image: ${cm('Guy de Maupassant - photo atelier Nadar.jpg')} | Guy de Maupassant, photographié par l'atelier Nadar | 8] En 1880, ma nouvelle Boule de suif a eu un grand succès. Alors j'ai quitté les bureaux pour écrire. En dix ans, j'ai écrit plus de trois cents nouvelles et six romans, comme Bel-Ami. Dans La Parure, une femme pauvre emprunte un bijou pour aller au bal. Dans Le Horla, un homme sent près de lui un être invisible : c'est une nouvelle fantastique. [image: ${cm('G de Maupassant à La Guillette en 1888.jpg')} | Guy de Maupassant avec des amis, devant sa maison d'Étretat, en 1888 | 8] À la fin de ma vie, j'ai été très malade, et je suis mort à Paris en 1893, à quarante-deux ans. [retour | 5]`,
+    questions: [
+      { q: 'Quel genre de récits courts Maupassant a-t-il surtout écrit ?', r: 'des nouvelles', f: ['des fables', 'des épopées'], e: 'Il a écrit plus de trois cents <strong>nouvelles</strong>.' },
+      { q: 'Quel grand écrivain a été le maître de Maupassant ?', r: 'Gustave Flaubert', f: ['Victor Hugo', 'Molière'], e: 'Flaubert corrigeait ses textes et lui apprenait la précision.' },
+      { q: 'Le Horla est une nouvelle…', r: 'fantastique', f: ['comique', 'policière'], e: 'Le narrateur sent près de lui un être invisible : on hésite entre la folie et le surnaturel.' },
+      { q: 'Dans quelle région Maupassant a-t-il grandi ?', r: 'en Normandie', f: ['en Provence', 'en Bourgogne'], e: 'À Étretat, au bord de la mer : la Normandie est le décor de beaucoup de ses histoires.' },
+      { q: 'Quel était le métier de Maupassant avant d\'être écrivain ?', r: 'employé de bureau dans des ministères', f: ['marin', 'médecin'], e: 'Comme monsieur Loisel, le mari de La Parure !' },
+    ],
+    cours: [2],
+  },
+  {
+    niveau: '4e – 3e', nom: 'Émile Zola', dates: '1840 – 1902', domaine: 'Romans, combat pour la justice', voix: 'homme',
+    retenir: 'Chef de l\'école naturaliste : les vingt romans des Rougon-Macquart (Germinal, L\'Assommoir) ; a défendu Dreyfus dans « J\'accuse…! » (1898).',
+    id: 'zola', partie: 'lire', apres: '43-lettres', titre: 'Émile Zola, le romancier engagé',
+    portrait: { src: cm('Manet, Edouard - Portrait of Emile Zola.jpg'), leg: 'Émile Zola, portrait par Édouard Manet, musée d\'Orsay' },
+    texte: `Je m'appelle Émile Zola. Je suis né à Paris en 1840, mais j'ai grandi à Aix-en-Provence. Au collège, j'avais un ami inséparable, le futur peintre Paul Cézanne. [image: ${cm("Paul Cézanne - portrait d'Emile Zola.jpg")} | Mon portrait, peint par mon ami Paul Cézanne | 8] Mon père est mort quand j'avais sept ans, et nous sommes devenus pauvres. À Paris, j'ai travaillé chez un éditeur, Hachette, et j'ai écrit des articles dans les journaux. [image: ${cm('Manet, Edouard - Portrait of Emile Zola.jpg')} | Mon portrait par Édouard Manet, que j'avais défendu dans les journaux | 8] Puis j'ai eu un grand projet : raconter, en vingt romans, l'histoire d'une famille, les Rougon-Macquart. Je voulais montrer la société telle qu'elle est, avec ses ouvriers, ses paysans, ses commerçants : c'est le naturalisme. [image: ${cm('La Révolte des ouvriers (Germinal) - estampe - Henri Rivière ; Émile Zola - btv1b10840294c.jpg')} | La révolte des mineurs de Germinal, estampe d'Henri Rivière | 8] Pour écrire Germinal, je suis allé dans le Nord, et je suis descendu au fond d'une mine. J'y raconte la misère des mineurs et leur grève. [image: ${cm('Château de Médan, par Paul Cézanne, Yorck.jpg')} | Médan, le village où j'avais ma maison, peint par Paul Cézanne | 8] En 1898, j'ai publié dans le journal L'Aurore une lettre au président de la République : « J'accuse…! ». J'y défendais le capitaine Dreyfus, condamné alors qu'il était innocent. J'ai été condamné à mon tour, et j'ai dû partir en Angleterre. Dreyfus a finalement été reconnu innocent. Je suis mort à Paris en 1902, et je repose aujourd'hui au Panthéon. [retour | 5]`,
+    questions: [
+      { q: 'Qui Zola a-t-il défendu dans « J\'accuse…! » ?', r: 'le capitaine Dreyfus, condamné alors qu\'il était innocent', f: ['un mineur en grève', 'le président de la République'], e: 'La lettre est adressée au président de la République Félix Faure, dans le journal <em>L\'Aurore</em>.' },
+      { q: 'Comment s\'appelle la famille dont Zola raconte l\'histoire en vingt romans ?', r: 'les Rougon-Macquart', f: ['les Misérables', 'les Thénardier'], e: '<em>Germinal</em> et <em>L\'Assommoir</em> en font partie.' },
+      { q: 'Quel mouvement littéraire Zola a-t-il dirigé ?', r: 'le naturalisme', f: ['le romantisme', 'le surréalisme'], e: 'Montrer la société telle qu\'elle est, en s\'appuyant sur des enquêtes.' },
+      { q: 'Que raconte Germinal, le roman de Zola ?', r: 'la misère et la grève des mineurs', f: ['un voyage sous la mer', 'la vie à la cour du roi'], e: 'Zola est descendu au fond d\'une mine pour préparer son roman.' },
+      { q: 'Quel peintre était l\'ami d\'enfance de Zola ?', r: 'Paul Cézanne', f: ['Claude Monet', 'Pablo Picasso'], e: 'Ils se sont connus au collège, à Aix-en-Provence.' },
+    ],
+    cours: [0],
   },
 ];
 const DIAPO_INTRO = 'Les écrivains racontent leur vie, en images.';
@@ -5831,33 +6478,54 @@ function diapoEntreeParcours(sav) {
    « Quiz 2 », après le quiz de cours, et seulement s'il y a au moins deux films sur la page. */
 (function () {
   if (typeof CLASSES === 'undefined') return;
-  Object.keys(PARCOURS).forEach((partie) => CLASSES.forEach((C) => {
-    const L = PARCOURS[partie];
-    const sav = L.filter((e) => e.savant && e.classes.includes(C.id)).map((e) => diapoSavant(e.savant)).filter((s) => s && s.questions && s.questions.length);
-    /* 8 déc. 2026 (Stéphane) : les prolongements (métiers, œuvres d'art…) rejoignent aussi le quiz de culture */
-    const prol = L.filter((e) => e.prolongement && e.quizCulture && QUIZ[e.quizCulture] && e.classes.includes(C.id));
-    if (sav.length + prol.length < 2) return;
-    const cle = `cult-${C.id}-${partie}`;
-    QUIZ[cle] = [...sav.flatMap((s) => s.questions), ...prol.flatMap((e) => QUIZ[e.quizCulture])];
-    NOTION_QUIZ[cle] = 'Culture : savants, métiers, œuvres d\'art…';
-    const n = Math.min(12, QUIZ[cle].length);
-    const noms = [...sav.map((s) => s.nom.replace(/ \(.*\)$/, '')), ...prol.map((e) => e.titre.split(' : ')[0].toLowerCase())];
-    const liste = `${noms.slice(0, -1).join(', ')} et ${noms[noms.length - 1]}`;
-    const e = {
-      jeu: `${C.id}-cult-${partie}`, quiz: cle, n, classes: [C.id], quizCours: true, culture: true,
-      titre: 'Quiz de culture : savants, métiers, œuvres d\'art…',
-      consigne: `<strong>Quiz de culture</strong> : ${n} questions tirées au hasard parmi celles des films et des prolongements de cette page (${esc(liste)}). Si tu as un doute, revois d'abord les films (bouton 🎬). Si tu te trompes, tu as droit à un deuxième essai. Chaque bonne réponse du premier coup vaut 1 point.`,
-    };
-    let k = -1; L.forEach((x, i) => { if (x.quizCours && !x.culture && x.classes.includes(C.id)) k = i; });
-    if (k >= 0) L.splice(k + 1, 0, e); else L.push(e);
-  }));
+  /* MNEMOTEXTES v13 (Stéphane) : deux quiz de culture, sur les diaporamas des écrivains :
+     - le quiz du niveau : les écrivains de ce niveau ;
+     - le quiz cumulatif : les écrivains de ce niveau et de tous les niveaux d'avant (en 4e – 3e, on peut être
+       interrogé sur les auteurs vus au CE et au CM). */
+  Object.keys(PARCOURS).forEach((partie) => {
+    const avant = [];   /* les écrivains des niveaux précédents */
+    CLASSES.forEach((C) => {
+      const L = PARCOURS[partie];
+      const sav = L.filter((e) => e.savant && e.classes.includes(C.id)).map((e) => diapoSavant(e.savant)).filter((s) => s && s.questions && s.questions.length);
+      const prol = L.filter((e) => e.prolongement && e.quizCulture && QUIZ[e.quizCulture] && e.classes.includes(C.id));
+      const liste = (noms) => (noms.length > 1 ? `${noms.slice(0, -1).join(', ')} et ${noms[noms.length - 1]}` : noms.join(''));
+      const nomsDe = (S) => S.map((x) => x.nom.replace(/ \(.*\)$/, ''));
+      let k = -1; L.forEach((x, i) => { if (x.quizCours && !x.culture && x.classes.includes(C.id)) k = i; });
+      const ajoute = [];
+      if (sav.length + prol.length >= 2) {
+        const cle = `cult-${C.id}-${partie}`;
+        QUIZ[cle] = [...sav.flatMap((x) => x.questions), ...prol.flatMap((e) => QUIZ[e.quizCulture])];
+        NOTION_QUIZ[cle] = 'Culture : les écrivains';
+        const n = Math.min(12, QUIZ[cle].length);
+        ajoute.push({
+          jeu: `${C.id}-cult-${partie}`, quiz: cle, n, classes: [C.id], quizCours: true, culture: true,
+          titre: 'Quiz de culture : les écrivains de ce niveau',
+          consigne: `<strong>Quiz de culture</strong> : ${n} questions tirées au hasard parmi celles des diaporamas de ce niveau (${esc(liste(nomsDe(sav)))}). Si tu as un doute, revois d'abord les diaporamas (bouton 🎬). Si tu te trompes, tu as droit à un deuxième essai. Chaque bonne réponse du premier coup vaut 1 point.`,
+        });
+      }
+      if (avant.length && sav.length) {
+        const tous = [...avant, ...sav];
+        const cle = `cumul-${C.id}-${partie}`;
+        QUIZ[cle] = tous.flatMap((x) => x.questions);
+        NOTION_QUIZ[cle] = 'Culture : tous les écrivains';
+        const n = Math.min(15, QUIZ[cle].length);
+        ajoute.push({
+          jeu: `${C.id}-cumul-${partie}`, quiz: cle, n, classes: [C.id], quizCours: true, culture: true,
+          titre: `Quiz de culture cumulatif : tous les écrivains depuis le ${CLASSES[0].nom}`,
+          consigne: `<strong>Quiz de culture cumulatif</strong> : ${n} questions tirées au hasard parmi celles de tous les diaporamas, depuis le ${esc(CLASSES[0].nom)} jusqu'à ce niveau (${esc(liste(nomsDe(tous)))}). Ce que tu as appris les années d'avant compte aussi ! Si tu te trompes, tu as droit à un deuxième essai. Chaque bonne réponse du premier coup vaut 1 point.`,
+        });
+      }
+      if (ajoute.length) { if (k >= 0) L.splice(k + 1, 0, ...ajoute); else L.push(...ajoute); }
+      avant.push(...sav);
+    });
+  });
 })();
 /* l'étiquette au-dessus de la question : « Question sur le diaporama » plutôt que « Question de cours » */
 const diapoQuestionsQuiz0 = questionsQuiz;
 questionsQuiz = function (cle, n) {
   const L = diapoQuestionsQuiz0(cle, n);
   if (String(cle).startsWith('sav-')) L.forEach((q) => { q.enonce = q.enonce.replace('>Question de cours<', '>Question sur le diaporama<'); });
-  if (String(cle).startsWith('cult-')) L.forEach((q) => { q.enonce = q.enonce.replace('>Question de cours<', '>Question de culture<'); });
+  if (/^(cult|cumul)-/.test(String(cle))) L.forEach((q) => { q.enonce = q.enonce.replace('>Question de cours<', '>Question de culture<'); });
   return L;
 };
 /* la case de l'accueil : 🎬 Diaporama (le film), 🏗 la réalisation (le 2e film), puis ❓ Questions :
@@ -5888,7 +6556,7 @@ showResults = function () {
   const box = document.createElement('div'); box.className = 'results-savant';
   box.innerHTML = g.savant
     ? `<p>Revois le diaporama ${diapoDe(s.nom)}<strong>${esc(s.nom)}</strong> pour trouver les réponses qui t'ont échappé.</p><button type="button" class="sav-voir">🎬 Revoir le diaporama</button>`
-    : `<p>Tu viens de travailler une notion qu'a fait avancer <strong>${esc(s.nom)}</strong>. Découvre son histoire, puis réponds à quelques questions !</p><button type="button" class="sav-voir">🎬 Voir le diaporama</button>`;
+    : `<p>Découvre la vie d'un écrivain de ce niveau : <strong>${esc(s.nom)}</strong>. Regarde son diaporama, puis réponds à quelques questions !</p><button type="button" class="sav-voir">🎬 Voir le diaporama</button>`;
   box.querySelector('button').addEventListener('click', () => diapoLance(s, { depuis: 'parcours' }));
   const btns = document.querySelector('#results-panel .results-buttons');
   btns.parentNode.insertBefore(box, btns);
