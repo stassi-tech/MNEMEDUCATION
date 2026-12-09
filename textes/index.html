@@ -6,7 +6,7 @@
     <meta name="description" content="Jeux gratuits pour lire, comprendre, écrire et réciter des textes, du CE1 à la 3e." />
     <title>MNEMOTEXTES — Les textes à travers la mémoire</title>
     <meta name="theme-color" content="#7a5a3a" />
-    <!-- MNEMOTEXTES v11 : même ossature que MNEMORTHO, MNEMOMATHS et MNEMOGRAM (bandeau, ambiances, comptes, scores, bilan) -->
+    <!-- MNEMOTEXTES v12 : même ossature que MNEMORTHO, MNEMOMATHS et MNEMOGRAM (bandeau, ambiances, comptes, scores, bilan) -->
     <!-- v8 : installation comme une application (même méthode que Mnemart) : icône sur l'écran d'accueil,
          ouverture en plein écran sans la barre du navigateur. -->
     <link rel="manifest" href="manifest.json" />
@@ -15,7 +15,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="MNEMOTEXTES" />
-    <link rel="stylesheet" href="style.css?v=11" />
+    <link rel="stylesheet" href="style.css?v=12" />
     <!-- Comptes : même service Firebase que Mnemart (connexion par e-mail), chargé en « defer » comme dans Mnemart -->
     <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
     <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -80,38 +80,32 @@
         <section id="welcome-panel" class="welcome-panel">
           <p class="app-brand-name">MNEMOTEXTES</p>
           <p class="eyebrow home-eyebrow">Les textes à travers la mémoire</p>
-          <h1 class="home-tagline">Lire, écrire et réciter en jouant,<br>c'est possible.</h1>
+          <h1 class="home-tagline">Lire, comprendre et réciter en jouant,<br>c'est possible.</h1>
 
           <figure class="home-illustration">
             <img src="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Scribe%20at%20Work.jpg?width=900" alt="Un scribe écrit, assis à sa table de travail, entouré de livres" onerror="this.closest('figure').style.display='none'" />
             <figcaption><em>Le scribe au travail</em> (<em>The Scribe at Work</em>), Wikimedia Commons.</figcaption>
           </figure>
 
-          <p class="intro-banner">Maître Plume et Dame Loupe t'attendent pour t'apprendre à lire comme un détective, à écrire comme un auteur et à réciter comme un comédien. Les écrivains (La Fontaine, Perrault, Molière, Hugo…) te racontent leur vie. Attention : Maître Pâté et Dame Étourderie guettent la moindre erreur… Mais ils veulent seulement que tu réussisses !</p>
+          <p class="intro-banner">Maître Plume et Dame Loupe t'attendent pour t'apprendre à lire comme un détective et à réciter comme un comédien. Les écrivains (La Fontaine, Perrault, Molière, Hugo…) te racontent leur vie. Attention : Maître Pâté et Dame Étourderie guettent la moindre erreur… Mais ils veulent seulement que tu réussisses !</p>
 
           <div class="home-mode-buttons">
-            <!-- les quatre niveaux, au-dessus des trois parties : lire, écrire, dire -->
+            <!-- les quatre niveaux, au-dessus des deux parties : lire, dire -->
             <div class="home-classes" id="home-classes" role="tablist" aria-label="Niveau"></div>
             <p class="home-classes-note" id="home-classes-note"></p>
             <div class="home-games-row home-parties" id="home-parties">
-              <button type="button" class="home-mode-button home-partie" data-partie="lire"><span class="label"><strong>Lire et comprendre</strong><br>récits, poèmes, théâtre, lettres, BD, documentaires : un texte à la fois</span></button>
-              <button type="button" class="home-mode-button home-partie" data-partie="ecrire"><span class="label"><strong>Écrire à la manière du modèle</strong><br>un modèle à la fois : l'ordre, les liens, la rime, imiter l'auteur</span></button>
+              <button type="button" class="home-mode-button home-partie" data-partie="lire"><span class="label"><strong>Lire et comprendre</strong><br>récits, poèmes, théâtre, lettres, documentaires</span></button>
               <button type="button" class="home-mode-button home-partie" data-partie="dire"><span class="label"><strong>Dire et réciter</strong><br>apprendre un texte par cœur et le réciter au micro</span></button>
             </div>
             <div class="home-section hidden" id="home-lire">
               <h2 class="home-section-title">Lire et comprendre</h2>
               <div class="home-games-row" data-liste="lire"></div>
-              <button type="button" class="link-label home-retour" data-partie="">← Revenir aux trois parties</button>
-            </div>
-            <div class="home-section hidden" id="home-ecrire">
-              <h2 class="home-section-title">Écrire à la manière du modèle</h2>
-              <div class="home-games-row" data-liste="ecrire"></div>
-              <button type="button" class="link-label home-retour" data-partie="">← Revenir aux trois parties</button>
+              <button type="button" class="link-label home-retour" data-partie="">← Revenir aux deux parties</button>
             </div>
             <div class="home-section hidden" id="home-dire">
               <h2 class="home-section-title">Dire et réciter</h2>
               <div class="home-games-row" data-liste="dire"></div>
-              <button type="button" class="link-label home-retour" data-partie="">← Revenir aux trois parties</button>
+              <button type="button" class="link-label home-retour" data-partie="">← Revenir aux deux parties</button>
             </div>
             <!-- Bloc compte, repris de Mnemart : libellé + e-mail + interrupteur connecté/déconnecté -->
             <div class="home-mode-button account-hub-slot" id="home-account-slot" role="button" tabindex="0">
@@ -189,7 +183,6 @@
         <button type="button" class="modal-close-x" id="fiche-close" aria-label="Fermer" title="Fermer">✕</button>
         <div class="fiche-tabs" id="fiche-tabs">
           <button type="button" class="fiche-tab on" data-fiche="fiche-lire.html">Fiche lire</button>
-          <button type="button" class="fiche-tab" data-fiche="fiche-ecrire.html">Fiche écrire</button>
           <button type="button" class="fiche-tab" data-fiche="fiche-dire.html">Fiche réciter</button>
         </div>
         <iframe id="fiche-frame" class="fiche-frame" title="Les fiches aide-mémoire"></iframe>
@@ -336,14 +329,13 @@
         <button type="button" class="modal-close-x" data-close="info-modal" aria-label="Fermer" title="Fermer">✕</button>
         <h2>Comment fonctionne l'application</h2>
         <p>MNEMOTEXTES aide à lire, comprendre, écrire et réciter des textes, du CE1 à la 3e, en suivant les programmes officiels de français. Les textes sont des extraits d'auteurs classiques (La Fontaine, Perrault, Molière, Hugo, Daudet, Maupassant, Zola, Rimbaud, Baudelaire, Apollinaire…), tous dans le domaine public, et quelques petits textes écrits pour l'application. Elle fonctionne sur ordinateur, tablette et smartphone.</p>
-        <h3>Les niveaux et les trois parties</h3>
-        <p>En haut de l'accueil, quatre onglets : CE1 – CE2, CM1 – CM2, 6e – 5e, 4e – 3e. Sous les onglets, trois parties : <b>Lire et comprendre</b> (récits, poèmes, théâtre, lettres, bandes dessinées et documentaires : un texte par exercice, lu par la voix, puis des questions sur lui), <b>Écrire à la manière du modèle</b> (un texte modèle par exercice : remettre dans l'ordre, retrouver le mot effacé, imiter l'auteur) et <b>Dire et réciter</b> (des poèmes et des textes à apprendre par cœur).</p>
+        <h3>Les niveaux et les deux parties</h3>
+        <p>En haut de l'accueil, quatre onglets : CE1 – CE2, CM1 – CM2, 6e – 5e, 4e – 3e. Sous les onglets, deux parties : <b>Lire et comprendre</b> (récits, poèmes, théâtre, lettres et documentaires : un texte par exercice, lu par la voix, puis des questions sur lui) et <b>Dire et réciter</b> (des poèmes et des textes à apprendre par cœur).</p>
         <h3>Genre et registre : deux choses différentes</h3>
         <p>Le <b>genre</b> dit quelle sorte de texte on lit, d'après son contenu et sa forme : un conte, une fable, un roman policier, une pièce de théâtre, un poème. Le <b>registre</b> dit l'impression que le texte laisse au lecteur : il fait rire (comique), il émeut (pathétique), il tient en haleine (dramatique), il montre un héros écrasé par le destin (tragique)… Une même pièce de théâtre peut être comique ou tragique.</p>
         <h3>Les exercices</h3>
         <ul>
-          <li><b>Lire</b> : à chaque niveau, six pavés, un par sorte de texte : <b>les récits</b> (contes, aventures, souvenirs), <b>les poèmes</b>, <b>le théâtre</b>, <b>les lettres</b>, <b>les bandes dessinées</b> (des planches anciennes, libres de droits : Benjamin Rabier, Rodolphe Töpffer) et <b>les documentaires</b>. Tous les textes sont d'auteurs (Perrault, La Fontaine, Colette, Molière, Hugo, Verne, Fabre…). Un exercice porte sur <b>un seul texte</b> : il occupe tout le tableau, ses <b>lignes sont numérotées</b>, et la voix le lit d'abord. Les questions sont dans la marge, avec l'illustration ; l'une d'elles demande de retrouver une ligne, pour apprendre à citer (« … » (ligne 4)). À la fin, une page de <b>bilan</b> présente le texte, avec les notions de lecture en jaune ; la voix le lit, on peut le réécouter, et l'élève doit savoir le <b>reformuler lui-même</b>, avec ses mots (« Je vais vous présenter ce texte : … »). La fois suivante, le pavé propose un autre texte.</li>
-          <li><b>Écrire</b> : les mêmes six pavés (récits, poèmes, théâtre, lettres, BD, documentaires) et les mêmes textes, qui servent cette fois de <b>modèles</b>. Un exercice porte sur <b>un seul modèle</b> : la voix le lit, puis l'élève remet un passage dans l'ordre, retrouve un mot effacé (le mot de liaison, ou le mot qui fait la rime) et choisit la phrase qui imite le mieux l'auteur. Chaque choix est corrigé et expliqué.</li>
+          <li><b>Lire</b> : à chaque niveau, cinq pavés, un par sorte de texte : <b>les récits</b> (contes, aventures, souvenirs), <b>les poèmes</b>, <b>le théâtre</b>, <b>les lettres</b> et <b>les documentaires</b>. Tous les textes sont d'auteurs (Perrault, La Fontaine, Colette, Molière, Hugo, Verne, Fabre…). Un exercice porte sur <b>un seul texte</b> : il occupe tout le tableau, ses <b>lignes sont numérotées</b>, et la voix le lit d'abord. Les questions sont dans la marge, avec l'illustration ; l'une d'elles demande de retrouver une ligne, pour apprendre à citer (« … » (ligne 4)). À la fin, une page de <b>bilan</b> présente le texte, avec les notions de lecture en jaune ; la voix le lit, on peut le réécouter, et l'élève doit savoir le <b>reformuler lui-même</b>, avec ses mots (« Je vais vous présenter ce texte : … »). La fois suivante, le pavé propose un autre texte.</li>
           <li><b>Réciter</b> : 👂 j'écoute le texte, 🗣 je le répète ligne par ligne au micro, puis 🎤 je le récite tout seul. Si je me trompe, la voix m'arrête, me redit la bonne ligne, et je la répète. Voir plus bas : « Le micro ».</li>
           <li><b>Les quiz de cours</b> : à la fin de la partie Lire, 10 questions de cours (genres, registres, figures de style…), tirées d'une banque fixe, pour finir par les savoir par cœur.</li>
           <li><b>Les écrivains</b> (bouton 🎬) : chaque écrivain raconte sa vie, en images ; puis quelques questions sur le diaporama.</li>
@@ -391,6 +383,6 @@
       <div id="report-send" class="report-send no-print"></div>
     </div>
 
-    <script defer src="app.js?v=11"></script>
+    <script defer src="app.js?v=12"></script>
   </body>
 </html>

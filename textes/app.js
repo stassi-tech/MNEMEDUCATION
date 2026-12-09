@@ -1,4 +1,4 @@
-/* MNEMOTEXTES v11 — app.js (assemblé) */
+/* MNEMOTEXTES v12 — app.js (assemblé) */
 /* ============================================================
    MNEMOTEXTES — programme de l'application
    Lire, écrire et dire des textes, du CE1 à la 3e (8 déc. 2026, projet de Stéphane).
@@ -41,8 +41,10 @@
          le fait réapparaître ou disparaître, pour s'entraîner.
    v11 : au théâtre, la voix ne lit que les répliques (ni les noms, ni les didascalies) ; l'introduction de la scène
          est à part, dans un encadré « Avant la scène » ; « les mots-clés de la lecture » sur la page du bilan.
+   v12 : deux parties seulement : Lire et comprendre (récits, poèmes, théâtre, lettres, documentaires) et Dire et réciter ;
+         « Écrire à la manière du modèle » et la bande dessinée sont retirés pour l'instant.
 */
-const APP_VERSION = 'v11';
+const APP_VERSION = 'v12';
 
 
 const $ = (id) => document.getElementById(id);
@@ -595,9 +597,9 @@ const CLASSES = [
   { id: '65', nom: '6e – 5e', cycle: 'fin du cycle 3, début du cycle 4' },
   { id: '43', nom: '4e – 3e', cycle: 'cycle 4' },
 ];
-const PARTIES = ['lire', 'ecrire', 'dire'];
+const PARTIES = ['lire', 'dire'];   /* v12 (9 déc. 2026) : « Écrire à la manière du modèle » est retiré pour l'instant (PARCOURS.ecrire reste écrit, mais n'est plus proposé) */
 const GENRES_LECTURE_TITRES = { recit: 'Lire un récit : contes, aventures, souvenirs…', poesie: 'Lire un poème', theatre: 'Lire une scène de théâtre', lettre: 'Lire une lettre', bd: 'Lire une bande dessinée', doc: 'Lire un documentaire' };
-const GENRES_6 = ['recit', 'poesie', 'theatre', 'lettre', 'bd', 'doc'];   /* v6 : la lettre et la BD, à tous les niveaux */
+const GENRES_6 = ['recit', 'poesie', 'theatre', 'lettre', 'doc'];   /* v12 : la BD est retirée (planches trop anciennes, trop éloignées des élèves) */
 const PARTIES_NOM = { lire: 'Lire et comprendre', ecrire: 'Écrire à la manière du modèle', dire: 'Dire et réciter' };
 const regle = '<strong>Si tu te trompes, tu as droit à un deuxième essai.</strong> Chaque bonne réponse du premier coup vaut 1 point.';
 const NIV = { ce: 'CE', cm: 'CM', 65: '6e – 5e', 43: '4e – 3e' };

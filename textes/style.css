@@ -1,5 +1,5 @@
 /* ============================================================
-   MNEMOTEXTES v11 — feuille de style
+   MNEMOTEXTES v12 — feuille de style
    Reprend l'interface de Mnemart (ambiance de base « Salon Renoir » : beige / bronze),
    bandeau fixe en haut, mosaïque floutée à l'accueil, grille de jeu en deux colonnes.
    ============================================================ */
@@ -1386,8 +1386,8 @@ body.to-ouvert { overflow:hidden; }
 .tx-source { margin:6px 0 0; text-align:right; font-size:.82em; font-style:italic; color:#7a6a55; }
 .tx-question { display:block; margin:8px 0 0; font-size:clamp(1.1rem,2vw,1.6rem); line-height:1.35; }
 .mm-enonce .tx-source em { color:inherit; font-style:normal; }
-/* MNEMOTEXTES : trois parties côte à côte (Lire · Écrire · Dire) */
-.home-parties { grid-template-columns:1fr 1fr 1fr; }
+/* MNEMOTEXTES v12 : deux parties côte à côte (Lire · Dire) */
+.home-parties { grid-template-columns:1fr 1fr; }
 .home-parties .home-partie .label { font-size:.92rem; }
 @media (max-width:640px) { .home-parties { grid-template-columns:1fr; } }
 
