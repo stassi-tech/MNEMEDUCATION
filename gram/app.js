@@ -1,4 +1,4 @@
-/* MNEMOGRAM v135 — app.js */
+/* MNEMOGRAM v136 — app.js */
 /* ============================================================
    MNEMOGRAM — programme de l'application
    Jeu 1 : Reconnaissance des natures.
@@ -17,6 +17,9 @@ function versLeTableau() {
   s.insertAdjacentHTML('beforeend', `<span class="mm-explic-tableau">${d.innerHTML}</span>`);
   d.innerHTML = '';
 }
+/* v136 (12 déc. 2026) : « arrivâmes » bien écrit était refusé (« il ne manque que les accents ») : certains claviers
+   envoient la lettre et son accent en deux caractères séparés (a + ^). On les recolle (forme « NFC ») avant de comparer.
+   La voix ne lit plus « (terminaison -âmes) » lettre par lettre : elle dit « passé simple en a » puis la forme entière. */
 /* v135 : sur les boutons de l'accueil, en petit : combien de fois l'exercice a été fait et la moyenne (avec un compte). */
 /* v134 : nouvelle page pour se connecter ou s'inscrire, avec trois choix : « Vous avez un compte », « Créer un compte en tant qu'adulte » (e-mail, mot de passe, prénom), « Créer un compte pour votre enfant » (la fiche complète). */
 /* v133 : bilan de progression simplifié : pour chaque domaine (les mots, les temps et les modes, la phrase), le % aux exercices d'entraînement, au bilan d'application, au bilan de connaissance et au bilan de culture ; des conseils précis, et deux questions à poser à l'application (« Est-ce que je progresse en… ? », « Où dois-je davantage travailler ? »). */
@@ -34,7 +37,7 @@ function versLeTableau() {
    v122 : la voix traduit en phrases les « + » et les « = » des formules (voir formulesEnMots).
    v121 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation,
    fiche du joueur, scores) ; le choix droitier / gaucher est aussi dans Mes paramètres techniques.*/
-const APP_VERSION = 'v135';
+const APP_VERSION = 'v136';
 
 const $ = (id) => document.getElementById(id);
 
@@ -997,6 +1000,10 @@ function reglesPrononciation(out) {
   return out;
 }
 function fixPronunciation(text, voice) {
+  /* v136 : au passé simple, « en -a (terminaison -âmes) : arrivâmes » : la voix épelait la terminaison lettre par lettre
+     (« a accent circonflexe, m… »). Elle dit maintenant « en a », puis la forme entière, qui suit toujours. */
+  text = String(text || '').replace(/(passé simple en) -(a|i|u|in) \(terminaison -[^)]*\)/gu, '$1 « $2 »');
+  text = text.replace(/(passé simple en) -(a|i|u|in)(?![\p{L}])/gu, '$1 « $2 »');
   let out = reglesPrononciation(String(text || ''));
   const NB = '(?<![\\p{L}\\p{N}])', NA = '(?![\\p{L}\\p{N}])';
   const vo = pronOverrides(voice) || {};
@@ -1043,6 +1050,8 @@ function formulesEnMots(s) {
     .replace(/suivi de (verbe|nom|sujet|pronom|déterminant|participe|complément|radical|préfixe|suffixe|mot)\b/g, 'suivi du $1')
     .replace(/suivi de (adjectif|adverbe|infinitif|auxiliaire|attribut)\b/g, "suivi de l'$1");
 }
+/* v136 : tout ce qu'on tape : la lettre et son accent réunis en un seul caractère */
+document.addEventListener('input', (ev) => { const t = ev.target; if (t && typeof t.value === 'string' && !ev.isComposing) { const n = t.value.normalize('NFC'); if (n !== t.value) { const p = t.selectionStart, d = t.value.length - n.length; t.value = n; try { t.setSelectionRange(p - d, p - d); } catch (e) { /* champ sans curseur */ } } } }, true);
 function speak(text, prefer, style = 'good', enchaine = false) {
   if (!volumeLevel || !('speechSynthesis' in window)) return;
   if (!enchaine) speechSynthesis.cancel();   /* enchaine = true : se dit après la phrase en cours, sans la couper */
@@ -4706,7 +4715,7 @@ const isTF = () => !!currentGame.tf;
 const TF_T = () => TRANSFOS[currentGame.tf][game.questions[game.index].t];
 /* comparer deux écritures : sans majuscules, apostrophes et espaces unifiés ; « sans accents » à part */
 /* v82 : en français, la majuscule peut ne pas porter d'accent (Ecosse = Écosse) */
-const majSansAcc = (x) => String(x || '').replace(/[ÀÂÄÉÈÊËÎÏÔÖÙÛÜÇ]/g, (c) => c.normalize('NFD')[0]);
+const majSansAcc = (x) => String(x || '').normalize('NFC').replace(/[ÀÂÄÉÈÊËÎÏÔÖÙÛÜÇ]/g, (c) => c.normalize('NFD')[0]);
 const normTF = (x) => majSansAcc(x).toLowerCase().replace(/[’`]/g, '\'').replace(/\s+/g, ' ').replace(/^[\s«»"]+|[\s.,;:!?«»"]+$/g, '').trim();
 const sansAccTF = (x) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const attendusTF = (e) => (tf.registre === 'mod' ? e.mod : e.cls);
@@ -5604,6 +5613,7 @@ function montreFormeTF(i, forme, classe) {
   el.classList.add('trou');
 }
 function repondTF(ecrit) {
+  ecrit = String(ecrit ?? '').normalize('NFC');   /* v136 : lettre + accent séparés → un seul caractère */
   const i = tf.sel; if (i === null || game.fini || tf.rep[i] || !normTF(ecrit)) return;
   const e = tf.elts[i], ok = attendusTF(e), PH = !!TFCFG[currentGame.tf]?.phrase, nrm = PH ? normPh : normTF, n = nrm(ecrit);
   const essai = (tf.essais || (tf.essais = {}))[i] || 0;
