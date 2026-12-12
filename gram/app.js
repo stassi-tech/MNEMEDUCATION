@@ -1,4 +1,4 @@
-/* MNEMOGRAM v136 — app.js */
+/* MNEMOGRAM v137 — app.js */
 /* ============================================================
    MNEMOGRAM — programme de l'application
    Jeu 1 : Reconnaissance des natures.
@@ -17,6 +17,12 @@ function versLeTableau() {
   s.insertAdjacentHTML('beforeend', `<span class="mm-explic-tableau">${d.innerHTML}</span>`);
   d.innerHTML = '';
 }
+/* v137 (12 déc. 2026) : quatre remarques de Stéphane sur « Fanny, Pierre et Paolo dans la tempête » :
+   - « le vent leva » : la voix parlait d'accord du participe ; elle dit maintenant qu'il manque le pronom « se » ;
+   - « vous attachit » : ce n'est pas une faute lexicale, c'est une faute de conjugaison : au passé simple, la voyelle
+     dépend du groupe (1er groupe : a ; 2e groupe : i ; 3e groupe : i, u ou in, à apprendre) ;
+   - après une erreur, ce qu'on a écrit reste dans la case : on corrige juste la lettre fausse ;
+   - « je criai » se dit « je crié » (é fermé) : c'est ce qui le distingue de l'imparfait « je criais » (è ouvert). */
 /* v136 (12 déc. 2026) : « arrivâmes » bien écrit était refusé (« il ne manque que les accents ») : certains claviers
    envoient la lettre et son accent en deux caractères séparés (a + ^). On les recolle (forme « NFC ») avant de comparer.
    La voix ne lit plus « (terminaison -âmes) » lettre par lettre : elle dit « passé simple en a » puis la forme entière. */
@@ -37,7 +43,7 @@ function versLeTableau() {
    v122 : la voix traduit en phrases les « + » et les « = » des formules (voir formulesEnMots).
    v121 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation,
    fiche du joueur, scores) ; le choix droitier / gaucher est aussi dans Mes paramètres techniques.*/
-const APP_VERSION = 'v136';
+const APP_VERSION = 'v137';
 
 const $ = (id) => document.getElementById(id);
 
@@ -999,7 +1005,20 @@ function reglesPrononciation(out) {
   out = out.replace(/\s+([?!])/g, '$1');
   return out;
 }
+/* v137 : le passé simple en -ai (je criai, je trouvai) se dit avec un é fermé : c'est ce qui le distingue de l'imparfait
+   (je criais, è ouvert). La voix disait « è » : on lui écrit « crié ». La liste vient des réponses des exercices. */
+let PS_AI = null;
+function psAi() {
+  if (PS_AI) return PS_AI;
+  PS_AI = new Set();
+  const lit = (t) => String(t || '').replace(/\{\((?:se |s')?[^)]*er\)>([^}§@|]+)/g, (m, r) => { r.split(/[;/]/).forEach((x) => { const w = x.trim().split(/\s+/).pop().replace(/^[mts]'/, ''); if (/ai$/.test(w) && w.length > 3) PS_AI.add(w.toLowerCase()); }); return m; });
+  try { Object.values(TRANSFOS).forEach((L) => (L || []).forEach((T) => lit(T.texte))); } catch (e) { /* rien */ }
+  try { Object.values(window.MNEMO_TEXTES || {}).forEach((X) => (X.textes || []).forEach((T) => lit(T.texte))); } catch (e) { /* rien */ }
+  ['vrai', 'balai', 'essai', 'délai', 'minerai', 'relai'].forEach((w) => PS_AI.delete(w));
+  return PS_AI;
+}
 function fixPronunciation(text, voice) {
+  if (psAi().size) text = String(text || '').replace(/(?<![\p{L}])(\p{L}+ai)(?![\p{L}])/gu, (m, w) => (PS_AI.has(w.toLowerCase()) ? `${w.slice(0, -2)}é` : m));
   /* v136 : au passé simple, « en -a (terminaison -âmes) : arrivâmes » : la voix épelait la terminaison lettre par lettre
      (« a accent circonflexe, m… »). Elle dit maintenant « en a », puis la forme entière, qui suit toujours. */
   text = String(text || '').replace(/(passé simple en) -(a|i|u|in) \(terminaison -[^)]*\)/gu, '$1 « $2 »');
@@ -4668,7 +4687,7 @@ const TFCFG = {
   'c65-int3': { phrase: true, instr: "Pose une question par l'inversion du sujet", intro: "Transforme chaque phrase soulignée en <strong>question</strong>, avec l'<strong>inversion du sujet</strong> : le verbe passe devant le sujet, relié par un trait d'union (<em>Tu viens. → Viens-tu ?</em>). Si le sujet est un nom, il reste devant et un pronom le reprend après le verbe (<em>Le train arrive. → Le train arrive-t-il ?</em>). Écris la phrase entière.", q: (e) => qOpTF(e).replace("Transforme-la en phrase de <strong>type interrogatif</strong>, c'est-à-dire en question,", "Transforme-la en <strong>question</strong> avec l'<strong>inversion du sujet</strong>,"), essais: ESSAIS_PH, regles: "Il y a trois façons de poser une question : l'intonation (<em>Tu viens ?</em>, à l'oral), <em>est-ce que</em> (<em>Est-ce que tu viens ?</em>), et l'<strong>inversion du sujet</strong>, la plus soutenue, celle de l'écrit (<em>Viens-tu ?</em>). Le sujet pronom passe après le verbe, avec un trait d'union. Si le sujet est un nom, il reste devant et un pronom le reprend : <em>Paolo arrive-t-il ?</em> Entre une voyelle et <em>il, elle, on</em>, on ajoute <em>-t-</em>. À la forme négative, <em>ne… pas</em> entoure le groupe verbe-pronom : <em>N'as-tu pas faim ?</em>" },
   'c65-ddi': { phrase: true, instr: 'Rapporte les paroles au discours indirect', intro: "Chaque phrase soulignée rapporte des paroles au <strong>discours direct</strong>, entre guillemets. Récris-la au <strong>discours indirect</strong> : le verbe de parole d'abord (<em>Pierre dit…</em>), puis les paroles dans une proposition subordonnée, sans guillemets. Attention aux personnes : <em>« J'ai faim », dit Pierre → Pierre dit qu'il a faim</em>. Écris la phrase entière.", q: () => "Récris cette phrase au <strong>discours indirect</strong> : enlève les guillemets, fais une subordonnée après le verbe de parole, et change les personnes.", essais: ESSAIS_PH, regles: "Au <strong>discours indirect</strong>, on rapporte les paroles dans une <strong>proposition subordonnée</strong> qui suit le verbe de parole. Une affirmation : <em>que</em> (<em>il dit qu'il a faim</em>). Une question à laquelle on répond par oui ou non : <em>si</em> (<em>il demande s'il a de la fièvre</em>). Une question avec un mot interrogatif : on garde ce mot (<em>il demande où est la carafe</em>), mais <em>qu'est-ce que</em> et <em>que</em> deviennent <em>ce que</em>, <em>qu'est-ce qui</em> devient <em>ce qui</em>. Un ordre : <em>de</em> + infinitif (<em>il lui dit de rester au chaud</em>). Plus de guillemets, plus de point d'interrogation ; et les personnes changent : celui qui parlait devient <em>il</em> ou <em>elle</em>." },
   'c65-transfo': { phrase: true, instr: 'Transforme chaque phrase comme demandé', intro: "Appuie sur une phrase soulignée : l'encart (et la voix) te disent quoi en faire : forme <strong>négative</strong> (avec le bon mot de négation), forme <strong>affirmative</strong>, <strong>question</strong> par l'inversion du sujet, ou <strong>ordre</strong>. Écris la phrase entière. Ensuite, deux bandes apparaissent dessous : son <strong>type</strong> (en bleu) et sa <strong>forme</strong> (en vert).", q: (e) => (e.op === 'int' ? qOpTF(e).replace("Transforme-la en phrase de <strong>type interrogatif</strong>, c'est-à-dire en question,", "Transforme-la en <strong>question</strong> avec l'<strong>inversion du sujet</strong>,") : qOpTF(e)), essais: ESSAIS_PH, regles: "Pour transformer une phrase, on part de son <strong>sens</strong>. Forme négative : <em>toujours → jamais, encore → plus, quelque chose → rien, quelqu'un → personne, déjà → pas encore</em>, et <em>un, une, des → de</em>. Forme affirmative : le contraire. Question : l'inversion du sujet (<em>Viens-tu ? Paolo vient-il ?</em>). Ordre : l'impératif, sans sujet." },
-  'c65-ps': { parPhrase: true, instr: "Conjugue les verbes au passé simple", intro: "Appuie sur un verbe entre parenthèses et écris-le au <strong>passé simple</strong>. Attention : toutes les personnes sont là, même <em>nous</em> et <em>vous</em>, avec leur accent circonflexe.", q: (e) => `Écris le verbe ${esc(e.src)} <strong>au passé simple</strong>.`, regles: "Au passé simple, il y a quatre séries de terminaisons. Verbes en <em>-er</em> : <em>-ai, -as, -a, -âmes, -âtes, -èrent</em> (<em>je chantai, nous chantâmes</em>). En <em>-is</em> : <em>-is, -is, -it, -îmes, -îtes, -irent</em> (<em>je finis, vous prîtes</em>). En <em>-us</em> : <em>-us, -us, -ut, -ûmes, -ûtes, -urent</em> (<em>je lus, nous reçûmes</em>). En <em>-ins</em> : <em>venir, tenir</em> (<em>je vins, nous vînmes</em>). Aux deux premières personnes du pluriel, n'oublie jamais l'<strong>accent circonflexe</strong>." },
+  'c65-ps': { parPhrase: true, instr: "Conjugue les verbes au passé simple", intro: "Appuie sur un verbe entre parenthèses et écris-le au <strong>passé simple</strong>. Attention : toutes les personnes sont là, même <em>nous</em> et <em>vous</em>, avec leur accent circonflexe.", q: (e) => `Écris le verbe ${esc(e.src)} <strong>au passé simple</strong>.`, regles: "Au passé simple, la terminaison commence par une <strong>voyelle</strong>, et c'est le <strong>groupe</strong> du verbe qui la donne. <strong>1er groupe</strong> (infinitif en <em>-er</em>) : toujours <strong>a</strong> : <em>-ai, -as, -a, -âmes, -âtes</em>, sauf <em>-èrent</em> (<em>je chantai, nous chantâmes, ils chantèrent</em>). <strong>2e groupe</strong> (comme <em>finir, nous finissons</em>) : <strong>i</strong> : <em>-is, -is, -it, -îmes, -îtes, -irent</em> (<em>je finis, nous finîmes</em>). <strong>3e groupe</strong> : <strong>i</strong>, <strong>u</strong> ou <strong>in</strong> selon le verbe, il faut l'apprendre (<em>je pris, je lus, nous reçûmes, je vins</em>). Aux deux premières personnes du pluriel, n'oublie jamais l'<strong>accent circonflexe</strong>." },
   'c65-fa': { parPhrase: true, instr: "Conjugue les verbes au futur antérieur", intro: "Appuie sur un verbe entre parenthèses et écris-le au <strong>futur antérieur</strong> : l'auxiliaire <em>avoir</em> ou <em>être</em> au <strong>futur</strong>, puis le participe passé. Avec être, pense à l'accord.", q: (e) => `Écris le verbe ${esc(e.src)} <strong>au futur antérieur</strong>.`, regles: "Le <strong>futur antérieur</strong> dit une action future qui sera <strong>terminée avant</strong> une autre action future (<em>quand tu auras fini, tu pourras jouer</em>). Il se forme avec l'auxiliaire au futur : <em>j'aurai mangé, nous serons partis</em>. On le trouve souvent après <em>quand, dès que, lorsque, après que</em>." },
   'c65-subj': { parPhrase: true, instr: "Conjugue les verbes au subjonctif présent", intro: "Appuie sur un verbe entre parenthèses et écris-le au <strong>subjonctif présent</strong>. Il vient après <em>il faut que, je veux que, souhaiter que</em>…", q: (e) => `Écris le verbe ${esc(e.src)} <strong>au subjonctif présent</strong>.`, regles: "Au <strong>subjonctif présent</strong>, presque tous les verbes ont les terminaisons <em>-e, -es, -e, -ions, -iez, -ent</em> (<em>que je chante, que nous finissions</em>). On part du radical de « ils » au présent : <em>ils prennent → que je prenne</em>. Attention aux irréguliers : <em>être</em> (<em>que je sois, que nous soyons</em>), <em>avoir</em> (<em>que j'aie, qu'il ait</em>), <em>faire</em> (<em>que je fasse</em>), <em>aller</em> (<em>que j'aille</em>), <em>pouvoir</em> (<em>que je puisse</em>), <em>savoir</em> (<em>que je sache</em>)." },
   'c65-cond': { parPhrase: true, instr: "Conjugue les verbes au conditionnel présent", intro: "Appuie sur un verbe entre parenthèses et écris-le au <strong>conditionnel présent</strong> : pour un souhait, une demande polie, une hypothèse (après <em>si</em> + imparfait), ou un futur vu depuis le passé.", q: (e) => `Écris le verbe ${esc(e.src)} <strong>au conditionnel présent</strong>.`, regles: "Le <strong>conditionnel présent</strong> a le <strong>radical du futur</strong> et les <strong>terminaisons de l'imparfait</strong> : <em>-ais, -ais, -ait, -ions, -iez, -aient</em> (<em>je voudrais, nous pourrions</em>). Il exprime un souhait, la politesse, ce qui arriverait si une condition était remplie (<em>si j'étais un oiseau, je volerais</em>), ou le futur dans le passé (<em>elle a dit qu'elle viendrait</em>). Ne le confonds pas avec le futur : <em>je viendrai</em> (futur), <em>je viendrais</em> (conditionnel)." },
@@ -4899,6 +4918,23 @@ function diagConjugueur(ecrit, bon, inf) {
   const net = (x) => { let y = normTF(x); if (pron) y = y.replace(/^(me |te |se |nous |vous |m'|t'|s')/, ''); return y; };
   const s = net(ecrit), b = net(bon), I = C.inf;
   const E0 = C.formes[b]; if (!E0) return null;
+  /* v137 : un verbe pronominal sans son pronom (« le vent leva » pour « le vent se leva »), ou avec le mauvais pronom */
+  if (pron) {
+    const pB = (normTF(bon).match(/^(me |te |se |nous |vous |m'|t'|s')/) || [])[0], pE = (normTF(ecrit).match(/^(me |te |se |nous |vous |m'|t'|s')/) || [])[0];
+    const vu = (x) => `« ${String(x).trim().replace(/^(.)'$/, '$1e')} »`;
+    if (pB && !pE && s === b) return `Tu as bien conjugué le verbe, mais tu as oublié le pronom ${vu(pB)} : « ${inf} » est un verbe pronominal, il se conjugue toujours avec un pronom de la même personne que le sujet (je me lève, tu te lèves, il se lève).`;
+    if (pB && pE && pE !== pB && s === b) return `Le verbe est bien conjugué, mais le pronom ne va pas avec le sujet : il faut ${vu(pB)} (je me lève, tu te lèves, il se lève, nous nous levons, vous vous levez, ils se lèvent).`;
+  }
+  /* v137 : au passé simple, la bonne base mais la mauvaise voyelle (« vous attachit ») : c'est une faute de conjugaison */
+  if (!C.formes[s] && E0.some((x) => baseT(x[0]) === 'passé simple')) {
+    const sa = sansAccTF(s), ba = sansAccTF(b); let k = 0; while (k < sa.length && sa[k] === ba[k]) k += 1;
+    if (k >= 2 && 'aiu'.includes(ba[k] || '') && 'aiue'.includes(sa[k] || '') && sa[k] !== ba[k]) {
+      const gr2 = !/er$/.test(I) && Object.keys(C.formes).some((f) => /issons$/.test(f) && f.startsWith(I.slice(0, -2)));
+      if (/er$/.test(I)) return `C'est une faute de conjugaison. « ${I} » est un verbe du 1er groupe (infinitif en -er) : au passé simple, sa terminaison commence toujours par la voyelle a (je chantai, tu chantas, il chanta, nous chantâmes, vous chantâtes), sauf à la 3e personne du pluriel, qui prend è (ils chantèrent).`;
+      if (gr2) return `C'est une faute de conjugaison. « ${I} » est un verbe du 2e groupe (comme finir : nous finissons) : au passé simple, sa terminaison commence par la voyelle i (je finis, nous finîmes, vous finîtes, ils finirent).`;
+      return `C'est une faute de conjugaison. « ${I} » est un verbe du 3e groupe : au passé simple, sa voyelle est i, u ou in selon le verbe (je pris, je voulus, je vins) : il faut l'apprendre. Pour « ${I} », c'est la voyelle ${ba[k] === 'i' && /in/.test(ba.slice(k, k + 2)) ? 'in' : ba[k]}.`;
+    }
+  }
   const IMPOSE = { 'ce-pres': 'présent', 'ce-fut': 'futur', 'ce-imp': 'imparfait', 'ce-pca': 'passé composé', 'ce-pce': 'passé composé', 'ce-bilanacc': 'présent', 'cm-accsv': 'présent', 'cm-bilanacc': 'présent', 'c65-accsv': 'présent', 'c65-bilanacc': 'présent', 'cm-pres': 'présent', 'cm-fut': 'futur', 'cm-imp': 'imparfait', 'cm-ps': 'passé simple', 'cm-pc': 'passé composé', 'cm-pqp': 'plus-que-parfait', 'cm-cond': 'conditionnel présent', 'cm-imper': 'impératif présent', 'c65-ps': 'passé simple', 'c65-fa': 'futur antérieur', 'c65-subj': 'subjonctif présent', 'c65-cond': 'conditionnel présent' }[currentGame.tf];
   /* v80 : quand un temps est imposé, on lit la bonne réponse à ce temps-là (range : impératif, pas présent) */
   const E = IMPOSE ? [...E0].sort((x, y) => (baseT(y[0]) === IMPOSE) - (baseT(x[0]) === IMPOSE)) : E0;
@@ -5244,7 +5280,7 @@ function decoupeTF(src) {
 }
 function showQuestionTF() {
   const T = TF_T(), d = decoupeTF(T.texte);
-  Object.assign(tf, { essais: {}, message: '', elts: d.elts, rep: {}, sel: null, registre: currentGame.tf === 'pres2passe' ? null : 'cls', sv: null });
+  Object.assign(tf, { essais: {}, brouillon: {}, message: '', elts: d.elts, rep: {}, sel: null, registre: currentGame.tf === 'pres2passe' ? null : 'cls', sv: null });
   /* v114 : CE, bilan des accords : pour chaque phrase, d'abord trouver le verbe, puis son sujet (et sa nature), puis écrire */
   if (TFCFG[currentGame.tf]?.svAcc && d.elts.length) tf.sv = { ph: d.elts[0].ph, etape: 'vb', vb: null, faux: 0, msg: '', malus: {}, sujLab: {}, trouves: {} };
   currentGame.total = d.elts.length;
@@ -5288,13 +5324,13 @@ function panneauTF() {
   const e = tf.elts[tf.sel], r = tf.rep[tf.sel];
   let html = `<div class="carte verte active libre"><p>${CF ? CF.q(e) : `« <strong>${esc(e.src)}</strong> » : réécris-le ${versTF()}.`}</p>`;
   if (!r && tf.message) html += `<p class="tf-retour faux">${tf.message}</p>`;
-  if (!r) html += `<form class="tf-form" autocomplete="off"><input type="text" class="tf-input" id="tf-input" autocapitalize="off" spellcheck="false" placeholder="écris ici…"><button type="submit" class="primary-button tf-ok">Valider</button></form>`;
+  if (!r) html += `<form class="tf-form" autocomplete="off"><input type="text" class="tf-input" id="tf-input" autocapitalize="off" spellcheck="false" placeholder="écris ici…" value="${esc((tf.brouillon || {})[tf.sel] || '')}"><button type="submit" class="primary-button tf-ok">Valider</button></form>`;
   else html += `<p class="tf-retour ${r.pts === 1 ? 'juste' : r.pts ? 'moitie' : 'faux'}">${r.pts === 1 ? '✔ Bravo !' : r.pts ? `✔ Tu as répondu juste ${r.essai === 1 ? 'au deuxième essai, après une erreur' : 'au troisième essai, après deux erreurs'} : tu obtiens un demi-point.` : `Non : tu as écrit « ${esc(r.ecrit)} ». On écrit « ${esc(r.bon)} ».`}</p>`;
   if (r && r.nuance) html += `<p class="sous tf-nuance">${r.nuance}</p>`;
   html += '</div>';
   $('nat-buttons-variables').innerHTML = nbspFr(html);
   const f = document.querySelector('.tf-form');
-  if (f) { f.addEventListener('submit', (ev) => { ev.preventDefault(); repondTF($('tf-input').value); }); setTimeout(() => $('tf-input')?.focus(), 50); }
+  if (f) { f.addEventListener('submit', (ev) => { ev.preventDefault(); repondTF($('tf-input').value); }); setTimeout(() => focusFinTF($('tf-input')), 50); }
 }
 const retourTF = (r) => `<p class="tf-retour ${r.pts === 1 ? 'juste' : r.pts ? 'moitie' : 'faux'}">${r.pts === 1 ? `✔ Bravo : « ${esc(r.ecrit)} » !` : r.pts ? `✔ Tu as répondu juste ${r.essai === 1 ? 'au deuxième essai, après une erreur' : 'au troisième essai, après deux erreurs'} : tu obtiens un demi-point.` : `Non : tu as ${TFCFG[currentGame.tf]?.choix ? 'choisi' : 'écrit'} « ${esc(r.ecrit)} ». On écrit « ${esc(r.bon)} ».`}</p>`;
 function panneauPhraseTF(CF) {
@@ -5310,7 +5346,7 @@ function panneauPhraseTF(CF) {
     else {
       if (actif && tf.message) html += `<p class="tf-retour faux">${tf.message}</p>`;
       if (CF.choix) html += `<div class="carte-choix carte-choix-2">${choixTF(e).map((x) => `<button type="button" class="nature-button homo-choix" data-j="${j}" data-f="${esc(x)}"><strong>${esc(x)}</strong><small>${esc(HOMO_NAT[x.toLowerCase()] || '')}</small></button>`).join('')}</div>`;
-      else html += `<form class="tf-form" data-j="${j}" autocomplete="off"><input type="text" class="tf-input" data-j="${j}" autocapitalize="off" spellcheck="false" placeholder="écris ici…"><button type="submit" class="primary-button tf-ok">Valider</button></form>`;
+      else html += `<form class="tf-form" data-j="${j}" autocomplete="off"><input type="text" class="tf-input" data-j="${j}" autocapitalize="off" spellcheck="false" placeholder="écris ici…" value="${esc((tf.brouillon || {})[j] || '')}"><button type="submit" class="primary-button tf-ok">Valider</button></form>`;
     }
     html += '</div>';
   });
@@ -5322,8 +5358,10 @@ function panneauPhraseTF(CF) {
     inp.addEventListener('focus', () => choisit(j));
     f.addEventListener('submit', (ev) => { ev.preventDefault(); choisit(j); repondTF(inp.value); });
   });
-  setTimeout(() => document.querySelector(`.tf-input[data-j="${tf.sel}"]`)?.focus(), 50);
+  setTimeout(() => focusFinTF(document.querySelector(`.tf-input[data-j="${tf.sel}"]`)), 50);
 }
+/* v137 : le curseur à la fin de ce qui est déjà écrit (après une erreur, on corrige sans tout réécrire) */
+function focusFinTF(x) { if (!x) return; x.focus(); try { x.setSelectionRange(x.value.length, x.value.length); } catch (e) { /* rien */ } }
 /* v114 : CE, bilan des accords. Pour chaque phrase : 1. l'enfant touche le verbe (à l'infinitif, entre parenthèses) ;
    2. il touche son sujet (un seul mot) et dit sa nature ; 3. il écrit le verbe accordé, puis les autres mots. */
 const svTF = () => !!(currentGame && currentGame.tf && tf.sv);
@@ -5629,6 +5667,7 @@ function repondTF(ecrit) {
     montreFormeTF(i, ecrit.trim(), 'essai-faux');
     const diag = `En français, ta phrase est possible : avec le point d'exclamation, tu exprimes un sentiment, et tu lui donnes la forme exclamative. Mais la consigne demandait la forme ${e.op === 'neg' ? 'négative' : 'affirmative'}, sans exclamation : enlève le point d'exclamation et termine ta phrase par un point.`;
     const reste = essai === 0 ? 'Essaie encore : il te reste deux essais.' : 'Essaie encore : c\'est ton dernier essai.';
+    (tf.brouillon || (tf.brouillon = {}))[i] = ecrit.trim();   /* v137 : ce qu'on a écrit reste dans la case */
     tf.message = `${diag} ${reste}`; panneauTF(); tf.message = '';
     dis(`Tu as écrit : ${luTF(i)}`, diag, reste);
     return;
@@ -5641,6 +5680,7 @@ function repondTF(ecrit) {
     montreFormeTF(i, ecrit.trim(), 'essai-faux');
     const diag = diagnosticTF(ecrit, accents || bon);
     const reste = essai === 0 ? 'Essaie encore : il te reste deux essais.' : 'Essaie encore : c\'est ton dernier essai.';
+    (tf.brouillon || (tf.brouillon = {}))[i] = ecrit.trim();   /* v137 : ce qu'on a écrit reste dans la case */
     tf.message = `${diag} ${reste}`;
     panneauTF(); tf.message = '';
     dis(e.op ? `Tu as écrit : ${luTF(i)}` : phraseDe(wordEl(i)), `Ce n'est pas encore juste. ${diag} ${reste}`);
