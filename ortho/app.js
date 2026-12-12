@@ -1,4 +1,4 @@
-/* MNEMORTHO v42 — app.js (assemblé) */
+/* MNEMORTHO v43 — app.js (assemblé) */
 /* ============================================================
    MNEMORTHO — programme de l'application
    L'orthographe à travers la mémoire, du CE1 à la 3e.
@@ -85,7 +85,7 @@
    v41 : le quiz de culture s'appelle « Quiz de culture : savants, métiers, œuvres d'art… »
    v42 : sur les boutons de l'accueil, en petit : combien de fois l'exercice a été fait et la moyenne (avec un compte)
 */
-const APP_VERSION = 'v42';
+const APP_VERSION = 'v43';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -399,9 +399,11 @@ const LETTRE_DITE = { a: 'a', b: 'bé', c: 'cé', d: 'dé', e: 'eu', é: 'é', �
 const GENT_NOMS = new Set(['argent', 'agent', 'agents', 'urgent', 'sergent', 'régent', 'négligent', 'intelligent', 'diligent', 'indulgent', 'émergent', 'gent', 'entregent', 'contingent', 'tangent', 'convergent', 'divergent']);
 function reglesPrononciation(out) {
   /* une terminaison écrite seule (-ez, -ons, -ent, -er) se lit lettre par lettre : « e, z » et non « é » */
-  out = out.replace(/(^|[\s«(])-([a-zàâçéèêîôûœ]{1,5})(?=[\s»,.;:)!?]|$)/giu, (m, a, t) => `${a}${[...t.toLowerCase()].map((l) => LETTRE_DITE[l] || l).join(', ')}`);
+  /* v43 : cette épellation lettre par lettre est supprimée (voir fixPronunciation) */
   /* futur et conditionnel en -rr- (courir, mourir, pouvoir, voir, envoyer, acquérir) : on fait entendre le double r */
-  out = out.replace(/(?<![\p{L}])(\p{L}*?(?:cour|mour|pour|ver|enver|acquer))r(ai|as|a|ons|ez|ont|ais|ait|ions|iez|aient)(?![\p{L}])/giu, '$1-r$2');
+  /* v43 : la voix lisait « tu pour-ras » en séparant les sons : on lui écrit la fin comme elle se prononce */
+  const RR_SON = { ai: 'ré', as: 'ra', a: 'ra', ons: 'ron', ez: 'ré', ont: 'ron', ais: 'rè', ait: 'rè', aient: 'rè', ions: 'rion', iez: 'rié' };
+  out = out.replace(/(?<![\p{L}])(\p{L}*?(?:cour|mour|pour|ver|enver|acquer))r(ai|as|a|ons|ez|ont|ais|ait|ions|iez|aient)(?![\p{L}])/giu, (m, b, t) => `${b}-${RR_SON[t.toLowerCase()]}`);
   /* les verbes en -ger au pluriel (rangent, rechargent) : la voix les lisait comme des participes (« rangeant ») */
   out = out.replace(/(?<![\p{L}])(\p{L}+)gent(?![\p{L}])/giu, (m, b) => (GENT_NOMS.has(m.toLowerCase()) ? m : `${b}ge`));
   /* dix et six : « di » devant une consonne, « diz » devant une voyelle, « disse » en fin de groupe */
@@ -419,8 +421,29 @@ function reglesPrononciation(out) {
   out = out.replace(/\s+([?!])/g, '$1');
   return out;
 }
+/* v43 (12 déc. 2026, comme MNEMOGRAM v140) : la voix faisait énormément d'erreurs en épelant les terminaisons lettre par
+   lettre (« -iez » : « i, e, z »). À l'oral, une terminaison isolée n'est plus lue : elle reste écrite à l'écran, et les formes
+   complètes sont toujours lues. Une seule lettre muette se dit encore (« -s » : « èss ») ; « les verbes en -er » : « en é ». */
+function oralSansTerminaisons(text) {
+  text = String(text || '').replace(/(passé simple en) -(a|i|u|in) \(terminaison -[^)]*\)/gu, '$1 « $2 »');
+  text = text.replace(/(passé simple en) -(a|i|u|in)(?![\p{L}])/gu, '$1 « $2 »');
+  text = text.replace(/\s*\((?:la )?terminaisons? [^)]*\)/gu, '');
+  text = text.replace(/«\s*-t-\s*»/g, '« té »');
+  text = text.replace(/(^|[\s«(])-\p{L}{1,7}(?:\s*,\s*-\p{L}{1,7})+(?![\p{L}-])/gu, '$1');
+  text = text.replace(/(^|[\s«(,;/])-(\p{L}{1,7})(?=[\s»,.;:)!?/]|$)/gu, (m, a, t, k, tout) => {
+    /* « les noms en -ou », « les verbes en -ire », « terminé par -eur » : on dit la terminaison comme un son (ou, ire, eur) */
+    if (/(?:^|[\s(])(?:en|par)\s*$/i.test(tout.slice(Math.max(0, k - 6), k + a.length))) return `${a}${t.toLowerCase() === 'er' ? 'é' : t}`;
+    if (/^(moi|toi|le|la|les|lui|nous|vous|leur|leurs|en|y|il|elle|on|ils|elles|ce|là|ci|même|mêmes)$/i.test(t)) return `${a.trim() ? a : ''}-${t}`;
+    if (t.length === 1) return `${a}${LETTRE_DITE[t.toLowerCase()] || t}`;
+    const INF = { er: 'é', ir: 'ir', re: 're', oir: 'oir' };
+    return INF[t.toLowerCase()] ? `${a}${INF[t.toLowerCase()]}` : a;
+  });
+  return text.replace(/«\s*»/g, '').replace(/\(\s*\)/g, '').replace(/(\s*[,;/]\s*)+(?=[,.)»]|$)/g, '').replace(/(\s*,\s*){2,}/g, ', ').replace(/\s+([,.)])/g, '$1').replace(/\s*:\s*([.,;])/g, '$1').replace(/\s{2,}/g, ' ');
+}
+/* v43 : tout ce qu'on tape : la lettre et son accent réunis en un seul caractère (certains claviers les envoient séparés) */
+document.addEventListener('input', (ev) => { const t = ev.target; if (t && typeof t.value === 'string' && !ev.isComposing) { const n = t.value.normalize('NFC'); if (n !== t.value) { const q = t.selectionStart, d = t.value.length - n.length; t.value = n; try { t.setSelectionRange(q - d, q - d); } catch (e) { /* champ sans curseur */ } } } }, true);
 function fixPronunciation(text, voice) {
-  let out = reglesPrononciation(String(text || ''));
+  let out = reglesPrononciation(oralSansTerminaisons(text));
   const NB = '(?<![\\p{L}\\p{N}])', NA = '(?![\\p{L}\\p{N}])';
   const vo = pronOverrides(voice) || {};
   const keys = [...new Set([...Object.keys(PRON_COMMUNE), ...Object.keys(vo)])].sort((a, b) => b.length - a.length);   /* expressions avant les mots seuls */

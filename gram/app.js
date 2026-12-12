@@ -1,4 +1,4 @@
-/* MNEMOGRAM v141 — app.js */
+/* MNEMOGRAM v142 — app.js */
 /* ============================================================
    MNEMOGRAM — programme de l'application
    Jeu 1 : Reconnaissance des natures.
@@ -17,6 +17,8 @@ function versLeTableau() {
   s.insertAdjacentHTML('beforeend', `<span class="mm-explic-tableau">${d.innerHTML}</span>`);
   d.innerHTML = '';
 }
+/* v142 (12 déc. 2026) : « les verbes en -ir », « les noms en -al » : après « en » ou « par », la voix dit la terminaison comme
+   un son (« en ir », « en al ») au lieu de la sauter. */
 /* v141 (12 déc. 2026) : 6e – 5e, le subjonctif présent : les 39 explications du type « avec « tu », « mettre » s'écrit
    « mettes » (terminaison -es) » n'apportaient rien : remplacées par « La forme est juste. » (dans le Word aussi). */
 /* v138 (12 déc. 2026) : 6e – 5e, « Les temps composés de l'indicatif » : les quatre textes mélangeaient le passé simple
@@ -50,7 +52,7 @@ function versLeTableau() {
    v122 : la voix traduit en phrases les « + » et les « = » des formules (voir formulesEnMots).
    v121 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation,
    fiche du joueur, scores) ; le choix droitier / gaucher est aussi dans Mes paramètres techniques.*/
-const APP_VERSION = 'v141';
+const APP_VERSION = 'v142';
 
 const $ = (id) => document.getElementById(id);
 
@@ -1040,7 +1042,9 @@ function fixPronunciation(text, voice) {
      l'écran ; la voix dit la phrase sans elles (les formes complètes, elles, sont toujours lues). « -moi », « -toi », « -là »… restent. */
   text = text.replace(/«\s*-t-\s*»/g, '« té »');   /* « on ajoute -t- » */
   text = text.replace(/(^|[\s«(])-\p{L}{1,7}(?:\s*,\s*-\p{L}{1,7})+(?![\p{L}-])/gu, '$1');   /* une liste « -ai, -as, -a… » */
-  text = text.replace(/(^|[\s«(,;/])-(\p{L}{1,7})(?=[\s»,.;:)!?/]|$)/gu, (m, a, t) => {
+  text = text.replace(/(^|[\s«(,;/])-(\p{L}{1,7})(?=[\s»,.;:)!?/]|$)/gu, (m, a, t, k, tout) => {
+    /* « les noms en -ou », « les verbes en -ire », « terminé par -eur » : on dit la terminaison comme un son (ou, ire, eur) */
+    if (/(?:^|[\s(])(?:en|par)\s*$/i.test(tout.slice(Math.max(0, k - 6), k + a.length))) return `${a}${t.toLowerCase() === 'er' ? 'é' : t}`;
     if (/^(moi|toi|le|la|les|lui|nous|vous|leur|leurs|en|y|il|elle|on|ils|elles|ce|là|ci|même|mêmes)$/i.test(t)) return `${a.trim() ? a : ''}-${t}`;   /* « Suivez -moi » */
     if (t.length === 1) return `${a}${LETTRE_DITE[t.toLowerCase()] || t}`;   /* une seule lettre muette : « -s » se dit « èss » */
     const INF = { er: 'é', ir: 'ir', re: 're', oir: 'oir' };   /* « les verbes en -er » */
