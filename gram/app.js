@@ -1,4 +1,4 @@
-/* MNEMOGRAM v140 — app.js */
+/* MNEMOGRAM v141 — app.js */
 /* ============================================================
    MNEMOGRAM — programme de l'application
    Jeu 1 : Reconnaissance des natures.
@@ -17,6 +17,8 @@ function versLeTableau() {
   s.insertAdjacentHTML('beforeend', `<span class="mm-explic-tableau">${d.innerHTML}</span>`);
   d.innerHTML = '';
 }
+/* v141 (12 déc. 2026) : 6e – 5e, le subjonctif présent : les 39 explications du type « avec « tu », « mettre » s'écrit
+   « mettes » (terminaison -es) » n'apportaient rien : remplacées par « La forme est juste. » (dans le Word aussi). */
 /* v138 (12 déc. 2026) : 6e – 5e, « Les temps composés de l'indicatif » : les quatre textes mélangeaient le passé simple
    (récit) et le passé composé (discours). Réécrits : le récit est au passé simple, avec le plus-que-parfait et le passé
    antérieur ; le passé composé et le futur antérieur ne viennent que dans des paroles rapportées (une lettre, un journal,
@@ -48,7 +50,7 @@ function versLeTableau() {
    v122 : la voix traduit en phrases les « + » et les « = » des formules (voir formulesEnMots).
    v121 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation,
    fiche du joueur, scores) ; le choix droitier / gaucher est aussi dans Mes paramètres techniques.*/
-const APP_VERSION = 'v140';
+const APP_VERSION = 'v141';
 
 const $ = (id) => document.getElementById(id);
 
