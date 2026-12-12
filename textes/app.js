@@ -1,4 +1,4 @@
-/* MNEMOTEXTES v17 — app.js (assemblé) */
+/* MNEMOTEXTES v18 — app.js (assemblé) */
 /* ============================================================
    MNEMOTEXTES — programme de l'application
    Lire, écrire et dire des textes, du CE1 à la 3e (8 déc. 2026, projet de Stéphane).
@@ -55,8 +55,10 @@
          l'écran), et des lettres plus grandes (19 px).
    v17 : la voix dit à la fin l'auteur, le titre du livre et la date ; dans les vers, elle ne s'arrête plus en fin de vers
          sans ponctuation (enjambement) ni avant un rejet (Le Dormeur du val : « des haillons / D'argent », « fière, / Luit : »).
+   v18 : L'Odyssée (6e – 5e) dans la traduction de Victor Bérard (1924), plus claire que celle de Leconte de Lisle ;
+         les questions, les procédés et les bilans suivent le nouveau texte.
 */
-const APP_VERSION = 'v17';
+const APP_VERSION = 'v18';
 
 
 const $ = (id) => document.getElementById(id);
@@ -2548,9 +2550,9 @@ const NARRATEUR = {
     'Baudelaire écrit ici en <strong>critique d\'art</strong> : c\'est lui qui donne son avis, en son nom.'],
   /* 6e – 5e */
   "L'Odyssée (le début)": [NQ.recit, 'le poète, Homère, qui demande à la Muse de l\'aider', ['Ulysse, qui dit « je »', 'la déesse Athéna'],
-    '« Dis-moi, Muse » : le <strong>poète</strong> s\'adresse à la Muse pour qu\'elle l\'aide à raconter ; il parle d\'Ulysse avec « il ».'],
+    '« Muse, qu\'il faut me dire » : le <strong>poète</strong> s\'adresse à la Muse pour qu\'elle l\'aide à raconter ; il parle d\'Ulysse avec « il ».'],
   cyclope: [NQ.recit, 'Ulysse lui-même, qui dit « je »', ['Homère, avec « il »', 'le Cyclope'],
-    'Dans ce chant, Ulysse raconte lui-même ses aventures : le narrateur dit « je » et « mes compagnons ». C\'est un <strong>personnage</strong> qui raconte.'],
+    'Dans ce chant, Ulysse raconte lui-même ses aventures : le narrateur dit « je » et « mes gens ». C\'est un <strong>personnage</strong> qui raconte.'],
   renart: [NQ.recit, 'l\'écrivain, Paulin Paris, qui raconte avec « il »', ['Renart, qui dit « je »', 'Isengrin, le loup'],
     'Le narrateur parle de Renart avec « il » : ce n\'est pas un personnage. C\'est <strong>l\'écrivain</strong> qui raconte.'],
   "Demain, dès l'aube": [NQ.poeme, 'le poète, Victor Hugo, qui dit « je »', ['sa fille Léopoldine', 'un promeneur inconnu'],
@@ -2626,7 +2628,7 @@ const CITE = {
   persanes: ['cent lorgnettes', 'Rica se sent observé de partout.'],
   misere: ['supprimer la souffrance', 'Victor Hugo commence par dire ce qui est impossible.'],
   "Chanson d'automne": ['vent mauvais', 'Le poète se compare à une feuille morte.'],
-  cyclope: ['une coupe de vin noir', 'Ulysse a une ruse : il fait boire le Cyclope.'],
+  cyclope: ['une auge de vin noir', 'Ulysse a une ruse : il fait boire le Cyclope.'],
   jourdain: ['quarante ans', 'Monsieur Jourdain fait une découverte.'],
   taupe: ['noire fourrure', 'L\'oncle Paul décrit la taupe.'],
   medecin: ['faiseur de fagots', 'Sganarelle dit quel est son métier.'],
@@ -3053,12 +3055,14 @@ const PROCEDES = {
 
   /* ---------- 6e – 5e : deux ou trois procédés ---------- */
   "L'Odyssée (le début)": [
-    ['« le divin Odysseus », « le Père des hommes et des Dieux » : comment appelle-t-on ces expressions qui accompagnent un nom ?', 'des épithètes', ['des onomatopées', 'des didascalies'], 'Homère accompagne souvent un nom d\'une expression qui le caractérise : ce sont des <strong>épithètes</strong> (on dit « épithètes homériques »). Elles reviennent comme des formules et aidaient les poètes à réciter.'],
-    ['« Et Poseidaôn était allé… Et le Dieu y était allé… Et comme il se réjouissait… Et le Père des hommes… » : pourquoi tant de phrases commencent-elles par « Et » ?', 'pour enchaîner les actions comme un conteur qui récite', ['parce que le traducteur a fait des fautes', 'pour poser des questions'], 'La <strong>répétition</strong> de « Et » en tête de phrase vient des récits anciens, qu\'on récitait à voix haute : elle relie les actions les unes aux autres et donne au texte un rythme de chant.'],
+    ['« Hermès, le guetteur rayonnant », « le Père des dieux et des hommes », « cet Ulysse divin » : comment appelle-t-on ces expressions qui accompagnent un nom ?', 'des épithètes', ['des onomatopées', 'des didascalies'], 'Homère accompagne souvent un nom d\'une expression qui le caractérise : ce sont des <strong>épithètes</strong> (on dit « épithètes homériques »). Elles reviennent comme des formules et aidaient les poètes à réciter.'],
+    ['« Celui qui tant erra…, Celui qui visita les cités…, Celui qui, sur les mers… » : quel procédé reconnais-tu ?', 'une anaphore', ['une comparaison', 'une onomatopée'], 'La reprise de « Celui qui » au début de chaque groupe est une <strong>anaphore</strong>. Elle insiste sur le héros et ses épreuves avant même de dire son nom.'],
+    ['« Ah ! misère ! Écoutez les mortels mettre en cause les dieux ! » : que montrent ces exclamations de Zeus ?', 'son agacement contre les hommes qui accusent les dieux', ['sa joie', 'sa peur des hommes'], 'Les <strong>exclamations</strong> donnent le ton : Zeus est agacé. Pour lui, les hommes sont responsables de leurs malheurs, « par leur propre sottise ».'],
   ],
   cyclope: [
-    ['« je le tournais, comme un constructeur de nefs troue le bois avec une tarière » : à quoi Ulysse compare-t-il son geste ?', 'au travail d\'un charpentier de bateaux', ['à un forgeron', 'à un berger'], 'C\'est une <strong>comparaison</strong> longue et précise, typique de l\'épopée. Elle fait voir le geste : l\'épieu tourne dans l\'œil comme un outil qui perce le bois.'],
-    ['« le sommeil qui dompte tout le saisit » : que fait ici le sommeil ?', 'il agit comme une personne qui attrape le Cyclope', ['il fait peur à Ulysse', 'il ne fait rien'], 'Le sommeil « saisit » le Cyclope, comme un lutteur : c\'est une <strong>personnification</strong>. Même le géant est vaincu par plus fort que lui.'],
+    ['« Vous avez déjà vu percer à la tarière des poutres de navire… C\'est ainsi qu\'en son œil, nous tenions et tournions notre pointe de feu » : à quoi Ulysse compare-t-il son geste ?', 'au travail des charpentiers qui percent le bois d\'un navire', ['à un forgeron', 'à un berger'], 'C\'est une <strong>comparaison</strong> longue et précise, typique de l\'épopée. Elle fait voir le geste : le pieu tourne dans l\'œil comme un outil qui perce le bois.'],
+    ['« le sommeil le prend, invincible dompteur » : que fait ici le sommeil ?', 'il agit comme une personne qui dompte le Cyclope', ['il fait peur à Ulysse', 'il ne fait rien'], 'Le sommeil « prend » le géant, comme un dompteur que personne ne peut vaincre : c\'est une <strong>personnification</strong>. Même le Cyclope est vaincu par plus fort que lui.'],
+    ['« Trois fois, j\'apporte l\'outre, et trois fois, comme un fol, il avale d\'un trait ! » : que souligne cette répétition ?', 'la quantité de vin que boit le Cyclope, et le succès de la ruse', ['la fatigue d\'Ulysse', 'la générosité du Cyclope'], 'La <strong>répétition</strong> de « trois fois » insiste : le géant boit sans mesure, et la ruse d\'Ulysse fonctionne.'],
   ],
   renart: [
     ['« Que fait-il ? » : pourquoi le narrateur pose-t-il cette question ?', 'pour créer du suspense avant de raconter la ruse', ['parce qu\'il ne sait pas', 'pour parler aux marchands'], 'Le narrateur pose une question au lecteur et y répond aussitôt : cela crée un petit <strong>suspense</strong> et rend le récit vivant.'],
@@ -3221,10 +3225,57 @@ function lxEnVers(texte) {
     return [...out, ...m[4].split(' / ').map((v) => v.trim())];
   }).join('\n');
 }
+
+/* v18 : L'Odyssée en 6e – 5e : la traduction de Leconte de Lisle (1867 : « Odysseus », « Kyklôps », « Herméias ») est
+   remplacée par celle de Victor Bérard (1924), plus claire, libre de droits (Bérard est mort en 1931). Mêmes passages.
+   [ … ] : une phrase coupée (le voyage de Posidon). */
+const MEP_T = (x) => `<span class="terme">${x}</span>`;   /* comme T_ (t-corpus.js, chargé après) */
+const MEP_HOMERE = {
+  "L'Odyssée (le début)": {
+    source: "Homère, <em>L'Odyssée</em>, traduction de Victor Bérard, 1924",
+    texte: "C'est l'Homme aux mille tours, Muse, qu'il faut me dire, Celui qui tant erra quand, de Troade, il eut pillé la ville sainte, Celui qui visita les cités de tant d'hommes et connut leur esprit, Celui qui, sur les mers, passa par tant d'angoisses, en luttant pour survivre et ramener ses gens. Hélas : même à ce prix, tout son désir ne put sauver son équipage : ils ne durent la mort qu'à leur propre sottise, ces fous qui, du Soleil, avaient mangé les bœufs ; c'est lui, le Fils d'En Haut, qui raya de leur vie la journée du retour.\nViens, ô fille de Zeus, nous dire, à nous aussi, quelqu'un de ces exploits.\nIls étaient au logis, tous les autres héros, tous ceux qui, de la mort, avaient sauvé leurs têtes : ils avaient réchappé de la guerre et des flots. Il ne restait que lui à toujours désirer le retour et sa femme, car une nymphe auguste le retenait captif au creux de ses cavernes, Calypso, qui brûlait, cette toute divine, de l'avoir pour époux.\nMême quand vint l'année du cycle révolu, où les dieux lui filaient le retour au logis, même dans son Ithaque et dans les bras des siens, il n'allait pas trouver la fin de ses épreuves. Tous les dieux le plaignaient, sauf un seul, Posidon, dont la haine traquait cet Ulysse divin jusqu'à son arrivée à la terre natale.\n[…] Tous les autres dieux tenaient leur assemblée dans le manoir de Zeus, le seigneur de l'Olympe, qui, devant eux, venait de prendre la parole. Or le Père des dieux et des hommes pensait à l'éminent Égisthe, immolé par Oreste, ce fils d'Agamemnon dont tous chantaient la gloire.\nPlein de ce souvenir, Zeus dit aux Immortels :\n— Ah ! misère ! Écoutez les mortels mettre en cause les dieux ! C'est de nous, disent-ils, que leur viennent les maux, quand eux, en vérité, par leur propre sottise, aggravent les malheurs assignés par le sort. Tel encor cet Égisthe ! Pour aggraver le sort, il voulut épouser la femme de l'Atride et tuer le héros sitôt qu'il rentrerait. La mort était sur lui : il le savait ; nous-même, nous l'avions averti et, par l'envoi d'Hermès, le guetteur rayonnant, nous l'avions détourné de courtiser l'épouse et de tuer le roi, ou l'Atride en son fils trouverait un vengeur, quand Oreste grandi regretterait sa terre. Hermès, bon conseiller, parla suivant nos ordres. Mais rien ne put fléchir les sentiments d'Égisthe. Maintenant, d'un seul coup, il vient de tout payer !",
+    q: [
+      ['Qui raconte, dans ce début ?', 'le poète, qui demande l\'aide de la Muse', ['Ulysse lui-même', 'Zeus'], 'C\'est le poète, Homère, qui parle : « Muse, qu\'il faut me dire » ; il demande à la Muse de l\'aider à chanter Ulysse.'],
+      ['Quels mots montrent que ce texte fait partie du genre des épopées ?', 'un long poème qui chante les exploits d\'un héros et l\'intervention des dieux', ['une date, un destinataire, une signature', 'un narrateur qui raconte des événements au passé'], 'Un long poème qui chante les exploits d\'un héros et l\'intervention des dieux : c\'est une <strong>épopée</strong>.'],
+      ['Qui est « l\'Homme aux mille tours » ?', 'Ulysse', ['Achille', 'Hercule'], 'C\'est Ulysse, le héros de l\'Odyssée : son nom n\'apparaît qu\'un peu plus loin, « cet Ulysse divin ».'],
+      ['Que veut dire « aux mille tours » ?', 'plein de ruses', ['qui a fait mille voyages', 'très fort'], 'Un « tour », c\'est une ruse (« jouer un tour ») : Ulysse est célèbre pour son intelligence, comme la ruse du cheval de Troie.'],
+      ['À qui le poète demande-t-il de raconter l\'histoire ?', 'à la Muse, la « fille de Zeus »', ['à Ulysse', 'aux dieux de l\'Olympe'], '« Viens, ô fille de Zeus, nous dire… » : la Muse est la déesse qui inspire les poètes.'],
+      ['Quelle ville Ulysse a-t-il pillée ?', 'Troie', ['Athènes', 'Ithaque'], '« De Troade, il eut pillé la ville sainte » : la Troade est la région de Troie.'],
+      ['Pourquoi les compagnons d\'Ulysse sont-ils morts ?', 'ils ont mangé les bœufs du Soleil', ['une tempête les a noyés', 'le Cyclope les a tous mangés'], '« Ces fous qui, du Soleil, avaient mangé les bœufs » : ils sont punis par leur « propre sottise ».'],
+      ['Qui retient Ulysse captif ?', 'la nymphe Calypso', ['la magicienne Circé', 'sa femme Pénélope'], '« Une nymphe auguste le retenait captif au creux de ses cavernes, Calypso ».'],
+      ['Quel dieu poursuit Ulysse de sa haine ?', 'Posidon, le dieu de la mer', ['Zeus', 'Hermès'], '« Tous les dieux le plaignaient, sauf un seul, Posidon » (on écrit aussi Poséidon).'],
+      ['Quel est le registre de ce début ?', 'épique', ['comique', 'lyrique'], 'Le texte grandit les exploits et les souffrances d\'un héros : c\'est le <strong>registre épique</strong>.'],
+    ],
+    bilan: `Ce texte est le début de l'${MEP_T('Odyssée')}, une ${MEP_T('épopée')} d'${MEP_T('Homère')}, traduite par Victor Bérard. Le poète ${MEP_T('invoque')} la Muse, déesse de l'inspiration, pour chanter Ulysse, « l'Homme aux mille tours », c'est-à-dire plein de ruses, qui a pillé Troie et erré longtemps sur la mer. Retenu par la nymphe Calypso et poursuivi par la haine de Posidon, il ne peut pas rentrer chez lui ; les dieux s'assemblent autour de Zeus. Le ${MEP_T('registre')} est ${MEP_T('épique')}.`,
+  },
+  cyclope: {
+    source: "Homère, <em>L'Odyssée</em>, chant IX, traduction de Victor Bérard, 1924 (extrait)",
+    texte: "Il rentre vers le soir, ramenant son troupeau à la fine toison. Mais, sous la grande voûte, il pousse ce jour-là toutes ses bêtes grasses ; dans le creux de la cour, il n'en laisse pas une : avait-il son idée ? Fut-ce l'ordre d'un dieu ?\nAvec son gros rocher, qu'il lève et met debout, il a bouché l'entrée. Il s'assied et se met à traire d'affilée tout son troupeau bêlant de brebis et de chèvres, puis lâche le petit sous le pis de chacune. Ce travail achevé, — et ce ne fut pas long, — il prend encor pour son souper deux de mes gens. Alors je viens à lui, tout près, et je lui parle ; je tenais à deux mains une auge de vin noir :\n— Cyclope, un coup de vin sur les viandes humaines que tu viens de manger : tu verras la boisson que nous avions à bord ! C'est la libation que je voulais t'offrir, pensant que ta pitié nous remettrait chez nous. Mais ta fureur n'a plus de bornes, malheureux ! Penses-tu que, chez toi, jamais homme revienne, lorsque l'on connaîtra cette étrange conduite ?\nJe disais ; mais, prenant mon auge, il la vida : quelle joie formidable à boire ce doux vin ! Il en voulut avoir une seconde fois :\n— Donne encor, sois gentil ! Et dis-moi maintenant, tout de suite ton nom ! Car je voudrais t'offrir, ô mon hôte, un présent qui va te réjouir. Sur cette terre aux blés, les Cyclopes ont bien le vin des grosses grappes, que les ondées de Zeus viennent gonfler pour eux. Mais ça, c'est un extrait de nectar, d'ambroisie !\nIl dit et, de nouveau, je lui remplis son auge de vin aux sombres feux. Trois fois, j'apporte l'outre, et trois fois, comme un fol, il avale d'un trait ! Je vois bientôt le vin l'envahir jusqu'au cœur. Alors, pour l'aborder, j'essaie des plus doux mots :\n— Tu veux savoir, Cyclope, mon nom le plus connu : je m'en vais te le dire ; mais tu me donneras le présent annoncé. C'est Personne, mon nom : oui ! Mon père et ma mère et tous mes compagnons m'ont surnommé Personne.\nJe disais ; mais ce cœur sans pitié me répond :\n— Eh bien je mangerai Personne le dernier, après tous ses amis. Le reste ira devant, et voilà le présent que je te fais, mon hôte !\nIl se renverse alors et tombe sur le dos… Bientôt nous le voyons ployer son col énorme, et le sommeil le prend, invincible dompteur. Mais sa gorge rendait du vin, des chairs humaines, et il rotait, l'ivrogne !\nJ'avais saisi le pieu : je l'avais mis chauffer sous le monceau des cendres ; je parlais à mes gens pour les encourager : si l'un d'eux, pris de peur, m'avait abandonné !…\nQuand le pieu d'olivier est au point de flamber, — tout vert qu'il fût encore, on en voyait déjà la terrible lueur, — je le tire du feu ; je l'apporte en courant. Mes gens, debout, m'entourent : un dieu les animait d'une nouvelle audace. Ils soulèvent le pieu dans le coin de son œil, ils en fichent la pointe. Moi, je pèse d'en haut et je le fais tourner… Vous avez déjà vu percer à la tarière des poutres de navire, et les hommes tirer et rendre la courroie, et l'un peser d'en haut, et la mèche virer, toujours en même place ! C'est ainsi qu'en son œil, nous tenions et tournions notre pointe de feu, et le sang bouillonnait autour du pieu brûlant. Il eut un cri de fauve. La roche retentit. Mais nous, épouvantés, nous étions déjà loin.",
+    cite: ['une auge de vin noir', 'Ulysse a une ruse : il fait boire le Cyclope.'],
+    q: [
+      ['Qui raconte cet épisode ?', 'Ulysse lui-même, qui dit « je »', ['le Cyclope', 'un compagnon d\'Ulysse'], '« Alors je viens à lui, tout près, et je lui parle » : Ulysse raconte ses aventures à la <strong>première personne</strong>.'],
+      ['Quels mots montrent que ce texte fait partie du genre des épopées ?', 'un héros, un monstre, des exploits racontés en grand', ['une date, un destinataire, une signature', 'des informations vraies, des chiffres, des explications'], 'Un héros, un monstre, des exploits racontés en grand : c\'est une <strong>épopée</strong>.'],
+      ['Qu\'est-ce qu\'un Cyclope ?', 'un géant qui n\'a qu\'un œil', ['un dieu de la mer', 'un navire'], 'Les Cyclopes sont des géants avec un seul œil au milieu du front ; celui-ci s\'appelle Polyphème.'],
+      ['Pourquoi Ulysse et ses compagnons ne peuvent-ils pas sortir ?', 'un gros rocher bouche l\'entrée de la caverne', ['ils sont attachés', 'la mer monte'], '« Avec son gros rocher, qu\'il lève et met debout, il a bouché l\'entrée. »'],
+      ['Pourquoi Ulysse fait-il boire du vin au Cyclope ?', 'pour l\'enivrer et le rendre moins méfiant', ['pour lui faire plaisir', 'pour le soigner'], '« Je vois bientôt le vin l\'envahir jusqu\'au cœur » : Ulysse prépare sa <strong>ruse</strong>.'],
+      ['Quel nom Ulysse donne-t-il au Cyclope ?', '« Personne »', ['« Ulysse »', '« Zeus »'], 'Plus tard, le Cyclope criera « Qui me tue ? Personne ! », et ses voisins ne viendront pas l\'aider.'],
+      ['Quel est le « présent » promis par le Cyclope ?', 'manger Ulysse en dernier', ['un trésor', 'un bateau'], 'C\'est un cadeau terrible et ironique : « je mangerai Personne le dernier, après tous ses amis ».'],
+      ['Avec quoi Ulysse crève-t-il l\'œil du Cyclope ?', 'un pieu d\'olivier durci dans le feu', ['une épée', 'une lance de bronze'], '« Quand le pieu d\'olivier est au point de flamber… je le tire du feu ».'],
+      ['Quelle qualité d\'Ulysse ce passage met-il en valeur ?', 'la ruse', ['la force', 'la beauté'], 'Ulysse ne peut pas vaincre le géant par la force : il le vainc par la <strong>ruse</strong>.'],
+    ],
+    bilan: `Ce texte est un extrait de l'${MEP_T('Odyssée')}, l'${MEP_T('épopée')} d'${MEP_T('Homère')}, traduite par Victor Bérard. ${MEP_T('Ulysse')} raconte lui-même, à la ${MEP_T('première personne')}, comment il est enfermé avec ses compagnons dans la caverne du Cyclope, qui les dévore. Il l'enivre avec du vin et lui dit s'appeler « Personne » : c'est une ${MEP_T('ruse')}. Quand le géant s'endort, Ulysse et ses compagnons lui crèvent son œil unique avec un pieu d'olivier brûlant.`,
+    suite: { resume: 'Polyphème hurle, et les autres Cyclopes accourent ; mais quand il crie que « Personne » le tue, ils repartent en croyant qu\'il délire. Le lendemain, Ulysse et ses compagnons s\'échappent, cachés sous le ventre des béliers.' },
+    imiter: [
+      ['Quelle phrase garde le style de la traduction de Victor Bérard ?', 'Il dit et, de nouveau, je lui remplis son auge de vin aux sombres feux.', ['Il dit ça et je lui redonne du vin.', 'Le Cyclope boit.'], 'Les formules qui reviennent (« Je disais », « Il dit ») et les épithètes (« le vin aux sombres feux ») sont typiques de l\'<strong>épopée</strong>.'],
+      ['Tu inventes une autre ruse de héros, avec un jeu de mots sur un nom. Laquelle ?', 'Je dis à la sorcière : « Mon nom est Rien. » Et quand elle cria « Rien m\'a trompée ! », on rit d\'elle.', ['Je frappai la sorcière avec mon épée.', 'Je m\'enfuis en courant.'], 'Même <strong>jeu de mots</strong> sur le nom, comme « Personne ».'],
+    ],
+  },
+};
 /* v17 : Le Pont Mirabeau est donné en entier : « (le début) » ne convient plus */
 const MEP_TITRES = { 'Le Pont Mirabeau (le début)': 'Le Pont Mirabeau' };
 function lxMiseEnPage(T) {
   if (MEP_TITRES[T.id]) T = { ...T, titre: MEP_TITRES[T.id] };
+  if (MEP_HOMERE[T.id]) return { ...T, ...MEP_HOMERE[T.id] };   /* v18 */
   if (MEP_TEXTES[T.id]) return { ...T, texte: MEP_TEXTES[T.id] };
   if (MEP_VERS.includes(T.id)) return { ...T, texte: lxEnVers(T.texte) };
   return T;
