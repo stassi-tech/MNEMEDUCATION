@@ -1,5 +1,5 @@
 /* ============================================================
-   MNEMOTEXTES v15 — feuille de style
+   MNEMOTEXTES v17 — feuille de style
    Reprend l'interface de Mnemart (ambiance de base « Salon Renoir » : beige / bronze),
    bandeau fixe en haut, mosaïque floutée à l'accueil, grille de jeu en deux colonnes.
    ============================================================ */
@@ -1521,3 +1521,7 @@ body.to-ouvert { overflow:hidden; }
 .tx-lignes.tx-defile::-webkit-scrollbar { width:10px; }
 .tx-lignes.tx-defile::-webkit-scrollbar-thumb { background:#c9a45c; border-radius:5px; }
 .tx-lignes.tx-defile::-webkit-scrollbar-track { background:rgba(255,255,255,.08); border-radius:5px; }
+/* v16 : sur téléphone, un vers trop long passe à la ligne, en retrait, au lieu de tout écrire en petit */
+@media (max-width:699px) {
+  .tx-lecture.tx-poeme .txl-vers .tx-c, .tx-lecture.tx-tv .txl-vers .tx-c { white-space:normal; padding-left:1em; text-indent:-1em; padding-right:.4em; }
+}

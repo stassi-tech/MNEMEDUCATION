@@ -1,4 +1,4 @@
-/* MNEMOTEXTES v15 — app.js (assemblé) */
+/* MNEMOTEXTES v17 — app.js (assemblé) */
 /* ============================================================
    MNEMOTEXTES — programme de l'application
    Lire, écrire et dire des textes, du CE1 à la 3e (8 déc. 2026, projet de Stéphane).
@@ -51,8 +51,12 @@
    v15 : la mise en page de Stéphane : théâtre en vers comme dans les éditions (Le Cid, Ruy Blas, Cyrano : le nom du
          personnage seul, un vers par ligne, centré et numéroté) ; poèmes centrés à tous les niveaux ; en 6e – 5e et
          4e – 3e, des lettres de taille confortable et un ascenseur pour descendre dans les textes longs.
+   v16 : sur téléphone, plus de retours à la ligne au milieu des phrases (les lignes sont coupées à la largeur de
+         l'écran), et des lettres plus grandes (19 px).
+   v17 : la voix dit à la fin l'auteur, le titre du livre et la date ; dans les vers, elle ne s'arrête plus en fin de vers
+         sans ponctuation (enjambement) ni avant un rejet (Le Dormeur du val : « des haillons / D'argent », « fière, / Luit : »).
 */
-const APP_VERSION = 'v15';
+const APP_VERSION = 'v17';
 
 
 const $ = (id) => document.getElementById(id);
@@ -417,6 +421,7 @@ const VOICE_STYLES = {
   good: { rate: 1.25, pitch: 1.2 },
   bad: { rate: 1.2, pitch: 0.9 },
   phrase: { rate: 1.05, pitch: 1 },
+  poeme: { rate: 0.88, pitch: 1 },   /* MNEMOTEXTES v17 : la poésie, lue plus doucement */
 };
 /* v7 : la voix lisait « -oser » lettre par lettre : on retire les tirets des terminaisons et des préfixes
    (-oser, -tion, ad-), les crochets des sons ([è]) et les flèches, avant de lui donner le texte */
@@ -451,7 +456,7 @@ function lisibleParLaVoix(t) {
 }
 function speak(text, prefer, style = 'good', enchaine = false, auDebut = null, aLaFin = null) {
   if (!volumeLevel || !('speechSynthesis' in window)) { if (aLaFin) aLaFin(); return; }
-  if (!enchaine) speechSynthesis.cancel();   /* enchaine = true : se dit après la phrase en cours, sans la couper */
+  if (!enchaine) { speechSynthesis.cancel(); window.LX_JETON = (window.LX_JETON || 0) + 1; }   /* enchaine = true : se dit après la phrase en cours, sans la couper */
   const v = pickFrenchVoice(prefer);
   const u = new SpeechSynthesisUtterance(fixPronunciation(lisibleParLaVoix(text), v).replace(/…/g, ', '));
   u.lang = 'fr-FR';
@@ -645,7 +650,7 @@ const PARCOURS = {
     rec('65', 'mignonne', 'Mignonne, allons voir si la rose (Ronsard)'),
     rec('43', 'dormeur', 'Le Dormeur du val (Rimbaud)'),
     rec('43', 'albatros', 'L\'Albatros, les deux premières strophes (Baudelaire)'),
-    rec('43', 'mirabeau', 'Le Pont Mirabeau, le début (Apollinaire)'),
+    rec('43', 'mirabeau', 'Le Pont Mirabeau (Apollinaire)'),
   ],
 };
 
@@ -1038,7 +1043,7 @@ Et le drôle eut lapé le tout en un moment.`, q: [
       ['Quel est le registre de ce début ?', 'lyrique, heureux', ['tragique', 'polémique'], 'Le narrateur exprime son bonheur et son amour du pays : registre <strong>lyrique</strong>. La suite va basculer dans l\'angoisse.'],
       ['Le Horla est une nouvelle fantastique : qu\'est-ce que cela veut dire ?', 'le narrateur hésite entre folie et surnaturel', ['il y a des fées et des magiciens', 'tout est inventé pour faire rire'], 'Dans le <strong>fantastique</strong>, le personnage (et le lecteur) hésite : est-il fou, ou un être invisible existe-t-il vraiment ? Ce n\'est pas le merveilleux des contes.'],
     ] },
-    { titre: 'Le Dormeur du val', source: 'Arthur Rimbaud, 1870', vers: true, texte: `C'est un trou de verdure où chante une rivière
+    { titre: 'Le Dormeur du val', source: 'Arthur Rimbaud, <em>Cahier de Douai</em>, 1870', vers: true, texte: `C'est un trou de verdure où chante une rivière
 Accrochant follement aux herbes des haillons
 D'argent ; où le soleil, de la montagne fière,
 Luit : c'est un petit val qui mousse de rayons.
@@ -1620,7 +1625,7 @@ En sa plus verte nouveauté,
 Cueillez, cueillez votre jeunesse :
 Comme à cette fleur la vieillesse
 Fera ternir votre beauté.` },
-  dormeur: { titre: 'Le Dormeur du val', auteur: 'Arthur Rimbaud', source: '1870', texte: `C'est un trou de verdure où chante une rivière
+  dormeur: { titre: 'Le Dormeur du val', auteur: 'Arthur Rimbaud', source: 'Cahier de Douai, 1870', texte: `C'est un trou de verdure où chante une rivière
 Accrochant follement aux herbes des haillons
 D'argent ; où le soleil, de la montagne fière,
 Luit : c'est un petit val qui mousse de rayons.
@@ -1646,7 +1651,7 @@ Le navire glissant sur les gouffres amers.
 Que ces rois de l'azur, maladroits et honteux,
 Laissent piteusement leurs grandes ailes blanches
 Comme des avirons traîner à côté d'eux.` },
-  mirabeau: { titre: 'Le Pont Mirabeau (le début)', auteur: 'Guillaume Apollinaire', source: 'Alcools, 1913', texte: `Sous le pont Mirabeau coule la Seine
+  mirabeau: { titre: 'Le Pont Mirabeau', auteur: 'Guillaume Apollinaire', source: 'Alcools, 1913', texte: `Sous le pont Mirabeau coule la Seine
 Et nos amours
 Faut-il qu'il m'en souvienne
 La joie venait toujours après la peine
@@ -1658,6 +1663,22 @@ Les mains dans les mains restons face à face
 Tandis que sous
 Le pont de nos bras passe
 Des éternels regards l'onde si lasse
+
+Vienne la nuit sonne l'heure
+Les jours s'en vont je demeure
+
+L'amour s'en va comme cette eau courante
+L'amour s'en va
+Comme la vie est lente
+Et comme l'Espérance est violente
+
+Vienne la nuit sonne l'heure
+Les jours s'en vont je demeure
+
+Passent les jours et passent les semaines
+Ni temps passé
+Ni les amours reviennent
+Sous le pont Mirabeau coule la Seine
 
 Vienne la nuit sonne l'heure
 Les jours s'en vont je demeure` },
@@ -3200,7 +3221,10 @@ function lxEnVers(texte) {
     return [...out, ...m[4].split(' / ').map((v) => v.trim())];
   }).join('\n');
 }
+/* v17 : Le Pont Mirabeau est donné en entier : « (le début) » ne convient plus */
+const MEP_TITRES = { 'Le Pont Mirabeau (le début)': 'Le Pont Mirabeau' };
 function lxMiseEnPage(T) {
+  if (MEP_TITRES[T.id]) T = { ...T, titre: MEP_TITRES[T.id] };
   if (MEP_TEXTES[T.id]) return { ...T, texte: MEP_TEXTES[T.id] };
   if (MEP_VERS.includes(T.id)) return { ...T, texte: lxEnVers(T.texte) };
   return T;
@@ -4151,6 +4175,10 @@ const lxEmSeul = (l) => /^<em>[^<]*<\/em>$/.test(l.trim());
    ascenseur pour descendre dans le texte */
 const lxDefile = (niv) => (niv === '65' || niv === '43') && window.innerWidth >= 700;
 const LX_TAILLE_DEFILE = 22;
+/* v16 : sur un téléphone, des lettres plus grandes (19 px), et des lignes coupées à la largeur réelle de l'écran :
+   avant, les lignes étaient préparées pour un ordinateur, et le téléphone les coupait une seconde fois (« pavé » tout seul) */
+const LX_TAILLE_TEL = 19;
+const lxTel = () => window.innerWidth < 700;
 const LX_REPLIQUE = /^([A-ZÀÂÉÈÊÎÔÛÇ' .-]+?)(,\s*<em>.*?<\/em>)?\.\s(—\s|(?=<em>))(.*)$/;
 
 /* couper un morceau de texte (avec ses balises <em>, <strong>) en lignes d'au plus W signes visibles */
@@ -4219,9 +4247,10 @@ function lxLignes(T, niv) {
    possible, en largeur comme en hauteur). Elle est fixée au début de la partie : les numéros de ligne ne bougent plus. */
 function lxChoisitLargeur(T, niv) {
   T._W = null; T._lignes = null; T._cols = 1;
-  if (T.bd || window.innerWidth < 700) return;
+  if (T.bd) return;
   const card = document.getElementById('nat-sentence-card');
-  const larg = (card && card.offsetWidth > 300 ? card.offsetWidth : Math.min(window.innerWidth - 40, 1510) - 390) - 60;
+  const larg = lxTel() ? window.innerWidth - 30   /* v16 : téléphone (le tableau prend presque toute la largeur) */
+    : (card && card.offsetWidth > 300 ? card.offsetWidth : Math.min(window.innerWidth - 40, 1510) - 390) - 60;
   const intro = T.theatre ? lxSansBalises(T.texte.split('\n').filter((l) => l.trim() && !LX_REPLIQUE.test(l)).slice(0, 1).join(' ')) : '';
   const haut = Math.max(320, window.innerHeight - 345 - (intro ? Math.ceil((intro.length * 9) / larg) * 26 + 30 : 0));
   const ctx = document.createElement('canvas').getContext('2d');
@@ -4248,6 +4277,12 @@ function lxChoisitLargeur(T, niv) {
       C.push({ W, cols: 2, f: f2, fw: fw2, h: h2 });
       if (f2 > best.f * 1.15) best = { W, f: f2, cols: 2 };
     }
+  }
+  if (lxTel()) {   /* v16 : téléphone : une colonne, la ligne la plus longue qui tient à 19 px */
+    T._cols = 1;
+    const ok = C.filter((c) => c.cols === 1 && c.fw >= LX_TAILLE_TEL * 0.98);
+    best = ok.length ? ok.reduce((x, y) => (y.W > x.W ? y : x)) : C.filter((c) => c.cols === 1).reduce((x, y) => (y.fw > x.fw ? y : x));
+    T._W = best.W; T._lignes = null; return;
   }
   if (lxDefile(niv)) {   /* v15 : une seule colonne, des lettres de 22 px, des lignes qui remplissent la largeur ; on fait défiler */
     T._cols = 1;
@@ -4300,24 +4335,53 @@ function lxVoix(T) {
   if (lxTheatreVers(T)) {   /* v15 : seulement les vers : ni les noms, ni les didascalies, ni l'introduction */
     let dedans = false;
     return T.texte.split('\n').filter((l) => { if (LX_NOM.test(l.trim())) { dedans = true; return false; } return dedans && l.trim() && !lxEmSeul(l); })
-      .map((l) => lxSansBalises(l.replace(/<em>[\s\S]*?<\/em>/g, ' ')).trim()).filter(Boolean).join(' ');
+      .map((l) => lxSansBalises(l.replace(/<em>[\s\S]*?<\/em>/g, ' ')).trim()).filter(Boolean)
+      .reduce((A, l, i, L) => [...A, L[i + 1] && LX_REJET.test(L[i + 1]) ? l.replace(/\s*,$/, '') : l], []).join(' ');
   }
   if (T.theatre) {   /* v11 : la voix ne lit que les répliques : ni les noms des personnages, ni les didascalies, ni l'introduction */
     return T.texte.split('\n').map((l) => l.match(LX_REPLIQUE)).filter(Boolean)
       .map((m) => fin(lxSansBalises(m[4].replace(/<em>[\s\S]*?<\/em>/g, ' ')).replace(/ \/ /g, ' ').replace(/\s+/g, ' ').trim()))
       .filter((s) => s.replace(/[,\s]/g, '')).join(' ');
   }
+  if (T.vers) return lxVoixVers(T.texte.split('\n'));
   return T.texte.split('\n').filter((l) => l.trim()).map((l) => fin(l.replace(/<[^>]+>/g, '').replace(/ \/ /g, ' '))).join(' ');
+}
+/* v17 : les vers. La voix ne s'arrête pas en fin de vers quand il n'y a pas de ponctuation (enjambement : « des haillons
+   / D'argent »). Et quand le vers suivant commence par un rejet, un mot ou deux suivis d'une ponctuation (« fière, / Luit : »,
+   « bleu, / Dort ; », « poitrine / Tranquille. »), elle enchaîne aussi, et ne s'arrête qu'après le rejet. */
+const LX_REJET = /^\s*[\p{L}'’-]+(?:\s+[\p{L}'’-]+)?\s*[;:.!?,…]/u;
+function lxVoixVers(lignes) {
+  /* v17 : « ¶ » marque la fin d'une strophe : la voix y fait une vraie pause */
+  const L = lignes.map((l) => lxSansBalises(l.replace(/<em>[\s\S]*?<\/em>/g, ' ')).replace(/\s+/g, ' ').trim())
+    .reduce((A, l) => (l ? [...A, l] : A.length && A[A.length - 1] !== '¶' ? [...A, '¶'] : A), []);
+  return L.map((l, i) => (L[i + 1] && LX_REJET.test(L[i + 1]) ? l.replace(/\s*,$/, '') : l)).join(' ').replace(/\s*¶\s*$/, '');
+}
+/* v17 : à la fin du texte, la voix dit l'auteur, le titre du livre et la date (sans les précisions entre parenthèses) */
+function lxVoixSource(T) {
+  let s = lxSansBalises(T.source || '').replace(/\s*\([^)]*\)/g, '').replace(/(\d{4})-(\d{4})/g, '$1 et $2').replace(/\s+/g, ' ').trim();
+  if (!s) return '';
+  if (/^Comtesse/.test(s)) s = `la ${s}`;
+  return ` Texte ${/^[AEIOUYÉÈÊHaeiouyéèh]/.test(s) ? "d'" : 'de '}${s}.`;
 }
 /* une longue lecture : phrase par phrase, à la suite (certains navigateurs coupent les très longues phrases) */
 function lxDis(texte, voix = 'femme', apres = false, fin = null) {
   if (!volumeLevel || !('speechSynthesis' in window)) { if (fin) fin(); return; }
-  if (!apres) speechSynthesis.cancel();   /* apres = true : après ce que dit déjà la voix (le sorcier) */
+  if (!apres) { speechSynthesis.cancel(); window.LX_JETON = (window.LX_JETON || 0) + 1; }   /* apres = true : après ce que dit déjà la voix (le sorcier) */
+  /* v17 : un poème (strophes séparées par « ¶ ») : lu plus doucement, avec un silence entre les strophes */
+  if (String(texte).includes('¶')) {
+    const S = String(texte).split('¶').map((x) => x.trim()).filter(Boolean), j = window.LX_JETON;
+    const suite = (k) => {
+      if (window.LX_JETON !== j) return;   /* une autre parole a pris la place : on s'arrête */
+      if (k >= S.length) { if (fin) fin(); return; }
+      speak(S[k], voix, 'poeme', true, null, () => setTimeout(() => suite(k + 1), k + 1 < S.length ? 1100 : 0));
+    };
+    suite(0); return;
+  }
   const morceaux = (lxSansBalises(texte).match(/[^.!?…]+[.!?…]+[»"]?\s*|[^.!?…]+$/g) || [texte]).filter((m) => m.trim());
   morceaux.forEach((m, i) => speak(m.trim(), voix, 'phrase', true, null, i === morceaux.length - 1 ? fin : null));   /* fin : quand tout est lu */
 }
 let LX_TEXTE = null;
-function lxEcoute() { if (LX_TEXTE) lxDis(`${lxSansBalises(LX_TEXTE.titre)}. ${lxVoix(LX_TEXTE)}`); }
+function lxEcoute() { if (LX_TEXTE) lxDis(`${lxSansBalises(LX_TEXTE.titre)}. ${lxVoix(LX_TEXTE)}${lxVoixSource(LX_TEXTE)}`); }
 
 /* ---------- les citations : retrouver une ligne ---------- */
 const lxNorm = (s) => lxSansBalises(s).replace(/[  ]/g, ' ').replace(/\s\/\s/g, ' ').replace(/[’]/g, '\'').toLowerCase()
@@ -4398,7 +4462,7 @@ function questionsLecture(e) {
   const cite = lxCitation(T, e.niv, T.q);
   if (cite) Q.splice(cite.avant, 0, { ...cite.q, enonce: bloc, ajuste: true, explicMarge: true });
   Q.forEach((q, k) => { q.illu = lxIllu(T, k); });   /* une image différente à chaque question */
-  if (Q[0]) Q[0].voix = `${lxSansBalises(T.titre)}. ${lxVoix(T)}. Première question : ${Q[0].marge}`;
+  if (Q[0]) Q[0].voix = `${lxSansBalises(T.titre)}. ${lxVoix(T)}.${lxVoixSource(T)} Première question : ${Q[0].marge}`;
   return Q;
 }
 
@@ -4413,14 +4477,17 @@ function lxAjuste() {
   const haut = petit ? 1e6 : Math.max(320, window.innerHeight - (el.getBoundingClientRect().top + window.scrollY) - 152);
   /* v15 : 6e – 5e et 4e – 3e : taille fixe (au plus 22 px, moins si une ligne ne tient pas en largeur) et un ascenseur */
   el.classList.remove('tx-defile'); el.style.maxHeight = '';
-  if (lxDefile(currentGame?.niv)) {
-    el.classList.add('tx-mesure', 'tx-defile'); el.style.maxHeight = `${Math.round(haut)}px`;   /* on mesure avec l'ascenseur en place */
-    let f = LX_TAILLE_DEFILE; el.style.fontSize = `${f}px`;
-    while (f > 13 && el.scrollWidth > el.clientWidth + 1) { f -= 0.5; el.style.fontSize = `${f}px`; }
+  if (lxDefile(currentGame?.niv) || petit) {
+    el.classList.add('tx-mesure');
+    if (!petit) { el.classList.add('tx-defile'); el.style.maxHeight = `${Math.round(haut)}px`; }   /* on mesure avec l'ascenseur en place */
+    let f = petit ? LX_TAILLE_TEL : LX_TAILLE_DEFILE; el.style.fontSize = `${f}px`;
+    /* v16 : sur téléphone, un vers trop long pour l'écran passe à la ligne (en retrait) plutôt que d'écrire tout en petit */
+    const versTel = petit && !!el.closest('.tx-poeme, .tx-tv'), fmin = versTel ? 17 : 14;
+    while (f > fmin && el.scrollWidth > el.clientWidth + 1) { f -= 0.5; el.style.fontSize = `${f}px`; }
     el.classList.remove('tx-mesure');
     /* une ligne justifiée qui passerait quand même à la ligne : un demi-pixel de moins, jusqu'à ce qu'aucune ne se replie */
     const replie = () => [...el.querySelectorAll('.tx-c')].some((c) => c.getBoundingClientRect().height > f * 1.42 * 1.5);
-    for (let k = 0; k < 6 && replie(); k += 1) { f -= 0.5; el.style.fontSize = `${f}px`; }
+    for (let k = 0; k < 6 && !versTel && replie(); k += 1) { f -= 0.5; el.style.fontSize = `${f}px`; }
     if (el.scrollHeight <= haut + 4) { el.classList.remove('tx-defile'); el.style.maxHeight = ''; }
     return;
   }
@@ -4697,7 +4764,7 @@ function showQuestion() {
   if (q.ajuste || q.marge) requestAnimationFrame(lxAjuste); else $('nat-sentence-card').classList.remove('tx-plein');
   /* 3 déc. 2026 : la voix lit aussi la question elle-même, dès qu'elle s'affiche (la dictée de mots a déjà sa propre voix,
      et le test de rapidité reste silencieux) ; si le son est coupé, elle se tait. */
-  if (!(q.saisie && q.saisie.type === 'mot') && !q.rapide && volumeLevel) setTimeout(() => { if (game.questions[game.index] === q && !game.repondu) speak(voixMaths(q.voix || q.enonce), 'femme', 'phrase'); }, 450);
+  if (!(q.saisie && q.saisie.type === 'mot') && !q.rapide && volumeLevel) setTimeout(() => { if (game.questions[game.index] === q && !game.repondu) { if (typeof lxDis === 'function' && String(q.voix || '').includes('¶')) lxDis(q.voix, 'femme'); else speak(voixMaths(q.voix || q.enonce), 'femme', 'phrase'); } }, 450);
   const z = $('mm-zone');
   if (q.saisie && q.saisie.type === 'mot') {
     /* la dictée de mots : la voix dit le mot dans sa phrase ; on l'écrit, avec les lettres accentuées sous la case */
@@ -6162,6 +6229,22 @@ const SAVANTS = [
       { q: 'Quel mouvement littéraire Zola a-t-il dirigé ?', r: 'le naturalisme', f: ['le romantisme', 'le surréalisme'], e: 'Montrer la société telle qu\'elle est, en s\'appuyant sur des enquêtes.' },
       { q: 'Que raconte Germinal, le roman de Zola ?', r: 'la misère et la grève des mineurs', f: ['un voyage sous la mer', 'la vie à la cour du roi'], e: 'Zola est descendu au fond d\'une mine pour préparer son roman.' },
       { q: 'Quel peintre était l\'ami d\'enfance de Zola ?', r: 'Paul Cézanne', f: ['Claude Monet', 'Pablo Picasso'], e: 'Ils se sont connus au collège, à Aix-en-Provence.' },
+    ],
+    cours: [0],
+  },
+  /* v17 (12 déc. 2026) : Arthur Rimbaud, à la demande de Stéphane */
+  {
+    niveau: '4e – 3e', nom: 'Arthur Rimbaud', dates: '1854 – 1891', domaine: 'Poésie', voix: 'homme',
+    retenir: 'Poète né à Charleville ; a écrit toute son œuvre avant vingt ans (Le Dormeur du val, Le Bateau ivre, Une saison en enfer, Illuminations), puis est parti vivre en Afrique.',
+    id: 'rimbaud', partie: 'lire', apres: '43-poemes', titre: 'Arthur Rimbaud, le poète aux semelles de vent',
+    portrait: { src: cm('Rimbaud-Carjat-02.jpg'), leg: 'Arthur Rimbaud, photographié par Étienne Carjat' },
+    texte: `Je m'appelle Arthur Rimbaud. Je suis né en 1854 à Charleville, dans les Ardennes, près de la frontière belge. Mon père, un officier, a quitté la famille quand j'avais six ans, et ma mère nous a élevés avec une grande sévérité. [image: ${cm('Arthur Rimbaud 1866 fond C Gide.jpg')} | Moi à douze ans, le jour de ma première communion | 8] Au collège, j'étais un élève brillant : je remportais presque tous les prix, et j'écrivais déjà des vers en latin. En 1870, un jeune professeur, Georges Izambard, m'a prêté des livres et m'a fait lire les poètes de mon temps. [image: ${cm('Charleville Musée Rimbaud.jpg')} | Le Vieux Moulin de Charleville, au bord de la Meuse : c'est aujourd'hui le musée Rimbaud | 8] Cette année-là, la guerre a éclaté entre la France et la Prusse. Je me suis enfui plusieurs fois de chez moi, à pied, sur les routes. Sur un cahier, j'ai recopié mes premiers grands poèmes, comme Le Dormeur du val : un jeune soldat semble dormir dans l'herbe, au soleil… [image: ${cm('Rimbaud-Carjat-02.jpg')} | Mon portrait par le photographe Étienne Carjat, à Paris, en octobre de l'année 1871 | 8] En 1871, j'ai envoyé mes poèmes au poète Paul Verlaine. Il m'a répondu : « Venez, chère grande âme, on vous appelle, on vous attend. » Je suis parti pour Paris avec mon poème Le Bateau ivre. [image: ${cm('Henri Fantin-Latour - The Corner of the Table, 1872.jpg')} | Un coin de table, peint par Henri Fantin-Latour : Verlaine et moi sommes assis à gauche | 8] Avec Verlaine, j'ai voyagé en Belgique et à Londres. Puis nous nous sommes violemment disputés, et nous nous sommes séparés. [image: ${cm('Rimbaud & Verlaine by Félix Régamey.jpg')} | Verlaine et moi dans une rue de Londres, dessinés par Félix Régamey | 8] En 1873, j'ai publié Une saison en enfer : c'est le seul livre que j'ai fait imprimer moi-même. J'ai aussi écrit les Illuminations, des poèmes en prose. Et puis, vers vingt ans, j'ai cessé d'écrire. [image: ${cm("Rimbaud's Saison en Enfer 1873.jpg")} | La couverture d'Une saison en enfer, imprimé à Bruxelles | 8] J'ai parcouru l'Europe, puis je suis parti en Afrique. À Harar, en Éthiopie, je suis devenu commerçant : je vendais du café, des peaux et des tissus. Pendant ce temps, à Paris, Verlaine faisait connaître mes poèmes. [image: ${cm('Autoportrait de Rimbaud à Harar en 1883.jpg')} | Je me suis photographié moi-même à Harar, pour l'envoyer à ma famille | 8] Malade, je suis rentré en France, et je suis mort à Marseille en 1891, à trente-sept ans. Mes poèmes, écrits avant mes vingt ans, ont changé la poésie. Verlaine m'avait surnommé « l'homme aux semelles de vent ». [retour | 5]`,
+    questions: [
+      { q: 'Dans quelle ville Arthur Rimbaud est-il né ?', r: 'à Charleville, dans les Ardennes', f: ['à Paris', 'à Marseille'], e: 'Il est né à Charleville en 1854 ; le musée Rimbaud s\'y trouve aujourd\'hui.' },
+      { q: 'Quel poète a invité Rimbaud à venir à Paris ?', r: 'Paul Verlaine', f: ['Victor Hugo', 'Charles Baudelaire'], e: 'Verlaine lui a répondu : « Venez, chère grande âme, on vous appelle, on vous attend. »' },
+      { q: 'Quel est le seul livre que Rimbaud a fait imprimer lui-même ?', r: 'Une saison en enfer', f: ['Les Fleurs du mal', 'Alcools'], e: 'Il l\'a fait imprimer à Bruxelles en 1873.' },
+      { q: 'À quel âge Rimbaud a-t-il cessé d\'écrire des poèmes ?', r: 'vers vingt ans', f: ['vers quarante ans', 'vers soixante ans'], e: 'Toute son œuvre a été écrite avant ses vingt ans.' },
+      { q: 'Où Rimbaud a-t-il vécu comme commerçant ?', r: 'à Harar, en Éthiopie', f: ['à Londres', 'à Bruxelles'], e: 'Il y vendait du café, des peaux et des tissus.' },
     ],
     cours: [0],
   },
