@@ -1,5 +1,5 @@
 /* ============================================================
-   MNEMOTEXTES v12 — feuille de style
+   MNEMOTEXTES v15 — feuille de style
    Reprend l'interface de Mnemart (ambiance de base « Salon Renoir » : beige / bronze),
    bandeau fixe en haut, mosaïque floutée à l'accueil, grille de jeu en deux colonnes.
    ============================================================ */
@@ -1503,3 +1503,21 @@ body.to-ouvert { overflow:hidden; }
 /* v11 : au théâtre, la petite introduction est à part, au-dessus de la scène */
 .tx-intro-scene { margin:0 auto 14px; max-width:58em; padding:8px 14px; border:1px dashed rgba(255,255,255,.35); border-radius:8px; color:#d8cfb8; font-size:clamp(.95rem,1.25vw,1.12rem); line-height:1.45; text-align:justify; }
 .tx-intro-tit { display:inline-block; margin-right:6px; padding:1px 8px; border-radius:10px; background:rgba(255,224,102,.16); color:#ffe066; font:700 .78em Arial,sans-serif; font-style:normal; letter-spacing:.03em; text-transform:uppercase; }
+
+/* ===== MNEMOTEXTES v15 (12 déc. 2026) : la mise en page de Stéphane ===== */
+/* les poèmes, à tous les niveaux : chaque vers centré (le numéro reste à gauche) */
+.tx-lecture.tx-poeme .tx-lignes, .tx-lecture.tx-tv .tx-lignes { width:100%; }
+.tx-lecture.tx-poeme .tx-c, .tx-lecture.tx-tv .tx-c { text-align:center; padding-right:1.5em; }
+.tx-lecture.tx-poeme .tx-lignes.tx-2col .tx-c { padding-right:.6em; }
+/* le théâtre en vers : le nom du personnage seul, centré, en petites capitales ; les didascalies centrées */
+.tx-numerote.tx-tv .txl-vers .tx-c { padding-left:0; }
+.tx-tv .txl-nom { margin-top:.35em; }
+.tx-tv .txl-nom .tx-c { font-variant:small-caps; font-weight:700; letter-spacing:.04em; color:#ffe9a8; font-size:.92em; }
+.tx-tv .txl-nom .tx-perso { font-variant:small-caps; text-transform:lowercase; }
+.tx-tv .txl-nom .tx-perso::first-letter { text-transform:uppercase; }
+.tx-tv .txl-didv .tx-c { font-style:italic; color:#d8cfb8; font-size:.9em; }
+/* 6e – 5e et 4e – 3e : un ascenseur pour descendre dans les textes longs, au lieu de les comprimer */
+.tx-lignes.tx-defile { overflow-y:auto; overflow-x:hidden; padding-right:.6em; scrollbar-width:thin; scrollbar-color:#c9a45c rgba(255,255,255,.08); }
+.tx-lignes.tx-defile::-webkit-scrollbar { width:10px; }
+.tx-lignes.tx-defile::-webkit-scrollbar-thumb { background:#c9a45c; border-radius:5px; }
+.tx-lignes.tx-defile::-webkit-scrollbar-track { background:rgba(255,255,255,.08); border-radius:5px; }

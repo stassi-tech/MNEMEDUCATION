@@ -1,4 +1,4 @@
-/* MNEMOTEXTES v13 — app.js (assemblé) */
+/* MNEMOTEXTES v15 — app.js (assemblé) */
 /* ============================================================
    MNEMOTEXTES — programme de l'application
    Lire, écrire et dire des textes, du CE1 à la 3e (8 déc. 2026, projet de Stéphane).
@@ -46,8 +46,13 @@
    v13 : textes plus longs (environ 20, 30, 40 et 50 lignes du CE à la 3e), questions dans l'ordre forme → narrateur →
          sens → procédés d'écriture, deux colonnes et lettres de 15 px au moins pour les longs textes, 8 nouveaux diaporamas
          d'écrivains, quiz de culture du niveau et quiz de culture cumulatif.
+   v14 : deux questions en double retirées (L'Odyssée : « à qui s'adresse le poète ? » ; Chanson d'automne : la comparaison
+         avec la feuille morte).
+   v15 : la mise en page de Stéphane : théâtre en vers comme dans les éditions (Le Cid, Ruy Blas, Cyrano : le nom du
+         personnage seul, un vers par ligne, centré et numéroté) ; poèmes centrés à tous les niveaux ; en 6e – 5e et
+         4e – 3e, des lettres de taille confortable et un ascenseur pour descendre dans les textes longs.
 */
-const APP_VERSION = 'v13';
+const APP_VERSION = 'v15';
 
 
 const $ = (id) => document.getElementById(id);
@@ -3028,7 +3033,7 @@ const PROCEDES = {
   /* ---------- 6e – 5e : deux ou trois procédés ---------- */
   "L'Odyssée (le début)": [
     ['« le divin Odysseus », « le Père des hommes et des Dieux » : comment appelle-t-on ces expressions qui accompagnent un nom ?', 'des épithètes', ['des onomatopées', 'des didascalies'], 'Homère accompagne souvent un nom d\'une expression qui le caractérise : ce sont des <strong>épithètes</strong> (on dit « épithètes homériques »). Elles reviennent comme des formules et aidaient les poètes à réciter.'],
-    ['« Dis-moi une partie de ces choses, Déesse, fille de Zeus » : à qui le poète s\'adresse-t-il ?', 'à la Muse, la déesse qui inspire les poètes', ['à Athéna, pour qu\'elle sauve Ulysse', 'à Pénélope'], 'Le poète demande à la Muse de lui raconter l\'histoire : c\'est une <strong>invocation</strong>, au début des épopées.'],
+    ['« Et Poseidaôn était allé… Et le Dieu y était allé… Et comme il se réjouissait… Et le Père des hommes… » : pourquoi tant de phrases commencent-elles par « Et » ?', 'pour enchaîner les actions comme un conteur qui récite', ['parce que le traducteur a fait des fautes', 'pour poser des questions'], 'La <strong>répétition</strong> de « Et » en tête de phrase vient des récits anciens, qu\'on récitait à voix haute : elle relie les actions les unes aux autres et donne au texte un rythme de chant.'],
   ],
   cyclope: [
     ['« je le tournais, comme un constructeur de nefs troue le bois avec une tarière » : à quoi Ulysse compare-t-il son geste ?', 'au travail d\'un charpentier de bateaux', ['à un forgeron', 'à un berger'], 'C\'est une <strong>comparaison</strong> longue et précise, typique de l\'épopée. Elle fait voir le geste : l\'épieu tourne dans l\'œil comme un outil qui perce le bois.'],
@@ -3048,7 +3053,6 @@ const PROCEDES = {
     ['« Comme à cette fleur la vieillesse / Fera ternir votre beauté » : que compare le poète ?', 'la jeune fille et la rose', ['le matin et le soir', 'la nature et le soleil'], 'La <strong>comparaison</strong> annonce que la beauté de la jeune fille passera aussi vite que celle de la rose : il faut profiter de sa jeunesse.'],
   ],
   "Chanson d'automne": [
-    ['« Pareil à la / Feuille morte » : à quoi le poète se compare-t-il ?', 'à une feuille morte emportée par le vent', ['à un violon', 'à l\'automne'], '« Pareil à » introduit une <strong>comparaison</strong>. Le poète se sent faible, emporté « deçà, delà », sans pouvoir résister.'],
     ['« Les sanglots longs / Des violons / De l\'automne » : que désignent ces violons ?', 'le vent d\'automne qui gémit', ['un orchestre qui joue', 'des oiseaux'], 'Le vent qui siffle est appelé « violons » et ses plaintes « sanglots » : c\'est une <strong>métaphore</strong>. On entend aussi les sons « on » répétés (longs, violons, monotone) : c\'est une <strong>assonance</strong>, la musique de la tristesse.'],
   ],
   "L'Avare (acte IV, scène 7)": [
@@ -3117,8 +3121,8 @@ const PROCEDES = {
   ],
   cid: [
     ['« va, cours, vole, et nous venge » : comment les verbes sont-ils rangés ?', 'du plus lent au plus rapide (une gradation)', ['dans le désordre', 'du plus rapide au plus lent'], 'Aller, courir, voler : chaque verbe va plus vite que le précédent. Cette <strong>gradation</strong> montre l\'urgence de la vengeance.'],
-    ['« L\'un m\'anime le cœur, l\'autre retient mon bras » : que montre ce vers ?', 'le dilemme de Rodrigue, partagé entre l\'honneur et l\'amour', ['que Rodrigue est blessé', 'que Rodrigue a deux ennemis'], 'Les deux moitiés du vers s\'opposent : c\'est une <strong>antithèse</strong>. Rodrigue doit choisir entre son père et Chimène : c\'est un <strong>dilemme</strong> tragique.'],
-    ['« Ô Dieu, l\'étrange peine ! » revient dans les stances. Quel est l\'effet de ce refrain ?', 'il fait entendre la plainte de Rodrigue', ['il fait rire', 'il annonce une bonne nouvelle'], 'Ce vers revient comme un <strong>refrain</strong> : c\'est une <strong>exclamation</strong> de douleur, qui rythme le monologue de Rodrigue.'],
+    ['« Meurs ou tue. » : pourquoi cette phrase est-elle si courte ?', 'pour donner un ordre brutal, sans autre choix possible', ['parce que Don Diègue est fatigué', 'parce que la rime l\'oblige'], 'Deux verbes à l\'impératif, deux <strong>contraires</strong> (mourir / tuer) et rien d\'autre : cette phrase très brève est un ordre sans appel. Elle montre qu\'il n\'y a pas d\'autre issue que le combat.'],
+    ['« Ce n\'est que dans le sang qu\'on lave un tel outrage » : quelle image reconnais-tu ?', 'une métaphore : l\'outrage est une tache que seul le sang peut laver', ['une comparaison avec « comme »', 'une onomatopée'], 'L\'offense est vue comme une <strong>tache</strong> qu\'il faut <strong>laver</strong>, et seul le sang le peut : c\'est une <strong>métaphore</strong>. Elle dit, en une image, que seul un duel peut réparer l\'honneur.'],
   ],
   ruyblas: [
     ['« Ô ministres intègres ! / Conseillers vertueux ! » Ruy Blas pense-t-il vraiment que les ministres sont honnêtes ?', 'non : il dit le contraire de ce qu\'il pense', ['oui, il les admire', 'il ne sait pas'], 'Ruy Blas dit « intègres » et « vertueux » pour des voleurs : c\'est une <strong>antiphrase</strong>, une forme d\'<strong>ironie</strong>. Elle rend sa colère plus cinglante.'],
@@ -3175,6 +3179,31 @@ function lxQuestionnaire(T, genre, niv) {
   const nb = Math.max(PROCEDES_NB[niv] || 1, figDeja.length);
   const P = [...figDeja, ...miens].slice(0, nb);
   return [lxQuestionForme(T, genre), ...narr, ...sousGenre, ...sens, ...P];
+}
+/* ============================================================
+   MNEMOTEXTES v15 — LA MISE EN PAGE DE STÉPHANE (fiches Word, 12 déc. 2026)
+   Le théâtre en vers se présente comme dans les éditions : le nom du personnage seul sur sa ligne, puis un vers par
+   ligne, centré, avec son numéro. Le Cid vient tel quel de la fiche Word de Stéphane (scène 5) ; Ruy Blas et Cyrano
+   sont mis dans la même présentation (le signe « / » de l'ancienne présentation devient un retour à la ligne).
+   ============================================================ */
+const MEP_TEXTES = {
+  cid: "<em>Scène V</em>\n<em>Don Diègue, Don Rodrigue</em>\nDON DIÈGUE.\nRodrigue, as-tu du cœur ?\nDON RODRIGUE.\nTout autre que mon père\nL'éprouverait sur l'heure.\nDON DIÈGUE.\nAgréable colère !\nDigne ressentiment à ma douleur bien doux !\nJe reconnais mon sang à ce noble courroux ;\nMa jeunesse revit en cette ardeur si prompte.\nViens, mon fils, viens, mon sang, viens réparer ma honte ;\nViens me venger.\nDON RODRIGUE.\nDe quoi ?\nDON DIÈGUE.\nD'un affront si cruel,\nQu'à l'honneur de tous deux il porte un coup mortel :\nD'un soufflet. L'insolent en eût perdu la vie ;\nMais mon âge a trompé ma généreuse envie :\nEt ce fer que mon bras ne peut plus soutenir,\nJe le remets au tien pour venger et punir.\nVa contre un arrogant éprouver ton courage :\nCe n'est que dans le sang qu'on lave un tel outrage ;\nMeurs ou tue. Au surplus, pour ne te point flatter,\nJe te donne à combattre un homme à redouter :\nJe l'ai vu, tout couvert de sang et de poussière,\nPorter partout l'effroi dans une armée entière.\nJ'ai vu par sa valeur cent escadrons rompus ;\nEt pour t'en dire encor quelque chose de plus,\nPlus que brave soldat, plus que grand capitaine,\nC'est…\nDON RODRIGUE.\nDe grâce, achevez.\nDON DIÈGUE.\nLe père de Chimène.\nDON RODRIGUE.\nLe…\nDON DIÈGUE.\nNe réplique point, je connais ton amour ;\nMais qui peut vivre infâme est indigne du jour.\nPlus l'offenseur est cher, et plus grande est l'offense.\nEnfin tu sais l'affront, et tu tiens la vengeance :\nJe ne te dis plus rien. Venge-moi, venge-toi ;\nMontre-toi digne fils d'un père tel que moi.\nAccablé des malheurs où le destin me range,\nJe vais les déplorer : va, cours, vole, et nous venge.",
+};
+const MEP_VERS = ['ruyblas', 'cyrano'];
+/* « NOM. — vers 1 / vers 2 » → « NOM. », puis un vers par ligne */
+function lxEnVers(texte) {
+  return texte.split('\n').flatMap((l) => {
+    const m = l.match(/^([A-ZÀÂÉÈÊÎÔÛÇ' .-]+?)(,\s*<em>.*?<\/em>)?\.\s(—\s|(?=<em>))(.*)$/);   /* comme LX_REPLIQUE (t-lire6.js, chargé après) */
+    if (!m) return [l];
+    const out = [`${m[1].trim()}.`];
+    if (m[2]) out.push(`<em>${m[2].replace(/^,\s*/, '').replace(/<\/?em>/g, '')}</em>`);
+    return [...out, ...m[4].split(' / ').map((v) => v.trim())];
+  }).join('\n');
+}
+function lxMiseEnPage(T) {
+  if (MEP_TEXTES[T.id]) return { ...T, texte: MEP_TEXTES[T.id] };
+  if (MEP_VERS.includes(T.id)) return { ...T, texte: lxEnVers(T.texte) };
+  return T;
 }
 /* ============================================================
    MNEMOTEXTES v6 — LE CORPUS : uniquement des textes d'auteurs, dans le domaine public (demande de Stéphane, 8 déc. 2026)
@@ -4087,7 +4116,7 @@ function lxGenreQuestions(Q) {
 
 /* LECTURES : les textes de chaque pavé, prêts à l'emploi */
 const LECTURES = Object.fromEntries(Object.entries(CORPUS).map(([niv, G]) => [niv,
-  Object.fromEntries(Object.entries(G).map(([g, L]) => [g, L.map((E) => lxResout(E, niv)).filter(Boolean).map(lxAllonge)
+  Object.fromEntries(Object.entries(G).map(([g, L]) => [g, L.map((E) => lxResout(E, niv)).filter(Boolean).map(lxAllonge).map(lxMiseEnPage)
     .map((T) => ({ ...T, q: lxQuestionnaire(T, g, niv) }))]))]));   /* v7 : la première question porte sur le narrateur */
 /* ============================================================
    MNEMOTEXTES v6 — LIRE UN TEXTE COMME AU COLLÈGE (demande de Stéphane, 8 déc. 2026)
@@ -4114,6 +4143,14 @@ function lxChoisit(niv, genre, quoi = 'lu') {
 /* ---------- la largeur d'une ligne (en signes), selon la classe ---------- */
 const LX_LARGEUR = { ce: 50, cm: 58, 65: 64, 43: 64 };
 /* une réplique : « NOM. — texte », « NOM, <em>didascalie</em>. — texte » ou « NOM. <em>(didascalie)</em> texte » */
+/* v15 : le théâtre en vers à la manière des éditions : « DON DIÈGUE. » seul sur sa ligne, puis un vers par ligne */
+const LX_NOM = /^([A-ZÀÂÉÈÊÎÔÛÇŒ' .-]+)\.$/;
+const lxTheatreVers = (T) => !!T.theatre && T.texte.split('\n').some((l) => LX_NOM.test(l.trim()));
+const lxEmSeul = (l) => /^<em>[^<]*<\/em>$/.test(l.trim());
+/* v15 : en 6e – 5e et en 4e – 3e, les textes longs ne sont plus comprimés : des lettres d'une taille confortable, et un
+   ascenseur pour descendre dans le texte */
+const lxDefile = (niv) => (niv === '65' || niv === '43') && window.innerWidth >= 700;
+const LX_TAILLE_DEFILE = 22;
 const LX_REPLIQUE = /^([A-ZÀÂÉÈÊÎÔÛÇ' .-]+?)(,\s*<em>.*?<\/em>)?\.\s(—\s|(?=<em>))(.*)$/;
 
 /* couper un morceau de texte (avec ses balises <em>, <strong>) en lignes d'au plus W signes visibles */
@@ -4140,6 +4177,15 @@ function lxLignes(T, niv) {
   if (T._lignes && T._lignesW === W) return T._lignes;
   const ajoute = (html, type, fin = true) => out.push({ html, type, fin });   /* fin : dernière ligne d'un paragraphe (non justifiée) */
   let avantScene = !!T.theatre;   /* v11 : au théâtre, ce qui précède la première réplique est une petite introduction, à part */
+  if (lxTheatreVers(T)) {   /* v15 */
+    T.texte.split('\n').forEach((l) => {
+      if (!l.trim()) { if (!avantScene) ajoute('', 'blanc'); return; }
+      if (LX_NOM.test(l.trim())) { avantScene = false; ajoute(`<span class="tx-perso">${l.trim().slice(0, -1)}</span>`, 'nom'); return; }
+      if (lxEmSeul(l)) { ajoute(l, 'didv'); return; }
+      if (avantScene) { ajoute(l, 'intro'); return; }
+      ajoute(l, 'vers');
+    });
+  } else
   T.texte.split('\n').forEach((l) => {
     if (!l.trim()) { if (!avantScene) ajoute('', 'blanc'); return; }
     if (T.theatre) {
@@ -4164,7 +4210,7 @@ function lxLignes(T, niv) {
     const P = lxCoupe(l, W, 3); P.forEach((x, i) => ajoute(x, i ? 'par' : 'alinea', i === P.length - 1));
   });
   let n = 0;
-  out.forEach((L) => { if (L.type !== 'blanc' && L.type !== 'intro') { n += 1; L.n = n; } L.plain = lxSansBalises(L.html); });
+  out.forEach((L) => { if (!['blanc', 'intro', 'nom', 'didv'].includes(L.type)) { n += 1; L.n = n; } L.plain = lxSansBalises(L.html); });
   T._lignes = out; T._lignesW = W;
   return out;
 }
@@ -4203,6 +4249,12 @@ function lxChoisitLargeur(T, niv) {
       if (f2 > best.f * 1.15) best = { W, f: f2, cols: 2 };
     }
   }
+  if (lxDefile(niv)) {   /* v15 : une seule colonne, des lettres de 22 px, des lignes qui remplissent la largeur ; on fait défiler */
+    T._cols = 1;
+    const ok = C.filter((c) => c.cols === 1 && c.fw >= LX_TAILLE_DEFILE * 1.1);   /* un peu de marge : l'ascenseur prend de la place */
+    best = ok.length ? ok.reduce((x, y) => (y.W > x.W ? y : x)) : C.filter((c) => c.cols === 1).reduce((x, y) => (y.fw > x.fw ? y : x));
+    T._W = best.W; T._lignes = null; return;
+  }
   if (best.f < 15.5 && C.length > 1) {   /* trop long pour l'écran : des lettres de 15 px au moins, et le moins de hauteur possible */
     const ok = C.filter((c) => c.fw >= 16);
     if (ok.length) best = ok.reduce((x, y) => (y.h < x.h - 0.01 ? y : x));
@@ -4236,8 +4288,8 @@ function lxBloc(T, niv) {
   const intro = L0.filter((x) => x.type === 'intro').map((x) => x.html).join(' ');
   const L = L0.filter((x) => x.type !== 'intro');
   const lignes = L.map((x) => (x.type === 'blanc' ? '<div class="tx-l txl-blanc"></div>'
-    : `<div class="tx-l txl-${x.type}${x.fin ? '' : ' txl-just'}"><span class="tx-n${x.n % 5 ? '' : ' tx-n5'}">${x.n}</span><span class="tx-c">${x.html}</span></div>`)).join('');
-  const genre = T.theatre ? ' tx-theatre' : T.vers ? ' tx-poeme' : '';
+    : `<div class="tx-l txl-${x.type}${x.fin ? '' : ' txl-just'}"><span class="tx-n${x.n % 5 ? '' : ' tx-n5'}">${x.n || ''}</span><span class="tx-c">${x.html}</span></div>`)).join('');
+  const genre = lxTheatreVers(T) ? ' tx-theatre tx-tv' : T.theatre ? ' tx-theatre' : T.vers ? ' tx-poeme' : '';
   return `<div class="tx-texte tx-lecture tx-numerote${genre}"><p class="tx-titre">${T.titre}</p>${intro ? `<div class="tx-intro-scene"><span class="tx-intro-tit">Avant la scène</span> ${intro}</div>` : ''}<div class="tx-lignes${T._cols === 2 ? ' tx-2col' : ''}">${lignes}</div>${pied}</div>`;
 }
 
@@ -4245,6 +4297,11 @@ function lxBloc(T, niv) {
 function lxVoix(T) {
   if (T.bd) return T.cases.map((c, i) => `Case ${i + 1}. ${lxSansBalises(c).replace(/ \/ /g, ' ')}`).join(' ');
   const fin = (s) => (/[.!?:;…»,]$/.test(s.trim()) ? s : `${s},`);
+  if (lxTheatreVers(T)) {   /* v15 : seulement les vers : ni les noms, ni les didascalies, ni l'introduction */
+    let dedans = false;
+    return T.texte.split('\n').filter((l) => { if (LX_NOM.test(l.trim())) { dedans = true; return false; } return dedans && l.trim() && !lxEmSeul(l); })
+      .map((l) => lxSansBalises(l.replace(/<em>[\s\S]*?<\/em>/g, ' ')).trim()).filter(Boolean).join(' ');
+  }
   if (T.theatre) {   /* v11 : la voix ne lit que les répliques : ni les noms des personnages, ni les didascalies, ni l'introduction */
     return T.texte.split('\n').map((l) => l.match(LX_REPLIQUE)).filter(Boolean)
       .map((m) => fin(lxSansBalises(m[4].replace(/<em>[\s\S]*?<\/em>/g, ' ')).replace(/ \/ /g, ' ').replace(/\s+/g, ' ').trim()))
@@ -4354,6 +4411,19 @@ function lxAjuste() {
   /* la hauteur libre jusqu'en bas de l'écran (sur un téléphone, on ne s'occupe que de la largeur) */
   const petit = window.innerWidth < 700;
   const haut = petit ? 1e6 : Math.max(320, window.innerHeight - (el.getBoundingClientRect().top + window.scrollY) - 152);
+  /* v15 : 6e – 5e et 4e – 3e : taille fixe (au plus 22 px, moins si une ligne ne tient pas en largeur) et un ascenseur */
+  el.classList.remove('tx-defile'); el.style.maxHeight = '';
+  if (lxDefile(currentGame?.niv)) {
+    el.classList.add('tx-mesure', 'tx-defile'); el.style.maxHeight = `${Math.round(haut)}px`;   /* on mesure avec l'ascenseur en place */
+    let f = LX_TAILLE_DEFILE; el.style.fontSize = `${f}px`;
+    while (f > 13 && el.scrollWidth > el.clientWidth + 1) { f -= 0.5; el.style.fontSize = `${f}px`; }
+    el.classList.remove('tx-mesure');
+    /* une ligne justifiée qui passerait quand même à la ligne : un demi-pixel de moins, jusqu'à ce qu'aucune ne se replie */
+    const replie = () => [...el.querySelectorAll('.tx-c')].some((c) => c.getBoundingClientRect().height > f * 1.42 * 1.5);
+    for (let k = 0; k < 6 && replie(); k += 1) { f -= 0.5; el.style.fontSize = `${f}px`; }
+    if (el.scrollHeight <= haut + 4) { el.classList.remove('tx-defile'); el.style.maxHeight = ''; }
+    return;
+  }
   let a = petit ? 10 : 15, b = 56;   /* v13 : jamais plus petit que 15 px ; un long texte descend plus bas, et la page défile */
   el.classList.add('tx-mesure');   /* pendant la mesure, aucune ligne ne doit passer à la ligne */
   for (let k = 0; k < 9; k += 1) {
