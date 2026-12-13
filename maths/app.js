@@ -1,4 +1,4 @@
-/* MNEMOMATHS v46 — app.js (assemblé) */
+/* MNEMOMATHS v47 — app.js (assemblé) */
 /* ============================================================
    MNEMOMATHS — programme de l'application
    Les mathématiques à travers la mémoire, du CE1 à la 3e.
@@ -63,8 +63,9 @@
    v44 : « Le métier d'architecte » devient un prolongement : une case noire comme les savants, avec « Répondre au questionnaire » (ce n'est plus un exercice numéroté) ; question « De quel solide l'architecte s'est-il inspiré ? » ; nouvelles photos (Parthénon, trulli, maisons-cubes de Rotterdam à la place de la Grande Arche), la coupole de Florence de Brunelleschi ; le quiz de culture s'appelle « savants, métiers, œuvres d'art… » et reprend aussi les questions des prolongements
    v45 : nouveau prolongement en géométrie CE, après « Se repérer sur un quadrillage » : « La bataille navale : un jeu de repérage » (histoire et règles, puis à l'eau / touché / coulé sur une grille) ; sur les boutons de l'accueil, en petit : combien de fois l'exercice a été fait et la moyenne (avec un compte)
    v46 : nouveau prolongement en grandeurs et mesures CE, avant le film sur Huygens : « Lire l'heure avant les horloges » (cadran solaire, clepsydre, bougie graduée, sablier ; photos Wikimedia Commons, un cadran solaire dessiné dont on lit l'heure d'après l'ombre, une bougie qui fond)
+   v47 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
-const APP_VERSION = 'v46';
+const APP_VERSION = 'v47';
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
    v6 : les exercices et les quiz de cours du 6e – 5e (relatifs, calcul littéral, π, statistiques, probabilités, symétrie centrale…).

@@ -1272,3 +1272,10 @@ body.to-ouvert { overflow:hidden; }
 .home-stat.moyen { background:#fff1c2; color:#6b4e00; }
 .home-stat.faible { background:#ffe0db; color:#8a1f12; }
 .home-savant .home-stat { margin:4px 0 0; }
+
+/* v47 : sur tablette (portrait), le tableau noir prend seulement la hauteur de ce qu'il contient,
+   pour que la zone de réponse et la calculette restent visibles sans faire défiler (le téléphone ne change pas) */
+@media (min-width:600px) and (max-width:900px) {
+  .sentence-card { min-height:0; padding-top:22px; }
+  .artwork-card.sentence-card { min-height:0; }
+}

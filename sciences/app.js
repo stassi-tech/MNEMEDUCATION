@@ -1,4 +1,4 @@
-/* MNEMOSCIENCES v41 — app.js (assemblé) */
+/* MNEMOSCIENCES v42 — app.js (assemblé) */
 /* ============================================================
    MNEMOSCIENCES — programme de l'application
    Les sciences à travers la mémoire, du CE1 à la 3e.
@@ -58,8 +58,9 @@
    v39 : pour les conversions, le même tableau à remplir à la place de la calculette ; la voix dit les unités en entier (« de décimètre à mètre », listes d'unités), et « 22 × 100 » n'est plus lu « fois 10 puissance 0 » (les puissances 10<sup>4</sup> sont dites « 10 puissance 4 »).
    v40 : le quiz de culture s'appelle « Quiz de culture : savants, métiers, œuvres d'art… »
    v41 : sur les boutons de l'accueil, en petit : combien de fois l'exercice a été fait et la moyenne (avec un compte)
+   v42 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
-const APP_VERSION = 'v41';
+const APP_VERSION = 'v42';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
