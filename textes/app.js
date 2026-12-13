@@ -1,4 +1,4 @@
-/* MNEMOTEXTES v21 — app.js (assemblé) */
+/* MNEMOTEXTES v22 — app.js (assemblé) */
 /* ============================================================
    MNEMOTEXTES — programme de l'application
    Lire, écrire et dire des textes, du CE1 à la 3e (8 déc. 2026, projet de Stéphane).
@@ -62,8 +62,10 @@
          une petite vignette sur tablette et disparaît sur téléphone, pour laisser la place au texte.
    v21 : dans les diaporamas des écrivains, tous les titres d'œuvres sont en italique (texte défilant, légendes des images,
          présentation dans la liste, questions et réponses).
+   v22 : quiz de culture (et questions de diaporama reprises dans le quiz de cours) : si la question ne nomme pas
+         l'écrivain, son nom est mis devant (« Colette : comment appelait-elle sa mère ? ») ; titres en italique.
 */
-const APP_VERSION = 'v21';
+const APP_VERSION = 'v22';
 
 
 const $ = (id) => document.getElementById(id);
@@ -6688,9 +6690,22 @@ function diapoEntreeParcours(sav) {
     });
     /* les questions « à retenir » rejoignent le quiz de cours de la partie */
     const cours = QUIZ[`${L[k].classes[0]}-${s.partie}`];
-    if (cours && s.cours) s.cours.forEach((i) => { if (QUIZ[cle][i]) cours.push(QUIZ[cle][i]); });
+    if (cours && s.cours) s.cours.forEach((i) => { if (QUIZ[cle][i]) cours.push(diapoAvecNom(s, QUIZ[cle][i])); });
   });
 })();
+/* 13 déc. 2026 (Stéphane) : dans le quiz de culture (et le quiz de cours), les questions viennent de plusieurs films :
+   « son livre », « il »… ne disent plus de qui on parle. Si la question ne nomme pas le savant, on met son nom devant. */
+function diapoAvecNom(s, x) {
+  const nom = String((s && s.nom) || '').replace(/ \(.*\)$/, '');
+  const plat = (t) => String(t || '').replace(/<[^>]+>/g, '').replace(/\*/g, '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const mots = plat(nom).split(/[\s'’-]+/).filter((m) => m.length >= 4 && !['madame', 'monsieur', 'saint', 'sainte'].includes(m));
+  if (!x || !mots.length || mots.some((m) => plat(x.q).includes(m))) return x;
+  const petit = /^(?:Qu['’]|L['’]|D['’]|(?:Dans|Quel|Quelle|Quels|Quelles|Qui|Que|Quoi|Où|Comment|Pourquoi|Combien|À|Au|Aux|En|De|Du|Des|Le|La|Les|Un|Une|Pour|Avec|Sur|Par|Lequel|Laquelle|Lesquels|Lesquelles|Selon|Après|Avant|Pendant|Chez|Contre|Il|Elle|Son|Sa|Ses|Ce|Cet|Cette|Ces|Est-ce|Parmi|Grâce|Quand|Lors|Lorsque|Si|On|Chaque|Tout|Toute|Tous|Toutes|Plus|Comme|Entre|Vers|Depuis)(?=[\s,'’]))/;
+  const q = petit.test(x.q) ? x.q.charAt(0).toLowerCase() + x.q.slice(1) : x.q;
+  return { ...x, q: `${nom} : ${q}`, v: x.v ? `${nom} : ${x.v}` : x.v };
+}
+/* MNEMOTEXTES : les questions d'un écrivain, titres en italique et nom de l'écrivain si besoin */
+function diapoQuestions(x) { return x.questions.map((q) => diapoAvecNom(x, { ...q, q: txEm(q.q), e: txEm(q.e) })); }
 /* 3 déc. 2026 (idée de Stéphane) : le QUIZ DE CULTURE. Après le quiz de cours de chaque page (un niveau, un domaine),
    un quiz qui reprend les questions de tous les films de la page : les savants et leurs réalisations. Il vient en
    « Quiz 2 », après le quiz de cours, et seulement s'il y a au moins deux films sur la page. */
@@ -6712,7 +6727,7 @@ function diapoEntreeParcours(sav) {
       const ajoute = [];
       if (sav.length + prol.length >= 2) {
         const cle = `cult-${C.id}-${partie}`;
-        QUIZ[cle] = [...sav.flatMap((x) => x.questions), ...prol.flatMap((e) => QUIZ[e.quizCulture])];
+        QUIZ[cle] = [...sav.flatMap((x) => diapoQuestions(x)), ...prol.flatMap((e) => QUIZ[e.quizCulture])];
         NOTION_QUIZ[cle] = 'Culture : les écrivains';
         const n = Math.min(12, QUIZ[cle].length);
         ajoute.push({
@@ -6724,7 +6739,7 @@ function diapoEntreeParcours(sav) {
       if (avant.length && sav.length) {
         const tous = [...avant, ...sav];
         const cle = `cumul-${C.id}-${partie}`;
-        QUIZ[cle] = tous.flatMap((x) => x.questions);
+        QUIZ[cle] = tous.flatMap((x) => diapoQuestions(x));
         NOTION_QUIZ[cle] = 'Culture : tous les écrivains';
         const n = Math.min(15, QUIZ[cle].length);
         ajoute.push({
