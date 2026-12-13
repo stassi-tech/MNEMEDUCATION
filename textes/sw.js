@@ -1,4 +1,4 @@
-/* MNEMOTEXTES — service worker (v23)
+/* MNEMOTEXTES — service worker (v23, republiée le 13 déc. 22 h 25)
    Pourquoi ce fichier : sans lui, le navigateur va chercher l'application sur internet à chaque ouverture.
    Avec lui, il en garde une copie sur l'appareil (la « réserve ») et s'en sert quand il n'y a pas de réseau.
    Règle :
