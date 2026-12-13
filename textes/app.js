@@ -1,4 +1,4 @@
-/* MNEMOTEXTES v18 — app.js (assemblé) */
+/* MNEMOTEXTES v19 — app.js (assemblé) */
 /* ============================================================
    MNEMOTEXTES — programme de l'application
    Lire, écrire et dire des textes, du CE1 à la 3e (8 déc. 2026, projet de Stéphane).
@@ -57,8 +57,9 @@
          sans ponctuation (enjambement) ni avant un rejet (Le Dormeur du val : « des haillons / D'argent », « fière, / Luit : »).
    v18 : L'Odyssée (6e – 5e) dans la traduction de Victor Bérard (1924), plus claire que celle de Leconte de Lisle ;
          les questions, les procédés et les bilans suivent le nouveau texte.
+   v19 : sur tablette en hauteur (largeur ≤ 900 px), le texte occupe toute la largeur du tableau (il était dans une colonne étroite).
 */
-const APP_VERSION = 'v18';
+const APP_VERSION = 'v19';
 
 
 const $ = (id) => document.getElementById(id);
@@ -4301,6 +4302,7 @@ function lxChoisitLargeur(T, niv) {
   if (T.bd) return;
   const card = document.getElementById('nat-sentence-card');
   const larg = lxTel() ? window.innerWidth - 30   /* v16 : téléphone (le tableau prend presque toute la largeur) */
+    : window.innerWidth <= 900 ? window.innerWidth - 32 - 60   /* v19 : tablette en hauteur : la marge passe sous le tableau, qui prend toute la largeur */
     : (card && card.offsetWidth > 300 ? card.offsetWidth : Math.min(window.innerWidth - 40, 1510) - 390) - 60;
   const intro = T.theatre ? lxSansBalises(T.texte.split('\n').filter((l) => l.trim() && !LX_REPLIQUE.test(l)).slice(0, 1).join(' ')) : '';
   const haut = Math.max(320, window.innerHeight - 345 - (intro ? Math.ceil((intro.length * 9) / larg) * 26 + 30 : 0));
