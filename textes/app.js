@@ -1,4 +1,4 @@
-/* MNEMOTEXTES v19 — app.js (assemblé) */
+/* MNEMOTEXTES v20 — app.js (assemblé) */
 /* ============================================================
    MNEMOTEXTES — programme de l'application
    Lire, écrire et dire des textes, du CE1 à la 3e (8 déc. 2026, projet de Stéphane).
@@ -58,8 +58,10 @@
    v18 : L'Odyssée (6e – 5e) dans la traduction de Victor Bérard (1924), plus claire que celle de Leconte de Lisle ;
          les questions, les procédés et les bilans suivent le nouveau texte.
    v19 : sur tablette en hauteur (largeur ≤ 900 px), le texte occupe toute la largeur du tableau (il était dans une colonne étroite).
+   v20 : sur tablette et téléphone (largeur ≤ 900 px), la question et les réponses sont AU-DESSUS du texte ; l'image devient
+         une petite vignette sur tablette et disparaît sur téléphone, pour laisser la place au texte.
 */
-const APP_VERSION = 'v19';
+const APP_VERSION = 'v20';
 
 
 const $ = (id) => document.getElementById(id);
@@ -4305,7 +4307,7 @@ function lxChoisitLargeur(T, niv) {
     : window.innerWidth <= 900 ? window.innerWidth - 32 - 60   /* v19 : tablette en hauteur : la marge passe sous le tableau, qui prend toute la largeur */
     : (card && card.offsetWidth > 300 ? card.offsetWidth : Math.min(window.innerWidth - 40, 1510) - 390) - 60;
   const intro = T.theatre ? lxSansBalises(T.texte.split('\n').filter((l) => l.trim() && !LX_REPLIQUE.test(l)).slice(0, 1).join(' ')) : '';
-  const haut = Math.max(320, window.innerHeight - 345 - (intro ? Math.ceil((intro.length * 9) / larg) * 26 + 30 : 0));
+  const haut = Math.max(320, window.innerHeight - (window.innerWidth <= 900 ? 150 : 345) - (intro ? Math.ceil((intro.length * 9) / larg) * 26 + 30 : 0));
   const ctx = document.createElement('canvas').getContext('2d');
   ctx.font = '100px Georgia, "Times New Roman", serif';
   let best = null;
@@ -4527,7 +4529,9 @@ function lxAjuste() {
   card.classList.add('tx-plein');
   /* la hauteur libre jusqu'en bas de l'écran (sur un téléphone, on ne s'occupe que de la largeur) */
   const petit = window.innerWidth < 700;
-  const haut = petit ? 1e6 : Math.max(320, window.innerHeight - (el.getBoundingClientRect().top + window.scrollY) - 152);
+  /* v20 : sur tablette (≤ 900 px), la question est au-dessus : le texte se lit en faisant défiler la page, il peut prendre tout l'écran */
+  const haut = petit ? 1e6 : window.innerWidth <= 900 ? Math.max(320, window.innerHeight - 150)
+    : Math.max(320, window.innerHeight - (el.getBoundingClientRect().top + window.scrollY) - 152);
   /* v15 : 6e – 5e et 4e – 3e : taille fixe (au plus 22 px, moins si une ligne ne tient pas en largeur) et un ascenseur */
   el.classList.remove('tx-defile'); el.style.maxHeight = '';
   if (lxDefile(currentGame?.niv) || petit) {
@@ -4814,6 +4818,7 @@ function showQuestion() {
   /* v6 : la question de lecture est dans la marge, au-dessus des réponses ; le tableau ne montre que le texte */
   $('nat-instruction').classList.toggle('tx-marge-q', !!q.marge);
   if (q.marge) $('nat-instruction').innerHTML = presenteTableau(nbspFr(q.marge));
+  $('nat-quiz-grid').classList.toggle('tx-jeu', !!(q.ajuste || q.marge));   /* v20 : sur tablette et téléphone, la question passe au-dessus du texte */
   if (q.ajuste || q.marge) requestAnimationFrame(lxAjuste); else $('nat-sentence-card').classList.remove('tx-plein');
   /* 3 déc. 2026 : la voix lit aussi la question elle-même, dès qu'elle s'affiche (la dictée de mots a déjà sa propre voix,
      et le test de rapidité reste silencieux) ; si le son est coupé, elle se tait. */
