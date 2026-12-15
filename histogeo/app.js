@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v8';
+const APP_VERSION = 'v9';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -3528,6 +3528,360 @@ function touchesCalculatrice(h, neg) {
 const DIAPO_INTRO = 'Les grands personnages de l\'histoire racontent leur vie, en images.';
 const lisibleParLaVoix = (t) => (typeof voixHisto === 'function' ? voixHisto(t) : t);   /* « Henri IV » → « Henri quatre », « XVIe siècle »… */
 const SAVANTS = [
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Vercingétorix",
+  "dates": "vers 80 – 46 av. J.-C.",
+  "domaine": "Histoire",
+  "voix": "homme",
+  "id": "vercingetorix",
+  "partie": "histoire",
+  "apres": "ce-rome",
+  "titre": "Vercingétorix, le chef gaulois",
+  "retenir": "Chef des Gaulois, il a résisté à Jules César, puis il a été vaincu à Alésia.",
+  "texte": "Je m'appelle Vercingétorix. J'étais un Gaulois, du peuple des Arvernes, dans le Massif central. Il y a plus de deux mille ans, la Gaule était partagée entre de nombreux peuples. Un général romain, Jules César, voulait conquérir toute la Gaule. J'ai réuni beaucoup de peuples gaulois pour lutter ensemble contre lui. Ils m'ont choisi comme chef. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Plateau_de_Gergovie_au_soleil_couchant.jpg?width=1280 | Le plateau de Gergovie, aujourd'hui | enchaîné 10] Près de chez moi, à Gergovie, j'ai battu l'armée de César. C'était une grande victoire. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Mus%C3%A9oParc_Al%C3%A9sia.jpg?width=1280 | Les fortifications romaines reconstruites à Alésia | enchaîné 10] Ensuite, je me suis enfermé avec mes guerriers dans la ville d'Alésia, sur une colline. César a fait construire des murs et des fossés tout autour. Nous n'avions plus rien à manger. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Lionel_Royer_-_Vercingetorix_Throwing_down_His_Weapons_at_the_feet_of_Julius_Caesar.jpg?width=1280 | Vercingétorix jette ses armes aux pieds de César, peint par Lionel Royer | enchaîné 10] Pour sauver mes hommes, je me suis rendu. J'ai jeté mes armes aux pieds de César. Il m'a emmené prisonnier à Rome, et je ne suis jamais revenu. Après Alésia, la Gaule est devenue romaine. Les Gaulois ont appris le latin et ont construit des villes à la romaine. [retour | 5]",
+  "questions": [
+   {
+    "q": "Contre qui Vercingétorix a-t-il combattu ?",
+    "r": "Jules César et les Romains",
+    "f": [
+     "les Francs",
+     "les Anglais"
+    ],
+    "e": "Contre <strong>Jules César</strong>, le général romain."
+   },
+   {
+    "q": "Où Vercingétorix a-t-il été vaincu ?",
+    "r": "à Alésia",
+    "f": [
+     "à Gergovie",
+     "à Paris"
+    ],
+    "e": "À <strong>Alésia</strong>. À Gergovie, il avait gagné."
+   },
+   {
+    "q": "Que s'est-il passé pour la Gaule après Alésia ?",
+    "r": "elle est devenue romaine",
+    "f": [
+     "elle est devenue anglaise",
+     "elle a disparu sous la mer"
+    ],
+    "e": "La Gaule est devenue <strong>romaine</strong>."
+   },
+   {
+    "q": "Où se trouve la grande statue de Vercingétorix ?",
+    "r": "sur le site d'Alésia",
+    "f": [
+     "à Rome",
+     "à Versailles"
+    ],
+    "e": "Sur le site d'<strong>Alésia</strong>, en Bourgogne."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ],
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Alise-Sainte-Reine_statue_Vercingetorix_par_Millet_large.jpg?width=1280",
+   "leg": "La statue de Vercingétorix, sur le site d'Alésia"
+  }
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Charlemagne",
+  "dates": "742 – 814",
+  "domaine": "Histoire",
+  "voix": "homme",
+  "id": "charlemagne",
+  "partie": "histoire",
+  "apres": "ce-royaume",
+  "titre": "Charlemagne, l'empereur à la barbe fleurie",
+  "retenir": "Roi des Francs devenu empereur en l'an 800, il a ouvert des écoles dans les monastères.",
+  "texte": "Je m'appelle Charles. On m'appelle Charlemagne, ce qui veut dire Charles le Grand. Je suis devenu roi des Francs il y a plus de mille deux cents ans. J'ai passé ma vie à cheval, avec mon armée. J'ai conquis de nombreux pays : mon royaume est devenu immense. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Raphael-_Coronation_of_Charlemagne_2.jpg?width=1280 | Le pape couronne Charlemagne, peint par Raphaël | enchaîné 10] Le jour de Noël de l'an 800, à Rome, le pape m'a posé une couronne sur la tête. Je suis devenu empereur. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Het_Karolus-monogram.jpg?width=1280 | Ma signature : les lettres de mon nom, Karolus, en forme de croix | enchaîné 10] Je savais lire, mais j'avais du mal à écrire. Je signais avec les lettres de mon nom, en latin, rangées en forme de croix. Je voulais que les enfants apprennent à lire et à écrire. J'ai demandé aux moines d'ouvrir des écoles dans les monastères. Les moines ont aussi recopié des livres à la main, très lentement. [image: https://commons.wikimedia.org/wiki/Special:FilePath/D%C3%B4me_baroque%2C_cath%C3%A9drale%2C_Aix-la-Chapelle%2C_Allemagne.jpg?width=1280 | La cathédrale d'Aix-la-Chapelle, qui garde ma chapelle | enchaîné 10] Mon palais était à Aix-la-Chapelle, aujourd'hui en Allemagne. J'y ai fait construire une très belle chapelle. C'est là que je repose. [retour | 5]",
+  "questions": [
+   {
+    "q": "Que veut dire le nom Charlemagne ?",
+    "r": "Charles le Grand",
+    "f": [
+     "Charles le Petit",
+     "Charles le Chauve"
+    ],
+    "e": "<strong>Charles le Grand</strong>."
+   },
+   {
+    "q": "En quelle année Charlemagne est-il devenu empereur ?",
+    "r": "en l'an 800",
+    "f": [
+     "en 1789",
+     "en 1515"
+    ],
+    "e": "Le jour de Noël de l'an <strong>800</strong>, à Rome."
+   },
+   {
+    "q": "Qui ouvrait des écoles, à la demande de Charlemagne ?",
+    "r": "les moines",
+    "f": [
+     "les chevaliers",
+     "les marchands"
+    ],
+    "e": "Les <strong>moines</strong>, dans les monastères."
+   },
+   {
+    "q": "Où était le palais de Charlemagne ?",
+    "r": "à Aix-la-Chapelle",
+    "f": [
+     "à Versailles",
+     "à Rome"
+    ],
+    "e": "À <strong>Aix-la-Chapelle</strong>, aujourd'hui en Allemagne."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ],
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Albrecht_D%C3%BCrer_-_Emperor_Charlemagne_-_WGA06998.jpg?width=1280",
+   "leg": "Charlemagne, imaginé par le peintre Albrecht Dürer, bien après sa mort"
+  }
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Jeanne d'Arc",
+  "dates": "1412 – 1431",
+  "domaine": "Histoire",
+  "voix": "femme",
+  "id": "jeannedarc",
+  "partie": "histoire",
+  "apres": "ce-royaume",
+  "titre": "Jeanne d'Arc, la jeune fille qui a aidé le roi",
+  "retenir": "Pendant la guerre de Cent Ans, elle a délivré Orléans en 1429 et fait sacrer le roi Charles VII à Reims.",
+  "texte": "Je m'appelle Jeanne. Je suis née dans un village de Lorraine, Domrémy. J'étais une fille de paysans et je gardais les moutons. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Domr%C3%A9my-la-Pucelle_%2888%29_Maison_natale_de_Jeanne_d%27Arc_03.jpg?width=1280 | Ma maison natale, à Domrémy | enchaîné 10] À cette époque, les Anglais et les Français se faisaient la guerre depuis très longtemps : on l'appelle la guerre de Cent Ans. Les Anglais occupaient une grande partie du royaume. J'ai entendu des voix. Elles me disaient d'aller aider le roi de France. Je n'avais que dix-sept ans. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Aerial_image_of_Ch%C3%A2teau_de_Chinon_%28view_from_the_south%29.jpg?width=1280 | Le château de Chinon, où j'ai rencontré le roi | enchaîné 10] Je suis allée voir le roi Charles VII au château de Chinon. Il m'a fait confiance et m'a donné une armée. J'ai porté une armure, comme un chevalier. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Orl%C3%A9ans_-_f%C3%AAtes_johanniques_2018%2C_d%C3%A9fil%C3%A9_%2841%29.jpg?width=1280 | Les fêtes de Jeanne d'Arc, chaque année à Orléans | enchaîné 10] En 1429, j'ai délivré la ville d'Orléans, assiégée par les Anglais. Chaque année, Orléans fait encore une fête pour s'en souvenir. Puis j'ai emmené le roi à Reims, où il a été sacré. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Place_du_Vieux-March%C3%A9%2C_Rouen.jpg?width=1280 | La place du Vieux-Marché, à Rouen | enchaîné 10] L'année suivante, les ennemis m'ont fait prisonnière. Les Anglais m'ont jugée et m'ont fait mourir sur un bûcher, à Rouen, en 1431. J'avais dix-neuf ans. [retour | 5]",
+  "questions": [
+   {
+    "q": "Contre qui Jeanne d'Arc a-t-elle combattu ?",
+    "r": "les Anglais",
+    "f": [
+     "les Romains",
+     "les Gaulois"
+    ],
+    "e": "Contre les <strong>Anglais</strong>, pendant la guerre de Cent Ans."
+   },
+   {
+    "q": "Quelle ville Jeanne d'Arc a-t-elle délivrée en 1429 ?",
+    "r": "Orléans",
+    "f": [
+     "Rouen",
+     "Marseille"
+    ],
+    "e": "La ville d'<strong>Orléans</strong>."
+   },
+   {
+    "q": "Dans quelle ville le roi Charles VII a-t-il été sacré ?",
+    "r": "Reims",
+    "f": [
+     "Paris",
+     "Chinon"
+    ],
+    "e": "À <strong>Reims</strong>, comme les rois avant lui."
+   },
+   {
+    "q": "Où Jeanne d'Arc est-elle née ?",
+    "r": "à Domrémy, en Lorraine",
+    "f": [
+     "à Paris",
+     "à Orléans"
+    ],
+    "e": "À <strong>Domrémy</strong>, un village de Lorraine."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ],
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ingres_coronation_charles_vii.jpg?width=1280",
+   "leg": "Jeanne d'Arc au sacre de Charles VII, peinte par Ingres"
+  }
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Louis XIV",
+  "dates": "1638 – 1715",
+  "domaine": "Histoire",
+  "voix": "homme",
+  "id": "louis14",
+  "partie": "histoire",
+  "apres": "ce-royaume",
+  "titre": "Louis XIV, le Roi-Soleil",
+  "retenir": "Roi pendant soixante-douze ans, il a gouverné seul et a fait construire le château de Versailles.",
+  "texte": "Je m'appelle Louis. Je suis devenu roi de France quand j'avais quatre ans ! Ma mère et un ministre ont gouverné pour moi jusqu'à ce que je sois grand. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Charles_Le_Brun_-_Le_Roi_gouverne_par_lui-m%C3%AAme%2C_1661_-_Google_Art_Project.jpg?width=1280 | Le roi gouverne par lui-même, peint par Charles Le Brun | enchaîné 10] À vingt-deux ans, j'ai décidé de gouverner seul. C'est moi qui prenais toutes les décisions. J'avais choisi le Soleil comme emblème : on m'appelle le Roi-Soleil. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Vue_a%C3%A9rienne_des_jardins_du_ch%C3%A2teau_de_Versailles.jpg?width=1280 | Le château et les jardins de Versailles, vus du ciel | enchaîné 10] J'ai fait construire le château de Versailles, près de Paris, avec d'immenses jardins et des fontaines. Des milliers d'ouvriers y ont travaillé pendant des années. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Chateau_Versailles_Galerie_des_Glaces.jpg?width=1280 | La galerie des Glaces, à Versailles | enchaîné 10] Les nobles vivaient avec moi à Versailles : c'était la cour. Il y avait des fêtes, des ballets, des pièces de théâtre de Molière et de la musique de Lully. J'ai aussi fait beaucoup de guerres. J'ai régné soixante-douze ans : c'est le plus long règne de toute l'histoire de France. Je suis mort à Versailles en 1715. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quel château Louis XIV a-t-il fait construire ?",
+    "r": "Versailles",
+    "f": [
+     "Chambord",
+     "Chinon"
+    ],
+    "e": "Le château de <strong>Versailles</strong>."
+   },
+   {
+    "q": "Comment appelle-t-on Louis XIV ?",
+    "r": "le Roi-Soleil",
+    "f": [
+     "le Roi-Lune",
+     "le Roi justicier"
+    ],
+    "e": "Le <strong>Roi-Soleil</strong>, car il avait choisi le Soleil comme emblème."
+   },
+   {
+    "q": "À quel âge Louis XIV est-il devenu roi ?",
+    "r": "à quatre ans",
+    "f": [
+     "à quarante ans",
+     "à vingt ans"
+    ],
+    "e": "À <strong>quatre ans</strong> : d'autres ont gouverné pour lui au début."
+   },
+   {
+    "q": "Comment s'appelle la grande salle de miroirs de Versailles ?",
+    "r": "la galerie des Glaces",
+    "f": [
+     "la salle des Fêtes",
+     "la Sainte-Chapelle"
+    ],
+    "e": "La <strong>galerie des Glaces</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ],
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Portrait_of_Louis_XIV_of_France_in_Coronation_Robes_%28by_Hyacinthe_Rigaud%29_-_Louvre_Museum.jpg?width=1280",
+   "leg": "Louis XIV, peint par Hyacinthe Rigaud"
+  }
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Jules Ferry",
+  "dates": "1832 – 1893",
+  "domaine": "Histoire",
+  "voix": "homme",
+  "id": "ferry",
+  "partie": "histoire",
+  "apres": "ce-temps",
+  "titre": "Jules Ferry et l'école pour tous",
+  "retenir": "Ministre, il a rendu l'école gratuite, obligatoire et laïque, dans les années 1881 et 1882.",
+  "texte": "Je m'appelle Jules Ferry. Je suis né dans les Vosges, il y a presque deux cents ans. J'ai été avocat, puis homme politique. À mon époque, beaucoup d'enfants n'allaient pas à l'école. Ils travaillaient aux champs ou à l'usine. Beaucoup ne savaient ni lire ni écrire. Je suis devenu ministre de l'Instruction publique. J'ai fait voter des lois très importantes pour les enfants. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Ecole_%28une_salle_de_classe_au_travail%2C_16-10-12%29_-_btv1b6921817r.jpg?width=1280 | Une salle de classe en 1912 | enchaîné 10] En 1881, l'école publique est devenue gratuite : les parents n'avaient plus rien à payer. En 1882, elle est devenue obligatoire pour tous les enfants, filles et garçons, de six à treize ans. Elle est aussi devenue laïque : on n'y enseigne aucune religion. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Salle_de_classe_ancienne_%C3%A9cole_communale_-_Montrol-S%C3%A9nard.JPG?width=1280 | Une ancienne salle de classe, avec ses pupitres | enchaîné 10] Dans chaque village, on a construit une école. Les élèves écrivaient à la plume, avec de l'encre, sur des pupitres en bois. Les maîtres et les maîtresses étaient formés dans des écoles spéciales. Aujourd'hui, beaucoup d'écoles portent mon nom. Regarde si c'est le cas de la tienne ! [retour | 5]",
+  "questions": [
+   {
+    "q": "Qu'a fait Jules Ferry pour l'école ?",
+    "r": "il l'a rendue gratuite, obligatoire et laïque",
+    "f": [
+     "il l'a fermée le samedi",
+     "il a inventé les vacances"
+    ],
+    "e": "Il a rendu l'école <strong>gratuite, obligatoire et laïque</strong>."
+   },
+   {
+    "q": "Avant les lois de Jules Ferry, que faisaient beaucoup d'enfants ?",
+    "r": "ils travaillaient aux champs ou à l'usine",
+    "f": [
+     "ils allaient tous à l'école",
+     "ils partaient en voyage"
+    ],
+    "e": "Beaucoup <strong>travaillaient</strong> au lieu d'aller à l'école."
+   },
+   {
+    "q": "Avec quoi écrivaient les élèves d'autrefois ?",
+    "r": "une plume et de l'encre",
+    "f": [
+     "un ordinateur",
+     "un feutre"
+    ],
+    "e": "Avec une <strong>plume</strong> trempée dans l'<strong>encre</strong>."
+   },
+   {
+    "q": "Que veut dire « école laïque » ?",
+    "r": "on n'y enseigne aucune religion",
+    "f": [
+     "on y apprend le latin",
+     "elle est payante"
+    ],
+    "e": "Une école <strong>laïque</strong> n'enseigne aucune religion : elle accueille tout le monde."
+   }
+  ],
+  "cours": [
+   0,
+   2
+  ],
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/JulesFerryBonnat.jpg?width=1280",
+   "leg": "Jules Ferry, peint par Léon Bonnat"
+  }
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Marco Polo",
+  "dates": "1254 – 1324",
+  "domaine": "Géographie",
+  "voix": "homme",
+  "id": "marcopolo",
+  "partie": "geo",
+  "apres": "ce-peuplee",
+  "titre": "Marco Polo, le voyage jusqu'en Chine",
+  "retenir": "Marchand de Venise, il a voyagé jusqu'en Chine et a raconté son voyage dans le Livre des merveilles.",
+  "texte": "Je m'appelle Marco Polo. Je suis né à Venise, en Italie, une ville construite sur l'eau, avec des canaux à la place des rues. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Panorama_of_Canal_Grande_and_Ponte_di_Rialto%2C_Venice_-_September_2017.jpg?width=1280 | Le Grand Canal de Venise, aujourd'hui | enchaîné 10] Mon père et mon oncle étaient marchands. Quand j'avais dix-sept ans, ils m'ont emmené avec eux vers l'Asie, très loin à l'est. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Caravane_sur_la_Route_de_la_soie_-_Atlas_catalan.jpg?width=1280 | Une caravane sur la route de la soie, dans une carte de l'Atlas catalan | enchaîné 10] Nous avons voyagé pendant plus de trois ans, à cheval et à dos de chameau. Nous avons traversé des montagnes et des déserts. On appelle ce chemin la route de la soie. [image: https://commons.wikimedia.org/wiki/Special:FilePath/YuanEmperorAlbumKhubilaiPortrait.jpg?width=1280 | Kubilaï Khan, l'empereur des Mongols et de la Chine | enchaîné 10] Nous sommes arrivés en Chine, chez le grand empereur Kubilaï Khan. Il m'a gardé à son service pendant dix-sept ans. J'ai découvert le papier-monnaie, des villes immenses et des marchés pleins d'épices et de soie. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Le_livre_des_merveilles_de_Marco_Polo-pepper.jpg?width=1280 | La récolte du poivre, dans le Livre des merveilles | enchaîné 10] Quand je suis rentré à Venise, j'ai raconté mon voyage. Ce récit est devenu un livre, le Livre des merveilles. Pendant des siècles, les Européens l'ont lu pour connaître l'Asie. [retour | 5]",
+  "questions": [
+   {
+    "q": "Dans quelle ville Marco Polo est-il né ?",
+    "r": "Venise",
+    "f": [
+     "Paris",
+     "Pékin"
+    ],
+    "e": "À <strong>Venise</strong>, une ville construite sur l'eau."
+   },
+   {
+    "q": "Jusqu'où Marco Polo a-t-il voyagé ?",
+    "r": "jusqu'en Chine",
+    "f": [
+     "jusqu'en Amérique",
+     "jusqu'au pôle Nord"
+    ],
+    "e": "Jusqu'en <strong>Chine</strong>, en Asie."
+   },
+   {
+    "q": "Comment s'appelle le livre de Marco Polo ?",
+    "r": "le Livre des merveilles",
+    "f": [
+     "le Livre de la jungle",
+     "le Code civil"
+    ],
+    "e": "Le <strong>Livre des merveilles</strong>."
+   },
+   {
+    "q": "Comment s'appelle le chemin entre l'Europe et la Chine ?",
+    "r": "la route de la soie",
+    "f": [
+     "la route du sel",
+     "la route des vacances"
+    ],
+    "e": "La <strong>route de la soie</strong>."
+   }
+  ],
+  "cours": [
+   1,
+   2
+  ],
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Marco_Polo_Mosaic_from_Palazzo_Tursi.jpg?width=1280",
+   "leg": "Marco Polo, sur une mosaïque de Gênes"
+  }
+ },
  {
   "niveau": "CM1 – CM2",
   "nom": "Clovis",

@@ -13,3 +13,9 @@
 # napoleon | | Napoléon Bonaparte
 # schoelcher | | Victor Schœlcher
 # degaulle | | Charles de Gaulle
+# vercingetorix | | Vercingétorix
+# charlemagne | | Charlemagne
+# jeannedarc | | Jeanne d'Arc
+# louis14 | | Louis XIV
+# ferry | | Jules Ferry
+# marcopolo | | Marco Polo

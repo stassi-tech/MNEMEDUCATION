@@ -117,7 +117,7 @@
 <iframe id="coulisse" title="Application ouverte en coulisse" aria-hidden="true"></iframe>
 <script>
 'use strict';
-const VERSION_ATELIER = 'v2';
+const VERSION_ATELIER = 'v3';
 const APPS = [
   { id: 'gram', nom: 'MNEMOGRAM' }, { id: 'ortho', nom: 'MNEMORTHO' }, { id: 'textes', nom: 'MNEMOTEXTES' },
   { id: 'maths', nom: 'MNEMOMATHS' }, { id: 'sciences', nom: 'MNEMOSCIENCES' }, { id: 'histogeo', nom: 'MNEMOHISTOGEO' },
@@ -284,6 +284,8 @@ function dessineEditeur() {
     h += `<label class="champ">Image${o && !egal(doc, docO) ? ' <span class="badge b-mod">changée</span>' : ''}</label>
       <div class="apercu" id="apercu">${doc && doc[0] ? `<img id="apercu-img" alt="" /><div class="leg">${esc(net(doc[1] || ''))}</div><div style="font-size:.7rem;opacity:.6;margin-top:4px">${esc(doc[0])}</div>` : '<em style="opacity:.7">Pas d\'image</em>'}</div>
       ${doc && doc[0] ? `<label class="champ">Légende de l'image</label><input class="texte" id="e-leg" value="${esc(doc[1] || '')}" />` : ''}
+      <label class="champ">Adresse d'une image de Wikimedia Commons <small>(colle l'adresse de sa page, ou de l'image elle-même)</small></label>
+      <div class="rangee" style="margin-top:4px"><input class="texte" id="e-lien" placeholder="https://commons.wikimedia.org/wiki/File:…" style="flex:1;min-width:220px" /><button type="button" id="b-lien">Utiliser cette image</button></div>
       <div class="rangee"><button type="button" id="b-commons">🔍 Chercher une image sur Commons</button><button type="button" id="b-local">📁 Une image de mon ordinateur</button>${doc && doc[0] && f !== 'texte' ? '<button type="button" id="b-sansimg" class="danger">Retirer l\'image</button>' : ''}</div>`;
   } else if (f === 'tuple') {
     h += '<p style="font-size:.82rem;color:#6f675d;margin-top:12px">Ces questions-là (questions sur un texte) n\'ont pas d\'image à elles : l\'image est celle du texte, que l\'on change dans « Image du texte ». On peut les corriger ou les supprimer ; pour en ajouter une, demande-le-moi.</p>';
@@ -306,6 +308,15 @@ function dessineEditeur() {
   if ($('e-leg')) $('e-leg').addEventListener('input', () => { const val = valeurs(); if (f === 'texte') change('leg', $('e-leg').value); else change('doc', [val.doc[0], $('e-leg').value]); });
   document.querySelectorAll('.outils-texte button').forEach((b) => b.addEventListener('click', () => entoure(b.dataset.pour, b.dataset.balise)));
   $('b-commons')?.addEventListener('click', () => ouvreCommons());
+  /* v3 : l'adresse d'une image de Commons, collée directement dans l'éditeur */
+  const prendLien = () => {
+    const nom = nomDepuisLien($('e-lien').value);
+    if (!nom) { etat('Je ne reconnais pas cette adresse. Colle l\'adresse de la page de l\'image sur Commons (elle contient « File: » ou « Fichier: »).', true); return; }
+    poseImage(nom, '');
+    etat('Image ajoutée. Écris maintenant sa légende (ce que montre l\'image).'); $('e-leg')?.focus();
+  };
+  $('b-lien')?.addEventListener('click', prendLien);
+  $('e-lien')?.addEventListener('keydown', (e) => { if (e.key === 'Enter') prendLien(); });
   $('b-local')?.addEventListener('click', () => $('fichier-image').click());
   $('b-sansimg')?.addEventListener('click', () => { change('doc', null); dessineEditeur(); });
   $('b-orig')?.addEventListener('click', () => { if (confirm('Revenir à la question d\'origine ? Tes changements sur cette question seront effacés.')) { delete corr.modifs[choisie.q.cle]; enregistre(); dessineEditeur(); dessineListe(); } });
@@ -386,6 +397,16 @@ async function reduis(file) {
   c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
   return new Promise((ok) => c.toBlob(ok, file.type === 'image/png' ? 'image/png' : 'image/jpeg', 0.86));
 }
+/* v3 : retrouve le nom du fichier dans toutes les formes d'adresse de Commons */
+function nomDepuisLien(t) {
+  t = String(t || '').trim(); if (!t) return '';
+  let m = /(?:wiki\/|^)(?:File|Fichier):([^?#]+)/i.exec(t) || /Special:FilePath\/([^?#]+)/i.exec(t);
+  if (m) return decodeURIComponent(m[1]).replace(/_/g, ' ').trim();
+  m = /upload\.wikimedia\.org\/wikipedia\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/?#]+)/i.exec(t);
+  if (m) return decodeURIComponent(m[1]).replace(/_/g, ' ').trim();
+  if (!/\s*https?:/i.test(t) && /\.(jpe?g|png|gif|svg|tiff?|webp)$/i.test(t)) return t.replace(/_/g, ' ');
+  return '';
+}
 function ouvreCommons() {
   $('modal').style.display = 'flex';
   const v = valeurs();
@@ -400,9 +421,9 @@ async function chercheCommons() {
   const mot = $('m-cherche').value.trim();
   if (!mot) return;
   /* v2 : un lien de Commons collé (…/wiki/File:Nom.jpg) : on prend directement cette image */
-  const lien = /(?:wiki\/|^)(?:File|Fichier):([^?#]+)/i.exec(mot);
+  const lien = nomDepuisLien(mot);
   if (lien) {
-    const nom = decodeURIComponent(lien[1]).replace(/_/g, ' ');
+    const nom = lien;
     $('modal').style.display = 'none'; poseImage(nom, '');
     etat('Image choisie d\'après le lien. Écris sa légende (ce que montre l\'image, l\'auteur, la date).'); $('e-leg')?.focus();
     return;
