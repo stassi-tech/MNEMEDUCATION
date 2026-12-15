@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v6';
+const APP_VERSION = 'v7';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -2174,7 +2174,7 @@ function dessinePortail() {
     const avecTables = L.some(({ e }) => e.oral), avecCulture = L.some(({ e }) => e.culture);
     const titreBilan = `<p class="home-etape"><strong>Faire le bilan</strong> : toutes les notions de la partie, mélangées${avecTables ? ', et les tables à savoir par cœur' : ''}.</p>`;
     const titreQuiz = avecCulture
-      ? '<p class="home-etape"><strong>Retenir</strong> : le quiz de cours (les questions à savoir par cœur, toujours les mêmes) et le quiz de culture (savants, métiers, œuvres d\'art… de cette page).</p>'
+      ? '<p class="home-etape"><strong>Retenir</strong> : le quiz de cours (les questions à savoir par cœur, toujours les mêmes) et le quiz de culture (personnages, métiers, œuvres d\'art… de cette page).</p>'
       : '<p class="home-etape"><strong>Retenir le cours</strong> : les questions de cours à savoir par cœur. Ce sont toujours les mêmes qui reviennent.</p>';
     const titreAvenir = '<p class="home-etape"><strong>Bientôt</strong> : les exercices prévus par le programme, qui arrivent.</p>';
     document.querySelector(`[data-liste="${partie}"]`).innerHTML = titreEx + L.map(({ e, k }, idx) => {
@@ -2497,7 +2497,7 @@ function showResults() {
   const adultes = (playerProfile?.adultes || []).filter((a) => a.lien);
   const a = adultes.length ? pick(adultes) : null;
   const famille = a ? ` ${fillMessage('{Adulte} sera très {fier} de toi !', null, a)}` : '';
-  const parole = s === n ? (E ? `Un sans-faute, ${E} ! Tu es un vrai savant !${famille}` : 'Un sans-faute ! Tu es un grand sorcier des sciences !')
+  const parole = s === n ? (E ? `Un sans-faute, ${E} ! Tu es un vrai historien !${famille}` : 'Un sans-faute ! Tu es un grand sorcier de l\'histoire !')
     : content ? (E ? `Très bien, ${E} ! Encore une partie, et tu sauras tout par cœur.${famille}` : 'Très bien ! Encore une partie, et tu sauras tout par cœur.')
     : (E ? `Hum… Ce n'est pas encore ça, ${E}. Mais si tu rejoues, je suis sûr que tu feras mieux !` : 'Hum… Ce n\'est pas encore ça. Mais si tu rejoues, je suis sûr que tu feras mieux !');
   const sorciers = optSorciers(playerProfile);
@@ -3519,10 +3519,628 @@ function touchesCalculatrice(h, neg) {
   return ['7', '8', '9', '÷', '4', '5', '6', '×', '1', '2', '3', '−', '0', ',', '⌫', '+', 'C', ...(neg ? ['±'] : []), ...(h ? ['h'] : []), '='];
 }
 /* ------------------------------------------------------------
-   LES DIAPORAMAS (MNEMOHISTOGEO) — à venir : les grandes figures de l'histoire et des voyages,
-   sur le modèle des savants de MNEMOSCIENCES et des écrivains de MNEMOTEXTES. Pour l'instant, aucun.
+   LES DIAPORAMAS DES PERSONNAGES DE L'HISTOIRE (MNEMOHISTOGEO)
+   Sur le modèle des savants de MNEMOSCIENCES : le personnage raconte sa vie, à la première personne, en images
+   de Wikimedia Commons ; « apres » = l'exercice après lequel le film prend place dans le parcours.
+   Liste validée par Stéphane le 15 décembre 2026 (34 films, du CE à la 3e). Fabriqués d'abord : le CM.
+   Source : films/cm.py (le texte est assemblé par ce script, les images passent par Special:FilePath).
    ------------------------------------------------------------ */
-const SAVANTS = [];
+const DIAPO_INTRO = 'Les grands personnages de l\'histoire racontent leur vie, en images.';
+const lisibleParLaVoix = (t) => (typeof voixHisto === 'function' ? voixHisto(t) : t);   /* « Henri IV » → « Henri quatre », « XVIe siècle »… */
+const SAVANTS = [
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Clovis",
+  "dates": "vers 466 – 511",
+  "domaine": "Histoire",
+  "voix": "homme",
+  "id": "clovis",
+  "partie": "histoire",
+  "apres": "cm-moyenage",
+  "titre": "Clovis, le roi des Francs",
+  "retenir": "Roi des Francs, il a uni une grande partie de la Gaule et s'est fait baptiser à Reims.",
+  "texte": "Je m'appelle Clovis. Je suis né il y a plus de mille cinq cents ans, chez les Francs, un peuple venu des bords du Rhin. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Les_Royaumes_Francs_en_511.jpg?width=1280 | Les royaumes francs à la mort de Clovis, en 511 | enchaîné 10] À quinze ans, je suis devenu roi des Francs de Tournai, une petite partie du pays. À cette époque, l'Empire romain d'Occident venait de disparaître. La Gaule était partagée entre plusieurs peuples et plusieurs rois. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Clovis_Ier_et_le_vase_de_Soissons.jpg?width=1280 | Clovis et le vase de Soissons, dans un livre ancien | enchaîné 10] En 486, j'ai battu le dernier chef romain de la Gaule, près de Soissons. Après la bataille, mes guerriers se sont partagé le butin. Un soldat a brisé d'un coup de hache un beau vase pris dans une église : c'est l'histoire du vase de Soissons. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Ary_Scheffer_-_Bataille_de_Tolbiac_496.jpg?width=1280 | La bataille de Tolbiac, peinte par Ary Scheffer | enchaîné 10] Mon épouse, Clotilde, était chrétienne. Pendant une bataille très difficile contre les Alamans, à Tolbiac, j'ai promis de devenir chrétien si je gagnais. J'ai gagné. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Master_Of_Saint_Gilles_-_The_Baptism_of_Clovis_-_WGA14482.jpg?width=1280 | Le baptême de Clovis, peint par le Maître de Saint-Gilles vers 1500 | enchaîné 10] Alors l'évêque Remi m'a baptisé à Reims, avec trois mille de mes guerriers. Les évêques et les habitants de la Gaule, qui étaient chrétiens, m'ont soutenu. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Reims_Cathedral_%28Cath%C3%A9drale_Notre-Dame_de_Reims%29.jpg?width=1280 | La cathédrale de Reims, construite plus tard à l'endroit de mon baptême | enchaîné 10] Plus tard, beaucoup de rois de France sont venus se faire sacrer à Reims, en souvenir de mon baptême. J'ai continué mes conquêtes jusqu'aux Pyrénées. J'ai choisi Paris pour capitale et j'ai fait écrire les lois des Francs. Je suis mort à Paris, en 511. Mon royaume a été partagé entre mes quatre fils. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quel peuple Clovis gouvernait-il ?",
+    "r": "les Francs",
+    "f": [
+     "les Romains",
+     "les Gaulois"
+    ],
+    "e": "Clovis était le roi des <strong>Francs</strong>, un peuple venu des bords du Rhin."
+   },
+   {
+    "q": "Dans quelle ville Clovis a-t-il été baptisé ?",
+    "r": "Reims",
+    "f": [
+     "Paris",
+     "Rome"
+    ],
+    "e": "Clovis a été baptisé par l'évêque Remi à <strong>Reims</strong>."
+   },
+   {
+    "q": "Quelle ville Clovis a-t-il choisie pour capitale ?",
+    "r": "Paris",
+    "f": [
+     "Soissons",
+     "Tournai"
+    ],
+    "e": "Clovis a fait de <strong>Paris</strong> sa capitale."
+   },
+   {
+    "q": "Qui était l'épouse de Clovis ?",
+    "r": "Clotilde",
+    "f": [
+     "Aliénor",
+     "Jeanne"
+    ],
+    "e": "<strong>Clotilde</strong>, une princesse chrétienne."
+   },
+   {
+    "q": "Que s'est-il passé à Soissons ?",
+    "r": "un soldat a brisé un vase pris dans une église",
+    "f": [
+     "Clovis y a été couronné empereur",
+     "Clovis y est mort"
+    ],
+    "e": "C'est l'histoire du <strong>vase de Soissons</strong>, brisé pendant le partage du butin."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ],
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Clovis_-_Grandes_Chroniques_de_France_%28BNF%2C_FR_2609%29%2C_f._18r.jpeg?width=1280",
+   "leg": "Clovis dans les Grandes Chroniques de France, un manuscrit du Moyen Âge"
+  }
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Aliénor d'Aquitaine",
+  "dates": "1122 – 1204",
+  "domaine": "Histoire",
+  "voix": "femme",
+  "id": "alienor",
+  "partie": "histoire",
+  "apres": "cm-moyenage",
+  "titre": "Aliénor d'Aquitaine, deux fois reine",
+  "retenir": "Duchesse d'Aquitaine, elle a été reine de France puis reine d'Angleterre, et a protégé les poètes.",
+  "texte": "Je m'appelle Aliénor. Je suis la fille du duc d'Aquitaine. Mon père possédait une immense région du sud-ouest de la France, plus grande que le domaine du roi. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Palais_des_Comtes_de_Poitiers_1.jpg?width=1280 | Le palais des ducs d'Aquitaine, à Poitiers | enchaîné 10] J'ai grandi entre Poitiers et Bordeaux. J'ai appris à lire, ce qui était rare pour une fille. À la cour de mon père, les troubadours chantaient l'amour en langue d'oc. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Mariage_de_Louis_VII_et_Ali%C3%A9nor_d%27Aquitaine.jpg?width=1280 | Le mariage d'Aliénor et de Louis VII, dans un manuscrit | enchaîné 10] À quinze ans, j'ai hérité de l'Aquitaine. La même année, j'ai épousé le futur roi Louis VII. Je suis devenue reine de France. Je suis même partie avec lui en croisade, jusqu'à Jérusalem. Mais nous ne nous entendions pas. Au bout de quinze ans, l'Église a annulé notre mariage. J'ai repris l'Aquitaine. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Gisant_d%27Ali%C3%A9nor.jpg?width=1280 | Le gisant d'Aliénor, à l'abbaye de Fontevraud | enchaîné 10] Deux mois plus tard, j'ai épousé Henri Plantagenêt. Deux ans après, il est devenu roi d'Angleterre : j'étais reine une seconde fois. Avec l'Aquitaine, son royaume allait de l'Écosse aux Pyrénées. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Gisant_de_Richard_Coeur_de_Lion.JPG?width=1280 | Le gisant de mon fils Richard Cœur de Lion | enchaîné 10] J'ai eu dix enfants. Deux de mes fils sont devenus rois d'Angleterre : Richard Cœur de Lion, puis Jean sans Terre. Quand Richard était prisonnier en Allemagne, j'ai réuni moi-même l'argent de sa rançon. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Abbaye_de_Fontevraud_-_11.jpg?width=1280 | L'abbaye de Fontevraud, en Anjou | enchaîné 10] J'ai vécu plus de quatre-vingts ans, un âge très rare au Moyen Âge. Je repose à l'abbaye de Fontevraud, près d'Henri et de Richard. [retour | 5]",
+  "questions": [
+   {
+    "q": "De quelle région Aliénor était-elle duchesse ?",
+    "r": "l'Aquitaine",
+    "f": [
+     "la Bretagne",
+     "la Bourgogne"
+    ],
+    "e": "Aliénor était duchesse d'<strong>Aquitaine</strong>, dans le sud-ouest de la France."
+   },
+   {
+    "q": "Aliénor a été reine de deux pays. Lesquels ?",
+    "r": "la France et l'Angleterre",
+    "f": [
+     "la France et l'Espagne",
+     "l'Angleterre et l'Écosse"
+    ],
+    "e": "Reine de <strong>France</strong> avec Louis VII, puis d'<strong>Angleterre</strong> avec Henri II."
+   },
+   {
+    "q": "Lequel de ses fils est devenu roi d'Angleterre ?",
+    "r": "Richard Cœur de Lion",
+    "f": [
+     "Louis VII",
+     "Clovis"
+    ],
+    "e": "<strong>Richard Cœur de Lion</strong>, puis son frère Jean sans Terre."
+   },
+   {
+    "q": "Où Aliénor est-elle enterrée ?",
+    "r": "à l'abbaye de Fontevraud",
+    "f": [
+     "à Notre-Dame de Paris",
+     "à Londres"
+    ],
+    "e": "Son gisant est à l'<strong>abbaye de Fontevraud</strong>, en Anjou."
+   },
+   {
+    "q": "Qui chantait l'amour à la cour du duc d'Aquitaine ?",
+    "r": "les troubadours",
+    "f": [
+     "les moines",
+     "les chevaliers de la croisade"
+    ],
+    "e": "Les <strong>troubadours</strong> chantaient en langue d'oc."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ],
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ali%C3%A9nor_et_Henri_II_Cath%C3%A9drale_Saint-Pierre_de_Poitiers.jpg?width=1280",
+   "leg": "Aliénor et Henri II sur un vitrail de la cathédrale de Poitiers"
+  }
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Saint Louis",
+  "dates": "1214 – 1270",
+  "domaine": "Histoire",
+  "voix": "homme",
+  "id": "saintlouis",
+  "partie": "histoire",
+  "apres": "cm-moyenage",
+  "titre": "Saint Louis, le roi justicier",
+  "retenir": "Louis IX a voulu un royaume juste, a fait bâtir la Sainte-Chapelle et est mort en croisade.",
+  "texte": "Je m'appelle Louis. Je suis le neuvième roi de France à porter ce nom : on dit Louis IX. Je suis né en 1214. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Blanche_of_Castile_and_King_Louis_IX_of_France.jpg?width=1280 | Blanche de Castille et son fils Louis, dans une Bible du Moyen Âge | enchaîné 10] Mon père est mort quand j'avais douze ans. Ma mère, Blanche de Castille, a gouverné le royaume à ma place jusqu'à ce que je sois assez grand. Elle m'a appris la foi chrétienne et le sens de la justice. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Rouget_-_Saint_Louis_rendant_la_justice_sous_le_ch%C3%AAne_de_Vincennes.jpg?width=1280 | Saint Louis rend la justice sous le chêne de Vincennes, peint par Georges Rouget | enchaîné 10] Je voulais que chacun soit jugé avec justice, le pauvre comme le riche. L'été, je m'asseyais sous un grand chêne, dans le bois de Vincennes, et j'écoutais tous ceux qui venaient se plaindre. J'ai interdit les guerres privées entre seigneurs et j'ai fait frapper une monnaie valable dans tout le royaume. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Sainte_Chapelle_Interior_Stained_Glass.jpg?width=1280 | Les vitraux de la Sainte-Chapelle, à Paris | enchaîné 10] J'ai acheté à l'empereur de Constantinople la couronne d'épines du Christ. Pour l'abriter, j'ai fait bâtir à Paris une chapelle toute en vitraux : la Sainte-Chapelle. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Aigues-Mortes_-_Remparts_-_03.jpg?width=1280 | Les remparts d'Aigues-Mortes, le port d'où je suis parti | enchaîné 10] J'ai fait construire le port d'Aigues-Mortes, au bord de la Méditerranée. De là, je suis parti deux fois en croisade. La première fois, en Égypte, j'ai été fait prisonnier et il a fallu payer une rançon. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Rouget_-_Mort_de_saint_Louis_devant_Tunis_au_milieu_des_princes_fran%C3%A7ais_et_des_envoy%C3%A9s_de_l%27empereur_de_Constantinople_Baudoin_II_le_25_aout_1270.jpg?width=1280 | La mort de Saint Louis devant Tunis, peinte par Georges Rouget | enchaîné 10] La seconde fois, en 1270, une maladie a frappé l'armée devant Tunis. J'en suis mort. Vingt-sept ans plus tard, l'Église m'a déclaré saint : depuis, on m'appelle Saint Louis. [retour | 5]",
+  "questions": [
+   {
+    "q": "Sous quel arbre Saint Louis rendait-il la justice ?",
+    "r": "un chêne",
+    "f": [
+     "un tilleul",
+     "un olivier"
+    ],
+    "e": "Sous un <strong>chêne</strong>, dans le bois de Vincennes."
+   },
+   {
+    "q": "Quel monument Saint Louis a-t-il fait bâtir à Paris ?",
+    "r": "la Sainte-Chapelle",
+    "f": [
+     "la tour Eiffel",
+     "le château de Versailles"
+    ],
+    "e": "La <strong>Sainte-Chapelle</strong>, pour abriter la couronne d'épines."
+   },
+   {
+    "q": "Qui a gouverné quand Saint Louis était enfant ?",
+    "r": "sa mère, Blanche de Castille",
+    "f": [
+     "son oncle",
+     "le pape"
+    ],
+    "e": "Sa mère, <strong>Blanche de Castille</strong>."
+   },
+   {
+    "q": "Où Saint Louis est-il mort ?",
+    "r": "devant Tunis, pendant une croisade",
+    "f": [
+     "à Paris, dans son palais",
+     "à Jérusalem"
+    ],
+    "e": "Il est mort de maladie <strong>devant Tunis</strong>, en 1270."
+   },
+   {
+    "q": "De quel port Saint Louis est-il parti en croisade ?",
+    "r": "Aigues-Mortes",
+    "f": [
+     "Marseille",
+     "Brest"
+    ],
+    "e": "Il a fait construire le port d'<strong>Aigues-Mortes</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ],
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Saint_Louis_IX_by_El_Greco.jpg?width=1280",
+   "leg": "Saint Louis, peint par le Greco, bien après sa mort"
+  }
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "François Ier",
+  "dates": "1494 – 1547",
+  "domaine": "Histoire",
+  "voix": "homme",
+  "id": "francois1",
+  "partie": "histoire",
+  "apres": "cm-monarchie",
+  "titre": "François Ier, le roi de la Renaissance",
+  "retenir": "Roi de la Renaissance, il a accueilli Léonard de Vinci, bâti Chambord et imposé le français dans les actes officiels.",
+  "texte": "Je m'appelle François. Je suis devenu roi de France en 1515, à vingt ans : je suis François Ier. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Francis_at_Marignan.jpg?width=1280 | François Ier à la bataille de Marignan | enchaîné 10] La même année, j'ai gagné en Italie la bataille de Marignan. En Italie, j'ai découvert les palais, les tableaux et les savants de la Renaissance. J'ai voulu les mêmes merveilles en France. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Jean-Auguste-Dominique_Ingres_-_Fran%C3%A7ois_Ier_re%C3%A7oit_les_derniers_soupirs_de_L%C3%A9onard_de_Vinci_-_PDUT1165_-_Mus%C3%A9e_des_Beaux-Arts_de_la_ville_de_Paris.jpg?width=1280 | François Ier auprès de Léonard de Vinci mourant, peint par Ingres | enchaîné 10] J'ai invité le plus grand d'entre eux, Léonard de Vinci. Il est venu vivre près de mon château d'Amboise, avec La Joconde dans ses bagages. C'est pourquoi elle est aujourd'hui au Louvre. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Chambord_Castle_Northwest_facade.jpg?width=1280 | Le château de Chambord | enchaîné 10] J'ai fait bâtir le château de Chambord, avec ses quatre cents pièces et son escalier à double vis, où deux personnes montent sans jamais se croiser. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau_de_Fontainebleau_-_Galerie_Fran%C3%A7ois_Ier_%283%29.jpg?width=1280 | La galerie François Ier, au château de Fontainebleau | enchaîné 10] À Fontainebleau, des artistes italiens ont décoré pour moi une longue galerie de peintures et de sculptures. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Ordonnance_de_Villers-Cotterets_%28Titre%29.png?width=1280 | L'ordonnance de Villers-Cotterêts, de 1539 | enchaîné 10] En 1539, au château de Villers-Cotterêts, j'ai décidé que les actes de justice et les registres seraient écrits en français, et non plus en latin. Les prêtres devaient aussi noter chaque baptême : c'est le début de l'état civil. J'ai fait la guerre presque toute ma vie contre Charles Quint, l'empereur le plus puissant d'Europe. J'ai même été son prisonnier. Je suis mort en 1547, après trente-deux ans de règne. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quel grand artiste italien François Ier a-t-il invité en France ?",
+    "r": "Léonard de Vinci",
+    "f": [
+     "Michel-Ange",
+     "Raphaël"
+    ],
+    "e": "<strong>Léonard de Vinci</strong> est venu vivre près d'Amboise."
+   },
+   {
+    "q": "Quel château François Ier a-t-il fait bâtir ?",
+    "r": "Chambord",
+    "f": [
+     "Versailles",
+     "Carcassonne"
+    ],
+    "e": "<strong>Chambord</strong>, avec son escalier à double vis."
+   },
+   {
+    "q": "Quelle langue l'ordonnance de Villers-Cotterêts impose-t-elle dans les actes officiels ?",
+    "r": "le français",
+    "f": [
+     "le latin",
+     "l'italien"
+    ],
+    "e": "Le <strong>français</strong> remplace le latin dans les actes de justice."
+   },
+   {
+    "q": "Quelle bataille François Ier a-t-il gagnée en 1515 ?",
+    "r": "Marignan",
+    "f": [
+     "Tolbiac",
+     "Austerlitz"
+    ],
+    "e": "La bataille de <strong>Marignan</strong>, en Italie."
+   },
+   {
+    "q": "Contre quel empereur François Ier a-t-il fait la guerre ?",
+    "r": "Charles Quint",
+    "f": [
+     "Napoléon",
+     "Charlemagne"
+    ],
+    "e": "<strong>Charles Quint</strong>, l'empereur le plus puissant d'Europe."
+   }
+  ],
+  "cours": [
+   0,
+   2
+  ],
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Fran%C3%A7ois_Ier_Louvre.jpg?width=1280",
+   "leg": "François Ier, peint par Jean Clouet, musée du Louvre"
+  }
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Henri IV",
+  "dates": "1553 – 1610",
+  "domaine": "Histoire",
+  "voix": "homme",
+  "id": "henri4",
+  "partie": "histoire",
+  "apres": "cm-monarchie",
+  "titre": "Henri IV, le roi de la paix",
+  "retenir": "Roi protestant devenu catholique, il a mis fin aux guerres de Religion par l'édit de Nantes, en 1598.",
+  "texte": "Je m'appelle Henri. Je suis né à Pau, au pied des Pyrénées, en 1553. Ma mère était reine de Navarre, un petit royaume, et protestante. Dans ma jeunesse, les catholiques et les protestants de France se faisaient la guerre : ce sont les guerres de Religion. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Fran%C3%A7ois_Dubois_-_Le_massacre_de_la_Saint-Barth%C3%A9lemy_-_729_-DUBOIS_num4000_nr.jpg?width=1280 | Le massacre de la Saint-Barthélemy, peint par François Dubois, un protestant qui y a échappé | enchaîné 10] En 1572, j'ai épousé à Paris Marguerite, la sœur du roi, qui était catholique. Ce mariage devait apporter la paix. Mais quelques jours plus tard, des milliers de protestants ont été tués : c'est le massacre de la Saint-Barthélemy. J'ai échappé à la mort. En 1589, le roi est mort sans enfant. C'était à moi de devenir roi de France. Mais beaucoup de catholiques refusaient un roi protestant. Après des années de guerre, j'ai choisi de devenir catholique. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Entr%C3%A9e_de_Henri_IV_%C3%A0_Paris_de_G%C3%A9rard_Fran%C3%A7ois_mus%C3%A9e_des_Beaux-Arts_de_Chartres_Eure-et-Loir_France.jpg?width=1280 | L'entrée d'Henri IV dans Paris en 1594, peinte par François Gérard | enchaîné 10] En 1594, Paris m'a enfin ouvert ses portes. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Edit_de_Nantes_Avril_1598.jpg?width=1280 | L'édit de Nantes, signé en 1598 | enchaîné 10] En 1598, j'ai signé l'édit de Nantes. Il permettait aux protestants de prier selon leur foi dans certains lieux, et leur donnait les mêmes droits que les catholiques. Les guerres de Religion étaient finies. Avec mon ministre Sully, j'ai fait reconstruire les routes et les ponts, et j'ai aidé les paysans à mieux cultiver. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Statue_of_Henri_IV%2C_Pont_Neuf%2C_Paris_April_2017_001.jpg?width=1280 | Ma statue sur le Pont-Neuf, à Paris | enchaîné 10] J'ai fait terminer le Pont-Neuf, à Paris. En 1610, un homme qui refusait la paix avec les protestants m'a frappé d'un coup de couteau, dans une rue de Paris. Je suis mort ce jour-là. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quel texte Henri IV a-t-il signé en 1598 ?",
+    "r": "l'édit de Nantes",
+    "f": [
+     "la Déclaration des droits de l'homme",
+     "le Code civil"
+    ],
+    "e": "L'<strong>édit de Nantes</strong>, qui donne des droits aux protestants."
+   },
+   {
+    "q": "Entre qui étaient les guerres de Religion ?",
+    "r": "les catholiques et les protestants",
+    "f": [
+     "les Français et les Anglais",
+     "les nobles et les paysans"
+    ],
+    "e": "Entre <strong>catholiques et protestants</strong>."
+   },
+   {
+    "q": "Dans quelle ville Henri IV est-il né ?",
+    "r": "Pau",
+    "f": [
+     "Paris",
+     "Nantes"
+    ],
+    "e": "À <strong>Pau</strong>, au pied des Pyrénées."
+   },
+   {
+    "q": "Comment s'appelle le massacre de protestants de 1572 ?",
+    "r": "la Saint-Barthélemy",
+    "f": [
+     "la Saint-Louis",
+     "la Saint-Jean"
+    ],
+    "e": "Le massacre de la <strong>Saint-Barthélemy</strong>."
+   },
+   {
+    "q": "Qui était le ministre d'Henri IV ?",
+    "r": "Sully",
+    "f": [
+     "Colbert",
+     "Richelieu"
+    ],
+    "e": "<strong>Sully</strong> l'a aidé à reconstruire le royaume."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ],
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Henri_IV_by_F._Pourbus_the_Younger_%28Royal_Collection%29.jpg?width=1280",
+   "leg": "Henri IV, peint par Frans Pourbus le Jeune"
+  }
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Olympe de Gouges",
+  "dates": "1748 – 1793",
+  "domaine": "Histoire",
+  "voix": "femme",
+  "id": "gouges",
+  "partie": "histoire",
+  "apres": "cm-1789",
+  "titre": "Olympe de Gouges, les droits des femmes",
+  "retenir": "Pendant la Révolution, elle a écrit la Déclaration des droits de la femme et de la citoyenne, en 1791.",
+  "texte": "Je m'appelle Marie Gouze, mais j'ai choisi de signer Olympe de Gouges. Je suis née en 1748 à Montauban, dans le sud-ouest de la France. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Montauban_-_le_Pont_Vieux.jpg?width=1280 | Montauban et son Pont-Vieux, aujourd'hui | enchaîné 10] Ma famille n'était pas riche, et je parlais l'occitan. Mariée très jeune, je me suis vite retrouvée veuve, avec un petit garçon. Je suis partie vivre à Paris. À Paris, j'ai écrit des pièces de théâtre. Dans l'une d'elles, j'ai dénoncé l'esclavage des Noirs dans les colonies. Beaucoup de gens ont été choqués. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Prise_de_la_Bastille_clean.jpg?width=1280 | La prise de la Bastille, le 14 juillet 1789 | enchaîné 10] En 1789, la Révolution a commencé. Les députés ont écrit la Déclaration des droits de l'homme et du citoyen : « Les hommes naissent et demeurent libres et égaux en droits ». Mais les femmes n'avaient toujours pas le droit de voter. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Olympe_de_Gouges_19178_%28D%C3%A9couper%29.jpg?width=1280 | La Déclaration des droits de la femme et de la citoyenne, imprimée en 1791 | enchaîné 10] Alors, en 1791, j'ai écrit la Déclaration des droits de la femme et de la citoyenne. J'y ai écrit : « La femme naît libre et demeure égale à l'homme en droits ». J'ai demandé que les femmes puissent voter et occuper tous les emplois. J'ai aussi critiqué les révolutionnaires qui faisaient tuer leurs adversaires. Ils m'ont arrêtée, et j'ai été guillotinée en 1793. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Paris%2C_Panth%C3%A9on_--_2014_--_1667.jpg?width=1280 | Le Panthéon, à Paris | enchaîné 10] Il a fallu attendre 1944 pour que les Françaises obtiennent le droit de vote. Aujourd'hui, des écoles et des rues portent mon nom, et un buste de moi a été placé à l'Assemblée nationale. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quel texte Olympe de Gouges a-t-elle écrit en 1791 ?",
+    "r": "la Déclaration des droits de la femme et de la citoyenne",
+    "f": [
+     "l'édit de Nantes",
+     "le Code civil"
+    ],
+    "e": "La <strong>Déclaration des droits de la femme et de la citoyenne</strong>."
+   },
+   {
+    "q": "Que réclamait Olympe de Gouges pour les femmes ?",
+    "r": "les mêmes droits que les hommes, et le droit de vote",
+    "f": [
+     "le droit de devenir reine",
+     "le droit de ne plus travailler"
+    ],
+    "e": "L'<strong>égalité des droits</strong>, et le droit de voter."
+   },
+   {
+    "q": "En quelle année les Françaises ont-elles obtenu le droit de vote ?",
+    "r": "1944",
+    "f": [
+     "1789",
+     "1848"
+    ],
+    "e": "En <strong>1944</strong>, plus de cent cinquante ans après le texte d'Olympe de Gouges."
+   },
+   {
+    "q": "Contre quelle injustice Olympe de Gouges a-t-elle aussi écrit au théâtre ?",
+    "r": "l'esclavage",
+    "f": [
+     "les impôts",
+     "la guerre contre l'Angleterre"
+    ],
+    "e": "Elle a dénoncé l'<strong>esclavage</strong> dans les colonies."
+   },
+   {
+    "q": "Dans quelle ville Olympe de Gouges est-elle née ?",
+    "r": "Montauban",
+    "f": [
+     "Paris",
+     "Lyon"
+    ],
+    "e": "À <strong>Montauban</strong>, dans le sud-ouest."
+   }
+  ],
+  "cours": [
+   0,
+   2
+  ],
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Olympe_de_Gouges.png?width=1280",
+   "leg": "Olympe de Gouges, portrait du XVIIIe siècle"
+  }
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Napoléon Bonaparte",
+  "dates": "1769 – 1821",
+  "domaine": "Histoire",
+  "voix": "homme",
+  "id": "napoleon",
+  "partie": "histoire",
+  "apres": "cm-republique",
+  "titre": "Napoléon, de la Corse à Sainte-Hélène",
+  "retenir": "Général devenu empereur des Français, il a créé le Code civil, les préfets et les lycées, puis a été vaincu à Waterloo.",
+  "texte": "Je m'appelle Napoléon Bonaparte. Je suis né à Ajaccio, en Corse, en 1769, l'année où l'île est devenue française. J'ai fait l'école militaire et je suis devenu officier d'artillerie. La Révolution a éclaté quand j'avais vingt ans. Elle a donné leur chance aux jeunes officiers. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Antoine-Jean_Gros_-_Bonaparte_au_pont_d%27Arcole%281796%29.jpg?width=1280 | Bonaparte au pont d'Arcole, peint par Antoine-Jean Gros | enchaîné 10] À vingt-six ans, j'ai commandé l'armée d'Italie et j'ai gagné bataille sur bataille. Puis, en 1799, j'ai pris le pouvoir par un coup d'État : je suis devenu Premier consul. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Code_civil_des_Fran%C3%A7ais_%281804%29.jpg?width=1280 | Le Code civil des Français, de 1804 | enchaîné 10] J'ai réorganisé la France. J'ai fait écrire le Code civil, qui rassemble les lois de tous les Français. J'ai créé les préfets, les lycées, la Banque de France et la Légion d'honneur. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Jacques-Louis_David_-_Le_Sacre_de_Napol%C3%A9on.jpg?width=1280 | Le Sacre de Napoléon, peint par Jacques-Louis David | enchaîné 10] En dix-huit cent quatre, à Notre-Dame de Paris, je me suis couronné empereur des Français. Le pape était là, mais c'est moi qui ai posé la couronne sur ma tête. [image: https://commons.wikimedia.org/wiki/Special:FilePath/La_bataille_d%27Austerlitz._2_decembre_1805_%28Fran%C3%A7ois_G%C3%A9rard%29.jpg?width=1280 | La bataille d'Austerlitz, peinte par François Gérard | enchaîné 10] J'ai fait la guerre à presque toute l'Europe. Ma plus grande victoire a été Austerlitz, en dix-huit cent cinq. Mais en 1812, en Russie, le froid et la faim ont détruit ma Grande Armée. En 1815, j'ai été vaincu à Waterloo, en Belgique. Les Anglais m'ont envoyé sur l'île de Sainte-Hélène, au milieu de l'océan Atlantique. J'y suis mort en 1821. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Paris_-_D%C3%B4me_des_Invalides_-_Tombeau_de_Napol%C3%A9on_-_002.jpg?width=1280 | Le tombeau de Napoléon, aux Invalides, à Paris | enchaîné 10] Vingt ans plus tard, mon corps a été ramené en France. Mon tombeau est aux Invalides, à Paris. Ces guerres ont fait des centaines de milliers de morts. Mais mon Code civil existe toujours. [retour | 5]",
+  "questions": [
+   {
+    "q": "Sur quelle île Napoléon est-il né ?",
+    "r": "la Corse",
+    "f": [
+     "Sainte-Hélène",
+     "la Sicile"
+    ],
+    "e": "Il est né à Ajaccio, en <strong>Corse</strong>."
+   },
+   {
+    "q": "Quel recueil de lois Napoléon a-t-il fait écrire ?",
+    "r": "le Code civil",
+    "f": [
+     "l'édit de Nantes",
+     "la Déclaration des droits de l'homme"
+    ],
+    "e": "Le <strong>Code civil</strong>, qui existe toujours."
+   },
+   {
+    "q": "Où Napoléon s'est-il fait sacrer empereur ?",
+    "r": "à Notre-Dame de Paris",
+    "f": [
+     "à Reims",
+     "à Rome"
+    ],
+    "e": "À <strong>Notre-Dame de Paris</strong>, devant le pape."
+   },
+   {
+    "q": "Quelle bataille Napoléon a-t-il perdue en 1815 ?",
+    "r": "Waterloo",
+    "f": [
+     "Austerlitz",
+     "Marignan"
+    ],
+    "e": "La bataille de <strong>Waterloo</strong>, en Belgique."
+   },
+   {
+    "q": "Où Napoléon est-il mort ?",
+    "r": "sur l'île de Sainte-Hélène",
+    "f": [
+     "à Paris",
+     "en Corse"
+    ],
+    "e": "En exil sur l'île de <strong>Sainte-Hélène</strong>, dans l'Atlantique."
+   }
+  ],
+  "cours": [
+   1,
+   2
+  ],
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Gros_-_First_Consul_Bonaparte.png?width=1280",
+   "leg": "Bonaparte Premier consul, peint par Antoine-Jean Gros"
+  }
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Victor Schœlcher",
+  "dates": "1804 – 1893",
+  "domaine": "Histoire",
+  "voix": "homme",
+  "id": "schoelcher",
+  "partie": "histoire",
+  "apres": "cm-republicaine",
+  "titre": "Victor Schœlcher et la fin de l'esclavage",
+  "retenir": "Il a fait abolir l'esclavage dans les colonies françaises par le décret du 27 avril 1848.",
+  "texte": "Je m'appelle Victor Schœlcher. Je suis né à Paris en dix-huit cent quatre. Mon père fabriquait de la porcelaine. À vingt-cinq ans, il m'a envoyé vendre sa porcelaine en Amérique. Au Mexique et à Cuba, j'ai vu des esclaves. Des hommes, des femmes et des enfants étaient achetés, vendus, battus, et travaillaient sans salaire dans les plantations de canne à sucre. [image: https://commons.wikimedia.org/wiki/Special:FilePath/%27The_slave_ship_Brooks%27_RMG_F0872.tiff?width=1280 | Le plan d'un navire négrier : des centaines d'Africains entassés pour la traversée | enchaîné 10] Depuis plus de deux siècles, des navires emmenaient de force des millions d'Africains vers l'Amérique. Dans les colonies françaises, comme la Martinique, la Guadeloupe, la Guyane et la Réunion, l'esclavage existait toujours. Je suis rentré en France décidé à me battre. Pendant vingt ans, j'ai écrit des livres et des articles, et j'ai voyagé dans les colonies pour témoigner. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Biard_Abolition_de_l%27esclavage_1849.jpg?width=1280 | La proclamation de l'abolition de l'esclavage, peinte par François-Auguste Biard | enchaîné 10] En 1848, une révolution a créé la Deuxième République. On m'a chargé de préparer la fin de l'esclavage. Le 27 avril 1848, le gouvernement a signé le décret : « L'esclavage sera entièrement aboli dans toutes les colonies et possessions françaises ». Deux cent cinquante mille personnes sont devenues libres. Ensuite, j'ai été élu député de la Martinique et de la Guadeloupe. Plus tard, je me suis opposé à l'empereur Napoléon III et j'ai dû vivre en exil en Angleterre pendant dix-huit ans. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Paris%2C_Panth%C3%A9on_--_2014_--_1667.jpg?width=1280 | Le Panthéon, à Paris, où je repose | enchaîné 10] Je suis mort en 1893. En 1949, mes cendres ont été placées au Panthéon, à Paris, avec celles de Félix Éboué, un homme noir né en Guyane, petit-fils d'esclaves. [retour | 5]",
+  "questions": [
+   {
+    "q": "Qu'a aboli le décret du 27 avril 1848 ?",
+    "r": "l'esclavage dans les colonies françaises",
+    "f": [
+     "la royauté",
+     "la peine de mort"
+    ],
+    "e": "Il abolit l'<strong>esclavage</strong> dans les colonies françaises."
+   },
+   {
+    "q": "Où Victor Schœlcher a-t-il vu des esclaves pour la première fois ?",
+    "r": "au Mexique et à Cuba",
+    "f": [
+     "en Angleterre",
+     "en Corse"
+    ],
+    "e": "Pendant un voyage pour vendre de la porcelaine, au <strong>Mexique et à Cuba</strong>."
+   },
+   {
+    "q": "Où les cendres de Victor Schœlcher reposent-elles ?",
+    "r": "au Panthéon",
+    "f": [
+     "aux Invalides",
+     "à Fontevraud"
+    ],
+    "e": "Au <strong>Panthéon</strong>, depuis 1949."
+   },
+   {
+    "q": "Quel régime a aboli l'esclavage en 1848 ?",
+    "r": "la Deuxième République",
+    "f": [
+     "l'Empire de Napoléon",
+     "la monarchie de Louis XIV"
+    ],
+    "e": "La <strong>Deuxième République</strong>, née de la révolution de 1848."
+   },
+   {
+    "q": "Que transportaient les navires négriers ?",
+    "r": "des Africains réduits en esclavage",
+    "f": [
+     "du sucre vers l'Afrique",
+     "des soldats"
+    ],
+    "e": "Des <strong>Africains</strong> emmenés de force vers l'Amérique."
+   }
+  ],
+  "cours": [
+   0,
+   3
+  ],
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Statue_de_Schoelcher.jpg?width=1280",
+   "leg": "La statue de Victor Schœlcher, à Fort-de-France, en Martinique"
+  }
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Charles de Gaulle",
+  "dates": "1890 – 1970",
+  "domaine": "Histoire",
+  "voix": "homme",
+  "id": "degaulle",
+  "partie": "histoire",
+  "apres": "cm-guerre2",
+  "titre": "Charles de Gaulle et l'appel du 18 Juin",
+  "retenir": "Le 18 juin 1940, depuis Londres, il a appelé les Français à continuer le combat ; il a fondé la Ve République en 1958.",
+  "texte": "Je m'appelle Charles de Gaulle. Je suis né à Lille en 1890. Je suis devenu officier et, pendant la Première Guerre mondiale, j'ai été blessé trois fois et fait prisonnier. En 1940, l'armée allemande d'Hitler a envahi la France en quelques semaines. Le maréchal Pétain a demandé l'arrêt des combats. Moi, je refusais la défaite. [image: https://commons.wikimedia.org/wiki/Special:FilePath/BBC_Broadcasting_House_-_geograph.org.uk_-_5867280.jpg?width=1280 | Le bâtiment de la radio anglaise, la BBC, à Londres | enchaîné 10] Je suis parti à Londres. Le 18 juin 1940, à la radio anglaise, la BBC, j'ai appelé les Français à continuer le combat : « Quoi qu'il arrive, la flamme de la résistance française ne doit pas s'éteindre et ne s'éteindra pas ». [image: https://commons.wikimedia.org/wiki/Special:FilePath/A_TOUS_LES_FRANCAIS_La_France_a_perdu_une_bataille_Mais_la_France_n%27a_pas_perdu_la_guerre%2C_2022.0.252.jpg?width=1280 | L'affiche « À tous les Français », collée sur les murs de Londres | enchaîné 10] Ce jour-là, peu de gens m'ont entendu. Mais peu à peu, des Français m'ont rejoint : ce sont les Forces françaises libres. Notre symbole était la croix de Lorraine. En France, des résistants se sont organisés, avec l'aide de Jean Moulin. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Crowds_of_French_patriots_line_the_Champs_Elysees-edit2.jpg?width=1280 | La foule sur les Champs-Élysées, le 26 août 1944 | enchaîné 10] En août 1944, Paris a été libéré. J'ai descendu les Champs-Élysées au milieu d'une foule immense. J'ai dirigé le gouvernement, et les femmes ont voté pour la première fois. En 1958, j'ai fondé la Cinquième République, celle d'aujourd'hui, et j'en ai été le premier président. J'ai mis fin à la guerre d'Algérie. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Colombey-les-Deux-%C3%89glises_%28_52_%29_M%C3%A9morial_Charles-de-Gaulle.jpg?width=1280 | Le mémorial Charles-de-Gaulle, à Colombey-les-Deux-Églises | enchaîné 10] Je suis mort en 1970 dans ma maison de Colombey-les-Deux-Églises, en Haute-Marne. Une grande croix de Lorraine domine aujourd'hui le village. [retour | 5]",
+  "questions": [
+   {
+    "q": "Depuis quelle ville de Gaulle a-t-il lancé son appel du 18 juin 1940 ?",
+    "r": "Londres",
+    "f": [
+     "Paris",
+     "Alger"
+    ],
+    "e": "Depuis <strong>Londres</strong>, à la radio anglaise, la BBC."
+   },
+   {
+    "q": "Que demandait l'appel du 18 Juin ?",
+    "r": "de continuer le combat contre l'Allemagne",
+    "f": [
+     "d'arrêter la guerre",
+     "de partir en Angleterre en vacances"
+    ],
+    "e": "De <strong>continuer le combat</strong> : la défaite n'était pas définitive."
+   },
+   {
+    "q": "Quel était le symbole de la France libre ?",
+    "r": "la croix de Lorraine",
+    "f": [
+     "le lys",
+     "l'aigle"
+    ],
+    "e": "La <strong>croix de Lorraine</strong>."
+   },
+   {
+    "q": "Quelle République de Gaulle a-t-il fondée en 1958 ?",
+    "r": "la Cinquième République",
+    "f": [
+     "la Première République",
+     "la Troisième République"
+    ],
+    "e": "La <strong>Cinquième République</strong>, celle d'aujourd'hui."
+   },
+   {
+    "q": "Quand Paris a-t-il été libéré ?",
+    "r": "en août 1944",
+    "f": [
+     "en juin 1940",
+     "en 1918"
+    ],
+    "e": "En <strong>août 1944</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   3
+  ],
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/M%C3%A9morial_Charles_de_Gaulle.jpg?width=1280",
+   "leg": "La grande croix de Lorraine du mémorial Charles-de-Gaulle, à Colombey-les-Deux-Églises"
+  }
+ }
+];
 /* ============================================================
    LES DIAPORAMAS DES SAVANTS (bouton 🎬 du bandeau, comme dans Mnemart)
    Pourquoi : la mémoire, ce n'est pas seulement celle des leçons ; c'est aussi celle de l'histoire des sciences.
@@ -3555,6 +4173,8 @@ const diapoFilm = { sid: 0, actif: false, pause: false, fini: false, i: 0, morce
 
 /* la page Wikimedia Commons d'une image (pour les crédits), retrouvée à partir de son adresse */
 function diapoPageCommons(src) {
+  const fp = String(src).match(/Special:FilePath\/([^?]+)/);   /* v7 : les images des films passent par Special:FilePath */
+  if (fp) return `https://commons.wikimedia.org/wiki/File:${fp[1]}`;
   const m = String(src).split('?')[0].match(/\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/]+)/);
   return m ? `https://commons.wikimedia.org/wiki/File:${m[1]}` : '';
 }
@@ -3577,10 +4197,10 @@ function diapoDecoupe(sav) {
 function diapoConstruitListe() {
   if ($('diapo-picker')) return;
   document.body.insertAdjacentHTML('beforeend', `
-    <div id="diapo-picker" class="diapo-picker hidden" role="dialog" aria-modal="true" aria-label="Diaporamas des savants">
+    <div id="diapo-picker" class="diapo-picker hidden" role="dialog" aria-modal="true" aria-label="Diaporamas des personnages">
       <div class="diapo-card">
         <div class="diapo-head"><h2>🎬 Diaporamas</h2><button type="button" class="diapo-x" id="diapo-close" aria-label="Fermer" title="Fermer">✕</button></div>
-        <p class="diapo-intro">${typeof DIAPO_INTRO === 'string' ? DIAPO_INTRO : 'Les savants qui ont fait avancer la science racontent leur vie, en images.'} Choisissez un niveau, puis un savant.</p>
+        <p class="diapo-intro">${typeof DIAPO_INTRO === 'string' ? DIAPO_INTRO : 'Les savants qui ont fait avancer la science racontent leur vie, en images.'} Choisissez un niveau, puis un personnage.</p>
         <div class="diapo-tabs" role="tablist">${DIAPO_NIVEAUX.map((n) => `<button type="button" class="diapo-tab" data-n="${n}" role="tab">${n}</button>`).join('')}</div>
         <div class="diapo-list" id="diapo-list"></div>
       </div>
@@ -3912,13 +4532,13 @@ function diapoEntreeParcours(sav) {
     if (sav.length + prol.length < 2) return;
     const cle = `cult-${C.id}-${partie}`;
     QUIZ[cle] = [...sav.flatMap((s) => s.questions), ...prol.flatMap((e) => QUIZ[e.quizCulture])];
-    NOTION_QUIZ[cle] = 'Culture : savants, métiers, œuvres d\'art…';
+    NOTION_QUIZ[cle] = 'Culture : personnages, métiers, œuvres d\'art…';
     const n = Math.min(12, QUIZ[cle].length);
     const noms = [...sav.map((s) => s.nom.replace(/ \(.*\)$/, '')), ...prol.map((e) => e.titre.split(' : ')[0].toLowerCase())];
     const liste = `${noms.slice(0, -1).join(', ')} et ${noms[noms.length - 1]}`;
     const e = {
       jeu: `${C.id}-cult-${partie}`, quiz: cle, n, classes: [C.id], quizCours: true, culture: true,
-      titre: 'Quiz de culture : savants, métiers, œuvres d\'art…',
+      titre: 'Quiz de culture : personnages, métiers, œuvres d\'art…',
       consigne: `<strong>Quiz de culture</strong> : ${n} questions tirées au hasard parmi celles des films et des prolongements de cette page (${esc(liste)}). Si tu as un doute, revois d'abord les films (bouton 🎬). Si tu te trompes, tu as droit à un deuxième essai. Chaque bonne réponse du premier coup vaut 1 point.`,
     };
     let k = -1; L.forEach((x, i) => { if (x.quizCours && !x.culture && x.classes.includes(C.id)) k = i; });

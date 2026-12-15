@@ -1,4 +1,4 @@
-/* MNEMOHISTOGEO — service worker (v6)
+/* MNEMOHISTOGEO — service worker (v7)
    Pourquoi ce fichier : sans lui, le navigateur va chercher l'application sur internet à chaque ouverture.
    Avec lui, il en garde une copie sur l'appareil (la « réserve ») et s'en sert quand il n'y a pas de réseau.
    Règle :
@@ -7,9 +7,9 @@
    - images et bibliothèques Firebase : la réserve d'abord (elles ne changent pas), sinon internet.
    Les documents de Wikimedia Commons ne passent pas par ici : le navigateur les garde dans son cache habituel.
    À chaque nouvelle version, changer VERSION ci-dessous : l'ancienne réserve est alors effacée. */
-const VERSION = 'mnemohistogeo-v6';
+const VERSION = 'mnemohistogeo-v7';
 const FICHIERS = [
-  './', 'index.html', 'index.html?v=6', 'app.js?v=6', 'style.css?v=6', 'manifest.json',
+  './', 'index.html', 'index.html?v=7', 'app.js?v=7', 'style.css?v=7', 'manifest.json',
   'icons/icone.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
   'assets/accueil.jpg',
   'https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js',
