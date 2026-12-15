@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v5",
- "maj": "2026-12-15T19:40:44.233Z",
+ "maj": "2026-12-15T20:23:35.361Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -116,6 +116,34 @@
    "docOu": "c"
   },
   "q1jl5jk1": {
+   "docOu": "c"
+  },
+  "q1gpodv": {
+   "doc": [
+    "CazadoresDePuno.jpg",
+    "Warawara, Phaxsi, Wiskachita et Panqarita, illustrés par Sandro Edwin Alania Pari dans le livre \"Les Chasseurs de Puno\"."
+   ],
+   "docOu": "qc"
+  },
+  "q1jykr8r": {
+   "doc": [
+    "Sales contract Shuruppak Louvre AO3766.jpg",
+    "Contrat sumérien : vente d’un champ et d’une maison, en écriture pré-cunéiforme, vers 2600 av. J.-C, Musée du Louvre"
+   ],
+   "docOu": "c"
+  },
+  "q1aycolf": {
+   "doc": [
+    "Lascaux 017b.jpg",
+    "Intérieur de la grotte de Lascaux. Peinture rupestre préhistorique."
+   ],
+   "docOu": "c"
+  },
+  "qg3ymg5": {
+   "doc": [
+    "Otzi museo.jpg",
+    "Reconstruction des vêtements néolithiques d’Ötzi, incluant des outils de chasse et d’autres outils."
+   ],
    "docOu": "c"
   }
  },
