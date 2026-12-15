@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v7';
+const APP_VERSION = 'v8';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -4141,6 +4141,26 @@ const SAVANTS = [
   }
  }
 ];
+/* ============================================================
+   v8 (15 déc. 2026) : LES PORTRAITS CHOISIS PAR STÉPHANE (fichier portraits.txt)
+   Pourquoi : Claude ne place pas lui-même de photographies de personnes réelles dans les films.
+   Stéphane choisit ces photos sur Wikimedia Commons et les écrit dans histogeo/portraits.txt,
+   une ligne par personnage :   identifiant | nom du fichier Commons | légende (facultative)
+   Au démarrage, l'appli lit ce fichier et remplace le portrait du film (celui du début et de la fin).
+   Les lignes qui commencent par # sont des commentaires. Fichier absent ou vide : rien ne change.
+   ============================================================ */
+(function () {
+  const url = (f) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f.trim().replace(/ /g, '_'))}?width=1280`;
+  fetch('portraits.txt', { cache: 'no-store' }).then((r) => (r.ok ? r.text() : '')).then((txt) => {
+    String(txt || '').split(/\r?\n/).forEach((ligne) => {
+      if (!ligne.trim() || ligne.trim().startsWith('#')) return;
+      const [id, fichier, leg] = ligne.split('|').map((x) => (x || '').trim());
+      const s = SAVANTS.find((x) => x.id === id);
+      if (!s || !fichier) return;
+      s.portrait = { src: url(decodeURIComponent(fichier.replace(/^.*?(?:File:|Fichier:)/, '').replace(/\?.*$/, '')).replace(/_/g, ' ')), leg: leg || s.nom };
+    });
+  }).catch(() => {});
+})();
 /* ============================================================
    LES DIAPORAMAS DES SAVANTS (bouton 🎬 du bandeau, comme dans Mnemart)
    Pourquoi : la mémoire, ce n'est pas seulement celle des leçons ; c'est aussi celle de l'histoire des sciences.

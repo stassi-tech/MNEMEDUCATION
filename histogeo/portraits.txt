@@ -1,0 +1,15 @@
+# MNEMOHISTOGEO — les portraits que tu choisis toi-même pour les films des personnages
+# Une ligne par personnage :   identifiant | nom du fichier sur Wikimedia Commons | légende (facultative)
+# Exemple :   napoleon | Jacques-Louis David - The Emperor Napoleon in His Study at the Tuileries - Google Art Project.jpg | Napoléon dans son cabinet de travail, peint par David
+# Le nom du fichier se copie depuis sa page Commons (ce qui suit « Fichier: » ou « File: ») ; on peut aussi coller l'adresse entière de la page.
+# Enlève le # au début d'une ligne pour qu'elle compte. Après modification : publie avec GitHub Desktop, puis recharge l'appli.
+#
+# clovis | | Clovis
+# alienor | | Aliénor d'Aquitaine
+# saintlouis | | Saint Louis
+# francois1 | | François Ier
+# henri4 | | Henri IV
+# gouges | | Olympe de Gouges
+# napoleon | | Napoléon Bonaparte
+# schoelcher | | Victor Schœlcher
+# degaulle | | Charles de Gaulle
