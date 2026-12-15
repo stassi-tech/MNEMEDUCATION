@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
- "atelier": "v1",
- "maj": "2026-12-15T11:04:33.364Z",
+ "atelier": "v3",
+ "maj": "2026-12-15T18:48:28.044Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -56,7 +56,16 @@
   "G43_MONDIALISATION",
   "G43_FRANCE",
   "G43_UE",
-  "QUIZ"
+  "EMC_CE_REGLES",
+  "EMC_CE_REPUBLIQUE",
+  "EMC_CM_SOCIETE",
+  "EMC_CM_REPUBLIQUE",
+  "EMC_65_DEMOCRATIE",
+  "EMC_65_EGALITE",
+  "EMC_43_DROIT",
+  "EMC_43_DEMOCRATIE",
+  "QUIZ",
+  "SAVANTS"
  ],
  "modifs": {
   "q1nkcwhi": {
@@ -74,6 +83,12 @@
    ],
    "q": "La Pierre levée de Poitiers, sur ce dessin, est un <strong>dolmen</strong>. Les menhirs et les dolmens ont été dressés…",
    "e": "Les grandes pierres levées (<strong>menhirs</strong>) et les tombes faites de grandes dalles (<strong>dolmens</strong>), comme la Pierre levée de Poitiers, datent du <strong>Néolithique</strong>."
+  },
+  "q1kd8qsu": {
+   "doc": [
+    "The Baths at Caracalla.jpg",
+    "Les Thermes de Caracalla"
+   ]
   }
  },
  "ajouts": []
