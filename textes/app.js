@@ -1,4 +1,4 @@
-/* MNEMOTEXTES v23 — app.js (assemblé) */
+/* MNEMOTEXTES v24 — app.js (assemblé) */
 /* ============================================================
    MNEMOTEXTES — programme de l'application
    Lire, écrire et dire des textes, du CE1 à la 3e (8 déc. 2026, projet de Stéphane).
@@ -66,8 +66,11 @@
          l'écrivain, son nom est mis devant (« Colette : comment appelait-elle sa mère ? ») ; titres en italique.
    v23 : poèmes en entier (L'Albatros en lecture et en récitation, Le Loup et l'Agneau en récitation) ; bilans progressifs
          (CE : 5-6 lignes ; CM : 8-10 lignes ; 6e – 5e : deux thèmes et le style ; 4e – 3e : petit commentaire composé en trois parties).
+   v24 : un lecteur pour les textes, comme dans les diaporamas : pause, reprise, phrase précédente ou suivante, arrêt ;
+         la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
+         Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v23';
+const APP_VERSION = 'v24';
 
 
 const $ = (id) => document.getElementById(id);
@@ -454,8 +457,15 @@ function lettresDites(t) {
     .replace(/«[\s\u00a0\u202f]*(?:<[^>]+>)*([b-df-hj-np-tv-zB-DF-HJ-NP-TV-Z])(?:<\/[^>]+>)*[\s\u00a0\u202f]*»/g, (m, l) => `« ${nomLettre(l)} »`)
     .replace(/(^|[\s(])(le|du|un|au|deux|double|ce|son|leur|des|les)\s+(?:<[^>]+>)*([b-df-hj-np-tv-zB-DF-HJ-NP-TV-Z])(?:<\/[^>]+>)*(?=[\s.,;:!?)]|$)/gi, (m, d, art, l) => `${d}${art} ${nomLettre(l)}`);
 }
+/* v24 : « acte I », « scène V », « chant IX » : la voix lisait « acte i » ; on dit le nombre (acte 1, scène 5, chant 9) */
+function romainEnNombre(r) {
+  const V = { I: 1, V: 5, X: 10, L: 50, C: 100 };
+  let n = 0;
+  for (let i = 0; i < r.length; i++) { const a = V[r[i]], b = V[r[i + 1]] || 0; n += a < b ? -a : a; }
+  return n;
+}
 function lisibleParLaVoix(t) {
-  return lettresDites(t)
+  return lettresDites(String(t).replace(/(\b(?:acte|actes|scène|scènes|chant|chants|livre|tome|chapitre|partie|lettre)\s+)([IVXLC]+)\b/giu, (m, mot, r) => (/^[IVXLC]+$/.test(r) ? `${mot}${romainEnNombre(r)}` : m)))
     .replace(/<\/?(?:strong|em|b|i|u|span|mark|sup|sub|small)\b[^>]*>/gi, '')   /* v14 : une balise dans un mot ne le coupe pas */
     .replace(/(^|[\s(«"'/,;:])-(?=\p{L})/gu, '$1')
     .replace(/\s*[«»“”]\s*/g, ' ')   /* v13 : les guillemets ne se disent pas ; certaines voix lisaient mal le mot cité */
@@ -631,6 +641,9 @@ const NIV = { ce: 'CE', cm: 'CM', 65: '6e – 5e', 43: '4e – 3e' };
 const rec = (cls, id, titre) => ({ jeu: `${cls}-dire-${id}`, recite: id, titre: `Par cœur : ${titre}`, classes: [cls],
   consigne: `<strong>Apprendre par cœur</strong> : d'abord 👂 <strong>j'écoute</strong> le texte, ligne après ligne ; puis 🗣 <strong>je répète</strong> chaque ligne après la voix ; enfin 🎤 <strong>je récite tout seul</strong>, au micro. Si je me trompe, la voix m'arrête, me redit la bonne ligne, et je la répète avant de continuer. Le micro marche avec <strong>Chrome</strong> (ou Safari sur iPhone et iPad).` });
 
+/* v24 (15 déc. 2026, idée de Stéphane) : jouer une scène de théâtre : le joueur choisit son rôle, la voix fait les autres (x-theatre.js) */
+const scene = (cls, id, titre) => ({ jeu: `${cls}-scene-${id}`, recite: `scene:${id}`, titre: `Jouer une scène : ${titre}`, classes: [cls],
+  consigne: `<strong>Jouer une scène de théâtre</strong> : d'abord 👂 <strong>j'écoute</strong> la scène ; puis 🎭 je choisis mon rôle. La voix joue les autres personnages, et moi je dis mes répliques au micro, quand mon nom s'allume. Quand je connais mon rôle, je coche <strong>« de mémoire »</strong> : mes répliques sont cachées, et si j'oublie, la voix me souffle la suite.` });
 const PARCOURS = {
   /* v4 (8 déc. 2026, demande de Stéphane) : un exercice = un texte. Quatre pavés par niveau (récits, poèmes, théâtre,
      documentaires) ; à chaque partie, un autre texte du pavé (t-lectures.js), lu par la voix, puis des questions sur lui seul. */
@@ -653,15 +666,23 @@ const PARCOURS = {
     rec('ce', 'grenouille', 'La Grenouille qui se veut faire aussi grosse que le Bœuf (La Fontaine)'),
     rec('ce', 'corbeau', 'Le Corbeau et le Renard (La Fontaine)'),
     rec('ce', 'cigale', 'La Cigale et la Fourmi (La Fontaine)'),
+    scene('ce', 'diner', 'Le dîner est en retard (Colette)'),
+    scene('ce', 'malade', 'Le Malade imaginaire (Molière)'),
     rec('cm', 'chaperon', 'Le début du Petit Chaperon rouge (Perrault)'),
     rec('cm', 'loup-agneau', 'Le Loup et l\'Agneau (La Fontaine)'),
     rec('cm', 'ciel-toit', 'Le ciel est, par-dessus le toit (Verlaine)'),
+    scene('cm', 'medecin', 'Le Médecin malgré lui (Molière)'),
+    scene('cm', 'grammaire', 'La Grammaire (Labiche)'),
+    scene('cm', 'perrichon', 'Le Voyage de monsieur Perrichon (Labiche)'),
     rec('65', 'chanson-automne', 'Chanson d\'automne (Verlaine)'),
     rec('65', 'demain', 'Demain, dès l\'aube (Hugo)'),
     rec('65', 'mignonne', 'Mignonne, allons voir si la rose (Ronsard)'),
+    scene('65', 'scapin', 'Les Fourberies de Scapin (Molière)'),
+    scene('65', 'jourdain', 'Le Bourgeois gentilhomme (Molière)'),
     rec('43', 'dormeur', 'Le Dormeur du val (Rimbaud)'),
     rec('43', 'albatros', 'L\'Albatros (Baudelaire)'),
     rec('43', 'mirabeau', 'Le Pont Mirabeau (Apollinaire)'),
+    scene('43', 'cid', 'Le Cid (Corneille)'),
   ],
 };
 
@@ -4796,6 +4817,151 @@ function lxAjuste() {
 }
 window.addEventListener('resize', () => { clearTimeout(lxAjuste.t); lxAjuste.t = setTimeout(lxAjuste, 150); });
 /* ============================================================
+   MNEMOTEXTES v24 — LE LECTEUR DES TEXTES (demande de Stéphane, 13 déc. 2026)
+   Comme dans les diaporamas : on peut arrêter la lecture, revenir en arrière, aller plus loin, reprendre.
+   La voix lit le texte phrase par phrase ; la phrase lue est éclairée sur le tableau, et le texte défile
+   tout seul à la vitesse de la voix (dans l'ascenseur du tableau, ou dans la page sur téléphone).
+   Les phrases sont prises dans les lignes affichées : la voix ne s'arrête qu'à la ponctuation (les vers enjambés
+   s'enchaînent), fait un silence entre les strophes, et ne lit ni les noms des personnages ni les didascalies.
+   ============================================================ */
+const LXR = { U: [], i: 0, on: false, engage: false, j: 0, jet: 0, id: null, racine: null, style: 'phrase' };
+
+/* les phrases du texte affiché, avec les lignes où chacune se trouve */
+function lxrUnites(R, T) {
+  const L = [...R.querySelectorAll('.tx-lignes .tx-l')];
+  let S = '';
+  const own = [];
+  const ajoute = (txt, li) => { for (const ch of txt) { S += ch; own.push(li); } };
+  L.forEach((el, li) => {
+    if (el.classList.contains('txl-blanc')) { ajoute(' ¶ ', -1); return; }
+    if (el.classList.contains('txl-nom') || el.classList.contains('txl-didv')) { ajoute(' ', -1); return; }
+    const c = el.querySelector('.tx-c');
+    if (!c) return;
+    const k = c.cloneNode(true);
+    k.querySelectorAll('em, .tx-perso').forEach((x) => x.remove());   /* ni didascalies, ni noms */
+    const t = k.textContent.replace(/\s+/g, ' ').trim().replace(/^[.,:;—–-]\s*/, '');
+    if (t) ajoute(`${t} `, li);
+  });
+  const U = [];
+  const titre = R.querySelector('.tx-titre');
+  if (titre && T) U.push({ t: `${lxSansBalises(T.titre)}.`, L: [titre] });
+  const re = /[^.!?…¶]+(?:[.!?…]+[»”"]?|¶|$)/g;
+  let m;
+  while ((m = re.exec(S))) {
+    const brut = m[0], txt = brut.replace('¶', '').replace(/\s+/g, ' ').trim(), pause = brut.includes('¶');
+    if (!txt.replace(/[\s,;:.!?…»«—–-]/g, '')) { if (pause && U.length) U[U.length - 1].pause = true; continue; }
+    const lignes = new Set();
+    for (let k = m.index; k < m.index + brut.length; k++) if (own[k] >= 0) lignes.add(own[k]);
+    U.push({ t: txt, L: [...lignes].map((i) => L[i]), pause });
+  }
+  const src = R.querySelector('.tx-source'), dit = T ? lxVoixSource(T).trim() : '';
+  if (src && dit) U.push({ t: dit, L: [src] });
+  return U;
+}
+function lxrRacine() {
+  return [...document.querySelectorAll('.tx-lecture:not(.tx-bd)')].find((r) => r.offsetParent !== null) || null;
+}
+/* le tableau a été redessiné (nouvelle question) : on retrouve les mêmes phrases sur le nouveau tableau */
+function lxrRaccroche() {
+  if (LXR.racine && LXR.racine.isConnected) return true;
+  const R = lxrRacine();
+  if (!R || !LX_TEXTE || LX_TEXTE.id !== LXR.id) return false;
+  LXR.racine = R; LXR.U = lxrUnites(R, LX_TEXTE);
+  if (LXR.i >= LXR.U.length) LXR.i = LXR.U.length - 1;
+  return true;
+}
+function lxrEteint() { document.querySelectorAll('.tx-lit').forEach((e) => e.classList.remove('tx-lit')); }
+/* garder la phrase lue sous les yeux : dans l'ascenseur du tableau, ou dans la page */
+function lxrVoir(el) {
+  if (!el) return;
+  const box = el.closest('.tx-defile'), r = el.getBoundingClientRect();
+  if (box) {
+    const b = box.getBoundingClientRect();
+    if (r.top < b.top + 10 || r.bottom > b.bottom - 10) box.scrollTo({ top: box.scrollTop + (r.top - b.top) - b.height / 3, behavior: 'smooth' });
+    return;
+  }
+  const h = window.innerHeight;
+  if (r.top < 70 || r.bottom > h - 90) window.scrollTo({ top: window.scrollY + r.top - h / 3, behavior: 'smooth' });
+}
+function lxrSurligne(u) {
+  lxrEteint();
+  if (!u) return;
+  u.L.forEach((e) => e.classList.add('tx-lit'));
+  lxrVoir(u.L[0]);
+}
+/* les boutons, sous le texte */
+function lxrBarre() {
+  return '<div class="tx-lecteur"><button type="button" class="tx-ecoute tx-lr" data-a="prec" onclick="lxr(\'prec\')" title="Revenir à la phrase précédente">⏮</button>'
+    + '<button type="button" class="tx-ecoute tx-lr tx-lr-lire" data-a="lire" onclick="lxr(\'lire\')">🔊 Écouter le texte</button>'
+    + '<button type="button" class="tx-ecoute tx-lr" data-a="suiv" onclick="lxr(\'suiv\')" title="Passer à la phrase suivante">⏭</button>'
+    + '<button type="button" class="tx-ecoute tx-lr" data-a="stop" onclick="lxr(\'stop\')" title="Arrêter et revenir au début">⏹</button></div>';
+}
+function lxrMaj() {
+  const commence = LXR.id && LX_TEXTE && LXR.id === LX_TEXTE.id && LXR.engage;
+  document.querySelectorAll('.tx-lecteur').forEach((b) => {
+    b.classList.toggle('tx-lr-actif', !!commence);
+    const lire = b.querySelector('.tx-lr-lire');
+    if (lire) lire.textContent = LXR.on ? '⏸ Pause' : commence ? '▶ Reprendre' : '🔊 Écouter le texte';
+  });
+}
+function lxrDit() {
+  if (!LXR.on) return;
+  if (!lxrRaccroche()) { LXR.on = false; lxrMaj(); return; }
+  const u = LXR.U[LXR.i];
+  if (!u) { LXR.on = false; LXR.engage = false; LXR.i = 0; lxrEteint(); lxrMaj(); return; }   /* fin du texte */
+  lxrSurligne(u);
+  const j = LXR.j;
+  const apres = () => {
+    if (LXR.j !== j) return;   /* on a appuyé sur un bouton entre-temps */
+    if (window.LX_JETON !== LXR.jet) { LXR.on = false; lxrMaj(); return; }   /* une autre parole (une question) a pris la place */
+    LXR.i += 1;
+    setTimeout(() => { if (LXR.j === j && LXR.on) lxrDit(); }, u.pause ? 1100 : 0);
+  };
+  if (!volumeLevel || !('speechSynthesis' in window)) {   /* son coupé : le texte défile quand même, au rythme d'une lecture */
+    setTimeout(apres, Math.max(1200, u.t.split(/\s+/).length * 380));
+    return;
+  }
+  speak(u.t, 'femme', LXR.style, true, null, apres);
+}
+function lxrDepart() {
+  LXR.j += 1;
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  window.LX_JETON = (window.LX_JETON || 0) + 1; LXR.jet = window.LX_JETON;
+  LXR.on = true; LXR.engage = true; lxrMaj(); lxrDit();
+}
+function lxr(a) {
+  const R = lxrRacine();
+  if (!R || !LX_TEXTE) return;
+  if (LXR.id !== LX_TEXTE.id || !LXR.racine || !LXR.racine.isConnected) {
+    const memeTexte = LXR.id === LX_TEXTE.id;
+    LXR.racine = R; LXR.U = lxrUnites(R, LX_TEXTE); LXR.id = LX_TEXTE.id;
+    if (!memeTexte) { LXR.i = 0; LXR.on = false; LXR.engage = false; }
+    LXR.style = LX_TEXTE.vers || lxTheatreVers(LX_TEXTE) ? 'poeme' : 'phrase';
+  }
+  if (a === 'lire') {
+    if (LXR.on) { LXR.on = false; LXR.j += 1; if ('speechSynthesis' in window) speechSynthesis.cancel(); lxrMaj(); return; }
+    lxrDepart(); return;
+  }
+  if (a === 'stop') { LXR.on = false; LXR.engage = false; LXR.j += 1; LXR.i = 0; if ('speechSynthesis' in window) speechSynthesis.cancel(); lxrEteint(); lxrMaj(); return; }
+  if (a === 'prec') LXR.i = Math.max(0, LXR.i - 1);
+  if (a === 'suiv') LXR.i = Math.min(LXR.U.length - 1, LXR.i + 1);
+  if (LXR.on) lxrDepart(); else { LXR.engage = true; lxrSurligne(LXR.U[LXR.i]); lxrMaj(); }
+}
+/* le bouton « Écouter le texte » devient la barre du lecteur */
+const lxBlocSansLecteur = lxBloc;
+lxBloc = function (T, niv) {
+  const h = lxBlocSansLecteur(T, niv);
+  if (T.bd) return h;
+  setTimeout(() => {   /* le tableau vient d'être redessiné : on remet la phrase en cours en lumière */
+    if (LXR.id && LX_TEXTE && LXR.id === LX_TEXTE.id && LXR.engage && lxrRaccroche()) lxrSurligne(LXR.U[LXR.i]);
+    lxrMaj();
+  }, 0);
+  return h.replace('<button type="button" class="tx-ecoute" onclick="lxEcoute()">🔊 Écouter le texte</button>', lxrBarre());
+};
+/* un autre texte : le lecteur repart de zéro */
+function lxrOublie() { LXR.on = false; LXR.engage = false; LXR.j += 1; LXR.i = 0; LXR.id = null; LXR.racine = null; }
+lxEcoute = function () { lxr('lire'); };
+/* ============================================================
    MNEMOTEXTES — LES QUIZ DE COURS : 10 questions tirées d'une banque fixe
    (les mots du cours à savoir : genres, registres, narrateur, théâtre, figures de style).
    Chaque question : { q, r (bonne réponse), f (mauvaises réponses), e (explication), v (phrase lue) }
@@ -7546,6 +7712,207 @@ function ouvreRecitation(e) {
 function fermeRecitation() { reArrete(); $('re-panneau')?.classList.add('hidden'); document.body.classList.remove('to-ouvert'); }
 document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && $('re-panneau') && !$('re-panneau').classList.contains('hidden')) fermeRecitation(); });
 /* le bouton « Démarrer » d'un texte à réciter ouvre ce panneau : voir startGame (h-moteur). */
+/* ============================================================
+   MNEMOTEXTES v24 — JOUER UNE SCÈNE DE THÉÂTRE (demande de Stéphane, 15 déc. 2026)
+   Dans « Dire et réciter », les scènes de théâtre à plusieurs personnages : le joueur choisit son rôle
+   (« Tu veux jouer Géronte ou Scapin ? »). La voix joue les autres personnages ; lui dit ses répliques au micro.
+   Deux façons de jouer : avec le texte sous les yeux, puis « de mémoire » (ses répliques sont cachées) ; s'il se trompe
+   ou s'il oublie, la voix lui souffle la réplique, comme un souffleur, et il la redit.
+   Les répliques longues sont découpées en morceaux d'une ou deux phrases, qu'on dit l'un après l'autre.
+   Les scènes viennent des textes de « Lire et comprendre » (mêmes extraits).
+   ============================================================ */
+const SC = { T: null, R: [], role: null, cache: false, sexe: {}, ton: {} };
+/* les personnages féminins (les autres ont une voix d'homme) */
+const SC_FEMMES = /^(MARTINE|TOINETTE|BLANCHE|KIKI-LA-DOUCETTE|MADAME|CHIMÈNE|LA REINE|DORINE|NICOLE|ROXANE|ELLE)/;
+const scNom = (p) => p.toLowerCase().replace(/(^|[\s'-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()).replace(/\bDe\b/g, 'de').replace(/\bLa\b(?=-)/g, 'la');
+/* les répliques d'une scène : [{ p: personnage, html: pour l'écran, t: ce qui se dit (sans didascalies) }] */
+function scRepliques(T) {
+  const R = [], intro = [];
+  const sans = (h) => lxSansBalises(String(h).replace(/<em>[\s\S]*?<\/em>/g, ' ')).replace(/\s+/g, ' ').trim();
+  if (lxTheatreVers(T)) {
+    let cur = null;
+    T.texte.split('\n').forEach((l) => {
+      const s = l.trim();
+      if (!s) return;
+      const m = s.match(LX_NOM);
+      if (m) { cur = { p: m[1].trim(), vers: [] }; R.push(cur); return; }
+      if (!cur) { intro.push(s); return; }
+      if (lxEmSeul(s)) { cur.vers.push(s); return; }
+      cur.vers.push(s);
+    });
+    R.forEach((r) => { r.html = r.vers.join('<br>'); r.t = r.vers.filter((v) => !lxEmSeul(v)).map(sans).join(' '); });
+  } else {
+    T.texte.split('\n').forEach((l) => {
+      const s = l.trim();
+      if (!s) return;
+      const m = s.match(LX_REPLIQUE);
+      if (!m) { if (!R.length) intro.push(s); else R[R.length - 1].html += ` ${s}`; return; }
+      R.push({ p: m[1].trim(), html: `${m[2] ? m[2].replace(/^,\s*/, '') + ' ' : ''}${m[4]}` });
+    });
+    R.forEach((r) => { r.t = sans(r.html); });
+  }
+  /* un même personnage peut être nommé de deux façons (« MAÎTRE DE PHILOSOPHIE », « LE MAÎTRE DE PHILOSOPHIE ») */
+  const cle = (p) => p.replace(/^(LE|LA|LES)\s+|^L['’]\s*/, '');
+  const premier = {};
+  R.forEach((r) => { const k = cle(r.p); if (!premier[k]) premier[k] = r.p; r.p = premier[k]; });
+  return { R: R.filter((r) => r.t.replace(/[\s.,;:!?…«»—-]/g, '')), intro: intro.map((x) => lxSansBalises(x)).join(' ') };
+}
+const scRoles = (R) => [...new Set(R.map((r) => r.p))];
+/* une réplique longue : des morceaux d'une ou deux phrases (vingt mots au plus, si possible) */
+function scMorceaux(t) {
+  const P = (t.match(/[^.!?…]+[.!?…]+[»"]?\s*|[^.!?…]+$/g) || [t]).map((x) => x.trim()).filter(Boolean);
+  const out = [];
+  P.forEach((p) => {
+    const d = out[out.length - 1];
+    if (d && (d.split(/\s+/).length + p.split(/\s+/).length <= 14)) out[out.length - 1] = `${d} ${p}`; else out.push(p);
+  });
+  return out;
+}
+/* la voix d'un personnage : homme ou femme, et une hauteur un peu différente pour chacun (deux hommes ne se confondent pas) */
+function scDit(texte, p) {
+  return new Promise((ok) => {
+    if (!('speechSynthesis' in window) || !volumeLevel) { setTimeout(ok, Math.max(900, String(texte).split(/\s+/).length * 330)); return; }
+    speechSynthesis.cancel();
+    const v = pickFrenchVoice(p ? (SC_FEMMES.test(p) ? 'femme' : 'homme') : 'femme');
+    const u = new SpeechSynthesisUtterance(fixPronunciation(lisibleParLaVoix(String(texte)), v));
+    u.lang = 'fr-FR'; if (v) u.voice = v;
+    u.volume = Math.max(2, volumeLevel || 3) / 5; u.rate = 0.95; u.pitch = p ? (SC.ton[p] || 1) : 1;
+    let fini = false; const fin = () => { if (!fini) { fini = true; ok(); } };
+    u.onend = fin; u.onerror = fin; setTimeout(fin, 1500 + texte.length * 110);
+    speechSynthesis.speak(u);
+  });
+}
+function scMessage(t, genre) { const m = $('sc-message'); if (m) { m.innerHTML = t || ''; m.className = `to-message${genre ? ` ${genre}` : ''}`; } }
+function scDessine() {
+  const ol = $('sc-lignes'); if (!ol) return;
+  ol.innerHTML = SC.R.map((r, i) => {
+    const moi = SC.role && r.p === SC.role;
+    return `<li data-i="${i}" class="sc-rep${moi ? ' moi' : ''}${moi && SC.cache ? ' cache' : ''}"><span class="sc-p">${scNom(r.p)}${moi ? ' <small>(toi)</small>' : ''}</span>`
+      + `<span class="sc-t re-plein">${r.html}</span><span class="re-masque">…</span></li>`;
+  }).join('');
+}
+function scCourante(i, etat) {
+  const li = document.querySelector(`#sc-lignes li[data-i="${i}"]`); if (!li) return;
+  if (etat === 'courante') {
+    document.querySelectorAll('#sc-lignes li.courante').forEach((x) => x.classList.remove('courante'));
+    li.classList.add('courante'); li.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  } else { li.classList.remove('juste', 'faux', 'aide'); li.classList.add(etat); if (etat !== 'faux') li.classList.remove('cache'); }
+}
+function scArrete() { reArrete(); document.querySelectorAll('#sc-panneau .sc-role, #sc-panneau .to-mode').forEach((b) => b.classList.remove('on')); }
+/* 👂 écouter toute la scène */
+async function scEcoute() {
+  scArrete(); RE.mode = 'sc-ecoute'; const j = RE.jeton;
+  document.querySelector('#sc-panneau .to-mode[data-mode="ecoute"]').classList.add('on');
+  const memo = SC.role; SC.role = null; scDessine(); SC.role = memo;
+  scMessage('Écoute la scène, et suis le texte des yeux.');
+  for (let i = 0; i < SC.R.length; i += 1) {
+    if (j !== RE.jeton) return;
+    scCourante(i, 'courante'); await scDit(SC.R[i].t, SC.R[i].p); await reAttends(250);
+  }
+  if (j === RE.jeton) { scArrete(); scMessage('Maintenant, choisis ton rôle.', 'ok'); }
+}
+/* 🎭 jouer un rôle */
+async function scJoue(role) {
+  scArrete(); RE.mode = 'sc-joue'; const j = RE.jeton;
+  SC.role = role; RE.etats = [];
+  document.querySelector(`#sc-panneau .sc-role[data-role="${CSS.escape(role)}"]`)?.classList.add('on');
+  scDessine();
+  if (!RE_RECO) { scMessage(RE_ERREURS.absent, 'erreur'); scArrete(); return; }
+  scMessage(`Tu joues <strong>${scNom(role)}</strong>. La voix fait les autres personnages ; dis tes répliques quand ton nom s'allume.`);
+  await scDit(`Tu joues ${scNom(role)}. À toi de jouer !`);
+  let justes = 0, total = 0;
+  for (let i = 0; i < SC.R.length; i += 1) {
+    if (j !== RE.jeton) return;
+    const r = SC.R[i];
+    scCourante(i, 'courante');
+    if (r.p !== role) { await scDit(r.t, r.p); await reAttends(200); continue; }
+    /* ta réplique : morceau par morceau ; on peut en dire plusieurs d'un souffle */
+    const M = scMorceaux(r.t);
+    let k = 0, sansFaute = true;
+    while (k < M.length) {
+      if (j !== RE.jeton) return;
+      scMessage(SC.cache ? 'À toi ! (de mémoire)' : 'À toi ! Dis ta réplique.');
+      const e = await reEcoute(j); if (!e) return;
+      let n = 0;
+      for (let x = Math.min(4, M.length - k); x >= 1; x -= 1) if (reMeilleur(M.slice(k, k + x).join(' '), e) >= 0.6) { n = x; break; }
+      if (n) { k += n; total += n; if (sansFaute) justes += n; continue; }
+      /* une erreur ou un oubli : la voix souffle le morceau, et on le redit */
+      sansFaute = false;
+      document.querySelector(`#sc-lignes li[data-i="${i}"]`)?.classList.remove('cache');
+      scMessage(`On te souffle : <strong>${M[k]}</strong> Redis-le.`, 'erreur');
+      await scDit(`Je te souffle : ${M[k]}`);
+      const e2 = await reEcoute(j); if (!e2) return;
+      total += 1; k += 1;
+      if (reMeilleur(M[k - 1], e2) < 0.6) scMessage('On continue.');
+    }
+    scCourante(i, sansFaute ? 'juste' : 'aide');
+    scMessage(pick(['Bien joué !', 'Très bien !', 'Parfait !', 'Bravo !']), 'ok');
+  }
+  if (j !== RE.jeton) return;
+  scArrete();
+  const pct = total ? Math.round((justes / total) * 100) : 0;
+  const bravo = justes === total ? 'Tu as joué ton rôle sans une seule erreur ! Bravo, quel comédien !' : pct >= 80 ? 'Très bien joué ! Encore une fois, et ce sera parfait.' : 'C\'est un bon début. Rejoue la scène pour mieux connaître ton rôle.';
+  scMessage(`<strong>${justes} morceaux de répliques sur ${total}</strong> dits du premier coup. ${bravo}${SC.cache ? '' : ' Pour aller plus loin, coche « de mémoire ».'}`, 'ok');
+  await scDit(`${justes} sur ${total}. ${bravo}`);
+  if (SC.cache) {   /* « de mémoire » : le score entre dans le bilan, comme une récitation */
+    lastResult = { jeu: RE.e.titreComplet || RE.e.titre, exercice: RE.e.jeu, score: justes, total, erreurs: [], parNotion: { 'Jouer une scène de théâtre': { c: justes, p: total - justes } }, date: new Date().toISOString() };
+    try { saveScore(lastResult); } catch (e) {}
+  }
+}
+function scTrouve(id) {
+  for (const n of Object.keys(LECTURES)) for (const g of Object.keys(LECTURES[n])) { const T = LECTURES[n][g].find((x) => x.id === id); if (T) return T; }
+  return null;
+}
+function ouvreScene(e) {
+  RE.e = e;
+  const T = scTrouve(String(e.recite).replace(/^scene:/, '')); if (!T) return;
+  SC.T = T; const { R, intro } = scRepliques(T); SC.R = R; SC.role = null;
+  scRoles(R).forEach((p, i) => { SC.ton[p] = [1, 0.82, 1.18, 0.92, 1.08][i % 5]; });
+  if (!$('sc-panneau')) {
+    const d = document.createElement('div');
+    d.id = 'sc-panneau'; d.className = 'to-panneau hidden'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
+    d.innerHTML = `<div class="to-carte re-carte sc-carte">
+      <button type="button" class="to-ferme" aria-label="Fermer">✕</button>
+      <h2 id="sc-titre"></h2><p id="sc-auteur" class="re-auteur"></p>
+      <p id="sc-intro" class="sc-intro"></p>
+      <div class="to-modes"><button type="button" class="to-mode" data-mode="ecoute">👂 J'écoute la scène</button></div>
+      <p class="sc-question">🎭 Quel rôle veux-tu jouer ?</p>
+      <div id="sc-roles" class="to-modes sc-roles"></div>
+      <label class="re-aide"><input type="checkbox" id="sc-cache" /> De mémoire : cacher mes répliques</label>
+      <div class="to-tableau re-tableau"><ol id="sc-lignes" class="re-lignes sc-lignes"></ol></div>
+      <p id="sc-micro" class="to-micro"></p>
+      <p id="sc-message" class="to-message"></p>
+      <p id="sc-entendu" class="to-entendu"></p>
+    </div>`;
+    document.body.appendChild(d);
+    d.querySelector('.to-ferme').addEventListener('click', fermeScene);
+    d.querySelector('#sc-cache').addEventListener('change', (ev) => { SC.cache = ev.target.checked; if (RE.mode !== 'sc-joue') scDessine(); });
+    d.addEventListener('click', (ev) => {
+      const r = ev.target.closest('[data-role]');
+      if (r) { if (RE.mode === 'sc-joue' && SC.role === r.dataset.role) { scArrete(); scMessage(''); return; } scJoue(r.dataset.role); return; }
+      const m = ev.target.closest('[data-mode="ecoute"]');
+      if (m) { if (RE.mode === 'sc-ecoute') { scArrete(); scMessage(''); return; } scEcoute(); }
+    });
+  }
+  scArrete();
+  $('sc-titre').textContent = lxSansBalises(T.titre);
+  $('sc-auteur').innerHTML = T.source;
+  $('sc-intro').textContent = intro;
+  $('sc-roles').innerHTML = scRoles(R).map((p) => `<button type="button" class="to-mode sc-role" data-role="${esc(p)}">Je joue ${scNom(p)}</button>`).join('');
+  scDessine();
+  const noms = scRoles(R).map(scNom);
+  scMessage(`Écoute d'abord la scène, puis choisis ton rôle : ${noms.slice(0, -1).join(', ')} ou ${noms[noms.length - 1]} ? La voix jouera les autres personnages.`);
+  $('sc-panneau').classList.remove('hidden');
+  document.body.classList.add('to-ouvert');
+}
+function fermeScene() { scArrete(); $('sc-panneau')?.classList.add('hidden'); document.body.classList.remove('to-ouvert'); }
+document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && $('sc-panneau') && !$('sc-panneau').classList.contains('hidden')) fermeScene(); });
+/* le micro et « J'ai entendu » s'affichent aussi dans le panneau de la scène */
+reMicro = function (on) { ['re-micro', 'sc-micro'].forEach((id) => { const m = $(id); if (m) { m.classList.toggle('on', !!on); m.textContent = on ? '🎤 Je t\'écoute…' : ''; } }); };
+reEntendu = function (t) { ['re-entendu', 'sc-entendu'].forEach((id) => { const m = $(id); if (m) m.textContent = t ? `J'ai entendu : « ${t} »` : ''; }); };
+/* un exercice « scène » passe par ici, au lieu du panneau de récitation */
+const ouvreRecitationSansScene = ouvreRecitation;
+ouvreRecitation = function (e) { if (String(e.recite).startsWith('scene:')) { ouvreScene(e); return; } ouvreRecitationSansScene(e); };
 /* ============================================================
    MNEMOTEXTES v9-v10 — APRÈS LES QUESTIONS : LA PAGE DU BILAN (demande de Stéphane, 9 déc. 2026)
    Une seule page : le bilan du texte, avec les notions de lecture en jaune, que la voix lit et qu'on peut réécouter.

@@ -1,5 +1,5 @@
 /* ============================================================
-   MNEMOTEXTES v23 — feuille de style
+   MNEMOTEXTES v24 — feuille de style
    Reprend l'interface de Mnemart (ambiance de base « Salon Renoir » : beige / bronze),
    bandeau fixe en haut, mosaïque floutée à l'accueil, grille de jeu en deux colonnes.
    ============================================================ */
@@ -1537,3 +1537,31 @@ body.to-ouvert { overflow:hidden; }
 @media (max-width:699px) {
   #nat-quiz-grid.tx-jeu .tx-illu.tx-illu-marge { display:none; }
 }
+/* v24 : le lecteur des textes (pause, retour, suite, arrêt) ; la phrase lue est éclairée */
+.tx-lecteur { position:relative; z-index:6; display:flex; justify-content:center; align-items:center; gap:8px; margin:10px auto 0; flex-wrap:wrap; }
+.tx-lecteur .tx-ecoute { margin:0; clear:none; display:inline-block; }
+.tx-numerote .tx-lecteur .tx-ecoute { background:rgba(27,45,38,.92); }
+.tx-lecteur .tx-lr[data-a="prec"], .tx-lecteur .tx-lr[data-a="suiv"], .tx-lecteur .tx-lr[data-a="stop"] { display:none; min-width:2.6em; }
+.tx-lecteur.tx-lr-actif .tx-lr { display:inline-block !important; }
+.tx-lecteur .tx-lr-lire { min-width:10em; }
+.tx-l.tx-lit { background:rgba(255,233,168,.16); border-radius:4px; box-shadow:-4px 0 0 #ffe9a8; }
+.tx-l.tx-lit .tx-c { color:#fff6d6; }
+.tx-titre.tx-lit, .tx-source.tx-lit { color:#ffe9a8 !important; }
+/* pendant la lecture (ou en pause), la barre reste en bas de l'écran, toujours à portée de main */
+.tx-lecteur.tx-lr-actif { position:fixed; left:50%; transform:translateX(-50%); bottom:14px; z-index:60; margin:0; padding:6px 10px; background:rgba(27,45,38,.96); border:1px solid rgba(255,233,168,.5); border-radius:24px; box-shadow:0 4px 16px rgba(0,0,0,.35); flex-wrap:nowrap; }
+.tx-lecteur.tx-lr-actif .tx-ecoute { background:transparent; color:#fff; border-color:rgba(255,255,255,.45); }
+/* v24 : jouer une scène de théâtre (choix du rôle, la voix joue les autres) */
+.sc-intro { margin:4px 0 8px; font-style:italic; color:#5a4630; font-size:.92rem; }
+.sc-question { margin:10px 0 4px; font-weight:700; color:#6b3f1d; }
+.sc-roles { flex-wrap:wrap; }
+.sc-lignes { list-style:none; padding-left:0; }
+.sc-rep { display:block; padding:5px 8px; margin:3px 0; border-radius:8px; }
+.sc-rep .sc-p { display:block; font-variant:small-caps; font-weight:700; letter-spacing:.04em; color:#8a5a2b; font-size:.9rem; }
+.sc-rep .sc-p small { font-variant:normal; font-weight:400; color:#2f6b45; }
+.sc-rep.moi { background:rgba(47,107,69,.08); border-left:4px solid #2f6b45; }
+.sc-rep .re-masque { display:none; }
+.sc-rep.cache .re-plein { display:none; }
+.sc-rep.cache .re-masque { display:inline; color:#2f6b45; font-weight:700; }
+.sc-rep.courante { background:rgba(255,233,168,.16); box-shadow:0 0 0 2px #e0b84a inset; }
+.sc-rep.juste .sc-p::after { content:' ✓'; color:#2f8a4f; }
+.sc-rep.aide .sc-p::after { content:' ✓ (soufflé)'; color:#c27c12; font-variant:normal; font-weight:400; }
