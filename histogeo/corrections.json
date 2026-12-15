@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
- "atelier": "v6",
- "maj": "2026-12-15T21:18:14.388Z",
+ "atelier": "v7",
+ "maj": "2026-12-15T22:33:11.755Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -150,7 +150,8 @@
    "doc": [
     "King Hugh Capet.jpg",
     " Charles de Steuben, Hughes Capet, 1837, Château de Versailles"
-   ]
+   ],
+   "docOu": "qc"
   },
   "q1qqj3qs": {
    "doc": [
@@ -162,7 +163,8 @@
    "doc": [
     "King Hugh Capet.jpg",
     " Charles de Steuben, Hughes Capet, 1837, Château de Versailles"
-   ]
+   ],
+   "docOu": "c"
   },
   "qoe3kk0": {
    "doc": [
@@ -216,7 +218,8 @@
    "doc": [
     "Queen Eleanor (Frederick Sandys, 1858).jpg",
     "Frederick Sandys, La reine Aliénor, 1858"
-   ]
+   ],
+   "docOu": "qc"
   },
   "q1femf9r": {
    "doc": [
@@ -229,6 +232,161 @@
     "Fontevraud Chor.JPG",
     ""
    ]
+  },
+  "q11mc2v8": {
+   "doc": [
+    "Tokyo Skyline20210123.jpg",
+    "Tokyo et la mont Fuji."
+   ],
+   "docOu": "c"
+  },
+  "q15prxad": {
+   "doc": [
+    "Gravensteen (Gent) MM.jpg",
+    "Le château des comtes de Flandre à Gravensteen"
+   ],
+   "docOu": "qc"
+  },
+  "qk68d80": {
+   "doc": [
+    "Groupe 36.JPG",
+    "Deux archéologues"
+   ],
+   "docOu": "c"
+  },
+  "q1u58zsd": {
+   "doc": [
+    "The River Nile, Cairo, Egypt.JPG",
+    "Le Nil traversant Le Caire"
+   ],
+   "docOu": "c"
+  },
+  "q1n42d4r": {
+   "doc": [
+    "NZ7 2340 (40056091673).jpg",
+    "Sydney et son opéra"
+   ],
+   "docOu": "c"
+  },
+  "q1trwbna": {
+   "doc": [
+    "Statue of Liberty, New York (44200359520).jpg",
+    "La baie de New-York avec la Statue de la Liberté"
+   ],
+   "docOu": "c"
+  },
+  "q1j3tpha": {
+   "docOu": "qc"
+  },
+  "q1a9buu7": {
+   "docOu": "c"
+  },
+  "qj15jz1": {
+   "docOu": "qc"
+  },
+  "qtop3h4": {
+   "docOu": "qc"
+  },
+  "q1g9kbc9": {
+   "docOu": "c"
+  },
+  "q1o9fecs": {
+   "docOu": "qc"
+  },
+  "q16fit1v": {
+   "docOu": "qc"
+  },
+  "q1kz6jar": {
+   "docOu": "qc"
+  },
+  "qb6g8so": {
+   "doc": [
+    "Marginal Pinheiros e Jockey Club.jpg",
+    "São Paulo"
+   ],
+   "docOu": "c"
+  },
+  "qzqhbwg": {
+   "doc": [
+    "Paris from the Arc de Triomphe, 17 October 2019.jpg",
+    "Paris et la Tour Eiffel"
+   ],
+   "docOu": "c"
+  },
+  "q678yc5": {
+   "doc": [
+    "Caravan in the desert.jpg",
+    "Le Sahara"
+   ],
+   "docOu": "c"
+  },
+  "qbhi10s": {
+   "doc": [
+    "Pingüinos, Cuverville 1.jpg",
+    ""
+   ],
+   "docOu": "c"
+  },
+  "q1eooq5m": {
+   "doc": [
+    "Amazon biome outline map.svg",
+    "La forêt amazonienne"
+   ]
+  },
+  "q1ga3m9g": {
+   "doc": [
+    "La Défense de Paris (1).jpg",
+    "La Défense"
+   ],
+   "docOu": "qc"
+  },
+  "quciopl": {
+   "doc": [
+    "Shopping mall in Roques, Haute-Garonne, France.JPG",
+    "Un centre commercial"
+   ]
+  },
+  "qgmslfd": {
+   "docOu": "c"
+  },
+  "qba0as0": {
+   "docOu": "c"
+  },
+  "qiwcp18": {
+   "docOu": "c"
+  },
+  "q1dxbnbx": {
+   "docOu": "c"
+  },
+  "q1lb66ad": {
+   "docOu": "qc"
+  },
+  "qmlbwqc": {
+   "docOu": "qc"
+  },
+  "qdvnp8c": {
+   "docOu": "c"
+  },
+  "qd1qhpb": {
+   "docOu": "c"
+  },
+  "q1923tuw": {
+   "docOu": "c"
+  },
+  "q1kvh5x9": {
+   "doc": null
+  },
+  "qugi95r": {
+   "docOu": "c"
+  },
+  "q1gfs1mx": {
+   "docOu": "qc"
+  },
+  "q13vealg": {
+   "docOu": "qc"
+  },
+  "qa216gi": {
+   "docOu": "qc"
   }
  },
  "ajouts": []
