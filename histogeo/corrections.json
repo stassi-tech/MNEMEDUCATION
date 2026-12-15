@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v5",
- "maj": "2026-12-15T20:23:35.361Z",
+ "maj": "2026-12-15T20:36:06.630Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -145,6 +145,12 @@
     "Reconstruction des vêtements néolithiques d’Ötzi, incluant des outils de chasse et d’autres outils."
    ],
    "docOu": "c"
+  },
+  "qe4jf2z": {
+   "doc": [
+    "King Hugh Capet.jpg",
+    " Charles de Steuben, Hughes Capet, 1837, Château de Versailles"
+   ]
   }
  },
  "ajouts": []

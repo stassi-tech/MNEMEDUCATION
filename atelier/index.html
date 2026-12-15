@@ -117,7 +117,7 @@
 <iframe id="coulisse" title="Application ouverte en coulisse" aria-hidden="true"></iframe>
 <script>
 'use strict';
-const VERSION_ATELIER = 'v5';
+const VERSION_ATELIER = 'v6';
 const APPS = [
   { id: 'gram', nom: 'MNEMOGRAM' }, { id: 'ortho', nom: 'MNEMORTHO' }, { id: 'textes', nom: 'MNEMOTEXTES' },
   { id: 'maths', nom: 'MNEMOMATHS' }, { id: 'sciences', nom: 'MNEMOSCIENCES' }, { id: 'histogeo', nom: 'MNEMOHISTOGEO' },
@@ -289,6 +289,7 @@ function dessineEditeur() {
         <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="ou-c" ${(v.docOu || 'q').includes('c') ? 'checked' : ''} /> dans la correction</label></div>` : ''}
       <label class="champ">Adresse d'une image de Wikimedia Commons <small>(colle l'adresse de sa page, ou de l'image elle-même)</small></label>
       <div class="rangee" style="margin-top:4px"><input class="texte" id="e-lien" placeholder="https://commons.wikimedia.org/wiki/File:…" style="flex:1;min-width:220px" /><button type="button" id="b-lien">Utiliser cette image</button></div>
+      <div class="rangee">${(f === 'texte' ? v.img : doc && doc[0]) ? '<button type="button" id="b-copie">📋 Copier cette image et sa légende</button>' : ''}${presseImage() ? `<button type="button" id="b-colle" title="${esc(presseImage().leg || presseImage().f)}">📥 Coller l'image copiée</button>` : ''}</div>
       <div class="rangee"><button type="button" id="b-commons">🔍 Chercher une image sur Commons</button><button type="button" id="b-local">📁 Une image de mon ordinateur</button>${doc && doc[0] && f !== 'texte' ? '<button type="button" id="b-sansimg" class="danger">Retirer l\'image</button>' : ''}</div>`;
   } else if (f === 'tuple') {
     h += '<p style="font-size:.82rem;color:#6f675d;margin-top:12px">Ces questions-là (questions sur un texte) n\'ont pas d\'image à elles : l\'image est celle du texte, que l\'on change dans « Image du texte ». On peut les corriger ou les supprimer ; pour en ajouter une, demande-le-moi.</p>';
@@ -328,6 +329,22 @@ function dessineEditeur() {
   $('b-lien')?.addEventListener('click', prendLien);
   $('e-lien')?.addEventListener('keydown', (e) => { if (e.key === 'Enter') prendLien(); });
   $('b-local')?.addEventListener('click', () => $('fichier-image').click());
+  /* v6 : copier l'image et sa légende d'une question, pour la coller dans une autre */
+  $('b-copie')?.addEventListener('click', () => {
+    const w = valeurs(), t = formeChoisie() === 'texte';
+    const p = t ? { app: app, f: w.img, leg: w.leg || '' } : { app: app, f: w.doc[0], leg: w.doc[1] || '', ou: w.docOu || 'q' };
+    try { localStorage.setItem('atelier-presse-image', JSON.stringify(p)); } catch (e) {}
+    PRESSE = p; dessineEditeur();
+    etat('Image et légende copiées. Ouvre une autre question, puis clique sur « Coller l\'image copiée ».');
+  });
+  $('b-colle')?.addEventListener('click', () => {
+    const p = presseImage(); if (!p) return;
+    if (/^images\//.test(p.f) && p.app !== app) { etat('Cette image vient de ton ordinateur et elle est rangée dans une autre appli : elle ne peut pas être collée ici. Ajoute-la de nouveau avec « Une image de mon ordinateur ».', true); return; }
+    if (formeChoisie() === 'texte') { change('img', p.f); change('leg', p.leg); }
+    else { change('doc', [p.f, p.leg]); change('docOu', p.ou || 'q'); }
+    dessineEditeur();
+    etat('Image et légende collées. Tu peux encore modifier la légende.');
+  });
   $('b-sansimg')?.addEventListener('click', () => { change('doc', null); dessineEditeur(); });
   $('b-orig')?.addEventListener('click', () => { if (confirm('Revenir à la question d\'origine ? Tes changements sur cette question seront effacés.')) { delete corr.modifs[choisie.q.cle]; enregistre(); dessineEditeur(); dessineListe(); } });
   $('b-supprimer')?.addEventListener('click', () => { if (confirm('Supprimer cette question ? Elle ne sera plus posée dans l\'application (tu pourras la rétablir).')) { corr.modifs[choisie.q.cle] = { ...(corr.modifs[choisie.q.cle] || {}), supprime: true }; enregistre(); dessineEditeur(); dessineListe(); } });
@@ -373,6 +390,11 @@ async function montreImage(img, f) {
   if (imagesLocales.has(f)) { img.src = imagesLocales.get(f); return; }
   if (racine) { try { const file = await lisFichier(await (await dossierApp()).getDirectoryHandle('images'), f.slice(7)); if (file) { const u = URL.createObjectURL(file); imagesLocales.set(f, u); img.src = u; return; } } catch (e) {} }
   img.src = `../${app.id}/${f}`;
+}
+let PRESSE = null;
+function presseImage() {
+  if (!PRESSE) { try { PRESSE = JSON.parse(localStorage.getItem('atelier-presse-image') || 'null'); } catch (e) { PRESSE = null; } }
+  return PRESSE && PRESSE.f ? PRESSE : null;
 }
 function poseImage(fichier, legende) {
   const f = formeChoisie(), v = valeurs();
