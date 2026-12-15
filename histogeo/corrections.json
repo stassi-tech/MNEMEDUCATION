@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v6",
- "maj": "2026-12-15T21:10:24.187Z",
+ "maj": "2026-12-15T21:18:14.388Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -211,6 +211,24 @@
     "Carte postale représentant la maison natale de Jeanne d’Arc et le monument Mercié à Domrémy-la-Pucelle"
    ],
    "docOu": "c"
+  },
+  "qd1osx3": {
+   "doc": [
+    "Queen Eleanor (Frederick Sandys, 1858).jpg",
+    "Frederick Sandys, La reine Aliénor, 1858"
+   ]
+  },
+  "q1femf9r": {
+   "doc": [
+    "Queen Eleanor (Frederick Sandys, 1858).jpg",
+    "Frederick Sandys, La reine Aliénor, 1858"
+   ]
+  },
+  "q1rn3vug": {
+   "doc": [
+    "Fontevraud Chor.JPG",
+    ""
+   ]
   }
  },
  "ajouts": []

@@ -28,3 +28,13 @@
 # haroun | | Haroun al-Rachid
 # colomb | | Christophe Colomb
 # leonard | | Léonard de Vinci
+# voltaire | | Voltaire
+# louverture | | Toussaint Louverture
+# robespierre | | Robespierre
+# jaures | | Jean Jaurès
+# poilus | | Les poilus de la Grande Guerre
+# totalitaires | | Les régimes totalitaires
+# moulin | | Jean Moulin
+# veil | | Simone Veil
+# mandela | | Nelson Mandela
+# mlk | | Martin Luther King

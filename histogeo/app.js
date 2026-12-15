@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v10';
+const APP_VERSION = 'v11';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -5104,6 +5104,686 @@ const SAVANTS = [
   "portrait": {
    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Leonardo_da_Vinci_-_presumed_self-portrait_-_WGA12798.jpg?width=1280",
    "leg": "Un dessin à la sanguine, que l'on pense être mon autoportrait"
+  }
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Voltaire",
+  "dates": "1694 – 1778",
+  "domaine": "Histoire",
+  "voix": "homme",
+  "id": "voltaire",
+  "partie": "histoire",
+  "apres": "43-xviii",
+  "titre": "Voltaire, le combat pour la tolérance",
+  "retenir": "Philosophe des Lumières, il a combattu l'intolérance religieuse et l'injustice, notamment dans l'affaire Calas.",
+  "texte": "Je m'appelle François-Marie Arouet, mais tout le monde me connaît sous le nom que j'ai choisi : Voltaire. Je suis né à Paris en 1694, sous le règne de Louis XIV. Jeune, j'ai écrit des poèmes qui se moquaient des puissants. On m'a enfermé à la Bastille, sans procès, pendant presque un an. Plus tard, j'ai dû partir en exil en Angleterre. Là-bas, j'ai admiré un pays où l'on pouvait écrire plus librement. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Encyclopedie_frontispice_full.jpg?width=1280 | Le frontispice de l'Encyclopédie de Diderot et d'Alembert | enchaîné 10] J'ai appartenu au mouvement des Lumières. Les philosophes des Lumières voulaient éclairer les hommes par la raison et le savoir, contre l'ignorance et les préjugés. J'ai écrit des articles pour l'Encyclopédie de Diderot et d'Alembert. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau_de_Voltaire_%C3%A0_Ferney_10.JPG?width=1280 | Mon château de Ferney, tout près de la frontière suisse | enchaîné 10] Pour écrire en paix, je me suis installé à Ferney, tout près de la Suisse : si la police du roi venait, je pouvais passer la frontière. J'y ai écrit des milliers de lettres et des contes, comme Candide. [image: https://commons.wikimedia.org/wiki/Special:FilePath/History_print_%27Calas_%27_farewell_to_his_family_%27_BWB_652%2C_BWB_652.tiff?width=1280 | Les adieux de Jean Calas à sa famille, gravure du XVIIIe siècle | enchaîné 10] En 1762, à Toulouse, un marchand protestant, Jean Calas, a été accusé d'avoir tué son fils parce qu'il voulait devenir catholique. Sans preuve, il a été condamné et mis à mort. J'ai mené une campagne pendant trois ans. J'ai écrit le Traité sur la tolérance. En 1765, Calas a été déclaré innocent. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Paris_5e_-_Panth%C3%A9on_-_Statue_de_Voltaire_%28Jean-Antoine_Houdon%29_02.jpg?width=1280 | Ma statue par Houdon, au Panthéon | enchaîné 10] Je suis mort à Paris en 1778. Pendant la Révolution, mes cendres ont été transportées au Panthéon. Mes idées sur la tolérance et la liberté d'expression sont dans la Déclaration des droits de l'homme de 1789. [retour | 5]",
+  "questions": [
+   {
+    "q": "À quel mouvement d'idées Voltaire appartenait-il ?",
+    "r": "les Lumières",
+    "f": [
+     "la Renaissance",
+     "le romantisme"
+    ],
+    "e": "Aux <strong>Lumières</strong> : éclairer les hommes par la raison."
+   },
+   {
+    "q": "Pour qui Voltaire s'est-il battu dans l'affaire de 1762 ?",
+    "r": "Jean Calas, un protestant condamné sans preuve",
+    "f": [
+     "un général de Louis XV",
+     "un roi d'Angleterre"
+    ],
+    "e": "Pour <strong>Jean Calas</strong>, déclaré innocent en 1765."
+   },
+   {
+    "q": "Quel texte Voltaire a-t-il écrit sur cette affaire ?",
+    "r": "le Traité sur la tolérance",
+    "f": [
+     "le Contrat social",
+     "l'Encyclopédie"
+    ],
+    "e": "Le <strong>Traité sur la tolérance</strong>."
+   },
+   {
+    "q": "Pourquoi Voltaire s'est-il installé à Ferney ?",
+    "r": "parce que c'était tout près de la Suisse",
+    "f": [
+     "parce que le roi lui avait donné le château",
+     "pour être près de Versailles"
+    ],
+    "e": "À la <strong>frontière suisse</strong>, il pouvait fuir la police du roi."
+   },
+   {
+    "q": "Dans quel texte de 1789 retrouve-t-on des idées de Voltaire ?",
+    "r": "la Déclaration des droits de l'homme et du citoyen",
+    "f": [
+     "l'édit de Nantes",
+     "le Code civil"
+    ],
+    "e": "Dans la <strong>Déclaration des droits de l'homme et du citoyen</strong>."
+   }
+  ],
+  "cours": [
+   1,
+   3
+  ],
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Nicolas_de_Largilli%C3%A8re_-_Portrait_de_Voltaire_%281694-1778%29_en_1718_-_P208_-_mus%C3%A9e_Carnavalet_-_5.jpg?width=1280",
+   "leg": "Voltaire à vingt-quatre ans, peint par Nicolas de Largillière"
+  }
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Toussaint Louverture",
+  "dates": "1743 – 1803",
+  "domaine": "Histoire",
+  "voix": "homme",
+  "id": "louverture",
+  "partie": "histoire",
+  "apres": "43-xviii",
+  "titre": "Toussaint Louverture et la révolution de Saint-Domingue",
+  "retenir": "Ancien esclave, il a dirigé la révolution de Saint-Domingue, qui a conduit à l'indépendance d'Haïti en 1804.",
+  "texte": "Je m'appelle Toussaint. Je suis né esclave, sur une plantation de Saint-Domingue, une colonie française des Caraïbes. C'était la colonie la plus riche du monde : un demi-million d'esclaves y produisaient du sucre et du café. J'ai eu de la chance : j'ai appris à lire et j'ai été affranchi, c'est-à-dire libéré, vers l'âge de trente ans. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Insurrection_des_esclaves_noires_de_Saint-Domingue_%28Actuelle_R%C3%A9publique_Dominicaine%29_contre_les_colons_blancs._le_22_ao%C3%BB%2C_G.23471.jpg?width=1280 | La révolte des esclaves de Saint-Domingue, en août 1791 | enchaîné 10] En août 1791, deux ans après le début de la Révolution française, les esclaves du nord de l'île se sont révoltés. Je les ai rejoints et je suis devenu l'un de leurs chefs. On m'a surnommé Louverture, celui qui ouvre le chemin. En 1794, la Convention, à Paris, a aboli l'esclavage dans toutes les colonies. Je me suis alors battu pour la République française, contre les Anglais et les Espagnols. Je suis devenu gouverneur de l'île. Mais en 1802, Bonaparte a envoyé une armée pour reprendre le contrôle de Saint-Domingue, et il a rétabli l'esclavage dans d'autres colonies. On m'a capturé par traîtrise. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Fort_de_Joux_02.jpg?width=1280 | Le fort de Joux, dans le Jura | enchaîné 10] On m'a enfermé au fort de Joux, dans les montagnes du Jura. Le froid et la faim m'ont tué en avril 1803. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Citadelle_Laferri%C3%A8re_Aerial_View.jpg?width=1280 | La citadelle Laferrière, construite par les Haïtiens après l'indépendance | enchaîné 10] Mes compagnons ont continué le combat et vaincu l'armée de Bonaparte. Le 1er janvier dix-huit cent quatre, Saint-Domingue est devenue Haïti : la première république fondée par d'anciens esclaves. [retour | 5]",
+  "questions": [
+   {
+    "q": "De quelle colonie Toussaint Louverture était-il originaire ?",
+    "r": "Saint-Domingue",
+    "f": [
+     "la Martinique",
+     "la Réunion"
+    ],
+    "e": "<strong>Saint-Domingue</strong>, aujourd'hui Haïti."
+   },
+   {
+    "q": "Que veut dire le surnom « Louverture » ?",
+    "r": "celui qui ouvre le chemin",
+    "f": [
+     "celui qui ferme les portes",
+     "celui qui écrit des lois"
+    ],
+    "e": "Celui qui <strong>ouvre le chemin</strong>."
+   },
+   {
+    "q": "En quelle année la Convention a-t-elle aboli l'esclavage pour la première fois ?",
+    "r": "1794",
+    "f": [
+     "1848",
+     "1789"
+    ],
+    "e": "En <strong>1794</strong>. Bonaparte l'a rétabli en 1802, et il a été aboli définitivement en 1848."
+   },
+   {
+    "q": "Où Toussaint Louverture est-il mort ?",
+    "r": "au fort de Joux, dans le Jura",
+    "f": [
+     "à Saint-Domingue",
+     "à Paris"
+    ],
+    "e": "Prisonnier au <strong>fort de Joux</strong>, dans le Jura."
+   },
+   {
+    "q": "Quel pays est né de la révolution de Saint-Domingue ?",
+    "r": "Haïti",
+    "f": [
+     "Cuba",
+     "le Mexique"
+    ],
+    "e": "<strong>Haïti</strong>, indépendant le 1er janvier 1804."
+   }
+  ],
+  "cours": [
+   2,
+   4
+  ],
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Toussaint_Louverture_-_Auguste_Bry_-_btv1b105012362.jpg?width=1280",
+   "leg": "Toussaint Louverture, lithographie d'Auguste Bry"
+  }
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Robespierre",
+  "dates": "1758 – 1794",
+  "domaine": "Histoire",
+  "voix": "homme",
+  "id": "robespierre",
+  "partie": "histoire",
+  "apres": "43-xviii",
+  "titre": "Robespierre et la Terreur",
+  "retenir": "Député révolutionnaire, il a défendu le suffrage pour tous les hommes, puis a dirigé la Terreur avant d'être guillotiné en 1794.",
+  "texte": "Je m'appelle Maximilien de Robespierre. Je suis né à Arras en 1758. Orphelin de mère très jeune, j'ai fait mes études à Paris grâce à une bourse, puis je suis devenu avocat dans ma ville. En 1789, j'ai été élu député aux États généraux. J'admirais Rousseau. À l'Assemblée, j'ai défendu le droit de vote pour tous les hommes, riches ou pauvres, l'abolition de l'esclavage et la fin de la peine de mort. On m'appelait l'Incorruptible. En 1792, la France est entrée en guerre contre l'Autriche et la Prusse. Le roi Louis XVI a été renversé, la République proclamée. Le roi a été jugé et guillotiné en janvier 1793. La République était menacée de partout : guerre aux frontières, révoltes en Vendée et dans plusieurs villes. Je suis entré au Comité de salut public, qui gouvernait le pays. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Tribunal_r%C3%A9volutionnaire_04.jpg?width=1280 | Une séance du Tribunal révolutionnaire | enchaîné 10] Nous avons mis la Terreur à l'ordre du jour. On arrêtait les « suspects ». Le Tribunal révolutionnaire jugeait vite et condamnait souvent à mort. Des milliers de personnes ont été guillotinées, dont beaucoup d'innocents, et des dizaines de milliers sont mortes dans la guerre de Vendée. J'ai fait guillotiner des révolutionnaires qui n'étaient pas d'accord avec moi, comme Danton. Beaucoup de députés ont alors eu peur d'être les suivants. Le 9 thermidor, c'est-à-dire le 27 juillet 1794, les députés m'ont fait arrêter. J'ai été guillotiné le lendemain. Aujourd'hui encore, les historiens débattent : défenseur du peuple, ou responsable de la Terreur ? Les deux sont vrais. [retour | 5]",
+  "questions": [
+   {
+    "q": "Comment surnommait-on Robespierre ?",
+    "r": "l'Incorruptible",
+    "f": [
+     "le Roi-Soleil",
+     "le Petit Caporal"
+    ],
+    "e": "L'<strong>Incorruptible</strong>."
+   },
+   {
+    "q": "Comment s'appelle la période où l'on a arrêté et guillotiné les « suspects » ?",
+    "r": "la Terreur",
+    "f": [
+     "la Restauration",
+     "la Renaissance"
+    ],
+    "e": "La <strong>Terreur</strong>, en 1793 et 1794."
+   },
+   {
+    "q": "Quel comité Robespierre a-t-il dirigé ?",
+    "r": "le Comité de salut public",
+    "f": [
+     "le Conseil d'État",
+     "le Sénat"
+    ],
+    "e": "Le <strong>Comité de salut public</strong>."
+   },
+   {
+    "q": "Quel droit Robespierre a-t-il défendu à l'Assemblée ?",
+    "r": "le droit de vote pour tous les hommes",
+    "f": [
+     "le droit de vote pour les seuls riches",
+     "le droit du roi de tout décider"
+    ],
+    "e": "Le <strong>droit de vote pour tous les hommes</strong>, riches ou pauvres."
+   },
+   {
+    "q": "Comment Robespierre est-il mort ?",
+    "r": "guillotiné en juillet 1794",
+    "f": [
+     "de vieillesse en exil",
+     "à la bataille de Waterloo"
+    ],
+    "e": "Il a été <strong>guillotiné</strong> après le 9 thermidor, en juillet 1794."
+   }
+  ],
+  "cours": [
+   1,
+   2
+  ],
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Robespierre.jpg?width=1280",
+   "leg": "Robespierre, portrait anonyme du musée Carnavalet"
+  }
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Jean Jaurès",
+  "dates": "1859 – 1914",
+  "domaine": "Histoire",
+  "voix": "homme",
+  "id": "jaures",
+  "partie": "histoire",
+  "apres": "43-france19",
+  "titre": "Jean Jaurès, la justice sociale et la paix",
+  "retenir": "Député socialiste, il a défendu les ouvriers, la laïcité et la paix ; il a été assassiné le 31 juillet 1914.",
+  "texte": "Je m'appelle Jean Jaurès. Je suis né à Castres, dans le Tarn, en 1859. J'ai été professeur de philosophie, puis député, sous la Troisième République. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Carmaux_Tarn.JPG?width=1280 | Carmaux, la ville des mineurs du Tarn | enchaîné 10] En 1892, les mineurs de Carmaux, dans le Tarn, ont fait grève : leur patron avait renvoyé l'un d'eux, élu maire. Je les ai soutenus. Ils m'ont élu député. Je suis devenu socialiste : je voulais que les ouvriers vivent mieux et aient plus de droits. J'ai défendu le capitaine Dreyfus, un officier juif condamné à tort pour trahison. J'ai aussi défendu la loi de 1905, qui sépare les Églises et l'État : la République n'a plus de religion officielle et chacun croit ce qu'il veut. En 1904, j'ai fondé un journal, L'Humanité. En 1905, j'ai aidé à réunir les socialistes dans un seul parti. Je voyais monter la guerre en Europe. Je pensais que les ouvriers de tous les pays devaient s'unir pour l'empêcher. Certains m'accusaient de trahir la France. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Caf%C3%A9_du_Croissant_plaque.jpg?width=1280 | La plaque du café du Croissant, à Paris | enchaîné 10] Le 31 juillet 1914, je dînais au café du Croissant, à Paris. Un jeune homme qui voulait la guerre m'a tué d'un coup de revolver. Trois jours plus tard, l'Allemagne déclarait la guerre à la France. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Paris%2C_Panth%C3%A9on_--_2014_--_1667.jpg?width=1280 | Le Panthéon, où je repose depuis 1924 | enchaîné 10] En 1924, mes cendres ont été transportées au Panthéon. Des milliers de rues et d'écoles portent mon nom. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quel journal Jean Jaurès a-t-il fondé en 1904 ?",
+    "r": "L'Humanité",
+    "f": [
+     "Le Monde",
+     "Le Figaro"
+    ],
+    "e": "<strong>L'Humanité</strong>."
+   },
+   {
+    "q": "Quels travailleurs Jaurès a-t-il soutenus à Carmaux ?",
+    "r": "les mineurs",
+    "f": [
+     "les pêcheurs",
+     "les boulangers"
+    ],
+    "e": "Les <strong>mineurs</strong> de Carmaux, en grève en 1892."
+   },
+   {
+    "q": "Que dit la loi de 1905, défendue par Jaurès ?",
+    "r": "les Églises et l'État sont séparés",
+    "f": [
+     "l'école devient payante",
+     "les femmes peuvent voter"
+    ],
+    "e": "La loi de 1905 <strong>sépare les Églises et l'État</strong> : c'est la laïcité."
+   },
+   {
+    "q": "Pour quoi Jaurès s'est-il battu juste avant 1914 ?",
+    "r": "la paix",
+    "f": [
+     "la guerre contre l'Allemagne",
+     "le retour du roi"
+    ],
+    "e": "Pour la <strong>paix</strong>."
+   },
+   {
+    "q": "Quand Jaurès a-t-il été assassiné ?",
+    "r": "le 31 juillet 1914, juste avant la guerre",
+    "f": [
+     "le 14 juillet 1789",
+     "le 11 novembre 1918"
+    ],
+    "e": "Le <strong>31 juillet 1914</strong>, trois jours avant la déclaration de guerre."
+   }
+  ],
+  "cours": [
+   2,
+   4
+  ],
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/%28Castres%29_Jean_Jaur%C3%A8s_par_Gabriel_Pech.jpg?width=1280",
+   "leg": "La statue de Jean Jaurès à Castres, sa ville natale"
+  }
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Les poilus de la Grande Guerre",
+  "dates": "1914 – 1918",
+  "domaine": "Histoire",
+  "voix": "homme",
+  "id": "poilus",
+  "partie": "histoire",
+  "apres": "43-guerres",
+  "titre": "Les poilus, les soldats de la Grande Guerre",
+  "retenir": "Huit millions de Français ont été mobilisés ; près d'un million quatre cent mille sont morts. Verdun, en 1916, est le symbole de leur souffrance.",
+  "texte": "Nous sommes les poilus, les soldats français de la Première Guerre mondiale. On nous appelait ainsi parce que, dans les tranchées, nous ne pouvions pas nous raser. En août 1914, nous sommes partis à la guerre en pensant rentrer pour Noël. Nous étions paysans, ouvriers, instituteurs. Huit millions de Français ont été mobilisés, dont des soldats venus des colonies, d'Afrique et d'Asie. Dès l'automne, le front s'est figé. Nous avons creusé des tranchées, de la mer du Nord à la Suisse. Nous y vivions dans la boue, avec les rats et les poux, sous les obus. En 1916, à Verdun, la bataille a duré dix mois. Les obus ont labouré la terre au point de faire disparaître des villages entiers. Plus de trois cent mille soldats, français et allemands, y sont morts. Nous écrivions sans cesse à nos familles. Nos lettres étaient lues par des contrôleurs, alors nous n'osions pas tout raconter. En 1917, épuisés, certains d'entre nous ont refusé de monter à l'assaut : ce sont les mutineries. Le 11 novembre 1918, l'armistice a été signé. Près d'un million quatre cent mille soldats français ne sont pas rentrés. Beaucoup de ceux qui sont revenus étaient blessés pour toujours. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Verdun_-_Cimeti%C3%A8re_de_Douaumont_%281%29.jpg?width=1280 | Le cimetière et l'ossuaire de Douaumont, près de Verdun | enchaîné 10] Après la guerre, chaque commune de France a construit un monument aux morts, avec nos noms. Chaque 11 novembre, on s'y rassemble encore pour se souvenir de nous. [retour | 5]",
+  "questions": [
+   {
+    "q": "Pourquoi appelait-on les soldats français des « poilus » ?",
+    "r": "parce qu'ils ne pouvaient pas se raser dans les tranchées",
+    "f": [
+     "parce qu'ils portaient des manteaux de fourrure",
+     "parce qu'ils venaient de la montagne"
+    ],
+    "e": "Dans les tranchées, ils ne pouvaient pas <strong>se raser</strong>."
+   },
+   {
+    "q": "Quelle bataille de 1916 est devenue le symbole de la Grande Guerre ?",
+    "r": "Verdun",
+    "f": [
+     "Waterloo",
+     "Austerlitz"
+    ],
+    "e": "<strong>Verdun</strong> : dix mois de combats."
+   },
+   {
+    "q": "Quand l'armistice a-t-il été signé ?",
+    "r": "le 11 novembre 1918",
+    "f": [
+     "le 8 mai 1945",
+     "le 14 juillet 1919"
+    ],
+    "e": "Le <strong>11 novembre 1918</strong>."
+   },
+   {
+    "q": "Combien de soldats français sont morts pendant la Grande Guerre ?",
+    "r": "près d'un million quatre cent mille",
+    "f": [
+     "environ dix mille",
+     "environ cent mille"
+    ],
+    "e": "Près d'<strong>un million quatre cent mille</strong>."
+   },
+   {
+    "q": "Que trouve-t-on dans chaque commune de France depuis cette guerre ?",
+    "r": "un monument aux morts",
+    "f": [
+     "un château fort",
+     "une statue de Napoléon"
+    ],
+    "e": "Un <strong>monument aux morts</strong>."
+   }
+  ],
+  "cours": [
+   1,
+   2
+  ],
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/F%C3%A9lix_Vallotton%2C_1917_-_Verdun.jpg?width=1280",
+   "leg": "Verdun, peint par Félix Vallotton en 1917"
+  }
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Les régimes totalitaires",
+  "dates": "1917 – 1953",
+  "domaine": "Histoire",
+  "voix": "femme",
+  "id": "totalitaires",
+  "partie": "histoire",
+  "apres": "43-guerres",
+  "titre": "Les régimes totalitaires, du point de vue des victimes",
+  "retenir": "Le régime de Staline en URSS et le régime nazi d'Hitler en Allemagne ont contrôlé toute la société, supprimé les libertés et fait des millions de victimes.",
+  "texte": "Je ne suis pas un personnage de l'histoire. Je suis une voix qui te raconte ce qu'ont vécu des millions de personnes dans les régimes totalitaires, entre les deux guerres mondiales. Un régime totalitaire veut tout contrôler : la politique, l'économie, l'école, la presse, et même les pensées. Il n'y a qu'un seul parti, un chef adoré par la propagande, une police politique, et aucun droit de s'opposer. En URSS, Staline a pris le pouvoir à la fin des années vingt. Il a forcé les paysans à donner leurs terres. En Ukraine, une famine organisée a tué des millions de personnes. Ceux qu'on jugeait ennemis étaient envoyés au Goulag, des camps de travail forcé en Sibérie. [image: https://commons.wikimedia.org/wiki/Special:FilePath/GulagMemorial.jpg?width=1280 | La pierre des Solovki, à Moscou, en mémoire des victimes du Goulag | enchaîné 10] Des millions de prisonniers y sont passés. Plus d'un million y sont morts, de froid, de faim et d'épuisement. En Allemagne, Hitler et le parti nazi sont arrivés au pouvoir en 1933. Ils ont supprimé les autres partis, enfermé leurs opposants dans des camps de concentration, et persécuté les Juifs, chassés de leur travail et de l'école. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Stolpersteine_Berliner_Allee_83_%28Berlin-Wei%C3%9Fensee%29_Erich_%26_Helene_Blumenthal.jpg?width=1280 | Des « pierres sur lesquelles on trébuche », posées devant la maison de victimes des nazis, à Berlin | enchaîné 10] Pendant la Seconde Guerre mondiale, les nazis ont organisé l'extermination des Juifs d'Europe : six millions de personnes, dont un million et demi d'enfants, ont été assassinées. C'est la Shoah. Les Tsiganes ont aussi été exterminés. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Entr%C3%A9e_de_Birkenau_-_hiver.JPG?width=1280 | L'entrée du camp d'Auschwitz-Birkenau, en Pologne | enchaîné 10] Des hommes et des femmes ont résisté, comme les étudiants de la Rose blanche, à Munich, ou les écrivains qui ont témoigné sur le Goulag. Aujourd'hui, devant les maisons des victimes, on pose de petites plaques de laiton avec leur nom, pour ne pas les oublier. [retour | 5]",
+  "questions": [
+   {
+    "q": "Que veut contrôler un régime totalitaire ?",
+    "r": "toute la société, jusqu'aux pensées",
+    "f": [
+     "seulement l'armée",
+     "seulement les impôts"
+    ],
+    "e": "Il veut contrôler <strong>toute la société</strong>."
+   },
+   {
+    "q": "Qui dirigeait l'URSS à partir de la fin des années vingt ?",
+    "r": "Staline",
+    "f": [
+     "Hitler",
+     "Mussolini"
+    ],
+    "e": "<strong>Staline</strong>."
+   },
+   {
+    "q": "Qu'était le Goulag ?",
+    "r": "un ensemble de camps de travail forcé en URSS",
+    "f": [
+     "un parti politique allemand",
+     "un journal russe"
+    ],
+    "e": "Les <strong>camps de travail forcé</strong> de l'URSS."
+   },
+   {
+    "q": "Comment appelle-t-on l'extermination des Juifs d'Europe par les nazis ?",
+    "r": "la Shoah",
+    "f": [
+     "la Terreur",
+     "la Grande Guerre"
+    ],
+    "e": "La <strong>Shoah</strong> : six millions de morts."
+   },
+   {
+    "q": "En quelle année Hitler est-il arrivé au pouvoir en Allemagne ?",
+    "r": "1933",
+    "f": [
+     "1918",
+     "1945"
+    ],
+    "e": "En <strong>1933</strong>."
+   }
+  ],
+  "cours": [
+   1,
+   4
+  ],
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/M%C3%A9morial_de_la_Shoah_%40_Paris_%2831889709714%29.jpg?width=1280",
+   "leg": "Le mur des noms, au Mémorial de la Shoah, à Paris"
+  }
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Jean Moulin",
+  "dates": "1899 – 1943",
+  "domaine": "Histoire",
+  "voix": "homme",
+  "id": "moulin",
+  "partie": "histoire",
+  "apres": "43-guerres",
+  "titre": "Jean Moulin, l'unificateur de la Résistance",
+  "retenir": "Préfet devenu résistant, il a unifié la Résistance intérieure pour le général de Gaulle ; arrêté en 1943, il est mort sous la torture.",
+  "texte": "Je m'appelle Jean Moulin. Je suis né à Béziers en 1899. Je suis devenu préfet : je représentais l'État dans un département. J'aimais aussi dessiner, sous le nom de Romanin. En juin 1940, j'étais préfet à Chartres quand l'armée allemande est arrivée. Les Allemands ont voulu me faire signer un texte qui accusait faussement des soldats africains de l'armée française. J'ai refusé. Ils m'ont battu. Le gouvernement de Vichy, qui collaborait avec l'Allemagne, m'a renvoyé. J'ai rejoint le général de Gaulle à Londres. Il m'a confié une mission : unir tous les mouvements de résistance en France. En janvier 1942, j'ai été parachuté en Provence. Sous de faux noms, Rex puis Max, j'ai parcouru la France pour rencontrer les chefs des réseaux, très différents et souvent rivaux. Le 27 mai 1943, à Paris, j'ai présidé la première réunion du Conseil national de la Résistance. Tous les mouvements, les syndicats et les partis y reconnaissaient de Gaulle comme leur chef. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Caluire-et-Cuire_-_Maison_du_docteur_Dugoujon%2C_plaque_m%C3%A9morial_Jean_Moulin.jpg?width=1280 | La plaque de la maison du docteur Dugoujon, à Caluire, où j'ai été arrêté | enchaîné 10] Le 21 juin 1943, la Gestapo m'a arrêté à Caluire, près de Lyon. On m'a torturé, mais je n'ai rien dit. Je suis mort pendant mon transfert vers l'Allemagne, en juillet 1943. En 1964, mes cendres ont été portées au Panthéon. André Malraux a prononcé un discours célèbre : « Entre ici, Jean Moulin, avec ton terrible cortège ». [retour | 5]",
+  "questions": [
+   {
+    "q": "Quelle mission le général de Gaulle a-t-il confiée à Jean Moulin ?",
+    "r": "unir les mouvements de résistance",
+    "f": [
+     "commander l'armée en Afrique",
+     "négocier avec Hitler"
+    ],
+    "e": "Il devait <strong>unir la Résistance</strong> intérieure."
+   },
+   {
+    "q": "Quel conseil Jean Moulin a-t-il présidé le 27 mai 1943 ?",
+    "r": "le Conseil national de la Résistance",
+    "f": [
+     "le Conseil de sécurité de l'ONU",
+     "le Comité de salut public"
+    ],
+    "e": "Le <strong>Conseil national de la Résistance</strong>."
+   },
+   {
+    "q": "Où Jean Moulin a-t-il été arrêté ?",
+    "r": "à Caluire, près de Lyon",
+    "f": [
+     "à Londres",
+     "à Chartres"
+    ],
+    "e": "À <strong>Caluire</strong>, le 21 juin 1943."
+   },
+   {
+    "q": "Quel était le métier de Jean Moulin avant la guerre ?",
+    "r": "préfet",
+    "f": [
+     "instituteur",
+     "journaliste"
+    ],
+    "e": "Il était <strong>préfet</strong>."
+   },
+   {
+    "q": "Où reposent les cendres de Jean Moulin ?",
+    "r": "au Panthéon",
+    "f": [
+     "aux Invalides",
+     "à Colombey"
+    ],
+    "e": "Au <strong>Panthéon</strong>, depuis 1964."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ],
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Tomb_of_Jean_Moulin_in_Panth%C3%A9on%2C_August_2023.JPG?width=1280",
+   "leg": "Le tombeau de Jean Moulin, au Panthéon"
+  }
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Simone Veil",
+  "dates": "1927 – 2017",
+  "domaine": "Histoire",
+  "voix": "femme",
+  "id": "veil",
+  "partie": "histoire",
+  "apres": "43-republique",
+  "titre": "Simone Veil, de la déportation à l'Europe",
+  "retenir": "Rescapée d'Auschwitz, ministre de la Santé, elle a fait voter la loi de 1975 sur l'IVG, puis a été la première présidente du Parlement européen élu.",
+  "texte": "Je m'appelle Simone Jacob, devenue Simone Veil par mon mariage. Je suis née à Nice en 1927, dans une famille juive. En mars 1944, j'avais seize ans. La Gestapo m'a arrêtée à Nice, avec ma mère et mes sœurs. Nous avons été déportées au camp d'Auschwitz-Birkenau, en Pologne. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Entr%C3%A9e_de_Birkenau_-_hiver.JPG?width=1280 | L'entrée du camp d'Auschwitz-Birkenau | enchaîné 10] J'ai survécu au travail forcé, au froid et à la faim. Ma mère est morte du typhus quelques semaines avant la libération du camp de Bergen-Belsen. Mon père et mon frère ne sont jamais revenus. Rentrée en France, j'ai fait des études de droit et je suis devenue magistrate. Je me suis occupée des prisons, pour que les détenus soient traités plus dignement. En 1974, je suis devenue ministre de la Santé. J'ai défendu devant les députés, presque tous des hommes, une loi qui autorise les femmes à interrompre une grossesse. Les débats ont été très durs, et j'ai reçu beaucoup d'insultes. La loi a été votée en 1975. [image: https://commons.wikimedia.org/wiki/Special:FilePath/European_Parliament_Strasbourg_Hemicycle_-_Diliff.jpg?width=1280 | L'hémicycle du Parlement européen, à Strasbourg | enchaîné 10] J'étais convaincue que l'Europe devait s'unir pour ne plus jamais se faire la guerre. En 1979, les citoyens européens ont élu leurs députés pour la première fois. Je suis devenue la première présidente de ce Parlement européen. Toute ma vie, j'ai témoigné sur la Shoah auprès des jeunes. Je suis morte en 2017. Depuis 2018, je repose au Panthéon. [retour | 5]",
+  "questions": [
+   {
+    "q": "Dans quel camp Simone Veil a-t-elle été déportée à seize ans ?",
+    "r": "Auschwitz-Birkenau",
+    "f": [
+     "Buchenwald",
+     "le Goulag"
+    ],
+    "e": "À <strong>Auschwitz-Birkenau</strong>, en Pologne."
+   },
+   {
+    "q": "Quelle loi Simone Veil a-t-elle fait voter en 1975 ?",
+    "r": "la loi qui autorise l'interruption volontaire de grossesse",
+    "f": [
+     "la loi sur l'école obligatoire",
+     "la loi de séparation des Églises et de l'État"
+    ],
+    "e": "La loi sur l'<strong>interruption volontaire de grossesse</strong>, ou IVG."
+   },
+   {
+    "q": "De quelle assemblée Simone Veil a-t-elle été la première présidente élue en 1979 ?",
+    "r": "le Parlement européen",
+    "f": [
+     "l'Assemblée nationale",
+     "le Sénat"
+    ],
+    "e": "Du <strong>Parlement européen</strong>."
+   },
+   {
+    "q": "Dans quelle ville siège le Parlement européen ?",
+    "r": "Strasbourg",
+    "f": [
+     "Paris",
+     "Berlin"
+    ],
+    "e": "À <strong>Strasbourg</strong>."
+   },
+   {
+    "q": "Où repose Simone Veil depuis 2018 ?",
+    "r": "au Panthéon",
+    "f": [
+     "à Versailles",
+     "à Nice"
+    ],
+    "e": "Au <strong>Panthéon</strong>."
+   }
+  ],
+  "cours": [
+   1,
+   2
+  ],
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Tombeau_de_Simone_Veil_et_d%27Antoine_Veil_3.jpg?width=1280",
+   "leg": "Le tombeau de Simone Veil et de son mari, au Panthéon"
+  }
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Nelson Mandela",
+  "dates": "1918 – 2013",
+  "domaine": "Histoire",
+  "voix": "homme",
+  "id": "mandela",
+  "partie": "histoire",
+  "apres": "43-monde45",
+  "titre": "Nelson Mandela et la fin de l'apartheid",
+  "retenir": "Opposant à l'apartheid, emprisonné vingt-sept ans, il est devenu en 1994 le premier président noir de l'Afrique du Sud.",
+  "texte": "Je m'appelle Nelson Mandela. Je suis né en 1918 en Afrique du Sud, dans un village du peuple xhosa. J'ai fait des études de droit et je suis devenu avocat, à Johannesburg. En 1948, le gouvernement, dirigé par des Blancs, a mis en place l'apartheid : un système qui séparait les habitants selon leur couleur de peau. Les Noirs n'avaient pas le droit de vote, ne pouvaient pas vivre dans les mêmes quartiers, aller dans les mêmes écoles ou les mêmes plages. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Soweto_township.jpg?width=1280 | Soweto, le grand quartier noir de Johannesburg | enchaîné 10] Avec le Congrès national africain, l'ANC, j'ai lutté contre l'apartheid. D'abord par des manifestations pacifiques. Après le massacre de Sharpeville, en 1960, où la police a tué soixante-neuf manifestants, nous avons choisi la lutte armée. En 1964, j'ai été condamné à la prison à vie. J'ai passé dix-huit ans à Robben Island, une île face au Cap, à casser des pierres dans une carrière. J'ai passé vingt-sept ans en prison en tout. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Nelson_Mandela%27s_prison_cell_at_Robben_Island.jpg?width=1280 | Ma cellule de Robben Island | enchaîné 10] Dans le monde entier, des gens ont réclamé ma libération. Beaucoup de pays ont refusé de commercer avec l'Afrique du Sud. En 1990, j'ai enfin été libéré. Avec le président de Klerk, nous avons négocié la fin de l'apartheid. Nous avons reçu ensemble le prix Nobel de la paix. En 1994, pour la première fois, tous les Sud-Africains ont pu voter. J'ai été élu président. J'ai choisi la réconciliation plutôt que la vengeance : je voulais une « nation arc-en-ciel ». Je suis mort en 2013. [retour | 5]",
+  "questions": [
+   {
+    "q": "Qu'était l'apartheid ?",
+    "r": "un système qui séparait les habitants selon leur couleur de peau",
+    "f": [
+     "un parti qui défendait l'égalité",
+     "une fête nationale"
+    ],
+    "e": "L'<strong>apartheid</strong> séparait les habitants selon leur couleur de peau."
+   },
+   {
+    "q": "Combien d'années Nelson Mandela a-t-il passées en prison ?",
+    "r": "vingt-sept ans",
+    "f": [
+     "deux ans",
+     "cinquante ans"
+    ],
+    "e": "<strong>Vingt-sept ans</strong>, dont dix-huit à Robben Island."
+   },
+   {
+    "q": "En quelle année Mandela est-il devenu président de l'Afrique du Sud ?",
+    "r": "1994",
+    "f": [
+     "1964",
+     "2013"
+    ],
+    "e": "En <strong>1994</strong>, après les premières élections ouvertes à tous."
+   },
+   {
+    "q": "Quel prix Mandela a-t-il reçu avec le président de Klerk ?",
+    "r": "le prix Nobel de la paix",
+    "f": [
+     "la médaille d'or olympique",
+     "le prix Goncourt"
+    ],
+    "e": "Le <strong>prix Nobel de la paix</strong>, en 1993."
+   },
+   {
+    "q": "Comment Mandela voulait-il appeler la nouvelle Afrique du Sud ?",
+    "r": "une nation arc-en-ciel",
+    "f": [
+     "une nation soleil",
+     "un royaume uni"
+    ],
+    "e": "Une <strong>nation arc-en-ciel</strong>, réconciliée."
+   }
+  ],
+  "cours": [
+   0,
+   2
+  ],
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Nelson_Mandela%27s_prison_cell%2C_Robben_Island%2C_South_Africa.jpg?width=1280",
+   "leg": "Ma cellule, dans la prison de Robben Island"
+  }
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Martin Luther King",
+  "dates": "1929 – 1968",
+  "domaine": "Histoire",
+  "voix": "homme",
+  "id": "mlk",
+  "partie": "histoire",
+  "apres": "43-monde45",
+  "titre": "Martin Luther King et les droits civiques",
+  "retenir": "Pasteur américain, il a mené par la non-violence la lutte des Afro-Américains pour l'égalité des droits ; prix Nobel de la paix en 1964, assassiné en 1968.",
+  "texte": "Je m'appelle Martin Luther King. Je suis né en 1929 à Atlanta, dans le sud des États-Unis. Comme mon père, je suis devenu pasteur. Dans le Sud, la ségrégation séparait les Noirs et les Blancs : écoles, restaurants, toilettes, places dans les bus. Dans beaucoup d'États, on empêchait les Noirs de voter. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Rosa_Parks_Bus.jpg?width=1280 | Le bus de Montgomery où Rosa Parks a refusé de céder sa place, aujourd'hui dans un musée | enchaîné 10] En 1955, à Montgomery, une couturière noire, Rosa Parks, a refusé de céder sa place à un Blanc dans un bus. Elle a été arrêtée. J'ai organisé le boycott des bus : pendant plus d'un an, les Noirs de la ville sont allés travailler à pied. La Cour suprême a fini par interdire la ségrégation dans les bus. J'ai choisi la non-violence, comme Gandhi en Inde : manifester, boycotter, désobéir aux lois injustes, sans jamais frapper. J'ai été arrêté une trentaine de fois. Le 28 août 1963, à Washington, devant plus de deux cent mille personnes, j'ai dit : « Je fais un rêve : qu'un jour mes quatre petits enfants vivront dans une nation où on ne les jugera pas sur la couleur de leur peau. » [image: https://commons.wikimedia.org/wiki/Special:FilePath/Edmund_Pettus_Bridge%2C_Selma%2C_Alabama.jpg?width=1280 | Le pont Edmund Pettus, à Selma, en Alabama | enchaîné 10] En 1964, j'ai reçu le prix Nobel de la paix. En 1965, à Selma, la police a frappé des manifestants sur ce pont. Peu après, une loi a garanti le droit de vote des Noirs. Le 4 avril 1968, à Memphis, un homme m'a tué d'un coup de fusil. J'avais trente-neuf ans. Aux États-Unis, un jour férié porte mon nom. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quelle méthode de lutte Martin Luther King a-t-il choisie ?",
+    "r": "la non-violence",
+    "f": [
+     "la lutte armée",
+     "la fuite à l'étranger"
+    ],
+    "e": "La <strong>non-violence</strong>, comme Gandhi."
+   },
+   {
+    "q": "Qu'a fait Rosa Parks à Montgomery en 1955 ?",
+    "r": "elle a refusé de céder sa place à un Blanc dans un bus",
+    "f": [
+     "elle a été élue maire",
+     "elle a écrit une loi"
+    ],
+    "e": "Elle a <strong>refusé de céder sa place</strong> dans un bus."
+   },
+   {
+    "q": "Par quels mots commence le grand discours de 1963 ?",
+    "r": "« Je fais un rêve »",
+    "f": [
+     "« Entre ici, Jean Moulin »",
+     "« Quoi qu'il arrive »"
+    ],
+    "e": "« <strong>Je fais un rêve</strong> », en anglais « I have a dream »."
+   },
+   {
+    "q": "Qu'était la ségrégation ?",
+    "r": "la séparation des Noirs et des Blancs dans la vie quotidienne",
+    "f": [
+     "un impôt sur les bus",
+     "un parti politique"
+    ],
+    "e": "La <strong>ségrégation</strong> séparait Noirs et Blancs."
+   },
+   {
+    "q": "Quel prix Martin Luther King a-t-il reçu en 1964 ?",
+    "r": "le prix Nobel de la paix",
+    "f": [
+     "l'Oscar",
+     "le prix Goncourt"
+    ],
+    "e": "Le <strong>prix Nobel de la paix</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   3
+  ],
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Lincoln_Memorial_east_side.JPG?width=1280",
+   "leg": "Le Lincoln Memorial, à Washington, devant lequel j'ai fait mon grand discours"
   }
  }
 ];

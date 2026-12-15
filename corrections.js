@@ -40,7 +40,7 @@
   }
   const lire = (x) => {
     const f = forme(x);
-    if (f === 'objet') return { q: x.q, r: x.r, f: Array.isArray(x.f) ? x.f.slice() : [], e: x.e || '', doc: Array.isArray(x.doc) ? x.doc.slice() : null, docOu: x.docOu || 'q' };
+    if (f === 'objet') return { q: x.q, r: x.r, f: Array.isArray(x.f) ? x.f.slice() : [], e: x.e || '', doc: Array.isArray(x.doc) ? x.doc.slice() : null, docOu: x.docOu || 'q', docs: Array.isArray(x.docs) && x.docs.length ? x.docs.map((d) => d.slice()) : null };
     if (f === 'tuple') return { q: x[0], r: x[1], f: x[2].slice(), e: typeof x[3] === 'string' ? x[3] : '' };
     return { titre: x.titre || '', img: x.img, leg: x.leg || '' };
   };
@@ -73,6 +73,16 @@
   /* --- Les images : une image de Wikimedia Commons, ou une image du dossier « images » de l'application --- */
   const urlImage = (f, l = 900) => (/^images\//.test(f) ? f : `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(String(f).replace(/ /g, '_'))}?width=${l}`);
   const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  /* v3 : jusqu'à trois images par question (doc, puis docs), côte à côte */
+  function figuresDocs(L) {
+    L = (L || []).filter((d) => d && d[0]);
+    return L.length === 1 ? figureDoc(L[0]) : `<div class="mnemo-images">${L.map(figureDoc).join('')}</div>`;
+  }
+  function imagesDe(x, figure) {
+    const autres = (x.docs || []).filter((d) => d && d[0]);
+    if (String(figure || '').includes('hg-doc')) return autres.length ? `<div class="mnemo-images">${figure}${autres.map(figureDoc).join('')}</div>` : figure;
+    return figuresDocs([x.doc, ...autres]);
+  }
   function figureDoc(doc) {
     const [f, leg] = doc;
     const credit = /^images\//.test(f) ? '' : ` <a class="hg-credit" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(String(f).replace(/ /g, '_'))}" target="_blank" rel="noopener">Wikimedia Commons</a>`;
@@ -84,7 +94,7 @@
     st.id = 'mnemo-corrections-style';
     st.textContent = `.hg-doc{margin:8px auto 2px;text-align:center}.hg-doc img{display:block;max-width:min(100%,620px);max-height:46vh;width:auto;height:auto;margin:0 auto;border-radius:6px;box-shadow:0 3px 10px rgba(0,0,0,.45)}
 .hg-doc figcaption{font-size:.82rem;color:rgba(244,241,230,.82);font-style:italic;margin-top:5px;line-height:1.3}.hg-doc .hg-credit{font-style:normal;font-size:.72rem;color:rgba(143,211,255,.85);text-decoration:underline;margin-left:4px;white-space:nowrap}
-.hg-doc.hg-sans-image img{display:none}@media (max-width:900px){.hg-doc img{max-height:34vh}}@media (max-width:700px){.hg-doc img{max-height:28vh}.hg-doc figcaption{font-size:.74rem}}`;
+.mnemo-images{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px auto 2px}.mnemo-images .hg-doc{flex:1 1 180px;max-width:340px;margin:0}.mnemo-images .hg-doc img{max-height:30vh}.hg-doc.hg-sans-image img{display:none}@media (max-width:900px){.hg-doc img{max-height:34vh}}@media (max-width:700px){.hg-doc img{max-height:28vh}.hg-doc figcaption{font-size:.74rem}}`;
     document.head.appendChild(st);
   }
   /* une image locale passée par un programme qui ne connaît que Commons (« Special:FilePath/images%2F… ») : on la remet sur le bon chemin */
@@ -99,7 +109,7 @@
     ajouteStyle();
     if (typeof depuisBanque === 'function' && !depuisBanque.__mnemo) {
       const avant = depuisBanque;
-      const apres = function (x) { const q = avant.apply(this, arguments); if (x && Array.isArray(x.doc) && q && !String(q.figure || '').includes('hg-doc')) q.figure = figureDoc(x.doc); return q; };
+      const apres = function (x) { const q = avant.apply(this, arguments); if (x && Array.isArray(x.doc) && q) q.figure = imagesDe(x, q.figure); return q; };
       apres.__mnemo = true;
       try { depuisBanque = apres; } catch (e) { /* pas modifiable : tant pis, l'image ne s'affichera pas ici */ }
     }
@@ -111,7 +121,7 @@
         if (B.length && Array.isArray(L)) L.forEach((q) => {
           const t = net(q.enonce).replace(/…/g, '');
           const x = B.find((y) => t.includes(net(y.q).replace(/…/g, '').slice(0, 70)));
-          if (x && !String(q.figure || '').includes('hg-doc')) q.figure = figureDoc(x.doc);
+          if (x) q.figure = imagesDe(x, q.figure);
         });
         return L;
       };
@@ -127,6 +137,7 @@
       if ('q' in m) x.q = m.q; if ('r' in m) x.r = m.r; if ('f' in m) x.f = m.f.slice(); if ('e' in m) x.e = m.e;
       if ('doc' in m) { if (m.doc) x.doc = m.doc.slice(); else delete x.doc; }
       if ('docOu' in m) x.docOu = m.docOu;
+      if ('docs' in m) { if (m.docs && m.docs.length) x.docs = m.docs.map((d) => d.slice()); else delete x.docs; }
       placeImage(x);
     } else if (f === 'tuple') {
       if ('q' in m) x[0] = m.q; if ('r' in m) x[1] = m.r; if ('f' in m) x[2] = m.f.slice(); if ('e' in m) x[3] = m.e;
@@ -139,6 +150,7 @@
     const o = { q: a.q, r: a.r, f: (a.f || []).slice(), e: a.e || '' };
     if (a.doc) o.doc = a.doc.slice();
     if (a.docOu) o.docOu = a.docOu;
+    if (a.docs && a.docs.length) o.docs = a.docs.map((d) => d.slice());
     placeImage(o);
     return o;
   }
@@ -148,11 +160,12 @@
   const IMAGES_CORRECTION = [];
   function placeImage(x) {
     if (!x || !Array.isArray(x.doc) || !x.doc[0]) return;
-    const ou = x.docOu || 'q';
-    if (ou.includes('c')) IMAGES_CORRECTION.push({ t: net(x.q).replace(/…/g, '').slice(0, 70), doc: x.doc.slice() });
-    if (!ou.includes('q')) { x.docCorrection = x.doc; delete x.doc; }
+    const ou = x.docOu || 'q', toutes = [x.doc, ...(x.docs || [])].map((d) => d.slice());
+    if (ou.includes('c')) IMAGES_CORRECTION.push({ t: net(x.q).replace(/…/g, '').slice(0, 70), docs: toutes });
+    if (!ou.includes('q')) { x.docCorrection = toutes; delete x.doc; delete x.docs; }
   }
   function brancheCorrection() {
+    ajouteStyle();
     if (typeof repondu !== 'function' || repondu.__mnemoCorr) return;
     const avant = repondu;
     const apres = function () {
@@ -163,7 +176,7 @@
         if (!q || !zone || zone.querySelector('.mnemo-img-correction')) return r;
         const t = net(q.enonce || q.q || '').replace(/…/g, '');
         const x = IMAGES_CORRECTION.find((y) => y.t && t.includes(y.t));
-        if (x) { zone.insertAdjacentHTML('beforeend', figureDoc(x.doc)); zone.lastElementChild.classList.add('mnemo-img-correction'); }
+        if (x) { zone.insertAdjacentHTML('beforeend', figuresDocs(x.docs)); zone.lastElementChild.classList.add('mnemo-img-correction'); }
       } catch (e) {}
       return r;
     };
@@ -255,7 +268,7 @@
     };
   }
 
-  window.MNEMO_CORRECTIONS = { inventaire, applique, figureDoc, urlImage, cle: (x) => CLES.get(x), version: 'v2' };
+  window.MNEMO_CORRECTIONS = { inventaire, applique, figureDoc, urlImage, cle: (x) => CLES.get(x), version: 'v3' };
   surveilleImagesLocales();
   if (ATELIER) return;
   brancheImages();

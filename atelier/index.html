@@ -117,7 +117,7 @@
 <iframe id="coulisse" title="Application ouverte en coulisse" aria-hidden="true"></iframe>
 <script>
 'use strict';
-const VERSION_ATELIER = 'v6';
+const VERSION_ATELIER = 'v7';
 const APPS = [
   { id: 'gram', nom: 'MNEMOGRAM' }, { id: 'ortho', nom: 'MNEMORTHO' }, { id: 'textes', nom: 'MNEMOTEXTES' },
   { id: 'maths', nom: 'MNEMOMATHS' }, { id: 'sciences', nom: 'MNEMOSCIENCES' }, { id: 'histogeo', nom: 'MNEMOHISTOGEO' },
@@ -291,6 +291,19 @@ function dessineEditeur() {
       <div class="rangee" style="margin-top:4px"><input class="texte" id="e-lien" placeholder="https://commons.wikimedia.org/wiki/File:…" style="flex:1;min-width:220px" /><button type="button" id="b-lien">Utiliser cette image</button></div>
       <div class="rangee">${(f === 'texte' ? v.img : doc && doc[0]) ? '<button type="button" id="b-copie">📋 Copier cette image et sa légende</button>' : ''}${presseImage() ? `<button type="button" id="b-colle" title="${esc(presseImage().leg || presseImage().f)}">📥 Coller l'image copiée</button>` : ''}</div>
       <div class="rangee"><button type="button" id="b-commons">🔍 Chercher une image sur Commons</button><button type="button" id="b-local">📁 Une image de mon ordinateur</button>${doc && doc[0] && f !== 'texte' ? '<button type="button" id="b-sansimg" class="danger">Retirer l\'image</button>' : ''}</div>`;
+    /* v7 : une deuxième et une troisième image, chacune avec sa légende */
+    if (f !== 'texte' && doc && doc[0]) {
+      const sup = v.docs || [];
+      h += `<div class="${ch('docs').trim()}" style="margin-top:14px;border-top:1px dashed #cdbfa9;padding-top:10px"><label class="champ" style="margin-top:0">Autres images de la question <small>(trois au plus ; elles s'affichent côte à côte, au même endroit que la première)</small></label>`;
+      sup.forEach((d, i) => {
+        h += `<div class="rangee" style="align-items:center;gap:10px;margin-top:8px"><div class="apercu" style="padding:6px;margin:0;width:120px;flex:none"><img id="apercu-sup-${i}" alt="" title="${esc(d[0])}" style="max-height:80px" /></div>
+          <div style="flex:1;min-width:200px"><b style="font-size:.85rem">Image ${i + 2}</b><input class="texte e-legsup" data-i="${i}" value="${esc(d[1] || '')}" placeholder="Sa légende" /></div>
+          <button type="button" class="danger b-retsup" data-i="${i}">Retirer</button></div>`;
+      });
+      if (sup.length < 2) h += `<div class="rangee" style="margin-top:8px"><input class="texte" id="e-liensup" placeholder="Adresse Commons de l'image ${sup.length + 2}" style="flex:1;min-width:220px" /><button type="button" id="b-liensup">➕ Ajouter cette image</button></div>
+        <div class="rangee"><button type="button" id="b-commons-sup">🔍 Chercher l'image ${sup.length + 2} sur Commons</button><button type="button" id="b-local-sup">📁 Image ${sup.length + 2} de mon ordinateur</button></div>`;
+      h += '</div>';
+    }
   } else if (f === 'tuple') {
     h += '<p style="font-size:.82rem;color:#6f675d;margin-top:12px">Ces questions-là (questions sur un texte) n\'ont pas d\'image à elles : l\'image est celle du texte, que l\'on change dans « Image du texte ». On peut les corriger ou les supprimer ; pour en ajouter une, demande-le-moi.</p>';
   }
@@ -328,11 +341,26 @@ function dessineEditeur() {
   };
   $('b-lien')?.addEventListener('click', prendLien);
   $('e-lien')?.addEventListener('keydown', (e) => { if (e.key === 'Enter') prendLien(); });
+  $('b-commons')?.addEventListener('click', () => { CIBLE_IMAGE = 0; }, true);
+  $('b-local')?.addEventListener('click', () => { CIBLE_IMAGE = 0; }, true);
   $('b-local')?.addEventListener('click', () => $('fichier-image').click());
+  /* v7 : les images 2 et 3 */
+  (valeurs().docs || []).forEach((d, i) => { if ($('apercu-sup-' + i)) montreImage($('apercu-sup-' + i), d[0]); });
+  document.querySelectorAll('.e-legsup').forEach((el) => el.addEventListener('input', () => {
+    const L = (valeurs().docs || []).map((d) => d.slice()); L[Number(el.dataset.i)][1] = el.value; change('docs', L);
+  }));
+  document.querySelectorAll('.b-retsup').forEach((el) => el.addEventListener('click', () => {
+    const L = (valeurs().docs || []).map((d) => d.slice()); L.splice(Number(el.dataset.i), 1); change('docs', L.length ? L : null); dessineEditeur();
+  }));
+  const ajouteSup = () => { const nom = nomDepuisLien($('e-liensup').value); if (!nom) { etat('Je ne reconnais pas cette adresse de Commons.', true); return; } CIBLE_IMAGE = (valeurs().docs || []).length + 1; poseImage(nom, ''); etat('Image ajoutée. Écris sa légende.'); const L = document.querySelectorAll('.e-legsup'); if (L.length) L[L.length - 1].focus(); };
+  $('b-liensup')?.addEventListener('click', ajouteSup);
+  $('e-liensup')?.addEventListener('keydown', (e) => { if (e.key === 'Enter') ajouteSup(); });
+  $('b-commons-sup')?.addEventListener('click', () => { CIBLE_IMAGE = (valeurs().docs || []).length + 1; ouvreCommons(); });
+  $('b-local-sup')?.addEventListener('click', () => { CIBLE_IMAGE = (valeurs().docs || []).length + 1; $('fichier-image').click(); });
   /* v6 : copier l'image et sa légende d'une question, pour la coller dans une autre */
   $('b-copie')?.addEventListener('click', () => {
     const w = valeurs(), t = formeChoisie() === 'texte';
-    const p = t ? { app: app, f: w.img, leg: w.leg || '' } : { app: app, f: w.doc[0], leg: w.doc[1] || '', ou: w.docOu || 'q' };
+    const p = t ? { app: app, f: w.img, leg: w.leg || '' } : { app: app, f: w.doc[0], leg: w.doc[1] || '', ou: w.docOu || 'q', docs: w.docs || null };
     try { localStorage.setItem('atelier-presse-image', JSON.stringify(p)); } catch (e) {}
     PRESSE = p; dessineEditeur();
     etat('Image et légende copiées. Ouvre une autre question, puis clique sur « Coller l\'image copiée ».');
@@ -341,11 +369,11 @@ function dessineEditeur() {
     const p = presseImage(); if (!p) return;
     if (/^images\//.test(p.f) && p.app !== app) { etat('Cette image vient de ton ordinateur et elle est rangée dans une autre appli : elle ne peut pas être collée ici. Ajoute-la de nouveau avec « Une image de mon ordinateur ».', true); return; }
     if (formeChoisie() === 'texte') { change('img', p.f); change('leg', p.leg); }
-    else { change('doc', [p.f, p.leg]); change('docOu', p.ou || 'q'); }
+    else { change('doc', [p.f, p.leg]); change('docOu', p.ou || 'q'); if (p.docs) change('docs', p.docs.map((d) => d.slice())); }
     dessineEditeur();
     etat('Image et légende collées. Tu peux encore modifier la légende.');
   });
-  $('b-sansimg')?.addEventListener('click', () => { change('doc', null); dessineEditeur(); });
+  $('b-sansimg')?.addEventListener('click', () => { const L = (valeurs().docs || []).map((x) => x.slice()); if (L.length) { change('doc', L.shift()); change('docs', L.length ? L : null); } else change('doc', null); dessineEditeur(); });
   $('b-orig')?.addEventListener('click', () => { if (confirm('Revenir à la question d\'origine ? Tes changements sur cette question seront effacés.')) { delete corr.modifs[choisie.q.cle]; enregistre(); dessineEditeur(); dessineListe(); } });
   $('b-supprimer')?.addEventListener('click', () => { if (confirm('Supprimer cette question ? Elle ne sera plus posée dans l\'application (tu pourras la rétablir).')) { corr.modifs[choisie.q.cle] = { ...(corr.modifs[choisie.q.cle] || {}), supprime: true }; enregistre(); dessineEditeur(); dessineListe(); } });
   $('b-retablir')?.addEventListener('click', () => { const m = corr.modifs[choisie.q.cle]; delete m.supprime; if (!Object.keys(m).length) delete corr.modifs[choisie.q.cle]; enregistre(); dessineEditeur(); dessineListe(); });
@@ -396,8 +424,14 @@ function presseImage() {
   if (!PRESSE) { try { PRESSE = JSON.parse(localStorage.getItem('atelier-presse-image') || 'null'); } catch (e) { PRESSE = null; } }
   return PRESSE && PRESSE.f ? PRESSE : null;
 }
+let CIBLE_IMAGE = 0;   /* v7 : 0 = la première image ; 1 ou 2 = la deuxième ou la troisième */
 function poseImage(fichier, legende) {
   const f = formeChoisie(), v = valeurs();
+  if (CIBLE_IMAGE > 0 && f !== 'texte') {
+    const L = (v.docs || []).map((d) => d.slice()), i = CIBLE_IMAGE - 1;
+    L[i] = [fichier, (L[i] && L[i][1]) || legende || ''];
+    CIBLE_IMAGE = 0; change('docs', L.slice(0, 2)); dessineEditeur(); return;
+  }
   if (f === 'texte') { change('img', fichier); if (legende !== undefined) change('leg', legende); }
   else change('doc', [fichier, (v.doc && v.doc[1]) || legende || '']);
   dessineEditeur();
@@ -534,7 +568,8 @@ async function ficheWord() {
       corps += para(runs('Bonne réponse : ', { gras: true }) + runs(String(v.r), { rouge: rougeSi('r'), barre }), { retrait: 360, apres: 0 });
       if ((v.f || []).length) corps += para(runs('Mauvaises réponses : ', { gras: true }) + runs(v.f.join(' ; '), { rouge: rougeSi('f'), barre }), { retrait: 360, apres: 0 });
       if (v.e) corps += para(runs('Explication : ', { gras: true }) + runs(v.e, { rouge: rougeSi('e'), barre }), { retrait: 360, apres: 0 });
-      if (v.doc && v.doc[0]) corps += para(runs('Image : ', { gras: true }) + runs(`${v.doc[1] ? net(v.doc[1]) : v.doc[0]}${(v.docOu || 'q') === 'c' ? ' (dans la correction)' : v.docOu === 'qc' ? ' (dans la question et la correction)' : ''}`, { rouge: rougeSi('doc'), barre }), { retrait: 360, apres: 0 });
+    if (v.doc && v.doc[0]) corps += para(runs('Image : ', { gras: true }) + runs(`${v.doc[1] ? net(v.doc[1]) : v.doc[0]}${(v.docOu || 'q') === 'c' ? ' (dans la correction)' : v.docOu === 'qc' ? ' (dans la question et la correction)' : ''}`, { rouge: rougeSi('doc'), barre }), { retrait: 360, apres: 0 });
+      if (v.docs && v.docs.length) v.docs.forEach((d, i) => { corps += para(runs(`Image ${i + 2} : `, { gras: true }) + runs(d[1] ? net(d[1]) : d[0])); });
       corps += para('', { apres: 80 });
     });
   }
