@@ -12,8 +12,11 @@
    pour les quatre niveaux ; des documents de Wikimedia Commons, des cartes muettes dessinées à partir de Natural Earth,
    une frise chronologique, un bilan et un quiz de cours par page. Programmes : cycles 2 et 3 du BO n° 22 du
    28 mai 2026 (CE1 à 6e), cycle 4 en vigueur (5e à 3e).
+   v2 : la voix ne lit plus « Ce temple » comme « centième temple » (les chiffres romains ne sont lus comme des
+   siècles que devant « siècle », « millénaire », « République »…).
+   v3 : la Maison carrée de Nîmes a une nouvelle image (l'ancienne ne s'affichait pas) ; les 95 images vérifiées une à une.
 */
-const APP_VERSION = 'v1';
+const APP_VERSION = 'v3';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -423,7 +426,13 @@ function voixHisto(t) {
   /* « 1914-1918 », « 1519–1522 » → « de 1914 à 1918 » (sauf si « de » ou « entre » précède déjà) */
   s = s.replace(/(\b(?:[Dd]e|[Ee]ntre)\s+)?(\d{3,4})\s?[-–]\s?(\d{2,4})\b/g, (m, avant, a, b) => (avant ? `${avant}${a} ${/entre/i.test(avant) ? 'et' : 'à'} ${b}` : `de ${a} à ${b}`));
   /* les siècles et les millénaires : « XVe », « IIIe millénaire », « Ier siècle » */
-  s = s.replace(/\b([IVXLC]+)(er|re|e)\b/g, (m, r, suf) => { const n = romainVersNombre(r); return n === 1 ? (suf === 're' ? 'première' : 'premier') : ordinal(n); });
+  /* v2 (Stéphane) : seulement devant « siècle », « millénaire », « République »… ; sinon « Ce temple » devenait
+     « centième temple » et « Le Moyen Âge » « cinquantième Moyen Âge ». « XVe et XVIe siècles » : les deux. */
+  const ordRomain = (m, r, suf) => { const n = romainVersNombre(r); return n === 1 ? (suf === 're' ? 'première' : 'premier') : ordinal(n); };
+  s = s.replace(/\b((?:[IVXLC]+(?:er|re|e)\s*(?:et|ou|au|à|,|-|–)\s*)*[IVXLC]+(?:er|re|e))(?=\s+(?:siècles?|millénaires?|République|Empire|Reich|croisade|dynastie|arrondissement|congrès|concile)\b)/g,
+    (groupe) => groupe.replace(/\b([IVXLC]+)(er|re|e)\b/g, ordRomain).replace(/\s*[-–]\s*/g, ' au '));
+  s = s.replace(/\ban ([IVX]+)\b/g, (m, r) => `an ${enLettres(romainVersNombre(r))}`);
+  s = s.replace(/\b([A-ZÉ][\p{L}-]+) Ier\b/gu, '$1 premier').replace(/\b([A-ZÉ][\p{L}-]+) Ire\b/gu, '$1 première');
   /* les rois, les reines, les papes : « Louis XIV », « Ramsès II » ; « François Ier » est déjà « premier » */
   s = s.replace(/\b([A-ZÉ][\p{L}-]+) ([IVX]{1,5})\b(?![\p{L}])/gu, (m, nom, r) => `${nom} ${enLettres(romainVersNombre(r))}`);
   s = s.replace(/\b(\d+) 000 000\b/g, '$1 millions').replace(/(\d) (?=\d{3}\b)/g, '$1');
@@ -877,9 +886,11 @@ function genFrise(REP, o = {}) {
   const types = ['date', 'ordre', ...(o.periodes ? ['periode', 'periode'] : []), ...(o.siecles ? ['siecle', 'siecle'] : [])];
   let recents = [];
   return (p) => {
-    const t = pick(types);
+    let t = pick(types);
     const libres = REP.filter((R) => !recents.includes(R[1]));
     const R = pick(libres.length ? libres : REP);
+    /* pas de « centième siècle avant Jésus-Christ » : les siècles seulement pour les dates après 1000 av. J.-C. */
+    if (t === 'siecle' && R[0] < -1000) t = 'date';
     recents = [...recents, R[1]].slice(-Math.min(8, REP.length - 2));
     const lib = R[1], Lib = majuscule(lib);
     if (t === 'periode') {
@@ -967,7 +978,7 @@ const CE_ROME = [
   { q: 'Où les Romains allaient-ils voir les combats de gladiateurs ?', r: 'à l\'amphithéâtre', f: ['au forum', 'aux thermes'], e: 'L\'<strong>amphithéâtre</strong> (comme le Colisée à Rome ou les arènes de Nîmes) accueillait les combats de gladiateurs.', doc: ['Cole Thomas Interior of the Colosseum Rome 1832.jpg', 'L\'intérieur du Colisée de Rome, peint par Thomas Cole en 1832'] },
   { q: 'Le <strong>forum</strong>, dans une ville romaine, c\'est…', r: 'la grande place au centre de la ville', f: ['les bains publics', 'une ferme'], e: 'Le <strong>forum</strong> est la grande place publique : on y fait du commerce, on y rend la justice, on y discute.' },
   { q: 'Les <strong>thermes</strong>, ce sont…', r: 'des bains publics', f: ['des écoles', 'des temples'], e: 'Aux <strong>thermes</strong>, les Romains se lavent, se baignent (eau chaude, tiède, froide), font du sport et se retrouvent.' },
-  { q: 'Ce temple de Nîmes, bien conservé, s\'appelle…', r: 'la Maison carrée', f: ['le Colisée', 'Notre-Dame'], e: 'La <strong>Maison carrée</strong> de Nîmes est un temple romain construit au début de notre ère.', doc: ['La Maison Carree a Nimes (BM 1941,1204.43).jpg', 'La Maison carrée de Nîmes, dessin ancien'] },
+  { q: 'Ce temple de Nîmes, bien conservé, s\'appelle…', r: 'la Maison carrée', f: ['le Colisée', 'Notre-Dame'], e: 'La <strong>Maison carrée</strong> de Nîmes est un temple romain construit au début de notre ère.', doc: ['Nîmes. Maison Carrée LCCN2017657475.jpg', 'La Maison carrée de Nîmes, photographie ancienne'] },
   { q: 'Une <strong>villa</strong>, en Gaule romaine, c\'est…', r: 'un grand domaine agricole à la campagne', f: ['une petite maison en ville', 'un bateau'], e: 'La <strong>villa</strong> est un grand domaine à la campagne, avec la maison du maître, les bâtiments agricoles et les champs.', n: 1 },
   { q: 'On appelle <strong>gallo-romains</strong>…', r: 'les habitants de la Gaule devenue romaine', f: ['les soldats de César', 'les rois du Moyen Âge'], e: 'Les <strong>Gallo-Romains</strong> mêlent les coutumes gauloises et romaines : la langue latine, les villes, les routes, les dieux.', n: 1 },
   { q: 'Au début du IIe siècle, l\'Empire romain…', r: 'est à son plus grand', f: ['n\'existe pas encore', 'a déjà disparu'], e: 'Vers l\'an 100 à 117, l\'Empire romain atteint sa <strong>plus grande étendue</strong>, de l\'Angleterre à l\'Égypte.', n: 1 },
