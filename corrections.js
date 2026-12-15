@@ -1,5 +1,5 @@
 /* ============================================================
-   MNEMEDUCATION — corrections.js (v1, 15 déc. 2026)
+   MNEMEDUCATION — corrections.js (v2, 15 déc. 2026 ; v2 : l'image peut aller dans la question, dans la correction, ou les deux)
    Un seul fichier pour toutes les applications (MNEMOGRAM, MNEMORTHO, MNEMOTEXTES, MNEMOMATHS, MNEMOSCIENCES,
    MNEMOHISTOGEO). Il est chargé par chaque application juste après son programme (app.js).
 
@@ -40,7 +40,7 @@
   }
   const lire = (x) => {
     const f = forme(x);
-    if (f === 'objet') return { q: x.q, r: x.r, f: Array.isArray(x.f) ? x.f.slice() : [], e: x.e || '', doc: Array.isArray(x.doc) ? x.doc.slice() : null };
+    if (f === 'objet') return { q: x.q, r: x.r, f: Array.isArray(x.f) ? x.f.slice() : [], e: x.e || '', doc: Array.isArray(x.doc) ? x.doc.slice() : null, docOu: x.docOu || 'q' };
     if (f === 'tuple') return { q: x[0], r: x[1], f: x[2].slice(), e: typeof x[3] === 'string' ? x[3] : '' };
     return { titre: x.titre || '', img: x.img, leg: x.leg || '' };
   };
@@ -126,6 +126,8 @@
     if (f === 'objet') {
       if ('q' in m) x.q = m.q; if ('r' in m) x.r = m.r; if ('f' in m) x.f = m.f.slice(); if ('e' in m) x.e = m.e;
       if ('doc' in m) { if (m.doc) x.doc = m.doc.slice(); else delete x.doc; }
+      if ('docOu' in m) x.docOu = m.docOu;
+      placeImage(x);
     } else if (f === 'tuple') {
       if ('q' in m) x[0] = m.q; if ('r' in m) x[1] = m.r; if ('f' in m) x[2] = m.f.slice(); if ('e' in m) x[3] = m.e;
     } else if (f === 'texte') {
@@ -136,7 +138,37 @@
     if (formeVoulue === 'tuple') return [a.q, a.r, (a.f || []).slice(), a.e || ''];
     const o = { q: a.q, r: a.r, f: (a.f || []).slice(), e: a.e || '' };
     if (a.doc) o.doc = a.doc.slice();
+    if (a.docOu) o.docOu = a.docOu;
+    placeImage(o);
     return o;
+  }
+  /* v2 : où montrer l'image d'une question (choisi dans l'atelier) : « q » dans la question (comme avant),
+     « c » seulement dans la correction, « qc » dans les deux. Une image réservée à la correction est retirée de la
+     question (le programme ne la voit plus) et gardée dans IMAGES_CORRECTION, retrouvée ensuite par le texte de l'énoncé. */
+  const IMAGES_CORRECTION = [];
+  function placeImage(x) {
+    if (!x || !Array.isArray(x.doc) || !x.doc[0]) return;
+    const ou = x.docOu || 'q';
+    if (ou.includes('c')) IMAGES_CORRECTION.push({ t: net(x.q).replace(/…/g, '').slice(0, 70), doc: x.doc.slice() });
+    if (!ou.includes('q')) { x.docCorrection = x.doc; delete x.doc; }
+  }
+  function brancheCorrection() {
+    if (typeof repondu !== 'function' || repondu.__mnemoCorr) return;
+    const avant = repondu;
+    const apres = function () {
+      const r = avant.apply(this, arguments);
+      try {
+        if (!IMAGES_CORRECTION.length) return r;
+        const g = ev('game'), q = g && g.questions && g.questions[g.index], zone = document.getElementById('nat-sentence');
+        if (!q || !zone || zone.querySelector('.mnemo-img-correction')) return r;
+        const t = net(q.enonce || q.q || '').replace(/…/g, '');
+        const x = IMAGES_CORRECTION.find((y) => y.t && t.includes(y.t));
+        if (x) { zone.insertAdjacentHTML('beforeend', figureDoc(x.doc)); zone.lastElementChild.classList.add('mnemo-img-correction'); }
+      } catch (e) {}
+      return r;
+    };
+    apres.__mnemoCorr = true;
+    try { repondu = apres; } catch (e) {}
   }
   function applique(C) {
     const modifs = C.modifs || {};
@@ -223,12 +255,12 @@
     };
   }
 
-  window.MNEMO_CORRECTIONS = { inventaire, applique, figureDoc, urlImage, cle: (x) => CLES.get(x), version: 'v1' };
+  window.MNEMO_CORRECTIONS = { inventaire, applique, figureDoc, urlImage, cle: (x) => CLES.get(x), version: 'v2' };
   surveilleImagesLocales();
   if (ATELIER) return;
   brancheImages();
   fetch('corrections.json', { cache: 'no-store' })
     .then((r) => (r.ok ? r.json() : null))
-    .then((C) => { if (C) { const n = applique(C); if (n) console.info(`MNEMEDUCATION : ${n} correction(s) de l'atelier appliquée(s).`); } })
+    .then((C) => { if (C) { const n = applique(C); if (IMAGES_CORRECTION.length) brancheCorrection(); if (n) console.info(`MNEMEDUCATION : ${n} correction(s) de l'atelier appliquée(s).`); } })
     .catch(() => {});
 })();
