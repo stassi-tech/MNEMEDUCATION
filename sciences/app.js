@@ -1,4 +1,4 @@
-/* MNEMOSCIENCES v43 — app.js (assemblé) */
+/* MNEMOSCIENCES v44 — app.js (assemblé) */
 /* ============================================================
    MNEMOSCIENCES — programme de l'application
    Les sciences à travers la mémoire, du CE1 à la 3e.
@@ -61,7 +61,7 @@
    v42 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v43 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v43';
+const APP_VERSION = 'v44';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -8291,16 +8291,126 @@ const PHOTOS_VIVANT = [
   [/poumon|alvéole/i, '3d model of lungs airways ribs.jpg', 'Les poumons et les côtes (modèle en 3D)'],
   [/(le|du|au|son|notre|ton) c(œ|oe)ur\b|battements? (du|de) c|circulation sanguine/i, 'Human heart model (cropped).jpg', 'Une maquette du cœur humain'],
 ];
+/* 15 déc. 2026 (Stéphane : « les enfants ont besoin d'images ») : des photos aussi pour la matière et la technique,
+   et beaucoup plus d'êtres vivants. Même règle : la photo n'arrive qu'après la réponse, pour ne pas la donner. */
+PHOTOS_VIVANT.push(
+  [/\bvaches?\b|\bveaux?\b|bovin/i, 'Cow on pasture, Ehrenbach.jpg', 'Une vache au pré'],
+  [/moutons?|brebis|agneau/i, 'Sheep flock Massif du Sancy 20190912 t160207.jpg', 'Un troupeau de moutons dans le massif du Sancy'],
+  [/chèvres?/i, 'Capra aegagrus hircus in isla Margarita.jpg', 'Une chèvre'],
+  [/lapins?/i, 'Oryctolagus cuniculus Helsinki.jpg', 'Un lapin de garenne'],
+  [/\bloups?\b/i, 'MC Timberwolf.jpg', 'Un loup gris'],
+  [/renards?/i, 'Vulpes vulpes Mallnitz 01.jpg', 'Un renard roux'],
+  [/\blions?\b|lionne/i, 'Lion waiting in Namibia.jpg', 'Un lion, en Namibie'],
+  [/chevaux|\bcheval\b|jument|poulain/i, 'Horses grazing at Trunkol meadow, Jammu and Kashmir, India (crop).jpg', 'Des chevaux qui broutent'],
+  [/\bchats?\b|chaton/i, 'Felis catus-cat on snow.jpg', 'Un chat dans la neige'],
+  [/\bchiens?\b|chiot/i, 'Portrait of a labrador retriever.jpg', 'Un chien : un labrador'],
+  [/souris/i, 'Apodemus sylvaticus bosmuis.jpg', 'Une souris (le mulot)'],
+  [/\bpoules?\b|\bcoq\b/i, 'Hen with chicks, Raisen district, MP, India.jpg', 'Une poule et ses poussins'],
+  [/\bnids?\b|œufs d'oiseau/i, 'Bird-nest-with-eggs-Sitia-Crete.jpg', 'Un nid d\'oiseau avec ses œufs'],
+  [/sanglier/i, 'Wild Boar Habbitat 2.jpg', 'Des sangliers dans la forêt'],
+  [/requins?/i, 'White shark.jpg', 'Un grand requin blanc'],
+  [/baleines?/i, '031 Humpback whale lobtailing Photo by Giles Laurent.jpg', 'Une baleine à bosse, qui frappe l\'eau avec sa queue'],
+  [/dauphins?/i, '010 Atlantic bottlenose dolphin jumping at Pelican point Photo by Giles Laurent.jpg', 'Un grand dauphin qui saute hors de l\'eau'],
+  [/araignées?|toile d'araignée/i, 'Araneus diadematus qtl1.jpg', 'Une épeire, une araignée de nos jardins, sur sa toile'],
+  [/fourmis?|fourmilière/i, 'A Formica rufa sideview.jpg', 'Une fourmi rousse des bois'],
+  [/\bmoules?\b/i, 'Mytilus edulis 001.jpg', 'Des moules'],
+  [/tournesols?/i, 'Sunflower field at sunset.jpg', 'Un champ de tournesols'],
+  [/chênes?|glands?\b/i, 'Deelerwoud, 09-05-2024 (d.j.b.) 16.jpg', 'Un chêne'],
+  [/pommiers?|\bpommes?\b/i, 'Tree with red apples in Barkedal 4.jpg', 'Un pommier chargé de pommes'],
+  [/\bblés?\b|céréale/i, 'Sunset-over-the-wheat-field-featured.jpg', 'Un champ de blé'],
+  [/nervures?/i, 'Vein skeleton of a leaf (de-ghosted).jpg', 'Les nervures d\'une feuille'],
+  [/\bpois\b|petits pois/i, 'Pisum sativum var. macrocarpum Ilowiecki 2017-04-26 8701.jpg', 'Des cosses de pois sur la plante'],
+  [/pinsons?|galápagos|galapagos/i, 'Green warbler-finch on Santa Cruz Island.jpg', 'Un pinson des îles Galápagos'],
+  [/bactéries?/i, 'Escherichia coli (SEM).jpg', 'Des bactéries vues au microscope électronique'],
+  [/\bvirus\b/i, 'SARS-CoV-2 scanning electron microscope image.jpg', 'Des virus (en jaune) vus au microscope électronique, couleurs ajoutées'],
+  [/vaccin/i, 'Flu Vaccination Grippe (5116253616).jpg', 'Une vaccination contre la grippe'],
+  [/microscope/i, 'Microscope - school laboratory (1).jpg', 'Un microscope de collège', 'reponse'],
+  [/cerveau|neurones?/i, 'Anatomical model of human brain, Wellcome L0010009.jpg', 'Un modèle du cerveau humain'],
+  [/\bdents?\b|dentition/i, 'Teeth by David Shankbone.jpg', 'Des dents humaines'],
+  [/chromosomes?|caryotype/i, 'Human karyotype diagram showing autosomes and sex chromosomes - NHGRI.jpg', 'Les 46 chromosomes d\'une cellule humaine, rangés par paires'],
+  [/globules? rouges?|\bsang\b/i, 'Red White Blood cells.jpg', 'Des globules rouges et un globule blanc, vus au microscope électronique (couleurs ajoutées)'],
+  [/volcan|lave|magma|éruption/i, '001 Volcano eruption of Litli-Hrútur in Iceland in 2023 Photo by Giles Laurent.jpg', 'Une éruption volcanique en Islande, en 2023'],
+  [/séisme|tremblement de terre|parasismique/i, 'Fukui Earthquake 1948 - damaged building.jpg', 'Un immeuble abîmé par un séisme, au Japon'],
+);
+const PHOTOS_MATIERE = [
+  [/gla(ce|çons?)|gèle|congèl|solidifi/i, 'Ice cubes in a glass.jpg', 'Des glaçons : de l\'eau à l\'état solide'],
+  [/vapeur|ébullition|bout\b|bouillir|bouillante/i, 'Household tool teakettle steaming.JPG', 'La buée d\'une bouilloire : la vapeur d\'eau, invisible, se refroidit en minuscules gouttes'],
+  [/éoliennes?/i, 'Middelgrunden wind farm 2009-07-01 edit filtered.jpg', 'Des éoliennes en mer, au Danemark'],
+  [/moulin à vent/i, 'Windmill in the Netherlands, by Sofia Martins de Sousa.jpg', 'Un moulin à vent aux Pays-Bas'],
+  [/moulin|roue à aubes/i, 'Bardwell Watermill, the undershot wheel - geograph.org.uk - 6980462.jpg', 'La roue d\'un moulin à eau'],
+  [/panneaux? solaires?|photovolta|solaire/i, 'Field of Solar Panels near Ogwell.jpg', 'Des panneaux solaires dans un champ'],
+  [/barrage|hydraulique|hydroélectri/i, 'Zhinvali HPP 2014.JPG', 'Un barrage hydroélectrique'],
+  [/nucléaire|uranium/i, 'Cooling tower of the Gösgen Nuclear Power Plant, close view, Däniken, Solothurn.jpg', 'La tour de refroidissement d\'une centrale nucléaire : il en sort de la vapeur d\'eau'],
+  [/pétrole/i, 'Pumpjacks.JPG', 'Des pompes qui tirent le pétrole du sous-sol'],
+  [/charbon/i, 'Coal lumps.jpg', 'Des morceaux de charbon'],
+  [/éclairs?\b|foudre|orage|tonnerre/i, 'High Quality Lightning Strike.jpg', 'Un éclair pendant un orage'],
+  [/arc-en-ciel/i, '2013 Rainbow over Washfold.jpg', 'Un arc-en-ciel'],
+  [/éclipse/i, 'April 8 2024 Solar Eclipse Totality.jpg', 'Une éclipse totale de Soleil : la Lune cache le Soleil'],
+  [/astronautes?|apesanteur|en orbite/i, 'Bruce McCandless II during EVA in 1984.jpg', 'Un astronaute flotte dans l\'espace, au-dessus de la Terre (1984)'],
+  [/fusées?/i, 'CRS-9 mission (28348649546).jpg', 'Le décollage d\'une fusée'],
+  [/planète Mars|sur Mars|de Mars\b/, 'Curiosity rover selfie at Mont Mercou Sol 3070 (53677088587).jpg', 'Le robot Curiosity sur la planète Mars'],
+  [/\bLune\b|la lune/, 'Full Moon Luc Viatour.jpg', 'La pleine Lune'],
+  [/\bSoleil\b/, 'SDO 20130714 000007 4096 4500 (AIA).jpg', 'Le Soleil photographié par un satellite (lumière invisible, couleurs ajoutées)'],
+  [/\bTerre\b/, 'The Earth seen from Apollo 17.jpg', 'La Terre vue de l\'espace par les astronautes d\'Apollo 17'],
+  [/boussole/i, 'Needle in compass.jpg', 'L\'aiguille aimantée d\'une boussole'],
+  [/aimants?|aimantée?|limaille/i, 'Bar-magnets-attracting-iron-filings max.jpg', 'De la limaille de fer attirée par deux aimants'],
+  [/thermomètre/i, 'Clinical thermometer 38.7.JPG', 'Un thermomètre qui indique 38,7 degrés'],
+  [/\bpiles?\b/i, 'AA Batteries (51825378856).jpg', 'Des piles'],
+  [/ampoules?|lampes?\b/i, 'Filament bulb.jpg', 'Une ampoule à filament allumée', 'reponse'],
+  [/fils? (électrique|de cuivre)|cuivre/i, 'Electric guide 3×2.5 mm.jpg', 'Un câble électrique : des fils de cuivre entourés de plastique isolant'],
+  [/\bsel\b|salée?/i, 'Salt Crystals macro.jpg', 'Des cristaux de sel, vus de très près'],
+  [/sable/i, 'Closeup of sand.jpg', 'Des grains de sable, vus de très près'],
+  [/éprouvettes?|béchers?|erlenmeyer|verrerie/i, 'Laboratory Glasswares.jpg', 'La verrerie d\'un laboratoire de chimie'],
+  [/volcan|lave|magma/i, '001 Volcano eruption of Litli-Hrútur in Iceland in 2023 Photo by Giles Laurent.jpg', 'Une éruption volcanique en Islande, en 2023'],
+  [/radiateurs?/i, 'Radiator-250558 1280.jpg', 'Un radiateur'],
+  [/voiture électrique|recharg/i, 'Electric Car recharging.jpg', 'Une voiture électrique qu\'on recharge'],
+  [/cyclistes?|vélos?\b/i, '2024 UCI Road World Championships Zurich Men U23 Road Race 25.jpg', 'Des cyclistes pendant une course'],
+];
+const PHOTOS_TECHNIQUE = [
+  [/aspirateur/i, 'IRobot-Roomba-Top-view-01.jpg', 'Un robot aspirateur, vu de dessus'],
+  [/robots?\b|rover/i, 'Curiosity rover selfie at Mont Mercou Sol 3070 (53677088587).jpg', 'Un robot explorateur : Curiosity, sur la planète Mars'],
+  [/satellites?|station spatiale/i, 'ISS Aug2005.jpg', 'La Station spatiale internationale, qui tourne autour de la Terre'],
+  [/lunette|Galilée/, 'Galileo telescope replica (1).jpg', 'Une copie de la lunette de Galilée'],
+  [/télescope/i, 'HST-SM4.jpeg', 'Le télescope spatial Hubble'],
+  [/balançoire|bascule|leviers?\b/i, 'Playground seesaw.jpg', 'Une balançoire à bascule : un levier'],
+  [/roues? dentées?|engrenages?/i, 'Terdeghem.- Cog wheels of Steenmeulen (3).jpg', 'Les roues dentées d\'un vieux moulin'],
+  [/casse-noix/i, 'Casse-noix inox 03.jpg', 'Un casse-noix'],
+  [/ciseaux/i, 'Pair of scissors with black handle, 2015-06-07.jpg', 'Une paire de ciseaux'],
+  [/chaîne|pédal|dérailleur/i, 'Racing bicycle chain (detail).jpg', 'La chaîne et les pignons d\'un vélo'],
+  [/vélos?\b|bicyclette/i, '2024 UCI Road World Championships Zurich Men U23 Road Race 25.jpg', 'Des cyclistes pendant une course'],
+  [/brouette/i, 'Two wheelbarrows.jpg', 'Deux brouettes'],
+  [/imprimante 3D|impression 3D/i, 'Imprimante 3D.jpg', 'Une imprimante 3D'],
+  [/clavier/i, 'Backlit keyboard.jpg', 'Un clavier d\'ordinateur'],
+  [/serveurs?|data ?center|centre de données/i, 'BalticServers data center.jpg', 'Les serveurs d\'un centre de données'],
+  [/\bbox\b|routeur|wi-?fi/i, 'ELECOM WRC-300FEBK WPS WiFi router 2.jpg', 'Une box, qui relie la maison à Internet'],
+  [/fibre/i, 'Optical fiber cable-01ASD.jpg', 'Un câble de fibre optique'],
+  [/ordinateurs?/i, 'IBM Thinkpad R51.jpg', 'Un ordinateur portable'],
+  [/téléphone|smartphone/i, 'Smartphone Use.jpg', 'Un téléphone portable'],
+  [/micro:?bit|carte programmable|carte électronique/i, 'BBC micro bit v2.jpg', 'Une carte programmable, la micro:bit'],
+  [/interrupteurs?/i, 'White light switch.jpg', 'Un interrupteur'],
+  [/feux? (tricolores?|de circulation|rouge)/i, 'Traffic lights in Turin 2021.jpg', 'Des feux de circulation, à Turin'],
+  [/station météo|météo/i, 'Davis Instruments weather station.jpg', 'Une station météo automatique'],
+  [/éoliennes?/i, 'Middelgrunden wind farm 2009-07-01 edit filtered.jpg', 'Des éoliennes en mer, au Danemark'],
+  [/panneaux? solaires?|solaire/i, 'Field of Solar Panels near Ogwell.jpg', 'Des panneaux solaires dans un champ'],
+  [/Jupiter/, 'Jupiter and its shrunken Great Red Spot.jpg', 'La planète Jupiter et sa grande tache rouge'],
+  [/Saturne/, 'Saturn from Cassini Orbiter (2004-10-06).jpg', 'La planète Saturne et ses anneaux'],
+  [/séisme|tremblement de terre|parasismique/i, 'Fukui Earthquake 1948 - damaged building.jpg', 'Un immeuble abîmé par un séisme, au Japon'],
+  [/foudre|paratonnerre|orage/i, 'High Quality Lightning Strike.jpg', 'Un éclair pendant un orage'],
+  [/\bLune\b/, 'Full Moon Luc Viatour.jpg', 'La pleine Lune'],
+  [/ampoules?|lampes?\b/i, 'Filament bulb.jpg', 'Une ampoule à filament allumée', 'reponse'],
+  [/\bpiles?\b/i, 'AA Batteries (51825378856).jpg', 'Des piles'],
+];
 const photoCommons = (f, l) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f.replace(/ /g, '_'))}?width=${l}`;
 function photoVivantPour(q) {
   if (!q) return null;
   let partie = currentGame?.partie;
   if (!partie && typeof bilanOuEst === 'function') partie = bilanOuEst(currentGame?.jeu)?.partie;
-  if (partie !== 'vivant') return null;
+  const LISTE = { vivant: PHOTOS_VIVANT, matiere: PHOTOS_MATIERE, technique: PHOTOS_TECHNIQUE }[partie];   /* v44 : les trois parties */
+  if (!LISTE) return null;
   const sans = (t) => String(t || '').replace(/<[^>]+>/g, ' ');
   /* d'abord la bonne réponse ; sinon la question elle-même (pas l'explication, qui parle souvent d'autre chose) */
   const rep = sans(q.rep), qu = sans(q.enonce);
-  return PHOTOS_VIVANT.find(([re]) => re.test(rep)) || PHOTOS_VIVANT.find(([re, , , seul]) => !seul && re.test(qu)) || null;   /* « reponse » : seulement si la bonne réponse en parle */
+  return LISTE.find(([re]) => re.test(rep)) || LISTE.find(([re, , , seul]) => !seul && re.test(qu)) || null;   /* « reponse » : seulement si la bonne réponse en parle */
 }
 const reponduSansPhoto = repondu;
 repondu = function (juste) {

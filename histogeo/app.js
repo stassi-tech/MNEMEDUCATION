@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v5';
+const APP_VERSION = 'v6';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -783,7 +783,10 @@ function figCarte(ids, o = {}) {
     if (L.length > 1) { const [x, y] = centreElement(e); s += `<circle cx="${x}" cy="${y}" r="13" fill="#1d2b22" stroke="${c}" stroke-width="2.5"/>${txt(x, y + 1, String(i + 1), { taille: 16, gras: true, c })}`; }
   });
   (o.villes || []).forEach((id) => { const e = ELEMENTS[id]; if (e) s += `<circle cx="${e.x}" cy="${e.y}" r="4" fill="${CRAIE}"/>${txt(e.x + 8, e.y, nomDe(id), { taille: 15, ancre: 'start' })}`; });
-  return `<span class="hg-carte">${svgArdoise(C.w, C.h, s, o.label || 'Une carte muette')}</span>`;
+  const carte = `<span class="hg-carte">${svgArdoise(C.w, C.h, s, o.label || 'Une carte muette')}</span>`;
+  /* v6 : une photo à côté de la carte quand on montre un seul lieu (voir hg-photos.js) */
+  const photo = L.length === 1 && !o.sansPhoto && typeof photoPour === 'function' ? photoPour(L[0].id) : '';
+  return photo ? `<span class="hg-avec-photo">${carte}${photo}</span>` : carte;
 }
 /* « france|fleuve:la Loire » : la carte, le genre, le nom */
 const typeDe = (id) => String(id).split('|').pop().split(':')[0];
@@ -928,6 +931,82 @@ function genFrise(REP, o = {}) {
   };
 }
 /* ============================================================
+   MNEMOHISTOGEO v6 : UNE PHOTO À CÔTÉ DE CHAQUE CARTE MUETTE (demande de Stéphane : « les enfants ont besoin d'images »)
+   Quand la carte montre une ville, un fleuve, une montagne, un désert…, une photo d'aujourd'hui s'affiche à côté.
+   Photos de Wikimedia Commons, libres (domaine public, CC0, ou licence CC qui demande de citer l'auteur :
+   le lien « Wikimedia Commons » sous la photo mène à sa page, avec l'auteur et la licence).
+   La clé : le genre et le nom, sans la carte (« ville:Paris » sert sur la carte du monde et sur celle de la France).
+   La légende ne dit pas le nom (ce serait donner la réponse) : il est dans l'explication.
+   ============================================================ */
+const PHOTOS = {
+  /* les grandes villes du monde */
+  'ville:Tokyo': 'Shibuya and Mount Fuji seen from Roppongi Hills.jpg', 'ville:Le Caire': 'Cairo skyline, Nile River, Egypt.jpg',
+  'ville:New York': 'Brooklyn Bridge and the Lower Manhattan skyline from Pebble Beach, New York.jpg', 'ville:São Paulo': 'Panorama of Sao Paulo from Avenida Santa Catarina.jpg',
+  'ville:Sydney': 'Sydney Opera House and Harbour Bridge Dusk (3) 2019-06-21.jpg', 'ville:Paris': 'Champ de Mars from the Eiffel Tower - July 2006 edit.jpg',
+  'ville:Delhi': 'India Gate, New Delhi from West.jpg', 'ville:Lagos': 'Lagos skyline with marina.jpg', 'ville:Mexico': 'Zocalo - West Side - Mexico 2024.jpg',
+  'ville:Shanghai': 'Pudong skyline at dusk.jpg', 'ville:Bombay': 'Mumbai Skyline at Night.jpg', 'ville:Dacca': 'DHAKA NEW MARKET.jpg',
+  'ville:Kinshasa': 'Kinshasa city from above, 2020.jpg', 'ville:Moscou': 'Kremlin wall - Red Square.jpg', 'ville:Londres': 'Tower Bridge London Feb 2006.jpg',
+  'ville:Pékin': 'The Forbidden City - View from Coal Hill.jpg', 'ville:Los Angeles': 'Los Angeles Skyline; August 30, 2022.jpg',
+  'ville:Buenos Aires': 'Obelisco de Buenos Aires at sunset.jpg', 'ville:Johannesburg': 'Johannesburg skyline 2017.jpg',
+  'ville:Rio de Janeiro': 'Rio de Janeiro skyline and Sugarloaf Mountain at sunset, Brazil 3.jpg',
+  /* les villes de France */
+  'ville:Lyon': 'Lyon 2e 5e Saône Quai Fulchiron.jpg', 'ville:Marseille': 'Vieux-Port de Marseille, forts Saint-Jean et Saint-Nicolas et Mucem vus depuis Notre-Dame de la Garde-photo Bertrand SOUBEYRAND.jpg',
+  'ville:Lille': 'Lille gd place.jpg', 'ville:Toulouse': 'Place du Capitole, Toulouse.jpg', 'ville:Bordeaux': 'Place de la Bourse et le miroir d\'eau - Bordeaux 01.jpg',
+  'ville:Nantes': 'Nantes - rempart sud du château.jpg', 'ville:Strasbourg': 'Straßburg (Frankreich), Petite France -- 2011 -- 1759.jpg',
+  'ville:Rennes': 'Palais du parlement de Bretagne, Rennes.jpg', 'ville:Montpellier': 'Place de la Comédie Montpellier.jpg', 'ville:Nice': 'Nice (06) Promenade des Anglais 720.jpg',
+  'ville:Brest': 'Brest port in 2003 5.jpg', 'ville:Le Havre': 'Port of Le Havre.jpg', 'ville:Grenoble': 'Grenoble-Bastille cable car - Téléphérique de Grenoble Bastille photo1.jpg',
+  'ville:Dijon': 'Dijon - Palais des Ducs et des États de Bourgogne - 12.jpg', 'ville:Orléans': 'Orléans - cathédrale, extérieur (16).jpg',
+  'ville:Rouen': 'Rouen France Place-de-la-cathédrale-02.jpg', 'ville:Ajaccio': 'Port of Ajaccio.jpg',
+  /* les villes de l'Antiquité, telles qu'elles sont aujourd'hui */
+  'ville:Rome': 'Colosseum of Rome and Roman forum.jpg', 'ville:Athènes': 'Attica 06-13 Athens 50 View from Philopappos - Acropolis Hill.jpg',
+  'ville:Byzance': 'Hagia Sophia Mars 2013.jpg', 'ville:Bibracte': 'Monumental Basin in Bibracte.jpg',
+  'ville:Massalia': 'Vieux-Port de Marseille, forts Saint-Jean et Saint-Nicolas et Mucem vus depuis Notre-Dame de la Garde-photo Bertrand SOUBEYRAND.jpg',
+  'ville:Memphis': ['All Gizah Pyramids.jpg', 'Les pyramides construites tout près de cette ville'],
+  'ville:Olympie': ['Olympie, entree du stade, RP-F-F25728-CU.jpg', 'L\'entrée du stade de cette ville'],
+  'ville:Alexandrie': 'Egypt, Alexandria, The Corniche of Alexandria, Mediterranean Sea.jpg',
+  'ville:Thèbes': ['Templo de Karnak, Luxor, Egipto, 2022-04-03, DD 144.jpg', 'Un grand temple de cette ville, encore debout aujourd\'hui'],
+  'ville:Babylone': ['Ishtar Gate in the Pergamon Museum -.jpg', 'Une porte de cette ville, remontée aujourd\'hui dans un musée de Berlin'],
+  'ville:Ur': ['Ziggurat of Ur Site in Nasiriyah 16.jpg', 'La grande tour à étages (la ziggourat) de cette ville, aujourd\'hui'],
+  'ville:Jérusalem': 'Jerusalem-2013(2)-Temple Mount-Dome of the Rock (SE exposure).jpg',
+  'ville:Carthage': ['01996 Ruins of Antonine Baths at Carthage.jpg', 'Les ruines des thermes romains de cette ville'],
+  'ville:Alésia': ['MuséoParc Alésia.jpg', 'Le lieu de ce siège aujourd\'hui, avec des fortifications romaines reconstituées'],
+  'ville:Sparte': ['The ruins of the ancient Theatre of Sparta on May 15, 2019.jpg', 'Les ruines du théâtre de cette ville'],
+  'ville:Lutèce': ['Paris - Orthophotographie - 2018 - Île de la Cité et île Saint-Louis 01.jpg', 'L\'île où cette ville est née, vue d\'avion aujourd\'hui'],
+  'ville:Lugdunum': ['Théâtre romain Fourvière Lyon 5.jpg', 'Le théâtre romain de cette ville, encore utilisé aujourd\'hui'],
+  'ville:Bruxelles': 'Edificios en la Grand-Place, Bruselas, Bélgica, 2021-12-15, DD 184-186 HDR.jpg', 'ville:Berlin': 'Brandenburger Tor morgens.jpg',
+  'ville:Madrid': 'Plaza Mayor de Madrid - 01.jpg', 'ville:Amsterdam': 'Amsterdam Canals - July 2006.jpg', 'ville:Varsovie': 'Old Town Market Square, 2026.., Warsaw, Poland.jpg',
+  'ville:Rotterdam': 'Erasmusbrug, September 2019.jpg', 'ville:Maastricht': 'Maastricht Vrijthof 15 BW 2017-08-19 12-06-24.jpg', 'ville:Luxembourg': 'Luxembourg City - Grund from Corniche.jpg',
+  'fleuve:le Congo': 'Overlooking the Brazzaville bridge from Kinshasa.jpg', 'montagne:le Jura': 'Saint-Claude 17072017 1.jpg',
+  /* les fleuves */
+  'fleuve:la Seine': 'Seine Pont Royal Louvre Paris.jpg', 'fleuve:la Loire': 'View of Saumur and castle on the Loire.jpg', 'fleuve:la Garonne': 'La Garonne et le pont de Pierre (Bordeaux).jpg',
+  'fleuve:le Rhône': 'Avignon - Pont de chemin de fer sur le Rhône.JPG', 'fleuve:le Rhin': 'Panorama sur le Rhin avec à gauche le rocher de la Loreleï - A44533.jpg',
+  'fleuve:la Dordogne': 'Paysage Dordogne Domme.jpg', 'fleuve:la Marne': 'River Marne in July 2022.jpg',
+  'fleuve:le Nil': 'Nile River, Felucca boats, Aswan, Egypt.jpg', 'fleuve:l\'Amazone': 'Amazon River - 2018.jpg', 'fleuve:le Mississippi': 'Mississippi River - New Orleans.jpg',
+  'fleuve:le Yangzi Jiang': 'Three gorges on the Yangtze river.jpg', 'fleuve:le Gange': 'Varanasi, India, Varanasi eternal.jpg', 'fleuve:la Volga': 'Volga river P6190247 2600.jpg',
+  'fleuve:le Danube': 'HUN-2015-Budapest-Hungarian Parliament (Budapest) 2015-02.jpg', 'fleuve:le Tigre': 'Tigris 2015.jpg', 'fleuve:l\'Euphrate': 'Crossing the Euphrates River (2).JPG',
+  'fleuve:le Tibre': 'Tiber from Castel Sant Angelo Rome Italy.jpg',
+  /* les montagnes */
+  'montagne:les Alpes': 'Panorama of Mont Blanc du Tacul, Mont Maudit and Mont Blanc from Aiguille du Midi, Chamonix, Haute-Savoie.jpg', 'montagne:les Pyrénées': 'Cirque de Gavarnie, Haute-Pyrénées, France.jpg',
+  'montagne:le Massif central': 'Chaîne des Puys - 139.jpg', 'montagne:les Vosges': 'Grand Ballon de l\'ouest.jpg', 'montagne:la Corse': 'Paysage (Barrettali).jpg',
+  'zone:les Alpes': 'Matterhorn sunset 2016 (Unsplash).jpg', 'zone:les Andes': 'Aconcagua, 2019.jpg', 'zone:l\'Atlas': 'Jebel Toubkal in Atlas Mountains, 31.10.2022.jpg',
+  'zone:l\'Himalaya': 'Everest, Himalayas.jpg', 'zone:les Rocheuses': 'Rocky Mountains around Mount Ida, Rocky Mountains National Park 20110824 1.jpg',
+  /* les déserts, les forêts, les glaces */
+  'zone:le Sahara': 'Sunset over the Sahara in Morocco.jpg', 'zone:le désert de Gobi': 'Mongolian Gobi desert dune 119.jpg', 'zone:le désert d\'Atacama': 'Atacama desert - Luna valey.jpg',
+  'zone:la forêt d\'Amazonie': 'Aerial view of the Amazon Rainforest.jpg', 'zone:la forêt du bassin du Congo': 'Loxodontacyclotis.jpg',
+  'zone:la forêt d\'Indonésie': 'Rainforest cloud forming Kinabalu Sabah Borneo Kampong Kundasang 1.jpg', 'zone:l\'Antarctique': 'Penguins moving on ice Coral Princess Antarctica.jpg',
+  /* les lacs */
+  'lac:le lac Léman': 'Lake Geneva from Chillon Castle.jpg', 'lac:le lac de Serre-Ponçon': 'Lac de Serre-Ponçon DSC00730.jpg',
+};
+const LEGENDE_PHOTO = { ville: 'Une vue de cette ville aujourd\'hui', fleuve: 'Ce fleuve aujourd\'hui', montagne: 'Un paysage de ces montagnes', zone: 'Un paysage de ce milieu', lac: 'Ce lac aujourd\'hui' };
+function photoPour(id) {
+  const cle = String(id).split('|').pop();
+  const v = PHOTOS[cle];
+  if (!v) return '';
+  const [f, leg] = Array.isArray(v) ? v : [v, LEGENDE_PHOTO[typeDe(cle)] || ''];
+  return `<figure class="hg-doc hg-photo-carte"><img src="${commonsUrl(f, 640)}" alt="" loading="eager" decoding="async" onerror="this.closest('figure').remove()" />`
+    + `<figcaption>${leg} <a class="hg-credit" href="${commonsPage(f)}" target="_blank" rel="noopener" title="Auteur et licence de la photo, sur Wikimedia Commons">Wikimedia Commons</a></figcaption></figure>`;
+}
+/* ============================================================
    CE1 – CE2 · HISTOIRE ET GÉOGRAPHIE (programme du cycle 2, BO n° 22 du 28 mai 2026)
    n: 1 = plutôt CE2 (fin de partie)
    ============================================================ */
@@ -955,7 +1034,7 @@ const CE_TRACES = [
   { q: 'Qui conserve et range les documents écrits anciens (actes, lettres, registres) ?', r: 'l\'archiviste', f: ['l\'archéologue', 'le médecin'], e: 'L\'<strong>archiviste</strong> garde les documents écrits dans les archives, pour qu\'on puisse les consulter.' },
   { q: 'Qui étudie toutes les traces pour raconter et expliquer le passé ?', r: 'l\'historien ou l\'historienne', f: ['l\'archiviste', 'le géographe'], e: 'L\'<strong>historien</strong> (ou l\'<strong>historienne</strong>) croise les traces et les écrits pour comprendre et raconter le passé.' },
   { q: 'Ce document est une peinture de la grotte de Lascaux. Quel genre de trace est-ce ?', r: 'une œuvre d\'art de la Préhistoire', f: ['un écrit du Moyen Âge', 'une photographie'], e: 'Les peintures des grottes sont des <strong>œuvres d\'art</strong> laissées par les hommes de la Préhistoire, il y a environ 20 000 ans.', doc: ['Lascaux painting.jpg', 'Peinture de la grotte de Lascaux (Dordogne)'] },
-  { q: 'Ce pont romain, le pont du Gard, a près de 2 000 ans. Quel genre de trace est-ce ?', r: 'un monument', f: ['un témoignage', 'un fossile'], e: 'Le pont du Gard est un <strong>monument</strong> : un aqueduc construit par les Romains pour amener l\'eau à Nîmes.', doc: ['Le pont du Gard - Hubert Robert - Musée du Louvre Peintures INV 7650.jpg', 'Le pont du Gard peint par Hubert Robert en 1787'] },
+  { q: 'Ce pont romain, le pont du Gard, a près de 2 000 ans. Quel genre de trace est-ce ?', r: 'un monument', f: ['un témoignage', 'un fossile'], e: 'Le pont du Gard est un <strong>monument</strong> : un aqueduc construit par les Romains pour amener l\'eau à Nîmes.', doc: ['Pont du Gard BLS.jpg', 'Le pont du Gard, aqueduc romain près de Nîmes, aujourd\'hui'] },
   { q: 'Un <strong>fossile</strong>, c\'est…', r: 'la trace d\'un être vivant très ancien conservée dans la pierre', f: ['un vieux livre', 'une pièce de monnaie'], e: 'Un fossile est la trace (os, coquille, empreinte) d\'un être vivant très ancien, conservée dans la roche.' },
   { q: 'Ton arrière-grand-mère raconte son enfance pendant la guerre. Quel genre de trace est-ce ?', r: 'un témoignage', f: ['un monument', 'un fossile'], e: 'Un <strong>témoignage</strong> est le récit d\'une personne qui a vécu les événements.' },
   { q: 'Ce document est une page d\'un livre écrit à la main au Moyen Âge. Quel genre de trace est-ce ?', r: 'un écrit', f: ['une ruine', 'un ossement'], e: 'C\'est un <strong>écrit</strong> : une enluminure des <em>Très Riches Heures du duc de Berry</em> (XVe siècle), qui montre des paysans au travail.', doc: ['Les Très Riches Heures du duc de Berry mars.jpg', 'Le mois de mars, Très Riches Heures du duc de Berry, XVe siècle'], n: 1 },
@@ -973,16 +1052,16 @@ const CE_PREHIST = [
   { q: 'À la fin de la Préhistoire, les hommes commencent à fabriquer des outils…', r: 'en métal (cuivre, bronze)', f: ['en plastique', 'en acier inoxydable'], e: 'Les premiers <strong>métaux</strong> travaillés sont le cuivre, puis le bronze (cuivre + étain). La hache d\'Ötzi était en cuivre.', n: 1 },
   { q: 'Quelle grande invention, vers 3000 av. J.-C., fait passer de la Préhistoire à l\'Antiquité ?', r: 'l\'écriture', f: ['l\'agriculture', 'le feu'], e: 'L\'<strong>écriture</strong> naît vers 3000 av. J.-C., en Mésopotamie et en Égypte.', n: 1 },
   { q: 'Lascaux et Chauvet sont…', r: 'des grottes ornées de la Préhistoire', f: ['des châteaux forts', 'des villes romaines'], e: 'Lascaux (Dordogne) et Chauvet (Ardèche) sont des <strong>grottes ornées</strong> : leurs parois sont couvertes de peintures d\'animaux.', n: 1 },
-  { q: 'Les menhirs et les dolmens ont été dressés…', r: 'au Néolithique', f: ['au Moyen Âge', 'par les Romains'], e: 'Les grandes pierres levées (<strong>menhirs</strong>) et les tombes en pierre (<strong>dolmens</strong>) datent du <strong>Néolithique</strong>.', doc: ['Carnac Alignements du Menec.jpg', 'Les alignements de Carnac'], n: 1 },
+  { q: 'Les menhirs et les dolmens ont été dressés…', r: 'au Néolithique', f: ['au Moyen Âge', 'par les Romains'], e: 'Les grandes pierres levées (<strong>menhirs</strong>) et les tombes en pierre (<strong>dolmens</strong>) datent du <strong>Néolithique</strong>.', doc: ['Menhirs de Carnac (1).jpg', 'Les menhirs de Carnac'], n: 1 },
 ];
 const CE_ROME = [
   { q: 'En <strong>52 av. J.-C.</strong>, à Alésia, le chef gaulois Vercingétorix…', r: 'est vaincu par Jules César', f: ['bat les Romains', 'devient empereur de Rome'], e: 'Assiégé à <strong>Alésia</strong>, <strong>Vercingétorix</strong> se rend à <strong>Jules César</strong> en 52 av. J.-C. La Gaule devient romaine.', doc: ['Lionel Royer - Vercingetorix Throwing down His Weapons at the feet of Julius Caesar.jpg', 'Vercingétorix jette ses armes aux pieds de César, peint par Lionel Royer en 1899'] },
   { q: 'Qui est le premier empereur romain, qui règne de 27 av. J.-C. à 14 apr. J.-C. ?', r: 'Auguste', f: ['Vercingétorix', 'Clovis'], e: '<strong>Auguste</strong> est le premier empereur de Rome. Sous son règne, l\'Empire connaît la paix.', doc: ['Statue-Augustus.jpg', 'La statue d\'Auguste dite « de Prima Porta »'] },
-  { q: 'Ce pont qui portait l\'eau jusqu\'à la ville est…', r: 'un aqueduc', f: ['un amphithéâtre', 'un temple'], e: 'Un <strong>aqueduc</strong> amène l\'eau des sources jusqu\'aux villes, pour les fontaines et les thermes. Ici, le pont du Gard, près de Nîmes.', doc: ['Pont-du-gard-hubert-robert-1786.jpg', 'Le pont du Gard, peint par Hubert Robert'] },
-  { q: 'Où les Romains allaient-ils voir les combats de gladiateurs ?', r: 'à l\'amphithéâtre', f: ['au forum', 'aux thermes'], e: 'L\'<strong>amphithéâtre</strong> (comme le Colisée à Rome ou les arènes de Nîmes) accueillait les combats de gladiateurs.', doc: ['Cole Thomas Interior of the Colosseum Rome 1832.jpg', 'L\'intérieur du Colisée de Rome, peint par Thomas Cole en 1832'] },
+  { q: 'Ce pont qui portait l\'eau jusqu\'à la ville est…', r: 'un aqueduc', f: ['un amphithéâtre', 'un temple'], e: 'Un <strong>aqueduc</strong> amène l\'eau des sources jusqu\'aux villes, pour les fontaines et les thermes. Ici, le pont du Gard, près de Nîmes.', doc: ['Pont du Gard (30).jpg', 'Le pont du Gard, près de Nîmes'] },
+  { q: 'Où les Romains allaient-ils voir les combats de gladiateurs ?', r: 'à l\'amphithéâtre', f: ['au forum', 'aux thermes'], e: 'L\'<strong>amphithéâtre</strong> (comme le Colisée à Rome ou les arènes de Nîmes) accueillait les combats de gladiateurs.', doc: ['Colosseum of Rome and Roman forum.jpg', 'Le Colisée de Rome aujourd\'hui'] },
   { q: 'Le <strong>forum</strong>, dans une ville romaine, c\'est…', r: 'la grande place au centre de la ville', f: ['les bains publics', 'une ferme'], e: 'Le <strong>forum</strong> est la grande place publique : on y fait du commerce, on y rend la justice, on y discute.' },
   { q: 'Les <strong>thermes</strong>, ce sont…', r: 'des bains publics', f: ['des écoles', 'des temples'], e: 'Aux <strong>thermes</strong>, les Romains se lavent, se baignent (eau chaude, tiède, froide), font du sport et se retrouvent.' },
-  { q: 'Ce temple de Nîmes, bien conservé, s\'appelle…', r: 'la Maison carrée', f: ['le Colisée', 'Notre-Dame'], e: 'La <strong>Maison carrée</strong> de Nîmes est un temple romain construit au début de notre ère.', doc: ['Nîmes. Maison Carrée LCCN2017657475.jpg', 'La Maison carrée de Nîmes, photographie ancienne'] },
+  { q: 'Ce temple de Nîmes, bien conservé, s\'appelle…', r: 'la Maison carrée', f: ['le Colisée', 'Notre-Dame'], e: 'La <strong>Maison carrée</strong> de Nîmes est un temple romain construit au début de notre ère.', doc: ['Maison Carree in Nimes (16).jpg', 'La Maison carrée de Nîmes aujourd\'hui'] },
   { q: 'Une <strong>villa</strong>, en Gaule romaine, c\'est…', r: 'un grand domaine agricole à la campagne', f: ['une petite maison en ville', 'un bateau'], e: 'La <strong>villa</strong> est un grand domaine à la campagne, avec la maison du maître, les bâtiments agricoles et les champs.', n: 1 },
   { q: 'On appelle <strong>gallo-romains</strong>…', r: 'les habitants de la Gaule devenue romaine', f: ['les soldats de César', 'les rois du Moyen Âge'], e: 'Les <strong>Gallo-Romains</strong> mêlent les coutumes gauloises et romaines : la langue latine, les villes, les routes, les dieux.', n: 1 },
   { q: 'Au début du IIe siècle, l\'Empire romain…', r: 'est à son plus grand', f: ['n\'existe pas encore', 'a déjà disparu'], e: 'Vers l\'an 100 à 117, l\'Empire romain atteint sa <strong>plus grande étendue</strong>, de l\'Angleterre à l\'Égypte.', n: 1 },
@@ -1072,7 +1151,7 @@ const CE_FRANCE = [
   { q: 'En France, la population est plus nombreuse…', r: 'dans les grandes villes et sur les côtes', f: ['au sommet des montagnes', 'partout pareil'], e: 'Les Français vivent surtout dans les <strong>grandes villes</strong>, dans les vallées et sur les <strong>littoraux</strong>. Les montagnes et le centre sont moins peuplés.', n: 1 },
 ];
 const CE_LOGER = [
-  { q: 'Les vieilles rues, l\'église ou la cathédrale, la mairie, les places : c\'est…', r: 'le centre-ville historique', f: ['un lotissement', 'une zone industrielle'], e: 'Le <strong>centre-ville historique</strong> est la partie la plus ancienne de la ville, avec ses monuments.', doc: ['Le Paris de l\'exposition. Le nouveau boulevard Saint-Germain dans toute son étendue.jpg', 'Paris, le boulevard Saint-Germain au XIXe siècle'] },
+  { q: 'Les vieilles rues, l\'église ou la cathédrale, la mairie, les places : c\'est…', r: 'le centre-ville historique', f: ['un lotissement', 'une zone industrielle'], e: 'Le <strong>centre-ville historique</strong> est la partie la plus ancienne de la ville, avec ses monuments.', doc: ['Straßburg (Frankreich), Petite France -- 2011 -- 1759.jpg', 'Le centre historique de Strasbourg'] },
   { q: 'De grands immeubles construits ensemble, avec des espaces verts, à la périphérie des villes : c\'est…', r: 'un grand ensemble', f: ['un village', 'un centre-ville historique'], e: 'Les <strong>grands ensembles</strong> ont été construits surtout dans les années 1950 à 1970, pour loger beaucoup de familles rapidement.' },
   { q: 'Des maisons individuelles avec jardin, toutes construites en même temps : c\'est…', r: 'un lotissement pavillonnaire', f: ['un grand ensemble', 'un quartier d\'affaires'], e: 'Un <strong>lotissement pavillonnaire</strong> réunit des maisons individuelles (des pavillons) avec un jardin.' },
   { q: 'Quelques maisons autour d\'une église, entourées de champs : c\'est…', r: 'un village', f: ['une métropole', 'un grand ensemble'], e: 'Le <strong>village</strong> est une petite agglomération à la campagne.' },
@@ -1132,7 +1211,7 @@ const CM_MOYENAGE = [
   { q: 'Le <strong>clergé</strong>, ce sont…', r: 'les hommes et les femmes d\'Église', f: ['les chevaliers', 'les paysans'], e: 'Le <strong>clergé</strong> : les prêtres, les moines, les moniales, les évêques.' },
   { q: 'Une <strong>abbaye</strong> comme celle de Cluny est…', r: 'un monastère où vivent des moines', f: ['un château fort', 'une cathédrale'], e: 'L\'<strong>abbaye</strong> de Cluny (fondée en 910, en Bourgogne) fut l\'une des plus grandes de la chrétienté.' },
   { q: 'Notre-Dame de Paris est une cathédrale de style…', r: 'gothique', f: ['roman', 'romain'], e: 'L\'<strong>art gothique</strong> (à partir du XIIe siècle) élève des cathédrales très hautes, avec de grands vitraux et des arcs-boutants. L\'<strong>art roman</strong>, plus ancien, a des murs épais et des voûtes en plein cintre.', n: 1 },
-  { q: 'Quel bâtiment montre cette image : un donjon, des tours, des remparts ?', r: 'un château fort', f: ['une abbaye', 'un temple romain'], e: 'Le <strong>château fort</strong> est la demeure fortifiée du seigneur. Ici, le château comtal de Carcassonne.', doc: ['(1-4-28) Carcassonne, le château (comtal) de la Cité - btv1b531977061.jpg', 'Carcassonne, le château comtal de la Cité'] },
+  { q: 'Quel bâtiment montre cette image : un donjon, des tours, des remparts ?', r: 'un château fort', f: ['une abbaye', 'un temple romain'], e: 'Le <strong>château fort</strong> est la demeure fortifiée du seigneur. Ici, le château comtal de Carcassonne.', doc: ['Ciudadela, Carcasona, Francia, 2023-01-07, DD 216-218 HDR.jpg', 'La cité fortifiée de Carcassonne aujourd\'hui'] },
   { q: 'Au Moyen Âge, les habitants des villes s\'appellent…', r: 'les bourgeois', f: ['les serfs', 'les moines'], e: 'Les <strong>bourgeois</strong> (habitants des bourgs, des villes) sont marchands ou artisans.', n: 1 },
 ];
 const CM_MONARCHIE = [
@@ -1380,7 +1459,7 @@ const H65_ORIENT = [
   { q: 'Quel fleuve fait vivre l\'Égypte ?', r: 'le Nil', f: ['le Tigre', 'le Tibre'], e: 'Chaque année, la crue du <strong>Nil</strong> dépose un limon fertile : « L\'Égypte est un don du Nil », écrit Hérodote.', carte: 'antique|fleuve:le Nil' },
   { q: 'Les <strong>hiéroglyphes</strong> sont…', r: 'l\'écriture de l\'Égypte ancienne', f: ['des temples grecs', 'des tablettes d\'argile'], e: 'Les <strong>hiéroglyphes</strong> (« gravures sacrées ») mêlent des signes-images et des signes-sons. Champollion les a déchiffrés en 1822.' },
   { q: 'Ce scribe accroupi tient un papyrus. Quel est le rôle du <strong>scribe</strong> ?', r: 'il sait lire et écrire, et travaille pour le pharaon', f: ['il cultive les champs', 'il combat dans l\'armée'], e: 'Le <strong>scribe</strong> tient les comptes, recense les récoltes, calcule les impôts : il est indispensable au pouvoir.', doc: ['Le Scribe accroupi - Musée du Louvre Antiquités égyptiennes E 3023.jpg', 'Le Scribe accroupi (musée du Louvre)'] },
-  { q: 'Le grand temple d\'Abou Simbel a été construit par le pharaon…', r: 'Ramsès II', f: ['Toutankhamon', 'Alexandre le Grand'], e: '<strong>Ramsès II</strong> (XIIIe siècle av. J.-C.) a fait tailler dans la falaise ce temple orné de quatre statues colossales de lui-même.', doc: ['Giuseppe Haimann - Abu Simbel, sulla riva del Nilo.jpg', 'Les temples d\'Abou Simbel, au bord du Nil, peints au XIXe siècle'], n: 1 },
+  { q: 'Le grand temple d\'Abou Simbel a été construit par le pharaon…', r: 'Ramsès II', f: ['Toutankhamon', 'Alexandre le Grand'], e: '<strong>Ramsès II</strong> (XIIIe siècle av. J.-C.) a fait tailler dans la falaise ce temple orné de quatre statues colossales de lui-même.', doc: ['Templo de Ramsés II, Abu Simbel, Egipto, 2022-04-02, DD 26-28 HDR.jpg', 'Le grand temple d\'Abou Simbel aujourd\'hui'], n: 1 },
   { q: 'Les Hébreux sont parmi les premiers à croire en un dieu unique. On appelle cela…', r: 'le monothéisme', f: ['le polythéisme', 'la démocratie'], e: 'Le <strong>monothéisme</strong> est la croyance en un seul dieu (Yahvé). Le judaïsme est le premier monothéisme.' },
   { q: 'La Bible hébraïque commence à être écrite au…', r: 'IXe siècle av. J.-C.', f: ['Ier siècle apr. J.-C.', 'XVe siècle'], e: 'La <strong>Bible hébraïque</strong> commence à être écrite au <strong>IXe siècle av. J.-C.</strong> Ses cinq premiers livres forment la <strong>Torah</strong>.', n: 1 },
   { q: 'Le <strong>Croissant fertile</strong>, c\'est…', r: 'une région en arc, du Nil à la Mésopotamie, où sont nés l\'agriculture et les premiers États', f: ['un pain égyptien', 'une île grecque'], e: 'Le <strong>Croissant fertile</strong> va de l\'Égypte à la Mésopotamie : on y invente l\'agriculture, les villes, l\'écriture.', n: 1 },
@@ -1391,7 +1470,7 @@ const H65_GRECS = [
   { q: 'À Athènes, au Ve siècle av. J.-C., le pouvoir appartient…', r: 'aux citoyens : c\'est la démocratie', f: ['à un roi', 'à un pharaon'], e: '<strong>Démocratie</strong> : du grec <em>dêmos</em> (le peuple) et <em>kratos</em> (le pouvoir). À Athènes, les citoyens votent les lois à l\'Assemblée.' },
   { q: 'Qui peut être <strong>citoyen</strong> à Athènes ?', r: 'les hommes libres, nés de parents athéniens, de plus de 18 ans', f: ['tous les habitants', 'les femmes et les esclaves'], e: 'Seuls les <strong>hommes</strong> libres nés de parents athéniens sont citoyens : ni les femmes, ni les étrangers (métèques), ni les esclaves.' },
   { q: 'Qui dirige Athènes à l\'apogée de sa démocratie, au Ve siècle av. J.-C. ?', r: 'Périclès', f: ['Alexandre', 'Ramsès'], e: '<strong>Périclès</strong> fait reconstruire l\'Acropole, avec le Parthénon dédié à Athéna.' },
-  { q: 'Le temple du Parthénon, sur l\'Acropole d\'Athènes, est dédié à…', r: 'Athéna', f: ['Zeus', 'Poséidon'], e: 'Le <strong>Parthénon</strong> honore <strong>Athéna</strong>, déesse protectrice de la cité.', doc: ['Leo von Klenze - The Acropolis at Athens - WGA12199.jpg', 'L\'Acropole d\'Athènes, peinte par Leo von Klenze (1846)'] },
+  { q: 'Le temple du Parthénon, sur l\'Acropole d\'Athènes, est dédié à…', r: 'Athéna', f: ['Zeus', 'Poséidon'], e: 'Le <strong>Parthénon</strong> honore <strong>Athéna</strong>, déesse protectrice de la cité.', doc: ['Attica 06-13 Athens 50 View from Philopappos - Acropolis Hill.jpg', 'L\'Acropole d\'Athènes et le Parthénon aujourd\'hui'] },
   { q: 'Tous les quatre ans, les Grecs de toutes les cités se retrouvent à Olympie pour…', r: 'les Jeux en l\'honneur de Zeus', f: ['élire un roi commun', 'faire la guerre'], e: 'Les <strong>Jeux olympiques</strong> honorent Zeus. Les Grecs, divisés en cités, partagent la langue, les dieux, les sanctuaires et les jeux.', carte: 'antique|ville:Olympie' },
   { q: 'Un <strong>sanctuaire</strong> comme Olympie ou Delphes est…', r: 'un lieu sacré où l\'on honore un dieu', f: ['un marché', 'un camp militaire'], e: 'Le <strong>sanctuaire</strong> est un espace sacré, avec temples, autels et offrandes.' },
   { q: 'Ce tesson de poterie porte le nom de Thémistocle. À quoi servait-il ?', r: 'à voter l\'exil d\'un homme jugé dangereux pour la cité', f: ['à payer au marché', 'à écrire une lettre'], e: 'C\'est un <strong>ostracon</strong> : les citoyens y écrivaient le nom de celui qu\'ils voulaient exiler pour dix ans (l\'ostracisme).', doc: ['AGMA Ostrakon Thémistocle 1.jpg', 'Un ostracon au nom de Thémistocle (Athènes)'], n: 1 },
@@ -1400,7 +1479,7 @@ const H65_GRECS = [
 ];
 const H65_CELTES = [
   { q: 'Les Grecs fondent Massalia, l\'actuelle Marseille, vers…', r: '600 av. J.-C.', f: ['52 av. J.-C.', '1000 apr. J.-C.'], e: 'Des Grecs venus de Phocée fondent <strong>Massalia</strong> vers <strong>600 av. J.-C.</strong> : les Gaulois commercent avec la Méditerranée.', carte: 'antique|ville:Massalia' },
-  { q: 'Un <strong>oppidum</strong> gaulois, c\'est…', r: 'une ville fortifiée sur une hauteur', f: ['un temple romain', 'un bateau'], e: 'L\'<strong>oppidum</strong> est une ville protégée par des remparts, comme <strong>Bibracte</strong>, en Bourgogne.', doc: ['Bibracte Porte Rebout.jpg', 'La porte du Rebout, entrée de l\'oppidum de Bibracte (reconstitution)'] },
+  { q: 'Un <strong>oppidum</strong> gaulois, c\'est…', r: 'une ville fortifiée sur une hauteur', f: ['un temple romain', 'un bateau'], e: 'L\'<strong>oppidum</strong> est une ville protégée par des remparts, comme <strong>Bibracte</strong>, en Bourgogne.', doc: ['Monumental Basin in Bibracte.jpg', 'Le grand bassin de l\'oppidum de Bibracte, mis au jour par les archéologues'] },
   { q: 'Le <strong>druide</strong>, chez les Gaulois, est…', r: 'un prêtre, savant et juge', f: ['un guerrier', 'un marchand grec'], e: 'Les <strong>druides</strong> célèbrent les cultes, transmettent les savoirs (oralement) et rendent la justice.', doc: ['Motte Druide coupant le gui au 6e jour de la lune.jpg', 'Druide coupant le gui, par Henri-Paul Motte (XIXe siècle)'] },
   { q: 'Le célèbre vase de Vix, trouvé dans la tombe d\'une princesse celte (vers 500 av. J.-C.), venait de…', r: 'Grèce', f: ['Chine', 'Amérique'], e: 'Le <strong>cratère de Vix</strong>, immense vase de bronze grec, montre les échanges entre les Celtes et le monde méditerranéen.', n: 1 },
   { q: 'La culture de <strong>La Tène</strong> (450 à 50 av. J.-C.) est…', r: 'la civilisation celte de l\'âge du fer', f: ['une dynastie de pharaons', 'une ville grecque'], e: '<strong>La Tène</strong>, site suisse, a donné son nom à la civilisation celte du second âge du fer.', n: 1 },
@@ -1409,7 +1488,7 @@ const H65_CELTES = [
 ];
 /* ---------- HISTOIRE, 5e ---------- */
 const H65_CHRETIENTES = [
-  { q: 'Qui fait construire Sainte-Sophie de Constantinople au VIe siècle ?', r: 'l\'empereur byzantin Justinien', f: ['Charlemagne', 'Mahomet'], e: '<strong>Justinien</strong> fait bâtir la basilique Sainte-Sophie (537), centre de la chrétienté orthodoxe.', doc: ['Constantinople. Intérieur de Sainte Sophie - (Ka.II.a.11).jpg', 'L\'intérieur de Sainte-Sophie, à Constantinople, au XIXe siècle'] },
+  { q: 'Qui fait construire Sainte-Sophie de Constantinople au VIe siècle ?', r: 'l\'empereur byzantin Justinien', f: ['Charlemagne', 'Mahomet'], e: '<strong>Justinien</strong> fait bâtir la basilique Sainte-Sophie (537), centre de la chrétienté orthodoxe.', doc: ['Hagia Sophia Mars 2013.jpg', 'Sainte-Sophie, à Istanbul (autrefois Constantinople), aujourd\'hui'] },
   { q: 'Charlemagne est couronné empereur à Rome par le pape en…', r: '800', f: ['476', '987'], e: 'Le jour de Noël <strong>800</strong>, le pape couronne <strong>Charlemagne</strong> empereur d\'Occident.', doc: ['Albrecht Dürer - Emperor Charlemagne - WGA06998.jpg', 'Charlemagne imaginé par Albrecht Dürer (vers 1512)'] },
   { q: 'L\'empire chrétien d\'Orient, autour de Constantinople, s\'appelle…', r: 'l\'Empire byzantin', f: ['l\'Empire carolingien', 'l\'Empire ottoman'], e: 'L\'<strong>Empire byzantin</strong> prolonge l\'Empire romain en Orient, jusqu\'en 1453.' },
   { q: 'En quelle année a lieu l\'Hégire, départ de Mahomet de La Mecque pour Médine, début du calendrier musulman ?', r: '622', f: ['800', '1095'], e: 'L\'<strong>Hégire</strong>, en <strong>622</strong>, ouvre le calendrier musulman.' },

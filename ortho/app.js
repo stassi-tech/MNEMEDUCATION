@@ -1,4 +1,4 @@
-/* MNEMORTHO v44 — app.js (assemblé) */
+/* MNEMORTHO v45 — app.js (assemblé) */
 /* ============================================================
    MNEMORTHO — programme de l'application
    L'orthographe à travers la mémoire, du CE1 à la 3e.
@@ -86,7 +86,7 @@
    v42 : sur les boutons de l'accueil, en petit : combien de fois l'exercice a été fait et la moyenne (avec un compte)
 */
 /* v44 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v44';
+const APP_VERSION = 'v45';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -9360,3 +9360,103 @@ document.addEventListener('click', (ev) => { const b = ev.target.closest && ev.t
   };
   if (document.body) demarre(); else document.addEventListener('DOMContentLoaded', demarre);
 })();
+/* ============================================================
+   15 déc. 2026 (Stéphane : « les enfants ont besoin d'images ») : UNE VRAIE PHOTO DU MOT
+   Après la réponse, quand le mot est une chose qu'on peut voir (un éléphant, une assiette, une échelle…),
+   une photo de Wikimedia Commons s'ajoute sur le tableau, sous l'explication.
+   Le petit dessin aide à retenir l'orthographe ; la photo montre la chose elle-même.
+   Clé : la bonne réponse, ou le premier mot en gras de l'explication (comme pour les dessins).
+   Le lien sous la photo mène à sa page sur Commons (auteur et licence).
+   ============================================================ */
+const PHOTOS_MOTS = {
+  'éléphant': ['African bush elephants (Loxodonta africana) female with six-week-old baby.jpg', 'Une éléphante d\'Afrique et son petit de six semaines'],
+  'fenêtre': ['Blue window shutters on house in Plouguerneau, Bretagne.jpg', 'Une fenêtre aux volets bleus, en Bretagne'],
+  'forêt': ['Pinus pinaster, Forêt domaniale des Avant-Monts 01.jpg', 'Une forêt de pins'],
+  'château': ['Chambord Castle Northwest facade.jpg', 'Le château de Chambord'],
+  'tasse': ['Teacup and saucer.jpg', 'Une tasse et sa soucoupe'],
+  'carotte': ['Vegetable-Carrot-Bundle-wStalks.jpg', 'Une botte de carottes'],
+  'théâtre': ['Katowice Silesian Theatre auditorium 2022.jpg', 'La salle d\'un théâtre'],
+  'amphithéâtre': ['Arenes de Nimes (18).jpg', 'Un amphithéâtre romain : les arènes de Nîmes'],
+  'herbe': ['Herbe à Grez-Doiceau 001.jpg', 'De l\'herbe'],
+  'poisson': ['Fish 2 WATERFRONT MARKET.jpg', 'Des poissons au marché'],
+  'assiette': ['Piece of chocolate cake on a white plate decorated with chocolate sauce.jpg', 'Une part de gâteau dans une assiette'],
+  'œuf': ['Eggs in basket 2020 G1.jpg', 'Des œufs dans un panier'],
+  'flamme': ['Candle flame closeup.jpg', 'La flamme d\'une bougie'],
+  'pomme': ['Tree with red apples in Barkedal 4.jpg', 'Des pommes sur l\'arbre'],
+  'pommier': ['Tree with red apples in Barkedal 4.jpg', 'Un pommier chargé de pommes'],
+  'sonnette': ['Doorbell.JPG', 'Une ancienne sonnette de porte'],
+  'couronne': ['CrownJewelsBohemia.jpg', 'La couronne des rois de Bohême'],
+  'chêne': ['Deelerwoud, 09-05-2024 (d.j.b.) 16.jpg', 'Un chêne'],
+  'hippopotame': ['Hippo pod edit.jpg', 'Des hippopotames dans l\'eau'],
+  'rhinocéros': ['075 White rhinoceros mother and her newborn baby in the Kalahari Desert of Namibia Photo by Giles Laurent.jpg', 'Une femelle rhinocéros et son petit, en Namibie'],
+  'bibliothèque': ['LOC Main Reading Room Highsmith.jpg', 'La grande salle de lecture d\'une bibliothèque, à Washington'],
+  'orchestre': ['Symphony orchestra ConcordOrchestra in Germany.jpg', 'Un orchestre symphonique'],
+  'téléphone': ['Telefon BW 2012-02-18 13-44-32.JPG', 'Un ancien téléphone à cadran'],
+  'oignon': ['Red Onion on White.JPG', 'Un oignon rouge'],
+  'carrousel': ['ManègeLR1.jpg', 'Un carrousel, ou manège'],
+  'labyrinthe': ['Hedge maze in Parque São Roque da Lameira 4.jpg', 'Un labyrinthe de haies'],
+  'chrysanthème': ['Chrysanthemum flowers, specifically a variety known for its bi-color blooms with striped pink and white petals.jpg', 'Des chrysanthèmes'],
+  'chaton': ['Six weeks old cat (aka).jpg', 'Un chaton de six semaines'],
+  'boulangerie': ['Bread shop in the street.jpg', 'Une boutique de pain, dans la rue'],
+  'cerisier': ['Rail tracks and cherry trees in Ashino Park.jpg', 'Des cerisiers en fleurs'],
+  'hibou': ['Eurasian eagle-owl (44088).jpg', 'Le grand-duc, le plus grand des hiboux d\'Europe'],
+  'orange': ['Oranges - whole-halved-segment.jpg', 'Des oranges'],
+  'dauphin': ['010 Atlantic bottlenose dolphin jumping at Pelican point Photo by Giles Laurent.jpg', 'Un grand dauphin qui saute hors de l\'eau'],
+  'phare': ['Leuchtturm in Westerheversand crop.jpg', 'Un phare au bord de la mer'],
+  'gâteau': ['Piece of chocolate cake on a white plate decorated with chocolate sauce.jpg', 'Une part de gâteau au chocolat'],
+  'horloge': ['Asheville - $1 million Roycroft Grandfather Clock in Lobby of Grove Park Inn.jpg', 'Une grande horloge'],
+  'nid': ['Bird-nest-with-eggs-Sitia-Crete.jpg', 'Un nid d\'oiseau avec ses œufs'],
+  'pain': ['Baguettes - stonesoup.jpg', 'Des baguettes de pain'],
+  'ballon': ['Cappadocia Balloon Inflating Wikimedia Commons.JPG', 'Une montgolfière, un très grand ballon'],
+  'cerf': ['RedDeerStag.jpg', 'Un cerf'],
+  'veau': ['Newborn Calf, 23082009.jpg', 'Un veau qui vient de naître'],
+  'tente': ['Zagedan Ridge, Camping tent, Caucasus Mountains.jpg', 'Une tente dans la montagne'],
+  'seau': ['Metal bucket with weed and pipes.jpg', 'Un seau'],
+  'roue': ['Bicycle wheel (Unsplash).jpg', 'Une roue de vélo'],
+  'lac': ['Lake Geneva from Chillon Castle.jpg', 'Le lac Léman'],
+  'échelle': ['Wooden ladder @ Plaine des Tamarins.jpg', 'Une échelle en bois'],
+  'des vitraux': ['Vitrail Chartres 210209 07.jpg', 'Un vitrail de la cathédrale de Chartres'],
+  'des chevaux': ['Horses grazing at Trunkol meadow, Jammu and Kashmir, India (crop).jpg', 'Des chevaux qui broutent'],
+  'des cailloux': ['Chesil Beach stones, Dorset, England.jpg', 'Des cailloux sur une plage'],
+  'des bijoux': ['Neolithic talc necklace - PRE.2009.0.237.1.IMG 1833-black.jpg', 'Un collier vieux de plusieurs milliers d\'années'],
+  'des choux-fleurs': ['Brassica oleracea var. botrytis (Coliflor).jpg', 'Un chou-fleur'],
+  'des arcs-en-ciel': ['2013 Rainbow over Washfold.jpg', 'Un arc-en-ciel'],
+  'charrette': ['Horse cart mongolia.jpg', 'Une charrette tirée par un cheval, en Mongolie'],
+  'patinoire': ['Ice rink outdoors Aarhus 03.jpg', 'Une patinoire en plein air, le soir'],
+  'le lézard': ['Lacerta viridis - male 01.JPG', 'Un lézard vert'],
+  'arrosoir': ['Georges Seurat, The Watering Can - Garden at Le Raincy, c. 1883, NGA 164961.jpg', 'Un arrosoir dans un jardin, peint par Georges Seurat'],
+  'chariot': ['Shopping Cart Supermarket.jpg', 'Un chariot de supermarché'],
+  'hirondelles': ['Hirundo rustica Ormoz.jpg', 'Une hirondelle'],
+  'thon': ['Atún rojo, thunnus thynnus, pescado a jigging en Cabo de Palos, Murcia..JPG', 'Un thon rouge'],
+  'champ': ['Wheat (Triticum aestivum) field near Mantes-La-Jolie, Île-de-France, France.jpg', 'Un champ de blé en Île-de-France'],
+  'trône': ['Germany, King\'s Throne Room, Munich, Munich Residence.jpg', 'La salle du trône d\'un palais, à Munich'],
+  'médaille': ['2012 Olympic Gold Medal.jpg', 'Une médaille d\'or des Jeux olympiques'],
+  'dattes': ['Dates fruit.jpg', 'Des dattes'],
+  'maïs': ['Corn on the cob (sweet corn).jpg', 'Des épis de maïs'],
+  'dinosaure': ['Tyrannosaurus, restoration and model of the skeleton. Bulletin of the AMNH, v. 32, article 4 (plate 5).jpg', 'Le squelette d\'un dinosaure, le tyrannosaure'],
+  'hôpital': ['Dublin Methodist Hospital - Front 1.jpg', 'Un hôpital'],
+  'oiseau': ['Hirundo rustica Ormoz.jpg', 'Un oiseau : l\'hirondelle'],
+  'île': ['Aerial View, Sanshan Island, Hailing Island, Jiangcheng District, Yangjiang City.jpg', 'Une île, vue d\'avion'],
+  'doigt': ['Open Palm of the Left Hand, Fingers.jpg', 'Les cinq doigts de la main'],
+  'chevalier': ['Codex Manesse 052r Walther von Klingen.jpg', 'Un chevalier dans un tournoi, dans un manuscrit du Moyen Âge'],
+};
+function photoDuMot(q) {
+  const cles = [q.img, String(q.rep || '').toLowerCase().trim()];
+  const m = String(q.explication || '').match(/<strong>(.*?)<\/strong>/);
+  if (m) cles.push(m[1].replace(/<[^>]+>/g, '').toLowerCase().trim());
+  for (const c of cles) if (c && PHOTOS_MOTS[c]) return PHOTOS_MOTS[c];
+  return null;
+}
+const reponduSansPhotoMot = repondu;
+repondu = function (juste) {
+  reponduSansPhotoMot(juste);
+  try {
+    const P = photoDuMot(game.questions[game.index]);
+    if (!P) return;
+    const [f, leg] = P, n = encodeURIComponent(f.replace(/ /g, '_'));
+    $('nat-sentence').insertAdjacentHTML('beforeend', `<figure class="mm-photo-vraie">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/${n}?width=420" alt="${esc(leg)}" loading="lazy" onerror="this.closest('figure').remove()" />
+      <figcaption>${esc(leg)} · <a href="https://commons.wikimedia.org/wiki/File:${n}" target="_blank" rel="noopener">photo Wikimedia Commons</a></figcaption>
+    </figure>`);
+  } catch (e) { console.warn('Photo du mot', e); }
+};

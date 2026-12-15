@@ -105,8 +105,8 @@
 <div id="modal"><div class="boite">
   <div class="recherche">
     <strong>Chercher une image sur Wikimedia Commons</strong>
-    <input type="search" id="m-cherche" placeholder="Par exemple : Maison carrée Nîmes" />
-    <label><input type="checkbox" id="m-pd" checked /> domaine public seulement</label>
+    <input type="search" id="m-cherche" placeholder="Des mots (Maison carrée Nîmes), ou le lien d'une image de Commons" />
+    <label><input type="checkbox" id="m-pd" /> domaine public seulement</label>
     <button type="button" class="principal" id="m-go">Chercher</button>
     <button type="button" id="m-fermer">Fermer</button>
   </div>
@@ -117,7 +117,7 @@
 <iframe id="coulisse" title="Application ouverte en coulisse" aria-hidden="true"></iframe>
 <script>
 'use strict';
-const VERSION_ATELIER = 'v1';
+const VERSION_ATELIER = 'v2';
 const APPS = [
   { id: 'gram', nom: 'MNEMOGRAM' }, { id: 'ortho', nom: 'MNEMORTHO' }, { id: 'textes', nom: 'MNEMOTEXTES' },
   { id: 'maths', nom: 'MNEMOMATHS' }, { id: 'sciences', nom: 'MNEMOSCIENCES' }, { id: 'histogeo', nom: 'MNEMOHISTOGEO' },
@@ -399,6 +399,14 @@ $('m-go').addEventListener('click', chercheCommons);
 async function chercheCommons() {
   const mot = $('m-cherche').value.trim();
   if (!mot) return;
+  /* v2 : un lien de Commons collé (…/wiki/File:Nom.jpg) : on prend directement cette image */
+  const lien = /(?:wiki\/|^)(?:File|Fichier):([^?#]+)/i.exec(mot);
+  if (lien) {
+    const nom = decodeURIComponent(lien[1]).replace(/_/g, ' ');
+    $('modal').style.display = 'none'; poseImage(nom, '');
+    etat('Image choisie d\'après le lien. Écris sa légende (ce que montre l\'image, l\'auteur, la date).'); $('e-leg')?.focus();
+    return;
+  }
   $('m-etat').textContent = 'Je cherche…'; $('grille').innerHTML = '';
   const u = `https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=40&gsrsearch=${encodeURIComponent(`${mot} filetype:bitmap`)}&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=320&iiextmetadatafilter=LicenseShortName|ImageDescription|Artist|DateTimeOriginal`;
   try {
@@ -409,7 +417,7 @@ async function chercheCommons() {
     });
     const libre = (l) => /public domain|domaine public|^pd|cc0|pdm/i.test(l);
     if ($('m-pd').checked) L = L.filter((x) => libre(x.lic));
-    $('m-etat').textContent = L.length ? `${L.length} image${L.length > 1 ? 's' : ''} : clique sur celle qui convient.${$('m-pd').checked ? '' : ' (En orange : image libre, mais l\'auteur doit être cité ; le lien sous l\'image le fait.)'}` : 'Aucune image trouvée. Essaie d\'autres mots, ou en anglais.';
+    $('m-etat').textContent = L.length ? `${L.length} image${L.length > 1 ? 's' : ''} : clique sur celle qui convient. En vert : domaine public. En orange : image libre (CC BY, CC BY-SA…), on peut l'utiliser à condition de citer l'auteur ; dans l'application, le lien « Wikimedia Commons » sous l'image le fait.` : 'Aucune image trouvée. Essaie d\'autres mots, ou en anglais.';
     $('grille').innerHTML = L.map((x, k) => `<div class="vignette" data-k="${k}" title="${esc(x.desc)}"><img src="${esc(x.vignette || '')}" alt="" loading="lazy" />${esc(x.titre.slice(0, 80))}<br><span class="lic${libre(x.lic) ? '' : ' cc'}">${esc(x.lic)}</span>${x.auteur ? ` · ${esc(x.auteur)}` : ''}${x.date ? ` · ${esc(x.date)}` : ''}</div>`).join('');
     $('grille').querySelectorAll('.vignette').forEach((d) => d.addEventListener('click', () => { const x = L[Number(d.dataset.k)]; $('modal').style.display = 'none'; poseImage(x.titre, ''); etat('Image choisie. Écris sa légende (ce que montre l\'image, l\'auteur, la date).'); $('e-leg')?.focus(); }));
   } catch (e) { $('m-etat').textContent = `La recherche n'a pas marché : ${e.message}`; }

@@ -1,4 +1,4 @@
-/* MNEMOTEXTES v24 — app.js (assemblé) */
+/* MNEMOTEXTES v25 — app.js (assemblé) */
 /* ============================================================
    MNEMOTEXTES — programme de l'application
    Lire, écrire et dire des textes, du CE1 à la 3e (8 déc. 2026, projet de Stéphane).
@@ -70,7 +70,7 @@
          la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
          Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v24';
+const APP_VERSION = 'v25';
 
 
 const $ = (id) => document.getElementById(id);
@@ -2754,6 +2754,39 @@ const IMAGES = {
   misere: [['Victor Hugo Né à Besançon en 1804 Membre de l\'Assemblée législative (1849) - estampe - btv1b53014108v.jpg', 'Victor Hugo, député en 1849']],
   baudelaire: [['Gustave Courbet - Portrait of Baudelaire - WGA05490.jpg', 'Charles Baudelaire, peint par Gustave Courbet']],
 };
+
+/* 15 déc. 2026 (Stéphane : « les enfants ont besoin d'images ») : à côté des gravures et des tableaux,
+   des photos d'aujourd'hui des animaux et des lieux dont parlent les textes. Elles passent après les images anciennes. */
+(function () {
+  const PHOTOS = {
+    herisson: [['Erinaceus europaeus (Linnaeus, 1758).jpg', 'Un hérisson, aujourd\'hui, dans un jardin']],
+    taupe: [['Talpa europaea MHNT.jpg', 'Une taupe, au muséum de Toulouse : remarque ses grosses pattes, faites pour creuser']],
+    chauves: [['Pipistrellus flight1.jpg', 'Une pipistrelle, la plus petite chauve-souris de France, en vol']],
+    cigalefabre: [['Cicada orni (Marseille).jpg', 'Une cigale de Provence, photographiée à Marseille']],
+    hirondelles: [['Hirundo rustica Ormoz.jpg', 'Une hirondelle rustique']],
+    "L'Albatros": [['Diomedea exulans in flight - SE Tasmania.jpg', 'Un grand albatros en vol : ses ailes mesurent plus de trois mètres']],
+    "Le Loup et l'Agneau": [['MC Timberwolf.jpg', 'Un loup gris'], ['Lamb - Animal Park Muggensturm 01.jpg', 'Un agneau']],
+    'Le Corbeau et le Renard': [['Corvus corax (Common Raven), Yosemite NP, CA, US - Diliff.jpg', 'Un grand corbeau'], ['Vulpes vulpes Mallnitz 01.jpg', 'Un renard roux']],
+    'La Cigale et la Fourmi': [['Cicada orni (Marseille).jpg', 'Une cigale'], ['A Formica rufa sideview.jpg', 'Une fourmi']],
+    'La Grenouille qui se veut faire aussi grosse que le Bœuf': [['Marsh frog (Pelophylax ridibundus).jpg', 'Une grenouille rieuse, qui gonfle ses joues pour chanter'], ['Cow on pasture, Ehrenbach.jpg', 'Une vache au pré']],
+    'Le Renard et la Cigogne (le début)': [['White stork (Ciconia ciconia) in flight with transmitter.jpg', 'Une cigogne blanche en vol, avec son long bec'], ['Vulpes vulpes Mallnitz 01.jpg', 'Un renard roux']],
+    'La Chèvre de monsieur Seguin (le début)': [['021 Wild Baby Alpine Ibex Creux du Van Photo by Giles Laurent.jpg', 'Un jeune bouquetin, la chèvre sauvage des montagnes'], ['Mont Ventoux et Dentelles de Montmirail.jpg', 'Le mont Ventoux, en Provence, le pays de Daudet']],
+    carcassonne: [['1 carcassonne aerial 2016.jpg', 'La cité de Carcassonne aujourd\'hui, vue d\'avion']],
+    notredame: [['Paris, Notre Dame -- 2014 -- 1466 -- Derivat.jpg', 'Notre-Dame de Paris aujourd\'hui']],
+    olympie: [['Ruins of Olympia, Greece, Stadium.jpg', 'L\'entrée du stade d\'Olympie, aujourd\'hui']],
+    'Germinal (le début)': [['Chevalement 1 et 2 de la fosse Delloye à Lewarde en 2014.jpg', 'Une ancienne mine de charbon du Nord, à Lewarde, devenue un musée']],
+    perrichon: [['Seilbahn Montenvers Mer de Glace 2018.jpg', 'Le téléphérique qui descend vers la mer de Glace : le glacier a tant fondu qu\'il faut descendre de plus en plus bas']],
+    "Chanson d'automne": [['Dülmen, Börnste, Waldweg -- 2015 -- 4649.jpg', 'Un chemin dans les bois, en automne']],
+    'Mignonne, allons voir si la rose': [['Rosa gallica (Gallic rose), gallic rose with rich crimson, many-petalled flowers (SaatPilot).jpg', 'Des roses de France, comme celles du temps de Ronsard']],
+    "Demain, dès l'aube": [['Villequier.JPG', 'Villequier, au bord de la Seine, où repose Léopoldine']],
+    'hugo-treport': [['Le Tréport.jpg', 'Le Tréport et ses falaises, aujourd\'hui']],
+    'hugo-amiens': [['Cathédrale Notre-Dame - façade (Amiens) (3).jpg', 'La cathédrale d\'Amiens aujourd\'hui']],
+    'hugo-etaples': [['Étaples - Port - 1.JPG', 'Le port d\'Étaples aujourd\'hui']],
+    'hugo-marseille': [['Vieux-Port de Marseille, France.jpg', 'Le Vieux-Port de Marseille aujourd\'hui']],
+    'Le Pont Mirabeau (le début)': [['Mirabeau Bridge in Paris (1).jpg', 'Le pont Mirabeau et la Seine']],
+  };
+  for (const [k, L] of Object.entries(PHOTOS)) IMAGES[k] = [...(IMAGES[k] || []), ...L];
+})();
 /* ============================================================
    MNEMOTEXTES v13 — DES TEXTES PLUS LONGS, DE NIVEAU EN NIVEAU (demande de Stéphane, 9 déc. 2026)
    Environ 20 lignes au CE, 30 au CM, 40 en 6e – 5e, 50 en 4e – 3e (« En 3e, on étudie des textes de 60 à 80 lignes »).
@@ -4614,7 +4647,7 @@ const lxImg = (f, w) => `https://commons.wikimedia.org/wiki/Special:FilePath/${e
 /* v7 : plusieurs images par texte ; elles changent d'une question à l'autre */
 const lxImages = (T) => [...(T.img && !T.bd ? [[T.img, T.leg || '']] : []), ...(IMAGES[T.id] || [])];
 function lxFigure([f, leg], w = 520, cls = 'tx-illu tx-illu-marge') {
-  return `<figure class="${cls}"><img src="${lxImg(f, w)}" alt="" loading="lazy" onerror="this.closest('figure').remove()" /><figcaption>${leg}</figcaption></figure>`;
+  return `<figure class="${cls}"><img src="${lxImg(f, w)}" alt="" loading="lazy" onerror="this.closest('figure').remove()" /><figcaption>${leg} <a class="tx-credit" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.replace(/ /g, '_'))}" target="_blank" rel="noopener" title="Auteur et licence, sur Wikimedia Commons">Wikimedia Commons</a></figcaption></figure>`;   /* 15 déc. : le lien vers l'auteur et la licence */
 }
 function lxIllu(T, k = 0) {
   const I = lxImages(T);

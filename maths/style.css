@@ -1,4 +1,4 @@
-/* MNEMOMATHS v46 — feuille de style */
+/* MNEMOMATHS v49 — feuille de style */
 /* ============================================================
    MNEMOGRAM — feuille de style
    Reprend l'interface de Mnemart (ambiance de base « Salon Renoir » : beige / bronze),
@@ -1279,3 +1279,11 @@ body.to-ouvert { overflow:hidden; }
   .sentence-card { min-height:0; padding-top:22px; }
   .artwork-card.sentence-card { min-height:0; }
 }
+
+/* 15 déc. 2026 : la photo d un objet de la vie courante, sous la correction */
+/* v38 : de vraies photos (Wikimedia Commons) dans les corrections du vivant, sous l'explication */
+.mm-photo-vraie { display:flex; flex-direction:column; align-items:center; margin:10px auto 0; max-width:min(360px, 92%); }
+.mm-photo-vraie img { display:block; max-width:100%; max-height:220px; border-radius:8px; border:3px solid #f4ecd8; box-shadow:0 2px 8px rgba(0,0,0,.35); background:#f4ecd8; }
+.mm-photo-vraie figcaption { font:400 .8rem/1.3 Georgia,serif; color:#e8efe9; margin-top:5px; text-align:center; }
+.mm-photo-vraie figcaption a { color:#ffe066; }
+

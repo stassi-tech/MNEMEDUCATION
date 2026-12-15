@@ -1,4 +1,4 @@
-/* MNEMOMATHS v48 — app.js (assemblé) */
+/* MNEMOMATHS v49 — app.js (assemblé) */
 /* ============================================================
    MNEMOMATHS — programme de l'application
    Les mathématiques à travers la mémoire, du CE1 à la 3e.
@@ -66,7 +66,7 @@
    v47 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v48 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v48';
+const APP_VERSION = 'v49';
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
    v6 : les exercices et les quiz de cours du 6e – 5e (relatifs, calcul littéral, π, statistiques, probabilités, symétrie centrale…).
@@ -8443,3 +8443,32 @@ document.addEventListener('click', (ev) => { const b = ev.target.closest && ev.t
   };
   if (document.body) demarre(); else document.addEventListener('DOMContentLoaded', demarre);
 })();
+/* ============================================================
+   15 déc. 2026 (Stéphane : « les enfants ont besoin d'images ») : LES SOLIDES DANS LA VRAIE VIE
+   Après la réponse à une question sur un solide (pavé, cylindre, cône, pyramide…), une photo montre
+   un objet de tous les jours qui a cette forme. Photos de Wikimedia Commons (lien : auteur et licence).
+   ============================================================ */
+const PHOTOS_MATHS = [
+  [/pyramide/i, 'All Gizah Pyramids.jpg', 'Les pyramides de Gizeh, en Égypte : des pyramides à base carrée'],
+  [/cylindre/i, 'Round straw bales in Bavaria -01.jpg', 'Une botte de paille : un cylindre'],
+  [/cône/i, 'Ice cream in cones.jpg', 'Des glaces dans leurs cornets : des cônes'],
+  [/prisme/i, 'Light dispersion of a mercury-vapor lamp with a flint glass prism IPNr°0125.jpg', 'Un prisme de verre, qui décompose la lumière'],
+  [/volume d'une boule|sphère/i, 'Isolated basketball.png', 'Un ballon : une boule'],
+  [/pavé/i, 'Brick wall close-up view.jpg', 'Un mur de briques : chaque brique est un pavé droit'],
+  [/\b(un|du|ce|le|petits) cubes?\b(?! de)|arête/i, 'Spielwürfel.jpg', 'Des dés : des cubes'],
+  [/axes? de symétrie/i, 'Papilio machaon Mitterbach 01.jpg', 'Les deux ailes d\'un papillon sont symétriques'],
+];
+const reponduSansPhotoMaths = repondu;
+repondu = function (juste) {
+  reponduSansPhotoMaths(juste);
+  try {
+    const q = game.questions[game.index]; if (!q) return;
+    const t = String(q.enonce || '').replace(/<[^>]+>/g, ' ');
+    const P = PHOTOS_MATHS.find(([re]) => re.test(t)); if (!P) return;
+    const [, f, leg] = P, n = encodeURIComponent(f.replace(/ /g, '_'));
+    $('nat-sentence').insertAdjacentHTML('beforeend', `<figure class="mm-photo-vraie">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/${n}?width=420" alt="${leg.replace(/"/g, '&quot;')}" loading="lazy" onerror="this.closest('figure').remove()" />
+      <figcaption>${leg} · <a href="https://commons.wikimedia.org/wiki/File:${n}" target="_blank" rel="noopener">photo Wikimedia Commons</a></figcaption>
+    </figure>`);
+  } catch (e) { console.warn('Photo des maths', e); }
+};
