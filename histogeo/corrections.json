@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
- "atelier": "v3",
- "maj": "2026-12-15T18:50:09.143Z",
+ "atelier": "v4",
+ "maj": "2026-12-15T18:55:59.747Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -88,7 +88,8 @@
    "doc": [
     "The Baths at Caracalla.jpg",
     "Lawrence Alma-Tadema, Les Thermes de Caracalla, 1899"
-   ]
+   ],
+   "docOu": "c"
   }
  },
  "ajouts": []

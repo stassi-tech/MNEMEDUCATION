@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v9';
+const APP_VERSION = 'v10';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -4492,6 +4492,618 @@ const SAVANTS = [
   "portrait": {
    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/M%C3%A9morial_Charles_de_Gaulle.jpg?width=1280",
    "leg": "La grande croix de Lorraine du mémorial Charles-de-Gaulle, à Colombey-les-Deux-Églises"
+  }
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Ramsès II",
+  "dates": "vers 1303 – 1213 av. J.-C.",
+  "domaine": "Histoire",
+  "voix": "homme",
+  "id": "ramses",
+  "partie": "histoire",
+  "apres": "65-orient",
+  "titre": "Ramsès II, le pharaon bâtisseur",
+  "retenir": "Pharaon pendant soixante-six ans, il a fait bâtir Abou Simbel et signé avec les Hittites un des plus anciens traités de paix connus.",
+  "texte": "Je suis Ramsès, deuxième du nom. Il y a plus de trois mille ans, j'ai été pharaon d'Égypte, le roi des deux terres, la Haute et la Basse-Égypte. Pour les Égyptiens, le pharaon était le fils des dieux. Je devais faire régner l'ordre, faire couler la crue du Nil et honorer les dieux dans leurs temples. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Abu_Simbel-28-Relief-Ramses_II._erschlaegt_Feinde-1982-gje.jpg?width=1280 | Ramsès II frappe ses ennemis, sur un relief d'Abou Simbel | enchaîné 10] Au début de mon règne, j'ai combattu les Hittites, un peuple puissant venu de l'actuelle Turquie, près de la ville de Qadesh, en Syrie. Sur les murs de mes temples, j'ai fait graver cette bataille comme une grande victoire. En réalité, personne ne l'a vraiment gagnée. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Kadesh_Treaty%2C_written_in_Akkadian._1269_BCE._From_Bo%C4%9Fazk%C3%B6y%2C_Turkey._Clay_tablet._Museum_of_the_Ancient_Orient%2C_Istanbul%2C_Turkey.jpg?width=1280 | Le traité de paix entre l'Égypte et les Hittites, sur une tablette d'argile | enchaîné 10] Quinze ans plus tard, j'ai signé la paix avec le roi des Hittites. C'est l'un des plus anciens traités de paix que l'on connaisse. Il a été écrit sur des tablettes d'argile. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Templo_de_Rams%C3%A9s_II%2C_Abu_Simbel%2C_Egipto%2C_2022-04-02%2C_DD_26-28_HDR.jpg?width=1280 | Le grand temple d'Abou Simbel | enchaîné 10] J'ai fait construire beaucoup de temples. À Abou Simbel, j'ai fait creuser deux temples dans la falaise, au bord du Nil. Quatre statues géantes de moi en gardent l'entrée. Le second temple était dédié à mon épouse préférée, Néfertari. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Luxor_Ramesseum_R02.jpg?width=1280 | Le Ramesséum, mon temple funéraire, à Thèbes | enchaîné 10] J'ai régné soixante-six ans et j'ai eu plus de cent enfants. Ma momie a été retrouvée en 1881. Au vingtième siècle, quand on a construit un grand barrage sur le Nil, les temples d'Abou Simbel ont été découpés en blocs et remontés plus haut pour ne pas être engloutis. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quels temples Ramsès II a-t-il fait creuser dans la falaise ?",
+    "r": "Abou Simbel",
+    "f": [
+     "le Parthénon",
+     "les pyramides de Gizeh"
+    ],
+    "e": "Les temples d'<strong>Abou Simbel</strong>, au bord du Nil."
+   },
+   {
+    "q": "Contre quel peuple Ramsès II a-t-il combattu à Qadesh ?",
+    "r": "les Hittites",
+    "f": [
+     "les Romains",
+     "les Perses"
+    ],
+    "e": "Contre les <strong>Hittites</strong>, avec qui il a ensuite signé la paix."
+   },
+   {
+    "q": "Sur quoi le traité de paix avec les Hittites a-t-il été écrit ?",
+    "r": "des tablettes d'argile",
+    "f": [
+     "du papier",
+     "du marbre"
+    ],
+    "e": "Sur des <strong>tablettes d'argile</strong>."
+   },
+   {
+    "q": "Pour les Égyptiens, qui était le pharaon ?",
+    "r": "le fils des dieux",
+    "f": [
+     "un simple chef de guerre élu",
+     "un prêtre comme les autres"
+    ],
+    "e": "Le pharaon était considéré comme le <strong>fils des dieux</strong>."
+   },
+   {
+    "q": "Pourquoi les temples d'Abou Simbel ont-ils été déplacés au XXe siècle ?",
+    "r": "pour ne pas être engloutis par le lac d'un barrage",
+    "f": [
+     "pour être exposés dans un musée",
+     "parce qu'ils gênaient une route"
+    ],
+    "e": "Le grand barrage d'Assouan allait les <strong>engloutir</strong> : on les a découpés et remontés plus haut."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ],
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Head_of_Ramesses_II_at_Luxor_Temple_Egypt.JPG?width=1280",
+   "leg": "Une statue de Ramsès II, au temple de Louxor"
+  }
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Périclès",
+  "dates": "vers 495 – 429 av. J.-C.",
+  "domaine": "Histoire",
+  "voix": "homme",
+  "id": "pericles",
+  "partie": "histoire",
+  "apres": "65-grecs",
+  "titre": "Périclès et la démocratie athénienne",
+  "retenir": "Stratège d'Athènes, il a renforcé la démocratie et fait bâtir le Parthénon, mais les femmes, les étrangers et les esclaves n'étaient pas citoyens.",
+  "texte": "Je m'appelle Périclès. Je suis né à Athènes il y a environ deux mille cinq cents ans. Athènes était une cité grecque : une ville et ses campagnes, avec ses propres lois. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Pnyx_seen_from_Acropolis_in_2017_%282%29.jpg?width=1280 | La Pnyx, la colline où se réunissait l'assemblée des citoyens | enchaîné 10] À Athènes, ce sont les citoyens qui décidaient. Ils se réunissaient sur une colline, la Pnyx, et votaient les lois à main levée. C'est la démocratie : le pouvoir du peuple. Chaque année, les citoyens m'ont élu stratège, c'est-à-dire chef de l'armée. Je l'ai été quinze ans de suite. J'ai fait payer les citoyens pauvres quand ils siégeaient dans les tribunaux : ainsi, tous pouvaient participer. Mais attention : être citoyen était réservé aux hommes nés de parents athéniens. Les femmes, les étrangers et les esclaves, très nombreux, n'avaient aucun droit politique. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Attica_06-13_Athens_35_Parthenon.jpg?width=1280 | Le Parthénon, sur l'Acropole d'Athènes | enchaîné 10] Avec l'argent de la ligue des cités alliées, j'ai fait reconstruire les temples de l'Acropole, détruits par les Perses. Le plus beau est le Parthénon, dédié à la déesse Athéna, protectrice de la ville. [image: https://commons.wikimedia.org/wiki/Special:FilePath/PericlesFuneralOrationRijksmuseum.jpg?width=1280 | Périclès prononce un discours devant les Athéniens | enchaîné 10] En 431 avant Jésus-Christ, la guerre a éclaté entre Athènes et Sparte. Une terrible épidémie a frappé Athènes, et j'en suis mort deux ans plus tard. [retour | 5]",
+  "questions": [
+   {
+    "q": "Que veut dire « démocratie » ?",
+    "r": "le pouvoir du peuple",
+    "f": [
+     "le pouvoir d'un seul roi",
+     "le pouvoir des prêtres"
+    ],
+    "e": "<strong>Démocratie</strong> vient du grec : le pouvoir (kratos) du peuple (dêmos)."
+   },
+   {
+    "q": "Qui n'était pas citoyen à Athènes ?",
+    "r": "les femmes, les étrangers et les esclaves",
+    "f": [
+     "les hommes nés à Athènes",
+     "les soldats"
+    ],
+    "e": "Seuls les hommes nés de parents athéniens étaient citoyens : <strong>femmes, étrangers et esclaves</strong> étaient exclus."
+   },
+   {
+    "q": "À quelle déesse le Parthénon est-il dédié ?",
+    "r": "Athéna",
+    "f": [
+     "Aphrodite",
+     "Héra"
+    ],
+    "e": "À <strong>Athéna</strong>, la protectrice d'Athènes."
+   },
+   {
+    "q": "Comment s'appelait la colline où votaient les citoyens ?",
+    "r": "la Pnyx",
+    "f": [
+     "le Capitole",
+     "l'Olympe"
+    ],
+    "e": "La <strong>Pnyx</strong>, face à l'Acropole."
+   },
+   {
+    "q": "Contre quelle cité Athènes est-elle entrée en guerre en 431 avant Jésus-Christ ?",
+    "r": "Sparte",
+    "f": [
+     "Rome",
+     "Babylone"
+    ],
+    "e": "Contre <strong>Sparte</strong> : c'est la guerre du Péloponnèse."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ],
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Bust_Pericles_Chiaramonti.jpg?width=1280",
+   "leg": "Le buste de Périclès, copie romaine d'un portrait grec"
+  }
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Alexandre le Grand",
+  "dates": "356 – 323 av. J.-C.",
+  "domaine": "Histoire",
+  "voix": "homme",
+  "id": "alexandre",
+  "partie": "histoire",
+  "apres": "65-grecs",
+  "titre": "Alexandre le Grand, de la Grèce à l'Inde",
+  "retenir": "Roi de Macédoine, il a conquis l'Empire perse jusqu'à l'Inde et a fondé Alexandrie ; la culture grecque s'est répandue dans tout l'Orient.",
+  "texte": "Je m'appelle Alexandre. Je suis né en Macédoine, un royaume au nord de la Grèce. Mon père, le roi Philippe, a soumis les cités grecques. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Aristotle_Altemps_Inv8575.jpg?width=1280 | Aristote, mon professeur | enchaîné 10] Mon professeur était le grand savant Aristote. Il m'a appris la philosophie, les sciences, et m'a fait aimer l'Iliade d'Homère. Je dormais avec ce livre sous mon oreiller. À vingt ans, je suis devenu roi. Avec l'armée des Macédoniens et des Grecs, je suis parti conquérir l'immense Empire perse. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Battle_of_Issus_mosaic_%28from_Pompeii%29.jpg?width=1280 | Alexandre, à gauche, à la bataille d'Issos : une mosaïque retrouvée à Pompéi | enchaîné 10] J'ai battu le roi des Perses, Darius, plusieurs fois. J'ai conquis l'Égypte, la Mésopotamie, la Perse, et je suis allé jusqu'au fleuve Indus, en Inde. En onze ans, j'ai parcouru plus de vingt mille kilomètres. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Pharos_of_Alexandria%2C_reconstruction_2021.jpg?width=1280 | Le phare d'Alexandrie, tel qu'on l'imagine aujourd'hui | enchaîné 10] J'ai fondé de nombreuses villes. La plus célèbre est Alexandrie, en Égypte. Après moi, on y a construit un phare immense et une bibliothèque qui rassemblait les livres du monde entier. Mes soldats, épuisés, ont refusé d'aller plus loin. Je suis mort à Babylone, à trente-deux ans. Mon empire a été partagé entre mes généraux. Mais la langue et la culture grecques se sont répandues de l'Égypte jusqu'à l'Inde. [retour | 5]",
+  "questions": [
+   {
+    "q": "De quel royaume Alexandre était-il roi ?",
+    "r": "la Macédoine",
+    "f": [
+     "l'Égypte",
+     "la Perse"
+    ],
+    "e": "Roi de <strong>Macédoine</strong>, au nord de la Grèce."
+   },
+   {
+    "q": "Qui était le professeur d'Alexandre ?",
+    "r": "Aristote",
+    "f": [
+     "Périclès",
+     "Homère"
+    ],
+    "e": "Le savant <strong>Aristote</strong>."
+   },
+   {
+    "q": "Quel empire Alexandre a-t-il conquis ?",
+    "r": "l'Empire perse",
+    "f": [
+     "l'Empire romain",
+     "l'Empire chinois"
+    ],
+    "e": "L'<strong>Empire perse</strong> du roi Darius."
+   },
+   {
+    "q": "Quelle ville célèbre Alexandre a-t-il fondée en Égypte ?",
+    "r": "Alexandrie",
+    "f": [
+     "Athènes",
+     "Memphis"
+    ],
+    "e": "<strong>Alexandrie</strong>, avec plus tard son phare et sa bibliothèque."
+   },
+   {
+    "q": "Jusqu'où Alexandre est-il allé vers l'est ?",
+    "r": "jusqu'à l'Indus, en Inde",
+    "f": [
+     "jusqu'en Chine",
+     "jusqu'au Japon"
+    ],
+    "e": "Jusqu'au fleuve <strong>Indus</strong>, en Inde."
+   }
+  ],
+  "cours": [
+   2,
+   3
+  ],
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Bust_of_Alexander_the_Great_in_Musei_Capitolini.jpg?width=1280",
+   "leg": "Le buste d'Alexandre, aux musées du Capitole, à Rome"
+  }
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Jules César",
+  "dates": "100 – 44 av. J.-C.",
+  "domaine": "Histoire",
+  "voix": "homme",
+  "id": "cesar",
+  "partie": "histoire",
+  "apres": "65-celtes",
+  "titre": "Jules César, la conquête de la Gaule",
+  "retenir": "Général romain, il a conquis la Gaule entre 58 et 50 av. J.-C., puis a pris le pouvoir à Rome et a été assassiné en 44 av. J.-C.",
+  "texte": "Je m'appelle Caius Julius Caesar. Je suis né à Rome, dans une vieille famille noble. À mon époque, Rome était une république, gouvernée par le Sénat et par des magistrats élus. J'ai fait carrière en politique et je suis devenu consul, le plus haut magistrat de Rome. Puis on m'a confié le gouvernement d'une province, au sud de la Gaule. En 58 avant Jésus-Christ, j'ai commencé la conquête de toute la Gaule, peuplée de nombreux peuples celtes. La guerre a duré huit ans. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Lionel_Royer_-_Vercingetorix_Throwing_down_His_Weapons_at_the_feet_of_Julius_Caesar.jpg?width=1280 | Vercingétorix se rend à César, à Alésia, peint par Lionel Royer | enchaîné 10] Le chef gaulois Vercingétorix a uni plusieurs peuples contre moi. Je l'ai assiégé dans Alésia et il s'est rendu. J'ai raconté cette guerre dans un livre, la Guerre des Gaules. C'est grâce à lui qu'on connaît une grande partie de l'histoire des Gaulois. [image: https://commons.wikimedia.org/wiki/Special:FilePath/RRC_452-2_Julius_Caesar_coin.jpg?width=1280 | Une pièce de monnaie frappée pour César | enchaîné 10] Revenu en Italie avec mon armée, j'ai franchi le Rubicon, une petite rivière que les généraux n'avaient pas le droit de passer en armes. Ce fut la guerre civile. Je l'ai gagnée et je suis devenu dictateur à vie. J'ai aussi réformé le calendrier : le calendrier julien, avec ses années de trois cent soixante-cinq jours et ses années bissextiles. Le mois de juillet porte mon nom. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Jean-L%C3%A9on_G%C3%A9r%C3%B4me_-_The_Death_of_Caesar_-_Walters_37884.jpg?width=1280 | La mort de César, peinte par Jean-Léon Gérôme | enchaîné 10] Des sénateurs craignaient que je devienne roi. Le 15 mars de l'an 44 avant Jésus-Christ, ils m'ont tué en plein Sénat. Mon fils adoptif, Octave, a pris ma suite : il est devenu Auguste, le premier empereur. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quel territoire César a-t-il conquis de 58 à 50 avant Jésus-Christ ?",
+    "r": "la Gaule",
+    "f": [
+     "l'Égypte",
+     "la Grèce"
+    ],
+    "e": "La <strong>Gaule</strong>."
+   },
+   {
+    "q": "Quel livre César a-t-il écrit ?",
+    "r": "la Guerre des Gaules",
+    "f": [
+     "l'Iliade",
+     "le Livre des merveilles"
+    ],
+    "e": "La <strong>Guerre des Gaules</strong>, source précieuse sur les Gaulois."
+   },
+   {
+    "q": "Quel mois porte le nom de César ?",
+    "r": "juillet",
+    "f": [
+     "août",
+     "mars"
+    ],
+    "e": "<strong>Juillet</strong> (Julius). Août porte le nom d'Auguste."
+   },
+   {
+    "q": "Comment César est-il mort ?",
+    "r": "assassiné par des sénateurs",
+    "f": [
+     "à la bataille d'Alésia",
+     "de vieillesse en Gaule"
+    ],
+    "e": "Il a été <strong>assassiné par des sénateurs</strong>, le 15 mars 44 avant Jésus-Christ."
+   },
+   {
+    "q": "Qui a succédé à César et est devenu le premier empereur ?",
+    "r": "Octave, devenu Auguste",
+    "f": [
+     "Vercingétorix",
+     "Alexandre"
+    ],
+    "e": "Son fils adoptif <strong>Octave</strong>, devenu <strong>Auguste</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   2
+  ],
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/The_%22Tusculum_portrait%22%2C_a_rare_bust_of_Julius_Caesar_in_his_lifetime%2C_45_-_43_BC%2C_Moi%2C_Auguste%2C_Empereur_de_Rome_exhibition%2C_Grand_Palais%2C_Paris_-_14628246546.jpg?width=1280",
+   "leg": "Un portrait de César sculpté de son vivant"
+  }
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Auguste",
+  "dates": "63 av. J.-C. – 14 apr. J.-C.",
+  "domaine": "Histoire",
+  "voix": "homme",
+  "id": "auguste",
+  "partie": "histoire",
+  "apres": "65-antique",
+  "titre": "Auguste, le premier empereur romain",
+  "retenir": "Premier empereur romain, il a établi la paix romaine dans un empire organisé autour de la Méditerranée.",
+  "texte": "Je m'appelle Octave. Jules César était mon grand-oncle. Il m'a adopté et m'a choisi pour lui succéder. J'avais dix-huit ans quand il a été assassiné. Pendant treize ans, j'ai combattu ses assassins, puis mon rival Marc Antoine, allié à la reine d'Égypte, Cléopâtre. Je les ai vaincus à la bataille d'Actium, en 31 avant Jésus-Christ. L'Égypte est devenue romaine. Les Romains étaient fatigués des guerres civiles. Le Sénat m'a donné le titre d'Auguste, qui veut dire « celui qui est sacré ». Je n'ai pas voulu être appelé roi : je me disais seulement le premier des citoyens. Mais en réalité, je décidais de tout : j'étais le premier empereur. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Ara_Pacis_%28SW%29.jpg?width=1280 | L'autel de la Paix d'Auguste, à Rome | enchaîné 10] J'ai mis fin aux guerres civiles. Le Sénat a fait construire à Rome un autel de la Paix. On parle de la paix romaine : pendant deux siècles, l'Empire a connu peu de guerres à l'intérieur de ses frontières. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Pont_du_Gard_BLS.jpg?width=1280 | Le pont du Gard, construit au premier siècle pour amener l'eau à Nîmes | enchaîné 10] L'Empire faisait le tour de la Méditerranée, que nous appelions « notre mer ». On y a construit des routes, des aqueducs comme le pont du Gard, des villes avec un forum, des thermes et un théâtre. Le latin s'y est répandu. Je me suis vanté d'avoir trouvé Rome en briques et de la laisser en marbre. J'ai régné quarante et un ans. Le mois d'août porte mon nom. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quel titre le Sénat a-t-il donné à Octave ?",
+    "r": "Auguste",
+    "f": [
+     "Pharaon",
+     "Roi des Francs"
+    ],
+    "e": "Le titre d'<strong>Auguste</strong>, « celui qui est sacré »."
+   },
+   {
+    "q": "Comment appelle-t-on la longue période de paix commencée sous Auguste ?",
+    "r": "la paix romaine",
+    "f": [
+     "la guerre de Cent Ans",
+     "la Renaissance"
+    ],
+    "e": "La <strong>paix romaine</strong>."
+   },
+   {
+    "q": "Quelle mer était au centre de l'Empire romain ?",
+    "r": "la Méditerranée",
+    "f": [
+     "la mer du Nord",
+     "la mer Baltique"
+    ],
+    "e": "La <strong>Méditerranée</strong>, « notre mer » pour les Romains."
+   },
+   {
+    "q": "À quoi servait le pont du Gard ?",
+    "r": "à amener l'eau à Nîmes",
+    "f": [
+     "à faire passer les chars de course",
+     "à défendre la ville"
+    ],
+    "e": "C'est un <strong>aqueduc</strong> : il amenait l'eau à Nîmes."
+   },
+   {
+    "q": "Contre qui Octave a-t-il gagné la bataille d'Actium ?",
+    "r": "Marc Antoine et Cléopâtre",
+    "f": [
+     "Vercingétorix",
+     "Darius"
+    ],
+    "e": "Contre <strong>Marc Antoine et Cléopâtre</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ],
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Statue-Augustus.jpg?width=1280",
+   "leg": "L'Auguste de Prima Porta, au Vatican"
+  }
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Justinien et Théodora",
+  "dates": "VIe siècle",
+  "domaine": "Histoire",
+  "voix": "homme",
+  "id": "justinien",
+  "partie": "histoire",
+  "apres": "65-chretientes",
+  "titre": "Justinien et Théodora, l'empire de Byzance",
+  "retenir": "Empereur byzantin, avec son épouse Théodora, il a fait bâtir Sainte-Sophie et rassembler le droit romain.",
+  "texte": "Je m'appelle Justinien. J'ai été empereur à Constantinople, il y a près de mille cinq cents ans. L'Empire romain d'Occident avait disparu, mais l'Empire romain d'Orient continuait : on l'appelle aujourd'hui l'Empire byzantin. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Mosaic_of_Theodora_-_Basilica_San_Vitale_%28Ravenna%29.jpg?width=1280 | L'impératrice Théodora et sa cour, sur une mosaïque de Ravenne | enchaîné 10] Mon épouse, Théodora, était fille d'un gardien d'ours du cirque et elle avait été actrice. Pour l'épouser, j'ai fait changer la loi. Elle a gouverné avec moi. En 532, une grande révolte a éclaté à Constantinople. Je voulais fuir. Théodora m'a convaincu de rester et de résister. La révolte a été écrasée. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Hagia_Sophia_Mars_2013.jpg?width=1280 | Sainte-Sophie, à Istanbul (autrefois Constantinople) | enchaîné 10] Après cette révolte, j'ai fait reconstruire la grande église de Sainte-Sophie. En cinq ans, des milliers d'ouvriers ont élevé une coupole immense, qui semblait suspendue au ciel. C'est le cœur de la chrétienté orthodoxe. [image: https://commons.wikimedia.org/wiki/Special:FilePath/1st_page_of_1488_Nuremberg_ed._of_Codex_%28Corpus_juris_civilis%29_LCCN2006691926.jpg?width=1280 | Une édition imprimée, bien plus tard, du droit rassemblé par Justinien | enchaîné 10] J'ai fait rassembler toutes les lois romaines dans un grand recueil, le Code de Justinien. Beaucoup de pays d'Europe s'en sont inspirés, jusqu'au Code civil de Napoléon. Mes généraux ont reconquis l'Italie, Rome et Ravenne. Mais une terrible épidémie de peste a ravagé l'empire. Théodora est morte en 548, et moi en 565, après trente-huit ans de règne. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quelle était la capitale de l'Empire byzantin ?",
+    "r": "Constantinople",
+    "f": [
+     "Rome",
+     "Athènes"
+    ],
+    "e": "<strong>Constantinople</strong>, aujourd'hui Istanbul."
+   },
+   {
+    "q": "Quelle grande église Justinien a-t-il fait reconstruire ?",
+    "r": "Sainte-Sophie",
+    "f": [
+     "Notre-Dame de Paris",
+     "Saint-Pierre de Rome"
+    ],
+    "e": "<strong>Sainte-Sophie</strong>, avec son immense coupole."
+   },
+   {
+    "q": "Qu'a fait rassembler Justinien dans un grand recueil ?",
+    "r": "les lois romaines",
+    "f": [
+     "les poèmes grecs",
+     "les cartes du monde"
+    ],
+    "e": "Le <strong>Code de Justinien</strong> rassemble les lois romaines."
+   },
+   {
+    "q": "Qui était Théodora ?",
+    "r": "l'impératrice, épouse de Justinien",
+    "f": [
+     "la reine d'Égypte",
+     "une sainte du Moyen Âge"
+    ],
+    "e": "L'<strong>impératrice</strong>, qui gouvernait avec Justinien."
+   },
+   {
+    "q": "Dans quelle ville d'Italie voit-on les mosaïques de Justinien et Théodora ?",
+    "r": "Ravenne",
+    "f": [
+     "Venise",
+     "Florence"
+    ],
+    "e": "À <strong>Ravenne</strong>, dans l'église Saint-Vital."
+   }
+  ],
+  "cours": [
+   1,
+   2
+  ],
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Justinian_mosaic%2C_San_Vitale%2C_consecrated_547%2C_Ravenna%2C_Italy.jpg?width=1280",
+   "leg": "Justinien et sa cour, sur une mosaïque de Ravenne"
+  }
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Haroun al-Rachid",
+  "dates": "766 – 809",
+  "domaine": "Histoire",
+  "voix": "homme",
+  "id": "haroun",
+  "partie": "histoire",
+  "apres": "65-chretientes",
+  "titre": "Haroun al-Rachid et Bagdad",
+  "retenir": "Calife abbasside, il a régné sur un immense empire depuis Bagdad, ville de savants et de commerce.",
+  "texte": "Je m'appelle Haroun al-Rachid. J'ai été calife, c'est-à-dire le chef des musulmans, il y a plus de mille deux cents ans. Je suis de la famille des Abbassides. Mon empire allait de l'Afrique du Nord jusqu'à l'Asie centrale. Ma capitale était Bagdad, une ville toute neuve, construite en cercle au bord du Tigre, sur ordre de mon grand-père. Bagdad était l'une des plus grandes villes du monde. Des caravanes et des bateaux y apportaient la soie de Chine, les épices de l'Inde, l'or d'Afrique. On y payait avec des pièces d'or, les dinars. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Persian_astrolabe.jpg?width=1280 | Un astrolabe, instrument perfectionné par les savants du monde musulman | enchaîné 10] J'ai fait venir à Bagdad des savants, des poètes et des médecins. Ils ont traduit en arabe les livres des savants grecs, comme Aristote. Ils ont fabriqué du papier, appris des Chinois, bien moins cher que le parchemin. Sous mon fils, cette grande bibliothèque est devenue la Maison de la sagesse. Les savants de Bagdad ont fait progresser les mathématiques, l'astronomie et la médecine. C'est par eux que l'Europe a reçu les chiffres que tu utilises : on les appelle les chiffres arabes, mais ils sont venus de l'Inde. J'ai échangé des ambassades avec l'empereur Charlemagne. Je lui ai envoyé des cadeaux, et même un éléphant, nommé Abul-Abbas, qui a fait le voyage jusqu'à Aix-la-Chapelle. Ma cour était si brillante que des conteurs m'ont fait entrer, bien plus tard, dans les histoires des Mille et Une Nuits. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quelle était la capitale du calife Haroun al-Rachid ?",
+    "r": "Bagdad",
+    "f": [
+     "Constantinople",
+     "Le Caire"
+    ],
+    "e": "<strong>Bagdad</strong>, au bord du Tigre."
+   },
+   {
+    "q": "Que veut dire « calife » ?",
+    "r": "le chef des musulmans",
+    "f": [
+     "un marchand de soie",
+     "un savant grec"
+    ],
+    "e": "Le <strong>calife</strong> est le successeur du prophète, chef des musulmans."
+   },
+   {
+    "q": "Quel animal Haroun al-Rachid a-t-il offert à Charlemagne ?",
+    "r": "un éléphant",
+    "f": [
+     "un lion",
+     "un chameau"
+    ],
+    "e": "Un <strong>éléphant</strong>, nommé Abul-Abbas."
+   },
+   {
+    "q": "Dans quelle langue les savants de Bagdad ont-ils traduit les livres grecs ?",
+    "r": "l'arabe",
+    "f": [
+     "le latin",
+     "le chinois"
+    ],
+    "e": "En <strong>arabe</strong>."
+   },
+   {
+    "q": "D'où viennent, au départ, les chiffres que nous appelons arabes ?",
+    "r": "de l'Inde",
+    "f": [
+     "de Rome",
+     "de Grèce"
+    ],
+    "e": "Ils sont venus de l'<strong>Inde</strong>, puis sont passés par le monde arabe avant d'arriver en Europe."
+   }
+  ],
+  "cours": [
+   0,
+   3
+  ],
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Harun_al-Rashid_receives_envoys_from_Charlemagne.jpg?width=1280",
+   "leg": "Haroun al-Rachid reçoit les envoyés de Charlemagne, peint par Julius Köckert au XIXe siècle"
+  }
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Christophe Colomb",
+  "dates": "1451 – 1506",
+  "domaine": "Histoire",
+  "voix": "homme",
+  "id": "colomb",
+  "partie": "histoire",
+  "apres": "65-europe16",
+  "titre": "Christophe Colomb et la rencontre avec l'Amérique",
+  "retenir": "En 1492, en cherchant la route des Indes par l'ouest, il a atteint l'Amérique ; la conquête a été terrible pour les peuples amérindiens.",
+  "texte": "Je m'appelle Christophe Colomb. Je suis né à Gênes, en Italie, une ville de marins. Très jeune, j'ai navigué en Méditerranée et dans l'Atlantique. À mon époque, les Européens voulaient aller chercher les épices et la soie en Asie, qu'ils appelaient les Indes. Les savants savaient que la Terre est ronde. J'ai pensé qu'en naviguant toujours vers l'ouest, j'arriverais en Asie. Mais je croyais la Terre bien plus petite qu'elle n'est. [image: https://commons.wikimedia.org/wiki/Special:FilePath/R%C3%A9plica_de_la_carabela_Santa_Mar%C3%ADa_en_San_Sebasti%C3%A1n..jpg?width=1280 | Une copie de la Santa María, mon navire | enchaîné 10] Le roi et la reine d'Espagne ont accepté de payer mon voyage. Le 3 août 1492, je suis parti avec trois navires : la Santa María, la Pinta et la Niña. Après plus de deux mois de traversée, mes marins voulaient faire demi-tour. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Landing_of_Columbus_%282%29.jpg?width=1280 | Le débarquement de Colomb, peint par John Vanderlyn au XIXe siècle | enchaîné 10] Le 12 octobre 1492, nous avons touché une île des Bahamas. Je croyais être aux Indes : j'ai appelé les habitants des Indiens. En réalité, j'avais atteint un continent inconnu des Européens, que l'on a appelé plus tard l'Amérique. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Taino_stone_collar.jpg?width=1280 | Un collier de pierre des Taïnos, les habitants des îles où j'ai débarqué | enchaîné 10] Les habitants de ces îles, les Taïnos, nous ont bien accueillis. Mais je les ai obligés à chercher de l'or et j'en ai emmené en Espagne. Après moi, les conquérants ont soumis les peuples d'Amérique. Les violences, le travail forcé et les maladies venues d'Europe ont fait mourir une très grande partie des Amérindiens. J'ai fait quatre voyages. Je suis mort en Espagne en 1506, en croyant toujours avoir atteint l'Asie. [retour | 5]",
+  "questions": [
+   {
+    "q": "En quelle année Christophe Colomb a-t-il atteint l'Amérique ?",
+    "r": "1492",
+    "f": [
+     "1515",
+     "1789"
+    ],
+    "e": "En <strong>1492</strong>."
+   },
+   {
+    "q": "Où Colomb pensait-il arriver ?",
+    "r": "aux Indes, en Asie",
+    "f": [
+     "en Afrique",
+     "au pôle Sud"
+    ],
+    "e": "Il pensait atteindre les <strong>Indes</strong>, en Asie, par l'ouest."
+   },
+   {
+    "q": "Quel pays a payé le voyage de Colomb ?",
+    "r": "l'Espagne",
+    "f": [
+     "la France",
+     "l'Angleterre"
+    ],
+    "e": "Le roi et la reine d'<strong>Espagne</strong>."
+   },
+   {
+    "q": "Comment s'appelaient les habitants des îles où Colomb a débarqué ?",
+    "r": "les Taïnos",
+    "f": [
+     "les Aztèques",
+     "les Incas"
+    ],
+    "e": "Les <strong>Taïnos</strong>."
+   },
+   {
+    "q": "Qu'est-ce qui a fait mourir une grande partie des Amérindiens après la conquête ?",
+    "r": "les violences, le travail forcé et les maladies venues d'Europe",
+    "f": [
+     "un grand tremblement de terre",
+     "une guerre entre les Taïnos et les Incas"
+    ],
+    "e": "Les <strong>violences</strong>, le <strong>travail forcé</strong> et les <strong>maladies</strong> apportées par les Européens."
+   }
+  ],
+  "cours": [
+   0,
+   4
+  ],
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Portrait_of_a_Man%2C_Said_to_be_Christopher_Columbus.jpg?width=1280",
+   "leg": "Un portrait, peint par Sebastiano del Piombo, que l'on dit être celui de Colomb"
+  }
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Léonard de Vinci",
+  "dates": "1452 – 1519",
+  "domaine": "Histoire",
+  "voix": "homme",
+  "id": "leonard",
+  "partie": "histoire",
+  "apres": "65-europe16",
+  "titre": "Léonard de Vinci, l'homme de la Renaissance",
+  "retenir": "Peintre, ingénieur et savant de la Renaissance, il a peint La Joconde et fini sa vie en France, auprès de François Ier.",
+  "texte": "Je m'appelle Léonard. Je suis né en 1452 près du village de Vinci, en Toscane : c'est pourquoi on m'appelle Léonard de Vinci. Adolescent, je suis entré dans l'atelier d'un grand artiste de Florence, Verrocchio. J'y ai appris à peindre, à sculpter, à préparer les couleurs. Florence était alors le cœur de la Renaissance : les artistes redécouvraient l'Antiquité et observaient la nature. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Leonardo_da_Vinci_-_The_Last_Supper_high_res.jpg?width=1280 | La Cène, que j'ai peinte sur un mur du couvent de Milan | enchaîné 10] À Milan, j'ai travaillé pour le duc Ludovic Sforza. J'y ai peint La Cène, le dernier repas du Christ avec ses apôtres, sur le mur d'un réfectoire. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Da_Vinci_Vitruve_Luc_Viatour.jpg?width=1280 | L'Homme de Vitruve, un de mes dessins | enchaîné 10] J'étais curieux de tout. J'ai rempli des milliers de pages de carnets, écrites à l'envers, de droite à gauche : on les lit avec un miroir. J'ai étudié le corps humain, l'eau, le vol des oiseaux. L'Homme de Vitruve montre les proportions idéales du corps. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Leonardo_da_vinci%2C_Drawing_of_a_flying_machine.jpg?width=1280 | Une de mes machines volantes, dessinée dans mes carnets | enchaîné 10] J'ai imaginé des machines volantes, des ponts, des canaux, des machines de guerre. Peu ont été construites, mais elles montrent tout ce que je cherchais. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg?width=1280 | La Joconde, aujourd'hui au musée du Louvre | enchaîné 10] J'ai commencé à Florence le portrait d'une dame, Lisa Gherardini, épouse d'un marchand : c'est La Joconde. Je ne m'en suis jamais séparé et je l'ai retouchée pendant des années. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Amboise_-_Ch%C3%A2teau_du_Clos_Luc%C3%A9_-_001.jpg?width=1280 | Le Clos Lucé, à Amboise, où j'ai passé mes dernières années | enchaîné 10] Le roi de France, François Ier, m'a invité près de son château d'Amboise. J'y ai apporté La Joconde. Je suis mort au Clos Lucé, en 1519. Voilà pourquoi La Joconde est aujourd'hui au Louvre. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quel tableau célèbre Léonard de Vinci a-t-il peint ?",
+    "r": "La Joconde",
+    "f": [
+     "Le Sacre de Napoléon",
+     "La Liberté guidant le peuple"
+    ],
+    "e": "<strong>La Joconde</strong>, aujourd'hui au Louvre."
+   },
+   {
+    "q": "Comment Léonard écrivait-il dans ses carnets ?",
+    "r": "à l'envers, de droite à gauche",
+    "f": [
+     "en grec ancien",
+     "en hiéroglyphes"
+    ],
+    "e": "À <strong>l'envers</strong> : on lit ses carnets avec un miroir."
+   },
+   {
+    "q": "Quel roi de France a invité Léonard à Amboise ?",
+    "r": "François Ier",
+    "f": [
+     "Louis XIV",
+     "Henri IV"
+    ],
+    "e": "<strong>François Ier</strong>."
+   },
+   {
+    "q": "Comment s'appelle la période où vivait Léonard, quand les artistes redécouvraient l'Antiquité ?",
+    "r": "la Renaissance",
+    "f": [
+     "la Préhistoire",
+     "la Révolution"
+    ],
+    "e": "La <strong>Renaissance</strong>."
+   },
+   {
+    "q": "Que montre l'Homme de Vitruve ?",
+    "r": "les proportions idéales du corps humain",
+    "f": [
+     "une machine volante",
+     "le plan de Florence"
+    ],
+    "e": "Les <strong>proportions</strong> du corps humain."
+   }
+  ],
+  "cours": [
+   0,
+   3
+  ],
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Leonardo_da_Vinci_-_presumed_self-portrait_-_WGA12798.jpg?width=1280",
+   "leg": "Un dessin à la sanguine, que l'on pense être mon autoportrait"
   }
  }
 ];

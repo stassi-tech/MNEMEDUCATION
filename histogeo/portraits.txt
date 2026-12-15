@@ -19,3 +19,12 @@
 # louis14 | | Louis XIV
 # ferry | | Jules Ferry
 # marcopolo | | Marco Polo
+# ramses | | Ramsès II
+# pericles | | Périclès
+# alexandre | | Alexandre le Grand
+# cesar | | Jules César
+# auguste | | Auguste
+# justinien | | Justinien et Théodora
+# haroun | | Haroun al-Rachid
+# colomb | | Christophe Colomb
+# leonard | | Léonard de Vinci

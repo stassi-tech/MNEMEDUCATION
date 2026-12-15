@@ -117,7 +117,7 @@
 <iframe id="coulisse" title="Application ouverte en coulisse" aria-hidden="true"></iframe>
 <script>
 'use strict';
-const VERSION_ATELIER = 'v4';
+const VERSION_ATELIER = 'v5';
 const APPS = [
   { id: 'gram', nom: 'MNEMOGRAM' }, { id: 'ortho', nom: 'MNEMORTHO' }, { id: 'textes', nom: 'MNEMOTEXTES' },
   { id: 'maths', nom: 'MNEMOMATHS' }, { id: 'sciences', nom: 'MNEMOSCIENCES' }, { id: 'histogeo', nom: 'MNEMOHISTOGEO' },
@@ -282,7 +282,7 @@ function dessineEditeur() {
     const doc = f === 'texte' ? (v.img ? [v.img, v.leg] : null) : v.doc;
     const docO = o ? (f === 'texte' ? [o.img, o.leg] : o.doc) : null;
     h += `<label class="champ">Image${o && !egal(doc, docO) ? ' <span class="badge b-mod">changée</span>' : ''}</label>
-      <div class="apercu" id="apercu">${doc && doc[0] ? `<img id="apercu-img" alt="" /><div class="leg">${esc(net(doc[1] || ''))}</div><div style="font-size:.7rem;opacity:.6;margin-top:4px">${esc(doc[0])}</div>` : '<em style="opacity:.7">Pas d\'image</em>'}</div>
+      <div class="apercu" id="apercu">${doc && doc[0] ? `<img id="apercu-img" alt="" title="${esc(doc[0])}" /><div class="leg">${esc(net(doc[1] || '')) || '<span style="opacity:.6">(pas encore de légende)</span>'}</div>` : '<em style="opacity:.7">Pas d\'image</em>'}</div>
       ${doc && doc[0] ? `<label class="champ">Légende de l'image</label><input class="texte" id="e-leg" value="${esc(doc[1] || '')}" />` : ''}
       ${doc && doc[0] && f !== 'texte' ? `<div class="rangee${ch('docOu')}" id="e-docOu" style="gap:18px;align-items:center;margin-top:6px"><b style="font-size:.9rem">L'image apparaît :</b>
         <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="ou-q" ${(v.docOu || 'q').includes('q') ? 'checked' : ''} /> dans la question</label>
@@ -308,7 +308,7 @@ function dessineEditeur() {
   relie('e-q', 'q'); relie('e-e', 'e');
   relie('e-r', 'r', (t) => (nombre && t.trim() !== '' && !Number.isNaN(Number(t.replace(',', '.'))) ? Number(t.replace(',', '.')) : t));
   relie('e-f', 'f', (t) => t.split('\n').map((s) => s.trim()).filter(Boolean));
-  if ($('e-leg')) $('e-leg').addEventListener('input', () => { const val = valeurs(); if (f === 'texte') change('leg', $('e-leg').value); else change('doc', [val.doc[0], $('e-leg').value]); });
+  if ($('e-leg')) $('e-leg').addEventListener('input', () => { const val = valeurs(); const l = document.querySelector('#apercu .leg'); if (l) l.textContent = $('e-leg').value; if (f === 'texte') change('leg', $('e-leg').value); else change('doc', [val.doc[0], $('e-leg').value]); });
   document.querySelectorAll('.outils-texte button').forEach((b) => b.addEventListener('click', () => entoure(b.dataset.pour, b.dataset.balise)));
   $('b-commons')?.addEventListener('click', () => ouvreCommons());
   /* v4 : où l'image apparaît, dans la question, dans la correction, ou dans les deux */
@@ -505,14 +505,14 @@ async function ficheWord() {
       const v = x.v, o = x.type === 'q' ? x.q.orig : null, rougeSi = (k) => x.type === 'a' || (o && !egal(v[k], o[k]));
       const barre = x.type === 'q' && estSupprimee(x.q);
       if ((x.type === 'q' ? x.q.forme : x.a.forme) === 'texte') {
-        corps += para(runs(`${i + 1}. Image du texte « ${net(v.titre)} » : `, { gras: true }) + runs(`${v.img} — ${net(v.leg)}`, { rouge: rougeSi('img') || rougeSi('leg') }), { apres: 100 });
+        corps += para(runs(`${i + 1}. Image du texte « ${net(v.titre)} » : `, { gras: true }) + runs(`${v.leg ? net(v.leg) : v.img}`, { rouge: rougeSi('img') || rougeSi('leg') }), { apres: 100 });
         return;
       }
       corps += para(runs(`${i + 1}. `, { gras: true, barre }) + runs(v.q, { rouge: rougeSi('q'), barre }) + (x.type === 'a' ? runs('  (ajoutée)', { rouge: true }) : '') + (barre ? runs('  (supprimée)', { rouge: true }) : ''), { apres: 20 });
       corps += para(runs('Bonne réponse : ', { gras: true }) + runs(String(v.r), { rouge: rougeSi('r'), barre }), { retrait: 360, apres: 0 });
       if ((v.f || []).length) corps += para(runs('Mauvaises réponses : ', { gras: true }) + runs(v.f.join(' ; '), { rouge: rougeSi('f'), barre }), { retrait: 360, apres: 0 });
       if (v.e) corps += para(runs('Explication : ', { gras: true }) + runs(v.e, { rouge: rougeSi('e'), barre }), { retrait: 360, apres: 0 });
-      if (v.doc && v.doc[0]) corps += para(runs('Image : ', { gras: true }) + runs(`${v.doc[0]}${v.doc[1] ? ` — ${v.doc[1]}` : ''}${(v.docOu || 'q') === 'c' ? ' (dans la correction)' : v.docOu === 'qc' ? ' (dans la question et la correction)' : ''}`, { rouge: rougeSi('doc'), barre }), { retrait: 360, apres: 0 });
+      if (v.doc && v.doc[0]) corps += para(runs('Image : ', { gras: true }) + runs(`${v.doc[1] ? net(v.doc[1]) : v.doc[0]}${(v.docOu || 'q') === 'c' ? ' (dans la correction)' : v.docOu === 'qc' ? ' (dans la question et la correction)' : ''}`, { rouge: rougeSi('doc'), barre }), { retrait: 360, apres: 0 });
       corps += para('', { apres: 80 });
     });
   }
