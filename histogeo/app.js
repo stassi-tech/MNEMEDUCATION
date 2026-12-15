@@ -17,8 +17,10 @@
    v3 : la Maison carrée de Nîmes a une nouvelle image (l'ancienne ne s'affichait pas) ; les 95 images vérifiées une à une.
    v4 : une troisième partie, l'Enseignement moral et civique (EMC), du CE1 à la 3e (programme du BO du 13 juin 2024) :
    deux exercices, un bilan et un quiz de cours par page.
+   v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
+   applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v4';
+const APP_VERSION = 'v5';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -2683,6 +2685,21 @@ async function loadProfile(uid) {
   let p = null;
   try { const snap = await db.collection('users').doc(uid).collection('mnemohistogeo').doc('profil').get(); if (snap.exists) p = snap.data(); } catch (e) { console.warn('Lecture de la fiche', e); }
   if (!p) { try { p = JSON.parse(localStorage.getItem(localKey(uid)) || 'null'); } catch (e) {} }
+  /* v5 : pas encore de fiche ici ? On reprend celle des autres applications de Mneméducation (même compte, même enfant),
+     d'abord sur l'appareil, puis en ligne. */
+  const AUTRES = ['mnemotextes', 'mnemosciences', 'mnemomaths', 'mnemortho', 'mnemogram'];
+  if (!p) {
+    for (const app of AUTRES) {
+      try { p = JSON.parse(localStorage.getItem(`${app}-profil-${uid}`) || 'null'); } catch (e) {}
+      if (p) break;
+    }
+  }
+  if (!p) {
+    for (const app of AUTRES) {
+      try { const snap = await db.collection('users').doc(uid).collection(app).doc('profil').get(); if (snap.exists) { p = snap.data(); break; } } catch (e) {}
+    }
+  }
+  if (p) { delete p.misAJour; try { localStorage.setItem(localKey(uid), JSON.stringify(p)); } catch (e) {} }
   return p;
 }
 async function saveProfile(uid, p) {
@@ -3082,7 +3099,7 @@ function wireAccount() {
         try { await saveProfile(user.uid, playerProfile); } catch (ex) { console.warn('Enregistrement de la fiche', ex); }
       } else {
         playerProfile = await loadProfile(user.uid);
-        if (!playerProfile) openProfile(true);
+        /* v5 (Stéphane) : la fiche du joueur ne s'ouvre plus toute seule au démarrage ; on la remplit dans « Mon compte » 👤. */
       }
     }
     updateAccountBar();
