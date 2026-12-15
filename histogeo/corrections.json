@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v6",
- "maj": "2026-12-15T20:41:17.398Z",
+ "maj": "2026-12-15T21:10:24.187Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -163,6 +163,54 @@
     "King Hugh Capet.jpg",
     " Charles de Steuben, Hughes Capet, 1837, Château de Versailles"
    ]
+  },
+  "qoe3kk0": {
+   "doc": [
+    "Lenepveu, Jeanne d'Arc au siège d'Orléans.jpg",
+    "Jules Eugène Lenepveu, Jeanne d'Arc en armure devant Orléans, 1886-1890"
+   ],
+   "docOu": "c"
+  },
+  "qn04amx": {
+   "doc": [
+    "Lenepveu, Jeanne d'Arc au siège d'Orléans.jpg",
+    "Jules Eugène Lenepveu, Jeanne d'Arc en armure devant Orléans, 1886-1890"
+   ],
+   "docOu": "c"
+  },
+  "q1oynyde": {
+   "doc": [
+    "Marianne - symbol of French Republic.jpg",
+    "  Buste ancien de Marianne"
+   ],
+   "docOu": "c"
+  },
+  "q11iycyw": {
+   "doc": [
+    "Lenepveu, Jeanne d'Arc au siège d'Orléans.jpg",
+    "Jules Eugène Lenepveu, Jeanne d'Arc en armure devant Orléans, 1886-1890"
+   ]
+  },
+  "qk94lue": {
+   "doc": [
+    "Marianne - symbol of French Republic.jpg",
+    "  Buste ancien de Marianne"
+   ],
+   "docOu": "c"
+  },
+  "q133wrd5": {
+   "doc": [
+    "Joan-of-Arc-in-Battle.jpg",
+    "Hermann Stilke, Jeanne d’Arc au combat, 1843"
+   ],
+   "docOu": "qc"
+  },
+  "qen9i1p": {
+   "doc": [
+    "Carte postale, Domrémy, Maison natale de Jeanne d'Arc.jpg",
+    "Carte postale représentant la maison natale de Jeanne d’Arc et le monument Mercié à Domrémy-la-Pucelle"
+   ],
+   "docOu": "c"
   }
  },
  "ajouts": []
