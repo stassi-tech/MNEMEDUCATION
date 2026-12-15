@@ -1,0 +1,80 @@
+{
+ "app": "histogeo",
+ "atelier": "v1",
+ "maj": "2026-12-15T11:04:33.364Z",
+ "racines": [
+  "CE_TEMPS",
+  "CE_TRACES",
+  "CE_PREHIST",
+  "CE_ROME",
+  "CE_ROYAUME",
+  "CE_PEUPLEE",
+  "CE_MILIEUX",
+  "CE_FRANCE",
+  "CE_LOGER",
+  "CE_TRAVAILLER",
+  "CM_MOYENAGE",
+  "CM_MONARCHIE",
+  "CM_EXPLORATIONS",
+  "CM_1789",
+  "CM_REPUBLIQUE",
+  "CM_REPUBLICAINE",
+  "CM_INDUSTRIE",
+  "CM_GUERRE1",
+  "CM_GUERRE2",
+  "CM_DEPUIS45",
+  "CM_NOURRIR",
+  "CM_INEGALITES",
+  "CM_DEPLACER",
+  "CM_INTERNET",
+  "CM_TERRITOIRE",
+  "CM_EAU",
+  "CM_UE",
+  "H65_PREHIST",
+  "H65_ORIENT",
+  "H65_GRECS",
+  "H65_CELTES",
+  "H65_CHRETIENTES",
+  "H65_FEODAL",
+  "H65_EUROPE16",
+  "G65_REPERER",
+  "G65_PEUPLEMENT",
+  "G65_METROPOLE",
+  "G65_CONTRAINTES",
+  "G65_RISQUES",
+  "G65_DEMO",
+  "G65_RESSOURCES",
+  "G65_CLIMAT",
+  "H43_XVIII",
+  "H43_XIX",
+  "H43_FRANCE19",
+  "H43_GUERRES",
+  "H43_MONDE45",
+  "H43_REPUBLIQUE",
+  "G43_URBAIN",
+  "G43_MOBILITES",
+  "G43_MONDIALISATION",
+  "G43_FRANCE",
+  "G43_UE",
+  "QUIZ"
+ ],
+ "modifs": {
+  "q1nkcwhi": {
+   "doc": [
+    "Sur la pierre levée de Poitiers.jpg",
+    "La Pierre levée de Poitiers, dessinée par Albert Robida en 1886 pour le <em>Pantagruel</em> de Rabelais"
+   ],
+   "q": "Ce dessin montre la Pierre levée de Poitiers, un grand dolmen dressé il y a des milliers d'années et encore debout aujourd'hui. Quel genre de trace du passé est-ce ?",
+   "e": "La Pierre levée de Poitiers est un <strong>dolmen</strong> : un <strong>monument</strong> de pierre construit au Néolithique. Sur ce dessin de 1886, des étudiants viennent s'y amuser, comme dans le roman de Rabelais."
+  },
+  "q1kqf90f": {
+   "doc": [
+    "Sur la pierre levée de Poitiers.jpg",
+    "La Pierre levée de Poitiers, dessinée par Albert Robida en 1886 pour le <em>Pantagruel</em> de Rabelais"
+   ],
+   "q": "La Pierre levée de Poitiers, sur ce dessin, est un <strong>dolmen</strong>. Les menhirs et les dolmens ont été dressés…",
+   "e": "Les grandes pierres levées (<strong>menhirs</strong>) et les tombes faites de grandes dalles (<strong>dolmens</strong>), comme la Pierre levée de Poitiers, datent du <strong>Néolithique</strong>."
+  }
+ },
+ "ajouts": []
+}

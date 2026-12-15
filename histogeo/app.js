@@ -15,8 +15,10 @@
    v2 : la voix ne lit plus « Ce temple » comme « centième temple » (les chiffres romains ne sont lus comme des
    siècles que devant « siècle », « millénaire », « République »…).
    v3 : la Maison carrée de Nîmes a une nouvelle image (l'ancienne ne s'affichait pas) ; les 95 images vérifiées une à une.
+   v4 : une troisième partie, l'Enseignement moral et civique (EMC), du CE1 à la 3e (programme du BO du 13 juin 2024) :
+   deux exercices, un bilan et un quiz de cours par page.
 */
-const APP_VERSION = 'v3';
+const APP_VERSION = 'v4';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -509,7 +511,7 @@ const normTexte = (s) => String(s || '').toLowerCase().normalize('NFD').replace(
 
 /* ------------------------------------------------------------
    LE PORTAIL DES NIVEAUX (comme dans MNEMOGRAM et MNEMOSCIENCES)
-   Quatre onglets, deux parties : Histoire et Géographie. Les exercices sont rangés dans PARCOURS par les fichiers
+   Quatre onglets, trois parties : Histoire, Géographie et Enseignement moral et civique (EMC, depuis la v4). Les exercices sont rangés dans PARCOURS par les fichiers
    de chaque niveau (hg-ce.js, hg-cm.js, hg-65.js, hg-43.js), dans l'ordre de la progression.
    Programmes suivis : cycles 2 et 3, BO n° 22 du 28 mai 2026 (CE1 à 6e) ; cycle 4 en vigueur (5e, 4e, 3e).
    ------------------------------------------------------------ */
@@ -519,10 +521,10 @@ const CLASSES = [
   { id: '65', nom: '6e – 5e', cycle: 'fin du cycle 3, début du cycle 4' },
   { id: '43', nom: '4e – 3e', cycle: 'cycle 4 · vers le brevet' },
 ];
-const PARTIES = ['histoire', 'geo'];
-const PARTIES_NOM = { histoire: 'Histoire', geo: 'Géographie' };
+const PARTIES = ['histoire', 'geo', 'emc'];
+const PARTIES_NOM = { histoire: 'Histoire', geo: 'Géographie', emc: 'Enseignement moral et civique' };
 const regle = '<strong>Si tu te trompes, tu as droit à un deuxième essai.</strong> Chaque bonne réponse du premier coup vaut 1 point.';
-const PARCOURS = { histoire: [], geo: [] };
+const PARCOURS = { histoire: [], geo: [], emc: [] };
 /* un exercice d'entraînement */
 function exo(partie, cls, jeu, gen, titre, consigne, plus = {}) {
   PARCOURS[partie].push({ jeu: `${cls}-${jeu}`, gen, titre, classes: [cls], consigne: `${consigne} ${regle}`, ...plus });
@@ -532,7 +534,7 @@ function finDePage(partie, cls, nomPage) {
   const gens = PARCOURS[partie].filter((e) => e.classes.includes(cls) && e.gen).map((e) => e.gen);
   PARCOURS[partie].push({ jeu: `${cls}-bilan-${partie}`, mix: gens, n: 14, titre: `Tout ${nomPage}`, classes: [cls], bilan: true,
     consigne: `<strong>Bilan</strong> : tout ce que tu as appris ${nomPage.replace(/^sur /, 'sur ')}, mélangé. Quatorze questions, de plus en plus difficiles. ${regle}` });
-  PARCOURS[partie].push({ jeu: `${cls}-quiz-${partie}`, quiz: `${cls}-${partie}`, n: 12, titre: `Quiz de cours : ${partie === 'histoire' ? 'dates, personnages et mots de l\'histoire' : 'repères et mots de la géographie'}`, classes: [cls], quizCours: true,
+  PARCOURS[partie].push({ jeu: `${cls}-quiz-${partie}`, quiz: `${cls}-${partie}`, n: 12, titre: `Quiz de cours : ${{ histoire: 'dates, personnages et mots de l\'histoire', geo: 'repères et mots de la géographie', emc: 'les valeurs, les symboles et les institutions' }[partie]}`, classes: [cls], quizCours: true,
     consigne: `<strong>Quiz de cours</strong> : 12 questions tirées au hasard parmi ce qu'il faut savoir par cœur (les dates, les personnages, les lieux, les mots du programme). Ce sont toujours les mêmes questions qui reviennent : rejoue jusqu'à toutes les connaître ! ${regle}` });
 }
 
@@ -1744,6 +1746,132 @@ exo('geo', '43', 'ue', '43-ue', 'La France et l\'Union européenne (3e)', 'Un te
 exo('geo', '43', 'cartes', '43-cartes', 'Les cartes muettes du brevet', 'Les grands pays du monde, les pays d\'Europe, les régions et les grandes villes de France.');
 finDePage('geo', '43', 'sur la géographie en 4e et 3e');
 /* ============================================================
+   L'ENSEIGNEMENT MORAL ET CIVIQUE (EMC), du CE1 à la 3e (v4, 15 déc. 2026, demande de Stéphane)
+   Programme publié au Bulletin officiel du 13 juin 2024, appliqué à tous les niveaux à la rentrée 2026.
+   Les thèmes de l'année : CE1 respecter autrui et les règles ; CE2 apprendre et vivre ensemble ;
+   CM1 faire société ; CM2 vivre en République ; 6e apprendre à vivre dans une société démocratique ;
+   5e égalité, fraternité et solidarité ; 4e l'État de droit, les droits et les libertés ; 3e faire vivre la démocratie.
+   n: 1 = plutôt la 2e année de la page, ou plus difficile
+   ============================================================ */
+
+/* ---------- CE1 – CE2 ---------- */
+const EMC_CE_REGLES = [
+  { q: 'Pourquoi y a-t-il des règles dans la classe ?', r: 'pour que chacun puisse apprendre et vivre en sécurité', f: ['pour punir les élèves', 'pour faire plaisir à la maîtresse'], e: 'Les <strong>règles</strong> protègent tout le monde et permettent de <strong>vivre ensemble</strong> : écouter, lever la main, ne pas courir dans les couloirs.' },
+  { q: 'Un camarade a fait tomber son plateau à la cantine. Que fais-tu ?', r: 'je l\'aide à ramasser', f: ['je me moque de lui', 'je fais semblant de ne pas voir'], e: 'Aider, c\'est faire preuve d\'<strong>entraide</strong> et de <strong>respect</strong>.' },
+  { q: 'Respecter les autres, c\'est…', r: 'les écouter et ne pas les blesser, ni par des gestes ni par des mots', f: ['être d\'accord avec eux sur tout', 'jouer seulement avec ses amis'], e: 'On peut ne pas être d\'accord, mais on <strong>respecte</strong> toujours l\'autre : pas de coups, pas d\'insultes, pas de moqueries.' },
+  { q: 'Tu es en colère contre un camarade. Que vaut-il mieux faire ?', r: 'dire ce que je ressens avec des mots, ou demander l\'aide d\'un adulte', f: ['le pousser', 'crier très fort'], e: 'La <strong>colère</strong> est une émotion normale. On apprend à la dire avec des mots, sans faire de mal.' },
+  { q: 'La peur, la joie, la tristesse, la colère sont…', r: 'des émotions', f: ['des règles', 'des métiers'], e: 'Ce sont des <strong>émotions</strong>. Savoir les reconnaître, chez soi et chez les autres, aide à mieux vivre ensemble.' },
+  { q: 'Le bien, c\'est par exemple…', r: 'partager, aider, dire la vérité', f: ['tricher pour gagner', 'prendre les affaires des autres'], e: 'Distinguer le <strong>bien</strong> du <strong>mal</strong> : ce qui respecte les autres, et ce qui leur fait du tort.' },
+  { q: 'Qui peut t\'aider si un élève te fait du mal dans la cour ?', r: 'un adulte de l\'école', f: ['personne', 'un autre enfant plus petit'], e: 'Il faut toujours en <strong>parler à un adulte</strong> : enseignant, surveillant, parent. Ce n\'est pas « rapporter », c\'est se protéger.' },
+  { q: 'Prendre une initiative, c\'est…', r: 'proposer ou faire quelque chose d\'utile sans attendre qu\'on te le demande', f: ['désobéir aux règles', 'ne rien faire'], e: 'Ranger la classe, aider un camarade, proposer une idée au conseil d\'élèves : ce sont des <strong>initiatives</strong>.', n: 1 },
+];
+const EMC_CE_REPUBLIQUE = [
+  { q: 'Quelle est la devise de la République française ?', r: 'Liberté, Égalité, Fraternité', f: ['Travail, Famille, Patrie', 'Un pour tous, tous pour un'], e: 'La devise <strong>« Liberté, Égalité, Fraternité »</strong> est écrite sur les mairies et les écoles.' },
+  { q: 'Quelles sont les couleurs du drapeau français ?', r: 'bleu, blanc, rouge', f: ['vert, blanc, rouge', 'noir, jaune, rouge'], e: 'Le drapeau <strong>tricolore</strong> : bleu, blanc, rouge.' },
+  { q: 'Comment s\'appelle l\'hymne national de la France ?', r: 'La Marseillaise', f: ['La Chanson de Roland', 'Frère Jacques'], e: '<strong>La Marseillaise</strong> a été composée en 1792 par Rouget de Lisle.' },
+  { q: 'Cette femme qui représente la République s\'appelle…', r: 'Marianne', f: ['Jeanne d\'Arc', 'la reine de France'], e: '<strong>Marianne</strong>, coiffée d\'un bonnet phrygien, représente la République. Son buste est dans toutes les mairies. Ici, la République peinte par Daumier en 1848.', doc: ['Daumier République.jpg', 'La République, esquisse d\'Honoré Daumier (1848)'] },
+  { q: 'Quel jour est la fête nationale ?', r: 'le 14 juillet', f: ['le 1er janvier', 'le 11 novembre'], e: 'Le <strong>14 juillet</strong> rappelle la prise de la Bastille (1789) et la fête de la Fédération (1790).', doc: ['Défilé du 14 juillet 1919 aux Champs-Elysées - btv1b53018093b.jpg', 'Le défilé du 14 juillet 1919 sur les Champs-Élysées'] },
+  { q: 'Qui dirige la commune ?', r: 'le maire, avec le conseil municipal', f: ['le président de la République', 'le directeur de l\'école'], e: 'Le <strong>maire</strong> et le <strong>conseil municipal</strong>, élus par les habitants, s\'occupent de la commune : écoles, routes, cantine…' },
+  { q: 'Qui est à la tête de la France ?', r: 'le président de la République', f: ['le roi', 'le maire de Paris'], e: 'Le <strong>président de la République</strong> est élu par les Français tous les cinq ans.' },
+  { q: 'Trier ses déchets, éteindre la lumière, fermer le robinet : ce sont…', r: 'des écogestes', f: ['des jeux de cour', 'des règles de politesse'], e: 'Les <strong>écogestes</strong> sont de petits gestes de tous les jours pour protéger la planète.', doc: ['Paris - Tri sélectif dans le métro 1.jpg', 'Des poubelles de tri sélectif dans le métro de Paris'], n: 1 },
+  { q: 'Un camarade veut te prendre dans ses bras et tu n\'en as pas envie. Que peux-tu faire ?', r: 'dire « non » : mon corps m\'appartient', f: ['me laisser faire pour lui faire plaisir', 'le frapper'], e: 'C\'est le <strong>consentement</strong> : on demande avant de toucher l\'autre, et un « non » doit toujours être respecté.', n: 1 },
+  { q: 'Le bien commun, c\'est…', r: 'ce qui appartient à tous et sert à tous (l\'école, le parc, la nature)', f: ['ce qui appartient à une seule personne', 'l\'argent de poche'], e: 'S\'engager pour le <strong>bien commun</strong> : prendre soin de ce qui est à tous, comme le matériel de la classe ou le jardin de l\'école.', n: 1 },
+];
+GEN['ce-emc-regles'] = genBanque(EMC_CE_REGLES, 'Respecter autrui et les règles');
+GEN['ce-emc-republique'] = genBanque(EMC_CE_REPUBLIQUE, 'Les symboles de la République et le bien commun');
+exo('emc', 'ce', 'emc-regles', 'ce-emc-regles', 'Les règles, le respect des autres et les émotions (CE1)', 'Pourquoi des règles, comment respecter les autres, reconnaître ses émotions, distinguer le bien du mal.');
+exo('emc', 'ce', 'emc-republique', 'ce-emc-republique', 'Vivre ensemble et les symboles de la République (CE1 – CE2)', 'La devise, le drapeau, la Marseillaise, Marianne, le 14 juillet, le maire ; les écogestes et le consentement.');
+
+/* ---------- CM1 – CM2 ---------- */
+const EMC_CM_SOCIETE = [
+  { q: 'La Convention internationale des droits de l\'enfant a été adoptée par l\'ONU en…', r: '1989', f: ['1789', '1945'], e: 'Le <strong>20 novembre 1989</strong>. Le 20 novembre est la journée internationale des droits de l\'enfant.' },
+  { q: 'Lequel de ces droits est un droit de l\'enfant ?', r: 'le droit d\'aller à l\'école', f: ['le droit de conduire une voiture', 'le droit de voter'], e: 'Droit à l\'éducation, à la santé, à une famille, à être protégé de la violence, à donner son avis…' },
+  { q: 'Un enfant en danger peut appeler gratuitement le…', r: '119', f: ['17', '15'], e: 'Le <strong>119</strong>, « Allô enfance en danger », répond jour et nuit.' },
+  { q: 'Traiter quelqu\'un moins bien à cause de sa couleur de peau, de sa religion ou de son handicap, c\'est…', r: 'une discrimination', f: ['une règle', 'une élection'], e: 'Une <strong>discrimination</strong> est interdite par la loi : tous les êtres humains sont <strong>égaux en dignité</strong>.' },
+  { q: 'La <strong>solidarité</strong>, c\'est…', r: 'aider ceux qui en ont besoin', f: ['ne penser qu\'à soi', 'gagner une compétition'], e: 'Collecte pour les Restos du cœur, aide aux sinistrés, tutorat entre élèves : la <strong>solidarité</strong> crée du lien.' },
+  { q: 'Le <strong>délégué de classe</strong> est…', r: 'un élève élu pour représenter ses camarades', f: ['le meilleur élève', 'un adulte de l\'école'], e: 'Le délégué est <strong>élu</strong> : il porte la parole de la classe. C\'est une première expérience de la <strong>démocratie représentative</strong>.' },
+  { q: 'Le <strong>civisme</strong>, c\'est…', r: 'respecter les règles et agir pour le bien de tous', f: ['ne jamais voter', 'faire ce que l\'on veut'], e: 'Ne pas jeter de papiers par terre, respecter le matériel public, voter plus tard : c\'est le <strong>civisme</strong>.' },
+  { q: 'Pourquoi faut-il des lois dans une société ?', r: 'pour protéger les droits de chacun et permettre de vivre ensemble', f: ['pour que les plus forts commandent', 'il n\'en faut pas'], e: 'Sans règles communes, ce serait la « loi du plus fort ». La loi est la même pour tous.', n: 1 },
+];
+const EMC_CM_REPUBLIQUE = [
+  { q: 'À partir de quel âge peut-on voter en France ?', r: '18 ans', f: ['16 ans', '21 ans'], e: 'Depuis <strong>1974</strong>, on est électeur à <strong>18 ans</strong>.' },
+  { q: 'Qui élit le maire ?', r: 'le conseil municipal, lui-même élu par les habitants', f: ['le président de la République', 'les enfants de l\'école'], e: 'Les habitants élisent les conseillers municipaux pour 6 ans ; les conseillers élisent le <strong>maire</strong>.' },
+  { q: 'La France compte environ…', r: '35 000 communes', f: ['100 communes', '1 million de communes'], e: 'Près de <strong>35 000 communes</strong> : la plus petite cellule de la démocratie.' },
+  { q: 'Le Parlement français est composé…', r: 'de l\'Assemblée nationale et du Sénat', f: ['du maire et du préfet', 'du président et du roi'], e: 'Le <strong>Parlement</strong> vote les lois : l\'<strong>Assemblée nationale</strong> (577 députés) et le <strong>Sénat</strong>.' },
+  { q: 'Le Parlement européen siège à…', r: 'Strasbourg', f: ['Madrid', 'Lyon'], e: 'Les députés européens, élus tous les 5 ans par les citoyens de l\'Union, siègent à <strong>Strasbourg</strong> (et à Bruxelles).', doc: ['European Parliament Strasbourg Hemicycle - Diliff.jpg', 'L\'hémicycle du Parlement européen, à Strasbourg'] },
+  { q: 'La <strong>laïcité</strong> à l\'école, c\'est…', r: 'la neutralité de l\'école et la liberté de croire ou de ne pas croire', f: ['l\'interdiction de toutes les religions dans le pays', 'une religion d\'État'], e: 'L\'école est <strong>laïque</strong> : elle ne favorise aucune religion, protège la liberté de conscience de chacun et apprend à vivre ensemble.' },
+  { q: 'Se moquer d\'un élève tous les jours, l\'insulter en ligne, l\'exclure toujours : c\'est…', r: 'du harcèlement', f: ['un jeu', 'une blague sans importance'], e: 'Le <strong>harcèlement</strong> est interdit et puni par la loi. Victime ou témoin, on en parle à un adulte, ou on appelle le <strong>3018</strong>.' },
+  { q: 'Une cérémonie comme celle du 11 novembre devant le monument aux morts sert à…', r: 'se souvenir des soldats morts pour la France', f: ['fêter la fin de l\'école', 'élire le maire'], e: 'Le <strong>devoir de mémoire</strong> : les cérémonies civiques honorent ceux qui sont morts pour la France.', n: 1 },
+  { q: 'Être de nationalité française permet notamment…', r: 'de voter aux élections nationales à 18 ans', f: ['de ne pas respecter les lois', 'de ne jamais payer d\'impôts'], e: 'La <strong>nationalité</strong> française donne des droits (voter, être élu) et des devoirs (respecter les lois, participer à la défense).', n: 1 },
+  { q: 'La liberté d\'expression permet-elle d\'insulter ou de menacer quelqu\'un ?', r: 'non : elle a des limites fixées par la loi', f: ['oui, on peut tout dire', 'oui, sur Internet seulement'], e: 'On est libre de donner son avis, mais l\'<strong>insulte</strong>, la <strong>menace</strong> et l\'appel à la haine sont interdits, en ligne aussi.', n: 1 },
+];
+GEN['cm-emc-societe'] = genBanque(EMC_CM_SOCIETE, 'Faire société');
+GEN['cm-emc-republique'] = genBanque(EMC_CM_REPUBLIQUE, 'Vivre en République');
+exo('emc', 'cm', 'emc-societe', 'cm-emc-societe', 'Faire société : droits de l\'enfant, égalité, solidarité (CM1)', 'Les droits de l\'enfant, l\'égalité en dignité, les discriminations, la solidarité, le délégué de classe.');
+exo('emc', 'cm', 'emc-republique', 'cm-emc-republique', 'Vivre en République : la commune, la nation, l\'Europe (CM2)', 'Voter, la commune et le maire, le Parlement, l\'Union européenne, la laïcité, le harcèlement, les cérémonies civiques.');
+
+/* ---------- 6e – 5e ---------- */
+const EMC_65_DEMOCRATIE = [
+  { q: 'Dans une démocratie <strong>représentative</strong>…', r: 'les citoyens élisent des représentants qui décident en leur nom', f: ['un roi décide de tout', 'chaque loi est votée par tous les habitants chaque jour'], e: 'Députés, sénateurs, conseillers municipaux sont des <strong>représentants</strong> élus.' },
+  { q: 'Servir l\'<strong>intérêt général</strong>, c\'est…', r: 'agir pour le bien de tous, pas pour son intérêt personnel', f: ['défendre seulement ses amis', 'gagner de l\'argent'], e: 'Les élus et les agents publics doivent servir l\'<strong>intérêt général</strong>.' },
+  { q: 'La Charte de la laïcité affichée dans les écoles date de…', r: '2013', f: ['1905', '1789'], e: 'La <strong>Charte de la laïcité à l\'École</strong> (2013) explique en 15 articles ce que la laïcité garantit à chacun.' },
+  { q: 'La loi de 1905…', r: 'sépare les Églises et l\'État', f: ['crée l\'école obligatoire', 'donne le droit de vote aux femmes'], e: 'Avec la loi du <strong>9 décembre 1905</strong>, l\'État garantit la liberté de culte et ne reconnaît ni ne finance aucune religion.' },
+  { q: 'Publier la photo d\'un camarade sur un réseau social sans son accord…', r: 'est interdit : c\'est son droit à l\'image', f: ['est toujours permis', 'est obligatoire'], e: 'Chacun a droit au respect de sa <strong>vie privée</strong> et de son <strong>image</strong>, en ligne aussi.' },
+  { q: 'Une intelligence artificielle qui répond à tes questions…', r: 'peut se tromper : il faut vérifier', f: ['a toujours raison', 'sait tout sur toi'], e: 'Une <strong>IA</strong> peut inventer des réponses fausses ou fabriquer de fausses images : on vérifie les <strong>sources</strong>.', n: 1 },
+  { q: 'Les données personnelles (nom, adresse, photos)…', r: 'doivent être protégées : on ne les donne pas à n\'importe qui', f: ['peuvent être partagées avec tout le monde', 'n\'ont aucune valeur'], e: 'En Europe, le <strong>RGPD</strong> (2018) protège les données personnelles.', n: 1 },
+];
+const EMC_65_EGALITE = [
+  { q: 'Qui a écrit la <em>Déclaration des droits de la femme et de la citoyenne</em> en 1791 ?', r: 'Olympe de Gouges', f: ['Simone Veil', 'Marie Curie'], e: '<strong>Olympe de Gouges</strong> réclame en 1791 l\'égalité des droits entre les femmes et les hommes.', doc: ['Olympe de Gouges - portrait.jpg', 'Olympe de Gouges, portrait du XVIIIe siècle'] },
+  { q: 'Les femmes votent en France depuis…', r: '1944 (premier vote en 1945)', f: ['1789', '1848'], e: 'Le droit de vote des femmes est accordé en <strong>1944</strong> ; elles votent pour la première fois en 1945.' },
+  { q: 'La loi sur la <strong>parité</strong> (2000) veut…', r: 'autant de femmes que d\'hommes parmi les candidats aux élections', f: ['interdire aux femmes d\'être élues', 'supprimer les élections'], e: 'La <strong>parité</strong> favorise l\'égal accès des femmes et des hommes aux mandats électoraux.' },
+  { q: 'Le racisme, l\'antisémitisme, l\'homophobie sont…', r: 'des discriminations punies par la loi', f: ['des opinions comme les autres', 'des règles de politesse'], e: 'Ce sont des atteintes à l\'<strong>égalité</strong> et à la <strong>dignité</strong> : la loi les punit.' },
+  { q: 'La <strong>fraternité</strong>, c\'est…', r: 'le lien de solidarité entre les citoyens', f: ['avoir des frères et sœurs', 'l\'obéissance au chef'], e: 'La <strong>fraternité</strong> invite à l\'entraide : c\'est la troisième valeur de la devise.' },
+  { q: 'La Sécurité sociale, créée en 1945, est une forme de…', r: 'solidarité nationale', f: ['charité privée', 'commerce'], e: 'Chacun cotise selon ses moyens et reçoit selon ses besoins (santé, retraite, famille) : c\'est la <strong>solidarité nationale</strong>.' },
+  { q: 'Selon le Code civil (2015), les animaux sont…', r: 'des êtres vivants doués de sensibilité', f: ['des objets comme les autres', 'des personnes'], e: 'Depuis 2015, le Code civil reconnaît que les animaux sont des <strong>êtres vivants doués de sensibilité</strong> : leur bien-être doit être respecté.', n: 1 },
+  { q: 'Une <strong>association</strong> loi 1901, c\'est…', r: 'un groupe de personnes réunies pour un but commun, sans chercher à faire de bénéfices', f: ['une entreprise', 'un parti unique'], e: 'Clubs sportifs, Restos du cœur, associations de parents : la loi de <strong>1901</strong> garantit la liberté d\'association.', n: 1 },
+  { q: 'Lors d\'une catastrophe (inondation, incendie), la sécurité civile organise…', r: 'les secours et la protection des personnes et des biens', f: ['les élections', 'la fête nationale'], e: 'Pompiers, bénévoles, État et collectivités : la loi du <strong>13 août 2004</strong> organise la sécurité civile ; chacun doit aussi savoir comment réagir.', n: 1 },
+  { q: 'Simone Veil, ministre puis première présidente du Parlement européen élu, est connue pour…', r: 'son combat pour les droits des femmes et la construction européenne', f: ['avoir inventé le vaccin contre la rage', 'avoir écrit la Marseillaise'], e: 'Rescapée d\'Auschwitz, <strong>Simone Veil</strong> fait voter la loi de 1975 sur l\'IVG et préside le premier Parlement européen élu au suffrage universel (1979).', doc: ['Simone Veil bij uitreiking Four Freedoms Awards in Middelburg, Bestanddeelnr 933-0124 - Restoration.jpg', 'Simone Veil en 1990'], n: 1 },
+];
+GEN['65-emc-democratie'] = genBanque(EMC_65_DEMOCRATIE, 'Vivre dans une société démocratique');
+GEN['65-emc-egalite'] = genBanque(EMC_65_EGALITE, 'Égalité, fraternité et solidarité');
+exo('emc', '65', 'emc-democratie', '65-emc-democratie', 'Apprendre à vivre dans une société démocratique (6e)', 'Représenter les autres et servir l\'intérêt général, la laïcité, la vie privée en ligne, l\'intelligence artificielle.');
+exo('emc', '65', 'emc-egalite', '65-emc-egalite', 'Égalité, fraternité et solidarité (5e)', 'L\'égalité femmes-hommes, les discriminations, les solidarités, la sécurité civile, le bien-être animal.');
+
+/* ---------- 4e – 3e ---------- */
+const EMC_43_DROIT = [
+  { q: 'Un <strong>État de droit</strong>, c\'est un État où…', r: 'tout le monde, y compris l\'État, doit respecter le droit', f: ['le chef fait ce qu\'il veut', 'il n\'y a pas de lois'], e: 'Dans un <strong>État de droit</strong>, le pouvoir est soumis aux règles : hiérarchie des normes, juges indépendants, droits garantis.' },
+  { q: 'La <strong>présomption d\'innocence</strong> signifie…', r: 'qu\'une personne est innocente tant qu\'elle n\'a pas été jugée coupable', f: ['qu\'un suspect est forcément coupable', 'qu\'on ne juge jamais personne'], e: 'C\'est un principe de la Déclaration de 1789 (article 9).' },
+  { q: 'Qui juge les crimes les plus graves, avec des citoyens tirés au sort ?', r: 'la cour d\'assises', f: ['le conseil municipal', 'le Sénat'], e: 'À la <strong>cour d\'assises</strong>, des jurés (citoyens tirés au sort) jugent avec des magistrats.', doc: ['Aspect intérieur de la salle d\'audience du Tribunal de Tours, procès de Pierre-Napoléon Bonaparte en 1870.jpeg', 'Une audience au tribunal de Tours, en 1870'] },
+  { q: 'Qui défend une personne devant le tribunal ?', r: 'l\'avocat', f: ['le procureur', 'le maire'], e: 'L\'<strong>avocat</strong> défend ; le <strong>procureur</strong> représente la société et accuse ; le <strong>juge</strong> décide.' },
+  { q: 'La peine de mort a été abolie en France en…', r: '1981', f: ['1789', '1945'], e: 'Grâce au combat du garde des Sceaux <strong>Robert Badinter</strong>, la peine de mort est abolie en <strong>1981</strong>.' },
+  { q: 'Une liberté <strong>individuelle</strong>, c\'est par exemple…', r: 'la liberté d\'aller et venir', f: ['la liberté de réunion', 'la liberté syndicale'], e: 'Libertés individuelles : aller et venir, conscience, vie privée. Libertés <strong>collectives</strong> : réunion, association, manifestation, syndicats.' },
+  { q: 'Pourquoi la liberté a-t-elle des limites ?', r: 'parce qu\'elle ne doit pas nuire aux autres', f: ['parce que l\'État n\'aime pas la liberté', 'elle n\'en a aucune'], e: '« La liberté consiste à pouvoir faire tout ce qui ne nuit pas à autrui » (Déclaration de 1789, article 4).' },
+  { q: 'L\'<strong>ordre public</strong> sert à…', r: 'garantir la sécurité et l\'exercice des libertés de tous', f: ['interdire toutes les libertés', 'punir sans procès'], e: 'Police, gendarmerie, règles de sécurité : l\'<strong>ordre public</strong> est une garantie des libertés.', n: 1 },
+  { q: 'Une <strong>dérive sectaire</strong> se reconnaît notamment quand un groupe…', r: 'isole une personne de sa famille et la manipule', f: ['organise un match de football', 'vote des lois'], e: 'Emprise mentale, rupture avec l\'entourage, demandes d\'argent : ce sont des signes de <strong>dérive sectaire</strong>.', n: 1 },
+  { q: 'Le <strong>Défenseur des droits</strong> peut être saisi…', r: 'gratuitement par toute personne qui pense que ses droits ne sont pas respectés', f: ['seulement par le président', 'uniquement par les avocats'], e: 'Créé en 2011, le <strong>Défenseur des droits</strong> défend les droits des enfants, lutte contre les discriminations, aide face aux administrations.', n: 1 },
+];
+const EMC_43_DEMOCRATIE = [
+  { q: 'La Constitution de la Ve République date de…', r: '1958', f: ['1789', '1946'], e: 'La <strong>Constitution du 4 octobre 1958</strong> est le texte le plus important : elle organise les pouvoirs.' },
+  { q: 'Selon l\'article 1er de la Constitution, la France est une République…', r: 'indivisible, laïque, démocratique et sociale', f: ['royale et catholique', 'fédérale et impériale'], e: 'Article 1er : « La France est une République indivisible, laïque, démocratique et sociale. »' },
+  { q: 'Le président de la République est élu pour…', r: '5 ans, au suffrage universel direct', f: ['7 ans, par les députés', 'à vie'], e: 'Le <strong>quinquennat</strong> remplace le septennat depuis 2002.' },
+  { q: 'Combien y a-t-il de députés à l\'Assemblée nationale ?', r: '577', f: ['348', '27'], e: '<strong>577 députés</strong>, élus pour 5 ans. Le <strong>Sénat</strong> compte 348 sénateurs, élus au suffrage indirect.', doc: ['Assemblée Nationale - Hémicycle.JPG', 'L\'hémicycle de l\'Assemblée nationale'] },
+  { q: 'Qui vote les lois ?', r: 'le Parlement (Assemblée nationale et Sénat)', f: ['le président seul', 'les juges'], e: 'Un projet (du gouvernement) ou une proposition de loi (des parlementaires) fait la navette entre les deux assemblées ; le président la <strong>promulgue</strong>.' },
+  { q: 'Qui vérifie qu\'une loi respecte la Constitution ?', r: 'le Conseil constitutionnel', f: ['le maire', 'le Défenseur des droits'], e: 'Le <strong>Conseil constitutionnel</strong> (9 membres) contrôle la conformité des lois à la Constitution.', n: 1 },
+  { q: 'Une <strong>fausse information</strong> se reconnaît souvent…', r: 'à l\'absence de source fiable et à un titre fait pour choquer', f: ['parce qu\'elle est longue', 'parce qu\'elle est sur papier'], e: 'On vérifie : qui écrit ? quelle source ? d\'autres médias sérieux le disent-ils ? C\'est l\'<strong>éducation aux médias</strong>.' },
+  { q: 'Un <strong>fait</strong>, une <strong>opinion</strong> : « Il pleut aujourd\'hui à Lyon », c\'est…', r: 'un fait, qu\'on peut vérifier', f: ['une opinion', 'une croyance'], e: 'Un <strong>fait</strong> se vérifie ; une <strong>opinion</strong> est un avis personnel ; une <strong>croyance</strong> ne se prouve pas.' },
+  { q: 'Le <strong>complotisme</strong>, c\'est…', r: 'croire qu\'un groupe secret organise les événements, sans preuve', f: ['l\'étude scientifique des faits', 'une forme de vote'], e: 'Le <strong>complotisme</strong> refuse les preuves : on lui oppose l\'esprit critique et la vérification des sources.', n: 1 },
+  { q: 'Un <strong>lanceur d\'alerte</strong> est…', r: 'une personne qui révèle une menace grave pour l\'intérêt général', f: ['un pompier', 'un journaliste sportif'], e: 'La loi protège les <strong>lanceurs d\'alerte</strong> qui signalent de bonne foi des faits graves (danger pour la santé, fraude…).', n: 1 },
+  { q: 'Les syndicats sont autorisés en France depuis…', r: '1884', f: ['1958', '1789'], e: 'La loi Waldeck-Rousseau (<strong>1884</strong>) autorise les syndicats, qui défendent les intérêts des salariés.', n: 1 },
+  { q: 'S\'engager au collège, c\'est par exemple…', r: 'être délégué, éco-délégué ou membre du conseil de la vie collégienne', f: ['ne jamais donner son avis', 'refuser de voter'], e: 'La <strong>démocratie scolaire</strong> prépare à l\'engagement du citoyen.' },
+];
+GEN['43-emc-droit'] = genBanque(EMC_43_DROIT, 'L\'État de droit, les droits et les libertés');
+GEN['43-emc-democratie'] = genBanque(EMC_43_DEMOCRATIE, 'Faire vivre la démocratie');
+exo('emc', '43', 'emc-droit', '43-emc-droit', 'L\'État de droit, les droits et les libertés (4e)', 'Libertés individuelles et collectives, la justice, l\'ordre public, les dérives sectaires, le Défenseur des droits.');
+exo('emc', '43', 'emc-democratie', '43-emc-democratie', 'Faire vivre la démocratie (3e)', 'La Constitution, les institutions, la fabrication de la loi, s\'informer et vérifier, l\'engagement.');
+
+/* les bilans et les quiz de cours de l'EMC */
+['ce', 'cm', '65', '43'].forEach((c) => finDePage('emc', c, 'sur l\'EMC'));
+/* ============================================================
    LES QUIZ DE COURS : à la fin de chaque page, 12 questions tirées d'une banque fixe
    (les dates, les personnages, les lieux et les mots du programme, à savoir par cœur).
    Toujours les mêmes questions qui reviennent, pour être apprises.
@@ -1876,6 +2004,67 @@ const QUIZ = {
     { q: 'L\'axe le plus riche d\'Europe, de Londres à Milan :', r: 'la dorsale européenne', f: ['l\'arc atlantique', 'la diagonale du vide'], e: 'La <strong>dorsale européenne</strong>.' },
   ],
 };
+
+/* v4 : l'EMC */
+Object.assign(QUIZ, {
+  'ce-emc': [
+    { q: 'La devise de la République :', r: 'Liberté, Égalité, Fraternité', f: ['Paix, Travail, Patrie', 'Un pour tous, tous pour un'], e: '<strong>Liberté, Égalité, Fraternité</strong>.' },
+    { q: 'Les couleurs du drapeau français :', r: 'bleu, blanc, rouge', f: ['vert, blanc, rouge', 'bleu, jaune, rouge'], e: 'Le drapeau <strong>tricolore</strong>.' },
+    { q: 'L\'hymne national :', r: 'La Marseillaise', f: ['Le Chant du départ', 'Au clair de la lune'], e: '<strong>La Marseillaise</strong>.' },
+    { q: 'La femme qui représente la République :', r: 'Marianne', f: ['Jeanne d\'Arc', 'Clio'], e: '<strong>Marianne</strong>.' },
+    { q: 'La fête nationale :', r: 'le 14 juillet', f: ['le 8 mai', 'le 1er mai'], e: 'Le <strong>14 juillet</strong>.' },
+    { q: 'Celui qui dirige la commune :', r: 'le maire', f: ['le préfet', 'le président'], e: 'Le <strong>maire</strong>, avec le conseil municipal.' },
+    { q: 'Celui qui est à la tête de l\'État :', r: 'le président de la République', f: ['le maire', 'le Premier ministre'], e: 'Le <strong>président de la République</strong>.' },
+    { q: 'La joie, la peur, la colère, la tristesse sont des…', r: 'émotions', f: ['règles', 'symboles'], e: 'Des <strong>émotions</strong>.' },
+    { q: 'Les petits gestes pour protéger la planète :', r: 'les écogestes', f: ['les règles de politesse', 'les jeux de cour'], e: 'Les <strong>écogestes</strong>.' },
+    { q: 'Demander avant de toucher quelqu\'un et respecter son « non », c\'est respecter son…', r: 'consentement', f: ['emploi du temps', 'drapeau'], e: 'Le <strong>consentement</strong>.' },
+    { q: 'Ce qui appartient à tous et sert à tous :', r: 'le bien commun', f: ['la propriété privée', 'l\'argent de poche'], e: 'Le <strong>bien commun</strong>.' },
+    { q: 'Si quelqu\'un te fait du mal à l\'école, tu en parles…', r: 'à un adulte', f: ['à personne', 'seulement à ton chat'], e: 'Toujours en parler à un <strong>adulte</strong>.' },
+  ],
+  'cm-emc': [
+    { q: 'L\'année de la Convention internationale des droits de l\'enfant :', r: '1989', f: ['1789', '1905'], e: '<strong>1989</strong> (20 novembre).' },
+    { q: 'Le numéro pour un enfant en danger :', r: '119', f: ['112', '18'], e: 'Le <strong>119</strong>.' },
+    { q: 'Le numéro contre le harcèlement :', r: '3018', f: ['3615', '119'], e: 'Le <strong>3018</strong>.' },
+    { q: 'Traiter quelqu\'un moins bien à cause de son origine, de sa religion, de son handicap :', r: 'une discrimination', f: ['une solidarité', 'une élection'], e: 'Une <strong>discrimination</strong>, punie par la loi.' },
+    { q: 'L\'âge pour voter en France :', r: '18 ans', f: ['16 ans', '21 ans'], e: '<strong>18 ans</strong> (depuis 1974).' },
+    { q: 'Les deux assemblées du Parlement :', r: 'l\'Assemblée nationale et le Sénat', f: ['le conseil municipal et la mairie', 'l\'Élysée et Matignon'], e: 'L\'<strong>Assemblée nationale</strong> et le <strong>Sénat</strong>.' },
+    { q: 'La ville où siège le Parlement européen :', r: 'Strasbourg', f: ['Paris', 'Genève'], e: '<strong>Strasbourg</strong>.' },
+    { q: 'La neutralité de l\'école face aux religions :', r: 'la laïcité', f: ['la solidarité', 'la parité'], e: 'La <strong>laïcité</strong>.' },
+    { q: 'Se souvenir des morts des guerres lors des cérémonies civiques :', r: 'le devoir de mémoire', f: ['le devoir de vacances', 'le droit de grève'], e: 'Le <strong>devoir de mémoire</strong>.' },
+    { q: 'L\'élève élu pour représenter sa classe :', r: 'le délégué', f: ['le meilleur élève', 'le maire'], e: 'Le <strong>délégué de classe</strong>.' },
+    { q: 'Aider ceux qui en ont besoin :', r: 'la solidarité', f: ['la discrimination', 'la concurrence'], e: 'La <strong>solidarité</strong>.' },
+    { q: 'Respecter les règles et agir pour le bien de tous :', r: 'le civisme', f: ['l\'égoïsme', 'l\'incivilité'], e: 'Le <strong>civisme</strong>.' },
+  ],
+  '65-emc': [
+    { q: 'Des citoyens qui élisent des représentants :', r: 'la démocratie représentative', f: ['la monarchie absolue', 'la dictature'], e: 'La <strong>démocratie représentative</strong>.' },
+    { q: 'L\'année de la loi de séparation des Églises et de l\'État :', r: '1905', f: ['1789', '1958'], e: '<strong>1905</strong>.' },
+    { q: 'L\'année de la Charte de la laïcité à l\'École :', r: '2013', f: ['1905', '1881'], e: '<strong>2013</strong>.' },
+    { q: 'Le règlement européen qui protège les données personnelles :', r: 'le RGPD', f: ['le Code noir', 'la CIDE'], e: 'Le <strong>RGPD</strong> (2018).' },
+    { q: 'L\'autrice de la Déclaration des droits de la femme et de la citoyenne (1791) :', r: 'Olympe de Gouges', f: ['Simone Veil', 'Louise Michel'], e: '<strong>Olympe de Gouges</strong>.' },
+    { q: 'Autant de femmes que d\'hommes candidats aux élections :', r: 'la parité', f: ['la laïcité', 'la fraternité'], e: 'La <strong>parité</strong> (loi de 2000).' },
+    { q: 'L\'année de création de la Sécurité sociale :', r: '1945', f: ['1905', '1981'], e: '<strong>1945</strong>.' },
+    { q: 'La loi qui garantit la liberté d\'association :', r: 'la loi de 1901', f: ['la loi de 1905', 'la loi de 1884'], e: 'La loi de <strong>1901</strong>.' },
+    { q: 'Le lien de solidarité entre les citoyens :', r: 'la fraternité', f: ['l\'égalité', 'la liberté'], e: 'La <strong>fraternité</strong>.' },
+    { q: 'Selon le Code civil, les animaux sont des…', r: 'êtres vivants doués de sensibilité', f: ['objets', 'personnes'], e: 'Des <strong>êtres vivants doués de sensibilité</strong> (2015).' },
+    { q: 'Agir pour le bien de tous plutôt que pour soi :', r: 'servir l\'intérêt général', f: ['défendre son intérêt personnel', 'faire du commerce'], e: 'Servir l\'<strong>intérêt général</strong>.' },
+  ],
+  '43-emc': [
+    { q: 'Un État où tout le monde, l\'État compris, respecte le droit :', r: 'un État de droit', f: ['une dictature', 'une monarchie absolue'], e: 'Un <strong>État de droit</strong>.' },
+    { q: 'Être considéré innocent tant qu\'on n\'a pas été jugé coupable :', r: 'la présomption d\'innocence', f: ['la peine de mort', 'le droit de grève'], e: 'La <strong>présomption d\'innocence</strong>.' },
+    { q: 'L\'année de l\'abolition de la peine de mort :', r: '1981', f: ['1945', '1789'], e: '<strong>1981</strong>.' },
+    { q: 'Le tribunal qui juge les crimes avec des jurés :', r: 'la cour d\'assises', f: ['le tribunal de police', 'le Conseil constitutionnel'], e: 'La <strong>cour d\'assises</strong>.' },
+    { q: 'L\'année de la Constitution de la Ve République :', r: '1958', f: ['1946', '1875'], e: '<strong>1958</strong> (4 octobre).' },
+    { q: 'La durée du mandat du président de la République :', r: '5 ans', f: ['7 ans', '6 ans'], e: '<strong>5 ans</strong> (le quinquennat).' },
+    { q: 'Le nombre de députés :', r: '577', f: ['348', '100'], e: '<strong>577</strong>.' },
+    { q: 'Le nombre de sénateurs :', r: '348', f: ['577', '27'], e: '<strong>348</strong>.' },
+    { q: 'Ceux qui votent les lois :', r: 'le Parlement', f: ['le président seul', 'les juges'], e: 'Le <strong>Parlement</strong>.' },
+    { q: 'L\'institution qui vérifie que les lois respectent la Constitution :', r: 'le Conseil constitutionnel', f: ['le Conseil d\'État', 'le Sénat'], e: 'Le <strong>Conseil constitutionnel</strong>.' },
+    { q: 'Une information qu\'on peut vérifier :', r: 'un fait', f: ['une opinion', 'une croyance'], e: 'Un <strong>fait</strong>.' },
+    { q: 'Celui qui révèle une menace grave pour l\'intérêt général :', r: 'un lanceur d\'alerte', f: ['un influenceur', 'un procureur'], e: 'Un <strong>lanceur d\'alerte</strong>.' },
+    { q: 'L\'année de la loi qui autorise les syndicats :', r: '1884', f: ['1901', '1936'], e: '<strong>1884</strong>.' },
+  ],
+});
+
 function questionsQuiz(cle, n) {
   return shuffle(QUIZ[cle]).slice(0, n).map((x) => {
     const base = { enonce: `<span class="mm-cours">Question de cours</span>${x.q.replace(/…/, '<span class="mm-trou">…</span>')}`, voix: x.v || x.q.replace(/…/g, ''), explication: x.e, notion: 'Quiz de cours', court: x.q.replace(/<[^>]+>/g, '').slice(0, 90) };

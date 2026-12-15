@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Jeux gratuits pour mémoriser l'histoire et la géographie, du CE1 à la 3e : documents, cartes muettes, frise chronologique." />
+    <meta name="description" content="Jeux gratuits pour mémoriser l'histoire, la géographie et l'enseignement moral et civique, du CE1 à la 3e : documents, cartes muettes, frise chronologique." />
     <title>MNEMOHISTOGEO — L'histoire et la géographie à travers la mémoire</title>
     <meta name="theme-color" content="#9c7a4a" />
-    <!-- MNEMOHISTOGEO v3 : même ossature que MNEMOHISTOGEO et MNEMOGRAM (bandeau, ambiances, comptes, scores, bilan) -->
+    <!-- MNEMOHISTOGEO v4 : même ossature que MNEMOHISTOGEO et MNEMOGRAM (bandeau, ambiances, comptes, scores, bilan) -->
     <!-- v8 : installation comme une application (même méthode que Mnemart) : icône sur l'écran d'accueil,
          ouverture en plein écran sans la barre du navigateur. -->
     <link rel="manifest" href="manifest.json" />
@@ -15,7 +15,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="MNEMOHISTOGEO" />
-    <link rel="stylesheet" href="style.css?v=3" />
+    <link rel="stylesheet" href="style.css?v=4" />
     <!-- Comptes : même service Firebase que Mnemart (connexion par e-mail), chargé en « defer » comme dans Mnemart -->
     <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
     <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -87,7 +87,7 @@
             <figcaption>Clio, la muse de l'histoire, avec la trompette de la renommée et le livre ; à ses pieds, le globe de la géographie.</figcaption>
           </figure>
 
-          <p class="intro-banner">Maître Sablier et Dame Boussole t'attendent pour te faire voyager dans le temps et dans l'espace : les grandes périodes de l'histoire, les documents qui nous les racontent, les cartes du monde, de l'Europe et de la France. Attention : Maître Anachronisme et Dame Fausse-Route, eux, guettent la moindre erreur… Mais ils ne sont pas si méchants : ils veulent seulement que tu réussisses !</p>
+          <p class="intro-banner">Maître Sablier et Dame Boussole t'attendent pour te faire voyager dans le temps et dans l'espace : les grandes périodes de l'histoire, les documents qui nous les racontent, les cartes du monde, de l'Europe et de la France, et ce qu'il faut savoir pour devenir un citoyen. Attention : Maître Anachronisme et Dame Fausse-Route, eux, guettent la moindre erreur… Mais ils ne sont pas si méchants : ils veulent seulement que tu réussisses !</p>
 
           <div class="home-mode-buttons">
             <!-- les quatre niveaux, au-dessus des trois domaines du programme -->
@@ -96,16 +96,22 @@
             <div class="home-games-row home-parties" id="home-parties">
               <button type="button" class="home-mode-button home-partie" data-partie="histoire"><span class="label"><strong>Histoire</strong></span></button>
               <button type="button" class="home-mode-button home-partie" data-partie="geo"><span class="label"><strong>Géographie</strong></span></button>
+              <button type="button" class="home-mode-button home-partie" data-partie="emc"><span class="label"><strong>Enseignement moral et civique</strong></span></button>
             </div>
             <div class="home-section hidden" id="home-histoire">
               <h2 class="home-section-title">Histoire</h2>
               <div class="home-games-row" data-liste="histoire"></div>
-              <button type="button" class="link-label home-retour" data-partie="">← Revenir aux deux parties</button>
+              <button type="button" class="link-label home-retour" data-partie="">← Revenir aux trois parties</button>
             </div>
             <div class="home-section hidden" id="home-geo">
               <h2 class="home-section-title">Géographie</h2>
               <div class="home-games-row" data-liste="geo"></div>
-              <button type="button" class="link-label home-retour" data-partie="">← Revenir aux deux parties</button>
+              <button type="button" class="link-label home-retour" data-partie="">← Revenir aux trois parties</button>
+            </div>
+            <div class="home-section hidden" id="home-emc">
+              <h2 class="home-section-title">Enseignement moral et civique</h2>
+              <div class="home-games-row" data-liste="emc"></div>
+              <button type="button" class="link-label home-retour" data-partie="">← Revenir aux trois parties</button>
             </div>
             <!-- Bloc compte, repris de Mnemart : libellé + e-mail + interrupteur connecté/déconnecté -->
             <div class="home-mode-button account-hub-slot" id="home-account-slot" role="button" tabindex="0">
@@ -328,8 +334,8 @@
         <button type="button" class="modal-close-x" data-close="info-modal" aria-label="Fermer" title="Fermer">✕</button>
         <h2>Comment fonctionne l'application</h2>
         <p>MNEMOHISTOGEO aide à mémoriser l'histoire et la géographie en jouant, du CE1 à la 3e, en suivant les programmes officiels (cycles 2 et 3 : programmes publiés au Bulletin officiel du 28 mai 2026 ; cycle 4 : programme en vigueur). Elle fonctionne sur ordinateur, tablette et smartphone.</p>
-        <h3>Les niveaux et les deux parties</h3>
-        <p>En haut de l'accueil, quatre onglets : CE1 – CE2, CM1 – CM2, 6e – 5e, 4e – 3e. Sous les onglets, deux parties : <b>Histoire</b> et <b>Géographie</b>.</p>
+        <h3>Les niveaux et les trois parties</h3>
+        <p>En haut de l'accueil, quatre onglets : CE1 – CE2, CM1 – CM2, 6e – 5e, 4e – 3e. Sous les onglets, trois parties : <b>Histoire</b>, <b>Géographie</b> et <b>Enseignement moral et civique</b> (EMC : les valeurs et les symboles de la République, les droits et les devoirs, les institutions, s'informer et s'engager ; programme publié au Bulletin officiel du 13 juin 2024).</p>
         <h3>Les exercices</h3>
         <ul>
           <li><b>Les documents</b> : des tableaux, des gravures, des enluminures, des photographies anciennes et des images satellites, venus de <b>Wikimedia Commons</b> et presque tous libres de droits. Sous chaque image, un lien mène à sa page (auteur, date, licence). Il faut être connecté à internet pour les voir.</li>
@@ -371,7 +377,7 @@
       <div id="report-send" class="report-send no-print"></div>
     </div>
 
-    <script defer src="app.js?v=3"></script>
+    <script defer src="app.js?v=4"></script>
     <!-- Atelier des questions : les corrections de Stéphane (corrections.json), appliquées après le programme -->
     <script defer src="../corrections.js?v=1"></script>
   </body>
