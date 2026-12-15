@@ -20,6 +20,13 @@
     <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
     <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
     <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+      <!-- Retour au portail Mneméducation (15 déc. 2026) : le logo, à gauche du bandeau, dans toutes les applications -->
+    <style>
+      .mnemo-portail { display:inline-flex; align-items:center; gap:7px; text-decoration:none; color:#5b4128; font:600 .85rem/1 system-ui, -apple-system, "Segoe UI", sans-serif; border-radius:10px; padding:3px 8px 3px 3px; }
+      .mnemo-portail:hover { background:rgba(0,0,0,.06); }
+      .mnemo-portail img { width:30px; height:30px; border-radius:7px; box-shadow:0 1px 3px rgba(0,0,0,.25); display:block; }
+      @media (max-width:900px) { .mnemo-portail span { display:none; } .mnemo-portail { padding:2px; } .mnemo-portail img { width:28px; height:28px; } }
+    </style>
   </head>
   <body>
     <!-- Même principe que la mosaïque de Mnemart : 15 cases floutées et pâlies, nettes au survol.
@@ -27,7 +34,7 @@
     <div class="bg-mosaic" aria-hidden="true" id="bg-mosaic"></div>
 
     <div class="topbar-banner" id="global-topbar">
-      <div class="topbar-zone topbar-zone-left"></div>
+      <div class="topbar-zone topbar-zone-left"><a class="mnemo-portail" href="../" title="Revenir au portail Mneméducation" aria-label="Revenir au portail Mneméducation"><img src="../icons/icon-192.png" alt="" /><span>Mneméducation</span></a></div>
       <div class="topbar-zone topbar-zone-center">
         <!-- v19 : flèche de retour à la page précédente -->
         <button type="button" id="global-back-button" class="global-topbar-button" aria-label="Revenir à la page précédente" title="Revenir à la page précédente">←</button>
