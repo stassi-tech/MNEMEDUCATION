@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Atelier des questions — Mneméducation</title>
+<!--
+  ATELIER DES QUESTIONS (v1, 15 déc. 2026)
+  Pourquoi : corriger une question, changer ou ajouter une image, sans ouvrir un programme ni un fichier Word.
+  Comment ça marche :
+  - l'atelier ouvre l'application choisie « en coulisse » (?atelier=1) et lui demande la liste de ses questions ;
+  - Stéphane corrige ; l'atelier écrit les changements dans <application>/corrections.json, dans son dossier
+    MNEMEDUCATION (choisi une fois, comme pour l'atelier de Mnemart), et copie les images dans <application>/images ;
+  - il refait à chaque fois une fiche Word de relecture : MNEMEDUCATION/fiches/<APPLICATION> — questions.docx
+    (le dossier « fiches » n'est pas publié sur le site : il est dans .gitignore) ;
+  - on publie avec GitHub Desktop ; au démarrage, chaque application lit son corrections.json (../corrections.js).
+  L'atelier doit être ouvert depuis le site (mnemeducation.fr/atelier/), dans Chrome ou Edge.
+-->
+<script src="jszip.min.js"></script><!-- JSZip 3.10.1 (licence MIT) : pour écrire la fiche Word -->
+<style>
+  :root { --brun:#6b4a2b; --brun2:#8a6236; --creme:#fbf8f1; --ardoise:#22352b; --vert:#2e8b4f; --rouge:#c0392b; --gris:#6f675d; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui, -apple-system, "Segoe UI", sans-serif; background:#ede4d2; color:#2b2118; }
+  header { background:var(--creme); border-bottom:1px solid #d8ccb5; padding:10px 18px; display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; position:sticky; top:0; z-index:5; }
+  header h1 { font-size:1.15rem; margin:0; color:var(--brun); }
+  header .version { font-size:.75rem; color:var(--gris); }
+  #dossier { font-size:.85rem; color:var(--gris); }
+  button { font:inherit; cursor:pointer; border-radius:8px; border:1px solid #b9a58a; background:#fff; padding:6px 12px; }
+  button.principal { background:var(--brun); color:#fff; border-color:var(--brun); }
+  button.danger { color:var(--rouge); border-color:#e0b4ae; }
+  button:disabled { opacity:.5; cursor:default; }
+  .apps { display:flex; gap:6px; flex-wrap:wrap; }
+  .apps button.on { background:var(--brun); color:#fff; border-color:var(--brun); }
+  main { display:grid; grid-template-columns:minmax(300px, 420px) 1fr; gap:14px; padding:14px; align-items:start; }
+  .panneau { background:var(--creme); border:1px solid #d8ccb5; border-radius:12px; padding:12px; }
+  #gauche { position:sticky; top:66px; max-height:calc(100vh - 80px); display:flex; flex-direction:column; }
+  #gauche input, #gauche select { width:100%; padding:7px 9px; border:1px solid #c9b99f; border-radius:8px; font:inherit; margin-bottom:6px; background:#fff; }
+  #compte { font-size:.8rem; color:var(--gris); margin:2px 0 6px; }
+  #liste { overflow:auto; flex:1; border-top:1px solid #e3d8c4; }
+  .ligne { padding:7px 6px; border-bottom:1px solid #eee3d0; cursor:pointer; font-size:.88rem; line-height:1.3; }
+  .ligne:hover { background:#f3ead9; }
+  .ligne.on { background:#e8d8b8; }
+  .ligne .serie { display:block; font-size:.72rem; color:var(--gris); }
+  .badge { display:inline-block; font-size:.68rem; padding:1px 6px; border-radius:10px; margin-left:4px; vertical-align:1px; }
+  .b-mod { background:#fde2c8; color:#9a4b00; } .b-add { background:#d6f0dc; color:#1e6b38; } .b-sup { background:#f6d0cc; color:#9b2a1f; } .b-img { background:#dce9f7; color:#244f80; }
+  #droite h2 { margin:0 0 4px; font-size:1.05rem; color:var(--brun); }
+  #droite .serie-nom { font-size:.85rem; color:var(--gris); margin-bottom:10px; }
+  label.champ { display:block; font-weight:600; font-size:.9rem; margin:12px 0 4px; }
+  label.champ small { font-weight:400; color:var(--gris); }
+  textarea, input.texte { width:100%; padding:8px 10px; border:1px solid #c9b99f; border-radius:8px; font:inherit; background:#fff; }
+  textarea { min-height:60px; resize:vertical; }
+  .change { border-color:#e08a2e !important; background:#fff8ef !important; }
+  .outils-texte { display:flex; gap:4px; margin-bottom:4px; }
+  .outils-texte button { padding:2px 9px; font-size:.85rem; }
+  .apercu { background:var(--ardoise); color:#f4f1e6; border-radius:10px; padding:14px; margin-top:6px; text-align:center; font-family:"Comic Sans MS", "Chalkboard SE", cursive; }
+  .apercu img { max-width:100%; max-height:300px; border-radius:6px; display:block; margin:0 auto; }
+  .apercu .leg { font-size:.82rem; font-style:italic; opacity:.85; margin-top:6px; }
+  .rangee { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+  .original { margin-top:14px; font-size:.82rem; color:var(--gris); background:#f4ecdc; border-radius:8px; padding:8px 10px; }
+  .original summary { cursor:pointer; }
+  #etat { font-size:.82rem; color:var(--gris); margin-top:12px; min-height:1.2em; }
+  #etat.erreur { color:var(--rouge); }
+  .vide { color:var(--gris); font-style:italic; padding:20px 4px; }
+  #bandeau { margin:14px 14px 0; padding:10px 14px; border-radius:10px; background:#fff3cd; border:1px solid #f0d98a; font-size:.9rem; display:none; }
+  #modal { position:fixed; inset:0; background:rgba(0,0,0,.45); display:none; align-items:flex-start; justify-content:center; z-index:20; padding:30px 10px; overflow:auto; }
+  #modal .boite { background:var(--creme); border-radius:14px; padding:16px; width:min(960px, 100%); }
+  #modal .recherche { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  #modal .recherche input[type=search] { flex:1; min-width:220px; padding:8px 10px; border:1px solid #c9b99f; border-radius:8px; font:inherit; }
+  #grille { display:grid; grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)); gap:10px; margin-top:12px; }
+  .vignette { border:1px solid #d8ccb5; border-radius:10px; background:#fff; padding:6px; cursor:pointer; font-size:.72rem; line-height:1.25; }
+  .vignette:hover { outline:3px solid var(--brun2); }
+  .vignette img { width:100%; height:120px; object-fit:contain; background:#eee; border-radius:6px; display:block; margin-bottom:4px; }
+  .vignette .lic { display:inline-block; margin-top:3px; padding:1px 6px; border-radius:8px; background:#d6f0dc; color:#1e6b38; }
+  .vignette .lic.cc { background:#fde2c8; color:#9a4b00; }
+  iframe#coulisse { position:absolute; left:-3000px; top:0; width:1100px; height:800px; visibility:hidden; }
+  @media (max-width:860px) { main { grid-template-columns:1fr; } #gauche { position:static; max-height:none; } #liste { max-height:45vh; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Atelier des questions</h1><span class="version" id="version"></span>
+  <div class="apps" id="apps"></div>
+  <span id="dossier"></span>
+  <button type="button" id="choisir">📁 Choisir le dossier MNEMEDUCATION</button>
+</header>
+<div id="bandeau"></div>
+<main>
+  <section class="panneau" id="gauche">
+    <input type="search" id="cherche" placeholder="Chercher un mot dans les questions…" />
+    <select id="serie"><option value="">Toutes les séries</option></select>
+    <select id="filtre">
+      <option value="">Toutes les questions</option>
+      <option value="mod">Modifiées</option>
+      <option value="add">Ajoutées</option>
+      <option value="sup">Supprimées</option>
+      <option value="img">Avec une image</option>
+      <option value="sansimg">Sans image</option>
+    </select>
+    <div id="compte"></div>
+    <div id="liste"><p class="vide">Choisis une application en haut.</p></div>
+  </section>
+  <section class="panneau" id="droite"><p class="vide">Choisis une question dans la liste, ou cherche un mot.</p></section>
+</main>
+<div id="modal"><div class="boite">
+  <div class="recherche">
+    <strong>Chercher une image sur Wikimedia Commons</strong>
+    <input type="search" id="m-cherche" placeholder="Par exemple : Maison carrée Nîmes" />
+    <label><input type="checkbox" id="m-pd" checked /> domaine public seulement</label>
+    <button type="button" class="principal" id="m-go">Chercher</button>
+    <button type="button" id="m-fermer">Fermer</button>
+  </div>
+  <div id="m-etat" style="font-size:.85rem;color:#6f675d;margin-top:8px"></div>
+  <div id="grille"></div>
+</div></div>
+<input type="file" id="fichier-image" accept="image/*" hidden />
+<iframe id="coulisse" title="Application ouverte en coulisse" aria-hidden="true"></iframe>
+<script>
+'use strict';
+const VERSION_ATELIER = 'v1';
+const APPS = [
+  { id: 'gram', nom: 'MNEMOGRAM' }, { id: 'ortho', nom: 'MNEMORTHO' }, { id: 'textes', nom: 'MNEMOTEXTES' },
+  { id: 'maths', nom: 'MNEMOMATHS' }, { id: 'sciences', nom: 'MNEMOSCIENCES' }, { id: 'histogeo', nom: 'MNEMOHISTOGEO' },
+];
+const $ = (id) => document.getElementById(id);
+const net = (s) => String(s == null ? '' : s).replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const egal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+/* les séries dans l'ordre des classes : CE, CM, 6e – 5e, 4e – 3e, puis le reste */
+const rangNiveau = (n) => { const i = ['CE1', 'CM1', '6e', '4e'].findIndex((k) => String(n).startsWith(k)); return i < 0 ? 9 : i; };
+const ordreSeries = (a, b) => rangNiveau(a) - rangNiveau(b) || a.localeCompare(b, 'fr', { numeric: true });
+$('version').textContent = VERSION_ATELIER;
+
+/* ------------------------------------------------------------
+   LE DOSSIER MNEMEDUCATION (choisi une fois, gardé dans le navigateur, comme l'atelier de Mnemart)
+   ------------------------------------------------------------ */
+let racine = null;   /* le dossier MNEMEDUCATION */
+const idb = () => new Promise((ok, ko) => { const r = indexedDB.open('mnemo-atelier-questions', 1); r.onupgradeneeded = () => r.result.createObjectStore('h'); r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error); });
+async function garde(k, v) { const db = await idb(); return new Promise((ok) => { const t = db.transaction('h', 'readwrite'); t.objectStore('h').put(v, k); t.oncomplete = ok; }); }
+async function reprend(k) { const db = await idb(); return new Promise((ok) => { const t = db.transaction('h').objectStore('h').get(k); t.onsuccess = () => ok(t.result); t.onerror = () => ok(null); }); }
+function montreDossier() {
+  $('dossier').textContent = racine ? `Dossier : ${racine.name} ✓` : 'Aucun dossier choisi : on peut regarder, pas enregistrer.';
+  $('choisir').textContent = racine ? '📁 Changer de dossier' : '📁 Choisir le dossier MNEMEDUCATION';
+}
+async function verifieDossier(h) {
+  try { await h.getDirectoryHandle('histogeo'); return true; } catch (e) {}
+  try { await h.getDirectoryHandle('textes'); return true; } catch (e) {}
+  return false;
+}
+$('choisir').addEventListener('click', async () => {
+  if (!window.showDirectoryPicker) { alert('Ce navigateur ne permet pas d\'écrire dans un dossier. Ouvre l\'atelier dans Chrome ou Edge.'); return; }
+  try {
+    const h = await showDirectoryPicker({ id: 'mnemeducation', mode: 'readwrite' });
+    if (!(await verifieDossier(h))) { alert(`Le dossier « ${h.name} » ne contient pas les applications (histogeo, textes…). Choisis le dossier MNEMEDUCATION, celui que tu publies avec GitHub Desktop.`); return; }
+    racine = h; await garde('racine', h); montreDossier(); bandeau('');
+    if (app) await chargeCorrections();
+  } catch (e) { /* annulé */ }
+});
+async function retrouveDossier() {
+  const h = await reprend('racine');
+  if (!h) { montreDossier(); return; }
+  const p = await h.queryPermission({ mode: 'readwrite' });
+  if (p === 'granted') { racine = h; montreDossier(); return; }
+  montreDossier();
+  bandeau(`Le dossier <b>${esc(h.name)}</b> est connu, mais le navigateur redemande la permission. <button type="button" id="autorise" class="principal">Autoriser</button>`);
+  $('autorise').addEventListener('click', async () => {
+    if ((await h.requestPermission({ mode: 'readwrite' })) === 'granted') { racine = h; montreDossier(); bandeau(''); if (app) await chargeCorrections(); }
+  });
+}
+function bandeau(html) { $('bandeau').innerHTML = html; $('bandeau').style.display = html ? 'block' : 'none'; }
+async function dossierApp(creer = false) { return racine.getDirectoryHandle(app.id, { create: creer }); }
+async function lisFichier(dir, nom) { try { const f = await (await dir.getFileHandle(nom)).getFile(); return f; } catch (e) { return null; } }
+async function ecrisFichier(dir, nom, contenu) { const fh = await dir.getFileHandle(nom, { create: true }); const w = await fh.createWritable(); await w.write(contenu); await w.close(); }
+
+/* ------------------------------------------------------------
+   L'APPLICATION CHOISIE : sa liste de questions (inventaire) et ses corrections
+   ------------------------------------------------------------ */
+let app = null, inv = null, corr = null, choisie = null;
+$('apps').innerHTML = APPS.map((a) => `<button type="button" data-app="${a.id}">${a.nom}</button>`).join('');
+$('apps').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => ouvreApp(APPS.find((a) => a.id === b.dataset.app))));
+function videCorrections() { return { app: app.id, atelier: VERSION_ATELIER, maj: null, racines: [], modifs: {}, ajouts: [] }; }
+async function ouvreApp(a) {
+  app = a; inv = null; corr = null; choisie = null;
+  $('apps').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.app === a.id));
+  $('liste').innerHTML = `<p class="vide">J'ouvre ${a.nom} en coulisse et je lis ses questions…</p>`;
+  $('droite').innerHTML = '<p class="vide">Choisis une question dans la liste, ou cherche un mot.</p>';
+  const fr = $('coulisse');
+  fr.src = `../${a.id}/index.html?atelier=1&t=${Date.now()}`;
+  await new Promise((ok) => { fr.onload = ok; });
+  let essais = 0;
+  while (!(fr.contentWindow && fr.contentWindow.MNEMO_CORRECTIONS) && essais < 100) { await new Promise((r) => setTimeout(r, 200)); essais += 1; }
+  if (!fr.contentWindow.MNEMO_CORRECTIONS) { $('liste').innerHTML = `<p class="vide">${a.nom} ne répond pas. A-t-il bien été publié avec le fichier corrections.js ?</p>`; return; }
+  await new Promise((r) => setTimeout(r, 400));
+  inv = await fr.contentWindow.MNEMO_CORRECTIONS.inventaire();
+  inv.parCle = new Map(inv.questions.map((q) => [q.cle, q]));
+  inv.parConteneur = new Map(inv.conteneurs.map((c) => [c.id, c]));
+  await chargeCorrections();
+  $('serie').innerHTML = '<option value="">Toutes les séries</option>' + inv.conteneurs.slice().sort((x, y) => ordreSeries(x.nom, y.nom))
+    .map((c) => `<option value="${esc(c.id)}">${esc(c.nom)} (${c.n})</option>`).join('');
+  if (a.id === 'gram') bandeau('MNEMOGRAM : les textes des exercices se corrigent toujours avec ton atelier de textes (les fichiers Word). Ici, on trouve seulement les questions des diaporamas.');
+  else if (racine) bandeau('');
+  dessineListe();
+}
+async function chargeCorrections() {
+  let c = null;
+  if (racine) { try { const f = await lisFichier(await dossierApp(), 'corrections.json'); if (f) c = JSON.parse(await f.text()); } catch (e) { console.warn(e); } }
+  if (!c) { try { const r = await fetch(`../${app.id}/corrections.json`, { cache: 'no-store' }); if (r.ok) c = await r.json(); } catch (e) {} }
+  corr = { ...videCorrections(), ...(c || {}) };
+  if (!racine) bandeau('Pour enregistrer tes changements, choisis d\'abord ton dossier <b>MNEMEDUCATION</b> (bouton en haut à droite). On ne le fait qu\'une fois.');
+  if (inv) dessineListe();
+}
+
+/* ce que l'élève verra : la question d'origine, plus les corrections */
+function actuelle(q) { const m = corr.modifs[q.cle] || {}; return { ...q.orig, ...m }; }
+const estModifiee = (q) => { const m = corr.modifs[q.cle]; return !!m && Object.keys(m).some((k) => k !== 'supprime'); };
+const estSupprimee = (q) => !!(corr.modifs[q.cle] && corr.modifs[q.cle].supprime);
+const aImage = (v) => !!(v.doc && v.doc[0]) || !!v.img;
+
+/* ------------------------------------------------------------
+   LA LISTE
+   ------------------------------------------------------------ */
+['cherche', 'serie', 'filtre'].forEach((id) => $(id).addEventListener('input', () => dessineListe()));
+function elements() {
+  /* les questions de l'application, et celles ajoutées dans l'atelier */
+  const L = inv.questions.map((q) => ({ type: 'q', q, v: actuelle(q), conteneur: q.conteneur }));
+  corr.ajouts.forEach((a) => L.push({ type: 'a', a, v: a, conteneur: JSON.stringify(a.conteneur) }));
+  return L;
+}
+function dessineListe() {
+  if (!inv || !corr) return;
+  const mot = net($('cherche').value).toLowerCase(), serie = $('serie').value, filtre = $('filtre').value;
+  const L = elements().filter((x) => {
+    if (serie && x.conteneur !== serie) return false;
+    const mod = x.type === 'q' && estModifiee(x.q), sup = x.type === 'q' && estSupprimee(x.q);
+    if (filtre === 'mod' && !mod) return false;
+    if (filtre === 'add' && x.type !== 'a') return false;
+    if (filtre === 'sup' && !sup) return false;
+    if (filtre === 'img' && !aImage(x.v)) return false;
+    if (filtre === 'sansimg' && aImage(x.v)) return false;
+    if (mot) { const t = [x.v.q, x.v.r, ...(x.v.f || []), x.v.e, x.v.titre, x.v.leg, x.v.doc && x.v.doc[1]].map(net).join(' ').toLowerCase(); if (!t.includes(mot)) return false; }
+    return true;
+  });
+  $('compte').textContent = `${L.length} question${L.length > 1 ? 's' : ''}${L.length > 300 ? ' (les 300 premières sont affichées : précise ta recherche)' : ''}`;
+  $('liste').innerHTML = L.slice(0, 300).map((x, i) => {
+    const t = x.v.forme === 'texte' || x.q?.forme === 'texte' ? `🖼 Image du texte : ${net(x.v.titre)}` : net(x.v.q).slice(0, 110);
+    const badges = (x.type === 'a' ? '<span class="badge b-add">ajoutée</span>' : '') + (x.type === 'q' && estModifiee(x.q) ? '<span class="badge b-mod">modifiée</span>' : '')
+      + (x.type === 'q' && estSupprimee(x.q) ? '<span class="badge b-sup">supprimée</span>' : '') + (aImage(x.v) ? '<span class="badge b-img">image</span>' : '');
+    const id = x.type === 'q' ? x.q.cle : x.a.id;
+    const nomSerie = (inv.parConteneur.get(x.conteneur) || {}).nom || '';
+    return `<div class="ligne${choisie && choisie.id === id ? ' on' : ''}" data-i="${i}"><span class="serie">${esc(nomSerie)}</span>${esc(t) || '<em>(sans énoncé)</em>'}${badges}</div>`;
+  }).join('') || '<p class="vide">Aucune question ne correspond.</p>';
+  $('liste').querySelectorAll('.ligne').forEach((d) => d.addEventListener('click', () => { const x = L[Number(d.dataset.i)]; ouvre(x); $('liste').querySelectorAll('.ligne').forEach((e) => e.classList.toggle('on', e === d)); }));
+}
+
+/* ------------------------------------------------------------
+   L'ÉDITEUR D'UNE QUESTION
+   ------------------------------------------------------------ */
+function ouvre(x) {
+  choisie = x.type === 'q' ? { type: 'q', id: x.q.cle, q: x.q } : { type: 'a', id: x.a.id, a: x.a };
+  dessineEditeur();
+}
+function valeurs() { return choisie.type === 'q' ? actuelle(choisie.q) : choisie.a; }
+function origine() { return choisie.type === 'q' ? choisie.q.orig : null; }
+function formeChoisie() { return choisie.type === 'q' ? choisie.q.forme : choisie.a.forme; }
+function dessineEditeur() {
+  const v = valeurs(), o = origine(), f = formeChoisie();
+  const cont = inv.parConteneur.get(choisie.type === 'q' ? choisie.q.conteneur : JSON.stringify(choisie.a.conteneur)) || { nom: '' };
+  const sup = choisie.type === 'q' && estSupprimee(choisie.q);
+  const ch = (k) => (o && !egal(v[k], o[k]) ? ' change' : '');
+  const imagesPossibles = (f === 'objet' && inv.images) || f === 'texte';
+  const nombre = (o && typeof o.r === 'number') || (choisie.type === 'a' && choisie.a.nombre);
+  let h = `<h2>${choisie.type === 'a' ? 'Question ajoutée' : f === 'texte' ? 'Image d\'un texte' : 'Question'}${sup ? ' <span class="badge b-sup">supprimée</span>' : ''}</h2><div class="serie-nom">Série : ${esc(cont.nom)}</div>`;
+  if (f === 'texte') {
+    h += `<p><strong>${esc(v.titre)}</strong></p>`;
+  } else {
+    h += `<label class="champ">Énoncé <small>(la question telle qu'elle s'écrit au tableau)</small></label>${outils('e-q')}<textarea id="e-q" class="${ch('q')}">${esc(v.q)}</textarea>
+      <label class="champ">Bonne réponse</label><input class="texte${ch('r')}" id="e-r" value="${esc(v.r)}" />
+      <label class="champ">Mauvaises réponses <small>${nombre ? '(une par ligne ; vide = l\'élève écrit le nombre au clavier)' : '(une par ligne)'}</small></label><textarea id="e-f" class="${ch('f')}" rows="3">${esc((v.f || []).join('\n'))}</textarea>
+      <label class="champ">Explication <small>(elle s'écrit au tableau après la réponse)</small></label>${outils('e-e')}<textarea id="e-e" class="${ch('e')}" rows="4">${esc(v.e)}</textarea>`;
+  }
+  if (imagesPossibles) {
+    const doc = f === 'texte' ? (v.img ? [v.img, v.leg] : null) : v.doc;
+    const docO = o ? (f === 'texte' ? [o.img, o.leg] : o.doc) : null;
+    h += `<label class="champ">Image${o && !egal(doc, docO) ? ' <span class="badge b-mod">changée</span>' : ''}</label>
+      <div class="apercu" id="apercu">${doc && doc[0] ? `<img id="apercu-img" alt="" /><div class="leg">${esc(net(doc[1] || ''))}</div><div style="font-size:.7rem;opacity:.6;margin-top:4px">${esc(doc[0])}</div>` : '<em style="opacity:.7">Pas d\'image</em>'}</div>
+      ${doc && doc[0] ? `<label class="champ">Légende de l'image</label><input class="texte" id="e-leg" value="${esc(doc[1] || '')}" />` : ''}
+      <div class="rangee"><button type="button" id="b-commons">🔍 Chercher une image sur Commons</button><button type="button" id="b-local">📁 Une image de mon ordinateur</button>${doc && doc[0] && f !== 'texte' ? '<button type="button" id="b-sansimg" class="danger">Retirer l\'image</button>' : ''}</div>`;
+  } else if (f === 'tuple') {
+    h += '<p style="font-size:.82rem;color:#6f675d;margin-top:12px">Ces questions-là (questions sur un texte) n\'ont pas d\'image à elles : l\'image est celle du texte, que l\'on change dans « Image du texte ». On peut les corriger ou les supprimer ; pour en ajouter une, demande-le-moi.</p>';
+  }
+  h += `<div class="rangee" style="margin-top:16px">`;
+  if (choisie.type === 'q') {
+    if (corr.modifs[choisie.q.cle] && !sup) h += '<button type="button" id="b-orig">↺ Revenir à l\'original</button>';
+    if (f !== 'texte') h += sup ? '<button type="button" id="b-retablir">Rétablir la question</button>' : '<button type="button" id="b-supprimer" class="danger">🗑 Supprimer la question</button>';
+  } else h += '<button type="button" id="b-supprimer-ajout" class="danger">🗑 Supprimer cette question ajoutée</button>';
+  if (f === 'objet') h += '<button type="button" id="b-ajout">＋ Ajouter une question dans cette série</button>';
+  h += '</div>';
+  if (o && corr.modifs[choisie.q.cle] && f !== 'texte') h += `<details class="original"><summary>Voir la question d'origine</summary><p><b>Énoncé :</b> ${esc(net(o.q))}<br><b>Bonne réponse :</b> ${esc(o.r)}<br><b>Mauvaises :</b> ${esc((o.f || []).join(' ; '))}<br><b>Explication :</b> ${esc(net(o.e))}${o.doc ? `<br><b>Image :</b> ${esc(o.doc[0])}` : ''}</p></details>`;
+  h += '<div id="etat"></div>';
+  $('droite').innerHTML = h;
+  if ($('apercu-img')) montreImage($('apercu-img'), f === 'texte' ? v.img : v.doc[0]);
+  const relie = (id, cle, conv) => { const el = $(id); if (el) el.addEventListener('input', () => change(cle, conv ? conv(el.value) : el.value)); };
+  relie('e-q', 'q'); relie('e-e', 'e');
+  relie('e-r', 'r', (t) => (nombre && t.trim() !== '' && !Number.isNaN(Number(t.replace(',', '.'))) ? Number(t.replace(',', '.')) : t));
+  relie('e-f', 'f', (t) => t.split('\n').map((s) => s.trim()).filter(Boolean));
+  if ($('e-leg')) $('e-leg').addEventListener('input', () => { const val = valeurs(); if (f === 'texte') change('leg', $('e-leg').value); else change('doc', [val.doc[0], $('e-leg').value]); });
+  document.querySelectorAll('.outils-texte button').forEach((b) => b.addEventListener('click', () => entoure(b.dataset.pour, b.dataset.balise)));
+  $('b-commons')?.addEventListener('click', () => ouvreCommons());
+  $('b-local')?.addEventListener('click', () => $('fichier-image').click());
+  $('b-sansimg')?.addEventListener('click', () => { change('doc', null); dessineEditeur(); });
+  $('b-orig')?.addEventListener('click', () => { if (confirm('Revenir à la question d\'origine ? Tes changements sur cette question seront effacés.')) { delete corr.modifs[choisie.q.cle]; enregistre(); dessineEditeur(); dessineListe(); } });
+  $('b-supprimer')?.addEventListener('click', () => { if (confirm('Supprimer cette question ? Elle ne sera plus posée dans l\'application (tu pourras la rétablir).')) { corr.modifs[choisie.q.cle] = { ...(corr.modifs[choisie.q.cle] || {}), supprime: true }; enregistre(); dessineEditeur(); dessineListe(); } });
+  $('b-retablir')?.addEventListener('click', () => { const m = corr.modifs[choisie.q.cle]; delete m.supprime; if (!Object.keys(m).length) delete corr.modifs[choisie.q.cle]; enregistre(); dessineEditeur(); dessineListe(); });
+  $('b-supprimer-ajout')?.addEventListener('click', () => { if (confirm('Supprimer cette question ajoutée ?')) { corr.ajouts = corr.ajouts.filter((a) => a !== choisie.a); choisie = null; enregistre(); $('droite').innerHTML = '<p class="vide">Question supprimée.</p>'; dessineListe(); } });
+  $('b-ajout')?.addEventListener('click', ajouteQuestion);
+}
+const outils = (id) => `<div class="outils-texte"><button type="button" data-pour="${id}" data-balise="strong" title="Mettre en gras le texte sélectionné"><b>G</b></button><button type="button" data-pour="${id}" data-balise="em" title="Mettre en italique le texte sélectionné"><i>I</i></button></div>`;
+function entoure(id, balise) {
+  const t = $(id), a = t.selectionStart, b = t.selectionEnd;
+  if (a === b) { alert('Sélectionne d\'abord les mots à mettre en forme.'); return; }
+  t.value = `${t.value.slice(0, a)}<${balise}>${t.value.slice(a, b)}</${balise}>${t.value.slice(b)}`;
+  t.dispatchEvent(new Event('input'));
+}
+function change(cle, val) {
+  if (choisie.type === 'a') { if (val === null) delete choisie.a[cle]; else choisie.a[cle] = val; enregistre(); dessineListeBientot(); return; }
+  const q = choisie.q, m = corr.modifs[q.cle] || {};
+  if (egal(val, q.orig[cle]) || (cle === 'doc' && !val && !q.orig.doc)) delete m[cle]; else m[cle] = val;
+  if (Object.keys(m).length) corr.modifs[q.cle] = m; else delete corr.modifs[q.cle];
+  document.querySelector(`#e-${cle}`)?.classList.toggle('change', cle in m);
+  enregistre(); dessineListeBientot();
+}
+let minuteurListe = null;
+function dessineListeBientot() { clearTimeout(minuteurListe); minuteurListe = setTimeout(dessineListe, 600); }
+function ajouteQuestion() {
+  const id = choisie.type === 'q' ? choisie.q.conteneur : JSON.stringify(choisie.a.conteneur);
+  const c = inv.parConteneur.get(id);
+  const voisine = inv.questions.find((q) => q.conteneur === id);
+  const a = { id: `a${Date.now().toString(36)}`, conteneur: c.conteneur, forme: c.forme, q: '', r: '', f: [], e: '', nombre: !!(voisine && typeof voisine.orig.r === 'number' && !(voisine.orig.f || []).length) };
+  corr.ajouts.push(a);
+  choisie = { type: 'a', id: a.id, a };
+  dessineEditeur(); dessineListe();
+  $('e-q').focus();
+}
+
+/* ------------------------------------------------------------
+   LES IMAGES
+   ------------------------------------------------------------ */
+const urlCommons = (f, l = 600) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(String(f).replace(/ /g, '_'))}?width=${l}`;
+const imagesLocales = new Map();
+async function montreImage(img, f) {
+  if (!/^images\//.test(f)) { img.src = urlCommons(f); return; }
+  if (imagesLocales.has(f)) { img.src = imagesLocales.get(f); return; }
+  if (racine) { try { const file = await lisFichier(await (await dossierApp()).getDirectoryHandle('images'), f.slice(7)); if (file) { const u = URL.createObjectURL(file); imagesLocales.set(f, u); img.src = u; return; } } catch (e) {} }
+  img.src = `../${app.id}/${f}`;
+}
+function poseImage(fichier, legende) {
+  const f = formeChoisie(), v = valeurs();
+  if (f === 'texte') { change('img', fichier); if (legende !== undefined) change('leg', legende); }
+  else change('doc', [fichier, (v.doc && v.doc[1]) || legende || '']);
+  dessineEditeur();
+}
+$('fichier-image').addEventListener('change', async (ev) => {
+  const file = ev.target.files[0]; ev.target.value = '';
+  if (!file) return;
+  if (!racine) { alert('Choisis d\'abord ton dossier MNEMEDUCATION (bouton en haut) : l\'image doit être copiée dans le dossier de l\'application.'); return; }
+  etat('Je prépare l\'image…');
+  try {
+    const blob = await reduis(file);
+    const base = file.name.replace(/\.[^.]+$/, '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'image';
+    const ext = blob.type === 'image/png' ? 'png' : 'jpg';
+    const dir = await (await dossierApp(true)).getDirectoryHandle('images', { create: true });
+    let nom = `${base}.${ext}`, k = 2;
+    while (await lisFichier(dir, nom)) nom = `${base}-${k++}.${ext}`;
+    await ecrisFichier(dir, nom, blob);
+    imagesLocales.set(`images/${nom}`, URL.createObjectURL(blob));
+    poseImage(`images/${nom}`, '');
+    etat(`Image copiée dans ${app.id}/images/${nom}. Écris sa légende.`);
+  } catch (e) { etat(`L'image n'a pas pu être copiée : ${e.message}`, true); }
+});
+/* une photo de 5 Mo est inutile à l'écran : on la réduit à 1600 pixels au plus, comme les images de Commons */
+async function reduis(file) {
+  const bmp = await createImageBitmap(file);
+  const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+  if (k === 1 && file.size < 900000 && /jpe?g|png/.test(file.type)) return file;
+  const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  return new Promise((ok) => c.toBlob(ok, file.type === 'image/png' ? 'image/png' : 'image/jpeg', 0.86));
+}
+function ouvreCommons() {
+  $('modal').style.display = 'flex';
+  const v = valeurs();
+  if (!$('m-cherche').value) $('m-cherche').value = net(v.titre || v.r || '').slice(0, 60);
+  $('m-cherche').focus(); $('m-cherche').select();
+}
+$('m-fermer').addEventListener('click', () => { $('modal').style.display = 'none'; });
+$('modal').addEventListener('click', (e) => { if (e.target === $('modal')) $('modal').style.display = 'none'; });
+$('m-cherche').addEventListener('keydown', (e) => { if (e.key === 'Enter') chercheCommons(); });
+$('m-go').addEventListener('click', chercheCommons);
+async function chercheCommons() {
+  const mot = $('m-cherche').value.trim();
+  if (!mot) return;
+  $('m-etat').textContent = 'Je cherche…'; $('grille').innerHTML = '';
+  const u = `https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=40&gsrsearch=${encodeURIComponent(`${mot} filetype:bitmap`)}&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=320&iiextmetadatafilter=LicenseShortName|ImageDescription|Artist|DateTimeOriginal`;
+  try {
+    const j = await (await fetch(u)).json();
+    let L = Object.values(j.query?.pages || {}).sort((a, b) => a.index - b.index).map((p) => {
+      const i = p.imageinfo?.[0] || {}, m = i.extmetadata || {};
+      return { titre: p.title.replace(/^File:/, ''), vignette: i.thumburl, lic: net(m.LicenseShortName?.value || '?'), desc: net(m.ImageDescription?.value || '').slice(0, 140), auteur: net(m.Artist?.value || '').slice(0, 50), date: net(m.DateTimeOriginal?.value || '').slice(0, 20) };
+    });
+    const libre = (l) => /public domain|domaine public|^pd|cc0|pdm/i.test(l);
+    if ($('m-pd').checked) L = L.filter((x) => libre(x.lic));
+    $('m-etat').textContent = L.length ? `${L.length} image${L.length > 1 ? 's' : ''} : clique sur celle qui convient.${$('m-pd').checked ? '' : ' (En orange : image libre, mais l\'auteur doit être cité ; le lien sous l\'image le fait.)'}` : 'Aucune image trouvée. Essaie d\'autres mots, ou en anglais.';
+    $('grille').innerHTML = L.map((x, k) => `<div class="vignette" data-k="${k}" title="${esc(x.desc)}"><img src="${esc(x.vignette || '')}" alt="" loading="lazy" />${esc(x.titre.slice(0, 80))}<br><span class="lic${libre(x.lic) ? '' : ' cc'}">${esc(x.lic)}</span>${x.auteur ? ` · ${esc(x.auteur)}` : ''}${x.date ? ` · ${esc(x.date)}` : ''}</div>`).join('');
+    $('grille').querySelectorAll('.vignette').forEach((d) => d.addEventListener('click', () => { const x = L[Number(d.dataset.k)]; $('modal').style.display = 'none'; poseImage(x.titre, ''); etat('Image choisie. Écris sa légende (ce que montre l\'image, l\'auteur, la date).'); $('e-leg')?.focus(); }));
+  } catch (e) { $('m-etat').textContent = `La recherche n'a pas marché : ${e.message}`; }
+}
+
+/* ------------------------------------------------------------
+   ENREGISTRER : corrections.json, puis la fiche Word de relecture
+   ------------------------------------------------------------ */
+let minuteurSauve = null, minuteurWord = null;
+function etat(t, erreur) { const e = $('etat'); if (!e) return; e.textContent = t; e.classList.toggle('erreur', !!erreur); }
+function enregistre() {
+  clearTimeout(minuteurSauve);
+  if (!racine) { etat('Pas encore enregistré : choisis d\'abord ton dossier MNEMEDUCATION (bouton en haut).', true); return; }
+  etat('…');
+  minuteurSauve = setTimeout(sauveMaintenant, 700);
+}
+async function sauveMaintenant() {
+  try {
+    /* les « racines » : les noms des données où se trouvent les questions, pour que l'application les retrouve vite */
+    corr.racines = inv.racines; corr.maj = new Date().toISOString(); corr.atelier = VERSION_ATELIER;
+    const ajouts = corr.ajouts.filter((a) => net(a.q) && String(a.r).trim() !== '');
+    const propre = { ...corr, ajouts: corr.ajouts };
+    await ecrisFichier(await dossierApp(true), 'corrections.json', JSON.stringify(propre, null, 1));
+    const h = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    etat(`Enregistré à ${h} dans ${app.id}/corrections.json${ajouts.length < corr.ajouts.length ? ' (une question ajoutée sans énoncé ou sans bonne réponse ne sera pas posée)' : ''}. Il restera à publier avec GitHub Desktop.`);
+    clearTimeout(minuteurWord); minuteurWord = setTimeout(() => ficheWord().catch((e) => etat(`La fiche Word n'a pas pu être écrite : ${e.message}`, true)), 2500);
+  } catch (e) { etat(`Pas enregistré : ${e.message}`, true); }
+}
+
+/* la fiche Word : toutes les questions, rangées par série ; ce qui a changé est écrit en rouge (comme dans les fichiers Excel) */
+const xmlEsc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function runs(html, o = {}) {
+  /* <strong>, <b>, <em>, <i> deviennent du gras et de l'italique ; les autres balises disparaissent */
+  const morceaux = String(html == null ? '' : html).replace(/<br\s*\/?>/gi, ' ').replace(/&nbsp;/g, ' ').split(/(<\/?(?:strong|b|em|i)>)/i);
+  let gras = !!o.gras, ital = false; let x = '';
+  for (const m of morceaux) {
+    if (/^<(strong|b)>$/i.test(m)) gras = true; else if (/^<\/(strong|b)>$/i.test(m)) gras = !!o.gras;
+    else if (/^<(em|i)>$/i.test(m)) ital = true; else if (/^<\/(em|i)>$/i.test(m)) ital = false;
+    else { const t = m.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#0?39;|&apos;/g, "'").replace(/&quot;/g, '"'); if (t) x += `<w:r><w:rPr>${gras ? '<w:b/>' : ''}${ital ? '<w:i/>' : ''}${o.rouge ? '<w:color w:val="C00000"/>' : ''}${o.gris ? '<w:color w:val="7F7F7F"/>' : ''}${o.barre ? '<w:strike/>' : ''}<w:sz w:val="${o.taille || 22}"/></w:rPr><w:t xml:space="preserve">${xmlEsc(t)}</w:t></w:r>`; }
+  }
+  return x;
+}
+const para = (contenu, o = {}) => `<w:p><w:pPr>${o.titre ? `<w:pStyle w:val="${o.titre}"/>` : ''}<w:spacing w:before="${o.avant || 0}" w:after="${o.apres ?? 60}"/>${o.retrait ? `<w:ind w:left="${o.retrait}"/>` : ''}</w:pPr>${contenu}</w:p>`;
+async function ficheWord() {
+  if (!racine || !window.JSZip) return;
+  const parSerie = new Map();
+  elements().forEach((x) => { if (!parSerie.has(x.conteneur)) parSerie.set(x.conteneur, []); parSerie.get(x.conteneur).push(x); });
+  const series = [...parSerie.entries()].map(([id, L]) => ({ nom: (inv.parConteneur.get(id) || { nom: id }).nom, L })).sort((a, b) => ordreSeries(a.nom, b.nom));
+  let corps = para(runs(`${app.nom} — les questions et les images`, { gras: true, taille: 36 }), { apres: 120 });
+  corps += para(runs(`Fiche faite par l'Atelier des questions ${VERSION_ATELIER}, le ${new Date().toLocaleString('fr-FR')}. En rouge : ce que tu as changé ou ajouté. Barré : les questions supprimées. Pour corriger, utilise l'atelier (mnemeducation.fr/atelier/) : cette fiche est refaite à chaque enregistrement.`, { gris: true, taille: 18 }), { apres: 240 });
+  for (const s of series) {
+    corps += para(runs(s.nom, { gras: true, taille: 26 }), { avant: 240, apres: 80 });
+    s.L.forEach((x, i) => {
+      const v = x.v, o = x.type === 'q' ? x.q.orig : null, rougeSi = (k) => x.type === 'a' || (o && !egal(v[k], o[k]));
+      const barre = x.type === 'q' && estSupprimee(x.q);
+      if ((x.type === 'q' ? x.q.forme : x.a.forme) === 'texte') {
+        corps += para(runs(`${i + 1}. Image du texte « ${net(v.titre)} » : `, { gras: true }) + runs(`${v.img} — ${net(v.leg)}`, { rouge: rougeSi('img') || rougeSi('leg') }), { apres: 100 });
+        return;
+      }
+      corps += para(runs(`${i + 1}. `, { gras: true, barre }) + runs(v.q, { rouge: rougeSi('q'), barre }) + (x.type === 'a' ? runs('  (ajoutée)', { rouge: true }) : '') + (barre ? runs('  (supprimée)', { rouge: true }) : ''), { apres: 20 });
+      corps += para(runs('Bonne réponse : ', { gras: true }) + runs(String(v.r), { rouge: rougeSi('r'), barre }), { retrait: 360, apres: 0 });
+      if ((v.f || []).length) corps += para(runs('Mauvaises réponses : ', { gras: true }) + runs(v.f.join(' ; '), { rouge: rougeSi('f'), barre }), { retrait: 360, apres: 0 });
+      if (v.e) corps += para(runs('Explication : ', { gras: true }) + runs(v.e, { rouge: rougeSi('e'), barre }), { retrait: 360, apres: 0 });
+      if (v.doc && v.doc[0]) corps += para(runs('Image : ', { gras: true }) + runs(`${v.doc[0]}${v.doc[1] ? ` — ${v.doc[1]}` : ''}`, { rouge: rougeSi('doc'), barre }), { retrait: 360, apres: 0 });
+      corps += para('', { apres: 80 });
+    });
+  }
+  const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${corps}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/><w:sz w:val="22"/><w:lang w:val="fr-FR"/></w:rPr></w:rPrDefault></w:docDefaults></w:styles>';
+  const z = new JSZip();
+  z.file('[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>');
+  z.file('_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+  z.file('word/_rels/document.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>');
+  z.file('word/document.xml', docXml);
+  z.file('word/styles.xml', styles);
+  const blob = await z.generateAsync({ type: 'blob', compression: 'DEFLATE', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+  const fiches = await racine.getDirectoryHandle('fiches', { create: true });
+  await ecrisFichier(fiches, `${app.nom} — questions.docx`, blob);
+  /* le dossier « fiches » reste sur l'ordinateur : il n'est pas publié sur le site */
+  const gi = await lisFichier(racine, '.gitignore');
+  const txt = gi ? await gi.text() : '';
+  if (!/^fiches\/?\s*$/m.test(txt)) await ecrisFichier(racine, '.gitignore', `${txt}${txt && !txt.endsWith('\n') ? '\n' : ''}fiches/\n`);
+  const e = $('etat'); if (e && !e.classList.contains('erreur')) e.textContent += ` Fiche Word refaite : fiches/${app.nom} — questions.docx.`;
+}
+
+retrouveDossier();
+</script>
+</body>
+</html>

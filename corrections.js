@@ -1,0 +1,234 @@
+/* ============================================================
+   MNEMEDUCATION — corrections.js (v1, 15 déc. 2026)
+   Un seul fichier pour toutes les applications (MNEMOGRAM, MNEMORTHO, MNEMOTEXTES, MNEMOMATHS, MNEMOSCIENCES,
+   MNEMOHISTOGEO). Il est chargé par chaque application juste après son programme (app.js).
+
+   Pourquoi : Stéphane corrige les questions et les images dans l'« Atelier des questions » (mnemeducation.fr/atelier/),
+   sans toucher au programme. L'atelier écrit ses changements dans un petit fichier, corrections.json, rangé dans le
+   dossier de chaque application. Au démarrage, ce fichier-ci lit corrections.json et applique les changements :
+   - une question modifiée (énoncé, bonne réponse, mauvaises réponses, explication, image) ;
+   - une question supprimée ;
+   - une question ajoutée à une série.
+   Une question est reconnue par une « clé » calculée sur son texte d'origine (énoncé + bonne réponse) : si le programme
+   change de place la question, la correction la retrouve quand même.
+
+   Dans l'atelier, l'application est ouverte en coulisse avec « ?atelier=1 » : ce fichier n'applique alors rien,
+   et donne seulement à l'atelier la liste de toutes les questions (MNEMO_CORRECTIONS.inventaire()).
+   ============================================================ */
+(function () {
+  'use strict';
+  const ATELIER = /[?&]atelier=1\b/.test(location.search);
+  const ev = (n) => { try { return (0, eval)(n); } catch (e) { return undefined; } };
+  const net = (s) => String(s == null ? '' : s).replace(/<[^>]+>/g, '').replace(/&nbsp;|[  ]/g, ' ').replace(/\s+/g, ' ').trim();
+  const hache = (s) => { let h = 5381; for (const c of s) h = ((h * 33) ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
+
+  /* --- Reconnaître une question, sous ses différentes formes --- */
+  const estObjetQ = (o) => o && !Array.isArray(o) && typeof o.q === 'string' && (typeof o.r === 'string' || typeof o.r === 'number');
+  const estTuple = (a) => Array.isArray(a) && a.length >= 3 && a.length <= 6 && typeof a[0] === 'string' && (typeof a[1] === 'string' || typeof a[1] === 'number')
+    && Array.isArray(a[2]) && a[2].length > 0 && a[2].every((x) => typeof x === 'string' || typeof x === 'number');
+  const estTexteImage = (o) => o && !Array.isArray(o) && typeof o.img === 'string' && (typeof o.texte === 'string' || typeof o.titre === 'string');
+  const forme = (x) => (estObjetQ(x) ? 'objet' : estTuple(x) ? 'tuple' : estTexteImage(x) ? 'texte' : null);
+  /* La clé : l'énoncé et la bonne réponse d'origine ; pour une question sur un texte (MNEMOTEXTES), aussi le titre du texte,
+     car « Qui raconte cette histoire ? » revient dans beaucoup de textes. Calculée à la première rencontre, puis gardée. */
+  const CLES = new WeakMap();
+  function cleDe(x, ctx) {
+    if (CLES.has(x)) return CLES.get(x);
+    const f = forme(x), t = ctx ? `@${net(ctx)}` : '';
+    const c = f === 'objet' ? `q${hache(`${net(x.q)}|${x.r}${t}`)}` : f === 'tuple' ? `q${hache(`${net(x[0])}|${x[1]}${t}`)}` : `t${hache(`${net(x.titre)}|${x.img}`)}`;
+    CLES.set(x, c);
+    return c;
+  }
+  const lire = (x) => {
+    const f = forme(x);
+    if (f === 'objet') return { q: x.q, r: x.r, f: Array.isArray(x.f) ? x.f.slice() : [], e: x.e || '', doc: Array.isArray(x.doc) ? x.doc.slice() : null };
+    if (f === 'tuple') return { q: x[0], r: x[1], f: x[2].slice(), e: typeof x[3] === 'string' ? x[3] : '' };
+    return { titre: x.titre || '', img: x.img, leg: x.leg || '' };
+  };
+
+  /* --- Parcourir les données du programme à partir de quelques noms (QUIZ, B_ETATS, LECTURES…) --- */
+  /* chaque racine est parcourue pour elle-même : une question rangée à deux endroits (TEXTES et LECTURES) est trouvée aux deux */
+  function parcours(racines, visite) {
+    for (const nom of racines) {
+      const vu = new WeakSet();
+      const pile = [[ev(nom), [nom], null, 0, '']];
+      while (pile.length) {
+        const [v, chemin, parent, prof, ctx0] = pile.pop();
+        if (!v || typeof v !== 'object' || vu.has(v) || prof > 8) continue;
+        if (typeof Node !== 'undefined' && v instanceof Node) continue;
+        const proto = Object.getPrototypeOf(v);
+        if (proto !== Object.prototype && proto !== Array.prototype && proto !== null) continue;
+        vu.add(v);
+        const f = forme(v);
+        if (f && f !== 'texte') { visite(v, chemin, parent, ctx0); continue; }
+        if (f === 'texte') visite(v, chemin, parent, ctx0);
+        /* le contexte : le titre du texte auquel appartiennent les questions qu'on trouvera plus bas */
+        const ctx = !Array.isArray(v) && typeof v.titre === 'string' && (typeof v.texte === 'string' || Array.isArray(v.q)) ? v.titre : ctx0;
+        if (Array.isArray(v)) { for (let i = v.length - 1; i >= 0; i -= 1) pile.push([v[i], [...chemin, i], v, prof + 1, ctx]); }
+        else { const K = Object.keys(v); for (let i = K.length - 1; i >= 0; i -= 1) pile.push([v[K[i]], [...chemin, K[i]], v, prof + 1, ctx === ctx0 && K[i].length > 3 && !/^\d+$/.test(K[i]) ? K[i] : ctx]); }   /* une table rangée par titres ou par noms (« Le Horla » : […], chatbotte : […]) */
+      }
+    }
+  }
+  const resoudre = (chemin) => { let v = ev(chemin[0]); for (const k of chemin.slice(1)) { if (v == null) return undefined; v = v[k]; } return v; };
+
+  /* --- Les images : une image de Wikimedia Commons, ou une image du dossier « images » de l'application --- */
+  const urlImage = (f, l = 900) => (/^images\//.test(f) ? f : `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(String(f).replace(/ /g, '_'))}?width=${l}`);
+  const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  function figureDoc(doc) {
+    const [f, leg] = doc;
+    const credit = /^images\//.test(f) ? '' : ` <a class="hg-credit" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(String(f).replace(/ /g, '_'))}" target="_blank" rel="noopener">Wikimedia Commons</a>`;
+    return `<figure class="hg-doc"><img src="${urlImage(f)}" alt="${esc(net(leg))}" decoding="async" onerror="this.closest('figure').classList.add('hg-sans-image')" /><figcaption>${leg || ''}${credit}</figcaption></figure>`;
+  }
+  function ajouteStyle() {
+    if (document.getElementById('mnemo-corrections-style')) return;
+    const st = document.createElement('style');
+    st.id = 'mnemo-corrections-style';
+    st.textContent = `.hg-doc{margin:8px auto 2px;text-align:center}.hg-doc img{display:block;max-width:min(100%,620px);max-height:46vh;width:auto;height:auto;margin:0 auto;border-radius:6px;box-shadow:0 3px 10px rgba(0,0,0,.45)}
+.hg-doc figcaption{font-size:.82rem;color:rgba(244,241,230,.82);font-style:italic;margin-top:5px;line-height:1.3}.hg-doc .hg-credit{font-style:normal;font-size:.72rem;color:rgba(143,211,255,.85);text-decoration:underline;margin-left:4px;white-space:nowrap}
+.hg-doc.hg-sans-image img{display:none}@media (max-width:900px){.hg-doc img{max-height:34vh}}@media (max-width:700px){.hg-doc img{max-height:28vh}.hg-doc figcaption{font-size:.74rem}}`;
+    document.head.appendChild(st);
+  }
+  /* une image locale passée par un programme qui ne connaît que Commons (« Special:FilePath/images%2F… ») : on la remet sur le bon chemin */
+  function surveilleImagesLocales() {
+    const repare = (img) => { const m = /Special:FilePath\/images(?:%2F|\/)([^?#]+)/i.exec(img.getAttribute('src') || ''); if (m) { img.setAttribute('src', `images/${decodeURIComponent(m[1])}`); img.closest('figure')?.querySelector('.hg-credit')?.remove(); } };
+    document.querySelectorAll('img[src*="Special:FilePath/images"]').forEach(repare);
+    new MutationObserver((L) => L.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType !== 1) return; if (n.tagName === 'IMG') repare(n); else n.querySelectorAll?.('img[src*="Special:FilePath/images"]').forEach(repare); })))
+      .observe(document.body || document.documentElement, { childList: true, subtree: true });
+  }
+  /* les programmes qui ne savaient pas montrer une image sous une question : on leur apprend */
+  function brancheImages() {
+    ajouteStyle();
+    if (typeof depuisBanque === 'function' && !depuisBanque.__mnemo) {
+      const avant = depuisBanque;
+      const apres = function (x) { const q = avant.apply(this, arguments); if (x && Array.isArray(x.doc) && q && !String(q.figure || '').includes('hg-doc')) q.figure = figureDoc(x.doc); return q; };
+      apres.__mnemo = true;
+      try { depuisBanque = apres; } catch (e) { /* pas modifiable : tant pis, l'image ne s'affichera pas ici */ }
+    }
+    if (typeof questionsQuiz === 'function' && !questionsQuiz.__mnemo) {
+      const avant = questionsQuiz;
+      const apres = function (cle) {
+        const L = avant.apply(this, arguments);
+        const B = ((ev('QUIZ') || {})[cle] || []).filter((x) => x && Array.isArray(x.doc));
+        if (B.length && Array.isArray(L)) L.forEach((q) => {
+          const t = net(q.enonce).replace(/…/g, '');
+          const x = B.find((y) => t.includes(net(y.q).replace(/…/g, '').slice(0, 70)));
+          if (x && !String(q.figure || '').includes('hg-doc')) q.figure = figureDoc(x.doc);
+        });
+        return L;
+      };
+      apres.__mnemo = true;
+      try { questionsQuiz = apres; } catch (e) {}
+    }
+  }
+
+  /* --- Écrire une correction dans une question --- */
+  function ecrit(x, m) {
+    const f = forme(x);
+    if (f === 'objet') {
+      if ('q' in m) x.q = m.q; if ('r' in m) x.r = m.r; if ('f' in m) x.f = m.f.slice(); if ('e' in m) x.e = m.e;
+      if ('doc' in m) { if (m.doc) x.doc = m.doc.slice(); else delete x.doc; }
+    } else if (f === 'tuple') {
+      if ('q' in m) x[0] = m.q; if ('r' in m) x[1] = m.r; if ('f' in m) x[2] = m.f.slice(); if ('e' in m) x[3] = m.e;
+    } else if (f === 'texte') {
+      if ('img' in m) x.img = m.img; if ('leg' in m) x.leg = m.leg;
+    }
+  }
+  function nouvelleQuestion(a, formeVoulue) {
+    if (formeVoulue === 'tuple') return [a.q, a.r, (a.f || []).slice(), a.e || ''];
+    const o = { q: a.q, r: a.r, f: (a.f || []).slice(), e: a.e || '' };
+    if (a.doc) o.doc = a.doc.slice();
+    return o;
+  }
+  function applique(C) {
+    const modifs = C.modifs || {};
+    const asupprimer = [];
+    let n = 0;
+    const faits = new WeakSet();
+    if (Object.keys(modifs).length) parcours(C.racines || [], (x, chemin, parent, ctx) => {
+      const m = modifs[cleDe(x, ctx)];
+      if (!m) return;
+      if (m.supprime) { if (Array.isArray(parent)) asupprimer.push([parent, x]); return; }
+      if (faits.has(x)) return;
+      faits.add(x); ecrit(x, m); n += 1;
+    });
+    asupprimer.forEach(([p, x]) => { const i = p.indexOf(x); if (i >= 0) { p.splice(i, 1); n += 1; } });
+    (C.ajouts || []).forEach((a) => {
+      const B = resoudre(a.conteneur || []);
+      if (Array.isArray(B) && a.q && a.r !== undefined && a.r !== '') { B.push(nouvelleQuestion(a, a.forme)); n += 1; }
+    });
+    return n;
+  }
+
+  /* --- Pour l'atelier : la liste de toutes les questions de l'application --- */
+  async function sourcesDuProgramme() {
+    const ici = location.origin;
+    const srcs = [...document.scripts].map((s) => s.src).filter((s) => s && s.startsWith(ici) && !/corrections\.js/.test(s));
+    const textes = [];
+    for (const s of srcs) { try { textes.push(await (await fetch(s, { cache: 'no-store' })).text()); } catch (e) {} }
+    return textes.join('\n');
+  }
+  /* des noms lisibles pour les séries : « CE1 – CE2 · Solides et liquides » plutôt que « B_ETATS » */
+  function nomsLisibles(src) {
+    const parBanque = {}, gens = {};
+    for (const m of src.matchAll(/GEN(?:\.([\w$]+)|\[\s*['"]([^'"]+)['"]\s*\])\s*=\s*gen(?:Banque|Mixte)\(\s*([A-Za-z_$][\w$]*)\s*,\s*(['"])((?:\\.|(?!\4).)*)\4/g)) {
+      const gen = m[1] || m[2], banque = m[3], notion = m[5].replace(/\\(.)/g, '$1');
+      gens[gen] = banque; if (!parBanque[banque]) parBanque[banque] = notion;
+    }
+    const P = ev('PARCOURS'), CL = ev('CLASSES') || [], nomClasse = (id) => (CL.find((c) => c.id === id) || {}).nom || id;
+    const niveauBanque = {}, titreQuiz = {};
+    if (P) Object.values(P).flat().forEach((e) => {
+      if (!e || !e.classes) return;
+      if (e.gen && gens[e.gen] && !niveauBanque[gens[e.gen]]) niveauBanque[gens[e.gen]] = nomClasse(e.classes[0]);
+      if (e.quiz && !titreQuiz[e.quiz]) titreQuiz[e.quiz] = `${nomClasse(e.classes[0])} · ${e.titre}`;
+    });
+    return { parBanque, niveauBanque, titreQuiz };
+  }
+  async function inventaire() {
+    const src = await sourcesDuProgramme();
+    const noms = [...new Set([...src.matchAll(/^(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=/gm)].map((m) => m[1]))];
+    const N = nomsLisibles(src);
+    const series = typeof MNEMO_SERIES !== 'undefined' ? MNEMO_SERIES : (window.MNEMO_SERIES || null);
+    const questions = [], conteneurs = {}, racinesUtiles = new Set();
+    const nomConteneur = (arr, chemin) => {
+      if (series && arr && series.get && series.get(arr)) return series.get(arr);
+      const r = chemin[0];
+      if (r === 'QUIZ' && chemin.length === 2) return N.titreQuiz[chemin[1]] || `Quiz de cours › ${chemin[1]}`;
+      if (chemin.length === 1 && N.parBanque[r]) return `${N.niveauBanque[r] ? `${N.niveauBanque[r]} · ` : ''}${N.parBanque[r]}`;
+      /* un texte, un savant… : on cherche un titre ou un nom le long du chemin */
+      const etiquettes = [];
+      let v = ev(r);
+      for (const k of chemin.slice(1)) { if (v == null) break; v = v[k]; if (v && !Array.isArray(v) && typeof v === 'object') { const t = v.titre || v.nom || v.titreComplet; if (typeof t === 'string') etiquettes.push(net(t)); } }
+      const base = chemin.map((k, i) => (i === 0 && k === 'QUIZ' ? 'Quiz de cours' : typeof k === 'number' ? `n° ${k + 1}` : k)).join(' › ');
+      return etiquettes.length ? `${etiquettes.join(' › ')} (${base})` : base;
+    };
+    const dejaCle = new Set();
+    parcours(noms, (x, chemin, parent, ctx) => {
+      if (chemin.length < 2) return;   /* un objet isolé qui ressemble à une question, sans série : on l'ignore */
+      const f = forme(x), cle = cleDe(x, ctx);
+      racinesUtiles.add(chemin[0]);   /* toutes les racines où elle se trouve : la correction s'appliquera partout */
+      if (dejaCle.has(cle)) return;   /* la même question, rangée deux fois : on ne la montre qu'une fois */
+      dejaCle.add(cle);
+      const cont = Array.isArray(parent) ? chemin.slice(0, -1) : chemin, idc = JSON.stringify(cont);
+      if (!conteneurs[idc]) { let nom = nomConteneur(parent, cont); /* un nom encore brut (« NARRATEUR › chatbotte ») : on y ajoute le titre du texte, s'il n'y est pas */
+        if (ctx && /^[A-Z_0-9]+(?: › |$)/.test(nom) && !nom.endsWith(net(ctx))) nom = `${nom} › ${net(ctx)}`; conteneurs[idc] = { conteneur: cont, nom, forme: f, n: 0 }; }
+      conteneurs[idc].n += 1;
+      questions.push({ cle, forme: f, conteneur: idc, orig: lire(x) });
+    });
+    return {
+      app: location.pathname.split('/').filter(Boolean).slice(-2, -1)[0] || location.pathname.split('/').filter(Boolean)[0] || '',
+      titre: document.title,
+      racines: noms.filter((n) => racinesUtiles.has(n)),   /* dans l'ordre du programme : la clé d'une question se calcule toujours au même endroit */
+      images: typeof depuisBanque === 'function' || typeof questionsQuiz === 'function',
+      conteneurs: Object.values(conteneurs).map((c) => ({ ...c, id: JSON.stringify(c.conteneur) })),
+      questions,
+    };
+  }
+
+  window.MNEMO_CORRECTIONS = { inventaire, applique, figureDoc, urlImage, cle: (x) => CLES.get(x), version: 'v1' };
+  surveilleImagesLocales();
+  if (ATELIER) return;
+  brancheImages();
+  fetch('corrections.json', { cache: 'no-store' })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((C) => { if (C) { const n = applique(C); if (n) console.info(`MNEMEDUCATION : ${n} correction(s) de l'atelier appliquée(s).`); } })
+    .catch(() => {});
+})();
