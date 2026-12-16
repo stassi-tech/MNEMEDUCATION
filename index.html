@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <!-- MNEMÉDUCATION — portail v6 : la mosaïque des applications ; v6 (16 déc. 2026) : le moteur de recherche « Je cherche… » -->
+  <!-- MNEMÉDUCATION — portail v7 : la mosaïque des applications ; v7 : la carte du SUPER QUIZ ; v6 (16 déc. 2026) : le moteur de recherche « Je cherche… » -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MNEMÉDUCATION — Apprendre à travers la mémoire</title>
@@ -49,6 +49,8 @@
     .niveaux { margin:3px 0 0; font-family:Arial,sans-serif; font-size:.78rem; color:var(--accent); font-weight:700; }
     .aussi { margin:22px 0 10px; font-family:Arial,sans-serif; font-size:.74rem; font-weight:700; letter-spacing:.13em; color:var(--muted); }
     .grille.art { grid-template-columns:minmax(0, 330px); justify-content:center; margin-top:0; }
+    .grille.superquiz { grid-template-columns:1fr; margin-top:12px; }
+    .carte-sq { border:2px solid #22352b; background:linear-gradient(90deg,#fff 0,#fff 70%,#f3efe4 100%); }
     .fonctionnement { margin:22px 0 0; font-family:Arial,sans-serif; font-size:.9rem; line-height:1.5; color:var(--ink); }
     .fonctionnement summary { cursor:pointer; font-size:.74rem; font-weight:700; letter-spacing:.13em; color:var(--muted); }
     .fonctionnement h3 { margin:14px 0 4px; font-size:.95rem; color:var(--accent-dark); }
@@ -144,6 +146,14 @@
         <a class="carte" href="histogeo/">
           <img src="histogeo/icons/icon-192.png" alt="" />
           <span><span class="nom" style="display:block">MNEMOHISTOGEO</span><span class="sujet" style="display:block">L'histoire et la géographie à travers la mémoire</span><span class="niveaux" style="display:block">CE1 – 3e</span></span>
+        </a>
+      </div>
+
+      <!-- v7 (16 déc. 2026) : le SUPER QUIZ, toutes les matières mélangées, par niveau ou cumulatif -->
+      <div class="grille superquiz">
+        <a class="carte carte-sq" href="superquiz/">
+          <img src="superquiz/icone.svg" alt="" />
+          <span><span class="nom" style="display:block">SUPER QUIZ</span><span class="sujet" style="display:block">Toutes les matières mélangées, comme un grand jeu de culture générale</span><span class="niveaux" style="display:block">CE1 – 3e · un niveau ou plusieurs</span></span>
         </a>
       </div>
 

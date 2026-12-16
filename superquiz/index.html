@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <!-- SUPER QUIZ v1 (16 déc. 2026, idée de Stéphane) : un grand quiz de culture générale qui mélange les questions
+       de toutes les applications Mneméducation, par niveau ou en cumulant plusieurs niveaux. -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUPER QUIZ — Mneméducation</title>
+  <meta name="description" content="Le super quiz de Mneméducation : français, mathématiques, sciences, histoire, géographie, culture et arts, du CE1 à la 3e." />
+  <link rel="icon" href="icone.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#22352b" />
+  <link rel="stylesheet" href="style.css?v=1" />
+</head>
+<body>
+  <header class="bandeau">
+    <a class="retour" href="../" title="Retour au portail Mneméducation">← Mneméducation</a>
+    <span class="bandeau-titre">SUPER QUIZ</span>
+    <span class="version" id="version"></span>
+  </header>
+
+  <main>
+    <!-- L'ACCUEIL : les niveaux, puis le jeu -->
+    <section id="accueil" class="panneau">
+      <h1 class="marque">SUPER <span>QUIZ</span></h1>
+      <p class="sous-titre">Toutes les matières de Mneméducation dans un seul grand jeu</p>
+      <div class="roue-deco" id="roue-deco" aria-hidden="true"></div>
+
+      <h2 class="etape">1. Choisis ton niveau</h2>
+      <p class="aide">Un seul niveau, ou plusieurs pour un super quiz cumulatif.</p>
+      <div class="niveaux" id="niveaux"></div>
+
+      <h2 class="etape">2. Choisis ton jeu</h2>
+      <div class="jeux">
+        <button type="button" class="jeu" data-mode="defi">
+          <span class="jeu-ico">🏆</span><span class="jeu-nom">Le grand défi</span>
+          <span class="jeu-txt">La roue choisit la matière. Deux bonnes réponses dans une matière : tu gagnes sa part. Gagne les six parts !</span>
+        </button>
+        <button type="button" class="jeu" data-mode="rapide">
+          <span class="jeu-ico">⚡</span><span class="jeu-nom">Partie rapide</span>
+          <span class="jeu-txt">Vingt questions, toutes matières mélangées.</span>
+        </button>
+        <button type="button" class="jeu" data-mode="matiere">
+          <span class="jeu-ico">🎯</span><span class="jeu-nom">Une seule matière</span>
+          <span class="jeu-txt">Quinze questions dans la matière de ton choix.</span>
+        </button>
+      </div>
+      <div class="matieres hidden" id="matieres"></div>
+      <p class="compte" id="compte"></p>
+      <p class="records" id="records"></p>
+    </section>
+
+    <!-- LE JEU -->
+    <section id="jeu" class="panneau hidden">
+      <div class="haut-jeu">
+        <div class="camembert" id="camembert" aria-label="Les parts gagnées"></div>
+        <div class="info-jeu"><div id="progression"></div><div id="score"></div></div>
+        <button type="button" class="quitter" id="quitter">✕ Arrêter</button>
+      </div>
+      <div class="ardoise" id="ardoise">
+        <div class="cat" id="cat"></div>
+        <div class="question" id="question"></div>
+        <div class="figure" id="figure"></div>
+        <button type="button" class="ecouter" id="ecouter" title="Écouter la question">🔊 Écouter</button>
+      </div>
+      <div class="reponses" id="reponses"></div>
+      <div class="correction hidden" id="correction"></div>
+      <button type="button" class="suivant hidden" id="suivant">Question suivante →</button>
+    </section>
+
+    <!-- LA ROUE (grand défi) -->
+    <section id="roue-ecran" class="panneau hidden">
+      <div class="haut-jeu">
+        <div class="camembert" id="camembert2"></div>
+        <div class="info-jeu"><div id="progression2"></div></div>
+        <button type="button" class="quitter" id="quitter2">✕ Arrêter</button>
+      </div>
+      <div class="roue-zone"><div class="roue" id="roue"></div><div class="fleche">▼</div></div>
+      <p class="roue-msg" id="roue-msg"></p>
+      <button type="button" class="suivant" id="tourner">🎡 Faire tourner la roue</button>
+    </section>
+
+    <!-- LA FIN -->
+    <section id="fin" class="panneau hidden">
+      <h1 class="marque" id="fin-titre"></h1>
+      <p class="fin-msg" id="fin-msg"></p>
+      <div class="fin-stats" id="fin-stats"></div>
+      <div class="fin-boutons"><button type="button" class="suivant" id="rejouer">Rejouer</button><button type="button" class="secondaire" id="menu">Changer de jeu</button></div>
+    </section>
+  </main>
+
+  <script defer src="app.js?v=1"></script>
+</body>
+</html>
