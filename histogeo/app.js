@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v14';
+const APP_VERSION = 'v15';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -7005,6 +7005,432 @@ SAVANTS.push(...[
      "des caravelles"
     ],
     "e": "Ce sont des <strong>porte-conteneurs</strong>, symboles de la mondialisation."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ }
+]);
+/* ============================================================
+   16 déc. 2026 (Stéphane) : LES DIAPORAMAS DE TECHNOLOGIE, d'hier, d'aujourd'hui et de demain (cases violettes).
+   Une narratrice relie chaque invention à l'exercice d'avant et à celui d'après ; puis quatre questions.
+   ============================================================ */
+SAVANTS.push(...[
+ {
+  "niveau": "6e – 5e",
+  "nom": "L'imprimerie de Gutenberg",
+  "dates": "Hier · vers 1450",
+  "domaine": "Technologie",
+  "voix": "femme",
+  "sorte": "technologie",
+  "id": "te-imprimerie",
+  "partie": "histoire",
+  "apres": "65-europe16",
+  "titre": "Technologie : l'imprimerie de Gutenberg",
+  "retenir": "Vers 1450, à Mayence, Gutenberg invente l'imprimerie à caractères mobiles : les livres deviennent beaucoup plus nombreux et moins chers.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Presse_Gutenberg.jpg?width=1280",
+   "leg": "Une presse à imprimer de l'époque de Gutenberg (reconstitution)"
+  },
+  "texte": "Tu viens de voir comment l'Europe s'est transformée à la Renaissance. L'une des grandes causes de ce changement est une machine. Avant, chaque livre était copié à la main, lettre par lettre. Il fallait des mois pour un seul livre, et très peu de gens en possédaient. Vers 1450, à Mayence, en Allemagne, Johannes Gutenberg a une idée : fabriquer en métal des petites lettres séparées, les caractères mobiles. On les assemble pour former une page, on les encre, puis on presse une feuille de papier dessus avec une presse en bois, comme celle qui sert à écraser le raisin. Une fois la page imprimée, on démonte les lettres et on les réutilise pour la suivante. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Printer_in_1568-ce.png?width=1280 | Un atelier d'imprimerie au seizième siècle, gravure de Jost Amman | 5] En cinquante ans, les imprimeries se répandent dans toute l'Europe. Les idées circulent vite : les découvertes des savants, les récits des explorateurs, les débats religieux. C'est la première grande révolution de l'information. La deuxième, c'est Internet, que tu découvriras plus tard. Dans l'exercice suivant, tu vas étudier la carte du monde antique. [retour | 5]",
+  "questions": [
+   {
+    "q": "Qui a inventé l'imprimerie à caractères mobiles ?",
+    "r": "Gutenberg",
+    "f": [
+     "Léonard de Vinci",
+     "Christophe Colomb"
+    ],
+    "e": "C'est <strong>Gutenberg</strong>, vers 1450."
+   },
+   {
+    "q": "Comment copiait-on les livres avant l'imprimerie ?",
+    "r": "à la main",
+    "f": [
+     "avec une photocopieuse",
+     "avec un ordinateur"
+    ],
+    "e": "Chaque livre était <strong>copié à la main</strong>."
+   },
+   {
+    "q": "Que sont les caractères mobiles ?",
+    "r": "des petites lettres de métal séparées",
+    "f": [
+     "des livres qui bougent",
+     "des machines à vapeur"
+    ],
+    "e": "Ce sont <strong>des lettres de métal séparées</strong> qu'on assemble et réutilise."
+   },
+   {
+    "q": "Dans quelle ville Gutenberg a-t-il travaillé ?",
+    "r": "Mayence",
+    "f": [
+     "Paris",
+     "Rome"
+    ],
+    "e": "Gutenberg travaillait à <strong>Mayence</strong>, en Allemagne."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "La machine à vapeur",
+  "dates": "Hier · dix-huitième et dix-neuvième siècles",
+  "domaine": "Technologie",
+  "voix": "femme",
+  "sorte": "technologie",
+  "id": "te-vapeur",
+  "partie": "histoire",
+  "apres": "43-xix",
+  "titre": "Technologie : la machine à vapeur",
+  "retenir": "La machine à vapeur, améliorée par James Watt, fait tourner les usines, les trains et les bateaux : c'est le moteur de la révolution industrielle.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Maquina_vapor_Watt_ETSIIM.jpg?width=1280",
+   "leg": "Une machine à vapeur de type Watt, dans une école d'ingénieurs de Madrid"
+  },
+  "texte": "Tu viens d'étudier le dix-neuvième siècle, le siècle de la révolution industrielle. Son moteur, au sens propre, c'est la machine à vapeur. Le principe est simple : on brûle du charbon pour chauffer de l'eau. L'eau devient de la vapeur, qui pousse un piston. Le piston fait tourner une grande roue. Le Français Denis Papin avait déjà montré la force de la vapeur. Mais c'est l'Écossais James Watt qui, à partir de 1769, la rend beaucoup plus efficace et économe en charbon. Bientôt, les machines à vapeur font tourner les métiers à tisser des usines, pompent l'eau des mines, et font avancer les bateaux. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Stephenson_Rocket_at_the_National_Railway_Museum_York_Oct25_06.jpg?width=1280 | La Rocket de George Stephenson (1829), au musée du chemin de fer d'York | 5] En 1829, en Angleterre, la locomotive Rocket de George Stephenson atteint presque cinquante kilomètres à l'heure. Le chemin de fer va relier les villes, transporter le charbon, le blé et les voyageurs. Avec la vapeur naissent aussi de nouveaux métiers, de grandes villes ouvrières, et de nouvelles questions : les conditions de travail, la pollution des fumées. Dans l'exercice suivant, tu vas étudier la société française au dix-neuvième siècle. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quel combustible brûlait-on dans les machines à vapeur ?",
+    "r": "le charbon",
+    "f": [
+     "le pétrole",
+     "l'uranium"
+    ],
+    "e": "On brûlait du <strong>charbon</strong> pour chauffer l'eau."
+   },
+   {
+    "q": "Quel ingénieur a rendu la machine à vapeur beaucoup plus efficace ?",
+    "r": "James Watt",
+    "f": [
+     "Thomas Edison",
+     "Gutenberg"
+    ],
+    "e": "C'est <strong>James Watt</strong>, à partir de 1769."
+   },
+   {
+    "q": "Comment s'appelait la célèbre locomotive de Stephenson ?",
+    "r": "la Rocket",
+    "f": [
+     "le Concorde",
+     "la Joconde"
+    ],
+    "e": "C'était la <strong>Rocket</strong>, en 1829."
+   },
+   {
+    "q": "De quelle grande transformation la machine à vapeur est-elle le moteur ?",
+    "r": "la révolution industrielle",
+    "f": [
+     "la Renaissance",
+     "la Préhistoire"
+    ],
+    "e": "Elle est le moteur de la <strong>révolution industrielle</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "L'automobile et l'avion",
+  "dates": "Hier · 1886 et 1903",
+  "domaine": "Technologie",
+  "voix": "femme",
+  "sorte": "technologie",
+  "id": "te-auto-avion",
+  "partie": "geo",
+  "apres": "cm-deplacer",
+  "titre": "Technologie : l'automobile et l'avion",
+  "retenir": "En 1886, Carl Benz construit la première automobile à essence ; en 1903, les frères Wright font voler le premier avion ; avec Ford, la voiture devient populaire.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Benz_Patent_Motorwagen_1886.jpg?width=1280",
+   "leg": "La première automobile de Carl Benz, en 1886"
+  },
+  "texte": "Tu viens de voir comment on se déplace aujourd'hui. Il y a à peine plus d'un siècle, on se déplaçait encore surtout à pied, à cheval ou en train. En 1886, en Allemagne, Carl Benz construit une voiture à trois roues, avec un petit moteur à essence. C'est la première automobile. Elle roule à seize kilomètres à l'heure. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Model_T_Assembly_Line_Diorama%2C_wide.jpg?width=1280 | Maquette d'une chaîne de montage de la Ford T | 5] Aux États-Unis, Henry Ford invente une nouvelle façon de fabriquer : la chaîne de montage. Chaque ouvrier fait toujours le même geste, et la voiture avance devant lui. La Ford T devient si bon marché que des millions de familles peuvent l'acheter. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Wright_1903_Flyer_9464.jpg?width=1280 | Le Flyer des frères Wright, au musée national de l'air et de l'espace, à Washington | enchaîné 10] Le dix-sept décembre 1903, les frères Wright font voler leur Flyer pendant douze secondes : c'est le premier vol d'un avion à moteur. Six ans plus tard, le Français Louis Blériot traverse la Manche en avion. Aujourd'hui, voitures et avions transportent des milliards de personnes, mais ils consomment beaucoup de pétrole et rejettent du gaz carbonique. Les ingénieurs cherchent d'autres solutions. Juste après, un autre diaporama te montrera les transports d'aujourd'hui et de demain. [retour | 5]",
+  "questions": [
+   {
+    "q": "Qui a construit la première automobile à essence ?",
+    "r": "Carl Benz",
+    "f": [
+     "Henry Ford",
+     "Louis Blériot"
+    ],
+    "e": "C'est <strong>Carl Benz</strong>, en 1886."
+   },
+   {
+    "q": "Qu'a inventé Henry Ford pour fabriquer les voitures ?",
+    "r": "la chaîne de montage",
+    "f": [
+     "le moteur à vapeur",
+     "le pneu"
+    ],
+    "e": "Ford a inventé <strong>la chaîne de montage</strong>."
+   },
+   {
+    "q": "Qui a fait voler le premier avion à moteur ?",
+    "r": "les frères Wright",
+    "f": [
+     "les frères Lumière",
+     "Gutenberg"
+    ],
+    "e": "Ce sont <strong>les frères Wright</strong>, en 1903."
+   },
+   {
+    "q": "Quel Français a traversé la Manche en avion ?",
+    "r": "Louis Blériot",
+    "f": [
+     "Jules Verne",
+     "Louis Pasteur"
+    ],
+    "e": "C'est <strong>Louis Blériot</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "L'ordinateur et Internet",
+  "dates": "Hier · depuis 1946",
+  "domaine": "Technologie",
+  "voix": "femme",
+  "sorte": "technologie",
+  "id": "te-ordinateur",
+  "partie": "geo",
+  "apres": "cm-internet",
+  "titre": "Technologie : l'ordinateur et Internet",
+  "retenir": "Les premiers ordinateurs remplissaient une salle ; aujourd'hui, un téléphone est un ordinateur relié au monde entier par Internet.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Apple_II_at_Mus%C3%A9e_Bolo.jpg?width=1280",
+   "leg": "Un ordinateur Apple II (1977), au musée Bolo de Lausanne"
+  },
+  "texte": "Tu viens de voir comment on communique dans le monde. Tout passe aujourd'hui par des ordinateurs reliés entre eux. Les premiers ordinateurs électroniques, vers 1946, remplissaient une salle entière et pesaient trente tonnes. Ils servaient à faire des calculs pour les savants et les armées. Peu à peu, grâce à de minuscules composants, les ordinateurs deviennent plus petits et moins chers. À la fin des années soixante-dix, on peut en avoir un chez soi, comme cet Apple II. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Minitel1.jpg?width=1280 | Le Minitel, le petit terminal français des années quatre-vingt | 5] En France, dès 1982, des millions de foyers ont reçu le Minitel : on pouvait y consulter l'annuaire, les horaires des trains, ou envoyer des messages. Puis Internet relie tous les ordinateurs du monde. En 1989, au CERN, près de Genève, le chercheur Tim Berners-Lee invente le Web, avec ses pages et ses liens. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Smartphone_display_screen.jpg?width=1280 | Un téléphone intelligent | enchaîné 10] Aujourd'hui, ton téléphone est un ordinateur bien plus puissant que ceux de 1946, et il tient dans la poche ! Dans l'exercice suivant, tu vas étudier l'organisation du territoire. [retour | 5]",
+  "questions": [
+   {
+    "q": "Combien pesaient les premiers ordinateurs ?",
+    "r": "environ trente tonnes",
+    "f": [
+     "un kilo",
+     "cent grammes"
+    ],
+    "e": "Ils pesaient <strong>environ trente tonnes</strong> et remplissaient une salle."
+   },
+   {
+    "q": "Quel terminal français permettait de consulter l'annuaire dans les années quatre-vingt ?",
+    "r": "le Minitel",
+    "f": [
+     "le télégraphe",
+     "la TSF"
+    ],
+    "e": "C'était le <strong>Minitel</strong>."
+   },
+   {
+    "q": "Où le Web a-t-il été inventé ?",
+    "r": "au CERN, près de Genève",
+    "f": [
+     "à Lyon",
+     "à Mayence"
+    ],
+    "e": "Le Web est né <strong>au CERN</strong>, en 1989."
+   },
+   {
+    "q": "Qu'est-ce qu'Internet ?",
+    "r": "un réseau qui relie les ordinateurs du monde",
+    "f": [
+     "un ordinateur géant",
+     "un jeu vidéo"
+    ],
+    "e": "Internet est <strong>un réseau qui relie les ordinateurs du monde entier</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Les villes intelligentes",
+  "dates": "Aujourd'hui et demain",
+  "domaine": "Technologie",
+  "voix": "femme",
+  "sorte": "technologie",
+  "id": "te-villes-intelligentes",
+  "partie": "geo",
+  "apres": "43-urbain",
+  "titre": "Technologie : les villes intelligentes",
+  "retenir": "Métros automatiques, capteurs, éclairage et chauffage économes : les villes utilisent la technologie pour mieux circuler et moins consommer.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Rame_MP14_Station_M%C3%A9tro_Ligne_14_Gare_Lyon_-_Paris_XII_%28FR75%29_-_2020-12-30_-_1.jpg?width=1280",
+   "leg": "Une rame de la ligne 14 du métro de Paris, entièrement automatique"
+  },
+  "texte": "Tu viens d'étudier l'urbanisation du monde. Avec des villes de plus en plus grandes, il faut transporter, chauffer et éclairer des millions de personnes. À Paris, la ligne 14 du métro roule sans conducteur depuis 1998. Un ordinateur central règle la vitesse et l'espacement des rames, et des portes vitrées protègent les quais. Les trains peuvent passer très souvent. Dans les villes dites intelligentes, des capteurs mesurent la circulation, la pollution de l'air, le remplissage des poubelles ou les places de parking libres. Les feux s'adaptent au trafic, les camions de ramassage ne vident que les poubelles pleines. L'éclairage des rues baisse quand il n'y a personne. Les bâtiments bien isolés produisent parfois plus d'énergie qu'ils n'en consomment, grâce à des panneaux solaires. Mais toutes ces données racontent la vie des habitants : il faut les protéger, et décider ensemble de leur usage. Dans l'exercice suivant, tu vas étudier les mobilités humaines à travers le monde.",
+  "questions": [
+   {
+    "q": "Quelle ligne de métro parisienne roule sans conducteur depuis 1998 ?",
+    "r": "la ligne 14",
+    "f": [
+     "la ligne 1 depuis 1900",
+     "aucune"
+    ],
+    "e": "C'est <strong>la ligne 14</strong>."
+   },
+   {
+    "q": "Que mesurent les capteurs d'une ville intelligente ?",
+    "r": "la circulation, la pollution, les places libres",
+    "f": [
+     "la taille des habitants",
+     "les rêves"
+    ],
+    "e": "Ils mesurent <strong>la circulation, la pollution, les places libres</strong>…"
+   },
+   {
+    "q": "Pourquoi l'éclairage des rues peut-il baisser la nuit ?",
+    "r": "pour économiser l'énergie quand il n'y a personne",
+    "f": [
+     "pour faire peur",
+     "pour voir les étoiles seulement"
+    ],
+    "e": "Pour <strong>économiser l'énergie quand il n'y a personne</strong>."
+   },
+   {
+    "q": "Pourquoi faut-il protéger les données d'une ville intelligente ?",
+    "r": "elles racontent la vie des habitants",
+    "f": [
+     "elles sont très lourdes",
+     "elles sont fausses"
+    ],
+    "e": "Elles <strong>racontent la vie des habitants</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Le travail de demain",
+  "dates": "Aujourd'hui et demain",
+  "domaine": "Technologie",
+  "voix": "femme",
+  "sorte": "technologie",
+  "id": "te-travail-demain",
+  "partie": "geo",
+  "apres": "43-mondialisation",
+  "titre": "Technologie : le travail de demain",
+  "retenir": "À chaque révolution technique, des métiers disparaissent et d'autres naissent ; avec les robots et l'intelligence artificielle, il faudra apprendre toute sa vie.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Roboterbasiertes_R%C3%BChrreibschwei%C3%9Fen.jpg?width=1280",
+   "leg": "Un robot de soudure dans un atelier moderne"
+  },
+  "texte": "Tu viens de voir comment la mondialisation transforme les espaces. Les technologies transforment aussi le travail. Ce n'est pas nouveau. Avec la machine à vapeur et les métiers à tisser mécaniques, beaucoup d'artisans ont perdu leur travail, et des millions d'ouvriers sont entrés dans les usines. Il y a un siècle, la moitié des Français étaient agriculteurs ; aujourd'hui, à peine plus d'un sur cinquante. Aujourd'hui, des robots soudent, trient et transportent. Des programmes d'intelligence artificielle traduisent, rédigent, aident à diagnostiquer. Des caisses automatiques remplacent des caissiers. Mais de nouveaux métiers apparaissent : technicien de maintenance des robots, installateur de panneaux solaires, spécialiste des données, réparateur de vélos électriques, et bien d'autres qu'on n'imagine pas encore. Les métiers où l'on s'occupe des autres, où l'on crée, où l'on invente, restent profondément humains. La clé, c'est d'apprendre toute sa vie : savoir lire, compter, comprendre le monde, et rester curieux. C'est justement ce que tu fais en reliant l'école à la culture. Dans l'exercice suivant, tu vas étudier l'aménagement du territoire français.",
+  "questions": [
+   {
+    "q": "Que se passe-t-il à chaque révolution technique ?",
+    "r": "des métiers disparaissent et d'autres naissent",
+    "f": [
+     "plus personne ne travaille",
+     "rien ne change"
+    ],
+    "e": "<strong>Des métiers disparaissent et d'autres naissent</strong>."
+   },
+   {
+    "q": "Quelle part des Français étaient agriculteurs il y a un siècle ?",
+    "r": "la moitié",
+    "f": [
+     "un sur cent",
+     "tous"
+    ],
+    "e": "Il y a un siècle, <strong>la moitié</strong> des Français étaient agriculteurs."
+   },
+   {
+    "q": "Lequel de ces métiers est un métier nouveau ?",
+    "r": "technicien de maintenance des robots",
+    "f": [
+     "forgeron",
+     "copiste de livres"
+    ],
+    "e": "<strong>Technicien de maintenance des robots</strong> est un métier récent."
+   },
+   {
+    "q": "Quelle est la clé pour s'adapter au travail de demain ?",
+    "r": "apprendre toute sa vie",
+    "f": [
+     "ne plus jamais apprendre",
+     "éviter les machines"
+    ],
+    "e": "La clé, c'est d'<strong>apprendre toute sa vie</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Les transports du futur",
+  "dates": "Aujourd'hui et demain",
+  "domaine": "Technologie",
+  "voix": "femme",
+  "sorte": "technologie",
+  "id": "te-transports-futur",
+  "partie": "geo",
+  "apres": "cm-deplacer",
+  "titre": "Technologie : les transports d'aujourd'hui et de demain",
+  "retenir": "Trains à hydrogène, métros automatiques, vélos et voitures électriques : on cherche à se déplacer en polluant moins.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Hydrogen_fuel_cell_iLint.jpg?width=1280",
+   "leg": "Un train à hydrogène, en Allemagne"
+  },
+  "texte": "Tu viens de voir comment on se déplace. Les transports rejettent beaucoup de gaz qui réchauffe la planète. Les ingénieurs cherchent d'autres solutions, et certaines existent déjà. Voici un train à hydrogène. Il circule en Allemagne depuis 2018. Il ne brûle pas de gazole : une pile à combustible mélange l'hydrogène de ses réservoirs avec l'oxygène de l'air pour faire de l'électricité. Par son tuyau d'échappement, il ne rejette que de la vapeur d'eau ! [image: https://commons.wikimedia.org/wiki/Special:FilePath/Rame_MP14_Station_M%C3%A9tro_Ligne_14_Gare_Lyon_-_Paris_XII_%28FR75%29_-_2020-12-30_-_2.jpg?width=1280 | Une rame automatique de la ligne 14 du métro de Paris | 5] Dans les villes, des métros roulent sans conducteur, commandés par ordinateur. Les vélos et les trottinettes électriques se multiplient, avec des pistes cyclables. Demain, de petits avions électriques serviront aux trajets courts, et des bateaux retrouveront l'énergie du vent avec des voiles modernes. Et parfois, le transport le plus moderne est aussi le plus ancien : marcher, pédaler, ou prendre le train ensemble plutôt que la voiture chacun. Dans l'exercice suivant, tu vas découvrir comment on communique dans le monde. [retour | 5]",
+  "questions": [
+   {
+    "q": "Que rejette le train à hydrogène ?",
+    "r": "de la vapeur d'eau",
+    "f": [
+     "de la fumée noire",
+     "du charbon"
+    ],
+    "e": "Il ne rejette que <strong>de la vapeur d'eau</strong>."
+   },
+   {
+    "q": "Dans quel pays circule le premier train à hydrogène ?",
+    "r": "l'Allemagne",
+    "f": [
+     "le Brésil",
+     "l'Australie"
+    ],
+    "e": "Il circule <strong>en Allemagne</strong> depuis 2018."
+   },
+   {
+    "q": "Qui commande un métro sans conducteur ?",
+    "r": "un ordinateur",
+    "f": [
+     "un cheval",
+     "les passagers"
+    ],
+    "e": "Il est commandé par <strong>un ordinateur</strong>."
+   },
+   {
+    "q": "Quel moyen de transport ne pollue pas du tout ?",
+    "r": "le vélo",
+    "f": [
+     "l'avion",
+     "le camion"
+    ],
+    "e": "Le <strong>vélo</strong>, comme la marche, ne pollue pas."
    }
   ],
   "cours": [

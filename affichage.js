@@ -1,5 +1,5 @@
 /* ============================================================
-   MNEMEDUCATION — affichage.js (v2, 16 déc. 2026 ; v2 : cinquième sorte, la technologie, en violet)
+   MNEMEDUCATION — affichage.js (v3, 16 déc. 2026 ; v2 : la technologie, en violet ; v3 : « Ton parcours » et quiz de culture selon le parcours choisi)
    Commun à toutes les applications. Deux choses, demandées par Stéphane :
    1. UN CODE COULEUR POUR LES PROLONGEMENTS, dans la liste des exercices :
         noir   = un personnage (savant, écrivain, personnage historique)
@@ -10,6 +10,8 @@
    2. LE CHOIX DE CE QUI APPARAÎT : au-dessus des listes, des cases à cocher. Celui qui ne veut que les exercices
       décoche tout ; celui qui veut les personnages mais pas les œuvres décoche « Œuvres d'art », etc.
       Le choix est gardé dans le navigateur et vaut pour toutes les applis Mneméducation.
+   3. (v3) LE QUIZ DE CULTURE SUIT LE PARCOURS : ses questions ne portent que sur les sortes affichées. Le joueur est
+      encouragé à garder le parcours complet : relier l'école à l'art, à la technologie, aux métiers, aux loisirs.
    Pourquoi un fichier à part : les six applis dessinent leurs listes de la même façon (cases « home-savant ») ;
    ce fichier les reconnaît après coup, sans toucher au programme de chaque appli.
    ============================================================ */
@@ -58,30 +60,81 @@
       if (t && s === 'loisir') t.innerHTML = t.innerHTML.replace('Prolongement', 'Loisir');
     });
     reglages();
+    try { filtreCulture(); } catch (e) {}
   }
   function applique() {
     const C = caches();
     SORTES.forEach((s) => document.body.classList.toggle(`cache-${s.id}`, C.includes(s.id)));
+    try { filtreCulture(); } catch (e) {}
   }
-  /* les cases à cocher, sous la note des onglets de niveau ; seulement les sortes présentes dans l'appli */
+  /* v3 : « Ton parcours » — les cases à cocher, sous la note des onglets de niveau, avec un message qui encourage le
+     parcours complet ; seulement les sortes présentes dans l'appli */
+  function presentesDansAppli() {
+    const PARCOURS = ev('PARCOURS') || {}, SAVANTS = ev('SAVANTS') || [];
+    const vues = new Set();
+    Object.values(PARCOURS).forEach((L) => (L || []).forEach((e) => {
+      if (e.savant) { const s = SAVANTS.find((x) => x.id === e.savant) || {}; vues.add(e.sorte || s.sorte || (s.oeuvre ? 'oeuvre' : ((TECHNO[APP] || []).includes(e.savant) ? 'technologie' : 'personnage'))); }
+      else if (e.prolongement) vues.add(e.sorte || ((TECHNO[APP] || []).includes(e.jeu) ? 'technologie' : /loisir|sport|jeu/i.test(e.genre || '') ? 'loisir' : /métier/i.test(`${e.titre} ${e.genre || ''}`) ? 'metier' : 'personnage'));
+    }));
+    return SORTES.filter((s) => vues.has(s.id));
+  }
+  function etat(presentes) {
+    const C = caches(), gardees = presentes.filter((s) => !C.includes(s.id));
+    if (gardees.length === presentes.length) return '<span class="mnemo-aff-etat complet">🌟 Parcours complet : c\'est celui que nous te conseillons. Les quiz de culture porteront sur tout ce que tu découvres.</span>';
+    if (!gardees.length) return '<span class="mnemo-aff-etat vide">Tu ne gardes que les exercices. C\'est un peu dommage : les personnages, les œuvres, les inventions rendent les leçons plus vivantes, et le quiz de culture disparaît. Tu peux tout remettre à tout moment.</span>';
+    return `<span class="mnemo-aff-etat perso">Parcours personnalisé : les quiz de culture porteront seulement sur ${gardees.map((s) => s.nom.toLowerCase()).join(', ')}. Ajoute ce que tu as laissé de côté quand tu veux !</span>`;
+  }
   function reglages() {
     const note = document.getElementById('home-classes-note');
     if (!note) return;
-    const presentes = SORTES.filter((s) => document.querySelector(`.home-savant[data-sorte="${s.id}"]`) || ((ev('SAVANTS') || []).some((x) => (s.id === 'oeuvre' ? x.oeuvre : s.id === 'personnage' ? !x.oeuvre : false))));
+    const presentes = presentesDansAppli();
     let z = document.getElementById('mnemo-affichage');
-    const sig = presentes.map((s) => s.id).join(',');
+    const sig = presentes.map((s) => s.id).join(',') + '|' + caches().join(',');
     if (z && z.dataset.sig === sig) return;
     if (!presentes.length) { if (z) z.remove(); return; }
     if (!z) { z = document.createElement('div'); z.id = 'mnemo-affichage'; note.insertAdjacentElement('afterend', z); }
     z.dataset.sig = sig;
     const C = caches();
-    z.innerHTML = `<span class="mnemo-aff-titre">Afficher entre les exercices :</span>${presentes.map((s) => `<label class="mnemo-aff sorte-${s.id}"><input type="checkbox" data-sorte-aff="${s.id}"${C.includes(s.id) ? '' : ' checked'} /> ${s.icone} ${s.nom}</label>`).join('')}`;
+    z.innerHTML = `<div class="mnemo-aff-tete"><strong>Ton parcours</strong> — Mneméducation te propose de relier ce que tu apprends à l'école à la culture : l'art, les grands personnages, la technologie, les métiers, les loisirs. Choisis ce qui apparaît entre les exercices :</div>
+      <div class="mnemo-aff-cases">${presentes.map((s) => `<label class="mnemo-aff sorte-${s.id}"><input type="checkbox" data-sorte-aff="${s.id}"${C.includes(s.id) ? '' : ' checked'} /> ${s.icone} ${s.nom}</label>`).join('')}
+      <button type="button" class="mnemo-aff-bouton" data-aff-tout="1">Tout afficher (conseillé)</button><button type="button" class="mnemo-aff-bouton discret" data-aff-tout="0">Seulement les exercices</button></div>
+      ${etat(presentes)}`;
+    const enregistre = (L) => { try { localStorage.setItem(CLE, JSON.stringify(L)); } catch (e) {} applique(); reglages(); };
     z.querySelectorAll('[data-sorte-aff]').forEach((i) => i.addEventListener('change', () => {
       const L = caches().filter((x) => x !== i.dataset.sorteAff);
       if (!i.checked) L.push(i.dataset.sorteAff);
-      try { localStorage.setItem(CLE, JSON.stringify(L)); } catch (e) {}
-      applique();
+      enregistre(L);
     }));
+    z.querySelectorAll('[data-aff-tout]').forEach((b) => b.addEventListener('click', () => enregistre(b.dataset.affTout === '1' ? [] : SORTES.map((s) => s.id))));
+  }
+  /* v3 : le quiz de culture ne garde que les questions des sortes affichées. On retrouve la sorte de chaque question
+     d'après le film (ou le prolongement) d'où elle vient ; le tableau du quiz est filtré sur place. */
+  const ORIG = {};
+  function filtreCulture() {
+    const QUIZ = ev('QUIZ'), PARCOURS = ev('PARCOURS'), SAVANTS = ev('SAVANTS') || [];
+    if (!QUIZ || !PARCOURS) return;
+    const plat = (t) => String(t || '').replace(/<[^>]+>/g, '').toLowerCase().trim();
+    const origine = [];
+    SAVANTS.forEach((s) => (s.questions || []).forEach((x) => origine.push([plat(x.q), s.sorte || (s.oeuvre ? 'oeuvre' : ((TECHNO[APP] || []).includes(s.id) ? 'technologie' : 'personnage'))])));
+    Object.values(PARCOURS).forEach((L) => (L || []).forEach((e) => {
+      if (!e.prolongement || !e.quizCulture || !QUIZ[e.quizCulture]) return;
+      const so = e.sorte || ((TECHNO[APP] || []).includes(e.jeu) ? 'technologie' : /loisir|sport|jeu/i.test(e.genre || '') ? 'loisir' : /métier/i.test(`${e.titre} ${e.genre || ''}`) ? 'metier' : 'personnage');
+      (ORIG[e.quizCulture] || QUIZ[e.quizCulture]).forEach((x) => origine.push([plat(x.q), so]));
+    }));
+    const sorteQ = (x) => { const t = plat(x.q); const o = origine.find(([q]) => q && t.includes(q)); return o ? o[1] : null; };
+    const C = caches();
+    Object.values(PARCOURS).forEach((L) => (L || []).forEach((e) => {
+      if (!e.culture || !e.quiz || !QUIZ[e.quiz]) return;
+      if (!ORIG[e.quiz]) { ORIG[e.quiz] = QUIZ[e.quiz].slice(); e.__n0 = e.n; }
+      const garde = ORIG[e.quiz].filter((x) => { const so = sorteQ(x); return !so || !C.includes(so); });
+      QUIZ[e.quiz].length = 0; garde.forEach((x) => QUIZ[e.quiz].push(x));
+      e.n = Math.min(e.__n0 || 12, garde.length);
+      e.__vide = !garde.length;
+    }));
+    document.querySelectorAll('[data-partie-ex][data-k]').forEach((b) => {
+      const e = (PARCOURS[b.dataset.partieEx] || [])[Number(b.dataset.k)];
+      if (e && e.culture) b.classList.toggle('mnemo-culture-vide', !!e.__vide);
+    });
   }
   function style() {
     const st = document.createElement('style');
@@ -92,14 +145,22 @@
 .home-savant.sorte-loisir { background:#d4701c !important; border-color:#ffb060 !important; }
 body.cache-personnage .home-savant.sorte-personnage, body.cache-oeuvre .home-savant.sorte-oeuvre,
 body.cache-metier .home-savant.sorte-metier, body.cache-technologie .home-savant.sorte-technologie, body.cache-loisir .home-savant.sorte-loisir { display:none !important; }
-#mnemo-affichage { display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center; margin:8px 0 4px; font-family:Arial,sans-serif; font-size:.88rem; }
+#mnemo-affichage { display:flex; gap:8px; margin:8px 0 4px; font-family:Arial,sans-serif; font-size:.88rem; }
 .mnemo-aff-titre { font-weight:bold; margin-right:2px; }
 .mnemo-aff { display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:16px; color:#fff; cursor:pointer; background:#17181b; border:1px solid #3a3326; user-select:none; }
 .mnemo-aff.sorte-oeuvre { background:#7d1c24; border-color:#c4505a; }
 .mnemo-aff.sorte-metier { background:#1b5c37; border-color:#4fb57a; }
 .mnemo-aff.sorte-technologie { background:#4e2a80; border-color:#a77be6; }
 .mnemo-aff.sorte-loisir { background:#d4701c; border-color:#ffb060; }
-.mnemo-aff input { margin:0; }`;
+.mnemo-aff input { margin:0; }
+#mnemo-affichage { flex-direction:column; align-items:stretch; padding:10px 12px; border:1px solid rgba(0,0,0,.15); border-radius:8px; background:rgba(255,255,255,.6); }
+.mnemo-aff-tete { line-height:1.35; }
+.mnemo-aff-cases { display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center; }
+.mnemo-aff-bouton { font:inherit; font-size:.82rem; padding:4px 10px; border-radius:16px; border:1px solid #7a5a2e; background:#f3e3c3; cursor:pointer; }
+.mnemo-aff-bouton.discret { background:transparent; border-color:#aaa; color:#555; }
+.mnemo-aff-etat { display:block; font-size:.85rem; line-height:1.35; }
+.mnemo-aff-etat.complet { color:#1d6b3a; } .mnemo-aff-etat.vide { color:#9a3a1a; } .mnemo-aff-etat.perso { color:#5a4a2a; }
+.mnemo-culture-vide { display:none !important; }`;
     document.head.appendChild(st);
   }
   function demarre() {
@@ -108,5 +169,5 @@ body.cache-metier .home-savant.sorte-metier, body.cache-technologie .home-savant
     new MutationObserver(() => { clearTimeout(t); t = setTimeout(marque, 30); }).observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarre); else demarre();
-  window.MNEMO_AFFICHAGE = { version: 'v2', sorteDe };
+  window.MNEMO_AFFICHAGE = { version: 'v3', sorteDe };
 })();

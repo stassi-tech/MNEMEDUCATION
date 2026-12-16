@@ -61,7 +61,7 @@
    v42 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v43 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v47';
+const APP_VERSION = 'v48';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -8025,6 +8025,912 @@ SAVANTS.push(...[
      "Edgar Degas"
     ],
     "e": "C'est <strong>Fragonard</strong>, en 1767."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ }
+]);
+/* ============================================================
+   16 déc. 2026 (Stéphane) : LES DIAPORAMAS DE TECHNOLOGIE, d'hier, d'aujourd'hui et de demain (cases violettes).
+   Une narratrice relie chaque invention à l'exercice d'avant et à celui d'après ; puis quatre questions.
+   ============================================================ */
+SAVANTS.push(...[
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Le métier à tisser Jacquard",
+  "dates": "Hier · 1801",
+  "domaine": "Technologie",
+  "voix": "femme",
+  "sorte": "technologie",
+  "id": "te-jacquard",
+  "partie": "technique",
+  "apres": "cm-algo",
+  "titre": "Technologie : le métier Jacquard, ancêtre du programme",
+  "retenir": "En 1801, à Lyon, Joseph Marie Jacquard invente un métier à tisser commandé par des cartes perforées : c'est l'ancêtre de la programmation.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/A_Jacquard_loom_showing_information_punchcards%2C_National_Museum_of_Scotland.jpg?width=1280",
+   "leg": "Un métier Jacquard et ses cartes perforées, au musée national d'Écosse"
+  },
+  "texte": "Tu viens d'écrire des algorithmes : une suite d'instructions qu'une machine suit pour faire une tâche. Cette idée est plus ancienne que les ordinateurs ! Au début du dix-neuvième siècle, à Lyon, la ville de la soie, les tisserands fabriquent des tissus à motifs. Pour chaque rang, un ouvrier doit soulever à la main, un par un, les bons cordonnets de soie. C'est long et fatigant. En 1801, Joseph Marie Jacquard invente un métier qui le fait tout seul. Le motif est inscrit sur une longue suite de cartes en carton percées de trous. Là où il y a un trou, une tige passe et soulève un cordonnet. Là où il n'y a pas de trou, le cordonnet reste en bas. Une carte, c'est un rang du tissu. Changer de cartes, c'est changer de motif, sans changer de machine. C'est exactement l'idée d'un programme : la même machine fait des choses différentes selon les instructions qu'on lui donne. Plus tard, le savant anglais Charles Babbage et Ada Lovelace ont imaginé une machine à calculer commandée par des cartes perforées. Et pendant longtemps, les premiers ordinateurs ont été programmés ainsi. Mais en 1831, les ouvriers de la soie de Lyon, les canuts, se sont révoltés : les machines et les bas salaires menaçaient leur vie. Les inventions changent aussi le travail des hommes. Dans l'exercice suivant, tu vas découvrir les mouvements de la Terre.",
+  "questions": [
+   {
+    "q": "Qu'est-ce qui commandait le métier à tisser Jacquard ?",
+    "r": "des cartes perforées",
+    "f": [
+     "un ordinateur",
+     "la voix"
+    ],
+    "e": "Le motif était inscrit sur des <strong>cartes perforées</strong>."
+   },
+   {
+    "q": "Dans quelle ville Jacquard a-t-il inventé son métier ?",
+    "r": "Lyon",
+    "f": [
+     "Paris",
+     "Londres"
+    ],
+    "e": "À <strong>Lyon</strong>, la ville de la soie."
+   },
+   {
+    "q": "Pourquoi dit-on que le métier Jacquard est l'ancêtre du programme ?",
+    "r": "la même machine suit des instructions différentes",
+    "f": [
+     "il est électrique",
+     "il a un écran"
+    ],
+    "e": "Comme un programme, <strong>la même machine suit des instructions différentes</strong>."
+   },
+   {
+    "q": "Comment s'appelaient les ouvriers de la soie de Lyon ?",
+    "r": "les canuts",
+    "f": [
+     "les poilus",
+     "les bourgeois"
+    ],
+    "e": "C'étaient les <strong>canuts</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "L'électricité, de la pile aux centrales",
+  "dates": "Hier · dix-neuvième siècle",
+  "domaine": "Technologie",
+  "voix": "femme",
+  "sorte": "technologie",
+  "id": "te-electricite",
+  "partie": "matiere",
+  "apres": "cm-energie",
+  "titre": "Technologie : l'électricité, de la pile aux centrales",
+  "retenir": "Volta invente la pile en 1800, Faraday comprend comment produire du courant en faisant tourner un aimant, Edison met au point une ampoule durable : l'électricité change la vie.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Volta_battery-MHS_373-IMG_3840-gradient.jpg?width=1280",
+   "leg": "Une pile de Volta, au musée d'histoire des sciences de Genève"
+  },
+  "texte": "Tu viens d'étudier les sources d'énergie. L'une d'elles est partout dans ta maison : l'électricité. En 1800, l'Italien Alessandro Volta empile des disques de cuivre et de zinc séparés par du carton mouillé d'eau salée. Il obtient un courant électrique continu. C'est la première pile. Quelques années plus tard, l'Anglais Michael Faraday découvre qu'en faisant tourner un aimant près d'une bobine de fil de cuivre, on fabrique du courant. C'est le principe de toutes les centrales électriques, et même des éoliennes. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Light_bulb_Edison_2.jpg?width=1280 | Le dessin de l'ampoule électrique déposé par Thomas Edison | 5] En 1879, l'Américain Thomas Edison met au point une ampoule qui éclaire pendant des heures. Les villes s'illuminent la nuit. Puis viennent les moteurs électriques, les tramways, le téléphone, et bien plus tard les ordinateurs. Aujourd'hui, presque tout ce qui nous entoure a besoin d'électricité. Il reste une grande question : comment produire toute cette électricité sans polluer la planète ? Dans l'exercice suivant, tu vas décrire des mouvements. [retour | 5]",
+  "questions": [
+   {
+    "q": "Qui a inventé la pile électrique ?",
+    "r": "Alessandro Volta",
+    "f": [
+     "Thomas Edison",
+     "James Watt"
+    ],
+    "e": "C'est <strong>Volta</strong>, en 1800."
+   },
+   {
+    "q": "Qui a mis au point une ampoule électrique durable ?",
+    "r": "Thomas Edison",
+    "f": [
+     "Michael Faraday",
+     "Gutenberg"
+    ],
+    "e": "C'est <strong>Thomas Edison</strong>, en 1879."
+   },
+   {
+    "q": "Que faut-il faire tourner près d'une bobine pour produire du courant ?",
+    "r": "un aimant",
+    "f": [
+     "une pile",
+     "une ampoule"
+    ],
+    "e": "Faraday a découvert qu'il faut faire tourner <strong>un aimant</strong>."
+   },
+   {
+    "q": "Quel principe utilisent les centrales électriques et les éoliennes ?",
+    "r": "un aimant qui tourne près d'une bobine",
+    "f": [
+     "une pile géante",
+     "des cartes perforées"
+    ],
+    "e": "Elles font tourner <strong>un aimant près d'une bobine</strong>, comme l'a découvert Faraday."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Le téléphone et la radio",
+  "dates": "Hier · 1876 et 1895",
+  "domaine": "Technologie",
+  "voix": "femme",
+  "sorte": "technologie",
+  "id": "te-telephone-radio",
+  "partie": "matiere",
+  "apres": "cm-signaux",
+  "titre": "Technologie : le téléphone et la radio",
+  "retenir": "Le téléphone de Graham Bell (1876) transporte la voix par un fil ; la radio de Marconi la transporte sans fil, par des ondes.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Vintage_telephone%2C_Telephone_Museum_of_New_Mexico.jpg?width=1280",
+   "leg": "Un téléphone mural ancien, au musée du téléphone du Nouveau-Mexique"
+  },
+  "texte": "Tu viens d'étudier les signaux et l'information. Comment envoyer sa voix très loin ? En 1876, aux États-Unis, Alexander Graham Bell fait breveter le téléphone. Une membrane transforme les vibrations de la voix en un courant électrique qui voyage dans un fil. À l'autre bout, une autre membrane retransforme le courant en son. Au début, il fallait passer par une opératrice, qui branchait les câbles à la main pour relier les deux personnes. Mais peut-on envoyer un message sans fil ? En 1895, le jeune Italien Guglielmo Marconi y parvient grâce aux ondes radio, invisibles, qui traversent l'air. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Zenith_cube_radio.jpg?width=1280 | Un poste de radio des années trente | 5] Bientôt, chaque famille a son poste de radio, qu'on appelait la TSF, la télégraphie sans fil. On y écoute les nouvelles, la musique, les matchs. Ton téléphone portable réunit les deux inventions : il transporte la voix, mais sans fil, avec des ondes, comme la radio. Dans l'exercice suivant, tu vas faire le point sur la matière, le mouvement et l'énergie. [retour | 5]",
+  "questions": [
+   {
+    "q": "Qui a fait breveter le téléphone en 1876 ?",
+    "r": "Alexander Graham Bell",
+    "f": [
+     "Guglielmo Marconi",
+     "Thomas Edison"
+    ],
+    "e": "C'est <strong>Graham Bell</strong>."
+   },
+   {
+    "q": "Qu'a permis l'invention de Marconi ?",
+    "r": "envoyer des messages sans fil",
+    "f": [
+     "imprimer des livres",
+     "voler dans les airs"
+    ],
+    "e": "Grâce aux ondes radio, on peut <strong>envoyer des messages sans fil</strong>."
+   },
+   {
+    "q": "Que veut dire TSF ?",
+    "r": "télégraphie sans fil",
+    "f": [
+     "train sans fumée",
+     "téléphone super fort"
+    ],
+    "e": "TSF veut dire <strong>télégraphie sans fil</strong> : c'est la radio."
+   },
+   {
+    "q": "Comment le téléphone portable transporte-t-il la voix ?",
+    "r": "par des ondes, sans fil",
+    "f": [
+     "par un long fil",
+     "par la poste"
+    ],
+    "e": "Il utilise <strong>des ondes, sans fil</strong>, comme la radio."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Les robots et l'automatisation",
+  "dates": "Aujourd'hui et demain",
+  "domaine": "Technologie",
+  "voix": "femme",
+  "sorte": "technologie",
+  "id": "te-robots-usines",
+  "partie": "technique",
+  "apres": "65-chaines",
+  "titre": "Technologie : les robots et l'automatisation",
+  "retenir": "Les robots industriels font les tâches répétitives, dures ou dangereuses ; ils transforment les usines, les entrepôts et les métiers.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Dortmund%2C_DASA%2C_Schwei%C3%9Frobotter.JPG?width=1280",
+   "leg": "Un robot soudeur, au musée du monde du travail de Dortmund"
+  },
+  "texte": "Tu viens d'étudier la chaîne d'énergie et la chaîne d'information : un objet capte une information, la traite, puis agit. Un robot fonctionne exactement ainsi. Le premier robot industriel a été installé en 1961 dans une usine de voitures, aux États-Unis. C'était un bras qui saisissait des pièces de métal brûlantes. Aujourd'hui, dans les usines automobiles, des centaines de bras robotisés soudent, peignent et assemblent les voitures, jour et nuit, avec une grande précision. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Ocado_warehouse_bots.jpg?width=1280 | Des robots qui préparent les commandes dans un entrepôt de livraison | 5] Dans les grands entrepôts, des robots roulent sur des grilles pour aller chercher les produits et préparer les commandes passées sur Internet. Les robots font les tâches répétitives, pénibles ou dangereuses. Mais ils remplacent aussi certains emplois. D'autres métiers apparaissent : il faut des personnes pour concevoir les robots, les programmer, les réparer et les surveiller. Demain, des robots travailleront aussi dans les champs, les hôpitaux et les maisons. Apprendre à les comprendre, c'est se préparer à ces nouveaux métiers. Dans l'exercice suivant, tu vas étudier les matériaux et les structures. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quel genre de tâches les robots font-ils surtout ?",
+    "r": "les tâches répétitives, pénibles ou dangereuses",
+    "f": [
+     "les tâches artistiques",
+     "aucune tâche"
+    ],
+    "e": "Ils font les tâches <strong>répétitives, pénibles ou dangereuses</strong>."
+   },
+   {
+    "q": "Dans quelle industrie a été installé le premier robot industriel ?",
+    "r": "l'automobile",
+    "f": [
+     "la boulangerie",
+     "la mode"
+    ],
+    "e": "C'était dans une usine de <strong>voitures</strong>, en 1961."
+   },
+   {
+    "q": "Quels nouveaux métiers les robots créent-ils ?",
+    "r": "les concevoir, les programmer et les réparer",
+    "f": [
+     "aucun métier",
+     "seulement des métiers de vendeurs"
+    ],
+    "e": "Il faut des gens pour <strong>les concevoir, les programmer et les réparer</strong>."
+   },
+   {
+    "q": "Comme un robot, un objet technique capte une information, la traite, puis…",
+    "r": "agit",
+    "f": [
+     "dort",
+     "disparaît"
+    ],
+    "e": "Il capte, traite, puis <strong>agit</strong> : c'est la chaîne d'information."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Les voitures sans conducteur",
+  "dates": "Aujourd'hui et demain",
+  "domaine": "Technologie",
+  "voix": "femme",
+  "sorte": "technologie",
+  "id": "te-voiture-autonome",
+  "partie": "technique",
+  "apres": "43-carte",
+  "titre": "Technologie : les voitures sans conducteur",
+  "retenir": "Une voiture autonome « voit » la route grâce à des caméras, des radars et un lidar ; un programme décide comment rouler. Des taxis sans conducteur circulent déjà dans quelques villes.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Waymo_self-driving_car_front_view.gk.jpg?width=1280",
+   "leg": "Une voiture sans conducteur d'essai, en Californie"
+  },
+  "texte": "Tu viens de programmer avec des variables, des événements et des capteurs. Une voiture sans conducteur, c'est cela, en très grand. Sur le toit et autour de la voiture, des capteurs observent tout, sans arrêt : des caméras pour lire les panneaux et les feux, des radars pour mesurer la distance et la vitesse des autres voitures. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Zoox_Toyota_Highlander_Test_Vehicle_-_Sensor_Closeup_-_San_Francisco%2C_May_2025_07.jpg?width=1280 | Les capteurs d'une voiture autonome d'essai : caméras et lidar | 5] Il y a aussi un lidar : il envoie des rayons laser tout autour et mesure le temps qu'ils mettent à revenir. Il dessine ainsi une carte en trois dimensions de la rue, avec les piétons et les vélos. Un ordinateur reçoit toutes ces informations. Plusieurs dizaines de fois par seconde, son programme décide : accélérer, freiner, tourner. Si un piéton traverse, l'événement déclenche le freinage. Aujourd'hui, des taxis sans conducteur transportent déjà des passagers dans quelques villes des États-Unis et de Chine. Mais il reste des questions difficiles : que faire par temps de neige ? Qui est responsable en cas d'accident ? Que deviendront les chauffeurs ? Ces choix ne sont pas seulement techniques : toute la société doit en décider. Dans l'exercice suivant, tu vas étudier les projets et le développement durable. [retour | 5]",
+  "questions": [
+   {
+    "q": "À quoi sert le lidar d'une voiture autonome ?",
+    "r": "à dessiner une carte en 3D autour de la voiture",
+    "f": [
+     "à faire de la musique",
+     "à recharger la batterie"
+    ],
+    "e": "Avec des rayons laser, il <strong>dessine une carte en trois dimensions</strong>."
+   },
+   {
+    "q": "Que fait le programme de la voiture quand un piéton traverse ?",
+    "r": "il déclenche le freinage",
+    "f": [
+     "il accélère",
+     "il klaxonne seulement"
+    ],
+    "e": "L'événement <strong>déclenche le freinage</strong>."
+   },
+   {
+    "q": "Quels capteurs lisent les panneaux et les feux ?",
+    "r": "les caméras",
+    "f": [
+     "les roues",
+     "les phares"
+    ],
+    "e": "Ce sont <strong>les caméras</strong>."
+   },
+   {
+    "q": "Où circulent déjà des taxis sans conducteur ?",
+    "r": "dans quelques villes des États-Unis et de Chine",
+    "f": [
+     "partout en France",
+     "nulle part"
+    ],
+    "e": "Dans <strong>quelques villes des États-Unis et de Chine</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "L'intelligence artificielle",
+  "dates": "Aujourd'hui et demain",
+  "domaine": "Technologie",
+  "voix": "femme",
+  "sorte": "technologie",
+  "id": "te-intelligence-artificielle",
+  "partie": "technique",
+  "apres": "43-simu",
+  "titre": "Technologie : l'intelligence artificielle",
+  "retenir": "Une intelligence artificielle est un programme qui apprend à partir d'exemples ; elle traduit, reconnaît des images, répond aux questions, mais peut se tromper : il faut toujours vérifier.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Simplified_neural_network_model_example.svg?width=1280",
+   "leg": "Schéma simplifié d'un réseau de neurones artificiels"
+  },
+  "texte": "Tu viens de découvrir la simulation numérique : un ordinateur calcule ce qui va se passer, en suivant des règles. Une intelligence artificielle va plus loin : elle apprend toute seule une partie de ses règles. Comment apprendre à un programme à reconnaître un chat sur une photo ? On ne lui explique pas ce qu'est une oreille ou une moustache. On lui montre des millions de photos, en lui disant à chaque fois : chat, ou pas chat. Le programme est fait de neurones artificiels, des petits calculs reliés entre eux comme sur ce schéma. À chaque erreur, il ajuste un peu ses calculs. Après des millions d'exemples, il reconnaît les chats sur des photos qu'il n'a jamais vues. Aujourd'hui, l'intelligence artificielle traduit des textes, reconnaît la voix, aide les médecins à lire des radiographies, et répond aux questions dans des conversations écrites. Mais elle peut se tromper, inventer des réponses fausses avec beaucoup d'assurance, ou reproduire les erreurs des exemples qu'on lui a donnés. Il faut toujours vérifier ses réponses et garder son esprit critique. Demain, elle sera dans de nombreux métiers. Ce qui comptera, c'est de savoir s'en servir intelligemment, et de décider ensemble de ce qu'on lui confie. Dans l'exercice suivant, tu vas étudier les variables, les événements et les capteurs.",
+  "questions": [
+   {
+    "q": "Comment une intelligence artificielle apprend-elle à reconnaître un chat ?",
+    "r": "avec des millions d'exemples",
+    "f": [
+     "en lisant un dictionnaire",
+     "en caressant un chat"
+    ],
+    "e": "Elle apprend <strong>à partir de millions d'exemples</strong>."
+   },
+   {
+    "q": "De quoi est fait un réseau de neurones artificiels ?",
+    "r": "de petits calculs reliés entre eux",
+    "f": [
+     "de vrais neurones",
+     "de câbles électriques seulement"
+    ],
+    "e": "Ce sont <strong>de petits calculs reliés entre eux</strong>."
+   },
+   {
+    "q": "Que faut-il toujours faire avec les réponses d'une intelligence artificielle ?",
+    "r": "les vérifier",
+    "f": [
+     "les croire sans réfléchir",
+     "les effacer"
+    ],
+    "e": "Elle peut se tromper : il faut <strong>toujours vérifier</strong>."
+   },
+   {
+    "q": "Que fait déjà l'intelligence artificielle aujourd'hui ?",
+    "r": "elle traduit des textes",
+    "f": [
+     "elle remplace le Soleil",
+     "elle fait pousser les plantes"
+    ],
+    "e": "Elle <strong>traduit des textes</strong>, reconnaît la voix et des images."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Les drones",
+  "dates": "Aujourd'hui et demain",
+  "domaine": "Technologie",
+  "voix": "femme",
+  "sorte": "technologie",
+  "id": "te-drones",
+  "partie": "technique",
+  "apres": "43-connecte",
+  "titre": "Technologie : les drones",
+  "retenir": "Un drone est un petit aéronef sans pilote à bord, guidé à distance ou par un programme ; il livre des médicaments, surveille les cultures, aide les secours.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Zipline_Drone_Launch.jpg?width=1280",
+   "leg": "Le lancement d'un drone de livraison de médicaments"
+  },
+  "texte": "Tu viens d'étudier les objets connectés. Le drone en est un : il capte des informations, communique par ondes et agit. Un drone est un petit aéronef sans pilote à bord. Il est guidé à distance, ou il suit tout seul un trajet programmé grâce au GPS. Depuis 2016, au Rwanda, en Afrique, des drones lancés par une catapulte livrent du sang et des médicaments aux hôpitaux éloignés. Ils évitent des heures de route sur des pistes difficiles. Le colis descend en parachute. Dans les champs, des drones survolent les cultures. Leurs caméras repèrent les plantes malades ou qui manquent d'eau. L'agriculteur ne traite alors que les zones qui en ont besoin. En montagne et en mer, ils aident les secours à retrouver plus vite les personnes perdues. Ils inspectent aussi les ponts, les lignes électriques et les éoliennes. Mais il faut des règles : un drone ne doit pas voler n'importe où, ni filmer les gens chez eux sans leur accord. Dans l'exercice suivant, tu vas découvrir la simulation numérique.",
+  "questions": [
+   {
+    "q": "Qu'est-ce qu'un drone ?",
+    "r": "un aéronef sans pilote à bord",
+    "f": [
+     "un sous-marin",
+     "un robot de cuisine"
+    ],
+    "e": "C'est <strong>un aéronef sans pilote à bord</strong>."
+   },
+   {
+    "q": "Que livrent des drones au Rwanda ?",
+    "r": "du sang et des médicaments",
+    "f": [
+     "des pizzas",
+     "des jouets"
+    ],
+    "e": "Ils livrent <strong>du sang et des médicaments</strong> aux hôpitaux éloignés."
+   },
+   {
+    "q": "Comment un drone suit-il tout seul son trajet ?",
+    "r": "grâce au GPS",
+    "f": [
+     "grâce à une boussole seulement",
+     "en suivant les oiseaux"
+    ],
+    "e": "Il suit son trajet <strong>grâce au GPS</strong>."
+   },
+   {
+    "q": "Que repèrent les drones au-dessus des champs ?",
+    "r": "les plantes malades ou qui manquent d'eau",
+    "f": [
+     "les trésors cachés",
+     "les nuages"
+    ],
+    "e": "Leurs caméras repèrent <strong>les plantes malades ou qui manquent d'eau</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "L'impression 3D",
+  "dates": "Aujourd'hui et demain",
+  "domaine": "Technologie",
+  "voix": "femme",
+  "sorte": "technologie",
+  "id": "te-impression-3d",
+  "partie": "technique",
+  "apres": "65-cdc",
+  "titre": "Technologie : l'impression 3D",
+  "retenir": "Une imprimante 3D fabrique un objet couche par couche à partir d'un dessin numérique ; elle sert à faire des prototypes, des prothèses et même des maisons.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/3D_Printing.jpg?width=1280",
+   "leg": "Une imprimante 3D en train de fabriquer un objet"
+  },
+  "texte": "Tu viens de voir comment on passe d'un cahier des charges à un prototype, le premier exemplaire d'un objet qu'on teste. L'imprimante 3D a changé la façon de fabriquer les prototypes. On dessine d'abord l'objet sur un ordinateur, en trois dimensions. Puis un logiciel le découpe en tranches très fines. L'imprimante fait fondre un fil de plastique et le dépose, comme un pistolet à colle très précis, tranche après tranche. Les couches se collent les unes sur les autres, et l'objet monte peu à peu. En quelques heures, on peut tenir dans sa main la pièce qu'on a imaginée le matin, la tester, la corriger, et en imprimer une nouvelle. Aujourd'hui, on imprime des pièces de machines, des prothèses de main adaptées à chaque enfant, des maquettes d'architectes. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Eco-sustainable_3D_printed_house_%22Tecla%22.jpg?width=1280 | Tecla, une maison imprimée en terre crue, en Italie | 5] On imprime même des maisons ! En Italie, la maison Tecla a été imprimée en terre crue, un matériau local et recyclable. Dans l'exercice suivant, tu vas programmer avec des boucles. [retour | 5]",
+  "questions": [
+   {
+    "q": "Comment une imprimante 3D fabrique-t-elle un objet ?",
+    "r": "couche par couche",
+    "f": [
+     "d'un seul coup",
+     "en le sculptant au couteau"
+    ],
+    "e": "Elle le fabrique <strong>couche par couche</strong>."
+   },
+   {
+    "q": "Qu'est-ce qu'un prototype ?",
+    "r": "le premier exemplaire d'un objet, qu'on teste",
+    "f": [
+     "un objet cassé",
+     "un robot"
+    ],
+    "e": "C'est <strong>le premier exemplaire, qu'on teste</strong> avant de fabriquer en série."
+   },
+   {
+    "q": "En quoi a été imprimée la maison Tecla ?",
+    "r": "en terre crue",
+    "f": [
+     "en chocolat",
+     "en verre"
+    ],
+    "e": "Elle a été imprimée <strong>en terre crue</strong>."
+   },
+   {
+    "q": "Que fait-on d'abord avant d'imprimer en 3D ?",
+    "r": "on dessine l'objet sur ordinateur",
+    "f": [
+     "on le peint",
+     "on l'achète"
+    ],
+    "e": "On <strong>dessine l'objet en trois dimensions sur ordinateur</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "L'énergie de demain",
+  "dates": "Aujourd'hui et demain",
+  "domaine": "Technologie",
+  "voix": "femme",
+  "sorte": "technologie",
+  "id": "te-energie-demain",
+  "partie": "matiere",
+  "apres": "43-energie",
+  "titre": "Technologie : l'énergie de demain",
+  "retenir": "Pour limiter le réchauffement climatique, on développe le solaire, l'éolien, les batteries et l'hydrogène, et l'on cherche à moins gaspiller l'énergie.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Field_of_Solar_Panels_near_Ogwell.jpg?width=1280",
+   "leg": "Un champ de panneaux solaires, en Angleterre"
+  },
+  "texte": "Tu viens d'étudier l'énergie et la puissance. Aujourd'hui, la plus grande partie de l'énergie du monde vient encore du pétrole, du charbon et du gaz. En brûlant, ils rejettent du gaz carbonique, qui réchauffe la planète. Les panneaux solaires transforment directement la lumière du Soleil en électricité. Leur prix a beaucoup baissé : on en voit sur les toits et dans de grands champs. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Middelgrunden_offshore_wind_farm_03.jpg?width=1280 | Les éoliennes en mer de Middelgrunden, au Danemark | 5] Les éoliennes, elles, transforment la force du vent. En mer, le vent souffle plus fort et plus régulièrement : on y installe des éoliennes géantes. Mais le Soleil ne brille pas la nuit et le vent ne souffle pas toujours. Il faut donc stocker l'énergie : dans des batteries, de plus en plus puissantes, ou sous forme d'hydrogène, qu'on peut fabriquer avec de l'électricité et retransformer plus tard. Des réseaux électriques intelligents ajusteront la production et la consommation, heure par heure. Et la meilleure énergie reste celle qu'on ne consomme pas : bien isoler les maisons, éteindre ce qui ne sert pas. Dans l'exercice suivant, tu vas faire le point sur toute la physique-chimie. [retour | 5]",
+  "questions": [
+   {
+    "q": "Que transforme un panneau solaire en électricité ?",
+    "r": "la lumière du Soleil",
+    "f": [
+     "le vent",
+     "le charbon"
+    ],
+    "e": "Il transforme <strong>la lumière du Soleil</strong>."
+   },
+   {
+    "q": "Pourquoi installe-t-on des éoliennes en mer ?",
+    "r": "le vent y est plus fort et plus régulier",
+    "f": [
+     "il y a moins de poissons",
+     "l'eau les fait tourner"
+    ],
+    "e": "En mer, <strong>le vent est plus fort et plus régulier</strong>."
+   },
+   {
+    "q": "Comment stocker l'électricité du soleil et du vent ?",
+    "r": "dans des batteries ou sous forme d'hydrogène",
+    "f": [
+     "dans des bouteilles d'eau",
+     "on ne peut pas"
+    ],
+    "e": "On la stocke <strong>dans des batteries ou sous forme d'hydrogène</strong>."
+   },
+   {
+    "q": "Quel gaz rejeté par le pétrole et le charbon réchauffe la planète ?",
+    "r": "le gaz carbonique",
+    "f": [
+     "l'oxygène",
+     "l'hélium"
+    ],
+    "e": "C'est <strong>le gaz carbonique</strong>, le dioxyde de carbone."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "La médecine de demain",
+  "dates": "Aujourd'hui et demain",
+  "domaine": "Technologie",
+  "voix": "femme",
+  "sorte": "technologie",
+  "id": "te-medecine-demain",
+  "partie": "vivant",
+  "apres": "43-immuno",
+  "titre": "Technologie : la médecine de demain",
+  "retenir": "Robots chirurgicaux guidés par le chirurgien, images de l'intérieur du corps, vaccins à ARN messager : la technologie transforme la médecine.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/2023-09_-_Robot_chirurgien_Da_Vinci_Xi_-_Centre_hospitalier_de_Vesoul_-_08.jpg?width=1280",
+   "leg": "Les bras d'un robot chirurgical, au centre hospitalier de Vesoul"
+  },
+  "texte": "Tu viens d'étudier les microbes et les défenses du corps. Pour aider le corps à se défendre et à guérir, la médecine utilise des technologies de plus en plus précises. Voici un robot chirurgical. Le chirurgien reste aux commandes : assis à une console, il regarde une image en relief de l'intérieur du corps et dirige les bras du robot. Les instruments passent par de petites ouvertures : le patient guérit plus vite. [image: https://commons.wikimedia.org/wiki/Special:FilePath/MRI-Philips.JPG?width=1280 | Un appareil d'imagerie par résonance magnétique, l'IRM | 5] L'IRM permet de voir l'intérieur du corps, le cerveau, les muscles, sans opérer et sans rayons dangereux, grâce à un aimant très puissant. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Vaccine_Vial_%28NIH_BioArt_536%29.png?width=1280 | Un flacon de vaccin | enchaîné 10] En 2020, pour lutter contre le Covid, on a utilisé pour la première fois à grande échelle des vaccins à ARN messager. Ils donnent au corps la recette pour fabriquer un petit morceau du virus, afin que ses défenses apprennent à le reconnaître. Demain, l'intelligence artificielle aidera à repérer plus tôt les maladies, et des prothèses commandées par les nerfs ou le cerveau rendront des gestes aux personnes amputées. Dans l'exercice suivant, tu vas étudier les grands enjeux de la planète. [retour | 5]",
+  "questions": [
+   {
+    "q": "Qui dirige les bras d'un robot chirurgical ?",
+    "r": "le chirurgien",
+    "f": [
+     "le robot tout seul",
+     "le patient"
+    ],
+    "e": "C'est <strong>le chirurgien</strong>, assis à une console."
+   },
+   {
+    "q": "Que permet de voir l'IRM ?",
+    "r": "l'intérieur du corps, sans opérer",
+    "f": [
+     "les étoiles",
+     "les microbes dans l'air"
+    ],
+    "e": "L'IRM montre <strong>l'intérieur du corps, sans opérer</strong>."
+   },
+   {
+    "q": "Contre quelle maladie a-t-on utilisé des vaccins à ARN messager en 2020 ?",
+    "r": "le Covid",
+    "f": [
+     "la rage",
+     "la variole"
+    ],
+    "e": "Contre <strong>le Covid</strong>."
+   },
+   {
+    "q": "À quoi sert un vaccin ?",
+    "r": "apprendre au corps à reconnaître un microbe",
+    "f": [
+     "tuer tous les microbes du corps",
+     "remplacer un organe"
+    ],
+    "e": "Un vaccin <strong>apprend aux défenses du corps à reconnaître le microbe</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "L'espace de demain",
+  "dates": "Aujourd'hui et demain",
+  "domaine": "Technologie",
+  "voix": "femme",
+  "sorte": "technologie",
+  "id": "te-espace-demain",
+  "partie": "technique",
+  "apres": "65-systsol",
+  "titre": "Technologie : l'espace de demain",
+  "retenir": "Des fusées réutilisables, des milliers de satellites, le retour vers la Lune et des projets pour Mars : la conquête spatiale change d'échelle.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Falcon_9_first_stage_landing_on_Droneship.jpg?width=1280",
+   "leg": "Le premier étage d'une fusée Falcon 9 se pose sur une barge, en mer"
+  },
+  "texte": "Tu viens d'étudier la place de la Terre dans le système solaire. Les humains ne se contentent plus de l'observer : ils y voyagent. Pendant longtemps, une fusée ne servait qu'une fois : après le lancement, elle tombait dans la mer. Aujourd'hui, certaines fusées reviennent se poser debout, sur la terre ou sur une barge en mer, comme sur cette image. On peut les réutiliser, et cela coûte bien moins cher. Grâce à elles, des milliers de satellites tournent autour de la Terre : pour la météo, le GPS, la télévision, Internet, ou pour surveiller le climat et les forêts. Les agences spatiales préparent le retour des humains sur la Lune, plus de cinquante ans après les premiers pas. Elles veulent y construire une base, pour s'entraîner avant un voyage beaucoup plus long : vers Mars. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Curiosity_rover_first_selfie_at_Rocknest_Sol_85_%2853095922486%29.jpg?width=1280 | Le robot Curiosity, sur Mars, photographié par lui-même | 5] Sur Mars, des robots roulent déjà depuis des années et étudient les roches. Un voyage humain durerait plus de six mois dans chaque sens. Mais l'espace pose aussi des problèmes : les débris de vieux satellites encombrent les orbites. Il faudra apprendre à les nettoyer. Dans l'exercice suivant, tu vas découvrir la dérive des continents. [retour | 5]",
+  "questions": [
+   {
+    "q": "Qu'est-ce qu'une fusée réutilisable ?",
+    "r": "une fusée qui revient se poser pour resservir",
+    "f": [
+     "une fusée en papier",
+     "une fusée qui ne décolle pas"
+    ],
+    "e": "Elle <strong>revient se poser et peut resservir</strong>."
+   },
+   {
+    "q": "À quoi servent les satellites ?",
+    "r": "la météo, le GPS, Internet",
+    "f": [
+     "à faire pleuvoir",
+     "à éclairer la nuit"
+    ],
+    "e": "Ils servent à <strong>la météo, au GPS, à Internet</strong>, à surveiller le climat."
+   },
+   {
+    "q": "Quelle planète est le prochain grand objectif des voyages humains ?",
+    "r": "Mars",
+    "f": [
+     "Vénus",
+     "Jupiter"
+    ],
+    "e": "Après la Lune, l'objectif est <strong>Mars</strong>."
+   },
+   {
+    "q": "Combien de temps durerait un voyage vers Mars ?",
+    "r": "plus de six mois dans chaque sens",
+    "f": [
+     "une journée",
+     "dix ans"
+    ],
+    "e": "Il durerait <strong>plus de six mois dans chaque sens</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Les robots de la maison",
+  "dates": "Aujourd'hui et demain",
+  "domaine": "Technologie",
+  "voix": "femme",
+  "sorte": "technologie",
+  "id": "te-robots-maison",
+  "partie": "technique",
+  "apres": "ce-objets",
+  "titre": "Technologie : les robots de la maison",
+  "retenir": "Aspirateurs robots, tondeuses robots, assistants qui répondent à la voix : des machines aident déjà à la maison grâce à leurs capteurs et à leur programme.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Roomba_original.jpg?width=1280",
+   "leg": "Un aspirateur robot"
+  },
+  "texte": "Tu viens de découvrir les objets et le numérique. Certains objets de la maison sont devenus de petits robots. L'aspirateur robot se promène tout seul dans les pièces. Des capteurs lui disent quand il touche un mur ou approche d'une marche d'escalier. Il change alors de direction. Quand sa batterie est presque vide, il retourne tout seul se recharger. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Husqvarna_Automower_308_with_track_marks_in_lawn.jpg?width=1280 | Une tondeuse robot sur une pelouse | 5] La tondeuse robot fait la même chose dans le jardin : elle coupe l'herbe un peu chaque jour, sans s'arrêter au bord d'un fil caché qui lui montre la limite. D'autres appareils répondent à la voix : on leur demande la météo, une chanson ou d'allumer la lumière. Ces robots ne pensent pas comme toi : ils suivent un programme écrit par des ingénieurs. Mais ils nous rendent service et nous laissent du temps pour autre chose. Demain, des robots aideront aussi les personnes âgées ou malades à rester chez elles. Dans l'exercice suivant, tu vas construire des circuits électriques. [retour | 5]",
+  "questions": [
+   {
+    "q": "Que fait l'aspirateur robot quand il touche un mur ?",
+    "r": "il change de direction",
+    "f": [
+     "il s'éteint pour toujours",
+     "il casse le mur"
+    ],
+    "e": "Grâce à ses capteurs, <strong>il change de direction</strong>."
+   },
+   {
+    "q": "Que fait l'aspirateur robot quand sa batterie est presque vide ?",
+    "r": "il retourne se recharger",
+    "f": [
+     "il appelle un ami",
+     "il s'arrête au milieu de la pièce"
+    ],
+    "e": "Il <strong>retourne tout seul se recharger</strong>."
+   },
+   {
+    "q": "Qui a écrit le programme que suit un robot ?",
+    "r": "des ingénieurs",
+    "f": [
+     "le robot lui-même",
+     "personne"
+    ],
+    "e": "Le programme a été écrit par <strong>des ingénieurs</strong>."
+   },
+   {
+    "q": "Comment la tondeuse robot connaît-elle la limite du jardin ?",
+    "r": "grâce à un fil caché",
+    "f": [
+     "elle regarde la carte",
+     "elle demande au chien"
+    ],
+    "e": "Un <strong>fil caché</strong> lui montre la limite."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "La voiture électrique",
+  "dates": "Aujourd'hui et demain",
+  "domaine": "Technologie",
+  "voix": "femme",
+  "sorte": "technologie",
+  "id": "te-voiture-electrique",
+  "partie": "technique",
+  "apres": "ce-circuit",
+  "titre": "Technologie : la voiture électrique",
+  "retenir": "Une voiture électrique a un moteur électrique et une grosse batterie qu'on recharge à une borne ; elle ne rejette pas de fumée en roulant.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Renault_Zoe_charging.jpg?width=1280",
+   "leg": "Une voiture électrique branchée à une borne de recharge"
+  },
+  "texte": "Tu viens de construire des circuits électriques, avec une pile, des câbles et une ampoule ou un moteur. Une voiture électrique, c'est un grand circuit électrique ! À la place du réservoir d'essence, elle a une grosse batterie, comme une pile géante. À la place du moteur à essence, un moteur électrique, qui fait tourner les roues. Pour recharger la batterie, on branche la voiture à une prise, à la maison, ou à une borne de recharge dans la rue ou sur l'autoroute. En roulant, la voiture électrique ne rejette pas de fumée et fait très peu de bruit. L'air des villes devient plus propre. Le savais-tu ? Les voitures électriques ne sont pas nouvelles. Il y a plus de cent ans, en France, une voiture électrique en forme d'obus, la Jamais contente, a été la première à dépasser cent kilomètres à l'heure ! Aujourd'hui, on en voit de plus en plus. Les ingénieurs cherchent à rendre les batteries plus légères, plus rapides à recharger et plus faciles à recycler. Dans l'exercice suivant, tu vas découvrir la sécurité à la maison.",
+  "questions": [
+   {
+    "q": "Qu'est-ce qui remplace le réservoir d'essence dans une voiture électrique ?",
+    "r": "une batterie",
+    "f": [
+     "un sac de charbon",
+     "une voile"
+    ],
+    "e": "C'est <strong>une grosse batterie</strong>."
+   },
+   {
+    "q": "Où recharge-t-on une voiture électrique ?",
+    "r": "à une prise ou à une borne",
+    "f": [
+     "à une fontaine",
+     "à la boulangerie"
+    ],
+    "e": "On la branche <strong>à une prise ou à une borne de recharge</strong>."
+   },
+   {
+    "q": "Que rejette une voiture électrique en roulant ?",
+    "r": "pas de fumée",
+    "f": [
+     "beaucoup de fumée noire",
+     "de la vapeur d'eau chaude"
+    ],
+    "e": "Elle ne rejette <strong>pas de fumée</strong> en roulant."
+   },
+   {
+    "q": "Comment s'appelait la voiture électrique qui a dépassé la première cent kilomètres à l'heure ?",
+    "r": "la Jamais contente",
+    "f": [
+     "la Ford T",
+     "la Rocket"
+    ],
+    "e": "C'était <strong>la Jamais contente</strong>, il y a plus de cent ans."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Les énergies propres",
+  "dates": "Aujourd'hui et demain",
+  "domaine": "Technologie",
+  "voix": "femme",
+  "sorte": "technologie",
+  "id": "te-energies-propres",
+  "partie": "technique",
+  "apres": "cm-climat",
+  "titre": "Technologie : les énergies propres",
+  "retenir": "Le soleil, le vent et l'eau permettent de produire de l'électricité sans brûler de pétrole ni de charbon ; ce sont des énergies renouvelables.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Barrow_Offshore_wind_turbines_NR.jpg?width=1280",
+   "leg": "Des éoliennes en mer, au large de l'Angleterre"
+  },
+  "texte": "Tu viens d'étudier les ressources de la planète et les risques naturels. Certaines ressources s'épuisent, comme le pétrole et le charbon. D'autres se renouvellent sans cesse. Le vent souffle chaque jour. Il fait tourner les pales des éoliennes, qui font tourner un aimant dans une bobine : cela produit de l'électricité. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Field_of_Solar_Panels_near_Ogwell.jpg?width=1280 | Des panneaux solaires dans un champ | 5] Le Soleil brille chaque jour. Les panneaux solaires transforment sa lumière en électricité, sur les toits ou dans de grands champs. L'eau des rivières, retenue par des barrages, fait tourner des turbines depuis plus d'un siècle. Ces énergies sont dites renouvelables, ou propres, car elles ne rejettent pas de fumée qui réchauffe la planète. Mais il faut les installer au bon endroit et respecter les paysages et les animaux. Dans l'exercice suivant, tu vas faire le point sur les objets techniques. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quelles énergies sont renouvelables ?",
+    "r": "le soleil, le vent et l'eau",
+    "f": [
+     "le pétrole et le charbon",
+     "le gaz seulement"
+    ],
+    "e": "<strong>Le soleil, le vent et l'eau</strong> se renouvellent sans cesse."
+   },
+   {
+    "q": "Que fait tourner le vent dans une éolienne ?",
+    "r": "les pales",
+    "f": [
+     "les roues",
+     "une pile"
+    ],
+    "e": "Le vent fait tourner <strong>les pales</strong>."
+   },
+   {
+    "q": "Pourquoi dit-on que ces énergies sont propres ?",
+    "r": "elles ne rejettent pas de fumée",
+    "f": [
+     "elles sont toujours lavées",
+     "elles sont blanches"
+    ],
+    "e": "Elles <strong>ne rejettent pas de fumée</strong> qui réchauffe la planète."
+   },
+   {
+    "q": "Que retient un barrage pour produire de l'électricité ?",
+    "r": "l'eau d'une rivière",
+    "f": [
+     "le vent",
+     "la lumière"
+    ],
+    "e": "Il retient <strong>l'eau d'une rivière</strong>, qui fait tourner des turbines."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Les robots explorateurs",
+  "dates": "Aujourd'hui et demain",
+  "domaine": "Technologie",
+  "voix": "femme",
+  "sorte": "technologie",
+  "id": "te-robots-explorateurs",
+  "partie": "technique",
+  "apres": "cm-terre2",
+  "titre": "Technologie : les robots explorateurs de Mars",
+  "retenir": "Des robots roulent sur Mars depuis des années ; Perseverance a même emporté un petit hélicoptère, Ingenuity, qui a volé sur une autre planète.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Curiosity_rover_selfie_at_Namib_Dune_Sol_1128_%2853678107023%29.jpg?width=1280",
+   "leg": "Le robot Curiosity près d'une dune, sur Mars"
+  },
+  "texte": "Tu viens d'étudier les mouvements de la Terre autour du Soleil. Mars, la planète rouge, tourne elle aussi autour du Soleil, un peu plus loin que nous. Aucun humain n'y est encore allé. Mais des robots y roulent depuis des années. Voici Curiosity, arrivé sur Mars en 2012. Il est grand comme une petite voiture. Il avance lentement sur ses six roues, prend des photos, perce les roches et les analyse dans son petit laboratoire. Il a découvert que de l'eau liquide coulait autrefois sur Mars. Un message envoyé depuis la Terre met plusieurs minutes à arriver sur Mars. Les robots doivent donc prendre certaines décisions tout seuls, par exemple pour contourner un rocher. [image: https://commons.wikimedia.org/wiki/Special:FilePath/NASA%27s_Ingenuity_helicopter_on_Mars_by_Perseverance_Mastcam-Z%2C_Sol_768_%2853475637956%29.jpg?width=1280 | Le petit hélicoptère Ingenuity, sur le sol de Mars | 5] En 2021, le robot Perseverance a emporté un petit hélicoptère, Ingenuity. Il a réussi à voler sur Mars, où l'air est pourtant très léger : c'est le premier vol d'un engin sur une autre planète ! Ces robots préparent le jour où des humains marcheront sur Mars. Dans l'exercice suivant, tu vas apprendre à choisir un matériau et à le recycler. [retour | 5]",
+  "questions": [
+   {
+    "q": "Comment s'appelle le robot arrivé sur Mars en 2012 ?",
+    "r": "Curiosity",
+    "f": [
+     "Ingenuity",
+     "Roomba"
+    ],
+    "e": "C'est <strong>Curiosity</strong>."
+   },
+   {
+    "q": "Qu'a découvert Curiosity sur Mars ?",
+    "r": "que de l'eau liquide y coulait autrefois",
+    "f": [
+     "des animaux",
+     "une ville"
+    ],
+    "e": "Il a découvert que <strong>de l'eau liquide coulait autrefois</strong> sur Mars."
+   },
+   {
+    "q": "Pourquoi les robots de Mars doivent-ils décider seuls de certaines choses ?",
+    "r": "les messages mettent plusieurs minutes à arriver",
+    "f": [
+     "ils n'ont pas de radio",
+     "ils sont fâchés"
+    ],
+    "e": "Les messages <strong>mettent plusieurs minutes à arriver</strong>."
+   },
+   {
+    "q": "Qu'a réussi l'hélicoptère Ingenuity ?",
+    "r": "le premier vol sur une autre planète",
+    "f": [
+     "le tour de la Terre",
+     "atterrir sur le Soleil"
+    ],
+    "e": "Il a réussi <strong>le premier vol d'un engin sur une autre planète</strong>."
    }
   ],
   "cours": [
