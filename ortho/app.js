@@ -86,7 +86,7 @@
    v42 : sur les boutons de l'accueil, en petit : combien de fois l'exercice a été fait et la moyenne (avec un compte)
 */
 /* v44 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v48';
+const APP_VERSION = 'v49';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -8657,6 +8657,56 @@ SAVANTS.push(...[
      "le soir seulement"
     ],
     "e": "Il commence <strong>très tôt, souvent la nuit</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Comptable",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-comptable",
+  "partie": "lexique",
+  "apres": "cm-affixes",
+  "titre": "Un métier : comptable",
+  "retenir": "Le comptable tient les comptes d'une entreprise : ce qui entre, ce qui sort ; « comptable » vient de « compter » avec le suffixe -able.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ledger.png?width=1280",
+   "leg": "Un ancien livre de comptes"
+  },
+  "texte": "Tu viens d'étudier les préfixes et les suffixes. Prends le verbe compter, ajoute le suffixe -able : tu obtiens comptable. C'est un métier ! Attention à l'orthographe : compter, avec un p muet, comme dans un compte, un comptable, une comptabilité. Ne confonds pas avec conter, raconter une histoire, et avec le comte, le noble. Le comptable note tout l'argent qui entre dans une entreprise, les ventes, et tout l'argent qui sort, les achats, les salaires, les impôts. Autrefois, il écrivait tout à la main dans de gros livres de comptes, comme celui-ci. Aujourd'hui, il utilise des logiciels. À la fin de l'année, il fait le bilan : l'entreprise a-t-elle gagné ou perdu de l'argent ? Le comptable doit être précis et honnête : une erreur d'un chiffre peut tout fausser.",
+  "questions": [
+   {
+    "q": "Quel suffixe forme le mot « comptable » ?",
+    "r": "-able",
+    "f": [
+     "-tion",
+     "-ment"
+    ],
+    "e": "Compter + <strong>-able</strong> = comptable."
+   },
+   {
+    "q": "Quelle lettre muette s'écrit dans « compter » ?",
+    "r": "le p",
+    "f": [
+     "le h",
+     "le s"
+    ],
+    "e": "Compter s'écrit avec un <strong>p</strong> muet."
+   },
+   {
+    "q": "Que note le comptable ?",
+    "r": "l'argent qui entre et qui sort",
+    "f": [
+     "les notes des élèves",
+     "la météo"
+    ],
+    "e": "Il note <strong>l'argent qui entre et qui sort</strong>."
    }
   ],
   "cours": [

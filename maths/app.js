@@ -66,7 +66,7 @@
    v47 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v48 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v53';
+const APP_VERSION = 'v54';
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
    v6 : les exercices et les quiz de cours du 6e – 5e (relatifs, calcul littéral, π, statistiques, probabilités, symétrie centrale…).
@@ -7756,6 +7756,256 @@ SAVANTS.push(...[
      "Van Gogh"
     ],
     "e": "C'est <strong>Édouard Manet</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Commerçant",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-commercant",
+  "partie": "nombres",
+  "apres": "cm-pb",
+  "titre": "Un métier : commerçant",
+  "retenir": "Le commerçant achète des marchandises et les revend plus cher ; la différence entre le prix de vente et le prix d'achat est sa marge, qui paie son travail et son magasin.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Massysm_Quentin_%E2%80%94_The_Moneylender_and_his_Wife_%E2%80%94_1514.jpg?width=1280",
+   "leg": "Le Prêteur et sa femme, tableau de Quentin Metsys (1514), musée du Louvre"
+  },
+  "texte": "Tu viens de résoudre des problèmes. Un commerçant en résout tous les jours ! Le commerçant, par exemple un fleuriste ou un libraire, achète des marchandises à un fournisseur, puis les revend dans son magasin. S'il achète un livre huit euros et le revend douze euros, il gagne douze moins huit, soit quatre euros. Cette différence s'appelle la marge. Elle ne lui reste pas en entier : elle doit payer le loyer du magasin, l'électricité, les vendeurs. Le commerçant doit donc bien calculer : ni trop cher, sinon les clients vont ailleurs, ni trop bon marché, sinon il perd de l'argent. Il y a plus de cinq cents ans, à Anvers, le peintre Quentin Metsys a montré un homme qui pèse des pièces d'or sur une petite balance, pour vérifier leur valeur. Sa femme, à côté, tourne les pages d'un livre de prières, mais elle regarde les pièces !",
+  "questions": [
+   {
+    "q": "Un livre est acheté 8 € et revendu 12 €. Quelle est la marge ?",
+    "r": "4 €",
+    "f": [
+     "20 €",
+     "8 €"
+    ],
+    "e": "12 − 8 = <strong>4 €</strong>."
+   },
+   {
+    "q": "Que doit payer la marge du commerçant ?",
+    "r": "le loyer, l'électricité, les vendeurs",
+    "f": [
+     "rien du tout",
+     "seulement les bonbons"
+    ],
+    "e": "La marge paie <strong>le loyer, l'électricité, les vendeurs</strong>."
+   },
+   {
+    "q": "Que vérifie l'homme du tableau de Metsys ?",
+    "r": "la valeur des pièces d'or",
+    "f": [
+     "l'heure",
+     "la météo"
+    ],
+    "e": "Il pèse les pièces pour vérifier <strong>leur valeur</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Magasinier",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-magasinier",
+  "partie": "grandeurs",
+  "apres": "cm-vol",
+  "titre": "Un métier : magasinier",
+  "retenir": "Le magasinier reçoit, range et prépare les marchandises dans un entrepôt ; il calcule les volumes pour bien utiliser la place.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Warehouse_filled_with_stacked_pallets_showcasing_efficient_space_usage_during_daytime_operations.jpg?width=1280",
+   "leg": "Des palettes rangées sur de hautes étagères dans un entrepôt"
+  },
+  "texte": "Tu viens de calculer le volume du pavé droit. Le magasinier fait ce calcul pour ranger un entrepôt ! Dans un entrepôt, le magasinier reçoit les camions de marchandises, vérifie qu'il ne manque rien, puis range chaque carton à sa place, sur de hautes étagères. Les cartons sont presque toujours des pavés droits. Pour savoir combien de cartons tiennent dans un rayon, il faut penser au volume : longueur, fois largeur, fois hauteur. Par exemple, un rayon long de quatre cartons, large de deux et haut de trois peut en contenir quatre fois deux fois trois, soit vingt-quatre. Ensuite, quand une commande arrive, le magasinier prépare le colis. Tout est noté sur ordinateur : on sait toujours où se trouve chaque article. Pour monter les palettes en hauteur, il travaille avec un cariste.",
+  "questions": [
+   {
+    "q": "Comment calcule-t-on le volume d'un pavé droit ?",
+    "r": "longueur × largeur × hauteur",
+    "f": [
+     "longueur + largeur",
+     "longueur × 4"
+    ],
+    "e": "Volume = <strong>longueur × largeur × hauteur</strong>."
+   },
+   {
+    "q": "Un rayon contient 4 cartons en longueur, 2 en largeur, 3 en hauteur. Combien de cartons ?",
+    "r": "24",
+    "f": [
+     "9",
+     "12"
+    ],
+    "e": "4 × 2 × 3 = <strong>24</strong> cartons."
+   },
+   {
+    "q": "Où travaille le magasinier ?",
+    "r": "dans un entrepôt",
+    "f": [
+     "dans un hôpital",
+     "sur un bateau"
+    ],
+    "e": "Il travaille <strong>dans un entrepôt</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Infirmier",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-infirmier",
+  "partie": "grandeurs",
+  "apres": "cm-conv",
+  "titre": "Un métier : infirmier",
+  "retenir": "L'infirmier soigne les malades, fait les piqûres et donne les médicaments à la bonne dose : il doit convertir sans erreur les millilitres, centilitres et litres.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Glass_graduated_cylinder-250ml_1.jpg?width=1280",
+   "leg": "Une éprouvette graduée en millilitres"
+  },
+  "texte": "Tu viens d'apprendre à convertir les mesures. Pour un infirmier, une erreur de conversion peut être grave : il faut être très précis ! L'infirmier, ou l'infirmière, travaille à l'hôpital, dans une école ou va chez les malades. Il fait les piqûres, les pansements, les prises de sang, et donne les médicaments prescrits par le médecin. Les médicaments liquides se mesurent en millilitres. Un litre, c'est mille millilitres ; un centilitre, c'est dix millilitres. Si le médecin demande cinq millilitres de sirop, l'infirmier les mesure avec une seringue ou un gobelet gradué, jamais à l'œil. Il surveille aussi la température, la tension et le cœur des malades, et les rassure. C'est un métier où il faut à la fois de la rigueur et de la gentillesse.",
+  "questions": [
+   {
+    "q": "Combien de millilitres y a-t-il dans un litre ?",
+    "r": "1 000 mL",
+    "f": [
+     "100 mL",
+     "10 mL"
+    ],
+    "e": "1 L = <strong>1 000 mL</strong>."
+   },
+   {
+    "q": "Combien de millilitres y a-t-il dans un centilitre ?",
+    "r": "10 mL",
+    "f": [
+     "100 mL",
+     "1 mL"
+    ],
+    "e": "1 cL = <strong>10 mL</strong>."
+   },
+   {
+    "q": "Avec quoi l'infirmier mesure-t-il un médicament liquide ?",
+    "r": "une seringue ou un gobelet gradué",
+    "f": [
+     "à l'œil",
+     "avec une cuillère à soupe au hasard"
+    ],
+    "e": "Il utilise <strong>une seringue ou un gobelet gradué</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Maçon",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-macon",
+  "partie": "geometrie",
+  "apres": "cm-solides",
+  "titre": "Un métier : maçon",
+  "retenir": "Le maçon construit les murs avec des briques, des parpaings et du béton ; il assemble des pavés droits bien alignés.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Stacks_of_red_bricks_and_concrete_blocks_at_a_construction_site_during_the_day_in_an_urban_environment.jpg?width=1280",
+   "leg": "Des briques et des parpaings sur un chantier"
+  },
+  "texte": "Tu viens d'étudier les solides, leurs faces, leurs arêtes et leurs sommets. Une brique est un pavé droit : six faces rectangulaires, douze arêtes, huit sommets. Le maçon construit les fondations, les murs et les dalles des maisons. Il pose les briques ou les parpaings rang par rang, en les collant avec du mortier, un mélange de sable, de ciment et d'eau. Il décale chaque rang d'une demi-brique par rapport au précédent : le mur est ainsi beaucoup plus solide. Pour que le mur soit bien droit, il utilise un fil à plomb, qui montre la verticale, et un niveau à bulle, qui montre l'horizontale. Le maçon coule aussi le béton, un mélange de ciment, de sable, de gravier et d'eau, qui durcit en quelques jours comme de la pierre.",
+  "questions": [
+   {
+    "q": "Quel solide est une brique ?",
+    "r": "un pavé droit",
+    "f": [
+     "une sphère",
+     "une pyramide"
+    ],
+    "e": "Une brique est <strong>un pavé droit</strong>."
+   },
+   {
+    "q": "Combien de sommets a un pavé droit ?",
+    "r": "8",
+    "f": [
+     "6",
+     "12"
+    ],
+    "e": "Un pavé droit a <strong>8 sommets</strong>, 6 faces et 12 arêtes."
+   },
+   {
+    "q": "Quel outil montre si un mur est bien vertical ?",
+    "r": "le fil à plomb",
+    "f": [
+     "le compas",
+     "le thermomètre"
+    ],
+    "e": "C'est <strong>le fil à plomb</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Cuisinier",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-cuisinier",
+  "partie": "grandeurs",
+  "apres": "cm-prop",
+  "titre": "Un métier : cuisinier",
+  "retenir": "Le cuisinier prépare les plats ; pour adapter une recette au nombre de convives, il utilise la proportionnalité.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Diego_Vel%C3%A1zquez_-_Old_Woman_Frying_Eggs_-_WGA24357.jpg?width=1280",
+   "leg": "Vieille femme faisant frire des œufs, tableau de Diego Velázquez (1618), Édimbourg"
+  },
+  "texte": "Tu viens de travailler la proportionnalité. En cuisine, on s'en sert tout le temps ! Une recette de crêpes pour quatre personnes demande deux cents grammes de farine et deux œufs. Pour huit personnes, c'est deux fois plus : quatre cents grammes de farine et quatre œufs. Pour deux personnes, deux fois moins. Le cuisinier de restaurant prépare chaque jour des repas pour des dizaines de clients. Il commande les produits, épluche, coupe, fait cuire, goûte et assaisonne. Il dresse les assiettes pour qu'elles soient belles. En cuisine, tout va vite et il fait chaud. Il faut de l'organisation, de la propreté et du goût ! Il y a plus de quatre cents ans, le peintre espagnol Velázquez a montré une vieille femme qui fait cuire des œufs dans un plat de terre. Regarde comme il a peint les œufs, le pot de cuivre, le melon : on croirait pouvoir les toucher.",
+  "questions": [
+   {
+    "q": "Une recette pour 4 demande 2 œufs. Combien en faut-il pour 8 ?",
+    "r": "4",
+    "f": [
+     "6",
+     "10"
+    ],
+    "e": "Deux fois plus de personnes, deux fois plus d'œufs : <strong>4</strong>."
+   },
+   {
+    "q": "Une recette pour 4 demande 200 g de farine. Combien pour 2 ?",
+    "r": "100 g",
+    "f": [
+     "400 g",
+     "200 g"
+    ],
+    "e": "Deux fois moins : <strong>100 g</strong>."
+   },
+   {
+    "q": "Qui a peint la Vieille femme faisant frire des œufs ?",
+    "r": "Velázquez",
+    "f": [
+     "Monet",
+     "Rembrandt"
+    ],
+    "e": "C'est <strong>Velázquez</strong>."
    }
   ],
   "cours": [

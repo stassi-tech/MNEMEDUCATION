@@ -61,7 +61,7 @@
    v42 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v43 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v49';
+const APP_VERSION = 'v50';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -9187,6 +9187,356 @@ SAVANTS.push(...[
      "par -iez"
     ],
     "e": "Jardinier se termine par <strong>-ier</strong>, comme pompier."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Boucher",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-boucher",
+  "partie": "vivant",
+  "apres": "cm-decompo",
+  "titre": "Un métier : boucher",
+  "retenir": "Le boucher découpe et vend la viande ; il la garde au froid, car le froid ralentit les microbes qui décomposent les aliments.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Annibale_Carracci_-_The_Butcher%27s_Shop_-_Google_Art_Project.jpg?width=1280",
+   "leg": "La Boucherie, tableau d'Annibale Carrache (vers 1583), Christ Church, Oxford"
+  },
+  "texte": "Tu viens d'étudier la décomposition : des microbes et des petits êtres vivants transforment les restes des êtres vivants. C'est utile dans la nature, mais pas dans notre assiette ! Le boucher découpe la viande de bœuf, de veau, d'agneau ou de porc, et la prépare pour ses clients : des steaks, des rôtis, de la viande hachée. Pour que la viande ne s'abîme pas, il la garde dans une grande chambre froide. Le froid ralentit beaucoup les microbes. C'est la chaîne du froid : de l'abattoir à ton réfrigérateur, la viande doit toujours rester au frais. Le boucher travaille avec des couteaux très bien aiguisés et un tablier épais. Il doit être très propre : il se lave les mains et nettoie ses outils sans arrêt. Voici une boucherie d'il y a plus de quatre cents ans, en Italie, peinte par Annibale Carrache : les bouchers découpent et pèsent la viande sur une balance.",
+  "questions": [
+   {
+    "q": "Pourquoi le boucher garde-t-il la viande au froid ?",
+    "r": "le froid ralentit les microbes",
+    "f": [
+     "pour qu'elle soit plus lourde",
+     "pour la faire cuire"
+    ],
+    "e": "<strong>Le froid ralentit les microbes</strong> qui abîment la viande."
+   },
+   {
+    "q": "Comment appelle-t-on le fait de garder les aliments au froid de bout en bout ?",
+    "r": "la chaîne du froid",
+    "f": [
+     "la chaîne alimentaire",
+     "la chaîne de montage"
+    ],
+    "e": "C'est <strong>la chaîne du froid</strong>."
+   },
+   {
+    "q": "Qui transforme les aliments abîmés ?",
+    "r": "des microbes",
+    "f": [
+     "des aimants",
+     "des étoiles"
+    ],
+    "e": "Ce sont <strong>des microbes</strong>, des décomposeurs."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Médecin",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-medecin",
+  "partie": "vivant",
+  "apres": "cm-respi",
+  "titre": "Un métier : médecin",
+  "retenir": "Le médecin examine les malades, trouve la maladie et prescrit le traitement ; avec le stéthoscope, il écoute le cœur et les poumons.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Luke_Fildes_%281891%29_The_Doctor.png?width=1280",
+   "leg": "Le Docteur, tableau de Luke Fildes (1891), Tate Britain, Londres"
+  },
+  "texte": "Tu viens d'étudier la respiration et la circulation du sang. Le médecin les connaît par cœur : c'est sa science. Quand tu es malade, le médecin t'examine. Avec son stéthoscope, il écoute ton cœur battre et l'air entrer dans tes poumons. Il prend ta température, regarde ta gorge, palpe ton ventre. Puis il réfléchit : quels sont les signes ? Quelle maladie peut les expliquer ? C'est le diagnostic. Enfin, il écrit l'ordonnance : les médicaments et les conseils pour guérir. Pour devenir médecin, il faut étudier au moins neuf ans après le baccalauréat ! Sur ce tableau de Luke Fildes, peint il y a plus de cent trente ans, un médecin veille toute la nuit une petite fille malade, dans une maison modeste. Ses parents attendent, inquiets. Le peintre voulait rendre hommage au dévouement des médecins.",
+  "questions": [
+   {
+    "q": "Que fait le médecin avec son stéthoscope ?",
+    "r": "il écoute le cœur et les poumons",
+    "f": [
+     "il regarde les étoiles",
+     "il mesure la taille"
+    ],
+    "e": "Il <strong>écoute le cœur et les poumons</strong>."
+   },
+   {
+    "q": "Comment s'appelle le papier où le médecin écrit les médicaments ?",
+    "r": "l'ordonnance",
+    "f": [
+     "l'addition",
+     "le diplôme"
+    ],
+    "e": "C'est <strong>l'ordonnance</strong>."
+   },
+   {
+    "q": "Comment s'appelle le moment où le médecin trouve la maladie ?",
+    "r": "le diagnostic",
+    "f": [
+     "le dessert",
+     "la récréation"
+    ],
+    "e": "C'est <strong>le diagnostic</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Électricien",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-electricien",
+  "partie": "matiere",
+  "apres": "cm-conv",
+  "titre": "Un métier : électricien",
+  "retenir": "L'électricien installe et répare les circuits électriques des maisons ; il coupe toujours le courant avant de travailler, car l'électricité est dangereuse.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Eaton_BR_circuit_breaker_panel_without_cover.jpg?width=1280",
+   "leg": "Un tableau électrique avec ses disjoncteurs"
+  },
+  "texte": "Tu viens d'étudier les chaînes d'énergie. L'électricien, lui, fait arriver l'énergie électrique dans toutes les pièces de la maison. Il installe les câbles dans les murs, les prises, les interrupteurs et les lampes. Tous les circuits partent du tableau électrique, comme celui-ci. Dans le tableau, chaque circuit a son disjoncteur. Si le courant devient trop fort, par exemple à cause d'un court-circuit, le disjoncteur coupe tout seul le courant. Il protège la maison contre l'incendie. Règle d'or de l'électricien : toujours couper le courant avant de toucher un fil ! L'électricité de la maison peut tuer. Aujourd'hui, l'électricien installe aussi des bornes pour recharger les voitures électriques et des panneaux solaires sur les toits.",
+  "questions": [
+   {
+    "q": "Que fait un disjoncteur quand le courant devient trop fort ?",
+    "r": "il coupe le courant",
+    "f": [
+     "il double le courant",
+     "il allume la lumière"
+    ],
+    "e": "Il <strong>coupe le courant</strong> pour protéger la maison."
+   },
+   {
+    "q": "Que doit toujours faire l'électricien avant de travailler ?",
+    "r": "couper le courant",
+    "f": [
+     "allumer toutes les lampes",
+     "mouiller les câbles"
+    ],
+    "e": "Il doit <strong>couper le courant</strong> : l'électricité est dangereuse."
+   },
+   {
+    "q": "D'où partent tous les circuits électriques d'une maison ?",
+    "r": "du tableau électrique",
+    "f": [
+     "de la cheminée",
+     "de la boîte aux lettres"
+    ],
+    "e": "Ils partent <strong>du tableau électrique</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Cariste",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-cariste",
+  "partie": "technique",
+  "apres": "cm-analyse",
+  "titre": "Un métier : cariste",
+  "retenir": "Le cariste conduit un chariot élévateur pour soulever et ranger de lourdes palettes ; il fait attention à l'équilibre de la charge.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Chariot_%C3%A9l%C3%A9vateur_Peugeot%2C_Forklift.jpg?width=1280",
+   "leg": "Un chariot élévateur"
+  },
+  "texte": "Tu viens d'analyser un objet technique : à quoi il sert, comment il fonctionne. En voici un, très utile dans les entrepôts : le chariot élévateur. Le cariste est la personne qui le conduit. Avec les deux fourches de son chariot, il soulève des palettes de plusieurs centaines de kilos et les range en hauteur, parfois à plus de dix mètres. Comment soulever si lourd ? Un vérin hydraulique pousse les fourches vers le haut. À l'arrière, le chariot porte un gros contrepoids, pour ne pas basculer vers l'avant : c'est comme une balançoire à bascule. Le cariste doit faire très attention : charger la palette bien au centre, ne pas rouler trop vite, regarder autour de lui. Il faut un permis spécial, le CACES, pour conduire un chariot. Il travaille en équipe avec les magasiniers.",
+  "questions": [
+   {
+    "q": "Quel engin conduit le cariste ?",
+    "r": "un chariot élévateur",
+    "f": [
+     "un tracteur",
+     "un train"
+    ],
+    "e": "Il conduit <strong>un chariot élévateur</strong>."
+   },
+   {
+    "q": "À quoi sert le contrepoids à l'arrière du chariot ?",
+    "r": "à ne pas basculer vers l'avant",
+    "f": [
+     "à aller plus vite",
+     "à faire de la musique"
+    ],
+    "e": "Il évite que le chariot <strong>bascule vers l'avant</strong>."
+   },
+   {
+    "q": "Que faut-il pour conduire un chariot élévateur ?",
+    "r": "un permis spécial",
+    "f": [
+     "rien du tout",
+     "un diplôme de cuisine"
+    ],
+    "e": "Il faut <strong>un permis spécial</strong>, le CACES."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Agent d'entretien",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-agent-entretien",
+  "partie": "vivant",
+  "apres": "cm-decompo",
+  "titre": "Un métier : agent d'entretien",
+  "retenir": "L'agent d'entretien nettoie les écoles, les bureaux et les hôpitaux ; en éliminant la saleté et les microbes, il protège notre santé.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Scullery_Maid_%28L%27Ecureuse%29.jpg?width=1280",
+   "leg": "L'Écureuse, tableau de Jean-Baptiste Siméon Chardin (1738)"
+  },
+  "texte": "Tu viens de voir que des microbes décomposent la matière. Certains microbes nous rendent aussi malades. C'est pourquoi le ménage est si important. L'agent d'entretien nettoie les écoles, les bureaux, les gares et les hôpitaux. Souvent tôt le matin ou tard le soir, quand les lieux sont vides. Il balaie, lave les sols, nettoie les toilettes et les poignées de porte, vide les poubelles. Il sait quels produits utiliser et comment les manipuler sans danger. À l'hôpital, son rôle est essentiel : en désinfectant les chambres, il empêche les microbes de passer d'un malade à l'autre. Voici une jeune servante qui récure une casserole, peinte par Chardin il y a près de trois cents ans. Chardin aimait montrer avec respect les gestes simples du travail quotidien.",
+  "questions": [
+   {
+    "q": "Pourquoi le nettoyage est-il important à l'hôpital ?",
+    "r": "il empêche les microbes de passer d'un malade à l'autre",
+    "f": [
+     "pour que ça sente bon seulement",
+     "pour faire du bruit"
+    ],
+    "e": "Il <strong>empêche les microbes de passer d'un malade à l'autre</strong>."
+   },
+   {
+    "q": "Quand l'agent d'entretien travaille-t-il souvent ?",
+    "r": "tôt le matin ou tard le soir",
+    "f": [
+     "seulement à midi",
+     "jamais"
+    ],
+    "e": "Souvent <strong>tôt le matin ou tard le soir</strong>, quand les lieux sont vides."
+   },
+   {
+    "q": "Qui a peint L'Écureuse ?",
+    "r": "Chardin",
+    "f": [
+     "Van Gogh",
+     "Velázquez"
+    ],
+    "e": "C'est <strong>Chardin</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Coiffeur",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-coiffeur",
+  "partie": "vivant",
+  "apres": "cm-classe",
+  "titre": "Un métier : coiffeur",
+  "retenir": "Le coiffeur coupe, lave et coiffe les cheveux ; les poils et les cheveux sont un caractère des mammifères.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Combing_the_Hair_%28%27La_Coiffure%27%29.jpg?width=1280",
+   "leg": "La Coiffure, tableau d'Edgar Degas, National Gallery, Londres"
+  },
+  "texte": "Tu viens d'apprendre à classer les êtres vivants selon ce qu'ils ont. Les poils sont un caractère des mammifères : nous aussi, nous avons des poils, et surtout des cheveux ! Un cheveu pousse d'environ un centimètre par mois. Il est fait d'une matière appelée kératine, la même que nos ongles, et que les cornes, les sabots et les griffes des animaux. Le coiffeur, ou la coiffeuse, coupe les cheveux avec des ciseaux et une tondeuse, les lave, les sèche, les coiffe. Il peut aussi les colorer ou les boucler. Il doit connaître les différents types de cheveux : raides, bouclés, frisés, fins ou épais. Et il doit savoir écouter ses clients, pour réaliser la coiffure qu'ils souhaitent. Sur ce tableau d'Edgar Degas, une servante peigne la très longue chevelure rousse d'une jeune femme. Degas a tout peint dans des tons de rouge et d'orangé.",
+  "questions": [
+   {
+    "q": "Les poils sont un caractère de quel groupe d'animaux ?",
+    "r": "les mammifères",
+    "f": [
+     "les oiseaux",
+     "les poissons"
+    ],
+    "e": "Les poils sont un caractère des <strong>mammifères</strong>."
+   },
+   {
+    "q": "De combien un cheveu pousse-t-il environ par mois ?",
+    "r": "un centimètre",
+    "f": [
+     "un mètre",
+     "un millimètre par an"
+    ],
+    "e": "Environ <strong>un centimètre par mois</strong>."
+   },
+   {
+    "q": "De quelle matière sont faits les cheveux et les ongles ?",
+    "r": "la kératine",
+    "f": [
+     "le calcaire",
+     "le plastique"
+    ],
+    "e": "Ils sont faits de <strong>kératine</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Développeur informatique",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-developpeur",
+  "partie": "technique",
+  "apres": "cm-algo",
+  "titre": "Un métier : développeur informatique",
+  "retenir": "Le développeur écrit les programmes des ordinateurs, des téléphones et des jeux ; il découpe chaque problème en instructions simples, comme un algorithme.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Code_on_computer_monitor_%28Unsplash%29.jpg?width=1280",
+   "leg": "Des lignes de programme sur un écran d'ordinateur"
+  },
+  "texte": "Tu viens d'écrire des algorithmes et de programmer un lutin. Les développeurs font la même chose, en beaucoup plus grand ! Le développeur informatique écrit les programmes : les applications du téléphone, les sites Internet, les jeux vidéo, ou les programmes qui guident un robot. Il écrit des instructions dans un langage que l'ordinateur comprend, comme celles que tu vois sur cet écran. On y retrouve ce que tu connais : des boucles pour répéter, des conditions, si ceci, alors cela. Son travail, c'est surtout de réfléchir : découper un gros problème en petits problèmes simples, puis tester, chercher les erreurs, qu'on appelle des bugs, et les corriger. Les développeurs travaillent souvent en équipe. C'est l'un des métiers qui recrutent le plus aujourd'hui.",
+  "questions": [
+   {
+    "q": "Que fait un développeur informatique ?",
+    "r": "il écrit des programmes",
+    "f": [
+     "il répare des vélos",
+     "il soigne les dents"
+    ],
+    "e": "Il <strong>écrit des programmes</strong>."
+   },
+   {
+    "q": "Comment appelle-t-on une erreur dans un programme ?",
+    "r": "un bug",
+    "f": [
+     "un bonus",
+     "un clic"
+    ],
+    "e": "C'est un <strong>bug</strong>."
+   },
+   {
+    "q": "Quelle instruction sert à répéter une action dans un programme ?",
+    "r": "une boucle",
+    "f": [
+     "une gomme",
+     "une addition"
+    ],
+    "e": "On répète avec <strong>une boucle</strong>."
    }
   ],
   "cours": [

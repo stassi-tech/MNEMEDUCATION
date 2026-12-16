@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v16';
+const APP_VERSION = 'v17';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -7587,6 +7587,206 @@ SAVANTS.push(...[
      "Manet"
     ],
     "e": "C'est <strong>Vincent van Gogh</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Agriculteur",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-agriculteur",
+  "partie": "geo",
+  "apres": "cm-nourrir",
+  "titre": "Un métier : agriculteur",
+  "retenir": "L'agriculteur cultive la terre pour produire notre nourriture : céréales, légumes, fruits ; il utilise des machines et suit la météo de près.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Tractor_New_Holland_T6.165_plowing_%28Zadobrova%2C_Ljubljana%29.jpg?width=1280",
+   "leg": "Un tracteur laboure un champ"
+  },
+  "texte": "Tu viens de voir comment on se nourrit dans le monde. Presque tout ce que nous mangeons commence dans un champ, grâce aux agriculteurs. L'agriculteur prépare la terre avec son tracteur : il laboure, c'est-à-dire qu'il retourne la terre pour l'aérer. Puis il sème du blé, du maïs, des betteraves ou des pommes de terre. Pendant des mois, il surveille ses cultures : il les arrose s'il fait trop sec, les protège des maladies, et regarde la météo chaque jour. Un orage de grêle peut détruire une récolte en quelques minutes ! L'été, vient la moisson. Une énorme moissonneuse-batteuse coupe le blé et sépare les grains de la paille. Aujourd'hui, en France, un agriculteur nourrit beaucoup plus de personnes qu'autrefois, grâce aux machines. Beaucoup cherchent aussi à cultiver en respectant mieux la nature, sans produits chimiques : c'est l'agriculture biologique.",
+  "questions": [
+   {
+    "q": "Que veut dire labourer ?",
+    "r": "retourner la terre pour l'aérer",
+    "f": [
+     "arroser les plantes",
+     "vendre les légumes"
+    ],
+    "e": "Labourer, c'est <strong>retourner la terre</strong> pour l'aérer."
+   },
+   {
+    "q": "Quelle machine coupe le blé et sépare les grains ?",
+    "r": "la moissonneuse-batteuse",
+    "f": [
+     "la tondeuse",
+     "la bétonnière"
+    ],
+    "e": "C'est la <strong>moissonneuse-batteuse</strong>."
+   },
+   {
+    "q": "Comment s'appelle l'agriculture sans produits chimiques ?",
+    "r": "l'agriculture biologique",
+    "f": [
+     "l'agriculture électrique",
+     "l'agriculture rapide"
+    ],
+    "e": "C'est l'<strong>agriculture biologique</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Ouvrier agricole saisonnier",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-saisonnier",
+  "partie": "histoire",
+  "apres": "cm-moyenage",
+  "titre": "Un métier : ouvrier agricole saisonnier",
+  "retenir": "Le saisonnier vient aider aux grands travaux des champs à certaines saisons : foins, moissons, vendanges, cueillette des fruits.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Les_Tr%C3%A8s_Riches_Heures_du_duc_de_Berry_juin.jpg?width=1280",
+   "leg": "Les foins au mois de juin, dans les Très Riches Heures du duc de Berry (quinzième siècle)"
+  },
+  "texte": "Tu viens de découvrir la vie quotidienne au Moyen Âge. La plupart des gens étaient alors des paysans, qui travaillaient au rythme des saisons. Voici le mois de juin, peint il y a près de six cents ans dans un livre précieux, les Très Riches Heures du duc de Berry. Des paysans fauchent l'herbe avec de grandes faux, et des paysannes la ratissent pour faire le foin. Derrière, le palais royal de Paris. Aujourd'hui encore, certains travaux demandent beaucoup de bras pendant quelques semaines : cueillir les fraises au printemps, les cerises en été, ramasser le raisin pendant les vendanges en automne. Les agriculteurs embauchent alors des ouvriers saisonniers. Ce sont souvent des étudiants, ou des travailleurs qui suivent les récoltes d'une région à l'autre. C'est un travail fatigant, souvent courbé et en plein soleil, mais il permet de découvrir la vie des champs.",
+  "questions": [
+   {
+    "q": "Que veut dire saisonnier ?",
+    "r": "qui travaille à certaines saisons",
+    "f": [
+     "qui travaille la nuit",
+     "qui vend des épices"
+    ],
+    "e": "Un saisonnier travaille <strong>à certaines saisons</strong> seulement."
+   },
+   {
+    "q": "Comment s'appelle la récolte du raisin ?",
+    "r": "les vendanges",
+    "f": [
+     "la moisson",
+     "les foins"
+    ],
+    "e": "La récolte du raisin, ce sont <strong>les vendanges</strong>."
+   },
+   {
+    "q": "Au Moyen Âge, que faisaient les paysans au mois de juin ?",
+    "r": "les foins",
+    "f": [
+     "les vendanges",
+     "la neige"
+    ],
+    "e": "En juin, ils faisaient <strong>les foins</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Aide à domicile",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-aide-domicile",
+  "partie": "emc",
+  "apres": "cm-emc-societe",
+  "titre": "Un métier : aide à domicile",
+  "retenir": "L'aide à domicile aide les personnes âgées ou handicapées à vivre chez elles : courses, repas, ménage, compagnie ; c'est un métier de solidarité.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Anker_Grossvater_erz%C3%A4hlt_eine_Geschichte_1884.jpg?width=1280",
+   "leg": "Le grand-père raconte une histoire, tableau d'Albert Anker (1884)"
+  },
+  "texte": "Tu viens de voir ce que veut dire faire société : vivre ensemble, avec des droits et des devoirs, et s'entraider. Beaucoup de personnes âgées veulent rester chez elles, mais ont du mal à faire leurs courses, à préparer leurs repas ou à faire le ménage. L'aide à domicile vient chez elles, plusieurs fois par semaine ou chaque jour. Elle les aide pour ces tâches, mais aussi pour se laver ou s'habiller. Elle leur tient compagnie et discute avec elles : pour une personne seule, c'est très important. C'est un métier de solidarité entre les générations, qui sera de plus en plus nécessaire : les Français vivent de plus en plus vieux. Sur ce tableau d'Albert Anker, un grand-père raconte une histoire aux enfants du village. Les anciens ont beaucoup à transmettre aux plus jeunes !",
+  "questions": [
+   {
+    "q": "Qui l'aide à domicile aide-t-elle ?",
+    "r": "les personnes âgées ou handicapées",
+    "f": [
+     "les animaux du zoo",
+     "les voitures"
+    ],
+    "e": "Elle aide <strong>les personnes âgées ou handicapées</strong> à vivre chez elles."
+   },
+   {
+    "q": "Pourquoi ce métier sera-t-il de plus en plus nécessaire ?",
+    "r": "les Français vivent de plus en plus vieux",
+    "f": [
+     "il y a moins de maisons",
+     "les enfants grandissent"
+    ],
+    "e": "Parce que <strong>les Français vivent de plus en plus vieux</strong>."
+   },
+   {
+    "q": "De quelle valeur ce métier est-il un exemple ?",
+    "r": "la solidarité",
+    "f": [
+     "la vitesse",
+     "la richesse"
+    ],
+    "e": "C'est un métier de <strong>solidarité</strong> entre les générations."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Ouvrier du bâtiment",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-ouvrier-batiment",
+  "partie": "geo",
+  "apres": "cm-territoire",
+  "titre": "Un métier : ouvrier du bâtiment",
+  "retenir": "Les ouvriers du bâtiment (maçons, charpentiers, couvreurs, électriciens, plombiers, peintres…) construisent les maisons, les écoles, les routes et les ponts.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Gustave_Caillebotte_-_Les_raboteurs_de_parquet.jpg?width=1280",
+   "leg": "Les Raboteurs de parquet, tableau de Gustave Caillebotte (1875), musée d'Orsay"
+  },
+  "texte": "Tu viens d'étudier l'organisation du territoire : les villes, les routes, les quartiers. Qui construit tout cela ? Les ouvriers du bâtiment et des travaux publics. Sur un chantier, chacun a sa spécialité. Le maçon monte les murs, le charpentier pose la charpente, le couvreur le toit. Puis viennent l'électricien, le plombier, le menuisier, le carreleur et le peintre. Pour les routes, les ponts et les tunnels, on parle de travaux publics. Des engins énormes, pelleteuses, grues, bétonnières, aident les ouvriers. Voici un tableau de Gustave Caillebotte : trois ouvriers, à genoux, rabotent le parquet d'un appartement parisien pour le rendre bien lisse. Le peintre a voulu montrer la beauté et la dureté de leur travail. Aujourd'hui, le bâtiment cherche des milliers de jeunes : c'est un secteur où l'on trouve facilement du travail.",
+  "questions": [
+   {
+    "q": "Qui construit le toit d'une maison ?",
+    "r": "le charpentier et le couvreur",
+    "f": [
+     "le boulanger",
+     "le facteur"
+    ],
+    "e": "Le <strong>charpentier</strong> pose la charpente, le <strong>couvreur</strong> le toit."
+   },
+   {
+    "q": "Que font les ouvriers du tableau de Caillebotte ?",
+    "r": "ils rabotent un parquet",
+    "f": [
+     "ils peignent un tableau",
+     "ils jouent aux cartes"
+    ],
+    "e": "Ils <strong>rabotent le parquet</strong> pour le rendre lisse."
+   },
+   {
+    "q": "Comment appelle-t-on la construction des routes et des ponts ?",
+    "r": "les travaux publics",
+    "f": [
+     "les travaux pratiques",
+     "les jeux publics"
+    ],
+    "e": "Ce sont <strong>les travaux publics</strong>."
    }
   ],
   "cours": [
