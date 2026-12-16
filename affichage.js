@@ -1,5 +1,5 @@
 /* ============================================================
-   MNEMEDUCATION — affichage.js (v6, 16 déc. 2026 ; v6 : arrivée directe depuis le moteur de recherche du portail (?aller=…) ; v5 : les encarts bleus « Lire et voir » (fiche + petits diaporamas) ; v4 : étiquettes « Personnage », « Métier », « Loisir » et lien vers le diaporama de l'artiste dans Mnemart ; v2 : la technologie, en violet ; v3 : « Ton parcours » et quiz de culture selon le parcours choisi)
+   MNEMEDUCATION — affichage.js (v7, 17 déc. 2026 ; v7 : le lien vers Mnemart va à mnemart.fr/peinturesculpture/, nouvelle adresse de l'application de peinture ; v6 : arrivée directe depuis le moteur de recherche du portail (?aller=…) ; v5 : les encarts bleus « Lire et voir » (fiche + petits diaporamas) ; v4 : étiquettes « Personnage », « Métier », « Loisir » et lien vers le diaporama de l'artiste dans Mnemart ; v2 : la technologie, en violet ; v3 : « Ton parcours » et quiz de culture selon le parcours choisi)
    Commun à toutes les applications. Deux choses, demandées par Stéphane :
    1. UN CODE COULEUR POUR LES PROLONGEMENTS, dans la liste des exercices :
         noir   = un personnage (savant, écrivain, personnage historique)
@@ -82,7 +82,7 @@
       a.addEventListener('click', () => { try { const F = ev('diapoFilm'); if (F && F.actif && !F.pause && typeof ev('diapoPause') === 'function') ev('diapoPause')(); } catch (e) {} });
       zone.appendChild(a);
     }
-    a.href = 'https://mnemart.fr/?diaporama=' + encodeURIComponent(sav.mnemart);
+    a.href = 'https://mnemart.fr/peinturesculpture/?diaporama=' + encodeURIComponent(sav.mnemart);
     a.textContent = `🎨 ${sav.artiste || 'L\'artiste'} dans Mnemart`;
     a.title = `Ouvrir Mnemart sur le diaporama consacré à ${sav.artiste || 'cet artiste'}`;
     a.classList.remove('hidden');

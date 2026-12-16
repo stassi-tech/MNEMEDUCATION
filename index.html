@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <!-- MNEMÉDUCATION — portail v8 : raccourci MNEMOMUSIQUE à côté de MNEMART ; v7 : la mosaïque des applications ; v7 : la carte du SUPER QUIZ ; v6 (16 déc. 2026) : le moteur de recherche « Je cherche… » -->
+  <!-- MNEMÉDUCATION — portail v9 (17 déc. 2026) : deux portails, celui-ci pour les enfants et les ados, mnemart.fr pour les adultes ; v8 : raccourci MNEMOMUSIQUE à côté de MNEMART ; v7 : la mosaïque des applications ; v7 : la carte du SUPER QUIZ ; v6 (16 déc. 2026) : le moteur de recherche « Je cherche… » -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MNEMÉDUCATION — Apprendre à travers la mémoire</title>
@@ -51,6 +51,9 @@
     .grille.art { grid-template-columns:repeat(2, minmax(0, 330px)); justify-content:center; margin-top:0; }
     @media (max-width:700px) { .grille.art { grid-template-columns:minmax(0, 330px); } }
     .carte img.carte-tableau { object-fit:cover; object-position:center 20%; background:#e9dfcc; }
+    .renvoi { display:block; margin:14px 0 0; padding:12px 16px; border:1px dashed var(--accent); border-radius:8px; font-family:Arial,sans-serif; font-size:.92rem; color:var(--accent-dark); text-decoration:none; background:#fbf6ec; }
+    .renvoi:hover { background:#f3e6c9; }
+    .renvoi strong { letter-spacing:.05em; }
     .grille.superquiz { grid-template-columns:1fr; margin-top:12px; }
     .carte-sq { border:2px solid #22352b; background:linear-gradient(90deg,#fff 0,#fff 70%,#f3efe4 100%); }
     .fonctionnement { margin:22px 0 0; font-family:Arial,sans-serif; font-size:.9rem; line-height:1.5; color:var(--ink); }
@@ -159,9 +162,9 @@
         </a>
       </div>
 
-      <p class="aussi">ET AUSSI</p>
+      <p class="aussi">POUR LES ADULTES</p>
       <div class="grille art">
-        <a class="carte" href="https://mnemart.fr/">
+        <a class="carte" href="https://mnemart.fr/peinturesculpture/">
           <img src="icons/mnemart.png" alt="" />
           <span><span class="nom" style="display:block">MNEMART</span><span class="sujet" style="display:block">L'histoire de l'art à travers la mémoire</span><span class="niveaux" style="display:block">Peinture et sculpture, du 15e au 20e siècle</span></span>
         </a>
@@ -171,6 +174,8 @@
           <span><span class="nom" style="display:block">MNEMOMUSIQUE</span><span class="sujet" style="display:block">La musique à travers la mémoire</span><span class="niveaux" style="display:block">Écouter et reconnaître, du Moyen Âge au 20e siècle</span></span>
         </a>
       </div>
+
+      <a class="renvoi" href="https://mnemart.fr/">Pour les adultes, toute la culture artistique (peinture, musique, styles, civilisations) : <strong>le portail MNEMART</strong> →</a>
 
       <details class="fonctionnement">
         <summary>COMMENT ÇA FONCTIONNE</summary>
