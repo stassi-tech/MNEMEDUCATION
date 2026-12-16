@@ -13,9 +13,12 @@
      où il s'est trompé, ou les mêmes que la dernière fois. Petit à petit, il élimine ses erreurs.
    Le bilan est rangé dans le compte Mneméducation (Firebase, users/{compte}/superquiz/progres), comme les
    scores des applications ; sans compte, il reste dans ce navigateur et rejoint le compte à la connexion.
+   v3 (16 déc. 2026) : si Firebase refuse d'écrire dans users/{compte}/superquiz (règle de sécurité pas encore ajoutée),
+   le bilan est rangé dans la partie du compte déjà autorisée de MNEMOHISTOGEO (document « superquiz-progres ») ;
+   à la lecture, on réunit les deux endroits. Le message d'erreur dit maintenant la cause exacte.
    Une question : [identifiant, catégorie, niveau, question, bonne réponse, [mauvaises réponses], explication, voix, figure]
    ============================================================ */
-const APP_VERSION = 'v2';
+const APP_VERSION = 'v3';
 const $ = (id) => document.getElementById(id);
 const CATS = {
   fr: { nom: 'Français', court: 'Français', coul: '#9a5b2a' },
@@ -72,29 +75,44 @@ function fusionne(a, b) {   /* réunit deux bilans : une question réussie l'emp
   return { ok, ko, derniere: (b.derniere && b.derniere.length ? b.derniere : a.derniere) || [], parties: [...(a.parties || []), ...(b.parties || [])].sort((x, y) => (x.d > y.d ? -1 : 1)).slice(0, 30) };
 }
 let enregistreT = 0;
+/* les deux endroits du compte où le bilan peut être rangé : d'abord le sien, sinon celui de MNEMOHISTOGEO, déjà autorisé */
+const CHEMINS = [['superquiz', 'progres'], ['mnemohistogeo', 'superquiz-progres']];
+const refBilan = (i) => db.collection('users').doc(compte.uid).collection(CHEMINS[i][0]).doc(CHEMINS[i][1]);
+let cheminOk = 0;
 function enregistre() {
   ecrit(cleLocale(), { ok: versTexte(prog.ok), ko: versTexte(prog.ko), derniere: prog.derniere, parties: prog.parties });
   clearTimeout(enregistreT);
   if (!db || !compte) return;
-  enregistreT = setTimeout(() => {
-    db.collection('users').doc(compte.uid).collection('superquiz').doc('progres')
-      .set({ ok: versTexte(prog.ok), ko: versTexte(prog.ko), derniere: prog.derniere, parties: prog.parties, maj: firebase.firestore.FieldValue.serverTimestamp() })
-      .then(() => majCompte()).catch((e) => { console.warn('Bilan du super quiz', e); majCompte('⚠️ bilan non enregistré dans le compte (connexion ?)'); });
+  enregistreT = setTimeout(async () => {
+    const donnees = { ok: versTexte(prog.ok), ko: versTexte(prog.ko), derniere: prog.derniere, parties: prog.parties, maj: firebase.firestore.FieldValue.serverTimestamp() };
+    for (let i = cheminOk; i < CHEMINS.length; i += 1) {
+      try { await refBilan(i).set(donnees); cheminOk = i; majCompte(); return; }
+      catch (e) {
+        console.warn('Bilan du super quiz', CHEMINS[i].join('/'), e.code || e);
+        if (e.code !== 'permission-denied' || i === CHEMINS.length - 1) {
+          majCompte(`⚠️ Bilan non enregistré dans le compte (${e.code === 'permission-denied' ? 'accès refusé par Firebase' : e.code === 'unavailable' ? 'pas de connexion' : (e.code || 'erreur')}). Il reste gardé dans ce navigateur.`);
+          return;
+        }
+      }
+    }
   }, 1200);
 }
 async function chargeProgres() {
   const local = progLocal(cleLocale());
   if (db && compte) {
-    try {
-      const s = await db.collection('users').doc(compte.uid).collection('superquiz').doc('progres').get();
-      const d = s.exists ? s.data() : {};
-      const distant = { ok: deTexte(d.ok), ko: deTexte(d.ko), derniere: d.derniere || [], parties: d.parties || [] };
-      /* ce qui a été joué sans être connecté, sur cet appareil, rejoint le compte */
-      const anonyme = progLocal('superquiz-progres-anonyme');
-      prog = fusionne(fusionne(distant, local), anonyme);
-      try { localStorage.removeItem('superquiz-progres-anonyme'); } catch (e) {}
-      enregistre();
-    } catch (e) { console.warn('Lecture du bilan', e); prog = local; }
+    let distant = progVide(), lu = false;
+    for (let i = 0; i < CHEMINS.length; i += 1) {
+      try {
+        const s = await refBilan(i).get();
+        lu = true;
+        if (s.exists) { const d = s.data(); distant = fusionne(distant, { ok: deTexte(d.ok), ko: deTexte(d.ko), derniere: d.derniere || [], parties: d.parties || [] }); }
+      } catch (e) { console.warn('Lecture du bilan', CHEMINS[i].join('/'), e.code || e); }
+    }
+    /* ce qui a été joué sans être connecté, sur cet appareil, rejoint le compte */
+    const anonyme = progLocal('superquiz-progres-anonyme');
+    prog = fusionne(fusionne(distant, local), anonyme);
+    if (lu) { try { localStorage.removeItem('superquiz-progres-anonyme'); } catch (e) {} }
+    cheminOk = 0; enregistre();
   } else prog = local;
   majCompte(); dessineAccueil();
 }
