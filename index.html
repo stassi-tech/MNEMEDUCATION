@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <!-- MNEMÉDUCATION — portail v5 : la mosaïque des applications, comme à leur accueil -->
+  <!-- MNEMÉDUCATION — portail v6 : la mosaïque des applications ; v6 (16 déc. 2026) : le moteur de recherche « Je cherche… » -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MNEMÉDUCATION — Apprendre à travers la mémoire</title>
@@ -56,6 +56,28 @@
     .pied { margin:22px 0 0; font-family:Arial,sans-serif; font-size:.78rem; line-height:1.7; color:var(--muted); }
     .pied a { color:var(--accent-dark); }
 
+
+    /* v6 : le moteur de recherche (demande de Stéphane) : pour celui qui veut se renseigner sur un point précis */
+    .recherche { margin:22px 0 0; text-align:left; font-family:Arial,sans-serif; background:#fff; border:1px solid var(--border); border-radius:8px; padding:14px 16px; }
+    .recherche h2 { margin:0 0 4px; font-size:1rem; color:var(--accent-dark); letter-spacing:.03em; }
+    .recherche .aide { margin:0 0 10px; font-size:.85rem; color:var(--muted); }
+    .rch-ligne { display:flex; gap:8px; flex-wrap:wrap; }
+    #rch-q { flex:1 1 260px; font:1rem Arial,sans-serif; padding:10px 12px; border:2px solid var(--accent); border-radius:22px; outline:none; }
+    #rch-q:focus { box-shadow:0 0 0 3px rgba(156,122,74,.25); }
+    #rch-niv { font:.9rem Arial,sans-serif; padding:8px 10px; border:1px solid var(--border); border-radius:22px; background:#fbf7ef; }
+    #rch-res { margin-top:10px; }
+    .rch-titre-groupe { margin:12px 0 6px; font-size:.78rem; font-weight:700; letter-spacing:.1em; color:var(--muted); text-transform:uppercase; }
+    .rch-item { display:flex; gap:10px; align-items:flex-start; padding:8px 10px; border:1px solid var(--border); border-left:5px solid #17181b; border-radius:6px; margin-bottom:6px; color:inherit; text-decoration:none; background:#fffdf9; }
+    .rch-item:hover, .rch-item:focus-visible { border-color:var(--accent); box-shadow:0 4px 12px rgba(54,45,31,.12); outline:none; }
+    .rch-num { flex:0 0 26px; height:26px; border-radius:50%; background:var(--accent); color:#fff; font-weight:700; font-size:.85rem; display:flex; align-items:center; justify-content:center; }
+    .rch-corps { flex:1; min-width:0; }
+    .rch-haut { font-size:.74rem; color:var(--muted); font-weight:700; letter-spacing:.03em; }
+    .rch-t { font-size:.98rem; font-weight:700; margin:2px 0; }
+    .rch-s { font-size:.82rem; color:#555; line-height:1.35; }
+    .rch-item.so-oeuvre { border-left-color:#7d1c24; } .rch-item.so-metier { border-left-color:#1b5c37; } .rch-item.so-technologie { border-left-color:#4e2a80; }
+    .rch-item.so-loisir { border-left-color:#d4701c; } .rch-item.so-lecture { border-left-color:#1f4e8c; } .rch-item.so-ex { border-left-color:var(--accent); }
+    .rch-vide { font-size:.9rem; color:var(--muted); margin:8px 0 0; }
+
     @media (max-width:640px) {
       .bg-mosaic { grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(4,1fr); }
       .bg-tile:hover img, .bg-tile.touched img { transform:none; }
@@ -81,6 +103,22 @@
 
       <!-- Le petit texte sur la philosophie de l'éducation -->
       <p class="intro-banner">Des jeux courts, au tableau noir, pour retenir durablement ce qu'on apprend à l'école et au collège : on observe, on répond, on se trompe, on comprend pourquoi, et l'on recommence jusqu'à savoir. Des quiz de cours font ensuite apprendre par cœur l'essentiel de chaque leçon : des définitions, des règles, des listes de connaissances. Du CE1 à la 3e, en suivant les programmes de l'Éducation nationale. Mais ce qu'on apprend à l'école, parfois de façon répétitive et abstraite, on le garde en mémoire toute sa vie. La mémoire de toutes les sciences nourrit les activités humaines. Aussi, à travers diaporamas et quiz de culture, on trouve dans les applications de Mneméducation des prolongements sur des hommes et des femmes qui ont marqué leur époque, mais aussi sur des métiers, des technologies, des créations artistiques, des activités de loisir qui se sont inspirés de cette mémoire et en font partie.</p>
+
+
+      <!-- v6 (16 déc. 2026, demande de Stéphane) : le moteur de recherche. Le joueur qui a une question précise
+           (« le circuit électrique », « Pythagore », « Rimbaud ») trouve d'un coup les diaporamas et les exercices
+           de toutes les applications qui en parlent, rangés en chemin du plus simple au plus difficile. -->
+      <section class="recherche" aria-label="Rechercher">
+        <h2>🔎 Je cherche…</h2>
+        <p class="aide">Un sujet, une notion, un personnage : « circuit électrique », « théorème de Pythagore », « Arthur Rimbaud », « imparfait »… Mneméducation te propose un chemin à travers les diaporamas et les exercices de toutes ses applications.</p>
+        <div class="rch-ligne">
+          <input id="rch-q" type="search" placeholder="Que veux-tu savoir ?" autocomplete="off" aria-label="Ta recherche" />
+          <select id="rch-niv" aria-label="Ton niveau">
+            <option value="">Tous les niveaux</option><option value="ce">CE1 – CE2</option><option value="cm">CM1 – CM2</option><option value="65">6e – 5e</option><option value="43">4e – 3e</option>
+          </select>
+        </div>
+        <div id="rch-res" aria-live="polite"></div>
+      </section>
 
       <div class="grille">
         <a class="carte" href="ortho/">
@@ -166,6 +204,69 @@
       tile.addEventListener('mouseenter', () => tile.classList.add('touched'));
       tile.addEventListener('mouseleave', () => tile.classList.remove('touched'));
     });
+  </script>
+  <script>
+    /* v6 : LE MOTEUR DE RECHERCHE. L'index (recherche.json) rassemble les exercices, les quiz de cours et les diaporamas
+       des six applications ; il est chargé au premier usage. On cherche sans accents ni majuscules, dans les titres
+       d'abord, puis dans les mots-clés, puis dans les consignes et les textes. Les résultats forment un chemin :
+       sans niveau choisi, du plus simple au plus difficile ; avec un niveau, d'abord ce niveau, puis les bases, puis plus loin.
+       Un clic ouvre l'application directement sur l'exercice ou le diaporama (?aller=…, voir affichage.js). */
+    (function () {
+      const APPS = { ortho: 'MNEMORTHO', gram: 'MNEMOGRAM', textes: 'MNEMOTEXTES', maths: 'MNEMOMATHS', sciences: 'MNEMOSCIENCES', histogeo: 'MNEMOHISTOGEO' };
+      const NIV = { ce: 'CE1 – CE2', cm: 'CM1 – CM2', '65': '6e – 5e', '43': '4e – 3e' }, ORDRE = ['ce', 'cm', '65', '43'];
+      const SORTE = { personnage: '🎬 Diaporama', oeuvre: '🖼️ Œuvre d\'art', metier: '🧰 Métier', technologie: '⚙️ Technologie', loisir: '⚽ Loisir', lecture: '📚 Lire et voir' };
+      const STOP = new Set('le la les l de des du d un une et en a au aux sur je j veux voudrais cherche recherche savoir connaitre plus peu precisions precision un sur pour qui que quoi est ce c moi me m mon ma mes en y dans par avec comment pourquoi quel quelle quels quelles'.split(' '));
+      const norm = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').replace(/[^a-z0-9]+/g, ' ').trim();
+      const racine = (w) => (w.length > 4 ? (/[^e]aux$/.test(w) ? w.replace(/aux$/, 'al') : w.replace(/[sx]$/, '')) : w);   /* pluriels : circuits → circuit, chevaux → cheval */
+      let IDX = null, charge = null;
+      const charger = () => charge || (charge = fetch('recherche.json?v=1').then((r) => r.json()).then((d) => {
+        IDX = d.map((x) => ({ ...x, mt: norm(`${x.ti} ${x.st || ''}`).split(' ').map(racine), mk: norm(`${x.k} ${x.p}`).split(' ').map(racine), mx: norm(x.x).split(' ').map(racine) }));
+      }));
+      const trouve = (mots, t) => mots.some((w) => w === t || (t.length >= 4 && w.startsWith(t)));
+      function cherche(q, niv) {
+        const T = [...new Set(norm(q).split(' ').filter((w) => w && !STOP.has(w)).map(racine))];
+        if (!T.length) return [];
+        const score = (x, tous) => { let s = 0, n = 0;
+          T.forEach((t) => { const a = trouve(x.mt, t) ? 10 : trouve(x.mk, t) ? 4 : trouve(x.mx, t) ? 1 : 0; if (a) n += 1; s += a; });
+          if (tous && n < T.length) return 0; if (!n) return 0;
+          if (x.t === 'film' && s >= 10) s += 3; if (x.q) s -= 2; return s * (n / T.length); };
+        const R = IDX.map((x) => [x, score(x, true)]).filter((r) => r[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 16);
+        if (R.length < 6 && T.length > 1) {   /* peu de résultats avec tous les mots : on complète avec ceux qui en ont une partie */
+          const deja = new Set(R.map((r) => r[0]));
+          IDX.map((x) => [x, score(x, false)]).filter((r) => r[1] >= 5 && !deja.has(r[0])).sort((a, b) => b[1] - a[1]).slice(0, 8 - R.length).forEach((r) => R.push(r));
+        }
+        return R.map((r) => r[0]);
+      }
+      const echappe = (t) => String(t || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      function rend(q, niv) {
+        const box = document.getElementById('rch-res');
+        if (!q.trim()) { box.innerHTML = ''; return; }
+        const R = cherche(q, niv);
+        if (!R.length) { box.innerHTML = '<p class="rch-vide">Rien trouvé pour cette recherche. Essaie un autre mot, plus simple (par exemple « fraction », « volcan », « Molière »).</p>'; return; }
+        const rang = (x) => ORDRE.indexOf(x.cl), filmD = (x) => (x.t === 'film' ? 0 : x.q ? 2 : 1);
+        const tri = (L) => L.sort((a, b) => rang(a) - rang(b) || filmD(a) - filmD(b));
+        let groupes;
+        if (!niv) groupes = [['Ton chemin, du plus simple au plus difficile', tri(R)]];
+        else {
+          const i = ORDRE.indexOf(niv);
+          groupes = [[`À ton niveau (${NIV[niv]})`, tri(R.filter((x) => x.cl === niv))], ['Pour revoir les bases', tri(R.filter((x) => rang(x) < i))], ['Pour aller plus loin', tri(R.filter((x) => rang(x) > i))]];
+        }
+        let n = 0;
+        box.innerHTML = groupes.filter((g) => g[1].length).map(([titre, L]) => `<div class="rch-titre-groupe">${titre}</div>` + L.map((x) => {
+          n += 1;
+          const genre = x.t === 'film' ? (SORTE[x.so] || SORTE.personnage) : x.so && SORTE[x.so] ? SORTE[x.so] : x.q ? '🧠 Quiz de cours' : '✏️ Exercice';
+          const href = `${x.a}/?aller=${x.t === 'film' ? 'film' : 'ex'}:${encodeURIComponent(x.id)}`;
+          const sous = x.t === 'film' ? (x.st || '') : x.p;
+          return `<a class="rch-item so-${x.t === 'film' ? (x.so || 'personnage') : (x.so || 'ex')}" href="${href}"><span class="rch-num">${n}</span><span class="rch-corps"><span class="rch-haut">${genre} · ${APPS[x.a]} · ${NIV[x.cl] || ''}</span><span class="rch-t" style="display:block">${echappe(x.ti)}</span><span class="rch-s">${echappe(sous)}</span></span></a>`;
+        }).join('')).join('');
+      }
+      const q = document.getElementById('rch-q'), niv = document.getElementById('rch-niv');
+      let t = 0;
+      const lance = () => { clearTimeout(t); t = setTimeout(() => charger().then(() => rend(q.value, niv.value)).catch(() => { document.getElementById('rch-res').innerHTML = '<p class="rch-vide">La recherche n\'est pas disponible pour le moment (connexion ?).</p>'; }), 200); };
+      q.addEventListener('focus', () => charger().catch(() => {}));
+      q.addEventListener('input', lance); niv.addEventListener('change', lance);
+      try { const m = new URLSearchParams(location.search).get('q'); if (m) { q.value = m; lance(); } } catch (e) {}
+    })();
   </script>
 </body>
 </html>

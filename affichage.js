@@ -1,5 +1,5 @@
 /* ============================================================
-   MNEMEDUCATION — affichage.js (v5, 16 déc. 2026 ; v5 : les encarts bleus « Lire et voir » (fiche + petits diaporamas) ; v4 : étiquettes « Personnage », « Métier », « Loisir » et lien vers le diaporama de l'artiste dans Mnemart ; v2 : la technologie, en violet ; v3 : « Ton parcours » et quiz de culture selon le parcours choisi)
+   MNEMEDUCATION — affichage.js (v6, 16 déc. 2026 ; v6 : arrivée directe depuis le moteur de recherche du portail (?aller=…) ; v5 : les encarts bleus « Lire et voir » (fiche + petits diaporamas) ; v4 : étiquettes « Personnage », « Métier », « Loisir » et lien vers le diaporama de l'artiste dans Mnemart ; v2 : la technologie, en violet ; v3 : « Ton parcours » et quiz de culture selon le parcours choisi)
    Commun à toutes les applications. Deux choses, demandées par Stéphane :
    1. UN CODE COULEUR POUR LES PROLONGEMENTS, dans la liste des exercices :
         noir   = un personnage (savant, écrivain, personnage historique)
@@ -116,6 +116,48 @@
   }
   document.addEventListener('keydown', (e) => { const z = document.getElementById('mnemo-fiche'); const film = document.getElementById('diapo-film');
     if (e.key === 'Escape' && z && !z.classList.contains('hidden') && (!film || film.classList.contains('hidden'))) z.classList.add('hidden'); });
+  /* v6 (16 déc. 2026) : ARRIVÉE DEPUIS LE MOTEUR DE RECHERCHE DU PORTAIL. L'adresse porte ?aller=ex:<exercice> ou
+     ?aller=film:<diaporama>. On ouvre le bon niveau et la bonne partie, on fait clignoter la case, et un bandeau propose
+     « ▶ Ouvrir ». Pourquoi un bouton plutôt qu'une ouverture automatique : la voix du navigateur ne démarre qu'après un
+     geste de l'utilisateur, et l'enfant voit ainsi où se trouve l'exercice dans son parcours. */
+  function allerDepuisLien() {
+    let v = ''; try { v = new URLSearchParams(location.search).get('aller') || ''; } catch (e) { return; }
+    if (!v) return;
+    const i = v.indexOf(':'); const type = v.slice(0, i), id = v.slice(i + 1);
+    try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+    let essais = 0;
+    const tente = () => {
+      const PARCOURS = ev('PARCOURS');
+      if (!PARCOURS || !document.querySelector('[data-classe]')) { if ((essais += 1) < 40) setTimeout(tente, 150); return; }
+      let partie = '', k = -1, e = null;
+      for (const [p, L] of Object.entries(PARCOURS)) { const j = (L || []).findIndex((x) => (type === 'film' ? x.savant === id : x.jeu === id)); if (j >= 0) { partie = p; k = j; e = L[j]; break; } }
+      if (!e) return;
+      const cl = (e.classes || [])[0];
+      const onglet = document.querySelector(`[data-classe="${cl}"]`); if (onglet && !onglet.classList.contains('on')) onglet.click();
+      setTimeout(() => {
+        const pb = document.querySelector(`[data-partie="${partie}"]`); if (pb) pb.click();
+        setTimeout(() => {
+          const sel = type === 'film' ? `[data-savant-voir="${partie}"][data-k="${k}"]` : `[data-partie-ex="${partie}"][data-k="${k}"]`;
+          const b = document.querySelector(sel);
+          const caseEl = b && (b.closest('.home-savant') || b);
+          if (caseEl) { caseEl.scrollIntoView({ block: 'center', behavior: 'smooth' }); caseEl.classList.add('mnemo-cible'); setTimeout(() => caseEl.classList.remove('mnemo-cible'), 6000); }
+          let z = document.getElementById('mnemo-aller');
+          if (!z) { z = document.createElement('div'); z.id = 'mnemo-aller'; document.body.appendChild(z); }
+          const SAV = ev('SAVANTS') || []; const sv = type === 'film' ? SAV.find((x) => x.id === id) : null;
+          const titre = sv ? (sv.fiche ? sv.nom : sv.nom) : (e.titre || id);
+          z.innerHTML = `<span>🔎 Ta recherche t'a mené ici : <strong>${echappe(titre)}</strong></span><button type="button" class="mnemo-aller-ok">▶ Ouvrir</button><button type="button" class="mnemo-aller-x" aria-label="Fermer">✕</button>`;
+          z.querySelector('.mnemo-aller-x').addEventListener('click', () => z.remove());
+          z.querySelector('.mnemo-aller-ok').addEventListener('click', () => {
+            z.remove();
+            const bb = document.querySelector(sel);
+            if (bb) bb.click();
+            else if (type === 'film' && sv) { const f = window.diapoLance; if (typeof f === 'function') f(sv, { depuis: 'parcours' }); }
+          });
+        }, 250);
+      }, 150);
+    };
+    tente();
+  }
   function brancheDiapo() {
     const f = ev('diapoLance');
     if (typeof f !== 'function' || f.mnemoAff) return;
@@ -249,15 +291,20 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
 .mf-liste { width:calc(100% - 36px); margin:0 18px 18px; border-collapse:collapse; font-size:.9rem; background:#fff; }
 .mf-liste th { background:#dbe7f7; color:#1f4e8c; text-align:left; padding:6px 8px; }
 .mf-liste td { border-top:1px solid #e2e9f3; padding:5px 8px; vertical-align:top; }
+#mnemo-aller { position:fixed; left:50%; top:12px; transform:translateX(-50%); z-index:405; display:flex; gap:10px; align-items:center; background:#24313f; color:#fff; padding:10px 14px; border-radius:24px; box-shadow:0 8px 24px rgba(0,0,0,.35); font:.95rem Arial,sans-serif; max-width:calc(100% - 24px); }
+.mnemo-aller-ok { font:bold .95rem Arial,sans-serif; background:#e8b04a; color:#24313f; border:0; border-radius:16px; padding:7px 14px; cursor:pointer; white-space:nowrap; }
+.mnemo-aller-x { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.5); border-radius:50%; width:28px; height:28px; cursor:pointer; flex:0 0 auto; }
+.mnemo-cible { animation:mnemoCible 1s ease-in-out 5; box-shadow:0 0 0 4px #e8b04a !important; }
+@keyframes mnemoCible { 50% { box-shadow:0 0 0 9px rgba(232,176,74,.35) !important; } }
 .mf-liste tr.mf-etoile td { background:#eef4fc; font-weight:bold; }
 @media (max-width:640px) { .mf-ref { flex-direction:column; } .mf-ref img { width:100%; height:170px; } .mf-liste th:nth-child(1), .mf-liste td:nth-child(1) { display:none; } .mf-prob { font-size:1.2rem; } }`;
     document.head.appendChild(st);
   }
   function demarre() {
-    style(); applique(); marque(); brancheDiapo();
+    style(); applique(); marque(); brancheDiapo(); allerDepuisLien();
     let t = 0;
     new MutationObserver(() => { clearTimeout(t); t = setTimeout(marque, 30); }).observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarre); else demarre();
-  window.MNEMO_AFFICHAGE = { version: 'v5', sorteDe };
+  window.MNEMO_AFFICHAGE = { version: 'v6', sorteDe };
 })();

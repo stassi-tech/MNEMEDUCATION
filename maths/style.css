@@ -1,4 +1,4 @@
-/* MNEMOMATHS v58 — feuille de style */
+/* MNEMOMATHS v59 — feuille de style */
 /* ============================================================
    MNEMOGRAM — feuille de style
    Reprend l'interface de Mnemart (ambiance de base « Salon Renoir » : beige / bronze),
@@ -718,12 +718,12 @@ body[data-ambiance] .home-mode-button .desc { color:inherit; opacity:.85; }
 /* v54 : texte long : le panneau des bandes reste visible quand on fait défiler le texte */
 .game8 .quiz-grid { align-items:start; }
 .game8 .answer-card { position:sticky; top:52px; max-height:calc(100vh - 60px); overflow-y:auto; }
-/* v58 : étiquettes centrées dans leur bande */
+/* v59 : étiquettes centrées dans leur bande */
 .sx-etq { text-align:center; }
 .sx-etq.serre { white-space:normal; font-size:.82em; line-height:1.05; top:1px; display:block; }
 .sx-etq.deborde { left:auto; }
 
-/* v58 : la phrase, exercice 3 : discours direct et discours indirect */
+/* v59 : la phrase, exercice 3 : discours direct et discours indirect */
 .game9 .dr-texte { font-family:Georgia,serif; line-height:1.9; text-align:left; }
 .game9 .dr-mot { cursor:pointer; border-radius:3px; }
 .game9 .dr-mot:hover { background:rgba(255,255,255,.12); }
