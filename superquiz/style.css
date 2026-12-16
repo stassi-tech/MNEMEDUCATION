@@ -1,4 +1,4 @@
-/* SUPER QUIZ v1 — feuille de style. Les couleurs des six matières sont celles d'un jeu de société de culture générale :
+/* SUPER QUIZ v2 — feuille de style (v2 : compte, choix des questions, bilan). Les couleurs des six matières sont celles d'un jeu de société de culture générale :
    français marron, mathématiques orange, sciences vert, histoire jaune, géographie bleu, culture et arts rose.
    Les questions s'écrivent à la craie sur l'ardoise, comme dans les applications Mneméducation. */
 :root { --ink:#24313f; --muted:#65707d; --paper:#fffdf9; --canvas:#f1eee7; --accent:#9c7a4a; --accent-dark:#7a5c35; --border:#ded8cc;
@@ -102,3 +102,32 @@ main { padding:20px 14px 40px; }
   .ardoise { padding:44px 12px 50px; border-width:7px; }
   .fin-stats { grid-template-columns:1fr 1fr; }
 }
+
+/* v2 : le compte, le choix des questions, le bilan */
+.compte-btn { font:700 .85rem Arial,sans-serif; background:#fff; border:1px solid var(--border); border-radius:18px; padding:6px 12px; cursor:pointer; color:var(--accent-dark); max-width:46vw; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.connexion { max-width:420px; margin:12px auto 0; background:#fff; border:1px solid var(--border); border-radius:10px; padding:14px 16px; font-family:Arial,sans-serif; display:flex; flex-direction:column; gap:8px; box-shadow:0 10px 24px rgba(0,0,0,.12); }
+.connexion input { font:1rem Arial,sans-serif; padding:9px 11px; border:1px solid var(--border); border-radius:8px; }
+.suivant.petit { margin-top:2px; font-size:.95rem; padding:9px 18px; }
+.niveau.petit { min-width:64px; }
+.sources { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+.source { display:flex; flex-direction:column; gap:3px; padding:10px 8px; border-radius:10px; border:2px solid var(--border); background:#fff; cursor:pointer; font-family:Arial,sans-serif; color:var(--ink); }
+.source b { font-size:.92rem; } .source small { color:var(--muted); font-size:.78rem; }
+.source.on { border-color:var(--accent); background:#f7efe0; }
+.source.vide { opacity:.45; cursor:default; }
+.jeux { grid-template-columns:repeat(4,1fr); }
+.coche { color:#2e8b57; font-weight:700; }
+.fin-bilan { display:inline-block; margin-top:8px; font-size:.95rem; color:var(--muted); }
+.bilan-total { font-family:Arial,sans-serif; font-size:1.1rem; margin:14px 0; }
+.barre { height:14px; background:#ece6da; border-radius:8px; overflow:hidden; margin:8px auto 0; max-width:520px; }
+.barre span { display:block; height:100%; background:linear-gradient(90deg,#2e8b57,#7cc48f); }
+.grille-bilan { width:100%; border-collapse:collapse; font-family:Arial,sans-serif; font-size:.85rem; margin-top:8px; }
+.grille-bilan th, .grille-bilan td { padding:6px 6px; border-bottom:1px solid #eee5d6; text-align:left; vertical-align:middle; }
+.grille-bilan thead th { color:var(--muted); font-size:.78rem; }
+.mini { height:8px; background:#ece6da; border-radius:5px; overflow:hidden; } .mini span { display:block; height:100%; }
+.rouge { color:#b3392d; font-weight:700; }
+.bilan-revoir { text-align:left; font-family:Arial,sans-serif; font-size:.9rem; margin-top:10px; }
+.bilan-revoir details { margin:6px 0; } .bilan-revoir summary { font-weight:700; cursor:pointer; }
+.bilan-revoir li { margin:5px 0; line-height:1.4; } .rv-r { color:#2e8b57; font-weight:700; }
+.bilan-parties { text-align:left; font-family:Arial,sans-serif; font-size:.88rem; margin-top:14px; }
+.bilan-parties h3 { font-size:.95rem; color:var(--accent-dark); }
+@media (max-width:640px) { .sources { grid-template-columns:1fr 1fr; } .jeux { grid-template-columns:1fr; } .grille-bilan { font-size:.75rem; } }

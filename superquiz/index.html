@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <!-- SUPER QUIZ v1 (16 déc. 2026, idée de Stéphane) : un grand quiz de culture générale qui mélange les questions
+  <!-- SUPER QUIZ v2 : 4 000 questions, nombre de questions au choix, bilan dans le compte, choix des questions (nouvelles, erreurs, mêmes).
+       SUPER QUIZ v1 (16 déc. 2026, idée de Stéphane) : un grand quiz de culture générale qui mélange les questions
        de toutes les applications Mneméducation, par niveau ou en cumulant plusieurs niveaux. -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,14 +10,27 @@
   <meta name="description" content="Le super quiz de Mneméducation : français, mathématiques, sciences, histoire, géographie, culture et arts, du CE1 à la 3e." />
   <link rel="icon" href="icone.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#22352b" />
-  <link rel="stylesheet" href="style.css?v=1" />
+  <link rel="stylesheet" href="style.css?v=2" />
+  <!-- le compte : le même service que les applications Mneméducation (connexion par e-mail) -->
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 </head>
 <body>
   <header class="bandeau">
     <a class="retour" href="../" title="Retour au portail Mneméducation">← Mneméducation</a>
     <span class="bandeau-titre">SUPER QUIZ</span>
+    <button type="button" class="compte-btn" id="compte-btn">👤 Se connecter</button>
     <span class="version" id="version"></span>
   </header>
+  <div class="connexion hidden" id="connexion">
+    <p><strong>Connecte-toi avec le compte de Mneméducation</strong> (le même que dans les applications) : ton bilan y sera gardé.</p>
+    <input id="cx-mail" type="email" placeholder="Adresse e-mail" autocomplete="username" />
+    <input id="cx-mdp" type="password" placeholder="Mot de passe" autocomplete="current-password" />
+    <button type="button" id="cx-ok" class="suivant petit">Se connecter</button>
+    <p class="aide">Pas encore de compte ? Crée-le dans une application Mneméducation (menu ☰, « Mon compte »).</p>
+    <p id="cx-msg" class="aide"></p>
+  </div>
 
   <main>
     <!-- L'ACCUEIL : les niveaux, puis le jeu -->
@@ -29,7 +43,14 @@
       <p class="aide">Un seul niveau, ou plusieurs pour un super quiz cumulatif.</p>
       <div class="niveaux" id="niveaux"></div>
 
-      <h2 class="etape">2. Choisis ton jeu</h2>
+      <h2 class="etape">2. Combien de questions ?</h2>
+      <p class="aide">Pour la partie rapide et pour une seule matière.</p>
+      <div class="niveaux" id="nombres"></div>
+
+      <h2 class="etape" id="etape-source">3. Quelles questions ?</h2>
+      <div class="sources" id="sources"></div>
+
+      <h2 class="etape">4. Choisis ton jeu</h2>
       <div class="jeux">
         <button type="button" class="jeu" data-mode="defi">
           <span class="jeu-ico">🏆</span><span class="jeu-nom">Le grand défi</span>
@@ -37,16 +58,21 @@
         </button>
         <button type="button" class="jeu" data-mode="rapide">
           <span class="jeu-ico">⚡</span><span class="jeu-nom">Partie rapide</span>
-          <span class="jeu-txt">Vingt questions, toutes matières mélangées.</span>
+          <span class="jeu-txt">Le nombre de questions que tu as choisi, toutes matières mélangées.</span>
         </button>
         <button type="button" class="jeu" data-mode="matiere">
           <span class="jeu-ico">🎯</span><span class="jeu-nom">Une seule matière</span>
-          <span class="jeu-txt">Quinze questions dans la matière de ton choix.</span>
+          <span class="jeu-txt">Le nombre de questions que tu as choisi, dans la matière de ton choix.</span>
+        </button>
+        <button type="button" class="jeu" data-mode="bilan">
+          <span class="jeu-ico">📊</span><span class="jeu-nom">Mon bilan</span>
+          <span class="jeu-txt">Les questions que tu as réussies, et celles qu'il te reste à revoir.</span>
         </button>
       </div>
       <div class="matieres hidden" id="matieres"></div>
       <p class="compte" id="compte"></p>
       <p class="records" id="records"></p>
+      <p class="aide" id="compte-etat"></p>
     </section>
 
     <!-- LE JEU -->
@@ -84,10 +110,22 @@
       <h1 class="marque" id="fin-titre"></h1>
       <p class="fin-msg" id="fin-msg"></p>
       <div class="fin-stats" id="fin-stats"></div>
-      <div class="fin-boutons"><button type="button" class="suivant" id="rejouer">Rejouer</button><button type="button" class="secondaire" id="menu">Changer de jeu</button></div>
+      <div class="fin-boutons"><button type="button" class="suivant" id="rejouer">Rejouer</button><button type="button" class="secondaire" id="fin-bilan">📊 Mon bilan</button><button type="button" class="secondaire" id="menu">Changer de jeu</button></div>
+    </section>
+
+    <!-- MON BILAN -->
+    <section id="bilan" class="panneau hidden">
+      <h1 class="marque">Mon <span>bilan</span></h1>
+      <div class="bilan-total" id="bilan-total"></div>
+      <div id="bilan-grille"></div>
+      <h2 class="etape" id="bilan-revoir-titre"></h2>
+      <button type="button" class="suivant" id="bilan-revoir-btn">S'entraîner sur ces questions</button>
+      <div class="bilan-revoir" id="bilan-revoir"></div>
+      <div class="bilan-parties" id="bilan-parties"></div>
+      <button type="button" class="secondaire" id="bilan-retour">← Retour</button>
     </section>
   </main>
 
-  <script defer src="app.js?v=1"></script>
+  <script defer src="app.js?v=2"></script>
 </body>
 </html>
