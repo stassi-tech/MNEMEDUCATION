@@ -70,7 +70,7 @@
          la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
          Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v28';
+const APP_VERSION = 'v29';
 
 
 const $ = (id) => document.getElementById(id);
@@ -7107,6 +7107,61 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
+  ]
+ }
+]);
+/* ============================================================
+   16 déc. 2026 (Stéphane) : LES DIAPORAMAS DE MÉTIERS (cases vertes), dans le parcours comme les savants.
+   ============================================================ */
+SAVANTS.push(...[
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Assistant maternel",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-assistant-maternel",
+  "partie": "lire",
+  "apres": "ce-recits",
+  "titre": "Un métier : assistant maternel",
+  "retenir": "L'assistant maternel, ou la nounou, garde les jeunes enfants pendant que leurs parents travaillent ; il joue, lit des histoires, aide à grandir.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Jean_Sim%C3%A9on_Chardin_-_La_Gouvernante_%28The_Governess%29_-_WGA04762.jpg?width=1280",
+   "leg": "La Gouvernante, tableau de Chardin (1739)"
+  },
+  "texte": "Tu viens de lire des récits. Quand on est tout petit, ce sont les parents, ou la nounou, qui lisent les histoires. L'assistant maternel, qu'on appelle souvent la nounou, garde chez lui de jeunes enfants pendant que leurs parents travaillent. Il leur prépare les repas, les fait dormir, joue avec eux, les emmène au parc. Il leur lit aussi des histoires, en changeant de voix pour chaque personnage : c'est comme cela que les enfants découvrent les livres. Autrefois, dans les familles riches, une gouvernante s'occupait des enfants. Sur ce tableau de Chardin, elle brosse le chapeau d'un petit garçon qui part à l'école, avant de le laisser partir. Pour devenir assistant maternel, il faut suivre une formation et recevoir un agrément : on doit savoir assurer la sécurité des petits.",
+  "questions": [
+   {
+    "q": "Comment appelle-t-on souvent l'assistant maternel ?",
+    "r": "la nounou",
+    "f": [
+     "le maître",
+     "le facteur"
+    ],
+    "e": "On l'appelle souvent <strong>la nounou</strong>."
+   },
+   {
+    "q": "Que fait l'assistant maternel ?",
+    "r": "il garde les jeunes enfants",
+    "f": [
+     "il conduit les trains",
+     "il soigne les animaux"
+    ],
+    "e": "Il <strong>garde les jeunes enfants</strong> pendant que les parents travaillent."
+   },
+   {
+    "q": "Comment rendre une histoire lue à voix haute plus vivante ?",
+    "r": "en changeant de voix pour chaque personnage",
+    "f": [
+     "en lisant très vite",
+     "en lisant sans regarder"
+    ],
+    "e": "On peut <strong>changer de voix pour chaque personnage</strong>."
+   }
+  ],
+  "cours": [
+   0
   ]
  }
 ]);

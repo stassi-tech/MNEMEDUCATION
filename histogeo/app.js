@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v15';
+const APP_VERSION = 'v16';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -7436,6 +7436,161 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
+  ]
+ }
+]);
+/* ============================================================
+   16 déc. 2026 (Stéphane) : LES DIAPORAMAS DE MÉTIERS (cases vertes), dans le parcours comme les savants.
+   ============================================================ */
+SAVANTS.push(...[
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Aide-soignant",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-aide-soignant",
+  "partie": "emc",
+  "apres": "ce-emc-regles",
+  "titre": "Un métier : aide-soignant",
+  "retenir": "L'aide-soignant aide les malades et les personnes âgées dans les gestes de chaque jour, avec douceur et respect.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Hospices_-_Salle_des_P%C3%B4vres_%28Beaune%29.jpg?width=1280",
+   "leg": "La grande salle des malades de l'Hôtel-Dieu de Beaune, fondé en 1443"
+  },
+  "texte": "Tu viens de parler du respect des autres. Certains métiers consistent justement à prendre soin des autres. L'aide-soignant, ou l'aide-soignante, travaille à l'hôpital ou dans une maison de retraite. Il aide les personnes malades ou très âgées à se lever, à se laver, à s'habiller et à manger. Il mesure aussi la température, observe si le malade va mieux, et prévient l'infirmière ou le médecin si quelque chose ne va pas. Ce métier demande de la patience, de la douceur et beaucoup de respect : il faut aider sans brusquer, et parler gentiment. Voici une très ancienne salle de malades, à Beaune, en Bourgogne. Il y a près de six cents ans, des religieuses y soignaient déjà les pauvres, dans des lits alignés le long des murs.",
+  "questions": [
+   {
+    "q": "Où travaille un aide-soignant ?",
+    "r": "à l'hôpital ou en maison de retraite",
+    "f": [
+     "dans une boulangerie",
+     "sur un bateau de pêche"
+    ],
+    "e": "Il travaille <strong>à l'hôpital ou en maison de retraite</strong>."
+   },
+   {
+    "q": "Quelle qualité faut-il pour être aide-soignant ?",
+    "r": "la patience et la douceur",
+    "f": [
+     "la vitesse au football",
+     "savoir peindre"
+    ],
+    "e": "Il faut de <strong>la patience et de la douceur</strong>."
+   },
+   {
+    "q": "Qui l'aide-soignant prévient-il si un malade va mal ?",
+    "r": "l'infirmière ou le médecin",
+    "f": [
+     "le boulanger",
+     "le facteur"
+    ],
+    "e": "Il prévient <strong>l'infirmière ou le médecin</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Enseignant",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-enseignant",
+  "partie": "histoire",
+  "apres": "ce-temps",
+  "titre": "Un métier : enseignant",
+  "retenir": "L'enseignant, professeur des écoles ou professeur au collège, apprend aux élèves à lire, écrire, compter et comprendre le monde.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Anker_Die_Dorfschule_von_1848_1896.jpg?width=1280",
+   "leg": "L'école du village, tableau d'Albert Anker (1896)"
+  },
+  "texte": "Tu viens de voir la différence entre le passé proche et le passé lointain. L'école aussi a changé avec le temps ! Voici une classe de village, il y a plus de cent ans, peinte par Albert Anker. Les élèves sont nombreux, assis sur de longs bancs. Le maître, debout, fait la leçon. On écrit à la plume et à l'encre. Aujourd'hui, à l'école primaire, on dit professeur des écoles. Il enseigne toutes les matières : le français, les maths, les sciences, l'histoire. Au collège, chaque matière a son professeur. Tous préparent les leçons, corrigent les cahiers, et cherchent comment aider chaque élève à progresser. C'est grâce à Jules Ferry que l'école est devenue gratuite et obligatoire pour tous les enfants de France. Tu vas le découvrir juste après !",
+  "questions": [
+   {
+    "q": "Comment appelle-t-on aujourd'hui le maître de l'école primaire ?",
+    "r": "professeur des écoles",
+    "f": [
+     "instituteur du roi",
+     "docteur"
+    ],
+    "e": "On dit <strong>professeur des écoles</strong>."
+   },
+   {
+    "q": "Avec quoi écrivaient les élèves d'autrefois ?",
+    "r": "une plume et de l'encre",
+    "f": [
+     "un stylo à bille",
+     "un ordinateur"
+    ],
+    "e": "Ils écrivaient avec <strong>une plume et de l'encre</strong>."
+   },
+   {
+    "q": "Qui a rendu l'école gratuite et obligatoire ?",
+    "r": "Jules Ferry",
+    "f": [
+     "Louis XIV",
+     "Napoléon"
+    ],
+    "e": "C'est <strong>Jules Ferry</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Facteur",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-facteur",
+  "partie": "geo",
+  "apres": "ce-loger",
+  "titre": "Un métier : facteur",
+  "retenir": "Le facteur distribue le courrier et les colis ; grâce à l'adresse (numéro, rue, code postal, ville), il trouve chaque maison.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Vincent_van_Gogh_-_Portret_van_de_postbode_Joseph_Roulin.jpg?width=1280",
+   "leg": "Le facteur Joseph Roulin, peint par Vincent van Gogh (1888)"
+  },
+  "texte": "Tu viens de voir comment on se loge en France. Chaque logement a une adresse, et le facteur les connaît toutes ! Le facteur, ou la factrice, distribue chaque jour les lettres, les journaux et les petits colis. Il fait sa tournée à pied, à vélo ou en voiture électrique jaune. Pour trouver la bonne boîte aux lettres, il lit l'adresse : le nom, le numéro, la rue, puis le code postal et la ville. Le code postal, ce sont cinq chiffres qui indiquent la commune. Voici un facteur célèbre : Joseph Roulin, l'ami de Vincent van Gogh à Arles. Le peintre l'a représenté dans son bel uniforme bleu, avec sa casquette marquée « Postes ». Le facteur rend aussi service aux personnes âgées, en passant les voir chaque jour.",
+  "questions": [
+   {
+    "q": "Que lit le facteur pour trouver la bonne maison ?",
+    "r": "l'adresse",
+    "f": [
+     "la météo",
+     "un poème"
+    ],
+    "e": "Il lit <strong>l'adresse</strong> : numéro, rue, code postal, ville."
+   },
+   {
+    "q": "Combien de chiffres a un code postal français ?",
+    "r": "cinq",
+    "f": [
+     "deux",
+     "dix"
+    ],
+    "e": "Un code postal a <strong>cinq chiffres</strong>."
+   },
+   {
+    "q": "Quel peintre a fait le portrait du facteur Joseph Roulin ?",
+    "r": "Vincent van Gogh",
+    "f": [
+     "Claude Monet",
+     "Manet"
+    ],
+    "e": "C'est <strong>Vincent van Gogh</strong>."
+   }
+  ],
+  "cours": [
+   0
   ]
  }
 ]);

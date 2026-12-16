@@ -61,7 +61,7 @@
    v42 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v43 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v48';
+const APP_VERSION = 'v49';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -8936,6 +8936,261 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
+  ]
+ }
+]);
+/* ============================================================
+   16 déc. 2026 (Stéphane) : LES DIAPORAMAS DE MÉTIERS (cases vertes), dans le parcours comme les savants.
+   ============================================================ */
+SAVANTS.push(...[
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Éleveur",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-eleveur",
+  "partie": "vivant",
+  "apres": "ce-chaine",
+  "titre": "Un métier : éleveur",
+  "retenir": "L'éleveur s'occupe chaque jour de ses animaux : il les nourrit, les soigne et les fait se reproduire ; il connaît ce que mange chaque espèce.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Rosa_Bonheur_-_Ploughing_in_Nevers_-_Google_Art_Project.jpg?width=1280",
+   "leg": "Labourage nivernais, tableau de Rosa Bonheur (1849), musée d'Orsay"
+  },
+  "texte": "Tu viens de voir qui mange quoi dans la nature. Un éleveur connaît très bien ce que mangent ses animaux : c'est son métier. L'éleveur s'occupe de vaches, de moutons, de chèvres, de cochons ou de poules. Tous les jours, même le dimanche, il les nourrit, leur donne à boire et nettoie leur étable. Les vaches et les moutons sont herbivores : ils broutent l'herbe des prés, et l'hiver, ils mangent du foin. Les poules, elles, mangent des graines, mais aussi des vers et des insectes. L'éleveur surveille la santé de ses bêtes, aide les vaches à mettre au monde leurs veaux, et trait les vaches laitières matin et soir. Sur ce tableau de Rosa Bonheur, des bœufs puissants tirent la charrue dans un champ. Autrefois, les animaux de la ferme aidaient aussi aux travaux des champs. Grâce aux éleveurs, nous avons du lait, du fromage, des œufs et de la viande.",
+  "questions": [
+   {
+    "q": "Que mangent les vaches dans les prés ?",
+    "r": "de l'herbe",
+    "f": [
+     "de la viande",
+     "des poissons"
+    ],
+    "e": "Les vaches sont herbivores : elles mangent de l'<strong>herbe</strong>."
+   },
+   {
+    "q": "Que fait l'éleveur chaque jour ?",
+    "r": "il nourrit et soigne ses animaux",
+    "f": [
+     "il construit des maisons",
+     "il répare des voitures"
+    ],
+    "e": "Il <strong>nourrit et soigne ses animaux</strong>, tous les jours."
+   },
+   {
+    "q": "Que nous donnent les poules ?",
+    "r": "des œufs",
+    "f": [
+     "du lait",
+     "de la laine"
+    ],
+    "e": "Les poules nous donnent des <strong>œufs</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Dentiste",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-dentiste",
+  "partie": "vivant",
+  "apres": "ce-sante",
+  "titre": "Un métier : dentiste",
+  "retenir": "Le dentiste soigne les dents et la bouche ; il conseille de se brosser les dents deux fois par jour et de manger peu de sucre.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Toothbrush%2C_Toothpaste%2C_Dental_Care_%28571741%29.jpg?width=1280",
+   "leg": "Une brosse à dents et du dentifrice"
+  },
+  "texte": "Tu viens de voir comment grandir et rester en bonne santé. Pour garder des dents saines, il y a un spécialiste : le dentiste. Le dentiste soigne les dents abîmées. Quand une dent a une carie, un petit trou fait par les microbes et le sucre, il la nettoie et la bouche avec un plombage. Il vérifie aussi que les nouvelles dents poussent bien. Vers six ans, les dents de lait tombent une à une, et les dents définitives les remplacent. Celles-là, on les garde toute sa vie ! Pour éviter les caries, le dentiste donne toujours les mêmes conseils : se brosser les dents au moins deux fois par jour, pendant deux minutes, et ne pas manger trop de sucreries. Il faut aller chez le dentiste une fois par an, même quand on n'a pas mal.",
+  "questions": [
+   {
+    "q": "Combien de fois par jour faut-il se brosser les dents ?",
+    "r": "au moins deux fois",
+    "f": [
+     "une fois par semaine",
+     "jamais"
+    ],
+    "e": "Au moins <strong>deux fois par jour</strong>, pendant deux minutes."
+   },
+   {
+    "q": "Qu'est-ce qu'une carie ?",
+    "r": "un petit trou dans une dent",
+    "f": [
+     "une brosse à dents",
+     "une dent de lait"
+    ],
+    "e": "Une carie est <strong>un petit trou dans la dent</strong>, fait par les microbes et le sucre."
+   },
+   {
+    "q": "Vers quel âge les dents de lait commencent-elles à tomber ?",
+    "r": "vers six ans",
+    "f": [
+     "à un an",
+     "à vingt ans"
+    ],
+    "e": "Elles tombent à partir de <strong>six ans environ</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Plombier",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-plombier",
+  "partie": "matiere",
+  "apres": "ce-eau",
+  "titre": "Un métier : plombier",
+  "retenir": "Le plombier installe et répare les tuyaux, les robinets et le chauffage ; il sait que l'eau qui gèle prend plus de place et peut faire éclater un tuyau.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Footprint_Pipe_Wrench.jpg?width=1280",
+   "leg": "Une clé à tuyau, l'outil du plombier"
+  },
+  "texte": "Tu viens d'étudier les changements d'état de l'eau. Le plombier, lui, connaît bien l'eau : il la fait arriver dans les maisons. Il installe les tuyaux, les robinets, les lavabos, les douches et les toilettes. Il répare les fuites et débouche les éviers. Son outil le plus connu est la clé à tuyau, qui serre et desserre les raccords, comme sur cette image. L'hiver, le plombier est très occupé. Quand il gèle, l'eau des tuyaux devient de la glace. Or la glace prend plus de place que l'eau liquide : elle pousse sur les parois, et le tuyau peut éclater ! C'est pourquoi on protège les tuyaux du froid. Le plombier installe aussi souvent le chauffage : on dit qu'il est plombier-chauffagiste.",
+  "questions": [
+   {
+    "q": "Pourquoi un tuyau peut-il éclater quand il gèle ?",
+    "r": "la glace prend plus de place que l'eau",
+    "f": [
+     "l'eau s'évapore",
+     "le tuyau fond"
+    ],
+    "e": "En gelant, l'eau devient de la glace, qui <strong>prend plus de place</strong>."
+   },
+   {
+    "q": "Quel outil utilise le plombier pour serrer les raccords ?",
+    "r": "la clé à tuyau",
+    "f": [
+     "le pinceau",
+     "la truelle"
+    ],
+    "e": "Il utilise la <strong>clé à tuyau</strong>."
+   },
+   {
+    "q": "Que répare le plombier ?",
+    "r": "les fuites d'eau",
+    "f": [
+     "les dents",
+     "les livres"
+    ],
+    "e": "Il répare <strong>les fuites d'eau</strong>, installe tuyaux et robinets."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Agent de sécurité",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-agent-securite",
+  "partie": "technique",
+  "apres": "ce-secu",
+  "titre": "Un métier : agent de sécurité",
+  "retenir": "L'agent de sécurité surveille un lieu pour protéger les personnes : il prévient les accidents, connaît les sorties de secours et donne l'alerte.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg?width=1280",
+   "leg": "La Ronde de nuit, tableau de Rembrandt (1642), Rijksmuseum, Amsterdam"
+  },
+  "texte": "Tu viens d'apprendre les règles de sécurité à la maison. Dans les magasins, les musées ou les stades, des agents de sécurité veillent sur nous. L'agent de sécurité surveille les lieux, à pied ou devant des écrans reliés à des caméras. Il vérifie que les sorties de secours sont libres et que les extincteurs sont à leur place. S'il y a un incendie ou un accident, il donne l'alerte, appelle les secours et aide les gens à sortir dans le calme. Il connaît les gestes de premiers secours. Il y a très longtemps, ce sont les habitants eux-mêmes qui gardaient leur ville. Sur ce célèbre tableau de Rembrandt, La Ronde de nuit, une compagnie de la garde d'Amsterdam se met en marche, avec ses tambours et ses lances. Aujourd'hui, la sécurité est un vrai métier, qui s'apprend.",
+  "questions": [
+   {
+    "q": "Que vérifie l'agent de sécurité ?",
+    "r": "que les sorties de secours sont libres",
+    "f": [
+     "que le pain est cuit",
+     "que les dents sont propres"
+    ],
+    "e": "Il vérifie que <strong>les sorties de secours sont libres</strong>."
+   },
+   {
+    "q": "Que fait l'agent de sécurité en cas d'incendie ?",
+    "r": "il donne l'alerte et aide les gens à sortir",
+    "f": [
+     "il se cache",
+     "il continue à regarder les écrans"
+    ],
+    "e": "Il <strong>donne l'alerte et aide les gens à sortir</strong> dans le calme."
+   },
+   {
+    "q": "Qui a peint La Ronde de nuit ?",
+    "r": "Rembrandt",
+    "f": [
+     "Vermeer",
+     "Monet"
+    ],
+    "e": "C'est <strong>Rembrandt</strong>, en 1642."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Jardinier-paysagiste",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-jardinier",
+  "partie": "vivant",
+  "apres": "ce-vivant",
+  "titre": "Un métier : jardinier-paysagiste",
+  "retenir": "Le jardinier-paysagiste crée et entretient les jardins et les parcs ; il connaît les besoins des plantes : eau, lumière, terre.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/G._Caillebotte_-_Les_jardiniers.jpg?width=1280",
+   "leg": "Les Jardiniers, tableau de Gustave Caillebotte"
+  },
+  "texte": "Tu viens d'étudier les besoins des êtres vivants. Les plantes ont besoin d'eau, de lumière et d'une bonne terre. Le jardinier le sait bien ! Le jardinier-paysagiste crée et entretient les jardins, les parcs et les espaces verts des villes. Il plante des arbres, des fleurs et des légumes, taille les haies et tond les pelouses. Sur ce tableau de Gustave Caillebotte, deux jardiniers arrosent un potager, avec de grands arrosoirs. Les cloches de verre protègent les jeunes plants du froid. Le jardinier choisit les plantes selon la lumière : certaines aiment le soleil, d'autres l'ombre. Il observe la terre, l'arrose quand elle est sèche, et lutte contre les insectes nuisibles, de plus en plus sans produits chimiques. Le mot jardinier s'écrit avec ier à la fin, comme beaucoup de noms de métiers : pâtissier, pompier, fermier.",
+  "questions": [
+   {
+    "q": "De quoi les plantes ont-elles besoin pour vivre ?",
+    "r": "d'eau, de lumière et de terre",
+    "f": [
+     "de chocolat",
+     "de bruit"
+    ],
+    "e": "Elles ont besoin <strong>d'eau, de lumière et d'une bonne terre</strong>."
+   },
+   {
+    "q": "Que font les jardiniers du tableau de Caillebotte ?",
+    "r": "ils arrosent un potager",
+    "f": [
+     "ils peignent un mur",
+     "ils pêchent"
+    ],
+    "e": "Ils <strong>arrosent un potager</strong>."
+   },
+   {
+    "q": "Comment se termine le mot « jardinier » ?",
+    "r": "par -ier",
+    "f": [
+     "par -é",
+     "par -iez"
+    ],
+    "e": "Jardinier se termine par <strong>-ier</strong>, comme pompier."
+   }
+  ],
+  "cours": [
+   0
   ]
  }
 ]);

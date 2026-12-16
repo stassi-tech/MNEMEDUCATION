@@ -86,7 +86,7 @@
    v42 : sur les boutons de l'accueil, en petit : combien de fois l'exercice a été fait et la moyenne (avec un compte)
 */
 /* v44 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v47';
+const APP_VERSION = 'v48';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -8609,6 +8609,61 @@ const SAVANTS = [
  }
 ];
 const DIAPO_INTRO = 'Les savants qui ont fait l\'histoire des mots et de leur orthographe racontent leur vie, en images.';
+/* ============================================================
+   16 déc. 2026 (Stéphane) : LES DIAPORAMAS DE MÉTIERS (cases vertes), dans le parcours comme les savants.
+   ============================================================ */
+SAVANTS.push(...[
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Boulanger",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-boulanger",
+  "partie": "lexique",
+  "apres": "ce-familles",
+  "titre": "Un métier : boulanger",
+  "retenir": "Le boulanger pétrit la pâte la nuit et fait cuire le pain au four ; boulanger, boulangère et boulangerie sont de la même famille de mots.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Boulangerie_de_Saint-Maurice-de-Beynost_%28Ain%2C_France%29_-_des_baguettes_de_pain.JPG?width=1280",
+   "leg": "Des baguettes de pain dans une boulangerie"
+  },
+  "texte": "Tu viens de découvrir les familles de mots. En voici une très appétissante : boulanger, boulangère, boulangerie, boulange. Le boulanger se lève très tôt, souvent au milieu de la nuit. Il mélange de la farine, de l'eau, du sel et de la levure. Puis il pétrit la pâte longtemps, pour qu'elle devienne souple. La pâte doit ensuite reposer : grâce à la levure, elle gonfle. Le boulanger la façonne en baguettes, en boules ou en pains de campagne, et les enfourne dans un four très chaud. Le matin, quand tu passes devant la boulangerie, ça sent bon le pain chaud ! Le boulanger prépare aussi des croissants et des brioches. Retiens bien : boulanger s'écrit avec un seul l, comme toute sa famille.",
+  "questions": [
+   {
+    "q": "Quel mot est de la même famille que « boulanger » ?",
+    "r": "boulangerie",
+    "f": [
+     "boulevard",
+     "bouleau"
+    ],
+    "e": "<strong>Boulangerie</strong> est de la même famille : c'est le magasin du boulanger."
+   },
+   {
+    "q": "Qu'est-ce qui fait gonfler la pâte à pain ?",
+    "r": "la levure",
+    "f": [
+     "le sel",
+     "le sucre glace"
+    ],
+    "e": "C'est la <strong>levure</strong> qui fait gonfler la pâte."
+   },
+   {
+    "q": "Quand le boulanger commence-t-il à travailler ?",
+    "r": "très tôt, souvent la nuit",
+    "f": [
+     "à midi",
+     "le soir seulement"
+    ],
+    "e": "Il commence <strong>très tôt, souvent la nuit</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ }
+]);
 /* ============================================================
    LES DIAPORAMAS DES SAVANTS (bouton 🎬 du bandeau, comme dans Mnemart)
    Pourquoi : la mémoire, ce n'est pas seulement celle des leçons ; c'est aussi celle de l'histoire des sciences.

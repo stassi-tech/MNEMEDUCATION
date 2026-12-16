@@ -66,7 +66,7 @@
    v47 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v48 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v52';
+const APP_VERSION = 'v53';
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
    v6 : les exercices et les quiz de cours du 6e – 5e (relatifs, calcul littéral, π, statistiques, probabilités, symétrie centrale…).
@@ -7555,6 +7555,211 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
+  ]
+ }
+]);
+/* ============================================================
+   16 déc. 2026 (Stéphane) : LES DIAPORAMAS DE MÉTIERS (cases vertes), dans le parcours comme les savants.
+   ============================================================ */
+SAVANTS.push(...[
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Caissier",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-caissier",
+  "partie": "grandeurs",
+  "apres": "ce-monnaie",
+  "titre": "Un métier : caissier",
+  "retenir": "Le caissier enregistre les achats, annonce le total et rend la monnaie : il calcule vite et sans erreur.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Cash_register_Japan2007.JPG?width=1280",
+   "leg": "Des caisses enregistreuses dans un magasin"
+  },
+  "texte": "Tu viens de compter avec la monnaie. C'est le travail de tous les jours du caissier, ou de la caissière. Au supermarché, le caissier passe chaque article devant le lecteur : un petit bip, et le prix s'affiche. À la fin, la caisse fait l'addition et annonce le total. Si le client paie avec un billet, le caissier doit rendre la monnaie. Par exemple, pour un achat de sept euros payé avec un billet de dix euros, il rend trois euros. Pour rendre la monnaie, on peut compter en avançant : sept euros, plus un, huit, plus deux, dix. On a rendu trois euros. Le caissier doit être attentif, aimable et rapide, car les clients attendent. Le soir, il compte l'argent de sa caisse pour vérifier qu'il ne manque rien.",
+  "questions": [
+   {
+    "q": "Un achat de 7 € est payé avec un billet de 10 €. Combien le caissier rend-il ?",
+    "r": "3 €",
+    "f": [
+     "17 €",
+     "7 €"
+    ],
+    "e": "10 − 7 = <strong>3 €</strong>."
+   },
+   {
+    "q": "Que fait la caisse à la fin des achats ?",
+    "r": "elle fait l'addition",
+    "f": [
+     "elle chante",
+     "elle range les courses"
+    ],
+    "e": "La caisse <strong>fait l'addition</strong> et annonce le total."
+   },
+   {
+    "q": "Que fait le caissier le soir ?",
+    "r": "il compte l'argent de sa caisse",
+    "f": [
+     "il fait le pain",
+     "il range la mer"
+    ],
+    "e": "Il <strong>compte l'argent</strong> pour vérifier qu'il ne manque rien."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Menuisier",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-menuisier",
+  "partie": "geometrie",
+  "apres": "ce-angle",
+  "titre": "Un métier : menuisier",
+  "retenir": "Le menuisier fabrique des meubles, des portes et des fenêtres en bois ; il vérifie ses angles droits avec une équerre.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/La_Tour_-_Saint_Joseph_charpentier%2C_vers_1642_-_1644%2C_RF_1948_27.jpg?width=1280",
+   "leg": "Saint Joseph charpentier, tableau de Georges de La Tour, musée du Louvre"
+  },
+  "texte": "Tu viens de travailler sur l'angle droit. Pour un menuisier, l'angle droit est essentiel ! Le menuisier fabrique en bois des tables, des étagères, des portes et des fenêtres. Il mesure, scie, rabote et assemble les morceaux de bois. Pour qu'une porte ferme bien et qu'une étagère soit droite, tous les coins doivent être des angles droits. Le menuisier les vérifie sans arrêt avec son équerre, comme tu l'as fait dans ton exercice. Le charpentier, lui, construit les grandes pièces de bois qui soutiennent les toits. Sur ce tableau de Georges de La Tour, un charpentier perce une poutre avec une tarière, éclairé par une bougie que tient un enfant. Dans l'atelier, ça sent bon le bois et la sciure !",
+  "questions": [
+   {
+    "q": "Quel outil sert à vérifier un angle droit ?",
+    "r": "l'équerre",
+    "f": [
+     "le compas",
+     "le marteau"
+    ],
+    "e": "On vérifie un angle droit avec une <strong>équerre</strong>."
+   },
+   {
+    "q": "Que fabrique le menuisier ?",
+    "r": "des meubles, des portes et des fenêtres en bois",
+    "f": [
+     "du pain",
+     "des médicaments"
+    ],
+    "e": "Il fabrique <strong>des meubles, des portes et des fenêtres</strong>."
+   },
+   {
+    "q": "Pourquoi les coins d'une porte doivent-ils être des angles droits ?",
+    "r": "pour qu'elle ferme bien",
+    "f": [
+     "pour qu'elle soit plus lourde",
+     "pour la décoration seulement"
+    ],
+    "e": "Avec des angles droits, la porte <strong>ferme bien</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Livreur",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-livreur",
+  "partie": "geometrie",
+  "apres": "ce-repere",
+  "titre": "Un métier : livreur",
+  "retenir": "Le livreur apporte les colis et les repas chez les gens ; il doit savoir se repérer sur un plan pour trouver chaque adresse.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Cargo-Bike_Esch-Alzette_03.jpg?width=1280",
+   "leg": "Un vélo cargo de livraison"
+  },
+  "texte": "Tu viens d'apprendre à te repérer sur un quadrillage. Un livreur se repère toute la journée ! Le livreur apporte des colis, des courses ou des repas chez les gens. Il roule à vélo, en scooter, en camionnette, et de plus en plus souvent en vélo cargo, comme celui-ci, qui ne pollue pas. Pour trouver chaque adresse, il suit un plan, souvent sur son téléphone. Les plans des villes sont parfois quadrillés : une lettre pour les colonnes, un chiffre pour les lignes, comme B3. Tu sais faire ! Le livreur organise sa tournée pour faire le moins de chemin possible. Il doit être ponctuel et prendre soin des paquets. Avec les achats sur Internet, il y a de plus en plus de livreurs dans les villes.",
+  "questions": [
+   {
+    "q": "De quoi le livreur a-t-il besoin pour trouver une adresse ?",
+    "r": "d'un plan",
+    "f": [
+     "d'une équerre",
+     "d'un thermomètre"
+    ],
+    "e": "Il se repère avec <strong>un plan</strong>."
+   },
+   {
+    "q": "Quel véhicule de livraison ne pollue pas ?",
+    "r": "le vélo cargo",
+    "f": [
+     "le camion",
+     "la camionnette à essence"
+    ],
+    "e": "Le <strong>vélo cargo</strong> ne pollue pas."
+   },
+   {
+    "q": "Sur un plan quadrillé, que veut dire B3 ?",
+    "r": "la colonne B et la ligne 3",
+    "f": [
+     "la page 3 du livre B",
+     "trois bus"
+    ],
+    "e": "B3 = <strong>colonne B, ligne 3</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Serveur",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-serveur",
+  "partie": "nombres",
+  "apres": "ce-addsous",
+  "titre": "Un métier : serveur",
+  "retenir": "Le serveur accueille les clients au restaurant, prend la commande, apporte les plats et calcule l'addition.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/La_Serveuse_de_bocks_%281878-1879%29_-_Edouard_Manet_%28Mus%C3%A9e_d%27Orsay%29.jpg?width=1280",
+   "leg": "La Serveuse de bocks, tableau d'Édouard Manet, musée d'Orsay"
+  },
+  "texte": "Tu viens de faire des additions. Au restaurant, l'addition, c'est aussi le papier qu'on donne aux clients à la fin du repas ! Le serveur, ou la serveuse, accueille les clients, les installe à une table et note leur commande. Il apporte les plats et les boissons, souvent plusieurs assiettes à la fois, sans rien renverser. À la fin du repas, il prépare l'addition : il additionne le prix de tout ce qui a été commandé. Par exemple, une pizza à douze euros et une limonade à trois euros : douze plus trois, quinze euros. Voici une serveuse peinte par Édouard Manet, dans un café de Paris. Elle porte plusieurs verres de bière à la fois, tout en regardant ailleurs : il faut de l'habileté ! Le serveur doit être aimable, rapide et avoir une bonne mémoire.",
+  "questions": [
+   {
+    "q": "Une pizza à 12 € et une limonade à 3 €. Combien coûte l'addition ?",
+    "r": "15 €",
+    "f": [
+     "9 €",
+     "123 €"
+    ],
+    "e": "12 + 3 = <strong>15 €</strong>."
+   },
+   {
+    "q": "Au restaurant, qu'est-ce que l'addition ?",
+    "r": "le papier avec le prix à payer",
+    "f": [
+     "un plat",
+     "une table"
+    ],
+    "e": "C'est <strong>le papier avec le total à payer</strong>."
+   },
+   {
+    "q": "Qui a peint La Serveuse de bocks ?",
+    "r": "Édouard Manet",
+    "f": [
+     "Rembrandt",
+     "Van Gogh"
+    ],
+    "e": "C'est <strong>Édouard Manet</strong>."
+   }
+  ],
+  "cours": [
+   0
   ]
  }
 ]);
