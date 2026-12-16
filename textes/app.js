@@ -70,7 +70,7 @@
          la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
          Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v26';
+const APP_VERSION = 'v27';
 
 
 const $ = (id) => document.getElementById(id);
@@ -6743,6 +6743,373 @@ const SAVANTS = [
   },
 ];
 const DIAPO_INTRO = 'Les écrivains racontent leur vie, en images.';
+/* ============================================================
+   16 déc. 2026 (Stéphane) : LES DIAPORAMAS D'ŒUVRES D'ART, dans le parcours comme les savants.
+   Une narratrice présente l'œuvre et la relie à l'exercice d'avant et à celui d'après ;
+   puis quatre questions. Les œuvres viennent des fichiers de Mnemart (colonnes « Lien programme »).
+   ============================================================ */
+SAVANTS.push(...[
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Les Jeux d'enfants",
+  "dates": "Pieter Bruegel l'Ancien, 1560",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-jeux-enfants",
+  "partie": "lire",
+  "apres": "ce-recits",
+  "titre": "Une œuvre : Les Jeux d'enfants de Bruegel",
+  "retenir": "Un tableau de Pieter Bruegel l'Ancien (1560) : une place de village où des centaines d'enfants jouent à plus de quatre-vingts jeux.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Les_jeux_d%27enfants_Pieter_Brueghel_l%27Ancien.jpg?width=1280",
+   "leg": "Les Jeux d'enfants, Pieter Bruegel l'Ancien, 1560, Kunsthistorisches Museum, Vienne"
+  },
+  "texte": "Tu viens de lire des récits. Un tableau aussi peut raconter des histoires, et même des centaines à la fois ! Voici Les Jeux d'enfants, peint en 1560 par Pieter Bruegel l'Ancien. Il est à Vienne, en Autriche. Sur une grande place de village, plus de deux cents enfants jouent. Les savants ont compté plus de quatre-vingts jeux différents ! Ici, des enfants font rouler des cerceaux. Là, ils jouent aux osselets, à colin-maillard, les yeux bandés, ou à saute-mouton. Un garçon fait des bulles avec une vessie de cochon gonflée, un autre marche sur des échasses. Certains jeux existent toujours : la toupie, les billes, la balançoire, le jeu du chat qui court après les autres. Pour raconter ce tableau, tu peux choisir un enfant et inventer son histoire : à quoi joue-t-il ? avec qui ? que va-t-il se passer ensuite ? Dans l'exercice suivant, tu vas lire des poèmes.",
+  "questions": [
+   {
+    "q": "Combien de jeux différents a-t-on comptés dans le tableau ?",
+    "r": "plus de quatre-vingts",
+    "f": [
+     "trois",
+     "dix"
+    ],
+    "e": "On a compté <strong>plus de quatre-vingts</strong> jeux."
+   },
+   {
+    "q": "Qui a peint Les Jeux d'enfants ?",
+    "r": "Pieter Bruegel l'Ancien",
+    "f": [
+     "Claude Monet",
+     "Henri Rousseau"
+    ],
+    "e": "C'est <strong>Pieter Bruegel l'Ancien</strong>, en 1560."
+   },
+   {
+    "q": "Quel jeu se joue les yeux bandés ?",
+    "r": "colin-maillard",
+    "f": [
+     "les billes",
+     "la toupie"
+    ],
+    "e": "On joue à <strong>colin-maillard</strong> les yeux bandés."
+   },
+   {
+    "q": "Quel jeu du tableau existe encore aujourd'hui ?",
+    "r": "la toupie",
+    "f": [
+     "la vessie de cochon",
+     "aucun"
+    ],
+    "e": "La <strong>toupie</strong>, comme les billes et la balançoire, existe toujours."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Les Proverbes flamands",
+  "dates": "Pieter Bruegel l'Ancien, 1551",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-proverbes",
+  "partie": "lire",
+  "apres": "cm-poemes",
+  "titre": "Une œuvre : Les Proverbes flamands de Bruegel",
+  "retenir": "Un tableau de Pieter Bruegel l'Ancien (1559) : un village où les gens mettent en scène, à la lettre, plus d'une centaine de proverbes et d'expressions.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Pieter_Bruegel_the_Elder_Netherlandish_Proverbs_1559_Gem%C3%A4ldegalerie_Berlin_9358.jpg?width=1280",
+   "leg": "Les Proverbes flamands, Pieter Bruegel l'Ancien, 1551, Gemäldegalerie, Berlin"
+  },
+  "texte": "Tu viens de lire des poèmes, où les mots ont souvent un sens imagé. Les proverbes et les expressions aussi ont un sens imagé. Quand on dit « il pleut des cordes », personne ne croit qu'il tombe vraiment des cordes du ciel ! Le peintre Pieter Bruegel l'Ancien a eu une idée très drôle : peindre les expressions de son époque au pied de la lettre. Voici Les Proverbes flamands, peint en 1559. Le tableau est à Berlin. Dans ce village, plus d'une centaine de proverbes sont mis en scène. Un homme se cogne la tête contre un mur : il essaie l'impossible. Un autre jette des roses aux cochons : il donne de belles choses à ceux qui ne savent pas les apprécier. Un autre encore est assis entre deux chaises, dans la cendre : il n'a pas su choisir, et il a tout raté. Cette expression existe toujours en français : être assis entre deux chaises. Comme dans une fable, chaque petite scène contient une leçon sur la bêtise ou la sagesse des hommes. Dans l'exercice suivant, tu vas lire une scène de théâtre.",
+  "questions": [
+   {
+    "q": "Que peint Bruegel dans Les Proverbes flamands ?",
+    "r": "des proverbes pris au pied de la lettre",
+    "f": [
+     "une bataille",
+     "un portrait du roi"
+    ],
+    "e": "Il peint <strong>des proverbes pris au pied de la lettre</strong>."
+   },
+   {
+    "q": "Que veut dire « être assis entre deux chaises » ?",
+    "r": "ne pas savoir choisir",
+    "f": [
+     "être très fatigué",
+     "aimer les meubles"
+    ],
+    "e": "C'est <strong>ne pas savoir choisir</strong>, et tout rater."
+   },
+   {
+    "q": "Que veut dire « il pleut des cordes » ?",
+    "r": "il pleut très fort",
+    "f": [
+     "il tombe des cordes",
+     "il fait beau"
+    ],
+    "e": "C'est une expression imagée : <strong>il pleut très fort</strong>."
+   },
+   {
+    "q": "Combien de proverbes environ le tableau contient-il ?",
+    "r": "plus d'une centaine",
+    "f": [
+     "un seul",
+     "cinq"
+    ],
+    "e": "Il en contient <strong>plus d'une centaine</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Ulysse se moquant de Polyphème",
+  "dates": "William Turner, 1829",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-ulysse-polypheme",
+  "partie": "lire",
+  "apres": "65-recits",
+  "titre": "Une œuvre : Ulysse et Polyphème, de Turner",
+  "retenir": "Un tableau de William Turner (1829) : Ulysse s'enfuit sur son navire et se moque du cyclope Polyphème, qu'il a aveuglé.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Turner_-_Ulysses_deriding_Polyphemus_1829.jpg?width=1280",
+   "leg": "Ulysse se moquant de Polyphème, William Turner, 1829, National Gallery, Londres"
+  },
+  "texte": "Tu viens de lire des récits d'aventures. L'un des plus anciens est l'Odyssée, du poète grec Homère. Ulysse et ses compagnons sont prisonniers dans la grotte d'un géant à un seul œil, le cyclope Polyphème, qui veut les dévorer. Ulysse, le rusé, lui dit qu'il s'appelle Personne. Il l'enivre, puis lui crève son œil unique avec un pieu brûlant. Quand les autres cyclopes demandent qui l'a blessé, Polyphème hurle : « Personne ! ». Alors personne ne vient l'aider. Voici la fin de l'histoire, peinte en 1829 par l'Anglais William Turner. Le tableau est à la National Gallery, à Londres. Le navire d'Ulysse, aux voiles rouges et or, s'éloigne dans la lumière du soleil levant. Ulysse, debout, se moque du géant. En haut, à peine visible dans les nuages et la fumée, la silhouette énorme de Polyphème se tord de douleur. Turner ne raconte pas toute l'histoire : il en choisit le moment le plus fort, et c'est la lumière qui raconte la victoire d'Ulysse. Dans l'exercice suivant, tu vas lire des poèmes.",
+  "questions": [
+   {
+    "q": "Quel nom Ulysse donne-t-il au cyclope ?",
+    "r": "Personne",
+    "f": [
+     "Ulysse",
+     "Homère"
+    ],
+    "e": "Ulysse dit s'appeler <strong>Personne</strong>."
+   },
+   {
+    "q": "Combien d'yeux a le cyclope Polyphème ?",
+    "r": "un seul",
+    "f": [
+     "deux",
+     "trois"
+    ],
+    "e": "Un cyclope n'a <strong>qu'un seul œil</strong>."
+   },
+   {
+    "q": "Quel poète a raconté les aventures d'Ulysse ?",
+    "r": "Homère",
+    "f": [
+     "La Fontaine",
+     "Ovide"
+    ],
+    "e": "C'est <strong>Homère</strong>, dans l'Odyssée."
+   },
+   {
+    "q": "Qui a peint Ulysse se moquant de Polyphème ?",
+    "r": "William Turner",
+    "f": [
+     "Eugène Delacroix",
+     "Le Caravage"
+    ],
+    "e": "C'est <strong>William Turner</strong>, en 1829."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Thésée sur le Minotaure",
+  "dates": "Antonio Canova, 1781 – 1783",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-thesee-minotaure",
+  "partie": "lire",
+  "apres": "65-recits",
+  "titre": "Une œuvre : Thésée et le Minotaure, de Canova",
+  "retenir": "Une sculpture de marbre d'Antonio Canova (entre 1781 et 1783) : le héros Thésée, assis, vainqueur du Minotaure.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Antonio_Canova-Theseus_and_the_Minotaur-Victoria_and_Albert_Museum.jpg?width=1280",
+   "leg": "Thésée sur le Minotaure, Antonio Canova, 1781 – 1783, Victoria and Albert Museum, Londres"
+  },
+  "texte": "Voici un autre héros grec : Thésée. En Crète, dans un labyrinthe, vivait le Minotaure, un monstre à corps d'homme et à tête de taureau. Chaque année, Athènes devait lui envoyer sept jeunes gens et sept jeunes filles, qu'il dévorait. Thésée décide de le tuer. La princesse Ariane lui donne une pelote de fil. En la déroulant, il pourra retrouver la sortie du labyrinthe. Thésée tue le monstre, suit le fil, et ressort vainqueur. Le sculpteur italien Antonio Canova a sculpté ce moment, dans le marbre blanc, entre 1781 et 1783. L'œuvre est à Londres, au Victoria and Albert Museum. Canova n'a pas montré le combat : Thésée est assis, calme, sur le corps du Minotaure vaincu. Il se repose. C'est le calme qui suit le danger. Les héros des mythes affrontent des monstres et des épreuves : c'est ce qui rend leurs récits si passionnants. Dans l'exercice suivant, tu vas lire des poèmes.",
+  "questions": [
+   {
+    "q": "Qu'est-ce que le Minotaure ?",
+    "r": "un monstre à tête de taureau",
+    "f": [
+     "un cheval ailé",
+     "un géant à un œil"
+    ],
+    "e": "Le Minotaure a un corps d'homme et une <strong>tête de taureau</strong>."
+   },
+   {
+    "q": "Que donne Ariane à Thésée ?",
+    "r": "une pelote de fil",
+    "f": [
+     "une épée",
+     "une carte"
+    ],
+    "e": "Ariane lui donne une <strong>pelote de fil</strong> pour retrouver la sortie."
+   },
+   {
+    "q": "Où vivait le Minotaure ?",
+    "r": "dans un labyrinthe",
+    "f": [
+     "dans la mer",
+     "sur l'Olympe"
+    ],
+    "e": "Il vivait <strong>dans un labyrinthe</strong>, en Crète."
+   },
+   {
+    "q": "Comment Canova a-t-il montré Thésée ?",
+    "r": "assis, calme, après sa victoire",
+    "f": [
+     "en plein combat",
+     "endormi dans son lit"
+    ],
+    "e": "Thésée est <strong>assis, calme</strong>, sur le monstre vaincu."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Apollon et Daphné",
+  "dates": "le Bernin, 1622 – 1625",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-apollon-daphne",
+  "partie": "lire",
+  "apres": "65-poemes",
+  "titre": "Une œuvre : Apollon et Daphné, du Bernin",
+  "retenir": "Une sculpture de marbre du Bernin (entre 1622 et 1625) : la nymphe Daphné se transforme en laurier au moment où Apollon la rattrape.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Apollo_and_Daphne_by_Bernini_-_Galleria_Borghese_-_Rome%2C_Italy_-_DSC04587.jpg?width=1280",
+   "leg": "Apollon et Daphné, le Bernin, 1622 – 1625, Galerie Borghèse, Rome"
+  },
+  "texte": "Tu viens de lire des poèmes. Il y a deux mille ans, le poète latin Ovide a écrit un très long poème : les Métamorphoses. Il y raconte des transformations magiques. Le dieu Apollon tombe amoureux de la nymphe Daphné. Mais elle ne l'aime pas et s'enfuit. Il la poursuit en courant. Au moment où il va l'attraper, Daphné supplie son père, un dieu du fleuve, de la sauver. Aussitôt, elle se transforme en arbre : un laurier. Le sculpteur Le Bernin a sculpté cet instant précis, entre 1622 et 1625, dans un seul bloc de marbre. L'œuvre est à Rome, à la galerie Borghèse. Regarde : Apollon touche Daphné. Mais déjà, ses doigts deviennent des feuilles, ses pieds deviennent des racines, et une écorce monte autour de ses jambes. Le marbre semble aussi léger que des feuilles ! Depuis, le laurier est l'arbre d'Apollon. On couronnait de laurier les poètes et les vainqueurs. Dans l'exercice suivant, tu vas lire une scène de théâtre.",
+  "questions": [
+   {
+    "q": "En quel arbre Daphné se transforme-t-elle ?",
+    "r": "un laurier",
+    "f": [
+     "un chêne",
+     "un sapin"
+    ],
+    "e": "Daphné devient un <strong>laurier</strong>."
+   },
+   {
+    "q": "Quel poète latin a raconté les Métamorphoses ?",
+    "r": "Ovide",
+    "f": [
+     "Homère",
+     "La Fontaine"
+    ],
+    "e": "C'est <strong>Ovide</strong>."
+   },
+   {
+    "q": "Quel sculpteur a fait Apollon et Daphné ?",
+    "r": "Le Bernin",
+    "f": [
+     "Michel-Ange",
+     "Rodin"
+    ],
+    "e": "C'est <strong>Le Bernin</strong>, à Rome."
+   },
+   {
+    "q": "Que deviennent les doigts de Daphné dans la sculpture ?",
+    "r": "des feuilles",
+    "f": [
+     "des plumes",
+     "des pierres"
+    ],
+    "e": "Ses doigts deviennent <strong>des feuilles</strong> de laurier."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Ophélie",
+  "dates": "John Everett Millais, 1851 – 1852",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-ophelie",
+  "partie": "lire",
+  "apres": "43-theatre",
+  "titre": "Une œuvre : Ophélie de Millais",
+  "retenir": "Un tableau de John Everett Millais (entre 1851 et 1852) : Ophélie, l'héroïne d'Hamlet de Shakespeare, flotte sur une rivière couverte de fleurs.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg?width=1280",
+   "leg": "Ophélie, John Everett Millais, 1851 – 1852, Tate Britain, Londres"
+  },
+  "texte": "Tu viens de lire une scène de théâtre. L'une des pièces les plus célèbres du monde est Hamlet, de l'Anglais William Shakespeare. Ophélie aime le prince Hamlet. Mais Hamlet la rejette, et il tue par erreur le père de la jeune fille. Ophélie perd la raison. Un jour, elle va cueillir des fleurs au bord d'une rivière. Une branche se casse, elle tombe dans l'eau. Elle chante en flottant, puis sa robe, alourdie, l'entraîne au fond. Au théâtre, on ne voit pas cette scène : c'est la reine qui la raconte. Le peintre anglais John Everett Millais a voulu la montrer, entre 1851 et 1852. Le tableau est à Londres, à la Tate Britain. Ophélie flotte, les mains ouvertes, la bouche entrouverte comme si elle chantait encore. Autour d'elle, des fleurs, peintes avec une précision de botaniste : coquelicots, pâquerettes, violettes, roses. Millais a passé des mois au bord d'une vraie rivière pour peindre chaque feuille. Puis il a fait poser son modèle dans une baignoire, à l'atelier. Dans l'exercice suivant, tu vas lire une lettre.",
+  "questions": [
+   {
+    "q": "De quelle pièce de théâtre vient le personnage d'Ophélie ?",
+    "r": "Hamlet, de Shakespeare",
+    "f": [
+     "Le Cid, de Corneille",
+     "Le Malade imaginaire, de Molière"
+    ],
+    "e": "Ophélie est l'héroïne de <strong>Hamlet</strong>, de Shakespeare."
+   },
+   {
+    "q": "Dans la pièce, qui raconte la mort d'Ophélie ?",
+    "r": "la reine",
+    "f": [
+     "Hamlet",
+     "personne"
+    ],
+    "e": "On ne la voit pas sur scène : c'est <strong>la reine</strong> qui la raconte."
+   },
+   {
+    "q": "Qui a peint Ophélie ?",
+    "r": "John Everett Millais",
+    "f": [
+     "William Turner",
+     "Claude Monet"
+    ],
+    "e": "C'est <strong>John Everett Millais</strong>."
+   },
+   {
+    "q": "Qu'est-ce qui entoure Ophélie sur le tableau ?",
+    "r": "des fleurs",
+    "f": [
+     "des poissons",
+     "des bateaux"
+    ],
+    "e": "Elle est entourée de <strong>fleurs</strong> peintes avec précision."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ }
+]);
 /* ============================================================
    LES DIAPORAMAS DES SAVANTS (bouton 🎬 du bandeau, comme dans Mnemart)
    Pourquoi : la mémoire, ce n'est pas seulement celle des leçons ; c'est aussi celle de l'histoire des sciences.

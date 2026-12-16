@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v12';
+const APP_VERSION = 'v13';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -5806,6 +5806,1213 @@ const SAVANTS = [
   }
  }
 ];
+/* ============================================================
+   16 déc. 2026 (Stéphane) : LES DIAPORAMAS D'ŒUVRES D'ART, dans le parcours comme les savants.
+   Une narratrice présente l'œuvre et la relie à l'exercice d'avant et à celui d'après ;
+   puis quatre questions. Les œuvres viennent des fichiers de Mnemart (colonnes « Lien programme »).
+   ============================================================ */
+SAVANTS.push(...[
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Les Moissonneurs",
+  "dates": "Pieter Bruegel l'Ancien, 1565",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-moissonneurs",
+  "partie": "histoire",
+  "apres": "ce-traces",
+  "titre": "Une œuvre : Les Moissonneurs de Bruegel",
+  "retenir": "Un tableau de Pieter Bruegel l'Ancien, peint en 1565 : une trace du passé qui montre les paysans au travail pendant les moissons.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Harvesters.jpg?width=1280",
+   "leg": "Les Moissonneurs, Pieter Bruegel l'Ancien, 1565, Metropolitan Museum of Art, New York"
+  },
+  "texte": "Tu viens de découvrir les traces du passé. Un tableau ancien est l'une de ces traces : il nous montre comment vivaient les gens, il y a très longtemps. Voici Les Moissonneurs, peint en 1565 par Pieter Bruegel l'Ancien, un peintre des Flandres. Il est conservé aujourd'hui à New York, au Metropolitan Museum. C'est l'été. Le blé est mûr et doré. À gauche, des paysans le coupent avec une grande faux. D'autres attachent les tiges en gerbes. Au premier plan, sous un poirier, des moissonneurs font une pause. Ils mangent du pain, de la bouillie et des poires. L'un d'eux fait la sieste, allongé dans l'herbe. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Pieter_Bruegel_the_Elder_-_Hunters_in_the_Snow_%28Winter%29_-_Google_Art_Project.jpg?width=1280 | Les Chasseurs dans la neige, du même Bruegel : un autre moment de l'année, l'hiver | 5] Bruegel a peint une série de tableaux sur les moments de l'année. Dans un autre, les chasseurs rentrent au village, dans la neige de l'hiver. Ces tableaux sont précieux : ils nous apprennent quels outils utilisaient les paysans, ce qu'ils mangeaient, comment ils s'habillaient. Dans l'exercice suivant, tu vas remonter beaucoup plus loin encore : jusqu'à la Préhistoire, au temps des premiers agriculteurs. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quelle saison montre le tableau Les Moissonneurs ?",
+    "r": "l'été",
+    "f": [
+     "l'hiver",
+     "le printemps"
+    ],
+    "e": "Le blé est mûr : c'est l'<strong>été</strong>, le temps des moissons."
+   },
+   {
+    "q": "Qui a peint Les Moissonneurs ?",
+    "r": "Pieter Bruegel l'Ancien",
+    "f": [
+     "Claude Monet",
+     "Léonard de Vinci"
+    ],
+    "e": "Le tableau est de <strong>Pieter Bruegel l'Ancien</strong>, un peintre des Flandres."
+   },
+   {
+    "q": "Que coupent les paysans du tableau ?",
+    "r": "le blé",
+    "f": [
+     "le bois",
+     "la vigne"
+    ],
+    "e": "Ils coupent le <strong>blé</strong> avec une faux."
+   },
+   {
+    "q": "Pourquoi un tableau ancien est-il une trace du passé ?",
+    "r": "il montre comment vivaient les gens autrefois",
+    "f": [
+     "il a été peint hier",
+     "il raconte un conte"
+    ],
+    "e": "Un tableau ancien <strong>montre comment vivaient les gens autrefois</strong> : leurs outils, leurs habits, leur nourriture."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "La rue Montorgueil à Paris. Célébration du 30 juin 1878",
+  "dates": "Claude Monet, 1878",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-montorgueil",
+  "partie": "emc",
+  "apres": "ce-emc-republique",
+  "titre": "Une œuvre : La rue Montorgueil pavoisée, de Monet",
+  "retenir": "Un tableau de Claude Monet (1878) : une rue de Paris couverte de drapeaux bleu, blanc, rouge, un jour de fête.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Claude_Monet_-_The_Rue_Montorgueil_in_Paris._Celebration_of_June_30%2C_1878_-_Google_Art_Project.jpg?width=1280",
+   "leg": "La rue Montorgueil à Paris. Célébration du 30 juin 1878, Claude Monet, 1878, Musée d'Orsay, Paris"
+  },
+  "texte": "Tu viens de revoir les symboles de la République. Le plus connu de tous est le drapeau bleu, blanc, rouge. Voici un tableau du peintre Claude Monet. Il s'appelle La rue Montorgueil à Paris, fête du trente juin 1878. Il est conservé au musée d'Orsay, à Paris. Ce jour-là, Paris faisait la fête pour l'Exposition universelle. Les habitants ont accroché des drapeaux tricolores à toutes les fenêtres. Regarde bien : Monet n'a pas peint chaque drapeau en détail. Il a posé des petites touches de bleu, de blanc et de rouge, très vite. De loin, on croit voir les drapeaux flotter dans le vent. En bas, la foule remplit la rue. On ne voit pas les visages : Monet voulait montrer le mouvement et la joie de la fête. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_France.svg?width=1280 | Le drapeau tricolore, symbole de la République française | 5] Aujourd'hui encore, on accroche des drapeaux pour la fête nationale, le quatorze juillet. Dans l'exercice suivant, tu vas parler des droits des enfants et de la vie en société. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quelles couleurs voit-on partout dans La rue Montorgueil ?",
+    "r": "bleu, blanc, rouge",
+    "f": [
+     "vert, blanc, rouge",
+     "noir, jaune, rouge"
+    ],
+    "e": "Les drapeaux sont <strong>bleu, blanc, rouge</strong> : ce sont les couleurs de la France."
+   },
+   {
+    "q": "Qui a peint La rue Montorgueil ?",
+    "r": "Claude Monet",
+    "f": [
+     "Vincent van Gogh",
+     "Jacques-Louis David"
+    ],
+    "e": "C'est <strong>Claude Monet</strong>, le peintre des impressions."
+   },
+   {
+    "q": "Quel jour fête-t-on la fête nationale en France ?",
+    "r": "le quatorze juillet",
+    "f": [
+     "le premier janvier",
+     "le onze novembre"
+    ],
+    "e": "La fête nationale, c'est le <strong>quatorze juillet</strong>."
+   },
+   {
+    "q": "Comment Monet a-t-il peint les drapeaux ?",
+    "r": "avec des petites touches rapides",
+    "f": [
+     "avec une règle",
+     "avec des photos collées"
+    ],
+    "e": "Monet a posé des <strong>petites touches rapides</strong> de couleur."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "La Montagne Sainte-Victoire avec un grand pin",
+  "dates": "Paul Cézanne, 1887",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-sainte-victoire",
+  "partie": "geo",
+  "apres": "ce-milieux",
+  "titre": "Une œuvre : La Montagne Sainte-Victoire de Cézanne",
+  "retenir": "Paul Cézanne a peint la montagne Sainte-Victoire, en Provence, plus de quatre-vingts fois.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Mont_Sainte-Victoire_with_Large_Pine%2C_by_Paul_C%C3%A9zanne.jpg?width=1280",
+   "leg": "La Montagne Sainte-Victoire avec un grand pin, Paul Cézanne, 1887, Courtauld Gallery, Londres"
+  },
+  "texte": "Tu viens de découvrir les milieux où vivent les êtres humains : les villes, les campagnes, les montagnes. Voici une montagne de Provence, dans le sud de la France : la montagne Sainte-Victoire. Le peintre Paul Cézanne l'a peinte vers 1887. Ce tableau est conservé à Londres. Au premier plan, un grand pin. Au milieu, la vallée, avec ses champs, ses maisons et un pont. Au fond, la montagne, toute claire, sous le ciel bleu. Cézanne habitait à Aix-en-Provence, tout près. Il a peint cette montagne plus de quatre-vingts fois, à toutes les heures et en toutes saisons. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Paul_Cezanne%2C_The_Gulf_of_Marseilles_Seen_from_L%27Estaque%2C_c1885.jpg?width=1280 | Le golfe de Marseille vu de l'Estaque, un autre paysage de Provence peint par Cézanne | 5] Il a aussi peint la mer, près de Marseille. Montagne, campagne, bord de mer : tu reconnais les milieux de ton exercice. Regarde comment les êtres humains se sont installés en bas, dans la vallée, là où le sol est plat et où l'on peut cultiver. Dans l'exercice suivant, tu vas chercher où vivent les Français. [retour | 5]",
+  "questions": [
+   {
+    "q": "Dans quelle région se trouve la montagne Sainte-Victoire ?",
+    "r": "en Provence",
+    "f": [
+     "en Bretagne",
+     "en Alsace"
+    ],
+    "e": "La montagne Sainte-Victoire est en <strong>Provence</strong>, près d'Aix."
+   },
+   {
+    "q": "Qui a peint la montagne Sainte-Victoire plus de quatre-vingts fois ?",
+    "r": "Paul Cézanne",
+    "f": [
+     "Claude Monet",
+     "Pieter Bruegel"
+    ],
+    "e": "C'est <strong>Paul Cézanne</strong>, qui habitait tout près."
+   },
+   {
+    "q": "Dans le tableau, où les gens ont-ils construit leurs maisons ?",
+    "r": "dans la vallée",
+    "f": [
+     "au sommet de la montagne",
+     "dans la mer"
+    ],
+    "e": "Les maisons sont <strong>dans la vallée</strong>, là où le sol est plat."
+   },
+   {
+    "q": "Quel arbre voit-on au premier plan ?",
+    "r": "un pin",
+    "f": [
+     "un palmier",
+     "un sapin de Noël"
+    ],
+    "e": "Un grand <strong>pin</strong>, l'arbre typique de la Provence."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "La Laitière",
+  "dates": "Johannes Vermeer, 1660",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-laitiere",
+  "partie": "geo",
+  "apres": "ce-travailler",
+  "titre": "Une œuvre : La Laitière de Vermeer",
+  "retenir": "Un tableau de Johannes Vermeer (vers 1660) : une servante verse du lait dans une cuisine de Delft.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Johannes_Vermeer_-_De_melkmeid.jpg?width=1280",
+   "leg": "La Laitière, Johannes Vermeer, 1660, Rijksmuseum, Amsterdam"
+  },
+  "texte": "Tu viens de voir comment on travaille aujourd'hui en France. Voici un travail d'autrefois. Ce tableau s'appelle La Laitière. Il a été peint vers 1660 par Johannes Vermeer, un peintre de la ville de Delft, aux Pays-Bas. Il est conservé au Rijksmuseum, à Amsterdam. Une servante verse doucement du lait d'une cruche dans un plat de terre. Avec ce lait et le pain posé sur la table, elle prépare une bouillie. Regarde la lumière : elle entre par la fenêtre, à gauche, et fait briller le pain, la cruche et le tablier bleu. Vermeer aimait peindre les gens au travail, dans le calme de leur maison : une servante, une dentellière, un savant. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Johannes_Vermeer_-_View_of_Delft_-_92_-_Mauritshuis.jpg?width=1280 | Vue de Delft, la ville de Vermeer, peinte par lui-même | 5] Voici sa ville, Delft, au bord de l'eau. Autrefois, beaucoup de travaux se faisaient à la main, à la maison ou dans de petits ateliers. Dans l'exercice suivant, tu vas t'entraîner sur les cartes muettes. [retour | 5]",
+  "questions": [
+   {
+    "q": "Que fait la servante du tableau La Laitière ?",
+    "r": "elle verse du lait",
+    "f": [
+     "elle coud",
+     "elle lit une lettre"
+    ],
+    "e": "Elle <strong>verse du lait</strong> d'une cruche dans un plat."
+   },
+   {
+    "q": "Qui a peint La Laitière ?",
+    "r": "Johannes Vermeer",
+    "f": [
+     "Rembrandt",
+     "Claude Monet"
+    ],
+    "e": "C'est <strong>Johannes Vermeer</strong>, le peintre de Delft."
+   },
+   {
+    "q": "Dans quel pays se trouve la ville de Delft ?",
+    "r": "aux Pays-Bas",
+    "f": [
+     "en Italie",
+     "en Espagne"
+    ],
+    "e": "Delft est une ville des <strong>Pays-Bas</strong>."
+   },
+   {
+    "q": "D'où vient la lumière dans le tableau ?",
+    "r": "de la fenêtre",
+    "f": [
+     "d'une lampe électrique",
+     "d'un feu de cheminée"
+    ],
+    "e": "La lumière entre par la <strong>fenêtre</strong>, à gauche."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Les Bourgeois de Calais",
+  "dates": "Auguste Rodin, 1884 – 1895",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-bourgeois-calais",
+  "partie": "histoire",
+  "apres": "cm-moyenage",
+  "titre": "Une œuvre : Les Bourgeois de Calais de Rodin",
+  "retenir": "Une sculpture de bronze d'Auguste Rodin : six habitants de Calais se livrent au roi d'Angleterre pour sauver leur ville, en 1347, pendant la guerre de Cent Ans.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Statue_bourgeois_calais_rodin.jpg?width=1280",
+   "leg": "Les Bourgeois de Calais, Auguste Rodin, 1884 – 1895, Place de l’hôtel de ville, Calais"
+  },
+  "texte": "Tu viens de découvrir la vie quotidienne au Moyen Âge. Le Moyen Âge, c'est aussi le temps des guerres, comme la guerre de Cent Ans entre la France et l'Angleterre. En 1347, le roi d'Angleterre assiège la ville de Calais pendant près d'un an. Les habitants n'ont plus rien à manger. Le roi accepte d'épargner la ville, mais à une condition : six bourgeois, des habitants importants, doivent venir se livrer à lui, pieds nus, la corde au cou, en lui apportant les clés de la ville. Six hommes se portent volontaires pour sauver les autres. Finalement, la reine d'Angleterre supplie le roi, et il leur laisse la vie sauve. Plus de cinq siècles plus tard, la ville de Calais a demandé au sculpteur Auguste Rodin de rappeler ce courage. Il a travaillé dix ans sur cette sculpture de bronze, terminée en 1895. Rodin n'a pas fait des héros fiers. Il a montré des hommes qui ont peur, qui hésitent, qui marchent vers la mort. C'est cela qui rend leur courage si fort. La sculpture est posée presque au niveau du sol, devant l'hôtel de ville de Calais, pour que les passants se sentent tout près d'eux. Dans l'exercice suivant, tu vas découvrir la monarchie en France, du seizième au dix-huitième siècle.",
+  "questions": [
+   {
+    "q": "Pendant quelle guerre se passe l'histoire des Bourgeois de Calais ?",
+    "r": "la guerre de Cent Ans",
+    "f": [
+     "la Première Guerre mondiale",
+     "la guerre des Gaules"
+    ],
+    "e": "Calais est assiégée par les Anglais pendant la <strong>guerre de Cent Ans</strong>."
+   },
+   {
+    "q": "Combien de bourgeois se livrent au roi d'Angleterre ?",
+    "r": "six",
+    "f": [
+     "trois",
+     "douze"
+    ],
+    "e": "<strong>Six</strong> bourgeois se portent volontaires."
+   },
+   {
+    "q": "Quel sculpteur a fait Les Bourgeois de Calais ?",
+    "r": "Auguste Rodin",
+    "f": [
+     "Auguste Bartholdi",
+     "Michel-Ange"
+    ],
+    "e": "C'est <strong>Auguste Rodin</strong>, qui y a travaillé dix ans."
+   },
+   {
+    "q": "Comment Rodin a-t-il montré les six bourgeois ?",
+    "r": "inquiets, mais courageux",
+    "f": [
+     "fiers et souriants",
+     "endormis"
+    ],
+    "e": "Rodin les montre <strong>inquiets, mais courageux</strong> : ils marchent vers la mort pour sauver leur ville."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Louis XIV visitant la manufacture des Gobelins",
+  "dates": "Charles Le Brun, 1673",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-gobelins",
+  "partie": "histoire",
+  "apres": "cm-monarchie",
+  "titre": "Une œuvre : Louis XIV visite la manufacture des Gobelins",
+  "retenir": "Une tapisserie dessinée par Charles Le Brun : Louis XIV et son ministre Colbert visitent la manufacture royale des Gobelins, en 1667.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Charles_Le_Brun_-_Louis_XIV_Visiting_the_Gobelins_Factory_-_WGA12552.jpg?width=1280",
+   "leg": "Louis XIV visitant la manufacture des Gobelins, Charles Le Brun, 1673, Château de Versailles, Versailles"
+  },
+  "texte": "Tu viens de voir comment les rois de France ont gouverné, avec un pouvoir de plus en plus grand. Le plus célèbre d'entre eux est Louis XIV. Cette œuvre montre Louis XIV, avec son chapeau à plumes, en train de visiter un grand atelier à Paris : la manufacture des Gobelins. C'était en 1667. À côté de lui se tient son ministre Colbert. Colbert voulait que la France fabrique elle-même de beaux objets, au lieu de les acheter à l'étranger. Aux Gobelins, des centaines d'artisans travaillaient pour le roi : des tisserands, des orfèvres, des ébénistes. Regarde : ils lui présentent des tapis, des vases d'argent, des meubles. L'œuvre a été dessinée par Charles Le Brun, le premier peintre du roi. Puis elle a été tissée en tapisserie, avec de la laine et de la soie, aux Gobelins eux-mêmes. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau_de_Versailles%2C_chambre_du_roi%2C_buste_de_Louis_XIV%2C_Antoine_Coysevox%2C_ca_1679_01.jpg?width=1280 | Buste de Louis XIV par Antoine Coysevox, dans la chambre du roi à Versailles | 5] Tous ces objets devaient décorer le château de Versailles et montrer à toute l'Europe la puissance du Roi-Soleil. Dans l'exercice suivant, tu vas suivre les explorateurs européens à travers le monde. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quel roi visite la manufacture des Gobelins ?",
+    "r": "Louis XIV",
+    "f": [
+     "François Ier",
+     "Napoléon"
+    ],
+    "e": "C'est <strong>Louis XIV</strong>, le Roi-Soleil."
+   },
+   {
+    "q": "Quel ministre de Louis XIV a développé les manufactures ?",
+    "r": "Colbert",
+    "f": [
+     "Richelieu",
+     "Robespierre"
+    ],
+    "e": "<strong>Colbert</strong> voulait que la France fabrique elle-même ses beaux objets."
+   },
+   {
+    "q": "Que fabriquait-on à la manufacture des Gobelins ?",
+    "r": "des tapisseries et des meubles",
+    "f": [
+     "des voitures",
+     "des ordinateurs"
+    ],
+    "e": "On y fabriquait des <strong>tapisseries, des meubles</strong> et des objets d'argent."
+   },
+   {
+    "q": "Pour quel château étaient faits ces objets ?",
+    "r": "Versailles",
+    "f": [
+     "Chambord",
+     "le château fort de Calais"
+    ],
+    "e": "Ils décoraient le château de <strong>Versailles</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Le Serment du Jeu de Paume",
+  "dates": "Jacques-Louis David, 1791",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-jeu-de-paume",
+  "partie": "histoire",
+  "apres": "cm-1789",
+  "titre": "Une œuvre : Le Serment du Jeu de paume de David",
+  "retenir": "Un grand dessin de Jacques-Louis David : le 20 juin 1789, les députés jurent de ne pas se séparer avant d'avoir donné une Constitution à la France.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Serment_du_Jeu_de_Paume_-_Jacques-Louis_David.jpg?width=1280",
+   "leg": "Le Serment du Jeu de Paume, Jacques-Louis David, 1791, Musée Carnavalet, Paris"
+  },
+  "texte": "Tu viens de découvrir l'année 1789, le début de la Révolution française. Le vingt juin 1789, les députés du peuple trouvent porte close : le roi a fait fermer leur salle de réunion, à Versailles. Ils se réfugient dans une grande salle où l'on jouait au jeu de paume, l'ancêtre du tennis. Là, ils lèvent le bras et jurent de ne pas se séparer avant d'avoir écrit une Constitution, c'est-à-dire les règles qui organisent le pays. Le peintre Jacques-Louis David a voulu montrer ce moment. Au centre, debout sur une table, le président Bailly lit le serment. Tout autour, des centaines de bras se tendent vers lui. Regarde en haut : le vent souffle dans les rideaux des fenêtres. C'est comme si un vent nouveau soufflait sur la France. David n'a jamais terminé le tableau en grand : pendant la Révolution, certains de ces députés sont devenus des ennemis. Il reste ce dessin, conservé au musée Carnavalet, à Paris. Dans l'exercice suivant, tu vas voir comment la France est passée de la République à l'Empire.",
+  "questions": [
+   {
+    "q": "Quel jour a eu lieu le serment du Jeu de paume ?",
+    "r": "le 20 juin 1789",
+    "f": [
+     "le 14 juillet 1789",
+     "le 11 novembre 1918"
+    ],
+    "e": "Le serment a eu lieu le <strong>20 juin 1789</strong>."
+   },
+   {
+    "q": "Qu'ont juré les députés ?",
+    "r": "de donner une Constitution à la France",
+    "f": [
+     "de partir en guerre",
+     "de couronner un nouveau roi"
+    ],
+    "e": "Ils ont juré de ne pas se séparer avant de donner <strong>une Constitution</strong> à la France."
+   },
+   {
+    "q": "Le jeu de paume est l'ancêtre de quel sport ?",
+    "r": "le tennis",
+    "f": [
+     "le football",
+     "le judo"
+    ],
+    "e": "Le jeu de paume est l'ancêtre du <strong>tennis</strong>."
+   },
+   {
+    "q": "Quel peintre a dessiné Le Serment du Jeu de paume ?",
+    "r": "Jacques-Louis David",
+    "f": [
+     "Eugène Delacroix",
+     "Claude Monet"
+    ],
+    "e": "C'est <strong>Jacques-Louis David</strong>, le grand peintre de la Révolution."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Le Sacre de Napoléon",
+  "dates": "Jacques-Louis David, 1804",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-sacre",
+  "partie": "histoire",
+  "apres": "cm-republique",
+  "titre": "Une œuvre : Le Sacre de Napoléon de David",
+  "retenir": "Un immense tableau de Jacques-Louis David : le 2 décembre 1804, à Notre-Dame de Paris, Napoléon devient empereur et couronne Joséphine.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Le_Sacre_de_Napol%C3%A9on%2C_David%2C_1804.jpg?width=1280",
+   "leg": "Le Sacre de Napoléon, Jacques-Louis David, 1804, Musée du Louvre, Paris"
+  },
+  "texte": "Tu viens de voir comment la République a laissé la place à l'Empire. Le deux décembre 1804, dans la cathédrale Notre-Dame de Paris, le général Bonaparte devient l'empereur Napoléon Ier. C'est le sacre. Le peintre Jacques-Louis David était présent. Napoléon lui a demandé de peindre la cérémonie. Le tableau est immense : presque dix mètres de long ! Il est au musée du Louvre. Regarde le centre : Napoléon ne reçoit pas la couronne du pape. Il s'est couronné lui-même. Ici, il pose une couronne sur la tête de sa femme, Joséphine, à genoux devant lui. Derrière lui, assis, le pape est venu de Rome. Tout autour, plus de cent personnes sont peintes : des généraux, des dames de la cour, des membres de la famille de Napoléon. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Jacques_Louis_David_-_Bonaparte_franchissant_le_Grand_Saint-Bernard%2C_20_mai_1800_-_Google_Art_ProjectFXD.jpg?width=1280 | Bonaparte franchissant le Grand-Saint-Bernard, un autre tableau de David | 5] David avait déjà peint Bonaparte en héros, traversant les Alpes sur un cheval cabré. Ces tableaux servaient à montrer la gloire de Napoléon. Dans l'exercice suivant, tu vas voir comment la France est devenue républicaine. [retour | 5]",
+  "questions": [
+   {
+    "q": "Dans quel monument a eu lieu le sacre de Napoléon ?",
+    "r": "Notre-Dame de Paris",
+    "f": [
+     "le château de Versailles",
+     "la tour Eiffel"
+    ],
+    "e": "Le sacre a eu lieu dans la cathédrale <strong>Notre-Dame de Paris</strong>."
+   },
+   {
+    "q": "En quelle année Napoléon est-il devenu empereur ?",
+    "r": "1804",
+    "f": [
+     "1789",
+     "1914"
+    ],
+    "e": "Napoléon est sacré empereur en <strong>1804</strong>."
+   },
+   {
+    "q": "Qui Napoléon couronne-t-il dans le tableau ?",
+    "r": "Joséphine, sa femme",
+    "f": [
+     "le pape",
+     "son fils"
+    ],
+    "e": "Napoléon pose la couronne sur la tête de <strong>Joséphine</strong>."
+   },
+   {
+    "q": "Où peut-on voir Le Sacre de Napoléon aujourd'hui ?",
+    "r": "au musée du Louvre",
+    "f": [
+     "à New York",
+     "à Rome"
+    ],
+    "e": "Le tableau est au <strong>musée du Louvre</strong>, à Paris."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "La Liberté éclairant le monde.",
+  "dates": "Auguste Bartholdi, 1886",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-statue-liberte",
+  "partie": "emc",
+  "apres": "cm-emc-republique",
+  "titre": "Une œuvre : La Liberté éclairant le monde de Bartholdi",
+  "retenir": "La statue de la Liberté, du sculpteur français Auguste Bartholdi, offerte par la France aux États-Unis en 1886.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Statue-de-la-liberte-new-york.jpg?width=1280",
+   "leg": "La Liberté éclairant le monde., Auguste Bartholdi, 1886, Liberty Island, New York"
+  },
+  "texte": "Tu viens de voir ce que veut dire vivre en République. La devise de la France commence par un mot : Liberté. Voici l'une des statues les plus célèbres du monde : la statue de la Liberté, à New York. Son vrai nom est La Liberté éclairant le monde. Elle a été imaginée par un sculpteur français, Auguste Bartholdi. C'est un cadeau de la France aux États-Unis, pour fêter leur amitié et leur amour commun de la liberté. Elle est immense : quarante-six mètres de haut, sans son socle. Pour la faire tenir debout, l'ingénieur Gustave Eiffel, celui de la tour Eiffel, a construit à l'intérieur un squelette de fer. Dans sa main droite, elle lève une torche : la lumière de la liberté. Dans sa main gauche, elle tient une tablette où est écrite la date de l'indépendance américaine. À ses pieds, une chaîne brisée. [image: https://commons.wikimedia.org/wiki/Special:FilePath/LionBelfort.jpg?width=1280 | Le Lion de Belfort, une autre œuvre géante de Bartholdi | 5] Bartholdi a aussi sculpté le Lion de Belfort, taillé dans la falaise, en souvenir de la ville qui a résisté pendant la guerre de 1870. Dans l'exercice suivant, tu vas apprendre à vivre dans une société démocratique. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quel sculpteur a imaginé la statue de la Liberté ?",
+    "r": "Auguste Bartholdi",
+    "f": [
+     "Auguste Rodin",
+     "Michel-Ange"
+    ],
+    "e": "C'est le sculpteur français <strong>Auguste Bartholdi</strong>."
+   },
+   {
+    "q": "Dans quelle ville se trouve la statue de la Liberté ?",
+    "r": "New York",
+    "f": [
+     "Paris",
+     "Londres"
+    ],
+    "e": "Elle se dresse à l'entrée du port de <strong>New York</strong>."
+   },
+   {
+    "q": "Que tient la statue dans sa main levée ?",
+    "r": "une torche",
+    "f": [
+     "une épée",
+     "un drapeau"
+    ],
+    "e": "Elle lève une <strong>torche</strong>, la lumière de la liberté."
+   },
+   {
+    "q": "Quel ingénieur a construit le squelette de fer de la statue ?",
+    "r": "Gustave Eiffel",
+    "f": [
+     "Louis Pasteur",
+     "Jules Ferry"
+    ],
+    "e": "<strong>Gustave Eiffel</strong>, celui de la tour Eiffel."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Fontaine des Quatre-Fleuves",
+  "dates": "le Bernin, 1648 – 1651",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-quatre-fleuves",
+  "partie": "geo",
+  "apres": "cm-eau",
+  "titre": "Une œuvre : la fontaine des Quatre-Fleuves du Bernin",
+  "retenir": "Une fontaine du sculpteur Le Bernin, à Rome (achevée en 1651) : quatre géants représentent quatre grands fleuves du monde.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/PiazzaNavonaPanoramicaVerticale.jpg?width=1280",
+   "leg": "Fontaine des Quatre-Fleuves, le Bernin, 1648 – 1651, Piazza Navona, Rome"
+  },
+  "texte": "Tu viens de voir à quoi sert l'eau douce. Les grands fleuves apportent l'eau aux villes et aux champs. Voici la place Navone, à Rome. Au milieu, une fontaine extraordinaire, sculptée par Le Bernin et achevée en 1651 : la fontaine des Quatre-Fleuves. Quatre géants de marbre sont assis sur un rocher. Chacun représente un grand fleuve d'un continent connu à l'époque. Le Danube pour l'Europe. Le Nil pour l'Afrique : sa tête est cachée sous un voile, car on ne savait pas encore où le Nil prenait sa source. Le Gange pour l'Asie. Et le Rio de la Plata pour l'Amérique. Au-dessus du rocher se dresse un obélisque égyptien, et l'eau jaillit de partout entre les palmiers, les animaux et les plantes sculptés. À l'époque, une fontaine n'était pas seulement décorative : c'était là que les habitants venaient chercher leur eau. Dans l'exercice suivant, tu vas découvrir l'Union européenne. Le Danube, lui, traverse dix pays d'Europe.",
+  "questions": [
+   {
+    "q": "Combien de fleuves représente la fontaine du Bernin ?",
+    "r": "quatre",
+    "f": [
+     "deux",
+     "dix"
+    ],
+    "e": "Elle représente <strong>quatre</strong> grands fleuves : le Danube, le Nil, le Gange et le Rio de la Plata."
+   },
+   {
+    "q": "Dans quelle ville se trouve la fontaine des Quatre-Fleuves ?",
+    "r": "Rome",
+    "f": [
+     "Paris",
+     "Le Caire"
+    ],
+    "e": "Elle est sur la place Navone, à <strong>Rome</strong>."
+   },
+   {
+    "q": "Pourquoi le Nil a-t-il la tête cachée sous un voile ?",
+    "r": "on ne connaissait pas encore sa source",
+    "f": [
+     "il fait trop froid",
+     "il dort"
+    ],
+    "e": "À l'époque, <strong>on ne connaissait pas encore la source du Nil</strong>."
+   },
+   {
+    "q": "Quel fleuve représente l'Europe ?",
+    "r": "le Danube",
+    "f": [
+     "le Gange",
+     "le Nil"
+    ],
+    "e": "Le <strong>Danube</strong> représente l'Europe."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "L'École d'Athènes",
+  "dates": "Raphaël, 1509 – 1511",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-ecole-athenes",
+  "partie": "histoire",
+  "apres": "65-grecs",
+  "titre": "Une œuvre : L'École d'Athènes de Raphaël",
+  "retenir": "Une fresque de Raphaël au Vatican (entre 1509 et 1511) : Platon, Aristote et les savants grecs réunis dans un immense édifice.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Raphael_School_of_Athens.jpg?width=1280",
+   "leg": "L'École d'Athènes, Raphaël, 1509 – 1511, Chambre de la Signature, Vatican"
+  },
+  "texte": "Tu viens d'étudier le monde grec. Les Grecs nous ont laissé des savants et des philosophes, des gens qui cherchaient à comprendre le monde. Près de deux mille ans plus tard, à Rome, le pape demande au jeune peintre Raphaël de décorer les murs de ses appartements, au Vatican. Entre 1509 et 1511, Raphaël peint cette fresque : L'École d'Athènes. Une fresque est une peinture faite directement sur un mur, quand l'enduit est encore frais. Au centre, sous les grandes voûtes, deux hommes marchent vers nous. À gauche, Platon, avec une barbe blanche, montre le ciel du doigt : pour lui, la vérité est dans les idées. À droite, son élève Aristote tend la main vers la terre : pour lui, il faut observer le monde réel. Tout autour, on reconnaît d'autres savants grecs. En bas à droite, Euclide, penché, trace une figure de géométrie avec un compas. Sur les marches, le philosophe Diogène est allongé, tout seul. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Rembrandt_-_Aristotle_with_a_Bust_of_Homer_-_WGA19232.jpg?width=1280 | Aristote contemplant le buste d'Homère, de Rembrandt | 5] Bien plus tard, le peintre hollandais Rembrandt a imaginé Aristote, la main posée sur le buste du poète Homère. Les Grecs ont inspiré les artistes de toutes les époques. Dans l'exercice suivant, tu vas quitter les Grecs pour découvrir les mondes celtes. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quel peintre a réalisé L'École d'Athènes ?",
+    "r": "Raphaël",
+    "f": [
+     "Léonard de Vinci",
+     "Rembrandt"
+    ],
+    "e": "C'est <strong>Raphaël</strong>, au Vatican."
+   },
+   {
+    "q": "Quel philosophe montre le ciel du doigt, au centre de la fresque ?",
+    "r": "Platon",
+    "f": [
+     "Aristote",
+     "Homère"
+    ],
+    "e": "<strong>Platon</strong> montre le ciel : pour lui, la vérité est dans les idées."
+   },
+   {
+    "q": "Qu'est-ce qu'une fresque ?",
+    "r": "une peinture faite sur un mur encore frais",
+    "f": [
+     "une statue de bronze",
+     "un vitrail"
+    ],
+    "e": "Une fresque est <strong>peinte sur un enduit encore frais</strong>."
+   },
+   {
+    "q": "Que fait Euclide, en bas à droite ?",
+    "r": "il trace une figure de géométrie",
+    "f": [
+     "il joue de la lyre",
+     "il dort"
+    ],
+    "e": "Euclide, le grand géomètre, <strong>trace une figure avec un compas</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Mémorial à Champollion",
+  "dates": "Auguste Bartholdi, 1875",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-champollion",
+  "partie": "histoire",
+  "apres": "65-orient",
+  "titre": "Une œuvre : Champollion par Bartholdi",
+  "retenir": "Une statue d'Auguste Bartholdi (1875) : Champollion, le savant qui a déchiffré les hiéroglyphes, le pied posé sur la tête d'un pharaon.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Jean-francois_champollion_bartholdi_statue.jpg?width=1280",
+   "leg": "Mémorial à Champollion, Auguste Bartholdi, 1875, Musée Camille Claudel, Nogent-sur-Seine"
+  },
+  "texte": "Tu viens de découvrir les premiers États et l'écriture, en Mésopotamie et en Égypte. Pendant des siècles, plus personne ne savait lire les hiéroglyphes, l'écriture des pharaons. Jusqu'à un jeune Français, Jean-François Champollion. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Rosetta_Stone.JPG?width=1280 | La pierre de Rosette, au British Museum, à Londres | 5] Pour réussir, il a étudié une pierre extraordinaire, la pierre de Rosette. Le même texte y est gravé trois fois : en hiéroglyphes, dans une autre écriture égyptienne, et en grec. Champollion savait le grec. En comparant, il a trouvé la clé. C'était en 1822. Cinquante ans plus tard, le sculpteur Auguste Bartholdi, celui de la statue de la Liberté, a sculpté ce mémorial à Champollion. Le savant est debout, pensif, le menton dans la main. Son pied est posé sur la tête d'une grande statue de pharaon. Cela montre que Champollion a vaincu le mystère de l'Égypte. Cette statue de plâtre est conservée au musée Camille Claudel, à Nogent-sur-Seine. Dans l'exercice suivant, tu vas étudier le monde grec. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quel savant a déchiffré les hiéroglyphes ?",
+    "r": "Jean-François Champollion",
+    "f": [
+     "Christophe Colomb",
+     "Léonard de Vinci"
+    ],
+    "e": "C'est <strong>Champollion</strong>, en 1822."
+   },
+   {
+    "q": "Quelle pierre a aidé Champollion à lire les hiéroglyphes ?",
+    "r": "la pierre de Rosette",
+    "f": [
+     "la pierre philosophale",
+     "la pierre de Calais"
+    ],
+    "e": "La <strong>pierre de Rosette</strong> porte le même texte en trois écritures."
+   },
+   {
+    "q": "Dans quelle langue, que Champollion connaissait, le texte était-il aussi écrit ?",
+    "r": "en grec",
+    "f": [
+     "en anglais",
+     "en chinois"
+    ],
+    "e": "Le texte était aussi écrit <strong>en grec</strong>."
+   },
+   {
+    "q": "Sur quoi Champollion pose-t-il le pied, dans la statue de Bartholdi ?",
+    "r": "sur la tête d'un pharaon",
+    "f": [
+     "sur un ballon",
+     "sur un livre"
+    ],
+    "e": "Il pose le pied <strong>sur la tête d'un pharaon</strong> : il a vaincu le mystère de l'Égypte."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Les Époux Arnolfini",
+  "dates": "Jan van Eyck, 1434",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-arnolfini",
+  "partie": "histoire",
+  "apres": "65-feodal",
+  "titre": "Une œuvre : Les Époux Arnolfini de Van Eyck",
+  "retenir": "Un tableau de Jan van Eyck (1434) : un riche marchand italien et sa femme, dans leur maison de Bruges, avec un miroir qui reflète toute la pièce.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Arnolfini_portrait_%281434%29.jpg?width=1280",
+   "leg": "Les Époux Arnolfini, Jan van Eyck, 1434, National Gallery, Londres"
+  },
+  "texte": "Tu viens d'étudier la société du Moyen Âge : les seigneurs, l'Église, les paysans. Mais dans les villes, une autre catégorie devient riche et puissante : les marchands. Voici Giovanni Arnolfini, un marchand italien installé à Bruges, une grande ville de commerce des Flandres. À côté de lui, sa femme. Le tableau a été peint en 1434 par Jan van Eyck. Il est à la National Gallery, à Londres. Tout dans la pièce montre leur richesse : les habits doublés de fourrure, le lustre de cuivre, le tapis venu d'Orient, et même des oranges, des fruits très chers à l'époque. Regarde le petit miroir rond, au fond. Il reflète toute la pièce, vue de dos, et deux personnes qui entrent par la porte. Au-dessus, le peintre a écrit en latin : Jan van Eyck était ici, 1434. Van Eyck peignait à l'huile, avec une précision incroyable : on peut compter les poils du petit chien. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Portrait_of_Georg_Gisze%2C_by_Hans_Holbein_the_Younger.jpg?width=1280 | Le marchand Georg Gisze, peint par Holbein un siècle plus tard | 5] Un siècle plus tard, les marchands aiment toujours se faire peindre, entourés de leurs lettres, de leurs balances et de leurs objets précieux. Dans l'exercice suivant, tu vas voir comment l'Europe s'est transformée, à la Renaissance et au temps des grandes découvertes. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quel était le métier de Giovanni Arnolfini ?",
+    "r": "marchand",
+    "f": [
+     "chevalier",
+     "paysan"
+    ],
+    "e": "Arnolfini était un riche <strong>marchand</strong> italien."
+   },
+   {
+    "q": "Dans quelle ville vivaient les époux Arnolfini ?",
+    "r": "Bruges",
+    "f": [
+     "Paris",
+     "Rome"
+    ],
+    "e": "Ils vivaient à <strong>Bruges</strong>, grande ville de commerce des Flandres."
+   },
+   {
+    "q": "Que reflète le petit miroir rond au fond du tableau ?",
+    "r": "toute la pièce",
+    "f": [
+     "la mer",
+     "le ciel étoilé"
+    ],
+    "e": "Le miroir reflète <strong>toute la pièce</strong>, vue de dos."
+   },
+   {
+    "q": "Qui a peint Les Époux Arnolfini ?",
+    "r": "Jan van Eyck",
+    "f": [
+     "Raphaël",
+     "Vermeer"
+    ],
+    "e": "C'est <strong>Jan van Eyck</strong>, en 1434."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Les Ambassadeurs",
+  "dates": "Hans Holbein le Jeune, 1533",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-ambassadeurs",
+  "partie": "histoire",
+  "apres": "65-europe16",
+  "titre": "Une œuvre : Les Ambassadeurs de Holbein",
+  "retenir": "Un tableau de Hans Holbein le Jeune (1533) : deux ambassadeurs français entourés de globes et d'instruments de la Renaissance, avec un crâne caché.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg?width=1280",
+   "leg": "Les Ambassadeurs, Hans Holbein le Jeune, 1533, National Gallery, Londres"
+  },
+  "texte": "Tu viens de voir comment l'Europe s'est transformée au temps de la Renaissance et des grandes découvertes. Voici deux jeunes Français, en 1533, à Londres. À gauche, Jean de Dinteville, l'ambassadeur du roi François Ier en Angleterre. À droite, son ami, l'évêque Georges de Selve. Le peintre s'appelle Hans Holbein le Jeune. Entre eux, sur une étagère, on voit tout ce qui passionnait les savants de la Renaissance : un globe du ciel, des cadrans solaires, des instruments pour mesurer les astres. En bas, un globe terrestre montre les terres nouvellement découvertes, un livre de calcul pour les marchands, un luth et des flûtes pour la musique. Et tout en bas, une étrange forme grise traverse le tableau. Si l'on se place sur le côté, tout près, elle devient un crâne ! Holbein rappelle que, malgré toutes les connaissances et les richesses, la vie est courte. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Portrait_of_a_Man%2C_Said_to_be_Christopher_Columbus.jpg?width=1280 | Portrait d'un homme, présenté comme Christophe Colomb, par Sebastiano del Piombo | 5] Le globe du tableau rappelle les voyages de Christophe Colomb et des autres explorateurs, qui ont changé la carte du monde. Le tableau est à la National Gallery, à Londres. Dans l'exercice suivant, tu vas étudier la carte du monde antique. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quel objet caché apparaît quand on regarde le tableau de côté ?",
+    "r": "un crâne",
+    "f": [
+     "un chat",
+     "une couronne"
+    ],
+    "e": "La forme grise devient un <strong>crâne</strong> : la vie est courte."
+   },
+   {
+    "q": "Quels objets montrent l'intérêt des ambassadeurs pour les grandes découvertes ?",
+    "r": "des globes et des instruments",
+    "f": [
+     "des épées et des boucliers",
+     "des jouets"
+    ],
+    "e": "Les <strong>globes et les instruments</strong> de mesure passionnaient la Renaissance."
+   },
+   {
+    "q": "Qui a peint Les Ambassadeurs ?",
+    "r": "Hans Holbein le Jeune",
+    "f": [
+     "Jan van Eyck",
+     "Pieter Bruegel"
+    ],
+    "e": "C'est <strong>Hans Holbein le Jeune</strong>, en 1533."
+   },
+   {
+    "q": "Pour quel roi de France Jean de Dinteville était-il ambassadeur ?",
+    "r": "François Ier",
+    "f": [
+     "Louis XIV",
+     "Charlemagne"
+    ],
+    "e": "Il était l'ambassadeur de <strong>François Ier</strong> en Angleterre."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "La Vague",
+  "dates": "Gustave Courbet, 1870",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-vague",
+  "partie": "geo",
+  "apres": "65-risques",
+  "titre": "Une œuvre : La Vague de Courbet",
+  "retenir": "Un tableau de Gustave Courbet (1870) : une énorme vague qui se dresse et va s'écraser sur la plage.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/La_Mer_orageuse_-_Gustave_Courbet.jpg?width=1280",
+   "leg": "La Vague, Gustave Courbet, 1870, Musée d'Orsay, Paris"
+  },
+  "texte": "Tu viens d'étudier les espaces exposés aux risques : les tempêtes, les inondations, les tremblements de terre. Voici la mer en colère, peinte par Gustave Courbet en 1870. Le tableau s'appelle La Vague. Il est au musée d'Orsay, à Paris. Courbet était sur la côte normande, à Étretat. Il a peint de nombreuses vagues, au moment exact où elles se dressent, juste avant de s'écraser. Regarde : la vague est lourde, verte et grise, couronnée d'écume blanche. Le ciel est sombre. Sur la plage, deux barques sont tirées sur le sable, à l'abri. Courbet a posé la peinture en couches épaisses, parfois avec un couteau. On sent presque le poids de l'eau et la force du vent. Les habitants du littoral connaissent bien ces tempêtes. Aujourd'hui, on construit des digues et l'on surveille la météo pour se protéger des submersions. Dans l'exercice suivant, tu vas étudier la question démographique : comment la population du monde augmente.",
+  "questions": [
+   {
+    "q": "Qui a peint La Vague ?",
+    "r": "Gustave Courbet",
+    "f": [
+     "Claude Monet",
+     "Paul Cézanne"
+    ],
+    "e": "C'est <strong>Gustave Courbet</strong>, en 1870."
+   },
+   {
+    "q": "Sur quelle côte Courbet a-t-il peint ses vagues ?",
+    "r": "la côte normande",
+    "f": [
+     "la côte basque",
+     "la côte d'Azur"
+    ],
+    "e": "Il les a peintes en <strong>Normandie</strong>, à Étretat."
+   },
+   {
+    "q": "Comment les barques sont-elles protégées sur le tableau ?",
+    "r": "elles sont tirées sur la plage",
+    "f": [
+     "elles sont en pleine mer",
+     "elles sont coulées"
+    ],
+    "e": "Les barques sont <strong>tirées sur le sable</strong>, à l'abri de la tempête."
+   },
+   {
+    "q": "Comment se protège-t-on aujourd'hui des submersions marines ?",
+    "r": "avec des digues et la surveillance météo",
+    "f": [
+     "en peignant des tableaux",
+     "en vidant la mer"
+    ],
+    "e": "On construit des <strong>digues</strong> et l'on <strong>surveille la météo</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "La Liberté guidant le peuple",
+  "dates": "Eugène Delacroix, 1830",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-liberte-guidant",
+  "partie": "histoire",
+  "apres": "43-france19",
+  "titre": "Une œuvre : La Liberté guidant le peuple de Delacroix",
+  "retenir": "Un tableau d'Eugène Delacroix (1830) : la Liberté, drapeau tricolore à la main, guide les Parisiens révoltés lors des Trois Glorieuses.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Eug%C3%A8ne_Delacroix_-_La_libert%C3%A9_guidant_le_peuple.jpg?width=1280",
+   "leg": "La Liberté guidant le peuple, Eugène Delacroix, 1830, Musée du Louvre, Paris"
+  },
+  "texte": "Tu viens d'étudier la société et la vie politique en France au dix-neuvième siècle, un siècle de révolutions. En juillet 1830, pendant trois jours qu'on appelle les Trois Glorieuses, les Parisiens se révoltent contre le roi Charles X, qui veut supprimer des libertés. Ils dressent des barricades dans les rues. Le peintre Eugène Delacroix a peint cette révolution la même année. Le tableau est au musée du Louvre. Au centre, une femme, pieds nus, avance au-dessus d'une barricade. Elle brandit le drapeau tricolore. Elle porte le bonnet phrygien, le bonnet rouge de la Révolution. Ce n'est pas une vraie personne : c'est une allégorie, la Liberté elle-même. Autour d'elle, le peuple de Paris : un bourgeois en chapeau haut-de-forme avec un fusil, un ouvrier avec un sabre, et un jeune garçon qui brandit deux pistolets. Au premier plan, les morts rappellent le prix de la liberté. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Le_D%C3%A9part_des_Volontaires_%28La_Marseillaise%29_par_Rude%2C_Arc_de_Triomphe_Etoile_Paris.jpg?width=1280 | Le Départ des volontaires, dit La Marseillaise, de François Rude, sur l'Arc de triomphe | 5] Quelques années plus tard, le sculpteur François Rude a sculpté sur l'Arc de triomphe une autre allégorie ailée, qui appelle les Français à défendre la patrie. Dans l'exercice suivant, tu vas voir comment l'Europe est devenue le théâtre de deux guerres mondiales. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quelle révolution montre La Liberté guidant le peuple ?",
+    "r": "les Trois Glorieuses de 1830",
+    "f": [
+     "la prise de la Bastille",
+     "la révolution russe"
+    ],
+    "e": "Le tableau montre les <strong>Trois Glorieuses, en juillet 1830</strong>."
+   },
+   {
+    "q": "Qui a peint La Liberté guidant le peuple ?",
+    "r": "Eugène Delacroix",
+    "f": [
+     "Jacques-Louis David",
+     "Gustave Courbet"
+    ],
+    "e": "C'est <strong>Eugène Delacroix</strong>, en 1830."
+   },
+   {
+    "q": "Que représente la femme au centre du tableau ?",
+    "r": "une allégorie de la Liberté",
+    "f": [
+     "la reine de France",
+     "une paysanne"
+    ],
+    "e": "C'est une <strong>allégorie</strong> : la Liberté elle-même."
+   },
+   {
+    "q": "Quel bonnet porte la Liberté ?",
+    "r": "le bonnet phrygien",
+    "f": [
+     "une couronne",
+     "un casque de soldat"
+    ],
+    "e": "Elle porte le <strong>bonnet phrygien</strong>, symbole de la Révolution."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Pluie, vapeur et vitesse – Le Great Western Railway",
+  "dates": "William Turner, 1844",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-pluie-vapeur",
+  "partie": "histoire",
+  "apres": "43-xix",
+  "titre": "Une œuvre : Pluie, vapeur et vitesse de Turner",
+  "retenir": "Un tableau de William Turner (1844) : un train à vapeur fonce sur un pont, sous la pluie — la révolution industrielle et la vitesse.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Turner_-_Rain%2C_Steam_and_Speed_-_National_Gallery_file.jpg?width=1280",
+   "leg": "Pluie, vapeur et vitesse – Le Great Western Railway, William Turner, 1844, National Gallery, Londres"
+  },
+  "texte": "Tu viens d'étudier l'Europe et le monde au dix-neuvième siècle, le siècle de la révolution industrielle. Une invention change tout : le chemin de fer. Pour la première fois, les hommes vont plus vite qu'un cheval au galop. En 1844, le peintre anglais William Turner peint un train de la Great Western Railway, qui traverse la Tamise sur un pont, près de Londres. Le tableau s'appelle Pluie, vapeur et vitesse. Il est à la National Gallery. On distingue à peine la locomotive noire, qui fonce vers nous. Tout le reste se fond dans la pluie, la brume et la vapeur, dans des couleurs dorées. Regarde bien devant le train, sur la voie : un petit lièvre court. Va-t-il échapper à la machine ? Turner oppose la vitesse de la nature à celle, nouvelle, de l'industrie. À gauche, sur la rivière, une petite barque glisse lentement : c'est l'ancien monde, qui laisse place au nouveau. Dans l'exercice suivant, tu vas étudier la société, la culture et la politique en France au dix-neuvième siècle.",
+  "questions": [
+   {
+    "q": "Quelle machine fonce sur le pont dans le tableau de Turner ?",
+    "r": "une locomotive à vapeur",
+    "f": [
+     "une voiture",
+     "un avion"
+    ],
+    "e": "C'est une <strong>locomotive à vapeur</strong> de la Great Western Railway."
+   },
+   {
+    "q": "Quel animal court devant le train ?",
+    "r": "un lièvre",
+    "f": [
+     "un cheval",
+     "un chien"
+    ],
+    "e": "Un petit <strong>lièvre</strong> court devant la machine."
+   },
+   {
+    "q": "Quel peintre anglais a peint Pluie, vapeur et vitesse ?",
+    "r": "William Turner",
+    "f": [
+     "John Everett Millais",
+     "Claude Monet"
+    ],
+    "e": "C'est <strong>William Turner</strong>, en 1844."
+   },
+   {
+    "q": "De quelle grande transformation le chemin de fer est-il un symbole ?",
+    "r": "la révolution industrielle",
+    "f": [
+     "la Renaissance",
+     "la Préhistoire"
+    ],
+    "e": "Le train est le symbole de la <strong>révolution industrielle</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Autoportrait en tant que soldat",
+  "dates": "Ernst Ludwig Kirchner, 1915",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-kirchner-soldat",
+  "partie": "histoire",
+  "apres": "43-guerres",
+  "titre": "Une œuvre : l'Autoportrait en soldat de Kirchner",
+  "retenir": "Un tableau d'Ernst Ludwig Kirchner (1915) : le peintre s'est représenté en uniforme, la main droite coupée, pour dire la peur et la souffrance de la guerre.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Kirchner_-_Self_Portrait_as_a_Soldier_%281915%29.jpg?width=1280",
+   "leg": "Autoportrait en tant que soldat, Ernst Ludwig Kirchner, 1915, Musée d’art commémoratif Allen, Oberlin"
+  },
+  "texte": "Tu viens d'étudier les deux guerres mondiales qui ont ravagé l'Europe. En 1914, le peintre allemand Ernst Ludwig Kirchner devient soldat. Comme des millions de jeunes hommes, il part pour la guerre. Mais il ne la supporte pas : il tombe gravement malade et doit quitter l'armée. En 1915, il peint cet autoportrait. Il se représente en uniforme, une cigarette aux lèvres, le regard vide. Regarde son bras droit : la main a disparu, il n'en reste qu'un moignon rouge. Kirchner n'a jamais été blessé ainsi. Mais pour un peintre, perdre la main qui peint, c'est perdre ce qu'il est. Il montre ainsi que la guerre l'a détruit de l'intérieur. Derrière lui, une toile de son atelier rappelle sa vie d'artiste d'avant, qui lui semble perdue. Les couleurs sont dures, criardes. Ce style s'appelle l'expressionnisme : on exprime ses émotions plutôt que de peindre ce que l'on voit. Ce tableau est conservé aux États-Unis, à Oberlin. Dans l'exercice suivant, tu vas étudier le monde depuis 1945.",
+  "questions": [
+   {
+    "q": "Que manque-t-il au peintre dans son autoportrait en soldat ?",
+    "r": "sa main droite",
+    "f": [
+     "ses yeux",
+     "son uniforme"
+    ],
+    "e": "Il s'est peint <strong>sans sa main droite</strong>, la main qui peint."
+   },
+   {
+    "q": "Kirchner a-t-il vraiment perdu sa main à la guerre ?",
+    "r": "non, c'est une image de sa souffrance",
+    "f": [
+     "oui, au premier jour",
+     "oui, en 1945"
+    ],
+    "e": "<strong>Non</strong> : c'est une image pour dire que la guerre l'a détruit de l'intérieur."
+   },
+   {
+    "q": "Comment appelle-t-on le style de Kirchner, qui exprime les émotions ?",
+    "r": "l'expressionnisme",
+    "f": [
+     "l'impressionnisme",
+     "le classicisme"
+    ],
+    "e": "C'est l'<strong>expressionnisme</strong>."
+   },
+   {
+    "q": "De quelle nationalité était Kirchner ?",
+    "r": "allemande",
+    "f": [
+     "française",
+     "anglaise"
+    ],
+    "e": "Kirchner était un peintre <strong>allemand</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "La Ville",
+  "dates": "Fernand Léger, 1919",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-la-ville",
+  "partie": "geo",
+  "apres": "43-urbain",
+  "titre": "Une œuvre : La Ville de Fernand Léger",
+  "retenir": "Un grand tableau de Fernand Léger (1919) : la ville moderne en formes géométriques, en couleurs vives, en affiches et en machines.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Fernand_L%C3%A9ger%2C_1919%2C_The_City_%28La_Ville%29%2C_oil_on_canvas%2C_231.1_x_298.4_cm%2C_Philadelphia_Museum_of_Art.jpg?width=1280",
+   "leg": "La Ville, Fernand Léger, 1919, Museum of Art, Philadelphie"
+  },
+  "texte": "Tu viens d'étudier l'urbanisation du monde : aujourd'hui, plus de la moitié des êtres humains vivent en ville. Au début du vingtième siècle, les grandes villes changent très vite : immeubles, usines, affiches, tramways, lumière électrique. En 1919, le peintre Fernand Léger peint ce grand tableau : La Ville. Il est conservé au musée d'art de Philadelphie, aux États-Unis. Léger ne peint pas une rue en particulier. Il découpe la ville en morceaux : des poutres de métal, des escaliers, des lettres d'affiches, des fumées, des silhouettes de robots qui montent les marches. Les couleurs sont pures et vives, comme sur les panneaux publicitaires. Tout semble bouger, se croiser, faire du bruit. C'est le rythme de la ville moderne. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Robert_delaunay%2C_tour_eiffel%2C_1926.jpg?width=1280 | La tour Eiffel, peinte par Robert Delaunay | 5] À la même époque, son ami Robert Delaunay peignait la tour Eiffel, symbole de Paris et de la modernité. Dans l'exercice suivant, tu vas étudier les mobilités humaines à travers le monde. [retour | 5]",
+  "questions": [
+   {
+    "q": "Qui a peint La Ville en 1919 ?",
+    "r": "Fernand Léger",
+    "f": [
+     "Claude Monet",
+     "Vincent van Gogh"
+    ],
+    "e": "C'est <strong>Fernand Léger</strong>."
+   },
+   {
+    "q": "Comment Léger représente-t-il la ville ?",
+    "r": "en formes géométriques et couleurs vives",
+    "f": [
+     "comme une photographie",
+     "en noir et blanc"
+    ],
+    "e": "Il découpe la ville en <strong>formes géométriques</strong> aux <strong>couleurs vives</strong>."
+   },
+   {
+    "q": "Quelle proportion des êtres humains vit aujourd'hui en ville ?",
+    "r": "plus de la moitié",
+    "f": [
+     "un sur cent",
+     "personne"
+    ],
+    "e": "<strong>Plus de la moitié</strong> des êtres humains vivent en ville."
+   },
+   {
+    "q": "Quel monument Robert Delaunay a-t-il souvent peint ?",
+    "r": "la tour Eiffel",
+    "f": [
+     "la statue de la Liberté",
+     "le Colisée"
+    ],
+    "e": "Delaunay a peint la <strong>tour Eiffel</strong> de nombreuses fois."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Impression, soleil levant",
+  "dates": "Claude Monet, 1872",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-impression",
+  "partie": "geo",
+  "apres": "43-mondialisation",
+  "titre": "Une œuvre : Impression, soleil levant de Monet",
+  "retenir": "Un tableau de Claude Monet (1872) : le port du Havre au lever du soleil ; il a donné son nom à l'impressionnisme.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Claude_Monet%2C_Impression%2C_soleil_levant.jpg?width=1280",
+   "leg": "Impression, soleil levant, Claude Monet, 1872, Musée Marmottan Monet, Paris"
+  },
+  "texte": "Tu viens de voir comment la mondialisation transforme les espaces, en particulier les grands ports. Voici l'un d'eux, il y a cent cinquante ans : le port du Havre, à l'embouchure de la Seine. Le peintre Claude Monet, qui y a grandi, l'a peint au lever du soleil, en 1872. Dans la brume bleue, on devine des grues, des cheminées qui fument, des mâts de bateaux. Au premier plan, de petites barques sombres glissent sur l'eau. Le soleil, orange, se reflète en quelques touches sur la mer. Monet n'a pas cherché à tout dessiner. Il a voulu peindre une impression : ce qu'on voit en un instant, la lumière, l'atmosphère. Quand il l'a exposé, en 1874, un journaliste s'est moqué de ce titre et a appelé ces peintres les impressionnistes. Le nom est resté, et il est devenu célèbre dans le monde entier. Aujourd'hui, Le Havre est l'un des plus grands ports de France. D'immenses porte-conteneurs y arrivent du monde entier. Le tableau est conservé au musée Marmottan Monet, à Paris. Dans l'exercice suivant, tu vas étudier l'aménagement du territoire français.",
+  "questions": [
+   {
+    "q": "Quel port montre Impression, soleil levant ?",
+    "r": "le port du Havre",
+    "f": [
+     "le port de Marseille",
+     "le port de New York"
+    ],
+    "e": "C'est le port du <strong>Havre</strong>, en Normandie."
+   },
+   {
+    "q": "Quel mouvement de peinture tire son nom de ce tableau ?",
+    "r": "l'impressionnisme",
+    "f": [
+     "le cubisme",
+     "le romantisme"
+    ],
+    "e": "Le tableau a donné son nom à l'<strong>impressionnisme</strong>."
+   },
+   {
+    "q": "Qui a peint Impression, soleil levant ?",
+    "r": "Claude Monet",
+    "f": [
+     "Paul Cézanne",
+     "Fernand Léger"
+    ],
+    "e": "C'est <strong>Claude Monet</strong>, en 1872."
+   },
+   {
+    "q": "Quels bateaux géants arrivent aujourd'hui au Havre ?",
+    "r": "des porte-conteneurs",
+    "f": [
+     "des galères",
+     "des caravelles"
+    ],
+    "e": "Ce sont des <strong>porte-conteneurs</strong>, symboles de la mondialisation."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ }
+]);
 /* ============================================================
    v8 (15 déc. 2026) : LES PORTRAITS CHOISIS PAR STÉPHANE (fichier portraits.txt)
    Pourquoi : Claude ne place pas lui-même de photographies de personnes réelles dans les films.

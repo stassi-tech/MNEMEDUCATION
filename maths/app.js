@@ -66,7 +66,7 @@
    v47 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v48 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v50';
+const APP_VERSION = 'v51';
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
    v6 : les exercices et les quiz de cours du 6e – 5e (relatifs, calcul littéral, π, statistiques, probabilités, symétrie centrale…).
@@ -7191,6 +7191,373 @@ const SAVANTS = [
   ]
  }
 ];
+/* ============================================================
+   16 déc. 2026 (Stéphane) : LES DIAPORAMAS D'ŒUVRES D'ART, dans le parcours comme les savants.
+   Une narratrice présente l'œuvre et la relie à l'exercice d'avant et à celui d'après ;
+   puis quatre questions. Les œuvres viennent des fichiers de Mnemart (colonnes « Lien programme »).
+   ============================================================ */
+SAVANTS.push(...[
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Femme tenant une balance",
+  "dates": "Johannes Vermeer, 1662 – 1665",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-femme-balance",
+  "partie": "grandeurs",
+  "apres": "ce-masse",
+  "titre": "Une œuvre : la Femme à la balance de Vermeer",
+  "retenir": "Un tableau de Johannes Vermeer : une femme tient une petite balance à plateaux, en équilibre, pour peser des perles ou de l'or.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Johannes_Vermeer_-_Woman_Holding_a_Balance_-_Google_Art_Project.jpg?width=1280",
+   "leg": "Femme tenant une balance, Johannes Vermeer, 1662 – 1665, National Gallery of Art, Washington"
+  },
+  "texte": "Tu viens d'apprendre à mesurer des masses et des contenances. Voici une jeune femme, il y a plus de trois cent cinquante ans, aux Pays-Bas. Le peintre Johannes Vermeer l'a peinte entre 1662 et 1665. Le tableau est à Washington, aux États-Unis. Elle tient délicatement, entre deux doigts, une petite balance à deux plateaux. Elle attend que les plateaux s'arrêtent et soient bien à la même hauteur : la balance est alors en équilibre. Sur la table, devant elle, il y a des perles, un collier et des pièces d'or. À l'époque, on pesait l'or et l'argent pour connaître leur valeur. Quand les deux plateaux sont à la même hauteur, ce qu'il y a dans un plateau a la même masse que ce qu'il y a dans l'autre. Regarde la lumière douce qui vient de la fenêtre, à gauche : elle éclaire le visage calme de la femme, toute concentrée sur sa pesée. Dans l'exercice suivant, tu vas compter avec la monnaie.",
+  "questions": [
+   {
+    "q": "Quel instrument tient la femme du tableau ?",
+    "r": "une balance",
+    "f": [
+     "une règle",
+     "une horloge"
+    ],
+    "e": "Elle tient une petite <strong>balance</strong> à deux plateaux."
+   },
+   {
+    "q": "Quand les deux plateaux sont à la même hauteur, la balance est…",
+    "r": "en équilibre",
+    "f": [
+     "cassée",
+     "vide"
+    ],
+    "e": "La balance est <strong>en équilibre</strong> : les deux plateaux ont la même masse."
+   },
+   {
+    "q": "Qui a peint la Femme tenant une balance ?",
+    "r": "Johannes Vermeer",
+    "f": [
+     "Rembrandt",
+     "Claude Monet"
+    ],
+    "e": "C'est <strong>Johannes Vermeer</strong>."
+   },
+   {
+    "q": "Pourquoi pesait-on l'or et l'argent autrefois ?",
+    "r": "pour connaître leur valeur",
+    "f": [
+     "pour les faire fondre",
+     "pour jouer"
+    ],
+    "e": "On les pesait <strong>pour connaître leur valeur</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Carré noir sur fond blanc",
+  "dates": "Kasimir Malevitch, 1915",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-carre-noir",
+  "partie": "geometrie",
+  "apres": "ce-figures",
+  "titre": "Une œuvre : le Carré noir de Malevitch",
+  "retenir": "Un tableau de Kasimir Malevitch (1915) : un simple carré noir sur fond blanc, l'une des premières œuvres entièrement abstraites.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A7%D1%91%D1%80%D0%BD%D1%8B%D0%B9_%D1%81%D1%83%D0%BF%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D0%B2%D0%B0%D0%B4%D1%80%D0%B0%D1%82._1915._%D0%93%D0%A2%D0%93.png?width=1280",
+   "leg": "Carré noir sur fond blanc, Kasimir Malevitch, 1915, Galerie Tretiakov, Moscou"
+  },
+  "texte": "Tu viens d'apprendre à reconnaître les figures planes : le carré, le rectangle, le triangle, le cercle. Voici l'un des tableaux les plus étonnants du vingtième siècle : un carré noir, sur un fond blanc. C'est tout. Il a été peint en 1915 par le peintre russe Kasimir Malevitch. Il est à Moscou. Pourquoi peindre seulement un carré ? Malevitch voulait une peinture qui ne représente plus rien du monde réel : ni personne, ni paysage, ni objet. Seulement une forme et une couleur. On appelle cela l'art abstrait. Le carré, avec ses quatre côtés égaux et ses quatre angles droits, était pour lui la forme la plus simple et la plus pure. Quand il l'a exposé pour la première fois, Malevitch l'a accroché tout en haut, dans un coin de la salle, comme on accrochait les objets les plus précieux dans les maisons russes. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Woodcutter_by_Kazimir_Malevich.jpg?width=1280 | Le Bûcheron, peint par Malevitch quelques années plus tôt | 5] Quelques années plus tôt, Malevitch peignait encore des personnages, comme ce bûcheron fait de cylindres et de cônes. Peu à peu, il n'a gardé que les formes. Dans l'exercice suivant, tu vas découvrir les solides. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quelle figure Malevitch a-t-il peinte en noir ?",
+    "r": "un carré",
+    "f": [
+     "un cercle",
+     "un triangle"
+    ],
+    "e": "C'est un <strong>carré</strong> noir sur fond blanc."
+   },
+   {
+    "q": "Combien un carré a-t-il de côtés égaux ?",
+    "r": "quatre",
+    "f": [
+     "trois",
+     "six"
+    ],
+    "e": "Le carré a <strong>quatre</strong> côtés égaux et quatre angles droits."
+   },
+   {
+    "q": "Comment appelle-t-on un art qui ne représente rien du monde réel ?",
+    "r": "l'art abstrait",
+    "f": [
+     "le portrait",
+     "le paysage"
+    ],
+    "e": "C'est l'<strong>art abstrait</strong>."
+   },
+   {
+    "q": "De quel pays était Malevitch ?",
+    "r": "la Russie",
+    "f": [
+     "la France",
+     "l'Italie"
+    ],
+    "e": "Malevitch était un peintre <strong>russe</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Quelques cercles",
+  "dates": "Wassily Kandinsky, 1926",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-kandinsky-cercles",
+  "partie": "geometrie",
+  "apres": "ce-cercle",
+  "titre": "Une œuvre : Quelques cercles de Kandinsky",
+  "retenir": "Un tableau de Wassily Kandinsky (1926) : des cercles de toutes tailles et de toutes couleurs flottent sur un fond sombre.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Vassily_Kandinsky%2C_1926_-_Several_Circles%2C_Gugg_0910_25.jpg?width=1280",
+   "leg": "Quelques cercles, Wassily Kandinsky, 1926, Musée Guggenheim, New York"
+  },
+  "texte": "Tu viens d'apprendre à tracer des cercles avec un compas. Voici un tableau rempli de cercles ! Il s'appelle Quelques cercles. Il a été peint en 1926 par Wassily Kandinsky. Il est à New York, au musée Guggenheim. Sur un fond très sombre, comme le ciel de la nuit, flottent des cercles de toutes les tailles : un grand cercle noir entouré de bleu, des petits cercles rouges, jaunes, verts, violets. Certains cercles se superposent. Là où ils se croisent, la couleur change, comme si les cercles étaient transparents. Pour Kandinsky, le cercle était la forme la plus parfaite : tous ses points sont à la même distance du centre. C'est justement ce que fait le compas : la pointe reste au centre, la mine tourne toujours à la même distance. Kandinsky disait aussi que les couleurs et les formes sont comme de la musique : chaque cercle est une note. Dans l'exercice suivant, tu vas apprendre à te repérer sur un quadrillage.",
+  "questions": [
+   {
+    "q": "Quelle figure remplit le tableau de Kandinsky ?",
+    "r": "le cercle",
+    "f": [
+     "le carré",
+     "le triangle"
+    ],
+    "e": "Le tableau est rempli de <strong>cercles</strong>."
+   },
+   {
+    "q": "Quel instrument sert à tracer un cercle ?",
+    "r": "le compas",
+    "f": [
+     "l'équerre",
+     "la balance"
+    ],
+    "e": "On trace un cercle avec un <strong>compas</strong>."
+   },
+   {
+    "q": "Où sont les points d'un cercle par rapport à son centre ?",
+    "r": "tous à la même distance",
+    "f": [
+     "tous très loin",
+     "tous collés au centre"
+    ],
+    "e": "Tous les points d'un cercle sont <strong>à la même distance du centre</strong>."
+   },
+   {
+    "q": "Qui a peint Quelques cercles ?",
+    "r": "Wassily Kandinsky",
+    "f": [
+     "Piet Mondrian",
+     "Pablo Picasso"
+    ],
+    "e": "C'est <strong>Wassily Kandinsky</strong>, en 1926."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Composition II en rouge, bleu et jaune",
+  "dates": "Piet Mondrian, 1930",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-mondrian",
+  "partie": "grandeurs",
+  "apres": "cm-aire",
+  "titre": "Une œuvre : la Composition en rouge, bleu et jaune de Mondrian",
+  "retenir": "Un tableau de Piet Mondrian (1930) : des rectangles et des carrés séparés par des lignes noires, en rouge, bleu, jaune et blanc.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Piet_Mondriaan%2C_1930_-_Mondrian_Composition_II_in_Red%2C_Blue%2C_and_Yellow.jpg?width=1280",
+   "leg": "Composition II en rouge, bleu et jaune, Piet Mondrian, 1930, Kunsthaus, Zurich"
+  },
+  "texte": "Tu viens de calculer des aires et des périmètres de rectangles et de carrés. Voici un tableau fait uniquement de rectangles et de carrés : la Composition deux en rouge, bleu et jaune, peinte en 1930 par le peintre néerlandais Piet Mondrian. Elle est à Zurich, en Suisse. Des lignes noires, toutes horizontales ou verticales, découpent la toile. Elles se croisent toujours à angle droit. Le plus grand carré, en haut à droite, est rouge. En bas à gauche, un petit rectangle bleu. En bas à droite, un tout petit rectangle jaune. Le reste est blanc. Mondrian cherchait l'équilibre : une grande surface rouge est compensée par de petites surfaces bleue et jaune. Il comparait les aires de ses rectangles, comme tu viens de le faire. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Piet_Mondrian%2C_1942_-_Broadway_Boogie_Woogie.jpg?width=1280 | Broadway Boogie Woogie, peint par Mondrian à New York, en 1942 | 5] Plus tard, à New York, il a peint les rues de la ville vues d'en haut, comme un quadrillage clignotant de petits carrés de couleur. Dans l'exercice suivant, tu vas mesurer des angles. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quelles figures composent le tableau de Mondrian ?",
+    "r": "des rectangles et des carrés",
+    "f": [
+     "des cercles",
+     "des triangles"
+    ],
+    "e": "Le tableau est fait de <strong>rectangles et de carrés</strong>."
+   },
+   {
+    "q": "Comment se croisent les lignes noires de Mondrian ?",
+    "r": "à angle droit",
+    "f": [
+     "en biais",
+     "en cercle"
+    ],
+    "e": "Elles sont horizontales ou verticales et se croisent <strong>à angle droit</strong>."
+   },
+   {
+    "q": "Quelle est la plus grande surface de couleur du tableau ?",
+    "r": "le carré rouge",
+    "f": [
+     "le rectangle jaune",
+     "le rectangle bleu"
+    ],
+    "e": "Le grand <strong>carré rouge</strong>, en haut à droite."
+   },
+   {
+    "q": "Comment calcule-t-on l'aire d'un rectangle ?",
+    "r": "longueur × largeur",
+    "f": [
+     "longueur + largeur",
+     "longueur × 4"
+    ],
+    "e": "Aire du rectangle = <strong>longueur × largeur</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "La Cène",
+  "dates": "Léonard de Vinci, 1495 – 1498",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-cene",
+  "partie": "geometrie",
+  "apres": "65-angles",
+  "titre": "Une œuvre : La Cène de Léonard de Vinci",
+  "retenir": "Une peinture murale de Léonard de Vinci à Milan (entre 1495 et 1498) : toutes les lignes du décor se rejoignent en un point de fuite, sur le visage du Christ.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Leonardo_da_Vinci_%281452-1519%29_-_The_Last_Supper_%281495-1498%29.jpg?width=1280",
+   "leg": "La Cène, Léonard de Vinci, 1495 – 1498, Église Santa Maria delle Grazie, Milan"
+  },
+  "texte": "Tu viens de travailler sur les angles et les droites qui se coupent. Voici l'une des peintures les plus célèbres du monde : La Cène, peinte par Léonard de Vinci entre 1495 et 1498, sur le mur d'un réfectoire, à Milan. On y voit le dernier repas du Christ avec ses douze apôtres. Léonard a peint une salle qui semble prolonger la vraie salle du réfectoire. Pour donner cette impression de profondeur, il a utilisé la perspective. Prolonge les lignes du plafond, les bords de la table et les bords des tapisseries sur les murs : ce sont des droites qui se coupent toutes en un seul point. On l'appelle le point de fuite. Et où se trouve ce point de fuite ? Exactement sur la tempe du Christ, au centre du tableau. Toutes les lignes conduisent notre regard vers lui. Les historiens de l'art ont même retrouvé, dans le plâtre, le petit trou du clou que Léonard a planté à cet endroit pour y attacher des cordelettes et tracer ses lignes. Dans l'exercice suivant, tu vas étudier les parallélogrammes.",
+  "questions": [
+   {
+    "q": "Comment s'appelle le point où se rejoignent toutes les lignes de la perspective ?",
+    "r": "le point de fuite",
+    "f": [
+     "le point final",
+     "le centre du cercle"
+    ],
+    "e": "C'est le <strong>point de fuite</strong>."
+   },
+   {
+    "q": "Où se trouve le point de fuite de La Cène ?",
+    "r": "sur le visage du Christ",
+    "f": [
+     "sur la table",
+     "en bas à gauche"
+    ],
+    "e": "Il est sur <strong>la tempe du Christ</strong>, au centre du tableau."
+   },
+   {
+    "q": "Qui a peint La Cène ?",
+    "r": "Léonard de Vinci",
+    "f": [
+     "Raphaël",
+     "Michel-Ange"
+    ],
+    "e": "C'est <strong>Léonard de Vinci</strong>, à Milan."
+   },
+   {
+    "q": "À quoi sert la perspective ?",
+    "r": "à donner une impression de profondeur",
+    "f": [
+     "à mesurer les angles",
+     "à colorier plus vite"
+    ],
+    "e": "La perspective donne <strong>une impression de profondeur</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Les Tricheurs",
+  "dates": "le Caravage, 1596",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-tricheurs",
+  "partie": "grandeurs",
+  "apres": "43-proba",
+  "titre": "Une œuvre : Les Tricheurs du Caravage",
+  "retenir": "Un tableau du Caravage (1596) : un jeune homme naïf joue aux cartes contre deux tricheurs ; tricher, c'est fausser le hasard.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Caravaggio_-_The_Cardsharps_%281596-97%29_Kimbell_Art_Museum.jpg?width=1280",
+   "leg": "Les Tricheurs, le Caravage, 1596, Musée d'art Kimbell, Fort Worth"
+  },
+  "texte": "Tu viens de calculer des probabilités : la chance qu'un événement se produise, quand tout est dû au hasard. Voici une partie de cartes, peinte vers 1596 par le Caravage, un peintre italien. Le tableau est aux États-Unis, à Fort Worth, au Texas. À gauche, un jeune homme bien habillé regarde ses cartes, très sérieux. Il ne se doute de rien. En face, un autre joueur cache dans son dos des cartes qu'il a glissées dans sa ceinture. Et derrière le jeune homme, un complice regarde son jeu et fait des signes avec ses doigts, à travers le gant troué ! Au jeu de cartes honnête, chaque carte a la même chance d'être tirée : c'est ce qui permet de calculer les probabilités. Les tricheurs, eux, ne laissent rien au hasard : la partie est perdue d'avance pour le jeune homme. [image: https://commons.wikimedia.org/wiki/Special:FilePath/The_Card_Players_MET_DP231550.jpg?width=1280 | Les Joueurs de cartes, de Paul Cézanne | 5] Trois siècles plus tard, Paul Cézanne a peint des paysans de Provence qui jouent aux cartes, calmement, sans tricher. Dans l'exercice suivant, tu vas calculer des médianes, des étendues et des moyennes. [retour | 5]",
+  "questions": [
+   {
+    "q": "Que font les deux hommes face au jeune joueur ?",
+    "r": "ils trichent",
+    "f": [
+     "ils l'aident",
+     "ils dorment"
+    ],
+    "e": "Ce sont deux <strong>tricheurs</strong> : l'un cache des cartes, l'autre fait des signes."
+   },
+   {
+    "q": "Dans un jeu de cartes honnête, chaque carte a…",
+    "r": "la même chance d'être tirée",
+    "f": [
+     "plus de chance si elle est rouge",
+     "aucune chance"
+    ],
+    "e": "Chaque carte a <strong>la même chance d'être tirée</strong>."
+   },
+   {
+    "q": "Qui a peint Les Tricheurs ?",
+    "r": "le Caravage",
+    "f": [
+     "Cézanne",
+     "Vermeer"
+    ],
+    "e": "C'est <strong>le Caravage</strong>, un peintre italien."
+   },
+   {
+    "q": "Dans un jeu de cinquante-deux cartes, quelle est la probabilité de tirer un as ?",
+    "r": "4 sur 52, soit 1 sur 13",
+    "f": [
+     "1 sur 2",
+     "1 sur 52"
+    ],
+    "e": "Il y a 4 as : la probabilité est de <strong>4/52 = 1/13</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ }
+]);
 /* ============================================================
    LES DIAPORAMAS DES SAVANTS (bouton 🎬 du bandeau, comme dans Mnemart)
    Pourquoi : la mémoire, ce n'est pas seulement celle des leçons ; c'est aussi celle de l'histoire des sciences.

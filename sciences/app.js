@@ -61,7 +61,7 @@
    v42 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v43 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v45';
+const APP_VERSION = 'v46';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -7426,6 +7426,613 @@ const SAVANTS = [
   ]
  }
 ];
+/* ============================================================
+   16 déc. 2026 (Stéphane) : LES DIAPORAMAS D'ŒUVRES D'ART, dans le parcours comme les savants.
+   Une narratrice présente l'œuvre et la relie à l'exercice d'avant et à celui d'après ;
+   puis quatre questions. Les œuvres viennent des fichiers de Mnemart (colonnes « Lien programme »).
+   ============================================================ */
+SAVANTS.push(...[
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Les Tournesols",
+  "dates": "Vincent van Gogh, 1888",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-tournesols",
+  "partie": "vivant",
+  "apres": "ce-cycle",
+  "titre": "Une œuvre : Les Tournesols de Van Gogh",
+  "retenir": "Un tableau de Vincent van Gogh (1888) : des tournesols à tous les âges, des boutons aux fleurs fanées pleines de graines.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Vincent_Van_Gogh_0010.jpg?width=1280",
+   "leg": "Les Tournesols, Vincent van Gogh, 1888, Musée Van Gogh, Amsterdam"
+  },
+  "texte": "Tu viens de voir le cycle de vie des animaux et des plantes : naître, grandir, se reproduire, mourir. Voici un bouquet de tournesols, peint en 1888 par Vincent van Gogh, dans le sud de la France. Ce tableau est au musée Van Gogh, à Amsterdam. Regarde bien : toutes les fleurs ne sont pas au même âge. Certaines sont encore en bouton. D'autres sont grandes ouvertes, avec leurs pétales jaunes. D'autres encore sont fanées : leurs pétales tombent, et leur cœur est rempli de graines brunes. Ces graines, plantées dans la terre, donneront de nouveaux tournesols. Tout le cycle de vie de la plante est là, dans un seul vase ! Van Gogh aimait tant cette fleur, couleur du soleil, qu'il en a peint toute une série pour décorer la chambre de son ami, le peintre Paul Gauguin. Dans l'exercice suivant, tu vas découvrir qui mange quoi : les chaînes alimentaires.",
+  "questions": [
+   {
+    "q": "Qui a peint Les Tournesols ?",
+    "r": "Vincent van Gogh",
+    "f": [
+     "Claude Monet",
+     "Henri Matisse"
+    ],
+    "e": "C'est <strong>Vincent van Gogh</strong>, en 1888."
+   },
+   {
+    "q": "Que trouve-t-on au cœur d'un tournesol fané ?",
+    "r": "des graines",
+    "f": [
+     "du miel",
+     "des cailloux"
+    ],
+    "e": "Le cœur est rempli de <strong>graines</strong>."
+   },
+   {
+    "q": "Que donne une graine de tournesol plantée dans la terre ?",
+    "r": "un nouveau tournesol",
+    "f": [
+     "une pomme",
+     "un arbre"
+    ],
+    "e": "Elle germe et donne un <strong>nouveau tournesol</strong>."
+   },
+   {
+    "q": "Pourquoi ce tableau montre-t-il le cycle de vie ?",
+    "r": "les fleurs sont à des âges différents",
+    "f": [
+     "il y a un calendrier",
+     "il y a des animaux"
+    ],
+    "e": "Les fleurs sont <strong>à des âges différents</strong> : boutons, fleurs ouvertes, fleurs fanées."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Les Chasseurs dans la neige",
+  "dates": "Pieter Bruegel l'Ancien, 1565",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-chasseurs-neige",
+  "partie": "matiere",
+  "apres": "ce-eau",
+  "titre": "Une œuvre : Les Chasseurs dans la neige de Bruegel",
+  "retenir": "Un tableau de Pieter Bruegel l'Ancien (1565) : un village en hiver, avec des étangs gelés où l'on patine.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Pieter_Bruegel_the_Elder_-_Hunters_in_the_Snow_%28Winter%29_-_Google_Art_Project.jpg?width=1280",
+   "leg": "Les Chasseurs dans la neige, Pieter Bruegel l'Ancien, 1565, Kunsthistorisches Museum, Vienne"
+  },
+  "texte": "Tu viens de voir les changements d'état de l'eau : quand il fait très froid, l'eau liquide devient de la glace. Voici un hiver d'il y a plus de quatre cent cinquante ans, peint par Pieter Bruegel l'Ancien en 1565. Le tableau s'appelle Les Chasseurs dans la neige. Il est à Vienne, en Autriche. À gauche, des chasseurs rentrent au village avec leurs chiens, fatigués, dans la neige épaisse. En bas, dans la vallée, les étangs sont gelés. La glace est assez solide pour porter tout le monde : des enfants patinent, jouent à la toupie ou au palet, et quelqu'un tire un traîneau. Les arbres sont nus, le ciel est gris-vert et glacé. Les toits sont blancs de neige. La neige, c'est aussi de l'eau, sous forme solide. [image: https://commons.wikimedia.org/wiki/Special:FilePath/The_Harvesters.jpg?width=1280 | Les Moissonneurs, du même Bruegel : la même campagne, en été | 5] Bruegel a peint les autres saisons. En été, l'eau des étangs redevient liquide et les champs de blé sont dorés. Dans l'exercice suivant, tu vas découvrir une matière invisible : l'air. [retour | 5]",
+  "questions": [
+   {
+    "q": "Pourquoi les enfants peuvent-ils patiner sur les étangs ?",
+    "r": "l'eau a gelé",
+    "f": [
+     "l'eau s'est évaporée",
+     "il fait très chaud"
+    ],
+    "e": "Il fait si froid que <strong>l'eau a gelé</strong> : elle est devenue de la glace."
+   },
+   {
+    "q": "Sous quelle forme est l'eau de la neige ?",
+    "r": "solide",
+    "f": [
+     "liquide",
+     "gazeuse"
+    ],
+    "e": "La neige, c'est de l'eau sous forme <strong>solide</strong>."
+   },
+   {
+    "q": "Qui a peint Les Chasseurs dans la neige ?",
+    "r": "Pieter Bruegel l'Ancien",
+    "f": [
+     "Vincent van Gogh",
+     "Claude Monet"
+    ],
+    "e": "C'est <strong>Pieter Bruegel l'Ancien</strong>, en 1565."
+   },
+   {
+    "q": "Que devient la glace des étangs en été ?",
+    "r": "de l'eau liquide",
+    "f": [
+     "de la neige",
+     "du sable"
+    ],
+    "e": "Avec la chaleur, la glace fond et redevient de l'<strong>eau liquide</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "La Nuit étoilée",
+  "dates": "Vincent van Gogh, 1889",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-nuit-etoilee",
+  "partie": "technique",
+  "apres": "cm-terre2",
+  "titre": "Une œuvre : La Nuit étoilée de Van Gogh",
+  "retenir": "Un tableau de Vincent van Gogh (1889) : un ciel nocturne tourbillonnant, avec des étoiles, la Lune et l'étoile du matin, Vénus.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg?width=1280",
+   "leg": "La Nuit étoilée, Vincent van Gogh, 1889, Museum of Modern Art, New York"
+  },
+  "texte": "Tu viens d'étudier les mouvements de la Terre, qui tourne sur elle-même et autour du Soleil. Quand notre côté de la Terre ne voit plus le Soleil, c'est la nuit, et les étoiles apparaissent. En 1889, Vincent van Gogh regarde le ciel de nuit depuis sa fenêtre, à Saint-Rémy-de-Provence. Il peint La Nuit étoilée, aujourd'hui au musée d'art moderne de New York. En haut à droite, un croissant de Lune, tout jaune. Les étoiles brillent comme des soleils entourés de halos. Près du cyprès, à gauche, une étoile plus grosse que les autres : les astronomes pensent que c'est la planète Vénus, l'étoile du matin, que Van Gogh voyait avant l'aube. Le ciel tourbillonne comme le vent. Ce n'est pas ce que voit un savant au télescope : c'est l'émotion d'un peintre devant l'immensité du ciel. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Copernicus_by_Thorwaldsen_Warsaw_02.jpg?width=1280 | Le mémorial de Copernic, à Varsovie, par Bertel Thorvaldsen | 5] C'est Copernic, il y a cinq siècles, qui a compris que la Terre tourne autour du Soleil. Dans l'exercice suivant, tu vas apprendre à choisir un matériau et à le recycler. [retour | 5]",
+  "questions": [
+   {
+    "q": "Qui a peint La Nuit étoilée ?",
+    "r": "Vincent van Gogh",
+    "f": [
+     "Claude Monet",
+     "Johannes Vermeer"
+    ],
+    "e": "C'est <strong>Vincent van Gogh</strong>, en 1889."
+   },
+   {
+    "q": "Pourquoi fait-il nuit ?",
+    "r": "notre côté de la Terre ne voit plus le Soleil",
+    "f": [
+     "le Soleil s'éteint",
+     "la Lune cache le Soleil"
+    ],
+    "e": "La Terre tourne sur elle-même : <strong>notre côté ne voit plus le Soleil</strong>."
+   },
+   {
+    "q": "Selon les astronomes, quelle planète est la grosse étoile près du cyprès ?",
+    "r": "Vénus",
+    "f": [
+     "Mars",
+     "Jupiter"
+    ],
+    "e": "Les astronomes pensent que c'est <strong>Vénus</strong>, l'étoile du matin."
+   },
+   {
+    "q": "Quel savant a compris que la Terre tourne autour du Soleil ?",
+    "r": "Copernic",
+    "f": [
+     "Pasteur",
+     "Linné"
+    ],
+    "e": "C'est <strong>Copernic</strong>, il y a cinq siècles."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Rhinocéros Clara",
+  "dates": "Jean-Baptiste Oudry, 1749",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-clara",
+  "partie": "vivant",
+  "apres": "cm-classe",
+  "titre": "Une œuvre : le rhinocéros Clara, peint par Oudry",
+  "retenir": "Un tableau de Jean-Baptiste Oudry (1749) : Clara, une femelle rhinocéros d'Inde, peinte grandeur nature lors de son voyage en Europe.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Clara_1749_Oudry.jpg?width=1280",
+   "leg": "Rhinocéros Clara, Jean-Baptiste Oudry, 1749, Staatliches Museum Schwerin, Schwerin"
+  },
+  "texte": "Tu viens d'apprendre à classer les êtres vivants, d'après ce qu'ils ont : des poils, des plumes, des écailles. Voici un animal que presque personne n'avait vu en Europe : un rhinocéros. Elle s'appelait Clara. Elle venait d'Inde. Un capitaine hollandais l'a ramenée en Europe, toute petite, et l'a montrée dans les foires de nombreux pays pendant dix-sept ans. Partout, les foules se pressaient pour la voir. En 1749, à Paris, le peintre Jean-Baptiste Oudry l'a peinte grandeur nature : le tableau mesure plus de quatre mètres de large ! Il est conservé en Allemagne, à Schwerin. Regarde sa peau épaisse, plissée comme une armure, sa corne unique sur le nez, ses petites oreilles. Pour la classer, on cherche ce qu'elle a : quelques poils, une colonne vertébrale, et elle allaite ses petits. C'est un mammifère. Avant Clara, on connaissait surtout le rhinocéros par une gravure de Dürer, qui ne l'avait jamais vu : il lui avait dessiné une armure de métal ! Le tableau d'Oudry, fait d'après nature, était bien plus juste. Dans l'exercice suivant, tu vas découvrir la digestion.",
+  "questions": [
+   {
+    "q": "À quel groupe appartient le rhinocéros ?",
+    "r": "les mammifères",
+    "f": [
+     "les oiseaux",
+     "les reptiles"
+    ],
+    "e": "Le rhinocéros allaite ses petits : c'est un <strong>mammifère</strong>."
+   },
+   {
+    "q": "D'où venait Clara ?",
+    "r": "d'Inde",
+    "f": [
+     "d'Australie",
+     "du pôle Nord"
+    ],
+    "e": "Clara était un rhinocéros <strong>d'Inde</strong>."
+   },
+   {
+    "q": "Qui a peint Clara grandeur nature ?",
+    "r": "Jean-Baptiste Oudry",
+    "f": [
+     "Albrecht Dürer",
+     "Henri Rousseau"
+    ],
+    "e": "C'est <strong>Jean-Baptiste Oudry</strong>, en 1749."
+   },
+   {
+    "q": "Pourquoi le tableau d'Oudry était-il plus juste que la gravure de Dürer ?",
+    "r": "il a été fait en regardant le vrai animal",
+    "f": [
+     "il est en couleur",
+     "il est plus ancien"
+    ],
+    "e": "Oudry a peint <strong>en regardant le vrai animal</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Le Lion ayant faim se jette sur l'antilope",
+  "dates": "Henri Rousseau, 1905",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-lion-antilope",
+  "partie": "vivant",
+  "apres": "cm-biodiv",
+  "titre": "Une œuvre : Le Lion ayant faim d'Henri Rousseau",
+  "retenir": "Un tableau d'Henri Rousseau (1905) : dans une jungle imaginaire, un lion attaque une antilope ; prédateurs et proies.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Henri_Rousseau_%E2%80%94_The_Hungry_Lion_Throws_Itself_on_the_Antelope.jpg?width=1280",
+   "leg": "Le Lion ayant faim se jette sur l'antilope, Henri Rousseau, 1905, Fondation Beyeler, Riehen"
+  },
+  "texte": "Tu viens d'étudier la biodiversité et l'évolution des êtres vivants. Voici une jungle pleine de feuillages, de fleurs et d'animaux, peinte en 1905 par Henri Rousseau, qu'on surnommait le Douanier Rousseau. Le tableau s'appelle Le Lion, ayant faim, se jette sur l'antilope. Il est en Suisse, à la Fondation Beyeler. Au centre, un lion attaque une antilope. Autour, d'autres animaux attendent leur part : une panthère, un hibou, des oiseaux. C'est une chaîne alimentaire : l'antilope mange de l'herbe, le lion mange l'antilope. Le lion est un prédateur, l'antilope sa proie. Curieusement, Rousseau n'a jamais vu la jungle ! Il ne quittait pas Paris. Il dessinait les plantes au Jardin des Plantes, dans les serres, et les animaux au zoo ou dans des livres. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Henri_Rousseau_-_Exotic_Landscape.jpg?width=1280 | Paysage exotique, un autre tableau d'Henri Rousseau | 5] Ses forêts imaginaires sont pleines de plantes très différentes. C'est cela, la biodiversité : la grande variété des êtres vivants. Dans l'exercice suivant, tu vas faire le point sur tout ce que tu sais du vivant. [retour | 5]",
+  "questions": [
+   {
+    "q": "Dans ce tableau, qui est le prédateur ?",
+    "r": "le lion",
+    "f": [
+     "l'antilope",
+     "l'herbe"
+    ],
+    "e": "Le <strong>lion</strong> chasse et mange l'antilope : c'est le prédateur."
+   },
+   {
+    "q": "Que mange l'antilope ?",
+    "r": "de l'herbe",
+    "f": [
+     "de la viande",
+     "des poissons"
+    ],
+    "e": "L'antilope est herbivore : elle mange de l'<strong>herbe</strong>."
+   },
+   {
+    "q": "Où Henri Rousseau observait-il les plantes de ses jungles ?",
+    "r": "au Jardin des Plantes, à Paris",
+    "f": [
+     "en Amazonie",
+     "en Afrique"
+    ],
+    "e": "Il ne quittait pas Paris : il observait au <strong>Jardin des Plantes</strong>."
+   },
+   {
+    "q": "Comment appelle-t-on la grande variété des êtres vivants ?",
+    "r": "la biodiversité",
+    "f": [
+     "la photosynthèse",
+     "la digestion"
+    ],
+    "e": "C'est la <strong>biodiversité</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "La Leçon d'anatomie du docteur Tulp",
+  "dates": "Rembrandt, 1632",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-lecon-anatomie",
+  "partie": "vivant",
+  "apres": "65-effort",
+  "titre": "Une œuvre : La Leçon d'anatomie de Rembrandt",
+  "retenir": "Un tableau de Rembrandt (1632) : le docteur Tulp montre à des chirurgiens les muscles et les tendons qui font bouger les doigts.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Rembrandt_-_The_Anatomy_Lesson_of_Dr_Nicolaes_Tulp.jpg?width=1280",
+   "leg": "La Leçon d'anatomie du docteur Tulp, Rembrandt, 1632, Mauritshuis, La Haye"
+  },
+  "texte": "Tu viens d'étudier le corps humain pendant l'effort : les muscles, le cœur, la respiration. Comment les savants ont-ils appris le fonctionnement des muscles ? En observant l'intérieur du corps. C'est l'anatomie. En 1632, à Amsterdam, le docteur Nicolaes Tulp donne une leçon d'anatomie publique devant des chirurgiens. Le jeune peintre Rembrandt, qui a vingt-six ans, peint la scène. Le tableau est au Mauritshuis, à La Haye. Avec une pince, le docteur Tulp soulève les muscles de l'avant-bras. De sa main gauche, il montre le geste qu'ils permettent : plier les doigts. Les chirurgiens se penchent, très attentifs. L'un d'eux regarde un grand livre d'anatomie ouvert aux pieds du corps. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Houdon_Jean_Antoine%2C_L%27%C3%A9corch%C3%A9_bras_lev%C3%A9%2C_Mus%C3%A9e_Fabre%2C_Montpellier.jpg?width=1280 | L'Écorché de Jean-Antoine Houdon, au musée Fabre de Montpellier | 5] Plus tard, le sculpteur Houdon a créé un écorché : un homme sans peau, qui montre tous ses muscles. Les artistes l'utilisaient pour apprendre à dessiner le corps humain. Dans l'exercice suivant, tu vas étudier comment se nourrissent les plantes. [retour | 5]",
+  "questions": [
+   {
+    "q": "Que montre le docteur Tulp avec sa pince ?",
+    "r": "les muscles de l'avant-bras",
+    "f": [
+     "le cœur",
+     "le cerveau"
+    ],
+    "e": "Il soulève les <strong>muscles de l'avant-bras</strong>, qui font plier les doigts."
+   },
+   {
+    "q": "Comment appelle-t-on la science qui étudie l'intérieur du corps ?",
+    "r": "l'anatomie",
+    "f": [
+     "l'astronomie",
+     "la géologie"
+    ],
+    "e": "C'est l'<strong>anatomie</strong>."
+   },
+   {
+    "q": "Qui a peint La Leçon d'anatomie du docteur Tulp ?",
+    "r": "Rembrandt",
+    "f": [
+     "Vermeer",
+     "Léonard de Vinci"
+    ],
+    "e": "C'est <strong>Rembrandt</strong>, en 1632."
+   },
+   {
+    "q": "Qu'est-ce qu'un écorché, en sculpture ?",
+    "r": "un corps sans peau qui montre ses muscles",
+    "f": [
+     "un squelette",
+     "une statue cassée"
+    ],
+    "e": "Un écorché est <strong>un corps sans peau, qui montre ses muscles</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "L'Astronome",
+  "dates": "Johannes Vermeer, 1668",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-astronome",
+  "partie": "technique",
+  "apres": "65-systsol",
+  "titre": "Une œuvre : L'Astronome de Vermeer",
+  "retenir": "Un tableau de Johannes Vermeer (1668) : un savant pose la main sur un globe céleste, qui représente les étoiles et les constellations.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Johannes_Vermeer_-_The_Astronomer_-_WGA24685.jpg?width=1280",
+   "leg": "L'Astronome, Johannes Vermeer, 1668, Musée du Louvre, Paris"
+  },
+  "texte": "Tu viens d'étudier la place de la Terre dans le système solaire. Voici un astronome, il y a plus de trois siècles et demi. Il a été peint en 1668 par Johannes Vermeer, à Delft, aux Pays-Bas. Le tableau est au musée du Louvre. Le savant est assis à sa table, près de la fenêtre. Il pose la main sur un globe céleste : ce n'est pas un globe de la Terre, mais un globe du ciel, sur lequel sont dessinées les constellations, comme la Grande Ourse. Sur la table, un livre est ouvert : un traité d'astronomie, qui explique comment observer et mesurer les étoiles. Un astrolabe, instrument pour repérer la hauteur des astres, est posé à côté. À cette époque, les savants venaient d'accepter que la Terre tourne autour du Soleil, avec les autres planètes. Les lunettes astronomiques permettaient de voir les satellites de Jupiter. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Johannes_Vermeer_-_The_Geographer_-_Google_Art_Project.jpg?width=1280 | Le Géographe, peint par Vermeer à la même époque | 5] Vermeer a peint aussi un géographe, avec une carte et un compas. Les deux tableaux vont ensemble : l'un étudie le ciel, l'autre la Terre. Dans l'exercice suivant, tu vas étudier les chaînes d'énergie et d'information. [retour | 5]",
+  "questions": [
+   {
+    "q": "Que représente le globe que touche l'astronome ?",
+    "r": "le ciel et ses constellations",
+    "f": [
+     "la Terre",
+     "la Lune"
+    ],
+    "e": "C'est un <strong>globe céleste</strong>, avec les constellations."
+   },
+   {
+    "q": "Qui a peint L'Astronome ?",
+    "r": "Johannes Vermeer",
+    "f": [
+     "Rembrandt",
+     "Galilée"
+    ],
+    "e": "C'est <strong>Johannes Vermeer</strong>, en 1668."
+   },
+   {
+    "q": "Autour de quoi tourne la Terre ?",
+    "r": "autour du Soleil",
+    "f": [
+     "autour de la Lune",
+     "autour de Jupiter"
+    ],
+    "e": "La Terre tourne <strong>autour du Soleil</strong>, comme les autres planètes."
+   },
+   {
+    "q": "À quoi sert un astrolabe ?",
+    "r": "à repérer la hauteur des astres",
+    "f": [
+     "à peser les objets",
+     "à écrire"
+    ],
+    "e": "L'astrolabe sert à <strong>repérer la hauteur des astres</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "La Forge",
+  "dates": "Louis Le Nain, 1640",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-forge-lenain",
+  "partie": "matiere",
+  "apres": "65-transfo",
+  "titre": "Une œuvre : La Forge de Louis Le Nain",
+  "retenir": "Un tableau de Louis Le Nain (vers 1640) : un forgeron chauffe le fer au feu pour pouvoir le façonner.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/%22La_forge%22%2C_Louis_Le_Nain%2C_vers_1640-1642._Mus%C3%A9e_du_Louvre._%2835366251024%29.jpg?width=1280",
+   "leg": "La Forge, Louis Le Nain, 1640, Musée du Louvre, Paris"
+  },
+  "texte": "Tu viens d'étudier les transformations chimiques simples. Le feu, la combustion, change la matière. Voici une forge, il y a près de quatre siècles. Elle a été peinte vers 1640 par Louis Le Nain. Le tableau est au musée du Louvre. Au centre, le forgeron tient une barre de fer dans le feu. Le métal chauffé devient rouge, puis orange : il devient plus mou, et on peut le tordre et le marteler. Le feu brûle du charbon. Un soufflet envoie de l'air pour l'attiser : sans le dioxygène de l'air, il n'y a pas de combustion. Autour du forgeron, sa famille s'est arrêtée de travailler et nous regarde, calme et digne. Le Nain aimait peindre les gens modestes avec respect. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Joseph_Wright_-_An_Iron_Forge_-_Google_Art_Project.jpg?width=1280 | Une forge de fer, peinte par Joseph Wright of Derby | 5] Un siècle plus tard, en Angleterre, Joseph Wright of Derby peint lui aussi une forge, éclairée par le fer brûlant. Avec la révolution industrielle, les forges deviennent de grandes usines. Dans l'exercice suivant, tu vas calculer des vitesses moyennes. [retour | 5]",
+  "questions": [
+   {
+    "q": "Pourquoi le forgeron chauffe-t-il le fer ?",
+    "r": "pour pouvoir le façonner",
+    "f": [
+     "pour le faire fondre en eau",
+     "pour le rendre invisible"
+    ],
+    "e": "Chaud, le fer devient plus mou : on peut <strong>le façonner</strong>."
+   },
+   {
+    "q": "Que faut-il au feu pour brûler ?",
+    "r": "du dioxygène, contenu dans l'air",
+    "f": [
+     "de l'eau",
+     "du sable"
+    ],
+    "e": "La combustion a besoin du <strong>dioxygène de l'air</strong>."
+   },
+   {
+    "q": "À quoi sert le soufflet de la forge ?",
+    "r": "à envoyer de l'air sur le feu",
+    "f": [
+     "à refroidir le fer",
+     "à faire de la musique"
+    ],
+    "e": "Le soufflet <strong>envoie de l'air</strong> pour attiser le feu."
+   },
+   {
+    "q": "Qui a peint La Forge vers 1640 ?",
+    "r": "Louis Le Nain",
+    "f": [
+     "Claude Monet",
+     "Joseph Wright"
+    ],
+    "e": "C'est <strong>Louis Le Nain</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Un dimanche après-midi à l'Île de la Grande Jatte",
+  "dates": "Georges Seurat, 1884 – 1886",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-grande-jatte",
+  "partie": "matiere",
+  "apres": "43-son",
+  "titre": "Une œuvre : Un dimanche à la Grande Jatte, de Seurat",
+  "retenir": "Un tableau de Georges Seurat (entre 1884 et 1886), fait de milliers de petits points de couleurs pures que l'œil mélange : le pointillisme.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg?width=1280",
+   "leg": "Un dimanche après-midi à l'Île de la Grande Jatte, Georges Seurat, 1884 – 1886, Art Institute, Chicago"
+  },
+  "texte": "Tu viens d'étudier le son et la lumière. La lumière blanche contient toutes les couleurs. Voici un dimanche d'été, sur l'île de la Grande Jatte, au bord de la Seine, près de Paris. Le peintre Georges Seurat a mis deux ans pour le peindre, entre 1884 et 1886. Le tableau est à Chicago. Approche-toi : il n'y a pas de traits, mais des milliers de petits points de couleurs pures, posés côte à côte. Pour peindre l'herbe verte au soleil, Seurat pose des points jaunes et des points bleus. De loin, c'est notre œil qui mélange les couleurs, et nous voyons du vert, plus lumineux que si la peinture avait été mélangée sur la palette. Seurat avait lu les livres des savants de son époque sur la lumière et les couleurs, en particulier ceux du chimiste Eugène Chevreul. Cette technique s'appelle le pointillisme. Les écrans de nos téléphones fonctionnent de la même façon : des millions de petits points rouges, verts et bleus, que notre œil mélange. Dans l'exercice suivant, tu vas étudier l'atome et les ions.",
+  "questions": [
+   {
+    "q": "Comment s'appelle la technique de Seurat, faite de petits points ?",
+    "r": "le pointillisme",
+    "f": [
+     "l'impressionnisme",
+     "la fresque"
+    ],
+    "e": "C'est le <strong>pointillisme</strong>."
+   },
+   {
+    "q": "Qui mélange les couleurs des points, dans un tableau pointilliste ?",
+    "r": "l'œil de celui qui regarde",
+    "f": [
+     "le pinceau",
+     "le soleil"
+    ],
+    "e": "C'est <strong>notre œil</strong> qui mélange les couleurs, de loin."
+   },
+   {
+    "q": "Quels objets d'aujourd'hui fonctionnent comme le pointillisme ?",
+    "r": "les écrans",
+    "f": [
+     "les crayons",
+     "les miroirs"
+    ],
+    "e": "Les <strong>écrans</strong> sont faits de petits points rouges, verts et bleus."
+   },
+   {
+    "q": "Que contient la lumière blanche ?",
+    "r": "toutes les couleurs",
+    "f": [
+     "aucune couleur",
+     "seulement le jaune"
+    ],
+    "e": "La lumière blanche contient <strong>toutes les couleurs</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Les Hasards heureux de l'escarpolette",
+  "dates": "Jean-Honoré Fragonard, 1767",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-escarpolette",
+  "partie": "matiere",
+  "apres": "43-forces",
+  "titre": "Une œuvre : L'Escarpolette de Fragonard",
+  "retenir": "Un tableau de Jean-Honoré Fragonard (1767) : une jeune femme sur une balançoire, comme un pendule entraîné par son poids.",
+  "oeuvre": true,
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Joean_Honor%C3%A9_Fragonard_-_The_Swing.jpg?width=1280",
+   "leg": "Les Hasards heureux de l'escarpolette, Jean-Honoré Fragonard, 1767, Collection Wallace, Londres"
+  },
+  "texte": "Tu viens d'étudier les forces, le poids et la gravitation. Voici un tableau très gai, peint en 1767 par Jean-Honoré Fragonard : Les Hasards heureux de l'escarpolette. Une escarpolette, c'est une balançoire. Le tableau est à Londres, à la Wallace Collection. Une jeune femme en robe rose se balance dans un jardin. Derrière elle, un homme tire les cordes. Devant, caché dans les buissons, un jeune homme la regarde. Dans l'élan, elle a perdu une chaussure, qui vole dans les airs ! Une balançoire est un pendule. Le poids, c'est-à-dire l'attraction de la Terre, tire la balançoire vers le bas. Elle redescend, prend de la vitesse, remonte de l'autre côté, et recommence. Au point le plus haut, elle s'arrête un instant : sa vitesse est nulle. Au point le plus bas, elle va le plus vite. Et la chaussure ? Une fois lâchée, plus rien ne la retient : elle suit une courbe, puis retombe, attirée par la Terre. C'est la gravitation, comme pour la pomme de Newton. Dans l'exercice suivant, tu vas étudier l'énergie et la puissance.",
+  "questions": [
+   {
+    "q": "Qu'est-ce qu'une escarpolette ?",
+    "r": "une balançoire",
+    "f": [
+     "une chaussure",
+     "un jardin"
+    ],
+    "e": "Une escarpolette est une <strong>balançoire</strong>."
+   },
+   {
+    "q": "Quelle force fait redescendre la balançoire ?",
+    "r": "le poids",
+    "f": [
+     "le vent",
+     "l'électricité"
+    ],
+    "e": "C'est le <strong>poids</strong>, l'attraction de la Terre."
+   },
+   {
+    "q": "À quel endroit la balançoire va-t-elle le plus vite ?",
+    "r": "au point le plus bas",
+    "f": [
+     "au point le plus haut",
+     "elle va toujours aussi vite"
+    ],
+    "e": "Elle va le plus vite <strong>au point le plus bas</strong>."
+   },
+   {
+    "q": "Qui a peint Les Hasards heureux de l'escarpolette ?",
+    "r": "Jean-Honoré Fragonard",
+    "f": [
+     "Jacques-Louis David",
+     "Edgar Degas"
+    ],
+    "e": "C'est <strong>Fragonard</strong>, en 1767."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ }
+]);
 /* ============================================================
    LES DIAPORAMAS DES SAVANTS (bouton 🎬 du bandeau, comme dans Mnemart)
    Pourquoi : la mémoire, ce n'est pas seulement celle des leçons ; c'est aussi celle de l'histoire des sciences.

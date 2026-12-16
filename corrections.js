@@ -163,7 +163,10 @@
     if (!x || !Array.isArray(x.doc) || !x.doc[0]) return;
     /* 16 déc. 2026 : « dans la question et la correction » n'existe plus (Stéphane : l'image donnait la réponse) → correction seule */
     const ou = x.docOu === 'qc' ? 'c' : (x.docOu || 'q'), toutes = [x.doc, ...(x.docs || [])].map((d) => d.slice());
-    if (ou.includes('c')) IMAGES_CORRECTION.push({ t: net(x.q).replace(/…/g, '').slice(0, 70), docs: toutes });
+    /* 16 déc. 2026 (Stéphane) : toute image posée dans l'atelier, même « dans la question », est aussi retenue par le texte
+       de l'énoncé : quand la même question revient dans un quiz de cours (ou de culture), l'image apparaît dans sa correction.
+       Il n'y a pas à la poser une deuxième fois. */
+    IMAGES_CORRECTION.push({ t: net(x.q || x.enonce || '').replace(/…/g, '').trim().slice(0, 70), docs: toutes });
     if (!ou.includes('q')) { x.docCorrection = toutes; delete x.doc; delete x.docs; }
   }
   /* 16 déc. 2026 : pendant la question, le lien « Wikimedia Commons » d'une image est caché (sa page dit souvent le nom
@@ -181,8 +184,10 @@
         const g = ev('game'), q = g && g.questions && g.questions[g.index], zone = document.getElementById('nat-sentence');
         if (!q || !zone || zone.querySelector('.mnemo-img-correction')) return r;
         const t = net(q.enonce || q.q || '').replace(/…/g, '');
-        const x = IMAGES_CORRECTION.find((y) => y.t && t.includes(y.t));
-        if (x) { zone.insertAdjacentHTML('beforeend', figuresDocs(x.docs)); zone.lastElementChild.classList.add('mnemo-img-correction'); montreCredits(); }
+        const x = IMAGES_CORRECTION.find((y) => y.t && y.t.length >= 12 && t.includes(y.t));
+        /* pas deux fois la même image : si la question la montre déjà (exercice où elle est « dans la question »), rien de plus */
+        const dejaLa = (d) => { const f = String(d[0] || ''); return f && [f, f.replace(/ /g, '_'), encodeURIComponent(f.replace(/ /g, '_'))].some((v) => zone.innerHTML.includes(v)); };
+        if (x && !x.docs.some(dejaLa)) { zone.insertAdjacentHTML('beforeend', figuresDocs(x.docs)); zone.lastElementChild.classList.add('mnemo-img-correction'); montreCredits(); }
       } catch (e) {}
       return r;
     };
