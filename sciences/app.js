@@ -61,7 +61,7 @@
    v42 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v43 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v44';
+const APP_VERSION = 'v45';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -414,7 +414,8 @@ function fixPronunciation(text, voice) {
   /* 7 déc. 2026 : le sujet inversé (« est-il », « reçoit-il », « rend-on », « dure-t-il ») : la voix lisait « es-t-il »
      comme « était-il », et « -t-il » comme « té-il ». On écrit ce qu'on entend : « è til », « reçoi til », « ren ton », « dure til ». */
   out = out.replace(/-t-(il|elle|on|ils|elles)(?![\p{L}])/giu, ' t$1');
-  out = out.replace(/(?<![\p{L}])est-(il|elle|on|ils|elles)(?![\p{L}])/giu, 'è t$1');
+  /* 16 déc. 2026 : « è » tout seul était lu « è accent grave » par certaines voix : on colle la liaison (« ètelle », « ètil »). */
+  out = out.replace(/(?<![\p{L}])est-(il|elle|on|ils|elles)(?![\p{L}])/giu, 'èt$1');
   out = out.replace(/(\p{L}{2,}?)[td]-(il|elle|on|ils|elles)(?![\p{L}])/giu, '$1 t$2');
   return out;
 }

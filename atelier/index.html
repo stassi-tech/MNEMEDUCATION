@@ -117,7 +117,7 @@
 <iframe id="coulisse" title="Application ouverte en coulisse" aria-hidden="true"></iframe>
 <script>
 'use strict';
-const VERSION_ATELIER = 'v7';
+const VERSION_ATELIER = 'v8';
 const APPS = [
   { id: 'gram', nom: 'MNEMOGRAM' }, { id: 'ortho', nom: 'MNEMORTHO' }, { id: 'textes', nom: 'MNEMOTEXTES' },
   { id: 'maths', nom: 'MNEMOMATHS' }, { id: 'sciences', nom: 'MNEMOSCIENCES' }, { id: 'histogeo', nom: 'MNEMOHISTOGEO' },
@@ -285,7 +285,7 @@ function dessineEditeur() {
       <div class="apercu" id="apercu">${doc && doc[0] ? `<img id="apercu-img" alt="" title="${esc(doc[0])}" /><div class="leg">${esc(net(doc[1] || '')) || '<span style="opacity:.6">(pas encore de légende)</span>'}</div>` : '<em style="opacity:.7">Pas d\'image</em>'}</div>
       ${doc && doc[0] ? `<label class="champ">Légende de l'image</label><input class="texte" id="e-leg" value="${esc(doc[1] || '')}" />` : ''}
       ${doc && doc[0] && f !== 'texte' ? `<div class="rangee${ch('docOu')}" id="e-docOu" style="gap:18px;align-items:center;margin-top:6px"><b style="font-size:.9rem">L'image apparaît :</b>
-        <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="ou-q" ${(v.docOu || 'q').includes('q') ? 'checked' : ''} /> dans la question</label>
+        <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="ou-q" ${(v.docOu || 'q') === 'q' ? 'checked' : ''} /> dans la question</label>
         <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="ou-c" ${(v.docOu || 'q').includes('c') ? 'checked' : ''} /> dans la correction</label></div>` : ''}
       <label class="champ">Adresse d'une image de Wikimedia Commons <small>(colle l'adresse de sa page, ou de l'image elle-même)</small></label>
       <div class="rangee" style="margin-top:4px"><input class="texte" id="e-lien" placeholder="https://commons.wikimedia.org/wiki/File:…" style="flex:1;min-width:220px" /><button type="button" id="b-lien">Utiliser cette image</button></div>
@@ -326,11 +326,15 @@ function dessineEditeur() {
   document.querySelectorAll('.outils-texte button').forEach((b) => b.addEventListener('click', () => entoure(b.dataset.pour, b.dataset.balise)));
   $('b-commons')?.addEventListener('click', () => ouvreCommons());
   /* v4 : où l'image apparaît, dans la question, dans la correction, ou dans les deux */
+  /* v8 (16 déc. 2026, demande de Stéphane) : une image est dans la question OU dans la correction, plus jamais dans les deux
+     (une image en question qui montre le lieu, avec son lien « Wikimedia Commons », donne la réponse). Les deux cases
+     s'excluent ; une nouvelle image va par défaut dans la correction. */
   ['ou-q', 'ou-c'].forEach((id) => $(id)?.addEventListener('change', () => {
-    const q = $('ou-q').checked, c = $('ou-c').checked;
-    if (!q && !c) { $(id).checked = true; etat('Il faut cocher au moins une case : sinon l\'image n\'apparaîtrait nulle part. Pour retirer l\'image, utilise le bouton « Retirer l\'image ».', true); return; }
-    change('docOu', (q ? 'q' : '') + (c ? 'c' : ''));
-    etat(q && c ? 'L\'image apparaîtra dans la question et dans la correction.' : q ? 'L\'image apparaîtra dans la question.' : 'L\'image apparaîtra seulement dans la correction, après la réponse.');
+    const autre = id === 'ou-q' ? 'ou-c' : 'ou-q';
+    if ($(id).checked) $(autre).checked = false; else $(autre).checked = true;
+    const q = $('ou-q').checked;
+    change('docOu', q ? 'q' : 'c');
+    etat(q ? 'L\'image apparaîtra dans la question (attention : elle ne doit pas donner la réponse).' : 'L\'image apparaîtra seulement dans la correction, après la réponse.');
   }));
   /* v3 : l'adresse d'une image de Commons, collée directement dans l'éditeur */
   const prendLien = () => {
@@ -433,7 +437,7 @@ function poseImage(fichier, legende) {
     CIBLE_IMAGE = 0; change('docs', L.slice(0, 2)); dessineEditeur(); return;
   }
   if (f === 'texte') { change('img', fichier); if (legende !== undefined) change('leg', legende); }
-  else change('doc', [fichier, (v.doc && v.doc[1]) || legende || '']);
+  else { const neuve = !(v.doc && v.doc[0]); change('doc', [fichier, (v.doc && v.doc[1]) || legende || '']); if (neuve) change('docOu', 'c'); }
   dessineEditeur();
 }
 $('fichier-image').addEventListener('change', async (ev) => {

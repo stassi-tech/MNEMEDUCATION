@@ -1,4 +1,4 @@
-/* MNEMOHISTOGEO v11 — feuille de style */
+/* MNEMOHISTOGEO v12 — feuille de style */
 /* ============================================================
    MNEMOGRAM — feuille de style
    Reprend l'interface de Mnemart (ambiance de base « Salon Renoir » : beige / bronze),
@@ -1265,3 +1265,5 @@ body.lefty .quiz-grid > * { direction:ltr; }
 .hg-avec-photo > .hg-photo-carte { flex:0 1 300px; margin:0; }
 .hg-photo-carte img { max-height:30vh; max-width:100%; }
 @media (max-width: 640px) { .hg-avec-photo > .hg-photo-carte { flex-basis:100%; } .hg-photo-carte img { max-height:22vh; } }
+/* 16 déc. 2026 : la photo du lieu montré sur la carte n'apparaît qu'avec la correction */
+#nat-sentence .hg-apres-reponse { display:none; }

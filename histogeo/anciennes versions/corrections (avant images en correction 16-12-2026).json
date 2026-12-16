@@ -1,0 +1,393 @@
+{
+ "app": "histogeo",
+ "atelier": "v7",
+ "maj": "2026-12-15T22:33:11.755Z",
+ "racines": [
+  "CE_TEMPS",
+  "CE_TRACES",
+  "CE_PREHIST",
+  "CE_ROME",
+  "CE_ROYAUME",
+  "CE_PEUPLEE",
+  "CE_MILIEUX",
+  "CE_FRANCE",
+  "CE_LOGER",
+  "CE_TRAVAILLER",
+  "CM_MOYENAGE",
+  "CM_MONARCHIE",
+  "CM_EXPLORATIONS",
+  "CM_1789",
+  "CM_REPUBLIQUE",
+  "CM_REPUBLICAINE",
+  "CM_INDUSTRIE",
+  "CM_GUERRE1",
+  "CM_GUERRE2",
+  "CM_DEPUIS45",
+  "CM_NOURRIR",
+  "CM_INEGALITES",
+  "CM_DEPLACER",
+  "CM_INTERNET",
+  "CM_TERRITOIRE",
+  "CM_EAU",
+  "CM_UE",
+  "H65_PREHIST",
+  "H65_ORIENT",
+  "H65_GRECS",
+  "H65_CELTES",
+  "H65_CHRETIENTES",
+  "H65_FEODAL",
+  "H65_EUROPE16",
+  "G65_REPERER",
+  "G65_PEUPLEMENT",
+  "G65_METROPOLE",
+  "G65_CONTRAINTES",
+  "G65_RISQUES",
+  "G65_DEMO",
+  "G65_RESSOURCES",
+  "G65_CLIMAT",
+  "H43_XVIII",
+  "H43_XIX",
+  "H43_FRANCE19",
+  "H43_GUERRES",
+  "H43_MONDE45",
+  "H43_REPUBLIQUE",
+  "G43_URBAIN",
+  "G43_MOBILITES",
+  "G43_MONDIALISATION",
+  "G43_FRANCE",
+  "G43_UE",
+  "EMC_CE_REGLES",
+  "EMC_CE_REPUBLIQUE",
+  "EMC_CM_SOCIETE",
+  "EMC_CM_REPUBLIQUE",
+  "EMC_65_DEMOCRATIE",
+  "EMC_65_EGALITE",
+  "EMC_43_DROIT",
+  "EMC_43_DEMOCRATIE",
+  "QUIZ",
+  "SAVANTS"
+ ],
+ "modifs": {
+  "q1nkcwhi": {
+   "doc": [
+    "Sur la pierre levée de Poitiers.jpg",
+    "La Pierre levée de Poitiers, dessinée par Albert Robida en 1886 pour le <em>Pantagruel</em> de Rabelais"
+   ],
+   "q": "Ce dessin montre la Pierre levée de Poitiers, un grand dolmen dressé il y a des milliers d'années et encore debout aujourd'hui. Quel genre de trace du passé est-ce ?",
+   "e": "La Pierre levée de Poitiers est un <strong>dolmen</strong> : un <strong>monument</strong> de pierre construit au Néolithique. Sur ce dessin de 1886, des étudiants viennent s'y amuser, comme dans le roman de Rabelais."
+  },
+  "q1kqf90f": {
+   "doc": [
+    "Sur la pierre levée de Poitiers.jpg",
+    "La Pierre levée de Poitiers, dessinée par Albert Robida en 1886 pour le <em>Pantagruel</em> de Rabelais"
+   ],
+   "q": "La Pierre levée de Poitiers, sur ce dessin, est un <strong>dolmen</strong>. Les menhirs et les dolmens ont été dressés…",
+   "e": "Les grandes pierres levées (<strong>menhirs</strong>) et les tombes faites de grandes dalles (<strong>dolmens</strong>), comme la Pierre levée de Poitiers, datent du <strong>Néolithique</strong>."
+  },
+  "q1kd8qsu": {
+   "doc": [
+    "The Baths at Caracalla.jpg",
+    "Lawrence Alma-Tadema, Les Thermes de Caracalla, 1899"
+   ],
+   "docOu": "c"
+  },
+  "q1nv774o": {
+   "doc": [
+    "Roman forum sketch up model.png",
+    "Interprétation du Forum romain tel qu’il pouvait apparaître durant la fin de l’Empire"
+   ],
+   "docOu": "c"
+  },
+  "q1ithy8s": {
+   "doc": [
+    "Restitution de la villa de Lalonquette.png",
+    "Restitution de la villa gallo-romaine de Lalonquette dans les Pyrénées-Atlantique"
+   ],
+   "docOu": "c"
+  },
+  "qudmzuy": {
+   "doc": [
+    "Carte de l'Empire romain en 118 après J.-C.jpg",
+    ""
+   ],
+   "docOu": "c"
+  },
+  "q4xw9e1": {
+   "docOu": "c"
+  },
+  "q1jl5jk1": {
+   "docOu": "c"
+  },
+  "q1gpodv": {
+   "doc": [
+    "CazadoresDePuno.jpg",
+    "Warawara, Phaxsi, Wiskachita et Panqarita, illustrés par Sandro Edwin Alania Pari dans le livre \"Les Chasseurs de Puno\"."
+   ],
+   "docOu": "qc"
+  },
+  "q1jykr8r": {
+   "doc": [
+    "Sales contract Shuruppak Louvre AO3766.jpg",
+    "Contrat sumérien : vente d’un champ et d’une maison, en écriture pré-cunéiforme, vers 2600 av. J.-C, Musée du Louvre"
+   ],
+   "docOu": "c"
+  },
+  "q1aycolf": {
+   "doc": [
+    "Lascaux 017b.jpg",
+    "Intérieur de la grotte de Lascaux. Peinture rupestre préhistorique."
+   ],
+   "docOu": "c"
+  },
+  "qg3ymg5": {
+   "doc": [
+    "Otzi museo.jpg",
+    "Reconstruction des vêtements néolithiques d’Ötzi, incluant des outils de chasse et d’autres outils."
+   ],
+   "docOu": "c"
+  },
+  "qe4jf2z": {
+   "doc": [
+    "King Hugh Capet.jpg",
+    " Charles de Steuben, Hughes Capet, 1837, Château de Versailles"
+   ],
+   "docOu": "qc"
+  },
+  "q1qqj3qs": {
+   "doc": [
+    "King Hugh Capet.jpg",
+    " Charles de Steuben, Hughes Capet, 1837, Château de Versailles"
+   ]
+  },
+  "q16fq7lm": {
+   "doc": [
+    "King Hugh Capet.jpg",
+    " Charles de Steuben, Hughes Capet, 1837, Château de Versailles"
+   ],
+   "docOu": "c"
+  },
+  "qoe3kk0": {
+   "doc": [
+    "Lenepveu, Jeanne d'Arc au siège d'Orléans.jpg",
+    "Jules Eugène Lenepveu, Jeanne d'Arc en armure devant Orléans, 1886-1890"
+   ],
+   "docOu": "c"
+  },
+  "qn04amx": {
+   "doc": [
+    "Lenepveu, Jeanne d'Arc au siège d'Orléans.jpg",
+    "Jules Eugène Lenepveu, Jeanne d'Arc en armure devant Orléans, 1886-1890"
+   ],
+   "docOu": "c"
+  },
+  "q1oynyde": {
+   "doc": [
+    "Marianne - symbol of French Republic.jpg",
+    "  Buste ancien de Marianne"
+   ],
+   "docOu": "c"
+  },
+  "q11iycyw": {
+   "doc": [
+    "Lenepveu, Jeanne d'Arc au siège d'Orléans.jpg",
+    "Jules Eugène Lenepveu, Jeanne d'Arc en armure devant Orléans, 1886-1890"
+   ]
+  },
+  "qk94lue": {
+   "doc": [
+    "Marianne - symbol of French Republic.jpg",
+    "  Buste ancien de Marianne"
+   ],
+   "docOu": "c"
+  },
+  "q133wrd5": {
+   "doc": [
+    "Joan-of-Arc-in-Battle.jpg",
+    "Hermann Stilke, Jeanne d’Arc au combat, 1843"
+   ],
+   "docOu": "qc"
+  },
+  "qen9i1p": {
+   "doc": [
+    "Carte postale, Domrémy, Maison natale de Jeanne d'Arc.jpg",
+    "Carte postale représentant la maison natale de Jeanne d’Arc et le monument Mercié à Domrémy-la-Pucelle"
+   ],
+   "docOu": "c"
+  },
+  "qd1osx3": {
+   "doc": [
+    "Queen Eleanor (Frederick Sandys, 1858).jpg",
+    "Frederick Sandys, La reine Aliénor, 1858"
+   ],
+   "docOu": "qc"
+  },
+  "q1femf9r": {
+   "doc": [
+    "Queen Eleanor (Frederick Sandys, 1858).jpg",
+    "Frederick Sandys, La reine Aliénor, 1858"
+   ]
+  },
+  "q1rn3vug": {
+   "doc": [
+    "Fontevraud Chor.JPG",
+    ""
+   ]
+  },
+  "q11mc2v8": {
+   "doc": [
+    "Tokyo Skyline20210123.jpg",
+    "Tokyo et la mont Fuji."
+   ],
+   "docOu": "c"
+  },
+  "q15prxad": {
+   "doc": [
+    "Gravensteen (Gent) MM.jpg",
+    "Le château des comtes de Flandre à Gravensteen"
+   ],
+   "docOu": "qc"
+  },
+  "qk68d80": {
+   "doc": [
+    "Groupe 36.JPG",
+    "Deux archéologues"
+   ],
+   "docOu": "c"
+  },
+  "q1u58zsd": {
+   "doc": [
+    "The River Nile, Cairo, Egypt.JPG",
+    "Le Nil traversant Le Caire"
+   ],
+   "docOu": "c"
+  },
+  "q1n42d4r": {
+   "doc": [
+    "NZ7 2340 (40056091673).jpg",
+    "Sydney et son opéra"
+   ],
+   "docOu": "c"
+  },
+  "q1trwbna": {
+   "doc": [
+    "Statue of Liberty, New York (44200359520).jpg",
+    "La baie de New-York avec la Statue de la Liberté"
+   ],
+   "docOu": "c"
+  },
+  "q1j3tpha": {
+   "docOu": "qc"
+  },
+  "q1a9buu7": {
+   "docOu": "c"
+  },
+  "qj15jz1": {
+   "docOu": "qc"
+  },
+  "qtop3h4": {
+   "docOu": "qc"
+  },
+  "q1g9kbc9": {
+   "docOu": "c"
+  },
+  "q1o9fecs": {
+   "docOu": "qc"
+  },
+  "q16fit1v": {
+   "docOu": "qc"
+  },
+  "q1kz6jar": {
+   "docOu": "qc"
+  },
+  "qb6g8so": {
+   "doc": [
+    "Marginal Pinheiros e Jockey Club.jpg",
+    "São Paulo"
+   ],
+   "docOu": "c"
+  },
+  "qzqhbwg": {
+   "doc": [
+    "Paris from the Arc de Triomphe, 17 October 2019.jpg",
+    "Paris et la Tour Eiffel"
+   ],
+   "docOu": "c"
+  },
+  "q678yc5": {
+   "doc": [
+    "Caravan in the desert.jpg",
+    "Le Sahara"
+   ],
+   "docOu": "c"
+  },
+  "qbhi10s": {
+   "doc": [
+    "Pingüinos, Cuverville 1.jpg",
+    ""
+   ],
+   "docOu": "c"
+  },
+  "q1eooq5m": {
+   "doc": [
+    "Amazon biome outline map.svg",
+    "La forêt amazonienne"
+   ]
+  },
+  "q1ga3m9g": {
+   "doc": [
+    "La Défense de Paris (1).jpg",
+    "La Défense"
+   ],
+   "docOu": "qc"
+  },
+  "quciopl": {
+   "doc": [
+    "Shopping mall in Roques, Haute-Garonne, France.JPG",
+    "Un centre commercial"
+   ]
+  },
+  "qgmslfd": {
+   "docOu": "c"
+  },
+  "qba0as0": {
+   "docOu": "c"
+  },
+  "qiwcp18": {
+   "docOu": "c"
+  },
+  "q1dxbnbx": {
+   "docOu": "c"
+  },
+  "q1lb66ad": {
+   "docOu": "qc"
+  },
+  "qmlbwqc": {
+   "docOu": "qc"
+  },
+  "qdvnp8c": {
+   "docOu": "c"
+  },
+  "qd1qhpb": {
+   "docOu": "c"
+  },
+  "q1923tuw": {
+   "docOu": "c"
+  },
+  "q1kvh5x9": {
+   "doc": null
+  },
+  "qugi95r": {
+   "docOu": "c"
+  },
+  "q1gfs1mx": {
+   "docOu": "qc"
+  },
+  "q13vealg": {
+   "docOu": "qc"
+  },
+  "qa216gi": {
+   "docOu": "qc"
+  }
+ },
+ "ajouts": []
+}

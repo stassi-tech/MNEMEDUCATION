@@ -1,5 +1,5 @@
 /* ============================================================
-   MNEMEDUCATION — corrections.js (v2, 15 déc. 2026 ; v2 : l'image peut aller dans la question, dans la correction, ou les deux)
+   MNEMEDUCATION — corrections.js (v4, 16 déc. 2026 ; v4 : image dans la question OU dans la correction, lien Commons caché jusqu'à la réponse)
    Un seul fichier pour toutes les applications (MNEMOGRAM, MNEMORTHO, MNEMOTEXTES, MNEMOMATHS, MNEMOSCIENCES,
    MNEMOHISTOGEO). Il est chargé par chaque application juste après son programme (app.js).
 
@@ -93,6 +93,7 @@
     const st = document.createElement('style');
     st.id = 'mnemo-corrections-style';
     st.textContent = `.hg-doc{margin:8px auto 2px;text-align:center}.hg-doc img{display:block;max-width:min(100%,620px);max-height:46vh;width:auto;height:auto;margin:0 auto;border-radius:6px;box-shadow:0 3px 10px rgba(0,0,0,.45)}
+#nat-sentence .hg-credit:not(.mnemo-credit-visible){visibility:hidden}
 .hg-doc figcaption{font-size:.82rem;color:rgba(244,241,230,.82);font-style:italic;margin-top:5px;line-height:1.3}.hg-doc .hg-credit{font-style:normal;font-size:.72rem;color:rgba(143,211,255,.85);text-decoration:underline;margin-left:4px;white-space:nowrap}
 .mnemo-images{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px auto 2px}.mnemo-images .hg-doc{flex:1 1 180px;max-width:340px;margin:0}.mnemo-images .hg-doc img{max-height:30vh}.hg-doc.hg-sans-image img{display:none}@media (max-width:900px){.hg-doc img{max-height:34vh}}@media (max-width:700px){.hg-doc img{max-height:28vh}.hg-doc figcaption{font-size:.74rem}}`;
     document.head.appendChild(st);
@@ -160,23 +161,28 @@
   const IMAGES_CORRECTION = [];
   function placeImage(x) {
     if (!x || !Array.isArray(x.doc) || !x.doc[0]) return;
-    const ou = x.docOu || 'q', toutes = [x.doc, ...(x.docs || [])].map((d) => d.slice());
+    /* 16 déc. 2026 : « dans la question et la correction » n'existe plus (Stéphane : l'image donnait la réponse) → correction seule */
+    const ou = x.docOu === 'qc' ? 'c' : (x.docOu || 'q'), toutes = [x.doc, ...(x.docs || [])].map((d) => d.slice());
     if (ou.includes('c')) IMAGES_CORRECTION.push({ t: net(x.q).replace(/…/g, '').slice(0, 70), docs: toutes });
     if (!ou.includes('q')) { x.docCorrection = toutes; delete x.doc; delete x.docs; }
   }
+  /* 16 déc. 2026 : pendant la question, le lien « Wikimedia Commons » d'une image est caché (sa page dit souvent le nom
+     du lieu : « Marseille »…, ce qui donnerait la réponse). Il apparaît avec la correction. */
+  function montreCredits() { document.querySelectorAll('#nat-sentence .hg-credit').forEach((a) => a.classList.add('mnemo-credit-visible')); }
   function brancheCorrection() {
     ajouteStyle();
     if (typeof repondu !== 'function' || repondu.__mnemoCorr) return;
     const avant = repondu;
     const apres = function () {
       const r = avant.apply(this, arguments);
+      try { montreCredits(); } catch (e) {}
       try {
         if (!IMAGES_CORRECTION.length) return r;
         const g = ev('game'), q = g && g.questions && g.questions[g.index], zone = document.getElementById('nat-sentence');
         if (!q || !zone || zone.querySelector('.mnemo-img-correction')) return r;
         const t = net(q.enonce || q.q || '').replace(/…/g, '');
         const x = IMAGES_CORRECTION.find((y) => y.t && t.includes(y.t));
-        if (x) { zone.insertAdjacentHTML('beforeend', figuresDocs(x.docs)); zone.lastElementChild.classList.add('mnemo-img-correction'); }
+        if (x) { zone.insertAdjacentHTML('beforeend', figuresDocs(x.docs)); zone.lastElementChild.classList.add('mnemo-img-correction'); montreCredits(); }
       } catch (e) {}
       return r;
     };
@@ -268,12 +274,13 @@
     };
   }
 
-  window.MNEMO_CORRECTIONS = { inventaire, applique, figureDoc, urlImage, cle: (x) => CLES.get(x), version: 'v3' };
+  window.MNEMO_CORRECTIONS = { inventaire, applique, figureDoc, urlImage, cle: (x) => CLES.get(x), version: 'v4' };
   surveilleImagesLocales();
   if (ATELIER) return;
   brancheImages();
+  brancheCorrection();   /* v4 : toujours, pour montrer les liens Commons avec la correction (les images ajoutées se lisent au moment de la réponse) */
   fetch('corrections.json', { cache: 'no-store' })
     .then((r) => (r.ok ? r.json() : null))
-    .then((C) => { if (C) { const n = applique(C); if (IMAGES_CORRECTION.length) brancheCorrection(); if (n) console.info(`MNEMEDUCATION : ${n} correction(s) de l'atelier appliquée(s).`); } })
+    .then((C) => { if (C) { const n = applique(C); if (n) console.info(`MNEMEDUCATION : ${n} correction(s) de l'atelier appliquée(s).`); } })
     .catch(() => {});
 })();
