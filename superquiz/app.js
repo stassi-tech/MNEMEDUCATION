@@ -16,9 +16,11 @@
    v3 (16 déc. 2026) : si Firebase refuse d'écrire dans users/{compte}/superquiz (règle de sécurité pas encore ajoutée),
    le bilan est rangé dans la partie du compte déjà autorisée de MNEMOHISTOGEO (document « superquiz-progres ») ;
    à la lecture, on réunit les deux endroits. Le message d'erreur dit maintenant la cause exacte.
+   v4 (16 déc. 2026) : 267 questions de géographie en plus (la géographie passe d'environ 80 à 150 questions par niveau) ;
+   le total reste de 4 000 : on a retiré autant de questions fabriquées en français et en sciences.
    Une question : [identifiant, catégorie, niveau, question, bonne réponse, [mauvaises réponses], explication, voix, figure]
    ============================================================ */
-const APP_VERSION = 'v3';
+const APP_VERSION = 'v4';
 const $ = (id) => document.getElementById(id);
 const CATS = {
   fr: { nom: 'Français', court: 'Français', coul: '#9a5b2a' },
@@ -54,7 +56,7 @@ if (!Array.isArray(reglages.niveaux) || !reglages.niveaux.length) reglages.nivea
 const charges = {};   /* une promesse par niveau : un fichier n'est jamais chargé deux fois, même si on le demande deux fois de suite */
 function chargeNiveaux(L) {
   return Promise.all(L.map((n) => charges[n] || (charges[n] = new Promise((ok, ko) => {
-    const s = document.createElement('script'); s.src = `questions-${n}.js?v=2`;
+    const s = document.createElement('script'); s.src = `questions-${n}.js?v=4`;
     s.onload = ok; s.onerror = () => { delete charges[n]; ko(); }; document.head.appendChild(s);
   }))));
 }
