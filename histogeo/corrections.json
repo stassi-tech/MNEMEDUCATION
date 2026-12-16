@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
- "atelier": "v7",
- "maj": "2026-12-15T22:33:11.755Z",
+ "atelier": "v8",
+ "maj": "2026-12-16T08:19:00.204Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -393,6 +393,146 @@
   },
   "qa216gi": {
    "docOu": "qc"
+  },
+  "qe53w6p": {
+   "doc": [
+    "Panthéon - Le Sacre de Charles VII (hlw16 0302) cropped.jpg",
+    "Jules-Eugène Lenepveu, Le Couronnement de Charles VII avec Jeanne d’Arc debout derrière lui, 1890"
+   ],
+   "docOu": "c"
+  },
+  "q1o8mflm": {
+   "doc": [
+    "Тройка - Василий Григорьевич Перов (1866).jpg",
+    "Vasily Perov, Trois apprentis prennent de l’eau, 1866"
+   ],
+   "docOu": "c"
+  },
+  "qjnfm1n": {
+   "doc": [
+    "P.-L. de La Rive - Le Mont-Blanc vu de Sallanches au coucher du soleil (1802).jpg",
+    "Pierre-Louis De la Rive, Le Mont-Blanc depuis Sallanches au coucher du soleil, 1802"
+   ],
+   "docOu": "c"
+  },
+  "qib4b56": {
+   "doc": [
+    "Circo de Gavarnie.JPG",
+    "Le Cirque de Gavarnie dans les Pyrénées"
+   ],
+   "docOu": "c"
+  },
+  "q1cnthqg": {
+   "doc": [
+    "Puy de dome 2001-07-30.jpg",
+    "Le Puy de Dôme "
+   ],
+   "docOu": "c"
+  },
+  "qxronc8": {
+   "doc": [
+    "View of Marseille from Notre-Dame de la Garde 4.jpg",
+    "Marseille"
+   ],
+   "docOu": "c"
+  },
+  "q1kqrclo": {
+   "doc": [
+    "Paris Night.jpg",
+    "Paris"
+   ],
+   "docOu": "c"
+  },
+  "qajyplj": {
+   "doc": [
+    "Lac d' Antre.jpg",
+    "Le lac d'Antre dans le Jura"
+   ],
+   "docOu": "c"
+  },
+  "q1cpwi43": {
+   "doc": [
+    "Grand Ballon de l'ouest.jpg",
+    "Le Grand Ballon dans les Vosges"
+   ],
+   "docOu": "c"
+  },
+  "q1szzdrz": {
+   "doc": [
+    "Pont Wilson sur la Loire à Tours en soirée d'été (juin 2023) 2.JPG",
+    "La Loire à Tours"
+   ],
+   "docOu": "c"
+  },
+  "q1gcgr23": {
+   "doc": [
+    "Pont Neuf vu du pont Saint-Michel-20050628.jpg",
+    "La Seine à Paris"
+   ],
+   "docOu": "c"
+  },
+  "q1fc1aqs": {
+   "doc": [
+    "L05 922 Lyon, Rhône.jpg",
+    "Le Rhône à Lyon"
+   ],
+   "docOu": "c"
+  },
+  "q14ozqap": {
+   "doc": [
+    "Le Pont-Neuf de Toulouse.jpg",
+    "La Garonne à Toulouse"
+   ],
+   "docOu": "c"
+  },
+  "q1uqf67c": {
+   "doc": [
+    "20180915 Europabrücke Kehl Straßburg.jpg",
+    "Le pont de l'Europe entre Strasbourg et Kehl"
+   ],
+   "docOu": "c"
+  },
+  "q1gvd3cx": {
+   "doc": [
+    "L05 922 Lyon, Rhône.jpg",
+    "Le Rhône à Lyon"
+   ],
+   "docOu": "c"
+  },
+  "q53xafv": {
+   "doc": [
+    "Le Pont-Neuf de Toulouse.jpg",
+    "La Garonne à Toulouse"
+   ],
+   "docOu": "c"
+  },
+  "qdar309": {
+   "doc": [
+    "Lille gd place.jpg",
+    "Vue de la Place du Général de Gaulle à Lille."
+   ],
+   "docOu": "c"
+  },
+  "qqrgw3x": {
+   "doc": [
+    "Chateau Versailles Galerie des Glaces.jpg",
+    "La Galerie des Glaces du Château de Versailles"
+   ],
+   "docOu": "c"
+  },
+  "q18egkgd": {
+   "doc": [
+    "Testelin - Louis XIV as a child in Coronation dress (Versailles).jpg",
+    " Henri Testelin, Louis XIV en tenue de couronnement, entre 1648 et 1655"
+   ],
+   "docOu": "c"
+  },
+  "qbsta3q": {
+   "doc": [
+    "Campanile St. Mark's Basilica Venezia 06 2017 2919.jpg",
+    "Venise"
+   ],
+   "docOu": "c"
   }
  },
  "ajouts": []
