@@ -70,7 +70,7 @@
          la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
          Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v31';
+const APP_VERSION = 'v32';
 
 
 const $ = (id) => document.getElementById(id);
@@ -6715,7 +6715,7 @@ const SAVANTS = [
     retenir: 'Chef de l\'école naturaliste : les vingt romans des *Rougon-Macquart* (*Germinal*, *L\'Assommoir*) ; a défendu Dreyfus dans *J\'accuse…!* (1898).',
     id: 'zola', partie: 'lire', apres: '43-lettres', titre: 'Émile Zola, le romancier engagé',
     portrait: { src: cm('Manet, Edouard - Portrait of Emile Zola.jpg'), leg: 'Émile Zola, portrait par Édouard Manet, musée d\'Orsay' },
-    texte: `Je m'appelle Émile Zola. Je suis né à Paris en 1840, mais j'ai grandi à Aix-en-Provence. Au collège, j'avais un ami inséparable, le futur peintre Paul Cézanne. [image: ${cm("Paul Cézanne - portrait d'Emile Zola.jpg")} | Mon portrait, peint par mon ami Paul Cézanne | 8] Mon père est mort quand j'avais sept ans, et nous sommes devenus pauvres. À Paris, j'ai travaillé chez un éditeur, Hachette, et j'ai écrit des articles dans les journaux. [image: ${cm('Manet, Edouard - Portrait of Emile Zola.jpg')} | Mon portrait par Édouard Manet, que j'avais défendu dans les journaux | 8] Puis j'ai eu un grand projet : raconter, en vingt romans, l'histoire d'une famille, les Rougon-Macquart. Je voulais montrer la société telle qu'elle est, avec ses ouvriers, ses paysans, ses commerçants : c'est le naturalisme. [image: ${cm('La Révolte des ouvriers (Germinal) - estampe - Henri Rivière ; Émile Zola - btv1b10840294c.jpg')} | La révolte des mineurs de *Germinal*, estampe d'Henri Rivière | 8] Pour écrire *Germinal*, je suis allé dans le Nord, et je suis descendu au fond d'une mine. J'y raconte la misère des mineurs et leur grève. [image: ${cm('Château de Médan, par Paul Cézanne, Yorck.jpg')} | Médan, le village où j'avais ma maison, peint par Paul Cézanne | 8] En 1898, j'ai publié dans le journal *L'Aurore* une lettre au président de la République : *J'accuse…!* J'y défendais le capitaine Dreyfus, condamné alors qu'il était innocent. J'ai été condamné à mon tour, et j'ai dû partir en Angleterre. Dreyfus a finalement été reconnu innocent. Je suis mort à Paris en 1902, et je repose aujourd'hui au Panthéon. [retour | 5]`,
+    texte: `Je m'appelle Émile Zola. Je suis né à Paris en 1840, mais j'ai grandi à Aix-en-Provence. Au collège, j'avais un ami inséparable, le futur peintre Paul Cézanne. [image: ${cm("Paul Cézanne - portrait d'Emile Zola.jpg")} | Mon portrait, peint par mon ami Paul Cézanne | 8] Mon père est mort quand j'avais sept ans, et nous sommes devenus pauvres. À Paris, j'ai travaillé chez un éditeur, Hachette, et j'ai écrit des articles dans les journaux. [image: ${cm('Manet, Edouard - Portrait of Emile Zola.jpg')} | Mon portrait par Édouard Manet, que j'avais défendu dans les journaux | 8] Puis j'ai eu un grand projet : raconter, en vingt romans, l'histoire d'une famille, les *Rougon-Macquart*. Je voulais montrer la société telle qu'elle est, avec ses ouvriers, ses paysans, ses commerçants : c'est le naturalisme. [image: ${cm('La Révolte des ouvriers (Germinal) - estampe - Henri Rivière ; Émile Zola - btv1b10840294c.jpg')} | La révolte des mineurs de *Germinal*, estampe d'Henri Rivière | 8] Pour écrire *Germinal*, je suis allé dans le Nord, et je suis descendu au fond d'une mine. J'y raconte la misère des mineurs et leur grève. [image: ${cm('Château de Médan, par Paul Cézanne, Yorck.jpg')} | Médan, le village où j'avais ma maison, peint par Paul Cézanne | 8] En 1898, j'ai publié dans le journal *L'Aurore* une lettre au président de la République : *J'accuse…!* J'y défendais le capitaine Dreyfus, condamné alors qu'il était innocent. J'ai été condamné à mon tour, et j'ai dû partir en Angleterre. Dreyfus a finalement été reconnu innocent. Je suis mort à Paris en 1902, et je repose aujourd'hui au Panthéon. [retour | 5]`,
     questions: [
       { q: 'Qui Zola a-t-il défendu dans *J\'accuse…!* ?', r: 'le capitaine Dreyfus, condamné alors qu\'il était innocent', f: ['un mineur en grève', 'le président de la République'], e: 'La lettre est adressée au président de la République Félix Faure, dans le journal *L\'Aurore*.' },
       { q: 'Comment s\'appelle la famille dont Zola raconte l\'histoire en vingt romans ?', r: 'les Rougon-Macquart', f: ['les Misérables', 'les Thénardier'], e: '*Germinal* et *L\'Assommoir* en font partie.' },
@@ -6765,7 +6765,7 @@ SAVANTS.push(...[
    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Les_jeux_d%27enfants_Pieter_Brueghel_l%27Ancien.jpg?width=1280",
    "leg": "Les Jeux d'enfants, Pieter Bruegel l'Ancien, 1560, Kunsthistorisches Museum, Vienne"
   },
-  "texte": "Tu viens de lire des récits. Un tableau aussi peut raconter des histoires, et même des centaines à la fois ! Voici Les Jeux d'enfants, peint en 1560 par Pieter Bruegel l'Ancien. Il est à Vienne, en Autriche. Sur une grande place de village, plus de deux cents enfants jouent. Les savants ont compté plus de quatre-vingts jeux différents ! Ici, des enfants font rouler des cerceaux. Là, ils jouent aux osselets, à colin-maillard, les yeux bandés, ou à saute-mouton. Un garçon fait des bulles avec une vessie de cochon gonflée, un autre marche sur des échasses. Certains jeux existent toujours : la toupie, les billes, la balançoire, le jeu du chat qui court après les autres. Pour raconter ce tableau, tu peux choisir un enfant et inventer son histoire : à quoi joue-t-il ? avec qui ? que va-t-il se passer ensuite ? Dans l'exercice suivant, tu vas lire des poèmes.",
+  "texte": "Tu viens de lire des récits. Un tableau aussi peut raconter des histoires, et même des centaines à la fois ! Voici *Les Jeux d'enfants*, peint en 1560 par Pieter Bruegel l'Ancien. Il est à Vienne, en Autriche. Sur une grande place de village, plus de deux cents enfants jouent. Les savants ont compté plus de quatre-vingts jeux différents ! Ici, des enfants font rouler des cerceaux. Là, ils jouent aux osselets, à colin-maillard, les yeux bandés, ou à saute-mouton. Un garçon fait des bulles avec une vessie de cochon gonflée, un autre marche sur des échasses. Certains jeux existent toujours : la toupie, les billes, la balançoire, le jeu du chat qui court après les autres. Pour raconter ce tableau, tu peux choisir un enfant et inventer son histoire : à quoi joue-t-il ? avec qui ? que va-t-il se passer ensuite ? Dans l'exercice suivant, tu vas lire des poèmes.",
   "questions": [
    {
     "q": "Combien de jeux différents a-t-on comptés dans le tableau ?",
@@ -6807,7 +6807,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Pieter BRUEGEL L'ANCIEN",
+  "artiste": "Pieter Bruegel l'Ancien"
  },
  {
   "niveau": "CM1 – CM2",
@@ -6825,7 +6827,7 @@ SAVANTS.push(...[
    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Pieter_Bruegel_the_Elder_Netherlandish_Proverbs_1559_Gem%C3%A4ldegalerie_Berlin_9358.jpg?width=1280",
    "leg": "Les Proverbes flamands, Pieter Bruegel l'Ancien, 1551, Gemäldegalerie, Berlin"
   },
-  "texte": "Tu viens de lire des poèmes, où les mots ont souvent un sens imagé. Les proverbes et les expressions aussi ont un sens imagé. Quand on dit « il pleut des cordes », personne ne croit qu'il tombe vraiment des cordes du ciel ! Le peintre Pieter Bruegel l'Ancien a eu une idée très drôle : peindre les expressions de son époque au pied de la lettre. Voici Les Proverbes flamands, peint en 1559. Le tableau est à Berlin. Dans ce village, plus d'une centaine de proverbes sont mis en scène. Un homme se cogne la tête contre un mur : il essaie l'impossible. Un autre jette des roses aux cochons : il donne de belles choses à ceux qui ne savent pas les apprécier. Un autre encore est assis entre deux chaises, dans la cendre : il n'a pas su choisir, et il a tout raté. Cette expression existe toujours en français : être assis entre deux chaises. Comme dans une fable, chaque petite scène contient une leçon sur la bêtise ou la sagesse des hommes. Dans l'exercice suivant, tu vas lire une scène de théâtre.",
+  "texte": "Tu viens de lire des poèmes, où les mots ont souvent un sens imagé. Les proverbes et les expressions aussi ont un sens imagé. Quand on dit « il pleut des cordes », personne ne croit qu'il tombe vraiment des cordes du ciel ! Le peintre Pieter Bruegel l'Ancien a eu une idée très drôle : peindre les expressions de son époque au pied de la lettre. Voici *Les Proverbes flamands*, peint en 1559. Le tableau est à Berlin. Dans ce village, plus d'une centaine de proverbes sont mis en scène. Un homme se cogne la tête contre un mur : il essaie l'impossible. Un autre jette des roses aux cochons : il donne de belles choses à ceux qui ne savent pas les apprécier. Un autre encore est assis entre deux chaises, dans la cendre : il n'a pas su choisir, et il a tout raté. Cette expression existe toujours en français : être assis entre deux chaises. Comme dans une fable, chaque petite scène contient une leçon sur la bêtise ou la sagesse des hommes. Dans l'exercice suivant, tu vas lire une scène de théâtre.",
   "questions": [
    {
     "q": "Que peint Bruegel dans Les Proverbes flamands ?",
@@ -6867,7 +6869,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Pieter BRUEGEL L'ANCIEN",
+  "artiste": "Pieter Bruegel l'Ancien"
  },
  {
   "niveau": "6e – 5e",
@@ -6885,7 +6889,7 @@ SAVANTS.push(...[
    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Turner_-_Ulysses_deriding_Polyphemus_1829.jpg?width=1280",
    "leg": "Ulysse se moquant de Polyphème, William Turner, 1829, National Gallery, Londres"
   },
-  "texte": "Tu viens de lire des récits d'aventures. L'un des plus anciens est l'Odyssée, du poète grec Homère. Ulysse et ses compagnons sont prisonniers dans la grotte d'un géant à un seul œil, le cyclope Polyphème, qui veut les dévorer. Ulysse, le rusé, lui dit qu'il s'appelle Personne. Il l'enivre, puis lui crève son œil unique avec un pieu brûlant. Quand les autres cyclopes demandent qui l'a blessé, Polyphème hurle : « Personne ! ». Alors personne ne vient l'aider. Voici la fin de l'histoire, peinte en 1829 par l'Anglais William Turner. Le tableau est à la National Gallery, à Londres. Le navire d'Ulysse, aux voiles rouges et or, s'éloigne dans la lumière du soleil levant. Ulysse, debout, se moque du géant. En haut, à peine visible dans les nuages et la fumée, la silhouette énorme de Polyphème se tord de douleur. Turner ne raconte pas toute l'histoire : il en choisit le moment le plus fort, et c'est la lumière qui raconte la victoire d'Ulysse. Dans l'exercice suivant, tu vas lire des poèmes.",
+  "texte": "Tu viens de lire des récits d'aventures. L'un des plus anciens est l'*Odyssée*, du poète grec Homère. Ulysse et ses compagnons sont prisonniers dans la grotte d'un géant à un seul œil, le cyclope Polyphème, qui veut les dévorer. Ulysse, le rusé, lui dit qu'il s'appelle Personne. Il l'enivre, puis lui crève son œil unique avec un pieu brûlant. Quand les autres cyclopes demandent qui l'a blessé, Polyphème hurle : « Personne ! ». Alors personne ne vient l'aider. Voici la fin de l'histoire, peinte en 1829 par l'Anglais William Turner. Le tableau est à la National Gallery, à Londres. Le navire d'Ulysse, aux voiles rouges et or, s'éloigne dans la lumière du soleil levant. Ulysse, debout, se moque du géant. En haut, à peine visible dans les nuages et la fumée, la silhouette énorme de Polyphème se tord de douleur. Turner ne raconte pas toute l'histoire : il en choisit le moment le plus fort, et c'est la lumière qui raconte la victoire d'Ulysse. Dans l'exercice suivant, tu vas lire des poèmes.",
   "questions": [
    {
     "q": "Quel nom Ulysse donne-t-il au cyclope ?",
@@ -6927,7 +6931,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Joseph Mallord William TURNER",
+  "artiste": "William Turner"
  },
  {
   "niveau": "6e – 5e",
@@ -6987,7 +6993,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Antonio CANOVA",
+  "artiste": "Antonio Canova"
  },
  {
   "niveau": "6e – 5e",
@@ -7005,7 +7013,7 @@ SAVANTS.push(...[
    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Apollo_and_Daphne_by_Bernini_-_Galleria_Borghese_-_Rome%2C_Italy_-_DSC04587.jpg?width=1280",
    "leg": "Apollon et Daphné, le Bernin, 1622 – 1625, Galerie Borghèse, Rome"
   },
-  "texte": "Tu viens de lire des poèmes. Il y a deux mille ans, le poète latin Ovide a écrit un très long poème : les Métamorphoses. Il y raconte des transformations magiques. Le dieu Apollon tombe amoureux de la nymphe Daphné. Mais elle ne l'aime pas et s'enfuit. Il la poursuit en courant. Au moment où il va l'attraper, Daphné supplie son père, un dieu du fleuve, de la sauver. Aussitôt, elle se transforme en arbre : un laurier. Le sculpteur Le Bernin a sculpté cet instant précis, entre 1622 et 1625, dans un seul bloc de marbre. L'œuvre est à Rome, à la galerie Borghèse. Regarde : Apollon touche Daphné. Mais déjà, ses doigts deviennent des feuilles, ses pieds deviennent des racines, et une écorce monte autour de ses jambes. Le marbre semble aussi léger que des feuilles ! Depuis, le laurier est l'arbre d'Apollon. On couronnait de laurier les poètes et les vainqueurs. Dans l'exercice suivant, tu vas lire une scène de théâtre.",
+  "texte": "Tu viens de lire des poèmes. Il y a deux mille ans, le poète latin Ovide a écrit un très long poème : les *Métamorphoses*. Il y raconte des transformations magiques. Le dieu Apollon tombe amoureux de la nymphe Daphné. Mais elle ne l'aime pas et s'enfuit. Il la poursuit en courant. Au moment où il va l'attraper, Daphné supplie son père, un dieu du fleuve, de la sauver. Aussitôt, elle se transforme en arbre : un laurier. Le sculpteur Le Bernin a sculpté cet instant précis, entre 1622 et 1625, dans un seul bloc de marbre. L'œuvre est à Rome, à la galerie Borghèse. Regarde : Apollon touche Daphné. Mais déjà, ses doigts deviennent des feuilles, ses pieds deviennent des racines, et une écorce monte autour de ses jambes. Le marbre semble aussi léger que des feuilles ! Depuis, le laurier est l'arbre d'Apollon. On couronnait de laurier les poètes et les vainqueurs. Dans l'exercice suivant, tu vas lire une scène de théâtre.",
   "questions": [
    {
     "q": "En quel arbre Daphné se transforme-t-elle ?",
@@ -7047,7 +7055,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Gian Lorenzo BERNINI",
+  "artiste": "le Bernin"
  },
  {
   "niveau": "4e – 3e",
@@ -7065,7 +7075,7 @@ SAVANTS.push(...[
    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg?width=1280",
    "leg": "Ophélie, John Everett Millais, 1851 – 1852, Tate Britain, Londres"
   },
-  "texte": "Tu viens de lire une scène de théâtre. L'une des pièces les plus célèbres du monde est Hamlet, de l'Anglais William Shakespeare. Ophélie aime le prince Hamlet. Mais Hamlet la rejette, et il tue par erreur le père de la jeune fille. Ophélie perd la raison. Un jour, elle va cueillir des fleurs au bord d'une rivière. Une branche se casse, elle tombe dans l'eau. Elle chante en flottant, puis sa robe, alourdie, l'entraîne au fond. Au théâtre, on ne voit pas cette scène : c'est la reine qui la raconte. Le peintre anglais John Everett Millais a voulu la montrer, entre 1851 et 1852. Le tableau est à Londres, à la Tate Britain. Ophélie flotte, les mains ouvertes, la bouche entrouverte comme si elle chantait encore. Autour d'elle, des fleurs, peintes avec une précision de botaniste : coquelicots, pâquerettes, violettes, roses. Millais a passé des mois au bord d'une vraie rivière pour peindre chaque feuille. Puis il a fait poser son modèle dans une baignoire, à l'atelier. Dans l'exercice suivant, tu vas lire une lettre.",
+  "texte": "Tu viens de lire une scène de théâtre. L'une des pièces les plus célèbres du monde est *Hamlet*, de l'Anglais William Shakespeare. Ophélie aime le prince Hamlet. Mais Hamlet la rejette, et il tue par erreur le père de la jeune fille. Ophélie perd la raison. Un jour, elle va cueillir des fleurs au bord d'une rivière. Une branche se casse, elle tombe dans l'eau. Elle chante en flottant, puis sa robe, alourdie, l'entraîne au fond. Au théâtre, on ne voit pas cette scène : c'est la reine qui la raconte. Le peintre anglais John Everett Millais a voulu la montrer, entre 1851 et 1852. Le tableau est à Londres, à la Tate Britain. Ophélie flotte, les mains ouvertes, la bouche entrouverte comme si elle chantait encore. Autour d'elle, des fleurs, peintes avec une précision de botaniste : coquelicots, pâquerettes, violettes, roses. Millais a passé des mois au bord d'une vraie rivière pour peindre chaque feuille. Puis il a fait poser son modèle dans une baignoire, à l'atelier. Dans l'exercice suivant, tu vas lire une lettre.",
   "questions": [
    {
     "q": "De quelle pièce de théâtre vient le personnage d'Ophélie ?",
@@ -7107,7 +7117,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "John Everett MILLAIS",
+  "artiste": "John Everett Millais"
  }
 ]);
 /* ============================================================
@@ -7180,7 +7192,7 @@ SAVANTS.push(...[
    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Petit_Journal_Suppl%C3%A9ment_Illustr%C3%A9_Dimanche_24_Juillet_1904.jpg?width=1280",
    "leg": "La une du Petit Journal, supplément illustré, en 1904"
   },
-  "texte": "Tu viens de lire un documentaire : un texte qui informe. Le journaliste, lui, informe chaque jour sur ce qui se passe dans le monde. Il cherche l'information : il se rend sur place, interroge des témoins, consulte des documents. Puis il la vérifie auprès de plusieurs sources, pour ne pas répandre une fausse nouvelle. Un bon article répond dès le début à six questions : qui, quoi, où, quand, comment, et pourquoi. Il porte un titre court et frappant, qui donne envie de lire. Il y a cent vingt ans, les journaux comme le Petit Journal vendaient des millions d'exemplaires. Leur une, en couleurs, montrait l'événement de la semaine. Aujourd'hui, les journalistes écrivent aussi pour Internet, la radio et la télévision. Dans une démocratie, la liberté de la presse est essentielle : elle permet aux citoyens d'être informés et de se faire leur propre opinion.",
+  "texte": "Tu viens de lire un documentaire : un texte qui informe. Le journaliste, lui, informe chaque jour sur ce qui se passe dans le monde. Il cherche l'information : il se rend sur place, interroge des témoins, consulte des documents. Puis il la vérifie auprès de plusieurs sources, pour ne pas répandre une fausse nouvelle. Un bon article répond dès le début à six questions : qui, quoi, où, quand, comment, et pourquoi. Il porte un titre court et frappant, qui donne envie de lire. Il y a cent vingt ans, les journaux comme le *Petit Journal* vendaient des millions d'exemplaires. Leur une, en couleurs, montrait l'événement de la semaine. Aujourd'hui, les journalistes écrivent aussi pour Internet, la radio et la télévision. Dans une démocratie, la liberté de la presse est essentielle : elle permet aux citoyens d'être informés et de se faire leur propre opinion.",
   "questions": [
    {
     "q": "Pourquoi le journaliste vérifie-t-il ses informations à plusieurs sources ?",
@@ -7235,7 +7247,7 @@ SAVANTS.push(...[
    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Pierre_Auguste_Renoir_-_Country_Dance_-_Google_Art_Project.jpg?width=1280",
    "leg": "Danse à la campagne, tableau de Pierre-Auguste Renoir (1883), musée d'Orsay"
   },
-  "texte": "Tu viens de jouer une scène du Bourgeois gentilhomme. Monsieur Jourdain y prend des leçons de danse avec un maître à danser, pour imiter les nobles ! À l'époque de Molière, sous Louis XIV, la danse était un art très important à la cour. Le roi lui-même dansait dans les ballets. C'est lui qui a fondé, en 1661, l'Académie royale de danse. Molière et le musicien Lully ont inventé ensemble la comédie-ballet : une pièce de théâtre mêlée de musique et de danse. Le Bourgeois gentilhomme en est une. Plus tard, les danses de bal deviennent populaires. Sur ce tableau de Renoir, peint en 1883, un couple danse joyeusement, en plein air, dans une guinguette. Aujourd'hui, on pratique la danse classique, contemporaine, le hip-hop, les danses traditionnelles. Danser, c'est exprimer avec son corps ce que la musique fait ressentir.",
+  "texte": "Tu viens de jouer une scène du *Bourgeois gentilhomme*. Monsieur Jourdain y prend des leçons de danse avec un maître à danser, pour imiter les nobles ! À l'époque de Molière, sous Louis XIV, la danse était un art très important à la cour. Le roi lui-même dansait dans les ballets. C'est lui qui a fondé, en 1661, l'Académie royale de danse. Molière et le musicien Lully ont inventé ensemble la comédie-ballet : une pièce de théâtre mêlée de musique et de danse. *Le Bourgeois gentilhomme* en est une. Plus tard, les danses de bal deviennent populaires. Sur ce tableau de Renoir, peint en 1883, un couple danse joyeusement, en plein air, dans une guinguette. Aujourd'hui, on pratique la danse classique, contemporaine, le hip-hop, les danses traditionnelles. Danser, c'est exprimer avec son corps ce que la musique fait ressentir.",
   "questions": [
    {
     "q": "Quel roi dansait lui-même dans les ballets de la cour ?",
@@ -7335,7 +7347,7 @@ SAVANTS.push(...[
    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Vieuxbois.gif?width=1280",
    "leg": "Une page des Amours de Monsieur Vieux Bois, de Rodolphe Töpffer (1837)"
   },
-  "texte": "Tu viens de lire un récit. On peut aussi raconter une histoire avec des images : c'est la bande dessinée. Une page de bande dessinée s'appelle une planche. Elle est découpée en cases, qu'on lit de gauche à droite et de haut en bas. Les paroles des personnages sont écrites dans des bulles, et les pensées dans des bulles en forme de nuage. Entre deux cases, il se passe quelque chose que le lecteur imagine : c'est l'ellipse, comme dans un récit. L'un des inventeurs de la bande dessinée est un professeur suisse, Rodolphe Töpffer, vers 1830. Voici une page de ses Amours de Monsieur Vieux Bois : sous chaque dessin, un petit texte raconte la suite. La France et la Belgique sont deux grands pays de la bande dessinée. Chaque année, le festival d'Angoulême récompense les meilleurs albums.",
+  "texte": "Tu viens de lire un récit. On peut aussi raconter une histoire avec des images : c'est la bande dessinée. Une page de bande dessinée s'appelle une planche. Elle est découpée en cases, qu'on lit de gauche à droite et de haut en bas. Les paroles des personnages sont écrites dans des bulles, et les pensées dans des bulles en forme de nuage. Entre deux cases, il se passe quelque chose que le lecteur imagine : c'est l'ellipse, comme dans un récit. L'un des inventeurs de la bande dessinée est un professeur suisse, Rodolphe Töpffer, vers 1830. Voici une page de ses *Amours de Monsieur Vieux Bois* : sous chaque dessin, un petit texte raconte la suite. La France et la Belgique sont deux grands pays de la bande dessinée. Chaque année, le festival d'Angoulême récompense les meilleurs albums.",
   "questions": [
    {
     "q": "Comment s'appelle une page de bande dessinée ?",

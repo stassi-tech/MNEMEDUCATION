@@ -61,7 +61,7 @@
    v42 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v43 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v52';
+const APP_VERSION = 'v53';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -6714,7 +6714,7 @@ const SAVANTS = [
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Portrait_of_Sir_Isaac_Newton%2C_1689.jpg/1280px-Portrait_of_Sir_Isaac_Newton%2C_1689.jpg",
    "leg": "Isaac Newton à quarante-six ans, portrait par Godfrey Kneller, 1689"
   },
-  "texte": "Je m'appelle Isaac Newton. Je suis né en Angleterre, dans le Lincolnshire, le jour de Noël 1642. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Woolsthorpe_Manor_-_west_facade.jpg/1280px-Woolsthorpe_Manor_-_west_facade.jpg | Woolsthorpe Manor, la maison natale de Newton, dans le Lincolnshire | 5] J'ai étudié à l'université de Cambridge. Mais en 1665, une épidémie de peste a fermé l'université, et je suis rentré dans ma maison de campagne. Pendant près de deux ans, seul, j'ai fait mes plus grandes découvertes. Un jour, en voyant tomber une pomme dans le jardin, je me suis demandé si la force qui attire la pomme vers le sol était la même que celle qui retient la Lune autour de la Terre. [image: https://upload.wikimedia.org/wikipedia/commons/d/db/Newton_telescope_replica_1668.jpg | Une copie du premier télescope à miroir de Newton, 1668 | enchaîné 10] J'ai aussi étudié la lumière. Avec un prisme de verre, j'ai montré que la lumière blanche du Soleil contient toutes les couleurs de l'arc-en-ciel. Et j'ai construit un nouveau télescope, qui utilise un miroir au lieu de lentilles. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Newton%27s_Principia_title_page.png/1280px-Newton%27s_Principia_title_page.png | La page de titre des Principia de Newton, 1687 | enchaîné 10] En 1687, j'ai publié mon grand livre, les Principia. J'y ai expliqué la gravitation universelle : tous les objets s'attirent, la Terre et la pomme, le Soleil et les planètes. Cette attraction est d'autant plus forte que les objets ont une grande masse et qu'ils sont proches. Le poids d'un objet, c'est la force avec laquelle la Terre l'attire ; sa masse, c'est la quantité de matière, qui ne change pas, même sur la Lune. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Detail_of_Newton_monument%2C_Westminster_Abbey.jpg/1280px-Detail_of_Newton_monument%2C_Westminster_Abbey.jpg | Le monument de Newton, dans l'abbaye de Westminster, à Londres | enchaîné 10] J'ai présidé la Société royale de Londres, et j'ai dirigé la fabrication des pièces de monnaie du royaume. Je suis mort à Londres en 1727. J'ai été enterré dans l'abbaye de Westminster, parmi les rois. [retour | 5]",
+  "texte": "Je m'appelle Isaac Newton. Je suis né en Angleterre, dans le Lincolnshire, le jour de Noël 1642. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Woolsthorpe_Manor_-_west_facade.jpg/1280px-Woolsthorpe_Manor_-_west_facade.jpg | Woolsthorpe Manor, la maison natale de Newton, dans le Lincolnshire | 5] J'ai étudié à l'université de Cambridge. Mais en 1665, une épidémie de peste a fermé l'université, et je suis rentré dans ma maison de campagne. Pendant près de deux ans, seul, j'ai fait mes plus grandes découvertes. Un jour, en voyant tomber une pomme dans le jardin, je me suis demandé si la force qui attire la pomme vers le sol était la même que celle qui retient la Lune autour de la Terre. [image: https://upload.wikimedia.org/wikipedia/commons/d/db/Newton_telescope_replica_1668.jpg | Une copie du premier télescope à miroir de Newton, 1668 | enchaîné 10] J'ai aussi étudié la lumière. Avec un prisme de verre, j'ai montré que la lumière blanche du Soleil contient toutes les couleurs de l'arc-en-ciel. Et j'ai construit un nouveau télescope, qui utilise un miroir au lieu de lentilles. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Newton%27s_Principia_title_page.png/1280px-Newton%27s_Principia_title_page.png | La page de titre des Principia de Newton, 1687 | enchaîné 10] En 1687, j'ai publié mon grand livre, les *Principia*. J'y ai expliqué la gravitation universelle : tous les objets s'attirent, la Terre et la pomme, le Soleil et les planètes. Cette attraction est d'autant plus forte que les objets ont une grande masse et qu'ils sont proches. Le poids d'un objet, c'est la force avec laquelle la Terre l'attire ; sa masse, c'est la quantité de matière, qui ne change pas, même sur la Lune. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Detail_of_Newton_monument%2C_Westminster_Abbey.jpg/1280px-Detail_of_Newton_monument%2C_Westminster_Abbey.jpg | Le monument de Newton, dans l'abbaye de Westminster, à Londres | enchaîné 10] J'ai présidé la Société royale de Londres, et j'ai dirigé la fabrication des pièces de monnaie du royaume. Je suis mort à Londres en 1727. J'ai été enterré dans l'abbaye de Westminster, parmi les rois. [retour | 5]",
   "realisations": [
    {
     "rid": "satellite",
@@ -7490,7 +7490,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Vincent van GOGH",
+  "artiste": "Vincent van Gogh"
  },
  {
   "niveau": "CE1 – CE2",
@@ -7508,7 +7510,7 @@ SAVANTS.push(...[
    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Pieter_Bruegel_the_Elder_-_Hunters_in_the_Snow_%28Winter%29_-_Google_Art_Project.jpg?width=1280",
    "leg": "Les Chasseurs dans la neige, Pieter Bruegel l'Ancien, 1565, Kunsthistorisches Museum, Vienne"
   },
-  "texte": "Tu viens de voir les changements d'état de l'eau : quand il fait très froid, l'eau liquide devient de la glace. Voici un hiver d'il y a plus de quatre cent cinquante ans, peint par Pieter Bruegel l'Ancien en 1565. Le tableau s'appelle Les Chasseurs dans la neige. Il est à Vienne, en Autriche. À gauche, des chasseurs rentrent au village avec leurs chiens, fatigués, dans la neige épaisse. En bas, dans la vallée, les étangs sont gelés. La glace est assez solide pour porter tout le monde : des enfants patinent, jouent à la toupie ou au palet, et quelqu'un tire un traîneau. Les arbres sont nus, le ciel est gris-vert et glacé. Les toits sont blancs de neige. La neige, c'est aussi de l'eau, sous forme solide. [image: https://commons.wikimedia.org/wiki/Special:FilePath/The_Harvesters.jpg?width=1280 | Les Moissonneurs, du même Bruegel : la même campagne, en été | 5] Bruegel a peint les autres saisons. En été, l'eau des étangs redevient liquide et les champs de blé sont dorés. Dans l'exercice suivant, tu vas découvrir une matière invisible : l'air. [retour | 5]",
+  "texte": "Tu viens de voir les changements d'état de l'eau : quand il fait très froid, l'eau liquide devient de la glace. Voici un hiver d'il y a plus de quatre cent cinquante ans, peint par Pieter Bruegel l'Ancien en 1565. Le tableau s'appelle *Les Chasseurs dans la neige*. Il est à Vienne, en Autriche. À gauche, des chasseurs rentrent au village avec leurs chiens, fatigués, dans la neige épaisse. En bas, dans la vallée, les étangs sont gelés. La glace est assez solide pour porter tout le monde : des enfants patinent, jouent à la toupie ou au palet, et quelqu'un tire un traîneau. Les arbres sont nus, le ciel est gris-vert et glacé. Les toits sont blancs de neige. La neige, c'est aussi de l'eau, sous forme solide. [image: https://commons.wikimedia.org/wiki/Special:FilePath/The_Harvesters.jpg?width=1280 | Les Moissonneurs, du même Bruegel : la même campagne, en été | 5] Bruegel a peint les autres saisons. En été, l'eau des étangs redevient liquide et les champs de blé sont dorés. Dans l'exercice suivant, tu vas découvrir une matière invisible : l'air. [retour | 5]",
   "questions": [
    {
     "q": "Pourquoi les enfants peuvent-ils patiner sur les étangs ?",
@@ -7550,7 +7552,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Pieter BRUEGEL L'ANCIEN",
+  "artiste": "Pieter Bruegel l'Ancien"
  },
  {
   "niveau": "CM1 – CM2",
@@ -7568,7 +7572,7 @@ SAVANTS.push(...[
    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg?width=1280",
    "leg": "La Nuit étoilée, Vincent van Gogh, 1889, Museum of Modern Art, New York"
   },
-  "texte": "Tu viens d'étudier les mouvements de la Terre, qui tourne sur elle-même et autour du Soleil. Quand notre côté de la Terre ne voit plus le Soleil, c'est la nuit, et les étoiles apparaissent. En 1889, Vincent van Gogh regarde le ciel de nuit depuis sa fenêtre, à Saint-Rémy-de-Provence. Il peint La Nuit étoilée, aujourd'hui au musée d'art moderne de New York. En haut à droite, un croissant de Lune, tout jaune. Les étoiles brillent comme des soleils entourés de halos. Près du cyprès, à gauche, une étoile plus grosse que les autres : les astronomes pensent que c'est la planète Vénus, l'étoile du matin, que Van Gogh voyait avant l'aube. Le ciel tourbillonne comme le vent. Ce n'est pas ce que voit un savant au télescope : c'est l'émotion d'un peintre devant l'immensité du ciel. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Copernicus_by_Thorwaldsen_Warsaw_02.jpg?width=1280 | Le mémorial de Copernic, à Varsovie, par Bertel Thorvaldsen | 5] C'est Copernic, il y a cinq siècles, qui a compris que la Terre tourne autour du Soleil. Dans l'exercice suivant, tu vas apprendre à choisir un matériau et à le recycler. [retour | 5]",
+  "texte": "Tu viens d'étudier les mouvements de la Terre, qui tourne sur elle-même et autour du Soleil. Quand notre côté de la Terre ne voit plus le Soleil, c'est la nuit, et les étoiles apparaissent. En 1889, Vincent van Gogh regarde le ciel de nuit depuis sa fenêtre, à Saint-Rémy-de-Provence. Il peint *La Nuit étoilée*, aujourd'hui au musée d'art moderne de New York. En haut à droite, un croissant de Lune, tout jaune. Les étoiles brillent comme des soleils entourés de halos. Près du cyprès, à gauche, une étoile plus grosse que les autres : les astronomes pensent que c'est la planète Vénus, l'étoile du matin, que Van Gogh voyait avant l'aube. Le ciel tourbillonne comme le vent. Ce n'est pas ce que voit un savant au télescope : c'est l'émotion d'un peintre devant l'immensité du ciel. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Copernicus_by_Thorwaldsen_Warsaw_02.jpg?width=1280 | Le mémorial de Copernic, à Varsovie, par Bertel Thorvaldsen | 5] C'est Copernic, il y a cinq siècles, qui a compris que la Terre tourne autour du Soleil. Dans l'exercice suivant, tu vas apprendre à choisir un matériau et à le recycler. [retour | 5]",
   "questions": [
    {
     "q": "Qui a peint La Nuit étoilée ?",
@@ -7610,7 +7614,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Vincent van GOGH",
+  "artiste": "Vincent van Gogh"
  },
  {
   "niveau": "CM1 – CM2",
@@ -7670,7 +7676,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Jean-Baptiste OUDRY",
+  "artiste": "Jean-Baptiste Oudry"
  },
  {
   "niveau": "CM1 – CM2",
@@ -7688,7 +7696,7 @@ SAVANTS.push(...[
    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Henri_Rousseau_%E2%80%94_The_Hungry_Lion_Throws_Itself_on_the_Antelope.jpg?width=1280",
    "leg": "Le Lion ayant faim se jette sur l'antilope, Henri Rousseau, 1905, Fondation Beyeler, Riehen"
   },
-  "texte": "Tu viens d'étudier la biodiversité et l'évolution des êtres vivants. Voici une jungle pleine de feuillages, de fleurs et d'animaux, peinte en 1905 par Henri Rousseau, qu'on surnommait le Douanier Rousseau. Le tableau s'appelle Le Lion, ayant faim, se jette sur l'antilope. Il est en Suisse, à la Fondation Beyeler. Au centre, un lion attaque une antilope. Autour, d'autres animaux attendent leur part : une panthère, un hibou, des oiseaux. C'est une chaîne alimentaire : l'antilope mange de l'herbe, le lion mange l'antilope. Le lion est un prédateur, l'antilope sa proie. Curieusement, Rousseau n'a jamais vu la jungle ! Il ne quittait pas Paris. Il dessinait les plantes au Jardin des Plantes, dans les serres, et les animaux au zoo ou dans des livres. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Henri_Rousseau_-_Exotic_Landscape.jpg?width=1280 | Paysage exotique, un autre tableau d'Henri Rousseau | 5] Ses forêts imaginaires sont pleines de plantes très différentes. C'est cela, la biodiversité : la grande variété des êtres vivants. Dans l'exercice suivant, tu vas faire le point sur tout ce que tu sais du vivant. [retour | 5]",
+  "texte": "Tu viens d'étudier la biodiversité et l'évolution des êtres vivants. Voici une jungle pleine de feuillages, de fleurs et d'animaux, peinte en 1905 par Henri Rousseau, qu'on surnommait le Douanier Rousseau. Le tableau s'appelle *Le Lion, ayant faim, se jette sur l'antilope*. Il est en Suisse, à la Fondation Beyeler. Au centre, un lion attaque une antilope. Autour, d'autres animaux attendent leur part : une panthère, un hibou, des oiseaux. C'est une chaîne alimentaire : l'antilope mange de l'herbe, le lion mange l'antilope. Le lion est un prédateur, l'antilope sa proie. Curieusement, Rousseau n'a jamais vu la jungle ! Il ne quittait pas Paris. Il dessinait les plantes au Jardin des Plantes, dans les serres, et les animaux au zoo ou dans des livres. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Henri_Rousseau_-_Exotic_Landscape.jpg?width=1280 | Paysage exotique, un autre tableau d'Henri Rousseau | 5] Ses forêts imaginaires sont pleines de plantes très différentes. C'est cela, la biodiversité : la grande variété des êtres vivants. Dans l'exercice suivant, tu vas faire le point sur tout ce que tu sais du vivant. [retour | 5]",
   "questions": [
    {
     "q": "Dans ce tableau, qui est le prédateur ?",
@@ -7730,7 +7738,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Henri ROUSSEAU",
+  "artiste": "Henri Rousseau"
  },
  {
   "niveau": "6e – 5e",
@@ -7790,7 +7800,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Rembrandt van RIJN",
+  "artiste": "Rembrandt"
  },
  {
   "niveau": "6e – 5e",
@@ -7850,7 +7862,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Johannes VERMEER",
+  "artiste": "Johannes Vermeer"
  },
  {
   "niveau": "6e – 5e",
@@ -7910,7 +7924,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Louis LE NAIN",
+  "artiste": "Louis Le Nain"
  },
  {
   "niveau": "4e – 3e",
@@ -7970,7 +7986,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Georges SEURAT",
+  "artiste": "Georges Seurat"
  },
  {
   "niveau": "4e – 3e",
@@ -7988,7 +8006,7 @@ SAVANTS.push(...[
    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Joean_Honor%C3%A9_Fragonard_-_The_Swing.jpg?width=1280",
    "leg": "Les Hasards heureux de l'escarpolette, Jean-Honoré Fragonard, 1767, Collection Wallace, Londres"
   },
-  "texte": "Tu viens d'étudier les forces, le poids et la gravitation. Voici un tableau très gai, peint en 1767 par Jean-Honoré Fragonard : Les Hasards heureux de l'escarpolette. Une escarpolette, c'est une balançoire. Le tableau est à Londres, à la Wallace Collection. Une jeune femme en robe rose se balance dans un jardin. Derrière elle, un homme tire les cordes. Devant, caché dans les buissons, un jeune homme la regarde. Dans l'élan, elle a perdu une chaussure, qui vole dans les airs ! Une balançoire est un pendule. Le poids, c'est-à-dire l'attraction de la Terre, tire la balançoire vers le bas. Elle redescend, prend de la vitesse, remonte de l'autre côté, et recommence. Au point le plus haut, elle s'arrête un instant : sa vitesse est nulle. Au point le plus bas, elle va le plus vite. Et la chaussure ? Une fois lâchée, plus rien ne la retient : elle suit une courbe, puis retombe, attirée par la Terre. C'est la gravitation, comme pour la pomme de Newton. Dans l'exercice suivant, tu vas étudier l'énergie et la puissance.",
+  "texte": "Tu viens d'étudier les forces, le poids et la gravitation. Voici un tableau très gai, peint en 1767 par Jean-Honoré Fragonard : *Les Hasards heureux de l'escarpolette*. Une escarpolette, c'est une balançoire. Le tableau est à Londres, à la Wallace Collection. Une jeune femme en robe rose se balance dans un jardin. Derrière elle, un homme tire les cordes. Devant, caché dans les buissons, un jeune homme la regarde. Dans l'élan, elle a perdu une chaussure, qui vole dans les airs ! Une balançoire est un pendule. Le poids, c'est-à-dire l'attraction de la Terre, tire la balançoire vers le bas. Elle redescend, prend de la vitesse, remonte de l'autre côté, et recommence. Au point le plus haut, elle s'arrête un instant : sa vitesse est nulle. Au point le plus bas, elle va le plus vite. Et la chaussure ? Une fois lâchée, plus rien ne la retient : elle suit une courbe, puis retombe, attirée par la Terre. C'est la gravitation, comme pour la pomme de Newton. Dans l'exercice suivant, tu vas étudier l'énergie et la puissance.",
   "questions": [
    {
     "q": "Qu'est-ce qu'une escarpolette ?",
@@ -8030,7 +8048,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Jean-Honoré FRAGONARD",
+  "artiste": "Jean-Honoré Fragonard"
  }
 ]);
 /* ============================================================
@@ -9109,7 +9129,7 @@ SAVANTS.push(...[
    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg?width=1280",
    "leg": "La Ronde de nuit, tableau de Rembrandt (1642), Rijksmuseum, Amsterdam"
   },
-  "texte": "Tu viens d'apprendre les règles de sécurité à la maison. Dans les magasins, les musées ou les stades, des agents de sécurité veillent sur nous. L'agent de sécurité surveille les lieux, à pied ou devant des écrans reliés à des caméras. Il vérifie que les sorties de secours sont libres et que les extincteurs sont à leur place. S'il y a un incendie ou un accident, il donne l'alerte, appelle les secours et aide les gens à sortir dans le calme. Il connaît les gestes de premiers secours. Il y a très longtemps, ce sont les habitants eux-mêmes qui gardaient leur ville. Sur ce célèbre tableau de Rembrandt, La Ronde de nuit, une compagnie de la garde d'Amsterdam se met en marche, avec ses tambours et ses lances. Aujourd'hui, la sécurité est un vrai métier, qui s'apprend.",
+  "texte": "Tu viens d'apprendre les règles de sécurité à la maison. Dans les magasins, les musées ou les stades, des agents de sécurité veillent sur nous. L'agent de sécurité surveille les lieux, à pied ou devant des écrans reliés à des caméras. Il vérifie que les sorties de secours sont libres et que les extincteurs sont à leur place. S'il y a un incendie ou un accident, il donne l'alerte, appelle les secours et aide les gens à sortir dans le calme. Il connaît les gestes de premiers secours. Il y a très longtemps, ce sont les habitants eux-mêmes qui gardaient leur ville. Sur ce célèbre tableau de Rembrandt, *La Ronde de nuit*, une compagnie de la garde d'Amsterdam se met en marche, avec ses tambours et ses lances. Aujourd'hui, la sécurité est un vrai métier, qui s'apprend.",
   "questions": [
    {
     "q": "Que vérifie l'agent de sécurité ?",

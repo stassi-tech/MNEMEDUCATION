@@ -1,4 +1,4 @@
-/* MNEMOHISTOGEO v19 — feuille de style */
+/* MNEMOHISTOGEO v20 — feuille de style */
 /* ============================================================
    MNEMOGRAM — feuille de style
    Reprend l'interface de Mnemart (ambiance de base « Salon Renoir » : beige / bronze),
@@ -467,7 +467,7 @@ body[data-ambiance] .home-mode-button .desc { color:inherit; opacity:.85; }
 .game3 .verdict-square.half { background:linear-gradient(135deg, var(--ok) 50%, #7d7d7d 50%); }
 
 /* ============================================================
-   v19 : JEU 4 — le groupe nominal : le bouton clignote, on clique dans la phrase
+   v20 : JEU 4 — le groupe nominal : le bouton clignote, on clique dans la phrase
    ============================================================ */
 @keyframes cueBlink { 0%,100% { box-shadow:0 0 0 0 rgba(255,224,102,0); } 50% { box-shadow:0 0 0 5px #ffe066; } }
 .nature-button.cue { animation:cueBlink 1s ease-in-out infinite; }
@@ -498,7 +498,7 @@ body[data-ambiance] .home-mode-button .desc { color:inherit; opacity:.85; }
 .game4 .quiz-grid { grid-template-columns:minmax(0,1fr) minmax(0,1.35fr); }
 @media (max-width:900px) { .game4 .quiz-grid { grid-template-columns:1fr; } }
 #global-back-button { font-weight:700; font-size:1.05rem; line-height:1; color:var(--ink); }
-/* v19 : les fenêtres s'ouvrent sous le bandeau, pour que la flèche ← reste cliquable */
+/* v20 : les fenêtres s'ouvrent sous le bandeau, pour que la flèche ← reste cliquable */
 @media screen { .modal-backdrop, .report-overlay { top:var(--topbar-h, 44px); } }
 
 /* ============================================================

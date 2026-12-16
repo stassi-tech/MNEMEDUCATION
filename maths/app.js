@@ -66,7 +66,7 @@
    v47 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v48 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v56';
+const APP_VERSION = 'v57';
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
    v6 : les exercices et les quiz de cours du 6e – 5e (relatifs, calcul littéral, π, statistiques, probabilités, symétrie centrale…).
@@ -6181,7 +6181,7 @@ const SAVANTS = [
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Plato_Silanion_Musei_Capitolini_MC1377.jpg/1280px-Plato_Silanion_Musei_Capitolini_MC1377.jpg",
    "leg": "Platon, copie romaine d'un portrait sculpté de son vivant par Silanion, musées du Capitole, Rome"
   },
-  "texte": "Je m'appelle Platon. Je suis né à Athènes, en Grèce, il y a près de deux mille quatre cents ans. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/20101024_Acropolis_panoramic_view_from_Areopagus_hill_Athens_Greece.jpg/1280px-20101024_Acropolis_panoramic_view_from_Areopagus_hill_Athens_Greece.jpg | L'Acropole d'Athènes aujourd'hui | 5] Athènes était une grande cité, avec ses temples sur la colline de l'Acropole. Jeune homme, j'ai suivi les leçons d'un sage, Socrate, qui posait sans cesse des questions pour faire réfléchir. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Socrate_du_Louvre.jpg/1280px-Socrate_du_Louvre.jpg | Socrate, le maître de Platon, buste romain du musée du Louvre | enchaîné 10] J'ai écrit des livres où Socrate discute avec ses amis : on les appelle des dialogues. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Plato%27s_Academy_mosaic_from_Pompeii.jpg/1280px-Plato%27s_Academy_mosaic_from_Pompeii.jpg | Des philosophes réunis autour d'une sphère, mosaïque de Pompéi qui représente l'Académie de Platon | enchaîné 10] Puis j'ai fondé une école dans un jardin d'Athènes : l'Académie. On y étudiait surtout la géométrie, que je trouvais indispensable pour apprendre à raisonner. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Models_of_four_platonic_solids.JPG/1280px-Models_of_four_platonic_solids.JPG | Des modèles de quatre solides de Platon : le tétraèdre, l'octaèdre, le cube et l'icosaèdre | enchaîné 10] Dans un de mes livres, le Timée, j'ai parlé de cinq solides parfaits : toutes leurs faces sont des polygones réguliers identiques. Le cube a six faces carrées, huit sommets et douze arêtes. Le tétraèdre a quatre faces triangulaires ; l'octaèdre en a huit ; l'icosaèdre en a vingt. Le dodécaèdre a douze faces en forme de pentagone. On les appelle aujourd'hui les solides de Platon. [image: https://upload.wikimedia.org/wikipedia/commons/9/9b/Kepler-1619-pl-3.jpg | Les cinq solides de Platon dessinés par l'astronome Johannes Kepler, 1619 | enchaîné 10] J'ai associé chacun d'eux à un élément : le cube à la terre, le tétraèdre au feu, l'octaèdre à l'air, l'icosaèdre à l'eau, et le dodécaèdre à l'Univers tout entier. Bien plus tard, l'astronome Kepler les a dessinés. [image: https://upload.wikimedia.org/wikipedia/commons/9/98/Sanzio_01_Plato_Aristotle.jpg | Platon et son élève Aristote, dans L'École d'Athènes de Raphaël, au Vatican | enchaîné 10] Je suis mort à Athènes, très âgé. Mon élève le plus célèbre s'appelait Aristote. Le peintre Raphaël nous a représentés ensemble. [retour | 5]"
+  "texte": "Je m'appelle Platon. Je suis né à Athènes, en Grèce, il y a près de deux mille quatre cents ans. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/20101024_Acropolis_panoramic_view_from_Areopagus_hill_Athens_Greece.jpg/1280px-20101024_Acropolis_panoramic_view_from_Areopagus_hill_Athens_Greece.jpg | L'Acropole d'Athènes aujourd'hui | 5] Athènes était une grande cité, avec ses temples sur la colline de l'Acropole. Jeune homme, j'ai suivi les leçons d'un sage, Socrate, qui posait sans cesse des questions pour faire réfléchir. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Socrate_du_Louvre.jpg/1280px-Socrate_du_Louvre.jpg | Socrate, le maître de Platon, buste romain du musée du Louvre | enchaîné 10] J'ai écrit des livres où Socrate discute avec ses amis : on les appelle des dialogues. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Plato%27s_Academy_mosaic_from_Pompeii.jpg/1280px-Plato%27s_Academy_mosaic_from_Pompeii.jpg | Des philosophes réunis autour d'une sphère, mosaïque de Pompéi qui représente l'Académie de Platon | enchaîné 10] Puis j'ai fondé une école dans un jardin d'Athènes : l'Académie. On y étudiait surtout la géométrie, que je trouvais indispensable pour apprendre à raisonner. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Models_of_four_platonic_solids.JPG/1280px-Models_of_four_platonic_solids.JPG | Des modèles de quatre solides de Platon : le tétraèdre, l'octaèdre, le cube et l'icosaèdre | enchaîné 10] Dans un de mes livres, le *Timée*, j'ai parlé de cinq solides parfaits : toutes leurs faces sont des polygones réguliers identiques. Le cube a six faces carrées, huit sommets et douze arêtes. Le tétraèdre a quatre faces triangulaires ; l'octaèdre en a huit ; l'icosaèdre en a vingt. Le dodécaèdre a douze faces en forme de pentagone. On les appelle aujourd'hui les solides de Platon. [image: https://upload.wikimedia.org/wikipedia/commons/9/9b/Kepler-1619-pl-3.jpg | Les cinq solides de Platon dessinés par l'astronome Johannes Kepler, 1619 | enchaîné 10] J'ai associé chacun d'eux à un élément : le cube à la terre, le tétraèdre au feu, l'octaèdre à l'air, l'icosaèdre à l'eau, et le dodécaèdre à l'Univers tout entier. Bien plus tard, l'astronome Kepler les a dessinés. [image: https://upload.wikimedia.org/wikipedia/commons/9/98/Sanzio_01_Plato_Aristotle.jpg | Platon et son élève Aristote, dans L'École d'Athènes de Raphaël, au Vatican | enchaîné 10] Je suis mort à Athènes, très âgé. Mon élève le plus célèbre s'appelait Aristote. Le peintre Raphaël nous a représentés ensemble. [retour | 5]"
  },
  {
   "niveau": "6e – 5e",
@@ -7255,7 +7255,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Johannes VERMEER",
+  "artiste": "Johannes Vermeer"
  },
  {
   "niveau": "CE1 – CE2",
@@ -7315,7 +7317,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Kazimir MALEVICH",
+  "artiste": "Kasimir Malevitch"
  },
  {
   "niveau": "CE1 – CE2",
@@ -7333,7 +7337,7 @@ SAVANTS.push(...[
    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Vassily_Kandinsky%2C_1926_-_Several_Circles%2C_Gugg_0910_25.jpg?width=1280",
    "leg": "Quelques cercles, Wassily Kandinsky, 1926, Musée Guggenheim, New York"
   },
-  "texte": "Tu viens d'apprendre à tracer des cercles avec un compas. Voici un tableau rempli de cercles ! Il s'appelle Quelques cercles. Il a été peint en 1926 par Wassily Kandinsky. Il est à New York, au musée Guggenheim. Sur un fond très sombre, comme le ciel de la nuit, flottent des cercles de toutes les tailles : un grand cercle noir entouré de bleu, des petits cercles rouges, jaunes, verts, violets. Certains cercles se superposent. Là où ils se croisent, la couleur change, comme si les cercles étaient transparents. Pour Kandinsky, le cercle était la forme la plus parfaite : tous ses points sont à la même distance du centre. C'est justement ce que fait le compas : la pointe reste au centre, la mine tourne toujours à la même distance. Kandinsky disait aussi que les couleurs et les formes sont comme de la musique : chaque cercle est une note. Dans l'exercice suivant, tu vas apprendre à te repérer sur un quadrillage.",
+  "texte": "Tu viens d'apprendre à tracer des cercles avec un compas. Voici un tableau rempli de cercles ! Il s'appelle *Quelques cercles*. Il a été peint en 1926 par Wassily Kandinsky. Il est à New York, au musée Guggenheim. Sur un fond très sombre, comme le ciel de la nuit, flottent des cercles de toutes les tailles : un grand cercle noir entouré de bleu, des petits cercles rouges, jaunes, verts, violets. Certains cercles se superposent. Là où ils se croisent, la couleur change, comme si les cercles étaient transparents. Pour Kandinsky, le cercle était la forme la plus parfaite : tous ses points sont à la même distance du centre. C'est justement ce que fait le compas : la pointe reste au centre, la mine tourne toujours à la même distance. Kandinsky disait aussi que les couleurs et les formes sont comme de la musique : chaque cercle est une note. Dans l'exercice suivant, tu vas apprendre à te repérer sur un quadrillage.",
   "questions": [
    {
     "q": "Quelle figure remplit le tableau de Kandinsky ?",
@@ -7375,7 +7379,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Wassily KANDINSKY",
+  "artiste": "Wassily Kandinsky"
  },
  {
   "niveau": "CM1 – CM2",
@@ -7393,7 +7399,7 @@ SAVANTS.push(...[
    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Piet_Mondriaan%2C_1930_-_Mondrian_Composition_II_in_Red%2C_Blue%2C_and_Yellow.jpg?width=1280",
    "leg": "Composition II en rouge, bleu et jaune, Piet Mondrian, 1930, Kunsthaus, Zurich"
   },
-  "texte": "Tu viens de calculer des aires et des périmètres de rectangles et de carrés. Voici un tableau fait uniquement de rectangles et de carrés : la Composition deux en rouge, bleu et jaune, peinte en 1930 par le peintre néerlandais Piet Mondrian. Elle est à Zurich, en Suisse. Des lignes noires, toutes horizontales ou verticales, découpent la toile. Elles se croisent toujours à angle droit. Le plus grand carré, en haut à droite, est rouge. En bas à gauche, un petit rectangle bleu. En bas à droite, un tout petit rectangle jaune. Le reste est blanc. Mondrian cherchait l'équilibre : une grande surface rouge est compensée par de petites surfaces bleue et jaune. Il comparait les aires de ses rectangles, comme tu viens de le faire. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Piet_Mondrian%2C_1942_-_Broadway_Boogie_Woogie.jpg?width=1280 | Broadway Boogie Woogie, peint par Mondrian à New York, en 1942 | 5] Plus tard, à New York, il a peint les rues de la ville vues d'en haut, comme un quadrillage clignotant de petits carrés de couleur. Dans l'exercice suivant, tu vas mesurer des angles. [retour | 5]",
+  "texte": "Tu viens de calculer des aires et des périmètres de rectangles et de carrés. Voici un tableau fait uniquement de rectangles et de carrés : la *Composition deux en rouge, bleu et jaune*, peinte en 1930 par le peintre néerlandais Piet Mondrian. Elle est à Zurich, en Suisse. Des lignes noires, toutes horizontales ou verticales, découpent la toile. Elles se croisent toujours à angle droit. Le plus grand carré, en haut à droite, est rouge. En bas à gauche, un petit rectangle bleu. En bas à droite, un tout petit rectangle jaune. Le reste est blanc. Mondrian cherchait l'équilibre : une grande surface rouge est compensée par de petites surfaces bleue et jaune. Il comparait les aires de ses rectangles, comme tu viens de le faire. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Piet_Mondrian%2C_1942_-_Broadway_Boogie_Woogie.jpg?width=1280 | Broadway Boogie Woogie, peint par Mondrian à New York, en 1942 | 5] Plus tard, à New York, il a peint les rues de la ville vues d'en haut, comme un quadrillage clignotant de petits carrés de couleur. Dans l'exercice suivant, tu vas mesurer des angles. [retour | 5]",
   "questions": [
    {
     "q": "Quelles figures composent le tableau de Mondrian ?",
@@ -7435,7 +7441,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Piet MONDRIAN",
+  "artiste": "Piet Mondrian"
  },
  {
   "niveau": "6e – 5e",
@@ -7453,7 +7461,7 @@ SAVANTS.push(...[
    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Leonardo_da_Vinci_%281452-1519%29_-_The_Last_Supper_%281495-1498%29.jpg?width=1280",
    "leg": "La Cène, Léonard de Vinci, 1495 – 1498, Église Santa Maria delle Grazie, Milan"
   },
-  "texte": "Tu viens de travailler sur les angles et les droites qui se coupent. Voici l'une des peintures les plus célèbres du monde : La Cène, peinte par Léonard de Vinci entre 1495 et 1498, sur le mur d'un réfectoire, à Milan. On y voit le dernier repas du Christ avec ses douze apôtres. Léonard a peint une salle qui semble prolonger la vraie salle du réfectoire. Pour donner cette impression de profondeur, il a utilisé la perspective. Prolonge les lignes du plafond, les bords de la table et les bords des tapisseries sur les murs : ce sont des droites qui se coupent toutes en un seul point. On l'appelle le point de fuite. Et où se trouve ce point de fuite ? Exactement sur la tempe du Christ, au centre du tableau. Toutes les lignes conduisent notre regard vers lui. Les historiens de l'art ont même retrouvé, dans le plâtre, le petit trou du clou que Léonard a planté à cet endroit pour y attacher des cordelettes et tracer ses lignes. Dans l'exercice suivant, tu vas étudier les parallélogrammes.",
+  "texte": "Tu viens de travailler sur les angles et les droites qui se coupent. Voici l'une des peintures les plus célèbres du monde : *La Cène*, peinte par Léonard de Vinci entre 1495 et 1498, sur le mur d'un réfectoire, à Milan. On y voit le dernier repas du Christ avec ses douze apôtres. Léonard a peint une salle qui semble prolonger la vraie salle du réfectoire. Pour donner cette impression de profondeur, il a utilisé la perspective. Prolonge les lignes du plafond, les bords de la table et les bords des tapisseries sur les murs : ce sont des droites qui se coupent toutes en un seul point. On l'appelle le point de fuite. Et où se trouve ce point de fuite ? Exactement sur la tempe du Christ, au centre du tableau. Toutes les lignes conduisent notre regard vers lui. Les historiens de l'art ont même retrouvé, dans le plâtre, le petit trou du clou que Léonard a planté à cet endroit pour y attacher des cordelettes et tracer ses lignes. Dans l'exercice suivant, tu vas étudier les parallélogrammes.",
   "questions": [
    {
     "q": "Comment s'appelle le point où se rejoignent toutes les lignes de la perspective ?",
@@ -7495,7 +7503,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Léonard de VINCI",
+  "artiste": "Léonard de Vinci"
  },
  {
   "niveau": "4e – 3e",
@@ -7555,7 +7565,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Michelangelo MERISI",
+  "artiste": "le Caravage"
  }
 ]);
 /* ============================================================

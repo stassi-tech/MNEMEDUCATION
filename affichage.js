@@ -1,5 +1,5 @@
 /* ============================================================
-   MNEMEDUCATION — affichage.js (v3, 16 déc. 2026 ; v2 : la technologie, en violet ; v3 : « Ton parcours » et quiz de culture selon le parcours choisi)
+   MNEMEDUCATION — affichage.js (v4, 16 déc. 2026 ; v4 : étiquettes « Personnage », « Métier », « Loisir » et lien vers le diaporama de l'artiste dans Mnemart ; v2 : la technologie, en violet ; v3 : « Ton parcours » et quiz de culture selon le parcours choisi)
    Commun à toutes les applications. Deux choses, demandées par Stéphane :
    1. UN CODE COULEUR POUR LES PROLONGEMENTS, dans la liste des exercices :
         noir   = un personnage (savant, écrivain, personnage historique)
@@ -54,13 +54,43 @@
       c.dataset.sorte = s;
       c.classList.add(`sorte-${s}`);
       const t = c.querySelector('.sav-titre');
-      if (t && s === 'oeuvre') t.innerHTML = t.innerHTML.replace('🎬 Diaporama', '🖼️ Œuvre d\'art');
-      if (t && s === 'metier') t.innerHTML = t.innerHTML.replace('Prolongement', 'Métier');
-      if (t && s === 'technologie') t.innerHTML = t.innerHTML.replace('🎬 Diaporama', '⚙️ Technologie').replace('Prolongement', 'Technologie');
-      if (t && s === 'loisir') t.innerHTML = t.innerHTML.replace('Prolongement', 'Loisir');
+      /* v4 (demande de Stéphane) : plus de « Diaporama » dans la liste : chaque case dit ce qu'elle est.
+         Personnage en noir, Œuvre d'art en rouge, Métier en vert, Technologie en violet, Loisir en orange. */
+      const ETIQ = { personnage: '🎬 Personnage', oeuvre: '🖼️ Œuvre d\'art', metier: '🧰 Métier', technologie: '⚙️ Technologie', loisir: '⚽ Loisir' };
+      if (t && ETIQ[s]) {
+        t.innerHTML = t.innerHTML.replace('🎬 Diaporama', ETIQ[s]);
+        if (s !== 'personnage') t.innerHTML = t.innerHTML.replace('Prolongement', ETIQ[s].replace(/^\S+ /, ''));
+      }
     });
     reglages();
     try { filtreCulture(); } catch (e) {}
+    try { brancheDiapo(); } catch (e) {}
+  }
+  /* v4 (demande de Stéphane) : dans le diaporama d'une œuvre, un lien qui ouvre Mnemart directement sur le diaporama
+     de l'artiste (et pas seulement l'accueil de Mnemart). Mnemart ouvre sa liste des diaporamas déjà filtrée sur l'artiste :
+     un toucher sur ▶ lance le film (la voix du navigateur ne peut pas démarrer sans un geste de l'utilisateur).
+     Le film d'ici se met en pause quand on suit le lien, pour que les deux voix ne parlent pas en même temps. */
+  function lienMnemart(sav) {
+    const zone = document.querySelector('#diapo-film .diapo-boutons');
+    if (!zone) return;
+    let a = document.getElementById('diapo-mnemart');
+    if (!sav || !sav.mnemart) { if (a) a.classList.add('hidden'); return; }
+    if (!a) {
+      a = document.createElement('a'); a.id = 'diapo-mnemart'; a.className = 'diapo-btn diapo-mnemart'; a.target = '_blank'; a.rel = 'noopener';
+      a.addEventListener('click', () => { try { const F = ev('diapoFilm'); if (F && F.actif && !F.pause && typeof ev('diapoPause') === 'function') ev('diapoPause')(); } catch (e) {} });
+      zone.appendChild(a);
+    }
+    a.href = 'https://mnemart.fr/?diaporama=' + encodeURIComponent(sav.mnemart);
+    a.textContent = `🎨 ${sav.artiste || 'L\'artiste'} dans Mnemart`;
+    a.title = `Ouvrir Mnemart sur le diaporama consacré à ${sav.artiste || 'cet artiste'}`;
+    a.classList.remove('hidden');
+  }
+  function brancheDiapo() {
+    const f = ev('diapoLance');
+    if (typeof f !== 'function' || f.mnemoAff) return;
+    const g = function (sav, opts) { const r = f.apply(this, arguments); try { lienMnemart(sav); } catch (e) {} return r; };
+    g.mnemoAff = true;
+    window.diapoLance = g;   /* une fonction déclarée au premier niveau d'un script est une propriété de window : l'appli appelle désormais g */
   }
   function applique() {
     const C = caches();
@@ -160,14 +190,17 @@ body.cache-metier .home-savant.sorte-metier, body.cache-technologie .home-savant
 .mnemo-aff-bouton.discret { background:transparent; border-color:#aaa; color:#555; }
 .mnemo-aff-etat { display:block; font-size:.85rem; line-height:1.35; }
 .mnemo-aff-etat.complet { color:#1d6b3a; } .mnemo-aff-etat.vide { color:#9a3a1a; } .mnemo-aff-etat.perso { color:#5a4a2a; }
-.mnemo-culture-vide { display:none !important; }`;
+.mnemo-culture-vide { display:none !important; }
+#diapo-film .diapo-boutons { flex-wrap:wrap; }
+#diapo-mnemart { text-decoration:none; display:inline-flex; align-items:center; }
+#diapo-mnemart.hidden { display:none !important; }`;
     document.head.appendChild(st);
   }
   function demarre() {
-    style(); applique(); marque();
+    style(); applique(); marque(); brancheDiapo();
     let t = 0;
     new MutationObserver(() => { clearTimeout(t); t = setTimeout(marque, 30); }).observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarre); else demarre();
-  window.MNEMO_AFFICHAGE = { version: 'v3', sorteDe };
+  window.MNEMO_AFFICHAGE = { version: 'v4', sorteDe };
 })();

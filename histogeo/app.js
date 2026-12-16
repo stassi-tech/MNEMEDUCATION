@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v19';
+const APP_VERSION = 'v20';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -3853,7 +3853,7 @@ const SAVANTS = [
   "apres": "ce-peuplee",
   "titre": "Marco Polo, le voyage jusqu'en Chine",
   "retenir": "Marchand de Venise, il a voyagé jusqu'en Chine et a raconté son voyage dans le Livre des merveilles.",
-  "texte": "Je m'appelle Marco Polo. Je suis né à Venise, en Italie, une ville construite sur l'eau, avec des canaux à la place des rues. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Panorama_of_Canal_Grande_and_Ponte_di_Rialto%2C_Venice_-_September_2017.jpg?width=1280 | Le Grand Canal de Venise, aujourd'hui | enchaîné 10] Mon père et mon oncle étaient marchands. Quand j'avais dix-sept ans, ils m'ont emmené avec eux vers l'Asie, très loin à l'est. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Caravane_sur_la_Route_de_la_soie_-_Atlas_catalan.jpg?width=1280 | Une caravane sur la route de la soie, dans une carte de l'Atlas catalan | enchaîné 10] Nous avons voyagé pendant plus de trois ans, à cheval et à dos de chameau. Nous avons traversé des montagnes et des déserts. On appelle ce chemin la route de la soie. [image: https://commons.wikimedia.org/wiki/Special:FilePath/YuanEmperorAlbumKhubilaiPortrait.jpg?width=1280 | Kubilaï Khan, l'empereur des Mongols et de la Chine | enchaîné 10] Nous sommes arrivés en Chine, chez le grand empereur Kubilaï Khan. Il m'a gardé à son service pendant dix-sept ans. J'ai découvert le papier-monnaie, des villes immenses et des marchés pleins d'épices et de soie. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Le_livre_des_merveilles_de_Marco_Polo-pepper.jpg?width=1280 | La récolte du poivre, dans le Livre des merveilles | enchaîné 10] Quand je suis rentré à Venise, j'ai raconté mon voyage. Ce récit est devenu un livre, le Livre des merveilles. Pendant des siècles, les Européens l'ont lu pour connaître l'Asie. [retour | 5]",
+  "texte": "Je m'appelle Marco Polo. Je suis né à Venise, en Italie, une ville construite sur l'eau, avec des canaux à la place des rues. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Panorama_of_Canal_Grande_and_Ponte_di_Rialto%2C_Venice_-_September_2017.jpg?width=1280 | Le Grand Canal de Venise, aujourd'hui | enchaîné 10] Mon père et mon oncle étaient marchands. Quand j'avais dix-sept ans, ils m'ont emmené avec eux vers l'Asie, très loin à l'est. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Caravane_sur_la_Route_de_la_soie_-_Atlas_catalan.jpg?width=1280 | Une caravane sur la route de la soie, dans une carte de l'Atlas catalan | enchaîné 10] Nous avons voyagé pendant plus de trois ans, à cheval et à dos de chameau. Nous avons traversé des montagnes et des déserts. On appelle ce chemin la route de la soie. [image: https://commons.wikimedia.org/wiki/Special:FilePath/YuanEmperorAlbumKhubilaiPortrait.jpg?width=1280 | Kubilaï Khan, l'empereur des Mongols et de la Chine | enchaîné 10] Nous sommes arrivés en Chine, chez le grand empereur Kubilaï Khan. Il m'a gardé à son service pendant dix-sept ans. J'ai découvert le papier-monnaie, des villes immenses et des marchés pleins d'épices et de soie. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Le_livre_des_merveilles_de_Marco_Polo-pepper.jpg?width=1280 | La récolte du poivre, dans le *Livre des merveilles* | enchaîné 10] Quand je suis rentré à Venise, j'ai raconté mon voyage. Ce récit est devenu un livre, le *Livre des merveilles*. Pendant des siècles, les Européens l'ont lu pour connaître l'Asie. [retour | 5]",
   "questions": [
    {
     "q": "Dans quelle ville Marco Polo est-il né ?",
@@ -4116,7 +4116,7 @@ const SAVANTS = [
   "apres": "cm-monarchie",
   "titre": "François Ier, le roi de la Renaissance",
   "retenir": "Roi de la Renaissance, il a accueilli Léonard de Vinci, bâti Chambord et imposé le français dans les actes officiels.",
-  "texte": "Je m'appelle François. Je suis devenu roi de France en 1515, à vingt ans : je suis François Ier. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Francis_at_Marignan.jpg?width=1280 | François Ier à la bataille de Marignan | enchaîné 10] La même année, j'ai gagné en Italie la bataille de Marignan. En Italie, j'ai découvert les palais, les tableaux et les savants de la Renaissance. J'ai voulu les mêmes merveilles en France. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Jean-Auguste-Dominique_Ingres_-_Fran%C3%A7ois_Ier_re%C3%A7oit_les_derniers_soupirs_de_L%C3%A9onard_de_Vinci_-_PDUT1165_-_Mus%C3%A9e_des_Beaux-Arts_de_la_ville_de_Paris.jpg?width=1280 | François Ier auprès de Léonard de Vinci mourant, peint par Ingres | enchaîné 10] J'ai invité le plus grand d'entre eux, Léonard de Vinci. Il est venu vivre près de mon château d'Amboise, avec La Joconde dans ses bagages. C'est pourquoi elle est aujourd'hui au Louvre. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Chambord_Castle_Northwest_facade.jpg?width=1280 | Le château de Chambord | enchaîné 10] J'ai fait bâtir le château de Chambord, avec ses quatre cents pièces et son escalier à double vis, où deux personnes montent sans jamais se croiser. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau_de_Fontainebleau_-_Galerie_Fran%C3%A7ois_Ier_%283%29.jpg?width=1280 | La galerie François Ier, au château de Fontainebleau | enchaîné 10] À Fontainebleau, des artistes italiens ont décoré pour moi une longue galerie de peintures et de sculptures. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Ordonnance_de_Villers-Cotterets_%28Titre%29.png?width=1280 | L'ordonnance de Villers-Cotterêts, de 1539 | enchaîné 10] En 1539, au château de Villers-Cotterêts, j'ai décidé que les actes de justice et les registres seraient écrits en français, et non plus en latin. Les prêtres devaient aussi noter chaque baptême : c'est le début de l'état civil. J'ai fait la guerre presque toute ma vie contre Charles Quint, l'empereur le plus puissant d'Europe. J'ai même été son prisonnier. Je suis mort en 1547, après trente-deux ans de règne. [retour | 5]",
+  "texte": "Je m'appelle François. Je suis devenu roi de France en 1515, à vingt ans : je suis François Ier. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Francis_at_Marignan.jpg?width=1280 | François Ier à la bataille de Marignan | enchaîné 10] La même année, j'ai gagné en Italie la bataille de Marignan. En Italie, j'ai découvert les palais, les tableaux et les savants de la Renaissance. J'ai voulu les mêmes merveilles en France. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Jean-Auguste-Dominique_Ingres_-_Fran%C3%A7ois_Ier_re%C3%A7oit_les_derniers_soupirs_de_L%C3%A9onard_de_Vinci_-_PDUT1165_-_Mus%C3%A9e_des_Beaux-Arts_de_la_ville_de_Paris.jpg?width=1280 | François Ier auprès de Léonard de Vinci mourant, peint par Ingres | enchaîné 10] J'ai invité le plus grand d'entre eux, Léonard de Vinci. Il est venu vivre près de mon château d'Amboise, avec *La Joconde* dans ses bagages. C'est pourquoi elle est aujourd'hui au Louvre. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Chambord_Castle_Northwest_facade.jpg?width=1280 | Le château de Chambord | enchaîné 10] J'ai fait bâtir le château de Chambord, avec ses quatre cents pièces et son escalier à double vis, où deux personnes montent sans jamais se croiser. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau_de_Fontainebleau_-_Galerie_Fran%C3%A7ois_Ier_%283%29.jpg?width=1280 | La galerie François Ier, au château de Fontainebleau | enchaîné 10] À Fontainebleau, des artistes italiens ont décoré pour moi une longue galerie de peintures et de sculptures. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Ordonnance_de_Villers-Cotterets_%28Titre%29.png?width=1280 | L'ordonnance de Villers-Cotterêts, de 1539 | enchaîné 10] En 1539, au château de Villers-Cotterêts, j'ai décidé que les actes de justice et les registres seraient écrits en français, et non plus en latin. Les prêtres devaient aussi noter chaque baptême : c'est le début de l'état civil. J'ai fait la guerre presque toute ma vie contre Charles Quint, l'empereur le plus puissant d'Europe. J'ai même été son prisonnier. Je suis mort en 1547, après trente-deux ans de règne. [retour | 5]",
   "questions": [
    {
     "q": "Quel grand artiste italien François Ier a-t-il invité en France ?",
@@ -4660,7 +4660,7 @@ const SAVANTS = [
   "apres": "65-grecs",
   "titre": "Alexandre le Grand, de la Grèce à l'Inde",
   "retenir": "Roi de Macédoine, il a conquis l'Empire perse jusqu'à l'Inde et a fondé Alexandrie ; la culture grecque s'est répandue dans tout l'Orient.",
-  "texte": "Je m'appelle Alexandre. Je suis né en Macédoine, un royaume au nord de la Grèce. Mon père, le roi Philippe, a soumis les cités grecques. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Aristotle_Altemps_Inv8575.jpg?width=1280 | Aristote, mon professeur | enchaîné 10] Mon professeur était le grand savant Aristote. Il m'a appris la philosophie, les sciences, et m'a fait aimer l'Iliade d'Homère. Je dormais avec ce livre sous mon oreiller. À vingt ans, je suis devenu roi. Avec l'armée des Macédoniens et des Grecs, je suis parti conquérir l'immense Empire perse. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Battle_of_Issus_mosaic_%28from_Pompeii%29.jpg?width=1280 | Alexandre, à gauche, à la bataille d'Issos : une mosaïque retrouvée à Pompéi | enchaîné 10] J'ai battu le roi des Perses, Darius, plusieurs fois. J'ai conquis l'Égypte, la Mésopotamie, la Perse, et je suis allé jusqu'au fleuve Indus, en Inde. En onze ans, j'ai parcouru plus de vingt mille kilomètres. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Pharos_of_Alexandria%2C_reconstruction_2021.jpg?width=1280 | Le phare d'Alexandrie, tel qu'on l'imagine aujourd'hui | enchaîné 10] J'ai fondé de nombreuses villes. La plus célèbre est Alexandrie, en Égypte. Après moi, on y a construit un phare immense et une bibliothèque qui rassemblait les livres du monde entier. Mes soldats, épuisés, ont refusé d'aller plus loin. Je suis mort à Babylone, à trente-deux ans. Mon empire a été partagé entre mes généraux. Mais la langue et la culture grecques se sont répandues de l'Égypte jusqu'à l'Inde. [retour | 5]",
+  "texte": "Je m'appelle Alexandre. Je suis né en Macédoine, un royaume au nord de la Grèce. Mon père, le roi Philippe, a soumis les cités grecques. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Aristotle_Altemps_Inv8575.jpg?width=1280 | Aristote, mon professeur | enchaîné 10] Mon professeur était le grand savant Aristote. Il m'a appris la philosophie, les sciences, et m'a fait aimer l'*Iliade* d'Homère. Je dormais avec ce livre sous mon oreiller. À vingt ans, je suis devenu roi. Avec l'armée des Macédoniens et des Grecs, je suis parti conquérir l'immense Empire perse. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Battle_of_Issus_mosaic_%28from_Pompeii%29.jpg?width=1280 | Alexandre, à gauche, à la bataille d'Issos : une mosaïque retrouvée à Pompéi | enchaîné 10] J'ai battu le roi des Perses, Darius, plusieurs fois. J'ai conquis l'Égypte, la Mésopotamie, la Perse, et je suis allé jusqu'au fleuve Indus, en Inde. En onze ans, j'ai parcouru plus de vingt mille kilomètres. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Pharos_of_Alexandria%2C_reconstruction_2021.jpg?width=1280 | Le phare d'Alexandrie, tel qu'on l'imagine aujourd'hui | enchaîné 10] J'ai fondé de nombreuses villes. La plus célèbre est Alexandrie, en Égypte. Après moi, on y a construit un phare immense et une bibliothèque qui rassemblait les livres du monde entier. Mes soldats, épuisés, ont refusé d'aller plus loin. Je suis mort à Babylone, à trente-deux ans. Mon empire a été partagé entre mes généraux. Mais la langue et la culture grecques se sont répandues de l'Égypte jusqu'à l'Inde. [retour | 5]",
   "questions": [
    {
     "q": "De quel royaume Alexandre était-il roi ?",
@@ -4728,7 +4728,7 @@ const SAVANTS = [
   "apres": "65-celtes",
   "titre": "Jules César, la conquête de la Gaule",
   "retenir": "Général romain, il a conquis la Gaule entre 58 et 50 av. J.-C., puis a pris le pouvoir à Rome et a été assassiné en 44 av. J.-C.",
-  "texte": "Je m'appelle Caius Julius Caesar. Je suis né à Rome, dans une vieille famille noble. À mon époque, Rome était une république, gouvernée par le Sénat et par des magistrats élus. J'ai fait carrière en politique et je suis devenu consul, le plus haut magistrat de Rome. Puis on m'a confié le gouvernement d'une province, au sud de la Gaule. En 58 avant Jésus-Christ, j'ai commencé la conquête de toute la Gaule, peuplée de nombreux peuples celtes. La guerre a duré huit ans. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Lionel_Royer_-_Vercingetorix_Throwing_down_His_Weapons_at_the_feet_of_Julius_Caesar.jpg?width=1280 | Vercingétorix se rend à César, à Alésia, peint par Lionel Royer | enchaîné 10] Le chef gaulois Vercingétorix a uni plusieurs peuples contre moi. Je l'ai assiégé dans Alésia et il s'est rendu. J'ai raconté cette guerre dans un livre, la Guerre des Gaules. C'est grâce à lui qu'on connaît une grande partie de l'histoire des Gaulois. [image: https://commons.wikimedia.org/wiki/Special:FilePath/RRC_452-2_Julius_Caesar_coin.jpg?width=1280 | Une pièce de monnaie frappée pour César | enchaîné 10] Revenu en Italie avec mon armée, j'ai franchi le Rubicon, une petite rivière que les généraux n'avaient pas le droit de passer en armes. Ce fut la guerre civile. Je l'ai gagnée et je suis devenu dictateur à vie. J'ai aussi réformé le calendrier : le calendrier julien, avec ses années de trois cent soixante-cinq jours et ses années bissextiles. Le mois de juillet porte mon nom. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Jean-L%C3%A9on_G%C3%A9r%C3%B4me_-_The_Death_of_Caesar_-_Walters_37884.jpg?width=1280 | La mort de César, peinte par Jean-Léon Gérôme | enchaîné 10] Des sénateurs craignaient que je devienne roi. Le 15 mars de l'an 44 avant Jésus-Christ, ils m'ont tué en plein Sénat. Mon fils adoptif, Octave, a pris ma suite : il est devenu Auguste, le premier empereur. [retour | 5]",
+  "texte": "Je m'appelle Caius Julius Caesar. Je suis né à Rome, dans une vieille famille noble. À mon époque, Rome était une république, gouvernée par le Sénat et par des magistrats élus. J'ai fait carrière en politique et je suis devenu consul, le plus haut magistrat de Rome. Puis on m'a confié le gouvernement d'une province, au sud de la Gaule. En 58 avant Jésus-Christ, j'ai commencé la conquête de toute la Gaule, peuplée de nombreux peuples celtes. La guerre a duré huit ans. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Lionel_Royer_-_Vercingetorix_Throwing_down_His_Weapons_at_the_feet_of_Julius_Caesar.jpg?width=1280 | Vercingétorix se rend à César, à Alésia, peint par Lionel Royer | enchaîné 10] Le chef gaulois Vercingétorix a uni plusieurs peuples contre moi. Je l'ai assiégé dans Alésia et il s'est rendu. J'ai raconté cette guerre dans un livre, la *Guerre des Gaules*. C'est grâce à lui qu'on connaît une grande partie de l'histoire des Gaulois. [image: https://commons.wikimedia.org/wiki/Special:FilePath/RRC_452-2_Julius_Caesar_coin.jpg?width=1280 | Une pièce de monnaie frappée pour César | enchaîné 10] Revenu en Italie avec mon armée, j'ai franchi le Rubicon, une petite rivière que les généraux n'avaient pas le droit de passer en armes. Ce fut la guerre civile. Je l'ai gagnée et je suis devenu dictateur à vie. J'ai aussi réformé le calendrier : le calendrier julien, avec ses années de trois cent soixante-cinq jours et ses années bissextiles. Le mois de juillet porte mon nom. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Jean-L%C3%A9on_G%C3%A9r%C3%B4me_-_The_Death_of_Caesar_-_Walters_37884.jpg?width=1280 | La mort de César, peinte par Jean-Léon Gérôme | enchaîné 10] Des sénateurs craignaient que je devienne roi. Le 15 mars de l'an 44 avant Jésus-Christ, ils m'ont tué en plein Sénat. Mon fils adoptif, Octave, a pris ma suite : il est devenu Auguste, le premier empereur. [retour | 5]",
   "questions": [
    {
     "q": "Quel territoire César a-t-il conquis de 58 à 50 avant Jésus-Christ ?",
@@ -4932,7 +4932,7 @@ const SAVANTS = [
   "apres": "65-chretientes",
   "titre": "Haroun al-Rachid et Bagdad",
   "retenir": "Calife abbasside, il a régné sur un immense empire depuis Bagdad, ville de savants et de commerce.",
-  "texte": "Je m'appelle Haroun al-Rachid. J'ai été calife, c'est-à-dire le chef des musulmans, il y a plus de mille deux cents ans. Je suis de la famille des Abbassides. Mon empire allait de l'Afrique du Nord jusqu'à l'Asie centrale. Ma capitale était Bagdad, une ville toute neuve, construite en cercle au bord du Tigre, sur ordre de mon grand-père. Bagdad était l'une des plus grandes villes du monde. Des caravanes et des bateaux y apportaient la soie de Chine, les épices de l'Inde, l'or d'Afrique. On y payait avec des pièces d'or, les dinars. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Persian_astrolabe.jpg?width=1280 | Un astrolabe, instrument perfectionné par les savants du monde musulman | enchaîné 10] J'ai fait venir à Bagdad des savants, des poètes et des médecins. Ils ont traduit en arabe les livres des savants grecs, comme Aristote. Ils ont fabriqué du papier, appris des Chinois, bien moins cher que le parchemin. Sous mon fils, cette grande bibliothèque est devenue la Maison de la sagesse. Les savants de Bagdad ont fait progresser les mathématiques, l'astronomie et la médecine. C'est par eux que l'Europe a reçu les chiffres que tu utilises : on les appelle les chiffres arabes, mais ils sont venus de l'Inde. J'ai échangé des ambassades avec l'empereur Charlemagne. Je lui ai envoyé des cadeaux, et même un éléphant, nommé Abul-Abbas, qui a fait le voyage jusqu'à Aix-la-Chapelle. Ma cour était si brillante que des conteurs m'ont fait entrer, bien plus tard, dans les histoires des Mille et Une Nuits. [retour | 5]",
+  "texte": "Je m'appelle Haroun al-Rachid. J'ai été calife, c'est-à-dire le chef des musulmans, il y a plus de mille deux cents ans. Je suis de la famille des Abbassides. Mon empire allait de l'Afrique du Nord jusqu'à l'Asie centrale. Ma capitale était Bagdad, une ville toute neuve, construite en cercle au bord du Tigre, sur ordre de mon grand-père. Bagdad était l'une des plus grandes villes du monde. Des caravanes et des bateaux y apportaient la soie de Chine, les épices de l'Inde, l'or d'Afrique. On y payait avec des pièces d'or, les dinars. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Persian_astrolabe.jpg?width=1280 | Un astrolabe, instrument perfectionné par les savants du monde musulman | enchaîné 10] J'ai fait venir à Bagdad des savants, des poètes et des médecins. Ils ont traduit en arabe les livres des savants grecs, comme Aristote. Ils ont fabriqué du papier, appris des Chinois, bien moins cher que le parchemin. Sous mon fils, cette grande bibliothèque est devenue la Maison de la sagesse. Les savants de Bagdad ont fait progresser les mathématiques, l'astronomie et la médecine. C'est par eux que l'Europe a reçu les chiffres que tu utilises : on les appelle les chiffres arabes, mais ils sont venus de l'Inde. J'ai échangé des ambassades avec l'empereur Charlemagne. Je lui ai envoyé des cadeaux, et même un éléphant, nommé Abul-Abbas, qui a fait le voyage jusqu'à Aix-la-Chapelle. Ma cour était si brillante que des conteurs m'ont fait entrer, bien plus tard, dans les histoires des *Mille et Une Nuits*. [retour | 5]",
   "questions": [
    {
     "q": "Quelle était la capitale du calife Haroun al-Rachid ?",
@@ -5068,7 +5068,7 @@ const SAVANTS = [
   "apres": "65-europe16",
   "titre": "Léonard de Vinci, l'homme de la Renaissance",
   "retenir": "Peintre, ingénieur et savant de la Renaissance, il a peint La Joconde et fini sa vie en France, auprès de François Ier.",
-  "texte": "Je m'appelle Léonard. Je suis né en 1452 près du village de Vinci, en Toscane : c'est pourquoi on m'appelle Léonard de Vinci. Adolescent, je suis entré dans l'atelier d'un grand artiste de Florence, Verrocchio. J'y ai appris à peindre, à sculpter, à préparer les couleurs. Florence était alors le cœur de la Renaissance : les artistes redécouvraient l'Antiquité et observaient la nature. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Leonardo_da_Vinci_-_The_Last_Supper_high_res.jpg?width=1280 | La Cène, que j'ai peinte sur un mur du couvent de Milan | enchaîné 10] À Milan, j'ai travaillé pour le duc Ludovic Sforza. J'y ai peint La Cène, le dernier repas du Christ avec ses apôtres, sur le mur d'un réfectoire. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Da_Vinci_Vitruve_Luc_Viatour.jpg?width=1280 | L'Homme de Vitruve, un de mes dessins | enchaîné 10] J'étais curieux de tout. J'ai rempli des milliers de pages de carnets, écrites à l'envers, de droite à gauche : on les lit avec un miroir. J'ai étudié le corps humain, l'eau, le vol des oiseaux. L'Homme de Vitruve montre les proportions idéales du corps. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Leonardo_da_vinci%2C_Drawing_of_a_flying_machine.jpg?width=1280 | Une de mes machines volantes, dessinée dans mes carnets | enchaîné 10] J'ai imaginé des machines volantes, des ponts, des canaux, des machines de guerre. Peu ont été construites, mais elles montrent tout ce que je cherchais. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg?width=1280 | La Joconde, aujourd'hui au musée du Louvre | enchaîné 10] J'ai commencé à Florence le portrait d'une dame, Lisa Gherardini, épouse d'un marchand : c'est La Joconde. Je ne m'en suis jamais séparé et je l'ai retouchée pendant des années. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Amboise_-_Ch%C3%A2teau_du_Clos_Luc%C3%A9_-_001.jpg?width=1280 | Le Clos Lucé, à Amboise, où j'ai passé mes dernières années | enchaîné 10] Le roi de France, François Ier, m'a invité près de son château d'Amboise. J'y ai apporté La Joconde. Je suis mort au Clos Lucé, en 1519. Voilà pourquoi La Joconde est aujourd'hui au Louvre. [retour | 5]",
+  "texte": "Je m'appelle Léonard. Je suis né en 1452 près du village de Vinci, en Toscane : c'est pourquoi on m'appelle Léonard de Vinci. Adolescent, je suis entré dans l'atelier d'un grand artiste de Florence, Verrocchio. J'y ai appris à peindre, à sculpter, à préparer les couleurs. Florence était alors le cœur de la Renaissance : les artistes redécouvraient l'Antiquité et observaient la nature. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Leonardo_da_Vinci_-_The_Last_Supper_high_res.jpg?width=1280 | *La Cène*, que j'ai peinte sur un mur du couvent de Milan | enchaîné 10] À Milan, j'ai travaillé pour le duc Ludovic Sforza. J'y ai peint *La Cène*, le dernier repas du Christ avec ses apôtres, sur le mur d'un réfectoire. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Da_Vinci_Vitruve_Luc_Viatour.jpg?width=1280 | *L'Homme de Vitruve*, un de mes dessins | enchaîné 10] J'étais curieux de tout. J'ai rempli des milliers de pages de carnets, écrites à l'envers, de droite à gauche : on les lit avec un miroir. J'ai étudié le corps humain, l'eau, le vol des oiseaux. *L'Homme de Vitruve* montre les proportions idéales du corps. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Leonardo_da_vinci%2C_Drawing_of_a_flying_machine.jpg?width=1280 | Une de mes machines volantes, dessinée dans mes carnets | enchaîné 10] J'ai imaginé des machines volantes, des ponts, des canaux, des machines de guerre. Peu ont été construites, mais elles montrent tout ce que je cherchais. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg?width=1280 | *La Joconde*, aujourd'hui au musée du Louvre | enchaîné 10] J'ai commencé à Florence le portrait d'une dame, Lisa Gherardini, épouse d'un marchand : c'est *La Joconde*. Je ne m'en suis jamais séparé et je l'ai retouchée pendant des années. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Amboise_-_Ch%C3%A2teau_du_Clos_Luc%C3%A9_-_001.jpg?width=1280 | Le Clos Lucé, à Amboise, où j'ai passé mes dernières années | enchaîné 10] Le roi de France, François Ier, m'a invité près de son château d'Amboise. J'y ai apporté *La Joconde*. Je suis mort au Clos Lucé, en 1519. Voilà pourquoi *La Joconde* est aujourd'hui au Louvre. [retour | 5]",
   "questions": [
    {
     "q": "Quel tableau célèbre Léonard de Vinci a-t-il peint ?",
@@ -5136,7 +5136,7 @@ const SAVANTS = [
   "apres": "43-xviii",
   "titre": "Voltaire, le combat pour la tolérance",
   "retenir": "Philosophe des Lumières, il a combattu l'intolérance religieuse et l'injustice, notamment dans l'affaire Calas.",
-  "texte": "Je m'appelle François-Marie Arouet, mais tout le monde me connaît sous le nom que j'ai choisi : Voltaire. Je suis né à Paris en 1694, sous le règne de Louis XIV. Jeune, j'ai écrit des poèmes qui se moquaient des puissants. On m'a enfermé à la Bastille, sans procès, pendant presque un an. Plus tard, j'ai dû partir en exil en Angleterre. Là-bas, j'ai admiré un pays où l'on pouvait écrire plus librement. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Encyclopedie_frontispice_full.jpg?width=1280 | Le frontispice de l'Encyclopédie de Diderot et d'Alembert | enchaîné 10] J'ai appartenu au mouvement des Lumières. Les philosophes des Lumières voulaient éclairer les hommes par la raison et le savoir, contre l'ignorance et les préjugés. J'ai écrit des articles pour l'Encyclopédie de Diderot et d'Alembert. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau_de_Voltaire_%C3%A0_Ferney_10.JPG?width=1280 | Mon château de Ferney, tout près de la frontière suisse | enchaîné 10] Pour écrire en paix, je me suis installé à Ferney, tout près de la Suisse : si la police du roi venait, je pouvais passer la frontière. J'y ai écrit des milliers de lettres et des contes, comme Candide. [image: https://commons.wikimedia.org/wiki/Special:FilePath/History_print_%27Calas_%27_farewell_to_his_family_%27_BWB_652%2C_BWB_652.tiff?width=1280 | Les adieux de Jean Calas à sa famille, gravure du XVIIIe siècle | enchaîné 10] En 1762, à Toulouse, un marchand protestant, Jean Calas, a été accusé d'avoir tué son fils parce qu'il voulait devenir catholique. Sans preuve, il a été condamné et mis à mort. J'ai mené une campagne pendant trois ans. J'ai écrit le Traité sur la tolérance. En 1765, Calas a été déclaré innocent. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Paris_5e_-_Panth%C3%A9on_-_Statue_de_Voltaire_%28Jean-Antoine_Houdon%29_02.jpg?width=1280 | Ma statue par Houdon, au Panthéon | enchaîné 10] Je suis mort à Paris en 1778. Pendant la Révolution, mes cendres ont été transportées au Panthéon. Mes idées sur la tolérance et la liberté d'expression sont dans la Déclaration des droits de l'homme de 1789. [retour | 5]",
+  "texte": "Je m'appelle François-Marie Arouet, mais tout le monde me connaît sous le nom que j'ai choisi : Voltaire. Je suis né à Paris en 1694, sous le règne de Louis XIV. Jeune, j'ai écrit des poèmes qui se moquaient des puissants. On m'a enfermé à la Bastille, sans procès, pendant presque un an. Plus tard, j'ai dû partir en exil en Angleterre. Là-bas, j'ai admiré un pays où l'on pouvait écrire plus librement. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Encyclopedie_frontispice_full.jpg?width=1280 | Le frontispice de l'*Encyclopédie* de Diderot et d'Alembert | enchaîné 10] J'ai appartenu au mouvement des Lumières. Les philosophes des Lumières voulaient éclairer les hommes par la raison et le savoir, contre l'ignorance et les préjugés. J'ai écrit des articles pour l'*Encyclopédie* de Diderot et d'Alembert. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau_de_Voltaire_%C3%A0_Ferney_10.JPG?width=1280 | Mon château de Ferney, tout près de la frontière suisse | enchaîné 10] Pour écrire en paix, je me suis installé à Ferney, tout près de la Suisse : si la police du roi venait, je pouvais passer la frontière. J'y ai écrit des milliers de lettres et des contes, comme *Candide*. [image: https://commons.wikimedia.org/wiki/Special:FilePath/History_print_%27Calas_%27_farewell_to_his_family_%27_BWB_652%2C_BWB_652.tiff?width=1280 | Les adieux de Jean Calas à sa famille, gravure du XVIIIe siècle | enchaîné 10] En 1762, à Toulouse, un marchand protestant, Jean Calas, a été accusé d'avoir tué son fils parce qu'il voulait devenir catholique. Sans preuve, il a été condamné et mis à mort. J'ai mené une campagne pendant trois ans. J'ai écrit le *Traité sur la tolérance*. En 1765, Calas a été déclaré innocent. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Paris_5e_-_Panth%C3%A9on_-_Statue_de_Voltaire_%28Jean-Antoine_Houdon%29_02.jpg?width=1280 | Ma statue par Houdon, au Panthéon | enchaîné 10] Je suis mort à Paris en 1778. Pendant la Révolution, mes cendres ont été transportées au Panthéon. Mes idées sur la tolérance et la liberté d'expression sont dans la Déclaration des droits de l'homme de 1789. [retour | 5]",
   "questions": [
    {
     "q": "À quel mouvement d'idées Voltaire appartenait-il ?",
@@ -5340,7 +5340,7 @@ const SAVANTS = [
   "apres": "43-france19",
   "titre": "Jean Jaurès, la justice sociale et la paix",
   "retenir": "Député socialiste, il a défendu les ouvriers, la laïcité et la paix ; il a été assassiné le 31 juillet 1914.",
-  "texte": "Je m'appelle Jean Jaurès. Je suis né à Castres, dans le Tarn, en 1859. J'ai été professeur de philosophie, puis député, sous la Troisième République. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Carmaux_Tarn.JPG?width=1280 | Carmaux, la ville des mineurs du Tarn | enchaîné 10] En 1892, les mineurs de Carmaux, dans le Tarn, ont fait grève : leur patron avait renvoyé l'un d'eux, élu maire. Je les ai soutenus. Ils m'ont élu député. Je suis devenu socialiste : je voulais que les ouvriers vivent mieux et aient plus de droits. J'ai défendu le capitaine Dreyfus, un officier juif condamné à tort pour trahison. J'ai aussi défendu la loi de 1905, qui sépare les Églises et l'État : la République n'a plus de religion officielle et chacun croit ce qu'il veut. En 1904, j'ai fondé un journal, L'Humanité. En 1905, j'ai aidé à réunir les socialistes dans un seul parti. Je voyais monter la guerre en Europe. Je pensais que les ouvriers de tous les pays devaient s'unir pour l'empêcher. Certains m'accusaient de trahir la France. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Caf%C3%A9_du_Croissant_plaque.jpg?width=1280 | La plaque du café du Croissant, à Paris | enchaîné 10] Le 31 juillet 1914, je dînais au café du Croissant, à Paris. Un jeune homme qui voulait la guerre m'a tué d'un coup de revolver. Trois jours plus tard, l'Allemagne déclarait la guerre à la France. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Paris%2C_Panth%C3%A9on_--_2014_--_1667.jpg?width=1280 | Le Panthéon, où je repose depuis 1924 | enchaîné 10] En 1924, mes cendres ont été transportées au Panthéon. Des milliers de rues et d'écoles portent mon nom. [retour | 5]",
+  "texte": "Je m'appelle Jean Jaurès. Je suis né à Castres, dans le Tarn, en 1859. J'ai été professeur de philosophie, puis député, sous la Troisième République. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Carmaux_Tarn.JPG?width=1280 | Carmaux, la ville des mineurs du Tarn | enchaîné 10] En 1892, les mineurs de Carmaux, dans le Tarn, ont fait grève : leur patron avait renvoyé l'un d'eux, élu maire. Je les ai soutenus. Ils m'ont élu député. Je suis devenu socialiste : je voulais que les ouvriers vivent mieux et aient plus de droits. J'ai défendu le capitaine Dreyfus, un officier juif condamné à tort pour trahison. J'ai aussi défendu la loi de 1905, qui sépare les Églises et l'État : la République n'a plus de religion officielle et chacun croit ce qu'il veut. En 1904, j'ai fondé un journal, *L'Humanité*. En 1905, j'ai aidé à réunir les socialistes dans un seul parti. Je voyais monter la guerre en Europe. Je pensais que les ouvriers de tous les pays devaient s'unir pour l'empêcher. Certains m'accusaient de trahir la France. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Caf%C3%A9_du_Croissant_plaque.jpg?width=1280 | La plaque du café du Croissant, à Paris | enchaîné 10] Le 31 juillet 1914, je dînais au café du Croissant, à Paris. Un jeune homme qui voulait la guerre m'a tué d'un coup de revolver. Trois jours plus tard, l'Allemagne déclarait la guerre à la France. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Paris%2C_Panth%C3%A9on_--_2014_--_1667.jpg?width=1280 | Le Panthéon, où je repose depuis 1924 | enchaîné 10] En 1924, mes cendres ont été transportées au Panthéon. Des milliers de rues et d'écoles portent mon nom. [retour | 5]",
   "questions": [
    {
     "q": "Quel journal Jean Jaurès a-t-il fondé en 1904 ?",
@@ -5828,7 +5828,7 @@ SAVANTS.push(...[
    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Harvesters.jpg?width=1280",
    "leg": "Les Moissonneurs, Pieter Bruegel l'Ancien, 1565, Metropolitan Museum of Art, New York"
   },
-  "texte": "Tu viens de découvrir les traces du passé. Un tableau ancien est l'une de ces traces : il nous montre comment vivaient les gens, il y a très longtemps. Voici Les Moissonneurs, peint en 1565 par Pieter Bruegel l'Ancien, un peintre des Flandres. Il est conservé aujourd'hui à New York, au Metropolitan Museum. C'est l'été. Le blé est mûr et doré. À gauche, des paysans le coupent avec une grande faux. D'autres attachent les tiges en gerbes. Au premier plan, sous un poirier, des moissonneurs font une pause. Ils mangent du pain, de la bouillie et des poires. L'un d'eux fait la sieste, allongé dans l'herbe. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Pieter_Bruegel_the_Elder_-_Hunters_in_the_Snow_%28Winter%29_-_Google_Art_Project.jpg?width=1280 | Les Chasseurs dans la neige, du même Bruegel : un autre moment de l'année, l'hiver | 5] Bruegel a peint une série de tableaux sur les moments de l'année. Dans un autre, les chasseurs rentrent au village, dans la neige de l'hiver. Ces tableaux sont précieux : ils nous apprennent quels outils utilisaient les paysans, ce qu'ils mangeaient, comment ils s'habillaient. Dans l'exercice suivant, tu vas remonter beaucoup plus loin encore : jusqu'à la Préhistoire, au temps des premiers agriculteurs. [retour | 5]",
+  "texte": "Tu viens de découvrir les traces du passé. Un tableau ancien est l'une de ces traces : il nous montre comment vivaient les gens, il y a très longtemps. Voici *Les Moissonneurs*, peint en 1565 par Pieter Bruegel l'Ancien, un peintre des Flandres. Il est conservé aujourd'hui à New York, au Metropolitan Museum. C'est l'été. Le blé est mûr et doré. À gauche, des paysans le coupent avec une grande faux. D'autres attachent les tiges en gerbes. Au premier plan, sous un poirier, des moissonneurs font une pause. Ils mangent du pain, de la bouillie et des poires. L'un d'eux fait la sieste, allongé dans l'herbe. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Pieter_Bruegel_the_Elder_-_Hunters_in_the_Snow_%28Winter%29_-_Google_Art_Project.jpg?width=1280 | Les Chasseurs dans la neige, du même Bruegel : un autre moment de l'année, l'hiver | 5] Bruegel a peint une série de tableaux sur les moments de l'année. Dans un autre, les chasseurs rentrent au village, dans la neige de l'hiver. Ces tableaux sont précieux : ils nous apprennent quels outils utilisaient les paysans, ce qu'ils mangeaient, comment ils s'habillaient. Dans l'exercice suivant, tu vas remonter beaucoup plus loin encore : jusqu'à la Préhistoire, au temps des premiers agriculteurs. [retour | 5]",
   "questions": [
    {
     "q": "Quelle saison montre le tableau Les Moissonneurs ?",
@@ -5870,7 +5870,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Pieter BRUEGEL L'ANCIEN",
+  "artiste": "Pieter Bruegel l'Ancien"
  },
  {
   "niveau": "CE1 – CE2",
@@ -5888,7 +5890,7 @@ SAVANTS.push(...[
    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Claude_Monet_-_The_Rue_Montorgueil_in_Paris._Celebration_of_June_30%2C_1878_-_Google_Art_Project.jpg?width=1280",
    "leg": "La rue Montorgueil à Paris. Célébration du 30 juin 1878, Claude Monet, 1878, Musée d'Orsay, Paris"
   },
-  "texte": "Tu viens de revoir les symboles de la République. Le plus connu de tous est le drapeau bleu, blanc, rouge. Voici un tableau du peintre Claude Monet. Il s'appelle La rue Montorgueil à Paris, fête du trente juin 1878. Il est conservé au musée d'Orsay, à Paris. Ce jour-là, Paris faisait la fête pour l'Exposition universelle. Les habitants ont accroché des drapeaux tricolores à toutes les fenêtres. Regarde bien : Monet n'a pas peint chaque drapeau en détail. Il a posé des petites touches de bleu, de blanc et de rouge, très vite. De loin, on croit voir les drapeaux flotter dans le vent. En bas, la foule remplit la rue. On ne voit pas les visages : Monet voulait montrer le mouvement et la joie de la fête. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_France.svg?width=1280 | Le drapeau tricolore, symbole de la République française | 5] Aujourd'hui encore, on accroche des drapeaux pour la fête nationale, le quatorze juillet. Dans l'exercice suivant, tu vas parler des droits des enfants et de la vie en société. [retour | 5]",
+  "texte": "Tu viens de revoir les symboles de la République. Le plus connu de tous est le drapeau bleu, blanc, rouge. Voici un tableau du peintre Claude Monet. Il s'appelle *La rue Montorgueil à Paris, fête du trente juin 1878*. Il est conservé au musée d'Orsay, à Paris. Ce jour-là, Paris faisait la fête pour l'Exposition universelle. Les habitants ont accroché des drapeaux tricolores à toutes les fenêtres. Regarde bien : Monet n'a pas peint chaque drapeau en détail. Il a posé des petites touches de bleu, de blanc et de rouge, très vite. De loin, on croit voir les drapeaux flotter dans le vent. En bas, la foule remplit la rue. On ne voit pas les visages : Monet voulait montrer le mouvement et la joie de la fête. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_France.svg?width=1280 | Le drapeau tricolore, symbole de la République française | 5] Aujourd'hui encore, on accroche des drapeaux pour la fête nationale, le quatorze juillet. Dans l'exercice suivant, tu vas parler des droits des enfants et de la vie en société. [retour | 5]",
   "questions": [
    {
     "q": "Quelles couleurs voit-on partout dans La rue Montorgueil ?",
@@ -5930,7 +5932,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Claude MONET",
+  "artiste": "Claude Monet"
  },
  {
   "niveau": "CE1 – CE2",
@@ -5990,7 +5994,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Paul CÉZANNE",
+  "artiste": "Paul Cézanne"
  },
  {
   "niveau": "CE1 – CE2",
@@ -6008,7 +6014,7 @@ SAVANTS.push(...[
    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Johannes_Vermeer_-_De_melkmeid.jpg?width=1280",
    "leg": "La Laitière, Johannes Vermeer, 1660, Rijksmuseum, Amsterdam"
   },
-  "texte": "Tu viens de voir comment on travaille aujourd'hui en France. Voici un travail d'autrefois. Ce tableau s'appelle La Laitière. Il a été peint vers 1660 par Johannes Vermeer, un peintre de la ville de Delft, aux Pays-Bas. Il est conservé au Rijksmuseum, à Amsterdam. Une servante verse doucement du lait d'une cruche dans un plat de terre. Avec ce lait et le pain posé sur la table, elle prépare une bouillie. Regarde la lumière : elle entre par la fenêtre, à gauche, et fait briller le pain, la cruche et le tablier bleu. Vermeer aimait peindre les gens au travail, dans le calme de leur maison : une servante, une dentellière, un savant. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Johannes_Vermeer_-_View_of_Delft_-_92_-_Mauritshuis.jpg?width=1280 | Vue de Delft, la ville de Vermeer, peinte par lui-même | 5] Voici sa ville, Delft, au bord de l'eau. Autrefois, beaucoup de travaux se faisaient à la main, à la maison ou dans de petits ateliers. Dans l'exercice suivant, tu vas t'entraîner sur les cartes muettes. [retour | 5]",
+  "texte": "Tu viens de voir comment on travaille aujourd'hui en France. Voici un travail d'autrefois. Ce tableau s'appelle *La Laitière*. Il a été peint vers 1660 par Johannes Vermeer, un peintre de la ville de Delft, aux Pays-Bas. Il est conservé au Rijksmuseum, à Amsterdam. Une servante verse doucement du lait d'une cruche dans un plat de terre. Avec ce lait et le pain posé sur la table, elle prépare une bouillie. Regarde la lumière : elle entre par la fenêtre, à gauche, et fait briller le pain, la cruche et le tablier bleu. Vermeer aimait peindre les gens au travail, dans le calme de leur maison : une servante, une dentellière, un savant. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Johannes_Vermeer_-_View_of_Delft_-_92_-_Mauritshuis.jpg?width=1280 | Vue de Delft, la ville de Vermeer, peinte par lui-même | 5] Voici sa ville, Delft, au bord de l'eau. Autrefois, beaucoup de travaux se faisaient à la main, à la maison ou dans de petits ateliers. Dans l'exercice suivant, tu vas t'entraîner sur les cartes muettes. [retour | 5]",
   "questions": [
    {
     "q": "Que fait la servante du tableau La Laitière ?",
@@ -6050,7 +6056,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Johannes VERMEER",
+  "artiste": "Johannes Vermeer"
  },
  {
   "niveau": "CM1 – CM2",
@@ -6110,7 +6118,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Auguste RODIN",
+  "artiste": "Auguste Rodin"
  },
  {
   "niveau": "CM1 – CM2",
@@ -6170,7 +6180,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Charles LE BRUN",
+  "artiste": "Charles Le Brun"
  },
  {
   "niveau": "CM1 – CM2",
@@ -6230,7 +6242,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Jacques-Louis DAVID",
+  "artiste": "Jacques-Louis David"
  },
  {
   "niveau": "CM1 – CM2",
@@ -6290,7 +6304,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Jacques-Louis DAVID",
+  "artiste": "Jacques-Louis David"
  },
  {
   "niveau": "CM1 – CM2",
@@ -6308,7 +6324,7 @@ SAVANTS.push(...[
    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Statue-de-la-liberte-new-york.jpg?width=1280",
    "leg": "La Liberté éclairant le monde., Auguste Bartholdi, 1886, Liberty Island, New York"
   },
-  "texte": "Tu viens de voir ce que veut dire vivre en République. La devise de la France commence par un mot : Liberté. Voici l'une des statues les plus célèbres du monde : la statue de la Liberté, à New York. Son vrai nom est La Liberté éclairant le monde. Elle a été imaginée par un sculpteur français, Auguste Bartholdi. C'est un cadeau de la France aux États-Unis, pour fêter leur amitié et leur amour commun de la liberté. Elle est immense : quarante-six mètres de haut, sans son socle. Pour la faire tenir debout, l'ingénieur Gustave Eiffel, celui de la tour Eiffel, a construit à l'intérieur un squelette de fer. Dans sa main droite, elle lève une torche : la lumière de la liberté. Dans sa main gauche, elle tient une tablette où est écrite la date de l'indépendance américaine. À ses pieds, une chaîne brisée. [image: https://commons.wikimedia.org/wiki/Special:FilePath/LionBelfort.jpg?width=1280 | Le Lion de Belfort, une autre œuvre géante de Bartholdi | 5] Bartholdi a aussi sculpté le Lion de Belfort, taillé dans la falaise, en souvenir de la ville qui a résisté pendant la guerre de 1870. Dans l'exercice suivant, tu vas apprendre à vivre dans une société démocratique. [retour | 5]",
+  "texte": "Tu viens de voir ce que veut dire vivre en République. La devise de la France commence par un mot : Liberté. Voici l'une des statues les plus célèbres du monde : la statue de la Liberté, à New York. Son vrai nom est *La Liberté éclairant le monde*. Elle a été imaginée par un sculpteur français, Auguste Bartholdi. C'est un cadeau de la France aux États-Unis, pour fêter leur amitié et leur amour commun de la liberté. Elle est immense : quarante-six mètres de haut, sans son socle. Pour la faire tenir debout, l'ingénieur Gustave Eiffel, celui de la tour Eiffel, a construit à l'intérieur un squelette de fer. Dans sa main droite, elle lève une torche : la lumière de la liberté. Dans sa main gauche, elle tient une tablette où est écrite la date de l'indépendance américaine. À ses pieds, une chaîne brisée. [image: https://commons.wikimedia.org/wiki/Special:FilePath/LionBelfort.jpg?width=1280 | Le Lion de Belfort, une autre œuvre géante de Bartholdi | 5] Bartholdi a aussi sculpté le *Lion de Belfort*, taillé dans la falaise, en souvenir de la ville qui a résisté pendant la guerre de 1870. Dans l'exercice suivant, tu vas apprendre à vivre dans une société démocratique. [retour | 5]",
   "questions": [
    {
     "q": "Quel sculpteur a imaginé la statue de la Liberté ?",
@@ -6350,7 +6366,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Auguste BARTHOLDI",
+  "artiste": "Auguste Bartholdi"
  },
  {
   "niveau": "CM1 – CM2",
@@ -6410,7 +6428,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Gian Lorenzo BERNINI",
+  "artiste": "le Bernin"
  },
  {
   "niveau": "6e – 5e",
@@ -6428,7 +6448,7 @@ SAVANTS.push(...[
    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Raphael_School_of_Athens.jpg?width=1280",
    "leg": "L'École d'Athènes, Raphaël, 1509 – 1511, Chambre de la Signature, Vatican"
   },
-  "texte": "Tu viens d'étudier le monde grec. Les Grecs nous ont laissé des savants et des philosophes, des gens qui cherchaient à comprendre le monde. Près de deux mille ans plus tard, à Rome, le pape demande au jeune peintre Raphaël de décorer les murs de ses appartements, au Vatican. Entre 1509 et 1511, Raphaël peint cette fresque : L'École d'Athènes. Une fresque est une peinture faite directement sur un mur, quand l'enduit est encore frais. Au centre, sous les grandes voûtes, deux hommes marchent vers nous. À gauche, Platon, avec une barbe blanche, montre le ciel du doigt : pour lui, la vérité est dans les idées. À droite, son élève Aristote tend la main vers la terre : pour lui, il faut observer le monde réel. Tout autour, on reconnaît d'autres savants grecs. En bas à droite, Euclide, penché, trace une figure de géométrie avec un compas. Sur les marches, le philosophe Diogène est allongé, tout seul. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Rembrandt_-_Aristotle_with_a_Bust_of_Homer_-_WGA19232.jpg?width=1280 | Aristote contemplant le buste d'Homère, de Rembrandt | 5] Bien plus tard, le peintre hollandais Rembrandt a imaginé Aristote, la main posée sur le buste du poète Homère. Les Grecs ont inspiré les artistes de toutes les époques. Dans l'exercice suivant, tu vas quitter les Grecs pour découvrir les mondes celtes. [retour | 5]",
+  "texte": "Tu viens d'étudier le monde grec. Les Grecs nous ont laissé des savants et des philosophes, des gens qui cherchaient à comprendre le monde. Près de deux mille ans plus tard, à Rome, le pape demande au jeune peintre Raphaël de décorer les murs de ses appartements, au Vatican. Entre 1509 et 1511, Raphaël peint cette fresque : *L'École d'Athènes*. Une fresque est une peinture faite directement sur un mur, quand l'enduit est encore frais. Au centre, sous les grandes voûtes, deux hommes marchent vers nous. À gauche, Platon, avec une barbe blanche, montre le ciel du doigt : pour lui, la vérité est dans les idées. À droite, son élève Aristote tend la main vers la terre : pour lui, il faut observer le monde réel. Tout autour, on reconnaît d'autres savants grecs. En bas à droite, Euclide, penché, trace une figure de géométrie avec un compas. Sur les marches, le philosophe Diogène est allongé, tout seul. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Rembrandt_-_Aristotle_with_a_Bust_of_Homer_-_WGA19232.jpg?width=1280 | Aristote contemplant le buste d'Homère, de Rembrandt | 5] Bien plus tard, le peintre hollandais Rembrandt a imaginé Aristote, la main posée sur le buste du poète Homère. Les Grecs ont inspiré les artistes de toutes les époques. Dans l'exercice suivant, tu vas quitter les Grecs pour découvrir les mondes celtes. [retour | 5]",
   "questions": [
    {
     "q": "Quel peintre a réalisé L'École d'Athènes ?",
@@ -6470,7 +6490,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Raphaël SANZIO",
+  "artiste": "Raphaël"
  },
  {
   "niveau": "6e – 5e",
@@ -6530,7 +6552,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Auguste BARTHOLDI",
+  "artiste": "Auguste Bartholdi"
  },
  {
   "niveau": "6e – 5e",
@@ -6590,7 +6614,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Jan van EYCK",
+  "artiste": "Jan van Eyck"
  },
  {
   "niveau": "6e – 5e",
@@ -6650,7 +6676,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Hans HOLBEIN le JEUNE",
+  "artiste": "Hans Holbein le Jeune"
  },
  {
   "niveau": "6e – 5e",
@@ -6668,7 +6696,7 @@ SAVANTS.push(...[
    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/La_Mer_orageuse_-_Gustave_Courbet.jpg?width=1280",
    "leg": "La Vague, Gustave Courbet, 1870, Musée d'Orsay, Paris"
   },
-  "texte": "Tu viens d'étudier les espaces exposés aux risques : les tempêtes, les inondations, les tremblements de terre. Voici la mer en colère, peinte par Gustave Courbet en 1870. Le tableau s'appelle La Vague. Il est au musée d'Orsay, à Paris. Courbet était sur la côte normande, à Étretat. Il a peint de nombreuses vagues, au moment exact où elles se dressent, juste avant de s'écraser. Regarde : la vague est lourde, verte et grise, couronnée d'écume blanche. Le ciel est sombre. Sur la plage, deux barques sont tirées sur le sable, à l'abri. Courbet a posé la peinture en couches épaisses, parfois avec un couteau. On sent presque le poids de l'eau et la force du vent. Les habitants du littoral connaissent bien ces tempêtes. Aujourd'hui, on construit des digues et l'on surveille la météo pour se protéger des submersions. Dans l'exercice suivant, tu vas étudier la question démographique : comment la population du monde augmente.",
+  "texte": "Tu viens d'étudier les espaces exposés aux risques : les tempêtes, les inondations, les tremblements de terre. Voici la mer en colère, peinte par Gustave Courbet en 1870. Le tableau s'appelle *La Vague*. Il est au musée d'Orsay, à Paris. Courbet était sur la côte normande, à Étretat. Il a peint de nombreuses vagues, au moment exact où elles se dressent, juste avant de s'écraser. Regarde : la vague est lourde, verte et grise, couronnée d'écume blanche. Le ciel est sombre. Sur la plage, deux barques sont tirées sur le sable, à l'abri. Courbet a posé la peinture en couches épaisses, parfois avec un couteau. On sent presque le poids de l'eau et la force du vent. Les habitants du littoral connaissent bien ces tempêtes. Aujourd'hui, on construit des digues et l'on surveille la météo pour se protéger des submersions. Dans l'exercice suivant, tu vas étudier la question démographique : comment la population du monde augmente.",
   "questions": [
    {
     "q": "Qui a peint La Vague ?",
@@ -6710,7 +6738,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Gustave COURBET",
+  "artiste": "Gustave Courbet"
  },
  {
   "niveau": "4e – 3e",
@@ -6770,7 +6800,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Eugène DELACROIX",
+  "artiste": "Eugène Delacroix"
  },
  {
   "niveau": "4e – 3e",
@@ -6788,7 +6820,7 @@ SAVANTS.push(...[
    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Turner_-_Rain%2C_Steam_and_Speed_-_National_Gallery_file.jpg?width=1280",
    "leg": "Pluie, vapeur et vitesse – Le Great Western Railway, William Turner, 1844, National Gallery, Londres"
   },
-  "texte": "Tu viens d'étudier l'Europe et le monde au dix-neuvième siècle, le siècle de la révolution industrielle. Une invention change tout : le chemin de fer. Pour la première fois, les hommes vont plus vite qu'un cheval au galop. En 1844, le peintre anglais William Turner peint un train de la Great Western Railway, qui traverse la Tamise sur un pont, près de Londres. Le tableau s'appelle Pluie, vapeur et vitesse. Il est à la National Gallery. On distingue à peine la locomotive noire, qui fonce vers nous. Tout le reste se fond dans la pluie, la brume et la vapeur, dans des couleurs dorées. Regarde bien devant le train, sur la voie : un petit lièvre court. Va-t-il échapper à la machine ? Turner oppose la vitesse de la nature à celle, nouvelle, de l'industrie. À gauche, sur la rivière, une petite barque glisse lentement : c'est l'ancien monde, qui laisse place au nouveau. Dans l'exercice suivant, tu vas étudier la société, la culture et la politique en France au dix-neuvième siècle.",
+  "texte": "Tu viens d'étudier l'Europe et le monde au dix-neuvième siècle, le siècle de la révolution industrielle. Une invention change tout : le chemin de fer. Pour la première fois, les hommes vont plus vite qu'un cheval au galop. En 1844, le peintre anglais William Turner peint un train de la Great Western Railway, qui traverse la Tamise sur un pont, près de Londres. Le tableau s'appelle *Pluie, vapeur et vitesse*. Il est à la National Gallery. On distingue à peine la locomotive noire, qui fonce vers nous. Tout le reste se fond dans la pluie, la brume et la vapeur, dans des couleurs dorées. Regarde bien devant le train, sur la voie : un petit lièvre court. Va-t-il échapper à la machine ? Turner oppose la vitesse de la nature à celle, nouvelle, de l'industrie. À gauche, sur la rivière, une petite barque glisse lentement : c'est l'ancien monde, qui laisse place au nouveau. Dans l'exercice suivant, tu vas étudier la société, la culture et la politique en France au dix-neuvième siècle.",
   "questions": [
    {
     "q": "Quelle machine fonce sur le pont dans le tableau de Turner ?",
@@ -6830,7 +6862,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Joseph Mallord William TURNER",
+  "artiste": "William Turner"
  },
  {
   "niveau": "4e – 3e",
@@ -6890,7 +6924,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Ernst Ludwig KIRCHNER",
+  "artiste": "Ernst Ludwig Kirchner"
  },
  {
   "niveau": "4e – 3e",
@@ -6908,7 +6944,7 @@ SAVANTS.push(...[
    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Fernand_L%C3%A9ger%2C_1919%2C_The_City_%28La_Ville%29%2C_oil_on_canvas%2C_231.1_x_298.4_cm%2C_Philadelphia_Museum_of_Art.jpg?width=1280",
    "leg": "La Ville, Fernand Léger, 1919, Museum of Art, Philadelphie"
   },
-  "texte": "Tu viens d'étudier l'urbanisation du monde : aujourd'hui, plus de la moitié des êtres humains vivent en ville. Au début du vingtième siècle, les grandes villes changent très vite : immeubles, usines, affiches, tramways, lumière électrique. En 1919, le peintre Fernand Léger peint ce grand tableau : La Ville. Il est conservé au musée d'art de Philadelphie, aux États-Unis. Léger ne peint pas une rue en particulier. Il découpe la ville en morceaux : des poutres de métal, des escaliers, des lettres d'affiches, des fumées, des silhouettes de robots qui montent les marches. Les couleurs sont pures et vives, comme sur les panneaux publicitaires. Tout semble bouger, se croiser, faire du bruit. C'est le rythme de la ville moderne. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Robert_delaunay%2C_tour_eiffel%2C_1926.jpg?width=1280 | La tour Eiffel, peinte par Robert Delaunay | 5] À la même époque, son ami Robert Delaunay peignait la tour Eiffel, symbole de Paris et de la modernité. Dans l'exercice suivant, tu vas étudier les mobilités humaines à travers le monde. [retour | 5]",
+  "texte": "Tu viens d'étudier l'urbanisation du monde : aujourd'hui, plus de la moitié des êtres humains vivent en ville. Au début du vingtième siècle, les grandes villes changent très vite : immeubles, usines, affiches, tramways, lumière électrique. En 1919, le peintre Fernand Léger peint ce grand tableau : *La Ville*. Il est conservé au musée d'art de Philadelphie, aux États-Unis. Léger ne peint pas une rue en particulier. Il découpe la ville en morceaux : des poutres de métal, des escaliers, des lettres d'affiches, des fumées, des silhouettes de robots qui montent les marches. Les couleurs sont pures et vives, comme sur les panneaux publicitaires. Tout semble bouger, se croiser, faire du bruit. C'est le rythme de la ville moderne. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Robert_delaunay%2C_tour_eiffel%2C_1926.jpg?width=1280 | La tour Eiffel, peinte par Robert Delaunay | 5] À la même époque, son ami Robert Delaunay peignait la tour Eiffel, symbole de Paris et de la modernité. Dans l'exercice suivant, tu vas étudier les mobilités humaines à travers le monde. [retour | 5]",
   "questions": [
    {
     "q": "Qui a peint La Ville en 1919 ?",
@@ -6950,7 +6986,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Fernand LÉGER",
+  "artiste": "Fernand Léger"
  },
  {
   "niveau": "4e – 3e",
@@ -7010,7 +7048,9 @@ SAVANTS.push(...[
   "cours": [
    0,
    1
-  ]
+  ],
+  "mnemart": "Claude MONET",
+  "artiste": "Claude Monet"
  }
 ]);
 /* ============================================================
@@ -7659,7 +7699,7 @@ SAVANTS.push(...[
    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Les_Tr%C3%A8s_Riches_Heures_du_duc_de_Berry_juin.jpg?width=1280",
    "leg": "Les foins au mois de juin, dans les Très Riches Heures du duc de Berry (quinzième siècle)"
   },
-  "texte": "Tu viens de découvrir la vie quotidienne au Moyen Âge. La plupart des gens étaient alors des paysans, qui travaillaient au rythme des saisons. Voici le mois de juin, peint il y a près de six cents ans dans un livre précieux, les Très Riches Heures du duc de Berry. Des paysans fauchent l'herbe avec de grandes faux, et des paysannes la ratissent pour faire le foin. Derrière, le palais royal de Paris. Aujourd'hui encore, certains travaux demandent beaucoup de bras pendant quelques semaines : cueillir les fraises au printemps, les cerises en été, ramasser le raisin pendant les vendanges en automne. Les agriculteurs embauchent alors des ouvriers saisonniers. Ce sont souvent des étudiants, ou des travailleurs qui suivent les récoltes d'une région à l'autre. C'est un travail fatigant, souvent courbé et en plein soleil, mais il permet de découvrir la vie des champs.",
+  "texte": "Tu viens de découvrir la vie quotidienne au Moyen Âge. La plupart des gens étaient alors des paysans, qui travaillaient au rythme des saisons. Voici le mois de juin, peint il y a près de six cents ans dans un livre précieux, les *Très Riches Heures du duc de Berry*. Des paysans fauchent l'herbe avec de grandes faux, et des paysannes la ratissent pour faire le foin. Derrière, le palais royal de Paris. Aujourd'hui encore, certains travaux demandent beaucoup de bras pendant quelques semaines : cueillir les fraises au printemps, les cerises en été, ramasser le raisin pendant les vendanges en automne. Les agriculteurs embauchent alors des ouvriers saisonniers. Ce sont souvent des étudiants, ou des travailleurs qui suivent les récoltes d'une région à l'autre. C'est un travail fatigant, souvent courbé et en plein soleil, mais il permet de découvrir la vie des champs.",
   "questions": [
    {
     "q": "Que veut dire saisonnier ?",
@@ -8164,7 +8204,7 @@ SAVANTS.push(...[
    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Discobolus_in_National_Roman_Museum_Palazzo_Massimo_alle_Terme.JPG?width=1280",
    "leg": "Le Discobole, copie romaine d'une statue grecque de Myron, musée national romain"
   },
-  "texte": "Tu viens d'étudier le monde grec. Les Grecs nous ont laissé une fête du sport que le monde entier célèbre encore : les Jeux olympiques. Les premiers Jeux ont eu lieu à Olympie, en Grèce, il y a plus de deux mille sept cents ans, en l'honneur du dieu Zeus. Tous les quatre ans, les cités grecques arrêtaient leurs guerres pour y envoyer leurs athlètes : c'était la trêve olympique. On y courait, on luttait, on lançait le javelot et le disque. Voici le Discobole, la statue d'un lanceur de disque, au moment où il va tourner sur lui-même. Le vainqueur ne gagnait pas de médaille, mais une couronne d'olivier. Les Jeux ont disparu pendant quinze siècles. En 1896, un Français, Pierre de Coubertin, les a fait renaître à Athènes. Aujourd'hui, les Jeux réunissent plus de deux cents pays. Paris les a accueillis en 1900, en 1924, et en 2024.",
+  "texte": "Tu viens d'étudier le monde grec. Les Grecs nous ont laissé une fête du sport que le monde entier célèbre encore : les Jeux olympiques. Les premiers Jeux ont eu lieu à Olympie, en Grèce, il y a plus de deux mille sept cents ans, en l'honneur du dieu Zeus. Tous les quatre ans, les cités grecques arrêtaient leurs guerres pour y envoyer leurs athlètes : c'était la trêve olympique. On y courait, on luttait, on lançait le javelot et le disque. Voici le *Discobole*, la statue d'un lanceur de disque, au moment où il va tourner sur lui-même. Le vainqueur ne gagnait pas de médaille, mais une couronne d'olivier. Les Jeux ont disparu pendant quinze siècles. En 1896, un Français, Pierre de Coubertin, les a fait renaître à Athènes. Aujourd'hui, les Jeux réunissent plus de deux cents pays. Paris les a accueillis en 1900, en 1924, et en 2024.",
   "questions": [
    {
     "q": "Où sont nés les Jeux olympiques ?",

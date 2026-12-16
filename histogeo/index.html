@@ -6,7 +6,7 @@
     <meta name="description" content="Jeux gratuits pour mémoriser l'histoire, la géographie et l'enseignement moral et civique, du CE1 à la 3e : documents, cartes muettes, frise chronologique." />
     <title>MNEMOHISTOGEO — L'histoire et la géographie à travers la mémoire</title>
     <meta name="theme-color" content="#9c7a4a" />
-    <!-- MNEMOHISTOGEO v19 : même ossature que MNEMOHISTOGEO et MNEMOGRAM (bandeau, ambiances, comptes, scores, bilan) -->
+    <!-- MNEMOHISTOGEO v20 : même ossature que MNEMOHISTOGEO et MNEMOGRAM (bandeau, ambiances, comptes, scores, bilan) -->
     <!-- v8 : installation comme une application (même méthode que Mnemart) : icône sur l'écran d'accueil,
          ouverture en plein écran sans la barre du navigateur. -->
     <link rel="manifest" href="manifest.json" />
@@ -15,7 +15,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="MNEMOHISTOGEO" />
-    <link rel="stylesheet" href="style.css?v=19" />
+    <link rel="stylesheet" href="style.css?v=20" />
     <!-- Comptes : même service Firebase que Mnemart (connexion par e-mail), chargé en « defer » comme dans Mnemart -->
     <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
     <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -35,7 +35,7 @@
     <div class="topbar-banner" id="global-topbar">
       <div class="topbar-zone topbar-zone-left"><a class="mnemo-portail" href="../" title="Revenir au portail Mneméducation" aria-label="Revenir au portail Mneméducation"><img src="../icons/icon-192.png" alt="" /><span>Mneméducation</span></a></div>
       <div class="topbar-zone topbar-zone-center">
-        <!-- v19 : flèche de retour à la page précédente -->
+        <!-- v20 : flèche de retour à la page précédente -->
         <button type="button" id="global-back-button" class="global-topbar-button" aria-label="Revenir à la page précédente" title="Revenir à la page précédente">←</button>
         <button type="button" id="global-home-button" class="global-topbar-button" aria-label="Retour à l'accueil" title="Retour à l'accueil">🏠</button>
         <!-- Barres de volume de la voix de synthèse (5 niveaux, comme dans Mnemart) : la voix lit
@@ -74,7 +74,7 @@
       <label><input type="radio" name="ambiance" value="" /><span>Salon Renoir</span></label>
       <label><input type="radio" name="ambiance" value="bauhaus" /><span>Bauhaus</span></label>
       <label><input type="radio" name="ambiance" value="space" /><span>Space Age</span></label>
-      <!-- v19 : droitier ou gaucher : de quel côté se met la marge (consigne, réponses, sorciers) ; aussi dans Mon compte -->
+      <!-- v20 : droitier ou gaucher : de quel côté se met la marge (consigne, réponses, sorciers) ; aussi dans Mon compte -->
       <p class="ambiance-title lateralite-titre">Disposition</p>
       <label><input type="radio" name="lateralite" value="droite" checked /><span>Marge à droite (droitier)</span></label>
       <label><input type="radio" name="lateralite" value="gauche" /><span>Marge à gauche (gaucher)</span></label>
@@ -384,9 +384,9 @@
       <div id="report-send" class="report-send no-print"></div>
     </div>
 
-    <script defer src="app.js?v=19"></script>
+    <script defer src="app.js?v=20"></script>
     <!-- Atelier des questions : les corrections de Stéphane (corrections.json), appliquées après le programme -->
     <script defer src="../corrections.js?v=4"></script>
-  <script defer src="../affichage.js?v=3"></script>
+  <script defer src="../affichage.js?v=4"></script>
   </body>
 </html>
