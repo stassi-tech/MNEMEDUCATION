@@ -70,7 +70,7 @@
          la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
          Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v30';
+const APP_VERSION = 'v31';
 
 
 const $ = (id) => document.getElementById(id);
@@ -7215,6 +7215,162 @@ SAVANTS.push(...[
   ]
  }
 ]);
+/* ============================================================
+   16 déc. 2026 (Stéphane) : LES DIAPORAMAS DE LOISIRS (cases orange), dans le parcours comme les savants.
+   ============================================================ */
+SAVANTS.push(...[
+ {
+  "niveau": "6e – 5e",
+  "nom": "La danse",
+  "dates": "Un loisir",
+  "domaine": "Loisir",
+  "voix": "femme",
+  "sorte": "loisir",
+  "id": "lo-danse",
+  "partie": "dire",
+  "apres": "65-scene-jourdain",
+  "titre": "Un loisir : la danse",
+  "retenir": "À l'époque de Molière, la danse était un art de cour ; aujourd'hui, elle est un loisir pour tous : classique, contemporaine, hip-hop, danses de bal.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Pierre_Auguste_Renoir_-_Country_Dance_-_Google_Art_Project.jpg?width=1280",
+   "leg": "Danse à la campagne, tableau de Pierre-Auguste Renoir (1883), musée d'Orsay"
+  },
+  "texte": "Tu viens de jouer une scène du Bourgeois gentilhomme. Monsieur Jourdain y prend des leçons de danse avec un maître à danser, pour imiter les nobles ! À l'époque de Molière, sous Louis XIV, la danse était un art très important à la cour. Le roi lui-même dansait dans les ballets. C'est lui qui a fondé, en 1661, l'Académie royale de danse. Molière et le musicien Lully ont inventé ensemble la comédie-ballet : une pièce de théâtre mêlée de musique et de danse. Le Bourgeois gentilhomme en est une. Plus tard, les danses de bal deviennent populaires. Sur ce tableau de Renoir, peint en 1883, un couple danse joyeusement, en plein air, dans une guinguette. Aujourd'hui, on pratique la danse classique, contemporaine, le hip-hop, les danses traditionnelles. Danser, c'est exprimer avec son corps ce que la musique fait ressentir.",
+  "questions": [
+   {
+    "q": "Quel roi dansait lui-même dans les ballets de la cour ?",
+    "r": "Louis XIV",
+    "f": [
+     "Napoléon",
+     "Charlemagne"
+    ],
+    "e": "C'est <strong>Louis XIV</strong>."
+   },
+   {
+    "q": "Comment s'appelle une pièce mêlée de musique et de danse, inventée par Molière et Lully ?",
+    "r": "la comédie-ballet",
+    "f": [
+     "la tragédie",
+     "l'opéra-rock"
+    ],
+    "e": "C'est <strong>la comédie-ballet</strong>."
+   },
+   {
+    "q": "Qui a peint la Danse à la campagne ?",
+    "r": "Renoir",
+    "f": [
+     "Molière",
+     "Degas"
+    ],
+    "e": "C'est <strong>Renoir</strong>, en 1883."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Le théâtre",
+  "dates": "Un loisir",
+  "domaine": "Loisir",
+  "voix": "femme",
+  "sorte": "loisir",
+  "id": "lo-theatre",
+  "partie": "lire",
+  "apres": "cm-theatre",
+  "titre": "Un loisir : le théâtre",
+  "retenir": "Faire du théâtre, c'est apprendre un texte par cœur, le dire avec expression, et jouer avec les autres ; la Comédie-Française est la « maison de Molière ».",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Com%C3%A9die_Fran%C3%A7aise_colonnes.jpg?width=1280",
+   "leg": "La Comédie-Française, à Paris"
+  },
+  "texte": "Tu viens de lire une scène de théâtre. Le théâtre est fait pour être joué, et c'est un loisir passionnant ! Dans un club de théâtre, on apprend son texte par cœur, puis on travaille la voix, les gestes, les déplacements sur scène. On apprend à écouter les autres comédiens et à leur répondre au bon moment. Le théâtre aide aussi à vaincre la timidité : parler fort, regarder le public, oser se tromper. Voici la Comédie-Française, à Paris. Fondée en 1680 par Louis XIV, c'est la plus ancienne troupe de théâtre du monde encore en activité. On l'appelle la maison de Molière, car on y joue toujours ses pièces. Les mots de la scène sont précis : les répliques, la tirade, l'aparté quand un personnage parle au public sans que les autres l'entendent.",
+  "questions": [
+   {
+    "q": "Comment surnomme-t-on la Comédie-Française ?",
+    "r": "la maison de Molière",
+    "f": [
+     "la maison de Victor Hugo",
+     "le palais du roi"
+    ],
+    "e": "On l'appelle <strong>la maison de Molière</strong>."
+   },
+   {
+    "q": "Comment s'appelle une phrase dite au public, que les autres personnages n'entendent pas ?",
+    "r": "un aparté",
+    "f": [
+     "une tirade",
+     "un dialogue"
+    ],
+    "e": "C'est <strong>un aparté</strong>."
+   },
+   {
+    "q": "Que doit faire le comédien avec son texte ?",
+    "r": "l'apprendre par cœur",
+    "f": [
+     "le lire sur un papier",
+     "l'inventer au hasard"
+    ],
+    "e": "Il doit <strong>l'apprendre par cœur</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "La bande dessinée",
+  "dates": "Un loisir",
+  "domaine": "Loisir",
+  "voix": "femme",
+  "sorte": "loisir",
+  "id": "lo-bande-dessinee",
+  "partie": "lire",
+  "apres": "ce-recits",
+  "titre": "Un loisir : la bande dessinée",
+  "retenir": "La bande dessinée raconte une histoire avec des images en cases et des bulles ; l'un de ses inventeurs est le Suisse Rodolphe Töpffer.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Vieuxbois.gif?width=1280",
+   "leg": "Une page des Amours de Monsieur Vieux Bois, de Rodolphe Töpffer (1837)"
+  },
+  "texte": "Tu viens de lire un récit. On peut aussi raconter une histoire avec des images : c'est la bande dessinée. Une page de bande dessinée s'appelle une planche. Elle est découpée en cases, qu'on lit de gauche à droite et de haut en bas. Les paroles des personnages sont écrites dans des bulles, et les pensées dans des bulles en forme de nuage. Entre deux cases, il se passe quelque chose que le lecteur imagine : c'est l'ellipse, comme dans un récit. L'un des inventeurs de la bande dessinée est un professeur suisse, Rodolphe Töpffer, vers 1830. Voici une page de ses Amours de Monsieur Vieux Bois : sous chaque dessin, un petit texte raconte la suite. La France et la Belgique sont deux grands pays de la bande dessinée. Chaque année, le festival d'Angoulême récompense les meilleurs albums.",
+  "questions": [
+   {
+    "q": "Comment s'appelle une page de bande dessinée ?",
+    "r": "une planche",
+    "f": [
+     "une case",
+     "une bulle"
+    ],
+    "e": "C'est <strong>une planche</strong>."
+   },
+   {
+    "q": "Où sont écrites les paroles des personnages ?",
+    "r": "dans des bulles",
+    "f": [
+     "dans le titre",
+     "au dos du livre"
+    ],
+    "e": "Dans <strong>des bulles</strong>."
+   },
+   {
+    "q": "Quelle ville accueille un grand festival de bande dessinée ?",
+    "r": "Angoulême",
+    "f": [
+     "Calais",
+     "Lourdes"
+    ],
+    "e": "<strong>Angoulême</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ }
+]);
+
 /* ============================================================
    LES DIAPORAMAS DES SAVANTS (bouton 🎬 du bandeau, comme dans Mnemart)
    Pourquoi : la mémoire, ce n'est pas seulement celle des leçons ; c'est aussi celle de l'histoire des sciences.

@@ -61,7 +61,7 @@
    v42 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v43 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v51';
+const APP_VERSION = 'v52';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -9794,6 +9794,312 @@ SAVANTS.push(...[
   ]
  }
 ]);
+/* ============================================================
+   16 déc. 2026 (Stéphane) : LES DIAPORAMAS DE LOISIRS (cases orange), dans le parcours comme les savants.
+   ============================================================ */
+SAVANTS.push(...[
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "La natation",
+  "dates": "Un loisir, un sport",
+  "domaine": "Loisir",
+  "voix": "femme",
+  "sorte": "loisir",
+  "id": "lo-natation",
+  "partie": "vivant",
+  "apres": "cm-respi",
+  "titre": "Un sport : la natation",
+  "retenir": "En nageant, on apprend à contrôler sa respiration ; nager est un savoir qui peut sauver la vie.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Georges_Seurat_-_Une_baignade_%C3%A0_Asni%C3%A8res_-_National_Gallery.jpg?width=1280",
+   "leg": "Une baignade à Asnières, tableau de Georges Seurat (1884), National Gallery, Londres"
+  },
+  "texte": "Tu viens d'étudier la respiration. En natation, il faut apprendre à bien respirer ! Sous l'eau, on ne peut pas respirer. Le nageur souffle donc l'air par la bouche et le nez quand il a la tête dans l'eau, puis inspire vite en tournant la tête sur le côté. L'effort de la nage fait travailler tout le corps. Le cœur bat plus vite pour envoyer plus de sang, et donc plus de dioxygène, aux muscles. Pourquoi flotte-t-on ? Nos poumons remplis d'air nous rendent plus légers que l'eau. C'est pour cela qu'on flotte mieux en gonflant ses poumons. Voici, peints par Georges Seurat en 1884, des jeunes gens qui se baignent dans la Seine, près de Paris, un dimanche d'été. Aujourd'hui, apprendre à nager est obligatoire à l'école : c'est un savoir qui peut sauver la vie.",
+  "questions": [
+   {
+    "q": "Quand le nageur expire-t-il l'air ?",
+    "r": "quand il a la tête dans l'eau",
+    "f": [
+     "jamais",
+     "seulement à la fin"
+    ],
+    "e": "Il souffle <strong>quand il a la tête dans l'eau</strong>."
+   },
+   {
+    "q": "Qu'est-ce qui nous aide à flotter ?",
+    "r": "l'air dans nos poumons",
+    "f": [
+     "nos chaussures",
+     "nos cheveux"
+    ],
+    "e": "<strong>L'air dans nos poumons</strong> nous rend plus légers que l'eau."
+   },
+   {
+    "q": "Pourquoi le cœur bat-il plus vite pendant l'effort ?",
+    "r": "pour apporter plus de dioxygène aux muscles",
+    "f": [
+     "parce qu'il a peur",
+     "parce qu'il a froid"
+    ],
+    "e": "Pour apporter <strong>plus de dioxygène aux muscles</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Les jeux vidéo",
+  "dates": "Un loisir, un jeu",
+  "domaine": "Loisir",
+  "voix": "femme",
+  "sorte": "loisir",
+  "id": "lo-jeux-video",
+  "partie": "technique",
+  "apres": "65-cond",
+  "titre": "Un loisir : les jeux vidéo",
+  "retenir": "Un jeu vidéo est un programme : des boucles répètent l'affichage, des conditions réagissent aux touches de la manette.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Xbox-360-Controller-Black.jpg?width=1280",
+   "leg": "Une manette de jeu vidéo"
+  },
+  "texte": "Tu viens de programmer avec des boucles et des conditions. Tous les jeux vidéo sont construits ainsi ! Dans un jeu, une grande boucle se répète des dizaines de fois par seconde : lire les touches de la manette, déplacer les personnages, vérifier les collisions, dessiner l'image. Les conditions décident de ce qui arrive : si le joueur appuie sur la flèche droite, alors le personnage avance. Si le personnage touche un ennemi, alors il perd une vie. L'un des premiers jeux vidéo célèbres, Pong, en 1972, était une simple partie de tennis de table : deux traits et un point lumineux. Aujourd'hui, des centaines de personnes travaillent sur un jeu : programmeurs, graphistes, musiciens, scénaristes. Jouer, c'est amusant. Mais il faut savoir s'arrêter : les écrans trop longtemps fatiguent les yeux et le sommeil. Et pourquoi ne pas essayer de programmer ton propre jeu ?",
+  "questions": [
+   {
+    "q": "Que fait la grande boucle d'un jeu vidéo ?",
+    "r": "elle se répète pour lire les touches et dessiner l'image",
+    "f": [
+     "elle éteint la console",
+     "elle ne fait rien"
+    ],
+    "e": "Elle <strong>se répète</strong> pour lire les touches, déplacer et dessiner."
+   },
+   {
+    "q": "Quelle instruction décide « si le personnage touche un ennemi, alors il perd une vie » ?",
+    "r": "une condition",
+    "f": [
+     "une boucle infinie",
+     "une addition"
+    ],
+    "e": "C'est <strong>une condition</strong> : si… alors…"
+   },
+   {
+    "q": "Comment s'appelait l'un des premiers jeux vidéo célèbres, en 1972 ?",
+    "r": "Pong",
+    "f": [
+     "Mario",
+     "Tetris"
+    ],
+    "e": "C'était <strong>Pong</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "La musique",
+  "dates": "Un loisir",
+  "domaine": "Loisir",
+  "voix": "femme",
+  "sorte": "loisir",
+  "id": "lo-musique",
+  "partie": "matiere",
+  "apres": "43-son",
+  "titre": "Un loisir : la musique",
+  "retenir": "Un son est une vibration ; plus elle est rapide, plus le son est aigu. Les instruments font vibrer une corde, de l'air ou une membrane.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Lute_Player-Caravaggio_%28Hermitage%29.jpg?width=1280",
+   "leg": "Le Joueur de luth, tableau du Caravage, musée de l'Ermitage"
+  },
+  "texte": "Tu viens d'étudier le son. La musique, c'est l'art d'organiser les sons ! Un son est une vibration qui se propage dans l'air jusqu'à nos oreilles. Plus la vibration est rapide, plus le son est aigu. Plus elle est lente, plus il est grave. On mesure cette fréquence en hertz. Chaque instrument fait vibrer quelque chose : une corde pour la guitare, le violon ou le luth ; une colonne d'air pour la flûte ou la trompette ; une membrane pour le tambour. Sur une corde, plus elle est courte et tendue, plus le son est aigu. C'est pourquoi le musicien appuie sur les cordes pour changer de note. Voici un jeune joueur de luth, peint par le Caravage vers 1596. Sur la table, une partition ouverte, un violon et des fleurs. Chanter dans une chorale ou jouer d'un instrument, c'est un loisir qui développe l'écoute et la mémoire.",
+  "questions": [
+   {
+    "q": "Qu'est-ce qu'un son ?",
+    "r": "une vibration",
+    "f": [
+     "une couleur",
+     "un aimant"
+    ],
+    "e": "Un son est <strong>une vibration</strong> qui se propage."
+   },
+   {
+    "q": "Plus une vibration est rapide, plus le son est…",
+    "r": "aigu",
+    "f": [
+     "grave",
+     "silencieux"
+    ],
+    "e": "Plus elle est rapide, plus le son est <strong>aigu</strong>."
+   },
+   {
+    "q": "Que fait vibrer une flûte ?",
+    "r": "une colonne d'air",
+    "f": [
+     "une corde",
+     "une membrane"
+    ],
+    "e": "Dans une flûte, c'est <strong>une colonne d'air</strong> qui vibre."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "La photographie",
+  "dates": "Un loisir",
+  "domaine": "Loisir",
+  "voix": "femme",
+  "sorte": "loisir",
+  "id": "lo-photographie",
+  "partie": "matiere",
+  "apres": "65-lumiere",
+  "titre": "Un loisir : la photographie",
+  "retenir": "Un appareil photo reçoit la lumière par un objectif ; la plus ancienne photographie conservée a été prise par Nicéphore Niépce, en Bourgogne.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/View_from_the_Window_at_Le_Gras%2C_Joseph_Nic%C3%A9phore_Ni%C3%A9pce.jpg?width=1280",
+   "leg": "Point de vue du Gras, la plus ancienne photographie conservée, par Nicéphore Niépce (vers 1827)"
+  },
+  "texte": "Tu viens d'étudier la lumière : elle se propage en ligne droite et fait des images. La photographie, c'est l'art de fixer ces images. Voici la plus ancienne photographie conservée au monde. Elle a été prise vers 1827 par un Français, Nicéphore Niépce, depuis la fenêtre de sa maison, en Bourgogne. On devine des toits et un arbre. Il a fallu des heures de pose ! La lumière entrait par un petit trou et venait noircir une plaque couverte d'un produit sensible à la lumière. Aujourd'hui, l'appareil photo, ou ton téléphone, fonctionne de la même façon : la lumière passe par l'objectif et forme une image sur un capteur, qui la transforme en milliers de petits points, les pixels. La photographie est un loisir et un art : cadrer, choisir la lumière, saisir le bon moment.",
+  "questions": [
+   {
+    "q": "Qui a pris la plus ancienne photographie conservée ?",
+    "r": "Nicéphore Niépce",
+    "f": [
+     "Claude Monet",
+     "les frères Lumière"
+    ],
+    "e": "C'est <strong>Nicéphore Niépce</strong>, vers 1827."
+   },
+   {
+    "q": "Comment se propage la lumière ?",
+    "r": "en ligne droite",
+    "f": [
+     "en zigzag",
+     "en cercle"
+    ],
+    "e": "Elle se propage <strong>en ligne droite</strong>."
+   },
+   {
+    "q": "Comment s'appellent les petits points d'une image numérique ?",
+    "r": "les pixels",
+    "f": [
+     "les bulles",
+     "les atomes"
+    ],
+    "e": "Ce sont <strong>les pixels</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Le jardinage",
+  "dates": "Un loisir",
+  "domaine": "Loisir",
+  "voix": "femme",
+  "sorte": "loisir",
+  "id": "lo-jardinage",
+  "partie": "vivant",
+  "apres": "ce-cycle",
+  "titre": "Un loisir : le jardinage",
+  "retenir": "Faire pousser des plantes, c'est observer leur cycle de vie : la graine germe, la plante grandit, fleurit et donne de nouvelles graines.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Monet_-_Monets_Garten_in_Giverny.jpg?width=1280",
+   "leg": "Le jardin de Claude Monet à Giverny, peint par lui-même"
+  },
+  "texte": "Tu viens d'étudier le cycle de vie des plantes. Au jardin, tu peux l'observer toi-même ! Plante une graine de haricot dans un pot de terre, arrose-la, et mets-la à la lumière. Après quelques jours, elle germe : une petite racine descend, une tige monte avec ses deux premières feuilles. La plante grandit, fleurit, puis les fleurs deviennent des gousses pleines de nouveaux haricots, qui sont des graines. Le cycle peut recommencer ! Le jardinage est un loisir qui demande de la patience : il faut arroser, enlever les mauvaises herbes, attendre. Mais quelle joie de manger les légumes qu'on a fait pousser ! Le peintre Claude Monet adorait jardiner. Dans sa maison de Giverny, en Normandie, il avait créé un immense jardin de fleurs, qu'il a peint des centaines de fois.",
+  "questions": [
+   {
+    "q": "Que fait une graine quand elle germe ?",
+    "r": "une racine et une tige poussent",
+    "f": [
+     "elle disparaît",
+     "elle devient une fleur tout de suite"
+    ],
+    "e": "Une <strong>racine</strong> descend et une <strong>tige</strong> monte."
+   },
+   {
+    "q": "Que deviennent les fleurs du haricot ?",
+    "r": "des gousses pleines de graines",
+    "f": [
+     "des feuilles",
+     "des cailloux"
+    ],
+    "e": "Elles deviennent <strong>des gousses pleines de graines</strong>."
+   },
+   {
+    "q": "Quel peintre avait un grand jardin à Giverny ?",
+    "r": "Claude Monet",
+    "f": [
+     "Van Gogh",
+     "Rembrandt"
+    ],
+    "e": "C'est <strong>Claude Monet</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "La pêche à la ligne",
+  "dates": "Un loisir",
+  "domaine": "Loisir",
+  "voix": "femme",
+  "sorte": "loisir",
+  "id": "lo-peche",
+  "partie": "vivant",
+  "apres": "ce-chaine",
+  "titre": "Un loisir : la pêche à la ligne",
+  "retenir": "Le pêcheur à la ligne utilise la chaîne alimentaire : il appâte le poisson avec ce qu'il mange, un ver ou un insecte.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/A_Man_Fishing_by_Gustave_Courbet%2C_Nasjonalmuseet%2C_Norway.jpg?width=1280",
+   "leg": "Un pêcheur, tableau de Gustave Courbet, musée national d'Oslo"
+  },
+  "texte": "Tu viens d'étudier qui mange quoi. Le pêcheur à la ligne connaît bien les chaînes alimentaires de la rivière ! Dans l'eau, les petits animaux mangent les plantes et les algues. Les petits poissons mangent ces petits animaux, les vers et les insectes. Et les gros poissons, comme le brochet, mangent les petits poissons. Pour attraper un poisson, le pêcheur accroche à son hameçon ce que le poisson aime manger : un ver de terre, un asticot, ou un leurre qui imite un petit poisson. Un flotteur, le bouchon, lui montre quand le poisson mord. Il faut être patient et silencieux ! Et respecter les règles : un permis de pêche, des tailles minimales, et souvent, relâcher les poissons. Voici un pêcheur peint par Gustave Courbet, penché au bord de l'eau, concentré sur sa ligne.",
+  "questions": [
+   {
+    "q": "Que mange le brochet ?",
+    "r": "de petits poissons",
+    "f": [
+     "de l'herbe",
+     "du pain"
+    ],
+    "e": "Le brochet est un prédateur : il mange <strong>de petits poissons</strong>."
+   },
+   {
+    "q": "Que met le pêcheur sur son hameçon ?",
+    "r": "un ver ou un leurre",
+    "f": [
+     "un caillou",
+     "une feuille de papier"
+    ],
+    "e": "Il met <strong>un ver ou un leurre</strong>."
+   },
+   {
+    "q": "À quoi sert le bouchon ?",
+    "r": "à montrer quand le poisson mord",
+    "f": [
+     "à boucher la bouteille",
+     "à faire du bruit"
+    ],
+    "e": "Il <strong>montre quand le poisson mord</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ }
+]);
+
 /* ============================================================
    LES DIAPORAMAS DES SAVANTS (bouton 🎬 du bandeau, comme dans Mnemart)
    Pourquoi : la mémoire, ce n'est pas seulement celle des leçons ; c'est aussi celle de l'histoire des sciences.

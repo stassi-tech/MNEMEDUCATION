@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v18';
+const APP_VERSION = 'v19';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -8137,6 +8137,361 @@ SAVANTS.push(...[
      "Lyon"
     ],
     "e": "<strong>Paris</strong> est la capitale de la haute couture."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ }
+]);
+/* ============================================================
+   16 déc. 2026 (Stéphane) : LES DIAPORAMAS DE LOISIRS (cases orange), dans le parcours comme les savants.
+   ============================================================ */
+SAVANTS.push(...[
+ {
+  "niveau": "6e – 5e",
+  "nom": "Les Jeux olympiques",
+  "dates": "Un loisir, un sport",
+  "domaine": "Loisir",
+  "voix": "femme",
+  "sorte": "loisir",
+  "id": "lo-jeux-olympiques",
+  "partie": "histoire",
+  "apres": "65-grecs",
+  "titre": "Un sport : les Jeux olympiques",
+  "retenir": "Les Jeux olympiques sont nés à Olympie, en Grèce, en l'honneur de Zeus ; Pierre de Coubertin les a fait renaître en 1896.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Discobolus_in_National_Roman_Museum_Palazzo_Massimo_alle_Terme.JPG?width=1280",
+   "leg": "Le Discobole, copie romaine d'une statue grecque de Myron, musée national romain"
+  },
+  "texte": "Tu viens d'étudier le monde grec. Les Grecs nous ont laissé une fête du sport que le monde entier célèbre encore : les Jeux olympiques. Les premiers Jeux ont eu lieu à Olympie, en Grèce, il y a plus de deux mille sept cents ans, en l'honneur du dieu Zeus. Tous les quatre ans, les cités grecques arrêtaient leurs guerres pour y envoyer leurs athlètes : c'était la trêve olympique. On y courait, on luttait, on lançait le javelot et le disque. Voici le Discobole, la statue d'un lanceur de disque, au moment où il va tourner sur lui-même. Le vainqueur ne gagnait pas de médaille, mais une couronne d'olivier. Les Jeux ont disparu pendant quinze siècles. En 1896, un Français, Pierre de Coubertin, les a fait renaître à Athènes. Aujourd'hui, les Jeux réunissent plus de deux cents pays. Paris les a accueillis en 1900, en 1924, et en 2024.",
+  "questions": [
+   {
+    "q": "Où sont nés les Jeux olympiques ?",
+    "r": "à Olympie, en Grèce",
+    "f": [
+     "à Rome",
+     "à Paris"
+    ],
+    "e": "Ils sont nés <strong>à Olympie</strong>, en Grèce."
+   },
+   {
+    "q": "Que recevait le vainqueur dans l'Antiquité ?",
+    "r": "une couronne d'olivier",
+    "f": [
+     "une médaille d'or",
+     "une voiture"
+    ],
+    "e": "Il recevait <strong>une couronne d'olivier</strong>."
+   },
+   {
+    "q": "Quel Français a fait renaître les Jeux en 1896 ?",
+    "r": "Pierre de Coubertin",
+    "f": [
+     "Louis Pasteur",
+     "Jules Ferry"
+    ],
+    "e": "C'est <strong>Pierre de Coubertin</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Le football",
+  "dates": "Un loisir, un sport",
+  "domaine": "Loisir",
+  "voix": "femme",
+  "sorte": "loisir",
+  "id": "lo-football",
+  "partie": "geo",
+  "apres": "43-mobilites",
+  "titre": "Un sport : le football",
+  "retenir": "Le football, né en Angleterre au dix-neuvième siècle, est devenu le sport le plus pratiqué du monde ; la Coupe du monde est un événement mondialisé.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Henri_Rousseau_-_The_Football_Players.jpg?width=1280",
+   "leg": "Les Joueurs de football, tableau d'Henri Rousseau (1908), musée Guggenheim, New York"
+  },
+  "texte": "Tu viens d'étudier les mobilités humaines à travers le monde. Le football est un bon exemple de mondialisation. Les règles du football moderne ont été fixées en Angleterre, en 1863. Le sport s'est ensuite répandu dans le monde entier, grâce aux marins, aux étudiants et aux ouvriers anglais. Aujourd'hui, c'est le sport le plus pratiqué de la planète. La Coupe du monde, tous les quatre ans, est regardée par des milliards de téléspectateurs. Les grands clubs recrutent des joueurs de tous les continents. Les maillots sont souvent fabriqués en Asie, et les matchs sont diffusés partout grâce aux satellites et à Internet. Voici un tableau du Douanier Rousseau, peint en 1908 : des joueurs en maillots rayés se disputent le ballon dans un parc. On y jouait encore en moustache !",
+  "questions": [
+   {
+    "q": "Dans quel pays les règles du football moderne ont-elles été fixées ?",
+    "r": "en Angleterre",
+    "f": [
+     "au Brésil",
+     "en Chine"
+    ],
+    "e": "En <strong>Angleterre</strong>, en 1863."
+   },
+   {
+    "q": "Tous les combien a lieu la Coupe du monde de football ?",
+    "r": "tous les quatre ans",
+    "f": [
+     "tous les ans",
+     "tous les dix ans"
+    ],
+    "e": "<strong>Tous les quatre ans</strong>."
+   },
+   {
+    "q": "Pourquoi le football est-il un exemple de mondialisation ?",
+    "r": "il est joué et regardé dans le monde entier",
+    "f": [
+     "il se joue seulement en France",
+     "il n'a pas de règles"
+    ],
+    "e": "Il est <strong>joué et regardé dans le monde entier</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Le ski",
+  "dates": "Un loisir, un sport",
+  "domaine": "Loisir",
+  "voix": "femme",
+  "sorte": "loisir",
+  "id": "lo-ski",
+  "partie": "geo",
+  "apres": "65-contraintes",
+  "titre": "Un loisir : le ski",
+  "retenir": "Le ski a transformé les montagnes françaises : des stations ont été construites, qui font vivre les vallées, mais doivent s'adapter au réchauffement climatique.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Piste_de_ski_depuis_T%C3%A9l%C3%A9si%C3%A8ge_Log%C3%A8re_%C3%A0_Crest-Voland_%28d%C3%A9cembre_2024%29.JPG?width=1280",
+   "leg": "Une piste de ski dans une station des Alpes"
+  },
+  "texte": "Tu viens d'étudier les espaces à fortes contraintes, comme la haute montagne. Pendant longtemps, la vie y était très dure l'hiver. Le ski existait depuis des milliers d'années en Scandinavie, pour se déplacer sur la neige. Il est devenu un loisir en France au vingtième siècle. Dans les années soixante, l'État a fait construire de grandes stations dans les Alpes, en altitude, avec des remontées mécaniques, des immeubles et des routes. Des vallées pauvres se sont mises à vivre du tourisme. Aujourd'hui, la montagne vit beaucoup grâce aux skieurs : moniteurs, pisteurs, restaurateurs, loueurs de skis. Mais avec le réchauffement climatique, la neige devient plus rare en basse et moyenne altitude. Les stations doivent s'adapter : randonnée, VTT, tourisme d'été.",
+  "questions": [
+   {
+    "q": "D'où vient le ski ?",
+    "r": "de Scandinavie",
+    "f": [
+     "d'Afrique",
+     "d'Australie"
+    ],
+    "e": "Il vient de <strong>Scandinavie</strong>, pour se déplacer sur la neige."
+   },
+   {
+    "q": "Comment le ski a-t-il changé les vallées de montagne ?",
+    "r": "elles vivent du tourisme",
+    "f": [
+     "elles se sont vidées",
+     "rien n'a changé"
+    ],
+    "e": "Elles <strong>vivent du tourisme</strong>."
+   },
+   {
+    "q": "Quel problème menace les stations de basse altitude ?",
+    "r": "le manque de neige dû au réchauffement",
+    "f": [
+     "trop de neige",
+     "les volcans"
+    ],
+    "e": "Le <strong>réchauffement climatique</strong> rend la neige plus rare."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "La randonnée",
+  "dates": "Un loisir, un sport",
+  "domaine": "Loisir",
+  "voix": "femme",
+  "sorte": "loisir",
+  "id": "lo-randonnee",
+  "partie": "geo",
+  "apres": "65-reperer",
+  "titre": "Un loisir : la randonnée",
+  "retenir": "Pour randonner, on lit une carte : l'échelle donne les distances, les courbes de niveau montrent le relief, la boussole indique le nord.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg?width=1280",
+   "leg": "Le Voyageur contemplant une mer de nuages, tableau de Caspar David Friedrich (1818), Hambourg"
+  },
+  "texte": "Tu viens d'apprendre à te repérer à la surface de la Terre. En randonnée, ce savoir devient très concret ! Le randonneur suit des sentiers balisés, souvent marqués de traits rouges et blancs : ce sont les GR, les sentiers de grande randonnée. Il y en a des milliers de kilomètres en France. Il emporte une carte. L'échelle lui donne les distances : sur une carte au vingt-cinq millième, un centimètre représente deux cent cinquante mètres. Les courbes de niveau relient les points de même altitude. Quand elles sont très serrées, la pente est raide ! Et la boussole indique le nord, pour orienter la carte. Voici un célèbre tableau de Caspar David Friedrich, peint en 1818 : un voyageur, arrivé au sommet, contemple une mer de nuages. C'est la récompense de la marche !",
+  "questions": [
+   {
+    "q": "Que montrent des courbes de niveau très serrées ?",
+    "r": "une pente raide",
+    "f": [
+     "une rivière",
+     "une ville"
+    ],
+    "e": "Elles montrent <strong>une pente raide</strong>."
+   },
+   {
+    "q": "Sur une carte au 1/25 000, que représente 1 cm ?",
+    "r": "250 m",
+    "f": [
+     "25 km",
+     "1 km"
+    ],
+    "e": "1 cm représente <strong>250 m</strong>."
+   },
+   {
+    "q": "Quel instrument indique le nord ?",
+    "r": "la boussole",
+    "f": [
+     "le thermomètre",
+     "le chronomètre"
+    ],
+    "e": "C'est <strong>la boussole</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Le tennis",
+  "dates": "Un loisir, un sport",
+  "domaine": "Loisir",
+  "voix": "femme",
+  "sorte": "loisir",
+  "id": "lo-tennis",
+  "partie": "histoire",
+  "apres": "cm-1789",
+  "titre": "Un sport : le tennis",
+  "retenir": "Le tennis descend du jeu de paume, un jeu français ; le mot « tennis » vient de « Tenez ! », que criait le serveur.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Court_Philippe_Chatrier_2024.jpg?width=1280",
+   "leg": "Le court Philippe-Chatrier, à Roland-Garros, Paris"
+  },
+  "texte": "Tu viens d'étudier l'année 1789. Te souviens-tu du serment du Jeu de paume ? Les députés s'étaient réunis dans une salle où l'on jouait à la paume. Le jeu de paume était le sport préféré des rois et des nobles de France. On frappait la balle avec la paume de la main, puis avec une raquette, dans une salle fermée. Les Anglais l'ont adopté et transformé, au dix-neuvième siècle, en un jeu de plein air, sur gazon : le tennis. Le mot viendrait du français « Tenez ! », que criait le joueur au moment de servir. Aujourd'hui, l'un des quatre plus grands tournois du monde se joue à Paris, sur la terre battue orange de Roland-Garros, comme sur cette image. Le tennis se joue à deux, ou à quatre en double. Il demande de la vitesse, de la précision et beaucoup de concentration.",
+  "questions": [
+   {
+    "q": "De quel jeu français descend le tennis ?",
+    "r": "le jeu de paume",
+    "f": [
+     "la pétanque",
+     "le croquet"
+    ],
+    "e": "Il descend du <strong>jeu de paume</strong>."
+   },
+   {
+    "q": "D'où viendrait le mot « tennis » ?",
+    "r": "du français « Tenez ! »",
+    "f": [
+     "d'un nom de ville",
+     "du latin « tenir la main »"
+    ],
+    "e": "Il viendrait du français <strong>« Tenez ! »</strong>."
+   },
+   {
+    "q": "Sur quelle surface joue-t-on à Roland-Garros ?",
+    "r": "la terre battue",
+    "f": [
+     "le gazon",
+     "la glace"
+    ],
+    "e": "On y joue sur <strong>la terre battue</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Le cinéma",
+  "dates": "Un loisir",
+  "domaine": "Loisir",
+  "voix": "femme",
+  "sorte": "loisir",
+  "id": "lo-cinema",
+  "partie": "histoire",
+  "apres": "43-france19",
+  "titre": "Un loisir : le cinéma",
+  "retenir": "Le 28 décembre 1895, à Paris, les frères Lumière organisent la première séance publique de cinéma, avec leur cinématographe.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Cam%C3%A9ra_cin%C3%A9matographe_35_mm_Lumi%C3%A8re_vue_de_face_%28couvercle_objectif_ouvert%29._On_voit_l%27obturateur_mobile_%C3%A0_disque_et_la_fen%C3%AAtre_de_cadrage_du_film.jpg?width=1280",
+   "leg": "Un cinématographe des frères Lumière"
+  },
+  "texte": "Tu viens d'étudier la société et la culture en France au dix-neuvième siècle. À la toute fin du siècle naît un loisir qui va conquérir le monde : le cinéma. Les frères Auguste et Louis Lumière, à Lyon, inventent le cinématographe, cet appareil en bois. Il filme, et il projette aussi les images sur un écran. Le vingt-huit décembre 1895, au Grand Café, à Paris, ils organisent la première séance publique et payante. On y voit des scènes de la vie quotidienne : la sortie des ouvriers de l'usine Lumière, un repas de bébé, l'arrivée d'un train en gare. Comment l'image bouge-t-elle ? Le film est une suite de photos, seize par seconde chez les Lumière. Notre œil ne voit pas les coupures : il croit voir un mouvement continu. Bientôt, Georges Méliès invente les trucages et le cinéma de fiction. Le cinéma devient le grand loisir populaire du vingtième siècle.",
+  "questions": [
+   {
+    "q": "Qui a inventé le cinématographe ?",
+    "r": "les frères Lumière",
+    "f": [
+     "les frères Wright",
+     "Gutenberg"
+    ],
+    "e": "Ce sont <strong>les frères Lumière</strong>."
+   },
+   {
+    "q": "En quelle année a eu lieu la première séance publique de cinéma ?",
+    "r": "1895",
+    "f": [
+     "1789",
+     "1969"
+    ],
+    "e": "En <strong>1895</strong>, à Paris."
+   },
+   {
+    "q": "Qu'est-ce qu'un film, en réalité ?",
+    "r": "une suite de photos qui défilent vite",
+    "f": [
+     "une seule grande photo",
+     "un dessin animé à la main"
+    ],
+    "e": "C'est <strong>une suite de photos</strong> qui défilent vite."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Les vacances",
+  "dates": "Un loisir",
+  "domaine": "Loisir",
+  "voix": "femme",
+  "sorte": "loisir",
+  "id": "lo-vacances",
+  "partie": "geo",
+  "apres": "43-france",
+  "titre": "Un loisir : les vacances",
+  "retenir": "Les congés payés, obtenus en 1936, ont permis aux ouvriers de partir en vacances ; le tourisme transforme les littoraux et les montagnes.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Eug%C3%A8ne_Boudin_-_La_plage_de_Trouville_%281888%29.jpg?width=1280",
+   "leg": "La Plage de Trouville, tableau d'Eugène Boudin (1888)"
+  },
+  "texte": "Tu viens d'étudier l'aménagement du territoire français. Le tourisme a profondément transformé certaines régions. Au dix-neuvième siècle, seuls les riches partent en vacances, au bord de la mer. Voici la plage de Trouville, en Normandie, peinte par Eugène Boudin : des dames en robes longues et des messieurs en chapeau prennent l'air, sans se baigner ! En 1936, le Front populaire accorde aux salariés deux semaines de congés payés. Pour la première fois, des millions d'ouvriers découvrent la mer ou la montagne, à vélo ou en train. Aujourd'hui, les salariés ont cinq semaines de congés payés. La France est le pays le plus visité du monde. Pour accueillir les vacanciers, on a construit des stations balnéaires, des campings, des ports de plaisance. Mais le tourisme pose aussi des problèmes : bétonnage du littoral, embouteillages, pollution. Il faut l'organiser pour protéger les paysages.",
+  "questions": [
+   {
+    "q": "En quelle année les salariés ont-ils obtenu les congés payés ?",
+    "r": "1936",
+    "f": [
+     "1789",
+     "1903"
+    ],
+    "e": "En <strong>1936</strong>, avec le Front populaire."
+   },
+   {
+    "q": "Combien de semaines de congés payés ont les salariés aujourd'hui ?",
+    "r": "cinq",
+    "f": [
+     "une",
+     "dix"
+    ],
+    "e": "Ils ont <strong>cinq semaines</strong>."
+   },
+   {
+    "q": "Quel est le pays le plus visité du monde ?",
+    "r": "la France",
+    "f": [
+     "la Suisse",
+     "le Groenland"
+    ],
+    "e": "C'est <strong>la France</strong>."
    }
   ],
   "cours": [

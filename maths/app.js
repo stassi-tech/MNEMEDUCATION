@@ -66,7 +66,7 @@
    v47 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v48 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v55';
+const APP_VERSION = 'v56';
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
    v6 : les exercices et les quiz de cours du 6e – 5e (relatifs, calcul littéral, π, statistiques, probabilités, symétrie centrale…).
@@ -8263,6 +8263,212 @@ SAVANTS.push(...[
   ]
  }
 ]);
+/* ============================================================
+   16 déc. 2026 (Stéphane) : LES DIAPORAMAS DE LOISIRS (cases orange), dans le parcours comme les savants.
+   ============================================================ */
+SAVANTS.push(...[
+ {
+  "niveau": "4e – 3e",
+  "nom": "Le Tour de France",
+  "dates": "Un loisir, un sport",
+  "domaine": "Loisir",
+  "voix": "femme",
+  "sorte": "loisir",
+  "id": "lo-tour-de-france",
+  "partie": "grandeurs",
+  "apres": "43-comp",
+  "titre": "Un sport : le cyclisme et le Tour de France",
+  "retenir": "Le Tour de France, créé en 1903, est la plus célèbre course cycliste du monde ; on y calcule la vitesse moyenne de chaque étape.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Collections_Mus%C3%A9e_National_du_Sport._Collections_Tenues_et_accessoires._Maillot_de_cyclisme_jaune-Magne%2C_Antonin-Tour_de_France_1934_-_btv1b10950038h.jpg?width=1280",
+   "leg": "Un maillot jaune du Tour de France de 1934, au musée national du Sport"
+  },
+  "texte": "Tu viens d'étudier les grandeurs composées, comme la vitesse. Les cyclistes du Tour de France la calculent à chaque étape ! Le Tour de France a été créé en 1903 par un journal, pour attirer des lecteurs. Les coureurs font le tour du pays en trois semaines, plus de trois mille kilomètres, en traversant les Alpes et les Pyrénées. Le premier du classement général porte le maillot jaune, comme celui-ci, conservé au musée national du Sport. Il est jaune parce que le journal qui organisait la course était imprimé sur du papier jaune ! Calculons : une étape de cent quatre-vingts kilomètres parcourue en quatre heures donne une vitesse moyenne de cent quatre-vingts divisé par quatre, soit quarante-cinq kilomètres par heure. C'est très rapide pour un vélo ! Le vélo est aussi un loisir pour tous, et un moyen de transport qui ne pollue pas.",
+  "questions": [
+   {
+    "q": "180 km en 4 heures : quelle est la vitesse moyenne ?",
+    "r": "45 km/h",
+    "f": [
+     "720 km/h",
+     "18 km/h"
+    ],
+    "e": "180 ÷ 4 = <strong>45 km/h</strong>."
+   },
+   {
+    "q": "Que porte le premier du classement général ?",
+    "r": "le maillot jaune",
+    "f": [
+     "le maillot vert",
+     "une couronne"
+    ],
+    "e": "Il porte <strong>le maillot jaune</strong>."
+   },
+   {
+    "q": "En quelle année le Tour de France a-t-il été créé ?",
+    "r": "1903",
+    "f": [
+     "1789",
+     "2000"
+    ],
+    "e": "Il a été créé <strong>en 1903</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "La course à pied",
+  "dates": "Un loisir, un sport",
+  "domaine": "Loisir",
+  "voix": "femme",
+  "sorte": "loisir",
+  "id": "lo-course",
+  "partie": "nombres",
+  "apres": "cm-dec",
+  "titre": "Un sport : la course à pied",
+  "retenir": "En athlétisme, on chronomètre les courses au centième de seconde : les nombres décimaux départagent les coureurs.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Panathenaic_amphora_BM_B137.jpg?width=1280",
+   "leg": "Des coureurs sur une amphore grecque des jeux panathénaïques, British Museum"
+  },
+  "texte": "Tu viens d'étudier les nombres décimaux. En athlétisme, ils décident qui gagne ! La course à pied est le plus ancien des sports. Sur cette amphore grecque d'il y a deux mille cinq cents ans, des coureurs s'élancent, les bras en mouvement. Le vainqueur recevait l'amphore, remplie d'huile d'olive. Aujourd'hui, les courses de vitesse sont chronométrées au centième de seconde. Le record du monde du cent mètres est de neuf secondes et cinquante-huit centièmes : neuf virgule cinquante-huit secondes. Si un coureur fait dix virgule zéro deux secondes et un autre dix virgule deux, qui a gagné ? Le premier : dix virgule zéro deux est plus petit que dix virgule vingt. Attention aux zéros ! Courir est aussi un loisir pour tous : un footing, un cross au collège, un marathon de quarante-deux kilomètres.",
+  "questions": [
+   {
+    "q": "Qui est le plus rapide : 10,02 s ou 10,2 s ?",
+    "r": "10,02 s",
+    "f": [
+     "10,2 s",
+     "c'est pareil"
+    ],
+    "e": "10,02 < 10,20 : <strong>10,02 s</strong> est le plus rapide."
+   },
+   {
+    "q": "À quelle précision chronomètre-t-on un cent mètres ?",
+    "r": "au centième de seconde",
+    "f": [
+     "à la minute",
+     "à l'heure"
+    ],
+    "e": "Au <strong>centième de seconde</strong>."
+   },
+   {
+    "q": "Que recevait le vainqueur des jeux panathénaïques ?",
+    "r": "une amphore d'huile d'olive",
+    "f": [
+     "une voiture",
+     "un diplôme"
+    ],
+    "e": "Il recevait <strong>une amphore remplie d'huile d'olive</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Les échecs",
+  "dates": "Un loisir, un jeu",
+  "domaine": "Loisir",
+  "voix": "femme",
+  "sorte": "loisir",
+  "id": "lo-echecs",
+  "partie": "geometrie",
+  "apres": "ce-repere",
+  "titre": "Un jeu : les échecs",
+  "retenir": "Sur un échiquier, chaque case a un nom, une lettre et un chiffre (comme e4) : c'est un repérage sur un quadrillage.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Chess_Game_-_Sofonisba_Anguissola.jpg?width=1280",
+   "leg": "La Partie d'échecs, tableau de Sofonisba Anguissola (1555)"
+  },
+  "texte": "Tu viens d'apprendre à te repérer sur un quadrillage. Les joueurs d'échecs le font à chaque coup ! L'échiquier a soixante-quatre cases, huit colonnes et huit lignes. Les colonnes portent une lettre, de a à h, et les lignes un chiffre, de un à huit. Chaque case a donc un nom : e4, d5, h8. Grâce à ce code, on peut noter toute une partie, et la rejouer des siècles plus tard ! Les joueurs écrivent par exemple : le pion va en e4. Le jeu d'échecs est né en Inde il y a environ mille cinq cents ans, puis est arrivé en Europe par la Perse et le monde arabe. Le roi, la dame, les fous, les cavaliers, les tours et les pions ont chacun leur façon de se déplacer. Voici trois sœurs qui jouent aux échecs, peintes en 1555 par une jeune Italienne, Sofonisba Anguissola, l'une des premières femmes peintres célèbres. Leur petite sœur s'amuse de la partie.",
+  "questions": [
+   {
+    "q": "Combien de cases a un échiquier ?",
+    "r": "64",
+    "f": [
+     "32",
+     "100"
+    ],
+    "e": "Un échiquier a <strong>64 cases</strong>, 8 × 8."
+   },
+   {
+    "q": "Que désigne la case e4 ?",
+    "r": "la colonne e et la ligne 4",
+    "f": [
+     "la quatrième pièce",
+     "le roi"
+    ],
+    "e": "e4 = <strong>colonne e, ligne 4</strong>."
+   },
+   {
+    "q": "Où le jeu d'échecs est-il né ?",
+    "r": "en Inde",
+    "f": [
+     "en France",
+     "au Brésil"
+    ],
+    "e": "Il est né <strong>en Inde</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Les jeux de dés",
+  "dates": "Un loisir, un jeu",
+  "domaine": "Loisir",
+  "voix": "femme",
+  "sorte": "loisir",
+  "id": "lo-des",
+  "partie": "grandeurs",
+  "apres": "65-proba",
+  "titre": "Un jeu : les dés et les jeux de société",
+  "retenir": "Avec un dé équilibré, chaque face a une chance sur six de sortir ; les jeux de société mêlent le hasard et la réflexion.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Roman_bone_dice_from_Silchester.jpg?width=1280",
+   "leg": "Des dés romains en os, trouvés en Angleterre"
+  },
+  "texte": "Tu viens de découvrir les probabilités. Elles sont nées en partie… des jeux de dés ! Les dés existent depuis des milliers d'années. Ceux-ci, en os, ont été taillés par des Romains. Les soldats romains jouaient aux dés pendant leurs heures de garde. Avec un dé à six faces bien équilibré, chaque face a la même chance de sortir : une chance sur six. Obtenir un nombre pair, deux, quatre ou six, c'est trois chances sur six, soit une chance sur deux. Au dix-septième siècle, des joueurs ont demandé à des savants comme Blaise Pascal comment partager les gains d'une partie interrompue. Pour répondre, Pascal a posé les bases du calcul des probabilités. Les jeux de société mêlent le hasard des dés et la réflexion : on décide comment utiliser sa chance. Et on joue ensemble, en famille ou entre amis.",
+  "questions": [
+   {
+    "q": "Quelle est la probabilité d'obtenir un 6 avec un dé équilibré ?",
+    "r": "1 sur 6",
+    "f": [
+     "1 sur 2",
+     "6 sur 6"
+    ],
+    "e": "<strong>1 chance sur 6</strong>."
+   },
+   {
+    "q": "Quelle est la probabilité d'obtenir un nombre pair ?",
+    "r": "1 sur 2",
+    "f": [
+     "1 sur 6",
+     "2 sur 6"
+    ],
+    "e": "3 faces sur 6 : <strong>1 sur 2</strong>."
+   },
+   {
+    "q": "Quel savant a posé les bases du calcul des probabilités ?",
+    "r": "Blaise Pascal",
+    "f": [
+     "Louis Pasteur",
+     "Gutenberg"
+    ],
+    "e": "C'est <strong>Blaise Pascal</strong>, avec Pierre de Fermat."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ }
+]);
+
 /* ============================================================
    LES DIAPORAMAS DES SAVANTS (bouton 🎬 du bandeau, comme dans Mnemart)
    Pourquoi : la mémoire, ce n'est pas seulement celle des leçons ; c'est aussi celle de l'histoire des sciences.
