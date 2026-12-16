@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v17';
+const APP_VERSION = 'v18';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -7787,6 +7787,356 @@ SAVANTS.push(...[
      "les jeux publics"
     ],
     "e": "Ce sont <strong>les travaux publics</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Pêcheur",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-pecheur",
+  "partie": "geo",
+  "apres": "65-ressources",
+  "titre": "Un métier : pêcheur",
+  "retenir": "Le marin-pêcheur capture les poissons en mer ; pour que la ressource ne s'épuise pas, la pêche est limitée par des quotas.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Killybegs_Harbour_Fishing_Trawler_SO_716_Sheanne_2007_08_21.jpg?width=1280",
+   "leg": "Un chalutier dans un port de pêche"
+  },
+  "texte": "Tu viens d'étudier les ressources limitées de la planète. Les poissons de la mer en font partie. Le marin-pêcheur part en mer sur un bateau de pêche. Sur un chalutier comme celui-ci, on traîne un grand filet en forme d'entonnoir, le chalut. D'autres pêcheurs posent des casiers pour les crabes et les homards, ou des lignes avec des hameçons. C'est un métier dur et dangereux : on travaille par tous les temps, la nuit, parfois plusieurs jours loin de la côte, sur un pont qui bouge et qui glisse. Au retour, le poisson est vendu à la criée, une vente aux enchères sur le port, puis transporté au frais jusqu'aux poissonneries. Mais si l'on pêche trop, les poissons n'ont pas le temps de se reproduire, et l'espèce disparaît d'une région. C'est pourquoi l'Union européenne fixe des quotas : une quantité maximale de poissons de chaque espèce qu'on a le droit de pêcher chaque année.",
+  "questions": [
+   {
+    "q": "Comment s'appelle le grand filet traîné par un chalutier ?",
+    "r": "le chalut",
+    "f": [
+     "le casier",
+     "la nasse à papillons"
+    ],
+    "e": "C'est <strong>le chalut</strong>."
+   },
+   {
+    "q": "Où le poisson est-il vendu au retour de la pêche ?",
+    "r": "à la criée",
+    "f": [
+     "à la mairie",
+     "à la gare"
+    ],
+    "e": "Il est vendu <strong>à la criée</strong>, aux enchères."
+   },
+   {
+    "q": "À quoi servent les quotas de pêche ?",
+    "r": "à éviter que les poissons disparaissent",
+    "f": [
+     "à pêcher plus vite",
+     "à vendre plus cher"
+    ],
+    "e": "Ils limitent la pêche pour que <strong>les espèces ne disparaissent pas</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Conducteur de train",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-conducteur-train",
+  "partie": "geo",
+  "apres": "65-metropole",
+  "titre": "Un métier : conducteur de train",
+  "retenir": "Le conducteur de train transporte chaque jour des milliers de voyageurs ; dans les métropoles, trains et métros permettent à des millions de personnes de se déplacer.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Claude_Monet_-_The_Saint-Lazare_Station_-_Google_Art_Project.jpg?width=1280",
+   "leg": "La Gare Saint-Lazare, tableau de Claude Monet (1877), musée d'Orsay"
+  },
+  "texte": "Tu viens d'étudier la vie dans une métropole. Chaque matin, des millions d'habitants vont travailler, souvent en train, en métro ou en RER. Le conducteur de train est seul dans sa cabine, mais il est responsable de centaines de voyageurs. Il surveille les signaux le long de la voie, respecte les vitesses et les horaires, et freine au bon endroit à chaque gare. Il connaît sa ligne par cœur : chaque courbe, chaque pente, chaque signal. Il travaille aussi la nuit, le week-end et les jours fériés, car les trains circulent tout le temps. Voici la gare Saint-Lazare à Paris, peinte par Claude Monet en 1877. Les locomotives à vapeur crachent leurs fumées sous la grande verrière. Aujourd'hui, c'est l'une des gares les plus fréquentées d'Europe. Le train reste l'un des transports qui polluent le moins par voyageur.",
+  "questions": [
+   {
+    "q": "Que surveille le conducteur le long de la voie ?",
+    "r": "les signaux",
+    "f": [
+     "les nuages",
+     "les vaches"
+    ],
+    "e": "Il surveille <strong>les signaux</strong>."
+   },
+   {
+    "q": "Quel peintre a peint la gare Saint-Lazare ?",
+    "r": "Claude Monet",
+    "f": [
+     "Rembrandt",
+     "Léonard de Vinci"
+    ],
+    "e": "C'est <strong>Claude Monet</strong>, en 1877."
+   },
+   {
+    "q": "Pourquoi le train est-il bon pour l'environnement ?",
+    "r": "il pollue peu par voyageur",
+    "f": [
+     "il est très lent",
+     "il ne roule pas"
+    ],
+    "e": "Il <strong>pollue peu par voyageur</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Policier, gendarme",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-gendarme",
+  "partie": "emc",
+  "apres": "65-emc-democratie",
+  "titre": "Un métier : policier et gendarme",
+  "retenir": "Policiers et gendarmes font respecter la loi et protègent les personnes ; les gendarmes sont des militaires, surtout présents à la campagne.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/K%C3%A9pi_gendarmerie_GAV.png?width=1280",
+   "leg": "Le képi de la gendarmerie nationale"
+  },
+  "texte": "Tu viens d'apprendre à vivre dans une société démocratique, où la loi est la même pour tous. Pour la faire respecter, il y a des policiers et des gendarmes. Ils ont les mêmes missions : protéger les personnes et les biens, aider les victimes, enquêter sur les délits, régler la circulation, intervenir quand quelqu'un appelle le dix-sept. La différence ? Les policiers travaillent surtout dans les villes et dépendent du ministère de l'Intérieur. Les gendarmes sont des militaires et veillent surtout sur les campagnes et les petites villes. Voici leur képi. Dans une démocratie, les policiers et les gendarmes doivent eux-mêmes respecter la loi. Ils ne décident pas des punitions : c'est le juge qui décide, après un procès. Ce sont des métiers de service public, au service de tous les citoyens.",
+  "questions": [
+   {
+    "q": "Quel numéro appelle-t-on pour joindre la police ou la gendarmerie ?",
+    "r": "le 17",
+    "f": [
+     "le 15",
+     "le 3615"
+    ],
+    "e": "On appelle <strong>le 17</strong>."
+   },
+   {
+    "q": "Quelle est la particularité des gendarmes ?",
+    "r": "ce sont des militaires",
+    "f": [
+     "ce sont des juges",
+     "ce sont des pompiers"
+    ],
+    "e": "Les gendarmes sont <strong>des militaires</strong>."
+   },
+   {
+    "q": "Qui décide d'une punition dans une démocratie ?",
+    "r": "le juge, après un procès",
+    "f": [
+     "le policier",
+     "la victime"
+    ],
+    "e": "C'est <strong>le juge, après un procès</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Ouvrier d'usine",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-ouvrier-usine",
+  "partie": "histoire",
+  "apres": "43-france19",
+  "titre": "Un métier : ouvrier d'usine",
+  "retenir": "Au dix-neuvième siècle, des millions d'ouvriers travaillent dans les usines, dans des conditions très dures ; ils obtiennent peu à peu des droits par leurs luttes.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Adolph_Menzel_-_Eisenwalzwerk_-_Google_Art_Project.jpg?width=1280",
+   "leg": "Le Laminoir, tableau d'Adolph Menzel (1875), Berlin"
+  },
+  "texte": "Tu viens d'étudier la société française du dix-neuvième siècle. Avec la révolution industrielle naît un groupe nouveau et très nombreux : les ouvriers d'usine. Voici un laminoir, une usine où l'on aplatit l'acier rouge entre d'énormes rouleaux. Le peintre allemand Adolph Menzel l'a peint en 1875 : la chaleur, le bruit, l'effort, et à droite, des ouvriers qui mangent à la hâte. À cette époque, on travaille souvent douze heures par jour, six jours sur sept. Des enfants travaillent aussi. Les salaires sont bas, et il n'y a ni congés, ni retraite. Peu à peu, les ouvriers s'organisent en syndicats et obtiennent des lois : interdiction du travail des jeunes enfants, droit de grève, journée de huit heures, puis congés payés. Aujourd'hui, l'ouvrier d'usine travaille souvent avec des machines automatiques et des robots, qu'il pilote et surveille.",
+  "questions": [
+   {
+    "q": "Combien d'heures par jour travaillaient souvent les ouvriers au dix-neuvième siècle ?",
+    "r": "douze heures",
+    "f": [
+     "trois heures",
+     "vingt-quatre heures"
+    ],
+    "e": "Souvent <strong>douze heures par jour</strong>."
+   },
+   {
+    "q": "Comment les ouvriers ont-ils obtenu des droits ?",
+    "r": "en s'organisant en syndicats",
+    "f": [
+     "en attendant sans rien dire",
+     "grâce aux robots"
+    ],
+    "e": "Ils se sont organisés en <strong>syndicats</strong>."
+   },
+   {
+    "q": "Que montre le tableau de Menzel ?",
+    "r": "un laminoir où l'on travaille l'acier",
+    "f": [
+     "un champ de blé",
+     "une plage"
+    ],
+    "e": "Il montre <strong>un laminoir</strong>, une usine d'acier."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Militaire",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-militaire",
+  "partie": "emc",
+  "apres": "43-emc-democratie",
+  "titre": "Un métier : militaire",
+  "retenir": "Les militaires défendent le pays et ses citoyens, sous l'autorité du président de la République ; ils participent aussi à des missions de paix et de secours.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Edouard_Detaille_-_The_Dream_-_Google_Art_Project.jpg?width=1280",
+   "leg": "Le Rêve, tableau d'Édouard Detaille (1888), musée d'Orsay"
+  },
+  "texte": "Tu viens d'étudier comment faire vivre la démocratie. Pour la protéger, la France a une armée, au service de la nation. Les militaires de l'armée de Terre, de la Marine et de l'armée de l'Air et de l'Espace défendent le territoire et ses habitants. Leur chef suprême est le président de la République, élu par les citoyens : dans une démocratie, l'armée obéit au pouvoir civil. Ils participent aussi à des missions de paix à l'étranger, sous l'autorité des Nations unies, et aident lors des catastrophes : inondations, incendies, tempêtes. Depuis 1997, il n'y a plus de service militaire obligatoire : les militaires sont des professionnels. Mais chaque jeune Français participe à la Journée défense et citoyenneté. Sur ce tableau d'Édouard Detaille, des soldats dorment dans un champ, et rêvent des armées victorieuses du passé, qui défilent dans le ciel.",
+  "questions": [
+   {
+    "q": "Qui est le chef des armées en France ?",
+    "r": "le président de la République",
+    "f": [
+     "le maire",
+     "le chef de gare"
+    ],
+    "e": "C'est <strong>le président de la République</strong>."
+   },
+   {
+    "q": "Depuis quand le service militaire n'est-il plus obligatoire ?",
+    "r": "depuis 1997",
+    "f": [
+     "depuis 1789",
+     "il l'est toujours"
+    ],
+    "e": "<strong>Depuis 1997</strong>."
+   },
+   {
+    "q": "À quelle journée participe chaque jeune Français ?",
+    "r": "la Journée défense et citoyenneté",
+    "f": [
+     "la Journée de la pizza",
+     "la Fête de la musique"
+    ],
+    "e": "À la <strong>Journée défense et citoyenneté</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Avocat",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-avocat",
+  "partie": "emc",
+  "apres": "43-emc-droit",
+  "titre": "Un métier : avocat",
+  "retenir": "L'avocat défend une personne devant la justice ; dans un État de droit, toute personne a droit à un avocat et est présumée innocente jusqu'à son jugement.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Honor%C3%A9_Daumier_-_Three_Lawyers_-_Google_Art_Project.jpg?width=1280",
+   "leg": "Trois avocats, tableau d'Honoré Daumier"
+  },
+  "texte": "Tu viens d'étudier l'État de droit : la loi s'impose à tous, y compris à l'État. L'avocat en est l'un des gardiens. Dans un État de droit, toute personne accusée a droit à un procès équitable, et à être défendue par un avocat, même si elle n'a pas d'argent : l'État paie alors l'avocat. Toute personne est présumée innocente tant qu'un tribunal ne l'a pas déclarée coupable. L'avocat veille à ce que ses droits soient respectés. Au tribunal, l'avocat porte une robe noire. Il prépare le dossier, cherche les preuves, puis plaide : il prend la parole pour convaincre les juges. Il conseille aussi les personnes et les entreprises dans toutes sortes d'affaires. Le peintre et caricaturiste Honoré Daumier, au dix-neuvième siècle, adorait dessiner les avocats en robe, avec humour, dans les couloirs du Palais de justice de Paris.",
+  "questions": [
+   {
+    "q": "Que veut dire être présumé innocent ?",
+    "r": "être considéré innocent tant qu'on n'est pas jugé coupable",
+    "f": [
+     "être toujours innocent",
+     "être déjà coupable"
+    ],
+    "e": "On est <strong>considéré innocent tant qu'un tribunal n'a pas jugé</strong>."
+   },
+   {
+    "q": "Que fait l'avocat au tribunal ?",
+    "r": "il plaide pour défendre son client",
+    "f": [
+     "il décide de la peine",
+     "il arrête les suspects"
+    ],
+    "e": "Il <strong>plaide</strong> pour défendre son client."
+   },
+   {
+    "q": "Que se passe-t-il si un accusé n'a pas d'argent pour payer un avocat ?",
+    "r": "l'État paie l'avocat",
+    "f": [
+     "il n'a pas d'avocat",
+     "il doit se défendre seul"
+    ],
+    "e": "<strong>L'État paie l'avocat</strong> : tout le monde a droit à une défense."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Couturier",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-couturier",
+  "partie": "geo",
+  "apres": "43-mondialisation",
+  "titre": "Un métier : couturier",
+  "retenir": "Le couturier dessine, coupe et coud les vêtements ; aujourd'hui, la plupart des vêtements sont fabriqués loin de chez nous : c'est un exemple de mondialisation.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Sewing_machine_antigo.jpg?width=1280",
+   "leg": "Une machine à coudre ancienne"
+  },
+  "texte": "Tu viens d'étudier les espaces transformés par la mondialisation. Regarde l'étiquette de ton tee-shirt : il a beaucoup voyagé ! Un tee-shirt peut être fait avec du coton cultivé en Inde, filé et tissé en Chine, cousu au Bangladesh, puis transporté en porte-conteneurs jusqu'au Havre, et vendu en France. Il a fait le tour du monde avant d'arriver dans ton armoire. Pourquoi si loin ? Parce que les salaires y sont beaucoup plus bas. Mais les conditions de travail des ouvrières du textile y sont souvent très dures. En France, le métier de couturier existe toujours : dans la haute couture à Paris, qui crée des vêtements d'exception, dans les ateliers de retouche, et chez de jeunes marques qui veulent refabriquer en France. Le couturier dessine un modèle, réalise un patron, coupe le tissu et l'assemble à la machine à coudre, comme celle-ci.",
+  "questions": [
+   {
+    "q": "Pourquoi beaucoup de vêtements sont-ils fabriqués en Asie ?",
+    "r": "les salaires y sont plus bas",
+    "f": [
+     "il y fait plus froid",
+     "il n'y a pas de tissu en France"
+    ],
+    "e": "Parce que <strong>les salaires y sont plus bas</strong>."
+   },
+   {
+    "q": "Comment le tee-shirt arrive-t-il d'Asie jusqu'en France ?",
+    "r": "en porte-conteneurs",
+    "f": [
+     "à pied",
+     "par la poste à vélo"
+    ],
+    "e": "Il voyage <strong>en porte-conteneurs</strong>."
+   },
+   {
+    "q": "Quelle ville est célèbre pour sa haute couture ?",
+    "r": "Paris",
+    "f": [
+     "Le Havre",
+     "Lyon"
+    ],
+    "e": "<strong>Paris</strong> est la capitale de la haute couture."
    }
   ],
   "cours": [

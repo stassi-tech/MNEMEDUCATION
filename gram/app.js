@@ -52,7 +52,7 @@ function versLeTableau() {
    v122 : la voix traduit en phrases les « + » et les « = » des formules (voir formulesEnMots).
    v121 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation,
    fiche du joueur, scores) ; le choix droitier / gaucher est aussi dans Mes paramètres techniques.*/
-const APP_VERSION = 'v144';
+const APP_VERSION = 'v145';
 
 const $ = (id) => document.getElementById(id);
 
@@ -7923,6 +7923,61 @@ const SAVANTS = [
 ];
 const DIAPO_INTRO = 'Les savants qui ont fait l\'histoire de la grammaire racontent leur vie, en images.';
 
+/* ============================================================
+   16 déc. 2026 (Stéphane) : LES DIAPORAMAS DE MÉTIERS (cases vertes), dans le parcours comme les savants.
+   ============================================================ */
+SAVANTS.push(...[
+ {
+  "niveau": "6e – 5e",
+  "nom": "Secrétaire",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-secretaire",
+  "partie": "temps",
+  "apres": "c65-cond",
+  "titre": "Un métier : secrétaire",
+  "retenir": "Le secrétaire, ou assistant de direction, organise le travail d'un service et rédige des courriers sans faute, en utilisant les formules de politesse, souvent au conditionnel.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Olympia_Simplex.jpg?width=1280",
+   "leg": "Une machine à écrire"
+  },
+  "texte": "Tu viens de travailler le conditionnel présent. C'est le temps de la politesse, et le secrétaire s'en sert tous les jours ! Le secrétaire, qu'on appelle aussi assistant de direction, organise le travail d'un bureau : il répond au téléphone, gère les rendez-vous, classe les documents et rédige le courrier. Dans une lettre ou un courriel professionnel, on n'écrit pas « Je veux un rendez-vous », mais « Je souhaiterais vous rencontrer » ou « Pourriez-vous me répondre ? ». Le conditionnel adoucit la demande. Un courrier envoyé au nom d'une entreprise doit être parfait : la moindre faute d'orthographe ou d'accord fait mauvaise impression. Autrefois, le secrétaire tapait les lettres sur une machine à écrire comme celle-ci, très vite et sans regarder le clavier. Aujourd'hui, c'est l'ordinateur, mais l'exigence est la même.",
+  "questions": [
+   {
+    "q": "Quelle phrase est la plus polie ?",
+    "r": "Je souhaiterais vous rencontrer.",
+    "f": [
+     "Je veux vous voir.",
+     "Venez me voir."
+    ],
+    "e": "<strong>Je souhaiterais</strong> : le conditionnel adoucit la demande."
+   },
+   {
+    "q": "À quel temps est « Pourriez-vous » ?",
+    "r": "au conditionnel présent",
+    "f": [
+     "au futur",
+     "au passé simple"
+    ],
+    "e": "« Pourriez » est au <strong>conditionnel présent</strong>."
+   },
+   {
+    "q": "Sur quoi tapait-on les lettres avant l'ordinateur ?",
+    "r": "une machine à écrire",
+    "f": [
+     "un téléphone",
+     "une tablette"
+    ],
+    "e": "On les tapait sur <strong>une machine à écrire</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ }
+]);
 /* ============================================================
    LES DIAPORAMAS DES SAVANTS (bouton 🎬 du bandeau, comme dans Mnemart)
    Pourquoi : la mémoire, ce n'est pas seulement celle des leçons ; c'est aussi celle de l'histoire des sciences.

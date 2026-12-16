@@ -66,7 +66,7 @@
    v47 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v48 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v54';
+const APP_VERSION = 'v55';
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
    v6 : les exercices et les quiz de cours du 6e – 5e (relatifs, calcul littéral, π, statistiques, probabilités, symétrie centrale…).
@@ -8006,6 +8006,256 @@ SAVANTS.push(...[
      "Rembrandt"
     ],
     "e": "C'est <strong>Velázquez</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Peintre en bâtiment",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-peintre-batiment",
+  "partie": "grandeurs",
+  "apres": "65-aires",
+  "titre": "Un métier : peintre en bâtiment",
+  "retenir": "Le peintre en bâtiment prépare et peint les murs ; il calcule l'aire à couvrir pour acheter la bonne quantité de peinture.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Bright_blue_paint_fills_a_bucket.jpg?width=1280",
+   "leg": "Un seau de peinture et un rouleau"
+  },
+  "texte": "Tu viens de calculer des aires. Le peintre en bâtiment le fait avant chaque chantier ! Avant de peindre, il prépare les murs : il rebouche les trous, ponce, protège le sol et les fenêtres. Puis il passe une sous-couche, et enfin deux couches de peinture au rouleau et au pinceau. Pour savoir combien de peinture acheter, il calcule l'aire des murs. Un mur de quatre mètres de long et deux mètres cinquante de haut mesure dix mètres carrés. Sur un pot, il est écrit, par exemple : un litre pour dix mètres carrés. Pour deux couches sur ce mur, il faut donc deux litres. On enlève l'aire des portes et des fenêtres, qu'on ne peint pas. Le peintre doit être soigneux et précis : une belle peinture, sans traces ni coulures, ça se voit tout de suite !",
+  "questions": [
+   {
+    "q": "Quelle est l'aire d'un mur de 4 m sur 2,5 m ?",
+    "r": "10 m²",
+    "f": [
+     "6,5 m²",
+     "13 m²"
+    ],
+    "e": "4 × 2,5 = <strong>10 m²</strong>."
+   },
+   {
+    "q": "Un litre couvre 10 m². Combien faut-il pour deux couches sur 10 m² ?",
+    "r": "2 litres",
+    "f": [
+     "1 litre",
+     "20 litres"
+    ],
+    "e": "Deux couches : <strong>2 litres</strong>."
+   },
+   {
+    "q": "Que fait le peintre avant de peindre ?",
+    "r": "il prépare les murs",
+    "f": [
+     "il mange",
+     "il démolit la maison"
+    ],
+    "e": "Il <strong>prépare les murs</strong> : il rebouche, ponce, protège."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Vendeur",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-vendeur",
+  "partie": "grandeurs",
+  "apres": "43-pct",
+  "titre": "Un métier : vendeur",
+  "retenir": "Le vendeur conseille les clients et applique les remises : une baisse de 30 % revient à multiplier le prix par 0,7.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Galerie_Lafayette_Haussmann_Dome.jpg?width=1280",
+   "leg": "La coupole des Galeries Lafayette, grand magasin parisien"
+  },
+  "texte": "Tu viens de calculer des évolutions en pourcentage. Pendant les soldes, le vendeur le fait des dizaines de fois par jour ! Le vendeur accueille les clients, les écoute, leur présente les produits et les conseille. Il range le magasin, met en valeur les articles en vitrine et encaisse les achats. Pendant les soldes, une étiquette annonce : moins trente pour cent. Un pull à cinquante euros coûte alors cinquante fois zéro virgule sept, soit trente-cinq euros. Baisser de trente pour cent, c'est garder soixante-dix pour cent du prix. Attention au piège : une baisse de vingt pour cent suivie d'une autre baisse de vingt pour cent ne fait pas une baisse de quarante pour cent, mais de trente-six pour cent ! Voici la coupole des Galeries Lafayette, à Paris : les grands magasins sont nés au dix-neuvième siècle, avec des milliers de vendeurs et de vendeuses.",
+  "questions": [
+   {
+    "q": "Un pull à 50 € est soldé à −30 %. Quel est son nouveau prix ?",
+    "r": "35 €",
+    "f": [
+     "20 €",
+     "15 €"
+    ],
+    "e": "50 × 0,7 = <strong>35 €</strong>."
+   },
+   {
+    "q": "Baisser un prix de 30 %, c'est le multiplier par…",
+    "r": "0,7",
+    "f": [
+     "0,3",
+     "1,3"
+    ],
+    "e": "On garde 70 % : on multiplie par <strong>0,7</strong>."
+   },
+   {
+    "q": "Deux baisses successives de 20 % donnent une baisse de…",
+    "r": "36 %",
+    "f": [
+     "40 %",
+     "20 %"
+    ],
+    "e": "0,8 × 0,8 = 0,64 : une baisse de <strong>36 %</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Chauffeur routier",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-chauffeur",
+  "partie": "grandeurs",
+  "apres": "43-comp",
+  "titre": "Un métier : chauffeur routier",
+  "retenir": "Le chauffeur routier transporte les marchandises ; il calcule durées et distances avec la vitesse moyenne et doit respecter des temps de repos.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Trailer_Truck_5.jpg?width=1280",
+   "leg": "Un camion semi-remorque sur l'autoroute"
+  },
+  "texte": "Tu viens d'étudier les grandeurs composées, comme la vitesse, en kilomètres par heure. Le chauffeur routier s'en sert tout le temps ! Il transporte les marchandises d'une ville à l'autre, parfois d'un pays à l'autre, avec un camion semi-remorque de quarante tonnes. La plupart des produits du supermarché ont voyagé en camion. Pour prévoir son trajet, il utilise la vitesse moyenne. Six cents kilomètres à soixante-quinze kilomètres par heure de moyenne, cela fait six cents divisé par soixante-quinze : huit heures de route. Mais la loi l'oblige à faire une pause de quarante-cinq minutes toutes les quatre heures et demie de conduite, pour éviter les accidents dus à la fatigue. Un appareil, le chronotachygraphe, enregistre tout. Le chauffeur de bus et le chauffeur de taxi transportent, eux, des personnes : ils doivent en plus être aimables et rassurants.",
+  "questions": [
+   {
+    "q": "600 km à 75 km/h de moyenne : combien d'heures de route ?",
+    "r": "8 heures",
+    "f": [
+     "6 heures",
+     "10 heures"
+    ],
+    "e": "600 ÷ 75 = <strong>8 heures</strong>."
+   },
+   {
+    "q": "Pourquoi le chauffeur doit-il faire des pauses ?",
+    "r": "pour éviter les accidents dus à la fatigue",
+    "f": [
+     "pour manger plus",
+     "pour attendre la nuit"
+    ],
+    "e": "Pour <strong>éviter les accidents dus à la fatigue</strong>."
+   },
+   {
+    "q": "En quelle unité mesure-t-on une vitesse sur la route ?",
+    "r": "en kilomètres par heure",
+    "f": [
+     "en kilogrammes",
+     "en litres"
+    ],
+    "e": "En <strong>kilomètres par heure</strong>, km/h."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Employé de banque",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-banque",
+  "partie": "nombres",
+  "apres": "43-fonc",
+  "titre": "Un métier : employé de banque",
+  "retenir": "Le conseiller bancaire gère les comptes, l'épargne et les prêts ; les intérêts simples sont proportionnels à la somme placée, comme une fonction linéaire.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Euro_coins_and_banknotes_%28cropped%29.jpg?width=1280",
+   "leg": "Des pièces et des billets en euros"
+  },
+  "texte": "Tu viens d'étudier les fonctions linéaires. Elles servent à calculer des intérêts ! L'employé de banque, ou conseiller bancaire, ouvre les comptes de ses clients, les aide à épargner et étudie leurs demandes de prêt pour acheter une maison ou une voiture. Quand tu places de l'argent sur un livret d'épargne, la banque te verse des intérêts. Avec un taux de trois pour cent par an, cent euros rapportent trois euros, deux cents euros rapportent six euros. L'intérêt est proportionnel à la somme : c'est une fonction linéaire, f de x égale zéro virgule zéro trois fois x. À l'inverse, quand on emprunte, c'est le client qui paie des intérêts à la banque. Le conseiller doit vérifier que le client pourra rembourser sans difficulté. Ce métier demande de la rigueur, de l'honnêteté, et le sens du conseil.",
+  "questions": [
+   {
+    "q": "À 3 % par an, combien rapportent 200 € en un an ?",
+    "r": "6 €",
+    "f": [
+     "3 €",
+     "60 €"
+    ],
+    "e": "200 × 0,03 = <strong>6 €</strong>."
+   },
+   {
+    "q": "Quelle fonction donne l'intérêt d'une somme x placée à 3 % ?",
+    "r": "f(x) = 0,03x",
+    "f": [
+     "f(x) = x + 3",
+     "f(x) = 3"
+    ],
+    "e": "C'est la fonction linéaire <strong>f(x) = 0,03x</strong>."
+   },
+   {
+    "q": "Qui paie des intérêts quand on emprunte ?",
+    "r": "le client qui emprunte",
+    "f": [
+     "la banque",
+     "personne"
+    ],
+    "e": "C'est <strong>le client</strong> qui paie des intérêts."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Ingénieur",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-ingenieur",
+  "partie": "geometrie",
+  "apres": "43-pyth",
+  "titre": "Un métier : ingénieur",
+  "retenir": "L'ingénieur conçoit des ponts, des machines, des réseaux ; il utilise les mathématiques, comme le théorème de Pythagore, pour calculer et vérifier.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/00_0237_Millau_-_D%C3%A9partement_Aveyron.jpg?width=1280",
+   "leg": "Le viaduc de Millau, dans l'Aveyron"
+  },
+  "texte": "Tu viens d'étudier le théorème de Pythagore. Les ingénieurs s'en servent pour calculer des longueurs qu'on ne peut pas mesurer directement. Rappelle-toi : dans un triangle rectangle, le carré de la longueur de l'hypoténuse est égal à la somme des carrés des deux autres côtés. Un câble tendu, une rampe, une poutre en diagonale : pour connaître leur longueur, l'ingénieur utilise Pythagore. Voici le viaduc de Millau, dans l'Aveyron. C'est le pont le plus haut du monde : sa plus haute pile mesure plus de trois cents mètres, plus que la tour Eiffel ! Des ingénieurs ont calculé la résistance de chaque câble au vent et au poids des camions. Il y a des ingénieurs dans tous les domaines : les ponts et les routes, l'énergie, l'aéronautique, l'informatique, la médecine. Tous résolvent des problèmes concrets grâce aux sciences. Pour devenir ingénieur, il faut aimer les mathématiques et étudier environ cinq ans après le baccalauréat.",
+  "questions": [
+   {
+    "q": "Dans un triangle rectangle de côtés 3 et 4, combien mesure l'hypoténuse ?",
+    "r": "5",
+    "f": [
+     "7",
+     "12"
+    ],
+    "e": "3² + 4² = 9 + 16 = 25, donc l'hypoténuse mesure <strong>5</strong>."
+   },
+   {
+    "q": "Dans quel département se trouve le viaduc de Millau ?",
+    "r": "l'Aveyron",
+    "f": [
+     "le Finistère",
+     "le Nord"
+    ],
+    "e": "Il est dans <strong>l'Aveyron</strong>."
+   },
+   {
+    "q": "À quoi sert le théorème de Pythagore pour un ingénieur ?",
+    "r": "calculer des longueurs qu'on ne peut pas mesurer",
+    "f": [
+     "peindre les ponts",
+     "choisir les couleurs"
+    ],
+    "e": "À <strong>calculer des longueurs</strong> qu'on ne peut pas mesurer directement."
    }
   ],
   "cours": [

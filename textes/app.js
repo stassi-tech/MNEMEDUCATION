@@ -70,7 +70,7 @@
          la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
          Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v29';
+const APP_VERSION = 'v30';
 
 
 const $ = (id) => document.getElementById(id);
@@ -7158,6 +7158,56 @@ SAVANTS.push(...[
      "en lisant sans regarder"
     ],
     "e": "On peut <strong>changer de voix pour chaque personnage</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Journaliste",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-journaliste",
+  "partie": "lire",
+  "apres": "65-docs",
+  "titre": "Un métier : journaliste",
+  "retenir": "Le journaliste recherche l'information, la vérifie à plusieurs sources et l'écrit clairement : qui, quoi, où, quand, comment, pourquoi.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Petit_Journal_Suppl%C3%A9ment_Illustr%C3%A9_Dimanche_24_Juillet_1904.jpg?width=1280",
+   "leg": "La une du Petit Journal, supplément illustré, en 1904"
+  },
+  "texte": "Tu viens de lire un documentaire : un texte qui informe. Le journaliste, lui, informe chaque jour sur ce qui se passe dans le monde. Il cherche l'information : il se rend sur place, interroge des témoins, consulte des documents. Puis il la vérifie auprès de plusieurs sources, pour ne pas répandre une fausse nouvelle. Un bon article répond dès le début à six questions : qui, quoi, où, quand, comment, et pourquoi. Il porte un titre court et frappant, qui donne envie de lire. Il y a cent vingt ans, les journaux comme le Petit Journal vendaient des millions d'exemplaires. Leur une, en couleurs, montrait l'événement de la semaine. Aujourd'hui, les journalistes écrivent aussi pour Internet, la radio et la télévision. Dans une démocratie, la liberté de la presse est essentielle : elle permet aux citoyens d'être informés et de se faire leur propre opinion.",
+  "questions": [
+   {
+    "q": "Pourquoi le journaliste vérifie-t-il ses informations à plusieurs sources ?",
+    "r": "pour ne pas répandre une fausse nouvelle",
+    "f": [
+     "pour écrire plus long",
+     "pour s'amuser"
+    ],
+    "e": "Pour <strong>ne pas répandre de fausse nouvelle</strong>."
+   },
+   {
+    "q": "À combien de questions répond le début d'un bon article ?",
+    "r": "six : qui, quoi, où, quand, comment, pourquoi",
+    "f": [
+     "une seule",
+     "aucune"
+    ],
+    "e": "À <strong>six questions</strong> : qui, quoi, où, quand, comment, pourquoi."
+   },
+   {
+    "q": "Pourquoi la liberté de la presse est-elle essentielle en démocratie ?",
+    "r": "elle permet aux citoyens d'être informés",
+    "f": [
+     "elle fait vendre du papier",
+     "elle remplace l'école"
+    ],
+    "e": "Elle <strong>permet aux citoyens d'être informés</strong> et de se faire une opinion."
    }
   ],
   "cours": [

@@ -61,7 +61,7 @@
    v42 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v43 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v50';
+const APP_VERSION = 'v51';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -9537,6 +9537,256 @@ SAVANTS.push(...[
      "une addition"
     ],
     "e": "On répète avec <strong>une boucle</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Pharmacien",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-pharmacien",
+  "partie": "matiere",
+  "apres": "65-particules",
+  "titre": "Un métier : pharmacien",
+  "retenir": "Le pharmacien délivre les médicaments, vérifie l'ordonnance et conseille ; il connaît les mélanges, les dissolutions et les dosages.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Th%C3%A9riaque_-_mus%C3%A9e_HCL_-_pot_canon_-_pharmacie_%C3%A0_l%27H%C3%B4tel-Dieu.jpg?width=1280",
+   "leg": "Un ancien pot de pharmacie, à l'Hôtel-Dieu de Lyon"
+  },
+  "texte": "Tu viens d'étudier le modèle particulaire : les mélanges, la dissolution, les solutions. Le pharmacien est un spécialiste de ces questions. À la pharmacie, il lit l'ordonnance écrite par le médecin, vérifie que les médicaments ne sont pas dangereux ensemble, et explique comment les prendre. Un comprimé effervescent qu'on dissout dans un verre d'eau, un sirop, une pommade : chaque médicament est un mélange précis, où chaque substance est dosée au milligramme. Autrefois, l'apothicaire préparait lui-même les remèdes, avec des plantes et des minéraux, dans de beaux pots de faïence comme celui-ci. Aujourd'hui, le pharmacien fait encore parfois des préparations, mais la plupart des médicaments sont fabriqués en usine. Pour devenir pharmacien, il faut étudier six ans après le baccalauréat.",
+  "questions": [
+   {
+    "q": "Que vérifie le pharmacien sur l'ordonnance ?",
+    "r": "que les médicaments ne sont pas dangereux ensemble",
+    "f": [
+     "l'adresse du malade seulement",
+     "la couleur du papier"
+    ],
+    "e": "Il vérifie que <strong>les médicaments ne sont pas dangereux ensemble</strong>."
+   },
+   {
+    "q": "Que devient un comprimé effervescent dans l'eau ?",
+    "r": "il se dissout",
+    "f": [
+     "il gèle",
+     "il grossit"
+    ],
+    "e": "Il <strong>se dissout</strong> : on obtient une solution."
+   },
+   {
+    "q": "Comment s'appelait autrefois le pharmacien ?",
+    "r": "l'apothicaire",
+    "f": [
+     "le forgeron",
+     "le cordonnier"
+    ],
+    "e": "On l'appelait <strong>l'apothicaire</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Mécanicien automobile",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-mecanicien",
+  "partie": "technique",
+  "apres": "65-chaines",
+  "titre": "Un métier : mécanicien automobile",
+  "retenir": "Le mécanicien entretient et répare les véhicules ; il connaît la chaîne d'énergie du moteur et utilise de plus en plus l'électronique.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/MG_C_GT_engine_bay_Downton_%288040849607%29.jpg?width=1280",
+   "leg": "Le moteur d'une voiture, capot ouvert"
+  },
+  "texte": "Tu viens d'étudier la chaîne d'énergie : l'énergie est stockée, transformée, puis transmise. Dans une voiture, le mécanicien la connaît par cœur. Dans une voiture à essence, l'énergie est stockée dans le carburant. Le moteur la transforme en mouvement en brûlant l'essence. La boîte de vitesses et les roues transmettent ce mouvement. Le mécanicien fait la vidange de l'huile, change les plaquettes de frein, les pneus, vérifie les phares. Quand une voiture tombe en panne, il cherche d'où vient le problème, comme un médecin. Aujourd'hui, il branche un ordinateur sur la voiture pour lire les messages d'erreur de ses capteurs. Avec les voitures électriques, le métier change : moins de pièces qui s'usent, mais des batteries et de l'électronique à connaître. Il faut se former toute sa vie !",
+  "questions": [
+   {
+    "q": "Où est stockée l'énergie dans une voiture à essence ?",
+    "r": "dans le carburant",
+    "f": [
+     "dans les pneus",
+     "dans les sièges"
+    ],
+    "e": "Elle est stockée <strong>dans le carburant</strong>."
+   },
+   {
+    "q": "Que transforme le moteur ?",
+    "r": "l'énergie du carburant en mouvement",
+    "f": [
+     "l'eau en glace",
+     "la lumière en son"
+    ],
+    "e": "Il transforme <strong>l'énergie du carburant en mouvement</strong>."
+   },
+   {
+    "q": "Comment le mécanicien lit-il les messages d'erreur d'une voiture moderne ?",
+    "r": "avec un ordinateur",
+    "f": [
+     "avec une loupe",
+     "en écoutant la radio"
+    ],
+    "e": "Il branche <strong>un ordinateur</strong> sur la voiture."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Soudeur",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-soudeur",
+  "partie": "matiere",
+  "apres": "43-ohm",
+  "titre": "Un métier : soudeur",
+  "retenir": "Le soudeur assemble des pièces de métal en les faisant fondre ; la soudure à l'arc utilise un courant électrique très intense.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Welding_Sparks_%283843951412%29.jpg?width=1280",
+   "leg": "Les étincelles d'une soudure à l'arc"
+  },
+  "texte": "Tu viens d'étudier la tension, l'intensité et la loi d'Ohm. Le soudeur utilise l'électricité d'une façon spectaculaire ! Pour assembler deux pièces de métal, il les fait fondre au même endroit : en refroidissant, le métal redevient solide, et les deux pièces n'en forment plus qu'une. C'est un changement d'état, de solide à liquide, puis de liquide à solide. Dans la soudure à l'arc, un courant électrique très intense, souvent plus de cent ampères, saute entre l'électrode et la pièce. Cet arc électrique dépasse trois mille degrés et fait fondre l'acier. La lumière de l'arc est si forte qu'elle brûlerait les yeux : le soudeur porte toujours un masque à verre très foncé, des gants et des vêtements épais. Les soudeurs construisent les navires, les ponts, les trains, les éoliennes. C'est un métier très recherché.",
+  "questions": [
+   {
+    "q": "Que fait le soudeur au métal pour assembler deux pièces ?",
+    "r": "il le fait fondre",
+    "f": [
+     "il le peint",
+     "il le colle avec de la glu"
+    ],
+    "e": "Il <strong>fait fondre</strong> le métal au même endroit."
+   },
+   {
+    "q": "Quelle est la température d'un arc électrique de soudure ?",
+    "r": "plus de trois mille degrés",
+    "f": [
+     "cent degrés",
+     "zéro degré"
+    ],
+    "e": "L'arc dépasse <strong>trois mille degrés</strong>."
+   },
+   {
+    "q": "Pourquoi le soudeur porte-t-il un masque foncé ?",
+    "r": "la lumière de l'arc brûlerait les yeux",
+    "f": [
+     "pour faire peur",
+     "pour avoir chaud"
+    ],
+    "e": "La lumière de l'arc <strong>brûlerait les yeux</strong>."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Technicien de maintenance",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-technicien-maintenance",
+  "partie": "technique",
+  "apres": "43-fonc",
+  "titre": "Un métier : technicien de maintenance",
+  "retenir": "Le technicien de maintenance entretient et dépanne les machines et les robots ; il lit les schémas fonctionnels et mesure avec un multimètre.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Multimeter_Gossen_Metra_Hit.jpg?width=1280",
+   "leg": "Un multimètre, l'outil de mesure du technicien"
+  },
+  "texte": "Tu viens d'étudier la représentation fonctionnelle d'un système : à quoi sert chaque bloc, et comment ils sont reliés. C'est la carte du technicien de maintenance ! Dans une usine, un hôpital ou un parc d'éoliennes, il entretient les machines pour qu'elles ne tombent pas en panne : il vérifie, graisse, remplace les pièces usées. C'est la maintenance préventive. Quand une machine s'arrête, il faut aller vite : chaque minute d'arrêt coûte cher. Le technicien lit le schéma de la machine, cherche le bloc qui ne fonctionne plus : le capteur, l'actionneur, le programme ? Avec son multimètre, il mesure les tensions et les intensités pour trouver le composant défectueux. Puis il répare, et teste. Avec l'automatisation et les robots, ce métier est de plus en plus demandé.",
+  "questions": [
+   {
+    "q": "Comment s'appelle l'entretien fait avant la panne ?",
+    "r": "la maintenance préventive",
+    "f": [
+     "la maintenance en retard",
+     "la démolition"
+    ],
+    "e": "C'est la <strong>maintenance préventive</strong>."
+   },
+   {
+    "q": "Avec quel appareil le technicien mesure-t-il les tensions ?",
+    "r": "un multimètre",
+    "f": [
+     "un thermomètre",
+     "une balance"
+    ],
+    "e": "Il utilise <strong>un multimètre</strong>."
+   },
+   {
+    "q": "Pourquoi ce métier est-il de plus en plus demandé ?",
+    "r": "il y a de plus en plus de robots et de machines automatiques",
+    "f": [
+     "les machines ne tombent plus en panne",
+     "il n'y a plus d'usines"
+    ],
+    "e": "Avec <strong>l'automatisation</strong>, il faut des techniciens pour entretenir les robots."
+   }
+  ],
+  "cours": [
+   0
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Pompier",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-pompier",
+  "partie": "matiere",
+  "apres": "43-combustion",
+  "titre": "Un métier : pompier",
+  "retenir": "Pour qu'un feu brûle, il faut un combustible, un comburant (le dioxygène) et de la chaleur : c'est le triangle du feu ; le pompier l'éteint en supprimant l'un des trois.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Renault_Sapeurs-Pompiers_de_Paris.JPG?width=1280",
+   "leg": "Un véhicule des sapeurs-pompiers de Paris"
+  },
+  "texte": "Tu viens d'étudier la combustion. Les pompiers en sont les spécialistes, pour la combattre ! Pour qu'un feu existe, il faut trois choses en même temps : un combustible qui brûle, comme le bois ou l'essence ; un comburant, le dioxygène de l'air ; et une source de chaleur. C'est le triangle du feu. Pour éteindre un incendie, le pompier supprime l'un des trois côtés. L'eau refroidit et fait baisser la chaleur. Une couverture ou de la mousse étouffent le feu en le privant de dioxygène. Et l'on éloigne ce qui pourrait brûler. Attention : on ne jette jamais d'eau sur de l'huile en feu ! On la couvre avec un couvercle. Mais les pompiers ne font pas qu'éteindre des feux : la plupart de leurs interventions sont des secours aux personnes, des accidents, des malaises. En France, beaucoup sont des volontaires, qui ont un autre métier. Pour les appeler : le dix-huit.",
+  "questions": [
+   {
+    "q": "Quels sont les trois éléments du triangle du feu ?",
+    "r": "combustible, comburant, chaleur",
+    "f": [
+     "eau, terre, air",
+     "bois, pierre, fer"
+    ],
+    "e": "Il faut un <strong>combustible</strong>, un <strong>comburant</strong> et de la <strong>chaleur</strong>."
+   },
+   {
+    "q": "Quel est le comburant dans un incendie ?",
+    "r": "le dioxygène de l'air",
+    "f": [
+     "le bois",
+     "l'eau"
+    ],
+    "e": "Le comburant est <strong>le dioxygène</strong>."
+   },
+   {
+    "q": "Que faut-il faire si de l'huile prend feu dans une casserole ?",
+    "r": "la couvrir avec un couvercle",
+    "f": [
+     "jeter de l'eau dessus",
+     "souffler dessus"
+    ],
+    "e": "On <strong>la couvre</strong>, jamais d'eau sur de l'huile en feu !"
    }
   ],
   "cours": [
