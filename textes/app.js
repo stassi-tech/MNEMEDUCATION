@@ -70,7 +70,7 @@
          la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
          Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v32';
+const APP_VERSION = 'v33';
 
 
 const $ = (id) => document.getElementById(id);
@@ -7380,6 +7380,1594 @@ SAVANTS.push(...[
   "cours": [
    0
   ]
+ }
+]);
+
+/* ============================================================
+   16 déc. 2026 (Stéphane) : LES ENCARTS LIRE ET VOIR (cases bleues) : une problématique, des livres et des films,
+   et pour les œuvres de référence un petit diaporama raconté. La fiche s'ouvre grâce à affichage.js.
+   ============================================================ */
+SAVANTS.push(...[
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Pourquoi les contes et les fables nous aident-ils à grandir ?",
+  "dates": "Lire et voir",
+  "domaine": "Lire et voir",
+  "voix": "homme",
+  "sorte": "lecture",
+  "id": "li-ce-contes",
+  "partie": "lire",
+  "apres": "ce-recits",
+  "titre": "Des livres et des films pour aller plus loin",
+  "retenir": "Pourquoi les contes et les fables nous aident-ils à grandir ?",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Little_Red_Riding_Hood_Gustav_Dor%C3%A9_illustration_for_Charles_Perrault_-_Il_libro_delle_fate%2C_Longanesi%2C_Milano%2C_1891.jpg?width=1280",
+   "leg": "Le Petit Chaperon rouge, gravure de Gustave Doré"
+  },
+  "texte": "Pourquoi les contes et les fables nous aident-ils à grandir ?",
+  "questions": [
+   {
+    "q": "Qui a écrit « Les contes de Perrault » ?",
+    "r": "Charles Perrault",
+    "f": [
+     "Comtesse de Ségur",
+     "Brad Bird"
+    ],
+    "e": "« Les contes de Perrault » : <strong>Charles Perrault</strong> (1697)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Une petite fille, un loup qui parle, une forêt : ces histoires très anciennes apprennent à se méfier des beaux parleurs.",
+    "r": "Les contes de Perrault",
+    "f": [
+     "Le Grand Méchant Renard et autres contes",
+     "Ernest et Célestine"
+    ],
+    "e": "C'est <strong>Les contes de Perrault</strong>, de Charles Perrault."
+   },
+   {
+    "q": "Qui a réalisé le film « Le Grand Méchant Renard et autres contes » ?",
+    "r": "Benjamin Renner, Patrick Imbert",
+    "f": [
+     "Charlie Chaplin",
+     "Comtesse de Ségur"
+    ],
+    "e": "« Le Grand Méchant Renard et autres contes » : <strong>Benjamin Renner, Patrick Imbert</strong> (2017)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Un renard qui veut faire peur… et qui finit par élever trois poussins. Un film très drôle.",
+    "r": "Le Grand Méchant Renard et autres contes",
+    "f": [
+     "Les contes de Perrault",
+     "C'est moi le plus fort"
+    ],
+    "e": "C'est <strong>Le Grand Méchant Renard et autres contes</strong>, de Benjamin Renner, Patrick Imbert."
+   }
+  ],
+  "cours": [],
+  "fiche": {
+   "problematique": "Pourquoi les contes et les fables nous aident-ils à grandir ?",
+   "niveau": "CE1 – CE2",
+   "oeuvres": [
+    {
+     "type": "Livre",
+     "titre": "Les contes de Perrault (Le Petit Chaperon rouge, Cendrillon…)",
+     "auteur": "Charles Perrault",
+     "annee": "1697",
+     "niveau": "",
+     "ref": true
+    },
+    {
+     "type": "Livre",
+     "titre": "Le Loup qui voulait changer de couleur",
+     "auteur": "Orianne Lallemand, Éléonore Thuillier",
+     "annee": "2009",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "C'est moi le plus fort",
+     "auteur": "Mario Ramos",
+     "annee": "2001",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Les P'tites Poules (série)",
+     "auteur": "Christian Jolibois, Christian Heinrich",
+     "annee": "2000",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Le Grand Méchant Renard et autres contes",
+     "auteur": "Benjamin Renner, Patrick Imbert",
+     "annee": "2017",
+     "niveau": "",
+     "ref": true
+    },
+    {
+     "type": "Film",
+     "titre": "Kirikou et la sorcière",
+     "auteur": "Michel Ocelot",
+     "annee": "1998",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Ernest et Célestine",
+     "auteur": "Benjamin Renner, Stéphane Aubier, Vincent Patar",
+     "annee": "2012",
+     "niveau": "",
+     "ref": false
+    }
+   ],
+   "refs": [
+    {
+     "cle": "perrault",
+     "type": "Livre",
+     "titre": "Les contes de Perrault",
+     "auteur": "Charles Perrault",
+     "annee": "1697",
+     "resume": "Une petite fille, un loup qui parle, une forêt : ces histoires très anciennes apprennent à se méfier des beaux parleurs.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Little_Red_Riding_Hood_Gustav_Dor%C3%A9_illustration_for_Charles_Perrault_-_Il_libro_delle_fate%2C_Longanesi%2C_Milano%2C_1891.jpg?width=1280",
+     "leg": "Le Petit Chaperon rouge, gravure de Gustave Doré",
+     "recit": "En 1697, Charles Perrault publie un petit livre de contes : *Le Petit Chaperon rouge*, *Cendrillon*, *Le Chat botté*, *Le Petit Poucet*. Ces histoires, on les racontait depuis longtemps au coin du feu. Le loup y parle comme un homme, les fées changent les citrouilles en carrosses. Mais chaque conte finit par une morale. Le Petit Chaperon rouge, par exemple, nous apprend à nous méfier des inconnus trop gentils.",
+     "voix": "homme"
+    },
+    {
+     "cle": "renard-ce",
+     "type": "Film",
+     "titre": "Le Grand Méchant Renard et autres contes",
+     "auteur": "Benjamin Renner, Patrick Imbert",
+     "annee": "2017",
+     "resume": "Un renard qui veut faire peur… et qui finit par élever trois poussins. Un film très drôle.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Jean-Baptiste_Oudry_%281686-1755%29_%28attributed_to%29_-_Cock%2C_Hen_and_Chickens_Surprised_by_a_Fox_-_P.45-1962_-_Victoria_and_Albert_Museum.jpg?width=1280",
+     "leg": "Un coq et des poules surpris par un renard, tableau attribué à Jean-Baptiste Oudry",
+     "recit": "Dans ce dessin animé, un renard rêve d'être un grand méchant. Il vole trois œufs pour les manger. Mais les poussins sortent de leur coquille et le prennent pour leur maman ! Le renard s'attache à eux, et toute la ferme s'en mêle. Ce film très drôle joue avec les contes que tu connais : le loup, la poule, le cochon ne tiennent pas toujours le rôle qu'on attend.",
+     "voix": "homme"
+    }
+   ]
+  }
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Qu'est-ce qu'un héros ? Vivre des aventures",
+  "dates": "Lire et voir",
+  "domaine": "Lire et voir",
+  "voix": "homme",
+  "sorte": "lecture",
+  "id": "li-cm-heros",
+  "partie": "lire",
+  "apres": "cm-recits",
+  "titre": "Des livres et des films pour aller plus loin",
+  "retenir": "Qu'est-ce qu'un héros ? Vivre des aventures",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Around_the_World_in_Eighty_Days_by_Neuville_and_Benett_%28139390332%29.jpg?width=1280",
+   "leg": "Une gravure d'Alphonse de Neuville et Léon Benett pour le roman de Jules Verne"
+  },
+  "texte": "Qu'est-ce qu'un héros ? Vivre des aventures",
+  "questions": [
+   {
+    "q": "Qui a écrit « Le Tour du monde en quatre-vingts jours » ?",
+    "r": "Jules Verne",
+    "f": [
+     "Nicolas Vanier",
+     "Hergé"
+    ],
+    "e": "« Le Tour du monde en quatre-vingts jours » : <strong>Jules Verne</strong> (1872)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Phileas Fogg parie qu'il fera le tour de la Terre en quatre-vingts jours.",
+    "r": "Le Tour du monde en quatre-vingts jours",
+    "f": [
+     "Tintin : Le Lotus bleu",
+     "Le Voyage de Chihiro"
+    ],
+    "e": "C'est <strong>Le Tour du monde en quatre-vingts jours</strong>, de Jules Verne."
+   },
+   {
+    "q": "Qui a réalisé le film « Le Voyage de Chihiro » ?",
+    "r": "Hayao Miyazaki",
+    "f": [
+     "Hergé",
+     "Daniel Pennac"
+    ],
+    "e": "« Le Voyage de Chihiro » : <strong>Hayao Miyazaki</strong> (2001)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Une fillette se retrouve dans un monde d'esprits où ses parents ont été changés en cochons.",
+    "r": "Le Voyage de Chihiro",
+    "f": [
+     "Tobie Lolness",
+     "Les Aventures de Tintin : le Secret de la Licorne"
+    ],
+    "e": "C'est <strong>Le Voyage de Chihiro</strong>, de Hayao Miyazaki."
+   }
+  ],
+  "cours": [],
+  "fiche": {
+   "problematique": "Qu'est-ce qu'un héros ? Vivre des aventures",
+   "niveau": "CM1 – CM2",
+   "oeuvres": [
+    {
+     "type": "Livre",
+     "titre": "Le Tour du monde en quatre-vingts jours (version abrégée)",
+     "auteur": "Jules Verne",
+     "annee": "1872",
+     "niveau": "",
+     "ref": true
+    },
+    {
+     "type": "Livre",
+     "titre": "Harry Potter à l'école des sorciers",
+     "auteur": "J. K. Rowling",
+     "annee": "1997",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Tobie Lolness",
+     "auteur": "Timothée de Fombelle",
+     "annee": "2006",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "BD",
+     "titre": "Tintin : Le Lotus bleu",
+     "auteur": "Hergé",
+     "annee": "1936",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Le Voyage de Chihiro",
+     "auteur": "Hayao Miyazaki",
+     "annee": "2001",
+     "niveau": "",
+     "ref": true
+    },
+    {
+     "type": "Film",
+     "titre": "Harry Potter à l'école des sorciers",
+     "auteur": "Chris Columbus",
+     "annee": "2001",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Les Aventures de Tintin : le Secret de la Licorne",
+     "auteur": "Steven Spielberg",
+     "annee": "2011",
+     "niveau": "",
+     "ref": false
+    }
+   ],
+   "refs": [
+    {
+     "cle": "tourmonde",
+     "type": "Livre",
+     "titre": "Le Tour du monde en quatre-vingts jours",
+     "auteur": "Jules Verne",
+     "annee": "1872",
+     "resume": "Phileas Fogg parie qu'il fera le tour de la Terre en quatre-vingts jours.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Around_the_World_in_Eighty_Days_by_Neuville_and_Benett_%28139390332%29.jpg?width=1280",
+     "leg": "Une gravure d'Alphonse de Neuville et Léon Benett pour le roman de Jules Verne",
+     "recit": "À Londres, un gentleman très calme, Phileas Fogg, fait un pari fou : il fera le tour de la Terre en quatre-vingts jours, pas un de plus. Il part le soir même avec son domestique français, Passepartout. Trains, paquebots, traîneau à voile, et même un éléphant en Inde ! Un policier les poursuit, persuadé que Fogg est un voleur. Jules Verne nous emmène dans une course contre la montre, autour du monde.",
+     "voix": "homme"
+    },
+    {
+     "cle": "chihiro",
+     "type": "Film",
+     "titre": "Le Voyage de Chihiro",
+     "auteur": "Hayao Miyazaki",
+     "annee": "2001",
+     "resume": "Une fillette se retrouve dans un monde d'esprits où ses parents ont été changés en cochons.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Dogo_Onsen_Honkan_%28Main_building%29%2C_%E9%81%93%E5%BE%8C%E6%B8%A9%E6%B3%89_%E6%9C%AC%E9%A4%A8_-_panoramio.jpg?width=1280",
+     "leg": "De vieux bains japonais, à Dōgo Onsen",
+     "recit": "Chihiro, dix ans, déménage avec ses parents. En chemin, ils entrent dans une ville étrange et déserte. Ses parents dévorent un repas qui ne leur était pas destiné, et se changent en cochons ! Chihiro se retrouve seule, dans un grand établissement de bains où viennent se reposer les esprits. Pour sauver ses parents, elle doit travailler, oser, aider les autres, et ne jamais oublier son vrai nom. Un chef-d'œuvre du dessin animé japonais.",
+     "voix": "homme"
+    }
+   ]
+  }
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Pourquoi aimons-nous les histoires merveilleuses et un peu effrayantes ?",
+  "dates": "Lire et voir",
+  "domaine": "Lire et voir",
+  "voix": "homme",
+  "sorte": "lecture",
+  "id": "li-cm-merveilleux",
+  "partie": "dire",
+  "apres": "cm-dire-chaperon",
+  "titre": "Des livres et des films pour aller plus loin",
+  "retenir": "Pourquoi aimons-nous les histoires merveilleuses et un peu effrayantes ?",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Jean-Etienne_Liotard_-_The_Chocolate_Girl_-_Google_Art_Project.jpg?width=1280",
+   "leg": "La Belle Chocolatière, pastel de Jean-Étienne Liotard"
+  },
+  "texte": "Pourquoi aimons-nous les histoires merveilleuses et un peu effrayantes ?",
+  "questions": [
+   {
+    "q": "Qui a écrit « Charlie et la chocolaterie » ?",
+    "r": "Roald Dahl",
+    "f": [
+     "Hergé",
+     "Pef"
+    ],
+    "e": "« Charlie et la chocolaterie » : <strong>Roald Dahl</strong> (1964)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Charlie, un garçon très pauvre, gagne le droit de visiter l'usine mystérieuse de Willy Wonka.",
+    "r": "Charlie et la chocolaterie",
+    "f": [
+     "Le Château ambulant",
+     "Sacrées Sorcières"
+    ],
+    "e": "C'est <strong>Charlie et la chocolaterie</strong>, de Roald Dahl."
+   }
+  ],
+  "cours": [],
+  "fiche": {
+   "problematique": "Pourquoi aimons-nous les histoires merveilleuses et un peu effrayantes ?",
+   "niveau": "CM1 – CM2",
+   "oeuvres": [
+    {
+     "type": "Livre",
+     "titre": "Charlie et la chocolaterie",
+     "auteur": "Roald Dahl",
+     "annee": "1964",
+     "niveau": "",
+     "ref": true
+    },
+    {
+     "type": "Livre",
+     "titre": "Sacrées Sorcières",
+     "auteur": "Roald Dahl",
+     "annee": "1983",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Le Bon Gros Géant",
+     "auteur": "Roald Dahl",
+     "annee": "1982",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "La Rivière à l'envers",
+     "auteur": "Jean-Claude Mourlevat",
+     "annee": "2000",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Charlie et la chocolaterie",
+     "auteur": "Tim Burton",
+     "annee": "2005",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Coraline",
+     "auteur": "Henry Selick",
+     "annee": "2009",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Le Château ambulant",
+     "auteur": "Hayao Miyazaki",
+     "annee": "2004",
+     "niveau": "",
+     "ref": false
+    }
+   ],
+   "refs": [
+    {
+     "cle": "charlie",
+     "type": "Livre",
+     "titre": "Charlie et la chocolaterie",
+     "auteur": "Roald Dahl",
+     "annee": "1964",
+     "resume": "Charlie, un garçon très pauvre, gagne le droit de visiter l'usine mystérieuse de Willy Wonka.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Jean-Etienne_Liotard_-_The_Chocolate_Girl_-_Google_Art_Project.jpg?width=1280",
+     "leg": "La Belle Chocolatière, pastel de Jean-Étienne Liotard",
+     "recit": "Charlie vit dans une maison minuscule avec ses parents et ses quatre grands-parents. Ils sont très pauvres. Un jour, il trouve un ticket d'or dans une tablette de chocolat : il pourra visiter l'usine secrète de monsieur Willy Wonka ! Quatre autres enfants ont gagné aussi, mais ils sont gourmands, gâtés ou capricieux. Dans l'usine merveilleuse, chacun de leurs défauts va leur jouer un drôle de tour. Seul Charlie reste simple et honnête.",
+     "voix": "homme"
+    }
+   ]
+  }
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Le monstre : qu'est-ce qui fait de nous des humains ?",
+  "dates": "Lire et voir",
+  "domaine": "Lire et voir",
+  "voix": "homme",
+  "sorte": "lecture",
+  "id": "li-65-monstre",
+  "partie": "lire",
+  "apres": "65-recits",
+  "titre": "Des livres et des films pour aller plus loin",
+  "retenir": "Le monstre : qu'est-ce qui fait de nous des humains ?",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Odysseus_Sirens_BM_E440_n2.jpg?width=1280",
+   "leg": "Ulysse attaché au mât, face aux Sirènes, vase grec, British Museum"
+  },
+  "texte": "Le monstre : qu'est-ce qui fait de nous des humains ?",
+  "questions": [
+   {
+    "q": "Qui a écrit « L'Odyssée » ?",
+    "r": "Homère",
+    "f": [
+     "auteurs anonymes",
+     "Steven Spielberg"
+    ],
+    "e": "« L'Odyssée » : <strong>Homère</strong> (VIIIe siècle avant J.-C.)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Après la guerre de Troie, Ulysse met dix ans à rentrer chez lui. Sa meilleure arme : la ruse.",
+    "r": "L'Odyssée",
+    "f": [
+     "Jason et les Argonautes",
+     "La Belle et la Bête"
+    ],
+    "e": "C'est <strong>L'Odyssée</strong>, de Homère."
+   },
+   {
+    "q": "Qui a réalisé le film « La Belle et la Bête » ?",
+    "r": "Jean Cocteau",
+    "f": [
+     "Jules Verne",
+     "Don Chaffey"
+    ],
+    "e": "« La Belle et la Bête » : <strong>Jean Cocteau</strong> (1946)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Pour sauver son père, Belle vit au château d'une Bête effrayante. Elle découvre peu à peu sa bonté.",
+    "r": "La Belle et la Bête",
+    "f": [
+     "L'Odyssée",
+     "Jason et les Argonautes"
+    ],
+    "e": "C'est <strong>La Belle et la Bête</strong>, de Jean Cocteau."
+   }
+  ],
+  "cours": [],
+  "fiche": {
+   "problematique": "Le monstre : qu'est-ce qui fait de nous des humains ?",
+   "niveau": "6e – 5e",
+   "oeuvres": [
+    {
+     "type": "Livre",
+     "titre": "L'Odyssée (version adaptée)",
+     "auteur": "Homère",
+     "annee": "VIIIe siècle av. J.-C.",
+     "niveau": "",
+     "ref": true
+    },
+    {
+     "type": "Livre",
+     "titre": "Percy Jackson : le Voleur de foudre",
+     "auteur": "Rick Riordan",
+     "annee": "2005",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "La Belle et la Bête",
+     "auteur": "Jeanne-Marie Leprince de Beaumont",
+     "annee": "1757",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "La Belle et la Bête",
+     "auteur": "Jean Cocteau",
+     "annee": "1946",
+     "niveau": "",
+     "ref": true
+    },
+    {
+     "type": "Film",
+     "titre": "Jason et les Argonautes",
+     "auteur": "Don Chaffey",
+     "annee": "1963",
+     "niveau": "",
+     "ref": false
+    }
+   ],
+   "refs": [
+    {
+     "cle": "odyssee",
+     "type": "Livre",
+     "titre": "L'Odyssée",
+     "auteur": "Homère",
+     "annee": "VIIIe siècle avant J.-C.",
+     "resume": "Après la guerre de Troie, Ulysse met dix ans à rentrer chez lui. Sa meilleure arme : la ruse.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Odysseus_Sirens_BM_E440_n2.jpg?width=1280",
+     "leg": "Ulysse attaché au mât, face aux Sirènes, vase grec, British Museum",
+     "recit": "*L'Odyssée* est l'un des plus vieux récits du monde. Après la guerre de Troie, le héros grec Ulysse veut rentrer chez lui, à Ithaque, où l'attendent sa femme Pénélope et son fils. Mais le voyage dure dix ans. Il affronte le Cyclope, la magicienne Circé, les Sirènes dont le chant attire les marins vers la mort. Pour les entendre sans danger, il se fait attacher au mât de son navire. Ulysse n'est pas le plus fort : il est le plus rusé.",
+     "voix": "homme"
+    },
+    {
+     "cle": "belle",
+     "type": "Film",
+     "titre": "La Belle et la Bête",
+     "auteur": "Jean Cocteau",
+     "annee": "1946",
+     "resume": "Pour sauver son père, Belle vit au château d'une Bête effrayante. Elle découvre peu à peu sa bonté.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Walter_Crane%2C_illustration_from_Beauty_and_the_Beast%2C_1875.jpg?width=1280",
+     "leg": "La Belle et la Bête, illustration de Walter Crane (1875)",
+     "recit": "Un marchand cueille une rose dans le jardin d'un château mystérieux. Le maître des lieux, une Bête effrayante, le condamne à mort. Sa fille, Belle, prend sa place. Au château, les chandeliers sont tenus par des bras vivants, les statues tournent les yeux. Peu à peu, Belle découvre que la Bête est bonne et malheureuse. Ce film en noir et blanc, plein de magie, montre qu'il ne faut pas juger sur l'apparence.",
+     "voix": "homme"
+    }
+   ]
+  }
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Résister au plus fort : ruses, mensonges et masques",
+  "dates": "Lire et voir",
+  "domaine": "Lire et voir",
+  "voix": "homme",
+  "sorte": "lecture",
+  "id": "li-65-ruse",
+  "partie": "dire",
+  "apres": "65-scene-scapin",
+  "titre": "Des livres et des films pour aller plus loin",
+  "retenir": "Résister au plus fort : ruses, mensonges et masques",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Roman_de_Renart.jpg?width=1280",
+   "leg": "Renart, miniature d'un manuscrit du Moyen Âge"
+  },
+  "texte": "Résister au plus fort : ruses, mensonges et masques",
+  "questions": [
+   {
+    "q": "Qui a écrit « Le Roman de Renart » ?",
+    "r": "auteurs anonymes",
+    "f": [
+     "Hayao Miyazaki",
+     "Antoine de Saint-Exupéry"
+    ],
+    "e": "« Le Roman de Renart » : <strong>auteurs anonymes</strong> (XIIe et XIIIe siècles)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Au Moyen Âge, Renart le goupil trompe le loup, le corbeau, et même le roi lion. Le plus faible gagne par la ruse.",
+    "r": "Le Roman de Renart",
+    "f": [
+     "Fantastique Maître Renard",
+     "La Guerre des boutons"
+    ],
+    "e": "C'est <strong>Le Roman de Renart</strong>, de auteurs anonymes."
+   },
+   {
+    "q": "Qui a réalisé le film « Le Roi et l'Oiseau » ?",
+    "r": "Paul Grimault",
+    "f": [
+     "Roald Dahl",
+     "Alexandre Dumas"
+    ],
+    "e": "« Le Roi et l'Oiseau » : <strong>Paul Grimault</strong> (1980)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Un roi tyran règne seul dans un immense palais. Un oiseau moqueur aide une bergère et un ramoneur à lui échapper.",
+    "r": "Le Roi et l'Oiseau",
+    "f": [
+     "Fantastique Maître Renard",
+     "La Guerre des boutons"
+    ],
+    "e": "C'est <strong>Le Roi et l'Oiseau</strong>, de Paul Grimault."
+   }
+  ],
+  "cours": [],
+  "fiche": {
+   "problematique": "Résister au plus fort : ruses, mensonges et masques",
+   "niveau": "6e – 5e",
+   "oeuvres": [
+    {
+     "type": "Livre",
+     "titre": "Le Roman de Renart (version adaptée)",
+     "auteur": "auteurs anonymes",
+     "annee": "XIIe – XIIIe siècles",
+     "niveau": "",
+     "ref": true
+    },
+    {
+     "type": "Livre",
+     "titre": "Fantastique Maître Renard",
+     "auteur": "Roald Dahl",
+     "annee": "1970",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "La Guerre des boutons",
+     "auteur": "Louis Pergaud",
+     "annee": "1912",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Fantastic Mr. Fox",
+     "auteur": "Wes Anderson",
+     "annee": "2009",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "La Guerre des boutons",
+     "auteur": "Yves Robert",
+     "annee": "1962",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Le Roi et l'Oiseau",
+     "auteur": "Paul Grimault",
+     "annee": "1980",
+     "niveau": "",
+     "ref": true
+    }
+   ],
+   "refs": [
+    {
+     "cle": "renart",
+     "type": "Livre",
+     "titre": "Le Roman de Renart",
+     "auteur": "auteurs anonymes",
+     "annee": "XIIe et XIIIe siècles",
+     "resume": "Au Moyen Âge, Renart le goupil trompe le loup, le corbeau, et même le roi lion. Le plus faible gagne par la ruse.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Roman_de_Renart.jpg?width=1280",
+     "leg": "Renart, miniature d'un manuscrit du Moyen Âge",
+     "recit": "Au Moyen Âge, des conteurs inventent les aventures de Renart, un goupil malin. À cette époque, le mot renard n'existait pas encore : c'est grâce à ce livre qu'il a remplacé le mot goupil ! Renart a toujours faim. Il trompe son oncle le loup Ysengrin, vole le fromage du corbeau Tiécelin, et se moque même de Noble, le roi lion. Derrière les animaux, on reconnaît les seigneurs, les paysans et les gens d'Église.",
+     "voix": "homme"
+    },
+    {
+     "cle": "roioiseau",
+     "type": "Film",
+     "titre": "Le Roi et l'Oiseau",
+     "auteur": "Paul Grimault",
+     "annee": "1980",
+     "resume": "Un roi tyran règne seul dans un immense palais. Un oiseau moqueur aide une bergère et un ramoneur à lui échapper.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Shepherdess_and_Chimney_Sweep_Pedersen_01.JPG?width=1280",
+     "leg": "La Bergère et le Ramoneur, le conte d'Andersen qui a inspiré le film, illustration de Vilhelm Pedersen",
+     "recit": "Le roi Charles Cinq et Trois font Huit et Huit font Seize règne sur le royaume de Takicardie, du haut d'un palais immense. Il est méchant, et il louche. Dans ses appartements, un tableau représente une bergère et un ramoneur, amoureux. Une nuit, ils sortent du tableau et s'enfuient. Le roi les poursuit. Un oiseau moqueur, bavard et courageux, les aide à lui résister. Ce dessin animé français, poétique et grave, a été préparé pendant plus de trente ans.",
+     "voix": "homme"
+    }
+   ]
+  }
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Comment une œuvre nous montre-t-elle les dégâts d'une éducation trop sévère ?",
+  "dates": "Lire et voir",
+  "domaine": "Lire et voir",
+  "voix": "homme",
+  "sorte": "lecture",
+  "id": "li-43-education",
+  "partie": "lire",
+  "apres": "43-recits",
+  "titre": "Des livres et des films pour aller plus loin",
+  "retenir": "Comment une œuvre nous montre-t-elle les dégâts d'une éducation trop sévère ?",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Vipera_aspis_aspis.jpg?width=1280",
+   "leg": "Une vipère aspic"
+  },
+  "texte": "Comment une œuvre nous montre-t-elle les dégâts d'une éducation trop sévère ?",
+  "questions": [
+   {
+    "q": "Qui a écrit « Vipère au poing » ?",
+    "r": "Hervé Bazin",
+    "f": [
+     "Marion Brunet",
+     "George Orwell"
+    ],
+    "e": "« Vipère au poing » : <strong>Hervé Bazin</strong> (1948)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Jean, surnommé Brasse-Bouillon, et ses frères subissent la cruauté de leur mère, Folcoche. Il lui déclare la guerre.",
+    "r": "Vipère au poing",
+    "f": [
+     "Nous, les menteurs",
+     "Le Cercle des poètes disparus"
+    ],
+    "e": "C'est <strong>Vipère au poing</strong>, de Hervé Bazin."
+   },
+   {
+    "q": "Qui a réalisé le film « Les Quatre Cents Coups » ?",
+    "r": "François Truffaut",
+    "f": [
+     "Gwladys Constant",
+     "Clémentine Beauvais"
+    ],
+    "e": "« Les Quatre Cents Coups » : <strong>François Truffaut</strong> (1959)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Antoine Doinel, douze ans, mal aimé chez lui et puni à l'école, fait l'école buissonnière.",
+    "r": "Les Quatre Cents Coups",
+    "f": [
+     "Lettre au père",
+     "Oh, boy!"
+    ],
+    "e": "C'est <strong>Les Quatre Cents Coups</strong>, de François Truffaut."
+   }
+  ],
+  "cours": [],
+  "fiche": {
+   "problematique": "Comment une œuvre nous montre-t-elle les dégâts d'une éducation trop sévère ?",
+   "niveau": "4e – 3e",
+   "oeuvres": [
+    {
+     "type": "Livre",
+     "titre": "Vipère au poing",
+     "auteur": "Hervé Bazin",
+     "annee": "1948",
+     "niveau": "2e",
+     "ref": true
+    },
+    {
+     "type": "Livre",
+     "titre": "Bacha Posh",
+     "auteur": "Charlotte Erlih",
+     "annee": "2013",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Lettre au père",
+     "auteur": "Franz Kafka",
+     "annee": "1919",
+     "niveau": "2e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Nous, les menteurs",
+     "auteur": "E. Lockhart",
+     "annee": "2015",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Oh, boy!",
+     "auteur": "Marie-Aude Murail",
+     "annee": "2000",
+     "niveau": "J 4e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Maïté coiffure",
+     "auteur": "Marie-Aude Murail",
+     "annee": "2004",
+     "niveau": "J 4e",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Wadjda",
+     "auteur": "Haifaa al-Mansour",
+     "annee": "2012",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Vipère au poing",
+     "auteur": "Philippe de Broca",
+     "annee": "2004",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Mustang",
+     "auteur": "Deniz Gamze Ergüven",
+     "annee": "2015",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Les Quatre Cents Coups",
+     "auteur": "François Truffaut",
+     "annee": "1959",
+     "niveau": "",
+     "ref": true
+    },
+    {
+     "type": "Film",
+     "titre": "Le Cercle des poètes disparus",
+     "auteur": "Peter Weir",
+     "annee": "1989",
+     "niveau": "",
+     "ref": false
+    }
+   ],
+   "refs": [
+    {
+     "cle": "vipere",
+     "type": "Livre",
+     "titre": "Vipère au poing",
+     "auteur": "Hervé Bazin",
+     "annee": "1948",
+     "resume": "Jean, surnommé Brasse-Bouillon, et ses frères subissent la cruauté de leur mère, Folcoche. Il lui déclare la guerre.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Vipera_aspis_aspis.jpg?width=1280",
+     "leg": "Une vipère aspic",
+     "recit": "Jean Rezeau raconte son enfance, dans un château de l'Anjou, dans les années 1920. Avec ses frères, il a d'abord été heureux chez sa grand-mère. Puis leur mère revient d'Asie. Elle est dure, avare, cruelle. Les enfants la surnomment Folcoche, la folle et la cochonne. Jean, qu'on appelle Brasse-Bouillon, lui déclare la guerre. Un roman violent et drôle à la fois, sur une enfance sans amour.",
+     "voix": "homme"
+    },
+    {
+     "cle": "400coups",
+     "type": "Film",
+     "titre": "Les Quatre Cents Coups",
+     "auteur": "François Truffaut",
+     "annee": "1959",
+     "resume": "Antoine Doinel, douze ans, mal aimé chez lui et puni à l'école, fait l'école buissonnière.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/%28Albi%29_Les_toits_de_Paris_vus_de_Montmartre_-_Edmond_Lempereur_%28Ca_1895%29.jpg?width=1280",
+     "leg": "Les toits de Paris vus de Montmartre",
+     "recit": "Antoine Doinel a douze ans. À la maison, sa mère ne s'occupe guère de lui. À l'école, le professeur le punit sans cesse. Alors Antoine ment, fait l'école buissonnière dans les rues de Paris, va au cinéma, vole une machine à écrire. Il finit dans un centre pour mineurs délinquants. La dernière image le montre courant vers la mer, qu'il n'a jamais vue. François Truffaut s'est inspiré de sa propre enfance.",
+     "voix": "homme"
+    }
+   ]
+  }
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Comment se construire face au malheur ?",
+  "dates": "Lire et voir",
+  "domaine": "Lire et voir",
+  "voix": "homme",
+  "sorte": "lecture",
+  "id": "li-43-malheur",
+  "partie": "lire",
+  "apres": "43-lettres",
+  "titre": "Des livres et des films pour aller plus loin",
+  "retenir": "Comment se construire face au malheur ?",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Bouncing_ball_strobe_edit.jpg?width=1280",
+   "leg": "Un ballon qui rebondit"
+  },
+  "texte": "Comment se construire face au malheur ?",
+  "questions": [
+   {
+    "q": "Qui a écrit « Patients » ?",
+    "r": "Grand Corps Malade",
+    "f": [
+     "Gaël Aymon",
+     "Peter Weir"
+    ],
+    "e": "« Patients » : <strong>Grand Corps Malade</strong> (2012)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Après un plongeon raté, un jeune sportif se retrouve paralysé. Il raconte avec humour sa rééducation.",
+    "r": "Patients",
+    "f": [
+     "La Vie, peut-être",
+     "Ma réputation"
+    ],
+    "e": "C'est <strong>Patients</strong>, de Grand Corps Malade."
+   }
+  ],
+  "cours": [],
+  "fiche": {
+   "problematique": "Comment se construire face au malheur ?",
+   "niveau": "4e – 3e",
+   "oeuvres": [
+    {
+     "type": "Livre",
+     "titre": "Ma réputation",
+     "auteur": "Gaël Aymon",
+     "annee": "2013",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Les Petites Reines",
+     "auteur": "Clémentine Beauvais",
+     "annee": "2015",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Le Temps des miracles",
+     "auteur": "Anne-Laure Bondoux",
+     "annee": "2009",
+     "niveau": "J 4e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Brise-glace",
+     "auteur": "Jean-Philippe Blondel",
+     "annee": "2011",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Dancers",
+     "auteur": "Jean-Philippe Blondel",
+     "annee": "2018",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "La Vie, peut-être",
+     "auteur": "Arnaud Cathrine",
+     "annee": "2006",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Rage",
+     "auteur": "Orianne Charpentier",
+     "annee": "2017",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Le Mur des apparences",
+     "auteur": "Gwladys Constant",
+     "annee": "2018",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Si je reste",
+     "auteur": "Gayle Forman",
+     "annee": "2009",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Patients",
+     "auteur": "Grand Corps Malade",
+     "annee": "2012",
+     "niveau": "2e",
+     "ref": true
+    },
+    {
+     "type": "Livre",
+     "titre": "Cheval Océan",
+     "auteur": "Stéphane Servant",
+     "annee": "2014",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Dernières nouvelles du cosmos",
+     "auteur": "Julie Bertuccelli",
+     "annee": "2016",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Les Chatouilles",
+     "auteur": "Andréa Bescond, Éric Métayer",
+     "annee": "2018",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Si je reste",
+     "auteur": "R. J. Cutler",
+     "annee": "2014",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Patients",
+     "auteur": "Grand Corps Malade, Mehdi Idir",
+     "annee": "2017",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Stronger",
+     "auteur": "David Gordon Green",
+     "annee": "2017",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Vertigo",
+     "auteur": "Alfred Hitchcock",
+     "annee": "1958",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Pas de printemps pour Marnie",
+     "auteur": "Alfred Hitchcock",
+     "annee": "1964",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Une vie toute neuve",
+     "auteur": "Ounie Lecomte",
+     "annee": "2009",
+     "niveau": "",
+     "ref": false
+    }
+   ],
+   "refs": [
+    {
+     "cle": "patients",
+     "type": "Livre",
+     "titre": "Patients",
+     "auteur": "Grand Corps Malade",
+     "annee": "2012",
+     "resume": "Après un plongeon raté, un jeune sportif se retrouve paralysé. Il raconte avec humour sa rééducation.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Bouncing_ball_strobe_edit.jpg?width=1280",
+     "leg": "Un ballon qui rebondit",
+     "recit": "À vingt ans, Fabien est un grand sportif, passionné de basket. Un jour, il plonge dans une piscine où il n'y a pas assez d'eau. Il se brise une vertèbre. Les médecins pensent qu'il ne marchera plus. Pendant un an, dans un centre de rééducation, il réapprend chaque geste. Il raconte avec humour les infirmiers, ses compagnons de chambre, les petites victoires. Ce garçon est devenu le slameur Grand Corps Malade.",
+     "voix": "homme"
+    }
+   ]
+  }
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Comment une œuvre parle-t-elle de la violence ?",
+  "dates": "Lire et voir",
+  "domaine": "Lire et voir",
+  "voix": "homme",
+  "sorte": "lecture",
+  "id": "li-43-violence",
+  "partie": "lire",
+  "apres": "43-docs",
+  "titre": "Des livres et des films pour aller plus loin",
+  "retenir": "Comment une œuvre parle-t-elle de la violence ?",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Candide_Moreau_b_V.jpg?width=1280",
+   "leg": "Une gravure pour Candide, d'après Jean-Michel Moreau le Jeune"
+  },
+  "texte": "Comment une œuvre parle-t-elle de la violence ?",
+  "questions": [
+   {
+    "q": "Qui a écrit « Candide » ?",
+    "r": "Voltaire",
+    "f": [
+     "Julie Bertuccelli",
+     "Gwladys Constant"
+    ],
+    "e": "« Candide » : <strong>Voltaire</strong> (1759)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Chassé du château, le naïf Candide traverse guerres et injustices. Voltaire se moque de ceux qui disent que tout va bien.",
+    "r": "Candide",
+    "f": [
+     "Three Billboards : les panneaux de la vengeance",
+     "Be safe"
+    ],
+    "e": "C'est <strong>Candide</strong>, de Voltaire."
+   }
+  ],
+  "cours": [],
+  "fiche": {
+   "problematique": "Comment une œuvre parle-t-elle de la violence ?",
+   "niveau": "4e – 3e",
+   "oeuvres": [
+    {
+     "type": "Livre",
+     "titre": "La Pouilleuse",
+     "auteur": "Clémentine Beauvais",
+     "annee": "2012",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "La Mort du roi Tsongor",
+     "auteur": "Laurent Gaudé",
+     "annee": "2002",
+     "niveau": "2e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Be safe",
+     "auteur": "Xavier-Laurent Petit",
+     "annee": "2007",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Candide",
+     "auteur": "Voltaire",
+     "annee": "1759",
+     "niveau": "2e",
+     "ref": true
+    },
+    {
+     "type": "Film",
+     "titre": "Three Billboards : les panneaux de la vengeance",
+     "auteur": "Martin McDonagh",
+     "annee": "2017",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Gran Torino",
+     "auteur": "Clint Eastwood",
+     "annee": "2008",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Johnny s'en va-t-en guerre",
+     "auteur": "Dalton Trumbo",
+     "annee": "1971",
+     "niveau": "",
+     "ref": false
+    }
+   ],
+   "refs": [
+    {
+     "cle": "candide",
+     "type": "Livre",
+     "titre": "Candide",
+     "auteur": "Voltaire",
+     "annee": "1759",
+     "resume": "Chassé du château, le naïf Candide traverse guerres et injustices. Voltaire se moque de ceux qui disent que tout va bien.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Candide_Moreau_b_V.jpg?width=1280",
+     "leg": "Une gravure pour Candide, d'après Jean-Michel Moreau le Jeune",
+     "recit": "Candide est un jeune homme naïf. Son maître, Pangloss, lui a appris que tout va pour le mieux dans le meilleur des mondes. Chassé du château pour avoir embrassé Cunégonde, il traverse la guerre, un tremblement de terre à Lisbonne, l'Inquisition, l'esclavage. À chaque malheur, la leçon de Pangloss paraît plus ridicule. À la fin, Candide conclut : il faut cultiver notre jardin. Voltaire se moque avec férocité de la violence du monde.",
+     "voix": "homme"
+    }
+   ]
+  }
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Comment une œuvre sentimentale nous donne-t-elle une leçon de vie ?",
+  "dates": "Lire et voir",
+  "domaine": "Lire et voir",
+  "voix": "homme",
+  "sorte": "lecture",
+  "id": "li-43-lecon",
+  "partie": "lire",
+  "apres": "43-poemes",
+  "titre": "Des livres et des films pour aller plus loin",
+  "retenir": "Comment une œuvre sentimentale nous donne-t-elle une leçon de vie ?",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Crops_in_Salinas_Valley%2C_Aug_2019.jpg?width=1280",
+   "leg": "Les champs de la vallée de la Salinas, en Californie"
+  },
+  "texte": "Comment une œuvre sentimentale nous donne-t-elle une leçon de vie ?",
+  "questions": [
+   {
+    "q": "Qui a écrit « Des souris et des hommes » ?",
+    "r": "John Steinbeck",
+    "f": [
+     "R. J. Cutler",
+     "Grand Corps Malade"
+    ],
+    "e": "« Des souris et des hommes » : <strong>John Steinbeck</strong> (1937)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? George et Lennie, deux ouvriers agricoles, rêvent d'une petite ferme à eux. Le rêve se brise.",
+    "r": "Des souris et des hommes",
+    "f": [
+     "Le Diable au corps",
+     "Qui es-tu Alaska ?"
+    ],
+    "e": "C'est <strong>Des souris et des hommes</strong>, de John Steinbeck."
+   },
+   {
+    "q": "Qui a réalisé le film « Intouchables » ?",
+    "r": "Éric Toledano, Olivier Nakache",
+    "f": [
+     "Marie-Aude Murail",
+     "François Truffaut"
+    ],
+    "e": "« Intouchables » : <strong>Éric Toledano, Olivier Nakache</strong> (2011)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Un riche paralysé engage comme aide un jeune de banlieue sans expérience. Une amitié drôle et vraie.",
+    "r": "Intouchables",
+    "f": [
+     "Les Hauts de Hurlevent",
+     "La Vie devant soi"
+    ],
+    "e": "C'est <strong>Intouchables</strong>, de Éric Toledano, Olivier Nakache."
+   }
+  ],
+  "cours": [],
+  "fiche": {
+   "problematique": "Comment une œuvre sentimentale nous donne-t-elle une leçon de vie ?",
+   "niveau": "4e – 3e",
+   "oeuvres": [
+    {
+     "type": "Livre",
+     "titre": "Jane Eyre",
+     "auteur": "Charlotte Brontë",
+     "annee": "1847",
+     "niveau": "2e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Les Hauts de Hurlevent",
+     "auteur": "Emily Brontë",
+     "annee": "1847",
+     "niveau": "2e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Madame Bovary",
+     "auteur": "Gustave Flaubert",
+     "annee": "1857",
+     "niveau": "2e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "La Vie devant soi",
+     "auteur": "Romain Gary",
+     "annee": "1975",
+     "niveau": "2e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Nos étoiles contraires",
+     "auteur": "John Green",
+     "annee": "2012",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Qui es-tu Alaska ?",
+     "auteur": "John Green",
+     "annee": "2005",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Le Diable au corps",
+     "auteur": "Raymond Radiguet",
+     "annee": "1923",
+     "niveau": "2e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Des souris et des hommes",
+     "auteur": "John Steinbeck",
+     "annee": "1937",
+     "niveau": "2e",
+     "ref": true
+    },
+    {
+     "type": "Film",
+     "titre": "Les Hauts de Hurlevent",
+     "auteur": "Andrea Arnold",
+     "annee": "2011",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Madame Bovary",
+     "auteur": "Sophie Barthes",
+     "annee": "2014",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Nos étoiles contraires",
+     "auteur": "Josh Boone",
+     "annee": "2014",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Jane Eyre",
+     "auteur": "Cary Fukunaga",
+     "annee": "2011",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "La Vie devant soi",
+     "auteur": "Moshé Mizrahi",
+     "annee": "1977",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Des souris et des hommes",
+     "auteur": "Gary Sinise",
+     "annee": "1992",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Intouchables",
+     "auteur": "Éric Toledano, Olivier Nakache",
+     "annee": "2011",
+     "niveau": "",
+     "ref": true
+    }
+   ],
+   "refs": [
+    {
+     "cle": "souris",
+     "type": "Livre",
+     "titre": "Des souris et des hommes",
+     "auteur": "John Steinbeck",
+     "annee": "1937",
+     "resume": "George et Lennie, deux ouvriers agricoles, rêvent d'une petite ferme à eux. Le rêve se brise.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Crops_in_Salinas_Valley%2C_Aug_2019.jpg?width=1280",
+     "leg": "Les champs de la vallée de la Salinas, en Californie",
+     "recit": "En Californie, pendant la crise des années 1930, deux ouvriers agricoles vont de ferme en ferme. George est petit et malin. Lennie est un géant très fort, mais il a l'esprit d'un enfant ; il aime caresser les choses douces. Ensemble, ils rêvent d'acheter un jour un petit ranch, avec des lapins. Mais Lennie ne connaît pas sa force. Un roman court et bouleversant sur l'amitié et sur les rêves des pauvres.",
+     "voix": "homme"
+    },
+    {
+     "cle": "intouchables",
+     "type": "Film",
+     "titre": "Intouchables",
+     "auteur": "Éric Toledano, Olivier Nakache",
+     "annee": "2011",
+     "resume": "Un riche paralysé engage comme aide un jeune de banlieue sans expérience. Une amitié drôle et vraie.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Parapente_-_166.jpg?width=1280",
+     "leg": "Un parapente au-dessus des montagnes",
+     "recit": "Philippe est très riche, mais il est paralysé depuis un accident de parapente. Il cherche un aide pour la vie de tous les jours. Il choisit Driss, un jeune de banlieue sans expérience, qui ne voulait qu'une signature pour toucher le chômage. Driss ne le prend pas en pitié, et c'est justement ce qui plaît à Philippe. Entre ces deux hommes que tout sépare naît une amitié drôle et vraie, inspirée d'une histoire réelle.",
+     "voix": "homme"
+    }
+   ]
+  }
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Comment une œuvre fantastique montre-t-elle que la réalité peut cacher un mystère ?",
+  "dates": "Lire et voir",
+  "domaine": "Lire et voir",
+  "voix": "homme",
+  "sorte": "lecture",
+  "id": "li-43-fantastique",
+  "partie": "lire",
+  "apres": "43-recits",
+  "titre": "Des livres et des films pour aller plus loin",
+  "retenir": "Comment une œuvre fantastique montre-t-elle que la réalité peut cacher un mystère ?",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Monet_-_La_Seine_%C3%A0_Rouen%2C_1872.jpg?width=1280",
+   "leg": "La Seine à Rouen, tableau de Claude Monet"
+  },
+  "texte": "Comment une œuvre fantastique montre-t-elle que la réalité peut cacher un mystère ?",
+  "questions": [
+   {
+    "q": "Qui a écrit « Le Horla » ?",
+    "r": "Guy de Maupassant",
+    "f": [
+     "Jonathan Demme",
+     "Patrick Ness"
+    ],
+    "e": "« Le Horla » : <strong>Guy de Maupassant</strong> (1887)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Dans son journal, un homme note qu'un être invisible boit son eau, la nuit. Devient-il fou ?",
+    "r": "Le Horla",
+    "f": [
+     "Les Oiseaux",
+     "Midnighters"
+    ],
+    "e": "C'est <strong>Le Horla</strong>, de Guy de Maupassant."
+   }
+  ],
+  "cours": [],
+  "fiche": {
+   "problematique": "Comment une œuvre fantastique montre-t-elle que la réalité peut cacher un mystère ?",
+   "niveau": "4e – 3e",
+   "oeuvres": [
+    {
+     "type": "Livre",
+     "titre": "Le Horla",
+     "auteur": "Guy de Maupassant",
+     "annee": "1887",
+     "niveau": "J 4e",
+     "ref": true
+    },
+    {
+     "type": "Livre",
+     "titre": "Lune mauve (3 tomes)",
+     "auteur": "Marilou Aznar",
+     "annee": "2013",
+     "niveau": "J 4e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Le Passage du diable",
+     "auteur": "Anne Fine",
+     "annee": "1989",
+     "niveau": "J 4e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Contes fantastiques",
+     "auteur": "Théophile Gautier",
+     "annee": "",
+     "niveau": "2e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Midnighters (3 tomes)",
+     "auteur": "Scott Westerfeld",
+     "annee": "2004",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Les Oiseaux",
+     "auteur": "Alfred Hitchcock",
+     "annee": "1963",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Rosemary's Baby",
+     "auteur": "Roman Polanski",
+     "annee": "1968",
+     "niveau": "",
+     "ref": false
+    }
+   ],
+   "refs": [
+    {
+     "cle": "horla",
+     "type": "Livre",
+     "titre": "Le Horla",
+     "auteur": "Guy de Maupassant",
+     "annee": "1887",
+     "resume": "Dans son journal, un homme note qu'un être invisible boit son eau, la nuit. Devient-il fou ?",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Monet_-_La_Seine_%C3%A0_Rouen%2C_1872.jpg?width=1280",
+     "leg": "La Seine à Rouen, tableau de Claude Monet",
+     "recit": "Un homme vit dans une belle maison au bord de la Seine, près de Rouen. Un matin, il salue un beau trois-mâts brésilien qui passe sur le fleuve. Peu après, il se sent mal, dort mal. Il tient son journal. La nuit, quelqu'un boit l'eau de sa carafe. Une rose se cueille toute seule. Il est sûr qu'un être invisible vit près de lui : il l'appelle le Horla. Devient-il fou, ou est-il vraiment habité ? Maupassant ne répond jamais.",
+     "voix": "homme"
+    }
+   ]
+  }
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Comment une œuvre nous transporte-t-elle dans un monde de fantaisie ?",
+  "dates": "Lire et voir",
+  "domaine": "Lire et voir",
+  "voix": "homme",
+  "sorte": "lecture",
+  "id": "li-43-fantaisie",
+  "partie": "dire",
+  "apres": "43-dire-mirabeau",
+  "titre": "Des livres et des films pour aller plus loin",
+  "retenir": "Comment une œuvre nous transporte-t-elle dans un monde de fantaisie ?",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Mount_Ngauruhoe_06.jpg?width=1280",
+   "leg": "Le mont Ngauruhoe, en Nouvelle-Zélande"
+  },
+  "texte": "Comment une œuvre nous transporte-t-elle dans un monde de fantaisie ?",
+  "questions": [
+   {
+    "q": "Qui a écrit « Le Seigneur des anneaux » ?",
+    "r": "J. R. R. Tolkien",
+    "f": [
+     "Gayle Forman",
+     "Stephen Daldry"
+    ],
+    "e": "« Le Seigneur des anneaux » : <strong>J. R. R. Tolkien</strong> (1954)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Le hobbit Frodon doit détruire l'Anneau unique, qui donne un pouvoir terrible à celui qui le porte.",
+    "r": "Le Seigneur des anneaux",
+    "f": [
+     "Dernières nouvelles du cosmos",
+     "Invasion Los Angeles"
+    ],
+    "e": "C'est <strong>Le Seigneur des anneaux</strong>, de J. R. R. Tolkien."
+   }
+  ],
+  "cours": [],
+  "fiche": {
+   "problematique": "Comment une œuvre nous transporte-t-elle dans un monde de fantaisie ?",
+   "niveau": "4e – 3e",
+   "oeuvres": [
+    {
+     "type": "Livre",
+     "titre": "Le Seigneur des anneaux",
+     "auteur": "J. R. R. Tolkien",
+     "annee": "1954",
+     "niveau": "J 4e",
+     "ref": true
+    },
+    {
+     "type": "Livre",
+     "titre": "La Passe-miroir",
+     "auteur": "Christelle Dabos",
+     "annee": "2013",
+     "niveau": "J 4e",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Le Seigneur des anneaux",
+     "auteur": "Peter Jackson",
+     "annee": "2001",
+     "niveau": "",
+     "ref": false
+    }
+   ],
+   "refs": [
+    {
+     "cle": "seigneur",
+     "type": "Livre",
+     "titre": "Le Seigneur des anneaux",
+     "auteur": "J. R. R. Tolkien",
+     "annee": "1954",
+     "resume": "Le hobbit Frodon doit détruire l'Anneau unique, qui donne un pouvoir terrible à celui qui le porte.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Mount_Ngauruhoe_06.jpg?width=1280",
+     "leg": "Le mont Ngauruhoe, en Nouvelle-Zélande",
+     "recit": "Dans la Terre du Milieu vivent des hommes, des elfes, des nains, et des hobbits, de petits êtres paisibles. Le hobbit Frodon reçoit un anneau magique. C'est l'Anneau unique, forgé par le seigneur des ténèbres, Sauron, pour dominer le monde. Il faut le détruire dans le feu de la Montagne du Destin, au cœur du pays ennemi. Avec le magicien Gandalf et ses compagnons, Frodon commence un voyage immense.",
+     "voix": "homme"
+    }
+   ]
+  }
  }
 ]);
 

@@ -1,5 +1,5 @@
 /* ============================================================
-   MNEMEDUCATION — affichage.js (v4, 16 déc. 2026 ; v4 : étiquettes « Personnage », « Métier », « Loisir » et lien vers le diaporama de l'artiste dans Mnemart ; v2 : la technologie, en violet ; v3 : « Ton parcours » et quiz de culture selon le parcours choisi)
+   MNEMEDUCATION — affichage.js (v5, 16 déc. 2026 ; v5 : les encarts bleus « Lire et voir » (fiche + petits diaporamas) ; v4 : étiquettes « Personnage », « Métier », « Loisir » et lien vers le diaporama de l'artiste dans Mnemart ; v2 : la technologie, en violet ; v3 : « Ton parcours » et quiz de culture selon le parcours choisi)
    Commun à toutes les applications. Deux choses, demandées par Stéphane :
    1. UN CODE COULEUR POUR LES PROLONGEMENTS, dans la liste des exercices :
         noir   = un personnage (savant, écrivain, personnage historique)
@@ -24,6 +24,7 @@
     { id: 'metier', nom: 'Métiers', icone: '🧰' },
     { id: 'technologie', nom: 'Technologie', icone: '⚙️' },
     { id: 'loisir', nom: 'Loisirs', icone: '⚽' },
+    { id: 'lecture', nom: 'Lire et voir', icone: '📚' },
   ];
   const CLE = 'mnemo-affichage-prolongements';
   const caches = () => { try { return JSON.parse(localStorage.getItem(CLE) || '[]'); } catch (e) { return []; } };
@@ -56,7 +57,8 @@
       const t = c.querySelector('.sav-titre');
       /* v4 (demande de Stéphane) : plus de « Diaporama » dans la liste : chaque case dit ce qu'elle est.
          Personnage en noir, Œuvre d'art en rouge, Métier en vert, Technologie en violet, Loisir en orange. */
-      const ETIQ = { personnage: '🎬 Personnage', oeuvre: '🖼️ Œuvre d\'art', metier: '🧰 Métier', technologie: '⚙️ Technologie', loisir: '⚽ Loisir' };
+      const ETIQ = { personnage: '🎬 Personnage', oeuvre: '🖼️ Œuvre d\'art', metier: '🧰 Métier', technologie: '⚙️ Technologie', loisir: '⚽ Loisir', lecture: '📚 Lire et voir' };
+      if (s === 'lecture') { const v = c.querySelector('.sav-voir'); if (v) v.textContent = '📖 Ouvrir la fiche'; }
       if (t && ETIQ[s]) {
         t.innerHTML = t.innerHTML.replace('🎬 Diaporama', ETIQ[s]);
         if (s !== 'personnage') t.innerHTML = t.innerHTML.replace('Prolongement', ETIQ[s].replace(/^\S+ /, ''));
@@ -85,10 +87,42 @@
     a.title = `Ouvrir Mnemart sur le diaporama consacré à ${sav.artiste || 'cet artiste'}`;
     a.classList.remove('hidden');
   }
+  /* v5 (16 déc. 2026, demande de Stéphane) : LES ENCARTS BLEUS « LIRE ET VOIR ». La fiche : la problématique, les livres
+     et les films (avec l'âge conseillé au collège), et pour les œuvres de référence (★) un résumé, une image et un bouton
+     qui lance un petit diaporama raconté. Les titres sont en italique. La fiche reste ouverte sous le diaporama. */
+  const echappe = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function ouvreFiche(sav, lance) {
+    const F = sav.fiche; let z = document.getElementById('mnemo-fiche');
+    if (!z) { z = document.createElement('div'); z.id = 'mnemo-fiche'; z.setAttribute('role', 'dialog'); z.setAttribute('aria-modal', 'true'); document.body.appendChild(z); }
+    const niv = F.oeuvres.some((o) => o.niveau);
+    z.innerHTML = `<div class="mf-carte"><div class="mf-tete"><span>📚 Lire et voir · ${echappe(F.niveau)}</span><button type="button" class="mf-x" aria-label="Fermer" title="Fermer">✕</button></div>
+      <h2 class="mf-prob">${echappe(F.problematique)}</h2>
+      <p class="mf-intro">Des livres et des films pour réfléchir à cette question. Les œuvres marquées ★ sont des incontournables : écoute leur présentation.</p>
+      <div class="mf-refs">${F.refs.map((r, i) => `<div class="mf-ref"><img src="${echappe(r.img.replace('width=1280', 'width=500'))}" alt="" loading="lazy" /><div class="mf-ref-corps">
+        <div class="mf-ref-titre">★ <em>${echappe(r.titre)}</em></div><div class="mf-ref-qui">${echappe(r.type)} · ${echappe(r.auteur)} · ${echappe(r.annee)}</div>
+        <p>${echappe(r.resume)}</p><button type="button" class="mf-ecoute" data-i="${i}">▶ Écouter la présentation</button><div class="mf-leg">${echappe(r.leg)}</div></div></div>`).join('')}</div>
+      <table class="mf-liste"><thead><tr><th>Type</th><th>Titre</th><th>Auteur ou réalisateur</th><th>Année</th>${niv ? '<th>Âge</th>' : ''}</tr></thead><tbody>
+      ${F.oeuvres.map((o) => `<tr${o.ref ? ' class="mf-etoile"' : ''}><td>${echappe(o.type)}${o.ref ? ' ★' : ''}</td><td><em>${echappe(o.titre)}</em></td><td>${echappe(o.auteur)}</td><td>${echappe(o.annee)}</td>${niv ? `<td>${echappe(({ 'J 3e': 'dès la 3e', 'J 4e': 'dès la 4e', '2e': 'lycée, bons lecteurs' })[o.niveau] || o.niveau)}</td>` : ''}</tr>`).join('')}
+      </tbody></table></div>`;
+    z.classList.remove('hidden');
+    const ferme = () => z.classList.add('hidden');
+    z.querySelector('.mf-x').addEventListener('click', ferme);
+    z.addEventListener('click', (e) => { if (e.target === z) ferme(); });
+    z.querySelectorAll('.mf-ecoute').forEach((b) => b.addEventListener('click', () => {
+      const r = F.refs[Number(b.dataset.i)];
+      lance({ id: `lf-${sav.id}-${r.cle}`, nom: r.titre, dates: `${r.auteur}, ${r.annee}`, voix: r.voix || 'homme', domaine: 'Lire et voir',
+        portrait: { src: r.img, leg: r.leg }, texte: r.recit, questions: [] }, { depuis: 'parcours' });
+    }));
+  }
+  document.addEventListener('keydown', (e) => { const z = document.getElementById('mnemo-fiche'); const film = document.getElementById('diapo-film');
+    if (e.key === 'Escape' && z && !z.classList.contains('hidden') && (!film || film.classList.contains('hidden'))) z.classList.add('hidden'); });
   function brancheDiapo() {
     const f = ev('diapoLance');
     if (typeof f !== 'function' || f.mnemoAff) return;
-    const g = function (sav, opts) { const r = f.apply(this, arguments); try { lienMnemart(sav); } catch (e) {} return r; };
+    const g = function (sav, opts) {
+      if (sav && sav.fiche) { ouvreFiche(sav, f); return; }   /* v5 : un encart « Lire et voir » ouvre sa fiche */
+      const r = f.apply(this, arguments); try { lienMnemart(sav); } catch (e) {} return r;
+    };
     g.mnemoAff = true;
     window.diapoLance = g;   /* une fonction déclarée au premier niveau d'un script est une propriété de window : l'appli appelle désormais g */
   }
@@ -125,7 +159,7 @@
     if (!z) { z = document.createElement('div'); z.id = 'mnemo-affichage'; note.insertAdjacentElement('afterend', z); }
     z.dataset.sig = sig;
     const C = caches();
-    z.innerHTML = `<div class="mnemo-aff-tete"><strong>Ton parcours</strong> — Mneméducation te propose de relier ce que tu apprends à l'école à la culture : l'art, les grands personnages, la technologie, les métiers, les loisirs. Choisis ce qui apparaît entre les exercices :</div>
+    z.innerHTML = `<div class="mnemo-aff-tete"><strong>Ton parcours</strong> — Mneméducation te propose de relier ce que tu apprends à l'école à la culture : l'art, les grands personnages, la technologie, les métiers, les loisirs, les livres et les films. Choisis ce qui apparaît entre les exercices :</div>
       <div class="mnemo-aff-cases">${presentes.map((s) => `<label class="mnemo-aff sorte-${s.id}"><input type="checkbox" data-sorte-aff="${s.id}"${C.includes(s.id) ? '' : ' checked'} /> ${s.icone} ${s.nom}</label>`).join('')}
       <button type="button" class="mnemo-aff-bouton" data-aff-tout="1">Tout afficher (conseillé)</button><button type="button" class="mnemo-aff-bouton discret" data-aff-tout="0">Seulement les exercices</button></div>
       ${etat(presentes)}`;
@@ -193,7 +227,30 @@ body.cache-metier .home-savant.sorte-metier, body.cache-technologie .home-savant
 .mnemo-culture-vide { display:none !important; }
 #diapo-film .diapo-boutons { flex-wrap:wrap; }
 #diapo-mnemart { text-decoration:none; display:inline-flex; align-items:center; }
-#diapo-mnemart.hidden { display:none !important; }`;
+#diapo-mnemart.hidden { display:none !important; }
+.home-savant.sorte-lecture { background:#1f4e8c !important; border-color:#6fa8e8 !important; }
+body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
+.mnemo-aff.sorte-lecture { background:#1f4e8c; border-color:#6fa8e8; }
+#mnemo-fiche { position:fixed; inset:0; z-index:410; background:rgba(10,20,40,.6); display:flex; align-items:flex-start; justify-content:center; padding:40px 12px 12px; overflow:auto; font-family:Arial,sans-serif; }
+#mnemo-fiche.hidden { display:none !important; }
+.mf-carte { background:#f5f8fd; color:#1d2633; width:min(920px,100%); border-radius:10px; border:2px solid #1f4e8c; box-shadow:0 10px 40px rgba(0,0,0,.4); overflow:hidden; }
+.mf-tete { display:flex; justify-content:space-between; align-items:center; background:#1f4e8c; color:#fff; padding:10px 14px; font-weight:bold; }
+.mf-x { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.5); border-radius:50%; width:32px; height:32px; cursor:pointer; font-size:1rem; }
+.mf-prob { font-family:Georgia,serif; font-size:1.45rem; line-height:1.25; margin:16px 18px 6px; color:#1f4e8c; }
+.mf-intro { margin:0 18px 12px; font-size:.95rem; color:#38475a; }
+.mf-refs { display:flex; flex-direction:column; gap:12px; margin:0 18px 14px; }
+.mf-ref { display:flex; gap:14px; background:#fff; border:1px solid #c9d8ee; border-left:5px solid #1f4e8c; border-radius:8px; padding:10px; }
+.mf-ref img { width:190px; height:140px; object-fit:cover; border-radius:6px; flex:0 0 auto; background:#dde6f3; }
+.mf-ref-titre { font-family:Georgia,serif; font-size:1.15rem; color:#1f4e8c; }
+.mf-ref-qui { font-size:.85rem; color:#5a6a80; margin:2px 0 6px; }
+.mf-ref p { margin:0 0 8px; line-height:1.4; }
+.mf-ecoute { font:bold .9rem Arial,sans-serif; background:#1f4e8c; color:#fff; border:0; border-radius:16px; padding:7px 14px; cursor:pointer; }
+.mf-leg { font-size:.75rem; color:#7a8698; font-style:italic; margin-top:6px; }
+.mf-liste { width:calc(100% - 36px); margin:0 18px 18px; border-collapse:collapse; font-size:.9rem; background:#fff; }
+.mf-liste th { background:#dbe7f7; color:#1f4e8c; text-align:left; padding:6px 8px; }
+.mf-liste td { border-top:1px solid #e2e9f3; padding:5px 8px; vertical-align:top; }
+.mf-liste tr.mf-etoile td { background:#eef4fc; font-weight:bold; }
+@media (max-width:640px) { .mf-ref { flex-direction:column; } .mf-ref img { width:100%; height:170px; } .mf-liste th:nth-child(1), .mf-liste td:nth-child(1) { display:none; } .mf-prob { font-size:1.2rem; } }`;
     document.head.appendChild(st);
   }
   function demarre() {
@@ -202,5 +259,5 @@ body.cache-metier .home-savant.sorte-metier, body.cache-technologie .home-savant
     new MutationObserver(() => { clearTimeout(t); t = setTimeout(marque, 30); }).observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarre); else demarre();
-  window.MNEMO_AFFICHAGE = { version: 'v4', sorteDe };
+  window.MNEMO_AFFICHAGE = { version: 'v5', sorteDe };
 })();

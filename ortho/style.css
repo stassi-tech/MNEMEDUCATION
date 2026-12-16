@@ -1,5 +1,5 @@
 /* ============================================================
-   MNEMORTHO v50 — feuille de style
+   MNEMORTHO v51 — feuille de style
    Reprend l'interface de Mnemart (ambiance de base « Salon Renoir » : beige / bronze),
    bandeau fixe en haut, mosaïque floutée à l'accueil, grille de jeu en deux colonnes.
    ============================================================ */
@@ -665,7 +665,7 @@ body[data-ambiance] .home-mode-button .desc { color:inherit; opacity:.85; }
 .game7 .sentence .w.tf .ancien:empty { display:none; }
 .game7 .sentence .w.tf .ancien { font-size:.6em; text-decoration:line-through; opacity:.9; line-height:1; margin-bottom:2px; }
 .texte-choix .texte-grille { grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); }
-/* v50 : la phrase : les bandes à étirer sous le texte (bleu : syntaxe ; vert : nature des propositions) */
+/* v51 : la phrase : les bandes à étirer sous le texte (bleu : syntaxe ; vert : nature des propositions) */
 .game8 .sentence { font-size:clamp(1.15rem,1.9vw,1.75rem); }
 .game8 .tm-texte { gap:10px 0; }
 .sx-texte { touch-action:none; user-select:none; -webkit-user-select:none; }

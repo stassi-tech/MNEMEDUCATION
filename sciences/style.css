@@ -1,4 +1,4 @@
-/* MNEMOSCIENCES v53 — feuille de style */
+/* MNEMOSCIENCES v54 — feuille de style */
 /* ============================================================
    MNEMOGRAM — feuille de style
    Reprend l'interface de Mnemart (ambiance de base « Salon Renoir » : beige / bronze),
@@ -690,7 +690,7 @@ body[data-ambiance] .home-mode-button .desc { color:inherit; opacity:.85; }
 .carte.sx-carte.bleue { border-color:#2a6fdb; background:#eef4ff; }
 .carte.sx-carte.bleue p { color:#173d7a; }
 .sx-aide { font-weight:700; }
-/* v53 : bandes vierges déjà tracées : on les touche, puis on choisit */
+/* v54 : bandes vierges déjà tracées : on les touche, puis on choisit */
 .sx-texte { touch-action:auto; }
 .sx-lane { height:26px; line-height:26px; }
 .sx-lane[data-cle] { cursor:pointer; }

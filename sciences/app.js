@@ -61,7 +61,7 @@
    v42 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v43 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v53';
+const APP_VERSION = 'v54';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -10117,6 +10117,814 @@ SAVANTS.push(...[
   "cours": [
    0
   ]
+ }
+]);
+
+/* ============================================================
+   16 déc. 2026 (Stéphane) : LES ENCARTS LIRE ET VOIR (cases bleues) : une problématique, des livres et des films,
+   et pour les œuvres de référence un petit diaporama raconté. La fiche s'ouvre grâce à affichage.js.
+   ============================================================ */
+SAVANTS.push(...[
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Le monde moderne nous rend-il plus heureux ?",
+  "dates": "Lire et voir",
+  "domaine": "Lire et voir",
+  "voix": "homme",
+  "sorte": "lecture",
+  "id": "li-ce-moderne",
+  "partie": "technique",
+  "apres": "ce-objets",
+  "titre": "Des livres et des films pour aller plus loin",
+  "retenir": "Le monde moderne nous rend-il plus heureux ?",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Villa_Arpel_au_104_A.jpg?width=1280",
+   "leg": "La villa Arpel, la maison moderne du film, reconstruite à Paris"
+  },
+  "texte": "Le monde moderne nous rend-il plus heureux ?",
+  "questions": [
+   {
+    "q": "Qui a réalisé le film « Mon oncle » ?",
+    "r": "Jacques Tati",
+    "f": [
+     "René Goscinny, Jean-Jacques Sempé",
+     "Hayao Miyazaki"
+    ],
+    "e": "« Mon oncle » : <strong>Jacques Tati</strong> (1958)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Le petit Gérard vit dans une maison moderne pleine de machines. Il préfère son oncle et son vieux quartier.",
+    "r": "Mon oncle",
+    "f": [
+     "Le Géant de fer",
+     "Wall-E"
+    ],
+    "e": "C'est <strong>Mon oncle</strong>, de Jacques Tati."
+   }
+  ],
+  "cours": [],
+  "fiche": {
+   "problematique": "Le monde moderne nous rend-il plus heureux ?",
+   "niveau": "CE1 – CE2",
+   "oeuvres": [
+    {
+     "type": "Film",
+     "titre": "Mon oncle",
+     "auteur": "Jacques Tati",
+     "annee": "1958",
+     "niveau": "",
+     "ref": true
+    },
+    {
+     "type": "Film",
+     "titre": "Wall-E",
+     "auteur": "Andrew Stanton",
+     "annee": "2008",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Le Géant de fer",
+     "auteur": "Ted Hughes",
+     "annee": "1968",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Le Géant de fer",
+     "auteur": "Brad Bird",
+     "annee": "1999",
+     "niveau": "",
+     "ref": false
+    }
+   ],
+   "refs": [
+    {
+     "cle": "oncle",
+     "type": "Film",
+     "titre": "Mon oncle",
+     "auteur": "Jacques Tati",
+     "annee": "1958",
+     "resume": "Le petit Gérard vit dans une maison moderne pleine de machines. Il préfère son oncle et son vieux quartier.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Villa_Arpel_au_104_A.jpg?width=1280",
+     "leg": "La villa Arpel, la maison moderne du film, reconstruite à Paris",
+     "recit": "Le petit Gérard habite une maison toute neuve, la villa Arpel. Tout y est moderne : la porte s'ouvre toute seule, la cuisine est pleine de machines, le jardin a un poisson qui crache de l'eau quand arrivent les invités. Mais Gérard s'y ennuie. Il préfère son oncle, monsieur Hulot, qui vit dans un vieux quartier joyeux, plein de bruit et de vie. Presque sans paroles, ce film très drôle pose une question : le confort moderne nous rend-il plus heureux ?",
+     "voix": "homme"
+    }
+   ]
+  }
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Comment protéger la nature et les animaux ?",
+  "dates": "Lire et voir",
+  "domaine": "Lire et voir",
+  "voix": "homme",
+  "sorte": "lecture",
+  "id": "li-ce-nature",
+  "partie": "vivant",
+  "apres": "ce-vivant",
+  "titre": "Des livres et des films pour aller plus loin",
+  "retenir": "Comment protéger la nature et les animaux ?",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Clear_cut_at_the_top_of_the_Stang_Forest_-_geograph.org.uk_-_1583828.jpg?width=1280",
+   "leg": "Une forêt abattue, en Angleterre"
+  },
+  "texte": "Comment protéger la nature et les animaux ?",
+  "questions": [
+   {
+    "q": "Qui a écrit « Le Lorax » ?",
+    "r": "Dr. Seuss",
+    "f": [
+     "Charlie Chaplin",
+     "Michel Ocelot"
+    ],
+    "e": "« Le Lorax » : <strong>Dr. Seuss</strong> (1971)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Un homme abat toute une forêt pour fabriquer des objets inutiles. Le Lorax, gardien des arbres, l'avait prévenu.",
+    "r": "Le Lorax",
+    "f": [
+     "Microcosmos",
+     "Mon voisin Totoro"
+    ],
+    "e": "C'est <strong>Le Lorax</strong>, de Dr. Seuss."
+   },
+   {
+    "q": "Qui a réalisé le film « Mon voisin Totoro » ?",
+    "r": "Hayao Miyazaki",
+    "f": [
+     "Pete Docter",
+     "Paul King"
+    ],
+    "e": "« Mon voisin Totoro » : <strong>Hayao Miyazaki</strong> (1988)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Deux sœurs s'installent à la campagne et rencontrent un grand esprit de la forêt.",
+    "r": "Mon voisin Totoro",
+    "f": [
+     "Microcosmos",
+     "Le Lorax"
+    ],
+    "e": "C'est <strong>Mon voisin Totoro</strong>, de Hayao Miyazaki."
+   }
+  ],
+  "cours": [],
+  "fiche": {
+   "problematique": "Comment protéger la nature et les animaux ?",
+   "niveau": "CE1 – CE2",
+   "oeuvres": [
+    {
+     "type": "Livre",
+     "titre": "Le Lorax",
+     "auteur": "Dr. Seuss",
+     "annee": "1971",
+     "niveau": "",
+     "ref": true
+    },
+    {
+     "type": "Film",
+     "titre": "Le Lorax",
+     "auteur": "Chris Renaud",
+     "annee": "2012",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Mon voisin Totoro",
+     "auteur": "Hayao Miyazaki",
+     "annee": "1988",
+     "niveau": "",
+     "ref": true
+    },
+    {
+     "type": "Film",
+     "titre": "Microcosmos",
+     "auteur": "Claude Nuridsany, Marie Pérennou",
+     "annee": "1996",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Le Peuple migrateur",
+     "auteur": "Jacques Perrin",
+     "annee": "2001",
+     "niveau": "",
+     "ref": false
+    }
+   ],
+   "refs": [
+    {
+     "cle": "lorax",
+     "type": "Livre",
+     "titre": "Le Lorax",
+     "auteur": "Dr. Seuss",
+     "annee": "1971",
+     "resume": "Un homme abat toute une forêt pour fabriquer des objets inutiles. Le Lorax, gardien des arbres, l'avait prévenu.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Clear_cut_at_the_top_of_the_Stang_Forest_-_geograph.org.uk_-_1583828.jpg?width=1280",
+     "leg": "Une forêt abattue, en Angleterre",
+     "recit": "Il était une fois une forêt d'arbres aux touffes douces et colorées. Un homme arrive et coupe un arbre pour fabriquer un objet. Il le vend, en fabrique d'autres, coupe d'autres arbres, encore et encore. Le Lorax, une petite créature qui parle au nom des arbres, le supplie d'arrêter. Mais l'homme n'écoute pas, jusqu'au dernier arbre. Les animaux partent, le ciel devient gris. À la fin, il ne reste qu'une graine… et l'espoir qu'un enfant la plante.",
+     "voix": "homme"
+    },
+    {
+     "cle": "totoro",
+     "type": "Film",
+     "titre": "Mon voisin Totoro",
+     "auteur": "Hayao Miyazaki",
+     "annee": "1988",
+     "resume": "Deux sœurs s'installent à la campagne et rencontrent un grand esprit de la forêt.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Camphor_tree_of_natural_monument_Umi-Hachimangu_shrine_Fukuoka%2CJAPAN.jpg?width=1280",
+     "leg": "Un camphrier géant, arbre sacré d'un sanctuaire japonais",
+     "recit": "Deux sœurs, Satsuki et Mei, s'installent à la campagne avec leur père. Au pied d'un camphrier géant, la petite Mei découvre Totoro, un gros esprit de la forêt, tout doux et tout rond. Il fait pousser les arbres en une nuit et voyage dans un chat-bus ! Ce dessin animé japonais est plein de douceur. Il nous apprend à regarder la nature, les arbres, la pluie, comme des merveilles.",
+     "voix": "homme"
+    }
+   ]
+  }
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "L'homme et la nature : comment vivre en harmonie avec elle ?",
+  "dates": "Lire et voir",
+  "domaine": "Lire et voir",
+  "voix": "homme",
+  "sorte": "lecture",
+  "id": "li-cm-nature",
+  "partie": "technique",
+  "apres": "cm-climat",
+  "titre": "Des livres et des films pour aller plus loin",
+  "retenir": "L'homme et la nature : comment vivre en harmonie avec elle ?",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Plateau_de_Valensole.jpg?width=1280",
+   "leg": "Le plateau de Valensole, en Haute-Provence"
+  },
+  "texte": "L'homme et la nature : comment vivre en harmonie avec elle ?",
+  "questions": [
+   {
+    "q": "Qui a écrit « L'Homme qui plantait des arbres » ?",
+    "r": "Jean Giono",
+    "f": [
+     "Hayao Miyazaki",
+     "Timothée de Fombelle"
+    ],
+    "e": "« L'Homme qui plantait des arbres » : <strong>Jean Giono</strong> (1953)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Un berger solitaire plante des glands pendant des dizaines d'années. Une région déserte redevient une forêt.",
+    "r": "L'Homme qui plantait des arbres",
+    "f": [
+     "Belle et Sébastien",
+     "La Marche de l'empereur"
+    ],
+    "e": "C'est <strong>L'Homme qui plantait des arbres</strong>, de Jean Giono."
+   }
+  ],
+  "cours": [],
+  "fiche": {
+   "problematique": "L'homme et la nature : comment vivre en harmonie avec elle ?",
+   "niveau": "CM1 – CM2",
+   "oeuvres": [
+    {
+     "type": "Livre",
+     "titre": "L'Homme qui plantait des arbres",
+     "auteur": "Jean Giono",
+     "annee": "1953",
+     "niveau": "",
+     "ref": true
+    },
+    {
+     "type": "Film",
+     "titre": "L'Homme qui plantait des arbres (dessin animé)",
+     "auteur": "Frédéric Back",
+     "annee": "1987",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "L'Enfant et la rivière",
+     "auteur": "Henri Bosco",
+     "annee": "1945",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Belle et Sébastien",
+     "auteur": "Cécile Aubry",
+     "annee": "1965",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Belle et Sébastien",
+     "auteur": "Nicolas Vanier",
+     "annee": "2013",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "La Marche de l'empereur",
+     "auteur": "Luc Jacquet",
+     "annee": "2005",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Océans",
+     "auteur": "Jacques Perrin, Jacques Cluzaud",
+     "annee": "2010",
+     "niveau": "",
+     "ref": false
+    }
+   ],
+   "refs": [
+    {
+     "cle": "giono",
+     "type": "Livre",
+     "titre": "L'Homme qui plantait des arbres",
+     "auteur": "Jean Giono",
+     "annee": "1953",
+     "resume": "Un berger solitaire plante des glands pendant des dizaines d'années. Une région déserte redevient une forêt.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Plateau_de_Valensole.jpg?width=1280",
+     "leg": "Le plateau de Valensole, en Haute-Provence",
+     "recit": "En Provence, au début du vingtième siècle, un jeune voyageur traverse une région sèche et abandonnée. Il rencontre un berger, Elzéard Bouffier, qui vit seul. Chaque jour, ce berger plante cent glands dans la terre, un par un, sans rien demander à personne. Des dizaines d'années plus tard, une forêt a poussé, les sources coulent de nouveau, les villages revivent. Un seul homme, patient et généreux, a changé tout un pays.",
+     "voix": "homme"
+    }
+   ]
+  }
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "L'être humain est-il maître de la nature ?",
+  "dates": "Lire et voir",
+  "domaine": "Lire et voir",
+  "voix": "homme",
+  "sorte": "lecture",
+  "id": "li-65-nature",
+  "partie": "vivant",
+  "apres": "65-climat",
+  "titre": "Des livres et des films pour aller plus loin",
+  "retenir": "L'être humain est-il maître de la nature ?",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Giant_squid_twenty_thousand_leagues_under_the_sea.jpg?width=1280",
+   "leg": "Le Nautilus attaqué par un poulpe géant, gravure pour le roman de Jules Verne"
+  },
+  "texte": "L'être humain est-il maître de la nature ?",
+  "questions": [
+   {
+    "q": "Qui a écrit « Vingt mille lieues sous les mers » ?",
+    "r": "Jules Verne",
+    "f": [
+     "Jeanne-Marie Leprince de Beaumont",
+     "Alexandre Dumas"
+    ],
+    "e": "« Vingt mille lieues sous les mers » : <strong>Jules Verne</strong> (1870)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Le professeur Aronnax est prisonnier du capitaine Nemo, à bord du sous-marin Nautilus.",
+    "r": "Vingt mille lieues sous les mers",
+    "f": [
+     "Jurassic Park",
+     "Croc-Blanc"
+    ],
+    "e": "C'est <strong>Vingt mille lieues sous les mers</strong>, de Jules Verne."
+   },
+   {
+    "q": "Qui a réalisé le film « Princesse Mononoké » ?",
+    "r": "Hayao Miyazaki",
+    "f": [
+     "Homère",
+     "Jules Verne"
+    ],
+    "e": "« Princesse Mononoké » : <strong>Hayao Miyazaki</strong> (1997)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Les hommes d'une forge abattent la forêt ; les dieux-animaux se révoltent. Un jeune prince cherche la paix.",
+    "r": "Princesse Mononoké",
+    "f": [
+     "Nausicaä de la vallée du vent",
+     "Vingt mille lieues sous les mers"
+    ],
+    "e": "C'est <strong>Princesse Mononoké</strong>, de Hayao Miyazaki."
+   }
+  ],
+  "cours": [],
+  "fiche": {
+   "problematique": "L'être humain est-il maître de la nature ?",
+   "niveau": "6e – 5e",
+   "oeuvres": [
+    {
+     "type": "Livre",
+     "titre": "Vingt mille lieues sous les mers",
+     "auteur": "Jules Verne",
+     "annee": "1870",
+     "niveau": "",
+     "ref": true
+    },
+    {
+     "type": "Livre",
+     "titre": "Croc-Blanc",
+     "auteur": "Jack London",
+     "annee": "1906",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Princesse Mononoké",
+     "auteur": "Hayao Miyazaki",
+     "annee": "1997",
+     "niveau": "",
+     "ref": true
+    },
+    {
+     "type": "Film",
+     "titre": "Nausicaä de la vallée du vent",
+     "auteur": "Hayao Miyazaki",
+     "annee": "1984",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Jurassic Park",
+     "auteur": "Steven Spielberg",
+     "annee": "1993",
+     "niveau": "",
+     "ref": false
+    }
+   ],
+   "refs": [
+    {
+     "cle": "20000",
+     "type": "Livre",
+     "titre": "Vingt mille lieues sous les mers",
+     "auteur": "Jules Verne",
+     "annee": "1870",
+     "resume": "Le professeur Aronnax est prisonnier du capitaine Nemo, à bord du sous-marin Nautilus.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Giant_squid_twenty_thousand_leagues_under_the_sea.jpg?width=1280",
+     "leg": "Le Nautilus attaqué par un poulpe géant, gravure pour le roman de Jules Verne",
+     "recit": "Un monstre marin attaque les navires. Le professeur Aronnax part le chasser. Mais le monstre est en réalité un sous-marin, le Nautilus, commandé par le mystérieux capitaine Nemo. Aronnax devient son prisonnier. À bord, il découvre les merveilles des océans : forêts sous-marines, perles géantes, l'Atlantide engloutie, et l'attaque terrible de poulpes géants. Nemo est un savant génial, mais aussi un homme en colère contre le monde.",
+     "voix": "homme"
+    },
+    {
+     "cle": "mononoke",
+     "type": "Film",
+     "titre": "Princesse Mononoké",
+     "auteur": "Hayao Miyazaki",
+     "annee": "1997",
+     "resume": "Les hommes d'une forge abattent la forêt ; les dieux-animaux se révoltent. Un jeune prince cherche la paix.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Forest_on_Yakushima_from_Route_592.jpg?width=1280",
+     "leg": "La forêt de l'île de Yakushima, au Japon",
+     "recit": "Dans le Japon d'autrefois, le jeune prince Ashitaka est blessé par un sanglier devenu monstre. Pour guérir, il part vers l'ouest. Il découvre une ville de forgerons qui coupe la forêt pour fabriquer du fer. Les dieux de la forêt, des loups et des sangliers géants, se révoltent. San, une jeune fille élevée par les loups, se bat avec eux. Ashitaka refuse de choisir un camp : il cherche comment les hommes et la nature peuvent vivre ensemble.",
+     "voix": "homme"
+    }
+   ]
+  }
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Comment une œuvre d'anticipation imagine-t-elle l'avenir de notre civilisation technologique ?",
+  "dates": "Lire et voir",
+  "domaine": "Lire et voir",
+  "voix": "homme",
+  "sorte": "lecture",
+  "id": "li-43-anticipation",
+  "partie": "technique",
+  "apres": "43-simu",
+  "titre": "Des livres et des films pour aller plus loin",
+  "retenir": "Comment une œuvre d'anticipation imagine-t-elle l'avenir de notre civilisation technologique ?",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Boris_Bilinski_%281900-1948%29_Plakat_f%C3%BCr_den_Film_Metropolis_%281%29.jpg?width=1280",
+   "leg": "Affiche de Metropolis par Boris Bilinski (1927)"
+  },
+  "texte": "Comment une œuvre d'anticipation imagine-t-elle l'avenir de notre civilisation technologique ?",
+  "questions": [
+   {
+    "q": "Qui a réalisé le film « Metropolis » ?",
+    "r": "Fritz Lang",
+    "f": [
+     "Hervé Bazin",
+     "Stéphane Servant"
+    ],
+    "e": "« Metropolis » : <strong>Fritz Lang</strong> (1927)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Dans une ville géante de l'avenir, les riches vivent en haut, les ouvriers travaillent sous terre.",
+    "r": "Metropolis",
+    "f": [
+     "Matrix",
+     "Bienvenue à Gattaca"
+    ],
+    "e": "C'est <strong>Metropolis</strong>, de Fritz Lang."
+   }
+  ],
+  "cours": [],
+  "fiche": {
+   "problematique": "Comment une œuvre d'anticipation imagine-t-elle l'avenir de notre civilisation technologique ?",
+   "niveau": "4e – 3e",
+   "oeuvres": [
+    {
+     "type": "Livre",
+     "titre": "Ravage",
+     "auteur": "René Barjavel",
+     "annee": "1943",
+     "niveau": "2e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Nouvelle vie (nouvelles)",
+     "auteur": "Pierre Bordage",
+     "annee": "2004",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Felicidad",
+     "auteur": "Jean Molla",
+     "annee": "2010",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Vingt mille lieues sous les mers",
+     "auteur": "Jules Verne",
+     "annee": "1870",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Metropolis",
+     "auteur": "Fritz Lang",
+     "annee": "1927",
+     "niveau": "",
+     "ref": true
+    },
+    {
+     "type": "Film",
+     "titre": "Bienvenue à Gattaca",
+     "auteur": "Andrew Niccol",
+     "annee": "1997",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Blade Runner",
+     "auteur": "Ridley Scott",
+     "annee": "1982",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "A.I. Intelligence artificielle",
+     "auteur": "Steven Spielberg",
+     "annee": "2001",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Matrix",
+     "auteur": "Lana et Lilly Wachowski",
+     "annee": "1999",
+     "niveau": "",
+     "ref": false
+    }
+   ],
+   "refs": [
+    {
+     "cle": "metropolis",
+     "type": "Film",
+     "titre": "Metropolis",
+     "auteur": "Fritz Lang",
+     "annee": "1927",
+     "resume": "Dans une ville géante de l'avenir, les riches vivent en haut, les ouvriers travaillent sous terre.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Boris_Bilinski_%281900-1948%29_Plakat_f%C3%BCr_den_Film_Metropolis_%281%29.jpg?width=1280",
+     "leg": "Affiche de Metropolis par Boris Bilinski (1927)",
+     "recit": "Ce film muet allemand a été tourné il y a près de cent ans. Il imagine une ville géante de l'avenir, Metropolis. En haut, dans les tours, vivent les riches. Sous terre, des milliers d'ouvriers font tourner les machines, comme des esclaves. Le fils du maître de la ville découvre leur misère. Un savant fou fabrique un robot à l'image d'une jeune femme pour tromper les ouvriers. Ce film a inspiré toute la science-fiction.",
+     "voix": "homme"
+    }
+   ]
+  }
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Comment une œuvre d'anticipation nous prévient-elle du danger écologique ?",
+  "dates": "Lire et voir",
+  "domaine": "Lire et voir",
+  "voix": "homme",
+  "sorte": "lecture",
+  "id": "li-43-ecologie",
+  "partie": "vivant",
+  "apres": "43-enjeux",
+  "titre": "Des livres et des films pour aller plus loin",
+  "retenir": "Comment une œuvre d'anticipation nous prévient-elle du danger écologique ?",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/MANHATTAN_SKYLINE%2C_VIEW_SOUTH._THE_EMPIRE_STATE_BUILDING_RISES_IN_THE_CENTER._THE_LARGE%2C_DOMINO-SHAPED_STRUCTURE_ON..._-_NARA_-_548319.jpg?width=1280",
+   "leg": "New York dans la brume, en 1973"
+  },
+  "texte": "Comment une œuvre d'anticipation nous prévient-elle du danger écologique ?",
+  "questions": [
+   {
+    "q": "Qui a réalisé le film « Soleil vert » ?",
+    "r": "Richard Fleischer",
+    "f": [
+     "Franck Pavloff",
+     "Anne-Laure Bondoux"
+    ],
+    "e": "« Soleil vert » : <strong>Richard Fleischer</strong> (1973)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? En 2022, New York surpeuplée manque de tout ; on se nourrit de tablettes vertes. Un policier découvre leur secret.",
+    "r": "Soleil vert",
+    "f": [
+     "Wall-E",
+     "Never Sky"
+    ],
+    "e": "C'est <strong>Soleil vert</strong>, de Richard Fleischer."
+   }
+  ],
+  "cours": [],
+  "fiche": {
+   "problematique": "Comment une œuvre d'anticipation nous prévient-elle du danger écologique ?",
+   "niveau": "4e – 3e",
+   "oeuvres": [
+    {
+     "type": "Livre",
+     "titre": "Océania (3 tomes)",
+     "auteur": "Hélène Montardre",
+     "annee": "2007",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Never Sky (3 tomes)",
+     "auteur": "Veronica Rossi",
+     "annee": "2012",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Soleil vert",
+     "auteur": "Richard Fleischer",
+     "annee": "1973",
+     "niveau": "",
+     "ref": true
+    },
+    {
+     "type": "Film",
+     "titre": "Wall-E",
+     "auteur": "Andrew Stanton",
+     "annee": "2008",
+     "niveau": "",
+     "ref": false
+    }
+   ],
+   "refs": [
+    {
+     "cle": "soleilvert",
+     "type": "Film",
+     "titre": "Soleil vert",
+     "auteur": "Richard Fleischer",
+     "annee": "1973",
+     "resume": "En 2022, New York surpeuplée manque de tout ; on se nourrit de tablettes vertes. Un policier découvre leur secret.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/MANHATTAN_SKYLINE%2C_VIEW_SOUTH._THE_EMPIRE_STATE_BUILDING_RISES_IN_THE_CENTER._THE_LARGE%2C_DOMINO-SHAPED_STRUCTURE_ON..._-_NARA_-_548319.jpg?width=1280",
+     "leg": "New York dans la brume, en 1973",
+     "recit": "Ce film de 1973 imagine New York en 2022. La ville compte quarante millions d'habitants. La pollution a tout abîmé : plus de fruits, plus de viande, presque plus de nature. La population se nourrit de petites tablettes fabriquées par une grande entreprise. Un policier enquête sur un meurtre et découvre ce que contiennent les tablettes vertes. Un film d'anticipation sombre, qui alertait déjà sur l'écologie.",
+     "voix": "homme"
+    }
+   ]
+  }
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Comment une œuvre peut-elle susciter l'horreur ?",
+  "dates": "Lire et voir",
+  "domaine": "Lire et voir",
+  "voix": "homme",
+  "sorte": "lecture",
+  "id": "li-43-horreur",
+  "partie": "vivant",
+  "apres": "43-genetique",
+  "titre": "Des livres et des films pour aller plus loin",
+  "retenir": "Comment une œuvre peut-elle susciter l'horreur ?",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Frontispiece_to_Frankenstein_1831.jpg?width=1280",
+   "leg": "La créature, gravure de l'édition de Frankenstein de 1831"
+  },
+  "texte": "Comment une œuvre peut-elle susciter l'horreur ?",
+  "questions": [
+   {
+    "q": "Qui a écrit « Frankenstein » ?",
+    "r": "Mary Shelley",
+    "f": [
+     "Stéphane Servant",
+     "Malorie Blackman"
+    ],
+    "e": "« Frankenstein » : <strong>Mary Shelley</strong> (1818)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Un jeune savant fabrique un être vivant avec des morceaux de cadavres. Rejetée par tous, sa créature se venge.",
+    "r": "Frankenstein",
+    "f": [
+     "L'Exorciste",
+     "Contes"
+    ],
+    "e": "C'est <strong>Frankenstein</strong>, de Mary Shelley."
+   }
+  ],
+  "cours": [],
+  "fiche": {
+   "problematique": "Comment une œuvre peut-elle susciter l'horreur ?",
+   "niveau": "4e – 3e",
+   "oeuvres": [
+    {
+     "type": "Livre",
+     "titre": "Frankenstein",
+     "auteur": "Mary Shelley",
+     "annee": "1818",
+     "niveau": "2e",
+     "ref": true
+    },
+    {
+     "type": "Livre",
+     "titre": "La Métamorphose",
+     "auteur": "Franz Kafka",
+     "annee": "1915",
+     "niveau": "2e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Contes",
+     "auteur": "Edgar Allan Poe",
+     "annee": "",
+     "niveau": "2e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "L'Étrange Cas du docteur Jekyll et de M. Hyde",
+     "auteur": "Robert Louis Stevenson",
+     "annee": "1886",
+     "niveau": "J 4e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Dracula (texte abrégé)",
+     "auteur": "Bram Stoker",
+     "annee": "1897",
+     "niveau": "J 4e",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Sleepy Hollow",
+     "auteur": "Tim Burton",
+     "annee": "1999",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "L'Exorciste",
+     "auteur": "William Friedkin",
+     "annee": "1973",
+     "niveau": "",
+     "ref": false
+    }
+   ],
+   "refs": [
+    {
+     "cle": "frankenstein",
+     "type": "Livre",
+     "titre": "Frankenstein",
+     "auteur": "Mary Shelley",
+     "annee": "1818",
+     "resume": "Un jeune savant fabrique un être vivant avec des morceaux de cadavres. Rejetée par tous, sa créature se venge.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Frontispiece_to_Frankenstein_1831.jpg?width=1280",
+     "leg": "La créature, gravure de l'édition de Frankenstein de 1831",
+     "recit": "Victor Frankenstein est un jeune savant passionné. Il veut percer le secret de la vie. Avec des morceaux de cadavres, il fabrique un être immense, et lui donne la vie. Mais en voyant sa créature, il est pris d'horreur et s'enfuit. Abandonnée, rejetée par tous à cause de sa laideur, la créature apprend seule à parler et à lire. Malheureuse, elle se venge. Mary Shelley avait dix-huit ans quand elle a imaginé ce roman, l'ancêtre de la science-fiction.",
+     "voix": "homme"
+    }
+   ]
+  }
  }
 ]);
 

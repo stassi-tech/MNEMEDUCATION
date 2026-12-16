@@ -1,5 +1,5 @@
 /* ============================================================
-   MNEMOTEXTES v32 — feuille de style
+   MNEMOTEXTES v33 — feuille de style
    Reprend l'interface de Mnemart (ambiance de base « Salon Renoir » : beige / bronze),
    bandeau fixe en haut, mosaïque floutée à l'accueil, grille de jeu en deux colonnes.
    ============================================================ */
@@ -549,11 +549,11 @@ body[data-ambiance] .home-mode-button .desc { color:inherit; opacity:.85; }
 .game4 .sentence .pn.suite { margin-left:10px; }
 .carte-choix-1 { grid-template-columns:1fr; }
 .carte-choix-1 .nature-button { text-align:left; font-size:1rem; }
-/* v32 : « L'éléphant » : le mot avec apostrophe reste collé au suivant */
+/* v33 : « L'éléphant » : le mot avec apostrophe reste collé au suivant */
 .game4 .sentence .w.apos { padding-right:0; margin-right:-6px; }
 
 /* ============================================================
-   v32 : JEU 5 — le tableau des vingt cases
+   v33 : JEU 5 — le tableau des vingt cases
    ============================================================ */
 .game5 .sentence { display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:6px; font-size:clamp(1rem,1.5vw,1.35rem); line-height:1.2; width:100%; }
 .game5 .sentence .w.case { display:flex; flex-direction:column; align-items:center; justify-content:flex-start; border:2px solid rgba(255,255,255,.35); border-radius:6px; padding:8px 4px 10px; min-height:7.5em; text-align:center; cursor:pointer; }

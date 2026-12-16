@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v20';
+const APP_VERSION = 'v21';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -8537,6 +8537,2507 @@ SAVANTS.push(...[
   "cours": [
    0
   ]
+ }
+]);
+/* ============================================================
+   16 déc. 2026 (Stéphane) : LES ENCARTS LIRE ET VOIR (cases bleues) : une problématique, des livres et des films,
+   et pour les œuvres de référence un petit diaporama raconté. La fiche s'ouvre grâce à affichage.js.
+   ============================================================ */
+SAVANTS.push(...[
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Comment vivre ensemble quand on est différents ?",
+  "dates": "Lire et voir",
+  "domaine": "Lire et voir",
+  "voix": "homme",
+  "sorte": "lecture",
+  "id": "li-ce-ensemble",
+  "partie": "emc",
+  "apres": "ce-emc-regles",
+  "titre": "Des livres et des films pour aller plus loin",
+  "retenir": "Comment vivre ensemble quand on est différents ?",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Indian_Stalling_Elephant%2C_mid_17th_century._Brooklyn_Museum.png?width=1280",
+   "leg": "Un éléphant, peinture indienne du XVIIe siècle, Brooklyn Museum"
+  },
+  "texte": "Comment vivre ensemble quand on est différents ?",
+  "questions": [
+   {
+    "q": "Qui a écrit « Elmer » ?",
+    "r": "David McKee",
+    "f": [
+     "Comtesse de Ségur",
+     "Benjamin Renner, Stéphane Aubier, Vincent Patar"
+    ],
+    "e": "« Elmer » : <strong>David McKee</strong> (1989)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Un éléphant à carreaux de toutes les couleurs voudrait être gris comme les autres.",
+    "r": "Elmer",
+    "f": [
+     "Chien Pourri",
+     "Vice-versa"
+    ],
+    "e": "C'est <strong>Elmer</strong>, de David McKee."
+   },
+   {
+    "q": "Qui a réalisé le film « Paddington » ?",
+    "r": "Paul King",
+    "f": [
+     "Dominique de Saint Mars, Serge Bloch",
+     "René Goscinny, Jean-Jacques Sempé"
+    ],
+    "e": "« Paddington » : <strong>Paul King</strong> (2014)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Un petit ours venu du Pérou arrive seul à Londres. Une famille l'accueille.",
+    "r": "Paddington",
+    "f": [
+     "Zootopie",
+     "Elmer"
+    ],
+    "e": "C'est <strong>Paddington</strong>, de Paul King."
+   }
+  ],
+  "cours": [],
+  "fiche": {
+   "problematique": "Comment vivre ensemble quand on est différents ?",
+   "niveau": "CE1 – CE2",
+   "oeuvres": [
+    {
+     "type": "Livre",
+     "titre": "Elmer",
+     "auteur": "David McKee",
+     "annee": "1989",
+     "niveau": "",
+     "ref": true
+    },
+    {
+     "type": "Livre",
+     "titre": "Max et Lili (série)",
+     "auteur": "Dominique de Saint Mars, Serge Bloch",
+     "annee": "1992",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Chien Pourri",
+     "auteur": "Colas Gutman, Marc Boutavant",
+     "annee": "2013",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Paddington",
+     "auteur": "Paul King",
+     "annee": "2014",
+     "niveau": "",
+     "ref": true
+    },
+    {
+     "type": "Film",
+     "titre": "Zootopie",
+     "auteur": "Byron Howard, Rich Moore",
+     "annee": "2016",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Vice-versa",
+     "auteur": "Pete Docter",
+     "annee": "2015",
+     "niveau": "",
+     "ref": false
+    }
+   ],
+   "refs": [
+    {
+     "cle": "elmer",
+     "type": "Livre",
+     "titre": "Elmer",
+     "auteur": "David McKee",
+     "annee": "1989",
+     "resume": "Un éléphant à carreaux de toutes les couleurs voudrait être gris comme les autres.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Indian_Stalling_Elephant%2C_mid_17th_century._Brooklyn_Museum.png?width=1280",
+     "leg": "Un éléphant, peinture indienne du XVIIe siècle, Brooklyn Museum",
+     "recit": "Elmer est un éléphant pas comme les autres : il est couvert de carreaux jaunes, roses, bleus, verts. Tous les autres éléphants sont gris. Un jour, Elmer en a assez d'être différent. Il se roule dans des baies pour devenir gris. Mais ses amis ne rient plus : c'était sa bonne humeur et ses couleurs qui rendaient le troupeau joyeux. Être différent, c'est une chance pour tout le monde.",
+     "voix": "homme"
+    },
+    {
+     "cle": "paddington",
+     "type": "Film",
+     "titre": "Paddington",
+     "auteur": "Paul King",
+     "annee": "2014",
+     "resume": "Un petit ours venu du Pérou arrive seul à Londres. Une famille l'accueille.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/William_Powell_Frith_%281819-1909%29_-_The_Railway_Station_-_THC0022_-_Royal_Holloway%2C_University_of_London.jpg?width=1280",
+     "leg": "La gare de Paddington, à Londres, tableau de William Powell Frith (1862)",
+     "recit": "Un petit ours arrive du Pérou, tout seul, dans une grande gare de Londres. Il porte un vieux chapeau, une valise et des pots de marmelade. Sur une étiquette, on peut lire : s'il vous plaît, prenez soin de cet ours. Une famille l'accueille et l'appelle Paddington, du nom de la gare. Ce film tendre et drôle parle de ceux qui arrivent d'ailleurs, et de la joie de les accueillir.",
+     "voix": "homme"
+    }
+   ]
+  }
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Comment vivaient les enfants autrefois ?",
+  "dates": "Lire et voir",
+  "domaine": "Lire et voir",
+  "voix": "homme",
+  "sorte": "lecture",
+  "id": "li-ce-autrefois",
+  "partie": "histoire",
+  "apres": "ce-temps",
+  "titre": "Des livres et des films pour aller plus loin",
+  "retenir": "Comment vivaient les enfants autrefois ?",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Anker_Die_Dorfschule_von_1848_1896.jpg?width=1280",
+   "leg": "L'École de village, tableau d'Albert Anker (1896)"
+  },
+  "texte": "Comment vivaient les enfants autrefois ?",
+  "questions": [
+   {
+    "q": "Qui a écrit « Le Petit Nicolas » ?",
+    "r": "René Goscinny, Jean-Jacques Sempé",
+    "f": [
+     "Claude Nuridsany, Marie Pérennou",
+     "Comtesse de Ségur"
+    ],
+    "e": "« Le Petit Nicolas » : <strong>René Goscinny, Jean-Jacques Sempé</strong> (1959)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? La récré, les copains, la maîtresse, les bêtises : la vie d'un écolier des années cinquante.",
+    "r": "Le Petit Nicolas",
+    "f": [
+     "Le Kid",
+     "Les Malheurs de Sophie"
+    ],
+    "e": "C'est <strong>Le Petit Nicolas</strong>, de René Goscinny, Jean-Jacques Sempé."
+   },
+   {
+    "q": "Qui a réalisé le film « Le Kid » ?",
+    "r": "Charlie Chaplin",
+    "f": [
+     "Christian Jolibois, Christian Heinrich",
+     "Dr. Seuss"
+    ],
+    "e": "« Le Kid » : <strong>Charlie Chaplin</strong> (1921)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Un vagabond recueille un bébé abandonné et l'élève dans la pauvreté. Un film muet, drôle et émouvant.",
+    "r": "Le Kid",
+    "f": [
+     "Le Petit Nicolas",
+     "Les Malheurs de Sophie"
+    ],
+    "e": "C'est <strong>Le Kid</strong>, de Charlie Chaplin."
+   }
+  ],
+  "cours": [],
+  "fiche": {
+   "problematique": "Comment vivaient les enfants autrefois ?",
+   "niveau": "CE1 – CE2",
+   "oeuvres": [
+    {
+     "type": "Livre",
+     "titre": "Le Petit Nicolas",
+     "auteur": "René Goscinny, Jean-Jacques Sempé",
+     "annee": "1959",
+     "niveau": "",
+     "ref": true
+    },
+    {
+     "type": "Livre",
+     "titre": "Les Malheurs de Sophie (version abrégée)",
+     "auteur": "Comtesse de Ségur",
+     "annee": "1858",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Le Petit Nicolas",
+     "auteur": "Laurent Tirard",
+     "annee": "2009",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Le Kid",
+     "auteur": "Charlie Chaplin",
+     "annee": "1921",
+     "niveau": "",
+     "ref": true
+    }
+   ],
+   "refs": [
+    {
+     "cle": "nicolas",
+     "type": "Livre",
+     "titre": "Le Petit Nicolas",
+     "auteur": "René Goscinny, Jean-Jacques Sempé",
+     "annee": "1959",
+     "resume": "La récré, les copains, la maîtresse, les bêtises : la vie d'un écolier des années cinquante.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Anker_Die_Dorfschule_von_1848_1896.jpg?width=1280",
+     "leg": "L'École de village, tableau d'Albert Anker (1896)",
+     "recit": "Le Petit Nicolas raconte lui-même sa vie d'écolier, il y a plus de soixante ans. Il y a ses copains : Alceste, qui mange tout le temps, Agnan, le chouchou de la maîtresse, Eudes, qui aime donner des coups de poing. Il y a la récré, les photos de classe, les bêtises. À l'époque, pas de téléphone ni d'ordinateur : on joue dans la rue et dans les terrains vagues. On rit à chaque page.",
+     "voix": "homme"
+    },
+    {
+     "cle": "kid",
+     "type": "Film",
+     "titre": "Le Kid",
+     "auteur": "Charlie Chaplin",
+     "annee": "1921",
+     "resume": "Un vagabond recueille un bébé abandonné et l'élève dans la pauvreté. Un film muet, drôle et émouvant.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Le_Jeune_Mendiant%2C_Murillo%2C_1645-1650.jpg?width=1280",
+     "leg": "Le Jeune Mendiant, tableau de Murillo, musée du Louvre",
+     "recit": "Un vagabond trouve un bébé abandonné dans une ruelle. Il le garde, et l'élève comme son fils, dans une petite chambre pauvre. Cinq ans plus tard, le garçon l'aide à gagner sa vie : il casse les vitres des maisons, et son père adoptif passe juste après pour les réparer ! Ce film muet a plus de cent ans. Il fait rire et pleurer, et montre la vie des enfants pauvres d'autrefois.",
+     "voix": "homme"
+    }
+   ]
+  }
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Comment trouver sa place parmi les autres ?",
+  "dates": "Lire et voir",
+  "domaine": "Lire et voir",
+  "voix": "homme",
+  "sorte": "lecture",
+  "id": "li-cm-place",
+  "partie": "emc",
+  "apres": "cm-emc-societe",
+  "titre": "Des livres et des films pour aller plus loin",
+  "retenir": "Comment trouver sa place parmi les autres ?",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Albert_Anker_-_Der_Schulspaziergang_%281872%29.jpg?width=1280",
+   "leg": "La Promenade de l'école, tableau d'Albert Anker (1872)"
+  },
+  "texte": "Comment trouver sa place parmi les autres ?",
+  "questions": [
+   {
+    "q": "Qui a écrit « Wonder » ?",
+    "r": "R. J. Palacio",
+    "f": [
+     "Timothée de Fombelle",
+     "Roald Dahl"
+    ],
+    "e": "« Wonder » : <strong>R. J. Palacio</strong> (2012)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Auggie est né avec un visage différent. À dix ans, il entre pour la première fois à l'école.",
+    "r": "Wonder",
+    "f": [
+     "L'Œil du loup",
+     "Les Choristes"
+    ],
+    "e": "C'est <strong>Wonder</strong>, de R. J. Palacio."
+   },
+   {
+    "q": "Qui a réalisé le film « Les Choristes » ?",
+    "r": "Christophe Barratier",
+    "f": [
+     "Nicolas Vanier",
+     "Luc Jacquet"
+    ],
+    "e": "« Les Choristes » : <strong>Christophe Barratier</strong> (2004)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? En 1949, un surveillant arrive dans un internat très sévère. Il fonde une chorale.",
+    "r": "Les Choristes",
+    "f": [
+     "Journal d'un dégonflé",
+     "Ma vie de Courgette"
+    ],
+    "e": "C'est <strong>Les Choristes</strong>, de Christophe Barratier."
+   }
+  ],
+  "cours": [],
+  "fiche": {
+   "problematique": "Comment trouver sa place parmi les autres ?",
+   "niveau": "CM1 – CM2",
+   "oeuvres": [
+    {
+     "type": "Livre",
+     "titre": "Wonder",
+     "auteur": "R. J. Palacio",
+     "annee": "2012",
+     "niveau": "",
+     "ref": true
+    },
+    {
+     "type": "Livre",
+     "titre": "L'Œil du loup",
+     "auteur": "Daniel Pennac",
+     "annee": "1984",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Cabot-Caboche",
+     "auteur": "Daniel Pennac",
+     "annee": "1982",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Journal d'un dégonflé",
+     "auteur": "Jeff Kinney",
+     "annee": "2007",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Wonder",
+     "auteur": "Stephen Chbosky",
+     "annee": "2017",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Les Choristes",
+     "auteur": "Christophe Barratier",
+     "annee": "2004",
+     "niveau": "",
+     "ref": true
+    },
+    {
+     "type": "Film",
+     "titre": "Ma vie de Courgette",
+     "auteur": "Claude Barras",
+     "annee": "2016",
+     "niveau": "",
+     "ref": false
+    }
+   ],
+   "refs": [
+    {
+     "cle": "wonder",
+     "type": "Livre",
+     "titre": "Wonder",
+     "auteur": "R. J. Palacio",
+     "annee": "2012",
+     "resume": "Auggie est né avec un visage différent. À dix ans, il entre pour la première fois à l'école.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Albert_Anker_-_Der_Schulspaziergang_%281872%29.jpg?width=1280",
+     "leg": "La Promenade de l'école, tableau d'Albert Anker (1872)",
+     "recit": "Auggie a dix ans. Il est né avec une maladie qui a déformé son visage. Jusque-là, sa mère lui a fait l'école à la maison. Cette année, il entre au collège, pour la première fois. Les regards, les moqueries, les amitiés vraies et fausses : le livre raconte cette année à plusieurs voix, celle d'Auggie, de sa sœur, de ses camarades. Il nous apprend une chose simple : entre être gentil et avoir raison, choisis d'être gentil.",
+     "voix": "homme"
+    },
+    {
+     "cle": "choristes",
+     "type": "Film",
+     "titre": "Les Choristes",
+     "auteur": "Christophe Barratier",
+     "annee": "2004",
+     "resume": "En 1949, un surveillant arrive dans un internat très sévère. Il fonde une chorale.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Cantoria_by_Luca_della_Robbia-Museo_dell%27Opera_del_Duomo_%28Florence%29.jpg?width=1280",
+     "leg": "La tribune des chanteurs sculptée par Luca della Robbia, à Florence",
+     "recit": "En 1949, Clément Mathieu, un musicien sans travail, devient surveillant dans un internat pour garçons difficiles. Le directeur ne connaît qu'une méthode : la punition. Clément Mathieu, lui, a une autre idée. Il forme une chorale avec les enfants. Peu à peu, en chantant ensemble, les élèves changent, et l'un d'eux découvre qu'il a une voix magnifique. Un film sur le pouvoir de la musique et de la confiance.",
+     "voix": "homme"
+    }
+   ]
+  }
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Les machines : pour nous aider ou pour nous commander ?",
+  "dates": "Lire et voir",
+  "domaine": "Lire et voir",
+  "voix": "homme",
+  "sorte": "lecture",
+  "id": "li-cm-machines",
+  "partie": "histoire",
+  "apres": "cm-industrie",
+  "titre": "Des livres et des films pour aller plus loin",
+  "retenir": "Les machines : pour nous aider ou pour nous commander ?",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Abandoned_concrete_factory_mechanism.jpg?width=1280",
+   "leg": "Les engrenages d'une vieille usine"
+  },
+  "texte": "Les machines : pour nous aider ou pour nous commander ?",
+  "questions": [
+   {
+    "q": "Qui a réalisé le film « Les Temps modernes » ?",
+    "r": "Charlie Chaplin",
+    "f": [
+     "Roald Dahl",
+     "Pef"
+    ],
+    "e": "« Les Temps modernes » : <strong>Charlie Chaplin</strong> (1936)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Charlot travaille à la chaîne. Il serre des boulons si vite qu'il finit avalé par la machine !",
+    "r": "Les Temps modernes",
+    "f": [
+     "Wall-E",
+     "Le Robot sauvage"
+    ],
+    "e": "C'est <strong>Les Temps modernes</strong>, de Charlie Chaplin."
+   }
+  ],
+  "cours": [],
+  "fiche": {
+   "problematique": "Les machines : pour nous aider ou pour nous commander ?",
+   "niveau": "CM1 – CM2",
+   "oeuvres": [
+    {
+     "type": "Film",
+     "titre": "Les Temps modernes",
+     "auteur": "Charlie Chaplin",
+     "annee": "1936",
+     "niveau": "",
+     "ref": true
+    },
+    {
+     "type": "Livre",
+     "titre": "Le Robot sauvage",
+     "auteur": "Peter Brown",
+     "annee": "2016",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Le Robot sauvage",
+     "auteur": "Chris Sanders",
+     "annee": "2024",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Wall-E",
+     "auteur": "Andrew Stanton",
+     "annee": "2008",
+     "niveau": "",
+     "ref": false
+    }
+   ],
+   "refs": [
+    {
+     "cle": "tempsmodernes",
+     "type": "Film",
+     "titre": "Les Temps modernes",
+     "auteur": "Charlie Chaplin",
+     "annee": "1936",
+     "resume": "Charlot travaille à la chaîne. Il serre des boulons si vite qu'il finit avalé par la machine !",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Abandoned_concrete_factory_mechanism.jpg?width=1280",
+     "leg": "Les engrenages d'une vieille usine",
+     "recit": "Charlot travaille à la chaîne, dans une grande usine. Toute la journée, il serre les mêmes boulons, de plus en plus vite. Le patron essaie même une machine pour faire manger les ouvriers sans arrêter le travail ! À force, Charlot fait les mêmes gestes partout, et finit par être avalé par les engrenages. Ce film presque muet est très drôle. Il montre aussi la dureté du travail à l'âge des machines.",
+     "voix": "homme"
+    }
+   ]
+  }
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Comment des enfants ont-ils vécu la guerre ?",
+  "dates": "Lire et voir",
+  "domaine": "Lire et voir",
+  "voix": "homme",
+  "sorte": "lecture",
+  "id": "li-cm-guerre",
+  "partie": "histoire",
+  "apres": "cm-guerre2",
+  "titre": "Des livres et des films pour aller plus loin",
+  "retenir": "Comment des enfants ont-ils vécu la guerre ?",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Steiff_Teddy_Bear.jpg?width=1280",
+   "leg": "Un ours en peluche ancien"
+  },
+  "texte": "Comment des enfants ont-ils vécu la guerre ?",
+  "questions": [
+   {
+    "q": "Qui a écrit « Otto, autobiographie d'un ours en peluche » ?",
+    "r": "Tomi Ungerer",
+    "f": [
+     "Jacques Perrin, Jacques Cluzaud",
+     "Steven Spielberg"
+    ],
+    "e": "« Otto, autobiographie d'un ours en peluche » : <strong>Tomi Ungerer</strong> (1999)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Un ours en peluche raconte sa vie, séparé de David, son petit propriétaire juif, pendant la guerre.",
+    "r": "Otto, autobiographie d'un ours en peluche",
+    "f": [
+     "Le Voyage de Fanny",
+     "Zappe la guerre"
+    ],
+    "e": "C'est <strong>Otto, autobiographie d'un ours en peluche</strong>, de Tomi Ungerer."
+   },
+   {
+    "q": "Qui a réalisé le film « Le Voyage de Fanny » ?",
+    "r": "Lola Doillon",
+    "f": [
+     "Henry Selick",
+     "Nicolas Vanier"
+    ],
+    "e": "« Le Voyage de Fanny » : <strong>Lola Doillon</strong> (2016)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? En 1943, une jeune fille juive conduit un groupe d'enfants à travers la France pour passer en Suisse.",
+    "r": "Le Voyage de Fanny",
+    "f": [
+     "Zappe la guerre",
+     "Otto, autobiographie d'un ours en peluche"
+    ],
+    "e": "C'est <strong>Le Voyage de Fanny</strong>, de Lola Doillon."
+   }
+  ],
+  "cours": [],
+  "fiche": {
+   "problematique": "Comment des enfants ont-ils vécu la guerre ?",
+   "niveau": "CM1 – CM2",
+   "oeuvres": [
+    {
+     "type": "Livre",
+     "titre": "Otto, autobiographie d'un ours en peluche",
+     "auteur": "Tomi Ungerer",
+     "annee": "1999",
+     "niveau": "",
+     "ref": true
+    },
+    {
+     "type": "BD",
+     "titre": "L'Enfant cachée",
+     "auteur": "Loïc Dauvillier, Marc Lizano",
+     "annee": "2012",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Zappe la guerre",
+     "auteur": "Pef",
+     "annee": "1998",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Le Voyage de Fanny",
+     "auteur": "Lola Doillon",
+     "annee": "2016",
+     "niveau": "",
+     "ref": true
+    }
+   ],
+   "refs": [
+    {
+     "cle": "otto",
+     "type": "Livre",
+     "titre": "Otto, autobiographie d'un ours en peluche",
+     "auteur": "Tomi Ungerer",
+     "annee": "1999",
+     "resume": "Un ours en peluche raconte sa vie, séparé de David, son petit propriétaire juif, pendant la guerre.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Steiff_Teddy_Bear.jpg?width=1280",
+     "leg": "Un ours en peluche ancien",
+     "recit": "Otto est un ours en peluche. Il raconte lui-même sa vie. Il appartenait à David, un petit garçon juif d'Allemagne, qui l'a donné à son meilleur ami, Oskar, au moment où il a été emmené par les nazis avec sa famille. Pendant la guerre, Otto traverse les bombardements, passe en Amérique, échoue chez un brocanteur. Des années plus tard, il réunit les deux amis. Un album bouleversant sur la guerre et la fidélité.",
+     "voix": "homme"
+    },
+    {
+     "cle": "fanny",
+     "type": "Film",
+     "titre": "Le Voyage de Fanny",
+     "auteur": "Lola Doillon",
+     "annee": "2016",
+     "resume": "En 1943, une jeune fille juive conduit un groupe d'enfants à travers la France pour passer en Suisse.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/CH-NB_-_Panorama_des_Alpes_et_du_Lac_de_Gen%C3%A9ve%2C_vu_du_Jura_-_Collection_Gugelmann_-_GS-GUGE-31-6-7.tif?width=1280",
+     "leg": "Le lac Léman et les Alpes, la frontière suisse, vue ancienne",
+     "recit": "En 1943, la France est occupée. Fanny, treize ans, est juive. Ses parents l'ont confiée, avec ses deux petites sœurs, à une maison qui cache des enfants. Mais les nazis approchent. Fanny doit conduire un groupe d'enfants, seuls, à travers la France, jusqu'à la frontière suisse. Trains, forêts, contrôles : il faut être courageuse. Ce film raconte une histoire vraie.",
+     "voix": "homme"
+    }
+   ]
+  }
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Pourquoi partir vers l'inconnu ? Récits d'aventures",
+  "dates": "Lire et voir",
+  "domaine": "Lire et voir",
+  "voix": "homme",
+  "sorte": "lecture",
+  "id": "li-65-inconnu",
+  "partie": "histoire",
+  "apres": "65-europe16",
+  "titre": "Des livres et des films pour aller plus loin",
+  "retenir": "Pourquoi partir vers l'inconnu ? Récits d'aventures",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Treasure_Island_map.jpg?width=1280",
+   "leg": "La carte de l'île au trésor, dans le livre de Stevenson"
+  },
+  "texte": "Pourquoi partir vers l'inconnu ? Récits d'aventures",
+  "questions": [
+   {
+    "q": "Qui a écrit « L'Île au trésor » ?",
+    "r": "Robert Louis Stevenson",
+    "f": [
+     "Louis Pergaud",
+     "Alexandre Dumas"
+    ],
+    "e": "« L'Île au trésor » : <strong>Robert Louis Stevenson</strong> (1883)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Le jeune Jim Hawkins trouve la carte d'un trésor de pirate. Mais une partie de l'équipage obéit à Long John Silver.",
+    "r": "L'Île au trésor",
+    "f": [
+     "L'Appel de la forêt",
+     "Le Hobbit : un voyage inattendu"
+    ],
+    "e": "C'est <strong>L'Île au trésor</strong>, de Robert Louis Stevenson."
+   }
+  ],
+  "cours": [],
+  "fiche": {
+   "problematique": "Pourquoi partir vers l'inconnu ? Récits d'aventures",
+   "niveau": "6e – 5e",
+   "oeuvres": [
+    {
+     "type": "Livre",
+     "titre": "L'Île au trésor",
+     "auteur": "Robert Louis Stevenson",
+     "annee": "1883",
+     "niveau": "",
+     "ref": true
+    },
+    {
+     "type": "Livre",
+     "titre": "Vendredi ou la Vie sauvage",
+     "auteur": "Michel Tournier",
+     "annee": "1971",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "L'Appel de la forêt",
+     "auteur": "Jack London",
+     "annee": "1903",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Le Hobbit",
+     "auteur": "J. R. R. Tolkien",
+     "annee": "1937",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "L'Île au trésor",
+     "auteur": "Byron Haskin",
+     "annee": "1950",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Le Hobbit : un voyage inattendu",
+     "auteur": "Peter Jackson",
+     "annee": "2012",
+     "niveau": "",
+     "ref": false
+    }
+   ],
+   "refs": [
+    {
+     "cle": "ile",
+     "type": "Livre",
+     "titre": "L'Île au trésor",
+     "auteur": "Robert Louis Stevenson",
+     "annee": "1883",
+     "resume": "Le jeune Jim Hawkins trouve la carte d'un trésor de pirate. Mais une partie de l'équipage obéit à Long John Silver.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Treasure_Island_map.jpg?width=1280",
+     "leg": "La carte de l'île au trésor, dans le livre de Stevenson",
+     "recit": "Jim Hawkins aide sa mère à tenir une auberge, au bord de la mer, en Angleterre. Un vieux marin y meurt, en laissant un coffre. Dedans, Jim trouve une carte : celle de l'île où le terrible capitaine Flint a caché son trésor ! Jim embarque sur un navire. Mais le cuisinier, Long John Silver, un homme à la jambe de bois, est un ancien pirate. Il prépare une révolte. Le plus grand roman d'aventures de pirates.",
+     "voix": "homme"
+    }
+   ]
+  }
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Qu'est-ce qu'un héros ? Héros, héroïnes et héroïsmes",
+  "dates": "Lire et voir",
+  "domaine": "Lire et voir",
+  "voix": "homme",
+  "sorte": "lecture",
+  "id": "li-65-heros",
+  "partie": "histoire",
+  "apres": "65-feodal",
+  "titre": "Des livres et des films pour aller plus loin",
+  "retenir": "Qu'est-ce qu'un héros ? Héros, héroïnes et héroïsmes",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Yvainlion.JPG?width=1280",
+   "leg": "Yvain et son lion, miniature d'un manuscrit du Moyen Âge"
+  },
+  "texte": "Qu'est-ce qu'un héros ? Héros, héroïnes et héroïsmes",
+  "questions": [
+   {
+    "q": "Qui a écrit « Yvain ou le Chevalier au lion » ?",
+    "r": "Chrétien de Troyes",
+    "f": [
+     "Jean Cocteau",
+     "Alexandre Dumas"
+    ],
+    "e": "« Yvain ou le Chevalier au lion » : <strong>Chrétien de Troyes</strong> (vers 1177)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Un chevalier perd l'amour de sa dame pour avoir oublié sa promesse. Avec un lion, il enchaîne les exploits pour se racheter.",
+    "r": "Yvain ou le Chevalier au lion",
+    "f": [
+     "Les Trois Mousquetaires",
+     "Les Aventures de Robin des Bois"
+    ],
+    "e": "C'est <strong>Yvain ou le Chevalier au lion</strong>, de Chrétien de Troyes."
+   },
+   {
+    "q": "Qui a réalisé le film « Les Aventures de Robin des Bois » ?",
+    "r": "Michael Curtiz, William Keighley",
+    "f": [
+     "Joseph Kessel",
+     "Jean Cocteau"
+    ],
+    "e": "« Les Aventures de Robin des Bois » : <strong>Michael Curtiz, William Keighley</strong> (1938)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Dans la forêt de Sherwood, Robin vole les riches pour donner aux pauvres et résiste au prince Jean.",
+    "r": "Les Aventures de Robin des Bois",
+    "f": [
+     "Le Lion",
+     "Mulan"
+    ],
+    "e": "C'est <strong>Les Aventures de Robin des Bois</strong>, de Michael Curtiz, William Keighley."
+   }
+  ],
+  "cours": [],
+  "fiche": {
+   "problematique": "Qu'est-ce qu'un héros ? Héros, héroïnes et héroïsmes",
+   "niveau": "6e – 5e",
+   "oeuvres": [
+    {
+     "type": "Livre",
+     "titre": "Yvain ou le Chevalier au lion (version adaptée)",
+     "auteur": "Chrétien de Troyes",
+     "annee": "vers 1177",
+     "niveau": "",
+     "ref": true
+    },
+    {
+     "type": "Livre",
+     "titre": "Les Trois Mousquetaires (version abrégée)",
+     "auteur": "Alexandre Dumas",
+     "annee": "1844",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Le Lion",
+     "auteur": "Joseph Kessel",
+     "annee": "1958",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Les Aventures de Robin des Bois",
+     "auteur": "Michael Curtiz, William Keighley",
+     "annee": "1938",
+     "niveau": "",
+     "ref": true
+    },
+    {
+     "type": "Film",
+     "titre": "Les Trois Mousquetaires : D'Artagnan",
+     "auteur": "Martin Bourboulon",
+     "annee": "2023",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Mulan",
+     "auteur": "Tony Bancroft, Barry Cook",
+     "annee": "1998",
+     "niveau": "",
+     "ref": false
+    }
+   ],
+   "refs": [
+    {
+     "cle": "yvain",
+     "type": "Livre",
+     "titre": "Yvain ou le Chevalier au lion",
+     "auteur": "Chrétien de Troyes",
+     "annee": "vers 1177",
+     "resume": "Un chevalier perd l'amour de sa dame pour avoir oublié sa promesse. Avec un lion, il enchaîne les exploits pour se racheter.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Yvainlion.JPG?width=1280",
+     "leg": "Yvain et son lion, miniature d'un manuscrit du Moyen Âge",
+     "recit": "Yvain est un chevalier de la Table ronde, à la cour du roi Arthur. Il épouse une dame, Laudine, mais il part chercher l'aventure et lui promet de revenir dans un an. Il oublie sa promesse ! Laudine le rejette. Fou de chagrin, Yvain erre dans la forêt. Il sauve un lion attaqué par un serpent, et le lion ne le quitte plus. Ensemble, ils défendent les faibles. Un roman de chevalerie écrit il y a plus de huit cents ans.",
+     "voix": "homme"
+    },
+    {
+     "cle": "robin",
+     "type": "Film",
+     "titre": "Les Aventures de Robin des Bois",
+     "auteur": "Michael Curtiz, William Keighley",
+     "annee": "1938",
+     "resume": "Dans la forêt de Sherwood, Robin vole les riches pour donner aux pauvres et résiste au prince Jean.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Merry_Adventures_of_Robin_Hood%2C_4.png?width=1280",
+     "leg": "Robin des Bois, illustration de Howard Pyle (1883)",
+     "recit": "En Angleterre, au Moyen Âge, le bon roi Richard Cœur de Lion est prisonnier, loin de chez lui. Son frère, le prince Jean, en profite pour prendre le pouvoir et écraser le peuple d'impôts. Un chevalier, Robin de Locksley, refuse cette injustice. Réfugié dans la forêt de Sherwood avec ses compagnons, Petit Jean et frère Tuck, il vole les riches pour donner aux pauvres. Le grand film de cape et d'épée, avec ses duels et ses flèches.",
+     "voix": "homme"
+    }
+   ]
+  }
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Avec autrui : l'amitié, la famille",
+  "dates": "Lire et voir",
+  "domaine": "Lire et voir",
+  "voix": "homme",
+  "sorte": "lecture",
+  "id": "li-65-autrui",
+  "partie": "emc",
+  "apres": "65-emc-egalite",
+  "titre": "Des livres et des films pour aller plus loin",
+  "retenir": "Avec autrui : l'amitié, la famille",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Red_Fox_Portrait.png?width=1280",
+   "leg": "Un renard roux"
+  },
+  "texte": "Avec autrui : l'amitié, la famille",
+  "questions": [
+   {
+    "q": "Qui a écrit « Le Petit Prince » ?",
+    "r": "Antoine de Saint-Exupéry",
+    "f": [
+     "Byron Haskin",
+     "Don Chaffey"
+    ],
+    "e": "« Le Petit Prince » : <strong>Antoine de Saint-Exupéry</strong> (1943)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Un aviateur en panne dans le désert rencontre un petit garçon venu d'une autre planète.",
+    "r": "Le Petit Prince",
+    "f": [
+     "Les Aventures de Tom Sawyer",
+     "E.T. l'extra-terrestre"
+    ],
+    "e": "C'est <strong>Le Petit Prince</strong>, de Antoine de Saint-Exupéry."
+   },
+   {
+    "q": "Qui a réalisé le film « E.T. l'extra-terrestre » ?",
+    "r": "Steven Spielberg",
+    "f": [
+     "auteurs anonymes",
+     "Robert Louis Stevenson"
+    ],
+    "e": "« E.T. l'extra-terrestre » : <strong>Steven Spielberg</strong> (1982)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Elliott cache dans sa maison un petit extraterrestre perdu sur Terre, et l'aide à rentrer chez lui.",
+    "r": "E.T. l'extra-terrestre",
+    "f": [
+     "Les Aventures de Tom Sawyer",
+     "Le Petit Prince"
+    ],
+    "e": "C'est <strong>E.T. l'extra-terrestre</strong>, de Steven Spielberg."
+   }
+  ],
+  "cours": [],
+  "fiche": {
+   "problematique": "Avec autrui : l'amitié, la famille",
+   "niveau": "6e – 5e",
+   "oeuvres": [
+    {
+     "type": "Livre",
+     "titre": "Le Petit Prince",
+     "auteur": "Antoine de Saint-Exupéry",
+     "annee": "1943",
+     "niveau": "",
+     "ref": true
+    },
+    {
+     "type": "Livre",
+     "titre": "Les Aventures de Tom Sawyer",
+     "auteur": "Mark Twain",
+     "annee": "1876",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "E.T. l'extra-terrestre",
+     "auteur": "Steven Spielberg",
+     "annee": "1982",
+     "niveau": "",
+     "ref": true
+    },
+    {
+     "type": "Film",
+     "titre": "Le Petit Prince",
+     "auteur": "Mark Osborne",
+     "annee": "2015",
+     "niveau": "",
+     "ref": false
+    }
+   ],
+   "refs": [
+    {
+     "cle": "petitprince",
+     "type": "Livre",
+     "titre": "Le Petit Prince",
+     "auteur": "Antoine de Saint-Exupéry",
+     "annee": "1943",
+     "resume": "Un aviateur en panne dans le désert rencontre un petit garçon venu d'une autre planète.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Red_Fox_Portrait.png?width=1280",
+     "leg": "Un renard roux",
+     "recit": "Un aviateur tombe en panne dans le désert du Sahara. Au matin, un petit garçon lui demande : s'il vous plaît, dessine-moi un mouton. C'est le Petit Prince. Il vient d'une toute petite planète, où il a laissé une rose. Il raconte son voyage, de planète en planète, et sa rencontre avec un renard. Le renard lui apprend ce que veut dire apprivoiser : créer des liens. On ne voit bien qu'avec le cœur, lui dit-il.",
+     "voix": "homme"
+    },
+    {
+     "cle": "et",
+     "type": "Film",
+     "titre": "E.T. l'extra-terrestre",
+     "auteur": "Steven Spielberg",
+     "annee": "1982",
+     "resume": "Elliott cache dans sa maison un petit extraterrestre perdu sur Terre, et l'aide à rentrer chez lui.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Full_Moon_Luc_Viatour.jpg?width=1280",
+     "leg": "La pleine lune",
+     "recit": "Un soir, dans une banlieue de Californie, un petit extraterrestre est oublié sur Terre par son vaisseau. Elliott, dix ans, le trouve et le cache dans sa chambre. Il l'appelle E.T. Une amitié très forte naît entre eux. Mais des adultes inquiétants le recherchent. Avec son frère, sa sœur et ses copains, Elliott va tout faire pour aider E.T. à téléphoner maison, et à repartir. Et les vélos s'envolent devant la lune !",
+     "voix": "homme"
+    }
+   ]
+  }
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Comment une œuvre nous aide-t-elle à dépasser les préjugés sexistes, homophobes ou racistes ?",
+  "dates": "Lire et voir",
+  "domaine": "Lire et voir",
+  "voix": "homme",
+  "sorte": "lecture",
+  "id": "li-43-prejuges",
+  "partie": "emc",
+  "apres": "43-emc-droit",
+  "titre": "Des livres et des films pour aller plus loin",
+  "retenir": "Comment une œuvre nous aide-t-elle à dépasser les préjugés sexistes, homophobes ou racistes ?",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Mimus-polyglottos-002_edit.jpg?width=1280",
+   "leg": "Un oiseau moqueur"
+  },
+  "texte": "Comment une œuvre nous aide-t-elle à dépasser les préjugés sexistes, homophobes ou racistes ?",
+  "questions": [
+   {
+    "q": "Qui a écrit « Ne tirez pas sur l'oiseau moqueur » ?",
+    "r": "Harper Lee",
+    "f": [
+     "Alfred Hitchcock",
+     "Marie-Aude Murail"
+    ],
+    "e": "« Ne tirez pas sur l'oiseau moqueur » : <strong>Harper Lee</strong> (1960)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Dans l'Alabama des années 1930, Scout voit son père avocat défendre un homme noir accusé à tort.",
+    "r": "Ne tirez pas sur l'oiseau moqueur",
+    "f": [
+     "Juno",
+     "Frangine"
+    ],
+    "e": "C'est <strong>Ne tirez pas sur l'oiseau moqueur</strong>, de Harper Lee."
+   },
+   {
+    "q": "Qui a réalisé le film « Billy Elliot » ?",
+    "r": "Stephen Daldry",
+    "f": [
+     "E. Lockhart",
+     "Jason Reitman"
+    ],
+    "e": "« Billy Elliot » : <strong>Stephen Daldry</strong> (2000)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Fils de mineur, Billy préfère la danse à la boxe. Il doit convaincre son père et son village.",
+    "r": "Billy Elliot",
+    "f": [
+     "Guadalquivir",
+     "Ne tirez pas sur l'oiseau moqueur"
+    ],
+    "e": "C'est <strong>Billy Elliot</strong>, de Stephen Daldry."
+   }
+  ],
+  "cours": [],
+  "fiche": {
+   "problematique": "Comment une œuvre nous aide-t-elle à dépasser les préjugés sexistes, homophobes ou racistes ?",
+   "niveau": "4e – 3e",
+   "oeuvres": [
+    {
+     "type": "Livre",
+     "titre": "Boys Don't Cry",
+     "auteur": "Malorie Blackman",
+     "annee": "2010",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Frangine",
+     "auteur": "Marion Brunet",
+     "annee": "2013",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Les Petits Orages",
+     "auteur": "Marie Chartres",
+     "annee": "2016",
+     "niveau": "J 4e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Libération",
+     "auteur": "Patrick Ness",
+     "annee": "2018",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Guadalquivir",
+     "auteur": "Stéphane Servant",
+     "annee": "2009",
+     "niveau": "J 4e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Ne tirez pas sur l'oiseau moqueur",
+     "auteur": "Harper Lee",
+     "annee": "1960",
+     "niveau": "J 3e",
+     "ref": true
+    },
+    {
+     "type": "Film",
+     "titre": "Billy Elliot",
+     "auteur": "Stephen Daldry",
+     "annee": "2000",
+     "niveau": "",
+     "ref": true
+    },
+    {
+     "type": "Film",
+     "titre": "Philadelphia",
+     "auteur": "Jonathan Demme",
+     "annee": "1993",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Juno",
+     "auteur": "Jason Reitman",
+     "annee": "2007",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Erin Brockovich",
+     "auteur": "Steven Soderbergh",
+     "annee": "2000",
+     "niveau": "",
+     "ref": false
+    }
+   ],
+   "refs": [
+    {
+     "cle": "oiseaumoqueur",
+     "type": "Livre",
+     "titre": "Ne tirez pas sur l'oiseau moqueur",
+     "auteur": "Harper Lee",
+     "annee": "1960",
+     "resume": "Dans l'Alabama des années 1930, Scout voit son père avocat défendre un homme noir accusé à tort.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Mimus-polyglottos-002_edit.jpg?width=1280",
+     "leg": "Un oiseau moqueur",
+     "recit": "Scout est une petite fille de l'Alabama, dans le Sud des États-Unis, dans les années 1930. Son père, Atticus Finch, est avocat. Il accepte de défendre Tom Robinson, un homme noir accusé d'un crime qu'il n'a pas commis. Toute la ville se retourne contre la famille. À travers les yeux d'une enfant, le roman montre le racisme, l'injustice, et le courage d'un homme juste. Tuer un oiseau moqueur, qui ne fait que chanter, c'est un péché.",
+     "voix": "homme"
+    },
+    {
+     "cle": "billy",
+     "type": "Film",
+     "titre": "Billy Elliot",
+     "auteur": "Stephen Daldry",
+     "annee": "2000",
+     "resume": "Fils de mineur, Billy préfère la danse à la boxe. Il doit convaincre son père et son village.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Edgar_Degas_-_The_Ballet_Class_-_Google_Art_Project.jpg?width=1280",
+     "leg": "La Classe de danse, tableau d'Edgar Degas",
+     "recit": "En 1984, dans le nord de l'Angleterre, les mineurs sont en grève. Billy, onze ans, va à la boxe, comme le veut son père. Mais à côté, il y a un cours de danse classique. Billy s'y glisse, et découvre qu'il est doué. Pour son père et son frère, la danse, ce n'est pas pour les garçons ! Billy doit les convaincre, et oser passer le concours de la grande école de danse de Londres.",
+     "voix": "homme"
+    }
+   ]
+  }
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Comment un conte ou une fable dénonce-t-il les dangers d'une société totalitaire ?",
+  "dates": "Lire et voir",
+  "domaine": "Lire et voir",
+  "voix": "homme",
+  "sorte": "lecture",
+  "id": "li-43-fable",
+  "partie": "histoire",
+  "apres": "43-guerres",
+  "titre": "Des livres et des films pour aller plus loin",
+  "retenir": "Comment un conte ou une fable dénonce-t-il les dangers d'une société totalitaire ?",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Carl_B%C3%B8gh_-_Bondeg%C3%A5rdsidyl_med_grise_og_kyllinger_%281857%29.jpg?width=1280",
+   "leg": "Cochons et poules dans une cour de ferme, tableau de Carl Bøgh"
+  },
+  "texte": "Comment un conte ou une fable dénonce-t-il les dangers d'une société totalitaire ?",
+  "questions": [
+   {
+    "q": "Qui a écrit « La Ferme des animaux » ?",
+    "r": "George Orwell",
+    "f": [
+     "Orianne Charpentier",
+     "Grand Corps Malade"
+    ],
+    "e": "« La Ferme des animaux » : <strong>George Orwell</strong> (1945)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Les animaux chassent le fermier. Peu à peu, les cochons prennent le pouvoir.",
+    "r": "La Ferme des animaux",
+    "f": [
+     "Matin brun",
+     "La Vague"
+    ],
+    "e": "C'est <strong>La Ferme des animaux</strong>, de George Orwell."
+   }
+  ],
+  "cours": [],
+  "fiche": {
+   "problematique": "Comment un conte ou une fable dénonce-t-il les dangers d'une société totalitaire ?",
+   "niveau": "4e – 3e",
+   "oeuvres": [
+    {
+     "type": "Livre",
+     "titre": "Le Combat d'hiver",
+     "auteur": "Jean-Claude Mourlevat",
+     "annee": "2006",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "La Ferme des animaux",
+     "auteur": "George Orwell",
+     "annee": "1945",
+     "niveau": "2e",
+     "ref": true
+    },
+    {
+     "type": "Livre",
+     "titre": "Matin brun",
+     "auteur": "Franck Pavloff",
+     "annee": "1998",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "La Ferme des animaux",
+     "auteur": "John Halas, Joy Batchelor",
+     "annee": "1954",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "La Vague",
+     "auteur": "Dennis Gansel",
+     "annee": "2008",
+     "niveau": "",
+     "ref": false
+    }
+   ],
+   "refs": [
+    {
+     "cle": "ferme",
+     "type": "Livre",
+     "titre": "La Ferme des animaux",
+     "auteur": "George Orwell",
+     "annee": "1945",
+     "resume": "Les animaux chassent le fermier. Peu à peu, les cochons prennent le pouvoir.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Carl_B%C3%B8gh_-_Bondeg%C3%A5rdsidyl_med_grise_og_kyllinger_%281857%29.jpg?width=1280",
+     "leg": "Cochons et poules dans une cour de ferme, tableau de Carl Bøgh",
+     "recit": "Dans une ferme anglaise, les animaux en ont assez d'être exploités. Ils chassent le fermier et créent une société où tous les animaux sont égaux. Mais les cochons, les plus malins, prennent peu à peu le pouvoir. L'un d'eux, Napoléon, chasse son rival, répand la peur, change les règles en secret. À la fin, une seule règle reste : tous les animaux sont égaux, mais certains sont plus égaux que d'autres. Une fable sur les dictatures.",
+     "voix": "homme"
+    }
+   ]
+  }
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Comment une œuvre sentimentale nous fait-elle découvrir le monde ?",
+  "dates": "Lire et voir",
+  "domaine": "Lire et voir",
+  "voix": "homme",
+  "sorte": "lecture",
+  "id": "li-43-monde",
+  "partie": "geo",
+  "apres": "43-urbain",
+  "titre": "Des livres et des films pour aller plus loin",
+  "retenir": "Comment une œuvre sentimentale nous fait-elle découvrir le monde ?",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/BB_7324-paris-gare-d-austerlitz-9-10-2012-fws.jpg?width=1280",
+   "leg": "La gare d'Austerlitz, à Paris"
+  },
+  "texte": "Comment une œuvre sentimentale nous fait-elle découvrir le monde ?",
+  "questions": [
+   {
+    "q": "Qui a écrit « No et moi » ?",
+    "r": "Delphine de Vigan",
+    "f": [
+     "John Halas, Joy Batchelor",
+     "David Gordon Green"
+    ],
+    "e": "« No et moi » : <strong>Delphine de Vigan</strong> (2007)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Lou, treize ans et surdouée, rencontre No, une jeune fille de la rue, et veut l'aider.",
+    "r": "No et moi",
+    "f": [
+     "Welcome",
+     "Bel-Ami"
+    ],
+    "e": "C'est <strong>No et moi</strong>, de Delphine de Vigan."
+   }
+  ],
+  "cours": [],
+  "fiche": {
+   "problematique": "Comment une œuvre sentimentale nous fait-elle découvrir le monde ?",
+   "niveau": "4e – 3e",
+   "oeuvres": [
+    {
+     "type": "Livre",
+     "titre": "Golden Valley",
+     "auteur": "Gaël Aymon",
+     "annee": "2016",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Entre chiens et loups (4 tomes)",
+     "auteur": "Malorie Blackman",
+     "annee": "2001",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "De grandes espérances",
+     "auteur": "Charles Dickens",
+     "annee": "1861",
+     "niveau": "2e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Bel-Ami",
+     "auteur": "Guy de Maupassant",
+     "annee": "1885",
+     "niveau": "2e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "No et moi",
+     "auteur": "Delphine de Vigan",
+     "annee": "2007",
+     "niveau": "J 3e",
+     "ref": true
+    },
+    {
+     "type": "Film",
+     "titre": "Slumdog Millionaire",
+     "auteur": "Danny Boyle",
+     "annee": "2008",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "No et moi",
+     "auteur": "Zabou Breitman",
+     "annee": "2010",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "De grandes espérances",
+     "auteur": "Alfonso Cuarón",
+     "annee": "1998",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Bel-Ami",
+     "auteur": "Declan Donnellan, Nick Ormerod",
+     "annee": "2012",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Welcome",
+     "auteur": "Philippe Lioret",
+     "annee": "2009",
+     "niveau": "",
+     "ref": false
+    }
+   ],
+   "refs": [
+    {
+     "cle": "noetmoi",
+     "type": "Livre",
+     "titre": "No et moi",
+     "auteur": "Delphine de Vigan",
+     "annee": "2007",
+     "resume": "Lou, treize ans et surdouée, rencontre No, une jeune fille de la rue, et veut l'aider.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/BB_7324-paris-gare-d-austerlitz-9-10-2012-fws.jpg?width=1280",
+     "leg": "La gare d'Austerlitz, à Paris",
+     "recit": "Lou a treize ans et elle est très en avance à l'école. Elle est aussi très timide. Pour un exposé, elle choisit de parler des sans-abri. À la gare d'Austerlitz, elle rencontre No, une jeune fille de dix-huit ans qui vit dans la rue. Lou veut l'aider à tout prix, et la fait venir chez elle. Un roman sur l'amitié, la solitude, et la ville qu'on ne regarde pas.",
+     "voix": "homme"
+    }
+   ]
+  }
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Comment une œuvre d'anticipation nous montre-t-elle notre évolution vers une dictature ?",
+  "dates": "Lire et voir",
+  "domaine": "Lire et voir",
+  "voix": "homme",
+  "sorte": "lecture",
+  "id": "li-43-dictature",
+  "partie": "emc",
+  "apres": "43-emc-democratie",
+  "titre": "Des livres et des films pour aller plus loin",
+  "retenir": "Comment une œuvre d'anticipation nous montre-t-elle notre évolution vers une dictature ?",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Pedro_Berruguete_-_St_Dominic_and_the_Albigenses_-_WGA02083.jpg?width=1280",
+   "leg": "Des livres jetés au feu, tableau de Pedro Berruguete"
+  },
+  "texte": "Comment une œuvre d'anticipation nous montre-t-elle notre évolution vers une dictature ?",
+  "questions": [
+   {
+    "q": "Qui a écrit « Fahrenheit 451 » ?",
+    "r": "Ray Bradbury",
+    "f": [
+     "Grand Corps Malade, Mehdi Idir",
+     "Patrick Ness"
+    ],
+    "e": "« Fahrenheit 451 » : <strong>Ray Bradbury</strong> (1953)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Les pompiers ne sont plus là pour éteindre les incendies, mais pour brûler les livres. Montag se met à lire.",
+    "r": "Fahrenheit 451",
+    "f": [
+     "Les Enfants-rats",
+     "Le Meilleur des mondes"
+    ],
+    "e": "C'est <strong>Fahrenheit 451</strong>, de Ray Bradbury."
+   },
+   {
+    "q": "Qui a écrit « 1984 » ?",
+    "r": "George Orwell",
+    "f": [
+     "Clémentine Beauvais",
+     "Marie Chartres"
+    ],
+    "e": "« 1984 » : <strong>George Orwell</strong> (1949)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Big Brother surveille chacun, partout, et réécrit le passé. Winston Smith ose penser par lui-même.",
+    "r": "1984",
+    "f": [
+     "Le Meilleur des mondes",
+     "The Truman Show"
+    ],
+    "e": "C'est <strong>1984</strong>, de George Orwell."
+   }
+  ],
+  "cours": [],
+  "fiche": {
+   "problematique": "Comment une œuvre d'anticipation nous montre-t-elle notre évolution vers une dictature ?",
+   "niveau": "4e – 3e",
+   "oeuvres": [
+    {
+     "type": "Livre",
+     "titre": "Fahrenheit 451",
+     "auteur": "Ray Bradbury",
+     "annee": "1953",
+     "niveau": "2e",
+     "ref": true
+    },
+    {
+     "type": "Livre",
+     "titre": "1984",
+     "auteur": "George Orwell",
+     "annee": "1949",
+     "niveau": "2e",
+     "ref": true
+    },
+    {
+     "type": "Livre",
+     "titre": "Le Meilleur des mondes",
+     "auteur": "Aldous Huxley",
+     "annee": "1932",
+     "niveau": "2e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Hunger Games (3 tomes)",
+     "auteur": "Suzanne Collins",
+     "annee": "2008",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Virus L.I.V. 3 ou la mort des livres",
+     "auteur": "Christian Grenier",
+     "annee": "1998",
+     "niveau": "J 4e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Ados sous contrôle",
+     "auteur": "Johan Heliot",
+     "annee": "2007",
+     "niveau": "J 4e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Les Enfants-rats",
+     "auteur": "Françoise Jay",
+     "annee": "2009",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Le Passeur",
+     "auteur": "Lois Lowry",
+     "annee": "1993",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Terrienne",
+     "auteur": "Jean-Claude Mourlevat",
+     "annee": "2011",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Divergente (3 tomes)",
+     "auteur": "Veronica Roth",
+     "annee": "2011",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Les Fragmentés",
+     "auteur": "Neal Shusterman",
+     "annee": "2007",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Effacée",
+     "auteur": "Teri Terry",
+     "annee": "2012",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Uglies (4 tomes)",
+     "auteur": "Scott Westerfeld",
+     "annee": "2005",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Fahrenheit 451",
+     "auteur": "François Truffaut",
+     "annee": "1966",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "1984",
+     "auteur": "Michael Anderson",
+     "annee": "1956",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Invasion Los Angeles",
+     "auteur": "John Carpenter",
+     "annee": "1988",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Hunger Games",
+     "auteur": "Gary Ross",
+     "annee": "2012",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Minority Report",
+     "auteur": "Steven Spielberg",
+     "annee": "2002",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "The Truman Show",
+     "auteur": "Peter Weir",
+     "annee": "1998",
+     "niveau": "",
+     "ref": false
+    }
+   ],
+   "refs": [
+    {
+     "cle": "fahrenheit",
+     "type": "Livre",
+     "titre": "Fahrenheit 451",
+     "auteur": "Ray Bradbury",
+     "annee": "1953",
+     "resume": "Les pompiers ne sont plus là pour éteindre les incendies, mais pour brûler les livres. Montag se met à lire.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Pedro_Berruguete_-_St_Dominic_and_the_Albigenses_-_WGA02083.jpg?width=1280",
+     "leg": "Des livres jetés au feu, tableau de Pedro Berruguete",
+     "recit": "Dans ce monde de l'avenir, les livres sont interdits. Les pompiers ne sont plus là pour éteindre les incendies, mais pour brûler les livres. Quatre cent cinquante et un degrés Fahrenheit, c'est la température à laquelle le papier s'enflamme. Montag est pompier. Les gens passent leurs journées devant des écrans géants. Une jeune voisine lui pose une question simple : êtes-vous heureux ? Montag cache un livre, et se met à lire.",
+     "voix": "homme"
+    },
+    {
+     "cle": "1984",
+     "type": "Livre",
+     "titre": "1984",
+     "auteur": "George Orwell",
+     "annee": "1949",
+     "resume": "Big Brother surveille chacun, partout, et réécrit le passé. Winston Smith ose penser par lui-même.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/CCTV_dome_camera_subway_Rotterdam.jpg?width=1280",
+     "leg": "Des caméras de surveillance dans le métro",
+     "recit": "Dans ce pays imaginaire, un chef qu'on ne voit jamais, Big Brother, surveille tout le monde. Des écrans dans chaque maison regardent et écoutent. Le parti réécrit les journaux du passé et invente une langue nouvelle, où l'on ne peut plus exprimer de pensée libre. Winston Smith travaille à falsifier les archives. En secret, il tient un journal et tombe amoureux. Penser par soi-même devient un crime. Un roman écrit pour nous mettre en garde.",
+     "voix": "homme"
+    }
+   ]
+  }
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Comment une œuvre traduit-elle l'aspiration à la liberté dans la société du XIXe siècle ?",
+  "dates": "Lire et voir",
+  "domaine": "Lire et voir",
+  "voix": "homme",
+  "sorte": "lecture",
+  "id": "li-43-xix",
+  "partie": "histoire",
+  "apres": "43-france19",
+  "titre": "Des livres et des films pour aller plus loin",
+  "retenir": "Comment une œuvre traduit-elle l'aspiration à la liberté dans la société du XIXe siècle ?",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Cosette-sweeping-les-miserables-emile-bayard-1862.jpg?width=1280",
+   "leg": "Cosette, gravure d'Émile Bayard pour Les Misérables"
+  },
+  "texte": "Comment une œuvre traduit-elle l'aspiration à la liberté dans la société du XIXe siècle ?",
+  "questions": [
+   {
+    "q": "Qui a écrit « Les Misérables » ?",
+    "r": "Victor Hugo",
+    "f": [
+     "Andréa Bescond, Éric Métayer",
+     "Franck Pavloff"
+    ],
+    "e": "« Les Misérables » : <strong>Victor Hugo</strong> (1862)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Jean Valjean, ancien bagnard, devient un homme bon grâce à un évêque. Poursuivi par Javert, il sauve Cosette.",
+    "r": "Les Misérables",
+    "f": [
+     "Illusions perdues",
+     "Oliver Twist"
+    ],
+    "e": "C'est <strong>Les Misérables</strong>, de Victor Hugo."
+   },
+   {
+    "q": "Qui a écrit « Germinal » ?",
+    "r": "Émile Zola",
+    "f": [
+     "Grand Corps Malade",
+     "Stephen Daldry"
+    ],
+    "e": "« Germinal » : <strong>Émile Zola</strong> (1885)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Étienne Lantier arrive dans une mine du Nord. La misère des mineurs le pousse à mener une grande grève.",
+    "r": "Germinal",
+    "f": [
+     "Oliver Twist",
+     "Le Rouge et le Noir"
+    ],
+    "e": "C'est <strong>Germinal</strong>, de Émile Zola."
+   }
+  ],
+  "cours": [],
+  "fiche": {
+   "problematique": "Comment une œuvre traduit-elle l'aspiration à la liberté dans la société du XIXe siècle ?",
+   "niveau": "4e – 3e",
+   "oeuvres": [
+    {
+     "type": "Livre",
+     "titre": "Les Misérables (texte abrégé)",
+     "auteur": "Victor Hugo",
+     "annee": "1862",
+     "niveau": "J 4e",
+     "ref": true
+    },
+    {
+     "type": "Livre",
+     "titre": "Germinal",
+     "auteur": "Émile Zola",
+     "annee": "1885",
+     "niveau": "2e",
+     "ref": true
+    },
+    {
+     "type": "Livre",
+     "titre": "Oliver Twist (texte abrégé)",
+     "auteur": "Charles Dickens",
+     "annee": "1838",
+     "niveau": "J 4e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Carmen",
+     "auteur": "Prosper Mérimée",
+     "annee": "1845",
+     "niveau": "J 4e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Illusions perdues",
+     "auteur": "Honoré de Balzac",
+     "annee": "1837",
+     "niveau": "2e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Le Rouge et le Noir",
+     "auteur": "Stendhal",
+     "annee": "1830",
+     "niveau": "2e",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Germinal",
+     "auteur": "Claude Berri",
+     "annee": "1993",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Les Misérables",
+     "auteur": "Jean-Paul Le Chanois",
+     "annee": "1958",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Oliver Twist",
+     "auteur": "Roman Polanski",
+     "annee": "2005",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Illusions perdues",
+     "auteur": "Xavier Giannoli",
+     "annee": "2021",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Le Rouge et le Noir",
+     "auteur": "Jean-Daniel Verhaeghe",
+     "annee": "1997",
+     "niveau": "",
+     "ref": false
+    }
+   ],
+   "refs": [
+    {
+     "cle": "miserables",
+     "type": "Livre",
+     "titre": "Les Misérables",
+     "auteur": "Victor Hugo",
+     "annee": "1862",
+     "resume": "Jean Valjean, ancien bagnard, devient un homme bon grâce à un évêque. Poursuivi par Javert, il sauve Cosette.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Cosette-sweeping-les-miserables-emile-bayard-1862.jpg?width=1280",
+     "leg": "Cosette, gravure d'Émile Bayard pour Les Misérables",
+     "recit": "Jean Valjean a passé dix-neuf ans au bagne pour avoir volé un pain. À sa sortie, tout le monde le rejette, sauf un évêque, monseigneur Myriel, qui lui fait confiance. Valjean devient un homme bon. Mais l'inspecteur Javert le poursuit sans relâche. Valjean sauve la petite Cosette, maltraitée par les Thénardier, et l'élève comme sa fille. Victor Hugo raconte la misère du peuple au dix-neuvième siècle, et le combat pour la justice.",
+     "voix": "homme"
+    },
+    {
+     "cle": "germinal",
+     "type": "Livre",
+     "titre": "Germinal",
+     "auteur": "Émile Zola",
+     "annee": "1885",
+     "resume": "Étienne Lantier arrive dans une mine du Nord. La misère des mineurs le pousse à mener une grande grève.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Wallers_-_Fosse_Arenberg%2C_les_trois_chevalements_%28A%29.JPG?width=1280",
+     "leg": "La fosse Arenberg, à Wallers, dans le Nord",
+     "recit": "Étienne Lantier, un jeune ouvrier, arrive dans une région de mines de charbon, dans le Nord de la France. Il descend au fond, dans la chaleur et le danger. Les mineurs, hommes, femmes et enfants, travaillent douze heures par jour pour un salaire de misère. Quand la compagnie baisse encore les salaires, Étienne mène une grande grève. Zola est allé lui-même dans les mines pour écrire ce roman puissant sur la lutte des ouvriers.",
+     "voix": "homme"
+    }
+   ]
+  }
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Comment une œuvre témoigne-t-elle de la Première Guerre mondiale ?",
+  "dates": "Lire et voir",
+  "domaine": "Lire et voir",
+  "voix": "homme",
+  "sorte": "lecture",
+  "id": "li-43-guerre14",
+  "partie": "histoire",
+  "apres": "43-guerres",
+  "titre": "Des livres et des films pour aller plus loin",
+  "retenir": "Comment une œuvre témoigne-t-elle de la Première Guerre mondiale ?",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/F%C3%A9lix_Vallotton%2C_1917_-_Verdun.jpg?width=1280",
+   "leg": "Verdun, tableau de Félix Vallotton (1917)"
+  },
+  "texte": "Comment une œuvre témoigne-t-elle de la Première Guerre mondiale ?",
+  "questions": [
+   {
+    "q": "Qui a écrit « À l'Ouest rien de nouveau » ?",
+    "r": "Erich Maria Remarque",
+    "f": [
+     "Jean-Philippe Blondel",
+     "Jean-Claude Mourlevat"
+    ],
+    "e": "« À l'Ouest rien de nouveau » : <strong>Erich Maria Remarque</strong> (1928)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Paul, jeune soldat allemand, raconte la boue, la peur et la mort de ses camarades.",
+    "r": "À l'Ouest rien de nouveau",
+    "f": [
+     "Un long dimanche de fiançailles",
+     "Joyeux Noël"
+    ],
+    "e": "C'est <strong>À l'Ouest rien de nouveau</strong>, de Erich Maria Remarque."
+   },
+   {
+    "q": "Qui a réalisé le film « Les Sentiers de la gloire » ?",
+    "r": "Stanley Kubrick",
+    "f": [
+     "Grand Corps Malade",
+     "François Truffaut"
+    ],
+    "e": "« Les Sentiers de la gloire » : <strong>Stanley Kubrick</strong> (1957)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? En 1916, un général ordonne une attaque impossible, puis fait juger trois soldats pour l'exemple.",
+    "r": "Les Sentiers de la gloire",
+    "f": [
+     "Ivan Ivanovitch Kossiakoff",
+     "La Chambre des officiers"
+    ],
+    "e": "C'est <strong>Les Sentiers de la gloire</strong>, de Stanley Kubrick."
+   }
+  ],
+  "cours": [],
+  "fiche": {
+   "problematique": "Comment une œuvre témoigne-t-elle de la Première Guerre mondiale ?",
+   "niveau": "4e – 3e",
+   "oeuvres": [
+    {
+     "type": "Livre",
+     "titre": "À l'Ouest rien de nouveau",
+     "auteur": "Erich Maria Remarque",
+     "annee": "1928",
+     "niveau": "2e",
+     "ref": true
+    },
+    {
+     "type": "Livre",
+     "titre": "La Vie au bout des doigts",
+     "auteur": "Orianne Charpentier",
+     "annee": "2014",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "La Chambre des officiers",
+     "auteur": "Marc Dugain",
+     "annee": "1998",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Un long dimanche de fiançailles",
+     "auteur": "Sébastien Japrisot",
+     "annee": "1991",
+     "niveau": "2e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Ivan Ivanovitch Kossiakoff (nouvelle)",
+     "auteur": "Jean Giono",
+     "annee": "",
+     "niveau": "2e",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Les Sentiers de la gloire",
+     "auteur": "Stanley Kubrick",
+     "annee": "1957",
+     "niveau": "",
+     "ref": true
+    },
+    {
+     "type": "Film",
+     "titre": "Joyeux Noël",
+     "auteur": "Christian Carion",
+     "annee": "2005",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Un long dimanche de fiançailles",
+     "auteur": "Jean-Pierre Jeunet",
+     "annee": "2004",
+     "niveau": "",
+     "ref": false
+    }
+   ],
+   "refs": [
+    {
+     "cle": "ouest",
+     "type": "Livre",
+     "titre": "À l'Ouest rien de nouveau",
+     "auteur": "Erich Maria Remarque",
+     "annee": "1928",
+     "resume": "Paul, jeune soldat allemand, raconte la boue, la peur et la mort de ses camarades.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/F%C3%A9lix_Vallotton%2C_1917_-_Verdun.jpg?width=1280",
+     "leg": "Verdun, tableau de Félix Vallotton (1917)",
+     "recit": "Paul Bäumer a dix-neuf ans. Son professeur a poussé toute sa classe à s'engager dans l'armée allemande, en 1914. Au front, Paul découvre la boue des tranchées, les rats, la faim, les obus, la mort de ses camarades, un par un. Il comprend que les soldats d'en face vivent le même enfer. L'auteur a combattu lui-même. Ce roman a été brûlé par les nazis, parce qu'il montre la guerre sans aucune gloire.",
+     "voix": "homme"
+    },
+    {
+     "cle": "sentiers",
+     "type": "Film",
+     "titre": "Les Sentiers de la gloire",
+     "auteur": "Stanley Kubrick",
+     "annee": "1957",
+     "resume": "En 1916, un général ordonne une attaque impossible, puis fait juger trois soldats pour l'exemple.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Sargent%2C_John_Singer_%28RA%29_-_Gassed_-_Google_Art_Project.jpg?width=1280",
+     "leg": "Gazés, tableau de John Singer Sargent (1919)",
+     "recit": "En 1916, un général français veut une promotion. Il ordonne à ses soldats de prendre une colline imprenable. L'attaque échoue sous les mitrailleuses. Furieux, le général accuse ses hommes de lâcheté : trois soldats, choisis parmi ses hommes, sont jugés et condamnés à mort pour l'exemple. Le colonel Dax les défend. Ce film en noir et blanc s'inspire de faits réels. Il a longtemps été interdit en France.",
+     "voix": "homme"
+    }
+   ]
+  }
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Comment une œuvre témoigne-t-elle du nazisme ?",
+  "dates": "Lire et voir",
+  "domaine": "Lire et voir",
+  "voix": "homme",
+  "sorte": "lecture",
+  "id": "li-43-nazisme",
+  "partie": "histoire",
+  "apres": "43-guerres",
+  "titre": "Des livres et des films pour aller plus loin",
+  "retenir": "Comment une œuvre témoigne-t-elle du nazisme ?",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Arbeit_Mach_Frei_gate_Auschwitz_2012.jpg?width=1280",
+   "leg": "L'entrée du camp d'Auschwitz"
+  },
+  "texte": "Comment une œuvre témoigne-t-elle du nazisme ?",
+  "questions": [
+   {
+    "q": "Qui a dessiné « Maus » ?",
+    "r": "Art Spiegelman",
+    "f": [
+     "Harper Lee",
+     "Hervé Bazin"
+    ],
+    "e": "« Maus » : <strong>Art Spiegelman</strong> (1986)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Art Spiegelman raconte comment son père a survécu à Auschwitz. Les Juifs sont dessinés en souris, les nazis en chats.",
+    "r": "Maus",
+    "f": [
+     "La vie est belle",
+     "Si c'est un homme"
+    ],
+    "e": "C'est <strong>Maus</strong>, de Art Spiegelman."
+   },
+   {
+    "q": "Qui a écrit « Le Journal d'Anne Frank » ?",
+    "r": "Anne Frank",
+    "f": [
+     "Harper Lee",
+     "Clémentine Beauvais"
+    ],
+    "e": "« Le Journal d'Anne Frank » : <strong>Anne Frank</strong> (1947)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Cachée deux ans à Amsterdam avec sa famille, une adolescente écrit sa vie, ses peurs et ses espoirs.",
+    "r": "Le Journal d'Anne Frank",
+    "f": [
+     "L'Ami retrouvé",
+     "La mort est mon métier"
+    ],
+    "e": "C'est <strong>Le Journal d'Anne Frank</strong>, de Anne Frank."
+   },
+   {
+    "q": "Qui a réalisé le film « Au revoir les enfants » ?",
+    "r": "Louis Malle",
+    "f": [
+     "Grand Corps Malade, Mehdi Idir",
+     "François Truffaut"
+    ],
+    "e": "« Au revoir les enfants » : <strong>Louis Malle</strong> (1987)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? En 1944, dans un collège catholique, Julien se lie d'amitié avec Jean, un élève qui cache qu'il est juif.",
+    "r": "Au revoir les enfants",
+    "f": [
+     "Si c'est un homme",
+     "Sobibor"
+    ],
+    "e": "C'est <strong>Au revoir les enfants</strong>, de Louis Malle."
+   },
+   {
+    "q": "Qui a réalisé le film « Le Dictateur » ?",
+    "r": "Charlie Chaplin",
+    "f": [
+     "John Halas, Joy Batchelor",
+     "Charlotte Erlih"
+    ],
+    "e": "« Le Dictateur » : <strong>Charlie Chaplin</strong> (1940)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Chaplin joue un petit barbier juif et Hynkel, un dictateur ridicule qui ressemble à Hitler.",
+    "r": "Le Dictateur",
+    "f": [
+     "Si c'est un homme",
+     "Le Joueur d'échecs"
+    ],
+    "e": "C'est <strong>Le Dictateur</strong>, de Charlie Chaplin."
+   }
+  ],
+  "cours": [],
+  "fiche": {
+   "problematique": "Comment une œuvre témoigne-t-elle du nazisme ?",
+   "niveau": "4e – 3e",
+   "oeuvres": [
+    {
+     "type": "BD",
+     "titre": "Maus",
+     "auteur": "Art Spiegelman",
+     "annee": "1986",
+     "niveau": "J 3e",
+     "ref": true
+    },
+    {
+     "type": "Livre",
+     "titre": "Le Journal d'Anne Frank",
+     "auteur": "Anne Frank",
+     "annee": "1947",
+     "niveau": "J 4e",
+     "ref": true
+    },
+    {
+     "type": "Livre",
+     "titre": "L'Ami retrouvé",
+     "auteur": "Fred Uhlman",
+     "annee": "1971",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Le Garçon en pyjama rayé",
+     "auteur": "John Boyne",
+     "annee": "2006",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Chante, Luna",
+     "auteur": "Paule du Bouchet",
+     "annee": "2004",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Un secret",
+     "auteur": "Philippe Grimbert",
+     "annee": "2004",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Le Voyage à Pitchipoï",
+     "auteur": "Jean-Claude Moscovici",
+     "annee": "1995",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Sobibor",
+     "auteur": "Jean Molla",
+     "annee": "2003",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Si c'est un homme",
+     "auteur": "Primo Levi",
+     "annee": "1947",
+     "niveau": "2e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "La mort est mon métier",
+     "auteur": "Robert Merle",
+     "annee": "1952",
+     "niveau": "2e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Le Joueur d'échecs",
+     "auteur": "Stefan Zweig",
+     "annee": "1943",
+     "niveau": "2e",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Au revoir les enfants",
+     "auteur": "Louis Malle",
+     "annee": "1987",
+     "niveau": "",
+     "ref": true
+    },
+    {
+     "type": "Film",
+     "titre": "Le Dictateur",
+     "auteur": "Charlie Chaplin",
+     "annee": "1940",
+     "niveau": "",
+     "ref": true
+    },
+    {
+     "type": "Film",
+     "titre": "La vie est belle",
+     "auteur": "Roberto Benigni",
+     "annee": "1997",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Un secret",
+     "auteur": "Claude Miller",
+     "annee": "2007",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Le Pianiste",
+     "auteur": "Roman Polanski",
+     "annee": "2002",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Nuit et brouillard",
+     "auteur": "Alain Resnais",
+     "annee": "1956",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "L'Ami retrouvé",
+     "auteur": "Jerry Schatzberg",
+     "annee": "1989",
+     "niveau": "",
+     "ref": false
+    }
+   ],
+   "refs": [
+    {
+     "cle": "maus",
+     "type": "BD",
+     "titre": "Maus",
+     "auteur": "Art Spiegelman",
+     "annee": "1986",
+     "resume": "Art Spiegelman raconte comment son père a survécu à Auschwitz. Les Juifs sont dessinés en souris, les nazis en chats.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Arbeit_Mach_Frei_gate_Auschwitz_2012.jpg?width=1280",
+     "leg": "L'entrée du camp d'Auschwitz",
+     "recit": "Art Spiegelman est dessinateur de bande dessinée, à New York. Il interroge son père, Vladek, sur sa jeunesse en Pologne, la guerre, le ghetto, puis le camp d'Auschwitz, auquel il a survécu. Dans *Maus*, les Juifs sont dessinés en souris, les nazis en chats, les Polonais en cochons. Ce récit en noir et blanc montre aussi les difficultés entre un fils et son père, marqué pour toujours. C'est la première bande dessinée à avoir reçu le prix Pulitzer.",
+     "voix": "homme"
+    },
+    {
+     "cle": "annefrank",
+     "type": "Livre",
+     "titre": "Le Journal d'Anne Frank",
+     "auteur": "Anne Frank",
+     "annee": "1947",
+     "resume": "Cachée deux ans à Amsterdam avec sa famille, une adolescente écrit sa vie, ses peurs et ses espoirs.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/AnneFrankHouseAmsterdamtheNetherlands.jpg?width=1280",
+     "leg": "La maison d'Anne Frank, à Amsterdam",
+     "recit": "Anne Frank est une adolescente juive d'Amsterdam. Pour ses treize ans, elle reçoit un journal. Quelques semaines plus tard, sa famille doit se cacher des nazis dans un appartement secret, derrière l'entreprise de son père. Pendant deux ans, huit personnes y vivent sans sortir, dans le silence. Anne écrit tout : les disputes, la peur, ses rêves d'écrivain, son premier amour. En 1944, ils sont découverts. Anne meurt au camp de Bergen-Belsen. Son père a fait publier son journal.",
+     "voix": "homme"
+    },
+    {
+     "cle": "revoir",
+     "type": "Film",
+     "titre": "Au revoir les enfants",
+     "auteur": "Louis Malle",
+     "annee": "1987",
+     "resume": "En 1944, dans un collège catholique, Julien se lie d'amitié avec Jean, un élève qui cache qu'il est juif.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/For%C3%AAt_de_Fontainebleau_neige_07.jpg?width=1280",
+     "leg": "La forêt de Fontainebleau sous la neige, près d'Avon",
+     "recit": "Hiver 1944. Julien, douze ans, est pensionnaire dans un collège catholique, près de Fontainebleau. Un nouvel élève arrive, Jean Bonnet. Il est secret, très bon en classe. Julien finit par découvrir son vrai nom : Jean est juif, et les prêtres le cachent. Les deux garçons deviennent amis. Mais un matin, la Gestapo entre dans le collège. Louis Malle a vécu cette histoire lui-même, enfant.",
+     "voix": "homme"
+    },
+    {
+     "cle": "dictateur",
+     "type": "Film",
+     "titre": "Le Dictateur",
+     "auteur": "Charlie Chaplin",
+     "annee": "1940",
+     "resume": "Chaplin joue un petit barbier juif et Hynkel, un dictateur ridicule qui ressemble à Hitler.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Globe_terrestre_du_P%C3%A8re_Gr%C3%A9goire_4.jpg?width=1280",
+     "leg": "Un globe terrestre ancien",
+     "recit": "En 1940, Hitler est au sommet de sa puissance. Charlie Chaplin ose se moquer de lui. Il joue deux rôles : un petit barbier juif, et Adenoïd Hynkel, dictateur ridicule du pays de Tomania, qui hurle des discours incompréhensibles. Dans une scène célèbre, Hynkel danse avec un globe terrestre, comme s'il voulait posséder le monde, jusqu'à ce que le globe éclate. À la fin, le barbier prononce un grand discours pour la paix.",
+     "voix": "homme"
+    }
+   ]
+  }
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Comment une œuvre témoigne-t-elle d'une société totalitaire au XXe siècle (Chine, Iran…) ?",
+  "dates": "Lire et voir",
+  "domaine": "Lire et voir",
+  "voix": "homme",
+  "sorte": "lecture",
+  "id": "li-43-totalitaire",
+  "partie": "histoire",
+  "apres": "43-monde45",
+  "titre": "Des livres et des films pour aller plus loin",
+  "retenir": "Comment une œuvre témoigne-t-elle d'une société totalitaire au XXe siècle (Chine, Iran…) ?",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Azadi_Tower_in_the_spring.jpg?width=1280",
+   "leg": "La tour Azadi, à Téhéran"
+  },
+  "texte": "Comment une œuvre témoigne-t-elle d'une société totalitaire au XXe siècle (Chine, Iran…) ?",
+  "questions": [
+   {
+    "q": "Qui a dessiné « Persepolis » ?",
+    "r": "Marjane Satrapi",
+    "f": [
+     "Malorie Blackman",
+     "Gaël Aymon"
+    ],
+    "e": "« Persepolis » : <strong>Marjane Satrapi</strong> (2000)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Marjane grandit à Téhéran pendant la révolution islamique et la guerre. Elle raconte en dessins sa jeunesse et l'exil.",
+    "r": "Persepolis",
+    "f": [
+     "Balzac et la Petite Tailleuse chinoise",
+     "So Long, My Son"
+    ],
+    "e": "C'est <strong>Persepolis</strong>, de Marjane Satrapi."
+   }
+  ],
+  "cours": [],
+  "fiche": {
+   "problematique": "Comment une œuvre témoigne-t-elle d'une société totalitaire au XXe siècle (Chine, Iran…) ?",
+   "niveau": "4e – 3e",
+   "oeuvres": [
+    {
+     "type": "BD",
+     "titre": "Persepolis",
+     "auteur": "Marjane Satrapi",
+     "annee": "2000",
+     "niveau": "J 3e",
+     "ref": true
+    },
+    {
+     "type": "Livre",
+     "titre": "Balzac et la Petite Tailleuse chinoise",
+     "auteur": "Dai Sijie",
+     "annee": "2000",
+     "niveau": "2e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Que cent fleurs s'épanouissent",
+     "auteur": "Feng Jicai",
+     "annee": "",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Persepolis",
+     "auteur": "Marjane Satrapi, Vincent Paronnaud",
+     "annee": "2007",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "Balzac et la Petite Tailleuse chinoise",
+     "auteur": "Dai Sijie",
+     "annee": "2002",
+     "niveau": "",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "So Long, My Son",
+     "auteur": "Wang Xiaoshuai",
+     "annee": "2019",
+     "niveau": "",
+     "ref": false
+    }
+   ],
+   "refs": [
+    {
+     "cle": "persepolis",
+     "type": "BD",
+     "titre": "Persepolis",
+     "auteur": "Marjane Satrapi",
+     "annee": "2000",
+     "resume": "Marjane grandit à Téhéran pendant la révolution islamique et la guerre. Elle raconte en dessins sa jeunesse et l'exil.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Azadi_Tower_in_the_spring.jpg?width=1280",
+     "leg": "La tour Azadi, à Téhéran",
+     "recit": "Marjane Satrapi est née en Iran. En 1979, elle a dix ans quand la révolution islamique change tout : les filles doivent porter le voile, l'école n'est plus mixte, les opposants sont emprisonnés. Puis vient la guerre contre l'Irak. Marjane est une petite fille révoltée, qui écoute du rock en cachette. Ses parents l'envoient en Europe, pour la protéger. Elle raconte toute sa jeunesse en dessins noir et blanc.",
+     "voix": "homme"
+    }
+   ]
+  }
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Comment une œuvre témoigne-t-elle des luttes pour l'égalité des droits au XXe siècle ?",
+  "dates": "Lire et voir",
+  "domaine": "Lire et voir",
+  "voix": "homme",
+  "sorte": "lecture",
+  "id": "li-43-egalite",
+  "partie": "histoire",
+  "apres": "43-monde45",
+  "titre": "Des livres et des films pour aller plus loin",
+  "retenir": "Comment une œuvre témoigne-t-elle des luttes pour l'égalité des droits au XXe siècle ?",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Edmund_Pettus_Bridge%2C_Selma%2C_Alabama.jpg?width=1280",
+   "leg": "Le pont Edmund Pettus, à Selma, en Alabama"
+  },
+  "texte": "Comment une œuvre témoigne-t-elle des luttes pour l'égalité des droits au XXe siècle ?",
+  "questions": [
+   {
+    "q": "Qui a écrit « Léon » ?",
+    "r": "Leon Walter Tillage",
+    "f": [
+     "Franck Pavloff",
+     "Gaël Aymon"
+    ],
+    "e": "« Léon » : <strong>Leon Walter Tillage</strong> (1997)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Fils de métayer noir dans le Sud des États-Unis, Leon raconte la ségrégation de son enfance.",
+    "r": "Léon",
+    "f": [
+     "Le Majordome",
+     "Sweet Sixteen"
+    ],
+    "e": "C'est <strong>Léon</strong>, de Leon Walter Tillage."
+   },
+   {
+    "q": "Qui a réalisé le film « La Couleur des sentiments » ?",
+    "r": "Tate Taylor",
+    "f": [
+     "Ounie Lecomte",
+     "Franz Kafka"
+    ],
+    "e": "« La Couleur des sentiments » : <strong>Tate Taylor</strong> (2011)."
+   },
+   {
+    "q": "Quelle œuvre raconte cette histoire ? Dans le Mississippi des années soixante, une jeune femme recueille en secret le témoignage des domestiques noires.",
+    "r": "La Couleur des sentiments",
+    "f": [
+     "Sweet Sixteen",
+     "Cannibale"
+    ],
+    "e": "C'est <strong>La Couleur des sentiments</strong>, de Tate Taylor."
+   }
+  ],
+  "cours": [],
+  "fiche": {
+   "problematique": "Comment une œuvre témoigne-t-elle des luttes pour l'égalité des droits au XXe siècle ?",
+   "niveau": "4e – 3e",
+   "oeuvres": [
+    {
+     "type": "Livre",
+     "titre": "Léon",
+     "auteur": "Leon Walter Tillage",
+     "annee": "1997",
+     "niveau": "J 3e",
+     "ref": true
+    },
+    {
+     "type": "Livre",
+     "titre": "Titan noir",
+     "auteur": "Florence Aubry",
+     "annee": "2018",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Cannibale",
+     "auteur": "Didier Daeninckx",
+     "annee": "1998",
+     "niveau": "2e",
+     "ref": false
+    },
+    {
+     "type": "Livre",
+     "titre": "Sweet Sixteen",
+     "auteur": "Annelise Heurtier",
+     "annee": "2013",
+     "niveau": "J 3e",
+     "ref": false
+    },
+    {
+     "type": "Film",
+     "titre": "La Couleur des sentiments",
+     "auteur": "Tate Taylor",
+     "annee": "2011",
+     "niveau": "",
+     "ref": true
+    },
+    {
+     "type": "Film",
+     "titre": "Le Majordome",
+     "auteur": "Lee Daniels",
+     "annee": "2013",
+     "niveau": "",
+     "ref": false
+    }
+   ],
+   "refs": [
+    {
+     "cle": "leon",
+     "type": "Livre",
+     "titre": "Léon",
+     "auteur": "Leon Walter Tillage",
+     "annee": "1997",
+     "resume": "Fils de métayer noir dans le Sud des États-Unis, Leon raconte la ségrégation de son enfance.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Edmund_Pettus_Bridge%2C_Selma%2C_Alabama.jpg?width=1280",
+     "leg": "Le pont Edmund Pettus, à Selma, en Alabama",
+     "recit": "Leon est né en Caroline du Nord, dans les années 1930. Ses parents sont métayers : ils cultivent la terre d'un Blanc. Dans le Sud des États-Unis, c'est la ségrégation : écoles, bus, salles d'attente séparées pour les Noirs et les Blancs. Leon raconte simplement son enfance, la peur, l'humiliation, la mort de son père. Adulte, il participe aux marches pour les droits civiques. Un témoignage court et bouleversant.",
+     "voix": "homme"
+    },
+    {
+     "cle": "couleur",
+     "type": "Film",
+     "titre": "La Couleur des sentiments",
+     "auteur": "Tate Taylor",
+     "annee": "2011",
+     "resume": "Dans le Mississippi des années soixante, une jeune femme recueille en secret le témoignage des domestiques noires.",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/1943_Colored_Waiting_Room_Sign.jpg?width=1280",
+     "leg": "Un panneau de la ségrégation : salle d'attente réservée aux Noirs",
+     "recit": "Au début des années soixante, à Jackson, dans le Mississippi, les familles blanches emploient des domestiques noires. Elles élèvent leurs enfants, mais n'ont même pas le droit d'utiliser les mêmes toilettes. Skeeter, une jeune Blanche qui veut devenir écrivain, décide de recueillir en secret le témoignage de ces femmes, Aibileen et Minny. Prendre la parole est dangereux. Un film émouvant sur le courage de dire la vérité.",
+     "voix": "homme"
+    }
+   ]
+  }
  }
 ]);
 /* ============================================================
