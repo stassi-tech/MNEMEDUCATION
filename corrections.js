@@ -1,5 +1,5 @@
 /* ============================================================
-   MNEMEDUCATION — corrections.js (v4, 16 déc. 2026 ; v4 : image dans la question OU dans la correction, lien Commons caché jusqu'à la réponse)
+   MNEMEDUCATION — corrections.js (v5, 17 déc. 2026 ; v5 : la légende d'une image peut n'apparaître que dans la correction ; v4 : image dans la question OU dans la correction, lien Commons caché jusqu'à la réponse)
    Un seul fichier pour toutes les applications (MNEMOGRAM, MNEMORTHO, MNEMOTEXTES, MNEMOMATHS, MNEMOSCIENCES,
    MNEMOHISTOGEO). Il est chargé par chaque application juste après son programme (app.js).
 
@@ -40,7 +40,7 @@
   }
   const lire = (x) => {
     const f = forme(x);
-    if (f === 'objet') return { q: x.q, r: x.r, f: Array.isArray(x.f) ? x.f.slice() : [], e: x.e || '', doc: Array.isArray(x.doc) ? x.doc.slice() : null, docOu: x.docOu || 'q', docs: Array.isArray(x.docs) && x.docs.length ? x.docs.map((d) => d.slice()) : null };
+    if (f === 'objet') return { q: x.q, r: x.r, f: Array.isArray(x.f) ? x.f.slice() : [], e: x.e || '', doc: Array.isArray(x.doc) ? x.doc.slice() : null, docOu: x.docOu || 'q', legOu: x.legOu || 'q', docs: Array.isArray(x.docs) && x.docs.length ? x.docs.map((d) => d.slice()) : null };
     if (f === 'tuple') return { q: x[0], r: x[1], f: x[2].slice(), e: typeof x[3] === 'string' ? x[3] : '' };
     return { titre: x.titre || '', img: x.img, leg: x.leg || '' };
   };
@@ -94,6 +94,7 @@
     st.id = 'mnemo-corrections-style';
     st.textContent = `.hg-doc{margin:8px auto 2px;text-align:center}.hg-doc img{display:block;max-width:min(100%,620px);max-height:46vh;width:auto;height:auto;margin:0 auto;border-radius:6px;box-shadow:0 3px 10px rgba(0,0,0,.45)}
 #nat-sentence .hg-credit:not(.mnemo-credit-visible){visibility:hidden}
+#nat-sentence .mnemo-leg-correction:not(.mnemo-credit-visible){display:none}
 .hg-doc figcaption{font-size:.82rem;color:rgba(244,241,230,.82);font-style:italic;margin-top:5px;line-height:1.3}.hg-doc .hg-credit{font-style:normal;font-size:.72rem;color:rgba(143,211,255,.85);text-decoration:underline;margin-left:4px;white-space:nowrap}
 .mnemo-images{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px auto 2px}.mnemo-images .hg-doc{flex:1 1 180px;max-width:340px;margin:0}.mnemo-images .hg-doc img{max-height:30vh}.hg-doc.hg-sans-image img{display:none}@media (max-width:900px){.hg-doc img{max-height:34vh}}@media (max-width:700px){.hg-doc img{max-height:28vh}.hg-doc figcaption{font-size:.74rem}}`;
     document.head.appendChild(st);
@@ -138,6 +139,7 @@
       if ('q' in m) x.q = m.q; if ('r' in m) x.r = m.r; if ('f' in m) x.f = m.f.slice(); if ('e' in m) x.e = m.e;
       if ('doc' in m) { if (m.doc) x.doc = m.doc.slice(); else delete x.doc; }
       if ('docOu' in m) x.docOu = m.docOu;
+      if ('legOu' in m) x.legOu = m.legOu;
       if ('docs' in m) { if (m.docs && m.docs.length) x.docs = m.docs.map((d) => d.slice()); else delete x.docs; }
       placeImage(x);
     } else if (f === 'tuple') {
@@ -151,6 +153,7 @@
     const o = { q: a.q, r: a.r, f: (a.f || []).slice(), e: a.e || '' };
     if (a.doc) o.doc = a.doc.slice();
     if (a.docOu) o.docOu = a.docOu;
+    if (a.legOu) o.legOu = a.legOu;
     if (a.docs && a.docs.length) o.docs = a.docs.map((d) => d.slice());
     placeImage(o);
     return o;
@@ -168,10 +171,16 @@
        Il n'y a pas à la poser une deuxième fois. */
     IMAGES_CORRECTION.push({ t: net(x.q || x.enonce || '').replace(/…/g, '').trim().slice(0, 70), docs: toutes });
     if (!ou.includes('q')) { x.docCorrection = toutes; delete x.doc; delete x.docs; }
+    /* v5 (17 déc. 2026, demande de Stéphane) : quand l'image est dans la question et que sa légende dit ce qu'on demande
+       (« Quel est ce monument ? »), la légende est cachée pendant la question et n'apparaît qu'avec la correction. */
+    else if (x.legOu === 'c' && !x.__legCachee) {
+      const cache = (d) => (d && d[1] ? [d[0], `<span class="mnemo-leg-correction">${d[1]}</span>`] : d);
+      x.doc = cache(x.doc); if (x.docs) x.docs = x.docs.map(cache); x.__legCachee = true;
+    }
   }
   /* 16 déc. 2026 : pendant la question, le lien « Wikimedia Commons » d'une image est caché (sa page dit souvent le nom
      du lieu : « Marseille »…, ce qui donnerait la réponse). Il apparaît avec la correction. */
-  function montreCredits() { document.querySelectorAll('#nat-sentence .hg-credit').forEach((a) => a.classList.add('mnemo-credit-visible')); }
+  function montreCredits() { document.querySelectorAll('#nat-sentence .hg-credit, #nat-sentence .mnemo-leg-correction').forEach((a) => a.classList.add('mnemo-credit-visible')); }
   function brancheCorrection() {
     ajouteStyle();
     if (typeof repondu !== 'function' || repondu.__mnemoCorr) return;
@@ -279,7 +288,7 @@
     };
   }
 
-  window.MNEMO_CORRECTIONS = { inventaire, applique, figureDoc, urlImage, cle: (x) => CLES.get(x), version: 'v4' };
+  window.MNEMO_CORRECTIONS = { inventaire, applique, figureDoc, urlImage, cle: (x) => CLES.get(x), version: 'v5' };
   surveilleImagesLocales();
   if (ATELIER) return;
   brancheImages();

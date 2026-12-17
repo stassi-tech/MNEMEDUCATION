@@ -117,7 +117,7 @@
 <iframe id="coulisse" title="Application ouverte en coulisse" aria-hidden="true"></iframe>
 <script>
 'use strict';
-const VERSION_ATELIER = 'v8';
+const VERSION_ATELIER = 'v9';
 const APPS = [
   { id: 'gram', nom: 'MNEMOGRAM' }, { id: 'ortho', nom: 'MNEMORTHO' }, { id: 'textes', nom: 'MNEMOTEXTES' },
   { id: 'maths', nom: 'MNEMOMATHS' }, { id: 'sciences', nom: 'MNEMOSCIENCES' }, { id: 'histogeo', nom: 'MNEMOHISTOGEO' },
@@ -287,6 +287,9 @@ function dessineEditeur() {
       ${doc && doc[0] && f !== 'texte' ? `<div class="rangee${ch('docOu')}" id="e-docOu" style="gap:18px;align-items:center;margin-top:6px"><b style="font-size:.9rem">L'image apparaît :</b>
         <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="ou-q" ${(v.docOu || 'q') === 'q' ? 'checked' : ''} /> dans la question</label>
         <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="ou-c" ${(v.docOu || 'q').includes('c') ? 'checked' : ''} /> dans la correction</label></div>` : ''}
+      ${doc && doc[0] && f !== 'texte' ? `<div class="rangee${ch('legOu')}" id="e-legOu" style="gap:18px;align-items:center;margin-top:6px${(v.docOu || 'q') === 'q' ? '' : ';display:none'}"><b style="font-size:.9rem">La légende apparaît :</b>
+        <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="leg-q" ${(v.legOu || 'q') === 'q' ? 'checked' : ''} /> dans la question</label>
+        <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="leg-c" ${(v.legOu || 'q') === 'c' ? 'checked' : ''} /> seulement dans la correction</label></div>` : ''}
       <label class="champ">Adresse d'une image de Wikimedia Commons <small>(colle l'adresse de sa page, ou de l'image elle-même)</small></label>
       <div class="rangee" style="margin-top:4px"><input class="texte" id="e-lien" placeholder="https://commons.wikimedia.org/wiki/File:…" style="flex:1;min-width:220px" /><button type="button" id="b-lien">Utiliser cette image</button></div>
       <div class="rangee">${(f === 'texte' ? v.img : doc && doc[0]) ? '<button type="button" id="b-copie">📋 Copier cette image et sa légende</button>' : ''}${presseImage() ? `<button type="button" id="b-colle" title="${esc(presseImage().leg || presseImage().f)}">📥 Coller l'image copiée</button>` : ''}</div>
@@ -334,7 +337,18 @@ function dessineEditeur() {
     if ($(id).checked) $(autre).checked = false; else $(autre).checked = true;
     const q = $('ou-q').checked;
     change('docOu', q ? 'q' : 'c');
+    if ($('e-legOu')) $('e-legOu').style.display = q ? '' : 'none';   /* v9 : le choix pour la légende ne sert que si l'image est dans la question */
     etat(q ? 'L\'image apparaîtra dans la question (attention : elle ne doit pas donner la réponse).' : 'L\'image apparaîtra seulement dans la correction, après la réponse.');
+  }));
+  /* v9 (17 déc. 2026, demande de Stéphane) : même double choix pour la légende d'une image placée dans la question.
+     Quand la question demande ce que montre l'image (« Quel est ce monument ? »), la légende le dit : on la garde
+     pour la correction. (Une image placée dans la correction y arrive toujours avec sa légende.) */
+  ['leg-q', 'leg-c'].forEach((id) => $(id)?.addEventListener('change', () => {
+    const autre = id === 'leg-q' ? 'leg-c' : 'leg-q';
+    if ($(id).checked) $(autre).checked = false; else $(autre).checked = true;
+    const q = $('leg-q').checked;
+    change('legOu', q ? 'q' : 'c');
+    etat(q ? 'La légende sera visible pendant la question.' : 'La légende sera cachée pendant la question et apparaîtra avec la correction.');
   }));
   /* v3 : l'adresse d'une image de Commons, collée directement dans l'éditeur */
   const prendLien = () => {
@@ -364,7 +378,7 @@ function dessineEditeur() {
   /* v6 : copier l'image et sa légende d'une question, pour la coller dans une autre */
   $('b-copie')?.addEventListener('click', () => {
     const w = valeurs(), t = formeChoisie() === 'texte';
-    const p = t ? { app: app, f: w.img, leg: w.leg || '' } : { app: app, f: w.doc[0], leg: w.doc[1] || '', ou: w.docOu || 'q', docs: w.docs || null };
+    const p = t ? { app: app, f: w.img, leg: w.leg || '' } : { app: app, f: w.doc[0], leg: w.doc[1] || '', ou: w.docOu || 'q', legOu: w.legOu || 'q', docs: w.docs || null };
     try { localStorage.setItem('atelier-presse-image', JSON.stringify(p)); } catch (e) {}
     PRESSE = p; dessineEditeur();
     etat('Image et légende copiées. Ouvre une autre question, puis clique sur « Coller l\'image copiée ».');
@@ -373,7 +387,7 @@ function dessineEditeur() {
     const p = presseImage(); if (!p) return;
     if (/^images\//.test(p.f) && p.app !== app) { etat('Cette image vient de ton ordinateur et elle est rangée dans une autre appli : elle ne peut pas être collée ici. Ajoute-la de nouveau avec « Une image de mon ordinateur ».', true); return; }
     if (formeChoisie() === 'texte') { change('img', p.f); change('leg', p.leg); }
-    else { change('doc', [p.f, p.leg]); change('docOu', p.ou || 'q'); if (p.docs) change('docs', p.docs.map((d) => d.slice())); }
+    else { change('doc', [p.f, p.leg]); change('docOu', p.ou || 'q'); change('legOu', p.legOu || 'q'); if (p.docs) change('docs', p.docs.map((d) => d.slice())); }
     dessineEditeur();
     etat('Image et légende collées. Tu peux encore modifier la légende.');
   });
@@ -572,7 +586,7 @@ async function ficheWord() {
       corps += para(runs('Bonne réponse : ', { gras: true }) + runs(String(v.r), { rouge: rougeSi('r'), barre }), { retrait: 360, apres: 0 });
       if ((v.f || []).length) corps += para(runs('Mauvaises réponses : ', { gras: true }) + runs(v.f.join(' ; '), { rouge: rougeSi('f'), barre }), { retrait: 360, apres: 0 });
       if (v.e) corps += para(runs('Explication : ', { gras: true }) + runs(v.e, { rouge: rougeSi('e'), barre }), { retrait: 360, apres: 0 });
-    if (v.doc && v.doc[0]) corps += para(runs('Image : ', { gras: true }) + runs(`${v.doc[1] ? net(v.doc[1]) : v.doc[0]}${(v.docOu || 'q') === 'c' ? ' (dans la correction)' : v.docOu === 'qc' ? ' (dans la question et la correction)' : ''}`, { rouge: rougeSi('doc'), barre }), { retrait: 360, apres: 0 });
+    if (v.doc && v.doc[0]) corps += para(runs('Image : ', { gras: true }) + runs(`${v.doc[1] ? net(v.doc[1]) : v.doc[0]}${(v.docOu || 'q') === 'c' ? ' (dans la correction)' : v.docOu === 'qc' ? ' (dans la question et la correction)' : v.legOu === 'c' ? ' (dans la question ; légende seulement dans la correction)' : ''}`, { rouge: rougeSi('doc'), barre }), { retrait: 360, apres: 0 });
       if (v.docs && v.docs.length) v.docs.forEach((d, i) => { corps += para(runs(`Image ${i + 2} : `, { gras: true }) + runs(d[1] ? net(d[1]) : d[0])); });
       corps += para('', { apres: 80 });
     });
