@@ -52,7 +52,7 @@ function versLeTableau() {
    v122 : la voix traduit en phrases les « + » et les « = » des formules (voir formulesEnMots).
    v121 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation,
    fiche du joueur, scores) ; le choix droitier / gaucher est aussi dans Mes paramètres techniques.*/
-const APP_VERSION = 'v150';
+const APP_VERSION = 'v151';
 
 const $ = (id) => document.getElementById(id);
 
@@ -9094,3 +9094,345 @@ saveScore = async function (r) { const x = await portailSave0(r); if (portailSco
     if (uid !== dernier) { dernier = uid; portailScores = null; portailMarque(); }
   }, 1500);
 })();
+
+/* ============================================================
+   v151 (17 déc. 2026, demande de Stéphane) : LE BILAN DE L'ANNÉE, comme dans MNEMOHISTOGEO et MNEMORTHO.
+   À la fin de chaque page (un niveau, une partie), après les exercices :
+   - Révision 1 et 2 : les anciens « bilans d'application » (reconnaître, puis utiliser) ;
+   - le Bilan : un texte qui dit ce que tu as travaillé cette année et ce qu'il faut retenir, à lire ou à écouter ;
+   - Quiz 1 : des questions sur le sens général de ce texte (dans la petite fenêtre de questions) ;
+   - Quiz 2 : l'ancien « bilan de cours », les questions de cours à savoir par cœur.
+   Les identifiants des jeux existants ne changent pas : les scores sont gardés.
+   ============================================================ */
+const BILANS = {
+  'ce-mots': {
+    titre: 'Ce qu\'il faut retenir : les mots, au CE1 et au CE2',
+    intro: 'Cette année, tu as appris que chaque mot de la phrase a une <strong>nature</strong> (ce qu\'il est : un nom, un verbe, un adjectif…) et une <strong>fonction</strong> (le rôle qu\'il joue dans la phrase). Et tu as appris que les mots qui vont ensemble s\'<strong>accordent</strong>.',
+    parties: [
+      { titre: 'Les noms et les déterminants', texte: 'Le <strong>nom</strong> désigne une personne, un animal, une chose ou une idée. Le <strong>nom commun</strong> est précédé d\'un déterminant : <em>le chat</em>, <em>une maison</em>. Le <strong>nom propre</strong> commence par une majuscule : <em>Paris</em>, <em>Léa</em>. Le <strong>déterminant</strong> se place devant le nom : il peut être un article (<em>le, une, des</em>), un possessif (<em>mon, ta, leurs</em>) ou un démonstratif (<em>ce, cette, ces</em>).' },
+      { titre: 'L\'adjectif et le groupe nominal', texte: 'L\'<strong>adjectif qualificatif</strong> dit comment est le nom : <em>un grand arbre</em>. Le nom a un genre, masculin ou féminin, et un nombre, singulier ou pluriel. Dans le <strong>groupe nominal</strong>, le déterminant et l\'adjectif prennent le genre et le nombre du nom : <em>des grandes maisons</em>.' },
+      { titre: 'Le verbe, le sujet et les compléments', texte: 'Le <strong>verbe</strong> dit ce que l\'on fait ou ce que l\'on est ; il change avec le temps. Le <strong>sujet</strong> dit qui fait l\'action : on le trouve en posant la question <em>qui est-ce qui ?</em> Il peut être un nom ou un <strong>pronom</strong> (<em>je, tu, il, nous…</em>). Le verbe s\'accorde avec son sujet. Les <strong>compléments</strong> ajoutent des informations : où, quand, comment.' },
+      { titre: 'À quoi sert la grammaire ?', texte: 'Connaître la nature et la fonction des mots, ce n\'est pas seulement mettre des étiquettes : c\'est comprendre comment la phrase est construite, pour mieux la lire et pour bien l\'écrire, sans fautes d\'accord.' },
+    ],
+    questions: [
+      { q: 'Qu\'est-ce que tu as appris sur les mots, cette année ?', r: 'que chaque mot a une nature et une fonction, et que les mots qui vont ensemble s\'accordent', f: ['que tous les mots se ressemblent et jouent exactement le même rôle dans la phrase', 'que seuls les verbes comptent, et que les autres mots ne servent pas à grand-chose'], e: 'Nature, fonction, <strong>accord</strong>.' },
+      { q: 'Quelle est la différence entre la nature et la fonction d\'un mot ?', r: 'la nature dit ce qu\'est le mot ; la fonction, le rôle qu\'il joue dans la phrase', f: ['la nature dit si le mot est long ; la fonction, s\'il est court', 'la nature dit si le mot est joli ; la fonction, s\'il est utile'], e: '<em>Chat</em> est un nom (nature) ; dans <em>le chat dort</em>, il est sujet (fonction).' },
+      { q: 'Qu\'est-ce qui s\'accorde dans le groupe nominal ?', r: 'le déterminant et l\'adjectif, qui prennent le genre et le nombre du nom', f: ['seulement le nom, car le déterminant et l\'adjectif ne changent jamais', 'seulement le verbe, qui change selon le nom qui le suit'], e: '<em>des grandes maisons</em>.' },
+      { q: 'Comment est-ce qu\'on trouve le sujet du verbe ?', r: 'en posant la question « qui est-ce qui ? » devant le verbe', f: ['en prenant toujours le dernier mot de la phrase', 'en cherchant le mot qui a une majuscule'], e: '« Qui est-ce qui dort ? » → <em>le chat</em>.' },
+      { q: 'À quoi sert la grammaire, selon le bilan ?', r: 'à comprendre comment la phrase est construite, pour mieux lire et bien écrire', f: ['à coller des étiquettes sur les mots, sans que cela serve à rien d\'autre', 'à apprendre des mots difficiles pour les réciter par cœur'], e: 'La grammaire aide à <strong>lire</strong> et à <strong>écrire</strong>.' },
+    ],
+  },
+  'ce-temps': {
+    titre: 'Ce qu\'il faut retenir : les temps, au CE1 et au CE2',
+    intro: 'Cette année, tu as appris à trouver le <strong>verbe</strong>, à reconnaître son infinitif, et à le conjuguer aux temps les plus utiles : le présent, le futur, l\'imparfait et le passé composé.',
+    parties: [
+      { titre: 'Trouver le verbe', texte: 'Le <strong>verbe conjugué</strong> change quand on change le moment de l\'action : <em>aujourd\'hui je chante, hier je chantais, demain je chanterai</em>. Son <strong>infinitif</strong> est son nom, celui qu\'on trouve dans le dictionnaire : <em>chanter</em>, <em>finir</em>, <em>prendre</em>. On range les verbes en trois groupes : ceux en <em>-er</em>, ceux comme <em>finir</em>, et tous les autres.' },
+      { titre: 'Passé, présent, futur', texte: 'Le <strong>présent</strong> dit ce qui se passe maintenant. Le <strong>futur</strong> dit ce qui se passera plus tard. Le passé se raconte à l\'<strong>imparfait</strong>, pour ce qui durait ou se répétait (<em>il pleuvait</em>), et au <strong>passé composé</strong>, pour une action terminée (<em>il a plu</em>).' },
+      { titre: 'Le passé composé et les auxiliaires', texte: 'Le passé composé se forme avec un <strong>auxiliaire</strong>, <em>avoir</em> ou <em>être</em>, suivi du participe passé : <em>j\'ai mangé</em>, <em>je suis parti</em>. Les verbes <em>être</em> et <em>avoir</em> sont les plus importants : il faut les connaître par cœur à tous les temps.' },
+      { titre: 'Pourquoi conjuguer ?', texte: 'Le temps du verbe dit <strong>quand</strong> se passe l\'action. Sans lui, on ne saurait pas si une histoire est déjà arrivée, si elle arrive maintenant ou si elle arrivera.' },
+    ],
+    questions: [
+      { q: 'Qu\'est-ce qui change quand on conjugue un verbe ?', r: 'sa forme change selon le moment de l\'action : passé, présent ou futur', f: ['sa première lettre change selon la longueur de la phrase', 'rien du tout : un verbe s\'écrit toujours de la même façon'], e: '<em>Je chante, je chantais, je chanterai</em>.' },
+      { q: 'Qu\'est-ce que l\'infinitif d\'un verbe ?', r: 'son nom, celui qu\'on trouve dans le dictionnaire, comme chanter', f: ['la forme du verbe au futur, comme chantera', 'la dernière lettre du verbe, comme le r de chanter'], e: 'L\'<strong>infinitif</strong> : chanter, finir, prendre.' },
+      { q: 'Quand est-ce qu\'on emploie l\'imparfait plutôt que le passé composé ?', r: 'pour une action qui durait ou se répétait dans le passé', f: ['pour une action qui se passera demain', 'pour une action qui se passe en ce moment'], e: '<em>Il pleuvait</em> (ça durait) ; <em>il a plu</em> (c\'est fini).' },
+      { q: 'Comment se forme le passé composé ?', r: 'avec l\'auxiliaire avoir ou être, suivi du participe passé', f: ['avec la terminaison -ait ajoutée au verbe', 'avec le mot « demain » placé devant le verbe'], e: '<em>J\'ai mangé</em>, <em>je suis parti</em>.' },
+      { q: 'Pourquoi est-ce que le temps du verbe est important ?', r: 'parce qu\'il dit quand se passe l\'action', f: ['parce qu\'il dit qui fait l\'action', 'parce qu\'il dit où se passe l\'action'], e: 'Passé, présent ou <strong>futur</strong>.' },
+    ],
+  },
+  'ce-phrase': {
+    titre: 'Ce qu\'il faut retenir : la phrase, au CE1 et au CE2',
+    intro: 'Cette année, tu as appris ce qu\'est une <strong>phrase</strong>, comment la ponctuer, et comment elle change selon ce qu\'on veut dire : raconter, poser une question, donner un ordre, s\'exclamer. Tu as aussi appris à faire parler les personnages.',
+    parties: [
+      { titre: 'Qu\'est-ce qu\'une phrase ?', texte: 'Une phrase a un sens. Elle commence par une <strong>majuscule</strong> et se termine par un <strong>point</strong> : un point simple, un point d\'interrogation ou un point d\'exclamation. Une suite de mots sans ordre n\'est pas une phrase.' },
+      { titre: 'Les types et les formes de phrases', texte: 'La phrase <strong>déclarative</strong> raconte ou explique, la phrase <strong>interrogative</strong> pose une question, la phrase <strong>impérative</strong> donne un ordre ou un conseil. Une phrase peut aussi être <strong>affirmative</strong> ou <strong>négative</strong> (<em>ne… pas</em>), et <strong>exclamative</strong> quand elle exprime un sentiment fort.' },
+      { titre: 'Faire parler les personnages', texte: 'Dans un récit, les paroles des personnages se placent entre <strong>guillemets</strong>. Dans un <strong>dialogue</strong>, chaque nouvelle réplique commence par un <strong>tiret</strong>, pour montrer qu\'un autre personnage prend la parole.' },
+      { titre: 'Pourquoi la ponctuation compte', texte: 'La ponctuation aide le lecteur à comprendre : un point d\'interrogation montre qu\'on attend une réponse, des guillemets montrent que quelqu\'un parle. Sans elle, un texte devient très difficile à lire.' },
+    ],
+    questions: [
+      { q: 'Comment est-ce qu\'on reconnaît une phrase ?', r: 'elle a un sens, commence par une majuscule et se termine par un point', f: ['elle contient toujours au moins dix mots, dont plusieurs verbes', 'elle commence toujours par le mot « le » et finit par une virgule'], e: 'Majuscule, <strong>sens</strong>, point.' },
+      { q: 'À quoi sert une phrase interrogative ?', r: 'à poser une question', f: ['à donner un ordre', 'à raconter une histoire'], e: 'Elle se termine par un <strong>point d\'interrogation</strong>.' },
+      { q: 'Comment est-ce qu\'on rend une phrase négative ?', r: 'avec ne… pas, ou un autre mot de négation', f: ['en ajoutant un point d\'exclamation à la fin', 'en mettant le verbe au futur'], e: '<em>Je ne viens pas</em>.' },
+      { q: 'Comment est-ce qu\'on montre les paroles d\'un personnage ?', r: 'avec des guillemets, ou des tirets dans un dialogue', f: ['avec des parenthèses autour de tout le texte', 'en écrivant ses paroles en majuscules'], e: '« … » et — pour chaque réplique.' },
+      { q: 'Pourquoi est-ce que la ponctuation est importante ?', r: 'parce qu\'elle aide le lecteur à comprendre le texte', f: ['parce qu\'elle rend le texte plus long', 'parce qu\'elle remplace les mots difficiles'], e: 'Sans ponctuation, un texte est très <strong>difficile à lire</strong>.' },
+    ],
+  },
+  'cm-mots': {
+    titre: 'Ce qu\'il faut retenir : les mots, au CM1 et au CM2',
+    intro: 'Au CM, tu as appris à distinguer les mots <strong>variables</strong> et <strong>invariables</strong>, et à reconnaître les grandes <strong>fonctions</strong> : sujet, compléments, attribut, épithète, complément du nom. Tu as aussi maîtrisé tous les <strong>accords</strong>.',
+    parties: [
+      { titre: 'Mots variables et mots invariables', texte: 'Certains mots changent de forme selon le genre, le nombre ou la personne : ce sont les mots <strong>variables</strong> (nom, déterminant, adjectif, pronom, verbe). D\'autres ne changent jamais : les mots <strong>invariables</strong> (adverbes, prépositions, conjonctions). Attention : un même mot peut être déterminant ou pronom selon la phrase (<em>le chat</em> / <em>je le vois</em>).' },
+      { titre: 'Les fonctions dans la phrase', texte: 'Le <strong>sujet</strong> fait l\'action. Le <strong>complément du verbe</strong> (COD, COI) complète le verbe et ne peut pas être déplacé. Le <strong>complément de phrase</strong> (lieu, temps, manière) peut être déplacé ou supprimé. L\'<strong>attribut du sujet</strong> suit un verbe d\'état comme <em>être</em> ou <em>sembler</em>. Dans le groupe nominal, l\'<strong>épithète</strong> et le <strong>complément du nom</strong> précisent le nom.' },
+      { titre: 'Les accords', texte: 'Le verbe s\'accorde avec son sujet, même s\'il est éloigné. Dans le groupe nominal, tout s\'accorde avec le nom. L\'attribut s\'accorde avec le sujet (<em>elles sont contentes</em>), et le participe passé employé avec <em>être</em> aussi (<em>elles sont parties</em>).' },
+      { titre: 'Pourquoi analyser ?', texte: 'Savoir quel mot commande l\'accord, c\'est savoir écrire juste. Et comprendre les fonctions aide à construire des phrases plus riches, en ajoutant des compléments ou des expansions.' },
+    ],
+    questions: [
+      { q: 'Qu\'est-ce que tu as appris sur les mots, au CM ?', r: 'à distinguer mots variables et invariables, à reconnaître les fonctions et à faire tous les accords', f: ['à écrire tous les mots en lettres attachées, sans jamais lever le crayon de la feuille', 'à trouver et à réciter les mots les plus longs de toute la langue française'], e: 'Nature, <strong>fonction</strong>, <strong>accords</strong>.' },
+      { q: 'Qu\'est-ce qu\'un mot invariable ?', r: 'un mot qui ne change jamais de forme, comme un adverbe ou une préposition', f: ['un mot qui change toujours de forme au pluriel et au féminin', 'un mot qui n\'a aucun sens et qu\'on peut toujours supprimer'], e: '<em>Toujours, avec, mais</em> ne changent jamais.' },
+      { q: 'Comment est-ce qu\'on distingue un complément de phrase d\'un complément du verbe ?', r: 'le complément de phrase peut être déplacé ou supprimé, pas le complément du verbe', f: ['le complément de phrase est toujours plus long que le complément du verbe', 'le complément de phrase commence toujours par une majuscule'], e: 'Le complément de phrase est <strong>mobile</strong> et <strong>supprimable</strong>.' },
+      { q: 'Avec quoi est-ce que l\'attribut du sujet s\'accorde ?', r: 'avec le sujet', f: ['avec le verbe', 'avec le complément de phrase'], e: '<em>Elles sont contentes</em>.' },
+      { q: 'Pourquoi est-ce qu\'il faut savoir quel mot commande l\'accord ?', r: 'pour écrire juste, sans fautes d\'accord', f: ['pour savoir combien de mots compte la phrase', 'pour pouvoir supprimer les mots inutiles'], e: 'Le mot qui <strong>commande</strong> donne l\'accord.' },
+    ],
+  },
+  'cm-temps': {
+    titre: 'Ce qu\'il faut retenir : les temps et les modes, au CM1 et au CM2',
+    intro: 'Au CM, tu as appris de nouveaux temps : le <strong>passé simple</strong>, le <strong>plus-que-parfait</strong>, le <strong>conditionnel</strong> et l\'<strong>impératif</strong>. Surtout, tu as appris à choisir le bon temps pour raconter une histoire au passé.',
+    parties: [
+      { titre: 'Les temps de l\'indicatif', texte: 'Le présent, le futur et l\'imparfait se conjuguent seuls : ce sont des temps <strong>simples</strong>. Le passé composé et le plus-que-parfait se forment avec un auxiliaire : ce sont des temps <strong>composés</strong>. Le plus-que-parfait dit ce qui s\'était passé avant une autre action passée : <em>il avait plu, la route était mouillée</em>.' },
+      { titre: 'Imparfait ou passé simple ?', texte: 'Dans un récit au passé, l\'<strong>imparfait</strong> décrit le décor et ce qui dure (<em>la nuit tombait</em>), et le <strong>passé simple</strong> raconte les actions soudaines, qui font avancer l\'histoire (<em>soudain, un loup surgit</em>). Le passé simple s\'emploie surtout à l\'écrit, dans les contes et les romans.' },
+      { titre: 'Le conditionnel et l\'impératif', texte: 'Le <strong>conditionnel</strong> exprime ce qui pourrait arriver, ou une demande polie : <em>je voudrais un livre</em>. L\'<strong>impératif</strong> donne un ordre ou un conseil, sans sujet exprimé : <em>viens, écoutons, partez</em>. Ce sont des <strong>modes</strong>, comme l\'indicatif.' },
+      { titre: 'Choisir le temps, c\'est raconter', texte: 'Choisir entre imparfait et passé simple, c\'est décider ce qui est au premier plan de l\'histoire et ce qui reste au fond du décor. Les écrivains jouent avec ces temps pour créer le suspense.' },
+    ],
+    questions: [
+      { q: 'Qu\'est-ce que tu as surtout appris sur les temps, au CM ?', r: 'à choisir le bon temps pour raconter une histoire au passé', f: ['à conjuguer tous les verbes uniquement au présent', 'à éviter le passé dans tous les textes'], e: 'Imparfait et <strong>passé simple</strong> : les temps du récit.' },
+      { q: 'Quelle est la différence entre l\'imparfait et le passé simple dans un récit ?', r: 'l\'imparfait décrit le décor qui dure ; le passé simple raconte les actions soudaines', f: ['l\'imparfait raconte l\'avenir ; le passé simple raconte le présent', 'il n\'y en a aucune : on peut toujours employer l\'un pour l\'autre'], e: '<em>La nuit tombait. Soudain, un loup surgit.</em>' },
+      { q: 'Que dit le plus-que-parfait ?', r: 'ce qui s\'était passé avant une autre action passée', f: ['ce qui se passera après demain', 'ce qui se passe exactement en ce moment'], e: '<em>Il avait plu, la route était mouillée.</em>' },
+      { q: 'À quoi sert le conditionnel ?', r: 'à dire ce qui pourrait arriver, ou à faire une demande polie', f: ['à donner un ordre, sans sujet exprimé', 'à raconter une action terminée dans le passé'], e: '<em>Je voudrais un livre.</em>' },
+      { q: 'Qu\'est-ce qui caractérise l\'impératif ?', r: 'il donne un ordre ou un conseil, sans sujet exprimé', f: ['il décrit toujours le décor d\'une histoire', 'il ne s\'emploie qu\'avec le pronom « je »'], e: '<em>Viens ! Écoutons ! Partez !</em>' },
+    ],
+  },
+  'cm-phrase': {
+    titre: 'Ce qu\'il faut retenir : la phrase, au CM1 et au CM2',
+    intro: 'Au CM, tu as approfondi les types et les formes de phrases, et tu as découvert la <strong>phrase complexe</strong>, faite de plusieurs propositions. Tu as aussi appris à rapporter les paroles d\'un personnage de deux façons.',
+    parties: [
+      { titre: 'Phrase verbale ou nominale', texte: 'Une phrase <strong>verbale</strong> est construite autour d\'un verbe conjugué. Une phrase <strong>nominale</strong> n\'en a pas : <em>Quelle belle journée !</em> Elle est fréquente dans les titres et les panneaux.' },
+      { titre: 'Types et formes', texte: 'Une phrase est déclarative, interrogative ou impérative ; elle peut être affirmative ou négative, et exclamative. La négation utilise <em>ne… pas</em>, mais aussi <em>ne… jamais</em>, <em>ne… plus</em>, <em>ne… rien</em>, <em>ne… personne</em>. On pose une question avec l\'intonation, avec <em>est-ce que</em>, ou en inversant le sujet.' },
+      { titre: 'La phrase complexe', texte: 'Une phrase <strong>simple</strong> a un seul verbe conjugué ; une phrase <strong>complexe</strong> en a plusieurs : elle a autant de <strong>propositions</strong>. Les propositions peuvent être <strong>juxtaposées</strong>, séparées par une virgule ou un point-virgule, ou <strong>coordonnées</strong> par une conjonction comme <em>mais, ou, et, donc, or, ni, car</em>.' },
+      { titre: 'Discours direct et discours indirect', texte: 'Au <strong>discours direct</strong>, on rapporte les paroles telles quelles, entre guillemets : <em>Il dit : « Je viens. »</em> Au <strong>discours indirect</strong>, on les intègre à la phrase : <em>Il dit qu\'il vient.</em> Les pronoms et parfois les temps changent.' },
+    ],
+    questions: [
+      { q: 'Qu\'est-ce que tu as découvert sur la phrase, au CM ?', r: 'la phrase complexe, faite de plusieurs propositions, et deux façons de rapporter des paroles', f: ['que toutes les phrases doivent avoir exactement le même nombre de mots et de virgules', 'que la ponctuation ne sert plus à rien dans une phrase complexe, très longue'], e: 'Propositions et <strong>discours rapporté</strong>.' },
+      { q: 'Qu\'est-ce qu\'une phrase nominale ?', r: 'une phrase sans verbe conjugué', f: ['une phrase qui contient beaucoup de noms propres', 'une phrase qui pose toujours une question'], e: '<em>Quelle belle journée !</em>' },
+      { q: 'Comment est-ce qu\'on compte les propositions d\'une phrase ?', r: 'on compte les verbes conjugués : un verbe, une proposition', f: ['on compte les virgules de la phrase', 'on compte les mots qui commencent par une majuscule'], e: 'Autant de <strong>verbes conjugués</strong> que de propositions.' },
+      { q: 'Qu\'est-ce que des propositions coordonnées ?', r: 'des propositions reliées par une conjonction comme mais, et, car', f: ['des propositions séparées seulement par une virgule', 'des propositions placées dans deux phrases différentes'], e: '<em>Il pleut, mais je sors.</em>' },
+      { q: 'Quelle est la différence entre discours direct et discours indirect ?', r: 'le direct cite les paroles entre guillemets ; l\'indirect les intègre à la phrase', f: ['le direct est toujours au futur ; l\'indirect toujours au passé', 'le direct s\'écrit en majuscules ; l\'indirect en minuscules'], e: '<em>Il dit : « Je viens. »</em> / <em>Il dit qu\'il vient.</em>' },
+    ],
+  },
+  '65-mots': {
+    titre: 'Ce qu\'il faut retenir : les mots, en 6e et 5e',
+    intro: 'En 6e et 5e, tu as appris à reconnaître <strong>toutes les natures de mots</strong> et <strong>toutes les fonctions</strong> de la phrase, et à régler les accords les plus difficiles. C\'est la boîte à outils de toute la grammaire du collège.',
+    parties: [
+      { titre: 'Les natures de mots', texte: 'On distingue neuf natures : le nom, le déterminant, l\'adjectif, le pronom, le verbe, qui sont variables ; l\'adverbe, la préposition, la conjonction et l\'interjection, qui sont invariables. Les <strong>pronoms</strong> sont nombreux : personnels, possessifs, démonstratifs, relatifs, interrogatifs, indéfinis. Les déterminants aussi : articles, possessifs, démonstratifs, indéfinis, numéraux.' },
+      { titre: 'Les fonctions dans la phrase', texte: 'Autour du verbe : le <strong>sujet</strong>, le <strong>COD</strong> (sans préposition), le <strong>COI</strong> (avec préposition), l\'<strong>attribut du sujet</strong> après un verbe d\'état. Les <strong>compléments circonstanciels</strong> indiquent le lieu, le temps, la manière, la cause, le but ; ils sont mobiles. Autour du nom : l\'<strong>épithète</strong>, le <strong>complément du nom</strong> et l\'<strong>apposition</strong>, séparée par une virgule.' },
+      { titre: 'Les accords difficiles', texte: 'Le verbe s\'accorde avec un sujet inversé, éloigné, ou formé de plusieurs noms. L\'adjectif qui qualifie un masculin et un féminin se met au masculin pluriel. Le participe passé avec <em>avoir</em> s\'accorde avec le COD seulement s\'il est placé avant : <em>les lettres que j\'ai écrites</em>.' },
+      { titre: 'Une boîte à outils', texte: 'Ces notions servent à tout : à comprendre une phrase difficile, à écrire sans faute, à enrichir un texte. Les grammairiens ne sont pas toujours d\'accord sur les étiquettes, et elles ont changé au fil du temps ; mais l\'essentiel reste de comprendre comment la phrase fonctionne.' },
+    ],
+    questions: [
+      { q: 'Que représentent les natures et les fonctions, selon le bilan ?', r: 'la boîte à outils de toute la grammaire du collège', f: ['une liste de mots à oublier après la 6e', 'un jeu de devinettes sans lien avec l\'écriture'], e: 'Elles servent à <strong>comprendre</strong> et à <strong>écrire</strong>.' },
+      { q: 'Quelle est la différence entre un COD et un COI ?', r: 'le COD se construit sans préposition, le COI avec une préposition', f: ['le COD est toujours un nom propre, le COI un nom commun', 'le COD se place toujours avant le verbe, le COI toujours après'], e: '<em>Il lit un livre</em> / <em>il parle à son ami</em>.' },
+      { q: 'Qu\'est-ce qui distingue l\'apposition de l\'épithète ?', r: 'l\'apposition est séparée du nom par une virgule', f: ['l\'apposition est toujours un verbe conjugué', 'l\'apposition se place toujours en fin de phrase'], e: '<em>Paris, capitale de la France, …</em>' },
+      { q: 'Quand est-ce que le participe passé avec avoir s\'accorde ?', r: 'avec le COD, seulement s\'il est placé avant le verbe', f: ['avec le sujet du verbe, dans tous les cas', 'jamais, quelle que soit la phrase'], e: '<em>Les lettres que j\'ai écrites</em>.' },
+      { q: 'Est-ce que les grammairiens sont toujours d\'accord sur les étiquettes ?', r: 'non, et elles ont changé au fil du temps ; l\'essentiel est de comprendre la phrase', f: ['oui, et ces étiquettes n\'ont jamais changé depuis l\'Antiquité grecque et latine', 'non, et c\'est bien la preuve que la grammaire ne sert à rien du tout'], e: 'Comprendre compte plus que l\'<strong>étiquette</strong>.' },
+    ],
+  },
+  '65-temps': {
+    titre: 'Ce qu\'il faut retenir : les temps et les modes, en 6e et 5e',
+    intro: 'En 6e et 5e, tu as complété la conjugaison : le <strong>passé simple</strong> à toutes les personnes, les <strong>temps composés</strong>, le <strong>subjonctif</strong>, le <strong>conditionnel</strong>, et les sept modes du verbe. Tu as aussi appris à quoi servent les temps dans un récit.',
+    parties: [
+      { titre: 'Temps simples et temps composés', texte: 'À chaque temps simple de l\'indicatif correspond un temps composé, formé avec l\'auxiliaire au temps simple : présent et passé composé, imparfait et plus-que-parfait, passé simple et passé antérieur, futur et futur antérieur. Le temps composé exprime une action <strong>accomplie</strong>, antérieure à l\'autre.' },
+      { titre: 'Les sept modes', texte: 'Il y a des modes <strong>personnels</strong>, qui se conjuguent : l\'indicatif, le subjonctif, le conditionnel, l\'impératif. Et des modes <strong>impersonnels</strong> : l\'infinitif, le participe et le gérondif. Le <strong>subjonctif</strong> exprime ce qui est souhaité, craint ou possible, souvent après <em>que</em> : <em>il faut que tu viennes</em>.' },
+      { titre: 'Les valeurs du présent', texte: 'Le présent ne dit pas seulement ce qui se passe maintenant : il peut exprimer une vérité générale (<em>la Terre tourne</em>), une habitude, un futur proche, ou rendre un récit plus vivant : c\'est le présent de narration.' },
+      { titre: 'Premier plan et arrière-plan', texte: 'Dans un récit au passé, les actions du <strong>premier plan</strong> sont au passé simple, et le décor de l\'<strong>arrière-plan</strong> à l\'imparfait. Transposer un récit, c\'est changer tous les verbes de temps en gardant ces rôles.' },
+    ],
+    questions: [
+      { q: 'Qu\'est-ce que tu as appris sur la conjugaison, en 6e et 5e ?', r: 'les temps composés, le subjonctif, les sept modes, et le rôle des temps dans un récit', f: ['seulement le présent de l\'indicatif, pour tous les verbes des trois groupes', 'qu\'il ne faut plus jamais employer le passé simple, jugé trop ancien et trop difficile'], e: 'Une conjugaison <strong>complète</strong>.' },
+      { q: 'Qu\'exprime un temps composé ?', r: 'une action accomplie, antérieure à une autre', f: ['une action qui n\'a jamais eu lieu', 'une action qui se répète chaque jour'], e: '<em>Quand il aura fini, il sortira.</em>' },
+      { q: 'Quand est-ce qu\'on emploie le subjonctif ?', r: 'pour ce qui est souhaité, craint ou possible, souvent après que', f: ['pour raconter les actions principales d\'un récit', 'pour donner un ordre, sans sujet exprimé'], e: '<em>Il faut que tu viennes.</em>' },
+      { q: 'Est-ce que le présent dit toujours ce qui se passe maintenant ?', r: 'non : il peut exprimer une vérité générale, une habitude ou rendre un récit vivant', f: ['oui : il ne s\'emploie jamais pour exprimer autre chose que le moment présent', 'non : il exprime toujours le passé lointain, comme l\'Antiquité'], e: '<em>La Terre tourne</em> : vérité générale.' },
+      { q: 'Dans un récit au passé, à quoi sert l\'imparfait ?', r: 'à décrire le décor, l\'arrière-plan', f: ['à raconter les actions soudaines du premier plan', 'à donner des ordres aux personnages'], e: 'L\'<strong>arrière-plan</strong> est à l\'imparfait.' },
+    ],
+  },
+  '65-phrase': {
+    titre: 'Ce qu\'il faut retenir : la phrase, en 6e et 5e',
+    intro: 'En 6e et 5e, tu as appris à analyser la <strong>phrase complexe</strong> : compter ses propositions, dire comment elles sont reliées, reconnaître les subordonnées. Tu as aussi affiné les types de phrases et le discours rapporté.',
+    parties: [
+      { titre: 'Types, formes et questions', texte: 'La négation peut être <strong>totale</strong> (<em>je ne viens pas</em>) ou <strong>partielle</strong> (<em>je ne vois personne</em>). L\'interrogation peut être <strong>totale</strong>, quand on répond par oui ou non, ou <strong>partielle</strong>, quand elle porte sur un élément (<em>où vas-tu ?</em>). À l\'écrit soutenu, on pose la question en inversant le sujet ; à l\'oral, on préfère souvent <em>est-ce que</em>.' },
+      { titre: 'Propositions indépendantes, principales et subordonnées', texte: 'Une proposition <strong>indépendante</strong> se suffit à elle-même. Une proposition <strong>subordonnée</strong> dépend d\'une <strong>principale</strong> et est introduite par un mot subordonnant. La subordonnée <strong>relative</strong> commence par un pronom relatif (<em>qui, que, dont, où</em>) et complète un nom ; la subordonnée <strong>conjonctive</strong> commence par une conjonction (<em>que, quand, parce que</em>).' },
+      { titre: 'Les mots de liaison', texte: 'Les conjonctions et les adverbes de liaison (<em>donc, pourtant, ensuite, en effet</em>) expriment le lien logique entre les idées : addition, opposition, cause, conséquence. Ils rendent un texte clair.' },
+      { titre: 'Rapporter des paroles', texte: 'Passer du discours direct au discours indirect demande de changer les pronoms, parfois les temps et les mots de temps : <em>Il dit : « Je partirai demain. »</em> devient <em>Il dit qu\'il partira le lendemain</em>, si l\'on raconte au passé.' },
+    ],
+    questions: [
+      { q: 'Qu\'est-ce que tu as appris à faire avec la phrase complexe ?', r: 'compter ses propositions, dire comment elles sont reliées et reconnaître les subordonnées', f: ['la transformer toujours en plusieurs phrases simples, sans exception, pour la rendre plus claire', 'supprimer toutes ses propositions sauf la première, qui est la seule importante'], e: 'L\'<strong>analyse</strong> de la phrase complexe.' },
+      { q: 'Quelle est la différence entre interrogation totale et partielle ?', r: 'on répond à la totale par oui ou non ; la partielle porte sur un élément', f: ['la totale a toujours un point d\'exclamation ; la partielle n\'en a pas', 'la totale est au passé ; la partielle est au futur'], e: '« Viens-tu ? » / « Où vas-tu ? »' },
+      { q: 'Qu\'est-ce qu\'une proposition subordonnée ?', r: 'une proposition qui dépend d\'une principale, introduite par un mot subordonnant', f: ['une proposition qui se suffit toujours à elle-même, sans aucune autre', 'une proposition sans aucun verbe conjugué, comme une phrase nominale'], e: 'Elle <strong>dépend</strong> de la principale.' },
+      { q: 'À quoi servent les mots de liaison ?', r: 'à exprimer le lien logique entre les idées', f: ['à remplacer les verbes conjugués', 'à marquer la fin d\'un paragraphe'], e: 'Opposition, cause, <strong>conséquence</strong>…' },
+      { q: 'Qu\'est-ce qui change quand on passe au discours indirect ?', r: 'les pronoms, et parfois les temps et les mots de temps', f: ['seulement la ponctuation, sans rien d\'autre', 'rien : on garde exactement les mêmes mots'], e: '<em>Je partirai demain</em> → <em>il partira le lendemain</em>.' },
+    ],
+  },
+  '43-mots': {
+    titre: 'Ce qu\'il faut retenir : les mots, en 4e et 3e',
+    intro: 'En 4e et 3e, la grammaire des mots devient un outil d\'<strong>interprétation</strong>. On ne se contente plus de nommer la nature et la fonction : on se demande <strong>pourquoi</strong> l\'auteur a choisi tel mot, telle expansion, telle tournure.',
+    parties: [
+      { titre: 'Nature et fonction, dans tous les cas', texte: 'Un même mot peut changer de nature : <em>le pouvoir</em> (nom) et <em>pouvoir</em> (verbe), <em>tout</em> adjectif, pronom ou adverbe. Le pronom relatif a lui-même une fonction dans la subordonnée : <em>le livre que je lis</em> (COD). Dans le tableau des fonctions, chaque groupe trouve sa place : sujet, compléments essentiels ou circonstanciels, attribut, expansions du nom.' },
+      { titre: 'Les expansions du nom et les compléments circonstanciels', texte: 'Les <strong>expansions du nom</strong> (épithète, complément du nom, apposition, subordonnée relative) précisent, décrivent ou caractérisent. Les <strong>compléments circonstanciels</strong> ont un sens : temps, lieu, cause, conséquence, but, opposition, condition. Les choisir, c\'est orienter la lecture.' },
+      { titre: 'Le regard de l\'auteur', texte: 'Les mots <strong>mélioratifs</strong> présentent quelqu\'un ou quelque chose de façon positive, les mots <strong>péjoratifs</strong> de façon négative. La <strong>nominalisation</strong> transforme un verbe en nom (<em>arriver</em> → <em>l\'arrivée</em>) : elle rend un texte plus concis, comme dans les titres de presse. Ces choix révèlent le point de vue de celui qui écrit.' },
+      { titre: 'Les accords et homophones difficiles', texte: 'Le participe passé des verbes pronominaux s\'accorde selon la fonction du pronom réfléchi : <em>elles se sont lavées</em>, mais <em>elles se sont lavé les mains</em>. Les homophones grammaticaux se distinguent par leur nature : on les remplace pour vérifier.' },
+    ],
+    questions: [
+      { q: 'Que devient la grammaire des mots en 4e et 3e ?', r: 'un outil d\'interprétation : on se demande pourquoi l\'auteur a choisi tel mot', f: ['une simple liste d\'étiquettes à coller, sans réfléchir au sens', 'une matière qu\'on abandonne pour ne faire que de l\'orthographe'], e: 'Nommer, puis se demander <strong>pourquoi</strong>.' },
+      { q: 'Qu\'est-ce que montrent les mots mélioratifs et péjoratifs ?', r: 'le regard positif ou négatif de celui qui écrit', f: ['l\'âge exact de l\'auteur du texte', 'le nombre de personnages du récit'], e: 'Ils révèlent un <strong>point de vue</strong>.' },
+      { q: 'À quoi sert la nominalisation ?', r: 'à rendre un texte plus concis, comme dans les titres de presse', f: ['à transformer tous les noms en verbes conjugués', 'à allonger les phrases pour les rendre plus belles'], e: '<em>arriver</em> → <em>l\'arrivée</em>.' },
+      { q: 'Est-ce qu\'un même mot peut changer de nature ?', r: 'oui : le pouvoir est un nom, pouvoir est un verbe', f: ['non : un mot garde toujours la même nature', 'oui, mais seulement les noms propres'], e: 'La nature dépend de l\'<strong>emploi</strong>.' },
+      { q: 'Pourquoi est-ce qu\'on se demande pourquoi l\'auteur a choisi une expansion ou un complément ?', r: 'parce que ces choix orientent la lecture et révèlent un point de vue', f: ['parce que les auteurs choisissent toujours leurs mots au hasard', 'parce qu\'il faut toujours supprimer les expansions d\'un texte'], e: 'Choisir, c\'est <strong>orienter</strong> la lecture.' },
+    ],
+  },
+  '43-temps': {
+    titre: 'Ce qu\'il faut retenir : les temps et les modes, en 4e et 3e',
+    intro: 'En 4e et 3e, tu as appris que chaque temps et chaque mode a des <strong>valeurs</strong>, et qu\'un texte s\'organise selon un <strong>système</strong> : celui du présent ou celui du passé. Choisir un temps, c\'est faire un choix de sens.',
+    parties: [
+      { titre: 'Les valeurs des temps du passé', texte: 'L\'<strong>imparfait</strong> peut exprimer la description, l\'habitude, l\'action en cours. Le <strong>passé simple</strong> présente une action ponctuelle, coupée du présent, dans un récit écrit. Le <strong>passé composé</strong> présente une action passée qui a encore un lien avec le présent : c\'est le temps du récit oral et du témoignage.' },
+      { titre: 'Le conditionnel, le subjonctif et l\'hypothèse', texte: 'Le <strong>conditionnel</strong> peut être un futur dans le passé, une demande polie, ou l\'expression d\'une hypothèse. Le <strong>système hypothétique</strong> associe les temps : <em>si j\'avais le temps, je viendrais</em>. Le <strong>subjonctif</strong> exprime le souhait, la crainte, la volonté, le doute.' },
+      { titre: 'La modalisation', texte: 'Un auteur peut présenter un fait comme <strong>certain</strong>, <strong>probable</strong>, <strong>possible</strong> ou <strong>hypothétique</strong>, grâce aux modes, aux verbes comme <em>sembler</em> ou <em>devoir</em>, et aux adverbes. Repérer la modalisation, c\'est mesurer le degré de certitude d\'un texte : un journaliste prudent écrit « le suspect aurait fui » quand rien n\'est prouvé.' },
+      { titre: 'Système du présent et système du passé', texte: 'Un texte au <strong>système du présent</strong> s\'organise autour du présent, avec le passé composé et le futur. Un texte au <strong>système du passé</strong> s\'organise autour du passé simple et de l\'imparfait, avec le plus-que-parfait et le conditionnel. Transposer un texte, c\'est faire passer tous ses verbes d\'un système à l\'autre.' },
+    ],
+    questions: [
+      { q: 'Qu\'est-ce que le bilan t\'apprend sur le choix d\'un temps ?', r: 'que choisir un temps, c\'est faire un choix de sens', f: ['que tous les temps veulent dire exactement la même chose', 'que le temps se choisit au hasard, selon la longueur du verbe'], e: 'Chaque temps a ses <strong>valeurs</strong>.' },
+      { q: 'Quelle est la différence de valeur entre le passé simple et le passé composé ?', r: 'le passé simple coupe l\'action du présent ; le passé composé garde un lien avec le présent', f: ['le passé simple exprime le futur ; le passé composé exprime le présent', 'il n\'y en a aucune : ils s\'emploient toujours l\'un pour l\'autre'], e: 'Récit écrit ou <strong>témoignage</strong>.' },
+      { q: 'Qu\'est-ce que la modalisation ?', r: 'la façon de présenter un fait comme certain, probable, possible ou hypothétique', f: ['la façon d\'écrire tout un texte uniquement au présent de l\'indicatif', 'la façon de supprimer tous les adjectifs et les adverbes d\'un texte'], e: '« Le suspect <strong>aurait</strong> fui. »' },
+      { q: 'Comment est-ce que se construit le système hypothétique ?', r: 'en associant les temps : si j\'avais le temps, je viendrais', f: ['en mettant tous les verbes au passé simple', 'en supprimant le mot si de la phrase'], e: '<em>Si</em> + imparfait → <strong>conditionnel</strong>.' },
+      { q: 'Qu\'est-ce que transposer un texte ?', r: 'faire passer tous ses verbes du système du présent à celui du passé, ou l\'inverse', f: ['traduire un texte d\'une langue étrangère vers le français, mot à mot', 'recopier un texte sans rien y changer, en soignant seulement l\'écriture'], e: 'On change de <strong>système</strong>.' },
+    ],
+  },
+  '43-phrase': {
+    titre: 'Ce qu\'il faut retenir : la phrase, en 4e et 3e',
+    intro: 'En 4e et 3e, tu as appris que la construction d\'une phrase est un <strong>choix</strong> : mettre en valeur l\'agent ou la victime, effacer le responsable, rapporter des paroles de telle façon, relier des idées. À chaque fois, on se demande <strong>pourquoi</strong>.',
+    parties: [
+      { titre: 'Forme active et forme passive', texte: 'À la forme <strong>active</strong>, le sujet fait l\'action : <em>le chat mange la souris</em>. À la forme <strong>passive</strong>, il la subit : <em>la souris est mangée par le chat</em>. Le passif permet de mettre en valeur celui qui subit, ou d\'effacer l\'agent : <em>des erreurs ont été commises</em>, sans dire par qui.' },
+      { titre: 'Tournures impersonnelles', texte: 'Certains verbes sont toujours impersonnels (<em>il pleut, il faut</em>). D\'autres peuvent prendre une <strong>tournure impersonnelle</strong> : <em>il est arrivé un accident</em>. Comme le passif, elle permet de mettre en avant l\'événement plutôt que celui qui agit.' },
+      { titre: 'Le discours rapporté', texte: 'Le discours <strong>direct</strong> cite, le discours <strong>indirect</strong> intègre, et le discours <strong>indirect libre</strong> mêle la voix du personnage à celle du narrateur, sans guillemets ni verbe de parole. Au passé, le discours indirect obéit à la concordance des temps.' },
+      { titre: 'Exprimer les rapports logiques', texte: 'Les subordonnées circonstancielles expriment le temps, la cause, la conséquence, le but, l\'opposition, la condition. Mais on peut exprimer un même rapport logique de quatre façons : une conjonction de subordination, une conjonction de coordination, un adverbe, ou une préposition suivie d\'un nom. Varier ces moyens rend une argumentation plus claire et plus convaincante.' },
+    ],
+    questions: [
+      { q: 'Que t\'apprend le bilan sur la construction des phrases ?', r: 'qu\'elle est un choix, et qu\'on se demande toujours pourquoi l\'auteur l\'a fait', f: ['qu\'elle est toujours la même, quel que soit le texte ou l\'auteur', 'qu\'elle ne change jamais le sens de ce qu\'on dit, quoi qu\'on fasse'], e: 'Construire une phrase, c\'est <strong>choisir</strong>.' },
+      { q: 'Pourquoi est-ce qu\'on emploie parfois la forme passive ?', r: 'pour mettre en valeur celui qui subit, ou effacer celui qui agit', f: ['pour raconter une histoire au futur, sans aucun complément', 'pour poser une question sans point d\'interrogation'], e: '« Des erreurs <strong>ont été commises</strong>. »' },
+      { q: 'Qu\'est-ce que le discours indirect libre ?', r: 'la voix du personnage mêlée à celle du narrateur, sans guillemets ni verbe de parole', f: ['des paroles toujours placées entre guillemets et suivies d\'un tiret', 'un dialogue entre deux narrateurs qui ne parlent jamais aux personnages'], e: 'Il <strong>mêle</strong> deux voix.' },
+      { q: 'De combien de façons est-ce qu\'on peut exprimer un même rapport logique ?', r: 'de quatre façons : subordination, coordination, adverbe, préposition', f: ['d\'une seule façon, avec une conjonction de subordination', 'de dix façons différentes, toutes avec des verbes'], e: '<em>Parce qu\'il pleut</em>, <em>car il pleut</em>, <em>en effet</em>, <em>à cause de la pluie</em>.' },
+      { q: 'Pourquoi est-ce qu\'il est utile de varier les moyens d\'exprimer la logique ?', r: 'pour rendre une argumentation plus claire et plus convaincante', f: ['pour allonger un texte sans rien ajouter au sens', 'pour éviter d\'avoir à relier les idées entre elles'], e: 'Une argumentation <strong>claire</strong> convainc mieux.' },
+    ],
+  },
+};
+
+(function bilansGram() {
+  Object.keys(PARCOURS).forEach((partie) => {
+    const L = PARCOURS[partie];
+    CLASSES.forEach((C) => {
+      const cle = `${C.id}-${partie}`, B = BILANS[cle]; if (!B) return;
+      L.push({ jeu: `${C.id}-texte-${partie}`, bilanTexte: cle, titre: 'Ce qu\'il faut retenir cette année', classes: [C.id] });
+      L.push({ jeu: `${C.id}-bilanquiz-${partie}`, bilanQuiz: cle, titre: 'Le sens global : des questions sur le bilan', classes: [C.id] });
+    });
+  });
+})();
+function bilanQuizOuvre(cle) {
+  const B = BILANS[cle]; if (!B) return;
+  diapoQuiz({ nom: 'Quiz 1 : le sens global du bilan', estBilan: cle, questions: B.questions });
+}
+/* à la fin du quiz 1 : « Relire le bilan » plutôt que « Revoir le diaporama » */
+const bilanDiapoQuizFin0 = diapoQuizFin;
+diapoQuizFin = function () {
+  const sav = diapoQ.sav;
+  bilanDiapoQuizFin0.apply(this, arguments);
+  if (!sav || !sav.estBilan) return;
+  const b = $('dq-corps').querySelector('[data-a="revoir"]'); if (!b) return;
+  const nb = b.cloneNode(true); nb.textContent = '📖 Relire le bilan'; b.replaceWith(nb);
+  nb.addEventListener('click', () => { $('diapo-quiz').classList.add('hidden'); const partie = sav.estBilan.split('-').slice(1).join('-'); ouvreBilanTexte({ bilanTexte: sav.estBilan, classes: [sav.estBilan.split('-')[0]] }, partie); });
+};
+
+/* le portail : Exercices, Révisions, Bilan, Quiz 1, Quiz 2 */
+function dessinePortailBilan() {
+  const C = CLASSES.find((c) => c.id === classeAccueil);
+  $('home-classes').innerHTML = CLASSES.map((c) => `<button type="button" class="classe-onglet${c.id === classeAccueil ? ' on' : ''}" data-classe="${c.id}" role="tab" aria-selected="${c.id === classeAccueil}">${c.nom}</button>`).join('');
+  $('home-classes-note').textContent = `Exercices pour le ${C.cycle}. Les autres onglets restent ouverts : tu peux aller voir plus facile ou plus difficile.`;
+  Object.keys(PARCOURS).forEach((partie) => {
+    const L0 = PARCOURS[partie].map((e, k) => ({ e, k })).filter(({ e }) => e.classes.includes(classeAccueil));
+    const ex = ({ e }) => !e.bilan && !e.bilanTexte && !e.bilanQuiz;
+    const L = [...L0.filter(ex), ...L0.filter(({ e }) => e.bilan && !e.cours), ...L0.filter(({ e }) => e.bilanTexte), ...L0.filter(({ e }) => e.bilanQuiz), ...L0.filter(({ e }) => e.bilan && e.cours)];
+    const nEx = L.filter((x) => ex(x) && !x.e.savant).length, avecBilan = L.some(({ e }) => e.bilanTexte);
+    const premierRev = L.findIndex(({ e }) => e.bilan && !e.cours), premierBilan = avecBilan ? L.findIndex(({ e }) => e.bilanTexte) : L.findIndex(({ e }) => e.cours);
+    const titreEx = `<p class="home-etape"><strong>Apprendre pas à pas</strong> : ${nEx >= 10 ? 'dix exercices' : 'des exercices'}, une notion à la fois, avec quatre textes de plus en plus longs.</p>`;
+    const titreRev = '<p class="home-etape"><strong>Réviser</strong> : la révision 1 vérifie qu\'on <strong>reconnaît</strong> tout ce qu\'on a étudié ; la révision 2, qu\'on sait l\'<strong>utiliser</strong> à bon escient. Douze textes chacun, du plus court au plus long.</p>';
+    const titreBilan = avecBilan
+      ? '<p class="home-etape"><strong>Faire le bilan de l\'année</strong> : un texte qui dit ce que tu as travaillé et ce qu\'il faut retenir, puis deux quiz : sur le bilan, puis sur le cours, à savoir par cœur.</p>'
+      : '<p class="home-etape"><strong>Retenir le cours</strong> : les questions de cours à savoir par cœur.</p>';
+    let n = 0, nr = 0;
+    document.querySelector(`[data-liste="${partie}"]`).innerHTML = (nEx ? titreEx : '') + L.map(({ e, k }, idx) => {
+      const avant = (idx === premierRev ? titreRev : '') + (idx === premierBilan ? titreBilan : '');
+      if (e.savant) return avant + diapoCaseAccueil(e, partie, k);
+      const nom = e.bilanTexte ? 'Bilan' : e.bilanQuiz ? 'Quiz 1' : e.cours ? (avecBilan ? 'Quiz 2' : 'Bilan de cours') : e.bilan ? `Révision ${++nr}` : `Exercice ${++n}`;
+      const cl = e.bilanTexte ? ' bilan bilan-lire' : e.bilanQuiz || e.cours ? ' bilan quiz' : e.bilan ? ' bilan' : '';
+      return avant + (e.avenir
+        ? `<button type="button" class="home-mode-button avenir" disabled><span class="label"><strong>${nom}</strong><br>${e.titre}</span><span class="desc">bientôt</span></button>`
+        : `<button type="button" class="home-mode-button${cl}" data-partie-ex="${partie}" data-k="${k}" data-nom="${nom}"><span class="label"><strong>${nom}</strong><br>${e.titre}</span></button>`);
+    }).join('') || '<p class="sous">Pas encore d\'exercice à ce niveau.</p>';
+  });
+  document.querySelectorAll('[data-classe]').forEach((b) => b.addEventListener('click', () => {
+    classeAccueil = b.dataset.classe;
+    try { localStorage.setItem('mnemogram-classe', classeAccueil); } catch (e) {}
+    dessinePortail();
+  }));
+  document.querySelectorAll('[data-partie-ex]').forEach((b) => b.addEventListener('click', () => {
+    const p = b.dataset.partieEx, e = PARCOURS[p][Number(b.dataset.k)];
+    if (e.savant) { diapoOuvreQuestions(e, p); return; }
+    if (e.bilanTexte) { ouvreBilanTexte(e, p); return; }
+    if (e.bilanQuiz) { bilanQuizOuvre(e.bilanQuiz); return; }
+    const C = CLASSES.find((c) => c.id === classeAccueil);
+    exerciceChoisi = { ...e, partie: p, titreComplet: `${C.nom} · ${PARTIES_NOM[p]} · ${b.dataset.nom.toLowerCase()} : ${e.titre}` };
+    openGame(e.jeu);
+  }));
+  document.querySelectorAll('[data-savant-voir]').forEach((b) => b.addEventListener('click', () => {
+    const p = b.dataset.savantVoir, e = PARCOURS[p][Number(b.dataset.k)];
+    diapoLance(diapoSavant(e.savant), { depuis: 'parcours' });
+  }));
+}
+dessinePortail = function () { dessinePortailBilan.apply(this, arguments); try { portailMarque(); } catch (e) {} };
+function bilanTexteBrut(B) {
+  return [B.titre, B.intro, ...B.parties.map((p) => `${p.titre}. ${p.texte}`), B.culture || ''].join(' ').replace(/<[^>]+>/g, '');
+}
+function ouvreBilanTexte(e, partie) {
+  const B = BILANS[e.bilanTexte]; if (!B) return;
+  let o = $('bilan-texte');
+  if (!o) {
+    document.body.insertAdjacentHTML('beforeend', '<div id="bilan-texte" class="bilan-texte hidden" role="dialog" aria-modal="true"><div class="bt-carte"><div class="bt-tete"><button type="button" class="bt-ecoute">🔊 Écouter</button><button type="button" class="bt-x" aria-label="Fermer">✕</button></div><div class="bt-corps"></div><div class="bt-pied"></div></div></div>');
+    o = $('bilan-texte');
+    o.querySelector('.bt-x').addEventListener('click', fermeBilanTexte);
+    o.addEventListener('click', (ev) => { if (ev.target === o) fermeBilanTexte(); });
+  }
+  o.querySelector('.bt-corps').innerHTML = `<h2>${B.titre}</h2><p class="bt-intro">${B.intro}</p>`
+    + B.parties.map((p, i) => `<h3>${i + 1}. ${p.titre}</h3><p>${p.texte}</p>`).join('')
+    + (B.culture ? `<h3>Pour aller plus loin</h3><p>${B.culture}</p>` : '');
+  const q1 = PARCOURS[partie].findIndex((x) => x.bilanQuiz && x.classes.some((c) => e.classes.includes(c)));
+  o.querySelector('.bt-pied').innerHTML = q1 >= 0 ? '<button type="button" class="primary-button bt-quiz">Vérifie que tu as compris : Quiz 1 →</button>' : '';
+  o.querySelector('.bt-quiz')?.addEventListener('click', () => {
+    fermeBilanTexte();
+    const b = document.querySelector(`[data-partie-ex="${partie}"][data-k="${q1}"]`);
+    if (b) b.click(); else { const q = PARCOURS[partie][q1]; if (q && q.bilanQuiz) bilanQuizOuvre(q.bilanQuiz); }
+  });
+  const ecoute = o.querySelector('.bt-ecoute');
+  ecoute.onclick = () => {
+    if ('speechSynthesis' in window && speechSynthesis.speaking) { speechSynthesis.cancel(); ecoute.textContent = '🔊 Écouter'; return; }
+    ecoute.textContent = '⏹ Arrêter';
+    try { speak(bilanTexteBrut(B), 'femme', 'phrase'); } catch (x) {}
+  };
+  ecoute.textContent = '🔊 Écouter';
+  o.classList.remove('hidden');
+  o.querySelector('.bt-carte').scrollTop = 0;
+}
+function fermeBilanTexte() {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  $('bilan-texte')?.classList.add('hidden');
+}
+(function styleBilanTexte() {
+  const st = document.createElement('style');
+  st.textContent = `.bilan-texte{position:fixed;inset:0;z-index:300;background:rgba(20,16,10,.55);display:flex;align-items:center;justify-content:center;padding:14px}
+.bilan-texte.hidden{display:none}
+.bt-carte{background:#fffdf9;max-width:760px;width:100%;max-height:92vh;overflow:auto;border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.35);padding:18px 26px 22px;font-family:Georgia,'Times New Roman',serif;color:#24313f}
+.bt-tete{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-18px;background:#fffdf9;padding:6px 0}
+.bt-ecoute,.bt-x{border:1px solid #ded8cc;background:#fff;border-radius:18px;padding:6px 12px;cursor:pointer;font:600 .9rem Arial,sans-serif}
+.bt-corps h2{font-weight:400;color:#7a5c35;margin:6px 0 10px;font-size:1.45rem}
+.bt-corps h3{font:700 1rem Arial,sans-serif;color:#7a5c35;margin:16px 0 4px;letter-spacing:.02em}
+.bt-corps p{line-height:1.6;margin:4px 0;text-align:justify}
+.bt-intro{font-style:italic}
+.bt-pied{text-align:center;margin-top:18px}
+.home-mode-button.bilan.bilan-lire,.home-mode-button.bilan.bilan-lire *{background:#f3e6c9 !important;color:#5a3b1e !important}.home-mode-button.bilan.bilan-lire{border:3px solid #7a5c35 !important}.home-mode-button.bilan.bilan-lire strong{color:#7a5c35 !important}`;
+  document.head.appendChild(st);
+})();
+
+try { dessinePortail(); } catch (e) {}
