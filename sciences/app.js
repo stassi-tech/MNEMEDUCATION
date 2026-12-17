@@ -61,7 +61,7 @@
    v42 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v43 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v55';
+const APP_VERSION = 'v56';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -11327,7 +11327,7 @@ function diapoAvecNom(s, x) {
     const prol = L.filter((e) => e.prolongement && e.quizCulture && QUIZ[e.quizCulture] && e.classes.includes(C.id));
     if (sav.length + prol.length < 2) return;
     const cle = `cult-${C.id}-${partie}`;
-    QUIZ[cle] = [...sav.flatMap((s) => s.questions.map((x) => diapoAvecNom(s, x))), ...prol.flatMap((e) => QUIZ[e.quizCulture])];
+    QUIZ[cle] = [...sav.flatMap((s) => s.questions.map((x) => diapoAvecNom(s, x))), ...prol.flatMap((e) => QUIZ[e.quizCulture].map((x) => diapoAvecNom({ nom: e.titre.split(' : ').pop() }, x)))];   /* 17 déc. 2026 : les prolongements aussi */
     NOTION_QUIZ[cle] = 'Culture : savants, métiers, œuvres d\'art…';
     const n = Math.min(12, QUIZ[cle].length);
     const noms = [...sav.map((s) => s.nom.replace(/ \(.*\)$/, '')), ...prol.map((e) => e.titre.split(' : ')[0].toLowerCase())];

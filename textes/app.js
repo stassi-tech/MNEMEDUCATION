@@ -70,7 +70,7 @@
          la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
          Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v34';
+const APP_VERSION = 'v35';
 
 
 const $ = (id) => document.getElementById(id);
@@ -9386,7 +9386,7 @@ function diapoQuestions(x) { return x.questions.map((q) => diapoAvecNom(x, { ...
       const ajoute = [];
       if (sav.length + prol.length >= 2) {
         const cle = `cult-${C.id}-${partie}`;
-        QUIZ[cle] = [...sav.flatMap((x) => diapoQuestions(x)), ...prol.flatMap((e) => QUIZ[e.quizCulture])];
+        QUIZ[cle] = [...sav.flatMap((x) => diapoQuestions(x)), ...prol.flatMap((e) => QUIZ[e.quizCulture].map((x) => diapoAvecNom({ nom: e.titre.split(' : ').pop() }, x)))];   /* 17 déc. 2026 : les prolongements aussi */
         NOTION_QUIZ[cle] = 'Culture : les écrivains';
         const n = Math.min(12, QUIZ[cle].length);
         ajoute.push({

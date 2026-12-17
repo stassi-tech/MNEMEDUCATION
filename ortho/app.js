@@ -86,7 +86,7 @@
    v42 : sur les boutons de l'accueil, en petit : combien de fois l'exercice a été fait et la moyenne (avec un compte)
 */
 /* v44 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v52';
+const APP_VERSION = 'v54';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -9113,7 +9113,7 @@ function diapoAvecNom(s, x) {
     const prol = L.filter((e) => e.prolongement && e.quizCulture && QUIZ[e.quizCulture] && e.classes.includes(C.id));
     if (sav.length + prol.length < 2) return;
     const cle = `cult-${C.id}-${partie}`;
-    QUIZ[cle] = [...sav.flatMap((s) => s.questions.map((x) => diapoAvecNom(s, x))), ...prol.flatMap((e) => QUIZ[e.quizCulture])];
+    QUIZ[cle] = [...sav.flatMap((s) => s.questions.map((x) => diapoAvecNom(s, x))), ...prol.flatMap((e) => QUIZ[e.quizCulture].map((x) => diapoAvecNom({ nom: e.titre.split(' : ').pop() }, x)))];   /* 17 déc. 2026 : les prolongements aussi */
     NOTION_QUIZ[cle] = 'Culture : savants, métiers, œuvres d\'art…';
     const n = Math.min(12, QUIZ[cle].length);
     const noms = [...sav.map((s) => s.nom.replace(/ \(.*\)$/, '')), ...prol.map((e) => e.titre.split(' : ')[0].toLowerCase())];
@@ -9566,3 +9566,304 @@ repondu = function (juste) {
     </figure>`);
   } catch (e) { console.warn('Photo du mot', e); }
 };
+
+/* ============================================================
+   v53 (17 déc. 2026, demande de Stéphane) : LE BILAN DE L'ANNÉE, comme dans MNEMOHISTOGEO.
+   À la fin de chaque page (un niveau, un domaine), après les révisions (« Tout sur… », le test de rapidité, le texte à corriger) :
+   - le Bilan : un texte qui dit ce que tu as travaillé cette année et les règles à retenir, à lire ou à écouter ;
+   - Quiz 1 : des questions sur le sens général de ce texte ;
+   - Quiz 2 : le quiz de cours (les questions à savoir par cœur) ;
+   - Quiz 3 : le quiz de culture (savants, métiers, œuvres d'art…), quand la page en a un.
+   Les identifiants des jeux déjà existants ne changent pas : les scores sont gardés.
+   ============================================================ */
+const BILANS = {
+  'ce-lexique': {
+    titre: 'Ce qu\'il faut retenir : l\'orthographe des mots au CE1 et au CE2',
+    intro: 'Cette année, tu as appris que l\'orthographe d\'un mot n\'est pas faite au hasard : elle garde la trace de sa famille, de son histoire, et parfois de son sens. Pour bien écrire un mot, on peut souvent <strong>réfléchir</strong> plutôt qu\'apprendre par cœur.',
+    parties: [
+      { titre: 'La lettre muette à la fin du mot', texte: 'Beaucoup de mots se terminent par une lettre qu\'on n\'entend pas : le <strong>t</strong> de <em>petit</em>, le <strong>d</strong> de <em>grand</em>, le <strong>s</strong> de <em>gris</em>. Pour la trouver, on cherche un mot de la même famille ou le féminin : <em>petite</em>, <em>grande</em>, <em>grise</em>. Là, on l\'entend.' },
+      { titre: 'Les familles de mots', texte: 'Les mots d\'une même <strong>famille</strong> se ressemblent : <em>dent</em>, <em>dentiste</em>, <em>dentifrice</em>. On peut leur ajouter un <strong>préfixe</strong> au début, comme <em>re</em> dans <em>refaire</em>, ou un <strong>suffixe</strong> à la fin, comme <em>ette</em> dans <em>fillette</em>. Connaître la famille d\'un mot aide souvent à l\'écrire.' },
+      { titre: 'Un son, plusieurs façons de l\'écrire', texte: 'Un même son peut s\'écrire de plusieurs façons : le son « o » s\'écrit <em>o</em>, <em>au</em> ou <em>eau</em>, comme dans <em>vélo</em>, <em>jaune</em>, <em>bateau</em>. Le son « s » peut s\'écrire <em>s</em>, <em>ss</em>, <em>c</em> ou <em>ç</em>. Pour ces mots, il faut regarder attentivement et retenir leur image.' },
+      { titre: 'La mémoire des mots', texte: 'Certaines lettres gardent la mémoire de l\'histoire des mots : le <strong>h</strong> de <em>hiver</em>, le <strong>ph</strong> de <em>photo</em>, venu du grec, ou l\'<strong>accent circonflexe</strong> de <em>forêt</em>, qui remplace souvent un <em>s</em> disparu : on le retrouve dans <em>forestier</em>.' },
+      { titre: 'Les mots qui se prononcent pareil', texte: 'Des mots se prononcent de la même façon mais ne s\'écrivent pas pareil, car ils n\'ont pas le même sens : un <em>ver</em> de terre, un <em>verre</em> d\'eau, la couleur <em>vert</em>. Ce sont des <strong>homophones</strong>. C\'est le <strong>sens</strong> de la phrase qui dit lequel écrire.' },
+      { titre: 'Pourquoi bien écrire ?', texte: 'Bien écrire, c\'est aider celui qui nous lit à comprendre sans se tromper. Une seule lettre peut changer le sens d\'un mot. L\'orthographe s\'apprend petit à petit, en lisant beaucoup et en se posant les bonnes questions.' },
+    ],
+    questions: [
+      { q: 'Que t\'apprend le bilan sur l\'orthographe des mots ?', r: 'qu\'elle n\'est pas faite au hasard : elle garde la trace de la famille et de l\'histoire des mots', f: ['qu\'elle est faite au hasard, et qu\'il faut donc tout apprendre par cœur sans réfléchir', 'qu\'elle change chaque année, et qu\'il faut donc réapprendre tous les mots chaque rentrée'], e: 'On peut souvent <strong>réfléchir</strong> pour bien écrire un mot.' },
+      { q: 'Comment est-ce qu\'on trouve la lettre muette à la fin d\'un mot ?', r: 'en cherchant un mot de la même famille ou le féminin, où on l\'entend', f: ['en ajoutant toujours un e à la fin du mot, pour faire plus joli', 'en écrivant le mot très vite, sans s\'arrêter pour réfléchir'], e: '<em>petit</em> → <em>petite</em> : le t s\'entend.' },
+      { q: 'À quoi sert de connaître la famille d\'un mot ?', r: 'à l\'écrire plus facilement, car les mots d\'une même famille se ressemblent', f: ['à savoir combien de lettres il a, en comptant celles de ses cousins', 'à rien du tout, car les mots d\'une même famille ne se ressemblent jamais'], e: '<em>dent</em>, <em>dentiste</em>, <em>dentifrice</em>.' },
+      { q: 'Que faut-il faire quand un son peut s\'écrire de plusieurs façons ?', r: 'regarder attentivement le mot et retenir son image', f: ['choisir toujours la façon d\'écrire la plus courte', 'écrire le son de toutes les façons à la fois'], e: '<em>vélo</em>, <em>jaune</em>, <em>bateau</em> : trois façons d\'écrire « o ».' },
+      { q: 'Comment est-ce qu\'on choisit entre deux homophones, comme ver, verre et vert ?', r: 'grâce au sens de la phrase, qui dit de quel mot on parle', f: ['grâce à la longueur de la phrase, qui dit quel mot choisir', 'grâce au premier mot de la phrase, qui donne toujours la réponse'], e: 'C\'est le <strong>sens</strong> qui décide.' },
+      { q: 'Pourquoi est-ce qu\'il est important de bien écrire ?', r: 'pour que celui qui nous lit comprenne sans se tromper, car une lettre peut changer le sens', f: ['pour faire plaisir à la maîtresse, même si cela ne change rien pour le lecteur', 'pour écrire plus vite, car les mots bien écrits sont toujours plus courts'], e: 'Une seule lettre peut changer le <strong>sens</strong>.' },
+    ],
+    culture: 'Les diaporamas de cette partie prolongent ces leçons : un métier, boulanger, et un savant, Robert Estienne, l\'imprimeur des premiers dictionnaires. Le quiz 3 porte sur eux.',
+  },
+  'ce-regles': {
+    titre: 'Ce qu\'il faut retenir : les règles d\'orthographe au CE1 et au CE2',
+    intro: 'Cette année, tu as appris tes premières <strong>règles</strong> d\'orthographe. Leur secret : pour choisir la bonne écriture, on <strong>remplace</strong> un mot par un autre, et on regarde si la phrase a encore du sens.',
+    parties: [
+      { titre: 'Les petits mots qui se ressemblent', texte: 'On écrit <strong>a</strong> quand on peut dire <em>avait</em>, et <strong>à</strong> sinon : <em>Léo a un chien</em>, <em>il va à l\'école</em>. On écrit <strong>est</strong> quand on peut dire <em>était</em>, et <strong>et</strong> quand on peut dire <em>et puis</em>. On écrit <strong>ont</strong> quand on peut dire <em>avaient</em>, et <strong>son</strong> quand on peut dire <em>mon</em>, <strong>sont</strong> quand on peut dire <em>étaient</em>.' },
+      { titre: 'Règle 1 : é ou er ?', texte: 'Après un verbe comme <em>aller</em> ou une petite préposition comme <em>pour</em>, on écrit l\'infinitif en <strong>er</strong>. Pour savoir, on remplace par un verbe comme <em>mordre</em> : si on peut dire <em>mordre</em>, on écrit <strong>er</strong> ; si on peut dire <em>mordu</em>, on écrit <strong>é</strong>.' },
+      { titre: 'Règle 2 : le verbe s\'accorde avec son sujet', texte: 'Le verbe s\'accorde avec son <strong>sujet</strong> : <em>le chat dort</em>, <em>les chats dorment</em>. Pour trouver le sujet, on pose la question <em>qui est-ce qui</em> devant le verbe.' },
+      { titre: 'Règle 3 : les accords dans le groupe du nom', texte: 'Dans le groupe du nom, le déterminant, le nom et l\'adjectif s\'accordent ensemble : <em>une petite fille</em>, <em>des petites filles</em>. Au pluriel, on ajoute souvent un <strong>s</strong>.' },
+      { titre: 'Règle 5 : ces ou ses ?', texte: 'On écrit <strong>ses</strong> quand on peut dire <em>les siens</em> ou <em>les siennes</em> : <em>Léa range ses livres</em>. On écrit <strong>ces</strong> quand on montre : <em>ces livres-là</em>.' },
+      { titre: 'Pourquoi les règles ?', texte: 'Les règles évitent d\'apprendre chaque phrase par cœur : une même astuce marche pour des milliers de phrases. Il faut juste prendre l\'habitude de s\'arrêter, de remplacer, et de vérifier.' },
+    ],
+    questions: [
+      { q: 'Quel est le secret des règles apprises cette année ?', r: 'on remplace un mot par un autre, et on regarde si la phrase a encore du sens', f: ['on écrit toujours le mot le plus long, pour être sûr de ne rien oublier', 'on choisit au hasard, puis on demande à son voisin s\'il est d\'accord'], e: 'Le <strong>remplacement</strong> est la clé.' },
+      { q: 'Pourquoi est-ce qu\'on remplace a par avait ?', r: 'pour savoir si on doit écrire a sans accent ou à avec accent', f: ['pour que la phrase soit plus longue et plus belle à lire', 'pour mettre toute l\'histoire au passé, sans exception'], e: '<em>Léo a un chien</em> → <em>Léo avait un chien</em>.' },
+      { q: 'Comment est-ce qu\'on choisit entre é et er ?', r: 'on remplace par un verbe comme mordre ou mordu, et on écoute ce qui sonne juste', f: ['on écrit toujours er à la fin d\'un mot, quel que soit le sens de la phrase', 'on écrit toujours é quand le mot est court, et er quand il est long'], e: '<em>mordre</em> → er ; <em>mordu</em> → é.' },
+      { q: 'Avec quel mot est-ce que le verbe s\'accorde ?', r: 'avec son sujet, qu\'on trouve en posant la question qui est-ce qui', f: ['avec le mot qui est juste avant lui, quel qu\'il soit', 'avec le dernier mot de la phrase, juste avant le point'], e: '<em>Les chats dorment</em>.' },
+      { q: 'Qu\'est-ce qui s\'accorde dans le groupe du nom ?', r: 'le déterminant, le nom et l\'adjectif, qui s\'accordent ensemble', f: ['seulement le nom, car l\'adjectif ne change jamais de forme', 'seulement le déterminant, car le nom reste toujours pareil'], e: '<em>des petites filles</em>.' },
+      { q: 'Pourquoi est-ce que les règles sont utiles ?', r: 'parce qu\'une même astuce marche pour des milliers de phrases', f: ['parce qu\'elles obligent à apprendre chaque phrase par cœur', 'parce qu\'elles permettent d\'écrire sans jamais se relire'], e: 'Il suffit de s\'arrêter, de <strong>remplacer</strong> et de <strong>vérifier</strong>.' },
+    ],
+    culture: '',
+  },
+  'cm-lexique': {
+    titre: 'Ce qu\'il faut retenir : l\'orthographe des mots au CM1 et au CM2',
+    intro: 'Au CM, tu as découvert que beaucoup de mots français viennent du <strong>latin</strong> et du <strong>grec</strong>, et que leur orthographe s\'explique souvent par leur histoire ou par la façon dont on les a construits.',
+    parties: [
+      { titre: 'Les préfixes et les suffixes qui changent l\'orthographe', texte: 'Certains préfixes changent de forme selon la lettre qui suit : <em>in</em> devient <strong>im</strong> devant m, b, p (<em>impossible</em>), <strong>il</strong> devant l (<em>illisible</em>), <strong>ir</strong> devant r (<em>irréel</em>). C\'est pourquoi on trouve deux consonnes à la jonction.' },
+      { titre: 'Les mots venus du latin et du grec', texte: 'Le français vient surtout du latin : c\'est pourquoi on retrouve des lettres muettes, comme le <em>p</em> de <em>temps</em>. Les mots venus du <strong>grec</strong>, souvent savants, se reconnaissent à certaines lettres : <strong>ph</strong> (<em>photographie</em>), <strong>th</strong> (<em>théâtre</em>), <strong>y</strong> (<em>bicyclette</em>), <strong>rh</strong> (<em>rhume</em>).' },
+      { titre: 'Les consonnes doubles', texte: 'Beaucoup de mots qui commencent par <em>ap</em>, <em>ac</em>, <em>af</em>, <em>ef</em> ou <em>of</em> doublent la consonne : <em>apporter</em>, <em>accrocher</em>, <em>affaire</em>. Il y a des exceptions, comme <em>apercevoir</em> : il faut les retenir.' },
+      { titre: 'Les homophones', texte: '<em>Conte</em>, <em>compte</em> et <em>comte</em> se prononcent pareil : le conte est une histoire, le compte un calcul, le comte un noble. Pour bien les écrire, il faut connaître leur <strong>sens</strong> et leur famille : <em>compter</em>, <em>conteur</em>, <em>comtesse</em>.' },
+      { titre: 'Une orthographe qui a une histoire', texte: 'L\'orthographe n\'a pas toujours été la même : au fil des siècles, des savants comme Émile Littré ont étudié l\'histoire des mots, et certaines graphies ont été simplifiées. Elle continue d\'évoluer, doucement, et tout le monde n\'est pas d\'accord sur ce qu\'il faudrait changer.' },
+    ],
+    questions: [
+      { q: 'Que t\'apprend le bilan sur l\'orthographe des mots ?', r: 'qu\'elle s\'explique souvent par l\'histoire des mots, venus du latin et du grec, ou par leur construction', f: ['qu\'elle a été inventée l\'an dernier, et qu\'elle n\'a donc aucune histoire à raconter', 'qu\'elle vient de l\'anglais, et que tous les mots doivent s\'écrire comme en anglais'], e: 'Latin, grec, préfixes, suffixes : l\'<strong>histoire</strong> des mots.' },
+      { q: 'Pourquoi est-ce qu\'on écrit deux consonnes dans impossible ou illisible ?', r: 'parce que le préfixe in change de forme devant certaines lettres et s\'ajoute au mot', f: ['parce qu\'on double toujours la première consonne de tous les mots longs', 'parce que ces mots viennent de l\'anglais, où l\'on double toutes les lettres'], e: '<em>in</em> + <em>possible</em> → <em>impossible</em>.' },
+      { q: 'Comment est-ce qu\'on reconnaît un mot venu du grec ?', r: 'à certaines lettres, comme ph, th, y ou rh', f: ['à sa longueur, car tous les mots grecs ont plus de dix lettres', 'à son accent, car tous les mots grecs ont un accent grave'], e: '<em>photographie</em>, <em>théâtre</em>, <em>bicyclette</em>.' },
+      { q: 'Est-ce que tous les mots en ap- doublent la consonne ?', r: 'non : la plupart le font, mais il y a des exceptions à retenir, comme apercevoir', f: ['oui : sans aucune exception, tous les mots qui commencent par ap- prennent deux p', 'non : aucun mot qui commence par ap- ne prend jamais deux p, quel que soit son sens'], e: '<em>apporter</em>, mais <em>apercevoir</em>.' },
+      { q: 'Comment est-ce qu\'on écrit bien conte, compte ou comte ?', r: 'en connaissant leur sens et leur famille : compter, conteur, comtesse', f: ['en choisissant le plus court, car c\'est toujours le plus juste', 'en écrivant les trois à la suite, pour être sûr d\'avoir le bon'], e: 'Le <strong>sens</strong> et la <strong>famille</strong> guident.' },
+      { q: 'Est-ce que l\'orthographe change avec le temps ?', r: 'oui, doucement : elle a évolué au fil des siècles, et tout le monde n\'est pas d\'accord sur ce qu\'il faudrait changer', f: ['non : elle est la même depuis l\'Antiquité, et aucun savant ni aucun écrivain n\'a jamais voulu la changer', 'oui, très vite : elle change chaque année, et chacun peut désormais écrire les mots comme il le veut'], e: 'L\'orthographe a une <strong>histoire</strong>.' },
+    ],
+    culture: 'Les diaporamas de cette partie prolongent ces leçons : un métier, comptable, et un savant, Émile Littré, qui a raconté l\'histoire des mots. Le quiz 3 porte sur eux.',
+  },
+  'cm-regles': {
+    titre: 'Ce qu\'il faut retenir : les règles d\'orthographe au CM1 et au CM2',
+    intro: 'Au CM, tu as consolidé les règles du CE et tu en as appris de nouvelles. Une idée revient toujours : pour choisir, on <strong>remplace</strong> le mot par un autre, ou on change le temps ou la personne, et on écoute ce qui sonne juste.',
+    parties: [
+      { titre: 'Les homophones', texte: 'On écrit <strong>où</strong> quand il s\'agit d\'un lieu ou d\'un moment, et <strong>ou</strong> quand on peut dire <em>ou bien</em>. On écrit <strong>là</strong> pour un lieu, <strong>la</strong> sinon. On écrit <strong>peut</strong> quand on peut dire <em>pouvait</em>, et <strong>peu</strong> sinon. <strong>Leur</strong> devant un verbe ne prend jamais de s ; devant un nom pluriel, il en prend un : <em>leurs livres</em>.' },
+      { titre: 'Règle 1 : é, er, ez ou imparfait ?', texte: 'On remplace par <em>mordre</em> ou <em>mordu</em>, ou par un verbe du troisième groupe. On écrit <strong>ez</strong> avec <em>vous</em>, et <strong>ait</strong> ou <strong>ais</strong> à l\'imparfait : <em>il chantait</em>.' },
+      { titre: 'Règles 2 et 3 : les accords', texte: 'Le verbe s\'accorde avec son <strong>sujet</strong>, même quand celui-ci est loin ou placé après lui. L\'adjectif s\'accorde avec le <strong>nom</strong> qu\'il complète : <em>des fleurs blanches</em>.' },
+      { titre: 'Règles 4, 5 et 7 : se, ce, ses, ces, c\'est, s\'est, ai, ais', texte: 'On écrit <strong>se</strong> devant un verbe (<em>il se lave</em>), et <strong>ce</strong> devant un nom (<em>ce chien</em>). <strong>C\'est</strong> veut dire <em>cela est</em> ; <strong>s\'est</strong> est suivi d\'un participe passé. Pour <strong>ai</strong> ou <strong>ais</strong>, on remplace <em>je</em> par <em>nous</em> : <em>nous mangerons</em> donne <em>je mangerai</em>, au futur ; <em>nous mangerions</em> donne <em>je mangerais</em>, au conditionnel.' },
+      { titre: 'Règles 8 et 9 : le participe passé', texte: 'Avec l\'auxiliaire <strong>être</strong>, le participe passé s\'accorde avec le sujet : <em>elles sont parties</em>. Avec l\'auxiliaire <strong>avoir</strong>, il ne s\'accorde pas avec le sujet : <em>elles ont mangé</em>.' },
+      { titre: 'Se relire, c\'est réfléchir', texte: 'Ces règles ne servent que si on s\'arrête pour les appliquer : se relire, c\'est se demander à chaque mot douteux quelle règle utiliser. Le texte à corriger t\'a appris à le faire.' },
+    ],
+    questions: [
+      { q: 'Quelle idée revient dans toutes les règles du CM ?', r: 'on remplace le mot, ou on change le temps ou la personne, et on écoute ce qui sonne juste', f: ['on écrit le mot comme on l\'entend, sans jamais se poser de question', 'on apprend chaque phrase par cœur, car aucune règle ne marche toujours'], e: 'Le <strong>remplacement</strong>, encore et toujours.' },
+      { q: 'Comment est-ce qu\'on choisit entre ou et où ?', r: 'on écrit où pour un lieu ou un moment, ou quand on peut dire ou bien', f: ['on écrit où quand la phrase est longue, ou quand elle est courte', 'on écrit toujours où, car l\'accent ne change jamais le sens'], e: '<em>Où vas-tu ? Thé ou café ?</em>' },
+      { q: 'Avec qui est-ce que le verbe s\'accorde, même quand il est loin ?', r: 'avec son sujet, même s\'il est éloigné ou placé après le verbe', f: ['avec le mot le plus proche du verbe, même si ce n\'est pas le sujet', 'avec le premier nom de la phrase, quel que soit son rôle'], e: 'Il faut bien chercher le <strong>sujet</strong>.' },
+      { q: 'Comment est-ce qu\'on choisit entre je mangerai et je mangerais ?', r: 'on remplace je par nous : mangerons, c\'est le futur ; mangerions, le conditionnel', f: ['on écrit toujours ais, car c\'est la terminaison la plus courante', 'on écrit ai quand la phrase est au passé, et ais quand elle est au présent'], e: 'Le remplacement par <em>nous</em> donne la réponse.' },
+      { q: 'Quand est-ce que le participe passé s\'accorde avec le sujet ?', r: 'avec l\'auxiliaire être, mais pas avec l\'auxiliaire avoir', f: ['avec l\'auxiliaire avoir, mais pas avec l\'auxiliaire être', 'jamais, car le participe passé ne change jamais de forme'], e: '<em>Elles sont parties</em> ; <em>elles ont mangé</em>.' },
+      { q: 'Pourquoi est-ce que se relire est indispensable ?', r: 'parce que les règles ne servent que si on s\'arrête pour les appliquer aux mots douteux', f: ['parce que relire permet d\'ajouter des mots, pour rendre le texte plus long', 'parce que relire suffit, même sans connaître les règles d\'orthographe'], e: 'Se relire, c\'est <strong>réfléchir</strong>.' },
+    ],
+    culture: '',
+  },
+  '65-lexique': {
+    titre: 'Ce qu\'il faut retenir : l\'orthographe des mots en 6e et 5e',
+    intro: 'En 6e et 5e, tu as appris à décomposer les mots en <strong>radicaux</strong>, préfixes et suffixes, et à comprendre les signes qui les accompagnent. Bien écrire un mot, c\'est souvent savoir d\'où il vient et ce qu\'il veut dire.',
+    parties: [
+      { titre: 'Les radicaux latins et grecs', texte: 'Un <strong>radical</strong> porte le sens d\'un mot : <em>aqua</em>, l\'eau en latin, se retrouve dans <em>aquarium</em> ; <em>graphein</em>, écrire en grec, dans <em>orthographe</em>. Connaître quelques radicaux permet de comprendre et d\'écrire des centaines de mots.' },
+      { titre: 'Les suffixes et leur orthographe', texte: 'Les suffixes ont souvent une orthographe régulière : les noms en <em>-tion</em> sont très nombreux (<em>création</em>), ceux en <em>-sion</em> aussi (<em>télévision</em>) ; les adverbes en <em>-ment</em> se forment souvent sur le féminin de l\'adjectif (<em>lente</em>, <em>lentement</em>). Les noms en <em>-eur</em> ne prennent pas de e, sauf quelques-uns comme <em>heure</em>.' },
+      { titre: 'Les accents, le tréma et la cédille', texte: 'Les accents changent la prononciation et parfois le sens : <em>a</em> et <em>à</em>, <em>ou</em> et <em>où</em>. Le <strong>tréma</strong> indique qu\'il faut prononcer la voyelle séparément (<em>maïs</em>), et la <strong>cédille</strong> donne au c le son « s » devant a, o, u (<em>garçon</em>).' },
+      { titre: 'Homophones, paronymes et pluriels difficiles', texte: 'Les <strong>paronymes</strong> sont des mots presque pareils mais de sens différent : <em>censé</em> veut dire supposé, <em>sensé</em> veut dire raisonnable. Certains pluriels sont irréguliers : <em>cheval</em> fait <em>chevaux</em>, mais <em>bal</em> fait <em>bals</em> ; sept noms en -ou prennent un x, comme <em>bijou</em>, <em>caillou</em>, <em>genou</em>.' },
+      { titre: 'L\'orthographe, entre règle et usage', texte: 'L\'orthographe française a fixé ses règles peu à peu, grâce aux dictionnaires, comme celui de Pierre Larousse. Elle reste pleine d\'exceptions héritées de l\'histoire, et c\'est pourquoi on discute encore de la simplifier : en 1990, des rectifications ont permis d\'écrire <em>ognon</em> à côté d\'<em>oignon</em>.' },
+    ],
+    questions: [
+      { q: 'Que t\'apprend le bilan sur la façon de bien écrire un mot ?', r: 'qu\'il faut souvent savoir d\'où il vient et ce qu\'il veut dire', f: ['qu\'il suffit de l\'écrire comme on l\'entend, sans chercher plus loin', 'qu\'il faut le chercher à chaque fois dans le dictionnaire, sans rien retenir'], e: '<strong>Radicaux</strong>, préfixes, suffixes : le sens guide l\'orthographe.' },
+      { q: 'À quoi sert de connaître quelques radicaux latins et grecs ?', r: 'à comprendre et à écrire des centaines de mots qui les contiennent', f: ['à parler latin et grec couramment avec ses camarades de classe', 'à rien, car les mots français n\'ont plus rien à voir avec le latin'], e: '<em>aqua</em> → <em>aquarium</em>.' },
+      { q: 'Pourquoi est-ce que les accents comptent en orthographe ?', r: 'parce qu\'ils changent la prononciation et parfois le sens du mot', f: ['parce qu\'ils rendent les mots plus jolis, sans rien changer d\'autre', 'parce qu\'ils indiquent toujours qu\'un mot vient de l\'anglais'], e: '<em>ou</em> et <em>où</em> n\'ont pas le même sens.' },
+      { q: 'Pourquoi est-ce qu\'il faut se méfier des paronymes ?', r: 'parce qu\'ils se ressemblent beaucoup mais n\'ont pas le même sens', f: ['parce qu\'ils s\'écrivent exactement pareil mais ne se prononcent pas pareil', 'parce qu\'ils sont interdits dans les rédactions et les dictées'], e: '<em>censé</em>, supposé ; <em>sensé</em>, raisonnable.' },
+      { q: 'Pourquoi est-ce que l\'orthographe française a tant d\'exceptions ?', r: 'parce qu\'elle a été fixée peu à peu et garde des traces de son histoire', f: ['parce que les dictionnaires se trompent et que personne ne les corrige', 'parce que chaque région de France a sa propre orthographe officielle'], e: 'Elle est héritée de l\'<strong>histoire</strong>.' },
+      { q: 'Est-ce qu\'on peut encore changer l\'orthographe ?', r: 'oui : on en discute toujours, et en 1990 des rectifications ont accepté de nouvelles graphies', f: ['non : elle est interdite de changement depuis le Moyen Âge, par une loi du roi', 'oui : chaque élève peut décider de sa propre orthographe, dans toutes ses copies'], e: '<em>ognon</em> est accepté à côté d\'<em>oignon</em>.' },
+    ],
+    culture: 'Le diaporama de cette partie présente Pierre Larousse et sa devise, « Je sème à tout vent ».',
+  },
+  '65-regles': {
+    titre: 'Ce qu\'il faut retenir : les règles d\'orthographe en 6e et 5e',
+    intro: 'En 6e et 5e, tu as revu et complété les <strong>dix règles</strong> d\'orthographe grammaticale. Elles reposent toujours sur la même méthode : identifier la nature et la fonction des mots, puis <strong>remplacer</strong> pour vérifier.',
+    parties: [
+      { titre: 'Les homophones grammaticaux', texte: 'On écrit <strong>quand</strong> pour le temps, <strong>quant à</strong> quand on peut dire <em>en ce qui concerne</em>. <strong>Plutôt</strong> veut dire de préférence, <strong>plus tôt</strong> le contraire de plus tard. <strong>Tout</strong> s\'accorde devant un nom (<em>tous les jours</em>), mais reste souvent invariable devant un adjectif.' },
+      { titre: 'Les règles d\'accord', texte: 'Le verbe s\'accorde avec son sujet, l\'adjectif avec le nom. La règle 6 demande de réfléchir au <strong>sens</strong> : <em>des pots de confiture</em> mais <em>une salade de fruits</em>, car il y a plusieurs fruits. Avec l\'auxiliaire être, le participe passé s\'accorde avec le sujet ; avec avoir, il s\'accorde avec le complément d\'objet direct seulement s\'il est placé avant : <em>les fleurs que j\'ai cueillies</em>.' },
+      { titre: 'Les règles de choix', texte: 'Pour <strong>é</strong> ou <strong>er</strong>, on remplace par un verbe du troisième groupe. Pour <strong>se</strong> ou <strong>ce</strong>, <strong>ses</strong> ou <strong>ces</strong>, <strong>c\'est</strong> ou <strong>s\'est</strong>, <strong>sais</strong> ou <strong>sait</strong>, on regarde la nature du mot qui suit et la personne. Pour <strong>ai</strong> ou <strong>ais</strong>, on remplace par <em>nous</em>.' },
+      { titre: 'Règle 10 : indicatif ou subjonctif ?', texte: 'Après <em>il faut que</em> ou <em>bien que</em>, on emploie le <strong>subjonctif</strong> : <em>il faut que tu viennes</em>. Après <em>après que</em>, on emploie l\'indicatif, même si beaucoup de gens se trompent à l\'oral.' },
+      { titre: 'Une méthode plus qu\'une liste', texte: 'Ces règles ne sont pas une liste à réciter : elles forment une méthode. Devant chaque mot douteux, on se demande quelle est sa nature, quelle est sa fonction, et par quoi on peut le remplacer. C\'est ce que demande le texte à corriger.' },
+    ],
+    questions: [
+      { q: 'Sur quelle méthode reposent les dix règles ?', r: 'identifier la nature et la fonction des mots, puis remplacer pour vérifier', f: ['apprendre chaque phrase par cœur, car les règles ont trop d\'exceptions', 'écrire comme on parle, car l\'oral donne toujours la bonne orthographe'], e: 'Nature, fonction, <strong>remplacement</strong>.' },
+      { q: 'Pourquoi est-ce que la règle 6 demande de réfléchir au sens ?', r: 'parce que le singulier ou le pluriel dépend de ce que l\'on veut dire : une salade de fruits', f: ['parce que tous les noms placés après de sont toujours au singulier, quel que soit le sens', 'parce que tous les noms placés après de sont toujours au pluriel, quel que soit le sens'], e: '<em>des pots de confiture</em>, <em>une salade de fruits</em>.' },
+      { q: 'Quand est-ce que le participe passé avec avoir s\'accorde ?', r: 'avec le complément d\'objet direct, seulement s\'il est placé avant le verbe', f: ['avec le sujet, toujours, comme avec l\'auxiliaire être', 'jamais, quelle que soit la place du complément d\'objet direct'], e: '<em>Les fleurs que j\'ai cueillies</em>.' },
+      { q: 'Quand est-ce qu\'on emploie le subjonctif ?', r: 'après des expressions comme il faut que ou bien que', f: ['après toutes les conjonctions, sans aucune exception', 'seulement dans les questions, jamais dans les autres phrases'], e: '<em>Il faut que tu viennes</em>.' },
+      { q: 'Pourquoi est-ce que les règles sont une méthode plutôt qu\'une liste ?', r: 'parce qu\'elles apprennent à se poser les bonnes questions devant chaque mot douteux', f: ['parce qu\'elles sont trop nombreuses pour être apprises, et qu\'il faut les oublier', 'parce qu\'elles changent à chaque phrase, et qu\'il faut les réinventer'], e: 'Nature, fonction, remplacement : une <strong>méthode</strong>.' },
+    ],
+    culture: '',
+  },
+  '43-lexique': {
+    titre: 'Ce qu\'il faut retenir : l\'orthographe des mots en 4e et 3e',
+    intro: 'En 4e et 3e, tu as étudié l\'orthographe des mots comme une <strong>histoire</strong> : celle du latin devenu français, des savants qui ont fixé l\'écriture, et des débats qui continuent. Comprendre cette histoire aide à retenir les exceptions.',
+    parties: [
+      { titre: 'L\'étymologie : doublets et lettres étymologiques', texte: 'Un même mot latin a parfois donné deux mots français : un mot populaire, usé par le temps, et un mot savant, emprunté plus tard. Ce sont des <strong>doublets</strong> : <em>frêle</em> et <em>fragile</em>, <em>hôtel</em> et <em>hôpital</em>. Certaines lettres muettes ont été ajoutées pour rappeler l\'origine latine : le <em>g</em> de <em>doigt</em>, le <em>p</em> de <em>temps</em>.' },
+      { titre: 'Les préfixes savants', texte: 'Les préfixes savants viennent du grec ou du latin et ont un sens précis : <em>hyper</em>, au-dessus, et <em>hypo</em>, au-dessous ; <em>anti</em>, contre, et <em>ante</em>, avant. Les confondre change complètement le sens d\'un mot.' },
+      { titre: 'Les familles irrégulières', texte: 'Dans une même famille, une consonne peut être simple ou double : <em>honneur</em> mais <em>honorer</em>, <em>char</em> mais <em>charrette</em>, <em>bonne</em> mais <em>bonifier</em>. Ces irrégularités viennent de l\'histoire des mots : il faut les retenir.' },
+      { titre: 'Paronymes, nombres et majuscules', texte: 'Les <strong>paronymes</strong> se ressemblent sans avoir le même sens : une <em>éruption</em> sort, une <em>irruption</em> entre. <em>Vingt</em> et <em>cent</em> prennent un s quand ils sont multipliés et terminent le nombre (<em>quatre-vingts</em>, <em>deux cents</em>), <em>mille</em> ne prend jamais de s. Les majuscules distinguent les noms propres, comme <em>les Français</em>, des adjectifs, comme <em>le peuple français</em>.' },
+      { titre: 'Une orthographe débattue', texte: 'Des linguistes comme Nina Catach ont montré que l\'orthographe française mêle des logiques différentes : le son, le sens, l\'histoire. Les rectifications de 1990 ont simplifié certaines graphies, comme l\'accent circonflexe sur i et u, devenu facultatif. Certains y voient un progrès qui rend l\'orthographe plus logique ; d\'autres craignent qu\'on perde la mémoire des mots. Les deux orthographes sont aujourd\'hui acceptées.' },
+    ],
+    questions: [
+      { q: 'Pourquoi est-ce que le bilan présente l\'orthographe comme une histoire ?', r: 'parce que comprendre d\'où viennent les mots aide à retenir leurs exceptions', f: ['parce que l\'orthographe n\'existe que dans les livres d\'histoire anciens', 'parce que les règles d\'orthographe ont toutes été inventées par un seul roi'], e: 'L\'<strong>histoire</strong> explique les exceptions.' },
+      { q: 'Qu\'est-ce qu\'un doublet ?', r: 'deux mots français issus du même mot latin, l\'un populaire, l\'autre savant', f: ['deux mots qui s\'écrivent pareil mais ne se prononcent pas de la même façon', 'un mot qui contient deux fois la même lettre, comme une consonne double'], e: '<em>frêle</em> et <em>fragile</em>.' },
+      { q: 'Pourquoi est-ce que certains mots ont des lettres muettes, comme doigt ou temps ?', r: 'parce qu\'on a ajouté ces lettres pour rappeler leur origine latine', f: ['parce qu\'on prononçait autrefois toutes ces lettres, sans exception', 'parce qu\'elles servent à distinguer le singulier du pluriel'], e: 'Ce sont des lettres <strong>étymologiques</strong>.' },
+      { q: 'Pourquoi est-ce qu\'il faut bien connaître les préfixes savants ?', r: 'parce que les confondre change complètement le sens du mot', f: ['parce qu\'ils sont tous interchangeables et veulent dire la même chose', 'parce qu\'ils ne s\'emploient que dans les mots étrangers'], e: '<em>hyper</em> et <em>hypo</em> sont des contraires.' },
+      { q: 'Pourquoi est-ce que honneur et honorer n\'ont pas le même nombre de n ?', r: 'parce que les familles de mots ont des irrégularités héritées de leur histoire', f: ['parce que l\'un des deux est mal écrit dans tous les dictionnaires', 'parce que la règle double toujours la consonne dans les verbes'], e: 'Ces <strong>familles irrégulières</strong> se retiennent.' },
+      { q: 'Qu\'est-ce qui fait débat dans les rectifications de 1990 ?', r: 'certains y voient un progrès plus logique, d\'autres craignent de perdre la mémoire des mots', f: ['personne n\'en a jamais parlé, car elles n\'ont rien changé du tout à l\'orthographe', 'elles ont interdit l\'ancienne orthographe, qui est désormais comptée comme une faute'], e: 'Les deux orthographes sont acceptées.' },
+    ],
+    culture: 'Le diaporama de cette partie présente Nina Catach, qui a étudié l\'histoire de l\'orthographe française.',
+  },
+  '43-regles': {
+    titre: 'Ce qu\'il faut retenir : les règles d\'orthographe en 4e et 3e',
+    intro: 'En 4e et 3e, tu as maîtrisé les <strong>dix règles</strong> dans les cas les plus difficiles. L\'enjeu, désormais, est d\'écrire seul un texte juste, comme au brevet : savoir repérer les mots douteux et leur appliquer la bonne règle.',
+    parties: [
+      { titre: 'Les homophones difficiles', texte: '<strong>Quel que</strong> s\'écrit en deux mots devant un verbe, et s\'accorde : <em>quelles que soient tes raisons</em> ; <strong>quelque</strong>, en un mot, veut dire un peu ou quelques. <strong>Quoique</strong> veut dire bien que, <strong>quoi que</strong> veut dire quelle que soit la chose que. <strong>Peut-être</strong> avec un trait d\'union exprime une possibilité ; <strong>peut être</strong> sans trait d\'union est le verbe pouvoir suivi du verbe être.' },
+      { titre: 'Les accords dans les cas difficiles', texte: 'Le sujet peut être placé après le verbe ou être un pronom relatif : <em>c\'est moi qui suis venu</em>. L\'adjectif de couleur s\'accorde, sauf s\'il vient d\'un nom ou s\'il est composé : <em>des robes orange</em>, <em>des yeux bleu clair</em>. La règle 6 exige toujours de réfléchir au sens.' },
+      { titre: 'Le participe passé', texte: 'Avec être, il s\'accorde avec le sujet. Avec avoir, il s\'accorde avec le complément d\'objet direct placé avant. Pour les verbes pronominaux, il faut chercher le complément : <em>elles se sont lavées</em>, mais <em>elles se sont lavé les mains</em>.' },
+      { titre: 'Les modes et les terminaisons', texte: 'Après <em>bien que</em>, <em>pour que</em> ou <em>il faut que</em>, on emploie le <strong>subjonctif</strong>. Après <em>après que</em>, on emploie l\'indicatif. Le futur en <strong>ai</strong> et le conditionnel en <strong>ais</strong> se distinguent en remplaçant par <em>nous</em>.' },
+      { titre: 'Écrire juste, une affaire de méthode', texte: 'Personne n\'écrit sans faute du premier coup : les bons rédacteurs se relisent. La méthode apprise depuis le CE reste la même, appliquée à des phrases plus complexes : repérer le mot douteux, trouver sa nature et sa fonction, remplacer pour vérifier. Les correcteurs automatiques aident, mais ils se trompent souvent sur les accords : il faut garder la main.' },
+    ],
+    questions: [
+      { q: 'Quel est l\'enjeu des règles en 4e et en 3e ?', r: 'écrire seul un texte juste, en repérant les mots douteux et en leur appliquant la bonne règle', f: ['apprendre de nouvelles règles chaque semaine, sans jamais revoir les anciennes', 'écrire le plus vite possible, sans jamais prendre le temps de se relire'], e: 'Comme au <strong>brevet</strong>.' },
+      { q: 'Comment est-ce qu\'on distingue quel que et quelque ?', r: 'quel que, en deux mots, s\'emploie devant un verbe et s\'accorde ; quelque veut dire un peu ou quelques', f: ['quel que s\'emploie toujours au début de la phrase, et quelque toujours à la fin', 'il n\'y a aucune différence : on peut écrire l\'un ou l\'autre comme on le préfère'], e: '<em>Quelles que soient tes raisons</em>.' },
+      { q: 'Pourquoi est-ce que l\'accord des participes des verbes pronominaux est délicat ?', r: 'parce qu\'il faut chercher le complément d\'objet direct pour savoir s\'il s\'accorde', f: ['parce qu\'ils ne s\'accordent jamais, quelle que soit la phrase', 'parce qu\'ils s\'accordent toujours avec le dernier mot de la phrase'], e: '<em>elles se sont lavées</em>, mais <em>elles se sont lavé les mains</em>.' },
+      { q: 'Est-ce que les adjectifs de couleur s\'accordent toujours ?', r: 'non : ceux qui viennent d\'un nom ou qui sont composés restent invariables', f: ['oui : tous les adjectifs de couleur prennent un s au pluriel, sans exception', 'non : aucun adjectif de couleur ne s\'accorde jamais en français'], e: '<em>des robes orange</em>, <em>des yeux bleu clair</em>.' },
+      { q: 'Est-ce qu\'on peut faire entièrement confiance aux correcteurs automatiques ?', r: 'non : ils aident, mais se trompent souvent sur les accords, il faut garder la main', f: ['oui : ils ne se trompent jamais, et il est donc inutile de se relire soi-même', 'non : ils sont interdits au collège, et il ne faut jamais les utiliser pour écrire'], e: 'La <strong>méthode</strong> reste la meilleure alliée.' },
+      { q: 'Qu\'est-ce que les bons rédacteurs font, selon le bilan ?', r: 'ils se relisent, en appliquant la même méthode depuis le CE à des phrases plus complexes', f: ['ils écrivent sans jamais se relire, car ils ne font jamais de faute, même dans les accords', 'ils recopient des textes déjà écrits par d\'autres, pour être sûrs d\'éviter toute faute'], e: 'Repérer, analyser, <strong>remplacer</strong>.' },
+    ],
+    culture: '',
+  },
+};
+
+(function bilansOrtho() {
+  PARTIES.forEach((partie) => {
+    const L = PARCOURS[partie];
+    CLASSES.forEach((C) => {
+      const B = BILANS[`${C.id}-${partie}`]; if (!B) return;
+      const cle = `bilan-${C.id}-${partie}`;
+      QUIZ[cle] = B.questions; NOTION_QUIZ[cle] = 'Le sens global du bilan';
+      const n = Math.min(12, B.questions.length);
+      L.push({ jeu: `${C.id}-texte-${partie}`, bilanTexte: cle.replace('bilan-', ''), titre: 'Ce qu\'il faut retenir cette année', classes: [C.id] });
+      L.push({ jeu: `${C.id}-bilanquiz-${partie}`, bilanQuiz: true, quiz: cle, n, titre: 'Le sens global : des questions sur le bilan', classes: [C.id],
+        consigne: `<strong>Quiz 1, sur le bilan</strong> : ${n} questions sur le sens général de ce que tu viens de lire, pas sur les détails. Si tu hésites, relis le bilan. ${regle}` });
+    });
+    L.forEach((e) => {
+      if (e.quizCours && !e.culture && e.consigne) e.consigne = e.consigne.replace('<strong>Quiz de cours</strong>', '<strong>Quiz 2, le cours</strong>');
+      if (e.culture && e.consigne) e.consigne = e.consigne.replace('<strong>Quiz de culture</strong>', '<strong>Quiz 3, la culture</strong>');
+    });
+  });
+})();
+
+/* le portail : Exercices, Révisions, Bilan, Quiz 1, Quiz 2, Quiz 3 */
+function dessinePortailBilan() {
+  const C = CLASSES.find((c) => c.id === classeAccueil);
+  $('home-classes').innerHTML = CLASSES.map((c) => `<button type="button" class="classe-onglet${c.id === classeAccueil ? ' on' : ''}" data-classe="${c.id}" role="tab" aria-selected="${c.id === classeAccueil}">${c.nom}</button>`).join('');
+  $('home-classes-note').textContent = `Exercices pour le ${C.cycle}. Les autres onglets restent ouverts : tu peux aller voir plus facile ou plus difficile.`;
+  PARTIES.forEach((partie) => {
+    const L0 = PARCOURS[partie].map((e, k) => ({ e, k })).filter(({ e }) => e.classes.includes(classeAccueil));
+    const ex = ({ e }) => !e.bilan && !e.avenir && !e.quizCours && !e.bilanTexte && !e.bilanQuiz;
+    const L = [...L0.filter(ex), ...L0.filter(({ e }) => e.bilan), ...L0.filter(({ e }) => e.bilanTexte), ...L0.filter(({ e }) => e.bilanQuiz),
+      ...L0.filter(({ e }) => e.quizCours && !e.culture), ...L0.filter(({ e }) => e.culture), ...L0.filter(({ e }) => e.avenir)];
+    const nEx = L.filter((x) => ex(x) && !x.e.savant).length, nRev = L.filter(({ e }) => e.bilan).length, avecBilan = L.some(({ e }) => e.bilanTexte);
+    const premierRev = L.findIndex(({ e }) => e.bilan), premierBilan = L.findIndex(({ e }) => e.bilanTexte), premierQuiz = avecBilan ? -1 : L.findIndex(({ e }) => e.quizCours), premierAvenir = L.findIndex(({ e }) => e.avenir);
+    const avecTables = L.some(({ e }) => e.oral), avecCulture = L.some(({ e }) => e.culture);
+    const titreEx = nEx ? `<p class="home-etape"><strong>Apprendre pas à pas</strong> : ${nEx} exercices, une notion à la fois, avec des questions de plus en plus difficiles. Les questions changent à chaque partie.</p>` : '';
+    const titreRev = `<p class="home-etape"><strong>Réviser</strong> : toutes les notions de la partie, mélangées${avecTables ? ', et les tables à savoir par cœur' : ''}.</p>`;
+    const titreBilan = `<p class="home-etape"><strong>Faire le bilan de l'année</strong> : un texte qui dit ce que tu as travaillé et les règles à retenir, puis ${avecCulture ? 'trois quiz : sur le bilan, sur le cours, sur la culture' : 'deux quiz : sur le bilan, puis sur le cours'}.</p>`;
+    const titreQuiz = '<p class="home-etape"><strong>Retenir le cours</strong> : les questions de cours à savoir par cœur. Ce sont toujours les mêmes qui reviennent.</p>';
+    const titreAvenir = '<p class="home-etape"><strong>Bientôt</strong> : les exercices prévus par le programme, qui arrivent.</p>';
+    let n = 0, nr = 0;
+    document.querySelector(`[data-liste="${partie}"]`).innerHTML = titreEx + L.map(({ e, k }, idx) => {
+      const nom = e.bilan ? (nRev > 1 ? `Révision ${++nr}` : 'Révision') : e.bilanTexte ? 'Bilan' : e.bilanQuiz ? 'Quiz 1'
+        : e.culture ? 'Quiz 3' : e.quizCours ? (avecBilan ? 'Quiz 2' : 'Quiz') : e.avenir || e.savant ? '' : `Exercice ${++n}`;
+      const avant = (idx === premierRev ? titreRev : '') + (idx === premierBilan ? titreBilan : '') + (idx === premierQuiz ? titreQuiz : '') + (idx === premierAvenir ? titreAvenir : '');
+      if (e.savant) return avant + diapoCaseAccueil(e, partie, k);
+      if (e.avenir) return avant + `<button type="button" class="home-mode-button avenir" disabled><span class="label">${e.titre}</span><span class="desc">bientôt</span></button>`;
+      const cl = e.bilanTexte ? ' bilan bilan-lire' : e.bilanQuiz || e.quizCours ? ' bilan quiz' : e.bilan ? ' bilan' : '';
+      return avant + `<button type="button" class="home-mode-button${cl}" data-partie-ex="${partie}" data-k="${k}" data-nom="${nom}"><span class="label"><strong>${nom}</strong><br>${e.titre}</span></button>`;
+    }).join('') || '<p class="sous">Pas encore d\'exercice à ce niveau.</p>';
+  });
+  document.querySelectorAll('[data-classe]').forEach((b) => b.addEventListener('click', () => {
+    classeAccueil = b.dataset.classe;
+    try { localStorage.setItem('mnemortho-classe', classeAccueil); } catch (e) {}
+    dessinePortail();
+  }));
+  document.querySelectorAll('[data-partie-ex]').forEach((b) => b.addEventListener('click', () => {
+    const p = b.dataset.partieEx, e = PARCOURS[p][Number(b.dataset.k)], C = CLASSES.find((c) => c.id === classeAccueil);
+    if (e.savant) { diapoOuvreQuestions(e, p); return; }
+    if (e.bilanTexte) { ouvreBilanTexte(e, p); return; }
+    openGame({ ...e, partie: p, titreComplet: `${C.nom} · ${PARTIES_NOM[p]} · ${b.dataset.nom.toLowerCase()} : ${e.titre}` });
+  }));
+  document.querySelectorAll('[data-savant-voir]').forEach((b) => b.addEventListener('click', () => {
+    const p = b.dataset.savantVoir, e = PARCOURS[p][Number(b.dataset.k)];
+    diapoLance(diapoSavant(e.savant), { depuis: "parcours" });
+  }));
+}
+/* on garde ce que les versions précédentes ajoutaient après le dessin du portail (les marques de score) */
+dessinePortail = function () { dessinePortailBilan.apply(this, arguments); try { portailMarque(); } catch (e) {} };
+
+function bilanTexteBrut(B) {
+  return [B.titre, B.intro, ...B.parties.map((p) => `${p.titre}. ${p.texte}`), B.culture || ''].join(' ').replace(/<[^>]+>/g, '');
+}
+function ouvreBilanTexte(e, partie) {
+  const B = BILANS[e.bilanTexte]; if (!B) return;
+  let o = $('bilan-texte');
+  if (!o) {
+    document.body.insertAdjacentHTML('beforeend', '<div id="bilan-texte" class="bilan-texte hidden" role="dialog" aria-modal="true"><div class="bt-carte"><div class="bt-tete"><button type="button" class="bt-ecoute">🔊 Écouter</button><button type="button" class="bt-x" aria-label="Fermer">✕</button></div><div class="bt-corps"></div><div class="bt-pied"></div></div></div>');
+    o = $('bilan-texte');
+    o.querySelector('.bt-x').addEventListener('click', fermeBilanTexte);
+    o.addEventListener('click', (ev) => { if (ev.target === o) fermeBilanTexte(); });
+  }
+  o.querySelector('.bt-corps').innerHTML = `<h2>${B.titre}</h2><p class="bt-intro">${B.intro}</p>`
+    + B.parties.map((p, i) => `<h3>${i + 1}. ${p.titre}</h3><p>${p.texte}</p>`).join('')
+    + (B.culture ? `<h3>Pour aller plus loin</h3><p>${B.culture}</p>` : '');
+  const q1 = PARCOURS[partie].findIndex((x) => x.bilanQuiz && x.classes.some((c) => e.classes.includes(c)));
+  o.querySelector('.bt-pied').innerHTML = q1 >= 0 ? '<button type="button" class="primary-button bt-quiz">Vérifie que tu as compris : Quiz 1 →</button>' : '';
+  o.querySelector('.bt-quiz')?.addEventListener('click', () => {
+    fermeBilanTexte();
+    const b = document.querySelector(`[data-partie-ex="${partie}"][data-k="${q1}"]`);
+    if (b) b.click();
+  });
+  const ecoute = o.querySelector('.bt-ecoute');
+  ecoute.onclick = () => {
+    if ('speechSynthesis' in window && speechSynthesis.speaking) { speechSynthesis.cancel(); ecoute.textContent = '🔊 Écouter'; return; }
+    ecoute.textContent = '⏹ Arrêter';
+    try { speak(bilanTexteBrut(B), 'femme', 'phrase'); } catch (x) {}
+  };
+  ecoute.textContent = '🔊 Écouter';
+  o.classList.remove('hidden');
+  o.querySelector('.bt-carte').scrollTop = 0;
+}
+function fermeBilanTexte() {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  $('bilan-texte')?.classList.add('hidden');
+}
+(function styleBilanTexte() {
+  const st = document.createElement('style');
+  st.textContent = `.bilan-texte{position:fixed;inset:0;z-index:300;background:rgba(20,16,10,.55);display:flex;align-items:center;justify-content:center;padding:14px}
+.bilan-texte.hidden{display:none}
+.bt-carte{background:#fffdf9;max-width:760px;width:100%;max-height:92vh;overflow:auto;border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.35);padding:18px 26px 22px;font-family:Georgia,'Times New Roman',serif;color:#24313f}
+.bt-tete{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-18px;background:#fffdf9;padding:6px 0}
+.bt-ecoute,.bt-x{border:1px solid #ded8cc;background:#fff;border-radius:18px;padding:6px 12px;cursor:pointer;font:600 .9rem Arial,sans-serif}
+.bt-corps h2{font-weight:400;color:#7a5c35;margin:6px 0 10px;font-size:1.45rem}
+.bt-corps h3{font:700 1rem Arial,sans-serif;color:#7a5c35;margin:16px 0 4px;letter-spacing:.02em}
+.bt-corps p{line-height:1.6;margin:4px 0;text-align:justify}
+.bt-intro{font-style:italic}
+.bt-pied{text-align:center;margin-top:18px}
+.home-mode-button.bilan.bilan-lire,.home-mode-button.bilan.bilan-lire *{background:#f3e6c9 !important;color:#5a3b1e !important}.home-mode-button.bilan.bilan-lire{border:3px solid #7a5c35 !important}.home-mode-button.bilan.bilan-lire strong{color:#7a5c35 !important}`;
+  document.head.appendChild(st);
+})();
+/* l'étiquette au-dessus de la question : « Question sur le bilan » plutôt que « Question de cours » */
+const bilanQuestionsQuiz0 = questionsQuiz;
+questionsQuiz = function (cle, n) {
+  const L = bilanQuestionsQuiz0(cle, n);
+  if (String(cle).startsWith('bilan-')) L.forEach((q) => { q.enonce = q.enonce.replace('>Question de cours<', '>Question sur le bilan<'); });
+  return L;
+};
+try { dessinePortail(); } catch (e) {}

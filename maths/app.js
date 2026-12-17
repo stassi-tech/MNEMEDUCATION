@@ -66,7 +66,7 @@
    v47 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v48 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v59';
+const APP_VERSION = 'v60';
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
    v6 : les exercices et les quiz de cours du 6e – 5e (relatifs, calcul littéral, π, statistiques, probabilités, symétrie centrale…).
@@ -8880,7 +8880,7 @@ function diapoAvecNom(s, x) {
     const prol = L.filter((e) => e.prolongement && e.quizCulture && QUIZ[e.quizCulture] && e.classes.includes(C.id));
     if (sav.length + prol.length < 2) return;
     const cle = `cult-${C.id}-${partie}`;
-    QUIZ[cle] = [...sav.flatMap((s) => s.questions.map((x) => diapoAvecNom(s, x))), ...prol.flatMap((e) => QUIZ[e.quizCulture])];
+    QUIZ[cle] = [...sav.flatMap((s) => s.questions.map((x) => diapoAvecNom(s, x))), ...prol.flatMap((e) => QUIZ[e.quizCulture].map((x) => diapoAvecNom({ nom: e.titre.split(' : ').pop() }, x)))];   /* 17 déc. 2026 : les prolongements aussi */
     NOTION_QUIZ[cle] = 'Culture : savants, métiers, œuvres d\'art…';
     const n = Math.min(12, QUIZ[cle].length);
     const noms = [...sav.map((s) => s.nom.replace(/ \(.*\)$/, '')), ...prol.map((e) => e.titre.split(' : ')[0].toLowerCase())];

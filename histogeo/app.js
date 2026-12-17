@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v33';
+const APP_VERSION = 'v35';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -6072,6 +6072,210 @@ const SAVANTS = [
    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Lincoln_Memorial_east_side.JPG?width=1280",
    "leg": "Le Lincoln Memorial, à Washington, devant lequel j'ai fait mon grand discours"
   }
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Rouget de Lisle",
+  "dates": "1760 – 1836",
+  "domaine": "Enseignement moral et civique",
+  "voix": "homme",
+  "id": "rouget-de-lisle",
+  "partie": "emc",
+  "apres": "ce-emc-republique",
+  "titre": "Rouget de Lisle et la Marseillaise",
+  "retenir": "Officier et musicien, il a écrit la Marseillaise à Strasbourg en 1792 ; elle est devenue l'hymne national de la France.",
+  "texte": "Je m'appelle Claude-Joseph Rouget de Lisle. Je suis né à Lons-le-Saunier, dans le Jura, en 1760. Je suis devenu officier dans l'armée, mais j'aimais aussi beaucoup la musique et la poésie. En avril 1792, j'étais à Strasbourg. La France venait d'entrer en guerre contre l'Autriche. Le maire de la ville, monsieur de Dietrich, a demandé un chant pour donner du courage aux soldats. Pendant la nuit, j'ai écrit les paroles et la musique d'un chant de guerre pour l'armée du Rhin. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Pils_-_Rouget_de_Lisle_chantant_la_Marseillaise.jpg?width=1280 | Je chante mon chant pour la première fois chez le maire de Strasbourg, peint par Isidore Pils | enchaîné 10] Le lendemain, je l'ai chanté pour la première fois chez le maire. Quelques mois plus tard, des soldats venus de Marseille l'ont chanté en marchant jusqu'à Paris. Les Parisiens l'ont donc appelé « la Marseillaise ». [image: https://commons.wikimedia.org/wiki/Special:FilePath/Le_D%C3%A9part_des_Volontaires_%28La_Marseillaise%29_par_Rude%2C_Arc_de_Triomphe_Etoile_Paris.jpg?width=1280 | La Marseillaise, sculptée par François Rude sur l'Arc de Triomphe, à Paris | enchaîné 10] Mon chant est devenu l'hymne national de la France. On le chante aujourd'hui pendant les fêtes, comme le 14 Juillet, pendant les cérémonies, et avant les matchs de l'équipe de France. Le sculpteur François Rude l'a même représenté sur l'Arc de Triomphe. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Statue_de_Rouget_de_Lisle_Lons_le_Saunier_01.jpg?width=1280 | Ma statue, sculptée par Bartholdi, dans ma ville natale de Lons-le-Saunier | enchaîné 10] Je suis mort à Choisy-le-Roi, près de Paris, en 1836. Aujourd'hui, mes cendres reposent aux Invalides, à Paris, et ma statue, sculptée par Bartholdi, se dresse dans ma ville natale. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quel chant est-ce que Rouget de Lisle a écrit ?",
+    "r": "la Marseillaise",
+    "f": [
+     "Frère Jacques",
+     "Au clair de la lune"
+    ],
+    "e": "Il a écrit <strong>la Marseillaise</strong>, en 1792."
+   },
+   {
+    "q": "Dans quelle ville est-ce qu'il a écrit ce chant ?",
+    "r": "à Strasbourg",
+    "f": [
+     "à Marseille",
+     "à Paris"
+    ],
+    "e": "À <strong>Strasbourg</strong>, en une nuit."
+   },
+   {
+    "q": "Pourquoi est-ce que ce chant s'appelle la Marseillaise ?",
+    "r": "parce que des soldats venus de Marseille le chantaient en arrivant à Paris",
+    "f": [
+     "parce que Rouget de Lisle est né à Marseille, au bord de la mer",
+     "parce qu'il a été écrit sur un bateau, dans le port de Marseille"
+    ],
+    "e": "Les Parisiens l'ont entendu chanter par les soldats <strong>marseillais</strong>."
+   },
+   {
+    "q": "Qu'est-ce que la Marseillaise est devenue ?",
+    "r": "l'hymne national de la France",
+    "f": [
+     "la chanson de toutes les écoles du monde",
+     "le chant préféré des rois de France"
+    ],
+    "e": "C'est l'<strong>hymne national</strong>, l'un des symboles de la République."
+   },
+   {
+    "q": "Où est-ce qu'on peut voir la Marseillaise sculptée dans la pierre ?",
+    "r": "sur l'Arc de Triomphe, à Paris",
+    "f": [
+     "sur la tour Eiffel, à Paris",
+     "au château de Versailles"
+    ],
+    "e": "Le sculpteur <strong>François Rude</strong> l'a représentée sur l'Arc de Triomphe."
+   }
+  ],
+  "cours": [
+   0,
+   3
+  ],
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Claude-Joseph_Rouget_de_Lisle_MET_SF2007_161_2_img1.jpg?width=1280",
+   "leg": "Rouget de Lisle, sur une médaille"
+  }
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "René Cassin",
+  "dates": "1887 – 1976",
+  "domaine": "Enseignement moral et civique",
+  "voix": "homme",
+  "id": "cassin",
+  "partie": "emc",
+  "apres": "cm-emc-republique",
+  "titre": "René Cassin et les droits de l'homme",
+  "retenir": "Juriste de la France libre, il a participé à l'écriture de la Déclaration universelle des droits de l'homme, adoptée à Paris en 1948 ; prix Nobel de la paix en 1968.",
+  "texte": "Je m'appelle René Cassin. Je suis né à Bayonne, au Pays basque, en 1887. J'ai étudié le droit, c'est-à-dire les lois. Pendant la Première Guerre mondiale, j'ai été soldat, et j'ai été très gravement blessé. Après la guerre, j'ai défendu les droits des soldats blessés, des veuves et des orphelins. En 1940, quand la France a été battue, j'ai rejoint le général de Gaulle à Londres : j'ai écrit les textes de la France libre. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Side_View_of_the_Palais_de_Chaillot.jpg?width=1280 | Le palais de Chaillot, à Paris | enchaîné 10] Après la guerre, les pays du monde ont créé l'ONU pour garder la paix. On m'a demandé de participer à l'écriture d'un grand texte : la Déclaration universelle des droits de l'homme. « Universelle », cela veut dire qu'elle vaut pour tous les êtres humains, partout dans le monde. Le 10 décembre 1948, elle a été adoptée à Paris, au palais de Chaillot. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Declaration_of_the_Rights_of_Man_and_of_the_Citizen_in_1789.jpg?width=1280 | La Déclaration des droits de l'homme et du citoyen de 1789 | enchaîné 10] Elle prolonge la Déclaration des droits de l'homme et du citoyen, écrite pendant la Révolution française. Son premier article dit que tous les êtres humains naissent libres et égaux en dignité et en droits. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Dalle_pour_l%27Europe_%28Strasbourg%29-Ren%C3%A9_Cassin.jpg?width=1280 | Mon nom, sur une dalle pour l'Europe, à Strasbourg | enchaîné 10] J'ai ensuite présidé la Cour européenne des droits de l'homme, à Strasbourg, qui protège les droits des Européens. En 1968, j'ai reçu le prix Nobel de la paix. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Fa%C3%A7ade_Panth%C3%A9on_Paris_1.jpg?width=1280 | Le Panthéon, à Paris | enchaîné 10] Je suis mort à Paris en 1976. Mes cendres reposent au Panthéon, avec de grands personnages de l'histoire de France. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quel grand texte est-ce que René Cassin a aidé à écrire ?",
+    "r": "la Déclaration universelle des droits de l'homme",
+    "f": [
+     "la Constitution des États-Unis d'Amérique",
+     "le Code civil de Napoléon Bonaparte"
+    ],
+    "e": "La <strong>Déclaration universelle des droits de l'homme</strong>, en 1948."
+   },
+   {
+    "q": "Que veut dire « universelle » ?",
+    "r": "qu'elle vaut pour tous les êtres humains, partout dans le monde",
+    "f": [
+     "qu'elle vaut seulement pour les Français, en France",
+     "qu'elle a été écrite dans une seule langue, le latin"
+    ],
+    "e": "<strong>Universelle</strong> : pour tous, partout."
+   },
+   {
+    "q": "Dans quelle ville est-ce que cette déclaration a été adoptée, en 1948 ?",
+    "r": "à Paris, au palais de Chaillot",
+    "f": [
+     "à New York, au siège de l'ONU",
+     "à Londres, au palais de Westminster"
+    ],
+    "e": "À <strong>Paris</strong>, le 10 décembre 1948."
+   },
+   {
+    "q": "Quel prix est-ce que René Cassin a reçu en 1968 ?",
+    "r": "le prix Nobel de la paix",
+    "f": [
+     "la Palme d'or du cinéma",
+     "le prix Goncourt de littérature"
+    ],
+    "e": "Le <strong>prix Nobel de la paix</strong>."
+   },
+   {
+    "q": "Qui est-ce que René Cassin a rejoint à Londres en 1940 ?",
+    "r": "le général de Gaulle",
+    "f": [
+     "le maréchal Pétain",
+     "l'empereur Napoléon"
+    ],
+    "e": "Il a rejoint <strong>de Gaulle</strong> et la France libre."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ],
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Tombeau_de_Ren%C3%A9_Cassin_%281887%E2%80%931976%29_1.jpg?width=1280",
+   "leg": "Le tombeau de René Cassin, au Panthéon"
+  }
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Émile Zola",
+  "dates": "1840 – 1902",
+  "domaine": "Histoire",
+  "voix": "homme",
+  "id": "zola",
+  "partie": "histoire",
+  "apres": "43-france19",
+  "titre": "Émile Zola et l'affaire Dreyfus",
+  "retenir": "Romancier du peuple et des ouvriers, auteur de Germinal, il a pris la défense du capitaine Dreyfus avec « J'accuse…! » en 1898.",
+  "texte": "Je m'appelle Émile Zola. Je suis né à Paris en 1840, et j'ai grandi à Aix-en-Provence, où le peintre Paul Cézanne a été mon ami d'enfance. Jeune homme, j'ai travaillé chez un éditeur, puis comme journaliste. J'ai défendu les peintres que l'on refusait alors, comme Édouard Manet. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Manet%2C_Edouard_-_Portrait_of_Emile_Zola.jpg?width=1280 | Mon portrait, peint par Édouard Manet en 1868 | enchaîné 10] Pour me remercier, Manet a fait mon portrait. Puis j'ai écrit une grande série de vingt romans, Les Rougon-Macquart, qui racontent la vie d'une famille sous le Second Empire : les ouvriers, les paysans, les commerçants, les riches et les pauvres. [image: https://commons.wikimedia.org/wiki/Special:FilePath/La_R%C3%A9volte_des_ouvriers_%28Germinal%29_-_estampe_-_Henri_Rivi%C3%A8re_%3B_%C3%89mile_Zola_-_btv1b10840294c.jpg?width=1280 | La révolte des mineurs de Germinal, gravée par Henri Rivière | enchaîné 10] Dans Germinal, j'ai raconté la vie terrible des mineurs du Nord et leur grève. Pour l'écrire, je suis descendu moi-même dans une mine. [image: https://commons.wikimedia.org/wiki/Special:FilePath/D%C3%A9gradation_d%27Alfred_Dreyfus_-_Le_Petit_Journal_%28janvier_1895%29.jpg?width=1280 | La dégradation du capitaine Dreyfus, en une du Petit Journal, en janvier 1895 | enchaîné 10] En 1894, un officier juif, le capitaine Alfred Dreyfus, a été accusé à tort d'avoir livré des secrets à l'Allemagne. Il a été condamné, humilié devant ses camarades, et envoyé au bagne. Peu à peu, des preuves ont montré qu'il était innocent, mais l'armée refusait de le reconnaître. [image: https://commons.wikimedia.org/wiki/Special:FilePath/J%27accuse_-_Gallica_-_page_1.jpg?width=1280 | « J'accuse…! », en une du journal L'Aurore, le 13 janvier 1898 | enchaîné 10] Le 13 janvier 1898, j'ai publié dans le journal L'Aurore une lettre au président de la République : « J'accuse…! ». J'y dénonçais ceux qui avaient condamné un innocent. J'ai été condamné à mon tour, et j'ai dû m'exiler en Angleterre. La France s'est déchirée entre ceux qui défendaient Dreyfus et ceux qui l'accusaient. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Panth%C3%A9on_%C3%89mile_Zola.JPG?width=1280 | Mon tombeau, au Panthéon | enchaîné 10] Je suis mort à Paris en 1902. Quatre ans plus tard, Dreyfus a été reconnu innocent et réintégré dans l'armée. En 1908, mes cendres ont été transférées au Panthéon. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quel peintre a fait le portrait d'Émile Zola en 1868 ?",
+    "r": "Édouard Manet",
+    "f": [
+     "Eugène Delacroix",
+     "Jacques-Louis David"
+    ],
+    "e": "<strong>Manet</strong>, que Zola avait défendu."
+   },
+   {
+    "q": "Que raconte le roman Germinal ?",
+    "r": "la vie terrible des mineurs du Nord et leur grève",
+    "f": [
+     "la vie des nobles à la cour de Louis XIV, à Versailles",
+     "un long voyage autour du monde en quatre-vingts jours"
+    ],
+    "e": "<strong>Germinal</strong> raconte une grève de mineurs."
+   },
+   {
+    "q": "De quoi est-ce que le capitaine Dreyfus a été accusé à tort ?",
+    "r": "d'avoir livré des secrets militaires à l'Allemagne",
+    "f": [
+     "d'avoir volé l'argent destiné aux soldats",
+     "d'avoir déserté pendant une grande bataille"
+    ],
+    "e": "De <strong>trahison</strong> : il était innocent."
+   },
+   {
+    "q": "Comment s'appelle la lettre que Zola a publiée en 1898 ?",
+    "r": "« J'accuse…! »",
+    "f": [
+     "« La Marseillaise »",
+     "« Les Misérables »"
+    ],
+    "e": "« <strong>J'accuse…!</strong> », dans le journal L'Aurore."
+   },
+   {
+    "q": "Où reposent aujourd'hui les cendres de Zola ?",
+    "r": "au Panthéon",
+    "f": [
+     "aux Invalides",
+     "à Versailles"
+    ],
+    "e": "Au <strong>Panthéon</strong>, depuis 1908."
+   }
+  ],
+  "cours": [
+   2,
+   3
+  ],
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Manet%2C_Edouard_-_Portrait_of_Emile_Zola.jpg?width=1280",
+   "leg": "Émile Zola, peint par Édouard Manet"
+  }
  }
 ];
 /* ============================================================
@@ -11703,9 +11907,20 @@ function diapoEntreeParcours(sav) {
     });
     /* les questions « à retenir » rejoignent le quiz de cours de la partie */
     const cours = QUIZ[`${L[k].classes[0]}-${s.partie}`];
-    if (cours && s.cours) s.cours.forEach((i) => { if (s.questions[i]) cours.push(s.questions[i]); });
+    if (cours && s.cours) s.cours.forEach((i) => { if (s.questions[i]) cours.push(diapoAvecNom(s, s.questions[i])); });
   });
 })();
+/* 13 déc. 2026 (Stéphane) : dans le quiz de culture (et le quiz de cours), les questions viennent de plusieurs films :
+   « son livre », « il »… ne disent plus de qui on parle. Si la question ne nomme pas le savant, on met son nom devant. */
+function diapoAvecNom(s, x) {
+  const nom = String((s && s.nom) || '').replace(/ \(.*\)$/, '');
+  const plat = (t) => String(t || '').replace(/<[^>]+>/g, '').replace(/\*/g, '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const mots = plat(nom).split(/[\s'’-]+/).filter((m) => m.length >= 4 && !['madame', 'monsieur', 'saint', 'sainte'].includes(m));
+  if (!x || !mots.length || mots.some((m) => plat(x.q).includes(m))) return x;
+  const petit = /^(?:Qu['’]|L['’]|D['’]|(?:Dans|Quel|Quelle|Quels|Quelles|Qui|Que|Quoi|Où|Comment|Pourquoi|Combien|À|Au|Aux|En|De|Du|Des|Le|La|Les|Un|Une|Pour|Avec|Sur|Par|Lequel|Laquelle|Lesquels|Lesquelles|Selon|Après|Avant|Pendant|Chez|Contre|Il|Elle|Son|Sa|Ses|Ce|Cet|Cette|Ces|Est-ce|Parmi|Grâce|Quand|Lors|Lorsque|Si|On|Chaque|Tout|Toute|Tous|Toutes|Plus|Comme|Entre|Vers|Depuis)(?=[\s,'’]))/;
+  const q = petit.test(x.q) ? x.q.charAt(0).toLowerCase() + x.q.slice(1) : x.q;
+  return { ...x, q: `${nom} : ${q}`, v: x.v ? `${nom} : ${x.v}` : x.v };
+}
 /* 3 déc. 2026 (idée de Stéphane) : le QUIZ DE CULTURE. Après le quiz de cours de chaque page (un niveau, un domaine),
    un quiz qui reprend les questions de tous les films de la page : les savants et leurs réalisations. Il vient en
    « Quiz 2 », après le quiz de cours, et seulement s'il y a au moins deux films sur la page. */
@@ -11718,7 +11933,7 @@ function diapoEntreeParcours(sav) {
     const prol = L.filter((e) => e.prolongement && e.quizCulture && QUIZ[e.quizCulture] && e.classes.includes(C.id));
     if (sav.length + prol.length < 2) return;
     const cle = `cult-${C.id}-${partie}`;
-    QUIZ[cle] = [...sav.flatMap((s) => s.questions), ...prol.flatMap((e) => QUIZ[e.quizCulture])];
+    QUIZ[cle] = [...sav.flatMap((s) => s.questions.map((x) => diapoAvecNom(s, x))), ...prol.flatMap((e) => QUIZ[e.quizCulture].map((x) => diapoAvecNom({ nom: e.titre.split(' : ').pop() }, x)))];   /* 17 déc. 2026 : les prolongements aussi */
     NOTION_QUIZ[cle] = 'Culture : personnages, métiers, œuvres d\'art…';
     const n = Math.min(12, QUIZ[cle].length);
     const noms = [...sav.map((s) => s.nom.replace(/ \(.*\)$/, '')), ...prol.map((e) => e.titre.split(' : ')[0].toLowerCase())];

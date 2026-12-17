@@ -1,5 +1,5 @@
 /* ============================================================
-   MNEMEDUCATION — affichage.js (v9, 17 déc. 2026 ; v9 : plus d'inversion du sujet dans les questions (« est-ce que ») ; v8 : bouton « Suivant » en fin de partie pour continuer le parcours ; après un sans-faute, plus de « réponses qui t'ont échappé » ; v7 : v7 : le lien vers Mnemart va à mnemart.fr/peinturesculpture/, nouvelle adresse de l'application de peinture ; v6 : arrivée directe depuis le moteur de recherche du portail (?aller=…) ; v5 : les encarts bleus « Lire et voir » (fiche + petits diaporamas) ; v4 : étiquettes « Personnage », « Métier », « Loisir » et lien vers le diaporama de l'artiste dans Mnemart ; v2 : la technologie, en violet ; v3 : « Ton parcours » et quiz de culture selon le parcours choisi)
+   MNEMEDUCATION — affichage.js (v10, 17 déc. 2026 ; v10 : sur le portail, pas de case seule au bout d'une rangée dans les groupes Bilan / Quiz ; v9 : plus d'inversion du sujet dans les questions (« est-ce que ») ; v8 : bouton « Suivant » en fin de partie pour continuer le parcours ; après un sans-faute, plus de « réponses qui t'ont échappé » ; v7 : v7 : le lien vers Mnemart va à mnemart.fr/peinturesculpture/, nouvelle adresse de l'application de peinture ; v6 : arrivée directe depuis le moteur de recherche du portail (?aller=…) ; v5 : les encarts bleus « Lire et voir » (fiche + petits diaporamas) ; v4 : étiquettes « Personnage », « Métier », « Loisir » et lien vers le diaporama de l'artiste dans Mnemart ; v2 : la technologie, en violet ; v3 : « Ton parcours » et quiz de culture selon le parcours choisi)
    Commun à toutes les applications. Deux choses, demandées par Stéphane :
    1. UN CODE COULEUR POUR LES PROLONGEMENTS, dans la liste des exercices :
         noir   = un personnage (savant, écrivain, personnage historique)
@@ -530,4 +530,28 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
   };
   if (app !== 'ortho') enrobe('fabriqueQuestions');
   enrobe('questionsQuiz');
+})();
+
+/* ============================================================
+   v10 (17 déc. 2026, demande de Stéphane) : DES RANGÉES COMPLÈTES SUR LE PORTAIL.
+   Les cases vont deux par deux. Quand un groupe de cases de bilan (Bilan, Quiz 1, Quiz 2…) en compte un nombre impair,
+   la dernière prend toute la largeur : on n'a plus l'impression qu'il manque une case.
+   (Pour les exercices, on ajoute plutôt une vraie case : un exercice ou un diaporama.)
+   ============================================================ */
+(function () {
+  if (/[?&]atelier=1/.test(location.search)) return;
+  const equilibre = (liste) => {
+    let groupe = [];
+    const ferme = () => {
+      groupe.forEach((b) => { b.style.gridColumn = ''; });
+      if (groupe.length % 2 === 1 && groupe.every((b) => b.classList.contains('bilan'))) groupe[groupe.length - 1].style.gridColumn = '1 / -1';
+      groupe = [];
+    };
+    [...liste.children].forEach((el) => { if (el.matches('.home-etape, p, h3, h4')) ferme(); else groupe.push(el); });
+    ferme();
+  };
+  const tout = () => document.querySelectorAll('[data-liste]').forEach(equilibre);
+  const obs = new MutationObserver(() => { obs.disconnect(); tout(); go(); });
+  const go = () => document.querySelectorAll('[data-liste]').forEach((l) => obs.observe(l, { childList: true }));
+  tout(); go();
 })();
