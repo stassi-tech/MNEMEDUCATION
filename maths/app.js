@@ -66,7 +66,7 @@
    v47 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v48 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v60';
+const APP_VERSION = 'v61';
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
    v6 : les exercices et les quiz de cours du 6e – 5e (relatifs, calcul littéral, π, statistiques, probabilités, symétrie centrale…).
@@ -7188,6 +7188,346 @@ const SAVANTS = [
      }
     ]
    }
+  ]
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Gustave Eiffel",
+  "dates": "1832 – 1923",
+  "domaine": "Longueurs et masses",
+  "voix": "homme",
+  "id": "eiffel",
+  "partie": "grandeurs",
+  "apres": "ce-perim",
+  "titre": "Gustave Eiffel et sa tour de trois cents mètres",
+  "retenir": "Ingénieur des ponts de fer, il a construit pour l'Exposition universelle de 1889 la tour Eiffel, haute de trois cents mètres à l'origine.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Buste_Eiffel_par_Bourdelle.jpg?width=1280",
+   "leg": "Le buste de Gustave Eiffel, par Antoine Bourdelle, au pied de la tour"
+  },
+  "texte": "Je m'appelle Gustave Eiffel. Je suis né à Dijon en 1832. Je suis devenu ingénieur : je calculais et je construisais de grands ouvrages en fer, surtout des ponts pour les trains. [image: https://commons.wikimedia.org/wiki/Special:FilePath/00_0526_Viaduc_de_Garabit_-_D%C3%A9partement_Cantal%2C_Frankreich.jpg?width=1280 | Le viaduc de Garabit, dans le Cantal, un de mes ponts de fer | enchaîné 10] Pour bien construire, il faut tout mesurer : les longueurs en mètres, les masses en tonnes. Une seule erreur de calcul, et le pont pourrait tomber. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Tour_Eiffel%2C_Juillet_1888.jpg?width=1280 | Ma tour en construction, en juillet 1888 | enchaîné 10] Pour l'Exposition universelle de 1889, à Paris, j'ai construit une tour de fer immense. Il a fallu plus de dix-huit mille pièces de fer, assemblées avec deux millions et demi de rivets. Le chantier a duré un peu plus de deux ans. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Tour_Eiffel_Wikimedia_Commons.jpg?width=1280 | La tour Eiffel, vue du Champ-de-Mars | enchaîné 10] Ma tour mesurait trois cents mètres de haut : c'était alors le monument le plus haut du monde. Avec ses antennes, elle dépasse aujourd'hui trois cent trente mètres. Son fer pèse à lui seul plus de sept mille tonnes. Beaucoup de gens la trouvaient laide, et elle devait être démontée au bout de vingt ans. Elle est restée, et elle est devenue le symbole de Paris. Je suis mort en 1923. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quelle était la hauteur de la tour Eiffel à sa construction ?",
+    "r": "trois cents mètres",
+    "f": [
+     "trente mètres",
+     "trois mille mètres"
+    ],
+    "e": "<strong>300 mètres</strong>, et plus de 330 aujourd'hui avec ses antennes."
+   },
+   {
+    "q": "Pour quel événement est-ce que la tour a été construite ?",
+    "r": "l'Exposition universelle de 1889",
+    "f": [
+     "les Jeux olympiques de Paris",
+     "le couronnement d'un roi"
+    ],
+    "e": "Pour l'<strong>Exposition universelle</strong> de 1889."
+   },
+   {
+    "q": "En quelle unité est-ce qu'on mesure la masse du fer de la tour ?",
+    "r": "en tonnes",
+    "f": [
+     "en mètres",
+     "en litres"
+    ],
+    "e": "Plus de sept mille <strong>tonnes</strong> de fer."
+   },
+   {
+    "q": "Quel était le métier de Gustave Eiffel ?",
+    "r": "ingénieur",
+    "f": [
+     "boulanger",
+     "peintre"
+    ],
+    "e": "Il était <strong>ingénieur</strong> et construisait des ponts de fer."
+   },
+   {
+    "q": "Avec quel matériau est-ce que la tour Eiffel est construite ?",
+    "r": "le fer",
+    "f": [
+     "la pierre",
+     "le bois"
+    ],
+    "e": "En <strong>fer</strong>, comme ses ponts."
+   }
+  ],
+  "cours": [
+   0,
+   2
+  ]
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Khéops",
+  "dates": "Pharaon d'Égypte, il y a environ quatre mille cinq cents ans",
+  "domaine": "Les solides : la pyramide",
+  "voix": "homme",
+  "id": "kheops",
+  "partie": "geometrie",
+  "apres": "ce-solides",
+  "titre": "Khéops et la grande pyramide",
+  "retenir": "Pharaon d'Égypte, il a fait construire à Gizeh la plus grande des pyramides : un solide à base carrée, avec quatre faces en triangle.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Kairo_Museum_Statuette_Cheops_03_%28cropped%29.jpg?width=1280",
+   "leg": "La petite statuette d'ivoire de Khéops, au musée du Caire"
+  },
+  "texte": "Je m'appelle Khéops. J'étais pharaon, le roi de l'Égypte, il y a environ quatre mille cinq cents ans. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Kairo_Museum_Statuette_Cheops_03_%28cropped%29.jpg?width=1280 | Ma statuette d'ivoire, haute comme ton doigt | enchaîné 10] De moi, on n'a retrouvé qu'une toute petite statue en ivoire, à peine plus haute que ton doigt. Mais j'ai laissé le plus grand monument de l'Antiquité : ma pyramide, à Gizeh, près du Nil. C'est là qu'on devait garder mon corps après ma mort. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Kheops-Pyramid.jpg?width=1280 | Ma pyramide, à Gizeh | enchaîné 10] Ma pyramide est un solide. Sa base est un carré, et elle a quatre faces en forme de triangle, qui se rejoignent tout en haut, au sommet. Elle a donc cinq faces en tout, en comptant la base. Chaque côté de la base mesure environ deux cent trente mètres. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Pyramides_de_Guiz%C3%A8h_-_vue_g%C3%A9n%C3%A9rale_des_pyramides%2C_prise_du_sud-est_-_dessin_-_C%C3%A9cile_del._-_btv1b53096718q.jpg?width=1280 | Les pyramides de Gizeh, dessinées par un voyageur il y a deux cents ans | enchaîné 10] Des milliers d'ouvriers ont taillé et déplacé plus de deux millions de blocs de pierre. Pendant près de quatre mille ans, ma pyramide a été le monument le plus haut du monde. C'est la seule des sept merveilles du monde antique qui existe encore. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quelle est la forme de la base de la pyramide de Khéops ?",
+    "r": "un carré",
+    "f": [
+     "un cercle",
+     "un triangle"
+    ],
+    "e": "La base est un <strong>carré</strong>."
+   },
+   {
+    "q": "Quelle forme ont les faces de côté de la pyramide ?",
+    "r": "des triangles",
+    "f": [
+     "des rectangles",
+     "des cercles"
+    ],
+    "e": "Quatre faces en <strong>triangle</strong>."
+   },
+   {
+    "q": "Combien de faces a la pyramide, en comptant la base ?",
+    "r": "cinq",
+    "f": [
+     "quatre",
+     "six"
+    ],
+    "e": "Quatre triangles et un carré : <strong>cinq</strong> faces."
+   },
+   {
+    "q": "Qui était Khéops ?",
+    "r": "un pharaon, roi de l'Égypte",
+    "f": [
+     "un empereur romain",
+     "un chevalier du Moyen Âge"
+    ],
+    "e": "Un <strong>pharaon</strong> d'Égypte."
+   },
+   {
+    "q": "Près de quel fleuve se trouve la pyramide ?",
+    "r": "le Nil",
+    "f": [
+     "la Seine",
+     "le Rhin"
+    ],
+    "e": "À Gizeh, près du <strong>Nil</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   2
+  ]
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Ahmès",
+  "dates": "Scribe égyptien, il y a environ trois mille cinq cents ans",
+  "domaine": "Les fractions",
+  "voix": "homme",
+  "id": "ahmes",
+  "partie": "nombres",
+  "apres": "65-frac",
+  "titre": "Ahmès, le scribe des fractions",
+  "retenir": "Scribe égyptien, il a recopié le papyrus Rhind, le plus célèbre livre de mathématiques de l'Égypte ancienne, où les fractions s'écrivent comme des sommes de fractions de numérateur 1.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Egyptian_A%27h-mos%C3%A8_or_Rhind_Papyrus_%281065x1330%29.png?width=1280",
+   "leg": "Une partie du papyrus Rhind, recopié par le scribe Ahmès"
+  },
+  "texte": "Je m'appelle Ahmès. J'étais scribe en Égypte, il y a environ trois mille cinq cents ans. Un scribe savait lire, écrire et compter : un métier rare et respecté. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Rhind_Mathematical_Papyrus.jpg?width=1280 | Un détail du papyrus Rhind, au British Museum, à Londres | enchaîné 10] J'ai recopié, sur un long rouleau de papyrus, un livre de mathématiques plus ancien encore. Il commence par ces mots : méthode pour entrer dans la connaissance de toutes les choses. On y trouve des problèmes de partage, de pains, de grains, d'aires de champs, et de pyramides. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Egyptian_A%27h-mos%C3%A8_or_Rhind_Papyrus_%281065x1330%29.png?width=1280 | Une autre partie du papyrus | enchaîné 10] Nous, les Égyptiens, nous écrivions les fractions d'une façon particulière : seulement avec des fractions dont le numérateur est un, comme un tiers ou un cinquième. Pour écrire deux cinquièmes, j'écrivais un tiers plus un quinzième. Mon papyrus contient tout un tableau de ces calculs. [image: https://commons.wikimedia.org/wiki/Special:FilePath/The_Wedjat-Eye_Amulets%2C_that_signify_the_left_eye_of_Horus%2C_supposedly_protecting_the_wearer_from_Evil_Eye%2C_Birmingham_Museum_and_Art_Gallery.jpg?width=1280 | Des amulettes en forme d'œil d'Horus | enchaîné 10] Pour partager le grain, les scribes utilisaient aussi des moitiés, des quarts, des huitièmes, et ainsi de suite. Mon rouleau a été acheté en Égypte, à Louxor, par un Écossais, Henry Rhind, en 1858. Voilà pourquoi on l'appelle le papyrus Rhind. Il est aujourd'hui au British Museum, à Londres. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quel était le métier d'Ahmès ?",
+    "r": "scribe",
+    "f": [
+     "pharaon",
+     "marin"
+    ],
+    "e": "Un <strong>scribe</strong> savait lire, écrire et compter."
+   },
+   {
+    "q": "Comment est-ce que les Égyptiens écrivaient les fractions ?",
+    "r": "comme des sommes de fractions dont le numérateur est un",
+    "f": [
+     "toujours avec un numérateur égal à dix",
+     "avec des nombres à virgule, comme nous"
+    ],
+    "e": "Deux cinquièmes = <strong>un tiers + un quinzième</strong>."
+   },
+   {
+    "q": "Pourquoi est-ce que le papyrus s'appelle « Rhind » ?",
+    "r": "du nom d'Henry Rhind, l'Écossais qui l'a acheté en 1858",
+    "f": [
+     "du nom du fleuve qui traverse l'Égypte",
+     "du nom du pharaon qui l'a commandé"
+    ],
+    "e": "Henry <strong>Rhind</strong> l'a acheté à Louxor."
+   },
+   {
+    "q": "Quel problème est-ce qu'on trouve dans le papyrus Rhind ?",
+    "r": "des partages de pains et de grains",
+    "f": [
+     "des calculs de vitesse de trains",
+     "des problèmes de monnaie en euros"
+    ],
+    "e": "Des <strong>partages</strong>, des aires, des pyramides."
+   },
+   {
+    "q": "Où est conservé aujourd'hui le papyrus Rhind ?",
+    "r": "au British Museum, à Londres",
+    "f": [
+     "au musée du Louvre, à Paris",
+     "au musée du Caire, en Égypte"
+    ],
+    "e": "Au <strong>British Museum</strong>, à Londres."
+   }
+  ],
+  "cours": [
+   1
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Évariste Galois",
+  "dates": "1811 – 1832",
+  "domaine": "Les équations",
+  "voix": "homme",
+  "id": "galois",
+  "partie": "nombres",
+  "apres": "43-equ",
+  "titre": "Évariste Galois, le génie des équations",
+  "retenir": "Mort à vingt ans, il a découvert quand une équation peut se résoudre par une formule, en inventant la notion de groupe, une des bases des mathématiques modernes.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89variste_Galois_par_son_fr%C3%A8re.jpg?width=1280",
+   "leg": "Évariste Galois, dessiné de mémoire par son frère"
+  },
+  "texte": "Je m'appelle Évariste Galois. Je suis né à Bourg-la-Reine, près de Paris, en 1811. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Evariste_Galois._Maison_natale.jpg?width=1280 | Ma maison natale, à Bourg-la-Reine | enchaîné 10] Au lycée Louis-le-Grand, à Paris, je m'ennuyais en classe, jusqu'au jour où j'ai découvert les mathématiques. Alors je n'ai plus pensé qu'à elles. Mais j'ai échoué deux fois au concours de l'École polytechnique : mes examinateurs ne comprenaient pas mes réponses. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Fa%C3%A7ade_du_lyc%C3%A9e_Louis-le-Grand%2C_123_rue_Saint-Jacques%2C_5%C3%A8me_arrondissement%2C_Paris%2C_PH78868.jpg?width=1280 | Le lycée Louis-le-Grand, à Paris | enchaîné 10] Une question m'obsédait : quand est-ce qu'on peut résoudre une équation par une formule ? Pour les équations du premier degré, comme celles que tu apprends, c'est facile. Pour celles du deuxième degré, on connaît une formule depuis longtemps. Mais au-delà ? J'ai trouvé la réponse en étudiant la façon dont les solutions d'une équation peuvent s'échanger entre elles. J'ai inventé pour cela une notion nouvelle : le groupe. [image: https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89variste_Galois_par_son_fr%C3%A8re.jpg?width=1280 | Mon portrait, dessiné par mon frère | enchaîné 10] J'étais aussi un républicain passionné, et j'ai été mis en prison pour mes idées. En 1832, à vingt ans, je me suis battu en duel. La nuit d'avant, j'ai écrit à mon ami Auguste Chevalier une longue lettre pour résumer toutes mes découvertes. Je suis mort le lendemain du duel. [image: https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89variste_Galois_tombe.jpg?width=1280 | Un monument à ma mémoire, à Bourg-la-Reine | enchaîné 10] Pendant des années, personne n'a compris mes idées. Puis on les a publiées, et elles sont devenues une des bases des mathématiques d'aujourd'hui : on parle de la théorie de Galois. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quelle question obsédait Évariste Galois ?",
+    "r": "quand une équation peut se résoudre par une formule",
+    "f": [
+     "comment mesurer la hauteur des montagnes",
+     "comment calculer la vitesse de la lumière"
+    ],
+    "e": "La <strong>résolution des équations</strong>."
+   },
+   {
+    "q": "Quelle notion nouvelle est-ce que Galois a inventée ?",
+    "r": "le groupe",
+    "f": [
+     "le nombre zéro",
+     "la fraction"
+    ],
+    "e": "La notion de <strong>groupe</strong>."
+   },
+   {
+    "q": "À quel âge est-ce que Galois est mort ?",
+    "r": "à vingt ans",
+    "f": [
+     "à quarante ans",
+     "à soixante-dix ans"
+    ],
+    "e": "À <strong>vingt ans</strong>, après un duel."
+   },
+   {
+    "q": "Qu'est-ce que Galois a fait la nuit avant son duel ?",
+    "r": "il a écrit une lettre pour résumer ses découvertes",
+    "f": [
+     "il a brûlé tous ses cahiers de mathématiques",
+     "il a passé le concours de Polytechnique"
+    ],
+    "e": "Une lettre à son ami <strong>Auguste Chevalier</strong>."
+   },
+   {
+    "q": "Pourquoi est-ce que Galois a échoué au concours de Polytechnique ?",
+    "r": "parce que ses examinateurs ne comprenaient pas ses réponses",
+    "f": [
+     "parce qu'il ne savait pas résoudre les équations du premier degré",
+     "parce qu'il était arrivé en retard à toutes les épreuves"
+    ],
+    "e": "Ses idées étaient <strong>trop nouvelles</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Les mosaïques de l'Alhambra",
+  "dates": "Grenade, Espagne, XIIIe et XIVe siècles",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-alhambra",
+  "partie": "geometrie",
+  "apres": "43-transl",
+  "titre": "Une œuvre : les mosaïques de l'Alhambra",
+  "oeuvre": true,
+  "retenir": "Le palais de l'Alhambra, à Grenade, est couvert de mosaïques où un même motif se répète par translations, rotations et symétries.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Tassellatura_alhambra.jpg?width=1280",
+   "leg": "Une mosaïque de l'Alhambra, à Grenade"
+  },
+  "texte": "Tu viens d'étudier les translations et les rotations. Voici l'un des plus beaux endroits du monde pour les voir à l'œuvre : l'Alhambra, à Grenade, dans le sud de l'Espagne. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Alhambra_%281%29.JPG?width=1280 | Le palais de l'Alhambra, à Grenade | enchaîné 10] C'est un ensemble de palais et de jardins construit par les sultans musulmans de Grenade, la dynastie des Nasrides, aux treizième et quatorzième siècles. Ses murs sont couverts de décors d'une finesse extraordinaire. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Tassellatura_alhambra.jpg?width=1280 | Un pavage de l'Alhambra | enchaîné 10] Regarde ces mosaïques de petits carreaux de céramique colorés. Les artisans ont dessiné un motif, puis l'ont répété encore et encore, en le faisant glisser : c'est une translation. Ils l'ont aussi fait tourner autour d'un point : c'est une rotation. Ainsi, les motifs couvrent tout le mur, sans trou et sans chevauchement : c'est un pavage. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Granada_-_Alhambra%2C_Patio_del_Cuarto_Dorado%2C_azulejos_1.jpg?width=1280 | Les carreaux du patio de la Chambre dorée | enchaîné 10] Bien plus tard, au dix-neuvième siècle, les mathématiciens ont montré qu'il n'existe que dix-sept façons différentes de paver un plan en répétant un motif. Les artisans de l'Alhambra en avaient déjà trouvé un grand nombre, sans formule, seulement avec leur œil et leur savoir-faire. [image: https://commons.wikimedia.org/wiki/Special:FilePath/D%C3%A9cors_arabes_Alhambra_Granada_Spain.jpg?width=1280 | D'autres décors de l'Alhambra | enchaîné 10] Au vingtième siècle, l'artiste néerlandais Maurits Escher est venu dessiner ces mosaïques, et elles lui ont inspiré ses célèbres pavages d'oiseaux, de poissons et de lézards. [retour | 5]",
+  "questions": [
+   {
+    "q": "Dans quelle ville se trouve l'Alhambra ?",
+    "r": "à Grenade, en Espagne",
+    "f": [
+     "à Rome, en Italie",
+     "au Caire, en Égypte"
+    ],
+    "e": "À <strong>Grenade</strong>, dans le sud de l'Espagne."
+   },
+   {
+    "q": "Comment s'appelle la transformation qui fait glisser un motif sans le tourner ?",
+    "r": "une translation",
+    "f": [
+     "une rotation",
+     "une homothétie"
+    ],
+    "e": "Faire glisser, c'est une <strong>translation</strong>."
+   },
+   {
+    "q": "Comment s'appelle la transformation qui fait tourner un motif autour d'un point ?",
+    "r": "une rotation",
+    "f": [
+     "une translation",
+     "une symétrie axiale"
+    ],
+    "e": "Tourner autour d'un point, c'est une <strong>rotation</strong>."
+   },
+   {
+    "q": "Combien est-ce qu'il existe de façons différentes de paver un plan en répétant un motif ?",
+    "r": "dix-sept",
+    "f": [
+     "trois",
+     "cent"
+    ],
+    "e": "<strong>Dix-sept</strong>, ont montré les mathématiciens."
+   },
+   {
+    "q": "Quel artiste a été inspiré par les mosaïques de l'Alhambra ?",
+    "r": "Maurits Escher",
+    "f": [
+     "Claude Monet",
+     "Léonard de Vinci"
+    ],
+    "e": "<strong>Escher</strong> y a dessiné les pavages qui l'ont inspiré."
+   }
+  ],
+  "cours": [
+   1,
+   2
   ]
  }
 ];
