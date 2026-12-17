@@ -86,7 +86,7 @@
    v42 : sur les boutons de l'accueil, en petit : combien de fois l'exercice a été fait et la moyenne (avec un compte)
 */
 /* v44 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v54';
+const APP_VERSION = 'v55';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -8605,6 +8605,342 @@ const SAVANTS = [
   "cours": [
    1,
    4
+  ]
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Prosper Mérimée",
+  "dates": "1803 – 1870",
+  "domaine": "La dictée",
+  "voix": "homme",
+  "retenir": "Écrivain et protecteur des monuments, il a écrit la dictée la plus célèbre de France pour la cour de Napoléon III.",
+  "id": "merimee",
+  "partie": "regles",
+  "apres": "ce-r5",
+  "titre": "Prosper Mérimée et la célèbre dictée",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Prosper_M%C3%A9rim%C3%A9e_par_Simon-Jacques_Rochard.jpg?width=1280",
+   "leg": "Prosper Mérimée, peint par Simon-Jacques Rochard"
+  },
+  "texte": "Je m'appelle Prosper Mérimée. Je suis né à Paris en 1803. J'ai écrit des histoires, comme Colomba ou Carmen. J'ai aussi parcouru toute la France pour sauver les vieux monuments : des châteaux, des églises, des abbayes, et les remparts de la cité de Carcassonne. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau_de_Compi%C3%A8gne_2015.JPG?width=1280 | Le château de Compiègne | enchaîné 10] L'empereur Napoléon III et l'impératrice Eugénie m'invitaient souvent dans leur château de Compiègne. Un jour, pour amuser les invités, l'impératrice m'a demandé d'écrire une dictée. J'ai écrit un texte plein de pièges : des mots rares, des accords difficiles, des participes passés. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Alexandre_Cabanel_-_Napoleon_III_-_Walters_37146.jpg?width=1280 | L'empereur Napoléon III, peint par Alexandre Cabanel | enchaîné 10] Tout le monde a fait beaucoup de fautes. L'empereur en a fait soixante-quinze ! [image: https://commons.wikimedia.org/wiki/Special:FilePath/Empress_Eug%C3%A9nie_in_Court_Dress_%28Winterhalter%29.jpg?width=1280 | L'impératrice Eugénie, peinte par Franz Xaver Winterhalter | enchaîné 10] L'impératrice en a fait soixante-deux. Le gagnant a été un ambassadeur venu d'Autriche, le prince de Metternich : il n'a fait que trois fautes. Aujourd'hui encore, on appelle ce texte « la dictée de Mérimée », et c'est l'une des plus difficiles de la langue française. Je suis mort à Cannes, en 1870. [retour | 5]",
+  "questions": [
+   {
+    "q": "Pour qui est-ce que Mérimée a écrit sa célèbre dictée ?",
+    "r": "pour amuser l'empereur, l'impératrice et leurs invités",
+    "f": [
+     "pour les élèves de son école, à la fin de l'année",
+     "pour les soldats de l'armée, avant une bataille"
+    ],
+    "e": "Pour la cour de <strong>Napoléon III</strong>."
+   },
+   {
+    "q": "Dans quel château est-ce que la dictée a eu lieu ?",
+    "r": "au château de Compiègne",
+    "f": [
+     "au château de Versailles",
+     "au château de Chambord"
+    ],
+    "e": "Au château de <strong>Compiègne</strong>."
+   },
+   {
+    "q": "Combien de fautes est-ce que l'empereur Napoléon III a faites ?",
+    "r": "soixante-quinze",
+    "f": [
+     "trois",
+     "aucune"
+    ],
+    "e": "<strong>Soixante-quinze</strong> fautes !"
+   },
+   {
+    "q": "Qui a gagné la dictée de Mérimée ?",
+    "r": "un ambassadeur venu d'Autriche, avec trois fautes",
+    "f": [
+     "l'impératrice Eugénie, sans aucune faute",
+     "Prosper Mérimée lui-même, devant tout le monde"
+    ],
+    "e": "Le prince de <strong>Metternich</strong>, avec trois fautes."
+   },
+   {
+    "q": "Qu'est-ce que Mérimée a fait aussi, en plus d'écrire ?",
+    "r": "il a sauvé de vieux monuments partout en France",
+    "f": [
+     "il a construit la tour Eiffel, à Paris",
+     "il a dirigé l'armée de Napoléon III"
+    ],
+    "e": "Il protégeait les <strong>monuments historiques</strong>."
+   }
+  ],
+  "cours": []
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Geoffroy Tory",
+  "dates": "Mort en 1533",
+  "domaine": "Imprimerie, accents et cédille",
+  "voix": "homme",
+  "retenir": "Imprimeur et graveur de la Renaissance, il a proposé dans Champ fleury, en 1529, d'écrire le français avec l'apostrophe, les accents et la cédille.",
+  "id": "tory",
+  "partie": "lexique",
+  "apres": "65-accents",
+  "titre": "Geoffroy Tory, les accents et la cédille",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Champ_fleury_Tory_Geoffroy_btv1b86095803.jpg?width=1280",
+   "leg": "La page de titre de Champ fleury, de Geoffroy Tory"
+  },
+  "texte": "Je m'appelle Geoffroy Tory. Je suis né à Bourges, à la fin du quinzième siècle. Jeune homme, je suis allé en Italie, où j'ai découvert les inscriptions des Romains et la beauté de leurs lettres. Revenu en France, je suis devenu graveur, libraire et imprimeur à Paris. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Tory_-_Champ_fleury%2C_1529_%28page_23_crop%29.jpg?width=1280 | Une lettre dessinée dans Champ fleury, en 1529 | enchaîné 10] En 1529, j'ai publié un livre, Champ fleury. J'y explique comment dessiner les belles lettres capitales, en suivant les proportions du corps humain. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Geoffroy_Tory_Champ_fleury_p.LXXVIII_%C2%AB_Lettres_Utopiques_%26_Voluntaires_%C2%BB.jpg?width=1280 | Des lettres imaginaires, dans Champ fleury | enchaîné 10] Mais j'y défends aussi la langue française, qu'on écrivait alors sans aucun accent. Pour qu'on la lise mieux, j'ai proposé d'ajouter des signes venus d'autres langues : l'apostrophe, les accents et la cédille, qui permet de lire « ça » et non « ca ». [image: https://commons.wikimedia.org/wiki/Special:FilePath/Fran%C3%A7ois_Ier_Louvre.jpg?width=1280 | Le roi François Ier, peint par Jean Clouet | enchaîné 10] Le roi François Ier m'a nommé imprimeur du roi. En 1533, l'année de ma mort, un petit livre imprimé à Paris, la Briefve doctrine, a employé les accents, l'apostrophe et la cédille. Ils sont toujours là, dans chacune des phrases que tu écris. [retour | 5]",
+  "questions": [
+   {
+    "q": "Comment s'appelle le livre que Geoffroy Tory a publié en 1529 ?",
+    "r": "Champ fleury",
+    "f": [
+     "Le Bon Usage",
+     "Les Misérables"
+    ],
+    "e": "<strong>Champ fleury</strong>, en 1529."
+   },
+   {
+    "q": "Qu'est-ce que Tory a proposé d'ajouter à l'écriture du français ?",
+    "r": "l'apostrophe, les accents et la cédille",
+    "f": [
+     "les chiffres arabes et le point d'exclamation",
+     "des lettres nouvelles, venues de l'alphabet grec"
+    ],
+    "e": "Des signes qui aident à <strong>lire</strong> le français."
+   },
+   {
+    "q": "À quoi sert la cédille ?",
+    "r": "à faire lire le c comme un s devant a, o et u",
+    "f": [
+     "à faire lire le c comme un k devant e et i",
+     "à montrer qu'une lettre ne se prononce pas"
+    ],
+    "e": "<strong>Ça</strong>, garçon, reçu."
+   },
+   {
+    "q": "D'où vient l'admiration de Tory pour les belles lettres capitales ?",
+    "r": "de son voyage en Italie, où il a vu les inscriptions des Romains",
+    "f": [
+     "des livres chinois qu'il a lus à Paris",
+     "des manuscrits grecs de son père"
+    ],
+    "e": "Les inscriptions <strong>romaines</strong>."
+   },
+   {
+    "q": "Quel roi a nommé Tory imprimeur du roi ?",
+    "r": "François Ier",
+    "f": [
+     "Louis XIV",
+     "Henri IV"
+    ],
+    "e": "<strong>François Ier</strong>, le roi de la Renaissance."
+   }
+  ],
+  "cours": [
+   1,
+   2
+  ]
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Richelieu",
+  "dates": "1585 – 1642",
+  "domaine": "L'Académie française",
+  "voix": "homme",
+  "retenir": "Ministre de Louis XIII, il a fondé l'Académie française en 1635, pour donner à la langue des règles sûres, un dictionnaire et une grammaire.",
+  "id": "richelieu",
+  "partie": "regles",
+  "apres": "65-r10",
+  "titre": "Richelieu et l'Académie française",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Portrait_of_Richelieu_-_Philippe_de_Champaigne.jpg?width=1280",
+   "leg": "Le cardinal de Richelieu, peint par Philippe de Champaigne"
+  },
+  "texte": "Je m'appelle Armand Jean du Plessis, cardinal de Richelieu. Je suis né à Paris en 1585. Je suis devenu évêque, puis cardinal, et le principal ministre du roi Louis XIII. J'ai voulu rendre le royaume de France plus fort et mieux uni. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Portrait_of_Richelieu_-_Philippe_de_Champaigne.jpg?width=1280 | Mon portrait, par Philippe de Champaigne | enchaîné 10] Pour cela, il fallait aussi une langue commune, claire et bien réglée. À cette époque, chacun écrivait un peu comme il voulait. En 1635, j'ai fondé l'Académie française. Sa mission : donner à la langue des règles sûres, et rédiger un dictionnaire et une grammaire. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Le_dictionnaire_de_l%27Academie_fran%C3%A7oise_-_1694_-_T1_-_A-D.djvu/page1-1280px-Le_dictionnaire_de_l%27Academie_fran%C3%A7oise_-_1694_-_T1_-_A-D.djvu.jpg | Le premier Dictionnaire de l'Académie française, en 1694 | enchaîné 10] Le travail a été long : le premier dictionnaire de l'Académie n'a paru qu'en 1694, longtemps après ma mort. Depuis, il a été refait de nombreuses fois, car la langue change, et l'Académie en suit l'usage. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Institut_Coupole.jpg?width=1280 | La Coupole de l'Institut de France, à Paris, où se réunit l'Académie | enchaîné 10] L'Académie compte toujours quarante membres, qu'on surnomme les Immortels. Ils se réunissent sous la Coupole de l'Institut de France, à Paris. Je suis mort en 1642. Mon tombeau se trouve dans la chapelle de la Sorbonne. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quelle institution est-ce que Richelieu a fondée en 1635 ?",
+    "r": "l'Académie française",
+    "f": [
+     "l'école gratuite et obligatoire",
+     "la Bibliothèque nationale"
+    ],
+    "e": "L'<strong>Académie française</strong>, en 1635."
+   },
+   {
+    "q": "Quelle est la mission de l'Académie française ?",
+    "r": "donner des règles à la langue, et rédiger un dictionnaire et une grammaire",
+    "f": [
+     "choisir le roi de France, et écrire ses discours officiels",
+     "enseigner le latin aux enfants des nobles, dans les châteaux"
+    ],
+    "e": "Des <strong>règles</strong>, un dictionnaire, une grammaire."
+   },
+   {
+    "q": "Quand est-ce que le premier dictionnaire de l'Académie a paru ?",
+    "r": "en 1694, longtemps après la mort de Richelieu",
+    "f": [
+     "en 1635, l'année même de la fondation",
+     "en 1789, pendant la Révolution française"
+    ],
+    "e": "En <strong>1694</strong> : le travail a été long."
+   },
+   {
+    "q": "Comment est-ce qu'on surnomme les membres de l'Académie française ?",
+    "r": "les Immortels",
+    "f": [
+     "les Mousquetaires",
+     "les Sages du roi"
+    ],
+    "e": "Les <strong>Immortels</strong>, au nombre de quarante."
+   },
+   {
+    "q": "Pourquoi est-ce que le dictionnaire de l'Académie a été refait plusieurs fois ?",
+    "r": "parce que la langue change, et que l'Académie en suit l'usage",
+    "f": [
+     "parce que tous les exemplaires ont brûlé dans un incendie",
+     "parce que chaque roi voulait son propre dictionnaire"
+    ],
+    "e": "La langue <strong>évolue</strong>."
+   }
+  ],
+  "cours": [
+   0,
+   1
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Voltaire",
+  "dates": "1694 – 1778",
+  "domaine": "Réformer l'orthographe",
+  "voix": "homme",
+  "retenir": "Écrivain des Lumières, il a défendu l'orthographe en « ai » (français, j'avais) au lieu de « oi » (françois, j'avois), adoptée par l'Académie en 1835.",
+  "id": "voltaire-ortho",
+  "partie": "lexique",
+  "apres": "43-familles",
+  "titre": "Voltaire, de « françois » à « français »",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Nicolas_de_Largilli%C3%A8re_-_Portrait_de_Voltaire_%281694-1778%29_en_1718_-_P208_-_mus%C3%A9e_Carnavalet.jpg?width=1280",
+   "leg": "Voltaire jeune, peint par Nicolas de Largillière"
+  },
+  "texte": "Je m'appelle François-Marie Arouet, mais tout le monde me connaît sous le nom de Voltaire. Je suis né à Paris en 1694. J'ai écrit des pièces de théâtre, des contes, comme Candide, et j'ai combattu toute ma vie l'intolérance et l'injustice. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Nicolas_de_Largilli%C3%A8re_-_Portrait_de_Voltaire_%281694-1778%29_en_1718_-_P208_-_mus%C3%A9e_Carnavalet.jpg?width=1280 | Mon portrait, par Nicolas de Largillière, en 1718 | enchaîné 10] Je me suis aussi battu pour l'orthographe. À mon époque, on écrivait « françois » et « j'avois », alors qu'on prononçait déjà « français » et « j'avais ». Pour moi, l'écriture est la peinture de la voix : plus elle ressemble à ce qu'on dit, meilleure elle est. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau_de_Voltaire_%C3%A0_Ferney_10.JPG?width=1280 | Mon château de Ferney, près de Genève | enchaîné 10] Je n'ai pas été le premier à proposer d'écrire « ai », mais je l'ai employé dans mes livres, et je l'ai défendu sans relâche, depuis mon château de Ferney, près de Genève. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Acad_PageFront-T2-1835.png?width=1280 | Le Dictionnaire de l'Académie française de 1835 | enchaîné 10] Je suis mort en 1778, sans avoir gagné cette bataille. Mais en 1835, l'Académie française a enfin adopté l'orthographe en « ai ». C'est pourquoi tu écris aujourd'hui « français » et « j'avais ». [image: https://commons.wikimedia.org/wiki/Special:FilePath/Jean-Antoine_Houdon-Voltaire_assis.JPG?width=1280 | Voltaire assis, sculpté par Jean-Antoine Houdon | enchaîné 10] Le sculpteur Houdon m'a représenté assis, souriant, à la fin de ma vie. Mes cendres reposent au Panthéon. [retour | 5]",
+  "questions": [
+   {
+    "q": "Comment est-ce qu'on écrivait le mot « français » à l'époque de Voltaire ?",
+    "r": "« françois », avec oi",
+    "f": [
+     "« franssais », avec deux s",
+     "« francès », avec un accent grave"
+    ],
+    "e": "On écrivait <strong>françois</strong>, mais on prononçait déjà « français »."
+   },
+   {
+    "q": "Pour Voltaire, qu'est-ce que l'écriture doit être ?",
+    "r": "la peinture de la voix : elle doit ressembler à ce qu'on dit",
+    "f": [
+     "la mémoire du latin : elle doit garder toutes les lettres anciennes",
+     "un secret des savants : elle doit être difficile pour tous"
+    ],
+    "e": "« L'écriture est la <strong>peinture de la voix</strong>. »"
+   },
+   {
+    "q": "Quand est-ce que l'Académie a adopté l'orthographe en « ai » ?",
+    "r": "en 1835, après la mort de Voltaire",
+    "f": [
+     "en 1694, dans son premier dictionnaire",
+     "en 1789, au début de la Révolution"
+    ],
+    "e": "En <strong>1835</strong>, plus de cinquante ans après sa mort."
+   },
+   {
+    "q": "Est-ce que Voltaire a été le premier à proposer cette réforme ?",
+    "r": "non, mais il l'a employée dans ses livres et l'a défendue sans relâche",
+    "f": [
+     "oui, il l'a inventée seul et imposée par une loi du roi",
+     "non, et il s'y est toujours opposé de toutes ses forces"
+    ],
+    "e": "Il en a été le grand <strong>défenseur</strong>."
+   },
+   {
+    "q": "Quel conte célèbre est-ce que Voltaire a écrit ?",
+    "r": "Candide",
+    "f": [
+     "Le Petit Prince",
+     "Le Petit Chaperon rouge"
+    ],
+    "e": "<strong>Candide</strong>, un conte philosophique."
+   }
+  ],
+  "cours": [
+   0,
+   2
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Clément Marot",
+  "dates": "1496 – 1544",
+  "domaine": "La règle du participe passé",
+  "voix": "homme",
+  "retenir": "Poète de François Ier, il a fixé en 1538, dans une épigramme, la règle d'accord du participe passé avec avoir : il s'accorde avec le complément placé avant.",
+  "id": "marot",
+  "partie": "regles",
+  "apres": "43-r89",
+  "titre": "Clément Marot et la règle du participe passé",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Corneille_de_Lyon_-_Portrait_pr%C3%A9sum%C3%A9_de_Cl%C3%A9ment_Marot_%28Huile_sur_bois%2C_1536%29.jpg?width=1280",
+   "leg": "Portrait présumé de Clément Marot, par Corneille de Lyon"
+  },
+  "texte": "Je m'appelle Clément Marot. Je suis né à Cahors, en 1496. Mon père était poète à la cour, et je le suis devenu à mon tour, au service du roi François Ier et de sa sœur, Marguerite de Navarre, qui m'a souvent protégé. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Fran%C3%A7ois_Ier_Louvre.jpg?width=1280 | Le roi François Ier, peint par Jean Clouet | enchaîné 10] J'aimais les poèmes courts et pleins d'esprit : les épîtres, les rondeaux, les épigrammes. J'ai aussi traduit les psaumes en français. Mais on m'a soupçonné d'être protestant : j'ai été emprisonné, puis j'ai dû fuir plusieurs fois hors de France. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Corneille_de_Lyon_-_Portrait_pr%C3%A9sum%C3%A9_de_Cl%C3%A9ment_Marot_%28Huile_sur_bois%2C_1536%29.jpg?width=1280 | Portrait présumé de Clément Marot, par Corneille de Lyon | enchaîné 10] En Italie, j'ai remarqué une règle de la langue italienne, et j'ai voulu l'apporter au français. En 1538, j'ai écrit une épigramme à mes élèves. Elle commence ainsi : « Enfants, oyez une leçon ». Elle dit que, avec le verbe avoir, le participe passé s'accorde avec le complément quand celui-ci est placé avant. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Tory_Champ_fleury_f%C2%B018v.jpg?width=1280 | Une page de Champ fleury, le livre de Geoffroy Tory, mon contemporain | enchaîné 10] C'est pourquoi on écrit « les fleurs que j'ai cueillies », mais « j'ai cueilli des fleurs ». Cette règle est née de mon poème il y a près de cinq siècles, et tu l'apprends encore aujourd'hui. Je suis mort à Turin, en Italie, en 1544. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quel roi est-ce que Clément Marot a servi comme poète ?",
+    "r": "François Ier",
+    "f": [
+     "Louis XIV",
+     "Charlemagne"
+    ],
+    "e": "<strong>François Ier</strong>, le roi de la Renaissance."
+   },
+   {
+    "q": "Dans quel texte est-ce que Marot a fixé la règle du participe passé ?",
+    "r": "dans une épigramme adressée à ses élèves, en 1538",
+    "f": [
+     "dans le premier dictionnaire de l'Académie française",
+     "dans une loi signée par le roi, pour tout le royaume"
+    ],
+    "e": "« <strong>Enfants, oyez une leçon</strong> »."
+   },
+   {
+    "q": "Que dit la règle de Marot, avec l'auxiliaire avoir ?",
+    "r": "le participe passé s'accorde avec le complément placé avant le verbe",
+    "f": [
+     "le participe passé s'accorde toujours avec le sujet du verbe",
+     "le participe passé ne s'accorde jamais, quelle que soit la phrase"
+    ],
+    "e": "<em>Les fleurs que j'ai <strong>cueillies</strong></em>."
+   },
+   {
+    "q": "D'où vient l'idée de cette règle ?",
+    "r": "de la langue italienne, que Marot avait observée",
+    "f": [
+     "du latin des moines du Moyen Âge",
+     "de l'anglais des marins de Calais"
+    ],
+    "e": "Marot l'a rapportée d'<strong>Italie</strong>."
+   },
+   {
+    "q": "Pourquoi est-ce que Marot a dû fuir hors de France ?",
+    "r": "parce qu'on le soupçonnait d'être protestant",
+    "f": [
+     "parce qu'il avait perdu une bataille contre l'Angleterre",
+     "parce qu'il refusait d'écrire des poèmes pour le roi"
+    ],
+    "e": "Les guerres de Religion commençaient : on le soupçonnait d'être <strong>protestant</strong>."
+   }
+  ],
+  "cours": [
+   2
   ]
  }
 ];
