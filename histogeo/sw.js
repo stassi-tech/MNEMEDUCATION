@@ -1,4 +1,4 @@
-/* MNEMOHISTOGEO — service worker (v25)
+/* MNEMOHISTOGEO — service worker (v27)
    Pourquoi ce fichier : sans lui, le navigateur va chercher l'application sur internet à chaque ouverture.
    Avec lui, il en garde une copie sur l'appareil (la « réserve ») et s'en sert quand il n'y a pas de réseau.
    Règle :
@@ -7,7 +7,7 @@
    - images et bibliothèques Firebase : la réserve d'abord (elles ne changent pas), sinon internet.
    Les documents de Wikimedia Commons ne passent pas par ici : le navigateur les garde dans son cache habituel.
    À chaque nouvelle version, changer VERSION ci-dessous : l'ancienne réserve est alors effacée. */
-const VERSION = 'mnemohistogeo-v25';
+const VERSION = 'mnemohistogeo-v27';
 const FICHIERS = [
   './', 'index.html', 'index.html?v=18', 'app.js?v=18', 'style.css?v=18', 'manifest.json',
   'icons/icone.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
