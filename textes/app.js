@@ -70,7 +70,7 @@
          la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
          Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v35';
+const APP_VERSION = 'v36';
 
 
 const $ = (id) => document.getElementById(id);
@@ -10256,3 +10256,286 @@ function boRetour() {
   boPageBilan();
   return true;
 }
+
+/* ============================================================
+   v36 (17 déc. 2026, demande de Stéphane) : LE BILAN DE L'ANNÉE, comme dans MNEMOHISTOGEO et MNEMORTHO (MNEMOTEXTES).
+   À la fin de chaque page (un niveau, un domaine), après les révisions (« Tout sur… » et, selon les pages, les tables à dire au micro) :
+   - le Bilan : un texte qui dit ce que tu as travaillé cette année et les règles à retenir, à lire ou à écouter ;
+   - Quiz 1 : des questions sur le sens général de ce texte ;
+   - Quiz 2 : le quiz de cours (les questions à savoir par cœur) ;
+   - Quiz 3 : le quiz de culture (savants, métiers, œuvres d'art…), quand la page en a un.
+   Les identifiants des jeux déjà existants ne changent pas : les scores sont gardés.
+   ============================================================ */
+const BILANS_ANNEE = {
+  'ce-lire': {
+    titre: 'Ce qu\'il faut retenir : lire et comprendre, au CE1 et au CE2',
+    intro: 'Cette année, tu as lu des textes de toutes sortes : des <strong>récits</strong>, des <strong>poèmes</strong>, des scènes de <strong>théâtre</strong>, des <strong>lettres</strong> et des <strong>documentaires</strong>. Tu as appris à reconnaître chaque genre et à comprendre ce que tu lis.',
+    parties: [
+      { titre: 'Reconnaître le genre d\'un texte', texte: 'Un <strong>récit</strong> raconte une histoire, avec des personnages et des événements. Un <strong>poème</strong> s\'écrit en vers, souvent avec des rimes. Une scène de <strong>théâtre</strong> est faite de répliques, avec le nom de chaque personnage. Une <strong>lettre</strong> commence par une formule pour saluer et se termine par une signature. Un <strong>documentaire</strong> donne des informations vraies sur le monde.' },
+      { titre: 'Comprendre un texte', texte: 'Pour comprendre, on se demande : qui ? où ? quand ? quoi ? pourquoi ? On cherche la réponse dans le texte, et on relit un passage quand on hésite. Les mots inconnus s\'éclairent souvent par la phrase qui les entoure.' },
+      { titre: 'Lire à voix haute', texte: 'Lire à voix haute, c\'est respecter la ponctuation, articuler, et mettre le ton : une question ne se lit pas comme une exclamation.' },
+      { titre: 'Pourquoi lire ?', texte: 'Lire, c\'est apprendre, voyager, rire ou avoir peur sans bouger de chez soi. Les écrivains que tu as découverts, comme La Fontaine ou Perrault, t\'accompagneront toute ta vie.' },
+    ],
+    questions: [
+      { q: 'Qu\'est-ce que tu as appris à faire en lecture, cette année ?', r: 'à reconnaître les genres de textes et à comprendre ce que tu lis', f: ['à écrire des textes très longs sans jamais les relire', 'à lire le plus vite possible, sans chercher à comprendre'], e: 'Genres de textes et <strong>compréhension</strong>.' },
+      { q: 'Comment est-ce qu\'on reconnaît une scène de théâtre ?', r: 'elle est faite de répliques, avec le nom de chaque personnage', f: ['elle commence toujours par « Il était une fois »', 'elle s\'écrit toujours en vers, avec des rimes'], e: 'Des <strong>répliques</strong> et des noms de personnages.' },
+      { q: 'Quelles questions se poser pour comprendre un texte ?', r: 'qui ? où ? quand ? quoi ? pourquoi ?', f: ['combien de pages ? combien de mots ?', 'quelle couleur ? quelle taille ?'], e: 'On cherche les réponses dans le <strong>texte</strong>.' },
+      { q: 'Qu\'est-ce qu\'il faut faire quand on hésite sur un passage ?', r: 'le relire', f: ['l\'oublier et passer à la suite', 'inventer une réponse au hasard'], e: '<strong>Relire</strong>, c\'est comprendre.' },
+      { q: 'Qu\'est-ce que lire, selon le bilan ?', r: 'apprendre, voyager, rire ou avoir peur sans bouger de chez soi', f: ['une obligation qui ne sert qu\'à l\'école, pour avoir de bonnes notes', 'une activité réservée aux adultes et aux professeurs'], e: 'Lire ouvre le <strong>monde</strong>.' },
+    ],
+    culture: '',
+  },
+  'ce-dire': {
+    titre: 'Ce qu\'il faut retenir : dire et réciter, au CE1 et au CE2',
+    intro: 'Cette année, tu as appris par cœur des <strong>fables</strong> de La Fontaine et tu as joué des scènes de <strong>théâtre</strong>. Dire un texte, c\'est le faire vivre pour ceux qui l\'écoutent.',
+    parties: [
+      { titre: 'Apprendre par cœur', texte: 'Pour apprendre un texte, on le lit plusieurs fois, on comprend bien son sens, puis on l\'apprend morceau par morceau, en se le répétant. Les rimes et le rythme des vers aident la mémoire.' },
+      { titre: 'Les fables de La Fontaine', texte: 'Une <strong>fable</strong> est une courte histoire, souvent avec des animaux, qui donne une leçon : la <strong>morale</strong>. Le corbeau apprend qu\'il ne faut pas écouter les flatteurs ; la grenouille, qu\'il ne faut pas vouloir paraître plus grand qu\'on n\'est.' },
+      { titre: 'Jouer une scène', texte: 'Au théâtre, on parle fort et clairement, on regarde son public, et on met le ton qui convient au personnage : colère, joie, peur, malice. Les gestes accompagnent les paroles.' },
+      { titre: 'Pourquoi réciter ?', texte: 'Réciter, c\'est garder en mémoire de beaux textes pour toujours, et apprendre à parler devant les autres avec assurance.' },
+    ],
+    questions: [
+      { q: 'Qu\'est-ce que dire un texte, selon le bilan ?', r: 'le faire vivre pour ceux qui l\'écoutent', f: ['le lire tout bas, pour soi seul', 'le recopier sans faire de fautes'], e: 'Dire, c\'est faire <strong>vivre</strong> le texte.' },
+      { q: 'Comment est-ce qu\'on apprend un texte par cœur ?', r: 'on le comprend, puis on l\'apprend morceau par morceau en se le répétant', f: ['on le lit une seule fois, très vite, sans chercher à le comprendre', 'on le copie dix fois de suite, sans jamais le lire à voix haute'], e: 'Morceau par <strong>morceau</strong>.' },
+      { q: 'Qu\'est-ce que la morale d\'une fable ?', r: 'la leçon que donne l\'histoire', f: ['le nom de l\'animal principal', 'le titre de la fable'], e: 'Le corbeau et les <strong>flatteurs</strong>.' },
+      { q: 'Comment est-ce qu\'on joue une scène de théâtre ?', r: 'en parlant fort et clairement, avec le ton du personnage', f: ['en parlant tout bas, le dos tourné au public', 'en lisant le texte sans regarder personne'], e: 'Voix, <strong>ton</strong> et gestes.' },
+      { q: 'Pourquoi est-ce que réciter est utile ?', r: 'pour garder de beaux textes en mémoire et apprendre à parler devant les autres', f: ['pour éviter d\'avoir à lire des livres, plus tard', 'pour gagner du temps en classe, pendant les leçons'], e: 'Mémoire et <strong>assurance</strong>.' },
+    ],
+    culture: '',
+  },
+  'cm-lire': {
+    titre: 'Ce qu\'il faut retenir : lire et comprendre, au CM1 et au CM2',
+    intro: 'Au CM, tu as lu des textes plus longs et plus riches, et tu as appris à aller au-delà de ce qui est écrit : à comprendre les <strong>intentions</strong> des personnages et de l\'auteur, et à justifier ta réponse par le texte.',
+    parties: [
+      { titre: 'Les genres et leurs codes', texte: 'Chaque genre a ses codes : le <strong>récit</strong> avec son narrateur, le <strong>poème</strong> avec ses vers et ses images, le <strong>théâtre</strong> avec ses répliques et ses didascalies, la <strong>lettre</strong> avec son destinataire, le <strong>documentaire</strong> avec ses titres, ses schémas et ses légendes.' },
+      { titre: 'Lire entre les lignes', texte: 'Un texte ne dit pas tout : il faut parfois <strong>déduire</strong> ce que ressent un personnage, ou pourquoi il agit. C\'est ce qu\'on appelle faire des inférences. Une bonne réponse s\'appuie toujours sur un indice du texte.' },
+      { titre: 'Le vocabulaire', texte: 'Pour comprendre un mot inconnu, on s\'aide du contexte, de sa famille, ou du dictionnaire. Les mots choisis par l\'auteur créent une atmosphère : joyeuse, inquiétante, mystérieuse.' },
+      { titre: 'Plusieurs lectures possibles', texte: 'Deux lecteurs peuvent comprendre un poème ou une fin d\'histoire un peu différemment. C\'est normal, à condition que chacun justifie sa lecture par le texte.' },
+    ],
+    questions: [
+      { q: 'Qu\'est-ce que tu as appris à faire en lecture, au CM ?', r: 'à comprendre les intentions des personnages et à justifier ta réponse par le texte', f: ['à lire seulement les titres, les images et la quatrième de couverture', 'à retenir le nombre de pages et de chapitres de chaque livre'], e: 'Aller au-delà de ce qui est <strong>écrit</strong>.' },
+      { q: 'Qu\'est-ce que lire entre les lignes ?', r: 'déduire ce que le texte ne dit pas directement, à partir d\'indices', f: ['lire seulement une ligne sur deux, pour aller plus vite', 'sauter les passages difficiles, sans y revenir'], e: 'Faire des <strong>inférences</strong>.' },
+      { q: 'Sur quoi est-ce qu\'une bonne réponse doit s\'appuyer ?', r: 'sur un indice du texte', f: ['sur ce que pense son voisin', 'sur la couverture du livre'], e: 'Toujours <strong>justifier</strong>.' },
+      { q: 'Comment est-ce qu\'on comprend un mot inconnu ?', r: 'grâce au contexte, à sa famille ou au dictionnaire', f: ['en le remplaçant par un mot au hasard', 'en l\'oubliant, car il ne compte pas'], e: 'Contexte, famille, <strong>dictionnaire</strong>.' },
+      { q: 'Est-ce que deux lecteurs peuvent comprendre un texte un peu différemment ?', r: 'oui, à condition que chacun justifie sa lecture par le texte', f: ['non : il n\'y a toujours qu\'une seule réponse possible', 'oui, et on peut alors dire n\'importe quoi'], e: 'Plusieurs lectures, mais <strong>justifiées</strong>.' },
+    ],
+    culture: '',
+  },
+  'cm-dire': {
+    titre: 'Ce qu\'il faut retenir : dire et réciter, au CM1 et au CM2',
+    intro: 'Au CM, tu as récité des textes de Perrault, de La Fontaine et de Verlaine, et tu as joué des scènes de Molière et de Labiche. Tu as appris que dire un texte, c\'est d\'abord l\'avoir compris.',
+    parties: [
+      { titre: 'Comprendre avant de dire', texte: 'Avant de réciter, il faut comprendre chaque phrase et le sentiment qu\'elle exprime. On repère les pauses, les mots importants, les changements de ton. Un texte compris se retient mieux et se dit mieux.' },
+      { titre: 'Dire un poème', texte: 'Un <strong>poème</strong> a un rythme : on respecte les vers, les rimes, et la musique des mots. Chez Verlaine, la mélodie compte autant que le sens ; on dit le poème doucement, sans le chanter, mais en le laissant sonner.' },
+      { titre: 'Jouer la comédie', texte: 'Molière et Labiche ont écrit des <strong>comédies</strong> pour faire rire. Pour les jouer, il faut du rythme, une voix bien placée, et savoir écouter son partenaire avant de lui répondre.' },
+      { titre: 'Parler en public', texte: 'Respirer, se tenir droit, regarder son public, articuler : ce sont des habitudes qui servent toute la vie, pour un exposé comme pour un entretien.' },
+    ],
+    questions: [
+      { q: 'Qu\'est-ce que tu as appris sur la façon de dire un texte, au CM ?', r: 'qu\'il faut d\'abord l\'avoir compris', f: ['qu\'il faut le dire le plus vite possible', 'qu\'il ne faut jamais changer de ton'], e: 'Comprendre, puis <strong>dire</strong>.' },
+      { q: 'Qu\'est-ce qu\'il faut repérer avant de réciter ?', r: 'les pauses, les mots importants et les changements de ton', f: ['le nombre de lettres de chaque mot', 'les fautes d\'orthographe du texte'], e: 'Préparer sa <strong>récitation</strong>.' },
+      { q: 'Comment est-ce qu\'on dit un poème de Verlaine ?', r: 'doucement, en laissant sonner la musique des mots', f: ['en criant chaque vers le plus fort possible', 'en le chantant sur un air connu'], e: 'La <strong>mélodie</strong> compte.' },
+      { q: 'Qu\'est-ce qu\'il faut pour jouer une comédie ?', r: 'du rythme, une voix bien placée, et écouter son partenaire', f: ['rester immobile et parler sans expression', 'apprendre seulement ses propres répliques, sans écouter les autres'], e: 'Le jeu est un <strong>échange</strong>.' },
+      { q: 'Pourquoi est-ce qu\'apprendre à parler en public est utile ?', r: 'parce que cela sert toute la vie, pour un exposé ou un entretien', f: ['parce que cela permet de ne plus jamais écrire', 'parce que cela ne sert qu\'au théâtre'], e: 'Une compétence pour <strong>la vie</strong>.' },
+    ],
+    culture: '',
+  },
+  '65-lire': {
+    titre: 'Ce qu\'il faut retenir : lire et comprendre, en 6e et 5e',
+    intro: 'En 6e et 5e, tu as lu des textes classiques et modernes, et tu as appris à les <strong>analyser</strong> : repérer le narrateur, les procédés d\'écriture, les effets produits sur le lecteur.',
+    parties: [
+      { titre: 'Le récit et ses voix', texte: 'Dans un récit, il faut distinguer l\'<strong>auteur</strong>, qui a écrit le livre, et le <strong>narrateur</strong>, qui raconte. Le narrateur peut être un personnage, qui dit « je », ou rester extérieur à l\'histoire. Les contes, les mythes et les récits d\'aventures ont leurs étapes et leurs personnages types.' },
+      { titre: 'La poésie et le théâtre', texte: 'En <strong>poésie</strong>, on observe les vers, les strophes, les rimes, et les images : comparaisons et métaphores. Au <strong>théâtre</strong>, on distingue les répliques, les didascalies, et le comique de mots, de gestes, de situation ou de caractère.' },
+      { titre: 'Lettres et documentaires', texte: 'Une <strong>lettre</strong> révèle la personnalité de celui qui l\'écrit et sa relation avec son destinataire. Un <strong>documentaire</strong> informe : on vérifie sa source, et on distingue les faits des opinions.' },
+      { titre: 'Interpréter', texte: 'Interpréter un texte, c\'est proposer un sens, en s\'appuyant sur des indices précis. Plusieurs interprétations sont possibles, mais toutes ne se valent pas : la meilleure est celle qui tient compte du plus grand nombre d\'indices.' },
+    ],
+    questions: [
+      { q: 'Qu\'est-ce que tu as appris à faire en lecture, en 6e et 5e ?', r: 'à analyser les textes : le narrateur, les procédés et leurs effets', f: ['à résumer chaque livre en une seule phrase, sans l\'analyser', 'à lire uniquement des documentaires et des articles de journaux'], e: 'Lire, c\'est <strong>analyser</strong>.' },
+      { q: 'Quelle est la différence entre l\'auteur et le narrateur ?', r: 'l\'auteur a écrit le livre ; le narrateur raconte l\'histoire', f: ['l\'auteur est toujours un personnage ; le narrateur jamais', 'il n\'y en a aucune : ce sont deux mots pour la même personne'], e: 'L\'auteur <strong>écrit</strong>, le narrateur <strong>raconte</strong>.' },
+      { q: 'Qu\'est-ce qu\'une métaphore ?', r: 'une image qui rapproche deux choses sans mot de comparaison', f: ['une rime placée au milieu d\'un vers', 'une indication de mise en scène au théâtre'], e: 'Une <strong>image</strong> poétique.' },
+      { q: 'Qu\'est-ce qu\'il faut distinguer quand on lit un documentaire ?', r: 'les faits et les opinions', f: ['les grandes et les petites lettres', 'les pages paires et impaires'], e: 'Vérifier la <strong>source</strong>.' },
+      { q: 'Est-ce que toutes les interprétations d\'un texte se valent ?', r: 'non : la meilleure tient compte du plus grand nombre d\'indices', f: ['oui : chacun peut dire ce qu\'il veut, sans justifier', 'non : il n\'existe qu\'une seule interprétation, celle du professeur'], e: 'Interpréter, c\'est <strong>argumenter</strong>.' },
+    ],
+    culture: '',
+  },
+  '65-dire': {
+    titre: 'Ce qu\'il faut retenir : dire et réciter, en 6e et 5e',
+    intro: 'En 6e et 5e, tu as récité des poèmes de Verlaine, de Hugo et de Ronsard, et tu as joué des scènes de Molière. Tu as appris à mettre ta voix au service du sens et de l\'émotion.',
+    parties: [
+      { titre: 'La voix au service du sens', texte: 'Dire un poème, c\'est faire entendre ce qu\'il exprime : la mélancolie de Verlaine, la douleur de Hugo dans <em>Demain, dès l\'aube</em>, l\'invitation de Ronsard à profiter de la jeunesse. Le ton, le débit et les silences portent ces émotions.' },
+      { titre: 'Le vers et sa musique', texte: 'On respecte le rythme du vers : l\'alexandrin a douze syllabes, avec souvent une pause au milieu. On fait les liaisons, et l\'on prononce le e muet quand le vers le demande.' },
+      { titre: 'Molière sur scène', texte: 'Jouer Molière, c\'est trouver le caractère du personnage : la ruse de Scapin, la naïveté de monsieur Jourdain. Le comique naît du rythme, des gestes et des situations.' },
+      { titre: 'S\'approprier un texte', texte: 'Deux élèves peuvent dire le même poème différemment, et tous les deux bien : chacun apporte sa sensibilité, pourvu qu\'il respecte le texte et son sens.' },
+    ],
+    questions: [
+      { q: 'Qu\'est-ce que tu as appris à faire en récitation, en 6e et 5e ?', r: 'à mettre ta voix au service du sens et de l\'émotion', f: ['à réciter le plus vite possible, sans t\'arrêter', 'à lire le texte sans jamais le regarder ni le comprendre'], e: 'La voix au service du <strong>sens</strong>.' },
+      { q: 'Combien de syllabes compte un alexandrin ?', r: 'douze', f: ['huit', 'dix'], e: 'L\'alexandrin a <strong>douze</strong> syllabes.' },
+      { q: 'Qu\'est-ce qui porte l\'émotion quand on dit un poème ?', r: 'le ton, le débit et les silences', f: ['le nombre de fautes du texte', 'la longueur du titre'], e: 'Ton, débit, <strong>silences</strong>.' },
+      { q: 'D\'où naît le comique quand on joue Molière ?', r: 'du rythme, des gestes et des situations', f: ['des longues descriptions de paysages', 'des silences de plusieurs minutes'], e: 'Le comique est un <strong>jeu</strong>.' },
+      { q: 'Est-ce que deux élèves peuvent dire le même poème différemment, et bien tous les deux ?', r: 'oui, s\'ils respectent le texte et son sens', f: ['non : il n\'y a qu\'une seule bonne façon de dire un poème', 'oui, même s\'ils changent les mots du poème'], e: 'Chacun apporte sa <strong>sensibilité</strong>.' },
+    ],
+    culture: '',
+  },
+  '43-lire': {
+    titre: 'Ce qu\'il faut retenir : lire et comprendre, en 4e et 3e',
+    intro: 'En 4e et 3e, tu as lu des œuvres qui font réfléchir : récits réalistes, poésie engagée, théâtre classique, lettres et textes argumentatifs. Tu as appris à analyser un texte et à <strong>construire une interprétation</strong> argumentée.',
+    parties: [
+      { titre: 'Le récit et le point de vue', texte: 'Le <strong>point de vue</strong>, ou focalisation, détermine ce que le lecteur sait : tout, avec un narrateur omniscient ; seulement ce que voit un personnage ; ou seulement ce qu\'on voit de l\'extérieur. Le choix du point de vue oriente notre regard sur les personnages.' },
+      { titre: 'La poésie et l\'engagement', texte: 'La poésie peut dénoncer, comme Rimbaud dans <em>Le Dormeur du val</em>, qui montre la guerre sans jamais la nommer jusqu\'au dernier vers. Les figures de style, la versification et les images produisent des effets : il faut les relier au sens.' },
+      { titre: 'Le théâtre et l\'argumentation', texte: 'Le théâtre classique met en scène des conflits : chez Corneille, l\'amour contre l\'honneur. Les textes argumentatifs cherchent à convaincre ou à persuader ; on repère la thèse, les arguments et les exemples.' },
+      { titre: 'Construire une interprétation', texte: 'Interpréter, c\'est formuler une hypothèse de lecture, puis la justifier par des citations et l\'analyse de procédés. C\'est l\'exercice du brevet : une lecture personnelle, mais rigoureuse.' },
+    ],
+    questions: [
+      { q: 'Qu\'est-ce que tu as appris à faire en lecture, en 4e et 3e ?', r: 'à construire une interprétation argumentée d\'un texte', f: ['à apprendre par cœur le résumé de chaque livre', 'à éviter de donner ton avis sur un texte'], e: 'Une lecture <strong>argumentée</strong>.' },
+      { q: 'Que détermine le point de vue d\'un récit ?', r: 'ce que le lecteur sait, et comment il regarde les personnages', f: ['le nombre de chapitres et de pages du roman', 'l\'époque à laquelle le livre a été écrit'], e: 'La <strong>focalisation</strong>.' },
+      { q: 'Comment est-ce que Le Dormeur du val dénonce la guerre ?', r: 'en la montrant sans la nommer jusqu\'au dernier vers', f: ['en décrivant longuement une bataille victorieuse', 'en racontant l\'histoire d\'un général célèbre'], e: 'Le dernier vers <strong>révèle</strong> la mort.' },
+      { q: 'Qu\'est-ce qu\'on repère dans un texte argumentatif ?', r: 'la thèse, les arguments et les exemples', f: ['les rimes et les strophes', 'les didascalies et les répliques'], e: 'Thèse, <strong>arguments</strong>, exemples.' },
+      { q: 'Qu\'est-ce qu\'interpréter un texte, selon le bilan ?', r: 'formuler une hypothèse de lecture et la justifier par des citations et des procédés', f: ['raconter le texte avec ses propres mots, sans rien analyser ni rien citer', 'donner son avis personnel sans jamais citer le texte ni l\'analyser'], e: 'Personnelle, mais <strong>rigoureuse</strong>.' },
+    ],
+    culture: '',
+  },
+  '43-dire': {
+    titre: 'Ce qu\'il faut retenir : dire et réciter, en 4e et 3e',
+    intro: 'En 4e et 3e, tu as récité Rimbaud, Baudelaire et Apollinaire, et tu as joué une scène du <em>Cid</em> de Corneille. Dire ces textes, c\'est faire entendre leur force, et préparer l\'oral du brevet.',
+    parties: [
+      { titre: 'Faire entendre la force d\'un poème', texte: '<em>Le Dormeur du val</em> se dit avec calme, pour que la chute du dernier vers frappe l\'auditeur. <em>L\'Albatros</em> oppose la grandeur de l\'oiseau dans le ciel à sa maladresse sur le pont du navire ; la voix doit marquer ce contraste.' },
+      { titre: 'La poésie sans ponctuation', texte: 'Dans <em>Le Pont Mirabeau</em>, Apollinaire a supprimé la ponctuation. C\'est au lecteur de trouver le rythme et les pauses, guidé par les vers et le refrain, comme l\'eau qui coule sous le pont.' },
+      { titre: 'Le Cid et l\'alexandrin tragique', texte: 'Corneille écrit en alexandrins. Dans <em>Le Cid</em>, Rodrigue est déchiré entre son amour pour Chimène et l\'honneur de sa famille. Dire ces vers, c\'est faire sentir ce dilemme, sans emphase excessive.' },
+      { titre: 'Préparer l\'oral', texte: 'Réciter prépare l\'<strong>oral du brevet</strong> : parler clairement, structurer sa pensée, regarder son jury, maîtriser son stress. Ces compétences comptent dans la vie scolaire et professionnelle.' },
+    ],
+    questions: [
+      { q: 'Pourquoi est-ce qu\'on dit Le Dormeur du val avec calme ?', r: 'pour que la chute du dernier vers frappe l\'auditeur', f: ['parce que c\'est un poème joyeux et sans surprise', 'pour que le poème dure plus longtemps'], e: 'Le calme prépare la <strong>chute</strong>.' },
+      { q: 'Quel contraste est-ce que L\'Albatros fait entendre ?', r: 'la grandeur de l\'oiseau dans le ciel et sa maladresse sur le pont du navire', f: ['la différence entre la mer et la montagne, entre l\'été et l\'hiver', 'l\'opposition entre le jour et la nuit, au-dessus de l\'océan'], e: 'Le poète, comme l\'albatros, est <strong>exilé</strong> sur le sol.' },
+      { q: 'Que doit faire le lecteur du Pont Mirabeau, sans ponctuation ?', r: 'trouver lui-même le rythme et les pauses', f: ['lire tout le poème d\'une seule traite, sans respirer', 'ajouter des points à la fin de chaque vers'], e: 'Apollinaire a <strong>supprimé</strong> la ponctuation.' },
+      { q: 'Quel est le dilemme de Rodrigue dans Le Cid ?', r: 'choisir entre son amour pour Chimène et l\'honneur de sa famille', f: ['choisir entre deux royaumes à conquérir', 'choisir entre la guerre et la paix avec l\'Angleterre'], e: 'L\'amour contre l\'<strong>honneur</strong>.' },
+      { q: 'À quoi prépare la récitation en 4e et 3e ?', r: 'à l\'oral du brevet et à parler clairement devant les autres', f: ['à l\'écriture d\'un roman d\'aventures, en plusieurs chapitres', 'à la lecture silencieuse des documentaires'], e: 'L\'<strong>oral</strong> du brevet.' },
+    ],
+    culture: '',
+  },
+};
+
+(function bilansOrtho() {
+  PARTIES.forEach((partie) => {
+    const L = PARCOURS[partie];
+    CLASSES.forEach((C) => {
+      const B = BILANS_ANNEE[`${C.id}-${partie}`]; if (!B) return;
+      const cle = `bilan-${C.id}-${partie}`;
+      QUIZ[cle] = B.questions; NOTION_QUIZ[cle] = 'Le sens global du bilan';
+      const n = Math.min(12, B.questions.length);
+      L.push({ jeu: `${C.id}-texte-${partie}`, bilanTexte: cle.replace('bilan-', ''), titre: 'Ce qu\'il faut retenir cette année', classes: [C.id] });
+      L.push({ jeu: `${C.id}-bilanquiz-${partie}`, bilanQuiz: true, quiz: cle, n, titre: 'Le sens global : des questions sur le bilan', classes: [C.id],
+        consigne: `<strong>Quiz 1, sur le bilan</strong> : ${n} questions sur le sens général de ce que tu viens de lire, pas sur les détails. Si tu hésites, relis le bilan. ${regle}` });
+    });
+  });
+})();
+
+/* le portail : Exercices, Révisions, Bilan, Quiz 1, Quiz 2, Quiz 3 */
+function dessinePortailBilan() {
+  const C = CLASSES.find((c) => c.id === classeAccueil);
+  $('home-classes').innerHTML = CLASSES.map((c) => `<button type="button" class="classe-onglet${c.id === classeAccueil ? ' on' : ''}" data-classe="${c.id}" role="tab" aria-selected="${c.id === classeAccueil}">${c.nom}</button>`).join('');
+  $('home-classes-note').textContent = `Exercices pour le ${C.cycle}. Les autres onglets restent ouverts : tu peux aller voir plus facile ou plus difficile.`;
+  PARTIES.forEach((partie) => {
+    const L0 = PARCOURS[partie].map((e, k) => ({ e, k })).filter(({ e }) => e.classes.includes(classeAccueil));
+    const ex = ({ e }) => !e.bilan && !e.avenir && !e.quizCours && !e.bilanTexte && !e.bilanQuiz;
+    const estProl = (e) => !!e.prolongement;
+    const L = [...L0.filter(ex), ...L0.filter(({ e }) => e.bilan), ...L0.filter(({ e }) => e.bilanTexte), ...L0.filter(({ e }) => e.bilanQuiz),
+      ...L0.filter(({ e }) => e.quizCours && !e.culture), ...L0.filter(({ e }) => e.culture), ...L0.filter(({ e }) => e.avenir)];
+    const nEx = L.filter((x) => ex(x) && !x.e.savant && !x.e.prolongement).length, nRev = L.filter(({ e }) => e.bilan).length, avecBilan = L.some(({ e }) => e.bilanTexte);
+    const premierRev = L.findIndex(({ e }) => e.bilan), premierBilan = L.findIndex(({ e }) => e.bilanTexte), premierQuiz = avecBilan ? -1 : L.findIndex(({ e }) => e.quizCours), premierAvenir = L.findIndex(({ e }) => e.avenir);
+    const avecTables = L.some(({ e }) => e.oral), avecCulture = L.some(({ e }) => e.culture);
+    const titreEx = nEx ? `<p class="home-etape"><strong>Apprendre pas à pas</strong> : ${nEx} exercices, une notion à la fois, avec des questions de plus en plus difficiles. Les questions changent à chaque partie.</p>` : '';
+    const titreRev = `<p class="home-etape"><strong>Réviser</strong> : toutes les notions de la partie, mélangées${avecTables ? ', et les tables à savoir par cœur' : ''}.</p>`;
+    const nQ = L.filter(({ e }) => e.quizCours).length + 1, avecCours = L.some(({ e }) => e.quizCours && !e.culture);
+    const titreBilan = `<p class="home-etape"><strong>Faire le bilan de l'année</strong> : un texte qui dit ce que tu as lu, dit ou joué, et ce qu'il faut retenir, puis ${nQ > 1 ? `${nQ} quiz : sur le bilan${avecCours ? ', sur le cours' : ''}${avecCulture ? ', sur les écrivains' : ''}` : 'un quiz sur le bilan'}.</p>`;
+    const titreQuiz = '<p class="home-etape"><strong>Retenir le cours</strong> : les questions de cours à savoir par cœur. Ce sont toujours les mêmes qui reviennent.</p>';
+    const titreAvenir = '<p class="home-etape"><strong>Bientôt</strong> : les exercices prévus par le programme, qui arrivent.</p>';
+    let n = 0, nr = 0, nq = 1;
+    document.querySelector(`[data-liste="${partie}"]`).innerHTML = titreEx + L.map(({ e, k }, idx) => {
+      const nom = e.bilan ? (nRev > 1 ? `Révision ${++nr}` : 'Révision') : e.bilanTexte ? 'Bilan' : e.bilanQuiz ? 'Quiz 1'
+        : e.quizCours ? (avecBilan ? `Quiz ${++nq}` : 'Quiz') : e.avenir || e.savant || e.prolongement ? '' : `Exercice ${++n}`;
+      const avant = (idx === premierRev ? titreRev : '') + (idx === premierBilan ? titreBilan : '') + (idx === premierQuiz ? titreQuiz : '') + (idx === premierAvenir ? titreAvenir : '');
+      if (e.savant) return avant + diapoCaseAccueil(e, partie, k);
+      if (estProl(e) && typeof prolongCaseAccueil === 'function') return avant + prolongCaseAccueil(e, partie, k);
+      if (e.avenir) return avant + `<button type="button" class="home-mode-button avenir" disabled><span class="label">${e.titre}</span><span class="desc">bientôt</span></button>`;
+      const cl = e.bilanTexte ? ' bilan bilan-lire' : e.bilanQuiz || e.quizCours ? ' bilan quiz' : e.bilan ? ' bilan' : '';
+      return avant + `<button type="button" class="home-mode-button${cl}" data-partie-ex="${partie}" data-k="${k}" data-nom="${nom}"><span class="label"><strong>${nom}</strong><br>${e.titre}</span></button>`;
+    }).join('') || '<p class="sous">Pas encore d\'exercice à ce niveau.</p>';
+  });
+  document.querySelectorAll('[data-classe]').forEach((b) => b.addEventListener('click', () => {
+    classeAccueil = b.dataset.classe;
+    try { localStorage.setItem('mnemotextes-classe', classeAccueil); } catch (e) {}
+    dessinePortail();
+  }));
+  document.querySelectorAll('[data-partie-ex]').forEach((b) => b.addEventListener('click', () => {
+    const p = b.dataset.partieEx, e = PARCOURS[p][Number(b.dataset.k)], C = CLASSES.find((c) => c.id === classeAccueil);
+    if (e.savant) { diapoOuvreQuestions(e, p); return; }
+    if (e.bilanTexte) { ouvreBilanTexte(e, p); return; }
+    if (e.oral && typeof ouvreTablesOrales === 'function') { ouvreTablesOrales(); return; }
+    openGame({ ...e, partie: p, titreComplet: `${C.nom} · ${PARTIES_NOM[p]} · ${e.prolongement ? 'prolongement' : b.dataset.nom.toLowerCase()} : ${e.titre}` });
+  }));
+  document.querySelectorAll('[data-savant-voir]').forEach((b) => b.addEventListener('click', () => {
+    const p = b.dataset.savantVoir, e = PARCOURS[p][Number(b.dataset.k)];
+    diapoLance(diapoSavant(e.savant), { depuis: "parcours" });
+  }));
+}
+/* on garde ce que les versions précédentes ajoutaient après le dessin du portail (les marques de score) */
+dessinePortail = function () { dessinePortailBilan.apply(this, arguments); try { portailMarque(); } catch (e) {} };
+
+function bilanTexteBrut(B) {
+  return [B.titre, B.intro, ...B.parties.map((p) => `${p.titre}. ${p.texte}`), B.culture || ''].join(' ').replace(/<[^>]+>/g, '');
+}
+function ouvreBilanTexte(e, partie) {
+  const B = BILANS_ANNEE[e.bilanTexte]; if (!B) return;
+  let o = $('bilan-texte');
+  if (!o) {
+    document.body.insertAdjacentHTML('beforeend', '<div id="bilan-texte" class="bilan-texte hidden" role="dialog" aria-modal="true"><div class="bt-carte"><div class="bt-tete"><button type="button" class="bt-ecoute">🔊 Écouter</button><button type="button" class="bt-x" aria-label="Fermer">✕</button></div><div class="bt-corps"></div><div class="bt-pied"></div></div></div>');
+    o = $('bilan-texte');
+    o.querySelector('.bt-x').addEventListener('click', fermeBilanTexte);
+    o.addEventListener('click', (ev) => { if (ev.target === o) fermeBilanTexte(); });
+  }
+  o.querySelector('.bt-corps').innerHTML = `<h2>${B.titre}</h2><p class="bt-intro">${B.intro}</p>`
+    + B.parties.map((p, i) => `<h3>${i + 1}. ${p.titre}</h3><p>${p.texte}</p>`).join('')
+    + (B.culture ? `<h3>Pour aller plus loin</h3><p>${B.culture}</p>` : '');
+  const q1 = PARCOURS[partie].findIndex((x) => x.bilanQuiz && x.classes.some((c) => e.classes.includes(c)));
+  o.querySelector('.bt-pied').innerHTML = q1 >= 0 ? '<button type="button" class="primary-button bt-quiz">Vérifie que tu as compris : Quiz 1 →</button>' : '';
+  o.querySelector('.bt-quiz')?.addEventListener('click', () => {
+    fermeBilanTexte();
+    const b = document.querySelector(`[data-partie-ex="${partie}"][data-k="${q1}"]`);
+    if (b) b.click();
+  });
+  const ecoute = o.querySelector('.bt-ecoute');
+  ecoute.onclick = () => {
+    if ('speechSynthesis' in window && speechSynthesis.speaking) { speechSynthesis.cancel(); ecoute.textContent = '🔊 Écouter'; return; }
+    ecoute.textContent = '⏹ Arrêter';
+    try { speak(bilanTexteBrut(B), 'femme', 'phrase'); } catch (x) {}
+  };
+  ecoute.textContent = '🔊 Écouter';
+  o.classList.remove('hidden');
+  o.querySelector('.bt-carte').scrollTop = 0;
+}
+function fermeBilanTexte() {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  $('bilan-texte')?.classList.add('hidden');
+}
+(function styleBilanTexte() {
+  const st = document.createElement('style');
+  st.textContent = `.bilan-texte{position:fixed;inset:0;z-index:300;background:rgba(20,16,10,.55);display:flex;align-items:center;justify-content:center;padding:14px}
+.bilan-texte.hidden{display:none}
+.bt-carte{background:#fffdf9;max-width:760px;width:100%;max-height:92vh;overflow:auto;border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.35);padding:18px 26px 22px;font-family:Georgia,'Times New Roman',serif;color:#24313f}
+.bt-tete{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-18px;background:#fffdf9;padding:6px 0}
+.bt-ecoute,.bt-x{border:1px solid #ded8cc;background:#fff;border-radius:18px;padding:6px 12px;cursor:pointer;font:600 .9rem Arial,sans-serif}
+.bt-corps h2{font-weight:400;color:#7a5c35;margin:6px 0 10px;font-size:1.45rem}
+.bt-corps h3{font:700 1rem Arial,sans-serif;color:#7a5c35;margin:16px 0 4px;letter-spacing:.02em}
+.bt-corps p{line-height:1.6;margin:4px 0;text-align:justify}
+.bt-intro{font-style:italic}
+.bt-pied{text-align:center;margin-top:18px}
+.home-mode-button.bilan.bilan-lire,.home-mode-button.bilan.bilan-lire *{background:#f3e6c9 !important;color:#5a3b1e !important}.home-mode-button.bilan.bilan-lire{border:3px solid #7a5c35 !important}.home-mode-button.bilan.bilan-lire strong{color:#7a5c35 !important}`;
+  document.head.appendChild(st);
+})();
+/* l'étiquette au-dessus de la question : « Question sur le bilan » plutôt que « Question de cours » */
+const bilanQuestionsQuiz0 = questionsQuiz;
+questionsQuiz = function (cle, n) {
+  const L = bilanQuestionsQuiz0(cle, n);
+  if (String(cle).startsWith('bilan-')) L.forEach((q) => { q.enonce = q.enonce.replace('>Question de cours<', '>Question sur le bilan<'); });
+  return L;
+};
+try { dessinePortail(); } catch (e) {}
