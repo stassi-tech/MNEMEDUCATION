@@ -1,5 +1,5 @@
 /* ============================================================
-   MNEMEDUCATION — affichage.js (v7, 17 déc. 2026 ; v7 : le lien vers Mnemart va à mnemart.fr/peinturesculpture/, nouvelle adresse de l'application de peinture ; v6 : arrivée directe depuis le moteur de recherche du portail (?aller=…) ; v5 : les encarts bleus « Lire et voir » (fiche + petits diaporamas) ; v4 : étiquettes « Personnage », « Métier », « Loisir » et lien vers le diaporama de l'artiste dans Mnemart ; v2 : la technologie, en violet ; v3 : « Ton parcours » et quiz de culture selon le parcours choisi)
+   MNEMEDUCATION — affichage.js (v8, 17 déc. 2026 ; v8 : bouton « Suivant » en fin de partie pour continuer le parcours ; après un sans-faute, plus de « réponses qui t'ont échappé » ; v7 : v7 : le lien vers Mnemart va à mnemart.fr/peinturesculpture/, nouvelle adresse de l'application de peinture ; v6 : arrivée directe depuis le moteur de recherche du portail (?aller=…) ; v5 : les encarts bleus « Lire et voir » (fiche + petits diaporamas) ; v4 : étiquettes « Personnage », « Métier », « Loisir » et lien vers le diaporama de l'artiste dans Mnemart ; v2 : la technologie, en violet ; v3 : « Ton parcours » et quiz de culture selon le parcours choisi)
    Commun à toutes les applications. Deux choses, demandées par Stéphane :
    1. UN CODE COULEUR POUR LES PROLONGEMENTS, dans la liste des exercices :
         noir   = un personnage (savant, écrivain, personnage historique)
@@ -306,5 +306,76 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
     new MutationObserver(() => { clearTimeout(t); t = setTimeout(marque, 30); }).observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarre); else demarre();
-  window.MNEMO_AFFICHAGE = { version: 'v6', sorteDe };
+  /* v8 (17 déc. 2026, retour de Stéphane) : à la fin du quiz d'un diaporama, l'écran proposait « Revois le diaporama…
+     pour trouver les réponses qui t'ont échappé » même après un sans-faute. Dans ce cas, on félicite à la place. */
+  function sansFaute() {
+    try {
+      const box = document.querySelector('.results-savant'); if (!box || box.dataset.sansFaute) return;
+      const p = box.querySelector('p'); if (!p || !/t'ont échappé/.test(p.textContent)) return;
+      const g = typeof game !== 'undefined' ? game : null;
+      if (!g || !g.questions || !g.questions.length || g.score < g.questions.length) return;
+      box.dataset.sansFaute = '1';
+      const nom = p.querySelector('strong'); 
+      p.innerHTML = `Bravo, aucune réponse ne t'a échappé ! Tu peux revoir le diaporama${nom ? ` de <strong>${nom.innerHTML}</strong>` : ''} quand tu veux.`;
+    } catch (e) {}
+  }
+  new MutationObserver(sansFaute).observe(document.documentElement, { childList: true, subtree: true });
+  /* v8 (17 déc. 2026, demande de Stéphane) : à la fin de chaque partie, un bouton mène à la case suivante du parcours
+     (exercice, diaporama, bilan, quiz), dans l'ordre où elles sont rangées sur l'accueil : plus besoin de repasser par l'accueil. */
+  /* la case qui suit, sur l'accueil, celle d'un exercice (jeu) ou d'un diaporama (savant) de la partie donnée */
+  function caseApres(partie, jeu, savant) {
+    const P = ev('PARCOURS'); if (!P || !partie || !P[partie]) return null;
+    const k = P[partie].findIndex((x) => (savant ? x.savant === savant : !x.savant && x.jeu && x.jeu === jeu));
+    if (k < 0) return null;
+    const liste = document.querySelector(`[data-liste="${partie}"]`); if (!liste) return null;
+    const cases = [...liste.querySelectorAll('[data-partie-ex]:not([disabled]), .home-savant')].filter((c) => !(c.matches('[data-partie-ex]') && c.closest('.home-savant')));
+    const ici = cases.findIndex((c) => (savant ? !!c.querySelector(`[data-savant-voir="${partie}"][data-k="${k}"]`) : c.matches(`[data-partie-ex="${partie}"][data-k="${k}"]`)));
+    return ici < 0 ? null : { suivante: cases[ici + 1] || null };
+  }
+  function caseCourante() {
+    const cg = ev('currentGame'), ec = ev('exerciceChoisi');
+    const ok = (x) => x && x.partie && (x.jeu || x.savant);
+    const g = ok(ec) ? ec : ok(cg) ? cg : null; if (!g) return null;   /* MNEMOGRAM garde l'exercice choisi dans « exerciceChoisi » */
+    return caseApres(g.partie, g.jeu, g.savant);
+  }
+  function titreCase(n) {
+    if (n.classList.contains('home-savant')) return (n.querySelector('.sav-titre')?.textContent || 'Diaporama').replace(/\s+/g, ' ').trim();
+    const lab = n.querySelector('.label') || n, st = lab.querySelector('strong'), tout = lab.textContent.replace(/\s+/g, ' ').trim();
+    if (!st) return tout; const a = st.textContent.trim(), reste = tout.slice(tout.indexOf(a) + a.length).trim(); return reste ? `${a} : ${reste}` : a;
+  }
+  function fabriqueSuivant(n, avant) {
+    const film = n.classList.contains('home-savant'), titre = titreCase(n);
+    const b = document.createElement('button'); b.type = 'button'; b.id = 'mnemo-suivant'; b.className = 'primary-button mnemo-suivant';
+    b.innerHTML = `Suivant : ${echappe(titre.length > 60 ? titre.slice(0, 58) + '…' : titre)} →`;
+    b.addEventListener('click', () => { avant?.(); const v = film ? n.querySelector('.sav-voir') : n; if (v) v.click(); });
+    return b;
+  }
+  function boutonSuivant() {
+    try {
+      const zone = document.querySelector('#results-panel .results-buttons'); if (!zone) return;
+      document.getElementById('mnemo-suivant')?.remove();
+      const c = caseCourante(); if (!c || !c.suivante) return;
+      zone.appendChild(fabriqueSuivant(c.suivante));
+    } catch (e) {}
+  }
+  /* MNEMOGRAM : les questions d'un diaporama se posent dans une fenêtre à part ; son écran de fin reçoit aussi le bouton */
+  function suivantDiapoQuiz() {
+    try {
+      const fin = document.querySelector('#diapo-quiz:not(.hidden) .diapo-fin'); if (!fin || fin.querySelector('#mnemo-suivant')) return;
+      const dq = ev('diapoQ'), P = ev('PARCOURS'); if (!dq || !dq.sav || !P) return;
+      const partie = Object.keys(P).find((p) => (P[p] || []).some((x) => x.savant === dq.sav.id)); if (!partie) return;
+      const c = caseApres(partie, null, dq.sav.id); if (!c || !c.suivante) return;
+      const b = fabriqueSuivant(c.suivante, () => document.getElementById('diapo-quiz')?.classList.add('hidden'));
+      b.className = 'diapo-fin-b mnemo-suivant'; fin.appendChild(b);
+    } catch (e) {}
+  }
+  new MutationObserver(suivantDiapoQuiz).observe(document.documentElement, { childList: true, subtree: true });
+  function brancheSuivant() {
+    const f = ev('showResults'); if (typeof f !== 'function' || f.mnemoSuivant) return;
+    const g = function () { const r = f.apply(this, arguments); boutonSuivant(); return r; };
+    g.mnemoSuivant = true;
+    try { window.showResults = g; (0, eval)('showResults = window.showResults'); } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', brancheSuivant); else brancheSuivant();
+  window.MNEMO_AFFICHAGE = { version: 'v8', sorteDe };
 })();

@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v24';
+const APP_VERSION = 'v25';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -2407,26 +2407,30 @@ function dessinePortail() {
   PARTIES.forEach((partie) => {
     let n = 0, nb = 0;
     const L0 = PARCOURS[partie].map((e, k) => ({ e, k })).filter(({ e }) => e.classes.includes(classeAccueil));
-    const L = [...L0.filter(({ e }) => !e.bilan && !e.avenir && !e.quizCours), ...L0.filter(({ e }) => e.bilan), ...L0.filter(({ e }) => e.quizCours), ...L0.filter(({ e }) => e.avenir)];
-    const nEx = L.filter(({ e }) => !e.bilan && !e.avenir && !e.quizCours && !e.savant).length, premierBilan = L.findIndex(({ e }) => e.bilan), premierQuiz = L.findIndex(({ e }) => e.quizCours), premierAvenir = L.findIndex(({ e }) => e.avenir);
+    /* v25 : à la fin de la partie, le Bilan (texte), puis Quiz 1 (sens global), Quiz 2 (définitions de cours), Quiz 3 (culture) */
+    const L = [...L0.filter(({ e }) => !e.bilan && !e.bilanTexte && !e.avenir && !e.quizCours), ...L0.filter(({ e }) => e.bilanTexte), ...L0.filter(({ e }) => e.bilan), ...L0.filter(({ e }) => e.quizCours && !e.culture), ...L0.filter(({ e }) => e.culture), ...L0.filter(({ e }) => e.avenir)];
+    const nEx = L.filter(({ e }) => !e.bilan && !e.bilanTexte && !e.avenir && !e.quizCours && !e.savant).length, premierBilan = L.findIndex(({ e }) => e.bilan || e.bilanTexte), premierQuiz = L.findIndex(({ e }) => e.quizCours), premierAvenir = L.findIndex(({ e }) => e.avenir);
     let nq = 0;
     const nBilans = L.filter(({ e }) => e.bilan).length, nQuiz = L.filter(({ e }) => e.quizCours).length;
     const titreEx = nEx ? `<p class="home-etape"><strong>Apprendre pas à pas</strong> : ${nEx} exercices, une notion à la fois, avec des questions de plus en plus difficiles. Les questions changent à chaque partie.</p>` : '';
     const avecTables = L.some(({ e }) => e.oral), avecCulture = L.some(({ e }) => e.culture);
-    const titreBilan = `<p class="home-etape"><strong>Faire le bilan</strong> : toutes les notions de la partie, mélangées${avecTables ? ', et les tables à savoir par cœur' : ''}.</p>`;
+    const avecTexte = L.some(({ e }) => e.bilanTexte);
+    const titreBilan = avecTexte
+      ? '<p class="home-etape"><strong>Faire le bilan</strong> : lis ce qu\'il faut retenir de toute la partie, puis vérifie que tu as compris avec le quiz 1.</p>'
+      : `<p class="home-etape"><strong>Faire le bilan</strong> : le quiz 1 mélange toutes les notions de la partie${avecTables ? ', et les tables à savoir par cœur' : ''}.</p>`;
     const titreQuiz = avecCulture
-      ? '<p class="home-etape"><strong>Retenir</strong> : le quiz de cours (les questions à savoir par cœur, toujours les mêmes) et le quiz de culture (personnages, métiers, œuvres d\'art… de cette page).</p>'
-      : '<p class="home-etape"><strong>Retenir le cours</strong> : les questions de cours à savoir par cœur. Ce sont toujours les mêmes qui reviennent.</p>';
+      ? '<p class="home-etape"><strong>Retenir</strong> : le quiz 2 sur les définitions de cours (toujours les mêmes questions, à savoir par cœur) et le quiz 3 sur les prolongements culturels (personnages, œuvres d\'art, métiers… de cette page).</p>'
+      : '<p class="home-etape"><strong>Retenir le cours</strong> : le quiz 2 sur les définitions de cours. Ce sont toujours les mêmes questions qui reviennent.</p>';
     const titreAvenir = '<p class="home-etape"><strong>Bientôt</strong> : les exercices prévus par le programme, qui arrivent.</p>';
     document.querySelector(`[data-liste="${partie}"]`).innerHTML = titreEx + L.map(({ e, k }, idx) => {
       /* 3 déc. 2026 : « Bilan » et « Quiz » tout court quand il n'y en a qu'un ; numérotés quand il y en a plusieurs */
-      const nom = e.bilan ? (nBilans > 1 ? `Bilan ${++nb}` : 'Bilan') : e.quizCours ? (nQuiz > 1 ? `Quiz ${++nq}` : 'Quiz') : e.avenir || e.savant ? '' : `Exercice ${++n}`;
+      const nom = e.bilanTexte ? 'Bilan' : e.bilan ? (nBilans > 1 ? `Quiz 1 (${++nb})` : 'Quiz 1') : e.culture ? 'Quiz 3' : e.quizCours ? 'Quiz 2' : e.avenir || e.savant ? '' : `Exercice ${++n}`;
       const avant = (idx === premierBilan ? titreBilan : '') + (idx === premierQuiz ? titreQuiz : '') + (idx === premierAvenir ? titreAvenir : '');
       /* le diaporama d'un savant, glissé après l'exercice qui lui correspond (voir x-parcours-savants.js) */
       if (e.savant) return avant + diapoCaseAccueil(e, partie, k);
       return avant + (e.avenir
         ? `<button type="button" class="home-mode-button avenir" disabled><span class="label">${e.titre}</span><span class="desc">bientôt</span></button>`
-        : `<button type="button" class="home-mode-button${e.bilan ? ' bilan' : ''}${e.quizCours ? ' bilan quiz' : ''}" data-partie-ex="${partie}" data-k="${k}" data-nom="${nom}"><span class="label"><strong>${nom}</strong><br>${e.titre}</span></button>`);
+        : `<button type="button" class="home-mode-button${e.bilanTexte ? ' bilan bilan-lire' : ''}${e.bilan ? ' bilan' : ''}${e.quizCours ? ' bilan quiz' : ''}" data-partie-ex="${partie}" data-k="${k}" data-nom="${nom}"><span class="label"><strong>${nom}</strong><br>${e.titre}</span></button>`);
     }).join('') || '<p class="sous">Pas encore d\'exercice à ce niveau.</p>';
   });
   document.querySelectorAll('[data-classe]').forEach((b) => b.addEventListener('click', () => {
@@ -2437,6 +2441,7 @@ function dessinePortail() {
   document.querySelectorAll('[data-partie-ex]').forEach((b) => b.addEventListener('click', () => {
     const p = b.dataset.partieEx, e = PARCOURS[p][Number(b.dataset.k)], C = CLASSES.find((c) => c.id === classeAccueil);
     if (e.savant) { diapoOuvreQuestions(e, p); return; }
+    if (e.bilanTexte) { ouvreBilanTexte(e, p); return; }
     openGame({ ...e, partie: p, titreComplet: `${C.nom} · ${PARTIES_NOM[p]} · ${b.dataset.nom.toLowerCase()} : ${e.titre}` });
   }));
   document.querySelectorAll('[data-savant-voir]').forEach((b) => b.addEventListener('click', () => {
@@ -11730,6 +11735,106 @@ showResults = function () {
   const btns = document.querySelector('#results-panel .results-buttons');
   btns.parentNode.insertBefore(box, btns);
 };
+dessinePortail();
+
+/* ============================================================
+   v25 (17 déc. 2026, demande de Stéphane) : LE BILAN DE FIN DE PARTIE
+   À la fin de chaque partie (par exemple la géographie en 4e et 3e), l'ordre devient :
+   - le Bilan : un texte qui fait la synthèse de tous les exercices de la partie (ce qu'il faut retenir), à lire ou à écouter ;
+   - Quiz 1 : le sens global (les questions de tous les exercices mélangées : ce que le bilan résume) ;
+   - Quiz 2 : les définitions de cours, à savoir par cœur ;
+   - Quiz 3 : les prolongements culturels (personnages, œuvres d'art, métiers, technologies, loisirs…).
+   Les textes sont dans BILANS, rangés par niveau et partie (« 43-geo » : la géographie en 4e – 3e).
+   Une partie sans texte garde ses trois quiz, sans la case Bilan.
+   ============================================================ */
+const BILANS = {
+  '43-geo': {
+    titre: 'Ce qu\'il faut retenir : la géographie en 4e et 3e',
+    intro: 'En 4e, la géographie étudie comment les hommes habitent la Terre à l\'heure de la <strong>mondialisation</strong> : dans des villes toujours plus grandes, en se déplaçant d\'un pays à l\'autre, en échangeant des marchandises et des informations. En 3e, elle regarde comment la <strong>France</strong> organise et aménage son territoire, en Europe et dans le monde.',
+    parties: [
+      { titre: 'L\'urbanisation du monde', texte: 'Plus de la moitié de l\'humanité vit aujourd\'hui en ville. Les villes s\'étendent sur les campagnes qui les entourent : c\'est l\'<strong>étalement urbain</strong>. Grâce à la voiture, beaucoup de citadins habitent dans les espaces <strong>périurbains</strong> et font chaque jour des trajets entre leur domicile et leur travail. Les <strong>mégapoles</strong>, de plus de dix millions d\'habitants, se trouvent surtout en Asie. Quelques <strong>métropoles mondiales</strong>, comme New York, Londres ou Tokyo, concentrent les pouvoirs économiques et politiques ; d\'autres villes restent peu connectées à la mondialisation. Dans une même ville, les quartiers riches et les quartiers pauvres sont souvent séparés : bidonvilles, quartiers fermés et gardés, quartiers populaires qui attirent des habitants plus aisés. Pour rendre la ville plus <strong>durable</strong>, on développe les transports en commun et les écoquartiers.' },
+      { titre: 'Les mobilités humaines', texte: 'Un <strong>migrant</strong> est une personne qui vit dans un autre pays que celui où elle est née. On migre pour travailler, pour étudier, ou pour fuir la guerre et la pauvreté ; un <strong>réfugié</strong> fuit son pays parce que sa vie y est menacée. Les migrations ne vont pas seulement des pays pauvres vers les pays riches : près de la moitié se font entre pays du Sud. L\'argent que les migrants envoient à leur famille fait vivre des régions entières. Certaines frontières sont très surveillées, comme celle des États-Unis et du Mexique, et la traversée de la Méditerranée est dangereuse. Le <strong>tourisme</strong> est l\'autre grande mobilité : la France est le pays le plus visité au monde, et le tourisme de masse transforme les littoraux, les montagnes et les villes patrimoniales.' },
+      { titre: 'Les espaces transformés par la mondialisation', texte: 'La <strong>mondialisation</strong>, c\'est la mise en relation de toutes les parties du monde par les échanges. Environ quatre marchandises sur cinq voyagent par la mer, dans des <strong>conteneurs</strong> chargés sur des navires géants ; les grands ports, comme Shanghai, et les façades maritimes en sont les portes d\'entrée. Les détroits, comme Ormuz, Malacca ou Gibraltar, sont des passages stratégiques. Aux échanges de marchandises s\'ajoutent les <strong>flux immatériels</strong> : informations, données, argent. Les <strong>firmes transnationales</strong> organisent leur production à l\'échelle du monde, et peuvent délocaliser des usines là où produire coûte moins cher. Trois grands pôles dominent : l\'Amérique du Nord, l\'Europe de l\'Ouest et l\'Asie de l\'Est, mais des pays émergents et des régions d\'Afrique, comme le Nigeria, s\'y intègrent à leur tour.' },
+      { titre: 'Une mondialisation discutée', texte: 'La mondialisation n\'est pas un mouvement qui irait de soi ni qui serait acquis pour toujours. Ses partisans rappellent qu\'elle a fait reculer la grande pauvreté dans de nombreux pays, en Asie surtout, et qu\'elle rend beaucoup de produits moins chers. Ses critiques lui reprochent les <strong>délocalisations</strong>, qui ont fermé des usines et frappé des régions industrielles entières, l\'aggravation de certaines inégalités, la pollution due au transport des marchandises à travers le monde, et la <strong>dépendance</strong> envers des pays lointains, qu\'a révélée la pandémie de covid quand les masques et les médicaments manquaient. Des mouvements, dits <strong>altermondialistes</strong>, veulent une autre mondialisation ; des partis et des gouvernements défendent au contraire le <strong>protectionnisme</strong> : des droits de douane pour protéger leurs entreprises, des relocalisations, un retour à la production nationale. Les rivalités entre grandes puissances, en particulier entre les États-Unis et la Chine, font monter les tensions commerciales. Aujourd\'hui, la mondialisation continue, mais elle est contestée, freinée par endroits, et chacun peut se faire son avis sur ses avantages et ses inconvénients.' },
+      { titre: 'Les dynamiques du territoire français', texte: 'Huit Français sur dix vivent dans l\'<strong>aire d\'attraction</strong> d\'une ville ; celle de Paris compte environ treize millions d\'habitants. Les grandes villes attirent les emplois et les habitants : c\'est la <strong>métropolisation</strong>. Les <strong>espaces productifs</strong> sont agricoles, industriels ou de services ; le secteur des services emploie plus des trois quarts des actifs. Des <strong>technopôles</strong> et des pôles de compétitivité réunissent entreprises, laboratoires et universités, comme l\'aéronautique autour de Toulouse. Les littoraux attirent de plus en plus d\'habitants, et la loi Littoral protège les côtes. Les espaces de faible densité, de la Meuse aux Pyrénées, ont aussi des atouts : nature, tourisme vert, produits de qualité, télétravail. <strong>Aménager le territoire</strong>, c\'est agir pour réduire les inégalités entre ces espaces, en métropole comme dans les territoires d\'<strong>outre-mer</strong>.' },
+      { titre: 'La France et l\'Union européenne', texte: 'L\'<strong>Union européenne</strong> réunit vingt-sept pays. Ses habitants peuvent circuler librement dans la plupart d\'entre eux, et une vingtaine de pays partagent l\'<strong>euro</strong>. Le Parlement européen, élu par les citoyens, siège à Strasbourg ; la Commission, à Bruxelles. L\'Union aide les agriculteurs et les régions les moins riches. Les régions les plus riches forment un axe qui va de Londres à Milan, la <strong>dorsale européenne</strong>. Le Royaume-Uni a quitté l\'Union en deux mille vingt : c\'est le Brexit. Près des frontières, des régions transfrontalières se sont organisées, et beaucoup de travailleurs vivent d\'un côté et travaillent de l\'autre. Dans le monde, la France compte grâce à son siège permanent au Conseil de sécurité de l\'ONU, à la francophonie et à ses territoires d\'outre-mer, présents sur tous les océans.' },
+      { titre: 'Les cartes du brevet', texte: 'Pour le brevet, il faut savoir situer sur une carte les continents et les océans, les grandes métropoles du monde, les principaux pays de l\'Union européenne, les grandes aires urbaines de France, ses fleuves et ses massifs montagneux.' },
+    ],
+    culture: 'Les diaporamas de cette partie prolongent ces leçons : des œuvres d\'art qui montrent la ville moderne ou un grand port, des technologies qui transforment les villes et le travail, des métiers, des loisirs comme le football ou les vacances, devenus mondiaux eux aussi. Le quiz 3 porte sur eux.',
+  },
+};
+
+/* les cases Bilan, Quiz 1, Quiz 2, Quiz 3 : titres et consignes (les identifiants des jeux ne changent pas : les scores sont gardés) */
+(function bilansTextes() {
+  Object.keys(PARCOURS).forEach((partie) => {
+    const L = PARCOURS[partie];
+    L.forEach((e) => {
+      if (e.bilan) { e.titre = `Le sens global : ${e.titre.replace(/^Tout /, 'tout ')}`; e.consigne = e.consigne.replace('<strong>Bilan</strong>', '<strong>Quiz 1, sur le bilan</strong>'); }
+      else if (e.quizCours && !e.culture) { e.titre = 'Les définitions de cours'; e.consigne = e.consigne.replace('<strong>Quiz de cours</strong>', '<strong>Quiz 2, les définitions de cours</strong>'); }
+      else if (e.culture) { e.titre = 'Les prolongements culturels : personnages, œuvres d\'art, métiers…'; e.consigne = e.consigne.replace('<strong>Quiz de culture</strong>', '<strong>Quiz 3, les prolongements culturels</strong>'); }
+    });
+    CLASSES.forEach((C) => {
+      const B = BILANS[`${C.id}-${partie}`]; if (!B) return;
+      const k = L.findIndex((x) => x.bilan && x.classes.includes(C.id));
+      const e = { jeu: `${C.id}-texte-${partie}`, bilanTexte: `${C.id}-${partie}`, titre: 'Ce qu\'il faut retenir', classes: [C.id] };
+      if (k >= 0) L.splice(k, 0, e); else L.push(e);
+    });
+  });
+})();
+
+function bilanTexteBrut(B) {
+  return [B.titre, B.intro, ...B.parties.map((p) => `${p.titre}. ${p.texte}`), B.culture || ''].join(' ').replace(/<[^>]+>/g, '');
+}
+function ouvreBilanTexte(e, partie) {
+  const B = BILANS[e.bilanTexte]; if (!B) return;
+  let o = $('bilan-texte');
+  if (!o) {
+    document.body.insertAdjacentHTML('beforeend', '<div id="bilan-texte" class="bilan-texte hidden" role="dialog" aria-modal="true"><div class="bt-carte"><div class="bt-tete"><button type="button" class="bt-ecoute">🔊 Écouter</button><button type="button" class="bt-x" aria-label="Fermer">✕</button></div><div class="bt-corps"></div><div class="bt-pied"></div></div></div>');
+    o = $('bilan-texte');
+    o.querySelector('.bt-x').addEventListener('click', fermeBilanTexte);
+    o.addEventListener('click', (ev) => { if (ev.target === o) fermeBilanTexte(); });
+  }
+  o.querySelector('.bt-corps').innerHTML = `<h2>${B.titre}</h2><p class="bt-intro">${B.intro}</p>`
+    + B.parties.map((p, i) => `<h3>${i + 1}. ${p.titre}</h3><p>${p.texte}</p>`).join('')
+    + (B.culture ? `<h3>Pour aller plus loin</h3><p>${B.culture}</p>` : '');
+  /* le quiz 1 suit le bilan : un bouton pour s'y rendre directement */
+  const q1 = PARCOURS[partie].findIndex((x) => x.bilan && x.classes.some((c) => e.classes.includes(c)));
+  o.querySelector('.bt-pied').innerHTML = q1 >= 0 ? '<button type="button" class="primary-button bt-quiz">Vérifie que tu as compris : Quiz 1 →</button>' : '';
+  o.querySelector('.bt-quiz')?.addEventListener('click', () => {
+    fermeBilanTexte();
+    const b = document.querySelector(`[data-partie-ex="${partie}"][data-k="${q1}"]`);
+    if (b) b.click();
+  });
+  const ecoute = o.querySelector('.bt-ecoute');
+  ecoute.onclick = () => {
+    if ('speechSynthesis' in window && speechSynthesis.speaking) { speechSynthesis.cancel(); ecoute.textContent = '🔊 Écouter'; return; }
+    ecoute.textContent = '⏹ Arrêter';
+    try { speak(bilanTexteBrut(B), 'femme', 'phrase'); } catch (x) {}
+  };
+  ecoute.textContent = '🔊 Écouter';
+  o.classList.remove('hidden');
+  o.querySelector('.bt-carte').scrollTop = 0;
+  try { marqueFait && marqueFait(e.jeu); } catch (x) {}
+}
+function fermeBilanTexte() {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  $('bilan-texte')?.classList.add('hidden');
+}
+(function styleBilanTexte() {
+  const st = document.createElement('style');
+  st.textContent = `.bilan-texte{position:fixed;inset:0;z-index:300;background:rgba(20,16,10,.55);display:flex;align-items:center;justify-content:center;padding:14px}
+.bilan-texte.hidden{display:none}
+.bt-carte{background:#fffdf9;max-width:760px;width:100%;max-height:92vh;overflow:auto;border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.35);padding:18px 26px 22px;font-family:Georgia,'Times New Roman',serif;color:#24313f}
+.bt-tete{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-18px;background:#fffdf9;padding:6px 0}
+.bt-ecoute,.bt-x{border:1px solid #ded8cc;background:#fff;border-radius:18px;padding:6px 12px;cursor:pointer;font:600 .9rem Arial,sans-serif}
+.bt-corps h2{font-weight:400;color:#7a5c35;margin:6px 0 10px;font-size:1.45rem}
+.bt-corps h3{font:700 1rem Arial,sans-serif;color:#7a5c35;margin:16px 0 4px;letter-spacing:.02em}
+.bt-corps p{line-height:1.6;margin:4px 0;text-align:justify}
+.bt-intro{font-style:italic}
+.bt-pied{text-align:center;margin-top:18px}
+.home-mode-button.bilan.bilan-lire,.home-mode-button.bilan.bilan-lire *{background:#f3e6c9 !important;color:#5a3b1e !important}.home-mode-button.bilan.bilan-lire{border:3px solid #7a5c35 !important}.home-mode-button.bilan.bilan-lire strong{color:#7a5c35 !important}`;
+  document.head.appendChild(st);
+})();
 dessinePortail();
 /* ============================================================
    🏫 EN CLASSE : SANS COMPTE, SANS RISQUE (3 déc. 2026)
