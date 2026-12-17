@@ -61,7 +61,7 @@
    v42 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v43 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v56';
+const APP_VERSION = 'v57';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -11965,3 +11965,361 @@ repondu = function (juste) {
   };
   if (document.body) demarre(); else document.addEventListener('DOMContentLoaded', demarre);
 })();
+
+/* ============================================================
+   v57 (17 déc. 2026, demande de Stéphane) : LE BILAN DE L'ANNÉE, comme dans MNEMOHISTOGEO et MNEMORTHO (MNEMOSCIENCES).
+   À la fin de chaque page (un niveau, un domaine), après les révisions (« Tout sur… » et, selon les pages, les tables à dire au micro) :
+   - le Bilan : un texte qui dit ce que tu as travaillé cette année et les règles à retenir, à lire ou à écouter ;
+   - Quiz 1 : des questions sur le sens général de ce texte ;
+   - Quiz 2 : le quiz de cours (les questions à savoir par cœur) ;
+   - Quiz 3 : le quiz de culture (savants, métiers, œuvres d'art…), quand la page en a un.
+   Les identifiants des jeux déjà existants ne changent pas : les scores sont gardés.
+   ============================================================ */
+const BILANS = {
+  'ce-matiere': {
+    titre: 'Ce qu\'il faut retenir : la matière, au CE1 et au CE2',
+    intro: 'Cette année, tu as découvert que tout ce qui nous entoure est fait de <strong>matière</strong>, solide, liquide ou gazeuse, et que la matière peut changer d\'état. Tu as aussi appris à observer les mouvements.',
+    parties: [
+      { titre: 'Solides, liquides et gaz', texte: 'Un <strong>solide</strong> garde sa forme, comme une pierre. Un <strong>liquide</strong> prend la forme du récipient et sa surface reste plate, comme le lait. L\'<strong>air</strong> est un gaz : on ne le voit pas, mais il existe, il prend de la place et il pèse.' },
+      { titre: 'Les changements d\'état de l\'eau', texte: 'L\'eau peut être solide (la glace), liquide, ou gazeuse (la vapeur d\'eau). Elle gèle à zéro degré et bout à cent degrés. On lit la température sur un <strong>thermomètre</strong>. Quand la glace fond, c\'est toujours de l\'eau : seul son état a changé.' },
+      { titre: 'Les mouvements', texte: 'Pour savoir qui va le plus vite, on compare la distance parcourue et la durée. Pour mettre un objet en mouvement, il faut de l\'<strong>énergie</strong> : celle de nos muscles, du vent, ou d\'un moteur.' },
+      { titre: 'Observer et expérimenter', texte: 'Un scientifique se pose une question, imagine une réponse, puis fait une <strong>expérience</strong> pour vérifier. C\'est ce que tu as fait en observant l\'eau et l\'air.' },
+    ],
+    questions: [
+      { q: 'Qu\'est-ce que tu as découvert sur la matière, cette année ?', r: 'qu\'elle peut être solide, liquide ou gazeuse, et changer d\'état', f: ['qu\'elle est toujours solide, comme les pierres et le bois', 'qu\'elle n\'existe que dans les laboratoires des savants'], e: 'Solide, liquide, <strong>gaz</strong>.' },
+      { q: 'Comment est-ce qu\'on reconnaît un liquide ?', r: 'il prend la forme du récipient et sa surface reste plate', f: ['il garde toujours la même forme, quel que soit le récipient', 'on ne peut jamais le voir ni le toucher'], e: 'Le lait, l\'eau : des <strong>liquides</strong>.' },
+      { q: 'Est-ce que l\'air existe, même si on ne le voit pas ?', r: 'oui : il prend de la place et il pèse', f: ['non : ce qu\'on ne voit pas n\'existe pas', 'oui, mais seulement quand il y a du vent'], e: 'L\'air est une <strong>matière</strong> invisible.' },
+      { q: 'Quand la glace fond, qu\'est-ce qui change ?', r: 'seulement son état : c\'est toujours de l\'eau', f: ['elle devient une autre matière, qui n\'est plus de l\'eau', 'elle disparaît complètement'], e: 'Un <strong>changement d\'état</strong>.' },
+      { q: 'Que fait un scientifique pour vérifier une idée ?', r: 'une expérience', f: ['un dessin au hasard', 'un vote avec ses amis'], e: 'Question, idée, <strong>expérience</strong>.' },
+    ],
+    culture: '',
+  },
+  'ce-vivant': {
+    titre: 'Ce qu\'il faut retenir : le vivant, au CE1 et au CE2',
+    intro: 'Cette année, tu as appris à reconnaître les <strong>êtres vivants</strong> : ils naissent, se nourrissent, grandissent, se reproduisent et meurent. Tu as découvert leur cycle de vie, ce qu\'ils mangent, et comment prendre soin de ton propre corps.',
+    parties: [
+      { titre: 'Vivant ou non vivant ?', texte: 'Un être vivant naît, se nourrit, respire, grandit, se reproduit et meurt. Les animaux et les plantes sont vivants ; une pierre ou un objet ne le sont pas.' },
+      { titre: 'Le cycle de vie', texte: 'Chaque être vivant a un <strong>cycle de vie</strong> : la chenille devient papillon, le têtard devient grenouille, la graine devient une plante qui fleurit et donne des fruits contenant de nouvelles graines.' },
+      { titre: 'Qui mange quoi ?', texte: 'Les animaux <strong>herbivores</strong> mangent des plantes, les <strong>carnivores</strong> d\'autres animaux, les <strong>omnivores</strong> les deux. Une <strong>chaîne alimentaire</strong> montre qui mange qui ; elle commence toujours par une plante.' },
+      { titre: 'Grandir en bonne santé', texte: 'Ton corps grandit : tes dents de lait tombent et sont remplacées. Pour rester en bonne santé, il faut bien manger, bouger, dormir assez, et se laver les mains et les dents.' },
+    ],
+    questions: [
+      { q: 'Qu\'est-ce qui caractérise un être vivant ?', r: 'il naît, se nourrit, grandit, se reproduit et meurt', f: ['il est toujours plus grand qu\'un être humain', 'il bouge tout le temps, sans jamais s\'arrêter'], e: 'Les plantes aussi sont <strong>vivantes</strong>.' },
+      { q: 'Que montre le cycle de vie d\'un être vivant ?', r: 'comment il change, de sa naissance jusqu\'à la reproduction', f: ['combien de temps il peut dormir chaque nuit', 'ce qu\'il préfère manger le matin'], e: 'Du têtard à la <strong>grenouille</strong>.' },
+      { q: 'Par quoi commence toujours une chaîne alimentaire ?', r: 'par une plante', f: ['par un carnivore', 'par un être humain'], e: 'Les plantes sont au <strong>début</strong> de la chaîne.' },
+      { q: 'Qu\'est-ce qu\'un animal omnivore ?', r: 'un animal qui mange des plantes et d\'autres animaux', f: ['un animal qui ne mange que des plantes', 'un animal qui ne mange que de la viande'], e: 'L\'ours, le hérisson, l\'humain sont <strong>omnivores</strong>.' },
+      { q: 'Qu\'est-ce qu\'il faut pour grandir en bonne santé ?', r: 'bien manger, bouger, dormir assez et se laver', f: ['manger seulement des bonbons et rester assis', 'dormir le moins possible pour avoir plus de temps'], e: 'De bonnes <strong>habitudes</strong>.' },
+    ],
+    culture: '',
+  },
+  'ce-technique': {
+    titre: 'Ce qu\'il faut retenir : les objets techniques et la planète Terre, au CE1 et au CE2',
+    intro: 'Cette année, tu as découvert à quoi servent les <strong>objets</strong> qui nous entourent, comment fonctionnent un circuit électrique et une machine simple, comment se protéger des dangers à la maison, et pourquoi il y a des jours, des nuits et des saisons.',
+    parties: [
+      { titre: 'Les objets et le numérique', texte: 'Chaque objet a une <strong>fonction d\'usage</strong> : il répond à un besoin. Un ordinateur a un clavier, une souris et un écran ; il faut apprendre à l\'utiliser avec prudence.' },
+      { titre: 'Circuits et machines simples', texte: 'Pour qu\'une ampoule s\'allume, il faut un <strong>circuit fermé</strong> : une pile, des fils et un interrupteur, sans interruption. Les engrenages, les poulies et les leviers transmettent un mouvement et rendent les efforts plus faciles.' },
+      { titre: 'La sécurité à la maison', texte: 'L\'électricité des prises est dangereuse : on n\'y touche jamais. Les produits ménagers portent des <strong>pictogrammes</strong> qui signalent leur danger ; il faut savoir les reconnaître.' },
+      { titre: 'Le jour, la nuit et les saisons', texte: 'La Terre tourne sur elle-même en un jour : c\'est ce qui fait le jour et la nuit. Elle tourne autour du Soleil en une année, ce qui fait les saisons. La Terre est une planète du <strong>système solaire</strong>.' },
+    ],
+    questions: [
+      { q: 'Qu\'est-ce que la fonction d\'usage d\'un objet ?', r: 'le besoin auquel il répond', f: ['sa couleur et sa forme', 'le prix auquel on l\'achète'], e: 'À quoi <strong>sert</strong> l\'objet.' },
+      { q: 'Qu\'est-ce qu\'il faut pour qu\'une ampoule s\'allume ?', r: 'un circuit fermé, sans interruption', f: ['un circuit ouvert, avec un trou', 'seulement une ampoule, sans pile'], e: 'Un <strong>circuit fermé</strong>.' },
+      { q: 'Pourquoi est-ce qu\'il faut connaître les pictogrammes ?', r: 'pour reconnaître les produits dangereux', f: ['pour savoir quel produit sent le meilleur', 'pour décorer les étagères de la cuisine'], e: 'Ils signalent un <strong>danger</strong>.' },
+      { q: 'Pourquoi est-ce qu\'il y a le jour et la nuit ?', r: 'parce que la Terre tourne sur elle-même', f: ['parce que le Soleil s\'éteint chaque soir', 'parce que la Lune cache le Soleil tous les soirs'], e: 'La Terre fait un tour en <strong>un jour</strong>.' },
+      { q: 'Combien de temps met la Terre pour faire le tour du Soleil ?', r: 'une année', f: ['un jour', 'une semaine'], e: 'Une <strong>année</strong> : d\'où les saisons.' },
+    ],
+    culture: '',
+  },
+  'cm-matiere': {
+    titre: 'Ce qu\'il faut retenir : matière, mouvement et énergie, au CM1 et au CM2',
+    intro: 'Au CM, tu as appris à classer les <strong>matériaux</strong>, à séparer les mélanges, à décrire un <strong>mouvement</strong>, et à suivre l\'<strong>énergie</strong> d\'une source jusqu\'à son usage. Tu as aussi découvert comment on transmet une information.',
+    parties: [
+      { titre: 'Matériaux et mélanges', texte: 'Les matériaux sont métalliques, minéraux, plastiques ou d\'origine vivante, et chacun a ses propriétés. Un mélange peut être <strong>homogène</strong>, comme l\'eau salée, ou <strong>hétérogène</strong>, comme l\'eau et le sable. On le sépare par décantation, filtration ou évaporation.' },
+      { titre: 'Les sources d\'énergie', texte: 'Certaines sources d\'énergie sont <strong>renouvelables</strong> : le Soleil, le vent, l\'eau, le bois. D\'autres ne le sont pas : le pétrole, le charbon, le gaz, l\'uranium. Chacune a des avantages et des inconvénients, et les choix énergétiques font l\'objet de débats.' },
+      { titre: 'Le mouvement', texte: 'On décrit un mouvement par sa <strong>trajectoire</strong>, droite ou courbe, et par sa <strong>vitesse</strong> : constante, de plus en plus rapide, ou de plus en plus lente.' },
+      { titre: 'Chaînes d\'énergie et signaux', texte: 'Une <strong>chaîne d\'énergie</strong> va de la source au convertisseur, puis à l\'énergie utile : une lampe convertit l\'énergie électrique en lumière. Pour transmettre une information, on utilise des <strong>signaux</strong> lumineux, sonores ou radio.' },
+    ],
+    questions: [
+      { q: 'Qu\'est-ce que tu as appris en physique et chimie, au CM ?', r: 'à classer les matériaux, séparer les mélanges, décrire un mouvement et suivre l\'énergie', f: ['à reconnaître les animaux et les plantes de la forêt et de la mare', 'à dessiner des cartes de géographie, avec leur légende et leur échelle'], e: 'Matière, <strong>mouvement</strong>, <strong>énergie</strong>.' },
+      { q: 'Comment est-ce qu\'on sépare l\'eau et le sable ?', r: 'par décantation ou par filtration', f: ['en les chauffant très fort pour les mélanger', 'on ne peut jamais les séparer'], e: 'Un mélange <strong>hétérogène</strong> se sépare facilement.' },
+      { q: 'Quelle source d\'énergie est renouvelable ?', r: 'le vent', f: ['le pétrole', 'le charbon'], e: 'Le vent, le Soleil, l\'eau : <strong>renouvelables</strong>.' },
+      { q: 'Pourquoi est-ce que les choix énergétiques font débat ?', r: 'parce que chaque source a des avantages et des inconvénients', f: ['parce que personne ne sait ce qu\'est l\'énergie', 'parce que toutes les sources d\'énergie sont identiques'], e: 'Il faut <strong>peser</strong> avantages et inconvénients.' },
+      { q: 'Que fait un convertisseur dans une chaîne d\'énergie ?', r: 'il transforme une forme d\'énergie en une autre', f: ['il stocke l\'énergie pour toujours', 'il fait disparaître l\'énergie'], e: 'Une lampe : électricité → <strong>lumière</strong>.' },
+    ],
+    culture: '',
+  },
+  'cm-vivant': {
+    titre: 'Ce qu\'il faut retenir : le vivant, au CM1 et au CM2',
+    intro: 'Au CM, tu as appris à <strong>classer</strong> les êtres vivants, à comprendre comment fonctionne ton <strong>corps</strong>, et à voir que le vivant change au fil du temps : c\'est l\'<strong>évolution</strong>.',
+    parties: [
+      { titre: 'Classer les êtres vivants', texte: 'On classe les animaux selon ce qu\'ils <strong>possèdent</strong> : un squelette, des poils, des plumes, des nageoires. Ce classement montre leurs liens de parenté.' },
+      { titre: 'Le fonctionnement du corps', texte: 'Les aliments sont digérés dans le tube digestif, de la bouche à l\'intestin, où les nutriments passent dans le sang. Les poumons apportent le dioxygène, et le cœur fait circuler le sang dans tout le corps. À la <strong>puberté</strong>, le corps change et devient capable de se reproduire.' },
+      { titre: 'Le recyclage de la matière', texte: 'Les <strong>décomposeurs</strong>, comme les vers de terre, les champignons et les bactéries, transforment les feuilles mortes et les restes d\'êtres vivants en éléments utiles au sol. Dans la nature, rien ne se perd.' },
+      { titre: 'La biodiversité et l\'évolution', texte: 'Les <strong>fossiles</strong> montrent que des espèces ont disparu et que d\'autres sont apparues : le vivant <strong>évolue</strong>. Aujourd\'hui, les activités humaines menacent beaucoup d\'espèces ; protéger la biodiversité est un enjeu majeur.' },
+    ],
+    questions: [
+      { q: 'Sur quoi repose le classement des êtres vivants ?', r: 'sur ce qu\'ils possèdent : squelette, poils, plumes…', f: ['sur leur taille, du plus petit au plus grand', 'sur leur couleur, du plus clair au plus foncé'], e: 'On classe selon les <strong>attributs</strong>.' },
+      { q: 'Que fait le cœur ?', r: 'il fait circuler le sang dans tout le corps', f: ['il digère les aliments', 'il apporte l\'air dans les poumons'], e: 'Le cœur est une <strong>pompe</strong>.' },
+      { q: 'À quoi servent les décomposeurs ?', r: 'à transformer les restes des êtres vivants en éléments utiles au sol', f: ['à manger les animaux vivants de la forêt, comme des prédateurs', 'à polluer le sol, l\'air et l\'eau des rivières'], e: 'Dans la nature, <strong>rien ne se perd</strong>.' },
+      { q: 'Que montrent les fossiles ?', r: 'que des espèces ont disparu et que d\'autres sont apparues : le vivant évolue', f: ['que les espèces n\'ont jamais changé depuis l\'origine', 'que les dinosaures vivent encore aujourd\'hui, cachés dans les forêts'], e: 'L\'<strong>évolution</strong> du vivant.' },
+      { q: 'Qu\'est-ce qui menace aujourd\'hui la biodiversité ?', r: 'beaucoup d\'activités humaines', f: ['seulement les tremblements de terre', 'rien du tout : elle n\'est pas menacée'], e: 'La protéger est un <strong>enjeu majeur</strong>.' },
+    ],
+    culture: '',
+  },
+  'cm-technique': {
+    titre: 'Ce qu\'il faut retenir : les objets techniques et la planète Terre, au CM1 et au CM2',
+    intro: 'Au CM, tu as appris à <strong>analyser</strong> un objet, à <strong>programmer</strong>, à comprendre comment la Terre bouge, et à réfléchir aux ressources et aux risques de notre planète.',
+    parties: [
+      { titre: 'Analyser un objet et choisir un matériau', texte: 'Un objet répond à un <strong>besoin</strong> ; il a une fonction d\'usage, une fonction d\'estime (on le trouve beau) et une fonction technique. On choisit ses matériaux selon leurs propriétés, et on pense à leur <strong>recyclage</strong>.' },
+      { titre: 'Programmer et communiquer', texte: 'Un <strong>algorithme</strong> est une suite d\'instructions ; on le programme, par exemple avec Scratch, pour faire bouger un lutin. Les ordinateurs communiquent en <strong>réseau</strong> : la box, le Wi-Fi, les serveurs et Internet transportent les informations.' },
+      { titre: 'La Terre qui bouge', texte: 'La Terre tourne sur elle-même et autour du Soleil, ce qui fait les jours et les saisons. Sa surface bouge aussi : les <strong>séismes</strong> et les <strong>volcans</strong> en sont les signes.' },
+      { titre: 'Ressources, risques et climat', texte: 'L\'eau douce et l\'énergie sont des ressources à économiser. Les risques naturels peuvent être prévus et limités. Le <strong>changement climatique</strong>, causé par les activités humaines, nous oblige à changer certaines habitudes ; les scientifiques sont d\'accord sur ses causes, et les sociétés discutent des meilleures solutions.' },
+    ],
+    questions: [
+      { q: 'Qu\'est-ce que la fonction d\'estime d\'un objet ?', r: 'ce qui fait qu\'on le trouve beau ou agréable', f: ['la façon dont il fonctionne à l\'intérieur', 'le besoin principal auquel il répond'], e: 'On l\'<strong>apprécie</strong> pour son aspect.' },
+      { q: 'Qu\'est-ce qu\'un algorithme ?', r: 'une suite d\'instructions', f: ['un type d\'ordinateur portable', 'une pièce de moteur'], e: 'Une suite d\'<strong>instructions</strong>, qu\'on programme.' },
+      { q: 'De quoi est-ce que les séismes et les volcans sont le signe ?', r: 'que la surface de la Terre bouge', f: ['que la Terre s\'arrête de tourner', 'que le Soleil se rapproche de la Terre'], e: 'La Terre est <strong>active</strong>.' },
+      { q: 'Sur quoi est-ce que les scientifiques sont d\'accord, à propos du changement climatique ?', r: 'sur ses causes : les activités humaines', f: ['sur le fait qu\'il n\'existe pas', 'sur le fait qu\'il est causé par la Lune'], e: 'On discute des <strong>solutions</strong>, pas des causes.' },
+      { q: 'Pourquoi est-ce qu\'il faut économiser l\'eau douce et l\'énergie ?', r: 'parce que ce sont des ressources limitées', f: ['parce qu\'elles sont trop bon marché', 'parce qu\'elles ne servent à rien'], e: 'Des ressources <strong>précieuses</strong>.' },
+    ],
+    culture: '',
+  },
+  '65-matiere': {
+    titre: 'Ce qu\'il faut retenir : matière, mouvement, énergie, en 6e et 5e',
+    intro: 'En 6e et 5e, tu as appris à <strong>mesurer</strong> (masse, volume, vitesse), à reconnaître une <strong>transformation chimique</strong>, à comprendre la matière à l\'échelle des <strong>particules</strong>, et à étudier l\'électricité et la lumière.',
+    parties: [
+      { titre: 'Mesurer', texte: 'La masse se mesure avec une balance, en grammes ; le volume avec une éprouvette, en millilitres ou en centimètres cubes. La <strong>vitesse moyenne</strong> se calcule en divisant la distance par la durée.' },
+      { titre: 'Transformations et particules', texte: 'Un changement d\'état ou un mélange ne crée pas de nouvelle matière ; une <strong>transformation chimique</strong>, si. Le <strong>modèle particulaire</strong> explique les états : les particules sont serrées et ordonnées dans un solide, serrées et désordonnées dans un liquide, éloignées dans un gaz. Lors d\'une transformation, la masse se conserve.' },
+      { titre: 'L\'électricité', texte: 'Dans un circuit en <strong>série</strong>, il n\'y a qu\'une boucle ; en <strong>dérivation</strong>, plusieurs. Le courant circule dans un sens conventionnel ; certains matériaux le conduisent, d\'autres sont isolants. La diode ne le laisse passer que dans un sens.' },
+      { titre: 'La lumière', texte: 'La lumière se propage en ligne droite. Les sources primaires produisent leur lumière ; les objets diffusants renvoient celle qu\'ils reçoivent. Les ombres et les éclipses s\'expliquent par cette propagation.' },
+    ],
+    questions: [
+      { q: 'Comment est-ce qu\'on calcule une vitesse moyenne ?', r: 'en divisant la distance par la durée', f: ['en multipliant la masse par le volume', 'en additionnant la distance et la durée'], e: 'v = d ÷ t.' },
+      { q: 'Qu\'est-ce qui distingue une transformation chimique d\'un changement d\'état ?', r: 'la transformation chimique crée une nouvelle matière', f: ['la transformation chimique ne change rien à la matière', 'le changement d\'état crée toujours une nouvelle matière'], e: 'Une <strong>nouvelle matière</strong> apparaît.' },
+      { q: 'Comment sont les particules dans un gaz ?', r: 'éloignées les unes des autres', f: ['serrées et bien rangées', 'collées et immobiles'], e: 'Le <strong>modèle particulaire</strong>.' },
+      { q: 'Que fait une diode dans un circuit ?', r: 'elle ne laisse passer le courant que dans un sens', f: ['elle produit de la lumière dans tous les sens', 'elle coupe le courant dans les deux sens'], e: 'Le courant a un <strong>sens</strong>.' },
+      { q: 'Comment est-ce que la lumière se propage ?', r: 'en ligne droite', f: ['en zigzag', 'en cercle autour des objets'], e: 'D\'où les <strong>ombres</strong>.' },
+    ],
+    culture: '',
+  },
+  '65-vivant': {
+    titre: 'Ce qu\'il faut retenir : le vivant, en 6e et 5e',
+    intro: 'En 6e et 5e, tu as découvert la <strong>cellule</strong>, l\'unité de base de tout être vivant, et tu as appris à classer le vivant par groupes emboîtés. Tu as aussi étudié la nutrition des plantes, le corps à l\'effort, et les liens entre la Terre et le climat.',
+    parties: [
+      { titre: 'La cellule', texte: 'Tous les êtres vivants sont faits de <strong>cellules</strong>, avec une membrane, un cytoplasme et, le plus souvent, un noyau. Les cellules végétales ont en plus une paroi et des chloroplastes. Certains êtres vivants n\'ont qu\'une seule cellule.' },
+      { titre: 'Classer et comprendre la parenté', texte: 'On classe les êtres vivants en <strong>groupes emboîtés</strong>, selon les attributs qu\'ils partagent. Plus deux espèces partagent d\'attributs, plus elles sont proches parentes.' },
+      { titre: 'Plantes, micro-organismes et corps humain', texte: 'Les plantes fabriquent leur matière grâce à la lumière, c\'est la <strong>photosynthèse</strong>. Des <strong>micro-organismes</strong> servent à fabriquer le yaourt, le pain ou le fromage. Pendant un effort, le cœur et les poumons accélèrent pour apporter plus de dioxygène aux muscles.' },
+      { titre: 'La Terre et le climat', texte: 'La <strong>météo</strong> décrit le temps qu\'il fait un jour donné ; le <strong>climat</strong>, le temps moyen sur de longues années. Les masses d\'air et les courants marins influencent les climats.' },
+    ],
+    questions: [
+      { q: 'Quelle est l\'unité de base de tout être vivant ?', r: 'la cellule', f: ['l\'atome', 'l\'organe'], e: 'Tout être vivant est fait de <strong>cellules</strong>.' },
+      { q: 'Que montrent les groupes emboîtés ?', r: 'la parenté entre les êtres vivants, selon les attributs qu\'ils partagent', f: ['le lieu où vivent les animaux, sur chaque continent', 'la taille des animaux, du plus grand au plus petit'], e: 'Plus d\'attributs partagés, plus de <strong>parenté</strong>.' },
+      { q: 'Qu\'est-ce que la photosynthèse ?', r: 'la fabrication de leur matière par les plantes, grâce à la lumière', f: ['la respiration des animaux pendant la nuit', 'la digestion des aliments par les champignons'], e: 'Les plantes utilisent la <strong>lumière</strong>.' },
+      { q: 'Qu\'est-ce qui se passe dans le corps pendant un effort ?', r: 'le cœur et les poumons accélèrent pour apporter plus de dioxygène', f: ['le cœur s\'arrête pour économiser de l\'énergie', 'les muscles n\'ont plus besoin de dioxygène'], e: 'Les muscles ont besoin de plus de <strong>dioxygène</strong>.' },
+      { q: 'Quelle est la différence entre la météo et le climat ?', r: 'la météo décrit un jour donné ; le climat, le temps moyen sur de longues années', f: ['la météo concerne les océans ; le climat, les montagnes', 'il n\'y en a aucune : ce sont deux mots pour la même chose'], e: 'Un jour ou de <strong>longues années</strong>.' },
+    ],
+    culture: '',
+  },
+  '65-technique': {
+    titre: 'Ce qu\'il faut retenir : les objets techniques et la planète Terre, en 6e et 5e',
+    intro: 'En 6e et 5e, tu as appris comment on conçoit un objet, du besoin au <strong>prototype</strong>, comment fonctionnent un ordinateur et un programme, et pourquoi la vie est possible sur la Terre.',
+    parties: [
+      { titre: 'Concevoir un objet', texte: 'Tout commence par un <strong>besoin</strong>. Le cahier des charges fixe ce que l\'objet doit faire et ses contraintes ; on le modélise, on fabrique un prototype, et on le teste. Le choix des matériaux et des structures, souvent en triangles, rend un objet solide.' },
+      { titre: 'Programmer', texte: 'Un programme utilise des <strong>boucles</strong> pour répéter, des <strong>conditions</strong> (« si… alors… sinon ») pour choisir, et des <strong>variables</strong> pour retenir des valeurs.' },
+      { titre: 'Chaînes d\'énergie et d\'information', texte: 'Un objet technique a une <strong>chaîne d\'information</strong>, qui acquiert, traite et communique, et une <strong>chaîne d\'énergie</strong>, qui alimente, distribue, convertit et transmet. Un ordinateur reçoit des informations par ses capteurs et agit grâce à ses actionneurs ; il code tout en binaire.' },
+      { titre: 'La Terre dans le système solaire', texte: 'La Terre est une planète rocheuse, à la bonne distance du Soleil pour que l\'eau y soit liquide : c\'est ce qui rend la vie possible. Son atmosphère la protège et règle son climat.' },
+    ],
+    questions: [
+      { q: 'Par quoi commence la conception d\'un objet ?', r: 'par un besoin', f: ['par le choix de sa couleur', 'par la fabrication en usine'], e: 'Le <strong>besoin</strong>, puis le cahier des charges.' },
+      { q: 'À quoi sert une boucle dans un programme ?', r: 'à répéter des instructions', f: ['à arrêter définitivement le programme', 'à dessiner un cercle'], e: 'Une <strong>boucle</strong> répète.' },
+      { q: 'Que fait la chaîne d\'information d\'un objet ?', r: 'elle acquiert, traite et communique des informations', f: ['elle fournit l\'énergie électrique', 'elle fabrique les pièces de l\'objet'], e: 'Acquérir, traiter, <strong>communiquer</strong>.' },
+      { q: 'Pourquoi est-ce que la vie est possible sur Terre ?', r: 'parce que l\'eau y est liquide, grâce à la bonne distance du Soleil', f: ['parce que la Terre est la plus grande planète du système solaire', 'parce que la Terre n\'a pas d\'atmosphère'], e: 'L\'<strong>eau liquide</strong> est essentielle.' },
+      { q: 'Pourquoi est-ce qu\'on utilise souvent des triangles dans les structures ?', r: 'parce qu\'ils rendent la structure solide et indéformable', f: ['parce qu\'ils sont plus jolis que les carrés', 'parce qu\'ils sont plus faciles à peindre'], e: 'Le triangle est <strong>indéformable</strong>.' },
+    ],
+    culture: '',
+  },
+  '43-matiere': {
+    titre: 'Ce qu\'il faut retenir : matière, mouvement, énergie, en 4e et 3e',
+    intro: 'En 4e et 3e, tu as découvert la matière à l\'échelle des <strong>atomes</strong> et des molécules, les lois de l\'<strong>électricité</strong>, la physique du son et de la lumière, les <strong>forces</strong> et l\'<strong>énergie</strong>. Ces connaissances expliquent des phénomènes de tous les jours.',
+    parties: [
+      { titre: 'Atomes, molécules et ions', texte: 'La matière est faite d\'<strong>atomes</strong>, qui s\'assemblent en molécules ; une combustion est une transformation chimique, qui demande un combustible, un comburant et une source de chaleur. Un atome a un noyau, fait de protons et de neutrons, entouré d\'électrons. Les <strong>ions</strong> sont des atomes qui ont gagné ou perdu des électrons ; le <strong>pH</strong> mesure l\'acidité d\'une solution.' },
+      { titre: 'L\'électricité', texte: 'La <strong>tension</strong> se mesure en volts avec un voltmètre, l\'<strong>intensité</strong> en ampères avec un ampèremètre. La loi d\'Ohm relie la tension, la résistance et l\'intensité : U = R × I.' },
+      { titre: 'Le son, la lumière et les forces', texte: 'La lumière va beaucoup plus vite que le son : c\'est pourquoi on voit l\'éclair avant d\'entendre le tonnerre. Une <strong>force</strong> modélise une action ; le <strong>poids</strong> est l\'attraction de la Terre, et il change sur la Lune, alors que la masse reste la même.' },
+      { titre: 'L\'énergie', texte: 'L\'énergie existe sous différentes formes, cinétique, potentielle, électrique, et se convertit de l\'une à l\'autre. Elle se mesure en joules ou en kilowattheures ; la <strong>puissance</strong> dit à quelle vitesse elle est utilisée. Économiser l\'énergie est un enjeu pour la planète.' },
+    ],
+    questions: [
+      { q: 'De quoi est faite la matière, à l\'échelle microscopique ?', r: 'd\'atomes, qui s\'assemblent en molécules', f: ['de cellules, comme les êtres vivants', 'de lumière, qui se transforme en solide'], e: 'Atomes et <strong>molécules</strong>.' },
+      { q: 'Qu\'est-ce qu\'il faut pour une combustion ?', r: 'un combustible, un comburant et une source de chaleur', f: ['seulement de l\'eau et du sable, mélangés', 'un aimant, une pile et un fil électrique'], e: 'Le <strong>triangle du feu</strong>.' },
+      { q: 'Que dit la loi d\'Ohm ?', r: 'que la tension est égale à la résistance multipliée par l\'intensité', f: ['que la masse est toujours égale au poids, partout', 'que la vitesse du son est égale à celle de la lumière'], e: 'U = R × I.' },
+      { q: 'Pourquoi est-ce qu\'on voit l\'éclair avant d\'entendre le tonnerre ?', r: 'parce que la lumière va beaucoup plus vite que le son', f: ['parce que le tonnerre se produit après l\'éclair, plusieurs minutes plus tard', 'parce que nos yeux sont plus près de l\'orage que nos oreilles'], e: 'Lumière et <strong>son</strong> n\'ont pas la même vitesse.' },
+      { q: 'Qu\'est-ce qui change sur la Lune : la masse ou le poids ?', r: 'le poids, alors que la masse reste la même', f: ['la masse, alors que le poids reste le même', 'les deux restent exactement les mêmes'], e: 'P = m × g : g change sur la <strong>Lune</strong>.' },
+    ],
+    culture: '',
+  },
+  '43-vivant': {
+    titre: 'Ce qu\'il faut retenir : le vivant et la Terre, en 4e et 3e',
+    intro: 'En 4e et 3e, tu as compris comment la <strong>Terre</strong> est active, comment le corps se reproduit, perçoit et se défend, comment l\'hérédité passe par l\'<strong>ADN</strong>, et comment le vivant <strong>évolue</strong>. Tu as aussi réfléchi aux grands enjeux de la planète.',
+    parties: [
+      { titre: 'La Terre active', texte: 'La surface de la Terre est découpée en <strong>plaques</strong> qui se déplacent : elles s\'écartent au niveau des dorsales et plongent dans les zones de subduction. C\'est ce qui provoque les séismes et les volcans.' },
+      { titre: 'Le corps humain', texte: 'La <strong>reproduction</strong> sexuée réunit deux cellules reproductrices ; elle est commandée par des hormones. Le <strong>système nerveux</strong>, avec le cerveau et les nerfs, permet de percevoir et d\'agir ; il a besoin de sommeil. Le corps se défend contre les microbes grâce à ses barrières naturelles et à ses globules blancs ; la <strong>vaccination</strong> l\'aide à se préparer, et elle a fait reculer de nombreuses maladies.' },
+      { titre: 'Hérédité et évolution', texte: 'Nos <strong>chromosomes</strong>, faits d\'ADN, portent les <strong>gènes</strong>, qui existent sous différentes versions, les allèles. Les mutations créent de la diversité, et la <strong>sélection naturelle</strong>, décrite par Darwin, explique l\'évolution des espèces, comme la résistance de certaines bactéries aux antibiotiques.' },
+      { titre: 'Les enjeux planétaires', texte: 'Les ressources, l\'énergie, le climat et la biodiversité sont des enjeux pour l\'avenir. La science établit les faits, par exemple que le climat se réchauffe à cause des activités humaines ; les choix de société, comme la façon de réduire nos émissions, se discutent ensuite démocratiquement.' },
+    ],
+    questions: [
+      { q: 'Qu\'est-ce qui provoque les séismes et les volcans ?', r: 'le déplacement des plaques qui forment la surface de la Terre', f: ['la chaleur du Soleil qui fait fondre les roches', 'le poids des grandes villes sur le sol'], e: 'La <strong>tectonique des plaques</strong>.' },
+      { q: 'Que portent les chromosomes ?', r: 'les gènes, qui déterminent nos caractères héréditaires', f: ['les globules blancs qui défendent le corps', 'les hormones de la croissance'], e: 'Chromosomes, ADN, <strong>gènes</strong>.' },
+      { q: 'Qu\'est-ce qui explique l\'évolution des espèces, selon Darwin ?', r: 'la sélection naturelle', f: ['la volonté des animaux de changer', 'le hasard des saisons'], e: 'La <strong>sélection naturelle</strong>.' },
+      { q: 'À quoi sert la vaccination ?', r: 'à préparer le corps à se défendre contre un microbe', f: ['à guérir une maladie déjà installée depuis longtemps', 'à remplacer le sommeil et l\'alimentation'], e: 'Elle a fait <strong>reculer</strong> de nombreuses maladies.' },
+      { q: 'Quel est le rôle de la science dans les enjeux planétaires, selon le bilan ?', r: 'établir les faits, avant que les choix de société se discutent démocratiquement', f: ['décider seule de toutes les lois du pays, sans débat', 'dire qu\'aucun problème n\'existe vraiment sur la planète'], e: 'Les <strong>faits</strong>, puis le <strong>débat</strong>.' },
+    ],
+    culture: '',
+  },
+  '43-technique': {
+    titre: 'Ce qu\'il faut retenir : la technologie, en 4e et 3e',
+    intro: 'En 4e et 3e, tu as étudié les <strong>objets connectés</strong>, la <strong>simulation</strong> numérique, la programmation de cartes électroniques, les <strong>réseaux</strong> et la cybersécurité, et la conception d\'objets durables.',
+    parties: [
+      { titre: 'Objets connectés et réseaux', texte: 'Les objets connectés échangent des données par Bluetooth, Wi-Fi ou fibre optique, selon des <strong>protocoles</strong>. Sur Internet, chaque appareil a une <strong>adresse IP</strong> ; les données sont découpées en paquets et routées jusqu\'à leur destination ; le DNS traduit les noms de sites en adresses.' },
+      { titre: 'Simuler et programmer', texte: 'Une <strong>simulation</strong> numérique utilise un modèle pour prévoir le comportement d\'un objet avant de le construire : un pont, un crash-test. Programmer une carte comme la Micro:bit, c\'est utiliser des événements, des variables, des boucles et des capteurs. Un <strong>organigramme</strong> représente un algorithme avec des formes conventionnelles.' },
+      { titre: 'La cybersécurité', texte: 'Un mot de passe solide, la méfiance face à l\'<strong>hameçonnage</strong> et le chiffrement des données protègent notre vie numérique. Les données personnelles ont de la valeur et doivent être protégées.' },
+      { titre: 'Concevoir durable', texte: 'Un objet a un <strong>cycle de vie</strong>, de l\'extraction des matières premières au recyclage. L\'<strong>écoconception</strong> cherche à réduire son impact ; l\'obsolescence, quand un objet devient inutilisable trop tôt, pose des questions économiques et écologiques qui font débat.' },
+    ],
+    questions: [
+      { q: 'À quoi sert une adresse IP ?', r: 'à identifier un appareil sur un réseau', f: ['à protéger un mot de passe', 'à mesurer la vitesse d\'un processeur'], e: 'Chaque appareil a une <strong>adresse IP</strong>.' },
+      { q: 'À quoi sert une simulation numérique ?', r: 'à prévoir le comportement d\'un objet avant de le construire', f: ['à remplacer définitivement tous les essais réels', 'à dessiner un objet en couleur, pour le rendre plus joli'], e: 'Un <strong>modèle</strong> pour prévoir.' },
+      { q: 'Qu\'est-ce que l\'hameçonnage ?', r: 'une tentative de voler des informations en se faisant passer pour quelqu\'un de confiance', f: ['une façon de pêcher en rivière avec un ordinateur et une canne connectée', 'un logiciel gratuit qui accélère la connexion à Internet'], e: 'Il faut s\'en <strong>méfier</strong>.' },
+      { q: 'Que cherche l\'écoconception ?', r: 'à réduire l\'impact d\'un objet sur l\'environnement, tout au long de sa vie', f: ['à fabriquer les objets le plus vite et le moins cher possible', 'à rendre les objets plus lourds et plus solides'], e: 'Le <strong>cycle de vie</strong> entier.' },
+      { q: 'Pourquoi est-ce que l\'obsolescence fait débat ?', r: 'parce qu\'elle pose des questions économiques et écologiques', f: ['parce qu\'elle rend les objets plus durables', 'parce qu\'elle n\'existe que dans les films'], e: 'Des objets inutilisables <strong>trop tôt</strong>.' },
+    ],
+    culture: '',
+  },
+};
+
+(function bilansOrtho() {
+  PARTIES.forEach((partie) => {
+    const L = PARCOURS[partie];
+    CLASSES.forEach((C) => {
+      const B = BILANS[`${C.id}-${partie}`]; if (!B) return;
+      const cle = `bilan-${C.id}-${partie}`;
+      QUIZ[cle] = B.questions; NOTION_QUIZ[cle] = 'Le sens global du bilan';
+      const n = Math.min(12, B.questions.length);
+      L.push({ jeu: `${C.id}-texte-${partie}`, bilanTexte: cle.replace('bilan-', ''), titre: 'Ce qu\'il faut retenir cette année', classes: [C.id] });
+      L.push({ jeu: `${C.id}-bilanquiz-${partie}`, bilanQuiz: true, quiz: cle, n, titre: 'Le sens global : des questions sur le bilan', classes: [C.id],
+        consigne: `<strong>Quiz 1, sur le bilan</strong> : ${n} questions sur le sens général de ce que tu viens de lire, pas sur les détails. Si tu hésites, relis le bilan. ${regle}` });
+    });
+    L.forEach((e) => {
+      if (e.quizCours && !e.culture && e.consigne) e.consigne = e.consigne.replace('<strong>Quiz de cours</strong>', '<strong>Quiz 2, le cours</strong>');
+      if (e.culture && e.consigne) e.consigne = e.consigne.replace('<strong>Quiz de culture</strong>', '<strong>Quiz 3, la culture</strong>');
+    });
+  });
+})();
+
+/* le portail : Exercices, Révisions, Bilan, Quiz 1, Quiz 2, Quiz 3 */
+function dessinePortailBilan() {
+  const C = CLASSES.find((c) => c.id === classeAccueil);
+  $('home-classes').innerHTML = CLASSES.map((c) => `<button type="button" class="classe-onglet${c.id === classeAccueil ? ' on' : ''}" data-classe="${c.id}" role="tab" aria-selected="${c.id === classeAccueil}">${c.nom}</button>`).join('');
+  $('home-classes-note').textContent = `Exercices pour le ${C.cycle}. Les autres onglets restent ouverts : tu peux aller voir plus facile ou plus difficile.`;
+  PARTIES.forEach((partie) => {
+    const L0 = PARCOURS[partie].map((e, k) => ({ e, k })).filter(({ e }) => e.classes.includes(classeAccueil));
+    const ex = ({ e }) => !e.bilan && !e.avenir && !e.quizCours && !e.bilanTexte && !e.bilanQuiz;
+    const estProl = (e) => !!e.prolongement;
+    const L = [...L0.filter(ex), ...L0.filter(({ e }) => e.bilan), ...L0.filter(({ e }) => e.bilanTexte), ...L0.filter(({ e }) => e.bilanQuiz),
+      ...L0.filter(({ e }) => e.quizCours && !e.culture), ...L0.filter(({ e }) => e.culture), ...L0.filter(({ e }) => e.avenir)];
+    const nEx = L.filter((x) => ex(x) && !x.e.savant && !x.e.prolongement).length, nRev = L.filter(({ e }) => e.bilan).length, avecBilan = L.some(({ e }) => e.bilanTexte);
+    const premierRev = L.findIndex(({ e }) => e.bilan), premierBilan = L.findIndex(({ e }) => e.bilanTexte), premierQuiz = avecBilan ? -1 : L.findIndex(({ e }) => e.quizCours), premierAvenir = L.findIndex(({ e }) => e.avenir);
+    const avecTables = L.some(({ e }) => e.oral), avecCulture = L.some(({ e }) => e.culture);
+    const titreEx = nEx ? `<p class="home-etape"><strong>Apprendre pas à pas</strong> : ${nEx} exercices, une notion à la fois, avec des questions de plus en plus difficiles. Les questions changent à chaque partie.</p>` : '';
+    const titreRev = `<p class="home-etape"><strong>Réviser</strong> : toutes les notions de la partie, mélangées${avecTables ? ', et les tables à savoir par cœur' : ''}.</p>`;
+    const titreBilan = `<p class="home-etape"><strong>Faire le bilan de l'année</strong> : un texte qui dit ce que tu as travaillé et les règles à retenir, puis ${avecCulture ? 'trois quiz : sur le bilan, sur le cours, sur la culture' : 'deux quiz : sur le bilan, puis sur le cours'}.</p>`;
+    const titreQuiz = '<p class="home-etape"><strong>Retenir le cours</strong> : les questions de cours à savoir par cœur. Ce sont toujours les mêmes qui reviennent.</p>';
+    const titreAvenir = '<p class="home-etape"><strong>Bientôt</strong> : les exercices prévus par le programme, qui arrivent.</p>';
+    let n = 0, nr = 0;
+    document.querySelector(`[data-liste="${partie}"]`).innerHTML = titreEx + L.map(({ e, k }, idx) => {
+      const nom = e.bilan ? (nRev > 1 ? `Révision ${++nr}` : 'Révision') : e.bilanTexte ? 'Bilan' : e.bilanQuiz ? 'Quiz 1'
+        : e.culture ? 'Quiz 3' : e.quizCours ? (avecBilan ? 'Quiz 2' : 'Quiz') : e.avenir || e.savant || e.prolongement ? '' : `Exercice ${++n}`;
+      const avant = (idx === premierRev ? titreRev : '') + (idx === premierBilan ? titreBilan : '') + (idx === premierQuiz ? titreQuiz : '') + (idx === premierAvenir ? titreAvenir : '');
+      if (e.savant) return avant + diapoCaseAccueil(e, partie, k);
+      if (estProl(e) && typeof prolongCaseAccueil === 'function') return avant + prolongCaseAccueil(e, partie, k);
+      if (e.avenir) return avant + `<button type="button" class="home-mode-button avenir" disabled><span class="label">${e.titre}</span><span class="desc">bientôt</span></button>`;
+      const cl = e.bilanTexte ? ' bilan bilan-lire' : e.bilanQuiz || e.quizCours ? ' bilan quiz' : e.bilan ? ' bilan' : '';
+      return avant + `<button type="button" class="home-mode-button${cl}" data-partie-ex="${partie}" data-k="${k}" data-nom="${nom}"><span class="label"><strong>${nom}</strong><br>${e.titre}</span></button>`;
+    }).join('') || '<p class="sous">Pas encore d\'exercice à ce niveau.</p>';
+  });
+  document.querySelectorAll('[data-classe]').forEach((b) => b.addEventListener('click', () => {
+    classeAccueil = b.dataset.classe;
+    try { localStorage.setItem('mnemosciences-classe', classeAccueil); } catch (e) {}
+    dessinePortail();
+  }));
+  document.querySelectorAll('[data-partie-ex]').forEach((b) => b.addEventListener('click', () => {
+    const p = b.dataset.partieEx, e = PARCOURS[p][Number(b.dataset.k)], C = CLASSES.find((c) => c.id === classeAccueil);
+    if (e.savant) { diapoOuvreQuestions(e, p); return; }
+    if (e.bilanTexte) { ouvreBilanTexte(e, p); return; }
+    if (e.oral && typeof ouvreTablesOrales === 'function') { ouvreTablesOrales(); return; }
+    openGame({ ...e, partie: p, titreComplet: `${C.nom} · ${PARTIES_NOM[p]} · ${e.prolongement ? 'prolongement' : b.dataset.nom.toLowerCase()} : ${e.titre}` });
+  }));
+  document.querySelectorAll('[data-savant-voir]').forEach((b) => b.addEventListener('click', () => {
+    const p = b.dataset.savantVoir, e = PARCOURS[p][Number(b.dataset.k)];
+    diapoLance(diapoSavant(e.savant), { depuis: "parcours" });
+  }));
+}
+/* on garde ce que les versions précédentes ajoutaient après le dessin du portail (les marques de score) */
+dessinePortail = function () { dessinePortailBilan.apply(this, arguments); try { portailMarque(); } catch (e) {} };
+
+function bilanTexteBrut(B) {
+  return [B.titre, B.intro, ...B.parties.map((p) => `${p.titre}. ${p.texte}`), B.culture || ''].join(' ').replace(/<[^>]+>/g, '');
+}
+function ouvreBilanTexte(e, partie) {
+  const B = BILANS[e.bilanTexte]; if (!B) return;
+  let o = $('bilan-texte');
+  if (!o) {
+    document.body.insertAdjacentHTML('beforeend', '<div id="bilan-texte" class="bilan-texte hidden" role="dialog" aria-modal="true"><div class="bt-carte"><div class="bt-tete"><button type="button" class="bt-ecoute">🔊 Écouter</button><button type="button" class="bt-x" aria-label="Fermer">✕</button></div><div class="bt-corps"></div><div class="bt-pied"></div></div></div>');
+    o = $('bilan-texte');
+    o.querySelector('.bt-x').addEventListener('click', fermeBilanTexte);
+    o.addEventListener('click', (ev) => { if (ev.target === o) fermeBilanTexte(); });
+  }
+  o.querySelector('.bt-corps').innerHTML = `<h2>${B.titre}</h2><p class="bt-intro">${B.intro}</p>`
+    + B.parties.map((p, i) => `<h3>${i + 1}. ${p.titre}</h3><p>${p.texte}</p>`).join('')
+    + (B.culture ? `<h3>Pour aller plus loin</h3><p>${B.culture}</p>` : '');
+  const q1 = PARCOURS[partie].findIndex((x) => x.bilanQuiz && x.classes.some((c) => e.classes.includes(c)));
+  o.querySelector('.bt-pied').innerHTML = q1 >= 0 ? '<button type="button" class="primary-button bt-quiz">Vérifie que tu as compris : Quiz 1 →</button>' : '';
+  o.querySelector('.bt-quiz')?.addEventListener('click', () => {
+    fermeBilanTexte();
+    const b = document.querySelector(`[data-partie-ex="${partie}"][data-k="${q1}"]`);
+    if (b) b.click();
+  });
+  const ecoute = o.querySelector('.bt-ecoute');
+  ecoute.onclick = () => {
+    if ('speechSynthesis' in window && speechSynthesis.speaking) { speechSynthesis.cancel(); ecoute.textContent = '🔊 Écouter'; return; }
+    ecoute.textContent = '⏹ Arrêter';
+    try { speak(bilanTexteBrut(B), 'femme', 'phrase'); } catch (x) {}
+  };
+  ecoute.textContent = '🔊 Écouter';
+  o.classList.remove('hidden');
+  o.querySelector('.bt-carte').scrollTop = 0;
+}
+function fermeBilanTexte() {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  $('bilan-texte')?.classList.add('hidden');
+}
+(function styleBilanTexte() {
+  const st = document.createElement('style');
+  st.textContent = `.bilan-texte{position:fixed;inset:0;z-index:300;background:rgba(20,16,10,.55);display:flex;align-items:center;justify-content:center;padding:14px}
+.bilan-texte.hidden{display:none}
+.bt-carte{background:#fffdf9;max-width:760px;width:100%;max-height:92vh;overflow:auto;border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.35);padding:18px 26px 22px;font-family:Georgia,'Times New Roman',serif;color:#24313f}
+.bt-tete{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-18px;background:#fffdf9;padding:6px 0}
+.bt-ecoute,.bt-x{border:1px solid #ded8cc;background:#fff;border-radius:18px;padding:6px 12px;cursor:pointer;font:600 .9rem Arial,sans-serif}
+.bt-corps h2{font-weight:400;color:#7a5c35;margin:6px 0 10px;font-size:1.45rem}
+.bt-corps h3{font:700 1rem Arial,sans-serif;color:#7a5c35;margin:16px 0 4px;letter-spacing:.02em}
+.bt-corps p{line-height:1.6;margin:4px 0;text-align:justify}
+.bt-intro{font-style:italic}
+.bt-pied{text-align:center;margin-top:18px}
+.home-mode-button.bilan.bilan-lire,.home-mode-button.bilan.bilan-lire *{background:#f3e6c9 !important;color:#5a3b1e !important}.home-mode-button.bilan.bilan-lire{border:3px solid #7a5c35 !important}.home-mode-button.bilan.bilan-lire strong{color:#7a5c35 !important}`;
+  document.head.appendChild(st);
+})();
+/* l'étiquette au-dessus de la question : « Question sur le bilan » plutôt que « Question de cours » */
+const bilanQuestionsQuiz0 = questionsQuiz;
+questionsQuiz = function (cle, n) {
+  const L = bilanQuestionsQuiz0(cle, n);
+  if (String(cle).startsWith('bilan-')) L.forEach((q) => { q.enonce = q.enonce.replace('>Question de cours<', '>Question sur le bilan<'); });
+  return L;
+};
+try { dessinePortail(); } catch (e) {}

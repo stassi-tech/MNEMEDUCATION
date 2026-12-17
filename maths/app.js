@@ -66,7 +66,7 @@
    v47 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v48 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v61';
+const APP_VERSION = 'v62';
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
    v6 : les exercices et les quiz de cours du 6e – 5e (relatifs, calcul littéral, π, statistiques, probabilités, symétrie centrale…).
@@ -10103,3 +10103,361 @@ repondu = function (juste) {
     </figure>`);
   } catch (e) { console.warn('Photo des maths', e); }
 };
+
+/* ============================================================
+   v62 (17 déc. 2026, demande de Stéphane) : LE BILAN DE L'ANNÉE, comme dans MNEMOHISTOGEO et MNEMORTHO (MNEMOMATHS).
+   À la fin de chaque page (un niveau, un domaine), après les révisions (« Tout sur… » et, selon les pages, les tables à dire au micro) :
+   - le Bilan : un texte qui dit ce que tu as travaillé cette année et les règles à retenir, à lire ou à écouter ;
+   - Quiz 1 : des questions sur le sens général de ce texte ;
+   - Quiz 2 : le quiz de cours (les questions à savoir par cœur) ;
+   - Quiz 3 : le quiz de culture (savants, métiers, œuvres d'art…), quand la page en a un.
+   Les identifiants des jeux déjà existants ne changent pas : les scores sont gardés.
+   ============================================================ */
+const BILANS = {
+  'ce-nombres': {
+    titre: 'Ce qu\'il faut retenir : les nombres et les calculs, au CE1 et au CE2',
+    intro: 'Cette année, tu as appris à lire, écrire et comparer les <strong>nombres</strong> jusqu\'à mille, puis au-delà, et à <strong>calculer</strong> : additionner, soustraire, multiplier, partager. Tu as aussi découvert tes premières fractions et appris à résoudre des problèmes.',
+    parties: [
+      { titre: 'Lire, écrire et comparer les nombres', texte: 'Un nombre s\'écrit avec des chiffres, et chaque chiffre a une valeur selon sa place : les unités, les dizaines, les centaines, les milliers. Dans <em>352</em>, le 3 vaut trois centaines. Pour comparer deux nombres, on regarde d\'abord combien ils ont de chiffres, puis on compare les chiffres de gauche à droite.' },
+      { titre: 'Calculer', texte: 'On additionne et on soustrait en posant les opérations, chiffre sous chiffre, avec les retenues. Les <strong>tables de multiplication</strong> doivent être sues par cœur : elles servent dans tous les calculs. Partager en parts égales, c\'est diviser : douze bonbons pour trois enfants, cela fait quatre chacun.' },
+      { titre: 'Les premières fractions', texte: 'Une <strong>fraction</strong> désigne une partie d\'un tout partagé en parts égales : un demi, c\'est une part sur deux ; un quart, une part sur quatre. Le nombre du bas dit en combien de parts on partage, le nombre du haut combien on en prend.' },
+      { titre: 'Résoudre des problèmes', texte: 'Pour résoudre un problème, on lit l\'énoncé, on cherche ce qu\'on demande, on choisit le bon calcul, puis on vérifie que la réponse a du sens. Les mathématiques servent à répondre à de vraies questions de la vie de tous les jours.' },
+    ],
+    questions: [
+      { q: 'Qu\'est-ce que tu as appris en nombres et calculs, cette année ?', r: 'à lire, comparer et calculer avec les nombres, à découvrir les fractions et à résoudre des problèmes', f: ['à dessiner des figures avec une règle, une équerre et un compas, sans aucun calcul', 'à lire l\'heure et à mesurer des longueurs avec une règle graduée, en centimètres'], e: '<strong>Nombres</strong> et <strong>calculs</strong>.' },
+      { q: 'Pourquoi est-ce que la place d\'un chiffre est importante ?', r: 'parce qu\'elle donne sa valeur : unités, dizaines, centaines…', f: ['parce qu\'elle dit si le nombre est pair ou impair', 'parce qu\'elle n\'a aucune importance pour la valeur du nombre'], e: 'Dans 352, le 3 vaut <strong>trois centaines</strong>.' },
+      { q: 'Pourquoi est-ce qu\'il faut savoir ses tables par cœur ?', r: 'parce qu\'elles servent dans tous les calculs', f: ['parce qu\'elles remplacent toutes les additions', 'parce qu\'on ne s\'en sert que pour les fractions'], e: 'Les <strong>tables</strong> sont partout.' },
+      { q: 'Qu\'est-ce qu\'une fraction ?', r: 'une partie d\'un tout partagé en parts égales', f: ['un nombre qui a toujours trois chiffres', 'une opération qui remplace la multiplication'], e: 'Un demi, un quart : des <strong>parts égales</strong>.' },
+      { q: 'Qu\'est-ce qu\'il faut faire à la fin d\'un problème ?', r: 'vérifier que la réponse a du sens', f: ['effacer tous les calculs faits au brouillon', 'recommencer le problème depuis le début, sans raison'], e: 'Une réponse doit être <strong>vraisemblable</strong>.' },
+    ],
+    culture: '',
+  },
+  'ce-grandeurs': {
+    titre: 'Ce qu\'il faut retenir : les grandeurs et les mesures, au CE1 et au CE2',
+    intro: 'Cette année, tu as appris à <strong>mesurer</strong> : le temps, les longueurs, les masses, les contenances et l\'argent. Mesurer, c\'est comparer une grandeur à une unité.',
+    parties: [
+      { titre: 'Le temps', texte: 'On lit l\'heure sur une horloge : la petite aiguille montre les heures, la grande les minutes. Une heure dure soixante minutes, une journée vingt-quatre heures, une semaine sept jours, une année douze mois. Le calendrier aide à calculer des <strong>durées</strong>.' },
+      { titre: 'Les longueurs, les masses et les contenances', texte: 'On mesure les longueurs en <strong>mètres</strong>, en centimètres, en kilomètres ; les masses en <strong>grammes</strong> et en kilogrammes ; les contenances en <strong>litres</strong>. Un mètre vaut cent centimètres, un kilogramme mille grammes. Il faut choisir l\'unité qui convient à ce qu\'on mesure.' },
+      { titre: 'La monnaie', texte: 'En France, on compte en <strong>euros</strong> et en centimes : un euro vaut cent centimes. Payer, rendre la monnaie, comparer des prix, c\'est calculer avec des mesures.' },
+      { titre: 'Le périmètre', texte: 'Le <strong>périmètre</strong> d\'une figure est la longueur de son contour : on l\'obtient en additionnant les longueurs de tous ses côtés.' },
+    ],
+    questions: [
+      { q: 'Qu\'est-ce que mesurer, selon le bilan ?', r: 'comparer une grandeur à une unité', f: ['dessiner une figure avec précision', 'compter les objets un par un'], e: 'On compare à une <strong>unité</strong>.' },
+      { q: 'Combien de minutes est-ce qu\'il y a dans une heure ?', r: 'soixante', f: ['cent', 'vingt-quatre'], e: 'Une heure = <strong>soixante minutes</strong>.' },
+      { q: 'Quelle unité choisir pour mesurer la masse d\'une pomme ?', r: 'le gramme', f: ['le kilomètre', 'le litre'], e: 'Les masses se mesurent en <strong>grammes</strong>.' },
+      { q: 'Combien de centimes vaut un euro ?', r: 'cent', f: ['dix', 'mille'], e: 'Un euro = <strong>cent centimes</strong>.' },
+      { q: 'Comment est-ce qu\'on calcule le périmètre d\'une figure ?', r: 'en additionnant les longueurs de tous ses côtés', f: ['en multipliant le nombre de ses côtés par deux', 'en comptant le nombre de ses angles droits'], e: 'Le <strong>périmètre</strong>, c\'est le tour.' },
+    ],
+    culture: '',
+  },
+  'ce-geometrie': {
+    titre: 'Ce qu\'il faut retenir : l\'espace et la géométrie, au CE1 et au CE2',
+    intro: 'Cette année, tu as appris à reconnaître et à tracer des <strong>figures</strong> et des <strong>solides</strong>, avec les bons instruments, et à te repérer dans l\'espace.',
+    parties: [
+      { titre: 'Les figures planes', texte: 'Le carré a quatre côtés égaux et quatre angles droits ; le rectangle a quatre angles droits et ses côtés opposés égaux ; le triangle a trois côtés ; le cercle est rond, tous ses points sont à la même distance du centre.' },
+      { titre: 'Les solides', texte: 'Un solide a de l\'épaisseur. Le cube a six faces carrées ; le pavé a des faces rectangulaires ; la pyramide a une pointe ; le cylindre, le cône et la boule ont des surfaces courbes. On compte leurs faces, leurs arêtes et leurs sommets.' },
+      { titre: 'Les instruments', texte: 'La <strong>règle</strong> trace et mesure les traits droits, l\'<strong>équerre</strong> vérifie et trace les angles droits, le <strong>compas</strong> trace les cercles. La <strong>symétrie</strong> fait correspondre deux moitiés, comme dans un miroir, de part et d\'autre d\'un axe.' },
+      { titre: 'Se repérer', texte: 'Sur un quadrillage, on repère une case par une lettre et un nombre, comme à la bataille navale. Les mêmes idées servent pour lire un plan ou une carte.' },
+    ],
+    questions: [
+      { q: 'Qu\'est-ce que tu as appris en géométrie, cette année ?', r: 'à reconnaître et tracer des figures et des solides, et à te repérer dans l\'espace', f: ['à additionner et à soustraire de grands nombres, en posant les opérations', 'à lire l\'heure sur une horloge à aiguilles et à calculer des durées'], e: '<strong>Figures</strong>, <strong>solides</strong>, repérage.' },
+      { q: 'Qu\'est-ce qui distingue un solide d\'une figure plane ?', r: 'un solide a de l\'épaisseur', f: ['un solide est toujours rond', 'un solide n\'a jamais de côtés'], e: 'Le cube, le cylindre ont de l\'<strong>épaisseur</strong>.' },
+      { q: 'À quoi sert l\'équerre ?', r: 'à vérifier et tracer les angles droits', f: ['à tracer des cercles', 'à mesurer des masses'], e: 'L\'<strong>équerre</strong> et l\'angle droit.' },
+      { q: 'Qu\'est-ce que la symétrie ?', r: 'deux moitiés qui se correspondent de part et d\'autre d\'un axe, comme dans un miroir', f: ['une figure qui a toujours trois côtés égaux et trois angles égaux', 'une façon de compter les faces et les sommets d\'un solide'], e: 'Comme dans un <strong>miroir</strong>.' },
+      { q: 'Comment est-ce qu\'on repère une case sur un quadrillage ?', r: 'par une lettre et un nombre', f: ['par sa couleur', 'par la longueur de ses côtés'], e: 'Comme à la <strong>bataille navale</strong>.' },
+    ],
+    culture: '',
+  },
+  'cm-nombres': {
+    titre: 'Ce qu\'il faut retenir : les nombres et les calculs, au CM1 et au CM2',
+    intro: 'Au CM, tu as découvert les <strong>grands nombres</strong>, les <strong>nombres décimaux</strong> et les <strong>fractions</strong>, et tu as appris à calculer avec eux, jusqu\'à la division euclidienne.',
+    parties: [
+      { titre: 'Grands nombres et nombres décimaux', texte: 'On lit les grands nombres par classes de trois chiffres : les unités, les milliers, les millions, les milliards. Un <strong>nombre décimal</strong> a une partie entière et une partie décimale, séparées par une virgule : dans <em>3,25</em>, le 2 vaut deux dixièmes et le 5 cinq centièmes.' },
+      { titre: 'Les fractions', texte: 'Une fraction peut être plus petite ou plus grande que un. Des fractions différentes peuvent être égales : un demi, c\'est deux quarts. Une fraction décimale a pour dénominateur dix, cent ou mille, et peut s\'écrire avec une virgule : vingt-cinq centièmes, c\'est 0,25.' },
+      { titre: 'Calculer', texte: 'On additionne et on soustrait les décimaux en alignant les virgules. La <strong>division euclidienne</strong> donne un quotient et un reste : dans <em>17 = 5 × 3 + 2</em>, le quotient est 3 et le reste 2, et le reste est toujours plus petit que le diviseur.' },
+      { titre: 'Résoudre des problèmes', texte: 'Un problème demande parfois plusieurs étapes. Il faut organiser sa démarche, choisir les bonnes opérations, et estimer l\'ordre de grandeur du résultat pour repérer une erreur.' },
+    ],
+    questions: [
+      { q: 'Qu\'est-ce que tu as découvert en nombres, au CM ?', r: 'les grands nombres, les décimaux et les fractions, et comment calculer avec eux', f: ['seulement les nombres de zéro à cent, sans les décimaux ni les fractions', 'les figures géométriques, les solides et leurs patrons, avec les instruments'], e: 'Grands nombres, <strong>décimaux</strong>, <strong>fractions</strong>.' },
+      { q: 'Que représente le chiffre après la virgule dans 3,25 ?', r: 'le 2 vaut deux dixièmes', f: ['le 2 vaut deux centaines', 'le 2 vaut deux unités'], e: '<strong>Dixièmes</strong>, puis centièmes.' },
+      { q: 'Est-ce que deux fractions différentes peuvent être égales ?', r: 'oui : un demi est égal à deux quarts', f: ['non : deux fractions différentes ne sont jamais égales', 'oui, mais seulement si elles ont le même dénominateur'], e: 'Un demi = <strong>deux quarts</strong>.' },
+      { q: 'Qu\'est-ce que le reste d\'une division euclidienne ?', r: 'ce qui reste, toujours plus petit que le diviseur', f: ['le résultat principal de la division, appelé quotient', 'le nombre qu\'on divise, appelé dividende'], e: '17 = 5 × 3 + <strong>2</strong>.' },
+      { q: 'À quoi sert d\'estimer l\'ordre de grandeur d\'un résultat ?', r: 'à repérer une erreur de calcul', f: ['à éviter de faire le calcul', 'à trouver le résultat exact sans calculer'], e: 'Une <strong>estimation</strong> aide à vérifier.' },
+    ],
+    culture: '',
+  },
+  'cm-grandeurs': {
+    titre: 'Ce qu\'il faut retenir : les grandeurs et les mesures, au CM1 et au CM2',
+    intro: 'Au CM, tu as appris à distinguer <strong>aire</strong> et <strong>périmètre</strong>, à mesurer les angles et les volumes, et surtout à reconnaître une situation de <strong>proportionnalité</strong>, qui est partout dans la vie.',
+    parties: [
+      { titre: 'Aire, périmètre et volume', texte: 'Le <strong>périmètre</strong> est la longueur du contour ; l\'<strong>aire</strong> est la surface intérieure, mesurée en carrés, comme le centimètre carré. Deux figures peuvent avoir le même périmètre et des aires différentes. Le <strong>volume</strong> mesure la place occupée par un solide : pour un pavé droit, longueur × largeur × hauteur.' },
+      { titre: 'Les angles', texte: 'Un angle se mesure en <strong>degrés</strong> avec un rapporteur. L\'angle droit mesure quatre-vingt-dix degrés ; un angle aigu est plus petit, un angle obtus plus grand.' },
+      { titre: 'La proportionnalité', texte: 'Deux grandeurs sont <strong>proportionnelles</strong> quand on passe de l\'une à l\'autre en multipliant toujours par le même nombre : si un cahier coûte deux euros, trois cahiers coûtent six euros. Les <strong>pourcentages</strong>, les <strong>échelles</strong> des cartes et les <strong>vitesses</strong> sont des situations de proportionnalité.' },
+      { titre: 'Les conversions', texte: 'Pour changer d\'unité, on utilise les tableaux de conversion : un kilomètre vaut mille mètres, un litre vaut cent centilitres. Convertir permet de comparer des mesures exprimées dans des unités différentes.' },
+    ],
+    questions: [
+      { q: 'Quelle est la différence entre l\'aire et le périmètre ?', r: 'le périmètre est la longueur du contour ; l\'aire est la surface intérieure', f: ['le périmètre mesure le volume ; l\'aire mesure le poids', 'il n\'y en a aucune : ce sont deux noms pour la même mesure'], e: 'Contour ou <strong>surface</strong>.' },
+      { q: 'En quelle unité est-ce qu\'on mesure un angle ?', r: 'en degrés', f: ['en centimètres', 'en litres'], e: 'Avec un <strong>rapporteur</strong>, en degrés.' },
+      { q: 'Quand est-ce que deux grandeurs sont proportionnelles ?', r: 'quand on passe de l\'une à l\'autre en multipliant toujours par le même nombre', f: ['quand elles sont toujours égales l\'une à l\'autre', 'quand elles augmentent toutes les deux, n\'importe comment'], e: 'Un cahier : 2 €, trois cahiers : <strong>6 €</strong>.' },
+      { q: 'Quelles situations de la vie sont des situations de proportionnalité ?', r: 'les pourcentages, les échelles des cartes et les vitesses', f: ['le tirage au sort, la loterie et les jeux de hasard', 'la météo, les nuages et la couleur du ciel'], e: 'La <strong>proportionnalité</strong> est partout.' },
+      { q: 'À quoi servent les conversions ?', r: 'à comparer des mesures exprimées dans des unités différentes', f: ['à transformer une longueur en masse', 'à calculer une aire sans multiplier'], e: '1 km = <strong>1 000 m</strong>.' },
+    ],
+    culture: '',
+  },
+  'cm-geometrie': {
+    titre: 'Ce qu\'il faut retenir : l\'espace et la géométrie, au CM1 et au CM2',
+    intro: 'Au CM, tu as appris à utiliser un vocabulaire précis : droites <strong>perpendiculaires</strong> et <strong>parallèles</strong>, triangles et quadrilatères particuliers, patrons, axes de symétrie. Tu as aussi commencé à <strong>programmer</strong> des déplacements.',
+    parties: [
+      { titre: 'Droites, triangles et quadrilatères', texte: 'Deux droites <strong>perpendiculaires</strong> se coupent à angle droit ; deux droites <strong>parallèles</strong> ne se coupent jamais. Parmi les triangles, on distingue le triangle rectangle, isocèle, équilatéral ; parmi les quadrilatères, le carré, le rectangle, le losange.' },
+      { titre: 'Les solides et leurs patrons', texte: 'Un solide a des faces, des arêtes et des sommets : le cube a six faces, douze arêtes et huit sommets. Un <strong>patron</strong> est une figure plane qu\'on peut plier pour fabriquer le solide.' },
+      { titre: 'La symétrie axiale', texte: 'Une figure a un <strong>axe de symétrie</strong> quand, pliée le long de cet axe, ses deux moitiés se superposent. Le carré en a quatre, le rectangle deux, le cercle une infinité.' },
+      { titre: 'Programmer des déplacements', texte: 'Pour faire avancer un lutin sur un écran, on écrit un programme : une suite d\'instructions précises, dans le bon ordre. C\'est une façon nouvelle de faire de la géométrie : décrire un chemin sans ambiguïté.' },
+    ],
+    questions: [
+      { q: 'Qu\'est-ce que tu as appris en géométrie, au CM ?', r: 'un vocabulaire précis pour décrire les figures et les solides, et à programmer des déplacements', f: ['à calculer des pourcentages, des échelles et des vitesses moyennes', 'à lire et à écrire les grands nombres, jusqu\'aux milliards'], e: 'Un <strong>vocabulaire précis</strong>.' },
+      { q: 'Qu\'est-ce que deux droites parallèles ?', r: 'deux droites qui ne se coupent jamais', f: ['deux droites qui se coupent à angle droit', 'deux droites qui ont la même longueur'], e: 'Elles ne se <strong>coupent</strong> jamais.' },
+      { q: 'Qu\'est-ce qu\'un patron ?', r: 'une figure plane qu\'on peut plier pour fabriquer un solide', f: ['un instrument pour tracer des cercles et des arcs', 'le plus grand côté d\'un triangle rectangle'], e: 'On plie le patron pour obtenir le <strong>solide</strong>.' },
+      { q: 'Combien d\'axes de symétrie a un carré ?', r: 'quatre', f: ['deux', 'un seul'], e: 'Le carré a <strong>quatre</strong> axes de symétrie.' },
+      { q: 'Qu\'est-ce qu\'un programme, pour faire avancer un lutin ?', r: 'une suite d\'instructions précises, dans le bon ordre', f: ['un dessin fait à main levée', 'une liste de nombres rangés au hasard'], e: 'Des instructions <strong>sans ambiguïté</strong>.' },
+    ],
+    culture: '',
+  },
+  '65-nombres': {
+    titre: 'Ce qu\'il faut retenir : les nombres et les calculs, en 6e et 5e',
+    intro: 'En 6e et 5e, les nombres s\'élargissent : aux nombres <strong>relatifs</strong>, négatifs ou positifs, et aux <strong>lettres</strong>, qui représentent des nombres. Tu as appris aussi les règles qui organisent tout calcul.',
+    parties: [
+      { titre: 'La priorité des opérations', texte: 'Dans un calcul, on fait d\'abord ce qui est entre parenthèses, puis les multiplications et les divisions, enfin les additions et les soustractions. Sans cette règle, un même calcul pourrait donner plusieurs résultats.' },
+      { titre: 'Divisibilité et fractions', texte: 'Les <strong>critères de divisibilité</strong> disent rapidement si un nombre est divisible par 2, 3, 5, 9 ou 10. Une fraction peut se simplifier, se comparer, s\'additionner quand les dénominateurs sont égaux. Une fraction est aussi un quotient : trois quarts, c\'est trois divisé par quatre.' },
+      { titre: 'Les nombres relatifs', texte: 'Les nombres <strong>relatifs</strong> servent à mesurer ce qui peut être en dessous de zéro : les températures, l\'altitude sous la mer, un compte en banque. On les place sur une droite graduée, et on apprend à les additionner et à les soustraire.' },
+      { titre: 'Le calcul littéral', texte: 'En 5e, des <strong>lettres</strong> remplacent des nombres : la formule du périmètre d\'un carré s\'écrit <em>4 × c</em>. Une expression littérale permet d\'écrire une règle valable pour tous les nombres. C\'est le début de l\'algèbre.' },
+    ],
+    questions: [
+      { q: 'Comment est-ce que les nombres s\'élargissent en 6e et en 5e ?', r: 'aux nombres relatifs, négatifs ou positifs, et aux lettres qui représentent des nombres', f: ['aux chiffres romains, qui remplacent les chiffres arabes', 'aux nombres décimaux, qu\'on découvre pour la première fois'], e: '<strong>Relatifs</strong> et <strong>calcul littéral</strong>.' },
+      { q: 'Pourquoi est-ce qu\'il faut une règle de priorité des opérations ?', r: 'pour qu\'un même calcul donne toujours le même résultat', f: ['pour que les calculs soient plus longs', 'pour éviter de faire des multiplications'], e: 'Parenthèses, puis × et ÷, puis + et −.' },
+      { q: 'À quoi servent les nombres relatifs ?', r: 'à mesurer ce qui peut être en dessous de zéro, comme les températures', f: ['à compter les objets d\'une collection, un par un', 'à écrire les très grands nombres, comme les milliards'], e: '−5 °C : un nombre <strong>négatif</strong>.' },
+      { q: 'Qu\'est-ce qu\'une expression littérale ?', r: 'une expression où des lettres remplacent des nombres', f: ['une phrase écrite sans aucun chiffre', 'une opération écrite en toutes lettres'], e: 'Périmètre du carré : <strong>4 × c</strong>.' },
+      { q: 'Qu\'est-ce qu\'une fraction, en plus d\'une partie d\'un tout ?', r: 'un quotient : trois quarts, c\'est trois divisé par quatre', f: ['un nombre toujours plus grand que un', 'une addition de deux nombres entiers'], e: 'La fraction est un <strong>quotient</strong>.' },
+    ],
+    culture: '',
+  },
+  '65-grandeurs': {
+    titre: 'Ce qu\'il faut retenir : les grandeurs et les mesures, en 6e et 5e',
+    intro: 'En 6e et 5e, tu as appris à calculer des <strong>aires</strong> et des <strong>volumes</strong> avec des formules, à utiliser la proportionnalité, et à lire des données avec les <strong>statistiques</strong> et les <strong>probabilités</strong>.',
+    parties: [
+      { titre: 'Le cercle, les aires et les volumes', texte: 'La longueur d\'un cercle se calcule avec le nombre <strong>pi</strong>, environ 3,14 : deux fois pi fois le rayon. L\'aire du disque vaut pi fois le rayon au carré. L\'aire du triangle vaut la base fois la hauteur, divisée par deux. Les volumes se mesurent en centimètres cubes ou en litres.' },
+      { titre: 'Proportionnalité et pourcentages', texte: 'Un tableau de proportionnalité se complète avec un coefficient. Prendre un pourcentage, c\'est appliquer une proportion : vingt pour cent de cinquante, c\'est dix. Les réductions des soldes et les taux de réussite s\'expriment ainsi.' },
+      { titre: 'Les statistiques', texte: 'Les <strong>statistiques</strong> organisent des données en tableaux et en graphiques, et les résument par une moyenne ou une fréquence. Un même ensemble de données peut être présenté de façons différentes : il faut lire un graphique avec attention, car il peut tromper.' },
+      { titre: 'Les probabilités', texte: 'Une <strong>probabilité</strong> mesure les chances qu\'un événement se produise, entre zéro (impossible) et un (certain). Lancer un dé : la probabilité d\'obtenir six est un sixième. Le hasard a ses lois.' },
+    ],
+    questions: [
+      { q: 'Qu\'est-ce que tu as appris en grandeurs, en 6e et 5e ?', r: 'à calculer aires et volumes avec des formules, et à lire des données avec les statistiques et les probabilités', f: ['à lire l\'heure, à compter la monnaie et à mesurer des longueurs avec une règle', 'à reconnaître les figures planes et les solides simples, sans aucune formule'], e: 'Formules, <strong>statistiques</strong>, <strong>probabilités</strong>.' },
+      { q: 'Quel nombre sert à calculer la longueur d\'un cercle ?', r: 'pi, environ 3,14', f: ['dix, comme pour les conversions', 'zéro, comme pour les nombres relatifs'], e: 'Longueur = 2 × <strong>π</strong> × rayon.' },
+      { q: 'Que vaut vingt pour cent de cinquante ?', r: 'dix', f: ['vingt', 'cinq'], e: '20 % de 50 = <strong>10</strong>.' },
+      { q: 'Pourquoi est-ce qu\'il faut lire un graphique avec attention ?', r: 'parce qu\'un graphique peut tromper selon la façon dont il présente les données', f: ['parce que les graphiques sont toujours faux et qu\'il ne faut jamais s\'y fier', 'parce qu\'il est interdit d\'utiliser des graphiques en mathématiques'], e: 'Un graphique peut <strong>tromper</strong>.' },
+      { q: 'Quelle est la probabilité d\'obtenir six avec un dé ?', r: 'un sixième', f: ['un demi', 'six'], e: 'Une chance sur six : <strong>1/6</strong>.' },
+    ],
+    culture: '',
+  },
+  '65-geometrie': {
+    titre: 'Ce qu\'il faut retenir : l\'espace et la géométrie, en 6e et 5e',
+    intro: 'En 6e et 5e, la géométrie devient plus rigoureuse : on utilise des <strong>notations</strong> précises, on définit les figures, et l\'on commence à <strong>démontrer</strong> des propriétés.',
+    parties: [
+      { titre: 'Les notations', texte: 'On note un point par une lettre majuscule, une droite <em>(AB)</em>, une demi-droite <em>[AB)</em>, un segment <em>[AB]</em> et sa longueur <em>AB</em>. Ces notations permettent de décrire une figure sans ambiguïté.' },
+      { titre: 'Médiatrice et symétries', texte: 'La <strong>médiatrice</strong> d\'un segment est la droite perpendiculaire qui passe par son milieu ; tous ses points sont à égale distance des deux extrémités. La <strong>symétrie axiale</strong> retourne une figure comme un pliage ; la <strong>symétrie centrale</strong> la fait tourner d\'un demi-tour autour d\'un point. Elles conservent les longueurs et les angles.' },
+      { titre: 'Les angles', texte: 'On mesure les angles au rapporteur, on reconnaît les angles adjacents, complémentaires et supplémentaires. La somme des angles d\'un triangle vaut toujours cent quatre-vingts degrés.' },
+      { titre: 'Les parallélogrammes et la démonstration', texte: 'Un <strong>parallélogramme</strong> a ses côtés opposés parallèles ; ses diagonales se coupent en leur milieu. En 5e, on apprend à démontrer : partir de ce qu\'on sait, utiliser une propriété, et conclure. Une démonstration prouve qu\'une propriété est vraie dans tous les cas, pas seulement sur un dessin.' },
+    ],
+    questions: [
+      { q: 'Comment est-ce que la géométrie change en 6e et en 5e ?', r: 'elle devient plus rigoureuse : notations précises, définitions, démonstrations', f: ['elle devient plus simple : on n\'utilise plus d\'instruments', 'elle disparaît au profit du calcul littéral et des équations'], e: 'On commence à <strong>démontrer</strong>.' },
+      { q: 'Que désigne la notation [AB] ?', r: 'le segment d\'extrémités A et B', f: ['la droite qui passe par A et B', 'la longueur entre A et B'], e: '[AB] : un <strong>segment</strong>.' },
+      { q: 'Qu\'est-ce que la médiatrice d\'un segment ?', r: 'la droite perpendiculaire qui passe par son milieu', f: ['la droite parallèle qui passe par une extrémité', 'le plus grand côté d\'un triangle rectangle'], e: 'Ses points sont à <strong>égale distance</strong> des extrémités.' },
+      { q: 'Combien vaut la somme des angles d\'un triangle ?', r: 'cent quatre-vingts degrés', f: ['trois cent soixante degrés', 'quatre-vingt-dix degrés'], e: 'Toujours <strong>180°</strong>.' },
+      { q: 'Pourquoi est-ce qu\'une démonstration vaut mieux qu\'un dessin ?', r: 'parce qu\'elle prouve qu\'une propriété est vraie dans tous les cas', f: ['parce qu\'elle est plus rapide à faire qu\'un dessin', 'parce qu\'un dessin est toujours faux, même tracé avec soin'], e: 'Le dessin <strong>montre</strong>, la démonstration <strong>prouve</strong>.' },
+    ],
+    culture: '',
+  },
+  '43-nombres': {
+    titre: 'Ce qu\'il faut retenir : les nombres et les calculs, en 4e et 3e',
+    intro: 'En 4e et 3e, le calcul devient <strong>algébrique</strong> : on calcule avec des lettres, on résout des équations, on étudie des fonctions. Ces outils permettent de modéliser des situations réelles.',
+    parties: [
+      { titre: 'Relatifs, fractions et puissances', texte: 'On multiplie et on divise les nombres relatifs selon la règle des signes. Les <strong>puissances</strong> abrègent les produits répétés : dix puissance six, c\'est un million. La <strong>notation scientifique</strong> écrit les très grands et les très petits nombres, comme la distance de la Terre au Soleil ou la taille d\'un atome.' },
+      { titre: 'Le calcul littéral', texte: '<strong>Développer</strong>, c\'est transformer un produit en somme ; <strong>factoriser</strong>, c\'est l\'inverse. Les identités remarquables, comme <em>(a + b)² = a² + 2ab + b²</em>, sont des raccourcis. Ces transformations servent à simplifier et à résoudre.' },
+      { titre: 'Équations et inéquations', texte: 'Une <strong>équation</strong> est une égalité avec une inconnue : la résoudre, c\'est trouver la ou les valeurs qui la rendent vraie. Mettre un problème en équation, c\'est traduire une situation en langage mathématique. Une inéquation cherche toutes les valeurs qui vérifient une inégalité.' },
+      { titre: 'Nombres premiers et fonctions', texte: 'Un <strong>nombre premier</strong> n\'a que deux diviseurs, un et lui-même ; tout nombre se décompose en produit de nombres premiers, et c\'est grâce à eux qu\'on protège les messages secrets sur Internet. Une <strong>fonction</strong> associe à chaque nombre un autre nombre ; les fonctions linéaires et affines se représentent par des droites et modélisent des tarifs ou des vitesses.' },
+    ],
+    questions: [
+      { q: 'Comment est-ce que le calcul change en 4e et en 3e ?', r: 'il devient algébrique : on calcule avec des lettres, on résout des équations, on étudie des fonctions', f: ['il devient plus simple : on n\'utilise plus que les nombres entiers, sans fractions', 'il disparaît au profit de la géométrie et des théorèmes de Pythagore et de Thalès'], e: 'Le calcul <strong>algébrique</strong>.' },
+      { q: 'À quoi sert la notation scientifique ?', r: 'à écrire les très grands et les très petits nombres', f: ['à écrire les nombres en chiffres romains', 'à remplacer les fractions par des lettres'], e: 'Distances des étoiles, taille des atomes.' },
+      { q: 'Quelle est la différence entre développer et factoriser ?', r: 'développer transforme un produit en somme ; factoriser fait l\'inverse', f: ['développer multiplie par dix ; factoriser divise par dix', 'il n\'y en a aucune : ce sont deux mots pour la même chose'], e: 'Deux transformations <strong>inverses</strong>.' },
+      { q: 'Qu\'est-ce que résoudre une équation ?', r: 'trouver la ou les valeurs de l\'inconnue qui rendent l\'égalité vraie', f: ['tracer une droite sur un graphique, à la règle', 'écrire un nombre décimal sous forme de fraction'], e: 'Trouver l\'<strong>inconnue</strong>.' },
+      { q: 'À quoi servent les nombres premiers aujourd\'hui ?', r: 'à protéger les messages secrets sur Internet', f: ['à mesurer les angles d\'un triangle', 'à calculer l\'aire d\'un disque'], e: 'La <strong>cryptographie</strong> repose sur eux.' },
+    ],
+    culture: '',
+  },
+  '43-grandeurs': {
+    titre: 'Ce qu\'il faut retenir : les grandeurs et les mesures, en 4e et 3e',
+    intro: 'En 4e et 3e, tu as appris à manier des grandeurs plus riches : les <strong>grandeurs composées</strong>, les volumes de solides variés, les <strong>évolutions en pourcentage</strong>, et à résumer des données par des indicateurs statistiques.',
+    parties: [
+      { titre: 'Probabilités et statistiques', texte: 'Une probabilité se calcule en divisant le nombre de cas favorables par le nombre de cas possibles, quand ils sont tous également probables. Pour résumer une série de données, on utilise la <strong>moyenne</strong>, la <strong>médiane</strong>, qui partage la série en deux moitiés, et l\'<strong>étendue</strong>, qui mesure la dispersion. Une moyenne seule peut cacher de grandes inégalités.' },
+      { titre: 'Les grandeurs composées', texte: 'Une <strong>grandeur composée</strong> combine deux grandeurs : la vitesse est une distance divisée par une durée, en kilomètres par heure ; le débit, un volume par unité de temps ; la masse volumique, une masse divisée par un volume.' },
+      { titre: 'Les volumes', texte: 'Le volume d\'une pyramide ou d\'un cône vaut le tiers de l\'aire de la base fois la hauteur ; celui d\'une boule se calcule avec le rayon au cube et le nombre pi. Un agrandissement de rapport k multiplie les longueurs par k, les aires par k au carré, les volumes par k au cube.' },
+      { titre: 'Les évolutions en pourcentage', texte: 'Augmenter de vingt pour cent, c\'est multiplier par 1,2 ; diminuer de vingt pour cent, multiplier par 0,8. Attention : une hausse de vingt pour cent suivie d\'une baisse de vingt pour cent ne ramène pas au prix de départ. Savoir calculer ces évolutions permet de ne pas se laisser tromper par les chiffres.' },
+    ],
+    questions: [
+      { q: 'Pourquoi est-ce qu\'une moyenne seule peut tromper ?', r: 'parce qu\'elle peut cacher de grandes inégalités dans une série', f: ['parce qu\'elle est toujours plus grande que la médiane', 'parce qu\'on ne peut la calculer que pour des nombres entiers'], e: 'D\'où l\'intérêt de la <strong>médiane</strong> et de l\'<strong>étendue</strong>.' },
+      { q: 'Qu\'est-ce qu\'une grandeur composée, comme la vitesse ?', r: 'une grandeur qui combine deux grandeurs, comme une distance divisée par une durée', f: ['une grandeur qu\'on mesure avec deux instruments à la fois', 'une grandeur qui n\'a pas d\'unité de mesure, comme un pourcentage'], e: 'km/h : une distance <strong>par</strong> une durée.' },
+      { q: 'Que devient le volume d\'un solide agrandi deux fois ?', r: 'il est multiplié par huit', f: ['il est multiplié par deux', 'il est multiplié par quatre'], e: 'Les volumes sont multipliés par <strong>k au cube</strong>.' },
+      { q: 'Est-ce qu\'une hausse de vingt pour cent suivie d\'une baisse de vingt pour cent ramène au prix de départ ?', r: 'non : on obtient un prix plus bas qu\'au départ', f: ['oui : les deux évolutions s\'annulent exactement', 'non : on obtient un prix plus élevé qu\'au départ'], e: '× 1,2 puis × 0,8 = × <strong>0,96</strong>.' },
+      { q: 'À quoi sert de savoir calculer les évolutions en pourcentage ?', r: 'à ne pas se laisser tromper par les chiffres', f: ['à mesurer la longueur d\'un cercle', 'à résoudre des équations du second degré'], e: 'Une protection contre les <strong>chiffres trompeurs</strong>.' },
+    ],
+    culture: '',
+  },
+  '43-geometrie': {
+    titre: 'Ce qu\'il faut retenir : l\'espace et la géométrie, en 4e et 3e',
+    intro: 'En 4e et 3e, tu as appris les grands <strong>théorèmes</strong> de la géométrie, Pythagore et Thalès, la <strong>trigonométrie</strong>, et les <strong>transformations</strong> qui déplacent ou agrandissent les figures. Ce sont des outils pour calculer des longueurs qu\'on ne peut pas mesurer directement.',
+    parties: [
+      { titre: 'Le théorème de Pythagore', texte: 'Dans un triangle rectangle, le carré de l\'hypoténuse est égal à la somme des carrés des deux autres côtés. Le théorème permet de calculer une longueur ; sa <strong>réciproque</strong> permet de prouver qu\'un triangle est rectangle. Les maçons utilisent depuis l\'Antiquité la corde à treize nœuds, qui forme un triangle de côtés trois, quatre et cinq.' },
+      { titre: 'Le théorème de Thalès', texte: 'Quand deux droites parallèles coupent deux droites sécantes, elles créent des triangles dont les longueurs sont <strong>proportionnelles</strong>. On s\'en sert pour calculer la hauteur d\'un arbre ou d\'une pyramide à partir de son ombre.' },
+      { titre: 'La trigonométrie', texte: 'Dans un triangle rectangle, le <strong>cosinus</strong>, le <strong>sinus</strong> et la <strong>tangente</strong> d\'un angle relient cet angle aux longueurs des côtés. Ils permettent de calculer un angle ou une longueur, par exemple la pente d\'une route ou la hauteur d\'un bâtiment.' },
+      { titre: 'Les transformations', texte: 'La <strong>translation</strong> fait glisser une figure, la <strong>rotation</strong> la fait tourner autour d\'un point, l\'<strong>homothétie</strong> l\'agrandit ou la réduit. Les deux premières conservent les longueurs ; l\'homothétie les multiplie par un même rapport. On les retrouve dans les frises, les pavages et les plans à l\'échelle.' },
+    ],
+    questions: [
+      { q: 'À quoi servent les théorèmes de la géométrie, selon le bilan ?', r: 'à calculer des longueurs qu\'on ne peut pas mesurer directement', f: ['à dessiner des figures plus jolies et plus précises', 'à éviter d\'utiliser une règle et un compas'], e: 'Pythagore, Thalès : des outils de <strong>calcul</strong>.' },
+      { q: 'Que permet la réciproque du théorème de Pythagore ?', r: 'de prouver qu\'un triangle est rectangle', f: ['de calculer l\'aire d\'un disque', 'de mesurer un angle au rapporteur'], e: 'La <strong>réciproque</strong> prouve l\'angle droit.' },
+      { q: 'Dans quelle situation est-ce qu\'on utilise le théorème de Thalès ?', r: 'pour calculer la hauteur d\'un arbre à partir de son ombre', f: ['pour calculer la probabilité d\'un événement', 'pour résoudre une équation du premier degré'], e: 'Des longueurs <strong>proportionnelles</strong>.' },
+      { q: 'Que relient le cosinus, le sinus et la tangente ?', r: 'un angle d\'un triangle rectangle et les longueurs de ses côtés', f: ['deux nombres premiers, entre eux', 'une vitesse, une distance et une durée'], e: 'La <strong>trigonométrie</strong>.' },
+      { q: 'Quelle transformation agrandit ou réduit une figure ?', r: 'l\'homothétie', f: ['la translation', 'la rotation'], e: 'L\'<strong>homothétie</strong> multiplie les longueurs.' },
+    ],
+    culture: '',
+  },
+};
+
+(function bilansOrtho() {
+  PARTIES.forEach((partie) => {
+    const L = PARCOURS[partie];
+    CLASSES.forEach((C) => {
+      const B = BILANS[`${C.id}-${partie}`]; if (!B) return;
+      const cle = `bilan-${C.id}-${partie}`;
+      QUIZ[cle] = B.questions; NOTION_QUIZ[cle] = 'Le sens global du bilan';
+      const n = Math.min(12, B.questions.length);
+      L.push({ jeu: `${C.id}-texte-${partie}`, bilanTexte: cle.replace('bilan-', ''), titre: 'Ce qu\'il faut retenir cette année', classes: [C.id] });
+      L.push({ jeu: `${C.id}-bilanquiz-${partie}`, bilanQuiz: true, quiz: cle, n, titre: 'Le sens global : des questions sur le bilan', classes: [C.id],
+        consigne: `<strong>Quiz 1, sur le bilan</strong> : ${n} questions sur le sens général de ce que tu viens de lire, pas sur les détails. Si tu hésites, relis le bilan. ${regle}` });
+    });
+    L.forEach((e) => {
+      if (e.quizCours && !e.culture && e.consigne) e.consigne = e.consigne.replace('<strong>Quiz de cours</strong>', '<strong>Quiz 2, le cours</strong>');
+      if (e.culture && e.consigne) e.consigne = e.consigne.replace('<strong>Quiz de culture</strong>', '<strong>Quiz 3, la culture</strong>');
+    });
+  });
+})();
+
+/* le portail : Exercices, Révisions, Bilan, Quiz 1, Quiz 2, Quiz 3 */
+function dessinePortailBilan() {
+  const C = CLASSES.find((c) => c.id === classeAccueil);
+  $('home-classes').innerHTML = CLASSES.map((c) => `<button type="button" class="classe-onglet${c.id === classeAccueil ? ' on' : ''}" data-classe="${c.id}" role="tab" aria-selected="${c.id === classeAccueil}">${c.nom}</button>`).join('');
+  $('home-classes-note').textContent = `Exercices pour le ${C.cycle}. Les autres onglets restent ouverts : tu peux aller voir plus facile ou plus difficile.`;
+  PARTIES.forEach((partie) => {
+    const L0 = PARCOURS[partie].map((e, k) => ({ e, k })).filter(({ e }) => e.classes.includes(classeAccueil));
+    const ex = ({ e }) => !e.bilan && !e.avenir && !e.quizCours && !e.bilanTexte && !e.bilanQuiz;
+    const estProl = (e) => !!e.prolongement;
+    const L = [...L0.filter(ex), ...L0.filter(({ e }) => e.bilan), ...L0.filter(({ e }) => e.bilanTexte), ...L0.filter(({ e }) => e.bilanQuiz),
+      ...L0.filter(({ e }) => e.quizCours && !e.culture), ...L0.filter(({ e }) => e.culture), ...L0.filter(({ e }) => e.avenir)];
+    const nEx = L.filter((x) => ex(x) && !x.e.savant && !x.e.prolongement).length, nRev = L.filter(({ e }) => e.bilan).length, avecBilan = L.some(({ e }) => e.bilanTexte);
+    const premierRev = L.findIndex(({ e }) => e.bilan), premierBilan = L.findIndex(({ e }) => e.bilanTexte), premierQuiz = avecBilan ? -1 : L.findIndex(({ e }) => e.quizCours), premierAvenir = L.findIndex(({ e }) => e.avenir);
+    const avecTables = L.some(({ e }) => e.oral), avecCulture = L.some(({ e }) => e.culture);
+    const titreEx = nEx ? `<p class="home-etape"><strong>Apprendre pas à pas</strong> : ${nEx} exercices, une notion à la fois, avec des questions de plus en plus difficiles. Les questions changent à chaque partie.</p>` : '';
+    const titreRev = `<p class="home-etape"><strong>Réviser</strong> : toutes les notions de la partie, mélangées${avecTables ? ', et les tables à savoir par cœur' : ''}.</p>`;
+    const titreBilan = `<p class="home-etape"><strong>Faire le bilan de l'année</strong> : un texte qui dit ce que tu as travaillé et les règles à retenir, puis ${avecCulture ? 'trois quiz : sur le bilan, sur le cours, sur la culture' : 'deux quiz : sur le bilan, puis sur le cours'}.</p>`;
+    const titreQuiz = '<p class="home-etape"><strong>Retenir le cours</strong> : les questions de cours à savoir par cœur. Ce sont toujours les mêmes qui reviennent.</p>';
+    const titreAvenir = '<p class="home-etape"><strong>Bientôt</strong> : les exercices prévus par le programme, qui arrivent.</p>';
+    let n = 0, nr = 0;
+    document.querySelector(`[data-liste="${partie}"]`).innerHTML = titreEx + L.map(({ e, k }, idx) => {
+      const nom = e.bilan ? (nRev > 1 ? `Révision ${++nr}` : 'Révision') : e.bilanTexte ? 'Bilan' : e.bilanQuiz ? 'Quiz 1'
+        : e.culture ? 'Quiz 3' : e.quizCours ? (avecBilan ? 'Quiz 2' : 'Quiz') : e.avenir || e.savant || e.prolongement ? '' : `Exercice ${++n}`;
+      const avant = (idx === premierRev ? titreRev : '') + (idx === premierBilan ? titreBilan : '') + (idx === premierQuiz ? titreQuiz : '') + (idx === premierAvenir ? titreAvenir : '');
+      if (e.savant) return avant + diapoCaseAccueil(e, partie, k);
+      if (estProl(e) && typeof prolongCaseAccueil === 'function') return avant + prolongCaseAccueil(e, partie, k);
+      if (e.avenir) return avant + `<button type="button" class="home-mode-button avenir" disabled><span class="label">${e.titre}</span><span class="desc">bientôt</span></button>`;
+      const cl = e.bilanTexte ? ' bilan bilan-lire' : e.bilanQuiz || e.quizCours ? ' bilan quiz' : e.bilan ? ' bilan' : '';
+      return avant + `<button type="button" class="home-mode-button${cl}" data-partie-ex="${partie}" data-k="${k}" data-nom="${nom}"><span class="label"><strong>${nom}</strong><br>${e.titre}</span></button>`;
+    }).join('') || '<p class="sous">Pas encore d\'exercice à ce niveau.</p>';
+  });
+  document.querySelectorAll('[data-classe]').forEach((b) => b.addEventListener('click', () => {
+    classeAccueil = b.dataset.classe;
+    try { localStorage.setItem('mnemomaths-classe', classeAccueil); } catch (e) {}
+    dessinePortail();
+  }));
+  document.querySelectorAll('[data-partie-ex]').forEach((b) => b.addEventListener('click', () => {
+    const p = b.dataset.partieEx, e = PARCOURS[p][Number(b.dataset.k)], C = CLASSES.find((c) => c.id === classeAccueil);
+    if (e.savant) { diapoOuvreQuestions(e, p); return; }
+    if (e.bilanTexte) { ouvreBilanTexte(e, p); return; }
+    if (e.oral && typeof ouvreTablesOrales === 'function') { ouvreTablesOrales(); return; }
+    openGame({ ...e, partie: p, titreComplet: `${C.nom} · ${PARTIES_NOM[p]} · ${e.prolongement ? 'prolongement' : b.dataset.nom.toLowerCase()} : ${e.titre}` });
+  }));
+  document.querySelectorAll('[data-savant-voir]').forEach((b) => b.addEventListener('click', () => {
+    const p = b.dataset.savantVoir, e = PARCOURS[p][Number(b.dataset.k)];
+    diapoLance(diapoSavant(e.savant), { depuis: "parcours" });
+  }));
+}
+/* on garde ce que les versions précédentes ajoutaient après le dessin du portail (les marques de score) */
+dessinePortail = function () { dessinePortailBilan.apply(this, arguments); try { portailMarque(); } catch (e) {} };
+
+function bilanTexteBrut(B) {
+  return [B.titre, B.intro, ...B.parties.map((p) => `${p.titre}. ${p.texte}`), B.culture || ''].join(' ').replace(/<[^>]+>/g, '');
+}
+function ouvreBilanTexte(e, partie) {
+  const B = BILANS[e.bilanTexte]; if (!B) return;
+  let o = $('bilan-texte');
+  if (!o) {
+    document.body.insertAdjacentHTML('beforeend', '<div id="bilan-texte" class="bilan-texte hidden" role="dialog" aria-modal="true"><div class="bt-carte"><div class="bt-tete"><button type="button" class="bt-ecoute">🔊 Écouter</button><button type="button" class="bt-x" aria-label="Fermer">✕</button></div><div class="bt-corps"></div><div class="bt-pied"></div></div></div>');
+    o = $('bilan-texte');
+    o.querySelector('.bt-x').addEventListener('click', fermeBilanTexte);
+    o.addEventListener('click', (ev) => { if (ev.target === o) fermeBilanTexte(); });
+  }
+  o.querySelector('.bt-corps').innerHTML = `<h2>${B.titre}</h2><p class="bt-intro">${B.intro}</p>`
+    + B.parties.map((p, i) => `<h3>${i + 1}. ${p.titre}</h3><p>${p.texte}</p>`).join('')
+    + (B.culture ? `<h3>Pour aller plus loin</h3><p>${B.culture}</p>` : '');
+  const q1 = PARCOURS[partie].findIndex((x) => x.bilanQuiz && x.classes.some((c) => e.classes.includes(c)));
+  o.querySelector('.bt-pied').innerHTML = q1 >= 0 ? '<button type="button" class="primary-button bt-quiz">Vérifie que tu as compris : Quiz 1 →</button>' : '';
+  o.querySelector('.bt-quiz')?.addEventListener('click', () => {
+    fermeBilanTexte();
+    const b = document.querySelector(`[data-partie-ex="${partie}"][data-k="${q1}"]`);
+    if (b) b.click();
+  });
+  const ecoute = o.querySelector('.bt-ecoute');
+  ecoute.onclick = () => {
+    if ('speechSynthesis' in window && speechSynthesis.speaking) { speechSynthesis.cancel(); ecoute.textContent = '🔊 Écouter'; return; }
+    ecoute.textContent = '⏹ Arrêter';
+    try { speak(bilanTexteBrut(B), 'femme', 'phrase'); } catch (x) {}
+  };
+  ecoute.textContent = '🔊 Écouter';
+  o.classList.remove('hidden');
+  o.querySelector('.bt-carte').scrollTop = 0;
+}
+function fermeBilanTexte() {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  $('bilan-texte')?.classList.add('hidden');
+}
+(function styleBilanTexte() {
+  const st = document.createElement('style');
+  st.textContent = `.bilan-texte{position:fixed;inset:0;z-index:300;background:rgba(20,16,10,.55);display:flex;align-items:center;justify-content:center;padding:14px}
+.bilan-texte.hidden{display:none}
+.bt-carte{background:#fffdf9;max-width:760px;width:100%;max-height:92vh;overflow:auto;border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.35);padding:18px 26px 22px;font-family:Georgia,'Times New Roman',serif;color:#24313f}
+.bt-tete{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-18px;background:#fffdf9;padding:6px 0}
+.bt-ecoute,.bt-x{border:1px solid #ded8cc;background:#fff;border-radius:18px;padding:6px 12px;cursor:pointer;font:600 .9rem Arial,sans-serif}
+.bt-corps h2{font-weight:400;color:#7a5c35;margin:6px 0 10px;font-size:1.45rem}
+.bt-corps h3{font:700 1rem Arial,sans-serif;color:#7a5c35;margin:16px 0 4px;letter-spacing:.02em}
+.bt-corps p{line-height:1.6;margin:4px 0;text-align:justify}
+.bt-intro{font-style:italic}
+.bt-pied{text-align:center;margin-top:18px}
+.home-mode-button.bilan.bilan-lire,.home-mode-button.bilan.bilan-lire *{background:#f3e6c9 !important;color:#5a3b1e !important}.home-mode-button.bilan.bilan-lire{border:3px solid #7a5c35 !important}.home-mode-button.bilan.bilan-lire strong{color:#7a5c35 !important}`;
+  document.head.appendChild(st);
+})();
+/* l'étiquette au-dessus de la question : « Question sur le bilan » plutôt que « Question de cours » */
+const bilanQuestionsQuiz0 = questionsQuiz;
+questionsQuiz = function (cle, n) {
+  const L = bilanQuestionsQuiz0(cle, n);
+  if (String(cle).startsWith('bilan-')) L.forEach((q) => { q.enonce = q.enonce.replace('>Question de cours<', '>Question sur le bilan<'); });
+  return L;
+};
+try { dessinePortail(); } catch (e) {}
