@@ -22,7 +22,7 @@
    le total reste de 4 000 : on a retiré autant de questions fabriquées en français et en sciences.
    Une question : [identifiant, catégorie, niveau, question, bonne réponse, [mauvaises réponses], explication, voix, figure]
    ============================================================ */
-const APP_VERSION = 'v5';
+const APP_VERSION = 'v6';
 const $ = (id) => document.getElementById(id);
 const CATS = {
   fr: { nom: 'Français', court: 'Français', coul: '#9a5b2a' },
@@ -232,9 +232,109 @@ function progression() {
   if (P.mode === 'defi') { const n = Object.keys(P.parts).length; return `Le grand défi · ${n} part${n > 1 ? 's' : ''} sur 6 · ${P.n} question${P.n > 1 ? 's' : ''}`; }
   return `${P.mode === 'matiere' ? CATS[P.cat].nom : P.mode === 'revoir' ? 'À revoir' : 'Partie rapide'} · question ${Math.min(P.n + 1, P.total)} sur ${P.total}`;
 }
+/* v6 (17 déc. 2026, demande de Stéphane) : plus d'inversion du sujet dans les questions, la voix la lit mal
+   (« Pourquoi les villes attirent-elles … ? » devient « Pourquoi est-ce que les villes attirent … ? »).
+   Même règle que dans les six applis (affichage.js). On ne touche pas aux phrases à compléter (le trou « … »),
+   ni à ce qui est entre guillemets. L'identifiant de la question ne change pas : le bilan du joueur est gardé. */
+/* sansInversion : remplace, dans les questions, l'inversion du pronom sujet (« Pourquoi les villes attirent-elles … ? »)
+   par la tournure « est-ce que » (« Pourquoi est-ce que les villes attirent … ? »), mieux lue par la voix de synthèse.
+   Ne touche jamais ce qui est entre guillemets « … » (phrases citées ou à étudier). */
+function sansInversion(texte) {
+  if (typeof texte !== 'string' || texte.indexOf('?') < 0 || !/-(?:t-)?(?:il|elle|ils|elles|on|je|tu|nous|vous)(?![A-Za-zÀ-ÿ-])/.test(texte)) return texte;
+  const L = 'A-Za-zÀ-ÖØ-öø-ÿœŒ';
+  const re = new RegExp(`(^|[.!?…:;]\\s+|>\\s*)([^.!?…:;<>]*?)([${L}'’]+)-(?:t-)?(il|elle|ils|elles|on|je|tu|nous|vous)(?![${L}-])([^?]*?)(?=\\?)`, 'g');
+  const CLIT = new Set(['ne', "n'", 'se', "s'", 'y', 'en', 'le', 'la', 'les', "l'", 'lui', 'leur', 'me', "m'", 'te', "t'", 'nous', 'vous']);
+  const DET = new Set(['le', 'la', 'les', "l'", 'un', 'une', 'des', 'du', 'ce', 'cet', 'cette', 'ces', 'son', 'sa', 'ses', 'leur', 'leurs', 'mon', 'ma', 'mes', 'ton', 'ta', 'tes', 'notre', 'nos', 'votre', 'vos', 'chaque', 'tout', 'toute', 'tous', 'toutes', 'chacun', 'chacune', 'certains', 'certaines', 'plusieurs', 'cela', 'ceci', 'ça']);
+  const PREP = new Set(['à', 'a', 'de', "d'", 'avec', 'par', 'pour', 'en', 'sur', 'dans', 'chez', 'contre', 'vers', 'depuis', "jusqu'", 'sous', 'entre', 'selon', 'parmi', 'pendant', 'après', 'avant', 'au', 'aux', 'du', 'des']);
+  const QW1 = new Set(['pourquoi', 'comment', 'où', 'quand', 'qui', 'que', "qu'", 'quoi']);
+  const QUEL = new Set(['quel', 'quelle', 'quels', 'quelles']);
+  const LEQUEL = new Set(['lequel', 'laquelle', 'lesquels', 'lesquelles', 'auquel', 'auxquels', 'auxquelles', 'duquel']);
+  const NPLIEN = new Set(['de', "d'", 'du', 'des', 'à', 'au', 'aux', 'en', 'et']);
+  const elide = (mot) => /^[aeiouyàâäéèêëîïôöûüœ]/i.test(mot);
+  const tok = (s) => (s.match(/[^\s'’]*['’]|[^\s]+/g) || []).map((t) => t.replace('’', "'"));
+  const joint = (T) => T.reduce((a, t) => a + (a === '' || /'$/.test(a) ? '' : ' ') + t, '');
+  const bas = (t) => t.toLowerCase();
+  const dansGuillemets = (pos) => { const av = texte.slice(0, pos); return (av.split('«').length - 1) > (av.split('»').length - 1); };
+  /* un sujet qui contient des balises : « Le nombre <strong>217</strong> est-il divisible par 2 ? » */
+  const DEB = 'Le|La|Les|Un|Une|Ce|Cet|Cette|Ces|Son|Sa|Ses|Leur|Leurs|Mon|Ma|Mes|Ton|Ta|Tes|Notre|Nos|Votre|Vos|Tout|Tous|Toute|Toutes|Chaque';
+  const pre = new RegExp(`(^|[.!?…]\\s+)((?:(?:${DEB})\\s|L').*?<[^?]*?)\\s([${L}]+)-(?:t-)?(il|elle|ils|elles)(?![${L}-])(?=[^?]*\\?)`, 'g');
+  texte = texte.replace(pre, (tout, bord, sujet, verbe, pron, pos) => {
+    if (dansGuillemets(pos) || /[.!?…«»]/.test(sujet.replace(/<[^>]*>/g, ''))) return tout;
+    return `${bord}Est-ce ${/^[aeiouyàâäéèêëîïôöûüœ]/i.test(sujet) ? "qu'" : 'que '}${sujet.charAt(0).toLowerCase()}${sujet.slice(1)} ${verbe}`;
+  });
+  return texte.replace(re, (tout, bord, tete, verbe, pron, suite, pos) => {
+    if (dansGuillemets(pos + bord.length + tete.length)) return tout;
+    /* une phrase qui commencerait au milieu, juste après une balise (« La fraction <b>6</b> est-elle… ») : on ne la touche pas */
+    if (/>/.test(bord) && /^[a-zà-ÿ]/.test((tete + verbe).trim()) && !/<br\s*\/?>\s*$|<\/?(p|li|div|h\d)[^>]*>\s*$/i.test(texte.slice(0, pos + bord.length))) return tout;
+    if (/^(rendez|vis)$/i.test(verbe) || /\d/.test(verbe)) return tout;
+    const T = tok(tete + ' ' + verbe).filter(Boolean);
+    let v = T.pop();
+    const clit = [];
+    while (T.length && CLIT.has(bas(T[T.length - 1]))) clit.unshift(T.pop());
+    /* une incise avant la question : « Selon le texte, pourquoi … » */
+    let prefixe = [];
+    const iv = T.map((t) => /,$/.test(t)).lastIndexOf(true);
+    if (iv >= 0) { prefixe = T.splice(0, iv + 1); }
+    while (T.length > 1 && /^(et|mais|alors|donc|puis|ensuite|enfin|or)$/i.test(T[0])) prefixe.push(T.shift());
+    const debutPhrase = prefixe.length === 0;
+    const majuscule = T.length ? /^[A-ZÀ-ÖØ-Þ0-9]/.test(T[0]) : /^[A-ZÀ-ÖØ-Þ]/.test(clit[0] || v);
+    let qw = [], sujet = [];
+    const t0 = T[0] ? bas(T[0]) : '';
+    let i = 0;
+    if (T.length) {
+      /* « Avec quel… », « À partir de quel âge… », « Depuis combien de temps… » */
+      const estQW = (t) => { const b = bas(t); return QW1.has(b) || QUEL.has(b) || LEQUEL.has(b) || b === 'combien'; };
+      if (PREP.has(t0)) { for (let k = 1; k < Math.min(4, T.length); k++) if (estQW(T[k])) { i = k; break; } }
+      const w = T[i] ? bas(T[i]) : '';
+      if (QW1.has(w) || (LEQUEL.has(w) && !/^(de|d'|des)$/i.test(T[i + 1] || ''))) { qw = T.slice(0, i + 1); sujet = T.slice(i + 1); }
+      else if (QUEL.has(w) || LEQUEL.has(w) || w === 'combien') {
+        let j = i + 1;
+        if (w === 'combien') { if (T[j] && /^(de|d')$/i.test(T[j])) j += 2; else j = i + 1; }
+        else if (LEQUEL.has(w)) j = i + 1;
+        else j = i + 2;
+        while (j < T.length && !((DET.has(bas(T[j])) || /^[A-ZÀ-ÖØ-Þ]/.test(T[j])) && !NPLIEN.has(bas(T[j - 1])) && !NPLIEN.has(bas(T[j]))) && !(T[j] === 'de' && T[j + 1] === 'Gaulle')) j++;
+        qw = T.slice(0, Math.min(j, T.length)); sujet = T.slice(Math.min(j, T.length));
+      } else if (/^(d'|des)$/.test(t0)) sujet = T;   /* « D'autres médias le disent-ils ? » */
+      else if (PREP.has(t0) || /^(est|c')$/i.test(t0)) return tout;  /* tournure non reconnue : on laisse */
+      else sujet = T;
+    }
+    /* ne pas casser les cas douteux */
+    if (sujet.length && /^(je|tu|nous|vous)$/.test(pron)) return tout;
+    if (sujet.length && qw.length === 0 && !/^(il|elle|ils|elles|on)$/.test(pron)) return tout;
+    if (sujet.length && qw.length === 0 && sujet.some((t) => /^(pourquoi|comment|quand|combien|quel|quelle|quels|quelles|que|qui)$/i.test(t))) return tout;
+    const sujetFinal = sujet.length ? sujet.slice() : [pron];
+    if (sujet.length && qw.length === 0 && (DET.has(bas(sujetFinal[0])) || /^(d'|des)$/i.test(sujetFinal[0]))) sujetFinal[0] = bas(sujetFinal[0]);
+    const vf = /^[A-ZÀ-ÖØ-Þ]/.test(v) && !T.length && !clit.length ? v.charAt(0).toLowerCase() + v.slice(1) : v;
+    const clitF = clit.map((c, k) => (k === 0 && !T.length ? c.charAt(0).toLowerCase() + c.slice(1) : c));
+    /* « Quelle heure est-il ? » → « Il est quelle heure ? » */
+    if (qw.length >= 2 && !sujet.length && /^(est|sont)$/i.test(v) && QUEL.has(bas(qw[0])) && !clit.length) {
+      const q = joint(qw); const p = pron.charAt(0).toUpperCase() + pron.slice(1);
+      return `${bord}${tete.match(/^\s*/)[0]}${joint(prefixe)}${prefixe.length ? ' ' : ''}${debutPhrase ? p : pron} ${vf} ${q.charAt(0).toLowerCase() + q.slice(1)}${suite}`;
+    }
+    suite = suite.replace(new RegExp(`([${L}]+)-(?:t-)?${pron}(?=[\\s,])`, 'g'), '$1');
+    const suiteMots = joint(sujetFinal) + ' ' + joint([...clitF, vf]);
+    const ecq = (s) => (elide(s) ? "qu'" + s : 'que ' + s);
+    let debut;
+    if (qw.length) {
+      const dernier = bas(qw[qw.length - 1]);
+      /* « Que se passe-t-il ? » → « Qu'est-ce qui se passe ? » */
+      if (qw.length === 1 && (dernier === 'que' || dernier === "qu'") && pron === 'il' && !sujet.length && (clit.some((c) => /^s/i.test(c)) || /^(reste|restait|resterait|arrive|arrivait|arrivera|manque|manquait|finit|finissait)$/.test(vf) || (/^(est|était|sera)$/.test(vf) && /^\s*arrivé/.test(suite)))) debut = `${/^Q/.test(qw[0]) ? 'Q' : 'q'}u'est-ce qui ${joint([...clitF, vf])}`;
+      else if (qw.length === 1 && (dernier === 'que' || dernier === "qu'")) debut = `${/^Q/.test(qw[0]) ? 'Q' : 'q'}u'est-ce ${ecq(suiteMots)}`;
+      else debut = `${joint(qw)} est-ce ${ecq(suiteMots)}`;
+    } else debut = `${majuscule && debutPhrase ? 'E' : 'e'}st-ce ${ecq(suiteMots)}`;
+    return `${bord}${tete.match(/^\s*/)[0]}${joint(prefixe)}${prefixe.length ? ' ' : ''}${debut}${suite}`;
+  });
+}
+function sansInversionQ(q) {
+  try {
+    if (!q || /mm-trou|…\s/.test(q[3])) return q;
+    const c = q.slice(); c[3] = sansInversion(c[3]); if (c[7]) c[7] = sansInversion(c[7]); return c;
+  } catch (e) { return q; }
+}
+
 function questionSuivante(cat) {
   if (P.mode !== 'defi' && P.n >= P.total) { finPartie(); return; }
-  const q = tire(cat || (P.mode === 'matiere' ? P.cat : null));
+  const q = sansInversionQ(tire(cat || (P.mode === 'matiere' ? P.cat : null)));
   P.q = q; P.posees.push(q[0]);
   montre('jeu');
   const [id, c, niv, texte, bonne, fausses, , , fig] = q;
