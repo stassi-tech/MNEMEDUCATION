@@ -52,7 +52,7 @@ function versLeTableau() {
    v122 : la voix traduit en phrases les « + » et les « = » des formules (voir formulesEnMots).
    v121 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation,
    fiche du joueur, scores) ; le choix droitier / gaucher est aussi dans Mes paramètres techniques.*/
-const APP_VERSION = 'v149';
+const APP_VERSION = 'v150';
 
 const $ = (id) => document.getElementById(id);
 
@@ -7918,6 +7918,343 @@ const SAVANTS = [
   "cours": [
    3,
    4
+  ]
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Charles Perrault",
+  "dates": "1628 – 1703",
+  "domaine": "Les contes, l'imparfait",
+  "voix": "homme",
+  "retenir": "Il a écrit les Contes de ma mère l'Oye : le Petit Chaperon rouge, Cendrillon, le Chat botté… qui commencent par « Il était une fois », à l'imparfait.",
+  "id": "perrault",
+  "partie": "temps",
+  "apres": "ce-imp",
+  "titre": "Charles Perrault : « Il était une fois »",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Charles_Perrault_par_Lallemand_d%27apr%C3%A8s_Le_Brun_%E2%80%93_Ch%C3%A2teau_de_Versailles.jpg?width=1280",
+   "leg": "Charles Perrault, peint par Philippe Lallemand"
+  },
+  "texte": "Je m'appelle Charles Perrault. Je suis né à Paris en 1628. J'ai travaillé pour le roi Louis XIV et pour son ministre Colbert : je m'occupais des fêtes, des arts et des bâtiments du roi. J'ai aussi été élu à l'Académie française. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Charles_Perrault_par_Lallemand_d%27apr%C3%A8s_Le_Brun_%E2%80%93_Ch%C3%A2teau_de_Versailles.jpg?width=1280 | Mon portrait, par Philippe Lallemand | enchaîné 10] Quand j'étais déjà âgé, j'ai écrit des contes, pour les enfants et pour les grands. Ils ont été publiés en 1697 : on les appelle les Contes de ma mère l'Oye. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Little_Red_Riding_Hood_Gustav_Dor%C3%A9_illustration_for_Charles_Perrault_-_Il_libro_delle_fate%2C_Longanesi%2C_Milano%2C_1891.jpg?width=1280 | Le Petit Chaperon rouge et le loup, dessinés par Gustave Doré | enchaîné 10] Tu les connais sûrement : le Petit Chaperon rouge, Cendrillon, la Belle au bois dormant, le Petit Poucet, Barbe bleue. Écoute comment commence le Petit Chaperon rouge : « Il était une fois une petite fille de village, la plus jolie qu'on eût su voir. » [image: https://commons.wikimedia.org/wiki/Special:FilePath/Le_Chat_Bott%C3%A9_grav%C3%A9_par_St%C3%A9phane_Pannemaker_%281847-1930%29.jpg?width=1280 | Le Chat botté, d'après Gustave Doré | enchaîné 10] « Il était », c'est l'imparfait. Dans un conte, l'imparfait installe le décor et présente les personnages, avant que l'histoire commence vraiment. Je suis mort à Paris en 1703. Depuis, mes contes ont été racontés dans le monde entier. [retour | 5]",
+  "questions": [
+   {
+    "q": "Comment commencent les contes de Perrault ?",
+    "r": "par « Il était une fois »",
+    "f": [
+     "par « Demain, je partirai »",
+     "par « Hier soir, j'ai vu »"
+    ],
+    "e": "« <strong>Il était</strong> une fois » : c'est l'imparfait."
+   },
+   {
+    "q": "À quel temps est le verbe « il était » ?",
+    "r": "à l'imparfait",
+    "f": [
+     "au futur",
+     "au présent"
+    ],
+    "e": "« Il <strong>était</strong> » est à l'<strong>imparfait</strong>."
+   },
+   {
+    "q": "Quel conte est de Charles Perrault ?",
+    "r": "le Petit Chaperon rouge",
+    "f": [
+     "Blanche-Neige et les sept nains",
+     "le Vilain Petit Canard"
+    ],
+    "e": "Blanche-Neige est des frères Grimm, le Vilain Petit Canard d'Andersen."
+   },
+   {
+    "q": "Pour quel roi est-ce que Perrault a travaillé ?",
+    "r": "Louis XIV",
+    "f": [
+     "François Ier",
+     "Napoléon"
+    ],
+    "e": "Pour <strong>Louis XIV</strong> et son ministre Colbert."
+   },
+   {
+    "q": "À quoi sert l'imparfait au début d'un conte ?",
+    "r": "à installer le décor et présenter les personnages",
+    "f": [
+     "à dire ce qui va se passer demain",
+     "à donner un ordre aux personnages"
+    ],
+    "e": "L'imparfait installe le <strong>décor</strong>."
+   }
+  ],
+  "cours": [
+   1,
+   4
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Victor Hugo",
+  "dates": "1802 – 1885",
+  "domaine": "Les mots, tous égaux",
+  "voix": "homme",
+  "retenir": "Poète et romancier, auteur de Notre-Dame de Paris et des Misérables, il a voulu que tous les mots de la langue aient les mêmes droits en poésie.",
+  "id": "hugo",
+  "partie": "mots",
+  "apres": "cm-nat",
+  "titre": "Victor Hugo et l'égalité des mots",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Portrait_de_Victor_Hugo_par_Daniel_Saub%C3%A8s_d%27apr%C3%A8s_L%C3%A9on_Bonnat.jpg?width=1280",
+   "leg": "Victor Hugo, peint par Daniel Saubès d'après Léon Bonnat"
+  },
+  "texte": "Je m'appelle Victor Hugo. Je suis né à Besançon en 1802. Tout jeune, j'ai voulu être un grand écrivain. J'ai écrit des poèmes, des pièces de théâtre et de grands romans. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Hugo_-_Notre-Dame_de_Paris%2C_1844_p0514.png?width=1280 | Une gravure de mon roman Notre-Dame de Paris, dans une édition de 1844 | enchaîné 10] En 1831, j'ai publié Notre-Dame de Paris, l'histoire d'Esmeralda et de Quasimodo, le sonneur de cloches. Plus tard, j'ai écrit Les Misérables, l'histoire de Jean Valjean, de Cosette et de Gavroche. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Portrait_de_Victor_Hugo_par_Daniel_Saub%C3%A8s_d%27apr%C3%A8s_L%C3%A9on_Bonnat.jpg?width=1280 | Mon portrait, d'après le peintre Léon Bonnat | enchaîné 10] À mon époque, certains pensaient qu'il y avait des mots nobles, dignes de la poésie, et des mots vulgaires, qu'il fallait éviter. Moi, j'ai refusé cette différence. Dans un poème, j'ai écrit : « Je mis un bonnet rouge au vieux dictionnaire ». Le bonnet rouge, c'était celui des révolutionnaires : je voulais une révolution dans les mots. Pour moi, tous les mots ont les mêmes droits : les noms, les verbes, les adjectifs, les plus simples comme les plus rares. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Hauteville_House_-_Guernesey_001.jpg?width=1280 | Hauteville House, ma maison d'exil sur l'île de Guernesey | enchaîné 10] Je me suis aussi battu pour la liberté. Quand Napoléon III a pris le pouvoir par la force, je me suis opposé à lui, et j'ai vécu presque vingt ans en exil, sur les îles de Jersey puis de Guernesey. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Panth%C3%A9on_Victor_Hugo.JPG?width=1280 | Mon tombeau, au Panthéon | enchaîné 10] Je suis mort à Paris en 1885. Des centaines de milliers de personnes ont suivi mon cercueil jusqu'au Panthéon. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quel roman est-ce que Victor Hugo a écrit ?",
+    "r": "Les Misérables",
+    "f": [
+     "Le Petit Prince",
+     "Vingt mille lieues sous les mers"
+    ],
+    "e": "<strong>Les Misérables</strong>, et aussi Notre-Dame de Paris."
+   },
+   {
+    "q": "Que pensait Victor Hugo des mots de la langue ?",
+    "r": "que tous les mots ont les mêmes droits, les simples comme les rares",
+    "f": [
+     "que seuls les mots nobles et rares méritent d'entrer dans un poème",
+     "qu'il fallait supprimer les adjectifs pour écrire de beaux poèmes"
+    ],
+    "e": "« Je mis un bonnet rouge au <strong>vieux dictionnaire</strong>. »"
+   },
+   {
+    "q": "Pourquoi est-ce que Hugo parle d'un « bonnet rouge » ?",
+    "r": "parce que c'était le bonnet des révolutionnaires : il voulait une révolution dans les mots",
+    "f": [
+     "parce qu'il portait toujours un bonnet rouge pour écrire ses poèmes",
+     "parce que son dictionnaire avait une couverture toute rouge"
+    ],
+    "e": "Le <strong>bonnet rouge</strong> était le symbole de la Révolution."
+   },
+   {
+    "q": "Où est-ce que Victor Hugo a vécu en exil ?",
+    "r": "sur l'île de Guernesey",
+    "f": [
+     "en Amérique, à New York",
+     "en Italie, à Rome"
+    ],
+    "e": "À <strong>Guernesey</strong>, près de vingt ans."
+   },
+   {
+    "q": "Où reposent les cendres de Victor Hugo ?",
+    "r": "au Panthéon",
+    "f": [
+     "à Versailles",
+     "à Notre-Dame de Paris"
+    ],
+    "e": "Au <strong>Panthéon</strong>, depuis 1885."
+   }
+  ],
+  "cours": [
+   1
+  ]
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Jules Verne",
+  "dates": "1828 – 1905",
+  "domaine": "Le récit au passé",
+  "voix": "homme",
+  "retenir": "Auteur des Voyages extraordinaires (Vingt mille lieues sous les mers, Le Tour du monde en quatre-vingts jours), il racontait ses aventures au passé simple et à l'imparfait.",
+  "id": "verne",
+  "partie": "temps",
+  "apres": "c65-plans",
+  "titre": "Jules Verne et les Voyages extraordinaires",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens_Maison_Jules_Verne_1.jpg?width=1280",
+   "leg": "La maison de Jules Verne, à Amiens, avec sa tour"
+  },
+  "texte": "Je m'appelle Jules Verne. Je suis né à Nantes en 1828, sur l'île Feydeau, entourée par la Loire. Enfant, je regardais les grands voiliers partir vers les pays lointains, et je rêvais de voyages. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Feydeau_Nantes_3.JPG?width=1280 | L'île Feydeau, à Nantes, où je suis né | enchaîné 10] Mon père voulait que je sois avocat, mais j'ai choisi d'écrire. Avec mon éditeur, Pierre-Jules Hetzel, j'ai imaginé une grande série de romans : les Voyages extraordinaires. J'y mêlais l'aventure et les découvertes de la science. [image: https://commons.wikimedia.org/wiki/Special:FilePath/%27Twenty_Thousand_Leagues_Under_the_Sea%27_by_Neuville_and_Riou_027.jpg?width=1280 | Le capitaine Nemo à bord du Nautilus, gravure d'Alphonse de Neuville | enchaîné 10] Dans Vingt mille lieues sous les mers, le capitaine Nemo parcourt les océans à bord d'un sous-marin, le Nautilus. Dans Le Tour du monde en quatre-vingts jours, Phileas Fogg parie qu'il fera le tour de la Terre en quatre-vingts jours. [image: https://commons.wikimedia.org/wiki/Special:FilePath/%27Twenty_Thousand_Leagues_Under_the_Sea%27_by_Neuville_and_Riou_093.jpg?width=1280 | Une illustration de Vingt mille lieues sous les mers | enchaîné 10] Comme tous les romanciers de mon temps, j'ai raconté mes histoires au passé. Les actions principales, celles qui font avancer l'histoire, sont au passé simple : le sous-marin plongea, Nemo ouvrit la porte. Le décor et les descriptions sont à l'imparfait : la mer était calme, des poissons nageaient autour de nous. C'est le premier plan et l'arrière-plan du récit. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Amiens_Maison_Jules_Verne_1.jpg?width=1280 | Ma maison d'Amiens, avec sa tour | enchaîné 10] J'ai vécu longtemps à Amiens, où j'ai été conseiller municipal. Je suis mort dans cette ville, en 1905. Mes romans sont aujourd'hui parmi les livres français les plus traduits au monde. [retour | 5]",
+  "questions": [
+   {
+    "q": "Comment s'appelle le sous-marin du capitaine Nemo ?",
+    "r": "le Nautilus",
+    "f": [
+     "le Titanic",
+     "le Calypso"
+    ],
+    "e": "Le <strong>Nautilus</strong>, dans Vingt mille lieues sous les mers."
+   },
+   {
+    "q": "Dans le récit au passé, à quel temps sont les actions principales ?",
+    "r": "au passé simple",
+    "f": [
+     "au futur simple",
+     "au présent de l'impératif"
+    ],
+    "e": "Le <strong>passé simple</strong> fait avancer l'histoire : c'est le premier plan."
+   },
+   {
+    "q": "Dans le récit au passé, à quel temps sont le décor et les descriptions ?",
+    "r": "à l'imparfait",
+    "f": [
+     "au passé simple",
+     "au futur antérieur"
+    ],
+    "e": "L'<strong>imparfait</strong> peint l'arrière-plan."
+   },
+   {
+    "q": "Quel pari fait Phileas Fogg ?",
+    "r": "faire le tour de la Terre en quatre-vingts jours",
+    "f": [
+     "aller sur la Lune en quatre-vingts jours",
+     "traverser l'océan à la nage en quatre-vingts jours"
+    ],
+    "e": "<strong>Le Tour du monde en quatre-vingts jours</strong>."
+   },
+   {
+    "q": "Dans quelle ville est né Jules Verne ?",
+    "r": "à Nantes",
+    "f": [
+     "à Paris",
+     "à Marseille"
+    ],
+    "e": "À <strong>Nantes</strong>, sur l'île Feydeau."
+   }
+  ],
+  "cours": [
+   1,
+   2
+  ]
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Molière",
+  "dates": "1622 – 1673",
+  "domaine": "Les phrases du théâtre",
+  "voix": "homme",
+  "retenir": "Le plus célèbre auteur de comédies françaises ; dans ses dialogues, toutes les sortes de phrases (déclaratives, interrogatives, exclamatives, injonctives) font vivre les personnages.",
+  "id": "moliere",
+  "partie": "phrase",
+  "apres": "c65-typfor",
+  "titre": "Molière et les phrases du théâtre",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Moli%C3%A8re_Mignard_Chantilly.jpg?width=1280",
+   "leg": "Molière, peint par Pierre Mignard"
+  },
+  "texte": "Je m'appelle Jean-Baptiste Poquelin, mais tout le monde me connaît sous le nom de Molière. Je suis né à Paris en 1622. Mon père était tapissier du roi, et il voulait que je prenne sa suite. Mais moi, j'aimais le théâtre. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Moli%C3%A8re_Mignard_Chantilly.jpg?width=1280 | Mon portrait, par Pierre Mignard | enchaîné 10] Avec une troupe de comédiens, j'ai parcouru les routes de France pendant treize ans. Puis je suis revenu à Paris, et le roi Louis XIV m'a protégé. J'ai écrit et joué des comédies : L'Avare, Le Bourgeois gentilhomme, Le Malade imaginaire. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Illustration_pour_Le_Malade_imaginaire_-_dessin_-_Maxime_Dethomas_-_btv1b53267356x_%281_of_2%29.jpg?width=1280 | Un personnage du Malade imaginaire, dessiné par Maxime Dethomas | enchaîné 10] Au théâtre, il n'y a pas de narrateur : tout passe par les paroles des personnages. Ils se posent des questions, s'étonnent, se donnent des ordres, racontent. On y trouve toutes les sortes de phrases : déclaratives, interrogatives, exclamatives et injonctives. Dans Le Bourgeois gentilhomme, monsieur Jourdain découvre, émerveillé, qu'il fait de la prose sans le savoir. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Le_fauteuil_du_Malade_Imaginaire_dans_lequel_Moli%C3%A8re_serait_mort%2C_Paris_Mus%C3%A9es_20231013094616.jpg?width=1280 | Le fauteuil où je jouais Le Malade imaginaire | enchaîné 10] En 1673, je jouais Le Malade imaginaire. Pendant la quatrième représentation, j'ai été pris d'un malaise sur scène. Je suis mort quelques heures plus tard, chez moi. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Com%C3%A9die-Fran%C3%A7aise_fa%C3%A7ade.jpg?width=1280 | La Comédie-Française, à Paris | enchaîné 10] Sept ans après ma mort, ma troupe a formé la Comédie-Française, qu'on appelle encore « la maison de Molière ». Et l'on dit aujourd'hui que le français est « la langue de Molière ». [retour | 5]",
+  "questions": [
+   {
+    "q": "Quel était le vrai nom de Molière ?",
+    "r": "Jean-Baptiste Poquelin",
+    "f": [
+     "François-Marie Arouet",
+     "Jean de La Fontaine"
+    ],
+    "e": "<strong>Jean-Baptiste Poquelin</strong>."
+   },
+   {
+    "q": "Pourquoi est-ce qu'on trouve toutes les sortes de phrases au théâtre ?",
+    "r": "parce que tout passe par les paroles des personnages, qui questionnent, s'étonnent et ordonnent",
+    "f": [
+     "parce qu'un narrateur raconte toute l'histoire, du début à la fin",
+     "parce que les acteurs lisent seulement des descriptions de paysages"
+    ],
+    "e": "Le théâtre est fait de <strong>dialogues</strong>."
+   },
+   {
+    "q": "Que découvre monsieur Jourdain dans Le Bourgeois gentilhomme ?",
+    "r": "qu'il fait de la prose sans le savoir",
+    "f": [
+     "qu'il sait parler toutes les langues du monde",
+     "qu'il est le fils caché du roi"
+    ],
+    "e": "Il fait de la <strong>prose</strong> depuis toujours !"
+   },
+   {
+    "q": "Comment est-ce qu'on surnomme la Comédie-Française ?",
+    "r": "la maison de Molière",
+    "f": [
+     "la maison de Victor Hugo",
+     "le palais du roi"
+    ],
+    "e": "« La <strong>maison de Molière</strong> »."
+   },
+   {
+    "q": "Quelle pièce est-ce que Molière jouait quand il a été pris de malaise sur scène ?",
+    "r": "Le Malade imaginaire",
+    "f": [
+     "L'Avare",
+     "Le Bourgeois gentilhomme"
+    ],
+    "e": "<strong>Le Malade imaginaire</strong>, en 1673."
+   }
+  ],
+  "cours": [
+   1
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "François Rabelais",
+  "dates": "Mort en 1553",
+  "domaine": "Les mots inventés",
+  "voix": "homme",
+  "retenir": "Médecin et écrivain de la Renaissance, auteur de Pantagruel et Gargantua, il a inventé des centaines de mots ; ses géants ont donné « pantagruélique » et « gargantuesque ».",
+  "id": "rabelais",
+  "partie": "mots",
+  "apres": "c43-conno",
+  "titre": "Rabelais, le géant des mots",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Francois_Rabelais_-_Portrait.jpg?width=1280",
+   "leg": "Portrait de François Rabelais"
+  },
+  "texte": "Je m'appelle François Rabelais. Je suis né à la fin du quinzième siècle, près de Chinon, en Touraine, dans une maison de campagne qu'on appelle La Devinière. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Chinon_-_Ch%C3%A2teau_-_06.jpg?width=1280 | Le château de Chinon, près de mon village natal | enchaîné 10] J'ai d'abord été moine. J'ai appris le latin, le grec, l'hébreu : j'étais un humaniste, curieux de tout. Puis je suis devenu médecin, à Montpellier et à Lyon. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Francois_Rabelais_-_Portrait.jpg?width=1280 | Mon portrait | enchaîné 10] À Lyon, en 1532, j'ai publié Pantagruel, l'histoire d'un géant, puis, deux ans plus tard, Gargantua, l'histoire de son père. Mes livres sont pleins de rire, de banquets énormes et de batailles comiques. J'ai écrit dans mon avis au lecteur que « rire est le propre de l'homme ». [image: https://commons.wikimedia.org/wiki/Special:FilePath/Gustave_Dor%C3%A9_-_Gargantua.jpg?width=1280 | Gargantua, dessiné par Gustave Doré | enchaîné 10] J'adorais les mots. J'en ai inventé des centaines, en les fabriquant avec le latin et le grec, ou en les déformant pour faire rire. Certains sont restés dans la langue. Mes géants eux-mêmes ont donné des adjectifs : un repas pantagruélique, un appétit gargantuesque. Ce sont des mots pour dire « énorme », mais avec une couleur joyeuse, pleine de bonne humeur. [image: https://commons.wikimedia.org/wiki/Special:FilePath/L%27enfance_de_Gargantua%2C_par_Gustave_Dor%C3%A9%2C.JPG?width=1280 | L'enfance de Gargantua, peinte par Gustave Doré | enchaîné 10] Mes livres se moquaient des savants prétentieux et de certains religieux : ils ont été condamnés par la Sorbonne. Je suis mort à Paris en 1553. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quels géants sont les héros de Rabelais ?",
+    "r": "Pantagruel et Gargantua",
+    "f": [
+     "Gulliver et Robinson",
+     "Quasimodo et Esmeralda"
+    ],
+    "e": "<strong>Pantagruel</strong> et son père <strong>Gargantua</strong>."
+   },
+   {
+    "q": "Que veut dire un repas « pantagruélique » ?",
+    "r": "un repas énorme, joyeux et abondant",
+    "f": [
+     "un repas très léger, pris en silence",
+     "un repas servi seulement aux enfants"
+    ],
+    "e": "Un adjectif tiré du nom du géant <strong>Pantagruel</strong>."
+   },
+   {
+    "q": "Comment est-ce que Rabelais fabriquait ses mots nouveaux ?",
+    "r": "avec le latin et le grec, ou en déformant des mots pour faire rire",
+    "f": [
+     "en empruntant tous ses mots à l'anglais",
+     "en tirant des lettres au hasard dans un chapeau"
+    ],
+    "e": "Il a inventé des <strong>centaines</strong> de mots."
+   },
+   {
+    "q": "Quel était le métier de Rabelais, en plus d'écrivain ?",
+    "r": "médecin",
+    "f": [
+     "imprimeur",
+     "soldat"
+    ],
+    "e": "Il a été <strong>médecin</strong>, à Montpellier et à Lyon."
+   },
+   {
+    "q": "Selon Rabelais, qu'est-ce qui est « le propre de l'homme » ?",
+    "r": "le rire",
+    "f": [
+     "la colère",
+     "le silence"
+    ],
+    "e": "« <strong>Rire</strong> est le propre de l'homme. »"
+   }
+  ],
+  "cours": [
+   1
   ]
  }
 ];
