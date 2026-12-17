@@ -4,7 +4,7 @@
    pour un niveau ou plusieurs (super quiz cumulatif). Trois jeux : le grand défi (la roue et les six parts),
    la partie rapide, une seule matière.
    v2 (16 déc. 2026, demande de Stéphane) :
-   - exactement 4 000 questions, chacune avec un identifiant fixe ;
+   - exactement 5 000 questions (4 000 avant la v5), chacune avec un identifiant fixe ;
    - le joueur choisit son nombre de questions (de 10 à 100) ;
    - LE BILAN DANS LE COMPTE : chaque question bien réussie un jour se coche ; les questions ratées et jamais
      réussies depuis restent « à revoir ». Le joueur voit ainsi ce qu'il sait et ce qu'il ne sait pas encore :
@@ -16,11 +16,13 @@
    v3 (16 déc. 2026) : si Firebase refuse d'écrire dans users/{compte}/superquiz (règle de sécurité pas encore ajoutée),
    le bilan est rangé dans la partie du compte déjà autorisée de MNEMOHISTOGEO (document « superquiz-progres ») ;
    à la lecture, on réunit les deux endroits. Le message d'erreur dit maintenant la cause exacte.
+   v5 (17 déc. 2026) : 5 000 questions (demande de Stéphane) : les 4 000 d'avant sont toutes gardées (même identifiant, le bilan ne bouge pas),
+   et 1 000 nouvelles s'ajoutent, surtout en histoire et dans les exercices enrichis de MNEMOHISTOGEO v24.
    v4 (16 déc. 2026) : 267 questions de géographie en plus (la géographie passe d'environ 80 à 150 questions par niveau) ;
    le total reste de 4 000 : on a retiré autant de questions fabriquées en français et en sciences.
    Une question : [identifiant, catégorie, niveau, question, bonne réponse, [mauvaises réponses], explication, voix, figure]
    ============================================================ */
-const APP_VERSION = 'v4';
+const APP_VERSION = 'v5';
 const $ = (id) => document.getElementById(id);
 const CATS = {
   fr: { nom: 'Français', court: 'Français', coul: '#9a5b2a' },
@@ -56,7 +58,7 @@ if (!Array.isArray(reglages.niveaux) || !reglages.niveaux.length) reglages.nivea
 const charges = {};   /* une promesse par niveau : un fichier n'est jamais chargé deux fois, même si on le demande deux fois de suite */
 function chargeNiveaux(L) {
   return Promise.all(L.map((n) => charges[n] || (charges[n] = new Promise((ok, ko) => {
-    const s = document.createElement('script'); s.src = `questions-${n}.js?v=4`;
+    const s = document.createElement('script'); s.src = `questions-${n}.js?v=5`;
     s.onload = ok; s.onerror = () => { delete charges[n]; ko(); }; document.head.appendChild(s);
   }))));
 }

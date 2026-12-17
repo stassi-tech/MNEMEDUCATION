@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v8",
- "maj": "2026-12-16T08:19:00.204Z",
+ "maj": "2026-12-17T08:57:06.813Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -533,6 +533,12 @@
     "Venise"
    ],
    "docOu": "c"
+  },
+  "q18mq50x": {
+   "doc": [
+    "Shanghai skyline waterfront pudong 5166168 69 70.jpg",
+    ""
+   ]
   }
  },
  "ajouts": []

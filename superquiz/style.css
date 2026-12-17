@@ -1,4 +1,4 @@
-/* SUPER QUIZ v4 — feuille de style (inchangée depuis v2) (v2 : compte, choix des questions, bilan). Les couleurs des six matières sont celles d'un jeu de société de culture générale :
+/* SUPER QUIZ v5 — feuille de style (inchangée depuis v2) (v2 : compte, choix des questions, bilan). Les couleurs des six matières sont celles d'un jeu de société de culture générale :
    français marron, mathématiques orange, sciences vert, histoire jaune, géographie bleu, culture et arts rose.
    Les questions s'écrivent à la craie sur l'ardoise, comme dans les applications Mneméducation. */
 :root { --ink:#24313f; --muted:#65707d; --paper:#fffdf9; --canvas:#f1eee7; --accent:#9c7a4a; --accent-dark:#7a5c35; --border:#ded8cc;

@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v22';
+const APP_VERSION = 'v24';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -1057,6 +1057,7 @@ const CE_TRACES = [
   { q: 'Ce document est une page d\'un livre écrit à la main au Moyen Âge. Quel genre de trace est-ce ?', r: 'un écrit', f: ['une ruine', 'un ossement'], e: 'C\'est un <strong>écrit</strong> : une enluminure des <em>Très Riches Heures du duc de Berry</em> (XVe siècle), qui montre des paysans au travail.', doc: ['Les Très Riches Heures du duc de Berry mars.jpg', 'Le mois de mars, Très Riches Heures du duc de Berry, XVe siècle'], n: 1 },
   { q: 'Ces pierres levées de Carnac (Bretagne) datent de la Préhistoire. Quel genre de trace est-ce ?', r: 'un monument', f: ['un écrit', 'un témoignage'], e: 'Les menhirs de Carnac sont des <strong>monuments</strong> dressés par les hommes du Néolithique, il y a plus de 6 000 ans.', doc: ['Carnac Alignements du Menec.jpg', 'Les alignements du Ménec, à Carnac'], n: 1 },
   { q: 'Pour savoir quand une photographie a été prise, l\'historien regarde…', r: 'les vêtements, les objets, ce qui est écrit au dos', f: ['la couleur du ciel seulement', 'rien : c\'est impossible'], e: 'Les vêtements, les voitures, les objets, une date au dos : ce sont des <strong>indices</strong> pour dater un document.', n: 1 },
+  { q: 'Un musée sert à…', r: 'conserver et montrer des objets du passé', f: ['vendre des jouets', 'construire des maisons'], e: 'Au <strong>musée</strong>, on voit des traces du passé.' },   /* v24 */
 ];
 const CE_PREHIST = [
   { q: 'Au <strong>Paléolithique</strong>, les hommes vivaient…', r: 'de la chasse, de la pêche et de la cueillette', f: ['de l\'agriculture et de l\'élevage', 'dans des villes'], e: 'Au Paléolithique, les hommes sont des <strong>chasseurs-cueilleurs</strong> : ils trouvent leur nourriture dans la nature.' },
@@ -1070,6 +1071,7 @@ const CE_PREHIST = [
   { q: 'Quelle grande invention, vers 3000 av. J.-C., fait passer de la Préhistoire à l\'Antiquité ?', r: 'l\'écriture', f: ['l\'agriculture', 'le feu'], e: 'L\'<strong>écriture</strong> naît vers 3000 av. J.-C., en Mésopotamie et en Égypte.', n: 1 },
   { q: 'Lascaux et Chauvet sont…', r: 'des grottes ornées de la Préhistoire', f: ['des châteaux forts', 'des villes romaines'], e: 'Lascaux (Dordogne) et Chauvet (Ardèche) sont des <strong>grottes ornées</strong> : leurs parois sont couvertes de peintures d\'animaux.', n: 1 },
   { q: 'Les menhirs et les dolmens ont été dressés…', r: 'au Néolithique', f: ['au Moyen Âge', 'par les Romains'], e: 'Les grandes pierres levées (<strong>menhirs</strong>) et les tombes en pierre (<strong>dolmens</strong>) datent du <strong>Néolithique</strong>.', doc: ['Menhirs de Carnac (1).jpg', 'Les menhirs de Carnac'], n: 1 },
+  { q: 'Pour faire du feu, les hommes de la Préhistoire…', r: 'frappaient des pierres ou frottaient deux morceaux de bois', f: ['utilisaient des allumettes', 'attendaient l\'orage tous les soirs'], e: 'Ils ont appris à faire jaillir des étincelles.' },   /* v24 */
 ];
 const CE_ROME = [
   { q: 'En <strong>52 av. J.-C.</strong>, à Alésia, le chef gaulois Vercingétorix…', r: 'est vaincu par Jules César', f: ['bat les Romains', 'devient empereur de Rome'], e: 'Assiégé à <strong>Alésia</strong>, <strong>Vercingétorix</strong> se rend à <strong>Jules César</strong> en 52 av. J.-C. La Gaule devient romaine.', doc: ['Lionel Royer - Vercingetorix Throwing down His Weapons at the feet of Julius Caesar.jpg', 'Vercingétorix jette ses armes aux pieds de César, peint par Lionel Royer en 1899'] },
@@ -1083,6 +1085,7 @@ const CE_ROME = [
   { q: 'On appelle <strong>gallo-romains</strong>…', r: 'les habitants de la Gaule devenue romaine', f: ['les soldats de César', 'les rois du Moyen Âge'], e: 'Les <strong>Gallo-Romains</strong> mêlent les coutumes gauloises et romaines : la langue latine, les villes, les routes, les dieux.', n: 1 },
   { q: 'Au début du IIe siècle, l\'Empire romain…', r: 'est à son plus grand', f: ['n\'existe pas encore', 'a déjà disparu'], e: 'Vers l\'an 100 à 117, l\'Empire romain atteint sa <strong>plus grande étendue</strong>, de l\'Angleterre à l\'Égypte.', n: 1 },
   { q: 'Dans la société romaine, qui n\'était pas libre et appartenait à un maître ?', r: 'l\'esclave', f: ['le citoyen', 'le sénateur'], e: 'La société romaine est très inégale : les <strong>esclaves</strong> appartiennent à leur maître et travaillent pour lui.', n: 1 },
+  { q: 'Quelle langue parlaient les Romains ?', r: 'le latin', f: ['le grec', 'le français'], e: 'Le français vient en grande partie du <strong>latin</strong>.' },   /* v24 */
 ];
 const CE_ROYAUME = [
   { q: 'En <strong>987</strong>, qui est élu roi de France ?', r: 'Hugues Capet', f: ['Louis XIV', 'Charlemagne'], e: 'En <strong>987</strong>, <strong>Hugues Capet</strong> est élu roi. Ses descendants, les <strong>Capétiens</strong>, régneront pendant des siècles.', doc: ['Sacre Hugues Capet 1.jpg', 'Le sacre d\'Hugues Capet, enluminure'] },
@@ -1095,6 +1098,8 @@ const CE_ROYAUME = [
   { q: 'Pour payer ses soldats, le roi crée…', r: 'des impôts', f: ['des thermes', 'des grottes'], e: 'Le roi lève des <strong>impôts</strong>, frappe sa <strong>monnaie</strong>, rend la justice : c\'est ainsi qu\'il affirme son autorité.', n: 1 },
   { q: 'Le <strong>royaume</strong>, c\'est…', r: 'le territoire gouverné par un roi', f: ['la maison du roi', 'une armée'], e: 'Le <strong>royaume</strong> est le territoire sur lequel règne le roi. La <strong>monarchie</strong> est le gouvernement d\'un roi.' },
   { q: 'Qui est Jeanne d\'Arc ?', r: 'une jeune paysanne qui aida Charles VII contre les Anglais', f: ['une reine d\'Angleterre', 'une savante'], e: '<strong>Jeanne d\'Arc</strong> délivre Orléans en 1429 et fait sacrer Charles VII à Reims. Capturée, elle est brûlée à Rouen en 1431.', doc: ['Jeanne d Arc(1412-1431) Miniaturmalerei 15 Jahrhundert.jpg', 'Jeanne d\'Arc, miniature du XVe siècle'], n: 1 },
+  { q: 'Selon la tradition, Saint Louis rendait la justice…', r: 'sous un chêne, à Vincennes', f: ['au sommet de la tour Eiffel', 'dans une église de Rome'], e: 'Il était réputé juste et pieux.' },   /* v24 */
+  { q: 'Jeanne d\'Arc meurt brûlée à Rouen en…', r: '1431', f: ['1066', '1789'], e: 'Elle avait aidé Charles VII pendant la guerre de Cent Ans.' },   /* v24 */
 ];
 const CE_REPERES = [
   [-3000000, 'les premiers humains', 'il y a 3 millions d\'années'], [-10000, 'la naissance de l\'agriculture', 'vers 10 000 av. J.-C.'], [-3200, 'Ötzi vit dans les Alpes', 'vers 3200 av. J.-C.'],
@@ -1175,6 +1180,11 @@ const CE_LOGER = [
   { q: 'Pourquoi a-t-on construit beaucoup de grands ensembles après la Seconde Guerre mondiale ?', r: 'pour loger vite de nombreuses familles', f: ['pour attirer les touristes', 'pour faire des champs'], e: 'Après la guerre, il manquait des logements : on a construit vite et beaucoup, en hauteur.', n: 1 },
   { q: 'Où trouve-t-on le plus souvent les lotissements pavillonnaires ?', r: 'à la périphérie des villes et autour des villages', f: ['au centre de Paris', 'au sommet des montagnes'], e: 'Les lotissements s\'étendent à la <strong>périphérie</strong> : là où il y a de la place pour des maisons avec jardin.', n: 1 },
   { q: 'Les quartiers récents ont souvent…', r: 'des immeubles neufs, des pistes cyclables, des espaces verts', f: ['des remparts', 'des châteaux forts'], e: 'Les <strong>quartiers récents</strong> mêlent logements neufs, commerces, transports et nature.', n: 1 },
+  { q: 'Un village, c\'est…', r: 'un petit groupe d\'habitations à la campagne', f: ['une très grande ville', 'un quartier d\'immeubles'], e: 'Le <strong>village</strong> est plus grand qu\'un hameau.' },   /* v24 */
+  { q: 'Une ville, c\'est…', r: 'un lieu où vivent beaucoup d\'habitants, avec des magasins et des services', f: ['un champ cultivé', 'une forêt'], e: 'En <strong>ville</strong>, les maisons sont serrées.' },   /* v24 */
+  { q: 'La banlieue, ce sont…', r: 'les communes autour d\'une grande ville', f: ['les fermes isolées', 'les îles'], e: 'La <strong>banlieue</strong> entoure la ville-centre.' },   /* v24 */
+  { q: 'Un immeuble, c\'est…', r: 'un grand bâtiment avec plusieurs appartements', f: ['une maison avec jardin', 'une tente'], e: 'Plusieurs familles y vivent les unes au-dessus des autres.' },   /* v24 */
+  { q: 'Un quartier, c\'est…', r: 'une partie d\'une ville', f: ['un pays', 'une montagne'], e: 'Une ville a plusieurs <strong>quartiers</strong>.' },   /* v24 */
 ];
 const CE_TRAVAILLER = [
   { q: 'Des usines, des cheminées, des entrepôts : c\'est un paysage…', r: 'industriel', f: ['agricole', 'touristique'], e: 'Un paysage <strong>industriel</strong> est fait d\'<strong>usines</strong> où l\'on fabrique des objets.' },
@@ -1185,6 +1195,10 @@ const CE_TRAVAILLER = [
   { q: 'Le bâtiment où l\'on fabrique des voitures, des avions ou des yaourts s\'appelle…', r: 'une usine', f: ['une ferme', 'une école'], e: 'Dans une <strong>usine</strong>, des ouvriers et des machines fabriquent des produits.', doc: ['Chaine Citroen typea.jpg', 'La chaîne de montage des voitures Citroën, en 1919'], n: 1 },
   { q: 'Le travail de l\'agriculteur est un travail…', r: 'agricole', f: ['industriel', 'touristique'], e: 'L\'agriculteur cultive la terre et élève des animaux : c\'est une activité <strong>agricole</strong>.', n: 1 },
   { q: 'Plages, hôtels, campings, promenades au bord de la mer : c\'est…', r: 'une station touristique littorale', f: ['un quartier d\'affaires', 'une usine'], e: 'Une <strong>station littorale</strong> (au bord de la mer) accueille les vacanciers en été.', n: 1 },
+  { q: 'Un port de commerce est un lieu où…', r: 'les bateaux chargent et déchargent des marchandises', f: ['les avions atterrissent', 'on cultive le blé'], e: 'Le <strong>port</strong> est au bord de la mer ou d\'un fleuve.' },   /* v24 */
+  { q: 'Une école, un hôpital, une boulangerie : ce sont…', r: 'des services', f: ['des usines', 'des fermes'], e: 'Ils rendent <strong>service</strong> aux habitants.' },   /* v24 */
+  { q: 'Le pêcheur travaille…', r: 'en mer ou sur un lac', f: ['dans une mine', 'dans un bureau'], e: 'Il part sur son bateau.' },   /* v24 */
+  { q: 'Une zone d\'activités, à l\'entrée d\'une ville, regroupe…', r: 'des entreprises, des entrepôts et des magasins', f: ['des champs de blé', 'des maisons de vacances'], e: 'On y travaille et on y fait ses courses.' },   /* v24 */
 ];
 const CE_CARTES_IDS = {
   continents: ['monde|continent:Afrique', 'monde|continent:Europe', 'monde|continent:Asie', 'monde|continent:Amérique du Nord', 'monde|continent:Amérique du Sud', 'monde|continent:Océanie', 'monde|continent:Antarctique'],
@@ -1230,6 +1244,7 @@ const CM_MOYENAGE = [
   { q: 'Notre-Dame de Paris est une cathédrale de style…', r: 'gothique', f: ['roman', 'romain'], e: 'L\'<strong>art gothique</strong> (à partir du XIIe siècle) élève des cathédrales très hautes, avec de grands vitraux et des arcs-boutants. L\'<strong>art roman</strong>, plus ancien, a des murs épais et des voûtes en plein cintre.', n: 1 },
   { q: 'Quel bâtiment montre cette image : un donjon, des tours, des remparts ?', r: 'un château fort', f: ['une abbaye', 'un temple romain'], e: 'Le <strong>château fort</strong> est la demeure fortifiée du seigneur. Ici, le château comtal de Carcassonne.', doc: ['Ciudadela, Carcasona, Francia, 2023-01-07, DD 216-218 HDR.jpg', 'La cité fortifiée de Carcassonne aujourd\'hui'] },
   { q: 'Au Moyen Âge, les habitants des villes s\'appellent…', r: 'les bourgeois', f: ['les serfs', 'les moines'], e: 'Les <strong>bourgeois</strong> (habitants des bourgs, des villes) sont marchands ou artisans.', n: 1 },
+  { q: 'Au Moyen Âge, les moines recopiaient les livres à la main dans…', r: 'le scriptorium', f: ['le donjon', 'le forum'], e: 'Le <strong>scriptorium</strong> est la salle d\'écriture de l\'abbaye.' },   /* v24 */
 ];
 const CM_MONARCHIE = [
   { q: 'Quel roi règne de 1515 à 1547 et invite Léonard de Vinci en France ?', r: 'François Ier', f: ['Henri IV', 'Louis XIV'], e: '<strong>François Ier</strong>, roi de la Renaissance, est un <strong>mécène</strong> : il protège les artistes, comme Léonard de Vinci (en France de 1516 à 1519).', doc: ['François Ier Louvre.jpg', 'Portrait de François Ier, par Jean Clouet'] },
@@ -1241,6 +1256,9 @@ const CM_MONARCHIE = [
   { q: 'Ce portrait montre Louis XIV en costume du sacre. Que veut montrer le peintre ?', r: 'la puissance et la majesté du roi', f: ['la pauvreté du roi', 'un roi en guerre'], e: 'Manteau fleurdelisé, couronne, épée, sceptre : Rigaud peint un roi <strong>tout-puissant</strong>, le « Roi-Soleil ».', doc: ['Louis XIV of France in armour (by Hyacinthe Rigaud).jpg', 'Louis XIV, par Hyacinthe Rigaud'], n: 1 },
   { q: 'Sous l\'Ancien Régime, la société est divisée en trois <strong>ordres</strong> : le clergé, la noblesse et…', r: 'le tiers état', f: ['les rois', 'les esclaves'], e: 'Trois ordres : le <strong>clergé</strong> (ceux qui prient), la <strong>noblesse</strong> (ceux qui combattent), le <strong>tiers état</strong> (tous les autres : paysans, artisans, bourgeois).' },
   { q: 'Dans la société d\'ordres, qui paie la plus grande partie des impôts ?', r: 'le tiers état', f: ['la noblesse', 'le clergé'], e: 'Le clergé et la noblesse ont des <strong>privilèges</strong> : ils paient peu ou pas d\'impôts. Le <strong>tiers état</strong> paie presque tout.', n: 1 },
+  { q: 'En 1539, François Ier impose le français dans les actes officiels par…', r: 'l\'ordonnance de Villers-Cotterêts', f: ['l\'édit de Nantes', 'le Code noir'], e: 'Le français remplace le latin dans les actes de justice.' },   /* v24 */
+  { q: 'Henri IV meurt assassiné en…', r: '1610', f: ['1515', '1789'], e: 'Il est tué par Ravaillac à Paris.' },   /* v24 */
+  { q: 'Louis XIV est surnommé…', r: 'le Roi-Soleil', f: ['le Bien-Aimé', 'le Hardi'], e: 'Le soleil était son emblème.' },   /* v24 */
 ];
 const CM_EXPLORATIONS = [
   { q: 'En <strong>1492</strong>, Christophe Colomb…', r: 'atteint l\'Amérique', f: ['fait le tour du monde', 'découvre l\'Australie'], e: 'Parti pour atteindre l\'Asie par l\'ouest, <strong>Christophe Colomb</strong> arrive aux Antilles en <strong>1492</strong>.' },
@@ -1252,6 +1270,9 @@ const CM_EXPLORATIONS = [
   { q: 'Cette gravure montre la récolte de la canne à sucre aux Antilles. Qui fait ce travail ?', r: 'des esclaves africains', f: ['des nobles français', 'des touristes'], e: 'Dans les <strong>plantations</strong> des colonies, le travail est fait par des <strong>esclaves</strong>, dans des conditions terribles.', doc: ['Récolte de la canne à sucre aux Antilles.jpg', 'La récolte de la canne à sucre aux Antilles, gravure'] },
   { q: 'Le <strong>Code noir</strong> (1685) est…', r: 'un texte qui organise l\'esclavage dans les colonies françaises', f: ['un traité de paix', 'une déclaration des droits'], e: 'Signé sous Louis XIV, le <strong>Code noir</strong> fait de l\'esclave un « bien meuble » qui appartient à son maître.', doc: ['Le code noir ou Edit du roy de mars 1685, Girard 1735.png', 'Le Code noir, édition de 1735'], n: 1 },
   { q: 'Quelle plante venue d\'Amérique est arrivée en Europe après les grandes découvertes ?', r: 'la pomme de terre', f: ['le blé', 'la vigne'], e: 'La <strong>pomme de terre</strong>, la tomate, le maïs, le cacao viennent d\'Amérique.', n: 1 },
+  { q: 'Vasco de Gama atteint l\'Inde par la mer en…', r: '1498', f: ['1492', '1610'], e: 'Il contourne l\'Afrique par le cap de Bonne-Espérance.' },   /* v24 */
+  { q: 'Jacques Cartier explore pour le roi de France…', r: 'le Canada', f: ['le Brésil', 'l\'Inde'], e: 'Il remonte le fleuve Saint-Laurent.' },   /* v24 */
+  { q: 'L\'Empire aztèque est conquis par l\'Espagnol…', r: 'Hernán Cortés', f: ['Christophe Colomb', 'Magellan'], e: '<strong>Cortés</strong> prend Tenochtitlan, l\'actuelle Mexico.' },   /* v24 */
 ];
 const CM_1789 = [
   { q: 'Au printemps 1789, les Français écrivent leurs plaintes et leurs souhaits dans…', r: 'les cahiers de doléances', f: ['le Code civil', 'les journaux du roi'], e: 'Dans les <strong>cahiers de doléances</strong>, chaque paroisse écrit ses plaintes avant la réunion des États généraux.', doc: ['Cahier de doléances de la commune d\'Andel (Côtes-d\'Armor), 1788-1789 (page 1).jpg', 'Le cahier de doléances d\'Andel, en Bretagne'] },
@@ -1263,6 +1284,9 @@ const CM_1789 = [
   { q: 'Les philosophes des <strong>Lumières</strong>, comme Voltaire ou Diderot, défendent…', r: 'la raison, la liberté et la tolérance', f: ['la monarchie absolue', 'l\'esclavage'], e: 'Les <strong>Lumières</strong> (XVIIIe siècle) veulent éclairer les hommes par la raison et critiquent l\'absolutisme.' },
   { q: 'L\'<strong>Encyclopédie</strong> de Diderot et d\'Alembert, c\'est…', r: 'un grand ouvrage qui rassemble les connaissances de l\'époque', f: ['un journal du roi', 'une loi'], e: 'L\'<strong>Encyclopédie</strong> (à partir de 1751) veut diffuser tous les savoirs, des sciences aux métiers.', doc: ['Encyclopedie frontispice full.jpg', 'Le frontispice de l\'Encyclopédie'], n: 1 },
   { q: 'Ce tableau de David montre les députés qui jurent, le 20 juin 1789, de ne pas se séparer avant d\'avoir…', r: 'donné une constitution à la France', f: ['couronné un nouveau roi', 'pris la Bastille'], e: 'Au <strong>serment du Jeu de paume</strong>, les députés du tiers état jurent de donner une <strong>constitution</strong> au royaume.', doc: ['Serment du Jeu de Paume - Jacques-Louis David.jpg', 'Le serment du Jeu de paume, dessin de Jacques-Louis David'], n: 1 },
+  { q: 'Le roi Louis XVI est guillotiné en…', r: '1793', f: ['1789', '1815'], e: 'Il est exécuté le 21 janvier 1793.' },   /* v24 */
+  { q: 'Les états généraux s\'ouvrent à Versailles le…', r: '5 mai 1789', f: ['14 juillet 1789', '1er janvier 1800'], e: 'C\'est le début de la Révolution.' },   /* v24 */
+  { q: 'Le drapeau tricolore réunit le blanc du roi et…', r: 'le bleu et le rouge de la ville de Paris', f: ['le vert et le jaune', 'le noir et l\'or'], e: 'Il naît pendant l\'été 1789.' },   /* v24 */
 ];
 /* ---------- HISTOIRE, CM2 ---------- */
 const CM_REPUBLIQUE = [
@@ -1274,6 +1298,10 @@ const CM_REPUBLIQUE = [
   { q: 'Napoléon crée les <strong>lycées</strong> pour…', r: 'former les futurs cadres de l\'État et de l\'armée', f: ['soigner les malades', 'élire les députés'], e: 'Les <strong>lycées</strong> (1802) forment les fils de la bourgeoisie qui serviront l\'État.', n: 1 },
   { q: 'Que fait Napoléon en 1802 dans les colonies ?', r: 'il rétablit l\'esclavage', f: ['il abolit l\'esclavage', 'il donne l\'indépendance'], e: 'En <strong>1802</strong>, Napoléon <strong>rétablit l\'esclavage</strong> aboli en 1794. Il faudra attendre 1848.', n: 1 },
   { q: 'En mars 1792, 319 femmes signent une pétition pour…', r: 'avoir le droit de porter les armes', f: ['obtenir le droit de vote', 'rétablir le roi'], e: 'Ces <strong>319 femmes</strong> demandent le droit de s\'armer pour défendre la patrie : les femmes veulent participer à la Révolution.', n: 1 },
+  { q: 'Napoléon Bonaparte devient empereur des Français en…', r: '1804', f: ['1789', '1815'], e: 'Il est sacré à Notre-Dame le 2 décembre 1804.' },   /* v24 */
+  { q: 'Napoléon crée la Légion d\'honneur pour…', r: 'récompenser les mérites civils et militaires', f: ['payer les impôts', 'former les soldats'], e: 'Cette décoration existe toujours.' },   /* v24 */
+  { q: 'À la fin de sa vie, Napoléon est exilé sur l\'île de…', r: 'Sainte-Hélène', f: ['la Corse', 'la Martinique'], e: 'Il y meurt en 1821.' },   /* v24 */
+  { q: 'Les départements sont créés en…', r: '1790', f: ['1804', '1958'], e: 'La Révolution découpe la France en départements.' },   /* v24 */
 ];
 const CM_REPUBLICAINE = [
   { q: 'En <strong>1848</strong>, la IIe République…', r: 'établit le suffrage universel masculin et abolit l\'esclavage', f: ['donne le droit de vote aux femmes', 'rétablit le roi'], e: 'En 1848, tous les hommes de plus de 21 ans peuvent voter (<strong>suffrage universel masculin</strong>), et l\'esclavage est <strong>définitivement aboli</strong>, grâce à Victor Schœlcher.', doc: ['Biard Abolition de l\'esclavage 1849.jpg', 'L\'abolition de l\'esclavage dans les colonies françaises, par François-Auguste Biard (1849)'] },
@@ -1284,6 +1312,10 @@ const CM_REPUBLICAINE = [
   { q: 'Depuis 1880, le 14 juillet est…', r: 'la fête nationale', f: ['le jour de l\'an', 'la fête du roi'], e: 'En <strong>1880</strong>, la IIIe République fait du <strong>14 juillet</strong> la fête nationale.', doc: ['Fête nationale, 14 juillet 1880, ND12138.jpg', 'La fête nationale du 14 juillet 1880, à Paris'], n: 1 },
   { q: 'Au début du XXe siècle, la France possède…', r: 'un grand empire colonial, surtout en Afrique et en Asie', f: ['aucune colonie', 'toute l\'Amérique'], e: 'L\'<strong>empire colonial</strong> français s\'étend en Afrique (Algérie, Afrique de l\'Ouest, Madagascar…) et en Asie (Indochine).', n: 1 },
   { q: 'Qui a fait voter l\'abolition définitive de l\'esclavage en 1848 ?', r: 'Victor Schœlcher', f: ['Jules Ferry', 'Napoléon'], e: '<strong>Victor Schœlcher</strong> a mené le combat pour l\'abolition de 1848.', doc: ['Victor Schoelcher 1885.jpg', 'Victor Schœlcher en 1885'], n: 1 },
+  { q: 'En 1848, le suffrage universel masculin permet…', r: 'à tous les hommes de 21 ans et plus de voter', f: ['aux femmes de voter', 'seulement aux riches de voter'], e: 'Les femmes devront attendre 1944.' },   /* v24 */
+  { q: 'Jules Ferry était…', r: 'un ministre de l\'Instruction publique', f: ['un roi de France', 'un général de Napoléon'], e: 'Il a fait voter les lois sur l\'école.' },   /* v24 */
+  { q: 'À la fin du XIXe siècle, les Français voyagent plus facilement grâce…', r: 'au chemin de fer', f: ['à l\'avion', 'à l\'autoroute'], e: 'Le <strong>train</strong> relie toutes les grandes villes.' },   /* v24 */
+  { q: 'La tour Eiffel est construite pour l\'Exposition universelle de…', r: '1889', f: ['1789', '1937'], e: 'Elle célèbre le centenaire de la Révolution.' },   /* v24 */
 ];
 const CM_INDUSTRIE = [
   { q: 'Au XIXe siècle, quelle machine fait avancer les premiers trains ?', r: 'la machine à vapeur', f: ['le moteur électrique', 'le moteur à essence'], e: 'La <strong>machine à vapeur</strong> fait tourner les usines et avancer les locomotives. La <em>Rocket</em> de Stephenson (1829) est l\'une des premières.', doc: ['Stephenson\'s Rocket drawing.jpg', 'La locomotive <em>Rocket</em> de George Stephenson'] },
@@ -1294,6 +1326,10 @@ const CM_INDUSTRIE = [
   { q: 'Au XIXe siècle, la majorité des Français vivent encore…', r: 'à la campagne', f: ['dans de grandes villes', 'à l\'étranger'], e: 'Malgré l\'industrie, la France reste une société surtout <strong>rurale</strong> : la plupart des Français sont paysans.', n: 1 },
   { q: 'Dans la seconde moitié du XIXe siècle, les ouvriers obtiennent…', r: 'le droit de grève et le droit de former des syndicats', f: ['le droit de vote des femmes', 'les congés payés'], e: 'Le <strong>droit de grève</strong> (1864) et la liberté <strong>syndicale</strong> (1884) permettent aux ouvriers de se défendre.', n: 1 },
   { q: 'Ce dessin montre les forges du Creusot. Qu\'y fabrique-t-on ?', r: 'du fer, de l\'acier et des machines', f: ['du pain', 'des tissus de soie'], e: 'Au <strong>Creusot</strong>, les usines Schneider produisent de l\'acier, des locomotives, des canons.', doc: ['Le Creuzot. (Les forges) - dessin - btv1b7742608p.jpg', 'Les forges du Creusot, dessin du XIXe siècle'], n: 1 },
+  { q: 'Au XIXe siècle, le charbon sert surtout à…', r: 'faire fonctionner les machines à vapeur', f: ['éclairer les maisons à l\'électricité', 'fabriquer du plastique'], e: 'Il chauffe l\'eau qui fait la vapeur.' },   /* v24 */
+  { q: 'En 1841, une loi française…', r: 'limite le travail des enfants dans les usines', f: ['interdit les usines', 'crée les congés payés'], e: 'Les enfants de moins de 8 ans ne peuvent plus y travailler.' },   /* v24 */
+  { q: 'Émile Zola décrit la vie des mineurs dans…', r: '<em>Germinal</em>', f: ['<em>Les Misérables</em>', '<em>Le Petit Prince</em>'], e: 'Le roman paraît en 1885.' },   /* v24 */
+  { q: 'À la fin du XIXe siècle, l\'électricité permet…', r: 'l\'éclairage des villes et le métro', f: ['les voyages en avion', 'Internet'], e: 'Le métro de Paris ouvre en 1900.' },   /* v24 */
 ];
 const CM_GUERRE1 = [
   { q: 'La Première Guerre mondiale a duré…', r: 'de 1914 à 1918', f: ['de 1939 à 1945', 'de 1789 à 1799'], e: 'La Première Guerre mondiale dure plus de quatre ans, de <strong>1914 à 1918</strong>.' },
@@ -1304,6 +1340,10 @@ const CM_GUERRE1 = [
   { q: 'Pendant la guerre, qui remplace les hommes partis au front dans les usines et les champs ?', r: 'les femmes', f: ['les rois', 'les touristes'], e: 'Les <strong>femmes</strong> font marcher les usines (de munitions), les fermes, les transports : toute la population est mobilisée.', n: 1 },
   { q: 'Cette photographie de 1916 montre un champ de bataille près de Verdun. Que voit-on ?', r: 'un paysage détruit par les obus', f: ['une ville en fête', 'une forêt intacte'], e: 'À <strong>Verdun</strong> (1916), les bombardements ont labouré la terre : plus d\'arbres, plus de villages.', doc: ['Verdun 1916 - btv1b6952126f.jpg', 'Verdun en 1916'], n: 1 },
   { q: 'Au début de la guerre, en 1914, les armées se déplacent beaucoup : c\'est…', r: 'la guerre de mouvement', f: ['la guerre de position', 'la guerre froide'], e: 'En 1914, c\'est la <strong>guerre de mouvement</strong> ; puis le front se fige dans les tranchées : <strong>guerre de position</strong>.', n: 1 },
+  { q: 'La bataille de Verdun a lieu en…', r: '1916', f: ['1914', '1940'], e: 'Elle dure presque toute l\'année 1916.' },   /* v24 */
+  { q: 'La guerre commence en 1914 après l\'assassinat…', r: 'de l\'archiduc François-Ferdinand, à Sarajevo', f: ['du roi de France', 'de Napoléon'], e: 'L\'héritier d\'Autriche-Hongrie est tué le 28 juin 1914.' },   /* v24 */
+  { q: 'Les monuments aux morts, dans presque chaque commune, rappellent…', r: 'les soldats de la commune morts à la guerre', f: ['les rois de France', 'la construction de la mairie'], e: 'Les noms des morts y sont gravés.' },   /* v24 */
+  { q: 'Le 11 novembre est en France…', r: 'un jour férié en mémoire des soldats morts', f: ['la fête nationale', 'le jour de l\'an'], e: 'Il rappelle l\'armistice de 1918.' },   /* v24 */
 ];
 const CM_GUERRE2 = [
   { q: 'La Seconde Guerre mondiale a duré…', r: 'de 1939 à 1945', f: ['de 1914 à 1918', 'de 1870 à 1871'], e: 'La Seconde Guerre mondiale dure de <strong>1939 à 1945</strong>.' },
@@ -1314,6 +1354,10 @@ const CM_GUERRE2 = [
   { q: 'La guerre s\'arrête en Europe le…', r: '8 mai 1945', f: ['11 novembre 1918', '14 juillet 1789'], e: 'Le <strong>8 mai 1945</strong>, l\'Allemagne nazie capitule.' },
   { q: 'Qui unifie les mouvements de la Résistance intérieure, au nom de de Gaulle ?', r: 'Jean Moulin', f: ['Philippe Pétain', 'Jules Ferry'], e: '<strong>Jean Moulin</strong> unifie la Résistance en 1943 ; arrêté, il meurt sous la torture.', n: 1 },
   { q: 'Les « <strong>Justes parmi les Nations</strong> » sont des personnes qui…', r: 'ont sauvé des Juifs au péril de leur vie', f: ['ont collaboré avec les nazis', 'ont gagné une bataille'], e: 'Des Français ont caché des enfants et des familles juives : ils sont honorés comme <strong>Justes parmi les Nations</strong>.', n: 1 },
+  { q: 'Le génocide des Juifs par les nazis s\'appelle…', r: 'la Shoah', f: ['la Résistance', 'la Libération'], e: 'Environ six millions de Juifs ont été assassinés.' },   /* v24 */
+  { q: 'Pendant la Seconde Guerre mondiale, Hitler dirige…', r: 'l\'Allemagne nazie', f: ['l\'Italie', 'le Royaume-Uni'], e: 'Il a pris le pouvoir en 1933.' },   /* v24 */
+  { q: 'Paris est libéré en…', r: 'août 1944', f: ['juin 1940', 'novembre 1918'], e: 'Le 25 août 1944.' },   /* v24 */
+  { q: 'Les résistants…', r: 'luttaient contre l\'occupation allemande et le régime de Vichy', f: ['aidaient les nazis', 'dirigeaient le régime de Vichy'], e: 'Ils risquaient leur vie.' },   /* v24 */
 ];
 const CM_DEPUIS45 = [
   { q: 'En quelle année les Françaises votent-elles pour la première fois ?', r: '1945', f: ['1789', '1848'], e: 'Le droit de vote des femmes est accordé en <strong>1944</strong> ; elles votent pour la première fois en <strong>1945</strong>.' },
@@ -1322,6 +1366,12 @@ const CM_DEPUIS45 = [
   { q: 'Depuis 1965, les femmes mariées peuvent…', r: 'travailler et ouvrir un compte en banque sans l\'accord de leur mari', f: ['voter', 'aller à l\'école'], e: 'Avant <strong>1965</strong>, une femme mariée avait besoin de l\'accord de son mari pour travailler ou ouvrir un compte en banque.', n: 1 },
   { q: 'Les pièces et les billets en euros circulent en France depuis…', r: '2002', f: ['1957', '1789'], e: 'L\'<strong>euro</strong> est notre monnaie : les pièces et les billets circulent depuis le 1er janvier <strong>2002</strong>.' },
   { q: 'Depuis 1946, la République française est dite « démocratique et sociale ». Social veut dire…', r: 'qu\'elle protège les plus fragiles (santé, retraite, chômage)', f: ['qu\'elle n\'a pas de lois', 'qu\'elle est gouvernée par un roi'], e: 'Avec la <strong>Sécurité sociale</strong> (1945), la République protège face à la maladie, la vieillesse, le chômage.', n: 1 },
+  { q: 'La peine de mort est abolie en France en…', r: '1981', f: ['1945', '2000'], e: 'Grâce à Robert Badinter.' },   /* v24 */
+  { q: 'Le premier homme à marcher sur la Lune, en 1969, est…', r: 'Neil Armstrong', f: ['Youri Gagarine', 'Thomas Pesquet'], e: 'Gagarine fut le premier homme dans l\'espace, en 1961.' },   /* v24 */
+  { q: 'Le mur de Berlin tombe en…', r: '1989', f: ['1945', '2001'], e: 'C\'est la fin de la division de l\'Europe.' },   /* v24 */
+  { q: 'Après 1945, la France connaît trente ans de forte croissance qu\'on appelle…', r: 'les Trente Glorieuses', f: ['la Belle Époque', 'les Années folles'], e: 'L\'expression vient de l\'économiste Jean Fourastié.' },   /* v24 */
+  { q: 'La majorité est fixée à 18 ans en France en…', r: '1974', f: ['1945', '2000'], e: 'Avant, elle était à 21 ans.' },   /* v24 */
+  { q: 'Depuis la fin du XXe siècle, Internet et les téléphones portables…', r: 'transforment la façon de communiquer', f: ['ont disparu', 'sont interdits'], e: 'On communique en un instant avec le monde entier.' },   /* v24 */
 ];
 const CM_REPERES = [
   [910, 'la fondation de l\'abbaye de Cluny'], [1163, 'le début de la construction de Notre-Dame de Paris'], [1492, 'Christophe Colomb arrive en Amérique'], [1515, 'François Ier devient roi'],
@@ -1363,6 +1413,12 @@ const CM_NOURRIR = [
   { q: 'Du champ de blé à la baguette, quel est le bon ordre ?', r: 'l\'agriculteur, le meunier, le boulanger', f: ['le boulanger, le meunier, l\'agriculteur', 'le meunier, l\'agriculteur, le boulanger'], e: 'L\'<strong>agriculteur</strong> cultive le blé, le <strong>meunier</strong> en fait de la farine, le <strong>boulanger</strong> fait le pain. C\'est une chaîne de production.' },
   { q: 'Quel pays, sur la carte, est l\'un de ceux où l\'on mange le plus (beaucoup de calories par habitant) ?', r: 'les États-Unis', f: ['le Niger', 'Madagascar'], e: 'Aux <strong>États-Unis</strong>, la nourriture est très abondante. Au Niger ou à Madagascar, beaucoup d\'habitants manquent de nourriture.', carte: 'monde|pays:les États-Unis', n: 1 },
   { q: 'Quel pays, sur la carte, compte beaucoup d\'habitants qui manquent de nourriture ?', r: 'Madagascar', f: ['la France', 'l\'Australie'], e: 'À <strong>Madagascar</strong>, une grande partie de la population souffre de la faim.', carte: 'monde|pays:Madagascar', n: 1 },
+  { q: 'L\'agriculture intensive cherche à…', r: 'produire beaucoup sur une petite surface', f: ['produire très peu', 'laisser les champs en friche'], e: 'Elle utilise machines et engrais.' },   /* v24 */
+  { q: 'Un circuit court, c\'est…', r: 'acheter directement au producteur, avec peu d\'intermédiaires', f: ['un parcours de course à pied', 'un supermarché géant'], e: 'Par exemple à la ferme ou au marché.' },   /* v24 */
+  { q: 'Le commerce équitable…', r: 'paie un prix juste aux producteurs des pays pauvres', f: ['vend le plus cher possible', 'interdit les échanges'], e: 'Il garantit un revenu correct aux paysans.' },   /* v24 */
+  { q: 'La malnutrition, c\'est…', r: 'se nourrir mal : trop peu ou pas assez varié', f: ['manger au restaurant', 'une maladie des plantes'], e: 'Elle touche surtout les pays pauvres.' },   /* v24 */
+  { q: 'Le gaspillage alimentaire, c\'est…', r: 'jeter de la nourriture encore mangeable', f: ['manger trop vite', 'cultiver un potager'], e: 'Un tiers de la nourriture produite est gaspillé.' },   /* v24 */
+  { q: 'Quel pays est le premier producteur mondial de cacao ?', r: 'la Côte d\'Ivoire', f: ['la France', 'le Canada'], e: 'Le cacao pousse dans les pays chauds et humides.' },   /* v24 */
 ];
 const CM_INEGALITES = [
   { q: 'Dans le monde, tout le monde a-t-il accès à l\'eau potable ?', r: 'non, plus de deux milliards de personnes en manquent', f: ['oui, partout', 'non, seulement en France'], e: 'Plus de <strong>deux milliards</strong> de personnes n\'ont pas d\'eau potable à la maison, surtout en Afrique subsaharienne et en Asie.' },
@@ -1371,6 +1427,12 @@ const CM_INEGALITES = [
   { q: 'Quel est ce continent, sur la carte ?', r: 'l\'Afrique', f: ['l\'Asie', 'l\'Océanie'], e: 'C\'est l\'<strong>Afrique</strong>. Au nord, le Maghreb ; au sud du Sahara, l\'Afrique subsaharienne.', carte: 'monde|continent:Afrique' },
   { q: 'Dans les pays pauvres, beaucoup d\'enfants…', r: 'ne vont pas à l\'école ou la quittent tôt', f: ['vont tous à l\'université', 'n\'ont jamais de devoirs'], e: 'L\'accès à l\'<strong>éducation</strong> est très inégal : des millions d\'enfants, surtout des filles, ne vont pas à l\'école.', n: 1 },
   { q: 'L\'accès aux soins (médecins, hôpitaux, vaccins) est…', r: 'très inégal selon les pays', f: ['le même partout', 'meilleur dans les pays pauvres'], e: 'L\'accès à la <strong>santé</strong> dépend de la richesse : dans les pays pauvres, il y a peu de médecins et d\'hôpitaux.', n: 1 },
+  { q: 'L\'IDH (indice de développement humain) prend en compte…', r: 'la santé, l\'éducation et le niveau de vie', f: ['seulement la richesse', 'seulement la population'], e: 'Il mesure le <strong>développement</strong>.' },   /* v24 */
+  { q: 'Les ONG, comme Médecins sans frontières…', r: 'aident les populations en difficulté', f: ['fabriquent des armes', 'dirigent les pays'], e: 'Ce sont des associations indépendantes des États.' },   /* v24 */
+  { q: 'Dans le monde, la grande pauvreté…', r: 'recule, mais touche encore des centaines de millions de personnes', f: ['a complètement disparu', 'augmente partout'], e: 'Elle reste forte surtout en Afrique subsaharienne.' },   /* v24 */
+  { q: 'L\'espérance de vie au Japon est…', r: 'l\'une des plus élevées du monde', f: ['l\'une des plus faibles du monde', 'de 40 ans'], e: 'Elle dépasse 84 ans.' },   /* v24 */
+  { q: 'Le manque d\'écoles touche surtout…', r: 'les pays les plus pauvres, en particulier les filles', f: ['les pays les plus riches', 'les garçons des grandes villes'], e: 'Beaucoup de filles ne vont pas à l\'école.' },   /* v24 */
+  { q: 'Un pays développé, c\'est un pays où…', r: 'la plupart des habitants vivent bien, sont soignés et instruits', f: ['personne ne travaille', 'il n\'y a pas de villes'], e: 'Le niveau de vie y est élevé.' },   /* v24 */
 ];
 const CM_DEPLACER = [
   { q: 'Pour aller loin et vite, à l\'autre bout du monde, on prend…', r: 'l\'avion', f: ['le vélo', 'le métro'], e: 'L\'<strong>avion</strong> part d\'un <strong>aéroport</strong> ; il relie les continents en quelques heures.' },
@@ -1379,6 +1441,12 @@ const CM_DEPLACER = [
   { q: 'Paris – Marseille : 775 km. Combien de temps faut-il environ en TGV ?', r: '3 heures', f: ['3 jours', '30 minutes'], e: 'Le <strong>TGV</strong> roule jusqu\'à 320 km/h : environ <strong>3 heures</strong>. En voiture, il faut plutôt 8 heures. La distance se mesure aussi en <strong>temps</strong>.', n: 1 },
   { q: 'Une <strong>autoroute</strong> sert surtout à…', r: 'relier rapidement les villes en voiture ou en camion', f: ['aller à l\'école à pied', 'faire atterrir les avions'], e: 'Les <strong>autoroutes</strong> relient les grandes villes ; on y roule vite (130 km/h au maximum en France).' },
   { q: 'Pourquoi encourage-t-on le vélo et les transports en commun en ville ?', r: 'pour réduire la pollution et les embouteillages', f: ['parce que les voitures n\'existent plus', 'pour aller plus loin que l\'avion'], e: 'Moins de voitures : moins de <strong>pollution</strong>, moins de bruit, moins d\'<strong>embouteillages</strong>.', n: 1 },
+  { q: 'Le tunnel sous la Manche relie…', r: 'la France et l\'Angleterre', f: ['la France et l\'Espagne', 'la Corse et le continent'], e: 'Il a ouvert en 1994.' },   /* v24 */
+  { q: 'Le plus grand aéroport de France, près de Paris, est…', r: 'Roissy-Charles-de-Gaulle', f: ['Heathrow', 'Toulouse-Blagnac'], e: 'Heathrow est à Londres.' },   /* v24 */
+  { q: 'Le covoiturage, c\'est…', r: 'partager une voiture entre plusieurs personnes', f: ['voyager seul en avion', 'réparer des voitures'], e: 'Moins de voitures, moins de pollution.' },   /* v24 */
+  { q: 'Le réseau des TGV et des autoroutes français est en étoile autour…', r: 'de Paris', f: ['de Lyon', 'de Marseille'], e: 'Presque tout part de la capitale.' },   /* v24 */
+  { q: 'Pour transporter des marchandises d\'un continent à l\'autre, on utilise surtout…', r: 'le bateau', f: ['le vélo', 'le camion'], e: 'Les porte-conteneurs traversent les océans.' },   /* v24 */
+  { q: 'Un TGV roule à environ…', r: '300 km/h', f: ['50 km/h', '1 000 km/h'], e: 'C\'est un train à grande vitesse.' },   /* v24 */
 ];
 const CM_INTERNET = [
   { q: 'Par où passe surtout Internet entre les continents ?', r: 'par des câbles posés au fond des océans', f: ['par des pigeons voyageurs', 'par la poste'], e: 'Plus de 95 % des données d\'Internet passent par des <strong>câbles sous-marins</strong> en fibre optique.' },
@@ -1386,6 +1454,13 @@ const CM_INTERNET = [
   { q: 'Tout le monde dans le monde a-t-il accès à Internet ?', r: 'non, environ un tiers de l\'humanité n\'y a pas accès', f: ['oui, tout le monde', 'non, seulement les Français'], e: 'Environ <strong>un tiers</strong> de l\'humanité n\'utilise pas Internet, surtout dans les pays pauvres et les campagnes isolées.' },
   { q: 'En France, la couverture en 5G est meilleure…', r: 'dans les grandes villes que dans les campagnes isolées', f: ['en montagne qu\'en ville', 'partout pareille'], e: 'Les opérateurs installent d\'abord leurs antennes là où vivent beaucoup de gens : les <strong>villes</strong>. Certaines campagnes sont mal couvertes (« zones blanches »).', n: 1 },
   { q: 'Un <strong>réseau</strong>, c\'est…', r: 'un ensemble de lignes reliées entre elles', f: ['un seul ordinateur', 'un livre'], e: 'Un <strong>réseau</strong> relie des points entre eux : réseau routier, ferroviaire, réseau Internet…', n: 1 },
+  { q: 'Un centre de données (data center), c\'est…', r: 'un bâtiment rempli d\'ordinateurs qui stockent les données d\'Internet', f: ['une bibliothèque', 'un magasin de téléphones'], e: 'Il consomme beaucoup d\'électricité.' },   /* v24 */
+  { q: 'Une zone blanche, c\'est un endroit…', r: 'où l\'on ne capte ni le téléphone ni Internet', f: ['couvert de neige', 'sans habitants'], e: 'Elles existent encore à la campagne et en montagne.' },   /* v24 */
+  { q: 'La fibre optique permet…', r: 'un Internet très rapide', f: ['de téléphoner sans réseau', 'de produire de l\'électricité'], e: 'La lumière transporte les informations.' },   /* v24 */
+  { q: 'Le Wi-Fi, c\'est…', r: 'une connexion à Internet sans fil', f: ['un câble sous la mer', 'un satellite'], e: 'Il relie un appareil à la box.' },   /* v24 */
+  { q: 'Pour se protéger sur Internet, il faut…', r: 'garder ses mots de passe secrets', f: ['donner son adresse à tout le monde', 'accepter tous les inconnus'], e: 'Ne partage jamais tes mots de passe.' },   /* v24 */
+  { q: 'Les pays où l\'accès à Internet est le plus faible se trouvent surtout…', r: 'en Afrique', f: ['en Europe', 'en Amérique du Nord'], e: 'Le réseau y est moins développé.' },   /* v24 */
+  { q: 'Grâce à Internet, on peut…', r: 'communiquer en un instant avec le monde entier', f: ['voyager plus vite en train', 'produire de l\'électricité'], e: 'Les messages traversent les océans en une seconde.' },   /* v24 */
 ];
 const CM_TERRITOIRE = [
   { q: 'Combien la France compte-t-elle de régions, en métropole et outre-mer ?', r: '18', f: ['13', '101'], e: 'La France compte <strong>18 régions</strong> : 13 en métropole et 5 en outre-mer (Guadeloupe, Martinique, Guyane, La Réunion, Mayotte). Elle compte 101 départements.' },
@@ -1398,6 +1473,8 @@ const CM_TERRITOIRE = [
   { q: 'Quelle est la capitale de la région Hauts-de-France ?', r: 'Lille', f: ['Amiens', 'Rouen'], e: '<strong>Lille</strong> est la capitale des <strong>Hauts-de-France</strong>.', carte: 'france|region:Hauts-de-France', n: 1 },
   { q: 'Les lignes de TGV partent presque toutes de…', r: 'Paris', f: ['Lyon', 'Brest'], e: 'Le réseau des TGV et des autoroutes est en <strong>étoile</strong> autour de <strong>Paris</strong> : il est souvent plus facile d\'aller de Lyon à Paris que de Lyon à Bordeaux.', n: 1 },
   { q: 'Quelle est la plus grande agglomération de France ?', r: 'Paris', f: ['Lyon', 'Marseille'], e: 'Les cinq plus grandes agglomérations : <strong>Paris</strong>, Lyon, Marseille, Lille, Toulouse.' },
+  { q: 'Quelle est la capitale de la région Grand Est ?', r: 'Strasbourg', f: ['Metz', 'Reims'], e: '<strong>Strasbourg</strong> accueille aussi le Parlement européen.' },   /* v24 */
+  { q: 'Quelle est la capitale de la région Bretagne ?', r: 'Rennes', f: ['Brest', 'Nantes'], e: '<strong>Rennes</strong> ; Nantes est dans les Pays de la Loire.' },   /* v24 */
 ];
 const CM_EAU = [
   { q: 'L\'eau douce est une ressource…', r: 'limitée, qu\'il faut économiser', f: ['infinie', 'inutile'], e: 'L\'eau douce (rivières, lacs, nappes) est une <strong>ressource limitée</strong>, surtout pendant les sécheresses.' },
@@ -1407,6 +1484,11 @@ const CM_EAU = [
   { q: 'Quel est ce grand lac naturel, partagé avec la Suisse ?', r: 'le lac Léman', f: ['le lac de Serre-Ponçon', 'le lac du Bourget'], e: 'Le <strong>lac Léman</strong> est le plus grand lac naturel d\'Europe de l\'Ouest. Le lac de <strong>Serre-Ponçon</strong>, lui, est un lac artificiel (un barrage).', carte: 'france|lac:le lac Léman', n: 1 },
   { q: 'Le lac de Serre-Ponçon, dans les Alpes, est un lac…', r: 'artificiel, créé par un barrage', f: ['naturel', 'souterrain'], e: 'Le lac de <strong>Serre-Ponçon</strong> a été créé par un <strong>barrage</strong> sur la Durance (1960) : il produit de l\'électricité et fournit de l\'eau.', carte: 'france|lac:le lac de Serre-Ponçon', n: 1 },
   { q: 'Quel est ce fleuve de Guyane, à la frontière du Suriname ?', r: 'le Maroni', f: ['la Seine', 'le Rhône'], e: 'Le <strong>Maroni</strong> coule en Guyane, en Amérique du Sud : c\'est aussi un fleuve français.' },
+  { q: 'Une station d\'épuration sert à…', r: 'nettoyer les eaux usées avant de les rendre à la nature', f: ['fabriquer de l\'eau gazeuse', 'produire de l\'électricité'], e: 'Elle protège les rivières.' },   /* v24 */
+  { q: 'Le château d\'eau sert à…', r: 'stocker l\'eau en hauteur pour la distribuer', f: ['fabriquer de la glace', 'garder les bateaux'], e: 'Sa hauteur donne de la pression aux robinets.' },   /* v24 */
+  { q: 'La sécheresse, c\'est…', r: 'un long manque de pluie', f: ['une inondation', 'un tremblement de terre'], e: 'Les sols et les rivières s\'assèchent.' },   /* v24 */
+  { q: 'Une inondation se produit quand…', r: 'un cours d\'eau déborde', f: ['il fait très froid', 'il n\'y a pas de vent'], e: 'Souvent après de fortes pluies.' },   /* v24 */
+  { q: 'L\'eau potable, c\'est…', r: 'une eau qu\'on peut boire sans danger', f: ['l\'eau de mer', 'l\'eau des égouts'], e: 'Elle est traitée avant d\'arriver au robinet.' },   /* v24 */
 ];
 const CM_UE = [
   { q: 'L\'<strong>Europe</strong> et l\'<strong>Union européenne</strong>, est-ce la même chose ?', r: 'non : l\'Europe est un continent, l\'UE une union de pays', f: ['oui, exactement', 'non : l\'UE est plus grande que l\'Europe'], e: 'L\'<strong>Europe</strong> est un continent (de l\'Atlantique à l\'Oural). L\'<strong>Union européenne</strong> réunit 27 pays qui ont choisi de s\'unir.' },
@@ -1419,6 +1501,8 @@ const CM_UE = [
   { q: 'Quel est ce pays de l\'Union européenne ?', r: 'la Pologne', f: ['l\'Allemagne', 'la Suède'], e: 'C\'est la <strong>Pologne</strong>, entrée dans l\'Union européenne en 2004.', carte: 'europe|pays:la Pologne', n: 1 },
   { q: 'Dans quelle ville siège le Parlement européen ?', r: 'Strasbourg', f: ['Paris', 'Madrid'], e: 'Le <strong>Parlement européen</strong> siège à <strong>Strasbourg</strong> ; la Commission européenne est à <strong>Bruxelles</strong>.', carte: 'europe|ville:Strasbourg', n: 1 },
   { q: 'Près de chez toi, un panneau dit qu\'un projet a été « cofinancé par l\'Union européenne ». Cela veut dire que…', r: 'l\'UE a payé une partie de ce projet', f: ['l\'UE a interdit ce projet', 'le projet se trouve à Bruxelles'], e: 'L\'UE aide à financer des routes, des écoles, des projets agricoles ou culturels près de chez nous.', n: 1 },
+  { q: 'La monnaie commune de nombreux pays de l\'Union européenne est…', r: 'l\'euro', f: ['le franc', 'le dollar'], e: 'L\'<strong>euro</strong> circule depuis 2002.' },   /* v24 */
+  { q: 'Le programme Erasmus permet aux jeunes Européens…', r: 'd\'étudier dans un autre pays de l\'Union', f: ['de voter à 10 ans', 'de ne plus aller à l\'école'], e: 'C\'est l\'un des grands succès européens.' },   /* v24 */
 ];
 const CM_CARTES_IDS = {
   regions: ['france|region:Bretagne', 'france|region:Normandie', 'france|region:Hauts-de-France', 'france|region:Grand Est', 'france|region:Île-de-France', 'france|region:Centre-Val de Loire', 'france|region:Pays de la Loire', 'france|region:Bourgogne-Franche-Comté', 'france|region:Nouvelle-Aquitaine', 'france|region:Auvergne-Rhône-Alpes', 'france|region:Occitanie', 'france|region:Provence-Alpes-Côte d\'Azur', 'france|region:Corse'],
@@ -1466,6 +1550,10 @@ const H65_PREHIST = [
   { q: 'La <strong>roue</strong> apparaît vers…', r: '4000 av. J.-C.', f: ['400 000 av. J.-C.', 'l\'an 1000'], e: 'La <strong>roue</strong> apparaît vers <strong>4000 av. J.-C.</strong>, au Proche-Orient et en Europe.', n: 1 },
   { q: 'Cette peinture d\'aurochs et de chevaux orne la grotte de…', r: 'Lascaux', f: ['Versailles', 'Carnac'], e: 'La grotte de <strong>Lascaux</strong> (Dordogne) a été peinte il y a environ 20 000 ans.', doc: ['Lascaux painting.jpg', 'Une paroi de la grotte de Lascaux'] },
   { q: 'Les premières <strong>nécropoles</strong> et les premiers <strong>sanctuaires</strong> montrent que les hommes du Néolithique…', r: 'avaient des croyances et honoraient leurs morts', f: ['n\'enterraient jamais leurs morts', 'savaient écrire'], e: 'Une <strong>nécropole</strong> est un cimetière ; un <strong>sanctuaire</strong> un lieu sacré. Les tombes et les monuments montrent des croyances.', n: 1 },
+  { q: 'Le Paléolithique, c\'est…', r: 'l\'âge de la pierre taillée', f: ['l\'âge du bronze', 'l\'âge de la pierre polie'], e: '« Paléo » veut dire ancien, « lithos » pierre.' },   /* v24 */
+  { q: 'Au Néolithique, les hommes deviennent…', r: 'sédentaires : ils vivent dans des villages', f: ['nomades : ils suivent les troupeaux', 'des citadins dans de grandes villes'], e: 'Avec l\'agriculture, ils se fixent : ils sont <strong>sédentaires</strong>.' },   /* v24 */
+  { q: 'L\'écriture apparaît en Mésopotamie vers…', r: '3300 av. J.-C.', f: ['10 000 av. J.-C.', '500 apr. J.-C.'], e: 'L\'<strong>écriture</strong> marque le début de l\'Histoire.' },   /* v24 */
+  { q: 'Lucy, une australopithèque découverte en Éthiopie, a vécu il y a environ…', r: '3,2 millions d\'années', f: ['30 000 ans', '300 millions d\'années'], e: '<strong>Lucy</strong> a été découverte en 1974.' },   /* v24 */
 ];
 const H65_ORIENT = [
   { q: 'L\'écriture <strong>cunéiforme</strong> apparaît vers 3000 av. J.-C. en…', r: 'Mésopotamie', f: ['Grèce', 'Gaule'], e: 'En <strong>Mésopotamie</strong>, on écrit en appuyant un roseau taillé dans l\'argile : les signes ont la forme de « clous » (en latin <em>cuneus</em>).', doc: ['Tablette cunéiforme - btv1b55011069v (1 of 3).jpg', 'Une tablette d\'argile couverte d\'écriture cunéiforme'] },
@@ -1493,6 +1581,8 @@ const H65_GRECS = [
   { q: 'Ce tesson de poterie porte le nom de Thémistocle. À quoi servait-il ?', r: 'à voter l\'exil d\'un homme jugé dangereux pour la cité', f: ['à payer au marché', 'à écrire une lettre'], e: 'C\'est un <strong>ostracon</strong> : les citoyens y écrivaient le nom de celui qu\'ils voulaient exiler pour dix ans (l\'ostracisme).', doc: ['AGMA Ostrakon Thémistocle 1.jpg', 'Un ostracon au nom de Thémistocle (Athènes)'], n: 1 },
   { q: 'Alexandre le Grand règne de 336 à 323 av. J.-C. Qu\'a-t-il fait ?', r: 'il a conquis un immense empire, de la Grèce à l\'Inde', f: ['il a fondé Rome', 'il a construit les pyramides'], e: '<strong>Alexandre</strong>, roi de Macédoine, conquiert l\'Empire perse jusqu\'à l\'Inde ; il fonde de nombreuses villes, dont <strong>Alexandrie</strong> en Égypte.', doc: ['Alexander the Great mosaic.jpg', 'Alexandre à la bataille d\'Issos, mosaïque de Pompéi'], n: 1 },
   { q: 'Quelle est cette ville, sur la carte ?', r: 'Athènes', f: ['Rome', 'Alexandrie'], e: 'C\'est <strong>Athènes</strong>, en Attique, au bord de la mer Égée.', carte: 'antique|ville:Athènes', n: 1 },
+  { q: 'Les Grecs anciens croient en plusieurs dieux : ils sont…', r: 'polythéistes', f: ['monothéistes', 'sans religion'], e: '« Poly » veut dire plusieurs : ils sont <strong>polythéistes</strong>.' },   /* v24 */
+  { q: 'Le roi des dieux grecs, qui vit sur l\'Olympe, est…', r: 'Zeus', f: ['Jupiter', 'Osiris'], e: '<strong>Zeus</strong> ; les Romains l\'appellent Jupiter.' },   /* v24 */
 ];
 const H65_CELTES = [
   { q: 'Les Grecs fondent Massalia, l\'actuelle Marseille, vers…', r: '600 av. J.-C.', f: ['52 av. J.-C.', '1000 apr. J.-C.'], e: 'Des Grecs venus de Phocée fondent <strong>Massalia</strong> vers <strong>600 av. J.-C.</strong> : les Gaulois commercent avec la Méditerranée.', carte: 'antique|ville:Massalia' },
@@ -1502,6 +1592,11 @@ const H65_CELTES = [
   { q: 'La culture de <strong>La Tène</strong> (450 à 50 av. J.-C.) est…', r: 'la civilisation celte de l\'âge du fer', f: ['une dynastie de pharaons', 'une ville grecque'], e: '<strong>La Tène</strong>, site suisse, a donné son nom à la civilisation celte du second âge du fer.', n: 1 },
   { q: 'En 52 av. J.-C., le siège d\'Alésia…', r: 'marque la victoire de César sur Vercingétorix', f: ['marque la fondation de Marseille', 'marque la victoire des Gaulois'], e: 'Après <strong>Alésia</strong> (52 av. J.-C.), la Gaule est intégrée au monde romain.', carte: 'antique|ville:Alésia' },
   { q: 'La <strong>romanisation</strong>, c\'est…', r: 'l\'adoption par les peuples conquis de la langue et des modes de vie romains', f: ['la destruction de Rome', 'la construction des pyramides'], e: 'Avec la <strong>romanisation</strong>, les Gaulois adoptent le latin, les villes, les routes, les thermes, le droit romain.', n: 1 },
+  { q: 'Qui est le chef gaulois vaincu par Jules César à Alésia ?', r: 'Vercingétorix', f: ['Astérix', 'Clovis'], e: '<strong>Vercingétorix</strong> se rend à César en 52 av. J.-C.' },   /* v24 */
+  { q: 'Jules César raconte sa conquête dans…', r: '<em>La Guerre des Gaules</em>', f: ['<em>L\'Odyssée</em>', '<em>L\'Énéide</em>'], e: 'C\'est une source précieuse, mais écrite par le vainqueur.' },   /* v24 */
+  { q: 'Les Gaulois vivent surtout…', r: 'de l\'agriculture et de l\'élevage', f: ['du commerce du pétrole', 'de la pêche en haute mer'], e: 'Ce sont surtout des <strong>paysans</strong>.' },   /* v24 */
+  { q: 'Lugdunum, capitale des Gaules romaines, est aujourd\'hui…', r: 'Lyon', f: ['Paris', 'Marseille'], e: '<strong>Lugdunum</strong> est devenue Lyon.' },   /* v24 */
+  { q: 'Les artisans gaulois sont réputés pour leur habileté à travailler…', r: 'les métaux, comme le fer et l\'or', f: ['la porcelaine', 'la soie'], e: 'Ils sont d\'excellents <strong>forgerons</strong> et orfèvres.' },   /* v24 */
 ];
 /* ---------- HISTOIRE, 5e ---------- */
 const H65_CHRETIENTES = [
@@ -1514,6 +1609,9 @@ const H65_CHRETIENTES = [
   { q: 'Un <strong>calife</strong>, c\'est…', r: 'le successeur de Mahomet, chef des musulmans', f: ['un empereur chrétien', 'un moine'], e: 'Le <strong>calife</strong> est le successeur du Prophète, chef religieux et politique.', n: 1 },
   { q: 'Les chrétiens d\'Orient et d\'Occident se séparent en 1054 en deux Églises : l\'Église catholique et…', r: 'l\'Église orthodoxe', f: ['l\'Église protestante', 'l\'Église anglicane'], e: 'En <strong>1054</strong>, l\'Église de Rome (<strong>catholique</strong>) et celle de Constantinople (<strong>orthodoxe</strong>) se séparent.', n: 1 },
   { q: 'Les <strong>croisades</strong>, à partir de 1095, sont…', r: 'des expéditions de chrétiens pour prendre Jérusalem', f: ['des voyages de commerce vers l\'Amérique', 'des fêtes religieuses'], e: 'En <strong>1095</strong>, le pape appelle à la <strong>croisade</strong> ; les croisés prennent Jérusalem en 1099.', n: 1 },
+  { q: 'Les musulmans prient en direction de…', r: 'La Mecque', f: ['Jérusalem', 'Bagdad'], e: 'La <strong>Mecque</strong> est la ville sainte de l\'islam.' },   /* v24 */
+  { q: 'Le chef de l\'Église catholique est…', r: 'le pape', f: ['le calife', 'l\'empereur byzantin'], e: 'Le <strong>pape</strong> siège à Rome.' },   /* v24 */
+  { q: 'Al-Andalus, c\'est…', r: 'l\'Espagne sous domination musulmane au Moyen Âge', f: ['la capitale de l\'Empire byzantin', 'un royaume chrétien du nord de l\'Europe'], e: '<strong>Al-Andalus</strong> brille par Cordoue et Grenade.' },   /* v24 */
 ];
 const H65_FEODAL = [
   { q: 'Au Moyen Âge, un seigneur qui reçoit une terre (un fief) d\'un autre seigneur devient son…', r: 'vassal', f: ['suzerain', 'serf'], e: 'Le <strong>vassal</strong> prête hommage à son <strong>suzerain</strong> et lui jure fidélité ; en échange, il reçoit un <strong>fief</strong>.' },
@@ -1524,6 +1622,10 @@ const H65_FEODAL = [
   { q: 'Le roi Philippe Auguste (1180 à 1223)…', r: 'agrandit le domaine royal et renforce son administration', f: ['perd tout son royaume', 'devient empereur romain'], e: '<strong>Philippe Auguste</strong> prend la Normandie aux Anglais, crée les baillis et fait de Paris sa capitale.', n: 1 },
   { q: 'Saint Louis (Louis IX) est réputé pour…', r: 'sa justice et sa piété', f: ['ses conquêtes en Amérique', 'son goût du luxe à Versailles'], e: '<strong>Louis IX</strong> (roi de 1226 à 1270) rend la justice, part en croisade ; il est fait saint.', doc: ['Blanche of Castile and King Louis IX of France.jpg', 'Blanche de Castille et Louis IX, enluminure'], n: 1 },
   { q: 'Les cathédrales comme celle de Chartres sont construites par…', r: 'les bourgeois, le clergé et des artisans spécialisés', f: ['les esclaves romains', 'les pharaons'], e: 'Une cathédrale demande des décennies de travail : architectes, tailleurs de pierre, verriers, payés par l\'évêque et les bourgeois.', doc: ['Cathédrale de Chartres - dessin - btv1b77413691.jpg', 'La cathédrale de Chartres, dessin du XIXe siècle'], n: 1 },
+  { q: 'Le château fort, au Moyen Âge, sert à…', r: 'protéger le seigneur et les habitants de ses terres', f: ['accueillir les pèlerins', 'stocker le blé du roi'], e: 'Le <strong>château</strong> est le centre de la seigneurie.' },   /* v24 */
+  { q: 'Un serf est…', r: 'un paysan attaché à la terre de son seigneur', f: ['un chevalier', 'un moine'], e: 'Le <strong>serf</strong> ne peut pas quitter la seigneurie.' },   /* v24 */
+  { q: 'Un jeune noble est adoubé : cela veut dire…', r: 'qu\'il devient chevalier lors d\'une cérémonie', f: ['qu\'il entre au monastère', 'qu\'il devient roi'], e: 'L\'<strong>adoubement</strong> fait de lui un chevalier.' },   /* v24 */
+  { q: 'Les foires de Champagne, aux XIIe et XIIIe siècles, sont…', r: 'de grands marchés où viennent des marchands de toute l\'Europe', f: ['des fêtes religieuses', 'des batailles'], e: 'Le <strong>commerce</strong> reprend et les villes grandissent.' },   /* v24 */
 ];
 const H65_EUROPE16 = [
   { q: 'Au XVIe siècle, l\'empereur Charles Quint règne sur…', r: 'l\'Espagne, les Pays-Bas, l\'Empire germanique et l\'Amérique espagnole', f: ['la France seulement', 'l\'Empire ottoman'], e: '<strong>Charles Quint</strong> règne sur un empire « où le soleil ne se couche jamais ».', doc: ['Titian - Emperor Charles V at Mühlberg - WGA22965.jpg', 'Charles Quint à cheval, par Titien (1548)'] },
@@ -1535,6 +1637,9 @@ const H65_EUROPE16 = [
   { q: 'Laurent de Médicis, à Florence, est un exemple de…', r: 'prince de la Renaissance, mécène des artistes', f: ['roi absolu', 'moine copiste'], e: 'Les princes de la Renaissance, comme <strong>Laurent de Médicis</strong> ou François Ier, protègent les artistes.', doc: ['Portrait of Lorenzo de\' Medici, the Magnificent (1449–1492), by Giorgio Vasari - Uffizi Gallery.jpg', 'Laurent de Médicis, par Giorgio Vasari'], n: 1 },
   { q: 'En 1661, Louis XIV décide de gouverner seul. C\'est le début de…', r: 'la monarchie absolue', f: ['la République', 'la démocratie'], e: 'À la mort de Mazarin (1661), <strong>Louis XIV</strong> gouverne sans Premier ministre : la <strong>monarchie absolue</strong> s\'affirme.', n: 1 },
   { q: 'En 1453, Constantinople est prise par…', r: 'les Ottomans', f: ['les Mongols', 'les Vikings'], e: 'En <strong>1453</strong>, le sultan Mehmed II prend Constantinople : l\'Empire byzantin disparaît. La ville deviendra Istanbul.', n: 1 },
+  { q: 'Léonard de Vinci, Michel-Ange et Raphaël sont des artistes de…', r: 'la Renaissance italienne', f: ['l\'Antiquité romaine', 'l\'époque romane'], e: 'La <strong>Renaissance</strong> naît en Italie.' },   /* v24 */
+  { q: 'Jean Calvin est…', r: 'un réformateur protestant installé à Genève', f: ['un pape', 'un explorateur'], e: '<strong>Calvin</strong> répand la Réforme en France et en Suisse.' },   /* v24 */
+  { q: 'Le concile de Trente, réuni de 1545 à 1563…', r: 'réforme l\'Église catholique face aux protestants', f: ['crée l\'Église protestante', 'sépare l\'Église d\'Orient'], e: 'C\'est la <strong>Réforme catholique</strong>.' },   /* v24 */
 ];
 const H65_REPERES = [
   [-400000, 'la maîtrise du feu', 'vers 400 000 av. J.-C.'], [-300000, 'les plus anciens Homo sapiens connus (Maroc)', 'vers 300 000 av. J.-C.'], [-10000, 'le début du Néolithique au Proche-Orient', 'vers 10 000 av. J.-C.'],
@@ -1574,6 +1679,10 @@ const G65_REPERER = [
   { q: 'Sur la carte de Mercator, le Groenland paraît aussi grand que l\'Afrique. En réalité, l\'Afrique est…', r: 'environ quatorze fois plus grande', f: ['aussi grande', 'plus petite'], e: 'Toute carte <strong>déforme</strong> la Terre, qui est ronde. La projection de <strong>Mercator</strong> grossit les régions proches des pôles.' },
   { q: 'Une <strong>projection</strong>, c\'est…', r: 'une façon de représenter la Terre ronde sur une carte plate', f: ['un film au cinéma', 'une ligne imaginaire'], e: 'Mercator, Peters, Lambert, Equal Earth : chaque <strong>projection</strong> déforme quelque chose (les surfaces, les formes ou les distances). La carte de cette appli utilise <strong>Equal Earth</strong>, qui respecte les surfaces.', n: 1 },
   { q: 'Quel est le plus grand océan du monde ?', r: 'l\'océan Pacifique', f: ['l\'océan Atlantique', 'l\'océan Indien'], e: 'Le <strong>Pacifique</strong> couvre à lui seul près d\'un tiers de la surface de la Terre.', carte: 'monde|ocean:océan Pacifique' },
+  { q: 'La latitude d\'un lieu indique…', r: 'sa position au nord ou au sud de l\'équateur', f: ['son altitude', 'sa position par rapport à Greenwich'], e: 'La <strong>latitude</strong> se mesure à partir de l\'équateur.' },   /* v24 */
+  { q: 'La longitude d\'un lieu indique…', r: 'sa position à l\'est ou à l\'ouest du méridien de Greenwich', f: ['sa distance à la mer', 'sa position par rapport à l\'équateur'], e: 'La <strong>longitude</strong> se mesure à partir du méridien de Greenwich.' },   /* v24 */
+  { q: 'Quel est le plus grand continent ?', r: 'l\'Asie', f: ['l\'Afrique', 'l\'Europe'], e: 'L\'<strong>Asie</strong> est aussi le plus peuplé.' },   /* v24 */
+  { q: 'Un planisphère, c\'est…', r: 'une carte du monde entier représenté à plat', f: ['un globe', 'une carte de France'], e: 'Le <strong>planisphère</strong> déforme un peu la Terre, qui est ronde.' },   /* v24 */
 ];
 const G65_PEUPLEMENT = [
   { q: 'Les trois grands <strong>foyers de peuplement</strong> du monde sont…', r: 'l\'Asie de l\'Est, l\'Asie du Sud et l\'Europe', f: ['le Sahara, l\'Amazonie et l\'Antarctique', 'l\'Australie, le Canada et la Russie'], e: 'Ces trois <strong>foyers</strong> rassemblent plus de la moitié de l\'humanité. Les <strong>vides</strong> : déserts, forêts denses, hautes montagnes, régions polaires.' },
@@ -1583,6 +1692,11 @@ const G65_PEUPLEMENT = [
   { q: 'Dans quel pays la population augmente-t-elle très vite, avec beaucoup de naissances ?', r: 'le Nigeria', f: ['le Japon', 'l\'Allemagne'], e: 'Au <strong>Nigeria</strong>, la natalité est forte : la population est très jeune et augmente vite. Au Japon, elle vieillit et diminue.', carte: 'monde|pays:le Nigeria', n: 1 },
   { q: 'Quel est ce pays où la population vieillit et diminue ?', r: 'le Japon', f: ['le Nigeria', 'l\'Inde'], e: 'Au <strong>Japon</strong>, peu de naissances et une longue espérance de vie : la population <strong>vieillit</strong>.', carte: 'monde|pays:le Japon', n: 1 },
   { q: 'Quel est ce pays, le plus peuplé du monde depuis 2023 ?', r: 'l\'Inde', f: ['la Chine', 'les États-Unis'], e: 'L\'<strong>Inde</strong> a dépassé la Chine en 2023 : plus de 1,4 milliard d\'habitants chacune.', carte: 'monde|pays:l\'Inde' },
+  { q: 'La densité de population, c\'est…', r: 'le nombre d\'habitants par kilomètre carré', f: ['le nombre de naissances par an', 'la surface d\'un pays'], e: 'On divise la population par la surface.' },   /* v24 */
+  { q: 'Les régions très peu peuplées du monde sont souvent…', r: 'les déserts, les hautes montagnes et les régions polaires', f: ['les littoraux', 'les grandes vallées fluviales'], e: 'Les conditions y sont difficiles.' },   /* v24 */
+  { q: 'Le taux de mortalité mesure…', r: 'le nombre de décès pour mille habitants en un an', f: ['le nombre de naissances', 'l\'âge moyen'], e: 'Il se compare au <strong>taux de natalité</strong>.' },   /* v24 */
+  { q: 'Un foyer de peuplement, c\'est…', r: 'une région où vivent de très nombreux habitants', f: ['un désert', 'une ville abandonnée'], e: 'Exemples : l\'Asie de l\'Est, l\'Asie du Sud, l\'Europe.' },   /* v24 */
+  { q: 'La majorité de la population mondiale vit…', r: 'en Asie', f: ['en Europe', 'en Amérique'], e: 'Environ six humains sur dix vivent en <strong>Asie</strong>.' },   /* v24 */
 ];
 const G65_METROPOLE = [
   { q: 'Une <strong>métropole</strong>, c\'est…', r: 'une très grande ville qui concentre population, richesses et pouvoirs', f: ['un petit village', 'une ville sans habitants'], e: 'Une <strong>métropole</strong> attire les sièges d\'entreprises, les universités, les grands équipements (aéroport, bourse).' },
@@ -1593,6 +1707,10 @@ const G65_METROPOLE = [
   { q: 'Quelle est cette métropole d\'Amérique du Sud ?', r: 'São Paulo', f: ['Mexico', 'Buenos Aires'], e: '<strong>São Paulo</strong> (Brésil) est la plus grande métropole d\'Amérique du Sud.', carte: 'monde|ville:São Paulo', n: 1 },
   { q: 'Quelle est cette métropole d\'Amérique centrale ?', r: 'Mexico', f: ['Los Angeles', 'São Paulo'], e: '<strong>Mexico</strong> est l\'une des plus grandes métropoles du monde.', carte: 'monde|ville:Mexico', n: 1 },
   { q: 'Pourquoi les métropoles attirent-elles autant d\'habitants ?', r: 'pour les emplois, les études, les services', f: ['parce que la vie y est calme et bon marché', 'parce qu\'il n\'y a pas d\'embouteillages'], e: 'Les métropoles offrent des <strong>emplois</strong>, des universités, des hôpitaux, des loisirs ; mais aussi pollution, embouteillages, logements chers.' },
+  { q: 'Une mégapole est une ville de plus de…', r: '10 millions d\'habitants', f: ['100 000 habitants', '1 milliard d\'habitants'], e: 'Tokyo, Delhi, Shanghai, Le Caire sont des <strong>mégapoles</strong>.' },   /* v24 */
+  { q: 'L\'étalement urbain, c\'est…', r: 'l\'extension des villes sur les campagnes autour', f: ['la construction de gratte-ciel', 'la disparition des villes'], e: 'Les villes grandissent vers l\'extérieur.' },   /* v24 */
+  { q: 'Le CBD (<em>Central Business District</em>), c\'est…', r: 'le quartier des affaires', f: ['un quartier pauvre', 'une zone agricole'], e: 'Il concentre les sièges d\'entreprises et les banques.' },   /* v24 */
+  { q: 'Pour limiter les embouteillages, beaucoup de métropoles développent…', r: 'les transports en commun (métro, tramway)', f: ['de nouvelles autoroutes au centre', 'les vols en avion entre quartiers'], e: 'Les <strong>transports en commun</strong> polluent moins.' },   /* v24 */
 ];
 const G65_CONTRAINTES = [
   { q: 'Une <strong>contrainte naturelle</strong>, c\'est…', r: 'une difficulté imposée par la nature (froid, sécheresse, relief…)', f: ['une loi du gouvernement', 'un embouteillage'], e: 'Le froid, la sécheresse, la pente, l\'altitude, la forêt dense rendent la vie difficile : ce sont des <strong>contraintes naturelles</strong>.' },
@@ -1603,6 +1721,10 @@ const G65_CONTRAINTES = [
   { q: 'Quelles sont ces montagnes, les plus hautes du monde ?', r: 'l\'Himalaya', f: ['les Alpes', 'les Andes'], e: 'L\'<strong>Himalaya</strong> porte l\'Everest (8 849 m).', carte: 'monde|zone:l\'Himalaya' },
   { q: 'Les Pays-Bas, dont une grande partie est sous le niveau de la mer, se protègent par…', r: 'des digues et des polders', f: ['des forêts', 'des volcans'], e: 'Les <strong>digues</strong> retiennent la mer ; les <strong>polders</strong> sont des terres gagnées sur la mer et asséchées.', n: 1 },
   { q: 'Quel delta, très peuplé, est menacé par la montée de la mer ?', r: 'le delta du Gange (Bangladesh)', f: ['le Sahara', 'les Alpes'], e: 'Le <strong>delta du Gange</strong> est l\'une des régions les plus peuplées et les plus menacées par la submersion marine.', doc: ['Ganges River Delta, Bangladesh, India.jpg', 'Le delta du Gange vu par un satellite de la NASA'], n: 1 },
+  { q: 'Les régions polaires sont difficiles à habiter à cause…', r: 'du froid extrême', f: ['de la chaleur', 'des volcans'], e: 'Il y fait très froid et la nuit dure des mois en hiver.' },   /* v24 */
+  { q: 'Les Inuits vivent…', r: 'dans l\'Arctique (Groenland, nord du Canada)', f: ['dans le Sahara', 'en Amazonie'], e: 'Ils se sont adaptés au grand froid.' },   /* v24 */
+  { q: 'Une oasis permet de vivre dans le désert grâce…', r: 'à la présence d\'eau', f: ['à la neige', 'à la forêt'], e: 'L\'eau d\'une source ou d\'une nappe permet de cultiver.' },   /* v24 */
+  { q: 'Le Sahara est…', r: 'le plus grand désert chaud du monde', f: ['une forêt tropicale', 'une chaîne de montagnes'], e: 'Il couvre une grande partie de l\'Afrique du Nord.' },   /* v24 */
 ];
 const G65_RISQUES = [
   { q: 'Un <strong>aléa</strong>, c\'est…', r: 'un phénomène naturel ou humain qui peut se produire (séisme, cyclone, accident)', f: ['les dégâts causés', 'les personnes protégées'], e: '<strong>Aléa</strong> × <strong>vulnérabilité</strong> = <strong>risque</strong>. Un séisme dans un désert vide est un aléa, pas une catastrophe.' },
@@ -1611,6 +1733,12 @@ const G65_RISQUES = [
   { q: 'Le dérèglement climatique rend plus fréquents…', r: 'les canicules, les sécheresses, les fortes pluies', f: ['les séismes', 'les éruptions volcaniques'], e: 'Le <strong>réchauffement</strong> aggrave les risques climatiques. Les séismes et les volcans, eux, ne dépendent pas du climat.' },
   { q: 'Un risque <strong>anthropique</strong> est un risque…', r: 'causé par les activités humaines', f: ['causé uniquement par la nature', 'qui n\'existe pas'], e: 'Accident d\'usine chimique, de centrale nucléaire (Tchernobyl, 1986 ; Fukushima, 2011) : risques <strong>anthropiques</strong>.', n: 1 },
   { q: 'Face à un même séisme, pourquoi un pays riche compte-t-il en général moins de morts qu\'un pays pauvre ?', r: 'grâce aux constructions antisismiques, à la prévention et aux secours', f: ['parce que la terre y tremble moins', 'par hasard'], e: 'Normes de construction, alertes, exercices, secours organisés : la <strong>prévention</strong> réduit la vulnérabilité.', n: 1 },
+  { q: 'Un séisme, c\'est…', r: 'un tremblement de terre', f: ['une tempête', 'une inondation'], e: 'Le sol tremble quand les plaques bougent.' },   /* v24 */
+  { q: 'Un tsunami est…', r: 'une vague géante provoquée par un séisme sous la mer', f: ['un vent violent', 'une éruption de volcan'], e: 'Le <strong>tsunami</strong> de 2004 a frappé l\'océan Indien.' },   /* v24 */
+  { q: 'Un risque majeur, c\'est la rencontre…', r: 'd\'un aléa et d\'une population vulnérable', f: ['de deux volcans', 'de la pluie et du soleil'], e: 'Sans population exposée, il n\'y a pas de <strong>risque</strong>.' },   /* v24 */
+  { q: 'Pour se protéger des séismes, le Japon construit…', r: 'des bâtiments parasismiques', f: ['des maisons en paille', 'des tours sans fondations'], e: 'Les bâtiments <strong>parasismiques</strong> résistent aux secousses.' },   /* v24 */
+  { q: 'Une crue, c\'est…', r: 'la montée des eaux d\'un cours d\'eau', f: ['la baisse de la mer', 'un tremblement de terre'], e: 'Une <strong>crue</strong> peut provoquer une inondation.' },   /* v24 */
+  { q: 'Un plan de prévention des risques (PPR) sert à…', r: 'interdire ou limiter les constructions dans les zones dangereuses', f: ['construire plus près des rivières', 'prévoir la météo'], e: 'On évite de bâtir là où l\'aléa est fort.' },   /* v24 */
 ];
 /* 5e */
 const G65_DEMO = [
@@ -1620,6 +1748,12 @@ const G65_DEMO = [
   { q: 'Les pays où la croissance démographique est la plus forte se trouvent surtout…', r: 'en Afrique subsaharienne', f: ['en Europe', 'en Amérique du Nord'], e: 'L\'<strong>Afrique subsaharienne</strong> a la fécondité la plus forte : sa population pourrait doubler d\'ici 2050.' },
   { q: 'La <strong>transition démographique</strong>, c\'est…', r: 'le passage d\'une forte natalité et mortalité à une faible natalité et mortalité', f: ['une migration vers les villes', 'une guerre'], e: 'D\'abord la mortalité baisse (progrès de la médecine), puis la natalité : la population augmente vite entre les deux.', n: 1 },
   { q: 'La favela de Rocinha, à Rio, montre…', r: 'la pauvreté au cœur d\'une grande métropole', f: ['un quartier d\'affaires', 'un village de campagne'], e: 'Les <strong>inégalités</strong> existent entre pays, mais aussi à l\'intérieur d\'une même ville.', doc: ['Favela Rocinha.jpg', 'La favela de Rocinha, à Rio de Janeiro'], n: 1 },
+  { q: 'Le taux de fécondité, c\'est…', r: 'le nombre moyen d\'enfants par femme', f: ['le nombre de décès', 'l\'âge moyen'], e: 'Il faut environ 2,1 enfants par femme pour renouveler une population.' },   /* v24 */
+  { q: 'Un pays où la population vieillit beaucoup, c\'est par exemple…', r: 'le Japon', f: ['le Niger', 'le Nigeria'], e: 'Au <strong>Japon</strong>, plus d\'un habitant sur quatre a plus de 65 ans.' },   /* v24 */
+  { q: 'L\'espérance de vie est plus faible…', r: 'dans les pays les plus pauvres', f: ['dans les pays les plus riches', 'partout la même'], e: 'L\'accès aux soins y est plus difficile.' },   /* v24 */
+  { q: 'Le pays le plus peuplé d\'Afrique est…', r: 'le Nigeria', f: ['l\'Égypte', 'le Maroc'], e: 'Le <strong>Nigeria</strong> compte plus de 200 millions d\'habitants.' },   /* v24 */
+  { q: 'Un bidonville se développe quand…', r: 'des habitants pauvres arrivent en ville plus vite qu\'on ne construit de logements', f: ['une ville se vide', 'on construit trop de logements'], e: 'Les nouveaux venus construisent eux-mêmes leur abri.' },   /* v24 */
+  { q: 'Les « pays du Nord » et les « pays du Sud » désignent surtout…', r: 'les pays riches et les pays en développement', f: ['les pays froids et les pays chauds', 'les deux hémisphères'], e: 'C\'est une opposition de <strong>développement</strong>.' },   /* v24 */
 ];
 const G65_RESSOURCES = [
   { q: 'Une énergie <strong>renouvelable</strong>, c\'est…', r: 'une énergie qui ne s\'épuise pas (soleil, vent, eau)', f: ['le pétrole', 'le charbon'], e: 'Soleil, vent, eau, bois, géothermie : <strong>renouvelables</strong>. Pétrole, gaz, charbon, uranium : <strong>non renouvelables</strong> (ils s\'épuisent).' },
@@ -1628,6 +1762,12 @@ const G65_RESSOURCES = [
   { q: 'Pour nourrir une humanité en croissance, on peut…', r: 'produire plus et mieux, réduire le gaspillage', f: ['supprimer l\'agriculture', 'arrêter de manger'], e: 'Augmenter les rendements, développer une agriculture durable, réduire le <strong>gaspillage</strong> (environ un tiers de la nourriture produite est perdu).' },
   { q: 'Le <strong>développement durable</strong>, c\'est…', r: 'répondre aux besoins d\'aujourd\'hui sans compromettre ceux des générations futures', f: ['produire toujours plus sans limite', 'interdire toute industrie'], e: 'Le <strong>développement durable</strong> concilie économie, société et environnement.', n: 1 },
   { q: 'L\'<strong>irrigation</strong>, c\'est…', r: 'apporter de l\'eau aux cultures par des canaux ou des tuyaux', f: ['drainer un marais', 'construire une digue'], e: 'L\'<strong>irrigation</strong> permet de cultiver en région sèche, mais consomme beaucoup d\'eau.', n: 1 },
+  { q: 'Le pétrole est une énergie…', r: 'fossile et non renouvelable', f: ['renouvelable', 'inépuisable'], e: 'Le <strong>pétrole</strong> s\'est formé en millions d\'années.' },   /* v24 */
+  { q: 'Une éolienne produit de l\'électricité grâce…', r: 'au vent', f: ['au soleil', 'au charbon'], e: 'L\'<strong>éolienne</strong> utilise une énergie renouvelable.' },   /* v24 */
+  { q: 'Le dessalement permet…', r: 'de rendre l\'eau de mer potable', f: ['de fabriquer du sel de table', 'de produire du pétrole'], e: 'Il coûte cher en énergie.' },   /* v24 */
+  { q: 'L\'agriculture biologique…', r: 'n\'utilise pas de pesticides chimiques de synthèse', f: ['utilise plus de produits chimiques', 'n\'élève jamais d\'animaux'], e: 'Elle respecte des règles strictes.' },   /* v24 */
+  { q: 'La déforestation, c\'est…', r: 'la destruction des forêts', f: ['la plantation d\'arbres', 'la protection des forêts'], e: 'Elle menace l\'Amazonie et l\'Indonésie.' },   /* v24 */
+  { q: 'Économiser l\'eau au quotidien, c\'est par exemple…', r: 'prendre une douche plutôt qu\'un bain', f: ['laisser couler le robinet', 'arroser en plein soleil'], e: 'Une douche utilise beaucoup moins d\'eau.' },   /* v24 */
 ];
 const G65_CLIMAT = [
   { q: 'Le changement climatique actuel est surtout causé par…', r: 'les gaz à effet de serre émis par les activités humaines', f: ['le Soleil qui s\'éteint', 'les séismes'], e: 'Les rejets de <strong>CO₂</strong> et de méthane (énergies fossiles, déforestation, élevage) renforcent l\'<strong>effet de serre</strong>.' },
@@ -1636,6 +1776,12 @@ const G65_CLIMAT = [
   { q: 'Pour limiter le réchauffement, on peut…', r: 'économiser l\'énergie et développer les énergies renouvelables', f: ['brûler plus de charbon', 'couper les forêts'], e: 'C\'est l\'<strong>atténuation</strong> ; l\'<strong>adaptation</strong>, c\'est se préparer aux effets (digues, végétaliser les villes).' },
   { q: 'L\'accord de Paris (2015) vise à…', r: 'limiter le réchauffement bien en dessous de 2 °C', f: ['interdire les voitures', 'supprimer les frontières'], e: 'Lors de la COP21 à Paris, presque tous les pays se sont engagés à limiter le réchauffement.', n: 1 },
   { q: 'La centrale de Fukushima (Japon) a été frappée en 2011 par…', r: 'un tsunami provoqué par un séisme', f: ['un ouragan', 'une sécheresse'], e: 'En 2011, un séisme puis un <strong>tsunami</strong> ont provoqué un accident nucléaire : un aléa naturel déclenche un risque technologique.', n: 1 },
+  { q: 'Les gaz à effet de serre, comme le CO2…', r: 'retiennent la chaleur dans l\'atmosphère', f: ['refroidissent la Terre', 'protègent des tremblements de terre'], e: 'Trop de ces gaz réchauffent la planète.' },   /* v24 */
+  { q: 'Le GIEC est un groupe de scientifiques qui étudie…', r: 'le changement climatique', f: ['les volcans', 'la population mondiale'], e: 'Il publie des rapports pour les gouvernements.' },   /* v24 */
+  { q: 'La fonte des glaciers et des calottes glaciaires entraîne…', r: 'la montée du niveau des mers', f: ['la baisse du niveau des mers', 'plus de neige partout'], e: 'L\'eau des glaces terrestres rejoint l\'océan.' },   /* v24 */
+  { q: 'Un réfugié climatique quitte son lieu de vie à cause…', r: 'des effets du changement climatique (sécheresse, montée des eaux)', f: ['des vacances', 'd\'un nouveau travail'], e: 'Le climat rend certaines régions difficiles à habiter.' },   /* v24 */
+  { q: 'Prendre le train plutôt que l\'avion permet…', r: 'de rejeter beaucoup moins de gaz à effet de serre', f: ['d\'aller toujours plus vite', 'de polluer davantage'], e: 'Le <strong>train</strong> électrique émet peu de CO2.' },   /* v24 */
+  { q: 'Les îles basses du Pacifique, comme Tuvalu, sont menacées par…', r: 'la montée du niveau de la mer', f: ['le froid', 'la sécheresse des glaciers'], e: 'Leurs terres sont à peine au-dessus de l\'eau.' },   /* v24 */
 ];
 const G65_CARTES_IDS = {
   lignes: ['monde|ligne:l\'équateur', 'monde|ligne:le tropique du Cancer', 'monde|ligne:le tropique du Capricorne', 'monde|ligne:le cercle polaire arctique', 'monde|ligne:le cercle polaire antarctique', 'monde|ligne:le méridien de Greenwich'],
@@ -1693,6 +1839,9 @@ const H43_XVIII = [
   { q: 'Le 18 brumaire an VIII (novembre 1799), Bonaparte…', r: 'prend le pouvoir par un coup d\'État', f: ['est battu à Waterloo', 'abolit l\'esclavage'], e: 'Par le coup d\'État du <strong>18 Brumaire</strong>, Bonaparte devient Premier consul ; il se fait sacrer empereur en 1804.', n: 1 },
   { q: 'Quelle bataille, en 1815, marque la fin de l\'Empire de Napoléon ?', r: 'Waterloo', f: ['Austerlitz', 'Verdun'], e: 'Vaincu à <strong>Waterloo</strong> (juin 1815), Napoléon est exilé à Sainte-Hélène.', n: 1 },
   { q: 'Le Code civil (1804), les préfets, le baccalauréat… Napoléon…', r: 'consolide certains acquis de la Révolution dans un régime autoritaire', f: ['rétablit tous les privilèges', 'crée une démocratie parlementaire'], e: 'Égalité devant la loi, propriété : Napoléon garde des acquis de 1789, mais supprime les libertés politiques.', n: 1 },
+  { q: 'La Déclaration des droits de l\'homme et du citoyen est adoptée en…', r: '1789', f: ['1792', '1815'], e: 'Le 26 août <strong>1789</strong> : « Les hommes naissent et demeurent libres et égaux en droits ».' },   /* v24 */
+  { q: 'Qui écrit <em>Du contrat social</em>, en 1762 ?', r: 'Jean-Jacques Rousseau', f: ['Voltaire', 'Montesquieu'], e: '<strong>Rousseau</strong> y défend la souveraineté du peuple.' },   /* v24 */
+  { q: 'La Convention abolit l\'esclavage dans les colonies en 1794. Napoléon le rétablit en…', r: '1802', f: ['1789', '1848'], e: 'Rétabli en <strong>1802</strong>, l\'esclavage est aboli définitivement en 1848.' },   /* v24 */
 ];
 const H43_XIX = [
   { q: 'La révolution industrielle commence à la fin du XVIIIe siècle en…', r: 'Grande-Bretagne', f: ['Russie', 'Italie'], e: 'Charbon, machine à vapeur, textile : la <strong>Grande-Bretagne</strong> est le premier pays industriel.', doc: ['Philipp Jakob Loutherbourg d. J. 002.jpg', 'Coalbrookdale la nuit, par Loutherbourg (1801)'] },
@@ -1702,6 +1851,11 @@ const H43_XIX = [
   { q: 'La colonisation est justifiée à l\'époque par l\'idée d\'une « mission civilisatrice ». Aujourd\'hui, l\'historien y voit…', r: 'une domination fondée sur la violence et l\'inégalité', f: ['une aide désintéressée', 'un simple voyage'], e: 'Conquêtes militaires, exploitation des ressources, inégalités : la colonisation est une <strong>domination</strong>.', n: 1 },
   { q: 'Le <strong>prolétariat</strong>, c\'est…', r: 'l\'ensemble des ouvriers qui ne possèdent que leur force de travail', f: ['les propriétaires d\'usines', 'les nobles'], e: 'Karl Marx oppose le <strong>prolétariat</strong> (ouvriers) à la <strong>bourgeoisie</strong> (propriétaires).', n: 1 },
   { q: 'Le <strong>Petit Journal</strong>, journal populaire bon marché, montre que…', r: 'la presse devient un média de masse', f: ['personne ne lit au XIXe siècle', 'les journaux sont interdits'], e: 'Avec l\'école et les progrès de l\'imprimerie, la <strong>presse</strong> touche des millions de lecteurs à la fin du XIXe siècle.', n: 1 },
+  { q: 'Le chemin de fer se développe en France surtout à partir des années…', r: '1840', f: ['1780', '1910'], e: 'Les grandes lignes partent de Paris à partir des années <strong>1840</strong>.' },   /* v24 */
+  { q: 'L\'exode rural, au XIXe siècle, c\'est…', r: 'le départ des paysans vers les villes et les usines', f: ['l\'arrivée de citadins à la campagne', 'le départ des Français vers les colonies'], e: 'L\'<strong>exode rural</strong> fournit la main-d\'œuvre des usines.' },   /* v24 */
+  { q: 'En 1848, Karl Marx et Friedrich Engels publient…', r: 'le <em>Manifeste du Parti communiste</em>', f: ['le Code civil', 'la Déclaration des droits de l\'homme'], e: 'Le <strong>Manifeste</strong> appelle les prolétaires à s\'unir.' },   /* v24 */
+  { q: 'En 1884, la loi Waldeck-Rousseau autorise en France…', r: 'les syndicats', f: ['le vote des femmes', 'le travail des enfants dès 8 ans'], e: 'Les ouvriers peuvent désormais s\'organiser en <strong>syndicats</strong>.' },   /* v24 */
+  { q: 'Au XIXe siècle, la France commence la conquête de…', r: 'l\'Algérie, à partir de 1830', f: ['le Canada', 'le Brésil'], e: 'La conquête de l\'<strong>Algérie</strong> commence en 1830.' },   /* v24 */
 ];
 const H43_FRANCE19 = [
   { q: 'En 1830, les « Trois Glorieuses »…', r: 'renversent le roi Charles X', f: ['proclament l\'Empire', 'donnent le vote aux femmes'], e: 'Delacroix a peint <em>La Liberté guidant le peuple</em> en souvenir des <strong>Trois Glorieuses</strong> (juillet 1830).', doc: ['Eugène Delacroix - La liberté guidant le peuple.jpg', 'La Liberté guidant le peuple, par Eugène Delacroix (1830)'] },
@@ -1712,6 +1866,10 @@ const H43_FRANCE19 = [
   { q: 'Hubertine Auclert se bat, à la fin du XIXe siècle, pour…', r: 'le droit de vote des femmes', f: ['le retour du roi', 'la colonisation'], e: '<strong>Hubertine Auclert</strong> est une figure du féminisme : elle réclame les droits politiques des femmes.', doc: ['Hubertine Auclert 1910.jpg', 'Hubertine Auclert en 1910'], n: 1 },
   { q: 'Quelles sont les grandes lois républicaines des années 1880 ?', r: 'liberté de la presse, liberté syndicale, école gratuite, laïque et obligatoire', f: ['rétablissement de l\'esclavage', 'suppression du suffrage universel'], e: 'Liberté de la <strong>presse</strong> (1881), de réunion, <strong>école</strong> (1881-1882), liberté <strong>syndicale</strong> (1884) : la République s\'enracine.', n: 1 },
   { q: 'La loi de 1905 garantit…', r: 'la liberté de conscience et la séparation des Églises et de l\'État', f: ['le vote des femmes', 'la gratuité des transports'], e: 'La loi du 9 décembre 1905 fonde la <strong>laïcité</strong> : l\'État ne reconnaît ni ne finance aucun culte.', n: 1 },
+  { q: 'Louis-Napoléon Bonaparte, neveu de Napoléon Ier, devient l\'empereur Napoléon III en…', r: '1852', f: ['1815', '1870'], e: 'Le Second Empire dure de 1852 à 1870.' },   /* v24 */
+  { q: 'La défaite de Sedan, en 1870, entraîne…', r: 'la chute du Second Empire', f: ['la Révolution française', 'la fin de la IIIe République'], e: 'Après <strong>Sedan</strong>, la République est proclamée le 4 septembre 1870.' },   /* v24 */
+  { q: 'Victor Schœlcher fait abolir définitivement l\'esclavage en…', r: '1848', f: ['1789', '1905'], e: 'Le décret d\'abolition est signé en <strong>1848</strong>.' },   /* v24 */
+  { q: 'La loi Ferry de 1882 rend l\'école primaire…', r: 'obligatoire et laïque', f: ['payante', 'réservée aux garçons'], e: 'En 1881 elle devient gratuite ; en 1882, <strong>obligatoire et laïque</strong>.' },   /* v24 */
 ];
 /* ---------- HISTOIRE, 3e ---------- */
 const H43_GUERRES = [
@@ -1738,6 +1896,9 @@ const H43_MONDE45 = [
   { q: 'Ce document montre Reagan et Gorbatchev signant un traité en 1987. Il illustre…', r: 'le rapprochement entre les deux blocs à la fin de la guerre froide', f: ['le début de la guerre froide', 'la crise de 1929'], e: 'Le traité de 1987 supprime des missiles nucléaires : la tension Est-Ouest retombe.', doc: ['Reagan and Gorbachev signing.jpg', 'Reagan et Gorbatchev signent le traité sur les forces nucléaires, 1987'], n: 1 },
   { q: 'Le 11 septembre 2001…', r: 'des attentats terroristes frappent les États-Unis', f: ['le mur de Berlin tombe', 'l\'euro est créé'], e: 'Les attentats d\'<strong>Al-Qaïda</strong> à New York et Washington font près de 3 000 morts.', n: 1 },
   { q: 'Qui prononce la déclaration du 9 mai 1950, acte fondateur de la construction européenne ?', r: 'Robert Schuman', f: ['Charles de Gaulle', 'Winston Churchill'], e: '<strong>Robert Schuman</strong> propose de mettre en commun le charbon et l\'acier : la CECA naît en 1951.', n: 1 },
+  { q: 'L\'Organisation des Nations unies (ONU) est créée en…', r: '1945', f: ['1919', '1957'], e: 'L\'<strong>ONU</strong> naît en 1945 pour maintenir la paix.' },   /* v24 */
+  { q: 'La crise de Cuba, en 1962, oppose…', r: 'les États-Unis et l\'URSS au sujet de missiles nucléaires', f: ['la France et l\'Algérie', 'la Chine et le Japon'], e: 'Le monde frôle la guerre nucléaire en octobre <strong>1962</strong>.' },   /* v24 */
+  { q: 'L\'URSS disparaît en…', r: '1991', f: ['1961', '1945'], e: 'Fin <strong>1991</strong>, l\'URSS éclate en quinze États.' },   /* v24 */
 ];
 const H43_REPUBLIQUE = [
   { q: 'Les femmes votent pour la première fois en France en…', r: '1945', f: ['1848', '1968'], e: 'Accordé par l\'ordonnance de 1944, le droit de vote des femmes s\'exerce pour la première fois aux municipales d\'avril <strong>1945</strong>.' },
@@ -1748,6 +1909,10 @@ const H43_REPUBLIQUE = [
   { q: 'Une <strong>cohabitation</strong>, c\'est quand…', r: 'le président et le Premier ministre sont de camps opposés', f: ['deux présidents gouvernent ensemble', 'le Parlement est supprimé'], e: 'Première cohabitation en <strong>1986</strong> : le président Mitterrand (gauche) nomme Jacques Chirac (droite) Premier ministre.', n: 1 },
   { q: 'La loi Veil (1975), défendue par Simone Veil…', r: 'autorise l\'interruption volontaire de grossesse', f: ['crée l\'euro', 'abolit la peine de mort'], e: 'Ministre de la Santé, <strong>Simone Veil</strong> fait voter la loi sur l\'<strong>IVG</strong> en 1975.', n: 1 },
   { q: 'La peine de mort est abolie en France en…', r: '1981', f: ['1789', '1945'], e: 'Défendue par le garde des Sceaux Robert Badinter, l\'<strong>abolition de la peine de mort</strong> est votée en 1981.', n: 1 },
+  { q: 'Mai 1968, en France, c\'est…', r: 'un grand mouvement de contestation des étudiants et de grèves ouvrières', f: ['la fin de la guerre d\'Algérie', 'l\'élection de François Mitterrand'], e: '<strong>Mai 68</strong> bouscule la société française.' },   /* v24 */
+  { q: 'En France, la majorité et le droit de vote passent à 18 ans en…', r: '1974', f: ['1945', '1958'], e: 'Sous Valéry Giscard d\'Estaing, en <strong>1974</strong>.' },   /* v24 */
+  { q: 'Le président de la République est élu au suffrage universel direct, sous la Ve République, depuis…', r: '1962', f: ['1946', '1981'], e: 'La réforme est adoptée par référendum en <strong>1962</strong>.' },   /* v24 */
+  { q: 'La loi sur la parité (2000) oblige…', r: 'les partis à présenter autant de femmes que d\'hommes aux élections', f: ['les femmes à voter', 'les entreprises à embaucher des hommes'], e: 'La <strong>parité</strong> vise l\'égalité dans la vie politique.' },   /* v24 */
 ];
 const H43_REPERES = [
   [1751, 'le premier volume de l\'Encyclopédie'], [1776, 'la déclaration d\'indépendance des États-Unis'], [1789, 'la Révolution française'], [1792, 'la proclamation de la Ire République'],
@@ -1782,6 +1947,15 @@ const G43_URBAIN = [
   { q: 'Cette photographie de Shanghai montre…', r: 'le quartier d\'affaires de Pudong', f: ['un village de pêcheurs', 'un bidonville'], e: 'En trente ans, <strong>Pudong</strong> est devenu le symbole de la puissance économique chinoise.', doc: ['Shanghai skyline waterfront pudong 5166168 69 70.jpg', 'Le quartier de Pudong, à Shanghai'] },
   { q: 'Une ville « inégalement connectée » à la mondialisation, c\'est une ville…', r: 'peu reliée aux grands réseaux (aéroports, ports, Internet)', f: ['sans aucun habitant', 'très riche'], e: 'Beaucoup de villes d\'Afrique ou d\'Asie, même très peuplées, sont peu reliées aux réseaux mondiaux.', n: 1 },
   { q: 'Les <strong>périphéries</strong> d\'une ville, ce sont…', r: 'les espaces autour du centre, souvent moins favorisés', f: ['le cœur historique', 'les gratte-ciel'], e: 'Centre et <strong>périphérie</strong> : une opposition clé de la géographie, à toutes les échelles.', n: 1 },
+  { q: 'Une mégapole est…', r: 'une ville de plus de dix millions d\'habitants', f: ['un village de montagne', 'une ville de dix mille habitants'], e: 'Tokyo, Delhi, Shanghai sont des <strong>mégapoles</strong>.' },   /* v23 */
+  { q: 'Une ville connectée au monde par ses ports, aéroports et sièges d\'entreprises est…', r: 'une métropole mondiale', f: ['un bourg rural', 'une ville fantôme'], e: 'Les <strong>métropoles mondiales</strong> sont les nœuds de la mondialisation.' },   /* v23 */
+  { q: 'Les villes de plus de 10 millions d\'habitants sont surtout situées…', r: 'en Asie', f: ['en Europe', 'en Océanie'], e: 'Tokyo, Delhi, Shanghai, Dacca… la plupart des <strong>mégapoles</strong> sont en Asie.' },   /* v23 */
+  { q: 'La gentrification, c\'est…', r: 'l\'arrivée de populations aisées dans un quartier populaire', f: ['la construction de bidonvilles', 'la création d\'une ferme en ville'], e: 'La <strong>gentrification</strong> fait monter les loyers et change le quartier.' },   /* v23 */
+  { q: 'La ségrégation spatiale, c\'est…', r: 'la séparation des habitants dans des quartiers selon leurs revenus', f: ['la séparation des voitures et des vélos', 'le tri des déchets'], e: 'Riches et pauvres vivent dans des <strong>quartiers différents</strong>.' },   /* v23 */
+  { q: 'Une gated community est…', r: 'un quartier résidentiel fermé et gardé', f: ['un jardin public', 'une prison'], e: 'Les <strong>quartiers fermés</strong> se multiplient en Amérique et en Afrique du Sud.' },   /* v23 */
+  { q: 'Le périurbain s\'est développé grâce…', r: 'à la voiture individuelle', f: ['au cheval', 'au bateau'], e: 'La <strong>voiture</strong> a permis d\'habiter loin de son travail.' },   /* v23 */
+  { q: 'Les mobilités pendulaires, ce sont…', r: 'les trajets quotidiens entre domicile et travail', f: ['les voyages de vacances', 'les migrations définitives'], e: 'Chaque jour, des millions d\'actifs font des trajets <strong>pendulaires</strong>.' },   /* v23 */
+  { q: 'Un écoquartier, c\'est…', r: 'un quartier conçu pour respecter l\'environnement', f: ['un quartier sans habitants', 'une zone industrielle'], e: 'L\'<strong>écoquartier</strong> économise l\'énergie et l\'eau.' },   /* v23 */
 ];
 const G43_MOBILITES = [
   { q: 'Un <strong>migrant</strong> international est une personne qui…', r: 'vit dans un autre pays que celui où elle est née', f: ['part en vacances une semaine', 'déménage dans sa ville'], e: 'Environ <strong>280 millions</strong> de migrants internationaux dans le monde (environ 3,5 % de l\'humanité).' },
@@ -1790,6 +1964,12 @@ const G43_MOBILITES = [
   { q: 'Quel est le pays le plus visité au monde par les touristes internationaux ?', r: 'la France', f: ['le Brésil', 'l\'Australie'], e: 'La <strong>France</strong> accueille environ 100 millions de touristes étrangers par an.' },
   { q: 'Le tourisme transforme les espaces : stations balnéaires, de ski, villes patrimoniales. Un effet négatif peut être…', r: 'le surtourisme et la pollution', f: ['la disparition des emplois', 'l\'arrêt des transports'], e: 'Venise, Barcelone, le Mont-Saint-Michel souffrent de <strong>surtourisme</strong>.', n: 1 },
   { q: 'Les <strong>remises</strong> (l\'argent envoyé par les migrants à leur famille)…', r: 'sont une ressource importante pour beaucoup de pays pauvres', f: ['n\'existent pas', 'sont interdites'], e: 'Pour certains pays, les remises des émigrés rapportent plus que l\'aide internationale.', n: 1 },
+  { q: 'Les principaux pays d\'accueil des migrants internationaux sont…', r: 'les États-Unis, l\'Allemagne, l\'Arabie saoudite', f: ['le Tchad, le Népal, la Bolivie', 'l\'Islande, Malte, Monaco'], e: 'Les pays riches et les pays du Golfe accueillent beaucoup de <strong>migrants</strong>.' },   /* v23 */
+  { q: 'Les migrations Sud-Sud sont…', r: 'des migrations entre pays en développement', f: ['des migrations vers l\'Europe', 'des voyages touristiques'], e: 'Près de la moitié des migrations sont <strong>Sud-Sud</strong>.' },   /* v23 */
+  { q: 'Une frontière très surveillée entre les États-Unis et le Mexique est marquée par…', r: 'un mur et des contrôles', f: ['un simple panneau', 'rien du tout'], e: 'La frontière <strong>États-Unis – Mexique</strong> est l\'une des plus franchies et surveillées.' },   /* v23 */
+  { q: 'La Méditerranée est une interface Nord-Sud où…', r: 'beaucoup de migrants risquent leur vie pour atteindre l\'Europe', f: ['personne ne se déplace', 'il n\'y a pas de bateaux'], e: 'La traversée de la <strong>Méditerranée</strong> est très dangereuse.' },   /* v23 */
+  { q: 'Le tourisme de masse peut avoir comme inconvénient…', r: 'la pollution et la hausse des loyers pour les habitants', f: ['la disparition des emplois', 'le froid'], e: 'Venise ou Barcelone souffrent du <strong>surtourisme</strong>.' },   /* v23 */
+  { q: 'Un touriste est une personne qui…', r: 'se déplace hors de chez elle pour ses loisirs, au moins une nuit', f: ['part s\'installer définitivement à l\'étranger', 'va travailler chaque jour en ville'], e: 'Le <strong>touriste</strong> revient chez lui après son séjour.' },   /* v24 */
 ];
 const G43_MONDIALISATION = [
   { q: 'Environ quelle part du commerce mondial de marchandises passe par la mer ?', r: 'près de 90 %', f: ['10 %', '50 %'], e: 'La <strong>maritimisation</strong> : porte-conteneurs, pétroliers, vraquiers transportent l\'essentiel des marchandises.', doc: ['Aerial photograph of the port of Rotterdam in 2017 (4).jpg', 'Le port de Rotterdam (Pays-Bas)'] },
@@ -1799,6 +1979,16 @@ const G43_MONDIALISATION = [
   { q: 'La <strong>Sun Belt</strong>, aux États-Unis, c\'est…', r: 'la « ceinture du soleil » du sud et de l\'ouest, très dynamique', f: ['la région des Grands Lacs', 'l\'Alaska'], e: 'Californie, Texas, Floride : la <strong>Sun Belt</strong> attire habitants et entreprises de haute technologie.', n: 1 },
   { q: 'Quel est ce grand pays africain, le plus peuplé du continent ?', r: 'le Nigeria', f: ['l\'Afrique du Sud', 'l\'Égypte'], e: 'Le <strong>Nigeria</strong> compte plus de 220 millions d\'habitants ; Lagos est l\'une des plus grandes villes d\'Afrique.', carte: 'monde|pays:le Nigeria', n: 1 },
   { q: 'Les détroits comme Ormuz, Malacca ou Gibraltar sont…', r: 'des passages stratégiques pour le commerce maritime', f: ['des déserts', 'des fleuves'], e: 'Les <strong>détroits</strong> et canaux (Suez, Panama) sont des points de passage obligés : on parle de « points chauds » de la mondialisation.', n: 1 },
+  { q: 'Les trois grands pôles de la mondialisation sont souvent…', r: 'l\'Amérique du Nord, l\'Europe de l\'Ouest et l\'Asie de l\'Est', f: ['l\'Afrique, l\'Antarctique et l\'Océanie', 'le Sahara, la Sibérie et l\'Amazonie'], e: 'Ces trois <strong>pôles</strong> concentrent richesses et échanges.' },   /* v23 */
+  { q: 'L\'interface, en géographie, c\'est…', r: 'une zone de contact entre deux espaces différents qui échangent', f: ['un écran d\'ordinateur', 'une montagne isolée'], e: 'Les littoraux et les frontières sont des <strong>interfaces</strong>.' },   /* v23 */
+  { q: 'Une délocalisation, c\'est…', r: 'le transfert d\'une usine vers un pays où produire coûte moins cher', f: ['la construction d\'une école', 'un déménagement de famille'], e: 'Les <strong>délocalisations</strong> ont touché le textile et l\'électronique.' },   /* v23 */
+  { q: 'Une relocalisation, c\'est…', r: 'le retour d\'une production dans son pays d\'origine', f: ['l\'exportation d\'un produit', 'la fermeture d\'un port'], e: 'Certaines entreprises <strong>relocalisent</strong> pour être plus proches des clients.' },   /* v23 */
+  { q: 'Un porte-conteneurs géant peut transporter…', r: 'plus de vingt mille conteneurs', f: ['une dizaine de conteneurs', 'seulement des passagers'], e: 'Les plus grands <strong>porte-conteneurs</strong> dépassent 20 000 conteneurs.' },   /* v23 */
+  { q: 'Le plus grand port du monde par le trafic de conteneurs est…', r: 'Shanghai', f: ['Marseille', 'New York'], e: '<strong>Shanghai</strong>, en Chine, est le premier port à conteneurs du monde.' },   /* v23 */
+  { q: 'Un hub aéroportuaire est…', r: 'un aéroport où de nombreuses lignes se croisent et se correspondent', f: ['un petit aérodrome de campagne', 'un parking'], e: 'Roissy-Charles-de-Gaulle est un <strong>hub</strong>.' },   /* v23 */
+  { q: 'Les flux immatériels sont…', r: 'des échanges d\'informations, d\'argent ou de données', f: ['des camions de marchandises', 'des migrants'], e: 'Internet et la finance sont des flux <strong>immatériels</strong>.' },   /* v23 */
+  { q: 'Les GAFAM sont…', r: 'de grandes entreprises américaines du numérique', f: ['des pays d\'Europe', 'des ports chinois'], e: 'Google, Apple, Facebook (Meta), Amazon, Microsoft : les <strong>GAFAM</strong>.' },   /* v23 */
+  { q: 'Une zone franche, c\'est…', r: 'un espace où les entreprises paient moins d\'impôts et de droits de douane', f: ['une zone sans habitants', 'un parc naturel'], e: 'Les <strong>zones franches</strong> attirent les investissements.' },   /* v23 */
 ];
 const G43_FRANCE = [
   { q: 'Une <strong>aire d\'attraction</strong> d\'une ville, c\'est…', r: 'la ville et toutes les communes dont beaucoup d\'habitants y travaillent', f: ['seulement le centre-ville', 'la région administrative'], e: 'L\'INSEE regroupe le <strong>pôle</strong> (la ville) et sa <strong>couronne</strong> (les communes d\'où l\'on vient y travailler). Plus de 9 Français sur 10 vivent dans une aire d\'attraction.' },
@@ -1809,6 +1999,13 @@ const G43_FRANCE = [
   { q: 'Aménager le territoire, c\'est…', r: 'agir pour réduire les inégalités entre les territoires', f: ['construire uniquement à Paris', 'supprimer les régions'], e: 'L\'<strong>aménagement du territoire</strong> : routes, TGV, fibre, services publics, pour que tous les territoires aient leur chance.' },
   { q: 'Les territoires <strong>ultramarins</strong>, ce sont…', r: 'les territoires français situés outre-mer', f: ['les grandes villes de métropole', 'les pays voisins'], e: 'Guadeloupe, Martinique, Guyane, La Réunion, Mayotte, Nouvelle-Calédonie, Polynésie… : <strong>éloignement</strong>, insularité, risques naturels.', n: 1 },
   { q: 'Quelle est cette région, la plus riche et la plus peuplée de France ?', r: 'l\'Île-de-France', f: ['la Bretagne', 'la Corse'], e: 'L\'<strong>Île-de-France</strong> concentre environ 18 % de la population et 30 % des richesses produites en France.', carte: 'france|region:Île-de-France' },
+  { q: 'La France métropolitaine est divisée en combien de régions ?', r: '13', f: ['22', '101'], e: 'Depuis 2016, la France métropolitaine compte <strong>13 régions</strong>.' },   /* v23 */
+  { q: 'La « diagonale du vide » désigne…', r: 'des espaces peu peuplés du nord-est au sud-ouest de la France', f: ['une autoroute', 'le littoral méditerranéen'], e: 'Cette <strong>diagonale</strong> traverse le pays des Ardennes aux Pyrénées.' },   /* v23 */
+  { q: 'Le premier secteur d\'emploi en France est…', r: 'le secteur tertiaire (services)', f: ['le secteur primaire (agriculture)', 'le secteur secondaire (industrie)'], e: 'Plus des trois quarts des actifs travaillent dans les <strong>services</strong>.' },   /* v23 */
+  { q: 'Un pôle de compétitivité rassemble…', r: 'entreprises, laboratoires et formations autour d\'un même domaine', f: ['les mairies d\'un département', 'des parcs d\'attractions'], e: 'Aerospace Valley, autour de Toulouse, est un <strong>pôle de compétitivité</strong>.' },   /* v23 */
+  { q: 'Le littoral attire de plus en plus d\'habitants : c\'est…', r: 'la littoralisation', f: ['l\'exode urbain', 'la désertification'], e: 'La <strong>littoralisation</strong> concentre population et activités au bord de la mer.' },   /* v23 */
+  { q: 'La loi Littoral de 1986 vise à…', r: 'protéger les côtes de la construction excessive', f: ['construire des ports partout', 'interdire les plages'], e: 'La <strong>loi Littoral</strong> limite l\'urbanisation des côtes.' },   /* v23 */
+  { q: 'La Guyane abrite…', r: 'le centre spatial de Kourou', f: ['la tour Eiffel', 'le port de Rotterdam'], e: 'Les fusées Ariane décollent de <strong>Kourou</strong>, en Guyane.' },   /* v23 */
 ];
 const G43_UE = [
   { q: 'Les citoyens européens peuvent circuler librement entre la plupart des pays de l\'Union grâce…', r: 'à l\'espace Schengen', f: ['au traité de Versailles', 'à l\'OTAN'], e: 'Dans l\'<strong>espace Schengen</strong>, plus de contrôles aux frontières intérieures.' },
@@ -1817,6 +2014,12 @@ const G43_UE = [
   { q: 'Quel pays a quitté l\'Union européenne en 2020 ?', r: 'le Royaume-Uni', f: ['la France', 'la Grèce'], e: 'Après le référendum de 2016, le <strong>Royaume-Uni</strong> quitte l\'Union : c\'est le <strong>Brexit</strong>.', carte: 'europe|pays:le Royaume-Uni' },
   { q: 'La France et l\'Union européenne dans le monde : la France est…', r: 'membre permanent du Conseil de sécurité de l\'ONU et puissance nucléaire', f: ['un pays sans armée', 'membre de l\'OPEP'], e: 'La France a un <strong>siège permanent</strong> au Conseil de sécurité, une présence sur tous les océans, une grande influence culturelle (la francophonie).', n: 1 },
   { q: 'Les régions européennes les plus riches forment un axe allant de Londres à Milan, appelé…', r: 'la « dorsale européenne »', f: ['la Sun Belt', 'le Croissant fertile'], e: 'La <strong>dorsale européenne</strong> concentre villes, industries et richesses ; les périphéries (sud, est) sont moins riches.', n: 1 },
+  { q: 'L\'Union européenne compte combien d\'États membres ?', r: '27', f: ['12', '30'], e: 'Depuis 2020, l\'Union compte <strong>27 États</strong>.' },   /* v23 */
+  { q: 'La Commission européenne siège à…', r: 'Bruxelles', f: ['Strasbourg', 'Luxembourg seulement'], e: 'La <strong>Commission</strong> propose les lois de l\'Union.' },   /* v23 */
+  { q: 'La Banque centrale européenne, qui gère l\'euro, siège à…', r: 'Francfort', f: ['Paris', 'Rome'], e: 'La <strong>BCE</strong> est à Francfort, en Allemagne.' },   /* v23 */
+  { q: 'La politique agricole commune (PAC) sert à…', r: 'aider les agriculteurs européens', f: ['construire des routes', 'organiser l\'armée'], e: 'La <strong>PAC</strong> est l\'une des plus anciennes politiques européennes.' },   /* v23 */
+  { q: 'La mégalopole européenne (la « banane bleue ») s\'étend…', r: 'de Londres à Milan', f: ['de Lisbonne à Athènes', 'de Paris à Moscou'], e: 'Cette dorsale concentre population et richesses en <strong>Europe</strong>.' },   /* v23 */
+  { q: 'Un travailleur frontalier est…', r: 'une personne qui vit dans un pays et travaille dans le pays voisin', f: ['un douanier', 'un touriste'], e: 'Beaucoup de Français sont <strong>frontaliers</strong> au Luxembourg et en Suisse.' },   /* v23 */
 ];
 const G43_CARTES_IDS = {
   pays: ['monde|pays:les États-Unis', 'monde|pays:la Chine', 'monde|pays:l\'Inde', 'monde|pays:le Brésil', 'monde|pays:la Russie', 'monde|pays:le Japon', 'monde|pays:le Nigeria', 'monde|pays:l\'Afrique du Sud', 'monde|pays:l\'Australie', 'monde|pays:le Canada', 'monde|pays:le Mexique', 'monde|pays:l\'Égypte', 'monde|pays:l\'Argentine', 'monde|pays:l\'Indonésie'],
@@ -1862,6 +2065,10 @@ const EMC_CE_REGLES = [
   { q: 'Le bien, c\'est par exemple…', r: 'partager, aider, dire la vérité', f: ['tricher pour gagner', 'prendre les affaires des autres'], e: 'Distinguer le <strong>bien</strong> du <strong>mal</strong> : ce qui respecte les autres, et ce qui leur fait du tort.' },
   { q: 'Qui peut t\'aider si un élève te fait du mal dans la cour ?', r: 'un adulte de l\'école', f: ['personne', 'un autre enfant plus petit'], e: 'Il faut toujours en <strong>parler à un adulte</strong> : enseignant, surveillant, parent. Ce n\'est pas « rapporter », c\'est se protéger.' },
   { q: 'Prendre une initiative, c\'est…', r: 'proposer ou faire quelque chose d\'utile sans attendre qu\'on te le demande', f: ['désobéir aux règles', 'ne rien faire'], e: 'Ranger la classe, aider un camarade, proposer une idée au conseil d\'élèves : ce sont des <strong>initiatives</strong>.', n: 1 },
+  { q: 'Lever le doigt avant de parler en classe permet…', r: 'que chacun puisse s\'exprimer à son tour', f: ['de faire du bruit', 'de sortir de la classe'], e: 'On s\'écoute les uns les autres.' },   /* v24 */
+  { q: 'Un camarade est tout seul dans la cour. Que peux-tu faire ?', r: 'lui proposer de jouer avec toi', f: ['te moquer de lui', 'l\'ignorer'], e: 'Inclure les autres, c\'est être solidaire.' },   /* v24 */
+  { q: 'Le règlement de l\'école sert à…', r: 'permettre à tous de vivre ensemble en sécurité', f: ['punir les élèves', 'remplacer les leçons'], e: 'Il est le même pour tout le monde.' },   /* v24 */
+  { q: 'Dire « merci » et « s\'il te plaît », c\'est…', r: 'être poli et respectueux', f: ['être impoli', 'inutile'], e: 'La politesse facilite la vie ensemble.' },   /* v24 */
 ];
 const EMC_CE_REPUBLIQUE = [
   { q: 'Quelle est la devise de la République française ?', r: 'Liberté, Égalité, Fraternité', f: ['Travail, Famille, Patrie', 'Un pour tous, tous pour un'], e: 'La devise <strong>« Liberté, Égalité, Fraternité »</strong> est écrite sur les mairies et les écoles.' },
@@ -1874,6 +2081,8 @@ const EMC_CE_REPUBLIQUE = [
   { q: 'Trier ses déchets, éteindre la lumière, fermer le robinet : ce sont…', r: 'des écogestes', f: ['des jeux de cour', 'des règles de politesse'], e: 'Les <strong>écogestes</strong> sont de petits gestes de tous les jours pour protéger la planète.', doc: ['Paris - Tri sélectif dans le métro 1.jpg', 'Des poubelles de tri sélectif dans le métro de Paris'], n: 1 },
   { q: 'Un camarade veut te prendre dans ses bras et tu n\'en as pas envie. Que peux-tu faire ?', r: 'dire « non » : mon corps m\'appartient', f: ['me laisser faire pour lui faire plaisir', 'le frapper'], e: 'C\'est le <strong>consentement</strong> : on demande avant de toucher l\'autre, et un « non » doit toujours être respecté.', n: 1 },
   { q: 'Le bien commun, c\'est…', r: 'ce qui appartient à tous et sert à tous (l\'école, le parc, la nature)', f: ['ce qui appartient à une seule personne', 'l\'argent de poche'], e: 'S\'engager pour le <strong>bien commun</strong> : prendre soin de ce qui est à tous, comme le matériel de la classe ou le jardin de l\'école.', n: 1 },
+  { q: 'Où travaille le président de la République ?', r: 'au palais de l\'Élysée', f: ['au château de Versailles', 'à la tour Eiffel'], e: 'L\'<strong>Élysée</strong> est à Paris.' },   /* v24 */
+  { q: 'Quel animal est un symbole de la France ?', r: 'le coq', f: ['l\'aigle', 'le lion'], e: 'Le <strong>coq</strong> gaulois.' },   /* v24 */
 ];
 GEN['ce-emc-regles'] = genBanque(EMC_CE_REGLES, 'Respecter autrui et les règles');
 GEN['ce-emc-republique'] = genBanque(EMC_CE_REPUBLIQUE, 'Les symboles de la République et le bien commun');
@@ -1890,6 +2099,10 @@ const EMC_CM_SOCIETE = [
   { q: 'Le <strong>délégué de classe</strong> est…', r: 'un élève élu pour représenter ses camarades', f: ['le meilleur élève', 'un adulte de l\'école'], e: 'Le délégué est <strong>élu</strong> : il porte la parole de la classe. C\'est une première expérience de la <strong>démocratie représentative</strong>.' },
   { q: 'Le <strong>civisme</strong>, c\'est…', r: 'respecter les règles et agir pour le bien de tous', f: ['ne jamais voter', 'faire ce que l\'on veut'], e: 'Ne pas jeter de papiers par terre, respecter le matériel public, voter plus tard : c\'est le <strong>civisme</strong>.' },
   { q: 'Pourquoi faut-il des lois dans une société ?', r: 'pour protéger les droits de chacun et permettre de vivre ensemble', f: ['pour que les plus forts commandent', 'il n\'en faut pas'], e: 'Sans règles communes, ce serait la « loi du plus fort ». La loi est la même pour tous.', n: 1 },
+  { q: 'Le harcèlement, c\'est…', r: 'des moqueries ou des violences répétées contre une même personne', f: ['une dispute qui arrive une fois', 'un jeu entre amis'], e: 'Le <strong>harcèlement</strong> est interdit et puni.' },   /* v24 */
+  { q: 'Quel numéro gratuit appeler pour signaler un harcèlement ?', r: 'le 3018', f: ['le 18', 'le 15'], e: 'Le 18 appelle les pompiers, le 15 le SAMU.' },   /* v24 */
+  { q: 'Être bénévole, c\'est…', r: 'aider les autres sans être payé', f: ['travailler pour gagner beaucoup d\'argent', 'ne rien faire'], e: 'Beaucoup d\'associations vivent grâce aux bénévoles.' },   /* v24 */
+  { q: 'L\'égalité entre les filles et les garçons signifie…', r: 'qu\'ils ont les mêmes droits', f: ['que les garçons commandent', 'que les filles ne font pas de sport'], e: 'C\'est un principe de la République.' },   /* v24 */
 ];
 const EMC_CM_REPUBLIQUE = [
   { q: 'À partir de quel âge peut-on voter en France ?', r: '18 ans', f: ['16 ans', '21 ans'], e: 'Depuis <strong>1974</strong>, on est électeur à <strong>18 ans</strong>.' },
@@ -1902,6 +2115,8 @@ const EMC_CM_REPUBLIQUE = [
   { q: 'Une cérémonie comme celle du 11 novembre devant le monument aux morts sert à…', r: 'se souvenir des soldats morts pour la France', f: ['fêter la fin de l\'école', 'élire le maire'], e: 'Le <strong>devoir de mémoire</strong> : les cérémonies civiques honorent ceux qui sont morts pour la France.', n: 1 },
   { q: 'Être de nationalité française permet notamment…', r: 'de voter aux élections nationales à 18 ans', f: ['de ne pas respecter les lois', 'de ne jamais payer d\'impôts'], e: 'La <strong>nationalité</strong> française donne des droits (voter, être élu) et des devoirs (respecter les lois, participer à la défense).', n: 1 },
   { q: 'La liberté d\'expression permet-elle d\'insulter ou de menacer quelqu\'un ?', r: 'non : elle a des limites fixées par la loi', f: ['oui, on peut tout dire', 'oui, sur Internet seulement'], e: 'On est libre de donner son avis, mais l\'<strong>insulte</strong>, la <strong>menace</strong> et l\'appel à la haine sont interdits, en ligne aussi.', n: 1 },
+  { q: 'Le vote est secret pour que…', r: 'chacun choisisse librement', f: ['personne ne vote', 'le maire choisisse à ta place'], e: 'On vote seul, dans l\'isoloir.' },   /* v24 */
+  { q: 'Le 14 juillet rappelle…', r: 'la prise de la Bastille en 1789 et la fête de la Fédération en 1790', f: ['la fin de la Première Guerre mondiale', 'la naissance de Napoléon'], e: 'C\'est la fête nationale.' },   /* v24 */
 ];
 GEN['cm-emc-societe'] = genBanque(EMC_CM_SOCIETE, 'Faire société');
 GEN['cm-emc-republique'] = genBanque(EMC_CM_REPUBLIQUE, 'Vivre en République');
@@ -1917,6 +2132,11 @@ const EMC_65_DEMOCRATIE = [
   { q: 'Publier la photo d\'un camarade sur un réseau social sans son accord…', r: 'est interdit : c\'est son droit à l\'image', f: ['est toujours permis', 'est obligatoire'], e: 'Chacun a droit au respect de sa <strong>vie privée</strong> et de son <strong>image</strong>, en ligne aussi.' },
   { q: 'Une intelligence artificielle qui répond à tes questions…', r: 'peut se tromper : il faut vérifier', f: ['a toujours raison', 'sait tout sur toi'], e: 'Une <strong>IA</strong> peut inventer des réponses fausses ou fabriquer de fausses images : on vérifie les <strong>sources</strong>.', n: 1 },
   { q: 'Les données personnelles (nom, adresse, photos)…', r: 'doivent être protégées : on ne les donne pas à n\'importe qui', f: ['peuvent être partagées avec tout le monde', 'n\'ont aucune valeur'], e: 'En Europe, le <strong>RGPD</strong> (2018) protège les données personnelles.', n: 1 },
+  { q: 'En France, on peut voter à partir de…', r: '18 ans', f: ['16 ans', '21 ans'], e: 'Depuis 1974.' },   /* v24 */
+  { q: 'Une « fake news » (infox), c\'est…', r: 'une fausse information diffusée comme si elle était vraie', f: ['un journal télévisé', 'une publicité'], e: 'Elle circule vite sur les réseaux sociaux.' },   /* v24 */
+  { q: 'Pour vérifier une information, il faut…', r: 'consulter plusieurs sources fiables', f: ['croire la première vidéo vue', 'demander à un inconnu en ligne'], e: 'On compare et on cherche l\'origine.' },   /* v24 */
+  { q: 'L\'abstention, c\'est…', r: 'ne pas aller voter', f: ['voter blanc', 'voter deux fois'], e: 'Elle affaiblit la représentation.' },   /* v24 */
+  { q: 'Les députés sont élus pour…', r: '5 ans', f: ['2 ans', '10 ans'], e: 'Ils votent les lois à l\'Assemblée nationale.' },   /* v24 */
 ];
 const EMC_65_EGALITE = [
   { q: 'Qui a écrit la <em>Déclaration des droits de la femme et de la citoyenne</em> en 1791 ?', r: 'Olympe de Gouges', f: ['Simone Veil', 'Marie Curie'], e: '<strong>Olympe de Gouges</strong> réclame en 1791 l\'égalité des droits entre les femmes et les hommes.', doc: ['Olympe de Gouges - portrait.jpg', 'Olympe de Gouges, portrait du XVIIIe siècle'] },
@@ -1929,6 +2149,8 @@ const EMC_65_EGALITE = [
   { q: 'Une <strong>association</strong> loi 1901, c\'est…', r: 'un groupe de personnes réunies pour un but commun, sans chercher à faire de bénéfices', f: ['une entreprise', 'un parti unique'], e: 'Clubs sportifs, Restos du cœur, associations de parents : la loi de <strong>1901</strong> garantit la liberté d\'association.', n: 1 },
   { q: 'Lors d\'une catastrophe (inondation, incendie), la sécurité civile organise…', r: 'les secours et la protection des personnes et des biens', f: ['les élections', 'la fête nationale'], e: 'Pompiers, bénévoles, État et collectivités : la loi du <strong>13 août 2004</strong> organise la sécurité civile ; chacun doit aussi savoir comment réagir.', n: 1 },
   { q: 'Simone Veil, ministre puis première présidente du Parlement européen élu, est connue pour…', r: 'son combat pour les droits des femmes et la construction européenne', f: ['avoir inventé le vaccin contre la rage', 'avoir écrit la Marseillaise'], e: 'Rescapée d\'Auschwitz, <strong>Simone Veil</strong> fait voter la loi de 1975 sur l\'IVG et préside le premier Parlement européen élu au suffrage universel (1979).', doc: ['Simone Veil bij uitreiking Four Freedoms Awards in Middelburg, Bestanddeelnr 933-0124 - Restoration.jpg', 'Simone Veil en 1990'], n: 1 },
+  { q: 'Une discrimination est…', r: 'interdite et punie par la loi', f: ['autorisée dans certains magasins', 'un simple oubli'], e: 'La loi protège l\'égalité de tous.' },   /* v24 */
+  { q: 'Le Défenseur des droits aide…', r: 'les personnes victimes de discriminations', f: ['les candidats aux élections', 'les entreprises à vendre'], e: 'On peut le saisir gratuitement.' },   /* v24 */
 ];
 GEN['65-emc-democratie'] = genBanque(EMC_65_DEMOCRATIE, 'Vivre dans une société démocratique');
 GEN['65-emc-egalite'] = genBanque(EMC_65_EGALITE, 'Égalité, fraternité et solidarité');
@@ -1947,6 +2169,8 @@ const EMC_43_DROIT = [
   { q: 'L\'<strong>ordre public</strong> sert à…', r: 'garantir la sécurité et l\'exercice des libertés de tous', f: ['interdire toutes les libertés', 'punir sans procès'], e: 'Police, gendarmerie, règles de sécurité : l\'<strong>ordre public</strong> est une garantie des libertés.', n: 1 },
   { q: 'Une <strong>dérive sectaire</strong> se reconnaît notamment quand un groupe…', r: 'isole une personne de sa famille et la manipule', f: ['organise un match de football', 'vote des lois'], e: 'Emprise mentale, rupture avec l\'entourage, demandes d\'argent : ce sont des signes de <strong>dérive sectaire</strong>.', n: 1 },
   { q: 'Le <strong>Défenseur des droits</strong> peut être saisi…', r: 'gratuitement par toute personne qui pense que ses droits ne sont pas respectés', f: ['seulement par le président', 'uniquement par les avocats'], e: 'Créé en 2011, le <strong>Défenseur des droits</strong> défend les droits des enfants, lutte contre les discriminations, aide face aux administrations.', n: 1 },
+  { q: 'La Déclaration universelle des droits de l\'homme est adoptée par l\'ONU en…', r: '1948', f: ['1789', '1905'], e: 'René Cassin a participé à sa rédaction.' },   /* v24 */
+  { q: 'Un juge doit être…', r: 'indépendant et impartial', f: ['choisi par l\'accusé', 'membre d\'un parti'], e: 'Il juge selon la loi, sans parti pris.' },   /* v24 */
 ];
 const EMC_43_DEMOCRATIE = [
   { q: 'La Constitution de la Ve République date de…', r: '1958', f: ['1789', '1946'], e: 'La <strong>Constitution du 4 octobre 1958</strong> est le texte le plus important : elle organise les pouvoirs.' },
@@ -2277,6 +2501,7 @@ function fabriqueQuestions(e) {
     const p = n > 1 ? k / (n - 1) : 0, g = ordre[k % ordre.length];
     let q, cle, essai = 0;
     do { q = GEN[g](p); cle = `${q.enonce}|${q.rep}|${q.figure || ''}`; essai += 1; } while (vus.has(cle) && essai < 30);
+    if (vus.has(cle)) { if (e.mix) continue; break; }   /* v23 (retour de Stéphane : « l'application répète 4 fois la même question ») : quand une banque n'a plus de question nouvelle, la série s'arrête là au lieu de répéter */
     vus.add(cle); q.gen = q.gen || g; L.push(q);   /* v14 : on retient l'exercice d'où vient la question (calculatrice ou non) */
   }
   return L;
