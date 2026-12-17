@@ -70,7 +70,7 @@
          la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
          Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v36';
+const APP_VERSION = 'v37';
 
 
 const $ = (id) => document.getElementById(id);
@@ -9308,6 +9308,472 @@ saveScore = async function (r) { const x = await portailSave0(r); if (portailSco
     if (uid !== dernier) { dernier = uid; portailScores = null; portailMarque(); }
   }, 1500);
 })();
+/* 17 déc. 2026 (Stéphane) : des films de plus, pour que les rangées de cases soient complètes */
+SAVANTS.push(...[
+{
+ "niveau": "CE1 – CE2",
+ "nom": "Sarah Bernhardt",
+ "dates": "1844 – 1923",
+ "domaine": "Le théâtre",
+ "voix": "femme",
+ "id": "bernhardt",
+ "partie": "dire",
+ "apres": "ce-scene-diner",
+ "titre": "Sarah Bernhardt, la plus grande actrice",
+ "retenir": "Actrice française surnommée « la Voix d'or », elle a joué dans le monde entier ; ses affiches ont été dessinées par Mucha.",
+ "portrait": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Sarah_Bernhardt_by_Georges_Clairin_%281876%29.jpg?width=1280",
+  "leg": "Sarah Bernhardt, peinte par Georges Clairin"
+ },
+ "texte": "Je m'appelle Sarah Bernhardt. Je suis née à Paris en 1844. Petite fille, j'étais très timide, mais j'avais un rêve : jouer au théâtre. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Sarah_Bernhardt_by_Georges_Clairin_%281876%29.jpg?width=1280 | Mon portrait, par Georges Clairin | enchaîné 10] Je suis entrée à la Comédie-Française, le plus célèbre théâtre de Paris. J'ai travaillé ma voix, ma diction, mes gestes. On m'a surnommée « la Voix d'or », parce que ma façon de dire les vers émerveillait le public. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Gismonda._Sarah_Bernhardt._Th%C3%A9atre_de_La_Renaissance_-_%28affiche%29_%28%C3%89preuve_du_tirage_d%C3%A9finitif%29_-_Mucha_-_btv1b90163096.jpg?width=1280 | L'affiche de la pièce Gismonda, dessinée pour moi par Alfons Mucha | enchaîné 10] J'ai joué des reines, des héroïnes, et même des rôles de garçons. Le peintre Alfons Mucha a dessiné pour moi de magnifiques affiches. J'ai fait des tournées dans le monde entier, jusqu'en Amérique. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Th%C3%A9%C3%A2tre_Sarah-Bernhardt_1.jpg?width=1280 | Le théâtre qui porte mon nom, à Paris | enchaîné 10] J'ai même dirigé mon propre théâtre, à Paris, qui porte aujourd'hui mon nom. Pour jouer, il faut une voix qui porte, des gestes justes, et surtout comprendre son personnage. Je suis morte en 1923. On dit encore d'une grande actrice que c'est un « monstre sacré ». [retour | 5]",
+ "questions": [
+  {
+   "q": "Quel était le métier de Sarah Bernhardt ?",
+   "r": "actrice",
+   "f": [
+    "peintre",
+    "chanteuse d'opéra"
+   ],
+   "e": "La plus célèbre <strong>actrice</strong> de son temps."
+  },
+  {
+   "q": "Quel surnom est-ce qu'on lui a donné ?",
+   "r": "la Voix d'or",
+   "f": [
+    "la Dame aux camélias",
+    "la Petite Sirène"
+   ],
+   "e": "Pour sa façon de <strong>dire</strong> les vers."
+  },
+  {
+   "q": "Qui a dessiné ses affiches ?",
+   "r": "Alfons Mucha",
+   "f": [
+    "Claude Monet",
+    "Gustave Eiffel"
+   ],
+   "e": "Le peintre <strong>Mucha</strong>."
+  },
+  {
+   "q": "Dans quel célèbre théâtre de Paris est-ce qu'elle a joué ?",
+   "r": "à la Comédie-Française",
+   "f": [
+    "à l'Opéra de Sydney",
+    "au château de Versailles"
+   ],
+   "e": "La <strong>Comédie-Française</strong>."
+  },
+  {
+   "q": "Qu'est-ce qu'il faut pour bien jouer, selon Sarah Bernhardt ?",
+   "r": "une voix qui porte, des gestes justes, et comprendre son personnage",
+   "f": [
+    "parler tout bas pour ne pas déranger le public",
+    "apprendre seulement la première phrase de son rôle"
+   ],
+   "e": "La voix, le geste, la <strong>compréhension</strong>."
+  }
+ ],
+ "cours": []
+},
+{
+ "niveau": "CM1 – CM2",
+ "nom": "Hans Christian Andersen",
+ "dates": "1805 – 1875",
+ "domaine": "Contes",
+ "voix": "homme",
+ "id": "andersen",
+ "partie": "lire",
+ "apres": "cm-recits",
+ "titre": "Hans Christian Andersen, le conteur du Danemark",
+ "retenir": "Écrivain danois, auteur de contes célèbres dans le monde entier : *La Petite Sirène*, *Le Vilain Petit Canard*, *La Petite Fille aux allumettes*, *La Reine des neiges*.",
+ "portrait": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/C.A._Jensen_1836_-_HC_Andersen.jpg?width=1280",
+  "leg": "Hans Christian Andersen, peint par Christian Albrecht Jensen en 1836"
+ },
+ "texte": "Je m'appelle Hans Christian Andersen. Je suis né en 1805 à Odense, au Danemark, dans une famille très pauvre. Mon père était cordonnier. Il me lisait des histoires, et il m'avait fabriqué un petit théâtre de marionnettes. [image: https://commons.wikimedia.org/wiki/Special:FilePath/H.C._Andersens_Hus_%28Geburtshaus%29.JPG?width=1280 | La maison où je suis né, à Odense | enchaîné 10] À quatorze ans, je suis parti seul pour Copenhague, la capitale, avec presque rien dans les poches. Je voulais devenir comédien. J'ai échoué, on s'est souvent moqué de moi, mais des protecteurs m'ont aidé à étudier. [image: https://commons.wikimedia.org/wiki/Special:FilePath/C.A._Jensen_1836_-_HC_Andersen.jpg?width=1280 | Mon portrait, par Christian Albrecht Jensen | enchaîné 10] Alors j'ai écrit. Des romans, des poèmes, et surtout des contes : plus de cent cinquante. *La Petite Sirène*, *La Petite Fille aux allumettes*, *Les Habits neufs de l'empereur*, *La Reine des neiges*. Dans *Le Vilain Petit Canard*, un petit oiseau moqué par tous devient un magnifique cygne : c'est un peu mon histoire. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Vilhelm_Pedersen_Storkene_02.jpg?width=1280 | Une illustration de Vilhelm Pedersen pour mon conte Les Cigognes | enchaîné 10] Mes contes ne finissent pas toujours bien, et ils parlent aux enfants comme aux adultes. Je suis mort à Copenhague en 1875. Aujourd'hui, mes contes sont traduits dans le monde entier. [retour | 5]",
+ "questions": [
+  {
+   "q": "De quel pays était Hans Christian Andersen ?",
+   "r": "du Danemark",
+   "f": [
+    "de l'Allemagne",
+    "de la France"
+   ],
+   "e": "Il est né à <strong>Odense</strong>, au Danemark."
+  },
+  {
+   "q": "Quel conte d'Andersen ressemble à sa propre vie ?",
+   "r": "*Le Vilain Petit Canard*",
+   "f": [
+    "*Le Petit Chaperon rouge*",
+    "*Le Chat botté*"
+   ],
+   "e": "Moqué de tous, il devient un <strong>cygne</strong>."
+  },
+  {
+   "q": "Quel métier est-ce qu'Andersen voulait faire d'abord ?",
+   "r": "comédien",
+   "f": [
+    "cordonnier, comme son père",
+    "marin sur un grand bateau"
+   ],
+   "e": "Il a échoué, puis il a <strong>écrit</strong>."
+  },
+  {
+   "q": "Quel conte est d'Andersen ?",
+   "r": "*La Petite Sirène*",
+   "f": [
+    "*Cendrillon*",
+    "*La Belle au bois dormant*"
+   ],
+   "e": "Cendrillon et la Belle au bois dormant sont de <strong>Perrault</strong>."
+  },
+  {
+   "q": "Est-ce que les contes d'Andersen finissent toujours bien ?",
+   "r": "non, et ils parlent aux enfants comme aux adultes",
+   "f": [
+    "oui, toujours, par un mariage et une fête",
+    "oui, car ils sont écrits seulement pour les tout-petits"
+   ],
+   "e": "*La Petite Fille aux allumettes* finit <strong>tristement</strong>."
+  }
+ ],
+ "cours": []
+},
+{
+ "niveau": "CM1 – CM2",
+ "nom": "Paul Verlaine",
+ "dates": "1844 – 1896",
+ "domaine": "Poésie",
+ "voix": "homme",
+ "id": "verlaine",
+ "partie": "dire",
+ "apres": "cm-dire-ciel-toit",
+ "titre": "Paul Verlaine, la musique des mots",
+ "retenir": "Poète français, il voulait « de la musique avant toute chose » : *Le ciel est, par-dessus le toit*, *Chanson d'automne*.",
+ "portrait": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Eug%C3%A8ne_Carri%C3%A8re%2C_Paul_Verlaine_%281890%29%2C_oil_on_canvas%2C_149.8x_121.9_cm.%2C_Mus%C3%A9e_du_Louvre%2C_Paris.jpg?width=1280",
+  "leg": "Paul Verlaine, peint par Eugène Carrière"
+ },
+ "texte": "Je m'appelle Paul Verlaine. Je suis né à Metz en 1844. Tout jeune, j'ai aimé les poèmes, et j'ai voulu en écrire. Pour moi, un poème doit d'abord être une musique : j'ai écrit qu'il fallait « de la musique avant toute chose ». [image: https://commons.wikimedia.org/wiki/Special:FilePath/Henri_Fantin-Latour_-_The_Corner_of_the_Table%2C_1872.jpg?width=1280 | Un coin de table, par Henri Fantin-Latour : je suis assis à gauche, à côté du jeune poète Arthur Rimbaud | enchaîné 10] Le peintre Fantin-Latour m'a représenté avec d'autres poètes, dont le jeune Arthur Rimbaud, que j'admirais. Ma vie a été agitée, et j'ai fait de graves erreurs. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Eug%C3%A8ne_Carri%C3%A8re%2C_Paul_Verlaine_%281890%29%2C_oil_on_canvas%2C_149.8x_121.9_cm.%2C_Mus%C3%A9e_du_Louvre%2C_Paris.jpg?width=1280 | Mon portrait, par Eugène Carrière | enchaîné 10] Après une violente dispute, j'ai été emprisonné en Belgique. De ma cellule, je voyais un morceau de ciel au-dessus du toit, et un arbre. J'ai écrit alors : « Le ciel est, par-dessus le toit, si bleu, si calme ». Dans ce poème, la musique des vers courts et des répétitions dit ma tristesse et mes regrets. Pour le réciter, il faut le dire doucement, en laissant chanter les mots. J'ai aussi écrit *Chanson d'automne*, dont les premiers vers ont servi de message secret à la radio de Londres, pendant la Seconde Guerre mondiale. Je suis mort à Paris en 1896. On m'avait élu « prince des poètes ». [retour | 5]",
+ "questions": [
+  {
+   "q": "Qu'est-ce qui compte le plus dans un poème, pour Verlaine ?",
+   "r": "la musique des mots",
+   "f": [
+    "la longueur du poème",
+    "les mots les plus rares possibles"
+   ],
+   "e": "« De la <strong>musique</strong> avant toute chose. »"
+  },
+  {
+   "q": "Où est-ce que Verlaine a écrit « Le ciel est, par-dessus le toit » ?",
+   "r": "en prison, en Belgique",
+   "f": [
+    "sur un bateau, en pleine mer",
+    "dans un château, au bord de la Loire"
+   ],
+   "e": "De sa cellule, il voyait le <strong>ciel</strong> au-dessus du toit."
+  },
+  {
+   "q": "Comment est-ce qu'il faut réciter « Le ciel est, par-dessus le toit » ?",
+   "r": "doucement, en laissant chanter les mots",
+   "f": [
+    "en criant chaque vers très fort",
+    "le plus vite possible, sans s'arrêter"
+   ],
+   "e": "Le poème dit la <strong>tristesse</strong> et les regrets."
+  },
+  {
+   "q": "Quel poème de Verlaine a servi de message secret pendant la Seconde Guerre mondiale ?",
+   "r": "*Chanson d'automne*",
+   "f": [
+    "*Le Corbeau et le Renard*",
+    "*Demain, dès l'aube*"
+   ],
+   "e": "Ses premiers vers ont été lus à la <strong>radio de Londres</strong>."
+  },
+  {
+   "q": "Quel titre est-ce qu'on a donné à Verlaine à la fin de sa vie ?",
+   "r": "prince des poètes",
+   "f": [
+    "roi des fables",
+    "père des contes"
+   ],
+   "e": "Il a été élu « <strong>prince des poètes</strong> »."
+  }
+ ],
+ "cours": []
+},
+{
+ "niveau": "6e – 5e",
+ "nom": "Ovide",
+ "dates": "Poète romain, mort vers l'an 17",
+ "domaine": "Mythes et métamorphoses",
+ "voix": "homme",
+ "id": "ovide",
+ "partie": "lire",
+ "apres": "65-poemes",
+ "titre": "Ovide et les Métamorphoses",
+ "retenir": "Poète romain, auteur des *Métamorphoses*, un long poème qui raconte les transformations des mythes : Daphné, Narcisse, Arachné, Icare, Pygmalion.",
+ "portrait": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ovid_by_Ettore_Ferrari.jpg?width=1280",
+  "leg": "La statue d'Ovide par Ettore Ferrari, à Constanța, en Roumanie"
+ },
+ "texte": "Je m'appelle Publius Ovidius Naso, mais tu me connais sous le nom d'Ovide. Je suis né à Sulmone, en Italie, quarante-trois ans avant Jésus-Christ, et j'ai vécu à Rome, au temps de l'empereur Auguste. J'ai été un poète célèbre et très aimé. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Allegorische_titelpagina_met_portret_van_Publius_Ovidius_Naso_Titelpagina_voor_Publius_Ovidius_Naso%2C_Metamorphosis%2C_1637%2C_RP-P-1964-3401.jpg?width=1280 | Une page de titre des Métamorphoses, avec mon portrait imaginé, en 1637 | enchaîné 10] Mon grand livre s'appelle les *Métamorphoses*. C'est un long poème en quinze livres, qui raconte des centaines de transformations tirées des mythes grecs et romains, depuis la création du monde. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Daphne_verandert_in_een_laurierboom%2C_RP-P-OB-22.043%28R%29.jpg?width=1280 | Daphné se change en laurier, sur une gravure ancienne | enchaîné 10] La nymphe Daphné, poursuivie par le dieu Apollon, se change en laurier. Narcisse, amoureux de son reflet, devient une fleur. Arachné, qui a défié la déesse Athéna, devient une araignée. Le sculpteur Pygmalion voit sa statue prendre vie. Mes histoires ont inspiré, pendant deux mille ans, les peintres, les sculpteurs comme le Bernin, et les écrivains. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Ovid_by_Ettore_Ferrari.jpg?width=1280 | Ma statue, à Constanța, l'ancienne Tomis | enchaîné 10] Mais l'empereur Auguste, fâché contre moi, m'a exilé loin de Rome, à Tomis, au bord de la mer Noire. J'y ai écrit des poèmes tristes, en rêvant de rentrer. Je suis mort là-bas, sans avoir revu Rome. [retour | 5]",
+ "questions": [
+  {
+   "q": "Comment s'appelle le grand poème d'Ovide ?",
+   "r": "les *Métamorphoses*",
+   "f": [
+    "l'*Odyssée*",
+    "les *Fables*"
+   ],
+   "e": "Des centaines de <strong>transformations</strong>."
+  },
+  {
+   "q": "En quoi est-ce que Daphné se transforme ?",
+   "r": "en laurier",
+   "f": [
+    "en araignée",
+    "en fleur"
+   ],
+   "e": "Poursuivie par Apollon, elle devient un <strong>laurier</strong>."
+  },
+  {
+   "q": "Qu'est-ce qui arrive à Arachné, qui a défié la déesse Athéna ?",
+   "r": "elle devient une araignée",
+   "f": [
+    "elle devient une étoile",
+    "elle devient une statue de pierre"
+   ],
+   "e": "D'où le mot <strong>arachnide</strong>."
+  },
+  {
+   "q": "Sous quel empereur est-ce qu'Ovide a vécu ?",
+   "r": "Auguste",
+   "f": [
+    "Napoléon",
+    "Charlemagne"
+   ],
+   "e": "<strong>Auguste</strong>, qui l'a exilé."
+  },
+  {
+   "q": "Où est-ce qu'Ovide a été exilé ?",
+   "r": "à Tomis, au bord de la mer Noire",
+   "f": [
+    "à Athènes, en Grèce",
+    "à Alexandrie, en Égypte"
+   ],
+   "e": "Aujourd'hui <strong>Constanța</strong>, en Roumanie."
+  }
+ ],
+ "cours": [
+  0
+ ]
+},
+{
+ "niveau": "6e – 5e",
+ "nom": "Pierre de Ronsard",
+ "dates": "1524 – 1585",
+ "domaine": "Poésie de la Renaissance",
+ "voix": "homme",
+ "id": "ronsard",
+ "partie": "dire",
+ "apres": "65-dire-mignonne",
+ "titre": "Pierre de Ronsard, le prince des poètes",
+ "retenir": "Poète de la Renaissance, chef de la Pléiade ; dans « Mignonne, allons voir si la rose », il invite à profiter de la jeunesse, qui passe aussi vite que la beauté d'une fleur.",
+ "portrait": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Pierre_de_Ronsard_%28Blois%29.jpg?width=1280",
+  "leg": "Portrait de Pierre de Ronsard, au château de Blois"
+ },
+ "texte": "Je m'appelle Pierre de Ronsard. Je suis né en 1524, au château de la Possonnière, dans le Vendômois. Jeune noble, je devais devenir soldat ou diplomate, au service des rois. Mais une maladie m'a rendu à moitié sourd. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Pierre_de_Ronsard_%28Blois%29.jpg?width=1280 | Mon portrait | enchaîné 10] Alors je me suis tourné vers la poésie. Avec Joachim du Bellay et d'autres jeunes poètes, nous avons formé la Pléiade : nous voulions rendre la langue française aussi belle que le latin et le grec.  J'ai écrit pour une jeune fille, Cassandre, le poème que tu as appris : « Mignonne, allons voir si la rose ». J'y compare sa beauté à celle d'une rose, fraîche le matin et fanée le soir. Le message est simple : la jeunesse passe vite, il faut en profiter. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Prieur%C3%A9_de_Saint-Cosme_22.JPG?width=1280 | Mon tombeau, au prieuré de Saint-Cosme, près de Tours | enchaîné 10] On m'a appelé le prince des poètes, et les rois de France m'ont honoré. J'ai passé mes dernières années au prieuré de Saint-Cosme, près de Tours, au milieu des roses de mon jardin. Je suis mort en 1585. [retour | 5]",
+ "questions": [
+  {
+   "q": "Pourquoi est-ce que Ronsard s'est tourné vers la poésie ?",
+   "r": "parce qu'une maladie l'avait rendu à moitié sourd",
+   "f": [
+    "parce qu'il avait perdu une bataille",
+    "parce que son père était poète"
+   ],
+   "e": "Il ne pouvait plus être soldat ou <strong>diplomate</strong>."
+  },
+  {
+   "q": "Comment s'appelle le groupe de poètes formé par Ronsard et du Bellay ?",
+   "r": "la Pléiade",
+   "f": [
+    "l'Académie française",
+    "la Résistance"
+   ],
+   "e": "La <strong>Pléiade</strong> voulait embellir la langue française."
+  },
+  {
+   "q": "À quoi est-ce que Ronsard compare la beauté de Cassandre ?",
+   "r": "à une rose, fraîche le matin et fanée le soir",
+   "f": [
+    "à une étoile qui brille pour toujours",
+    "à une montagne que rien ne peut changer"
+   ],
+   "e": "La beauté est aussi <strong>fragile</strong> qu'une fleur."
+  },
+  {
+   "q": "Quel est le message de « Mignonne, allons voir si la rose » ?",
+   "r": "la jeunesse passe vite, il faut en profiter",
+   "f": [
+    "il faut toujours obéir à ses parents",
+    "les roses sont les plus belles fleurs du monde"
+   ],
+   "e": "Profiter du <strong>temps présent</strong>."
+  },
+  {
+   "q": "Où est-ce que Ronsard a passé ses dernières années ?",
+   "r": "au prieuré de Saint-Cosme, près de Tours",
+   "f": [
+    "au château de Versailles",
+    "dans une île de la mer Noire"
+   ],
+   "e": "Au milieu des <strong>roses</strong> de son jardin."
+  }
+ ],
+ "cours": [
+  3
+ ]
+},
+{
+ "niveau": "4e – 3e",
+ "nom": "Gustave Flaubert",
+ "dates": "1821 – 1880",
+ "domaine": "Le roman réaliste",
+ "voix": "homme",
+ "id": "flaubert",
+ "partie": "lire",
+ "apres": "43-recits",
+ "titre": "Gustave Flaubert, l'artisan du mot juste",
+ "retenir": "Romancier réaliste, auteur de *Madame Bovary* ; il cherchait le mot juste et testait ses phrases en les criant dans son « gueuloir ».",
+ "portrait": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Gustave_Flaubert_par_Pierre_Fran%C3%A7ois_Eug%C3%A8ne_Giraud.jpg?width=1280",
+  "leg": "Gustave Flaubert, par Eugène Giraud"
+ },
+ "texte": "Je m'appelle Gustave Flaubert. Je suis né à Rouen en 1821, à l'hôpital, où mon père était un grand chirurgien. Enfant, j'ai grandi au milieu des médecins, en observant la vie et la mort de près. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Gustave_Flaubert_par_Pierre_Fran%C3%A7ois_Eug%C3%A8ne_Giraud.jpg?width=1280 | Mon portrait, par Eugène Giraud | enchaîné 10] Je devais devenir avocat, mais j'ai décidé de consacrer ma vie à écrire. Je me suis installé à Croisset, au bord de la Seine, près de Rouen. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Pavillon_Flaubert_Croisset_Canteleu_005b.jpg?width=1280 | Le pavillon de Croisset, au bord de la Seine | enchaîné 10] J'ai travaillé près de cinq ans sur mon premier grand roman, *Madame Bovary*, l'histoire d'une femme de province qui rêve d'une autre vie, comme dans les romans qu'elle lit. J'écrivais très lentement, à la recherche du mot juste. Pour vérifier qu'une phrase sonnait bien, je la criais à pleine voix dans une pièce que j'appelais mon « gueuloir ».  Quand *Madame Bovary* a paru, j'ai été traîné en justice, accusé d'offenser la morale. J'ai été acquitté. On m'a ensuite rangé parmi les écrivains réalistes, parce que je décrivais la vie ordinaire avec précision, sans la juger. J'ai aussi écrit *L'Éducation sentimentale* et *Un cœur simple*. Je suis mort à Croisset en 1880. [retour | 5]",
+ "questions": [
+  {
+   "q": "Quel est le premier grand roman de Flaubert ?",
+   "r": "*Madame Bovary*",
+   "f": [
+    "*Les Misérables*",
+    "*Germinal*"
+   ],
+   "e": "<strong>Madame Bovary</strong>, après cinq ans de travail."
+  },
+  {
+   "q": "Qu'est-ce que le « gueuloir » de Flaubert ?",
+   "r": "la pièce où il criait ses phrases pour vérifier qu'elles sonnaient bien",
+   "f": [
+    "le nom de son chien, qui aboyait très fort",
+    "un journal où il écrivait des articles en colère"
+   ],
+   "e": "Il cherchait le <strong>mot juste</strong>."
+  },
+  {
+   "q": "Pourquoi est-ce que Flaubert a été traîné en justice ?",
+   "r": "on l'accusait d'offenser la morale avec *Madame Bovary*",
+   "f": [
+    "on l'accusait d'avoir copié le roman d'un autre",
+    "on l'accusait de ne pas avoir payé ses impôts"
+   ],
+   "e": "Il a été <strong>acquitté</strong>."
+  },
+  {
+   "q": "Pourquoi est-ce qu'on range Flaubert parmi les réalistes ?",
+   "r": "parce qu'il décrivait la vie ordinaire avec précision, sans la juger",
+   "f": [
+    "parce qu'il racontait des histoires de fées et de magiciens",
+    "parce qu'il écrivait uniquement des poèmes en vers"
+   ],
+   "e": "Le <strong>réalisme</strong>."
+  },
+  {
+   "q": "Où est-ce que Flaubert a vécu et écrit ses romans ?",
+   "r": "à Croisset, au bord de la Seine, près de Rouen",
+   "f": [
+    "à Paris, au sommet de la tour Eiffel",
+    "sur l'île de Guernesey, en exil"
+   ],
+   "e": "À <strong>Croisset</strong>."
+  }
+ ],
+ "cours": [
+  0
+ ]
+},
+{
+ "niveau": "4e – 3e",
+ "nom": "Charles Baudelaire",
+ "dates": "1821 – 1867",
+ "domaine": "Poésie",
+ "voix": "homme",
+ "id": "baudelaire",
+ "partie": "dire",
+ "apres": "43-dire-albatros",
+ "titre": "Charles Baudelaire, le poète des Fleurs du mal",
+ "retenir": "Poète des *Fleurs du mal* (1857), condamnées à leur parution ; dans « L'Albatros », le poète ressemble à l'oiseau, magnifique dans le ciel et maladroit sur le sol.",
+ "portrait": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Courbet_-_Portrait_de_Baudelaire%2C_1848%2C_876.3.21.jpg?width=1280",
+  "leg": "Charles Baudelaire, peint par Gustave Courbet"
+ },
+ "texte": "Je m'appelle Charles Baudelaire. Je suis né à Paris en 1821. Mon père est mort quand j'avais six ans, et je me suis souvent senti seul et incompris. Jeune homme, je menais une vie libre, qui inquiétait ma famille. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Baudelaire_en_1844_par_%C3%89mile_Deroy.jpg?width=1280 | Mon portrait à vingt-trois ans, par Émile Deroy | enchaîné 10] Pour m'éloigner de Paris, ma famille m'a envoyé en voyage sur un navire, vers l'océan Indien. Sur le bateau, j'ai vu des marins s'amuser à capturer des albatros, ces grands oiseaux de mer. L'albatros, si majestueux dans le ciel, devenait sur le pont maladroit et ridicule.  J'en ai fait un poème : « Le Poète est semblable au prince des nuées ». Comme l'albatros, le poète est grand quand il rêve et qu'il écrit, mais les hommes se moquent de lui dans la vie de tous les jours. Ses ailes de géant l'empêchent de marcher. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Courbet_-_Portrait_de_Baudelaire%2C_1848%2C_876.3.21.jpg?width=1280 | Mon portrait, par Gustave Courbet | enchaîné 10] En 1857, j'ai publié mon recueil, *Les Fleurs du mal*. Il a été condamné par la justice, et six poèmes ont été interdits. Pourtant, ce livre a changé la poésie : il montre que la beauté peut naître même de la tristesse et de la laideur. J'ai aussi traduit les histoires d'Edgar Allan Poe et écrit sur la peinture. Je suis mort à Paris en 1867. [retour | 5]",
+ "questions": [
+  {
+   "q": "Comment s'appelle le grand recueil de Baudelaire ?",
+   "r": "*Les Fleurs du mal*",
+   "f": [
+    "*Les Contemplations*",
+    "*Les Fables*"
+   ],
+   "e": "<strong>Les Fleurs du mal</strong>, en 1857."
+  },
+  {
+   "q": "Où est-ce que Baudelaire a vu des albatros ?",
+   "r": "sur un navire, pendant un voyage vers l'océan Indien",
+   "f": [
+    "dans un zoo, à Paris",
+    "au bord d'un lac, en Suisse"
+   ],
+   "e": "Des marins les <strong>capturaient</strong>."
+  },
+  {
+   "q": "À qui est-ce que Baudelaire compare l'albatros ?",
+   "r": "au poète",
+   "f": [
+    "au roi de France",
+    "au capitaine du navire"
+   ],
+   "e": "« Le Poète est semblable au <strong>prince des nuées</strong>. »"
+  },
+  {
+   "q": "Pourquoi est-ce que l'albatros est maladroit sur le pont du navire ?",
+   "r": "parce que ses ailes de géant l'empêchent de marcher",
+   "f": [
+    "parce qu'il est malade et très âgé",
+    "parce qu'il a peur de l'eau"
+   ],
+   "e": "Grand dans le ciel, <strong>ridicule</strong> sur le sol."
+  },
+  {
+   "q": "Qu'est-ce qui est arrivé aux Fleurs du mal à leur parution ?",
+   "r": "le livre a été condamné, et six poèmes interdits",
+   "f": [
+    "le livre a reçu le prix Nobel de littérature",
+    "le livre a été traduit dans toutes les langues en un mois"
+   ],
+   "e": "Il a pourtant <strong>changé</strong> la poésie."
+  }
+ ],
+ "cours": [
+  0
+ ]
+}
+]);
 /* ============================================================
    LES SAVANTS DANS LA PROGRESSION (niveau CE pour commencer)
    Pourquoi : le diaporama d'un savant prend tout son sens juste après l'exercice qui lui correspond

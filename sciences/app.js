@@ -61,7 +61,7 @@
    v42 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v43 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v57';
+const APP_VERSION = 'v58';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -11260,6 +11260,144 @@ saveScore = async function (r) { const x = await portailSave0(r); if (portailSco
     if (uid !== dernier) { dernier = uid; portailScores = null; portailMarque(); }
   }, 1500);
 })();
+/* 17 déc. 2026 (Stéphane) : des films de plus, pour que les rangées de cases soient complètes */
+SAVANTS.push(...[
+{
+ "niveau": "CM1 – CM2",
+ "nom": "Claude Chappe",
+ "dates": "1763 – 1805",
+ "domaine": "Le télégraphe, l'ancêtre des réseaux",
+ "voix": "homme",
+ "id": "chappe",
+ "partie": "technique",
+ "apres": "cm-reseau",
+ "titre": "Claude Chappe et le télégraphe",
+ "retenir": "Avec ses frères, il a inventé le télégraphe optique : des tours à bras articulés, en relais, qui transmettaient des messages à travers la France en quelques heures.",
+ "portrait": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/T%C3%A9l%C3%A9graphe_Chappe_de_L%C3%A9vignac_2012-03-09T16-02-46.jpg?width=1280",
+  "leg": "Une tour du télégraphe Chappe, à Lévignac, près de Toulouse"
+ },
+ "texte": "Je m'appelle Claude Chappe. Je suis né en 1763 à Brûlon, dans la Sarthe. Avec mes frères, je me suis demandé comment envoyer un message très loin, beaucoup plus vite qu'un cavalier au galop. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Exp%C3%A9rience_du_t%C3%A9l%C3%A9graphe_de_Chappe_faite_le_13_juillet_1793%2C_de_M%C3%A9nilmontant_%C3%A0_Saint-Germain_du_Tertre%2C_devant_les_commi%2C_ncipal.jpg?width=1280 | La première expérience de notre télégraphe, en juillet 1793 | enchaîné 10] Nous avons inventé le télégraphe optique. Au sommet d'une tour, un grand bras de bois porte deux petits bras articulés. En changeant leur position, on forme des signaux, et chaque signal correspond à un mot ou à une lettre, selon un code. [image: https://commons.wikimedia.org/wiki/Special:FilePath/T%C3%A9l%C3%A9graphe_Chappe_de_L%C3%A9vignac_2012-03-09T16-02-46.jpg?width=1280 | Une tour du télégraphe, dans la forêt de Bouconne | enchaîné 10] Les tours étaient construites tous les dix à quinze kilomètres, sur des hauteurs. Dans chaque tour, un employé regardait la tour voisine avec une longue-vue, puis reproduisait le signal pour la tour suivante. Le message passait ainsi de relais en relais : c'était un vrai réseau. [image: https://commons.wikimedia.org/wiki/Special:FilePath/L%E2%80%99%C3%A9glise_Saint_Pierre_surmont%C3%A9e_d%E2%80%99un_t%C3%A9l%C3%A9graphe_Chappe%2C_circa_1840.jpg?width=1280 | Un télégraphe installé sur le clocher d'une église, à Besançon | enchaîné 10] En 1794, la ligne de Paris à Lille a annoncé une victoire de l'armée en moins d'une heure, alors qu'un cavalier aurait mis plus d'une journée. Bientôt, des centaines de tours ont couvert la France. Je suis mort en 1805. Plus tard, le télégraphe électrique a remplacé mes tours, mais le principe est resté : un code, des signaux, et des relais. C'est encore ainsi que fonctionnent les réseaux informatiques d'aujourd'hui. [retour | 5]",
+ "questions": [
+  {
+   "q": "Qu'est-ce que Claude Chappe a inventé avec ses frères ?",
+   "r": "le télégraphe optique",
+   "f": [
+    "le téléphone portable",
+    "la radio"
+   ],
+   "e": "Le <strong>télégraphe optique</strong>, en 1793."
+  },
+  {
+   "q": "Comment est-ce qu'un message passait d'une tour à l'autre ?",
+   "r": "un employé regardait la tour voisine avec une longue-vue et reproduisait le signal",
+   "f": [
+    "un pigeon voyageur portait le message de tour en tour",
+    "un fil électrique reliait toutes les tours entre elles"
+   ],
+   "e": "De <strong>relais</strong> en relais."
+  },
+  {
+   "q": "Qu'est-ce qu'il fallait pour comprendre les signaux du télégraphe ?",
+   "r": "un code, où chaque signal correspond à un mot ou une lettre",
+   "f": [
+    "une langue étrangère, que seuls les savants parlaient",
+    "un dictionnaire de latin, très ancien"
+   ],
+   "e": "Un <strong>code</strong>, comme dans les réseaux d'aujourd'hui."
+  },
+  {
+   "q": "Combien de temps a mis la nouvelle d'une victoire pour aller de Lille à Paris en 1794 ?",
+   "r": "moins d'une heure",
+   "f": [
+    "plus d'une semaine",
+    "exactement trois jours"
+   ],
+   "e": "Un cavalier aurait mis plus d'une <strong>journée</strong>."
+  },
+  {
+   "q": "Quel principe du télégraphe est-ce qu'on retrouve dans les réseaux informatiques ?",
+   "r": "un code, des signaux et des relais",
+   "f": [
+    "des tours de bois et des longues-vues",
+    "des cavaliers qui portent les messages"
+   ],
+   "e": "Le même <strong>principe</strong>, en beaucoup plus rapide."
+  }
+ ],
+ "cours": [
+  1,
+  4
+ ]
+},
+{
+ "niveau": "6e – 5e",
+ "nom": "Charles Babbage",
+ "dates": "1791 – 1871",
+ "domaine": "L'ancêtre de l'ordinateur",
+ "voix": "homme",
+ "id": "babbage",
+ "partie": "technique",
+ "apres": "65-ordi",
+ "titre": "Charles Babbage et la machine analytique",
+ "retenir": "Mathématicien anglais, il a imaginé une machine à calculer programmable, avec une mémoire et une unité de calcul : l'ancêtre de l'ordinateur.",
+ "portrait": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Charles_Babbage_by_Samuel_Laurence.jpg?width=1280",
+  "leg": "Charles Babbage, peint par Samuel Laurence"
+ },
+ "texte": "Je m'appelle Charles Babbage. Je suis né à Londres en 1791. J'étais mathématicien. À mon époque, les marins, les ingénieurs et les banquiers utilisaient des tables de nombres calculées à la main, et elles étaient pleines d'erreurs. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Charles_Babbage_by_Samuel_Laurence.jpg?width=1280 | Mon portrait, par Samuel Laurence | enchaîné 10] J'ai voulu construire une machine qui calcule ces tables toute seule, sans se tromper : la machine à différences. Elle était faite de milliers d'engrenages de métal. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Babbage_difference_engine.JPG?width=1280 | Ma machine à différences, construite au Science Museum de Londres d'après mes plans | enchaîné 10] Puis j'ai imaginé beaucoup plus grand : la machine analytique. Elle devait lire ses instructions sur des cartes perforées, comme celles du métier à tisser de Jacquard. Elle avait un magasin, pour garder les nombres en mémoire, et un moulin, pour faire les calculs. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Babbage_Analytical_Engine_Plan_1840_CHM.agr.jpg?width=1280 | Un plan de ma machine analytique, en 1840 | enchaîné 10] Une mémoire, une unité de calcul, et un programme : ce sont les parties d'un ordinateur. La mathématicienne Ada Lovelace a même écrit pour ma machine ce qu'on considère comme le premier programme. Mais elle était trop complexe pour les ateliers de mon temps, et je ne l'ai jamais terminée. Je suis mort en 1871. Plus d'un siècle plus tard, des ingénieurs ont construit ma machine à différences d'après mes plans : elle fonctionnait parfaitement. [retour | 5]",
+ "questions": [
+  {
+   "q": "Pourquoi est-ce que Babbage a voulu construire une machine à calculer ?",
+   "r": "parce que les tables de nombres calculées à la main étaient pleines d'erreurs",
+   "f": [
+    "parce qu'il ne savait pas compter lui-même",
+    "parce que le roi lui avait ordonné de fabriquer un jouet"
+   ],
+   "e": "Une machine ne se <strong>trompe</strong> pas."
+  },
+  {
+   "q": "Où est-ce que la machine analytique devait lire ses instructions ?",
+   "r": "sur des cartes perforées",
+   "f": [
+    "sur un écran tactile",
+    "dans un livre de cuisine"
+   ],
+   "e": "Comme le métier à tisser de <strong>Jacquard</strong>."
+  },
+  {
+   "q": "Quelles parties de l'ordinateur est-ce que la machine analytique avait déjà ?",
+   "r": "une mémoire, une unité de calcul et un programme",
+   "f": [
+    "un clavier, une souris et un écran",
+    "un micro, une caméra et des haut-parleurs"
+   ],
+   "e": "Le <strong>magasin</strong> et le <strong>moulin</strong>."
+  },
+  {
+   "q": "Qui a écrit le premier programme pour la machine de Babbage ?",
+   "r": "Ada Lovelace",
+   "f": [
+    "Marie Curie",
+    "Isaac Newton"
+   ],
+   "e": "<strong>Ada Lovelace</strong>, mathématicienne."
+  },
+  {
+   "q": "Pourquoi est-ce que Babbage n'a jamais terminé sa machine analytique ?",
+   "r": "parce qu'elle était trop complexe pour les ateliers de son temps",
+   "f": [
+    "parce qu'il l'avait perdue en voyage",
+    "parce qu'il n'aimait plus les mathématiques"
+   ],
+   "e": "Elle était en avance sur son <strong>époque</strong>."
+  }
+ ],
+ "cours": [
+  2
+ ]
+}
+]);
 /* ============================================================
    LES SAVANTS DANS LA PROGRESSION (niveau CE pour commencer)
    Pourquoi : le diaporama d'un savant prend tout son sens juste après l'exercice qui lui correspond
