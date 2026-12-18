@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v9",
- "maj": "2026-12-18T10:32:13.934Z",
+ "maj": "2026-12-18T13:10:41.461Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -709,18 +709,10 @@
   },
   "q1y24k0i": {
    "q": "Qui a réalisé le film « Le Kid » ?",
-   "doc": [
-    "Chaplin The Kid.jpg",
-    "Photo promotionnelle du film \"The Kid\" de Charlie Chaplin de 1921. Sur la photo figurent Charlie Chaplin et Jackie Coogan. "
-   ],
    "docOu": "c"
   },
   "qe4uxte": {
    "q": "Quelle œuvre raconte cette histoire ? Un vagabond recueille un bébé abandonné et l'élève dans la pauvreté. Un film muet, drôle et émouvant.",
-   "doc": [
-    "Chaplin The Kid.jpg",
-    "Photo promotionnelle du film \"The Kid\" de Charlie Chaplin de 1921. Sur la photo figurent Charlie Chaplin et Jackie Coogan. "
-   ],
    "docOu": "c"
   },
   "qn052r": {
@@ -762,68 +754,32 @@
    "q": "Avec quoi écrivaient les élèves d'autrefois ?"
   },
   "q1uxu5f4": {
-   "doc": [
-    "Chaplin The Kid.jpg",
-    "Photo promotionnelle du film \"The Kid\" de Charlie Chaplin de 1921. Sur la photo figurent Charlie Chaplin et Jackie Coogan. "
-   ],
    "docOu": "c"
   },
   "qouq7m8": {
-   "doc": [
-    "Chaplin The Kid.jpg",
-    "Photo promotionnelle du film \"The Kid\" de Charlie Chaplin de 1921. Sur la photo figurent Charlie Chaplin et Jackie Coogan. "
-   ],
    "docOu": "c"
   },
   "q6z7jc9": {
-   "doc": [
-    "Chaplin - Modern Times.jpg",
-    "Photo promotionnelle de Charlie Chaplin pour le film Modern Times (1936)"
-   ],
    "docOu": "c"
   },
   "q45bshv": {
-   "doc": [
-    "Chaplin - Modern Times.jpg",
-    "Photo promotionnelle de Charlie Chaplin pour le film Modern Times (1936)"
-   ],
    "docOu": "c"
   },
   "q1r1ixxk": {
-   "doc": [
-    "Chaplin - Modern Times.jpg",
-    "Photo promotionnelle de Charlie Chaplin pour le film Modern Times (1936)"
-   ],
    "docOu": "c"
   },
   "qfib4yq": {
    "q": "Quelle œuvre raconte cette histoire ? Charlot travaille à la chaîne. Il serre des boulons si vite qu'il finit avalé par la machine !",
-   "doc": [
-    "Chaplin - Modern Times.jpg",
-    "Photo promotionnelle de Charlie Chaplin pour le film Modern Times (1936)"
-   ],
    "docOu": "c"
   },
   "q1vch1r0": {
    "q": "Qui a réalisé le film « Le Dictateur » ?",
-   "doc": [
-    "The Great Dictator (1940) poster.jpg",
-    "  Affiche de la sortie en salles américaine du film de Charlie Chaplin de 1940, Le Grand Dictateur."
-   ],
    "docOu": "c"
   },
   "q1ulgyc9": {
-   "doc": [
-    "The Great Dictator (1940) poster.jpg",
-    "  Affiche de la sortie en salles américaine du film de Charlie Chaplin de 1940, Le Grand Dictateur."
-   ],
    "docOu": "c"
   },
   "q41dim9": {
-   "doc": [
-    "The Great Dictator (1940) poster.jpg",
-    "  Affiche de la sortie en salles américaine du film de Charlie Chaplin de 1940, Le Grand Dictateur."
-   ],
    "docOu": "c"
   },
   "qyglwvf": {
