@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v9",
- "maj": "2026-12-18T05:40:37.099Z",
+ "maj": "2026-12-18T06:09:18.649Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -576,7 +576,100 @@
   "q1yagmwg": {
    "doc": [
     "Landing of Columbus (2).jpg",
-    ""
+    "John Vanderlyn, Le débarquement de Colomb, 1847 "
+   ],
+   "docOu": "c"
+  },
+  "q79szl2": {
+   "doc": [
+    "Landing of Columbus (2).jpg",
+    "John Vanderlyn, Le débarquement de Colomb, 1847 "
+   ],
+   "docOu": "c"
+  },
+  "qlemiwe": {
+   "doc": [
+    "Landing of Columbus (2).jpg",
+    "John Vanderlyn, Le débarquement de Colomb, 1847 "
+   ],
+   "docOu": "c"
+  },
+  "q1vt4x94": {
+   "doc": [
+    "Landing of Columbus (2).jpg",
+    "John Vanderlyn, Le débarquement de Colomb, 1847 "
+   ],
+   "docOu": "c"
+  },
+  "qi92xtx": {
+   "doc": [
+    "Landing of Columbus (2).jpg",
+    "John Vanderlyn, Le débarquement de Colomb, 1847 "
+   ],
+   "docOu": "c"
+  },
+  "q1dx8amk": {
+   "doc": [
+    "Landing of Columbus (2).jpg",
+    "John Vanderlyn, Le débarquement de Colomb, 1847 "
+   ],
+   "docOu": "c"
+  },
+  "qkfpjkx": {
+   "doc": [
+    "Landing of Columbus (2).jpg",
+    "John Vanderlyn, Le débarquement de Colomb, 1847 "
+   ],
+   "docOu": "c"
+  },
+  "qn6fip2": {
+   "q": "Quel savant a déchiffré les hiéroglyphes ?",
+   "doc": [
+    "Jean-François Champollion, by Léon Cogniet.jpg",
+    "Léon Cogniet, Portrait de Jean-François Champollion, 1831"
+   ],
+   "docOu": "c"
+  },
+  "qt59y0o": {
+   "doc": [
+    "Jean-François Champollion, by Léon Cogniet.jpg",
+    "Léon Cogniet, Portrait de Jean-François Champollion, 1831"
+   ],
+   "docOu": "c"
+  },
+  "q67dr5x": {
+   "doc": [
+    "Jean-François Champollion, by Léon Cogniet.jpg",
+    "Léon Cogniet, Portrait de Jean-François Champollion, 1831"
+   ],
+   "docOu": "c"
+  },
+  "q16twdik": {
+   "doc": [
+    "Rosetta Stone - front face - corrected image.jpg",
+    "La Pierre de Rosette"
+   ],
+   "docOu": "c"
+  },
+  "qtr3w3v": {
+   "doc": [
+    "Shocking Champollion by Bartholdi-IMG 0759-gradient.jpg",
+    "Frédéric Auguste Bartholdi, Jean-François Champollion, 1867"
+   ]
+  },
+  "q1bp5ukh": {
+   "doc": [
+    "Rosetta Stone - front face - corrected image.jpg",
+    "La Pierre de Rosette"
+   ]
+  },
+  "q17ycs4b": {
+   "legOu": "c"
+  },
+  "quyv1qj": {
+   "doc": [
+    "Perisphinctes wartae - Museum fur Naturkunde, Berlin - DSC00011.JPG",
+    "Un fossile"
    ],
    "docOu": "c"
   }
