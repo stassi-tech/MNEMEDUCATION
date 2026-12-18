@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v9",
- "maj": "2026-12-18T05:22:05.132Z",
+ "maj": "2026-12-18T05:30:39.814Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -279,9 +279,6 @@
     "La baie de New-York avec la Statue de la Liberté"
    ],
    "docOu": "c"
-  },
-  "q1j3tpha": {
-   "docOu": "qc"
   },
   "q1a9buu7": {
    "docOu": "c"
@@ -572,6 +569,9 @@
   },
   "q1ir8f62": {
    "q": "Une suite de rois d'une même famille, c'est ... :"
+  },
+  "q1j3tpha": {
+   "legOu": "c"
   }
  },
  "ajouts": []
