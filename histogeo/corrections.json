@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v9",
- "maj": "2026-12-18T13:25:40.191Z",
+ "maj": "2026-12-18T14:35:44.276Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -865,6 +865,76 @@
    "doc": [
     "Prinses Juliana bij uitreiking Four Freedoms Awards in Middelburg Simone Veil, Bestanddeelnr 933-0124 - Restoration.png",
     "Simone Veil en 1984"
+   ],
+   "docOu": "c"
+  },
+  "q9wcdx9": {
+   "doc": [
+    "The Baths at Caracalla.jpg",
+    "Lawrence Alma-Tadema, Les Thermes de Caracalla, 1899"
+   ],
+   "docOu": "c"
+  },
+  "q1ctle2b": {
+   "docOu": "c",
+   "doc": [
+    "Roman forum sketch up model.png",
+    "Interprétation du Forum romain tel qu’il pouvait apparaître durant la fin de l’Empire"
+   ]
+  },
+  "q96hnb": {
+   "doc": [
+    "Pont du Gard (30).jpg",
+    "Le pont du Gard, près de Nîmes"
+   ],
+   "docOu": "qc"
+  },
+  "qfxwo1n": {
+   "doc": [
+    "Pont du Gard (30).jpg",
+    "Le pont du Gard, près de Nîmes"
+   ]
+  },
+  "q1asefua": {
+   "q": "A quoi servait le pont du Gard ?",
+   "doc": [
+    "Pont du Gard (30).jpg",
+    "Le pont du Gard, près de Nîmes"
+   ],
+   "docOu": "qc"
+  },
+  "q1e3uxa0": {
+   "doc": [
+    "Panthéon - Jeanne d'Arc sur le bûcher (hlw16 0301).jpg",
+    "Eugène Lenepveu, Jeanne d'Arc sur le bûcher, 1886"
+   ],
+   "docOu": "c"
+  },
+  "q1srondy": {
+   "doc": [
+    "Louvre museum 01.jpg",
+    "Le Musée du Louvre à Paris"
+   ],
+   "docOu": "c"
+  },
+  "qys1u0h": {
+   "doc": [
+    "Egyptian Domesticated Animals.jpg",
+    "  Une peinture hiéroglyphique égyptienne ancienne montrant un exemple précoce d’un animal domestiqué (une vache traite)"
+   ],
+   "docOu": "c"
+  },
+  "q14wu25v": {
+   "doc": [
+    "Late Eneolithic bronze axes, museum Zrenjanin.jpg",
+    "  Cabinet néolithique, musée Zrenjanin : haches croisées en bronze. "
+   ],
+   "docOu": "c"
+  },
+  "qxoi2s6": {
+   "doc": [
+    "Abbaye de Cluny 2025 -20.jpg",
+    ""
    ],
    "docOu": "c"
   }
