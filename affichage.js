@@ -348,8 +348,30 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
     const b = document.createElement('button'); b.type = 'button'; b.id = 'mnemo-suivant'; b.className = 'primary-button mnemo-suivant';
     b.innerHTML = `Suivant : ${echappe(titre.length > 60 ? titre.slice(0, 58) + '…' : titre)} →`;
     b.addEventListener('click', () => { avant?.(); const v = film ? n.querySelector('.sav-voir') : n; if (v) v.click(); });
+    b.mnemoCase = n;
     return b;
   }
+  /* v11 (18 déc. 2026, retour de Stéphane) : quand le bouton « Suivant » mène à un diaporama et qu'on a regardé ce film
+     (depuis ce bouton ou depuis « Voir le diaporama »), on revient sur le même écran de résultats : le bouton menait
+     encore au film qu'on vient de voir, et on croyait ne plus pouvoir avancer. À la fermeture du film, le bouton
+     passe donc à la case qui suit le diaporama sur l'accueil. */
+  function apresFilm() {
+    try {
+      const film = document.getElementById('diapo-film'); if (!film || !film.classList.contains('hidden')) return;
+      const b = document.getElementById('mnemo-suivant'), n = b && b.mnemoCase;
+      if (!n || !n.classList.contains('home-savant')) return;
+      const liste = n.closest('[data-liste]'); if (!liste) return;
+      const cases = [...liste.querySelectorAll('[data-partie-ex]:not([disabled]), .home-savant')].filter((c) => !(c.matches('[data-partie-ex]') && c.closest('.home-savant')));
+      const ici = cases.indexOf(n), suite = ici < 0 ? null : cases[ici + 1];
+      if (!suite) { b.remove(); return; }
+      const nb = fabriqueSuivant(suite); nb.className = b.className; b.replaceWith(nb);
+    } catch (e) {}
+  }
+  let filmVu = null;
+  new MutationObserver(() => {
+    const film = document.getElementById('diapo-film'); if (!film) return;
+    if (film !== filmVu) { filmVu = film; new MutationObserver(apresFilm).observe(film, { attributes: true, attributeFilter: ['class'] }); }
+  }).observe(document.body || document.documentElement, { childList: true, subtree: true });
   function boutonSuivant() {
     try {
       const zone = document.querySelector('#results-panel .results-buttons'); if (!zone) return;
@@ -377,7 +399,7 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
     try { window.showResults = g; (0, eval)('showResults = window.showResults'); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', brancheSuivant); else brancheSuivant();
-  window.MNEMO_AFFICHAGE = { version: 'v8', sorteDe };
+  window.MNEMO_AFFICHAGE = { version: 'v11', sorteDe };
 })();
 
 /* ============================================================
