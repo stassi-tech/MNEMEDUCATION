@@ -20,9 +20,9 @@
    et 1 000 nouvelles s'ajoutent, surtout en histoire et dans les exercices enrichis de MNEMOHISTOGEO v24.
    v4 (16 déc. 2026) : 267 questions de géographie en plus (la géographie passe d'environ 80 à 150 questions par niveau) ;
    le total reste de 4 000 : on a retiré autant de questions fabriquées en français et en sciences.
-   Une question : [identifiant, catégorie, niveau, question, bonne réponse, [mauvaises réponses], explication, voix, figure]
+   Une question : [identifiant, catégorie, niveau, question, bonne réponse, [mauvaises réponses], explication, voix, figure, images de la correction]
    ============================================================ */
-const APP_VERSION = 'v6';
+const APP_VERSION = 'v7';
 const $ = (id) => document.getElementById(id);
 const CATS = {
   fr: { nom: 'Français', court: 'Français', coul: '#9a5b2a' },
@@ -58,7 +58,7 @@ if (!Array.isArray(reglages.niveaux) || !reglages.niveaux.length) reglages.nivea
 const charges = {};   /* une promesse par niveau : un fichier n'est jamais chargé deux fois, même si on le demande deux fois de suite */
 function chargeNiveaux(L) {
   return Promise.all(L.map((n) => charges[n] || (charges[n] = new Promise((ok, ko) => {
-    const s = document.createElement('script'); s.src = `questions-${n}.js?v=5`;
+    const s = document.createElement('script'); s.src = `questions-${n}.js?v=7`;
     s.onload = ok; s.onerror = () => { delete charges[n]; ko(); }; document.head.appendChild(s);
   }))));
 }
@@ -350,6 +350,20 @@ function questionSuivante(cat) {
   majCamembert();
   if (window.speechSynthesis && speechSynthesis.speaking) speechSynthesis.cancel();
 }
+/* v7 (18 déc. 2026, demande de Stéphane) : la correction montre les mêmes images que celles vues dans les exercices
+   et les diaporamas des applications (10e case d'une question : [[image, légende], …]). Toujours dans la correction :
+   dans la question, l'image pourrait donner la réponse. */
+function imagesVues(L) {
+  if (!Array.isArray(L) || !L.length) return '';
+  const esc = (t) => String(t || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const fig = ([f, leg]) => {
+    const url = /^https?:/.test(f) ? f : `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(String(f).replace(/ /g, '_'))}?width=700`;
+    const m = /^https?:/.test(f) ? /\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/?#]+)/.exec(f) : [0, encodeURIComponent(String(f).replace(/ /g, '_'))];
+    const credit = m ? ` <a href="https://commons.wikimedia.org/wiki/File:${m[1]}" target="_blank" rel="noopener">Wikimedia Commons</a>` : '';
+    return `<figure class="sq-img"><img src="${esc(url)}" alt="${esc(String(leg || '').replace(/<[^>]+>/g, ''))}" decoding="async" onerror="this.closest('figure').remove()" /><figcaption>${leg || ''}${credit}</figcaption></figure>`;
+  };
+  return `<div class="sq-imgs">${L.map(fig).join('')}</div>`;
+}
 function repond(b, juste) {
   const [id, c, , , bonne, , expl] = P.q;
   P.n += 1; P.parCat[c][1] += 1;
@@ -364,7 +378,7 @@ function repond(b, juste) {
     if (P.points[c] >= PARTS_POUR_GAGNER) { P.parts[c] = true; msg += `<br><strong>🎉 Tu gagnes la part ${CATS[c].nom} !</strong>`; }
     else msg += `<br>Encore ${PARTS_POUR_GAGNER - P.points[c]} bonne réponse en ${CATS[c].nom} pour gagner sa part.`;
   }
-  $('correction').innerHTML = msg; $('correction').className = `correction ${juste ? 'ok' : 'non'}`;
+  $('correction').innerHTML = msg + imagesVues(P.q[9]); $('correction').className = `correction ${juste ? 'ok' : 'non'}`;
   $('suivant').classList.remove('hidden');
   $('suivant').textContent = P.mode === 'defi' ? (Object.keys(P.parts).length === 6 ? 'Voir ma victoire →' : 'Retour à la roue →') : (P.n >= P.total ? 'Voir mon score →' : 'Question suivante →');
   majCamembert();

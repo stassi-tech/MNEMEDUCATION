@@ -1,5 +1,5 @@
 /* ============================================================
-   MNEMEDUCATION — corrections.js (v5, 17 déc. 2026 ; v5 : la légende d'une image peut n'apparaître que dans la correction ; v4 : image dans la question OU dans la correction, lien Commons caché jusqu'à la réponse)
+   MNEMEDUCATION — corrections.js (v6, 18 déc. 2026 ; v6 : dans les quiz, les images vues dans les exercices ou les diaporamas ; v5 : la légende d'une image peut n'apparaître que dans la correction ; v4 : image dans la question OU dans la correction, lien Commons caché jusqu'à la réponse)
    Un seul fichier pour toutes les applications (MNEMOGRAM, MNEMORTHO, MNEMOTEXTES, MNEMOMATHS, MNEMOSCIENCES,
    MNEMOHISTOGEO). Il est chargé par chaque application juste après son programme (app.js).
 
@@ -189,7 +189,6 @@
       const r = avant.apply(this, arguments);
       try { montreCredits(); } catch (e) {}
       try {
-        if (!IMAGES_CORRECTION.length) return r;
         const g = ev('game'), q = g && g.questions && g.questions[g.index], zone = document.getElementById('nat-sentence');
         if (!q || !zone || zone.querySelector('.mnemo-img-correction')) return r;
         const t = net(q.enonce || q.q || '').replace(/…/g, '');
@@ -197,11 +196,60 @@
         /* pas deux fois la même image : si la question la montre déjà (exercice où elle est « dans la question »), rien de plus */
         const dejaLa = (d) => { const f = String(d[0] || ''); return f && [f, f.replace(/ /g, '_'), encodeURIComponent(f.replace(/ /g, '_'))].some((v) => zone.innerHTML.includes(v)); };
         if (x && !x.docs.some(dejaLa)) { zone.insertAdjacentHTML('beforeend', figuresDocs(x.docs)); zone.lastElementChild.classList.add('mnemo-img-correction'); montreCredits(); }
+        else if (!x) ajouteImagesVues(zone, q.enonce || q.q || '', q.bonne ?? q.rep);
       } catch (e) {}
       return r;
     };
     apres.__mnemoCorr = true;
     try { repondu = apres; } catch (e) {}
+  }
+  /* v6 (18 déc. 2026, demande de Stéphane) : DANS LES QUIZ, LES MÊMES IMAGES QUE DANS LES EXERCICES.
+     Quiz de cours, quiz sur le bilan, quiz de culture : la correction montre l'image que l'enfant a vue avec la même notion
+     dans les exercices (pour un personnage, une œuvre, un métier : une image de son diaporama).
+     La liste est préparée à l'avance dans images-quiz.json, dans le dossier de chaque application :
+     { q : le texte de la question, qi : le même sans inversion du sujet, r : la bonne réponse, d : [[image, légende]] }.
+     L'image va toujours dans la correction : dans la question, elle pourrait donner la réponse. */
+  let IMAGES_VUES = [];
+  const plat = (s) => String(s == null ? '' : s).replace(/<[^>]+>/g, ' ').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  function imageVueDe(enonce, bonne) {
+    if (!IMAGES_VUES.length) return null;
+    const t = ` ${plat(enonce)} `, r = plat(bonne);
+    return IMAGES_VUES.find((x) => (!x.r || x.r === r) && ((x.q && x.q.length >= 10 && t.includes(` ${x.q} `)) || (x.qi && t.includes(` ${x.qi} `)))) || null;
+  }
+  function figureVue([f, leg]) {
+    if (!/^https?:/.test(f)) return figureDoc([f, leg]);
+    const m = /\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/?#]+)/.exec(f) || /Special:FilePath\/([^?#]+)/.exec(f);
+    const credit = m ? ` <a class="hg-credit" href="https://commons.wikimedia.org/wiki/File:${m[1]}" target="_blank" rel="noopener">Wikimedia Commons</a>` : '';
+    return `<figure class="hg-doc"><img src="${esc(f)}" alt="${esc(net(leg))}" decoding="async" onerror="this.closest('figure').classList.add('hg-sans-image')" /><figcaption>${leg || ''}${credit}</figcaption></figure>`;
+  }
+  function ajouteImagesVues(zone, enonce, bonne) {
+    if (!zone || zone.querySelector('.mnemo-img-vue')) return;
+    const x = imageVueDe(enonce, bonne); if (!x) return;
+    const nom = (f) => decodeURIComponent(String(f).split('/').pop().split('?')[0]).replace(/_/g, ' ');
+    const deja = new Set([...zone.querySelectorAll('img')].map((i) => nom(i.getAttribute('src') || '')));
+    const L = x.d.filter((d) => d && d[0] && !deja.has(nom(/^https?:/.test(d[0]) ? d[0] : String(d[0]).replace(/ /g, '_'))));
+    if (!L.length) return;
+    zone.insertAdjacentHTML('beforeend', L.length === 1 ? figureVue(L[0]) : `<div class="mnemo-images">${L.map(figureVue).join('')}</div>`);
+    zone.lastElementChild.classList.add('mnemo-img-correction', 'mnemo-img-vue'); montreCredits();
+  }
+  /* MNEMOGRAM : les questions d'un diaporama (et son quiz de culture) se posent dans une petite fenêtre à part */
+  function brancheDiapoQuiz() {
+    if (typeof diapoQuizRepond !== 'function' || diapoQuizRepond.__mnemoVue) return;
+    const avant = diapoQuizRepond;
+    const apres = function () {
+      const r = avant.apply(this, arguments);
+      try {
+        const dq = ev('diapoQ'), q = dq && dq.L && dq.L[dq.i], corps = document.getElementById('dq-corps');
+        if (q && corps && corps.querySelector('.dq-suite')) {
+          const z = document.createElement('div'); z.className = 'dq-images';
+          corps.insertBefore(z, corps.querySelector('.dq-suite'));
+          ajouteImagesVues(z, q.q, q.r); if (!z.children.length) z.remove();
+        }
+      } catch (e) {}
+      return r;
+    };
+    apres.__mnemoVue = true;
+    try { diapoQuizRepond = apres; } catch (e) {}
   }
   function applique(C) {
     const modifs = C.modifs || {};
@@ -288,11 +336,13 @@
     };
   }
 
-  window.MNEMO_CORRECTIONS = { inventaire, applique, figureDoc, urlImage, cle: (x) => CLES.get(x), version: 'v5' };
+  window.MNEMO_CORRECTIONS = { inventaire, applique, figureDoc, urlImage, cle: (x) => CLES.get(x), version: 'v6' };
   surveilleImagesLocales();
   if (ATELIER) return;
   brancheImages();
   brancheCorrection();   /* v4 : toujours, pour montrer les liens Commons avec la correction (les images ajoutées se lisent au moment de la réponse) */
+  brancheDiapoQuiz();
+  fetch('images-quiz.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : [])).then((L) => { if (Array.isArray(L)) IMAGES_VUES = L; }).catch(() => {});
   fetch('corrections.json', { cache: 'no-store' })
     .then((r) => (r.ok ? r.json() : null))
     .then((C) => { if (C) { const n = applique(C); if (n) console.info(`MNEMEDUCATION : ${n} correction(s) de l'atelier appliquée(s).`); } })
