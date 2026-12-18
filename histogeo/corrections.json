@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v9",
- "maj": "2026-12-18T05:30:39.814Z",
+ "maj": "2026-12-18T05:40:37.099Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -572,6 +572,13 @@
   },
   "q1j3tpha": {
    "legOu": "c"
+  },
+  "q1yagmwg": {
+   "doc": [
+    "Landing of Columbus (2).jpg",
+    ""
+   ],
+   "docOu": "c"
   }
  },
  "ajouts": []
