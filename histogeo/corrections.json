@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v9",
- "maj": "2026-12-18T13:10:41.461Z",
+ "maj": "2026-12-18T13:25:40.191Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -736,7 +736,12 @@
    "q": "Dans quelle ville le roi Charles VII a-t-il été sacré ?"
   },
   "q17jj6tf": {
-   "q": "Comment s'appelle la grande salle de miroirs de Versailles ?"
+   "q": "Comment s'appelle la grande salle de miroirs de Versailles ?",
+   "doc": [
+    "Chateau Versailles Galerie des Glaces.jpg",
+    "La Galerie des Glaces du Château de Versailles"
+   ],
+   "docOu": "c"
   },
   "qx79cz2": {
    "q": "Qui a rendu l'école gratuite et obligatoire ?"
@@ -809,6 +814,59 @@
   },
   "q1yt4sha": {
    "q": "Quel ingénieur a construit le squelette de fer de la statue \"La Liberté éclairant le monde\"?"
+  },
+  "q1tf5oek": {
+   "doc": [
+    "Prinses Juliana bij uitreiking Four Freedoms Awards in Middelburg Simone Veil, Bestanddeelnr 933-0124 - Restoration.png",
+    "Simone Veil en 1984"
+   ],
+   "docOu": "c"
+  },
+  "q1smcbi1": {
+   "doc": [
+    "Prinses Juliana bij uitreiking Four Freedoms Awards in Middelburg Simone Veil, Bestanddeelnr 933-0124 - Restoration.png",
+    "Simone Veil en 1984"
+   ],
+   "docOu": "c",
+   "docs": [
+    [
+     "Parlement européen - espace officiel (Strasbourg).jpg",
+     "Le Parlement Européen"
+    ]
+   ]
+  },
+  "q8mza9b": {
+   "doc": [
+    "Prinses Juliana bij uitreiking Four Freedoms Awards in Middelburg Simone Veil, Bestanddeelnr 933-0124 - Restoration.png",
+    "Simone Veil en 1984"
+   ],
+   "docOu": "c"
+  },
+  "q50ixry": {
+   "doc": [
+    "Prinses Juliana bij uitreiking Four Freedoms Awards in Middelburg Simone Veil, Bestanddeelnr 933-0124 - Restoration.png",
+    "Simone Veil en 1984"
+   ],
+   "docOu": "c"
+  },
+  "q14tyfed": {
+   "q": "Dans quelle ville siège le Parlement européen ?"
+  },
+  "qd5ee1r": {
+   "q": "Comment se protège-t-on aujourd'hui des submersions marines ?"
+  },
+  "qmlhzf7": {
+   "q": "Quel film raconte cette histoire ? En 1949, un surveillant arrive dans un internat très sévère. Il fonde une chorale..."
+  },
+  "q1031ra2": {
+   "q": "Quel film raconte cette histoire ? En 1949, un surveillant arrive dans un internat très sévère. Il fonde une chorale."
+  },
+  "q1gdjwd5": {
+   "doc": [
+    "Prinses Juliana bij uitreiking Four Freedoms Awards in Middelburg Simone Veil, Bestanddeelnr 933-0124 - Restoration.png",
+    "Simone Veil en 1984"
+   ],
+   "docOu": "c"
   }
  },
  "ajouts": []
