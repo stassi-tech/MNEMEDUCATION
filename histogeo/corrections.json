@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v9",
- "maj": "2026-12-17T09:19:36.646Z",
+ "maj": "2026-12-18T05:22:05.132Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -65,7 +65,8 @@
   "EMC_43_DROIT",
   "EMC_43_DEMOCRATIE",
   "QUIZ",
-  "SAVANTS"
+  "SAVANTS",
+  "BILANS"
  ],
  "modifs": {
   "q1nkcwhi": {
@@ -559,6 +560,18 @@
     ""
    ],
    "docOu": "c"
+  },
+  "q18k4b12": {
+   "q": "Comment appelle-t-on aujourd'hui le maître de l'école primaire ?"
+  },
+  "q19g8w2f": {
+   "q": "Au temps de Jules Ferry, avec quoi écrivaient les élèves ?"
+  },
+  "q1op7jy3": {
+   "q": "Comment s'appelle la cérémonie où le roi reçoit l'huile sainte, à Reims :"
+  },
+  "q1ir8f62": {
+   "q": "Une suite de rois d'une même famille, c'est ... :"
   }
  },
  "ajouts": []
