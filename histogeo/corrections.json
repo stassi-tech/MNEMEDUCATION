@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v9",
- "maj": "2026-12-19T22:52:29.071Z",
+ "maj": "2026-12-19T23:00:57.149Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -2549,6 +2549,33 @@
    "doc": [
     "Statue bourgeois calais rodin.jpg",
     "Auguste Rodin, Les Bourgeois de Calais,1884–1889"
+   ]
+  },
+  "qvi5dkx": {
+   "doc": [
+    "'Gioco della Racchetta' (jeu de courte paume au XVIIIe siècle) par Gabriele Bella en 1725, à Venise.jpg",
+    " Gabriele Bella, \"Le jeu de courte paume au XVIIIe siècle\", 1725"
+   ],
+   "docOu": "c"
+  },
+  "qggthjd": {
+   "doc": [
+    "'Gioco della Racchetta' (jeu de courte paume au XVIIIe siècle) par Gabriele Bella en 1725, à Venise.jpg",
+    " Gabriele Bella, \"Le jeu de courte paume au XVIIIe siècle\", 1725"
+   ]
+  },
+  "qet3arg": {
+   "doc": [
+    "France Loir-et-Cher Chambord Chateau 03.jpg",
+    "Le château de Chambord"
+   ],
+   "docOu": "c"
+  },
+  "q1uurni1": {
+   "q": "Louis XIV visitant la manufacture des Gobelins : pour quel château étaient faits ces objets ?",
+   "doc": [
+    "Charles Le Brun - Louis XIV Visiting the Gobelins Factory - WGA12552.jpg",
+    " Tapisserie inspirée d'un carton de Charles Le Brun, Louis XIV visitant l’usine des Gobelins,\t1673 "
    ]
   }
  },
