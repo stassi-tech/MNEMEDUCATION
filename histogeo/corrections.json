@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v9",
- "maj": "2026-12-18T22:05:17.457Z",
+ "maj": "2026-12-19T07:42:52.154Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -716,14 +716,14 @@
    "docOu": "c"
   },
   "qn052r": {
-   "q": "\"Les Moissonneurs\" : que coupent les paysans du tableau ?",
+   "q": "\"Les Moissonneurs\" de Pieter Bruegel l’Ancien : que coupent les paysans du tableau ?",
    "doc": [
     "The Harvesters.jpg",
     "Pieter Bruegel l’Ancien, Les Moissonneurs, 1565"
    ]
   },
   "qu8o4qb": {
-   "q": "\"Les Moissonneurs\" : pourquoi un tableau ancien est-il une trace du passé ?",
+   "q": "Pourquoi un tableau ancien est-il une trace du passé ?",
    "doc": [
     "The Harvesters.jpg",
     "Pieter Bruegel l’Ancien, Les Moissonneurs, 1565"
@@ -1044,6 +1044,214 @@
     "Jean Moulin, photo du studio Harcourt, 1937"
    ],
    "docOu": "c"
+  },
+  "q1b3c7ht": {
+   "doc": [
+    "Palais d'Aix-la-Chapelle.svg",
+    "Reconstitution du palais de Charlemagne"
+   ],
+   "docOu": "c",
+   "docs": [
+    [
+     "Aachener Dom Oktogon.jpg",
+     "La chapelle du palais, seul élément à avoir survécu"
+    ]
+   ]
+  },
+  "q1yynbac": {
+   "doc": [
+    "Lionel Royer - Vercingetorix Throwing down His Weapons at the feet of Julius Caesar.jpg",
+    "Vercingétorix jette ses armes aux pieds de César, peint par Lionel Royer en 1899"
+   ],
+   "docOu": "c"
+  },
+  "q14wp31s": {
+   "doc": [
+    "Lionel Royer - Vercingetorix Throwing down His Weapons at the feet of Julius Caesar.jpg",
+    "Vercingétorix jette ses armes aux pieds de César, peint par Lionel Royer en 1899"
+   ],
+   "docOu": "c"
+  },
+  "q1a5fubm": {
+   "doc": [
+    "Lionel Royer - Vercingetorix Throwing down His Weapons at the feet of Julius Caesar.jpg",
+    "Vercingétorix jette ses armes aux pieds de César, peint par Lionel Royer en 1899"
+   ],
+   "docOu": "c"
+  },
+  "qb815pc": {
+   "doc": [
+    "The space between two fortification lines with a reconstitution of a camp, Alesia (7700345702).jpg",
+    "Reconstitution du siège d'Alésia"
+   ],
+   "docOu": "c"
+  },
+  "qbp91ur": {
+   "doc": [
+    "Lionel Royer - Vercingetorix Throwing down His Weapons at the feet of Julius Caesar.jpg",
+    "Vercingétorix jette ses armes aux pieds de César, peint par Lionel Royer en 1899"
+   ],
+   "docOu": "c"
+  },
+  "q1reurub": {
+   "doc": [
+    "The colossal statue of Vercingetorix, Alesia (13178002504).jpg",
+    "Aimé Millet, Vercingétorix, 1865"
+   ],
+   "docOu": "c",
+   "docs": [
+    [
+     "Alise-Sainte-Reine statue Vercingetorix par Millet large.jpg",
+     ""
+    ]
+   ]
+  },
+  "qm55tvd": {
+   "doc": [
+    "Statue-Augustus.jpg",
+    "La statue d'Auguste dite « de Prima Porta »"
+   ],
+   "docOu": "c"
+  },
+  "qzxvb9i": {
+   "doc": [
+    "Statue-Augustus.jpg",
+    "La statue d'Auguste dite « de Prima Porta »"
+   ],
+   "docOu": "c",
+   "q": "Quel titre le Sénat a-t-il donné à Octave ?"
+  },
+  "qykbpje": {
+   "doc": [
+    "Statue-Augustus.jpg",
+    "La statue d'Auguste dite « de Prima Porta »"
+   ],
+   "docOu": "c"
+  },
+  "q1enbswc": {
+   "doc": [
+    "Statue-Augustus.jpg",
+    "La statue d'Auguste dite « de Prima Porta »"
+   ],
+   "docOu": "c"
+  },
+  "qvowmk": {
+   "doc": [
+    "Statue-Augustus.jpg",
+    "La statue d'Auguste dite « de Prima Porta »"
+   ],
+   "docOu": "c"
+  },
+  "qfxb3et": {
+   "doc": [
+    "Statue-Augustus.jpg",
+    "La statue d'Auguste dite « de Prima Porta »"
+   ],
+   "docOu": "c"
+  },
+  "q1ulaxce": {
+   "q": "Quelle mer était au centre de l'Empire romain ?"
+  },
+  "qsu3j5v": {
+   "q": "Contre qui Octave a-t-il gagné la bataille d'Actium ?"
+  },
+  "qgpmflp": {
+   "docOu": "c",
+   "doc": [
+    "Statue bourgeois calais rodin.jpg",
+    "Auguste Rodin, Les Bourgeois de Calais,1884–1889"
+   ]
+  },
+  "qdf808": {
+   "doc": [
+    "Statue of Liberty, Liberty Island, New York - April 2026.jpg",
+    "Auguste Bartholdi, La Liberté éclairant le monde, 1876-1886"
+   ],
+   "docOu": "c"
+  },
+  "q1rl1wak": {
+   "q": "Que fait la servante du tableau \"La Laitière\" de Vermeer ?",
+   "doc": [
+    "Johannes Vermeer - Het melkmeisje - Google Art Project.jpg",
+    "Johannes Vermeer, La Laitière, 1658"
+   ],
+   "docOu": "c"
+  },
+  "qtlxbb9": {
+   "q": "Qui a peint \"La Laitière\" ?",
+   "doc": [
+    "Johannes Vermeer - Het melkmeisje - Google Art Project.jpg",
+    "Johannes Vermeer, La Laitière, 1658"
+   ],
+   "docOu": "c"
+  },
+  "qilizty": {
+   "q": "Dans quel pays se trouve la ville de Delft ?"
+  },
+  "qm249kr": {
+   "q": "\"La Laitière\"  de Vermeer : d'où vient la lumière dans le tableau ?",
+   "doc": [
+    "Johannes Vermeer - Het melkmeisje - Google Art Project.jpg",
+    "Johannes Vermeer, La Laitière, 1658"
+   ]
+  },
+  "q1lbr951": {
+   "doc": [
+    "Route-Marco-Polo-fr 001b.png",
+    "Les voyages de Marco Polo"
+   ],
+   "docOu": "c"
+  },
+  "qxdtdvx": {
+   "doc": [
+    "Les Polo devant Khubilai Khaan ms.B2.220r.jpg",
+    "Les frères Polo, avec Marco, présentent à l’empereur Khubilai Khaan une fiole de l’huile de la lampe du Saint-Sépulcre et une lettre du pape Grégoire X, en 1274 (miniature du ms. B2, Bodleian, Oxford)."
+   ],
+   "docOu": "c"
+  },
+  "q1h1vt6i": {
+   "doc": [
+    "Caravane sur la Route de la soie - Atlas catalan.jpg",
+    "Caravanes sur la route de la soie"
+   ],
+   "docOu": "c"
+  },
+  "q1voi251": {
+   "doc": [
+    "General Charles de Gaulle in 1945.jpg",
+    "Le général de Gaulle"
+   ]
+  },
+  "qn1uqjo": {
+   "doc": [
+    "Santa Maria (maquette).jpg",
+    "Une maquette de caravelle"
+   ],
+   "docOu": "c"
+  },
+  "q1rp0fq5": {
+   "doc": [
+    "Lisboa-Museu Nacional de Arte Antiga-Retrato dito de Vasco da Gama-20140917.jpg",
+    "Vasco da Gama, vers 1525"
+   ],
+   "docOu": "c"
+  },
+  "qtadc24": {
+   "doc": [
+    "La Montagne Sainte-Victoire vue de la carrière Bibémus, par Paul Cézanne.jpg",
+    ""
+   ],
+   "docOu": "c",
+   "docs": [
+    [
+     "Montagne Sainte-Victoire, par Paul Cézanne 114.jpg",
+     ""
+    ],
+    [
+     "Paul Cézanne - Mont Sainte-Victoire (La Montagne Sainte-Victoire) - BF13 - Barnes Foundation.jpg",
+     ""
+    ]
+   ]
   }
  },
  "ajouts": []
