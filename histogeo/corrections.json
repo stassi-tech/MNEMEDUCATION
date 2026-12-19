@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v9",
- "maj": "2026-12-18T14:35:44.276Z",
+ "maj": "2026-12-18T22:05:17.457Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -744,7 +744,11 @@
    "docOu": "c"
   },
   "qx79cz2": {
-   "q": "Qui a rendu l'école gratuite et obligatoire ?"
+   "q": "Qui a rendu l'école gratuite et obligatoire ?",
+   "doc": [
+    "JulesFerryBonnat.jpg",
+    "Jules Ferry, par Léon Bonnat"
+   ]
   },
   "qkugoul": {
    "q": "Avec quoi écrivaient les élèves d'autrefois ?"
@@ -813,7 +817,12 @@
    "q": "Quel monument parisien Robert Delaunay a-t-il souvent peint ?"
   },
   "q1yt4sha": {
-   "q": "Quel ingénieur a construit le squelette de fer de la statue \"La Liberté éclairant le monde\"?"
+   "q": "Quel ingénieur a construit le squelette de fer de la statue \"La Liberté éclairant le monde\"?",
+   "doc": [
+    "Gustave Eiffel 1888 Nadar2.jpg",
+    "Gustave Eiffel, photo de Nadar,1888"
+   ],
+   "docOu": "c"
   },
   "q1tf5oek": {
    "doc": [
@@ -935,6 +944,104 @@
    "doc": [
     "Abbaye de Cluny 2025 -20.jpg",
     ""
+   ],
+   "docOu": "c"
+  },
+  "q1rbg3hu": {
+   "docOu": "c",
+   "doc": [
+    "Charlemagne Emperor.jpg",
+    "Louis-Félix Amiel, Charlemagne empereur d’Occident, 1837 "
+   ]
+  },
+  "qznk59h": {
+   "doc": [
+    "Portrait of Charles V, Holy Roman Emperor, seated (1500–1558), formerly attributed to Titian (Alte Pinakothek, Munich).jpg",
+    "Attribué à Titien, Portrait de Charles Quint, 1548"
+   ],
+   "docOu": "c"
+  },
+  "q1ezpec0": {
+   "doc": [
+    "Charlemagne Emperor.jpg",
+    "Louis-Félix Amiel, Charlemagne empereur d’Occident, 1837 "
+   ],
+   "docOu": "c"
+  },
+  "q18tfb11": {
+   "doc": [
+    "Charlemagne Emperor.jpg",
+    "Louis-Félix Amiel, Charlemagne empereur d’Occident, 1837 "
+   ]
+  },
+  "qlpbumd": {
+   "doc": [
+    "Hans Holbein the Younger - The Ambassadors.jpg",
+    "Hans Holbein le Jeune, Les Ambassadeurs, 1533"
+   ],
+   "q": "Dans \"Les Ambassadeurs\"  Hans Holbein fait le portrait à gauche de Jean de Dinteville. Pour quel roi de France celui-ci était-il ambassadeur ?"
+  },
+  "qo9614h": {
+   "doc": [
+    "Hans Holbein the Younger - The Ambassadors.jpg",
+    "Hans Holbein le Jeune, Les Ambassadeurs, 1533"
+   ]
+  },
+  "qm488p2": {
+   "doc": [
+    "Charlemagne and Alcuin scriptor.jpg",
+    "Jean-Victor Schnetz, Charlemagne et Alcuin, 1830"
+   ],
+   "docOu": "c"
+  },
+  "qc3ekd4": {
+   "doc": [
+    "JulesFerryBonnat.jpg",
+    "Jules Ferry, par Léon Bonnat"
+   ]
+  },
+  "quxlrb": {
+   "doc": [
+    "JulesFerryBonnat.jpg",
+    "Jules Ferry, par Léon Bonnat"
+   ],
+   "docOu": "c"
+  },
+  "q1t79u88": {
+   "doc": [
+    "JulesFerryBonnat.jpg",
+    "Jules Ferry, par Léon Bonnat"
+   ]
+  },
+  "qookaei": {
+   "doc": [
+    "JulesFerryBonnat.jpg",
+    "Jules Ferry, par Léon Bonnat"
+   ]
+  },
+  "q16h2hy0": {
+   "doc": [
+    "JulesFerryBonnat.jpg",
+    "Jules Ferry, par Léon Bonnat"
+   ]
+  },
+  "qgprepe": {
+   "doc": [
+    "Gustave Eiffel 1888 Nadar2.jpg",
+    "Gustave Eiffel, photo de Nadar,1888"
+   ],
+   "docOu": "c"
+  },
+  "qkby9ve": {
+   "doc": [
+    "JulesFerryBonnat.jpg",
+    "Jules Ferry, par Léon Bonnat"
+   ]
+  },
+  "q1yglyhj": {
+   "doc": [
+    "Moulin Harcourt 1937.jpg",
+    "Jean Moulin, photo du studio Harcourt, 1937"
    ],
    "docOu": "c"
   }
