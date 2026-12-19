@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v9",
- "maj": "2026-12-19T13:53:35.493Z",
+ "maj": "2026-12-19T15:39:20.308Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -377,7 +377,10 @@
    "docOu": "c"
   },
   "q1kvh5x9": {
-   "doc": null
+   "doc": [
+    "Louis XIV of France.jpg",
+    "Hyacinthe Rigaud, \"Portrait de Louis XIV\", 1701"
+   ]
   },
   "qugi95r": {
    "docOu": "c"
@@ -747,7 +750,8 @@
    "doc": [
     "JulesFerryBonnat.jpg",
     "Jules Ferry, par Léon Bonnat"
-   ]
+   ],
+   "legOu": "c"
   },
   "qkugoul": {
    "q": "Avec quoi écrivaient les élèves d'autrefois ?"
@@ -813,7 +817,22 @@
    "docOu": "c"
   },
   "q7qm1vc": {
-   "q": "Quel monument parisien Robert Delaunay a-t-il souvent peint ?"
+   "q": "Quel monument parisien Robert Delaunay a-t-il souvent peint ?",
+   "doc": [
+    "Robert Delaunay, 1926, Tour Eiffel, oil on canvas, 169 × 86 cm, Musée d'Art Moderne de la ville de Paris.jpg",
+    "Robert Delaunay, La Tour Eiffel, 1926"
+   ],
+   "docOu": "c",
+   "docs": [
+    [
+     "Delaunay - Tour Eiffel.jpeg",
+     "Robert Delaunay, La Tour Eiffel, 1911"
+    ],
+    [
+     "Robert Delaunay, Durchblick auf den Eiffelturm, 1910.jpg",
+     "Robert Delaunay, La Tour Eiffel,1910"
+    ]
+   ]
   },
   "q1yt4sha": {
    "q": "Quel ingénieur a construit le squelette de fer de la statue \"La Liberté éclairant le monde\"?",
@@ -1004,7 +1023,7 @@
     "JulesFerryBonnat.jpg",
     "Jules Ferry, par Léon Bonnat"
    ],
-   "docOu": "c"
+   "legOu": "c"
   },
   "q1t79u88": {
    "doc": [
@@ -1029,7 +1048,7 @@
     "Gustave Eiffel 1888 Nadar2.jpg",
     "Gustave Eiffel, photo de Nadar,1888"
    ],
-   "docOu": "c"
+   "legOu": "c"
   },
   "qkby9ve": {
    "doc": [
@@ -1322,7 +1341,8 @@
     "Pils rouget lisle chantant marseillaise mb (Musée).jpg",
     "Rouget de Lisle, compositeur de « La Marseillaise », chante la chanson pour la première fois chez Dietrich, maire de Strasbourg (peinture de 1849 d’Isidore Pils, Musée historique de Strasbourg)."
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "q": "Pourquoi \"La Marseillaise\" est-elle nommée ainsi ?"
   },
   "qma1mor": {
    "q": "Qu'est-ce que \"La Marseillaise\" est devenue ?",
@@ -1386,6 +1406,401 @@
    "doc": [
     "The Scribe at Work.jpg",
     " Jean Le Tavernier, Jean Miélot dans son scriptorium, dans Miracles de Notre Dame,1456 "
+   ],
+   "docOu": "c"
+  },
+  "q1svs2sd": {
+   "q": "Combien de chiffres a un code postal français ?"
+  },
+  "q1vsywho": {
+   "q": "Qui construit le toit d'une maison ?"
+  },
+  "q1r55vwf": {
+   "q": "Qui construit le toit d'une maison ?"
+  },
+  "q2ncsk1": {
+   "doc": [
+    "Claude Monet - The Rue Montorgueil in Paris. Celebration of June 30, 1878 - Google Art Project.jpg",
+    "Claude Monet, \"La rue Montorgueil à Paris. Célébration du 30 juin 1878\", 1878"
+   ]
+  },
+  "qsh36xf": {
+   "doc": [
+    "Claude Monet - The Rue Montorgueil in Paris. Celebration of June 30, 1878 - Google Art Project.jpg",
+    "Claude Monet, \"La rue Montorgueil à Paris. Célébration du 30 juin 1878\", 1878"
+   ],
+   "docOu": "c",
+   "q": "Qui a peint \"La rue Montorgueil à Paris. Célébration du 30 juin 1878\" ?"
+  },
+  "q25o311": {
+   "q": "De quelle nationalité était Ernst Ludwig Kirchner ?",
+   "doc": [
+    "Kirchner - Self Portrait as a Soldier (1915).jpg",
+    " Ernst Ludwig Kirchner, \"Autoportrait en tant que soldat\", 1915"
+   ]
+  },
+  "qw14j12": {
+   "q": "Quel peintre a peint la gare Saint-Lazare ?",
+   "doc": [
+    "La Gare Saint-Lazare - Claude Monet.jpg",
+    "Claude Monet, \"La Gare Saint-Lazare\", 1877"
+   ],
+   "docOu": "c"
+  },
+  "q16b8aua": {
+   "doc": [
+    "Lascaux 017b.jpg",
+    "Intérieur de la grotte de Lascaux. Peinture rupestre préhistorique."
+   ],
+   "docOu": "c",
+   "q": "Comment est nommé l'art de peindre sur les parois des grottes :"
+  },
+  "q1h25hjr": {
+   "doc": [
+    "Mona Lisa - Google Arts and Culture.jpg",
+    "Léonard de Vinci, La Joconde, 1503-1506"
+   ],
+   "docOu": "c"
+  },
+  "q1xfv9vj": {
+   "q": "Qui a peint \"Les Ambassadeurs\" ?",
+   "doc": [
+    "Hans Holbein the Younger - The Ambassadors.jpg",
+    "Hans Holbein le Jeune, Les Ambassadeurs, 1533"
+   ],
+   "legOu": "c"
+  },
+  "q1v6hbja": {
+   "q": "Quel peintre anglais a peint \"Pluie, vapeur et vitesse\" ?",
+   "doc": [
+    "Turner-rain-steam-and-speed.jpg",
+    "William Turner, \"Pluie, vapeur et vitesse\", 1844"
+   ],
+   "docOu": "c"
+  },
+  "q1qnm3i5": {
+   "q": "Qui a peint \"Impression, soleil levant\" ?",
+   "doc": [
+    "Monet - Impression, Sunrise.jpg",
+    "Claude Monet, \"Impression, soleil levant\", 1872"
+   ],
+   "docOu": "c"
+  },
+  "qrvj5gk": {
+   "q": "\"L'École d'Athènes\" : qu'est-ce qu'une fresque ?"
+  },
+  "q1lvrntc": {
+   "q": "\"Impression, soleil levant\" : quel mouvement de peinture tire son nom de ce tableau ?",
+   "doc": [
+    "Monet - Impression, Sunrise.jpg",
+    "Claude Monet, \"Impression, soleil levant\", 1872"
+   ]
+  },
+  "q61delh": {
+   "doc": [
+    "Robert Delaunay, 1926, Tour Eiffel, oil on canvas, 169 × 86 cm, Musée d'Art Moderne de la ville de Paris.jpg",
+    "Robert Delaunay, La Tour Eiffel, 1926"
+   ],
+   "docOu": "c",
+   "docs": [
+    [
+     "Delaunay - Tour Eiffel.jpeg",
+     "Robert Delaunay, La Tour Eiffel, 1911"
+    ],
+    [
+     "Robert Delaunay, Durchblick auf den Eiffelturm, 1910.jpg",
+     "Robert Delaunay, La Tour Eiffel,1910"
+    ]
+   ]
+  },
+  "q1p8bhiw": {
+   "doc": [
+    "Monet - Impression, Sunrise.jpg",
+    "Claude Monet, \"Impression, soleil levant\", 1872"
+   ]
+  },
+  "q1n1drf7": {
+   "q": "\"Impression, soleil levant\" : quel mouvement de peinture tire son nom de ce tableau ?",
+   "doc": [
+    "Monet - Impression, Sunrise.jpg",
+    "Claude Monet, \"Impression, soleil levant\", 1872"
+   ],
+   "docOu": "c"
+  },
+  "qkwlzf0": {
+   "doc": [
+    "La Gare Saint-Lazare - Claude Monet.jpg",
+    "Claude Monet, \"La Gare Saint-Lazare\", 1877"
+   ],
+   "docOu": "c"
+  },
+  "q1y1ccjx": {
+   "q": "De quelle nationalité était Ernst Ludwig Kirchner ?",
+   "doc": [
+    "Kirchner - Self Portrait as a Soldier (1915).jpg",
+    " Ernst Ludwig Kirchner, \"Autoportrait en tant que soldat\", 1915"
+   ]
+  },
+  "q1ypta6p": {
+   "doc": [
+    "Serment du Jeu de Paume - Jacques-Louis David.jpg",
+    "Jacques-Louis David, \"Le Serment du Jeu de paume\", 1790"
+   ],
+   "q": "Quel peintre a peint \"Le Serment du Jeu de paume\" ?",
+   "legOu": "c"
+  },
+  "q1020f9f": {
+   "q": "Quel peintre a réalisé \"L'École d'Athènes\" ?",
+   "doc": [
+    "\"The School of Athens\" by Raffaello Sanzio da Urbino.jpg",
+    "Raphaël, \"L’École d’Athènes\", 1511, Musées du Vatican"
+   ],
+   "docOu": "c"
+  },
+  "qdmbdvy": {
+   "doc": [
+    "\"The School of Athens\" by Raffaello Sanzio da Urbino.jpg",
+    "Raphaël, \"L’École d’Athènes\", 1511, Musées du Vatican"
+   ]
+  },
+  "q1yqgmby": {
+   "doc": [
+    "Zola by Manet.jpg",
+    "Edouard Manet, \"Emile Zola\", 1868"
+   ],
+   "legOu": "c"
+  },
+  "q1h2oxss": {
+   "doc": [
+    "Kirchner - Self Portrait as a Soldier (1915).jpg",
+    " Ernst Ludwig Kirchner, \"Autoportrait en tant que soldat\", 1915"
+   ],
+   "docOu": "c",
+   "q": "Autoportrait en tant que soldat :  Ernst Ludwig Kirchner a-t-il vraiment perdu sa main à la guerre ?"
+  },
+  "qeaglrb": {
+   "doc": [
+    "Kirchner - Self Portrait as a Soldier (1915).jpg",
+    " Ernst Ludwig Kirchner, \"Autoportrait en tant que soldat\", 1915"
+   ]
+  },
+  "qw4pm0o": {
+   "doc": [
+    "Kirchner - Self Portrait as a Soldier (1915).jpg",
+    " Ernst Ludwig Kirchner, \"Autoportrait en tant que soldat\", 1915"
+   ]
+  },
+  "qvx9ztr": {
+   "doc": [
+    "Kirchner - Self Portrait as a Soldier (1915).jpg",
+    " Ernst Ludwig Kirchner, \"Autoportrait en tant que soldat\", 1915"
+   ]
+  },
+  "q1evr068": {
+   "doc": [
+    "Kirchner - Self Portrait as a Soldier (1915).jpg",
+    " Ernst Ludwig Kirchner, \"Autoportrait en tant que soldat\", 1915"
+   ]
+  },
+  "qztecq9": {
+   "doc": [
+    "Hans Holbein the Younger - The Ambassadors.jpg",
+    "Hans Holbein le Jeune, Les Ambassadeurs, 1533"
+   ]
+  },
+  "q14ffu4y": {
+   "doc": [
+    "Hans Holbein the Younger - The Ambassadors.jpg",
+    "Hans Holbein le Jeune, Les Ambassadeurs, 1533"
+   ]
+  },
+  "q1up0lvv": {
+   "q": "Qui a peint \"Les Époux Arnolfini\" ?",
+   "doc": [
+    "Van Eyck - Arnolfini Portrait.jpg",
+    "Jan Van Eyck, \"Les Epoux Arnolfini\", 1434"
+   ],
+   "legOu": "c"
+  },
+  "q1djgchp": {
+   "q": "\"Les Époux Arnolfini\" : que reflète le petit miroir rond au fond du tableau ?",
+   "doc": [
+    "Van Eyck - Arnolfini Portrait.jpg",
+    "Jan Van Eyck, \"Les Epoux Arnolfini\", 1434"
+   ]
+  },
+  "qqiz1gi": {
+   "doc": [
+    "Van Eyck - Arnolfini Portrait.jpg",
+    "Jan Van Eyck, \"Les Epoux Arnolfini\", 1434"
+   ]
+  },
+  "q1kcj0hw": {
+   "doc": [
+    "Van Eyck - Arnolfini Portrait.jpg",
+    "Jan Van Eyck, \"Les Epoux Arnolfini\", 1434"
+   ]
+  },
+  "qb2tyja": {
+   "q": "Qui a peint \"La Ville\" en 1919 ?",
+   "doc": [
+    "Fernand Léger, 1919, The City (La Ville), oil on canvas, 231.1 x 298.4 cm, Philadelphia Museum of Art.jpg",
+    "Fernand Léger, \"La Ville\", 1919"
+   ],
+   "docOu": "c"
+  },
+  "qnzycs9": {
+   "doc": [
+    "Vincent van Gogh - Portrait of Joseph Roulin - Google Art Project.jpg",
+    "Vincent Van Gogh, Portrait de Joseph Roulin, 1889"
+   ],
+   "docOu": "c"
+  },
+  "q1rqdvcy": {
+   "doc": [
+    "Leonardo-da-vinci-posible-autorretrato-del-artista-galeria-de-los-uffizi-florencia 1c92d9d7 2.png",
+    "Autoportrait autrefois attribué à Léonard de Vinci"
+   ],
+   "docOu": "c"
+  },
+  "q1gz7pe5": {
+   "doc": [
+    "Kirchner - Self Portrait as a Soldier (1915).jpg",
+    " Ernst Ludwig Kirchner, \"Autoportrait en tant que soldat\", 1915"
+   ]
+  },
+  "qo946nk": {
+   "doc": [
+    "La masacre de San Bartolomé, por François Dubois.jpg",
+    "François Dubois, \"Le Massacre de la Saint-Barthélemy\", 1580 environ"
+   ],
+   "legOu": "c"
+  },
+  "q1hybzq1": {
+   "q": "Qui a écrit « L'Île au trésor » ?",
+   "doc": [
+    "Остров-сокровищ-первое-иллюстрированное-издание.jpg",
+    "Georges Roux, Illustration pour \"L'Ile au Trésor\", 1885"
+   ],
+   "docOu": "c"
+  },
+  "q1m7qcpg": {
+   "q": "Quelle œuvre raconte cette histoire ? Le jeune Jim Hawkins trouve la carte d'un trésor de pirate. Mais une partie de l'équipage obéit à Long John Silver.",
+   "doc": [
+    "Остров-сокровищ-первое-иллюстрированное-издание.jpg",
+    "Georges Roux, Illustration pour \"L'Ile au Trésor\", 1885"
+   ],
+   "docOu": "c"
+  },
+  "q187hnhm": {
+   "doc": [
+    "Остров-сокровищ-первое-иллюстрированное-издание.jpg",
+    "Georges Roux, Illustration pour \"L'Ile au Trésor\", 1885"
+   ]
+  },
+  "qbtwruv": {
+   "doc": [
+    "Остров-сокровищ-первое-иллюстрированное-издание.jpg",
+    "Georges Roux, Illustration pour \"L'Ile au Trésor\", 1885"
+   ],
+   "docOu": "c"
+  },
+  "q1nzs9lz": {
+   "doc": [
+    "3c07354v.jpg",
+    "Louis Blériot, sur son monoplan."
+   ],
+   "legOu": "c"
+  },
+  "q1cmwm84": {
+   "q": "Émile Zola : que raconte le roman \"Germinal ?\"",
+   "doc": [
+    "Lire dans Gil Blas le 25 novembre Germinal par Emile Zola affiche, non identifié.jpg",
+    "Affiche publicitaire annonçant la publication de \"Germinal\" en feuilleton dans le journal \"Gil Bas\", 1884"
+   ],
+   "docOu": "c"
+  },
+  "qjee6vw": {
+   "doc": [
+    "Lire dans Gil Blas le 25 novembre Germinal par Emile Zola affiche, non identifié.jpg",
+    "Affiche publicitaire annonçant la publication de \"Germinal\" en feuilleton dans le journal \"Gil Bas\", 1884"
+   ],
+   "docOu": "c"
+  },
+  "quim1cd": {
+   "doc": [
+    "Lire dans Gil Blas le 25 novembre Germinal par Emile Zola affiche, non identifié.jpg",
+    "Affiche publicitaire annonçant la publication de \"Germinal\" en feuilleton dans le journal \"Gil Bas\", 1884"
+   ],
+   "docOu": "c"
+  },
+  "q17w6uom": {
+   "doc": [
+    "Lire dans Gil Blas le 25 novembre Germinal par Emile Zola affiche, non identifié.jpg",
+    "Affiche publicitaire annonçant la publication de \"Germinal\" en feuilleton dans le journal \"Gil Bas\", 1884"
+   ],
+   "docOu": "c"
+  },
+  "qcu1xz1": {
+   "doc": [
+    "Lire dans Gil Blas le 25 novembre Germinal par Emile Zola affiche, non identifié.jpg",
+    "Affiche publicitaire annonçant la publication de \"Germinal\" en feuilleton dans le journal \"Gil Bas\", 1884"
+   ],
+   "docOu": "c"
+  },
+  "q1v711ha": {
+   "q": "Qui a écrit « Germinal » ?",
+   "doc": [
+    "Lire dans Gil Blas le 25 novembre Germinal par Emile Zola affiche, non identifié.jpg",
+    "Affiche publicitaire annonçant la publication de \"Germinal\" en feuilleton dans le journal \"Gil Bas\", 1884"
+   ],
+   "docOu": "c"
+  },
+  "qjlwx4a": {
+   "doc": [
+    "Louis XIV of France.jpg",
+    "Hyacinthe Rigaud, \"Portrait de Louis XIV\", 1701"
+   ],
+   "docOu": "c"
+  },
+  "qpnvjd2": {
+   "doc": [
+    "Louis XIV of France.jpg",
+    "Hyacinthe Rigaud, \"Portrait de Louis XIV\", 1701"
+   ],
+   "docOu": "c"
+  },
+  "qc4t9cm": {
+   "doc": [
+    "Louis XIV of France.jpg",
+    "Hyacinthe Rigaud, \"Portrait de Louis XIV\", 1701"
+   ],
+   "docOu": "c"
+  },
+  "qx5s2u9": {
+   "doc": [
+    "Charles Le Brun - Louis XIV Visiting the Gobelins Factory - WGA12552.jpg",
+    " Tapisserie inspirée d'un carton de Charles Le Brun, Louis XIV visitant l’usine des Gobelins,\t1673 "
+   ]
+  },
+  "q129mdai": {
+   "doc": [
+    "Vue aérienne du domaine de Versailles par ToucanWings - Creative Commons By Sa 3.0 - 083.jpg",
+    "La Château de Versailles"
+   ],
+   "docOu": "c"
+  },
+  "q1tz9hdl": {
+   "doc": [
+    "Charles Le Brun - Louis XIV Visiting the Gobelins Factory - WGA12552.jpg",
+    " Tapisserie inspirée d'un carton de Charles Le Brun, Louis XIV visitant l’usine des Gobelins,\t1673 "
+   ],
+   "legOu": "c"
+  },
+  "qe2bk7f": {
+   "doc": [
+    "François Ier Louvre.jpg",
+    "Portrait de François Ier, par Jean Clouet"
    ],
    "docOu": "c"
   }
