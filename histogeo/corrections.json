@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v9",
- "maj": "2026-12-19T15:39:20.308Z",
+ "maj": "2026-12-19T15:58:22.320Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -711,11 +711,19 @@
   },
   "q1y24k0i": {
    "q": "Qui a réalisé le film « Le Kid » ?",
-   "docOu": "c"
+   "docOu": "c",
+   "doc": [
+    "The Kid (1921) poster.jpg",
+    "Affiche du film The Kid de 1921"
+   ]
   },
   "qe4uxte": {
    "q": "Quelle œuvre raconte cette histoire ? Un vagabond recueille un bébé abandonné et l'élève dans la pauvreté. Un film muet, drôle et émouvant.",
-   "docOu": "c"
+   "docOu": "c",
+   "doc": [
+    "The Kid (1921) poster.jpg",
+    "Affiche du film The Kid de 1921"
+   ]
   },
   "qn052r": {
    "q": "\"Les Moissonneurs\" de Pieter Bruegel l’Ancien : que coupent les paysans du tableau ?",
@@ -766,33 +774,70 @@
    "q": "Avec quoi écrivaient les élèves d'autrefois ?"
   },
   "q1uxu5f4": {
-   "docOu": "c"
+   "docOu": "c",
+   "doc": [
+    "The Kid (1921) poster.jpg",
+    "Affiche du film The Kid de 1921"
+   ]
   },
   "qouq7m8": {
-   "docOu": "c"
+   "docOu": "c",
+   "doc": [
+    "The Kid (1921) poster.jpg",
+    "Affiche du film The Kid de 1921"
+   ]
   },
   "q6z7jc9": {
-   "docOu": "c"
+   "docOu": "c",
+   "doc": [
+    "Modern Times poster.jpg",
+    "Affiche originale du film Modern Times de Charlie Chaplin, sorti en 1936"
+   ]
   },
   "q45bshv": {
-   "docOu": "c"
+   "docOu": "c",
+   "doc": [
+    "Modern Times poster.jpg",
+    "Affiche originale du film Modern Times de Charlie Chaplin, sorti en 1936"
+   ]
   },
   "q1r1ixxk": {
-   "docOu": "c"
+   "docOu": "c",
+   "q": "Qui a réalisé le film « Les Temps modernes » ?",
+   "doc": [
+    "Modern Times poster.jpg",
+    "Affiche originale du film Modern Times de Charlie Chaplin, sorti en 1936"
+   ]
   },
   "qfib4yq": {
    "q": "Quelle œuvre raconte cette histoire ? Charlot travaille à la chaîne. Il serre des boulons si vite qu'il finit avalé par la machine !",
-   "docOu": "c"
+   "docOu": "c",
+   "doc": [
+    "Modern Times poster.jpg",
+    "Affiche originale du film Modern Times de Charlie Chaplin, sorti en 1936"
+   ]
   },
   "q1vch1r0": {
    "q": "Qui a réalisé le film « Le Dictateur » ?",
-   "docOu": "c"
+   "docOu": "c",
+   "doc": [
+    "The Great Dictator (1940) poster.jpg",
+    "Affiche de la sortie en salles américaine du film de Charlie Chaplin de 1940, \"Le Grand Dictateur\""
+   ]
   },
   "q1ulgyc9": {
-   "docOu": "c"
+   "docOu": "c",
+   "doc": [
+    "The Great Dictator (1940) poster.jpg",
+    "Affiche de la sortie en salles américaine du film de Charlie Chaplin de 1940, \"Le Grand Dictateur\""
+   ]
   },
   "q41dim9": {
-   "docOu": "c"
+   "docOu": "c",
+   "doc": [
+    "The Great Dictator (1940) poster.jpg",
+    "Affiche de la sortie en salles américaine du film de Charlie Chaplin de 1940, \"Le Grand Dictateur\""
+   ]
   },
   "qyglwvf": {
    "q": "Quelle saison montre le tableau \"Les Moissonneurs\" de Pieter Bruegel l’Ancien ?",
@@ -1803,6 +1848,33 @@
     "Portrait de François Ier, par Jean Clouet"
    ],
    "docOu": "c"
+  },
+  "quj8myz": {
+   "q": "Qui a réalisé le film « Billy Elliot » ?"
+  },
+  "q1n0gr8b": {
+   "q": "Qui a réalisé le film « E.T. l'extra-terrestre » ?"
+  },
+  "q11nx2k1": {
+   "q": "Qui a réalisé le film « Les Choristes » ?"
+  },
+  "q14v0c9": {
+   "q": "Qui a réalisé le film « Paddington » ?"
+  },
+  "q1uezc5j": {
+   "q": "Qui a réalisé le film « La Couleur des sentiments » ?"
+  },
+  "q1u7c762": {
+   "q": "Qui a réalisé le film « Au revoir les enfants » ?"
+  },
+  "q1mtohjq": {
+   "q": "Qui a réalisé le film « Les Sentiers de la gloire » ?"
+  },
+  "qeblkr0": {
+   "q": "Qui a réalisé le film « Les Aventures de Robin des Bois » ?"
+  },
+  "qmkaxe6": {
+   "q": "Qui a réalisé le film « Le Voyage de Fanny » ?"
   }
  },
  "ajouts": []
