@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v9",
- "maj": "2026-12-19T20:56:57.298Z",
+ "maj": "2026-12-19T21:06:27.499Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -2197,6 +2197,54 @@
    "doc": [
     "Panthéon, Paris 25 March 2012.jpg",
     "La Panthéon à Paris"
+   ],
+   "docOu": "c"
+  },
+  "qqx5zls": {
+   "doc": [
+    "François Ier Louvre.jpg",
+    "Portrait de François Ier, par Jean Clouet"
+   ],
+   "docOu": "c"
+  },
+  "qwscyw": {
+   "doc": [
+    "François Ier Louvre.jpg",
+    "Portrait de François Ier, par Jean Clouet"
+   ],
+   "docOu": "c"
+  },
+  "qcngss9": {
+   "doc": [
+    "François Ier Louvre.jpg",
+    "Portrait de François Ier, par Jean Clouet"
+   ],
+   "docOu": "c"
+  },
+  "q1kvck43": {
+   "doc": [
+    "François Ier Louvre.jpg",
+    "Portrait de François Ier, par Jean Clouet"
+   ],
+   "docOu": "c"
+  },
+  "qwqwgnk": {
+   "doc": [
+    "La Marseillaise, Arc de Triomphe, 2 August 2015.jpg",
+    "Le Départ des volontaires de 1792 ou La Marseillaise de François Rude, Arc de Triomphe, Paris."
+   ],
+   "docOu": "c",
+   "docs": [
+    [
+     "Front view of the Arc de Triomphe, Paris 23 February 2016.jpg",
+     ""
+    ]
+   ]
+  },
+  "q1wrb0fu": {
+   "doc": [
+    "François Ier Louvre.jpg",
+    "Portrait de François Ier, par Jean Clouet"
    ],
    "docOu": "c"
   }
