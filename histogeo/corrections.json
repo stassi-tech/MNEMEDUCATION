@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v9",
- "maj": "2026-12-19T23:13:43.222Z",
+ "maj": "2026-12-19T23:40:42.000Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -233,7 +233,7 @@
   "q1rn3vug": {
    "doc": [
     "Fontevraud Chor.JPG",
-    ""
+    "L'abbaye de Fontevraud"
    ],
    "docOu": "c"
   },
@@ -2172,7 +2172,8 @@
      "Facade-notre-dame-paris-ciel-bleu.JPG",
      ""
     ]
-   ]
+   ],
+   "docOu": "c"
   },
   "q1nsb9zr": {
    "doc": [
@@ -2245,7 +2246,8 @@
     "François Ier Louvre.jpg",
     "Portrait de François Ier, par Jean Clouet"
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "q": "Quelle langue l'ordonnance de Villers-Cotterêts impose-t-elle dans les actes officiels ?"
   },
   "q1kvck43": {
    "doc": [
@@ -2271,7 +2273,8 @@
     "François Ier Louvre.jpg",
     "Portrait de François Ier, par Jean Clouet"
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "q": "Quelle langue l'ordonnance de Villers-Cotterêts impose-t-elle dans les actes officiels ?"
   },
   "qvud70j": {
    "q": "Entre qui étaient les guerres de Religion ?"
@@ -2634,6 +2637,15 @@
     "Facade-notre-dame-paris-ciel-bleu.JPG",
     "Notre-Dame de Paris"
    ]
+  },
+  "q60gu2n": {
+   "q": "Qui a écrit « Otto, autobiographie d'un ours en peluche » ?"
+  },
+  "qi2irl2": {
+   "q": "Au Moyen Âge, que faisaient les paysans au mois de juin ?"
+  },
+  "q1xe0695": {
+   "q": "Comment s'appelle la récolte du raisin ?"
   }
  },
  "ajouts": []
