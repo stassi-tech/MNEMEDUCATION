@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v9",
- "maj": "2026-12-19T07:42:52.154Z",
+ "maj": "2026-12-19T09:56:42.259Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -1252,6 +1252,27 @@
      ""
     ]
    ]
+  },
+  "q1sanw3f": {
+   "doc": [
+    "Paris1944.jpg",
+    "Des foules de patriotes français bordent les Champs-Élysées pour célébrer la libération de Paris, le 26 août 1944"
+   ],
+   "docOu": "c"
+  },
+  "q7ydfk4": {
+   "doc": [
+    "A tous les Francais. Appel du General de Gaulle, 18 juin 1940 - btv1b10209524t.jpg",
+    ""
+   ],
+   "docOu": "c"
+  },
+  "q13s7bw3": {
+   "doc": [
+    "Robert Schuman 1958.jpg",
+    "Portrait de Robert Schuman en 1958"
+   ],
+   "docOu": "c"
   }
  },
  "ajouts": []
