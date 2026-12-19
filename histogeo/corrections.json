@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v9",
- "maj": "2026-12-19T09:56:42.259Z",
+ "maj": "2026-12-19T13:53:35.493Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -144,8 +144,7 @@
    "doc": [
     "Otzi museo.jpg",
     "Reconstruction des vêtements néolithiques d’Ötzi, incluant des outils de chasse et d’autres outils."
-   ],
-   "docOu": "c"
+   ]
   },
   "qe4jf2z": {
    "doc": [
@@ -943,7 +942,7 @@
   "qxoi2s6": {
    "doc": [
     "Abbaye de Cluny 2025 -20.jpg",
-    ""
+    "L'abbaye de Cluny"
    ],
    "docOu": "c"
   },
@@ -1271,6 +1270,122 @@
    "doc": [
     "Robert Schuman 1958.jpg",
     "Portrait de Robert Schuman en 1958"
+   ],
+   "docOu": "c"
+  },
+  "q124y9o0": {
+   "q": "Dans le tableau \"La Montagne Sainte-Victoire avec un grand pin\" de Paul Cézanne, où les gens ont-ils construit leurs maisons ?",
+   "doc": [
+    "Mont Sainte-Victoire with Large Pine, by Paul Cézanne.jpg",
+    "Paul Cézanne, \"La Montagne Sainte-Victoire avec un grand pin\", 1887"
+   ]
+  },
+  "qvgphn2": {
+   "q": "Dans le tableau \"La Montagne Sainte-Victoire avec un grand pin\" de Paul Cézanne : quel arbre voit-on au premier plan ?",
+   "doc": [
+    "Mont Sainte-Victoire with Large Pine, by Paul Cézanne.jpg",
+    "Paul Cézanne, \"La Montagne Sainte-Victoire avec un grand pin\", 1887"
+   ]
+  },
+  "qeg6dy5": {
+   "doc": [
+    "Gustave Courbet - La vague - Google Art Project.jpg",
+    "Gustave Courbet, La Vague, 1869-1870"
+   ],
+   "docOu": "c",
+   "q": "Qui a peint \"La Vague\" ?"
+  },
+  "qxo9wog": {
+   "doc": [
+    "Gustave Courbet - La vague - Google Art Project.jpg",
+    "Gustave Courbet, La Vague, 1869-1870"
+   ]
+  },
+  "q1yqqbde": {
+   "q": "Qui a peint \"La Liberté guidant le peuple\" ?",
+   "doc": [
+    "La Liberté guidant le peuple - Eugène Delacroix - Musée du Louvre Peintures RF 129 - après restauration 2024.jpg",
+    "Eugène Delacroix, La Liberté guidant le peuple,1830"
+   ],
+   "docOu": "c"
+  },
+  "qp843xq": {
+   "q": "Dans quelle ville que Rouget de Lisle a-t-il écrit \"La Marseillaise\"  ?",
+   "doc": [
+    "Pils rouget lisle chantant marseillaise mb (Musée).jpg",
+    "Rouget de Lisle, compositeur de « La Marseillaise », chante la chanson pour la première fois chez Dietrich, maire de Strasbourg (peinture de 1849 d’Isidore Pils, Musée historique de Strasbourg)."
+   ],
+   "docOu": "c"
+  },
+  "q1daqr3z": {
+   "doc": [
+    "Pils rouget lisle chantant marseillaise mb (Musée).jpg",
+    "Rouget de Lisle, compositeur de « La Marseillaise », chante la chanson pour la première fois chez Dietrich, maire de Strasbourg (peinture de 1849 d’Isidore Pils, Musée historique de Strasbourg)."
+   ],
+   "docOu": "c"
+  },
+  "qma1mor": {
+   "q": "Qu'est-ce que \"La Marseillaise\" est devenue ?",
+   "doc": [
+    "Pils rouget lisle chantant marseillaise mb (Musée).jpg",
+    "Rouget de Lisle, compositeur de « La Marseillaise », chante la chanson pour la première fois chez Dietrich, maire de Strasbourg (peinture de 1849 d’Isidore Pils, Musée historique de Strasbourg)."
+   ],
+   "docOu": "c"
+  },
+  "q2gqyo0": {
+   "q": "Où est-ce qu'on peut voir \"La Marseillaise\" sculptée dans la pierre ?",
+   "doc": [
+    "La Marseillaise, Arc de Triomphe, 2 August 2015.jpg",
+    "Le Départ des volontaires de 1792 ou La Marseillaise de François Rude, Arc de Triomphe, Paris."
+   ],
+   "docOu": "c",
+   "docs": [
+    [
+     "Front view of the Arc de Triomphe, Paris 23 February 2016.jpg",
+     ""
+    ]
+   ]
+  },
+  "qac69w0": {
+   "q": "\"La rue Montorgueil à Paris. Célébration du 30 juin 1878\" : comment Monet a-t-il peint les drapeaux ?",
+   "doc": [
+    "Claude Monet - The Rue Montorgueil in Paris. Celebration of June 30, 1878 - Google Art Project.jpg",
+    "Claude Monet, \"La rue Montorgueil à Paris. Célébration du 30 juin 1878\", 1878"
+   ],
+   "docOu": "c"
+  },
+  "qas4lw9": {
+   "doc": [
+    "Claude Monet - The Rue Montorgueil in Paris. Celebration of June 30, 1878 - Google Art Project.jpg",
+    "Claude Monet, \"La rue Montorgueil à Paris. Célébration du 30 juin 1878\", 1878"
+   ],
+   "docOu": "c",
+   "q": "Quel jour fête-t-on la fête nationale en France ?"
+  },
+  "q17fx6vz": {
+   "doc": [
+    "Otzi museo.jpg",
+    "Reconstruction des vêtements néolithiques d’Ötzi, incluant des outils de chasse et d’autres outils."
+   ],
+   "docOu": "c"
+  },
+  "q3ugia5": {
+   "doc": [
+    "Landing of Columbus (2).jpg",
+    "John Vanderlyn, Le débarquement de Colomb, 1847 "
+   ],
+   "docOu": "c"
+  },
+  "q1vl1cpn": {
+   "doc": [
+    "Abbaye de Cluny 2025 -20.jpg",
+    "L'abbaye de Cluny"
+   ]
+  },
+  "q1a5w9e": {
+   "doc": [
+    "The Scribe at Work.jpg",
+    " Jean Le Tavernier, Jean Miélot dans son scriptorium, dans Miracles de Notre Dame,1456 "
    ],
    "docOu": "c"
   }
