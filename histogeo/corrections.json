@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v9",
- "maj": "2026-12-19T22:37:50.577Z",
+ "maj": "2026-12-19T22:52:29.071Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -1250,11 +1250,11 @@
    "q": "Contre qui Octave a-t-il gagné la bataille d'Actium ?"
   },
   "qgpmflp": {
-   "docOu": "c",
    "doc": [
     "Statue bourgeois calais rodin.jpg",
     "Auguste Rodin, Les Bourgeois de Calais,1884–1889"
-   ]
+   ],
+   "legOu": "c"
   },
   "qdf808": {
    "doc": [
@@ -1352,7 +1352,8 @@
     "Paris1944.jpg",
     "Des foules de patriotes français bordent les Champs-Élysées pour célébrer la libération de Paris, le 26 août 1944"
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "q": "Quand Paris a-t-il été libéré de l'occupation nazie?"
   },
   "q7ydfk4": {
    "doc": [
@@ -2490,6 +2491,65 @@
     "Antoine-Jean Gros, \"Allégorie de la première République française\", 1794"
    ],
    "docOu": "c"
+  },
+  "qnx0wub": {
+   "doc": [
+    "Portrait of Emperor Napoleon III of France (by Franz Xaver Winterhalter).jpg",
+    "Franz Xaver Winterhalter, \"Portrait de l’empereur Napoléon III\" "
+   ]
+  },
+  "q16mqofo": {
+   "doc": [
+    "General Charles de Gaulle in 1945.jpg",
+    "Le général de Gaulle"
+   ]
+  },
+  "q16y5qbc": {
+   "doc": [
+    "General Charles de Gaulle in 1945.jpg",
+    "Le général de Gaulle"
+   ]
+  },
+  "q142zc3e": {
+   "q": "Quel était le symbole de la France libre ?"
+  },
+  "qy6u1r8": {
+   "doc": [
+    "Affiche A tous les Français 05-04063.jpg",
+    "L'affiche « À tous les Français », Londres, 1940"
+   ]
+  },
+  "q8xnep3": {
+   "doc": [
+    "Affiche A tous les Français 05-04063.jpg",
+    "L'affiche « À tous les Français », Londres, 1940"
+   ]
+  },
+  "qycl5lz": {
+   "doc": [
+    "Moulin Harcourt 1937.jpg",
+    "Jean Moulin, photo du studio Harcourt, 1937"
+   ],
+   "docOu": "c"
+  },
+  "qlnpmab": {
+   "q": "Pendant la guerre de Cent ans, combien de bourgeois se livrent au roi d'Angleterre ?",
+   "doc": [
+    "Statue bourgeois calais rodin.jpg",
+    "Auguste Rodin, Les Bourgeois de Calais,1884–1889"
+   ]
+  },
+  "q1yz285d": {
+   "doc": [
+    "Statue bourgeois calais rodin.jpg",
+    "Auguste Rodin, Les Bourgeois de Calais,1884–1889"
+   ]
+  },
+  "q1oclmrf": {
+   "doc": [
+    "Statue bourgeois calais rodin.jpg",
+    "Auguste Rodin, Les Bourgeois de Calais,1884–1889"
+   ]
   }
  },
  "ajouts": []
