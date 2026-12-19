@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v9",
- "maj": "2026-12-19T21:21:50.466Z",
+ "maj": "2026-12-19T22:37:50.577Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -363,7 +363,11 @@
    "docOu": "c"
   },
   "q1dxbnbx": {
-   "docOu": "c"
+   "docOu": "c",
+   "doc": [
+    "Jacques-Louis David - Le Sacre de Napoléon.jpg",
+    "\"Le Sacre de Napoléon\", par Jacques-Louis David"
+   ]
   },
   "q1lb66ad": {
    "docOu": "qc"
@@ -2278,6 +2282,214 @@
     "Henry IV of france by pourbous younger.jpg",
     "Frans Pourbus le Jeune, \"Henri IV, roi de France en armure\", 1610"
    ]
+  },
+  "qsd9kvo": {
+   "docOu": "c",
+   "doc": [
+    "King David and musicians from Olomouc Bible, folio 276R- lute bagpipes triangle horn viola and nakers (drums).jpg",
+    "Le Roi David entouré de musiciens (Bible d'Olomouc, XVe siècle)."
+   ]
+  },
+  "q1tz7qnv": {
+   "q": "Que transportaient les navires négriers ?"
+  },
+  "q1w3sml4": {
+   "q": "En quelle année la Convention a-t-elle aboli l'esclavage pour la première fois ?"
+  },
+  "qzbtxfp": {
+   "q": "Quel régime a aboli l'esclavage en 1848 ?",
+   "doc": [
+    "Biard Abolition de l'esclavage 1849.jpg",
+    "L'abolition de l'esclavage dans les colonies françaises, par François-Auguste Biard (1849)"
+   ]
+  },
+  "qn08re8": {
+   "q": "Qu'a aboli le décret du 27 avril 1848 ?",
+   "doc": [
+    "Biard Abolition de l'esclavage 1849.jpg",
+    "L'abolition de l'esclavage dans les colonies françaises, par François-Auguste Biard (1849)"
+   ],
+   "docOu": "c"
+  },
+  "q16poyb7": {
+   "q": "Qu'a aboli le décret du 27 avril 1848 ?",
+   "doc": [
+    "Biard Abolition de l'esclavage 1849.jpg",
+    "L'abolition de l'esclavage dans les colonies françaises, par François-Auguste Biard (1849)"
+   ]
+  },
+  "q1i2pr6u": {
+   "q": "Quel régime a aboli l'esclavage en 1848 ?",
+   "doc": [
+    "Biard Abolition de l'esclavage 1849.jpg",
+    "L'abolition de l'esclavage dans les colonies françaises, par François-Auguste Biard (1849)"
+   ]
+  },
+  "qko0kzf": {
+   "q": "En quelle année la Convention a-t-elle aboli l'esclavage pour la première fois ?"
+  },
+  "q1klwb29": {
+   "doc": [
+    "Biard Abolition de l'esclavage 1849.jpg",
+    "L'abolition de l'esclavage dans les colonies françaises, par François-Auguste Biard (1849)"
+   ]
+  },
+  "q133hop9": {
+   "doc": [
+    "Biard Abolition de l'esclavage 1849.jpg",
+    "L'abolition de l'esclavage dans les colonies françaises, par François-Auguste Biard (1849)"
+   ]
+  },
+  "q161a2k8": {
+   "doc": [
+    "Biard Abolition de l'esclavage 1849.jpg",
+    "L'abolition de l'esclavage dans les colonies françaises, par François-Auguste Biard (1849)"
+   ]
+  },
+  "q1iy0l89": {
+   "doc": [
+    "Biard Abolition de l'esclavage 1849.jpg",
+    "L'abolition de l'esclavage dans les colonies françaises, par François-Auguste Biard (1849)"
+   ]
+  },
+  "qqrwlry": {
+   "doc": [
+    "Olympe de Gouges.png",
+    "Alexander Kucharsky, \"Portrait d'Olympe de Gouges\""
+   ],
+   "docOu": "c"
+  },
+  "q24loh2": {
+   "doc": [
+    "Olympe de Gouges.png",
+    "Alexander Kucharsky, \"Portrait d'Olympe de Gouges\""
+   ],
+   "docOu": "c"
+  },
+  "qrb1cni": {
+   "q": "En quelle année les Françaises ont-elles obtenu le droit de vote ?"
+  },
+  "q1m5dmkc": {
+   "doc": [
+    "Olympe de Gouges.png",
+    "Alexander Kucharsky, \"Portrait d'Olympe de Gouges\""
+   ],
+   "docOu": "c"
+  },
+  "q1cgutqq": {
+   "doc": [
+    "Olympe de Gouges.png",
+    "Alexander Kucharsky, \"Portrait d'Olympe de Gouges\""
+   ],
+   "docOu": "c"
+  },
+  "q1llttt2": {
+   "doc": [
+    "Olympe de Gouges.png",
+    "Alexander Kucharsky, \"Portrait d'Olympe de Gouges\""
+   ],
+   "docOu": "c"
+  },
+  "q84xfl9": {
+   "q": "En quelle année les Françaises ont-elles obtenu le droit de vote ?"
+  },
+  "qr97lm2": {
+   "doc": [
+    "Olympe de Gouges.png",
+    "Alexander Kucharsky, \"Portrait d'Olympe de Gouges\""
+   ],
+   "docOu": "c"
+  },
+  "qjaeqak": {
+   "q": "Comment s'appelait la colline où votaient les citoyens athéniens dans l'Antiquité ?"
+  },
+  "q9kkzz8": {
+   "doc": [
+    "Jacques-Louis David - Le Sacre de Napoléon.jpg",
+    "\"Le Sacre de Napoléon\", par Jacques-Louis David"
+   ],
+   "docOu": "c"
+  },
+  "q15rwd5z": {
+   "doc": [
+    "Jacques-Louis David - Le Sacre de Napoléon.jpg",
+    "\"Le Sacre de Napoléon\", par Jacques-Louis David"
+   ]
+  },
+  "qcg5etz": {
+   "doc": [
+    "Jacques-Louis David - Le Sacre de Napoléon.jpg",
+    "\"Le Sacre de Napoléon\", par Jacques-Louis David"
+   ]
+  },
+  "qdk3rog": {
+   "doc": [
+    "Pharaoh.svg",
+    "Un pharaon"
+   ],
+   "docOu": "c"
+  },
+  "qsuhs0i": {
+   "doc": [
+    "Louis-Félix Amiel-Philippe II dit Philippe-Auguste Roi de France (1165-1223).jpg",
+    " Louis-Félix Amiel, \"Philippe II dit Philippe-Auguste, roi de France\", 1837"
+   ],
+   "docOu": "c"
+  },
+  "qkvivlu": {
+   "doc": [
+    "Clovis Ier et le vase de Soissons.jpg",
+    "Le soldat brise le vase que Clovis voulait rendre à l'évêque Rémi"
+   ],
+   "docOu": "c",
+   "docs": [
+    [
+     "Vengeance de Clovis.jpg",
+     "Un an plus tard, Clovis se venge"
+    ]
+   ]
+  },
+  "q1s85f2e": {
+   "q": "Que s'est-il passé à Soissons ?",
+   "doc": [
+    "Clovis Ier et le vase de Soissons.jpg",
+    "Le soldat brise le vase que Clovis voulait rendre à l'évêque Rémi"
+   ],
+   "docOu": "c",
+   "docs": [
+    [
+     "Vengeance de Clovis.jpg",
+     "Un an plus tard, Clovis se venge"
+    ]
+   ]
+  },
+  "q1yxlneb": {
+   "doc": [
+    "Pope Leo XIV 2.jpg",
+    " Pape Léon XIV sur la loggia après son élection"
+   ],
+   "docOu": "c"
+  },
+  "q18mant1": {
+   "doc": [
+    "Declaration of the Rights of Man and of the Citizen in 1789.jpg",
+    "Représentation de la « Déclaration des Droits de l’Homme et du Citoyen de 1789 »"
+   ],
+   "docOu": "c"
+  },
+  "qhdouub": {
+   "doc": [
+    "Antoine-Jean Gros - Allégorie de la première République Française.jpg",
+    "Antoine-Jean Gros, \"Allégorie de la première République française\", 1794"
+   ],
+   "docOu": "c"
+  },
+  "q1ampol8": {
+   "doc": [
+    "Antoine-Jean Gros - Allégorie de la première République Française.jpg",
+    "Antoine-Jean Gros, \"Allégorie de la première République française\", 1794"
+   ],
+   "docOu": "c"
   }
  },
  "ajouts": []
