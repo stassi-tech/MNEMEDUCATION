@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v9",
- "maj": "2026-12-19T15:58:22.320Z",
+ "maj": "2026-12-19T20:56:57.298Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -564,10 +564,20 @@
    "q": "Comment appelle-t-on aujourd'hui le maître de l'école primaire ?"
   },
   "q19g8w2f": {
-   "q": "Au temps de Jules Ferry, avec quoi écrivaient les élèves ?"
+   "q": "Avec quoi écrivaient les élèves d'autrefois ?",
+   "doc": [
+    "Jean Geoffroy - En classe, le travail des petits.jpg",
+    " Henri Jules Jean Geoffroy, \"En classe, le travail des petits\", 1889"
+   ],
+   "docOu": "c"
   },
   "q1op7jy3": {
-   "q": "Comment s'appelle la cérémonie où le roi reçoit l'huile sainte, à Reims :"
+   "q": "Comment s'appelle la cérémonie où le roi reçoit l'huile sainte, à Reims :",
+   "doc": [
+    "Panthéon - Le Sacre de Charles VII (hlw16 0302) cropped.jpg",
+    "Jules-Eugène Lenepveu, Le Couronnement de Charles VII avec Jeanne d’Arc debout derrière lui, 1890"
+   ],
+   "docOu": "c"
   },
   "q1ir8f62": {
    "q": "Une suite de rois d'une même famille, c'est ... :"
@@ -743,7 +753,12 @@
    "q": "Que s'est-il passé pour la Gaule après la bataille d'Alésia ?"
   },
   "q1dp1ygq": {
-   "q": "Dans quelle ville le roi Charles VII a-t-il été sacré ?"
+   "q": "Dans quelle ville le roi Charles VII a-t-il été sacré ?",
+   "doc": [
+    "Panthéon - Le Sacre de Charles VII (hlw16 0302) cropped.jpg",
+    "Jules-Eugène Lenepveu, Le Couronnement de Charles VII avec Jeanne d’Arc debout derrière lui, 1890"
+   ],
+   "docOu": "c"
   },
   "q17jj6tf": {
    "q": "Comment s'appelle la grande salle de miroirs de Versailles ?",
@@ -762,7 +777,11 @@
    "legOu": "c"
   },
   "qkugoul": {
-   "q": "Avec quoi écrivaient les élèves d'autrefois ?"
+   "q": "Avec quoi écrivaient les élèves d'autrefois ?",
+   "doc": [
+    "Jean Geoffroy - En classe, le travail des petits.jpg",
+    " Henri Jules Jean Geoffroy, \"En classe, le travail des petits\", 1889"
+   ]
   },
   "qr0xx1": {
    "q": "Comment appelle-t-on aujourd'hui le maître de l'école primaire ?"
@@ -771,7 +790,11 @@
    "q": "Que veut dire « école laïque » ?"
   },
   "qqxja1g": {
-   "q": "Avec quoi écrivaient les élèves d'autrefois ?"
+   "q": "Avec quoi écrivaient les élèves d'autrefois ?",
+   "doc": [
+    "Jean Geoffroy - En classe, le travail des petits.jpg",
+    " Henri Jules Jean Geoffroy, \"En classe, le travail des petits\", 1889"
+   ]
   },
   "q1uxu5f4": {
    "docOu": "c",
@@ -1875,6 +1898,307 @@
   },
   "qmkaxe6": {
    "q": "Qui a réalisé le film « Le Voyage de Fanny » ?"
+  },
+  "q9eab38": {
+   "doc": [
+    "Jean Geoffroy - En classe, le travail des petits.jpg",
+    " Henri Jules Jean Geoffroy, \"En classe, le travail des petits\", 1889"
+   ]
+  },
+  "q14ognfh": {
+   "doc": [
+    "Jean Geoffroy - En classe, le travail des petits.jpg",
+    " Henri Jules Jean Geoffroy, \"En classe, le travail des petits\", 1889"
+   ],
+   "docOu": "c"
+  },
+  "q1pdy0ky": {
+   "doc": [
+    "Equal Earth projection SW.jpg",
+    "Un planisphère centré sur le méridien de Greenwich"
+   ],
+   "docOu": "c"
+  },
+  "qwzaxb0": {
+   "doc": [
+    "John Calvin Museum Catharijneconvent RMCC s84 cropped.png",
+    "Portrait anonyme de Jean Calvin, 1550 environ"
+   ],
+   "docOu": "c"
+  },
+  "q1v55wgm": {
+   "doc": [
+    "Belesten.jpg",
+    "La village de Bélesten, Pyrénées-Atlantiques, France"
+   ],
+   "docOu": "c"
+  },
+  "q125br53": {
+   "doc": [
+    "Paris 9 - Immeuble 2 place d'Estienne d'Orves -062.JPG",
+    "Un immeuble à Paris"
+   ],
+   "docOu": "c"
+  },
+  "q173r9bf": {
+   "doc": [
+    "Belesten.jpg",
+    "La village de Bélesten, Pyrénées-Atlantiques, France"
+   ],
+   "docOu": "c"
+  },
+  "q129oogq": {
+   "doc": [
+    "Sales contract Shuruppak Louvre AO3766.jpg",
+    "Contrat sumérien : vente d’un champ et d’une maison, en écriture pré-cunéiforme, vers 2600 av. J.-C, Musée du Louvre"
+   ],
+   "docOu": "c"
+  },
+  "qbpvz1q": {
+   "doc": [
+    "Sales contract Shuruppak Louvre AO3766.jpg",
+    "Contrat sumérien : vente d’un champ et d’une maison, en écriture pré-cunéiforme, vers 2600 av. J.-C, Musée du Louvre"
+   ],
+   "docOu": "c"
+  },
+  "qxoz0ac": {
+   "doc": [
+    "Sales contract Shuruppak Louvre AO3766.jpg",
+    "Contrat sumérien : vente d’un champ et d’une maison, en écriture pré-cunéiforme, vers 2600 av. J.-C, Musée du Louvre"
+   ],
+   "docOu": "c"
+  },
+  "q1muzkcr": {
+   "doc": [
+    "Sales contract Shuruppak Louvre AO3766.jpg",
+    "Contrat sumérien : vente d’un champ et d’une maison, en écriture pré-cunéiforme, vers 2600 av. J.-C, Musée du Louvre"
+   ],
+   "docOu": "c"
+  },
+  "qdkn8x6": {
+   "doc": [
+    "Sales contract Shuruppak Louvre AO3766.jpg",
+    "Contrat sumérien : vente d’un champ et d’une maison, en écriture pré-cunéiforme, vers 2600 av. J.-C, Musée du Louvre"
+   ],
+   "docOu": "c"
+  },
+  "qkk5ff1": {
+   "doc": [
+    "Sales contract Shuruppak Louvre AO3766.jpg",
+    "Contrat sumérien : vente d’un champ et d’une maison, en écriture pré-cunéiforme, vers 2600 av. J.-C, Musée du Louvre"
+   ],
+   "docOu": "c"
+  },
+  "qp3vv7k": {
+   "doc": [
+    "Assassinat d’Henri IV et arrestation de Ravaillac.jpg",
+    " Charles-Gustave Housez, \"Assassinat d’Henri IV et arrestation de Ravaillac le 14 mai 1610\", 1859"
+   ],
+   "docOu": "c"
+  },
+  "q1ugixon": {
+   "doc": [
+    "Standard of the French Community.svg",
+    ""
+   ],
+   "docOu": "c"
+  },
+  "q1x46p91": {
+   "doc": [
+    "Jean Auguste Dominique Ingres - Zeus and Thetis.jpg",
+    "« Zeus et Thétis » du peintre français Jean Auguste Dominique Ingres, 1811"
+   ],
+   "docOu": "c"
+  },
+  "ql5vcdm": {
+   "doc": [
+    "Château d'Angers, South view 20170611 1.jpg",
+    "Le château fort d'Angers"
+   ],
+   "docOu": "c"
+  },
+  "qjxtoh9": {
+   "doc": [
+    "Fernand Léger, 1919, The City (La Ville), oil on canvas, 231.1 x 298.4 cm, Philadelphia Museum of Art.jpg",
+    "Fernand Léger, \"La Ville\", 1919"
+   ]
+  },
+  "q69zy25": {
+   "doc": [
+    "Turner-rain-steam-and-speed.jpg",
+    "William Turner, \"Pluie, vapeur et vitesse\", 1844"
+   ]
+  },
+  "qouk3md": {
+   "doc": [
+    "Turner-rain-steam-and-speed.jpg",
+    "William Turner, \"Pluie, vapeur et vitesse\", 1844"
+   ]
+  },
+  "qd4znym": {
+   "doc": [
+    "Turner-rain-steam-and-speed.jpg",
+    "William Turner, \"Pluie, vapeur et vitesse\", 1844"
+   ]
+  },
+  "q3jnlpz": {
+   "doc": [
+    "Nicolas de Largillière - Portrait de Voltaire (1694-1778) en 1718 - P208 - musée Carnavalet - 5 (cropped).jpg",
+    "Nicolas de Largillière, \"Portrait de Voltaire\", 1718"
+   ]
+  },
+  "q1vuy8w0": {
+   "doc": [
+    "Nicolas de Largillière - Portrait de Voltaire (1694-1778) en 1718 - P208 - musée Carnavalet - 5 (cropped).jpg",
+    "Nicolas de Largillière, \"Portrait de Voltaire\", 1718"
+   ]
+  },
+  "q11l8vjb": {
+   "doc": [
+    "Nicolas de Largillière - Portrait de Voltaire (1694-1778) en 1718 - P208 - musée Carnavalet - 5 (cropped).jpg",
+    "Nicolas de Largillière, \"Portrait de Voltaire\", 1718"
+   ]
+  },
+  "q13myrph": {
+   "doc": [
+    "Nicolas de Largillière - Portrait de Voltaire (1694-1778) en 1718 - P208 - musée Carnavalet - 5 (cropped).jpg",
+    "Nicolas de Largillière, \"Portrait de Voltaire\", 1718"
+   ]
+  },
+  "q1m7e0of": {
+   "doc": [
+    "Nicolas de Largillière - Portrait de Voltaire (1694-1778) en 1718 - P208 - musée Carnavalet - 5 (cropped).jpg",
+    "Nicolas de Largillière, \"Portrait de Voltaire\", 1718"
+   ]
+  },
+  "q1j5w5dq": {
+   "doc": [
+    "Nicolas de Largillière - Portrait de Voltaire (1694-1778) en 1718 - P208 - musée Carnavalet - 5 (cropped).jpg",
+    "Nicolas de Largillière, \"Portrait de Voltaire\", 1718"
+   ]
+  },
+  "qbfeu5q": {
+   "doc": [
+    "Nicolas de Largillière - Portrait de Voltaire (1694-1778) en 1718 - P208 - musée Carnavalet - 5 (cropped).jpg",
+    "Nicolas de Largillière, \"Portrait de Voltaire\", 1718"
+   ]
+  },
+  "qclx1os": {
+   "doc": [
+    "Nicolas de Largillière - Portrait de Voltaire (1694-1778) en 1718 - P208 - musée Carnavalet - 5 (cropped).jpg",
+    "Nicolas de Largillière, \"Portrait de Voltaire\", 1718"
+   ]
+  },
+  "qxzp3ku": {
+   "doc": [
+    "Jean-Jacques Rousseau (painted portrait).jpg",
+    "Maurice Quentin de La Tour, \"Portrait de Jean-Jacques Rousseau\""
+   ],
+   "docOu": "c"
+  },
+  "q1iia6vq": {
+   "doc": [
+    "Montesquieu 1.png",
+    "James Anthony Dassier, \"Portrait de Montesquieu\" "
+   ],
+   "docOu": "c"
+  },
+  "qujyzug": {
+   "doc": [
+    "EmperorSuleiman.jpg",
+    "Entourage de Titien, \"Portrait de Soliman le Magnifique\", 1530 environ"
+   ],
+   "docOu": "c"
+  },
+  "qwaceia": {
+   "doc": [
+    "Edmund blair leighton accolade.jpg",
+    "Edmund Blair Leighton, \"L'Adoubement\", 1901"
+   ],
+   "docOu": "c"
+  },
+  "q1l3l5w1": {
+   "q": "Quelle œuvre raconte cette histoire ? Un éléphant à carreaux de toutes les couleurs voudrait être gris comme les autres."
+  },
+  "qnu9xu6": {
+   "q": "Qui a écrit « No et moi » ?"
+  },
+  "q1kx1tlr": {
+   "doc": [
+    "La masacre de San Bartolomé, por François Dubois.jpg",
+    "François Dubois, \"Le Massacre de la Saint-Barthélemy\", 1580 environ"
+   ],
+   "legOu": "c"
+  },
+  "quhxb4f": {
+   "doc": [
+    "La masacre de San Bartolomé, por François Dubois.jpg",
+    "François Dubois, \"Le Massacre de la Saint-Barthélemy\", 1580 environ"
+   ],
+   "legOu": "c"
+  },
+  "qqk2cto": {
+   "q": "Où peut-on voir \"Le Sacre de Napoléon\" aujourd'hui ?",
+   "doc": [
+    "Le Sacre de Napoléon, David, 1804.jpg",
+    "\t Jacques-Louis David, \"Le Sacre de l’empereur Napoléon Ier et le couronnement de l’impératrice Joséphine dans la cathédrale Notre-Dame de Paris, le 2 décembre 1804\", 1807"
+   ],
+   "docOu": "c"
+  },
+  "q1xuyqw": {
+   "doc": [
+    "Le Sacre de Napoléon, David, 1804.jpg",
+    "\t Jacques-Louis David, \"Le Sacre de l’empereur Napoléon Ier et le couronnement de l’impératrice Joséphine dans la cathédrale Notre-Dame de Paris, le 2 décembre 1804\", 1807"
+   ],
+   "legOu": "c"
+  },
+  "q1nsb9zr": {
+   "doc": [
+    "Le Sacre de Napoléon, David, 1804.jpg",
+    "\t Jacques-Louis David, \"Le Sacre de l’empereur Napoléon Ier et le couronnement de l’impératrice Joséphine dans la cathédrale Notre-Dame de Paris, le 2 décembre 1804\", 1807"
+   ],
+   "legOu": "c"
+  },
+  "q1f6f2qk": {
+   "doc": [
+    "Le Sacre de Napoléon, David, 1804.jpg",
+    "\t Jacques-Louis David, \"Le Sacre de l’empereur Napoléon Ier et le couronnement de l’impératrice Joséphine dans la cathédrale Notre-Dame de Paris, le 2 décembre 1804\", 1807"
+   ],
+   "legOu": "c"
+  },
+  "qbwmaqv": {
+   "doc": [
+    "Panthéon - Le Sacre de Charles VII (hlw16 0302) cropped.jpg",
+    "Jules-Eugène Lenepveu, Le Couronnement de Charles VII avec Jeanne d’Arc debout derrière lui, 1890"
+   ],
+   "docOu": "c"
+  },
+  "q1o5swgu": {
+   "q": "Quels bateaux géants arrivent aujourd'hui au Havre ?"
+  },
+  "q1tdhtgj": {
+   "q": "Comment le tee-shirt arrive-t-il d'Asie jusqu'en France ?"
+  },
+  "qlgxyjg": {
+   "doc": [
+    "Dégradation d'Alfred Dreyfus - Le Petit Journal (janvier 1895).jpg",
+    "La Dégradation d’Alfred Dreyfus, dégradation dans la Cour Morland de l’École militaire à Paris, à la une du supplément illustré du Petit Journal, dimanche 13 janvier 189"
+   ],
+   "docOu": "c"
+  },
+  "q1yztasw": {
+   "doc": [
+    "Panthéon, Paris 25 March 2012.jpg",
+    "La Panthéon à Paris"
+   ],
+   "docOu": "c"
+  },
+  "qc907qb": {
+   "doc": [
+    "Panthéon, Paris 25 March 2012.jpg",
+    "La Panthéon à Paris"
+   ],
+   "docOu": "c"
   }
  },
  "ajouts": []
