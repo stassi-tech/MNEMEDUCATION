@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v9",
- "maj": "2026-12-19T21:06:27.499Z",
+ "maj": "2026-12-19T21:21:50.466Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -350,7 +350,11 @@
    "docOu": "c"
   },
   "qgmslfd": {
-   "docOu": "c"
+   "docOu": "c",
+   "doc": [
+    "Henry IV of france by pourbous younger.jpg",
+    "Frans Pourbus le Jeune, \"Henri IV, roi de France en armure\", 1610"
+   ]
   },
   "qba0as0": {
    "docOu": "c"
@@ -1742,7 +1746,8 @@
     "La masacre de San Bartolomé, por François Dubois.jpg",
     "François Dubois, \"Le Massacre de la Saint-Barthélemy\", 1580 environ"
    ],
-   "legOu": "c"
+   "legOu": "c",
+   "q": "Comment s'appelle le massacre de protestants de 1572 ?"
   },
   "q1hybzq1": {
    "q": "Qui a écrit « L'Île au trésor » ?",
@@ -2247,6 +2252,32 @@
     "Portrait de François Ier, par Jean Clouet"
    ],
    "docOu": "c"
+  },
+  "qvud70j": {
+   "q": "Entre qui étaient les guerres de Religion ?"
+  },
+  "q1xie1ij": {
+   "doc": [
+    "64 - Pau Château.jpg",
+    "Le château de Pau"
+   ],
+   "docOu": "c"
+  },
+  "q1vwcdc0": {
+   "q": "Entre qui étaient les guerres de Religion ?"
+  },
+  "q1sg34ni": {
+   "docOu": "c",
+   "doc": [
+    "Maximilien de Béthune, 1er. Duc de Sully.png",
+    "Maximilien de Béthune, 1er. Duc de Sully et Pair de France, baron et marquis de Rosny (1559 - 1641)"
+   ]
+  },
+  "qs9sxj1": {
+   "doc": [
+    "Henry IV of france by pourbous younger.jpg",
+    "Frans Pourbus le Jeune, \"Henri IV, roi de France en armure\", 1610"
+   ]
   }
  },
  "ajouts": []
