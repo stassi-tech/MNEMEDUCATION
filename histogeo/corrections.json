@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v9",
- "maj": "2026-12-19T23:00:57.149Z",
+ "maj": "2026-12-19T23:13:43.222Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -367,6 +367,12 @@
    "doc": [
     "Jacques-Louis David - Le Sacre de Napoléon.jpg",
     "\"Le Sacre de Napoléon\", par Jacques-Louis David"
+   ],
+   "docs": [
+    [
+     "Facade-notre-dame-paris-ciel-bleu.JPG",
+     ""
+    ]
    ]
   },
   "q1lb66ad": {
@@ -2160,14 +2166,26 @@
     "Le Sacre de Napoléon, David, 1804.jpg",
     "\t Jacques-Louis David, \"Le Sacre de l’empereur Napoléon Ier et le couronnement de l’impératrice Joséphine dans la cathédrale Notre-Dame de Paris, le 2 décembre 1804\", 1807"
    ],
-   "legOu": "c"
+   "legOu": "c",
+   "docs": [
+    [
+     "Facade-notre-dame-paris-ciel-bleu.JPG",
+     ""
+    ]
+   ]
   },
   "q1nsb9zr": {
    "doc": [
     "Le Sacre de Napoléon, David, 1804.jpg",
     "\t Jacques-Louis David, \"Le Sacre de l’empereur Napoléon Ier et le couronnement de l’impératrice Joséphine dans la cathédrale Notre-Dame de Paris, le 2 décembre 1804\", 1807"
    ],
-   "legOu": "c"
+   "legOu": "c",
+   "docs": [
+    [
+     "Facade-notre-dame-paris-ciel-bleu.JPG",
+     ""
+    ]
+   ]
   },
   "q1f6f2qk": {
    "doc": [
@@ -2214,15 +2232,13 @@
    "doc": [
     "François Ier Louvre.jpg",
     "Portrait de François Ier, par Jean Clouet"
-   ],
-   "docOu": "c"
+   ]
   },
   "qwscyw": {
    "doc": [
     "François Ier Louvre.jpg",
     "Portrait de François Ier, par Jean Clouet"
-   ],
-   "docOu": "c"
+   ]
   },
   "qcngss9": {
    "doc": [
@@ -2235,8 +2251,7 @@
    "doc": [
     "François Ier Louvre.jpg",
     "Portrait de François Ier, par Jean Clouet"
-   ],
-   "docOu": "c"
+   ]
   },
   "qwqwgnk": {
    "doc": [
@@ -2576,6 +2591,48 @@
    "doc": [
     "Charles Le Brun - Louis XIV Visiting the Gobelins Factory - WGA12552.jpg",
     " Tapisserie inspirée d'un carton de Charles Le Brun, Louis XIV visitant l’usine des Gobelins,\t1673 "
+   ]
+  },
+  "q5um06j": {
+   "doc": [
+    "Prise de la Bastille.jpg",
+    "La prise de la Bastille, peinte par Jean-Pierre Houël"
+   ],
+   "docOu": "c",
+   "r": "le 14 juillet "
+  },
+  "q1ak7gcb": {
+   "doc": [
+    "Prise de la Bastille.jpg",
+    "La prise de la Bastille, peinte par Jean-Pierre Houël"
+   ],
+   "docOu": "c"
+  },
+  "q5quxvf": {
+   "doc": [
+    "Prise de la Bastille.jpg",
+    "La prise de la Bastille, peinte par Jean-Pierre Houël"
+   ],
+   "docOu": "c"
+  },
+  "q1aeivfv": {
+   "q": "Quelle révolution montre \"La Liberté guidant le peuple\" ?",
+   "doc": [
+    "La Liberté guidant le peuple - Eugène Delacroix - Musée du Louvre Peintures RF 129 - après restauration 2024.jpg",
+    "Eugène Delacroix, La Liberté guidant le peuple,1830"
+   ],
+   "docOu": "c"
+  },
+  "q1iees2q": {
+   "doc": [
+    "Facade-notre-dame-paris-ciel-bleu.JPG",
+    "Notre-Dame de Paris"
+   ]
+  },
+  "qrwwuqi": {
+   "doc": [
+    "Facade-notre-dame-paris-ciel-bleu.JPG",
+    "Notre-Dame de Paris"
    ]
   }
  },
