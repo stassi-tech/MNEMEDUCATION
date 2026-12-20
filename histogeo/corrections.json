@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v9",
- "maj": "2026-12-19T23:40:42.000Z",
+ "maj": "2026-12-20T08:09:16.822Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -686,8 +686,9 @@
   "q1bp5ukh": {
    "doc": [
     "Rosetta Stone - front face - corrected image.jpg",
-    "La Pierre de Rosette"
-   ]
+    "La pierre de Rosette"
+   ],
+   "q": "Dans quelle langue, que Champollion connaissait, le texte de la pPierre de Rosette était-il aussi écrit ?"
   },
   "q17ycs4b": {
    "legOu": "c"
@@ -2646,6 +2647,62 @@
   },
   "q1xe0695": {
    "q": "Comment s'appelle la récolte du raisin ?"
+  },
+  "qusgsvz": {
+   "doc": [
+    "Alexander the Great mosaic (cropped).jpg",
+    "Mosaïque d'Alexandre, maison du Faune, Pompéi, vers 100 av. J.-C."
+   ],
+   "docOu": "c",
+   "docs": [
+    [
+     "Battle of Issus mosaic - Museo Archeologico Nazionale - Naples 2013-05-16 16-25-06 BW.jpg",
+     ""
+    ]
+   ]
+  },
+  "q18tc8kx": {
+   "doc": [
+    "Benjamin-Constant-The Entry of Mahomet II into Constantinople-1876.jpg",
+    " Jean-Joseph Benjamin-Constant, \"L’Entrée du sultan Mehmet II à Constantinople le vingt-neuf mai 1453\", 1876"
+   ],
+   "docOu": "c"
+  },
+  "q7mn5lf": {
+   "q": "Au temps d'Haroun al-Rachid, dans quelle langue les savants de Bagdad ont-ils traduit les livres grecs ?"
+  },
+  "qb2w2cx": {
+   "q": "Que veut dire « calife » ?"
+  },
+  "q175hii8": {
+   "q": "Au temps d'Haroun al-Rachid, dans quelle langue les savants de Bagdad ont-ils traduit les livres grecs ?"
+  },
+  "qk5f3t4": {
+   "q": "D'où viennent, au départ, les chiffres que nous appelons arabes ?"
+  },
+  "qgssgxf": {
+   "q": "Au temps de Périclès, qui n'était pas citoyen à Athènes ?"
+  },
+  "qcz9j2o": {
+   "q": "Au temps de Périclès, qui n'était pas citoyen à Athènes ?"
+  },
+  "q17651ys": {
+   "q": "Au temps de Périclès, comment s'appelait la colline où votaient les citoyens ?"
+  },
+  "qm6rhms": {
+   "q": "Au temps de Périclès, contre quelle cité Athènes est-elle entrée en guerre en 431 avant Jésus-Christ ?"
+  },
+  "qmq6569": {
+   "q": "A quelle déesse le Parthénon est-il dédié ?"
+  },
+  "q4u27dz": {
+   "q": "Que veut dire « démocratie » ?"
+  },
+  "q1ysva90": {
+   "q": "Que veut dire « démocratie » ?"
+  },
+  "qjnbse7": {
+   "q": "Dans le tableau d'Holbein, quels objets montrent l'intérêt des Ambassadeurs pour les grandes découvertes ?"
   }
  },
  "ajouts": []
