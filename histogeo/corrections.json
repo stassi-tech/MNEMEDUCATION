@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v9",
- "maj": "2026-12-20T13:04:37.501Z",
+ "maj": "2026-12-20T13:09:06.110Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -2721,6 +2721,9 @@
   },
   "qpnql5i": {
    "q": "Si aux arrivées de population on enlève les départs, on obtient …"
+  },
+  "q1ax6b1g": {
+   "e": "Le <strong>tropique du Cancer</strong> (23° Nord) ; au sud, le <strong>tropique du Capricorne</strong> (23° Sud). Entre les deux : la zone intertropicale, chaude."
   }
  },
  "ajouts": []
