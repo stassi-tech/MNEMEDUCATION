@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v9",
- "maj": "2026-12-20T08:09:16.822Z",
+ "maj": "2026-12-20T13:04:37.501Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -2703,6 +2703,24 @@
   },
   "qjnbse7": {
    "q": "Dans le tableau d'Holbein, quels objets montrent l'intérêt des Ambassadeurs pour les grandes découvertes ?"
+  },
+  "q156okpj": {
+   "q": "Si on enlève aux naissances les décès, on obtient..."
+  },
+  "q1bt0f4d": {
+   "q": "Comment s'appelle le grand filet traîné par un chalutier ?"
+  },
+  "q1pxmwsf": {
+   "q": "Où le poisson est-il vendu au retour de la pêche ?"
+  },
+  "q1crnxya": {
+   "q": "A quoi servent les quotas de pêche ?"
+  },
+  "q1a12oku": {
+   "q": "Comment s'appelle le grand filet traîné par un chalutier ?"
+  },
+  "qpnql5i": {
+   "q": "Si aux arrivées de population on enlève les départs, on obtient …"
   }
  },
  "ajouts": []
