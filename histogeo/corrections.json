@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v9",
- "maj": "2026-12-20T13:39:27.236Z",
+ "maj": "2026-12-20T14:03:17.368Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -2769,6 +2769,12 @@
   },
   "q1wp5ymh": {
    "e": "Les <strong>transports en commun</strong> qui également polluent moins."
+  },
+  "q136yd8i": {
+   "r": "en créant des cultures en terrasses, des tunnels, des stations de ski"
+  },
+  "q56qr0x": {
+   "e": "causé par les activités humaines. Des accidents dans une centrale nucléaire (comme à Tchernobyl en 1986 ; ou à Fukushima en 2011)  sont des risques <strong>anthropiques</strong>."
   }
  },
  "ajouts": []
