@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v9",
- "maj": "2026-12-20T13:09:06.110Z",
+ "maj": "2026-12-20T13:32:04.585Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -2724,6 +2724,36 @@
   },
   "q1ax6b1g": {
    "e": "Le <strong>tropique du Cancer</strong> (23° Nord) ; au sud, le <strong>tropique du Capricorne</strong> (23° Sud). Entre les deux : la zone intertropicale, chaude."
+  },
+  "q120eyk": {
+   "q": "Sur une carte au vingt-cinq millième, que représente 1 cm ?"
+  },
+  "qrlb3z4": {
+   "q": "La randonnée : sur une carte au vingt-cinq millième, que représente 1 cm ?",
+   "e": "1 centimètre représente <strong>250 mètres</strong>."
+  },
+  "qaws9my": {
+   "e": "l'Asie de l'Est, l'Asie du Sud et l'Europe. Ces trois <strong>foyers</strong> rassemblent plus de la moitié de l'humanité. Au contraire, les <strong>zones vides</strong> sont les déserts,  les forêts denses, les hautes montagnes, les régions polaires."
+  },
+  "qgy9iyh": {
+   "q": "Les trois grands foyers de peuplement sont...",
+   "r": "l'Asie de l'Est, l'Asie du Sud, l'Europe",
+   "f": [
+    "le Sahara, l'Amazonie, l'Antarctique",
+    "l'Amérique, l'Afrique, l'Océanie"
+   ],
+   "e": "l'Asie de l'Est, l'Asie du Sud, l'Europe."
+  },
+  "q10qkssp": {
+   "r": "Non : elle se concentre en Asie et en Europe, alors que déserts et régions froides sont presque vides",
+   "f": [
+    "Oui : chaque continent compte à peu près le même nombre d'habitants au kilomètre carré",
+    "Non : la plupart des habitants vivent dans les déserts chauds et les régions polaires"
+   ],
+   "e": "Non : elle se concentre en Asie et en Europe, alors que déserts et régions froides sont presque vides"
+  },
+  "qnevhni": {
+   "e": "Le <strong>solde naturel</strong>, c'est la différence entre les naissances et les décès. Le <strong>solde migratoire</strong> c'est la différence entre les arrivées et les départs."
   }
  },
  "ajouts": []
