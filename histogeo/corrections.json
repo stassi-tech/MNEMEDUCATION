@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v9",
- "maj": "2026-12-20T14:03:17.368Z",
+ "maj": "2026-12-20T20:25:13.049Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -688,7 +688,7 @@
     "Rosetta Stone - front face - corrected image.jpg",
     "La pierre de Rosette"
    ],
-   "q": "Dans quelle langue, que Champollion connaissait, le texte de la pPierre de Rosette était-il aussi écrit ?"
+   "q": "Dans quelle langue, que Champollion connaissait, le texte de la pierre de Rosette était-il aussi écrit ?"
   },
   "q17ycs4b": {
    "legOu": "c"
@@ -2775,6 +2775,9 @@
   },
   "q56qr0x": {
    "e": "causé par les activités humaines. Des accidents dans une centrale nucléaire (comme à Tchernobyl en 1986 ; ou à Fukushima en 2011)  sont des risques <strong>anthropiques</strong>."
+  },
+  "q1jjsoyc": {
+   "q": "Ce panneau de mosaïque de coquillages et de lapis-lazuli, «l'étendard d'Ur », montre…"
   }
  },
  "ajouts": []
