@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v9",
- "maj": "2026-12-20T13:32:04.585Z",
+ "maj": "2026-12-20T13:39:27.236Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -2754,6 +2754,21 @@
   },
   "qnevhni": {
    "e": "Le <strong>solde naturel</strong>, c'est la différence entre les naissances et les décès. Le <strong>solde migratoire</strong> c'est la différence entre les arrivées et les départs."
+  },
+  "q71wu1k": {
+   "e": "Une <strong>métropole</strong> attire les sièges d'entreprises, les universités, les grands équipements."
+  },
+  "q38m8ue": {
+   "e": "<strong>Tokyo</strong>, capitale du Japon, compte environ 37 millions d'habitants avec son agglomération."
+  },
+  "q1bjuzzj": {
+   "e": "<strong>São Paulo</strong> au Brésil est la plus grande métropole d'Amérique du Sud."
+  },
+  "q1a1rglg": {
+   "e": "Les métropoles offrent des <strong>emplois</strong>, des universités, des hôpitaux, des loisirs ; mais elles provoquent aussi la pollution, les embouteillages, les logements chers."
+  },
+  "q1wp5ymh": {
+   "e": "Les <strong>transports en commun</strong> qui également polluent moins."
   }
  },
  "ajouts": []
