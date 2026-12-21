@@ -62,6 +62,17 @@
   #etat { font-size:.82rem; color:var(--gris); margin-top:12px; min-height:1.2em; }
   #etat.erreur { color:var(--rouge); }
   .vide { color:var(--gris); font-style:italic; padding:20px 4px; }
+  .b-prog { background:#e6e0f5; color:#4b3c80; } .b-fab { background:#eee; color:#555; }
+  .ref { font-size:.7rem; color:var(--gris); font-family:monospace; margin-left:6px; }
+  .vues { margin-top:16px; border:1px solid #d9cdb6; border-radius:10px; padding:10px 12px; background:#fbf7ef; }
+  .vues h3 { font-size:.92rem; margin:0 0 6px; color:var(--brun); }
+  .vue { border-top:1px dashed #d9cdb6; padding-top:8px; margin-top:8px; font-size:.84rem; }
+  .vue:first-of-type { border-top:0; margin-top:0; }
+  .vue .ou { font-size:.75rem; color:var(--gris); margin:6px 0 3px; }
+  .vue .vign { display:flex; flex-wrap:wrap; gap:8px; }
+  .vue .vign figure { margin:0; width:150px; text-align:center; font-size:.7rem; color:#5d554b; }
+  .vue .vign img { max-width:150px; max-height:110px; border-radius:5px; background:#233; display:block; margin:0 auto 3px; }
+  #refs-appli { font-size:.8rem; display:flex; gap:5px; align-items:center; }
   #bandeau { margin:14px 14px 0; padding:10px 14px; border-radius:10px; background:#fff3cd; border:1px solid #f0d98a; font-size:.9rem; display:none; }
   #modal { position:fixed; inset:0; background:rgba(0,0,0,.45); display:none; align-items:flex-start; justify-content:center; z-index:20; padding:30px 10px; overflow:auto; }
   #modal .boite { background:var(--creme); border-radius:14px; padding:16px; width:min(960px, 100%); }
@@ -83,6 +94,7 @@
   <div class="apps" id="apps"></div>
   <span id="dossier"></span>
   <button type="button" id="choisir">📁 Choisir le dossier MNEMEDUCATION</button>
+  <label id="refs-appli" title="Dans ce navigateur, les applications montrent la réf. de chaque question, à côté de « Question 3 / 10 » : tu la tapes ici pour retrouver la question"><input type="checkbox" id="refs" /> Montrer les réf. dans les applis</label>
 </header>
 <div id="bandeau"></div>
 <main>
@@ -117,7 +129,7 @@
 <iframe id="coulisse" title="Application ouverte en coulisse" aria-hidden="true"></iframe>
 <script>
 'use strict';
-const VERSION_ATELIER = 'v9';
+const VERSION_ATELIER = 'v10';
 const APPS = [
   { id: 'gram', nom: 'MNEMOGRAM' }, { id: 'ortho', nom: 'MNEMORTHO' }, { id: 'textes', nom: 'MNEMOTEXTES' },
   { id: 'maths', nom: 'MNEMOMATHS' }, { id: 'sciences', nom: 'MNEMOSCIENCES' }, { id: 'histogeo', nom: 'MNEMOHISTOGEO' },
@@ -130,6 +142,12 @@ const egal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const rangNiveau = (n) => { const i = ['CE1', 'CM1', '6e', '4e'].findIndex((k) => String(n).startsWith(k)); return i < 0 ? 9 : i; };
 const ordreSeries = (a, b) => rangNiveau(a) - rangNiveau(b) || a.localeCompare(b, 'fr', { numeric: true });
 $('version').textContent = VERSION_ATELIER;
+/* v10 : la réf. de chaque question, montrée aussi dans les applications (dans ce navigateur) quand la case est cochée */
+try { $('refs').checked = localStorage.getItem('mnemo-refs') === '1'; } catch (e) {}
+$('refs').addEventListener('change', () => { try { localStorage.setItem('mnemo-refs', $('refs').checked ? '1' : '0'); } catch (e) {} });
+const refDe = (cle) => String(cle || '').replace(/^q/, '');
+/* v10 : comparer des textes sans les accents, la ponctuation ni les majuscules */
+const plat = (t) => net(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/g, 'oe').replace(/[^a-z0-9]+/g, ' ').trim();
 
 /* ------------------------------------------------------------
    LE DOSSIER MNEMEDUCATION (choisi une fois, gardé dans le navigateur, comme l'atelier de Mnemart)
@@ -195,6 +213,7 @@ async function ouvreApp(a) {
   inv.parCle = new Map(inv.questions.map((q) => [q.cle, q]));
   inv.parConteneur = new Map(inv.conteneurs.map((c) => [c.id, c]));
   await chargeCorrections();
+  await chargeVues();
   $('serie').innerHTML = '<option value="">Toutes les séries</option>' + inv.conteneurs.slice().sort((x, y) => ordreSeries(x.nom, y.nom))
     .map((c) => `<option value="${esc(c.id)}">${esc(c.nom)} (${c.n})</option>`).join('');
   if (a.id === 'gram') bandeau('MNEMOGRAM : les textes des exercices se corrigent toujours avec ton atelier de textes (les fichiers Word). Ici, on trouve seulement les questions des diaporamas.');
@@ -208,6 +227,64 @@ async function chargeCorrections() {
   corr = { ...videCorrections(), ...(c || {}) };
   if (!racine) bandeau('Pour enregistrer tes changements, choisis d\'abord ton dossier <b>MNEMEDUCATION</b> (bouton en haut à droite). On ne le fait qu\'une fois.');
   if (inv) dessineListe();
+}
+
+/* ------------------------------------------------------------
+   v10 (21 déc. 2026, retour de Stéphane : « l'atelier me trompe un peu »)
+   CE QUE L'ÉLÈVE VOIT VRAIMENT. Beaucoup d'images ne sont pas dans la question elle-même : cartes et frises dessinées par
+   le programme, photos choisies d'après les mots de la question, images des diaporamas reprises dans les quiz…
+   J'ai fait jouer toutes les applications, toutes les séries, et noté chaque question telle qu'elle s'affiche, avec ses
+   images (dans la question, et avec la correction). Cette liste (vues/<appli>.json, et les vignettes des cartes) est
+   rattachée ici à chaque question : on voit ce qui est déjà montré avant d'ajouter une image.
+   Elle sert aussi à la recherche : un mot présent dans une légende d'image, ou dans une question fabriquée par le
+   programme (qu'on ne peut pas corriger ici), est retrouvé.
+   ------------------------------------------------------------ */
+let VUES = [], vuesParCle = new Map(), vuesLibres = [], DESSINS = {};
+async function chargeVues() {
+  VUES = []; vuesParCle = new Map(); vuesLibres = [];
+  try { const r = await fetch(`vues/${app.id}.json`, { cache: 'no-cache' }); if (r.ok) VUES = await r.json(); } catch (e) {}
+  DESSINS = {};
+  fetch(`vues/${app.id}-dessins.json`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).then((d) => { DESSINS = d || {}; document.querySelectorAll('img[data-dessin]').forEach((i) => { if (DESSINS[i.dataset.dessin]) i.src = DESSINS[i.dataset.dessin]; }); }).catch(() => {});   /* les vignettes des cartes et frises, en un seul fichier */
+  const fw = $('coulisse').contentWindow;
+  const sansInv = (t) => { try { return fw.sansInversionQuestion ? fw.sansInversionQuestion(String(t || '')) : t; } catch (e) { return t; } };
+  const parRep = new Map();
+  inv.questions.forEach((q) => {
+    if (q.forme === 'texte') return;
+    const a = actuelle(q);
+    q.pTextes = [...new Set([q.orig.q, sansInv(q.orig.q), a.q, sansInv(a.q)].map(plat).filter((t) => t.length >= 8))];
+    [q.orig.r, a.r].forEach((r) => { const k = plat(r); if (!parRep.has(k)) parRep.set(k, []); if (!parRep.get(k).includes(q)) parRep.get(k).push(q); });
+  });
+  VUES.forEach((v) => {
+    const t = ` ${plat(v.q)} `;
+    let best = null, lg = 0;
+    (parRep.get(plat(v.r)) || []).forEach((q) => q.pTextes.forEach((p) => { if (p.length > lg && t.includes(` ${p} `)) { best = q; lg = p.length; } }));
+    if (best) { if (!vuesParCle.has(best.cle)) vuesParCle.set(best.cle, []); vuesParCle.get(best.cle).push(v); } else vuesLibres.push(v);
+  });
+}
+const vuesDe = (x) => (x.type === 'q' ? vuesParCle.get(x.q.cle) || [] : x.type === 'v' ? [x.vue] : []);
+const imagesAppli = (x) => vuesDe(x).some((v) => v.iq.length || v.ic.length);
+function vignette([f, leg]) {
+  let src;
+  if (/^svg:/.test(f)) src = DESSINS[f.slice(4)] || '';
+  else if (/^https?:/.test(f)) src = f;
+  else if (/^images\//.test(f)) src = `../${app.id}/${f}`;
+  else src = `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(String(f).replace(/ /g, '_'))}?width=300`;
+  const nom = /^svg:/.test(f) ? 'dessin du programme (carte, frise, schéma)' : leg || f;
+  return `<figure><img src="${esc(src)}" alt="" loading="lazy" ${/^svg:/.test(f) ? `data-dessin="${esc(f.slice(4))}"` : 'onerror="this.style.display=\'none\'"'} /><span>${esc(net(nom)).slice(0, 90)}</span></figure>`;
+}
+function blocVues(L, libre) {
+  if (!L.length) return `<div class="vues"><h3>Ce que l'élève voit aujourd'hui</h3><p style="font-size:.82rem;margin:0;color:#6f675d">Je n'ai pas vu cette question en faisant jouer l'application (elle est peut-être rare, ou réservée à un niveau). Rien d'autre n'est affiché que ce qui est ci-dessus.</p></div>`;
+  let h = `<div class="vues"><h3>Ce que l'élève voit aujourd'hui dans l'application</h3>`;
+  if (!libre) h += '<p style="font-size:.78rem;margin:0 0 6px;color:#6f675d">Ce sont les images que le programme montre déjà (cartes, frises, photos, images des diaporamas). Une image que tu poses ci-dessus s\'y ajoute ; si c\'est la même, l\'application n\'en montre qu\'une.</p>';
+  L.slice(0, 6).forEach((v) => {
+    h += `<div class="vue"><div class="ou">${esc(v.s.slice(0, 3).join(' ; '))}${v.s.length > 3 ? '…' : ''}</div><div><b>Au tableau :</b> ${esc(v.q)}<br><b>Réponse :</b> ${esc(v.r)}</div>`;
+    if (v.iq.length) h += `<div class="ou">Dans la question :</div><div class="vign">${v.iq.map(vignette).join('')}</div>`;
+    if (v.ic.length) h += `<div class="ou">Avec la correction :</div><div class="vign">${v.ic.map(vignette).join('')}</div>`;
+    if (!v.iq.length && !v.ic.length) h += '<div class="ou">Aucune image.</div>';
+    h += '</div>';
+  });
+  if (L.length > 6) h += `<p class="ou">… et ${L.length - 6} autres présentations de la même question.</p>`;
+  return h + '</div>';
 }
 
 /* ce que l'élève verra : la question d'origine, plus les corrections */
@@ -224,30 +301,43 @@ function elements() {
   /* les questions de l'application, et celles ajoutées dans l'atelier */
   const L = inv.questions.map((q) => ({ type: 'q', q, v: actuelle(q), conteneur: q.conteneur }));
   corr.ajouts.forEach((a) => L.push({ type: 'a', a, v: a, conteneur: JSON.stringify(a.conteneur) }));
+  /* v10 : les questions fabriquées par le programme (on ne les corrige pas ici, mais on les retrouve) */
+  vuesLibres.forEach((vue) => L.push({ type: 'v', vue, v: { q: vue.q, r: vue.r, e: vue.e }, conteneur: '' }));
   return L;
 }
 function dessineListe() {
   if (!inv || !corr) return;
-  const mot = net($('cherche').value).toLowerCase(), serie = $('serie').value, filtre = $('filtre').value;
+  const mot = net($('cherche').value).toLowerCase(), serie = $('serie').value, filtre = $('filtre').value, motP = plat(mot);
   const L = elements().filter((x) => {
+    if (x.type === 'v' && !mot) return false;   /* les questions fabriquées n'apparaissent qu'en cherchant un mot */
     if (serie && x.conteneur !== serie) return false;
     const mod = x.type === 'q' && estModifiee(x.q), sup = x.type === 'q' && estSupprimee(x.q);
     if (filtre === 'mod' && !mod) return false;
     if (filtre === 'add' && x.type !== 'a') return false;
     if (filtre === 'sup' && !sup) return false;
-    if (filtre === 'img' && !aImage(x.v)) return false;
-    if (filtre === 'sansimg' && aImage(x.v)) return false;
-    if (mot) { const t = [x.v.q, x.v.r, ...(x.v.f || []), x.v.e, x.v.titre, x.v.leg, x.v.doc && x.v.doc[1]].map(net).join(' ').toLowerCase(); if (!t.includes(mot)) return false; }
+    if (filtre === 'img' && !aImage(x.v) && !imagesAppli(x)) return false;
+    if (filtre === 'sansimg' && (aImage(x.v) || imagesAppli(x))) return false;
+    if (mot) {
+      /* v10 : sans tenir compte des accents ; dans le texte, les réponses, l'explication, les légendes et les noms des
+         images, le nom de la série, la réf., et tout ce que l'élève voit à l'écran pour cette question */
+      const docs = [x.v.doc, ...(x.v.docs || [])].filter(Boolean).flat();
+      const vues = vuesDe(x).flatMap((v) => [v.q, v.e, ...v.s, ...v.iq.flat(), ...v.ic.flat()]);
+      const t = ` ${plat([x.v.q, x.v.r, ...(x.v.f || []), x.v.e, x.v.titre, x.v.leg, x.v.img, ...docs, (inv.parConteneur.get(x.conteneur) || {}).nom, ...vues].join(' '))} `;
+      const ref = x.type === 'q' ? refDe(x.q.cle) : '';
+      if (!t.includes(` ${motP} `) && !(motP.length >= 5 && t.includes(motP)) && !(ref && ref.startsWith(mot.replace(/^r[ée]f\.?\s*/i, '').trim()))) return false;
+    }
     return true;
   });
   $('compte').textContent = `${L.length} question${L.length > 1 ? 's' : ''}${L.length > 300 ? ' (les 300 premières sont affichées : précise ta recherche)' : ''}`;
   $('liste').innerHTML = L.slice(0, 300).map((x, i) => {
     const t = x.v.forme === 'texte' || x.q?.forme === 'texte' ? `🖼 Image du texte : ${net(x.v.titre)}` : net(x.v.q).slice(0, 110);
     const badges = (x.type === 'a' ? '<span class="badge b-add">ajoutée</span>' : '') + (x.type === 'q' && estModifiee(x.q) ? '<span class="badge b-mod">modifiée</span>' : '')
-      + (x.type === 'q' && estSupprimee(x.q) ? '<span class="badge b-sup">supprimée</span>' : '') + (aImage(x.v) ? '<span class="badge b-img">image</span>' : '');
-    const id = x.type === 'q' ? x.q.cle : x.a.id;
-    const nomSerie = (inv.parConteneur.get(x.conteneur) || {}).nom || '';
-    return `<div class="ligne${choisie && choisie.id === id ? ' on' : ''}" data-i="${i}"><span class="serie">${esc(nomSerie)}</span>${esc(t) || '<em>(sans énoncé)</em>'}${badges}</div>`;
+      + (x.type === 'q' && estSupprimee(x.q) ? '<span class="badge b-sup">supprimée</span>' : '') + (aImage(x.v) ? '<span class="badge b-img">image</span>' : '')
+      + (!aImage(x.v) && imagesAppli(x) ? '<span class="badge b-prog" title="L\'application montre déjà une image (carte, frise, photo…)">image de l\'appli</span>' : '')
+      + (x.type === 'v' ? '<span class="badge b-fab" title="Question fabriquée par le programme : on ne la change pas ici">fabriquée</span>' : '');
+    const id = x.type === 'q' ? x.q.cle : x.type === 'a' ? x.a.id : `v${i}`;
+    const nomSerie = x.type === 'v' ? x.vue.s.slice(0, 2).join(' ; ') : (inv.parConteneur.get(x.conteneur) || {}).nom || '';
+    return `<div class="ligne${choisie && choisie.id === id ? ' on' : ''}" data-i="${i}"><span class="serie">${esc(nomSerie)}${x.type === 'q' ? `<span class="ref">réf. ${esc(refDe(x.q.cle))}</span>` : ''}</span>${esc(t) || '<em>(sans énoncé)</em>'}${badges}</div>`;
   }).join('') || '<p class="vide">Aucune question ne correspond.</p>';
   $('liste').querySelectorAll('.ligne').forEach((d) => d.addEventListener('click', () => { const x = L[Number(d.dataset.i)]; ouvre(x); $('liste').querySelectorAll('.ligne').forEach((e) => e.classList.toggle('on', e === d)); }));
 }
@@ -256,6 +346,11 @@ function dessineListe() {
    L'ÉDITEUR D'UNE QUESTION
    ------------------------------------------------------------ */
 function ouvre(x) {
+  if (x.type === 'v') {
+    choisie = null;
+    $('droite').innerHTML = `<h2>Question fabriquée par le programme</h2><p style="font-size:.86rem">Celle-ci n'est pas écrite telle quelle dans une liste : le programme la fabrique (cartes, frises, calculs, mots tirés au hasard…). On ne peut donc pas la changer dans l'atelier. Si elle ne va pas, dis-le moi en recopiant ce qui est écrit au tableau.</p>${blocVues([x.vue], true)}`;
+    return;
+  }
   choisie = x.type === 'q' ? { type: 'q', id: x.q.cle, q: x.q } : { type: 'a', id: x.a.id, a: x.a };
   dessineEditeur();
 }
@@ -269,7 +364,7 @@ function dessineEditeur() {
   const ch = (k) => (o && !egal(v[k], o[k]) ? ' change' : '');
   const imagesPossibles = (f === 'objet' && inv.images) || f === 'texte';
   const nombre = (o && typeof o.r === 'number') || (choisie.type === 'a' && choisie.a.nombre);
-  let h = `<h2>${choisie.type === 'a' ? 'Question ajoutée' : f === 'texte' ? 'Image d\'un texte' : 'Question'}${sup ? ' <span class="badge b-sup">supprimée</span>' : ''}</h2><div class="serie-nom">Série : ${esc(cont.nom)}</div>`;
+  let h = `<h2>${choisie.type === 'a' ? 'Question ajoutée' : f === 'texte' ? 'Image d\'un texte' : 'Question'}${sup ? ' <span class="badge b-sup">supprimée</span>' : ''}${choisie.type === 'q' ? `<span class="ref">réf. ${esc(refDe(choisie.q.cle))}</span>` : ''}</h2><div class="serie-nom">Série : ${esc(cont.nom)}</div>`;
   if (f === 'texte') {
     h += `<p><strong>${esc(v.titre)}</strong></p>`;
   } else {
@@ -310,6 +405,7 @@ function dessineEditeur() {
   } else if (f === 'tuple') {
     h += '<p style="font-size:.82rem;color:#6f675d;margin-top:12px">Ces questions-là (questions sur un texte) n\'ont pas d\'image à elles : l\'image est celle du texte, que l\'on change dans « Image du texte ». On peut les corriger ou les supprimer ; pour en ajouter une, demande-le-moi.</p>';
   }
+  if (choisie.type === 'q' && f !== 'texte') h += blocVues(vuesParCle.get(choisie.q.cle) || [], false);
   h += `<div class="rangee" style="margin-top:16px">`;
   if (choisie.type === 'q') {
     if (corr.modifs[choisie.q.cle] && !sup) h += '<button type="button" id="b-orig">↺ Revenir à l\'original</button>';

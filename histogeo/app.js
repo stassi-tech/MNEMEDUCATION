@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v35';
+const APP_VERSION = 'v36';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -941,6 +941,46 @@ function siecleDe(an) {
   return `${romain(n)}${n === 1 ? 'er' : 'e'} siècle${an < 0 ? ' av. J.-C.' : ''}`;
 }
 const dateDe = (R) => R[2] || fmtAn(R[0]);
+/* 21 déc. 2026 (Stéphane) : au tableau, des phrases rédigées, pas des formules (« La fin de la guerre : en quelle année ? »).
+   Un repère est soit un groupe nominal (« la fin de la guerre en Europe »), soit une phrase (« Hugues Capet est élu roi »).
+   dateEn : « en 1492 », « le 8 mai 1945 », « au XIIIe siècle av. J.-C. », « vers 3000 av. J.-C. », « dans les années 1881 à 1882 » ;
+   dateDu : la même date après « date » (« date du 8 mai 1945 », « date de 1492 »). Jamais de tiret entre deux années (la voix le lit mal). */
+const VERBE_REPERE = /\b(est|sont|devient|deviennent|arrive|vit|vivent|apparaissent|commence|commencent|gagne|délivre|lance|gouverne|marchent|s'installe|devenu)\b/;
+const repereNominal = (lib) => /^(le|la|les|l'|l’|un|une|des|«)/i.test(String(lib).trim()) && !VERBE_REPERE.test(lib);
+const repereDit = (R) => String(R[1]).replace(/^« /, '« ');
+function dateEn(d) {
+  d = String(d);
+  const p = /^(\d+)-(\d+)(.*)$/.exec(d);
+  if (p) return `dans les années ${p[1]} à ${p[2]}${p[3]}`;
+  if (/^(vers|il y a|entre|dans)/i.test(d)) return d;
+  if (/siècle|millénaire/.test(d)) return `au ${d}`;
+  if (/^\d{1,2}(er)? [a-zéû]+ /.test(d)) return `le ${d}`;
+  return `en ${d}`;
+}
+function dateDu(d) {
+  d = String(d);
+  const p = /^(\d+)-(\d+)(.*)$/.exec(d);
+  if (p) return `des années ${p[1]} à ${p[2]}${p[3]}`;
+  if (/^vers /i.test(d)) return `d'environ ${d.slice(5)}`;
+  if (/^il y a /i.test(d)) return `d'${d}`;
+  if (/siècle|millénaire/.test(d)) return `du ${d}`;
+  if (/^\d{1,2}(er)? [a-zéû]+ /.test(d)) return `du ${d}`;
+  return /^[aeiouéèêâîôûh]/i.test(d) ? `d'${d}` : `de ${d}`;
+}
+/* la question (« De quand date la prise de la Bastille ? », « Quand est-ce que Jeanne d'Arc délivre Orléans ? ») et la phrase de la correction */
+const pluriel = (lib) => /^les /i.test(lib) || / et (le|la|les|l'|l’) /.test(lib);
+function questionDate(R) {
+  const lib = R[1];
+  if (repereNominal(lib)) return `De quand ${pluriel(lib) ? 'datent' : 'date'} ${lib} ?`;
+  return `Quand est-ce ${/^[aeiouéèêâîôûœöh]/i.test(lib) ? 'qu\'' : 'que '}${lib} ?`;
+}
+function phraseDate(R, fort = true) {
+  const lib = R[1], d = fort ? `<strong>${dateDe(R)}</strong>` : dateDe(R);
+  const fortDe = (t) => (fort ? t.replace(dateDe(R), `<strong>${dateDe(R)}</strong>`) : t);
+  const fin = (t) => (/\.$/.test(t) ? t : `${t}.`), v = lib.includes(',') ? ',' : '';
+  if (repereNominal(lib)) return fin(`${majuscule(lib)}${v} ${pluriel(lib) ? 'datent' : 'date'} ${fortDe(dateDu(dateDe(R)))}`);
+  return fin(`${majuscule(lib)}${v} ${fortDe(dateEn(dateDe(R)))}`);
+}
 function genFrise(REP, o = {}) {
   const types = ['date', 'ordre', ...(o.periodes ? ['periode', 'periode'] : []), ...(o.siecles ? ['siecle', 'siecle'] : [])];
   let recents = [];
@@ -954,15 +994,16 @@ function genFrise(REP, o = {}) {
     const lib = R[1], Lib = majuscule(lib);
     if (t === 'periode') {
       const P = periodeDe(R[0]);
-      return { enonce: `<strong>${Lib}</strong> (${dateDe(R)}) : dans quelle période de l'histoire cela se passe-t-il ?`, figure: figFrise({ an: R[0], sansNoms: false, cache: true }), notion: 'Les grandes périodes',
-        court: `Période : ${lib}`, explication: `${Lib} : <strong>${dateDe(R)}</strong>, c'est pendant <strong>${P.nom}</strong> (${P.de < -3000 ? 'jusqu\'à 3000 av. J.-C.' : `de ${fmtAn(P.de)} à ${P.a > 2000 ? 'aujourd\'hui' : fmtAn(P.a)}`}).`,
+      /* 21 déc. 2026 (Stéphane) : la frise donnait la réponse ; elle n'apparaît plus qu'avec la correction */
+      return { enonce: `${repereNominal(lib) ? `<strong>${Lib}</strong> ${pluriel(lib) ? 'datent' : 'date'} ${dateDu(dateDe(R))}` : `<strong>${Lib}</strong> ${dateEn(dateDe(R))}`}. Dans quelle période de l'histoire est-ce que cela se passe ?`.replace(/\.\. /, '. '), carteLieu: figFrise({ an: R[0], sansNoms: false, cache: true }), notion: 'Les grandes périodes',
+        court: `Période : ${lib}`, explication: `${phraseDate(R, false).replace(/\.$/, '')} : c'est pendant <strong>${P.nom}</strong> (${P.de < -3000 ? 'jusqu\'à 3000 av. J.-C.' : `de ${fmtAn(P.de)} à ${P.a > 2000 ? 'aujourd\'hui' : fmtAn(P.a)}`}).`,
         choix: shuffle(PERIODES.map((x) => ({ v: majuscule(x.nom), html: majuscule(x.nom) }))), bonne: majuscule(P.nom), rep: majuscule(P.nom) };
     }
     if (t === 'siecle') {
       const s = siecleDe(R[0]), n = Math.ceil(Math.abs(R[0]) / 100);
       const voisins = shuffle([n - 1, n + 1, n + 2, n - 2].filter((k) => k >= 1)).slice(0, 3).map((k) => siecleDe(R[0] < 0 ? -k * 100 : k * 100));
-      return { enonce: `<strong>${Lib}</strong> (${dateDe(R)}) : en quel siècle ?`, figure: figFrise({ an: R[0], etiquette: dateDe(R) }), notion: 'Les siècles', court: `Siècle : ${lib}`,
-        explication: `${dateDe(R)}, c'est le <strong>${s}</strong>. ${R[0] > 0 ? (R[0] % 100 === 0 ? `Attention : une année ronde comme ${R[0]} est la <strong>dernière</strong> année de son siècle.` : `Pour trouver le siècle, on ajoute 1 au nombre des centaines : ${R[0]} → ${Math.floor(R[0] / 100)} + 1 = ${n}.`) : ''}`,
+      return { enonce: `${repereNominal(lib) ? `<strong>${Lib}</strong> ${pluriel(lib) ? 'datent' : 'date'} ${dateDu(dateDe(R))}` : `<strong>${Lib}</strong> ${dateEn(dateDe(R))}`}. En quel siècle est-ce que cela se passe ?`.replace(/\.\. /, '. '), carteLieu: figFrise({ an: R[0], etiquette: dateDe(R) }), notion: 'Les siècles', court: `Siècle : ${lib}`,
+        explication: `${phraseDate(R, false).replace(/\.$/, '')} : c'est le <strong>${s}</strong>. ${R[0] > 0 ? (R[0] % 100 === 0 ? `Attention : une année ronde comme ${R[0]} est la <strong>dernière</strong> année de son siècle.` : `Pour trouver le siècle, on ajoute 1 au nombre des centaines : ${R[0]} → ${Math.floor(R[0] / 100)} + 1 = ${n}.`) : ''}`,
         choix: shuffle([s, ...voisins]).map((v) => ({ v, html: v })), bonne: s, rep: s };
     }
     if (t === 'ordre') {
@@ -970,16 +1011,16 @@ function genFrise(REP, o = {}) {
       const plusVieux = trois.reduce((a, b) => (a[0] <= b[0] ? a : b));
       const recentQ = Math.random() < 0.5;
       const bon = recentQ ? trois.reduce((a, b) => (a[0] >= b[0] ? a : b)) : plusVieux;
-      return { enonce: `Lequel de ces trois événements s'est passé ${recentQ ? 'le plus récemment' : 'en premier, le plus anciennement'} ?`, figure: figFrise({ marques: trois.map((x, i) => [x[0], String.fromCharCode(65 + i)]) }), notion: 'Ordonner les événements',
+      return { enonce: `Lequel de ces trois événements s'est passé ${recentQ ? 'le plus récemment' : 'en premier, le plus anciennement'} ?`, carteLieu: figFrise({ marques: trois.map((x, i) => [x[0], String.fromCharCode(65 + i)]) }), notion: 'Ordonner les événements',
         court: `Le plus ${recentQ ? 'récent' : 'ancien'} : ${trois.map((x) => x[1]).join(' / ')}`,
-        explication: trois.slice().sort((a, b) => a[0] - b[0]).map((x) => `${majuscule(x[1])} : <strong>${dateDe(x)}</strong>`).join(' ; ') + '.',
+        explication: trois.slice().sort((a, b) => a[0] - b[0]).map((x) => phraseDate(x)).join(' '),
         choix: shuffle(trois.map((x) => ({ v: majuscule(x[1]), html: majuscule(x[1]) }))), bonne: majuscule(bon[1]), rep: majuscule(bon[1]) };
     }
     /* des leurres du même genre : un siècle contre des siècles, une année contre des années */
     const genre = (x) => /siècle|millénaire/.test(dateDe(x)), memes = REP.filter((x) => dateDe(x) !== dateDe(R) && genre(x) === genre(R));
     const autres = [...shuffle(memes), ...shuffle(REP.filter((x) => dateDe(x) !== dateDe(R) && !memes.includes(x)))].slice(0, 3).map(dateDe);
-    return { enonce: `Quelle est la date ? <strong>${Lib}</strong>.`, figure: figFrise({ an: R[0], etiquette: '?' }), notion: 'Les dates à connaître', court: `Date : ${lib}`,
-      explication: `${Lib} : <strong>${dateDe(R)}</strong>.`, choix: shuffle([dateDe(R), ...autres]).map((v) => ({ v, html: v })), bonne: dateDe(R), rep: dateDe(R) };
+    return { enonce: questionDate(R).replace(lib, `<strong>${lib}</strong>`), carteLieu: figFrise({ an: R[0], etiquette: dateDe(R) }), notion: 'Les dates à connaître', court: `Date : ${lib}`,
+      explication: phraseDate(R), choix: shuffle([dateDe(R), ...autres]).map((v) => ({ v, html: v })), bonne: dateDe(R), rep: dateDe(R) };
   };
 }
 /* ============================================================
@@ -1139,7 +1180,7 @@ const CE_ROYAUME = [
   { q: 'Jeanne d\'Arc meurt brûlée à Rouen en…', r: '1431', f: ['1066', '1789'], e: 'Elle avait aidé Charles VII pendant la guerre de Cent Ans.' },   /* v24 */
 ];
 const CE_REPERES = [
-  [-3000000, 'les premiers humains', 'il y a 3 millions d\'années'], [-10000, 'la naissance de l\'agriculture', 'vers 10 000 av. J.-C.'], [-3200, 'Ötzi vit dans les Alpes', 'vers 3200 av. J.-C.'],
+  [-3000000, 'les premiers humains apparaissent', 'il y a 3 millions d\'années'], [-10000, 'la naissance de l\'agriculture', 'vers 10 000 av. J.-C.'], [-3200, 'Ötzi vit dans les Alpes', 'vers 3200 av. J.-C.'],
   [-3000, 'l\'invention de l\'écriture', 'vers 3000 av. J.-C.'], [-52, 'Vercingétorix est vaincu à Alésia'], [-27, 'Auguste devient le premier empereur romain'], [476, 'la fin de l\'Empire romain d\'Occident'],
   [987, 'Hugues Capet est élu roi de France'], [1214, 'Philippe Auguste gagne la bataille de Bouvines'], [1429, 'Jeanne d\'Arc délivre Orléans'], [1492, 'Christophe Colomb arrive en Amérique'],
   [1789, 'la Révolution française commence'], [1969, 'les premiers hommes marchent sur la Lune'],
@@ -1679,11 +1720,11 @@ const H65_EUROPE16 = [
   { q: 'Le concile de Trente, réuni de 1545 à 1563…', r: 'réforme l\'Église catholique face aux protestants', f: ['crée l\'Église protestante', 'sépare l\'Église d\'Orient'], e: 'C\'est la <strong>Réforme catholique</strong>.' },   /* v24 */
 ];
 const H65_REPERES = [
-  [-400000, 'la maîtrise du feu', 'vers 400 000 av. J.-C.'], [-300000, 'les plus anciens Homo sapiens connus (Maroc)', 'vers 300 000 av. J.-C.'], [-10000, 'le début du Néolithique au Proche-Orient', 'vers 10 000 av. J.-C.'],
+  [-400000, 'la maîtrise du feu', 'vers 400 000 av. J.-C.'], [-300000, 'les plus anciens Homo sapiens connus vivent au Maroc', 'vers 300 000 av. J.-C.'], [-10000, 'le début du Néolithique au Proche-Orient', 'vers 10 000 av. J.-C.'],
   [-4000, 'l\'apparition de la roue', 'vers 4000 av. J.-C.'], [-3000, 'l\'écriture cunéiforme en Mésopotamie', 'vers 3000 av. J.-C.'], [-1250, 'le règne de Ramsès II', 'XIIIe siècle av. J.-C.'],
-  [-750, 'les poèmes d\'Homère', 'VIIIe siècle av. J.-C.'], [-600, 'la fondation de Massalia', 'vers 600 av. J.-C.'], [-450, 'Athènes au temps de Périclès', 'Ve siècle av. J.-C.'],
+  [-750, 'les poèmes d\'Homère', 'VIIIe siècle av. J.-C.'], [-600, 'la fondation de Massalia', 'vers 600 av. J.-C.'], [-450, 'Périclès gouverne Athènes', 'Ve siècle av. J.-C.'],
   [-330, 'les conquêtes d\'Alexandre le Grand', '336-323 av. J.-C.'], [-52, 'le siège d\'Alésia'], [476, 'la fin de l\'Empire romain d\'Occident'], [622, 'l\'Hégire'], [800, 'le couronnement de Charlemagne'],
-  [1095, 'l\'appel à la première croisade'], [1258, 'la prise de Bagdad par les Mongols'], [1453, 'la prise de Constantinople par les Ottomans'], [1492, 'Christophe Colomb en Amérique'],
+  [1095, 'l\'appel à la première croisade'], [1258, 'la prise de Bagdad par les Mongols'], [1453, 'la prise de Constantinople par les Ottomans'], [1492, 'Christophe Colomb arrive en Amérique'],
   [1517, 'Luther lance la Réforme'], [1572, 'le massacre de la Saint-Barthélemy'], [1598, 'l\'édit de Nantes'], [1661, 'Louis XIV gouverne seul'],
 ];
 GEN['65-prehist'] = genBanque(H65_PREHIST, 'Du Paléolithique au Néolithique');
@@ -1953,12 +1994,12 @@ const H43_REPUBLIQUE = [
 ];
 const H43_REPERES = [
   [1751, 'le premier volume de l\'Encyclopédie'], [1776, 'la déclaration d\'indépendance des États-Unis'], [1789, 'la Révolution française'], [1792, 'la proclamation de la Ire République'],
-  [1799, 'le coup d\'État de Bonaparte'], [1804, 'Napoléon empereur'], [1815, 'la bataille de Waterloo'], [1830, 'les Trois Glorieuses'], [1848, 'le suffrage universel masculin et l\'abolition de l\'esclavage'],
+  [1799, 'le coup d\'État de Bonaparte'], [1804, 'Napoléon devient empereur'], [1815, 'la bataille de Waterloo'], [1830, 'les Trois Glorieuses'], [1848, 'le suffrage universel masculin et l\'abolition de l\'esclavage'],
   [1870, 'la proclamation de la IIIe République'], [1871, 'la Commune de Paris'], [1885, 'la conférence de Berlin', '1884-1885'], [1898, '« J\'accuse… ! » de Zola'], [1905, 'la loi de séparation des Églises et de l\'État'],
   [1914, 'le début de la Première Guerre mondiale'], [1916, 'la bataille de Verdun'], [1917, 'la révolution bolchevique en Russie'], [1918, 'l\'armistice', '11 novembre 1918'], [1929, 'le krach de Wall Street'],
   [1933, 'Hitler devient chancelier'], [1936, 'le Front populaire'], [1939, 'le début de la Seconde Guerre mondiale'], [1940, 'l\'appel du 18 juin', '18 juin 1940'], [1944, 'le débarquement en Normandie', '6 juin 1944'],
   [1945, 'la capitulation de l\'Allemagne', '8 mai 1945'], [1947, 'l\'indépendance de l\'Inde'], [1957, 'le traité de Rome'], [1958, 'la naissance de la Ve République'], [1961, 'la construction du mur de Berlin'],
-  [1962, 'l\'indépendance de l\'Algérie'], [1981, 'l\'alternance : Mitterrand président'], [1989, 'la chute du mur de Berlin'], [1991, 'la disparition de l\'URSS'], [1992, 'le traité de Maastricht'], [2001, 'les attentats du 11 septembre'],
+  [1962, 'l\'indépendance de l\'Algérie'], [1981, 'la gauche arrive au pouvoir avec François Mitterrand'], [1989, 'la chute du mur de Berlin'], [1991, 'la disparition de l\'URSS'], [1992, 'le traité de Maastricht'], [2001, 'les attentats du 11 septembre'],
 ];
 GEN['43-xviii'] = genBanque(H43_XVIII, 'Le XVIIIe siècle');
 GEN['43-xix'] = genBanque(H43_XIX, 'L\'Europe et le monde au XIXe siècle');
@@ -2240,7 +2281,7 @@ function quizDates(REP) {
   return REP.filter((R) => R[0] > -100000).map((R, i) => {
     /* trois mauvaises dates, prises parmi les repères voisins : toujours les mêmes */
     const voisins = [REP[i - 1], REP[i + 1], REP[i + 2] || REP[i - 2], REP[i - 3]].filter((x) => x && dateDe(x) !== dateDe(R)).slice(0, 3).map(dateDe);
-    return { q: `${majuscule(R[1])} : en quelle année ?`, r: dateDe(R), f: voisins, e: `${majuscule(R[1])} : <strong>${dateDe(R)}</strong>.` };
+    return { q: questionDate(R), r: dateDe(R), f: voisins, e: phraseDate(R) };   /* 21 déc. 2026 : des phrases rédigées */
   });
 }
 const QUIZ = {
@@ -8371,7 +8412,7 @@ SAVANTS.push(...[
    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Claude_Monet_-_The_Saint-Lazare_Station_-_Google_Art_Project.jpg?width=1280",
    "leg": "La Gare Saint-Lazare, tableau de Claude Monet (1877), musée d'Orsay"
   },
-  "texte": "Tu viens d'étudier la vie dans une métropole. Chaque matin, des millions d'habitants vont travailler, souvent en train, en métro ou en RER. Le conducteur de train est seul dans sa cabine, mais il est responsable de centaines de voyageurs. Il surveille les signaux le long de la voie, respecte les vitesses et les horaires, et freine au bon endroit à chaque gare. Il connaît sa ligne par cœur : chaque courbe, chaque pente, chaque signal. Il travaille aussi la nuit, le week-end et les jours fériés, car les trains circulent tout le temps. Voici la gare Saint-Lazare à Paris, peinte par Claude Monet en 1877. Les locomotives à vapeur crachent leurs fumées sous la grande verrière. Aujourd'hui, c'est l'une des gares les plus fréquentées d'Europe. Le train reste l'un des transports qui polluent le moins par voyageur.",
+  "texte": "Tu viens d'étudier la vie dans une métropole. Chaque matin, des millions d'habitants vont travailler, souvent en train, en métro ou en RER. Le conducteur de train est seul dans sa cabine, mais il est responsable de centaines de voyageurs. Il surveille les signaux le long de la voie, respecte les vitesses et les horaires, et freine au bon endroit à chaque gare. Il connaît sa ligne par cœur : chaque courbe, chaque pente, chaque signal. Il travaille aussi la nuit, le week-end et les jours fériés, car les trains circulent tout le temps. Voici la gare Saint-Lazare à Paris, peinte par Claude Monet en 1877. À l'époque, les locomotives marchaient à la vapeur : on brûlait du charbon, et elles crachaient leurs fumées sous la grande verrière. Aujourd'hui, Saint-Lazare est l'une des gares les plus fréquentées d'Europe, et la plupart des trains roulent à l'électricité : ils ne rejettent plus de fumée le long des voies. C'est pour cela que le train est devenu l'un des transports qui polluent le moins par voyageur.",
   "questions": [
    {
     "q": "Que surveille le conducteur le long de la voie ?",
@@ -8398,7 +8439,7 @@ SAVANTS.push(...[
      "il est très lent",
      "il ne roule pas"
     ],
-    "e": "Il <strong>pollue peu par voyageur</strong>."
+    "e": "Il <strong>pollue peu par voyageur</strong> : la plupart des trains roulent aujourd'hui à l'électricité, et non plus à la vapeur."
    }
   ],
   "cours": [
@@ -11907,7 +11948,7 @@ function diapoEntreeParcours(sav) {
     });
     /* les questions « à retenir » rejoignent le quiz de cours de la partie */
     const cours = QUIZ[`${L[k].classes[0]}-${s.partie}`];
-    if (cours && s.cours) s.cours.forEach((i) => { if (s.questions[i]) cours.push(diapoAvecNom(s, s.questions[i])); });
+    if (cours && s.cours) s.cours.forEach((i) => { if (s.questions[i]) { cours.push(diapoAvecNom(s, s.questions[i])); (window.COURS_PRIS = window.COURS_PRIS || new Set()).add(s.questions[i]); } });   /* 21 déc. 2026 : pas en double dans le quiz de culture */
   });
 })();
 /* 13 déc. 2026 (Stéphane) : dans le quiz de culture (et le quiz de cours), les questions viennent de plusieurs films :
@@ -11919,7 +11960,12 @@ function diapoAvecNom(s, x) {
   if (!x || !mots.length || mots.some((m) => plat(x.q).includes(m))) return x;
   const petit = /^(?:Qu['’]|L['’]|D['’]|(?:Dans|Quel|Quelle|Quels|Quelles|Qui|Que|Quoi|Où|Comment|Pourquoi|Combien|À|Au|Aux|En|De|Du|Des|Le|La|Les|Un|Une|Pour|Avec|Sur|Par|Lequel|Laquelle|Lesquels|Lesquelles|Selon|Après|Avant|Pendant|Chez|Contre|Il|Elle|Son|Sa|Ses|Ce|Cet|Cette|Ces|Est-ce|Parmi|Grâce|Quand|Lors|Lorsque|Si|On|Chaque|Tout|Toute|Tous|Toutes|Plus|Comme|Entre|Vers|Depuis)(?=[\s,'’]))/;
   const q = petit.test(x.q) ? x.q.charAt(0).toLowerCase() + x.q.slice(1) : x.q;
-  return { ...x, q: `${nom} : ${q}`, v: x.v ? `${nom} : ${x.v}` : x.v };
+  /* 21 déc. 2026 (Stéphane) : non plus une copie, mais une « vue » de la question du diaporama : une correction faite dans
+     l'atelier sur la question du diaporama se retrouve aussi dans les quiz de cours et de culture, et l'atelier ne
+     montre plus la même question trois fois. */
+  const avecNom = (t) => (!t || mots.some((m) => plat(t).includes(m)) ? t : `${nom} : ${petit.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t}`);
+  void q;
+  return new Proxy(x, { get(t, k) { if (k === 'q') return avecNom(t.q); if (k === 'v') return t.v ? avecNom(t.v) : t.v; if (k === '__copie') return true; return t[k]; } });
 }
 /* 3 déc. 2026 (idée de Stéphane) : le QUIZ DE CULTURE. Après le quiz de cours de chaque page (un niveau, un domaine),
    un quiz qui reprend les questions de tous les films de la page : les savants et leurs réalisations. Il vient en
@@ -11933,7 +11979,8 @@ function diapoAvecNom(s, x) {
     const prol = L.filter((e) => e.prolongement && e.quizCulture && QUIZ[e.quizCulture] && e.classes.includes(C.id));
     if (sav.length + prol.length < 2) return;
     const cle = `cult-${C.id}-${partie}`;
-    QUIZ[cle] = [...sav.flatMap((s) => s.questions.map((x) => diapoAvecNom(s, x))), ...prol.flatMap((e) => QUIZ[e.quizCulture].map((x) => diapoAvecNom({ nom: e.titre.split(' : ').pop() }, x)))];   /* 17 déc. 2026 : les prolongements aussi */
+    const pasCours = (x) => !(window.COURS_PRIS && window.COURS_PRIS.has(x));   /* 21 déc. 2026 (Stéphane) : une question déjà dans le quiz de cours ne revient pas dans le quiz de culture */
+    QUIZ[cle] = [...sav.flatMap((s) => s.questions.filter(pasCours).map((x) => diapoAvecNom(s, x))), ...prol.flatMap((e) => QUIZ[e.quizCulture].filter(pasCours).map((x) => diapoAvecNom({ nom: e.titre.split(' : ').pop() }, x)))];   /* 17 déc. 2026 : les prolongements aussi */
     NOTION_QUIZ[cle] = 'Culture : personnages, métiers, œuvres d\'art…';
     const n = Math.min(12, QUIZ[cle].length);
     const noms = [...sav.map((s) => s.nom.replace(/ \(.*\)$/, '')), ...prol.map((e) => e.titre.split(' : ')[0].toLowerCase())];

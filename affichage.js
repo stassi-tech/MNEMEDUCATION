@@ -399,7 +399,7 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
     try { window.showResults = g; (0, eval)('showResults = window.showResults'); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', brancheSuivant); else brancheSuivant();
-  window.MNEMO_AFFICHAGE = { version: 'v11', sorteDe };
+  window.MNEMO_AFFICHAGE = { version: 'v12', sorteDe };
 })();
 
 /* ============================================================
@@ -413,9 +413,15 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
    dans MNEMOTEXTES, seulement la question qui suit l'extrait, jamais l'extrait lui-même.
    ============================================================ */
 (function () {
-  if (/[?&]atelier=1/.test(location.search)) return;
+  const ATELIER_MODE = /[?&]atelier=1/.test(location.search);   /* v12 : dans l'atelier, la fonction sert aussi (retrouver une question reformulée) */
   const app = (location.pathname.match(/\/(gram|ortho|maths|sciences|histogeo|textes)\//) || [])[1];
   if (!app || app === 'gram') return;
+  /* sansInversion : remplace, dans les questions, l'inversion du pronom sujet (« Pourquoi les villes attirent-elles … ? »)
+     par la tournure « est-ce que » (« Pourquoi est-ce que les villes attirent … ? »), mieux lue par la voix de synthèse.
+     Ne touche jamais ce qui est entre guillemets « … » (phrases citées ou à étudier). */
+  /* sansInversion : remplace, dans les questions, l'inversion du pronom sujet (« Pourquoi les villes attirent-elles … ? »)
+     par la tournure « est-ce que » (« Pourquoi est-ce que les villes attirent … ? »), mieux lue par la voix de synthèse.
+     Ne touche jamais ce qui est entre guillemets « … » (phrases citées ou à étudier). */
   /* sansInversion : remplace, dans les questions, l'inversion du pronom sujet (« Pourquoi les villes attirent-elles … ? »)
      par la tournure « est-ce que » (« Pourquoi est-ce que les villes attirent … ? »), mieux lue par la voix de synthèse.
      Ne touche jamais ce qui est entre guillemets « … » (phrases citées ou à étudier). */
@@ -448,7 +454,7 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
     const QUEL = new Set(['quel', 'quelle', 'quels', 'quelles']);
     const LEQUEL = new Set(['lequel', 'laquelle', 'lesquels', 'lesquelles', 'auquel', 'auxquels', 'auxquelles', 'duquel']);
     const NPLIEN = new Set(['de', "d'", 'du', 'des', 'à', 'au', 'aux', 'en', 'et']);
-    const elide = (mot) => /^[aeiouyàâäéèêëîïôöûüœ]/i.test(mot);
+    const elide = (mot) => /^[aeiouyàâäéèêëîïôöûüœ]/i.test(mot) || /^H[aeiouéè]/.test(mot);   /* « est-ce qu'Henri IV » */
     const tok = (s) => (s.match(/[^\s'’]*['’]|[^\s]+/g) || []).map((t) => t.replace('’', "'"));
     const joint = (T) => T.reduce((a, t) => a + (a === '' || /'$/.test(a) ? '' : ' ') + t, '');
     const bas = (t) => t.toLowerCase();
@@ -491,7 +497,7 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
           if (w === 'combien') { if (T[j] && /^(de|d')$/i.test(T[j])) j += 2; else j = i + 1; }
           else if (LEQUEL.has(w)) j = i + 1;
           else j = i + 2;
-          while (j < T.length && !((DET.has(bas(T[j])) || /^[A-ZÀ-ÖØ-Þ]/.test(T[j])) && !NPLIEN.has(bas(T[j - 1])) && !NPLIEN.has(bas(T[j]))) && !(T[j] === 'de' && T[j + 1] === 'Gaulle')) j++;
+          while (j < T.length && !((DET.has(bas(T[j])) || /^[A-ZÀ-ÖØ-Þ]/.test(T[j]) || /^((celui|celle|ceux|celles)-(ci|là)|cela|ceci|chacun|chacune)$/i.test(T[j])) && !NPLIEN.has(bas(T[j - 1])) && !NPLIEN.has(bas(T[j]))) && !(T[j] === 'de' && T[j + 1] === 'Gaulle')) j++;
           qw = T.slice(0, Math.min(j, T.length)); sujet = T.slice(Math.min(j, T.length));
         } else if (/^(d'|des)$/.test(t0)) sujet = T;   /* « D'autres médias le disent-ils ? » */
         else if (PREP.has(t0) || /^(est|c')$/i.test(t0)) return tout;  /* tournure non reconnue : on laisse */
@@ -541,8 +547,12 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
     } catch (e) { return t; }   /* au moindre doute, la question reste telle quelle */
   };
   window.sansInversionQuestion = (t) => queLaQuestion(t);
+  if (ATELIER_MODE) return;
   const CHAMPS = ['enonce', 'voix', 'question', 'q'];
-  const nettoie = (q) => { if (q && typeof q === 'object') CHAMPS.forEach((c) => { if (typeof q[c] === 'string') q[c] = queLaQuestion(q[c]); }); return q; };
+  /* 21 déc. 2026 (Stéphane) : un énoncé qu'il a réécrit dans l'atelier s'affiche exactement comme il l'a écrit */
+  const plat = (t) => String(t || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const deLAtelier = (t) => { const A = window.MNEMO_TEXTES_ATELIER; if (!A || !A.size) return false; const p = ` ${plat(t)} `; for (const x of A) if (x && p.includes(` ${x} `)) return true; return false; };
+  const nettoie = (q) => { if (q && typeof q === 'object') CHAMPS.forEach((c) => { if (typeof q[c] === 'string' && !deLAtelier(q[c])) q[c] = queLaQuestion(q[c]); }); return q; };
   const enrobe = (nom) => {
     try {
       const f0 = eval(nom); if (typeof f0 !== 'function' || f0.sansInversion) return;
@@ -576,4 +586,135 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
   const obs = new MutationObserver(() => { obs.disconnect(); tout(); go(); });
   const go = () => document.querySelectorAll('[data-liste]').forEach((l) => obs.observe(l, { childList: true }));
   tout(); go();
+})();
+
+/* ============================================================
+   v12 (21 déc. 2026, demandes de Stéphane)
+   1. LE SORCIER NE PARLE PLUS À CHAQUE QUESTION. Son dessin et sa bulle apparaissent toujours (« Formidable, Stéphane ! »),
+      mais la voix ne les lit plus : on ne l'entend qu'au bilan, à la fin de la série. La voix lit toujours l'explication.
+      Trop répétitive, elle faisait perdre le fil de la leçon, surtout aux grands.
+   2. LA BULLE NE DONNE PLUS LA RÉPONSE (« C'est bien dans l'Arctique ! ») : c'est le tableau qui la donne, en phrase.
+      Et les félicitations « pour le travail accompli » sont réservées au bilan de fin : plus au milieu des questions.
+   3. AU TABLEAU, DES PHRASES RÉDIGÉES. Une question qui finit par « … » (« L'étalement urbain, c'est… ») est complétée dans
+      la correction par la bonne réponse, en phrase (« L'étalement urbain, c'est l'extension des villes sur les campagnes
+      autour. »), puis vient l'explication.
+   4. LA VOIX : « 250 m » se dit « 250 mètres » (et non « monsieur ») ; « six sur dix » se dit « disse » ; la liaison après
+      un nombre (« vingt ans », « trente-deux ans », « trois enfants ») ; « explorations » à la française ; « en Amérique »
+      sans « n » en trop.
+   ============================================================ */
+(function () {
+  if (/[?&]atelier=1/.test(location.search)) return;
+  const app = (location.pathname.match(/\/(gram|ortho|maths|sciences|histogeo|textes)\//) || [])[1];
+  if (!app) return;
+  const ev = (n) => { try { return (0, eval)(n); } catch (e) { return undefined; } };
+  const remplace = (nom, f) => { try { window.__f = f; (0, eval)(`${nom} = window.__f`); delete window.__f; return true; } catch (e) { return false; } };
+
+  /* 1. le sorcier muet pendant les questions */
+  const sc = ev('showCharacter'), sp = ev('speak');
+  if (typeof sc === 'function' && typeof sp === 'function' && !sc.__muet) {
+    let muet = false;
+    const sc2 = function () { muet = true; try { return sc.apply(this, arguments); } finally { muet = false; } };
+    sc2.__muet = true;
+    const sp2 = function (texte, prefer, style) { if (muet && style !== 'phrase') return undefined; return sp.apply(this, arguments); };
+    sp2.__muet = true;
+    remplace('showCharacter', sc2); remplace('speak', sp2);
+  }
+  /* 2. pas la réponse dans la bulle ; pas de « travail accompli » au milieu */
+  const CH = ev('CHARACTERS');
+  if (CH && typeof CH === 'object') Object.values(CH).forEach((c) => ['messages', 'perso', 'famille'].forEach((k) => {
+    if (!Array.isArray(c[k])) return;
+    const L = c[k].filter((m) => !/\{[rR]ep\}/.test(m));
+    if (L.length) c[k].splice(0, c[k].length, ...L);
+  }));
+  const CQ = ev('COMPLIMENTS_QUIZ');
+  if (Array.isArray(CQ)) CQ.splice(0, CQ.length, 'Bravo !', 'Très bien !', 'Exactement !');
+
+  /* 3. la question qui finit par « … » : la correction commence par la phrase complète */
+  const net = (t) => String(t || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+  const plat = (t) => net(t).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const ETIQUETTE = /^(Question de cours|Question de culture|Question sur le bilan|Question sur le diaporama|Question)\s+/i;
+  const PETIT = /^(Le|La|Les|L'|L’|Un|Une|Des|Du|De|D'|D’|En|Au|Aux|À|Dans|Sur|Par|Pour|Avec|Il|Elle|Ils|Elles|On|Son|Sa|Ses|Leur|Leurs|Ce|Cet|Cette|Ces)(?=[\s'’])/;
+  function complete(q) {
+    if (!q || typeof q !== 'object' || q.__phrase) return q;
+    const e = typeof q.enonce === 'string' ? q.enonce : null, rep = q.bonne ?? q.rep;
+    if (!e || rep == null || rep === '' || typeof q.explication !== 'string') return q;
+    let t = net(e).replace(ETIQUETTE, '');
+    if (!/[\p{L}\s,'’]…\s*$|[\p{L},'’]\.\.\.\s*$/u.test(t)) return q;
+    if (/[«»]/.test(t) || t.length > 160) return q;
+    const stem = t.replace(/\s*(…|\.\.\.)\s*$/, '');
+    if (!stem || /[.?!]\s/.test(stem)) return q;   /* plusieurs phrases : on ne s'y risque pas */
+    let r = net(String(rep)).replace(/[.!]$/, '');
+    if (PETIT.test(r)) r = r.charAt(0).toLowerCase() + r.slice(1);
+    const deja = plat(q.explication), ps = plat(stem), pr = plat(r);
+    if (deja.startsWith(ps) && deja.includes(pr)) return q;   /* l'explication est déjà la phrase complète */
+    const colle = /['’]$/.test(stem) ? '' : ' ';
+    q.explication = `<span class="mnemo-phrase">${stem}${colle}<strong>${r}</strong>.</span> ${q.explication}`;
+    q.__phrase = true;
+    return q;
+  }
+  ['fabriqueQuestions', 'questionsQuiz'].forEach((nom) => {
+    if (nom === 'fabriqueQuestions' && (app === 'ortho' || app === 'gram')) return;   /* les phrases à trous des exercices d'orthographe : non */
+    const f0 = ev(nom); if (typeof f0 !== 'function' || f0.__phrase) return;
+    const g = function () { const r = f0.apply(this, arguments); try { if (Array.isArray(r)) r.forEach(complete); else complete(r); } catch (e) {} return r; };
+    g.__phrase = true; Object.keys(f0).forEach((k) => { g[k] = f0[k]; });
+    remplace(nom, g);
+  });
+  const st = document.createElement('style');
+  st.textContent = '.mnemo-phrase{display:block;margin-bottom:6px}';
+  document.head.appendChild(st);
+
+  /* 4. la voix */
+  const PC = ev('PRON_COMMUNE');
+  if (PC && typeof PC === 'object') {
+    delete PC['en amérique'];   /* « en nAmérique » : la voix disait « en n Amérique » */
+    PC.exploration = 'explorassion';   /* « explorations » était lu à l'anglaise */
+  }
+  const UNITES = { km: ['kilomètre', 'kilomètres'], m: ['mètre', 'mètres'], cm: ['centimètre', 'centimètres'], mm: ['millimètre', 'millimètres'],
+    kg: ['kilogramme', 'kilogrammes'], g: ['gramme', 'grammes'], mg: ['milligramme', 'milligrammes'], t: ['tonne', 'tonnes'],
+    L: ['litre', 'litres'], l: ['litre', 'litres'], cl: ['centilitre', 'centilitres'], mL: ['millilitre', 'millilitres'], ml: ['millilitre', 'millilitres'],
+    ha: ['hectare', 'hectares'], 'km²': ['kilomètre carré', 'kilomètres carrés'], 'm²': ['mètre carré', 'mètres carrés'], 'cm²': ['centimètre carré', 'centimètres carrés'],
+    'm³': ['mètre cube', 'mètres cubes'], 'cm³': ['centimètre cube', 'centimètres cubes'], '°C': ['degré', 'degrés'], 'km/h': ['kilomètre heure', 'kilomètres heure'] };
+  const reUnite = new RegExp(`(\\d(?:[\\d\\s\\u00a0\\u202f]*\\d)?(?:,\\d+)?)[\\s\\u00a0\\u202f]?(${Object.keys(UNITES).sort((a, b) => b.length - a.length).map((u) => u.replace(/[/]/g, '\\/')).join('|')})(?![\\p{L}\\p{N}²³])`, 'gu');
+  /* la consonne de liaison après un nombre écrit en chiffres : vingt‿ans, trois‿enfants, cent‿ans */
+  function liaison(n) {
+    const u = n % 10, d = n % 100;
+    if (n >= 1000 && n % 1000 === 0) return '';
+    if (d === 0) { const c = Math.floor(n / 100) % 10; return c === 1 ? 't' : c > 1 ? 'z' : ''; }
+    if (d === 20) return 't';
+    if (d === 80) return 'z';
+    if ([10, 70, 90].includes(d)) return 'z';
+    if ([11, 12, 13, 14, 15, 16, 71, 72, 73, 74, 75, 76, 91, 92, 93, 94, 95, 96].includes(d)) return '';
+    if (u === 1 && d !== 81) return 'n';
+    if (d === 81) return 'n';
+    if (u === 2 || u === 3 || u === 6) return 'z';
+    if (u === 7 || u === 8) return 't';
+    return '';
+  }
+  const PAS_NOM = new Set(['et', 'ou', 'où', 'à', 'a', 'au', 'aux', 'en', 'est', 'il', 'ils', 'elle', 'elles', 'on', 'avec', 'avant', 'après', 'environ', 'entre', 'ainsi', 'ici', 'alors', 'aussi', 'encore', 'un', 'une', 'y', 'inclus', 'ont', 'était', 'étaient', 'avait', 'avaient', 'auprès', 'au-dessus', 'au-delà', 'ensuite', 'enfin', 'exactement', 'on', 'or', 'est-ce', 'apparaît', 'à', 'image', 'images']);
+  function prePrononciation(t) {
+    let out = String(t || '');
+    /* unités : « 250 m » → « 250 mètres » (le singulier pour 0, 1 et les nombres à virgule plus petits que 2) */
+    out = out.replace(reUnite, (m, nb, u) => { const v = Number(nb.replace(/[\s\u00a0\u202f]/g, '').replace(',', '.')); const L = UNITES[u]; return `${nb} ${v < 2 ? L[0] : L[1]}`; });
+    /* « six sur dix », « un sur six » : en fin de groupe, dix et six se disent « disse », « sisse » */
+    out = out.replace(/(?<![\p{L}])(sur|parmi)\s+(dix|six|10|6)(?![\p{L}\p{N},.])/giu, (m, p, n) => `${p} ${/^(dix|10)$/i.test(n) ? 'disse' : 'sisse'}`);
+    /* liaison après un nombre de moins de mille (les années ne sont pas touchées), ou devant « ans », « euros », « habitants »… */
+    out = out.replace(/(?<![\p{L}\p{N},.\u00a0\u202f])(\d{1,3}(?:[\u00a0\u202f ]\d{3})*)[ \u00a0](?=([aeiouyéèêâîôûœh][\p{L}'’-]*))/giu, (m, nb, mot) => {
+      const n = Number(nb.replace(/[\s\u00a0\u202f]/g, ''));
+      if (!Number.isFinite(n)) return m;
+      const w = mot.toLowerCase();
+      if (PAS_NOM.has(w)) return m;
+      if (/^h/i.test(w) && !/^(heure|heures|habitant|habitants|homme|hommes|hectare|hectares|hôpital|hôpitaux|hiver|hivers|hélice|hélices)$/i.test(w)) return m;   /* h aspiré : pas de liaison */
+      if (n >= 1000 && !/^(ans|années|euros|habitants|hommes|heures|élèves|enfants|hectares)$/i.test(w)) return m;
+      const c = liaison(n);
+      return c ? `${nb} ${c}` : m;
+    });
+    return out;
+  }
+  const fp = ev('fixPronunciation');
+  if (typeof fp === 'function' && !fp.__pre) {
+    const fp2 = function (texte, voix) { let t = texte; try { t = prePrononciation(texte); } catch (e) {} return fp.call(this, t, voix); };
+    fp2.__pre = true;
+    remplace('fixPronunciation', fp2);
+  }
+  window.MNEMO_PRE_PRONONCIATION = prePrononciation;
 })();

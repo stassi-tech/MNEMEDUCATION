@@ -70,7 +70,7 @@
          la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
          Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v37';
+const APP_VERSION = 'v38';
 
 
 const $ = (id) => document.getElementById(id);
@@ -9798,6 +9798,7 @@ function diapoEntreeParcours(sav) {
   }
   return null;
 }
+const vueTxEm = (q) => new Proxy(q, { get(t, k) { if (k === 'q' || k === 'e') return txEm(t[k]); if (k === '__copie') return true; return t[k]; } });   /* 21 déc. 2026 : une vue, pas une copie (voir diapoAvecNom) */
 (function () {
   SAVANTS.forEach((s) => {
     if (!s.id || !s.apres || !s.questions || !s.partie || !PARCOURS[s.partie]) return;
@@ -9805,7 +9806,7 @@ function diapoEntreeParcours(sav) {
     const k = L.findIndex((x) => x.jeu === s.apres);
     if (k < 0) return;
     const cle = `sav-${s.id}`;
-    QUIZ[cle] = s.questions.map((x) => ({ ...x, q: txEm(x.q), e: txEm(x.e) }));   /* v21 : titres en italique */
+    QUIZ[cle] = s.questions.map((x) => vueTxEm(x));   /* v21 : titres en italique ; 21 déc. 2026 : une vue, pas une copie */
     NOTION_QUIZ[cle] = `Diaporama : ${s.nom}`;
     let j = k + 1; while (L[j] && (L[j].savant || L[j].avantSavant)) j += 1;   /* 8 déc. 2026 : un prolongement marqué « avantSavant » reste avant le film */   /* deux savants après le même exercice : dans l'ordre de la liste */
     L.splice(j, 0, {
@@ -9815,7 +9816,7 @@ function diapoEntreeParcours(sav) {
     });
     /* les questions « à retenir » rejoignent le quiz de cours de la partie */
     const cours = QUIZ[`${L[k].classes[0]}-${s.partie}`];
-    if (cours && s.cours) s.cours.forEach((i) => { if (QUIZ[cle][i]) cours.push(diapoAvecNom(s, QUIZ[cle][i])); });
+    if (cours && s.cours) s.cours.forEach((i) => { if (QUIZ[cle][i]) { cours.push(diapoAvecNom(s, QUIZ[cle][i])); (window.COURS_PRIS = window.COURS_PRIS || new Set()).add(QUIZ[cle][i]); } });   /* 21 déc. 2026 : pas en double dans le quiz de culture */
   });
 })();
 /* 13 déc. 2026 (Stéphane) : dans le quiz de culture (et le quiz de cours), les questions viennent de plusieurs films :
@@ -9827,10 +9828,15 @@ function diapoAvecNom(s, x) {
   if (!x || !mots.length || mots.some((m) => plat(x.q).includes(m))) return x;
   const petit = /^(?:Qu['’]|L['’]|D['’]|(?:Dans|Quel|Quelle|Quels|Quelles|Qui|Que|Quoi|Où|Comment|Pourquoi|Combien|À|Au|Aux|En|De|Du|Des|Le|La|Les|Un|Une|Pour|Avec|Sur|Par|Lequel|Laquelle|Lesquels|Lesquelles|Selon|Après|Avant|Pendant|Chez|Contre|Il|Elle|Son|Sa|Ses|Ce|Cet|Cette|Ces|Est-ce|Parmi|Grâce|Quand|Lors|Lorsque|Si|On|Chaque|Tout|Toute|Tous|Toutes|Plus|Comme|Entre|Vers|Depuis)(?=[\s,'’]))/;
   const q = petit.test(x.q) ? x.q.charAt(0).toLowerCase() + x.q.slice(1) : x.q;
-  return { ...x, q: `${nom} : ${q}`, v: x.v ? `${nom} : ${x.v}` : x.v };
+  /* 21 déc. 2026 (Stéphane) : non plus une copie, mais une « vue » de la question du diaporama : une correction faite dans
+     l'atelier sur la question du diaporama se retrouve aussi dans les quiz de cours et de culture, et l'atelier ne
+     montre plus la même question trois fois. */
+  const avecNom = (t) => (!t || mots.some((m) => plat(t).includes(m)) ? t : `${nom} : ${petit.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t}`);
+  void q;
+  return new Proxy(x, { get(t, k) { if (k === 'q') return avecNom(t.q); if (k === 'v') return t.v ? avecNom(t.v) : t.v; if (k === '__copie') return true; return t[k]; } });
 }
 /* MNEMOTEXTES : les questions d'un écrivain, titres en italique et nom de l'écrivain si besoin */
-function diapoQuestions(x) { return x.questions.map((q) => diapoAvecNom(x, { ...q, q: txEm(q.q), e: txEm(q.e) })); }
+function diapoQuestions(x) { return x.questions.filter((q, i) => !(x.cours || []).includes(i)).map((q) => diapoAvecNom(x, vueTxEm(q))); }   /* 21 déc. 2026 : les questions « à retenir », déjà dans le quiz de cours, ne reviennent pas dans le quiz de culture */
 /* 3 déc. 2026 (idée de Stéphane) : le QUIZ DE CULTURE. Après le quiz de cours de chaque page (un niveau, un domaine),
    un quiz qui reprend les questions de tous les films de la page : les savants et leurs réalisations. Il vient en
    « Quiz 2 », après le quiz de cours, et seulement s'il y a au moins deux films sur la page. */

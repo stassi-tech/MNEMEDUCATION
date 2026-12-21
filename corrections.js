@@ -1,5 +1,5 @@
 /* ============================================================
-   MNEMEDUCATION — corrections.js (v6, 18 déc. 2026 ; v6 : dans les quiz, les images vues dans les exercices ou les diaporamas ; v5 : la légende d'une image peut n'apparaître que dans la correction ; v4 : image dans la question OU dans la correction, lien Commons caché jusqu'à la réponse)
+   MNEMEDUCATION — corrections.js (v7, 21 déc. 2026 ; v7 : un énoncé corrigé dans l'atelier s'affiche tel quel, les images de l'atelier retrouvées aussi quand la question est reformulée, plus jamais deux fois la même image, images côte à côte sur ordinateur ; v6 : dans les quiz, les images vues dans les exercices ou les diaporamas ; v5 : la légende d'une image peut n'apparaître que dans la correction ; v4 : image dans la question OU dans la correction, lien Commons caché jusqu'à la réponse)
    Un seul fichier pour toutes les applications (MNEMOGRAM, MNEMORTHO, MNEMOTEXTES, MNEMOMATHS, MNEMOSCIENCES,
    MNEMOHISTOGEO). Il est chargé par chaque application juste après son programme (app.js).
 
@@ -20,6 +20,7 @@
   const ATELIER = /[?&]atelier=1\b/.test(location.search);
   const ev = (n) => { try { return (0, eval)(n); } catch (e) { return undefined; } };
   const net = (s) => String(s == null ? '' : s).replace(/<[^>]+>/g, '').replace(/&nbsp;|[  ]/g, ' ').replace(/\s+/g, ' ').trim();
+  const plat = (s) => String(s == null ? '' : s).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   const hache = (s) => { let h = 5381; for (const c of s) h = ((h * 33) ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
 
   /* --- Reconnaître une question, sous ses différentes formes --- */
@@ -57,6 +58,7 @@
         if (typeof Node !== 'undefined' && v instanceof Node) continue;
         const proto = Object.getPrototypeOf(v);
         if (proto !== Object.prototype && proto !== Array.prototype && proto !== null) continue;
+        if (!Array.isArray(v) && v.__copie === true) continue;   /* v7 : une « vue » d'une question de diaporama (quiz de cours ou de culture) : on corrige l'original */
         vu.add(v);
         const f = forme(v);
         if (f && f !== 'texte') { visite(v, chemin, parent, ctx0); continue; }
@@ -96,6 +98,7 @@
 #nat-sentence .hg-credit:not(.mnemo-credit-visible){visibility:hidden}
 #nat-sentence .mnemo-leg-correction:not(.mnemo-credit-visible){display:none}
 .hg-doc figcaption{font-size:.82rem;color:rgba(244,241,230,.82);font-style:italic;margin-top:5px;line-height:1.3}.hg-doc .hg-credit{font-style:normal;font-size:.72rem;color:rgba(143,211,255,.85);text-decoration:underline;margin-left:4px;white-space:nowrap}
+@media (min-width:900px){#nat-sentence .mnemo-cote{display:flex;gap:18px;justify-content:center;align-items:flex-start;margin:10px auto 2px;max-width:100%}#nat-sentence .mnemo-cote>*{flex:1 1 0;min-width:0;max-width:50%;margin:0;display:block}#nat-sentence .mnemo-cote svg{width:100%;height:auto;max-height:46vh}#nat-sentence .mnemo-cote .hg-doc img{max-width:100%}}
 .mnemo-images{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px auto 2px}.mnemo-images .hg-doc{flex:1 1 180px;max-width:340px;margin:0}.mnemo-images .hg-doc img{max-height:30vh}.hg-doc.hg-sans-image img{display:none}@media (max-width:900px){.hg-doc img{max-height:34vh}}@media (max-width:700px){.hg-doc img{max-height:28vh}.hg-doc figcaption{font-size:.74rem}}`;
     document.head.appendChild(st);
   }
@@ -133,8 +136,11 @@
   }
 
   /* --- Écrire une correction dans une question --- */
+  const TEXTES_ATELIER = new Set();
+  window.MNEMO_TEXTES_ATELIER = TEXTES_ATELIER;
   function ecrit(x, m) {
     const f = forme(x);
+    if ('q' in m && m.q) TEXTES_ATELIER.add(plat(m.q));   /* v7 : un énoncé réécrit par Stéphane ne sera plus reformulé par l'application */
     if (f === 'objet') {
       if ('q' in m) x.q = m.q; if ('r' in m) x.r = m.r; if ('f' in m) x.f = m.f.slice(); if ('e' in m) x.e = m.e;
       if ('doc' in m) { if (m.doc) x.doc = m.doc.slice(); else delete x.doc; }
@@ -169,7 +175,7 @@
     /* 16 déc. 2026 (Stéphane) : toute image posée dans l'atelier, même « dans la question », est aussi retenue par le texte
        de l'énoncé : quand la même question revient dans un quiz de cours (ou de culture), l'image apparaît dans sa correction.
        Il n'y a pas à la poser une deuxième fois. */
-    IMAGES_CORRECTION.push({ t: net(x.q || x.enonce || '').replace(/…/g, '').trim().slice(0, 70), docs: toutes });
+    IMAGES_CORRECTION.push({ t: net(x.q || x.enonce || '').replace(/…/g, '').trim().slice(0, 70), p: plat(x.q || x.enonce || ''), src: x.q || x.enonce || '', docs: toutes });
     if (!ou.includes('q')) { x.docCorrection = toutes; delete x.doc; delete x.docs; }
     /* v5 (17 déc. 2026, demande de Stéphane) : quand l'image est dans la question et que sa légende dit ce qu'on demande
        (« Quel est ce monument ? »), la légende est cachée pendant la question et n'apparaît qu'avec la correction. */
@@ -181,6 +187,82 @@
   /* 16 déc. 2026 : pendant la question, le lien « Wikimedia Commons » d'une image est caché (sa page dit souvent le nom
      du lieu : « Marseille »…, ce qui donnerait la réponse). Il apparaît avec la correction. */
   function montreCredits() { document.querySelectorAll('#nat-sentence .hg-credit, #nat-sentence .mnemo-leg-correction').forEach((a) => a.classList.add('mnemo-credit-visible')); }
+  /* v7 (21 déc. 2026, demande de Stéphane) : JAMAIS DEUX FOIS LA MÊME IMAGE, ET LES IMAGES CÔTE À CÔTE.
+     Quand Stéphane a reposé dans l'atelier une image que le programme montrait déjà (la Vague de Courbet, le Sacre
+     de Napoléon), la deuxième est retirée : même fichier, ou même légende. Sur ordinateur, une carte et une photo
+     qui se suivent sous la correction se mettent côte à côte, au lieu de l'une sous l'autre. */
+  const cleFichier = (src) => { let f = String(src || ''); try { f = decodeURIComponent(f); } catch (e) {} f = f.split('?')[0].split('/').pop().replace(/^\d+px-/, ''); return plat(f.replace(/\.(jpe?g|png|gif|tiff?|webp|svg)$/i, '')); };
+  function rangeImages(zone) {
+    if (!zone) return;
+    const vus = [];
+    zone.querySelectorAll('figure.hg-doc').forEach((fig) => {
+      const img = fig.querySelector('img'); if (!img) return;
+      const k = cleFichier(img.getAttribute('src')), l = plat(fig.querySelector('figcaption')?.textContent.replace(/Wikimedia Commons/g, '') || '');
+      const double = vus.some((v) => (k && v.k === k) || (l.length >= 15 && v.l.length >= 15 && (v.l === l || v.l.includes(l) || l.includes(v.l))));
+      if (double) { const boite = fig.parentElement; fig.remove(); if (boite && boite.classList.contains('mnemo-images') && !boite.children.length) boite.remove(); }
+      else vus.push({ k, l });
+    });
+    const estImage = (el) => el && el.nodeType === 1 && !el.classList.contains('mnemo-cote') && (el.matches('figure.hg-doc, .mnemo-images, .mm-figure.hg-lieu-correction, .mnemo-img-correction') && !!el.querySelector('img, svg'));
+    const enfants = [...zone.children];
+    for (let i = 0; i < enfants.length; i += 1) {
+      if (!estImage(enfants[i])) continue;
+      let j = i; while (j + 1 < enfants.length && estImage(enfants[j + 1])) j += 1;
+      if (j > i) {
+        const boite = document.createElement('div'); boite.className = 'mnemo-cote';
+        zone.insertBefore(boite, enfants[i]);
+        for (let k = i; k <= j; k += 1) boite.appendChild(enfants[k]);
+      }
+      i = j;
+    }
+  }
+  window.MNEMO_RANGE_IMAGES = rangeImages;
+  /* v7 : l'image posée dans l'atelier est retrouvée même quand l'application reformule la question
+     (« est-ce que » au lieu de l'inversion, nom du personnage ajouté devant dans un quiz de culture) */
+  function imageAtelierDe(enonce) {
+    const t = ` ${plat(enonce)} `;
+    const sansInv = (u) => { try { return window.sansInversionQuestion ? window.sansInversionQuestion(u) : u; } catch (e) { return u; } };
+    return IMAGES_CORRECTION.find((y) => {
+      if (!y.p || y.p.length < 12) return false;
+      if (t.includes(` ${y.p} `)) return true;
+      if (y.pi === undefined) y.pi = plat(sansInv(y.src || '')) || null;
+      return !!(y.pi && y.pi.length >= 12 && t.includes(` ${y.pi} `));
+    }) || null;
+  }
+  /* v7 (21 déc. 2026, demande de Stéphane) : LA RÉF. DE LA QUESTION. Quand la case « Montrer les réf. dans les applis »
+     est cochée dans l'atelier (dans ce même navigateur), l'application écrit la réf. de chaque question à côté de
+     « Question 3 / 10 » : on la tape dans la recherche de l'atelier pour retrouver la question tout de suite.
+     Les élèves ne la voient jamais (la case n'existe que dans l'atelier). */
+  let INDEX_REFS = null, enCours = null;
+  const refsVoulues = () => { try { return localStorage.getItem('mnemo-refs') === '1'; } catch (e) { return false; } };
+  async function indexRefs() {
+    if (INDEX_REFS) return INDEX_REFS;
+    if (!enCours) enCours = (async () => {
+      const src = await sourcesDuProgramme();
+      const noms = [...new Set([...src.matchAll(/^(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=/gm)].map((m) => m[1]))];
+      const sansInv = (u) => { try { return window.sansInversionQuestion ? window.sansInversionQuestion(u) : u; } catch (e) { return u; } };
+      const L = [];
+      parcours(noms, (x, chemin, parent, ctx) => {
+        if (chemin.length < 2) return;
+        const f = forme(x); if (f === 'texte') return;
+        const q = f === 'objet' ? x.q : x[0], r = f === 'objet' ? x.r : x[1];
+        L.push({ c: cleDe(x, ctx), p: plat(q), pi: plat(sansInv(q)), r: plat(r) });
+      });
+      INDEX_REFS = L; return L;
+    })();
+    return enCours;
+  }
+  async function montreRef() {
+    if (!refsVoulues()) return;
+    const g = ev('game'), q = g && g.questions && g.questions[g.index], lab = document.getElementById('nat-progress-label');
+    if (!q || !lab) return;
+    const L = await indexRefs();
+    const t = ` ${plat(q.enonce || q.q || '')} `, r = plat(q.bonne ?? q.rep ?? '');
+    let best = null, lg = 0;
+    L.forEach((x) => { if (x.r !== r) return; [x.p, x.pi].forEach((p) => { if (p && p.length >= 8 && p.length > lg && t.includes(` ${p} `)) { best = x; lg = p.length; } }); });
+    if (g.questions[g.index] !== q) return;
+    lab.querySelector('.mnemo-ref')?.remove();
+    lab.insertAdjacentHTML('beforeend', `<span class="mnemo-ref" style="font-family:monospace;font-size:.8em;opacity:.7;margin-left:8px">${best ? `réf. ${best.c.replace(/^q/, '')}` : 'réf. — (question fabriquée)'}</span>`);
+  }
   function brancheCorrection() {
     ajouteStyle();
     if (typeof repondu !== 'function' || repondu.__mnemoCorr) return;
@@ -192,16 +274,24 @@
         const g = ev('game'), q = g && g.questions && g.questions[g.index], zone = document.getElementById('nat-sentence');
         if (!q || !zone || zone.querySelector('.mnemo-img-correction')) return r;
         const t = net(q.enonce || q.q || '').replace(/…/g, '');
-        const x = IMAGES_CORRECTION.find((y) => y.t && y.t.length >= 12 && t.includes(y.t));
+        const x = imageAtelierDe(q.enonce || q.q || '');
         /* pas deux fois la même image : si la question la montre déjà (exercice où elle est « dans la question »), rien de plus */
         const dejaLa = (d) => { const f = String(d[0] || ''); return f && [f, f.replace(/ /g, '_'), encodeURIComponent(f.replace(/ /g, '_'))].some((v) => zone.innerHTML.includes(v)); };
         if (x && !x.docs.some(dejaLa)) { zone.insertAdjacentHTML('beforeend', figuresDocs(x.docs)); zone.lastElementChild.classList.add('mnemo-img-correction'); montreCredits(); }
         else if (!x) ajouteImagesVues(zone, q.enonce || q.q || '', q.bonne ?? q.rep);
       } catch (e) {}
+      try { rangeImages(document.getElementById('nat-sentence')); } catch (e) {}
       return r;
     };
     apres.__mnemoCorr = true;
     try { repondu = apres; } catch (e) {}
+    /* v7 : deux fois la même image dans la question elle-même : on en retire une */
+    if (typeof showQuestion === 'function' && !showQuestion.__mnemoCorr) {
+      const sq = showQuestion;
+      const sq2 = function () { const r = sq.apply(this, arguments); try { rangeImages(document.getElementById('nat-sentence')); } catch (e) {} try { montreRef(); } catch (e) {} return r; };
+      sq2.__mnemoCorr = true;
+      try { showQuestion = sq2; } catch (e) {}
+    }
   }
   /* v6 (18 déc. 2026, demande de Stéphane) : DANS LES QUIZ, LES MÊMES IMAGES QUE DANS LES EXERCICES.
      Quiz de cours, quiz sur le bilan, quiz de culture : la correction montre l'image que l'enfant a vue avec la même notion
@@ -210,7 +300,6 @@
      { q : le texte de la question, qi : le même sans inversion du sujet, r : la bonne réponse, d : [[image, légende]] }.
      L'image va toujours dans la correction : dans la question, elle pourrait donner la réponse. */
   let IMAGES_VUES = [];
-  const plat = (s) => String(s == null ? '' : s).replace(/<[^>]+>/g, ' ').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   function imageVueDe(enonce, bonne) {
     if (!IMAGES_VUES.length) return null;
     const t = ` ${plat(enonce)} `, r = plat(bonne);
@@ -224,6 +313,9 @@
   }
   function ajouteImagesVues(zone, enonce, bonne) {
     if (!zone || zone.querySelector('.mnemo-img-vue')) return;
+    /* v7 : s'il y a déjà une photo (posée dans l'atelier, ou par le programme), on n'en ajoute pas une autre :
+       c'est souvent la même œuvre, dans une autre reproduction (le Sacre de Napoléon deux fois) */
+    if ([...zone.querySelectorAll('img')].some((i) => !/\.svg(\?|$)|^data:/i.test(i.getAttribute('src') || ''))) return;
     const x = imageVueDe(enonce, bonne); if (!x) return;
     const nom = (f) => decodeURIComponent(String(f).split('/').pop().split('?')[0]).replace(/_/g, ' ');
     const deja = new Set([...zone.querySelectorAll('img')].map((i) => nom(i.getAttribute('src') || '')));
@@ -336,7 +428,7 @@
     };
   }
 
-  window.MNEMO_CORRECTIONS = { inventaire, applique, figureDoc, urlImage, cle: (x) => CLES.get(x), version: 'v6' };
+  window.MNEMO_CORRECTIONS = { inventaire, applique, figureDoc, urlImage, cle: (x) => CLES.get(x), version: 'v7' };
   surveilleImagesLocales();
   if (ATELIER) return;
   brancheImages();

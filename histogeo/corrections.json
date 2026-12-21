@@ -153,13 +153,6 @@
    ],
    "docOu": "c"
   },
-  "q1qqj3qs": {
-   "doc": [
-    "King Hugh Capet.jpg",
-    " Charles de Steuben, Hughes Capet, 1837, Château de Versailles"
-   ],
-   "docOu": "c"
-  },
   "q16fq7lm": {
    "doc": [
     "King Hugh Capet.jpg",
@@ -168,13 +161,6 @@
    "docOu": "c"
   },
   "qoe3kk0": {
-   "doc": [
-    "Lenepveu, Jeanne d'Arc au siège d'Orléans.jpg",
-    "Jules Eugène Lenepveu, Jeanne d'Arc en armure devant Orléans, 1886-1890"
-   ],
-   "docOu": "c"
-  },
-  "qn04amx": {
    "doc": [
     "Lenepveu, Jeanne d'Arc au siège d'Orléans.jpg",
     "Jules Eugène Lenepveu, Jeanne d'Arc en armure devant Orléans, 1886-1890"
@@ -413,7 +399,8 @@
     "Panthéon - Le Sacre de Charles VII (hlw16 0302) cropped.jpg",
     "Jules-Eugène Lenepveu, Le Couronnement de Charles VII avec Jeanne d’Arc debout derrière lui, 1890"
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "q": "Dans quelle ville le roi Charles VII a-t-il été sacré ?"
   },
   "q1o8mflm": {
    "doc": [
@@ -532,7 +519,8 @@
     "Chateau Versailles Galerie des Glaces.jpg",
     "La Galerie des Glaces du Château de Versailles"
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "q": "Comment s'appelle la grande salle de miroirs de Versailles ?"
   },
   "q18egkgd": {
    "doc": [
@@ -574,17 +562,6 @@
    ],
    "docOu": "c"
   },
-  "q18k4b12": {
-   "q": "Comment appelle-t-on aujourd'hui le maître de l'école primaire ?"
-  },
-  "q19g8w2f": {
-   "q": "Avec quoi écrivaient les élèves d'autrefois ?",
-   "doc": [
-    "Jean Geoffroy - En classe, le travail des petits.jpg",
-    " Henri Jules Jean Geoffroy, \"En classe, le travail des petits\", 1889"
-   ],
-   "docOu": "c"
-  },
   "q1op7jy3": {
    "q": "Comment s'appelle la cérémonie où le roi reçoit l'huile sainte, à Reims :",
    "doc": [
@@ -600,27 +577,6 @@
    "legOu": "c"
   },
   "q1yagmwg": {
-   "doc": [
-    "Landing of Columbus (2).jpg",
-    "John Vanderlyn, Le débarquement de Colomb, 1847 "
-   ],
-   "docOu": "c"
-  },
-  "q79szl2": {
-   "doc": [
-    "Landing of Columbus (2).jpg",
-    "John Vanderlyn, Le débarquement de Colomb, 1847 "
-   ],
-   "docOu": "c"
-  },
-  "qlemiwe": {
-   "doc": [
-    "Landing of Columbus (2).jpg",
-    "John Vanderlyn, Le débarquement de Colomb, 1847 "
-   ],
-   "docOu": "c"
-  },
-  "q1vt4x94": {
    "doc": [
     "Landing of Columbus (2).jpg",
     "John Vanderlyn, Le débarquement de Colomb, 1847 "
@@ -648,27 +604,13 @@
    ],
    "docOu": "c"
   },
-  "qn6fip2": {
-   "q": "Quel savant a déchiffré les hiéroglyphes ?",
-   "doc": [
-    "Jean-François Champollion, by Léon Cogniet.jpg",
-    "Léon Cogniet, Portrait de Jean-François Champollion, 1831"
-   ],
-   "docOu": "c"
-  },
   "qt59y0o": {
    "doc": [
     "Jean-François Champollion, by Léon Cogniet.jpg",
     "Léon Cogniet, Portrait de Jean-François Champollion, 1831"
    ],
-   "docOu": "c"
-  },
-  "q67dr5x": {
-   "doc": [
-    "Jean-François Champollion, by Léon Cogniet.jpg",
-    "Léon Cogniet, Portrait de Jean-François Champollion, 1831"
-   ],
-   "docOu": "c"
+   "docOu": "c",
+   "q": "Quel savant a déchiffré les hiéroglyphes ?"
   },
   "q16twdik": {
    "doc": [
@@ -728,147 +670,45 @@
    ],
    "docOu": "c"
   },
-  "q15b0mnm": {
-   "q": " Qui a écrit « Le Petit Nicolas » ?"
-  },
-  "qt19lrl": {
-   "q": "Quelle œuvre raconte cette histoire ? La récré, les copains, la maîtresse, les bêtises : la vie d'un écolier des années cinquante."
-  },
-  "q1y24k0i": {
-   "q": "Qui a réalisé le film « Le Kid » ?",
-   "docOu": "c",
-   "doc": [
-    "The Kid (1921) poster.jpg",
-    "Affiche du film The Kid de 1921"
-   ]
-  },
-  "qe4uxte": {
-   "q": "Quelle œuvre raconte cette histoire ? Un vagabond recueille un bébé abandonné et l'élève dans la pauvreté. Un film muet, drôle et émouvant.",
-   "docOu": "c",
-   "doc": [
-    "The Kid (1921) poster.jpg",
-    "Affiche du film The Kid de 1921"
-   ]
-  },
-  "qn052r": {
-   "q": "\"Les Moissonneurs\" de Pieter Bruegel l’Ancien : que coupent les paysans du tableau ?",
-   "doc": [
-    "The Harvesters.jpg",
-    "Pieter Bruegel l’Ancien, Les Moissonneurs, 1565"
-   ]
-  },
-  "qu8o4qb": {
-   "q": "Pourquoi un tableau ancien est-il une trace du passé ?",
-   "doc": [
-    "The Harvesters.jpg",
-    "Pieter Bruegel l’Ancien, Les Moissonneurs, 1565"
-   ]
-  },
-  "q5u7pqa": {
-   "q": "Que s'est-il passé pour la Gaule après la bataille d'Alésia ?"
-  },
-  "q1dp1ygq": {
-   "q": "Dans quelle ville le roi Charles VII a-t-il été sacré ?",
-   "doc": [
-    "Panthéon - Le Sacre de Charles VII (hlw16 0302) cropped.jpg",
-    "Jules-Eugène Lenepveu, Le Couronnement de Charles VII avec Jeanne d’Arc debout derrière lui, 1890"
-   ],
-   "docOu": "c"
-  },
-  "q17jj6tf": {
-   "q": "Comment s'appelle la grande salle de miroirs de Versailles ?",
-   "doc": [
-    "Chateau Versailles Galerie des Glaces.jpg",
-    "La Galerie des Glaces du Château de Versailles"
-   ],
-   "docOu": "c"
-  },
-  "qx79cz2": {
-   "q": "Qui a rendu l'école gratuite et obligatoire ?",
-   "doc": [
-    "JulesFerryBonnat.jpg",
-    "Jules Ferry, par Léon Bonnat"
-   ],
-   "legOu": "c"
-  },
-  "qkugoul": {
-   "q": "Avec quoi écrivaient les élèves d'autrefois ?",
-   "doc": [
-    "Jean Geoffroy - En classe, le travail des petits.jpg",
-    " Henri Jules Jean Geoffroy, \"En classe, le travail des petits\", 1889"
-   ]
-  },
-  "qr0xx1": {
-   "q": "Comment appelle-t-on aujourd'hui le maître de l'école primaire ?"
-  },
-  "qtltegn": {
-   "q": "Que veut dire « école laïque » ?"
-  },
-  "qqxja1g": {
-   "q": "Avec quoi écrivaient les élèves d'autrefois ?",
-   "doc": [
-    "Jean Geoffroy - En classe, le travail des petits.jpg",
-    " Henri Jules Jean Geoffroy, \"En classe, le travail des petits\", 1889"
-   ]
-  },
   "q1uxu5f4": {
    "docOu": "c",
    "doc": [
     "The Kid (1921) poster.jpg",
     "Affiche du film The Kid de 1921"
-   ]
+   ],
+   "q": "Qui a réalisé le film « Le Kid » ?"
   },
   "qouq7m8": {
    "docOu": "c",
    "doc": [
     "The Kid (1921) poster.jpg",
     "Affiche du film The Kid de 1921"
-   ]
+   ],
+   "q": "Quelle œuvre raconte cette histoire ? Un vagabond recueille un bébé abandonné et l'élève dans la pauvreté. Un film muet, drôle et émouvant."
   },
   "q6z7jc9": {
    "docOu": "c",
    "doc": [
     "Modern Times poster.jpg",
     "Affiche originale du film Modern Times de Charlie Chaplin, sorti en 1936"
-   ]
+   ],
+   "q": "Qui a réalisé le film « Les Temps modernes » ?"
   },
   "q45bshv": {
    "docOu": "c",
    "doc": [
     "Modern Times poster.jpg",
     "Affiche originale du film Modern Times de Charlie Chaplin, sorti en 1936"
-   ]
-  },
-  "q1r1ixxk": {
-   "docOu": "c",
-   "q": "Qui a réalisé le film « Les Temps modernes » ?",
-   "doc": [
-    "Modern Times poster.jpg",
-    "Affiche originale du film Modern Times de Charlie Chaplin, sorti en 1936"
-   ]
-  },
-  "qfib4yq": {
-   "q": "Quelle œuvre raconte cette histoire ? Charlot travaille à la chaîne. Il serre des boulons si vite qu'il finit avalé par la machine !",
-   "docOu": "c",
-   "doc": [
-    "Modern Times poster.jpg",
-    "Affiche originale du film Modern Times de Charlie Chaplin, sorti en 1936"
-   ]
-  },
-  "q1vch1r0": {
-   "q": "Qui a réalisé le film « Le Dictateur » ?",
-   "docOu": "c",
-   "doc": [
-    "The Great Dictator (1940) poster.jpg",
-    "Affiche de la sortie en salles américaine du film de Charlie Chaplin de 1940, \"Le Grand Dictateur\""
-   ]
+   ],
+   "q": "Quelle œuvre raconte cette histoire ? Charlot travaille à la chaîne. Il serre des boulons si vite qu'il finit avalé par la machine !"
   },
   "q1ulgyc9": {
    "docOu": "c",
    "doc": [
     "The Great Dictator (1940) poster.jpg",
     "Affiche de la sortie en salles américaine du film de Charlie Chaplin de 1940, \"Le Grand Dictateur\""
-   ]
+   ],
+   "q": "Qui a réalisé le film « Le Dictateur » ?"
   },
   "q41dim9": {
    "docOu": "c",
@@ -896,32 +736,6 @@
    "doc": [
     "Eiffelturm.JPG",
     "Le Tour Eiffel à Paris"
-   ],
-   "docOu": "c"
-  },
-  "q7qm1vc": {
-   "q": "Quel monument parisien Robert Delaunay a-t-il souvent peint ?",
-   "doc": [
-    "Robert Delaunay, 1926, Tour Eiffel, oil on canvas, 169 × 86 cm, Musée d'Art Moderne de la ville de Paris.jpg",
-    "Robert Delaunay, La Tour Eiffel, 1926"
-   ],
-   "docOu": "c",
-   "docs": [
-    [
-     "Delaunay - Tour Eiffel.jpeg",
-     "Robert Delaunay, La Tour Eiffel, 1911"
-    ],
-    [
-     "Robert Delaunay, Durchblick auf den Eiffelturm, 1910.jpg",
-     "Robert Delaunay, La Tour Eiffel,1910"
-    ]
-   ]
-  },
-  "q1yt4sha": {
-   "q": "Quel ingénieur a construit le squelette de fer de la statue \"La Liberté éclairant le monde\"?",
-   "doc": [
-    "Gustave Eiffel 1888 Nadar2.jpg",
-    "Gustave Eiffel, photo de Nadar,1888"
    ],
    "docOu": "c"
   },
@@ -959,15 +773,6 @@
    ],
    "docOu": "c"
   },
-  "q14tyfed": {
-   "q": "Dans quelle ville siège le Parlement européen ?"
-  },
-  "qd5ee1r": {
-   "q": "Comment se protège-t-on aujourd'hui des submersions marines ?"
-  },
-  "qmlhzf7": {
-   "q": "Quel film raconte cette histoire ? En 1949, un surveillant arrive dans un internat très sévère. Il fonde une chorale..."
-  },
   "q1031ra2": {
    "q": "Quel film raconte cette histoire ? En 1949, un surveillant arrive dans un internat très sévère. Il fonde une chorale."
   },
@@ -1003,14 +808,8 @@
    "doc": [
     "Pont du Gard (30).jpg",
     "Le pont du Gard, près de Nîmes"
-   ]
-  },
-  "q1asefua": {
-   "q": "A quoi servait le pont du Gard ?",
-   "doc": [
-    "Pont du Gard (30).jpg",
-    "Le pont du Gard, près de Nîmes"
    ],
+   "q": "A quoi servait le pont du Gard ?",
    "docOu": "qc"
   },
   "q1e3uxa0": {
@@ -1069,24 +868,12 @@
    ],
    "docOu": "c"
   },
-  "q18tfb11": {
-   "doc": [
-    "Charlemagne Emperor.jpg",
-    "Louis-Félix Amiel, Charlemagne empereur d’Occident, 1837 "
-   ]
-  },
-  "qlpbumd": {
+  "qo9614h": {
    "doc": [
     "Hans Holbein the Younger - The Ambassadors.jpg",
     "Hans Holbein le Jeune, Les Ambassadeurs, 1533"
    ],
    "q": "Dans \"Les Ambassadeurs\"  Hans Holbein fait le portrait à gauche de Jean de Dinteville. Pour quel roi de France celui-ci était-il ambassadeur ?"
-  },
-  "qo9614h": {
-   "doc": [
-    "Hans Holbein the Younger - The Ambassadors.jpg",
-    "Hans Holbein le Jeune, Les Ambassadeurs, 1533"
-   ]
   },
   "qm488p2": {
    "doc": [
@@ -1106,15 +893,10 @@
     "JulesFerryBonnat.jpg",
     "Jules Ferry, par Léon Bonnat"
    ],
-   "legOu": "c"
+   "legOu": "c",
+   "q": "Qui a rendu l'école gratuite et obligatoire ?"
   },
   "q1t79u88": {
-   "doc": [
-    "JulesFerryBonnat.jpg",
-    "Jules Ferry, par Léon Bonnat"
-   ]
-  },
-  "qookaei": {
    "doc": [
     "JulesFerryBonnat.jpg",
     "Jules Ferry, par Léon Bonnat"
@@ -1131,7 +913,9 @@
     "Gustave Eiffel 1888 Nadar2.jpg",
     "Gustave Eiffel, photo de Nadar,1888"
    ],
-   "legOu": "c"
+   "legOu": "c",
+   "q": "Quel ingénieur a construit le squelette de fer de la statue \"La Liberté éclairant le monde\"?",
+   "docOu": "c"
   },
   "qkby9ve": {
    "doc": [
@@ -1160,13 +944,6 @@
    ]
   },
   "q1yynbac": {
-   "doc": [
-    "Lionel Royer - Vercingetorix Throwing down His Weapons at the feet of Julius Caesar.jpg",
-    "Vercingétorix jette ses armes aux pieds de César, peint par Lionel Royer en 1899"
-   ],
-   "docOu": "c"
-  },
-  "q14wp31s": {
    "doc": [
     "Lionel Royer - Vercingetorix Throwing down His Weapons at the feet of Julius Caesar.jpg",
     "Vercingétorix jette ses armes aux pieds de César, peint par Lionel Royer en 1899"
@@ -1207,21 +984,6 @@
     ]
    ]
   },
-  "qm55tvd": {
-   "doc": [
-    "Statue-Augustus.jpg",
-    "La statue d'Auguste dite « de Prima Porta »"
-   ],
-   "docOu": "c"
-  },
-  "qzxvb9i": {
-   "doc": [
-    "Statue-Augustus.jpg",
-    "La statue d'Auguste dite « de Prima Porta »"
-   ],
-   "docOu": "c",
-   "q": "Quel titre le Sénat a-t-il donné à Octave ?"
-  },
   "qykbpje": {
    "doc": [
     "Statue-Augustus.jpg",
@@ -1241,20 +1003,8 @@
     "Statue-Augustus.jpg",
     "La statue d'Auguste dite « de Prima Porta »"
    ],
-   "docOu": "c"
-  },
-  "qfxb3et": {
-   "doc": [
-    "Statue-Augustus.jpg",
-    "La statue d'Auguste dite « de Prima Porta »"
-   ],
-   "docOu": "c"
-  },
-  "q1ulaxce": {
-   "q": "Quelle mer était au centre de l'Empire romain ?"
-  },
-  "qsu3j5v": {
-   "q": "Contre qui Octave a-t-il gagné la bataille d'Actium ?"
+   "docOu": "c",
+   "q": "Quel titre le Sénat a-t-il donné à Octave ?"
   },
   "qgpmflp": {
    "doc": [
@@ -1286,16 +1036,6 @@
    ],
    "docOu": "c"
   },
-  "qilizty": {
-   "q": "Dans quel pays se trouve la ville de Delft ?"
-  },
-  "qm249kr": {
-   "q": "\"La Laitière\"  de Vermeer : d'où vient la lumière dans le tableau ?",
-   "doc": [
-    "Johannes Vermeer - Het melkmeisje - Google Art Project.jpg",
-    "Johannes Vermeer, La Laitière, 1658"
-   ]
-  },
   "q1lbr951": {
    "doc": [
     "Route-Marco-Polo-fr 001b.png",
@@ -1307,13 +1047,6 @@
    "doc": [
     "Les Polo devant Khubilai Khaan ms.B2.220r.jpg",
     "Les frères Polo, avec Marco, présentent à l’empereur Khubilai Khaan une fiole de l’huile de la lampe du Saint-Sépulcre et une lettre du pape Grégoire X, en 1274 (miniature du ms. B2, Bodleian, Oxford)."
-   ],
-   "docOu": "c"
-  },
-  "q1h1vt6i": {
-   "doc": [
-    "Caravane sur la Route de la soie - Atlas catalan.jpg",
-    "Caravanes sur la route de la soie"
    ],
    "docOu": "c"
   },
@@ -1354,41 +1087,12 @@
     ]
    ]
   },
-  "q1sanw3f": {
-   "doc": [
-    "Paris1944.jpg",
-    "Des foules de patriotes français bordent les Champs-Élysées pour célébrer la libération de Paris, le 26 août 1944"
-   ],
-   "docOu": "c",
-   "q": "Quand Paris a-t-il été libéré de l'occupation nazie?"
-  },
-  "q7ydfk4": {
-   "doc": [
-    "A tous les Francais. Appel du General de Gaulle, 18 juin 1940 - btv1b10209524t.jpg",
-    ""
-   ],
-   "docOu": "c"
-  },
   "q13s7bw3": {
    "doc": [
     "Robert Schuman 1958.jpg",
     "Portrait de Robert Schuman en 1958"
    ],
    "docOu": "c"
-  },
-  "q124y9o0": {
-   "q": "Dans le tableau \"La Montagne Sainte-Victoire avec un grand pin\" de Paul Cézanne, où les gens ont-ils construit leurs maisons ?",
-   "doc": [
-    "Mont Sainte-Victoire with Large Pine, by Paul Cézanne.jpg",
-    "Paul Cézanne, \"La Montagne Sainte-Victoire avec un grand pin\", 1887"
-   ]
-  },
-  "qvgphn2": {
-   "q": "Dans le tableau \"La Montagne Sainte-Victoire avec un grand pin\" de Paul Cézanne : quel arbre voit-on au premier plan ?",
-   "doc": [
-    "Mont Sainte-Victoire with Large Pine, by Paul Cézanne.jpg",
-    "Paul Cézanne, \"La Montagne Sainte-Victoire avec un grand pin\", 1887"
-   ]
   },
   "qeg6dy5": {
    "doc": [
@@ -1412,79 +1116,12 @@
    ],
    "docOu": "c"
   },
-  "qp843xq": {
-   "q": "Dans quelle ville que Rouget de Lisle a-t-il écrit \"La Marseillaise\"  ?",
-   "doc": [
-    "Pils rouget lisle chantant marseillaise mb (Musée).jpg",
-    "Rouget de Lisle, compositeur de « La Marseillaise », chante la chanson pour la première fois chez Dietrich, maire de Strasbourg (peinture de 1849 d’Isidore Pils, Musée historique de Strasbourg)."
-   ],
-   "docOu": "c"
-  },
-  "q1daqr3z": {
-   "doc": [
-    "Pils rouget lisle chantant marseillaise mb (Musée).jpg",
-    "Rouget de Lisle, compositeur de « La Marseillaise », chante la chanson pour la première fois chez Dietrich, maire de Strasbourg (peinture de 1849 d’Isidore Pils, Musée historique de Strasbourg)."
-   ],
-   "docOu": "c",
-   "q": "Pourquoi \"La Marseillaise\" est-elle nommée ainsi ?"
-  },
-  "qma1mor": {
-   "q": "Qu'est-ce que \"La Marseillaise\" est devenue ?",
-   "doc": [
-    "Pils rouget lisle chantant marseillaise mb (Musée).jpg",
-    "Rouget de Lisle, compositeur de « La Marseillaise », chante la chanson pour la première fois chez Dietrich, maire de Strasbourg (peinture de 1849 d’Isidore Pils, Musée historique de Strasbourg)."
-   ],
-   "docOu": "c"
-  },
-  "q2gqyo0": {
-   "q": "Où est-ce qu'on peut voir \"La Marseillaise\" sculptée dans la pierre ?",
-   "doc": [
-    "La Marseillaise, Arc de Triomphe, 2 August 2015.jpg",
-    "Le Départ des volontaires de 1792 ou La Marseillaise de François Rude, Arc de Triomphe, Paris."
-   ],
-   "docOu": "c",
-   "docs": [
-    [
-     "Front view of the Arc de Triomphe, Paris 23 February 2016.jpg",
-     ""
-    ]
-   ]
-  },
-  "qac69w0": {
-   "q": "\"La rue Montorgueil à Paris. Célébration du 30 juin 1878\" : comment Monet a-t-il peint les drapeaux ?",
-   "doc": [
-    "Claude Monet - The Rue Montorgueil in Paris. Celebration of June 30, 1878 - Google Art Project.jpg",
-    "Claude Monet, \"La rue Montorgueil à Paris. Célébration du 30 juin 1878\", 1878"
-   ],
-   "docOu": "c"
-  },
-  "qas4lw9": {
-   "doc": [
-    "Claude Monet - The Rue Montorgueil in Paris. Celebration of June 30, 1878 - Google Art Project.jpg",
-    "Claude Monet, \"La rue Montorgueil à Paris. Célébration du 30 juin 1878\", 1878"
-   ],
-   "docOu": "c",
-   "q": "Quel jour fête-t-on la fête nationale en France ?"
-  },
-  "q17fx6vz": {
-   "doc": [
-    "Otzi museo.jpg",
-    "Reconstruction des vêtements néolithiques d’Ötzi, incluant des outils de chasse et d’autres outils."
-   ],
-   "docOu": "c"
-  },
   "q3ugia5": {
    "doc": [
     "Landing of Columbus (2).jpg",
     "John Vanderlyn, Le débarquement de Colomb, 1847 "
    ],
    "docOu": "c"
-  },
-  "q1vl1cpn": {
-   "doc": [
-    "Abbaye de Cluny 2025 -20.jpg",
-    "L'abbaye de Cluny"
-   ]
   },
   "q1a5w9e": {
    "doc": [
@@ -1493,20 +1130,13 @@
    ],
    "docOu": "c"
   },
-  "q1svs2sd": {
-   "q": "Combien de chiffres a un code postal français ?"
-  },
-  "q1vsywho": {
-   "q": "Qui construit le toit d'une maison ?"
-  },
-  "q1r55vwf": {
-   "q": "Qui construit le toit d'une maison ?"
-  },
   "q2ncsk1": {
    "doc": [
     "Claude Monet - The Rue Montorgueil in Paris. Celebration of June 30, 1878 - Google Art Project.jpg",
     "Claude Monet, \"La rue Montorgueil à Paris. Célébration du 30 juin 1878\", 1878"
-   ]
+   ],
+   "q": "\"La rue Montorgueil à Paris. Célébration du 30 juin 1878\" : comment Monet a-t-il peint les drapeaux ?",
+   "docOu": "c"
   },
   "qsh36xf": {
    "doc": [
@@ -1515,21 +1145,6 @@
    ],
    "docOu": "c",
    "q": "Qui a peint \"La rue Montorgueil à Paris. Célébration du 30 juin 1878\" ?"
-  },
-  "q25o311": {
-   "q": "De quelle nationalité était Ernst Ludwig Kirchner ?",
-   "doc": [
-    "Kirchner - Self Portrait as a Soldier (1915).jpg",
-    " Ernst Ludwig Kirchner, \"Autoportrait en tant que soldat\", 1915"
-   ]
-  },
-  "qw14j12": {
-   "q": "Quel peintre a peint la gare Saint-Lazare ?",
-   "doc": [
-    "La Gare Saint-Lazare - Claude Monet.jpg",
-    "Claude Monet, \"La Gare Saint-Lazare\", 1877"
-   ],
-   "docOu": "c"
   },
   "q16b8aua": {
    "doc": [
@@ -1570,16 +1185,6 @@
    ],
    "docOu": "c"
   },
-  "qrvj5gk": {
-   "q": "\"L'École d'Athènes\" : qu'est-ce qu'une fresque ?"
-  },
-  "q1lvrntc": {
-   "q": "\"Impression, soleil levant\" : quel mouvement de peinture tire son nom de ce tableau ?",
-   "doc": [
-    "Monet - Impression, Sunrise.jpg",
-    "Claude Monet, \"Impression, soleil levant\", 1872"
-   ]
-  },
   "q61delh": {
    "doc": [
     "Robert Delaunay, 1926, Tour Eiffel, oil on canvas, 169 × 86 cm, Musée d'Art Moderne de la ville de Paris.jpg",
@@ -1595,20 +1200,15 @@
      "Robert Delaunay, Durchblick auf den Eiffelturm, 1910.jpg",
      "Robert Delaunay, La Tour Eiffel,1910"
     ]
-   ]
+   ],
+   "q": "Quel monument parisien Robert Delaunay a-t-il souvent peint ?"
   },
   "q1p8bhiw": {
    "doc": [
     "Monet - Impression, Sunrise.jpg",
     "Claude Monet, \"Impression, soleil levant\", 1872"
-   ]
-  },
-  "q1n1drf7": {
-   "q": "\"Impression, soleil levant\" : quel mouvement de peinture tire son nom de ce tableau ?",
-   "doc": [
-    "Monet - Impression, Sunrise.jpg",
-    "Claude Monet, \"Impression, soleil levant\", 1872"
    ],
+   "q": "\"Impression, soleil levant\" : quel mouvement de peinture tire son nom de ce tableau ?",
    "docOu": "c"
   },
   "qkwlzf0": {
@@ -1616,7 +1216,8 @@
     "La Gare Saint-Lazare - Claude Monet.jpg",
     "Claude Monet, \"La Gare Saint-Lazare\", 1877"
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "q": "Quel peintre a peint la gare Saint-Lazare ?"
   },
   "q1y1ccjx": {
    "q": "De quelle nationalité était Ernst Ludwig Kirchner ?",
@@ -1645,7 +1246,8 @@
    "doc": [
     "\"The School of Athens\" by Raffaello Sanzio da Urbino.jpg",
     "Raphaël, \"L’École d’Athènes\", 1511, Musées du Vatican"
-   ]
+   ],
+   "q": "\"L'École d'Athènes\" : qu'est-ce qu'une fresque ?"
   },
   "q1yqgmby": {
    "doc": [
@@ -1654,7 +1256,7 @@
    ],
    "legOu": "c"
   },
-  "q1h2oxss": {
+  "qeaglrb": {
    "doc": [
     "Kirchner - Self Portrait as a Soldier (1915).jpg",
     " Ernst Ludwig Kirchner, \"Autoportrait en tant que soldat\", 1915"
@@ -1662,40 +1264,10 @@
    "docOu": "c",
    "q": "Autoportrait en tant que soldat :  Ernst Ludwig Kirchner a-t-il vraiment perdu sa main à la guerre ?"
   },
-  "qeaglrb": {
-   "doc": [
-    "Kirchner - Self Portrait as a Soldier (1915).jpg",
-    " Ernst Ludwig Kirchner, \"Autoportrait en tant que soldat\", 1915"
-   ]
-  },
   "qw4pm0o": {
    "doc": [
     "Kirchner - Self Portrait as a Soldier (1915).jpg",
     " Ernst Ludwig Kirchner, \"Autoportrait en tant que soldat\", 1915"
-   ]
-  },
-  "qvx9ztr": {
-   "doc": [
-    "Kirchner - Self Portrait as a Soldier (1915).jpg",
-    " Ernst Ludwig Kirchner, \"Autoportrait en tant que soldat\", 1915"
-   ]
-  },
-  "q1evr068": {
-   "doc": [
-    "Kirchner - Self Portrait as a Soldier (1915).jpg",
-    " Ernst Ludwig Kirchner, \"Autoportrait en tant que soldat\", 1915"
-   ]
-  },
-  "qztecq9": {
-   "doc": [
-    "Hans Holbein the Younger - The Ambassadors.jpg",
-    "Hans Holbein le Jeune, Les Ambassadeurs, 1533"
-   ]
-  },
-  "q14ffu4y": {
-   "doc": [
-    "Hans Holbein the Younger - The Ambassadors.jpg",
-    "Hans Holbein le Jeune, Les Ambassadeurs, 1533"
    ]
   },
   "q1up0lvv": {
@@ -1705,13 +1277,6 @@
     "Jan Van Eyck, \"Les Epoux Arnolfini\", 1434"
    ],
    "legOu": "c"
-  },
-  "q1djgchp": {
-   "q": "\"Les Époux Arnolfini\" : que reflète le petit miroir rond au fond du tableau ?",
-   "doc": [
-    "Van Eyck - Arnolfini Portrait.jpg",
-    "Jan Van Eyck, \"Les Epoux Arnolfini\", 1434"
-   ]
   },
   "qqiz1gi": {
    "doc": [
@@ -1753,42 +1318,21 @@
     " Ernst Ludwig Kirchner, \"Autoportrait en tant que soldat\", 1915"
    ]
   },
-  "qo946nk": {
-   "doc": [
-    "La masacre de San Bartolomé, por François Dubois.jpg",
-    "François Dubois, \"Le Massacre de la Saint-Barthélemy\", 1580 environ"
-   ],
-   "legOu": "c",
-   "q": "Comment s'appelle le massacre de protestants de 1572 ?"
-  },
-  "q1hybzq1": {
-   "q": "Qui a écrit « L'Île au trésor » ?",
-   "doc": [
-    "Остров-сокровищ-первое-иллюстрированное-издание.jpg",
-    "Georges Roux, Illustration pour \"L'Ile au Trésor\", 1885"
-   ],
-   "docOu": "c"
-  },
-  "q1m7qcpg": {
-   "q": "Quelle œuvre raconte cette histoire ? Le jeune Jim Hawkins trouve la carte d'un trésor de pirate. Mais une partie de l'équipage obéit à Long John Silver.",
-   "doc": [
-    "Остров-сокровищ-первое-иллюстрированное-издание.jpg",
-    "Georges Roux, Illustration pour \"L'Ile au Trésor\", 1885"
-   ],
-   "docOu": "c"
-  },
   "q187hnhm": {
    "doc": [
     "Остров-сокровищ-первое-иллюстрированное-издание.jpg",
     "Georges Roux, Illustration pour \"L'Ile au Trésor\", 1885"
-   ]
+   ],
+   "q": "Qui a écrit « L'Île au trésor » ?",
+   "docOu": "c"
   },
   "qbtwruv": {
    "doc": [
     "Остров-сокровищ-первое-иллюстрированное-издание.jpg",
     "Georges Roux, Illustration pour \"L'Ile au Trésor\", 1885"
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "q": "Quelle œuvre raconte cette histoire ? Le jeune Jim Hawkins trouve la carte d'un trésor de pirate. Mais une partie de l'équipage obéit à Long John Silver."
   },
   "q1nzs9lz": {
    "doc": [
@@ -1796,14 +1340,6 @@
     "Louis Blériot, sur son monoplan."
    ],
    "legOu": "c"
-  },
-  "q1cmwm84": {
-   "q": "Émile Zola : que raconte le roman \"Germinal ?\"",
-   "doc": [
-    "Lire dans Gil Blas le 25 novembre Germinal par Emile Zola affiche, non identifié.jpg",
-    "Affiche publicitaire annonçant la publication de \"Germinal\" en feuilleton dans le journal \"Gil Bas\", 1884"
-   ],
-   "docOu": "c"
   },
   "qjee6vw": {
    "doc": [
@@ -1817,24 +1353,18 @@
     "Lire dans Gil Blas le 25 novembre Germinal par Emile Zola affiche, non identifié.jpg",
     "Affiche publicitaire annonçant la publication de \"Germinal\" en feuilleton dans le journal \"Gil Bas\", 1884"
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "q": "Émile Zola : que raconte le roman \"Germinal ?\""
   },
   "q17w6uom": {
    "doc": [
     "Lire dans Gil Blas le 25 novembre Germinal par Emile Zola affiche, non identifié.jpg",
     "Affiche publicitaire annonçant la publication de \"Germinal\" en feuilleton dans le journal \"Gil Bas\", 1884"
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "q": "Qui a écrit « Germinal » ?"
   },
   "qcu1xz1": {
-   "doc": [
-    "Lire dans Gil Blas le 25 novembre Germinal par Emile Zola affiche, non identifié.jpg",
-    "Affiche publicitaire annonçant la publication de \"Germinal\" en feuilleton dans le journal \"Gil Bas\", 1884"
-   ],
-   "docOu": "c"
-  },
-  "q1v711ha": {
-   "q": "Qui a écrit « Germinal » ?",
    "doc": [
     "Lire dans Gil Blas le 25 novembre Germinal par Emile Zola affiche, non identifié.jpg",
     "Affiche publicitaire annonçant la publication de \"Germinal\" en feuilleton dans le journal \"Gil Bas\", 1884"
@@ -1862,12 +1392,6 @@
    ],
    "docOu": "c"
   },
-  "qx5s2u9": {
-   "doc": [
-    "Charles Le Brun - Louis XIV Visiting the Gobelins Factory - WGA12552.jpg",
-    " Tapisserie inspirée d'un carton de Charles Le Brun, Louis XIV visitant l’usine des Gobelins,\t1673 "
-   ]
-  },
   "q129mdai": {
    "doc": [
     "Vue aérienne du domaine de Versailles par ToucanWings - Creative Commons By Sa 3.0 - 083.jpg",
@@ -1889,33 +1413,6 @@
    ],
    "docOu": "c"
   },
-  "quj8myz": {
-   "q": "Qui a réalisé le film « Billy Elliot » ?"
-  },
-  "q1n0gr8b": {
-   "q": "Qui a réalisé le film « E.T. l'extra-terrestre » ?"
-  },
-  "q11nx2k1": {
-   "q": "Qui a réalisé le film « Les Choristes » ?"
-  },
-  "q14v0c9": {
-   "q": "Qui a réalisé le film « Paddington » ?"
-  },
-  "q1uezc5j": {
-   "q": "Qui a réalisé le film « La Couleur des sentiments » ?"
-  },
-  "q1u7c762": {
-   "q": "Qui a réalisé le film « Au revoir les enfants » ?"
-  },
-  "q1mtohjq": {
-   "q": "Qui a réalisé le film « Les Sentiers de la gloire » ?"
-  },
-  "qeblkr0": {
-   "q": "Qui a réalisé le film « Les Aventures de Robin des Bois » ?"
-  },
-  "qmkaxe6": {
-   "q": "Qui a réalisé le film « Le Voyage de Fanny » ?"
-  },
   "q9eab38": {
    "doc": [
     "Jean Geoffroy - En classe, le travail des petits.jpg",
@@ -1927,7 +1424,8 @@
     "Jean Geoffroy - En classe, le travail des petits.jpg",
     " Henri Jules Jean Geoffroy, \"En classe, le travail des petits\", 1889"
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "q": "Avec quoi écrivaient les élèves d'autrefois ?"
   },
   "q1pdy0ky": {
    "doc": [
@@ -1965,20 +1463,6 @@
    "docOu": "c"
   },
   "q129oogq": {
-   "doc": [
-    "Sales contract Shuruppak Louvre AO3766.jpg",
-    "Contrat sumérien : vente d’un champ et d’une maison, en écriture pré-cunéiforme, vers 2600 av. J.-C, Musée du Louvre"
-   ],
-   "docOu": "c"
-  },
-  "qbpvz1q": {
-   "doc": [
-    "Sales contract Shuruppak Louvre AO3766.jpg",
-    "Contrat sumérien : vente d’un champ et d’une maison, en écriture pré-cunéiforme, vers 2600 av. J.-C, Musée du Louvre"
-   ],
-   "docOu": "c"
-  },
-  "qxoz0ac": {
    "doc": [
     "Sales contract Shuruppak Louvre AO3766.jpg",
     "Contrat sumérien : vente d’un champ et d’une maison, en écriture pré-cunéiforme, vers 2600 av. J.-C, Musée du Louvre"
@@ -2040,19 +1524,7 @@
     "Fernand Léger, \"La Ville\", 1919"
    ]
   },
-  "q69zy25": {
-   "doc": [
-    "Turner-rain-steam-and-speed.jpg",
-    "William Turner, \"Pluie, vapeur et vitesse\", 1844"
-   ]
-  },
   "qouk3md": {
-   "doc": [
-    "Turner-rain-steam-and-speed.jpg",
-    "William Turner, \"Pluie, vapeur et vitesse\", 1844"
-   ]
-  },
-  "qd4znym": {
    "doc": [
     "Turner-rain-steam-and-speed.jpg",
     "William Turner, \"Pluie, vapeur et vitesse\", 1844"
@@ -2134,25 +1606,13 @@
    ],
    "docOu": "c"
   },
-  "q1l3l5w1": {
-   "q": "Quelle œuvre raconte cette histoire ? Un éléphant à carreaux de toutes les couleurs voudrait être gris comme les autres."
-  },
-  "qnu9xu6": {
-   "q": "Qui a écrit « No et moi » ?"
-  },
   "q1kx1tlr": {
    "doc": [
     "La masacre de San Bartolomé, por François Dubois.jpg",
     "François Dubois, \"Le Massacre de la Saint-Barthélemy\", 1580 environ"
    ],
-   "legOu": "c"
-  },
-  "quhxb4f": {
-   "doc": [
-    "La masacre de San Bartolomé, por François Dubois.jpg",
-    "François Dubois, \"Le Massacre de la Saint-Barthélemy\", 1580 environ"
-   ],
-   "legOu": "c"
+   "legOu": "c",
+   "q": "Comment s'appelle le massacre de protestants de 1572 ?"
   },
   "qqk2cto": {
    "q": "Où peut-on voir \"Le Sacre de Napoléon\" aujourd'hui ?",
@@ -2189,25 +1649,12 @@
     ]
    ]
   },
-  "q1f6f2qk": {
-   "doc": [
-    "Le Sacre de Napoléon, David, 1804.jpg",
-    "\t Jacques-Louis David, \"Le Sacre de l’empereur Napoléon Ier et le couronnement de l’impératrice Joséphine dans la cathédrale Notre-Dame de Paris, le 2 décembre 1804\", 1807"
-   ],
-   "legOu": "c"
-  },
   "qbwmaqv": {
    "doc": [
     "Panthéon - Le Sacre de Charles VII (hlw16 0302) cropped.jpg",
     "Jules-Eugène Lenepveu, Le Couronnement de Charles VII avec Jeanne d’Arc debout derrière lui, 1890"
    ],
    "docOu": "c"
-  },
-  "q1o5swgu": {
-   "q": "Quels bateaux géants arrivent aujourd'hui au Havre ?"
-  },
-  "q1tdhtgj": {
-   "q": "Comment le tee-shirt arrive-t-il d'Asie jusqu'en France ?"
   },
   "qlgxyjg": {
    "doc": [
@@ -2236,20 +1683,6 @@
     "Portrait de François Ier, par Jean Clouet"
    ]
   },
-  "qwscyw": {
-   "doc": [
-    "François Ier Louvre.jpg",
-    "Portrait de François Ier, par Jean Clouet"
-   ]
-  },
-  "qcngss9": {
-   "doc": [
-    "François Ier Louvre.jpg",
-    "Portrait de François Ier, par Jean Clouet"
-   ],
-   "docOu": "c",
-   "q": "Quelle langue l'ordonnance de Villers-Cotterêts impose-t-elle dans les actes officiels ?"
-  },
   "q1kvck43": {
    "doc": [
     "François Ier Louvre.jpg",
@@ -2267,18 +1700,8 @@
      "Front view of the Arc de Triomphe, Paris 23 February 2016.jpg",
      ""
     ]
-   ]
-  },
-  "q1wrb0fu": {
-   "doc": [
-    "François Ier Louvre.jpg",
-    "Portrait de François Ier, par Jean Clouet"
    ],
-   "docOu": "c",
-   "q": "Quelle langue l'ordonnance de Villers-Cotterêts impose-t-elle dans les actes officiels ?"
-  },
-  "qvud70j": {
-   "q": "Entre qui étaient les guerres de Religion ?"
+   "q": "Où est-ce qu'on peut voir \"La Marseillaise\" sculptée dans la pierre ?"
   },
   "q1xie1ij": {
    "doc": [
@@ -2286,9 +1709,6 @@
     "Le château de Pau"
    ],
    "docOu": "c"
-  },
-  "q1vwcdc0": {
-   "q": "Entre qui étaient les guerres de Religion ?"
   },
   "q1sg34ni": {
    "docOu": "c",
@@ -2310,44 +1730,6 @@
     "Le Roi David entouré de musiciens (Bible d'Olomouc, XVe siècle)."
    ]
   },
-  "q1tz7qnv": {
-   "q": "Que transportaient les navires négriers ?"
-  },
-  "q1w3sml4": {
-   "q": "En quelle année la Convention a-t-elle aboli l'esclavage pour la première fois ?"
-  },
-  "qzbtxfp": {
-   "q": "Quel régime a aboli l'esclavage en 1848 ?",
-   "doc": [
-    "Biard Abolition de l'esclavage 1849.jpg",
-    "L'abolition de l'esclavage dans les colonies françaises, par François-Auguste Biard (1849)"
-   ]
-  },
-  "qn08re8": {
-   "q": "Qu'a aboli le décret du 27 avril 1848 ?",
-   "doc": [
-    "Biard Abolition de l'esclavage 1849.jpg",
-    "L'abolition de l'esclavage dans les colonies françaises, par François-Auguste Biard (1849)"
-   ],
-   "docOu": "c"
-  },
-  "q16poyb7": {
-   "q": "Qu'a aboli le décret du 27 avril 1848 ?",
-   "doc": [
-    "Biard Abolition de l'esclavage 1849.jpg",
-    "L'abolition de l'esclavage dans les colonies françaises, par François-Auguste Biard (1849)"
-   ]
-  },
-  "q1i2pr6u": {
-   "q": "Quel régime a aboli l'esclavage en 1848 ?",
-   "doc": [
-    "Biard Abolition de l'esclavage 1849.jpg",
-    "L'abolition de l'esclavage dans les colonies françaises, par François-Auguste Biard (1849)"
-   ]
-  },
-  "qko0kzf": {
-   "q": "En quelle année la Convention a-t-elle aboli l'esclavage pour la première fois ?"
-  },
   "q1klwb29": {
    "doc": [
     "Biard Abolition de l'esclavage 1849.jpg",
@@ -2358,19 +1740,16 @@
    "doc": [
     "Biard Abolition de l'esclavage 1849.jpg",
     "L'abolition de l'esclavage dans les colonies françaises, par François-Auguste Biard (1849)"
-   ]
+   ],
+   "q": "Quel régime a aboli l'esclavage en 1848 ?"
   },
   "q161a2k8": {
    "doc": [
     "Biard Abolition de l'esclavage 1849.jpg",
     "L'abolition de l'esclavage dans les colonies françaises, par François-Auguste Biard (1849)"
-   ]
-  },
-  "q1iy0l89": {
-   "doc": [
-    "Biard Abolition de l'esclavage 1849.jpg",
-    "L'abolition de l'esclavage dans les colonies françaises, par François-Auguste Biard (1849)"
-   ]
+   ],
+   "q": "Qu'a aboli le décret du 27 avril 1848 ?",
+   "docOu": "c"
   },
   "qqrwlry": {
    "doc": [
@@ -2385,9 +1764,6 @@
     "Alexander Kucharsky, \"Portrait d'Olympe de Gouges\""
    ],
    "docOu": "c"
-  },
-  "qrb1cni": {
-   "q": "En quelle année les Françaises ont-elles obtenu le droit de vote ?"
   },
   "q1m5dmkc": {
    "doc": [
@@ -2410,9 +1786,6 @@
    ],
    "docOu": "c"
   },
-  "q84xfl9": {
-   "q": "En quelle année les Françaises ont-elles obtenu le droit de vote ?"
-  },
   "qr97lm2": {
    "doc": [
     "Olympe de Gouges.png",
@@ -2431,12 +1804,6 @@
    "docOu": "c"
   },
   "q15rwd5z": {
-   "doc": [
-    "Jacques-Louis David - Le Sacre de Napoléon.jpg",
-    "\"Le Sacre de Napoléon\", par Jacques-Louis David"
-   ]
-  },
-  "qcg5etz": {
    "doc": [
     "Jacques-Louis David - Le Sacre de Napoléon.jpg",
     "\"Le Sacre de Napoléon\", par Jacques-Louis David"
@@ -2467,21 +1834,8 @@
      "Vengeance de Clovis.jpg",
      "Un an plus tard, Clovis se venge"
     ]
-   ]
-  },
-  "q1s85f2e": {
-   "q": "Que s'est-il passé à Soissons ?",
-   "doc": [
-    "Clovis Ier et le vase de Soissons.jpg",
-    "Le soldat brise le vase que Clovis voulait rendre à l'évêque Rémi"
    ],
-   "docOu": "c",
-   "docs": [
-    [
-     "Vengeance de Clovis.jpg",
-     "Un an plus tard, Clovis se venge"
-    ]
-   ]
+   "q": "Que s'est-il passé à Soissons ?"
   },
   "q1yxlneb": {
    "doc": [
@@ -2527,15 +1881,6 @@
    "doc": [
     "General Charles de Gaulle in 1945.jpg",
     "Le général de Gaulle"
-   ]
-  },
-  "q142zc3e": {
-   "q": "Quel était le symbole de la France libre ?"
-  },
-  "qy6u1r8": {
-   "doc": [
-    "Affiche A tous les Français 05-04063.jpg",
-    "L'affiche « À tous les Français », Londres, 1940"
    ]
   },
   "q8xnep3": {
@@ -2612,13 +1957,6 @@
    ],
    "docOu": "c"
   },
-  "q5quxvf": {
-   "doc": [
-    "Prise de la Bastille.jpg",
-    "La prise de la Bastille, peinte par Jean-Pierre Houël"
-   ],
-   "docOu": "c"
-  },
   "q1aeivfv": {
    "q": "Quelle révolution montre \"La Liberté guidant le peuple\" ?",
    "doc": [
@@ -2627,38 +1965,10 @@
    ],
    "docOu": "c"
   },
-  "q1iees2q": {
-   "doc": [
-    "Facade-notre-dame-paris-ciel-bleu.JPG",
-    "Notre-Dame de Paris"
-   ]
-  },
   "qrwwuqi": {
    "doc": [
     "Facade-notre-dame-paris-ciel-bleu.JPG",
     "Notre-Dame de Paris"
-   ]
-  },
-  "q60gu2n": {
-   "q": "Qui a écrit « Otto, autobiographie d'un ours en peluche » ?"
-  },
-  "qi2irl2": {
-   "q": "Au Moyen Âge, que faisaient les paysans au mois de juin ?"
-  },
-  "q1xe0695": {
-   "q": "Comment s'appelle la récolte du raisin ?"
-  },
-  "qusgsvz": {
-   "doc": [
-    "Alexander the Great mosaic (cropped).jpg",
-    "Mosaïque d'Alexandre, maison du Faune, Pompéi, vers 100 av. J.-C."
-   ],
-   "docOu": "c",
-   "docs": [
-    [
-     "Battle of Issus mosaic - Museo Archeologico Nazionale - Naples 2013-05-16 16-25-06 BW.jpg",
-     ""
-    ]
    ]
   },
   "q18tc8kx": {
@@ -2668,56 +1978,11 @@
    ],
    "docOu": "c"
   },
-  "q7mn5lf": {
-   "q": "Au temps d'Haroun al-Rachid, dans quelle langue les savants de Bagdad ont-ils traduit les livres grecs ?"
-  },
-  "qb2w2cx": {
-   "q": "Que veut dire « calife » ?"
-  },
-  "q175hii8": {
-   "q": "Au temps d'Haroun al-Rachid, dans quelle langue les savants de Bagdad ont-ils traduit les livres grecs ?"
-  },
-  "qk5f3t4": {
-   "q": "D'où viennent, au départ, les chiffres que nous appelons arabes ?"
-  },
-  "qgssgxf": {
-   "q": "Au temps de Périclès, qui n'était pas citoyen à Athènes ?"
-  },
-  "qcz9j2o": {
-   "q": "Au temps de Périclès, qui n'était pas citoyen à Athènes ?"
-  },
-  "q17651ys": {
-   "q": "Au temps de Périclès, comment s'appelait la colline où votaient les citoyens ?"
-  },
-  "qm6rhms": {
-   "q": "Au temps de Périclès, contre quelle cité Athènes est-elle entrée en guerre en 431 avant Jésus-Christ ?"
-  },
-  "qmq6569": {
-   "q": "A quelle déesse le Parthénon est-il dédié ?"
-  },
-  "q4u27dz": {
-   "q": "Que veut dire « démocratie » ?"
-  },
-  "q1ysva90": {
-   "q": "Que veut dire « démocratie » ?"
-  },
   "qjnbse7": {
    "q": "Dans le tableau d'Holbein, quels objets montrent l'intérêt des Ambassadeurs pour les grandes découvertes ?"
   },
   "q156okpj": {
    "q": "Si on enlève aux naissances les décès, on obtient..."
-  },
-  "q1bt0f4d": {
-   "q": "Comment s'appelle le grand filet traîné par un chalutier ?"
-  },
-  "q1pxmwsf": {
-   "q": "Où le poisson est-il vendu au retour de la pêche ?"
-  },
-  "q1crnxya": {
-   "q": "A quoi servent les quotas de pêche ?"
-  },
-  "q1a12oku": {
-   "q": "Comment s'appelle le grand filet traîné par un chalutier ?"
   },
   "qpnql5i": {
    "q": "Si aux arrivées de population on enlève les départs, on obtient …"
@@ -2726,10 +1991,7 @@
    "e": "Le <strong>tropique du Cancer</strong> (23° Nord) ; au sud, le <strong>tropique du Capricorne</strong> (23° Sud). Entre les deux : la zone intertropicale, chaude."
   },
   "q120eyk": {
-   "q": "Sur une carte au vingt-cinq millième, que représente 1 cm ?"
-  },
-  "qrlb3z4": {
-   "q": "La randonnée : sur une carte au vingt-cinq millième, que représente 1 cm ?",
+   "q": "Sur une carte au vingt-cinq millième, que représente 1 cm ?",
    "e": "1 centimètre représente <strong>250 mètres</strong>."
   },
   "qaws9my": {
@@ -2778,6 +2040,397 @@
   },
   "q1jjsoyc": {
    "q": "Ce panneau de mosaïque de coquillages et de lapis-lazuli, «l'étendard d'Ur », montre…"
+  },
+  "q1u6pidl": {
+   "doc": [
+    "King Hugh Capet.jpg",
+    " Charles de Steuben, Hughes Capet, 1837, Château de Versailles"
+   ],
+   "docOu": "c"
+  },
+  "q1vnwm06": {
+   "doc": [
+    "Lenepveu, Jeanne d'Arc au siège d'Orléans.jpg",
+    "Jules Eugène Lenepveu, Jeanne d'Arc en armure devant Orléans, 1886-1890"
+   ],
+   "docOu": "c"
+  },
+  "q177li58": {
+   "q": "Comment appelle-t-on aujourd'hui le maître de l'école primaire ?"
+  },
+  "q1b8zcih": {
+   "doc": [
+    "Landing of Columbus (2).jpg",
+    "John Vanderlyn, Le débarquement de Colomb, 1847 "
+   ],
+   "docOu": "c"
+  },
+  "qx45t75": {
+   "doc": [
+    "Landing of Columbus (2).jpg",
+    "John Vanderlyn, Le débarquement de Colomb, 1847 "
+   ],
+   "docOu": "c"
+  },
+  "q4kdgbg": {
+   "doc": [
+    "Landing of Columbus (2).jpg",
+    "John Vanderlyn, Le débarquement de Colomb, 1847 "
+   ],
+   "docOu": "c"
+  },
+  "q133gki8": {
+   "q": " Qui a écrit « Le Petit Nicolas » ?"
+  },
+  "q1yj8zyr": {
+   "q": "Quelle œuvre raconte cette histoire ? La récré, les copains, la maîtresse, les bêtises : la vie d'un écolier des années cinquante."
+  },
+  "q1agd4hu": {
+   "q": "\"Les Moissonneurs\" de Pieter Bruegel l’Ancien : que coupent les paysans du tableau ?",
+   "doc": [
+    "The Harvesters.jpg",
+    "Pieter Bruegel l’Ancien, Les Moissonneurs, 1565"
+   ]
+  },
+  "q1btif8i": {
+   "q": "Pourquoi un tableau ancien est-il une trace du passé ?",
+   "doc": [
+    "The Harvesters.jpg",
+    "Pieter Bruegel l’Ancien, Les Moissonneurs, 1565"
+   ]
+  },
+  "q1cp18zm": {
+   "q": "Que s'est-il passé pour la Gaule après la bataille d'Alésia ?"
+  },
+  "q1iem326": {
+   "q": "Que veut dire « école laïque » ?"
+  },
+  "q16nz3w4": {
+   "q": "Dans quelle ville siège le Parlement européen ?"
+  },
+  "qarjmw6": {
+   "q": "Comment se protège-t-on aujourd'hui des submersions marines ?"
+  },
+  "q1wvdk5z": {
+   "doc": [
+    "Charlemagne Emperor.jpg",
+    "Louis-Félix Amiel, Charlemagne empereur d’Occident, 1837 "
+   ]
+  },
+  "q1ynbshe": {
+   "doc": [
+    "JulesFerryBonnat.jpg",
+    "Jules Ferry, par Léon Bonnat"
+   ]
+  },
+  "qu0onu7": {
+   "doc": [
+    "Lionel Royer - Vercingetorix Throwing down His Weapons at the feet of Julius Caesar.jpg",
+    "Vercingétorix jette ses armes aux pieds de César, peint par Lionel Royer en 1899"
+   ],
+   "docOu": "c"
+  },
+  "q1lxfg84": {
+   "doc": [
+    "Statue-Augustus.jpg",
+    "La statue d'Auguste dite « de Prima Porta »"
+   ],
+   "docOu": "c"
+  },
+  "q77ia2v": {
+   "q": "Quelle mer était au centre de l'Empire romain ?"
+  },
+  "q1r9z2ga": {
+   "q": "Contre qui Octave a-t-il gagné la bataille d'Actium ?"
+  },
+  "qybnpnb": {
+   "q": "Dans quel pays se trouve la ville de Delft ?"
+  },
+  "q1qdo68a": {
+   "q": "\"La Laitière\"  de Vermeer : d'où vient la lumière dans le tableau ?",
+   "doc": [
+    "Johannes Vermeer - Het melkmeisje - Google Art Project.jpg",
+    "Johannes Vermeer, La Laitière, 1658"
+   ]
+  },
+  "q15qeg0c": {
+   "doc": [
+    "Caravane sur la Route de la soie - Atlas catalan.jpg",
+    "Caravanes sur la route de la soie"
+   ],
+   "docOu": "c"
+  },
+  "q7xjl99": {
+   "doc": [
+    "Paris1944.jpg",
+    "Des foules de patriotes français bordent les Champs-Élysées pour célébrer la libération de Paris, le 26 août 1944"
+   ],
+   "docOu": "c",
+   "q": "Quand Paris a-t-il été libéré de l'occupation nazie?"
+  },
+  "q1imyuxu": {
+   "doc": [
+    "A tous les Francais. Appel du General de Gaulle, 18 juin 1940 - btv1b10209524t.jpg",
+    ""
+   ],
+   "docOu": "c"
+  },
+  "qsxij6i": {
+   "q": "Dans le tableau \"La Montagne Sainte-Victoire avec un grand pin\" de Paul Cézanne, où les gens ont-ils construit leurs maisons ?",
+   "doc": [
+    "Mont Sainte-Victoire with Large Pine, by Paul Cézanne.jpg",
+    "Paul Cézanne, \"La Montagne Sainte-Victoire avec un grand pin\", 1887"
+   ]
+  },
+  "q16h899g": {
+   "q": "Dans le tableau \"La Montagne Sainte-Victoire avec un grand pin\" de Paul Cézanne : quel arbre voit-on au premier plan ?",
+   "doc": [
+    "Mont Sainte-Victoire with Large Pine, by Paul Cézanne.jpg",
+    "Paul Cézanne, \"La Montagne Sainte-Victoire avec un grand pin\", 1887"
+   ]
+  },
+  "q1hpwtvi": {
+   "q": "Dans quelle ville que Rouget de Lisle a-t-il écrit \"La Marseillaise\"  ?",
+   "doc": [
+    "Pils rouget lisle chantant marseillaise mb (Musée).jpg",
+    "Rouget de Lisle, compositeur de « La Marseillaise », chante la chanson pour la première fois chez Dietrich, maire de Strasbourg (peinture de 1849 d’Isidore Pils, Musée historique de Strasbourg)."
+   ],
+   "docOu": "c"
+  },
+  "q1v0ppkf": {
+   "doc": [
+    "Pils rouget lisle chantant marseillaise mb (Musée).jpg",
+    "Rouget de Lisle, compositeur de « La Marseillaise », chante la chanson pour la première fois chez Dietrich, maire de Strasbourg (peinture de 1849 d’Isidore Pils, Musée historique de Strasbourg)."
+   ],
+   "docOu": "c",
+   "q": "Pourquoi \"La Marseillaise\" est-elle nommée ainsi ?"
+  },
+  "q5i6kuj": {
+   "q": "Qu'est-ce que \"La Marseillaise\" est devenue ?",
+   "doc": [
+    "Pils rouget lisle chantant marseillaise mb (Musée).jpg",
+    "Rouget de Lisle, compositeur de « La Marseillaise », chante la chanson pour la première fois chez Dietrich, maire de Strasbourg (peinture de 1849 d’Isidore Pils, Musée historique de Strasbourg)."
+   ],
+   "docOu": "c"
+  },
+  "qv8lpg8": {
+   "doc": [
+    "Claude Monet - The Rue Montorgueil in Paris. Celebration of June 30, 1878 - Google Art Project.jpg",
+    "Claude Monet, \"La rue Montorgueil à Paris. Célébration du 30 juin 1878\", 1878"
+   ],
+   "docOu": "c",
+   "q": "Quel jour fête-t-on la fête nationale en France ?"
+  },
+  "q1pzljeq": {
+   "doc": [
+    "Otzi museo.jpg",
+    "Reconstruction des vêtements néolithiques d’Ötzi, incluant des outils de chasse et d’autres outils."
+   ],
+   "docOu": "c"
+  },
+  "q1xrut21": {
+   "doc": [
+    "Abbaye de Cluny 2025 -20.jpg",
+    "L'abbaye de Cluny"
+   ]
+  },
+  "qqnulji": {
+   "q": "Combien de chiffres a un code postal français ?"
+  },
+  "qnef1kr": {
+   "q": "Qui construit le toit d'une maison ?"
+  },
+  "qxyeyh2": {
+   "doc": [
+    "Hans Holbein the Younger - The Ambassadors.jpg",
+    "Hans Holbein le Jeune, Les Ambassadeurs, 1533"
+   ]
+  },
+  "qd8f8du": {
+   "q": "\"Les Époux Arnolfini\" : que reflète le petit miroir rond au fond du tableau ?",
+   "doc": [
+    "Van Eyck - Arnolfini Portrait.jpg",
+    "Jan Van Eyck, \"Les Epoux Arnolfini\", 1434"
+   ]
+  },
+  "q1tls99k": {
+   "q": "Qui a réalisé le film « Billy Elliot » ?"
+  },
+  "qfewjum": {
+   "q": "Qui a réalisé le film « E.T. l'extra-terrestre » ?"
+  },
+  "q1ysbp14": {
+   "q": "Qui a réalisé le film « Les Choristes » ?"
+  },
+  "qk43j3i": {
+   "q": "Qui a réalisé le film « Paddington » ?"
+  },
+  "q14zg92p": {
+   "q": "Qui a réalisé le film « La Couleur des sentiments » ?"
+  },
+  "q232alr": {
+   "q": "Qui a réalisé le film « Au revoir les enfants » ?"
+  },
+  "qx04o72": {
+   "q": "Qui a réalisé le film « Les Sentiers de la gloire » ?"
+  },
+  "ql0mgkg": {
+   "q": "Qui a réalisé le film « Les Aventures de Robin des Bois » ?"
+  },
+  "qrfr3o0": {
+   "q": "Qui a réalisé le film « Le Voyage de Fanny » ?"
+  },
+  "qkwwt9o": {
+   "doc": [
+    "Sales contract Shuruppak Louvre AO3766.jpg",
+    "Contrat sumérien : vente d’un champ et d’une maison, en écriture pré-cunéiforme, vers 2600 av. J.-C, Musée du Louvre"
+   ],
+   "docOu": "c"
+  },
+  "q771va": {
+   "doc": [
+    "Sales contract Shuruppak Louvre AO3766.jpg",
+    "Contrat sumérien : vente d’un champ et d’une maison, en écriture pré-cunéiforme, vers 2600 av. J.-C, Musée du Louvre"
+   ],
+   "docOu": "c"
+  },
+  "q1um6x52": {
+   "q": "Quelle œuvre raconte cette histoire ? Un éléphant à carreaux de toutes les couleurs voudrait être gris comme les autres."
+  },
+  "q1i1609v": {
+   "q": "Qui a écrit « No et moi » ?"
+  },
+  "q1ccnhn1": {
+   "doc": [
+    "La masacre de San Bartolomé, por François Dubois.jpg",
+    "François Dubois, \"Le Massacre de la Saint-Barthélemy\", 1580 environ"
+   ],
+   "legOu": "c"
+  },
+  "qnwndcu": {
+   "doc": [
+    "Le Sacre de Napoléon, David, 1804.jpg",
+    "\t Jacques-Louis David, \"Le Sacre de l’empereur Napoléon Ier et le couronnement de l’impératrice Joséphine dans la cathédrale Notre-Dame de Paris, le 2 décembre 1804\", 1807"
+   ],
+   "legOu": "c"
+  },
+  "q1enx77a": {
+   "q": "Quels bateaux géants arrivent aujourd'hui au Havre ?"
+  },
+  "qt44xtd": {
+   "q": "Comment le tee-shirt arrive-t-il d'Asie jusqu'en France ?"
+  },
+  "q1czybpz": {
+   "doc": [
+    "François Ier Louvre.jpg",
+    "Portrait de François Ier, par Jean Clouet"
+   ]
+  },
+  "q1v6riol": {
+   "doc": [
+    "François Ier Louvre.jpg",
+    "Portrait de François Ier, par Jean Clouet"
+   ],
+   "docOu": "c",
+   "q": "Quelle langue l'ordonnance de Villers-Cotterêts impose-t-elle dans les actes officiels ?"
+  },
+  "qejhs8f": {
+   "q": "Entre qui étaient les guerres de Religion ?"
+  },
+  "qcr5k6r": {
+   "q": "Que transportaient les navires négriers ?"
+  },
+  "q83jgrt": {
+   "q": "En quelle année la Convention a-t-elle aboli l'esclavage pour la première fois ?"
+  },
+  "q1xqoerf": {
+   "doc": [
+    "Biard Abolition de l'esclavage 1849.jpg",
+    "L'abolition de l'esclavage dans les colonies françaises, par François-Auguste Biard (1849)"
+   ]
+  },
+  "q1d2j2kq": {
+   "q": "En quelle année les Françaises ont-elles obtenu le droit de vote ?"
+  },
+  "qf6ucax": {
+   "doc": [
+    "Jacques-Louis David - Le Sacre de Napoléon.jpg",
+    "\"Le Sacre de Napoléon\", par Jacques-Louis David"
+   ]
+  },
+  "q21h5fg": {
+   "q": "Quel était le symbole de la France libre ?"
+  },
+  "qtvqy7a": {
+   "doc": [
+    "Affiche A tous les Français 05-04063.jpg",
+    "L'affiche « À tous les Français », Londres, 1940"
+   ]
+  },
+  "qsy9fp5": {
+   "doc": [
+    "Prise de la Bastille.jpg",
+    "La prise de la Bastille, peinte par Jean-Pierre Houël"
+   ],
+   "docOu": "c"
+  },
+  "q1lmu3xc": {
+   "doc": [
+    "Facade-notre-dame-paris-ciel-bleu.JPG",
+    "Notre-Dame de Paris"
+   ]
+  },
+  "qx4fvk1": {
+   "q": "Qui a écrit « Otto, autobiographie d'un ours en peluche » ?"
+  },
+  "q1rkwsxr": {
+   "q": "Au Moyen Âge, que faisaient les paysans au mois de juin ?"
+  },
+  "q1hzm5kg": {
+   "q": "Comment s'appelle la récolte du raisin ?"
+  },
+  "qprjz1j": {
+   "doc": [
+    "Alexander the Great mosaic (cropped).jpg",
+    "Mosaïque d'Alexandre, maison du Faune, Pompéi, vers 100 av. J.-C."
+   ],
+   "docOu": "c",
+   "docs": [
+    [
+     "Battle of Issus mosaic - Museo Archeologico Nazionale - Naples 2013-05-16 16-25-06 BW.jpg",
+     ""
+    ]
+   ]
+  },
+  "qsy8yx8": {
+   "q": "Au temps d'Haroun al-Rachid, dans quelle langue les savants de Bagdad ont-ils traduit les livres grecs ?"
+  },
+  "q1ux1ukt": {
+   "q": "Que veut dire « calife » ?"
+  },
+  "q15i5bp0": {
+   "q": "D'où viennent, au départ, les chiffres que nous appelons arabes ?"
+  },
+  "q1gp2k8o": {
+   "q": "Au temps de Périclès, qui n'était pas citoyen à Athènes ?"
+  },
+  "qex14ks": {
+   "q": "Au temps de Périclès, contre quelle cité Athènes est-elle entrée en guerre en 431 avant Jésus-Christ ?"
+  },
+  "qt3vs2h": {
+   "q": "A quelle déesse le Parthénon est-il dédié ?"
+  },
+  "q1h4j4f": {
+   "q": "Que veut dire « démocratie » ?"
+  },
+  "quosmic": {
+   "q": "Comment s'appelle le grand filet traîné par un chalutier ?"
+  },
+  "q1b08izq": {
+   "q": "Où le poisson est-il vendu au retour de la pêche ?"
+  },
+  "q13qh3uj": {
+   "q": "A quoi servent les quotas de pêche ?"
   }
  },
  "ajouts": []
