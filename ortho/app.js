@@ -86,7 +86,7 @@
    v42 : sur les boutons de l'accueil, en petit : combien de fois l'exercice a été fait et la moyenne (avec un compte)
 */
 /* v44 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v57';
+const APP_VERSION = 'v58';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -8057,7 +8057,7 @@ function rapideMontre(q) {
 /* ------------------------------------------------------------
    DÉMARRAGE
    ------------------------------------------------------------ */
-$('global-version-badge').textContent = APP_VERSION;
+$('global-version-badge').textContent = window.MNEMO_VERSION || APP_VERSION;   /* 22 déc. 2026 : le numéro commun de Mneméducation (../version.js) */
 initMosaic();
 dessinePortail();
 $('nat-start-button').addEventListener('click', startGame);

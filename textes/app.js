@@ -70,7 +70,7 @@
          la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
          Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v39';
+const APP_VERSION = 'v40';
 
 
 const $ = (id) => document.getElementById(id);
@@ -6261,7 +6261,7 @@ function parleExplication(texte, enchaine = false, cible = null) {
 /* ------------------------------------------------------------
    DÉMARRAGE
    ------------------------------------------------------------ */
-$('global-version-badge').textContent = APP_VERSION;
+$('global-version-badge').textContent = window.MNEMO_VERSION || APP_VERSION;   /* 22 déc. 2026 : le numéro commun de Mneméducation (../version.js) */
 initMosaic();
 dessinePortail();
 $('nat-start-button').addEventListener('click', startGame);

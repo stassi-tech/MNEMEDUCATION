@@ -1,11 +1,11 @@
-/* MNEMORTHO — service worker (v57)
+/* MNEMORTHO — service worker (v58)
    Pourquoi ce fichier : sans lui, le navigateur va chercher l'application sur internet à chaque ouverture.
    Avec lui, il en garde une copie sur l'appareil (la « réserve ») et s'en sert quand il n'y a pas de réseau.
    Règle :
    - pages, app.js, style.css : on essaie d'abord internet (pour avoir la dernière version), sinon la réserve ;
    - images et bibliothèques Firebase : la réserve d'abord (elles ne changent pas), sinon internet.
    À chaque nouvelle version, changer VERSION ci-dessous : l'ancienne réserve est alors effacée. */
-const VERSION = 'mnemortho-v57';
+const VERSION = 'mnemortho-v58';
 const FICHIERS = [
   './', 'index.html', 'index.html?v=49', 'app.js?v=49', 'style.css?v=49', 'manifest.json',
   'fiche-lexique.html', 'fiche-regles.html',

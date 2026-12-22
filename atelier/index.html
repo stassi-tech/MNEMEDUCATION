@@ -95,7 +95,7 @@
   <span id="dossier"></span>
   <button type="button" id="choisir">📁 Choisir le dossier MNEMEDUCATION</button>
   <a href="diaporamas.html" style="font-size:.85rem;color:#6b4a2b">→ l'atelier des diaporamas</a>
-  <label id="refs-appli" title="Dans ce navigateur, les applications montrent la réf. de chaque question, à côté de « Question 3 / 10 » : tu la tapes ici pour retrouver la question"><input type="checkbox" id="refs" /> Montrer les réf. dans les applis</label>
+  <label id="refs-appli" title="Dans ce navigateur, les applications montrent le numéro de chaque question, à côté de « Question 3 / 10 » : tu le tapes ici pour retrouver la question"><input type="checkbox" id="refs" /> Montrer les numéros dans les applis</label>
 </header>
 <div id="bandeau"></div>
 <main>
@@ -130,7 +130,7 @@
 <iframe id="coulisse" title="Application ouverte en coulisse" aria-hidden="true"></iframe>
 <script>
 'use strict';
-const VERSION_ATELIER = 'v10';
+const VERSION_ATELIER = 'v11';
 const APPS = [
   { id: 'gram', nom: 'MNEMOGRAM' }, { id: 'ortho', nom: 'MNEMORTHO' }, { id: 'textes', nom: 'MNEMOTEXTES' },
   { id: 'maths', nom: 'MNEMOMATHS' }, { id: 'sciences', nom: 'MNEMOSCIENCES' }, { id: 'histogeo', nom: 'MNEMOHISTOGEO' },
@@ -146,7 +146,12 @@ $('version').textContent = VERSION_ATELIER;
 /* v10 : la réf. de chaque question, montrée aussi dans les applications (dans ce navigateur) quand la case est cochée */
 try { $('refs').checked = localStorage.getItem('mnemo-refs') === '1'; } catch (e) {}
 $('refs').addEventListener('change', () => { try { localStorage.setItem('mnemo-refs', $('refs').checked ? '1' : '0'); } catch (e) {} });
-const refDe = (cle) => String(cle || '').replace(/^q/, '');
+/* v11 (22 déc. 2026) : chaque question a un NUMÉRO, donné une fois pour toutes (<application>/numeros.json) : H1234 en
+   histoire-géo, S… en sciences, M… en maths, O… en orthographe, G… en grammaire, T… en textes. Le même numéro s'affiche dans
+   l'application quand la case « Montrer les numéros dans les applis » est cochée. Une question qui n'a pas encore de numéro
+   (ajoutée depuis) garde son ancienne réf. */
+let NUMEROS = { lettre: '', n: {} };
+const refDe = (cle) => { const k = NUMEROS.n[cle]; return k ? `${NUMEROS.lettre}${k}` : String(cle || '').replace(/^q/, ''); };
 /* v10 : comparer des textes sans les accents, la ponctuation ni les majuscules */
 const plat = (t) => net(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/g, 'oe').replace(/[^a-z0-9]+/g, ' ').trim();
 
@@ -242,6 +247,8 @@ async function chargeCorrections() {
    ------------------------------------------------------------ */
 let VUES = [], vuesParCle = new Map(), vuesLibres = [], DESSINS = {};
 async function chargeVues() {
+  NUMEROS = { lettre: '', n: {} };
+  try { const r = await fetch(`../${app.id}/numeros.json`, { cache: 'no-cache' }); if (r.ok) NUMEROS = await r.json(); } catch (e) {}
   VUES = []; vuesParCle = new Map(); vuesLibres = [];
   try { const r = await fetch(`vues/${app.id}.json`, { cache: 'no-cache' }); if (r.ok) VUES = await r.json(); } catch (e) {}
   DESSINS = {};
@@ -325,7 +332,7 @@ function dessineListe() {
       const vues = vuesDe(x).flatMap((v) => [v.q, v.e, ...v.s, ...v.iq.flat(), ...v.ic.flat()]);
       const t = ` ${plat([x.v.q, x.v.r, ...(x.v.f || []), x.v.e, x.v.titre, x.v.leg, x.v.img, ...docs, (inv.parConteneur.get(x.conteneur) || {}).nom, ...vues].join(' '))} `;
       const ref = x.type === 'q' ? refDe(x.q.cle) : '';
-      if (!t.includes(` ${motP} `) && !(motP.length >= 5 && t.includes(motP)) && !(ref && ref.startsWith(mot.replace(/^r[ée]f\.?\s*/i, '').trim()))) return false;
+      if (!t.includes(` ${motP} `) && !(motP.length >= 5 && t.includes(motP)) && !(ref && (() => { const m = mot.replace(/^(?:r[ée]f|n°|no|num[ée]ro)\.?\s*/i, '').trim().toUpperCase(); return m && (ref.toUpperCase() === m || ref.toUpperCase() === `${NUMEROS.lettre}${m}` || (m.length >= 4 && !/^\d+$/.test(m) && ref.startsWith(m.toLowerCase()))); })())) return false;
     }
     return true;
   });
@@ -338,7 +345,7 @@ function dessineListe() {
       + (x.type === 'v' ? '<span class="badge b-fab" title="Question fabriquée par le programme : on ne la change pas ici">fabriquée</span>' : '');
     const id = x.type === 'q' ? x.q.cle : x.type === 'a' ? x.a.id : `v${i}`;
     const nomSerie = x.type === 'v' ? x.vue.s.slice(0, 2).join(' ; ') : (inv.parConteneur.get(x.conteneur) || {}).nom || '';
-    return `<div class="ligne${choisie && choisie.id === id ? ' on' : ''}" data-i="${i}"><span class="serie">${esc(nomSerie)}${x.type === 'q' ? `<span class="ref">réf. ${esc(refDe(x.q.cle))}</span>` : ''}</span>${esc(t) || '<em>(sans énoncé)</em>'}${badges}</div>`;
+    return `<div class="ligne${choisie && choisie.id === id ? ' on' : ''}" data-i="${i}"><span class="serie">${esc(nomSerie)}${x.type === 'q' ? `<span class="ref">n° ${esc(refDe(x.q.cle))}</span>` : ''}</span>${esc(t) || '<em>(sans énoncé)</em>'}${badges}</div>`;
   }).join('') || '<p class="vide">Aucune question ne correspond.</p>';
   $('liste').querySelectorAll('.ligne').forEach((d) => d.addEventListener('click', () => { const x = L[Number(d.dataset.i)]; ouvre(x); $('liste').querySelectorAll('.ligne').forEach((e) => e.classList.toggle('on', e === d)); }));
 }
@@ -365,7 +372,7 @@ function dessineEditeur() {
   const ch = (k) => (o && !egal(v[k], o[k]) ? ' change' : '');
   const imagesPossibles = (f === 'objet' && inv.images) || f === 'texte';
   const nombre = (o && typeof o.r === 'number') || (choisie.type === 'a' && choisie.a.nombre);
-  let h = `<h2>${choisie.type === 'a' ? 'Question ajoutée' : f === 'texte' ? 'Image d\'un texte' : 'Question'}${sup ? ' <span class="badge b-sup">supprimée</span>' : ''}${choisie.type === 'q' ? `<span class="ref">réf. ${esc(refDe(choisie.q.cle))}</span>` : ''}</h2><div class="serie-nom">Série : ${esc(cont.nom)}</div>`;
+  let h = `<h2>${choisie.type === 'a' ? 'Question ajoutée' : f === 'texte' ? 'Image d\'un texte' : 'Question'}${sup ? ' <span class="badge b-sup">supprimée</span>' : ''}${choisie.type === 'q' ? `<span class="ref">n° ${esc(refDe(choisie.q.cle))}</span>` : ''}</h2><div class="serie-nom">Série : ${esc(cont.nom)}</div>`;
   if (f === 'texte') {
     h += `<p><strong>${esc(v.titre)}</strong></p>`;
   } else {

@@ -22,7 +22,7 @@
    le total reste de 4 000 : on a retiré autant de questions fabriquées en français et en sciences.
    Une question : [identifiant, catégorie, niveau, question, bonne réponse, [mauvaises réponses], explication, voix, figure, images de la correction]
    ============================================================ */
-const APP_VERSION = 'v7';
+const APP_VERSION = 'v8';
 const $ = (id) => document.getElementById(id);
 const CATS = {
   fr: { nom: 'Français', court: 'Français', coul: '#9a5b2a' },
@@ -172,7 +172,7 @@ function poolSource(R, source) {
   return R;
 }
 function dessineAccueil() {
-  $('version').textContent = APP_VERSION;
+  $('version').textContent = window.MNEMO_VERSION || APP_VERSION;   /* 22 déc. 2026 : le numéro commun de Mneméducation */
   $('niveaux').innerHTML = NIVEAUX.map((n) => `<button type="button" class="niveau${reglages.niveaux.includes(n.id) ? ' on' : ''}" data-n="${n.id}" aria-pressed="${reglages.niveaux.includes(n.id)}">${n.nom}</button>`).join('');
   $('niveaux').querySelectorAll('.niveau').forEach((b) => b.addEventListener('click', () => {
     const n = b.dataset.n; const L = reglages.niveaux.includes(n) ? reglages.niveaux.filter((x) => x !== n) : [...reglages.niveaux, n];

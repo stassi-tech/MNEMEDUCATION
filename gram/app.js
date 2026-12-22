@@ -52,7 +52,7 @@ function versLeTableau() {
    v122 : la voix traduit en phrases les « + » et les « = » des formules (voir formulesEnMots).
    v121 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation,
    fiche du joueur, scores) ; le choix droitier / gaucher est aussi dans Mes paramètres techniques.*/
-const APP_VERSION = 'v152';
+const APP_VERSION = 'v153';
 
 const $ = (id) => document.getElementById(id);
 
@@ -7146,7 +7146,7 @@ TEXTES_TM.push({ niv: 'c43-pspc', titre: "Pierre au commissariat", systeme: 'pas
 TEXTES_TM.push({ niv: 'c43-pspc', titre: "Le journal de bord de Paolo", systeme: 'passé', texte: "Paolo {ouvrit|vps1|ind} son journal et {écrivit|vps1|ind} : « Aujourd'hui, nous {avons quitté|vpcant|ind} le port. La mer {a été|vpcant|ind} calme toute la journée. Fanny {a eu|vpcant|ind} le mal de mer. Pierre {a pêché|vpcant|ind} un thon. Nous l'{avons mangé|vpcant|ind} ce soir. » Il {ferma|vps1|ind} le carnet. La nuit {tomba|vps1|ind}. Le vent se {leva|vps1|ind}. Le capitaine {réveilla|vps1|ind} l'équipage. Le lendemain, Paolo {reprit|vps1|ind} son journal : « Cette nuit, une tempête {a éclaté|vpcant|ind}. Nous {avons eu|vpcant|ind} très peur. » Il {relut|vps1|ind} ces lignes. Fanny {rit|vps1|ind}." });
 TEXTES_TM.push({ niv: 'c43-pspc', titre: "Le procès", systeme: 'passé', texte: "Le procès {commença|vps1|ind} à neuf heures. Le premier témoin {s'avança|vps1|ind}. « J'{ai vu|vpcant|ind} l'accusé près de la banque », {déclara|vps1|ind} le témoin. « Il {a regardé|vpcant|ind} partout. Puis il {est entré|vpcant|ind}. » L'avocat se {leva|vps1|ind}. « Vous {avez porté|vpcant|ind} vos lunettes ce jour-là ? » {demanda|vps1|ind} l'avocat. « Non, je les {ai oubliées|vpcant|ind} chez moi. » La salle {murmura|vps1|ind}. L'avocat {sourit|vps1|ind}. « Alors vous vous {êtes trompé|vpcant|ind} ! » Le témoin {rougit|vps1|ind}. Le juge {suspendit|vps1|ind} la séance. Le lendemain, un autre témoin {vint|vps1|ind}. « J'{ai retrouvé|vpcant|ind} le vrai voleur », {annonça|vps1|ind} ce témoin. « Il m'{a avoué|vpcant|ind} tout. » Le juge {libéra|vps1|ind} l'accusé." });
 try { appliqueTextes(); } catch (e) { console.warn('Textes des fichiers Word non appliqués :', e); }
-$('global-version-badge').textContent = APP_VERSION;
+$('global-version-badge').textContent = window.MNEMO_VERSION || APP_VERSION;   /* 22 déc. 2026 : le numéro commun de Mneméducation (../version.js) */
 initMosaic();
 buildNatureButtons();
 loadFiche();

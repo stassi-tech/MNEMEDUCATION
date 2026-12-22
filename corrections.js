@@ -1,5 +1,5 @@
 /* ============================================================
-   MNEMEDUCATION — corrections.js (v8, 21 déc. 2026 ; v8 : les changements de l'atelier des diaporamas (diaporamas.json) ; v7 : un énoncé corrigé dans l'atelier s'affiche tel quel, les images de l'atelier retrouvées aussi quand la question est reformulée, plus jamais deux fois la même image, images côte à côte sur ordinateur ; v6 : dans les quiz, les images vues dans les exercices ou les diaporamas ; v5 : la légende d'une image peut n'apparaître que dans la correction ; v4 : image dans la question OU dans la correction, lien Commons caché jusqu'à la réponse)
+   MNEMEDUCATION — corrections.js (v9, 22 déc. 2026 ; v9 : le numéro de chaque question (numeros.json) ; v8 : les changements de l'atelier des diaporamas (diaporamas.json) ; v7 : un énoncé corrigé dans l'atelier s'affiche tel quel, les images de l'atelier retrouvées aussi quand la question est reformulée, plus jamais deux fois la même image, images côte à côte sur ordinateur ; v6 : dans les quiz, les images vues dans les exercices ou les diaporamas ; v5 : la légende d'une image peut n'apparaître que dans la correction ; v4 : image dans la question OU dans la correction, lien Commons caché jusqu'à la réponse)
    Un seul fichier pour toutes les applications (MNEMOGRAM, MNEMORTHO, MNEMOTEXTES, MNEMOMATHS, MNEMOSCIENCES,
    MNEMOHISTOGEO). Il est chargé par chaque application juste après son programme (app.js).
 
@@ -251,6 +251,8 @@
     })();
     return enCours;
   }
+  let NUMEROS = null;
+  const numeros = () => NUMEROS || (NUMEROS = fetch('numeros.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((d) => d || { lettre: '', n: {} }));
   async function montreRef() {
     if (!refsVoulues()) return;
     const g = ev('game'), q = g && g.questions && g.questions[g.index], lab = document.getElementById('nat-progress-label');
@@ -261,7 +263,11 @@
     L.forEach((x) => { if (x.r !== r) return; [x.p, x.pi].forEach((p) => { if (p && p.length >= 8 && p.length > lg && t.includes(` ${p} `)) { best = x; lg = p.length; } }); });
     if (g.questions[g.index] !== q) return;
     lab.querySelector('.mnemo-ref')?.remove();
-    lab.insertAdjacentHTML('beforeend', `<span class="mnemo-ref" style="font-family:monospace;font-size:.8em;opacity:.7;margin-left:8px">${best ? `réf. ${best.c.replace(/^q/, '')}` : 'réf. — (question fabriquée)'}</span>`);
+    /* v9 (22 déc. 2026) : le NUMÉRO de la question (numeros.json, le même que dans l'atelier), sinon l'ancienne réf. */
+    const N = await numeros(), k = best && N.n[best.c];
+    if (g.questions[g.index] !== q) return;
+    lab.querySelector('.mnemo-ref')?.remove();
+    lab.insertAdjacentHTML('beforeend', `<span class="mnemo-ref" style="font-family:monospace;font-size:.8em;opacity:.7;margin-left:8px">${best ? (k ? `n° ${N.lettre}${k}` : `réf. ${best.c.replace(/^q/, '')}`) : 'n° — (question fabriquée)'}</span>`);
   }
   function brancheCorrection() {
     ajouteStyle();
@@ -428,7 +434,7 @@
     };
   }
 
-  window.MNEMO_CORRECTIONS = { inventaire, applique, figureDoc, urlImage, cle: (x) => CLES.get(x), version: 'v8' };
+  window.MNEMO_CORRECTIONS = { inventaire, applique, figureDoc, urlImage, cle: (x) => CLES.get(x), version: 'v9' };
   surveilleImagesLocales();
   if (ATELIER) return;
   brancheImages();

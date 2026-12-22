@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v37';
+const APP_VERSION = 'v38';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -3517,7 +3517,7 @@ let pendingProfile = null;
 /* ------------------------------------------------------------
    DÉMARRAGE
    ------------------------------------------------------------ */
-$('global-version-badge').textContent = APP_VERSION;
+$('global-version-badge').textContent = window.MNEMO_VERSION || APP_VERSION;   /* 22 déc. 2026 : le numéro commun de Mneméducation (../version.js) */
 initMosaic();
 dessinePortail();
 $('nat-start-button').addEventListener('click', startGame);
