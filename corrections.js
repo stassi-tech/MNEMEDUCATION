@@ -228,6 +228,7 @@
       return !!(y.pi && y.pi.length >= 12 && t.includes(` ${y.pi} `));
     }) || null;
   }
+  window.MNEMO_IMAGE_ATELIER = imageAtelierDe;   /* v12 : pour savoir si une question a déjà une image posée dans l'atelier (jaquettes) */
   /* v7 (21 déc. 2026, demande de Stéphane) : LA RÉF. DE LA QUESTION. Quand la case « Montrer les réf. dans les applis »
      est cochée dans l'atelier (dans ce même navigateur), l'application écrit la réf. de chaque question à côté de
      « Question 3 / 10 » : on la tape dans la recherche de l'atelier pour retrouver la question tout de suite.
@@ -469,7 +470,7 @@
     };
   }
 
-  window.MNEMO_CORRECTIONS = { inventaire, applique, figureDoc, urlImage, cle: (x) => CLES.get(x), version: 'v11' };
+  window.MNEMO_CORRECTIONS = { inventaire, applique, figureDoc, urlImage, cle: (x) => CLES.get(x), version: 'v12' };
   surveilleImagesLocales();
   if (ATELIER) return;
   brancheImages();

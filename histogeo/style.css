@@ -1270,3 +1270,7 @@ body.lefty .quiz-grid > * { direction:ltr; }
 
 /* v29 (17 déc. 2026) : le titre « Quiz 1 » en jaune, comme « Quiz 2 » et « Quiz 3 », pour qu'il ne paraisse pas à part */
 .home-mode-button.bilan .label strong { color:#ffe066; }
+/* 22 déc. 2026 : la jaquette du livre ou l'affiche du film, dans la correction (jaquettes.js, x-jaquettes.js) */
+#nat-sentence .hg-jaquette { display:block; width:100%; max-width:560px; margin:14px auto 4px; font-size:16px; line-height:normal; }
+#nat-sentence .hg-jaquette .mj-affiche { max-width:300px; }
+#nat-sentence .hg-jaquette .mj-bloc p.mj-avis { color:rgba(244,241,230,.72); }

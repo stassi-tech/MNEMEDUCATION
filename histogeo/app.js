@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v44';
+const APP_VERSION = 'v47';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -2744,6 +2744,8 @@ function repondu(juste) {
   $('nat-sentence').insertAdjacentHTML('beforeend', `<span class="mm-explic-tableau">${nbspFr(q.explication)}</span>`);
   if (q.carteLieu) $('nat-sentence').insertAdjacentHTML('beforeend', `<span class="mm-figure hg-lieu-correction">${q.carteLieu}</span>`);   /* v25 : où se trouve le lieu cité */
   { const auto = typeof carteAuto === 'function' ? carteAuto(q) : ''; if (auto) $('nat-sentence').insertAdjacentHTML('beforeend', `<span class="mm-figure hg-lieu-correction">${auto}</span>`); }   /* 22 déc. : la carte du lieu cité, trouvée toute seule */
+  { const im = typeof imageEvenement === 'function' ? imageEvenement(q) : ''; if (im) $('nat-sentence').insertAdjacentHTML('beforeend', im); }   /* 22 déc. : l'image de l'événement (la tablette pour l'écriture) */
+  { const jq = typeof jaquetteDe === 'function' ? jaquetteDe(q) : ''; if (jq) $('nat-sentence').insertAdjacentHTML('beforeend', `<div class="hg-jaquette">${jq}</div>`); }   /* 22 déc. : la jaquette du livre ou l'affiche du film */
   $('nat-correction-details').innerHTML = '';
   $('nat-correction').classList.remove('hidden');
   $('nat-verdict-square').className = `verdict-square ${juste ? (game.essais === 0 ? 'correct' : 'half') : 'wrong'}`;
@@ -2751,7 +2753,7 @@ function repondu(juste) {
   $('nat-next-button').textContent = game.index + 1 < game.questions.length ? 'Suivant →' : 'Voir mon score →';
   showCharacter(juste ? 'good' : 'bad');
   /* s'il y a une figure (souvent complétée par la correction), le sorcier la libère au bout de 4 secondes */
-  if (q.figure || q.figureCorrection || q.carteLieu || document.querySelector('#nat-sentence .hg-lieu-correction')) retireSorcier(4000);
+  if (q.figure || q.figureCorrection || q.carteLieu || document.querySelector('#nat-sentence .hg-lieu-correction, #nat-sentence .hg-jaquette')) retireSorcier(4000);
   setTimeout(() => $('nat-next-button').focus({ preventScroll: true }), 60);
 }
 function nextQuestion() {
@@ -2905,12 +2907,112 @@ function lieuxCites(texte, reponse = '') {
   if (!fam) return [];
   return [...parFam[fam].values()].sort((a, b) => a.pos - b.pos).slice(0, 3).map((x) => x.id);
 }
+
+/* 22 déc. 2026 (Stéphane, sur « Lequel de ces trois événements s'est passé le plus récemment ? ») : LA CARTE DE L'ÉVÉNEMENT.
+   Quand la réponse est un repère de la frise (« l'invention de l'écriture »), la carte montre l'endroit où il s'est passé,
+   et non les lieux des autres propositions citées dans l'explication (Ötzi dans les Alpes). Une image peut l'accompagner. */
+const PARIS = ['france|lieu:Paris'];
+const EVENEMENTS = [
+  [/premiers humains apparaissent/, ["monde|pays:l'Éthiopie"]],
+  [/naissance de l'agriculture|début du Néolithique/, ['antique|fleuve:le Tigre', "antique|fleuve:l'Euphrate"], ['Dagon Museum, Neolithic Sickle (2).JPG', "Une faucille du Néolithique : des lames de silex fixées dans un manche servaient à couper les épis de blé. Musée Dagon, Haïfa"]],
+  [/apparition de la roue/, ['antique|fleuve:le Tigre', "antique|fleuve:l'Euphrate"]],
+  [/Ötzi/, ["europe|lieu:le glacier où l'on a trouvé Ötzi"]],
+  [/invention de l'écriture|écriture cunéiforme/, ['antique|fleuve:le Tigre', "antique|fleuve:l'Euphrate", 'antique|fleuve:le Nil'], ['Sales contract Shuruppak Louvre AO3766.jpg', 'Contrat sumérien : vente d’un champ et d’une maison, en écriture pré-cunéiforme, vers 2600 av. J.-C, Musée du Louvre']],
+  [/Alésia/, ['france|lieu:Alésia']],
+  [/premier empereur romain|fin de l'Empire romain d'Occident/, ['antique|ville:Rome']],
+  [/Bouvines/, ['france|lieu:Bouvines']],
+  [/Jeanne d'Arc délivre Orléans/, ['france|ville:Orléans']],
+  [/Colomb arrive en Amérique/, ['monde|pays:Cuba', 'monde|lieu:Séville']],
+  [/Révolution française|prise de la Bastille|proclamation de la (Ire )?République|IIIe République|sacre de Napoléon|Napoléon devient empereur|coup d'État de Bonaparte|Trois Glorieuses|Commune de Paris|suffrage universel|Encyclopédie|Saint-Barthélemy|Front populaire|J'accuse|vaccin de Pasteur|rafle du Vél d'Hiv|construction de Notre-Dame/, PARIS],
+  [/abbaye de Cluny/, ['france|lieu:Cluny']],
+  [/Léonard de Vinci s'installe/, ['france|lieu:Amboise']],
+  [/Magellan/, ['monde|lieu:Séville']],
+  [/édit de Nantes/, ['france|lieu:Nantes']],
+  [/Code noir/, ['monde|lieu:la Martinique', 'monde|lieu:la Guadeloupe']],
+  [/première abolition de l'esclavage/, ['monde|pays:Haïti']],
+  [/armistice/, ['france|ville:Compiègne']],
+  [/appel du (général de Gaulle|18 juin)/, ['europe|lieu:Londres']],
+  [/débarquement en Normandie/, ['france|region:Normandie']],
+  [/fin de la guerre en Europe|capitulation de l'Allemagne|Hitler devient chancelier|mur de Berlin|conférence de Berlin/, ['europe|lieu:Berlin']],
+  [/traité de Rome/, ['europe|groupe:fondateurs']],
+  [/traité de Maastricht/, ['europe|ville:Maastricht']],
+  [/pièces et billets en euros/, ['europe|groupe:UE']],
+  [/Homo sapiens/, ['monde|pays:le Maroc']],
+  [/Ramsès II/, ['antique|fleuve:le Nil', 'antique|ville:Thèbes']],
+  [/poèmes d'Homère/, ['antique|ville:Troie']],
+  [/Massalia/, ['antique|ville:Massalia']],
+  [/Périclès/, ['antique|ville:Athènes']],
+  [/conquêtes d'Alexandre/, ['antique|ville:Alexandrie', 'antique|ville:Babylone']],
+  [/Hégire/, ['monde|lieu:La Mecque', 'monde|lieu:Médine']],
+  [/couronnement de Charlemagne/, ['europe|lieu:Rome']],
+  [/première croisade/, ['antique|ville:Jérusalem']],
+  [/prise de Bagdad/, ['monde|lieu:Bagdad']],
+  [/prise de Constantinople/, ['europe|lieu:Constantinople (Istanbul)']],
+  [/Luther/, ['europe|lieu:Wittenberg']],
+  [/indépendance des États-Unis/, ['monde|ville:Philadelphie']],
+  [/Waterloo/, ['europe|lieu:Waterloo']],
+  [/début de la Première Guerre mondiale/, ['europe|lieu:Sarajevo']],
+  [/Verdun/, ['france|lieu:Verdun']],
+  [/révolution bolchevique/, ['europe|ville:Saint-Pétersbourg']],
+  [/krach de Wall Street|attentats du 11 septembre/, ['monde|ville:New York']],
+  [/début de la Seconde Guerre mondiale/, ['europe|pays:la Pologne']],
+  [/indépendance de l'Inde/, ["monde|pays:l'Inde"]],
+  [/indépendance de l'Algérie/, ["monde|pays:l'Algérie"]],
+  [/disparition de l'URSS/, ['monde|pays:la Russie']],
+];
+function evenementDe(rep) {
+  const t = String(rep || '').replace(/<[^>]+>/g, ' ');
+  const e = EVENEMENTS.find(([re]) => re.test(t));
+  return e ? { ids: e[1].filter((id) => ELEMENTS[id]), doc: e[2] || null } : null;
+}
+/* l'image qui accompagne l'événement (la tablette pour l'écriture), posée à côté de la carte */
+function imageEvenement(q) {
+  try {
+    const ev = evenementDe(q.rep || q.bonne || '');
+    if (!ev || !ev.doc || !window.MNEMO_CORRECTIONS || typeof window.MNEMO_CORRECTIONS.figureDoc !== 'function') return '';
+    if (typeof window.MNEMO_IMAGE_ATELIER === 'function' && window.MNEMO_IMAGE_ATELIER(q.enonce || '')) return '';
+    return window.MNEMO_CORRECTIONS.figureDoc(ev.doc);
+  } catch (e) { return ''; }
+}
 function carteAuto(q) {
   try {
     if (q.carteLieu && /hg-carte/.test(q.carteLieu)) return '';          /* une carte posée à la main */
     if (q.figure && /hg-carte(?!-lieu)/.test(q.figure)) return '';      /* la question est déjà une carte */
-    const ids = lieuxCites(`${q.enonce || ''} ${q.rep || q.bonne || ''} ${q.explication || ''}`, q.rep || q.bonne || '');
-    return ids.length ? figLieux(ids) : '';
+    const rep = q.rep || q.bonne || '';
+    const ev = evenementDe(rep);
+    let carte = '';
+    if (ev && ev.ids.length) carte = figLieux(ev.ids);
+    /* une question de frise compare plusieurs événements : seuls les lieux de la bonne réponse comptent */
+    else if (q.carteLieu && /hg-frise/.test(q.carteLieu)) { const ids = lieuxCites(rep, rep); carte = ids.length ? figLieux(ids) : ''; }
+    else { const ids = lieuxCites(`${q.enonce || ''} ${rep} ${q.explication || ''}`, rep); carte = ids.length ? figLieux(ids) : ''; }
+    return carte;
+  } catch (e) { return ''; }
+}
+/* ============================================================
+   LA JAQUETTE OU L'AFFICHE DANS LA CORRECTION (22 déc. 2026, demande de Stéphane)
+   Pour les questions sur une œuvre des encarts « Lire et voir » (« Quelle œuvre raconte cette histoire ? »,
+   « Qui a réalisé le film… ? »), la correction montre la jaquette du livre ou l'affiche du film, « édition Mneméducation »
+   (jaquettes.js). Pas de jaquette quand la question a déjà une image, ou quand Stéphane en a posé une dans l'atelier
+   (une vraie affiche libre, comme celles de Chaplin).
+   ============================================================ */
+let OEUVRES_JAQ = null;
+function oeuvresJaquettes() {
+  if (OEUVRES_JAQ) return OEUVRES_JAQ;
+  OEUVRES_JAQ = [];
+  (typeof SAVANTS !== 'undefined' ? SAVANTS : []).forEach((s) => {
+    ((s.fiche && s.fiche.refs) || []).forEach((r) => { if (r && r.titre && r.img && (r.recit || r.resume)) OEUVRES_JAQ.push(r); });
+  });
+  return OEUVRES_JAQ;
+}
+const platJaq = (t) => String(t || '').replace(/<[^>]+>/g, ' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+function jaquetteDe(q) {
+  try {
+    if (typeof window.MNEMO_JAQUETTE !== 'function' || q.figure) return '';
+    if (typeof window.MNEMO_IMAGE_ATELIER === 'function' && window.MNEMO_IMAGE_ATELIER(q.enonce || '')) return '';
+    const rep = platJaq(q.rep || q.bonne), en = platJaq(q.enonce);
+    const r = oeuvresJaquettes().find((o) => { const t = platJaq(o.titre); return t && (rep === t || en.includes(` ${t} `) || en.endsWith(` ${t}`) || en.includes(`« ${t} »`)); });
+    if (!r) return '';
+    return window.MNEMO_JAQUETTE({ type: r.type, titre: r.titre, auteur: r.auteur, annee: r.annee, img: r.img, leg: r.leg, resume: r.recit || r.resume });
   } catch (e) { return ''; }
 }
 
