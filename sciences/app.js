@@ -61,7 +61,7 @@
    v42 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v43 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v61';
+const APP_VERSION = 'v62';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -1119,14 +1119,14 @@ GEN.etats = genBanque(B_ETATS, 'Solides et liquides');
 const B_EAU = [
   { q: 'Quand la glace devient de l\'eau liquide, on dit qu\'elle…', r: 'fond', f: ['gèle', 'bout'], e: 'La glace <strong>fond</strong> : c\'est la <strong>fusion</strong>. Cela arrive quand il fait plus chaud que 0 °C.' },
   { q: 'Quand l\'eau liquide devient de la glace, on dit qu\'elle…', r: 'gèle', f: ['fond', 'bout'], e: 'L\'eau <strong>gèle</strong> : c\'est la <strong>solidification</strong>. Cela arrive quand il fait plus froid que 0 °C.' },
-  { q: 'Le passage de la glace à l\'eau liquide s\'appelle…', r: 'la fusion', f: ['la solidification', 'la condensation'], e: 'Solide → liquide : c\'est la <strong>fusion</strong> (la glace fond).' },
-  { q: 'Le passage de l\'eau liquide à la glace s\'appelle…', r: 'la solidification', f: ['la fusion', 'la vaporisation'], e: 'Liquide → solide : c\'est la <strong>solidification</strong> (l\'eau devient solide).' },
+  { q: 'Le passage de la glace à l\'eau liquide s\'appelle…', r: 'la fusion', f: ['la solidification', 'la condensation'], e: 'Le passage de l\'état solide à l\'état liquide s\'appelle la <strong>fusion</strong> : la glace fond.' },
+  { q: 'Le passage de l\'eau liquide à la glace s\'appelle…', r: 'la solidification', f: ['la fusion', 'la vaporisation'], e: 'Le passage de l\'état liquide à l\'état solide s\'appelle la <strong>solidification</strong> : l\'eau devient solide.' },
   { q: 'Un glaçon posé sur la table de la classe…', r: 'fond', f: ['grossit', 'reste un glaçon pour toujours'], e: 'Dans la classe, il fait plus chaud que 0 °C : le glaçon <strong>fond</strong> petit à petit.' },
   { q: 'En hiver, l\'eau d\'une flaque peut geler. Il fait alors…', r: 'moins de 0 °C', f: ['plus de 30 °C', 'exactement 100 °C'], e: 'L\'eau gèle quand la température descend <strong>au-dessous de 0 °C</strong>.' },
   { q: 'La glace fond à partir de quelle température ?', r: 0, u: '°C', e: 'La glace fond à <strong>0 °C</strong> (zéro degré Celsius). Au-dessous, l\'eau gèle ; au-dessus, la glace fond.', n: 1, v: 'La glace fond à partir de quelle température, en degrés ?' },
   { q: 'L\'eau <strong>bout</strong> à quelle température ?', r: 100, u: '°C', e: 'L\'eau bout à <strong>100 °C</strong> : de grosses bulles de vapeur se forment dans la casserole.', n: 1, v: 'L\'eau bout à quelle température, en degrés ?' },
-  { q: 'Le passage de l\'eau liquide à la vapeur d\'eau s\'appelle…', r: 'la vaporisation', f: ['la condensation', 'la fusion'], e: 'Liquide → gaz : c\'est la <strong>vaporisation</strong>. Quand l\'eau bout, ou quand elle s\'évapore doucement (une flaque qui sèche).', n: 1 },
-  { q: 'Le passage de la vapeur d\'eau à l\'eau liquide s\'appelle…', r: 'la condensation', f: ['la vaporisation', 'la solidification'], e: 'Gaz → liquide : c\'est la <strong>condensation</strong>. La buée sur un miroir de salle de bains en est un exemple.', n: 1 },
+  { q: 'Le passage de l\'eau liquide à la vapeur d\'eau s\'appelle…', r: 'la vaporisation', f: ['la condensation', 'la fusion'], e: 'Le passage de l\'état liquide à l\'état gazeux s\'appelle la <strong>vaporisation</strong>. Elle se produit quand l\'eau bout, ou quand elle s\'évapore doucement, comme une flaque qui sèche.', n: 1 },
+  { q: 'Le passage de la vapeur d\'eau à l\'eau liquide s\'appelle…', r: 'la condensation', f: ['la vaporisation', 'la solidification'], e: 'Le passage de l\'état gazeux à l\'état liquide s\'appelle la <strong>condensation</strong>. La buée sur un miroir de salle de bains en est un exemple.', n: 1 },
   { q: 'La <strong>buée</strong> sur une vitre froide, c\'est…', r: 'de la vapeur d\'eau redevenue liquide', f: ['de l\'eau qui a traversé la vitre', 'de la glace'], e: 'La vapeur d\'eau de l\'air touche la vitre froide et redevient liquide : de toutes petites gouttes. C\'est la <strong>condensation</strong>.', n: 1 },
   { q: 'Le linge mouillé sèche sur le fil parce que l\'eau…', r: 's\'évapore', f: ['gèle', 'tombe dans le sol'], e: 'L\'eau du linge devient de la vapeur invisible qui part dans l\'air : elle <strong>s\'évapore</strong>. C\'est plus rapide quand il fait chaud et qu\'il y a du vent.', n: 1 },
   { q: 'La vapeur d\'eau est…', r: 'un gaz invisible', f: ['un nuage blanc qu\'on voit toujours', 'un solide'], e: 'La vapeur d\'eau est <strong>invisible</strong>. Le petit « nuage » blanc au-dessus d\'une casserole est fait de minuscules gouttes d\'eau liquide : la vapeur a déjà commencé à se condenser.', n: 1 },
@@ -1253,11 +1253,11 @@ const B_CHAINE = [
   { q: 'Le <strong>lion</strong> est…', r: 'carnivore', f: ['herbivore', 'omnivore'], e: 'Le lion chasse des zèbres, des gazelles… : il est <strong>carnivore</strong>.' },
   { q: 'Le <strong>lapin</strong> est…', r: 'herbivore', f: ['carnivore', 'omnivore'], e: 'Le lapin mange de l\'herbe, des feuilles, des racines : il est <strong>herbivore</strong>.' },
   { q: 'L\'<strong>être humain</strong> est…', r: 'omnivore', f: ['herbivore', 'carnivore'], e: 'Nous pouvons manger des végétaux et des aliments d\'origine animale : nous sommes <strong>omnivores</strong>.' },
-  { q: 'Complète la chaîne alimentaire (la flèche veut dire « est mangé par ») :<br><strong>herbe → lapin → ?</strong>', r: 'le renard', f: ['la carotte', 'la vache'], e: 'L\'herbe est mangée par le lapin, qui est mangé par le <strong>renard</strong>.' },
-  { q: 'Complète la chaîne alimentaire (la flèche veut dire « est mangé par ») :<br><strong>salade → escargot → ?</strong>', r: 'le hérisson', f: ['la vache', 'la carotte'], e: 'La salade est mangée par l\'escargot, qui est mangé par le <strong>hérisson</strong>.' },
-  { q: 'Complète la chaîne alimentaire (la flèche veut dire « est mangé par ») :<br><strong>feuille de chêne → chenille → ?</strong>', r: 'la mésange', f: ['le lapin', 'la vache'], e: 'La chenille mange les feuilles, et la <strong>mésange</strong> (un petit oiseau) mange les chenilles.', n: 1 },
-  { q: 'Complète la chaîne alimentaire (la flèche veut dire « est mangé par ») :<br><strong>? → puceron → coccinelle</strong>', r: 'le rosier', f: ['la mésange', 'le renard'], e: 'Une chaîne commence toujours par un <strong>végétal</strong> : le puceron suce la sève du <strong>rosier</strong>, et la coccinelle mange les pucerons.', n: 1 },
-  { q: 'Dans la chaîne <strong>blé → souris → chouette</strong>, qui mange la souris ?', r: 'la chouette', f: ['le blé', 'personne'], e: 'La flèche part de celui qui est mangé : la souris est mangée par la <strong>chouette</strong>.', n: 1 },
+  { q: 'Complète la chaîne alimentaire : l\'herbe est mangée par le lapin, qui est mangé par …', r: 'le renard', f: ['la carotte', 'la vache'], e: 'L\'herbe est mangée par le lapin, qui est mangé par le <strong>renard</strong>.' },
+  { q: 'Complète la chaîne alimentaire : la salade est mangée par l\'escargot, qui est mangé par …', r: 'le hérisson', f: ['la vache', 'la carotte'], e: 'La salade est mangée par l\'escargot, qui est mangé par le <strong>hérisson</strong>.' },
+  { q: 'Complète la chaîne alimentaire : la feuille de chêne est mangée par la chenille, qui est mangée par …', r: 'la mésange', f: ['le lapin', 'la vache'], e: 'La chenille mange les feuilles, et la <strong>mésange</strong> (un petit oiseau) mange les chenilles.', n: 1 },
+  { q: 'Complète la chaîne alimentaire : le puceron, qui est mangé par la coccinelle, se nourrit de la sève d\'une plante. Laquelle ?', r: 'le rosier', f: ['la mésange', 'le renard'], e: 'Une chaîne commence toujours par un <strong>végétal</strong> : le puceron suce la sève du <strong>rosier</strong>, et la coccinelle mange les pucerons.', n: 1 },
+  { q: 'Dans la chaîne alimentaire qui relie le blé, la souris et la chouette, qui mange la souris ?', r: 'la chouette', f: ['le blé', 'personne'], e: 'Le blé est mangé par la souris, et la souris est mangée par la <strong>chouette</strong>.', n: 1 },
   { q: 'Au début d\'une chaîne alimentaire, il y a toujours…', r: 'un végétal', f: ['un carnivore', 'un omnivore'], e: 'Toute chaîne commence par un <strong>végétal</strong> : la plante fabrique sa nourriture grâce à la lumière, les animaux non.', n: 1 },
   { q: 'Si tous les lapins d\'une forêt disparaissaient, les renards…', r: 'auraient moins à manger', f: ['n\'en seraient pas gênés', 'deviendraient herbivores'], e: 'Les êtres vivants <strong>dépendent les uns des autres</strong> : sans lapins, les renards manquent de nourriture.', n: 1 },
   { q: 'Dans un jardin, on supprime toutes les coccinelles. Les pucerons…', r: 'deviennent très nombreux', f: ['disparaissent aussi', 'ne changent pas'], e: 'Les coccinelles mangent les pucerons. Sans elles, plus rien ne limite les pucerons : ils <strong>se multiplient</strong> et abîment les plantes.', n: 1 },
@@ -1496,7 +1496,7 @@ const B_CONV = [
   { q: 'Un haut-parleur transforme l\'électricité en…', r: 'son', f: ['chaleur seulement', 'lumière'], e: 'Le haut-parleur transforme l\'énergie électrique en <strong>son</strong> : sa membrane vibre et fait vibrer l\'air.' },
   { q: 'Un panneau solaire transforme la lumière en…', r: 'électricité', f: ['chaleur seulement', 'mouvement'], e: 'Le panneau solaire transforme la lumière du Soleil en énergie <strong>électrique</strong>.' },
   { q: 'Dans une chaîne d\'énergie, l\'ordre est :', r: 'source → convertisseur → forme d\'énergie utile', f: ['convertisseur → source → énergie', 'énergie → source → convertisseur'], e: 'Par exemple, la pile est la <strong>source</strong>, l\'ampoule est le <strong>convertisseur</strong>, et la lumière est l\'<strong>énergie utile</strong>.', n: 1 },
-  { q: 'Dans la chaîne « vent → éolienne → électricité », l\'éolienne est…', r: 'le convertisseur', f: ['la source', 'l\'énergie utile'], e: 'Le vent est la <strong>source</strong>, l\'éolienne le <strong>convertisseur</strong>, l\'électricité la forme d\'énergie obtenue.', n: 1 },
+  { q: 'Dans la chaîne d\'énergie qui va du vent à l\'électricité en passant par l\'éolienne, l\'éolienne est…', r: 'le convertisseur', f: ['la source', 'l\'énergie utile'], e: 'Le vent est la <strong>source</strong>, l\'éolienne le <strong>convertisseur</strong>, l\'électricité la forme d\'énergie obtenue.', n: 1 },
   { q: 'Une ampoule chauffe un peu en éclairant. Cette chaleur est…', r: 'une énergie perdue', f: ['le but de l\'ampoule', 'impossible'], e: 'Le but est la lumière ; la chaleur est de l\'énergie <strong>perdue</strong>. Les ampoules LED en perdent beaucoup moins : elles consomment moins.', n: 1 },
   { q: 'Dans une voiture à essence, le moteur transforme l\'énergie du carburant en…', r: 'mouvement (et beaucoup de chaleur perdue)', f: ['lumière', 'électricité seulement'], e: 'Le carburant est la <strong>source</strong>, le moteur est le <strong>convertisseur</strong>, et il produit du <strong>mouvement</strong>. Le moteur chauffe beaucoup : une grande partie de l\'énergie est perdue en chaleur.', n: 1 },
   { q: 'Une dynamo de vélo transforme le mouvement de la roue en…', r: 'électricité', f: ['chaleur seulement', 'son'], e: 'La dynamo transforme le mouvement de la roue en énergie <strong>électrique</strong> : elle allume le phare quand on pédale.', n: 1 },
@@ -1866,16 +1866,16 @@ const B_TRANSFO = [
   { q: 'Un œuf qui cuit dans la poêle subit…', r: 'une transformation chimique', f: ['un changement d\'état', 'un mélange'], e: 'Le blanc devient blanc et dur : de nouvelles substances se forment et on ne peut pas revenir en arrière. C\'est une <strong>transformation chimique</strong>.' },
   { q: 'On verse du vinaigre sur du bicarbonate : ça mousse. Cela montre…', r: 'qu\'un gaz nouveau se forme : c\'est une transformation chimique', f: ['que le vinaigre bout', 'qu\'il ne se passe rien'], e: 'Les bulles sont un <strong>gaz nouveau</strong> (du dioxyde de carbone) : signe d\'une transformation chimique.' },
   { q: 'Lequel n\'est PAS un signe de transformation chimique ?', r: 'un glaçon qui fond', f: ['un gaz qui se dégage', 'un changement de couleur inattendu'], e: 'Un changement d\'état ne crée pas de nouvelle substance. Gaz qui se dégage, changement de couleur, chaleur, odeur : ce sont des <strong>indices</strong> de transformation chimique.', n: 1 },
-  { q: 'Pour savoir si un mélange eau + sel est une transformation chimique, on peut…', r: 'évaporer l\'eau et vérifier qu\'on retrouve le sel', f: ['le goûter', 'le secouer'], e: 'Si on retrouve le sel intact, rien de nouveau ne s\'est formé : c\'était un <strong>mélange</strong>.', n: 1 },
+  { q: 'Pour savoir si un mélange d\'eau et de sel est une transformation chimique, on peut…', r: 'évaporer l\'eau et vérifier qu\'on retrouve le sel', f: ['le goûter', 'le secouer'], e: 'Si on retrouve le sel intact, rien de nouveau ne s\'est formé : c\'était un <strong>mélange</strong>.', n: 1 },
   { q: 'Une bougie qui brûle consomme…', r: 'de la cire et le dioxygène de l\'air', f: ['seulement de la cire', 'de l\'eau'], e: 'Une combustion a besoin d\'un <strong>combustible</strong> (la cire) et d\'un <strong>comburant</strong> (le dioxygène). Sous un verre retourné, la bougie s\'éteint.', n: 1 },
   { q: 'Le lait qui tourne (il devient aigre et caillé) subit…', r: 'une transformation chimique', f: ['un changement d\'état'], e: 'Des bactéries transforment le sucre du lait en acide : une nouvelle substance apparaît, le lait <strong>caille</strong>.', n: 1 },
 ];
 GEN.transfo = genBanque(B_TRANSFO, 'Les transformations chimiques');
 
 const B_VITESSE = [
-  { q: 'La formule de la vitesse moyenne est…', r: 'v = d ÷ t', f: ['v = d × t', 'v = t ÷ d'], e: '<strong>Vitesse = distance ÷ durée</strong>. Donc d = v × t et t = d ÷ v.' },
+  { q: 'La formule de la vitesse moyenne est…', r: 'v = d ÷ t', f: ['v = d × t', 'v = t ÷ d'], e: 'La <strong>vitesse</strong> est égale à la distance divisée par la durée. On en déduit que la distance est égale à la vitesse multipliée par la durée, et la durée à la distance divisée par la vitesse.' },
   { q: 'Une vitesse en km/h indique…', r: 'le nombre de km parcourus en une heure', f: ['le nombre d\'heures pour un km', 'la distance totale'], e: '90 km/h : en roulant ainsi pendant <strong>une heure</strong>, on parcourt 90 km.' },
-  { q: 'Un objet qui va toujours à la même vitesse sur une ligne droite a un mouvement…', r: 'rectiligne uniforme', f: ['circulaire accéléré', 'rectiligne ralenti'], e: 'Ligne droite + vitesse constante : mouvement <strong>rectiligne uniforme</strong>.', n: 1 },
+  { q: 'Un objet qui va toujours à la même vitesse sur une ligne droite a un mouvement…', r: 'rectiligne uniforme', f: ['circulaire accéléré', 'rectiligne ralenti'], e: 'Un mouvement en ligne droite et à vitesse constante est un mouvement <strong>rectiligne uniforme</strong>.', n: 1 },
   { q: 'Une voiture qui démarre au feu vert a un mouvement…', r: 'accéléré', f: ['uniforme', 'ralenti'], e: 'Sa vitesse <strong>augmente</strong> : mouvement accéléré.', n: 1 },
   { q: 'La vitesse moyenne d\'un trajet tient compte…', r: 'de tout le trajet, arrêts compris', f: ['seulement de la vitesse la plus grande', 'seulement des moments sans arrêt'], e: 'On divise la distance totale par la durée <strong>totale</strong> : c\'est une moyenne, même si on a parfois roulé plus vite ou plus lentement.', n: 1 },
 ];
@@ -1899,13 +1899,13 @@ const B_PARTICULES = [
   { q: 'Lors d\'un changement d\'état, la masse…', r: 'se conserve', f: ['augmente', 'diminue'], e: 'Les particules ne disparaissent pas, elles se réorganisent : la <strong>masse se conserve</strong>. 100 g de glace donnent 100 g d\'eau.', n: 1 },
   { q: 'Quand l\'eau gèle, son volume augmente un peu, mais sa masse…', r: 'reste la même', f: ['augmente aussi', 'diminue'], e: 'Le volume change, la <strong>masse ne change pas</strong> : ce sont les mêmes particules, rangées autrement.', n: 1 },
   { q: 'On fait fondre 250 g de glace. Masse de l\'eau obtenue (en g) ?', r: 250, u: 'g', e: 'La masse se conserve : <strong>250 g</strong>.', n: 1 },
-  { q: 'On dissout 20 g de sel dans 200 g d\'eau. Masse de l\'eau salée (en g) ?', r: 220, u: 'g', e: 'Lors d\'une dissolution, la masse se conserve : 200 + 20 = <strong>220 g</strong>.', n: 1 },
+  { q: 'On dissout 20 g de sel dans 200 g d\'eau. Masse de l\'eau salée (en g) ?', r: 220, u: 'g', e: 'Lors d\'une dissolution, la masse se conserve : 200 grammes d\'eau et 20 grammes de sel donnent <strong>220 grammes</strong> d\'eau salée.', n: 1 },
   { q: 'Une molécule d\'eau est formée…', r: 'de deux atomes d\'hydrogène et un atome d\'oxygène', f: ['d\'un seul atome', 'de trois atomes d\'oxygène'], e: 'H₂O : 2 atomes d\'<strong>hydrogène</strong> (H) et 1 atome d\'<strong>oxygène</strong> (O).', n: 1, v: 'Une molécule d\'eau, H 2 O, est formée…' },
 ];
 GEN.particules = genBanque(B_PARTICULES, 'Le modèle particulaire');
 
 const B_COURANT = [
-  { q: 'Par convention, à l\'extérieur de la pile, le courant circule…', r: 'de la borne + vers la borne −', f: ['de la borne − vers la borne +', 'dans les deux sens à la fois'], e: 'Le sens <strong>conventionnel</strong> du courant : de la borne <strong>+</strong> vers la borne <strong>−</strong>, à l\'extérieur du générateur.' },
+  { q: 'Par convention, à l\'extérieur de la pile, le courant circule…', r: 'de la borne + vers la borne −', f: ['de la borne − vers la borne +', 'dans les deux sens à la fois'], e: 'Par convention, le courant va de la borne + vers la borne −, à l\'extérieur du générateur.' },
   { q: 'Une diode…', r: 'ne laisse passer le courant que dans un sens', f: ['laisse passer le courant dans les deux sens', 'produit de l\'électricité'], e: 'Une <strong>diode</strong> est comme un sens unique : branchée à l\'envers, elle bloque le courant.' },
   { q: 'On branche une DEL (diode électroluminescente) à l\'envers. Elle…', r: 'ne s\'allume pas', f: ['s\'allume quand même', 'brille plus fort'], e: 'La DEL est une diode : dans le mauvais sens, le courant ne passe pas, elle reste <strong>éteinte</strong>.' },
   { q: 'Lequel est un bon conducteur électrique ?', r: 'le cuivre', f: ['le plastique', 'le verre'], e: 'Les <strong>métaux</strong> (cuivre, fer, aluminium) sont conducteurs.' },
@@ -1915,7 +1915,7 @@ const B_COURANT = [
   { q: 'Le symbole normalisé d\'une lampe dans un schéma est…', r: 'un cercle avec une croix', f: ['un carré vide', 'deux traits parallèles'], e: 'Lampe : un <strong>cercle barré d\'une croix</strong>. Pile : deux traits parallèles, un long (+) et un court (−).', n: 1 },
   { q: 'Un court-circuit, c\'est quand…', r: 'le courant passe par un fil sans traverser l\'appareil', f: ['le circuit est ouvert', 'on éteint l\'interrupteur'], e: 'Le courant prend le chemin le plus facile : l\'appareil ne fonctionne plus, et le fil et la pile peuvent <strong>chauffer dangereusement</strong>.', n: 1 },
   { q: 'Le bois sec est…', r: 'isolant', f: ['conducteur'], e: 'Le bois sec ne laisse pas passer le courant : il est <strong>isolant</strong>. Mouillé, il devient un peu conducteur.' },
-  { q: 'À l\'intérieur de la pile, le courant va…', r: 'de la borne − vers la borne +', f: ['de la borne + vers la borne −'], e: 'Le courant fait une <strong>boucle</strong> : du + vers le − à l\'extérieur, et du − vers le + à l\'intérieur de la pile.', n: 1 },
+  { q: 'À l\'intérieur de la pile, le courant va…', r: 'de la borne − vers la borne +', f: ['de la borne + vers la borne −'], e: 'Le courant fait une boucle : il va du + vers le − à l\'extérieur de la pile, et du − vers le + à l\'intérieur.', n: 1 },
 ];
 GEN.courant = genBanque(B_COURANT, 'Le courant électrique');
 
@@ -1951,7 +1951,7 @@ const B_CELLULE = [
 GEN.cellule = genMixte(B_CELLULE, 'La cellule', fabMicroscope, 0.25);
 
 const B_PARENTE = [
-  { q: 'Pour classer les êtres vivants en groupes emboîtés, on se base sur…', r: 'les attributs qu\'ils partagent', f: ['leur milieu de vie', 'leur taille'], e: 'Un groupe = tous les êtres vivants qui partagent un même <strong>attribut</strong> (un caractère).' },
+  { q: 'Pour classer les êtres vivants en groupes emboîtés, on se base sur…', r: 'les attributs qu\'ils partagent', f: ['leur milieu de vie', 'leur taille'], e: 'Un groupe réunit tous les êtres vivants qui partagent un même <strong>attribut</strong>, c\'est-à-dire un même caractère.' },
   { q: 'Le groupe des « vertébrés » réunit les animaux qui ont…', r: 'une colonne vertébrale', f: ['des plumes', 'des poils'], e: 'Vertébrés : <strong>squelette intérieur</strong> avec colonne vertébrale.' },
   { q: 'Le groupe des mammifères est à l\'intérieur du groupe…', r: 'des vertébrés', f: ['des oiseaux', 'des insectes'], e: 'Tous les mammifères sont des vertébrés : le groupe des mammifères est <strong>emboîté</strong> dans celui des vertébrés.' },
   { q: 'Le dauphin vit dans la mer comme le thon, mais il a…', r: 'des mamelles et des poumons : c\'est un mammifère', f: ['des branchies : c\'est un poisson', 'des plumes'], e: 'Le <strong>dauphin</strong> respire de l\'air et allaite : il est plus proche du chat que du thon !' },
@@ -1984,7 +1984,7 @@ const B_CLIMAT65 = [
   { q: 'Le vent est dû…', r: 'aux différences de pression et de température entre masses d\'air', f: ['aux arbres qui bougent', 'à la Lune'], e: 'L\'air se déplace des zones de <strong>haute pression</strong> vers les zones de <strong>basse pression</strong> : c\'est le vent.' },
   { q: 'Les courants marins (comme le Gulf Stream)…', r: 'transportent de la chaleur d\'une région à l\'autre', f: ['n\'ont aucun effet sur le climat', 'sont des vagues'], e: 'Le <strong>Gulf Stream</strong> apporte de l\'eau tiède vers l\'Europe de l\'Ouest : il adoucit notre climat.' },
   { q: 'Un « aléa », c\'est…', r: 'un phénomène naturel possible (tempête, crue, séisme)', f: ['les dégâts qu\'il cause', 'une prévision météo'], e: 'L\'<strong>aléa</strong> est le phénomène lui-même. Le risque apparaît quand il menace des personnes ou des biens.', n: 1 },
-  { q: 'Le risque, c\'est…', r: 'un aléa qui menace des personnes ou des biens', f: ['un aléa dans un désert vide', 'une belle journée'], e: '<strong>Risque = aléa × enjeux</strong> : une crue dans une vallée vide n\'est pas un risque, dans une ville, si.', n: 1 },
+  { q: 'Le risque, c\'est…', r: 'un aléa qui menace des personnes ou des biens', f: ['un aléa dans un désert vide', 'une belle journée'], e: 'Le <strong>risque</strong> naît de la rencontre entre un aléa et des enjeux : une crue dans une vallée vide n\'est pas un risque, mais dans une ville, si.', n: 1 },
   { q: 'L\'air chaud…', r: 'monte, car il est plus léger', f: ['descend', 'reste toujours au sol'], e: 'L\'air chaud est <strong>moins dense</strong> : il s\'élève. C\'est ainsi que se forment des nuages d\'orage et que volent les montgolfières.', n: 1 },
   { q: 'Les zones proches de l\'équateur sont plus chaudes parce que…', r: 'elles reçoivent les rayons du Soleil plus directement', f: ['elles sont plus proches du Soleil', 'il y a plus de volcans'], e: 'À l\'équateur, le Soleil est presque à la verticale : la même énergie chauffe une <strong>plus petite surface</strong>. Aux pôles, les rayons arrivent rasants.', n: 1 },
   { q: 'Une station météo mesure la pluie avec…', r: 'un pluviomètre', f: ['un thermomètre', 'un baromètre'], e: '<strong>Pluviomètre</strong> : pluie (en mm). Thermomètre : température. Baromètre : pression. Anémomètre : vent.' },
@@ -2013,7 +2013,7 @@ const B_PLANTES = [
   { q: 'Les plantes prélèvent l\'eau et les sels minéraux par…', r: 'les racines', f: ['les fleurs', 'les feuilles seulement'], e: 'Les <strong>poils absorbants</strong> des racines prélèvent l\'eau et les sels minéraux du sol.' },
   { q: 'Le dioxyde de carbone entre dans la feuille par…', r: 'de petits orifices, les stomates', f: ['les racines', 'les fleurs'], e: 'Sous la feuille, les <strong>stomates</strong> laissent entrer le dioxyde de carbone et sortir le dioxygène et la vapeur d\'eau.', n: 1 },
   { q: 'La photosynthèse a lieu dans…', r: 'les chloroplastes des cellules vertes', f: ['le noyau des racines', 'les graines seulement'], e: 'Les <strong>chloroplastes</strong> contiennent la chlorophylle qui capte la lumière.', n: 1 },
-  { q: 'La sève brute, qui monte des racines aux feuilles, contient…', r: 'de l\'eau et des sels minéraux', f: ['des sucres', 'du dioxygène'], e: '<strong>Sève brute</strong> : eau + sels minéraux, des racines vers les feuilles.', n: 1 },
+  { q: 'La sève brute, qui monte des racines aux feuilles, contient…', r: 'de l\'eau et des sels minéraux', f: ['des sucres', 'du dioxygène'], e: 'La <strong>sève brute</strong>, faite d\'eau et de sels minéraux, monte des racines vers les feuilles.', n: 1 },
   { q: 'La sève élaborée transporte…', r: 'les sucres fabriqués dans les feuilles', f: ['seulement de l\'eau', 'de la terre'], e: '<strong>Sève élaborée</strong> : elle distribue les sucres fabriqués par la photosynthèse à toute la plante (fruits, racines…).', n: 1 },
   { q: 'Une plante placée dans le noir pendant longtemps…', r: 'ne peut plus faire la photosynthèse et dépérit', f: ['pousse mieux', 'fait plus de photosynthèse'], e: 'Sans <strong>lumière</strong>, pas de photosynthèse : la plante épuise ses réserves.', n: 1 },
   { q: 'La matière d\'un grand arbre vient surtout…', r: 'du dioxyde de carbone de l\'air et de l\'eau', f: ['de la terre qu\'il mange', 'des insectes'], e: 'Étonnant mais vrai : le bois est fabriqué surtout avec le <strong>carbone de l\'air</strong> (grâce à la photosynthèse) et l\'eau. Le sol n\'apporte que les sels minéraux.', n: 1 },
@@ -2101,7 +2101,7 @@ const B_ORDI = [
   { q: 'Dans un robot, lequel est un actionneur ?', r: 'le moteur des roues', f: ['le capteur de distance', 'le capteur de lumière'], e: 'Le moteur <strong>agit</strong> : c\'est un actionneur.', n: 1 },
   { q: 'Dans une serre automatique, lequel est un capteur ?', r: 'le thermomètre électronique', f: ['le ventilateur', 'l\'arrosage'], e: 'Le thermomètre <strong>mesure</strong> : capteur. Le ventilateur et l\'arrosage agissent : actionneurs.', n: 1 },
   { q: 'Toutes les informations dans un ordinateur sont codées avec…', r: 'des 0 et des 1 (le binaire)', f: ['des lettres seulement', 'des couleurs'], e: 'Textes, images, sons : tout est codé en <strong>binaire</strong>, avec des bits qui valent 0 ou 1.', n: 1 },
-  { q: '1 octet, c\'est…', r: '8 bits', f: ['10 bits', '2 bits'], e: 'Un <strong>octet</strong> = 8 bits. Un kilo-octet ≈ 1 000 octets, un mégaoctet ≈ 1 million.', n: 1 },
+  { q: '1 octet, c\'est…', r: '8 bits', f: ['10 bits', '2 bits'], e: 'Un <strong>octet</strong> équivaut à 8 bits. Un kilo-octet vaut environ 1 000 octets, et un mégaoctet environ un million.', n: 1 },
 ];
 GEN.ordi = genBanque(B_ORDI, 'L\'ordinateur, les capteurs et les actionneurs');
 
@@ -2241,7 +2241,7 @@ function fabIP() {
    n: 0 = plutôt 4e, n: 1 = plutôt 3e
    ============================================================ */
 const B_COMBUSTION = [
-  { q: 'Une molécule est formée…', r: 'd\'atomes liés entre eux', f: ['de cellules', 'd\'une seule particule indivisible'], e: 'Une <strong>molécule</strong> est un assemblage d\'<strong>atomes</strong> : H₂O = 2 atomes d\'hydrogène + 1 atome d\'oxygène.' },
+  { q: 'Une molécule est formée…', r: 'd\'atomes liés entre eux', f: ['de cellules', 'd\'une seule particule indivisible'], e: 'Une <strong>molécule</strong> est un assemblage d\'<strong>atomes</strong> : la molécule d\'eau est formée de deux atomes d\'hydrogène et d\'un atome d\'oxygène.' },
   { q: 'La formule chimique du dioxyde de carbone est…', r: 'CO₂', f: ['O₂', 'H₂O'], e: '<strong>CO₂</strong> : 1 atome de carbone et 2 atomes d\'oxygène.', v: 'La formule chimique du dioxyde de carbone est…' },
   { q: 'La formule chimique du dioxygène est…', r: 'O₂', f: ['CO₂', 'H₂'], e: '<strong>O₂</strong> : 2 atomes d\'oxygène.' },
   { q: 'Pour qu\'une combustion ait lieu, il faut un combustible, de la chaleur et…', r: 'un comburant (le dioxygène)', f: ['de l\'eau', 'du dioxyde de carbone'], e: 'C\'est le <strong>triangle du feu</strong> : combustible, comburant (dioxygène), énergie d\'activation (chaleur). Enlever un des trois éteint le feu.' },
@@ -2251,14 +2251,14 @@ const B_COMBUSTION = [
   { q: 'Lors d\'une combustion en récipient fermé, la masse totale…', r: 'reste la même', f: ['diminue', 'augmente'], e: 'Les atomes se conservent : la <strong>masse totale se conserve</strong> (Lavoisier : « Rien ne se perd, rien ne se crée, tout se transforme »).', n: 1 },
   { q: 'Dans l\'équation « C + O₂ → CO₂ », les réactifs sont…', r: 'C et O₂', f: ['CO₂', 'C seulement'], e: 'Les <strong>réactifs</strong> sont à gauche de la flèche (ils sont consommés), les <strong>produits</strong> à droite (ils se forment).', n: 1, v: 'Dans l\'équation, carbone plus dioxygène donne dioxyde de carbone, les réactifs sont…' },
   { q: 'Une combustion incomplète (manque de dioxygène) peut produire…', r: 'du monoxyde de carbone, un gaz mortel', f: ['de l\'eau pure', 'du dioxygène'], e: 'Le <strong>monoxyde de carbone</strong> (CO) est inodore et toxique : chaudières et chauffages doivent être entretenus et la pièce aérée.', n: 1 },
-  { q: 'La combustion du méthane (gaz de ville) produit…', r: 'du dioxyde de carbone et de l\'eau', f: ['seulement de l\'eau', 'du dioxygène'], e: 'CH₄ + 2 O₂ → CO₂ + 2 H₂O : du <strong>dioxyde de carbone</strong> et de l\'<strong>eau</strong>.', n: 1, v: 'La combustion du méthane, le gaz de ville, produit…' },
+  { q: 'La combustion du méthane (gaz de ville) produit…', r: 'du dioxyde de carbone et de l\'eau', f: ['seulement de l\'eau', 'du dioxygène'], e: 'En brûlant dans le dioxygène, le méthane produit du <strong>dioxyde de carbone</strong> et de l\'<strong>eau</strong>.', n: 1, v: 'La combustion du méthane, le gaz de ville, produit…' },
 ];
 GEN.combustion = genBanque(B_COMBUSTION, 'Atomes, molécules et combustions');
 
 const B_OHM = [
   { q: 'La tension électrique se mesure avec…', r: 'un voltmètre, branché en dérivation', f: ['un ampèremètre, branché en série', 'une balance'], e: 'Le <strong>voltmètre</strong> se branche en dérivation, aux bornes du dipôle. Unité : le <strong>volt</strong> (V).' },
   { q: 'L\'intensité du courant se mesure avec…', r: 'un ampèremètre, branché en série', f: ['un voltmètre, branché en dérivation', 'un thermomètre'], e: 'L\'<strong>ampèremètre</strong> se branche en série, dans le circuit. Unité : l\'<strong>ampère</strong> (A).' },
-  { q: 'La loi d\'Ohm s\'écrit…', r: 'U = R × I', f: ['U = R + I', 'I = R × U'], e: 'Loi d\'Ohm : <strong>U = R × I</strong> (U en volts, R en ohms, I en ampères).' },
+  { q: 'La loi d\'Ohm s\'écrit…', r: 'U = R × I', f: ['U = R + I', 'I = R × U'], e: 'La loi d\'Ohm s\'écrit <strong>U = R × I</strong> : la tension U, en volts, est égale à la résistance R, en ohms, multipliée par l\'intensité I, en ampères.' },
   { q: 'L\'unité de la résistance est…', r: 'l\'ohm (Ω)', f: ['le volt (V)', 'l\'ampère (A)'], e: 'La résistance se mesure en <strong>ohms</strong> (Ω).' },
   { q: 'Dans un circuit en série, l\'intensité…', r: 'est la même partout', f: ['s\'additionne', 'est nulle'], e: 'Une seule boucle : le courant est <strong>le même</strong> en tout point.' },
   { q: 'Dans un circuit en dérivation, la tension aux bornes de chaque branche…', r: 'est la même', f: ['s\'additionne', 'est nulle'], e: 'Les branches en dérivation ont <strong>la même tension</strong> que le générateur.', n: 1 },
@@ -2278,9 +2278,9 @@ GEN.son = genMixte(B_SON, 'Le son et la lumière', fabSon, 0.5);
 
 const B_ATOME = [
   { q: 'Un atome est formé…', r: 'd\'un noyau et d\'électrons qui tournent autour', f: ['seulement d\'électrons', 'de cellules'], e: 'Au centre, le <strong>noyau</strong> (protons et neutrons) ; autour, les <strong>électrons</strong>.' },
-  { q: 'Les protons ont une charge…', r: 'positive', f: ['négative', 'nulle'], e: 'Protons : <strong>+</strong> ; électrons : <strong>−</strong> ; neutrons : pas de charge.' },
+  { q: 'Les protons ont une charge…', r: 'positive', f: ['négative', 'nulle'], e: 'Les protons ont une charge positive, les électrons une charge négative, et les neutrons n\'ont pas de charge.' },
   { q: 'Les électrons ont une charge…', r: 'négative', f: ['positive', 'nulle'], e: 'Les <strong>électrons</strong> sont négatifs.' },
-  { q: 'Un ion positif est un atome qui a…', r: 'perdu un ou des électrons', f: ['gagné des électrons', 'gagné des protons'], e: 'Perdre des électrons (négatifs) rend l\'atome <strong>positif</strong> : Na → Na⁺.', v: 'Un ion positif est un atome qui a…' },
+  { q: 'Un ion positif est un atome qui a…', r: 'perdu un ou des électrons', f: ['gagné des électrons', 'gagné des protons'], e: 'En perdant des électrons, qui sont négatifs, l\'atome devient <strong>positif</strong> : l\'atome de sodium devient ainsi l\'ion sodium.', v: 'Un ion positif est un atome qui a…' },
   { q: 'Une solution de pH 3 est…', r: 'acide', f: ['basique', 'neutre'], e: 'pH < 7 : <strong>acide</strong>.' },
   { q: 'Une solution de pH 11 est…', r: 'basique', f: ['acide', 'neutre'], e: 'pH > 7 : <strong>basique</strong>.' },
   { q: 'Le pH se mesure avec…', r: 'du papier pH ou un pH-mètre', f: ['un thermomètre', 'un voltmètre'], e: 'Le <strong>papier pH</strong> change de couleur ; le <strong>pH-mètre</strong> donne une valeur précise.', n: 1 },
@@ -2292,7 +2292,7 @@ GEN.atome = genMixte(B_ATOME, 'L\'atome, les ions et le pH', fabAtome, 0.55);
 const B_FORCES = [
   { q: 'Une force se mesure en…', r: 'newtons (N)', f: ['kilogrammes (kg)', 'joules (J)'], e: 'L\'unité de force est le <strong>newton</strong> (N). On la mesure avec un dynamomètre.' },
   { q: 'Le poids d\'un objet, c\'est…', r: 'la force d\'attraction exercée par la Terre sur lui', f: ['sa masse', 'son volume'], e: 'Le <strong>poids</strong> est une force (en N) ; la masse est une quantité de matière (en kg).' },
-  { q: 'La relation entre le poids et la masse est…', r: 'P = m × g', f: ['P = m + g', 'm = P × g'], e: '<strong>P = m × g</strong>, avec g ≈ 9,8 N/kg sur Terre.' },
+  { q: 'La relation entre le poids et la masse est…', r: 'P = m × g', f: ['P = m + g', 'm = P × g'], e: 'Le poids est égal à la masse multipliée par g, qui vaut environ 9,8 newtons par kilogramme sur Terre : on écrit <strong>P = m × g</strong>.' },
   { q: 'Sur la Lune, la masse d\'un astronaute…', r: 'est la même que sur Terre', f: ['est plus faible', 'est nulle'], e: 'La <strong>masse ne change pas</strong> ; c\'est le poids qui est environ 6 fois plus faible.' },
   { q: 'Une action à distance, sans contact, c\'est par exemple…', r: 'l\'attraction d\'un aimant sur un clou', f: ['un pied qui pousse un ballon', 'une main qui tire une corde'], e: 'L\'aimant agit <strong>sans contact</strong>, comme la gravitation.' },
   { q: 'La gravitation universelle, c\'est…', r: 'l\'attraction entre tous les objets qui ont une masse', f: ['une force qui n\'existe que sur Terre', 'la force du vent'], e: 'Tous les corps s\'<strong>attirent</strong> : c\'est elle qui fait tourner la Lune autour de la Terre et la Terre autour du Soleil (Newton).', n: 1 },
@@ -2302,12 +2302,12 @@ const B_FORCES = [
 GEN.forces = genMixte(B_FORCES, 'Forces, poids et masse', fabPoids, 0.45);
 
 const B_ENERGIE43 = [
-  { q: 'L\'énergie d\'un objet en mouvement s\'appelle…', r: 'l\'énergie cinétique', f: ['l\'énergie potentielle', 'l\'énergie chimique'], e: '<strong>Cinétique</strong> : liée à la vitesse (Ec = ½ m v²).' },
+  { q: 'L\'énergie d\'un objet en mouvement s\'appelle…', r: 'l\'énergie cinétique', f: ['l\'énergie potentielle', 'l\'énergie chimique'], e: 'L\'énergie <strong>cinétique</strong> est liée à la vitesse : elle est égale à la moitié de la masse multipliée par le carré de la vitesse.' },
   { q: 'L\'énergie d\'un objet en hauteur s\'appelle…', r: 'l\'énergie potentielle de position', f: ['l\'énergie cinétique', 'l\'énergie thermique'], e: 'Plus il est <strong>haut</strong>, plus il a d\'énergie potentielle ; en tombant, elle se transforme en énergie cinétique.' },
   { q: 'L\'énergie se mesure en…', r: 'joules (J)', f: ['watts (W)', 'newtons (N)'], e: 'Unité d\'énergie : le <strong>joule</strong>. Le kilowattheure (kWh) sert pour l\'électricité.' },
   { q: 'La puissance se mesure en…', r: 'watts (W)', f: ['joules (J)', 'volts (V)'], e: 'Unité de puissance : le <strong>watt</strong>.' },
-  { q: 'La relation entre énergie et puissance est…', r: 'E = P × t', f: ['E = P + t', 'P = E × t'], e: '<strong>E = P × t</strong> : plus un appareil est puissant et longtemps allumé, plus il consomme.', n: 1 },
-  { q: 'Si la vitesse d\'une voiture double, son énergie cinétique…', r: 'est multipliée par 4', f: ['double', 'ne change pas'], e: 'Ec dépend du <strong>carré</strong> de la vitesse : 2² = 4. La distance de freinage augmente beaucoup.', n: 1 },
+  { q: 'La relation entre énergie et puissance est…', r: 'E = P × t', f: ['E = P + t', 'P = E × t'], e: 'L\'énergie consommée est égale à la puissance multipliée par la durée : on écrit <strong>E = P × t</strong>. Plus un appareil est puissant et longtemps allumé, plus il consomme.', n: 1 },
+  { q: 'Si la vitesse d\'une voiture double, son énergie cinétique…', r: 'est multipliée par 4', f: ['double', 'ne change pas'], e: 'L\'énergie cinétique dépend du <strong>carré</strong> de la vitesse : si la vitesse double, l\'énergie est multipliée par quatre. La distance de freinage augmente donc beaucoup.', n: 1 },
   { q: 'Une balle lâchée du haut d\'un immeuble : pendant la chute…', r: 'son énergie potentielle se transforme en énergie cinétique', f: ['son énergie cinétique diminue', 'elle perd toute son énergie'], e: 'Elle descend (moins d\'énergie potentielle) et accélère (plus d\'énergie cinétique) : l\'énergie se <strong>transforme</strong>.', n: 1 },
 ];
 GEN.energie43 = genMixte(B_ENERGIE43, 'Énergie et puissance', fabEnergie43, 0.55);
@@ -2362,7 +2362,7 @@ GEN.nerfs = genBanque(B_NERFS, 'Le système nerveux');
 const B_GENETIQUE = [
   { q: 'Les chromosomes se trouvent…', r: 'dans le noyau des cellules', f: ['dans le sang seulement', 'dans les os seulement'], e: 'Les <strong>chromosomes</strong>, faits d\'ADN, sont dans le noyau de chaque cellule.' },
   { q: 'Une cellule humaine (sauf les gamètes) contient…', r: '46 chromosomes (23 paires)', f: ['23 chromosomes', '100 chromosomes'], e: '<strong>46 chromosomes</strong>, en 23 paires : une moitié vient de la mère, l\'autre du père.' },
-  { q: 'Un gamète humain (ovule ou spermatozoïde) contient…', r: '23 chromosomes', f: ['46 chromosomes', '92 chromosomes'], e: 'Un seul chromosome de chaque paire : <strong>23</strong>. À la fécondation, 23 + 23 = 46.' },
+  { q: 'Un gamète humain (ovule ou spermatozoïde) contient…', r: '23 chromosomes', f: ['46 chromosomes', '92 chromosomes'], e: 'Un gamète ne garde qu\'un seul chromosome de chaque paire, soit <strong>23</strong>. À la fécondation, les 23 chromosomes de l\'ovule et les 23 du spermatozoïde se réunissent : la cellule-œuf en a 46.' },
   { q: 'Un gène est…', r: 'une portion d\'ADN qui détermine un caractère', f: ['un chromosome entier', 'une cellule'], e: 'Un <strong>gène</strong> est un morceau d\'ADN, à un endroit précis d\'un chromosome.' },
   { q: 'Les différentes versions d\'un même gène s\'appellent…', r: 'des allèles', f: ['des chromosomes', 'des neurones'], e: 'Par exemple, le gène du groupe sanguin a plusieurs <strong>allèles</strong> : A, B, O.' },
   { q: 'Chez l\'être humain, le sexe est déterminé par la paire de chromosomes…', r: 'XX ou XY', f: ['n° 1', 'il n\'y a pas de chromosomes sexuels'], e: '<strong>XX</strong> : femme ; <strong>XY</strong> : homme. C\'est le spermatozoïde (X ou Y) qui détermine le sexe.' },
@@ -2554,7 +2554,7 @@ const QUIZ = {
     { q: 'Un objet fabriqué par l\'être humain pour répondre à un besoin est…', r: 'un objet technique', f: ['un être vivant', 'un objet naturel'], e: 'C\'est un <strong>objet technique</strong> : un vélo, une lampe, des ciseaux.' },
     { q: 'Dans un circuit, ce qui fournit l\'électricité, c\'est…', r: 'la pile', f: ['l\'ampoule', 'l\'interrupteur'], e: 'La <strong>pile</strong> est la source d\'électricité.' },
     { q: 'L\'ampoule brille si le circuit est…', r: 'fermé', f: ['ouvert'], e: 'Circuit <strong>fermé</strong> : le courant fait tout le tour.' },
-    { q: 'Un interrupteur ouvert…', r: 'coupe le circuit', f: ['allume l\'ampoule', 'recharge la pile'], e: 'Interrupteur ouvert = circuit <strong>ouvert</strong> : l\'ampoule s\'éteint.' },
+    { q: 'Un interrupteur ouvert…', r: 'coupe le circuit', f: ['allume l\'ampoule', 'recharge la pile'], e: 'Quand l\'interrupteur est ouvert, le circuit est <strong>ouvert</strong> lui aussi : l\'ampoule s\'éteint.' },
     { q: 'Un matériau qui laisse passer le courant est…', r: 'un conducteur', f: ['un isolant'], e: 'Les <strong>métaux</strong> sont des conducteurs.' },
     { q: 'Un matériau qui ne laisse pas passer le courant est…', r: 'un isolant', f: ['un conducteur'], e: 'Le plastique, le bois, le verre sont des <strong>isolants</strong>.' },
     { q: 'Deux roues dentées qui s\'engrènent tournent…', r: 'en sens contraires', f: ['dans le même sens'], e: 'Elles tournent en <strong>sens contraires</strong>.' },
@@ -2658,20 +2658,20 @@ Object.assign(QUIZ, {
   '65-matiere': [
     { q: 'On mesure une masse avec…', r: 'une balance', f: ['une éprouvette', 'un thermomètre'], e: 'Une <strong>balance</strong>.' },
     { q: 'On mesure le volume d\'un liquide avec…', r: 'une éprouvette graduée', f: ['une balance', 'un chronomètre'], e: 'Une <strong>éprouvette graduée</strong>.' },
-    { q: '1 L = … mL', r: 1000, u: 'mL', e: '1 L = <strong>1 000 mL</strong>.', v: 'Un litre égale combien de millilitres ?' },
-    { q: '1 cm³ = … mL', r: 1, u: 'mL', e: '1 cm³ = <strong>1 mL</strong>.', v: 'Un centimètre cube égale combien de millilitres ?' },
-    { q: '1 kg = … g', r: 1000, u: 'g', e: '1 kg = <strong>1 000 g</strong>.', v: 'Un kilogramme égale combien de grammes ?' },
+    { q: 'Un litre équivaut à … millilitres.', r: 1000, u: 'mL', e: 'Un litre équivaut à <strong>1 000 millilitres</strong>.', v: 'Un litre égale combien de millilitres ?' },
+    { q: 'Un centimètre cube équivaut à … millilitre.', r: 1, u: 'mL', e: 'Un centimètre cube équivaut à <strong>un millilitre</strong>.', v: 'Un centimètre cube égale combien de millilitres ?' },
+    { q: 'Un kilogramme équivaut à … grammes.', r: 1000, u: 'g', e: 'Un kilogramme équivaut à <strong>1 000 grammes</strong>.', v: 'Un kilogramme égale combien de grammes ?' },
     { q: 'Une transformation chimique, c\'est quand…', r: 'de nouvelles substances apparaissent', f: ['l\'état change seulement', 'on mélange sans rien créer'], e: 'De <strong>nouvelles substances</strong> se forment.' },
     { q: 'La glace qui fond est…', r: 'un changement d\'état', f: ['une transformation chimique'], e: 'C\'est toujours de l\'eau : <strong>changement d\'état</strong>.' },
-    { q: 'Vitesse moyenne = …', r: 'distance ÷ durée', f: ['distance × durée', 'durée ÷ distance'], e: '<strong>v = d ÷ t</strong>.' },
-    { q: 'Une voiture qui parcourt 120 km en 2 h roule à…', r: 60, u: 'km/h', e: '120 ÷ 2 = <strong>60 km/h</strong>.', v: 'Une voiture qui parcourt 120 kilomètres en 2 heures roule à combien de kilomètres heure ?' },
+    { q: 'La vitesse moyenne est égale à …', r: 'distance ÷ durée', f: ['distance × durée', 'durée ÷ distance'], e: 'La vitesse moyenne est égale à la <strong>distance divisée par la durée</strong>.' },
+    { q: 'Une voiture qui parcourt 120 km en 2 h roule à…', r: 60, u: 'km/h', e: 'En divisant 120 kilomètres par 2 heures, on trouve une vitesse de <strong>60 km/h</strong>.', v: 'Une voiture qui parcourt 120 kilomètres en 2 heures roule à combien de kilomètres heure ?' },
     { q: 'Deux lampes l\'une après l\'autre sur une seule boucle sont branchées…', r: 'en série', f: ['en dérivation'], e: '<strong>En série</strong>.' },
     { q: 'Les prises d\'une maison sont branchées…', r: 'en dérivation', f: ['en série'], e: '<strong>En dérivation</strong> : chaque appareil a sa boucle.' },
     { q: 'L\'énergie peut-elle disparaître ?', r: 'Non, elle se transforme', f: ['Oui'], e: 'L\'énergie se <strong>conserve</strong> ; une partie devient souvent de la chaleur.' },
     { q: 'Dans un gaz, les particules sont…', r: 'très éloignées et agitées', f: ['serrées et ordonnées', 'serrées et en désordre'], e: 'Gaz : particules <strong>très éloignées</strong>.' },
     { q: 'Dans un solide, les particules sont…', r: 'serrées et ordonnées', f: ['très éloignées', 'serrées et en désordre'], e: 'Solide : <strong>serrées et ordonnées</strong>.' },
     { q: 'Lors d\'un changement d\'état, la masse…', r: 'se conserve', f: ['augmente', 'diminue'], e: 'La masse se <strong>conserve</strong>.' },
-    { q: 'À l\'extérieur de la pile, le courant va…', r: 'de la borne + vers la borne −', f: ['de la borne − vers la borne +'], e: 'Sens conventionnel : du <strong>+ vers le −</strong>.' },
+    { q: 'À l\'extérieur de la pile, le courant va…', r: 'de la borne + vers la borne −', f: ['de la borne − vers la borne +'], e: 'Par convention, le courant va de la borne + vers la borne −.' },
     { q: 'Un composant qui ne laisse passer le courant que dans un sens est…', r: 'une diode', f: ['une lampe', 'un interrupteur'], e: 'Une <strong>diode</strong>.' },
     { q: 'Le Soleil est une source de lumière…', r: 'primaire', f: ['diffusante'], e: 'Il produit sa propre lumière : source <strong>primaire</strong>.' },
     { q: 'Dans l\'air, la lumière se propage…', r: 'en ligne droite', f: ['en courbe', 'en zigzag'], e: 'En <strong>ligne droite</strong>.' },
@@ -2683,7 +2683,7 @@ Object.assign(QUIZ, {
     { q: 'L\'enveloppe de la cellule est…', r: 'la membrane', f: ['le noyau', 'le cytoplasme'], e: 'La <strong>membrane</strong>.' },
     { q: 'Un être vivant d\'une seule cellule est…', r: 'unicellulaire', f: ['pluricellulaire'], e: '<strong>Unicellulaire</strong>.' },
     { q: 'La cellule végétale a en plus…', r: 'une paroi et des chloroplastes', f: ['un noyau', 'une membrane'], e: '<strong>Paroi</strong> et <strong>chloroplastes</strong>.' },
-    { q: 'Grossissement d\'un microscope avec oculaire ×10 et objectif ×40 :', r: 400, e: '10 × 40 = <strong>400</strong>.' },
+    { q: 'Grossissement d\'un microscope avec oculaire ×10 et objectif ×40 :', r: 400, e: 'Le grossissement est le produit des deux : 10 fois 40 font <strong>400</strong>.' },
     { q: 'Pour classer en groupes emboîtés, on utilise…', r: 'les attributs partagés', f: ['le milieu de vie', 'le régime alimentaire'], e: 'Les <strong>attributs</strong> partagés.' },
     { q: 'Le groupe des mammifères est inclus dans celui…', r: 'des vertébrés', f: ['des oiseaux', 'des insectes'], e: 'Des <strong>vertébrés</strong>.' },
     { q: 'La transformation d\'un aliment par des micro-organismes s\'appelle…', r: 'la fermentation', f: ['la photosynthèse', 'la digestion'], e: 'La <strong>fermentation</strong>.' },
@@ -2726,14 +2726,14 @@ Object.assign(NOTION_QUIZ, { '65-matiere': 'Cours 6e – 5e : matière, mouvemen
 /* --- Les quiz de cours du 4e – 3e --- */
 Object.assign(QUIZ, {
   '43-matiere': [
-    { q: 'Une molécule est formée…', r: 'd\'atomes', f: ['de cellules', 'd\'ions seulement'], e: 'Une molécule = des <strong>atomes</strong> liés.' },
+    { q: 'Une molécule est formée…', r: 'd\'atomes', f: ['de cellules', 'd\'ions seulement'], e: 'Une molécule est formée d\'<strong>atomes</strong> liés entre eux.' },
     { q: 'Le triangle du feu : combustible, chaleur et…', r: 'comburant (dioxygène)', f: ['eau', 'dioxyde de carbone'], e: 'Le <strong>comburant</strong> : le dioxygène.' },
     { q: 'Le test du dioxyde de carbone se fait avec…', r: 'l\'eau de chaux', f: ['le papier pH', 'le nitrate d\'argent'], e: 'L\'<strong>eau de chaux</strong> se trouble.' },
     { q: 'Lors d\'une transformation chimique, les atomes…', r: 'se conservent', f: ['disparaissent', 'se créent'], e: 'Ils se <strong>conservent</strong> et se réarrangent.' },
     { q: 'La tension se mesure en…', r: 'volts (V)', f: ['ampères (A)', 'ohms (Ω)'], e: 'En <strong>volts</strong>, avec un voltmètre en dérivation.' },
     { q: 'L\'intensité se mesure en…', r: 'ampères (A)', f: ['volts (V)', 'watts (W)'], e: 'En <strong>ampères</strong>, avec un ampèremètre en série.' },
-    { q: 'La loi d\'Ohm :', r: 'U = R × I', f: ['U = R + I', 'R = U × I'], e: '<strong>U = R × I</strong>.' },
-    { q: 'En série, les tensions…', r: 's\'additionnent', f: ['sont égales', 'sont nulles'], e: 'U = U₁ + U₂.' },
+    { q: 'La loi d\'Ohm :', r: 'U = R × I', f: ['U = R + I', 'R = U × I'], e: 'La loi d\'Ohm s\'écrit <strong>U = R × I</strong> : la tension est égale à la résistance multipliée par l\'intensité.' },
+    { q: 'En série, les tensions…', r: 's\'additionnent', f: ['sont égales', 'sont nulles'], e: 'Dans un circuit en série, la tension totale est égale à la somme des tensions de chaque dipôle.' },
     { q: 'La vitesse du son dans l\'air est d\'environ…', r: 340, u: 'm/s', e: 'Environ <strong>340 m/s</strong>.', v: 'La vitesse du son dans l\'air est d\'environ combien de mètres par seconde ?' },
     { q: 'La vitesse de la lumière est d\'environ…', r: '300 000 km/s', f: ['340 m/s', '300 km/h'], e: '<strong>300 000 km/s</strong>.' },
     { q: 'Le son peut-il se propager dans le vide ?', r: 'Non', f: ['Oui'], e: 'Non : il lui faut de la <strong>matière</strong>.' },
@@ -2741,10 +2741,10 @@ Object.assign(QUIZ, {
     { q: 'Un atome est électriquement…', r: 'neutre', f: ['positif', 'négatif'], e: 'Autant d\'électrons que de protons : <strong>neutre</strong>.' },
     { q: 'Une solution de pH inférieur à 7 est…', r: 'acide', f: ['basique', 'neutre'], e: 'pH &lt; 7 : <strong>acide</strong>.' },
     { q: 'Une force se mesure en…', r: 'newtons (N)', f: ['kilogrammes', 'joules'], e: 'En <strong>newtons</strong>.' },
-    { q: 'Poids et masse : P = …', r: 'm × g', f: ['m + g', 'm ÷ g'], e: '<strong>P = m × g</strong>.' },
+    { q: 'Dans la relation entre le poids et la masse, le poids P est égal à …', r: 'm × g', f: ['m + g', 'm ÷ g'], e: 'Le poids est égal à la masse multipliée par g : on écrit <strong>P = m × g</strong>.' },
     { q: 'Sur Terre, g vaut environ…', r: 9.8, u: 'N/kg', e: 'Environ <strong>9,8 N/kg</strong>.', v: 'Sur Terre, g vaut environ combien de newtons par kilogramme ?' },
-    { q: 'L\'énergie cinétique : Ec = …', r: '½ × m × v²', f: ['m × v', 'm × g'], e: '<strong>Ec = ½ m v²</strong>.' },
-    { q: 'Énergie et puissance : E = …', r: 'P × t', f: ['P + t', 'P ÷ t'], e: '<strong>E = P × t</strong>.' },
+    { q: 'L\'énergie cinétique Ec est égale à …', r: '½ × m × v²', f: ['m × v', 'm × g'], e: 'L\'énergie cinétique est égale à la moitié de la masse multipliée par le carré de la vitesse.' },
+    { q: 'L\'énergie E consommée par un appareil est égale à …', r: 'P × t', f: ['P + t', 'P ÷ t'], e: 'L\'énergie est égale à la puissance multipliée par la durée : on écrit <strong>E = P × t</strong>.' },
     { q: 'La puissance se mesure en…', r: 'watts (W)', f: ['joules (J)', 'newtons (N)'], e: 'En <strong>watts</strong>.' },
   ],
   '43-vivant': [
@@ -3375,11 +3375,11 @@ const SCENES_CE = {
   'Le <strong>lion</strong> est…': ['zoo', [e('lion', 50, 2.2)]],
   'Le <strong>lapin</strong> est…': ['jardin', [e('lapin', 40, 2.4), e('carotte', 70, 2)]],
   'L\'<strong>être humain</strong> est…': ['cuisine', [e('table', 50, 2.4), e('pomme', 36, 1.4, {}, 150), e('poisson', 60, 1.4, {}, 150), e('pain', 76, 1.2, {}, 150)]],
-  'Complète la chaîne alimentaire (la flèche veut dire « est mangé par ») :<br><strong>herbe → lapin → ?</strong>': ['jardin', [e('lapin', 40, 2.4), e('bulle', 60, 1.2, { t: '?' }, 100)]],
-  'Complète la chaîne alimentaire (la flèche veut dire « est mangé par ») :<br><strong>salade → escargot → ?</strong>': ['jardin', [e('salade', 30, 2), e('escargot', 66, 2)]],
-  'Complète la chaîne alimentaire (la flèche veut dire « est mangé par ») :<br><strong>feuille de chêne → chenille → ?</strong>': ['foret', [e('feuilleChene', 36, 2.4), e('chenille', 64, 1.6)]],
-  'Complète la chaîne alimentaire (la flèche veut dire « est mangé par ») :<br><strong>? → puceron → coccinelle</strong>': ['jardin', [e('puceron', 40, 2.4, {}, 170), e('coccinelle', 70, 2)]],
-  'Dans la chaîne <strong>blé → souris → chouette</strong>, qui mange la souris ?': ['ferme', [e('ble', 25, 2), e('souris', 55, 2)]],
+  'Complète la chaîne alimentaire : l\'herbe est mangée par le lapin, qui est mangé par …': ['jardin', [e('lapin', 40, 2.4), e('bulle', 60, 1.2, { t: '?' }, 100)]],
+  'Complète la chaîne alimentaire : la salade est mangée par l\'escargot, qui est mangé par …': ['jardin', [e('salade', 30, 2), e('escargot', 66, 2)]],
+  'Complète la chaîne alimentaire : la feuille de chêne est mangée par la chenille, qui est mangée par …': ['foret', [e('feuilleChene', 36, 2.4), e('chenille', 64, 1.6)]],
+  'Complète la chaîne alimentaire : le puceron, qui est mangé par la coccinelle, se nourrit de la sève d\'une plante. Laquelle ?': ['jardin', [e('puceron', 40, 2.4, {}, 170), e('coccinelle', 70, 2)]],
+  'Dans la chaîne alimentaire qui relie le blé, la souris et la chouette, qui mange la souris ?': ['ferme', [e('ble', 25, 2), e('souris', 55, 2)]],
   'Au début d\'une chaîne alimentaire, il y a toujours…': ['jardin', [e('fleurs', 25, 2.2), e('arbre', 55, 1.4), e('salade', 82, 1.6)]],
   'Si tous les lapins d\'une forêt disparaissaient, les renards…': ['foret', [e('renard', 50, 2.2)]],
   'Dans un jardin, on supprime toutes les coccinelles. Les pucerons…': ['jardin', [e('rosier', 40, 2), e('puceron', 62, 1.8, {}, 130)]],
@@ -3606,9 +3606,9 @@ plusCE(B_MOUV, [
   ["Pour avancer, une voiture a besoin…", "d'énergie (de l'essence ou de l'électricité)", ["de peinture", "de musique"], "Le moteur a besoin d'<strong>énergie</strong> : de l'essence ou l'électricité d'une batterie.", ['route', [e('voiture', 50, .9)]]],
   ["Notre corps trouve l'énergie pour courir et jouer…", "dans la nourriture", ["dans les vêtements", "dans les chaussures"], "Les aliments donnent à notre corps l'<strong>énergie</strong> dont il a besoin pour bouger, grandir et réfléchir.", ['cuisine', [e('table', 50, 2.4), e('pain', 40, 1.4, {}, 131), e('pomme', 62, 1.4, {}, 131)]]],
   ["Le Soleil nous apporte…", "de la lumière et de la chaleur", ["de la pluie", "du bruit"], "Le Soleil nous envoie de la <strong>lumière</strong> et de la <strong>chaleur</strong> : c'est une source d'énergie.", ['jardin', [e('soleil', 70, 1.4, {}, 50), e('fleur', 30, 2)]]],
-  ["Un mètre, c'est…", "100 centimètres", ["10 centimètres", "1 000 centimètres"], "1 mètre = <strong>100 centimètres</strong>. Une règle de 20 cm, c'est donc un cinquième de mètre.", ['classe', [e('metre', 50, 2)]], { n: 1 }],
-  ["Combien de secondes y a-t-il dans une minute ?", 60, null, "1 minute = <strong>60 secondes</strong>.", ['classe', [e('chrono', 50, 2.4)]], { n: 1, u: 's', v: "Combien de secondes y a-t-il dans une minute ?" }],
-  ["Un enfant fait 5 fois le tour d'une cour de 20 m. Quelle distance a-t-il parcourue ?", 100, null, "5 tours de 20 m : 5 × 20 = <strong>100 m</strong>.", ['parc', [e('garcon', 50, 1.4)]], { n: 1, u: 'm', v: "Un enfant fait 5 fois le tour d'une cour de 20 mètres. Quelle distance a-t-il parcourue, en mètres ?" }],
+  ["Un mètre, c'est…", "100 centimètres", ["10 centimètres", "1 000 centimètres"], "Un mètre équivaut à <strong>100 centimètres</strong>. Une règle de 20 cm mesure donc un cinquième de mètre.", ['classe', [e('metre', 50, 2)]], { n: 1 }],
+  ["Combien de secondes y a-t-il dans une minute ?", 60, null, "Une minute compte <strong>60 secondes</strong>.", ['classe', [e('chrono', 50, 2.4)]], { n: 1, u: 's', v: "Combien de secondes y a-t-il dans une minute ?" }],
+  ["Un enfant fait 5 fois le tour d'une cour de 20 m. Quelle distance a-t-il parcourue ?", 100, null, "Cinq tours de 20 mètres font <strong>100 mètres</strong>, puisque 5 fois 20 font 100.", ['parc', [e('garcon', 50, 1.4)]], { n: 1, u: 'm', v: "Un enfant fait 5 fois le tour d'une cour de 20 mètres. Quelle distance a-t-il parcourue, en mètres ?" }],
   ["On tire vers soi la corde attachée à un chariot. Le chariot…", "avance vers nous", ["s'éloigne", "s'envole"], "Quand on <strong>tire</strong>, l'objet vient vers nous ; quand on <strong>pousse</strong>, il s'éloigne.", ['parc', [e('leo', 35, 1.4), e('corde', 60, 1.4)]]],
   ["Une trottinette avance quand on…", "pousse le sol avec le pied", ["souffle dessus", "la regarde"], "En <strong>poussant</strong> le sol avec le pied, on met la trottinette en mouvement.", ['rue', [e('lina', 50, 1.4)]]],
 ]);
@@ -3688,10 +3688,10 @@ plusCE(B_CHAINE, [
   ["La <strong>chouette</strong> est…", "carnivore", ["herbivore", "omnivore"], "La chouette chasse la nuit des souris et des petits rongeurs : elle est <strong>carnivore</strong>.", ['nuit', [e('arbre', 40, 1.8), e('chouette', 62, 1.6, {}, 110)]]],
   ["L'<strong>ours brun</strong> mange des baies, du miel et des poissons. Il est…", "omnivore", ["herbivore", "carnivore"], "Des plantes (baies) et des animaux (poissons) : l'ours est <strong>omnivore</strong>.", ['foret', [e('ours', 50, 1.8)]], { n: 1 }],
   ["La <strong>girafe</strong> est…", "herbivore", ["carnivore", "omnivore"], "La girafe mange les feuilles en haut des arbres : elle est <strong>herbivore</strong>.", ['zoo', [e('girafe', 50, 1.8)]]],
-  ["Complète la chaîne alimentaire (la flèche veut dire « est mangé par ») :<br><strong>herbe → ? → loup</strong>", "le mouton", ["le renard", "le poisson"], "L'herbe est mangée par le <strong>mouton</strong>, qui peut être mangé par le loup.", ['foret', [e('loup', 70, 1.6), e('buisson', 25, 1.6)]], { n: 1 }],
-  ["Complète la chaîne alimentaire (la flèche veut dire « est mangé par ») :<br><strong>algues → petit poisson → ?</strong>", "le gros poisson", ["la vache", "la salade"], "Les petits poissons sont mangés par de plus <strong>gros poissons</strong>.", ['mer', [e('poisson', 50, 1.6, {}, 150)]]],
-  ["Complète la chaîne alimentaire (la flèche veut dire « est mangé par ») :<br><strong>graines → ? → chat</strong>", "la souris", ["le lion", "la vache"], "La <strong>souris</strong> mange des graines, et le chat chasse les souris.", ['ferme', [e('grange', 40, 1.4), e('chat', 72, 1.6)]]],
-  ["Complète la chaîne alimentaire (la flèche veut dire « est mangé par ») :<br><strong>herbe → vache → ?</strong>", "l'être humain", ["la salade", "la souris"], "La vache mange l'herbe, et l'<strong>être humain</strong> mange la viande de la vache (ou boit son lait).", ['ferme', [e('vache', 50, 1.8)]], { n: 1 }],
+  ["Complète la chaîne alimentaire : l'herbe est mangée par un animal, qui est lui-même mangé par le loup. Quel est cet animal ?", "le mouton", ["le renard", "le poisson"], "L'herbe est mangée par le <strong>mouton</strong>, qui peut être mangé par le loup.", ['foret', [e('loup', 70, 1.6), e('buisson', 25, 1.6)]], { n: 1 }],
+  ["Complète la chaîne alimentaire : les algues sont mangées par le petit poisson, qui est mangé par …", "le gros poisson", ["la vache", "la salade"], "Les petits poissons sont mangés par de plus <strong>gros poissons</strong>.", ['mer', [e('poisson', 50, 1.6, {}, 150)]]],
+  ["Complète la chaîne alimentaire : les graines sont mangées par un animal, qui est lui-même mangé par le chat. Quel est cet animal ?", "la souris", ["le lion", "la vache"], "La <strong>souris</strong> mange des graines, et le chat chasse les souris.", ['ferme', [e('grange', 40, 1.4), e('chat', 72, 1.6)]]],
+  ["Complète la chaîne alimentaire : l'herbe est mangée par la vache, qui est mangée par …", "l'être humain", ["la salade", "la souris"], "La vache mange l'herbe, et l'<strong>être humain</strong> mange la viande de la vache (ou boit son lait).", ['ferme', [e('vache', 50, 1.8)]], { n: 1 }],
   ["Les plantes vertes…", "fabriquent leur propre nourriture", ["mangent des animaux", "mangent des cailloux"], "Avec la lumière, l'eau et l'air, les plantes <strong>fabriquent leur nourriture</strong> : c'est pour ça qu'elles sont au début des chaînes alimentaires.", ['jardin', [e('fleur', 40, 2), e('arbre', 72, 1.6)]], { n: 1 }],
   ["Les dents pointues du chat lui servent à…", "déchirer la viande", ["brouter l'herbe", "casser des noix"], "Les carnivores ont des dents <strong>pointues</strong> (les crocs) pour attraper et déchirer leurs proies.", ['maison', [e('chat', 50, 2)]], { n: 1 }],
   ["La vache a de grosses dents plates, qui lui servent à…", "écraser l'herbe", ["attraper des souris", "déchirer la viande"], "Les herbivores ont des dents <strong>plates</strong> pour broyer l'herbe longtemps.", ['ferme', [e('vache', 50, 1.8)]], { n: 1 }],
@@ -3787,7 +3787,7 @@ plusCE(B_TERRE, [
   ["L'étoile la plus proche de la Terre est…", "le Soleil", ["la Lune", "Mars"], "Le <strong>Soleil</strong> est une étoile, et c'est la plus proche de nous. La Lune n'est pas une étoile, et Mars est une planète.", ['nuit', [e('maison', 50, 1.4)]], { n: 1 }],
   ["Au cours d'un mois, la forme éclairée de la Lune change : ce sont…", "les phases de la Lune", ["les saisons de la Lune", "les éclipses"], "Pleine lune, croissant… : ce sont les <strong>phases</strong> de la Lune.", ['nuit', [e('lune', 50, 1.6, {}, 70)]], { n: 1 }],
   ["Ton ombre se trouve…", "du côté opposé au Soleil", ["du côté du Soleil", "toujours devant toi"], "Ton corps arrête la lumière : l'ombre se forme <strong>de l'autre côté</strong> que le Soleil.", ['parc', [e('leo', 50, 1.4)]], { n: 1 }],
-  ["Le matin, quand le Soleil est bas, ton ombre est…", "longue", ["courte", "absente"], "Soleil bas = ombre <strong>longue</strong> ; Soleil haut (midi) = ombre courte.", ['parc', [e('lina', 50, 1.4)]], { n: 1 }],
+  ["Le matin, quand le Soleil est bas, ton ombre est…", "longue", ["courte", "absente"], "Quand le Soleil est bas, l'ombre est <strong>longue</strong> ; quand il est haut, à midi, elle est courte.", ['parc', [e('lina', 50, 1.4)]], { n: 1 }],
   ["La Terre tourne autour…", "du Soleil", ["de la Lune", "de Mars"], "La Terre fait le tour du <strong>Soleil</strong> en un an.", ['nuit', [e('lune', 70, 1.2, {}, 60)]]],
   ["Pour aller dans l'espace, les astronautes partent dans…", "une fusée", ["un avion", "un bateau"], "Seule une <strong>fusée</strong> est assez puissante pour quitter l'atmosphère.", ['ciel', [e('nuage', 40, 1.4, {}, 90)]]],
   ["Les étoiles, on les voit…", "la nuit", ["seulement à midi", "jamais"], "Les étoiles sont toujours là, mais le jour la lumière du Soleil les cache : on les voit <strong>la nuit</strong>.", ['rue', [e('maison', 50, 1.4)]]],
@@ -6907,7 +6907,7 @@ const SAVANTS = [
      "seulement d'électrons",
      "de cellules"
     ],
-    "e": "Un atome = un <strong>noyau</strong> au centre et des <strong>électrons</strong> autour."
+    "e": "Un atome est formé d'un <strong>noyau</strong>, au centre, et d'<strong>électrons</strong> qui tournent autour."
    },
    {
     "q": "La radioactivité, c'est…",
@@ -7333,7 +7333,7 @@ const SAVANTS = [
      "F = ma",
      "U = RI"
     ],
-    "e": "<strong>E = mc²</strong> : un peu de masse contient une énorme énergie."
+    "e": "La formule <strong>E = mc²</strong> signifie qu'un peu de masse contient une énorme énergie."
    },
    {
     "q": "Où travaillait Einstein en 1905 ?",
@@ -12190,7 +12190,7 @@ const BILANS = {
       { q: 'Comment est-ce qu\'on sépare l\'eau et le sable ?', r: 'par décantation ou par filtration', f: ['en les chauffant très fort pour les mélanger', 'on ne peut jamais les séparer'], e: 'Un mélange <strong>hétérogène</strong> se sépare facilement.' },
       { q: 'Quelle source d\'énergie est renouvelable ?', r: 'le vent', f: ['le pétrole', 'le charbon'], e: 'Le vent, le Soleil, l\'eau : <strong>renouvelables</strong>.' },
       { q: 'Pourquoi est-ce que les choix énergétiques font débat ?', r: 'parce que chaque source a des avantages et des inconvénients', f: ['parce que personne ne sait ce qu\'est l\'énergie', 'parce que toutes les sources d\'énergie sont identiques'], e: 'Il faut <strong>peser</strong> avantages et inconvénients.' },
-      { q: 'Que fait un convertisseur dans une chaîne d\'énergie ?', r: 'il transforme une forme d\'énergie en une autre', f: ['il stocke l\'énergie pour toujours', 'il fait disparaître l\'énergie'], e: 'Une lampe : électricité → <strong>lumière</strong>.' },
+      { q: 'Que fait un convertisseur dans une chaîne d\'énergie ?', r: 'il transforme une forme d\'énergie en une autre', f: ['il stocke l\'énergie pour toujours', 'il fait disparaître l\'énergie'], e: 'Une lampe, par exemple, transforme l\'électricité en <strong>lumière</strong>.' },
     ],
     culture: '',
   },
@@ -12240,7 +12240,7 @@ const BILANS = {
       { titre: 'La lumière', texte: 'La lumière se propage en ligne droite. Les sources primaires produisent leur lumière ; les objets diffusants renvoient celle qu\'ils reçoivent. Les ombres et les éclipses s\'expliquent par cette propagation.' },
     ],
     questions: [
-      { q: 'Comment est-ce qu\'on calcule une vitesse moyenne ?', r: 'en divisant la distance par la durée', f: ['en multipliant la masse par le volume', 'en additionnant la distance et la durée'], e: 'v = d ÷ t.' },
+      { q: 'Comment est-ce qu\'on calcule une vitesse moyenne ?', r: 'en divisant la distance par la durée', f: ['en multipliant la masse par le volume', 'en additionnant la distance et la durée'], e: 'On divise la distance parcourue par la durée du trajet.' },
       { q: 'Qu\'est-ce qui distingue une transformation chimique d\'un changement d\'état ?', r: 'la transformation chimique crée une nouvelle matière', f: ['la transformation chimique ne change rien à la matière', 'le changement d\'état crée toujours une nouvelle matière'], e: 'Une <strong>nouvelle matière</strong> apparaît.' },
       { q: 'Comment sont les particules dans un gaz ?', r: 'éloignées les unes des autres', f: ['serrées et bien rangées', 'collées et immobiles'], e: 'Le <strong>modèle particulaire</strong>.' },
       { q: 'Que fait une diode dans un circuit ?', r: 'elle ne laisse passer le courant que dans un sens', f: ['elle produit de la lumière dans tous les sens', 'elle coupe le courant dans les deux sens'], e: 'Le courant a un <strong>sens</strong>.' },
@@ -12296,9 +12296,9 @@ const BILANS = {
     questions: [
       { q: 'De quoi est faite la matière, à l\'échelle microscopique ?', r: 'd\'atomes, qui s\'assemblent en molécules', f: ['de cellules, comme les êtres vivants', 'de lumière, qui se transforme en solide'], e: 'Atomes et <strong>molécules</strong>.' },
       { q: 'Qu\'est-ce qu\'il faut pour une combustion ?', r: 'un combustible, un comburant et une source de chaleur', f: ['seulement de l\'eau et du sable, mélangés', 'un aimant, une pile et un fil électrique'], e: 'Le <strong>triangle du feu</strong>.' },
-      { q: 'Que dit la loi d\'Ohm ?', r: 'que la tension est égale à la résistance multipliée par l\'intensité', f: ['que la masse est toujours égale au poids, partout', 'que la vitesse du son est égale à celle de la lumière'], e: 'U = R × I.' },
+      { q: 'Que dit la loi d\'Ohm ?', r: 'que la tension est égale à la résistance multipliée par l\'intensité', f: ['que la masse est toujours égale au poids, partout', 'que la vitesse du son est égale à celle de la lumière'], e: 'La loi d\'Ohm s\'écrit U = R × I : la tension est égale à la résistance multipliée par l\'intensité.' },
       { q: 'Pourquoi est-ce qu\'on voit l\'éclair avant d\'entendre le tonnerre ?', r: 'parce que la lumière va beaucoup plus vite que le son', f: ['parce que le tonnerre se produit après l\'éclair, plusieurs minutes plus tard', 'parce que nos yeux sont plus près de l\'orage que nos oreilles'], e: 'Lumière et <strong>son</strong> n\'ont pas la même vitesse.' },
-      { q: 'Qu\'est-ce qui change sur la Lune : la masse ou le poids ?', r: 'le poids, alors que la masse reste la même', f: ['la masse, alors que le poids reste le même', 'les deux restent exactement les mêmes'], e: 'P = m × g : g change sur la <strong>Lune</strong>.' },
+      { q: 'Qu\'est-ce qui change sur la Lune : la masse ou le poids ?', r: 'le poids, alors que la masse reste la même', f: ['la masse, alors que le poids reste le même', 'les deux restent exactement les mêmes'], e: 'Le poids est égal à la masse multipliée par g, et g n\'a pas la même valeur sur la <strong>Lune</strong> que sur Terre : le poids change, la masse non.' },
     ],
     culture: '',
   },

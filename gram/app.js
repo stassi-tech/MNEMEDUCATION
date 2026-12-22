@@ -52,7 +52,7 @@ function versLeTableau() {
    v122 : la voix traduit en phrases les « + » et les « = » des formules (voir formulesEnMots).
    v121 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation,
    fiche du joueur, scores) ; le choix droitier / gaucher est aussi dans Mes paramètres techniques.*/
-const APP_VERSION = 'v153';
+const APP_VERSION = 'v154';
 
 const $ = (id) => document.getElementById(id);
 
@@ -9118,7 +9118,7 @@ const BILANS = {
       { q: 'Qu\'est-ce que tu as appris sur les mots, cette année ?', r: 'que chaque mot a une nature et une fonction, et que les mots qui vont ensemble s\'accordent', f: ['que tous les mots se ressemblent et jouent exactement le même rôle dans la phrase', 'que seuls les verbes comptent, et que les autres mots ne servent pas à grand-chose'], e: 'Nature, fonction, <strong>accord</strong>.' },
       { q: 'Quelle est la différence entre la nature et la fonction d\'un mot ?', r: 'la nature dit ce qu\'est le mot ; la fonction, le rôle qu\'il joue dans la phrase', f: ['la nature dit si le mot est long ; la fonction, s\'il est court', 'la nature dit si le mot est joli ; la fonction, s\'il est utile'], e: '<em>Chat</em> est un nom (nature) ; dans <em>le chat dort</em>, il est sujet (fonction).' },
       { q: 'Qu\'est-ce qui s\'accorde dans le groupe nominal ?', r: 'le déterminant et l\'adjectif, qui prennent le genre et le nombre du nom', f: ['seulement le nom, car le déterminant et l\'adjectif ne changent jamais', 'seulement le verbe, qui change selon le nom qui le suit'], e: '<em>des grandes maisons</em>.' },
-      { q: 'Comment est-ce qu\'on trouve le sujet du verbe ?', r: 'en posant la question « qui est-ce qui ? » devant le verbe', f: ['en prenant toujours le dernier mot de la phrase', 'en cherchant le mot qui a une majuscule'], e: '« Qui est-ce qui dort ? » → <em>le chat</em>.' },
+      { q: 'Comment est-ce qu\'on trouve le sujet du verbe ?', r: 'en posant la question « qui est-ce qui ? » devant le verbe', f: ['en prenant toujours le dernier mot de la phrase', 'en cherchant le mot qui a une majuscule'], e: 'À la question « Qui est-ce qui dort ? », on répond <em>le chat</em> : c\'est le sujet.' },
       { q: 'À quoi sert la grammaire, selon le bilan ?', r: 'à comprendre comment la phrase est construite, pour mieux lire et bien écrire', f: ['à coller des étiquettes sur les mots, sans que cela serve à rien d\'autre', 'à apprendre des mots difficiles pour les réciter par cœur'], e: 'La grammaire aide à <strong>lire</strong> et à <strong>écrire</strong>.' },
     ],
   },
@@ -9255,7 +9255,7 @@ const BILANS = {
       { q: 'Quelle est la différence entre interrogation totale et partielle ?', r: 'on répond à la totale par oui ou non ; la partielle porte sur un élément', f: ['la totale a toujours un point d\'exclamation ; la partielle n\'en a pas', 'la totale est au passé ; la partielle est au futur'], e: '« Viens-tu ? » / « Où vas-tu ? »' },
       { q: 'Qu\'est-ce qu\'une proposition subordonnée ?', r: 'une proposition qui dépend d\'une principale, introduite par un mot subordonnant', f: ['une proposition qui se suffit toujours à elle-même, sans aucune autre', 'une proposition sans aucun verbe conjugué, comme une phrase nominale'], e: 'Elle <strong>dépend</strong> de la principale.' },
       { q: 'À quoi servent les mots de liaison ?', r: 'à exprimer le lien logique entre les idées', f: ['à remplacer les verbes conjugués', 'à marquer la fin d\'un paragraphe'], e: 'Opposition, cause, <strong>conséquence</strong>…' },
-      { q: 'Qu\'est-ce qui change quand on passe au discours indirect ?', r: 'les pronoms, et parfois les temps et les mots de temps', f: ['seulement la ponctuation, sans rien d\'autre', 'rien : on garde exactement les mêmes mots'], e: '<em>Je partirai demain</em> → <em>il partira le lendemain</em>.' },
+      { q: 'Qu\'est-ce qui change quand on passe au discours indirect ?', r: 'les pronoms, et parfois les temps et les mots de temps', f: ['seulement la ponctuation, sans rien d\'autre', 'rien : on garde exactement les mêmes mots'], e: '<em>Je partirai demain</em> devient, au discours indirect, <em>il partira le lendemain</em>.' },
     ],
   },
   '43-mots': {
@@ -9270,7 +9270,7 @@ const BILANS = {
     questions: [
       { q: 'Que devient la grammaire des mots en 4e et 3e ?', r: 'un outil d\'interprétation : on se demande pourquoi l\'auteur a choisi tel mot', f: ['une simple liste d\'étiquettes à coller, sans réfléchir au sens', 'une matière qu\'on abandonne pour ne faire que de l\'orthographe'], e: 'Nommer, puis se demander <strong>pourquoi</strong>.' },
       { q: 'Qu\'est-ce que montrent les mots mélioratifs et péjoratifs ?', r: 'le regard positif ou négatif de celui qui écrit', f: ['l\'âge exact de l\'auteur du texte', 'le nombre de personnages du récit'], e: 'Ils révèlent un <strong>point de vue</strong>.' },
-      { q: 'À quoi sert la nominalisation ?', r: 'à rendre un texte plus concis, comme dans les titres de presse', f: ['à transformer tous les noms en verbes conjugués', 'à allonger les phrases pour les rendre plus belles'], e: '<em>arriver</em> → <em>l\'arrivée</em>.' },
+      { q: 'À quoi sert la nominalisation ?', r: 'à rendre un texte plus concis, comme dans les titres de presse', f: ['à transformer tous les noms en verbes conjugués', 'à allonger les phrases pour les rendre plus belles'], e: 'Le verbe <em>arriver</em> devient le nom <em>l\'arrivée</em>.' },
       { q: 'Est-ce qu\'un même mot peut changer de nature ?', r: 'oui : le pouvoir est un nom, pouvoir est un verbe', f: ['non : un mot garde toujours la même nature', 'oui, mais seulement les noms propres'], e: 'La nature dépend de l\'<strong>emploi</strong>.' },
       { q: 'Pourquoi est-ce qu\'on se demande pourquoi l\'auteur a choisi une expansion ou un complément ?', r: 'parce que ces choix orientent la lecture et révèlent un point de vue', f: ['parce que les auteurs choisissent toujours leurs mots au hasard', 'parce qu\'il faut toujours supprimer les expansions d\'un texte'], e: 'Choisir, c\'est <strong>orienter</strong> la lecture.' },
     ],
@@ -9288,7 +9288,7 @@ const BILANS = {
       { q: 'Qu\'est-ce que le bilan t\'apprend sur le choix d\'un temps ?', r: 'que choisir un temps, c\'est faire un choix de sens', f: ['que tous les temps veulent dire exactement la même chose', 'que le temps se choisit au hasard, selon la longueur du verbe'], e: 'Chaque temps a ses <strong>valeurs</strong>.' },
       { q: 'Quelle est la différence de valeur entre le passé simple et le passé composé ?', r: 'le passé simple coupe l\'action du présent ; le passé composé garde un lien avec le présent', f: ['le passé simple exprime le futur ; le passé composé exprime le présent', 'il n\'y en a aucune : ils s\'emploient toujours l\'un pour l\'autre'], e: 'Récit écrit ou <strong>témoignage</strong>.' },
       { q: 'Qu\'est-ce que la modalisation ?', r: 'la façon de présenter un fait comme certain, probable, possible ou hypothétique', f: ['la façon d\'écrire tout un texte uniquement au présent de l\'indicatif', 'la façon de supprimer tous les adjectifs et les adverbes d\'un texte'], e: '« Le suspect <strong>aurait</strong> fui. »' },
-      { q: 'Comment est-ce que se construit le système hypothétique ?', r: 'en associant les temps : si j\'avais le temps, je viendrais', f: ['en mettant tous les verbes au passé simple', 'en supprimant le mot si de la phrase'], e: '<em>Si</em> + imparfait → <strong>conditionnel</strong>.' },
+      { q: 'Comment est-ce que se construit le système hypothétique ?', r: 'en associant les temps : si j\'avais le temps, je viendrais', f: ['en mettant tous les verbes au passé simple', 'en supprimant le mot si de la phrase'], e: 'Après <em>si</em> suivi de l\'imparfait, on emploie le <strong>conditionnel</strong>.' },
       { q: 'Qu\'est-ce que transposer un texte ?', r: 'faire passer tous ses verbes du système du présent à celui du passé, ou l\'inverse', f: ['traduire un texte d\'une langue étrangère vers le français, mot à mot', 'recopier un texte sans rien y changer, en soignant seulement l\'écriture'], e: 'On change de <strong>système</strong>.' },
     ],
   },

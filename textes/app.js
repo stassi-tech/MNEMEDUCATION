@@ -70,7 +70,7 @@
          la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
          Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v40';
+const APP_VERSION = 'v41';
 
 
 const $ = (id) => document.getElementById(id);
@@ -2327,7 +2327,7 @@ const IMITER = {
   ],
   'La tempête': [
     ['Quelle suite garde le récit à la première personne et au passé ?', 'Je nageai jusqu\'au rivage, à bout de forces, et m\'effondrai sur le sable.', ['Il nagera jusqu\'au rivage.', 'Une île est une terre entourée d\'eau.'], 'Le modèle dit « <strong>je</strong> » et raconte au <strong>passé simple</strong>.'],
-    ['Quelle phrase imite la comparaison « le ciel devint noir comme de l\'encre » ?', 'La mer devint blanche comme du lait.', ['La mer était agitée.', 'La mer est salée.'], 'Même construction : <strong>adjectif + comme + nom</strong>.'],
+    ['Quelle phrase imite la comparaison « le ciel devint noir comme de l\'encre » ?', 'La mer devint blanche comme du lait.', ['La mer était agitée.', 'La mer est salée.'], 'C\'est la même construction : un <strong>adjectif</strong>, puis <strong>comme</strong>, puis un <strong>nom</strong>.'],
   ],
   'Le voleur de tarte': [
     ['Tu écris une autre enquête sur le même modèle. Quel indice choisis-tu ?', 'Sur le gâteau, il restait l\'empreinte de petites dents pointues.', ['Une fée avait fait disparaître le gâteau.', 'Le gâteau était délicieux.'], 'Une enquête repose sur des <strong>indices</strong> que l\'enquêteur observe.'],
