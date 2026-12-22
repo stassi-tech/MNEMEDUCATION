@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v11",
- "maj": "2026-12-22T13:03:22.781Z",
+ "maj": "2026-12-22T13:22:17.694Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -176,7 +176,8 @@
     "Lenepveu, Jeanne d'Arc au siège d'Orléans.jpg",
     "Jules Eugène Lenepveu, Jeanne d'Arc en armure devant Orléans, 1886-1890"
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "q": "Quelle ville Jeanne d'Arc a-t-elle délivrée des Anglais en 1429 ?"
   },
   "qk94lue": {
    "doc": [
@@ -1372,11 +1373,11 @@
    "docOu": "c"
   },
   "qjlwx4a": {
+   "docOu": "c",
    "doc": [
-    "Louis XIV of France.jpg",
-    "Hyacinthe Rigaud, \"Portrait de Louis XIV\", 1701"
-   ],
-   "docOu": "c"
+    "Maurice Leloir-Le Roy soleil - Le ballet de la nuit.jpg",
+    " Maurice Leloir, \"Louis XIV dansant sous le costume du soleil dans \"Le Ballet de la nuit\", en 1653, salle du Petit-Bourbon, à Paris\", illustration datant de 1931"
+   ]
   },
   "qpnvjd2": {
    "doc": [
@@ -1386,11 +1387,11 @@
    "docOu": "c"
   },
   "qc4t9cm": {
+   "docOu": "c",
    "doc": [
-    "Louis XIV of France.jpg",
-    "Hyacinthe Rigaud, \"Portrait de Louis XIV\", 1701"
-   ],
-   "docOu": "c"
+    "Maurice Leloir-Le Roy soleil - Le ballet de la nuit.jpg",
+    " Maurice Leloir, \"Louis XIV dansant sous le costume du soleil dans \"Le Ballet de la nuit\", en 1653, salle du Petit-Bourbon, à Paris\", illustration datant de 1931"
+   ]
   },
   "q129mdai": {
    "doc": [
@@ -2046,7 +2047,9 @@
     "Lenepveu, Jeanne d'Arc au siège d'Orléans.jpg",
     "Jules Eugène Lenepveu, Jeanne d'Arc en armure devant Orléans, 1886-1890"
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "q": "Quand est-ce que Jeanne d'Arc délivre Orléans des Anglais?",
+   "e": "Jeanne d'Arc délivre Orléans des Anglais en <strong>1429</strong>."
   },
   "q177li58": {
    "q": "Comment appelle-t-on aujourd'hui le maître de l'école primaire ?"
