@@ -86,7 +86,7 @@
    v42 : sur les boutons de l'accueil, en petit : combien de fois l'exercice a été fait et la moyenne (avec un compte)
 */
 /* v44 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v59';
+const APP_VERSION = 'v60';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -2618,7 +2618,7 @@ const MOTS_65 = [
   ['conscience', 'Il a bonne ~.', '<strong>conscience</strong> : <strong>sc</strong>, du latin <em>scire</em>, savoir.', 1],
   ['langage', 'Le ~ des abeilles est une danse.', '<strong>langage</strong> : pas de u, malgré <em>langue</em>.', 1],
   ['quatre-vingts', 'Mon grand-père a ~ ans.', '<strong>quatre-vingts</strong> : un s quand rien ne suit <em>vingt</em> (mais <em>quatre-vingt-deux</em>).', 1, ['quatre vingts']],
-  ['parallèle', 'Ces deux droites sont ~.', '<strong>parallèle</strong> : un r, deux l, puis un l : un piège célèbre ! (grec <em>para allêlôn</em>, l\'une à côté de l\'autre).', 1],
+  ['parallèle', 'Cette droite est ~ à l\'autre.', '<strong>parallèle</strong> : un r, deux l, puis un l : un piège célèbre ! (grec <em>para allêlôn</em>, l\'une à côté de l\'autre).', 1],
   ['dilemme', 'C\'est un vrai ~.', '<strong>dilemme</strong> : deux m (grec <em>di-</em>, deux, + <em>lêmma</em>).', 1],
   ['vieillesse', 'Il est mort de ~.', '<strong>vieillesse</strong> : <strong>ill</strong> et <strong>ss</strong>.'],
   ['abîme', 'Le bateau a sombré dans l\'~.', '<strong>abîme</strong> : accent circonflexe sur le i (facultatif depuis 1990).', 1, ['abime']],

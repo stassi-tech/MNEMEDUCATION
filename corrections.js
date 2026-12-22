@@ -216,6 +216,54 @@
     }
   }
   window.MNEMO_RANGE_IMAGES = rangeImages;
+  /* v13 (22 déc. 2026, demande de Stéphane) : ENLEVER UNE IMAGE QUE LE PROGRAMME MONTRE. Dans l'atelier, sous « Ce que l'élève
+     voit », chaque image (photo, carte, frise, jaquette) a un bouton « Enlever ». La question garde alors la liste des images
+     enlevées (sansImages) ; ici, après la question et après la correction, ces images sont retirées du tableau.
+     Chaque image a un nom stable : « f:nom du fichier » pour une photo, « carte », « frise », « dessin », « jaquette ». */
+  const SANS_IMAGES = {};
+  function imagesDe(zone) {
+    const L = [];
+    if (!zone) return L;
+    zone.querySelectorAll('.hg-jaquette, .mj-bloc').forEach((el) => { if (!el.parentElement.closest('.hg-jaquette, .mj-bloc')) L.push({ id: 'jaquette', el: el.closest('.hg-jaquette') || el }); });
+    zone.querySelectorAll('svg').forEach((sv) => {
+      if (sv.parentElement && sv.parentElement.closest('svg')) return;
+      if (sv.closest('.hg-jaquette, .mj-bloc, button')) return;
+      const bb = sv.getBoundingClientRect(); if (bb.width && bb.width < 60) return;
+      const id = sv.closest('.hg-frise') ? 'frise' : sv.closest('.hg-carte, .hg-lieu-correction') ? 'carte' : 'dessin';
+      L.push({ id, el: sv.closest('.mm-figure, figure') || sv });
+    });
+    zone.querySelectorAll('img').forEach((im) => {
+      if (im.closest('.hg-jaquette, .mj-bloc')) return;
+      const k = cleFichier(im.getAttribute('src')); if (!k) return;
+      L.push({ id: `f:${k}`, el: im.closest('figure') || im });
+    });
+    return L;
+  }
+  window.MNEMO_IMAGES_DE = imagesDe;
+  window.MNEMO_ID_FICHIER = (f) => `f:${cleFichier(f)}`;
+  async function cleCourante() {
+    const g = ev('game'), q = g && g.questions && g.questions[g.index];
+    if (!q) return null;
+    const L = await indexRefs();
+    const t = ` ${plat(q.enonce || q.q || '')} `, r = plat(q.bonne ?? q.rep ?? '');
+    let best = null, lg = 0;
+    L.forEach((x) => { if (x.r !== r) return; [x.p, x.pi].forEach((p) => { if (p && p.length >= 8 && p.length > lg && t.includes(` ${p} `)) { best = x; lg = p.length; } }); });
+    return best ? { c: best.c, q } : null;
+  }
+  window.MNEMO_CLE_COURANTE = cleCourante;
+  async function enleveImages() {
+    if (!Object.keys(SANS_IMAGES).length) return;
+    const k = await cleCourante(); if (!k) return;
+    const sans = SANS_IMAGES[k.c]; if (!sans) return;
+    const g = ev('game'); if (!g || g.questions[g.index] !== k.q) return;
+    const zone = document.getElementById('nat-sentence');
+    imagesDe(zone).forEach(({ id, el }) => {
+      if (!sans.includes(id) || !el.isConnected) return;
+      const boite = el.parentElement; el.remove();
+      if (boite && boite !== zone && /mnemo-images|mnemo-cote|mm-figure/.test(boite.className) && !boite.querySelector('img, svg')) boite.remove();
+    });
+  }
+
   /* v7 : l'image posée dans l'atelier est retrouvée même quand l'application reformule la question
      (« est-ce que » au lieu de l'inversion, nom du personnage ajouté devant dans un quiz de culture) */
   function imageAtelierDe(enonce) {
@@ -288,6 +336,7 @@
         else if (!x) ajouteImagesVues(zone, q.enonce || q.q || '', q.bonne ?? q.rep);
       } catch (e) {}
       try { rangeImages(document.getElementById('nat-sentence')); } catch (e) {}
+      enleveImages().catch(() => {});
       return r;
     };
     apres.__mnemoCorr = true;
@@ -295,7 +344,7 @@
     /* v7 : deux fois la même image dans la question elle-même : on en retire une */
     if (typeof showQuestion === 'function' && !showQuestion.__mnemoCorr) {
       const sq = showQuestion;
-      const sq2 = function () { const r = sq.apply(this, arguments); try { rangeImages(document.getElementById('nat-sentence')); } catch (e) {} try { montreRef(); } catch (e) {} return r; };
+      const sq2 = function () { const r = sq.apply(this, arguments); try { rangeImages(document.getElementById('nat-sentence')); } catch (e) {} try { montreRef(); } catch (e) {} enleveImages().catch(() => {}); return r; };
       sq2.__mnemoCorr = true;
       try { showQuestion = sq2; } catch (e) {}
     }
@@ -352,6 +401,7 @@
   }
   function applique(C) {
     const modifs = C.modifs || {};
+    Object.keys(modifs).forEach((k) => { if (Array.isArray(modifs[k].sansImages) && modifs[k].sansImages.length) SANS_IMAGES[k] = modifs[k].sansImages; });
     const asupprimer = [];
     let n = 0;
     const faits = new WeakSet();
@@ -399,7 +449,9 @@
       const ie = f === 'objet' ? 'e' : 3;   /* une question « tuple » : [énoncé, réponse, leurres, explication] */
       if (typeof x[ie] === 'string' && x[ie].includes('mnemo-phrase')) return;
       faits.add(x);
-      x[ie] = `<span class="mnemo-phrase">${ph.p}</span>${ph.e === '-' || !x[ie] ? '' : ` ${x[ie]}`}`;
+      /* v14 (22 déc. 2026, Stéphane : « chaque réponse doit comprendre au moins deux phrases rédigées ») : x, l'explication
+         écrite pour la phrase-réponse, vient après elle (et après l'ancienne explication, quand elle est gardée) */
+      x[ie] = `<span class="mnemo-phrase">${ph.p}</span>${ph.e === '-' || !x[ie] ? '' : ` ${x[ie]}`}${ph.x ? ` ${ph.x}` : ''}`;
       n += 1;
     });
     if (n) console.info(`MNEMEDUCATION : ${n} phrase(s)-réponse(s).`);
@@ -470,7 +522,7 @@
     };
   }
 
-  window.MNEMO_CORRECTIONS = { inventaire, applique, figureDoc, urlImage, cle: (x) => CLES.get(x), version: 'v12' };
+  window.MNEMO_CORRECTIONS = { inventaire, applique, figureDoc, urlImage, cle: (x) => CLES.get(x), version: 'v14' };
   surveilleImagesLocales();
   if (ATELIER) return;
   brancheImages();

@@ -71,6 +71,10 @@
   .vue .ou { font-size:.75rem; color:var(--gris); margin:6px 0 3px; }
   .vue .vign { display:flex; flex-wrap:wrap; gap:8px; }
   .vue .vign figure { margin:0; width:150px; text-align:center; font-size:.7rem; color:#5d554b; }
+  .vue .vign figure.enlevee img { opacity:.25; filter:grayscale(1); }
+  .vue .vign figure.jaq img { outline:3px solid #1f4d6b; }
+  .vue .vign .b-sansimg { margin-top:3px; font-size:.72rem; padding:2px 8px; border:1px solid #c9bba3; border-radius:6px; background:#fff; cursor:pointer; }
+  .vue .vign figure.enlevee .b-sansimg { background:#e8f3ea; }
   .vue .vign img { max-width:150px; max-height:110px; border-radius:5px; background:#233; display:block; margin:0 auto 3px; }
   #refs-appli { font-size:.8rem; display:flex; gap:5px; align-items:center; }
   #bandeau { margin:14px 14px 0; padding:10px 14px; border-radius:10px; background:#fff3cd; border:1px solid #f0d98a; font-size:.9rem; display:none; }
@@ -130,7 +134,7 @@
 <iframe id="coulisse" title="Application ouverte en coulisse" aria-hidden="true"></iframe>
 <script>
 'use strict';
-const VERSION_ATELIER = 'v12';
+const VERSION_ATELIER = 'v13';
 const APPS = [
   { id: 'gram', nom: 'MNEMOGRAM' }, { id: 'ortho', nom: 'MNEMORTHO' }, { id: 'textes', nom: 'MNEMOTEXTES' },
   { id: 'maths', nom: 'MNEMOMATHS' }, { id: 'sciences', nom: 'MNEMOSCIENCES' }, { id: 'histogeo', nom: 'MNEMOHISTOGEO' },
@@ -274,23 +278,28 @@ const NIV_VUE = { ce: 'CE', cm: 'CM', 65: '6e – 5e', 43: '4e – 3e' };
 const serieVue = (t) => String(t || '').replace(/^(ce|cm|65|43) · /, (m0, k) => `${NIV_VUE[k]} · `);
 const vuesDe = (x) => (x.type === 'q' ? vuesParCle.get(x.q.cle) || [] : x.type === 'v' ? [x.vue] : []);
 const imagesAppli = (x) => vuesDe(x).some((v) => v.iq.length || v.ic.length);
-function vignette([f, leg]) {
+function vignette([f, leg, id, couv], cle) {
   let src;
-  if (/^svg:/.test(f)) src = DESSINS[f.slice(4)] || '';
+  const jaq = /^jaq:/.test(f);
+  if (jaq) src = couv && !/^https?:/.test(couv) ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(String(couv).replace(/ /g, '_'))}?width=300` : couv || '';
+  else if (/^svg:/.test(f)) src = DESSINS[f.slice(4)] || '';
   else if (/^https?:/.test(f)) src = f;
   else if (/^images\//.test(f)) src = `../${app.id}/${f}`;
   else src = `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(String(f).replace(/ /g, '_'))}?width=300`;
-  const nom = /^svg:/.test(f) ? 'dessin du programme (carte, frise, schéma)' : leg || f;
-  return `<figure><img src="${esc(src)}" alt="" loading="lazy" ${/^svg:/.test(f) ? `data-dessin="${esc(f.slice(4))}"` : 'onerror="this.style.display=\'none\'"'} /><span>${esc(net(nom)).slice(0, 90)}</span></figure>`;
+  const nom = jaq ? `${f === 'jaq:film' ? '🎞 Affiche du film' : '📕 Jaquette du livre'} « ${leg} »` : /^svg:/.test(f) ? (id === 'carte' ? 'carte' : id === 'frise' ? 'frise' : 'dessin du programme (carte, frise, schéma)') : leg || f;
+  /* 22 déc. 2026 (Stéphane) : chaque image que le programme montre peut être enlevée de cette question */
+  const sans = cle && id ? ((corr.modifs[cle] || {}).sansImages || []).includes(id) : false;
+  const bouton = cle && id ? `<button type="button" class="b-sansimg" data-id="${esc(id)}">${sans ? '↺ Remettre' : '✕ Enlever'}</button>` : '';
+  return `<figure class="${sans ? 'enlevee' : ''}${jaq ? ' jaq' : ''}"><img src="${esc(src)}" alt="" loading="lazy" ${/^svg:/.test(f) ? `data-dessin="${esc(f.slice(4))}"` : 'onerror="this.style.display=\'none\'"'} /><span>${esc(net(nom)).slice(0, 90)}${sans ? '<br><b>enlevée</b>' : ''}</span>${bouton}</figure>`;
 }
-function blocVues(L, libre) {
+function blocVues(L, libre, cle) {
   if (!L.length) return `<div class="vues"><h3>Ce que l'élève voit aujourd'hui</h3><p style="font-size:.82rem;margin:0;color:#6f675d">Je n'ai pas vu cette question en faisant jouer l'application (elle est peut-être rare, ou réservée à un niveau). Rien d'autre n'est affiché que ce qui est ci-dessus.</p></div>`;
   let h = `<div class="vues"><h3>Ce que l'élève voit aujourd'hui dans l'application</h3>`;
-  if (!libre) h += '<p style="font-size:.78rem;margin:0 0 6px;color:#6f675d">Ce sont les images que le programme montre déjà (cartes, frises, photos, images des diaporamas). Une image que tu poses ci-dessus s\'y ajoute ; si c\'est la même, l\'application n\'en montre qu\'une.</p>';
+  if (!libre) h += '<p style="font-size:.78rem;margin:0 0 6px;color:#6f675d">Ce sont les images que le programme montre déjà (cartes, frises, photos, images des diaporamas). Une image que tu poses ci-dessus s\'y ajoute ; si c\'est la même, l\'application n\'en montre qu\'une. Le bouton « ✕ Enlever » retire une image de cette question, partout où elle est posée ; « ↺ Remettre » la fait revenir.</p>';
   L.slice(0, 6).forEach((v) => {
     h += `<div class="vue"><div class="ou">${esc(v.s.slice(0, 3).map(serieVue).join(' ; '))}${v.s.length > 3 ? '…' : ''}</div><div><b>Au tableau :</b> ${esc(v.q)}<br><b>Réponse :</b> ${esc(v.r)}</div>`;
-    if (v.iq.length) h += `<div class="ou">Dans la question :</div><div class="vign">${v.iq.map(vignette).join('')}</div>`;
-    if (v.ic.length) h += `<div class="ou">Avec la correction :</div><div class="vign">${v.ic.map(vignette).join('')}</div>`;
+    if (v.iq.length) h += `<div class="ou">Dans la question :</div><div class="vign">${v.iq.map((i) => vignette(i, cle)).join('')}</div>`;
+    if (v.ic.length) h += `<div class="ou">Avec la correction :</div><div class="vign">${v.ic.map((i) => vignette(i, cle)).join('')}</div>`;
     if (!v.iq.length && !v.ic.length) h += '<div class="ou">Aucune image.</div>';
     h += '</div>';
   });
@@ -416,7 +425,7 @@ function dessineEditeur() {
   } else if (f === 'tuple') {
     h += '<p style="font-size:.82rem;color:#6f675d;margin-top:12px">Ces questions-là (questions sur un texte) n\'ont pas d\'image à elles : l\'image est celle du texte, que l\'on change dans « Image du texte ». On peut les corriger ou les supprimer ; pour en ajouter une, demande-le-moi.</p>';
   }
-  if (choisie.type === 'q' && f !== 'texte') h += blocVues(vuesParCle.get(choisie.q.cle) || [], false);
+  if (choisie.type === 'q' && f !== 'texte') h += blocVues(vuesParCle.get(choisie.q.cle) || [], false, choisie.q.cle);
   h += `<div class="rangee" style="margin-top:16px">`;
   if (choisie.type === 'q') {
     if (corr.modifs[choisie.q.cle] && !sup) h += '<button type="button" id="b-orig">↺ Revenir à l\'original</button>';
@@ -499,6 +508,14 @@ function dessineEditeur() {
     etat('Image et légende collées. Tu peux encore modifier la légende.');
   });
   $('b-sansimg')?.addEventListener('click', () => { const L = (valeurs().docs || []).map((x) => x.slice()); if (L.length) { change('doc', L.shift()); change('docs', L.length ? L : null); } else change('doc', null); dessineEditeur(); });
+  document.querySelectorAll('.b-sansimg').forEach((b) => b.addEventListener('click', () => {
+    const cle = choisie.q.cle, id = b.dataset.id, m = corr.modifs[cle] || {};
+    const L = (m.sansImages || []).slice(), i = L.indexOf(id);
+    if (i >= 0) L.splice(i, 1); else L.push(id);
+    if (L.length) m.sansImages = L; else delete m.sansImages;
+    if (Object.keys(m).length) corr.modifs[cle] = m; else delete corr.modifs[cle];
+    enregistre(); dessineEditeur(); dessineListe();
+  }));
   $('b-orig')?.addEventListener('click', () => { if (confirm('Revenir à la question d\'origine ? Tes changements sur cette question seront effacés.')) { delete corr.modifs[choisie.q.cle]; enregistre(); dessineEditeur(); dessineListe(); } });
   $('b-supprimer')?.addEventListener('click', () => { if (confirm('Supprimer cette question ? Elle ne sera plus posée dans l\'application (tu pourras la rétablir).')) { corr.modifs[choisie.q.cle] = { ...(corr.modifs[choisie.q.cle] || {}), supprime: true }; enregistre(); dessineEditeur(); dessineListe(); } });
   $('b-retablir')?.addEventListener('click', () => { const m = corr.modifs[choisie.q.cle]; delete m.supprime; if (!Object.keys(m).length) delete corr.modifs[choisie.q.cle]; enregistre(); dessineEditeur(); dessineListe(); });

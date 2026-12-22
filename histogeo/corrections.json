@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
- "atelier": "v11",
- "maj": "2026-12-22T13:58:06.537Z",
+ "atelier": "v12",
+ "maj": "2026-12-22T19:55:24.515Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -1155,8 +1155,8 @@
     "Intérieur de la grotte de Lascaux. Peinture rupestre préhistorique."
    ],
    "docOu": "c",
-   "q": "Comment est nommé l'art de peindre sur les parois des grottes :",
-   "e": "L'<strong>art pariétal</strong> comme dans la grotte de Lascaux.\n"
+   "q": "Comment est nommé l'art de peindre sur les parois des grottes ?",
+   "e": "Il s'agit de l'<strong>art pariétal</strong> comme dans la grotte de Lascaux.\n"
   },
   "q1h25hjr": {
    "doc": [
@@ -1891,7 +1891,9 @@
    "doc": [
     "Affiche A tous les Français 05-04063.jpg",
     "L'affiche « À tous les Français », Londres, 1940"
-   ]
+   ],
+   "legOu": "c",
+   "docOu": "c"
   },
   "qycl5lz": {
    "doc": [
@@ -2082,7 +2084,10 @@
    "q": " Qui a écrit « Le Petit Nicolas » ?"
   },
   "q1yj8zyr": {
-   "q": "Quelle œuvre raconte cette histoire ? La récré, les copains, la maîtresse, les bêtises : la vie d'un écolier des années cinquante."
+   "q": "Quelle œuvre raconte cette histoire ? La récré, les copains, la maîtresse, les bêtises : la vie d'un écolier des années cinquante.",
+   "sansImages": [
+    "f:anker die dorfschule von 1848 1896"
+   ]
   },
   "q1agd4hu": {
    "q": "\"Les Moissonneurs\" de Pieter Bruegel l’Ancien : que coupent les paysans du tableau ?",
@@ -2334,7 +2339,7 @@
    "q": "Quelle langue l'ordonnance de Villers-Cotterêts impose-t-elle dans les actes officiels ?"
   },
   "qejhs8f": {
-   "q": "Entre qui étaient les guerres de Religion ?"
+   "q": "Qui s'est opposé pendant les guerres de Religion ?"
   },
   "qcr5k6r": {
    "q": "Que transportaient les navires négriers ?"
@@ -2432,7 +2437,8 @@
    "q": "A quoi servent les quotas de pêche ?"
   },
   "q1tzla5a": {
-   "e": "être<strong>nomade</strong> ; le contraire : être<strong>sédentaire</strong>."
+   "e": "C'est être <strong>nomade</strong> ; le contraire, c'est être <strong>sédentaire</strong>.",
+   "q": "Le fait de se déplacer sans cesse, sans habitation fixe :"
   },
   "q19b7v0w": {
    "e": "On passe des chasseurs-cueilleurs nomades à des agriculteurs <strong>sédentaires</strong>."

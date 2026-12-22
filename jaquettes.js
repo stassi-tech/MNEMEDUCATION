@@ -9,6 +9,8 @@
    ====================================================================================== */
 (function () {
   'use strict';
+  /* v3 : les titres écrits *entre astérisques* dans les résumés passent en italique */
+  const ital = (t) => esc(t).replace(/\*([^*]+)\*/g, '<em>$1</em>');
   const esc = (t) => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   /* une couleur de couverture tirée du titre : chaque livre a la sienne, toujours la même */
   const TEINTES = [['#7a2e2e', '#f3e3c3'], ['#1f4e6b', '#e9eef2'], ['#2f5d3a', '#eef3e6'], ['#5b3b70', '#f1e8f5'], ['#8a5a14', '#fbf1dc'], ['#263238', '#eceff1'], ['#7b3f22', '#f7ebe1']];
@@ -53,7 +55,7 @@
   function livre(o) {
     const [c, p] = teinte(o.titre);
     return `<div class="mj-livre" style="--c:${c};--p:${p}" role="img" aria-label="${esc(`${o.titre}, ${o.auteur}`)}">
-  <div class="mj-dos"><div class="mj-trait"></div><p class="mj-resume">${esc(o.resume)}</p>
+  <div class="mj-dos"><div class="mj-trait"></div><p class="mj-resume">${ital(o.resume)}</p>
     <p class="mj-credit">En couverture : ${esc(o.leg || '')}${o.leg ? ' (Wikimedia Commons)' : ''}</p>
     <div class="mj-pied"><span>Lire et voir</span><span class="mj-logo">Mé</span></div></div>
   <div class="mj-tranche"><span>${esc(o.auteur)}</span><span>${esc(o.titre)}</span><span class="mj-logo" style="transform:rotate(90deg)">Mé</span></div>
@@ -67,7 +69,7 @@
   <div class="mj-cadre"><div class="mj-image" style="background-image:url('${esc(src(o.img))}')"><div class="mj-haut">Mneméducation présente</div></div>
     <div class="mj-titre">${esc(o.titre)}</div>
     <div class="mj-real">Un film de ${esc(o.auteur)}${o.annee ? ` · ${esc(o.annee)}` : ''}</div>
-    <p class="mj-syno">${esc(o.resume)}</p>
+    <p class="mj-syno">${ital(o.resume)}</p>
     <div class="mj-bas"><span class="mj-credit">Image : ${esc(o.leg || '')}${o.leg ? ' (Wikimedia Commons)' : ''}</span><span class="mj-logo">Mé</span></div></div>
 </div>`;
   }

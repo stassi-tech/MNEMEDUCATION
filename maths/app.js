@@ -66,7 +66,8 @@
    v47 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v48 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v65';
+const APP_VERSION = 'v66';
+/* v66 (22 déc. 2026) : « Écris sous forme décimale : 10 puissance −4 » donnait 0 (le nombre était arrondi au millième) : on garde tous les chiffres après la virgule. */
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
    v6 : les exercices et les quiz de cours du 6e – 5e (relatifs, calcul littéral, π, statistiques, probabilités, symétrie centrale…).
@@ -2630,8 +2631,8 @@ GEN.puis = (p) => {
   }
   if (type === 1) {
     const n = rnd(1, 5), neg = Math.random() < 0.6, r = neg ? 10 ** -n : 10 ** n;
-    return { enonce: `Écris sous forme décimale :<br><strong>10${sup(neg ? -n : n)}</strong>`, saisie: { type: 'nombre', bonne: r }, rep: fmtN(r), notion, voix: `Écris sous forme décimale 10 puissance ${neg ? 'moins ' : ''}${n}.`,
-      explication: neg ? `10${sup(-n)} = ${fracHtml(1, `10${sup(n)}`)} = <strong>${fmtN(r)}</strong> : le 1 est au rang des ${['dixièmes', 'centièmes', 'millièmes', 'dix-millièmes', 'cent-millièmes'][n - 1]}, avec ${n} chiffre${n > 1 ? 's' : ''} après la virgule.` : `10${sup(n)} = 1 suivi de ${n} zéro${n > 1 ? 's' : ''} : <strong>${fmtN(r)}</strong>.` };
+    return { enonce: `Écris sous forme décimale :<br><strong>10${sup(neg ? -n : n)}</strong>`, saisie: { type: 'nombre', bonne: r }, rep: fmtN(r, neg ? n : undefined), notion, voix: `Écris sous forme décimale 10 puissance ${neg ? 'moins ' : ''}${n}.`,
+      explication: neg ? `10${sup(-n)} = ${fracHtml(1, `10${sup(n)}`)} = <strong>${fmtN(r, n)}</strong> : le 1 est au rang des ${['dixièmes', 'centièmes', 'millièmes', 'dix-millièmes', 'cent-millièmes'][n - 1]}, avec ${n} chiffre${n > 1 ? 's' : ''} après la virgule.` : `10${sup(n)} = 1 suivi de ${n} zéro${n > 1 ? 's' : ''} : <strong>${fmtN(r)}</strong>.` };
   }
   if (type === 2) {
     const a = rnd(-4, 6), b = rnd(-4, 6), op = pick(['×', '÷', '^']);

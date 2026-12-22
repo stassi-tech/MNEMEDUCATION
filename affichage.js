@@ -91,6 +91,15 @@
      et les films (avec l'âge conseillé au collège), et pour les œuvres de référence (★) un résumé, une image et un bouton
      qui lance un petit diaporama raconté. Les titres sont en italique. La fiche reste ouverte sous le diaporama. */
   const echappe = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  /* la jaquette d'une œuvre du tableau : celle de l'œuvre de référence (★) si c'en est une, sinon jaquettes-oeuvres.js */
+  const platT = (t) => String(t || '').replace(/\s*\([^)]*\)/g, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  function jaqDe(o, F) {
+    const r = (F.refs || []).find((x) => platT(x.titre) === platT(o.titre) && x.img);
+    if (r) return { img: r.img, leg: r.leg, resume: r.recit || r.resume };
+    const J = window.MNEMO_OEUVRES_JAQ || {};
+    const d = J[o.titre] || Object.entries(J).find(([t]) => platT(t) === platT(o.titre))?.[1];
+    return d && d.img ? d : null;
+  }
   function ouvreFiche(sav, lance) {
     const F = sav.fiche; let z = document.getElementById('mnemo-fiche');
     if (!z) { z = document.createElement('div'); z.id = 'mnemo-fiche'; z.setAttribute('role', 'dialog'); z.setAttribute('aria-modal', 'true'); document.body.appendChild(z); }
@@ -106,18 +115,28 @@
         <div class="mf-ref-titre">★ <em>${echappe(r.titre)}</em></div><div class="mf-ref-qui">${echappe(r.type)} · ${echappe(r.auteur)} · ${echappe(r.annee)}</div>
         <p>${echappe(r.resume)}</p><button type="button" class="mf-ecoute" data-i="${i}">▶ Écouter la présentation</button><div class="mf-leg">${echappe(r.leg)}</div></div></div>`)).join('')}</div>
       <table class="mf-liste"><thead><tr><th>Type</th><th>Titre</th><th>Auteur ou réalisateur</th><th>Année</th>${niv ? '<th>Âge</th>' : ''}</tr></thead><tbody>
-      ${F.oeuvres.map((o) => `<tr${o.ref ? ' class="mf-etoile"' : ''}><td>${echappe(o.type)}${o.ref ? ' ★' : ''}</td><td><em>${echappe(o.titre)}</em></td><td>${echappe(o.auteur)}</td><td>${echappe(o.annee)}</td>${niv ? `<td>${echappe(({ 'J 3e': 'dès la 3e', 'J 4e': 'dès la 4e', '2e': 'lycée, bons lecteurs' })[o.niveau] || o.niveau)}</td>` : ''}</tr>`).join('')}
+      ${F.oeuvres.map((o, j) => `<tr${o.ref ? ' class="mf-etoile"' : ''}><td>${echappe(o.type)}${o.ref ? ' ★' : ''}</td><td>${jaqDe(o, F) ? `<button type="button" class="mf-vign" data-j="${j}" title="Voir la jaquette" aria-label="Voir la jaquette de ${echappe(o.titre)}" style="background-image:url('${echappe(jaqDe(o, F).img.replace('width=1280', 'width=120'))}')"></button>` : ''}<em>${echappe(o.titre)}</em></td><td>${echappe(o.auteur)}</td><td>${echappe(o.annee)}</td>${niv ? `<td>${echappe(({ 'J 3e': 'dès la 3e', 'J 4e': 'dès la 4e', '2e': 'lycée, bons lecteurs' })[o.niveau] || o.niveau)}</td>` : ''}</tr>`).join('')}
       </tbody></table></div>`;
     z.classList.remove('hidden');
     const ferme = () => z.classList.add('hidden');
     z.querySelector('.mf-x').addEventListener('click', ferme);
     z.addEventListener('click', (e) => { if (e.target === z) ferme(); });
+    /* v16 (22 déc. 2026, demande de Stéphane, « choix 1 ») : la vignette du tableau ouvre la jaquette entière */
+    z.querySelectorAll('.mf-vign').forEach((b) => b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const o = F.oeuvres[Number(b.dataset.j)], d = jaqDe(o, F); if (!d || typeof window.MNEMO_JAQUETTE !== 'function') return;
+      let g = document.getElementById('mf-jaq-zoom');
+      if (!g) { g = document.createElement('div'); g.id = 'mf-jaq-zoom'; document.body.appendChild(g); g.addEventListener('click', (ev2) => { if (ev2.target === g || ev2.target.closest('.mf-jz-x')) g.classList.add('hidden'); }); }
+      g.innerHTML = `<div class="mf-jz-carte"><button type="button" class="mf-jz-x" aria-label="Fermer" title="Fermer">✕</button>${window.MNEMO_JAQUETTE({ type: o.type, titre: o.titre, auteur: o.auteur, annee: o.annee, img: d.img, leg: d.leg, resume: d.resume })}</div>`;
+      g.classList.remove('hidden');
+    }));
     z.querySelectorAll('.mf-ecoute').forEach((b) => b.addEventListener('click', () => {
       const r = F.refs[Number(b.dataset.i)];
       lance({ id: `lf-${sav.id}-${r.cle}`, nom: r.titre, dates: `${r.auteur}, ${r.annee}`, voix: r.voix || 'homme', domaine: 'Lire et voir',
         portrait: { src: r.img, leg: r.leg }, texte: r.recit, questions: [] }, { depuis: 'parcours' });
     }));
   }
+  document.addEventListener('keydown', (e) => { const jz = document.getElementById('mf-jaq-zoom'); if (e.key === 'Escape' && jz && !jz.classList.contains('hidden')) { jz.classList.add('hidden'); e.stopImmediatePropagation(); return; } }, true);
   document.addEventListener('keydown', (e) => { const z = document.getElementById('mnemo-fiche'); const film = document.getElementById('diapo-film');
     if (e.key === 'Escape' && z && !z.classList.contains('hidden') && (!film || film.classList.contains('hidden'))) z.classList.add('hidden'); });
   /* v6 (16 déc. 2026) : ARRIVÉE DEPUIS LE MOTEUR DE RECHERCHE DU PORTAIL. L'adresse porte ?aller=ex:<exercice> ou
@@ -303,6 +322,13 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
 .mnemo-cible { animation:mnemoCible 1s ease-in-out 5; box-shadow:0 0 0 4px #e8b04a !important; }
 @keyframes mnemoCible { 50% { box-shadow:0 0 0 9px rgba(232,176,74,.35) !important; } }
 .mf-liste tr.mf-etoile td { background:#eef4fc; font-weight:bold; }
+.mf-vign { width:34px; height:46px; float:left; margin:0 8px 2px 0; border:1px solid #b9c7da; border-radius:3px; background:#e8eef7 center/cover no-repeat; cursor:zoom-in; padding:0; box-shadow:0 1px 3px rgba(0,0,0,.25); }
+.mf-vign:hover { outline:2px solid #1f4e8c; }
+#mf-jaq-zoom { position:fixed; inset:0; z-index:10050; background:rgba(10,20,30,.78); display:flex; align-items:center; justify-content:center; padding:16px; overflow:auto; }
+#mf-jaq-zoom.hidden { display:none; }
+#mf-jaq-zoom .mf-jz-carte { position:relative; width:min(680px, 100%); max-height:100%; overflow:auto; background:#22362b; border-radius:10px; padding:28px 14px 14px; }
+#mf-jaq-zoom .mj-bloc p.mj-avis { color:rgba(244,241,230,.72); }
+#mf-jaq-zoom .mf-jz-x { position:absolute; top:6px; right:8px; background:none; border:none; color:#f4ecd8; font-size:1.3rem; cursor:pointer; }
 @media (max-width:640px) { .mf-ref { flex-direction:column; } .mf-ref img { width:100%; height:170px; } .mf-liste th:nth-child(1), .mf-liste td:nth-child(1) { display:none; } .mf-prob { font-size:1.2rem; } }`;
     document.head.appendChild(st);
   }
@@ -651,13 +677,100 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
     return n / a.size >= 0.6;
   }
   window.MNEMO_REDIT = redit;
+
+  /* 22 déc. 2026 (Stéphane : « chaque réponse doit comprendre au moins deux phrases rédigées : la première avec l'élément de
+     réponse en jaune, la deuxième avec une explication ») : LA PHRASE-RÉPONSE DES QUESTIONS FABRIQUÉES (calculs, conversions,
+     figures, lectures). Quand l'explication tient en une seule phrase, une phrase-réponse qui reprend la question la précède. */
+  const nbPhrases = (h) => net(h).split(/(?<=[.!?…])\s+(?=[\p{L}«"(0-9])/u).filter((x) => x.trim().length > 3).length;
+  const maj1 = (x) => String(x).charAt(0).toUpperCase() + String(x).slice(1);
+  function phraseGenerale(q, t) {
+    try {
+      if (!['maths', 'sciences', 'textes'].includes(app)) return q;
+      if (q.__phrase) return q;
+      const deuxOuPlus = nbPhrases(q.explication) >= 2;
+      const rep = q.bonne ?? q.rep, ch = (q.choix || []).find((c) => String(c.v) === String(rep));
+      let r = net(ch && ch.html ? ch.html : String(rep)).replace(/[.!]$/, '').trim();
+      if (!r) return q;
+      if (r === 'perimetre') r = 'le périmètre'; else if (r === 'aire') r = "l'aire";
+      if (/^(Le|La|Les|L'|L’|Un|Une|Des)\b/.test(r)) r = r.charAt(0).toLowerCase() + r.slice(1);
+      if (/^(Il|Elle|Ils|Elles|On|C'est) /.test(r)) { q.explication = `<span class="mnemo-phrase"><strong>${r}</strong>.</span> ${q.explication}`; q.__phrase = true; return q; }
+      if (/^(En|Au|Aux|Du|Dans) /.test(r)) r = r.charAt(0).toLowerCase() + r.slice(1);
+      const R = `<strong>${r}</strong>`, T = t.replace(/\s+/g, ' ').trim(), phr = T.split(/(?<=[.!?])\s+/);
+      const der = ([...phr].reverse().find((x) => /\?/.test(x)) || phr[phr.length - 1]).replace(/^.*(?=\b(Quel|Quelle|Quels|Quelles|Combien|Comment|Que|Qu'|Où|Est-ce|Pourquoi|De quel|Par quel|Dans quelle)\b)/, '');
+      const sansUnite = (x) => x.replace(/\s*\(en [^)]*\)/g, '').replace(/,\s*en [^,?]+$/, '').trim();
+      const H = String(q.enonce || '').replace(/\s+/g, ' ');
+      let m, p = null;
+      if (/^(oui|non)$/i.test(r) && (m = /^Est-ce (?:que (?:c'est )?)?(un|une) (.+?) \?$/.exec(der))) p = /^oui/i.test(r) ? `<strong>Oui</strong>, c'est ${m[1]} ${m[2]}.` : `<strong>Non</strong>, ce n'est pas ${m[1]} ${m[2]}.`;
+      else if (/^(Oui|Non)\b/i.test(r) && r.split(' ').length > 1) p = `<strong>${maj1(r)}</strong>.`;
+      else if ((m = /Calcule\s*:\s*(.+?)\s*=\s*\?/.exec(H))) p = `${m[1].trim()} = ${R}.`;
+      else if ((m = /Calcule\s+(.+?\s+de\s+.+?)\s*\.?\s*$/.exec(H)) && !/[?]/.test(T)) p = `${maj1(m[1].trim())}, c'est ${R}.`;
+      else if ((m = /^Calcule ([A-Z]{2,3})\s*\.?$/.exec(der))) p = `${m[1]} mesure ${R}.`;
+      else if ((m = /Quelle est la fréquence de (.+?), en pourcentage \?/.exec(T))) p = `La fréquence de ${m[1]} est de ${R}.`;
+      else if (/Combien d'élèves ont été interrogés en tout/.test(T)) p = `En tout, ${R} élèves ont été interrogés.`;
+      else if (/^Complète l'exposant/.test(T)) p = `L'exposant qui manque est ${R}.`;
+      else if (/^Écris sous forme décimale/.test(T)) p = `Sous forme décimale, cela s'écrit ${R}.`;
+      else if (/^Résous l'équation/.test(T)) p = / ou /.test(r) ? `Les solutions sont : ${R}.` : `La solution est ${/^x\s*=/.test(r) ? R : `x = ${R}`}.`;
+      else if ((m = /Calcule l'\s?image de (\S+?)\s*:\s*(f\(.+?\))\s*=\s*\?/.exec(T))) p = `L'image de ${m[1]} est ${R} : ${m[2]} = ${r}.`;
+      else if ((m = /antécédent de (\S+?)\s*\?/.exec(T))) p = `L'antécédent de ${m[1]} est ${R}.`;
+      else if (/Quelle est la bonne unité \?$/.test(der)) p = `La bonne unité est ${R}.`;
+      else if ((m = /^Combien est-ce qu'il y a de (.+?) \?$/.exec(der))) p = `Il y a ${R}.`;
+      else if ((m = /^Combien d'\s?(.+?) a (.+?) \?$/.exec(der))) p = `${maj1(m[2])} a ${R} ${r === '1' ? m[1].replace(/s\b/g, '') : m[1]}.`;
+      else if ((m = /^Combien mesure (.+?) \?$/.exec(der))) p = `${maj1(m[1])} mesure ${R}.`;
+      else if ((m = /^Combien de (\S+) \?$/.exec(der))) p = `Il y a ${R} ${m[1]}.`;
+      else if ((m = /^Combien de temps(?: \(en [^)]*\))? est-ce qu'il faut pour (.+?)(?: \(en [^)]*\))? \?$/.exec(der))) p = `Pour ${m[1]}, il faut ${R}.`;
+      else if ((m = /^Combien de temps est-ce qu'(il|elle) met pour (.+?)(?: \(en [^)]*\))? \?$/.exec(der))) p = `${maj1(m[1])} met ${R} pour ${m[2]}.`;
+      else if ((m = /^Quelle distance est-ce qu'(il|elle) parcourt(?: \(en [^)]*\))? \?$/.exec(der))) p = `${maj1(m[1])} parcourt ${R}.`;
+      else if ((m = /^Quel(?:le)? est (sa|son) (.+?) \?$/.exec(der))) p = `${maj1(m[1])} ${sansUnite(m[2])} est de ${R}.`;
+      else if (/De quel solide est-ce que l'architecte s'est inspiré \?$/.test(der)) p = `L'architecte s'est inspiré d'${R}.`;
+      else if (/Que répond l'adversaire/.test(der)) p = `L'adversaire répond : ${R}.`;
+      else if ((m = /^Quel instrument est-ce qu'il faut pour (.+?) \?$/.exec(der))) p = `Pour ${m[1]}, il faut ${R}.`;
+      else if ((m = /^Comment s'appelle (.+?) \?$/.exec(der))) p = `${maj1(m[1])} s'appelle ${R}.`;
+      else if (/^Quelle transformation /.test(der)) p = `Cette transformation est ${R}.`;
+      else if ((m = /^Comment est-ce que (.+?) sont branchées \?$/.exec(der))) p = `${maj1(m[1])} sont branchées ${R}.`;
+      else if ((m = /^Que vaut (\S+) à la fin de ce programme \?$/.exec(der))) p = `À la fin du programme, ${m[1]} vaut ${R}.`;
+      else if (/^Par quel nombre est-ce qu'on multiplie un prix/.test(der)) p = `On multiplie le prix par ${R}.`;
+      else if ((m = /^Quel(?:le)? est (l'|le |la )(.+?) \?$/.exec(der)) && /\(en |en pourcentage/.test(der)) p = `${maj1(m[1])}${sansUnite(m[2])} est de ${R}.`;
+      if (p) {}
+      else if ((m = /^Complète\s*:\s*(.+)$/.exec(T)) && m[1].includes('…')) p = `${m[1].replace('…', R)}.`;
+      else if ((m = /^Écris (.+?) sous forme d'un nombre décimal\.?$/.exec(T)) || (m = /^Écris sous forme d'un nombre décimal\s*:\s*(.+)$/.exec(T))) p = `Sous forme d'un nombre décimal, cela s'écrit ${R}.`;
+      else if ((m = /^Quel(?:le)? est la nature de (ce|cet|cette) (.+?) \?$/.exec(der))) p = `${maj1(m[1])} ${m[2]} est ${R}.`;
+      else if ((m = /^Quel(?:le)? est (l'|le |la )(.+?) \?$/.exec(der))) p = `${maj1(m[1])}${m[2]} est ${R}.`;
+      else if ((m = /^Comment sont (ces|ce|cette|cet) (.+?) \?$/.exec(der))) p = `${maj1(m[1])} ${m[2]} sont ${R}.`;
+      else if (/^Combien paie chacun \?$/.test(der)) p = `Chacun paie ${R}.`;
+      else if ((m = /^Combien est-ce qu'(il|elle) paie(?: en tout)? \?$/.exec(der))) p = `${maj1(m[1])} paie ${R}.`;
+      else if ((m = /^Quelle distance est-ce qu'(il|elle) a parcourue en tout \?$/.exec(der))) p = `En tout, ${m[1]} a parcouru ${R}.`;
+      else if (/Est-ce qu'il faut calculer l'\s?aire ou le périmètre \?$/.test(der)) p = `Il faut calculer ${R}.`;
+      else if (/^Est-ce une situation de proportionnalité \?/.test(T)) p = /^oui/i.test(r) ? `<strong>Oui</strong>, c'est une situation de proportionnalité.` : `<strong>Non</strong>, ce n'est pas une situation de proportionnalité.`;
+      else if (/Comment est-ce qu'elle s'appelle \?$/.test(der)) p = `Cette figure est ${R}.`;
+      else if ((m = /^Combien d'\s?axes de symétrie a (.+?) \?$/.exec(der))) p = `${maj1(m[1])} a ${R} axe${r === '1' ? '' : 's'} de symétrie.`;
+      if (deuxOuPlus) {
+        /* l'explication est déjà développée : on n'ajoute la phrase-réponse que si on sait la rédiger, et si la première
+           phrase de l'explication ne donne pas déjà la réponse */
+        const prem = plat(net(q.explication).split(/(?<=[.!?])\s/)[0] || '');
+        if (!p || /^(oui|non)$/i.test(r) && !/^<strong>(Oui|Non)<\/strong>,/.test(p) || ` ${prem} `.includes(` ${plat(r)} `)) return q;
+      }
+      if (!p) p = `La bonne réponse est ${/^[«"]/.test(r) ? R : `« ${R} »`}.`;
+      /* l'explication ne fait que redire le calcul (« 89 − 3 = 86. ») : on la remplace par la façon de calculer */
+      if (plat(q.explication) === plat(p.replace(/<[^>]+>/g, ''))) {
+        const c = /^\s*(\d+)\s*([+−-])\s*(\d+)\s*$/.exec(net(String(q.enonce || '').replace(/^.*?:/, '').replace(/=\s*\?.*$/, '')));
+        if (c) {
+          const a = +c[1], b = +c[3], plus = c[2] === '+';
+          q.explication = b <= 9 ? `On part de ${a} et on ${plus ? 'avance' : 'recule'} de ${b}, comme sur une file de nombres.`
+            : `On ${plus ? 'ajoute' : 'enlève'} d'abord les dizaines, puis les unités.`;
+        }
+      }
+      q.explication = `<span class="mnemo-phrase">${p}</span> ${q.explication}`;
+      q.__phrase = true;
+    } catch (e) {}
+    return q;
+  }
   function complete(q) {
     if (!q || typeof q !== 'object' || q.__phrase) return q;
     const e = typeof q.enonce === 'string' ? q.enonce : null, rep = q.bonne ?? q.rep;
     if (!e || rep == null || rep === '' || typeof q.explication !== 'string') return q;
     if (q.explication.includes('mnemo-phrase')) return q;   /* v13 : la phrase-réponse est déjà là (phrases.json) */
     let t = net(e).replace(ETIQUETTE, '');
-    if (!/[\p{L}\s,'’]…\s*$|[\p{L},'’]\.\.\.\s*$/u.test(t)) return q;
+    if (!/[\p{L}\s,'’]…\s*$|[\p{L},'’]\.\.\.\s*$/u.test(t)) return phraseGenerale(q, t);
     if (/[«»]/.test(t) || t.length > 160) return q;
     const stem = t.replace(/\s*(…|\.\.\.)\s*$/, '');
     if (!stem || /[.?!]\s/.test(stem)) return q;   /* plusieurs phrases : on ne s'y risque pas */
@@ -668,6 +781,7 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
     /* v14 (22 déc. 2026, Stéphane : « on a pratiquement deux fois la même explication ; il suffit de garder la plus développée ») :
        si la première phrase de l'explication redit déjà la même chose, on n'ajoute pas la phrase-réponse */
     if (redit(`${stem} ${r}`, q.explication)) return q;
+    if (/(signifie|veut dire)$/.test(stem) && !/^(que|qu'|le|la|les|l'|un|une|des|du|de|d')\b/i.test(r)) r = `que ${r}`;
     const colle = /['’]$/.test(stem) ? '' : ' ';
     q.explication = `<span class="mnemo-phrase">${stem}${colle}<strong>${r}</strong>.</span> ${q.explication}`;
     q.__phrase = true;
@@ -735,6 +849,9 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
     let out = String(t || '');
     /* unités : « 250 m » → « 250 mètres » (le singulier pour 0, 1 et les nombres à virgule plus petits que 2) */
     out = out.replace(reUnite, (m, nb, u) => { const v = Number(nb.replace(/[\s\u00a0\u202f]/g, '').replace(',', '.')); const L = UNITES[u]; return `${nb} ${v < 2 ? L[0] : L[1]}`; });
+    /* 22 déc. 2026 (Stéphane) : l'atelier de prononciation a « Brueghel » (avec un h) ; le texte écrit souvent « Bruegel »,
+       sans h, que la table ne reconnaissait pas : la voix disait un g doux. Les deux orthographes se disent « Breuguel ». */
+    out = out.replace(/(?<![\p{L}])Brue?gh?el(?![\p{L}])/gu, 'Breuguel');
     /* « six sur dix », « un sur six » : en fin de groupe, dix et six se disent « disse », « sisse » */
     out = out.replace(/(?<![\p{L}])(sur|parmi)\s+(dix|six|10|6)(?![\p{L}\p{N},.])/giu, (m, p, n) => `${p} ${/^(dix|10)$/i.test(n) ? 'disse' : 'sisse'}`);
     /* 22 déc. 2026 (Stéphane : « deux ans » lu sans liaison) : LA LIAISON APRÈS UN NOMBRE, en lettres ou en chiffres.

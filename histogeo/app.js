@@ -20,7 +20,8 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v47';
+const APP_VERSION = 'v51';
+/* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -863,6 +864,14 @@ const PERIODES = [
   { nom: 'les Temps modernes', court: 'Temps modernes', de: 1492, a: 1789, c: '#3d6fa8' },
   { nom: "l'Époque contemporaine", court: 'Époque contemporaine', de: 1789, a: 2030, c: '#a8473d' },
 ];
+/* 22 déc. 2026 (Stéphane : deux phrases rédigées, la réponse puis une explication) : ce qui ouvre et ferme chaque période */
+const PERIODE_LIMITES = {
+  'la Préhistoire': "La Préhistoire est la très longue période qui va de l'apparition des premiers hommes à l'invention de l'écriture.",
+  "l'Antiquité": "L'Antiquité commence avec l'invention de l'écriture et se termine avec la fin de l'Empire romain d'Occident, en 476.",
+  'le Moyen Âge': "Le Moyen Âge commence avec la fin de l'Empire romain d'Occident, en 476, et se termine quand Christophe Colomb arrive en Amérique, en 1492.",
+  'les Temps modernes': "Les Temps modernes commencent avec l'arrivée de Christophe Colomb en Amérique, en 1492, et se terminent avec la Révolution française, en 1789.",
+  "l'Époque contemporaine": "L'Époque contemporaine commence avec la Révolution française, en 1789, et dure jusqu'à aujourd'hui.",
+};
 const FRISE_X = [30, 170, 400, 560, 700, 870];   /* les bords des cinq périodes sur le dessin */
 function xFrise(an) {
   for (let i = 0; i < PERIODES.length; i += 1) {
@@ -923,13 +932,146 @@ function genMixte(B, notion, fab, part = 0.4) {
   return (p) => (Math.random() < part ? fab(p) : g(p));
 }
 /* fabrique une question de carte : « Quel est ce fleuve ? » avec trois autres du même genre pour leurrer */
+/* 22 déc. 2026 (Stéphane : « chaque réponse : une phrase avec la réponse en jaune, puis une explication ») : CE QU'IL FAUT
+   SAVOIR DE CHAQUE LIEU DES CARTES. La phrase-réponse reprend la question (« Ce fleuve est la Garonne. »), puis vient l'explication. */
+const FAITS_CARTES = {
+"Afrique": "C'est le continent où sont apparus les premiers humains. Le désert du Sahara en couvre tout le nord.",
+"Europe": "C'est le continent de la France. Il est relié à l'Asie par les monts Oural.",
+"Asie": "C'est le plus grand continent et le plus peuplé : la Chine et l'Inde s'y trouvent. Il possède aussi les plus hautes montagnes du monde, dans l'Himalaya.",
+"Amérique du Nord": "On y trouve le Canada, les États-Unis et le Mexique. Elle est reliée à l'Amérique du Sud par l'Amérique centrale.",
+"Amérique du Sud": "La forêt amazonienne en couvre une grande partie, et la cordillère des Andes la longe à l'ouest. Le Brésil est son plus grand pays.",
+"Océanie": "Elle est formée de l'Australie et de milliers d'îles de l'océan Pacifique. La Nouvelle-Calédonie et la Polynésie française en font partie.",
+"Antarctique": "C'est le continent du pôle Sud, couvert d'une épaisse couche de glace. Personne n'y habite toute l'année, sauf quelques scientifiques.",
+"océan Atlantique": "Il sépare l'Europe et l'Afrique de l'Amérique. Christophe Colomb l'a traversé en 1492.",
+"océan Pacifique": "C'est le plus grand et le plus profond des océans : il couvre presque un tiers de la Terre. Il s'étend entre l'Asie, l'Océanie et l'Amérique.",
+"océan Indien": "Il baigne l'Afrique de l'Est, l'Inde et l'Australie. L'île de La Réunion s'y trouve.",
+"océan Arctique": "Il entoure le pôle Nord. Une grande partie de sa surface est gelée, mais la banquise fond à cause du réchauffement climatique.",
+"océan Austral": "Il entoure le continent Antarctique, autour du pôle Sud. Ses eaux sont très froides et ses tempêtes très violentes.",
+"la Seine": "Elle traverse Paris avant de se jeter dans la Manche, au Havre. Elle prend sa source en Bourgogne.",
+"la Loire": "C'est le plus long fleuve de France. Le long de ses rives, les rois de la Renaissance ont fait construire de nombreux châteaux.",
+"la Garonne": "Elle prend sa source en Espagne, dans les Pyrénées, et traverse Toulouse et Bordeaux. Elle se jette dans l'océan Atlantique.",
+"le Rhône": "Il naît dans un glacier des Alpes, en Suisse, et traverse Lyon. Il se jette dans la mer Méditerranée, en formant la Camargue.",
+"le Rhin": "Il sert de frontière entre la France et l'Allemagne, près de Strasbourg. Il se jette dans la mer du Nord, aux Pays-Bas.",
+"les Alpes": "Ce sont les plus hautes montagnes de France, avec le mont Blanc. On y pratique beaucoup le ski.",
+"les Pyrénées": "Elles forment la frontière entre la France et l'Espagne. Elles vont de l'océan Atlantique à la mer Méditerranée.",
+"le Massif central": "Ce sont de vieilles montagnes, au centre de la France, aux sommets arrondis. On y trouve d'anciens volcans, comme le puy de Dôme.",
+"le Jura": "Ce massif longe la frontière avec la Suisse. Il a donné son nom au Jurassique, la période de l'histoire de la Terre où vivaient de nombreux dinosaures.",
+"les Vosges": "Ces montagnes aux sommets arrondis se trouvent dans l'est de la France, près de l'Alsace. Leurs sommets s'appellent des ballons.",
+"la Corse": "C'est une île montagneuse de la mer Méditerranée. On l'appelle l'île de Beauté.",
+"Bretagne": "Elle s'avance dans l'océan Atlantique, à l'ouest de la France. Sa capitale est Rennes.",
+"Normandie": "Ses plages ont vu le débarquement du 6 juin 1944. On y trouve le Mont-Saint-Michel, et sa capitale est Rouen.",
+"Hauts-de-France": "C'est la région la plus au nord, près de la Belgique et de la Manche. Sa capitale est Lille.",
+"Grand Est": "Elle est voisine de l'Allemagne, de la Belgique, du Luxembourg et de la Suisse. Sa capitale est Strasbourg.",
+"Île-de-France": "C'est la région la plus peuplée de France. Sa capitale est Paris, qui est aussi la capitale du pays.",
+"Centre-Val de Loire": "La Loire la traverse, avec ses nombreux châteaux, comme Chambord. Sa capitale est Orléans.",
+"Pays de la Loire": "La Loire s'y jette dans l'océan Atlantique. Sa capitale est Nantes.",
+"Bourgogne-Franche-Comté": "Elle est connue pour ses vins et ses fromages, comme le comté. Sa capitale est Dijon.",
+"Nouvelle-Aquitaine": "C'est la plus vaste région de la France métropolitaine, au bord de l'océan Atlantique. Sa capitale est Bordeaux.",
+"Auvergne-Rhône-Alpes": "Elle va des volcans d'Auvergne jusqu'aux Alpes, avec le mont Blanc. Sa capitale est Lyon.",
+"Occitanie": "Elle s'étend des Pyrénées à la mer Méditerranée. Sa capitale est Toulouse.",
+"Provence-Alpes-Côte d'Azur": "Elle s'étend des Alpes jusqu'à la mer Méditerranée, avec ses plages et ses champs de lavande. Sa capitale est Marseille.",
+"Corse": "C'est une île montagneuse de la mer Méditerranée. Sa capitale est Ajaccio, la ville natale de Napoléon.",
+"Paris": "C'est la capitale de la France et sa plus grande ville, au bord de la Seine. On y trouve la tour Eiffel, le Louvre et Notre-Dame.",
+"Lyon": "Elle se trouve au confluent du Rhône et de la Saône. C'est la troisième ville de France.",
+"Marseille": "C'est la deuxième ville de France et son plus grand port, au bord de la mer Méditerranée. Des marins grecs l'ont fondée il y a plus de deux mille six cents ans.",
+"Lille": "C'est la grande ville du nord, près de la frontière belge. Elle a longtemps été une capitale de l'industrie du textile.",
+"Toulouse": "C'est la grande ville du sud-ouest, au bord de la Garonne. On l'appelle la ville rose, et on y construit des avions.",
+"Bordeaux": "C'est un grand port sur la Garonne, près de l'océan Atlantique. Ses vins sont célèbres dans le monde entier.",
+"Nantes": "Elle se trouve au bord de la Loire, près de l'océan Atlantique. Ce fut un grand port, et l'ancienne ville des ducs de Bretagne.",
+"Strasbourg": "Elle se trouve en Alsace, au bord du Rhin, tout près de l'Allemagne. Le Parlement européen y siège.",
+"Rennes": "C'est la capitale de la Bretagne. C'est une grande ville d'étudiants.",
+"Montpellier": "C'est une grande ville du sud, près de la mer Méditerranée. Elle a une très ancienne école de médecine.",
+"Nice": "Elle se trouve au bord de la mer Méditerranée, sur la Côte d'Azur, près de l'Italie. Elle accueille beaucoup de touristes.",
+"la France": "C'est l'un des six pays fondateurs de la construction européenne, en 1957. Sa capitale est Paris.",
+"l'Allemagne": "C'est le pays le plus peuplé de l'Union européenne, et l'un des six fondateurs. Sa capitale est Berlin.",
+"l'Italie": "On la reconnaît à sa forme de botte, qui s'avance dans la mer Méditerranée. Sa capitale est Rome, et c'est l'un des six pays fondateurs.",
+"l'Espagne": "C'est la voisine de la France au sud, de l'autre côté des Pyrénées. Sa capitale est Madrid.",
+"la Belgique": "C'est une voisine de la France, au nord, où l'on parle le français et le néerlandais. Sa capitale, Bruxelles, accueille la Commission européenne.",
+"les Pays-Bas": "C'est un pays très plat, dont une partie se trouve sous le niveau de la mer, protégée par des digues. Leur capitale est Amsterdam.",
+"le Luxembourg": "C'est l'un des plus petits pays d'Europe, et l'un des six fondateurs. Sa capitale porte le même nom : Luxembourg.",
+"le Portugal": "C'est le pays le plus à l'ouest de l'Europe continentale, au bord de l'océan Atlantique. Sa capitale est Lisbonne.",
+"la Pologne": "C'est un grand pays d'Europe centrale, entré dans l'Union européenne en deux mille quatre. Sa capitale est Varsovie.",
+"la Grèce": "C'est le pays de la Grèce antique, avec ses nombreuses îles en mer Égée. Sa capitale est Athènes.",
+"la Suède": "C'est un pays du nord de l'Europe, en Scandinavie. Sa capitale est Stockholm.",
+"l'Irlande": "C'est une île à l'ouest de la Grande-Bretagne, dans l'océan Atlantique. Sa capitale est Dublin.",
+"l'Autriche": "C'est un pays des Alpes, au centre de l'Europe. Sa capitale est Vienne, la ville de Mozart.",
+"la Roumanie": "Elle se trouve à l'est de l'Europe, au bord de la mer Noire, et le Danube la traverse. Sa capitale est Bucarest.",
+"la Finlande": "C'est un pays du nord de l'Europe, aux milliers de lacs et de forêts. Sa capitale est Helsinki.",
+"la Hongrie": "C'est un pays d'Europe centrale traversé par le Danube. Sa capitale est Budapest.",
+"la Tchéquie": "C'est un pays d'Europe centrale, sans accès à la mer. Sa capitale est Prague.",
+"le Danemark": "C'est un pays du nord de l'Europe, formé d'une presqu'île et de nombreuses îles. Sa capitale est Copenhague.",
+"la Croatie": "Elle se trouve au bord de la mer Adriatique. C'est le dernier pays entré dans l'Union européenne, en deux mille treize.",
+"la Bulgarie": "Elle se trouve au bord de la mer Noire, dans les Balkans. Sa capitale est Sofia.",
+"le Royaume-Uni": "Il a quitté l'Union européenne en deux mille vingt. Sa capitale est Londres.",
+"la Suisse": "Ce pays des Alpes n'a jamais fait partie de l'Union européenne. On y parle quatre langues, dont le français.",
+"la Norvège": "Ce pays du nord de l'Europe a refusé d'entrer dans l'Union européenne. Il est célèbre pour ses fjords.",
+"l'Ukraine": "C'est le plus grand pays situé entièrement en Europe, mais il ne fait pas partie de l'Union européenne. Sa capitale est Kiev.",
+"l'équateur": "Il fait le tour de la Terre à égale distance des deux pôles, et la partage en deux hémisphères. Il y fait chaud toute l'année.",
+"le tropique du Cancer": "Il se trouve au nord de l'équateur. Entre les deux tropiques s'étend la zone chaude de la Terre.",
+"le tropique du Capricorne": "Il se trouve au sud de l'équateur. Entre les deux tropiques s'étend la zone chaude de la Terre.",
+"le cercle polaire arctique": "Au nord de cette ligne, le soleil ne se couche pas certains jours d'été, et ne se lève pas certains jours d'hiver. C'est la zone froide du nord.",
+"le cercle polaire antarctique": "Il entoure le continent Antarctique. Au sud de cette ligne, il y a des jours sans nuit en été et des nuits sans jour en hiver.",
+"le méridien de Greenwich": "Il passe par Greenwich, près de Londres, et va d'un pôle à l'autre. Il sert de point de départ pour mesurer la longitude et les fuseaux horaires.",
+"le Sahara": "C'est le plus grand désert chaud du monde, au nord de l'Afrique. Il n'y pleut presque jamais.",
+"le désert de Gobi": "C'est un désert froid d'Asie, entre la Chine et la Mongolie. Les hivers y sont glacés et les étés brûlants.",
+"le désert d'Atacama": "C'est le désert le plus sec du monde, au Chili, en Amérique du Sud. Dans certains endroits, il n'a pas plu depuis des siècles.",
+"la forêt d'Amazonie": "C'est la plus grande forêt tropicale du monde, autour du fleuve Amazone. Elle abrite une immense variété d'animaux et de plantes.",
+"la forêt du bassin du Congo": "C'est la deuxième forêt tropicale du monde, en Afrique centrale. Il y fait chaud et humide toute l'année.",
+"la forêt d'Indonésie": "Cette forêt tropicale couvre les îles d'Indonésie, en Asie. Elle recule à cause des plantations de palmiers à huile.",
+"l'Himalaya": "Ce sont les plus hautes montagnes du monde, avec l'Everest. Le froid et l'air rare rendent la vie difficile.",
+"les Andes": "C'est la plus longue chaîne de montagnes du monde, qui longe l'Amérique du Sud. Les habitants y cultivent les pentes en terrasses.",
+"les Rocheuses": "C'est une grande chaîne de montagnes de l'ouest de l'Amérique du Nord. Elle traverse le Canada et les États-Unis.",
+"l'Atlas": "Ces montagnes se trouvent au nord de l'Afrique, surtout au Maroc. Elles séparent la côte méditerranéenne du Sahara.",
+"Rome": "C'était la capitale d'un immense empire autour de la Méditerranée. Selon la légende, elle a été fondée par Romulus et Rémus.",
+"Athènes": "C'est la cité grecque où est née la démocratie. Sur l'Acropole se dresse le Parthénon.",
+"Alexandrie": "Alexandre le Grand l'a fondée en Égypte, au bord de la Méditerranée. Elle était célèbre pour son phare et sa grande bibliothèque.",
+"Babylone": "C'était une grande cité de Mésopotamie, au bord de l'Euphrate. Le roi Hammourabi y a fait graver l'un des plus anciens recueils de lois.",
+"Ur": "C'était l'une des plus anciennes cités de Mésopotamie, au pays de Sumer. On y a retrouvé l'Étendard d'Ur.",
+"Memphis": "C'était la capitale de l'Égypte au temps des premiers pharaons. Elle se trouvait au bord du Nil, près des pyramides.",
+"Thèbes": "C'était une capitale de l'Égypte ancienne, au bord du Nil. Les pharaons sont enterrés tout près, dans la Vallée des Rois.",
+"Jérusalem": "C'est une ville sainte pour les juifs, les chrétiens et les musulmans. Elle se trouve au Proche-Orient.",
+"Massalia": "Des marins grecs l'ont fondée au bord de la Méditerranée. C'est aujourd'hui Marseille.",
+"Carthage": "Cette cité d'Afrique du Nord, fondée par les Phéniciens, était la grande rivale de Rome. Les Romains l'ont détruite.",
+"Byzance": "C'était une cité grecque au bord du détroit du Bosphore. L'empereur Constantin en a fait Constantinople, aujourd'hui Istanbul.",
+"Alésia": "C'est l'oppidum où Vercingétorix a été vaincu par Jules César. Le site se trouve en Bourgogne.",
+"la mer Méditerranée": "Les Romains l'appelaient « notre mer », car leur empire l'entourait. Elle est entourée par l'Europe, l'Afrique et l'Asie.",
+"la mer Égée": "Elle se trouve entre la Grèce et la Turquie, et elle est parsemée d'îles. C'était le cœur du monde grec.",
+"la mer Noire": "Elle se trouve entre l'Europe et l'Asie, et elle communique avec la Méditerranée. Les Grecs y ont fondé de nombreuses colonies.",
+"la mer Rouge": "Elle sépare l'Afrique de la péninsule arabique. Elle est reliée à la Méditerranée par le canal de Suez.",
+"le golfe Persique": "Le Tigre et l'Euphrate s'y jettent. Ses côtes sont riches en pétrole.",
+"le Nil": "C'est l'un des plus longs fleuves du monde. Ses crues apportaient le limon qui rendait l'Égypte fertile.",
+"le Tigre": "Avec l'Euphrate, il délimite la Mésopotamie, le « pays entre les fleuves ». L'écriture y est née.",
+"l'Euphrate": "Avec le Tigre, il délimite la Mésopotamie, le « pays entre les fleuves ». La cité de Babylone était bâtie sur ses rives.",
+"le Tibre": "C'est le fleuve qui traverse Rome. Selon la légende, Romulus et Rémus ont été abandonnés sur ses eaux.",
+"le Danube": "Il traverse une dizaine de pays d'Europe, dont l'Autriche et la Hongrie. Il se jette dans la mer Noire.",
+"les États-Unis": "C'est la première puissance mondiale, par son économie et son armée. Leur capitale est Washington, et leur plus grande ville New York.",
+"la Chine": "C'est le deuxième pays le plus peuplé du monde, après l'Inde. C'est aussi une grande puissance industrielle.",
+"l'Inde": "C'est le pays le plus peuplé du monde depuis deux mille vingt-trois. Sa capitale est New Delhi.",
+"le Brésil": "C'est le plus grand pays d'Amérique du Sud. La forêt amazonienne couvre une grande partie de son territoire.",
+"la Russie": "C'est le plus grand pays du monde, à cheval sur l'Europe et l'Asie. Sa capitale est Moscou.",
+"le Japon": "C'est un archipel d'Asie, formé de milliers d'îles. Sa capitale, Tokyo, est l'une des plus grandes villes du monde.",
+"le Nigeria": "C'est le pays le plus peuplé d'Afrique. Il est riche en pétrole.",
+"l'Afrique du Sud": "Elle se trouve tout au sud de l'Afrique. Nelson Mandela y a combattu le racisme de l'apartheid.",
+"l'Australie": "C'est à la fois un pays et presque un continent, en Océanie. On y trouve des kangourous et un immense désert au centre.",
+"le Canada": "C'est le deuxième plus grand pays du monde, au nord des États-Unis. On y parle l'anglais et le français.",
+"le Mexique": "Il se trouve au sud des États-Unis, en Amérique du Nord. Les Aztèques y avaient bâti leur capitale, à l'emplacement de Mexico.",
+"l'Égypte": "Le Nil la traverse du sud au nord. Elle a été le pays des pharaons et des pyramides.",
+"l'Argentine": "Elle se trouve dans le sud de l'Amérique du Sud, le long de la cordillère des Andes. Sa capitale est Buenos Aires.",
+"l'Indonésie": "C'est un immense archipel d'Asie, formé de milliers d'îles. C'est l'un des pays les plus peuplés du monde."
+};
+function phraseCarte(question, expl) {
+  const m = /^Quel(?:le)?s? (?:est|sont) (ce|cet|cette|ces) (.+?) \?$/.exec(question);
+  if (!m || !/^C'est /.test(expl)) return expl;
+  const sujet = `${majuscule(m[1])} ${m[2]}`;
+  return /^C'est (?:<strong>)?les /.test(expl) ? expl.replace(/^C'est /, `${sujet}, ce sont `) : expl.replace(/^C'est /, `${sujet} est `);
+}
 function qCarte(ids, question, notion, expl, o = {}) {
   const id = pick(ids), nom = nomDe(id);
   const autres = shuffle(ids.filter((x) => x !== id)).slice(0, 3).map(nomDe);
   const Nom = majuscule(nom);
   return {
     enonce: question, figure: figCarte(id, o), notion, court: `${question} (${nom})`,
-    explication: typeof expl === 'function' ? expl(nom) : `C'est <strong>${nom}</strong>.`,
+    explication: `${phraseCarte(question, typeof expl === 'function' ? expl(nom) : `C'est <strong>${nom}</strong>.`)}${FAITS_CARTES[nom] ? ` ${FAITS_CARTES[nom]}` : ''}`,
     choix: shuffle([Nom, ...autres.map(majuscule)]).map((v) => ({ v, html: v })), bonne: Nom, rep: Nom,
   };
 }
@@ -998,7 +1140,7 @@ function genFrise(REP, o = {}) {
       const P = periodeDe(R[0]);
       /* 21 déc. 2026 (Stéphane) : la frise donnait la réponse ; elle n'apparaît plus qu'avec la correction */
       return { enonce: `${repereNominal(lib) ? `<strong>${Lib}</strong> ${pluriel(lib) ? 'datent' : 'date'} ${dateDu(dateDe(R))}` : `<strong>${Lib}</strong> ${dateEn(dateDe(R))}`}. Dans quelle période de l'histoire est-ce que cela se passe ?`.replace(/\.\. /, '. '), carteLieu: figFrise({ an: R[0], sansNoms: false, cache: true }), notion: 'Les grandes périodes',
-        court: `Période : ${lib}`, explication: `${phraseDate(R, false).replace(/\.$/, '')} : c'est pendant <strong>${P.nom}</strong> (${P.de < -3000 ? 'jusqu\'à 3000 av. J.-C.' : `de ${fmtAn(P.de)} à ${P.a > 2000 ? 'aujourd\'hui' : fmtAn(P.a)}`}).`,
+        court: `Période : ${lib}`, explication: `${phraseDate(R, false).replace(/\.$/, '')} : c'est pendant <strong>${P.nom}</strong> (${P.de < -3000 ? 'jusqu\'à 3000 av. J.-C.' : `de ${fmtAn(P.de)} à ${P.a > 2000 ? 'aujourd\'hui' : fmtAn(P.a)}`}). ${PERIODE_LIMITES[P.nom] || ''}`,
         choix: shuffle(PERIODES.map((x) => ({ v: majuscule(x.nom), html: majuscule(x.nom) }))), bonne: majuscule(P.nom), rep: majuscule(P.nom) };
     }
     if (t === 'siecle') {
@@ -2741,7 +2883,7 @@ function repondu(juste) {
   if (q.figureCorrection) { const f = document.querySelector('#nat-sentence .mm-figure'); if (f) f.innerHTML = q.figureCorrection; }
   /* v14 : l'explication s'écrit sur le tableau, sous la question et la figure ; la marge de droite garde la
      consigne, les réponses et les sorciers */
-  $('nat-sentence').insertAdjacentHTML('beforeend', `<span class="mm-explic-tableau">${nbspFr(q.explication)}</span>`);
+  { const plus = typeof plusEvenement === 'function' ? plusEvenement(q) : ''; $('nat-sentence').insertAdjacentHTML('beforeend', `<span class="mm-explic-tableau">${nbspFr(plus ? `${q.explication} ${plus}` : q.explication)}</span>`); }   /* 22 déc. : l'explication de plus de l'événement (l'irrigation) */
   if (q.carteLieu) $('nat-sentence').insertAdjacentHTML('beforeend', `<span class="mm-figure hg-lieu-correction">${q.carteLieu}</span>`);   /* v25 : où se trouve le lieu cité */
   { const auto = typeof carteAuto === 'function' ? carteAuto(q) : ''; if (auto) $('nat-sentence').insertAdjacentHTML('beforeend', `<span class="mm-figure hg-lieu-correction">${auto}</span>`); }   /* 22 déc. : la carte du lieu cité, trouvée toute seule */
   { const im = typeof imageEvenement === 'function' ? imageEvenement(q) : ''; if (im) $('nat-sentence').insertAdjacentHTML('beforeend', im); }   /* 22 déc. : l'image de l'événement (la tablette pour l'écriture) */
@@ -2791,7 +2933,7 @@ function fillMessage(tpl, rep, adulte) {
   }
   return msg;
 }
-const explicationDite = () => voixMaths(String(game.questions[game.index]?.explication || '').replace(/<table[\s\S]*?<\/table>/g, ' ').replace(/•/g, ''));
+const explicationDite = () => voixMaths(String((game.questions[game.index]?.explication || '') + (typeof plusEvenement === 'function' && game.questions[game.index] ? ` ${plusEvenement(game.questions[game.index])}` : '')).replace(/<table[\s\S]*?<\/table>/g, ' ').replace(/•/g, ''));
 function showCharacter(camp) {
   const corr = !$('nat-correction').classList.contains('hidden');
   if (!optSorciers(playerProfile)) {
@@ -2914,12 +3056,15 @@ function lieuxCites(texte, reponse = '') {
 const PARIS = ['france|lieu:Paris'];
 const EVENEMENTS = [
   [/premiers humains apparaissent/, ["monde|pays:l'Éthiopie"]],
-  [/naissance de l'agriculture|début du Néolithique/, ['antique|fleuve:le Tigre', "antique|fleuve:l'Euphrate"], ['Dagon Museum, Neolithic Sickle (2).JPG', "Une faucille du Néolithique : des lames de silex fixées dans un manche servaient à couper les épis de blé. Musée Dagon, Haïfa"]],
+  [/naissance de l'agriculture|début du Néolithique/, ['antique|fleuve:le Nil', 'antique|fleuve:le Tigre', "antique|fleuve:l'Euphrate"], ['Dagon Museum, Neolithic Sickle (2).JPG', "Une faucille du Néolithique : des lames de silex fixées dans un manche servaient à couper les épis de blé. Musée Dagon, Haïfa"],
+    "L'agriculture est née au Proche-Orient, dans le <strong>Croissant fertile</strong>, une région en forme d'arc qui va de l'Égypte à la Mésopotamie. Les hommes y ont appris à cultiver le blé et l'orge, et à élever des moutons et des chèvres. Plus tard, pour arroser leurs champs, les paysans de Mésopotamie et d'Égypte ont creusé des canaux qui amènent l'eau du Tigre, de l'Euphrate et du Nil : c'est <strong>l'irrigation</strong>."],
   [/apparition de la roue/, ['antique|fleuve:le Tigre', "antique|fleuve:l'Euphrate"]],
   [/Ötzi/, ["europe|lieu:le glacier où l'on a trouvé Ötzi"]],
   [/invention de l'écriture|écriture cunéiforme/, ['antique|fleuve:le Tigre', "antique|fleuve:l'Euphrate", 'antique|fleuve:le Nil'], ['Sales contract Shuruppak Louvre AO3766.jpg', 'Contrat sumérien : vente d’un champ et d’une maison, en écriture pré-cunéiforme, vers 2600 av. J.-C, Musée du Louvre']],
   [/Alésia/, ['france|lieu:Alésia']],
-  [/premier empereur romain|fin de l'Empire romain d'Occident/, ['antique|ville:Rome']],
+  [/premier empereur romain/, ['antique|ville:Rome']],
+  [/fin de l'Empire romain d'Occident/, [], ['Grandes Invasions Empire romain.png', "Les grandes invasions dans l'Empire romain, aux IVe et Ve siècles : les routes suivies par les peuples venus du nord et de l'est"],
+    "À partir de la fin du IVe siècle, des peuples venus du nord et de l'est, que les Romains appelaient les <strong>Barbares</strong>, c'est-à-dire les étrangers, sont entrés dans l'Empire : les Wisigoths, les Vandales, les Huns, les Francs… Ce sont <strong>les grandes invasions</strong>. En 410, les Wisigoths ont même pillé Rome. En 476, un chef barbare, Odoacre, a chassé le dernier empereur romain d'Occident, un jeune garçon nommé Romulus Augustule : c'est la fin de l'Empire romain d'Occident. L'Empire romain d'Orient, lui, a continué pendant près de mille ans, autour de Constantinople."],
   [/Bouvines/, ['france|lieu:Bouvines']],
   [/Jeanne d'Arc délivre Orléans/, ['france|ville:Orléans']],
   [/Colomb arrive en Amérique/, ['monde|pays:Cuba', 'monde|lieu:Séville']],
@@ -2963,12 +3108,122 @@ const EVENEMENTS = [
 function evenementDe(rep) {
   const t = String(rep || '').replace(/<[^>]+>/g, ' ');
   const e = EVENEMENTS.find(([re]) => re.test(t));
-  return e ? { ids: e[1].filter((id) => ELEMENTS[id]), doc: e[2] || null } : null;
+  return e ? { ids: e[1].filter((id) => ELEMENTS[id]), doc: e[2] || null, plus: e[3] || '' } : null;
+}
+/* 22 déc. 2026 (Stéphane, « De quand date la naissance de l'agriculture ? ») : l'événement est aussi reconnu quand la
+   question demande sa date (la réponse est alors une date) ; il peut apporter une explication de plus (l'irrigation). */
+/* 22 déc. 2026 (Stéphane : « chaque réponse doit comprendre au moins deux phrases rédigées ») : L'EXPLICATION DE CHAQUE REPÈRE.
+   Elle s'ajoute après la phrase de date, dans les questions de frise et « De quand date… ? ». */
+const EXPLIC_EVENEMENTS = [
+  [/premiers humains apparaissent/, "Les plus anciens humains sont apparus en Afrique de l'Est. Ils taillaient des outils en pierre, puis ils se sont répandus peu à peu sur tous les continents."],
+  [/Ötzi/, "Ötzi est un homme de la fin de la Préhistoire, mort dans la montagne entre l'Italie et l'Autriche. Son corps, conservé par la glace, a été retrouvé par des randonneurs en mille neuf cent quatre-vingt-onze, avec ses vêtements, sa hache de cuivre et son arc."],
+  [/invention de l'écriture/, "L'écriture est née en Mésopotamie : les scribes traçaient des signes en forme de clous, l'écriture cunéiforme, sur des tablettes d'argile. Elle servait d'abord à compter les récoltes et les troupeaux, et elle marque la fin de la Préhistoire."],
+  [/écriture cunéiforme/, "Les scribes de Mésopotamie traçaient des signes en forme de clous sur des tablettes d'argile humide, avec un roseau taillé. Cette écriture servait d'abord à tenir les comptes des temples et des rois."],
+  [/Vercingétorix est vaincu à Alésia/, "Vercingétorix avait réuni les peuples gaulois contre Jules César. Assiégé dans Alésia, affamé, il s'est rendu : la Gaule est alors devenue romaine."],
+  [/siège d'Alésia/, "Vercingétorix s'était enfermé dans Alésia avec son armée, et César a entouré la ville de remparts pour l'affamer. Vaincu, Vercingétorix s'est rendu, et la Gaule est devenue romaine."],
+  [/Auguste devient le premier empereur romain/, "Après des années de guerres entre généraux romains, Octave, le fils adoptif de Jules César, a pris le nom d'Auguste. Il a gouverné seul un immense empire autour de la Méditerranée."],
+  [/Hugues Capet est élu roi/, "Les grands seigneurs l'ont choisi comme roi, après la mort du dernier roi carolingien. Ses descendants, les Capétiens, ont régné sur la France pendant plus de huit cents ans."],
+  [/Bouvines/, "Philippe Auguste a battu l'empereur germanique et ses alliés, dont le roi d'Angleterre Jean sans Terre. Cette victoire a renforcé le pouvoir du roi de France."],
+  [/Jeanne d'Arc délivre Orléans/, "Pendant la guerre de Cent Ans, les Anglais assiégeaient Orléans. Jeanne d'Arc, une jeune paysanne, a redonné courage à l'armée du roi Charles VII, et la ville a été libérée."],
+  [/Colomb arrive en Amérique/, "Christophe Colomb voulait atteindre l'Asie en traversant l'océan Atlantique vers l'ouest. Il a abordé une île des Antilles, sans savoir qu'il venait d'arriver sur un continent inconnu des Européens."],
+  [/la Révolution française commence/, "Le 14 juillet, le peuple de Paris a pris la Bastille, une prison qui symbolisait le pouvoir absolu du roi. Quelques semaines plus tard, la Déclaration des droits de l'homme et du citoyen proclamait que les hommes naissent libres et égaux en droits."],
+  [/^la Révolution française$/, "En 1789, les Français ont mis fin à la monarchie absolue et aux privilèges de la noblesse et du clergé. La Déclaration des droits de l'homme et du citoyen proclame que les hommes naissent libres et égaux en droits."],
+  [/premiers hommes marchent sur la Lune/, "Les astronautes américains Neil Armstrong et Buzz Aldrin sont descendus sur la Lune lors de la mission Apollo 11. Des millions de personnes ont regardé l'événement à la télévision."],
+  [/abbaye de Cluny/, "Des moines bénédictins ont fondé cette abbaye en Bourgogne. Elle est devenue l'une des plus puissantes d'Europe, avec la plus grande église de la chrétienté de l'époque."],
+  [/construction de Notre-Dame de Paris/, "Sa construction a duré presque deux cents ans. C'est une cathédrale gothique, avec de hautes voûtes, de grands vitraux et des arcs-boutants à l'extérieur."],
+  [/François Ier devient roi/, "François Ier a aimé les arts de la Renaissance italienne : il a fait construire le château de Chambord et invité Léonard de Vinci en France. Il a aussi imposé le français dans les actes officiels."],
+  [/Léonard de Vinci s'installe en France/, "Le roi François Ier l'a invité près d'Amboise, au château du Clos-Lucé. Il y a apporté plusieurs tableaux, dont la Joconde, qui est restée en France."],
+  [/Magellan/, "L'expédition, partie d'Espagne, a fait pour la première fois le tour de la Terre en bateau. Magellan est mort en route, et seuls dix-huit marins sur environ deux cent quarante sont revenus."],
+  [/édit de Nantes/, "Le roi Henri IV a mis fin aux guerres de religion. Les protestants ont obtenu le droit de pratiquer leur religion dans certains lieux."],
+  [/Louis XIV devient roi/, "Louis XIV avait seulement quatre ans à la mort de son père, et sa mère a d'abord gouverné à sa place. Son règne a duré soixante-douze ans, le plus long de l'histoire de France."],
+  [/Code noir/, "Ce texte, préparé sous Louis XIV, fixait les règles de l'esclavage dans les colonies françaises. Il considérait les esclaves comme des biens que l'on pouvait vendre."],
+  [/prise de la Bastille/, "La Bastille était une prison qui représentait le pouvoir absolu du roi. Le 14 juillet est devenu la fête nationale de la France."],
+  [/proclamation de la (Ire )?République/, "La monarchie a été abolie, et la France est devenue une république pour la première fois. Le roi Louis XVI a été jugé, puis guillotiné quelques mois plus tard."],
+  [/première abolition de l'esclavage/, "La Convention a aboli l'esclavage dans toutes les colonies françaises. Mais Napoléon l'a rétabli quelques années plus tard, en 1802."],
+  [/sacre de Napoléon/, "Napoléon s'est fait sacrer empereur à Notre-Dame de Paris, en présence du pape. Il s'est posé lui-même la couronne sur la tête."],
+  [/Napoléon devient empereur/, "Napoléon a été sacré à Notre-Dame de Paris, en présence du pape, et il s'est couronné lui-même. Il a ensuite conquis une grande partie de l'Europe."],
+  [/suffrage universel masculin et l'abolition/, "Grâce à cette révolution, tous les hommes de plus de vingt et un ans ont pu voter. Victor Schœlcher a fait abolir définitivement l'esclavage dans les colonies."],
+  [/lois de Jules Ferry/, "Jules Ferry a rendu l'école primaire gratuite, laïque et obligatoire pour tous les enfants. Tous les enfants de France ont ainsi pu apprendre à lire, écrire et compter."],
+  [/vaccin de Pasteur/, "Louis Pasteur a sauvé un jeune garçon mordu par un chien enragé, Joseph Meister. Depuis, la vaccination a permis de lutter contre de nombreuses maladies."],
+  [/séparation des Églises et de l'État/, "Depuis cette loi, l'État ne paie plus les prêtres, les pasteurs et les rabbins, et ne favorise aucune religion. Chacun est libre de croire ou de ne pas croire : c'est la laïcité."],
+  [/^l'armistice/, "Le 11 novembre, à onze heures, les combats de la Première Guerre mondiale se sont arrêtés. L'armistice a été signé dans un wagon, dans la forêt de Compiègne."],
+  [/appel du (général de Gaulle|18 juin)/, "Depuis Londres, à la radio, le général de Gaulle a appelé les Français à continuer le combat contre l'Allemagne nazie. C'est le début de la France libre."],
+  [/rafle du Vél d'Hiv/, "La police française a arrêté plus de treize mille Juifs à Paris, dont plus de quatre mille enfants, sur ordre des nazis. Ils ont été enfermés au Vélodrome d'Hiver, puis déportés vers les camps de la mort."],
+  [/débarquement en Normandie/, "Des milliers de soldats américains, britanniques et canadiens ont débarqué sur les plages de Normandie. C'est le début de la libération de la France."],
+  [/fin de la guerre en Europe/, "Le 8 mai, l'Allemagne nazie a capitulé. En Asie, la guerre ne s'est terminée qu'en septembre, après la capitulation du Japon."],
+  [/capitulation de l'Allemagne/, "Le 8 mai, l'Allemagne nazie a capitulé et la guerre s'est terminée en Europe. En Asie, elle a duré jusqu'en septembre."],
+  [/traité de Rome/, "Six pays, dont la France et l'Allemagne, ont créé la Communauté économique européenne. Après deux guerres mondiales, ils voulaient construire la paix en Europe."],
+  [/naissance de la Ve République/, "Le général de Gaulle a fait adopter une nouvelle Constitution, qui donne beaucoup de pouvoir au président de la République. C'est toujours notre République aujourd'hui."],
+  [/pièces et billets en euros/, "L'euro a remplacé le franc et les monnaies de nombreux pays européens. Aujourd'hui, une vingtaine de pays utilisent la même monnaie."],
+  [/maîtrise du feu/, "Le feu a permis aux premiers humains de se chauffer, de s'éclairer, de cuire leurs aliments et d'éloigner les bêtes sauvages. C'est l'une des plus grandes découvertes de la Préhistoire."],
+  [/Homo sapiens/, "Ces fossiles ont été retrouvés au Maroc, sur le site de Djebel Irhoud. Homo sapiens est notre espèce : il a ensuite peuplé toute la Terre."],
+  [/apparition de la roue/, "La roue est apparue en Mésopotamie et autour de la mer Noire. Elle a d'abord servi aux potiers, puis aux chariots."],
+  [/règne de Ramsès II/, "Ramsès II est l'un des plus grands pharaons d'Égypte : il a régné pendant soixante-six ans. Il a fait construire de nombreux temples, comme celui d'Abou Simbel."],
+  [/poèmes d'Homère/, "L'Iliade raconte la guerre de Troie, et l'Odyssée le long retour d'Ulysse. Ces poèmes étaient d'abord récités de mémoire, avant d'être écrits."],
+  [/fondation de Massalia/, "Des marins grecs venus de Phocée ont fondé cette cité au bord de la Méditerranée. Massalia est devenue Marseille, la plus ancienne ville de France."],
+  [/Périclès/, "Sous Périclès, Athènes est une démocratie : les citoyens votent les lois à l'assemblée. Il a aussi fait reconstruire les temples de l'Acropole, comme le Parthénon."],
+  [/conquêtes d'Alexandre/, "Alexandre, roi de Macédoine, a conquis un immense empire, de la Grèce jusqu'à l'Inde. Il a fondé de nombreuses villes, dont Alexandrie, en Égypte."],
+  [/Hégire/, "Le prophète Mahomet a quitté La Mecque pour Médine. Cette date marque le début du calendrier musulman."],
+  [/couronnement de Charlemagne/, "Le jour de Noël de l'an huit cent, le pape a couronné Charlemagne empereur, à Rome. Charlemagne régnait sur un immense empire en Europe de l'Ouest."],
+  [/première croisade/, "Le pape Urbain II a appelé les chrétiens à partir prendre Jérusalem. Des milliers de chevaliers et de pèlerins sont partis vers l'Orient."],
+  [/prise de Bagdad/, "Les Mongols ont détruit Bagdad, la capitale du califat abbasside, l'une des plus grandes villes du monde à l'époque. Sa grande bibliothèque a été détruite."],
+  [/prise de Constantinople/, "Les Turcs ottomans, menés par le sultan Mehmed II, ont pris la capitale de l'Empire byzantin. C'est la fin de l'Empire romain d'Orient, et la ville est devenue Istanbul."],
+  [/Luther/, "Le moine allemand Martin Luther a critiqué l'Église catholique, notamment la vente des indulgences. Ses idées ont donné naissance au protestantisme."],
+  [/Saint-Barthélemy/, "Des milliers de protestants ont été massacrés à Paris, puis dans d'autres villes. C'est l'épisode le plus terrible des guerres de religion."],
+  [/Louis XIV gouverne seul/, "À la mort du cardinal Mazarin, Louis XIV a décidé de gouverner sans Premier ministre. C'est le début de la monarchie absolue."],
+  [/premier volume de l'Encyclopédie/, "Diderot et d'Alembert voulaient rassembler toutes les connaissances de leur temps. L'Encyclopédie a diffusé les idées des Lumières."],
+  [/indépendance des États-Unis/, "Les treize colonies anglaises d'Amérique ont proclamé leur indépendance. Elles sont devenues les États-Unis d'Amérique."],
+  [/coup d'État de Bonaparte/, "Le général Bonaparte a pris le pouvoir par la force. Il est devenu Premier consul, avant de se faire sacrer empereur."],
+  [/Waterloo/, "Napoléon a été battu par les Anglais et les Prussiens, en Belgique. Il a été exilé sur l'île de Sainte-Hélène, où il est mort."],
+  [/Trois Glorieuses/, "Pendant trois jours de juillet, les Parisiens se sont révoltés contre le roi Charles X. Il a été remplacé par Louis-Philippe."],
+  [/IIIe République/, "Après la défaite contre la Prusse, la République a été proclamée le 4 septembre. La Troisième République a duré soixante-dix ans."],
+  [/Commune de Paris/, "Les Parisiens ont refusé la défaite et ont formé leur propre gouvernement. La Commune a été écrasée au bout de deux mois, pendant la Semaine sanglante."],
+  [/conférence de Berlin/, "Les puissances européennes se sont réunies pour se partager l'Afrique. Presque tout le continent est devenu colonie européenne."],
+  [/J'accuse/, "Dans ce texte publié dans un journal, l'écrivain Émile Zola défend le capitaine Dreyfus, accusé à tort de trahison. L'affaire a divisé la France."],
+  [/loi de séparation des Églises et de l'État/, "Depuis cette loi, l'État ne paie plus les prêtres, les pasteurs et les rabbins, et ne favorise aucune religion. Chacun est libre de croire ou de ne pas croire : c'est la laïcité."],
+  [/début de la Première Guerre mondiale/, "Après l'assassinat de l'archiduc d'Autriche à Sarajevo, les alliances entre pays ont entraîné toute l'Europe dans la guerre. Elle a duré quatre ans et fait des millions de morts."],
+  [/bataille de Verdun/, "Elle a duré dix mois et fait plus de trois cent mille morts, français et allemands. C'est le symbole de l'horreur de la guerre des tranchées."],
+  [/révolution bolchevique/, "Lénine et les bolcheviks ont pris le pouvoir en Russie. Ils ont fondé un régime communiste, qui a donné naissance à l'URSS."],
+  [/krach de Wall Street/, "La bourse de New York s'est effondrée. Cette crise a provoqué le chômage et la pauvreté dans le monde entier."],
+  [/Hitler devient chancelier/, "Hitler, chef du parti nazi, a pris la tête du gouvernement allemand. Il a vite installé une dictature et persécuté les Juifs."],
+  [/Front populaire/, "Le gouvernement de Léon Blum a donné aux ouvriers les premiers congés payés et la semaine de quarante heures. Beaucoup ont découvert la mer pour la première fois."],
+  [/début de la Seconde Guerre mondiale/, "L'Allemagne nazie a envahi la Pologne. La France et le Royaume-Uni lui ont alors déclaré la guerre."],
+  [/indépendance de l'Inde/, "L'Inde a obtenu son indépendance après une longue lutte menée par Gandhi, sans violence. Le pays a été partagé en deux : l'Inde et le Pakistan."],
+  [/construction du mur de Berlin/, "Le mur a coupé Berlin en deux pour empêcher les Allemands de l'Est de fuir vers l'Ouest. C'est le symbole de la guerre froide."],
+  [/indépendance de l'Algérie/, "Après huit ans de guerre, l'Algérie, colonie française depuis plus de cent ans, est devenue indépendante. Des centaines de milliers de Français d'Algérie sont venus en France."],
+  [/François Mitterrand/, "François Mitterrand est le premier président de gauche de la Cinquième République. Il a fait abolir la peine de mort."],
+  [/chute du mur de Berlin/, "Les Berlinois de l'Est ont franchi le mur, puis l'ont démoli. Un an plus tard, l'Allemagne était réunifiée."],
+  [/disparition de l'URSS/, "L'Union soviétique s'est divisée en quinze pays indépendants, dont la Russie. C'est la fin de la guerre froide."],
+  [/traité de Maastricht/, "Ce traité a créé l'Union européenne et préparé la monnaie commune, l'euro. Il a aussi créé la citoyenneté européenne."],
+  [/attentats du 11 septembre/, "Des terroristes ont détourné des avions et les ont lancés contre les tours du World Trade Center, à New York. Près de trois mille personnes sont mortes."],
+];
+/* 22 déc. 2026 : dans les quiz, l'énoncé commence par « Question de cours » : on l'enlève avant de chercher l'événement */
+const ETIQ_EV = /^\s*(Question de cours|Question de culture|Question sur le bilan|Question sur le diaporama|Question)\s+/i;
+function evenementQ(q) {
+  const ev = evenementDe(q.rep || q.bonne || '');
+  if (ev) return ev;
+  const t = String(q.enonce || '').replace(/<[^>]+>/g, ' ').replace(ETIQ_EV, '');
+  return /^\s*(De quand date|Quand est-ce)/i.test(t) ? evenementDe(t) : null;
+}
+function plusEvenement(q) {
+  try {
+    const ev = evenementQ(q);
+    let plus = ev && ev.plus;
+    if (!plus) {
+      const rep = String(q.rep || q.bonne || '').replace(/<[^>]+>/g, ' ').trim(), en = String(q.enonce || '').replace(/<[^>]+>/g, ' ').replace(ETIQ_EV, '');
+      const lib = /^\s*(De quand dat|Quand est-ce)/i.test(en) ? en.replace(/^\s*(De quand dat(e|ent)|Quand est-ce qu[e']\s?)\s*/i, '').replace(/\s*\?\s*$/, '') : rep;
+      const e = EXPLIC_EVENEMENTS.find(([re]) => re.test(lib));
+      plus = e ? e[1] : '';
+    }
+    if (!plus) return '';
+    const deja = String(q.explication || '').replace(/<[^>]+>/g, '');
+    return deja.includes(plus.replace(/<[^>]+>/g, '').slice(0, 40)) ? '' : plus;
+  } catch (e) { return ''; }
 }
 /* l'image qui accompagne l'événement (la tablette pour l'écriture), posée à côté de la carte */
 function imageEvenement(q) {
   try {
-    const ev = evenementDe(q.rep || q.bonne || '');
+    const ev = evenementQ(q);
     if (!ev || !ev.doc || !window.MNEMO_CORRECTIONS || typeof window.MNEMO_CORRECTIONS.figureDoc !== 'function') return '';
     if (typeof window.MNEMO_IMAGE_ATELIER === 'function' && window.MNEMO_IMAGE_ATELIER(q.enonce || '')) return '';
     return window.MNEMO_CORRECTIONS.figureDoc(ev.doc);
@@ -2979,9 +3234,10 @@ function carteAuto(q) {
     if (q.carteLieu && /hg-carte/.test(q.carteLieu)) return '';          /* une carte posée à la main */
     if (q.figure && /hg-carte(?!-lieu)/.test(q.figure)) return '';      /* la question est déjà une carte */
     const rep = q.rep || q.bonne || '';
-    const ev = evenementDe(rep);
+    const ev = evenementQ(q);
     let carte = '';
     if (ev && ev.ids.length) carte = figLieux(ev.ids);
+    else if (ev && ev.doc) carte = '';   /* l'image de l'événement est déjà une carte (les grandes invasions) */
     /* une question de frise compare plusieurs événements : seuls les lieux de la bonne réponse comptent */
     else if (q.carteLieu && /hg-frise/.test(q.carteLieu)) { const ids = lieuxCites(rep, rep); carte = ids.length ? figLieux(ids) : ''; }
     else { const ids = lieuxCites(`${q.enonce || ''} ${rep} ${q.explication || ''}`, rep); carte = ids.length ? figLieux(ids) : ''; }
