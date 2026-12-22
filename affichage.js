@@ -98,9 +98,13 @@
     z.innerHTML = `<div class="mf-carte"><div class="mf-tete"><span>📚 Lire et voir · ${echappe(F.niveau)}</span><button type="button" class="mf-x" aria-label="Fermer" title="Fermer">✕</button></div>
       <h2 class="mf-prob">${echappe(F.problematique)}</h2>
       <p class="mf-intro">Des livres et des films pour réfléchir à cette question. Les œuvres marquées ★ sont des incontournables : écoute leur présentation.</p>
-      <div class="mf-refs">${F.refs.map((r, i) => `<div class="mf-ref"><img src="${echappe(r.img.replace('width=1280', 'width=500'))}" alt="" loading="lazy" /><div class="mf-ref-corps">
+      <div class="mf-refs">${F.refs.map((r, i) => (typeof window.MNEMO_JAQUETTE === 'function'
+        /* v15 (22 déc. 2026, demande de Stéphane) : la jaquette du livre ou l'affiche du film, « édition Mneméducation »
+           (image libre, titre, auteur, résumé), à la place d'une simple image : voir jaquettes.js */
+        ? `<div class="mf-ref mf-jaq">${window.MNEMO_JAQUETTE({ type: r.type, titre: r.titre, auteur: r.auteur, annee: r.annee, img: r.img, leg: r.leg, resume: r.recit || r.resume })}<button type="button" class="mf-ecoute" data-i="${i}">▶ Écouter la présentation</button></div>`
+        : `<div class="mf-ref"><img src="${echappe(r.img.replace('width=1280', 'width=500'))}" alt="" loading="lazy" /><div class="mf-ref-corps">
         <div class="mf-ref-titre">★ <em>${echappe(r.titre)}</em></div><div class="mf-ref-qui">${echappe(r.type)} · ${echappe(r.auteur)} · ${echappe(r.annee)}</div>
-        <p>${echappe(r.resume)}</p><button type="button" class="mf-ecoute" data-i="${i}">▶ Écouter la présentation</button><div class="mf-leg">${echappe(r.leg)}</div></div></div>`).join('')}</div>
+        <p>${echappe(r.resume)}</p><button type="button" class="mf-ecoute" data-i="${i}">▶ Écouter la présentation</button><div class="mf-leg">${echappe(r.leg)}</div></div></div>`)).join('')}</div>
       <table class="mf-liste"><thead><tr><th>Type</th><th>Titre</th><th>Auteur ou réalisateur</th><th>Année</th>${niv ? '<th>Âge</th>' : ''}</tr></thead><tbody>
       ${F.oeuvres.map((o) => `<tr${o.ref ? ' class="mf-etoile"' : ''}><td>${echappe(o.type)}${o.ref ? ' ★' : ''}</td><td><em>${echappe(o.titre)}</em></td><td>${echappe(o.auteur)}</td><td>${echappe(o.annee)}</td>${niv ? `<td>${echappe(({ 'J 3e': 'dès la 3e', 'J 4e': 'dès la 4e', '2e': 'lycée, bons lecteurs' })[o.niveau] || o.niveau)}</td>` : ''}</tr>`).join('')}
       </tbody></table></div>`;
@@ -281,6 +285,8 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
 .mf-prob { font-family:Georgia,serif; font-size:1.45rem; line-height:1.25; margin:16px 18px 6px; color:#1f4e8c; }
 .mf-intro { margin:0 18px 12px; font-size:.95rem; color:#38475a; }
 .mf-refs { display:flex; flex-direction:column; gap:12px; margin:0 18px 14px; }
+.mf-ref.mf-jaq { flex-direction:column; align-items:center; background:#f4f1ea; border-left-width:1px; }
+.mf-ref.mf-jaq .mf-ecoute { margin:4px auto 6px; }
 .mf-ref { display:flex; gap:14px; background:#fff; border:1px solid #c9d8ee; border-left:5px solid #1f4e8c; border-radius:8px; padding:10px; }
 .mf-ref img { width:190px; height:140px; object-fit:cover; border-radius:6px; flex:0 0 auto; background:#dde6f3; }
 .mf-ref-titre { font-family:Georgia,serif; font-size:1.15rem; color:#1f4e8c; }

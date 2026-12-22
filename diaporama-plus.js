@@ -12,6 +12,7 @@
                                               principale, soit à côté d'elle (juxtaposition : cadre X Y L, principale X Y T),
                                               soit à sa place (inclusion), avec son fondu ; « detail » et « zone » = un détail agrandi.
    Les textes sans ces balises se jouent exactement comme avant.
+   v2 (22 déc. 2026) : vrai fondu enchaîné (image chargée d'avance, puis les deux images se croisent).
    ====================================================================================== */
 (function () {
   'use strict';
@@ -113,6 +114,12 @@
       [leg, cr].forEach((e) => { e.style.opacity = '1'; });
     }, F.solo ? DIAPO_VOLETS_MS : 800);
   }
+  /* attendre qu'une image soit chargée (au plus 2,5 s) avant de la faire apparaître : sinon elle surgit d'un coup */
+  function prete(el, suite) {
+    if (el.complete && el.naturalWidth) { suite(); return; }
+    let fait = false; const go = () => { if (fait) return; fait = true; suite(); };
+    el.addEventListener('load', go, { once: true }); el.addEventListener('error', go, { once: true }); minu(go, 2500);
+  }
   function principale(img) {
     const film = $('diapo-film'), box = $('diapo-images');
     let el = imgsDe(box).find((e) => e.dataset.src === img.src);
@@ -136,11 +143,20 @@
       autres.forEach((e) => { e.style.transition = `opacity ${demi}ms ease`; e.classList.remove('on'); });
       el.style.transition = `opacity ${demi}ms ease, transform 1.2s ease`;
       const src = img.src; legende(img);
-      minu(() => { if (F.imgCourante === src) el.classList.add('on'); }, demi);
+      minu(() => prete(el, () => { if (F.imgCourante === src) { box.insertBefore(el, box.querySelector('.diapo-incrust')); void el.offsetWidth; el.classList.add('on'); } }), demi);
     } else {
-      const ms = fx.ms || 1600;
-      [el, ...autres].forEach((e) => { e.style.transition = `opacity ${ms}ms ease, transform 1.2s ease`; });
-      autres.forEach((e) => e.classList.remove('on')); el.classList.add('on'); legende(img);
+      /* v2 (22 déc. 2026, Stéphane : « l'image suivante apparaît directement, sans fondu, sur la précédente ») :
+         un vrai fondu enchaîné. La nouvelle image passe au-dessus des autres, on attend qu'elle soit chargée, le
+         navigateur enregistre son état de départ (invisible), puis les deux images se croisent en même temps. */
+      const ms = fx.ms || 1600, src = img.src;
+      const croise = () => {
+        if (F.imgCourante !== src) return;
+        box.insertBefore(el, box.querySelector('.diapo-incrust'));
+        [el, ...autres].forEach((e) => { e.style.transition = `opacity ${ms}ms ease, transform 1.2s ease`; });
+        void el.offsetWidth;
+        autres.forEach((e) => e.classList.remove('on')); el.classList.add('on');
+      };
+      prete(el, croise); legende(img);
     }
     F.imgCourante = img.src;
     return el;
@@ -208,6 +224,8 @@
     F.ovCourant = null;
     lance(sav, opts);
     const lg = $('diapo-legende'); if (lg) lg.dataset.leg = '';
+    /* les images du film sont chargées d'avance, pour que chaque fondu parte d'une image prête */
+    (F.morceaux || []).forEach((m) => { [m.img && m.img.src, m.ov && m.ov.url].forEach((u) => { if (u) { const i = new Image(); i.src = u; } }); });
     const M = (F.morceaux && F.morceaux.meta) || {};
     if (M.titre) {
       if (M.titre.t) $('diapo-rideau-titre').textContent = M.titre.t;
