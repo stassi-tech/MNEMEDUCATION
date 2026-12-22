@@ -712,22 +712,52 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
     return '';
   }
   const PAS_NOM = new Set(['et', 'ou', 'où', 'à', 'a', 'au', 'aux', 'en', 'est', 'il', 'ils', 'elle', 'elles', 'on', 'avec', 'avant', 'après', 'environ', 'entre', 'ainsi', 'ici', 'alors', 'aussi', 'encore', 'un', 'une', 'y', 'inclus', 'ont', 'était', 'étaient', 'avait', 'avaient', 'auprès', 'au-dessus', 'au-delà', 'ensuite', 'enfin', 'exactement', 'on', 'or', 'est-ce', 'apparaît', 'à', 'image', 'images']);
+  function enLettres(n) {
+    const U = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize', 'dix-sept', 'dix-huit', 'dix-neuf'];
+    const D = ['', '', 'vingt', 'trente', 'quarante', 'cinquante', 'soixante'];
+    const moins100 = (x) => {
+      if (x < 20) return U[x];
+      const d = Math.floor(x / 10), u = x % 10;
+      if (d === 7 || d === 9) { const b = d === 7 ? 'soixante' : 'quatre-vingt'; return b + (x % 20 === 11 && d === 7 ? '-et-onze' : '-' + U[x - (d === 7 ? 60 : 80)]); }
+      if (d === 8) return u ? 'quatre-vingt-' + U[u] : 'quatre-vingts';
+      return D[d] + (u === 0 ? '' : u === 1 ? '-et-un' : '-' + U[u]);
+    };
+    const moins1000 = (x) => {
+      const c = Math.floor(x / 100), r = x % 100;
+      const tc = c === 0 ? '' : c === 1 ? 'cent' : U[c] + (r ? ' cent' : ' cents');
+      return [tc, r ? moins100(r) : ''].filter(Boolean).join(' ') || 'zéro';
+    };
+    if (n < 1000) return moins1000(n);
+    const m = Math.floor(n / 1000), r = n % 1000;
+    return (m === 1 ? 'mille' : moins1000(m).replace(/cents$/, 'cent') + ' mille') + (r ? ' ' + moins1000(r) : '');
+  }
   function prePrononciation(t) {
     let out = String(t || '');
     /* unités : « 250 m » → « 250 mètres » (le singulier pour 0, 1 et les nombres à virgule plus petits que 2) */
     out = out.replace(reUnite, (m, nb, u) => { const v = Number(nb.replace(/[\s\u00a0\u202f]/g, '').replace(',', '.')); const L = UNITES[u]; return `${nb} ${v < 2 ? L[0] : L[1]}`; });
     /* « six sur dix », « un sur six » : en fin de groupe, dix et six se disent « disse », « sisse » */
     out = out.replace(/(?<![\p{L}])(sur|parmi)\s+(dix|six|10|6)(?![\p{L}\p{N},.])/giu, (m, p, n) => `${p} ${/^(dix|10)$/i.test(n) ? 'disse' : 'sisse'}`);
-    /* liaison après un nombre de moins de mille (les années ne sont pas touchées), ou devant « ans », « euros », « habitants »… */
-    out = out.replace(/(?<![\p{L}\p{N},.\u00a0\u202f])(\d{1,3}(?:[\u00a0\u202f ]\d{3})*)[ \u00a0](?=([aeiouyéèêâîôûœh][\p{L}'’-]*))/giu, (m, nb, mot) => {
-      const n = Number(nb.replace(/[\s\u00a0\u202f]/g, ''));
-      if (!Number.isFinite(n)) return m;
+    /* 22 déc. 2026 (Stéphane : « deux ans » lu sans liaison) : LA LIAISON APRÈS UN NOMBRE, en lettres ou en chiffres.
+       Le nombre est écrit en lettres et sa dernière syllabe est collée au mot qui suit, avec la consonne de liaison :
+       « deux ans » → « deuzan », « 3 enfants » → « troizenfants », « 32 ans » → « trente-deuzan », « cinq ans » → « sinkan ».
+       Les années (1789 ans n'existe pas : un nombre à 4 chiffres sans espace) ne sont pas touchées. */
+    out = out.replace(/(?<![\p{L}\p{N},.\u00a0\u202f'’-])((?:\d{1,3}(?:[\u00a0\u202f ]\d{3})+|\d{1,3})|(?:[\p{L}]+-)*(?:un|deux|trois|cinq|six|sept|huit|neuf|dix|vingt|cent|cents))[ \u00a0]((?:h?)[aeiouyéèêâîôûœ][\p{L}'’-]*)/giu, (m, nb, mot) => {
       const w = mot.toLowerCase();
       if (PAS_NOM.has(w)) return m;
-      if (/^h/i.test(w) && !/^(heure|heures|habitant|habitants|homme|hommes|hectare|hectares|hôpital|hôpitaux|hiver|hivers|hélice|hélices)$/i.test(w)) return m;   /* h aspiré : pas de liaison */
-      if (n >= 1000 && !/^(ans|années|euros|habitants|hommes|heures|élèves|enfants|hectares)$/i.test(w)) return m;
-      const c = liaison(n);
-      return c ? `${nb} ${c}` : m;
+      if (/^h/i.test(w) && !/^(heure|heures|habitant|habitants|homme|hommes|hectare|hectares|hôpital|hôpitaux|hiver|hivers|hélice|hélices|herbe|herbes|histoire|histoires|horloge|horloges)$/i.test(w)) return m;   /* h aspiré : pas de liaison */
+      let lettres = nb;
+      if (/\d/.test(nb)) {
+        const n = Number(nb.replace(/[\s\u00a0\u202f]/g, ''));
+        if (!Number.isFinite(n) || n > 999999) return m;
+        if (n >= 1000 && !/^(ans|années|euros|habitants|hommes|heures|élèves|enfants|hectares|espèces|habitants|exemplaires|ouvriers|esclaves|îles|étoiles|avions|arbres)$/i.test(w)) return m;
+        lettres = enLettres(n);
+      } else if (/^(un|vingt|cent|neuf)$/i.test(nb) === false && !/^(deux|trois|cinq|six|sept|huit|dix|cents)$/i.test(nb.split('-').pop())) return m;
+      const parts = lettres.split(/([ -])/); const der = parts.pop().toLowerCase();
+      const COLLE = { deux: 'deuz', trois: 'troiz', cinq: 'sink', six: 'siz', sept: 'sèt', huit: 'huit', dix: 'diz', vingt: 'vint', cent: 'sent', cents: 'senz', vingts: 'vinz', un: (/\d/.test(nb) ? 'unn' : null), neuf: (/^(ans|heures|hommes)$/.test(w) ? 'neuv' : 'neuf') };
+      const c = COLLE[der];
+      if (!c) return m;
+      const mot2 = (w === 'ans' ? 'an' : mot.replace(/^h/i, ''));
+      return parts.join('') + c + mot2;
     });
     return out;
   }
