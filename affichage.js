@@ -712,7 +712,14 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
   }
   const fp = ev('fixPronunciation');
   if (typeof fp === 'function' && !fp.__pre) {
-    const fp2 = function (texte, voix) { let t = texte; try { t = prePrononciation(texte); } catch (e) {} return fp.call(this, t, voix); };
+    const fp2 = function (texte, voix) {
+      let t = texte; try { t = prePrononciation(texte); } catch (e) {}
+      let r = fp.call(this, t, voix);
+      /* v13 (22 déc. 2026) : « di zans » (10 ans) était lu « di zens » : on colle la liaison au mot, et « ans » s'écrit « an »
+         pour que la voix ne fasse pas sonner le s : « dizan », « sizan », « dizenfants ». */
+      try { r = String(r).replace(/(?<![\p{L}])(di|si) ?z\s?(ans)(?![\p{L}])/giu, '$1zan').replace(/(?<![\p{L}])(di|si) ?z\s?h?(\p{L}+)/giu, '$1z$2'); } catch (e) {}
+      return r;
+    };
     fp2.__pre = true;
     remplace('fixPronunciation', fp2);
   }
