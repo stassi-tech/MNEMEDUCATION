@@ -1,5 +1,5 @@
 /* ============================================================
-   MNEMEDUCATION — corrections.js (v9, 22 déc. 2026 ; v9 : le numéro de chaque question (numeros.json) ; v8 : les changements de l'atelier des diaporamas (diaporamas.json) ; v7 : un énoncé corrigé dans l'atelier s'affiche tel quel, les images de l'atelier retrouvées aussi quand la question est reformulée, plus jamais deux fois la même image, images côte à côte sur ordinateur ; v6 : dans les quiz, les images vues dans les exercices ou les diaporamas ; v5 : la légende d'une image peut n'apparaître que dans la correction ; v4 : image dans la question OU dans la correction, lien Commons caché jusqu'à la réponse)
+   MNEMEDUCATION — corrections.js (v10, 22 déc. 2026 ; v10 : la phrase-réponse en tête de chaque correction (phrases.json) ; v9 : le numéro de chaque question (numeros.json) ; v8 : les changements de l'atelier des diaporamas (diaporamas.json) ; v7 : un énoncé corrigé dans l'atelier s'affiche tel quel, les images de l'atelier retrouvées aussi quand la question est reformulée, plus jamais deux fois la même image, images côte à côte sur ordinateur ; v6 : dans les quiz, les images vues dans les exercices ou les diaporamas ; v5 : la légende d'une image peut n'apparaître que dans la correction ; v4 : image dans la question OU dans la correction, lien Commons caché jusqu'à la réponse)
    Un seul fichier pour toutes les applications (MNEMOGRAM, MNEMORTHO, MNEMOTEXTES, MNEMOMATHS, MNEMOSCIENCES,
    MNEMOHISTOGEO). Il est chargé par chaque application juste après son programme (app.js).
 
@@ -369,6 +369,31 @@
     return n;
   }
 
+  /* v10 (22 déc. 2026, demande de Stéphane) : LA PHRASE-RÉPONSE. « On reproche aux élèves de répondre par un morceau de
+     phrase » : chaque correction commence donc par une vraie phrase qui reprend la question (« Vercingétorix a combattu
+     contre <strong>Jules César</strong>. »), puis vient l'explication. Les phrases sont dans phrases.json, à côté de
+     l'application : { clé de la question : { p: la phrase, e: '-' si l'ancienne explication ne fait que la répéter } }.
+     Une explication réécrite par Stéphane dans l'atelier passe avant : on n'y touche pas. */
+  async function appliquePhrases(C) {
+    let P = null;
+    try { const r = await fetch('phrases.json', { cache: 'no-cache' }); if (r.ok) P = await r.json(); } catch (e) {}
+    if (!P || !Object.keys(P).length) return;
+    const modifs = (C && C.modifs) || {};
+    const src = await sourcesDuProgramme();
+    const noms = [...new Set([...src.matchAll(/^(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=/gm)].map((m) => m[1]))];
+    const faits = new WeakSet(); let n = 0;
+    parcours(noms, (x, chemin, parent, ctx) => {
+      if (chemin.length < 2 || faits.has(x) || forme(x) !== 'objet') return;
+      const c = cleDe(x, ctx), ph = P[c];
+      if (!ph || !ph.p || (modifs[c] && 'e' in modifs[c])) return;
+      if (typeof x.e === 'string' && x.e.includes('mnemo-phrase')) return;
+      faits.add(x);
+      x.e = `<span class="mnemo-phrase">${ph.p}</span>${ph.e === '-' || !x.e ? '' : ` ${x.e}`}`;
+      n += 1;
+    });
+    if (n) console.info(`MNEMEDUCATION : ${n} phrase(s)-réponse(s).`);
+  }
+
   /* --- Pour l'atelier : la liste de toutes les questions de l'application --- */
   async function sourcesDuProgramme() {
     const ici = location.origin;
@@ -434,7 +459,7 @@
     };
   }
 
-  window.MNEMO_CORRECTIONS = { inventaire, applique, figureDoc, urlImage, cle: (x) => CLES.get(x), version: 'v9' };
+  window.MNEMO_CORRECTIONS = { inventaire, applique, figureDoc, urlImage, cle: (x) => CLES.get(x), version: 'v10' };
   surveilleImagesLocales();
   if (ATELIER) return;
   brancheImages();
@@ -443,8 +468,9 @@
   fetch('images-quiz.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : [])).then((L) => { if (Array.isArray(L)) IMAGES_VUES = L; }).catch(() => {});
   fetch('corrections.json', { cache: 'no-store' })
     .then((r) => (r.ok ? r.json() : null))
-    .then((C) => { if (C) { const n = applique(C); if (n) console.info(`MNEMEDUCATION : ${n} correction(s) de l'atelier appliquée(s).`); } })
-    .catch(() => {});
+    .then((C) => { if (C) { const n = applique(C); if (n) console.info(`MNEMEDUCATION : ${n} correction(s) de l'atelier appliquée(s).`); } return C; })
+    .catch(() => null)
+    .then((C) => appliquePhrases(C));
   /* v8 (21 déc. 2026) : L'ATELIER DES DIAPORAMAS (atelier/diaporamas.html). Ses changements (titre, « à retenir », portrait,
      texte et images du film) sont dans diaporamas.json, à côté de l'application ; on les pose sur les diaporamas au
      démarrage. « Voir le film », dans l'atelier, ouvre l'application avec ?essai-diapo=<clé> : on y joue alors le

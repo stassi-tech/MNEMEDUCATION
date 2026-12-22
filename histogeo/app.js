@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v38';
+const APP_VERSION = 'v40';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -133,22 +133,23 @@ const CHARACTERS = {
 };
 
 /* Dessins en SVG : un sorcier et une sorcière gentils, un sorcier et une sorcière grincheux.
-   Sur leurs robes, des symboles scientifiques à la place des étoiles. */
+   Sur leurs robes, des symboles à la place des étoiles (pour Maître Sablier : sabliers, dates, chiffres romains). */
 function characterSvg(id) {
   const peauClaire = '#f6cfa8', peauPale = '#efe2cf';
   const signe = (x, y, t, s, c) => `<text x="${x}" y="${y}" font-family="Georgia,serif" font-weight="700" font-size="${s}" fill="${c}" text-anchor="middle">${t}</text>`;
   const atome = (x, y, r, c) => `<g fill="none" stroke="${c}" stroke-width="2.2"><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.36}"/><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.36}" transform="rotate(60 ${x} ${y})"/><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.36}" transform="rotate(-60 ${x} ${y})"/></g><circle cx="${x}" cy="${y}" r="${r * 0.2}" fill="${c}"/>`;
+  /* 22 déc. 2026 : Maître Sablier (le temps) porte des sabliers et des dates, plus les symboles de chimie de MNEMOSCIENCES */
+  const sablier = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})" fill="none" stroke="${c}" stroke-width="2.4" stroke-linejoin="round"><path d="M-9 -13 H9 M-9 13 H9"/><path d="M-7 -13 Q-7 -3 0 0 Q-7 3 -7 13 M7 -13 Q7 -3 0 0 Q7 3 7 13"/><path d="M-4 9 Q0 4 4 9Z" fill="${c}"/></g>`;
   const eclair = (x, y, s, c) => `<path d="M${x} ${y} l${-6 * s} ${12 * s} h${6 * s} l${-4 * s} ${12 * s} l${12 * s} ${-16 * s} h${-6 * s} l${4 * s} ${-8 * s} Z" fill="${c}"/>`;
   if (id === 'fiole') {
     return `<svg class="character" viewBox="0 0 220 320" xmlns="http://www.w3.org/2000/svg" aria-label="Maître Sablier">
       <path d="M60 165 Q40 240 34 318 H186 Q180 240 160 165 Z" fill="#284b8f"/>
       <path d="M100 168 L110 318 H120 L114 168Z" fill="#1f3b72"/>
-      ${signe(66, 258, 'H₂O', 20, '#f2c94c')}${atome(150, 230, 13, '#f2c94c')}${signe(144, 300, '°C', 20, '#f2c94c')}${signe(78, 306, 'O₂', 18, '#f2c94c')}
+      ${signe(68, 258, 'XIV', 18, '#f2c94c')}${sablier(150, 232, 1, '#f2c94c')}${signe(144, 300, '1789', 17, '#f2c94c')}${signe(76, 306, 'Ⅻ', 20, '#f2c94c')}
       <path d="M150 190 Q178 205 186 180" stroke="#284b8f" stroke-width="20" fill="none" stroke-linecap="round"/>
-      <path d="M194 118 v30 L176 186 Q172 196 182 196 H214 Q224 196 220 186 L202 148 V118 Z" fill="#dff3f7" fill-opacity=".55" stroke="#e9f6f8" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M180 172 Q198 166 216 172 L220 186 Q224 194 214 194 H182 Q172 194 176 186 Z" fill="#5fd35f"/>
-      <rect x="191" y="113" width="14" height="7" rx="2" fill="#b07a46"/>
-      <circle cx="194" cy="182" r="3" fill="#e9f6f8"/><circle cx="204" cy="176" r="2.2" fill="#e9f6f8"/><circle cx="200" cy="104" r="3" fill="#bfeec0" opacity=".8"/><circle cx="206" cy="94" r="2.2" fill="#bfeec0" opacity=".7"/>
+      <g transform="translate(200 150)"><rect x="-18" y="-40" width="36" height="6" rx="2" fill="#b07a46"/><rect x="-18" y="34" width="36" height="6" rx="2" fill="#b07a46"/>
+      <path d="M-13 -34 H13 Q13 -10 2 0 Q13 10 13 34 H-13 Q-13 10 -2 0 Q-13 -10 -13 -34Z" fill="#dff3f7" fill-opacity=".6" stroke="#e9f6f8" stroke-width="2.5"/>
+      <path d="M-9 -24 H9 Q6 -8 0 -1 Q-6 -8 -9 -24Z" fill="#e8c27a"/><path d="M0 2 V22" stroke="#e8c27a" stroke-width="1.5"/><path d="M-11 33 Q0 18 11 33Z" fill="#e8c27a"/></g>
       <circle cx="186" cy="184" r="10" fill="${peauClaire}"/>
       <circle cx="110" cy="128" r="34" fill="${peauClaire}"/>
       <path d="M78 132 Q74 210 110 236 Q146 210 142 132 Q132 160 110 160 Q88 160 78 132Z" fill="#fbfbf7" stroke="#e2e2da" stroke-width="2"/>
@@ -165,7 +166,7 @@ function characterSvg(id) {
       <ellipse cx="110" cy="100" rx="62" ry="12" fill="#1f3b72"/>
       <path d="M68 98 Q90 60 104 20 Q112 2 140 6 Q122 12 120 34 Q132 70 152 98Z" fill="#284b8f"/>
       <path d="M72 92 Q110 82 150 92 L148 99 Q110 89 74 99Z" fill="#f2c94c"/>
-      ${atome(112, 66, 14, '#f2c94c')}
+      ${sablier(112, 66, 1.1, '#f2c94c')}
     </svg>`;
   }
   if (id === 'loupe') {
@@ -910,9 +911,10 @@ function depuisBanque(x, notion) {
   let figure;
   if (x.doc) figure = figDoc(x.doc[0], x.doc[1]);
   else if (x.carte) figure = figCarte(x.carte, x.carteO || {});
-  else if (x.frise) figure = figFrise(x.frise);
   const base = { enonce: x.q, explication: x.e, notion, voix: x.v, figure, court: x.q.replace(/<[^>]+>/g, '').slice(0, 90) };
-  if (x.lieu) base.carteLieu = figLieux(x.lieu);   /* v25 : la carte du lieu cité, montrée avec la correction */
+  if (x.lieu) base.carteLieu = figLieux(x.lieu);
+  /* 22 déc. 2026 : la frise porte la réponse (« l'écriture ») : elle ne se montre qu'avec la correction */
+  else if (x.frise && !x.doc && !x.carte) base.carteLieu = figFrise(x.frise);   /* v25 : la carte du lieu cité, montrée avec la correction */
   return { ...base, choix: shuffle([x.r, ...x.f]).map((v) => ({ v, html: v })), bonne: x.r, rep: x.r };
 }
 /* une partie avec des questions fabriquées (cartes, frise) et des questions de banque, mélangées */
@@ -977,7 +979,7 @@ function questionDate(R) {
 function phraseDate(R, fort = true) {
   const lib = R[1], d = fort ? `<strong>${dateDe(R)}</strong>` : dateDe(R);
   const fortDe = (t) => (fort ? t.replace(dateDe(R), `<strong>${dateDe(R)}</strong>`) : t);
-  const fin = (t) => (/\.$/.test(t) ? t : `${t}.`), v = lib.includes(',') ? ',' : '';
+  const fin = (t) => (/\.$/.test(t.replace(/<[^>]+>/g, '')) ? t : `${t}.`), v = lib.includes(',') ? ',' : '';
   if (repereNominal(lib)) return fin(`${majuscule(lib)}${v} ${pluriel(lib) ? 'datent' : 'date'} ${fortDe(dateDu(dateDe(R)))}`);
   return fin(`${majuscule(lib)}${v} ${fortDe(dateEn(dateDe(R)))}`);
 }

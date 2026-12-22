@@ -107,7 +107,7 @@
 <iframe id="coulisse" title="Application ouverte en coulisse" aria-hidden="true" style="position:absolute;width:10px;height:10px;left:-50px;top:-50px;border:0"></iframe>
 <script>
 'use strict';
-const VERSION_ATELIER = 'v1';
+const VERSION_ATELIER = 'v2';
 const APPS = [
   { id: 'gram', nom: 'MNEMOGRAM' }, { id: 'ortho', nom: 'MNEMORTHO' }, { id: 'textes', nom: 'MNEMOTEXTES' },
   { id: 'maths', nom: 'MNEMOMATHS' }, { id: 'sciences', nom: 'MNEMOSCIENCES' }, { id: 'histogeo', nom: 'MNEMOHISTOGEO' },
@@ -119,6 +119,7 @@ const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</
 const plat = (t) => net(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 const egal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 $('version').textContent = VERSION_ATELIER;
+if (location.protocol === 'file:') setTimeout(() => bandeau('Tu as ouvert l\'atelier en double-cliquant sur le fichier : dans ce cas, le navigateur l\'empêche d\'ouvrir les diaporamas. Ouvre plutôt <a href="https://mnemeducation.fr/atelier/diaporamas.html">mnemeducation.fr/atelier/diaporamas.html</a> (ton dossier MNEMEDUCATION y est déjà connu ou se choisit en haut).'), 0);
 
 /* ------------------------------------------------------------
    LE DOSSIER MNEMEDUCATION : le même que celui de l'atelier des questions (gardé dans le navigateur)
@@ -173,7 +174,13 @@ async function ouvreApp(a) {
   await new Promise((ok) => { fr.onload = ok; });
   let S = null;
   for (let i = 0; i < 100 && !S; i += 1) { try { S = fr.contentWindow.eval('typeof SAVANTS !== "undefined" ? SAVANTS : null'); } catch (e) {} if (!S) await new Promise((r) => setTimeout(r, 200)); }
-  if (!S) { $('liste').innerHTML = `<p class="vide">${a.nom} ne répond pas.</p>`; return; }
+  if (!S) {
+    /* v2 : ouvert en double-cliquant sur le fichier (adresse « file:// »), le navigateur interdit à l'atelier de lire l'application */
+    $('liste').innerHTML = location.protocol === 'file:'
+      ? `<p class="vide">L'atelier a été ouvert directement depuis le dossier de l'ordinateur : le navigateur l'empêche alors de lire les diaporamas. Ouvre-le par son adresse sur le site : <a href="https://mnemeducation.fr/atelier/diaporamas.html">mnemeducation.fr/atelier/diaporamas.html</a>.</p>`
+      : `<p class="vide">${a.nom} ne répond pas. Recharge la page (touche F5) et réessaie.</p>`;
+    return;
+  }
   S.forEach((s) => {
     if (!s || !s.id) return;
     if (s.texte) DIAPOS.push({ cle: s.id, nom: s.nom || s.titre || s.id, niveau: s.niveau || '', sorte: s.sorte || (s.oeuvre ? 'oeuvre' : 'personnage'), orig: copie(s) });

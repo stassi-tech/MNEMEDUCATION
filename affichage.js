@@ -638,6 +638,7 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
     if (!q || typeof q !== 'object' || q.__phrase) return q;
     const e = typeof q.enonce === 'string' ? q.enonce : null, rep = q.bonne ?? q.rep;
     if (!e || rep == null || rep === '' || typeof q.explication !== 'string') return q;
+    if (q.explication.includes('mnemo-phrase')) return q;   /* v13 : la phrase-réponse est déjà là (phrases.json) */
     let t = net(e).replace(ETIQUETTE, '');
     if (!/[\p{L}\s,'’]…\s*$|[\p{L},'’]\.\.\.\s*$/u.test(t)) return q;
     if (/[«»]/.test(t) || t.length > 160) return q;
