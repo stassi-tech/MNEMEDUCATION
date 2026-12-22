@@ -383,12 +383,14 @@
     const noms = [...new Set([...src.matchAll(/^(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=/gm)].map((m) => m[1]))];
     const faits = new WeakSet(); let n = 0;
     parcours(noms, (x, chemin, parent, ctx) => {
-      if (chemin.length < 2 || faits.has(x) || forme(x) !== 'objet') return;
+      const f = forme(x);
+      if (chemin.length < 2 || faits.has(x) || (f !== 'objet' && f !== 'tuple')) return;
       const c = cleDe(x, ctx), ph = P[c];
       if (!ph || !ph.p || (modifs[c] && 'e' in modifs[c])) return;
-      if (typeof x.e === 'string' && x.e.includes('mnemo-phrase')) return;
+      const ie = f === 'objet' ? 'e' : 3;   /* une question « tuple » : [énoncé, réponse, leurres, explication] */
+      if (typeof x[ie] === 'string' && x[ie].includes('mnemo-phrase')) return;
       faits.add(x);
-      x.e = `<span class="mnemo-phrase">${ph.p}</span>${ph.e === '-' || !x.e ? '' : ` ${x.e}`}`;
+      x[ie] = `<span class="mnemo-phrase">${ph.p}</span>${ph.e === '-' || !x[ie] ? '' : ` ${x[ie]}`}`;
       n += 1;
     });
     if (n) console.info(`MNEMEDUCATION : ${n} phrase(s)-réponse(s).`);
