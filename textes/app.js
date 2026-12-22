@@ -70,7 +70,7 @@
          la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
          Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v41';
+const APP_VERSION = 'v42';
 
 
 const $ = (id) => document.getElementById(id);
@@ -9833,7 +9833,9 @@ function diapoAvecNom(s, x) {
      montre plus la même question trois fois. */
   /* 22 déc. 2026 : un énoncé que Stéphane a réécrit dans l'atelier reste tel qu'il l'a écrit : on n'y ajoute plus le nom */
   const deLAtelier = (t) => { const A = window.MNEMO_TEXTES_ATELIER; return !!(A && A.has(String(t).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim())); };
-  const avecNom = (t) => (!t || deLAtelier(t) || mots.some((m) => plat(t).includes(m)) ? t : `${nom} : ${petit.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t}`);
+  /* 23 déc. 2026 (Stéphane) : on n'ajoute PLUS le nom du diaporama devant les questions (têtes de chapitre inutiles) ;
+     une question qui a besoin de dire de qui elle parle sera réécrite dans l'atelier. */
+  const avecNom = (t) => t;
   void q;
   return new Proxy(x, { get(t, k) { if (k === 'q') return avecNom(t.q); if (k === 'v') return t.v ? avecNom(t.v) : t.v; if (k === '__copie') return true; return t[k]; } });
 }

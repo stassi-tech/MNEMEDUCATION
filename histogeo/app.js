@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v51';
+const APP_VERSION = 'v53';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -12389,6 +12389,10 @@ function diapoEntreeParcours(sav) {
 /* 13 déc. 2026 (Stéphane) : dans le quiz de culture (et le quiz de cours), les questions viennent de plusieurs films :
    « son livre », « il »… ne disent plus de qui on parle. Si la question ne nomme pas le savant, on met son nom devant. */
 function diapoAvecNom(s, x) {
+  /* 23 déc. 2026 (Stéphane) : les questions des encarts « Lire et voir » (« Quelle œuvre raconte cette histoire ? Robin vole les
+     riches… », « Qui a écrit « Elmer » ? ») se suffisent à elles-mêmes : on n'y met pas devant la problématique de l'encart
+     (« Qu'est-ce qu'un héros ? Héros, héroïnes et héroïsmes : … ») ; la question commence directement. */
+  if (s && s.sorte === 'lecture') return x;
   const nom = String((s && s.nom) || '').replace(/ \(.*\)$/, '');
   const plat = (t) => String(t || '').replace(/<[^>]+>/g, '').replace(/\*/g, '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const mots = plat(nom).split(/[\s'’-]+/).filter((m) => m.length >= 4 && !['madame', 'monsieur', 'saint', 'sainte'].includes(m));
@@ -12400,7 +12404,10 @@ function diapoAvecNom(s, x) {
      montre plus la même question trois fois. */
   /* 22 déc. 2026 : un énoncé que Stéphane a réécrit dans l'atelier reste tel qu'il l'a écrit : on n'y ajoute plus le nom */
   const deLAtelier = (t) => { const A = window.MNEMO_TEXTES_ATELIER; return !!(A && A.has(String(t).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim())); };
-  const avecNom = (t) => (!t || deLAtelier(t) || mots.some((m) => plat(t).includes(m)) ? t : `${nom} : ${petit.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t}`);
+  /* 23 déc. 2026 (Stéphane : « Ramsès II : pourquoi les temples d'Abou Simbel… » — ces têtes de chapitre ajoutées à toutes les
+     questions n'aident pas, et il ne peut pas les enlever dans l'atelier) : on n'ajoute PLUS le nom du diaporama devant les questions.
+     Une question qui a besoin de dire de qui elle parle sera réécrite dans l'atelier. */
+  const avecNom = (t) => t;
   void q;
   return new Proxy(x, { get(t, k) { if (k === 'q') return avecNom(t.q); if (k === 'v') return t.v ? avecNom(t.v) : t.v; if (k === '__copie') return true; return t[k]; } });
 }

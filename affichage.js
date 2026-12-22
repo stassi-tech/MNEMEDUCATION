@@ -889,6 +889,13 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
   if (typeof fp === 'function' && !fp.__pre) {
     const fp2 = function (texte, voix) {
       let t = texte; try { t = prePrononciation(texte); } catch (e) {}
+      /* v25 (23 déc. 2026, Stéphane) : « qu'elle ne l'est » était lu « ne l'este » (l'est, le point cardinal) : on écrit « lè ».
+         Et la liaison après « on » devant une voyelle (« on a appelé », « on avait », « on ouvre ») n'était pas faite : on écrit
+         « on n'a appelé », qui se prononce exactement comme « on‿a appelé ». Pas devant un h (h aspiré : « on hisse »). */
+      try {
+        t = String(t).replace(/(?<![\p{L}])(ne|n['’]) ?l['’]est(?![\p{L}])/giu, (m, ne) => `${/^n['’]$/i.test(ne) ? ne : ne + ' '}lè`)
+          .replace(/(?<![\p{L}\p{N}-])([Oo]n) (?=[aeiouyàâéèêëîïôöùûüœAEIOUYÀÂÉÈÊÎÔŒ])/gu, "$1 n'");
+      } catch (e) {}
       let r = fp.call(this, t, voix);
       /* v13 (22 déc. 2026) : « di zans » (10 ans) était lu « di zens » : on colle la liaison au mot, et « ans » s'écrit « an »
          pour que la voix ne fasse pas sonner le s : « dizan », « sizan », « dizenfants ». */
