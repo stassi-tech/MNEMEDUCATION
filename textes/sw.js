@@ -1,11 +1,11 @@
-/* MNEMOTEXTES — service worker (v38)
+/* MNEMOTEXTES — service worker (v39)
    Pourquoi ce fichier : sans lui, le navigateur va chercher l'application sur internet à chaque ouverture.
    Avec lui, il en garde une copie sur l'appareil (la « réserve ») et s'en sert quand il n'y a pas de réseau.
    Règle :
    - pages, app.js, style.css : on essaie d'abord internet (pour avoir la dernière version), sinon la réserve ;
    - images et bibliothèques Firebase : la réserve d'abord (elles ne changent pas), sinon internet.
    À chaque nouvelle version, changer VERSION ci-dessous : l'ancienne réserve est alors effacée. */
-const VERSION = 'mnemotextes-v38';
+const VERSION = 'mnemotextes-v39';
 const FICHIERS = [
   './', 'index.html', 'index.html?v=30', 'app.js?v=30', 'style.css?v=30', 'manifest.json',
   'fiche-lire.html', 'fiche-ecrire.html', 'fiche-dire.html',

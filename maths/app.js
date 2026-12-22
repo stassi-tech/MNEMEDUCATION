@@ -66,7 +66,7 @@
    v47 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v48 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v63';
+const APP_VERSION = 'v64';
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
    v6 : les exercices et les quiz de cours du 6e – 5e (relatifs, calcul littéral, π, statistiques, probabilités, symétrie centrale…).
@@ -9209,7 +9209,9 @@ function diapoAvecNom(s, x) {
   /* 21 déc. 2026 (Stéphane) : non plus une copie, mais une « vue » de la question du diaporama : une correction faite dans
      l'atelier sur la question du diaporama se retrouve aussi dans les quiz de cours et de culture, et l'atelier ne
      montre plus la même question trois fois. */
-  const avecNom = (t) => (!t || mots.some((m) => plat(t).includes(m)) ? t : `${nom} : ${petit.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t}`);
+  /* 22 déc. 2026 : un énoncé que Stéphane a réécrit dans l'atelier reste tel qu'il l'a écrit : on n'y ajoute plus le nom */
+  const deLAtelier = (t) => { const A = window.MNEMO_TEXTES_ATELIER; return !!(A && A.has(String(t).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim())); };
+  const avecNom = (t) => (!t || deLAtelier(t) || mots.some((m) => plat(t).includes(m)) ? t : `${nom} : ${petit.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t}`);
   void q;
   return new Proxy(x, { get(t, k) { if (k === 'q') return avecNom(t.q); if (k === 'v') return t.v ? avecNom(t.v) : t.v; if (k === '__copie') return true; return t[k]; } });
 }

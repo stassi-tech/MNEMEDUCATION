@@ -1,5 +1,5 @@
 /* ============================================================
-   MNEMEDUCATION — corrections.js (v7, 21 déc. 2026 ; v7 : un énoncé corrigé dans l'atelier s'affiche tel quel, les images de l'atelier retrouvées aussi quand la question est reformulée, plus jamais deux fois la même image, images côte à côte sur ordinateur ; v6 : dans les quiz, les images vues dans les exercices ou les diaporamas ; v5 : la légende d'une image peut n'apparaître que dans la correction ; v4 : image dans la question OU dans la correction, lien Commons caché jusqu'à la réponse)
+   MNEMEDUCATION — corrections.js (v8, 21 déc. 2026 ; v8 : les changements de l'atelier des diaporamas (diaporamas.json) ; v7 : un énoncé corrigé dans l'atelier s'affiche tel quel, les images de l'atelier retrouvées aussi quand la question est reformulée, plus jamais deux fois la même image, images côte à côte sur ordinateur ; v6 : dans les quiz, les images vues dans les exercices ou les diaporamas ; v5 : la légende d'une image peut n'apparaître que dans la correction ; v4 : image dans la question OU dans la correction, lien Commons caché jusqu'à la réponse)
    Un seul fichier pour toutes les applications (MNEMOGRAM, MNEMORTHO, MNEMOTEXTES, MNEMOMATHS, MNEMOSCIENCES,
    MNEMOHISTOGEO). Il est chargé par chaque application juste après son programme (app.js).
 
@@ -428,7 +428,7 @@
     };
   }
 
-  window.MNEMO_CORRECTIONS = { inventaire, applique, figureDoc, urlImage, cle: (x) => CLES.get(x), version: 'v7' };
+  window.MNEMO_CORRECTIONS = { inventaire, applique, figureDoc, urlImage, cle: (x) => CLES.get(x), version: 'v8' };
   surveilleImagesLocales();
   if (ATELIER) return;
   brancheImages();
@@ -439,4 +439,37 @@
     .then((r) => (r.ok ? r.json() : null))
     .then((C) => { if (C) { const n = applique(C); if (n) console.info(`MNEMEDUCATION : ${n} correction(s) de l'atelier appliquée(s).`); } })
     .catch(() => {});
+  /* v8 (21 déc. 2026) : L'ATELIER DES DIAPORAMAS (atelier/diaporamas.html). Ses changements (titre, « à retenir », portrait,
+     texte et images du film) sont dans diaporamas.json, à côté de l'application ; on les pose sur les diaporamas au
+     démarrage. « Voir le film », dans l'atelier, ouvre l'application avec ?essai-diapo=<clé> : on y joue alors le
+     diaporama tel qu'il est dans l'atelier, même pas encore enregistré. */
+  const cibleDiapo = (cle) => {
+    const S = ev('SAVANTS'); if (!Array.isArray(S)) return null;
+    const [id, rj] = String(cle).split('#r'); const s = S.find((x) => x && x.id === id); if (!s) return null;
+    return rj !== undefined ? ((s.realisations || [])[Number(rj)] || null) : s;
+  };
+  const poseDiapo = (x, m) => {
+    if (!x || !m) return;
+    ['titre', 'retenir', 'texte'].forEach((k) => { if (typeof m[k] === 'string') x[k] = m[k]; });
+    if (m.portrait && typeof m.portrait === 'object') x.portrait = { ...(x.portrait || {}), ...m.portrait };
+  };
+  fetch('diaporamas.json', { cache: 'no-store' })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((D) => { if (D && D.modifs) Object.entries(D.modifs).forEach(([cle, m]) => poseDiapo(cibleDiapo(cle), m)); })
+    .catch(() => {})
+    .then(() => {
+      const essai = (/[?&]essai-diapo=([^&]+)/.exec(location.search) || [])[1];
+      if (!essai) return;
+      let E = null; try { E = JSON.parse(localStorage.getItem('mnemo-diapo-essai') || 'null'); } catch (e) {}
+      const cle = decodeURIComponent(essai);
+      if (E && E.cle === cle && E.entree) poseDiapo(cibleDiapo(cle), E.entree);
+      setTimeout(() => {
+        try {
+          const lance = ev('diapoLance'); if (typeof lance !== 'function') return;
+          const [id, rj] = cle.split('#r');
+          if (rj !== undefined) { const dr = ev('diapoReal'), s = (ev('SAVANTS') || []).find((x) => x.id === id); if (typeof dr === 'function' && s) lance(dr(s, Number(rj))); }
+          else { const x = cibleDiapo(cle); if (x) lance(x); }
+        } catch (e) { console.warn(e); }
+      }, 900);
+    });
 })();

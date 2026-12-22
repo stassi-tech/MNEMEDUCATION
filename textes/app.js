@@ -70,7 +70,7 @@
          la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
          Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v38';
+const APP_VERSION = 'v39';
 
 
 const $ = (id) => document.getElementById(id);
@@ -9831,7 +9831,9 @@ function diapoAvecNom(s, x) {
   /* 21 déc. 2026 (Stéphane) : non plus une copie, mais une « vue » de la question du diaporama : une correction faite dans
      l'atelier sur la question du diaporama se retrouve aussi dans les quiz de cours et de culture, et l'atelier ne
      montre plus la même question trois fois. */
-  const avecNom = (t) => (!t || mots.some((m) => plat(t).includes(m)) ? t : `${nom} : ${petit.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t}`);
+  /* 22 déc. 2026 : un énoncé que Stéphane a réécrit dans l'atelier reste tel qu'il l'a écrit : on n'y ajoute plus le nom */
+  const deLAtelier = (t) => { const A = window.MNEMO_TEXTES_ATELIER; return !!(A && A.has(String(t).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim())); };
+  const avecNom = (t) => (!t || deLAtelier(t) || mots.some((m) => plat(t).includes(m)) ? t : `${nom} : ${petit.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t}`);
   void q;
   return new Proxy(x, { get(t, k) { if (k === 'q') return avecNom(t.q); if (k === 'v') return t.v ? avecNom(t.v) : t.v; if (k === '__copie') return true; return t[k]; } });
 }
