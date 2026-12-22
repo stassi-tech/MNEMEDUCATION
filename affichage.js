@@ -795,7 +795,14 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
     remplace(nom, g);
   });
   const st = document.createElement('style');
-  st.textContent = '.mnemo-phrase{display:block;margin-bottom:6px}';
+  /* v24 (23 déc. 2026, Stéphane : « pas deux paragraphes séparés ; un alinéa au début ; le paragraphe justifié », dans toutes les applis) :
+     la phrase-réponse et l'explication s'enchaînent dans un seul paragraphe, avec un retrait sur la première ligne et le texte justifié.
+     Les images, leurs légendes et les tableaux gardent leur alignement (pas de retrait, centrés). */
+  st.textContent = '.mnemo-phrase{display:inline}'
+    + '.mm-explic-tableau,.tx-explic{text-align:justify;text-indent:1.6em;hyphens:manual}'
+    + '.mm-explic-tableau *,.tx-explic *{text-indent:0}'
+    + '.mm-explic-tableau :is(figure,figcaption,.mnemo-images,.mnemo-cote,.mm-image-mot),.tx-explic :is(figure,figcaption,.mnemo-images){text-align:center}'
+    + '.mm-explic-tableau table,.tx-explic table{text-align:left}';
   document.head.appendChild(st);
 
   /* 4. la voix */

@@ -138,3 +138,8 @@ main { padding:20px 14px 40px; }
 .sq-img img { display:block; max-width:100%; max-height:38vh; margin:0 auto; border-radius:6px; box-shadow:0 2px 8px rgba(0,0,0,.25); }
 .sq-img figcaption { font-size:.8rem; color:#555; margin-top:4px; }
 .sq-img figcaption a { color:#777; }
+
+/* v8 (23 déc. 2026, demande de Stéphane) : la correction forme un seul paragraphe, avec un alinéa (retrait de la première ligne) et le texte justifié ; les images gardent leur alignement */
+.correction { text-align:justify; text-indent:1.6em; }
+.correction * { text-indent:0; }
+.correction :is(figure, figcaption, .mnemo-images, .sq-images) { text-align:center; }
