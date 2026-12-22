@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v13",
- "maj": "2026-12-22T23:18:17.376Z",
+ "maj": "2026-12-22T23:33:51.200Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -2279,7 +2279,10 @@
    "q": "Qui a réalisé le film « Les Sentiers de la gloire » ?"
   },
   "ql0mgkg": {
-   "q": "Qui a réalisé le film « Les Aventures de Robin des Bois » ?"
+   "q": "Qui a réalisé le film « Les Aventures de Robin des Bois » ?",
+   "sansImages": [
+    "f:yvainlion"
+   ]
   },
   "qrfr3o0": {
    "q": "Qui a réalisé le film « Le Voyage de Fanny » ?"

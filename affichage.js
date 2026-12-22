@@ -802,7 +802,16 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
     + '.mm-explic-tableau,.tx-explic{text-align:justify;text-indent:1.6em;hyphens:manual}'
     + '.mm-explic-tableau *,.tx-explic *{text-indent:0}'
     + '.mm-explic-tableau :is(figure,figcaption,.mnemo-images,.mnemo-cote,.mm-image-mot),.tx-explic :is(figure,figcaption,.mnemo-images){text-align:center}'
-    + '.mm-explic-tableau table,.tx-explic table{text-align:left}';
+    + '.mm-explic-tableau table,.tx-explic table{text-align:left}'
+    /* v26 (23 déc. 2026, Stéphane) : un titre d'œuvre en gras ET en italique (<strong><em>) restait blanc : il est en jaune, comme tout élément de réponse */
+    + '.mm-explic-tableau strong em,.mm-explic-tableau em strong,.tx-explic strong em,.tx-explic em strong{color:#ffe066}'
+    /* v26 : la question (celles qui portent l'étiquette « Question de cours / de culture… ») est justifiée, avec un alinéa, comme la
+       correction ; et dès que la correction s'affiche, la question prend la même taille de caractères qu'elle */
+    + '.mm-enonce:has(> .mm-cours){text-align:justify;text-indent:1.6em}'
+    + '.mm-enonce:has(> .mm-cours) *{text-indent:0}'
+    + '.mm-enonce:has(> .mm-cours) > .mm-cours{text-align:center}'
+    + '#nat-sentence:has(.mm-explic-tableau) .mm-enonce:has(> .mm-cours){font-size:clamp(1.05rem,1.7vw,1.45rem);line-height:1.55}'
+    + '#nat-sentence:has(.mm-explic-tableau) .mm-enonce > .mm-cours{font-size:.72em}';
   document.head.appendChild(st);
 
   /* 4. la voix */
@@ -895,6 +904,20 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
       try {
         t = String(t).replace(/(?<![\p{L}])(ne|n['’]) ?l['’]est(?![\p{L}])/giu, (m, ne) => `${/^n['’]$/i.test(ne) ? ne : ne + ' '}lè`)
           .replace(/(?<![\p{L}\p{N}-])([Oo]n) (?=[aeiouyàâéèêëîïôöùûüœAEIOUYÀÂÉÈÊÎÔŒ])/gu, "$1 n'");
+        /* v27 (23 déc. 2026, Stéphane) : « tous » pronom se dit « touss » (« ils ont presque tous disparu », « bonjour à tous ») ;
+           devant un déterminant ou un nombre (« tous les jours », « tous ces élèves », « tous deux »), il reste muet. */
+        t = t.replace(/(?<![\p{L}\p{N}'’-])(tous|Tous|TOUS)(?![\p{L}\p{N}'’-])(?!\s+(?:les|ces|mes|tes|ses|nos|vos|leurs|ceux|celles|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|vingt|trente|cent|mille|\d)(?![\p{L}]))/gu, (m) => m + 's');
+        /* v27 : les mots d'origine grecque ou espagnole en -os font entendre le s (« les Taïnos », « Délos », « Carlos », « le démos ») :
+           tout nom propre en -os (avec une majuscule), et quelques mots savants ; mais pas les mots français où le s est muet
+           (gros, dos, repos, propos, héros, chaos…) ni les pluriels des noms en -o (vélos, photos…), qui s'écrivent en minuscules. */
+        const OS_MUET = new Set(['gros', 'dos', 'repos', 'propos', 'clos', 'enclos', 'éclos', 'héros', 'os', 'nos', 'vos', 'chaos', 'tournedos', 'dispos', 'campos', 'los']);
+        const OS_SAVANTS = new Set(['démos', 'logos', 'ethos', 'pathos', 'cosmos', 'kosmos', 'kouros', 'thanatos', 'éros', 'chronos', 'rhinocéros', 'albatros', 'mérinos', 'tacos', 'nachos', 'pathos', 'lotos', 'bios', 'topos']);
+        t = t.replace(/(?<![\p{L}\p{N}'’-])(\p{L}{2,}os)(?![\p{L}\p{N}'’-])/gu, (m) => {
+          const b = m.toLowerCase();
+          if (OS_MUET.has(b)) return m;
+          if (OS_SAVANTS.has(b) || (/^\p{Lu}\p{Ll}/u.test(m))) return m + 's';
+          return m;
+        });
       } catch (e) {}
       let r = fp.call(this, t, voix);
       /* v13 (22 déc. 2026) : « di zans » (10 ans) était lu « di zens » : on colle la liaison au mot, et « ans » s'écrit « an »
