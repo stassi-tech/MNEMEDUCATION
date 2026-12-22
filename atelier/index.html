@@ -130,7 +130,7 @@
 <iframe id="coulisse" title="Application ouverte en coulisse" aria-hidden="true"></iframe>
 <script>
 'use strict';
-const VERSION_ATELIER = 'v11';
+const VERSION_ATELIER = 'v12';
 const APPS = [
   { id: 'gram', nom: 'MNEMOGRAM' }, { id: 'ortho', nom: 'MNEMORTHO' }, { id: 'textes', nom: 'MNEMOTEXTES' },
   { id: 'maths', nom: 'MNEMOMATHS' }, { id: 'sciences', nom: 'MNEMOSCIENCES' }, { id: 'histogeo', nom: 'MNEMOHISTOGEO' },
@@ -269,6 +269,9 @@ async function chargeVues() {
     if (best) { if (!vuesParCle.has(best.cle)) vuesParCle.set(best.cle, []); vuesParCle.get(best.cle).push(v); } else vuesLibres.push(v);
   });
 }
+/* 22 déc. 2026 : le niveau en clair (« 65 » était le nom interne de la partie 6e – 5e) */
+const NIV_VUE = { ce: 'CE', cm: 'CM', 65: '6e – 5e', 43: '4e – 3e' };
+const serieVue = (t) => String(t || '').replace(/^(ce|cm|65|43) · /, (m0, k) => `${NIV_VUE[k]} · `);
 const vuesDe = (x) => (x.type === 'q' ? vuesParCle.get(x.q.cle) || [] : x.type === 'v' ? [x.vue] : []);
 const imagesAppli = (x) => vuesDe(x).some((v) => v.iq.length || v.ic.length);
 function vignette([f, leg]) {
@@ -285,7 +288,7 @@ function blocVues(L, libre) {
   let h = `<div class="vues"><h3>Ce que l'élève voit aujourd'hui dans l'application</h3>`;
   if (!libre) h += '<p style="font-size:.78rem;margin:0 0 6px;color:#6f675d">Ce sont les images que le programme montre déjà (cartes, frises, photos, images des diaporamas). Une image que tu poses ci-dessus s\'y ajoute ; si c\'est la même, l\'application n\'en montre qu\'une.</p>';
   L.slice(0, 6).forEach((v) => {
-    h += `<div class="vue"><div class="ou">${esc(v.s.slice(0, 3).join(' ; '))}${v.s.length > 3 ? '…' : ''}</div><div><b>Au tableau :</b> ${esc(v.q)}<br><b>Réponse :</b> ${esc(v.r)}</div>`;
+    h += `<div class="vue"><div class="ou">${esc(v.s.slice(0, 3).map(serieVue).join(' ; '))}${v.s.length > 3 ? '…' : ''}</div><div><b>Au tableau :</b> ${esc(v.q)}<br><b>Réponse :</b> ${esc(v.r)}</div>`;
     if (v.iq.length) h += `<div class="ou">Dans la question :</div><div class="vign">${v.iq.map(vignette).join('')}</div>`;
     if (v.ic.length) h += `<div class="ou">Avec la correction :</div><div class="vign">${v.ic.map(vignette).join('')}</div>`;
     if (!v.iq.length && !v.ic.length) h += '<div class="ou">Aucune image.</div>';
@@ -344,7 +347,7 @@ function dessineListe() {
       + (!aImage(x.v) && imagesAppli(x) ? '<span class="badge b-prog" title="L\'application montre déjà une image (carte, frise, photo…)">image de l\'appli</span>' : '')
       + (x.type === 'v' ? '<span class="badge b-fab" title="Question fabriquée par le programme : on ne la change pas ici">fabriquée</span>' : '');
     const id = x.type === 'q' ? x.q.cle : x.type === 'a' ? x.a.id : `v${i}`;
-    const nomSerie = x.type === 'v' ? x.vue.s.slice(0, 2).join(' ; ') : (inv.parConteneur.get(x.conteneur) || {}).nom || '';
+    const nomSerie = x.type === 'v' ? x.vue.s.slice(0, 2).map(serieVue).join(' ; ') : (inv.parConteneur.get(x.conteneur) || {}).nom || '';
     return `<div class="ligne${choisie && choisie.id === id ? ' on' : ''}" data-i="${i}"><span class="serie">${esc(nomSerie)}${x.type === 'q' ? `<span class="ref">n° ${esc(refDe(x.q.cle))}</span>` : ''}</span>${esc(t) || '<em>(sans énoncé)</em>'}${badges}</div>`;
   }).join('') || '<p class="vide">Aucune question ne correspond.</p>';
   $('liste').querySelectorAll('.ligne').forEach((d) => d.addEventListener('click', () => { const x = L[Number(d.dataset.i)]; ouvre(x); $('liste').querySelectorAll('.ligne').forEach((e) => e.classList.toggle('on', e === d)); }));
@@ -356,7 +359,7 @@ function dessineListe() {
 function ouvre(x) {
   if (x.type === 'v') {
     choisie = null;
-    $('droite').innerHTML = `<h2>Question fabriquée par le programme</h2><p style="font-size:.86rem">Celle-ci n'est pas écrite telle quelle dans une liste : le programme la fabrique (cartes, frises, calculs, mots tirés au hasard…). On ne peut donc pas la changer dans l'atelier. Si elle ne va pas, dis-le moi en recopiant ce qui est écrit au tableau.</p>${blocVues([x.vue], true)}`;
+    $('droite').innerHTML = `<h2>Question fabriquée par le programme</h2><p style="font-size:.86rem">Celle-ci n'est écrite nulle part telle quelle : le programme tire un lieu au hasard dans une liste (ou une date, un calcul, un mot…), dessine la carte ou la frise, et pose toujours la même question. L'atelier ne corrige que les questions écrites une par une. Pour changer celle-ci, il faut changer le programme : dis-le moi en recopiant ce qui est écrit au tableau. Les cartes de lieu, elles, s'ajoutent maintenant toutes seules à la correction des autres questions.</p>${blocVues([x.vue], true)}`;
     return;
   }
   choisie = x.type === 'q' ? { type: 'q', id: x.q.cle, q: x.q } : { type: 'a', id: x.a.id, a: x.a };

@@ -4519,12 +4519,12 @@ recall(); recallWorks(); showWorkName(); showRegState(); loadUserPron(false);
    - au lieu du fichier maître Excel, l'atelier lit les diaporamas d'une application de Mneméducation (il l'ouvre en coulisse) ;
    - « Enregistrer » écrit dans <application>/diaporamas.json, dans le dossier MNEMEDUCATION (le même que celui de l'atelier des
      questions). Au démarrage, l'application lit ce fichier et remplace le texte de ses diaporamas.
-   Le lecteur de diaporamas de Mneméducation ne connaît que les images ([image: …]) et le retour au portrait ([retour]) :
-   les incrustations, la page titre et la sortie au noir de Mnemart sont retirées à l'enregistrement (l'atelier le signale).
+   v2 (22 déc. 2026) : le lecteur de Mneméducation joue aussi les fondus, la page titre, la sortie et la ligne 2 (diaporama-plus.js) ;
+   et « 🔎 Chercher des images » trouve les images des questionnaires de toutes les applications, ou sur Wikimedia Commons.
    ====================================================================================== */
 (function () {
   'use strict';
-  const MNE_VERSION = 'v1';
+  const MNE_VERSION = 'v2';
   const APPS = [['gram', 'MNEMOGRAM'], ['ortho', 'MNEMORTHO'], ['textes', 'MNEMOTEXTES'], ['maths', 'MNEMOMATHS'], ['sciences', 'MNEMOSCIENCES'], ['histogeo', 'MNEMOHISTOGEO']];
   document.title = 'Atelier de textes — Mneméducation (diaporamas)';
   document.querySelector('header h1').innerHTML = `Atelier de textes — Mneméducation <small style="font-size:.6em;font-weight:600;color:var(--muted);margin-left:6px" title="Numéro de version de cet outil">${MNE_VERSION}</small>`;
@@ -4624,13 +4624,15 @@ recall(); recallWorks(); showWorkName(); showRegState(); loadUserPron(false);
   document.querySelectorAll('[data-mne]').forEach((b) => { b.onclick = () => ouvreApp(b.dataset.mne); });
   if (location.protocol === 'file:') say('Tu as ouvert l’atelier en double-cliquant sur le fichier : dans ce cas, le navigateur l’empêche de lire les diaporamas. Ouvre-le par son adresse : mnemeducation.fr/atelier/atelier-textes.html', 'err');
 
-  /* ---------- le texte tel que l'application sait le jouer ---------- */
+  /* ---------- le texte tel que l'application le joue ----------
+     v2 (22 déc. 2026) : le lecteur de Mneméducation joue maintenant tout ce que fait la table de montage (diaporama-plus.js) :
+     fondus, page titre, sortie, images de la ligne 2. On ne retire donc plus rien ; on écrit seulement les balises sous leur forme
+     la plus simple ([fin] et ↩ deviennent [retour], [img: devient [image:). */
   function pourAppli(t) {
-    let body = splitMeta(String(t || '')).body; let retire = 0;
-    body = body.replace(/\[\s*incrust(?:ation)?\s*:[^\]]*\]|\[\s*(?:incrust(?:ation)?[-\s]*fin|fin[-\s]*incrust(?:ation)?)\s*\]/gi, () => { retire += 1; return ' '; });
+    let body = String(t || '');
     body = body.replace(/↩/g, '[retour]').replace(/\[\s*fin\s*(\|[^\]]*)?\]/gi, (m0, d) => `[retour${d || ''}]`).replace(/\[\s*img\s*:/gi, '[image:');
     body = body.replace(/[ \t]{2,}/g, ' ').replace(/\s+\n/g, '\n').trim();
-    return { texte: body, retire, meta: !!(/\[\s*(titre|sortie)\s*:/i.test(String(t || ''))) };
+    return { texte: body, retire: 0, meta: false };
   }
   const portraitDe = (a) => ({ ...a.mne.portrait, leg: S.pcap && S.pcap[a.key] !== undefined ? S.pcap[a.key] : a.mne.portrait.leg });
 
@@ -4665,9 +4667,180 @@ recall(); recallWorks(); showWorkName(); showRegState(); loadUserPron(false);
       S.artists.forEach((a) => { const m = modifs[a.mne.cle]; if (m && typeof m.texte === 'string') { a.bio = m.texte; } const k = `${a.key}|bio`; if (S.edits[k]) delete S.edits[k]; });
       saveLocal(); S.saved.bio = sig('bio');
       if (curArtist()) renderAll();
-      say(`Enregistré dans ${MNE.app}/diaporamas.json (${n} diaporama${n > 1 ? 's' : ''}). Il reste à publier avec GitHub Desktop.${retire ? ` Les incrustations (${retire}) ont été retirées : le lecteur de Mneméducation ne les connaît pas.` : ''}${meta ? ' La page titre et la sortie au noir ne sont pas jouées par Mneméducation.' : ''}`, 'good');
+      say(`Enregistré dans ${MNE.app}/diaporamas.json (${n} diaporama${n > 1 ? 's' : ''}). Il reste à publier avec GitHub Desktop.`, 'good');
     } catch (e) { say('Pas enregistré : ' + e.message, 'err'); }
   }
+  /* ---------- 🔎 CHERCHER DES IMAGES (v2, 22 déc. 2026, demande de Stéphane) ----------
+     « Il faudrait pouvoir reprendre les images qui sont dans les différents questionnaires, plus la possibilité d'aller sur
+       Wikicommons et de sélectionner des images sur un thème (par exemple Louis XIV). »
+     Deux sources, une seule boîte :
+     - Mneméducation : l'atelier lit les programmes des six applications (et leurs images-quiz.json, corrections.json,
+       diaporamas.json) et en tire toutes les images, avec leur légende et le texte de la question qui les entoure ;
+     - Wikimedia Commons : la recherche du site Commons, en direct.
+     « ＋ Ajouter » met l'image dans la palette du diaporama en cours (on la glisse ensuite sur le texte, comme d'habitude). */
+  const CH = { index: null, enCours: null, source: 'mne', commons: { q: '', suite: null, items: [] } };
+  const deChaine = (s) => String(s || '').replace(/\\(['"\\])/g, '$1').replace(/\\n/g, ' ').replace(/\\u([0-9a-f]{4})/gi, (m, h) => String.fromCharCode(parseInt(h, 16)));
+  const sansBalises = (s) => String(s || '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/\s+/g, ' ').trim();
+  const urlCommons = (f) => 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(String(f).trim().replace(/ /g, '_')).replace(/%2F/gi, '/');
+  async function indexMne() {
+    if (CH.index) return CH.index;
+    if (CH.enCours) return CH.enCours;
+    CH.enCours = (async () => {
+      const parUrl = new Map();
+      const ajoute = (url, cap, ctx, app) => {
+        const cu = cleanUrl(url); if (!cu.ok || !/^https?:/i.test(cu.url)) return;
+        const k = imgKey(cu.url); const nomApp = (APPS.find((x) => x[0] === app) || [app, app])[1];
+        const e = parUrl.get(k);
+        const c = sansBalises(cap);
+        if (e) { if (!e.cap && c) e.cap = c; e.ctx += ' ' + ctx; if (!e.apps.includes(nomApp)) e.apps.push(nomApp); return; }
+        parUrl.set(k, { url: cu.url, cap: c, ctx: `${c} ${fileNameOf(cu.url)} ${ctx}`, apps: [nomApp] });
+      };
+      const CH_STR = String.raw`'((?:\\.|[^'\\\n])*)'|"((?:\\.|[^"\\\n])*)"|` + '`((?:\\\\.|[^`\\\\])*)`';
+      const RE_PAIRE = new RegExp(String.raw`\[\s*(?:'((?:\\.|[^'\\\n])*\.(?:jpe?g|png|gif|svg|webp|tiff?))'|"((?:\\.|[^"\\\n])*\.(?:jpe?g|png|gif|svg|webp|tiff?))")\s*,\s*(?:${CH_STR})`, 'gi');
+      const RE_URL = /https?:\/\/(?:commons\.wikimedia\.org\/wiki\/Special:FilePath\/|upload\.wikimedia\.org\/)[^\s"'`)|\]<>$]+/gi;
+      const RE_LEG = new RegExp(String.raw`^[^\]]{0,4}\|\s*([^|\]]{2,200})|^[\s\S]{0,260}?\bleg\s*:\s*(?:${CH_STR})`, 'i');
+      const avant = (src, i) => deChaine(src.slice(Math.max(0, i - 260), i)).replace(/[{}[\]();,=:+`]/g, ' ');
+      for (const [app] of APPS) {
+        $('chEtat') && ($('chEtat').textContent = `lecture de ${(APPS.find((x) => x[0] === app) || [])[1]}…`);
+        let html = '';
+        try { html = await (await fetch(`../${app}/index.html`, { cache: 'no-store' })).text(); } catch (e) { continue; }
+        const srcs = [...html.matchAll(/<script[^>]*\ssrc="([^"]+)"/gi)].map((m) => m[1]).filter((u) => !/^(https?:)?\/\//i.test(u) && !/^\.\.\//.test(u));
+        for (const u of srcs) {
+          let src = ''; try { src = await (await fetch(`../${app}/${u}`, { cache: 'no-store' })).text(); } catch (e) { continue; }
+          for (const m of src.matchAll(RE_PAIRE)) {
+            const f = deChaine(m[1] || m[2]); if (/^https?:/i.test(f) || /[/\\]/.test(f)) continue;
+            ajoute(urlCommons(f), deChaine(m[3] || m[4] || m[5] || ''), avant(src, m.index), app);
+          }
+          for (const m of src.matchAll(RE_URL)) {
+            if (/\$\{/.test(m[0])) continue;
+            const apres = src.slice(m.index + m[0].length, m.index + m[0].length + 300); const l = apres.match(RE_LEG);
+            ajoute(m[0], l ? deChaine(l[1] || l[2] || l[3] || l[4] || '') : '', avant(src, m.index), app);
+          }
+        }
+        try {
+          const iq = await (await fetch(`../${app}/images-quiz.json`, { cache: 'no-store' })).json();
+          (iq || []).forEach((x) => (x.d || []).forEach(([f, leg]) => ajoute(/^https?:/i.test(f) ? f : urlCommons(f), leg || '', x.q || '', app)));
+        } catch (e) {}
+        for (const fic of ['corrections.json', 'diaporamas.json']) {
+          try {
+            const j = await (await fetch(`../${app}/${fic}`, { cache: 'no-store' })).json();
+            Object.values((j && j.modifs) || {}).forEach((m) => {
+              const q = sansBalises(m.q || '');
+              [m.doc, ...(m.docs || [])].forEach((d) => { if (Array.isArray(d) && d[0]) ajoute(/^https?:/i.test(d[0]) ? d[0] : urlCommons(d[0]), d[1] || '', q, app); });
+              if (typeof m.texte === 'string') imagesDuTexte(m.texte).forEach((p) => ajoute(p.url, p.cap, '', app));
+              if (m.portrait && m.portrait.src) ajoute(m.portrait.src, m.portrait.leg || '', '', app);
+            });
+          } catch (e) {}
+        }
+      }
+      const L = [...parUrl.values()]; L.forEach((x) => { x.n = norm(x.ctx); x.nt = norm(`${x.cap} ${fileNameOf(x.url)}`); });
+      CH.index = L; CH.enCours = null; return L;
+    })();
+    return CH.enCours;
+  }
+  const motsDe = (q) => norm(q).split(/[^a-z0-9]+/).filter((w) => w.length >= 2 || /^\d$/.test(w));
+  /* les chiffres romains (Louis XIV) restent des mots entiers : « xiv » ne doit pas trouver « xivème » ni « louis xiii » */
+  const contient = (txt, w) => new RegExp('(^|[^a-z0-9])' + w + '([^a-z0-9]|$)').test(txt) || (w.length >= 5 && txt.includes(w));
+  async function chercheMne(q) {
+    const L = await indexMne(); const W = motsDe(q); if (!W.length) return [];
+    return L.map((x) => { if (!W.every((w) => contient(x.n, w))) return null; const s = W.filter((w) => contient(x.nt, w)).length; return { ...x, s }; })
+      .filter(Boolean).sort((a, b) => b.s - a.s).slice(0, 150);
+  }
+  /* les descriptions de Commons contiennent des traductions cachées (display:none) : on ne garde que le texte visible */
+  const texteHtml = (h) => { try { const d = new DOMParser().parseFromString(String(h), 'text/html'); d.querySelectorAll('[style*="display: none"],[style*="display:none"],.noprint,script,style').forEach((e) => e.remove()); return d.body.textContent.replace(/\s+/g, ' ').trim(); } catch (e) { return sansBalises(h); } };
+  async function chercheCommons(q, suite) {
+    const p = new URLSearchParams({ action: 'query', format: 'json', origin: '*', generator: 'search', gsrsearch: `${q} filetype:bitmap|drawing`, gsrnamespace: '6', gsrlimit: '40',
+      prop: 'imageinfo', iiprop: 'url|mime|extmetadata', iiurlwidth: '320', iiextmetadatafilter: 'ImageDescription|ObjectName|Artist|DateTimeOriginal', iiextmetadatalanguage: 'fr', uselang: 'fr' });
+    if (suite) Object.entries(suite).forEach(([k, v]) => p.set(k, v));
+    const r = await fetch('https://commons.wikimedia.org/w/api.php?' + p.toString());
+    const j = await r.json();
+    const pages = Object.values((j.query && j.query.pages) || {}).sort((a, b) => (a.index || 0) - (b.index || 0));
+    const items = pages.map((pg) => {
+      const ii = (pg.imageinfo || [])[0] || {}; if (!/^image\//.test(ii.mime || '')) return null;
+      const md = ii.extmetadata || {}; const v = (k) => texteHtml((md[k] && md[k].value) || '');
+      const nom = String(pg.title || '').replace(/^(File|Fichier):/i, '');
+      const desc = v('ObjectName') || v('ImageDescription');
+      return { url: urlCommons(nom), thumb: ii.thumburl || '', cap: (desc || nom.replace(/\.[a-z0-9]+$/i, '')).slice(0, 160), info: [v('Artist'), v('DateTimeOriginal')].filter(Boolean).join(', ').slice(0, 120), page: ii.descriptionurl || '' };
+    }).filter(Boolean);
+    return { items, suite: j.continue || null };
+  }
+  function ouvreRecherche() {
+    const a = curArtist(); if (!a) { say('Ouvre d’abord un diaporama : les images trouvées vont dans sa palette.', 'err'); return; }
+    let box = $('chBox'); if (box) { box.remove(); return; }
+    box = document.createElement('div'); box.id = 'chBox';
+    box.innerHTML = `<div class="bh"><b>🔎 Chercher des images</b><button class="bx" title="Fermer">✕</button></div>
+      <div class="chSrc"><button data-src="mne">Dans les questionnaires de Mneméducation</button><button data-src="commons">Sur Wikimedia Commons</button></div>
+      <form class="chF"><input type="search" placeholder="Un thème : Louis XIV, Versailles, la Révolution…"><button type="submit">Chercher</button></form>
+      <div class="chN" id="chEtat"></div><div class="bg"></div><div class="chPlus"></div>`;
+    ['click', 'dblclick', 'keydown', 'keyup', 'mousedown'].forEach((ev) => box.addEventListener(ev, (e) => e.stopPropagation()));
+    document.body.appendChild(box);
+    const inp = box.querySelector('input'), grid = box.querySelector('.bg'), etat = box.querySelector('#chEtat'), plus = box.querySelector('.chPlus');
+    inp.value = String(a.prenom || '').replace(/\s*\(.*$/, '').trim();
+    const dejaLa = () => new Set(paletteItems().map((p) => imgKey(cleanUrl(p.url).url || p.url)));
+    const carte = (it) => {
+      const c = document.createElement('div'); c.className = 'bc';
+      c.innerHTML = '<a target="_blank" rel="noopener" title="Voir l’image en grand sur Commons (pour vérifier que c’est bien l’original)"><img loading="lazy" alt=""></a><div class="lb"></div><div class="cp"></div><button></button>';
+      const im = c.querySelector('img'); im.src = it.thumb || thumbUrl(it.url); im.onerror = () => { im.alt = 'image introuvable'; im.style.opacity = '.4'; };
+      c.querySelector('a').href = it.page || it.url.replace('/wiki/Special:FilePath/', '/wiki/File:').split('?')[0];
+      c.querySelector('.lb').textContent = it.apps ? it.apps.join(', ') : (it.info || 'Wikimedia Commons');
+      c.querySelector('.cp').textContent = it.cap || fileNameOf(it.url);
+      const bt = c.querySelector('button'); const k = imgKey(it.url);
+      const marque = () => { const has = dejaLa().has(k); bt.textContent = has ? '✔ dans la palette' : '＋ Ajouter'; bt.disabled = has; };
+      marque();
+      bt.onclick = () => {
+        const a0 = curArtist(); if (!a0) return;
+        S.extra[a0.key] = S.extra[a0.key] || [];
+        if (!S.extra[a0.key].some((x) => imgKey(x.url) === k)) S.extra[a0.key].push({ url: it.url, cap: cleanCap(it.cap || '') });
+        saveLocal(); renderPalette(); renderState(); marque();
+        say('Image ajoutée à la palette : glisse-la sur le texte, à l’endroit où elle doit apparaître.', 'good');
+      };
+      grid.appendChild(c);
+    };
+    const lance = async (encore) => {
+      const q = inp.value.trim(); if (!q) { etat.textContent = 'Tape un thème, puis « Chercher ».'; return; }
+      if (!encore) { grid.innerHTML = ''; plus.innerHTML = ''; }
+      if (CH.source === 'mne') {
+        etat.textContent = CH.index ? 'recherche…' : 'Première recherche : l’atelier lit les six applications (quelques secondes)…';
+        try {
+          const R = await chercheMne(q);
+          etat.textContent = R.length ? `${R.length} image${R.length > 1 ? 's' : ''} des questionnaires pour « ${q} » (parmi ${CH.index.length}).` : `Aucune image des questionnaires pour « ${q} ». Essaie un autre mot, ou cherche sur Wikimedia Commons.`;
+          R.forEach(carte);
+        } catch (e) { etat.textContent = 'Lecture impossible : ' + e.message; }
+      } else {
+        etat.textContent = 'recherche sur Wikimedia Commons…';
+        try {
+          if (!encore) CH.commons = { q, suite: null, items: [] };
+          const R = await chercheCommons(q, encore ? CH.commons.suite : null);
+          CH.commons.suite = R.suite; CH.commons.items.push(...R.items);
+          etat.textContent = CH.commons.items.length ? `${CH.commons.items.length} image${CH.commons.items.length > 1 ? 's' : ''} sur Wikimedia Commons pour « ${q} ». Clique sur une vignette pour la voir en grand.` : `Rien sur Wikimedia Commons pour « ${q} ».`;
+          R.items.forEach(carte);
+          plus.innerHTML = R.suite ? '<button type="button">Plus d’images…</button>' : '';
+          const b = plus.querySelector('button'); if (b) b.onclick = () => lance(true);
+        } catch (e) { etat.textContent = 'Wikimedia Commons ne répond pas : ' + e.message; }
+      }
+    };
+    const choisit = (src) => { CH.source = src; box.querySelectorAll('[data-src]').forEach((b) => b.classList.toggle('on', b.dataset.src === src)); lance(false); };
+    box.querySelectorAll('[data-src]').forEach((b) => { b.onclick = () => choisit(b.dataset.src); });
+    box.querySelector('form').onsubmit = (e) => { e.preventDefault(); lance(false); };
+    box.querySelector('.bx').onclick = () => box.remove();
+    choisit(CH.source);
+    setTimeout(() => inp.focus(), 30);
+  }
+  const stCh = document.createElement('style');
+  stCh.textContent = `#chBox{position:fixed;left:12px;top:60px;width:min(760px,94vw);max-height:84vh;overflow:auto;z-index:45;background:var(--panel,#fff);border:1px solid var(--line,#ccc);border-radius:10px;box-shadow:0 10px 34px rgba(0,0,0,.25);padding:10px 12px}
+  #chBox .bh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}#chBox .bx{border:0;background:none;font-size:1rem;cursor:pointer}
+  #chBox .chSrc{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}#chBox .chSrc button.on{background:var(--acc,#2b6cb0);color:#fff;border-color:var(--acc,#2b6cb0)}
+  #chBox .chF{display:flex;gap:6px;margin-bottom:6px}#chBox .chF input{flex:1;padding:6px 8px;font-size:.95rem}
+  #chBox .chN{font-size:.8rem;color:var(--muted,#666);margin:4px 0 8px}
+  #chBox .bg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+  #chBox .bc{border:1px solid var(--line,#ddd);border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:4px;font-size:.75rem}
+  #chBox .bc img{width:100%;height:110px;object-fit:contain;background:#222;border-radius:4px;display:block}
+  #chBox .bc .lb{color:var(--muted,#777);font-size:.7rem}#chBox .bc .cp{flex:1;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+  #chBox .chPlus{text-align:center;margin-top:8px}`;
+  document.head.appendChild(stCh);
+  document.querySelector('.palAdd').insertAdjacentHTML('beforebegin', '<div style="padding:4px 10px"><button id="bChImages" class="big" title="Trouver des images sur un thème : celles des questionnaires de Mneméducation, ou sur Wikimedia Commons, et les ajouter à la palette">🔎 Chercher des images (questionnaires, Commons)</button></div>');
+  $('bChImages').onclick = (ev) => { ev.stopPropagation(); ouvreRecherche(); };
+
   /* le « split » de Mnemart (portrait qui s'écarte à la 1re image) : Mneméducation a sa propre mise en page, on ne l'ajoute pas tout seul */
   fixSplit = () => false;
   saveWork = enregistre;   // le bouton 💾, Ctrl+S et « Enregistrer » à la fermeture d'un texte passent tous par ici

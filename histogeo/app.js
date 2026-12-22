@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v40';
+const APP_VERSION = 'v41';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -2743,6 +2743,7 @@ function repondu(juste) {
      consigne, les réponses et les sorciers */
   $('nat-sentence').insertAdjacentHTML('beforeend', `<span class="mm-explic-tableau">${nbspFr(q.explication)}</span>`);
   if (q.carteLieu) $('nat-sentence').insertAdjacentHTML('beforeend', `<span class="mm-figure hg-lieu-correction">${q.carteLieu}</span>`);   /* v25 : où se trouve le lieu cité */
+  { const auto = typeof carteAuto === 'function' ? carteAuto(q) : ''; if (auto) $('nat-sentence').insertAdjacentHTML('beforeend', `<span class="mm-figure hg-lieu-correction">${auto}</span>`); }   /* 22 déc. : la carte du lieu cité, trouvée toute seule */
   $('nat-correction-details').innerHTML = '';
   $('nat-correction').classList.remove('hidden');
   $('nat-verdict-square').className = `verdict-square ${juste ? (game.essais === 0 ? 'correct' : 'half') : 'wrong'}`;
@@ -2750,7 +2751,7 @@ function repondu(juste) {
   $('nat-next-button').textContent = game.index + 1 < game.questions.length ? 'Suivant →' : 'Voir mon score →';
   showCharacter(juste ? 'good' : 'bad');
   /* s'il y a une figure (souvent complétée par la correction), le sorcier la libère au bout de 4 secondes */
-  if (q.figure || q.figureCorrection || q.carteLieu) retireSorcier(4000);
+  if (q.figure || q.figureCorrection || q.carteLieu || document.querySelector('#nat-sentence .hg-lieu-correction')) retireSorcier(4000);
   setTimeout(() => $('nat-next-button').focus({ preventScroll: true }), 60);
 }
 function nextQuestion() {
@@ -2841,6 +2842,67 @@ function showResults() {
   if (sorciers) speak(texte.replace(/^[^:]+: /, '').replace(/[«»]/g, ''), CHARACTERS[id].voix, content ? 'good' : 'bad');
 }
 
+/* ============================================================
+   LA CARTE DU LIEU CITÉ, POUR TOUTES LES QUESTIONS (22 déc. 2026, demande de Stéphane)
+   « Dès qu'il y a une indication de lieu, en géographie ou même en histoire, il faudrait une petite carte à côté de
+     l'autre image. » En v25, la carte de la correction était posée à la main, question par question (champ « lieu »).
+   Désormais, pour toute question qui n'en a pas, le programme cherche dans la question, la réponse et l'explication
+   les lieux que ses cartes connaissent (hg-cartes.js : 292 villes, pays, fleuves, mers, régions, détroits…) et dessine
+   la carte qui les situe et les nomme, avec la correction (jamais avant : elle donnerait souvent la réponse).
+   Une question qui est déjà une carte n'en reçoit pas une deuxième. Une carte posée à la main reste prioritaire.
+   ============================================================ */
+const LIEUX_AUTO = (() => {
+  const exclus = /^(monde\|continent:Europe|[a-z]+\|pays:la France|europe\|groupe:.*|monde\|lieu:Washington|france\|montagne:la Corse|europe\|lieu:Genève \(Calvin\)|europe\|zone:.*|france\|zone:.*)$/;
+  const L = [];
+  Object.keys(ELEMENTS).forEach((id) => {
+    if (exclus.test(id)) return;
+    const nom = nomDe(id);
+    const noms = new Set();
+    let n = nom.replace(/^(l'|le |la |les )/, '').replace(/[«»]/g, '').replace(/\s+/g, ' ').trim();
+    const par = n.match(/^(.*?)\s*\((.*)\)$/);
+    if (par) { n = par[1]; if (!/Guyane|Calvin/.test(par[2])) noms.add(par[2]); }
+    if (/^glacier où/.test(n)) n = 'Ötzi';
+    noms.add(n);
+    const sans = n.replace(/^(île de |canal de |détroit de |détroit d')/, ''); if (sans !== n && /^[A-ZÉÖ]/.test(sans)) noms.add(sans);
+    if (/^mer Méditerranée$/.test(n)) noms.add('Méditerranée');
+    if (/^océan (Atlantique|Pacifique|Arctique)$/.test(n)) noms.add(n.split(' ')[1]);
+    noms.forEach((t) => L.push({ id, famille: id.split('|')[0], t }));
+  });
+  /* un même nom peut être sur plusieurs cartes (Paris : France et monde) : on les garde ensemble */
+  const parNom = new Map(); L.forEach((x) => { if (!parNom.has(x.t)) parNom.set(x.t, []); parNom.get(x.t).push(x); });
+  const G = [...parNom.entries()].map(([t, ids]) => ({ t, ids, re: new RegExp(`(?<![\\p{L}\\-'’])${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\-])`, 'gu') }));
+  G.sort((a, b) => b.t.length - a.t.length);   /* les noms longs d'abord : « La Nouvelle-Orléans » avant « Orléans » */
+  return G;
+})();
+/* texte : question + réponse + explication ; reponse : la réponse seule (en cas d'égalité, la carte qui la montre) */
+function lieuxCites(texte, reponse = '') {
+  let t = String(texte || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;|\u00a0|\u202f/g, ' ');
+  const trouves = [];
+  LIEUX_AUTO.forEach((g) => {
+    g.re.lastIndex = 0;
+    t = t.replace(g.re, (m0, pos) => { g.ids.forEach((x) => trouves.push({ ...x, pos })); return ' '.repeat(m0.length); });   /* effacé : « Congo » ne se retrouve pas dans « République démocratique du Congo » */
+  });
+  if (!trouves.length) return [];
+  const rep = String(reponse || '').replace(/<[^>]+>/g, ' ');
+  const dansRep = (x) => !!rep && new RegExp(`(?<![\\p{L}\\-])${x.t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\-])`, 'u').test(rep);
+  /* une seule carte : celle (Antiquité, France, Europe, monde) qui contient le plus de lieux cités */
+  const antiqueOk = /av\.? J\.-C\.|Antiquit|antique|romain|Romains|grec|Grecs|Gaulois|gaulois|pharaon|Égypte ancienne|cité-État|Alexandre|César/.test(texte) || !/\b(1[0-9]{3}|20[0-9]{2})\b/.test(String(texte));
+  const ordre = ['antique', 'france', 'europe', 'monde'];
+  const parFam = {};
+  trouves.forEach((x) => { if (x.famille === 'antique' && !antiqueOk) return; const m = (parFam[x.famille] = parFam[x.famille] || new Map()); if (!m.has(nomDe(x.id))) m.set(nomDe(x.id), x); });
+  let fam = null, best = 0;
+  ordre.forEach((f) => { if (!parFam[f]) return; const n = parFam[f].size + ([...parFam[f].values()].some(dansRep) ? 0.5 : 0); if (n > best) { best = n; fam = f; } });
+  if (!fam) return [];
+  return [...parFam[fam].values()].sort((a, b) => a.pos - b.pos).slice(0, 3).map((x) => x.id);
+}
+function carteAuto(q) {
+  try {
+    if (q.carteLieu && /hg-carte/.test(q.carteLieu)) return '';          /* une carte posée à la main */
+    if (q.figure && /hg-carte(?!-lieu)/.test(q.figure)) return '';      /* la question est déjà une carte */
+    const ids = lieuxCites(`${q.enonce || ''} ${q.rep || q.bonne || ''} ${q.explication || ''}`, q.rep || q.bonne || '');
+    return ids.length ? figLieux(ids) : '';
+  } catch (e) { return ''; }
+}
 
 /* ------------------------------------------------------------
    SCORES : enregistrés dans le compte (users/{identifiant}/mnemohistogeo), et envoyés par e-mail à la famille

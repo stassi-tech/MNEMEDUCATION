@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
- "atelier": "v10",
- "maj": "2026-12-22T08:45:12.186Z",
+ "atelier": "v11",
+ "maj": "2026-12-22T13:03:22.781Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -111,9 +111,6 @@
     "Carte de l'Empire romain en 118 après J.-C.jpg",
     ""
    ],
-   "docOu": "c"
-  },
-  "q4xw9e1": {
    "docOu": "c"
   },
   "q1jl5jk1": {
@@ -949,14 +946,15 @@
     "Lionel Royer - Vercingetorix Throwing down His Weapons at the feet of Julius Caesar.jpg",
     "Vercingétorix jette ses armes aux pieds de César, peint par Lionel Royer en 1899"
    ],
-   "docOu": "c"
+   "legOu": "c"
   },
   "q1a5fubm": {
    "doc": [
     "Lionel Royer - Vercingetorix Throwing down His Weapons at the feet of Julius Caesar.jpg",
     "Vercingétorix jette ses armes aux pieds de César, peint par Lionel Royer en 1899"
    ],
-   "docOu": "c"
+   "q": "Où Vercingétorix a-t-il été vaincu par les Romains?",
+   "legOu": "c"
   },
   "qb815pc": {
    "doc": [
@@ -1973,13 +1971,6 @@
     "Notre-Dame de Paris"
    ]
   },
-  "q18tc8kx": {
-   "doc": [
-    "Benjamin-Constant-The Entry of Mahomet II into Constantinople-1876.jpg",
-    " Jean-Joseph Benjamin-Constant, \"L’Entrée du sultan Mehmet II à Constantinople le vingt-neuf mai 1453\", 1876"
-   ],
-   "docOu": "c"
-  },
   "qjnbse7": {
    "q": "Dans le tableau d'Holbein, quels objets montrent l'intérêt des Ambassadeurs pour les grandes découvertes ?"
   },
@@ -2130,7 +2121,7 @@
     "Lionel Royer - Vercingetorix Throwing down His Weapons at the feet of Julius Caesar.jpg",
     "Vercingétorix jette ses armes aux pieds de César, peint par Lionel Royer en 1899"
    ],
-   "docOu": "c"
+   "legOu": "c"
   },
   "q1lxfg84": {
    "doc": [
@@ -2439,6 +2430,16 @@
   },
   "q19b7v0w": {
    "e": "On passe des chasseurs-cueilleurs nomades à des agriculteurs <strong>sédentaires</strong>."
+  },
+  "q1h02be8": {
+   "doc": [
+    "Benjamin-Constant-The Entry of Mahomet II into Constantinople-1876.jpg",
+    " Jean-Joseph Benjamin-Constant, \"L’Entrée du sultan Mehmet II à Constantinople le vingt-neuf mai 1453\", 1876"
+   ],
+   "docOu": "c"
+  },
+  "q4xw9e1": {
+   "legOu": "c"
   }
  },
  "ajouts": []
