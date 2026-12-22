@@ -1,0 +1,94 @@
+/* ======================================================================================
+   MNEMEDUCATION — prononciation.js (23 déc. 2026, demande de Stéphane : brancher le Super quiz sur les mêmes réglages
+   de prononciation que les autres applis). Le Super quiz n'avait aucune table : il lisait les mots tels quels.
+   Ce fichier donne window.MNEMO_PRON.fix(texte, voix) :
+   1. les règles générales des autres applis (Hawkins, « tous » pronom, liaison après « on », « ne l'est », noms en -os) ;
+   2. la table commune et les tables propres à chaque voix ;
+   3. les écritures publiées par l'atelier de prononciation (copie gardée sur l'appareil par les autres applis du site,
+      puis la version à jour de Firebase quand elle est disponible).
+   ====================================================================================== */
+(function () {
+const PRON_COMMUNE = {
+  'sœur': 'seur',
+  'soeur': 'seur',
+  'poisson': 'Pouasson',
+  'paul': 'pol',
+  /* v104 : export de l'atelier de prononciation du 25 novembre */
+  'claquaient': 'clakè', 'claquais': 'clakè', 'claquait': 'clakè',
+  'colomb': 'colon', 'gizeh': 'guizé', 'juteuses': 'jutt-euse',
+  'moyen âge': 'moyen-âge', 'oeuf': 'euf', 'oeufs': 'eux', 'œuf': 'euf', 'œufs': 'eux',
+  'sandwich': 'sand-witch', 'semer': 'semé', 'trampoline': 'tranpoline',
+  /* v104 : liaisons oubliées ou fautives signalées par Stéphane, et mots mal lus */
+  'sommes allés': 'sommes zallés', 'sommes allées': 'sommes zallées',
+  "s'est assis": "s'est tassis", "s'est assise": "s'est tassise",
+  'vont à': 'von ta', 'fait un': 'fai tun', 'en amérique': 'en nAmérique',
+  'nez orange': 'né orange', 'chacun aura': 'chacun, aura',
+  'chassent': 'chasse', 'montons': 'mon-tons', 'gelaient': 'jelè', 'levons': 'leuvons',
+  'les os': 'lé zo', 'des os': 'dé zo', 'ses os': 'sé zo',
+  /* 7 déc. 2026 : signalés par Stéphane (mots lus à l'anglaise, liaisons oubliées) */
+  'mœurs': 'meurs', 'moeurs': 'meurs', 'multiplications': 'multiplicassion', 'logarithmes': 'logaritme', 'logarithme': 'logaritme',
+  'cent ans': 'sen tan', 'cents ans': 'sen zan', 'un an': 'un nan',
+};
+const PRON_PAR_VOIX = {
+  'français france': { 'paul': '' },
+  'français canada': { 'paul': '' },
+  'hortense': { 'paul': '', 'sandwich': 'sandwitch' },
+  'julie': { 'paul': '', 'sandwich': 'sandwitch' },
+  'paul': { 'paul': '', 'sandwich': 'sandwitch' },
+  'vivienne': { 'poisson': 'Poisson', 'juteuses': 'juteuse' },
+  'rémy': { 'poisson': 'Poisson', 'juteuses': 'juteuse' },
+  'jean': { 'juteuses': 'juteuse' }, 'antoine': { 'juteuses': 'juteuse' }, 'thierry': { 'juteuses': 'juteuse' },
+  'denise': { 'juteuses': 'juteuse' }, 'henri': { 'juteuses': 'juteuse' }, 'eloise': { 'juteuses': 'juteuse' },
+};
+const sansAccents = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[()\-_]+/g, ' ').replace(/\s+/g, ' ').trim();
+function pronOverrides(voice) {
+  const name = sansAccents(voice && voice.name);
+  if (!name) return null;
+  const hits = Object.keys(PRON_PAR_VOIX).filter((part) => name.includes(sansAccents(part))).sort((a, b) => a.length - b.length);
+  return hits.length ? Object.assign({}, ...hits.map((h) => PRON_PAR_VOIX[h])) : null;
+}
+const CLE = 'mnemo-prononciations-publiees';
+function applique(d) {
+  if (!d || typeof d !== 'object') return;
+  Object.assign(PRON_COMMUNE, d.c || {});
+  Object.entries(d.v || {}).forEach(([voix, table]) => { PRON_PAR_VOIX[voix] = Object.assign({}, PRON_PAR_VOIX[voix] || {}, table); });
+}
+try { applique(JSON.parse(localStorage.getItem(CLE) || 'null')); } catch (e) {}
+delete PRON_COMMUNE['en amérique'];
+PRON_COMMUNE.exploration = 'explorassion';
+function charge(db) {
+  try {
+    db.collection('prononciations').doc('commun').get().then((s) => {
+      if (!s.exists) return;
+      const d = s.data(), garde = { c: d.c || {}, v: d.v || {} };
+      applique(garde); try { localStorage.setItem(CLE, JSON.stringify(garde)); } catch (e) {}
+    }).catch(() => {});
+  } catch (e) {}
+}
+const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const OS_MUET = new Set(['gros', 'dos', 'repos', 'propos', 'clos', 'enclos', 'éclos', 'héros', 'os', 'nos', 'vos', 'chaos', 'tournedos', 'dispos', 'campos', 'los']);
+const OS_SAVANTS = new Set(['démos', 'logos', 'ethos', 'pathos', 'cosmos', 'kosmos', 'kouros', 'thanatos', 'éros', 'chronos', 'rhinocéros', 'albatros', 'mérinos', 'tacos', 'nachos', 'lotos', 'bios', 'topos']);
+const FORCES = { hawkins: 'Hôkinns' };
+function regles(t) {
+  return String(t || '')
+    .replace(/(?<![\p{L}\p{N}])(hawkins)(?![\p{L}\p{N}])/giu, (m) => FORCES[m.toLowerCase()] || m)
+    .replace(/(?<![\p{L}])(ne|n['’]) ?l['’]est(?![\p{L}])/giu, (m, ne) => `${/^n['’]$/i.test(ne) ? ne : ne + ' '}lè`)
+    .replace(/(?<![\p{L}\p{N}-])([Oo]n) (?=[aeiouyàâéèêëîïôöùûüœAEIOUYÀÂÉÈÊÎÔŒ])/gu, "$1 n'")
+    .replace(/(?<![\p{L}\p{N}'’-])(tous|Tous|TOUS)(?![\p{L}\p{N}'’-])(?!\s+(?:les|ces|mes|tes|ses|nos|vos|leurs|ceux|celles|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|vingt|trente|cent|mille|\d)(?![\p{L}]))/gu, (m) => m + 's')
+    .replace(/(?<![\p{L}\p{N}'’-])(\p{L}{2,}os)(?![\p{L}\p{N}'’-])/gu, (m) => { const b = m.toLowerCase(); if (OS_MUET.has(b)) return m; return (OS_SAVANTS.has(b) || /^\p{Lu}\p{Ll}/u.test(m)) ? m + 's' : m; });
+}
+function fix(text, voice) {
+  let out = regles(text);
+  const NB = '(?<![\\p{L}\\p{N}])', NA = '(?![\\p{L}\\p{N}])';
+  const vo = pronOverrides(voice) || {};
+  const keys = [...new Set([...Object.keys(PRON_COMMUNE), ...Object.keys(vo)])].sort((a, b) => b.length - a.length);
+  keys.forEach((k) => {
+    const right = Object.prototype.hasOwnProperty.call(vo, k) ? vo[k] : PRON_COMMUNE[k];
+    if (right === '' || right === undefined) return;
+    const pluriel = /\s/.test(k) ? '' : '(?:s|x)?';
+    out = out.replace(new RegExp(`${NB}${reEsc(k)}${pluriel}${NA}`, 'giu'), right);
+  });
+  return out.replace(/-t-(il|elle|on|ils|elles)(?![\p{L}])/giu, ' t$1').replace(/(?<![\p{L}])est-(il|elle|on|ils|elles)(?![\p{L}])/giu, 'èt$1');
+}
+window.MNEMO_PRON = { fix, charge };
+})();

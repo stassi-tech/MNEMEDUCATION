@@ -221,7 +221,7 @@
      enlevées (sansImages) ; ici, après la question et après la correction, ces images sont retirées du tableau.
      Chaque image a un nom stable : « f:nom du fichier » pour une photo, « carte », « frise », « dessin », « jaquette ». */
   const SANS_IMAGES = {};
-  function imagesDe(zone) {
+  function imagesDeZone(zone) {
     const L = [];
     if (!zone) return L;
     zone.querySelectorAll('.hg-jaquette, .mj-bloc').forEach((el) => { if (!el.parentElement.closest('.hg-jaquette, .mj-bloc')) L.push({ id: 'jaquette', el: el.closest('.hg-jaquette') || el }); });
@@ -239,7 +239,7 @@
     });
     return L;
   }
-  window.MNEMO_IMAGES_DE = imagesDe;
+  window.MNEMO_IMAGES_DE = imagesDeZone;
   window.MNEMO_ID_FICHIER = (f) => `f:${cleFichier(f)}`;
   async function cleCourante() {
     const g = ev('game'), q = g && g.questions && g.questions[g.index];
@@ -257,7 +257,7 @@
     const sans = SANS_IMAGES[k.c]; if (!sans) return;
     const g = ev('game'); if (!g || g.questions[g.index] !== k.q) return;
     const zone = document.getElementById('nat-sentence');
-    imagesDe(zone).forEach(({ id, el }) => {
+    imagesDeZone(zone).forEach(({ id, el }) => {
       if (!sans.includes(id) || !el.isConnected) return;
       const boite = el.parentElement; el.remove();
       if (boite && boite !== zone && /mnemo-images|mnemo-cote|mm-figure/.test(boite.className) && !boite.querySelector('img, svg')) boite.remove();
@@ -458,12 +458,16 @@
   }
 
   /* --- Pour l'atelier : la liste de toutes les questions de l'application --- */
-  async function sourcesDuProgramme() {
+  /* v16 (23 déc. 2026, Stéphane : « les jeux sont devenus extrêmement lents ») : les programmes étaient retéléchargés en entier,
+     sans cache, plusieurs fois à chaque ouverture de page (plus d'un méga-octet chaque fois). Les adresses portent déjà leur
+     numéro de version (app.js?v=…) : le navigateur peut donc reprendre sa copie, et on ne les lit qu'une fois, toutes en même temps. */
+  let SOURCES = null;
+  function sourcesDuProgramme() {
+    if (SOURCES) return SOURCES;
     const ici = location.origin;
     const srcs = [...document.scripts].map((s) => s.src).filter((s) => s && s.startsWith(ici) && !/corrections\.js/.test(s));
-    const textes = [];
-    for (const s of srcs) { try { textes.push(await (await fetch(s, { cache: 'no-store' })).text()); } catch (e) {} }
-    return textes.join('\n');
+    SOURCES = Promise.all(srcs.map((s) => fetch(s).then((r) => r.text()).catch(() => ''))).then((L) => L.join('\n'));
+    return SOURCES;
   }
   /* des noms lisibles pour les séries : « CE1 – CE2 · Solides et liquides » plutôt que « B_ETATS » */
   function nomsLisibles(src) {

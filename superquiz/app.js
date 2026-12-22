@@ -22,7 +22,7 @@
    le total reste de 4 000 : on a retiré autant de questions fabriquées en français et en sciences.
    Une question : [identifiant, catégorie, niveau, question, bonne réponse, [mauvaises réponses], explication, voix, figure, images de la correction]
    ============================================================ */
-const APP_VERSION = 'v8';
+const APP_VERSION = 'v9';
 const $ = (id) => document.getElementById(id);
 const CATS = {
   fr: { nom: 'Français', court: 'Français', coul: '#9a5b2a' },
@@ -144,6 +144,7 @@ function demarreCompte() {
   try {
     firebase.initializeApp(FIREBASE_CONFIG);
     auth = firebase.auth(); db = firebase.firestore();
+    try { if (window.MNEMO_PRON) window.MNEMO_PRON.charge(db); } catch (e) {}   /* v9 : les écritures publiées par l'atelier */
     try { db.settings({ experimentalAutoDetectLongPolling: true }); } catch (e) {}
   } catch (e) { console.warn('Firebase', e); }
   if (!auth) { majCompte(); chargeProgres(); return; }
@@ -397,8 +398,12 @@ $('ecouter').addEventListener('click', () => {
   speechSynthesis.cancel();
   const [, , , texte, , , , voix] = P.q;
   const reps = [...$('reponses').querySelectorAll('.rep')].map((b) => plat(b.innerHTML));
-  const u = new SpeechSynthesisUtterance(`${voix || plat(texte).replace(/…/g, ', …')}. ${reps.join(' ? ')} ?`);
-  u.lang = 'fr-FR'; const v = speechSynthesis.getVoices().find((x) => /^fr/i.test(x.lang)); if (v) u.voice = v; u.rate = 0.95;
+  /* v9 (23 déc. 2026) : la même prononciation que les autres applis (prononciation.js : règles, tables, réglages de l'atelier) */
+  const v = speechSynthesis.getVoices().find((x) => /^fr/i.test(x.lang));
+  let dit = `${voix || plat(texte).replace(/…/g, ', …')}. ${reps.join(' ? ')} ?`;
+  try { if (window.MNEMO_PRON) dit = window.MNEMO_PRON.fix(dit, v || null); } catch (e) {}
+  const u = new SpeechSynthesisUtterance(dit);
+  u.lang = 'fr-FR'; if (v) u.voice = v; u.rate = 0.95;
   speechSynthesis.speak(u);
 });
 
