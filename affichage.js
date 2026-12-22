@@ -904,6 +904,10 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
       try {
         t = String(t).replace(/(?<![\p{L}])(ne|n['’]) ?l['’]est(?![\p{L}])/giu, (m, ne) => `${/^n['’]$/i.test(ne) ? ne : ne + ' '}lè`)
           .replace(/(?<![\p{L}\p{N}-])([Oo]n) (?=[aeiouyàâéèêëîïôöùûüœAEIOUYÀÂÉÈÊÎÔŒ])/gu, "$1 n'");
+        /* v28 (23 déc. 2026, Stéphane : « impossible de régler Hawkins dans l'atelier ») : quelques mots réglés ici, AVANT la table de
+           l'atelier, pour qu'aucune écriture publiée ne puisse les défaire. */
+        const FORCES = { hawkins: 'Hôkinns' };
+        t = t.replace(/(?<![\p{L}\p{N}])(hawkins)(?![\p{L}\p{N}])/giu, (m) => FORCES[m.toLowerCase()] || m);
         /* v27 (23 déc. 2026, Stéphane) : « tous » pronom se dit « touss » (« ils ont presque tous disparu », « bonjour à tous ») ;
            devant un déterminant ou un nombre (« tous les jours », « tous ces élèves », « tous deux »), il reste muet. */
         t = t.replace(/(?<![\p{L}\p{N}'’-])(tous|Tous|TOUS)(?![\p{L}\p{N}'’-])(?!\s+(?:les|ces|mes|tes|ses|nos|vos|leurs|ceux|celles|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|vingt|trente|cent|mille|\d)(?![\p{L}]))/gu, (m) => m + 's');
