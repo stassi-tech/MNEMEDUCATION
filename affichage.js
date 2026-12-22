@@ -634,6 +634,17 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
   const plat = (t) => net(t).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   const ETIQUETTE = /^(Question de cours|Question de culture|Question sur le bilan|Question sur le diaporama|Question)\s+/i;
   const PETIT = /^(Le|La|Les|L'|L’|Un|Une|Des|Du|De|D'|D’|En|Au|Aux|À|Dans|Sur|Par|Pour|Avec|Il|Elle|Ils|Elles|On|Son|Sa|Ses|Leur|Leurs|Ce|Cet|Cette|Ces)(?=[\s'’])/;
+  const MOTS_VIDES = new Set('les des une est que qui dans pour par avec sur aux son ses leur leurs elle ils sont ont cette ces pas plus tout comme mais'.split(' '));
+  const motsDe = (t) => new Set(plat(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(' ').filter((w) => w.length > 2 && !MOTS_VIDES.has(w)));
+  /* la première phrase de l'explication est une vraie phrase (au moins cinq mots) qui reprend au moins 60 % des mots de la phrase-réponse */
+  function redit(phrase, explication) {
+    const premiere = net(explication).split(/(?<=[.!?])\s/)[0] || '';
+    if (premiere.split(' ').length < 5 || net(explication).length < net(phrase).length) return false;
+    const a = motsDe(phrase), b = motsDe(premiere); if (!a.size) return false;
+    let n = 0; a.forEach((w) => { if (b.has(w)) n += 1; });
+    return n / a.size >= 0.6;
+  }
+  window.MNEMO_REDIT = redit;
   function complete(q) {
     if (!q || typeof q !== 'object' || q.__phrase) return q;
     const e = typeof q.enonce === 'string' ? q.enonce : null, rep = q.bonne ?? q.rep;
@@ -648,6 +659,9 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
     if (PETIT.test(r)) r = r.charAt(0).toLowerCase() + r.slice(1);
     const deja = plat(q.explication), ps = plat(stem), pr = plat(r);
     if (deja.startsWith(ps) && deja.includes(pr)) return q;   /* l'explication est déjà la phrase complète */
+    /* v14 (22 déc. 2026, Stéphane : « on a pratiquement deux fois la même explication ; il suffit de garder la plus développée ») :
+       si la première phrase de l'explication redit déjà la même chose, on n'ajoute pas la phrase-réponse */
+    if (redit(`${stem} ${r}`, q.explication)) return q;
     const colle = /['’]$/.test(stem) ? '' : ' ';
     q.explication = `<span class="mnemo-phrase">${stem}${colle}<strong>${r}</strong>.</span> ${q.explication}`;
     q.__phrase = true;

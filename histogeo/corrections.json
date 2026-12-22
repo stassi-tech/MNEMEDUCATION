@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v11",
- "maj": "2026-12-22T13:22:17.694Z",
+ "maj": "2026-12-22T13:58:06.537Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -893,19 +893,21 @@
     "Jules Ferry, par Léon Bonnat"
    ],
    "legOu": "c",
-   "q": "Qui a rendu l'école gratuite et obligatoire ?"
+   "q": "Qui a rendu l'école gratuite et obligatoire en France?"
   },
   "q1t79u88": {
    "doc": [
     "JulesFerryBonnat.jpg",
     "Jules Ferry, par Léon Bonnat"
-   ]
+   ],
+   "q": "En France, l'école après les lois de Jules Ferry est…"
   },
   "q16h2hy0": {
    "doc": [
     "JulesFerryBonnat.jpg",
     "Jules Ferry, par Léon Bonnat"
-   ]
+   ],
+   "q": "Qu'a fait Jules Ferry pour l'école en France ?"
   },
   "qgprepe": {
    "doc": [
@@ -920,7 +922,8 @@
    "doc": [
     "JulesFerryBonnat.jpg",
     "Jules Ferry, par Léon Bonnat"
-   ]
+   ],
+   "q": "En France, la loi Ferry de 1882 rend l'école primaire…"
   },
   "q1yglyhj": {
    "doc": [
@@ -1975,6 +1978,12 @@
   "qjnbse7": {
    "q": "Dans le tableau d'Holbein, quels objets montrent l'intérêt des Ambassadeurs pour les grandes découvertes ?"
   },
+  "q156okpj": {
+   "q": "Si on enlève aux naissances les décès, on obtient..."
+  },
+  "qpnql5i": {
+   "q": "Si aux arrivées de population on enlève les départs, on obtient …"
+  },
   "q1ax6b1g": {
    "e": "Le <strong>tropique du Cancer</strong> (23° Nord) ; au sud, le <strong>tropique du Capricorne</strong> (23° Sud). Entre les deux : la zone intertropicale, chaude."
   },
@@ -2437,12 +2446,6 @@
   },
   "q4xw9e1": {
    "legOu": "c"
-  },
-  "q1aexl0d": {
-   "q": "Si on enlève aux naissances les décès, on obtient..."
-  },
-  "q4xlng": {
-   "q": "Si aux arrivées de population on enlève les départs, on obtient …"
   }
  },
  "ajouts": []

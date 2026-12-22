@@ -377,10 +377,18 @@
   async function appliquePhrases(C) {
     let P = null;
     try { const r = await fetch('phrases.json', { cache: 'no-cache' }); if (r.ok) P = await r.json(); } catch (e) {}
-    if (!P || !Object.keys(P).length) return;
     const modifs = (C && C.modifs) || {};
     const src = await sourcesDuProgramme();
     const noms = [...new Set([...src.matchAll(/^(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=/gm)].map((m) => m[1]))];
+    /* v11 (22 déc. 2026) : une question écrite dans le programme peut, elle aussi, réserver ses images à la correction
+       (docOu: 'c', comme dans l'atelier) ; elle peut en avoir plusieurs (docs). Exemple : la Gaule devenue romaine,
+       avec le théâtre d'Orange, les thermes de Lutèce et un forum. */
+    const places = new WeakSet();
+    parcours(noms, (x) => {
+      if (forme(x) !== 'objet' || places.has(x) || !x.docOu || !Array.isArray(x.doc)) return;
+      places.add(x); placeImage(x);
+    });
+    if (!P || !Object.keys(P).length) return;
     const faits = new WeakSet(); let n = 0;
     parcours(noms, (x, chemin, parent, ctx) => {
       const f = forme(x);
@@ -461,7 +469,7 @@
     };
   }
 
-  window.MNEMO_CORRECTIONS = { inventaire, applique, figureDoc, urlImage, cle: (x) => CLES.get(x), version: 'v10' };
+  window.MNEMO_CORRECTIONS = { inventaire, applique, figureDoc, urlImage, cle: (x) => CLES.get(x), version: 'v11' };
   surveilleImagesLocales();
   if (ATELIER) return;
   brancheImages();
