@@ -66,7 +66,7 @@
    v47 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v48 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v68';
+const APP_VERSION = 'v69';
 /* v66 (22 déc. 2026) : « Écris sous forme décimale : 10 puissance −4 » donnait 0 (le nombre était arrondi au millième) : on garde tous les chiffres après la virgule. */
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
@@ -1979,9 +1979,9 @@ GEN.cmdroites = (p) => {
   const notion = 'Droites perpendiculaires et parallèles';
   if (p >= 0.6 && Math.random() < 0.4) {
     const F = pick([
-      ['Pour tracer une droite <strong>perpendiculaire</strong> à une autre, j\'utilise…', 'l\'équerre', 'On pose un côté de l\'angle droit de <strong>l\'équerre</strong> sur la droite, et on trace le long de l\'autre côté.'],
-      ['Pour vérifier que deux droites sont <strong>parallèles</strong>, je peux utiliser…', 'l\'équerre', 'Avec <strong>l\'équerre</strong> (et la règle), on vérifie que l\'écart entre les deux droites reste le même : elles sont perpendiculaires à une même troisième droite.'],
-      ['Pour reporter une longueur sans la mesurer, j\'utilise…', 'le compas', 'On prend la longueur avec l\'écartement du <strong>compas</strong>, et on la reporte ailleurs.'],
+      ['Quel instrument est-ce que j\'utilise pour tracer une droite <strong>perpendiculaire</strong> à une autre ?', 'l\'équerre', 'On pose un côté de l\'angle droit de <strong>l\'équerre</strong> sur la droite, et on trace le long de l\'autre côté.'],
+      ['Quel instrument est-ce que je peux utiliser pour vérifier que deux droites sont <strong>parallèles</strong> ?', 'l\'équerre', 'Avec <strong>l\'équerre</strong> (et la règle), on vérifie que l\'écart entre les deux droites reste le même : elles sont perpendiculaires à une même troisième droite.'],
+      ['Quel instrument est-ce que j\'utilise pour reporter une longueur sans la mesurer ?', 'le compas', 'On prend la longueur avec l\'écartement du <strong>compas</strong>, et on la reporte ailleurs.'],
     ]);
     return { enonce: F[0], choix: Object.keys(INSTRUMENTS).map((v) => ({ v, html: `${INSTRUMENTS[v]} ${capitalize(v)}` })), bonne: F[1], rep: F[1], notion, explication: F[2] };
   }
@@ -2073,9 +2073,9 @@ GEN.cmsolides = (p) => {
   const notion = 'Les solides';
   if (Math.random() < 0.3) {
     const F = pick([
-      ['Les deux bases d\'un cylindre sont des…', 'disques', ['disques', 'carrés', 'triangles'], 'Le cylindre a deux bases qui sont des <strong>disques</strong>, reliées par une face courbe.'],
-      ['Les faces latérales d\'un prisme droit sont des…', 'rectangles', ['rectangles', 'triangles', 'disques'], 'Les faces latérales d\'un prisme droit sont des <strong>rectangles</strong> ; ses deux bases sont des polygones identiques.'],
-      ['Les faces latérales d\'une pyramide sont des…', 'triangles', ['triangles', 'rectangles', 'carrés'], 'Les faces latérales d\'une pyramide sont des <strong>triangles</strong>, qui se rejoignent au sommet.'],
+      ['Quelle forme ont les deux bases d\'un cylindre ?', 'disques', ['disques', 'carrés', 'triangles'], 'Le cylindre a deux bases qui sont des <strong>disques</strong>, reliées par une face courbe.'],
+      ['Quelle forme ont les faces latérales d\'un prisme droit ?', 'rectangles', ['rectangles', 'triangles', 'disques'], 'Les faces latérales d\'un prisme droit sont des <strong>rectangles</strong> ; ses deux bases sont des polygones identiques.'],
+      ['Quelle forme ont les faces latérales d\'une pyramide ?', 'triangles', ['triangles', 'rectangles', 'carrés'], 'Les faces latérales d\'une pyramide sont des <strong>triangles</strong>, qui se rejoignent au sommet.'],
     ]);
     return { enonce: F[0], choix: F[2].map((v) => ({ v, html: capitalize(v) })), bonne: F[1], rep: F[1], notion, explication: F[3] };
   }
@@ -2421,7 +2421,7 @@ GEN.proba = (p) => {
       ['Obtenir 6 en lançant un dé à 6 faces.', 'peu probable', 'Une seule face sur six : c\'est <strong>peu probable</strong> (1/6), mais possible.'],
       ['Tirer une boule rouge dans un sac qui contient 9 boules rouges et 1 bleue.', 'très probable', 'Neuf boules sur dix sont rouges : c\'est <strong>très probable</strong> (9/10).'],
     ]);
-    return { enonce: `<span class="mm-pb">${E[0]}</span>Cet événement est…`, choix: ['impossible', 'peu probable', 'une chance sur deux', 'très probable', 'certain'].map((v) => ({ v, html: capitalize(v) })), bonne: E[1], rep: E[1], notion, explication: E[2] };
+    return { enonce: `<span class="mm-pb">${E[0]}</span>Comment qualifier cet événement ?`, choix: ['impossible', 'peu probable', 'une chance sur deux', 'très probable', 'certain'].map((v) => ({ v, html: capitalize(v) })), bonne: E[1], rep: E[1], notion, explication: E[2] };
   }
   const b = { rouge: rnd(1, 5), bleue: rnd(1, 5), verte: rnd(0, 4) };
   if (!b.verte) delete b.verte;
@@ -2463,9 +2463,9 @@ GEN.nota = (p) => {
   const notion = 'Les notations';
   if (Math.random() < 0.35) {
     const F = pick([
-      ['Le point M appartient à la droite (d). On écrit…', 'M ∈ (d)', ['M ∉ (d)', 'M = (d)', '(d) ∈ M'], 'Le symbole <strong>∈</strong> veut dire « appartient à » : <strong>M ∈ (d)</strong>. Le symbole ∉ veut dire « n\'appartient pas à ».'],
-      ['La longueur du segment [AB] s\'écrit…', 'AB', ['[AB]', '(AB)', '[AB)'], 'La <strong>longueur</strong> s\'écrit sans crochets : <strong>AB</strong> = 5 cm. [AB] désigne le segment lui-même.'],
-      ['Le milieu d\'un segment [AB] est le point qui…', 'est sur [AB], à égale distance de A et de B', ['est à égale distance de A et de B, n\'importe où', 'est l\'une des extrémités'], 'Le milieu I de [AB] est <strong>sur le segment</strong> et vérifie <strong>IA = IB</strong>.'],
+      ['Le point M appartient à la droite (d). Comment est-ce qu\'on l\'écrit ?', 'M ∈ (d)', ['M ∉ (d)', 'M = (d)', '(d) ∈ M'], 'Le symbole <strong>∈</strong> veut dire « appartient à » : <strong>M ∈ (d)</strong>. Le symbole ∉ veut dire « n\'appartient pas à ».'],
+      ['Comment s\'écrit la longueur du segment [AB] ?', 'AB', ['[AB]', '(AB)', '[AB)'], 'La <strong>longueur</strong> s\'écrit sans crochets : <strong>AB</strong> = 5 cm. [AB] désigne le segment lui-même.'],
+      ['Qu\'est-ce que le milieu d\'un segment [AB] ?', 'est sur [AB], à égale distance de A et de B', ['est à égale distance de A et de B, n\'importe où', 'est l\'une des extrémités'], 'Le milieu I de [AB] est <strong>sur le segment</strong> et vérifie <strong>IA = IB</strong>.'],
     ]);
     return { enonce: F[0], choix: shuffle([F[1], ...F[2]]).map((v) => ({ v, html: v })), bonne: F[1], rep: F[1], notion, explication: F[3] };
   }
@@ -2486,9 +2486,9 @@ GEN.medi = (p) => {
   }
   if (type === 1) {
     const F = pick([
-      ['La médiatrice d\'un segment est la droite…', 'perpendiculaire au segment en son milieu', ['parallèle au segment', 'qui passe par une extrémité du segment'], 'La médiatrice de [AB] est la droite <strong>perpendiculaire à [AB] en son milieu</strong>.'],
-      ['Pour tracer la médiatrice d\'un segment avec le compas, on trace…', 'deux arcs de même rayon, centrés en A et en B', ['un cercle de centre le milieu', 'un seul arc centré en A'], 'On trace <strong>deux arcs de même rayon</strong>, centrés en A et en B ; leurs deux points d\'intersection sont sur la médiatrice.'],
-      ['La distance d\'un point à une droite se mesure…', 'perpendiculairement à la droite', ['parallèlement à la droite', 'jusqu\'à n\'importe quel point de la droite'], 'C\'est la plus courte distance : on la mesure <strong>perpendiculairement</strong> à la droite, avec l\'équerre.'],
+      ['Qu\'est-ce que la médiatrice d\'un segment ?', 'perpendiculaire au segment en son milieu', ['parallèle au segment', 'qui passe par une extrémité du segment'], 'La médiatrice de [AB] est la droite <strong>perpendiculaire à [AB] en son milieu</strong>.'],
+      ['Pour tracer la médiatrice d\'un segment avec le compas, qu\'est-ce qu\'on trace ?', 'deux arcs de même rayon, centrés en A et en B', ['un cercle de centre le milieu', 'un seul arc centré en A'], 'On trace <strong>deux arcs de même rayon</strong>, centrés en A et en B ; leurs deux points d\'intersection sont sur la médiatrice.'],
+      ['Comment est-ce qu\'on mesure la distance d\'un point à une droite ?', 'perpendiculairement à la droite', ['parallèlement à la droite', 'jusqu\'à n\'importe quel point de la droite'], 'C\'est la plus courte distance : on la mesure <strong>perpendiculairement</strong> à la droite, avec l\'équerre.'],
     ]);
     return { enonce: F[0], choix: shuffle([F[1], ...F[2]]).map((v) => ({ v, html: capitalize(v) })), bonne: F[1], rep: F[1], notion, explication: F[3] };
   }
@@ -2502,11 +2502,11 @@ GEN.symc = (p) => {
   const notion = 'Les symétries';
   if (p < 0.35 || Math.random() < 0.3) {
     const F = pick([
-      ['Le symétrique d\'un segment de 5 cm par une symétrie mesure…', '5 cm', ['10 cm', '2,5 cm', 'cela dépend de l\'axe'], 'Une symétrie (axiale ou centrale) <strong>conserve les longueurs</strong> : le symétrique mesure aussi <strong>5 cm</strong>.'],
-      ['Le symétrique d\'un angle de 40° mesure…', '40°', ['140°', '80°', '50°'], 'Une symétrie <strong>conserve les angles</strong> : l\'angle symétrique mesure aussi <strong>40°</strong>.'],
-      ['Une figure et sa symétrique ont…', 'la même aire', ['des aires différentes', 'une aire double'], 'Une symétrie <strong>conserve les aires</strong> : la figure n\'est ni agrandie ni réduite.'],
-      ['Dans la symétrie de centre O, le point O est…', 'le milieu du segment qui joint un point et son symétrique', ['sur la médiatrice de ce segment', 'toujours sur la figure'], 'A\' est le symétrique de A par rapport à O quand <strong>O est le milieu de [AA\']</strong>.'],
-      ['La symétrie centrale revient à faire tourner la figure…', 'd\'un demi-tour autour du centre', ['d\'un quart de tour', 'autour d\'un axe'], 'La symétrie centrale, c\'est un <strong>demi-tour</strong> (180°) autour du centre O.'],
+      ['Combien mesure le symétrique d\'un segment de 5 cm par une symétrie ?', '5 cm', ['10 cm', '2,5 cm', 'cela dépend de l\'axe'], 'Une symétrie (axiale ou centrale) <strong>conserve les longueurs</strong> : le symétrique mesure aussi <strong>5 cm</strong>.'],
+      ['Combien mesure le symétrique d\'un angle de 40° ?', '40°', ['140°', '80°', '50°'], 'Une symétrie <strong>conserve les angles</strong> : l\'angle symétrique mesure aussi <strong>40°</strong>.'],
+      ['Qu\'est-ce qu\'une figure et sa symétrique ont en commun ?', 'la même aire', ['des aires différentes', 'une aire double'], 'Une symétrie <strong>conserve les aires</strong> : la figure n\'est ni agrandie ni réduite.'],
+      ['Dans la symétrie de centre O, que représente le point O ?', 'le milieu du segment qui joint un point et son symétrique', ['sur la médiatrice de ce segment', 'toujours sur la figure'], 'A\' est le symétrique de A par rapport à O quand <strong>O est le milieu de [AA\']</strong>.'],
+      ['De combien est-ce que la symétrie centrale fait tourner la figure ?', 'd\'un demi-tour autour du centre', ['d\'un quart de tour', 'autour d\'un axe'], 'La symétrie centrale, c\'est un <strong>demi-tour</strong> (180°) autour du centre O.'],
     ]);
     return { enonce: F[0], choix: shuffle([F[1], ...F[2]]).map((v) => ({ v, html: capitalize(v) })), bonne: F[1], rep: F[1], notion, explication: F[3] };
   }
@@ -2568,9 +2568,9 @@ GEN.para = (p) => {
       explication: opp ? `Les <strong>angles opposés</strong> d'un parallélogramme sont égaux : l'angle en C mesure <strong>${a}°</strong>.` : `Deux angles <strong>consécutifs</strong> d'un parallélogramme sont supplémentaires (leur somme fait 180°) : 180 − ${a} = <strong>${180 - a}°</strong>.` };
   }
   const F = pick([
-    ['Un parallélogramme dont les diagonales ont la même longueur est…', 'un rectangle', ['un losange', 'un trapèze'], 'Un parallélogramme aux <strong>diagonales de même longueur</strong> est un <strong>rectangle</strong>.'],
-    ['Un parallélogramme dont les diagonales sont perpendiculaires est…', 'un losange', ['un rectangle', 'un trapèze'], 'Un parallélogramme aux <strong>diagonales perpendiculaires</strong> est un <strong>losange</strong>.'],
-    ['Un parallélogramme qui a un angle droit est…', 'un rectangle', ['un losange', 'un carré, toujours'], 'Avec un angle droit, tous ses angles sont droits : c\'est un <strong>rectangle</strong> (un carré seulement si, en plus, ses côtés sont égaux).'],
+    ['Comment nommer un parallélogramme dont les diagonales ont la même longueur ?', 'un rectangle', ['un losange', 'un trapèze'], 'Un parallélogramme aux <strong>diagonales de même longueur</strong> est un <strong>rectangle</strong>.'],
+    ['Comment nommer un parallélogramme dont les diagonales sont perpendiculaires ?', 'un losange', ['un rectangle', 'un trapèze'], 'Un parallélogramme aux <strong>diagonales perpendiculaires</strong> est un <strong>losange</strong>.'],
+    ['Comment nommer un parallélogramme qui a un angle droit ?', 'un rectangle', ['un losange', 'un carré, toujours'], 'Avec un angle droit, tous ses angles sont droits : c\'est un <strong>rectangle</strong> (un carré seulement si, en plus, ses côtés sont égaux).'],
     ['Un parallélogramme est un quadrilatère dont…', 'les côtés opposés sont parallèles deux à deux', ['tous les côtés sont égaux', 'les diagonales sont perpendiculaires'], 'Définition : un parallélogramme a ses <strong>côtés opposés parallèles deux à deux</strong>.'],
   ]);
   return { enonce: F[0], choix: shuffle([F[1], ...F[2]]).map((v) => ({ v, html: capitalize(v) })), bonne: F[1], rep: F[1], notion, explication: F[3] };
@@ -3076,7 +3076,7 @@ GEN.transl = (p) => {
     ['Quelle transformation fait <strong>tourner</strong> une figure autour d\'un point, d\'un certain angle ?', 'une rotation', 'La <strong>rotation</strong> a un centre et un angle : chaque point tourne autour du centre, du même angle.'],
     ['Quelle transformation <strong>retourne</strong> une figure comme dans un miroir, de part et d\'autre d\'une droite ?', 'une symétrie axiale', 'La <strong>symétrie axiale</strong> retourne la figure par rapport à une droite (l\'axe), comme un pliage.'],
     ['Quelle transformation <strong>agrandit ou réduit</strong> une figure à partir d\'un point, sans changer sa forme ?', 'une homothétie', 'L\'<strong>homothétie</strong> a un centre et un rapport k : elle agrandit (k > 1) ou réduit (k < 1) la figure.'],
-    ['Une symétrie centrale, c\'est la même chose qu\'une rotation de…', 'une rotation d\'un demi-tour', 'La symétrie de centre O fait faire un <strong>demi-tour</strong> (180°) autour de O.'],
+    ['À quelle rotation est-ce qu\'une symétrie centrale correspond ?', 'une rotation d\'un demi-tour', 'La symétrie de centre O fait faire un <strong>demi-tour</strong> (180°) autour de O.'],
     ['Quelle transformation <strong>ne conserve pas</strong> les longueurs ?', 'une homothétie', 'Translation, rotation et symétries conservent les longueurs, les angles et les aires. Une <strong>homothétie</strong> de rapport k multiplie les longueurs par k.'],
   ]);
   const opts = E[1].startsWith('une rotation d') ? ['une rotation d\'un demi-tour', 'une rotation d\'un quart de tour', 'une translation', 'une homothétie'] : ['une translation', 'une rotation', 'une symétrie axiale', 'une homothétie'];
@@ -3127,19 +3127,19 @@ const QUIZ = {
     { q: 'Combien de dizaines dans une centaine ?', r: 10, u: 'dizaines', e: '1 centaine = <strong>10 dizaines</strong> = 100 unités.' },
     { q: 'Combien d\'unités dans un millier ?', r: 1000, u: 'unités', e: '1 millier = 10 centaines = <strong>1 000 unités</strong>.' },
     { q: 'Quel nombre vient juste après 999 ?', r: 1000, e: '999 + 1 = <strong>1 000</strong> (mille).' },
-    { v: 'Que veut dire le signe en forme de pointe tournée vers la gauche ?', q: 'Le signe &lt; veut dire…', r: 'plus petit que', f: ['plus grand que', 'égal à'], e: '&lt; veut dire <strong>plus petit que</strong> : la pointe montre le plus petit nombre (3 &lt; 8).' },
-    { v: 'Que veut dire le signe en forme de pointe tournée vers la droite ?', q: 'Le signe &gt; veut dire…', r: 'plus grand que', f: ['plus petit que', 'égal à'], e: '&gt; veut dire <strong>plus grand que</strong> : l\'ouverture est du côté du plus grand nombre (8 &gt; 3).' },
+    { v: 'Que veut dire le signe en forme de pointe tournée vers la gauche ?', q: 'Que veut dire le signe &lt; ?', r: 'plus petit que', f: ['plus grand que', 'égal à'], e: '&lt; veut dire <strong>plus petit que</strong> : la pointe montre le plus petit nombre (3 &lt; 8).' },
+    { v: 'Que veut dire le signe en forme de pointe tournée vers la droite ?', q: 'Que veut dire le signe &gt; ?', r: 'plus grand que', f: ['plus petit que', 'égal à'], e: '&gt; veut dire <strong>plus grand que</strong> : l\'ouverture est du côté du plus grand nombre (8 &gt; 3).' },
     { q: 'À quoi revient le fait de multiplier un nombre par 10 ?', r: 'écrire un 0 à sa droite', f: ['ajouter 10', 'enlever un 0'], e: 'Multiplier par 10, c\'est <strong>écrire un 0 à droite</strong> : les unités deviennent des dizaines (23 × 10 = 230).' },
     { q: 'Que désigne le double d\'un nombre ?', r: 'ce nombre ajouté à lui-même', f: ['ce nombre multiplié par 10', 'la moitié de ce nombre'], e: 'Le double, c\'est le nombre <strong>ajouté à lui-même</strong>, ou multiplié par 2 : le double de 7 est 14.' },
     { q: 'Que désigne la moitié d\'un nombre ?', r: 'ce nombre partagé en 2 parts égales', f: ['ce nombre multiplié par 2', 'ce nombre moins 2'], e: 'La moitié, c\'est une des <strong>2 parts égales</strong> : la moitié de 14 est 7.' },
     { q: 'Est-ce que 3 × 8 = 8 × 3 ?', r: 'oui, toujours', f: ['non, jamais', 'seulement pour les petits nombres'], e: '<strong>Oui</strong> : on peut toujours changer l\'ordre des nombres d\'une multiplication, le résultat ne change pas. 3 × 8 = 8 × 3 = 24.' },
-    { q: 'Pour vérifier une soustraction, on peut faire…', r: 'une addition', f: ['une multiplication', 'une autre soustraction'], e: 'On vérifie avec <strong>une addition</strong> : si 52 − 17 = 35, alors 35 + 17 = 52.' },
-    { q: 'Partager 12 en 3 parts égales s\'écrit…', r: '12 ÷ 3', f: ['12 − 3', '12 × 3'], e: 'Partager en parts égales, c\'est <strong>diviser</strong> : 12 ÷ 3 = 4.' },
-    { q: 'Dans une fraction, le nombre du bas indique…', r: 'en combien de parts égales on partage', f: ['combien de parts on prend', 'la taille de chaque part'], e: 'Le nombre du bas dit <strong>en combien de parts égales</strong> on partage l\'unité ; le nombre du haut dit combien on en prend.' },
-    { q: 'Un quart s\'écrit…', r: '1/4', f: ['1/3', '4/1'], e: 'Un quart, c\'est une part sur quatre : <strong>1/4</strong>.' },
+    { q: 'Quelle opération est-ce qu\'on peut faire pour vérifier une soustraction ?', r: 'une addition', f: ['une multiplication', 'une autre soustraction'], e: 'On vérifie avec <strong>une addition</strong> : si 52 − 17 = 35, alors 35 + 17 = 52.' },
+    { q: 'Comment s\'écrit le partage de 12 en 3 parts égales ?', r: '12 ÷ 3', f: ['12 − 3', '12 × 3'], e: 'Partager en parts égales, c\'est <strong>diviser</strong> : 12 ÷ 3 = 4.' },
+    { q: 'Dans une fraction, qu\'est-ce que le nombre du bas indique ?', r: 'en combien de parts égales on partage', f: ['combien de parts on prend', 'la taille de chaque part'], e: 'Le nombre du bas dit <strong>en combien de parts égales</strong> on partage l\'unité ; le nombre du haut dit combien on en prend.' },
+    { q: 'Comment s\'écrit un quart ?', r: '1/4', f: ['1/3', '4/1'], e: 'Un quart, c\'est une part sur quatre : <strong>1/4</strong>.' },
     { q: 'Combien de quarts faut-il pour faire une unité ?', r: 4, u: 'quarts', e: '<strong>4 quarts</strong> font une unité entière : 4/4 = 1.' },
-    { q: 'Quand on gagne, on reçoit, on ajoute, on fait…', r: 'une addition', f: ['une soustraction', 'une division'], e: 'Gagner, recevoir, réunir : on fait <strong>une addition</strong>.' },
-    { q: 'Quand il y a plusieurs fois la même quantité, on fait…', r: 'une multiplication', f: ['une addition de deux nombres', 'une soustraction'], e: 'Plusieurs fois la même quantité : c\'est <strong>une multiplication</strong> (5 paquets de 6, c\'est 5 × 6).' },
+    { q: 'Quand on gagne, on reçoit, on ajoute : quelle opération est-ce qu\'on fait ?', r: 'une addition', f: ['une soustraction', 'une division'], e: 'Gagner, recevoir, réunir : on fait <strong>une addition</strong>.' },
+    { q: 'Quand il y a plusieurs fois la même quantité, quelle opération est-ce qu\'on fait ?', r: 'une multiplication', f: ['une addition de deux nombres', 'une soustraction'], e: 'Plusieurs fois la même quantité : c\'est <strong>une multiplication</strong> (5 paquets de 6, c\'est 5 × 6).' },
   ],
   'ce-grandeurs': [
     { q: '1 m = … cm', r: 100, u: 'cm', e: '1 mètre = <strong>100 centimètres</strong>.' },
@@ -3153,39 +3153,39 @@ const QUIZ = {
     { q: '1 semaine = … jours', r: 7, u: 'jours', e: '1 semaine = <strong>7 jours</strong>.' },
     { q: '1 année = … mois', r: 12, u: 'mois', e: '1 année = <strong>12 mois</strong>.' },
     { q: '1 euro = … centimes', r: 100, u: 'centimes', e: '1 euro = <strong>100 centimes</strong>.' },
-    { q: 'Sur une horloge, la petite aiguille indique…', r: 'les heures', f: ['les minutes', 'les secondes'], e: 'La petite aiguille indique <strong>les heures</strong> ; la grande, les minutes.' },
-    { q: 'Une demi-heure dure…', r: '30 minutes', f: ['15 minutes', '50 minutes'], e: 'La moitié de 60 minutes : <strong>30 minutes</strong>.' },
-    { q: 'Un quart d\'heure dure…', r: '15 minutes', f: ['25 minutes', '4 minutes'], e: '60 ÷ 4 = <strong>15 minutes</strong>.' },
+    { q: 'Sur une horloge, qu\'est-ce que la petite aiguille indique ?', r: 'les heures', f: ['les minutes', 'les secondes'], e: 'La petite aiguille indique <strong>les heures</strong> ; la grande, les minutes.' },
+    { q: 'Combien de temps dure une demi-heure ?', r: '30 minutes', f: ['15 minutes', '50 minutes'], e: 'La moitié de 60 minutes : <strong>30 minutes</strong>.' },
+    { q: 'Combien de temps dure un quart d\'heure ?', r: '15 minutes', f: ['25 minutes', '4 minutes'], e: '60 ÷ 4 = <strong>15 minutes</strong>.' },
     { q: 'Que désigne le périmètre d\'une figure ?', r: 'la longueur de son tour', f: ['la place qu\'elle occupe', 'la longueur de son plus grand côté'], e: 'Le périmètre est <strong>la longueur du tour</strong> de la figure : on additionne tous ses côtés.' },
-    { q: 'Pour mesurer la longueur d\'un cahier, j\'utilise…', r: 'la règle graduée', f: ['la balance', 'le compas'], e: 'On mesure une longueur avec <strong>la règle graduée</strong>.' },
-    { q: 'Pour peser des pommes, j\'utilise…', r: 'une balance', f: ['une règle', 'un verre doseur'], e: 'On pèse avec <strong>une balance</strong> ; la masse se mesure en grammes ou en kilogrammes.' },
+    { q: 'Quel instrument est-ce que j\'utilise pour mesurer la longueur d\'un cahier ?', r: 'la règle graduée', f: ['la balance', 'le compas'], e: 'On mesure une longueur avec <strong>la règle graduée</strong>.' },
+    { q: 'Quel instrument est-ce que j\'utilise pour peser des pommes ?', r: 'une balance', f: ['une règle', 'un verre doseur'], e: 'On pèse avec <strong>une balance</strong> ; la masse se mesure en grammes ou en kilogrammes.' },
     { q: 'Combien de jours a le mois de février, une année ordinaire ?', r: 28, u: 'jours', e: 'Février a <strong>28 jours</strong> (et 29 les années bissextiles, tous les 4 ans).' },
     { q: 'Quelle unité pour la longueur d\'un trajet entre deux villes ?', r: 'le kilomètre', f: ['le centimètre', 'le mètre'], e: 'Pour les grandes distances : <strong>le kilomètre</strong>.' },
   ],
   'ce-geometrie': [
     { q: 'Combien de côtés a un triangle ?', r: 3, u: 'côtés', e: 'Un triangle a <strong>3 côtés</strong> et 3 sommets.' },
-    { q: 'Un carré a…', r: '4 côtés égaux et 4 angles droits', f: ['4 côtés égaux, sans angle droit', '2 longueurs et 2 largeurs'], e: 'Un carré a <strong>4 côtés de même longueur et 4 angles droits</strong>.' },
+    { q: 'Qu\'est-ce qui caractérise un carré ?', r: '4 côtés égaux et 4 angles droits', f: ['4 côtés égaux, sans angle droit', '2 longueurs et 2 largeurs'], e: 'Un carré a <strong>4 côtés de même longueur et 4 angles droits</strong>.' },
     { q: 'Combien d\'angles droits a un rectangle ?', r: 4, u: 'angles droits', e: 'Un rectangle a <strong>4 angles droits</strong>.' },
-    { q: 'Un losange a…', r: '4 côtés de même longueur', f: ['4 angles droits', '3 côtés égaux'], e: 'Un losange a <strong>4 côtés de même longueur</strong>.' },
-    { q: 'Un triangle rectangle a…', r: 'un angle droit', f: ['trois côtés égaux', 'quatre côtés'], e: 'Un triangle rectangle a <strong>un angle droit</strong>.' },
-    { q: 'Pour vérifier qu\'un angle est droit, j\'utilise…', r: 'l\'équerre', f: ['le compas', 'la règle'], e: 'On vérifie un angle droit avec <strong>l\'équerre</strong>.' },
-    { q: 'Pour tracer un cercle, j\'utilise…', r: 'le compas', f: ['l\'équerre', 'la règle'], e: 'On trace un cercle avec <strong>le compas</strong>.' },
+    { q: 'Qu\'est-ce qui caractérise un losange ?', r: '4 côtés de même longueur', f: ['4 angles droits', '3 côtés égaux'], e: 'Un losange a <strong>4 côtés de même longueur</strong>.' },
+    { q: 'Qu\'est-ce qui caractérise un triangle rectangle ?', r: 'un angle droit', f: ['trois côtés égaux', 'quatre côtés'], e: 'Un triangle rectangle a <strong>un angle droit</strong>.' },
+    { q: 'Quel instrument est-ce que j\'utilise pour vérifier qu\'un angle est droit ?', r: 'l\'équerre', f: ['le compas', 'la règle'], e: 'On vérifie un angle droit avec <strong>l\'équerre</strong>.' },
+    { q: 'Quel instrument est-ce que j\'utilise pour tracer un cercle ?', r: 'le compas', f: ['l\'équerre', 'la règle'], e: 'On trace un cercle avec <strong>le compas</strong>.' },
     { q: 'Comment nommer un segment qui va du centre jusqu\'au cercle ?', r: 'un rayon', f: ['un diamètre', 'un côté'], e: 'C\'est <strong>un rayon</strong>.' },
     { q: 'Comment nommer un segment qui traverse le cercle en passant par le centre ?', r: 'un diamètre', f: ['un rayon', 'un axe'], e: 'C\'est <strong>un diamètre</strong> ; il mesure deux rayons.' },
     { q: 'Le diamètre d\'un cercle mesure combien de rayons ?', r: 2, u: 'rayons', e: 'Le diamètre mesure <strong>2 rayons</strong>.' },
     { q: 'Combien de faces a un cube ?', r: 6, u: 'faces', e: 'Un cube a <strong>6 faces</strong>, qui sont des carrés.' },
-    { q: 'Les faces d\'un cube sont des…', r: 'carrés', f: ['rectangles', 'triangles'], e: 'Les 6 faces du cube sont des <strong>carrés</strong> identiques.' },
-    { q: 'Les faces d\'un pavé droit sont des…', r: 'rectangles', f: ['triangles', 'disques'], e: 'Les faces d\'un pavé droit sont des <strong>rectangles</strong> (comme une boîte à chaussures).' },
+    { q: 'Quelle forme ont les faces d\'un cube ?', r: 'carrés', f: ['rectangles', 'triangles'], e: 'Les 6 faces du cube sont des <strong>carrés</strong> identiques.' },
+    { q: 'Quelle forme ont les faces d\'un pavé droit ?', r: 'rectangles', f: ['triangles', 'disques'], e: 'Les faces d\'un pavé droit sont des <strong>rectangles</strong> (comme une boîte à chaussures).' },
     { q: 'Combien de sommets a un cube ?', r: 8, u: 'sommets', e: 'Un cube a <strong>8 sommets</strong> : 4 en haut, 4 en bas.' },
     { q: 'Quel solide peut rouler dans toutes les directions ?', r: 'la boule', f: ['le cube', 'la pyramide'], e: '<strong>La boule</strong> est toute ronde : elle roule dans tous les sens.' },
     { q: 'Quel solide a une pointe et une base en forme de disque ?', r: 'le cône', f: ['le cylindre', 'la pyramide'], e: 'C\'est <strong>le cône</strong>, comme un cornet de glace.' },
-    { q: 'Un axe de symétrie partage une figure en deux moitiés…', r: 'qui se superposent quand on plie', f: ['de couleurs différentes', 'de formes différentes'], e: 'En pliant le long de l\'axe, les deux moitiés <strong>se superposent exactement</strong>.' },
-    { q: 'Pour nommer la case B3 d\'un quadrillage, on donne d\'abord…', r: 'la lettre de la colonne', f: ['le numéro de la ligne', 'le nombre de cases'], e: 'D\'abord <strong>la lettre de la colonne</strong>, puis le numéro de la ligne.' },
+    { q: 'Un axe de symétrie partage une figure en deux moitiés. Comment sont ces deux moitiés ?', r: 'qui se superposent quand on plie', f: ['de couleurs différentes', 'de formes différentes'], e: 'En pliant le long de l\'axe, les deux moitiés <strong>se superposent exactement</strong>.' },
+    { q: 'Pour nommer la case B3 d\'un quadrillage, qu\'est-ce qu\'on donne d\'abord ?', r: 'la lettre de la colonne', f: ['le numéro de la ligne', 'le nombre de cases'], e: 'D\'abord <strong>la lettre de la colonne</strong>, puis le numéro de la ligne.' },
   ],
   'cm-nombres': [
     { q: 'Un million, c\'est combien de milliers ?', r: 1000, u: 'milliers', e: '1 million = <strong>1 000 milliers</strong> = 1 000 000.' },
     { q: 'Combien de zéros s\'écrivent dans un milliard ?', r: 9, u: 'zéros', e: '1 milliard = 1 000 000 000 : <strong>9 zéros</strong>.' },
-    { q: 'Dans 3,47, le chiffre 4 est le chiffre des…', r: 'dixièmes', f: ['centièmes', 'dizaines'], e: 'Juste après la virgule : <strong>les dixièmes</strong> ; ensuite les centièmes (7).' },
+    { q: 'Dans 3,47, quel est le rang du chiffre 4 ?', r: 'dixièmes', f: ['centièmes', 'dizaines'], e: 'Juste après la virgule : <strong>les dixièmes</strong> ; ensuite les centièmes (7).' },
     { q: '1 dixième = … centièmes', r: 10, u: 'centièmes', e: '1 dixième = <strong>10 centièmes</strong> (0,1 = 0,10).' },
     { q: '1 unité = … dixièmes', r: 10, u: 'dixièmes', e: '1 unité = <strong>10 dixièmes</strong>.' },
     { q: 'Quel est le plus grand : 2,9 ou 2,15 ?', r: '2,9', f: ['2,15', 'ils sont égaux'], e: '2,9 = 2,90 et 90 centièmes &gt; 15 centièmes : <strong>2,9</strong> est le plus grand. Ce n\'est pas le nombre de chiffres qui compte !' },
@@ -3195,27 +3195,27 @@ const QUIZ = {
     { q: 'Écris 1/10 sous forme décimale.', r: 0.1, e: '1/10, un dixième = <strong>0,1</strong>.' },
     { q: 'Dans une fraction, comment nommer le nombre du haut ?', r: 'le numérateur', f: ['le dénominateur', 'le quotient'], e: 'En haut, <strong>le numérateur</strong> (combien de parts on prend) ; en bas, le dénominateur.' },
     { q: 'Dans une fraction, comment nommer le nombre du bas ?', r: 'le dénominateur', f: ['le numérateur', 'le diviseur'], e: 'En bas, <strong>le dénominateur</strong> : en combien de parts on partage.' },
-    { q: 'Une fraction est plus grande que 1 quand…', r: 'le numérateur est plus grand que le dénominateur', f: ['le dénominateur est plus grand que le numérateur', 'les deux nombres sont pairs'], e: 'Plus grande que 1 quand <strong>le numérateur est plus grand que le dénominateur</strong> : 7/4 &gt; 1.' },
+    { q: 'Quand est-ce qu\'une fraction est plus grande que 1 ?', r: 'le numérateur est plus grand que le dénominateur', f: ['le dénominateur est plus grand que le numérateur', 'les deux nombres sont pairs'], e: 'Plus grande que 1 quand <strong>le numérateur est plus grand que le dénominateur</strong> : 7/4 &gt; 1.' },
     { q: 'Quel est le résultat d\'une division ?', r: 'le quotient', f: ['le produit', 'le reste'], e: 'Le résultat d\'une division est <strong>le quotient</strong>.' },
-    { q: 'Dans une division euclidienne, le reste est toujours…', r: 'plus petit que le diviseur', f: ['plus grand que le diviseur', 'égal à zéro'], e: 'Le reste est toujours <strong>plus petit que le diviseur</strong> ; sinon, on pourrait encore faire un paquet.' },
-    { q: 'Multiplier un nombre décimal par 100, c\'est déplacer ses chiffres de…', r: '2 rangs vers la gauche', f: ['2 rangs vers la droite', '1 rang vers la gauche'], e: 'Chaque chiffre monte de <strong>2 rangs vers la gauche</strong> (la virgule semble aller de 2 rangs vers la droite) : 3,47 × 100 = 347.' },
-    { q: 'Diviser par 10, c\'est rendre le nombre…', r: '10 fois plus petit', f: ['10 fois plus grand', '10 de moins'], e: 'Diviser par 10, c\'est rendre le nombre <strong>10 fois plus petit</strong> : 45 ÷ 10 = 4,5.' },
-    { q: 'Pour additionner deux nombres décimaux posés, on aligne…', r: 'les virgules', f: ['les derniers chiffres à droite', 'les premiers chiffres à gauche'], e: 'On aligne <strong>les virgules</strong>, donc les unités sous les unités, les dixièmes sous les dixièmes.' },
+    { q: 'Dans une division euclidienne, comment est toujours le reste ?', r: 'plus petit que le diviseur', f: ['plus grand que le diviseur', 'égal à zéro'], e: 'Le reste est toujours <strong>plus petit que le diviseur</strong> ; sinon, on pourrait encore faire un paquet.' },
+    { q: 'Multiplier un nombre décimal par 100 : de combien de rangs est-ce qu\'on déplace ses chiffres ?', r: '2 rangs vers la gauche', f: ['2 rangs vers la droite', '1 rang vers la gauche'], e: 'Chaque chiffre monte de <strong>2 rangs vers la gauche</strong> (la virgule semble aller de 2 rangs vers la droite) : 3,47 × 100 = 347.' },
+    { q: 'Qu\'est-ce que diviser par 10 fait au nombre ?', r: '10 fois plus petit', f: ['10 fois plus grand', '10 de moins'], e: 'Diviser par 10, c\'est rendre le nombre <strong>10 fois plus petit</strong> : 45 ÷ 10 = 4,5.' },
+    { q: 'Pour additionner deux nombres décimaux posés, qu\'est-ce qu\'on aligne ?', r: 'les virgules', f: ['les derniers chiffres à droite', 'les premiers chiffres à gauche'], e: 'On aligne <strong>les virgules</strong>, donc les unités sous les unités, les dixièmes sous les dixièmes.' },
     { q: 'Est-ce que 1/2 = 2/4 ?', r: 'oui', f: ['non'], e: '<strong>Oui</strong> : si on partage chaque moitié en 2, on obtient 2 quarts.' },
     { q: 'Combien de chiffres après la virgule dans le résultat de 1,2 × 0,3 ?', r: 2, u: 'chiffres', e: '1 chiffre + 1 chiffre = <strong>2 chiffres</strong> après la virgule : 1,2 × 0,3 = 0,36.' },
   ],
   'cm-grandeurs': [
-    { q: 'L\'aire d\'un rectangle se calcule avec…', r: 'longueur × largeur', f: ['(longueur + largeur) × 2', 'longueur + largeur'], e: 'Aire du rectangle = <strong>longueur × largeur</strong>.' },
-    { q: 'Le périmètre d\'un rectangle se calcule avec…', r: '(longueur + largeur) × 2', f: ['longueur × largeur', 'longueur × 4'], e: 'Périmètre du rectangle = <strong>(longueur + largeur) × 2</strong>.' },
-    { q: 'L\'aire d\'un carré de côté c se calcule avec…', r: 'c × c', f: ['c × 4', 'c + c'], e: 'Aire du carré = <strong>côté × côté</strong>. (Le périmètre, lui, est c × 4.)' },
-    { q: 'Une aire se mesure en…', r: 'cm², m²…', f: ['cm, m…', 'cm³, m³…'], e: 'Une aire se mesure en unités « carrées » : <strong>cm², m²</strong>.' },
-    { q: 'Un volume se mesure en…', r: 'cm³, m³…', f: ['cm², m²…', 'cm, m…'], e: 'Un volume se mesure en unités « cubes » : <strong>cm³, m³</strong> (et en litres pour les contenances).' },
-    { q: 'Le volume d\'un pavé droit se calcule avec…', r: 'longueur × largeur × hauteur', f: ['longueur + largeur + hauteur', 'longueur × largeur'], e: 'Volume du pavé droit = <strong>longueur × largeur × hauteur</strong>.' },
+    { q: 'Comment calculer l\'aire d\'un rectangle ?', r: 'longueur × largeur', f: ['(longueur + largeur) × 2', 'longueur + largeur'], e: 'Aire du rectangle = <strong>longueur × largeur</strong>.' },
+    { q: 'Comment calculer le périmètre d\'un rectangle ?', r: '(longueur + largeur) × 2', f: ['longueur × largeur', 'longueur × 4'], e: 'Périmètre du rectangle = <strong>(longueur + largeur) × 2</strong>.' },
+    { q: 'Comment calculer l\'aire d\'un carré de côté c ?', r: 'c × c', f: ['c × 4', 'c + c'], e: 'Aire du carré = <strong>côté × côté</strong>. (Le périmètre, lui, est c × 4.)' },
+    { q: 'En quelles unités est-ce qu\'on mesure une aire ?', r: 'cm², m²…', f: ['cm, m…', 'cm³, m³…'], e: 'Une aire se mesure en unités « carrées » : <strong>cm², m²</strong>.' },
+    { q: 'En quelles unités est-ce qu\'on mesure un volume ?', r: 'cm³, m³…', f: ['cm², m²…', 'cm, m…'], e: 'Un volume se mesure en unités « cubes » : <strong>cm³, m³</strong> (et en litres pour les contenances).' },
+    { q: 'Comment calculer le volume d\'un pavé droit ?', r: 'longueur × largeur × hauteur', f: ['longueur + largeur + hauteur', 'longueur × largeur'], e: 'Volume du pavé droit = <strong>longueur × largeur × hauteur</strong>.' },
     { q: 'Un angle droit mesure… (en degrés)', r: 90, u: '°', e: 'Un angle droit mesure <strong>90°</strong>.' },
     { q: 'Un angle plat mesure… (en degrés)', r: 180, u: '°', e: 'Un angle plat mesure <strong>180°</strong> : ses côtés forment une ligne droite.' },
-    { q: 'Un angle aigu est…', r: 'plus petit qu\'un angle droit', f: ['plus grand qu\'un angle droit', 'égal à un angle droit'], e: 'Un angle aigu est <strong>plus petit qu\'un angle droit</strong> (moins de 90°).' },
-    { q: 'Un angle obtus est…', r: 'plus grand qu\'un angle droit', f: ['plus petit qu\'un angle droit', 'égal à 180°'], e: 'Un angle obtus est <strong>plus grand qu\'un angle droit</strong> (entre 90° et 180°).' },
-    { q: 'Pour mesurer un angle en degrés, on utilise…', r: 'le rapporteur', f: ['l\'équerre', 'le compas'], e: 'On mesure un angle avec <strong>le rapporteur</strong>.' },
+    { q: 'Qu\'est-ce qu\'un angle aigu ?', r: 'plus petit qu\'un angle droit', f: ['plus grand qu\'un angle droit', 'égal à un angle droit'], e: 'Un angle aigu est <strong>plus petit qu\'un angle droit</strong> (moins de 90°).' },
+    { q: 'Qu\'est-ce qu\'un angle obtus ?', r: 'plus grand qu\'un angle droit', f: ['plus petit qu\'un angle droit', 'égal à 180°'], e: 'Un angle obtus est <strong>plus grand qu\'un angle droit</strong> (entre 90° et 180°).' },
+    { q: 'Quel instrument est-ce qu\'on utilise pour mesurer un angle en degrés ?', r: 'le rapporteur', f: ['l\'équerre', 'le compas'], e: 'On mesure un angle avec <strong>le rapporteur</strong>.' },
     { q: 'À quoi correspond 50 % ?', r: 'la moitié', f: ['le quart', 'le dixième'], e: '50 % = 50/100 = <strong>la moitié</strong>.' },
     { q: 'À quoi correspond 25 % ?', r: 'le quart', f: ['la moitié', 'le cinquième'], e: '25 % = 25/100 = <strong>le quart</strong>.' },
     { q: 'À quoi correspond 10 % ?', r: 'le dixième', f: ['la moitié', 'le centième'], e: '10 % = 10/100 = <strong>le dixième</strong>.' },
@@ -3223,29 +3223,29 @@ const QUIZ = {
     { q: '1 L = … mL', r: 1000, u: 'mL', e: '1 litre = <strong>1 000 millilitres</strong>.' },
     { q: '1 tonne = … kg', r: 1000, u: 'kg', e: '1 tonne = <strong>1 000 kilogrammes</strong>.' },
     { q: '1 m² = … dm²', r: 100, u: 'dm²', e: '1 m² = 10 dm × 10 dm = <strong>100 dm²</strong>.' },
-    { q: 'Dans une situation de proportionnalité, si une quantité double, l\'autre…', r: 'double aussi', f: ['reste la même', 'diminue de moitié'], e: 'En proportionnalité, l\'autre quantité <strong>double aussi</strong>.' },
-    { q: 'Une vitesse de 60 km/h signifie…', r: '60 km parcourus en 1 heure', f: ['60 km parcourus en 1 minute', '1 km parcouru en 60 heures'], e: '60 km/h : <strong>60 kilomètres en 1 heure</strong>.' },
+    { q: 'Dans une situation de proportionnalité, si une quantité double, que fait l\'autre ?', r: 'double aussi', f: ['reste la même', 'diminue de moitié'], e: 'En proportionnalité, l\'autre quantité <strong>double aussi</strong>.' },
+    { q: 'Que signifie une vitesse de 60 km/h ?', r: '60 km parcourus en 1 heure', f: ['60 km parcourus en 1 minute', '1 km parcouru en 60 heures'], e: '60 km/h : <strong>60 kilomètres en 1 heure</strong>.' },
     { q: 'Combien de secondes dans une heure ?', r: 3600, u: 's', e: '60 × 60 = <strong>3 600 secondes</strong>.' },
   ],
   'cm-geometrie': [
-    { q: 'Deux droites perpendiculaires se coupent en formant…', r: 'un angle droit', f: ['un angle aigu', 'un angle plat'], e: 'Deux droites perpendiculaires se coupent en formant <strong>un angle droit</strong>.' },
-    { q: 'Deux droites parallèles…', r: 'ne se coupent jamais', f: ['se coupent à angle droit', 'se coupent une fois'], e: 'Deux droites parallèles <strong>ne se coupent jamais</strong> : l\'écart entre elles reste le même.' },
-    { q: 'Pour tracer une perpendiculaire, j\'utilise…', r: 'l\'équerre', f: ['le compas', 'le rapporteur'], e: 'On trace une perpendiculaire avec <strong>l\'équerre</strong>.' },
-    { q: 'Un triangle isocèle a…', r: '2 côtés de même longueur', f: ['3 côtés de même longueur', 'un angle droit'], e: 'Un triangle isocèle a <strong>2 côtés de même longueur</strong>.' },
-    { q: 'Un triangle équilatéral a…', r: '3 côtés de même longueur', f: ['2 côtés de même longueur', 'un angle droit'], e: 'Un triangle équilatéral a <strong>3 côtés de même longueur</strong>.' },
-    { q: 'Les diagonales d\'un rectangle…', r: 'ont la même longueur', f: ['sont perpendiculaires', 'n\'ont rien de particulier'], e: 'Les diagonales d\'un rectangle <strong>ont la même longueur</strong> et se coupent en leur milieu.' },
-    { q: 'Les diagonales d\'un losange…', r: 'sont perpendiculaires', f: ['ont toujours la même longueur', 'sont parallèles'], e: 'Les diagonales d\'un losange <strong>sont perpendiculaires</strong> et se coupent en leur milieu.' },
+    { q: 'Deux droites perpendiculaires se coupent. Quel angle est-ce qu\'elles forment ?', r: 'un angle droit', f: ['un angle aigu', 'un angle plat'], e: 'Deux droites perpendiculaires se coupent en formant <strong>un angle droit</strong>.' },
+    { q: 'Qu\'est-ce qui caractérise deux droites parallèles ?', r: 'ne se coupent jamais', f: ['se coupent à angle droit', 'se coupent une fois'], e: 'Deux droites parallèles <strong>ne se coupent jamais</strong> : l\'écart entre elles reste le même.' },
+    { q: 'Quel instrument est-ce que j\'utilise pour tracer une perpendiculaire ?', r: 'l\'équerre', f: ['le compas', 'le rapporteur'], e: 'On trace une perpendiculaire avec <strong>l\'équerre</strong>.' },
+    { q: 'Qu\'est-ce qui caractérise un triangle isocèle ?', r: '2 côtés de même longueur', f: ['3 côtés de même longueur', 'un angle droit'], e: 'Un triangle isocèle a <strong>2 côtés de même longueur</strong>.' },
+    { q: 'Qu\'est-ce qui caractérise un triangle équilatéral ?', r: '3 côtés de même longueur', f: ['2 côtés de même longueur', 'un angle droit'], e: 'Un triangle équilatéral a <strong>3 côtés de même longueur</strong>.' },
+    { q: 'Qu\'est-ce qui caractérise les diagonales d\'un rectangle ?', r: 'ont la même longueur', f: ['sont perpendiculaires', 'n\'ont rien de particulier'], e: 'Les diagonales d\'un rectangle <strong>ont la même longueur</strong> et se coupent en leur milieu.' },
+    { q: 'Qu\'est-ce qui caractérise les diagonales d\'un losange ?', r: 'sont perpendiculaires', f: ['ont toujours la même longueur', 'sont parallèles'], e: 'Les diagonales d\'un losange <strong>sont perpendiculaires</strong> et se coupent en leur milieu.' },
     { q: 'Combien d\'arêtes a un cube ?', r: 12, u: 'arêtes', e: 'Un cube a <strong>12 arêtes</strong> : 4 en haut, 4 en bas, 4 verticales.' },
     { q: 'Combien de sommets a un pavé droit ?', r: 8, u: 'sommets', e: 'Un pavé droit a <strong>8 sommets</strong>, comme le cube.' },
     { q: 'Un patron de cube est formé de combien de carrés ?', r: 6, u: 'carrés', e: '<strong>6 carrés</strong>, un pour chaque face.' },
     { q: 'Combien d\'axes de symétrie a un carré ?', r: 4, u: 'axes', e: 'Un carré a <strong>4 axes</strong> : 2 diagonales et 2 médianes.' },
     { q: 'Combien d\'axes de symétrie a un rectangle (qui n\'est pas un carré) ?', r: 2, u: 'axes', e: 'Un rectangle a <strong>2 axes</strong> de symétrie.' },
     { q: 'Combien d\'axes de symétrie a un triangle équilatéral ?', r: 3, u: 'axes', e: 'Un triangle équilatéral a <strong>3 axes</strong>.' },
-    { q: 'Un cercle a…', r: 'une infinité d\'axes de symétrie', f: ['un seul axe de symétrie', 'aucun axe de symétrie'], e: 'Toute droite qui passe par le centre est un axe : un cercle a <strong>une infinité d\'axes</strong>.' },
-    { q: 'Les bases d\'un cylindre sont des…', r: 'disques', f: ['rectangles', 'triangles'], e: 'Les deux bases d\'un cylindre sont des <strong>disques</strong>.' },
-    { q: 'Les faces latérales d\'un prisme droit sont des…', r: 'rectangles', f: ['triangles', 'disques'], e: 'Les faces latérales d\'un prisme droit sont des <strong>rectangles</strong>.' },
-    { q: 'Les faces latérales d\'une pyramide sont des…', r: 'triangles', f: ['rectangles', 'carrés'], e: 'Les faces latérales d\'une pyramide sont des <strong>triangles</strong>.' },
-    { q: 'Dans un programme, « tourner à droite » fait pivoter le lutin…', r: 'd\'un quart de tour, vers sa droite à lui', f: ['d\'un demi-tour', 'vers la droite de l\'écran, toujours'], e: 'Le lutin pivote d\'<strong>un quart de tour vers sa propre droite</strong> : il faut se mettre à sa place.' },
+    { q: 'Combien d\'axes de symétrie a un cercle ?', r: 'une infinité d\'axes de symétrie', f: ['un seul axe de symétrie', 'aucun axe de symétrie'], e: 'Toute droite qui passe par le centre est un axe : un cercle a <strong>une infinité d\'axes</strong>.' },
+    { q: 'Quelle forme ont les bases d\'un cylindre ?', r: 'disques', f: ['rectangles', 'triangles'], e: 'Les deux bases d\'un cylindre sont des <strong>disques</strong>.' },
+    { q: 'Quelle forme ont les faces latérales d\'un prisme droit ?', r: 'rectangles', f: ['triangles', 'disques'], e: 'Les faces latérales d\'un prisme droit sont des <strong>rectangles</strong>.' },
+    { q: 'Quelle forme ont les faces latérales d\'une pyramide ?', r: 'triangles', f: ['rectangles', 'carrés'], e: 'Les faces latérales d\'une pyramide sont des <strong>triangles</strong>.' },
+    { q: 'Dans un programme, que fait l\'instruction « tourner à droite » au lutin ?', r: 'd\'un quart de tour, vers sa droite à lui', f: ['d\'un demi-tour', 'vers la droite de l\'écran, toujours'], e: 'Le lutin pivote d\'<strong>un quart de tour vers sa propre droite</strong> : il faut se mettre à sa place.' },
   ],
 };
 /* les quiz deviennent des questions comme les autres (même affichage, même score) */
@@ -3304,15 +3304,15 @@ const ARCHI_PHOTOS = [
 /* les questions sur le métier : au format des quiz ({ q, r, f, e }), pour rejoindre aussi le quiz de culture */
 const ARCHI_QUESTIONS = [
   { q: 'Qui imagine un bâtiment et dessine ses plans ?', r: 'l\'architecte', f: ['le maçon', 'le peintre'], e: 'C\'est l\'<strong>architecte</strong> : il imagine le bâtiment, choisit ses formes et dessine les plans. Ensuite, le maçon et les autres ouvriers le construisent.' },
-  { q: 'Les Égyptiens ont bâti les tombeaux de leurs rois en forme de…', r: 'pyramide', f: ['boule', 'cylindre'], e: 'Les tombeaux des pharaons sont des <strong>pyramides</strong>, comme celle de Khéops : leurs faces montent vers le ciel.' },
-  { q: 'Les Mayas, au Mexique, ont construit leurs temples au sommet de…', r: 'pyramides à marches', f: ['tours en cylindre', 'grandes boules'], e: 'Les temples mayas sont posés au sommet de <strong>pyramides à marches</strong> : un escalier monte sur chaque face, comme à Chichén Itzá.' },
+  { q: 'Quelle forme ont les tombeaux que les Égyptiens ont bâtis pour leurs rois ?', r: 'pyramide', f: ['boule', 'cylindre'], e: 'Les tombeaux des pharaons sont des <strong>pyramides</strong>, comme celle de Khéops : leurs faces montent vers le ciel.' },
+  { q: 'Au sommet de quoi est-ce que les Mayas, au Mexique, ont construit leurs temples ?', r: 'pyramides à marches', f: ['tours en cylindre', 'grandes boules'], e: 'Les temples mayas sont posés au sommet de <strong>pyramides à marches</strong> : un escalier monte sur chaque face, comme à Chichén Itzá.' },
   { q: 'De quel solide s\'inspire une coupole ?', r: 'la boule', f: ['le cube', 'la pyramide'], photo: "Brunelleschi's Dome, Florence Cathedral.jpg", legende: 'La coupole de la cathédrale de Florence',
     e: 'Une coupole, c\'est une demi-<strong>boule</strong>. Celle de Florence, achevée par Brunelleschi en 1436, est la première très grande coupole bâtie en Europe depuis l\'Antiquité : il s\'était inspiré de celle du Panthéon, à Rome.' },
-  { q: 'Les Grecs et les Romains ont construit leurs temples en forme de…', r: 'pavé droit', f: ['boule', 'cône'], e: 'Leurs temples, comme le Parthénon ou la Maison carrée de Nîmes, sont des <strong>pavés droits</strong> entourés de colonnes.' },
-  { q: 'La plupart des maisons ont la forme…', r: 'd\'un pavé droit ou d\'un cube', f: ['d\'une boule', 'd\'un cône'], e: 'Un <strong>pavé droit</strong> ou un <strong>cube</strong> se construit facilement, se meuble bien et s\'empile : on y ajoute un toit à deux pentes.' },
-  { q: 'Le Palais Bulles, imaginé par l\'architecte Antti Lovag, s\'inspire de…', r: 'la boule', f: ['du cube', 'de la pyramide'], e: 'Antti Lovag n\'aimait pas les angles droits : sa maison est faite de <strong>boules</strong>, comme des bulles.' },
+  { q: 'Quelle forme ont les temples des Grecs et des Romains ?', r: 'pavé droit', f: ['boule', 'cône'], e: 'Leurs temples, comme le Parthénon ou la Maison carrée de Nîmes, sont des <strong>pavés droits</strong> entourés de colonnes.' },
+  { q: 'Quelle forme ont la plupart des maisons ?', r: 'd\'un pavé droit ou d\'un cube', f: ['d\'une boule', 'd\'un cône'], e: 'Un <strong>pavé droit</strong> ou un <strong>cube</strong> se construit facilement, se meuble bien et s\'empile : on y ajoute un toit à deux pentes.' },
+  { q: 'De quelle forme est-ce que le Palais Bulles, imaginé par l\'architecte Antti Lovag, s\'inspire ?', r: 'la boule', f: ['du cube', 'de la pyramide'], e: 'Antti Lovag n\'aimait pas les angles droits : sa maison est faite de <strong>boules</strong>, comme des bulles.' },
   { q: 'Avec quel instrument l\'architecte trace-t-il les angles droits de ses plans ?', r: 'l\'équerre', f: ['le compas', 'le thermomètre'], e: 'L\'<strong>équerre</strong> sert à tracer les angles droits ; le compas sert à tracer les cercles.' },
-  { q: 'Un cylindre posé debout fait penser à…', r: 'une tour', f: ['une pyramide', 'un toit à deux pentes'], e: 'Beaucoup de <strong>tours</strong> sont des cylindres, comme la tour de Pise ou les tours des châteaux forts.' },
+  { q: 'À quoi fait penser un cylindre posé debout ?', r: 'une tour', f: ['une pyramide', 'un toit à deux pentes'], e: 'Beaucoup de <strong>tours</strong> sont des cylindres, comme la tour de Pise ou les tours des châteaux forts.' },
 ];
 QUIZ['prol-archi'] = ARCHI_QUESTIONS;
 NOTION_QUIZ['prol-archi'] = 'Le métier d\'architecte';
@@ -3525,69 +3525,69 @@ GEN.tempsAncien = (p) => {
 /* --- Les quiz de cours du 6e – 5e (même principe que ceux du CE et du CM) --- */
 Object.assign(QUIZ, {
   '65-nombres': [
-    { q: 'Dans un calcul sans parenthèses, on effectue d\'abord…', r: 'les multiplications et les divisions', f: ['les additions et les soustractions', 'les calculs de gauche à droite, dans l\'ordre'], e: 'Priorité : <strong>× et ÷ avant + et −</strong>. 2 + 3 × 4 = 2 + 12 = 14.' },
-    { q: 'Dans un calcul avec des parenthèses, on commence par…', r: 'les calculs entre parenthèses', f: ['les multiplications', 'le calcul le plus à gauche'], e: 'On commence toujours par <strong>les parenthèses</strong>.' },
-    { q: 'Un nombre est divisible par 3 quand…', r: 'la somme de ses chiffres est dans la table de 3', f: ['il se termine par 3', 'son chiffre des unités est pair'], e: 'Divisible par 3 : <strong>la somme de ses chiffres est dans la table de 3</strong> (471 : 4 + 7 + 1 = 12).' },
-    { q: 'Un nombre est divisible par 9 quand…', r: 'la somme de ses chiffres est dans la table de 9', f: ['il se termine par 9', 'il est divisible par 3'], e: 'Divisible par 9 : <strong>la somme de ses chiffres est dans la table de 9</strong>.' },
-    { q: 'Un nombre est divisible par 5 quand…', r: 'il se termine par 0 ou 5', f: ['il se termine par 5 seulement', 'la somme de ses chiffres vaut 5'], e: 'Divisible par 5 : son chiffre des unités est <strong>0 ou 5</strong>.' },
-    { q: 'Un nombre est divisible par 2 quand…', r: 'il est pair', f: ['il se termine par 2', 'il est plus grand que 2'], e: 'Divisible par 2 : <strong>il est pair</strong> (unités 0, 2, 4, 6 ou 8).' },
-    { q: 'La fraction a/b est égale au quotient…', r: 'a ÷ b', f: ['b ÷ a', 'a × b'], e: 'a/b = <strong>a ÷ b</strong> : 3/4 = 3 ÷ 4 = 0,75.' },
-    { q: 'Pour simplifier une fraction, on…', r: 'divise le numérateur et le dénominateur par un même nombre', f: ['soustrait le même nombre en haut et en bas', 'divise seulement le numérateur'], e: 'On <strong>divise le numérateur et le dénominateur par le même nombre</strong> : 6/8 = 3/4.' },
-    { q: 'Pour additionner deux fractions de même dénominateur, on…', r: 'additionne les numérateurs et garde le dénominateur', f: ['additionne les numérateurs et les dénominateurs', 'multiplie les numérateurs'], e: '2/7 + 3/7 = <strong>5/7</strong> : on additionne les numérateurs, le dénominateur reste le même.' },
+    { q: 'Dans un calcul sans parenthèses, qu\'est-ce qu\'on effectue d\'abord ?', r: 'les multiplications et les divisions', f: ['les additions et les soustractions', 'les calculs de gauche à droite, dans l\'ordre'], e: 'Priorité : <strong>× et ÷ avant + et −</strong>. 2 + 3 × 4 = 2 + 12 = 14.' },
+    { q: 'Dans un calcul avec des parenthèses, par quoi est-ce qu\'on commence ?', r: 'les calculs entre parenthèses', f: ['les multiplications', 'le calcul le plus à gauche'], e: 'On commence toujours par <strong>les parenthèses</strong>.' },
+    { q: 'Quand est-ce qu\'un nombre est divisible par 3 ?', r: 'la somme de ses chiffres est dans la table de 3', f: ['il se termine par 3', 'son chiffre des unités est pair'], e: 'Divisible par 3 : <strong>la somme de ses chiffres est dans la table de 3</strong> (471 : 4 + 7 + 1 = 12).' },
+    { q: 'Quand est-ce qu\'un nombre est divisible par 9 ?', r: 'la somme de ses chiffres est dans la table de 9', f: ['il se termine par 9', 'il est divisible par 3'], e: 'Divisible par 9 : <strong>la somme de ses chiffres est dans la table de 9</strong>.' },
+    { q: 'Quand est-ce qu\'un nombre est divisible par 5 ?', r: 'il se termine par 0 ou 5', f: ['il se termine par 5 seulement', 'la somme de ses chiffres vaut 5'], e: 'Divisible par 5 : son chiffre des unités est <strong>0 ou 5</strong>.' },
+    { q: 'Quand est-ce qu\'un nombre est divisible par 2 ?', r: 'il est pair', f: ['il se termine par 2', 'il est plus grand que 2'], e: 'Divisible par 2 : <strong>il est pair</strong> (unités 0, 2, 4, 6 ou 8).' },
+    { q: 'À quel quotient est égale la fraction a/b ?', r: 'a ÷ b', f: ['b ÷ a', 'a × b'], e: 'a/b = <strong>a ÷ b</strong> : 3/4 = 3 ÷ 4 = 0,75.' },
+    { q: 'Comment est-ce qu\'on simplifie une fraction ?', r: 'divise le numérateur et le dénominateur par un même nombre', f: ['soustrait le même nombre en haut et en bas', 'divise seulement le numérateur'], e: 'On <strong>divise le numérateur et le dénominateur par le même nombre</strong> : 6/8 = 3/4.' },
+    { q: 'Comment est-ce qu\'on additionne deux fractions de même dénominateur ?', r: 'additionne les numérateurs et garde le dénominateur', f: ['additionne les numérateurs et les dénominateurs', 'multiplie les numérateurs'], e: '2/7 + 3/7 = <strong>5/7</strong> : on additionne les numérateurs, le dénominateur reste le même.' },
     { q: 'Calcule 2/5 + 1/5. Quel est le numérateur, sur 5 ?', r: 3, e: '2/5 + 1/5 = <strong>3/5</strong>.' },
-    { q: 'Un nombre négatif est toujours…', r: 'plus petit qu\'un nombre positif', f: ['plus grand qu\'un nombre positif', 'plus petit que −10'], e: 'Un négatif est toujours <strong>plus petit qu\'un positif</strong> : il est à gauche de zéro.' },
-    { q: 'Entre −8 et −3, le plus petit est…', r: '−8', f: ['−3', 'ils sont égaux'], e: '<strong>−8</strong> est plus loin à gauche de zéro que −3, donc il est plus petit.' },
-    { q: 'L\'opposé de −6 est…', r: '6', f: ['−6', '1/6'], e: 'L\'opposé de −6 est <strong>6</strong> : même distance à zéro, signe contraire.' },
+    { q: 'Comment est un nombre négatif, comparé à un nombre positif ?', r: 'plus petit qu\'un nombre positif', f: ['plus grand qu\'un nombre positif', 'plus petit que −10'], e: 'Un négatif est toujours <strong>plus petit qu\'un positif</strong> : il est à gauche de zéro.' },
+    { q: 'Entre −8 et −3, quel est le plus petit ?', r: '−8', f: ['−3', 'ils sont égaux'], e: '<strong>−8</strong> est plus loin à gauche de zéro que −3, donc il est plus petit.' },
+    { q: 'Quel est l\'opposé de −6 ?', r: '6', f: ['−6', '1/6'], e: 'L\'opposé de −6 est <strong>6</strong> : même distance à zéro, signe contraire.' },
     { q: 'À quoi revient le fait de soustraire un nombre relatif ?', r: 'ajouter son opposé', f: ['ajouter ce nombre', 'changer le signe du résultat'], e: 'Soustraire, c\'est <strong>ajouter l\'opposé</strong> : 3 − (−5) = 3 + 5 = 8.' },
     { q: 'Calcule (−4) + (−3).', r: -7, e: 'Même signe : on additionne les distances à zéro et on garde le signe : <strong>−7</strong>.' },
     { q: 'Calcule 5 + (−9).', r: -4, e: 'Signes contraires : 9 − 5 = 4, signe de −9 (le plus loin de zéro) : <strong>−4</strong>.' },
-    { q: '3x veut dire…', r: '3 × x', f: ['3 + x', 'x × x × x'], e: '<strong>3x = 3 × x</strong> : on peut supprimer le signe × devant une lettre.' },
-    { q: 'x² veut dire…', r: 'x × x', f: ['2 × x', 'x + 2'], e: '<strong>x² = x × x</strong> (x au carré).' },
-    { q: 'Réduire 4x + 3x donne…', r: '7x', f: ['7x²', '12x'], e: '4x + 3x = (4 + 3)x = <strong>7x</strong>.' },
+    { q: 'Que veut dire 3x ?', r: '3 × x', f: ['3 + x', 'x × x × x'], e: '<strong>3x = 3 × x</strong> : on peut supprimer le signe × devant une lettre.' },
+    { q: 'Que veut dire x² ?', r: 'x × x', f: ['2 × x', 'x + 2'], e: '<strong>x² = x × x</strong> (x au carré).' },
+    { q: 'Que donne la réduction de 4x + 3x ?', r: '7x', f: ['7x²', '12x'], e: '4x + 3x = (4 + 3)x = <strong>7x</strong>.' },
     { q: 'Calcule 2x + 5 pour x = 3.', r: 11, e: '2 × 3 + 5 = 6 + 5 = <strong>11</strong>.' },
   ],
   '65-grandeurs': [
-    { q: 'La longueur d\'un cercle de rayon R se calcule avec…', r: '2 × π × R', f: ['π × R × R', '2 × R'], e: 'Longueur du cercle = <strong>2 × π × R</strong> (ou π × diamètre).' },
-    { q: 'L\'aire d\'un disque de rayon R se calcule avec…', r: 'π × R × R', f: ['2 × π × R', 'π × 2 × R'], e: 'Aire du disque = <strong>π × R²</strong>.' },
+    { q: 'Comment calculer la longueur d\'un cercle de rayon R ?', r: '2 × π × R', f: ['π × R × R', '2 × R'], e: 'Longueur du cercle = <strong>2 × π × R</strong> (ou π × diamètre).' },
+    { q: 'Comment calculer l\'aire d\'un disque de rayon R ?', r: 'π × R × R', f: ['2 × π × R', 'π × 2 × R'], e: 'Aire du disque = <strong>π × R²</strong>.' },
     { q: 'Quelle valeur approchée de π utilise-t-on souvent ?', r: '3,14', f: ['3,41', '1,414'], e: 'π ≈ <strong>3,14</strong> (π = 3,14159…).' },
-    { q: 'L\'aire d\'un triangle se calcule avec…', r: 'base × hauteur ÷ 2', f: ['base × hauteur', 'somme des trois côtés'], e: 'Aire du triangle = <strong>base × hauteur ÷ 2</strong>.' },
-    { q: 'L\'aire d\'un parallélogramme se calcule avec…', r: 'base × hauteur', f: ['base × hauteur ÷ 2', 'côté × côté'], e: 'Aire du parallélogramme = <strong>base × hauteur</strong>.' },
-    { q: 'Le volume d\'un cube d\'arête c se calcule avec…', r: 'c × c × c', f: ['c × c', '6 × c'], e: 'Volume du cube = <strong>c × c × c</strong> (c³).' },
-    { q: 'Le volume d\'un prisme droit ou d\'un cylindre se calcule avec…', r: 'aire de la base × hauteur', f: ['aire de la base × hauteur ÷ 3', 'périmètre de la base × hauteur'], e: 'Prisme droit et cylindre : <strong>aire de la base × hauteur</strong>.' },
+    { q: 'Comment calculer l\'aire d\'un triangle ?', r: 'base × hauteur ÷ 2', f: ['base × hauteur', 'somme des trois côtés'], e: 'Aire du triangle = <strong>base × hauteur ÷ 2</strong>.' },
+    { q: 'Comment calculer l\'aire d\'un parallélogramme ?', r: 'base × hauteur', f: ['base × hauteur ÷ 2', 'côté × côté'], e: 'Aire du parallélogramme = <strong>base × hauteur</strong>.' },
+    { q: 'Comment calculer le volume d\'un cube d\'arête c ?', r: 'c × c × c', f: ['c × c', '6 × c'], e: 'Volume du cube = <strong>c × c × c</strong> (c³).' },
+    { q: 'Comment calculer le volume d\'un prisme droit ou d\'un cylindre ?', r: 'aire de la base × hauteur', f: ['aire de la base × hauteur ÷ 3', 'périmètre de la base × hauteur'], e: 'Prisme droit et cylindre : <strong>aire de la base × hauteur</strong>.' },
     { q: '1 L = … dm³', r: 1, u: 'dm³', e: '<strong>1 L = 1 dm³</strong>.' },
     { q: '1 dm³ = … cm³', r: 1000, u: 'cm³', e: '1 dm³ = <strong>1 000 cm³</strong>.' },
     { q: '1 cm³ = … mL', r: 1, u: 'mL', e: '<strong>1 cm³ = 1 mL</strong>.' },
     { q: 'Dans un tableau de proportionnalité, comment nommer le nombre par lequel on multiplie ?', r: 'le coefficient de proportionnalité', f: ['le quotient', 'le pourcentage'], e: 'C\'est <strong>le coefficient de proportionnalité</strong>.' },
-    { q: 'Prendre 20 % d\'un nombre, c\'est le multiplier par…', r: '20/100', f: ['20', '100/20'], e: '20 % = <strong>20/100</strong> = 0,2.' },
+    { q: 'Prendre 20 % d\'un nombre : par quoi est-ce qu\'on le multiplie ?', r: '20/100', f: ['20', '100/20'], e: '20 % = <strong>20/100</strong> = 0,2.' },
     { q: 'Combien font 10 % de 350 ?', r: 35, e: '10 %, c\'est le dixième : 350 ÷ 10 = <strong>35</strong>.' },
-    { q: 'La moyenne d\'une série se calcule avec…', r: 'somme des valeurs ÷ nombre de valeurs', f: ['plus grande valeur − plus petite valeur', 'valeur du milieu'], e: 'Moyenne = <strong>somme des valeurs ÷ nombre de valeurs</strong>.' },
-    { q: 'La fréquence d\'une valeur se calcule avec…', r: 'effectif ÷ effectif total', f: ['effectif × effectif total', 'effectif total ÷ effectif'], e: 'Fréquence = <strong>effectif ÷ effectif total</strong> (×100 pour un pourcentage).' },
-    { q: 'Une probabilité est toujours comprise entre…', r: '0 et 1', f: ['0 et 100', '−1 et 1'], e: 'Une probabilité est entre <strong>0 (impossible) et 1 (certain)</strong>.' },
-    { q: 'La probabilité d\'un événement impossible est…', r: 0, e: 'Un événement impossible a une probabilité de <strong>0</strong>.' },
-    { q: 'La probabilité d\'un événement certain est…', r: 1, e: 'Un événement certain a une probabilité de <strong>1</strong>.' },
-    { q: 'La probabilité d\'obtenir 3 en lançant un dé à 6 faces est…', r: '1/6', f: ['1/3', '3/6'], e: 'Une face favorable sur 6 : <strong>1/6</strong>.' },
-    { q: 'Un ratio de 2 : 3 entre garçons et filles veut dire…', r: '2 garçons pour 3 filles', f: ['2 garçons et 3 filles en tout', '2 filles pour 3 garçons'], e: '<strong>2 garçons pour 3 filles</strong>, à chaque fois.' },
+    { q: 'Comment calculer la moyenne d\'une série ?', r: 'somme des valeurs ÷ nombre de valeurs', f: ['plus grande valeur − plus petite valeur', 'valeur du milieu'], e: 'Moyenne = <strong>somme des valeurs ÷ nombre de valeurs</strong>.' },
+    { q: 'Comment calculer la fréquence d\'une valeur ?', r: 'effectif ÷ effectif total', f: ['effectif × effectif total', 'effectif total ÷ effectif'], e: 'Fréquence = <strong>effectif ÷ effectif total</strong> (×100 pour un pourcentage).' },
+    { q: 'Entre quels nombres est toujours comprise une probabilité ?', r: '0 et 1', f: ['0 et 100', '−1 et 1'], e: 'Une probabilité est entre <strong>0 (impossible) et 1 (certain)</strong>.' },
+    { q: 'Quelle est la probabilité d\'un événement impossible ?', r: 0, e: 'Un événement impossible a une probabilité de <strong>0</strong>.' },
+    { q: 'Quelle est la probabilité d\'un événement certain ?', r: 1, e: 'Un événement certain a une probabilité de <strong>1</strong>.' },
+    { q: 'On lance un dé à 6 faces. Quelle est la probabilité d\'obtenir 3 ?', r: '1/6', f: ['1/3', '3/6'], e: 'Une face favorable sur 6 : <strong>1/6</strong>.' },
+    { q: 'Que veut dire un ratio de 2 : 3 entre garçons et filles ?', r: '2 garçons pour 3 filles', f: ['2 garçons et 3 filles en tout', '2 filles pour 3 garçons'], e: '<strong>2 garçons pour 3 filles</strong>, à chaque fois.' },
   ],
   '65-geometrie': [
-    { q: '[AB] désigne…', r: 'le segment d\'extrémités A et B', f: ['la droite passant par A et B', 'la longueur du segment'], e: '[AB] est <strong>le segment</strong> ; (AB) la droite ; [AB) la demi-droite ; AB la longueur.' },
-    { q: '(AB) désigne…', r: 'la droite passant par A et B', f: ['le segment d\'extrémités A et B', 'la demi-droite d\'origine A'], e: '(AB) est <strong>la droite</strong>, illimitée des deux côtés.' },
-    { q: '[AB) désigne…', r: 'la demi-droite d\'origine A passant par B', f: ['la demi-droite d\'origine B passant par A', 'le segment [AB]'], e: '[AB) est <strong>la demi-droite d\'origine A</strong>, qui passe par B.' },
-    { q: 'Le symbole ∈ veut dire…', r: 'appartient à', f: ['est égal à', 'est parallèle à'], e: '∈ veut dire <strong>« appartient à »</strong>.' },
-    { q: 'La médiatrice d\'un segment est…', r: 'la droite perpendiculaire au segment en son milieu', f: ['la droite parallèle au segment', 'le milieu du segment'], e: 'La médiatrice est <strong>perpendiculaire au segment en son milieu</strong>.' },
-    { q: 'Un point de la médiatrice de [AB] est…', r: 'à égale distance de A et de B', f: ['plus près de A que de B', 'toujours le milieu de [AB]'], e: 'Tout point de la médiatrice est <strong>à égale distance de A et de B</strong>.' },
-    { q: 'La symétrie axiale et la symétrie centrale conservent…', r: 'les longueurs, les angles et les aires', f: ['seulement les longueurs', 'seulement les aires'], e: 'Elles conservent <strong>les longueurs, les angles et les aires</strong>.' },
+    { q: 'Que désigne [AB] ?', r: 'le segment d\'extrémités A et B', f: ['la droite passant par A et B', 'la longueur du segment'], e: '[AB] est <strong>le segment</strong> ; (AB) la droite ; [AB) la demi-droite ; AB la longueur.' },
+    { q: 'Que désigne (AB) ?', r: 'la droite passant par A et B', f: ['le segment d\'extrémités A et B', 'la demi-droite d\'origine A'], e: '(AB) est <strong>la droite</strong>, illimitée des deux côtés.' },
+    { q: 'Que désigne [AB) ?', r: 'la demi-droite d\'origine A passant par B', f: ['la demi-droite d\'origine B passant par A', 'le segment [AB]'], e: '[AB) est <strong>la demi-droite d\'origine A</strong>, qui passe par B.' },
+    { q: 'Que veut dire le symbole ∈ ?', r: 'appartient à', f: ['est égal à', 'est parallèle à'], e: '∈ veut dire <strong>« appartient à »</strong>.' },
+    { q: 'Qu\'est-ce que la médiatrice d\'un segment ?', r: 'la droite perpendiculaire au segment en son milieu', f: ['la droite parallèle au segment', 'le milieu du segment'], e: 'La médiatrice est <strong>perpendiculaire au segment en son milieu</strong>.' },
+    { q: 'Qu\'est-ce qu\'on peut dire d\'un point de la médiatrice de [AB] ?', r: 'à égale distance de A et de B', f: ['plus près de A que de B', 'toujours le milieu de [AB]'], e: 'Tout point de la médiatrice est <strong>à égale distance de A et de B</strong>.' },
+    { q: 'Qu\'est-ce que la symétrie axiale et la symétrie centrale conservent ?', r: 'les longueurs, les angles et les aires', f: ['seulement les longueurs', 'seulement les aires'], e: 'Elles conservent <strong>les longueurs, les angles et les aires</strong>.' },
     { q: 'Que désigne la symétrie centrale de centre O ?', r: 'un demi-tour autour de O', f: ['un quart de tour autour de O', 'un pliage le long d\'une droite'], e: 'La symétrie centrale est <strong>un demi-tour autour de O</strong>.' },
-    { q: 'Si A\' est le symétrique de A par rapport à O, alors O est…', r: 'le milieu de [AA\']', f: ['sur la médiatrice de [AA\'], loin du segment', 'confondu avec A'], e: 'O est <strong>le milieu de [AA\']</strong>.' },
+    { q: 'A\' est le symétrique de A par rapport à O. Que représente O ?', r: 'le milieu de [AA\']', f: ['sur la médiatrice de [AA\'], loin du segment', 'confondu avec A'], e: 'O est <strong>le milieu de [AA\']</strong>.' },
     { q: 'La somme des angles d\'un triangle vaut… (en degrés)', r: 180, u: '°', e: 'La somme des angles d\'un triangle vaut <strong>180°</strong>.' },
     { q: 'Dans un triangle équilatéral, chaque angle mesure… (en degrés)', r: 60, u: '°', e: '180 ÷ 3 = <strong>60°</strong>.' },
-    { q: 'Les angles à la base d\'un triangle isocèle sont…', r: 'égaux', f: ['supplémentaires', 'droits'], e: 'Dans un triangle isocèle, les deux angles à la base sont <strong>égaux</strong>.' },
-    { q: 'Deux angles opposés par le sommet sont…', r: 'égaux', f: ['supplémentaires', 'complémentaires'], e: 'Deux angles opposés par le sommet sont <strong>égaux</strong>.' },
-    { q: 'Deux angles alternes-internes formés par deux droites parallèles sont…', r: 'égaux', f: ['supplémentaires', 'droits'], e: 'Avec des droites parallèles, les angles alternes-internes sont <strong>égaux</strong> (et les correspondants aussi).' },
-    { q: 'Dans un parallélogramme, les diagonales…', r: 'se coupent en leur milieu', f: ['sont toujours perpendiculaires', 'ont toujours la même longueur'], e: 'Les diagonales d\'un parallélogramme <strong>se coupent en leur milieu</strong>.' },
-    { q: 'Dans un parallélogramme, les côtés opposés…', r: 'sont parallèles et de même longueur', f: ['sont perpendiculaires', 'sont de longueurs différentes'], e: 'Les côtés opposés sont <strong>parallèles et de même longueur</strong>.' },
+    { q: 'Comment sont les angles à la base d\'un triangle isocèle ?', r: 'égaux', f: ['supplémentaires', 'droits'], e: 'Dans un triangle isocèle, les deux angles à la base sont <strong>égaux</strong>.' },
+    { q: 'Comment sont deux angles opposés par le sommet ?', r: 'égaux', f: ['supplémentaires', 'complémentaires'], e: 'Deux angles opposés par le sommet sont <strong>égaux</strong>.' },
+    { q: 'Deux droites parallèles forment deux angles alternes-internes. Comment sont ces angles ?', r: 'égaux', f: ['supplémentaires', 'droits'], e: 'Avec des droites parallèles, les angles alternes-internes sont <strong>égaux</strong> (et les correspondants aussi).' },
+    { q: 'Dans un parallélogramme, qu\'est-ce qui caractérise les diagonales ?', r: 'se coupent en leur milieu', f: ['sont toujours perpendiculaires', 'ont toujours la même longueur'], e: 'Les diagonales d\'un parallélogramme <strong>se coupent en leur milieu</strong>.' },
+    { q: 'Dans un parallélogramme, qu\'est-ce qui caractérise les côtés opposés ?', r: 'sont parallèles et de même longueur', f: ['sont perpendiculaires', 'sont de longueurs différentes'], e: 'Les côtés opposés sont <strong>parallèles et de même longueur</strong>.' },
     { q: 'Dans un parallélogramme, deux angles consécutifs ont pour somme… (en degrés)', r: 180, u: '°', e: 'Deux angles consécutifs sont supplémentaires : <strong>180°</strong>.' },
-    { q: 'Un parallélogramme dont les diagonales sont perpendiculaires est…', r: 'un losange', f: ['un rectangle', 'un trapèze'], e: 'Diagonales perpendiculaires : c\'est <strong>un losange</strong>.' },
-    { q: 'Un parallélogramme dont les diagonales ont la même longueur est…', r: 'un rectangle', f: ['un losange', 'un trapèze'], e: 'Diagonales de même longueur : c\'est <strong>un rectangle</strong>.' },
+    { q: 'Comment nommer un parallélogramme dont les diagonales sont perpendiculaires ?', r: 'un losange', f: ['un rectangle', 'un trapèze'], e: 'Diagonales perpendiculaires : c\'est <strong>un losange</strong>.' },
+    { q: 'Comment nommer un parallélogramme dont les diagonales ont la même longueur ?', r: 'un rectangle', f: ['un losange', 'un trapèze'], e: 'Diagonales de même longueur : c\'est <strong>un rectangle</strong>.' },
   ],
 });
 Object.assign(NOTION_QUIZ, { '65-nombres': 'Cours : nombres et calculs', '65-grandeurs': 'Cours : grandeurs et mesures', '65-geometrie': 'Cours : espace et géométrie' });
@@ -3596,82 +3596,82 @@ Object.assign(NOTION_QUIZ, { '65-nombres': 'Cours : nombres et calculs', '65-gra
 /* --- Les quiz de cours du 4e – 3e (même principe que les autres cycles) --- */
 Object.assign(QUIZ, {
   '43-nombres': [
-    { q: 'Le produit de deux nombres négatifs est…', r: 'positif', f: ['négatif', 'nul'], e: '« Moins par moins donne plus » : (−3) × (−4) = <strong>+12</strong>.' },
-    { q: 'Le produit de cinq facteurs négatifs (non nuls) est…', r: 'négatif', f: ['positif', 'on ne peut pas savoir'], e: 'Un nombre <strong>impair</strong> de facteurs négatifs donne un produit <strong>négatif</strong>.' },
+    { q: 'Quel est le signe du produit de deux nombres négatifs ?', r: 'positif', f: ['négatif', 'nul'], e: '« Moins par moins donne plus » : (−3) × (−4) = <strong>+12</strong>.' },
+    { q: 'Quel est le signe du produit de cinq facteurs négatifs, non nuls ?', r: 'négatif', f: ['positif', 'on ne peut pas savoir'], e: 'Un nombre <strong>impair</strong> de facteurs négatifs donne un produit <strong>négatif</strong>.' },
     { q: 'Calcule (−6) × (−7).', r: 42, e: 'Deux négatifs : le produit est positif. 6 × 7 = <strong>42</strong>.' },
     { q: 'Calcule (−36) ÷ 4.', r: -9, e: 'Signes contraires : le quotient est négatif. 36 ÷ 4 = 9, donc <strong>−9</strong>.' },
-    { q: 'Pour multiplier deux fractions, on…', r: 'multiplie les numérateurs entre eux et les dénominateurs entre eux', f: ['met au même dénominateur, puis on multiplie les numérateurs', 'multiplie en croix'], e: '2/3 × 4/5 = <strong>8/15</strong> : numérateurs ensemble, dénominateurs ensemble.' },
+    { q: 'Comment est-ce qu\'on multiplie deux fractions ?', r: 'multiplie les numérateurs entre eux et les dénominateurs entre eux', f: ['met au même dénominateur, puis on multiplie les numérateurs', 'multiplie en croix'], e: '2/3 × 4/5 = <strong>8/15</strong> : numérateurs ensemble, dénominateurs ensemble.' },
     { q: 'À quoi revient le fait de diviser par une fraction ?', r: 'multiplier par son inverse', f: ['diviser les numérateurs et les dénominateurs', 'multiplier par son opposé'], e: 'Diviser par 2/3, c\'est <strong>multiplier par 3/2</strong>, son inverse.' },
-    { q: 'L\'inverse de 4 est…', r: '1/4', f: ['−4', '0,4'], e: 'L\'inverse de 4 est <strong>1/4</strong> : 4 × 1/4 = 1. (L\'opposé, c\'est −4.)' },
+    { q: 'Quel est l\'inverse de 4 ?', r: '1/4', f: ['−4', '0,4'], e: 'L\'inverse de 4 est <strong>1/4</strong> : 4 × 1/4 = 1. (L\'opposé, c\'est −4.)' },
     { q: 'Que vaut 10<sup>3</sup> ?', r: 1000, e: '10³ = 10 × 10 × 10 = <strong>1 000</strong> (1 suivi de 3 zéros).', v: 'Que vaut 10 puissance 3 ?' },
     { q: 'Que vaut 10<sup>−2</sup> ?', r: 0.01, e: '10⁻² = 1/10² = 1/100 = <strong>0,01</strong>.', v: 'Que vaut 10 puissance moins 2 ?' },
-    { q: 'Tout nombre non nul à la puissance 0 vaut…', r: '1', f: ['0', 'le nombre lui-même'], e: 'Par convention, a⁰ = <strong>1</strong> (pour a non nul) : 10⁰ = 1, 7⁰ = 1.' },
-    { q: '10<sup>a</sup> × 10<sup>b</sup> = …', r: '10<sup>a + b</sup>', f: ['10<sup>a × b</sup>', '100<sup>a + b</sup>'], e: 'On <strong>additionne</strong> les exposants : 10² × 10³ = 10⁵.', v: '10 puissance a fois 10 puissance b égale…' },
-    { q: 'En notation scientifique, le premier nombre (devant la puissance de 10) est…', r: 'compris entre 1 et 10 (10 exclu)', f: ['plus grand que 10', 'compris entre 0 et 1'], e: '3,2 × 10⁵ : le nombre <strong>3,2</strong> est entre 1 et 10. 32 × 10⁴ n\'est pas en notation scientifique.' },
-    { q: 'Développer k(a + b), c\'est écrire…', r: 'ka + kb', f: ['ka + b', 'k + a + b'], e: 'Distributivité : <strong>k(a + b) = ka + kb</strong>. 3(x + 2) = 3x + 6.' },
-    { q: '(a + b)² = …', r: 'a² + 2ab + b²', f: ['a² + b²', 'a² + ab + b²'], e: 'Identité remarquable : <strong>(a + b)² = a² + 2ab + b²</strong>. Ne pas oublier le double produit 2ab !', v: 'a plus b, le tout au carré, égale…' },
-    { q: '(a − b)² = …', r: 'a² − 2ab + b²', f: ['a² − b²', 'a² − 2ab − b²'], e: '<strong>(a − b)² = a² − 2ab + b²</strong> : b² reste positif.', v: 'a moins b, le tout au carré, égale…' },
-    { q: '(a + b)(a − b) = …', r: 'a² − b²', f: ['a² + b²', 'a² − 2ab + b²'], e: '<strong>(a + b)(a − b) = a² − b²</strong>. Utile pour factoriser : x² − 9 = (x + 3)(x − 3).' },
+    { q: 'Que vaut tout nombre non nul à la puissance 0 ?', r: '1', f: ['0', 'le nombre lui-même'], e: 'Par convention, a⁰ = <strong>1</strong> (pour a non nul) : 10⁰ = 1, 7⁰ = 1.' },
+    { q: 'Que vaut 10<sup>a</sup> × 10<sup>b</sup> ?', r: '10<sup>a + b</sup>', f: ['10<sup>a × b</sup>', '100<sup>a + b</sup>'], e: 'On <strong>additionne</strong> les exposants : 10² × 10³ = 10⁵.', v: '10 puissance a fois 10 puissance b égale…' },
+    { q: 'En notation scientifique, comment est le premier nombre, devant la puissance de 10 ?', r: 'compris entre 1 et 10 (10 exclu)', f: ['plus grand que 10', 'compris entre 0 et 1'], e: '3,2 × 10⁵ : le nombre <strong>3,2</strong> est entre 1 et 10. 32 × 10⁴ n\'est pas en notation scientifique.' },
+    { q: 'Développer k(a + b) : qu\'est-ce qu\'on écrit ?', r: 'ka + kb', f: ['ka + b', 'k + a + b'], e: 'Distributivité : <strong>k(a + b) = ka + kb</strong>. 3(x + 2) = 3x + 6.' },
+    { q: 'Que vaut (a + b)² ?', r: 'a² + 2ab + b²', f: ['a² + b²', 'a² + ab + b²'], e: 'Identité remarquable : <strong>(a + b)² = a² + 2ab + b²</strong>. Ne pas oublier le double produit 2ab !', v: 'a plus b, le tout au carré, égale…' },
+    { q: 'Que vaut (a − b)² ?', r: 'a² − 2ab + b²', f: ['a² − b²', 'a² − 2ab − b²'], e: '<strong>(a − b)² = a² − 2ab + b²</strong> : b² reste positif.', v: 'a moins b, le tout au carré, égale…' },
+    { q: 'Que vaut (a + b)(a − b) ?', r: 'a² − b²', f: ['a² + b²', 'a² − 2ab + b²'], e: '<strong>(a + b)(a − b) = a² − b²</strong>. Utile pour factoriser : x² − 9 = (x + 3)(x − 3).' },
     { q: 'Que veut dire factoriser ?', r: 'transformer une somme en produit', f: ['transformer un produit en somme', 'calculer la valeur d\'une expression'], e: 'Factoriser : une <strong>somme</strong> devient un <strong>produit</strong> (6x + 9 = 3(2x + 3)). Développer, c\'est l\'inverse.' },
-    { q: 'Dans une équation, on peut ajouter ou soustraire le même nombre…', r: 'aux deux membres', f: ['seulement au membre de gauche', 'seulement si c\'est un nombre positif'], e: 'Une équation est comme une balance : ce qu\'on fait d\'un côté, on le fait <strong>des deux côtés</strong>.' },
+    { q: 'Dans une équation, à quoi est-ce qu\'on peut ajouter ou soustraire le même nombre ?', r: 'aux deux membres', f: ['seulement au membre de gauche', 'seulement si c\'est un nombre positif'], e: 'Une équation est comme une balance : ce qu\'on fait d\'un côté, on le fait <strong>des deux côtés</strong>.' },
     { q: 'Résous 3x = 21. x = ?', r: 7, e: 'On divise les deux membres par 3 : x = 21 ÷ 3 = <strong>7</strong>.' },
-    { q: 'Un produit de facteurs est nul si…', r: 'l\'un au moins de ses facteurs est nul', f: ['tous ses facteurs sont nuls', 'ses facteurs sont opposés'], e: '(x − 2)(x + 5) = 0 donne x − 2 = 0 <strong>ou</strong> x + 5 = 0.' },
-    { q: 'Quand on multiplie les deux membres d\'une inéquation par un nombre négatif…', r: 'on change le sens de l\'inégalité', f: ['le sens ne change pas', 'on change les signes de tous les nombres'], e: '−2x &gt; 6 donne x <strong>&lt;</strong> −3 : avec un nombre négatif, on <strong>retourne</strong> le signe.' },
-    { q: 'Un nombre premier a exactement…', r: 'deux diviseurs : 1 et lui-même', f: ['un seul diviseur', 'des diviseurs tous impairs'], e: 'Un nombre premier a <strong>deux diviseurs</strong> : 1 et lui-même. 1 n\'est donc pas premier.' },
+    { q: 'Quand est-ce qu\'un produit de facteurs est nul ?', r: 'l\'un au moins de ses facteurs est nul', f: ['tous ses facteurs sont nuls', 'ses facteurs sont opposés'], e: '(x − 2)(x + 5) = 0 donne x − 2 = 0 <strong>ou</strong> x + 5 = 0.' },
+    { q: 'On multiplie les deux membres d\'une inéquation par un nombre négatif. Qu\'est-ce qui se passe ?', r: 'on change le sens de l\'inégalité', f: ['le sens ne change pas', 'on change les signes de tous les nombres'], e: '−2x &gt; 6 donne x <strong>&lt;</strong> −3 : avec un nombre négatif, on <strong>retourne</strong> le signe.' },
+    { q: 'Combien de diviseurs a exactement un nombre premier ?', r: 'deux diviseurs : 1 et lui-même', f: ['un seul diviseur', 'des diviseurs tous impairs'], e: 'Un nombre premier a <strong>deux diviseurs</strong> : 1 et lui-même. 1 n\'est donc pas premier.' },
     { q: 'Quel est le seul nombre premier pair ?', r: 2, e: '<strong>2</strong> est premier ; tous les autres nombres pairs sont divisibles par 2.' },
-    { q: 'Une fraction est irréductible quand…', r: 'son numérateur et son dénominateur n\'ont pas d\'autre diviseur commun que 1', f: ['son numérateur est premier', 'son dénominateur est plus grand que son numérateur'], e: '3/4 est irréductible ; 6/8 ne l\'est pas (on peut diviser par 2).' },
-    { q: 'L\'image de 3 par la fonction f(x) = 2x + 1 est…', r: 7, e: 'f(3) = 2 × 3 + 1 = <strong>7</strong>.' },
-    { q: 'Une fonction linéaire s\'écrit…', r: 'f(x) = ax', f: ['f(x) = ax + b, avec b non nul', 'f(x) = x²'], e: 'Linéaire : <strong>f(x) = ax</strong>. Sa représentation est une droite qui passe par l\'origine.' },
-    { q: 'La représentation graphique d\'une fonction affine est…', r: 'une droite', f: ['une courbe en U', 'un cercle'], e: 'f(x) = ax + b : c\'est une <strong>droite</strong> ; a est son coefficient directeur et b son ordonnée à l\'origine.' },
-    { q: 'Dans f(x) = ax + b, le nombre b est…', r: 'l\'ordonnée à l\'origine', f: ['le coefficient directeur', 'l\'antécédent de 0'], e: 'f(0) = b : la droite coupe l\'axe des ordonnées au point (0 ; b), c\'est l\'<strong>ordonnée à l\'origine</strong>.' },
+    { q: 'Quand est-ce qu\'une fraction est irréductible ?', r: 'son numérateur et son dénominateur n\'ont pas d\'autre diviseur commun que 1', f: ['son numérateur est premier', 'son dénominateur est plus grand que son numérateur'], e: '3/4 est irréductible ; 6/8 ne l\'est pas (on peut diviser par 2).' },
+    { q: 'Quelle est l\'image de 3 par la fonction f(x) = 2x + 1 ?', r: 7, e: 'f(3) = 2 × 3 + 1 = <strong>7</strong>.' },
+    { q: 'Comment s\'écrit une fonction linéaire ?', r: 'f(x) = ax', f: ['f(x) = ax + b, avec b non nul', 'f(x) = x²'], e: 'Linéaire : <strong>f(x) = ax</strong>. Sa représentation est une droite qui passe par l\'origine.' },
+    { q: 'Quelle est la représentation graphique d\'une fonction affine ?', r: 'une droite', f: ['une courbe en U', 'un cercle'], e: 'f(x) = ax + b : c\'est une <strong>droite</strong> ; a est son coefficient directeur et b son ordonnée à l\'origine.' },
+    { q: 'Dans f(x) = ax + b, que représente le nombre b ?', r: 'l\'ordonnée à l\'origine', f: ['le coefficient directeur', 'l\'antécédent de 0'], e: 'f(0) = b : la droite coupe l\'axe des ordonnées au point (0 ; b), c\'est l\'<strong>ordonnée à l\'origine</strong>.' },
   ],
   '43-grandeurs': [
-    { q: 'La médiane d\'une série est la valeur qui…', r: 'partage la série rangée en deux groupes de même effectif', f: ['apparaît le plus souvent', 'est égale à la moyenne'], e: 'Une fois les valeurs <strong>rangées</strong>, la médiane est au milieu : autant de valeurs au-dessous qu\'au-dessus.' },
-    { q: 'Avant de chercher la médiane, il faut d\'abord…', r: 'ranger les valeurs dans l\'ordre', f: ['calculer la moyenne', 'enlever la plus grande valeur'], e: 'On <strong>range les valeurs</strong> (croissant), puis on prend celle du milieu.' },
+    { q: 'Qu\'est-ce que la médiane d\'une série ?', r: 'partage la série rangée en deux groupes de même effectif', f: ['apparaît le plus souvent', 'est égale à la moyenne'], e: 'Une fois les valeurs <strong>rangées</strong>, la médiane est au milieu : autant de valeurs au-dessous qu\'au-dessus.' },
+    { q: 'Avant de chercher la médiane, qu\'est-ce qu\'il faut faire d\'abord ?', r: 'ranger les valeurs dans l\'ordre', f: ['calculer la moyenne', 'enlever la plus grande valeur'], e: 'On <strong>range les valeurs</strong> (croissant), puis on prend celle du milieu.' },
     { q: 'Que désigne l\'étendue d\'une série ?', r: 'la plus grande valeur moins la plus petite', f: ['le nombre de valeurs', 'la somme des valeurs'], e: 'Étendue = <strong>max − min</strong>. Elle mesure la dispersion.' },
     { q: 'Quelle est la médiane de 3 ; 5 ; 8 ; 10 ; 12 ?', r: 8, e: 'Cinq valeurs rangées : celle du milieu est la 3e, <strong>8</strong>.' },
     { q: 'Quelle est l\'étendue de 4 ; 11 ; 7 ; 19 ; 2 ?', r: 17, e: '19 − 2 = <strong>17</strong>.' },
-    { q: 'Une probabilité est toujours…', r: 'comprise entre 0 et 1', f: ['comprise entre 0 et 100', 'plus grande que 1'], e: 'Une probabilité est entre <strong>0</strong> (impossible) et <strong>1</strong> (certain).' },
-    { q: 'Si la probabilité d\'un événement est 0,3, celle de l\'événement contraire est…', r: '0,7', f: ['0,3', '−0,3'], e: 'p(contraire) = 1 − p = 1 − 0,3 = <strong>0,7</strong>.' },
-    { q: 'Dans un arbre de probabilités, la probabilité d\'un chemin s\'obtient en…', r: 'multipliant les probabilités le long des branches', f: ['additionnant les probabilités le long des branches', 'comptant les branches'], e: 'On <strong>multiplie</strong> le long d\'un chemin ; on <strong>additionne</strong> les chemins qui mènent au même résultat.' },
+    { q: 'Entre quels nombres est toujours comprise une probabilité ?', r: 'comprise entre 0 et 1', f: ['comprise entre 0 et 100', 'plus grande que 1'], e: 'Une probabilité est entre <strong>0</strong> (impossible) et <strong>1</strong> (certain).' },
+    { q: 'La probabilité d\'un événement est 0,3. Quelle est la probabilité de l\'événement contraire ?', r: '0,7', f: ['0,3', '−0,3'], e: 'p(contraire) = 1 − p = 1 − 0,3 = <strong>0,7</strong>.' },
+    { q: 'Dans un arbre de probabilités, comment est-ce qu\'on obtient la probabilité d\'un chemin ?', r: 'multipliant les probabilités le long des branches', f: ['additionnant les probabilités le long des branches', 'comptant les branches'], e: 'On <strong>multiplie</strong> le long d\'un chemin ; on <strong>additionne</strong> les chemins qui mènent au même résultat.' },
     { q: 'Quand on lance deux dés, combien y a-t-il de couples de résultats possibles ?', r: 36, e: '6 × 6 = <strong>36</strong> couples.' },
-    { q: 'Vitesse moyenne = …', r: 'distance ÷ durée', f: ['distance × durée', 'durée ÷ distance'], e: '<strong>v = d ÷ t</strong>. Donc d = v × t et t = d ÷ v.' },
-    { q: 'Pour passer des km/h aux m/s, on…', r: 'divise par 3,6', f: ['multiplie par 3,6', 'divise par 60'], e: '1 km/h = 1 000 m ÷ 3 600 s : on <strong>divise par 3,6</strong>. 36 km/h = 10 m/s.' },
+    { q: 'Comment calculer la vitesse moyenne ?', r: 'distance ÷ durée', f: ['distance × durée', 'durée ÷ distance'], e: '<strong>v = d ÷ t</strong>. Donc d = v × t et t = d ÷ v.' },
+    { q: 'Comment est-ce qu\'on passe des km/h aux m/s ?', r: 'divise par 3,6', f: ['multiplie par 3,6', 'divise par 60'], e: '1 km/h = 1 000 m ÷ 3 600 s : on <strong>divise par 3,6</strong>. 36 km/h = 10 m/s.' },
     { q: 'Une voiture roule à 90 km/h. Combien de km parcourt-elle en 2 h ?', r: 180, u: 'km', e: 'd = v × t = 90 × 2 = <strong>180 km</strong>.' },
-    { q: 'La masse volumique s\'exprime par exemple en…', r: 'g/cm³', f: ['g × cm³', 'cm³/g'], e: 'Masse volumique = masse ÷ volume : en <strong>g/cm³</strong> ou en kg/m³.' },
-    { q: 'Un débit de 5 L/min, cela signifie…', r: '5 litres s\'écoulent chaque minute', f: ['il faut 5 minutes pour un litre', '5 litres en tout'], e: 'Débit = volume ÷ durée : <strong>5 litres par minute</strong>.' },
-    { q: 'Volume d\'une pyramide ou d\'un cône = …', r: '(aire de la base × hauteur) ÷ 3', f: ['aire de la base × hauteur', '(aire de la base × hauteur) ÷ 2'], e: 'V = <strong>⅓ × B × h</strong> : le tiers du prisme ou du cylindre de même base et même hauteur.' },
-    { q: 'Volume d\'une boule de rayon r = …', r: '4/3 × π × r³', f: ['4 × π × r²', 'π × r² × h'], e: 'V = <strong>4/3 π r³</strong>. (4 π r², c\'est l\'aire de la sphère.)', v: 'Le volume d\'une boule de rayon r est…' },
-    { q: 'Aire d\'une sphère de rayon r = …', r: '4 × π × r²', f: ['π × r²', '4/3 × π × r³'], e: 'A = <strong>4 π r²</strong>, l\'aire de quatre disques de même rayon.' },
+    { q: 'Dans quelle unité est-ce qu\'on peut exprimer la masse volumique ?', r: 'g/cm³', f: ['g × cm³', 'cm³/g'], e: 'Masse volumique = masse ÷ volume : en <strong>g/cm³</strong> ou en kg/m³.' },
+    { q: 'Que signifie un débit de 5 L/min ?', r: '5 litres s\'écoulent chaque minute', f: ['il faut 5 minutes pour un litre', '5 litres en tout'], e: 'Débit = volume ÷ durée : <strong>5 litres par minute</strong>.' },
+    { q: 'Comment calculer le volume d\'une pyramide ou d\'un cône ?', r: '(aire de la base × hauteur) ÷ 3', f: ['aire de la base × hauteur', '(aire de la base × hauteur) ÷ 2'], e: 'V = <strong>⅓ × B × h</strong> : le tiers du prisme ou du cylindre de même base et même hauteur.' },
+    { q: 'Comment calculer le volume d\'une boule de rayon r ?', r: '4/3 × π × r³', f: ['4 × π × r²', 'π × r² × h'], e: 'V = <strong>4/3 π r³</strong>. (4 π r², c\'est l\'aire de la sphère.)', v: 'Le volume d\'une boule de rayon r est…' },
+    { q: 'Comment calculer l\'aire d\'une sphère de rayon r ?', r: '4 × π × r²', f: ['π × r²', '4/3 × π × r³'], e: 'A = <strong>4 π r²</strong>, l\'aire de quatre disques de même rayon.' },
     { q: '1 m³ = … L', r: 1000, u: 'L', e: '1 m³ = 1 000 dm³ = <strong>1 000 L</strong>.' },
-    { q: 'Augmenter un prix de 20 %, c\'est le multiplier par…', r: 1.2, e: '100 % + 20 % = 120 % = <strong>1,2</strong>.' },
-    { q: 'Diminuer un prix de 30 %, c\'est le multiplier par…', r: 0.7, e: '100 % − 30 % = 70 % = <strong>0,7</strong>.' },
-    { q: 'Deux hausses successives de 10 % font une hausse totale de…', r: '21 %', f: ['20 %', '11 %'], e: '1,1 × 1,1 = 1,21 : hausse de <strong>21 %</strong>. Les pourcentages ne s\'additionnent pas.' },
+    { q: 'Augmenter un prix de 20 % : par quoi est-ce qu\'on le multiplie ?', r: 1.2, e: '100 % + 20 % = 120 % = <strong>1,2</strong>.' },
+    { q: 'Diminuer un prix de 30 % : par quoi est-ce qu\'on le multiplie ?', r: 0.7, e: '100 % − 30 % = 70 % = <strong>0,7</strong>.' },
+    { q: 'Deux hausses successives de 10 % : quelle hausse totale est-ce que cela fait ?', r: '21 %', f: ['20 %', '11 %'], e: '1,1 × 1,1 = 1,21 : hausse de <strong>21 %</strong>. Les pourcentages ne s\'additionnent pas.' },
   ],
   '43-geometrie': [
-    { q: 'Dans un triangle rectangle, l\'hypoténuse est…', r: 'le côté opposé à l\'angle droit', f: ['le plus petit côté', 'un côté de l\'angle droit'], e: 'L\'<strong>hypoténuse</strong> est en face de l\'angle droit ; c\'est le plus long côté.' },
-    { q: 'Théorème de Pythagore : si ABC est rectangle en A, alors…', r: 'BC² = AB² + AC²', f: ['AB² = BC² + AC²', 'BC = AB + AC'], e: 'Le carré de l\'hypoténuse (<strong>BC</strong>, en face de A) est égal à la somme des carrés des deux autres côtés.' },
-    { q: 'Un triangle a des côtés de 3 cm, 4 cm et 5 cm. Il est…', r: 'rectangle', f: ['équilatéral', 'isocèle'], e: '5² = 25 et 3² + 4² = 9 + 16 = 25 : d\'après la réciproque de Pythagore, il est <strong>rectangle</strong>.' },
-    { q: 'Pour prouver qu\'un triangle est rectangle, on utilise…', r: 'la réciproque du théorème de Pythagore', f: ['le théorème de Pythagore', 'le théorème de Thalès'], e: 'Le théorème part d\'un triangle rectangle ; la <strong>réciproque</strong> permet de prouver qu\'il l\'est.' },
+    { q: 'Dans un triangle rectangle, qu\'est-ce que l\'hypoténuse ?', r: 'le côté opposé à l\'angle droit', f: ['le plus petit côté', 'un côté de l\'angle droit'], e: 'L\'<strong>hypoténuse</strong> est en face de l\'angle droit ; c\'est le plus long côté.' },
+    { q: 'Que dit le théorème de Pythagore pour un triangle ABC rectangle en A ?', r: 'BC² = AB² + AC²', f: ['AB² = BC² + AC²', 'BC = AB + AC'], e: 'Le carré de l\'hypoténuse (<strong>BC</strong>, en face de A) est égal à la somme des carrés des deux autres côtés.' },
+    { q: 'Un triangle a des côtés de 3 cm, 4 cm et 5 cm. Quel est ce triangle ?', r: 'rectangle', f: ['équilatéral', 'isocèle'], e: '5² = 25 et 3² + 4² = 9 + 16 = 25 : d\'après la réciproque de Pythagore, il est <strong>rectangle</strong>.' },
+    { q: 'Qu\'est-ce qu\'on utilise pour prouver qu\'un triangle est rectangle ?', r: 'la réciproque du théorème de Pythagore', f: ['le théorème de Pythagore', 'le théorème de Thalès'], e: 'Le théorème part d\'un triangle rectangle ; la <strong>réciproque</strong> permet de prouver qu\'il l\'est.' },
     { q: 'Le triangle ABC est rectangle en B avec AB = 6 et BC = 8. Combien mesure AC ?', r: 10, e: 'AC² = 6² + 8² = 36 + 64 = 100, donc AC = <strong>10</strong>.' },
-    { q: 'Pour appliquer le théorème de Thalès, il faut…', r: 'deux droites parallèles coupant deux droites sécantes', f: ['un triangle rectangle', 'deux droites perpendiculaires'], e: 'Thalès : deux sécantes en A, coupées par deux <strong>parallèles</strong>. Alors les longueurs sont proportionnelles.' },
-    { q: 'Avec (BC) // (DE), le théorème de Thalès donne…', r: 'AB/AD = AC/AE = BC/DE', f: ['AB/AC = AD/AE = BC/DE', 'AB + AD = AC + AE'], e: '<strong>AB/AD = AC/AE = BC/DE</strong> : chaque côté du petit triangle sur le côté correspondant du grand.' },
-    { q: 'Pour prouver que deux droites ne sont pas parallèles, on utilise…', r: 'la contraposée du théorème de Thalès', f: ['le théorème de Pythagore', 'la réciproque de Pythagore'], e: 'Si les rapports sont différents, la <strong>contraposée</strong> de Thalès dit que les droites ne sont pas parallèles.' },
-    { q: 'Dans un triangle rectangle, le cosinus d\'un angle aigu est…', r: 'côté adjacent ÷ hypoténuse', f: ['côté opposé ÷ hypoténuse', 'côté opposé ÷ côté adjacent'], e: '« CAH » : <strong>Cosinus = Adjacent ÷ Hypoténuse</strong>.' },
-    { q: 'Dans un triangle rectangle, le sinus d\'un angle aigu est…', r: 'côté opposé ÷ hypoténuse', f: ['côté adjacent ÷ hypoténuse', 'hypoténuse ÷ côté opposé'], e: '« SOH » : <strong>Sinus = Opposé ÷ Hypoténuse</strong>.' },
-    { q: 'Dans un triangle rectangle, la tangente d\'un angle aigu est…', r: 'côté opposé ÷ côté adjacent', f: ['côté adjacent ÷ côté opposé', 'côté opposé ÷ hypoténuse'], e: '« TOA » : <strong>Tangente = Opposé ÷ Adjacent</strong>.' },
-    { q: 'Le cosinus d\'un angle aigu est toujours…', r: 'compris entre 0 et 1', f: ['plus grand que 1', 'égal à l\'angle divisé par 90'], e: 'Le côté adjacent est plus court que l\'hypoténuse : le cosinus est <strong>entre 0 et 1</strong>.' },
-    { q: 'Une translation…', r: 'fait glisser une figure sans la tourner', f: ['fait tourner une figure autour d\'un point', 'retourne une figure comme un miroir'], e: 'La <strong>translation</strong> fait glisser tous les points de la même façon.' },
-    { q: 'Une rotation est définie par…', r: 'un centre et un angle', f: ['un axe', 'un centre et un rapport'], e: 'Rotation : un <strong>centre</strong>, un <strong>angle</strong> et un sens.' },
-    { q: 'La symétrie centrale est une rotation de…', r: '180°', f: ['90°', '360°'], e: 'Symétrie centrale = <strong>demi-tour</strong> (180°) autour du centre.' },
-    { q: 'Translations, rotations et symétries conservent…', r: 'les longueurs, les angles et les aires', f: ['seulement les angles', 'seulement les longueurs'], e: 'Ce sont des « isométries » : la figure garde <strong>ses longueurs, ses angles et son aire</strong>.' },
-    { q: 'Une homothétie est définie par…', r: 'un centre et un rapport', f: ['un centre et un angle', 'un axe et un rapport'], e: 'Homothétie : un <strong>centre</strong> O et un <strong>rapport</strong> k.' },
-    { q: 'Une homothétie de rapport négatif place l\'image…', r: 'de l\'autre côté du centre', f: ['du même côté que la figure', 'sur la figure elle-même'], e: 'Avec k &lt; 0, l\'image est <strong>de l\'autre côté du centre</strong> : la figure est aussi retournée.' },
-    { q: 'Dans un agrandissement de rapport k, les aires sont multipliées par…', r: 'k²', f: ['k', 'k³'], e: 'Longueurs × k, aires × <strong>k²</strong>, volumes × k³.', v: 'Dans un agrandissement de rapport k, les aires sont multipliées par…' },
-    { q: 'Dans un agrandissement de rapport k, les volumes sont multipliés par…', r: 'k³', f: ['k', 'k²'], e: 'Trois dimensions : volumes × <strong>k³</strong>. Rapport 2 : volume × 8.' },
-    { q: 'On agrandit un carré de rapport 3. Son aire est multipliée par…', r: 9, e: '3² = <strong>9</strong>.' },
-    { q: 'Sur Terre, la latitude d\'un lieu indique sa position par rapport…', r: 'à l\'équateur', f: ['au méridien de Greenwich', 'au pôle Sud'], e: 'Latitude : nord ou sud de l\'<strong>équateur</strong> (de 0° à 90°). La longitude se mesure par rapport au méridien de Greenwich.' },
-    { q: 'Sur Terre, la longitude d\'un lieu indique sa position par rapport…', r: 'au méridien de Greenwich', f: ['à l\'équateur', 'au pôle Nord'], e: 'Longitude : est ou ouest du <strong>méridien de Greenwich</strong> (de 0° à 180°).' },
+    { q: 'De quoi est-ce qu\'on a besoin pour appliquer le théorème de Thalès ?', r: 'deux droites parallèles coupant deux droites sécantes', f: ['un triangle rectangle', 'deux droites perpendiculaires'], e: 'Thalès : deux sécantes en A, coupées par deux <strong>parallèles</strong>. Alors les longueurs sont proportionnelles.' },
+    { q: 'Avec (BC) // (DE), quelle égalité est-ce que le théorème de Thalès donne ?', r: 'AB/AD = AC/AE = BC/DE', f: ['AB/AC = AD/AE = BC/DE', 'AB + AD = AC + AE'], e: '<strong>AB/AD = AC/AE = BC/DE</strong> : chaque côté du petit triangle sur le côté correspondant du grand.' },
+    { q: 'Qu\'est-ce qu\'on utilise pour prouver que deux droites ne sont pas parallèles ?', r: 'la contraposée du théorème de Thalès', f: ['le théorème de Pythagore', 'la réciproque de Pythagore'], e: 'Si les rapports sont différents, la <strong>contraposée</strong> de Thalès dit que les droites ne sont pas parallèles.' },
+    { q: 'Dans un triangle rectangle, comment calculer le cosinus d\'un angle aigu ?', r: 'côté adjacent ÷ hypoténuse', f: ['côté opposé ÷ hypoténuse', 'côté opposé ÷ côté adjacent'], e: '« CAH » : <strong>Cosinus = Adjacent ÷ Hypoténuse</strong>.' },
+    { q: 'Dans un triangle rectangle, comment calculer le sinus d\'un angle aigu ?', r: 'côté opposé ÷ hypoténuse', f: ['côté adjacent ÷ hypoténuse', 'hypoténuse ÷ côté opposé'], e: '« SOH » : <strong>Sinus = Opposé ÷ Hypoténuse</strong>.' },
+    { q: 'Dans un triangle rectangle, comment calculer la tangente d\'un angle aigu ?', r: 'côté opposé ÷ côté adjacent', f: ['côté adjacent ÷ côté opposé', 'côté opposé ÷ hypoténuse'], e: '« TOA » : <strong>Tangente = Opposé ÷ Adjacent</strong>.' },
+    { q: 'Entre quels nombres est toujours compris le cosinus d\'un angle aigu ?', r: 'compris entre 0 et 1', f: ['plus grand que 1', 'égal à l\'angle divisé par 90'], e: 'Le côté adjacent est plus court que l\'hypoténuse : le cosinus est <strong>entre 0 et 1</strong>.' },
+    { q: 'Que fait une translation ?', r: 'fait glisser une figure sans la tourner', f: ['fait tourner une figure autour d\'un point', 'retourne une figure comme un miroir'], e: 'La <strong>translation</strong> fait glisser tous les points de la même façon.' },
+    { q: 'Par quoi est définie une rotation ?', r: 'un centre et un angle', f: ['un axe', 'un centre et un rapport'], e: 'Rotation : un <strong>centre</strong>, un <strong>angle</strong> et un sens.' },
+    { q: 'La symétrie centrale est une rotation de combien de degrés ?', r: '180°', f: ['90°', '360°'], e: 'Symétrie centrale = <strong>demi-tour</strong> (180°) autour du centre.' },
+    { q: 'Qu\'est-ce que les translations, les rotations et les symétries conservent ?', r: 'les longueurs, les angles et les aires', f: ['seulement les angles', 'seulement les longueurs'], e: 'Ce sont des « isométries » : la figure garde <strong>ses longueurs, ses angles et son aire</strong>.' },
+    { q: 'Par quoi est définie une homothétie ?', r: 'un centre et un rapport', f: ['un centre et un angle', 'un axe et un rapport'], e: 'Homothétie : un <strong>centre</strong> O et un <strong>rapport</strong> k.' },
+    { q: 'Où est-ce qu\'une homothétie de rapport négatif place l\'image ?', r: 'de l\'autre côté du centre', f: ['du même côté que la figure', 'sur la figure elle-même'], e: 'Avec k &lt; 0, l\'image est <strong>de l\'autre côté du centre</strong> : la figure est aussi retournée.' },
+    { q: 'Dans un agrandissement de rapport k, par quoi sont multipliées les aires ?', r: 'k²', f: ['k', 'k³'], e: 'Longueurs × k, aires × <strong>k²</strong>, volumes × k³.', v: 'Dans un agrandissement de rapport k, par quoi sont multipliées les aires ?' },
+    { q: 'Dans un agrandissement de rapport k, par quoi sont multipliés les volumes ?', r: 'k³', f: ['k', 'k²'], e: 'Trois dimensions : volumes × <strong>k³</strong>. Rapport 2 : volume × 8.' },
+    { q: 'On agrandit un carré de rapport 3. Par combien est multipliée son aire ?', r: 9, e: '3² = <strong>9</strong>.' },
+    { q: 'Sur Terre, par rapport à quoi est-ce que la latitude d\'un lieu indique sa position ?', r: 'à l\'équateur', f: ['au méridien de Greenwich', 'au pôle Sud'], e: 'Latitude : nord ou sud de l\'<strong>équateur</strong> (de 0° à 90°). La longitude se mesure par rapport au méridien de Greenwich.' },
+    { q: 'Sur Terre, par rapport à quoi est-ce que la longitude d\'un lieu indique sa position ?', r: 'au méridien de Greenwich', f: ['à l\'équateur', 'au pôle Nord'], e: 'Longitude : est ou ouest du <strong>méridien de Greenwich</strong> (de 0° à 180°).' },
   ],
 });
 Object.assign(NOTION_QUIZ, { '43-nombres': 'Cours : nombres et calculs', '43-grandeurs': 'Cours : grandeurs et mesures', '43-geometrie': 'Cours : espace et géométrie' });
@@ -5487,7 +5487,7 @@ const SAVANTS = [
     "e": "Huygens est né à La Haye, <strong>aux Pays-Bas</strong>."
    },
    {
-    "q": "Sur une horloge, la grande aiguille indique…",
+    "q": "Sur une horloge, qu\'est-ce que la grande aiguille indique ?",
     "r": "les minutes",
     "f": [
      "les heures",
@@ -5528,7 +5528,7 @@ const SAVANTS = [
       "e": "Le <strong>pendule</strong> se balance toujours au même rythme."
      },
      {
-      "q": "Avant le pendule, une horloge pouvait se tromper chaque jour de…",
+      "q": "Avant le pendule, de combien est-ce qu\'une horloge pouvait se tromper chaque jour ?",
       "r": "un quart d'heure",
       "f": [
        "une seconde",
@@ -5577,7 +5577,7 @@ const SAVANTS = [
     "e": "Ils ont mesuré la distance entre <strong>Dunkerque et Barcelone</strong>."
    },
    {
-    "q": "Avant le mètre, les mesures de longueur…",
+    "q": "Comment étaient les mesures de longueur avant le mètre ?",
     "r": "changeaient d'une ville à l'autre",
     "f": [
      "étaient les mêmes partout",
@@ -5676,7 +5676,7 @@ const SAVANTS = [
     "e": "Dürer était <strong>peintre et graveur</strong>, et il aimait la géométrie."
    },
    {
-    "q": "Si l'on plie une figure le long de son axe de symétrie…",
+    "q": "On plie une figure le long de son axe de symétrie. Qu'est-ce qui se passe ?",
     "r": "les deux moitiés se superposent",
     "f": [
      "la figure disparaît",
@@ -5685,7 +5685,7 @@ const SAVANTS = [
     "e": "Le long d'un axe de symétrie, <strong>les deux moitiés se superposent</strong> exactement."
    },
    {
-    "q": "Dans le carré magique de Dürer, chaque ligne et chaque colonne donnent…",
+    "q": "Dans le carré magique de Dürer, que donnent chaque ligne et chaque colonne ?",
     "r": "la même somme",
     "f": [
      "des sommes différentes",
@@ -5791,7 +5791,7 @@ const SAVANTS = [
       "e": "Plusieurs <strong>vues</strong> : de face, de dessus, de côté."
      },
      {
-      "q": "Aujourd'hui, les ingénieurs dessinent souvent…",
+      "q": "Comment est-ce que les ingénieurs dessinent souvent aujourd'hui ?",
       "r": "sur ordinateur, en trois dimensions",
       "f": [
        "sur du sable",
@@ -5893,7 +5893,7 @@ const SAVANTS = [
     "e": "C'est <strong>La Disme</strong> (De Thiende en néerlandais), publiée en 1585."
    },
    {
-    "q": "Dans un nombre décimal, le premier chiffre après la virgule, ce sont…",
+    "q": "Dans un nombre décimal, comment nommer le premier chiffre après la virgule ?",
     "r": "les dixièmes",
     "f": [
      "les centièmes",
@@ -5911,7 +5911,7 @@ const SAVANTS = [
     "e": "Stevin a construit <strong>un char à voile</strong>, poussé par le vent sur la plage."
    },
    {
-    "q": "Stevin a proposé que les mesures et les monnaies soient comptées…",
+    "q": "Comment est-ce que Stevin a proposé de compter les mesures et les monnaies ?",
     "r": "par dix",
     "f": [
      "par douze",
@@ -5988,7 +5988,7 @@ const SAVANTS = [
     "e": "Archimède vivait à Syracuse, <strong>en Sicile</strong>."
    },
    {
-    "q": "Un objet plongé dans l'eau fait monter l'eau d'autant que…",
+    "q": "Un objet plongé dans l'eau fait monter l'eau. De combien ?",
     "r": "son volume",
     "f": [
      "sa couleur",
@@ -5997,7 +5997,7 @@ const SAVANTS = [
     "e": "L'eau monte d'autant que <strong>le volume</strong> de l'objet : c'est une façon de mesurer un volume."
    },
    {
-    "q": "Le tour d'un cercle mesure à peu près…",
+    "q": "Combien mesure à peu près le tour d'un cercle ?",
     "r": "un peu plus de 3 fois son diamètre",
     "f": [
      "2 fois son diamètre",
@@ -6215,7 +6215,7 @@ const SAVANTS = [
     "e": "Euclide a enseigné <strong>à Alexandrie</strong>, en Égypte."
    },
    {
-    "q": "La médiatrice d'un segment est la droite…",
+    "q": "Qu'est-ce que la médiatrice d'un segment ?",
     "r": "perpendiculaire au segment en son milieu",
     "f": [
      "parallèle au segment",
@@ -6233,7 +6233,7 @@ const SAVANTS = [
     "e": "Euclide construit tout avec <strong>la règle et le compas</strong>."
    },
    {
-    "q": "Par deux points distincts, il passe…",
+    "q": "Combien de droites passent par deux points distincts ?",
     "r": "une seule droite",
     "f": [
      "deux droites",
@@ -6283,7 +6283,7 @@ const SAVANTS = [
     "e": "Hypatie enseignait <strong>à Alexandrie</strong>, en Égypte."
    },
    {
-    "q": "Avec un astrolabe, on mesure la hauteur des étoiles grâce à…",
+    "q": "Avec un astrolabe, grâce à quoi est-ce qu\'on mesure la hauteur des étoiles ?",
     "r": "des angles",
     "f": [
      "des poids",
@@ -6292,7 +6292,7 @@ const SAVANTS = [
     "e": "L'astrolabe mesure <strong>des angles</strong>, pour connaître l'heure ou se repérer."
    },
    {
-    "q": "Un angle se mesure en…",
+    "q": "En quelle unité est-ce qu\'on mesure un angle ?",
     "r": "degrés",
     "f": [
      "centimètres",
@@ -6301,7 +6301,7 @@ const SAVANTS = [
     "e": "Un angle se mesure en <strong>degrés</strong>, avec un rapporteur."
    },
    {
-    "q": "Un angle droit mesure…",
+    "q": "Combien de degrés mesure un angle droit ?",
     "r": 90,
     "u": "°",
     "e": "Un angle droit mesure <strong>90°</strong> ; un angle plat, 180°."
@@ -6339,7 +6339,7 @@ const SAVANTS = [
     "e": "Brahmagupta appelait les nombres négatifs <strong>les dettes</strong>, et les positifs les fortunes."
    },
    {
-    "q": "Le produit de deux nombres négatifs est…",
+    "q": "Quel est le signe du produit de deux nombres négatifs ?",
     "r": "positif",
     "f": [
      "négatif",
@@ -6348,7 +6348,7 @@ const SAVANTS = [
     "e": "« Le produit de deux dettes est une fortune » : (−3) × (−2) = <strong>+6</strong>, un nombre positif."
    },
    {
-    "q": "Un nombre multiplié par zéro donne…",
+    "q": "Que donne un nombre multiplié par zéro ?",
     "r": "zéro",
     "f": [
      "ce nombre",
@@ -6499,7 +6499,7 @@ const SAVANTS = [
     "e": "3x veut dire <strong>3 × x</strong> : on n'écrit pas le signe × devant une lettre."
    },
    {
-    "q": "x × x s'écrit aussi…",
+    "q": "Comment s'écrit aussi x × x ?",
     "r": "x²",
     "f": [
      "2x",
@@ -6583,7 +6583,7 @@ const SAVANTS = [
     "e": "Elle passait la nuit avec une lampe : c'était <strong>la dame à la lampe</strong>."
    },
    {
-    "q": "Pour présenter clairement des données, on peut utiliser…",
+    "q": "Qu\'est-ce qu\'on peut utiliser pour présenter clairement des données ?",
     "r": "un diagramme",
     "f": [
      "un poème",
@@ -6601,7 +6601,7 @@ const SAVANTS = [
     "e": "Florence Nightingale était <strong>infirmière</strong>, et passionnée de mathématiques."
    },
    {
-    "q": "Dans un diagramme circulaire, une part plus grande représente…",
+    "q": "Dans un diagramme circulaire, que représente une part plus grande ?",
     "r": "un effectif plus grand",
     "f": [
      "un effectif plus petit",
@@ -6676,7 +6676,7 @@ const SAVANTS = [
     "e": "Le côté opposé à l'angle droit, le plus long, est <strong>l'hypoténuse</strong>."
    },
    {
-    "q": "Les côtés de l'angle droit mesurent 3 cm et 4 cm. L'hypoténuse mesure…",
+    "q": "Les côtés de l'angle droit mesurent 3 cm et 4 cm. Combien mesure l'hypoténuse ?",
     "r": "5 cm",
     "f": [
      "7 cm",
@@ -6703,7 +6703,7 @@ const SAVANTS = [
     "e": "Les scribes de <strong>Babylone</strong> les écrivaient sur des tablettes d'argile."
    },
    {
-    "q": "La diagonale d'un carré de côté 1 mesure…",
+    "q": "Combien mesure la diagonale d'un carré de côté 1 ?",
     "r": "√2",
     "f": [
      "2",
@@ -6744,7 +6744,7 @@ const SAVANTS = [
     "e": "Il a comparé <strong>l'ombre</strong> de la pyramide à celle d'un bâton."
    },
    {
-    "q": "Thalès est né à…",
+    "q": "Dans quelle ville est né Thalès ?",
     "r": "Milet",
     "f": [
      "Athènes",
@@ -6753,7 +6753,7 @@ const SAVANTS = [
     "e": "Il est né à <strong>Milet</strong>, une ville grecque de la côte de l'actuelle Turquie."
    },
    {
-    "q": "Dans la configuration de Thalès, les deux triangles ont…",
+    "q": "Dans la configuration de Thalès, qu\'est-ce que les deux triangles ont ?",
     "r": "des côtés proportionnels",
     "f": [
      "la même aire",
@@ -6762,7 +6762,7 @@ const SAVANTS = [
     "e": "L'un est un agrandissement de l'autre : leurs côtés sont <strong>proportionnels</strong>."
    },
    {
-    "q": "Un bâton de 1 m a une ombre de 2 m. Au même moment, l'ombre d'un arbre mesure 10 m. L'arbre mesure…",
+    "q": "Un bâton de 1 m a une ombre de 2 m. Au même moment, l'ombre d'un arbre mesure 10 m. Combien mesure l'arbre ?",
     "r": "5 m",
     "f": [
      "10 m",
@@ -6821,7 +6821,7 @@ const SAVANTS = [
     "e": "Avec <strong>Blaise Pascal</strong>, par lettres, en 1654."
    },
    {
-    "q": "On lance un dé à six faces. La probabilité d'obtenir 4 est…",
+    "q": "On lance un dé à six faces. Quelle est la probabilité d'obtenir 4 ?",
     "r": "1/6",
     "f": [
      "1/4",
@@ -6830,7 +6830,7 @@ const SAVANTS = [
     "e": "Une face sur six : <strong>1/6</strong>."
    },
    {
-    "q": "Une probabilité est toujours comprise entre…",
+    "q": "Entre quels nombres est toujours comprise une probabilité ?",
     "r": "0 et 1",
     "f": [
      "0 et 100",
@@ -6871,7 +6871,7 @@ const SAVANTS = [
   "titre": "Leonhard Euler, le sinus et le cosinus",
   "questions": [
    {
-    "q": "Dans un triangle rectangle, le cosinus d'un angle aigu est égal à…",
+    "q": "Dans un triangle rectangle, à quoi est égal le cosinus d'un angle aigu ?",
     "r": "côté adjacent ÷ hypoténuse",
     "f": [
      "côté opposé ÷ hypoténuse",
@@ -6880,7 +6880,7 @@ const SAVANTS = [
     "e": "cos = <strong>adjacent ÷ hypoténuse</strong> ; sin = opposé ÷ hypoténuse."
    },
    {
-    "q": "Dans un triangle rectangle, le sinus d'un angle aigu est égal à…",
+    "q": "Dans un triangle rectangle, à quoi est égal le sinus d'un angle aigu ?",
     "r": "côté opposé ÷ hypoténuse",
     "f": [
      "côté adjacent ÷ hypoténuse",
@@ -6957,7 +6957,7 @@ const SAVANTS = [
       "e": "Ils visaient d'un <strong>clocher</strong> à l'autre."
      },
      {
-      "q": "Pour calculer les longueurs à partir des angles, ils ont utilisé…",
+      "q": "Qu\'est-ce qu\'ils ont utilisé pour calculer les longueurs à partir des angles ?",
       "r": "la trigonométrie",
       "f": [
        "les probabilités",
@@ -6991,7 +6991,7 @@ const SAVANTS = [
     "e": "Elle signait <strong>Monsieur Le Blanc</strong>, un nom d'homme."
    },
    {
-    "q": "Un nombre premier a exactement…",
+    "q": "Combien de diviseurs a exactement un nombre premier ?",
     "r": "deux diviseurs : 1 et lui-même",
     "f": [
      "un seul diviseur",
@@ -7120,7 +7120,7 @@ const SAVANTS = [
     "e": "Par des <strong>cartes perforées</strong>, comme les métiers à tisser Jacquard."
    },
    {
-    "q": "Une fonction f associe à chaque nombre x…",
+    "q": "Qu\'est-ce qu\'une fonction f associe à chaque nombre x ?",
     "r": "un seul nombre, noté f(x)",
     "f": [
      "plusieurs nombres",
@@ -7129,7 +7129,7 @@ const SAVANTS = [
     "e": "À chaque x, une fonction associe <strong>un seul</strong> nombre f(x)."
    },
    {
-    "q": "Si f(x) = 2x + 1, alors f(3) = …",
+    "q": "Si f(x) = 2x + 1, que vaut f(3) ?",
     "r": "7",
     "f": [
      "6",
@@ -7161,7 +7161,7 @@ const SAVANTS = [
     "texte": "Je suis l'ordinateur. Ada Lovelace a rêvé de moi en 1843, quand elle a écrit le premier programme pour la machine de Charles Babbage. Mais il a fallu attendre un siècle pour que je naisse vraiment. [image: https://upload.wikimedia.org/wikipedia/commons/1/16/Classic_shot_of_the_ENIAC.jpg | L'ENIAC, aux États-Unis, dans les années 1940 | 5] En 1946, aux États-Unis, l'un de mes premiers ancêtres électroniques, l'ENIAC, pesait près de trente tonnes et remplissait une grande salle. Il contenait près de dix-huit mille lampes électroniques, qui chauffaient beaucoup et grillaient souvent. Ce sont des femmes qui ont été ses premières programmeuses. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/A_replica_of_the_first_working_transistor.jpg/1280px-A_replica_of_the_first_working_transistor.jpg | Une copie du premier transistor, inventé en 1947 | enchaîné 10] En 1947, des chercheurs américains ont inventé le transistor, un tout petit interrupteur électronique sans pièce mobile. Il a remplacé les lampes. [image: https://upload.wikimedia.org/wikipedia/commons/3/30/Intel_4004_open.jpg | Le microprocesseur Intel 4004, 1971 | enchaîné 10] En 1971, on a réussi à graver tout un cerveau de calcul sur une puce de silicium plus petite qu'un ongle : le microprocesseur. Le premier contenait deux mille trois cents transistors. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Apple_II_at_Mus%C3%A9e_Bolo.jpg/1280px-Apple_II_at_Mus%C3%A9e_Bolo.jpg | Un ordinateur personnel Apple II, au musée Bolo de Lausanne | enchaîné 10] À la fin des années 1970, je suis entré dans les maisons et dans les écoles : je suis devenu l'ordinateur personnel. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/BalticServers_data_center.jpg/1280px-BalticServers_data_center.jpg | Une salle de serveurs informatiques | enchaîné 10] Aujourd'hui, je suis partout : dans vos téléphones, les voitures, les hôpitaux, et dans d'immenses salles de serveurs qui font fonctionner Internet. Un téléphone contient des milliards de transistors. Mais je fais toujours ce qu'avait compris Ada Lovelace : je suis des instructions, un programme, étape par étape. [retour | 5]",
     "questions": [
      {
-      "q": "En 1946, l'ENIAC fonctionnait avec…",
+      "q": "En 1946, avec quoi est-ce que l'ENIAC fonctionnait ?",
       "r": "des lampes électroniques",
       "f": [
        "des transistors",
@@ -7170,7 +7170,7 @@ const SAVANTS = [
       "e": "Il contenait près de 18 000 <strong>lampes électroniques</strong>."
      },
      {
-      "q": "Le transistor, inventé en 1947, est…",
+      "q": "Qu\'est-ce que le transistor, inventé en 1947 ?",
       "r": "un tout petit interrupteur électronique",
       "f": [
        "une grosse lampe",
@@ -7566,7 +7566,7 @@ SAVANTS.push(...[
     "e": "Elle tient une petite <strong>balance</strong> à deux plateaux."
    },
    {
-    "q": "Quand les deux plateaux sont à la même hauteur, la balance est…",
+    "q": "Les deux plateaux sont à la même hauteur. Comment est la balance ?",
     "r": "en équilibre",
     "f": [
      "cassée",
@@ -7876,7 +7876,7 @@ SAVANTS.push(...[
     "e": "Ce sont deux <strong>tricheurs</strong> : l'un cache des cartes, l'autre fait des signes."
    },
    {
-    "q": "Dans un jeu de cartes honnête, chaque carte a…",
+    "q": "Dans un jeu de cartes honnête, qu\'est-ce que chaque carte a ?",
     "r": "la même chance d'être tirée",
     "f": [
      "plus de chance si elle est rouge",
@@ -8443,7 +8443,7 @@ SAVANTS.push(...[
     "e": "50 × 0,7 = <strong>35 €</strong>."
    },
    {
-    "q": "Baisser un prix de 30 %, c'est le multiplier par…",
+    "q": "Baisser un prix de 30 % : par quoi est-ce qu'on le multiplie ?",
     "r": "0,7",
     "f": [
      "0,3",
@@ -8452,7 +8452,7 @@ SAVANTS.push(...[
     "e": "On garde 70 % : on multiplie par <strong>0,7</strong>."
    },
    {
-    "q": "Deux baisses successives de 20 % donnent une baisse de…",
+    "q": "Deux baisses successives de 20 % : quelle baisse totale est-ce que cela donne ?",
     "r": "36 %",
     "f": [
      "40 %",
