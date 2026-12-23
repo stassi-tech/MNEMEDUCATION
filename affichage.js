@@ -833,16 +833,33 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
     /* v34 (23 déc. 2026, Stéphane, sur tablette) : pour ne plus avoir à faire défiler la page une fois la correction affichée :
        la question reste bien lisible au-dessus de la correction, les images sont un peu plus petites, et sous le tableau
        les boutons de réponse sont moins larges, avec Maître Sablier (ou le personnage de l'appli) à leur droite */
-    + '@media (max-width:899px){#nat-sentence:has(.mm-explic-tableau) .mm-enonce:has(> .mm-cours){font-size:1.3rem;line-height:1.45}'
+    + '@media (max-width:899px){#nat-sentence:has(.mm-explic-tableau) .mm-enonce:has(> .mm-cours){font-size:1.5rem;line-height:1.4}'
     + '#nat-sentence .hg-doc img{max-height:19vh}#nat-sentence .mnemo-cote svg{max-height:19vh}#nat-sentence .mnemo-cote .hg-doc img{max-height:19vh}#nat-sentence .mnemo-cote{margin-top:4px !important}#nat-sentence .hg-doc{margin-top:4px}'
-    + '.sentence-card:has(.mm-explic-tableau){padding-bottom:58px}#nat-sentence .mj-livre{max-width:min(640px,32vh)}#nat-sentence .mj-affiche{zoom:.5}}'
+    + '.sentence-card:has(.mm-explic-tableau){padding-bottom:58px}#nat-sentence .mj-livre{max-width:min(640px,32vh)}}'
     /* v35 (23 déc. 2026, Stéphane, sur smartphone : « la question est trop grande et ça se chevauche ») : sur un téléphone,
        l'étiquette reste au-dessus de la question (sans être accrochée en haut du tableau), la question est moins grosse et
        commence en haut du tableau ; après la réponse, elle a la taille de la correction */
     + '@media (max-width:559px){.sentence-card:has(.mm-enonce > .mm-cours){justify-content:flex-start !important;min-height:0 !important}'
     + '.sentence-card .mm-enonce > .mm-cours{position:static !important;float:left !important;width:100% !important}'
     + '.sentence-card:not(:has(.mm-explic-tableau)):not(:has(.tx-explic)) .mm-enonce:has(> .mm-cours){font-size:1.3rem;line-height:1.4;margin-top:4px}'
-    + '#nat-sentence:has(.mm-explic-tableau) .mm-enonce:has(> .mm-cours){font-size:1.08rem}}'
+    + '#nat-sentence:has(.mm-explic-tableau) .mm-enonce:has(> .mm-cours){font-size:1.2rem}}'
+    /* v39 (23 déc. 2026, Stéphane, sur tablette : la question avec une image « chevauche Question de culture ») : quand la
+       question est longue ou suivie d'une image, le bloc centré remontait sous l'étiquette accrochée en haut. Le tableau garde
+       maintenant toujours la place de l'étiquette au-dessus, et une question qui a une image est écrite un peu moins gros. */
+    + '@media (min-width:560px){.sentence-card:has(.mm-enonce > .mm-cours):not(:has(.mm-explic-tableau)):not(:has(.tx-explic)){padding-top:70px !important}}'
+    + '@media (min-width:560px) and (max-width:899px){.sentence-card:not(:has(.mm-explic-tableau)):not(:has(.tx-explic)):has(img, svg.mm-svg, .mj-livre, .mj-affiche) .mm-enonce:has(> .mm-cours){font-size:clamp(1.3rem,3.6vw,1.75rem)}}'
+    /* v38 (23 déc. 2026, Stéphane : « la bande est trop étroite pour la présentation des films… l'élargir à la dimension d'un
+       écran ») : sur tablette et téléphone, l'affiche Mneméducation d'un film se met en largeur, comme un écran de cinéma :
+       l'image à gauche, le titre et le résumé à droite, la pellicule de chaque côté */
+    + '@media (max-width:899px){#nat-sentence .mj-affiche{max-width:min(640px,100%) !important;width:100%;zoom:1}'
+    + '#nat-sentence .mj-affiche .mj-cadre{display:grid;grid-template-columns:38% 1fr;grid-template-rows:auto auto 1fr auto;column-gap:4px}'
+    + '#nat-sentence .mj-affiche .mj-image{grid-column:1;grid-row:1 / span 4;aspect-ratio:auto;min-height:100%}'
+    + '#nat-sentence .mj-affiche .mj-image::after{background:linear-gradient(to right,rgba(0,0,0,0) 55%,rgba(22,22,22,.9))}'
+    + '#nat-sentence .mj-affiche .mj-haut{font-size:.5rem;letter-spacing:.2em}'
+    + '#nat-sentence .mj-affiche .mj-titre{grid-column:2;margin:12px 0 0;font-size:1.25rem;text-align:left;padding:0 10px}'
+    + '#nat-sentence .mj-affiche .mj-real{grid-column:2;text-align:left;padding:0 10px;margin:6px 0 6px;font-size:.62rem;letter-spacing:.14em}'
+    + '#nat-sentence .mj-affiche .mj-syno{grid-column:2;font-size:.78rem;line-height:1.4;padding:0 10px 6px;margin:0}'
+    + '#nat-sentence .mj-affiche .mj-bas{grid-column:2;padding:6px 10px 8px}}'
     + '@media (min-width:560px) and (max-width:899px){.answer-card:has(> .character-stage){display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,34%);column-gap:18px;align-items:start}'
     + '.answer-card:has(> .character-stage) > *{grid-column:1}'
     + '.answer-card > .character-stage{grid-column:2 !important;grid-row:1 / span 6;margin:0 !important;align-self:start}'
@@ -943,7 +960,10 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
         /* v28 (23 déc. 2026, Stéphane : « impossible de régler Hawkins dans l'atelier ») : quelques mots réglés ici, AVANT la table de
            l'atelier, pour qu'aucune écriture publiée ne puisse les défaire. */
         const FORCES = { hawkins: 'Hôkinnze' };   /* v29 : « Hôkinns » était lu « Hôkin » (in nasal) par Hortense : « inne » se dit sans nasale */
-        t = t.replace(/(?<![\p{L}\p{N}])(hawkins)(?![\p{L}\p{N}])/giu, (m) => FORCES[m.toLowerCase()] || m);
+        /* v38 (23 déc. 2026, Stéphane : sur tablette, « Hawkins est encore très mal prononcé ») : l'écriture « Hôkinnze » a été
+           trouvée pour Hortense, la voix de Windows ; la voix Google des tablettes et téléphones Android la lit de travers. Elle sait
+           lire elle-même les noms anglais : on ne lui change donc rien. */
+        if (/Windows/i.test(navigator.userAgent || '')) t = t.replace(/(?<![\p{L}\p{N}])(hawkins)(?![\p{L}\p{N}])/giu, (m) => FORCES[m.toLowerCase()] || m);
         /* v27 (23 déc. 2026, Stéphane) : « tous » pronom se dit « touss » (« ils ont presque tous disparu », « bonjour à tous ») ;
            devant un déterminant ou un nombre (« tous les jours », « tous ces élèves », « tous deux »), il reste muet. */
         t = t.replace(/(?<![\p{L}\p{N}'’-])(tous|Tous|TOUS)(?![\p{L}\p{N}'’-])(?!\s+(?:les|ces|mes|tes|ses|nos|vos|leurs|ceux|celles|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|vingt|trente|cent|mille|\d)(?![\p{L}]))/gu, (m) => m + 's');

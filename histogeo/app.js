@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v71';
+const APP_VERSION = 'v74';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -3248,6 +3248,7 @@ function imageEvenement(q) {
 /* 23 déc. 2026 (Stéphane, Les Époux Arnolfini) : des cartes choisies à la main pour certaines questions,
    quand les lieux cités au hasard du texte (« l'Italie ») ne montrent pas l'essentiel (la circulation des marchands) */
 const CARTES_FORCEES = [
+  [/petit miroir rond/, []],   /* 23 déc. 2026 (Stéphane) : la question du miroir ne demande pas de lieu : pas de carte */
   [/Arnolfini/, ['europe|lieu:Lucques', 'europe|lieu:Bruges']],
   [/César .{0,25}conquis|conquis la Gaule|conquête de la Gaule/, ['europe|region:la Gaule']],   /* H920 : le territoire conquis, pas Alésia */
 ];
@@ -3256,7 +3257,7 @@ function carteAuto(q) {
     if (q.sansCarte) return '';                                          /* 23 déc. 2026 : « pas de carte », choisi dans l'atelier */
     if (q.carteLieu && /hg-carte/.test(q.carteLieu)) return '';          /* une carte posée à la main (ou choisie dans l'atelier) */
     { const t = `${q.enonce || ''} ${q.rep || q.bonne || ''} ${q.explication || ''}`.replace(/<[^>]+>/g, ' ');
-      const f = CARTES_FORCEES.find(([re]) => re.test(t)); if (f) return figLieux(f[1]); }
+      const f = CARTES_FORCEES.find(([re]) => re.test(t)); if (f) return f[1].length ? figLieux(f[1]) : ''; }
     if (q.figure && /hg-carte(?!-lieu)/.test(q.figure)) return '';      /* la question est déjà une carte */
     const rep = q.rep || q.bonne || '';
     const ev = evenementQ(q);
@@ -3295,6 +3296,12 @@ function jaquetteDe(q) {
     const rep = platJaq(q.rep || q.bonne), en = platJaq(q.enonce);
     const r = oeuvresJaquettes().find((o) => { const t = platJaq(o.titre); return t && (rep === t || en.includes(` ${t} `) || en.endsWith(` ${t}`) || en.includes(`« ${t} »`)); });
     if (!r) return '';
+    /* 23 déc. 2026 (Stéphane) : quand l'œuvre a sa vraie affiche d'époque, libre de droits (Chaplin, Robin des Bois,
+       Les Sentiers de la gloire…), la correction montre cette affiche plutôt que l'affiche « Mneméducation » */
+    if (r.type === 'Film' && /^L'affiche/.test(r.leg || '') && typeof figDoc === 'function') {
+      const f = decodeURIComponent(String(r.img).replace(/^.*FilePath\//, '').replace(/\?.*$/, '')).replace(/_/g, ' ');
+      return figDoc(f, r.leg);
+    }
     return window.MNEMO_JAQUETTE({ type: r.type, titre: r.titre, auteur: r.auteur, annee: r.annee, img: r.img, leg: r.leg, resume: r.recit || r.resume });
   } catch (e) { return ''; }
 }
@@ -5538,7 +5545,7 @@ const SAVANTS = [
     "e": "Il a été <strong>assassiné par des sénateurs</strong>, le 15 mars 44 avant Jésus-Christ."
    },
    {
-    "q": "Qui a succédé à César et est devenu le premier empereur ?",
+    "q": "À Rome, qui a succédé à César, assassiné en 44 avant Jésus-Christ, et est devenu le premier empereur en 27 avant Jésus-Christ ?",
     "r": "Octave, devenu Auguste",
     "f": [
      "Vercingétorix",
@@ -10370,8 +10377,8 @@ SAVANTS.push(...[
      "auteur": "Michael Curtiz, William Keighley",
      "annee": "1938",
      "resume": "Dans la forêt de Sherwood, Robin vole les riches pour donner aux pauvres et résiste au prince Jean.",
-     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Merry_Adventures_of_Robin_Hood%2C_4.png?width=1280",
-     "leg": "Robin des Bois, illustration de Howard Pyle (1883)",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Adventures_of_Robin_Hood_%281938_poster%29.jpg?width=1280",
+     "leg": "L'affiche du film <em>Les Aventures de Robin des Bois</em>, 1938",
      "recit": "En Angleterre, au Moyen Âge, le bon roi Richard Cœur de Lion est prisonnier, loin de chez lui. Son frère, le prince Jean, en profite pour prendre le pouvoir et écraser le peuple d'impôts. Un chevalier, Robin de Locksley, refuse cette injustice. Réfugié dans la forêt de Sherwood avec ses compagnons, Petit Jean et frère Tuck, il vole les riches pour donner aux pauvres. Le grand film de cape et d'épée, avec ses duels et ses flèches.",
      "voix": "homme"
     }
@@ -11469,8 +11476,8 @@ SAVANTS.push(...[
      "auteur": "Stanley Kubrick",
      "annee": "1957",
      "resume": "En 1916, un général ordonne une attaque impossible, puis fait juger trois soldats pour l'exemple.",
-     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Sargent%2C_John_Singer_%28RA%29_-_Gassed_-_Google_Art_Project.jpg?width=1280",
-     "leg": "Gazés, tableau de John Singer Sargent (1919)",
+     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Paths_of_Glory_%281957_poster%29.jpg?width=1280",
+     "leg": "L'affiche du film <em>Les Sentiers de la gloire</em>, de Stanley Kubrick, 1957",
      "recit": "En 1916, un général français veut une promotion. Il ordonne à ses soldats de prendre une colline imprenable. L'attaque échoue sous les mitrailleuses. Furieux, le général accuse ses hommes de lâcheté : trois soldats, choisis parmi ses hommes, sont jugés et condamnés à mort pour l'exemple. Le colonel Dax les défend. Ce film en noir et blanc s'inspire de faits réels. Il a longtemps été interdit en France.",
      "voix": "homme"
     }
