@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v55';
+const APP_VERSION = 'v56';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -9171,13 +9171,13 @@ SAVANTS.push(...[
     "e": "Ils sont nés <strong>à Olympie</strong>, en Grèce."
    },
    {
-    "q": "Que recevait le vainqueur dans l'Antiquité ?",
+    "q": "Que recevait le vainqueur des Jeux olympiques dans l'Antiquité ?",
     "r": "une couronne d'olivier",
     "f": [
      "une médaille d'or",
      "une voiture"
     ],
-    "e": "Il recevait <strong>une couronne d'olivier</strong>."
+    "e": "Le vainqueur des Jeux olympiques recevait <strong>une couronne d'olivier</strong>."
    },
    {
     "q": "Quel Français a fait renaître les Jeux en 1896 ?",
