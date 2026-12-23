@@ -61,7 +61,7 @@
    v42 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v43 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v64';
+const APP_VERSION = 'v65';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -1119,15 +1119,15 @@ GEN.etats = genBanque(B_ETATS, 'Solides et liquides');
 const B_EAU = [
   { q: 'Quand la glace devient de l\'eau liquide, on dit qu\'elle…', r: 'fond', f: ['gèle', 'bout'], e: 'La glace <strong>fond</strong> : c\'est la <strong>fusion</strong>. Cela arrive quand il fait plus chaud que 0 °C.' },
   { q: 'Quand l\'eau liquide devient de la glace, on dit qu\'elle…', r: 'gèle', f: ['fond', 'bout'], e: 'L\'eau <strong>gèle</strong> : c\'est la <strong>solidification</strong>. Cela arrive quand il fait plus froid que 0 °C.' },
-  { q: 'Le passage de la glace à l\'eau liquide s\'appelle…', r: 'la fusion', f: ['la solidification', 'la condensation'], e: 'Le passage de l\'état solide à l\'état liquide s\'appelle la <strong>fusion</strong> : la glace fond.' },
-  { q: 'Le passage de l\'eau liquide à la glace s\'appelle…', r: 'la solidification', f: ['la fusion', 'la vaporisation'], e: 'Le passage de l\'état liquide à l\'état solide s\'appelle la <strong>solidification</strong> : l\'eau devient solide.' },
+  { q: 'Comment nommer le passage de la glace à l\'eau liquide ?', r: 'la fusion', f: ['la solidification', 'la condensation'], e: 'Le passage de l\'état solide à l\'état liquide s\'appelle la <strong>fusion</strong> : la glace fond.' },
+  { q: 'Comment nommer le passage de l\'eau liquide à la glace ?', r: 'la solidification', f: ['la fusion', 'la vaporisation'], e: 'Le passage de l\'état liquide à l\'état solide s\'appelle la <strong>solidification</strong> : l\'eau devient solide.' },
   { q: 'Un glaçon posé sur la table de la classe…', r: 'fond', f: ['grossit', 'reste un glaçon pour toujours'], e: 'Dans la classe, il fait plus chaud que 0 °C : le glaçon <strong>fond</strong> petit à petit.' },
   { q: 'En hiver, l\'eau d\'une flaque peut geler. Il fait alors…', r: 'moins de 0 °C', f: ['plus de 30 °C', 'exactement 100 °C'], e: 'L\'eau gèle quand la température descend <strong>au-dessous de 0 °C</strong>.' },
   { q: 'La glace fond à partir de quelle température ?', r: 0, u: '°C', e: 'La glace fond à <strong>0 °C</strong> (zéro degré Celsius). Au-dessous, l\'eau gèle ; au-dessus, la glace fond.', n: 1, v: 'La glace fond à partir de quelle température, en degrés ?' },
   { q: 'L\'eau <strong>bout</strong> à quelle température ?', r: 100, u: '°C', e: 'L\'eau bout à <strong>100 °C</strong> : de grosses bulles de vapeur se forment dans la casserole.', n: 1, v: 'L\'eau bout à quelle température, en degrés ?' },
-  { q: 'Le passage de l\'eau liquide à la vapeur d\'eau s\'appelle…', r: 'la vaporisation', f: ['la condensation', 'la fusion'], e: 'Le passage de l\'état liquide à l\'état gazeux s\'appelle la <strong>vaporisation</strong>. Elle se produit quand l\'eau bout, ou quand elle s\'évapore doucement, comme une flaque qui sèche.', n: 1 },
-  { q: 'Le passage de la vapeur d\'eau à l\'eau liquide s\'appelle…', r: 'la condensation', f: ['la vaporisation', 'la solidification'], e: 'Le passage de l\'état gazeux à l\'état liquide s\'appelle la <strong>condensation</strong>. La buée sur un miroir de salle de bains en est un exemple.', n: 1 },
-  { q: 'La <strong>buée</strong> sur une vitre froide, c\'est…', r: 'de la vapeur d\'eau redevenue liquide', f: ['de l\'eau qui a traversé la vitre', 'de la glace'], e: 'La vapeur d\'eau de l\'air touche la vitre froide et redevient liquide : de toutes petites gouttes. C\'est la <strong>condensation</strong>.', n: 1 },
+  { q: 'Comment nommer le passage de l\'eau liquide à la vapeur d\'eau ?', r: 'la vaporisation', f: ['la condensation', 'la fusion'], e: 'Le passage de l\'état liquide à l\'état gazeux s\'appelle la <strong>vaporisation</strong>. Elle se produit quand l\'eau bout, ou quand elle s\'évapore doucement, comme une flaque qui sèche.', n: 1 },
+  { q: 'Comment nommer le passage de la vapeur d\'eau à l\'eau liquide ?', r: 'la condensation', f: ['la vaporisation', 'la solidification'], e: 'Le passage de l\'état gazeux à l\'état liquide s\'appelle la <strong>condensation</strong>. La buée sur un miroir de salle de bains en est un exemple.', n: 1 },
+  { q: 'Que désigne la <strong>buée</strong> sur une vitre froide ?', r: 'de la vapeur d\'eau redevenue liquide', f: ['de l\'eau qui a traversé la vitre', 'de la glace'], e: 'La vapeur d\'eau de l\'air touche la vitre froide et redevient liquide : de toutes petites gouttes. C\'est la <strong>condensation</strong>.', n: 1 },
   { q: 'Le linge mouillé sèche sur le fil parce que l\'eau…', r: 's\'évapore', f: ['gèle', 'tombe dans le sol'], e: 'L\'eau du linge devient de la vapeur invisible qui part dans l\'air : elle <strong>s\'évapore</strong>. C\'est plus rapide quand il fait chaud et qu\'il y a du vent.', n: 1 },
   { q: 'La vapeur d\'eau est…', r: 'un gaz invisible', f: ['un nuage blanc qu\'on voit toujours', 'un solide'], e: 'La vapeur d\'eau est <strong>invisible</strong>. Le petit « nuage » blanc au-dessus d\'une casserole est fait de minuscules gouttes d\'eau liquide : la vapeur a déjà commencé à se condenser.', n: 1 },
   { q: 'Quand l\'eau gèle, son volume…', r: 'augmente', f: ['diminue', 'ne change pas'], e: 'L\'eau qui gèle prend <strong>plus de place</strong> : une bouteille pleine d\'eau oubliée au congélateur peut éclater ! C\'est aussi pourquoi les glaçons flottent.', n: 1 },
@@ -1151,7 +1151,7 @@ GEN.eau = genMixte(B_EAU, 'Les changements d\'état de l\'eau', fabEau, 0.45);
 const B_AIR = [
   { q: 'L\'air est-il de la matière ?', r: 'Oui, même s\'il est invisible', f: ['Non, l\'air c\'est du vide'], e: 'On ne le voit pas, mais l\'air est bien de la <strong>matière</strong> : il prend de la place, il pèse, on peut le sentir quand il bouge (le vent).' },
   { q: 'Une bouteille « vide », bouchée…', r: 'est pleine d\'air', f: ['ne contient rien du tout'], e: 'Une bouteille « vide » est <strong>pleine d\'air</strong>. Plonge-la dans l\'eau et ouvre-la : des bulles d\'air sortent !' },
-  { q: 'Le <strong>vent</strong>, c\'est…', r: 'de l\'air qui se déplace', f: ['de la vapeur', 'de la lumière'], e: 'Le vent, c\'est de l\'<strong>air en mouvement</strong>. On ne le voit pas, mais on voit ce qu\'il fait bouger (les feuilles, les nuages).' },
+  { q: 'Que désigne le <strong>vent</strong> ?', r: 'de l\'air qui se déplace', f: ['de la vapeur', 'de la lumière'], e: 'Le vent, c\'est de l\'<strong>air en mouvement</strong>. On ne le voit pas, mais on voit ce qu\'il fait bouger (les feuilles, les nuages).' },
   { q: 'Comment montrer que l\'air existe ?', r: 'En plongeant une bouteille vide dans l\'eau : des bulles sortent', f: ['En le regardant avec une loupe', 'En le goûtant'], e: 'Les <strong>bulles</strong> qui sortent de la bouteille sont faites de l\'air qui était dedans : l\'air existe et prend de la place.' },
   { q: 'Dans l\'eau, les bulles d\'air…', r: 'remontent à la surface', f: ['coulent au fond', 'restent au milieu'], e: 'L\'air est beaucoup plus léger que l\'eau : les bulles <strong>remontent</strong>.' },
   { q: 'Quand on gonfle un ballon, on…', r: 'y fait entrer de l\'air', f: ['le remplit de vide', 'le chauffe'], e: 'On souffle de l\'<strong>air</strong> dans le ballon : l\'air prend de la place, le ballon grossit.' },
@@ -1209,7 +1209,7 @@ const B_SANTE = [
   { q: 'Les <strong>dents de lait</strong>…', r: 'tombent et sont remplacées par les dents définitives', f: ['repoussent toute la vie', 'ne tombent jamais'], e: 'Vers 6 ans, les dents de lait commencent à tomber : les <strong>dents définitives</strong> poussent dessous. Elles doivent durer toute la vie !' },
   { q: 'On perd ses premières dents de lait vers…', r: '6 ans', f: ['2 ans', '15 ans'], e: 'Les premières dents de lait tombent <strong>vers 6 ans</strong>, souvent les incisives de devant.' },
   { q: 'Il faut se brosser les dents…', r: 'deux fois par jour, pendant 2 minutes', f: ['une fois par semaine', 'seulement quand elles font mal'], e: 'Matin et soir, <strong>2 minutes</strong> : le brossage enlève les restes d\'aliments et les microbes qui font les caries.' },
-  { q: 'Une <strong>alimentation équilibrée</strong>, c\'est…', r: 'manger un peu de tout, chaque jour', f: ['manger seulement ce qu\'on préfère', 'manger beaucoup de sucreries'], e: 'Manger <strong>varié</strong> : des fruits et légumes, des féculents (pain, pâtes, riz), des produits laitiers, un peu de viande, de poisson ou d\'œufs.' },
+  { q: 'Que désigne une <strong>alimentation équilibrée</strong> ?', r: 'manger un peu de tout, chaque jour', f: ['manger seulement ce qu\'on préfère', 'manger beaucoup de sucreries'], e: 'Manger <strong>varié</strong> : des fruits et légumes, des féculents (pain, pâtes, riz), des produits laitiers, un peu de viande, de poisson ou d\'œufs.' },
   { q: 'Quelle est la seule boisson indispensable ?', r: 'l\'eau', f: ['le soda', 'le sirop'], e: 'Le corps a besoin d\'<strong>eau</strong>. Les sodas et les sirops contiennent beaucoup de sucre : seulement de temps en temps.' },
   { q: 'Les fruits et les légumes, on en mange…', r: 'au moins 5 par jour', f: ['une fois par mois', 'jamais'], e: 'Le conseil : <strong>au moins 5 fruits et légumes par jour</strong>, crus ou cuits.' },
   { q: 'Les bonbons et les gâteaux…', r: 'en petite quantité, de temps en temps', f: ['à chaque repas', 'à la place du dîner'], e: 'Trop de sucre abîme les dents et n\'est pas bon pour la santé : <strong>de temps en temps</strong>, en petite quantité.' },
@@ -1228,7 +1228,7 @@ GEN.sante = genBanque(B_SANTE, 'Grandir et rester en bonne santé');
 const B_CYCLE = [
   { q: 'La <strong>chenille</strong> devient…', r: 'un papillon', f: ['une abeille', 'un ver de terre'], e: 'La chenille se transforme en chrysalide, puis en <strong>papillon</strong> : c\'est une métamorphose.' },
   { q: 'Le <strong>têtard</strong> devient…', r: 'une grenouille', f: ['un poisson', 'un serpent'], e: 'Le têtard vit dans l\'eau ; ses pattes poussent, sa queue disparaît, il devient une <strong>grenouille</strong>.' },
-  { q: 'Le changement complet de forme pendant la croissance s\'appelle…', r: 'la métamorphose', f: ['la germination', 'la respiration'], e: 'La <strong>métamorphose</strong> : le petit ne ressemble pas du tout à l\'adulte. La chenille devient un papillon, le têtard devient une grenouille.' },
+  { q: 'Comment nommer le changement complet de forme pendant la croissance ?', r: 'la métamorphose', f: ['la germination', 'la respiration'], e: 'La <strong>métamorphose</strong> : le petit ne ressemble pas du tout à l\'adulte. La chenille devient un papillon, le têtard devient une grenouille.' },
   { q: 'Dans l\'ordre, le papillon passe par…', r: 'œuf → chenille → chrysalide → papillon', f: ['chenille → œuf → papillon → chrysalide', 'papillon → chrysalide → chenille → œuf'], e: 'L\'<strong>œuf</strong> donne une <strong>chenille</strong>, qui mange et grandit, puis s\'enferme dans une <strong>chrysalide</strong> d\'où sort le <strong>papillon</strong>.' },
   { q: 'Un chaton…', r: 'ressemble déjà à un chat adulte et grandit peu à peu', f: ['passe par une chrysalide', 'vit d\'abord dans l\'eau'], e: 'Le chaton ressemble déjà à ses parents : sa croissance est <strong>continue</strong>, sans métamorphose.' },
   { q: 'Lequel grandit <strong>sans métamorphose</strong> ?', r: 'le chien', f: ['le papillon', 'la grenouille'], e: 'Le chiot ressemble déjà à un chien adulte : <strong>croissance continue</strong>. Le papillon et la grenouille, eux, changent de forme.' },
@@ -1237,7 +1237,7 @@ const B_CYCLE = [
   { q: 'Les graines d\'une plante se trouvent…', r: 'dans le fruit', f: ['dans la racine', 'dans la tige'], e: 'Les graines sont dans le <strong>fruit</strong> : les pépins de la pomme, le noyau de la cerise, les graines du haricot dans sa gousse.' },
   { q: 'Après la floraison, la fleur devient…', r: 'un fruit', f: ['une racine', 'une graine toute seule, sans fruit'], e: 'La fleur fanée laisse la place à un <strong>fruit</strong>, qui contient les graines.' },
   { q: 'Quelles sont, dans l\'ordre, les étapes de la vie d\'une plante à fleurs ?', r: 'graine → jeune plante → plante adulte → fleur → fruit', f: ['fleur → graine → fruit → plante', 'fruit → fleur → graine → racine'], e: 'La <strong>graine</strong> germe, la <strong>jeune plante</strong> grandit, la plante adulte fait des <strong>fleurs</strong>, qui donnent des <strong>fruits</strong> avec de nouvelles graines : le cycle recommence.', n: 1 },
-  { q: 'Quand une graine germe, ce qui sort en premier, c\'est…', r: 'la racine', f: ['la fleur', 'le fruit'], e: 'La <strong>racine</strong> sort en premier et s\'enfonce dans le sol, puis la tige monte vers la lumière.', n: 1 },
+  { q: 'Quand une graine germe, quelle partie sort en premier ?', r: 'la racine', f: ['la fleur', 'le fruit'], e: 'La <strong>racine</strong> sort en premier et s\'enfonce dans le sol, puis la tige monte vers la lumière.', n: 1 },
   { q: 'Un animal qui naît d\'un œuf pondu est dit…', r: 'ovipare', f: ['vivipare', 'herbivore'], e: '<strong>Ovipare</strong> : qui pond des œufs (« ovi » veut dire œuf). Les oiseaux, la plupart des poissons, des reptiles et des insectes.', n: 1 },
   { q: 'Un animal dont le petit se développe dans le ventre de sa mère est dit…', r: 'vivipare', f: ['ovipare', 'carnivore'], e: '<strong>Vivipare</strong> : le petit naît vivant, après s\'être développé dans le ventre de sa mère. C\'est le cas de presque tous les mammifères.', n: 1 },
   { q: 'Qui transporte le <strong>pollen</strong> de fleur en fleur ?', r: 'des insectes, comme les abeilles, et le vent', f: ['les racines', 'la pluie seulement'], e: 'Les <strong>abeilles</strong>, les papillons… et le <strong>vent</strong> transportent le pollen. Grâce à lui, la fleur pourra devenir un fruit.', n: 1 },
@@ -1450,7 +1450,7 @@ const B_MELANGES = [
   { q: 'Le sucre se dissout dans l\'eau. On dit qu\'il est…', r: 'soluble', f: ['insoluble'], e: 'Le sucre est <strong>soluble</strong> dans l\'eau. Le sable, lui, est insoluble.' },
   { q: 'Le sable dans l\'eau…', r: 'ne se dissout pas et tombe au fond', f: ['se dissout', 'flotte toujours'], e: 'Le sable est <strong>insoluble</strong> : il ne se dissout pas, et laissé au repos il <strong>tombe au fond</strong>.' },
   { q: 'Pour séparer le sable de l\'eau, on peut…', r: 'filtrer avec un filtre à café', f: ['ajouter du sel', 'secouer très fort'], e: 'La <strong>filtration</strong> : l\'eau passe à travers le filtre, les grains de sable restent dedans.' },
-  { q: 'Laisser reposer de l\'eau boueuse pour que la terre tombe au fond, c\'est…', r: 'la décantation', f: ['la filtration', 'la dissolution'], e: 'La <strong>décantation</strong> : les particules lourdes tombent au fond. On peut ensuite verser doucement l\'eau du dessus.' },
+  { q: 'Comment nommer le fait de laisser reposer de l\'eau boueuse pour que la terre tombe au fond ?', r: 'la décantation', f: ['la filtration', 'la dissolution'], e: 'La <strong>décantation</strong> : les particules lourdes tombent au fond. On peut ensuite verser doucement l\'eau du dessus.' },
   { q: 'Peut-on récupérer le sel dissous dans de l\'eau salée en la filtrant ?', r: 'Non, il passe à travers le filtre', f: ['Oui, il reste dans le filtre'], e: 'Le sel dissous est en morceaux si petits qu\'il <strong>traverse le filtre</strong>. Pour le récupérer, on fait évaporer l\'eau : c\'est ainsi que fonctionnent les marais salants.', n: 1 },
   { q: 'Comment récupérer le sel d\'une eau salée ?', r: 'en faisant évaporer l\'eau', f: ['en la filtrant', 'en la mettant au congélateur'], e: 'L\'eau s\'<strong>évapore</strong>, le sel reste. C\'est le principe des marais salants.', n: 1 },
   { q: 'On met de plus en plus de sel dans un verre d\'eau. À la fin…', r: 'le sel ne se dissout plus et reste au fond', f: ['on peut en mettre sans fin', 'l\'eau devient solide'], e: 'Une quantité d\'eau ne peut dissoudre qu\'une quantité <strong>limitée</strong> de sel : on dit que la solution est <strong>saturée</strong>.', n: 1 },
@@ -1472,13 +1472,13 @@ const B_ENERGIE = [
   { q: 'L\'énergie des centrales nucléaires vient…', r: 'de l\'uranium, non renouvelable', f: ['du vent', 'du soleil'], e: 'Les centrales nucléaires utilisent l\'<strong>uranium</strong>, un minerai dont les réserves s\'épuisent : c\'est une énergie non renouvelable. Elle ne rejette pas de CO₂ mais produit des déchets radioactifs.', n: 1 },
   { q: 'Laquelle est une énergie <strong>fossile</strong> ?', r: 'le charbon', f: ['le vent', 'le soleil'], e: 'Le charbon, le pétrole et le gaz viennent de restes d\'êtres vivants enfouis il y a des millions d\'années : ce sont des énergies <strong>fossiles</strong>.', n: 1 },
   { q: 'Pour économiser l\'énergie à la maison, on peut…', r: 'éteindre la lumière en quittant une pièce', f: ['laisser la télé en veille toute la nuit', 'ouvrir les fenêtres avec le chauffage allumé'], e: 'Chaque geste compte : <strong>éteindre</strong> les lumières, ne pas laisser les appareils en veille, baisser un peu le chauffage.', n: 1 },
-  { q: 'Le principal inconvénient du soleil et du vent pour produire de l\'électricité, c\'est…', r: 'qu\'ils ne sont pas toujours disponibles', f: ['qu\'ils polluent beaucoup', 'qu\'ils vont s\'épuiser bientôt'], e: 'Pas de soleil la nuit, pas toujours de vent : leur production est <strong>irrégulière</strong>. Il faut savoir stocker l\'énergie ou la compléter.', n: 1 },
+  { q: 'Quel est le principal inconvénient du soleil et du vent pour produire de l\'électricité ?', r: 'qu\'ils ne sont pas toujours disponibles', f: ['qu\'ils polluent beaucoup', 'qu\'ils vont s\'épuiser bientôt'], e: 'Pas de soleil la nuit, pas toujours de vent : leur production est <strong>irrégulière</strong>. Il faut savoir stocker l\'énergie ou la compléter.', n: 1 },
   { q: 'Une source d\'énergie <strong>renouvelable</strong> est une source qui…', r: 'se renouvelle assez vite pour ne pas s\'épuiser', f: ['ne coûte rien', 'ne sert qu\'une fois'], e: 'Renouvelable : la nature la <strong>reconstitue</strong> à notre échelle de temps (le soleil revient chaque jour, le vent souffle, la pluie remplit les rivières).', n: 1 },
 ];
 GEN.energie = genBanque(B_ENERGIE, 'Les sources d\'énergie');
 
 const B_MOUV2 = [
-  { q: 'La ligne que dessine un objet en se déplaçant s\'appelle…', r: 'sa trajectoire', f: ['sa vitesse', 'sa distance'], e: 'La <strong>trajectoire</strong> : le chemin suivi par l\'objet.' },
+  { q: 'Comment nommer la ligne que dessine un objet en se déplaçant ?', r: 'sa trajectoire', f: ['sa vitesse', 'sa distance'], e: 'La <strong>trajectoire</strong> : le chemin suivi par l\'objet.' },
   { q: 'La trajectoire d\'une nacelle de grande roue est…', r: 'circulaire', f: ['rectiligne', 'curviligne'], e: 'La nacelle tourne autour de l\'axe de la roue : elle dessine un <strong>cercle</strong>.' },
   { q: 'Un ballon lancé en l\'air a une trajectoire…', r: 'curviligne', f: ['rectiligne', 'circulaire'], e: 'Il monte puis redescend en dessinant une <strong>courbe</strong> (qui n\'est pas un cercle) : trajectoire curviligne.' },
   { q: 'Une bille qui tombe tout droit a une trajectoire…', r: 'rectiligne', f: ['circulaire', 'curviligne'], e: 'Elle tombe en <strong>ligne droite</strong>, verticalement : trajectoire rectiligne.', n: 1 },
@@ -1559,7 +1559,7 @@ const B_DECOMPO = [
   { q: 'En automne, les feuilles mortes tombées au sol…', r: 'se décomposent peu à peu', f: ['restent intactes pour toujours', 'repartent sur l\'arbre'], e: 'Des petits êtres vivants les mangent et les <strong>décomposent</strong> : elles deviennent de l\'humus.' },
   { q: 'Les êtres vivants qui décomposent la matière morte s\'appellent…', r: 'les décomposeurs', f: ['les prédateurs', 'les herbivores'], e: 'Les <strong>décomposeurs</strong> : vers de terre, cloportes, champignons, bactéries…' },
   { q: 'Lequel est un décomposeur ?', r: 'le ver de terre', f: ['le renard', 'la vache'], e: 'Le <strong>ver de terre</strong> mange les feuilles mortes et la terre, et rend le sol fertile.' },
-  { q: 'L\'humus, c\'est…', r: 'la terre noire riche faite de matière décomposée', f: ['du sable', 'une roche'], e: 'L\'<strong>humus</strong> se forme avec les restes décomposés des êtres vivants : il nourrit les plantes.' },
+  { q: 'Que désigne l\'humus ?', r: 'la terre noire riche faite de matière décomposée', f: ['du sable', 'une roche'], e: 'L\'<strong>humus</strong> se forme avec les restes décomposés des êtres vivants : il nourrit les plantes.' },
   { q: 'Dans un composteur, on met…', r: 'les épluchures et les restes de végétaux', f: ['le plastique et le verre', 'les piles usagées'], e: 'Les <strong>déchets organiques</strong> (épluchures, marc de café, feuilles) se décomposent en compost.' },
   { q: 'Le compost sert à…', r: 'nourrir les plantes du jardin', f: ['fabriquer du plastique', 'nourrir les chats'], e: 'Le <strong>compost</strong> rend aux plantes les sels minéraux contenus dans les déchets : la matière est <strong>recyclée</strong>.' },
   { q: 'Une bouteille en plastique jetée dans la nature…', r: 'met des centaines d\'années à se dégrader', f: ['se décompose en un mois', 'devient du compost'], e: 'Les décomposeurs ne savent pas « manger » le plastique : il reste des <strong>centaines d\'années</strong>.', n: 1 },
@@ -1582,19 +1582,19 @@ const B_RESPI = [
   { q: 'Les échanges de gaz se font dans les poumons au niveau…', r: 'de minuscules sacs, les alvéoles', f: ['de la trachée', 'du cœur'], e: 'Les <strong>alvéoles pulmonaires</strong> sont entourées de capillaires : le dioxygène y passe dans le sang, le dioxyde de carbone en sort.', n: 1 },
   { q: 'Les vaisseaux qui partent du cœur vers les organes s\'appellent…', r: 'les artères', f: ['les veines', 'les bronches'], e: '<strong>Artères</strong> : du cœur vers les organes. <strong>Veines</strong> : des organes vers le cœur.', n: 1 },
   { q: 'Le tabac abîme surtout…', r: 'les poumons et le cœur', f: ['les dents seulement', 'les cheveux'], e: 'La fumée de tabac encrasse les <strong>poumons</strong> et fatigue le <strong>cœur</strong> et les vaisseaux.', n: 1 },
-  { q: 'On sent son cœur battre au poignet ou au cou : c\'est…', r: 'le pouls', f: ['la respiration', 'la digestion'], e: 'Le <strong>pouls</strong> : chaque battement du cœur fait gonfler les artères. On peut le compter en une minute.', n: 1 },
+  { q: 'On sent son cœur battre au poignet ou au cou. Comment nommer ces battements ?', r: 'le pouls', f: ['la respiration', 'la digestion'], e: 'Le <strong>pouls</strong> : chaque battement du cœur fait gonfler les artères. On peut le compter en une minute.', n: 1 },
 ];
 GEN.respi = genBanque(B_RESPI, 'Respiration et circulation');
 
 const B_REPRO = [
-  { q: 'La <strong>puberté</strong>, c\'est…', r: 'la période où le corps de l\'enfant devient capable de se reproduire', f: ['une maladie', 'la naissance'], e: 'Entre 10 et 16 ans environ, le corps change : c\'est la <strong>puberté</strong>. Chacun la vit à son rythme.' },
+  { q: 'Que désigne la <strong>puberté</strong> ?', r: 'la période où le corps de l\'enfant devient capable de se reproduire', f: ['une maladie', 'la naissance'], e: 'Entre 10 et 16 ans environ, le corps change : c\'est la <strong>puberté</strong>. Chacun la vit à son rythme.' },
   { q: 'Pendant la puberté…', r: 'chacun change à son rythme, plus tôt ou plus tard', f: ['tout le monde change au même âge', 'seuls les garçons changent'], e: 'Il n\'y a pas d\'âge « normal » précis : la puberté commence plus tôt chez certains, plus tard chez d\'autres. C\'est <strong>normal</strong>.' },
   { q: 'Pendant la puberté, chez les filles comme chez les garçons…', r: 'des poils apparaissent et on grandit vite', f: ['on rapetisse', 'rien ne change'], e: 'On grandit vite, des <strong>poils</strong> poussent (aisselles, pubis), la peau et la transpiration changent.' },
   { q: 'Pendant la puberté, chez les garçons, la voix…', r: 'devient plus grave', f: ['devient plus aiguë', 'disparaît'], e: 'La voix des garçons <strong>mue</strong> : elle devient plus grave.' },
   { q: 'Chez les filles, la puberté s\'accompagne…', r: 'du développement des seins et des premières règles', f: ['d\'une voix plus grave', 'de la barbe'], e: 'Les <strong>seins</strong> se développent et les <strong>règles</strong> apparaissent : le corps devient capable d\'avoir un bébé.' },
-  { q: 'La cellule reproductrice de la femme s\'appelle…', r: 'l\'ovule', f: ['le spermatozoïde', 'le placenta'], e: 'L\'<strong>ovule</strong> est produit par les ovaires.', n: 1 },
-  { q: 'La cellule reproductrice de l\'homme s\'appelle…', r: 'le spermatozoïde', f: ['l\'ovule', 'l\'embryon'], e: 'Les <strong>spermatozoïdes</strong> sont produits par les testicules.', n: 1 },
-  { q: 'La rencontre d\'un ovule et d\'un spermatozoïde s\'appelle…', r: 'la fécondation', f: ['la naissance', 'la digestion'], e: 'La <strong>fécondation</strong> donne une cellule-œuf, qui va se développer en embryon puis en fœtus.', n: 1 },
+  { q: 'Comment nommer la cellule reproductrice de la femme ?', r: 'l\'ovule', f: ['le spermatozoïde', 'le placenta'], e: 'L\'<strong>ovule</strong> est produit par les ovaires.', n: 1 },
+  { q: 'Comment nommer la cellule reproductrice de l\'homme ?', r: 'le spermatozoïde', f: ['l\'ovule', 'l\'embryon'], e: 'Les <strong>spermatozoïdes</strong> sont produits par les testicules.', n: 1 },
+  { q: 'Comment nommer la rencontre d\'un ovule et d\'un spermatozoïde ?', r: 'la fécondation', f: ['la naissance', 'la digestion'], e: 'La <strong>fécondation</strong> donne une cellule-œuf, qui va se développer en embryon puis en fœtus.', n: 1 },
   { q: 'Chez l\'être humain, la grossesse dure environ…', r: '9 mois', f: ['3 mois', '2 ans'], e: 'Environ <strong>9 mois</strong> : le bébé grandit dans l\'utérus de sa mère.', n: 1 },
   { q: 'Pendant la grossesse, le bébé se développe dans…', r: 'l\'utérus de sa mère', f: ['l\'estomac de sa mère', 'un œuf pondu'], e: 'Le fœtus grandit dans l\'<strong>utérus</strong>, protégé par une poche remplie de liquide.', n: 1 },
   { q: 'Le bébé reçoit nourriture et dioxygène de sa mère par…', r: 'le cordon ombilical et le placenta', f: ['sa bouche', 'ses poumons'], e: 'Le <strong>placenta</strong> fait passer les nutriments et le dioxygène du sang de la mère à celui du bébé, par le <strong>cordon ombilical</strong>. Le nombril en est la trace !', n: 1 },
@@ -1603,10 +1603,10 @@ const B_REPRO = [
 GEN.repro = genBanque(B_REPRO, 'Puberté et reproduction');
 
 const B_BIODIV = [
-  { q: 'La <strong>biodiversité</strong>, c\'est…', r: 'la diversité de tous les êtres vivants', f: ['le nombre d\'êtres humains', 'la couleur des fleurs'], e: 'La <strong>biodiversité</strong> : toutes les espèces vivantes (animaux, plantes, champignons, microbes) et leurs milieux.' },
+  { q: 'Que désigne la <strong>biodiversité</strong> ?', r: 'la diversité de tous les êtres vivants', f: ['le nombre d\'êtres humains', 'la couleur des fleurs'], e: 'La <strong>biodiversité</strong> : toutes les espèces vivantes (animaux, plantes, champignons, microbes) et leurs milieux.' },
   { q: 'Les dinosaures (sauf les ancêtres des oiseaux) ont disparu. On dit que ces espèces sont…', r: 'éteintes', f: ['endormies', 'cachées'], e: 'Une espèce <strong>éteinte</strong> n\'existe plus. On la connaît par ses fossiles.' },
-  { q: 'Un fossile, c\'est…', r: 'la trace d\'un être vivant très ancien, conservée dans la roche', f: ['un caillou ordinaire', 'un animal vivant'], e: 'Les <strong>fossiles</strong> (os, coquilles, empreintes) montrent que les êtres vivants ont changé au cours du temps.' },
-  { q: 'Les êtres vivants ont changé au cours des millions d\'années : c\'est…', r: 'l\'évolution', f: ['la digestion', 'la germination'], e: 'L\'<strong>évolution</strong> : les espèces se transforment très lentement, de génération en génération.' },
+  { q: 'Que désigne un fossile ?', r: 'la trace d\'un être vivant très ancien, conservée dans la roche', f: ['un caillou ordinaire', 'un animal vivant'], e: 'Les <strong>fossiles</strong> (os, coquilles, empreintes) montrent que les êtres vivants ont changé au cours du temps.' },
+  { q: 'Les êtres vivants ont changé au cours des millions d\'années. Comment nommer ce phénomène ?', r: 'l\'évolution', f: ['la digestion', 'la germination'], e: 'L\'<strong>évolution</strong> : les espèces se transforment très lentement, de génération en génération.' },
   { q: 'Les oiseaux descendent…', r: 'de dinosaures', f: ['des poissons volants', 'des chauves-souris'], e: 'Des fossiles de dinosaures à plumes le montrent : les <strong>oiseaux</strong> sont des descendants de dinosaures.', n: 1 },
   { q: 'Couper une forêt pour construire une route…', r: 'détruit le milieu de vie de nombreuses espèces', f: ['n\'a aucun effet sur les animaux', 'augmente la biodiversité'], e: 'Détruire un <strong>milieu</strong> est la première cause de disparition des espèces.' },
   { q: 'Quelle action protège la biodiversité ?', r: 'laisser une haie et un coin de jardin sauvage', f: ['utiliser beaucoup d\'insecticides', 'goudronner les jardins'], e: 'Les haies et les coins sauvages offrent <strong>abri et nourriture</strong> aux insectes, aux oiseaux, aux hérissons.' },
@@ -1627,7 +1627,7 @@ const B_ANALYSE = [
   { q: 'La fonction d\'usage d\'un vélo est…', r: 'se déplacer', f: ['avoir une belle couleur', 'faire du bruit'], e: 'Le vélo sert à <strong>se déplacer</strong>.' },
   { q: 'On choisit une trousse parce qu\'elle a son héros préféré dessus. C\'est sa fonction…', r: 'd\'estime', f: ['d\'usage', 'technique'], e: 'La <strong>fonction d\'estime</strong>, c\'est ce qui fait qu\'on aime l\'objet : sa couleur, sa forme, sa marque, sa beauté.' },
   { q: 'La couleur et le design d\'un téléphone correspondent à sa fonction…', r: 'd\'estime', f: ['d\'usage', 'de sécurité'], e: 'Ce qui plaît, ce qui donne envie : c\'est la fonction d\'<strong>estime</strong>.' },
-  { q: 'La fonction technique d\'un élément de l\'objet, c\'est…', r: 'le rôle de cette pièce dans l\'objet', f: ['le prix de l\'objet', 'sa couleur'], e: 'Par exemple, la <strong>fonction technique</strong> du frein du vélo : ralentir la roue. Celle de la chaîne : transmettre le mouvement.', n: 1 },
+  { q: 'Que désigne la fonction technique d\'un élément de l\'objet ?', r: 'le rôle de cette pièce dans l\'objet', f: ['le prix de l\'objet', 'sa couleur'], e: 'Par exemple, la <strong>fonction technique</strong> du frein du vélo : ralentir la roue. Celle de la chaîne : transmettre le mouvement.', n: 1 },
   { q: 'Dans une lampe de poche, la fonction technique de la pile est…', r: 'fournir l\'énergie électrique', f: ['éclairer', 'protéger les doigts'], e: 'La pile <strong>fournit</strong> l\'énergie ; l\'ampoule éclaire ; le boîtier protège.', n: 1 },
   { q: 'Un objet technique évolue au cours du temps parce que…', r: 'on l\'améliore avec de nouvelles techniques et de nouveaux matériaux', f: ['il se transforme tout seul', 'il ne change jamais'], e: 'Du téléphone à cadran au smartphone, de la bougie à la LED : les objets <strong>évoluent</strong> grâce aux inventions.', n: 1 },
   { q: 'Pour comprendre comment fonctionne un objet technique, on peut…', r: 'le démonter et observer le rôle de chaque pièce', f: ['le peindre', 'le regarder de loin'], e: 'On <strong>observe</strong> chaque élément et on cherche sa fonction technique : c\'est analyser l\'objet.', n: 1 },
@@ -1639,12 +1639,12 @@ const B_ANALYSE = [
 GEN.analyse = genBanque(B_ANALYSE, 'Analyser un objet technique');
 
 const B_ALGO = [
-  { q: 'Un <strong>algorithme</strong>, c\'est…', r: 'une suite d\'instructions pour faire une tâche', f: ['un ordinateur', 'un jeu vidéo'], e: 'Un <strong>algorithme</strong> est une suite ordonnée d\'instructions. Une recette de cuisine en est un !' },
+  { q: 'Que désigne un <strong>algorithme</strong> ?', r: 'une suite d\'instructions pour faire une tâche', f: ['un ordinateur', 'un jeu vidéo'], e: 'Un <strong>algorithme</strong> est une suite ordonnée d\'instructions. Une recette de cuisine en est un !' },
   { q: 'Scratch est…', r: 'un logiciel pour programmer avec des blocs', f: ['un jeu de cartes', 'un moteur de recherche'], e: 'Dans <strong>Scratch</strong>, on assemble des blocs d\'instructions pour faire bouger des lutins.' },
   { q: 'Dans un programme, l\'ordre des instructions…', r: 'est important', f: ['n\'a aucune importance'], e: '« Avancer puis tourner » ne donne pas le même résultat que « tourner puis avancer » : l\'<strong>ordre</strong> compte.' },
   { q: 'Pour répéter plusieurs fois les mêmes instructions, on utilise…', r: 'une boucle « répéter »', f: ['un interrupteur', 'une souris'], e: 'La boucle <strong>« répéter … fois »</strong> évite d\'écrire plusieurs fois les mêmes blocs.', n: 1 },
   { q: 'Pour tracer un carré, qu\'est-ce que le lutin peut faire ?', r: 'répéter 4 fois : avancer, tourner d\'un quart de tour', f: ['répéter 3 fois : avancer, tourner d\'un quart de tour', 'avancer 4 fois sans tourner'], e: 'Un carré a 4 côtés égaux et 4 angles droits : on <strong>répète 4 fois</strong> « avancer, tourner de 90° ».', n: 1 },
-  { q: 'Un « bug », c\'est…', r: 'une erreur dans un programme', f: ['un ordinateur neuf', 'une instruction qui marche'], e: 'Un <strong>bug</strong> est une erreur. On le cherche et on le corrige : c\'est « déboguer ».', n: 1 },
+  { q: 'Que désigne un « bug » ?', r: 'une erreur dans un programme', f: ['un ordinateur neuf', 'une instruction qui marche'], e: 'Un <strong>bug</strong> est une erreur. On le cherche et on le corrige : c\'est « déboguer ».', n: 1 },
 ];
 GEN.algo = genMixte(B_ALGO, 'Algorithmes et programmation', fabProg, 0.6);
 
@@ -1652,7 +1652,7 @@ const B_TERRE2 = [
   { q: 'La Terre tourne sur elle-même : c\'est la…', r: 'rotation', f: ['révolution', 'gravitation'], e: 'La <strong>rotation</strong> de la Terre sur elle-même dure 24 heures : elle explique le jour et la nuit.' },
   { q: 'La Terre tourne autour du Soleil : c\'est la…', r: 'révolution', f: ['rotation', 'germination'], e: 'La <strong>révolution</strong> autour du Soleil dure un an (365 jours et un quart).' },
   { q: 'Les saisons existent parce que…', r: 'l\'axe de la Terre est penché', f: ['la Terre s\'éloigne beaucoup du Soleil en hiver', 'la Lune cache le Soleil'], e: 'L\'axe de la Terre est <strong>incliné</strong> : en été, notre moitié de la Terre reçoit les rayons du Soleil plus directement et plus longtemps. (La distance au Soleil n\'y est presque pour rien.)', n: 1 },
-  { q: 'Quand c\'est l\'été en France, en Australie c\'est…', r: 'l\'hiver', f: ['l\'été aussi', 'le printemps'], e: 'Les deux moitiés de la Terre (hémisphères) ont des saisons <strong>inversées</strong> : Noël est en plein été en Australie !', n: 1 },
+  { q: 'Quand c\'est l\'été en France, quelle est la saison en Australie ?', r: 'l\'hiver', f: ['l\'été aussi', 'le printemps'], e: 'Les deux moitiés de la Terre (hémisphères) ont des saisons <strong>inversées</strong> : Noël est en plein été en Australie !', n: 1 },
   { q: 'Un volcan rejette…', r: 'de la lave, des cendres et des gaz', f: ['de l\'eau douce', 'du sable de plage'], e: 'La roche fondue (le <strong>magma</strong>) monte des profondeurs et sort en <strong>lave</strong>, avec des cendres et des gaz.' },
   { q: 'Un tremblement de terre s\'appelle aussi…', r: 'un séisme', f: ['une éruption', 'une marée'], e: 'Un <strong>séisme</strong> : le sol tremble parce que des roches cassent et glissent en profondeur.' },
   { q: 'La lave est…', r: 'de la roche fondue', f: ['de l\'eau très chaude', 'du feu'], e: 'La <strong>lave</strong> est de la roche fondue, à plus de 1 000 °C. En refroidissant, elle redevient une roche dure.' },
@@ -1667,7 +1667,7 @@ const B_RECYCLE = [
   { q: 'Pour fabriquer une vitre, on choisit…', r: 'le verre, car il est transparent', f: ['le bois', 'le métal'], e: 'On choisit le matériau selon ses <strong>propriétés</strong> : pour voir à travers, il faut un matériau <strong>transparent</strong>.' },
   { q: 'Pour un câble électrique, on choisit du cuivre parce que…', r: 'il conduit bien le courant', f: ['il est joli', 'il est isolant'], e: 'Le cuivre est un très bon <strong>conducteur</strong> électrique.' },
   { q: 'Les bouteilles en verre se jettent…', r: 'dans le conteneur à verre', f: ['avec les épluchures', 'dans la nature'], e: 'Le verre se recycle <strong>à l\'infini</strong> : on le refond pour faire de nouvelles bouteilles.' },
-  { q: 'Recycler, c\'est…', r: 'transformer un déchet en nouvelle matière première', f: ['jeter un déchet dans la nature', 'brûler tous les déchets'], e: 'Avec des bouteilles en plastique recyclées, on fabrique par exemple des fibres pour des pulls polaires.' },
+  { q: 'Que veut dire recycler ?', r: 'transformer un déchet en nouvelle matière première', f: ['jeter un déchet dans la nature', 'brûler tous les déchets'], e: 'Avec des bouteilles en plastique recyclées, on fabrique par exemple des fibres pour des pulls polaires.' },
   { q: 'Une canette en aluminium…', r: 'se recycle et peut redevenir une canette', f: ['ne se recycle pas', 'se décompose en un mois'], e: 'L\'aluminium se <strong>recycle</strong> très bien, en économisant beaucoup d\'énergie par rapport à l\'aluminium neuf.' },
   { q: 'Le meilleur déchet est…', r: 'celui qu\'on ne produit pas', f: ['celui qu\'on brûle', 'celui qu\'on enterre'], e: 'Avant de recycler, on peut <strong>réduire</strong> (moins d\'emballages) et <strong>réutiliser</strong> (gourde plutôt que bouteilles jetables).', n: 1 },
   { q: 'Les piles usagées…', r: 'se rapportent dans un point de collecte', f: ['se jettent à la poubelle ordinaire', 'se mettent au compost'], e: 'Les piles contiennent des métaux <strong>polluants</strong> : on les dépose dans les bacs de collecte (magasins, déchetterie).', n: 1 },
@@ -1681,13 +1681,13 @@ GEN.recycle = genBanque(B_RECYCLE, 'Choisir un matériau, recycler');
 
 const B_RESEAU = [
   { q: 'Plusieurs ordinateurs reliés entre eux forment…', r: 'un réseau', f: ['un algorithme', 'un circuit électrique'], e: 'Des appareils reliés qui échangent des informations forment un <strong>réseau</strong>.' },
-  { q: 'Internet, c\'est…', r: 'un immense réseau qui relie des réseaux du monde entier', f: ['un seul gros ordinateur', 'un logiciel de dessin'], e: '<strong>Internet</strong> relie des milliards d\'appareils, dans le monde entier.' },
+  { q: 'Que désigne Internet ?', r: 'un immense réseau qui relie des réseaux du monde entier', f: ['un seul gros ordinateur', 'un logiciel de dessin'], e: '<strong>Internet</strong> relie des milliards d\'appareils, dans le monde entier.' },
   { q: 'À la maison, la « box » sert à…', r: 'relier les appareils de la maison à Internet', f: ['recharger les piles', 'imprimer'], e: 'La <strong>box</strong> relie le réseau local de la maison (ordinateurs, téléphones) au réseau Internet.' },
   { q: 'Le Wi-Fi permet de se connecter…', r: 'sans fil, par des ondes radio', f: ['seulement avec un câble', 'avec de la lumière visible'], e: 'Le <strong>Wi-Fi</strong> utilise des ondes radio : pas besoin de câble.' },
   { q: 'Un réseau local, c\'est par exemple…', r: 'les ordinateurs d\'une école reliés entre eux', f: ['tous les ordinateurs du monde', 'une seule tablette'], e: 'Un <strong>réseau local</strong> relie les appareils d\'un même lieu (maison, école).', n: 1 },
   { q: 'Un serveur est…', r: 'un ordinateur qui fournit des services aux autres', f: ['un câble', 'un clavier'], e: 'Le <strong>serveur</strong> stocke des fichiers, des sites ou des messages et les envoie aux ordinateurs qui les demandent.', n: 1 },
   { q: 'Pour envoyer un message sur Internet, celui-ci est découpé en…', r: 'petits paquets', f: ['lettres de l\'alphabet séparées', 'images'], e: 'Les données voyagent en <strong>paquets</strong>, qui peuvent prendre des chemins différents et sont rassemblés à l\'arrivée.', n: 1 },
-  { q: 'Le matériel qui oriente les informations entre les réseaux s\'appelle…', r: 'un routeur', f: ['une imprimante', 'une souris'], e: 'Le <strong>routeur</strong> envoie chaque paquet dans la bonne direction, comme un aiguilleur. La box de la maison en contient un.', n: 1 },
+  { q: 'Comment nommer le matériel qui oriente les informations entre les réseaux ?', r: 'un routeur', f: ['une imprimante', 'une souris'], e: 'Le <strong>routeur</strong> envoie chaque paquet dans la bonne direction, comme un aiguilleur. La box de la maison en contient un.', n: 1 },
   { q: 'Pourquoi ne pas publier sa photo et son adresse sur Internet ?', r: 'parce qu\'elles peuvent être vues et copiées par n\'importe qui', f: ['parce qu\'Internet les efface tout de suite', 'il n\'y a aucun risque'], e: 'Ce qui est publié peut être <strong>copié et partagé</strong> sans qu\'on le sache, et très difficile à effacer.', n: 1 },
   { q: 'Un câble réseau (Ethernet) sert à…', r: 'relier un ordinateur au réseau par un fil', f: ['recharger la souris', 'imprimer des photos'], e: 'Le câble <strong>Ethernet</strong> relie un appareil à la box ou au réseau : la liaison est stable et rapide.' },
   { q: 'Une adresse de site Internet sécurisé commence par…', r: 'https://', f: ['@', 'www.fr'], e: 'Le <strong>https</strong> indique que la connexion au site est sécurisée (le petit cadenas dans la barre d\'adresse).', n: 1 },
@@ -1705,11 +1705,11 @@ const B_CLIMAT = [
   { q: 'Quel moyen de transport rejette peu de dioxyde de carbone ?', r: 'le vélo', f: ['l\'avion', 'la voiture seule pour 1 km'], e: 'Le <strong>vélo</strong> et la marche ne rejettent rien ; le train et le bus beaucoup moins que la voiture ou l\'avion.' },
   { q: 'Les inondations, les tempêtes, les séismes sont des…', r: 'risques naturels', f: ['ressources naturelles', 'énergies renouvelables'], e: 'Ce sont des <strong>risques naturels</strong>. On ne peut pas les empêcher, mais on peut les prévoir et s\'en protéger.', n: 1 },
   { q: 'Pour réduire le risque d\'inondation, on évite…', r: 'de construire des maisons au bord des rivières qui débordent', f: ['de planter des arbres', 'de nettoyer les fossés'], e: 'Des cartes indiquent les <strong>zones inondables</strong> : on n\'y construit pas, ou on adapte les bâtiments.', n: 1 },
-  { q: 'L\'effet de serre, c\'est…', r: 'des gaz de l\'atmosphère qui retiennent la chaleur de la Terre', f: ['une serre de jardin géante', 'un trou dans le Soleil'], e: 'Sans effet de serre, il ferait −18 °C sur Terre ! Mais trop de gaz à effet de serre <strong>réchauffe</strong> la planète.', n: 1 },
+  { q: 'Que désigne l\'effet de serre ?', r: 'des gaz de l\'atmosphère qui retiennent la chaleur de la Terre', f: ['une serre de jardin géante', 'un trou dans le Soleil'], e: 'Sans effet de serre, il ferait −18 °C sur Terre ! Mais trop de gaz à effet de serre <strong>réchauffe</strong> la planète.', n: 1 },
   { q: 'Les prévisions de Météo-France servent à…', r: 'prévenir des orages, tempêtes ou canicules', f: ['empêcher la pluie', 'changer le climat'], e: 'Les <strong>vigilances</strong> météo (jaune, orange, rouge) permettent de se protéger à temps.', n: 1 },
   { q: 'La météo, c\'est le temps qu\'il fait…', r: 'un jour donné, à un endroit', f: ['en moyenne sur 30 ans', 'sur toute la planète pour toujours'], e: '<strong>Météo</strong> : le temps d\'un jour précis. <strong>Climat</strong> : le temps habituel d\'une région, en moyenne sur une trentaine d\'années.', n: 1 },
   { q: 'Les arbres aident à lutter contre le réchauffement parce qu\'ils…', r: 'absorbent du dioxyde de carbone', f: ['rejettent du pétrole', 'chauffent l\'air'], e: 'Pour fabriquer leur matière, les arbres <strong>absorbent du dioxyde de carbone</strong> : les forêts sont des puits de carbone.' },
-  { q: 'Une canicule, c\'est…', r: 'une période de très fortes chaleurs, jour et nuit', f: ['une tempête de neige', 'une petite pluie'], e: 'Pendant une <strong>canicule</strong>, on boit souvent, on reste au frais et on veille sur les personnes âgées.' },
+  { q: 'Que désigne une canicule ?', r: 'une période de très fortes chaleurs, jour et nuit', f: ['une tempête de neige', 'une petite pluie'], e: 'Pendant une <strong>canicule</strong>, on boit souvent, on reste au frais et on veille sur les personnes âgées.' },
 ];
 GEN.climat = genBanque(B_CLIMAT, 'Ressources, risques et climat');
 
@@ -1860,9 +1860,9 @@ GEN.masse = genMixte(B_MASSE, 'Masse et volume', fabMasse, 0.6);
 
 const B_TRANSFO = [
   { q: 'Quand du bois brûle, il se forme des fumées et des cendres. C\'est…', r: 'une transformation chimique', f: ['un changement d\'état', 'un simple mélange'], e: 'De <strong>nouvelles substances</strong> apparaissent (cendres, gaz) : c\'est une transformation chimique. On ne peut pas refaire du bois avec les cendres.' },
-  { q: 'Quand la glace fond, c\'est…', r: 'un changement d\'état, pas une transformation chimique', f: ['une transformation chimique'], e: 'La glace devient de l\'eau liquide : c\'est toujours de l\'<strong>eau</strong>. Aucune nouvelle substance : c\'est un changement d\'état.' },
+  { q: 'Quand la glace fond, de quel phénomène est-ce qu\'il s\'agit ?', r: 'un changement d\'état, pas une transformation chimique', f: ['une transformation chimique'], e: 'La glace devient de l\'eau liquide : c\'est toujours de l\'<strong>eau</strong>. Aucune nouvelle substance : c\'est un changement d\'état.' },
   { q: 'Un clou laissé dehors se couvre de rouille. C\'est…', r: 'une transformation chimique', f: ['un changement d\'état', 'une dissolution'], e: 'Le fer réagit avec le dioxygène de l\'air et l\'eau : il se forme une <strong>nouvelle substance</strong>, la rouille.' },
-  { q: 'Dissoudre du sucre dans l\'eau, c\'est…', r: 'un mélange, pas une transformation chimique', f: ['une transformation chimique'], e: 'Le sucre est toujours du sucre (l\'eau est sucrée, et en évaporant l\'eau on le récupère) : c\'est un <strong>mélange</strong>.' },
+  { q: 'Quand on dissout du sucre dans l\'eau, de quoi est-ce qu\'il s\'agit ?', r: 'un mélange, pas une transformation chimique', f: ['une transformation chimique'], e: 'Le sucre est toujours du sucre (l\'eau est sucrée, et en évaporant l\'eau on le récupère) : c\'est un <strong>mélange</strong>.' },
   { q: 'Un œuf qui cuit dans la poêle subit…', r: 'une transformation chimique', f: ['un changement d\'état', 'un mélange'], e: 'Le blanc devient blanc et dur : de nouvelles substances se forment et on ne peut pas revenir en arrière. C\'est une <strong>transformation chimique</strong>.' },
   { q: 'On verse du vinaigre sur du bicarbonate : ça mousse. Cela montre…', r: 'qu\'un gaz nouveau se forme : c\'est une transformation chimique', f: ['que le vinaigre bout', 'qu\'il ne se passe rien'], e: 'Les bulles sont un <strong>gaz nouveau</strong> (du dioxyde de carbone) : signe d\'une transformation chimique.' },
   { q: 'Lequel n\'est PAS un signe de transformation chimique ?', r: 'un glaçon qui fond', f: ['un gaz qui se dégage', 'un changement de couleur inattendu'], e: 'Un changement d\'état ne crée pas de nouvelle substance. Gaz qui se dégage, changement de couleur, chaleur, odeur : ce sont des <strong>indices</strong> de transformation chimique.', n: 1 },
@@ -1940,8 +1940,8 @@ const B_CELLULE = [
   { q: 'Tous les êtres vivants sont formés de…', r: 'cellules', f: ['atomes seulement, sans cellules', 'cristaux'], e: 'La <strong>cellule</strong> est l\'unité du vivant : tout être vivant est fait d\'une ou de plusieurs cellules.' },
   { q: 'Pour observer des cellules, on utilise…', r: 'un microscope', f: ['des jumelles', 'une loupe de cuisine'], e: 'Les cellules sont trop petites pour l\'œil nu : il faut un <strong>microscope</strong>.' },
   { q: 'La partie de la cellule qui contient l\'information génétique est…', r: 'le noyau', f: ['la membrane', 'le cytoplasme'], e: 'Le <strong>noyau</strong> contient l\'ADN, le « plan de construction » de l\'être vivant.' },
-  { q: 'L\'enveloppe qui entoure toute cellule s\'appelle…', r: 'la membrane', f: ['le noyau', 'la paroi'], e: 'La <strong>membrane</strong> limite la cellule et contrôle ce qui entre et sort.' },
-  { q: 'L\'intérieur de la cellule, autour du noyau, s\'appelle…', r: 'le cytoplasme', f: ['la membrane', 'le chloroplaste'], e: 'Le <strong>cytoplasme</strong> : une sorte de gelée où se passent les activités de la cellule.' },
+  { q: 'Comment nommer l\'enveloppe qui entoure toute cellule ?', r: 'la membrane', f: ['le noyau', 'la paroi'], e: 'La <strong>membrane</strong> limite la cellule et contrôle ce qui entre et sort.' },
+  { q: 'Comment nommer l\'intérieur de la cellule, autour du noyau ?', r: 'le cytoplasme', f: ['la membrane', 'le chloroplaste'], e: 'Le <strong>cytoplasme</strong> : une sorte de gelée où se passent les activités de la cellule.' },
   { q: 'Un être vivant formé d\'une seule cellule est…', r: 'unicellulaire', f: ['pluricellulaire'], e: '<strong>Unicellulaire</strong> : une seule cellule (bactérie, levure, paramécie).' },
   { q: 'L\'être humain est…', r: 'pluricellulaire', f: ['unicellulaire'], e: 'Nous sommes faits de milliers de milliards de cellules : nous sommes <strong>pluricellulaires</strong>.' },
   { q: 'Qu\'a une cellule végétale qu\'une cellule animale n\'a pas ?', r: 'une paroi et des chloroplastes', f: ['un noyau', 'une membrane'], e: 'La cellule végétale a une <strong>paroi</strong> rigide autour de la membrane et des <strong>chloroplastes</strong> verts (pour la photosynthèse).', n: 1 },
@@ -1967,7 +1967,7 @@ GEN.parente = genBanque(B_PARENTE, 'Groupes emboîtés et parenté');
 const B_MICROBES = [
   { q: 'Pour faire un yaourt, on utilise du lait et…', r: 'des bactéries', f: ['de la levure de boulanger', 'du sel'], e: 'Des <strong>bactéries</strong> transforment le sucre du lait (le lactose) en acide : le lait s\'épaissit.' },
   { q: 'La pâte à pain gonfle grâce à…', r: 'la levure, un champignon microscopique', f: ['des bactéries du yaourt', 'l\'eau chaude seulement'], e: 'La <strong>levure</strong> transforme les sucres de la farine et rejette du gaz carbonique : les bulles font gonfler la pâte.' },
-  { q: 'La transformation d\'un aliment par des micro-organismes s\'appelle…', r: 'la fermentation', f: ['la germination', 'la cuisson'], e: 'La <strong>fermentation</strong> donne le yaourt, le fromage, le pain, la choucroute…' },
+  { q: 'Comment nommer la transformation d\'un aliment par des micro-organismes ?', r: 'la fermentation', f: ['la germination', 'la cuisson'], e: 'La <strong>fermentation</strong> donne le yaourt, le fromage, le pain, la choucroute…' },
   { q: 'Les micro-organismes sont…', r: 'des êtres vivants invisibles à l\'œil nu', f: ['des poussières', 'des minéraux'], e: 'Bactéries, levures : ce sont des <strong>êtres vivants</strong> microscopiques.' },
   { q: 'Tous les microbes sont-ils dangereux ?', r: 'Non, beaucoup sont utiles', f: ['Oui, tous rendent malade'], e: 'La plupart sont <strong>inoffensifs</strong> ou utiles : fermentations, digestion (nos intestins en contiennent des milliards), décomposition.' },
   { q: 'Mettre les aliments au réfrigérateur…', r: 'ralentit la multiplication des microbes', f: ['tue tous les microbes', 'les fait se multiplier plus vite'], e: 'Le froid <strong>ralentit</strong> les microbes sans les tuer. La cuisson à haute température, elle, en tue beaucoup.', n: 1 },
@@ -1980,11 +1980,11 @@ GEN.microbes = genBanque(B_MICROBES, 'Micro-organismes et production alimentaire
 
 const B_CLIMAT65 = [
   { q: 'La météo décrit le temps…', r: 'd\'un lieu sur quelques jours', f: ['moyen d\'une région sur 30 ans', 'qu\'il fera dans 100 ans'], e: '<strong>Météo</strong> : le temps qu\'il fait ou fera dans les jours qui viennent.' },
-  { q: 'Le climat d\'une région, c\'est…', r: 'le temps moyen observé sur au moins 30 ans', f: ['le temps d\'aujourd\'hui', 'la température d\'un jour'], e: '<strong>Climat</strong> : moyennes de températures et de précipitations sur une trentaine d\'années.' },
+  { q: 'Que désigne le climat d\'une région ?', r: 'le temps moyen observé sur au moins 30 ans', f: ['le temps d\'aujourd\'hui', 'la température d\'un jour'], e: '<strong>Climat</strong> : moyennes de températures et de précipitations sur une trentaine d\'années.' },
   { q: 'Le vent est dû…', r: 'aux différences de pression et de température entre masses d\'air', f: ['aux arbres qui bougent', 'à la Lune'], e: 'L\'air se déplace des zones de <strong>haute pression</strong> vers les zones de <strong>basse pression</strong> : c\'est le vent.' },
   { q: 'Les courants marins (comme le Gulf Stream)…', r: 'transportent de la chaleur d\'une région à l\'autre', f: ['n\'ont aucun effet sur le climat', 'sont des vagues'], e: 'Le <strong>Gulf Stream</strong> apporte de l\'eau tiède vers l\'Europe de l\'Ouest : il adoucit notre climat.' },
-  { q: 'Un « aléa », c\'est…', r: 'un phénomène naturel possible (tempête, crue, séisme)', f: ['les dégâts qu\'il cause', 'une prévision météo'], e: 'L\'<strong>aléa</strong> est le phénomène lui-même. Le risque apparaît quand il menace des personnes ou des biens.', n: 1 },
-  { q: 'Le risque, c\'est…', r: 'un aléa qui menace des personnes ou des biens', f: ['un aléa dans un désert vide', 'une belle journée'], e: 'Le <strong>risque</strong> naît de la rencontre entre un aléa et des enjeux : une crue dans une vallée vide n\'est pas un risque, mais dans une ville, si.', n: 1 },
+  { q: 'Que désigne un « aléa » ?', r: 'un phénomène naturel possible (tempête, crue, séisme)', f: ['les dégâts qu\'il cause', 'une prévision météo'], e: 'L\'<strong>aléa</strong> est le phénomène lui-même. Le risque apparaît quand il menace des personnes ou des biens.', n: 1 },
+  { q: 'Que désigne le risque ?', r: 'un aléa qui menace des personnes ou des biens', f: ['un aléa dans un désert vide', 'une belle journée'], e: 'Le <strong>risque</strong> naît de la rencontre entre un aléa et des enjeux : une crue dans une vallée vide n\'est pas un risque, mais dans une ville, si.', n: 1 },
   { q: 'L\'air chaud…', r: 'monte, car il est plus léger', f: ['descend', 'reste toujours au sol'], e: 'L\'air chaud est <strong>moins dense</strong> : il s\'élève. C\'est ainsi que se forment des nuages d\'orage et que volent les montgolfières.', n: 1 },
   { q: 'Les zones proches de l\'équateur sont plus chaudes parce que…', r: 'elles reçoivent les rayons du Soleil plus directement', f: ['elles sont plus proches du Soleil', 'il y a plus de volcans'], e: 'À l\'équateur, le Soleil est presque à la verticale : la même énergie chauffe une <strong>plus petite surface</strong>. Aux pôles, les rayons arrivent rasants.', n: 1 },
   { q: 'Une station météo mesure la pluie avec…', r: 'un pluviomètre', f: ['un thermomètre', 'un baromètre'], e: '<strong>Pluviomètre</strong> : pluie (en mm). Thermomètre : température. Baromètre : pression. Anémomètre : vent.' },
@@ -2024,14 +2024,14 @@ GEN.plantes = genBanque(B_PLANTES, 'La nutrition des plantes');
    6e – 5e : TECHNOLOGIE ET LA TERRE DANS LE SYSTÈME SOLAIRE
    ============================================================ */
 const B_CDC = [
-  { q: 'Le document qui décrit tout ce que doit faire un objet à fabriquer s\'appelle…', r: 'le cahier des charges', f: ['le mode d\'emploi', 'la facture'], e: 'Le <strong>cahier des charges</strong> liste le besoin, les fonctions et les contraintes (taille, prix, matériaux, sécurité…).' },
-  { q: 'Une contrainte, dans un cahier des charges, c\'est…', r: 'une exigence à respecter (prix, taille, sécurité…)', f: ['une couleur au hasard', 'une erreur de fabrication'], e: 'Par exemple : « l\'objet doit coûter moins de 10 € » ou « être utilisable par un enfant de 6 ans ». Ce sont des <strong>contraintes</strong>.' },
+  { q: 'Comment nommer le document qui décrit tout ce que doit faire un objet à fabriquer ?', r: 'le cahier des charges', f: ['le mode d\'emploi', 'la facture'], e: 'Le <strong>cahier des charges</strong> liste le besoin, les fonctions et les contraintes (taille, prix, matériaux, sécurité…).' },
+  { q: 'Que désigne une contrainte, dans un cahier des charges ?', r: 'une exigence à respecter (prix, taille, sécurité…)', f: ['une couleur au hasard', 'une erreur de fabrication'], e: 'Par exemple : « l\'objet doit coûter moins de 10 € » ou « être utilisable par un enfant de 6 ans ». Ce sont des <strong>contraintes</strong>.' },
   { q: 'Un prototype est…', r: 'un premier modèle pour tester l\'objet avant de le produire', f: ['l\'objet vendu en magasin', 'un dessin rapide'], e: 'Le <strong>prototype</strong> permet de vérifier que l\'objet fonctionne et respecte le cahier des charges.' },
   { q: 'Pour concevoir un objet sur ordinateur, on utilise…', r: 'un logiciel de modélisation 3D', f: ['un tableur', 'un traitement de texte'], e: 'La <strong>modélisation 3D</strong> (CAO) permet de dessiner l\'objet en volume, de le tourner, de le modifier facilement.' },
   { q: 'Une imprimante 3D fabrique un objet…', r: 'en déposant de la matière couche par couche', f: ['en le découpant dans un bloc', 'en le peignant'], e: 'Elle fait fondre un fil de plastique et dépose l\'objet <strong>couche par couche</strong>.', n: 1 },
   { q: 'On fabrique un prototype qui ne respecte pas une contrainte. On…', r: 'modifie la conception et on teste à nouveau', f: ['le vend quand même', 'abandonne le projet tout de suite'], e: 'La conception avance par <strong>essais et améliorations</strong> successives.', n: 1 },
   { q: 'Dans quel ordre se déroule un projet ?', r: 'besoin → cahier des charges → conception → prototype → tests', f: ['prototype → besoin → tests → cahier des charges', 'tests → prototype → besoin'], e: 'On part du <strong>besoin</strong>, on écrit le cahier des charges, on <strong>conçoit</strong>, on fabrique un <strong>prototype</strong>, on le <strong>teste</strong>.', n: 1 },
-  { q: 'Le design d\'un objet, c\'est…', r: 'sa conception, qui allie forme, usage et esthétique', f: ['seulement sa couleur', 'son prix'], e: 'Le <strong>design</strong> pense à la fois à l\'usage, à la forme, aux matériaux et à la beauté de l\'objet.', n: 1 },
+  { q: 'Que désigne le design d\'un objet ?', r: 'sa conception, qui allie forme, usage et esthétique', f: ['seulement sa couleur', 'son prix'], e: 'Le <strong>design</strong> pense à la fois à l\'usage, à la forme, aux matériaux et à la beauté de l\'objet.', n: 1 },
   { q: 'Le besoin auquel répond un objet s\'exprime souvent par la question…', r: '« À qui rend-il service, sur quoi agit-il, pour quoi faire ? »', f: ['« Combien coûte-t-il ? »', '« De quelle couleur est-il ? »'], e: 'C\'est la « bête à cornes » : <strong>à qui</strong> l\'objet rend-il service, <strong>sur quoi</strong> agit-il, <strong>dans quel but</strong> ?' },
   { q: 'Tester un prototype sert à…', r: 'vérifier qu\'il respecte le cahier des charges', f: ['le décorer', 'le vendre plus cher'], e: 'On compare le prototype à chaque exigence du <strong>cahier des charges</strong>.' },
   { q: 'Une contrainte de sécurité pour un jouet d\'enfant de 2 ans peut être…', r: 'pas de petites pièces qui pourraient être avalées', f: ['une jolie couleur', 'un prix élevé'], e: 'Les jouets pour les tout-petits ne doivent pas avoir de <strong>petites pièces</strong> : c\'est une contrainte de sécurité.' },
@@ -2071,7 +2071,7 @@ const B_CHAINES = [
   { q: 'Dans une voiture électrique, la batterie sert à…', r: 'alimenter en énergie', f: ['traiter l\'information', 'acquérir l\'information'], e: 'La batterie <strong>stocke et fournit</strong> l\'énergie : fonction alimenter.', n: 1 },
   { q: 'Les engrenages entre le moteur et les roues d\'un robot servent à…', r: 'transmettre le mouvement', f: ['acquérir l\'information', 'alimenter en énergie'], e: 'Ils <strong>transmettent</strong> (et adaptent) le mouvement du moteur jusqu\'aux roues.', n: 1 },
   { q: 'Le voyant qui s\'allume pour dire « porte ouverte » sert à…', r: 'communiquer une information', f: ['convertir l\'énergie', 'alimenter'], e: 'Le voyant <strong>communique</strong> une information à l\'utilisateur.', n: 1 },
-  { q: 'Un système automatisé, c\'est…', r: 'un système qui fonctionne sans intervention humaine permanente', f: ['un objet qu\'on doit toujours actionner à la main', 'un ordinateur éteint'], e: 'Portail, ascenseur, lave-linge : un <strong>programme</strong> et des capteurs les font fonctionner tout seuls.' },
+  { q: 'Que désigne un système automatisé ?', r: 'un système qui fonctionne sans intervention humaine permanente', f: ['un objet qu\'on doit toujours actionner à la main', 'un ordinateur éteint'], e: 'Portail, ascenseur, lave-linge : un <strong>programme</strong> et des capteurs les font fonctionner tout seuls.' },
 ];
 GEN.chaines = genBanque(B_CHAINES, 'Chaîne d\'énergie et chaîne d\'information');
 
@@ -2079,7 +2079,7 @@ const B_STRUCT = [
   { q: 'Une corde qui retient une charge est soumise à…', r: 'la traction', f: ['la compression', 'la torsion'], e: 'Elle est <strong>étirée</strong> : c\'est la traction.' },
   { q: 'Un pilier qui soutient un toit est soumis à…', r: 'la compression', f: ['la traction', 'la torsion'], e: 'Il est <strong>écrasé</strong> par la charge : c\'est la compression.' },
   { q: 'Une planche posée sur deux appuis, avec quelqu\'un debout au milieu, subit…', r: 'la flexion', f: ['la torsion', 'la traction seulement'], e: 'Elle se <strong>courbe</strong> : c\'est la flexion.' },
-  { q: 'Tordre une serviette pour l\'essorer, c\'est…', r: 'la torsion', f: ['la compression', 'la flexion'], e: 'On la fait tourner sur elle-même : <strong>torsion</strong>.' },
+  { q: 'Comment nommer le fait de tordre une serviette pour l\'essorer ?', r: 'la torsion', f: ['la compression', 'la flexion'], e: 'On la fait tourner sur elle-même : <strong>torsion</strong>.' },
   { q: 'Pour rendre une structure rigide (pylône, grue), on utilise…', r: 'des triangles', f: ['des carrés', 'des cercles'], e: 'Le <strong>triangle</strong> ne se déforme pas : c\'est la triangulation, comme sur la tour Eiffel.' },
   { q: 'Un câble de pont suspendu est fait en acier parce que l\'acier…', r: 'résiste très bien à la traction', f: ['est transparent', 'est léger comme le papier'], e: 'On choisit le matériau selon la <strong>contrainte</strong> qu\'il subit : l\'acier résiste à la traction.', n: 1 },
   { q: 'Le béton résiste bien…', r: 'à la compression, mais mal à la traction', f: ['à la traction, mais mal à la compression', 'à rien du tout'], e: 'C\'est pourquoi on y met des barres d\'acier : le <strong>béton armé</strong> résiste aux deux.', n: 1 },
@@ -2101,7 +2101,7 @@ const B_ORDI = [
   { q: 'Dans un robot, lequel est un actionneur ?', r: 'le moteur des roues', f: ['le capteur de distance', 'le capteur de lumière'], e: 'Le moteur <strong>agit</strong> : c\'est un actionneur.', n: 1 },
   { q: 'Dans une serre automatique, lequel est un capteur ?', r: 'le thermomètre électronique', f: ['le ventilateur', 'l\'arrosage'], e: 'Le thermomètre <strong>mesure</strong> : capteur. Le ventilateur et l\'arrosage agissent : actionneurs.', n: 1 },
   { q: 'Toutes les informations dans un ordinateur sont codées avec…', r: 'des 0 et des 1 (le binaire)', f: ['des lettres seulement', 'des couleurs'], e: 'Textes, images, sons : tout est codé en <strong>binaire</strong>, avec des bits qui valent 0 ou 1.', n: 1 },
-  { q: '1 octet, c\'est…', r: '8 bits', f: ['10 bits', '2 bits'], e: 'Un <strong>octet</strong> équivaut à 8 bits. Un kilo-octet vaut environ 1 000 octets, et un mégaoctet environ un million.', n: 1 },
+  { q: 'À quoi correspond 1 octet ?', r: '8 bits', f: ['10 bits', '2 bits'], e: 'Un <strong>octet</strong> équivaut à 8 bits. Un kilo-octet vaut environ 1 000 octets, et un mégaoctet environ un million.', n: 1 },
 ];
 GEN.ordi = genBanque(B_ORDI, 'L\'ordinateur, les capteurs et les actionneurs');
 
@@ -2291,19 +2291,19 @@ GEN.atome = genMixte(B_ATOME, 'L\'atome, les ions et le pH', fabAtome, 0.55);
 
 const B_FORCES = [
   { q: 'Une force se mesure en…', r: 'newtons (N)', f: ['kilogrammes (kg)', 'joules (J)'], e: 'L\'unité de force est le <strong>newton</strong> (N). On la mesure avec un dynamomètre.' },
-  { q: 'Le poids d\'un objet, c\'est…', r: 'la force d\'attraction exercée par la Terre sur lui', f: ['sa masse', 'son volume'], e: 'Le <strong>poids</strong> est une force (en N) ; la masse est une quantité de matière (en kg).' },
+  { q: 'Que désigne le poids d\'un objet ?', r: 'la force d\'attraction exercée par la Terre sur lui', f: ['sa masse', 'son volume'], e: 'Le <strong>poids</strong> est une force (en N) ; la masse est une quantité de matière (en kg).' },
   { q: 'La relation entre le poids et la masse est…', r: 'P = m × g', f: ['P = m + g', 'm = P × g'], e: 'Le poids est égal à la masse multipliée par g, qui vaut environ 9,8 newtons par kilogramme sur Terre : on écrit <strong>P = m × g</strong>.' },
   { q: 'Sur la Lune, la masse d\'un astronaute…', r: 'est la même que sur Terre', f: ['est plus faible', 'est nulle'], e: 'La <strong>masse ne change pas</strong> ; c\'est le poids qui est environ 6 fois plus faible.' },
   { q: 'Une action à distance, sans contact, c\'est par exemple…', r: 'l\'attraction d\'un aimant sur un clou', f: ['un pied qui pousse un ballon', 'une main qui tire une corde'], e: 'L\'aimant agit <strong>sans contact</strong>, comme la gravitation.' },
-  { q: 'La gravitation universelle, c\'est…', r: 'l\'attraction entre tous les objets qui ont une masse', f: ['une force qui n\'existe que sur Terre', 'la force du vent'], e: 'Tous les corps s\'<strong>attirent</strong> : c\'est elle qui fait tourner la Lune autour de la Terre et la Terre autour du Soleil (Newton).', n: 1 },
+  { q: 'Que désigne la gravitation universelle ?', r: 'l\'attraction entre tous les objets qui ont une masse', f: ['une force qui n\'existe que sur Terre', 'la force du vent'], e: 'Tous les corps s\'<strong>attirent</strong> : c\'est elle qui fait tourner la Lune autour de la Terre et la Terre autour du Soleil (Newton).', n: 1 },
   { q: 'La gravitation entre deux objets est plus forte quand…', r: 'ils sont plus massifs et plus proches', f: ['ils sont plus légers', 'ils sont plus éloignés'], e: 'Elle augmente avec les <strong>masses</strong> et diminue quand la <strong>distance</strong> augmente.', n: 1 },
   { q: 'Une force se représente par…', r: 'une flèche (point d\'application, direction, sens, valeur)', f: ['un cercle', 'un carré'], e: 'Une flèche montre où la force s\'applique, dans quelle direction et quel sens, et sa longueur indique sa <strong>valeur</strong>.', n: 1 },
 ];
 GEN.forces = genMixte(B_FORCES, 'Forces, poids et masse', fabPoids, 0.45);
 
 const B_ENERGIE43 = [
-  { q: 'L\'énergie d\'un objet en mouvement s\'appelle…', r: 'l\'énergie cinétique', f: ['l\'énergie potentielle', 'l\'énergie chimique'], e: 'L\'énergie <strong>cinétique</strong> est liée à la vitesse : elle est égale à la moitié de la masse multipliée par le carré de la vitesse.' },
-  { q: 'L\'énergie d\'un objet en hauteur s\'appelle…', r: 'l\'énergie potentielle de position', f: ['l\'énergie cinétique', 'l\'énergie thermique'], e: 'Plus il est <strong>haut</strong>, plus il a d\'énergie potentielle ; en tombant, elle se transforme en énergie cinétique.' },
+  { q: 'Comment nommer l\'énergie d\'un objet en mouvement ?', r: 'l\'énergie cinétique', f: ['l\'énergie potentielle', 'l\'énergie chimique'], e: 'L\'énergie <strong>cinétique</strong> est liée à la vitesse : elle est égale à la moitié de la masse multipliée par le carré de la vitesse.' },
+  { q: 'Comment nommer l\'énergie d\'un objet en hauteur ?', r: 'l\'énergie potentielle de position', f: ['l\'énergie cinétique', 'l\'énergie thermique'], e: 'Plus il est <strong>haut</strong>, plus il a d\'énergie potentielle ; en tombant, elle se transforme en énergie cinétique.' },
   { q: 'L\'énergie se mesure en…', r: 'joules (J)', f: ['watts (W)', 'newtons (N)'], e: 'Unité d\'énergie : le <strong>joule</strong>. Le kilowattheure (kWh) sert pour l\'électricité.' },
   { q: 'La puissance se mesure en…', r: 'watts (W)', f: ['joules (J)', 'volts (V)'], e: 'Unité de puissance : le <strong>watt</strong>.' },
   { q: 'La relation entre énergie et puissance est…', r: 'E = P × t', f: ['E = P + t', 'P = E × t'], e: 'L\'énergie consommée est égale à la puissance multipliée par la durée : on écrit <strong>E = P × t</strong>. Plus un appareil est puissant et longtemps allumé, plus il consomme.', n: 1 },
@@ -2320,10 +2320,10 @@ const B_TECTO = [
   { q: 'La plupart des séismes et des volcans se trouvent…', r: 'aux limites des plaques', f: ['au milieu des plaques', 'au hasard partout'], e: 'C\'est là que les plaques s\'écartent, se rapprochent ou coulissent : <strong>séismes</strong> et <strong>volcans</strong> y sont concentrés.' },
   { q: 'Un volcan à coulées de lave fluide (comme le piton de la Fournaise) a des éruptions…', r: 'effusives', f: ['explosives'], e: 'Lave fluide qui coule : éruption <strong>effusive</strong>.' },
   { q: 'Un volcan dont la lave est épaisse et visqueuse a souvent des éruptions…', r: 'explosives', f: ['effusives'], e: 'La lave visqueuse bloque les gaz qui finissent par exploser : éruption <strong>explosive</strong> (nuées ardentes), très dangereuse.' },
-  { q: 'L\'endroit en profondeur où un séisme commence s\'appelle…', r: 'le foyer', f: ['l\'épicentre', 'le cratère'], e: 'Le <strong>foyer</strong> est en profondeur ; l\'<strong>épicentre</strong> est le point de la surface juste au-dessus.' },
+  { q: 'Comment nommer l\'endroit en profondeur où un séisme commence ?', r: 'le foyer', f: ['l\'épicentre', 'le cratère'], e: 'Le <strong>foyer</strong> est en profondeur ; l\'<strong>épicentre</strong> est le point de la surface juste au-dessus.' },
   { q: 'L\'appareil qui enregistre les secousses d\'un séisme est…', r: 'un sismographe', f: ['un baromètre', 'un thermomètre'], e: 'Le <strong>sismographe</strong> trace les ondes sismiques (le sismogramme).' },
   { q: 'Au milieu de l\'océan Atlantique, les plaques…', r: 's\'écartent, et une nouvelle croûte océanique se forme', f: ['se rapprochent', 'ne bougent pas'], e: 'Au niveau de la <strong>dorsale</strong>, le magma monte et fabrique de la nouvelle lithosphère : l\'Atlantique s\'élargit de quelques cm par an.', n: 1 },
-  { q: 'Quand une plaque océanique plonge sous une autre, c\'est…', r: 'la subduction', f: ['la dorsale', 'l\'érosion'], e: 'La <strong>subduction</strong> provoque des séismes profonds et des volcans explosifs (ex. : Japon, Andes).', n: 1 },
+  { q: 'Comment nommer le fait qu\'une plaque océanique plonge sous une autre ?', r: 'la subduction', f: ['la dorsale', 'l\'érosion'], e: 'La <strong>subduction</strong> provoque des séismes profonds et des volcans explosifs (ex. : Japon, Andes).', n: 1 },
   { q: 'On ne peut pas prévoir précisément un séisme, mais on peut…', r: 'construire des bâtiments parasismiques', f: ['l\'empêcher', 'le faire arriver ailleurs'], e: 'La <strong>prévention</strong> : constructions parasismiques, plans d\'évacuation, exercices.', n: 1 },
   { q: 'Les Alpes et l\'Himalaya se sont formées…', r: 'par la collision de deux plaques', f: ['par une seule éruption', 'par l\'érosion'], e: 'Deux plaques continentales se rapprochent et se <strong>plissent</strong> : les montagnes s\'élèvent.', n: 1 },
 ];
@@ -2331,7 +2331,7 @@ GEN.tecto = genBanque(B_TECTO, 'Tectonique, volcans et séismes');
 
 const B_REPRO43 = [
   { q: 'La reproduction sexuée fait intervenir…', r: 'deux cellules reproductrices, de deux parents', f: ['un seul parent qui se coupe en deux', 'aucune cellule'], e: '<strong>Reproduction sexuée</strong> : un gamète mâle et un gamète femelle s\'unissent lors de la fécondation.' },
-  { q: 'Le fraisier qui produit des stolons, ou la bouture d\'une plante, c\'est…', r: 'une reproduction asexuée', f: ['une reproduction sexuée', 'une fécondation'], e: 'Un seul parent, sans gamètes : <strong>reproduction asexuée</strong>. Les descendants sont identiques au parent.' },
+  { q: 'Le fraisier qui produit des stolons, la bouture d\'une plante : comment nommer ce mode de reproduction ?', r: 'une reproduction asexuée', f: ['une reproduction sexuée', 'une fécondation'], e: 'Un seul parent, sans gamètes : <strong>reproduction asexuée</strong>. Les descendants sont identiques au parent.' },
   { q: 'Les gamètes de l\'homme sont produits par…', r: 'les testicules', f: ['les ovaires', 'l\'utérus'], e: 'Les <strong>testicules</strong> produisent les spermatozoïdes, à partir de la puberté et toute la vie.' },
   { q: 'Les gamètes de la femme sont produits par…', r: 'les ovaires', f: ['les testicules', 'l\'utérus'], e: 'Les <strong>ovaires</strong> libèrent en général un ovule par cycle, de la puberté à la ménopause.' },
   { q: 'Les hormones sont…', r: 'des messagers chimiques transportés par le sang', f: ['des cellules nerveuses', 'des microbes'], e: 'Une <strong>hormone</strong> est fabriquée par une glande et agit à distance sur des organes cibles.' },
@@ -2351,7 +2351,7 @@ const B_NERFS = [
   { q: 'Quel est le trajet d\'un message nerveux lors d\'un mouvement volontaire ?', r: 'organe des sens → nerf → cerveau → nerf → muscle', f: ['muscle → cerveau → organe des sens', 'cerveau → œil → muscle'], e: 'Le cerveau reçoit l\'information, l\'<strong>interprète</strong> et commande la réponse.' },
   { q: 'Manquer de sommeil…', r: 'diminue la concentration et la mémoire', f: ['améliore les réflexes', 'n\'a aucun effet'], e: 'Le sommeil permet au cerveau de <strong>récupérer</strong> et de mémoriser ce qu\'on a appris.' },
   { q: 'L\'alcool, le tabac et les drogues…', r: 'perturbent le fonctionnement des neurones et peuvent créer une dépendance', f: ['améliorent le fonctionnement du cerveau', 'n\'agissent que sur l\'estomac'], e: 'Ces substances agissent sur les <strong>synapses</strong> (les zones de communication entre neurones) et peuvent rendre <strong>dépendant</strong>.', n: 1 },
-  { q: 'La zone où deux neurones se transmettent un message s\'appelle…', r: 'la synapse', f: ['l\'alvéole', 'le noyau'], e: 'À la <strong>synapse</strong>, le message passe grâce à des substances chimiques, les neurotransmetteurs.', n: 1 },
+  { q: 'Comment nommer la zone où deux neurones se transmettent un message ?', r: 'la synapse', f: ['l\'alvéole', 'le noyau'], e: 'À la <strong>synapse</strong>, le message passe grâce à des substances chimiques, les neurotransmetteurs.', n: 1 },
   { q: 'Conduire après avoir bu de l\'alcool est dangereux parce que…', r: 'le temps de réaction augmente', f: ['la vue devient meilleure', 'les réflexes sont plus rapides'], e: 'L\'alcool <strong>ralentit</strong> la transmission des messages nerveux : on réagit trop tard.', n: 1 },
   { q: 'Écouter de la musique trop fort au casque peut abîmer…', r: 'les cellules de l\'oreille interne, qui ne repoussent pas', f: ['le cerveau directement', 'les dents'], e: 'Les cellules sensorielles de l\'<strong>oreille interne</strong> détruites ne se régénèrent pas : la perte d\'audition est définitive.', n: 1 },
   { q: 'Le réflexe qui fait retirer la main d\'une plaque brûlante passe par…', r: 'la moelle épinière, avant même que le cerveau en soit informé', f: ['l\'estomac', 'les poumons'], e: 'Un <strong>réflexe</strong> est automatique et très rapide : la moelle épinière commande directement le muscle.', n: 1 },
@@ -2390,7 +2390,7 @@ GEN.evolution = genBanque(B_EVOLUTION, 'L\'évolution et la sélection naturelle
 
 const B_IMMUNO = [
   { q: 'La peau et les muqueuses sont…', r: 'des barrières naturelles contre les microbes', f: ['des cellules du sang', 'des antibiotiques'], e: 'La première défense : la <strong>peau</strong>, les muqueuses, les larmes, le mucus.' },
-  { q: 'La phagocytose, c\'est…', r: 'des globules blancs qui avalent et digèrent les microbes', f: ['la multiplication des microbes', 'un médicament'], e: 'Les <strong>phagocytes</strong> englobent les microbes : c\'est une réaction rapide et non spécifique.' },
+  { q: 'Que désigne la phagocytose ?', r: 'des globules blancs qui avalent et digèrent les microbes', f: ['la multiplication des microbes', 'un médicament'], e: 'Les <strong>phagocytes</strong> englobent les microbes : c\'est une réaction rapide et non spécifique.' },
   { q: 'Les anticorps sont produits par…', r: 'des lymphocytes', f: ['les globules rouges', 'les neurones'], e: 'Les <strong>lymphocytes B</strong> produisent des anticorps, spécifiques d\'un microbe.' },
   { q: 'Un vaccin contient…', r: 'un microbe rendu inoffensif, ou un morceau de microbe', f: ['un antibiotique', 'un microbe dangereux non modifié'], e: 'Le vaccin « entraîne » le système immunitaire, qui garde une <strong>mémoire</strong> : en cas de vraie infection, il réagit vite.' },
   { q: 'Les antibiotiques agissent…', r: 'sur les bactéries, mais pas sur les virus', f: ['sur les virus', 'sur tous les microbes'], e: 'Un antibiotique est <strong>inutile contre un virus</strong> (grippe, rhume) : « les antibiotiques, c\'est pas automatique ».' },
@@ -2408,7 +2408,7 @@ const B_ENJEUX = [
   { q: 'Une ressource non renouvelable est…', r: 'une ressource dont le stock s\'épuise (pétrole, minerais)', f: ['une ressource qui se renouvelle vite', 'le vent'], e: 'Pétrole, gaz, charbon, minerais : leurs stocks sont <strong>limités</strong>.' },
   { q: 'La biodiversité diminue surtout à cause…', r: 'de la destruction des milieux, de la pollution et du changement climatique', f: ['des parcs nationaux', 'du recyclage'], e: 'Les principales menaces : <strong>destruction des habitats</strong>, surexploitation, pollution, espèces invasives, climat.' },
   { q: 'Le développement durable cherche à…', r: 'répondre aux besoins d\'aujourd\'hui sans compromettre ceux des générations futures', f: ['produire le plus possible tout de suite', 'arrêter toute activité humaine'], e: 'Trois piliers : <strong>environnement</strong>, <strong>économie</strong>, <strong>social</strong>.', n: 1 },
-  { q: 'L\'empreinte carbone, c\'est…', r: 'la quantité de gaz à effet de serre émise par une activité ou une personne', f: ['la trace laissée par une chaussure', 'la quantité de charbon dans le sol'], e: 'On la mesure en tonnes d\'<strong>équivalent CO₂</strong> : transports, alimentation, logement, achats.', n: 1 },
+  { q: 'Que désigne l\'empreinte carbone ?', r: 'la quantité de gaz à effet de serre émise par une activité ou une personne', f: ['la trace laissée par une chaussure', 'la quantité de charbon dans le sol'], e: 'On la mesure en tonnes d\'<strong>équivalent CO₂</strong> : transports, alimentation, logement, achats.', n: 1 },
   { q: 'L\'acidification des océans est due…', r: 'au CO₂ de l\'air qui se dissout dans l\'eau de mer', f: ['au sel', 'aux poissons'], e: 'Plus il y a de CO₂ dans l\'air, plus il s\'en dissout dans l\'eau, et plus le pH baisse : les coraux et les coquillages en souffrent.', n: 1 },
   { q: 'Lequel réduit le plus son empreinte carbone ?', r: 'prendre le train plutôt que l\'avion', f: ['prendre l\'avion pour un court trajet', 'laisser le chauffage à fond fenêtres ouvertes'], e: 'Le <strong>train</strong> émet bien moins de CO₂ par voyageur que l\'avion ou la voiture.', n: 1 },
   { q: 'Les énergies renouvelables sont par exemple…', r: 'le solaire, l\'éolien, l\'hydraulique', f: ['le pétrole, le charbon', 'le gaz naturel'], e: 'Elles se renouvellent à notre échelle de temps et émettent <strong>peu de CO₂</strong>.' },
@@ -2421,9 +2421,9 @@ GEN.enjeux = genBanque(B_ENJEUX, 'Les enjeux planétaires');
    4e – 3e : TECHNOLOGIE
    ============================================================ */
 const B_CONNECTE = [
-  { q: 'Un objet connecté, c\'est…', r: 'un objet qui échange des informations par un réseau', f: ['un objet branché sur une prise', 'un objet en métal'], e: 'Montre, thermostat, enceinte, ampoule… un <strong>objet connecté</strong> communique avec d\'autres appareils, souvent par Internet.' },
+  { q: 'Que désigne un objet connecté ?', r: 'un objet qui échange des informations par un réseau', f: ['un objet branché sur une prise', 'un objet en métal'], e: 'Montre, thermostat, enceinte, ampoule… un <strong>objet connecté</strong> communique avec d\'autres appareils, souvent par Internet.' },
   { q: 'Le Bluetooth sert surtout à communiquer…', r: 'sans fil, sur une courte distance', f: ['par câble, à l\'autre bout du monde', 'par la lumière visible'], e: 'Le <strong>Bluetooth</strong> relie des appareils proches (écouteurs, montre) par ondes radio.' },
-  { q: 'Un protocole de communication, c\'est…', r: 'un ensemble de règles pour que les appareils se comprennent', f: ['un câble', 'un mot de passe'], e: 'Comme une langue commune : Wi-Fi, Bluetooth, HTTP sont des <strong>protocoles</strong>.' },
+  { q: 'Que désigne un protocole de communication ?', r: 'un ensemble de règles pour que les appareils se comprennent', f: ['un câble', 'un mot de passe'], e: 'Comme une langue commune : Wi-Fi, Bluetooth, HTTP sont des <strong>protocoles</strong>.' },
   { q: 'Un thermostat connecté mesure la température grâce à…', r: 'un capteur', f: ['un actionneur', 'un écran'], e: 'Le <strong>capteur</strong> de température acquiert l\'information, envoyée ensuite au téléphone ou à la chaudière.' },
   { q: 'Les informations numériques circulent sous forme de…', r: 'signaux codés en binaire', f: ['lettres manuscrites', 'sons audibles'], e: 'Elles sont codées en <strong>0 et 1</strong>, puis transmises par des signaux électriques, lumineux (fibre optique) ou radio.', n: 1 },
   { q: 'La fibre optique transporte l\'information grâce à…', r: 'la lumière', f: ['le son', 'l\'eau'], e: 'Des impulsions de <strong>lumière</strong> voyagent dans un fil de verre très fin : c\'est très rapide.', n: 1 },
@@ -2441,7 +2441,7 @@ const B_SIMU = [
   { q: 'Les prévisions météo reposent sur…', r: 'des simulations numériques de l\'atmosphère', f: ['le hasard', 'un seul thermomètre'], e: 'Des supercalculateurs simulent l\'évolution de l\'<strong>atmosphère</strong> à partir de millions de mesures.' },
   { q: 'Quel est un avantage de la simulation sur les essais réels ?', r: 'tester de nombreuses versions sans détruire de prototype', f: ['elle est toujours parfaitement exacte', 'elle n\'utilise pas d\'ordinateur'], e: 'On peut changer un paramètre (matériau, épaisseur) et <strong>comparer</strong> rapidement.', n: 1 },
   { q: 'Les résultats d\'une simulation doivent être…', r: 'vérifiés par des essais réels', f: ['acceptés sans vérification', 'effacés'], e: 'Un modèle peut se tromper : on <strong>valide</strong> avec des mesures sur un prototype.', n: 1 },
-  { q: 'Dans une simulation, un paramètre que l\'on fait varier s\'appelle…', r: 'une variable d\'entrée', f: ['un résultat', 'un périphérique'], e: 'On change une <strong>entrée</strong> (vitesse, masse, matériau) et on observe l\'effet sur la <strong>sortie</strong>.', n: 1 },
+  { q: 'Dans une simulation, comment nommer un paramètre que l\'on fait varier ?', r: 'une variable d\'entrée', f: ['un résultat', 'un périphérique'], e: 'On change une <strong>entrée</strong> (vitesse, masse, matériau) et on observe l\'effet sur la <strong>sortie</strong>.', n: 1 },
   { q: 'Les « crash-tests » de voitures sont souvent d\'abord…', r: 'simulés sur ordinateur', f: ['faits avec des passagers', 'interdits'], e: 'On simule des milliers de chocs avant quelques crash-tests réels, plus coûteux.', n: 1 },
   { q: 'La modélisation 3D d\'une pièce permet de…', r: 'la visualiser et la tester avant de la fabriquer', f: ['la manger', 'la rendre invisible'], e: 'Avec le modèle 3D, on vérifie les dimensions, l\'assemblage, et on peut la <strong>simuler</strong>.' },
   { q: 'Simuler le mouvement d\'un robot permet de vérifier…', r: 'que le programme fait ce qui est prévu', f: ['la couleur de ses roues', 'son prix de vente'], e: 'On teste le <strong>programme</strong> dans un simulateur avant de le téléverser sur le vrai robot.', n: 1 },
@@ -2450,11 +2450,11 @@ GEN.simu = genBanque(B_SIMU, 'La simulation numérique');
 
 const B_CARTE = [
   { q: 'Une carte programmable (Micro:bit, Arduino) contient…', r: 'un microcontrôleur qui exécute le programme', f: ['un moteur à essence', 'une batterie de voiture'], e: 'Le <strong>microcontrôleur</strong> est un petit ordinateur sur une puce : il lit les capteurs et commande les actionneurs.' },
-  { q: 'Un événement, en programmation, c\'est…', r: 'une action qui déclenche une partie du programme (bouton appuyé)', f: ['une erreur', 'une variable'], e: '« Quand le bouton A est pressé » est un <strong>événement</strong>.' },
+  { q: 'Que désigne un événement, en programmation ?', r: 'une action qui déclenche une partie du programme (bouton appuyé)', f: ['une erreur', 'une variable'], e: '« Quand le bouton A est pressé » est un <strong>événement</strong>.' },
   { q: 'Sur la carte Micro:bit, l\'accéléromètre est…', r: 'un capteur qui détecte les mouvements', f: ['un actionneur', 'une mémoire'], e: 'L\'<strong>accéléromètre</strong> détecte quand on secoue ou incline la carte.' },
   { q: 'Pour compter le nombre d\'appuis sur un bouton, on utilise…', r: 'une variable', f: ['une boucle infinie seulement', 'un capteur de lumière'], e: 'Une <strong>variable</strong> « compteur » augmente de 1 à chaque appui.' },
   { q: 'Le programme principal d\'une carte tourne souvent dans…', r: 'une boucle « répéter indéfiniment »', f: ['une seule instruction', 'une condition sans boucle'], e: 'La carte <strong>surveille en permanence</strong> ses capteurs.', n: 1 },
-  { q: 'Téléverser un programme, c\'est…', r: 'l\'envoyer de l\'ordinateur vers la carte', f: ['l\'effacer', 'l\'imprimer'], e: 'On écrit le programme sur l\'ordinateur puis on le <strong>téléverse</strong> sur la carte.', n: 1 },
+  { q: 'Que veut dire téléverser un programme ?', r: 'l\'envoyer de l\'ordinateur vers la carte', f: ['l\'effacer', 'l\'imprimer'], e: 'On écrit le programme sur l\'ordinateur puis on le <strong>téléverse</strong> sur la carte.', n: 1 },
   { q: 'Un buzzer ou une LED sur une carte sont…', r: 'des actionneurs', f: ['des capteurs', 'des variables'], e: 'Ils <strong>agissent</strong> : son, lumière.', n: 1 },
 ];
 GEN.carte = genMixte(B_CARTE, 'Variables, événements et capteurs', fabAlgo65, 0.35);
@@ -2464,9 +2464,9 @@ const B_PROJET = [
   { q: 'Le cycle de vie d\'un objet va…', r: 'de l\'extraction des matières premières jusqu\'à son recyclage', f: ['seulement de l\'achat à la poubelle', 'seulement de la fabrication'], e: 'Extraction, fabrication, transport, utilisation, <strong>fin de vie</strong> : chaque étape a un impact.' },
   { q: 'L\'écoconception consiste à…', r: 'concevoir un objet en limitant son impact sur l\'environnement', f: ['le peindre en vert', 'le rendre jetable'], e: 'Moins de matière, matériaux recyclables, réparable, économe en énergie : c\'est l\'<strong>écoconception</strong>.' },
   { q: 'Dans un projet, les tâches et les délais se planifient avec…', r: 'un planning (diagramme de Gantt)', f: ['un thermomètre', 'une boussole'], e: 'Le <strong>diagramme de Gantt</strong> montre qui fait quoi, et quand.', n: 1 },
-  { q: 'Valider un prototype, c\'est…', r: 'vérifier qu\'il respecte toutes les exigences du cahier des charges', f: ['le jeter', 'le peindre'], e: 'On mesure, on teste, on compare aux <strong>critères</strong> du cahier des charges.', n: 1 },
+  { q: 'Que veut dire valider un prototype ?', r: 'vérifier qu\'il respecte toutes les exigences du cahier des charges', f: ['le jeter', 'le peindre'], e: 'On mesure, on teste, on compare aux <strong>critères</strong> du cahier des charges.', n: 1 },
   { q: 'Un objet réparable et dont on trouve les pièces détachées…', r: 'dure plus longtemps et produit moins de déchets', f: ['pollue davantage', 'coûte toujours plus cher à l\'usage'], e: 'Allonger la <strong>durée de vie</strong> est l\'un des meilleurs moyens de réduire l\'impact d\'un objet.', n: 1 },
-  { q: 'L\'obsolescence programmée, c\'est…', r: 'réduire volontairement la durée de vie d\'un produit', f: ['un programme informatique', 'une méthode de recyclage'], e: 'Pratique interdite en France depuis 2015 : un produit conçu pour tomber en panne trop tôt.', n: 1 },
+  { q: 'Que désigne l\'obsolescence programmée ?', r: 'réduire volontairement la durée de vie d\'un produit', f: ['un programme informatique', 'une méthode de recyclage'], e: 'Pratique interdite en France depuis 2015 : un produit conçu pour tomber en panne trop tôt.', n: 1 },
   { q: 'Pour comparer deux solutions techniques, on peut utiliser…', r: 'un tableau de critères (coût, masse, impact…)', f: ['le hasard', 'seulement la couleur'], e: 'On note chaque solution selon les <strong>critères</strong> du cahier des charges et on choisit la meilleure.', n: 1 },
   { q: 'Un projet pluridisciplinaire fait travailler ensemble…', r: 'plusieurs disciplines (technologie, sciences, mathématiques…)', f: ['une seule personne', 'seulement des ordinateurs'], e: 'Comme dans les métiers réels, il faut <strong>croiser</strong> les compétences.' },
   { q: 'Quelle énergie bas-carbone peut alimenter un prototype autonome ?', r: 'un petit panneau solaire', f: ['un groupe électrogène au fioul', 'des piles jetables changées chaque jour'], e: 'Le <strong>panneau solaire</strong> fournit une énergie renouvelable sur place.' },
@@ -2475,11 +2475,11 @@ GEN.projet = genBanque(B_PROJET, 'Projet et développement durable');
 
 const B_CYBER = [
   { q: 'Une adresse IP sert à…', r: 'identifier un appareil sur un réseau', f: ['protéger un mot de passe', 'mesurer le débit'], e: 'Comme une adresse postale : elle permet aux données d\'<strong>arriver au bon appareil</strong>.' },
-  { q: 'Le routage, c\'est…', r: 'choisir le chemin des paquets de données entre les réseaux', f: ['effacer les données', 'chiffrer un message'], e: 'Les <strong>routeurs</strong> font passer chaque paquet de réseau en réseau jusqu\'à sa destination.' },
+  { q: 'Que désigne le routage ?', r: 'choisir le chemin des paquets de données entre les réseaux', f: ['effacer les données', 'chiffrer un message'], e: 'Les <strong>routeurs</strong> font passer chaque paquet de réseau en réseau jusqu\'à sa destination.' },
   { q: 'Un bon mot de passe est…', r: 'long, avec des lettres, des chiffres et des symboles, différent pour chaque site', f: ['son prénom', '123456', 'le même partout'], e: 'Long et unique : il est beaucoup plus difficile à deviner. Un gestionnaire de mots de passe aide à les retenir.' },
-  { q: 'Le « hameçonnage » (phishing), c\'est…', r: 'un faux message qui cherche à voler des identifiants', f: ['un jeu vidéo de pêche', 'une mise à jour officielle'], e: 'On ne clique pas sur un lien suspect et on ne donne <strong>jamais</strong> son mot de passe par message.' },
+  { q: 'Que désigne le « hameçonnage » (phishing) ?', r: 'un faux message qui cherche à voler des identifiants', f: ['un jeu vidéo de pêche', 'une mise à jour officielle'], e: 'On ne clique pas sur un lien suspect et on ne donne <strong>jamais</strong> son mot de passe par message.' },
   { q: 'Le chiffrement des données sert à…', r: 'les rendre illisibles pour ceux qui n\'ont pas la clé', f: ['les compter', 'les rendre plus lourdes'], e: 'Le <strong>https</strong> chiffre les échanges entre le navigateur et le site.' },
-  { q: 'La double authentification, c\'est…', r: 'demander un code en plus du mot de passe', f: ['avoir deux comptes', 'écrire deux fois son mot de passe'], e: 'Même si le mot de passe est volé, il faut le <strong>second code</strong> (SMS, application).', n: 1 },
+  { q: 'Que désigne la double authentification ?', r: 'demander un code en plus du mot de passe', f: ['avoir deux comptes', 'écrire deux fois son mot de passe'], e: 'Même si le mot de passe est volé, il faut le <strong>second code</strong> (SMS, application).', n: 1 },
   { q: 'Le serveur DNS sert à…', r: 'traduire un nom de site en adresse IP', f: ['stocker les photos', 'bloquer les virus'], e: 'Le <strong>DNS</strong> est l\'annuaire d\'Internet : il trouve l\'adresse IP qui correspond à « exemple.fr ».', n: 1 },
   { q: 'Le RGPD est…', r: 'une loi européenne qui protège les données personnelles', f: ['un virus', 'un réseau Wi-Fi'], e: 'Le <strong>RGPD</strong> donne des droits sur ses données (accès, effacement) et oblige les entreprises à les protéger.', n: 1 },
   { q: 'Faire des mises à jour régulières permet…', r: 'de corriger des failles de sécurité', f: ['de rendre l\'appareil plus lent volontairement', 'rien du tout'], e: 'Les <strong>mises à jour</strong> bouchent les failles que les pirates pourraient utiliser.', n: 1 },
@@ -2512,10 +2512,10 @@ const QUIZ = {
     { q: 'La surface d\'un liquide au repos est…', r: 'plane et horizontale', f: ['bosselée', 'verticale'], e: 'Au repos, la surface d\'un liquide est <strong>plane et horizontale</strong>.' },
     { q: 'La glace, c\'est de l\'eau à l\'état…', r: 'solide', f: ['liquide', 'gazeux'], e: 'La glace est de l\'eau <strong>solide</strong>.' },
     { q: 'La vapeur d\'eau, c\'est de l\'eau à l\'état…', r: 'gazeux', f: ['solide', 'liquide'], e: 'La vapeur d\'eau est de l\'eau à l\'état de <strong>gaz</strong> : elle est invisible.' },
-    { q: 'Le passage de l\'état solide à l\'état liquide s\'appelle…', r: 'la fusion', f: ['la solidification', 'la condensation'], e: 'La glace fond : c\'est la <strong>fusion</strong>.' },
-    { q: 'Le passage de l\'état liquide à l\'état solide s\'appelle…', r: 'la solidification', f: ['la fusion', 'la vaporisation'], e: 'L\'eau gèle : c\'est la <strong>solidification</strong>.' },
-    { q: 'Le passage de l\'état liquide à l\'état gazeux s\'appelle…', r: 'la vaporisation', f: ['la condensation', 'la fusion'], e: 'L\'eau s\'évapore ou bout : c\'est la <strong>vaporisation</strong>.' },
-    { q: 'Le passage de l\'état gazeux à l\'état liquide s\'appelle…', r: 'la condensation', f: ['la vaporisation', 'la solidification'], e: 'La buée sur une vitre froide : c\'est la <strong>condensation</strong>.' },
+    { q: 'Comment nommer le passage de l\'état solide à l\'état liquide ?', r: 'la fusion', f: ['la solidification', 'la condensation'], e: 'La glace fond : c\'est la <strong>fusion</strong>.' },
+    { q: 'Comment nommer le passage de l\'état liquide à l\'état solide ?', r: 'la solidification', f: ['la fusion', 'la vaporisation'], e: 'L\'eau gèle : c\'est la <strong>solidification</strong>.' },
+    { q: 'Comment nommer le passage de l\'état liquide à l\'état gazeux ?', r: 'la vaporisation', f: ['la condensation', 'la fusion'], e: 'L\'eau s\'évapore ou bout : c\'est la <strong>vaporisation</strong>.' },
+    { q: 'Comment nommer le passage de l\'état gazeux à l\'état liquide ?', r: 'la condensation', f: ['la vaporisation', 'la solidification'], e: 'La buée sur une vitre froide : c\'est la <strong>condensation</strong>.' },
     { q: 'La glace fond (et l\'eau gèle) à…', r: 0, u: '°C', e: 'La température de fusion de la glace est <strong>0 °C</strong>.', v: 'La glace fond, et l\'eau gèle, à combien de degrés ?' },
     { q: 'L\'eau bout à…', r: 100, u: '°C', e: 'L\'eau bout à <strong>100 °C</strong>.', v: 'L\'eau bout à combien de degrés ?' },
     { q: 'On mesure la température avec…', r: 'un thermomètre', f: ['une balance', 'un chronomètre'], e: 'Le <strong>thermomètre</strong> mesure la température en degrés Celsius (°C).' },
@@ -2523,7 +2523,7 @@ const QUIZ = {
     { q: 'L\'air est…', r: 'de la matière invisible', f: ['du vide', 'un liquide'], e: 'L\'air est de la <strong>matière</strong> : il occupe de la place et il pèse.' },
     { q: 'L\'air pèse-t-il quelque chose ?', r: 'Oui, un peu', f: ['Non, rien du tout'], e: 'Oui : un litre d\'air pèse un peu plus d\'<strong>un gramme</strong>.' },
     { q: 'On peut serrer l\'air dans une seringue bouchée : l\'air est…', r: 'compressible', f: ['incompressible', 'solide'], e: 'L\'air est <strong>compressible</strong> : on peut le comprimer.' },
-    { q: 'Le vent, c\'est…', r: 'de l\'air en mouvement', f: ['de la vapeur', 'du bruit'], e: 'Le vent est de l\'<strong>air qui se déplace</strong>.' },
+    { q: 'Que désigne le vent ?', r: 'de l\'air en mouvement', f: ['de la vapeur', 'du bruit'], e: 'Le vent est de l\'<strong>air qui se déplace</strong>.' },
     { q: 'Pour une même distance, le plus rapide est celui qui met…', r: 'le moins de temps', f: ['le plus de temps'], e: 'Même distance : le plus rapide met <strong>le moins de temps</strong>.' },
     { q: 'Une éolienne utilise l\'énergie…', r: 'du vent', f: ['du soleil', 'du pétrole'], e: 'L\'éolienne transforme l\'énergie du <strong>vent</strong> en électricité.' },
     { q: 'Un moulin à eau utilise l\'énergie…', r: 'de l\'eau qui coule', f: ['du vent', 'du charbon'], e: 'La roue tourne grâce à l\'<strong>eau qui coule</strong>.' },
@@ -2538,7 +2538,7 @@ const QUIZ = {
     { q: 'Un animal qui mange de tout est…', r: 'omnivore', f: ['herbivore', 'carnivore'], e: '<strong>Omnivore</strong> : végétaux et animaux.' },
     { q: 'Une chaîne alimentaire commence toujours par…', r: 'un végétal', f: ['un carnivore', 'un omnivore'], e: 'Au début de toute chaîne : un <strong>végétal</strong>.' },
     { q: 'Dans une chaîne alimentaire, la flèche veut dire…', r: '« est mangé par »', f: ['« mange »', '« ressemble à »'], e: 'Dans la chaîne « herbe, lapin », l\'herbe <strong>est mangée par</strong> le lapin.' },
-    { q: 'Le changement complet de forme d\'un animal en grandissant s\'appelle…', r: 'la métamorphose', f: ['la germination', 'la digestion'], e: 'La chenille devient un papillon, le têtard devient une grenouille : c\'est la <strong>métamorphose</strong>.' },
+    { q: 'Comment nommer le changement complet de forme d\'un animal en grandissant ?', r: 'la métamorphose', f: ['la germination', 'la digestion'], e: 'La chenille devient un papillon, le têtard devient une grenouille : c\'est la <strong>métamorphose</strong>.' },
     { q: 'La chenille, avant de devenir papillon, s\'enferme dans…', r: 'une chrysalide', f: ['une coquille', 'un terrier'], e: 'L\'œuf donne une chenille ; la chenille s\'enferme dans une <strong>chrysalide</strong>, d\'où sort le papillon.' },
     { q: 'Un animal qui pond des œufs est…', r: 'ovipare', f: ['vivipare'], e: '<strong>Ovipare</strong> : il pond des œufs.' },
     { q: 'Un animal dont le petit se développe dans le ventre de sa mère est…', r: 'vivipare', f: ['ovipare'], e: '<strong>Vivipare</strong> : le petit naît vivant.' },
@@ -2552,7 +2552,7 @@ const QUIZ = {
   'ce-technique': [
     { q: 'Ce à quoi sert un objet, c\'est sa…', r: 'fonction d\'usage', f: ['couleur', 'forme'], e: 'La <strong>fonction d\'usage</strong> : « à quoi sert l\'objet ? ».' },
     { q: 'Un objet fabriqué par l\'être humain pour répondre à un besoin est…', r: 'un objet technique', f: ['un être vivant', 'un objet naturel'], e: 'C\'est un <strong>objet technique</strong> : un vélo, une lampe, des ciseaux.' },
-    { q: 'Dans un circuit, ce qui fournit l\'électricité, c\'est…', r: 'la pile', f: ['l\'ampoule', 'l\'interrupteur'], e: 'La <strong>pile</strong> est la source d\'électricité.' },
+    { q: 'Dans un circuit, comment nommer ce qui fournit l\'électricité ?', r: 'la pile', f: ['l\'ampoule', 'l\'interrupteur'], e: 'La <strong>pile</strong> est la source d\'électricité.' },
     { q: 'L\'ampoule brille si le circuit est…', r: 'fermé', f: ['ouvert'], e: 'Circuit <strong>fermé</strong> : le courant fait tout le tour.' },
     { q: 'Un interrupteur ouvert…', r: 'coupe le circuit', f: ['allume l\'ampoule', 'recharge la pile'], e: 'Quand l\'interrupteur est ouvert, le circuit est <strong>ouvert</strong> lui aussi : l\'ampoule s\'éteint.' },
     { q: 'Un matériau qui laisse passer le courant est…', r: 'un conducteur', f: ['un isolant'], e: 'Les <strong>métaux</strong> sont des conducteurs.' },
@@ -2595,11 +2595,11 @@ Object.assign(QUIZ, {
     { q: 'Un mélange où l\'on ne distingue qu\'une seule chose est…', r: 'homogène', f: ['hétérogène'], e: 'Eau sucrée : mélange <strong>homogène</strong>.' },
     { q: 'Un mélange où l\'on distingue plusieurs constituants est…', r: 'hétérogène', f: ['homogène'], e: 'Eau et sable : mélange <strong>hétérogène</strong>.' },
     { q: 'Le sel « disparaît » dans l\'eau : il…', r: 'se dissout', f: ['fond', 's\'évapore'], e: 'Il se <strong>dissout</strong>, il est toujours là.' },
-    { q: 'Séparer avec un filtre, c\'est…', r: 'la filtration', f: ['la décantation', 'la dissolution'], e: 'La <strong>filtration</strong> retient les particules solides.' },
-    { q: 'Laisser les particules tomber au fond, c\'est…', r: 'la décantation', f: ['la filtration', 'l\'évaporation'], e: 'La <strong>décantation</strong>.' },
+    { q: 'Comment nommer le fait de séparer avec un filtre ?', r: 'la filtration', f: ['la décantation', 'la dissolution'], e: 'La <strong>filtration</strong> retient les particules solides.' },
+    { q: 'Comment nommer le fait de laisser les particules tomber au fond ?', r: 'la décantation', f: ['la filtration', 'l\'évaporation'], e: 'La <strong>décantation</strong>.' },
     { q: 'Le soleil, le vent, l\'eau sont des énergies…', r: 'renouvelables', f: ['non renouvelables'], e: 'Elles ne s\'épuisent pas : <strong>renouvelables</strong>.' },
     { q: 'Le pétrole, le charbon, le gaz sont des énergies…', r: 'non renouvelables (fossiles)', f: ['renouvelables'], e: 'Leurs réserves <strong>s\'épuisent</strong>.' },
-    { q: 'La ligne suivie par un objet en mouvement s\'appelle…', r: 'la trajectoire', f: ['la vitesse', 'la chronophotographie'], e: 'La <strong>trajectoire</strong> : rectiligne, circulaire ou curviligne.' },
+    { q: 'Comment nommer la ligne suivie par un objet en mouvement ?', r: 'la trajectoire', f: ['la vitesse', 'la chronophotographie'], e: 'La <strong>trajectoire</strong> : rectiligne, circulaire ou curviligne.' },
     { q: 'Une trajectoire en ligne droite est…', r: 'rectiligne', f: ['circulaire', 'curviligne'], e: 'Ligne droite : <strong>rectiligne</strong>.' },
     { q: 'Un mouvement à vitesse constante est…', r: 'uniforme', f: ['accéléré', 'ralenti'], e: 'Vitesse constante : mouvement <strong>uniforme</strong>.' },
     { q: 'Dans une chaîne d\'énergie, l\'ampoule d\'une lampe de poche est…', r: 'le convertisseur', f: ['la source', 'l\'énergie utile'], e: 'La pile est la source, l\'ampoule est le <strong>convertisseur</strong> : elle transforme l\'énergie électrique en lumière.' },
@@ -2614,7 +2614,7 @@ Object.assign(QUIZ, {
     { q: 'Les animaux à plumes sont…', r: 'les oiseaux', f: ['les mammifères', 'les insectes'], e: 'Seuls les <strong>oiseaux</strong> ont des plumes.' },
     { q: 'Combien de pattes a un insecte ?', r: 6, e: 'Un insecte a <strong>6 pattes</strong>.' },
     { q: 'Un animal avec une colonne vertébrale est…', r: 'un vertébré', f: ['un invertébré'], e: 'Squelette intérieur : <strong>vertébré</strong>.' },
-    { q: 'Le tuyau entre la bouche et l\'estomac s\'appelle…', r: 'l\'œsophage', f: ['la trachée', 'l\'intestin'], e: 'L\'<strong>œsophage</strong>.' },
+    { q: 'Comment nommer le tuyau entre la bouche et l\'estomac ?', r: 'l\'œsophage', f: ['la trachée', 'l\'intestin'], e: 'L\'<strong>œsophage</strong>.' },
     { q: 'Les nutriments passent dans le sang au niveau de…', r: 'l\'intestin grêle', f: ['l\'estomac', 'la bouche'], e: 'Dans l\'<strong>intestin grêle</strong>.' },
     { q: 'Les êtres vivants qui recyclent la matière morte sont…', r: 'les décomposeurs', f: ['les prédateurs', 'les pollinisateurs'], e: 'Les <strong>décomposeurs</strong> : vers de terre, champignons, bactéries.' },
     { q: 'Les épluchures se transforment en…', r: 'compost', f: ['plastique', 'verre'], e: 'Le <strong>compost</strong> nourrit les plantes.' },
@@ -2622,12 +2622,12 @@ Object.assign(QUIZ, {
     { q: 'On rejette en expirant…', r: 'du dioxyde de carbone', f: ['du dioxygène pur', 'des nutriments'], e: 'Le <strong>dioxyde de carbone</strong>, déchet des organes.' },
     { q: 'Le cœur est…', r: 'un muscle qui pompe le sang', f: ['un os', 'un poumon'], e: 'Le <strong>cœur</strong> est un muscle.' },
     { q: 'Les vaisseaux qui partent du cœur sont…', r: 'les artères', f: ['les veines'], e: '<strong>Artères</strong> : du cœur vers les organes.' },
-    { q: 'La période où le corps devient capable de se reproduire s\'appelle…', r: 'la puberté', f: ['la fécondation', 'la naissance'], e: 'La <strong>puberté</strong>.' },
-    { q: 'La rencontre de l\'ovule et du spermatozoïde s\'appelle…', r: 'la fécondation', f: ['la grossesse', 'la puberté'], e: 'La <strong>fécondation</strong>.' },
+    { q: 'Comment nommer la période où le corps devient capable de se reproduire ?', r: 'la puberté', f: ['la fécondation', 'la naissance'], e: 'La <strong>puberté</strong>.' },
+    { q: 'Comment nommer la rencontre de l\'ovule et du spermatozoïde ?', r: 'la fécondation', f: ['la grossesse', 'la puberté'], e: 'La <strong>fécondation</strong>.' },
     { q: 'La grossesse humaine dure environ…', r: 9, u: 'mois', e: 'Environ <strong>9 mois</strong>.', v: 'La grossesse humaine dure environ combien de mois ?' },
     { q: 'Le bébé reçoit nourriture et dioxygène par…', r: 'le placenta et le cordon ombilical', f: ['la bouche', 'les poumons'], e: 'Par le <strong>placenta</strong> et le <strong>cordon ombilical</strong>.' },
-    { q: 'La diversité de tous les êtres vivants s\'appelle…', r: 'la biodiversité', f: ['l\'évolution', 'la classification'], e: 'La <strong>biodiversité</strong>.' },
-    { q: 'La transformation des espèces au cours du temps s\'appelle…', r: 'l\'évolution', f: ['la métamorphose', 'la digestion'], e: 'L\'<strong>évolution</strong>, révélée par les fossiles.' },
+    { q: 'Comment nommer la diversité de tous les êtres vivants ?', r: 'la biodiversité', f: ['l\'évolution', 'la classification'], e: 'La <strong>biodiversité</strong>.' },
+    { q: 'Comment nommer la transformation des espèces au cours du temps ?', r: 'l\'évolution', f: ['la métamorphose', 'la digestion'], e: 'L\'<strong>évolution</strong>, révélée par les fossiles.' },
   ],
   'cm-technique': [
     { q: 'Ce à quoi sert un objet, c\'est sa fonction…', r: 'd\'usage', f: ['d\'estime', 'technique'], e: 'Fonction d\'<strong>usage</strong>.' },
@@ -2635,18 +2635,18 @@ Object.assign(QUIZ, {
     { q: 'Le rôle d\'une pièce dans un objet, c\'est sa fonction…', r: 'technique', f: ['d\'usage', 'd\'estime'], e: 'Fonction <strong>technique</strong>.' },
     { q: 'Une suite d\'instructions pour réaliser une tâche est…', r: 'un algorithme', f: ['un réseau', 'un serveur'], e: 'Un <strong>algorithme</strong>.' },
     { q: 'Pour répéter des instructions, on utilise…', r: 'une boucle', f: ['un bug', 'un routeur'], e: 'Une <strong>boucle</strong> « répéter ».' },
-    { q: 'Une erreur dans un programme s\'appelle…', r: 'un bug', f: ['une boucle', 'un lutin'], e: 'Un <strong>bug</strong>.' },
+    { q: 'Comment nommer une erreur dans un programme ?', r: 'un bug', f: ['une boucle', 'un lutin'], e: 'Un <strong>bug</strong>.' },
     { q: 'La Terre tourne sur elle-même en…', r: 24, u: 'h', e: 'En <strong>24 heures</strong> : c\'est la rotation.', v: 'La Terre tourne sur elle-même en combien d\'heures ?' },
-    { q: 'Le mouvement de la Terre autour du Soleil s\'appelle…', r: 'la révolution', f: ['la rotation'], e: 'La <strong>révolution</strong> : un an.' },
+    { q: 'Comment nommer le mouvement de la Terre autour du Soleil ?', r: 'la révolution', f: ['la rotation'], e: 'La <strong>révolution</strong> : un an.' },
     { q: 'Les saisons existent parce que…', r: 'l\'axe de la Terre est incliné', f: ['la Terre s\'éloigne du Soleil en hiver'], e: 'L\'axe de la Terre est <strong>incliné</strong>.' },
-    { q: 'Un tremblement de terre s\'appelle…', r: 'un séisme', f: ['une éruption', 'un tsunami'], e: 'Un <strong>séisme</strong>.' },
+    { q: 'Comment nommer un tremblement de terre ?', r: 'un séisme', f: ['une éruption', 'un tsunami'], e: 'Un <strong>séisme</strong>.' },
     { q: 'La roche fondue qui sort d\'un volcan est…', r: 'la lave', f: ['le magma refroidi', 'le sable'], e: 'La <strong>lave</strong>.' },
-    { q: 'Transformer un déchet en matière première, c\'est…', r: 'recycler', f: ['jeter', 'brûler'], e: '<strong>Recycler</strong>.' },
+    { q: 'Quel verbe désigne le fait de transformer un déchet en matière première ?', r: 'recycler', f: ['jeter', 'brûler'], e: '<strong>Recycler</strong>.' },
     { q: 'Le verre se recycle…', r: 'à l\'infini', f: ['une seule fois', 'jamais'], e: 'Le verre se recycle <strong>à l\'infini</strong>.' },
     { q: 'Des ordinateurs reliés entre eux forment…', r: 'un réseau', f: ['un algorithme'], e: 'Un <strong>réseau</strong>.' },
     { q: 'L\'appareil qui oriente les informations entre réseaux est…', r: 'un routeur', f: ['un serveur', 'une imprimante'], e: 'Un <strong>routeur</strong>.' },
     { q: 'L\'ordinateur qui fournit des sites ou des fichiers aux autres est…', r: 'un serveur', f: ['un routeur', 'un clavier'], e: 'Un <strong>serveur</strong>.' },
-    { q: 'Le temps qu\'il fait un jour donné, c\'est…', r: 'la météo', f: ['le climat'], e: 'La <strong>météo</strong> ; le climat est une moyenne sur une trentaine d\'années.' },
+    { q: 'Comment nommer le temps qu\'il fait un jour donné ?', r: 'la météo', f: ['le climat'], e: 'La <strong>météo</strong> ; le climat est une moyenne sur une trentaine d\'années.' },
     { q: 'Le principal gaz rejeté par les voitures qui réchauffe le climat est…', r: 'le dioxyde de carbone', f: ['le dioxygène', 'la vapeur d\'eau'], e: 'Le <strong>dioxyde de carbone</strong> (CO₂).' },
     { q: 'Inondations, séismes, tempêtes sont des…', r: 'risques naturels', f: ['ressources naturelles'], e: 'Des <strong>risques naturels</strong>.' },
   ],
@@ -2686,10 +2686,10 @@ Object.assign(QUIZ, {
     { q: 'Quel est le grossissement d\'un microscope avec un oculaire ×10 et un objectif ×40 ?', r: 400, e: 'Le grossissement est le produit des deux : 10 fois 40 font <strong>400</strong>.' },
     { q: 'Pour classer en groupes emboîtés, on utilise…', r: 'les attributs partagés', f: ['le milieu de vie', 'le régime alimentaire'], e: 'Les <strong>attributs</strong> partagés.' },
     { q: 'Le groupe des mammifères est inclus dans celui…', r: 'des vertébrés', f: ['des oiseaux', 'des insectes'], e: 'Des <strong>vertébrés</strong>.' },
-    { q: 'La transformation d\'un aliment par des micro-organismes s\'appelle…', r: 'la fermentation', f: ['la photosynthèse', 'la digestion'], e: 'La <strong>fermentation</strong>.' },
+    { q: 'Comment nommer la transformation d\'un aliment par des micro-organismes ?', r: 'la fermentation', f: ['la photosynthèse', 'la digestion'], e: 'La <strong>fermentation</strong>.' },
     { q: 'Le pain gonfle grâce à…', r: 'la levure', f: ['des bactéries du yaourt', 'du sel'], e: 'La <strong>levure</strong>, un champignon microscopique.' },
     { q: 'Le climat se calcule sur une durée d\'au moins…', r: 30, u: 'ans', e: 'Au moins <strong>30 ans</strong>.', v: 'Le climat se calcule sur une durée d\'au moins combien d\'années ?' },
-    { q: 'Un phénomène naturel possible (crue, tempête) s\'appelle…', r: 'un aléa', f: ['un risque', 'un climat'], e: 'Un <strong>aléa</strong> ; il devient un risque quand il menace des personnes.' },
+    { q: 'Comment nommer un phénomène naturel possible (crue, tempête) ?', r: 'un aléa', f: ['un risque', 'un climat'], e: 'Un <strong>aléa</strong> ; il devient un risque quand il menace des personnes.' },
     { q: 'Pendant un effort, la fréquence cardiaque…', r: 'augmente', f: ['diminue', 'ne change pas'], e: 'Elle <strong>augmente</strong>.' },
     { q: 'Les muscles consomment…', r: 'du dioxygène et des nutriments', f: ['du dioxyde de carbone', 'de l\'azote'], e: '<strong>Dioxygène</strong> et <strong>nutriments</strong>.' },
     { q: 'Le dioxygène passe dans le sang au niveau des…', r: 'alvéoles pulmonaires', f: ['bronches', 'artères'], e: 'Les <strong>alvéoles</strong>.' },
@@ -2767,18 +2767,18 @@ Object.assign(QUIZ, {
     { q: 'Les anticorps sont produits par…', r: 'les lymphocytes B', f: ['les globules rouges', 'les neurones'], e: 'Les <strong>lymphocytes B</strong>.' },
     { q: 'Les antibiotiques agissent sur…', r: 'les bactéries', f: ['les virus', 'tous les microbes'], e: 'Sur les <strong>bactéries</strong>, pas sur les virus.' },
     { q: 'Un vaccin donne au corps…', r: 'une mémoire immunitaire', f: ['un antibiotique', 'une maladie grave'], e: 'Une <strong>mémoire immunitaire</strong>.' },
-    { q: 'Répondre aux besoins d\'aujourd\'hui sans compromettre ceux des générations futures, c\'est…', r: 'le développement durable', f: ['la transition énergétique', 'la biodiversité'], e: 'Le <strong>développement durable</strong>.' },
+    { q: 'Comment nommer le fait de répondre aux besoins d\'aujourd\'hui sans compromettre ceux des générations futures ?', r: 'le développement durable', f: ['la transition énergétique', 'la biodiversité'], e: 'Le <strong>développement durable</strong>.' },
   ],
   '43-technique': [
     { q: 'Un objet qui échange des informations par un réseau est…', r: 'un objet connecté', f: ['un objet technique simple', 'un actionneur'], e: 'Un <strong>objet connecté</strong>.' },
     { q: 'Un ensemble de règles de communication entre appareils est…', r: 'un protocole', f: ['un algorithme', 'un capteur'], e: 'Un <strong>protocole</strong> (Wi-Fi, Bluetooth, HTTP).' },
     { q: 'La fibre optique transporte l\'information grâce à…', r: 'la lumière', f: ['le son', 'l\'électricité'], e: 'La <strong>lumière</strong>.' },
-    { q: 'Prévoir le comportement d\'un objet sur ordinateur avant de le fabriquer, c\'est…', r: 'la simulation numérique', f: ['le prototypage', 'le recyclage'], e: 'La <strong>simulation</strong>.' },
+    { q: 'Comment nommer le fait de prévoir le comportement d\'un objet sur ordinateur avant de le fabriquer ?', r: 'la simulation numérique', f: ['le prototypage', 'le recyclage'], e: 'La <strong>simulation</strong>.' },
     { q: 'Le petit ordinateur d\'une carte programmable est…', r: 'le microcontrôleur', f: ['le capteur', 'l\'actionneur'], e: 'Le <strong>microcontrôleur</strong>.' },
     { q: '« Quand le bouton A est pressé » est…', r: 'un événement', f: ['une variable', 'une boucle'], e: 'Un <strong>événement</strong>.' },
-    { q: 'Envoyer le programme de l\'ordinateur vers la carte, c\'est…', r: 'téléverser', f: ['télécharger un film', 'imprimer'], e: '<strong>Téléverser</strong>.' },
+    { q: 'Quel verbe désigne le fait d\'envoyer le programme de l\'ordinateur vers la carte ?', r: 'téléverser', f: ['télécharger un film', 'imprimer'], e: '<strong>Téléverser</strong>.' },
     { q: 'Quels sont les trois piliers du développement durable ?', r: 'environnemental, économique, social', f: ['rapide, cher, lourd', 'solide, liquide, gaz'], e: '<strong>Environnemental, économique, social</strong>.' },
-    { q: 'Concevoir un objet en limitant son impact sur l\'environnement, c\'est…', r: 'l\'écoconception', f: ['l\'obsolescence programmée', 'la simulation'], e: 'L\'<strong>écoconception</strong>.' },
+    { q: 'Comment nommer le fait de concevoir un objet en limitant son impact sur l\'environnement ?', r: 'l\'écoconception', f: ['l\'obsolescence programmée', 'la simulation'], e: 'L\'<strong>écoconception</strong>.' },
     { q: 'Le diagramme qui planifie les tâches d\'un projet est…', r: 'le diagramme de Gantt', f: ['l\'organigramme', 'le schéma électrique'], e: 'Le <strong>diagramme de Gantt</strong>.' },
     { q: 'Ce qui identifie un appareil sur un réseau est…', r: 'son adresse IP', f: ['son mot de passe', 'sa couleur'], e: 'Son <strong>adresse IP</strong>.' },
     { q: 'Une adresse IPv4 est formée de combien de nombres ?', r: 4, e: '<strong>4 nombres</strong> de 0 à 255.' },
@@ -3275,15 +3275,15 @@ const SCENES_CE = {
   /* ---------- Les changements d'état de l'eau ---------- */
   'Quand la glace devient de l\'eau liquide, on dit qu\'elle…': [['cuisine', [e('glacon', 50, 2.6)]], ['cuisine', [e('flaque', 50, 1.4)]]],
   'Quand l\'eau liquide devient de la glace, on dit qu\'elle…': [['cuisine', [e('verreEau', 50, 2.6)]], ['neige', [e('glacon', 50, 2.6)]]],
-  'Le passage de la glace à l\'eau liquide s\'appelle…': [['neige', [e('glacon', 50, 2.6)]], ['jardin', [e('flaque', 50, 1.4), e('soleil', 80, 1, {}, 40)]]],
-  'Le passage de l\'eau liquide à la glace s\'appelle…': [['jardin', [e('flaque', 50, 1.4)]], ['neige', [e('lacGele', 50, 1.2)]]],
+  'Comment nommer le passage de la glace à l\'eau liquide ?': [['neige', [e('glacon', 50, 2.6)]], ['jardin', [e('flaque', 50, 1.4), e('soleil', 80, 1, {}, 40)]]],
+  'Comment nommer le passage de l\'eau liquide à la glace ?': [['jardin', [e('flaque', 50, 1.4)]], ['neige', [e('lacGele', 50, 1.2)]]],
   'Un glaçon posé sur la table de la classe…': ['classe', [e('pupitre', 50, 2.2), e('glacon', 50, 1.4, {}, 150), e('maitresse', 20, 1.2)]],
   'En hiver, l\'eau d\'une flaque peut geler. Il fait alors…': ['neige', [e('lacGele', 50, 1.2), e('bonhommeNeige', 80, 1.4)]],
   'La glace fond à partir de quelle température ?': ['neige', [e('glacon', 40, 2.4), e('soleil', 80, 1, {}, 40)]],
   'L\'eau <strong>bout</strong> à quelle température ?': ['cuisine', [e('casserole', 50, 3), e('vapeur', 50, 1.8, {}, 120)]],
-  'Le passage de l\'eau liquide à la vapeur d\'eau s\'appelle…': ['cuisine', [e('casserole', 50, 3), e('vapeur', 50, 1.8, {}, 120)]],
-  'Le passage de la vapeur d\'eau à l\'eau liquide s\'appelle…': ['maison', [e('fenetre', 50, 2.2), e('gouttes', 50, 1.6, {}, 110)]],
-  'La <strong>buée</strong> sur une vitre froide, c\'est…': ['maison', [e('fenetre', 50, 2.2), e('gouttes', 46, 1.6, {}, 110)]],
+  'Comment nommer le passage de l\'eau liquide à la vapeur d\'eau ?': ['cuisine', [e('casserole', 50, 3), e('vapeur', 50, 1.8, {}, 120)]],
+  'Comment nommer le passage de la vapeur d\'eau à l\'eau liquide ?': ['maison', [e('fenetre', 50, 2.2), e('gouttes', 50, 1.6, {}, 110)]],
+  'Que désigne la <strong>buée</strong> sur une vitre froide ?': ['maison', [e('fenetre', 50, 2.2), e('gouttes', 46, 1.6, {}, 110)]],
   'Le linge mouillé sèche sur le fil parce que l\'eau…': ['jardin', [e('filLinge', 45, 2), e('soleil', 85, 1, {}, 36)]],
   'La vapeur d\'eau est…': ['cuisine', [e('casserole', 50, 3), e('vapeur', 50, 1.8, {}, 120)]],
   'Quand l\'eau gèle, son volume…': [['cuisine', [e('bouteille', 50, 3.2)]], ['neige', [e('bouteille', 50, 3.2, {}, null), e('eclairs', 62, 1, {}, 110)]]],
@@ -3291,7 +3291,7 @@ const SCENES_CE = {
   /* ---------- L'air ---------- */
   'L\'air est-il de la matière ?': ['parc', [e('arbre', 30, 1.6), e('nuage', 70, 1.4, {}, 70), e('mouvement', 60, 1, {}, 120)]],
   'Une bouteille « vide », bouchée…': ['cuisine', [e('bouteille', 50, 3.4)]],
-  'Le <strong>vent</strong>, c\'est…': ['parc', [e('arbre', 35, 1.8), e('mouvement', 75, 1.6, {}, 110), e('feuilles', 80, 1.6, {}, 140)]],
+  'Que désigne le <strong>vent</strong> ?': ['parc', [e('arbre', 35, 1.8), e('mouvement', 75, 1.6, {}, 110), e('feuilles', 80, 1.6, {}, 140)]],
   'Comment montrer que l\'air existe ?': ['mer', [e('bouteille', 50, 3, {}, 200), e('bulles', 54, 1.6, {}, 120)]],
   'Dans l\'eau, les bulles d\'air…': ['mer', [e('poisson', 40, 2, {}, 170), e('bulles', 60, 1.8, {}, 140)]],
   'Quand on gonfle un ballon, on…': ['parc', [e('lina', 40, 1.5), e('ballonFete', 58, 1.6, {}, 140)]],
@@ -3337,7 +3337,7 @@ const SCENES_CE = {
   'Les <strong>dents de lait</strong>…': ['maison', [e('dent', 50, 3)]],
   'On perd ses premières dents de lait vers…': ['maison', [e('lina', 50, 1.6, { visage: 'rit' }), e('dent', 75, 1.4, {}, 110)]],
   'Il faut se brosser les dents…': ['maison', [e('brosseDents', 50, 2.2, {}, 150), e('dent', 80, 1.6, {}, 170)]],
-  'Une <strong>alimentation équilibrée</strong>, c\'est…': ['cuisine', [e('table', 50, 2.6), e('pomme', 30, 1.4, {}, 150), e('pain', 48, 1.4, {}, 150), e('fromage', 62, 1.4, {}, 150), e('carotte', 76, 1.4, {}, 150)]],
+  'Que désigne une <strong>alimentation équilibrée</strong> ?': ['cuisine', [e('table', 50, 2.6), e('pomme', 30, 1.4, {}, 150), e('pain', 48, 1.4, {}, 150), e('fromage', 62, 1.4, {}, 150), e('carotte', 76, 1.4, {}, 150)]],
   'Quelle est la seule boisson indispensable ?': ['cuisine', [e('verreEau', 50, 3)]],
   'Les fruits et les légumes, on en mange…': ['marche', [e('panier', 50, 2.4), e('pomme', 40, 1.4, {}, 150), e('carotte', 58, 1.4, {}, 150)]],
   'Les bonbons et les gâteaux…': ['cuisine', [e('table', 50, 2.4), e('bonbons', 40, 1.6, {}, 150), e('gateau', 64, 1.4, {}, 150)]],
@@ -3353,7 +3353,7 @@ const SCENES_CE = {
   /* ---------- Le cycle de vie ---------- */
   'La <strong>chenille</strong> devient…': ['jardin', [e('feuilleChene', 40, 2.4), e('chenille', 62, 1.8)]],
   'Le <strong>têtard</strong> devient…': ['lac', [e('tetard', 40, 2.4, {}, 200), e('tetard', 70, 2, {}, 214)]],
-  'Le changement complet de forme pendant la croissance s\'appelle…': [['jardin', [e('chenille', 50, 2)]], ['jardin', [e('papillon', 50, 2.2, {}, 140)]]],
+  'Comment nommer le changement complet de forme pendant la croissance ?': [['jardin', [e('chenille', 50, 2)]], ['jardin', [e('papillon', 50, 2.2, {}, 140)]]],
   'Dans l\'ordre, le papillon passe par…': ['jardin', [e('papillon', 50, 2.6, {}, 140), e('fleurs', 20, 2)]],
   'Un chaton…': ['maison', [e('chat', 30, 2.6), e('chat', 70, 1.4, { c: '#f5cba7' })]],
   'Lequel grandit <strong>sans métamorphose</strong> ?': ['jardin', [e('chien', 22, 1.8, { c: '#c8874b' }), e('papillon', 52, 1.6, {}, 130), e('grenouille', 82, 1.6)]],
@@ -3362,7 +3362,7 @@ const SCENES_CE = {
   'Les graines d\'une plante se trouvent…': ['cuisine', [e('pommeCoupee', 50, 3)]],
   'Après la floraison, la fleur devient…': ['jardin', [e('pommier', 50, 1.6)]],
   'Quelles sont, dans l\'ordre, les étapes de la vie d\'une plante à fleurs ?': [['jardin', [e('graine', 50, 1.8)]], ['jardin', [e('pousse', 50, 1.8)]], ['jardin', [e('pommier', 50, 1.4)]]],
-  'Quand une graine germe, ce qui sort en premier, c\'est…': ['jardin', [e('graine', 50, 2.6)]],
+  'Quand une graine germe, quelle partie sort en premier ?': ['jardin', [e('graine', 50, 2.6)]],
   'Un animal qui naît d\'un œuf pondu est dit…': ['ferme', [e('oeufs', 40, 2.4), e('poussin', 68, 2)]],
   'Un animal dont le petit se développe dans le ventre de sa mère est dit…': ['ferme', [e('vache', 40, 1.8), e('mouton', 75, 1.4)]],
   'Qui transporte le <strong>pollen</strong> de fleur en fleur ?': ['jardin', [e('fleurs', 30, 2.4), e('fleur', 70, 2.4, { c: '#f1c40f' })]],
@@ -3460,10 +3460,10 @@ const SCENES_QUIZ_CE = {
   'La surface d\'un liquide au repos est…': ['cuisine', [e('verreEau', 50, 4)]],
   'La glace, c\'est de l\'eau à l\'état…': ['neige', [e('glacon', 50, 3)]],
   'La vapeur d\'eau, c\'est de l\'eau à l\'état…': ['cuisine', [e('casserole', 50, 3), e('vapeur', 50, 1.8, {}, 120)]],
-  'Le passage de l\'état solide à l\'état liquide s\'appelle…': [['neige', [e('glacon', 50, 2.6)]], ['jardin', [e('flaque', 50, 1.4)]]],
-  'Le passage de l\'état liquide à l\'état solide s\'appelle…': [['jardin', [e('flaque', 50, 1.4)]], ['neige', [e('lacGele', 50, 1.2)]]],
-  'Le passage de l\'état liquide à l\'état gazeux s\'appelle…': [['cuisine', [e('verreEau', 50, 2.6)]], ['cuisine', [e('vapeur', 50, 2.2, {}, 150)]]],
-  'Le passage de l\'état gazeux à l\'état liquide s\'appelle…': ['maison', [e('fenetre', 50, 2.2), e('gouttes', 50, 1.6, {}, 110)]],
+  'Comment nommer le passage de l\'état solide à l\'état liquide ?': [['neige', [e('glacon', 50, 2.6)]], ['jardin', [e('flaque', 50, 1.4)]]],
+  'Comment nommer le passage de l\'état liquide à l\'état solide ?': [['jardin', [e('flaque', 50, 1.4)]], ['neige', [e('lacGele', 50, 1.2)]]],
+  'Comment nommer le passage de l\'état liquide à l\'état gazeux ?': [['cuisine', [e('verreEau', 50, 2.6)]], ['cuisine', [e('vapeur', 50, 2.2, {}, 150)]]],
+  'Comment nommer le passage de l\'état gazeux à l\'état liquide ?': ['maison', [e('fenetre', 50, 2.2), e('gouttes', 50, 1.6, {}, 110)]],
   'La glace fond (et l\'eau gèle) à…': ['neige', [e('glacon', 40, 2.4), e('thermo', 75, 1.8, {}, 200)]],
   'L\'eau bout à…': ['cuisine', [e('casserole', 45, 3), e('vapeur', 45, 1.8, {}, 120), e('thermo', 85, 1.6, {}, 200)]],
   'On mesure la température avec…': ['maison', [e('leo', 50, 1.6)]],
@@ -3471,7 +3471,7 @@ const SCENES_QUIZ_CE = {
   'L\'air est…': ['parc', [e('arbre', 30, 1.6), e('mouvement', 70, 1.4, {}, 120)]],
   'L\'air pèse-t-il quelque chose ?': ['maison', [e('balance', 50, 2.6), e('ballonFete', 50, 1.4, {}, 210)]],
   'On peut serrer l\'air dans une seringue bouchée : l\'air est…': ['classe', [e('seringue', 50, 2.6, {}, 150)]],
-  'Le vent, c\'est…': ['mer', [e('voilier', 50, 2, {}, 140), e('mouvement', 26, 1.2, {}, 90)]],
+  'Que désigne le vent ?': ['mer', [e('voilier', 50, 2, {}, 140), e('mouvement', 26, 1.2, {}, 90)]],
   'Pour une même distance, le plus rapide est celui qui met…': ['parc', [e('leo', 35, 1.3, { bras: 'deux' }), e('lina', 70, 1.3, { bras: 'deux' }), e('chrono', 88, 1.4, {}, 70)]],
   'Une éolienne utilise l\'énergie…': ['ferme', [e('eolienne', 50, 1.6)]],
   'Un moulin à eau utilise l\'énergie…': ['jardin', [e('moulinEau', 45, 1.8)]],
@@ -3484,7 +3484,7 @@ const SCENES_QUIZ_CE = {
   'Un animal qui mange de tout est…': ['foret', [e('ours', 50, 1.8)]],
   'Une chaîne alimentaire commence toujours par…': ['jardin', [e('salade', 25, 2), e('escargot', 55, 1.8), e('herisson', 82, 1.6)]],
   'Dans une chaîne alimentaire, la flèche veut dire…': [['jardin', [e('salade', 50, 2.4)]], ['jardin', [e('lapin', 50, 2.4)]], ['foret', [e('renard', 50, 2)]]],
-  'Le changement complet de forme d\'un animal en grandissant s\'appelle…': [['lac', [e('tetard', 50, 2.6, {}, 210)]], ['lac', [e('grenouille', 50, 2.4)]]],
+  'Comment nommer le changement complet de forme d\'un animal en grandissant ?': [['lac', [e('tetard', 50, 2.6, {}, 210)]], ['lac', [e('grenouille', 50, 2.4)]]],
   'La chenille, avant de devenir papillon, s\'enferme dans…': [['jardin', [e('chenille', 50, 2)]], ['jardin', [e('bulle', 50, 1.4, { t: '?' }, 120)]], ['jardin', [e('papillon', 50, 2.2, {}, 140)]]],
   'Un animal qui pond des œufs est…': ['ferme', [e('poule', 40, 2.4), e('oeufs', 70, 2)]],
   'Un animal dont le petit se développe dans le ventre de sa mère est…': ['ferme', [e('vache', 40, 1.8), e('mouton', 75, 1.4)]],
@@ -3496,7 +3496,7 @@ const SCENES_QUIZ_CE = {
   'Les dents qui tombent vers 6 ans s\'appellent…': ['maison', [e('lina', 50, 1.6, { visage: 'rit' }), e('dent', 75, 1.4, {}, 110)]],
   'Ce à quoi sert un objet, c\'est sa…': ['classe', [e('ciseaux', 30, 2.4, {}, 170), e('parapluie', 70, 1.8)]],
   'Un objet fabriqué par l\'être humain pour répondre à un besoin est…': ['parc', [e('velo', 50, 2.2)]],
-  'Dans un circuit, ce qui fournit l\'électricité, c\'est…': ['classe', [e('pile', 35, 2.4), e('ampoule', 70, 2.4, { n: true })]],
+  'Dans un circuit, comment nommer ce qui fournit l\'électricité ?': ['classe', [e('pile', 35, 2.4), e('ampoule', 70, 2.4, { n: true })]],
   'L\'ampoule brille si le circuit est…': ['classe', [e('ampoule', 50, 3, { n: true })]],
   'Un interrupteur ouvert…': ['classe', [e('ampoule', 50, 3)]],
   'Un matériau qui laisse passer le courant est…': ['classe', [e('pile', 35, 2.4), e('ampoule', 70, 2.4, { n: true })]],
@@ -3548,7 +3548,7 @@ plusCE(B_ETATS, [
   ["Près de la flamme, la <strong>cire</strong> d'une bougie allumée…", "fond et coule", ["devient plus dure", "se transforme en sable"], "La chaleur de la flamme fait <strong>fondre</strong> la cire : elle devient liquide. En refroidissant, les coulures redeviennent solides.", ['maison', [e('table', 50, 2.4), e('bougie', 50, 2, {}, 131)]], { n: 1 }],
   ["On verse la même quantité d'eau dans un verre haut, puis dans une assiette. La quantité d'eau…", "est la même", ["est plus grande dans le verre", "est plus grande dans l'assiette"], "L'eau change de forme, mais pas de quantité : c'est <strong>la même</strong> eau. Elle paraît plus haute dans le verre parce qu'il est étroit.", ['cuisine', [e('table', 50, 2.6), e('verreEau', 36, 2, {}, 131), e('assiette', 66, 1.8, {}, 131)]], { n: 1 }],
   ["Pour mesurer une quantité de liquide, on utilise…", "un verre doseur gradué", ["une règle", "un thermomètre"], "Le verre doseur a des <strong>graduations</strong> : on lit le niveau du liquide, en litres ou en millilitres.", ['cuisine', [e('table', 50, 2.4), e('verreEau', 50, 2, {}, 131), e('saladier', 72, 1.4, {}, 131)]], { n: 1 }],
-  ["Le <strong>sucre en poudre</strong> se verse comme un liquide. Pourtant, c'est…", "un solide en grains", ["un liquide", "de l'eau"], "Chaque grain de sucre garde sa forme : le sucre en poudre est un <strong>solide</strong> fait de tout petits grains.", ['cuisine', [e('table', 50, 2.4), e('bol', 44, 1.8, {}, 131), e('gateau', 68, 1.4, {}, 131)]], { n: 1 }],
+  ["Le sucre en poudre se verse comme un liquide. Pourtant, dans quel état est-ce qu'il se trouve vraiment ?", "un solide en grains", ["un liquide", "de l'eau"], "Chaque grain de sucre garde sa forme : le sucre en poudre est un <strong>solide</strong> fait de tout petits grains.", ['cuisine', [e('table', 50, 2.4), e('bol', 44, 1.8, {}, 131), e('gateau', 68, 1.4, {}, 131)]], { n: 1 }],
 ]);
 
 /* ---------- Les changements d'état de l'eau ---------- */
@@ -3568,7 +3568,7 @@ plusCE(B_EAU, [
   ["On fait chauffer de la glace dans une casserole. Elle devient d'abord…", "de l'eau liquide", ["de la vapeur", "de la neige"], "La glace <strong>fond</strong> d'abord (elle devient liquide) ; si on chauffe encore, l'eau finit par bouillir et devenir vapeur.", ['cuisine', [e('glacon', 30, 2), e('casserole', 68, 2.4)]], { n: 1 }],
   ["L'eau gèle à quelle température ?", 0, null, "L'eau gèle à <strong>0 °C</strong>, la même température que celle où la glace fond.", ['neige', [e('lacGele', 50, 1.4)]], { n: 1, u: '°C', v: "L'eau gèle à quelle température, en degrés ?" }],
   ["Une bouteille pleine d'eau, oubliée au congélateur, peut éclater, parce que…", "l'eau prend plus de place en gelant", ["la glace est chaude", "le froid fait fondre le plastique"], "En devenant de la glace, l'eau <strong>prend plus de place</strong> : elle pousse sur les parois de la bouteille.", ['cuisine', [e('frigo', 35, 1.8), e('bouteille', 70, 2)]], { n: 1 }],
-  ["Le petit nuage blanc au-dessus d'une casserole d'eau chaude, c'est…", "de toutes petites gouttes d'eau", ["de la fumée de feu", "de la glace"], "La vapeur d'eau est invisible : le nuage blanc, ce sont de <strong>minuscules gouttes</strong> d'eau, formées quand la vapeur se refroidit dans l'air.", ['cuisine', [e('casserole', 50, 3), e('vapeur', 50, 1.8, {}, 120)]], { n: 1 }],
+  ["Que désigne le petit nuage blanc au-dessus d'une casserole d'eau chaude ?", "de toutes petites gouttes d'eau", ["de la fumée de feu", "de la glace"], "La vapeur d'eau est invisible : le nuage blanc, ce sont de <strong>minuscules gouttes</strong> d'eau, formées quand la vapeur se refroidit dans l'air.", ['cuisine', [e('casserole', 50, 3), e('vapeur', 50, 1.8, {}, 120)]], { n: 1 }],
 ]);
 
 /* ---------- L'air ---------- */
@@ -3582,7 +3582,7 @@ plusCE(B_AIR, [
   ["Un oiseau peut planer sans battre des ailes parce que…", "l'air le porte", ["il ne pèse rien", "il n'y a pas d'air en hauteur"], "Les ailes s'appuient sur l'<strong>air</strong>, qui porte l'oiseau, comme l'eau porte un bateau.", ['ciel', [e('oiseau', 40, 2, {}, 90), e('nuage', 75, 1.2, {}, 60)]], { n: 1 }],
   ["Pour se rafraîchir avec un éventail, on…", "fait bouger l'air", ["chauffe l'air", "fait de la lumière"], "L'éventail <strong>fait bouger l'air</strong> : ce petit vent sur la peau rafraîchit.", ['plage', [e('lina', 40, 1.4), e('parasol', 70, 1.6)]]],
   ["Quel est le gaz de l'air que nous respirons qui est indispensable à la vie ?", "l'oxygène", ["la vapeur", "le sable"], "Nous avons besoin de l'<strong>oxygène</strong> (son nom exact est le dioxygène) de l'air pour vivre.", ['parc', [e('leo', 35, 1.4), e('arbre', 72, 1.6)]], { n: 1 }],
-  ["Quand le vent souffle très très fort, c'est…", "une tempête", ["du brouillard", "une canicule"], "Une <strong>tempête</strong> est un vent très violent, qui peut casser des branches.", ['mer', [e('bateau', 50, 1.4), e('nuage', 30, 1.4, {}, 50)]]],
+  ["Comment nommer un vent qui souffle très très fort ?", "une tempête", ["du brouillard", "une canicule"], "Une <strong>tempête</strong> est un vent très violent, qui peut casser des branches.", ['mer', [e('bateau', 50, 1.4), e('nuage', 30, 1.4, {}, 50)]]],
   ["Un voilier n'avance pas quand…", "il n'y a pas de vent", ["il fait soleil", "la mer est bleue"], "C'est le <strong>vent</strong> qui pousse la voile : sans vent, le voilier reste sur place.", ['mer', [e('voilier', 50, 1.8)]]],
   ["On bouche le bout d'une seringue pleine d'air. Peut-on enfoncer le piston jusqu'au bout ?", "Non, l'air enfermé résiste", ["Oui, facilement", "Oui, l'air disparaît"], "L'air se laisse un peu comprimer, mais il prend toujours de la place : il <strong>résiste</strong> et repousse le piston.", ['classe', [e('seringue', 50, 2.4)]], { n: 1 }],
   ["Un sac en plastique gonflé et bien fermé : quand on appuie dessus, il…", "résiste, car il est plein d'air", ["s'écrase tout de suite à plat", "se remplit d'eau"], "Le sac est plein d'<strong>air</strong> : l'air enfermé prend de la place et résiste quand on appuie.", ['maison', [e('leo', 50, 1.4)]]],
@@ -3606,7 +3606,7 @@ plusCE(B_MOUV, [
   ["Pour avancer, une voiture a besoin…", "d'énergie (de l'essence ou de l'électricité)", ["de peinture", "de musique"], "Le moteur a besoin d'<strong>énergie</strong> : de l'essence ou l'électricité d'une batterie.", ['route', [e('voiture', 50, .9)]]],
   ["Notre corps trouve l'énergie pour courir et jouer…", "dans la nourriture", ["dans les vêtements", "dans les chaussures"], "Les aliments donnent à notre corps l'<strong>énergie</strong> dont il a besoin pour bouger, grandir et réfléchir.", ['cuisine', [e('table', 50, 2.4), e('pain', 40, 1.4, {}, 131), e('pomme', 62, 1.4, {}, 131)]]],
   ["Le Soleil nous apporte…", "de la lumière et de la chaleur", ["de la pluie", "du bruit"], "Le Soleil nous envoie de la <strong>lumière</strong> et de la <strong>chaleur</strong> : c'est une source d'énergie.", ['jardin', [e('soleil', 70, 1.4, {}, 50), e('fleur', 30, 2)]]],
-  ["Un mètre, c'est…", "100 centimètres", ["10 centimètres", "1 000 centimètres"], "Un mètre équivaut à <strong>100 centimètres</strong>. Une règle de 20 cm mesure donc un cinquième de mètre.", ['classe', [e('metre', 50, 2)]], { n: 1 }],
+  ["À quoi correspond un mètre ?", "100 centimètres", ["10 centimètres", "1 000 centimètres"], "Un mètre équivaut à <strong>100 centimètres</strong>. Une règle de 20 cm mesure donc un cinquième de mètre.", ['classe', [e('metre', 50, 2)]], { n: 1 }],
   ["Combien de secondes y a-t-il dans une minute ?", 60, null, "Une minute compte <strong>60 secondes</strong>.", ['classe', [e('chrono', 50, 2.4)]], { n: 1, u: 's', v: "Combien de secondes y a-t-il dans une minute ?" }],
   ["Un enfant fait 5 fois le tour d'une cour de 20 m. Quelle distance a-t-il parcourue ?", 100, null, "Cinq tours de 20 mètres font <strong>100 mètres</strong>, puisque 5 fois 20 font 100.", ['parc', [e('garcon', 50, 1.4)]], { n: 1, u: 'm', v: "Un enfant fait 5 fois le tour d'une cour de 20 mètres. Quelle distance a-t-il parcourue, en mètres ?" }],
   ["On tire vers soi la corde attachée à un chariot. Le chariot…", "avance vers nous", ["s'éloigne", "s'envole"], "Quand on <strong>tire</strong>, l'objet vient vers nous ; quand on <strong>pousse</strong>, il s'éloigne.", ['parc', [e('leo', 35, 1.4), e('corde', 60, 1.4)]]],
@@ -3639,7 +3639,7 @@ plusCE(B_VIVANT, [
 plusCE(B_SANTE, [
   ["Après avoir mangé des bonbons, il faut…", "se brosser les dents", ["boire un soda", "aller dormir tout de suite"], "Le sucre reste collé aux dents et nourrit les microbes qui font des caries : on se <strong>brosse les dents</strong>.", ['maison', [e('table', 50, 2.4), e('bonbons', 50, 1.8, {}, 131)]]],
   ["Un brossage de dents doit durer au moins…", "2 minutes", ["5 secondes", "1 heure"], "Il faut au moins <strong>2 minutes</strong> pour bien brosser toutes les dents, dessus, dedans et dehors.", ['maison', [e('brosseDents', 40, 2), e('reveil', 70, 1.6)]], { n: 1 }],
-  ["Une <strong>carie</strong>, c'est…", "un trou dans une dent, causé par le sucre et les microbes", ["une dent qui pousse", "une dent très propre"], "Les microbes de la bouche transforment le sucre en acide, qui creuse la dent : c'est une <strong>carie</strong>.", ['maison', [e('dent', 50, 2.4)]], { n: 1 }],
+  ["Que désigne une <strong>carie</strong> ?", "un trou dans une dent, causé par le sucre et les microbes", ["une dent qui pousse", "une dent très propre"], "Les microbes de la bouche transforment le sucre en acide, qui creuse la dent : c'est une <strong>carie</strong>.", ['maison', [e('dent', 50, 2.4)]], { n: 1 }],
   ["On va chez le dentiste…", "au moins une fois par an", ["jamais", "seulement quand on est adulte"], "Une visite <strong>chaque année</strong> permet de soigner une carie avant qu'elle fasse mal.", ['maison', [e('maman', 35, 1.3), e('dent', 65, 2)]]],
   ["Le <strong>petit-déjeuner</strong>…", "donne de l'énergie pour la matinée", ["ne sert à rien", "fait dormir"], "Le petit-déjeuner donne au corps l'<strong>énergie</strong> pour bien travailler et jouer le matin.", ['cuisine', [e('table', 50, 2.4), e('bol', 40, 1.6, {}, 131), e('pain', 62, 1.4, {}, 131)]]],
   ["Les fruits et les légumes apportent surtout…", "des vitamines", ["du sel", "de la graisse"], "Fruits et légumes apportent des <strong>vitamines</strong>, de l'eau et des fibres.", ['marche', [e('carotte', 30, 1.8), e('salade', 52, 1.6), e('pomme', 74, 1.6)]]],
@@ -3659,11 +3659,11 @@ plusCE(B_SANTE, [
 
 /* ---------- Le cycle de vie ---------- */
 plusCE(B_CYCLE, [
-  ["Le petit de la vache s'appelle…", "le veau", ["le poulain", "l'agneau"], "Le petit de la vache est le <strong>veau</strong>.", ['ferme', [e('vache', 50, 1.8)]]],
-  ["Le petit du cheval s'appelle…", "le poulain", ["le veau", "le chevreau"], "Le petit du cheval (et de la jument) est le <strong>poulain</strong>.", ['ferme', [e('cheval', 50, 1.8)]]],
-  ["Le petit de la poule s'appelle…", "le poussin", ["le caneton", "le chaton"], "Le petit de la poule est le <strong>poussin</strong>.", ['ferme', [e('poule', 50, 2)]]],
-  ["Le petit de la brebis s'appelle…", "l'agneau", ["le poulain", "le porcelet"], "Le petit de la brebis (et du bélier) est l'<strong>agneau</strong>.", ['ferme', [e('mouton', 50, 1.8)]]],
-  ["Le petit de la cane s'appelle…", "le caneton", ["le poussin", "le lapereau"], "Le petit du canard est le <strong>caneton</strong>.", ['ferme', [e('mare', 50, 1.6), e('canard', 50, 1.6, {}, 175)]]],
+  ["Comment nommer le petit de la vache ?", "le veau", ["le poulain", "l'agneau"], "Le petit de la vache est le <strong>veau</strong>.", ['ferme', [e('vache', 50, 1.8)]]],
+  ["Comment nommer le petit du cheval ?", "le poulain", ["le veau", "le chevreau"], "Le petit du cheval (et de la jument) est le <strong>poulain</strong>.", ['ferme', [e('cheval', 50, 1.8)]]],
+  ["Comment nommer le petit de la poule ?", "le poussin", ["le caneton", "le chaton"], "Le petit de la poule est le <strong>poussin</strong>.", ['ferme', [e('poule', 50, 2)]]],
+  ["Comment nommer le petit de la brebis ?", "l'agneau", ["le poulain", "le porcelet"], "Le petit de la brebis (et du bélier) est l'<strong>agneau</strong>.", ['ferme', [e('mouton', 50, 1.8)]]],
+  ["Comment nommer le petit de la cane ?", "le caneton", ["le poussin", "le lapereau"], "Le petit du canard est le <strong>caneton</strong>.", ['ferme', [e('mare', 50, 1.6), e('canard', 50, 1.6, {}, 175)]]],
   ["Avant de devenir papillon, la chenille s'enferme dans…", "une chrysalide", ["un nid", "une toile d'araignée"], "La chenille se transforme dans une <strong>chrysalide</strong> : c'est là qu'elle devient papillon.", ['jardin', [e('chenille', 50, 2.2)]], { n: 1 }],
   ["La grenouille pond ses œufs…", "dans l'eau", ["dans un nid d'oiseau", "dans la terre sèche"], "Les œufs de grenouille sont pondus dans l'<strong>eau</strong> : il en sort des têtards.", ['ferme', [e('mare', 50, 1.8), e('grenouille', 70, 1.6)]]],
   ["Le têtard respire…", "dans l'eau, comme un poisson", ["hors de l'eau, comme un chat", "il ne respire pas"], "Le têtard vit dans l'eau et respire avec des branchies, <strong>comme un poisson</strong>. La grenouille adulte respirera de l'air.", ['ferme', [e('mare', 50, 1.8), e('tetard', 50, 1.6, {}, 185)]], { n: 1 }],
@@ -5520,7 +5520,7 @@ const SAVANTS = [
     "e": "On l'appelait <strong>« le petit botaniste »</strong> : il voulait connaître le nom de toutes les plantes."
    },
    {
-    "q": "Ranger les êtres vivants en groupes qui se ressemblent, c'est…",
+    "q": "Quel verbe désigne le fait de ranger les êtres vivants en groupes qui se ressemblent ?",
     "r": "les classer",
     "f": [
      "les compter",
@@ -5681,7 +5681,7 @@ const SAVANTS = [
     "e": "Joseph Meister avait été mordu par un chien enragé : Pasteur l'a sauvé de <strong>la rage</strong>."
    },
    {
-    "q": "Chauffer le lait sans le faire bouillir, pour tuer les microbes, s'appelle…",
+    "q": "Comment nommer le fait de chauffer le lait sans le faire bouillir, pour tuer les microbes ?",
     "r": "la pasteurisation",
     "f": [
      "la vaccination",
@@ -5979,7 +5979,7 @@ const SAVANTS = [
     "e": "La Lune n'est pas lisse : Galilée y a vu <strong>des montagnes et des creux</strong>."
    },
    {
-    "q": "Galilée a donné raison à Copernic : c'est…",
+    "q": "Galilée a donné raison à Copernic. Qu'est-ce que Copernic affirmait ?",
     "r": "la Terre qui tourne autour du Soleil",
     "f": [
      "le Soleil qui tourne autour de la Terre",
@@ -6679,7 +6679,7 @@ const SAVANTS = [
     "e": "C'est la <strong>gravitation universelle</strong>."
    },
    {
-    "q": "Le poids d'un objet, c'est…",
+    "q": "Que désigne le poids d'un objet ?",
     "r": "la force avec laquelle la Terre l'attire",
     "f": [
      "la quantité de matière qu'il contient",
@@ -6910,7 +6910,7 @@ const SAVANTS = [
     "e": "Un atome est formé d'un <strong>noyau</strong>, au centre, et d'<strong>électrons</strong> qui tournent autour."
    },
    {
-    "q": "La radioactivité, c'est…",
+    "q": "Que désigne la radioactivité ?",
     "r": "des noyaux d'atomes qui se transforment en émettant des rayons",
     "f": [
      "l'électricité des orages",

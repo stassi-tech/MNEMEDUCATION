@@ -66,7 +66,7 @@
    v47 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v48 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v67';
+const APP_VERSION = 'v68';
 /* v66 (22 déc. 2026) : « Écris sous forme décimale : 10 puissance −4 » donnait 0 (le nombre était arrondi au millième) : on garde tous les chiffres après la virgule. */
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
@@ -3120,18 +3120,18 @@ GEN.homo = (p) => {
    ============================================================ */
 const QUIZ = {
   'ce-nombres': [
-    { q: 'Le résultat d\'une addition s\'appelle…', r: 'la somme', f: ['la différence', 'le produit'], e: 'Le résultat d\'une addition est <strong>la somme</strong> : 3 + 4 = 7, 7 est la somme de 3 et 4.' },
-    { q: 'Le résultat d\'une soustraction s\'appelle…', r: 'la différence', f: ['la somme', 'le produit'], e: 'Le résultat d\'une soustraction est <strong>la différence</strong> : 9 − 4 = 5.' },
-    { q: 'Le résultat d\'une multiplication s\'appelle…', r: 'le produit', f: ['la somme', 'la différence'], e: 'Le résultat d\'une multiplication est <strong>le produit</strong> : 6 × 7 = 42.' },
+    { q: 'Quel est le résultat d\'une addition ?', r: 'la somme', f: ['la différence', 'le produit'], e: 'Le résultat d\'une addition est <strong>la somme</strong> : 3 + 4 = 7, 7 est la somme de 3 et 4.' },
+    { q: 'Quel est le résultat d\'une soustraction ?', r: 'la différence', f: ['la somme', 'le produit'], e: 'Le résultat d\'une soustraction est <strong>la différence</strong> : 9 − 4 = 5.' },
+    { q: 'Quel est le résultat d\'une multiplication ?', r: 'le produit', f: ['la somme', 'la différence'], e: 'Le résultat d\'une multiplication est <strong>le produit</strong> : 6 × 7 = 42.' },
     { q: 'Combien d\'unités dans une dizaine ?', r: 10, u: 'unités', e: '1 dizaine = <strong>10 unités</strong>.' },
     { q: 'Combien de dizaines dans une centaine ?', r: 10, u: 'dizaines', e: '1 centaine = <strong>10 dizaines</strong> = 100 unités.' },
     { q: 'Combien d\'unités dans un millier ?', r: 1000, u: 'unités', e: '1 millier = 10 centaines = <strong>1 000 unités</strong>.' },
     { q: 'Quel nombre vient juste après 999 ?', r: 1000, e: '999 + 1 = <strong>1 000</strong> (mille).' },
     { v: 'Que veut dire le signe en forme de pointe tournée vers la gauche ?', q: 'Le signe &lt; veut dire…', r: 'plus petit que', f: ['plus grand que', 'égal à'], e: '&lt; veut dire <strong>plus petit que</strong> : la pointe montre le plus petit nombre (3 &lt; 8).' },
     { v: 'Que veut dire le signe en forme de pointe tournée vers la droite ?', q: 'Le signe &gt; veut dire…', r: 'plus grand que', f: ['plus petit que', 'égal à'], e: '&gt; veut dire <strong>plus grand que</strong> : l\'ouverture est du côté du plus grand nombre (8 &gt; 3).' },
-    { q: 'Multiplier un nombre par 10, c\'est…', r: 'écrire un 0 à sa droite', f: ['ajouter 10', 'enlever un 0'], e: 'Multiplier par 10, c\'est <strong>écrire un 0 à droite</strong> : les unités deviennent des dizaines (23 × 10 = 230).' },
-    { q: 'Le double d\'un nombre, c\'est…', r: 'ce nombre ajouté à lui-même', f: ['ce nombre multiplié par 10', 'la moitié de ce nombre'], e: 'Le double, c\'est le nombre <strong>ajouté à lui-même</strong>, ou multiplié par 2 : le double de 7 est 14.' },
-    { q: 'La moitié d\'un nombre, c\'est…', r: 'ce nombre partagé en 2 parts égales', f: ['ce nombre multiplié par 2', 'ce nombre moins 2'], e: 'La moitié, c\'est une des <strong>2 parts égales</strong> : la moitié de 14 est 7.' },
+    { q: 'À quoi revient le fait de multiplier un nombre par 10 ?', r: 'écrire un 0 à sa droite', f: ['ajouter 10', 'enlever un 0'], e: 'Multiplier par 10, c\'est <strong>écrire un 0 à droite</strong> : les unités deviennent des dizaines (23 × 10 = 230).' },
+    { q: 'Que désigne le double d\'un nombre ?', r: 'ce nombre ajouté à lui-même', f: ['ce nombre multiplié par 10', 'la moitié de ce nombre'], e: 'Le double, c\'est le nombre <strong>ajouté à lui-même</strong>, ou multiplié par 2 : le double de 7 est 14.' },
+    { q: 'Que désigne la moitié d\'un nombre ?', r: 'ce nombre partagé en 2 parts égales', f: ['ce nombre multiplié par 2', 'ce nombre moins 2'], e: 'La moitié, c\'est une des <strong>2 parts égales</strong> : la moitié de 14 est 7.' },
     { q: 'Est-ce que 3 × 8 = 8 × 3 ?', r: 'oui, toujours', f: ['non, jamais', 'seulement pour les petits nombres'], e: '<strong>Oui</strong> : on peut toujours changer l\'ordre des nombres d\'une multiplication, le résultat ne change pas. 3 × 8 = 8 × 3 = 24.' },
     { q: 'Pour vérifier une soustraction, on peut faire…', r: 'une addition', f: ['une multiplication', 'une autre soustraction'], e: 'On vérifie avec <strong>une addition</strong> : si 52 − 17 = 35, alors 35 + 17 = 52.' },
     { q: 'Partager 12 en 3 parts égales s\'écrit…', r: '12 ÷ 3', f: ['12 − 3', '12 × 3'], e: 'Partager en parts égales, c\'est <strong>diviser</strong> : 12 ÷ 3 = 4.' },
@@ -3156,7 +3156,7 @@ const QUIZ = {
     { q: 'Sur une horloge, la petite aiguille indique…', r: 'les heures', f: ['les minutes', 'les secondes'], e: 'La petite aiguille indique <strong>les heures</strong> ; la grande, les minutes.' },
     { q: 'Une demi-heure dure…', r: '30 minutes', f: ['15 minutes', '50 minutes'], e: 'La moitié de 60 minutes : <strong>30 minutes</strong>.' },
     { q: 'Un quart d\'heure dure…', r: '15 minutes', f: ['25 minutes', '4 minutes'], e: '60 ÷ 4 = <strong>15 minutes</strong>.' },
-    { q: 'Le périmètre d\'une figure, c\'est…', r: 'la longueur de son tour', f: ['la place qu\'elle occupe', 'la longueur de son plus grand côté'], e: 'Le périmètre est <strong>la longueur du tour</strong> de la figure : on additionne tous ses côtés.' },
+    { q: 'Que désigne le périmètre d\'une figure ?', r: 'la longueur de son tour', f: ['la place qu\'elle occupe', 'la longueur de son plus grand côté'], e: 'Le périmètre est <strong>la longueur du tour</strong> de la figure : on additionne tous ses côtés.' },
     { q: 'Pour mesurer la longueur d\'un cahier, j\'utilise…', r: 'la règle graduée', f: ['la balance', 'le compas'], e: 'On mesure une longueur avec <strong>la règle graduée</strong>.' },
     { q: 'Pour peser des pommes, j\'utilise…', r: 'une balance', f: ['une règle', 'un verre doseur'], e: 'On pèse avec <strong>une balance</strong> ; la masse se mesure en grammes ou en kilogrammes.' },
     { q: 'Combien de jours a le mois de février, une année ordinaire ?', r: 28, u: 'jours', e: 'Février a <strong>28 jours</strong> (et 29 les années bissextiles, tous les 4 ans).' },
@@ -3170,8 +3170,8 @@ const QUIZ = {
     { q: 'Un triangle rectangle a…', r: 'un angle droit', f: ['trois côtés égaux', 'quatre côtés'], e: 'Un triangle rectangle a <strong>un angle droit</strong>.' },
     { q: 'Pour vérifier qu\'un angle est droit, j\'utilise…', r: 'l\'équerre', f: ['le compas', 'la règle'], e: 'On vérifie un angle droit avec <strong>l\'équerre</strong>.' },
     { q: 'Pour tracer un cercle, j\'utilise…', r: 'le compas', f: ['l\'équerre', 'la règle'], e: 'On trace un cercle avec <strong>le compas</strong>.' },
-    { q: 'Un segment qui va du centre jusqu\'au cercle s\'appelle…', r: 'un rayon', f: ['un diamètre', 'un côté'], e: 'C\'est <strong>un rayon</strong>.' },
-    { q: 'Un segment qui traverse le cercle en passant par le centre s\'appelle…', r: 'un diamètre', f: ['un rayon', 'un axe'], e: 'C\'est <strong>un diamètre</strong> ; il mesure deux rayons.' },
+    { q: 'Comment nommer un segment qui va du centre jusqu\'au cercle ?', r: 'un rayon', f: ['un diamètre', 'un côté'], e: 'C\'est <strong>un rayon</strong>.' },
+    { q: 'Comment nommer un segment qui traverse le cercle en passant par le centre ?', r: 'un diamètre', f: ['un rayon', 'un axe'], e: 'C\'est <strong>un diamètre</strong> ; il mesure deux rayons.' },
     { q: 'Le diamètre d\'un cercle mesure combien de rayons ?', r: 2, u: 'rayons', e: 'Le diamètre mesure <strong>2 rayons</strong>.' },
     { q: 'Combien de faces a un cube ?', r: 6, u: 'faces', e: 'Un cube a <strong>6 faces</strong>, qui sont des carrés.' },
     { q: 'Les faces d\'un cube sont des…', r: 'carrés', f: ['rectangles', 'triangles'], e: 'Les 6 faces du cube sont des <strong>carrés</strong> identiques.' },
@@ -3189,14 +3189,14 @@ const QUIZ = {
     { q: '1 dixième = … centièmes', r: 10, u: 'centièmes', e: '1 dixième = <strong>10 centièmes</strong> (0,1 = 0,10).' },
     { q: '1 unité = … dixièmes', r: 10, u: 'dixièmes', e: '1 unité = <strong>10 dixièmes</strong>.' },
     { q: 'Quel est le plus grand : 2,9 ou 2,15 ?', r: '2,9', f: ['2,15', 'ils sont égaux'], e: '2,9 = 2,90 et 90 centièmes &gt; 15 centièmes : <strong>2,9</strong> est le plus grand. Ce n\'est pas le nombre de chiffres qui compte !' },
-    { q: '3,5 et 3,50, c\'est…', r: 'le même nombre', f: ['deux nombres différents', '3,50 est plus grand'], e: 'Un 0 à la fin de la partie décimale ne change rien : 3,5 = 3,50, <strong>le même nombre</strong>.' },
+    { q: 'Que dire de 3,5 et de 3,50 ?', r: 'le même nombre', f: ['deux nombres différents', '3,50 est plus grand'], e: 'Un 0 à la fin de la partie décimale ne change rien : 3,5 = 3,50, <strong>le même nombre</strong>.' },
     { q: 'Écris 1/2 sous forme décimale.', r: 0.5, e: '1/2 = 1 ÷ 2 = <strong>0,5</strong>.' },
     { q: 'Écris 1/4 sous forme décimale.', r: 0.25, e: '1/4 = 25/100 = <strong>0,25</strong>.' },
     { q: 'Écris 1/10 sous forme décimale.', r: 0.1, e: '1/10, un dixième = <strong>0,1</strong>.' },
-    { q: 'Dans une fraction, le nombre du haut s\'appelle…', r: 'le numérateur', f: ['le dénominateur', 'le quotient'], e: 'En haut, <strong>le numérateur</strong> (combien de parts on prend) ; en bas, le dénominateur.' },
-    { q: 'Dans une fraction, le nombre du bas s\'appelle…', r: 'le dénominateur', f: ['le numérateur', 'le diviseur'], e: 'En bas, <strong>le dénominateur</strong> : en combien de parts on partage.' },
+    { q: 'Dans une fraction, comment nommer le nombre du haut ?', r: 'le numérateur', f: ['le dénominateur', 'le quotient'], e: 'En haut, <strong>le numérateur</strong> (combien de parts on prend) ; en bas, le dénominateur.' },
+    { q: 'Dans une fraction, comment nommer le nombre du bas ?', r: 'le dénominateur', f: ['le numérateur', 'le diviseur'], e: 'En bas, <strong>le dénominateur</strong> : en combien de parts on partage.' },
     { q: 'Une fraction est plus grande que 1 quand…', r: 'le numérateur est plus grand que le dénominateur', f: ['le dénominateur est plus grand que le numérateur', 'les deux nombres sont pairs'], e: 'Plus grande que 1 quand <strong>le numérateur est plus grand que le dénominateur</strong> : 7/4 &gt; 1.' },
-    { q: 'Le résultat d\'une division s\'appelle…', r: 'le quotient', f: ['le produit', 'le reste'], e: 'Le résultat d\'une division est <strong>le quotient</strong>.' },
+    { q: 'Quel est le résultat d\'une division ?', r: 'le quotient', f: ['le produit', 'le reste'], e: 'Le résultat d\'une division est <strong>le quotient</strong>.' },
     { q: 'Dans une division euclidienne, le reste est toujours…', r: 'plus petit que le diviseur', f: ['plus grand que le diviseur', 'égal à zéro'], e: 'Le reste est toujours <strong>plus petit que le diviseur</strong> ; sinon, on pourrait encore faire un paquet.' },
     { q: 'Multiplier un nombre décimal par 100, c\'est déplacer ses chiffres de…', r: '2 rangs vers la gauche', f: ['2 rangs vers la droite', '1 rang vers la gauche'], e: 'Chaque chiffre monte de <strong>2 rangs vers la gauche</strong> (la virgule semble aller de 2 rangs vers la droite) : 3,47 × 100 = 347.' },
     { q: 'Diviser par 10, c\'est rendre le nombre…', r: '10 fois plus petit', f: ['10 fois plus grand', '10 de moins'], e: 'Diviser par 10, c\'est rendre le nombre <strong>10 fois plus petit</strong> : 45 ÷ 10 = 4,5.' },
@@ -3216,9 +3216,9 @@ const QUIZ = {
     { q: 'Un angle aigu est…', r: 'plus petit qu\'un angle droit', f: ['plus grand qu\'un angle droit', 'égal à un angle droit'], e: 'Un angle aigu est <strong>plus petit qu\'un angle droit</strong> (moins de 90°).' },
     { q: 'Un angle obtus est…', r: 'plus grand qu\'un angle droit', f: ['plus petit qu\'un angle droit', 'égal à 180°'], e: 'Un angle obtus est <strong>plus grand qu\'un angle droit</strong> (entre 90° et 180°).' },
     { q: 'Pour mesurer un angle en degrés, on utilise…', r: 'le rapporteur', f: ['l\'équerre', 'le compas'], e: 'On mesure un angle avec <strong>le rapporteur</strong>.' },
-    { q: '50 %, c\'est…', r: 'la moitié', f: ['le quart', 'le dixième'], e: '50 % = 50/100 = <strong>la moitié</strong>.' },
-    { q: '25 %, c\'est…', r: 'le quart', f: ['la moitié', 'le cinquième'], e: '25 % = 25/100 = <strong>le quart</strong>.' },
-    { q: '10 %, c\'est…', r: 'le dixième', f: ['la moitié', 'le centième'], e: '10 % = 10/100 = <strong>le dixième</strong>.' },
+    { q: 'À quoi correspond 50 % ?', r: 'la moitié', f: ['le quart', 'le dixième'], e: '50 % = 50/100 = <strong>la moitié</strong>.' },
+    { q: 'À quoi correspond 25 % ?', r: 'le quart', f: ['la moitié', 'le cinquième'], e: '25 % = 25/100 = <strong>le quart</strong>.' },
+    { q: 'À quoi correspond 10 % ?', r: 'le dixième', f: ['la moitié', 'le centième'], e: '10 % = 10/100 = <strong>le dixième</strong>.' },
     { q: '1 m = … dm', r: 10, u: 'dm', e: '1 mètre = <strong>10 décimètres</strong>.' },
     { q: '1 L = … mL', r: 1000, u: 'mL', e: '1 litre = <strong>1 000 millilitres</strong>.' },
     { q: '1 tonne = … kg', r: 1000, u: 'kg', e: '1 tonne = <strong>1 000 kilogrammes</strong>.' },
@@ -3538,7 +3538,7 @@ Object.assign(QUIZ, {
     { q: 'Un nombre négatif est toujours…', r: 'plus petit qu\'un nombre positif', f: ['plus grand qu\'un nombre positif', 'plus petit que −10'], e: 'Un négatif est toujours <strong>plus petit qu\'un positif</strong> : il est à gauche de zéro.' },
     { q: 'Entre −8 et −3, le plus petit est…', r: '−8', f: ['−3', 'ils sont égaux'], e: '<strong>−8</strong> est plus loin à gauche de zéro que −3, donc il est plus petit.' },
     { q: 'L\'opposé de −6 est…', r: '6', f: ['−6', '1/6'], e: 'L\'opposé de −6 est <strong>6</strong> : même distance à zéro, signe contraire.' },
-    { q: 'Soustraire un nombre relatif, c\'est…', r: 'ajouter son opposé', f: ['ajouter ce nombre', 'changer le signe du résultat'], e: 'Soustraire, c\'est <strong>ajouter l\'opposé</strong> : 3 − (−5) = 3 + 5 = 8.' },
+    { q: 'À quoi revient le fait de soustraire un nombre relatif ?', r: 'ajouter son opposé', f: ['ajouter ce nombre', 'changer le signe du résultat'], e: 'Soustraire, c\'est <strong>ajouter l\'opposé</strong> : 3 − (−5) = 3 + 5 = 8.' },
     { q: 'Calcule (−4) + (−3).', r: -7, e: 'Même signe : on additionne les distances à zéro et on garde le signe : <strong>−7</strong>.' },
     { q: 'Calcule 5 + (−9).', r: -4, e: 'Signes contraires : 9 − 5 = 4, signe de −9 (le plus loin de zéro) : <strong>−4</strong>.' },
     { q: '3x veut dire…', r: '3 × x', f: ['3 + x', 'x × x × x'], e: '<strong>3x = 3 × x</strong> : on peut supprimer le signe × devant une lettre.' },
@@ -3557,7 +3557,7 @@ Object.assign(QUIZ, {
     { q: '1 L = … dm³', r: 1, u: 'dm³', e: '<strong>1 L = 1 dm³</strong>.' },
     { q: '1 dm³ = … cm³', r: 1000, u: 'cm³', e: '1 dm³ = <strong>1 000 cm³</strong>.' },
     { q: '1 cm³ = … mL', r: 1, u: 'mL', e: '<strong>1 cm³ = 1 mL</strong>.' },
-    { q: 'Dans un tableau de proportionnalité, le nombre par lequel on multiplie s\'appelle…', r: 'le coefficient de proportionnalité', f: ['le quotient', 'le pourcentage'], e: 'C\'est <strong>le coefficient de proportionnalité</strong>.' },
+    { q: 'Dans un tableau de proportionnalité, comment nommer le nombre par lequel on multiplie ?', r: 'le coefficient de proportionnalité', f: ['le quotient', 'le pourcentage'], e: 'C\'est <strong>le coefficient de proportionnalité</strong>.' },
     { q: 'Prendre 20 % d\'un nombre, c\'est le multiplier par…', r: '20/100', f: ['20', '100/20'], e: '20 % = <strong>20/100</strong> = 0,2.' },
     { q: 'Combien font 10 % de 350 ?', r: 35, e: '10 %, c\'est le dixième : 350 ÷ 10 = <strong>35</strong>.' },
     { q: 'La moyenne d\'une série se calcule avec…', r: 'somme des valeurs ÷ nombre de valeurs', f: ['plus grande valeur − plus petite valeur', 'valeur du milieu'], e: 'Moyenne = <strong>somme des valeurs ÷ nombre de valeurs</strong>.' },
@@ -3576,7 +3576,7 @@ Object.assign(QUIZ, {
     { q: 'La médiatrice d\'un segment est…', r: 'la droite perpendiculaire au segment en son milieu', f: ['la droite parallèle au segment', 'le milieu du segment'], e: 'La médiatrice est <strong>perpendiculaire au segment en son milieu</strong>.' },
     { q: 'Un point de la médiatrice de [AB] est…', r: 'à égale distance de A et de B', f: ['plus près de A que de B', 'toujours le milieu de [AB]'], e: 'Tout point de la médiatrice est <strong>à égale distance de A et de B</strong>.' },
     { q: 'La symétrie axiale et la symétrie centrale conservent…', r: 'les longueurs, les angles et les aires', f: ['seulement les longueurs', 'seulement les aires'], e: 'Elles conservent <strong>les longueurs, les angles et les aires</strong>.' },
-    { q: 'La symétrie centrale de centre O, c\'est…', r: 'un demi-tour autour de O', f: ['un quart de tour autour de O', 'un pliage le long d\'une droite'], e: 'La symétrie centrale est <strong>un demi-tour autour de O</strong>.' },
+    { q: 'Que désigne la symétrie centrale de centre O ?', r: 'un demi-tour autour de O', f: ['un quart de tour autour de O', 'un pliage le long d\'une droite'], e: 'La symétrie centrale est <strong>un demi-tour autour de O</strong>.' },
     { q: 'Si A\' est le symétrique de A par rapport à O, alors O est…', r: 'le milieu de [AA\']', f: ['sur la médiatrice de [AA\'], loin du segment', 'confondu avec A'], e: 'O est <strong>le milieu de [AA\']</strong>.' },
     { q: 'La somme des angles d\'un triangle vaut… (en degrés)', r: 180, u: '°', e: 'La somme des angles d\'un triangle vaut <strong>180°</strong>.' },
     { q: 'Dans un triangle équilatéral, chaque angle mesure… (en degrés)', r: 60, u: '°', e: '180 ÷ 3 = <strong>60°</strong>.' },
@@ -3601,7 +3601,7 @@ Object.assign(QUIZ, {
     { q: 'Calcule (−6) × (−7).', r: 42, e: 'Deux négatifs : le produit est positif. 6 × 7 = <strong>42</strong>.' },
     { q: 'Calcule (−36) ÷ 4.', r: -9, e: 'Signes contraires : le quotient est négatif. 36 ÷ 4 = 9, donc <strong>−9</strong>.' },
     { q: 'Pour multiplier deux fractions, on…', r: 'multiplie les numérateurs entre eux et les dénominateurs entre eux', f: ['met au même dénominateur, puis on multiplie les numérateurs', 'multiplie en croix'], e: '2/3 × 4/5 = <strong>8/15</strong> : numérateurs ensemble, dénominateurs ensemble.' },
-    { q: 'Diviser par une fraction, c\'est…', r: 'multiplier par son inverse', f: ['diviser les numérateurs et les dénominateurs', 'multiplier par son opposé'], e: 'Diviser par 2/3, c\'est <strong>multiplier par 3/2</strong>, son inverse.' },
+    { q: 'À quoi revient le fait de diviser par une fraction ?', r: 'multiplier par son inverse', f: ['diviser les numérateurs et les dénominateurs', 'multiplier par son opposé'], e: 'Diviser par 2/3, c\'est <strong>multiplier par 3/2</strong>, son inverse.' },
     { q: 'L\'inverse de 4 est…', r: '1/4', f: ['−4', '0,4'], e: 'L\'inverse de 4 est <strong>1/4</strong> : 4 × 1/4 = 1. (L\'opposé, c\'est −4.)' },
     { q: 'Que vaut 10<sup>3</sup> ?', r: 1000, e: '10³ = 10 × 10 × 10 = <strong>1 000</strong> (1 suivi de 3 zéros).', v: 'Que vaut 10 puissance 3 ?' },
     { q: 'Que vaut 10<sup>−2</sup> ?', r: 0.01, e: '10⁻² = 1/10² = 1/100 = <strong>0,01</strong>.', v: 'Que vaut 10 puissance moins 2 ?' },
@@ -3612,7 +3612,7 @@ Object.assign(QUIZ, {
     { q: '(a + b)² = …', r: 'a² + 2ab + b²', f: ['a² + b²', 'a² + ab + b²'], e: 'Identité remarquable : <strong>(a + b)² = a² + 2ab + b²</strong>. Ne pas oublier le double produit 2ab !', v: 'a plus b, le tout au carré, égale…' },
     { q: '(a − b)² = …', r: 'a² − 2ab + b²', f: ['a² − b²', 'a² − 2ab − b²'], e: '<strong>(a − b)² = a² − 2ab + b²</strong> : b² reste positif.', v: 'a moins b, le tout au carré, égale…' },
     { q: '(a + b)(a − b) = …', r: 'a² − b²', f: ['a² + b²', 'a² − 2ab + b²'], e: '<strong>(a + b)(a − b) = a² − b²</strong>. Utile pour factoriser : x² − 9 = (x + 3)(x − 3).' },
-    { q: 'Factoriser, c\'est…', r: 'transformer une somme en produit', f: ['transformer un produit en somme', 'calculer la valeur d\'une expression'], e: 'Factoriser : une <strong>somme</strong> devient un <strong>produit</strong> (6x + 9 = 3(2x + 3)). Développer, c\'est l\'inverse.' },
+    { q: 'Que veut dire factoriser ?', r: 'transformer une somme en produit', f: ['transformer un produit en somme', 'calculer la valeur d\'une expression'], e: 'Factoriser : une <strong>somme</strong> devient un <strong>produit</strong> (6x + 9 = 3(2x + 3)). Développer, c\'est l\'inverse.' },
     { q: 'Dans une équation, on peut ajouter ou soustraire le même nombre…', r: 'aux deux membres', f: ['seulement au membre de gauche', 'seulement si c\'est un nombre positif'], e: 'Une équation est comme une balance : ce qu\'on fait d\'un côté, on le fait <strong>des deux côtés</strong>.' },
     { q: 'Résous 3x = 21. x = ?', r: 7, e: 'On divise les deux membres par 3 : x = 21 ÷ 3 = <strong>7</strong>.' },
     { q: 'Un produit de facteurs est nul si…', r: 'l\'un au moins de ses facteurs est nul', f: ['tous ses facteurs sont nuls', 'ses facteurs sont opposés'], e: '(x − 2)(x + 5) = 0 donne x − 2 = 0 <strong>ou</strong> x + 5 = 0.' },
@@ -3628,7 +3628,7 @@ Object.assign(QUIZ, {
   '43-grandeurs': [
     { q: 'La médiane d\'une série est la valeur qui…', r: 'partage la série rangée en deux groupes de même effectif', f: ['apparaît le plus souvent', 'est égale à la moyenne'], e: 'Une fois les valeurs <strong>rangées</strong>, la médiane est au milieu : autant de valeurs au-dessous qu\'au-dessus.' },
     { q: 'Avant de chercher la médiane, il faut d\'abord…', r: 'ranger les valeurs dans l\'ordre', f: ['calculer la moyenne', 'enlever la plus grande valeur'], e: 'On <strong>range les valeurs</strong> (croissant), puis on prend celle du milieu.' },
-    { q: 'L\'étendue d\'une série, c\'est…', r: 'la plus grande valeur moins la plus petite', f: ['le nombre de valeurs', 'la somme des valeurs'], e: 'Étendue = <strong>max − min</strong>. Elle mesure la dispersion.' },
+    { q: 'Que désigne l\'étendue d\'une série ?', r: 'la plus grande valeur moins la plus petite', f: ['le nombre de valeurs', 'la somme des valeurs'], e: 'Étendue = <strong>max − min</strong>. Elle mesure la dispersion.' },
     { q: 'Quelle est la médiane de 3 ; 5 ; 8 ; 10 ; 12 ?', r: 8, e: 'Cinq valeurs rangées : celle du milieu est la 3e, <strong>8</strong>.' },
     { q: 'Quelle est l\'étendue de 4 ; 11 ; 7 ; 19 ; 2 ?', r: 17, e: '19 − 2 = <strong>17</strong>.' },
     { q: 'Une probabilité est toujours…', r: 'comprise entre 0 et 1', f: ['comprise entre 0 et 100', 'plus grande que 1'], e: 'Une probabilité est entre <strong>0</strong> (impossible) et <strong>1</strong> (certain).' },
@@ -5750,7 +5750,7 @@ const SAVANTS = [
     "e": "À seize ans, il a dessiné <strong>le plan de Beaune</strong>, sa ville."
    },
    {
-    "q": "Un solide dont les 6 faces sont des carrés s'appelle…",
+    "q": "Comment nommer un solide dont les 6 faces sont des carrés ?",
     "r": "un cube",
     "f": [
      "une pyramide",
@@ -6667,7 +6667,7 @@ const SAVANTS = [
   "titre": "Pythagore et le triangle rectangle",
   "questions": [
    {
-    "q": "Dans un triangle rectangle, le côté le plus long s'appelle…",
+    "q": "Dans un triangle rectangle, comment nommer le côté le plus long ?",
     "r": "l'hypoténuse",
     "f": [
      "la médiane",
@@ -7059,7 +7059,7 @@ const SAVANTS = [
       "e": "Pour <strong>l'Exposition universelle de 1889</strong>, cent ans après la Révolution."
      },
      {
-      "q": "Le fer qui se déforme un peu sous une force, puis reprend sa forme : c'est…",
+      "q": "Le fer se déforme un peu sous une force, puis reprend sa forme. Comment nommer cette propriété ?",
       "r": "l'élasticité",
       "f": [
        "la gravité",
@@ -7179,7 +7179,7 @@ const SAVANTS = [
       "e": "Le <strong>transistor</strong> est un minuscule interrupteur sans pièce mobile."
      },
      {
-      "q": "Un microprocesseur, c'est…",
+      "q": "Que désigne un microprocesseur ?",
       "r": "un circuit de calcul gravé sur une puce de silicium",
       "f": [
        "un très petit clavier",

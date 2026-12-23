@@ -52,7 +52,7 @@ function versLeTableau() {
    v122 : la voix traduit en phrases les « + » et les « = » des formules (voir formulesEnMots).
    v121 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation,
    fiche du joueur, scores) ; le choix droitier / gaucher est aussi dans Mes paramètres techniques.*/
-const APP_VERSION = 'v154';
+const APP_VERSION = 'v155';
 
 const $ = (id) => document.getElementById(id);
 
@@ -7744,7 +7744,7 @@ const SAVANTS = [
     "e": "Il a publié ses <strong>Remarques sur la langue françoise</strong>, pour bien parler et bien écrire."
    },
    {
-    "q": "Pour Vaugelas, le « bon usage », c'est…",
+    "q": "Pour Vaugelas, que désigne le « bon usage » ?",
     "r": "la façon la plus soignée de parler et d'écrire",
     "f": [
      "la bonne façon d'utiliser un outil",

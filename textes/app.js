@@ -70,7 +70,7 @@
          la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
          Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v42';
+const APP_VERSION = 'v43';
 
 
 const $ = (id) => document.getElementById(id);
@@ -1030,7 +1030,7 @@ Tu seras châtié de ta témérité. »`, q: [
       ['Qu\'a-t-on volé à Harpagon ?', 'son argent', ['son chapeau', 'sa maison'], '« On m\'a dérobé <strong>mon argent</strong> » : sa cassette pleine d\'or.'],
       ['Harpagon a-t-il vraiment été assassiné ?', 'non, il exagère', ['oui, il est blessé', 'on ne le sait pas'], 'Il <strong>exagère</strong> : perdre son argent, pour cet avare, c\'est comme mourir. C\'est une hyperbole, qui fait rire.'],
       ['Comment appelle-t-on la phrase en italique entre parenthèses ?', 'une didascalie', ['une réplique', 'un aparté'], 'C\'est une <strong>didascalie</strong> : une indication pour l\'acteur, qui n\'est pas dite sur scène.'],
-      ['Harpagon est seul en scène et parle longtemps : c\'est…', 'un monologue', ['un dialogue', 'un aparté'], 'Un personnage seul qui parle, c\'est un <strong>monologue</strong>.'],
+      ['Harpagon est seul en scène et parle longtemps. Comment nommer ce passage ?', 'un monologue', ['un dialogue', 'un aparté'], 'Un personnage seul qui parle, c\'est un <strong>monologue</strong>.'],
       ['Quel est le registre de cette scène ?', 'comique', ['tragique', 'épique'], 'Les exagérations et les questions qui s\'enchaînent font rire : le registre est <strong>comique</strong>. L\'Avare est une comédie.'],
     ] },
     { titre: 'Demain, dès l\'aube', source: 'Victor Hugo, <em>Les Contemplations</em>, 1856', vers: true, texte: `Demain, dès l'aube, à l'heure où blanchit la campagne,
@@ -1308,7 +1308,7 @@ const THEATRE = [
   ['Les grandes parties d\'une pièce de théâtre s\'appellent…', 'des actes', ['des chapitres', 'des strophes'], 'Une pièce est divisée en <strong>actes</strong>, eux-mêmes divisés en <strong>scènes</strong>.'],
   ['Chaque fois qu\'un personnage entre ou sort, on change de…', 'scène', ['acte', 'chapitre'], 'On change de <strong>scène</strong> à chaque entrée ou sortie d\'un personnage.'],
   ['SGANARELLE. — Je ne suis pas médecin.<br>VALÈRE. — Vous l\'êtes.<br>SGANARELLE. — Je ne le suis pas.<br>VALÈRE. — Vous l\'êtes !', 'une stichomythie, des répliques très courtes qui s\'enchaînent', ['une tirade', 'un monologue'], 'Des répliques très courtes, du tac au tac : c\'est une <strong>stichomythie</strong>. Ici, elle fait rire.'],
-  ['Ce que dit un personnage, d\'une seule traite, au théâtre, s\'appelle…', 'une réplique', ['une didascalie', 'un vers'], 'Chaque prise de parole d\'un personnage est une <strong>réplique</strong>.'],
+  ['Comment nommer ce que dit un personnage, d\'une seule traite, au théâtre ?', 'une réplique', ['une didascalie', 'un vers'], 'Chaque prise de parole d\'un personnage est une <strong>réplique</strong>.'],
 ];
 GEN.theatre = () => {
   const [t, r, f, e] = pick(THEATRE);
@@ -5005,11 +5005,11 @@ lxEcoute = function () { lxr('lire'); };
 const QUIZ = {
   'ce-lire': [
     { q: 'Le <strong>titre</strong> d\'un texte sert à…', r: 'dire de quoi il va parler', f: ['dire qui l\'a écrit', 'compter les lignes'], e: 'Le titre annonce le sujet. Le nom de l\'<strong>auteur</strong>, lui, dit qui a écrit le texte.' },
-    { q: 'L\'<strong>auteur</strong> d\'un texte, c\'est…', r: 'la personne qui l\'a écrit', f: ['le personnage principal', 'la personne qui le lit'], e: 'Jean de La Fontaine est l\'auteur de la fable <em>Le Corbeau et le Renard</em>.' },
+    { q: 'Que désigne l\'<strong>auteur</strong> d\'un texte ?', r: 'la personne qui l\'a écrit', f: ['le personnage principal', 'la personne qui le lit'], e: 'Jean de La Fontaine est l\'auteur de la fable <em>Le Corbeau et le Renard</em>.' },
     { q: 'Un <strong>conte</strong> commence souvent par…', r: '« Il était une fois »', f: ['« Cher ami »', '« Ingrédients »'], e: 'Le conte raconte une histoire inventée, souvent merveilleuse, qui commence par <em>Il était une fois</em>.' },
     { q: 'Une <strong>fable</strong> est une courte histoire qui se termine par…', r: 'une leçon, la morale', f: ['une recette', 'une devinette'], e: 'La fable donne une leçon de vie : c\'est la <strong>morale</strong>. Ses personnages sont souvent des animaux.' },
     { q: 'Un <strong>poème</strong> est écrit…', r: 'en vers, souvent avec des rimes', f: ['en longues phrases sans retour à la ligne', 'avec des numéros'], e: 'Chaque ligne d\'un poème est un <strong>vers</strong>. Les vers qui finissent par le même son <strong>riment</strong>.' },
-    { q: 'Un groupe de vers séparé des autres par un blanc s\'appelle…', r: 'une strophe', f: ['un paragraphe', 'un chapitre'], e: 'Dans un poème, les vers sont regroupés en <strong>strophes</strong>.' },
+    { q: 'Comment nommer un groupe de vers séparé des autres par un blanc ?', r: 'une strophe', f: ['un paragraphe', 'un chapitre'], e: 'Dans un poème, les vers sont regroupés en <strong>strophes</strong>.' },
     { q: 'Les <strong>personnages</strong> d\'une histoire, ce sont…', r: 'ceux qui agissent dans l\'histoire', f: ['les mots difficiles', 'les lecteurs'], e: 'Le corbeau et le renard sont les personnages de la fable.' },
     { q: 'Le <strong>personnage principal</strong>, c\'est celui…', r: 'dont on parle le plus', f: ['qui arrive en dernier', 'qui a le nom le plus long'], e: 'L\'histoire tourne autour de lui : on le suit du début à la fin.' },
     { q: 'Pour ne pas répéter « le loup », le texte peut écrire…', r: '« il » ou « l\'animal »', f: ['« elle »', '« nous »'], e: 'Ce sont des <strong>reprises</strong> : un pronom (<em>il</em>) ou un autre groupe nominal (<em>l\'animal</em>, <em>la bête</em>).' },
@@ -5026,17 +5026,17 @@ const QUIZ = {
     { q: 'Le registre <strong>dramatique</strong> crée…', r: 'du suspense : on se demande ce qui va arriver', f: ['une leçon', 'une description'], e: 'Une tempête, une poursuite : l\'action est tendue, on tremble pour les personnages.' },
     { q: 'Quand le narrateur dit « je » et participe à l\'histoire, le récit est…', r: 'à la première personne', f: ['à la troisième personne', 'au présent'], e: 'Le narrateur est alors un <strong>personnage</strong> de l\'histoire.' },
     { q: 'Quand le narrateur raconte avec « il » ou « elle », le récit est…', r: 'à la troisième personne', f: ['à la première personne', 'en vers'], e: 'Le narrateur raconte de l\'extérieur l\'histoire de ses personnages.' },
-    { q: 'Le <strong>narrateur</strong>, c\'est…', r: 'celui qui raconte l\'histoire', f: ['celui qui l\'a écrite', 'celui qui l\'illustre'], e: 'Attention : l\'<strong>auteur</strong> écrit le livre, le <strong>narrateur</strong> raconte dans le livre.' },
+    { q: 'Que désigne le <strong>narrateur</strong> ?', r: 'celui qui raconte l\'histoire', f: ['celui qui l\'a écrite', 'celui qui l\'illustre'], e: 'Attention : l\'<strong>auteur</strong> écrit le livre, le <strong>narrateur</strong> raconte dans le livre.' },
     { q: 'La <strong>morale</strong> de la fable est…', r: 'la leçon à retenir', f: ['le titre', 'le premier vers'], e: '« Apprenez que tout flatteur vit aux dépens de celui qui l\'écoute » : c\'est la morale du <em>Corbeau et le Renard</em>.' },
     { q: 'Le <strong>schéma narratif</strong> d\'un récit commence par…', r: 'la situation initiale', f: ['le dénouement', 'la situation finale'], e: 'Situation initiale, élément perturbateur, péripéties, dénouement, situation finale.' },
-    { q: 'L\'<strong>élément perturbateur</strong>, c\'est…', r: 'l\'événement qui lance l\'histoire', f: ['la fin heureuse', 'le nom du héros'], e: 'Le loup apparaît, la tempête éclate : tout bascule, l\'aventure commence.' },
+    { q: 'Que désigne l\'<strong>élément perturbateur</strong> ?', r: 'l\'événement qui lance l\'histoire', f: ['la fin heureuse', 'le nom du héros'], e: 'Le loup apparaît, la tempête éclate : tout bascule, l\'aventure commence.' },
   ],
   '65-lire': [
-    { q: 'Le <strong>genre</strong> et le <strong>registre</strong>, c\'est…', r: 'deux choses différentes : la sorte de texte, et l\'impression qu\'il laisse', f: ['la même chose', 'deux noms de l\'auteur'], e: 'Une pièce de théâtre (genre) peut être comique ou tragique (registre).' },
+    { q: 'Le genre et le registre : est-ce que c\'est la même chose ?', r: 'deux choses différentes : la sorte de texte, et l\'impression qu\'il laisse', f: ['la même chose', 'deux noms de l\'auteur'], e: 'Une pièce de théâtre (genre) peut être comique ou tragique (registre).' },
     { q: 'Le registre <strong>épique</strong> raconte…', r: 'les exploits d\'un héros, en les grandissant', f: ['les sentiments d\'un poète', 'une petite histoire drôle'], e: 'L\'<em>Odyssée</em> d\'Homère raconte les aventures extraordinaires d\'Ulysse.' },
     { q: 'Le registre <strong>lyrique</strong> exprime…', r: 'les sentiments personnels', f: ['des exploits guerriers', 'une enquête'], e: '« Demain, dès l\'aube… » : Victor Hugo exprime son chagrin. On y trouve souvent « je ».' },
-    { q: 'Une <strong>épopée</strong>, c\'est…', r: 'un long récit des exploits d\'un héros', f: ['une courte fable', 'une recette ancienne'], e: 'L\'<em>Iliade</em> et l\'<em>Odyssée</em> sont des épopées.' },
-    { q: 'Au théâtre, une <strong>réplique</strong>, c\'est…', r: 'ce que dit un personnage avant qu\'un autre parle', f: ['le décor', 'le titre de la pièce'], e: 'Les répliques s\'enchaînent : c\'est le <strong>dialogue</strong> théâtral.' },
+    { q: 'Que désigne une <strong>épopée</strong> ?', r: 'un long récit des exploits d\'un héros', f: ['une courte fable', 'une recette ancienne'], e: 'L\'<em>Iliade</em> et l\'<em>Odyssée</em> sont des épopées.' },
+    { q: 'Au théâtre, que désigne une <strong>réplique</strong> ?', r: 'ce que dit un personnage avant qu\'un autre parle', f: ['le décor', 'le titre de la pièce'], e: 'Les répliques s\'enchaînent : c\'est le <strong>dialogue</strong> théâtral.' },
     { q: 'Les <strong>didascalies</strong> sont…', r: 'les indications pour jouer, souvent en italique', f: ['les paroles des personnages', 'les applaudissements'], e: 'Elles disent qui parle, ses gestes, son ton : « <em>Il crie</em> ».' },
     { q: 'Un long discours d\'un personnage seul sur scène est…', r: 'un monologue', f: ['un dialogue', 'une didascalie'], e: 'Le monologue d\'Harpagon dans <em>L\'Avare</em> (acte IV, scène 7) est célèbre.' },
     { q: 'Une pièce de théâtre est découpée en…', r: 'actes et scènes', f: ['chapitres et paragraphes', 'strophes et vers'], e: 'Une nouvelle scène commence quand un personnage entre ou sort.' },
@@ -5054,7 +5054,7 @@ const QUIZ = {
     { q: 'Une <strong>personnification</strong>…', r: 'prête des traits humains à une chose ou un animal', f: ['exagère beaucoup', 'oppose deux mots contraires'], e: '« La rivière chante » : la rivière agit comme une personne.' },
     { q: 'Une <strong>hyperbole</strong>…', r: 'exagère pour frapper l\'esprit', f: ['atténue la réalité', 'répète le début des vers'], e: '« Je meurs de faim », « mille fois merci ».' },
     { q: 'Un <strong>oxymore</strong> réunit…', r: 'deux mots de sens contraires', f: ['deux mots qui riment', 'deux phrases identiques'], e: '« Cette obscure clarté » (Corneille) : obscur et clair sont contraires.' },
-    { q: 'Une <strong>anaphore</strong>, c\'est…', r: 'la répétition d\'un mot en début de vers ou de phrase', f: ['une question sans réponse', 'un mot de comparaison'], e: '« Rome, l\'unique objet… / Rome, à qui… / Rome… » (Corneille).' },
+    { q: 'Que désigne une <strong>anaphore</strong> ?', r: 'la répétition d\'un mot en début de vers ou de phrase', f: ['une question sans réponse', 'un mot de comparaison'], e: '« Rome, l\'unique objet… / Rome, à qui… / Rome… » (Corneille).' },
     { q: 'Un <strong>sonnet</strong> est un poème de…', r: 'quatorze vers : deux quatrains et deux tercets', f: ['douze vers', 'quatre strophes de quatre vers'], e: '<em>Le Dormeur du val</em> de Rimbaud est un sonnet.' },
     { q: 'Dans un texte <strong>argumentatif</strong>, la <strong>thèse</strong> est…', r: 'l\'idée que l\'auteur défend', f: ['un exemple', 'le titre'], e: 'Les <strong>arguments</strong> soutiennent la thèse ; les <strong>exemples</strong> illustrent les arguments.' },
     { q: 'Un <strong>argument</strong> se distingue d\'un <strong>exemple</strong> parce qu\'il…', r: 'donne une raison, alors que l\'exemple illustre', f: ['est toujours plus court', 'se trouve à la fin'], e: '« Lire enrichit le vocabulaire » (argument) ; « en lisant Jules Verne, j\'ai appris le mot <em>scaphandre</em> » (exemple).' },
