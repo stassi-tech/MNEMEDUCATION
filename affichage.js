@@ -820,12 +820,16 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
        Tant que la question est seule au tableau (pas encore de correction), elle est centrée en hauteur, sans grand vide dessous. */
     + '.mm-enonce{color:#8fd3ff}'
     + '.mm-enonce > .mm-cours{color:#ff9ec7}'
-    + '@media (min-width:900px){.sentence-card:has(.mm-enonce > .mm-cours):not(:has(.mm-explic-tableau)):not(:has(.tx-explic)){justify-content:center}}'
+    + '@media (min-width:0px){.sentence-card:has(.mm-enonce > .mm-cours):not(:has(.mm-explic-tableau)):not(:has(.tx-explic)){justify-content:center}}'
     /* v32 (23 déc. 2026, Stéphane : « remonte Question de cours en haut ; seule la question reste centrée ») : tant que la question
        est seule, l'étiquette est accrochée en haut du tableau ; la question seule reste au milieu */
-    + '@media (min-width:900px){.sentence-card:has(.mm-enonce > .mm-cours):not(:has(.mm-explic-tableau)):not(:has(.tx-explic)){position:relative}'
+    + '@media (min-width:0px){.sentence-card:has(.mm-enonce > .mm-cours):not(:has(.mm-explic-tableau)):not(:has(.tx-explic)){position:relative}'
     + '.sentence-card:not(:has(.mm-explic-tableau)):not(:has(.tx-explic)) .mm-enonce > .mm-cours{position:absolute;top:1.6rem;left:0;right:0;float:none;width:auto}'
-    + '.sentence-card:not(:has(.mm-explic-tableau)):not(:has(.tx-explic)) .mm-enonce:has(> .mm-cours){position:static}}';
+    + '.sentence-card:not(:has(.mm-explic-tableau)):not(:has(.tx-explic)) .mm-enonce:has(> .mm-cours){position:static}}'
+    /* v33 (23 déc. 2026, Stéphane, sur tablette : « la question est presque pas visible ») : sur un écran plus étroit qu'un PC
+       (tablette, téléphone), la question seule au tableau est écrite beaucoup plus gros ; l'étiquette garde sa petite taille */
+    + '@media (max-width:899px){.sentence-card:not(:has(.mm-explic-tableau)):not(:has(.tx-explic)) .mm-enonce:has(> .mm-cours){font-size:clamp(1.5rem,5vw,2.4rem);line-height:1.4}'
+    + '.sentence-card:not(:has(.mm-explic-tableau)):not(:has(.tx-explic)) .mm-enonce > .mm-cours{font-size:.55em}}';
   document.head.appendChild(st);
 
   /* 4. la voix */
