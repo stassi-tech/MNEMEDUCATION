@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v13",
- "maj": "2026-12-23T00:08:35.385Z",
+ "maj": "2026-12-23T00:20:05.417Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -1244,7 +1244,7 @@
     "\"The School of Athens\" by Raffaello Sanzio da Urbino.jpg",
     "Raphaël, \"L’École d’Athènes\", 1511, Musées du Vatican"
    ],
-   "docOu": "c"
+   "legOu": "c"
   },
   "qdmbdvy": {
    "doc": [
@@ -2460,6 +2460,19 @@
   "q149cysq": {
    "sansImages": [
     "f:yvainlion"
+   ]
+  },
+  "q187l1d": {
+   "doc": [
+    "\"The School of Athens\" by Raffaello Sanzio da Urbino.jpg",
+    "Raphaël, \"L’École d’Athènes\", 1511, Musées du Vatican"
+   ],
+   "q": "Que fait Euclide, en bas à droite de la fresque de Raphaël?"
+  },
+  "q1iwwjxm": {
+   "doc": [
+    "\"The School of Athens\" by Raffaello Sanzio da Urbino.jpg",
+    "Raphaël, \"L’École d’Athènes\", 1511, Musées du Vatican"
    ]
   }
  },
