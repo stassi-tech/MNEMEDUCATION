@@ -82,7 +82,7 @@
     "Sur la pierre levée de Poitiers.jpg",
     "La Pierre levée de Poitiers, dessinée par Albert Robida en 1886 pour le <em>Pantagruel</em> de Rabelais"
    ],
-   "q": "La Pierre levée de Poitiers, sur ce dessin, est un <strong>dolmen</strong>. À quelle époque est-ce que les menhirs et les dolmens ont été dressés ?",
+   "q": "La Pierre levée de Poitiers, sur ce dessin, est un <strong>dolmen</strong>. À quelle époque de la Préhistoire est-ce que les menhirs et les dolmens ont été dressés ?",
    "e": "Les grandes pierres levées (<strong>menhirs</strong>) et les tombes faites de grandes dalles (<strong>dolmens</strong>), comme la Pierre levée de Poitiers, datent du <strong>Néolithique</strong>."
   },
   "ql1fsgs": {
@@ -177,7 +177,7 @@
     "Jules Eugène Lenepveu, Jeanne d'Arc en armure devant Orléans, 1886-1890"
    ],
    "docOu": "c",
-   "q": "Quelle ville Jeanne d'Arc a-t-elle délivrée des Anglais en 1429 ?"
+   "q": "Quelle ville est-ce que Jeanne d'Arc a délivrée des Anglais en 1429 ?"
   },
   "q1qkonto": {
    "doc": [
@@ -398,7 +398,7 @@
     "Jules-Eugène Lenepveu, Le Couronnement de Charles VII avec Jeanne d’Arc debout derrière lui, 1890"
    ],
    "docOu": "c",
-   "q": "Dans quelle ville le roi Charles VII a-t-il été sacré ?"
+   "q": "En 1429, grâce à Jeanne d'Arc, dans quelle ville est-ce que le roi de France Charles VII a été sacré ?"
   },
   "q1o8mflm": {
    "doc": [
@@ -518,7 +518,7 @@
     "La Galerie des Glaces du Château de Versailles"
    ],
    "docOu": "c",
-   "q": "Comment s'appelle la grande salle de miroirs de Versailles ?"
+   "q": "Au château de Versailles, construit pour Louis XIV au XVIIe siècle, comment s'appelle la grande salle de miroirs ?"
   },
   "qk2lyl": {
    "doc": [
@@ -561,7 +561,7 @@
    "docOu": "c"
   },
   "q1iap5k": {
-   "q": "Comment nommer la cérémonie où le roi reçoit l'huile sainte, à Reims ?",
+   "q": "Au Moyen Âge, en France, comment nommer la cérémonie où le roi reçoit l'huile sainte, à Reims ?",
    "doc": [
     "Panthéon - Le Sacre de Charles VII (hlw16 0302) cropped.jpg",
     "Jules-Eugène Lenepveu, Le Couronnement de Charles VII avec Jeanne d’Arc debout derrière lui, 1890"
@@ -569,7 +569,7 @@
    "docOu": "c"
   },
   "qd74h6y": {
-   "q": "Comment nommer une suite de rois d'une même famille ?",
+   "q": "Dans le royaume de France, comme au temps des Capétiens, comment nommer une suite de rois d'une même famille ?",
    "e": "Une <strong>dynastie</strong> : la dynastie des Capétiens est suivie par la dynastie des Valois."
   },
   "qtdmvob": {
@@ -632,7 +632,7 @@
     "Rosetta Stone - front face - corrected image.jpg",
     "La pierre de Rosette"
    ],
-   "q": "Dans quelle langue, que Champollion connaissait, le texte de la pierre de Rosette était-il aussi écrit ?"
+   "q": "Dans quelle langue, que Champollion connaissait, est-ce que le texte de la pierre de Rosette était aussi écrit ?"
   },
   "qpy71pf": {
    "legOu": "c"
@@ -811,7 +811,7 @@
     "Pont du Gard (30).jpg",
     "Le pont du Gard, près de Nîmes"
    ],
-   "q": "A quoi servait le pont du Gard ?",
+   "q": "En Gaule romaine, au Ier siècle, à quoi servait le pont du Gard ?",
    "docOu": "qc"
   },
   "q1abom4g": {
@@ -875,7 +875,7 @@
     "Hans Holbein the Younger - The Ambassadors.jpg",
     "Hans Holbein le Jeune, Les Ambassadeurs, 1533"
    ],
-   "q": "Dans \"Les Ambassadeurs\"  Hans Holbein fait le portrait à gauche de Jean de Dinteville. Pour quel roi de France celui-ci était-il ambassadeur ?"
+   "q": "Dans \"Les Ambassadeurs\"  Hans Holbein fait le portrait à gauche de Jean de Dinteville. Pour quel roi de France est-ce que celui-ci était ambassadeur ?"
   },
   "qm488p2": {
    "doc": [
@@ -903,14 +903,14 @@
     "JulesFerryBonnat.jpg",
     "Jules Ferry, par Léon Bonnat"
    ],
-   "q": "En France, comment est l'école après les lois de Jules Ferry ?"
+   "q": "En France, comment est l'école après les lois de Jules Ferry, dans les années 1880 ?"
   },
   "q16h2hy0": {
    "doc": [
     "JulesFerryBonnat.jpg",
     "Jules Ferry, par Léon Bonnat"
    ],
-   "q": "Qu'a fait Jules Ferry pour l'école en France ?"
+   "q": "En France, dans les années 1880, qu'a fait le ministre Jules Ferry pour l'école ?"
   },
   "qgprepe": {
    "doc": [
@@ -960,7 +960,7 @@
     "Lionel Royer - Vercingetorix Throwing down His Weapons at the feet of Julius Caesar.jpg",
     "Vercingétorix jette ses armes aux pieds de César, peint par Lionel Royer en 1899"
    ],
-   "q": "Où Vercingétorix a-t-il été vaincu par les Romains?",
+   "q": "En 52 avant Jésus-Christ, où est-ce que le chef gaulois Vercingétorix a été vaincu ?",
    "legOu": "c"
   },
   "q13twgtj": {
@@ -1010,7 +1010,7 @@
     "La statue d'Auguste dite « de Prima Porta »"
    ],
    "docOu": "c",
-   "q": "Quel titre le Sénat a-t-il donné à Octave ?"
+   "q": "À Rome, en 27 avant Jésus-Christ, quel titre est-ce que le Sénat a donné à Octave ?"
   },
   "qgpmflp": {
    "doc": [
@@ -1141,7 +1141,7 @@
     "Claude Monet - The Rue Montorgueil in Paris. Celebration of June 30, 1878 - Google Art Project.jpg",
     "Claude Monet, \"La rue Montorgueil à Paris. Célébration du 30 juin 1878\", 1878"
    ],
-   "q": "\"La rue Montorgueil à Paris. Célébration du 30 juin 1878\" : comment Monet a-t-il peint les drapeaux ?",
+   "q": "\"La rue Montorgueil à Paris. Célébration du 30 juin 1878\" : comment est-ce que Monet a peint les drapeaux ?",
    "docOu": "c"
   },
   "qsh36xf": {
@@ -1158,7 +1158,7 @@
     "Intérieur de la grotte de Lascaux. Peinture rupestre préhistorique."
    ],
    "docOu": "c",
-   "q": "Comment est nommé l'art de peindre sur les parois des grottes ?",
+   "q": "À la Préhistoire, comment est nommé l'art de peindre sur les parois des grottes ?",
    "e": "Il s'agit de l'<strong>art pariétal</strong> comme dans la grotte de Lascaux.\n"
   },
   "qubtgry": {
@@ -1208,7 +1208,7 @@
      "Robert Delaunay, La Tour Eiffel,1910"
     ]
    ],
-   "q": "Quel monument parisien Robert Delaunay a-t-il souvent peint ?"
+   "q": "Quel monument parisien est-ce que Robert Delaunay a souvent peint ?"
   },
   "q1p8bhiw": {
    "doc": [
@@ -1268,7 +1268,7 @@
     " Ernst Ludwig Kirchner, \"Autoportrait en tant que soldat\", 1915"
    ],
    "docOu": "c",
-   "q": "Autoportrait en tant que soldat :  Ernst Ludwig Kirchner a-t-il vraiment perdu sa main à la guerre ?"
+   "q": "Autoportrait en tant que soldat :  est-ce qu'Ernst Ludwig Kirchner a vraiment perdu sa main à la guerre ?"
   },
   "q1ldviqi": {
    "doc": [
@@ -1360,7 +1360,7 @@
     "Affiche publicitaire annonçant la publication de \"Germinal\" en feuilleton dans le journal \"Gil Bas\", 1884"
    ],
    "docOu": "c",
-   "q": "Émile Zola : que raconte le roman \"Germinal ?\""
+   "q": "Que raconte Germinal, le roman d'Émile Zola paru en 1885 ?"
   },
   "q17w6uom": {
    "doc": [
@@ -1431,7 +1431,7 @@
     " Henri Jules Jean Geoffroy, \"En classe, le travail des petits\", 1889"
    ],
    "docOu": "c",
-   "q": "Avec quoi écrivaient les élèves d'autrefois ?"
+   "q": "À l'école de Jules Ferry, à la fin du XIXe siècle, avec quoi écrivaient les élèves ?"
   },
   "qvty44b": {
    "doc": [
@@ -1621,7 +1621,7 @@
    "q": "Comment s'appelle le massacre de protestants de 1572 ?"
   },
   "qmagvcb": {
-   "q": "Où peut-on voir \"Le Sacre de Napoléon\" aujourd'hui ?",
+   "q": "Où est-ce qu'on peut voir \"Le Sacre de Napoléon\" aujourd'hui ?",
    "doc": [
     "Le Sacre de Napoléon, David, 1804.jpg",
     "\t Jacques-Louis David, \"Le Sacre de l’empereur Napoléon Ier et le couronnement de l’impératrice Joséphine dans la cathédrale Notre-Dame de Paris, le 2 décembre 1804\", 1807"
@@ -1707,7 +1707,7 @@
      ""
     ]
    ],
-   "q": "Où est-ce qu'on peut voir \"La Marseillaise\" sculptée dans la pierre ?"
+   "q": "À Paris, sur quel monument du XIXe siècle est-ce qu'on peut voir la Marseillaise sculptée dans la pierre ?"
   },
   "qa9i7tv": {
    "doc": [
@@ -1800,7 +1800,7 @@
    "docOu": "c"
   },
   "qjaeqak": {
-   "q": "Comment s'appelait la colline où votaient les citoyens athéniens dans l'Antiquité ?"
+   "q": "À Athènes, au Ve siècle avant Jésus-Christ, comment s'appelait la colline où votaient les citoyens ?"
   },
   "qhali3g": {
    "doc": [
@@ -1841,7 +1841,7 @@
      "Un an plus tard, Clovis se venge"
     ]
    ],
-   "q": "Que s'est-il passé à Soissons ?"
+   "q": "En 486, dans l'armée de Clovis, roi des Francs, qu'est-ce qui s'est passé à Soissons ?"
   },
   "q1vhcirr": {
    "doc": [
@@ -2040,7 +2040,7 @@
    "e": "causé par les activités humaines. Des accidents dans une centrale nucléaire (comme à Tchernobyl en 1986 ; ou à Fukushima en 2011)  sont des risques <strong>anthropiques</strong>."
   },
   "qbp0b6o": {
-   "q": "Que montre ce panneau de mosaïque de coquillages et de lapis-lazuli, l'« Étendard d'Ur » ?"
+   "q": "Dans l'Antiquité, au Proche-Orient et en Égypte, que montre ce panneau de mosaïque de coquillages et de lapis-lazuli, l'« Étendard d'Ur » ?"
   },
   "q1u6pidl": {
    "doc": [
@@ -2059,7 +2059,7 @@
    "e": "Jeanne d'Arc délivre Orléans des Anglais en <strong>1429</strong>."
   },
   "q1noe5vi": {
-   "q": "Comment appelle-t-on aujourd'hui le maître de l'école primaire ?"
+   "q": "Comment nommer aujourd'hui le maître de l'école primaire ?"
   },
   "q1b8zcih": {
    "doc": [
@@ -2099,23 +2099,23 @@
    ]
   },
   "q17b8dq8": {
-   "q": "Pourquoi un tableau ancien est-il une trace du passé ?",
+   "q": "Pourquoi est-ce qu'un tableau ancien est une trace du passé ?",
    "doc": [
     "The Harvesters.jpg",
     "Pieter Bruegel l’Ancien, Les Moissonneurs, 1565"
    ]
   },
   "q1erw3cc": {
-   "q": "Que s'est-il passé pour la Gaule après la bataille d'Alésia ?"
+   "q": "Qu'est-ce qui s'est passé pour la Gaule après la défaite de Vercingétorix à Alésia, en 52 avant Jésus-Christ ?"
   },
   "q1iem326": {
-   "q": "Que veut dire « école laïque » ?"
+   "q": "Depuis les lois de Jules Ferry, dans les années 1880, que veut dire « école laïque » ?"
   },
   "q16nz3w4": {
-   "q": "Dans quelle ville siège le Parlement européen ?"
+   "q": "Dans quelle ville siège le Parlement européen, que Simone Veil a présidé à partir de 1979 ?"
   },
   "qj5dqjc": {
-   "q": "Comment se protège-t-on aujourd'hui des submersions marines ?"
+   "q": "Comment est-ce qu'on se protège aujourd'hui des submersions marines ?"
   },
   "q1wvdk5z": {
    "doc": [
@@ -2144,10 +2144,10 @@
    "docOu": "c"
   },
   "q77ia2v": {
-   "q": "Quelle mer était au centre de l'Empire romain ?"
+   "q": "Au Ier siècle, au temps de l'empereur Auguste, quelle mer était au centre de l'Empire romain ?"
   },
   "q5klkkx": {
-   "q": "Contre qui Octave a-t-il gagné la bataille d'Actium ?"
+   "q": "En 31 avant Jésus-Christ, en Grèce, contre qui est-ce qu'Octave, le futur empereur romain Auguste, a gagné la bataille d'Actium ?"
   },
   "qybnpnb": {
    "q": "Dans quel pays se trouve la ville de Delft ?"
@@ -2172,7 +2172,7 @@
     "Des foules de patriotes français bordent les Champs-Élysées pour célébrer la libération de Paris, le 26 août 1944"
    ],
    "docOu": "c",
-   "q": "Quand Paris a-t-il été libéré de l'occupation nazie?"
+   "q": "Pendant la Seconde Guerre mondiale, quand est-ce que Paris a été libéré de l'occupation allemande ?"
   },
   "q1imyuxu": {
    "doc": [
@@ -2182,21 +2182,21 @@
    "docOu": "c"
   },
   "qve8d61": {
-   "q": "Dans le tableau \"La Montagne Sainte-Victoire avec un grand pin\" de Paul Cézanne, où les gens ont-ils construit leurs maisons ?",
+   "q": "Dans le tableau \"La Montagne Sainte-Victoire avec un grand pin\" de Paul Cézanne, où est-ce que les gens ont construit leurs maisons ?",
    "doc": [
     "Mont Sainte-Victoire with Large Pine, by Paul Cézanne.jpg",
     "Paul Cézanne, \"La Montagne Sainte-Victoire avec un grand pin\", 1887"
    ]
   },
   "q14ai8df": {
-   "q": "Dans le tableau \"La Montagne Sainte-Victoire avec un grand pin\" de Paul Cézanne : quel arbre voit-on au premier plan ?",
+   "q": "Dans le tableau \"La Montagne Sainte-Victoire avec un grand pin\" de Paul Cézanne : quel arbre est-ce qu'on voit au premier plan ?",
    "doc": [
     "Mont Sainte-Victoire with Large Pine, by Paul Cézanne.jpg",
     "Paul Cézanne, \"La Montagne Sainte-Victoire avec un grand pin\", 1887"
    ]
   },
   "q1hpwtvi": {
-   "q": "Dans quelle ville que Rouget de Lisle a-t-il écrit \"La Marseillaise\"  ?",
+   "q": "En 1792, dans quelle ville est-ce que Rouget de Lisle a écrit la Marseillaise ?",
    "doc": [
     "Pils rouget lisle chantant marseillaise mb (Musée).jpg",
     "Rouget de Lisle, compositeur de « La Marseillaise », chante la chanson pour la première fois chez Dietrich, maire de Strasbourg (peinture de 1849 d’Isidore Pils, Musée historique de Strasbourg)."
@@ -2209,10 +2209,10 @@
     "Rouget de Lisle, compositeur de « La Marseillaise », chante la chanson pour la première fois chez Dietrich, maire de Strasbourg (peinture de 1849 d’Isidore Pils, Musée historique de Strasbourg)."
    ],
    "docOu": "c",
-   "q": "Pourquoi \"La Marseillaise\" est-elle nommée ainsi ?"
+   "q": "En 1792, pourquoi est-ce que le chant de Rouget de Lisle s'appelle la Marseillaise ?"
   },
   "q5i6kuj": {
-   "q": "Qu'est-ce que \"La Marseillaise\" est devenue ?",
+   "q": "Depuis 1879, qu'est-ce que la Marseillaise, le chant de Rouget de Lisle, est devenue ?",
    "doc": [
     "Pils rouget lisle chantant marseillaise mb (Musée).jpg",
     "Rouget de Lisle, compositeur de « La Marseillaise », chante la chanson pour la première fois chez Dietrich, maire de Strasbourg (peinture de 1849 d’Isidore Pils, Musée historique de Strasbourg)."
@@ -2225,7 +2225,7 @@
     "Claude Monet, \"La rue Montorgueil à Paris. Célébration du 30 juin 1878\", 1878"
    ],
    "docOu": "c",
-   "q": "Quel jour fête-t-on la fête nationale en France ?"
+   "q": "Quel jour est-ce qu'on fête la fête nationale en France ?"
   },
   "q1pzljeq": {
    "doc": [
@@ -2327,7 +2327,7 @@
    "q": "Quels bateaux géants arrivent aujourd'hui au Havre ?"
   },
   "q1a856dk": {
-   "q": "Comment le tee-shirt arrive-t-il d'Asie jusqu'en France ?"
+   "q": "Comment est-ce que le tee-shirt arrive d'Asie jusqu'en France ?"
   },
   "q1czybpz": {
    "doc": [
@@ -2341,16 +2341,16 @@
     "Portrait de François Ier, par Jean Clouet"
    ],
    "docOu": "c",
-   "q": "Quelle langue l'ordonnance de Villers-Cotterêts impose-t-elle dans les actes officiels ?"
+   "q": "En 1539, quelle langue est-ce que l'ordonnance de Villers-Cotterêts, signée par François Ier, impose dans les actes officiels ?"
   },
   "qejhs8f": {
-   "q": "Qui s'est opposé pendant les guerres de Religion ?"
+   "q": "En France, au XVIe siècle, entre qui étaient les guerres de Religion ?"
   },
   "qcr5k6r": {
-   "q": "Que transportaient les navires négriers ?"
+   "q": "Du XVIe au XIXe siècle, sur l'océan Atlantique, que transportaient les navires négriers ?"
   },
   "q13mmj85": {
-   "q": "En quelle année la Convention a-t-elle aboli l'esclavage pour la première fois ?"
+   "q": "Pendant la Révolution française, en quelle année est-ce que la Convention a aboli l'esclavage pour la première fois ?"
   },
   "q1xqoerf": {
    "doc": [
@@ -2359,7 +2359,7 @@
    ]
   },
   "qrna3b0": {
-   "q": "En quelle année les Françaises ont-elles obtenu le droit de vote ?"
+   "q": "En France, en quelle année est-ce que les femmes ont obtenu le droit de vote ?"
   },
   "qf6ucax": {
    "doc": [
@@ -2368,7 +2368,7 @@
    ]
   },
   "q21h5fg": {
-   "q": "Quel était le symbole de la France libre ?"
+   "q": "Pendant la Seconde Guerre mondiale, quel était le symbole de la France libre du général de Gaulle ?"
   },
   "qtvqy7a": {
    "doc": [
@@ -2409,38 +2409,38 @@
    ]
   },
   "q1epvjbz": {
-   "q": "Au temps d'Haroun al-Rachid, dans quelle langue les savants de Bagdad ont-ils traduit les livres grecs ?"
+   "q": "Aux VIIIe et IXe siècles, dans quelle langue est-ce que les savants de Bagdad ont traduit les livres grecs ?"
   },
   "q1ux1ukt": {
-   "q": "Que veut dire « calife » ?"
+   "q": "Au temps d'Haroun al-Rachid, au VIIIe siècle, que veut dire « calife » ?"
   },
   "q15i5bp0": {
-   "q": "D'où viennent, au départ, les chiffres que nous appelons arabes ?"
+   "q": "D'où viennent, au départ, les chiffres que nous appelons arabes, transmis à Bagdad au IXe siècle ?"
   },
   "q1gp2k8o": {
-   "q": "Au temps de Périclès, qui n'était pas citoyen à Athènes ?"
+   "q": "Au Ve siècle avant Jésus-Christ, au temps de Périclès, qui n'était pas citoyen à Athènes ?"
   },
   "qgeeru3": {
-   "q": "Au temps de Périclès, contre quelle cité Athènes est-elle entrée en guerre en 431 avant Jésus-Christ ?"
+   "q": "Au temps de Périclès, contre quelle cité est-ce qu'Athènes est entrée en guerre en 431 avant Jésus-Christ ?"
   },
   "qn4tnzl": {
-   "q": "A quelle déesse le Parthénon est-il dédié ?"
+   "q": "À Athènes, au Ve siècle avant Jésus-Christ, à quelle déesse est dédié le temple du Parthénon ?"
   },
   "q1h4j4f": {
-   "q": "Que veut dire « démocratie » ?"
+   "q": "À Athènes, au Ve siècle avant Jésus-Christ, que veut dire « démocratie » ?"
   },
   "quosmic": {
    "q": "Comment s'appelle le grand filet traîné par un chalutier ?"
   },
   "q173xffq": {
-   "q": "Où le poisson est-il vendu au retour de la pêche ?"
+   "q": "Où est-ce que le poisson est vendu au retour de la pêche ?"
   },
   "q13qh3uj": {
    "q": "A quoi servent les quotas de pêche ?"
   },
   "qkatbs4": {
    "e": "C'est être <strong>nomade</strong> ; le contraire, c'est être <strong>sédentaire</strong>.",
-   "q": "Comment nommer le fait de se déplacer sans cesse, sans habitation fixe ?"
+   "q": "À la Préhistoire, comment nommer le fait de se déplacer sans cesse, sans habitation fixe ?"
   },
   "q19b7v0w": {
    "e": "On passe des chasseurs-cueilleurs nomades à des agriculteurs <strong>sédentaires</strong>."
@@ -2599,7 +2599,7 @@
    ]
   },
   "q5oozhi": {
-   "q": "Qui était le professeur d'Alexandre le Grand ?"
+   "q": "Au IVe siècle avant Jésus-Christ, qui était le professeur du jeune Alexandre le Grand ?"
   }
  },
  "ajouts": []
