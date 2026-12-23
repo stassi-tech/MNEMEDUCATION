@@ -814,7 +814,13 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
     + '.mm-enonce:has(> .mm-cours){display:flow-root}'
     + '.mm-enonce:has(> .mm-cours) > .mm-cours{text-align:center;float:left;width:100%}'
     + '#nat-sentence:has(.mm-explic-tableau) .mm-enonce:has(> .mm-cours){font-size:clamp(1.05rem,1.7vw,1.45rem);line-height:1.55}'
-    + '#nat-sentence:has(.mm-explic-tableau) .mm-enonce > .mm-cours{font-size:.72em}';
+    + '#nat-sentence:has(.mm-explic-tableau) .mm-enonce > .mm-cours{font-size:.72em}'
+    /* v31 (23 déc. 2026, Stéphane) : la question en bleu ciel (celui du lien Wikimedia Commons), pour bien la distinguer
+       de la réponse écrite à la craie ; l'étiquette « Question de cours » reste rose ; le jaune des mots importants reste jaune.
+       Tant que la question est seule au tableau (pas encore de correction), elle est centrée en hauteur, sans grand vide dessous. */
+    + '.mm-enonce{color:#8fd3ff}'
+    + '.mm-enonce > .mm-cours{color:#ff9ec7}'
+    + '@media (min-width:900px){.sentence-card:has(.mm-enonce > .mm-cours):not(:has(.mm-explic-tableau)):not(:has(.tx-explic)){justify-content:center}}';
   document.head.appendChild(st);
 
   /* 4. la voix */
