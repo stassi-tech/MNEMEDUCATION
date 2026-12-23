@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v14",
- "maj": "2026-12-23T12:28:57.003Z",
+ "maj": "2026-12-23T12:41:47.989Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -2573,6 +2573,28 @@
     "François Auguste Ledoux d'après Eugène-Ernest Hillemacher,\"L'atelier de Gutenberg\", 1863"
    ],
    "docOu": "c"
+  },
+  "q1cjbzss": {
+   "doc": [
+    "The Scribe at Work.jpg",
+    " Jean Le Tavernier,\"Jean Miélot dans son scriptorium\" extrait des \"Miracles de Notre Dame\", f.19, 1456 environ"
+   ],
+   "docOu": "c",
+   "sansImages": [
+    "f:printer in 1568 ce"
+   ]
+  },
+  "q48dkq": {
+   "doc": [
+    "Lionel Royer - Vercingetorix Throwing down His Weapons at the feet of Julius Caesar.jpg",
+    "Vercingétorix jette ses armes aux pieds de César, peint par Lionel Royer en 1899"
+   ],
+   "legOu": "c"
+  },
+  "q1haabbr": {
+   "sansImages": [
+    "f:jean léon gérôme the death of caesar walters 37884"
+   ]
   }
  },
  "ajouts": []
