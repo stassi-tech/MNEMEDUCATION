@@ -98,7 +98,7 @@
 #nat-sentence .hg-credit:not(.mnemo-credit-visible){visibility:hidden}
 #nat-sentence .mnemo-leg-correction:not(.mnemo-credit-visible){display:none}
 .hg-doc figcaption{font-size:.82rem;color:rgba(244,241,230,.82);font-style:italic;margin-top:5px;line-height:1.3}.hg-doc .hg-credit{font-style:normal;font-size:.72rem;color:rgba(143,211,255,.85);text-decoration:underline;margin-left:4px;white-space:nowrap}
-@media (min-width:560px){#nat-sentence .mnemo-cote{display:flex;gap:18px;justify-content:center;align-items:flex-start;margin:10px auto 2px;max-width:100%}#nat-sentence .mnemo-cote>*{flex:1 1 0;min-width:0;max-width:50%;margin:0;display:block}#nat-sentence .mnemo-cote svg{width:100%;height:auto;max-height:46vh}#nat-sentence .mnemo-cote .hg-doc img{max-width:100%}#nat-sentence .mnemo-cote{align-items:center}#nat-sentence .mnemo-cote>*{flex:0 1 auto}#nat-sentence .mnemo-cote svg{height:28vh;width:auto;max-height:none;max-width:100%}#nat-sentence .mnemo-cote .hg-doc img{max-height:28vh;width:auto;max-width:100%;margin:0 auto;display:block}#nat-sentence .mnemo-cote .mm-figure img{max-height:28vh;width:auto;max-width:100%}}
+@media (min-width:0px){#nat-sentence .mnemo-cote{display:flex;gap:18px;justify-content:center;align-items:flex-start;margin:10px auto 2px;max-width:100%}#nat-sentence .mnemo-cote>*{flex:1 1 0;min-width:0;max-width:50%;margin:0;display:block}#nat-sentence .mnemo-cote svg{width:100%;height:auto;max-height:46vh}#nat-sentence .mnemo-cote .hg-doc img{max-width:100%}#nat-sentence .mnemo-cote{align-items:center}#nat-sentence .mnemo-cote>*{flex:0 1 auto}#nat-sentence .mnemo-cote svg{height:28vh;width:auto;max-height:none;max-width:100%}#nat-sentence .mnemo-cote .hg-doc img{max-height:28vh;width:auto;max-width:100%;margin:0 auto;display:block}#nat-sentence .mnemo-cote .mm-figure img{max-height:28vh;width:auto;max-width:100%}}
 .mnemo-images{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px auto 2px}.mnemo-images .hg-doc{flex:1 1 180px;max-width:340px;margin:0}.mnemo-images .hg-doc img{max-height:30vh}.hg-doc.hg-sans-image img{display:none}@media (max-width:900px){.hg-doc img{max-height:34vh}}@media (max-width:700px){.hg-doc img{max-height:26vh}#nat-sentence .mnemo-cote svg{max-height:26vh}.hg-doc figcaption{font-size:.74rem}}`;
     document.head.appendChild(st);
   }
@@ -206,6 +206,11 @@
       if (double) { const boite = fig.parentElement; fig.remove(); if (boite && boite.classList.contains('mnemo-images') && !boite.children.length) boite.remove(); }
       else vus.push({ k, l });
     });
+    /* v21 (23 déc. 2026, Stéphane, sur tablette) : une photo dont l'image sert déjà de couverture à la jaquette du livre juste
+       au-dessus est en double : on la retire (moins de défilement, et pas deux fois la même image) */
+    { const nom = (u) => { try { return decodeURIComponent(String(u || '')).replace(/^.*(FilePath\/|\/)/, '').replace(/[?#].*$/, '').replace(/_/g, ' ').toLowerCase(); } catch (e) { return ''; } };
+      const jaq = [...zone.querySelectorAll('.hg-jaquette, .mj-bloc')].map((j) => { try { return decodeURIComponent(j.innerHTML).replace(/_/g, ' ').toLowerCase(); } catch (e) { return j.innerHTML.replace(/_/g, ' ').toLowerCase(); } }).join(' ');
+      if (jaq) zone.querySelectorAll('figure.hg-doc').forEach((fig) => { if (fig.closest('.hg-jaquette, .mj-bloc')) return; const im = fig.querySelector('img'); const n = im && nom(im.getAttribute('src')); if (n && n.length > 6 && jaq.includes(n)) fig.remove(); }); }
     const estImage = (el) => el && el.nodeType === 1 && !el.classList.contains('mnemo-cote') && (el.matches('figure.hg-doc, .mnemo-images, .mm-figure.hg-lieu-correction, .mnemo-img-correction, .mm-figure') && !!el.querySelector('img, svg'));
     /* v18 (23 déc. 2026, Stéphane, « Les Ambassadeurs » : « la carte et le tableau doivent être côte à côte ») : quand la correction
        ajoute la carte du lieu et que l'image de la question est restée au-dessus, l'image descend à côté de la carte. */

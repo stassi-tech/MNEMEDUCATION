@@ -829,7 +829,25 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
     /* v33 (23 déc. 2026, Stéphane, sur tablette : « la question est presque pas visible ») : sur un écran plus étroit qu'un PC
        (tablette, téléphone), la question seule au tableau est écrite beaucoup plus gros ; l'étiquette garde sa petite taille */
     + '@media (max-width:899px){.sentence-card:not(:has(.mm-explic-tableau)):not(:has(.tx-explic)) .mm-enonce:has(> .mm-cours){font-size:clamp(1.5rem,5vw,2.4rem);line-height:1.4}'
-    + '.sentence-card:not(:has(.mm-explic-tableau)):not(:has(.tx-explic)) .mm-enonce > .mm-cours{font-size:.55em}}';
+    + '.sentence-card:not(:has(.mm-explic-tableau)):not(:has(.tx-explic)) .mm-enonce > .mm-cours{font-size:.55em}}'
+    /* v34 (23 déc. 2026, Stéphane, sur tablette) : pour ne plus avoir à faire défiler la page une fois la correction affichée :
+       la question reste bien lisible au-dessus de la correction, les images sont un peu plus petites, et sous le tableau
+       les boutons de réponse sont moins larges, avec Maître Sablier (ou le personnage de l'appli) à leur droite */
+    + '@media (max-width:899px){#nat-sentence:has(.mm-explic-tableau) .mm-enonce:has(> .mm-cours){font-size:1.3rem;line-height:1.45}'
+    + '#nat-sentence .hg-doc img{max-height:19vh}#nat-sentence .mnemo-cote svg{max-height:19vh}#nat-sentence .mnemo-cote .hg-doc img{max-height:19vh}#nat-sentence .mnemo-cote{margin-top:4px !important}#nat-sentence .hg-doc{margin-top:4px}'
+    + '.sentence-card:has(.mm-explic-tableau){padding-bottom:58px}#nat-sentence .mj-livre{max-width:min(640px,32vh)}#nat-sentence .mj-affiche{zoom:.5}}'
+    /* v35 (23 déc. 2026, Stéphane, sur smartphone : « la question est trop grande et ça se chevauche ») : sur un téléphone,
+       l'étiquette reste au-dessus de la question (sans être accrochée en haut du tableau), la question est moins grosse et
+       commence en haut du tableau ; après la réponse, elle a la taille de la correction */
+    + '@media (max-width:559px){.sentence-card:has(.mm-enonce > .mm-cours){justify-content:flex-start !important;min-height:0 !important}'
+    + '.sentence-card .mm-enonce > .mm-cours{position:static !important;float:left !important;width:100% !important}'
+    + '.sentence-card:not(:has(.mm-explic-tableau)):not(:has(.tx-explic)) .mm-enonce:has(> .mm-cours){font-size:1.3rem;line-height:1.4;margin-top:4px}'
+    + '#nat-sentence:has(.mm-explic-tableau) .mm-enonce:has(> .mm-cours){font-size:1.08rem}}'
+    + '@media (min-width:560px) and (max-width:899px){.answer-card:has(> .character-stage){display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,34%);column-gap:18px;align-items:start}'
+    + '.answer-card:has(> .character-stage) > *{grid-column:1}'
+    + '.answer-card > .character-stage{grid-column:2 !important;grid-row:1 / span 6;margin:0 !important;align-self:start}'
+    + '.answer-card .character-stage svg,.answer-card .character-stage .character{height:min(170px,19vh) !important;width:auto}'
+    + '.sentence-card{min-height:46vh !important}.answer-card .nature-button{padding-top:9px;padding-bottom:9px;min-height:0}.answer-card .nature-buttons{gap:7px}.answer-card .verdict-row{margin-top:8px}.answer-card .character-stage .bubble{font-size:.9rem}.answer-card:has(> .character-stage){padding-top:14px;padding-bottom:12px}.answer-card h2{margin-bottom:10px}}';
   document.head.appendChild(st);
 
   /* 4. la voix */
