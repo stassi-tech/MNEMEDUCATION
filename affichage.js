@@ -906,7 +906,7 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
           .replace(/(?<![\p{L}\p{N}-])([Oo]n) (?=[aeiouyàâéèêëîïôöùûüœAEIOUYÀÂÉÈÊÎÔŒ])/gu, "$1 n'");
         /* v28 (23 déc. 2026, Stéphane : « impossible de régler Hawkins dans l'atelier ») : quelques mots réglés ici, AVANT la table de
            l'atelier, pour qu'aucune écriture publiée ne puisse les défaire. */
-        const FORCES = { hawkins: 'Hôkinns' };
+        const FORCES = { hawkins: 'Hôkinnze' };   /* v29 : « Hôkinns » était lu « Hôkin » (in nasal) par Hortense : « inne » se dit sans nasale */
         t = t.replace(/(?<![\p{L}\p{N}])(hawkins)(?![\p{L}\p{N}])/giu, (m) => FORCES[m.toLowerCase()] || m);
         /* v27 (23 déc. 2026, Stéphane) : « tous » pronom se dit « touss » (« ils ont presque tous disparu », « bonjour à tous ») ;
            devant un déterminant ou un nombre (« tous les jours », « tous ces élèves », « tous deux »), il reste muet. */
