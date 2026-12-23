@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v13",
- "maj": "2026-12-22T23:33:51.200Z",
+ "maj": "2026-12-23T00:08:35.385Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -1250,8 +1250,7 @@
    "doc": [
     "\"The School of Athens\" by Raffaello Sanzio da Urbino.jpg",
     "Raphaël, \"L’École d’Athènes\", 1511, Musées du Vatican"
-   ],
-   "q": "\"L'École d'Athènes\" : qu'est-ce qu'une fresque ?"
+   ]
   },
   "q1yqgmby": {
    "doc": [
@@ -2279,10 +2278,7 @@
    "q": "Qui a réalisé le film « Les Sentiers de la gloire » ?"
   },
   "ql0mgkg": {
-   "q": "Qui a réalisé le film « Les Aventures de Robin des Bois » ?",
-   "sansImages": [
-    "f:yvainlion"
-   ]
+   "q": "Qui a réalisé le film « Les Aventures de Robin des Bois » ?"
   },
   "qrfr3o0": {
    "q": "Qui a réalisé le film « Le Voyage de Fanny » ?"
