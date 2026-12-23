@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v57';
+const APP_VERSION = 'v58';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -2375,7 +2375,7 @@ const EMC_65_EGALITE = [
   { q: 'Selon le Code civil (2015), les animaux sont…', r: 'des êtres vivants doués de sensibilité', f: ['des objets comme les autres', 'des personnes'], e: 'Depuis 2015, le Code civil reconnaît que les animaux sont des <strong>êtres vivants doués de sensibilité</strong> : leur bien-être doit être respecté.', n: 1 },
   { q: 'Une <strong>association</strong> loi 1901, c\'est…', r: 'un groupe de personnes réunies pour un but commun, sans chercher à faire de bénéfices', f: ['une entreprise', 'un parti unique'], e: 'Clubs sportifs, Restos du cœur, associations de parents : la loi de <strong>1901</strong> garantit la liberté d\'association.', n: 1 },
   { q: 'Lors d\'une catastrophe (inondation, incendie), la sécurité civile organise…', r: 'les secours et la protection des personnes et des biens', f: ['les élections', 'la fête nationale'], e: 'Pompiers, bénévoles, État et collectivités : la loi du <strong>13 août 2004</strong> organise la sécurité civile ; chacun doit aussi savoir comment réagir.', n: 1 },
-  { q: 'Simone Veil, ministre puis première présidente du Parlement européen élu, est connue pour…', r: 'son combat pour les droits des femmes et la construction européenne', f: ['avoir inventé le vaccin contre la rage', 'avoir écrit la Marseillaise'], e: 'Rescapée d\'Auschwitz, <strong>Simone Veil</strong> fait voter la loi de 1975 sur l\'IVG et préside le premier Parlement européen élu au suffrage universel (1979).', doc: ['Tombeau de Simone Veil et d\'Antoine Veil 3.jpg', 'Le tombeau de Simone Veil et de son mari, au Panthéon'], n: 1 },
+  { q: 'Simone Veil, ministre puis première présidente du Parlement européen élu, est connue pour…', r: 'son combat pour les droits des femmes et la construction européenne', f: ['avoir inventé le vaccin contre la rage', 'avoir écrit la Marseillaise'], e: 'Rescapée d\'Auschwitz, <strong>Simone Veil</strong> fait voter la loi de 1975 sur l\'IVG et préside le premier Parlement européen élu au suffrage universel (1979).', doc: ['Simone Veil bij uitreiking Four Freedoms Awards in Middelburg, Bestanddeelnr 933-0124 - Restoration.jpg', 'Simone Veil en 1990'], n: 1 },
   { q: 'Une discrimination est…', r: 'interdite et punie par la loi', f: ['autorisée dans certains magasins', 'un simple oubli'], e: 'La loi protège l\'égalité de tous.' },   /* v24 */
   { q: 'Le Défenseur des droits aide…', r: 'les personnes victimes de discriminations', f: ['les candidats aux élections', 'les entreprises à vendre'], e: 'On peut le saisir gratuitement.' },   /* v24 */
 ];
