@@ -22,7 +22,7 @@
    le total reste de 4 000 : on a retiré autant de questions fabriquées en français et en sciences.
    Une question : [identifiant, catégorie, niveau, question, bonne réponse, [mauvaises réponses], explication, voix, figure, images de la correction]
    ============================================================ */
-const APP_VERSION = 'v9';
+const APP_VERSION = 'v10';
 const $ = (id) => document.getElementById(id);
 const CATS = {
   fr: { nom: 'Français', court: 'Français', coul: '#9a5b2a' },
@@ -58,7 +58,7 @@ if (!Array.isArray(reglages.niveaux) || !reglages.niveaux.length) reglages.nivea
 const charges = {};   /* une promesse par niveau : un fichier n'est jamais chargé deux fois, même si on le demande deux fois de suite */
 function chargeNiveaux(L) {
   return Promise.all(L.map((n) => charges[n] || (charges[n] = new Promise((ok, ko) => {
-    const s = document.createElement('script'); s.src = `questions-${n}.js?v=7`;
+    const s = document.createElement('script'); s.src = `questions-${n}.js?v=8`;
     s.onload = ok; s.onerror = () => { delete charges[n]; ko(); }; document.head.appendChild(s);
   }))));
 }

@@ -125,7 +125,10 @@
         const B = ((ev('QUIZ') || {})[cle] || []).filter((x) => x && Array.isArray(x.doc));
         if (B.length && Array.isArray(L)) L.forEach((q) => {
           const t = net(q.enonce).replace(/…/g, '');
-          const x = B.find((y) => t.includes(net(y.q).replace(/…/g, '').slice(0, 70)));
+          /* v19 : la question la plus longue qui colle vraiment (au moins 15 lettres), et pas la première venue :
+             un texte court contenu dans un autre énoncé attachait l'image d'une autre question */
+          let x = null, lx = 0;
+          B.forEach((y) => { const k = net(y.q).replace(/…/g, '').trim().slice(0, 70); if (k.length >= 15 && k.length > lx && t.includes(k)) { x = y; lx = k.length; } });
           if (x) q.figure = imagesDe(x, q.figure);
         });
         return L;
