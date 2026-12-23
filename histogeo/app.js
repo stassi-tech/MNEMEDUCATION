@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v78';
+const APP_VERSION = 'v81';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -451,7 +451,7 @@ function voixHisto(t) {
      « centième temple » et « Le Moyen Âge » « cinquantième Moyen Âge ». « XVe et XVIe siècles » : les deux. */
   const ordRomain = (m, r, suf) => { const n = romainVersNombre(r); return n === 1 ? (suf === 're' ? 'première' : 'premier') : ordinal(n); };
   s = s.replace(/\b((?:[IVXLC]+(?:er|re|e)\s*(?:et|ou|au|à|,|-|–)\s*)*[IVXLC]+(?:er|re|e))(?=\s+(?:siècles?|millénaires?|République|Empire|Reich|croisade|dynastie|arrondissement|congrès|concile)\b)/g,
-    (groupe) => groupe.replace(/\b([IVXLC]+)(er|re|e)\b/g, ordRomain).replace(/\s*[-–]\s*/g, ' au '));
+    (groupe) => groupe.replace(/\s*[-–]\s*/g, ' au ').replace(/\b([IVXLC]+)(er|re|e)\b/g, ordRomain));   /* 23 déc. : les tirets d'abord, sinon « dix-septième » devenait « dix au septième » */
   s = s.replace(/\ban ([IVX]+)\b/g, (m, r) => `an ${enLettres(romainVersNombre(r))}`);
   s = s.replace(/\b([A-ZÉ][\p{L}-]+) Ier\b/gu, '$1 premier').replace(/\b([A-ZÉ][\p{L}-]+) Ire\b/gu, '$1 première');
   /* les rois, les reines, les papes : « Louis XIV », « Ramsès II » ; « François Ier » est déjà « premier » */
@@ -1300,7 +1300,7 @@ const CE_PREHIST = [
   { q: 'À la Préhistoire, comment nommer cet outil de pierre taillée des deux côtés ?', r: 'un biface', f: ['une épée', 'une charrue'], e: 'Le <strong>biface</strong> est un outil du Paléolithique, taillé sur ses deux faces, pour couper, gratter, creuser.', doc: ['Musée BA besancon biface paleolithique.jpg', 'Un biface du Paléolithique (musée de Besançon)'] },
   { q: 'Ötzi a été retrouvé dans un glacier des Alpes. À quelle époque est-ce qu\'il vivait ?', r: '3200 av. J.-C.', f: ['1789', '52 av. J.-C.'], e: '<strong>Ötzi</strong> vivait vers <strong>3200 av. J.-C.</strong>, à la fin de la Préhistoire. La glace a conservé son corps, ses vêtements et ses outils, dont une hache en cuivre.', n: 1, lieu: ['europe|lieu:le glacier où l\'on a trouvé Ötzi'] },
   { q: 'À la fin de la Préhistoire, en quelle matière est-ce que les hommes commencent à fabriquer des outils ?', r: 'en métal (cuivre, bronze)', f: ['en plastique', 'en acier inoxydable'], e: 'Les premiers <strong>métaux</strong> travaillés sont le cuivre, puis le bronze, un mélange de cuivre et d\'étain. La hache d\'Ötzi était en cuivre.', n: 1 },
-  { q: 'Quelle grande invention, vers 3000 av. J.-C., fait passer de la Préhistoire à l\'Antiquité ?', r: 'l\'écriture', f: ['l\'agriculture', 'le feu'], e: 'L\'<strong>écriture</strong> naît vers 3000 av. J.-C., en Mésopotamie et en Égypte.', n: 1, lieu: ['antique|fleuve:le Tigre', 'antique|fleuve:l\'Euphrate', 'antique|fleuve:le Nil'] },
+  { q: 'Quelle grande invention, vers 3000 av. J.-C., fait passer de la Préhistoire à l\'Antiquité ?', r: 'l\'écriture', f: ['l\'agriculture', 'le feu'], e: 'L\'<strong>écriture</strong> naît vers 3000 av. J.-C., en Mésopotamie et en Égypte.', n: 1, lieu: ['antique|region:la Mésopotamie'] },
   { q: 'À la Préhistoire, que sont Lascaux et Chauvet ?', r: 'des grottes ornées de la Préhistoire', f: ['des châteaux forts', 'des villes romaines'], e: 'Lascaux (Dordogne) et Chauvet (Ardèche) sont des <strong>grottes ornées</strong> : leurs parois sont couvertes de peintures d\'animaux.', n: 1, lieu: ['france|lieu:Lascaux', 'france|lieu:la grotte Chauvet'] },
   { q: 'À la Préhistoire, à quelle époque est-ce que les menhirs et les dolmens ont été dressés ?', r: 'au Néolithique', f: ['au Moyen Âge', 'par les Romains'], e: 'Les grandes pierres levées (<strong>menhirs</strong>) et les tombes en pierre (<strong>dolmens</strong>) datent du <strong>Néolithique</strong>.', doc: ['Menhirs de Carnac (1).jpg', 'Les menhirs de Carnac'], n: 1 },
   { q: 'Comment est-ce que les hommes de la Préhistoire faisaient du feu ?', r: 'frappaient des pierres ou frottaient deux morceaux de bois', f: ['utilisaient des allumettes', 'attendaient l\'orage tous les soirs'], e: 'Ils ont appris à faire jaillir des étincelles.' },   /* v24 */
@@ -1784,7 +1784,7 @@ const H65_PREHIST = [
   { q: 'Que montrent les premières <strong>nécropoles</strong> et les premiers <strong>sanctuaires</strong> sur les hommes du Néolithique ?', r: 'avaient des croyances et honoraient leurs morts', f: ['n\'enterraient jamais leurs morts', 'savaient écrire'], e: 'Une <strong>nécropole</strong> est un cimetière ; un <strong>sanctuaire</strong> un lieu sacré. Les tombes et les monuments montrent des croyances.', n: 1 },
   { q: 'Que désigne le Paléolithique ?', r: 'l\'âge de la pierre taillée', f: ['l\'âge du bronze', 'l\'âge de la pierre polie'], e: '« Paléo » veut dire ancien, « lithos » pierre.' },   /* v24 */
   { q: 'Que deviennent les hommes au Néolithique ?', r: 'sédentaires : ils vivent dans des villages', f: ['nomades : ils suivent les troupeaux', 'des citadins dans de grandes villes'], e: 'Avec l\'agriculture, ils se fixent : ils sont <strong>sédentaires</strong>.' },   /* v24 */
-  { q: 'Quand est-ce que l\'écriture apparaît en Mésopotamie ?', r: '3300 av. J.-C.', f: ['10 000 av. J.-C.', '500 apr. J.-C.'], e: 'L\'<strong>écriture</strong> marque le début de l\'Histoire.', lieu: ['antique|fleuve:le Tigre', 'antique|fleuve:l\'Euphrate'] },   /* v24 */
+  { q: 'Quand est-ce que l\'écriture apparaît en Mésopotamie ?', r: '3300 av. J.-C.', f: ['10 000 av. J.-C.', '500 apr. J.-C.'], e: 'L\'<strong>écriture</strong> marque le début de l\'Histoire.', lieu: ['antique|region:la Mésopotamie'] },   /* v24 */
   { q: 'Lucy est une australopithèque découverte en Éthiopie. Il y a combien de temps est-ce qu\'elle a vécu ?', r: '3,2 millions d\'années', f: ['30 000 ans', '300 millions d\'années'], e: '<strong>Lucy</strong> a été découverte en 1974.', lieu: ['monde|pays:l\'Éthiopie'] },   /* v24 */
 ];
 const H65_ORIENT = [
@@ -3078,9 +3078,9 @@ const EVENEMENTS = [
   [/premiers humains apparaissent/, ["monde|pays:l'Éthiopie"]],
   [/naissance de l'agriculture|début du Néolithique/, ['antique|fleuve:le Nil', 'antique|fleuve:le Tigre', "antique|fleuve:l'Euphrate"], ['Dagon Museum, Neolithic Sickle (2).JPG', "Une faucille du Néolithique : des lames de silex fixées dans un manche servaient à couper les épis de blé. Musée Dagon, Haïfa"],
     "L'agriculture est née au Proche-Orient, dans le <strong>Croissant fertile</strong>, une région en forme d'arc qui va de l'Égypte à la Mésopotamie. Les hommes y ont appris à cultiver le blé et l'orge, et à élever des moutons et des chèvres. Plus tard, pour arroser leurs champs, les paysans de Mésopotamie et d'Égypte ont creusé des canaux qui amènent l'eau du Tigre, de l'Euphrate et du Nil : c'est <strong>l'irrigation</strong>."],
-  [/apparition de la roue/, ['antique|fleuve:le Tigre', "antique|fleuve:l'Euphrate"]],
+  [/apparition de la roue/, ['antique|region:la Mésopotamie']],
   [/Ötzi/, ["europe|lieu:le glacier où l'on a trouvé Ötzi"]],
-  [/invention de l'écriture|écriture cunéiforme/, ['antique|fleuve:le Tigre', "antique|fleuve:l'Euphrate", 'antique|fleuve:le Nil'], ['Sales contract Shuruppak Louvre AO3766.jpg', 'Contrat sumérien : vente d’un champ et d’une maison, en écriture pré-cunéiforme, vers 2600 av. J.-C, Musée du Louvre']],
+  [/invention de l'écriture|écriture cunéiforme|écriture apparaît en Mésopotamie/, ['antique|region:la Mésopotamie'],   /* 23 déc. (Stéphane, H887) : seulement la Mésopotamie, sans le Nil ni les fleuves */ ['Sales contract Shuruppak Louvre AO3766.jpg', 'Contrat sumérien : vente d’un champ et d’une maison, en écriture pré-cunéiforme, vers 2600 av. J.-C, Musée du Louvre']],
   [/Alésia/, ['france|lieu:Alésia']],
   [/premier empereur romain/, ['antique|ville:Rome']],
   [/fin de l'Empire romain d'Occident/, [], ['Grandes Invasions Empire romain.png', "Les grandes invasions dans l'Empire romain, aux IVe et Ve siècles : les routes suivies par les peuples venus du nord et de l'est"],
@@ -4367,7 +4367,7 @@ const SAVANTS = [
     ],
     "e": "Après la défaite d'Alésia, la Gaule est devenue une province de l'Empire romain : on dit qu'elle est devenue <strong>romaine</strong>. Peu à peu, les Gaulois ont abandonné leur langue pour parler le <strong>latin</strong>, la langue des Romains, d'où vient le français. Leurs villes ont été rebâties à la romaine : Lutèce, la future Paris, ou Lugdunum, la future Lyon, ont eu leur <strong>forum</strong>, la grande place du centre, leurs <strong>thermes</strong>, des bains publics, leurs temples, leur théâtre ou leur amphithéâtre, et des aqueducs pour amener l'eau. De grandes routes romaines les reliaient. On appelle <strong>Gallo-Romains</strong> les habitants de cette Gaule devenue romaine : ils mêlaient les coutumes gauloises et romaines.",
     "doc": ["0 Théâtre romain d'Orange (1).jpg", "Le théâtre romain d'Orange, l'un des mieux conservés du monde romain"],
-    "docs": [["Musee-Cluny-frigidarium 02.JPG", "La grande salle froide des thermes de Lutèce, aujourd'hui à Paris, construite il y a environ 1 800 ans"], ["Forum romanum 6k (5760x2097).jpg", "Le forum de Rome : chaque ville gallo-romaine avait le sien, une grande place entourée de temples et de bâtiments publics"]],
+    "docs": [["Musee-Cluny-frigidarium 02.JPG", "La grande salle froide des thermes de Lutèce, aujourd'hui à Paris, construite il y a environ 1 800 ans"]],
     "docOu": "c"
    },
    {
@@ -4530,7 +4530,7 @@ const SAVANTS = [
     "e": "Le château de <strong>Versailles</strong>."
    },
    {
-    "q": "Comment surnommer Louis XIV, roi de France au XVIIe siècle ?",
+    "q": "Comment était surnommé Louis XIV, roi de France au XVIIe siècle ?",
     "r": "le Roi-Soleil",
     "f": [
      "le Roi-Lune",

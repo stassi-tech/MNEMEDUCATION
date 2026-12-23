@@ -850,14 +850,16 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
     + '#nat-sentence:has(.mnemo-cote > .hg-lieu-correction) > .mm-explic-tableau{grid-column:1;grid-row:2}'
     + '#nat-sentence:has(.mm-explic-tableau) .mnemo-cote:has(> .hg-lieu-correction){display:contents !important}'
     + '#nat-sentence .mnemo-cote > .hg-lieu-correction{grid-column:2 !important;grid-row:2;align-self:center;max-width:100% !important;margin:8px 0 0 !important}'
-    + '#nat-sentence .mnemo-cote > .hg-lieu-correction svg{width:100% !important;height:auto !important;max-height:24vh !important}'
+    + '#nat-sentence .mnemo-cote > .hg-lieu-correction svg{width:100% !important;height:auto !important;max-height:22vh !important}'
     + '#nat-sentence .mnemo-cote:has(> .hg-lieu-correction) > :not(.hg-lieu-correction){grid-column:1 / -1 !important;max-width:100% !important;margin:6px auto 0 !important}'
+    /* v44 (23 déc. 2026, Stéphane) : deux photos ou plus sous le texte se mettent côte à côte, au lieu de s'empiler */
+    + '#nat-sentence .mnemo-cote:has(> .hg-lieu-correction):has(> :not(.hg-lieu-correction) ~ :not(.hg-lieu-correction)) > :not(.hg-lieu-correction){grid-column:auto / span 1 !important;align-self:start}'
     + '#nat-sentence .mnemo-cote:has(> .hg-lieu-correction) > :not(.hg-lieu-correction) img{max-height:23vh !important;max-width:100% !important;width:auto}}'
     /* v42 (23 déc. 2026, Stéphane : « si le texte est plus grand, remonter la carte jusqu'en haut, décaler vers la gauche la
        question ») : quand la page déborde encore, la carte occupe toute la hauteur à droite, à côté de la question ET du texte */
     + '@media (min-width:560px) and (max-width:899px){#nat-sentence.mm-carte-haute > .mm-enonce{grid-column:1 !important;grid-row:1}'
     + '#nat-sentence.mm-carte-haute .mnemo-cote > .hg-lieu-correction{grid-row:1 / span 2 !important}'
-    + '#nat-sentence.mm-carte-haute .mnemo-cote > .hg-lieu-correction svg{max-height:34vh !important}#nat-sentence.mm-carte-haute .mm-enonce:has(> .mm-cours){font-size:1.25rem !important}}'
+    + '#nat-sentence.mm-carte-haute .mnemo-cote > .hg-lieu-correction svg{max-height:26vh !important}#nat-sentence.mm-carte-haute .mm-enonce:has(> .mm-cours){font-size:1.25rem !important}}'
     /* v40 : une question courte, sur une seule ligne, est centrée ; plus longue, elle reste justifiée avec un alinéa (voir plus bas) */
     + '.mm-enonce.mm-une-ligne{text-align:center !important;text-indent:0 !important}'
     /* v39 (23 déc. 2026, Stéphane, sur tablette : la question avec une image « chevauche Question de culture ») : quand la
@@ -912,7 +914,7 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
         }
       } catch (e) {} finally { enCours = false; }
     };
-    let t = null; const bientot = () => { clearTimeout(t); t = setTimeout(ajuste, 120); };
+    let t = null; const bientot = () => { clearTimeout(t); t = setTimeout(ajuste, 120); setTimeout(ajuste, 600); setTimeout(ajuste, 1500); };
     try { new MutationObserver(bientot).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
     document.addEventListener('load', (e) => { if (e.target && e.target.tagName === 'IMG') bientot(); }, true);
     window.addEventListener('resize', () => { document.querySelectorAll('#nat-sentence img').forEach((i) => { i.style.removeProperty('max-height'); }); bientot(); });
@@ -983,6 +985,24 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
   }
   function prePrononciation(t) {
     let out = String(t || '');
+    /* 23 déc. 2026 (Stéphane, sur tablette : « la voix prononce très mal 17e siècle ») : les siècles en chiffres romains
+       (« XVIIe siècle », « XVe et XVIe siècles », « Ier siècle ») et les rois (« Louis XIV ») sont écrits en toutes lettres,
+       dans toutes les applis : la voix Google des tablettes ne sait pas les lire. */
+    try {
+      const ROM = { I: 1, V: 5, X: 10, L: 50, C: 100, M: 1000 };
+      const rom = (r) => { let n = 0; for (let i = 0; i < r.length; i += 1) { const v = ROM[r[i]], w = ROM[r[i + 1]] || 0; n += v < w ? -v : v; } return n; };
+      const ordi = (n, fem) => {
+        if (n === 1) return fem ? 'première' : 'premier';
+        if (n === 2) return 'deuxième';
+        let m = enLettres(n);
+        if (n % 10 === 1 && n !== 11 && n !== 71 && n !== 91) return m + 'ième';
+        return m.replace(/cinq$/, 'cinqu').replace(/neuf$/, 'neuv').replace(/e$/, '').replace(/s$/, '') + 'ième';
+      };
+      out = out.replace(/\b((?:[IVXLC]+(?:er|re|e|ème)\s*(?:et|ou|au|à|,|-|–)\s*)*[IVXLC]+(?:er|re|e|ème))(?=\s+(?:siècles?|millénaires?|République|Empire|Reich|croisade|dynastie|arrondissement|congrès|concile)\b)/g,
+        (g) => g.replace(/\s*[-–]\s*/g, ' au ').replace(/\b([IVXLC]+)(er|re|e|ème)\b/g, (m, r, suf) => ordi(rom(r), suf === 're')));
+      out = out.replace(/\b(\p{Lu}[\p{L}-]+) Ier\b/gu, '$1 premier').replace(/\b(\p{Lu}[\p{L}-]+) Ire\b/gu, '$1 première');
+      out = out.replace(/\b(Louis|Charles|Henri|François|Philippe|Jean|Napoléon|Ramsès|Thoutmôsis|Aménophis|Édouard|Elizabeth|Élisabeth|Victor-Emmanuel|Guillaume|Pie|Jean-Paul|Benoît|Grégoire|Innocent|Léon|Urbain|Clément|Boniface|Alexandre|Frédéric|Pierre|Catherine|Nicolas|Richard|George|Georges|Jacques|Alphonse|Ferdinand|Isabelle|Rodolphe|Otton|Lothaire|Pépin|Hugues|Robert|Sixte|Jules|Paul|Constantin|Michel|Basile|Mehmed|Soliman|Sélim|Toutânkhamon|Séthi|Hatshepsout|Amenhotep|Ptolémée|Cléopâtre)\s+([IVX]{1,5})\b(?![\p{L}])/gu, (m, nom, r) => `${nom} ${enLettres(rom(r))}`);
+    } catch (e) {}
     /* unités : « 250 m » → « 250 mètres » (le singulier pour 0, 1 et les nombres à virgule plus petits que 2) */
     out = out.replace(reUnite, (m, nb, u) => { const v = Number(nb.replace(/[\s\u00a0\u202f]/g, '').replace(',', '.')); const L = UNITES[u]; return `${nb} ${v < 2 ? L[0] : L[1]}`; });
     /* 22 déc. 2026 (Stéphane) : l'atelier de prononciation a « Brueghel » (avec un h) ; le texte écrit souvent « Bruegel »,
