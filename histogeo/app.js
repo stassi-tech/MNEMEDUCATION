@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v69';
+const APP_VERSION = 'v71';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -1267,14 +1267,14 @@ const CE_TEMPS = [
   { q: 'Quelle est la plus ancienne des grandes périodes ?', r: 'la Préhistoire', f: ['l\'Antiquité', 'le Moyen Âge'], e: 'La <strong>Préhistoire</strong> commence avec les premiers humains, il y a environ 3 millions d\'années.', frise: {} },
   { q: 'Quelle période vivons-nous aujourd\'hui ?', r: 'l\'Époque contemporaine', f: ['les Temps modernes', 'le Moyen Âge'], e: 'Depuis <strong>1789</strong> (la Révolution française), c\'est l\'<strong>Époque contemporaine</strong> : la nôtre.', frise: { an: 2026, etiquette: 'aujourd\'hui' } },
   { q: 'Quelle invention marque la fin de la Préhistoire, vers 3000 av. J.-C. ?', r: 'l\'écriture', f: ['la roue', 'le feu'], e: 'Avec l\'<strong>écriture</strong>, vers 3000 av. J.-C., commence l\'Antiquité : on peut enfin lire ce que les hommes ont écrit.', frise: { an: -3000, etiquette: 'l\'écriture' } },
-  { q: 'Le Moyen Âge commence en <strong>476</strong>. Que se passe-t-il cette année-là ?', r: 'la fin de l\'Empire romain d\'Occident', f: ['la découverte de l\'Amérique', 'la Révolution française'], e: 'En <strong>476</strong>, le dernier empereur romain d\'Occident perd son trône : l\'Antiquité s\'achève, le Moyen Âge commence.', frise: { an: 476, etiquette: '476' }, n: 1 },
-  { q: 'Les Temps modernes commencent en <strong>1492</strong>. Que se passe-t-il cette année-là ?', r: 'Christophe Colomb arrive en Amérique', f: ['les Romains conquièrent la Gaule', 'la Révolution française commence'], e: 'En <strong>1492</strong>, Christophe Colomb atteint l\'Amérique : les Européens découvrent un « Nouveau Monde ».', frise: { an: 1492, etiquette: '1492' }, n: 1 },
+  { q: 'Le Moyen Âge commence en <strong>476</strong>. Qu\'est-ce qui se passe cette année-là ?', r: 'la fin de l\'Empire romain d\'Occident', f: ['la découverte de l\'Amérique', 'la Révolution française'], e: 'En <strong>476</strong>, le dernier empereur romain d\'Occident perd son trône : l\'Antiquité s\'achève, le Moyen Âge commence.', frise: { an: 476, etiquette: '476' }, n: 1 },
+  { q: 'Les Temps modernes commencent en <strong>1492</strong>. Qu\'est-ce qui se passe cette année-là ?', r: 'Christophe Colomb arrive en Amérique', f: ['les Romains conquièrent la Gaule', 'la Révolution française commence'], e: 'En <strong>1492</strong>, Christophe Colomb atteint l\'Amérique : les Européens découvrent un « Nouveau Monde ».', frise: { an: 1492, etiquette: '1492' }, n: 1 },
   { q: 'Avec quel événement est-ce que l\'Époque contemporaine commence, en <strong>1789</strong> ?', r: 'la Révolution française', f: ['la fin de l\'Empire romain', 'l\'invention de l\'écriture'], e: 'En <strong>1789</strong>, la Révolution française met fin à la monarchie absolue : c\'est le début de l\'Époque contemporaine.', frise: { an: 1789, etiquette: '1789' }, n: 1 },
   { q: 'Que désigne une <strong>figure historique</strong> ?', r: 'une personne qui a marqué l\'histoire', f: ['un dessin dans un livre', 'une période de l\'histoire'], e: 'Une figure historique est un homme ou une femme qui a marqué son époque : Vercingétorix, Jeanne d\'Arc, Louis XIV, Napoléon, Marie Curie…', n: 1 },
   { q: 'Qui est cette reine du Moyen Âge, mère de Saint Louis, qui a gouverné le royaume pendant l\'enfance de son fils ?', r: 'Blanche de Castille', f: ['Cléopâtre', 'Marie Curie'], e: '<strong>Blanche de Castille</strong> (XIIIe siècle) a gouverné le royaume de France pendant que son fils Louis IX était un enfant.', doc: ['Blanche of Castile and King Louis IX of France.jpg', 'Blanche de Castille et son fils Louis IX, enluminure du XIIIe siècle'], n: 1 },
 ];
 const CE_TRACES = [
-  { q: 'Comment connaît-on la vie des hommes de la Préhistoire, qui n\'écrivaient pas ?', r: 'grâce aux traces qu\'ils ont laissées', f: ['grâce à leurs livres', 'grâce à leurs photos'], e: 'Ossements, outils, peintures des grottes : les <strong>traces du passé</strong> nous renseignent quand il n\'y a pas d\'écrits.' },
+  { q: 'Comment est-ce qu\'on connaît la vie des hommes de la Préhistoire, qui n\'écrivaient pas ?', r: 'grâce aux traces qu\'ils ont laissées', f: ['grâce à leurs livres', 'grâce à leurs photos'], e: 'Ossements, outils, peintures des grottes : les <strong>traces du passé</strong> nous renseignent quand il n\'y a pas d\'écrits.' },
   { q: 'Qui fouille le sol pour retrouver les traces du passé ?', r: 'l\'archéologue', f: ['l\'archiviste', 'le boulanger'], e: 'L\'<strong>archéologue</strong> fouille le sol avec soin pour retrouver des objets, des os, des ruines.' },
   { q: 'Qui conserve et range les documents écrits anciens (actes, lettres, registres) ?', r: 'l\'archiviste', f: ['l\'archéologue', 'le médecin'], e: 'L\'<strong>archiviste</strong> garde les documents écrits dans les archives, pour qu\'on puisse les consulter.' },
   { q: 'Qui étudie toutes les traces pour raconter et expliquer le passé ?', r: 'l\'historien ou l\'historienne', f: ['l\'archiviste', 'le géographe'], e: 'L\'<strong>historien</strong> (ou l\'<strong>historienne</strong>) croise les traces et les écrits pour comprendre et raconter le passé.' },
@@ -1292,7 +1292,7 @@ const CE_PREHIST = [
   { q: 'Les chasseurs-cueilleurs se déplaçaient sans cesse pour suivre les animaux. Quel mot désigne ces peuples ?', r: 'nomades', f: ['sédentaires', 'paysans'], e: '<strong>Nomade</strong> : qui se déplace sans cesse, sans habitation fixe.' },
   { q: 'Qu\'est-ce que les hommes inventent au <strong>Néolithique</strong> ?', r: 'l\'agriculture et l\'élevage', f: ['l\'imprimerie', 'l\'électricité'], e: 'Vers 10 000 à 9 000 ans av. J.-C., au Proche-Orient, les hommes se mettent à cultiver la terre et à élever des animaux : c\'est le <strong>Néolithique</strong>.' },
   { q: 'Les premiers agriculteurs restent près de leurs champs et construisent des villages. Que deviennent ces agriculteurs ?', r: 'sédentaires', f: ['nomades', 'chevaliers'], e: '<strong>Sédentaire</strong> : qui vit au même endroit. Les agriculteurs ne peuvent pas abandonner leurs champs.' },
-  { q: 'Cette peinture de lions a été faite sur la paroi d\'une grotte. Comment appelle-t-on cet art ?', r: 'l\'art pariétal', f: ['l\'art roman', 'la bande dessinée'], e: 'L\'<strong>art pariétal</strong> est peint ou gravé sur les parois des grottes (du latin <em>paries</em>, « paroi »). Ici, une réplique de la grotte Chauvet.', doc: ['Lions painting, Chauvet Cave (museum replica).jpg', 'Lions peints dans la grotte Chauvet (Ardèche), réplique'] },
+  { q: 'Cette peinture de lions a été faite sur la paroi d\'une grotte. Comment nommer cet art ?', r: 'l\'art pariétal', f: ['l\'art roman', 'la bande dessinée'], e: 'L\'<strong>art pariétal</strong> est peint ou gravé sur les parois des grottes (du latin <em>paries</em>, « paroi »). Ici, une réplique de la grotte Chauvet.', doc: ['Lions painting, Chauvet Cave (museum replica).jpg', 'Lions peints dans la grotte Chauvet (Ardèche), réplique'] },
   { q: 'Comment nommer cet outil de pierre taillée des deux côtés ?', r: 'un biface', f: ['une épée', 'une charrue'], e: 'Le <strong>biface</strong> est un outil du Paléolithique, taillé sur ses deux faces, pour couper, gratter, creuser.', doc: ['Musée BA besancon biface paleolithique.jpg', 'Un biface du Paléolithique (musée de Besançon)'] },
   { q: 'Ötzi a été retrouvé dans un glacier des Alpes. À quelle époque est-ce qu\'il vivait ?', r: '3200 av. J.-C.', f: ['1789', '52 av. J.-C.'], e: '<strong>Ötzi</strong> vivait vers <strong>3200 av. J.-C.</strong>, à la fin de la Préhistoire. La glace a conservé son corps, ses vêtements et ses outils, dont une hache en cuivre.', n: 1, lieu: ['europe|lieu:le glacier où l\'on a trouvé Ötzi'] },
   { q: 'À la fin de la Préhistoire, en quelle matière est-ce que les hommes commencent à fabriquer des outils ?', r: 'en métal (cuivre, bronze)', f: ['en plastique', 'en acier inoxydable'], e: 'Les premiers <strong>métaux</strong> travaillés sont le cuivre, puis le bronze, un mélange de cuivre et d\'étain. La hache d\'Ötzi était en cuivre.', n: 1 },
@@ -1305,7 +1305,7 @@ const CE_ROME = [
   { q: 'En <strong>52 av. J.-C.</strong>, à Alésia, qu\'est-ce qui arrive au chef gaulois Vercingétorix ?', r: 'est vaincu par Jules César', f: ['bat les Romains', 'devient empereur de Rome'], e: 'Assiégé à <strong>Alésia</strong>, <strong>Vercingétorix</strong> se rend à <strong>Jules César</strong> en 52 av. J.-C. La Gaule devient alors romaine : peu à peu, les Gaulois adoptent la langue latine et la façon de vivre des Romains.', doc: ['Lionel Royer - Vercingetorix Throwing down His Weapons at the feet of Julius Caesar.jpg', 'Vercingétorix jette ses armes aux pieds de César, peint par Lionel Royer en 1899'], lieu: ['france|lieu:Alésia'] },
   { q: 'Qui est le premier empereur romain, qui règne de 27 av. J.-C. à 14 apr. J.-C. ?', r: 'Auguste', f: ['Vercingétorix', 'Clovis'], e: '<strong>Auguste</strong> est le premier empereur de Rome. Sous son règne, l\'Empire connaît la paix.', doc: ['Statue-Augustus.jpg', 'La statue d\'Auguste dite « de Prima Porta »'] },
   { q: 'Comment nommer ce pont qui portait l\'eau jusqu\'à la ville ?', r: 'un aqueduc', f: ['un amphithéâtre', 'un temple'], e: 'Un <strong>aqueduc</strong> amène l\'eau des sources jusqu\'aux villes, pour les fontaines et les thermes. Ici, le pont du Gard, près de Nîmes.', doc: ['Pont du Gard (30).jpg', 'Le pont du Gard, près de Nîmes'], lieu: ['france|lieu:Nîmes'] },
-  { q: 'Où les Romains allaient-ils voir les combats de gladiateurs ?', r: 'à l\'amphithéâtre', f: ['au forum', 'aux thermes'], e: 'L\'<strong>amphithéâtre</strong> (comme le Colisée à Rome ou les arènes de Nîmes) accueillait les combats de gladiateurs.', doc: ['Colosseum of Rome and Roman forum.jpg', 'Le Colisée de Rome aujourd\'hui'] },
+  { q: 'Où est-ce que les Romains allaient voir les combats de gladiateurs ?', r: 'à l\'amphithéâtre', f: ['au forum', 'aux thermes'], e: 'L\'<strong>amphithéâtre</strong> (comme le Colisée à Rome ou les arènes de Nîmes) accueillait les combats de gladiateurs.', doc: ['Colosseum of Rome and Roman forum.jpg', 'Le Colisée de Rome aujourd\'hui'] },
   { q: 'Que désigne le <strong>forum</strong>, dans une ville romaine ?', r: 'la grande place au centre de la ville', f: ['les bains publics', 'une ferme'], e: 'Le <strong>forum</strong> est la grande place publique : on y fait du commerce, on y rend la justice, on y discute. Toutes les villes de la Gaule romaine, comme Lutèce ou Lugdunum, avaient le leur.', doc: ['Forum romanum 6k (5760x2097).jpg', 'Le forum de Rome : chaque ville gallo-romaine avait le sien, une grande place entourée de temples et de bâtiments publics'], docOu: 'c' },
   { q: 'Que sont les <strong>thermes</strong> ?', r: 'des bains publics', f: ['des écoles', 'des temples'], e: 'Aux <strong>thermes</strong>, les Romains se lavent, se baignent dans l\'eau chaude, tiède ou froide, font du sport et se retrouvent. À Paris, on peut encore visiter les thermes de Lutèce, construits il y a environ 1 800 ans.', doc: ['Musee-Cluny-frigidarium 02.JPG', 'La grande salle froide des thermes de Lutèce, aujourd\'hui à Paris, construite il y a environ 1 800 ans'], docOu: 'c' },
   { q: 'Comment nommer ce temple de Nîmes, bien conservé ?', r: 'la Maison carrée', f: ['le Colisée', 'Notre-Dame'], e: 'La <strong>Maison carrée</strong> de Nîmes est un temple romain construit au début de notre ère.', doc: ['Maison Carree in Nimes (16).jpg', 'La Maison carrée de Nîmes aujourd\'hui'], lieu: ['france|lieu:Nîmes'] },
@@ -1354,7 +1354,7 @@ const CE_VILLES_MONDE = ['monde|ville:Tokyo', 'monde|ville:Le Caire', 'monde|vil
 const CE_PEUPLEE = [
   { q: 'Combien d\'habitants est-ce que la Terre compte aujourd\'hui ?', r: '8 milliards d\'habitants', f: ['8 millions d\'habitants', '800 habitants'], e: 'Nous sommes environ <strong>8 milliards</strong> d\'êtres humains sur la Terre.' },
   { q: 'Sur quel continent vivent la plupart des êtres humains ?', r: 'en Asie', f: ['en Antarctique', 'en Océanie'], e: 'Six humains sur dix vivent en <strong>Asie</strong>, surtout en Chine et en Inde.' },
-  { q: 'Cette image prise de nuit par un satellite montre les lumières des villes. Où les humains sont-ils nombreux ?', r: 'là où il y a beaucoup de lumières', f: ['là où tout est noir', 'au milieu des océans'], e: 'Les lumières montrent les <strong>villes</strong> : là où la population est <strong>dense</strong>. Les zones noires (déserts, forêts, océans) sont presque vides.', doc: ['Black Marble Americas.jpg', 'Les Amériques de nuit, vues par un satellite de la NASA'] },
+  { q: 'Cette image prise de nuit par un satellite montre les lumières des villes. Où est-ce que les humains sont nombreux ?', r: 'là où il y a beaucoup de lumières', f: ['là où tout est noir', 'au milieu des océans'], e: 'Les lumières montrent les <strong>villes</strong> : là où la population est <strong>dense</strong>. Les zones noires (déserts, forêts, océans) sont presque vides.', doc: ['Black Marble Americas.jpg', 'Les Amériques de nuit, vues par un satellite de la NASA'] },
   { q: 'Qu\'est-ce qui distingue une <strong>ville</strong> d\'un <strong>village</strong> ?', r: 'beaucoup plus d\'habitants et de bâtiments', f: ['moins de rues', 'plus de champs'], e: 'Une <strong>ville</strong> a beaucoup d\'habitants, des immeubles, des magasins, des services. Un <strong>village</strong> est petit, entouré de champs.' },
   { q: 'Que désigne la <strong>campagne</strong> ?', r: 'l\'espace des champs, des prés et des villages', f: ['le centre d\'une grande ville', 'un quartier d\'immeubles'], e: 'À la <strong>campagne</strong>, on trouve des champs, des forêts, des fermes et des villages, avec peu d\'habitants.' },
   { q: 'Quelle est cette très grande ville d\'Asie, la plus peuplée du Japon ?', r: 'Tokyo', f: ['Le Caire', 'New York'], e: '<strong>Tokyo</strong>, au Japon, est l\'une des plus grandes villes du monde.', carte: 'monde|ville:Tokyo' },
@@ -1405,8 +1405,8 @@ const CE_LOGER = [
   { q: 'Comment nommer de grands immeubles construits ensemble, avec des espaces verts, à la périphérie des villes ?', r: 'un grand ensemble', f: ['un village', 'un centre-ville historique'], e: 'Les <strong>grands ensembles</strong> ont été construits surtout dans les années 1950 à 1970, pour loger beaucoup de familles rapidement.' },
   { q: 'Comment nommer des maisons individuelles avec jardin, toutes construites en même temps ?', r: 'un lotissement pavillonnaire', f: ['un grand ensemble', 'un quartier d\'affaires'], e: 'Un <strong>lotissement pavillonnaire</strong> réunit des maisons individuelles (des pavillons) avec un jardin.' },
   { q: 'Comment nommer quelques maisons autour d\'une église, entourées de champs ?', r: 'un village', f: ['une métropole', 'un grand ensemble'], e: 'Le <strong>village</strong> est une petite agglomération à la campagne.' },
-  { q: 'Pourquoi a-t-on construit beaucoup de grands ensembles après la Seconde Guerre mondiale ?', r: 'pour loger vite de nombreuses familles', f: ['pour attirer les touristes', 'pour faire des champs'], e: 'Après la guerre, il manquait des logements : on a construit vite et beaucoup, en hauteur.', n: 1 },
-  { q: 'Où trouve-t-on le plus souvent les lotissements pavillonnaires ?', r: 'à la périphérie des villes et autour des villages', f: ['au centre de Paris', 'au sommet des montagnes'], e: 'Les lotissements s\'étendent à la <strong>périphérie</strong> : là où il y a de la place pour des maisons avec jardin.', n: 1 },
+  { q: 'Pourquoi est-ce qu\'on a construit beaucoup de grands ensembles après la Seconde Guerre mondiale ?', r: 'pour loger vite de nombreuses familles', f: ['pour attirer les touristes', 'pour faire des champs'], e: 'Après la guerre, il manquait des logements : on a construit vite et beaucoup, en hauteur.', n: 1 },
+  { q: 'Où est-ce qu\'on trouve le plus souvent les lotissements pavillonnaires ?', r: 'à la périphérie des villes et autour des villages', f: ['au centre de Paris', 'au sommet des montagnes'], e: 'Les lotissements s\'étendent à la <strong>périphérie</strong> : là où il y a de la place pour des maisons avec jardin.', n: 1 },
   { q: 'Qu\'est-ce qu\'on trouve souvent dans les quartiers récents ?', r: 'des immeubles neufs, des pistes cyclables, des espaces verts', f: ['des remparts', 'des châteaux forts'], e: 'Les <strong>quartiers récents</strong> mêlent logements neufs, commerces, transports et nature.', n: 1 },
   { q: 'Que désigne un village ?', r: 'un petit groupe d\'habitations à la campagne', f: ['une très grande ville', 'un quartier d\'immeubles'], e: 'Le <strong>village</strong> est plus grand qu\'un hameau.' },   /* v24 */
   { q: 'Que désigne une ville ?', r: 'un lieu où vivent beaucoup d\'habitants, avec des magasins et des services', f: ['un champ cultivé', 'une forêt'], e: 'En <strong>ville</strong>, les maisons sont serrées.' },   /* v24 */
@@ -1553,7 +1553,7 @@ const CM_INDUSTRIE = [
   { q: 'Comment nommer le groupe formé par les propriétaires des usines et des banques ?', r: 'la bourgeoisie', f: ['le clergé', 'la noblesse'], e: 'La <strong>bourgeoisie</strong> s\'enrichit grâce à l\'industrie, au commerce et à la banque.' },
   { q: 'Au XIXe siècle, où vivent encore la majorité des Français ?', r: 'à la campagne', f: ['dans de grandes villes', 'à l\'étranger'], e: 'Malgré l\'industrie, la France reste une société surtout <strong>rurale</strong> : la plupart des Français sont paysans.', n: 1 },
   { q: 'Qu\'est-ce que les ouvriers obtiennent dans la seconde moitié du XIXe siècle ?', r: 'le droit de grève et le droit de former des syndicats', f: ['le droit de vote des femmes', 'les congés payés'], e: 'Le <strong>droit de grève</strong> (1864) et la liberté <strong>syndicale</strong> (1884) permettent aux ouvriers de se défendre.', n: 1 },
-  { q: 'Ce dessin montre les forges du Creusot. Qu\'y fabrique-t-on ?', r: 'du fer, de l\'acier et des machines', f: ['du pain', 'des tissus de soie'], e: 'Au <strong>Creusot</strong>, les usines Schneider produisent de l\'acier, des locomotives, des canons.', doc: ['Le Creuzot. (Les forges) - dessin - btv1b7742608p.jpg', 'Les forges du Creusot, dessin du XIXe siècle'], n: 1 },
+  { q: 'Ce dessin montre les forges du Creusot. Qu\'est-ce qu\'on y fabrique ?', r: 'du fer, de l\'acier et des machines', f: ['du pain', 'des tissus de soie'], e: 'Au <strong>Creusot</strong>, les usines Schneider produisent de l\'acier, des locomotives, des canons.', doc: ['Le Creuzot. (Les forges) - dessin - btv1b7742608p.jpg', 'Les forges du Creusot, dessin du XIXe siècle'], n: 1 },
   { q: 'Au XIXe siècle, à quoi sert surtout le charbon ?', r: 'faire fonctionner les machines à vapeur', f: ['éclairer les maisons à l\'électricité', 'fabriquer du plastique'], e: 'Il chauffe l\'eau qui fait la vapeur.' },   /* v24 */
   { q: 'Que fait une loi française de 1841 ?', r: 'limite le travail des enfants dans les usines', f: ['interdit les usines', 'crée les congés payés'], e: 'Les enfants de moins de 8 ans ne peuvent plus y travailler.' },   /* v24 */
   { q: 'Dans quel roman est-ce qu\'Émile Zola décrit la vie des mineurs ?', r: '<em>Germinal</em>', f: ['<em>Les Misérables</em>', '<em>Le Petit Prince</em>'], e: 'Le roman paraît en 1885.' },   /* v24 */
@@ -1561,12 +1561,12 @@ const CM_INDUSTRIE = [
 ];
 const CM_GUERRE1 = [
   { q: 'Combien de temps a duré la Première Guerre mondiale ?', r: 'de 1914 à 1918', f: ['de 1939 à 1945', 'de 1789 à 1799'], e: 'La Première Guerre mondiale dure plus de quatre ans, de <strong>1914 à 1918</strong>.' },
-  { q: 'Comment appelle-t-on les soldats français de la Grande Guerre ?', r: 'les poilus', f: ['les grognards', 'les chevaliers'], e: 'Les <strong>poilus</strong> vivaient dans les tranchées, dans la boue, le froid, sous les bombardements.', doc: ['Poilus dans une tranchée, AFF3835.jpg', 'Des poilus dans une tranchée'] },
-  { q: 'Dans quoi les soldats vivaient-ils sur le front ?', r: 'dans des tranchées', f: ['dans des châteaux', 'dans des hôtels'], e: 'Les <strong>tranchées</strong> sont des fossés creusés dans la terre pour se protéger. C\'est la <strong>guerre de position</strong>.' },
+  { q: 'Comment nommer les soldats français de la Grande Guerre ?', r: 'les poilus', f: ['les grognards', 'les chevaliers'], e: 'Les <strong>poilus</strong> vivaient dans les tranchées, dans la boue, le froid, sous les bombardements.', doc: ['Poilus dans une tranchée, AFF3835.jpg', 'Des poilus dans une tranchée'] },
+  { q: 'Dans quoi est-ce que les soldats vivaient sur le front ?', r: 'dans des tranchées', f: ['dans des châteaux', 'dans des hôtels'], e: 'Les <strong>tranchées</strong> sont des fossés creusés dans la terre pour se protéger. C\'est la <strong>guerre de position</strong>.' },
   { q: 'Avec quel armistice est-ce que la guerre s\'arrête ?', r: '11 novembre 1918', f: ['14 juillet 1918', '8 mai 1945'], e: 'L\'<strong>armistice</strong> est signé le <strong>11 novembre 1918</strong>, à Rethondes, dans un wagon.' },
   { q: 'Combien de Français sont morts pendant la Première Guerre mondiale ?', r: 'environ 1,4 million', f: ['environ 1 000', 'environ 100 millions'], e: 'Environ <strong>1,4 million</strong> de soldats français sont morts, et environ 10 millions dans le monde.' },
   { q: 'Pendant la guerre, qui remplace les hommes partis au front dans les usines et les champs ?', r: 'les femmes', f: ['les rois', 'les touristes'], e: 'Les <strong>femmes</strong> font marcher les usines (de munitions), les fermes, les transports : toute la population est mobilisée.', n: 1 },
-  { q: 'Cette photographie de 1916 montre un champ de bataille près de Verdun. Que voit-on ?', r: 'un paysage détruit par les obus', f: ['une ville en fête', 'une forêt intacte'], e: 'À <strong>Verdun</strong> (1916), les bombardements ont labouré la terre : plus d\'arbres, plus de villages.', doc: ['Verdun 1916 - btv1b6952126f.jpg', 'Verdun en 1916'], n: 1, lieu: ['france|lieu:Verdun'] },
+  { q: 'Cette photographie de 1916 montre un champ de bataille près de Verdun. Qu\'est-ce qu\'on voit ?', r: 'un paysage détruit par les obus', f: ['une ville en fête', 'une forêt intacte'], e: 'À <strong>Verdun</strong> (1916), les bombardements ont labouré la terre : plus d\'arbres, plus de villages.', doc: ['Verdun 1916 - btv1b6952126f.jpg', 'Verdun en 1916'], n: 1, lieu: ['france|lieu:Verdun'] },
   { q: 'Au début de la guerre, en 1914, les armées se déplacent beaucoup. Comment nommer cette forme de guerre ?', r: 'la guerre de mouvement', f: ['la guerre de position', 'la guerre froide'], e: 'En 1914, c\'est la <strong>guerre de mouvement</strong> ; puis le front se fige dans les tranchées : <strong>guerre de position</strong>.', n: 1 },
   { q: 'En quelle année a lieu la bataille de Verdun ?', r: '1916', f: ['1914', '1940'], e: 'Elle dure presque toute l\'année 1916.', lieu: ['france|lieu:Verdun'] },   /* v24 */
   { q: 'En 1914, après quel assassinat est-ce que la guerre commence ?', r: 'de l\'archiduc François-Ferdinand, à Sarajevo', f: ['du roi de France', 'de Napoléon'], e: 'L\'héritier d\'Autriche-Hongrie est tué le 28 juin 1914.', lieu: ['europe|lieu:Sarajevo'] },   /* v24 */
@@ -1588,7 +1588,7 @@ const CM_GUERRE2 = [
   { q: 'Contre quoi est-ce que les résistants luttaient ?', r: 'luttaient contre l\'occupation allemande et le régime de Vichy', f: ['aidaient les nazis', 'dirigeaient le régime de Vichy'], e: 'Ils risquaient leur vie.' },   /* v24 */
 ];
 const CM_DEPUIS45 = [
-  { q: 'En quelle année les Françaises votent-elles pour la première fois ?', r: '1945', f: ['1789', '1848'], e: 'Le droit de vote des femmes est accordé en <strong>1944</strong> ; elles votent pour la première fois en <strong>1945</strong>.' },
+  { q: 'En quelle année est-ce que les Françaises votent pour la première fois ?', r: '1945', f: ['1789', '1848'], e: 'Le droit de vote des femmes est accordé en <strong>1944</strong> ; elles votent pour la première fois en <strong>1945</strong>.' },
   { q: 'Qu\'est-ce que le traité de Rome (1957) crée ?', r: 'la Communauté économique européenne', f: ['l\'euro', 'l\'ONU'], e: 'En <strong>1957</strong>, six pays (France, Allemagne de l\'Ouest, Italie, Belgique, Pays-Bas, Luxembourg) créent la <strong>CEE</strong>, l\'ancêtre de l\'Union européenne.', lieu: ['europe|groupe:fondateurs'] },
   { q: 'Qu\'est-ce que le général de Gaulle fonde en <strong>1958</strong> ?', r: 'la Ve République', f: ['la IIIe République', 'l\'Empire'], e: 'La <strong>Ve République</strong> naît en <strong>1958</strong>. C\'est toujours notre République aujourd\'hui.', doc: ['Generaal de Gaulle, Bestanddeelnr 909-5916 (cropped).jpg', 'Le général de Gaulle'] },
   { q: 'Depuis 1965, qu\'est-ce que les femmes mariées peuvent faire ?', r: 'travailler et ouvrir un compte en banque sans l\'accord de leur mari', f: ['voter', 'aller à l\'école'], e: 'Avant <strong>1965</strong>, une femme mariée avait besoin de l\'accord de son mari pour travailler ou ouvrir un compte en banque.', n: 1 },
@@ -1649,7 +1649,7 @@ const CM_NOURRIR = [
   { q: 'Quel pays est le premier producteur mondial de cacao ?', r: 'la Côte d\'Ivoire', f: ['la France', 'le Canada'], e: 'Le cacao pousse dans les pays chauds et humides.', lieu: ['monde|pays:la Côte d\'Ivoire'] },   /* v24 */
 ];
 const CM_INEGALITES = [
-  { q: 'Dans le monde, tout le monde a-t-il accès à l\'eau potable ?', r: 'non, plus de deux milliards de personnes en manquent', f: ['oui, partout', 'non, seulement en France'], e: 'Plus de <strong>deux milliards</strong> de personnes n\'ont pas d\'eau potable à la maison, surtout en Afrique subsaharienne et en Asie.' },
+  { q: 'Dans le monde, est-ce que tout le monde a accès à l\'eau potable ?', r: 'non, plus de deux milliards de personnes en manquent', f: ['oui, partout', 'non, seulement en France'], e: 'Plus de <strong>deux milliards</strong> de personnes n\'ont pas d\'eau potable à la maison, surtout en Afrique subsaharienne et en Asie.' },
   { q: 'Quelle grande région du monde est la plus touchée par la pauvreté ?', r: 'l\'Afrique subsaharienne', f: ['l\'Europe', 'l\'Amérique du Nord'], e: 'L\'<strong>Afrique subsaharienne</strong> (au sud du Sahara) est la région où la pauvreté est la plus forte.' },
   { q: 'Que désigne le <strong>Maghreb</strong> ?', r: 'le nord-ouest de l\'Afrique : Maroc, Algérie, Tunisie', f: ['le sud de l\'Asie', 'une île d\'Océanie'], e: 'Le <strong>Maghreb</strong> réunit le Maroc, l\'Algérie et la Tunisie (et parfois la Libye et la Mauritanie).', lieu: ['monde|pays:le Maroc', 'monde|pays:l\'Algérie', 'monde|pays:la Tunisie'] },
   { q: 'Quel est ce continent, sur la carte ?', r: 'l\'Afrique', f: ['l\'Asie', 'l\'Océanie'], e: 'C\'est l\'<strong>Afrique</strong>. Au nord, le Maghreb ; au sud du Sahara, l\'Afrique subsaharienne.', carte: 'monde|continent:Afrique' },
@@ -1666,9 +1666,9 @@ const CM_DEPLACER = [
   { q: 'Quel moyen de transport est-ce qu\'on prend pour aller loin et vite, à l\'autre bout du monde ?', r: 'l\'avion', f: ['le vélo', 'le métro'], e: 'L\'<strong>avion</strong> part d\'un <strong>aéroport</strong> ; il relie les continents en quelques heures.' },
   { q: 'Que désigne un <strong>port</strong> ?', r: 'un lieu aménagé pour les bateaux', f: ['une gare pour les trains', 'une piste pour les avions'], e: 'Dans un <strong>port</strong>, les bateaux chargent et déchargent passagers et marchandises (conteneurs).', doc: ['Aerial photograph of the port of Rotterdam in 2017 (1).jpg', 'Le port de Rotterdam (Pays-Bas), le plus grand d\'Europe'] },
   { q: 'Pour se déplacer dans une grande ville sans voiture, quels transports est-ce qu\'on peut prendre ?', r: 'le métro, le tramway, le bus ou le vélo', f: ['le bateau de croisière', 'l\'avion'], e: 'Les <strong>transports en commun</strong> et les <strong>pistes cyclables</strong> permettent de circuler en ville en polluant moins.' },
-  { q: 'Paris – Marseille : 775 km. Combien de temps faut-il environ en TGV ?', r: '3 heures', f: ['3 jours', '30 minutes'], e: 'Le <strong>TGV</strong> roule jusqu\'à 320 km/h : environ <strong>3 heures</strong>. En voiture, il faut plutôt 8 heures. La distance se mesure aussi en <strong>temps</strong>.', n: 1 },
+  { q: 'Paris – Marseille : 775 km. Combien de temps est-ce qu\'il faut environ en TGV ?', r: '3 heures', f: ['3 jours', '30 minutes'], e: 'Le <strong>TGV</strong> roule jusqu\'à 320 km/h : environ <strong>3 heures</strong>. En voiture, il faut plutôt 8 heures. La distance se mesure aussi en <strong>temps</strong>.', n: 1 },
   { q: 'À quoi sert surtout une <strong>autoroute</strong> ?', r: 'relier rapidement les villes en voiture ou en camion', f: ['aller à l\'école à pied', 'faire atterrir les avions'], e: 'Les <strong>autoroutes</strong> relient les grandes villes ; on y roule vite (130 km/h au maximum en France).' },
-  { q: 'Pourquoi encourage-t-on le vélo et les transports en commun en ville ?', r: 'pour réduire la pollution et les embouteillages', f: ['parce que les voitures n\'existent plus', 'pour aller plus loin que l\'avion'], e: 'Moins de voitures : moins de <strong>pollution</strong>, moins de bruit, moins d\'<strong>embouteillages</strong>.', n: 1 },
+  { q: 'Pourquoi est-ce qu\'on encourage le vélo et les transports en commun en ville ?', r: 'pour réduire la pollution et les embouteillages', f: ['parce que les voitures n\'existent plus', 'pour aller plus loin que l\'avion'], e: 'Moins de voitures : moins de <strong>pollution</strong>, moins de bruit, moins d\'<strong>embouteillages</strong>.', n: 1 },
   { q: 'Quels pays est-ce que le tunnel sous la Manche relie ?', r: 'la France et l\'Angleterre', f: ['la France et l\'Espagne', 'la Corse et le continent'], e: 'Il a ouvert en 1994.', lieu: ['europe|lieu:le tunnel sous la Manche'] },   /* v24 */
   { q: 'Quel est le plus grand aéroport de France, près de Paris ?', r: 'Roissy-Charles-de-Gaulle', f: ['Heathrow', 'Toulouse-Blagnac'], e: 'Heathrow est à Londres.' },   /* v24 */
   { q: 'Que désigne le covoiturage ?', r: 'partager une voiture entre plusieurs personnes', f: ['voyager seul en avion', 'réparer des voitures'], e: 'Moins de voitures, moins de pollution.' },   /* v24 */
@@ -1679,7 +1679,7 @@ const CM_DEPLACER = [
 const CM_INTERNET = [
   { q: 'Par où passe surtout Internet entre les continents ?', r: 'par des câbles posés au fond des océans', f: ['par des pigeons voyageurs', 'par la poste'], e: 'Plus de 95 % des données d\'Internet passent par des <strong>câbles sous-marins</strong> en fibre optique.' },
   { q: 'Que désigne un <strong>satellite</strong> de communication ?', r: 'un engin qui tourne autour de la Terre et transmet des signaux', f: ['un câble sous la mer', 'un ordinateur de bureau'], e: 'Les <strong>satellites</strong> relaient les signaux là où les câbles ne vont pas : en mer, en montagne, dans les déserts.' },
-  { q: 'Tout le monde dans le monde a-t-il accès à Internet ?', r: 'non, environ un tiers de l\'humanité n\'y a pas accès', f: ['oui, tout le monde', 'non, seulement les Français'], e: 'Environ <strong>un tiers</strong> de l\'humanité n\'utilise pas Internet, surtout dans les pays pauvres et les campagnes isolées.' },
+  { q: 'Est-ce que tout le monde dans le monde a accès à Internet ?', r: 'non, environ un tiers de l\'humanité n\'y a pas accès', f: ['oui, tout le monde', 'non, seulement les Français'], e: 'Environ <strong>un tiers</strong> de l\'humanité n\'utilise pas Internet, surtout dans les pays pauvres et les campagnes isolées.' },
   { q: 'En France, où est-ce que la couverture en 5G est la meilleure ?', r: 'dans les grandes villes que dans les campagnes isolées', f: ['en montagne qu\'en ville', 'partout pareille'], e: 'Les opérateurs installent d\'abord leurs antennes là où vivent beaucoup de gens : les <strong>villes</strong>. Certaines campagnes sont mal couvertes (« zones blanches »).', n: 1 },
   { q: 'Que désigne un <strong>réseau</strong> ?', r: 'un ensemble de lignes reliées entre elles', f: ['un seul ordinateur', 'un livre'], e: 'Un <strong>réseau</strong> relie des points entre eux : réseau routier, ferroviaire, réseau Internet…', n: 1 },
   { q: 'Que désigne un centre de données (data center) ?', r: 'un bâtiment rempli d\'ordinateurs qui stockent les données d\'Internet', f: ['une bibliothèque', 'un magasin de téléphones'], e: 'Il consomme beaucoup d\'électricité.' },   /* v24 */
@@ -1691,7 +1691,7 @@ const CM_INTERNET = [
   { q: 'Grâce à Internet, qu\'est-ce qu\'on peut faire ?', r: 'communiquer en un instant avec le monde entier', f: ['voyager plus vite en train', 'produire de l\'électricité'], e: 'Les messages traversent les océans en une seconde.' },   /* v24 */
 ];
 const CM_TERRITOIRE = [
-  { q: 'Combien la France compte-t-elle de régions, en métropole et outre-mer ?', r: '18', f: ['13', '101'], e: 'La France compte <strong>18 régions</strong> : 13 en métropole et 5 en outre-mer (Guadeloupe, Martinique, Guyane, La Réunion, Mayotte). Elle compte 101 départements.' },
+  { q: 'Combien de régions est-ce que la France compte, en métropole et outre-mer ?', r: '18', f: ['13', '101'], e: 'La France compte <strong>18 régions</strong> : 13 en métropole et 5 en outre-mer (Guadeloupe, Martinique, Guyane, La Réunion, Mayotte). Elle compte 101 départements.' },
   { q: 'Quelle est cette région, à l\'extrémité ouest de la France ?', r: 'la Bretagne', f: ['la Normandie', 'la Corse'], e: 'C\'est la <strong>Bretagne</strong> ; sa capitale régionale est <strong>Rennes</strong>.', carte: 'france|region:Bretagne' },
   { q: 'Quelle est cette région, autour de Paris ?', r: 'l\'Île-de-France', f: ['le Centre-Val de Loire', 'les Hauts-de-France'], e: 'C\'est l\'<strong>Île-de-France</strong>, la région la plus peuplée ; sa capitale est <strong>Paris</strong>.', carte: 'france|region:Île-de-France' },
   { q: 'Quelle est la capitale de la région Auvergne-Rhône-Alpes ?', r: 'Lyon', f: ['Marseille', 'Toulouse'], e: '<strong>Lyon</strong> est la capitale de la région <strong>Auvergne-Rhône-Alpes</strong>.', carte: 'france|region:Auvergne-Rhône-Alpes' },
@@ -1720,7 +1720,7 @@ const CM_EAU = [
 ];
 const CM_UE = [
   { q: 'L\'<strong>Europe</strong> et l\'<strong>Union européenne</strong>, est-ce la même chose ?', r: 'non : l\'Europe est un continent, l\'UE une union de pays', f: ['oui, exactement', 'non : l\'UE est plus grande que l\'Europe'], e: 'L\'<strong>Europe</strong> est un continent (de l\'Atlantique à l\'Oural). L\'<strong>Union européenne</strong> réunit 27 pays qui ont choisi de s\'unir.' },
-  { q: 'Combien l\'Union européenne compte-t-elle de pays ?', r: '27', f: ['6', '50'], e: 'L\'Union européenne compte <strong>27</strong> pays depuis le départ du Royaume-Uni (2020).', carte: 'europe|groupe:UE' },
+  { q: 'Combien de pays est-ce que l\'Union européenne compte ?', r: '27', f: ['6', '50'], e: 'L\'Union européenne compte <strong>27</strong> pays depuis le départ du Royaume-Uni (2020).', carte: 'europe|groupe:UE' },
   { q: 'Quels sont les six pays fondateurs, en 1957 ?', r: 'France, Allemagne, Italie, Belgique, Pays-Bas, Luxembourg', f: ['France, Espagne, Portugal, Grèce, Irlande, Danemark', 'France, Royaume-Uni, Suisse, Norvège, Islande, Russie'], e: 'Les <strong>six fondateurs</strong> du traité de Rome (1957) : France, Allemagne (de l\'Ouest), Italie, Belgique, Pays-Bas, Luxembourg.', carte: 'europe|groupe:fondateurs' },
   { q: 'Quel traité, en 1992, crée l\'Union européenne ?', r: 'le traité de Maastricht', f: ['le traité de Rome', 'l\'édit de Nantes'], e: 'Le <strong>traité de Maastricht</strong> (1992) crée l\'Union européenne et prépare l\'euro.' },
   { q: 'Quel est ce pays de l\'Union européenne ?', r: 'l\'Allemagne', f: ['la Pologne', 'l\'Italie'], e: 'C\'est l\'<strong>Allemagne</strong>, le pays le plus peuplé de l\'Union européenne.', carte: 'europe|pays:l\'Allemagne' },
@@ -1806,8 +1806,8 @@ const H65_GRECS = [
   { q: 'À quelle déesse est dédié le temple du Parthénon, sur l\'Acropole d\'Athènes ?', r: 'Athéna', f: ['Zeus', 'Poséidon'], e: 'Le <strong>Parthénon</strong> honore <strong>Athéna</strong>, déesse protectrice de la cité.', doc: ['Attica 06-13 Athens 50 View from Philopappos - Acropolis Hill.jpg', 'L\'Acropole d\'Athènes et le Parthénon aujourd\'hui'], lieu: ['antique|ville:Athènes'] },
   { q: 'Tous les quatre ans, les Grecs de toutes les cités se retrouvent à Olympie. Pour quoi faire ?', r: 'les Jeux en l\'honneur de Zeus', f: ['élire un roi commun', 'faire la guerre'], e: 'Les <strong>Jeux olympiques</strong> honorent Zeus. Les Grecs, divisés en cités, partagent la langue, les dieux, les sanctuaires et les jeux.', carte: 'antique|ville:Olympie', lieu: ['antique|ville:Olympie'] },
   { q: 'Qu\'est-ce qu\'un <strong>sanctuaire</strong> comme Olympie ou Delphes ?', r: 'un lieu sacré où l\'on honore un dieu', f: ['un marché', 'un camp militaire'], e: 'Le <strong>sanctuaire</strong> est un espace sacré, avec temples, autels et offrandes.', lieu: ['antique|ville:Olympie'] },
-  { q: 'Ce tesson de poterie porte le nom de Thémistocle. À quoi servait-il ?', r: 'à voter l\'exil d\'un homme jugé dangereux pour la cité', f: ['à payer au marché', 'à écrire une lettre'], e: 'C\'est un <strong>ostracon</strong> : les citoyens y écrivaient le nom de celui qu\'ils voulaient exiler pour dix ans (l\'ostracisme).', doc: ['AGMA Ostrakon Thémistocle 1.jpg', 'Un ostracon au nom de Thémistocle (Athènes)'], n: 1 },
-  { q: 'Alexandre le Grand règne de 336 à 323 av. J.-C. Qu\'a-t-il fait ?', r: 'il a conquis un immense empire, de la Grèce à l\'Inde', f: ['il a fondé Rome', 'il a construit les pyramides'], e: '<strong>Alexandre</strong>, roi de Macédoine, conquiert l\'Empire perse jusqu\'à l\'Inde ; il fonde de nombreuses villes, dont <strong>Alexandrie</strong> en Égypte.', doc: ['Alexander the Great mosaic.jpg', 'Alexandre à la bataille d\'Issos, mosaïque de Pompéi'], n: 1, lieu: ['antique|ville:Alexandrie', 'antique|ville:Babylone'] },
+  { q: 'Ce tesson de poterie porte le nom de Thémistocle. À quoi est-ce qu\'il servait ?', r: 'à voter l\'exil d\'un homme jugé dangereux pour la cité', f: ['à payer au marché', 'à écrire une lettre'], e: 'C\'est un <strong>ostracon</strong> : les citoyens y écrivaient le nom de celui qu\'ils voulaient exiler pour dix ans (l\'ostracisme).', doc: ['AGMA Ostrakon Thémistocle 1.jpg', 'Un ostracon au nom de Thémistocle (Athènes)'], n: 1 },
+  { q: 'Alexandre le Grand règne de 336 à 323 av. J.-C. Qu\'est-ce qu\'il a fait ?', r: 'il a conquis un immense empire, de la Grèce à l\'Inde', f: ['il a fondé Rome', 'il a construit les pyramides'], e: '<strong>Alexandre</strong>, roi de Macédoine, conquiert l\'Empire perse jusqu\'à l\'Inde ; il fonde de nombreuses villes, dont <strong>Alexandrie</strong> en Égypte.', doc: ['Alexander the Great mosaic.jpg', 'Alexandre à la bataille d\'Issos, mosaïque de Pompéi'], n: 1, lieu: ['antique|ville:Alexandrie', 'antique|ville:Babylone'] },
   { q: 'Quelle est cette ville, sur la carte ?', r: 'Athènes', f: ['Rome', 'Alexandrie'], e: 'C\'est <strong>Athènes</strong>, en Attique, au bord de la mer Égée.', carte: 'antique|ville:Athènes', n: 1 },
   { q: 'Les Grecs anciens croient en plusieurs dieux. Quel mot les désigne ?', r: 'polythéistes', f: ['monothéistes', 'sans religion'], e: '« Poly » veut dire plusieurs : ils sont <strong>polythéistes</strong>.' },   /* v24 */
   { q: 'Qui est le roi des dieux grecs, qui vit sur l\'Olympe ?', r: 'Zeus', f: ['Jupiter', 'Osiris'], e: '<strong>Zeus</strong> ; les Romains l\'appellent Jupiter.' },   /* v24 */
@@ -1925,7 +1925,7 @@ const G65_PEUPLEMENT = [
   { q: 'Que mesure le <strong>taux de natalité</strong> ?', r: 'le nombre de naissances pour 1 000 habitants en un an', f: ['le nombre de morts', 'le nombre d\'habitants par km²'], e: 'Le <strong>taux de natalité</strong> : naissances pour 1 000 habitants par an. Le <strong>taux de mortalité</strong> : décès pour 1 000 habitants par an.' },
   { q: 'Que désigne le <strong>solde naturel</strong> ?', r: 'la différence entre les naissances et les décès', f: ['la différence entre les arrivées et les départs', 'le nombre d\'enfants par femme'], e: 'Le solde naturel est la différence entre les naissances et les décès. Le <strong>solde migratoire</strong>, lui, est la différence entre les arrivées et les départs.' },
   { q: 'Que désigne l\'<strong>espérance de vie à la naissance</strong> ?', r: 'le nombre moyen d\'années qu\'un nouveau-né peut espérer vivre', f: ['l\'âge du plus vieil habitant', 'l\'âge moyen de la population'], e: 'L\'espérance de vie dépasse 80 ans en France, mais reste autour de 60 ans dans certains pays d\'Afrique.', n: 1 },
-  { q: 'Dans quel pays la population augmente-t-elle très vite, avec beaucoup de naissances ?', r: 'le Nigeria', f: ['le Japon', 'l\'Allemagne'], e: 'Au <strong>Nigeria</strong>, la natalité est forte : la population est très jeune et augmente vite. Au Japon, elle vieillit et diminue.', carte: 'monde|pays:le Nigeria', n: 1 },
+  { q: 'Dans quel pays est-ce que la population augmente très vite, avec beaucoup de naissances ?', r: 'le Nigeria', f: ['le Japon', 'l\'Allemagne'], e: 'Au <strong>Nigeria</strong>, la natalité est forte : la population est très jeune et augmente vite. Au Japon, elle vieillit et diminue.', carte: 'monde|pays:le Nigeria', n: 1 },
   { q: 'Quel est ce pays où la population vieillit et diminue ?', r: 'le Japon', f: ['le Nigeria', 'l\'Inde'], e: 'Au <strong>Japon</strong>, peu de naissances et une longue espérance de vie : la population <strong>vieillit</strong>.', carte: 'monde|pays:le Japon', n: 1 },
   { q: 'Quel est ce pays, le plus peuplé du monde depuis 2023 ?', r: 'l\'Inde', f: ['la Chine', 'les États-Unis'], e: 'L\'<strong>Inde</strong> a dépassé la Chine en 2023 : plus de 1,4 milliard d\'habitants chacune.', carte: 'monde|pays:l\'Inde' },
   { q: 'Que désigne la densité de population ?', r: 'le nombre d\'habitants par kilomètre carré', f: ['le nombre de naissances par an', 'la surface d\'un pays'], e: 'On divise la population par la surface.' },   /* v24 */
@@ -1942,7 +1942,7 @@ const G65_METROPOLE = [
   { q: 'Quelle est cette métropole d\'Inde ?', r: 'Delhi', f: ['Bombay', 'Dacca'], e: '<strong>Delhi</strong>, capitale de l\'Inde, est l\'une des plus grandes agglomérations du monde.', carte: 'monde|ville:Delhi', n: 1 },
   { q: 'Quelle est cette métropole d\'Amérique du Sud ?', r: 'São Paulo', f: ['Mexico', 'Buenos Aires'], e: '<strong>São Paulo</strong> (Brésil) est la plus grande métropole d\'Amérique du Sud.', carte: 'monde|ville:São Paulo', n: 1 },
   { q: 'Quelle est cette métropole d\'Amérique centrale ?', r: 'Mexico', f: ['Los Angeles', 'São Paulo'], e: '<strong>Mexico</strong> est l\'une des plus grandes métropoles du monde.', carte: 'monde|ville:Mexico', n: 1 },
-  { q: 'Pourquoi les métropoles attirent-elles autant d\'habitants ?', r: 'pour les emplois, les études, les services', f: ['parce que la vie y est calme et bon marché', 'parce qu\'il n\'y a pas d\'embouteillages'], e: 'Les métropoles offrent des <strong>emplois</strong>, des universités, des hôpitaux, des loisirs ; mais aussi pollution, embouteillages, logements chers.' },
+  { q: 'Pourquoi est-ce que les métropoles attirent autant d\'habitants ?', r: 'pour les emplois, les études, les services', f: ['parce que la vie y est calme et bon marché', 'parce qu\'il n\'y a pas d\'embouteillages'], e: 'Les métropoles offrent des <strong>emplois</strong>, des universités, des hôpitaux, des loisirs ; mais aussi pollution, embouteillages, logements chers.' },
   { q: 'À partir de combien d\'habitants est-ce qu\'une ville est une mégapole ?', r: '10 millions d\'habitants', f: ['100 000 habitants', '1 milliard d\'habitants'], e: 'Tokyo, Delhi, Shanghai, Le Caire sont des <strong>mégapoles</strong>.', lieu: ['monde|ville:Tokyo', 'monde|ville:Delhi', 'monde|ville:Shanghai', 'monde|ville:Le Caire'] },   /* v24 */
   { q: 'Que désigne l\'étalement urbain ?', r: 'l\'extension des villes sur les campagnes autour', f: ['la construction de gratte-ciel', 'la disparition des villes'], e: 'Les villes grandissent vers l\'extérieur.' },   /* v24 */
   { q: 'Que désigne le CBD (<em>Central Business District</em>) ?', r: 'le quartier des affaires', f: ['un quartier pauvre', 'une zone agricole'], e: 'Il concentre les sièges d\'entreprises et les banques.' },   /* v24 */
@@ -1953,7 +1953,7 @@ const G65_CONTRAINTES = [
   { q: 'Quel est ce désert chaud d\'Amérique du Sud, l\'un des plus secs du monde ?', r: 'le désert d\'Atacama', f: ['le Sahara', 'le désert de Gobi'], e: 'Le désert d\'<strong>Atacama</strong> (Chili) est le désert chaud le plus sec du monde.', carte: 'monde|zone:le désert d\'Atacama' },
   { q: 'Quel est ce désert d\'Asie ?', r: 'le désert de Gobi', f: ['le désert d\'Atacama', 'le Sahara'], e: 'Le désert de <strong>Gobi</strong> s\'étend en Mongolie et en Chine.', carte: 'monde|zone:le désert de Gobi', n: 1 },
   { q: 'Quelle est cette grande forêt tropicale ?', r: 'la forêt amazonienne', f: ['la forêt du bassin du Congo', 'la forêt d\'Indonésie'], e: 'Les trois grandes forêts tropicales : <strong>Amazonie</strong>, <strong>bassin du Congo</strong>, <strong>Indonésie</strong>.', carte: 'monde|zone:la forêt d\'Amazonie' },
-  { q: 'Comment les sociétés s\'adaptent-elles à la haute montagne ?', r: 'cultures en terrasses, tunnels, téléphériques, stations de ski', f: ['en asséchant les océans', 'en abandonnant toute activité'], e: 'Les <strong>terrasses</strong> retiennent la terre, les <strong>tunnels</strong> traversent les montagnes ; le tourisme apporte des emplois.' },
+  { q: 'Comment est-ce que les sociétés s\'adaptent à la haute montagne ?', r: 'cultures en terrasses, tunnels, téléphériques, stations de ski', f: ['en asséchant les océans', 'en abandonnant toute activité'], e: 'Les <strong>terrasses</strong> retiennent la terre, les <strong>tunnels</strong> traversent les montagnes ; le tourisme apporte des emplois.' },
   { q: 'Quelles sont ces montagnes, les plus hautes du monde ?', r: 'l\'Himalaya', f: ['les Alpes', 'les Andes'], e: 'L\'<strong>Himalaya</strong> porte l\'Everest (8 849 m).', carte: 'monde|zone:l\'Himalaya' },
   { q: 'Une grande partie des Pays-Bas est sous le niveau de la mer. Comment est-ce que le pays se protège ?', r: 'des digues et des polders', f: ['des forêts', 'des volcans'], e: 'Les <strong>digues</strong> retiennent la mer ; les <strong>polders</strong> sont des terres gagnées sur la mer et asséchées.', n: 1, lieu: ['europe|pays:les Pays-Bas'] },
   { q: 'Quel delta, très peuplé, est menacé par la montée de la mer ?', r: 'le delta du Gange (Bangladesh)', f: ['le Sahara', 'les Alpes'], e: 'Le <strong>delta du Gange</strong> est l\'une des régions les plus peuplées et les plus menacées par la submersion marine.', doc: ['Ganges River Delta, Bangladesh, India.jpg', 'Le delta du Gange vu par un satellite de la NASA'], n: 1 },
@@ -1968,7 +1968,7 @@ const G65_RISQUES = [
   { q: 'Cette image satellite montre un cyclone qui a dévasté La Nouvelle-Orléans en 2005. Comment s\'appelait cet ouragan ?', r: 'l\'ouragan Katrina', f: ['un séisme', 'un tsunami'], e: 'L\'ouragan <strong>Katrina</strong> (2005) a inondé La Nouvelle-Orléans : même un pays riche peut être vulnérable.', doc: ['Katrina 2005-08-28 1702Z.jpg', 'L\'ouragan Katrina vu par satellite, le 28 août 2005'], lieu: ['monde|lieu:La Nouvelle-Orléans'] },
   { q: 'Quels phénomènes est-ce que le dérèglement climatique rend plus fréquents ?', r: 'les canicules, les sécheresses, les fortes pluies', f: ['les séismes', 'les éruptions volcaniques'], e: 'Le <strong>réchauffement</strong> aggrave les risques climatiques. Les séismes et les volcans, eux, ne dépendent pas du climat.' },
   { q: 'Qu\'est-ce qu\'un risque <strong>anthropique</strong> ?', r: 'causé par les activités humaines', f: ['causé uniquement par la nature', 'qui n\'existe pas'], e: 'Accident d\'usine chimique, de centrale nucléaire (Tchernobyl, 1986 ; Fukushima, 2011) : risques <strong>anthropiques</strong>.', n: 1 },
-  { q: 'Face à un même séisme, pourquoi un pays riche compte-t-il en général moins de morts qu\'un pays pauvre ?', r: 'grâce aux constructions antisismiques, à la prévention et aux secours', f: ['parce que la terre y tremble moins', 'par hasard'], e: 'Normes de construction, alertes, exercices, secours organisés : la <strong>prévention</strong> réduit la vulnérabilité.', n: 1 },
+  { q: 'Face à un même séisme, pourquoi est-ce qu\'un pays riche compte en général moins de morts qu\'un pays pauvre ?', r: 'grâce aux constructions antisismiques, à la prévention et aux secours', f: ['parce que la terre y tremble moins', 'par hasard'], e: 'Normes de construction, alertes, exercices, secours organisés : la <strong>prévention</strong> réduit la vulnérabilité.', n: 1 },
   { q: 'Que désigne un séisme ?', r: 'un tremblement de terre', f: ['une tempête', 'une inondation'], e: 'Le sol tremble quand les plaques bougent.' },   /* v24 */
   { q: 'Qu\'est-ce qu\'un tsunami ?', r: 'une vague géante provoquée par un séisme sous la mer', f: ['un vent violent', 'une éruption de volcan'], e: 'Le <strong>tsunami</strong> de 2004 a frappé l\'océan Indien.' },   /* v24 */
   { q: 'Qu\'est-ce qu\'un risque majeur ?', r: 'd\'un aléa et d\'une population vulnérable', f: ['de deux volcans', 'de la pluie et du soleil'], e: 'Sans population exposée, il n\'y a pas de <strong>risque</strong>.' },   /* v24 */
@@ -2195,7 +2195,7 @@ const G43_URBAIN = [
 ];
 const G43_MOBILITES = [
   { q: 'Qu\'est-ce qu\'un <strong>migrant</strong> international ?', r: 'vit dans un autre pays que celui où elle est née', f: ['part en vacances une semaine', 'déménage dans sa ville'], e: 'Environ <strong>280 millions</strong> de migrants internationaux dans le monde (environ 3,5 % de l\'humanité).' },
-  { q: 'Pourquoi migre-t-on ?', r: 'pour travailler, étudier, fuir la guerre ou la pauvreté', f: ['uniquement pour le tourisme', 'jamais volontairement'], e: 'Migrations de travail, d\'études, familiales, de <strong>réfugiés</strong> (guerres, persécutions), climatiques.' },
+  { q: 'Pourquoi est-ce qu\'on migre ?', r: 'pour travailler, étudier, fuir la guerre ou la pauvreté', f: ['uniquement pour le tourisme', 'jamais volontairement'], e: 'Migrations de travail, d\'études, familiales, de <strong>réfugiés</strong> (guerres, persécutions), climatiques.' },
   { q: 'Que désigne un <strong>réfugié</strong> ?', r: 'une personne qui fuit son pays pour échapper à la guerre ou aux persécutions', f: ['un touriste', 'un diplomate'], e: 'Un <strong>réfugié</strong> est protégé par la convention de Genève (1951).' },
   { q: 'Quel est le pays le plus visité au monde par les touristes internationaux ?', r: 'la France', f: ['le Brésil', 'l\'Australie'], e: 'La <strong>France</strong> accueille environ 100 millions de touristes étrangers par an.' },
   { q: 'Le tourisme transforme les espaces : stations balnéaires, de ski, villes patrimoniales. Quel peut être un effet négatif ?', r: 'le surtourisme et la pollution', f: ['la disparition des emplois', 'l\'arrêt des transports'], e: 'Venise, Barcelone, le Mont-Saint-Michel souffrent de <strong>surtourisme</strong>.', n: 1, lieu: ['europe|lieu:Venise', 'europe|lieu:Barcelone'] },
@@ -2293,10 +2293,10 @@ finDePage('geo', '43', 'sur la géographie en 4e et 3e');
 
 /* ---------- CE1 – CE2 ---------- */
 const EMC_CE_REGLES = [
-  { q: 'Pourquoi y a-t-il des règles dans la classe ?', r: 'pour que chacun puisse apprendre et vivre en sécurité', f: ['pour punir les élèves', 'pour faire plaisir à la maîtresse'], e: 'Les <strong>règles</strong> protègent tout le monde et permettent de <strong>vivre ensemble</strong> : écouter, lever la main, ne pas courir dans les couloirs.' },
+  { q: 'Pourquoi est-ce qu\'il y a des règles dans la classe ?', r: 'pour que chacun puisse apprendre et vivre en sécurité', f: ['pour punir les élèves', 'pour faire plaisir à la maîtresse'], e: 'Les <strong>règles</strong> protègent tout le monde et permettent de <strong>vivre ensemble</strong> : écouter, lever la main, ne pas courir dans les couloirs.' },
   { q: 'Un camarade a fait tomber son plateau à la cantine. Que fais-tu ?', r: 'je l\'aide à ramasser', f: ['je me moque de lui', 'je fais semblant de ne pas voir'], e: 'Aider, c\'est faire preuve d\'<strong>entraide</strong> et de <strong>respect</strong>.' },
   { q: 'Que veut dire respecter les autres ?', r: 'les écouter et ne pas les blesser, ni par des gestes ni par des mots', f: ['être d\'accord avec eux sur tout', 'jouer seulement avec ses amis'], e: 'On peut ne pas être d\'accord, mais on <strong>respecte</strong> toujours l\'autre : pas de coups, pas d\'insultes, pas de moqueries.' },
-  { q: 'Tu es en colère contre un camarade. Que vaut-il mieux faire ?', r: 'dire ce que je ressens avec des mots, ou demander l\'aide d\'un adulte', f: ['le pousser', 'crier très fort'], e: 'La <strong>colère</strong> est une émotion normale. On apprend à la dire avec des mots, sans faire de mal.' },
+  { q: 'Tu es en colère contre un camarade. Qu\'est-ce qu\'il vaut mieux faire ?', r: 'dire ce que je ressens avec des mots, ou demander l\'aide d\'un adulte', f: ['le pousser', 'crier très fort'], e: 'La <strong>colère</strong> est une émotion normale. On apprend à la dire avec des mots, sans faire de mal.' },
   { q: 'La peur, la joie, la tristesse, la colère : comment nommer ces sentiments ?', r: 'des émotions', f: ['des règles', 'des métiers'], e: 'Ce sont des <strong>émotions</strong>. Savoir les reconnaître, chez soi et chez les autres, aide à mieux vivre ensemble.' },
   { q: 'Qu\'est-ce que le bien ? Donne un exemple.', r: 'partager, aider, dire la vérité', f: ['tricher pour gagner', 'prendre les affaires des autres'], e: 'Distinguer le <strong>bien</strong> du <strong>mal</strong> : ce qui respecte les autres, et ce qui leur fait du tort.' },
   { q: 'Qui peut t\'aider si un élève te fait du mal dans la cour ?', r: 'un adulte de l\'école', f: ['personne', 'un autre enfant plus petit'], e: 'Il faut toujours en <strong>parler à un adulte</strong> : enseignant, surveillant, parent. Ce n\'est pas « rapporter », c\'est se protéger.' },
@@ -2334,14 +2334,14 @@ const EMC_CM_SOCIETE = [
   { q: 'Que désigne la <strong>solidarité</strong> ?', r: 'aider ceux qui en ont besoin', f: ['ne penser qu\'à soi', 'gagner une compétition'], e: 'Collecte pour les Restos du cœur, aide aux sinistrés, tutorat entre élèves : la <strong>solidarité</strong> crée du lien.' },
   { q: 'Qui est le <strong>délégué de classe</strong> ?', r: 'un élève élu pour représenter ses camarades', f: ['le meilleur élève', 'un adulte de l\'école'], e: 'Le délégué est <strong>élu</strong> : il porte la parole de la classe. C\'est une première expérience de la <strong>démocratie représentative</strong>.' },
   { q: 'Que désigne le <strong>civisme</strong> ?', r: 'respecter les règles et agir pour le bien de tous', f: ['ne jamais voter', 'faire ce que l\'on veut'], e: 'Ne pas jeter de papiers par terre, respecter le matériel public, voter plus tard : c\'est le <strong>civisme</strong>.' },
-  { q: 'Pourquoi faut-il des lois dans une société ?', r: 'pour protéger les droits de chacun et permettre de vivre ensemble', f: ['pour que les plus forts commandent', 'il n\'en faut pas'], e: 'Sans règles communes, ce serait la « loi du plus fort ». La loi est la même pour tous.', n: 1 },
+  { q: 'Pourquoi est-ce qu\'il faut des lois dans une société ?', r: 'pour protéger les droits de chacun et permettre de vivre ensemble', f: ['pour que les plus forts commandent', 'il n\'en faut pas'], e: 'Sans règles communes, ce serait la « loi du plus fort ». La loi est la même pour tous.', n: 1 },
   { q: 'Que désigne le harcèlement ?', r: 'des moqueries ou des violences répétées contre une même personne', f: ['une dispute qui arrive une fois', 'un jeu entre amis'], e: 'Le <strong>harcèlement</strong> est interdit et puni.' },   /* v24 */
   { q: 'Quel numéro gratuit appeler pour signaler un harcèlement ?', r: 'le 3018', f: ['le 18', 'le 15'], e: 'Le 18 appelle les pompiers, le 15 le SAMU.' },   /* v24 */
   { q: 'Que veut dire être bénévole ?', r: 'aider les autres sans être payé', f: ['travailler pour gagner beaucoup d\'argent', 'ne rien faire'], e: 'Beaucoup d\'associations vivent grâce aux bénévoles.' },   /* v24 */
   { q: 'Que signifie l\'égalité entre les filles et les garçons ?', r: 'qu\'ils ont les mêmes droits', f: ['que les garçons commandent', 'que les filles ne font pas de sport'], e: 'C\'est un principe de la République.' },   /* v24 */
 ];
 const EMC_CM_REPUBLIQUE = [
-  { q: 'À partir de quel âge peut-on voter en France ?', r: '18 ans', f: ['16 ans', '21 ans'], e: 'Depuis <strong>1974</strong>, on est électeur à <strong>18 ans</strong>.' },
+  { q: 'À partir de quel âge est-ce qu\'on peut voter en France ?', r: '18 ans', f: ['16 ans', '21 ans'], e: 'Depuis <strong>1974</strong>, on est électeur à <strong>18 ans</strong>.' },
   { q: 'Qui élit le maire ?', r: 'le conseil municipal, lui-même élu par les habitants', f: ['le président de la République', 'les enfants de l\'école'], e: 'Les habitants élisent les conseillers municipaux pour 6 ans ; les conseillers élisent le <strong>maire</strong>.' },
   { q: 'Combien de communes est-ce que la France compte ?', r: '35 000 communes', f: ['100 communes', '1 million de communes'], e: 'Près de <strong>35 000 communes</strong> : la plus petite cellule de la démocratie.' },
   { q: 'De quelles assemblées est composé le Parlement français ?', r: 'de l\'Assemblée nationale et du Sénat', f: ['du maire et du préfet', 'du président et du roi'], e: 'Le <strong>Parlement</strong> vote les lois : l\'<strong>Assemblée nationale</strong> (577 députés) et le <strong>Sénat</strong>.' },
@@ -2350,7 +2350,7 @@ const EMC_CM_REPUBLIQUE = [
   { q: 'Se moquer d\'un élève tous les jours, l\'insulter en ligne, l\'exclure toujours : comment nommer ces actes ?', r: 'du harcèlement', f: ['un jeu', 'une blague sans importance'], e: 'Le <strong>harcèlement</strong> est interdit et puni par la loi. Victime ou témoin, on en parle à un adulte, ou on appelle le <strong>3018</strong>.' },
   { q: 'À quoi sert une cérémonie comme celle du 11 novembre, devant le monument aux morts ?', r: 'se souvenir des soldats morts pour la France', f: ['fêter la fin de l\'école', 'élire le maire'], e: 'Le <strong>devoir de mémoire</strong> : les cérémonies civiques honorent ceux qui sont morts pour la France.', n: 1 },
   { q: 'Qu\'est-ce que la nationalité française permet notamment ?', r: 'de voter aux élections nationales à 18 ans', f: ['de ne pas respecter les lois', 'de ne jamais payer d\'impôts'], e: 'La <strong>nationalité</strong> française donne des droits (voter, être élu) et des devoirs (respecter les lois, participer à la défense).', n: 1 },
-  { q: 'La liberté d\'expression permet-elle d\'insulter ou de menacer quelqu\'un ?', r: 'non : elle a des limites fixées par la loi', f: ['oui, on peut tout dire', 'oui, sur Internet seulement'], e: 'On est libre de donner son avis, mais l\'<strong>insulte</strong>, la <strong>menace</strong> et l\'appel à la haine sont interdits, en ligne aussi.', n: 1 },
+  { q: 'Est-ce que la liberté d\'expression permet d\'insulter ou de menacer quelqu\'un ?', r: 'non : elle a des limites fixées par la loi', f: ['oui, on peut tout dire', 'oui, sur Internet seulement'], e: 'On est libre de donner son avis, mais l\'<strong>insulte</strong>, la <strong>menace</strong> et l\'appel à la haine sont interdits, en ligne aussi.', n: 1 },
   { q: 'Pourquoi est-ce que le vote est secret ?', r: 'chacun choisisse librement', f: ['personne ne vote', 'le maire choisisse à ta place'], e: 'On vote seul, dans l\'isoloir.' },   /* v24 */
   { q: 'Que rappelle le 14 juillet ?', r: 'la prise de la Bastille en 1789 et la fête de la Fédération en 1790', f: ['la fin de la Première Guerre mondiale', 'la naissance de Napoléon'], e: 'C\'est la fête nationale.' },   /* v24 */
 ];
@@ -2401,7 +2401,7 @@ const EMC_43_DROIT = [
   { q: 'Qui défend une personne devant le tribunal ?', r: 'l\'avocat', f: ['le procureur', 'le maire'], e: 'L\'<strong>avocat</strong> défend ; le <strong>procureur</strong> représente la société et accuse ; le <strong>juge</strong> décide.' },
   { q: 'En quelle année est-ce que la peine de mort a été abolie en France ?', r: '1981', f: ['1789', '1945'], e: 'Grâce au combat du garde des Sceaux <strong>Robert Badinter</strong>, la peine de mort est abolie en <strong>1981</strong>.' },
   { q: 'Quel est un exemple de liberté <strong>individuelle</strong> ?', r: 'la liberté d\'aller et venir', f: ['la liberté de réunion', 'la liberté syndicale'], e: 'Libertés individuelles : aller et venir, conscience, vie privée. Libertés <strong>collectives</strong> : réunion, association, manifestation, syndicats.' },
-  { q: 'Pourquoi la liberté a-t-elle des limites ?', r: 'parce qu\'elle ne doit pas nuire aux autres', f: ['parce que l\'État n\'aime pas la liberté', 'elle n\'en a aucune'], e: '« La liberté consiste à pouvoir faire tout ce qui ne nuit pas à autrui » (Déclaration de 1789, article 4).' },
+  { q: 'Pourquoi est-ce que la liberté a des limites ?', r: 'parce qu\'elle ne doit pas nuire aux autres', f: ['parce que l\'État n\'aime pas la liberté', 'elle n\'en a aucune'], e: '« La liberté consiste à pouvoir faire tout ce qui ne nuit pas à autrui » (Déclaration de 1789, article 4).' },
   { q: 'À quoi sert l\'<strong>ordre public</strong> ?', r: 'garantir la sécurité et l\'exercice des libertés de tous', f: ['interdire toutes les libertés', 'punir sans procès'], e: 'Police, gendarmerie, règles de sécurité : l\'<strong>ordre public</strong> est une garantie des libertés.', n: 1 },
   { q: 'À quoi est-ce qu\'on reconnaît une <strong>dérive sectaire</strong> ?', r: 'isole une personne de sa famille et la manipule', f: ['organise un match de football', 'vote des lois'], e: 'Emprise mentale, rupture avec l\'entourage, demandes d\'argent : ce sont des signes de <strong>dérive sectaire</strong>.', n: 1 },
   { q: 'Qui peut saisir le <strong>Défenseur des droits</strong>, et comment ?', r: 'gratuitement par toute personne qui pense que ses droits ne sont pas respectés', f: ['seulement par le président', 'uniquement par les avocats'], e: 'Créé en 2011, le <strong>Défenseur des droits</strong> défend les droits des enfants, lutte contre les discriminations, aide face aux administrations.', n: 1 },
@@ -2412,7 +2412,7 @@ const EMC_43_DEMOCRATIE = [
   { q: 'De quelle année date la Constitution de la Ve République ?', r: '1958', f: ['1789', '1946'], e: 'La <strong>Constitution du 4 octobre 1958</strong> est le texte le plus important : elle organise les pouvoirs.' },
   { q: 'Selon l\'article 1er de la Constitution, quelle sorte de République est la France ?', r: 'indivisible, laïque, démocratique et sociale', f: ['royale et catholique', 'fédérale et impériale'], e: 'Article 1er : « La France est une République indivisible, laïque, démocratique et sociale. »' },
   { q: 'Pour combien de temps, et comment, est-ce que le président de la République est élu ?', r: '5 ans, au suffrage universel direct', f: ['7 ans, par les députés', 'à vie'], e: 'Le <strong>quinquennat</strong> remplace le septennat depuis 2002.' },
-  { q: 'Combien y a-t-il de députés à l\'Assemblée nationale ?', r: '577', f: ['348', '27'], e: '<strong>577 députés</strong>, élus pour 5 ans. Le <strong>Sénat</strong> compte 348 sénateurs, élus au suffrage indirect.', doc: ['Assemblée Nationale - Hémicycle.JPG', 'L\'hémicycle de l\'Assemblée nationale'] },
+  { q: 'Combien de députés est-ce qu\'il y a à l\'Assemblée nationale ?', r: '577', f: ['348', '27'], e: '<strong>577 députés</strong>, élus pour 5 ans. Le <strong>Sénat</strong> compte 348 sénateurs, élus au suffrage indirect.', doc: ['Assemblée Nationale - Hémicycle.JPG', 'L\'hémicycle de l\'Assemblée nationale'] },
   { q: 'Qui vote les lois ?', r: 'le Parlement (Assemblée nationale et Sénat)', f: ['le président seul', 'les juges'], e: 'Un projet (du gouvernement) ou une proposition de loi (des parlementaires) fait la navette entre les deux assemblées ; le président la <strong>promulgue</strong>.' },
   { q: 'Qui vérifie qu\'une loi respecte la Constitution ?', r: 'le Conseil constitutionnel', f: ['le maire', 'le Défenseur des droits'], e: 'Le <strong>Conseil constitutionnel</strong> (9 membres) contrôle la conformité des lois à la Constitution.', n: 1 },
   { q: 'À quoi est-ce qu\'on reconnaît souvent une <strong>fausse information</strong> ?', r: 'à l\'absence de source fiable et à un titre fait pour choquer', f: ['parce qu\'elle est longue', 'parce qu\'elle est sur papier'], e: 'On vérifie : qui écrit ? quelle source ? d\'autres médias sérieux le disent-ils ? C\'est l\'<strong>éducation aux médias</strong>.' },
@@ -4329,7 +4329,7 @@ const SAVANTS = [
   "texte": "Je m'appelle Vercingétorix. J'étais un Gaulois, du peuple des Arvernes, dans le Massif central. Il y a plus de deux mille ans, la Gaule était partagée entre de nombreux peuples. Un général romain, Jules César, voulait conquérir toute la Gaule. J'ai réuni beaucoup de peuples gaulois pour lutter ensemble contre lui. Ils m'ont choisi comme chef. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Plateau_de_Gergovie_au_soleil_couchant.jpg?width=1280 | Le plateau de Gergovie, aujourd'hui | enchaîné 10] Près de chez moi, à Gergovie, j'ai battu l'armée de César. C'était une grande victoire. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Mus%C3%A9oParc_Al%C3%A9sia.jpg?width=1280 | Les fortifications romaines reconstruites à Alésia | enchaîné 10] Ensuite, je me suis enfermé avec mes guerriers dans la ville d'Alésia, sur une colline. César a fait construire des murs et des fossés tout autour. Nous n'avions plus rien à manger. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Lionel_Royer_-_Vercingetorix_Throwing_down_His_Weapons_at_the_feet_of_Julius_Caesar.jpg?width=1280 | Vercingétorix jette ses armes aux pieds de César, peint par Lionel Royer | enchaîné 10] Pour sauver mes hommes, je me suis rendu. J'ai jeté mes armes aux pieds de César. Il m'a emmené prisonnier à Rome, et je ne suis jamais revenu. Après Alésia, la Gaule est devenue romaine. Les Gaulois ont appris le latin et ont construit des villes à la romaine. [retour | 5]",
   "questions": [
    {
-    "q": "Contre qui Vercingétorix a-t-il combattu ?",
+    "q": "Contre qui est-ce que Vercingétorix a combattu ?",
     "r": "Jules César et les Romains",
     "f": [
      "les Francs",
@@ -4338,7 +4338,7 @@ const SAVANTS = [
     "e": "Contre <strong>Jules César</strong>, le général romain."
    },
    {
-    "q": "Où Vercingétorix a-t-il été vaincu ?",
+    "q": "Où est-ce que Vercingétorix a été vaincu ?",
     "r": "à Alésia",
     "f": [
      "à Gergovie",
@@ -4347,7 +4347,7 @@ const SAVANTS = [
     "e": "À <strong>Alésia</strong>. À Gergovie, il avait gagné."
    },
    {
-    "q": "Que s'est-il passé pour la Gaule après Alésia ?",
+    "q": "Qu'est-ce qui s'est passé pour la Gaule après Alésia ?",
     "r": "elle est devenue romaine",
     "f": [
      "elle est devenue anglaise",
@@ -4400,7 +4400,7 @@ const SAVANTS = [
     "e": "<strong>Charles le Grand</strong>."
    },
    {
-    "q": "En quelle année Charlemagne est-il devenu empereur ?",
+    "q": "En quelle année est-ce que Charlemagne est devenu empereur ?",
     "r": "en l'an 800",
     "f": [
      "en 1789",
@@ -4450,7 +4450,7 @@ const SAVANTS = [
   "texte": "Je m'appelle Jeanne. Je suis née dans un village de Lorraine, Domrémy. J'étais une fille de paysans et je gardais les moutons. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Domr%C3%A9my-la-Pucelle_%2888%29_Maison_natale_de_Jeanne_d%27Arc_03.jpg?width=1280 | Ma maison natale, à Domrémy | enchaîné 10] À cette époque, les Anglais et les Français se faisaient la guerre depuis très longtemps : on l'appelle la guerre de Cent Ans. Les Anglais occupaient une grande partie du royaume. J'ai entendu des voix. Elles me disaient d'aller aider le roi de France. Je n'avais que dix-sept ans. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Aerial_image_of_Ch%C3%A2teau_de_Chinon_%28view_from_the_south%29.jpg?width=1280 | Le château de Chinon, où j'ai rencontré le roi | enchaîné 10] Je suis allée voir le roi Charles VII au château de Chinon. Il m'a fait confiance et m'a donné une armée. J'ai porté une armure, comme un chevalier. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Orl%C3%A9ans_-_f%C3%AAtes_johanniques_2018%2C_d%C3%A9fil%C3%A9_%2841%29.jpg?width=1280 | Les fêtes de Jeanne d'Arc, chaque année à Orléans | enchaîné 10] En 1429, j'ai délivré la ville d'Orléans, assiégée par les Anglais. Chaque année, Orléans fait encore une fête pour s'en souvenir. Puis j'ai emmené le roi à Reims, où il a été sacré. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Place_du_Vieux-March%C3%A9%2C_Rouen.jpg?width=1280 | La place du Vieux-Marché, à Rouen | enchaîné 10] L'année suivante, les ennemis m'ont fait prisonnière. Les Anglais m'ont jugée et m'ont fait mourir sur un bûcher, à Rouen, en 1431. J'avais dix-neuf ans. [retour | 5]",
   "questions": [
    {
-    "q": "Contre qui Jeanne d'Arc a-t-elle combattu ?",
+    "q": "Contre qui est-ce que Jeanne d'Arc a combattu ?",
     "r": "les Anglais",
     "f": [
      "les Romains",
@@ -4459,7 +4459,7 @@ const SAVANTS = [
     "e": "Contre les <strong>Anglais</strong>, pendant la guerre de Cent Ans."
    },
    {
-    "q": "Quelle ville Jeanne d'Arc a-t-elle délivrée en 1429 ?",
+    "q": "Quelle ville est-ce que Jeanne d'Arc a délivrée en 1429 ?",
     "r": "Orléans",
     "f": [
      "Rouen",
@@ -4468,7 +4468,7 @@ const SAVANTS = [
     "e": "La ville d'<strong>Orléans</strong>."
    },
    {
-    "q": "Dans quelle ville le roi Charles VII a-t-il été sacré ?",
+    "q": "Dans quelle ville est-ce que le roi Charles VII a été sacré ?",
     "r": "Reims",
     "f": [
      "Paris",
@@ -4477,7 +4477,7 @@ const SAVANTS = [
     "e": "À <strong>Reims</strong>, comme les rois avant lui."
    },
    {
-    "q": "Où Jeanne d'Arc est-elle née ?",
+    "q": "Où est née Jeanne d'Arc ?",
     "r": "à Domrémy, en Lorraine",
     "f": [
      "à Paris",
@@ -4509,7 +4509,7 @@ const SAVANTS = [
   "texte": "Je m'appelle Louis. Je suis devenu roi de France quand j'avais quatre ans ! Ma mère et un ministre ont gouverné pour moi jusqu'à ce que je sois grand. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Charles_Le_Brun_-_Le_Roi_gouverne_par_lui-m%C3%AAme%2C_1661_-_Google_Art_Project.jpg?width=1280 | Le roi gouverne par lui-même, peint par Charles Le Brun | enchaîné 10] À vingt-deux ans, j'ai décidé de gouverner seul. C'est moi qui prenais toutes les décisions. J'avais choisi le Soleil comme emblème : on m'appelle le Roi-Soleil. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Vue_a%C3%A9rienne_des_jardins_du_ch%C3%A2teau_de_Versailles.jpg?width=1280 | Le château et les jardins de Versailles, vus du ciel | enchaîné 10] J'ai fait construire le château de Versailles, près de Paris, avec d'immenses jardins et des fontaines. Des milliers d'ouvriers y ont travaillé pendant des années. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Chateau_Versailles_Galerie_des_Glaces.jpg?width=1280 | La galerie des Glaces, à Versailles | enchaîné 10] Les nobles vivaient avec moi à Versailles : c'était la cour. Il y avait des fêtes, des ballets, des pièces de théâtre de Molière et de la musique de Lully. J'ai aussi fait beaucoup de guerres. J'ai régné soixante-douze ans : c'est le plus long règne de toute l'histoire de France. Je suis mort à Versailles en 1715. [retour | 5]",
   "questions": [
    {
-    "q": "Quel château Louis XIV a-t-il fait construire ?",
+    "q": "Quel château est-ce que Louis XIV a fait construire ?",
     "r": "Versailles",
     "f": [
      "Chambord",
@@ -4518,7 +4518,7 @@ const SAVANTS = [
     "e": "Le château de <strong>Versailles</strong>."
    },
    {
-    "q": "Comment appelle-t-on Louis XIV ?",
+    "q": "Comment surnommer Louis XIV ?",
     "r": "le Roi-Soleil",
     "f": [
      "le Roi-Lune",
@@ -4527,7 +4527,7 @@ const SAVANTS = [
     "e": "Le <strong>Roi-Soleil</strong>, car il avait choisi le Soleil comme emblème."
    },
    {
-    "q": "À quel âge Louis XIV est-il devenu roi ?",
+    "q": "À quel âge est-ce que Louis XIV est devenu roi ?",
     "r": "à quatre ans",
     "f": [
      "à quarante ans",
@@ -4627,7 +4627,7 @@ const SAVANTS = [
   "texte": "Je m'appelle Marco Polo. Je suis né à Venise, en Italie, une ville construite sur l'eau, avec des canaux à la place des rues. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Panorama_of_Canal_Grande_and_Ponte_di_Rialto%2C_Venice_-_September_2017.jpg?width=1280 | Le Grand Canal de Venise, aujourd'hui | enchaîné 10] Mon père et mon oncle étaient marchands. Quand j'avais dix-sept ans, ils m'ont emmené avec eux vers l'Asie, très loin à l'est. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Caravane_sur_la_Route_de_la_soie_-_Atlas_catalan.jpg?width=1280 | Une caravane sur la route de la soie, dans une carte de l'Atlas catalan | enchaîné 10] Nous avons voyagé pendant plus de trois ans, à cheval et à dos de chameau. Nous avons traversé des montagnes et des déserts. On appelle ce chemin la route de la soie. [image: https://commons.wikimedia.org/wiki/Special:FilePath/YuanEmperorAlbumKhubilaiPortrait.jpg?width=1280 | Kubilaï Khan, l'empereur des Mongols et de la Chine | enchaîné 10] Nous sommes arrivés en Chine, chez le grand empereur Kubilaï Khan. Il m'a gardé à son service pendant dix-sept ans. J'ai découvert le papier-monnaie, des villes immenses et des marchés pleins d'épices et de soie. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Le_livre_des_merveilles_de_Marco_Polo-pepper.jpg?width=1280 | La récolte du poivre, dans le *Livre des merveilles* | enchaîné 10] Quand je suis rentré à Venise, j'ai raconté mon voyage. Ce récit est devenu un livre, le *Livre des merveilles*. Pendant des siècles, les Européens l'ont lu pour connaître l'Asie. [retour | 5]",
   "questions": [
    {
-    "q": "Dans quelle ville Marco Polo est-il né ?",
+    "q": "Dans quelle ville est né Marco Polo ?",
     "r": "Venise",
     "f": [
      "Paris",
@@ -4636,7 +4636,7 @@ const SAVANTS = [
     "e": "À <strong>Venise</strong>, une ville construite sur l'eau."
    },
    {
-    "q": "Jusqu'où Marco Polo a-t-il voyagé ?",
+    "q": "Jusqu'où est-ce que Marco Polo a voyagé ?",
     "r": "jusqu'en Chine",
     "f": [
      "jusqu'en Amérique",
@@ -4686,7 +4686,7 @@ const SAVANTS = [
   "texte": "Je m'appelle Clovis. Je suis né il y a plus de mille cinq cents ans, chez les Francs, un peuple venu des bords du Rhin. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Les_Royaumes_Francs_en_511.jpg?width=1280 | Les royaumes francs à la mort de Clovis, en 511 | enchaîné 10] À quinze ans, je suis devenu roi des Francs de Tournai, une petite partie du pays. À cette époque, l'Empire romain d'Occident venait de disparaître. La Gaule était partagée entre plusieurs peuples et plusieurs rois. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Clovis_Ier_et_le_vase_de_Soissons.jpg?width=1280 | Clovis et le vase de Soissons, dans un livre ancien | enchaîné 10] En 486, j'ai battu le dernier chef romain de la Gaule, près de Soissons. Après la bataille, mes guerriers se sont partagé le butin. Un soldat a brisé d'un coup de hache un beau vase pris dans une église : c'est l'histoire du vase de Soissons. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Ary_Scheffer_-_Bataille_de_Tolbiac_496.jpg?width=1280 | La bataille de Tolbiac, peinte par Ary Scheffer | enchaîné 10] Mon épouse, Clotilde, était chrétienne. Pendant une bataille très difficile contre les Alamans, à Tolbiac, j'ai promis de devenir chrétien si je gagnais. J'ai gagné. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Master_Of_Saint_Gilles_-_The_Baptism_of_Clovis_-_WGA14482.jpg?width=1280 | Le baptême de Clovis, peint par le Maître de Saint-Gilles vers 1500 | enchaîné 10] Alors l'évêque Remi m'a baptisé à Reims, avec trois mille de mes guerriers. Les évêques et les habitants de la Gaule, qui étaient chrétiens, m'ont soutenu. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Reims_Cathedral_%28Cath%C3%A9drale_Notre-Dame_de_Reims%29.jpg?width=1280 | La cathédrale de Reims, construite plus tard à l'endroit de mon baptême | enchaîné 10] Plus tard, beaucoup de rois de France sont venus se faire sacrer à Reims, en souvenir de mon baptême. J'ai continué mes conquêtes jusqu'aux Pyrénées. J'ai choisi Paris pour capitale et j'ai fait écrire les lois des Francs. Je suis mort à Paris, en 511. Mon royaume a été partagé entre mes quatre fils. [retour | 5]",
   "questions": [
    {
-    "q": "Quel peuple Clovis gouvernait-il ?",
+    "q": "Quel peuple est-ce que Clovis gouvernait ?",
     "r": "les Francs",
     "f": [
      "les Romains",
@@ -4695,7 +4695,7 @@ const SAVANTS = [
     "e": "Clovis était le roi des <strong>Francs</strong>, un peuple venu des bords du Rhin."
    },
    {
-    "q": "Dans quelle ville Clovis a-t-il été baptisé ?",
+    "q": "Dans quelle ville est-ce que Clovis a été baptisé ?",
     "r": "Reims",
     "f": [
      "Paris",
@@ -4704,7 +4704,7 @@ const SAVANTS = [
     "e": "Clovis a été baptisé par l'évêque Remi à <strong>Reims</strong>."
    },
    {
-    "q": "Quelle ville Clovis a-t-il choisie pour capitale ?",
+    "q": "Quelle ville est-ce que Clovis a choisie pour capitale ?",
     "r": "Paris",
     "f": [
      "Soissons",
@@ -4722,7 +4722,7 @@ const SAVANTS = [
     "e": "<strong>Clotilde</strong>, une princesse chrétienne."
    },
    {
-    "q": "Que s'est-il passé à Soissons ?",
+    "q": "Qu'est-ce qui s'est passé à Soissons ?",
     "r": "un soldat a brisé un vase pris dans une église",
     "f": [
      "Clovis y a été couronné empereur",
@@ -4754,7 +4754,7 @@ const SAVANTS = [
   "texte": "Je m'appelle Aliénor. Je suis la fille du duc d'Aquitaine. Mon père possédait une immense région du sud-ouest de la France, plus grande que le domaine du roi. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Palais_des_Comtes_de_Poitiers_1.jpg?width=1280 | Le palais des ducs d'Aquitaine, à Poitiers | enchaîné 10] J'ai grandi entre Poitiers et Bordeaux. J'ai appris à lire, ce qui était rare pour une fille. À la cour de mon père, les troubadours chantaient l'amour en langue d'oc. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Mariage_de_Louis_VII_et_Ali%C3%A9nor_d%27Aquitaine.jpg?width=1280 | Le mariage d'Aliénor et de Louis VII, dans un manuscrit | enchaîné 10] À quinze ans, j'ai hérité de l'Aquitaine. La même année, j'ai épousé le futur roi Louis VII. Je suis devenue reine de France. Je suis même partie avec lui en croisade, jusqu'à Jérusalem. Mais nous ne nous entendions pas. Au bout de quinze ans, l'Église a annulé notre mariage. J'ai repris l'Aquitaine. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Gisant_d%27Ali%C3%A9nor.jpg?width=1280 | Le gisant d'Aliénor, à l'abbaye de Fontevraud | enchaîné 10] Deux mois plus tard, j'ai épousé Henri Plantagenêt. Deux ans après, il est devenu roi d'Angleterre : j'étais reine une seconde fois. Avec l'Aquitaine, son royaume allait de l'Écosse aux Pyrénées. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Gisant_de_Richard_Coeur_de_Lion.JPG?width=1280 | Le gisant de mon fils Richard Cœur de Lion | enchaîné 10] J'ai eu dix enfants. Deux de mes fils sont devenus rois d'Angleterre : Richard Cœur de Lion, puis Jean sans Terre. Quand Richard était prisonnier en Allemagne, j'ai réuni moi-même l'argent de sa rançon. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Abbaye_de_Fontevraud_-_11.jpg?width=1280 | L'abbaye de Fontevraud, en Anjou | enchaîné 10] J'ai vécu plus de quatre-vingts ans, un âge très rare au Moyen Âge. Je repose à l'abbaye de Fontevraud, près d'Henri et de Richard. [retour | 5]",
   "questions": [
    {
-    "q": "De quelle région Aliénor était-elle duchesse ?",
+    "q": "De quelle région est-ce qu'Aliénor était duchesse ?",
     "r": "l'Aquitaine",
     "f": [
      "la Bretagne",
@@ -4781,7 +4781,7 @@ const SAVANTS = [
     "e": "<strong>Richard Cœur de Lion</strong>, puis son frère Jean sans Terre."
    },
    {
-    "q": "Où Aliénor est-elle enterrée ?",
+    "q": "Où est enterrée Aliénor ?",
     "r": "à l'abbaye de Fontevraud",
     "f": [
      "à Notre-Dame de Paris",
@@ -4822,7 +4822,7 @@ const SAVANTS = [
   "texte": "Je m'appelle Louis. Je suis le neuvième roi de France à porter ce nom : on dit Louis IX. Je suis né en 1214. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Blanche_of_Castile_and_King_Louis_IX_of_France.jpg?width=1280 | Blanche de Castille et son fils Louis, dans une Bible du Moyen Âge | enchaîné 10] Mon père est mort quand j'avais douze ans. Ma mère, Blanche de Castille, a gouverné le royaume à ma place jusqu'à ce que je sois assez grand. Elle m'a appris la foi chrétienne et le sens de la justice. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Rouget_-_Saint_Louis_rendant_la_justice_sous_le_ch%C3%AAne_de_Vincennes.jpg?width=1280 | Saint Louis rend la justice sous le chêne de Vincennes, peint par Georges Rouget | enchaîné 10] Je voulais que chacun soit jugé avec justice, le pauvre comme le riche. L'été, je m'asseyais sous un grand chêne, dans le bois de Vincennes, et j'écoutais tous ceux qui venaient se plaindre. J'ai interdit les guerres privées entre seigneurs et j'ai fait frapper une monnaie valable dans tout le royaume. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Sainte_Chapelle_Interior_Stained_Glass.jpg?width=1280 | Les vitraux de la Sainte-Chapelle, à Paris | enchaîné 10] J'ai acheté à l'empereur de Constantinople la couronne d'épines du Christ. Pour l'abriter, j'ai fait bâtir à Paris une chapelle toute en vitraux : la Sainte-Chapelle. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Aigues-Mortes_-_Remparts_-_03.jpg?width=1280 | Les remparts d'Aigues-Mortes, le port d'où je suis parti | enchaîné 10] J'ai fait construire le port d'Aigues-Mortes, au bord de la Méditerranée. De là, je suis parti deux fois en croisade. La première fois, en Égypte, j'ai été fait prisonnier et il a fallu payer une rançon. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Rouget_-_Mort_de_saint_Louis_devant_Tunis_au_milieu_des_princes_fran%C3%A7ais_et_des_envoy%C3%A9s_de_l%27empereur_de_Constantinople_Baudoin_II_le_25_aout_1270.jpg?width=1280 | La mort de Saint Louis devant Tunis, peinte par Georges Rouget | enchaîné 10] La seconde fois, en 1270, une maladie a frappé l'armée devant Tunis. J'en suis mort. Vingt-sept ans plus tard, l'Église m'a déclaré saint : depuis, on m'appelle Saint Louis. [retour | 5]",
   "questions": [
    {
-    "q": "Sous quel arbre Saint Louis rendait-il la justice ?",
+    "q": "Sous quel arbre est-ce que Saint Louis rendait la justice ?",
     "r": "un chêne",
     "f": [
      "un tilleul",
@@ -4831,7 +4831,7 @@ const SAVANTS = [
     "e": "Sous un <strong>chêne</strong>, dans le bois de Vincennes."
    },
    {
-    "q": "Quel monument Saint Louis a-t-il fait bâtir à Paris ?",
+    "q": "Quel monument est-ce que Saint Louis a fait bâtir à Paris ?",
     "r": "la Sainte-Chapelle",
     "f": [
      "la tour Eiffel",
@@ -4849,7 +4849,7 @@ const SAVANTS = [
     "e": "Sa mère, <strong>Blanche de Castille</strong>."
    },
    {
-    "q": "Où Saint Louis est-il mort ?",
+    "q": "Où est mort Saint Louis ?",
     "r": "devant Tunis, pendant une croisade",
     "f": [
      "à Paris, dans son palais",
@@ -4858,7 +4858,7 @@ const SAVANTS = [
     "e": "Il est mort de maladie <strong>devant Tunis</strong>, en 1270."
    },
    {
-    "q": "De quel port Saint Louis est-il parti en croisade ?",
+    "q": "De quel port est-ce que Saint Louis est parti en croisade ?",
     "r": "Aigues-Mortes",
     "f": [
      "Marseille",
@@ -4890,7 +4890,7 @@ const SAVANTS = [
   "texte": "Je m'appelle François. Je suis devenu roi de France en 1515, à vingt ans : je suis François Ier. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Francis_at_Marignan.jpg?width=1280 | François Ier à la bataille de Marignan | enchaîné 10] La même année, j'ai gagné en Italie la bataille de Marignan. En Italie, j'ai découvert les palais, les tableaux et les savants de la Renaissance. J'ai voulu les mêmes merveilles en France. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Jean-Auguste-Dominique_Ingres_-_Fran%C3%A7ois_Ier_re%C3%A7oit_les_derniers_soupirs_de_L%C3%A9onard_de_Vinci_-_PDUT1165_-_Mus%C3%A9e_des_Beaux-Arts_de_la_ville_de_Paris.jpg?width=1280 | François Ier auprès de Léonard de Vinci mourant, peint par Ingres | enchaîné 10] J'ai invité le plus grand d'entre eux, Léonard de Vinci. Il est venu vivre près de mon château d'Amboise, avec *La Joconde* dans ses bagages. C'est pourquoi elle est aujourd'hui au Louvre. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Chambord_Castle_Northwest_facade.jpg?width=1280 | Le château de Chambord | enchaîné 10] J'ai fait bâtir le château de Chambord, avec ses quatre cents pièces et son escalier à double vis, où deux personnes montent sans jamais se croiser. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau_de_Fontainebleau_-_Galerie_Fran%C3%A7ois_Ier_%283%29.jpg?width=1280 | La galerie François Ier, au château de Fontainebleau | enchaîné 10] À Fontainebleau, des artistes italiens ont décoré pour moi une longue galerie de peintures et de sculptures. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Ordonnance_de_Villers-Cotterets_%28Titre%29.png?width=1280 | L'ordonnance de Villers-Cotterêts, de 1539 | enchaîné 10] En 1539, au château de Villers-Cotterêts, j'ai décidé que les actes de justice et les registres seraient écrits en français, et non plus en latin. Les prêtres devaient aussi noter chaque baptême : c'est le début de l'état civil. J'ai fait la guerre presque toute ma vie contre Charles Quint, l'empereur le plus puissant d'Europe. J'ai même été son prisonnier. Je suis mort en 1547, après trente-deux ans de règne. [retour | 5]",
   "questions": [
    {
-    "q": "Quel grand artiste italien François Ier a-t-il invité en France ?",
+    "q": "Quel grand artiste italien est-ce que François Ier a invité en France ?",
     "r": "Léonard de Vinci",
     "f": [
      "Michel-Ange",
@@ -4899,7 +4899,7 @@ const SAVANTS = [
     "e": "<strong>Léonard de Vinci</strong> est venu vivre près d'Amboise."
    },
    {
-    "q": "Quel château François Ier a-t-il fait bâtir ?",
+    "q": "Quel château est-ce que François Ier a fait bâtir ?",
     "r": "Chambord",
     "f": [
      "Versailles",
@@ -4908,7 +4908,7 @@ const SAVANTS = [
     "e": "<strong>Chambord</strong>, avec son escalier à double vis."
    },
    {
-    "q": "Quelle langue l'ordonnance de Villers-Cotterêts impose-t-elle dans les actes officiels ?",
+    "q": "Quelle langue est-ce que l'ordonnance de Villers-Cotterêts impose dans les actes officiels ?",
     "r": "le français",
     "f": [
      "le latin",
@@ -4917,7 +4917,7 @@ const SAVANTS = [
     "e": "Le <strong>français</strong> remplace le latin dans les actes de justice."
    },
    {
-    "q": "Quelle bataille François Ier a-t-il gagnée en 1515 ?",
+    "q": "Quelle bataille est-ce que François Ier a gagnée en 1515 ?",
     "r": "Marignan",
     "f": [
      "Tolbiac",
@@ -4926,7 +4926,7 @@ const SAVANTS = [
     "e": "La bataille de <strong>Marignan</strong>, en Italie."
    },
    {
-    "q": "Contre quel empereur François Ier a-t-il fait la guerre ?",
+    "q": "Contre quel empereur est-ce que François Ier a fait la guerre ?",
     "r": "Charles Quint",
     "f": [
      "Napoléon",
@@ -4958,7 +4958,7 @@ const SAVANTS = [
   "texte": "Je m'appelle Henri. Je suis né à Pau, au pied des Pyrénées, en 1553. Ma mère était reine de Navarre, un petit royaume, et protestante. Dans ma jeunesse, les catholiques et les protestants de France se faisaient la guerre : ce sont les guerres de Religion. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Fran%C3%A7ois_Dubois_-_Le_massacre_de_la_Saint-Barth%C3%A9lemy_-_729_-DUBOIS_num4000_nr.jpg?width=1280 | Le massacre de la Saint-Barthélemy, peint par François Dubois, un protestant qui y a échappé | enchaîné 10] En 1572, j'ai épousé à Paris Marguerite, la sœur du roi, qui était catholique. Ce mariage devait apporter la paix. Mais quelques jours plus tard, des milliers de protestants ont été tués : c'est le massacre de la Saint-Barthélemy. J'ai échappé à la mort. En 1589, le roi est mort sans enfant. C'était à moi de devenir roi de France. Mais beaucoup de catholiques refusaient un roi protestant. Après des années de guerre, j'ai choisi de devenir catholique. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Entr%C3%A9e_de_Henri_IV_%C3%A0_Paris_de_G%C3%A9rard_Fran%C3%A7ois_mus%C3%A9e_des_Beaux-Arts_de_Chartres_Eure-et-Loir_France.jpg?width=1280 | L'entrée d'Henri IV dans Paris en 1594, peinte par François Gérard | enchaîné 10] En 1594, Paris m'a enfin ouvert ses portes. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Edit_de_Nantes_Avril_1598.jpg?width=1280 | L'édit de Nantes, signé en 1598 | enchaîné 10] En 1598, j'ai signé l'édit de Nantes. Il permettait aux protestants de prier selon leur foi dans certains lieux, et leur donnait les mêmes droits que les catholiques. Les guerres de Religion étaient finies. Avec mon ministre Sully, j'ai fait reconstruire les routes et les ponts, et j'ai aidé les paysans à mieux cultiver. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Statue_of_Henri_IV%2C_Pont_Neuf%2C_Paris_April_2017_001.jpg?width=1280 | Ma statue sur le Pont-Neuf, à Paris | enchaîné 10] J'ai fait terminer le Pont-Neuf, à Paris. En 1610, un homme qui refusait la paix avec les protestants m'a frappé d'un coup de couteau, dans une rue de Paris. Je suis mort ce jour-là. [retour | 5]",
   "questions": [
    {
-    "q": "Quel texte Henri IV a-t-il signé en 1598 ?",
+    "q": "Quel texte est-ce qu'Henri IV a signé en 1598 ?",
     "r": "l'édit de Nantes",
     "f": [
      "la Déclaration des droits de l'homme",
@@ -4976,7 +4976,7 @@ const SAVANTS = [
     "e": "Entre <strong>catholiques et protestants</strong>."
    },
    {
-    "q": "Dans quelle ville Henri IV est-il né ?",
+    "q": "Dans quelle ville est né Henri IV ?",
     "r": "Pau",
     "f": [
      "Paris",
@@ -5026,7 +5026,7 @@ const SAVANTS = [
   "texte": "Je m'appelle Marie Gouze, mais j'ai choisi de signer Olympe de Gouges. Je suis née en 1748 à Montauban, dans le sud-ouest de la France. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Montauban_-_le_Pont_Vieux.jpg?width=1280 | Montauban et son Pont-Vieux, aujourd'hui | enchaîné 10] Ma famille n'était pas riche, et je parlais l'occitan. Mariée très jeune, je me suis vite retrouvée veuve, avec un petit garçon. Je suis partie vivre à Paris. À Paris, j'ai écrit des pièces de théâtre. Dans l'une d'elles, j'ai dénoncé l'esclavage des Noirs dans les colonies. Beaucoup de gens ont été choqués. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Prise_de_la_Bastille_clean.jpg?width=1280 | La prise de la Bastille, le 14 juillet 1789 | enchaîné 10] En 1789, la Révolution a commencé. Les députés ont écrit la Déclaration des droits de l'homme et du citoyen : « Les hommes naissent et demeurent libres et égaux en droits ». Mais les femmes n'avaient toujours pas le droit de voter. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Olympe_de_Gouges_19178_%28D%C3%A9couper%29.jpg?width=1280 | La Déclaration des droits de la femme et de la citoyenne, imprimée en 1791 | enchaîné 10] Alors, en 1791, j'ai écrit la Déclaration des droits de la femme et de la citoyenne. J'y ai écrit : « La femme naît libre et demeure égale à l'homme en droits ». J'ai demandé que les femmes puissent voter et occuper tous les emplois. J'ai aussi critiqué les révolutionnaires qui faisaient tuer leurs adversaires. Ils m'ont arrêtée, et j'ai été guillotinée en 1793. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Paris%2C_Panth%C3%A9on_--_2014_--_1667.jpg?width=1280 | Le Panthéon, à Paris | enchaîné 10] Il a fallu attendre 1944 pour que les Françaises obtiennent le droit de vote. Aujourd'hui, des écoles et des rues portent mon nom, et un buste de moi a été placé à l'Assemblée nationale. [retour | 5]",
   "questions": [
    {
-    "q": "Quel texte Olympe de Gouges a-t-elle écrit en 1791 ?",
+    "q": "Quel texte est-ce qu'Olympe de Gouges a écrit en 1791 ?",
     "r": "la Déclaration des droits de la femme et de la citoyenne",
     "f": [
      "l'édit de Nantes",
@@ -5044,7 +5044,7 @@ const SAVANTS = [
     "e": "L'<strong>égalité des droits</strong>, et le droit de voter."
    },
    {
-    "q": "En quelle année les Françaises ont-elles obtenu le droit de vote ?",
+    "q": "En quelle année est-ce que les Françaises ont obtenu le droit de vote ?",
     "r": "1944",
     "f": [
      "1789",
@@ -5053,7 +5053,7 @@ const SAVANTS = [
     "e": "En <strong>1944</strong>, plus de cent cinquante ans après le texte d'Olympe de Gouges."
    },
    {
-    "q": "Contre quelle injustice Olympe de Gouges a-t-elle aussi écrit au théâtre ?",
+    "q": "Contre quelle injustice est-ce qu'Olympe de Gouges a aussi écrit au théâtre ?",
     "r": "l'esclavage",
     "f": [
      "les impôts",
@@ -5062,7 +5062,7 @@ const SAVANTS = [
     "e": "Elle a dénoncé l'<strong>esclavage</strong> dans les colonies."
    },
    {
-    "q": "Dans quelle ville Olympe de Gouges est-elle née ?",
+    "q": "Dans quelle ville est née Olympe de Gouges ?",
     "r": "Montauban",
     "f": [
      "Paris",
@@ -5094,7 +5094,7 @@ const SAVANTS = [
   "texte": "Je m'appelle Napoléon Bonaparte. Je suis né à Ajaccio, en Corse, en 1769, l'année où l'île est devenue française. J'ai fait l'école militaire et je suis devenu officier d'artillerie. La Révolution a éclaté quand j'avais vingt ans. Elle a donné leur chance aux jeunes officiers. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Antoine-Jean_Gros_-_Bonaparte_au_pont_d%27Arcole%281796%29.jpg?width=1280 | Bonaparte au pont d'Arcole, peint par Antoine-Jean Gros | enchaîné 10] À vingt-six ans, j'ai commandé l'armée d'Italie et j'ai gagné bataille sur bataille. Puis, en 1799, j'ai pris le pouvoir par un coup d'État : je suis devenu Premier consul. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Code_civil_des_Fran%C3%A7ais_%281804%29.jpg?width=1280 | Le Code civil des Français, de 1804 | enchaîné 10] J'ai réorganisé la France. J'ai fait écrire le Code civil, qui rassemble les lois de tous les Français. J'ai créé les préfets, les lycées, la Banque de France et la Légion d'honneur. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Jacques-Louis_David_-_Le_Sacre_de_Napol%C3%A9on.jpg?width=1280 | Le Sacre de Napoléon, peint par Jacques-Louis David | enchaîné 10] En dix-huit cent quatre, à Notre-Dame de Paris, je me suis couronné empereur des Français. Le pape était là, mais c'est moi qui ai posé la couronne sur ma tête. [image: https://commons.wikimedia.org/wiki/Special:FilePath/La_bataille_d%27Austerlitz._2_decembre_1805_%28Fran%C3%A7ois_G%C3%A9rard%29.jpg?width=1280 | La bataille d'Austerlitz, peinte par François Gérard | enchaîné 10] J'ai fait la guerre à presque toute l'Europe. Ma plus grande victoire a été Austerlitz, en dix-huit cent cinq. Mais en 1812, en Russie, le froid et la faim ont détruit ma Grande Armée. En 1815, j'ai été vaincu à Waterloo, en Belgique. Les Anglais m'ont envoyé sur l'île de Sainte-Hélène, au milieu de l'océan Atlantique. J'y suis mort en 1821. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Paris_-_D%C3%B4me_des_Invalides_-_Tombeau_de_Napol%C3%A9on_-_002.jpg?width=1280 | Le tombeau de Napoléon, aux Invalides, à Paris | enchaîné 10] Vingt ans plus tard, mon corps a été ramené en France. Mon tombeau est aux Invalides, à Paris. Ces guerres ont fait des centaines de milliers de morts. Mais mon Code civil existe toujours. [retour | 5]",
   "questions": [
    {
-    "q": "Sur quelle île Napoléon est-il né ?",
+    "q": "Sur quelle île est né Napoléon ?",
     "r": "la Corse",
     "f": [
      "Sainte-Hélène",
@@ -5103,7 +5103,7 @@ const SAVANTS = [
     "e": "Il est né à Ajaccio, en <strong>Corse</strong>."
    },
    {
-    "q": "Quel recueil de lois Napoléon a-t-il fait écrire ?",
+    "q": "Quel recueil de lois est-ce que Napoléon a fait écrire ?",
     "r": "le Code civil",
     "f": [
      "l'édit de Nantes",
@@ -5112,7 +5112,7 @@ const SAVANTS = [
     "e": "Le <strong>Code civil</strong>, qui existe toujours."
    },
    {
-    "q": "Où Napoléon s'est-il fait sacrer empereur ?",
+    "q": "Où est-ce que Napoléon s'est fait sacrer empereur ?",
     "r": "à Notre-Dame de Paris",
     "f": [
      "à Reims",
@@ -5121,7 +5121,7 @@ const SAVANTS = [
     "e": "À <strong>Notre-Dame de Paris</strong>, devant le pape."
    },
    {
-    "q": "Quelle bataille Napoléon a-t-il perdue en 1815 ?",
+    "q": "Quelle bataille est-ce que Napoléon a perdue en 1815 ?",
     "r": "Waterloo",
     "f": [
      "Austerlitz",
@@ -5130,7 +5130,7 @@ const SAVANTS = [
     "e": "La bataille de <strong>Waterloo</strong>, en Belgique."
    },
    {
-    "q": "Où Napoléon est-il mort ?",
+    "q": "Où est mort Napoléon ?",
     "r": "sur l'île de Sainte-Hélène",
     "f": [
      "à Paris",
@@ -5171,7 +5171,7 @@ const SAVANTS = [
     "e": "Il abolit l'<strong>esclavage</strong> dans les colonies françaises."
    },
    {
-    "q": "Où Victor Schœlcher a-t-il vu des esclaves pour la première fois ?",
+    "q": "Où est-ce que Victor Schœlcher a vu des esclaves pour la première fois ?",
     "r": "au Mexique et à Cuba",
     "f": [
      "en Angleterre",
@@ -5180,7 +5180,7 @@ const SAVANTS = [
     "e": "Pendant un voyage pour vendre de la porcelaine, au <strong>Mexique et à Cuba</strong>."
    },
    {
-    "q": "Où les cendres de Victor Schœlcher reposent-elles ?",
+    "q": "Où reposent les cendres de Victor Schœlcher ?",
     "r": "au Panthéon",
     "f": [
      "aux Invalides",
@@ -5230,7 +5230,7 @@ const SAVANTS = [
   "texte": "Je m'appelle Charles de Gaulle. Je suis né à Lille en 1890. Je suis devenu officier et, pendant la Première Guerre mondiale, j'ai été blessé trois fois et fait prisonnier. En 1940, l'armée allemande d'Hitler a envahi la France en quelques semaines. Le maréchal Pétain a demandé l'arrêt des combats. Moi, je refusais la défaite. [image: https://commons.wikimedia.org/wiki/Special:FilePath/BBC_Broadcasting_House_-_geograph.org.uk_-_5867280.jpg?width=1280 | Le bâtiment de la radio anglaise, la BBC, à Londres | enchaîné 10] Je suis parti à Londres. Le 18 juin 1940, à la radio anglaise, la BBC, j'ai appelé les Français à continuer le combat : « Quoi qu'il arrive, la flamme de la résistance française ne doit pas s'éteindre et ne s'éteindra pas ». [image: https://commons.wikimedia.org/wiki/Special:FilePath/A_TOUS_LES_FRANCAIS_La_France_a_perdu_une_bataille_Mais_la_France_n%27a_pas_perdu_la_guerre%2C_2022.0.252.jpg?width=1280 | L'affiche « À tous les Français », collée sur les murs de Londres | enchaîné 10] Ce jour-là, peu de gens m'ont entendu. Mais peu à peu, des Français m'ont rejoint : ce sont les Forces françaises libres. Notre symbole était la croix de Lorraine. En France, des résistants se sont organisés, avec l'aide de Jean Moulin. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Crowds_of_French_patriots_line_the_Champs_Elysees-edit2.jpg?width=1280 | La foule sur les Champs-Élysées, le 26 août 1944 | enchaîné 10] En août 1944, Paris a été libéré. J'ai descendu les Champs-Élysées au milieu d'une foule immense. J'ai dirigé le gouvernement, et les femmes ont voté pour la première fois. En 1958, j'ai fondé la Cinquième République, celle d'aujourd'hui, et j'en ai été le premier président. J'ai mis fin à la guerre d'Algérie. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Colombey-les-Deux-%C3%89glises_%28_52_%29_M%C3%A9morial_Charles-de-Gaulle.jpg?width=1280 | Le mémorial Charles-de-Gaulle, à Colombey-les-Deux-Églises | enchaîné 10] Je suis mort en 1970 dans ma maison de Colombey-les-Deux-Églises, en Haute-Marne. [image: https://commons.wikimedia.org/wiki/Special:FilePath/M%C3%A9morial_Charles_de_Gaulle.jpg?width=1280 | La grande croix de Lorraine du mémorial, à Colombey-les-Deux-Églises] Une grande croix de Lorraine domine aujourd'hui le village. [retour | 5]",
   "questions": [
    {
-    "q": "Depuis quelle ville de Gaulle a-t-il lancé son appel du 18 juin 1940 ?",
+    "q": "Depuis quelle ville est-ce que de Gaulle a lancé son appel du 18 juin 1940 ?",
     "r": "Londres",
     "f": [
      "Paris",
@@ -5257,7 +5257,7 @@ const SAVANTS = [
     "e": "La <strong>croix de Lorraine</strong>."
    },
    {
-    "q": "Quelle République de Gaulle a-t-il fondée en 1958 ?",
+    "q": "Quelle République est-ce que de Gaulle a fondée en 1958 ?",
     "r": "la Cinquième République",
     "f": [
      "la Première République",
@@ -5266,7 +5266,7 @@ const SAVANTS = [
     "e": "La <strong>Cinquième République</strong>, celle d'aujourd'hui."
    },
    {
-    "q": "Quand Paris a-t-il été libéré ?",
+    "q": "Quand est-ce que Paris a été libéré ?",
     "r": "en août 1944",
     "f": [
      "en juin 1940",
@@ -5298,7 +5298,7 @@ const SAVANTS = [
   "texte": "Je suis Ramsès, deuxième du nom. Il y a plus de trois mille ans, j'ai été pharaon d'Égypte, le roi des deux terres, la Haute et la Basse-Égypte. Pour les Égyptiens, le pharaon était le fils des dieux. Je devais faire régner l'ordre, faire couler la crue du Nil et honorer les dieux dans leurs temples. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Abu_Simbel-28-Relief-Ramses_II._erschlaegt_Feinde-1982-gje.jpg?width=1280 | Ramsès II frappe ses ennemis, sur un relief d'Abou Simbel | enchaîné 10] Au début de mon règne, j'ai combattu les Hittites, un peuple puissant venu de l'actuelle Turquie, près de la ville de Qadesh, en Syrie. Sur les murs de mes temples, j'ai fait graver cette bataille comme une grande victoire. En réalité, personne ne l'a vraiment gagnée. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Kadesh_Treaty%2C_written_in_Akkadian._1269_BCE._From_Bo%C4%9Fazk%C3%B6y%2C_Turkey._Clay_tablet._Museum_of_the_Ancient_Orient%2C_Istanbul%2C_Turkey.jpg?width=1280 | Le traité de paix entre l'Égypte et les Hittites, sur une tablette d'argile | enchaîné 10] Quinze ans plus tard, j'ai signé la paix avec le roi des Hittites. C'est l'un des plus anciens traités de paix que l'on connaisse. Il a été écrit sur des tablettes d'argile. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Templo_de_Rams%C3%A9s_II%2C_Abu_Simbel%2C_Egipto%2C_2022-04-02%2C_DD_26-28_HDR.jpg?width=1280 | Le grand temple d'Abou Simbel | enchaîné 10] J'ai fait construire beaucoup de temples. À Abou Simbel, j'ai fait creuser deux temples dans la falaise, au bord du Nil. Quatre statues géantes de moi en gardent l'entrée. Le second temple était dédié à mon épouse préférée, Néfertari. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Luxor_Ramesseum_R02.jpg?width=1280 | Le Ramesséum, mon temple funéraire, à Thèbes | enchaîné 10] J'ai régné soixante-six ans et j'ai eu plus de cent enfants. Ma momie a été retrouvée en 1881. Au vingtième siècle, quand on a construit un grand barrage sur le Nil, les temples d'Abou Simbel ont été découpés en blocs et remontés plus haut pour ne pas être engloutis. [retour | 5]",
   "questions": [
    {
-    "q": "Quels temples Ramsès II a-t-il fait creuser dans la falaise ?",
+    "q": "Quels temples est-ce que Ramsès II a fait creuser dans la falaise ?",
     "r": "Abou Simbel",
     "f": [
      "le Parthénon",
@@ -5307,7 +5307,7 @@ const SAVANTS = [
     "e": "Les temples d'<strong>Abou Simbel</strong>, au bord du Nil."
    },
    {
-    "q": "Contre quel peuple Ramsès II a-t-il combattu à Qadesh ?",
+    "q": "Contre quel peuple est-ce que Ramsès II a combattu à Qadesh ?",
     "r": "les Hittites",
     "f": [
      "les Romains",
@@ -5316,7 +5316,7 @@ const SAVANTS = [
     "e": "Contre les <strong>Hittites</strong>, avec qui il a ensuite signé la paix."
    },
    {
-    "q": "Sur quoi le traité de paix avec les Hittites a-t-il été écrit ?",
+    "q": "Sur quoi est-ce que le traité de paix avec les Hittites a été écrit ?",
     "r": "des tablettes d'argile",
     "f": [
      "du papier",
@@ -5334,7 +5334,7 @@ const SAVANTS = [
     "e": "Le pharaon était considéré comme le <strong>fils des dieux</strong>."
    },
    {
-    "q": "Pourquoi les temples d'Abou Simbel ont-ils été déplacés au XXe siècle ?",
+    "q": "Pourquoi est-ce que les temples d'Abou Simbel ont été déplacés au XXe siècle ?",
     "r": "pour ne pas être engloutis par le lac d'un barrage",
     "f": [
      "pour être exposés dans un musée",
@@ -5384,7 +5384,7 @@ const SAVANTS = [
     "e": "Seuls les hommes nés de parents athéniens étaient citoyens : <strong>femmes, étrangers et esclaves</strong> étaient exclus."
    },
    {
-    "q": "À quelle déesse le Parthénon est-il dédié ?",
+    "q": "À quelle déesse est dédié le Parthénon ?",
     "r": "Athéna",
     "f": [
      "Aphrodite",
@@ -5402,7 +5402,7 @@ const SAVANTS = [
     "e": "La <strong>Pnyx</strong>, face à l'Acropole."
    },
    {
-    "q": "Contre quelle cité Athènes est-elle entrée en guerre en 431 avant Jésus-Christ ?",
+    "q": "Contre quelle cité est-ce qu'Athènes est entrée en guerre en 431 avant Jésus-Christ ?",
     "r": "Sparte",
     "f": [
      "Rome",
@@ -5434,7 +5434,7 @@ const SAVANTS = [
   "texte": "Je m'appelle Alexandre. Je suis né en Macédoine, un royaume au nord de la Grèce. Mon père, le roi Philippe, a soumis les cités grecques. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Aristotle_Altemps_Inv8575.jpg?width=1280 | Aristote, mon professeur | enchaîné 10] Mon professeur était le grand savant Aristote. Il m'a appris la philosophie, les sciences, et m'a fait aimer l'*Iliade* d'Homère. Je dormais avec ce livre sous mon oreiller. À vingt ans, je suis devenu roi. Avec l'armée des Macédoniens et des Grecs, je suis parti conquérir l'immense Empire perse. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Battle_of_Issus_mosaic_%28from_Pompeii%29.jpg?width=1280 | Alexandre, à gauche, à la bataille d'Issos : une mosaïque retrouvée à Pompéi | enchaîné 10] J'ai battu le roi des Perses, Darius, plusieurs fois. J'ai conquis l'Égypte, la Mésopotamie, la Perse, et je suis allé jusqu'au fleuve Indus, en Inde. En onze ans, j'ai parcouru plus de vingt mille kilomètres. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Pharos_of_Alexandria%2C_reconstruction_2021.jpg?width=1280 | Le phare d'Alexandrie, tel qu'on l'imagine aujourd'hui | enchaîné 10] J'ai fondé de nombreuses villes. La plus célèbre est Alexandrie, en Égypte. Après moi, on y a construit un phare immense et une bibliothèque qui rassemblait les livres du monde entier. Mes soldats, épuisés, ont refusé d'aller plus loin. Je suis mort à Babylone, à trente-deux ans. Mon empire a été partagé entre mes généraux. Mais la langue et la culture grecques se sont répandues de l'Égypte jusqu'à l'Inde. [retour | 5]",
   "questions": [
    {
-    "q": "De quel royaume Alexandre était-il roi ?",
+    "q": "De quel royaume est-ce qu'Alexandre était roi ?",
     "r": "la Macédoine",
     "f": [
      "l'Égypte",
@@ -5452,7 +5452,7 @@ const SAVANTS = [
     "e": "Le savant <strong>Aristote</strong>."
    },
    {
-    "q": "Quel empire Alexandre a-t-il conquis ?",
+    "q": "Quel empire est-ce qu'Alexandre a conquis ?",
     "r": "l'Empire perse",
     "f": [
      "l'Empire romain",
@@ -5461,7 +5461,7 @@ const SAVANTS = [
     "e": "L'<strong>Empire perse</strong> du roi Darius."
    },
    {
-    "q": "Quelle ville célèbre Alexandre a-t-il fondée en Égypte ?",
+    "q": "Quelle ville célèbre est-ce qu'Alexandre a fondée en Égypte ?",
     "r": "Alexandrie",
     "f": [
      "Athènes",
@@ -5470,7 +5470,7 @@ const SAVANTS = [
     "e": "<strong>Alexandrie</strong>, avec plus tard son phare et sa bibliothèque."
    },
    {
-    "q": "Jusqu'où Alexandre est-il allé vers l'est ?",
+    "q": "Jusqu'où est-ce qu'Alexandre est allé vers l'est ?",
     "r": "jusqu'à l'Indus, en Inde",
     "f": [
      "jusqu'en Chine",
@@ -5502,7 +5502,7 @@ const SAVANTS = [
   "texte": "Je m'appelle Caius Julius Caesar. Je suis né à Rome, dans une vieille famille noble. À mon époque, Rome était une république, gouvernée par le Sénat et par des magistrats élus. J'ai fait carrière en politique et je suis devenu consul, le plus haut magistrat de Rome. Puis on m'a confié le gouvernement d'une province, au sud de la Gaule. En 58 avant Jésus-Christ, j'ai commencé la conquête de toute la Gaule, peuplée de nombreux peuples celtes. La guerre a duré huit ans. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Lionel_Royer_-_Vercingetorix_Throwing_down_His_Weapons_at_the_feet_of_Julius_Caesar.jpg?width=1280 | Vercingétorix se rend à César, à Alésia, peint par Lionel Royer | enchaîné 10] Le chef gaulois Vercingétorix a uni plusieurs peuples contre moi. Je l'ai assiégé dans Alésia et il s'est rendu. J'ai raconté cette guerre dans un livre, la *Guerre des Gaules*. C'est grâce à lui qu'on connaît une grande partie de l'histoire des Gaulois. [image: https://commons.wikimedia.org/wiki/Special:FilePath/RRC_452-2_Julius_Caesar_coin.jpg?width=1280 | Une pièce de monnaie frappée pour César | enchaîné 10] Revenu en Italie avec mon armée, j'ai franchi le Rubicon, une petite rivière que les généraux n'avaient pas le droit de passer en armes. Ce fut la guerre civile. Je l'ai gagnée et je suis devenu dictateur à vie. J'ai aussi réformé le calendrier : le calendrier julien, avec ses années de trois cent soixante-cinq jours et ses années bissextiles. Le mois de juillet porte mon nom. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Jean-L%C3%A9on_G%C3%A9r%C3%B4me_-_The_Death_of_Caesar_-_Walters_37884.jpg?width=1280 | La mort de César, peinte par Jean-Léon Gérôme | enchaîné 10] Des sénateurs craignaient que je devienne roi. Le 15 mars de l'an 44 avant Jésus-Christ, ils m'ont tué en plein Sénat. Mon fils adoptif, Octave, a pris ma suite : il est devenu Auguste, le premier empereur. [retour | 5]",
   "questions": [
    {
-    "q": "Quel territoire César a-t-il conquis de 58 à 50 avant Jésus-Christ ?",
+    "q": "Quel territoire est-ce que César a conquis de 58 à 50 avant Jésus-Christ ?",
     "r": "la Gaule",
     "f": [
      "l'Égypte",
@@ -5511,7 +5511,7 @@ const SAVANTS = [
     "e": "La <strong>Gaule</strong>."
    },
    {
-    "q": "Quel livre César a-t-il écrit ?",
+    "q": "Quel livre est-ce que César a écrit ?",
     "r": "la Guerre des Gaules",
     "f": [
      "l'Iliade",
@@ -5529,7 +5529,7 @@ const SAVANTS = [
     "e": "<strong>Juillet</strong> (Julius). Août porte le nom d'Auguste."
    },
    {
-    "q": "Comment César est-il mort ?",
+    "q": "Comment est mort César ?",
     "r": "assassiné par des sénateurs",
     "f": [
      "à la bataille d'Alésia",
@@ -5570,7 +5570,7 @@ const SAVANTS = [
   "texte": "Je m'appelle Octave. Jules César était mon grand-oncle. Il m'a adopté et m'a choisi pour lui succéder. J'avais dix-huit ans quand il a été assassiné. Pendant treize ans, j'ai combattu ses assassins, puis mon rival Marc Antoine, allié à la reine d'Égypte, Cléopâtre. Je les ai vaincus à la bataille d'Actium, en 31 avant Jésus-Christ. L'Égypte est devenue romaine. Les Romains étaient fatigués des guerres civiles. Le Sénat m'a donné le titre d'Auguste, qui veut dire « celui qui est sacré ». Je n'ai pas voulu être appelé roi : je me disais seulement le premier des citoyens. Mais en réalité, je décidais de tout : j'étais le premier empereur. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Ara_Pacis_%28SW%29.jpg?width=1280 | L'autel de la Paix d'Auguste, à Rome | enchaîné 10] J'ai mis fin aux guerres civiles. Le Sénat a fait construire à Rome un autel de la Paix. On parle de la paix romaine : pendant deux siècles, l'Empire a connu peu de guerres à l'intérieur de ses frontières. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Pont_du_Gard_BLS.jpg?width=1280 | Le pont du Gard, construit au premier siècle pour amener l'eau à Nîmes | enchaîné 10] L'Empire faisait le tour de la Méditerranée, que nous appelions « notre mer ». On y a construit des routes, des aqueducs comme le pont du Gard, des villes avec un forum, des thermes et un théâtre. Le latin s'y est répandu. Je me suis vanté d'avoir trouvé Rome en briques et de la laisser en marbre. J'ai régné quarante et un ans. Le mois d'août porte mon nom. [retour | 5]",
   "questions": [
    {
-    "q": "Quel titre le Sénat a-t-il donné à Octave ?",
+    "q": "Quel titre est-ce que le Sénat a donné à Octave ?",
     "r": "Auguste",
     "f": [
      "Pharaon",
@@ -5579,7 +5579,7 @@ const SAVANTS = [
     "e": "Le titre d'<strong>Auguste</strong>, « celui qui est sacré »."
    },
    {
-    "q": "Comment appelle-t-on la longue période de paix commencée sous Auguste ?",
+    "q": "Comment nommer la longue période de paix commencée sous Auguste ?",
     "r": "la paix romaine",
     "f": [
      "la guerre de Cent Ans",
@@ -5606,7 +5606,7 @@ const SAVANTS = [
     "e": "C'est un <strong>aqueduc</strong> : il amenait l'eau à Nîmes."
    },
    {
-    "q": "Contre qui Octave a-t-il gagné la bataille d'Actium ?",
+    "q": "Contre qui est-ce qu'Octave a gagné la bataille d'Actium ?",
     "r": "Marc Antoine et Cléopâtre",
     "f": [
      "Vercingétorix",
@@ -5647,7 +5647,7 @@ const SAVANTS = [
     "e": "<strong>Constantinople</strong>, aujourd'hui Istanbul."
    },
    {
-    "q": "Quelle grande église Justinien a-t-il fait reconstruire ?",
+    "q": "Quelle grande église est-ce que Justinien a fait reconstruire ?",
     "r": "Sainte-Sophie",
     "f": [
      "Notre-Dame de Paris",
@@ -5674,7 +5674,7 @@ const SAVANTS = [
     "e": "L'<strong>impératrice</strong>, qui gouvernait avec Justinien."
    },
    {
-    "q": "Dans quelle ville d'Italie voit-on les mosaïques de Justinien et Théodora ?",
+    "q": "Dans quelle ville d'Italie est-ce qu'on voit les mosaïques de Justinien et Théodora ?",
     "r": "Ravenne",
     "f": [
      "Venise",
@@ -5724,7 +5724,7 @@ const SAVANTS = [
     "e": "Le <strong>calife</strong> est le successeur du prophète, chef des musulmans."
    },
    {
-    "q": "Quel animal Haroun al-Rachid a-t-il offert à Charlemagne ?",
+    "q": "Quel animal est-ce qu'Haroun al-Rachid a offert à Charlemagne ?",
     "r": "un éléphant",
     "f": [
      "un lion",
@@ -5733,7 +5733,7 @@ const SAVANTS = [
     "e": "Un <strong>éléphant</strong>, nommé Abul-Abbas."
    },
    {
-    "q": "Dans quelle langue les savants de Bagdad ont-ils traduit les livres grecs ?",
+    "q": "Dans quelle langue est-ce que les savants de Bagdad ont traduit les livres grecs ?",
     "r": "l'arabe",
     "f": [
      "le latin",
@@ -5774,7 +5774,7 @@ const SAVANTS = [
   "texte": "Je m'appelle Christophe Colomb. Je suis né à Gênes, en Italie, une ville de marins. Très jeune, j'ai navigué en Méditerranée et dans l'Atlantique. À mon époque, les Européens voulaient aller chercher les épices et la soie en Asie, qu'ils appelaient les Indes. Les savants savaient que la Terre est ronde. J'ai pensé qu'en naviguant toujours vers l'ouest, j'arriverais en Asie. Mais je croyais la Terre bien plus petite qu'elle n'est. [image: https://commons.wikimedia.org/wiki/Special:FilePath/R%C3%A9plica_de_la_carabela_Santa_Mar%C3%ADa_en_San_Sebasti%C3%A1n..jpg?width=1280 | Une copie de la Santa María, mon navire | enchaîné 10] Le roi et la reine d'Espagne ont accepté de payer mon voyage. Le 3 août 1492, je suis parti avec trois navires : la Santa María, la Pinta et la Niña. Après plus de deux mois de traversée, mes marins voulaient faire demi-tour. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Landing_of_Columbus_%282%29.jpg?width=1280 | Le débarquement de Colomb, peint par John Vanderlyn au XIXe siècle | enchaîné 10] Le 12 octobre 1492, nous avons touché une île des Bahamas. Je croyais être aux Indes : j'ai appelé les habitants des Indiens. En réalité, j'avais atteint un continent inconnu des Européens, que l'on a appelé plus tard l'Amérique. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Taino_stone_collar.jpg?width=1280 | Un collier de pierre des Taïnos, les habitants des îles où j'ai débarqué | enchaîné 10] Les habitants de ces îles, les Taïnos, nous ont bien accueillis. Mais je les ai obligés à chercher de l'or et j'en ai emmené en Espagne. Après moi, les conquérants ont soumis les peuples d'Amérique. Les violences, le travail forcé et les maladies venues d'Europe ont fait mourir une très grande partie des Amérindiens. J'ai fait quatre voyages. Je suis mort en Espagne en 1506, en croyant toujours avoir atteint l'Asie. [retour | 5]",
   "questions": [
    {
-    "q": "En quelle année Christophe Colomb a-t-il atteint l'Amérique ?",
+    "q": "En quelle année est-ce que Christophe Colomb a atteint l'Amérique ?",
     "r": "1492",
     "f": [
      "1515",
@@ -5783,7 +5783,7 @@ const SAVANTS = [
     "e": "En <strong>1492</strong>."
    },
    {
-    "q": "Où Colomb pensait-il arriver ?",
+    "q": "Où est-ce que Colomb pensait arriver ?",
     "r": "aux Indes, en Asie",
     "f": [
      "en Afrique",
@@ -5842,7 +5842,7 @@ const SAVANTS = [
   "texte": "Je m'appelle Léonard. Je suis né en 1452 près du village de Vinci, en Toscane : c'est pourquoi on m'appelle Léonard de Vinci. Adolescent, je suis entré dans l'atelier d'un grand artiste de Florence, Verrocchio. J'y ai appris à peindre, à sculpter, à préparer les couleurs. Florence était alors le cœur de la Renaissance : les artistes redécouvraient l'Antiquité et observaient la nature. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Leonardo_da_Vinci_-_The_Last_Supper_high_res.jpg?width=1280 | *La Cène*, que j'ai peinte sur un mur du couvent de Milan | enchaîné 10] À Milan, j'ai travaillé pour le duc Ludovic Sforza. J'y ai peint *La Cène*, le dernier repas du Christ avec ses apôtres, sur le mur d'un réfectoire. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Da_Vinci_Vitruve_Luc_Viatour.jpg?width=1280 | *L'Homme de Vitruve*, un de mes dessins | enchaîné 10] J'étais curieux de tout. J'ai rempli des milliers de pages de carnets, écrites à l'envers, de droite à gauche : on les lit avec un miroir. J'ai étudié le corps humain, l'eau, le vol des oiseaux. *L'Homme de Vitruve* montre les proportions idéales du corps. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Leonardo_da_vinci%2C_Drawing_of_a_flying_machine.jpg?width=1280 | Une de mes machines volantes, dessinée dans mes carnets | enchaîné 10] J'ai imaginé des machines volantes, des ponts, des canaux, des machines de guerre. Peu ont été construites, mais elles montrent tout ce que je cherchais. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg?width=1280 | *La Joconde*, aujourd'hui au musée du Louvre | enchaîné 10] J'ai commencé à Florence le portrait d'une dame, Lisa Gherardini, épouse d'un marchand : c'est *La Joconde*. Je ne m'en suis jamais séparé et je l'ai retouchée pendant des années. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Amboise_-_Ch%C3%A2teau_du_Clos_Luc%C3%A9_-_001.jpg?width=1280 | Le Clos Lucé, à Amboise, où j'ai passé mes dernières années | enchaîné 10] Le roi de France, François Ier, m'a invité près de son château d'Amboise. J'y ai apporté *La Joconde*. Je suis mort au Clos Lucé, en 1519. Voilà pourquoi *La Joconde* est aujourd'hui au Louvre. [retour | 5]",
   "questions": [
    {
-    "q": "Quel tableau célèbre Léonard de Vinci a-t-il peint ?",
+    "q": "Quel tableau célèbre est-ce que Léonard de Vinci a peint ?",
     "r": "La Joconde",
     "f": [
      "Le Sacre de Napoléon",
@@ -5851,7 +5851,7 @@ const SAVANTS = [
     "e": "<strong>La Joconde</strong>, aujourd'hui au Louvre."
    },
    {
-    "q": "Comment Léonard écrivait-il dans ses carnets ?",
+    "q": "Comment est-ce que Léonard écrivait dans ses carnets ?",
     "r": "à l'envers, de droite à gauche",
     "f": [
      "en grec ancien",
@@ -5910,7 +5910,7 @@ const SAVANTS = [
   "texte": "Je m'appelle François-Marie Arouet, mais tout le monde me connaît sous le nom que j'ai choisi : Voltaire. Je suis né à Paris en 1694, sous le règne de Louis XIV. Jeune, j'ai écrit des poèmes qui se moquaient des puissants. On m'a enfermé à la Bastille, sans procès, pendant presque un an. Plus tard, j'ai dû partir en exil en Angleterre. Là-bas, j'ai admiré un pays où l'on pouvait écrire plus librement. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Encyclopedie_frontispice_full.jpg?width=1280 | Le frontispice de l'*Encyclopédie* de Diderot et d'Alembert | enchaîné 10] J'ai appartenu au mouvement des Lumières. Les philosophes des Lumières voulaient éclairer les hommes par la raison et le savoir, contre l'ignorance et les préjugés. J'ai écrit des articles pour l'*Encyclopédie* de Diderot et d'Alembert. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau_de_Voltaire_%C3%A0_Ferney_10.JPG?width=1280 | Mon château de Ferney, tout près de la frontière suisse | enchaîné 10] Pour écrire en paix, je me suis installé à Ferney, tout près de la Suisse : si la police du roi venait, je pouvais passer la frontière. J'y ai écrit des milliers de lettres et des contes, comme *Candide*. [image: https://commons.wikimedia.org/wiki/Special:FilePath/History_print_%27Calas_%27_farewell_to_his_family_%27_BWB_652%2C_BWB_652.tiff?width=1280 | Les adieux de Jean Calas à sa famille, gravure du XVIIIe siècle | enchaîné 10] En 1762, à Toulouse, un marchand protestant, Jean Calas, a été accusé d'avoir tué son fils parce qu'il voulait devenir catholique. Sans preuve, il a été condamné et mis à mort. J'ai mené une campagne pendant trois ans. J'ai écrit le *Traité sur la tolérance*. En 1765, Calas a été déclaré innocent. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Paris_5e_-_Panth%C3%A9on_-_Statue_de_Voltaire_%28Jean-Antoine_Houdon%29_02.jpg?width=1280 | Ma statue par Houdon, au Panthéon | enchaîné 10] Je suis mort à Paris en 1778. Pendant la Révolution, mes cendres ont été transportées au Panthéon. Mes idées sur la tolérance et la liberté d'expression sont dans la Déclaration des droits de l'homme de 1789. [retour | 5]",
   "questions": [
    {
-    "q": "À quel mouvement d'idées Voltaire appartenait-il ?",
+    "q": "À quel mouvement d'idées est-ce que Voltaire appartenait ?",
     "r": "les Lumières",
     "f": [
      "la Renaissance",
@@ -5919,7 +5919,7 @@ const SAVANTS = [
     "e": "Aux <strong>Lumières</strong> : éclairer les hommes par la raison."
    },
    {
-    "q": "Pour qui Voltaire s'est-il battu dans l'affaire de 1762 ?",
+    "q": "Pour qui est-ce que Voltaire s'est battu dans l'affaire de 1762 ?",
     "r": "Jean Calas, un protestant condamné sans preuve",
     "f": [
      "un général de Louis XV",
@@ -5928,7 +5928,7 @@ const SAVANTS = [
     "e": "Pour <strong>Jean Calas</strong>, déclaré innocent en 1765."
    },
    {
-    "q": "Quel texte Voltaire a-t-il écrit sur cette affaire ?",
+    "q": "Quel texte est-ce que Voltaire a écrit sur cette affaire ?",
     "r": "le Traité sur la tolérance",
     "f": [
      "le Contrat social",
@@ -5937,7 +5937,7 @@ const SAVANTS = [
     "e": "Le <strong>Traité sur la tolérance</strong>."
    },
    {
-    "q": "Pourquoi Voltaire s'est-il installé à Ferney ?",
+    "q": "Pourquoi est-ce que Voltaire s'est installé à Ferney ?",
     "r": "parce que c'était tout près de la Suisse",
     "f": [
      "parce que le roi lui avait donné le château",
@@ -5946,7 +5946,7 @@ const SAVANTS = [
     "e": "À la <strong>frontière suisse</strong>, il pouvait fuir la police du roi."
    },
    {
-    "q": "Dans quel texte de 1789 retrouve-t-on des idées de Voltaire ?",
+    "q": "Dans quel texte de 1789 est-ce qu'on retrouve des idées de Voltaire ?",
     "r": "la Déclaration des droits de l'homme et du citoyen",
     "f": [
      "l'édit de Nantes",
@@ -5978,7 +5978,7 @@ const SAVANTS = [
   "texte": "Je m'appelle Toussaint. Je suis né esclave, sur une plantation de Saint-Domingue, une colonie française des Caraïbes. C'était la colonie la plus riche du monde : un demi-million d'esclaves y produisaient du sucre et du café. J'ai eu de la chance : j'ai appris à lire et j'ai été affranchi, c'est-à-dire libéré, vers l'âge de trente ans. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Insurrection_des_esclaves_noires_de_Saint-Domingue_%28Actuelle_R%C3%A9publique_Dominicaine%29_contre_les_colons_blancs._le_22_ao%C3%BB%2C_G.23471.jpg?width=1280 | La révolte des esclaves de Saint-Domingue, en août 1791 | enchaîné 10] En août 1791, deux ans après le début de la Révolution française, les esclaves du nord de l'île se sont révoltés. Je les ai rejoints et je suis devenu l'un de leurs chefs. On m'a surnommé Louverture, celui qui ouvre le chemin. En 1794, la Convention, à Paris, a aboli l'esclavage dans toutes les colonies. Je me suis alors battu pour la République française, contre les Anglais et les Espagnols. Je suis devenu gouverneur de l'île. Mais en 1802, Bonaparte a envoyé une armée pour reprendre le contrôle de Saint-Domingue, et il a rétabli l'esclavage dans d'autres colonies. On m'a capturé par traîtrise. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Fort_de_Joux_02.jpg?width=1280 | Le fort de Joux, dans le Jura | enchaîné 10] On m'a enfermé au fort de Joux, dans les montagnes du Jura. Le froid et la faim m'ont tué en avril 1803. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Citadelle_Laferri%C3%A8re_Aerial_View.jpg?width=1280 | La citadelle Laferrière, construite par les Haïtiens après l'indépendance | enchaîné 10] Mes compagnons ont continué le combat et vaincu l'armée de Bonaparte. Le 1er janvier dix-huit cent quatre, Saint-Domingue est devenue Haïti : la première république fondée par d'anciens esclaves. [retour | 5]",
   "questions": [
    {
-    "q": "De quelle colonie Toussaint Louverture était-il originaire ?",
+    "q": "De quelle colonie est-ce que Toussaint Louverture était originaire ?",
     "r": "Saint-Domingue",
     "f": [
      "la Martinique",
@@ -5996,7 +5996,7 @@ const SAVANTS = [
     "e": "Celui qui <strong>ouvre le chemin</strong>."
    },
    {
-    "q": "En quelle année la Convention a-t-elle aboli l'esclavage pour la première fois ?",
+    "q": "En quelle année est-ce que la Convention a aboli l'esclavage pour la première fois ?",
     "r": "1794",
     "f": [
      "1848",
@@ -6005,7 +6005,7 @@ const SAVANTS = [
     "e": "En <strong>1794</strong>. Bonaparte l'a rétabli en 1802, et il a été aboli définitivement en 1848."
    },
    {
-    "q": "Où Toussaint Louverture est-il mort ?",
+    "q": "Où est mort Toussaint Louverture ?",
     "r": "au fort de Joux, dans le Jura",
     "f": [
      "à Saint-Domingue",
@@ -6046,7 +6046,7 @@ const SAVANTS = [
   "texte": "Je m'appelle Maximilien de Robespierre. Je suis né à Arras en 1758. Orphelin de mère très jeune, j'ai fait mes études à Paris grâce à une bourse, puis je suis devenu avocat dans ma ville. En 1789, j'ai été élu député aux États généraux. J'admirais Rousseau. À l'Assemblée, j'ai défendu le droit de vote pour tous les hommes, riches ou pauvres, l'abolition de l'esclavage et la fin de la peine de mort. On m'appelait l'Incorruptible. En 1792, la France est entrée en guerre contre l'Autriche et la Prusse. Le roi Louis XVI a été renversé, la République proclamée. Le roi a été jugé et guillotiné en janvier 1793. La République était menacée de partout : guerre aux frontières, révoltes en Vendée et dans plusieurs villes. Je suis entré au Comité de salut public, qui gouvernait le pays. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Tribunal_r%C3%A9volutionnaire_04.jpg?width=1280 | Une séance du Tribunal révolutionnaire | enchaîné 10] Nous avons mis la Terreur à l'ordre du jour. On arrêtait les « suspects ». Le Tribunal révolutionnaire jugeait vite et condamnait souvent à mort. Des milliers de personnes ont été guillotinées, dont beaucoup d'innocents, et des dizaines de milliers sont mortes dans la guerre de Vendée. J'ai fait guillotiner des révolutionnaires qui n'étaient pas d'accord avec moi, comme Danton. Beaucoup de députés ont alors eu peur d'être les suivants. Le 9 thermidor, c'est-à-dire le 27 juillet 1794, les députés m'ont fait arrêter. J'ai été guillotiné le lendemain. Aujourd'hui encore, les historiens débattent : défenseur du peuple, ou responsable de la Terreur ? Les deux sont vrais. [retour | 5]",
   "questions": [
    {
-    "q": "Comment surnommait-on Robespierre ?",
+    "q": "Quel était le surnom de Robespierre ?",
     "r": "l'Incorruptible",
     "f": [
      "le Roi-Soleil",
@@ -6064,7 +6064,7 @@ const SAVANTS = [
     "e": "La <strong>Terreur</strong>, en 1793 et 1794."
    },
    {
-    "q": "Quel comité Robespierre a-t-il dirigé ?",
+    "q": "Quel comité est-ce que Robespierre a dirigé ?",
     "r": "le Comité de salut public",
     "f": [
      "le Conseil d'État",
@@ -6073,7 +6073,7 @@ const SAVANTS = [
     "e": "Le <strong>Comité de salut public</strong>."
    },
    {
-    "q": "Quel droit Robespierre a-t-il défendu à l'Assemblée ?",
+    "q": "Quel droit est-ce que Robespierre a défendu à l'Assemblée ?",
     "r": "le droit de vote pour tous les hommes",
     "f": [
      "le droit de vote pour les seuls riches",
@@ -6082,7 +6082,7 @@ const SAVANTS = [
     "e": "Le <strong>droit de vote pour tous les hommes</strong>, riches ou pauvres."
    },
    {
-    "q": "Comment Robespierre est-il mort ?",
+    "q": "Comment est mort Robespierre ?",
     "r": "guillotiné en juillet 1794",
     "f": [
      "de vieillesse en exil",
@@ -6114,7 +6114,7 @@ const SAVANTS = [
   "texte": "Je m'appelle Jean Jaurès. Je suis né à Castres, dans le Tarn, en 1859. J'ai été professeur de philosophie, puis député, sous la Troisième République. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Carmaux_Tarn.JPG?width=1280 | Carmaux, la ville des mineurs du Tarn | enchaîné 10] En 1892, les mineurs de Carmaux, dans le Tarn, ont fait grève : leur patron avait renvoyé l'un d'eux, élu maire. Je les ai soutenus. Ils m'ont élu député. Je suis devenu socialiste : je voulais que les ouvriers vivent mieux et aient plus de droits. J'ai défendu le capitaine Dreyfus, un officier juif condamné à tort pour trahison. J'ai aussi défendu la loi de 1905, qui sépare les Églises et l'État : la République n'a plus de religion officielle et chacun croit ce qu'il veut. En 1904, j'ai fondé un journal, *L'Humanité*. En 1905, j'ai aidé à réunir les socialistes dans un seul parti. Je voyais monter la guerre en Europe. Je pensais que les ouvriers de tous les pays devaient s'unir pour l'empêcher. Certains m'accusaient de trahir la France. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Caf%C3%A9_du_Croissant_plaque.jpg?width=1280 | La plaque du café du Croissant, à Paris | enchaîné 10] Le 31 juillet 1914, je dînais au café du Croissant, à Paris. Un jeune homme qui voulait la guerre m'a tué d'un coup de revolver. Trois jours plus tard, l'Allemagne déclarait la guerre à la France. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Paris%2C_Panth%C3%A9on_--_2014_--_1667.jpg?width=1280 | Le Panthéon, où je repose depuis 1924 | enchaîné 10] En 1924, mes cendres ont été transportées au Panthéon. [image: https://commons.wikimedia.org/wiki/Special:FilePath/%28Castres%29_Jean_Jaur%C3%A8s_par_Gabriel_Pech.jpg?width=1280 | Ma statue à Castres, ma ville natale] Des milliers de rues et d'écoles portent mon nom. [retour | 5]",
   "questions": [
    {
-    "q": "Quel journal Jean Jaurès a-t-il fondé en 1904 ?",
+    "q": "Quel journal est-ce que Jean Jaurès a fondé en 1904 ?",
     "r": "L'Humanité",
     "f": [
      "Le Monde",
@@ -6123,7 +6123,7 @@ const SAVANTS = [
     "e": "<strong>L'Humanité</strong>."
    },
    {
-    "q": "Quels travailleurs Jaurès a-t-il soutenus à Carmaux ?",
+    "q": "Quels travailleurs est-ce que Jaurès a soutenus à Carmaux ?",
     "r": "les mineurs",
     "f": [
      "les pêcheurs",
@@ -6141,7 +6141,7 @@ const SAVANTS = [
     "e": "La loi de 1905 <strong>sépare les Églises et l'État</strong> : c'est la laïcité."
    },
    {
-    "q": "Pour quoi Jaurès s'est-il battu juste avant 1914 ?",
+    "q": "Pour quoi est-ce que Jaurès s'est battu juste avant 1914 ?",
     "r": "la paix",
     "f": [
      "la guerre contre l'Allemagne",
@@ -6150,7 +6150,7 @@ const SAVANTS = [
     "e": "Pour la <strong>paix</strong>."
    },
    {
-    "q": "Quand Jaurès a-t-il été assassiné ?",
+    "q": "Quand est-ce que Jaurès a été assassiné ?",
     "r": "le 31 juillet 1914, juste avant la guerre",
     "f": [
      "le 14 juillet 1789",
@@ -6182,7 +6182,7 @@ const SAVANTS = [
   "texte": "Nous sommes les poilus, les soldats français de la Première Guerre mondiale. On nous appelait ainsi parce que, dans les tranchées, nous ne pouvions pas nous raser. En août 1914, nous sommes partis à la guerre en pensant rentrer pour Noël. Nous étions paysans, ouvriers, instituteurs. Huit millions de Français ont été mobilisés, dont des soldats venus des colonies, d'Afrique et d'Asie. Dès l'automne, le front s'est figé. Nous avons creusé des tranchées, de la mer du Nord à la Suisse. Nous y vivions dans la boue, avec les rats et les poux, sous les obus. En 1916, à Verdun, la bataille a duré dix mois. Les obus ont labouré la terre au point de faire disparaître des villages entiers. Plus de trois cent mille soldats, français et allemands, y sont morts. Nous écrivions sans cesse à nos familles. Nos lettres étaient lues par des contrôleurs, alors nous n'osions pas tout raconter. En 1917, épuisés, certains d'entre nous ont refusé de monter à l'assaut : ce sont les mutineries. Le 11 novembre 1918, l'armistice a été signé. Près d'un million quatre cent mille soldats français ne sont pas rentrés. Beaucoup de ceux qui sont revenus étaient blessés pour toujours. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Verdun_-_Cimeti%C3%A8re_de_Douaumont_%281%29.jpg?width=1280 | Le cimetière et l'ossuaire de Douaumont, près de Verdun | enchaîné 10] Après la guerre, chaque commune de France a construit un monument aux morts, avec nos noms. Chaque 11 novembre, on s'y rassemble encore pour se souvenir de nous. [retour | 5]",
   "questions": [
    {
-    "q": "Pourquoi appelait-on les soldats français des « poilus » ?",
+    "q": "Pourquoi est-ce qu'on appelait les soldats français des « poilus » ?",
     "r": "parce qu'ils ne pouvaient pas se raser dans les tranchées",
     "f": [
      "parce qu'ils portaient des manteaux de fourrure",
@@ -6200,7 +6200,7 @@ const SAVANTS = [
     "e": "<strong>Verdun</strong> : dix mois de combats."
    },
    {
-    "q": "Quand l'armistice a-t-il été signé ?",
+    "q": "Quand est-ce que l'armistice a été signé ?",
     "r": "le 11 novembre 1918",
     "f": [
      "le 8 mai 1945",
@@ -6218,7 +6218,7 @@ const SAVANTS = [
     "e": "Près d'<strong>un million quatre cent mille</strong>."
    },
    {
-    "q": "Que trouve-t-on dans chaque commune de France depuis cette guerre ?",
+    "q": "Qu'est-ce qu'on trouve dans chaque commune de France depuis cette guerre ?",
     "r": "un monument aux morts",
     "f": [
      "un château fort",
@@ -6277,7 +6277,7 @@ const SAVANTS = [
     "e": "Les <strong>camps de travail forcé</strong> de l'URSS."
    },
    {
-    "q": "Comment appelle-t-on l'extermination des Juifs d'Europe par les nazis ?",
+    "q": "Comment nommer l'extermination des Juifs d'Europe par les nazis ?",
     "r": "la Shoah",
     "f": [
      "la Terreur",
@@ -6286,7 +6286,7 @@ const SAVANTS = [
     "e": "La <strong>Shoah</strong> : six millions de morts."
    },
    {
-    "q": "En quelle année Hitler est-il arrivé au pouvoir en Allemagne ?",
+    "q": "En quelle année est-ce qu'Hitler est arrivé au pouvoir en Allemagne ?",
     "r": "1933",
     "f": [
      "1918",
@@ -6318,7 +6318,7 @@ const SAVANTS = [
   "texte": "Je m'appelle Jean Moulin. Je suis né à Béziers en 1899. Je suis devenu préfet : je représentais l'État dans un département. J'aimais aussi dessiner, sous le nom de Romanin. En juin 1940, j'étais préfet à Chartres quand l'armée allemande est arrivée. Les Allemands ont voulu me faire signer un texte qui accusait faussement des soldats africains de l'armée française. J'ai refusé. Ils m'ont battu. Le gouvernement de Vichy, qui collaborait avec l'Allemagne, m'a renvoyé. J'ai rejoint le général de Gaulle à Londres. Il m'a confié une mission : unir tous les mouvements de résistance en France. En janvier 1942, j'ai été parachuté en Provence. Sous de faux noms, Rex puis Max, j'ai parcouru la France pour rencontrer les chefs des réseaux, très différents et souvent rivaux. Le 27 mai 1943, à Paris, j'ai présidé la première réunion du Conseil national de la Résistance. Tous les mouvements, les syndicats et les partis y reconnaissaient de Gaulle comme leur chef. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Caluire-et-Cuire_-_Maison_du_docteur_Dugoujon%2C_plaque_m%C3%A9morial_Jean_Moulin.jpg?width=1280 | La plaque de la maison du docteur Dugoujon, à Caluire, où j'ai été arrêté | enchaîné 10] Le 21 juin 1943, la Gestapo m'a arrêté à Caluire, près de Lyon. On m'a torturé, mais je n'ai rien dit. Je suis mort pendant mon transfert vers l'Allemagne, en juillet 1943. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Tomb_of_Jean_Moulin_in_Panth%C3%A9on%2C_August_2023.JPG?width=1280 | Mon tombeau, au Panthéon] En 1964, mes cendres ont été portées au Panthéon. André Malraux a prononcé un discours célèbre : « Entre ici, Jean Moulin, avec ton terrible cortège ». [retour | 5]",
   "questions": [
    {
-    "q": "Quelle mission le général de Gaulle a-t-il confiée à Jean Moulin ?",
+    "q": "Quelle mission est-ce que le général de Gaulle a confiée à Jean Moulin ?",
     "r": "unir les mouvements de résistance",
     "f": [
      "commander l'armée en Afrique",
@@ -6327,7 +6327,7 @@ const SAVANTS = [
     "e": "Il devait <strong>unir la Résistance</strong> intérieure."
    },
    {
-    "q": "Quel conseil Jean Moulin a-t-il présidé le 27 mai 1943 ?",
+    "q": "Quel conseil est-ce que Jean Moulin a présidé le 27 mai 1943 ?",
     "r": "le Conseil national de la Résistance",
     "f": [
      "le Conseil de sécurité de l'ONU",
@@ -6336,7 +6336,7 @@ const SAVANTS = [
     "e": "Le <strong>Conseil national de la Résistance</strong>."
    },
    {
-    "q": "Où Jean Moulin a-t-il été arrêté ?",
+    "q": "Où est-ce que Jean Moulin a été arrêté ?",
     "r": "à Caluire, près de Lyon",
     "f": [
      "à Londres",
@@ -6386,7 +6386,7 @@ const SAVANTS = [
   "texte": "Je m'appelle Simone Jacob, devenue Simone Veil par mon mariage. Je suis née à Nice en 1927, dans une famille juive. En mars 1944, j'avais seize ans. La Gestapo m'a arrêtée à Nice, avec ma mère et mes sœurs. Nous avons été déportées au camp d'Auschwitz-Birkenau, en Pologne. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Entr%C3%A9e_de_Birkenau_-_hiver.JPG?width=1280 | L'entrée du camp d'Auschwitz-Birkenau | enchaîné 10] J'ai survécu au travail forcé, au froid et à la faim. Ma mère est morte du typhus quelques semaines avant la libération du camp de Bergen-Belsen. Mon père et mon frère ne sont jamais revenus. Rentrée en France, j'ai fait des études de droit et je suis devenue magistrate. Je me suis occupée des prisons, pour que les détenus soient traités plus dignement. En 1974, je suis devenue ministre de la Santé. J'ai défendu devant les députés, presque tous des hommes, une loi qui autorise les femmes à interrompre une grossesse. Les débats ont été très durs, et j'ai reçu beaucoup d'insultes. La loi a été votée en 1975. [image: https://commons.wikimedia.org/wiki/Special:FilePath/European_Parliament_Strasbourg_Hemicycle_-_Diliff.jpg?width=1280 | L'hémicycle du Parlement européen, à Strasbourg | enchaîné 10] J'étais convaincue que l'Europe devait s'unir pour ne plus jamais se faire la guerre. En 1979, les citoyens européens ont élu leurs députés pour la première fois. Je suis devenue la première présidente de ce Parlement européen. Toute ma vie, j'ai témoigné sur la Shoah auprès des jeunes. Je suis morte en 2017. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Tombeau_de_Simone_Veil_et_d%27Antoine_Veil_3.jpg?width=1280 | Mon tombeau et celui de mon mari, au Panthéon] Depuis 2018, je repose au Panthéon. [retour | 5]",
   "questions": [
    {
-    "q": "Dans quel camp Simone Veil a-t-elle été déportée à seize ans ?",
+    "q": "Dans quel camp est-ce que Simone Veil a été déportée à seize ans ?",
     "r": "Auschwitz-Birkenau",
     "f": [
      "Buchenwald",
@@ -6395,7 +6395,7 @@ const SAVANTS = [
     "e": "À <strong>Auschwitz-Birkenau</strong>, en Pologne."
    },
    {
-    "q": "Quelle loi Simone Veil a-t-elle fait voter en 1975 ?",
+    "q": "Quelle loi est-ce que Simone Veil a fait voter en 1975 ?",
     "r": "la loi qui autorise l'interruption volontaire de grossesse",
     "f": [
      "la loi sur l'école obligatoire",
@@ -6404,7 +6404,7 @@ const SAVANTS = [
     "e": "La loi sur l'<strong>interruption volontaire de grossesse</strong>, ou IVG."
    },
    {
-    "q": "De quelle assemblée Simone Veil a-t-elle été la première présidente élue en 1979 ?",
+    "q": "De quelle assemblée est-ce que Simone Veil a été la première présidente élue en 1979 ?",
     "r": "le Parlement européen",
     "f": [
      "l'Assemblée nationale",
@@ -6463,7 +6463,7 @@ const SAVANTS = [
     "e": "L'<strong>apartheid</strong> séparait les habitants selon leur couleur de peau."
    },
    {
-    "q": "Combien d'années Nelson Mandela a-t-il passées en prison ?",
+    "q": "Combien d'années est-ce que Nelson Mandela a passées en prison ?",
     "r": "vingt-sept ans",
     "f": [
      "deux ans",
@@ -6472,7 +6472,7 @@ const SAVANTS = [
     "e": "<strong>Vingt-sept ans</strong>, dont dix-huit à Robben Island."
    },
    {
-    "q": "En quelle année Mandela est-il devenu président de l'Afrique du Sud ?",
+    "q": "En quelle année est-ce que Mandela est devenu président de l'Afrique du Sud ?",
     "r": "1994",
     "f": [
      "1964",
@@ -6481,7 +6481,7 @@ const SAVANTS = [
     "e": "En <strong>1994</strong>, après les premières élections ouvertes à tous."
    },
    {
-    "q": "Quel prix Mandela a-t-il reçu avec le président de Klerk ?",
+    "q": "Quel prix est-ce que Mandela a reçu avec le président de Klerk ?",
     "r": "le prix Nobel de la paix",
     "f": [
      "la médaille d'or olympique",
@@ -6490,7 +6490,7 @@ const SAVANTS = [
     "e": "Le <strong>prix Nobel de la paix</strong>, en 1993."
    },
    {
-    "q": "Comment Mandela voulait-il appeler la nouvelle Afrique du Sud ?",
+    "q": "Comment est-ce que Mandela voulait appeler la nouvelle Afrique du Sud ?",
     "r": "une nation arc-en-ciel",
     "f": [
      "une nation soleil",
@@ -6522,7 +6522,7 @@ const SAVANTS = [
   "texte": "Je m'appelle Martin Luther King. Je suis né en 1929 à Atlanta, dans le sud des États-Unis. Comme mon père, je suis devenu pasteur. Dans le Sud, la ségrégation séparait les Noirs et les Blancs : écoles, restaurants, toilettes, places dans les bus. Dans beaucoup d'États, on empêchait les Noirs de voter. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Rosa_Parks_Bus.jpg?width=1280 | Le bus de Montgomery où Rosa Parks a refusé de céder sa place, aujourd'hui dans un musée | enchaîné 10] En 1955, à Montgomery, une couturière noire, Rosa Parks, a refusé de céder sa place à un Blanc dans un bus. Elle a été arrêtée. J'ai organisé le boycott des bus : pendant plus d'un an, les Noirs de la ville sont allés travailler à pied. La Cour suprême a fini par interdire la ségrégation dans les bus. J'ai choisi la non-violence, comme Gandhi en Inde : manifester, boycotter, désobéir aux lois injustes, sans jamais frapper. J'ai été arrêté une trentaine de fois. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Lincoln_Memorial_east_side.JPG?width=1280 | Le Lincoln Memorial, à Washington, devant lequel j'ai fait mon grand discours] Le 28 août 1963, à Washington, devant plus de deux cent mille personnes, j'ai dit : « Je fais un rêve : qu'un jour mes quatre petits enfants vivront dans une nation où on ne les jugera pas sur la couleur de leur peau. » [image: https://commons.wikimedia.org/wiki/Special:FilePath/Edmund_Pettus_Bridge%2C_Selma%2C_Alabama.jpg?width=1280 | Le pont Edmund Pettus, à Selma, en Alabama | enchaîné 10] En 1964, j'ai reçu le prix Nobel de la paix. En 1965, à Selma, la police a frappé des manifestants sur ce pont. Peu après, une loi a garanti le droit de vote des Noirs. Le 4 avril 1968, à Memphis, un homme m'a tué d'un coup de fusil. J'avais trente-neuf ans. Aux États-Unis, un jour férié porte mon nom. [retour | 5]",
   "questions": [
    {
-    "q": "Quelle méthode de lutte Martin Luther King a-t-il choisie ?",
+    "q": "Quelle méthode de lutte est-ce que Martin Luther King a choisie ?",
     "r": "la non-violence",
     "f": [
      "la lutte armée",
@@ -6558,7 +6558,7 @@ const SAVANTS = [
     "e": "La <strong>ségrégation</strong> séparait Noirs et Blancs."
    },
    {
-    "q": "Quel prix Martin Luther King a-t-il reçu en 1964 ?",
+    "q": "Quel prix est-ce que Martin Luther King a reçu en 1964 ?",
     "r": "le prix Nobel de la paix",
     "f": [
      "l'Oscar",
@@ -6833,7 +6833,7 @@ SAVANTS.push(...[
     "e": "Ils coupent le <strong>blé</strong> avec une faux."
    },
    {
-    "q": "Pourquoi un tableau ancien est-il une trace du passé ?",
+    "q": "Pourquoi est-ce qu'un tableau ancien est une trace du passé ?",
     "r": "il montre comment vivaient les gens autrefois",
     "f": [
      "il a été peint hier",
@@ -6868,7 +6868,7 @@ SAVANTS.push(...[
   "texte": "Tu viens de revoir les symboles de la République. Le plus connu de tous est le drapeau bleu, blanc, rouge. Voici un tableau du peintre Claude Monet. Il s'appelle *La rue Montorgueil à Paris, fête du trente juin 1878*. Il est conservé au musée d'Orsay, à Paris. Ce jour-là, Paris faisait la fête pour l'Exposition universelle. Les habitants ont accroché des drapeaux tricolores à toutes les fenêtres. Regarde bien : Monet n'a pas peint chaque drapeau en détail. Il a posé des petites touches de bleu, de blanc et de rouge, très vite. De loin, on croit voir les drapeaux flotter dans le vent. En bas, la foule remplit la rue. On ne voit pas les visages : Monet voulait montrer le mouvement et la joie de la fête. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_France.svg?width=1280 | Le drapeau tricolore, symbole de la République française | 5] Aujourd'hui encore, on accroche des drapeaux pour la fête nationale, le quatorze juillet. Dans l'exercice suivant, tu vas parler des droits des enfants et de la vie en société. [retour | 5]",
   "questions": [
    {
-    "q": "Quelles couleurs voit-on partout dans La rue Montorgueil ?",
+    "q": "Quelles couleurs est-ce qu'on voit partout dans La rue Montorgueil ?",
     "r": "bleu, blanc, rouge",
     "f": [
      "vert, blanc, rouge",
@@ -6886,7 +6886,7 @@ SAVANTS.push(...[
     "e": "C'est <strong>Claude Monet</strong>, le peintre des impressions."
    },
    {
-    "q": "Quel jour fête-t-on la fête nationale en France ?",
+    "q": "Quel jour est-ce qu'on fête la fête nationale en France ?",
     "r": "le quatorze juillet",
     "f": [
      "le premier janvier",
@@ -6895,7 +6895,7 @@ SAVANTS.push(...[
     "e": "La fête nationale, c'est le <strong>quatorze juillet</strong>."
    },
    {
-    "q": "Comment Monet a-t-il peint les drapeaux ?",
+    "q": "Comment est-ce que Monet a peint les drapeaux ?",
     "r": "avec des petites touches rapides",
     "f": [
      "avec une règle",
@@ -6948,7 +6948,7 @@ SAVANTS.push(...[
     "e": "C'est <strong>Paul Cézanne</strong>, qui habitait tout près."
    },
    {
-    "q": "Dans le tableau, où les gens ont-ils construit leurs maisons ?",
+    "q": "Dans le tableau, où est-ce que les gens ont construit leurs maisons ?",
     "r": "dans la vallée",
     "f": [
      "au sommet de la montagne",
@@ -6957,7 +6957,7 @@ SAVANTS.push(...[
     "e": "Les maisons sont <strong>dans la vallée</strong>, là où le sol est plat."
    },
    {
-    "q": "Quel arbre voit-on au premier plan ?",
+    "q": "Quel arbre est-ce qu'on voit au premier plan ?",
     "r": "un pin",
     "f": [
      "un palmier",
@@ -7081,7 +7081,7 @@ SAVANTS.push(...[
     "e": "C'est <strong>Auguste Rodin</strong>, qui y a travaillé dix ans."
    },
    {
-    "q": "Comment Rodin a-t-il montré les six bourgeois ?",
+    "q": "Comment est-ce que Rodin a montré les six bourgeois ?",
     "r": "inquiets, mais courageux",
     "f": [
      "fiers et souriants",
@@ -7134,7 +7134,7 @@ SAVANTS.push(...[
     "e": "<strong>Colbert</strong> voulait que la France fabrique elle-même ses beaux objets."
    },
    {
-    "q": "Que fabriquait-on à la manufacture des Gobelins ?",
+    "q": "Qu'est-ce qu'on fabriquait à la manufacture des Gobelins ?",
     "r": "des tapisseries et des meubles",
     "f": [
      "des voitures",
@@ -7249,7 +7249,7 @@ SAVANTS.push(...[
     "e": "Le sacre a eu lieu dans la cathédrale <strong>Notre-Dame de Paris</strong>."
    },
    {
-    "q": "En quelle année Napoléon est-il devenu empereur ?",
+    "q": "En quelle année est-ce que Napoléon est devenu empereur ?",
     "r": "1804",
     "f": [
      "1789",
@@ -7258,7 +7258,7 @@ SAVANTS.push(...[
     "e": "Napoléon est sacré empereur en <strong>1804</strong>."
    },
    {
-    "q": "Qui Napoléon couronne-t-il dans le tableau ?",
+    "q": "Qui est-ce que Napoléon couronne dans le tableau ?",
     "r": "Joséphine, sa femme",
     "f": [
      "le pape",
@@ -7267,7 +7267,7 @@ SAVANTS.push(...[
     "e": "Napoléon pose la couronne sur la tête de <strong>Joséphine</strong>."
    },
    {
-    "q": "Où peut-on voir Le Sacre de Napoléon aujourd'hui ?",
+    "q": "Où est-ce qu'on peut voir Le Sacre de Napoléon aujourd'hui ?",
     "r": "au musée du Louvre",
     "f": [
      "à New York",
@@ -7382,7 +7382,7 @@ SAVANTS.push(...[
     "e": "Elle est sur la place Navone, à <strong>Rome</strong>."
    },
    {
-    "q": "Pourquoi le Nil a-t-il la tête cachée sous un voile ?",
+    "q": "Pourquoi est-ce que le Nil a la tête cachée sous un voile ?",
     "r": "on ne connaissait pas encore sa source",
     "f": [
      "il fait trop froid",
@@ -7506,7 +7506,7 @@ SAVANTS.push(...[
     "e": "La <strong>pierre de Rosette</strong> porte le même texte en trois écritures."
    },
    {
-    "q": "Dans quelle langue, que Champollion connaissait, le texte était-il aussi écrit ?",
+    "q": "Dans quelle langue, que Champollion connaissait, est-ce que le texte était aussi écrit ?",
     "r": "en grec",
     "f": [
      "en anglais",
@@ -7515,7 +7515,7 @@ SAVANTS.push(...[
     "e": "Le texte était aussi écrit <strong>en grec</strong>."
    },
    {
-    "q": "Sur quoi Champollion pose-t-il le pied, dans la statue de Bartholdi ?",
+    "q": "Sur quoi est-ce que Champollion pose le pied, dans la statue de Bartholdi ?",
     "r": "sur la tête d'un pharaon",
     "f": [
      "sur un ballon",
@@ -7639,7 +7639,7 @@ SAVANTS.push(...[
     "e": "C'est <strong>Hans Holbein le Jeune</strong>, en 1533."
    },
    {
-    "q": "Pour quel roi de France Jean de Dinteville était-il ambassadeur ?",
+    "q": "Pour quel roi de France est-ce que Jean de Dinteville était ambassadeur ?",
     "r": "François Ier",
     "f": [
      "Louis XIV",
@@ -7683,7 +7683,7 @@ SAVANTS.push(...[
     "e": "C'est <strong>Gustave Courbet</strong>, en 1870."
    },
    {
-    "q": "Sur quelle côte Courbet a-t-il peint ses vagues ?",
+    "q": "Sur quelle côte est-ce que Courbet a peint ses vagues ?",
     "r": "la côte normande",
     "f": [
      "la côte basque",
@@ -7692,7 +7692,7 @@ SAVANTS.push(...[
     "e": "Il les a peintes en <strong>Normandie</strong>, à Étretat."
    },
    {
-    "q": "Comment les barques sont-elles protégées sur le tableau ?",
+    "q": "Comment est-ce que les barques sont protégées sur le tableau ?",
     "r": "elles sont tirées sur la plage",
     "f": [
      "elles sont en pleine mer",
@@ -7701,7 +7701,7 @@ SAVANTS.push(...[
     "e": "Les barques sont <strong>tirées sur le sable</strong>, à l'abri de la tempête."
    },
    {
-    "q": "Comment se protège-t-on aujourd'hui des submersions marines ?",
+    "q": "Comment est-ce qu'on se protège aujourd'hui des submersions marines ?",
     "r": "avec des digues et la surveillance météo",
     "f": [
      "en peignant des tableaux",
@@ -7825,7 +7825,7 @@ SAVANTS.push(...[
     "e": "C'est <strong>William Turner</strong>, en 1844."
    },
    {
-    "q": "De quelle grande transformation le chemin de fer est-il un symbole ?",
+    "q": "De quelle grande transformation est-ce que le chemin de fer est un symbole ?",
     "r": "la révolution industrielle",
     "f": [
      "la Renaissance",
@@ -7860,7 +7860,7 @@ SAVANTS.push(...[
   "texte": "Tu viens d'étudier les deux guerres mondiales qui ont ravagé l'Europe. En 1914, le peintre allemand Ernst Ludwig Kirchner devient soldat. Comme des millions de jeunes hommes, il part pour la guerre. Mais il ne la supporte pas : il tombe gravement malade et doit quitter l'armée. En 1915, il peint cet autoportrait. Il se représente en uniforme, une cigarette aux lèvres, le regard vide. Regarde son bras droit : la main a disparu, il n'en reste qu'un moignon rouge. Kirchner n'a jamais été blessé ainsi. Mais pour un peintre, perdre la main qui peint, c'est perdre ce qu'il est. Il montre ainsi que la guerre l'a détruit de l'intérieur. Derrière lui, une toile de son atelier rappelle sa vie d'artiste d'avant, qui lui semble perdue. Les couleurs sont dures, criardes. Ce style s'appelle l'expressionnisme : on exprime ses émotions plutôt que de peindre ce que l'on voit. Ce tableau est conservé aux États-Unis, à Oberlin. Dans l'exercice suivant, tu vas étudier le monde depuis 1945.",
   "questions": [
    {
-    "q": "Que manque-t-il au peintre dans son autoportrait en soldat ?",
+    "q": "Qu'est-ce qui manque au peintre dans son autoportrait en soldat ?",
     "r": "sa main droite",
     "f": [
      "ses yeux",
@@ -7869,7 +7869,7 @@ SAVANTS.push(...[
     "e": "Il s'est peint <strong>sans sa main droite</strong>, la main qui peint."
    },
    {
-    "q": "Kirchner a-t-il vraiment perdu sa main à la guerre ?",
+    "q": "Est-ce que Kirchner a vraiment perdu sa main à la guerre ?",
     "r": "non, c'est une image de sa souffrance",
     "f": [
      "oui, au premier jour",
@@ -7878,7 +7878,7 @@ SAVANTS.push(...[
     "e": "<strong>Non</strong> : c'est une image pour dire que la guerre l'a détruit de l'intérieur."
    },
    {
-    "q": "Comment appelle-t-on le style de Kirchner, qui exprime les émotions ?",
+    "q": "Comment nommer le style de Kirchner, qui exprime les émotions ?",
     "r": "l'expressionnisme",
     "f": [
      "l'impressionnisme",
@@ -7931,7 +7931,7 @@ SAVANTS.push(...[
     "e": "C'est <strong>Fernand Léger</strong>."
    },
    {
-    "q": "Comment Léger représente-t-il la ville ?",
+    "q": "Comment est-ce que Léger représente la ville ?",
     "r": "en formes géométriques et couleurs vives",
     "f": [
      "comme une photographie",
@@ -7949,7 +7949,7 @@ SAVANTS.push(...[
     "e": "<strong>Plus de la moitié</strong> des êtres humains vivent en ville."
    },
    {
-    "q": "Quel monument Robert Delaunay a-t-il souvent peint ?",
+    "q": "Quel monument est-ce que Robert Delaunay a souvent peint ?",
     "r": "la tour Eiffel",
     "f": [
      "la statue de la Liberté",
@@ -8061,7 +8061,7 @@ SAVANTS.push(...[
     "e": "C'est <strong>Gutenberg</strong>, vers 1450."
    },
    {
-    "q": "Comment copiait-on les livres avant l'imprimerie ?",
+    "q": "Comment est-ce qu'on copiait les livres avant l'imprimerie ?",
     "r": "à la main",
     "f": [
      "avec une photocopieuse",
@@ -8079,7 +8079,7 @@ SAVANTS.push(...[
     "e": "Ce sont <strong>des lettres de métal séparées</strong> qu'on assemble et réutilise."
    },
    {
-    "q": "Dans quelle ville Gutenberg a-t-il travaillé ?",
+    "q": "Dans quelle ville est-ce que Gutenberg a travaillé ?",
     "r": "Mayence",
     "f": [
      "Paris",
@@ -8112,7 +8112,7 @@ SAVANTS.push(...[
   "texte": "Tu viens d'étudier le dix-neuvième siècle, le siècle de la révolution industrielle. Son moteur, au sens propre, c'est la machine à vapeur. Le principe est simple : on brûle du charbon pour chauffer de l'eau. L'eau devient de la vapeur, qui pousse un piston. Le piston fait tourner une grande roue. Le Français Denis Papin avait déjà montré la force de la vapeur. Mais c'est l'Écossais James Watt qui, à partir de 1769, la rend beaucoup plus efficace et économe en charbon. Bientôt, les machines à vapeur font tourner les métiers à tisser des usines, pompent l'eau des mines, et font avancer les bateaux. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Stephenson_Rocket_at_the_National_Railway_Museum_York_Oct25_06.jpg?width=1280 | La Rocket de George Stephenson (1829), au musée du chemin de fer d'York | 5] En 1829, en Angleterre, la locomotive Rocket de George Stephenson atteint presque cinquante kilomètres à l'heure. Le chemin de fer va relier les villes, transporter le charbon, le blé et les voyageurs. Avec la vapeur naissent aussi de nouveaux métiers, de grandes villes ouvrières, et de nouvelles questions : les conditions de travail, la pollution des fumées. Dans l'exercice suivant, tu vas étudier la société française au dix-neuvième siècle. [retour | 5]",
   "questions": [
    {
-    "q": "Quel combustible brûlait-on dans les machines à vapeur ?",
+    "q": "Quel combustible est-ce qu'on brûlait dans les machines à vapeur ?",
     "r": "le charbon",
     "f": [
      "le pétrole",
@@ -8139,7 +8139,7 @@ SAVANTS.push(...[
     "e": "C'était la <strong>Rocket</strong>, en 1829."
    },
    {
-    "q": "De quelle grande transformation la machine à vapeur est-elle le moteur ?",
+    "q": "De quelle grande transformation est-ce que la machine à vapeur est le moteur ?",
     "r": "la révolution industrielle",
     "f": [
      "la Renaissance",
@@ -8250,7 +8250,7 @@ SAVANTS.push(...[
     "e": "C'était le <strong>Minitel</strong>."
    },
    {
-    "q": "Où le Web a-t-il été inventé ?",
+    "q": "Où est-ce que le Web a été inventé ?",
     "r": "au CERN, près de Genève",
     "f": [
      "à Lyon",
@@ -8310,7 +8310,7 @@ SAVANTS.push(...[
     "e": "Ils mesurent <strong>la circulation, la pollution, les places libres</strong>…"
    },
    {
-    "q": "Pourquoi l'éclairage des rues peut-il baisser la nuit ?",
+    "q": "Pourquoi est-ce que l'éclairage des rues peut baisser la nuit ?",
     "r": "pour économiser l'énergie quand il n'y a personne",
     "f": [
      "pour faire peur",
@@ -8319,7 +8319,7 @@ SAVANTS.push(...[
     "e": "Pour <strong>économiser l'énergie quand il n'y a personne</strong>."
    },
    {
-    "q": "Pourquoi faut-il protéger les données d'une ville intelligente ?",
+    "q": "Pourquoi est-ce qu'il faut protéger les données d'une ville intelligente ?",
     "r": "elles racontent la vie des habitants",
     "f": [
      "elles sont très lourdes",
@@ -8352,7 +8352,7 @@ SAVANTS.push(...[
   "texte": "Tu viens de voir comment la mondialisation transforme les espaces. Les technologies transforment aussi le travail. Ce n'est pas nouveau. Avec la machine à vapeur et les métiers à tisser mécaniques, beaucoup d'artisans ont perdu leur travail, et des millions d'ouvriers sont entrés dans les usines. Il y a un siècle, la moitié des Français étaient agriculteurs ; aujourd'hui, à peine plus d'un sur cinquante. Aujourd'hui, des robots soudent, trient et transportent. Des programmes d'intelligence artificielle traduisent, rédigent, aident à diagnostiquer. Des caisses automatiques remplacent des caissiers. Mais de nouveaux métiers apparaissent : technicien de maintenance des robots, installateur de panneaux solaires, spécialiste des données, réparateur de vélos électriques, et bien d'autres qu'on n'imagine pas encore. Les métiers où l'on s'occupe des autres, où l'on crée, où l'on invente, restent profondément humains. La clé, c'est d'apprendre toute sa vie : savoir lire, compter, comprendre le monde, et rester curieux. C'est justement ce que tu fais en reliant l'école à la culture. Dans l'exercice suivant, tu vas étudier l'aménagement du territoire français.",
   "questions": [
    {
-    "q": "Que se passe-t-il à chaque révolution technique ?",
+    "q": "Qu'est-ce qui se passe à chaque révolution technique ?",
     "r": "des métiers disparaissent et d'autres naissent",
     "f": [
      "plus personne ne travaille",
@@ -8486,7 +8486,7 @@ SAVANTS.push(...[
     "e": "Il travaille <strong>à l'hôpital ou en maison de retraite</strong>."
    },
    {
-    "q": "Quelle qualité faut-il pour être aide-soignant ?",
+    "q": "Quelle qualité est-ce qu'il faut pour être aide-soignant ?",
     "r": "la patience et la douceur",
     "f": [
      "la vitesse au football",
@@ -8495,7 +8495,7 @@ SAVANTS.push(...[
     "e": "Il faut de <strong>la patience et de la douceur</strong>."
    },
    {
-    "q": "Qui l'aide-soignant prévient-il si un malade va mal ?",
+    "q": "Qui est-ce que l'aide-soignant prévient si un malade va mal ?",
     "r": "l'infirmière ou le médecin",
     "f": [
      "le boulanger",
@@ -8527,7 +8527,7 @@ SAVANTS.push(...[
   "texte": "Tu viens de voir la différence entre le passé proche et le passé lointain. L'école aussi a changé avec le temps ! Voici une classe de village, il y a plus de cent ans, peinte par Albert Anker. Les élèves sont nombreux, assis sur de longs bancs. Le maître, debout, fait la leçon. On écrit à la plume et à l'encre. Aujourd'hui, à l'école primaire, on dit professeur des écoles. Il enseigne toutes les matières : le français, les maths, les sciences, l'histoire. Au collège, chaque matière a son professeur. Tous préparent les leçons, corrigent les cahiers, et cherchent comment aider chaque élève à progresser. C'est grâce à Jules Ferry que l'école est devenue gratuite et obligatoire pour tous les enfants de France. Tu vas le découvrir juste après !",
   "questions": [
    {
-    "q": "Comment appelle-t-on aujourd'hui le maître de l'école primaire ?",
+    "q": "Comment nommer aujourd'hui le maître de l'école primaire ?",
     "r": "professeur des écoles",
     "f": [
      "instituteur du roi",
@@ -8727,7 +8727,7 @@ SAVANTS.push(...[
   "texte": "Tu viens de voir ce que veut dire faire société : vivre ensemble, avec des droits et des devoirs, et s'entraider. Beaucoup de personnes âgées veulent rester chez elles, mais ont du mal à faire leurs courses, à préparer leurs repas ou à faire le ménage. L'aide à domicile vient chez elles, plusieurs fois par semaine ou chaque jour. Elle les aide pour ces tâches, mais aussi pour se laver ou s'habiller. Elle leur tient compagnie et discute avec elles : pour une personne seule, c'est très important. C'est un métier de solidarité entre les générations, qui sera de plus en plus nécessaire : les Français vivent de plus en plus vieux. Sur ce tableau d'Albert Anker, un grand-père raconte une histoire aux enfants du village. Les anciens ont beaucoup à transmettre aux plus jeunes !",
   "questions": [
    {
-    "q": "Qui l'aide à domicile aide-t-elle ?",
+    "q": "Qui est-ce que l'aide à domicile aide ?",
     "r": "les personnes âgées ou handicapées",
     "f": [
      "les animaux du zoo",
@@ -8736,7 +8736,7 @@ SAVANTS.push(...[
     "e": "Elle aide <strong>les personnes âgées ou handicapées</strong> à vivre chez elles."
    },
    {
-    "q": "Pourquoi ce métier sera-t-il de plus en plus nécessaire ?",
+    "q": "Pourquoi est-ce que ce métier sera de plus en plus nécessaire ?",
     "r": "les Français vivent de plus en plus vieux",
     "f": [
      "il y a moins de maisons",
@@ -8745,7 +8745,7 @@ SAVANTS.push(...[
     "e": "Parce que <strong>les Français vivent de plus en plus vieux</strong>."
    },
    {
-    "q": "De quelle valeur ce métier est-il un exemple ?",
+    "q": "De quelle valeur est-ce que ce métier est un exemple ?",
     "r": "la solidarité",
     "f": [
      "la vitesse",
@@ -8795,7 +8795,7 @@ SAVANTS.push(...[
     "e": "Ils <strong>rabotent le parquet</strong> pour le rendre lisse."
    },
    {
-    "q": "Comment appelle-t-on la construction des routes et des ponts ?",
+    "q": "Comment nommer la construction des routes et des ponts ?",
     "r": "les travaux publics",
     "f": [
      "les travaux pratiques",
@@ -8836,7 +8836,7 @@ SAVANTS.push(...[
     "e": "C'est <strong>le chalut</strong>."
    },
    {
-    "q": "Où le poisson est-il vendu au retour de la pêche ?",
+    "q": "Où est-ce que le poisson est vendu au retour de la pêche ?",
     "r": "à la criée",
     "f": [
      "à la mairie",
@@ -8895,7 +8895,7 @@ SAVANTS.push(...[
     "e": "C'est <strong>Claude Monet</strong>, en 1877."
    },
    {
-    "q": "Pourquoi le train est-il bon pour l'environnement ?",
+    "q": "Pourquoi est-ce que le train est bon pour l'environnement ?",
     "r": "il pollue peu par voyageur",
     "f": [
      "il est très lent",
@@ -8927,7 +8927,7 @@ SAVANTS.push(...[
   "texte": "Tu viens d'apprendre à vivre dans une société démocratique, où la loi est la même pour tous. Pour la faire respecter, il y a des policiers et des gendarmes. Ils ont les mêmes missions : protéger les personnes et les biens, aider les victimes, enquêter sur les délits, régler la circulation, intervenir quand quelqu'un appelle le dix-sept. La différence ? Les policiers travaillent surtout dans les villes et dépendent du ministère de l'Intérieur. Les gendarmes sont des militaires et veillent surtout sur les campagnes et les petites villes. Voici leur képi. Dans une démocratie, les policiers et les gendarmes doivent eux-mêmes respecter la loi. Ils ne décident pas des punitions : c'est le juge qui décide, après un procès. Ce sont des métiers de service public, au service de tous les citoyens.",
   "questions": [
    {
-    "q": "Quel numéro appelle-t-on pour joindre la police ou la gendarmerie ?",
+    "q": "Quel numéro est-ce qu'on appelle pour joindre la police ou la gendarmerie ?",
     "r": "le 17",
     "f": [
      "le 15",
@@ -8986,7 +8986,7 @@ SAVANTS.push(...[
     "e": "Souvent <strong>douze heures par jour</strong>."
    },
    {
-    "q": "Comment les ouvriers ont-ils obtenu des droits ?",
+    "q": "Comment est-ce que les ouvriers ont obtenu des droits ?",
     "r": "en s'organisant en syndicats",
     "f": [
      "en attendant sans rien dire",
@@ -9036,7 +9036,7 @@ SAVANTS.push(...[
     "e": "C'est <strong>le président de la République</strong>."
    },
    {
-    "q": "Depuis quand le service militaire n'est-il plus obligatoire ?",
+    "q": "Depuis quand est-ce que le service militaire n'est plus obligatoire ?",
     "r": "depuis 1997",
     "f": [
      "depuis 1789",
@@ -9095,7 +9095,7 @@ SAVANTS.push(...[
     "e": "Il <strong>plaide</strong> pour défendre son client."
    },
    {
-    "q": "Que se passe-t-il si un accusé n'a pas d'argent pour payer un avocat ?",
+    "q": "Qu'est-ce qui se passe si un accusé n'a pas d'argent pour payer un avocat ?",
     "r": "l'État paie l'avocat",
     "f": [
      "il n'a pas d'avocat",
@@ -9127,7 +9127,7 @@ SAVANTS.push(...[
   "texte": "Tu viens d'étudier les espaces transformés par la mondialisation. Regarde l'étiquette de ton tee-shirt : il a beaucoup voyagé ! Un tee-shirt peut être fait avec du coton cultivé en Inde, filé et tissé en Chine, cousu au Bangladesh, puis transporté en porte-conteneurs jusqu'au Havre, et vendu en France. Il a fait le tour du monde avant d'arriver dans ton armoire. Pourquoi si loin ? Parce que les salaires y sont beaucoup plus bas. Mais les conditions de travail des ouvrières du textile y sont souvent très dures. En France, le métier de couturier existe toujours : dans la haute couture à Paris, qui crée des vêtements d'exception, dans les ateliers de retouche, et chez de jeunes marques qui veulent refabriquer en France. Le couturier dessine un modèle, réalise un patron, coupe le tissu et l'assemble à la machine à coudre, comme celle-ci.",
   "questions": [
    {
-    "q": "Pourquoi beaucoup de vêtements sont-ils fabriqués en Asie ?",
+    "q": "Pourquoi est-ce que beaucoup de vêtements sont fabriqués en Asie ?",
     "r": "les salaires y sont plus bas",
     "f": [
      "il y fait plus froid",
@@ -9136,7 +9136,7 @@ SAVANTS.push(...[
     "e": "Parce que <strong>les salaires y sont plus bas</strong>."
    },
    {
-    "q": "Comment le tee-shirt arrive-t-il d'Asie jusqu'en France ?",
+    "q": "Comment est-ce que le tee-shirt arrive d'Asie jusqu'en France ?",
     "r": "en porte-conteneurs",
     "f": [
      "à pied",
@@ -9232,7 +9232,7 @@ SAVANTS.push(...[
   "texte": "Tu viens d'étudier les mobilités humaines à travers le monde. Le football est un bon exemple de mondialisation. Les règles du football moderne ont été fixées en Angleterre, en 1863. Le sport s'est ensuite répandu dans le monde entier, grâce aux marins, aux étudiants et aux ouvriers anglais. Aujourd'hui, c'est le sport le plus pratiqué de la planète. La Coupe du monde, tous les quatre ans, est regardée par des milliards de téléspectateurs. Les grands clubs recrutent des joueurs de tous les continents. Les maillots sont souvent fabriqués en Asie, et les matchs sont diffusés partout grâce aux satellites et à Internet. Voici un tableau du Douanier Rousseau, peint en 1908 : des joueurs en maillots rayés se disputent le ballon dans un parc. On y jouait encore en moustache !",
   "questions": [
    {
-    "q": "Dans quel pays les règles du football moderne ont-elles été fixées ?",
+    "q": "Dans quel pays est-ce que les règles du football moderne ont été fixées ?",
     "r": "en Angleterre",
     "f": [
      "au Brésil",
@@ -9250,7 +9250,7 @@ SAVANTS.push(...[
     "e": "<strong>Tous les quatre ans</strong>."
    },
    {
-    "q": "Pourquoi le football est-il un exemple de mondialisation ?",
+    "q": "Pourquoi est-ce que le football est un exemple de mondialisation ?",
     "r": "il est joué et regardé dans le monde entier",
     "f": [
      "il se joue seulement en France",
@@ -9291,7 +9291,7 @@ SAVANTS.push(...[
     "e": "Il vient de <strong>Scandinavie</strong>, pour se déplacer sur la neige."
    },
    {
-    "q": "Comment le ski a-t-il changé les vallées de montagne ?",
+    "q": "Comment est-ce que le ski a changé les vallées de montagne ?",
     "r": "elles vivent du tourisme",
     "f": [
      "elles se sont vidées",
@@ -9400,7 +9400,7 @@ SAVANTS.push(...[
     "e": "Il viendrait du français <strong>« Tenez ! »</strong>."
    },
    {
-    "q": "Sur quelle surface joue-t-on à Roland-Garros ?",
+    "q": "Sur quelle surface est-ce qu'on joue à Roland-Garros ?",
     "r": "la terre battue",
     "f": [
      "le gazon",
@@ -9482,7 +9482,7 @@ SAVANTS.push(...[
   "texte": "Tu viens d'étudier l'aménagement du territoire français. Le tourisme a profondément transformé certaines régions. Au dix-neuvième siècle, seuls les riches partent en vacances, au bord de la mer. Voici la plage de Trouville, en Normandie, peinte par Eugène Boudin : des dames en robes longues et des messieurs en chapeau prennent l'air, sans se baigner ! En 1936, le Front populaire accorde aux salariés deux semaines de congés payés. Pour la première fois, des millions d'ouvriers découvrent la mer ou la montagne, à vélo ou en train. Aujourd'hui, les salariés ont cinq semaines de congés payés. La France est le pays le plus visité du monde. Pour accueillir les vacanciers, on a construit des stations balnéaires, des campings, des ports de plaisance. Mais le tourisme pose aussi des problèmes : bétonnage du littoral, embouteillages, pollution. Il faut l'organiser pour protéger les paysages.",
   "questions": [
    {
-    "q": "En quelle année les salariés ont-ils obtenu les congés payés ?",
+    "q": "En quelle année est-ce que les salariés ont obtenu les congés payés ?",
     "r": "1936",
     "f": [
      "1789",
