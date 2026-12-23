@@ -809,7 +809,10 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
        correction ; et dès que la correction s'affiche, la question prend la même taille de caractères qu'elle */
     + '.mm-enonce:has(> .mm-cours){text-align:justify;text-indent:1.6em}'
     + '.mm-enonce:has(> .mm-cours) *{text-indent:0}'
-    + '.mm-enonce:has(> .mm-cours) > .mm-cours{text-align:center}'
+    /* v30 : l'étiquette est posée en « flottant » sur toute la largeur : la première ligne de la question est alors bien la
+       première ligne du paragraphe, et l'alinéa s'y applique (avec une étiquette en bloc, le retrait tombait sur l'étiquette) */
+    + '.mm-enonce:has(> .mm-cours){display:flow-root}'
+    + '.mm-enonce:has(> .mm-cours) > .mm-cours{text-align:center;float:left;width:100%}'
     + '#nat-sentence:has(.mm-explic-tableau) .mm-enonce:has(> .mm-cours){font-size:clamp(1.05rem,1.7vw,1.45rem);line-height:1.55}'
     + '#nat-sentence:has(.mm-explic-tableau) .mm-enonce > .mm-cours{font-size:.72em}';
   document.head.appendChild(st);
