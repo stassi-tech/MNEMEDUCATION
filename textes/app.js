@@ -70,7 +70,7 @@
          la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
          Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v45';
+const APP_VERSION = 'v46';
 
 
 const $ = (id) => document.getElementById(id);
@@ -2010,7 +2010,7 @@ Autour du château, les paysans cultivent les terres du seigneur. En échange de
 Comment le sait-on ? Grâce aux fossiles : des os, des dents, des œufs ou des empreintes, transformés en pierre au fil du temps. Les savants qui les étudient sont les paléontologues.
 Au dix-neuvième siècle, on connaissait encore très mal les dinosaures. À Londres, en 1854, on en a sculpté de grandeur nature : l'iguanodon y ressemble à un gros lézard à quatre pattes, avec une corne sur le nez. Aujourd'hui, on sait que cette « corne » était en fait… un pouce !
 Les découvertes continuent : on sait maintenant que beaucoup de dinosaures avaient des plumes, et que les oiseaux sont leurs descendants.`, q: [
-        ['Il y a combien de temps est-ce que les dinosaures ont disparu ?', 'soixante-six millions d\'années', ['six mille ans', 'cent ans'], 'Ils ont disparu il y a <strong>soixante-six millions d\'années</strong>, bien avant les premiers hommes.'],
+        ['Les dinosaures ont disparu il y a combien de temps ?', 'soixante-six millions d\'années', ['six mille ans', 'cent ans'], 'Ils ont disparu il y a <strong>soixante-six millions d\'années</strong>, bien avant les premiers hommes.'],
         ['Qu\'est-ce qu\'un fossile ?', 'un reste d\'animal ou de plante transformé en pierre', ['un dinosaure vivant', 'un dessin ancien'], 'Os, dents, œufs, empreintes <strong>transformés en pierre</strong> : ce sont les fossiles.'],
         ['Comment s\'appellent les savants qui étudient les fossiles ?', 'les paléontologues', ['les astronomes', 'les archéologues'], 'Ce sont les <strong>paléontologues</strong>. (Les archéologues, eux, étudient les traces des hommes.)'],
         ['Quelle erreur est-ce qu\'on faisait sur l\'iguanodon en 1854 ?', 'on prenait son pouce pour une corne sur le nez', ['on le croyait vivant', 'on pensait qu\'il volait'], 'Sa « corne » était en réalité <strong>un pouce</strong> ! Les savants se trompent parfois, puis corrigent.'],

@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v14",
- "maj": "2026-12-23T15:08:02.750Z",
+ "maj": "2026-12-23T16:07:47.034Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -77,7 +77,7 @@
    "q": "Ce dessin montre la Pierre levée de Poitiers, un grand dolmen dressé il y a des milliers d'années et encore debout aujourd'hui. Quel genre de trace du passé est-ce ?",
    "e": "La Pierre levée de Poitiers est un <strong>dolmen</strong> : un <strong>monument</strong> de pierre construit au Néolithique. Sur ce dessin de 1886, des étudiants viennent s'y amuser, comme dans le roman de Rabelais."
   },
-  "qg8bl31": {
+  "q1aslb28": {
    "doc": [
     "Sur la pierre levée de Poitiers.jpg",
     "La Pierre levée de Poitiers, dessinée par Albert Robida en 1886 pour le <em>Pantagruel</em> de Rabelais"
@@ -85,14 +85,14 @@
    "q": "La Pierre levée de Poitiers, sur ce dessin, est un <strong>dolmen</strong>. À quelle époque de la Préhistoire est-ce que les menhirs et les dolmens ont été dressés ?",
    "e": "Les grandes pierres levées (<strong>menhirs</strong>) et les tombes faites de grandes dalles (<strong>dolmens</strong>), comme la Pierre levée de Poitiers, datent du <strong>Néolithique</strong>."
   },
-  "ql1fsgs": {
+  "q17aefwm": {
    "doc": [
     "The Baths at Caracalla.jpg",
     "Lawrence Alma-Tadema, Les Thermes de Caracalla, 1899"
    ],
    "docOu": "c"
   },
-  "qtlce5t": {
+  "q12uy5m4": {
    "doc": [
     "Roman forum sketch up model.png",
     "Interprétation du Forum romain tel qu’il pouvait apparaître durant la fin de l’Empire"
@@ -116,7 +116,7 @@
   "qom9ty1": {
    "docOu": "c"
   },
-  "q10q2qym": {
+  "q20nbur": {
    "doc": [
     "CazadoresDePuno.jpg",
     "Warawara, Phaxsi, Wiskachita et Panqarita, illustrés par Sandro Edwin Alania Pari dans le livre \"Les Chasseurs de Puno\"."
@@ -130,7 +130,7 @@
    ],
    "docOu": "c"
   },
-  "qk16oij": {
+  "q1enr6xy": {
    "doc": [
     "Lascaux 017b.jpg",
     "Intérieur de la grotte de Lascaux. Peinture rupestre préhistorique."
@@ -143,7 +143,7 @@
     "Reconstruction des vêtements néolithiques d’Ötzi, incluant des outils de chasse et d’autres outils."
    ]
   },
-  "qlcwwaw": {
+  "q4vhlyx": {
    "doc": [
     "King Hugh Capet.jpg",
     " Charles de Steuben, Hughes Capet, 1837, Château de Versailles"
@@ -186,35 +186,35 @@
    ],
    "docOu": "c"
   },
-  "qqg5kxh": {
+  "q7xu2nc": {
    "doc": [
     "Joan-of-Arc-in-Battle.jpg",
     "Hermann Stilke, Jeanne d’Arc au combat, 1843"
    ],
    "docOu": "c"
   },
-  "q1aegv74": {
+  "q1nnid81": {
    "doc": [
     "Carte postale, Domrémy, Maison natale de Jeanne d'Arc.jpg",
     "Carte postale représentant la maison natale de Jeanne d’Arc et le monument Mercié à Domrémy-la-Pucelle"
    ],
    "docOu": "c"
   },
-  "q1x861q3": {
+  "qlvrtca": {
    "doc": [
     "Queen Eleanor (Frederick Sandys, 1858).jpg",
     "Frederick Sandys, La reine Aliénor, 1858"
    ],
    "docOu": "c"
   },
-  "q1femf9r": {
+  "qzq7esq": {
    "doc": [
     "Queen Eleanor (Frederick Sandys, 1858).jpg",
     "Frederick Sandys, La reine Aliénor, 1858"
    ],
    "docOu": "c"
   },
-  "qeksrrp": {
+  "qpco7po": {
    "doc": [
     "Fontevraud Chor.JPG",
     "L'abbaye de Fontevraud"
@@ -263,10 +263,10 @@
    ],
    "docOu": "c"
   },
-  "q16020x8": {
+  "q9nm8b5": {
    "docOu": "c"
   },
-  "qaki1vn": {
+  "qlzn07t": {
    "docOu": "qc"
   },
   "qtop3h4": {
@@ -275,13 +275,13 @@
   "q1g9kbc9": {
    "docOu": "c"
   },
-  "q1o9fecs": {
+  "qgd6c4v": {
    "docOu": "qc"
   },
-  "qdbwv5b": {
+  "qmwrggu": {
    "docOu": "qc"
   },
-  "qpit11w": {
+  "q1o6zg9x": {
    "docOu": "qc"
   },
   "qb6g8so": {
@@ -374,7 +374,7 @@
   "qmuueor": {
    "docOu": "c"
   },
-  "q1kvh5x9": {
+  "q1efmbzo": {
    "doc": [
     "Louis XIV of France.jpg",
     "Hyacinthe Rigaud, \"Portrait de Louis XIV\", 1701"
@@ -383,7 +383,7 @@
   "qugi95r": {
    "docOu": "c"
   },
-  "q1gfs1mx": {
+  "q1j2cim3": {
    "docOu": "qc"
   },
   "qje2lzw": {
@@ -392,7 +392,7 @@
   "qa216gi": {
    "docOu": "qc"
   },
-  "quivbns": {
+  "q1e56394": {
    "doc": [
     "Panthéon - Le Sacre de Charles VII (hlw16 0302) cropped.jpg",
     "Jules-Eugène Lenepveu, Le Couronnement de Charles VII avec Jeanne d’Arc debout derrière lui, 1890"
@@ -400,7 +400,7 @@
    "docOu": "c",
    "q": "En 1429, grâce à Jeanne d'Arc, dans quelle ville est-ce que le roi de France Charles VII a été sacré ?"
   },
-  "q1o8mflm": {
+  "qcv0jxe": {
    "doc": [
     "Тройка - Василий Григорьевич Перов (1866).jpg",
     "Vasily Perov, Trois apprentis prennent de l’eau, 1866"
@@ -512,7 +512,7 @@
    ],
    "docOu": "c"
   },
-  "qqrgw3x": {
+  "q9wd6xq": {
    "doc": [
     "Chateau Versailles Galerie des Glaces.jpg",
     "La Galerie des Glaces du Château de Versailles"
@@ -520,14 +520,14 @@
    "docOu": "c",
    "q": "Au château de Versailles, construit pour Louis XIV au XVIIe siècle, comment s'appelle la grande salle de miroirs ?"
   },
-  "qk2lyl": {
+  "q18tor92": {
    "doc": [
     "Testelin - Louis XIV as a child in Coronation dress (Versailles).jpg",
     " Henri Testelin, Louis XIV en tenue de couronnement, entre 1648 et 1655"
    ],
    "docOu": "c"
   },
-  "q85aini": {
+  "qtcvj54": {
    "doc": [
     "Campanile St. Mark's Basilica Venezia 06 2017 2919.jpg",
     "Venise"
@@ -560,7 +560,7 @@
    ],
    "docOu": "c"
   },
-  "q1iap5k": {
+  "q14xc1ey": {
    "q": "Au Moyen Âge, en France, comment nommer la cérémonie où le roi reçoit l'huile sainte, à Reims ?",
    "doc": [
     "Panthéon - Le Sacre de Charles VII (hlw16 0302) cropped.jpg",
@@ -568,11 +568,11 @@
    ],
    "docOu": "c"
   },
-  "qd74h6y": {
+  "q13968q9": {
    "q": "Dans le royaume de France, comme au temps des Capétiens, comment nommer une suite de rois d'une même famille ?",
    "e": "Une <strong>dynastie</strong> : la dynastie des Capétiens est suivie par la dynastie des Valois."
   },
-  "qtdmvob": {
+  "q4aejgr": {
    "legOu": "c"
   },
   "qkm94hq": {
@@ -582,21 +582,21 @@
    ],
    "docOu": "c"
   },
-  "qa8rjrw": {
+  "qirlk8a": {
    "doc": [
     "Landing of Columbus (2).jpg",
     "John Vanderlyn, Le débarquement de Colomb, 1847 "
    ],
    "docOu": "c"
   },
-  "q1ijwxfw": {
+  "q1bkydk3": {
    "doc": [
     "Landing of Columbus (2).jpg",
     "John Vanderlyn, Le débarquement de Colomb, 1847 "
    ],
    "docOu": "c"
   },
-  "qkfpjkx": {
+  "q10r3vzb": {
    "doc": [
     "Landing of Columbus (2).jpg",
     "John Vanderlyn, Le débarquement de Colomb, 1847 "
@@ -651,7 +651,7 @@
    ],
    "docOu": "c"
   },
-  "q1t7adkh": {
+  "q18x6a84": {
    "doc": [
     "Panthéon, Paris 25 March 2012.jpg",
     "La Panthéon à Paris"
@@ -761,7 +761,7 @@
     ]
    ]
   },
-  "qlt3nzn": {
+  "qppyinr": {
    "doc": [
     "Prinses Juliana bij uitreiking Four Freedoms Awards in Middelburg Simone Veil, Bestanddeelnr 933-0124 - Restoration.png",
     "Simone Veil en 1984"
@@ -785,28 +785,28 @@
    ],
    "docOu": "c"
   },
-  "q1s2l9cw": {
+  "q1qyh1z1": {
    "doc": [
     "The Baths at Caracalla.jpg",
     "Lawrence Alma-Tadema, Les Thermes de Caracalla, 1899"
    ],
    "docOu": "c"
   },
-  "qpnul5c": {
+  "qwtndzh": {
    "docOu": "c",
    "doc": [
     "Roman forum sketch up model.png",
     "Interprétation du Forum romain tel qu’il pouvait apparaître durant la fin de l’Empire"
    ]
   },
-  "q5sk7ro": {
+  "q1rb810p": {
    "doc": [
     "Pont du Gard (30).jpg",
     "Le pont du Gard, près de Nîmes"
    ],
    "docOu": "qc"
   },
-  "qfxwo1n": {
+  "qnraft7": {
    "doc": [
     "Pont du Gard (30).jpg",
     "Le pont du Gard, près de Nîmes"
@@ -842,28 +842,28 @@
    ],
    "docOu": "c"
   },
-  "qo6swzo": {
+  "qyn341i": {
    "doc": [
     "Abbaye de Cluny 2025 -20.jpg",
     "L'abbaye de Cluny"
    ],
    "docOu": "c"
   },
-  "q1rbg3hu": {
+  "qtx93oo": {
    "docOu": "c",
    "doc": [
     "Charlemagne Emperor.jpg",
     "Louis-Félix Amiel, Charlemagne empereur d’Occident, 1837 "
    ]
   },
-  "q1sj2nvg": {
+  "q176pk4f": {
    "doc": [
     "Portrait of Charles V, Holy Roman Emperor, seated (1500–1558), formerly attributed to Titian (Alte Pinakothek, Munich).jpg",
     "Attribué à Titien, Portrait de Charles Quint, 1548"
    ],
    "docOu": "c"
   },
-  "q2n3774": {
+  "qn1hah0": {
    "doc": [
     "Charlemagne Emperor.jpg",
     "Louis-Félix Amiel, Charlemagne empereur d’Occident, 1837 "
@@ -877,14 +877,14 @@
    ],
    "q": "Dans \"Les Ambassadeurs\"  Hans Holbein fait le portrait à gauche de Jean de Dinteville. Pour quel roi de France est-ce que celui-ci était ambassadeur ?"
   },
-  "qm488p2": {
+  "qdx40c": {
    "doc": [
     "Charlemagne and Alcuin scriptor.jpg",
     "Jean-Victor Schnetz, Charlemagne et Alcuin, 1830"
    ],
    "docOu": "c"
   },
-  "qxhg6o2": {
+  "q1qmo531": {
    "doc": [
     "JulesFerryBonnat.jpg",
     "Jules Ferry, par Léon Bonnat"
@@ -898,14 +898,14 @@
    "legOu": "c",
    "q": "Qui a rendu l'école gratuite et obligatoire en France?"
   },
-  "q4f3vwi": {
+  "q1u96ij3": {
    "doc": [
     "JulesFerryBonnat.jpg",
     "Jules Ferry, par Léon Bonnat"
    ],
    "q": "En France, comment est l'école après les lois de Jules Ferry, dans les années 1880 ?"
   },
-  "q16h2hy0": {
+  "qvzt3ex": {
    "doc": [
     "JulesFerryBonnat.jpg",
     "Jules Ferry, par Léon Bonnat"
@@ -928,14 +928,14 @@
    ],
    "q": "En France, comment est l'école primaire après la loi Ferry de 1882 ?"
   },
-  "q1yglyhj": {
+  "q11jw264": {
    "doc": [
     "Moulin Harcourt 1937.jpg",
     "Jean Moulin, photo du studio Harcourt, 1937"
    ],
    "docOu": "c"
   },
-  "q1b3c7ht": {
+  "q1sgzflh": {
    "doc": [
     "Palais d'Aix-la-Chapelle.svg",
     "Reconstitution du palais de Charlemagne"
@@ -948,14 +948,14 @@
     ]
    ]
   },
-  "q1yynbac": {
+  "q636xw2": {
    "doc": [
     "Lionel Royer - Vercingetorix Throwing down His Weapons at the feet of Julius Caesar.jpg",
     "Vercingétorix jette ses armes aux pieds de César, peint par Lionel Royer en 1899"
    ],
    "legOu": "c"
   },
-  "q1dyx063": {
+  "q1nh5zm8": {
    "doc": [
     "Lionel Royer - Vercingetorix Throwing down His Weapons at the feet of Julius Caesar.jpg",
     "Vercingétorix jette ses armes aux pieds de César, peint par Lionel Royer en 1899"
@@ -970,14 +970,14 @@
    ],
    "docOu": "c"
   },
-  "q1ut67cq": {
+  "q1yslxn6": {
    "doc": [
     "Lionel Royer - Vercingetorix Throwing down His Weapons at the feet of Julius Caesar.jpg",
     "Vercingétorix jette ses armes aux pieds de César, peint par Lionel Royer en 1899"
    ],
    "docOu": "c"
   },
-  "q1reurub": {
+  "q17pin2v": {
    "doc": [
     "The colossal statue of Vercingetorix, Alesia (13178002504).jpg",
     "Aimé Millet, Vercingétorix, 1865"
@@ -990,21 +990,21 @@
     ]
    ]
   },
-  "q7bzbl4": {
+  "q1sjgam7": {
    "doc": [
     "Statue-Augustus.jpg",
     "La statue d'Auguste dite « de Prima Porta »"
    ],
    "docOu": "c"
   },
-  "q1enbswc": {
+  "qgszzjy": {
    "doc": [
     "Statue-Augustus.jpg",
     "La statue d'Auguste dite « de Prima Porta »"
    ],
    "docOu": "c"
   },
-  "q1xqyj05": {
+  "q127hrke": {
    "doc": [
     "Statue-Augustus.jpg",
     "La statue d'Auguste dite « de Prima Porta »"
@@ -1042,14 +1042,14 @@
    ],
    "docOu": "c"
   },
-  "q1azxy58": {
+  "q15kilso": {
    "doc": [
     "Route-Marco-Polo-fr 001b.png",
     "Les voyages de Marco Polo"
    ],
    "docOu": "c"
   },
-  "qxdtdvx": {
+  "qh4iea5": {
    "doc": [
     "Les Polo devant Khubilai Khaan ms.B2.220r.jpg",
     "Les frères Polo, avec Marco, présentent à l’empereur Khubilai Khaan une fiole de l’huile de la lampe du Saint-Sépulcre et une lettre du pape Grégoire X, en 1274 (miniature du ms. B2, Bodleian, Oxford)."
@@ -1062,7 +1062,7 @@
     "Le général de Gaulle"
    ]
   },
-  "q9vgk6d": {
+  "q1aswzc7": {
    "doc": [
     "Santa Maria (maquette).jpg",
     "Une maquette de caravelle"
@@ -1152,7 +1152,7 @@
    "docOu": "c",
    "q": "Qui a peint \"La rue Montorgueil à Paris. Célébration du 30 juin 1878\" ?"
   },
-  "q1mtaecb": {
+  "q1tz97nq": {
    "doc": [
     "Lascaux 017b.jpg",
     "Intérieur de la grotte de Lascaux. Peinture rupestre préhistorique."
@@ -1161,7 +1161,7 @@
    "q": "À la Préhistoire, comment est nommé l'art de peindre sur les parois des grottes ?",
    "e": "Il s'agit de l'<strong>art pariétal</strong> comme dans la grotte de Lascaux.\n"
   },
-  "qubtgry": {
+  "qye1uk9": {
    "doc": [
     "Mona Lisa - Google Arts and Culture.jpg",
     "Léonard de Vinci, La Joconde, 1503-1506"
@@ -1311,7 +1311,7 @@
    ],
    "docOu": "c"
   },
-  "qfhxorf": {
+  "qlip6ta": {
    "doc": [
     "Leonardo-da-vinci-posible-autorretrato-del-artista-galeria-de-los-uffizi-florencia 1c92d9d7 2.png",
     "Autoportrait autrefois attribué à Léonard de Vinci"
@@ -1338,7 +1338,7 @@
     "Georges Roux, Illustration pour \"L'Ile au Trésor\", 1885"
    ],
    "docOu": "c",
-   "q": "Quelle œuvre raconte cette histoire ? Le jeune Jim Hawkins trouve la carte d'un trésor de pirate. Mais une partie de l'équipage obéit à Long John Silver."
+   "q": "Quelle œuvre raconte cette histoire ? Le jeune Jim trouve la carte d'un trésor de pirate. Mais une partie de l'équipage obéit à Long John Silver."
   },
   "q1nzs9lz": {
    "doc": [
@@ -1347,14 +1347,14 @@
    ],
    "legOu": "c"
   },
-  "qmph17h": {
+  "q1r868af": {
    "doc": [
     "Lire dans Gil Blas le 25 novembre Germinal par Emile Zola affiche, non identifié.jpg",
     "Affiche publicitaire annonçant la publication de \"Germinal\" en feuilleton dans le journal \"Gil Bas\", 1884"
    ],
    "docOu": "c"
   },
-  "quim1cd": {
+  "q3fw213": {
    "doc": [
     "Lire dans Gil Blas le 25 novembre Germinal par Emile Zola affiche, non identifié.jpg",
     "Affiche publicitaire annonçant la publication de \"Germinal\" en feuilleton dans le journal \"Gil Bas\", 1884"
@@ -1377,7 +1377,7 @@
    ],
    "docOu": "c"
   },
-  "q16ybg9e": {
+  "q14gdbob": {
    "docOu": "c",
    "doc": [
     "Maurice Leloir-Le Roy soleil - Le ballet de la nuit.jpg",
@@ -1391,14 +1391,14 @@
    ],
    "docOu": "c"
   },
-  "q11hxjkw": {
+  "q107ho2k": {
    "docOu": "c",
    "doc": [
     "Maurice Leloir-Le Roy soleil - Le ballet de la nuit.jpg",
     " Maurice Leloir, \"Louis XIV dansant sous le costume du soleil dans \"Le Ballet de la nuit\", en 1653, salle du Petit-Bourbon, à Paris\", illustration datant de 1931"
    ]
   },
-  "qtl1jn7": {
+  "q1qaknmw": {
    "doc": [
     "Vue aérienne du domaine de Versailles par ToucanWings - Creative Commons By Sa 3.0 - 083.jpg",
     "La Château de Versailles"
@@ -1412,20 +1412,14 @@
    ],
    "legOu": "c"
   },
-  "qe2bk7f": {
+  "q1a45r1x": {
    "doc": [
     "François Ier Louvre.jpg",
     "Portrait de François Ier, par Jean Clouet"
    ],
    "docOu": "c"
   },
-  "q9eab38": {
-   "doc": [
-    "Jean Geoffroy - En classe, le travail des petits.jpg",
-    " Henri Jules Jean Geoffroy, \"En classe, le travail des petits\", 1889"
-   ]
-  },
-  "q14ognfh": {
+  "qbekrmt": {
    "doc": [
     "Jean Geoffroy - En classe, le travail des petits.jpg",
     " Henri Jules Jean Geoffroy, \"En classe, le travail des petits\", 1889"
@@ -1440,7 +1434,7 @@
    ],
    "docOu": "c"
   },
-  "qgsqb6z": {
+  "q163eo3r": {
    "doc": [
     "John Calvin Museum Catharijneconvent RMCC s84 cropped.png",
     "Portrait anonyme de Jean Calvin, 1550 environ"
@@ -1475,7 +1469,7 @@
    ],
    "docOu": "c"
   },
-  "qhgsgzv": {
+  "q1vblbig": {
    "doc": [
     "Sales contract Shuruppak Louvre AO3766.jpg",
     "Contrat sumérien : vente d’un champ et d’une maison, en écriture pré-cunéiforme, vers 2600 av. J.-C, Musée du Louvre"
@@ -1510,7 +1504,7 @@
    ],
    "docOu": "c"
   },
-  "qc3l2rx": {
+  "qbvfdz0": {
    "doc": [
     "Jean Auguste Dominique Ingres - Zeus and Thetis.jpg",
     "« Zeus et Thétis » du peintre français Jean Auguste Dominique Ingres, 1811"
@@ -1536,13 +1530,13 @@
     "William Turner, \"Pluie, vapeur et vitesse\", 1844"
    ]
   },
-  "q1693qmv": {
+  "q1fbdldk": {
    "doc": [
     "Nicolas de Largillière - Portrait de Voltaire (1694-1778) en 1718 - P208 - musée Carnavalet - 5 (cropped).jpg",
     "Nicolas de Largillière, \"Portrait de Voltaire\", 1718"
    ]
   },
-  "qlwcfy1": {
+  "qhtc15": {
    "doc": [
     "Nicolas de Largillière - Portrait de Voltaire (1694-1778) en 1718 - P208 - musée Carnavalet - 5 (cropped).jpg",
     "Nicolas de Largillière, \"Portrait de Voltaire\", 1718"
@@ -1572,7 +1566,7 @@
     "Nicolas de Largillière, \"Portrait de Voltaire\", 1718"
    ]
   },
-  "q164wwj2": {
+  "q8ryl49": {
    "doc": [
     "Nicolas de Largillière - Portrait de Voltaire (1694-1778) en 1718 - P208 - musée Carnavalet - 5 (cropped).jpg",
     "Nicolas de Largillière, \"Portrait de Voltaire\", 1718"
@@ -1591,7 +1585,7 @@
    ],
    "docOu": "c"
   },
-  "qm7p5ba": {
+  "qqi8hgn": {
    "doc": [
     "Montesquieu 1.png",
     "James Anthony Dassier, \"Portrait de Montesquieu\" "
@@ -1605,7 +1599,7 @@
    ],
    "docOu": "c"
   },
-  "qimg7kk": {
+  "q1pvbzfb": {
    "doc": [
     "Edmund blair leighton accolade.jpg",
     "Edmund Blair Leighton, \"L'Adoubement\", 1901"
@@ -1642,7 +1636,7 @@
    ],
    "docOu": "c"
   },
-  "q1xwrh5j": {
+  "q10006pk": {
    "doc": [
     "Le Sacre de Napoléon, David, 1804.jpg",
     "\t Jacques-Louis David, \"Le Sacre de l’empereur Napoléon Ier et le couronnement de l’impératrice Joséphine dans la cathédrale Notre-Dame de Paris, le 2 décembre 1804\", 1807"
@@ -1655,28 +1649,28 @@
     ]
    ]
   },
-  "q10vef0u": {
+  "q13qidb": {
    "doc": [
     "Panthéon - Le Sacre de Charles VII (hlw16 0302) cropped.jpg",
     "Jules-Eugène Lenepveu, Le Couronnement de Charles VII avec Jeanne d’Arc debout derrière lui, 1890"
    ],
    "docOu": "c"
   },
-  "qlgxyjg": {
+  "q149buiv": {
    "doc": [
     "Dégradation d'Alfred Dreyfus - Le Petit Journal (janvier 1895).jpg",
     "La Dégradation d’Alfred Dreyfus, dégradation dans la Cour Morland de l’École militaire à Paris, à la une du supplément illustré du Petit Journal, dimanche 13 janvier 189"
    ],
    "docOu": "c"
   },
-  "q1yztasw": {
+  "q9o0w19": {
    "doc": [
     "Panthéon, Paris 25 March 2012.jpg",
     "La Panthéon à Paris"
    ],
    "docOu": "c"
   },
-  "q134k44d": {
+  "q1d0cl3v": {
    "doc": [
     "Panthéon, Paris 25 March 2012.jpg",
     "La Panthéon à Paris"
@@ -1695,7 +1689,7 @@
     "Portrait de François Ier, par Jean Clouet"
    ]
   },
-  "qwqwgnk": {
+  "q1fmcy4k": {
    "doc": [
     "La Marseillaise, Arc de Triomphe, 2 August 2015.jpg",
     "Le Départ des volontaires de 1792 ou La Marseillaise de François Rude, Arc de Triomphe, Paris."
@@ -1709,14 +1703,14 @@
    ],
    "q": "À Paris, sur quel monument du XIXe siècle est-ce qu'on peut voir la Marseillaise sculptée dans la pierre ?"
   },
-  "qa9i7tv": {
+  "q145n2o0": {
    "doc": [
     "64 - Pau Château.jpg",
     "Le château de Pau"
    ],
    "docOu": "c"
   },
-  "q1sg34ni": {
+  "q1r9ftl5": {
    "docOu": "c",
    "doc": [
     "Maximilien de Béthune, 1er. Duc de Sully.png",
@@ -1729,7 +1723,7 @@
     "Frans Pourbus le Jeune, \"Henri IV, roi de France en armure\", 1610"
    ]
   },
-  "qsd9kvo": {
+  "qa20q5v": {
    "docOu": "c",
    "doc": [
     "King David and musicians from Olomouc Bible, folio 276R- lute bagpipes triangle horn viola and nakers (drums).jpg",
@@ -1771,21 +1765,21 @@
    ],
    "docOu": "c"
   },
-  "q1m5dmkc": {
+  "q1e1jhz0": {
    "doc": [
     "Olympe de Gouges.png",
     "Alexander Kucharsky, \"Portrait d'Olympe de Gouges\""
    ],
    "docOu": "c"
   },
-  "q1phfbcc": {
+  "q79rwef": {
    "doc": [
     "Olympe de Gouges.png",
     "Alexander Kucharsky, \"Portrait d'Olympe de Gouges\""
    ],
    "docOu": "c"
   },
-  "qhp1z63": {
+  "q1c5cr4h": {
    "doc": [
     "Olympe de Gouges.png",
     "Alexander Kucharsky, \"Portrait d'Olympe de Gouges\""
@@ -1799,7 +1793,7 @@
    ],
    "docOu": "c"
   },
-  "qjaeqak": {
+  "qy68jm6": {
    "q": "À Athènes, au Ve siècle avant Jésus-Christ, comment s'appelait la colline où votaient les citoyens ?"
   },
   "qhali3g": {
@@ -1815,7 +1809,7 @@
     "\"Le Sacre de Napoléon\", par Jacques-Louis David"
    ]
   },
-  "q3nd1jd": {
+  "q4clp0l": {
    "doc": [
     "Pharaoh.svg",
     "Un pharaon"
@@ -1829,7 +1823,7 @@
    ],
    "docOu": "c"
   },
-  "q1fcvx7w": {
+  "qo5j974": {
    "doc": [
     "Clovis Ier et le vase de Soissons.jpg",
     "Le soldat brise le vase que Clovis voulait rendre à l'évêque Rémi"
@@ -1843,7 +1837,7 @@
    ],
    "q": "En 486, dans l'armée de Clovis, roi des Francs, qu'est-ce qui s'est passé à Soissons ?"
   },
-  "q1vhcirr": {
+  "q11e6ht8": {
    "doc": [
     "Pope Leo XIV 2.jpg",
     " Pape Léon XIV sur la loggia après son élection"
@@ -1897,7 +1891,7 @@
    "legOu": "c",
    "docOu": "c"
   },
-  "q1w80m1q": {
+  "qiftj0c": {
    "doc": [
     "Moulin Harcourt 1937.jpg",
     "Jean Moulin, photo du studio Harcourt, 1937"
@@ -1936,7 +1930,7 @@
     " Gabriele Bella, \"Le jeu de courte paume au XVIIIe siècle\", 1725"
    ]
   },
-  "q1p3bgh1": {
+  "q19eqgtd": {
    "doc": [
     "France Loir-et-Cher Chambord Chateau 03.jpg",
     "Le château de Chambord"
@@ -1973,7 +1967,7 @@
    ],
    "docOu": "c"
   },
-  "q1burgpp": {
+  "q17ksir3": {
    "doc": [
     "Facade-notre-dame-paris-ciel-bleu.JPG",
     "Notre-Dame de Paris"
@@ -2039,7 +2033,7 @@
   "q9cttw1": {
    "e": "causé par les activités humaines. Des accidents dans une centrale nucléaire (comme à Tchernobyl en 1986 ; ou à Fukushima en 2011)  sont des risques <strong>anthropiques</strong>."
   },
-  "qbp0b6o": {
+  "q1qc73po": {
    "q": "Dans l'Antiquité, au Proche-Orient et en Égypte, que montre ce panneau de mosaïque de coquillages et de lapis-lazuli, l'« Étendard d'Ur » ?"
   },
   "q1u6pidl": {
@@ -2105,13 +2099,13 @@
     "Pieter Bruegel l’Ancien, Les Moissonneurs, 1565"
    ]
   },
-  "q1erw3cc": {
+  "q7kl8pt": {
    "q": "Qu'est-ce qui s'est passé pour la Gaule après la défaite de Vercingétorix à Alésia, en 52 avant Jésus-Christ ?"
   },
-  "q1iem326": {
+  "qidgm0w": {
    "q": "Depuis les lois de Jules Ferry, dans les années 1880, que veut dire « école laïque » ?"
   },
-  "q16nz3w4": {
+  "q16e139x": {
    "q": "Dans quelle ville siège le Parlement européen, que Simone Veil a présidé à partir de 1979 ?"
   },
   "qj5dqjc": {
@@ -2143,10 +2137,10 @@
    ],
    "docOu": "c"
   },
-  "q77ia2v": {
+  "qal8dr1": {
    "q": "Au Ier siècle, au temps de l'empereur Auguste, quelle mer était au centre de l'Empire romain ?"
   },
-  "q5klkkx": {
+  "q1lwt2ke": {
    "q": "En 31 avant Jésus-Christ, en Grèce, contre qui est-ce qu'Octave, le futur empereur romain Auguste, a gagné la bataille d'Actium ?"
   },
   "qybnpnb": {
@@ -2159,14 +2153,14 @@
     "Johannes Vermeer, La Laitière, 1658"
    ]
   },
-  "q15qeg0c": {
+  "q9vh3m7": {
    "doc": [
     "Caravane sur la Route de la soie - Atlas catalan.jpg",
     "Caravanes sur la route de la soie"
    ],
    "docOu": "c"
   },
-  "q1erundw": {
+  "qi5lt2t": {
    "doc": [
     "Paris1944.jpg",
     "Des foules de patriotes français bordent les Champs-Élysées pour célébrer la libération de Paris, le 26 août 1944"
@@ -2195,7 +2189,7 @@
     "Paul Cézanne, \"La Montagne Sainte-Victoire avec un grand pin\", 1887"
    ]
   },
-  "q1hpwtvi": {
+  "q9wzk2f": {
    "q": "En 1792, dans quelle ville est-ce que Rouget de Lisle a écrit la Marseillaise ?",
    "doc": [
     "Pils rouget lisle chantant marseillaise mb (Musée).jpg",
@@ -2203,7 +2197,7 @@
    ],
    "docOu": "c"
   },
-  "q1v0ppkf": {
+  "qslivwr": {
    "doc": [
     "Pils rouget lisle chantant marseillaise mb (Musée).jpg",
     "Rouget de Lisle, compositeur de « La Marseillaise », chante la chanson pour la première fois chez Dietrich, maire de Strasbourg (peinture de 1849 d’Isidore Pils, Musée historique de Strasbourg)."
@@ -2211,7 +2205,7 @@
    "docOu": "c",
    "q": "En 1792, pourquoi est-ce que le chant de Rouget de Lisle s'appelle la Marseillaise ?"
   },
-  "q5i6kuj": {
+  "q16ti04v": {
    "q": "Depuis 1879, qu'est-ce que la Marseillaise, le chant de Rouget de Lisle, est devenue ?",
    "doc": [
     "Pils rouget lisle chantant marseillaise mb (Musée).jpg",
@@ -2335,7 +2329,7 @@
     "Portrait de François Ier, par Jean Clouet"
    ]
   },
-  "qa1v87d": {
+  "q7zx87e": {
    "doc": [
     "François Ier Louvre.jpg",
     "Portrait de François Ier, par Jean Clouet"
@@ -2343,13 +2337,13 @@
    "docOu": "c",
    "q": "En 1539, quelle langue est-ce que l'ordonnance de Villers-Cotterêts, signée par François Ier, impose dans les actes officiels ?"
   },
-  "qejhs8f": {
+  "q1wp0kyf": {
    "q": "En France, au XVIe siècle, entre qui étaient les guerres de Religion ?"
   },
-  "qcr5k6r": {
+  "q1upmd6n": {
    "q": "Du XVIe au XIXe siècle, sur l'océan Atlantique, que transportaient les navires négriers ?"
   },
-  "q13mmj85": {
+  "q1tmijyt": {
    "q": "Pendant la Révolution française, en quelle année est-ce que la Convention a aboli l'esclavage pour la première fois ?"
   },
   "q1xqoerf": {
@@ -2358,7 +2352,7 @@
     "L'abolition de l'esclavage dans les colonies françaises, par François-Auguste Biard (1849)"
    ]
   },
-  "qrna3b0": {
+  "q1kprkyq": {
    "q": "En France, en quelle année est-ce que les femmes ont obtenu le droit de vote ?"
   },
   "qf6ucax": {
@@ -2367,7 +2361,7 @@
     "\"Le Sacre de Napoléon\", par Jacques-Louis David"
    ]
   },
-  "q21h5fg": {
+  "qvzp99j": {
    "q": "Pendant la Seconde Guerre mondiale, quel était le symbole de la France libre du général de Gaulle ?"
   },
   "qtvqy7a": {
@@ -2408,25 +2402,25 @@
     "f:battle of issus mosaic museo archeologico nazionale naples 2013 05 16 16 25 06 bw"
    ]
   },
-  "q1epvjbz": {
+  "q11avcmj": {
    "q": "Aux VIIIe et IXe siècles, dans quelle langue est-ce que les savants de Bagdad ont traduit les livres grecs ?"
   },
-  "q1ux1ukt": {
+  "q1pvidah": {
    "q": "Au temps d'Haroun al-Rachid, au VIIIe siècle, que veut dire « calife » ?"
   },
-  "q15i5bp0": {
+  "q1hktz0o": {
    "q": "D'où viennent, au départ, les chiffres que nous appelons arabes, transmis à Bagdad au IXe siècle ?"
   },
-  "q1gp2k8o": {
+  "q1mb2dbw": {
    "q": "Au Ve siècle avant Jésus-Christ, au temps de Périclès, qui n'était pas citoyen à Athènes ?"
   },
   "qgeeru3": {
    "q": "Au temps de Périclès, contre quelle cité est-ce qu'Athènes est entrée en guerre en 431 avant Jésus-Christ ?"
   },
-  "qn4tnzl": {
+  "qt9ctpz": {
    "q": "À Athènes, au Ve siècle avant Jésus-Christ, à quelle déesse est dédié le temple du Parthénon ?"
   },
-  "q1h4j4f": {
+  "qhkg02l": {
    "q": "À Athènes, au Ve siècle avant Jésus-Christ, que veut dire « démocratie » ?"
   },
   "quosmic": {
@@ -2438,7 +2432,7 @@
   "q13qh3uj": {
    "q": "A quoi servent les quotas de pêche ?"
   },
-  "qkatbs4": {
+  "q52pb15": {
    "e": "C'est être <strong>nomade</strong> ; le contraire, c'est être <strong>sédentaire</strong>.",
    "q": "À la Préhistoire, comment nommer le fait de se déplacer sans cesse, sans habitation fixe ?"
   },
@@ -2520,7 +2514,7 @@
    ],
    "docOu": "c"
   },
-  "qe5zsi": {
+  "qrajwl1": {
    "sansImages": [
     "f:abu simbel 28 relief ramses ii erschlaegt feinde 1982 gje"
    ],
@@ -2598,8 +2592,11 @@
     "f:yvainlion"
    ]
   },
-  "q5oozhi": {
+  "qhaynyg": {
    "q": "Au IVe siècle avant Jésus-Christ, qui était le professeur du jeune Alexandre le Grand ?"
+  },
+  "q1fwn2ik": {
+   "legOu": "c"
   }
  },
  "ajouts": []

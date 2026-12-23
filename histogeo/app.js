@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v81';
+const APP_VERSION = 'v83';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -1785,7 +1785,7 @@ const H65_PREHIST = [
   { q: 'Que désigne le Paléolithique ?', r: 'l\'âge de la pierre taillée', f: ['l\'âge du bronze', 'l\'âge de la pierre polie'], e: '« Paléo » veut dire ancien, « lithos » pierre.' },   /* v24 */
   { q: 'Que deviennent les hommes au Néolithique ?', r: 'sédentaires : ils vivent dans des villages', f: ['nomades : ils suivent les troupeaux', 'des citadins dans de grandes villes'], e: 'Avec l\'agriculture, ils se fixent : ils sont <strong>sédentaires</strong>.' },   /* v24 */
   { q: 'Quand est-ce que l\'écriture apparaît en Mésopotamie ?', r: '3300 av. J.-C.', f: ['10 000 av. J.-C.', '500 apr. J.-C.'], e: 'L\'<strong>écriture</strong> marque le début de l\'Histoire.', lieu: ['antique|region:la Mésopotamie'] },   /* v24 */
-  { q: 'Lucy est une australopithèque découverte en Éthiopie. Il y a combien de temps est-ce qu\'elle a vécu ?', r: '3,2 millions d\'années', f: ['30 000 ans', '300 millions d\'années'], e: '<strong>Lucy</strong> a été découverte en 1974.', lieu: ['monde|pays:l\'Éthiopie'] },   /* v24 */
+  { q: 'Lucy est une australopithèque découverte en Éthiopie. Elle a vécu il y a combien de temps ?', r: '3,2 millions d\'années', f: ['30 000 ans', '300 millions d\'années'], e: '<strong>Lucy</strong> a été découverte en 1974.', lieu: ['monde|pays:l\'Éthiopie'] },   /* v24 */
 ];
 const H65_ORIENT = [
   { q: 'L\'écriture <strong>cunéiforme</strong> apparaît vers 3000 av. J.-C. Dans quelle région ?', r: 'Mésopotamie', f: ['Grèce', 'Gaule'], e: 'En <strong>Mésopotamie</strong>, on écrit en appuyant un roseau taillé dans l\'argile : les signes ont la forme de « clous » (en latin <em>cuneus</em>).', doc: ['Tablette cunéiforme - btv1b55011069v (1 of 3).jpg', 'Une tablette d\'argile couverte d\'écriture cunéiforme'] },
@@ -10174,7 +10174,7 @@ SAVANTS.push(...[
     "e": "« L'Île au trésor » : <strong>Robert Louis Stevenson</strong> (1883)."
    },
    {
-    "q": "Quelle œuvre raconte cette histoire ? Le jeune Jim Hawkins trouve la carte d'un trésor de pirate. Mais une partie de l'équipage obéit à Long John Silver.",
+    "q": "Quelle œuvre raconte cette histoire ? Le jeune Jim trouve la carte d'un trésor de pirate. Mais une partie de l'équipage obéit à Long John Silver.",
     "r": "L'Île au trésor",
     "f": [
      "L'Appel de la forêt",
@@ -10244,10 +10244,10 @@ SAVANTS.push(...[
      "titre": "L'Île au trésor",
      "auteur": "Robert Louis Stevenson",
      "annee": "1883",
-     "resume": "Le jeune Jim Hawkins trouve la carte d'un trésor de pirate. Mais une partie de l'équipage obéit à Long John Silver.",
+     "resume": "Le jeune Jim trouve la carte d'un trésor de pirate. Mais une partie de l'équipage obéit à Long John Silver.",
      "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Treasure_Island_map.jpg?width=1280",
      "leg": "La carte de l'île au trésor, dans le livre de Stevenson",
-     "recit": "Jim Hawkins aide sa mère à tenir une auberge, au bord de la mer, en Angleterre. Un vieux marin y meurt, en laissant un coffre. Dedans, Jim trouve une carte : celle de l'île où le terrible capitaine Flint a caché son trésor ! Jim embarque sur un navire. Mais le cuisinier, Long John Silver, un homme à la jambe de bois, est un ancien pirate. Il prépare une révolte. Le plus grand roman d'aventures de pirates.",
+     "recit": "Le jeune Jim aide sa mère à tenir une auberge, au bord de la mer, en Angleterre. Un vieux marin y meurt, en laissant un coffre. Dedans, Jim trouve une carte : celle de l'île où le terrible capitaine Flint a caché son trésor ! Jim embarque sur un navire. Mais le cuisinier, Long John Silver, un homme à la jambe de bois, est un ancien pirate. Il prépare une révolte. Le plus grand roman d'aventures de pirates.",
      "voix": "homme"
     }
    ]
