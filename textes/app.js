@@ -70,7 +70,7 @@
          la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
          Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v43';
+const APP_VERSION = 'v44';
 
 
 const $ = (id) => document.getElementById(id);
@@ -1290,7 +1290,7 @@ const NARRATEURS = [
   ['« Viens ici ! » cria le capitaine. Le mousse accourut en tremblant.', 'un narrateur extérieur, qui rapporte les paroles', ['le capitaine', 'le mousse'], 'Le narrateur rapporte ce que dit le capitaine et ce que fait le mousse, sans être dans l\'histoire : narrateur <strong>extérieur</strong>.'],
   ['Moi, Poil de Carotte, je n\'ai jamais été le préféré de ma mère.', 'un narrateur personnage, qui dit « je »', ['un narrateur extérieur', 'la mère'], '« <strong>Moi</strong>, je » : le personnage raconte lui-même son histoire.'],
   ['Dans « Le Petit Prince », qui raconte : l\'aviateur ou le petit prince ?', 'l\'aviateur, qui dit « je »', ['le petit prince', 'le renard'], 'C\'est <strong>l\'aviateur</strong> qui raconte, à la première personne, sa rencontre avec le petit prince.'],
-  ['Il était une fois un roi et une reine qui étaient si fâchés de n\'avoir point d\'enfants…', 'un narrateur extérieur, qui dit « il »', ['la reine', 'le roi'], 'Dans les contes, le narrateur est le plus souvent <strong>extérieur</strong> : il raconte l\'histoire des autres.'],
+  ['« Il était une fois un roi et une reine qui étaient si fâchés de n\'avoir point d\'enfants… » Qui raconte cette histoire ?', 'un narrateur extérieur, qui dit « il »', ['la reine', 'le roi'], 'Dans les contes, le narrateur est le plus souvent <strong>extérieur</strong> : il raconte l\'histoire des autres.'],
 ];
 GEN.narrateur = () => {
   const [t, r, f, e] = pick(NARRATEURS);
@@ -1299,14 +1299,14 @@ GEN.narrateur = () => {
 
 /* ---------- 6e – 5e : le théâtre ---------- */
 const THEATRE = [
-  ['HARPAGON, <em>à part</em>. — Il me semble qu\'il me regarde la bourse…', 'un aparté', ['un monologue', 'une tirade'], '« <em>À part</em> » : Harpagon parle pour le public, l\'autre personnage n\'est pas censé l\'entendre. C\'est un <strong>aparté</strong>.'],
+  ['HARPAGON, <em>à part</em>. — Il me semble qu\'il me regarde la bourse… Comment nommer cette réplique, dite pour soi seul ?', 'un aparté', ['un monologue', 'une tirade'], '« <em>À part</em> » : Harpagon parle pour le public, l\'autre personnage n\'est pas censé l\'entendre. C\'est un <strong>aparté</strong>.'],
   ['<em>(Il entre en courant, un bâton à la main.)</em>', 'une didascalie', ['une réplique', 'un aparté'], 'En italique, entre parenthèses : c\'est une <strong>didascalie</strong>, une indication de mise en scène pour l\'acteur.'],
   ['Un personnage, seul en scène, parle à voix haute pour exprimer ce qu\'il pense.', 'un monologue', ['un dialogue', 'un aparté'], 'Un personnage seul qui parle : c\'est un <strong>monologue</strong>.'],
   ['Un personnage parle longuement, sans être interrompu, devant les autres personnages.', 'une tirade', ['une stichomythie', 'une didascalie'], 'Une longue réplique, devant d\'autres personnages : c\'est une <strong>tirade</strong>.'],
   ['Une pièce de théâtre qui fait rire, avec des personnages ordinaires, et qui finit bien.', 'une comédie', ['une tragédie', 'une épopée'], 'Elle fait rire et finit bien : c\'est une <strong>comédie</strong> (Molière en a écrit beaucoup).'],
   ['Une pièce de théâtre dont les héros, souvent des rois, sont écrasés par le destin, et qui finit mal.', 'une tragédie', ['une comédie', 'une farce'], 'Des héros nobles, un destin inévitable, une fin malheureuse : c\'est une <strong>tragédie</strong> (Racine, Corneille).'],
-  ['Les grandes parties d\'une pièce de théâtre s\'appellent…', 'des actes', ['des chapitres', 'des strophes'], 'Une pièce est divisée en <strong>actes</strong>, eux-mêmes divisés en <strong>scènes</strong>.'],
-  ['Chaque fois qu\'un personnage entre ou sort, on change de…', 'scène', ['acte', 'chapitre'], 'On change de <strong>scène</strong> à chaque entrée ou sortie d\'un personnage.'],
+  ['Comment nommer les grandes parties d\'une pièce de théâtre ?', 'des actes', ['des chapitres', 'des strophes'], 'Une pièce est divisée en <strong>actes</strong>, eux-mêmes divisés en <strong>scènes</strong>.'],
+  ['Chaque fois qu\'un personnage entre ou sort, qu\'est-ce qui change dans la pièce ?', 'scène', ['acte', 'chapitre'], 'On change de <strong>scène</strong> à chaque entrée ou sortie d\'un personnage.'],
   ['SGANARELLE. — Je ne suis pas médecin.<br>VALÈRE. — Vous l\'êtes.<br>SGANARELLE. — Je ne le suis pas.<br>VALÈRE. — Vous l\'êtes !', 'une stichomythie, des répliques très courtes qui s\'enchaînent', ['une tirade', 'un monologue'], 'Des répliques très courtes, du tac au tac : c\'est une <strong>stichomythie</strong>. Ici, elle fait rire.'],
   ['Comment nommer ce que dit un personnage, d\'une seule traite, au théâtre ?', 'une réplique', ['une didascalie', 'un vers'], 'Chaque prise de parole d\'un personnage est une <strong>réplique</strong>.'],
 ];
@@ -1443,7 +1443,7 @@ GEN.liens = () => {
 /* ---------- CM : le dialogue ---------- */
 const DIALOGUES = [
   ['Quelle phrase est bien ponctuée ?', '« Viens vite ! cria Léo. Le bateau va partir. »', ['Viens vite ! cria Léo. Le bateau va partir.', '« Viens vite » ! cria Léo « Le bateau va partir ».'], 'Les paroles sont entre <strong>guillemets</strong> « » ; la petite phrase « cria Léo », au milieu, reste à l\'intérieur des guillemets.'],
-  ['Pour montrer qu\'un autre personnage prend la parole, on met…', 'un tiret, en allant à la ligne', ['une virgule', 'un point d\'interrogation'], 'Dans un dialogue, on va à la ligne et on met un <strong>tiret</strong> (—) à chaque changement de personnage.'],
+  ['Qu\'est-ce qu\'on met pour montrer qu\'un autre personnage prend la parole ?', 'un tiret, en allant à la ligne', ['une virgule', 'un point d\'interrogation'], 'Dans un dialogue, on va à la ligne et on met un <strong>tiret</strong> (—) à chaque changement de personnage.'],
   ['Quel verbe de parole montre que le personnage parle très bas ?', 'murmura', ['hurla', 's\'écria'], '<strong>Murmurer</strong>, c\'est parler très bas. Hurler et s\'écrier, c\'est parler fort.'],
   ['Quel verbe de parole montre que le personnage pose une question ?', 'demanda', ['affirma', 'ordonna'], '<strong>Demander</strong> introduit une question.'],
   ['Quel verbe de parole montre que le personnage est en colère ?', 'gronda', ['chuchota', 'répondit gentiment'], '<strong>Gronder</strong> montre la colère.'],
@@ -1463,7 +1463,7 @@ const DESCRIRE = [
   ['Quelle phrase fait appel à l\'ouïe ?', 'Le parquet craquait sous nos pas.', ['La soupe était brûlante.', 'Le mur était couvert de lierre.'], 'Le parquet qui <strong>craque</strong> : c\'est un bruit, le sens de l\'<strong>ouïe</strong>.'],
   ['Quelle description du personnage est la plus précise ?', 'Un vieil homme voûté, au manteau rapiécé, avançait en s\'appuyant sur une canne de bois noueux.', ['Un homme marchait.', 'Un homme était là, il était vieux.'], 'Des <strong>adjectifs</strong> et des détails précis (voûté, rapiécé, noueux) font voir le personnage.'],
   ['Quelle phrase contient une comparaison qui fait voir le paysage ?', 'Les champs de blé ondulaient comme une mer dorée.', ['Les champs de blé étaient grands.', 'Il y avait du blé dans les champs.'], 'La <strong>comparaison</strong> (comme une mer dorée) fait voir le mouvement et la couleur du blé.'],
-  ['Pour décrire un château vu de loin, puis de près, on commence par…', 'sa silhouette sur la colline', ['la serrure de la porte', 'les fourchettes de la cuisine'], 'On va <strong>du général au particulier</strong> : d\'abord la silhouette, puis les détails en s\'approchant.'],
+  ['Pour décrire un château vu de loin, puis de près, par quoi est-ce qu\'on commence ?', 'sa silhouette sur la colline', ['la serrure de la porte', 'les fourchettes de la cuisine'], 'On va <strong>du général au particulier</strong> : d\'abord la silhouette, puis les détails en s\'approchant.'],
   ['Quelle phrase fait appel au toucher ?', 'L\'écorce du vieux chêne était rugueuse sous mes doigts.', ['Le chêne était immense.', 'Un oiseau chantait dans le chêne.'], 'Rugueuse « sous mes doigts » : c\'est le <strong>toucher</strong>.'],
   ['Dans une description, quel temps emploie-t-on le plus souvent, dans un récit au passé ?', 'l\'imparfait', ['le passé simple', 'le futur'], 'La description, c\'est le décor : on l\'écrit à l\'<strong>imparfait</strong>. Les actions, au <strong>passé simple</strong>.'],
 ];
@@ -1483,16 +1483,16 @@ GEN.transformer = () => { const [q, r, f, e] = pick(TRANSFORMER); return qcm(`<p
 
 /* ---------- 4e – 3e : argumenter ---------- */
 const ARGUMENTER = [
-  ['« Les écrans abîment le sommeil des enfants. » Cette phrase est…', 'un argument', ['un exemple', 'un connecteur'], 'C\'est une <strong>raison</strong> qui appuie une thèse (il faut limiter les écrans) : c\'est un <strong>argument</strong>.'],
-  ['« Il faut limiter le temps passé sur les écrans. » Cette phrase est…', 'une thèse', ['un exemple', 'un argument'], 'C\'est l\'<strong>opinion</strong> défendue : la <strong>thèse</strong>.'],
-  ['« Mon cousin, qui joue jusqu\'à minuit, s\'endort en classe. » Cette phrase est…', 'un exemple', ['une thèse', 'un connecteur'], 'Un cas précis qui illustre l\'argument : c\'est un <strong>exemple</strong>.'],
+  ['« Les écrans abîment le sommeil des enfants. » Quel est le rôle de cette phrase ?', 'un argument', ['un exemple', 'un connecteur'], 'C\'est une <strong>raison</strong> qui appuie une thèse (il faut limiter les écrans) : c\'est un <strong>argument</strong>.'],
+  ['« Il faut limiter le temps passé sur les écrans. » Quel est le rôle de cette phrase ?', 'une thèse', ['un exemple', 'un argument'], 'C\'est l\'<strong>opinion</strong> défendue : la <strong>thèse</strong>.'],
+  ['« Mon cousin, qui joue jusqu\'à minuit, s\'endort en classe. » Quel est le rôle de cette phrase ?', 'un exemple', ['une thèse', 'un connecteur'], 'Un cas précis qui illustre l\'argument : c\'est un <strong>exemple</strong>.'],
   ['« Les écrans fatiguent les yeux ; … , ils empêchent de bien dormir. » Quel connecteur ajoute un argument ?', 'de plus', ['cependant', 'donc'], '<strong>De plus</strong> (ou en outre) ajoute un nouvel argument.'],
   ['« Les écrans sont utiles pour apprendre ; … , il ne faut pas en abuser. » Quel connecteur marque une opposition ?', 'cependant', ['de plus', 'en effet'], '<strong>Cependant</strong> (ou pourtant, mais) marque une <strong>opposition</strong>, une concession.'],
   ['« Il faut lire chaque jour ; … , la lecture enrichit le vocabulaire. » Quel connecteur introduit une explication ?', 'en effet', ['pourtant', 'donc'], '<strong>En effet</strong> (ou car) introduit une explication, une cause.'],
   ['« La lecture enrichit le vocabulaire ; … , il faut lire chaque jour. » Quel connecteur introduit une conséquence ?', 'donc', ['cependant', 'car'], '<strong>Donc</strong> (ou c\'est pourquoi) introduit la <strong>conséquence</strong>.'],
   ['Quel argument défend le mieux la thèse « Il faut protéger les forêts » ?', 'Les forêts abritent la moitié des espèces vivantes et produisent de l\'oxygène.', ['Les forêts sont vertes.', 'J\'aime me promener le dimanche.'], 'Un bon argument est une <strong>raison solide</strong>, générale, qui prouve la thèse.'],
   ['Dans une lettre pour convaincre le maire, quelle formule de fin convient ?', 'Je vous prie d\'agréer, Monsieur le Maire, l\'expression de mes salutations respectueuses.', ['Salut, à plus !', 'Gros bisous.'], 'Une lettre officielle demande une <strong>formule de politesse</strong> adaptée au destinataire.'],
-  ['Pour réfuter un argument adverse, on peut commencer par…', 'Certes…, mais…', ['Il était une fois…', 'Premièrement, deuxièmement, troisièmement…'], '« <strong>Certes</strong>… <strong>mais</strong>… » : on reconnaît une part de vrai à l\'adversaire, puis on le réfute. C\'est une concession.'],
+  ['Pour réfuter un argument adverse, par quelle formule est-ce qu\'on peut commencer ?', 'Certes…, mais…', ['Il était une fois…', 'Premièrement, deuxièmement, troisièmement…'], '« <strong>Certes</strong>… <strong>mais</strong>… » : on reconnaît une part de vrai à l\'adversaire, puis on le réfute. C\'est une concession.'],
 ];
 GEN.argumenter = () => { const [q, r, f, e] = pick(ARGUMENTER); return qcm(`<p class="tx-question">${q}</p>`, r, f, e, { voix: q, notion: 'Argumenter' }); };
 
@@ -1833,7 +1833,7 @@ PAPA, <em>en riant</em>. — Un dormeur qui parle, je n'en ai jamais vu…
         ['Qui doit venir pendant la nuit ?', 'la petite souris', ['le Père Noël', 'le dentiste'], 'Quand une dent de lait tombe, la tradition dit que <strong>la petite souris</strong> la remplace par un cadeau.'],
         ['À quoi servent les mots écrits en italique, comme « Il regarde » ?', 'à dire aux acteurs ce qu\'ils doivent faire', ['à dire ce que pense le public', 'à donner le titre'], 'Ce sont les <strong>didascalies</strong> : elles disent où on est, ce que font les personnages, comment ils parlent. On ne les dit pas à voix haute.'],
         ['Pourquoi Papa rit-il à la fin ?', 'parce que Léo dit « je dors » alors qu\'il parle', ['parce que la dent est tombée', 'parce que la souris est arrivée'], 'Quelqu\'un qui dort ne peut pas dire « je dors » ! C\'est un <strong>dormeur qui parle</strong>.'],
-        ['Ce texte est écrit…', 'pour être joué par des acteurs : c\'est du théâtre', ['pour expliquer les dents : c\'est un documentaire', 'en vers : c\'est un poème'], 'Des personnages qui parlent, des didascalies : c\'est un texte de <strong>théâtre</strong>.'],
+        ['Pourquoi est-ce que ce texte est écrit ?', 'pour être joué par des acteurs : c\'est du théâtre', ['pour expliquer les dents : c\'est un documentaire', 'en vers : c\'est un poème'], 'Des personnages qui parlent, des didascalies : c\'est un texte de <strong>théâtre</strong>.'],
         ['Quelle impression laisse cette scène ?', 'elle est drôle', ['elle fait peur', 'elle est triste'], 'Léo qui zozote et qui fait semblant de dormir : c\'est <strong>drôle</strong>, c\'est le registre comique.'],
       ] },
       { id: 'glaces', titre: 'Chez le marchand de glaces', source: MNEMO, theatre: true, img: 'Marionnettes des Champs-Élysées.jpg', leg: 'Le théâtre de marionnettes des Champs-Élysées, à Paris', texte: SCENE(`
@@ -1873,20 +1873,20 @@ LE LOUP, <em>au public</em>. — Je crois que je vais devenir végétarien.`), q
     ],
     doc: [
       lxTexte('ce', 'Le hérisson', { img: 'Erinaceus europaeus (Linnaeus, 1758).jpg', leg: 'Un hérisson d\'Europe', q: [
-        ['Le hérisson est…', 'un mammifère', ['un insecte', 'un oiseau'], 'Le texte le dit dès la première phrase : c\'est un petit <strong>mammifère</strong>.'],
+        ['Quel animal est le hérisson ?', 'un mammifère', ['un insecte', 'un oiseau'], 'Le texte le dit dès la première phrase : c\'est un petit <strong>mammifère</strong>.'],
         ['Que mange le hérisson ?', 'des insectes, des limaces et des vers de terre', ['des fruits et des graines', 'des souris'], 'Il chasse la nuit et mange <strong>des insectes, des limaces et des vers de terre</strong>.'],
       ] }),
       { id: 'castor', titre: 'Le castor, un animal bâtisseur', source: MNEMO, img: 'Bever - Eurasian beaver - Castor fiber 6.jpg', leg: 'Un castor d\'Europe', texte: `Le castor est le plus grand rongeur d'Europe. Il peut peser vingt kilos ! Il vit au bord des rivières.
 Ses dents de devant sont orange et très solides : elles ne s'arrêtent jamais de pousser. Avec elles, le castor abat des arbres.
 Avec les branches et la boue, il construit un barrage sur la rivière. L'eau monte et forme un petit lac. Au milieu, il bâtit sa maison, la hutte. On y entre par une porte cachée sous l'eau : ainsi, le renard ne peut pas y entrer.
 Sa queue plate, couverte d'écailles, lui sert de gouvernail quand il nage.`, q: [
-        ['Le castor est…', 'un rongeur', ['un poisson', 'un oiseau'], 'Le texte le dit : c\'est <strong>le plus grand rongeur</strong> d\'Europe. Un rongeur a de grandes dents de devant.'],
+        ['Quel animal est le castor ?', 'un rongeur', ['un poisson', 'un oiseau'], 'Le texte le dit : c\'est <strong>le plus grand rongeur</strong> d\'Europe. Un rongeur a de grandes dents de devant.'],
         ['Que fait le castor avec ses dents ?', 'il abat des arbres', ['il attrape des poissons', 'il creuse la terre'], 'Ses dents sont si solides qu\'il <strong>abat des arbres</strong>.'],
         ['Que construit-il avec les branches et la boue ?', 'un barrage', ['un nid dans un arbre', 'un terrier'], 'Il construit un <strong>barrage</strong> : l\'eau monte et forme un petit lac.'],
         ['Comment s\'appelle sa maison ?', 'la hutte', ['le terrier', 'le nid'], 'Au milieu du lac, il bâtit sa <strong>hutte</strong>.'],
         ['Pourquoi la porte de la hutte est-elle sous l\'eau ?', 'pour que le renard ne puisse pas entrer', ['pour que l\'eau entre', 'pour aller plus vite'], 'Le renard ne nage pas sous l\'eau : la porte cachée <strong>protège</strong> le castor.'],
         ['À quoi lui sert sa queue plate ?', 'à se diriger quand il nage', ['à se défendre', 'à porter les branches'], 'Elle lui sert de <strong>gouvernail</strong> : comme un bateau, il se dirige avec.'],
-        ['Ce texte est…', 'un documentaire : il explique le vrai monde', ['un conte inventé', 'un poème'], 'Rien n\'est inventé : le texte <strong>explique</strong> comment vit le castor. C\'est un <strong>documentaire</strong>.'],
+        ['Quel type de texte est-ce ?', 'un documentaire : il explique le vrai monde', ['un conte inventé', 'un poème'], 'Rien n\'est inventé : le texte <strong>explique</strong> comment vit le castor. C\'est un <strong>documentaire</strong>.'],
       ] },
       { id: 'abeille', titre: 'La vie des abeilles', source: MNEMO, img: 'Apis mellifera 2 Luc Viatour.JPG', leg: 'Une abeille butine une fleur de lavande', texte: `Les abeilles vivent en grandes familles : une ruche peut abriter cinquante mille abeilles !
 Dans chaque ruche, il y a une seule reine. Elle pond des œufs toute la journée. Les ouvrières font tout le reste : elles nettoient la ruche, nourrissent les petits et vont butiner les fleurs.
@@ -1898,7 +1898,7 @@ En passant de fleur en fleur, l'abeille transporte aussi le pollen. Grâce à el
         ['Qu\'est-ce que le nectar ?', 'un jus sucré au fond des fleurs', ['une sorte de miel', 'une poudre jaune'], 'Le <strong>nectar</strong> est un jus sucré. La poudre jaune, c\'est le pollen.'],
         ['Que devient le nectar dans la ruche ?', 'du miel', ['de la cire', 'du pollen'], 'L\'abeille <strong>transforme le nectar en miel</strong>.'],
         ['Pourquoi les abeilles sont-elles utiles aux arbres fruitiers ?', 'elles transportent le pollen, et les fleurs donnent des fruits', ['elles mangent les insectes', 'elles arrosent les fleurs'], 'En transportant le <strong>pollen</strong> de fleur en fleur, elles aident les fleurs à devenir des fruits.'],
-        ['Ce texte est…', 'un documentaire', ['un conte', 'une fable'], 'Il explique la vraie vie des abeilles, sans rien inventer : c\'est un <strong>documentaire</strong>.'],
+        ['Quel type de texte est-ce ?', 'un documentaire', ['un conte', 'une fable'], 'Il explique la vraie vie des abeilles, sans rien inventer : c\'est un <strong>documentaire</strong>.'],
       ] },
     ],
   },
@@ -1910,7 +1910,7 @@ En passant de fleur en fleur, l'abeille transporte aussi le pollen. Grâce à el
         ['Quelle impression laisse ce début ?', 'de l\'inquiétude : on devine que la prochaine chèvre est en danger', ['de la joie', 'du rire'], 'Toutes les chèvres finissent mangées par le loup : on a <strong>peur pour la suite</strong>. Le conte finira de façon pathétique.'],
       ] }),
       lxTexte('cm', 'La tempête', { img: 'Aivazovsky, Ivan - The Ninth Wave.jpg', leg: 'La Neuvième Vague, peinte par Ivan Aïvazovski en 1850', q: [
-        ['Le récit est raconté…', 'à la première personne : le narrateur dit « je »', ['à la troisième personne : le narrateur dit « il »', 'par le capitaine'], '« <strong>Je</strong> m\'agrippai au mât » : le narrateur est un personnage de l\'histoire.'],
+        ['À quelle personne est-ce que le récit est raconté ?', 'à la première personne : le narrateur dit « je »', ['à la troisième personne : le narrateur dit « il »', 'par le capitaine'], '« <strong>Je</strong> m\'agrippai au mât » : le narrateur est un personnage de l\'histoire.'],
         ['Quel est le registre de ce texte ?', 'dramatique : on tremble pour le narrateur', ['comique', 'merveilleux'], 'La tempête, la vague, le danger : le texte crée du suspense. Il est <strong>dramatique</strong>.'],
       ] }),
       lxTexte('cm', 'Le voleur de tarte', { img: 'Sherlock Holmes & Watson - The Greek Interpreter - Sidney Paget.jpg', leg: 'Sherlock Holmes et le docteur Watson, dessinés par Sidney Paget en 1893', q: [
@@ -1992,7 +1992,7 @@ En l'an soixante-dix-neuf, le Vésuve, en Italie, a enseveli la ville romaine de
         ['Comment appelle-t-on la sortie du magma ?', 'une éruption', ['un tremblement de terre', 'une avalanche'], 'Quand le magma jaillit, c\'est une <strong>éruption</strong>.'],
         ['Que projettent les volcans explosifs ?', 'des cendres et des blocs de roche', ['de l\'eau chaude', 'de la neige'], 'Ils projettent <strong>des cendres et des blocs de roche</strong>.'],
         ['Quelle ville le Vésuve a-t-il ensevelie ?', 'Pompéi', ['Rome', 'Paris'], 'En soixante-dix-neuf, la ville romaine de <strong>Pompéi</strong> a été ensevelie sous les cendres.'],
-        ['Ce texte est…', 'un documentaire scientifique', ['un récit d\'aventure', 'un conte'], 'Il explique un phénomène réel, sans personnage inventé : c\'est un <strong>documentaire</strong>.'],
+        ['Quel type de texte est-ce ?', 'un documentaire scientifique', ['un récit d\'aventure', 'un conte'], 'Il explique un phénomène réel, sans personnage inventé : c\'est un <strong>documentaire</strong>.'],
       ] },
       { id: 'chateau', titre: 'La vie au château fort', source: MNEMO, img: 'Les Très Riches Heures du duc de Berry septembre.jpg', leg: 'Le château de Saumur, dans les Très Riches Heures du duc de Berry, vers 1440', texte: `Au Moyen Âge, le seigneur vit dans un château fort. D'abord en bois, les châteaux sont construits en pierre à partir du onzième siècle.
 Le château est fait pour se défendre. Il est entouré de hauts murs, les remparts, et souvent d'un fossé rempli d'eau, les douves. Pour entrer, il faut passer sur le pont-levis, qu'on relève en cas d'attaque.
@@ -2004,7 +2004,7 @@ Autour du château, les paysans cultivent les terres du seigneur. En échange de
         ['Qu\'est-ce que le donjon ?', 'la plus haute tour, au centre', ['la porte du château', 'la cave'], 'Le <strong>donjon</strong> est la plus haute tour, le dernier refuge.'],
         ['Que doit le seigneur aux paysans ?', 'il doit les protéger', ['il doit leur donner le château', 'il doit leur payer un salaire'], 'En échange de leur travail, il doit les <strong>protéger</strong>.'],
         ['À quelle période se passe ce qui est décrit ?', 'au Moyen Âge', ['dans l\'Antiquité', 'aujourd\'hui'], 'Le texte le dit dès le début : <strong>au Moyen Âge</strong>.'],
-        ['Ce texte est…', 'un documentaire historique', ['un récit de chevalerie inventé', 'une pièce de théâtre'], 'Il explique comment on vivait vraiment au Moyen Âge : c\'est un <strong>documentaire</strong> d\'histoire.'],
+        ['Quel type de texte est-ce ?', 'un documentaire historique', ['un récit de chevalerie inventé', 'une pièce de théâtre'], 'Il explique comment on vivait vraiment au Moyen Âge : c\'est un <strong>documentaire</strong> d\'histoire.'],
       ] },
       { id: 'dinosaures', titre: 'Sur la piste des dinosaures', source: MNEMO, img: 'Concept drawing of Crystal Palace Dinosaurs (1854).jpg', leg: 'Les dinosaures du Crystal Palace, à Londres : le dessin de leurs sculptures, en 1854', texte: `Les dinosaures ont vécu sur la Terre pendant plus de cent cinquante millions d'années. Ils ont disparu il y a soixante-six millions d'années, bien avant l'apparition des premiers hommes.
 Comment le sait-on ? Grâce aux fossiles : des os, des dents, des œufs ou des empreintes, transformés en pierre au fil du temps. Les savants qui les étudient sont les paléontologues.
@@ -2015,7 +2015,7 @@ Les découvertes continuent : on sait maintenant que beaucoup de dinosaures avai
         ['Comment s\'appellent les savants qui étudient les fossiles ?', 'les paléontologues', ['les astronomes', 'les archéologues'], 'Ce sont les <strong>paléontologues</strong>. (Les archéologues, eux, étudient les traces des hommes.)'],
         ['Quelle erreur faisait-on sur l\'iguanodon en 1854 ?', 'on prenait son pouce pour une corne sur le nez', ['on le croyait vivant', 'on pensait qu\'il volait'], 'Sa « corne » était en réalité <strong>un pouce</strong> ! Les savants se trompent parfois, puis corrigent.'],
         ['Qui sont les descendants des dinosaures ?', 'les oiseaux', ['les lézards', 'les crocodiles'], 'On sait aujourd\'hui que <strong>les oiseaux</strong> descendent des dinosaures.'],
-        ['Ce texte est…', 'un documentaire', ['un récit inventé', 'un poème'], 'Il présente des connaissances scientifiques et leur histoire : c\'est un <strong>documentaire</strong>.'],
+        ['Quel type de texte est-ce ?', 'un documentaire', ['un récit inventé', 'un poème'], 'Il présente des connaissances scientifiques et leur histoire : c\'est un <strong>documentaire</strong>.'],
       ] },
     ],
   },
@@ -2066,7 +2066,7 @@ Pendant que les marchands bavardaient, Renart, sans bruit, avala des harengs et 
       lxRecit('chanson-automne', { img: 'Levitan Autumn leaves 1879 gtg.jpg', leg: 'Feuilles d\'automne, peintes par Isaac Levitan en 1879', q: [
         ['Quelle saison évoque ce poème ?', 'l\'automne', ['le printemps', 'l\'été'], 'Le titre et les « violons de l\'<strong>automne</strong> » le disent.'],
         ['« Les sanglots longs des violons » : à quoi le son des violons est-il comparé ?', 'à des pleurs', ['à des rires', 'à des chants d\'oiseaux'], 'Les <strong>sanglots</strong>, ce sont des pleurs : la musique semble pleurer.'],
-        ['Les vers de ce poème sont…', 'très courts', ['très longs', 'tous de douze syllabes'], 'Les vers ont seulement <strong>quatre ou trois syllabes</strong> : cela donne une musique lente et triste.'],
+        ['Comment sont les vers de ce poème ?', 'très courts', ['très longs', 'tous de douze syllabes'], 'Les vers ont seulement <strong>quatre ou trois syllabes</strong> : cela donne une musique lente et triste.'],
         ['À quoi le poète se compare-t-il à la fin ?', 'à une feuille morte emportée par le vent', ['à un violon', 'à un arbre'], '« Pareil à la / <strong>Feuille morte</strong> » : il se sent emporté, sans force.'],
         ['Quel sentiment exprime le poète ?', 'la tristesse, la mélancolie', ['la colère', 'la joie'], 'Pleurs, souvenirs, feuille morte : c\'est la <strong>mélancolie</strong>.'],
         ['Quel est le registre de ce poème ?', 'lyrique', ['comique', 'épique'], 'Le poète exprime ses sentiments personnels : c\'est <strong>lyrique</strong>.'],
@@ -2088,7 +2088,7 @@ MONSIEUR JOURDAIN. — Par ma foi ! il y a plus de quarante ans que je dis de la
         ['Qu\'apprend Monsieur Jourdain avec étonnement ?', 'qu\'il fait de la prose depuis toujours', ['qu\'il est poète', 'qu\'il parle mal'], 'Il découvre qu\'il « dit de la prose » depuis <strong>plus de quarante ans</strong> sans le savoir.'],
         ['Pourquoi cette scène fait-elle rire ?', 'Monsieur Jourdain s\'émerveille d\'une chose très simple', ['le maître tombe par terre', 'Nicole se met en colère'], 'Il est ébahi par une évidence : son <strong>naïveté</strong> fait rire. C\'est le comique de caractère.'],
         ['Que veut Monsieur Jourdain, le « bourgeois gentilhomme » ?', 'devenir un noble, un homme de qualité', ['devenir professeur', 'devenir pauvre'], 'Bourgeois riche, il veut <strong>imiter les nobles</strong> : d\'où ses leçons de danse, d\'armes et de philosophie.'],
-        ['Cette pièce est écrite…', 'en prose', ['en vers', 'en alexandrins'], 'Justement : les personnages parlent <strong>en prose</strong>, comme dans la vie.'],
+        ['Comment est écrite cette pièce ?', 'en prose', ['en vers', 'en alexandrins'], 'Justement : les personnages parlent <strong>en prose</strong>, comme dans la vie.'],
         ['Quel est le genre de cette pièce ?', 'une comédie', ['une tragédie', 'une épopée'], 'Molière se moque d\'un personnage ridicule pour faire rire : c\'est une <strong>comédie</strong>.'],
       ] },
       { id: 'scapin', titre: 'Les Fourberies de Scapin (acte II, scène 7)', source: 'Molière, <em>Les Fourberies de Scapin</em>, 1671 (extrait)', theatre: true, img: 'Daumier - Scapin, 1860-1862.jpg', leg: 'Scapin, peint par Honoré Daumier vers 1860', texte: SCENE(`
@@ -2119,7 +2119,7 @@ Le vainqueur ne recevait ni or ni argent, mais une couronne d'olivier. Dans sa c
         ['Qu\'est-ce que le pentathlon ?', 'une épreuve de cinq disciplines', ['une course de chars', 'un combat de boxe'], 'Penta veut dire « cinq » en grec : course, saut, disque, javelot et lutte, <strong>cinq épreuves</strong>.'],
         ['Que recevait le vainqueur ?', 'une couronne d\'olivier', ['une médaille d\'or', 'un sac d\'argent'], 'Il recevait seulement une <strong>couronne d\'olivier</strong>, mais une gloire immense.'],
         ['Que montre la statue du Discobole ?', 'un athlète qui lance le disque', ['un dieu grec', 'un soldat'], 'Le <strong>Discobole</strong>, c\'est le lanceur de disque, l\'une des épreuves du pentathlon.'],
-        ['Ce texte est…', 'un documentaire historique', ['un mythe', 'une épopée'], 'Il présente des faits d\'histoire, sans personnage inventé : c\'est un <strong>documentaire</strong>.'],
+        ['Quel type de texte est-ce ?', 'un documentaire historique', ['un mythe', 'une épopée'], 'Il présente des faits d\'histoire, sans personnage inventé : c\'est un <strong>documentaire</strong>.'],
       ] },
       { id: 'cathedrale', titre: 'Les cathédrales gothiques', source: MNEMO, img: 'Facade de la Cathédrale de Reims - Parvis.jpg', leg: 'La façade de la cathédrale Notre-Dame de Reims', texte: `À partir du douzième siècle, on construit en France de grandes cathédrales d'un style nouveau, qu'on appellera plus tard « gothique » : Saint-Denis, Chartres, Reims, Amiens.
 Leur secret, c'est la croisée d'ogives : des arcs de pierre qui se croisent sous la voûte et répartissent son poids sur des piliers. À l'extérieur, les arcs-boutants épaulent les murs. Ainsi, les murs n'ont plus besoin d'être épais : on peut les percer de grandes fenêtres.
@@ -2131,7 +2131,7 @@ Bâtir une cathédrale demandait souvent plus d'un siècle de travail, et des ce
         ['Qu\'est-ce qu\'un vitrail ?', 'des morceaux de verre coloré assemblés avec du plomb', ['un tableau peint sur le mur', 'une statue de pierre'], 'Le <strong>vitrail</strong> est fait de verre coloré tenu par du plomb.'],
         ['Pourquoi les vitraux racontent-ils la Bible en images ?', 'la plupart des fidèles ne savaient pas lire', ['les images étaient moins chères', 'les livres étaient interdits'], 'Les images permettaient de comprendre les histoires <strong>sans savoir lire</strong>.'],
         ['Combien de temps durait souvent la construction ?', 'plus d\'un siècle', ['quelques mois', 'dix ans'], 'Bâtir une cathédrale demandait souvent <strong>plus d\'un siècle</strong>.'],
-        ['Ce texte est…', 'un documentaire', ['un récit de chevalerie', 'un poème'], 'Il explique, avec des mots techniques définis, comment on bâtissait : c\'est un <strong>documentaire</strong>.'],
+        ['Quel type de texte est-ce ?', 'un documentaire', ['un récit de chevalerie', 'un poème'], 'Il explique, avec des mots techniques définis, comment on bâtissait : c\'est un <strong>documentaire</strong>.'],
       ] },
       { id: 'carcassonne', titre: 'Carcassonne, une ville fortifiée', source: MNEMO, img: 'Ramparts of the historic fortified city of Carcassone 05.jpg', leg: 'Les remparts de la cité de Carcassonne', texte: `Sur une colline du sud de la France se dresse la cité de Carcassonne. Avec ses deux enceintes de remparts, longues de trois kilomètres, et ses cinquante-deux tours, c'est l'une des plus grandes villes fortifiées d'Europe.
 Les premiers murs ont été construits par les Romains. Au Moyen Âge, la cité a été agrandie et renforcée : entre les deux enceintes, un espace découvert, les lices, permettait de piéger les assaillants.
@@ -2142,7 +2142,7 @@ Aujourd'hui, Carcassonne est inscrite au patrimoine mondial de l'Unesco, et des 
         ['À quoi servaient les lices ?', 'à piéger les assaillants entre les deux enceintes', ['à organiser des fêtes', 'à garder les chevaux'], 'Les assaillants qui franchissaient la première enceinte étaient <strong>piégés</strong> à découvert.'],
         ['Qui a restauré la cité au dix-neuvième siècle ?', 'l\'architecte Viollet-le-Duc', ['un roi de France', 'les Romains'], '<strong>Viollet-le-Duc</strong> l\'a restaurée, et l\'a sauvée de la démolition.'],
         ['Quel reproche peut-on faire à cette restauration ?', 'Viollet-le-Duc a imaginé des détails, comme les toits d\'ardoise', ['il a démoli des tours', 'il a construit trop vite'], 'Il a parfois <strong>inventé</strong> : les toits pointus d\'ardoise ne sont pas ceux du Midi.'],
-        ['Ce texte est…', 'un documentaire', ['un récit de chevalerie', 'une pièce de théâtre'], 'Il présente un monument réel et son histoire : c\'est un <strong>documentaire</strong>.'],
+        ['Quel type de texte est-ce ?', 'un documentaire', ['un récit de chevalerie', 'une pièce de théâtre'], 'Il présente un monument réel et son histoire : c\'est un <strong>documentaire</strong>.'],
       ] },
     ],
   },
@@ -2229,7 +2229,7 @@ Remarquez-le bien, messieurs, je ne dis pas diminuer, amoindrir, limiter, circon
         ['Que distingue-t-il soigneusement ?', 'la souffrance, inévitable, et la misère, qu\'on peut détruire', ['les riches et les pauvres', 'la lèpre et la peste'], 'Il <strong>concède</strong> que la souffrance existera toujours, pour mieux affirmer que la misère, elle, peut disparaître.'],
         ['« Diminuer, amoindrir, limiter, circonscrire » : pourquoi cette énumération ?', 'pour rejeter les solutions timides et insister sur « détruire »', ['pour montrer son vocabulaire', 'pour décrire la misère'], 'Il écarte les mots trop faibles pour frapper avec le seul qui compte : <strong>détruire</strong>.'],
         ['« La misère est une maladie du corps social comme la lèpre » : quel est le rôle de cette comparaison ?', 'convaincre que la misère peut disparaître, comme la lèpre', ['faire peur aux députés', 'parler de médecine'], 'Puisque la lèpre a disparu, la misère le peut aussi : c\'est un <strong>argument par analogie</strong>.'],
-        ['Ce texte est…', 'un discours argumentatif', ['un récit', 'un poème lyrique'], 'Hugo défend une thèse avec des arguments, pour convaincre : c\'est un texte <strong>argumentatif</strong>.'],
+        ['Quel type de texte est-ce ?', 'un discours argumentatif', ['un récit', 'un poème lyrique'], 'Hugo défend une thèse avec des arguments, pour convaincre : c\'est un texte <strong>argumentatif</strong>.'],
         ['Quel est son registre ?', 'polémique et oratoire : il veut convaincre et émouvoir', ['comique', 'merveilleux'], 'Ton solennel, adresses aux députés, répétitions : c\'est l\'<strong>éloquence</strong> d\'un orateur engagé.'],
       ] },
       { id: 'photo', titre: 'L\'invention de la photographie', source: MNEMO, img: 'Boulevard du Temple by Daguerre.jpg', leg: 'Le boulevard du Temple, à Paris, photographié par Louis Daguerre en 1838', texte: `En 1826 ou 1827, à sa fenêtre de Saint-Loup-de-Varennes, en Bourgogne, Nicéphore Niépce a obtenu la plus ancienne photographie conservée : une vue de toits et d'arbres. La pose avait duré de longues heures.
@@ -2242,7 +2242,7 @@ La photographie a bouleversé la peinture : libérés de l'obligation de reprodu
         ['Pourquoi un homme apparaît-il sur la photo ?', 'il est resté immobile pendant qu\'on lui cirait les chaussures', ['il a posé exprès', 'c\'était Daguerre lui-même'], 'Il est resté <strong>immobile</strong> assez longtemps pour s\'imprimer sur la plaque.'],
         ['Quelle a été la conséquence de la photographie sur la peinture ?', 'les impressionnistes ont cherché à peindre la lumière et les sensations', ['la peinture a disparu', 'les peintres ont copié les photos'], 'Libérés de la copie exacte du réel, les peintres ont exploré <strong>la lumière et les sensations</strong>.'],
         ['Comment le texte est-il organisé ?', 'dans l\'ordre chronologique', ['du plus important au moins important', 'par ordre alphabétique'], 'De Niépce à l\'impressionnisme : le texte suit l\'<strong>ordre chronologique</strong>.'],
-        ['Ce texte est…', 'un documentaire, explicatif', ['un récit fantastique', 'un texte polémique'], 'Il explique une invention et ses conséquences : c\'est un texte <strong>explicatif</strong>, un documentaire.'],
+        ['Quel type de texte est-ce ?', 'un documentaire, explicatif', ['un récit fantastique', 'un texte polémique'], 'Il explique une invention et ses conséquences : c\'est un texte <strong>explicatif</strong>, un documentaire.'],
       ] },
       { id: 'haussmann', titre: 'Paris transformé par Haussmann', source: MNEMO, img: 'Charles Marville, Mairie du 11e Arrondissement.jpg', leg: 'Une rue de Paris photographiée par Charles Marville, photographe de la ville sous Haussmann', texte: `Au milieu du dix-neuvième siècle, Paris est une ville étouffante : ruelles étroites et sombres, maisons insalubres, pas d'égouts. Le choléra y fait des milliers de morts.
 En 1853, l'empereur Napoléon III confie au préfet Haussmann la transformation de la capitale. En dix-sept ans, des milliers d'immeubles anciens sont démolis. On perce de larges boulevards rectilignes, bordés d'immeubles de pierre aux façades alignées, avec leur balcon au deuxième et au cinquième étage.
@@ -2254,7 +2254,7 @@ Ces travaux ont rendu Paris plus sain et plus beau. Mais ils ont aussi chassé l
         ['Quelle conséquence sociale le texte souligne-t-il ?', 'les ouvriers ont été chassés vers les faubourgs', ['les ouvriers sont devenus riches', 'les nobles ont quitté Paris'], 'Les loyers trop chers ont <strong>chassé les ouvriers</strong> vers les faubourgs.'],
         ['Quelle « arrière-pensée » certains ont-ils prêtée à Haussmann ?', 'empêcher les barricades et faciliter le passage de la troupe', ['faire de la place pour les voitures', 'construire des églises'], 'De larges boulevards sont <strong>difficiles à barricader</strong> : un argument politique, celui du maintien de l\'ordre.'],
         ['Comment le texte présente-t-il les travaux ?', 'en donnant leurs avantages et leurs inconvénients', ['seulement en les louant', 'seulement en les critiquant'], 'Il montre les <strong>bienfaits</strong> (santé, beauté) puis les <strong>critiques</strong> : il nuance.'],
-        ['Ce texte est…', 'un documentaire historique', ['un récit réaliste', 'un poème'], 'Il explique et analyse des faits historiques : c\'est un <strong>documentaire</strong>.'],
+        ['Quel type de texte est-ce ?', 'un documentaire historique', ['un récit réaliste', 'un poème'], 'Il explique et analyse des faits historiques : c\'est un <strong>documentaire</strong>.'],
       ] },
     ],
   },
@@ -5004,60 +5004,60 @@ lxEcoute = function () { lxr('lire'); };
    ============================================================ */
 const QUIZ = {
   'ce-lire': [
-    { q: 'Le <strong>titre</strong> d\'un texte sert à…', r: 'dire de quoi il va parler', f: ['dire qui l\'a écrit', 'compter les lignes'], e: 'Le titre annonce le sujet. Le nom de l\'<strong>auteur</strong>, lui, dit qui a écrit le texte.' },
+    { q: 'À quoi sert le <strong>titre</strong> d\'un texte ?', r: 'dire de quoi il va parler', f: ['dire qui l\'a écrit', 'compter les lignes'], e: 'Le titre annonce le sujet. Le nom de l\'<strong>auteur</strong>, lui, dit qui a écrit le texte.' },
     { q: 'Que désigne l\'<strong>auteur</strong> d\'un texte ?', r: 'la personne qui l\'a écrit', f: ['le personnage principal', 'la personne qui le lit'], e: 'Jean de La Fontaine est l\'auteur de la fable <em>Le Corbeau et le Renard</em>.' },
-    { q: 'Un <strong>conte</strong> commence souvent par…', r: '« Il était une fois »', f: ['« Cher ami »', '« Ingrédients »'], e: 'Le conte raconte une histoire inventée, souvent merveilleuse, qui commence par <em>Il était une fois</em>.' },
-    { q: 'Une <strong>fable</strong> est une courte histoire qui se termine par…', r: 'une leçon, la morale', f: ['une recette', 'une devinette'], e: 'La fable donne une leçon de vie : c\'est la <strong>morale</strong>. Ses personnages sont souvent des animaux.' },
-    { q: 'Un <strong>poème</strong> est écrit…', r: 'en vers, souvent avec des rimes', f: ['en longues phrases sans retour à la ligne', 'avec des numéros'], e: 'Chaque ligne d\'un poème est un <strong>vers</strong>. Les vers qui finissent par le même son <strong>riment</strong>.' },
+    { q: 'Par quelle formule est-ce qu\'un <strong>conte</strong> commence souvent ?', r: '« Il était une fois »', f: ['« Cher ami »', '« Ingrédients »'], e: 'Le conte raconte une histoire inventée, souvent merveilleuse, qui commence par <em>Il était une fois</em>.' },
+    { q: 'Une <strong>fable</strong> est une courte histoire. Par quoi est-ce qu\'elle se termine ?', r: 'une leçon, la morale', f: ['une recette', 'une devinette'], e: 'La fable donne une leçon de vie : c\'est la <strong>morale</strong>. Ses personnages sont souvent des animaux.' },
+    { q: 'Comment est écrit un <strong>poème</strong> ?', r: 'en vers, souvent avec des rimes', f: ['en longues phrases sans retour à la ligne', 'avec des numéros'], e: 'Chaque ligne d\'un poème est un <strong>vers</strong>. Les vers qui finissent par le même son <strong>riment</strong>.' },
     { q: 'Comment nommer un groupe de vers séparé des autres par un blanc ?', r: 'une strophe', f: ['un paragraphe', 'un chapitre'], e: 'Dans un poème, les vers sont regroupés en <strong>strophes</strong>.' },
-    { q: 'Les <strong>personnages</strong> d\'une histoire, ce sont…', r: 'ceux qui agissent dans l\'histoire', f: ['les mots difficiles', 'les lecteurs'], e: 'Le corbeau et le renard sont les personnages de la fable.' },
-    { q: 'Le <strong>personnage principal</strong>, c\'est celui…', r: 'dont on parle le plus', f: ['qui arrive en dernier', 'qui a le nom le plus long'], e: 'L\'histoire tourne autour de lui : on le suit du début à la fin.' },
-    { q: 'Pour ne pas répéter « le loup », le texte peut écrire…', r: '« il » ou « l\'animal »', f: ['« elle »', '« nous »'], e: 'Ce sont des <strong>reprises</strong> : un pronom (<em>il</em>) ou un autre groupe nominal (<em>l\'animal</em>, <em>la bête</em>).' },
-    { q: 'Un texte <strong>drôle</strong> nous donne envie…', r: 'de rire', f: ['de pleurer', 'd\'avoir peur'], e: 'Un texte drôle appartient au registre <strong>comique</strong>.' },
-    { q: 'Une histoire se raconte souvent dans l\'ordre…', r: 'début, problème, fin', f: ['fin, début, problème', 'problème, fin, début'], e: 'Au début, tout va bien ; puis un <strong>problème</strong> arrive ; à la <strong>fin</strong>, il est résolu.' },
-    { q: 'Les <strong>guillemets</strong> « … » montrent…', r: 'qu\'un personnage parle', f: ['qu\'on pose une question', 'que l\'histoire est finie'], e: 'Les paroles des personnages sont placées entre guillemets ; le <strong>tiret</strong> montre qu\'un autre personnage prend la parole.' },
+    { q: 'Qui sont les <strong>personnages</strong> d\'une histoire ?', r: 'ceux qui agissent dans l\'histoire', f: ['les mots difficiles', 'les lecteurs'], e: 'Le corbeau et le renard sont les personnages de la fable.' },
+    { q: 'Qui est le <strong>personnage principal</strong> ?', r: 'dont on parle le plus', f: ['qui arrive en dernier', 'qui a le nom le plus long'], e: 'L\'histoire tourne autour de lui : on le suit du début à la fin.' },
+    { q: 'Pour ne pas répéter « le loup », qu\'est-ce que le texte peut écrire ?', r: '« il » ou « l\'animal »', f: ['« elle »', '« nous »'], e: 'Ce sont des <strong>reprises</strong> : un pronom (<em>il</em>) ou un autre groupe nominal (<em>l\'animal</em>, <em>la bête</em>).' },
+    { q: 'Qu\'est-ce qu\'un texte <strong>drôle</strong> nous donne envie de faire ?', r: 'de rire', f: ['de pleurer', 'd\'avoir peur'], e: 'Un texte drôle appartient au registre <strong>comique</strong>.' },
+    { q: 'Dans quel ordre est-ce qu\'une histoire se raconte souvent ?', r: 'début, problème, fin', f: ['fin, début, problème', 'problème, fin, début'], e: 'Au début, tout va bien ; puis un <strong>problème</strong> arrive ; à la <strong>fin</strong>, il est résolu.' },
+    { q: 'Que montrent les <strong>guillemets</strong> « … » ?', r: 'qu\'un personnage parle', f: ['qu\'on pose une question', 'que l\'histoire est finie'], e: 'Les paroles des personnages sont placées entre guillemets ; le <strong>tiret</strong> montre qu\'un autre personnage prend la parole.' },
   ],
   'cm-lire': [
-    { q: 'Le <strong>genre</strong> d\'un texte dit…', r: 'quelle sorte de texte c\'est : conte, fable, roman policier…', f: ['l\'impression qu\'il nous laisse', 'le nombre de pages'], e: 'Le genre dépend du contenu et de la forme. L\'impression laissée, c\'est le <strong>registre</strong>.' },
-    { q: 'Le <strong>registre</strong> d\'un texte dit…', r: 'l\'impression qu\'il laisse au lecteur', f: ['la sorte de texte', 'l\'époque où il a été écrit'], e: 'Rire : registre <strong>comique</strong>. Pitié : <strong>pathétique</strong>. Suspense : <strong>dramatique</strong>.' },
-    { q: 'Dans un <strong>roman policier</strong>, on cherche…', r: 'le coupable d\'un crime ou d\'un vol', f: ['un trésor magique', 'la morale'], e: 'Un enquêteur rassemble des <strong>indices</strong> pour trouver le coupable.' },
-    { q: 'Le registre <strong>merveilleux</strong>, c\'est quand…', r: 'la magie paraît naturelle dans l\'histoire', f: ['l\'histoire fait rire', 'l\'histoire est vraie'], e: 'Fées, animaux qui parlent, objets magiques : personne ne s\'en étonne dans le conte.' },
-    { q: 'Le registre <strong>pathétique</strong> fait naître…', r: 'la pitié, l\'émotion', f: ['le rire', 'la peur des fantômes'], e: 'La petite chèvre de M. Seguin, seule face au loup, nous émeut : c\'est pathétique.' },
-    { q: 'Le registre <strong>dramatique</strong> crée…', r: 'du suspense : on se demande ce qui va arriver', f: ['une leçon', 'une description'], e: 'Une tempête, une poursuite : l\'action est tendue, on tremble pour les personnages.' },
-    { q: 'Quand le narrateur dit « je » et participe à l\'histoire, le récit est…', r: 'à la première personne', f: ['à la troisième personne', 'au présent'], e: 'Le narrateur est alors un <strong>personnage</strong> de l\'histoire.' },
-    { q: 'Quand le narrateur raconte avec « il » ou « elle », le récit est…', r: 'à la troisième personne', f: ['à la première personne', 'en vers'], e: 'Le narrateur raconte de l\'extérieur l\'histoire de ses personnages.' },
+    { q: 'Que dit le <strong>genre</strong> d\'un texte ?', r: 'quelle sorte de texte c\'est : conte, fable, roman policier…', f: ['l\'impression qu\'il nous laisse', 'le nombre de pages'], e: 'Le genre dépend du contenu et de la forme. L\'impression laissée, c\'est le <strong>registre</strong>.' },
+    { q: 'Que dit le <strong>registre</strong> d\'un texte ?', r: 'l\'impression qu\'il laisse au lecteur', f: ['la sorte de texte', 'l\'époque où il a été écrit'], e: 'Rire : registre <strong>comique</strong>. Pitié : <strong>pathétique</strong>. Suspense : <strong>dramatique</strong>.' },
+    { q: 'Qu\'est-ce qu\'on cherche dans un <strong>roman policier</strong> ?', r: 'le coupable d\'un crime ou d\'un vol', f: ['un trésor magique', 'la morale'], e: 'Un enquêteur rassemble des <strong>indices</strong> pour trouver le coupable.' },
+    { q: 'Qu\'est-ce que le registre <strong>merveilleux</strong> ?', r: 'la magie paraît naturelle dans l\'histoire', f: ['l\'histoire fait rire', 'l\'histoire est vraie'], e: 'Fées, animaux qui parlent, objets magiques : personne ne s\'en étonne dans le conte.' },
+    { q: 'Quel sentiment est-ce que le registre <strong>pathétique</strong> fait naître ?', r: 'la pitié, l\'émotion', f: ['le rire', 'la peur des fantômes'], e: 'La petite chèvre de M. Seguin, seule face au loup, nous émeut : c\'est pathétique.' },
+    { q: 'Qu\'est-ce que le registre <strong>dramatique</strong> crée ?', r: 'du suspense : on se demande ce qui va arriver', f: ['une leçon', 'une description'], e: 'Une tempête, une poursuite : l\'action est tendue, on tremble pour les personnages.' },
+    { q: 'Quand le narrateur dit « je » et participe à l\'histoire, comment est le récit ?', r: 'à la première personne', f: ['à la troisième personne', 'au présent'], e: 'Le narrateur est alors un <strong>personnage</strong> de l\'histoire.' },
+    { q: 'Quand le narrateur raconte avec « il » ou « elle », comment est le récit ?', r: 'à la troisième personne', f: ['à la première personne', 'en vers'], e: 'Le narrateur raconte de l\'extérieur l\'histoire de ses personnages.' },
     { q: 'Que désigne le <strong>narrateur</strong> ?', r: 'celui qui raconte l\'histoire', f: ['celui qui l\'a écrite', 'celui qui l\'illustre'], e: 'Attention : l\'<strong>auteur</strong> écrit le livre, le <strong>narrateur</strong> raconte dans le livre.' },
-    { q: 'La <strong>morale</strong> de la fable est…', r: 'la leçon à retenir', f: ['le titre', 'le premier vers'], e: '« Apprenez que tout flatteur vit aux dépens de celui qui l\'écoute » : c\'est la morale du <em>Corbeau et le Renard</em>.' },
-    { q: 'Le <strong>schéma narratif</strong> d\'un récit commence par…', r: 'la situation initiale', f: ['le dénouement', 'la situation finale'], e: 'Situation initiale, élément perturbateur, péripéties, dénouement, situation finale.' },
+    { q: 'Qu\'est-ce que la <strong>morale</strong> de la fable ?', r: 'la leçon à retenir', f: ['le titre', 'le premier vers'], e: '« Apprenez que tout flatteur vit aux dépens de celui qui l\'écoute » : c\'est la morale du <em>Corbeau et le Renard</em>.' },
+    { q: 'Par quoi est-ce que le <strong>schéma narratif</strong> d\'un récit commence ?', r: 'la situation initiale', f: ['le dénouement', 'la situation finale'], e: 'Situation initiale, élément perturbateur, péripéties, dénouement, situation finale.' },
     { q: 'Que désigne l\'<strong>élément perturbateur</strong> ?', r: 'l\'événement qui lance l\'histoire', f: ['la fin heureuse', 'le nom du héros'], e: 'Le loup apparaît, la tempête éclate : tout bascule, l\'aventure commence.' },
   ],
   '65-lire': [
     { q: 'Le genre et le registre : est-ce que c\'est la même chose ?', r: 'deux choses différentes : la sorte de texte, et l\'impression qu\'il laisse', f: ['la même chose', 'deux noms de l\'auteur'], e: 'Une pièce de théâtre (genre) peut être comique ou tragique (registre).' },
-    { q: 'Le registre <strong>épique</strong> raconte…', r: 'les exploits d\'un héros, en les grandissant', f: ['les sentiments d\'un poète', 'une petite histoire drôle'], e: 'L\'<em>Odyssée</em> d\'Homère raconte les aventures extraordinaires d\'Ulysse.' },
-    { q: 'Le registre <strong>lyrique</strong> exprime…', r: 'les sentiments personnels', f: ['des exploits guerriers', 'une enquête'], e: '« Demain, dès l\'aube… » : Victor Hugo exprime son chagrin. On y trouve souvent « je ».' },
+    { q: 'Que raconte le registre <strong>épique</strong> ?', r: 'les exploits d\'un héros, en les grandissant', f: ['les sentiments d\'un poète', 'une petite histoire drôle'], e: 'L\'<em>Odyssée</em> d\'Homère raconte les aventures extraordinaires d\'Ulysse.' },
+    { q: 'Qu\'est-ce que le registre <strong>lyrique</strong> exprime ?', r: 'les sentiments personnels', f: ['des exploits guerriers', 'une enquête'], e: '« Demain, dès l\'aube… » : Victor Hugo exprime son chagrin. On y trouve souvent « je ».' },
     { q: 'Que désigne une <strong>épopée</strong> ?', r: 'un long récit des exploits d\'un héros', f: ['une courte fable', 'une recette ancienne'], e: 'L\'<em>Iliade</em> et l\'<em>Odyssée</em> sont des épopées.' },
     { q: 'Au théâtre, que désigne une <strong>réplique</strong> ?', r: 'ce que dit un personnage avant qu\'un autre parle', f: ['le décor', 'le titre de la pièce'], e: 'Les répliques s\'enchaînent : c\'est le <strong>dialogue</strong> théâtral.' },
-    { q: 'Les <strong>didascalies</strong> sont…', r: 'les indications pour jouer, souvent en italique', f: ['les paroles des personnages', 'les applaudissements'], e: 'Elles disent qui parle, ses gestes, son ton : « <em>Il crie</em> ».' },
-    { q: 'Un long discours d\'un personnage seul sur scène est…', r: 'un monologue', f: ['un dialogue', 'une didascalie'], e: 'Le monologue d\'Harpagon dans <em>L\'Avare</em> (acte IV, scène 7) est célèbre.' },
-    { q: 'Une pièce de théâtre est découpée en…', r: 'actes et scènes', f: ['chapitres et paragraphes', 'strophes et vers'], e: 'Une nouvelle scène commence quand un personnage entre ou sort.' },
-    { q: 'Une <strong>comédie</strong> se termine en général…', r: 'bien, et fait rire', f: ['par la mort du héros', 'sans dialogue'], e: 'Molière a écrit des comédies : <em>L\'Avare</em>, <em>Le Bourgeois gentilhomme</em>.' },
-    { q: 'Un <strong>alexandrin</strong> est un vers de…', r: 'douze syllabes', f: ['huit syllabes', 'dix syllabes'], e: '« De-main, dès l\'aube, à l\'heu-re où blan-chit la cam-pagne » : douze syllabes.' },
-    { q: 'Une <strong>comparaison</strong> rapproche deux choses avec…', r: 'un mot comme « comme », « tel », « pareil à »', f: ['aucun mot de comparaison', 'un point d\'exclamation'], e: '« Il est rusé <strong>comme</strong> un renard » : comparaison.' },
-    { q: 'Une <strong>métaphore</strong> rapproche deux choses…', r: 'sans mot de comparaison', f: ['avec « comme »', 'en répétant un mot'], e: '« Ce garçon est un renard » : on dit qu\'il <em>est</em> un renard, sans « comme ».' },
+    { q: 'Que sont les <strong>didascalies</strong> ?', r: 'les indications pour jouer, souvent en italique', f: ['les paroles des personnages', 'les applaudissements'], e: 'Elles disent qui parle, ses gestes, son ton : « <em>Il crie</em> ».' },
+    { q: 'Comment nommer un long discours d\'un personnage seul sur scène ?', r: 'un monologue', f: ['un dialogue', 'une didascalie'], e: 'Le monologue d\'Harpagon dans <em>L\'Avare</em> (acte IV, scène 7) est célèbre.' },
+    { q: 'Comment est découpée une pièce de théâtre ?', r: 'actes et scènes', f: ['chapitres et paragraphes', 'strophes et vers'], e: 'Une nouvelle scène commence quand un personnage entre ou sort.' },
+    { q: 'Comment se termine en général une <strong>comédie</strong> ?', r: 'bien, et fait rire', f: ['par la mort du héros', 'sans dialogue'], e: 'Molière a écrit des comédies : <em>L\'Avare</em>, <em>Le Bourgeois gentilhomme</em>.' },
+    { q: 'Combien de syllabes compte un <strong>alexandrin</strong> ?', r: 'douze syllabes', f: ['huit syllabes', 'dix syllabes'], e: '« De-main, dès l\'aube, à l\'heu-re où blan-chit la cam-pagne » : douze syllabes.' },
+    { q: 'Avec quels mots est-ce qu\'une <strong>comparaison</strong> rapproche deux choses ?', r: 'un mot comme « comme », « tel », « pareil à »', f: ['aucun mot de comparaison', 'un point d\'exclamation'], e: '« Il est rusé <strong>comme</strong> un renard » : comparaison.' },
+    { q: 'Comment est-ce qu\'une <strong>métaphore</strong> rapproche deux choses ?', r: 'sans mot de comparaison', f: ['avec « comme »', 'en répétant un mot'], e: '« Ce garçon est un renard » : on dit qu\'il <em>est</em> un renard, sans « comme ».' },
   ],
   '43-lire': [
-    { q: 'Le registre <strong>tragique</strong> montre…', r: 'un personnage écrasé par un destin auquel il ne peut échapper', f: ['une situation qui fait rire', 'une description de paysage'], e: 'Dans la tragédie, le héros lutte en vain : la fatalité l\'emporte.' },
-    { q: 'Le registre <strong>satirique</strong>…', r: 'se moque des défauts de la société pour les dénoncer', f: ['exprime le chagrin', 'raconte des exploits'], e: 'La satire fait rire, mais pour critiquer : Voltaire, La Bruyère.' },
-    { q: 'Le registre <strong>polémique</strong>…', r: 'attaque une idée ou une personne avec vigueur', f: ['décrit calmement', 'émerveille le lecteur'], e: 'Un pamphlet, un discours violent contre l\'injustice sont polémiques.' },
-    { q: 'Le registre <strong>fantastique</strong> fait hésiter le lecteur entre…', r: 'une explication naturelle et une explication surnaturelle', f: ['le rire et les larmes', 'deux coupables'], e: 'Dans <em>Le Horla</em> de Maupassant, le narrateur est-il fou, ou un être invisible le hante-t-il ?' },
-    { q: 'Le <strong>naturalisme</strong> (Zola) cherche à montrer…', r: 'la réalité, même dure, comme une étude scientifique', f: ['un monde de fées', 'des héros parfaits'], e: '<em>Germinal</em> décrit la vie des mineurs avec une grande précision.' },
-    { q: 'Une <strong>personnification</strong>…', r: 'prête des traits humains à une chose ou un animal', f: ['exagère beaucoup', 'oppose deux mots contraires'], e: '« La rivière chante » : la rivière agit comme une personne.' },
-    { q: 'Une <strong>hyperbole</strong>…', r: 'exagère pour frapper l\'esprit', f: ['atténue la réalité', 'répète le début des vers'], e: '« Je meurs de faim », « mille fois merci ».' },
-    { q: 'Un <strong>oxymore</strong> réunit…', r: 'deux mots de sens contraires', f: ['deux mots qui riment', 'deux phrases identiques'], e: '« Cette obscure clarté » (Corneille) : obscur et clair sont contraires.' },
+    { q: 'Que montre le registre <strong>tragique</strong> ?', r: 'un personnage écrasé par un destin auquel il ne peut échapper', f: ['une situation qui fait rire', 'une description de paysage'], e: 'Dans la tragédie, le héros lutte en vain : la fatalité l\'emporte.' },
+    { q: 'Que fait le registre <strong>satirique</strong> ?', r: 'se moque des défauts de la société pour les dénoncer', f: ['exprime le chagrin', 'raconte des exploits'], e: 'La satire fait rire, mais pour critiquer : Voltaire, La Bruyère.' },
+    { q: 'Que fait le registre <strong>polémique</strong> ?', r: 'attaque une idée ou une personne avec vigueur', f: ['décrit calmement', 'émerveille le lecteur'], e: 'Un pamphlet, un discours violent contre l\'injustice sont polémiques.' },
+    { q: 'Entre quoi est-ce que le registre <strong>fantastique</strong> fait hésiter le lecteur ?', r: 'une explication naturelle et une explication surnaturelle', f: ['le rire et les larmes', 'deux coupables'], e: 'Dans <em>Le Horla</em> de Maupassant, le narrateur est-il fou, ou un être invisible le hante-t-il ?' },
+    { q: 'Que cherche à montrer le <strong>naturalisme</strong> de Zola ?', r: 'la réalité, même dure, comme une étude scientifique', f: ['un monde de fées', 'des héros parfaits'], e: '<em>Germinal</em> décrit la vie des mineurs avec une grande précision.' },
+    { q: 'Que fait une <strong>personnification</strong> ?', r: 'prête des traits humains à une chose ou un animal', f: ['exagère beaucoup', 'oppose deux mots contraires'], e: '« La rivière chante » : la rivière agit comme une personne.' },
+    { q: 'Que fait une <strong>hyperbole</strong> ?', r: 'exagère pour frapper l\'esprit', f: ['atténue la réalité', 'répète le début des vers'], e: '« Je meurs de faim », « mille fois merci ».' },
+    { q: 'Qu\'est-ce qu\'un <strong>oxymore</strong> réunit ?', r: 'deux mots de sens contraires', f: ['deux mots qui riment', 'deux phrases identiques'], e: '« Cette obscure clarté » (Corneille) : obscur et clair sont contraires.' },
     { q: 'Que désigne une <strong>anaphore</strong> ?', r: 'la répétition d\'un mot en début de vers ou de phrase', f: ['une question sans réponse', 'un mot de comparaison'], e: '« Rome, l\'unique objet… / Rome, à qui… / Rome… » (Corneille).' },
-    { q: 'Un <strong>sonnet</strong> est un poème de…', r: 'quatorze vers : deux quatrains et deux tercets', f: ['douze vers', 'quatre strophes de quatre vers'], e: '<em>Le Dormeur du val</em> de Rimbaud est un sonnet.' },
-    { q: 'Dans un texte <strong>argumentatif</strong>, la <strong>thèse</strong> est…', r: 'l\'idée que l\'auteur défend', f: ['un exemple', 'le titre'], e: 'Les <strong>arguments</strong> soutiennent la thèse ; les <strong>exemples</strong> illustrent les arguments.' },
-    { q: 'Un <strong>argument</strong> se distingue d\'un <strong>exemple</strong> parce qu\'il…', r: 'donne une raison, alors que l\'exemple illustre', f: ['est toujours plus court', 'se trouve à la fin'], e: '« Lire enrichit le vocabulaire » (argument) ; « en lisant Jules Verne, j\'ai appris le mot <em>scaphandre</em> » (exemple).' },
+    { q: 'Combien de vers compte un <strong>sonnet</strong>, et comment est-ce qu\'ils sont groupés ?', r: 'quatorze vers : deux quatrains et deux tercets', f: ['douze vers', 'quatre strophes de quatre vers'], e: '<em>Le Dormeur du val</em> de Rimbaud est un sonnet.' },
+    { q: 'Dans un texte <strong>argumentatif</strong>, qu\'est-ce que la <strong>thèse</strong> ?', r: 'l\'idée que l\'auteur défend', f: ['un exemple', 'le titre'], e: 'Les <strong>arguments</strong> soutiennent la thèse ; les <strong>exemples</strong> illustrent les arguments.' },
+    { q: 'Qu\'est-ce qui distingue un <strong>argument</strong> d\'un <strong>exemple</strong> ?', r: 'donne une raison, alors que l\'exemple illustre', f: ['est toujours plus court', 'se trouve à la fin'], e: '« Lire enrichit le vocabulaire » (argument) ; « en lisant Jules Verne, j\'ai appris le mot <em>scaphandre</em> » (exemple).' },
   ],
 };
 const NOTION_QUIZ = { 'ce-lire': 'Cours CE : lire', 'cm-lire': 'Cours CM : lire', '65-lire': 'Cours 6e – 5e : lire', '43-lire': 'Cours 4e – 3e : lire' };
@@ -6570,7 +6570,7 @@ const SAVANTS = [
       { q: 'Lequel de ces contes est de Charles Perrault ?', r: '*Le Petit Chaperon rouge*', f: ['*Le Corbeau et le Renard*', '*L\'Avare*'], e: 'Il a aussi écrit *Cendrillon*, *Le Chat botté*, *Le Petit Poucet*.' },
       { q: 'Pour quel roi Charles Perrault a-t-il travaillé, auprès du ministre Colbert ?', r: 'Louis XIV', f: ['François Ier', 'Napoléon'], e: 'Il a suivi les grands travaux du roi, et la construction de Versailles.' },
       { q: 'D\'où viennent les histoires des contes de Perrault ?', r: 'des contes racontés aux enfants au coin du feu', f: ['des journaux', 'des livres de science'], e: 'Perrault a mis par écrit des histoires que l\'on se racontait de vive voix.' },
-      { q: 'Dans les contes de Perrault, la magie et les fées appartiennent au registre…', r: 'merveilleux', f: ['comique', 'policier'], e: 'Le merveilleux : personne ne s\'étonne de la magie dans l\'histoire.' },
+      { q: 'Dans les contes de Perrault, à quel registre appartiennent la magie et les fées ?', r: 'merveilleux', f: ['comique', 'policier'], e: 'Le merveilleux : personne ne s\'étonne de la magie dans l\'histoire.' },
     ],
     cours: [4],
   },
@@ -6704,7 +6704,7 @@ const SAVANTS = [
     questions: [
       { q: 'Quel genre de récits courts Maupassant a-t-il surtout écrit ?', r: 'des nouvelles', f: ['des fables', 'des épopées'], e: 'Il a écrit plus de trois cents <strong>nouvelles</strong>.' },
       { q: 'Quel grand écrivain a été le maître de Maupassant ?', r: 'Gustave Flaubert', f: ['Victor Hugo', 'Molière'], e: 'Flaubert corrigeait ses textes et lui apprenait la précision.' },
-      { q: '*Le Horla* est une nouvelle…', r: 'fantastique', f: ['comique', 'policière'], e: 'Le narrateur sent près de lui un être invisible : on hésite entre la folie et le surnaturel.' },
+      { q: 'À quel registre appartient la nouvelle <em>Le Horla</em> ?', r: 'fantastique', f: ['comique', 'policière'], e: 'Le narrateur sent près de lui un être invisible : on hésite entre la folie et le surnaturel.' },
       { q: 'Dans quelle région Maupassant a-t-il grandi ?', r: 'en Normandie', f: ['en Provence', 'en Bourgogne'], e: 'À Étretat, au bord de la mer : la Normandie est le décor de beaucoup de ses histoires.' },
       { q: 'Quel était le métier de Maupassant avant d\'être écrivain ?', r: 'employé de bureau dans des ministères', f: ['marin', 'médecin'], e: 'Comme monsieur Loisel, le mari de *La Parure* !' },
     ],
