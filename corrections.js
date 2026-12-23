@@ -150,6 +150,7 @@
       if ('docOu' in m) x.docOu = m.docOu;
       if ('legOu' in m) x.legOu = m.legOu;
       if ('docs' in m) { if (m.docs && m.docs.length) x.docs = m.docs.map((d) => d.slice()); else delete x.docs; }
+      if ('lieu' in m) { if (Array.isArray(m.lieu)) x.lieu = m.lieu.slice(); else delete x.lieu; }   /* v19 : la carte choisie dans l'atelier (liste vide = pas de carte) */
       placeImage(x);
     } else if (f === 'tuple') {
       if ('q' in m) x[0] = m.q; if ('r' in m) x[1] = m.r; if ('f' in m) x[2] = m.f.slice(); if ('e' in m) x[3] = m.e;
@@ -543,8 +544,20 @@
   brancheCorrection();   /* v4 : toujours, pour montrer les liens Commons avec la correction (les images ajoutées se lisent au moment de la réponse) */
   brancheDiapoQuiz();
   fetch('images-quiz.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : [])).then((L) => { if (Array.isArray(L)) IMAGES_VUES = L; }).catch(() => {});
+  /* v20 (23 déc. 2026) : LES ANCIENNES CLÉS. Quand le texte d'une question change (« … c'est… » devenu « Comment nommer… ? »),
+     sa clé change aussi. anciennes-cles.json, à côté de l'application, dit vers quelle question chaque ancienne clé mène :
+     un changement fait dans l'atelier sur l'ancienne version de la question reste donc appliqué à la nouvelle. */
+  const versNouvelles = (C) => fetch('anciennes-cles.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((A) => {
+    if (!C || !C.modifs || !A || !Object.keys(A).length) return C;
+    const fin = (k) => { let n = 0; while (A[k] && n < 20) { k = A[k]; n += 1; } return k; };
+    const M = {};
+    Object.keys(C.modifs).forEach((k) => { const k2 = fin(k); M[k2] = k2 === k ? { ...(M[k2] || {}), ...C.modifs[k] } : { ...C.modifs[k], ...(M[k2] || {}) }; });
+    C.modifs = M; return C;
+  });
+  window.MNEMO_ANCIENNES_CLES = versNouvelles;
   fetch('corrections.json', { cache: 'no-store' })
     .then((r) => (r.ok ? r.json() : null))
+    .then((C) => versNouvelles(C))
     .then((C) => { if (C) { const n = applique(C); if (n) console.info(`MNEMEDUCATION : ${n} correction(s) de l'atelier appliquée(s).`); } return C; })
     .catch(() => null)
     .then((C) => appliquePhrases(C));

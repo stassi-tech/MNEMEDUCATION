@@ -134,7 +134,7 @@
 <iframe id="coulisse" title="Application ouverte en coulisse" aria-hidden="true"></iframe>
 <script>
 'use strict';
-const VERSION_ATELIER = 'v13';
+const VERSION_ATELIER = 'v14';
 const APPS = [
   { id: 'gram', nom: 'MNEMOGRAM' }, { id: 'ortho', nom: 'MNEMORTHO' }, { id: 'textes', nom: 'MNEMOTEXTES' },
   { id: 'maths', nom: 'MNEMOMATHS' }, { id: 'sciences', nom: 'MNEMOSCIENCES' }, { id: 'histogeo', nom: 'MNEMOHISTOGEO' },
@@ -155,6 +155,8 @@ $('refs').addEventListener('change', () => { try { localStorage.setItem('mnemo-r
    l'application quand la case « Montrer les numéros dans les applis » est cochée. Une question qui n'a pas encore de numéro
    (ajoutée depuis) garde son ancienne réf. */
 let NUMEROS = { lettre: '', n: {} };
+/* v14 (23 déc. 2026, Stéphane : « dans l'atelier, je n'ai pas tous les éléments donnés par l'application ») : les phrases-réponses (phrases.json) */
+let PHRASES = {};
 const refDe = (cle) => { const k = NUMEROS.n[cle]; return k ? `${NUMEROS.lettre}${k}` : String(cle || '').replace(/^q/, ''); };
 /* v10 : comparer des textes sans les accents, la ponctuation ni les majuscules */
 const plat = (t) => net(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/g, 'oe').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -234,6 +236,16 @@ async function chargeCorrections() {
   let c = null;
   if (racine) { try { const f = await lisFichier(await dossierApp(), 'corrections.json'); if (f) c = JSON.parse(await f.text()); } catch (e) { console.warn(e); } }
   if (!c) { try { const r = await fetch(`../${app.id}/corrections.json`, { cache: 'no-store' }); if (r.ok) c = await r.json(); } catch (e) {} }
+  /* v14 (23 déc. 2026) : les changements faits sur une ancienne version d'une question (son texte, donc sa clé, a changé
+     depuis) sont rattachés à la nouvelle question, grâce à anciennes-cles.json */
+  if (c && c.modifs) {
+    let A = {};
+    try { const r = await fetch(`../${app.id}/anciennes-cles.json`, { cache: 'no-cache' }); if (r.ok) A = await r.json(); } catch (e) {}
+    const fin = (k) => { let n = 0; while (A[k] && n < 20) { k = A[k]; n += 1; } return k; };
+    const M = {};
+    Object.keys(c.modifs).forEach((k) => { const k2 = fin(k); M[k2] = k2 === k ? { ...(M[k2] || {}), ...c.modifs[k] } : { ...c.modifs[k], ...(M[k2] || {}) }; });
+    c.modifs = M;
+  }
   corr = { ...videCorrections(), ...(c || {}) };
   if (!racine) bandeau('Pour enregistrer tes changements, choisis d\'abord ton dossier <b>MNEMEDUCATION</b> (bouton en haut à droite). On ne le fait qu\'une fois.');
   if (inv) dessineListe();
@@ -253,6 +265,8 @@ let VUES = [], vuesParCle = new Map(), vuesLibres = [], DESSINS = {};
 async function chargeVues() {
   NUMEROS = { lettre: '', n: {} };
   try { const r = await fetch(`../${app.id}/numeros.json`, { cache: 'no-cache' }); if (r.ok) NUMEROS = await r.json(); } catch (e) {}
+  PHRASES = {};
+  try { const r = await fetch(`../${app.id}/phrases.json`, { cache: 'no-cache' }); if (r.ok) PHRASES = await r.json(); } catch (e) {}
   VUES = []; vuesParCle = new Map(); vuesLibres = [];
   try { const r = await fetch(`vues/${app.id}.json`, { cache: 'no-cache' }); if (r.ok) VUES = await r.json(); } catch (e) {}
   DESSINS = {};
@@ -391,7 +405,10 @@ function dessineEditeur() {
     h += `<label class="champ">Énoncé <small>(la question telle qu'elle s'écrit au tableau)</small></label>${outils('e-q')}<textarea id="e-q" class="${ch('q')}">${esc(v.q)}</textarea>
       <label class="champ">Bonne réponse</label><input class="texte${ch('r')}" id="e-r" value="${esc(v.r)}" />
       <label class="champ">Mauvaises réponses <small>${nombre ? '(une par ligne ; vide = l\'élève écrit le nombre au clavier)' : '(une par ligne)'}</small></label><textarea id="e-f" class="${ch('f')}" rows="3">${esc((v.f || []).join('\n'))}</textarea>
-      <label class="champ">Explication <small>(elle s'écrit au tableau après la réponse)</small></label>${outils('e-e')}<textarea id="e-e" class="${ch('e')}" rows="4">${esc(v.e)}</textarea>`;
+      ${corrigeeEnDeux(v) ? `<label class="champ">Phrase-réponse <small>(la première phrase de la correction, avec la réponse en gras : elle s'écrit en jaune)</small></label>${outils('e-p')}<textarea id="e-p" class="${'p' in (corr.modifs[choisie.q?.cle] || {}) ? 'change' : ''}" rows="2">${esc(phraseDe(v).p)}</textarea>
+      <label class="champ">Explication <small>(elle suit la phrase-réponse, dans le même paragraphe ; c'est exactement ce que l'élève lit au tableau)</small></label>${outils('e-x')}<textarea id="e-x" class="${'x' in (corr.modifs[choisie.q?.cle] || {}) ? 'change' : ''}" rows="4">${esc(phraseDe(v).x)}</textarea>`
+      : `<label class="champ">Explication <small>(elle s'écrit au tableau après la réponse)</small></label>${outils('e-e')}<textarea id="e-e" class="${ch('e')}" rows="4">${esc(v.e)}</textarea>`}
+      ${blocCarte(v)}`;
   }
   if (imagesPossibles) {
     const doc = f === 'texte' ? (v.img ? [v.img, v.leg] : null) : v.doc;
@@ -439,6 +456,8 @@ function dessineEditeur() {
   if ($('apercu-img')) montreImage($('apercu-img'), f === 'texte' ? v.img : v.doc[0]);
   const relie = (id, cle, conv) => { const el = $(id); if (el) el.addEventListener('input', () => change(cle, conv ? conv(el.value) : el.value)); };
   relie('e-q', 'q'); relie('e-e', 'e');
+  ['e-p', 'e-x'].forEach((id) => $(id)?.addEventListener('input', () => changePhrase($('e-p').value, $('e-x').value)));
+  brancheCarte(v);
   relie('e-r', 'r', (t) => (nombre && t.trim() !== '' && !Number.isNaN(Number(t.replace(',', '.'))) ? Number(t.replace(',', '.')) : t));
   relie('e-f', 'f', (t) => t.split('\n').map((s) => s.trim()).filter(Boolean));
   if ($('e-leg')) $('e-leg').addEventListener('input', () => { const val = valeurs(); const l = document.querySelector('#apercu .leg'); if (l) l.textContent = $('e-leg').value; if (f === 'texte') change('leg', $('e-leg').value); else change('doc', [val.doc[0], $('e-leg').value]); });
@@ -528,6 +547,86 @@ function entoure(id, balise) {
   if (a === b) { alert('Sélectionne d\'abord les mots à mettre en forme.'); return; }
   t.value = `${t.value.slice(0, a)}<${balise}>${t.value.slice(a, b)}</${balise}>${t.value.slice(b)}`;
   t.dispatchEvent(new Event('input'));
+}
+/* v14 (23 déc. 2026, Stéphane) : CE QUE L'ÉLÈVE LIT VRAIMENT APRÈS LA RÉPONSE.
+   L'application écrit d'abord la phrase-réponse (phrases.json), puis l'explication. Jusqu'ici, l'atelier ne montrait que
+   l'ancienne explication du programme, souvent remplacée : on corrigeait un texte que l'élève ne voyait pas.
+   Maintenant les deux champs montrent le texte exact du tableau ; les changer enregistre le tout comme explication de la
+   question (l'application la prend alors telle quelle, à la place de phrases.json). */
+function phraseDe(v) {
+  const m = (choisie && choisie.type === 'q' && corr.modifs[choisie.q.cle]) || {};
+  const ph = (choisie && choisie.type === 'q' && PHRASES[choisie.q.cle]) || null;
+  const p = 'p' in m ? m.p : (ph && ph.p) || '';
+  let x;
+  if ('x' in m) x = m.x;
+  else if ('e' in m) x = String(m.e).replace(/<span class="mnemo-phrase">[\s\S]*?<\/span>\s*/, '');
+  else x = [ph && ph.e !== '-' ? (choisie.q.orig.e || '') : '', (ph && ph.x) || ''].filter(Boolean).join(' ');
+  return { p, x };
+}
+function corrigeeEnDeux(v) {
+  if (!choisie || choisie.type !== 'q') return false;
+  const m = corr.modifs[choisie.q.cle] || {};
+  if ('p' in m) return true;
+  if ('e' in m) return false;            /* une explication déjà réécrite ici, en un seul bloc : on la garde telle quelle */
+  return !!(PHRASES[choisie.q.cle] && PHRASES[choisie.q.cle].p);
+}
+function changePhrase(p, x) {
+  const q = choisie.q, m = corr.modifs[q.cle] || {};
+  m.p = p; m.x = x;
+  m.e = `<span class="mnemo-phrase">${p}</span>${x.trim() ? ` ${x.trim()}` : ''}`;
+  corr.modifs[q.cle] = m;
+  $('e-p')?.classList.add('change'); $('e-x')?.classList.add('change');
+  enregistre(); dessineListeBientot();
+}
+/* v14 : LA CARTE. L'application de MNEMOHISTOGEO dessine souvent une carte des lieux cités dans la question et la correction.
+   On la voit ici, et on peut choisir : la laisser faire, n'en mettre aucune, ou désigner soi-même les lieux à montrer. */
+function fenetreApp() { return $('coulisse').contentWindow; }
+function carteDe(v, lieux) {
+  const fw = fenetreApp();
+  if (!fw || typeof fw.figLieux !== 'function') return '';
+  try {
+    if (Array.isArray(lieux)) return lieux.length ? fw.figLieux(lieux) : '';
+    if (typeof fw.carteAuto !== 'function') return '';
+    const { p, x } = corrigeeEnDeux(v) ? phraseDe(v) : { p: '', x: v.e || '' };
+    return fw.carteAuto({ enonce: v.q, bonne: v.r, rep: v.r, explication: `${p} ${x}` }) || '';
+  } catch (e) { return ''; }
+}
+function blocCarte(v) {
+  const fw = fenetreApp();
+  if (!app || app.id !== 'histogeo' || !fw || typeof fw.figLieux !== 'function' || choisie.type !== 'q') return '';
+  const lieu = v.lieu, mode = Array.isArray(lieu) ? (lieu.length ? 'choix' : 'aucune') : 'auto';
+  const svg = carteDe(v, lieu);
+  const noms = (fw.MNEMO_LIEUX ? fw.MNEMO_LIEUX() : []).filter((k) => /\|(lieu|ville|pays|region|zone|fleuve|mer|montagne|continent|ocean):/.test(k));
+  const joli = (k) => { const [c, r] = k.split('|'); return `${r.replace(/^[a-z]+:/, '')} (carte ${({ antique: 'Antiquité', france: 'France', europe: 'Europe', monde: 'monde' })[c] || c})`; };
+  return `<div class="carte-atelier" style="margin-top:14px;border-top:1px dashed #cdbfa9;padding-top:10px">
+    <label class="champ" style="margin-top:0">Carte <small>(elle s'affiche avec la correction)</small>${'lieu' in (corr.modifs[choisie.q.cle] || {}) ? ' <span class="badge b-mod">changée</span>' : ''}</label>
+    <div class="rangee" style="gap:16px;align-items:center">
+      <label style="display:flex;gap:6px;align-items:center"><input type="radio" name="carte-mode" value="auto" ${mode === 'auto' ? 'checked' : ''}/> automatique</label>
+      <label style="display:flex;gap:6px;align-items:center"><input type="radio" name="carte-mode" value="aucune" ${mode === 'aucune' ? 'checked' : ''}/> pas de carte</label>
+      <label style="display:flex;gap:6px;align-items:center"><input type="radio" name="carte-mode" value="choix" ${mode === 'choix' ? 'checked' : ''}/> je choisis les lieux</label></div>
+    <div id="carte-choix" style="${mode === 'choix' ? '' : 'display:none'};margin-top:8px">
+      <div id="carte-lieux" class="rangee" style="gap:6px;flex-wrap:wrap">${(Array.isArray(lieu) ? lieu : []).map((k, i) => `<span class="badge" style="font-size:.85rem;padding:4px 8px">${esc(joli(k))} <a href="#" data-i="${i}" class="retire-lieu" style="color:#a33;text-decoration:none">✕</a></span>`).join('')}</div>
+      <div class="rangee" style="margin-top:6px"><input class="texte" id="carte-ajout" list="carte-noms" placeholder="Tape un lieu : Mésopotamie, Rome, la Seine…" style="flex:1;min-width:220px" /><button type="button" id="b-carte-ajout">＋ Ajouter ce lieu</button></div>
+      <datalist id="carte-noms">${noms.map((k) => `<option value="${esc(joli(k))}" data-id="${esc(k)}"></option>`).join('')}</datalist>
+      <p style="font-size:.78rem;color:#6f675d;margin:4px 0 0">Les lieux d'une même carte s'affichent ensemble (une seule carte : Antiquité, France, Europe ou monde). Un lieu qui manque ? Dis-le à Claude.</p></div>
+    <div class="apercu" style="margin-top:8px">${svg ? `<div style="max-width:420px;margin:auto">${svg}</div>` : '<div class="leg" style="opacity:.75">Pas de carte pour cette question.</div>'}</div></div>`;
+}
+function brancheCarte(v) {
+  const fw = fenetreApp(); if (!fw || !fw.MNEMO_LIEUX) return;
+  const parNom = new Map(fw.MNEMO_LIEUX().map((k) => { const [c, r] = k.split('|'); return [`${r.replace(/^[a-z]+:/, '')} (carte ${({ antique: 'Antiquité', france: 'France', europe: 'Europe', monde: 'monde' })[c] || c})`, k]; }));
+  const lieux = () => (Array.isArray(valeurs().lieu) ? valeurs().lieu.slice() : []);
+  const pose = (val) => { if (val === null) { const m = corr.modifs[choisie.q.cle] || {}; delete m.lieu; if (Object.keys(m).length) corr.modifs[choisie.q.cle] = m; else delete corr.modifs[choisie.q.cle]; enregistre(); dessineListeBientot(); } else change('lieu', val); dessineEditeur(); };
+  document.querySelectorAll('input[name="carte-mode"]').forEach((r) => r.addEventListener('change', () => {
+    if (r.value === 'auto') pose(choisie.q.orig.lieu === undefined ? null : choisie.q.orig.lieu);
+    else if (r.value === 'aucune') pose([]);
+    else { $('carte-choix').style.display = ''; }
+  }));
+  $('b-carte-ajout')?.addEventListener('click', () => {
+    const t = $('carte-ajout').value.trim(); const id = parNom.get(t) || [...parNom.entries()].find(([n]) => n.toLowerCase().startsWith(t.toLowerCase()))?.[1];
+    if (!id) { etat('Je ne connais pas ce lieu sur les cartes de l\'application. Choisis-le dans la liste proposée.', true); return; }
+    const L = lieux(); if (!L.includes(id)) L.push(id); pose(L);
+  });
+  document.querySelectorAll('.retire-lieu').forEach((a) => a.addEventListener('click', (ev) => { ev.preventDefault(); const L = lieux(); L.splice(+a.dataset.i, 1); pose(L.length ? L : null); }));
 }
 function change(cle, val) {
   if (choisie.type === 'a') { if (val === null) delete choisie.a[cle]; else choisie.a[cle] = val; enregistre(); dessineListeBientot(); return; }
