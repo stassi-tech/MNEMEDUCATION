@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v14",
- "maj": "2026-12-23T09:57:49.220Z",
+ "maj": "2026-12-23T12:28:57.003Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -609,7 +609,10 @@
     "Léon Cogniet, Portrait de Jean-François Champollion, 1831"
    ],
    "docOu": "c",
-   "q": "Quel savant a déchiffré les hiéroglyphes ?"
+   "q": "Quel savant a déchiffré les hiéroglyphes ?",
+   "p": "C'est <strong>Jean-François Champollion</strong> qui a déchiffré les hiéroglyphes.",
+   "x": "Il y est arrivé en 1822, grâce à la pierre de Rosette. On a pu enfin lire les textes de l'Égypte ancienne.",
+   "e": "<span class=\"mnemo-phrase\">C'est <strong>Jean-François Champollion</strong> qui a déchiffré les hiéroglyphes.</span> Il y est arrivé en 1822, grâce à la pierre de Rosette. On a pu enfin lire les textes de l'Égypte ancienne."
   },
   "q16twdik": {
    "doc": [
@@ -2247,7 +2250,10 @@
    "doc": [
     "Hans Holbein the Younger - The Ambassadors.jpg",
     "Hans Holbein le Jeune, Les Ambassadeurs, 1533"
-   ]
+   ],
+   "p": "Quand on regarde le tableau de côté, on voit apparaître <strong>un crâne</strong>.",
+   "x": "Cette forme étrange, qu'on appelle une anamorphose, rappelle que la vie est courte. Même les puissants mourront.",
+   "e": "<span class=\"mnemo-phrase\">Quand on regarde le tableau de côté, on voit apparaître <strong>un crâne</strong>.</span> Cette forme étrange, qu'on appelle une anamorphose, rappelle que la vie est courte. Même les puissants mourront."
   },
   "qd8f8du": {
    "q": "\"Les Époux Arnolfini\" : que reflète le petit miroir rond au fond du tableau ?",

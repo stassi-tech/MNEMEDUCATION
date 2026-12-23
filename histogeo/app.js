@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v66';
+const APP_VERSION = 'v67';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -1790,7 +1790,7 @@ const H65_ORIENT = [
   { q: 'Que montre ce panneau de mosaïque de coquillages et de lapis-lazuli, l\'« Étendard d\'Ur » ?', r: 'l\'armée d\'un roi de la cité d\'Ur', f: ['des pharaons égyptiens', 'des chevaliers'], e: 'L\'<strong>Étendard d\'Ur</strong> (vers 2500 av. J.-C.) montre le roi, ses chars et ses soldats, et des prisonniers.', doc: ['Standard of Ur - War.jpg', 'L\'Étendard d\'Ur, face de la guerre (British Museum)'] },
   { q: 'Comment nommer le roi d\'Égypte ?', r: 'le pharaon', f: ['l\'empereur', 'le consul'], e: 'Le <strong>pharaon</strong> est roi et dieu vivant : il fait régner l\'ordre et assure la crue du Nil.', lieu: ['antique|fleuve:le Nil'] },
   { q: 'Quel fleuve fait vivre l\'Égypte ?', r: 'le Nil', f: ['le Tigre', 'le Tibre'], e: 'Chaque année, la crue du <strong>Nil</strong> dépose un limon fertile : « L\'Égypte est un don du Nil », écrit Hérodote.', carte: 'antique|fleuve:le Nil' },
-  { q: 'Que sont les <strong>hiéroglyphes</strong> ?', r: 'l\'écriture de l\'Égypte ancienne', f: ['des temples grecs', 'des tablettes d\'argile'], e: 'Les <strong>hiéroglyphes</strong> (« gravures sacrées ») mêlent des signes-images et des signes-sons. Champollion les a déchiffrés en 1822.', lieu: ['antique|fleuve:le Nil'] },
+  { q: 'Que sont les <strong>hiéroglyphes</strong> ?', r: 'l\'écriture de l\'Égypte ancienne', f: ['des temples grecs', 'des tablettes d\'argile'], e: 'Le mot hiéroglyphe veut dire « gravure sacrée ». Certains signes notent un son : la chouette se lit « m ». D\'autres représentent une idée : l\'ânkh veut dire « la vie ».', lieu: ['antique|fleuve:le Nil'] },
   { q: 'Ce scribe accroupi tient un papyrus. Quel est le rôle du <strong>scribe</strong> ?', r: 'il sait lire et écrire, et travaille pour le pharaon', f: ['il cultive les champs', 'il combat dans l\'armée'], e: 'Le <strong>scribe</strong> tient les comptes, recense les récoltes, calcule les impôts : il est indispensable au pouvoir.', doc: ['Le Scribe accroupi - Musée du Louvre Antiquités égyptiennes E 3023.jpg', 'Le Scribe accroupi (musée du Louvre)'] },
   { q: 'Quel pharaon a fait construire le grand temple d\'Abou Simbel ?', r: 'Ramsès II', f: ['Toutankhamon', 'Alexandre le Grand'], e: '<strong>Ramsès II</strong> (XIIIe siècle av. J.-C.) a fait tailler dans la falaise ce temple orné de quatre statues colossales de lui-même.', doc: ['Templo de Ramsés II, Abu Simbel, Egipto, 2022-04-02, DD 26-28 HDR.jpg', 'Le grand temple d\'Abou Simbel aujourd\'hui'], n: 1 },
   { q: 'Les Hébreux sont parmi les premiers à croire en un dieu unique. Comment nommer cette croyance ?', r: 'le monothéisme', f: ['le polythéisme', 'la démocratie'], e: 'Le <strong>monothéisme</strong> est la croyance en un seul dieu (Yahvé). Le judaïsme est le premier monothéisme.' },
