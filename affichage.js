@@ -853,6 +853,11 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
     + '#nat-sentence .mnemo-cote > .hg-lieu-correction svg{width:100% !important;height:auto !important;max-height:24vh !important}'
     + '#nat-sentence .mnemo-cote:has(> .hg-lieu-correction) > :not(.hg-lieu-correction){grid-column:1 / -1 !important;max-width:100% !important;margin:6px auto 0 !important}'
     + '#nat-sentence .mnemo-cote:has(> .hg-lieu-correction) > :not(.hg-lieu-correction) img{max-height:23vh !important;max-width:100% !important;width:auto}}'
+    /* v42 (23 déc. 2026, Stéphane : « si le texte est plus grand, remonter la carte jusqu'en haut, décaler vers la gauche la
+       question ») : quand la page déborde encore, la carte occupe toute la hauteur à droite, à côté de la question ET du texte */
+    + '@media (min-width:560px) and (max-width:899px){#nat-sentence.mm-carte-haute > .mm-enonce{grid-column:1 !important;grid-row:1}'
+    + '#nat-sentence.mm-carte-haute .mnemo-cote > .hg-lieu-correction{grid-row:1 / span 2 !important}'
+    + '#nat-sentence.mm-carte-haute .mnemo-cote > .hg-lieu-correction svg{max-height:34vh !important}#nat-sentence.mm-carte-haute .mm-enonce:has(> .mm-cours){font-size:1.25rem !important}}'
     /* v40 : une question courte, sur une seule ligne, est centrée ; plus longue, elle reste justifiée avec un alinéa (voir plus bas) */
     + '.mm-enonce.mm-une-ligne{text-align:center !important;text-indent:0 !important}'
     /* v39 (23 déc. 2026, Stéphane, sur tablette : la question avec une image « chevauche Question de culture ») : quand la
@@ -878,6 +883,40 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
     + '.answer-card .character-stage svg,.answer-card .character-stage .character{height:min(170px,19vh) !important;width:auto}'
     + '.sentence-card{min-height:46vh !important}.answer-card .nature-button{padding-top:9px;padding-bottom:9px;min-height:0}.answer-card .nature-buttons{gap:7px}.answer-card .verdict-row{margin-top:8px}.answer-card .character-stage .bubble{font-size:.9rem}.answer-card:has(> .character-stage){padding-top:14px;padding-bottom:12px}.answer-card h2{margin-bottom:10px}}';
   document.head.appendChild(st);
+  /* v41 (23 déc. 2026, Stéphane : « la taille de l'image centrale doit être déterminée par le fait que toute la page occupe
+     l'écran de la tablette ») : sur tablette et téléphone, une fois la correction affichée, la photo de la correction
+     grandit ou rétrécit pour que la page remplisse exactement l'écran (entre un minimum et la moitié de l'écran). */
+  (function () {
+    let enCours = false;
+    const ajuste = () => {
+      if (enCours) return; enCours = true;
+      try {
+        const z = document.getElementById('nat-sentence');
+        if (z && !z.querySelector('.mm-explic-tableau')) { z.classList.remove('mm-carte-haute'); delete z.dataset.pasHaute; delete z.dataset.tropAvant; }
+        if (!z || window.innerWidth >= 900 || !z.querySelector('.mm-explic-tableau')) return;
+        const imgs = [...z.querySelectorAll('figure.hg-doc img, .mm-figure:not(.hg-lieu-correction) img')].filter((i) => i.offsetParent && !i.closest('.hg-jaquette, .mj-bloc'));
+        if (!imgs.length || imgs.some((i) => !i.complete)) return;
+        const haut = Math.max(...imgs.map((i) => i.getBoundingClientRect().height));
+        if (!haut) return;
+        /* la hauteur réelle du contenu (la page n'est jamais plus courte que l'écran, il faut donc mesurer le bas du jeu) */
+        const fin = document.querySelector('#natures-panel') || document.querySelector('.main-content') || document.body;
+        const trop = Math.round(fin.getBoundingClientRect().bottom + window.scrollY + 14 - window.innerHeight);
+        const mini = Math.min(140, window.innerHeight * 0.16), maxi = window.innerHeight * (window.innerWidth >= 560 ? 0.5 : 0.4);
+        const h = Math.max(mini, Math.min(maxi, haut - trop - 4));
+        if (Math.abs(h - haut) > 3) imgs.forEach((i) => { i.style.setProperty('max-height', `${Math.round(h)}px`, 'important'); i.style.setProperty('max-width', '100%', 'important'); i.style.setProperty('width', 'auto', 'important'); });
+        /* v42 : la photo est déjà à sa taille minimale et la page déborde encore : la carte remonte à côté de la question */
+        if (h <= mini + 1 && trop > 0 && window.innerWidth >= 560 && z.querySelector('.mnemo-cote > .hg-lieu-correction') && !z.classList.contains('mm-carte-haute') && !z.dataset.pasHaute) {
+          z.dataset.tropAvant = String(trop - (haut - h)); z.classList.add('mm-carte-haute'); setTimeout(ajuste, 80);
+        } else if (z.classList.contains('mm-carte-haute') && h <= mini + 1 && (trop - (haut - h)) > Number(z.dataset.tropAvant || 1e9)) {
+          z.classList.remove('mm-carte-haute'); z.dataset.pasHaute = '1';   /* ça n'aidait pas : on revient à la disposition normale */
+        }
+      } catch (e) {} finally { enCours = false; }
+    };
+    let t = null; const bientot = () => { clearTimeout(t); t = setTimeout(ajuste, 120); };
+    try { new MutationObserver(bientot).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+    document.addEventListener('load', (e) => { if (e.target && e.target.tagName === 'IMG') bientot(); }, true);
+    window.addEventListener('resize', () => { document.querySelectorAll('#nat-sentence img').forEach((i) => { i.style.removeProperty('max-height'); }); bientot(); });
+  })();
   /* v40 : une question d'une seule ligne est centrée (classe mm-une-ligne), sinon justifiée */
   (function () {
     const mesure = () => {
