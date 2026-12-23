@@ -843,6 +843,18 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
     + '.sentence-card .mm-enonce > .mm-cours{position:static !important;float:left !important;width:100% !important}'
     + '.sentence-card:not(:has(.mm-explic-tableau)):not(:has(.tx-explic)) .mm-enonce:has(> .mm-cours){font-size:1.3rem;line-height:1.4;margin-top:4px}'
     + '#nat-sentence:has(.mm-explic-tableau) .mm-enonce:has(> .mm-cours){font-size:1.2rem}}'
+    /* v40 (23 déc. 2026, Stéphane, sur tablette) : quand la correction a une carte ET une image, le texte de la correction passe
+       dans la colonne de gauche et la carte en face, à droite ; l'image, seule en dessous, peut alors être bien plus grande. */
+    + '@media (min-width:560px) and (max-width:899px){#nat-sentence:has(.mm-explic-tableau):has(.mnemo-cote > .hg-lieu-correction){display:grid !important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:16px;align-items:center;align-content:start}'
+    + '#nat-sentence:has(.mm-explic-tableau):has(.mnemo-cote > .hg-lieu-correction) > *{grid-column:1 / -1}'
+    + '#nat-sentence:has(.mnemo-cote > .hg-lieu-correction) > .mm-explic-tableau{grid-column:1;grid-row:2}'
+    + '#nat-sentence:has(.mm-explic-tableau) .mnemo-cote:has(> .hg-lieu-correction){display:contents !important}'
+    + '#nat-sentence .mnemo-cote > .hg-lieu-correction{grid-column:2 !important;grid-row:2;align-self:center;max-width:100% !important;margin:8px 0 0 !important}'
+    + '#nat-sentence .mnemo-cote > .hg-lieu-correction svg{width:100% !important;height:auto !important;max-height:24vh !important}'
+    + '#nat-sentence .mnemo-cote:has(> .hg-lieu-correction) > :not(.hg-lieu-correction){grid-column:1 / -1 !important;max-width:100% !important;margin:6px auto 0 !important}'
+    + '#nat-sentence .mnemo-cote:has(> .hg-lieu-correction) > :not(.hg-lieu-correction) img{max-height:23vh !important;max-width:100% !important;width:auto}}'
+    /* v40 : une question courte, sur une seule ligne, est centrée ; plus longue, elle reste justifiée avec un alinéa (voir plus bas) */
+    + '.mm-enonce.mm-une-ligne{text-align:center !important;text-indent:0 !important}'
     /* v39 (23 déc. 2026, Stéphane, sur tablette : la question avec une image « chevauche Question de culture ») : quand la
        question est longue ou suivie d'une image, le bloc centré remontait sous l'étiquette accrochée en haut. Le tableau garde
        maintenant toujours la place de l'étiquette au-dessus, et une question qui a une image est écrite un peu moins gros. */
@@ -866,6 +878,22 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
     + '.answer-card .character-stage svg,.answer-card .character-stage .character{height:min(170px,19vh) !important;width:auto}'
     + '.sentence-card{min-height:46vh !important}.answer-card .nature-button{padding-top:9px;padding-bottom:9px;min-height:0}.answer-card .nature-buttons{gap:7px}.answer-card .verdict-row{margin-top:8px}.answer-card .character-stage .bubble{font-size:.9rem}.answer-card:has(> .character-stage){padding-top:14px;padding-bottom:12px}.answer-card h2{margin-bottom:10px}}';
   document.head.appendChild(st);
+  /* v40 : une question d'une seule ligne est centrée (classe mm-une-ligne), sinon justifiée */
+  (function () {
+    const mesure = () => {
+      document.querySelectorAll('.mm-enonce').forEach((e) => {
+        if (!e.querySelector(':scope > .mm-cours')) return;
+        e.classList.remove('mm-une-ligne');
+        const lh = parseFloat(getComputedStyle(e).lineHeight) || parseFloat(getComputedStyle(e).fontSize) * 1.45;
+        const r = document.createRange();
+        const lignes = new Set(); [...e.childNodes].forEach((n) => { if (n.nodeType === 1 && n.classList.contains('mm-cours')) return; try { r.selectNodeContents(n); } catch (x) { return; } [...r.getClientRects()].forEach((q) => { if (q.height > 2) lignes.add(Math.round(q.top / (lh * 0.6))); }); });
+        if (lignes.size <= 1) e.classList.add('mm-une-ligne');
+      });
+    };
+    let t = null; const plus_tard = () => { clearTimeout(t); t = setTimeout(mesure, 60); };
+    try { new MutationObserver(plus_tard).observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) {}
+    window.addEventListener('resize', plus_tard);
+  })();
 
   /* 4. la voix */
   const PC = ev('PRON_COMMUNE');
