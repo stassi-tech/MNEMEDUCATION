@@ -86,7 +86,7 @@
    v42 : sur les boutons de l'accueil, en petit : combien de fois l'exercice a été fait et la moyenne (avec un compte)
 */
 /* v44 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v64';
+const APP_VERSION = 'v65';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -1955,7 +1955,7 @@ const B_DOUBLES = [
   QX('Quelle est la bonne écriture ?<br>Une grosse …', 'carotte', ['carrotte', 'carote'], '<strong>carotte</strong> : un seul r, deux t.', 0, 'Une grosse carotte. Quelle est la bonne écriture ?'),
   QX('Quelle est la bonne écriture ?<br>Un … de bois.', 'chariot', ['charriot', 'charrio'], '<strong>chariot</strong> : un seul r… alors que <em>charrette</em> en a deux ! (Depuis 1990, on peut aussi écrire <em>charriot</em>.)', 1, 'Un chariot de bois. Quelle est la bonne écriture ?'),
   QX('Devant une consonne double (ll, tt, ss…), est-ce que le e prend un accent ?', 'ne prend pas d\'accent', ['prend un accent aigu', 'prend un accent grave'], 'On écrit <em>terre, belle, effort, dessin</em> : jamais d\'accent sur le e devant une consonne double.', 1),
-  QX('Pourquoi <strong>apporter</strong>, <strong>attendre</strong>, <strong>arriver</strong> ont-ils une consonne double ?', 'à cause du préfixe latin ad-', ['par hasard', 'parce que ce sont des verbes'], 'Le <strong>d</strong> du préfixe <em>ad-</em> s\'est transformé en la consonne suivante : <em>ad-porter → apporter</em>.', 1),
+  QX('Pourquoi est-ce que <strong>apporter</strong>, <strong>attendre</strong>, <strong>arriver</strong> ont une consonne double ?', 'à cause du préfixe latin ad-', ['par hasard', 'parce que ce sont des verbes'], 'Le <strong>d</strong> du préfixe <em>ad-</em> s\'est transformé en la consonne suivante : <em>ad-porter → apporter</em>.', 1),
   /* v5 : ajouts pour arriver à une trentaine de questions */
   DB("Le jardinier va … les fleurs.", "arroser", ["aroser", "arrosser"], "<strong>arroser</strong> : deux r (préfixe <em>ad-</em>), et un seul s qui se dit [z].", 0),
   DB("Peux-tu … la lumière ?", "allumer", ["alumer", "allummer"], "<strong>allumer</strong> : deux l, un seul m.", 0),
@@ -8371,7 +8371,7 @@ const SAVANTS = [
     "e": "Il a publié <strong>l'un des premiers dictionnaires</strong> où les mots français viennent en premier."
    },
    {
-    "q": "Pourquoi écrit-on un p dans « temps », alors qu'on ne l'entend pas ?",
+    "q": "Pourquoi est-ce qu'on écrit un p dans « temps », alors qu'on ne l'entend pas ?",
     "r": "parce que le mot vient du latin « tempus »",
     "f": [
      "parce que c'est plus joli",
@@ -8448,7 +8448,7 @@ const SAVANTS = [
     "e": "<em>Nocturne</em> (de la nuit) a gardé le <em>c</em> et le <em>t</em> du latin <em>noctem</em> : c'est la même <strong>famille</strong>."
    },
    {
-    "q": "Combien de temps Littré a-t-il travaillé à son dictionnaire ?",
+    "q": "Combien de temps est-ce que Littré a travaillé à son dictionnaire ?",
     "r": "près de trente ans",
     "f": [
      "un an",
@@ -8584,7 +8584,7 @@ const SAVANTS = [
     "e": "Ils se prononcent pareil : ce sont des <strong>homophones</strong>. L'orthographe permet de les distinguer à l'écrit."
    },
    {
-    "q": "Quelle graphie les rectifications de 1990 acceptent-elles ?",
+    "q": "Quelle graphie est-ce que les rectifications de 1990 acceptent ?",
     "r": "« ognon »",
     "f": [
      "« onion »",
@@ -8593,7 +8593,7 @@ const SAVANTS = [
     "e": "Depuis 1990, <strong>ognon</strong> est accepté à côté de <em>oignon</em>."
    },
    {
-    "q": "Pourquoi écrit-on un t à la fin de « vert » ?",
+    "q": "Pourquoi est-ce qu'on écrit un t à la fin de « vert » ?",
     "r": "on l'entend au féminin « verte »",
     "f": [
      "par hasard",
@@ -8986,7 +8986,7 @@ SAVANTS.push(...[
     "e": "C'est la <strong>levure</strong> qui fait gonfler la pâte."
    },
    {
-    "q": "Quand le boulanger commence-t-il à travailler ?",
+    "q": "Quand est-ce que le boulanger commence à travailler ?",
     "r": "très tôt, souvent la nuit",
     "f": [
      "à midi",
@@ -9939,7 +9939,7 @@ const BILANS = {
       { q: 'Que t\'apprend le bilan sur l\'orthographe des mots ?', r: 'qu\'elle n\'est pas faite au hasard : elle garde la trace de la famille et de l\'histoire des mots', f: ['qu\'elle est faite au hasard, et qu\'il faut donc tout apprendre par cœur sans réfléchir', 'qu\'elle change chaque année, et qu\'il faut donc réapprendre tous les mots chaque rentrée'], e: 'On peut souvent <strong>réfléchir</strong> pour bien écrire un mot.' },
       { q: 'Comment est-ce qu\'on trouve la lettre muette à la fin d\'un mot ?', r: 'en cherchant un mot de la même famille ou le féminin, où on l\'entend', f: ['en ajoutant toujours un e à la fin du mot, pour faire plus joli', 'en écrivant le mot très vite, sans s\'arrêter pour réfléchir'], e: '<em>Petit</em> donne <em>petite</em> au féminin : on entend le t.' },
       { q: 'À quoi sert de connaître la famille d\'un mot ?', r: 'à l\'écrire plus facilement, car les mots d\'une même famille se ressemblent', f: ['à savoir combien de lettres il a, en comptant celles de ses cousins', 'à rien du tout, car les mots d\'une même famille ne se ressemblent jamais'], e: '<em>dent</em>, <em>dentiste</em>, <em>dentifrice</em>.' },
-      { q: 'Que faut-il faire quand un son peut s\'écrire de plusieurs façons ?', r: 'regarder attentivement le mot et retenir son image', f: ['choisir toujours la façon d\'écrire la plus courte', 'écrire le son de toutes les façons à la fois'], e: '<em>vélo</em>, <em>jaune</em>, <em>bateau</em> : trois façons d\'écrire « o ».' },
+      { q: 'Qu\'est-ce qu\'il faut faire quand un son peut s\'écrire de plusieurs façons ?', r: 'regarder attentivement le mot et retenir son image', f: ['choisir toujours la façon d\'écrire la plus courte', 'écrire le son de toutes les façons à la fois'], e: '<em>vélo</em>, <em>jaune</em>, <em>bateau</em> : trois façons d\'écrire « o ».' },
       { q: 'Comment est-ce qu\'on choisit entre deux homophones, comme ver, verre et vert ?', r: 'grâce au sens de la phrase, qui dit de quel mot on parle', f: ['grâce à la longueur de la phrase, qui dit quel mot choisir', 'grâce au premier mot de la phrase, qui donne toujours la réponse'], e: 'C\'est le <strong>sens</strong> qui décide.' },
       { q: 'Pourquoi est-ce qu\'il est important de bien écrire ?', r: 'pour que celui qui nous lit comprenne sans se tromper, car une lettre peut changer le sens', f: ['pour faire plaisir à la maîtresse, même si cela ne change rien pour le lecteur', 'pour écrire plus vite, car les mots bien écrits sont toujours plus courts'], e: 'Une seule lettre peut changer le <strong>sens</strong>.' },
     ],

@@ -66,7 +66,7 @@
    v47 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v48 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v69';
+const APP_VERSION = 'v70';
 /* v66 (22 déc. 2026) : « Écris sous forme décimale : 10 puissance −4 » donnait 0 (le nombre était arrondi au millième) : on garde tous les chiffres après la virgule. */
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
@@ -3137,7 +3137,7 @@ const QUIZ = {
     { q: 'Comment s\'écrit le partage de 12 en 3 parts égales ?', r: '12 ÷ 3', f: ['12 − 3', '12 × 3'], e: 'Partager en parts égales, c\'est <strong>diviser</strong> : 12 ÷ 3 = 4.' },
     { q: 'Dans une fraction, qu\'est-ce que le nombre du bas indique ?', r: 'en combien de parts égales on partage', f: ['combien de parts on prend', 'la taille de chaque part'], e: 'Le nombre du bas dit <strong>en combien de parts égales</strong> on partage l\'unité ; le nombre du haut dit combien on en prend.' },
     { q: 'Comment s\'écrit un quart ?', r: '1/4', f: ['1/3', '4/1'], e: 'Un quart, c\'est une part sur quatre : <strong>1/4</strong>.' },
-    { q: 'Combien de quarts faut-il pour faire une unité ?', r: 4, u: 'quarts', e: '<strong>4 quarts</strong> font une unité entière : 4/4 = 1.' },
+    { q: 'Combien de quarts est-ce qu\'il faut pour faire une unité ?', r: 4, u: 'quarts', e: '<strong>4 quarts</strong> font une unité entière : 4/4 = 1.' },
     { q: 'Quand on gagne, on reçoit, on ajoute : quelle opération est-ce qu\'on fait ?', r: 'une addition', f: ['une soustraction', 'une division'], e: 'Gagner, recevoir, réunir : on fait <strong>une addition</strong>.' },
     { q: 'Quand il y a plusieurs fois la même quantité, quelle opération est-ce qu\'on fait ?', r: 'une multiplication', f: ['une addition de deux nombres', 'une soustraction'], e: 'Plusieurs fois la même quantité : c\'est <strong>une multiplication</strong> (5 paquets de 6, c\'est 5 × 6).' },
   ],
@@ -3311,7 +3311,7 @@ const ARCHI_QUESTIONS = [
   { q: 'Quelle forme ont les temples des Grecs et des Romains ?', r: 'pavé droit', f: ['boule', 'cône'], e: 'Leurs temples, comme le Parthénon ou la Maison carrée de Nîmes, sont des <strong>pavés droits</strong> entourés de colonnes.' },
   { q: 'Quelle forme ont la plupart des maisons ?', r: 'd\'un pavé droit ou d\'un cube', f: ['d\'une boule', 'd\'un cône'], e: 'Un <strong>pavé droit</strong> ou un <strong>cube</strong> se construit facilement, se meuble bien et s\'empile : on y ajoute un toit à deux pentes.' },
   { q: 'De quelle forme est-ce que le Palais Bulles, imaginé par l\'architecte Antti Lovag, s\'inspire ?', r: 'la boule', f: ['du cube', 'de la pyramide'], e: 'Antti Lovag n\'aimait pas les angles droits : sa maison est faite de <strong>boules</strong>, comme des bulles.' },
-  { q: 'Avec quel instrument l\'architecte trace-t-il les angles droits de ses plans ?', r: 'l\'équerre', f: ['le compas', 'le thermomètre'], e: 'L\'<strong>équerre</strong> sert à tracer les angles droits ; le compas sert à tracer les cercles.' },
+  { q: 'Avec quel instrument est-ce que l\'architecte trace les angles droits de ses plans ?', r: 'l\'équerre', f: ['le compas', 'le thermomètre'], e: 'L\'<strong>équerre</strong> sert à tracer les angles droits ; le compas sert à tracer les cercles.' },
   { q: 'À quoi fait penser un cylindre posé debout ?', r: 'une tour', f: ['une pyramide', 'un toit à deux pentes'], e: 'Beaucoup de <strong>tours</strong> sont des cylindres, comme la tour de Pise ou les tours des châteaux forts.' },
 ];
 QUIZ['prol-archi'] = ARCHI_QUESTIONS;
@@ -3366,14 +3366,14 @@ function bnFlotte(longueurs) {
 const bnNom = (c, l) => nomCase(c, l, BN_N);
 const BN_REPONSES = [{ v: 'eau', html: '🌊 À l\'eau' }, { v: 'touche', html: '💥 Touché' }, { v: 'coule', html: '🔥 Coulé' }];
 const BN_QUESTIONS = [
-  { q: 'Dans la bataille navale, comment désigne-t-on une case ?', r: 'par une lettre et un nombre, comme B4', f: ['par une couleur', 'par un seul nombre'], e: 'Chaque case a son nom : la <strong>lettre</strong> de sa colonne et le <strong>nombre</strong> de sa ligne, comme <strong>B4</strong>. C\'est ce qu\'on apprend en se repérant sur un quadrillage.' },
+  { q: 'Dans la bataille navale, comment est-ce qu\'on désigne une case ?', r: 'par une lettre et un nombre, comme B4', f: ['par une couleur', 'par un seul nombre'], e: 'Chaque case a son nom : la <strong>lettre</strong> de sa colonne et le <strong>nombre</strong> de sa ligne, comme <strong>B4</strong>. C\'est ce qu\'on apprend en se repérant sur un quadrillage.' },
   { q: 'Que répond l\'adversaire quand le tir tombe sur une case vide ?', r: 'à l\'eau', f: ['touché', 'coulé'], e: 'Quand il n\'y a pas de bateau sur la case visée, l\'adversaire répond « <strong>à l\'eau</strong> ».' },
-  { q: 'Quand l\'adversaire répond-il « coulé » ?', r: 'quand toutes les cases du bateau ont été touchées', f: ['dès qu\'une case du bateau est touchée', 'quand le tir tombe à côté du bateau'], e: 'Un bateau est <strong>coulé</strong> quand <strong>toutes ses cases</strong> ont été touchées. Avant, l\'adversaire répond seulement « touché ».' },
-  { q: 'Peut-on placer un bateau en diagonale ?', r: 'non, seulement en ligne ou en colonne', f: ['oui, comme on veut', 'oui, mais seulement le plus grand'], e: 'Les bateaux se placent <strong>en ligne</strong> (horizontalement) ou <strong>en colonne</strong> (verticalement), jamais en diagonale.' },
+  { q: 'Quand est-ce que l\'adversaire répond « coulé » ?', r: 'quand toutes les cases du bateau ont été touchées', f: ['dès qu\'une case du bateau est touchée', 'quand le tir tombe à côté du bateau'], e: 'Un bateau est <strong>coulé</strong> quand <strong>toutes ses cases</strong> ont été touchées. Avant, l\'adversaire répond seulement « touché ».' },
+  { q: 'Est-ce qu\'on peut placer un bateau en diagonale ?', r: 'non, seulement en ligne ou en colonne', f: ['oui, comme on veut', 'oui, mais seulement le plus grand'], e: 'Les bateaux se placent <strong>en ligne</strong> (horizontalement) ou <strong>en colonne</strong> (verticalement), jamais en diagonale.' },
   { q: 'Combien de cases occupe le porte-avions, le plus grand bateau ?', r: '5 cases', f: ['2 cases', '3 cases'], e: 'Le <strong>porte-avions</strong> occupe <strong>5 cases</strong>. Puis viennent le croiseur (4 cases), le contre-torpilleur et le sous-marin (3 cases chacun), et le torpilleur (2 cases).' },
-  { q: 'Pourquoi chaque joueur a-t-il deux grilles ?', r: 'une pour ses bateaux, une pour noter ses tirs', f: ['pour jouer deux fois plus vite', 'une pour le matin, une pour l\'après-midi'], e: 'Sur la première grille, on place <strong>ses bateaux</strong>. Sur la seconde, on note <strong>ses tirs</strong> chez l\'adversaire : à l\'eau ou touché. Ainsi, on ne tire pas deux fois au même endroit.' },
-  { q: 'Depuis combien de temps joue-t-on à la bataille navale sur du papier quadrillé ?', r: 'plus de cent ans', f: ['dix ans', 'deux mille ans'], e: 'On y joue sur du papier quadrillé depuis <strong>plus de cent ans</strong>, depuis l\'époque de la Première Guerre mondiale. Le jeu en plastique, avec ses petits bateaux, est arrivé en 1967.' },
-  { q: 'Après un « touché », où vaut-il mieux tirer ?', r: 'sur une case voisine, à côté de la case touchée', f: ['très loin, à l\'autre bout de la grille', 'sur la même case'], e: 'Le bateau touché continue <strong>à côté</strong> : on tire sur une case voisine (à droite, à gauche, au-dessus ou au-dessous) pour trouver dans quel sens il est placé.' },
+  { q: 'Pourquoi est-ce que chaque joueur a deux grilles ?', r: 'une pour ses bateaux, une pour noter ses tirs', f: ['pour jouer deux fois plus vite', 'une pour le matin, une pour l\'après-midi'], e: 'Sur la première grille, on place <strong>ses bateaux</strong>. Sur la seconde, on note <strong>ses tirs</strong> chez l\'adversaire : à l\'eau ou touché. Ainsi, on ne tire pas deux fois au même endroit.' },
+  { q: 'Depuis combien de temps est-ce qu\'on joue à la bataille navale sur du papier quadrillé ?', r: 'plus de cent ans', f: ['dix ans', 'deux mille ans'], e: 'On y joue sur du papier quadrillé depuis <strong>plus de cent ans</strong>, depuis l\'époque de la Première Guerre mondiale. Le jeu en plastique, avec ses petits bateaux, est arrivé en 1967.' },
+  { q: 'Après un « touché », où est-ce qu\'il vaut mieux tirer ?', r: 'sur une case voisine, à côté de la case touchée', f: ['très loin, à l\'autre bout de la grille', 'sur la même case'], e: 'Le bateau touché continue <strong>à côté</strong> : on tire sur une case voisine (à droite, à gauche, au-dessus ou au-dessous) pour trouver dans quel sens il est placé.' },
 ];
 QUIZ['prol-bataille'] = BN_QUESTIONS;
 NOTION_QUIZ['prol-bataille'] = 'La bataille navale';
@@ -3445,13 +3445,13 @@ const TA_PHOTOS = [
 const TA_QUESTIONS = [
   { q: 'Quel est le plus ancien instrument pour connaître l\'heure ?', r: 'le cadran solaire', f: ['la montre', 'le sablier'], e: 'Il y a plus de 3 000 ans, les Égyptiens lisaient déjà l\'heure grâce à l\'ombre d\'un bâton : c\'est le <strong>cadran solaire</strong>.' },
   { q: 'Comment marche un cadran solaire ?', r: 'l\'ombre d\'une tige tourne avec le soleil', f: ['un ressort fait tourner une aiguille', 'du sable coule dans un trou'], e: 'Le soleil se déplace dans le ciel ; l\'<strong>ombre de la tige</strong> tourne avec lui et se pose sur les traits des heures.' },
-  { q: 'À quelle heure l\'ombre du cadran solaire est-elle la plus courte ?', r: 'à midi', f: ['le matin', 'le soir'], e: 'À <strong>midi</strong>, le soleil est le plus haut dans le ciel : l\'ombre est la plus courte.' },
-  { q: 'Pourquoi le cadran solaire ne sert-il à rien la nuit ?', r: 'sans soleil, il n\'y a pas d\'ombre', f: ['il a besoin de pluie', 'il faut le retourner'], e: 'Le cadran solaire lit l\'ombre du soleil : la nuit, ou quand il y a de gros nuages, <strong>il n\'y a pas d\'ombre</strong>.' },
-  { q: 'Avec quoi les Égyptiens et les Grecs mesuraient-ils le temps la nuit ?', r: 'une clepsydre, une horloge à eau', f: ['un cadran solaire', 'une montre'], e: 'La <strong>clepsydre</strong> marche de jour comme de nuit : l\'eau s\'écoule par un petit trou, toujours à la même vitesse.' },
-  { q: 'Dans une clepsydre, comment sait-on combien de temps a passé ?', r: 'on regarde le niveau de l\'eau', f: ['on écoute le bruit de l\'eau', 'on regarde la couleur de l\'eau'], e: 'Le <strong>niveau de l\'eau</strong> baisse régulièrement ; des traits sur la paroi indiquent les heures.' },
+  { q: 'À quelle heure est-ce que l\'ombre du cadran solaire est la plus courte ?', r: 'à midi', f: ['le matin', 'le soir'], e: 'À <strong>midi</strong>, le soleil est le plus haut dans le ciel : l\'ombre est la plus courte.' },
+  { q: 'Pourquoi est-ce que le cadran solaire ne sert à rien la nuit ?', r: 'sans soleil, il n\'y a pas d\'ombre', f: ['il a besoin de pluie', 'il faut le retourner'], e: 'Le cadran solaire lit l\'ombre du soleil : la nuit, ou quand il y a de gros nuages, <strong>il n\'y a pas d\'ombre</strong>.' },
+  { q: 'Avec quoi est-ce que les Égyptiens et les Grecs mesuraient le temps la nuit ?', r: 'une clepsydre, une horloge à eau', f: ['un cadran solaire', 'une montre'], e: 'La <strong>clepsydre</strong> marche de jour comme de nuit : l\'eau s\'écoule par un petit trou, toujours à la même vitesse.' },
+  { q: 'Dans une clepsydre, comment est-ce qu\'on sait combien de temps a passé ?', r: 'on regarde le niveau de l\'eau', f: ['on écoute le bruit de l\'eau', 'on regarde la couleur de l\'eau'], e: 'Le <strong>niveau de l\'eau</strong> baisse régulièrement ; des traits sur la paroi indiquent les heures.' },
   { q: 'À Athènes, au tribunal, à quoi servait la clepsydre ?', r: 'à limiter le temps de parole', f: ['à arroser les plantes', 'à donner à boire aux juges'], e: 'Chaque orateur parlait <strong>pendant que l\'eau coulait</strong> : quand le vase était vide, il devait se taire.' },
   { q: 'Comment marche une bougie graduée ?', r: 'elle brûle toujours à la même vitesse', f: ['elle change de couleur chaque heure', 'elle s\'éteint toute seule à midi'], e: 'Elle fond <strong>toujours à la même vitesse</strong> : chaque trait qui disparaît, c\'est une heure qui passe.' },
-  { q: 'Que fait-on quand tout le sable du sablier est tombé ?', r: 'on le retourne', f: ['on rajoute du sable', 'on le jette'], e: 'On le <strong>retourne</strong> : le sable recommence à couler, et le sablier mesure encore la même durée.' },
+  { q: 'Qu\'est-ce qu\'on fait quand tout le sable du sablier est tombé ?', r: 'on le retourne', f: ['on rajoute du sable', 'on le jette'], e: 'On le <strong>retourne</strong> : le sable recommence à couler, et le sablier mesure encore la même durée.' },
   { q: 'Sur les bateaux, à quoi servait le sablier ?', r: 'à mesurer les tours de garde des marins', f: ['à lester le bateau', 'à trouver le nord'], e: 'Sur les navires, on retournait le sablier à chaque fois qu\'il était vide, pour compter le temps des <strong>tours de garde</strong>.' },
   { q: 'Quelle invention, en 1656, a rendu les horloges bien plus précises ?', r: 'l\'horloge à pendule de Huygens', f: ['le sablier', 'la bougie graduée'], e: 'En 1656, Christiaan Huygens invente l\'<strong>horloge à pendule</strong> : elle se trompe de moins d\'une minute par jour. Tu le découvriras dans le film juste après.' },
 ];
@@ -3549,7 +3549,7 @@ Object.assign(QUIZ, {
   '65-grandeurs': [
     { q: 'Comment calculer la longueur d\'un cercle de rayon R ?', r: '2 × π × R', f: ['π × R × R', '2 × R'], e: 'Longueur du cercle = <strong>2 × π × R</strong> (ou π × diamètre).' },
     { q: 'Comment calculer l\'aire d\'un disque de rayon R ?', r: 'π × R × R', f: ['2 × π × R', 'π × 2 × R'], e: 'Aire du disque = <strong>π × R²</strong>.' },
-    { q: 'Quelle valeur approchée de π utilise-t-on souvent ?', r: '3,14', f: ['3,41', '1,414'], e: 'π ≈ <strong>3,14</strong> (π = 3,14159…).' },
+    { q: 'Quelle valeur approchée de π est-ce qu\'on utilise souvent ?', r: '3,14', f: ['3,41', '1,414'], e: 'π ≈ <strong>3,14</strong> (π = 3,14159…).' },
     { q: 'Comment calculer l\'aire d\'un triangle ?', r: 'base × hauteur ÷ 2', f: ['base × hauteur', 'somme des trois côtés'], e: 'Aire du triangle = <strong>base × hauteur ÷ 2</strong>.' },
     { q: 'Comment calculer l\'aire d\'un parallélogramme ?', r: 'base × hauteur', f: ['base × hauteur ÷ 2', 'côté × côté'], e: 'Aire du parallélogramme = <strong>base × hauteur</strong>.' },
     { q: 'Comment calculer le volume d\'un cube d\'arête c ?', r: 'c × c × c', f: ['c × c', '6 × c'], e: 'Volume du cube = <strong>c × c × c</strong> (c³).' },
@@ -3634,10 +3634,10 @@ Object.assign(QUIZ, {
     { q: 'Entre quels nombres est toujours comprise une probabilité ?', r: 'comprise entre 0 et 1', f: ['comprise entre 0 et 100', 'plus grande que 1'], e: 'Une probabilité est entre <strong>0</strong> (impossible) et <strong>1</strong> (certain).' },
     { q: 'La probabilité d\'un événement est 0,3. Quelle est la probabilité de l\'événement contraire ?', r: '0,7', f: ['0,3', '−0,3'], e: 'p(contraire) = 1 − p = 1 − 0,3 = <strong>0,7</strong>.' },
     { q: 'Dans un arbre de probabilités, comment est-ce qu\'on obtient la probabilité d\'un chemin ?', r: 'multipliant les probabilités le long des branches', f: ['additionnant les probabilités le long des branches', 'comptant les branches'], e: 'On <strong>multiplie</strong> le long d\'un chemin ; on <strong>additionne</strong> les chemins qui mènent au même résultat.' },
-    { q: 'Quand on lance deux dés, combien y a-t-il de couples de résultats possibles ?', r: 36, e: '6 × 6 = <strong>36</strong> couples.' },
+    { q: 'Quand on lance deux dés, combien est-ce qu\'il y a de couples de résultats possibles ?', r: 36, e: '6 × 6 = <strong>36</strong> couples.' },
     { q: 'Comment calculer la vitesse moyenne ?', r: 'distance ÷ durée', f: ['distance × durée', 'durée ÷ distance'], e: '<strong>v = d ÷ t</strong>. Donc d = v × t et t = d ÷ v.' },
     { q: 'Comment est-ce qu\'on passe des km/h aux m/s ?', r: 'divise par 3,6', f: ['multiplie par 3,6', 'divise par 60'], e: '1 km/h = 1 000 m ÷ 3 600 s : on <strong>divise par 3,6</strong>. 36 km/h = 10 m/s.' },
-    { q: 'Une voiture roule à 90 km/h. Combien de km parcourt-elle en 2 h ?', r: 180, u: 'km', e: 'd = v × t = 90 × 2 = <strong>180 km</strong>.' },
+    { q: 'Une voiture roule à 90 km/h. Combien de km est-ce qu\'elle parcourt en 2 h ?', r: 180, u: 'km', e: 'd = v × t = 90 × 2 = <strong>180 km</strong>.' },
     { q: 'Dans quelle unité est-ce qu\'on peut exprimer la masse volumique ?', r: 'g/cm³', f: ['g × cm³', 'cm³/g'], e: 'Masse volumique = masse ÷ volume : en <strong>g/cm³</strong> ou en kg/m³.' },
     { q: 'Que signifie un débit de 5 L/min ?', r: '5 litres s\'écoulent chaque minute', f: ['il faut 5 minutes pour un litre', '5 litres en tout'], e: 'Débit = volume ÷ durée : <strong>5 litres par minute</strong>.' },
     { q: 'Comment calculer le volume d\'une pyramide ou d\'un cône ?', r: '(aire de la base × hauteur) ÷ 3', f: ['aire de la base × hauteur', '(aire de la base × hauteur) ÷ 2'], e: 'V = <strong>⅓ × B × h</strong> : le tiers du prisme ou du cylindre de même base et même hauteur.' },
@@ -5110,7 +5110,7 @@ const SAVANTS = [
   "texte": "Je m'appelle Muhammad al-Khwarizmi. J'ai vécu il y a plus de mille deux cents ans. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Statue_of_Muhammad_ibn_Musa_al-Khwarizmi_in_Urgench.jpg/1280px-Statue_of_Muhammad_ibn_Musa_al-Khwarizmi_in_Urgench.jpg | Statue d'al-Khwarizmi à Ourguentch, en Ouzbékistan, dans sa région natale | 5] Ma famille venait du Khwarezm, une région d'Asie centrale, au bord d'un grand fleuve. Mon nom veut dire « celui qui vient du Khwarezm ». [image: https://upload.wikimedia.org/wikipedia/commons/2/2c/Maqamat_hariri.jpg | Des savants dans une bibliothèque, peinture arabe de 1237 | enchaîné 10] Je suis allé vivre à Bagdad, une immense ville. Le calife, le chef du pays, y avait réuni des savants dans la Maison de la sagesse. Nous lisions et nous traduisions des livres venus de Grèce et de l'Inde, et nous en écrivions de nouveaux. [image: https://upload.wikimedia.org/wikipedia/commons/f/f4/The_Brahmi_numeral_system_and_its_descendants.png | Les chiffres indiens, et les chiffres qui en sont nés | enchaîné 10] Dans les livres venus de l'Inde, j'ai découvert une façon d'écrire les nombres avec seulement dix signes : les chiffres de un à neuf, et un signe pour dire « rien » : le zéro. Avec ces dix chiffres, on peut écrire tous les nombres, même les plus grands ! Tout dépend de la place de chaque chiffre : dans 324, le 3 vaut trois centaines, le 2 vaut deux dizaines, et le 4 vaut quatre unités. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Houghton_Typ_520.03.736_-_Margarita_philosophica.jpg/1280px-Houghton_Typ_520.03.736_-_Margarita_philosophica.jpg | Calculer avec des chiffres ou avec des jetons : une gravure de 1503 | enchaîné 10] J'ai écrit un livre pour expliquer comment additionner, soustraire, multiplier et diviser avec ces chiffres. C'était bien plus simple et bien plus rapide qu'avec des jetons ou des cailloux. [image: https://upload.wikimedia.org/wikipedia/commons/4/4f/Dixit_algorizmi_%28cropped%29.png | Le livre d'al-Khwarizmi traduit en latin : il commence par « Dixit Algorizmi » | enchaîné 10] Plus tard, mon livre a été traduit en latin, la langue des savants d'Europe. Il commençait par les mots « Dixit Algorizmi », c'est-à-dire « Al-Khwarizmi a dit ». C'est de mon nom qu'est venu le mot « algorithme » : une suite d'étapes à suivre, dans l'ordre, pour résoudre un problème. [image: https://upload.wikimedia.org/wikipedia/commons/a/a7/Evolution_of_Hindu-Arabic_numerals.jpg | Comment nos chiffres ont changé de forme au fil des siècles | enchaîné 10] Grâce à mes livres, ces chiffres ont voyagé jusqu'en Europe. On les appelle les « chiffres arabes », mais ils sont nés en Inde. Ce sont ceux que l'on utilise encore aujourd'hui. Je suis mort il y a plus de mille cent ans, mais mes chiffres, eux, sont toujours là ! [retour | 5]",
   "questions": [
    {
-    "q": "Combien de chiffres faut-il pour écrire tous les nombres ?",
+    "q": "Combien de chiffres est-ce qu'il faut pour écrire tous les nombres ?",
     "r": 10,
     "u": "chiffres",
     "e": "Avec <strong>dix chiffres</strong>, de 0 à 9, on écrit tous les nombres. C'est ce qu'al-Khwarizmi a fait connaître."
@@ -5125,7 +5125,7 @@ const SAVANTS = [
     "e": "Nos chiffres sont nés <strong>en Inde</strong>. On les appelle « chiffres arabes » parce que les savants arabes, comme al-Khwarizmi, les ont fait connaître."
    },
    {
-    "q": "Dans quelle grande ville al-Khwarizmi a-t-il travaillé ?",
+    "q": "Dans quelle grande ville est-ce qu'al-Khwarizmi a travaillé ?",
     "r": "Bagdad",
     "f": [
      "Rome",
@@ -5184,7 +5184,7 @@ const SAVANTS = [
   "texte": "Je m'appelle Léonard, et je suis né à Pise, en Italie, il y a plus de huit cents ans. On m'appelle aussi Fibonacci, ce qui veut dire « le fils de Bonacci ». [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Piazza_dei_Miracoli_%28Pisa%29_2023.1.jpg/1280px-Piazza_dei_Miracoli_%28Pisa%29_2023.1.jpg | La cathédrale et la tour penchée de Pise | 5] Pise était alors une ville de marchands. Ses bateaux allaient faire du commerce dans tous les ports de la Méditerranée. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Port_de_B%C3%A9ja%C3%AFa.JPG/1280px-Port_de_B%C3%A9ja%C3%AFa.JPG | Le port de Béjaïa, en Algérie, l'ancienne ville de Bougie | enchaîné 10] Quand j'étais un jeune garçon, mon père travaillait pour les marchands de Pise à Bougie, un port d'Afrique du Nord ; aujourd'hui, c'est Béjaïa, en Algérie. Il m'a fait venir près de lui, pour que j'apprenne à compter. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/EuropeanFormOfArabianDigits.png/1280px-EuropeanFormOfArabianDigits.png | Les premières façons d'écrire nos chiffres en Europe | enchaîné 10] Là-bas, des maîtres m'ont appris les chiffres des Indiens : neuf chiffres, et le zéro. J'ai compris tout de suite que c'était bien plus pratique que les chiffres romains qu'on utilisait chez nous. Pour écrire trois mille huit cent quatre-vingt-huit en chiffres romains, il faut quinze lettres ! Avec les chiffres indiens, quatre chiffres suffisent. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Leonardo_da_Pisa.jpg/1280px-Leonardo_da_Pisa.jpg | La statue de Fibonacci, Camposanto de Pise, 1863 | enchaîné 10] De retour à Pise, j'ai écrit un gros livre, le *Liber abaci*, c'est-à-dire le « livre du calcul ». J'y ai expliqué aux marchands comment compter, partager les bénéfices et changer les monnaies, avec ces nouveaux chiffres. [image: https://upload.wikimedia.org/wikipedia/commons/0/04/Liber_abbaci_magliab_f124r.jpg | Une page du Liber abaci : la suite des lapins est écrite dans la marge | enchaîné 10] Dans ce livre, j'ai posé un petit problème de lapins. On part d'un couple de lapins. Chaque mois, chaque couple adulte donne naissance à un nouveau couple. Combien de couples y aura-t-il au bout d'un an ? On trouve la suite 1, 1, 2, 3, 5, 8, 13 : chaque nombre est la somme des deux précédents. Cette suite porte aujourd'hui mon nom. [image: https://upload.wikimedia.org/wikipedia/commons/a/a7/Evolution_of_Hindu-Arabic_numerals.jpg | Comment nos chiffres ont changé de forme au fil des siècles | enchaîné 10] Grâce à mon livre, les chiffres que vous utilisez aujourd'hui se sont répandus dans toute l'Europe. [retour | 5]",
   "questions": [
    {
-    "q": "Dans quelle ville italienne Fibonacci est-il né ?",
+    "q": "Dans quelle ville italienne est-ce que Fibonacci est né ?",
     "r": "à Pise",
     "f": [
      "à Rome",
@@ -5193,7 +5193,7 @@ const SAVANTS = [
     "e": "Fibonacci est né <strong>à Pise</strong> ; on l'appelle aussi Léonard de Pise."
    },
    {
-    "q": "Où Fibonacci a-t-il appris les chiffres des Indiens ?",
+    "q": "Où est-ce que Fibonacci a appris les chiffres des Indiens ?",
     "r": "en Afrique du Nord",
     "f": [
      "en Inde",
@@ -5202,7 +5202,7 @@ const SAVANTS = [
     "e": "Il les a appris à Bougie, un port d'<strong>Afrique du Nord</strong>, où travaillait son père."
    },
    {
-    "q": "Pourquoi les chiffres indiens sont-ils plus pratiques que les chiffres romains ?",
+    "q": "Pourquoi est-ce que les chiffres indiens sont plus pratiques que les chiffres romains ?",
     "r": "on écrit les nombres avec peu de chiffres et on calcule facilement",
     "f": [
      "ils sont plus jolis",
@@ -5211,7 +5211,7 @@ const SAVANTS = [
     "e": "Avec dix chiffres seulement, <strong>on écrit tous les nombres en peu de signes, et on calcule facilement</strong>."
    },
    {
-    "q": "Quels animaux trouve-t-on dans le célèbre problème de Fibonacci ?",
+    "q": "Quels animaux est-ce qu'on trouve dans le célèbre problème de Fibonacci ?",
     "r": "des lapins",
     "f": [
      "des poules",
@@ -5360,7 +5360,7 @@ const SAVANTS = [
     "e": "Blaise Pascal a inventé <strong>la pascaline</strong>, l'une des premières machines à calculer."
    },
    {
-    "q": "Pourquoi Pascal a-t-il inventé sa machine ?",
+    "q": "Pourquoi est-ce que Pascal a inventé sa machine ?",
     "r": "pour aider son père à calculer les impôts",
     "f": [
      "pour jouer avec ses sœurs",
@@ -5375,7 +5375,7 @@ const SAVANTS = [
     "e": "Pascal avait <strong>dix-neuf ans</strong> quand il a inventé la pascaline."
    },
    {
-    "q": "Dans la pascaline, quand une roue passe de 9 à 0, que fait-elle ?",
+    "q": "Dans la pascaline, quand une roue passe de 9 à 0, qu'est-ce qu'elle fait ?",
     "r": "elle fait avancer la roue voisine",
     "f": [
      "elle s'arrête",
@@ -5384,7 +5384,7 @@ const SAVANTS = [
     "e": "Elle fait avancer la roue voisine d'un cran : c'est <strong>la retenue</strong>, comme dans une addition posée."
    },
    {
-    "q": "Dans quelle région Pascal est-il né ?",
+    "q": "Dans quelle région est-ce que Pascal est né ?",
     "r": "en Auvergne",
     "f": [
      "en Bretagne",
@@ -5420,7 +5420,7 @@ const SAVANTS = [
       "e": "C'est <strong>la Pascaline</strong>, inventée par Blaise Pascal en 1642."
      },
      {
-      "q": "Avec quoi la Pascaline calculait-elle ?",
+      "q": "Avec quoi est-ce que la Pascaline calculait ?",
       "r": "avec des roues dentées",
       "f": [
        "avec de l'électricité",
@@ -5454,7 +5454,7 @@ const SAVANTS = [
     "e": "Huygens a inventé <strong>l'horloge à pendule</strong>, bien plus précise que les horloges d'avant."
    },
    {
-    "q": "Avant Huygens, de combien les horloges pouvaient-elles se tromper en un jour ?",
+    "q": "Avant Huygens, de combien est-ce que les horloges pouvaient se tromper en un jour ?",
     "r": "d'un quart d'heure",
     "f": [
      "d'une seconde",
@@ -5463,13 +5463,13 @@ const SAVANTS = [
     "e": "Elles avançaient ou retardaient d'<strong>un quart d'heure</strong> par jour ; celles de Huygens, de quelques secondes."
    },
    {
-    "q": "Combien de minutes y a-t-il dans un quart d'heure ?",
+    "q": "Combien de minutes est-ce qu'il y a dans un quart d'heure ?",
     "r": 15,
     "u": "min",
     "e": "Une heure, c'est 60 minutes ; un quart d'heure, c'est <strong>15 minutes</strong>."
    },
    {
-    "q": "Quelle planète Huygens a-t-il vue entourée d'un anneau ?",
+    "q": "Quelle planète est-ce qu'Huygens a vue entourée d'un anneau ?",
     "r": "Saturne",
     "f": [
      "Mars",
@@ -5553,7 +5553,7 @@ const SAVANTS = [
   "titre": "Jean-Baptiste Delambre et la naissance du mètre",
   "questions": [
    {
-    "q": "Quelle mesure Delambre a-t-il aidé à créer ?",
+    "q": "Quelle mesure est-ce que Delambre a aidé à créer ?",
     "r": "le mètre",
     "f": [
      "le litre",
@@ -5562,13 +5562,13 @@ const SAVANTS = [
     "e": "Delambre a mesuré le méridien pour fixer la longueur du <strong>mètre</strong>."
    },
    {
-    "q": "Combien de centimètres y a-t-il dans un mètre ?",
+    "q": "Combien de centimètres est-ce qu'il y a dans un mètre ?",
     "r": 100,
     "u": "cm",
     "e": "1 mètre = <strong>100 centimètres</strong>."
    },
    {
-    "q": "Entre quelles villes Delambre et Méchain ont-ils mesuré la distance ?",
+    "q": "Entre quelles villes est-ce que Delambre et Méchain ont mesuré la distance ?",
     "r": "Dunkerque et Barcelone",
     "f": [
      "Paris et Lyon",
@@ -5586,7 +5586,7 @@ const SAVANTS = [
     "e": "Les mesures <strong>changeaient d'une ville à l'autre</strong> : le mètre a mis tout le monde d'accord."
    },
    {
-    "q": "Combien de mètres y a-t-il dans un kilomètre ?",
+    "q": "Combien de mètres est-ce qu'il y a dans un kilomètre ?",
     "r": 1000,
     "u": "m",
     "e": "1 kilomètre = <strong>1 000 mètres</strong>."
@@ -5615,7 +5615,7 @@ const SAVANTS = [
     "texte": "Je suis le mètre. Avant moi, chaque région de France avait ses propres mesures : le pied, la toise, l'aune. On ne s'y retrouvait pas. [image: https://upload.wikimedia.org/wikipedia/commons/b/bc/M%C3%A8tre_%C3%A9talon_%2836%2C_rue_de_Vaugirard%2C_Paris%29.jpg | Le mètre étalon de la rue de Vaugirard, installé pendant la Révolution | 5] Après le grand voyage de Delambre et Méchain, de Dunkerque à Barcelone, ma longueur a été fixée en 1799. Pour que chacun puisse me voir, on a gravé des mètres dans le marbre, sur les murs de Paris. Deux d'entre eux sont encore là. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/BIPM_-_Pavillon_de_Breteuil_-_vue_globale.jpg/1280px-BIPM_-_Pavillon_de_Breteuil_-_vue_globale.jpg | Le pavillon de Breteuil, siège du Bureau international des poids et mesures, près de Paris | enchaîné 10] En 1875, dix-sept pays ont signé à Paris la convention du Mètre. Depuis, je suis gardé près de Paris, au Bureau international des poids et mesures. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Platinum-Iridium_meter_bar.jpg/1280px-Platinum-Iridium_meter_bar.jpg | Le prototype international du mètre, en platine et iridium, 1889 | enchaîné 10] En 1889, on m'a fabriqué en métal précieux, du platine et de l'iridium, pour que je ne bouge jamais. Aujourd'hui, je suis défini par la vitesse de la lumière. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Blue_tape_measure.jpg/1280px-Blue_tape_measure.jpg | Un mètre ruban | enchaîné 10] On se sert de moi presque partout dans le monde, pour mesurer un tissu, une maison, une course ou la distance jusqu'à la Lune. [retour | 5]",
     "questions": [
      {
-      "q": "Avant le mètre, quelles mesures utilisait-on en France ?",
+      "q": "Avant le mètre, quelles mesures est-ce qu'on utilisait en France ?",
       "r": "le pied, la toise, l'aune",
       "f": [
        "le centimètre et le kilomètre",
@@ -5624,7 +5624,7 @@ const SAVANTS = [
       "e": "Chaque région avait ses mesures : <strong>le pied, la toise, l'aune</strong>…"
      },
      {
-      "q": "Où peut-on encore voir un mètre étalon de la Révolution ?",
+      "q": "Où est-ce qu'on peut encore voir un mètre étalon de la Révolution ?",
       "r": "sur un mur de Paris, rue de Vaugirard",
       "f": [
        "au sommet de la tour Eiffel",
@@ -5649,7 +5649,7 @@ const SAVANTS = [
   "titre": "Albrecht Dürer, la règle et le compas",
   "questions": [
    {
-    "q": "Avec quels instruments Dürer apprenait-il à tracer les figures ?",
+    "q": "Avec quels instruments est-ce que Dürer apprenait à tracer les figures ?",
     "r": "un compas et une règle",
     "f": [
      "un pinceau et une gomme",
@@ -5717,7 +5717,7 @@ const SAVANTS = [
   "titre": "Gaspard Monge dessine les solides",
   "questions": [
    {
-    "q": "Quelle méthode Gaspard Monge a-t-il inventée ?",
+    "q": "Quelle méthode est-ce que Gaspard Monge a inventée ?",
     "r": "dessiner un objet vu de face et vu de dessus",
     "f": [
      "compter avec des jetons",
@@ -5732,7 +5732,7 @@ const SAVANTS = [
     "e": "Un cube a <strong>6 faces</strong>, toutes des carrés."
    },
    {
-    "q": "Quelle grande école Monge a-t-il fondée ?",
+    "q": "Quelle grande école est-ce que Monge a fondée ?",
     "r": "l'École polytechnique",
     "f": [
      "la Sorbonne",
@@ -5782,7 +5782,7 @@ const SAVANTS = [
     "texte": "Je suis le dessin technique, le langage des ingénieurs. Avec moi, on peut fabriquer un objet sans l'avoir jamais vu. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Monge_-_G%C3%A9om%C3%A9trie_descriptive%2C_1799.djvu/page163-1280px-Monge_-_G%C3%A9om%C3%A9trie_descriptive%2C_1799.djvu.jpg | Une planche de la Géométrie descriptive de Gaspard Monge, 1799 | 5] C'est Gaspard Monge qui m'a inventé : il a montré comment dessiner un objet en vue de face, en vue de dessus et en vue de côté, pour connaître exactement toutes ses mesures. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Seattle_-_University_Bridge_blueprint%2C_1915_%2849781358396%29.jpg/1280px-Seattle_-_University_Bridge_blueprint%2C_1915_%2849781358396%29.jpg | Le plan d'un pont, tiré en bleu, 1915 | enchaîné 10] Pendant deux siècles, on m'a tracé à la main, à la règle et au compas, sur de grandes feuilles. On copiait ces plans sur du papier bleu. Grâce à moi, on a construit des ponts, des machines et des bateaux. [image: https://upload.wikimedia.org/wikipedia/commons/6/66/FreeCAD_PartDesign_Pad.png | Une pièce dessinée en trois dimensions sur un ordinateur | enchaîné 10] Aujourd'hui, je suis dessiné sur ordinateur, en trois dimensions. On peut faire tourner l'objet à l'écran, le regarder de face, de dessus, de côté, comme le voulait Monge. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/3D_Printing.jpg/1280px-3D_Printing.jpg | Une imprimante 3D | enchaîné 10] Et même, on peut m'envoyer à une imprimante 3D, qui fabrique l'objet couche par couche. [retour | 5]",
     "questions": [
      {
-      "q": "Comment Monge dessinait-il un objet ?",
+      "q": "Comment est-ce que Monge dessinait un objet ?",
       "r": "en vue de face, de dessus et de côté",
       "f": [
        "seulement de face",
@@ -5816,7 +5816,7 @@ const SAVANTS = [
   "titre": "Gerbert d'Aurillac, l'abaque et les chiffres",
   "questions": [
    {
-    "q": "Quel instrument de calcul Gerbert a-t-il fait connaître en Europe ?",
+    "q": "Quel instrument de calcul est-ce que Gerbert a fait connaître en Europe ?",
     "r": "l'abaque",
     "f": [
      "la calculatrice",
@@ -5834,7 +5834,7 @@ const SAVANTS = [
     "e": "Chaque colonne est <strong>un rang</strong> : unités, dizaines, centaines, milliers… C'est la même idée que dans notre façon d'écrire les nombres."
    },
    {
-    "q": "Où Gerbert a-t-il étudié les mathématiques des savants arabes ?",
+    "q": "Où est-ce que Gerbert a étudié les mathématiques des savants arabes ?",
     "r": "en Catalogne",
     "f": [
      "en Angleterre",
@@ -5843,7 +5843,7 @@ const SAVANTS = [
     "e": "Gerbert a étudié <strong>en Catalogne</strong>, au nord de l'Espagne, où l'on traduisait les livres des savants arabes."
    },
    {
-    "q": "Sous quel nom Gerbert est-il devenu pape ?",
+    "q": "Sous quel nom est-ce que Gerbert est devenu pape ?",
     "r": "Sylvestre II",
     "f": [
      "Grégoire Ier",
@@ -5920,7 +5920,7 @@ const SAVANTS = [
     "e": "Stevin voulait tout compter <strong>par dix</strong> : c'est le principe du système métrique."
    },
    {
-    "q": "Dans quelle ville Simon Stevin est-il né ?",
+    "q": "Dans quelle ville est-ce que Simon Stevin est né ?",
     "r": "à Bruges",
     "f": [
      "à Paris",
@@ -5970,7 +5970,7 @@ const SAVANTS = [
     "e": "Il devait vérifier <strong>si la couronne était en or pur</strong>, sans argent mélangé."
    },
    {
-    "q": "Avec quel outil peut-on soulever de très lourdes charges ?",
+    "q": "Avec quel outil est-ce qu'on peut soulever de très lourdes charges ?",
     "r": "un levier",
     "f": [
      "une loupe",
@@ -5979,7 +5979,7 @@ const SAVANTS = [
     "e": "Avec <strong>un levier</strong> assez long et un point d'appui, on soulève des charges énormes."
    },
    {
-    "q": "Dans quelle île Archimède vivait-il ?",
+    "q": "Dans quelle île est-ce qu'Archimède vivait ?",
     "r": "en Sicile",
     "f": [
      "en Corse",
@@ -6038,7 +6038,7 @@ const SAVANTS = [
       "e": "Elle fait <strong>monter l'eau</strong> d'un pas à chaque tour."
      },
      {
-      "q": "Où utilise-t-on encore de grandes vis d'Archimède ?",
+      "q": "Où est-ce qu'on utilise encore de grandes vis d'Archimède ?",
       "r": "aux Pays-Bas, pour pomper l'eau",
       "f": [
        "dans les avions",
@@ -6072,7 +6072,7 @@ const SAVANTS = [
     "e": "Ératosthène a mesuré <strong>le tour de la Terre</strong>, sans quitter l'Égypte."
    },
    {
-    "q": "Qu'a-t-il observé à Alexandrie pour faire son calcul ?",
+    "q": "Qu'est-ce qu'il a observé à Alexandrie pour faire son calcul ?",
     "r": "l'ombre d'un bâton au soleil",
     "f": [
      "les étoiles avec une lunette",
@@ -6129,7 +6129,7 @@ const SAVANTS = [
   "titre": "Platon et les solides parfaits",
   "questions": [
    {
-    "q": "Combien un cube a-t-il de faces ?",
+    "q": "Combien est-ce qu'un cube a de faces ?",
     "r": "6",
     "f": [
      "4",
@@ -6138,7 +6138,7 @@ const SAVANTS = [
     "e": "Un cube a <strong>6 faces</strong> carrées."
    },
    {
-    "q": "Combien un cube a-t-il d'arêtes ?",
+    "q": "Combien est-ce qu'un cube a d'arêtes ?",
     "r": "12",
     "f": [
      "6",
@@ -6156,7 +6156,7 @@ const SAVANTS = [
     "e": "C'est <strong>l'Académie</strong>, dans un jardin d'Athènes."
    },
    {
-    "q": "Combien y a-t-il de solides de Platon ?",
+    "q": "Combien est-ce qu'il y a de solides de Platon ?",
     "r": "5",
     "f": [
      "3",
@@ -6206,7 +6206,7 @@ const SAVANTS = [
     "e": "Euclide a écrit <strong>les Éléments</strong>, en treize livres."
    },
    {
-    "q": "Dans quelle ville Euclide a-t-il enseigné ?",
+    "q": "Dans quelle ville est-ce qu'Euclide a enseigné ?",
     "r": "à Alexandrie",
     "f": [
      "à Rome",
@@ -6224,7 +6224,7 @@ const SAVANTS = [
     "e": "La médiatrice est <strong>perpendiculaire au segment en son milieu</strong> ; ses points sont à égale distance des extrémités."
    },
    {
-    "q": "Avec quels instruments Euclide construit-il ses figures ?",
+    "q": "Avec quels instruments est-ce qu'Euclide construit ses figures ?",
     "r": "la règle et le compas",
     "f": [
      "l'équerre et le rapporteur",
@@ -6274,7 +6274,7 @@ const SAVANTS = [
     "e": "Son père, <strong>Théon</strong>, mathématicien et astronome, lui a tout appris."
    },
    {
-    "q": "Dans quelle ville Hypatie enseignait-elle ?",
+    "q": "Dans quelle ville est-ce qu'Hypatie enseignait ?",
     "r": "à Alexandrie",
     "f": [
      "à Athènes",
@@ -6330,7 +6330,7 @@ const SAVANTS = [
   "titre": "Brahmagupta, le zéro et les nombres négatifs",
   "questions": [
    {
-    "q": "Comment Brahmagupta appelait-il les nombres négatifs ?",
+    "q": "Comment est-ce que Brahmagupta appelait les nombres négatifs ?",
     "r": "les dettes",
     "f": [
      "les fortunes",
@@ -6366,7 +6366,7 @@ const SAVANTS = [
     "e": "Brahmagupta vivait <strong>en Inde</strong>, il y a près de 1 400 ans."
    },
    {
-    "q": "Dans quelle ville son livre a-t-il été traduit en arabe ?",
+    "q": "Dans quelle ville est-ce que son livre a été traduit en arabe ?",
     "r": "à Bagdad",
     "f": [
      "à Rome",
@@ -6422,7 +6422,7 @@ const SAVANTS = [
     "e": "<strong>Léonard de Vinci</strong>, son ami, a dessiné les solides de La Divine Proportion."
    },
    {
-    "q": "Quelle méthode, encore utilisée aujourd'hui, Pacioli a-t-il expliquée ?",
+    "q": "Quelle méthode, encore utilisée aujourd'hui, est-ce que Pacioli a expliquée ?",
     "r": "la comptabilité en partie double",
     "f": [
      "la vaccination",
@@ -6431,7 +6431,7 @@ const SAVANTS = [
     "e": "Pacioli a expliqué <strong>la comptabilité en partie double</strong>, utilisée par les comptables."
    },
    {
-    "q": "En quelle langue Pacioli a-t-il écrit la Summa, pour que les marchands la lisent ?",
+    "q": "En quelle langue est-ce que Pacioli a écrit la Summa, pour que les marchands la lisent ?",
     "r": "en italien",
     "f": [
      "en latin",
@@ -6463,7 +6463,7 @@ const SAVANTS = [
   "titre": "René Descartes et la lettre x",
   "questions": [
    {
-    "q": "Quelle lettre Descartes utilisait-il pour un nombre inconnu ?",
+    "q": "Quelle lettre est-ce que Descartes utilisait pour un nombre inconnu ?",
     "r": "x",
     "f": [
      "a",
@@ -6531,7 +6531,7 @@ const SAVANTS = [
     "texte": "Je suis l'écran : celui de la télévision, de l'ordinateur, du téléphone. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Television_set_from_the_early_1950s.jpg/1280px-Television_set_from_the_early_1950s.jpg | Un poste de télévision des années 1950 | 5] Dans les années 1950, je suis entré dans les maisons, en noir et blanc, dans une grosse caisse de bois. [image: https://upload.wikimedia.org/wikipedia/commons/a/ae/Real_2-space_as_square_grid.png | Un quadrillage : chaque case est repérée par deux nombres | enchaîné 10] Si vous me regardez de très près, vous verrez que je suis fait de millions de petits points, rangés en lignes et en colonnes : les pixels. Chaque pixel est repéré par deux nombres, son numéro de colonne et son numéro de ligne, exactement comme un point dans le repère de René Descartes. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/LCD_subpixels.jpg/1280px-LCD_subpixels.jpg | Les pixels rouges, verts et bleus d'un écran | enchaîné 10] Chaque pixel est lui-même fait de trois minuscules lumières : une rouge, une verte, une bleue. En les mélangeant, je fabrique toutes les couleurs. Un ordinateur me dit, pour chaque couple de nombres, quelle couleur allumer : c'est ainsi que naissent les images, les films et les jeux vidéo. [retour | 5]",
     "questions": [
      {
-      "q": "Comment repère-t-on un pixel sur un écran ?",
+      "q": "Comment est-ce qu'on repère un pixel sur un écran ?",
       "r": "par deux nombres : sa colonne et sa ligne",
       "f": [
        "par une seule lettre",
@@ -6574,7 +6574,7 @@ const SAVANTS = [
     "e": "Ses chiffres ont montré que <strong>les maladies dues à la saleté</strong> tuaient plus que les blessures."
    },
    {
-    "q": "Quel surnom les soldats ont-ils donné à Florence Nightingale ?",
+    "q": "Quel surnom est-ce que les soldats ont donné à Florence Nightingale ?",
     "r": "la dame à la lampe",
     "f": [
      "la dame aux chiffres",
@@ -6685,7 +6685,7 @@ const SAVANTS = [
     "e": "3² + 4² = 9 + 16 = 25, et √25 = <strong>5</strong>."
    },
    {
-    "q": "Où Pythagore a-t-il fondé son école ?",
+    "q": "Où est-ce que Pythagore a fondé son école ?",
     "r": "à Crotone, dans le sud de l'Italie",
     "f": [
      "à Athènes",
@@ -6735,7 +6735,7 @@ const SAVANTS = [
   "titre": "Thalès mesure la pyramide",
   "questions": [
    {
-    "q": "Comment Thalès a-t-il mesuré la hauteur de la pyramide ?",
+    "q": "Comment est-ce que Thalès a mesuré la hauteur de la pyramide ?",
     "r": "grâce à son ombre",
     "f": [
      "en grimpant au sommet",
@@ -6771,7 +6771,7 @@ const SAVANTS = [
     "e": "L'ombre est deux fois plus longue que l'objet : l'arbre mesure 10 ÷ 2 = <strong>5 m</strong>."
    },
    {
-    "q": "Quel phénomène Thalès a-t-il annoncé ?",
+    "q": "Quel phénomène est-ce que Thalès a annoncé ?",
     "r": "une éclipse de Soleil",
     "f": [
      "un tremblement de terre",
@@ -6812,7 +6812,7 @@ const SAVANTS = [
     "e": "Il était <strong>magistrat</strong> au parlement de Toulouse."
    },
    {
-    "q": "Avec quel savant Fermat a-t-il posé les bases des probabilités ?",
+    "q": "Avec quel savant est-ce que Fermat a posé les bases des probabilités ?",
     "r": "Blaise Pascal",
     "f": [
      "Isaac Newton",
@@ -6839,7 +6839,7 @@ const SAVANTS = [
     "e": "Entre <strong>0</strong> (impossible) et <strong>1</strong> (certain)."
    },
    {
-    "q": "Comment Fermat partageait-il ses découvertes ?",
+    "q": "Comment est-ce que Fermat partageait ses découvertes ?",
     "r": "par lettres",
     "f": [
      "dans des journaux",
@@ -6889,7 +6889,7 @@ const SAVANTS = [
     "e": "sin = <strong>opposé ÷ hypoténuse</strong> ; opposé ÷ adjacent, c'est la tangente."
    },
    {
-    "q": "Dans quelle ville Euler est-il né ?",
+    "q": "Dans quelle ville est-ce qu'Euler est né ?",
     "r": "à Bâle, en Suisse",
     "f": [
      "à Paris",
@@ -6898,7 +6898,7 @@ const SAVANTS = [
     "e": "Il est né <strong>à Bâle</strong>, en Suisse."
    },
    {
-    "q": "Quelle écriture Euler a-t-il rendue habituelle ?",
+    "q": "Quelle écriture est-ce qu'Euler a rendue habituelle ?",
     "r": "f(x) pour une fonction",
     "f": [
      "le signe = pour l'égalité",
@@ -6907,7 +6907,7 @@ const SAVANTS = [
     "e": "C'est l'écriture <strong>f(x)</strong>, et aussi la lettre π."
    },
    {
-    "q": "Que s'est-il passé à la fin de sa vie ?",
+    "q": "Qu'est-ce qui s'est passé à la fin de sa vie ?",
     "r": "il est devenu presque aveugle, mais a continué à calculer",
     "f": [
      "il a arrêté les mathématiques",
@@ -6939,7 +6939,7 @@ const SAVANTS = [
     "texte": "Je suis la carte de Cassini, la première carte de toute la France dessinée avec la géométrie. [image: https://upload.wikimedia.org/wikipedia/commons/6/68/C%C3%A9sar-Fran%C3%A7ois_Cassini_de_Thury.jpg | César-François Cassini de Thury, qui a dirigé la carte de France | 5] Au milieu du XVIIIe siècle, le roi Louis XV a demandé à l'astronome César-François Cassini de Thury de dessiner le royaume avec précision. Plusieurs générations de Cassini, de père en fils, ont travaillé à la mesure de la France. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Nouvelle_carte_qui_comprend_les_principaux_triangles_qui_servent_de_fondement_%C3%A0_la_description_g%C3%A9om%C3%A9trique_de_la_France_LOC_2004629162.jpg/1280px-Nouvelle_carte_qui_comprend_les_principaux_triangles_qui_servent_de_fondement_%C3%A0_la_description_g%C3%A9om%C3%A9trique_de_la_France_LOC_2004629162.jpg | La carte des grands triangles qui ont servi de fondement à la carte de France | enchaîné 10] On ne pouvait pas mesurer toutes les distances avec une chaîne d'arpenteur. Alors les géomètres ont couvert la France d'un immense réseau de triangles. Du haut des clochers et des collines, ils ont visé d'autres clochers et mesuré des angles. Il suffisait de mesurer avec soin un seul côté : grâce à la trigonométrie, les sinus et les cosinus, ils ont calculé toutes les autres longueurs. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Tableau_D%27Assemblage_De_La_Carte_De_France_%28IA_dr_tableau-dassemblage-de-la-carte-de-france-10191002%29.jpg/1280px-Tableau_D%27Assemblage_De_La_Carte_De_France_%28IA_dr_tableau-dassemblage-de-la-carte-de-france-10191002%29.jpg | Le tableau d'assemblage des feuilles de la carte de France | enchaîné 10] Je suis faite de plus de cent quatre-vingts feuilles, qu'on assemble comme un grand puzzle. Un centimètre sur mes feuilles représente un peu moins d'un kilomètre sur le terrain. J'ai été terminée au début du XIXe siècle. Pour la première fois, on pouvait voir chaque village, chaque route et chaque rivière du pays à sa vraie place. Les cartes qui m'ont suivie ont elles aussi été construites sur des réseaux de triangles. Aujourd'hui, on peut encore me consulter sur Internet, et comparer mes villages à ceux d'aujourd'hui. [retour | 5]",
     "questions": [
      {
-      "q": "Quelle méthode les géomètres de la carte de Cassini ont-ils utilisée ?",
+      "q": "Quelle méthode est-ce que les géomètres de la carte de Cassini ont utilisée ?",
       "r": "un immense réseau de triangles",
       "f": [
        "des photographies prises d'avion",
@@ -6948,7 +6948,7 @@ const SAVANTS = [
       "e": "Ils ont couvert la France d'un <strong>réseau de triangles</strong> : c'est la triangulation."
      },
      {
-      "q": "D'où mesuraient-ils souvent les angles ?",
+      "q": "D'où est-ce qu'ils mesuraient souvent les angles ?",
       "r": "du haut des clochers",
       "f": [
        "du fond des rivières",
@@ -6982,7 +6982,7 @@ const SAVANTS = [
   "titre": "Sophie Germain, « Monsieur Le Blanc »",
   "questions": [
    {
-    "q": "Sous quel nom Sophie Germain écrivait-elle aux savants ?",
+    "q": "Sous quel nom est-ce que Sophie Germain écrivait aux savants ?",
     "r": "Monsieur Le Blanc",
     "f": [
      "Monsieur Le Noir",
@@ -7009,7 +7009,7 @@ const SAVANTS = [
     "e": "<strong>23</strong> n'a que 1 et 23 comme diviseurs ; 21 = 3 × 7 et 27 = 3 × 9."
    },
    {
-    "q": "Pourquoi Sophie Germain n'a-t-elle pas pu suivre les cours de l'École polytechnique ?",
+    "q": "Pourquoi est-ce que Sophie Germain n'a pas pu suivre les cours de l'École polytechnique ?",
     "r": "elle était interdite aux femmes",
     "f": [
      "elle habitait trop loin",
@@ -7018,7 +7018,7 @@ const SAVANTS = [
     "e": "L'École polytechnique était <strong>interdite aux femmes</strong>."
    },
    {
-    "q": "Quel prix a-t-elle gagné en 1816 ?",
+    "q": "Quel prix est-ce qu'elle a gagné en 1816 ?",
     "r": "le grand prix de l'Académie des sciences",
     "f": [
      "le prix Nobel",
@@ -7050,7 +7050,7 @@ const SAVANTS = [
     "texte": "Je suis la tour Eiffel. J'ai été construite à Paris pour l'Exposition universelle de 1889, qui fêtait les cent ans de la Révolution française. [image: https://upload.wikimedia.org/wikipedia/commons/8/87/Gustave_Eiffel_1888_Nadar_%28cropped%29.jpg | Gustave Eiffel photographié par Nadar en 1888 | 5] Je porte le nom de l'ingénieur Gustave Eiffel, dont l'entreprise m'a construite. Deux de ses ingénieurs, Maurice Koechlin et Émile Nouguier, ont eu l'idée de mon dessin. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Louis-Emile_Durandelle%2C_The_Eiffel_Tower_-_State_of_the_Construction%2C_1888.jpg/1280px-Louis-Emile_Durandelle%2C_The_Eiffel_Tower_-_State_of_the_Construction%2C_1888.jpg | La tour Eiffel en construction, photographiée par Louis-Émile Durandelle en 1888 | enchaîné 10] Mon chantier a duré un peu plus de deux ans. Je suis faite de plus de dix-huit mille pièces de fer, assemblées par deux millions et demi de rivets. [image: https://upload.wikimedia.org/wikipedia/commons/f/f7/La_construction_de_la_Tour_Eiffel_en_1888.jpg | Le chantier de la tour Eiffel en 1888 | enchaîné 10] Chaque pièce a été calculée à l'avance. Les ingénieurs savaient comment le fer se déforme un peu sous le poids et sous la force du vent, puis reprend sa forme : c'est l'élasticité. Sophie Germain a été l'une des premières à mettre cette science en équations. Grâce à ces calculs, je peux me balancer de quelques centimètres sous le vent sans jamais tomber. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Les_savants_de_la_Tour_Eiffel.jpg/1280px-Les_savants_de_la_Tour_Eiffel.jpg | Des noms de savants gravés sur la frise du premier étage de la tour Eiffel | enchaîné 10] Sur ma frise, Gustave Eiffel a fait graver les noms de soixante-douze savants français, comme Navier et Cauchy, qui ont travaillé sur l'élasticité. Le nom de Sophie Germain n'y figure pas : aucune femme n'a été choisie. [image: https://upload.wikimedia.org/wikipedia/commons/5/5c/Eiffel_Tower_and_Exposition_Universelle_at_night%2C_Paris%2C_1889.jpg | La tour Eiffel illuminée pendant l'Exposition universelle de 1889 | enchaîné 10] Avec mes trois cents mètres, j'ai été pendant une quarantaine d'années le plus haut monument du monde. Aujourd'hui, je sers encore d'antenne pour la radio et la télévision, et je reçois des millions de visiteurs chaque année. [retour | 5]",
     "questions": [
      {
-      "q": "Pour quel événement la tour Eiffel a-t-elle été construite ?",
+      "q": "Pour quel événement est-ce que la tour Eiffel a été construite ?",
       "r": "l'Exposition universelle de 1889",
       "f": [
        "les Jeux olympiques de 1924",
@@ -7068,7 +7068,7 @@ const SAVANTS = [
       "e": "C'est <strong>l'élasticité</strong>, que Sophie Germain a été l'une des premières à mettre en équations."
      },
      {
-      "q": "Pourquoi le nom de Sophie Germain n'est-il pas gravé sur la tour ?",
+      "q": "Pourquoi est-ce que le nom de Sophie Germain n'est pas gravé sur la tour ?",
       "r": "aucune femme n'a été choisie parmi les 72 savants",
       "f": [
        "elle était étrangère",
@@ -7111,7 +7111,7 @@ const SAVANTS = [
     "e": "Pour <strong>la machine analytique</strong> imaginée par Charles Babbage."
    },
    {
-    "q": "Comment cette machine devait-elle recevoir ses instructions ?",
+    "q": "Comment est-ce que cette machine devait recevoir ses instructions ?",
     "r": "par des cartes perforées",
     "f": [
      "par la voix",
@@ -7584,7 +7584,7 @@ SAVANTS.push(...[
     "e": "C'est <strong>Johannes Vermeer</strong>."
    },
    {
-    "q": "Pourquoi pesait-on l'or et l'argent autrefois ?",
+    "q": "Pourquoi est-ce qu'on pesait l'or et l'argent autrefois ?",
     "r": "pour connaître leur valeur",
     "f": [
      "pour les faire fondre",
@@ -7619,7 +7619,7 @@ SAVANTS.push(...[
   "texte": "Tu viens d'apprendre à reconnaître les figures planes : le carré, le rectangle, le triangle, le cercle. Voici l'un des tableaux les plus étonnants du vingtième siècle : un carré noir, sur un fond blanc. C'est tout. Il a été peint en 1915 par le peintre russe Kasimir Malevitch. Il est à Moscou. Pourquoi peindre seulement un carré ? Malevitch voulait une peinture qui ne représente plus rien du monde réel : ni personne, ni paysage, ni objet. Seulement une forme et une couleur. On appelle cela l'art abstrait. Le carré, avec ses quatre côtés égaux et ses quatre angles droits, était pour lui la forme la plus simple et la plus pure. Quand il l'a exposé pour la première fois, Malevitch l'a accroché tout en haut, dans un coin de la salle, comme on accrochait les objets les plus précieux dans les maisons russes. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Woodcutter_by_Kazimir_Malevich.jpg?width=1280 | Le Bûcheron, peint par Malevitch quelques années plus tôt | 5] Quelques années plus tôt, Malevitch peignait encore des personnages, comme ce bûcheron fait de cylindres et de cônes. Peu à peu, il n'a gardé que les formes. Dans l'exercice suivant, tu vas découvrir les solides. [retour | 5]",
   "questions": [
    {
-    "q": "Quelle figure Malevitch a-t-il peinte en noir ?",
+    "q": "Quelle figure est-ce que Malevitch a peinte en noir ?",
     "r": "un carré",
     "f": [
      "un cercle",
@@ -7628,7 +7628,7 @@ SAVANTS.push(...[
     "e": "C'est un <strong>carré</strong> noir sur fond blanc."
    },
    {
-    "q": "Combien un carré a-t-il de côtés égaux ?",
+    "q": "Combien est-ce qu'un carré a de côtés égaux ?",
     "r": "quatre",
     "f": [
      "trois",
@@ -7637,7 +7637,7 @@ SAVANTS.push(...[
     "e": "Le carré a <strong>quatre</strong> côtés égaux et quatre angles droits."
    },
    {
-    "q": "Comment appelle-t-on un art qui ne représente rien du monde réel ?",
+    "q": "Comment nommer un art qui ne représente rien du monde réel ?",
     "r": "l'art abstrait",
     "f": [
      "le portrait",
@@ -7770,7 +7770,7 @@ SAVANTS.push(...[
     "e": "Le grand <strong>carré rouge</strong>, en haut à droite."
    },
    {
-    "q": "Comment calcule-t-on l'aire d'un rectangle ?",
+    "q": "Comment est-ce qu'on calcule l'aire d'un rectangle ?",
     "r": "longueur × largeur",
     "f": [
      "longueur + largeur",
@@ -7934,7 +7934,7 @@ SAVANTS.push(...[
   "texte": "Tu viens de compter avec la monnaie. C'est le travail de tous les jours du caissier, ou de la caissière. Au supermarché, le caissier passe chaque article devant le lecteur : un petit bip, et le prix s'affiche. À la fin, la caisse fait l'addition et annonce le total. Si le client paie avec un billet, le caissier doit rendre la monnaie. Par exemple, pour un achat de sept euros payé avec un billet de dix euros, il rend trois euros. Pour rendre la monnaie, on peut compter en avançant : sept euros, plus un, huit, plus deux, dix. On a rendu trois euros. Le caissier doit être attentif, aimable et rapide, car les clients attendent. Le soir, il compte l'argent de sa caisse pour vérifier qu'il ne manque rien.",
   "questions": [
    {
-    "q": "Un achat de 7 € est payé avec un billet de 10 €. Combien le caissier rend-il ?",
+    "q": "Un achat de 7 € est payé avec un billet de 10 €. Combien est-ce que le caissier rend ?",
     "r": "3 €",
     "f": [
      "17 €",
@@ -8002,7 +8002,7 @@ SAVANTS.push(...[
     "e": "Il fabrique <strong>des meubles, des portes et des fenêtres</strong>."
    },
    {
-    "q": "Pourquoi les coins d'une porte doivent-ils être des angles droits ?",
+    "q": "Pourquoi est-ce que les coins d'une porte doivent être des angles droits ?",
     "r": "pour qu'elle ferme bien",
     "f": [
      "pour qu'elle soit plus lourde",
@@ -8034,7 +8034,7 @@ SAVANTS.push(...[
   "texte": "Tu viens d'apprendre à te repérer sur un quadrillage. Un livreur se repère toute la journée ! Le livreur apporte des colis, des courses ou des repas chez les gens. Il roule à vélo, en scooter, en camionnette, et de plus en plus souvent en vélo cargo, comme celui-ci, qui ne pollue pas. Pour trouver chaque adresse, il suit un plan, souvent sur son téléphone. Les plans des villes sont parfois quadrillés : une lettre pour les colonnes, un chiffre pour les lignes, comme B3. Tu sais faire ! Le livreur organise sa tournée pour faire le moins de chemin possible. Il doit être ponctuel et prendre soin des paquets. Avec les achats sur Internet, il y a de plus en plus de livreurs dans les villes.",
   "questions": [
    {
-    "q": "De quoi le livreur a-t-il besoin pour trouver une adresse ?",
+    "q": "De quoi est-ce que le livreur a besoin pour trouver une adresse ?",
     "r": "d'un plan",
     "f": [
      "d'une équerre",
@@ -8184,7 +8184,7 @@ SAVANTS.push(...[
   "texte": "Tu viens de calculer le volume du pavé droit. Le magasinier fait ce calcul pour ranger un entrepôt ! Dans un entrepôt, le magasinier reçoit les camions de marchandises, vérifie qu'il ne manque rien, puis range chaque carton à sa place, sur de hautes étagères. Les cartons sont presque toujours des pavés droits. Pour savoir combien de cartons tiennent dans un rayon, il faut penser au volume : longueur, fois largeur, fois hauteur. Par exemple, un rayon long de quatre cartons, large de deux et haut de trois peut en contenir quatre fois deux fois trois, soit vingt-quatre. Ensuite, quand une commande arrive, le magasinier prépare le colis. Tout est noté sur ordinateur : on sait toujours où se trouve chaque article. Pour monter les palettes en hauteur, il travaille avec un cariste.",
   "questions": [
    {
-    "q": "Comment calcule-t-on le volume d'un pavé droit ?",
+    "q": "Comment est-ce qu'on calcule le volume d'un pavé droit ?",
     "r": "longueur × largeur × hauteur",
     "f": [
      "longueur + largeur",
@@ -8234,7 +8234,7 @@ SAVANTS.push(...[
   "texte": "Tu viens d'apprendre à convertir les mesures. Pour un infirmier, une erreur de conversion peut être grave : il faut être très précis ! L'infirmier, ou l'infirmière, travaille à l'hôpital, dans une école ou va chez les malades. Il fait les piqûres, les pansements, les prises de sang, et donne les médicaments prescrits par le médecin. Les médicaments liquides se mesurent en millilitres. Un litre, c'est mille millilitres ; un centilitre, c'est dix millilitres. Si le médecin demande cinq millilitres de sirop, l'infirmier les mesure avec une seringue ou un gobelet gradué, jamais à l'œil. Il surveille aussi la température, la tension et le cœur des malades, et les rassure. C'est un métier où il faut à la fois de la rigueur et de la gentillesse.",
   "questions": [
    {
-    "q": "Combien de millilitres y a-t-il dans un litre ?",
+    "q": "Combien de millilitres est-ce qu'il y a dans un litre ?",
     "r": "1 000 mL",
     "f": [
      "100 mL",
@@ -8243,7 +8243,7 @@ SAVANTS.push(...[
     "e": "1 L = <strong>1 000 mL</strong>."
    },
    {
-    "q": "Combien de millilitres y a-t-il dans un centilitre ?",
+    "q": "Combien de millilitres est-ce qu'il y a dans un centilitre ?",
     "r": "10 mL",
     "f": [
      "100 mL",
@@ -8252,7 +8252,7 @@ SAVANTS.push(...[
     "e": "1 cL = <strong>10 mL</strong>."
    },
    {
-    "q": "Avec quoi l'infirmier mesure-t-il un médicament liquide ?",
+    "q": "Avec quoi est-ce que l'infirmier mesure un médicament liquide ?",
     "r": "une seringue ou un gobelet gradué",
     "f": [
      "à l'œil",
@@ -8334,7 +8334,7 @@ SAVANTS.push(...[
   "texte": "Tu viens de travailler la proportionnalité. En cuisine, on s'en sert tout le temps ! Une recette de crêpes pour quatre personnes demande deux cents grammes de farine et deux œufs. Pour huit personnes, c'est deux fois plus : quatre cents grammes de farine et quatre œufs. Pour deux personnes, deux fois moins. Le cuisinier de restaurant prépare chaque jour des repas pour des dizaines de clients. Il commande les produits, épluche, coupe, fait cuire, goûte et assaisonne. Il dresse les assiettes pour qu'elles soient belles. En cuisine, tout va vite et il fait chaud. Il faut de l'organisation, de la propreté et du goût ! Il y a plus de quatre cents ans, le peintre espagnol Velázquez a montré une vieille femme qui fait cuire des œufs dans un plat de terre. Regarde comme il a peint les œufs, le pot de cuivre, le melon : on croirait pouvoir les toucher.",
   "questions": [
    {
-    "q": "Une recette pour 4 demande 2 œufs. Combien en faut-il pour 8 ?",
+    "q": "Une recette pour 4 demande 2 œufs. Combien est-ce qu'il en faut pour 8 ?",
     "r": "4",
     "f": [
      "6",
@@ -8393,7 +8393,7 @@ SAVANTS.push(...[
     "e": "4 × 2,5 = <strong>10 m²</strong>."
    },
    {
-    "q": "Un litre couvre 10 m². Combien faut-il pour deux couches sur 10 m² ?",
+    "q": "Un litre couvre 10 m². Combien est-ce qu'il faut pour deux couches sur 10 m² ?",
     "r": "2 litres",
     "f": [
      "1 litre",
@@ -8493,7 +8493,7 @@ SAVANTS.push(...[
     "e": "600 ÷ 75 = <strong>8 heures</strong>."
    },
    {
-    "q": "Pourquoi le chauffeur doit-il faire des pauses ?",
+    "q": "Pourquoi est-ce que le chauffeur doit faire des pauses ?",
     "r": "pour éviter les accidents dus à la fatigue",
     "f": [
      "pour manger plus",
@@ -8502,7 +8502,7 @@ SAVANTS.push(...[
     "e": "Pour <strong>éviter les accidents dus à la fatigue</strong>."
    },
    {
-    "q": "En quelle unité mesure-t-on une vitesse sur la route ?",
+    "q": "En quelle unité est-ce qu'on mesure une vitesse sur la route ?",
     "r": "en kilomètres par heure",
     "f": [
      "en kilogrammes",
@@ -8657,7 +8657,7 @@ SAVANTS.push(...[
     "e": "Il porte <strong>le maillot jaune</strong>."
    },
    {
-    "q": "En quelle année le Tour de France a-t-il été créé ?",
+    "q": "En quelle année est-ce que le Tour de France a été créé ?",
     "r": "1903",
     "f": [
      "1789",
@@ -8698,7 +8698,7 @@ SAVANTS.push(...[
     "e": "10,02 < 10,20 : <strong>10,02 s</strong> est le plus rapide."
    },
    {
-    "q": "À quelle précision chronomètre-t-on un cent mètres ?",
+    "q": "À quelle précision est-ce qu'on chronomètre un cent mètres ?",
     "r": "au centième de seconde",
     "f": [
      "à la minute",
@@ -8757,7 +8757,7 @@ SAVANTS.push(...[
     "e": "e4 = <strong>colonne e, ligne 4</strong>."
    },
    {
-    "q": "Où le jeu d'échecs est-il né ?",
+    "q": "Où est-ce que le jeu d'échecs est né ?",
     "r": "en Inde",
     "f": [
      "en France",

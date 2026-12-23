@@ -70,7 +70,7 @@
          la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
          Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v44';
+const APP_VERSION = 'v45';
 
 
 const $ = (id) => document.getElementById(id);
@@ -948,24 +948,24 @@ Cette leçon vaut bien un fromage, sans doute. »
 Le Corbeau, honteux et confus,
 Jura, mais un peu tard, qu'on ne l'y prendrait plus.`, q: [
       ['Que tient le Corbeau dans son bec ?', 'un fromage', ['une galette', 'un morceau de pain'], 'Le deuxième vers le dit : il « tenait en son bec <strong>un fromage</strong> ».'],
-      ['Pourquoi le Renard fait-il des compliments au Corbeau ?', 'pour lui prendre son fromage', ['parce qu\'il le trouve vraiment beau', 'pour devenir son ami'], 'Le Renard est « par l\'odeur alléché » : il veut le fromage. Ses compliments sont un piège : il flatte le Corbeau <strong>pour lui prendre son fromage</strong>.'],
-      ['Que se passe-t-il quand le Corbeau ouvre son bec pour chanter ?', 'il laisse tomber le fromage', ['il chante très bien', 'il s\'envole'], 'Il « ouvre un large bec, <strong>laisse tomber sa proie</strong> » : le fromage tombe, et le Renard s\'en saisit.'],
+      ['Pourquoi est-ce que le Renard fait des compliments au Corbeau ?', 'pour lui prendre son fromage', ['parce qu\'il le trouve vraiment beau', 'pour devenir son ami'], 'Le Renard est « par l\'odeur alléché » : il veut le fromage. Ses compliments sont un piège : il flatte le Corbeau <strong>pour lui prendre son fromage</strong>.'],
+      ['Qu\'est-ce qui se passe quand le Corbeau ouvre son bec pour chanter ?', 'il laisse tomber le fromage', ['il chante très bien', 'il s\'envole'], 'Il « ouvre un large bec, <strong>laisse tomber sa proie</strong> » : le fromage tombe, et le Renard s\'en saisit.'],
       ['Que veut dire « tout flatteur vit aux dépens de celui qui l\'écoute » ?', 'celui qui fait des compliments en profite', ['il faut toujours écouter les compliments', 'les flatteurs sont pauvres'], 'C\'est la <strong>morale</strong> : celui qui fait de faux compliments <strong>en profite</strong>, aux dépens de celui qui le croit.'],
       ['À la fin, comment se sent le Corbeau ?', 'honteux', ['fier', 'content'], 'Le Corbeau est « <strong>honteux</strong> et confus » : il a compris qu\'il s\'est fait avoir.'],
       ['Quel est le genre de ce texte ?', 'une fable', ['un conte', 'un documentaire'], 'Des animaux qui parlent, une petite histoire, et une leçon, la morale : c\'est une <strong>fable</strong>.'],
     ] },
     { titre: 'Le secret de Lou', source: MNEMO, texte: `Ce matin-là, Lou se réveilla très tôt. Dehors, il neigeait. Elle enfila ses bottes rouges et courut dans le jardin. Près du vieux pommier, elle découvrit de petites traces dans la neige. « Qui est passé par ici ? » se demanda-t-elle. Elle suivit les traces jusqu'à la cabane du jardin. Là, blotti dans un panier, un chaton tout gris tremblait de froid. Lou le prit dans ses bras et le ramena à la maison. Depuis ce jour, Flocon ne la quitte plus.`, q: [
       ['À quel moment de l\'année se passe l\'histoire ?', 'en hiver', ['en été', 'au printemps'], 'Il <strong>neige</strong> et le chaton tremble de froid : nous sommes <strong>en hiver</strong>. Le texte ne le dit pas, mais les indices le montrent.'],
-      ['Où Lou découvre-t-elle les traces ?', 'près du vieux pommier', ['devant la maison', 'dans la cabane'], 'Le texte le dit : « <strong>Près du vieux pommier</strong>, elle découvrit de petites traces dans la neige. »'],
+      ['Où est-ce que Lou découvre les traces ?', 'près du vieux pommier', ['devant la maison', 'dans la cabane'], 'Le texte le dit : « <strong>Près du vieux pommier</strong>, elle découvrit de petites traces dans la neige. »'],
       ['Qui a laissé les traces dans la neige ?', 'un chaton', ['un renard', 'un oiseau'], 'Les traces mènent à la cabane, où Lou trouve <strong>un chaton</strong> tout gris.'],
-      ['Pourquoi le chaton tremble-t-il ?', 'parce qu\'il a froid', ['parce qu\'il a peur de Lou', 'parce qu\'il a faim'], 'Le texte le dit : il « tremblait <strong>de froid</strong> ».'],
+      ['Pourquoi est-ce que le chaton tremble ?', 'parce qu\'il a froid', ['parce qu\'il a peur de Lou', 'parce qu\'il a faim'], 'Le texte le dit : il « tremblait <strong>de froid</strong> ».'],
       ['Qui est Flocon ?', 'le chaton', ['le chien de Lou', 'le frère de Lou'], 'À la fin, <strong>Flocon</strong>, c\'est le nom donné <strong>au chaton</strong> : il ne quitte plus Lou.'],
-      ['Pourquoi le chaton s\'appelle-t-il Flocon ?', 'parce que Lou l\'a trouvé dans la neige', ['parce qu\'il est tout blanc', 'parce qu\'il aime le froid'], 'Lou l\'a <strong>trouvé un jour de neige</strong> : un flocon, c\'est un petit morceau de neige. (Le chaton est gris, pas blanc !)'],
+      ['Pourquoi est-ce que le chaton s\'appelle Flocon ?', 'parce que Lou l\'a trouvé dans la neige', ['parce qu\'il est tout blanc', 'parce qu\'il aime le froid'], 'Lou l\'a <strong>trouvé un jour de neige</strong> : un flocon, c\'est un petit morceau de neige. (Le chaton est gris, pas blanc !)'],
     ] },
     { titre: 'Le Petit Chaperon rouge (le début)', source: 'Charles Perrault, <em>Contes</em>, 1697', texte: `Il était une fois une petite fille de Village, la plus jolie qu'on eût su voir ; sa mère en était folle, et sa mère-grand plus folle encore. Cette bonne femme lui fit faire un petit chaperon rouge, qui lui seyait si bien, que partout on l'appelait le Petit Chaperon rouge. Un jour, sa mère, ayant cuit et fait des galettes, lui dit : « Va voir comment se porte ta mère-grand, car on m'a dit qu'elle était malade. Porte-lui une galette et ce petit pot de beurre. » Le petit Chaperon rouge partit aussitôt pour aller chez sa mère-grand, qui demeurait dans un autre Village.`, q: [
-      ['Pourquoi appelle-t-on la petite fille « le Petit Chaperon rouge » ?', 'parce qu\'elle porte un petit chaperon rouge', ['parce qu\'elle a les cheveux roux', 'parce qu\'elle aime les fraises'], 'Sa mère-grand lui a fait faire <strong>un petit chaperon rouge</strong>, une sorte de capuche, qui lui va si bien qu\'on l\'appelle ainsi.'],
+      ['Pourquoi est-ce qu\'on appelle la petite fille « le Petit Chaperon rouge » ?', 'parce qu\'elle porte un petit chaperon rouge', ['parce qu\'elle a les cheveux roux', 'parce qu\'elle aime les fraises'], 'Sa mère-grand lui a fait faire <strong>un petit chaperon rouge</strong>, une sorte de capuche, qui lui va si bien qu\'on l\'appelle ainsi.'],
       ['Que veut dire « mère-grand » ?', 'grand-mère', ['grande sœur', 'marraine'], 'C\'est l\'ancienne façon de dire <strong>grand-mère</strong> : ce conte a plus de trois cents ans.'],
-      ['Pourquoi sa mère l\'envoie-t-elle chez sa mère-grand ?', 'parce que la mère-grand est malade', ['pour qu\'elle apprenne à cuisiner', 'parce que c\'est son anniversaire'], 'La mère dit : « on m\'a dit qu\'elle <strong>était malade</strong> ».'],
+      ['Pourquoi est-ce que sa mère l\'envoie chez sa mère-grand ?', 'parce que la mère-grand est malade', ['pour qu\'elle apprenne à cuisiner', 'parce que c\'est son anniversaire'], 'La mère dit : « on m\'a dit qu\'elle <strong>était malade</strong> ».'],
       ['Que doit porter le Petit Chaperon rouge ?', 'une galette et un petit pot de beurre', ['un panier de fraises', 'un bouquet de fleurs'], '« Porte-lui <strong>une galette et ce petit pot de beurre</strong>. »'],
       ['Quels mots montrent que c\'est un conte ?', '« Il était une fois »', ['« Un jour, sa mère »', '« dans un autre Village »'], '<strong>« Il était une fois »</strong> : c\'est la formule qui ouvre les contes.'],
       ['Où habite la mère-grand ?', 'dans un autre village', ['dans la même maison', 'dans un château'], 'Elle « demeurait <strong>dans un autre Village</strong> » : demeurer veut dire habiter.'],
@@ -973,24 +973,24 @@ Jura, mais un peu tard, qu'on ne l'y prendrait plus.`, q: [
     { titre: 'Le hérisson', source: MNEMO, texte: `Le hérisson est un petit mammifère. Son dos est couvert de piquants : il en a environ six mille ! Quand il a peur, il se roule en boule. Le hérisson chasse la nuit : il mange des insectes, des limaces et des vers de terre. En hiver, quand il fait froid et qu'il n'y a plus d'insectes, il s'endort dans un nid de feuilles : il hiberne jusqu'au printemps.`, q: [
       ['Combien de piquants le hérisson a-t-il, environ ?', 'six mille', ['six cents', 'soixante'], 'Le texte le dit : « il en a environ <strong>six mille</strong> ! »'],
       ['Que fait le hérisson quand il a peur ?', 'il se roule en boule', ['il s\'enfuit très vite', 'il creuse un trou'], '« Quand il a peur, <strong>il se roule en boule</strong> » : ses piquants le protègent.'],
-      ['Quand le hérisson chasse-t-il ?', 'la nuit', ['le matin', 'à midi'], '« Le hérisson chasse <strong>la nuit</strong>. »'],
+      ['Quand est-ce que le hérisson chasse ?', 'la nuit', ['le matin', 'à midi'], '« Le hérisson chasse <strong>la nuit</strong>. »'],
       ['Que veut dire « il hiberne » ?', 'il dort tout l\'hiver', ['il part dans un pays chaud', 'il change de couleur'], 'Hiberner, c\'est <strong>dormir tout l\'hiver</strong>, jusqu\'au printemps, quand il n\'y a plus rien à manger.'],
-      ['Ce texte est-il une histoire inventée ?', 'non, il explique le vrai monde', ['oui, c\'est un conte', 'oui, c\'est une fable'], 'Il n\'y a pas de personnage ni d\'histoire : le texte <strong>explique</strong> comment vit le hérisson. C\'est un <strong>documentaire</strong>.'],
+      ['Est-ce que ce texte est une histoire inventée ?', 'non, il explique le vrai monde', ['oui, c\'est un conte', 'oui, c\'est une fable'], 'Il n\'y a pas de personnage ni d\'histoire : le texte <strong>explique</strong> comment vit le hérisson. C\'est un <strong>documentaire</strong>.'],
     ] },
   ],
   cm: [
     { titre: 'La Chèvre de monsieur Seguin (le début)', source: 'Alphonse Daudet, <em>Lettres de mon moulin</em>, 1869', texte: `M. Seguin n'avait jamais eu de bonheur avec ses chèvres. Il les perdait toutes de la même façon : un beau matin, elles cassaient leur corde, s'en allaient dans la montagne, et là-haut le loup les mangeait. Ni les caresses de leur maître, ni la peur du loup, rien ne les retenait. C'étaient, paraît-il, des chèvres indépendantes, voulant à tout prix le grand air et la liberté.`, q: [
       ['Que veut dire « n\'avait jamais eu de bonheur avec ses chèvres » ?', 'il n\'avait jamais eu de chance avec elles', ['il n\'aimait pas ses chèvres', 'ses chèvres étaient tristes'], 'Ici, « bonheur » veut dire <strong>chance</strong> : toutes ses chèvres finissaient mal.'],
-      ['Que finissait-il par arriver à chaque chèvre ?', 'le loup la mangeait dans la montagne', ['elle tombait malade', 'elle revenait le soir'], 'Elles cassaient leur corde, partaient dans la montagne, et « là-haut <strong>le loup les mangeait</strong> ».'],
-      ['Pourquoi les chèvres partaient-elles ?', 'elles voulaient la liberté', ['elles avaient faim', 'leur maître était méchant'], 'Elles voulaient « à tout prix le grand air et <strong>la liberté</strong> », malgré les caresses de leur maître.'],
-      ['Que peut-on deviner pour la prochaine chèvre de M. Seguin ?', 'elle risque de partir à son tour', ['elle restera toujours dans l\'enclos', 'elle mangera le loup'], 'C\'est une <strong>inférence</strong> : toutes les chèvres sont parties de la même façon ; le lecteur devine que la suivante risque d\'en faire autant.'],
+      ['Qu\'est-ce qui finissait par arriver à chaque chèvre ?', 'le loup la mangeait dans la montagne', ['elle tombait malade', 'elle revenait le soir'], 'Elles cassaient leur corde, partaient dans la montagne, et « là-haut <strong>le loup les mangeait</strong> ».'],
+      ['Pourquoi est-ce que les chèvres partaient ?', 'elles voulaient la liberté', ['elles avaient faim', 'leur maître était méchant'], 'Elles voulaient « à tout prix le grand air et <strong>la liberté</strong> », malgré les caresses de leur maître.'],
+      ['Qu\'est-ce qu\'on peut deviner pour la prochaine chèvre de M. Seguin ?', 'elle risque de partir à son tour', ['elle restera toujours dans l\'enclos', 'elle mangera le loup'], 'C\'est une <strong>inférence</strong> : toutes les chèvres sont parties de la même façon ; le lecteur devine que la suivante risque d\'en faire autant.'],
       ['Que montrent les mots « paraît-il » ?', 'le narrateur rapporte ce qu\'on dit', ['le narrateur a vu les chèvres', 'c\'est M. Seguin qui parle'], 'Avec « <strong>paraît-il</strong> », le narrateur rapporte ce qu\'on raconte, sans l\'affirmer lui-même.'],
     ] },
     { titre: 'La tempête', source: MNEMO, texte: `Le vent se leva d'un coup. En quelques minutes, le ciel devint noir comme de l'encre et les vagues grossirent. Je m'agrippai au mât de toutes mes forces. Le capitaine hurlait des ordres que personne n'entendait. Soudain, une vague énorme balaya le pont et emporta notre dernier canot. Je fermai les yeux. Quand je les rouvris, la mer s'était calmée, et, au loin, une ligne verte se dessinait : une île.`, q: [
       ['Qui raconte cette histoire ?', 'un personnage qui était sur le bateau', ['le capitaine', 'un narrateur qui n\'est pas dans l\'histoire'], 'Le narrateur dit « <strong>je</strong> » : il était sur le bateau, il participe à l\'histoire. C\'est un récit à la première personne.'],
       ['Que ressent le narrateur pendant la tempête ?', 'de la peur', ['de la joie', 'de l\'ennui'], 'Il ne le dit pas, mais on le devine : il s\'<strong>agrippe</strong> au mât et <strong>ferme les yeux</strong>. C\'est une inférence.'],
       ['Quel mot annonce un événement brusque ?', 'soudain', ['quand', 'au loin'], '<strong>Soudain</strong> annonce un événement brusque et inattendu : la vague énorme.'],
-      ['« Le ciel devint noir comme de l\'encre » : de quoi s\'agit-il ?', 'une comparaison', ['une morale', 'une réplique'], 'Le ciel est comparé à l\'encre avec le mot « <strong>comme</strong> » : c\'est une <strong>comparaison</strong>, qui aide à voir.'],
+      ['« Le ciel devint noir comme de l\'encre » : de quoi est-ce qu\'il s\'agit ?', 'une comparaison', ['une morale', 'une réplique'], 'Le ciel est comparé à l\'encre avec le mot « <strong>comme</strong> » : c\'est une <strong>comparaison</strong>, qui aide à voir.'],
       ['Que découvre le narrateur à la fin ?', 'une île', ['un autre bateau', 'le port'], '« Au loin, une ligne verte se dessinait : <strong>une île</strong>. »'],
       ['À quel genre appartient ce texte ?', 'un récit d\'aventure', ['un récit policier', 'une fable'], 'Un voyage, un danger, la découverte d\'une île : c\'est un <strong>récit d\'aventure</strong>.'],
     ] },
@@ -1006,11 +1006,11 @@ Tu seras châtié de ta témérité. »`, q: [
       ['Où se trouve la morale de cette fable ?', 'au début', ['à la fin', 'il n\'y en a pas'], 'Ici, La Fontaine annonce la morale <strong>dès le premier vers</strong> : « La raison du plus fort est toujours la meilleure ».'],
       ['Que fait l\'Agneau ?', 'il boit dans un ruisseau', ['il dort dans un pré', 'il cherche sa mère'], '« Se désaltérer », c\'est <strong>boire</strong> pour calmer sa soif ; « une onde pure », c\'est une eau claire.'],
       ['Que veut dire « à jeun » ?', 'qui n\'a pas mangé', ['qui est très jeune', 'qui est fatigué'], 'Être <strong>à jeun</strong>, c\'est n\'avoir rien mangé : le Loup a faim.'],
-      ['Pourquoi le Loup accuse-t-il l\'Agneau ?', 'pour avoir un prétexte pour le manger', ['parce que l\'Agneau a vraiment sali l\'eau', 'pour lui faire peur et s\'en aller'], 'Le Loup a faim : son accusation est un <strong>prétexte</strong>. C\'est ce que dit la morale : le plus fort trouve toujours une « raison ».'],
+      ['Pourquoi est-ce que le Loup accuse l\'Agneau ?', 'pour avoir un prétexte pour le manger', ['parce que l\'Agneau a vraiment sali l\'eau', 'pour lui faire peur et s\'en aller'], 'Le Loup a faim : son accusation est un <strong>prétexte</strong>. C\'est ce que dit la morale : le plus fort trouve toujours une « raison ».'],
       ['Que veut dire la morale ?', 'le plus fort impose sa loi, même injuste', ['le plus fort a toujours raison, c\'est juste', 'il faut être fort pour gagner'], 'La Fontaine dénonce l\'injustice : <strong>le plus fort impose sa loi</strong>, même quand il a tort.'],
     ] },
     { titre: 'Le voleur de tarte', source: MNEMO, texte: `Quand le commissaire Bastide entra dans la cuisine, la fenêtre était grande ouverte et la tarte aux pommes avait disparu. Sur le rebord, il remarqua de la farine et une petite plume grise. Dans le jardin, des empreintes menaient jusqu'au poulailler. Le commissaire sourit : « Inutile de chercher plus loin, dit-il. Notre voleur a des ailes ! »`, q: [
-      ['Quels indices le commissaire trouve-t-il ?', 'de la farine, une plume grise et des empreintes', ['un gant et une lettre', 'des miettes sur la table'], 'Il remarque <strong>de la farine</strong> et <strong>une plume grise</strong> sur le rebord, puis <strong>des empreintes</strong> jusqu\'au poulailler.'],
+      ['Quels indices est-ce que le commissaire trouve ?', 'de la farine, une plume grise et des empreintes', ['un gant et une lettre', 'des miettes sur la table'], 'Il remarque <strong>de la farine</strong> et <strong>une plume grise</strong> sur le rebord, puis <strong>des empreintes</strong> jusqu\'au poulailler.'],
       ['Qui est le voleur ?', 'un oiseau du poulailler', ['le cuisinier', 'un enfant de la maison'], 'Une plume, des empreintes vers le poulailler, « un voleur qui a des ailes » : c\'est <strong>une poule ou un oiseau du poulailler</strong>. Le texte ne le dit pas : il faut le déduire des indices.'],
       ['À quel genre appartient ce texte ?', 'un récit policier', ['un conte', 'un mythe'], 'Un commissaire, un vol, des indices, une enquête : c\'est un <strong>récit policier</strong>.'],
       ['Quel est le registre de ce texte ?', 'comique', ['tragique', 'pathétique'], 'La fin fait sourire : le voleur est un oiseau ! Le registre est <strong>comique</strong>. Un récit policier (genre) n\'est pas toujours dramatique.'],
@@ -1022,14 +1022,14 @@ Tu seras châtié de ta témérité. »`, q: [
       ['Qui est « cet homme subtil » ?', 'Ulysse', ['Achille', 'Hercule'], 'C\'est <strong>Ulysse</strong>, le héros de l\'Odyssée, célèbre pour sa ruse (le cheval de Troie).'],
       ['À qui s\'adresse le poète ?', 'à la Muse', ['à Ulysse', 'aux dieux de l\'Olympe'], '« Dis-moi, <strong>Muse</strong> » : le poète demande à la Muse, déesse de l\'inspiration, de l\'aider à chanter le héros.'],
       ['Que veut dire « subtil » ici ?', 'rusé, ingénieux', ['très fort', 'très beau'], 'Ulysse est <strong>rusé</strong> : c\'est son intelligence, plus que sa force, qui le sauve.'],
-      ['Quelle ville Ulysse a-t-il renversée ?', 'Troie', ['Athènes', 'Rome'], 'Ulysse a pris la citadelle de <strong>Troie</strong> grâce à la ruse du cheval de bois.'],
+      ['Quelle ville est-ce qu\'Ulysse a renversée ?', 'Troie', ['Athènes', 'Rome'], 'Ulysse a pris la citadelle de <strong>Troie</strong> grâce à la ruse du cheval de bois.'],
       ['Quel est le registre de ce début ?', 'épique', ['comique', 'lyrique'], 'Le texte grandit les exploits et les souffrances d\'un héros : c\'est le registre <strong>épique</strong>.'],
       ['À quel genre appartient l\'Odyssée ?', 'l\'épopée', ['le roman policier', 'la fable'], 'Un long poème qui chante les exploits d\'un héros et l\'intervention des dieux : c\'est une <strong>épopée</strong>.'],
     ] },
     { titre: 'L\'Avare (acte IV, scène 7)', source: 'Molière, <em>L\'Avare</em>, 1668', texte: `HARPAGON. <em>(Il crie au voleur dès le jardin, et vient sans chapeau.)</em> Au voleur ! au voleur ! à l'assassin ! au meurtrier ! Justice, juste Ciel ! je suis perdu, je suis assassiné, on m'a coupé la gorge, on m'a dérobé mon argent. Qui peut-ce être ? Qu'est-il devenu ? Où est-il ? Où se cache-t-il ? Que ferai-je pour le trouver ? Où courir ? Où ne pas courir ?`, q: [
-      ['Qu\'a-t-on volé à Harpagon ?', 'son argent', ['son chapeau', 'sa maison'], '« On m\'a dérobé <strong>mon argent</strong> » : sa cassette pleine d\'or.'],
-      ['Harpagon a-t-il vraiment été assassiné ?', 'non, il exagère', ['oui, il est blessé', 'on ne le sait pas'], 'Il <strong>exagère</strong> : perdre son argent, pour cet avare, c\'est comme mourir. C\'est une hyperbole, qui fait rire.'],
-      ['Comment appelle-t-on la phrase en italique entre parenthèses ?', 'une didascalie', ['une réplique', 'un aparté'], 'C\'est une <strong>didascalie</strong> : une indication pour l\'acteur, qui n\'est pas dite sur scène.'],
+      ['Qu\'est-ce qu\'on a volé à Harpagon ?', 'son argent', ['son chapeau', 'sa maison'], '« On m\'a dérobé <strong>mon argent</strong> » : sa cassette pleine d\'or.'],
+      ['Est-ce qu\'Harpagon a vraiment été assassiné ?', 'non, il exagère', ['oui, il est blessé', 'on ne le sait pas'], 'Il <strong>exagère</strong> : perdre son argent, pour cet avare, c\'est comme mourir. C\'est une hyperbole, qui fait rire.'],
+      ['Comment nommer la phrase en italique entre parenthèses ?', 'une didascalie', ['une réplique', 'un aparté'], 'C\'est une <strong>didascalie</strong> : une indication pour l\'acteur, qui n\'est pas dite sur scène.'],
       ['Harpagon est seul en scène et parle longtemps. Comment nommer ce passage ?', 'un monologue', ['un dialogue', 'un aparté'], 'Un personnage seul qui parle, c\'est un <strong>monologue</strong>.'],
       ['Quel est le registre de cette scène ?', 'comique', ['tragique', 'épique'], 'Les exagérations et les questions qui s\'enchaînent font rire : le registre est <strong>comique</strong>. L\'Avare est une comédie.'],
     ] },
@@ -1048,9 +1048,9 @@ Ni les voiles au loin descendant vers Harfleur,
 Et quand j'arriverai, je mettrai sur ta tombe
 Un bouquet de houx vert et de bruyère en fleur.`, q: [
       ['Où va le poète, à la fin ?', 'sur une tombe', ['à un rendez-vous d\'amour', 'au bord de la mer'], 'Le dernier vers révèle tout : « je mettrai <strong>sur ta tombe</strong> ». Hugo va sur la tombe de sa fille Léopoldine, morte noyée.'],
-      ['Pourquoi le lecteur est-il surpris à la fin ?', 'on croyait à un rendez-vous, c\'est un deuil', ['le poète change d\'avis', 'il fait nuit'], '« Je sais que tu m\'attends » fait penser à un rendez-vous : la chute révèle que <strong>la personne est morte</strong>.'],
+      ['Pourquoi est-ce que le lecteur est surpris à la fin ?', 'on croyait à un rendez-vous, c\'est un deuil', ['le poète change d\'avis', 'il fait nuit'], '« Je sais que tu m\'attends » fait penser à un rendez-vous : la chute révèle que <strong>la personne est morte</strong>.'],
       ['Quel est le registre de ce poème ?', 'lyrique', ['comique', 'épique'], 'Le poète dit « je » et exprime ses sentiments, son chagrin : c\'est le registre <strong>lyrique</strong>.'],
-      ['« Le jour pour moi sera comme la nuit » : de quoi s\'agit-il ?', 'une comparaison', ['une didascalie', 'une morale'], 'Avec « <strong>comme</strong> », le jour est comparé à la nuit : le chagrin assombrit tout.'],
+      ['« Le jour pour moi sera comme la nuit » : de quoi est-ce qu\'il s\'agit ?', 'une comparaison', ['une didascalie', 'une morale'], 'Avec « <strong>comme</strong> », le jour est comparé à la nuit : le chagrin assombrit tout.'],
       ['Combien de syllabes ont les vers de ce poème ?', 'douze : ce sont des alexandrins', ['huit : des octosyllabes', 'dix : des décasyllabes'], 'De-main-dès-l\'au-be-à-l\'heu-re-où-blan-chit-la-cam-pa(gne) : <strong>douze</strong> syllabes. Un vers de douze syllabes est un <strong>alexandrin</strong>.'],
     ] },
     { titre: 'Le Renard et la Cigogne (le début)', source: 'Jean de La Fontaine, <em>Fables</em>, 1668', vers: true, texte: `Compère le Renard se mit un jour en frais,
@@ -1061,7 +1061,7 @@ Avait un brouet clair ; il vivait chichement.
 Ce brouet fut par lui servi sur une assiette :
 La Cigogne au long bec n'en put attraper miette ;
 Et le drôle eut lapé le tout en un moment.`, q: [
-      ['Pourquoi la Cigogne ne peut-elle rien manger ?', 'la soupe est servie dans une assiette plate', ['elle n\'a pas faim', 'le Renard a tout mangé avant elle'], 'Avec son <strong>long bec</strong>, la Cigogne ne peut rien attraper dans <strong>une assiette plate</strong> : c\'est le piège du Renard.'],
+      ['Pourquoi est-ce que la Cigogne ne peut rien manger ?', 'la soupe est servie dans une assiette plate', ['elle n\'a pas faim', 'le Renard a tout mangé avant elle'], 'Avec son <strong>long bec</strong>, la Cigogne ne peut rien attraper dans <strong>une assiette plate</strong> : c\'est le piège du Renard.'],
       ['Que veut dire « il vivait chichement » ?', 'il dépensait le moins possible', ['il vivait heureux', 'il vivait seul'], 'Vivre <strong>chichement</strong>, c\'est dépenser très peu, par avarice.'],
       ['Qui est « le drôle » à la fin ?', 'le Renard', ['la Cigogne', 'le brouet'], '« <strong>Le drôle</strong> », ici, c\'est le coquin : <strong>le Renard</strong>, qui lape tout.'],
       ['Que va faire la Cigogne, dans la suite de la fable ?', 'rendre la pareille au Renard', ['pardonner et oublier', 'manger le Renard'], 'La Cigogne invitera le Renard et servira le repas dans un vase au long col : il ne pourra rien manger. La morale : « <strong>Trompeurs, attendez-vous à la pareille</strong> ».'],
@@ -1070,7 +1070,7 @@ Et le drôle eut lapé le tout en un moment.`, q: [
   ],
   43: [
     { titre: 'Le Horla (le début)', source: 'Guy de Maupassant, <em>Le Horla</em>, 1887', texte: `8 mai. — Quelle journée admirable ! J'ai passé toute la matinée étendu sur l'herbe, devant ma maison, sous l'énorme platane qui la couvre, l'abrite et l'ombrage tout entière. J'aime ce pays, et j'aime y vivre parce que j'y ai mes racines, ces profondes et délicates racines, qui attachent un homme à la terre où sont nés et morts ses aïeux.`, q: [
-      ['Sous quelle forme ce récit est-il écrit ?', 'un journal intime', ['une lettre', 'une pièce de théâtre'], 'Une date (« 8 mai »), un « je » qui note ses impressions du jour : c\'est un <strong>journal intime</strong>.'],
+      ['Sous quelle forme est-ce que ce récit est écrit ?', 'un journal intime', ['une lettre', 'une pièce de théâtre'], 'Une date (« 8 mai »), un « je » qui note ses impressions du jour : c\'est un <strong>journal intime</strong>.'],
       ['Que veut dire « aïeux » ?', 'ancêtres', ['voisins', 'enfants'], 'Les <strong>aïeux</strong>, ce sont les ancêtres : les parents, grands-parents et ceux d\'avant.'],
       ['« J\'y ai mes racines » : comment comprendre ce mot ?', 'au sens figuré : ce qui l\'attache à son pays', ['au sens propre : des racines d\'arbre', 'comme une maladie'], 'C\'est une <strong>métaphore</strong> : comme un arbre, l\'homme est attaché à la terre de sa famille.'],
       ['Quel est le registre de ce début ?', 'lyrique, heureux', ['tragique', 'polémique'], 'Le narrateur exprime son bonheur et son amour du pays : registre <strong>lyrique</strong>. La suite va basculer dans l\'angoisse.'],
@@ -1093,7 +1093,7 @@ Nature, berce-le chaudement : il a froid.
 Les parfums ne font pas frissonner sa narine ;
 Il dort dans le soleil, la main sur sa poitrine
 Tranquille. Il a deux trous rouges au côté droit.`, q: [
-      ['Que comprend-on au dernier vers ?', 'le soldat est mort', ['le soldat se réveille', 'le soldat est blessé mais vivant'], '« Deux trous rouges au côté droit » : deux balles. Le soldat ne dort pas, <strong>il est mort</strong>. C\'est la chute du poème.'],
+      ['Qu\'est-ce qu\'on comprend au dernier vers ?', 'le soldat est mort', ['le soldat se réveille', 'le soldat est blessé mais vivant'], '« Deux trous rouges au côté droit » : deux balles. Le soldat ne dort pas, <strong>il est mort</strong>. C\'est la chute du poème.'],
       ['Quelle est la forme de ce poème ?', 'un sonnet', ['une fable', 'une ballade'], 'Deux strophes de quatre vers (quatrains), puis deux de trois vers (tercets) : c\'est un <strong>sonnet</strong>.'],
       ['« Où chante une rivière » : quelle figure de style ?', 'une personnification', ['une comparaison', 'une hyperbole'], 'La rivière « chante » comme une personne : c\'est une <strong>personnification</strong>.'],
       ['Quels indices annoncent la fin, avant le dernier vers ?', '« pâle », « enfant malade », « il a froid »', ['« trou de verdure », « rivière »', '« soleil », « rayons »'], 'Il est <strong>pâle</strong>, sourit comme un <strong>enfant malade</strong>, <strong>a froid</strong> en plein soleil : le lecteur attentif devine.'],
@@ -1103,7 +1103,7 @@ Tranquille. Il a deux trous rouges au côté droit.`, q: [
       ['Quelle impression laisse ce début ?', 'une impression de noirceur et de solitude', ['une impression de fête', 'une impression de chaleur'], 'La nuit « sans étoiles », l\'obscurité « d\'encre », l\'homme « seul » : tout est <strong>noir et désolé</strong>.'],
       ['« Une obscurité et une épaisseur d\'encre » : quelle figure ?', 'une métaphore', ['une personnification', 'une antithèse'], 'La nuit est assimilée à de l\'encre, sans « comme » : c\'est une <strong>métaphore</strong>.'],
       ['À quel mouvement appartient Germinal ?', 'le naturalisme, prolongement du réalisme', ['le romantisme', 'le surréalisme'], 'Zola est le chef du <strong>naturalisme</strong> : il montre la société, ici les mineurs, avec précision, comme un savant.'],
-      ['Pourquoi Zola donne-t-il des noms de lieux et des distances précises ?', 'pour faire vrai, comme dans la réalité', ['pour rendre le texte comique', 'pour faire peur au lecteur'], 'Les détails précis (Marchiennes, Montsou, dix kilomètres) donnent un <strong>effet de réel</strong> : c\'est la marque du réalisme.'],
+      ['Pourquoi est-ce que Zola donne des noms de lieux et des distances précises ?', 'pour faire vrai, comme dans la réalité', ['pour rendre le texte comique', 'pour faire peur au lecteur'], 'Les détails précis (Marchiennes, Montsou, dix kilomètres) donnent un <strong>effet de réel</strong> : c\'est la marque du réalisme.'],
     ] },
     { titre: 'L\'Albatros', source: 'Charles Baudelaire, <em>Les Fleurs du mal</em>, 1861', vers: true, texte: `Souvent, pour s'amuser, les hommes d'équipage
 Prennent des albatros, vastes oiseaux des mers,
@@ -1126,8 +1126,8 @@ Exilé sur le sol au milieu des huées,
 Ses ailes de géant l'empêchent de marcher.`, q: [
       ['« Ces rois de l\'azur » : quelle figure de style ?', 'une métaphore', ['une comparaison', 'une hyperbole'], 'Les albatros sont appelés « rois de l\'azur », sans outil de comparaison : c\'est une <strong>métaphore</strong>, qui dit leur majesté dans le ciel.'],
       ['« Comme des avirons » : quelle figure de style ?', 'une comparaison', ['une métaphore', 'une personnification'], 'Avec « <strong>comme</strong> », les ailes sont comparées à des rames : c\'est une <strong>comparaison</strong>.'],
-      ['À qui le poète est-il comparé ?', 'à l\'albatros', ['aux marins', 'à l\'archer'], '« Le Poète est semblable au prince des nuées » : comme l\'<strong>albatros</strong>, il est magnifique dans le ciel de la poésie, mais maladroit parmi les hommes.'],
-      ['Quel contraste le poème met-il en valeur ?', 'la grandeur dans le ciel, la maladresse sur le pont', ['le jour et la nuit', 'l\'été et l\'hiver'], 'Rois de l\'azur, mais « maladroits et honteux » sur les planches : c\'est une <strong>antithèse</strong>.'],
+      ['À qui est-ce que le poète est comparé ?', 'à l\'albatros', ['aux marins', 'à l\'archer'], '« Le Poète est semblable au prince des nuées » : comme l\'<strong>albatros</strong>, il est magnifique dans le ciel de la poésie, mais maladroit parmi les hommes.'],
+      ['Quel contraste est-ce que le poème met en valeur ?', 'la grandeur dans le ciel, la maladresse sur le pont', ['le jour et la nuit', 'l\'été et l\'hiver'], 'Rois de l\'azur, mais « maladroits et honteux » sur les planches : c\'est une <strong>antithèse</strong>.'],
       ['Que représentent les marins qui se moquent ?', 'la foule qui ne comprend pas le poète', ['les amis du poète', 'les ennemis de l\'albatros dans la nature'], 'Les « huées » des marins, c\'est <strong>la foule</strong> qui se moque de ce qu\'elle ne comprend pas.'],
     ] },
   ],
@@ -1465,7 +1465,7 @@ const DESCRIRE = [
   ['Quelle phrase contient une comparaison qui fait voir le paysage ?', 'Les champs de blé ondulaient comme une mer dorée.', ['Les champs de blé étaient grands.', 'Il y avait du blé dans les champs.'], 'La <strong>comparaison</strong> (comme une mer dorée) fait voir le mouvement et la couleur du blé.'],
   ['Pour décrire un château vu de loin, puis de près, par quoi est-ce qu\'on commence ?', 'sa silhouette sur la colline', ['la serrure de la porte', 'les fourchettes de la cuisine'], 'On va <strong>du général au particulier</strong> : d\'abord la silhouette, puis les détails en s\'approchant.'],
   ['Quelle phrase fait appel au toucher ?', 'L\'écorce du vieux chêne était rugueuse sous mes doigts.', ['Le chêne était immense.', 'Un oiseau chantait dans le chêne.'], 'Rugueuse « sous mes doigts » : c\'est le <strong>toucher</strong>.'],
-  ['Dans une description, quel temps emploie-t-on le plus souvent, dans un récit au passé ?', 'l\'imparfait', ['le passé simple', 'le futur'], 'La description, c\'est le décor : on l\'écrit à l\'<strong>imparfait</strong>. Les actions, au <strong>passé simple</strong>.'],
+  ['Dans une description, quel temps est-ce qu\'on emploie le plus souvent, dans un récit au passé ?', 'l\'imparfait', ['le passé simple', 'le futur'], 'La description, c\'est le décor : on l\'écrit à l\'<strong>imparfait</strong>. Les actions, au <strong>passé simple</strong>.'],
 ];
 GEN.decrire = () => { const [q, r, f, e] = pick(DESCRIRE); return qcm(`<p class="tx-question">${q}</p>`, r, f, e, { voix: q, notion: 'Décrire' }); };
 
@@ -1787,7 +1787,7 @@ Une nuit, une grosse pluie éteignit tous ses feux. Barnabé se mit à pleurer d
 Depuis ce jour, le plus terrible des dragons a une veilleuse : une luciole.`, q: [
         ['Où vit le dragon Barnabé ?', 'au sommet d\'une montagne', ['au fond d\'un lac', 'dans un château'], 'Le texte commence ainsi : « <strong>Au sommet d\'une montagne</strong> vivait un dragon ».'],
         ['Quel est le secret de Barnabé ?', 'il a peur du noir', ['il ne sait pas cracher du feu', 'il aime les chevaliers'], '« Il avait un secret : <strong>il avait peur du noir</strong> ! » C\'est drôle pour un dragon si terrible.'],
-        ['Pourquoi Barnabé allume-t-il des feux chaque soir ?', 'pour ne pas être dans le noir', ['pour faire cuire son dîner', 'pour faire peur aux chevaliers'], 'Il allume des feux quand le soleil se couche, parce qu\'il a <strong>peur du noir</strong>.'],
+        ['Pourquoi est-ce que Barnabé allume des feux chaque soir ?', 'pour ne pas être dans le noir', ['pour faire cuire son dîner', 'pour faire peur aux chevaliers'], 'Il allume des feux quand le soleil se couche, parce qu\'il a <strong>peur du noir</strong>.'],
         ['Qu\'est-ce qui éteint les feux ?', 'une grosse pluie', ['le vent', 'un chevalier'], '« Une nuit, <strong>une grosse pluie</strong> éteignit tous ses feux. »'],
         ['Qui vient aider Barnabé ?', 'une petite luciole', ['une fée', 'un chevalier'], 'Une <strong>luciole</strong> est un petit insecte qui brille dans la nuit.'],
         ['Que veut dire « une veilleuse » ?', 'une petite lumière qu\'on laisse allumée la nuit', ['une personne qui surveille le château', 'une bougie d\'anniversaire'], 'Beaucoup d\'enfants ont une <strong>veilleuse</strong> dans leur chambre. Barnabé, lui, a une luciole !'],
@@ -1797,7 +1797,7 @@ Depuis ce jour, le plus terrible des dragons a une veilleuse : une luciole.`, q:
     ],
     poesie: [
       lxTexte('ce', 'Le Corbeau et le Renard', { img: 'Tardieu-oudry -La Fontaine-Le corbeau et le renard.jpg', leg: 'Le Corbeau et le Renard, gravure d\'après Jean-Baptiste Oudry (1755)', q: [
-        ['Comment appelle-t-on chaque ligne de ce poème ?', 'un vers', ['une phrase', 'un paragraphe'], 'Un poème est écrit en <strong>vers</strong> : on va à la ligne même si la phrase n\'est pas finie.'],
+        ['Comment nommer chaque ligne de ce poème ?', 'un vers', ['une phrase', 'un paragraphe'], 'Un poème est écrit en <strong>vers</strong> : on va à la ligne même si la phrase n\'est pas finie.'],
         ['Quels mots riment ?', '« perché » et « alléché »', ['« Corbeau » et « fromage »', '« Renard » et « langage »'], 'Perch<strong>é</strong>, allé<strong>ché</strong> : ils finissent par le même son, ils <strong>riment</strong>.'],
       ] }),
       lxRecit('cigale', { img: 'Grandville - Fables de La Fontaine - 01-01 . La cigale et la fourmi.jpg', leg: 'La Cigale et la Fourmi, dessinées par Grandville (1838)', q: [
@@ -1810,10 +1810,10 @@ Depuis ce jour, le plus terrible des dragons a une veilleuse : une luciole.`, q:
       ] }),
       lxRecit('grenouille', { img: 'Grandville - Fables de La Fontaine - 01-03 . La grenouille qui veut se faire aussi grosse que le bœuf.jpg', leg: 'La Grenouille et le Bœuf, dessinés par Grandville (1838)', q: [
         ['Que veut faire la Grenouille ?', 'devenir aussi grosse que le Bœuf', ['devenir amie avec le Bœuf', 'sauter plus haut que le Bœuf'], 'Le titre le dit : elle veut se faire <strong>aussi grosse que le Bœuf</strong>.'],
-        ['Que fait-elle pour y arriver ?', 'elle se gonfle', ['elle mange beaucoup', 'elle monte sur un rocher'], 'Elle « s\'étend, et <strong>s\'enfle</strong> » : elle se gonfle d\'air.'],
+        ['Qu\'est-ce qu\'elle fait pour y arriver ?', 'elle se gonfle', ['elle mange beaucoup', 'elle monte sur un rocher'], 'Elle « s\'étend, et <strong>s\'enfle</strong> » : elle se gonfle d\'air.'],
         ['Que veut dire « Nenni » ?', 'non', ['oui', 'peut-être'], '« <strong>Nenni</strong> », c\'est une vieille façon de dire <strong>non</strong>. La sœur répond : non, pas encore !'],
-        ['Que se passe-t-il à la fin ?', 'la Grenouille éclate', ['la Grenouille devient grosse comme le Bœuf', 'le Bœuf se met à rire'], '« Elle s\'enfla si bien qu\'elle <strong>creva</strong> » : elle a éclaté.'],
-        ['Qui la Grenouille envie-t-elle ?', 'le Bœuf', ['sa sœur', 'les seigneurs'], 'Elle est « envieuse » : elle veut ce que <strong>le Bœuf</strong> a, sa grande taille.'],
+        ['Qu\'est-ce qui se passe à la fin ?', 'la Grenouille éclate', ['la Grenouille devient grosse comme le Bœuf', 'le Bœuf se met à rire'], '« Elle s\'enfla si bien qu\'elle <strong>creva</strong> » : elle a éclaté.'],
+        ['Qui est-ce que la Grenouille envie ?', 'le Bœuf', ['sa sœur', 'les seigneurs'], 'Elle est « envieuse » : elle veut ce que <strong>le Bœuf</strong> a, sa grande taille.'],
         ['Quelle est la leçon de cette fable ?', 'il ne faut pas vouloir paraître plus grand qu\'on n\'est', ['il faut manger beaucoup', 'les bœufs sont méchants'], 'La morale : beaucoup de gens veulent <strong>imiter les plus grands</strong>, et cela finit mal.'],
       ] }),
     ],
@@ -1829,10 +1829,10 @@ LÉO, <em>il ferme les yeux très fort</em>. — Ve dors ! Ve dors déjà !
 PAPA, <em>en riant</em>. — Un dormeur qui parle, je n'en ai jamais vu…
 <em>Papa sort sur la pointe des pieds.</em>`), q: [
         ['Combien de personnages parlent dans cette scène ?', 'deux : Léo et son papa', ['un seul : Léo', 'trois : Léo, papa et la souris'], 'Les noms écrits avant chaque réplique montrent qui parle : <strong>PAPA</strong> et <strong>LÉO</strong>. La souris est seulement nommée.'],
-        ['Pourquoi Léo dit-il « ve » au lieu de « je » ?', 'parce que sa dent bouge et qu\'il parle mal', ['parce qu\'il est enrhumé', 'parce qu\'il est très petit'], 'Léo a <strong>la main sur la bouche</strong> et une dent qui bouge : il zozote. C\'est ce qui rend la scène drôle.'],
+        ['Pourquoi est-ce que Léo dit « ve » au lieu de « je » ?', 'parce que sa dent bouge et qu\'il parle mal', ['parce qu\'il est enrhumé', 'parce qu\'il est très petit'], 'Léo a <strong>la main sur la bouche</strong> et une dent qui bouge : il zozote. C\'est ce qui rend la scène drôle.'],
         ['Qui doit venir pendant la nuit ?', 'la petite souris', ['le Père Noël', 'le dentiste'], 'Quand une dent de lait tombe, la tradition dit que <strong>la petite souris</strong> la remplace par un cadeau.'],
         ['À quoi servent les mots écrits en italique, comme « Il regarde » ?', 'à dire aux acteurs ce qu\'ils doivent faire', ['à dire ce que pense le public', 'à donner le titre'], 'Ce sont les <strong>didascalies</strong> : elles disent où on est, ce que font les personnages, comment ils parlent. On ne les dit pas à voix haute.'],
-        ['Pourquoi Papa rit-il à la fin ?', 'parce que Léo dit « je dors » alors qu\'il parle', ['parce que la dent est tombée', 'parce que la souris est arrivée'], 'Quelqu\'un qui dort ne peut pas dire « je dors » ! C\'est un <strong>dormeur qui parle</strong>.'],
+        ['Pourquoi est-ce que Papa rit à la fin ?', 'parce que Léo dit « je dors » alors qu\'il parle', ['parce que la dent est tombée', 'parce que la souris est arrivée'], 'Quelqu\'un qui dort ne peut pas dire « je dors » ! C\'est un <strong>dormeur qui parle</strong>.'],
         ['Pourquoi est-ce que ce texte est écrit ?', 'pour être joué par des acteurs : c\'est du théâtre', ['pour expliquer les dents : c\'est un documentaire', 'en vers : c\'est un poème'], 'Des personnages qui parlent, des didascalies : c\'est un texte de <strong>théâtre</strong>.'],
         ['Quelle impression laisse cette scène ?', 'elle est drôle', ['elle fait peur', 'elle est triste'], 'Léo qui zozote et qui fait semblant de dormir : c\'est <strong>drôle</strong>, c\'est le registre comique.'],
       ] },
@@ -1848,9 +1848,9 @@ ZOÉ, <em>elle regarde la glace, toute haute</em>. — Euh… Monsieur ? Vous au
         ['Où se passe la scène ?', 'sur une plage', ['dans une cuisine', 'à l\'école'], 'La didascalie du début le dit : « <strong>Une plage, en été</strong>. »'],
         ['Quel est le problème de Zoé ?', 'elle n\'arrive pas à choisir un parfum', ['elle n\'a pas d\'argent', 'elle n\'aime pas les glaces'], 'Vanille, non chocolat, non fraise… <strong>Elle change sans cesse d\'avis</strong>.'],
         ['Combien de boules a la glace de Zoé à la fin ?', 'trois', ['une', 'cinq'], 'Fraise, pistache, citron : <strong>trois boules</strong>, empilées.'],
-        ['Pourquoi Zoé demande-t-elle une échelle ?', 'pour plaisanter : sa glace est très haute', ['pour monter dans la charrette', 'parce qu\'elle est tombée'], 'Bien sûr, on n\'a pas besoin d\'une vraie échelle : c\'est une <strong>exagération</strong> pour faire rire.'],
-        ['Comment sait-on qui parle ?', 'le nom du personnage est écrit avant ce qu\'il dit', ['grâce aux guillemets', 'grâce au narrateur'], 'Au théâtre, il n\'y a pas de narrateur : on écrit le <strong>nom du personnage</strong>, puis sa <strong>réplique</strong>.'],
-        ['« Il empile les boules » : comment appelle-t-on ces mots en italique ?', 'une didascalie', ['une réplique', 'une rime'], 'Une <strong>didascalie</strong> dit ce que fait le personnage. L\'acteur ne la prononce pas : il la joue.'],
+        ['Pourquoi est-ce que Zoé demande une échelle ?', 'pour plaisanter : sa glace est très haute', ['pour monter dans la charrette', 'parce qu\'elle est tombée'], 'Bien sûr, on n\'a pas besoin d\'une vraie échelle : c\'est une <strong>exagération</strong> pour faire rire.'],
+        ['Comment est-ce qu\'on sait qui parle ?', 'le nom du personnage est écrit avant ce qu\'il dit', ['grâce aux guillemets', 'grâce au narrateur'], 'Au théâtre, il n\'y a pas de narrateur : on écrit le <strong>nom du personnage</strong>, puis sa <strong>réplique</strong>.'],
+        ['« Il empile les boules » : comment nommer ces mots en italique ?', 'une didascalie', ['une réplique', 'une rime'], 'Une <strong>didascalie</strong> dit ce que fait le personnage. L\'acteur ne la prononce pas : il la joue.'],
         ['Quelle impression laisse cette scène ?', 'elle est drôle', ['elle est triste', 'elle fait peur'], 'Une petite fille qui ne sait pas choisir et une glace géante : c\'est <strong>comique</strong>.'],
       ] },
       { id: 'cochons', titre: 'Le loup et le troisième petit cochon', source: MNEMO + ', d\'après un conte traditionnel', theatre: true, img: 'Guignol - marionnette traditionnelle du théâtre de Guignol - btv1b550128875 (06 of 11).jpg', leg: 'Guignol, marionnette traditionnelle de Lyon', texte: SCENE(`
@@ -1863,7 +1863,7 @@ LE LOUP, <em>tout essoufflé</em>. — Ouf… Pff… Elle est solide, ta maison.
 LE PETIT COCHON. — Elle est en briques, monsieur le Loup ! Mes frères avaient construit en paille et en bois. Moi, j'ai pris mon temps.
 LE LOUP, <em>au public</em>. — Je crois que je vais devenir végétarien.`), q: [
         ['Que veut le Loup ?', 'entrer dans la maison du petit cochon', ['devenir l\'ami du cochon', 'construire une maison'], '« Laisse-moi <strong>entrer</strong> ! » Le Loup veut entrer… pour manger le cochon.'],
-        ['Pourquoi la maison ne s\'envole-t-elle pas ?', 'parce qu\'elle est en briques', ['parce que le Loup ne souffle pas', 'parce qu\'elle est attachée'], 'Les maisons en paille et en bois s\'étaient envolées. Celle-ci est <strong>en briques</strong>, solide.'],
+        ['Pourquoi est-ce que la maison ne s\'envole pas ?', 'parce qu\'elle est en briques', ['parce que le Loup ne souffle pas', 'parce qu\'elle est attachée'], 'Les maisons en paille et en bois s\'étaient envolées. Celle-ci est <strong>en briques</strong>, solide.'],
         ['Que montre la didascalie « d\'une voix très douce » ?', 'le Loup fait semblant d\'être gentil', ['le Loup est malade', 'le Loup est fatigué'], 'Le Loup prend <strong>une voix douce</strong> pour tromper le cochon. Plus loin, il est « en colère ».'],
         ['À qui parle le Loup dans sa dernière réplique ?', 'au public', ['au petit cochon', 'à ses frères'], 'La didascalie le dit : « <strong>au public</strong> ». Le Loup se tourne vers les spectateurs.'],
         ['Que veut dire « végétarien » ?', 'qui ne mange pas de viande', ['qui mange beaucoup', 'qui aime les maisons'], 'Le Loup renonce à manger des cochons ! Il deviendra <strong>végétarien</strong> : c\'est drôle.'],
@@ -1882,9 +1882,9 @@ Avec les branches et la boue, il construit un barrage sur la rivière. L'eau mon
 Sa queue plate, couverte d'écailles, lui sert de gouvernail quand il nage.`, q: [
         ['Quel animal est le castor ?', 'un rongeur', ['un poisson', 'un oiseau'], 'Le texte le dit : c\'est <strong>le plus grand rongeur</strong> d\'Europe. Un rongeur a de grandes dents de devant.'],
         ['Que fait le castor avec ses dents ?', 'il abat des arbres', ['il attrape des poissons', 'il creuse la terre'], 'Ses dents sont si solides qu\'il <strong>abat des arbres</strong>.'],
-        ['Que construit-il avec les branches et la boue ?', 'un barrage', ['un nid dans un arbre', 'un terrier'], 'Il construit un <strong>barrage</strong> : l\'eau monte et forme un petit lac.'],
+        ['Qu\'est-ce qu\'il construit avec les branches et la boue ?', 'un barrage', ['un nid dans un arbre', 'un terrier'], 'Il construit un <strong>barrage</strong> : l\'eau monte et forme un petit lac.'],
         ['Comment s\'appelle sa maison ?', 'la hutte', ['le terrier', 'le nid'], 'Au milieu du lac, il bâtit sa <strong>hutte</strong>.'],
-        ['Pourquoi la porte de la hutte est-elle sous l\'eau ?', 'pour que le renard ne puisse pas entrer', ['pour que l\'eau entre', 'pour aller plus vite'], 'Le renard ne nage pas sous l\'eau : la porte cachée <strong>protège</strong> le castor.'],
+        ['Pourquoi est-ce que la porte de la hutte est sous l\'eau ?', 'pour que le renard ne puisse pas entrer', ['pour que l\'eau entre', 'pour aller plus vite'], 'Le renard ne nage pas sous l\'eau : la porte cachée <strong>protège</strong> le castor.'],
         ['À quoi lui sert sa queue plate ?', 'à se diriger quand il nage', ['à se défendre', 'à porter les branches'], 'Elle lui sert de <strong>gouvernail</strong> : comme un bateau, il se dirige avec.'],
         ['Quel type de texte est-ce ?', 'un documentaire : il explique le vrai monde', ['un conte inventé', 'un poème'], 'Rien n\'est inventé : le texte <strong>explique</strong> comment vit le castor. C\'est un <strong>documentaire</strong>.'],
       ] },
@@ -1893,11 +1893,11 @@ Dans chaque ruche, il y a une seule reine. Elle pond des œufs toute la journée
 En butinant, l'abeille aspire le nectar, un jus sucré caché au fond des fleurs. De retour à la ruche, elle le transforme en miel.
 En passant de fleur en fleur, l'abeille transporte aussi le pollen. Grâce à elle, les fleurs donnent des fruits : sans les abeilles, il y aurait beaucoup moins de pommes et de cerises !`, q: [
         ['Combien d\'abeilles peut abriter une ruche ?', 'cinquante mille', ['cinquante', 'cinq cents'], 'Le texte le dit : une ruche peut abriter <strong>cinquante mille</strong> abeilles.'],
-        ['Combien y a-t-il de reines dans une ruche ?', 'une seule', ['deux', 'des centaines'], 'Il y a <strong>une seule reine</strong> : elle pond les œufs.'],
+        ['Combien est-ce qu\'il y a de reines dans une ruche ?', 'une seule', ['deux', 'des centaines'], 'Il y a <strong>une seule reine</strong> : elle pond les œufs.'],
         ['Qui va butiner les fleurs ?', 'les ouvrières', ['la reine', 'les petits'], 'Les <strong>ouvrières</strong> font tout le travail, et vont butiner.'],
         ['Qu\'est-ce que le nectar ?', 'un jus sucré au fond des fleurs', ['une sorte de miel', 'une poudre jaune'], 'Le <strong>nectar</strong> est un jus sucré. La poudre jaune, c\'est le pollen.'],
         ['Que devient le nectar dans la ruche ?', 'du miel', ['de la cire', 'du pollen'], 'L\'abeille <strong>transforme le nectar en miel</strong>.'],
-        ['Pourquoi les abeilles sont-elles utiles aux arbres fruitiers ?', 'elles transportent le pollen, et les fleurs donnent des fruits', ['elles mangent les insectes', 'elles arrosent les fleurs'], 'En transportant le <strong>pollen</strong> de fleur en fleur, elles aident les fleurs à devenir des fruits.'],
+        ['Pourquoi est-ce que les abeilles sont utiles aux arbres fruitiers ?', 'elles transportent le pollen, et les fleurs donnent des fruits', ['elles mangent les insectes', 'elles arrosent les fleurs'], 'En transportant le <strong>pollen</strong> de fleur en fleur, elles aident les fleurs à devenir des fruits.'],
         ['Quel type de texte est-ce ?', 'un documentaire', ['un conte', 'une fable'], 'Il explique la vraie vie des abeilles, sans rien inventer : c\'est un <strong>documentaire</strong>.'],
       ] },
     ],
@@ -1915,7 +1915,7 @@ En passant de fleur en fleur, l'abeille transporte aussi le pollen. Grâce à el
       ] }),
       lxTexte('cm', 'Le voleur de tarte', { img: 'Sherlock Holmes & Watson - The Greek Interpreter - Sidney Paget.jpg', leg: 'Sherlock Holmes et le docteur Watson, dessinés par Sidney Paget en 1893', q: [
         ['Qui mène l\'enquête ?', 'le commissaire Bastide', ['le fermier', 'une poule'], 'C\'est le <strong>commissaire Bastide</strong> qui observe les indices.'],
-        ['Pourquoi le commissaire dit-il « notre voleur a des ailes » ?', 'les indices montrent que le voleur est un oiseau', ['le voleur s\'est envolé en avion', 'le voleur est un ange'], 'La plume grise et les empreintes vers le poulailler : le voleur est <strong>un oiseau</strong> du poulailler !'],
+        ['Pourquoi est-ce que le commissaire dit « notre voleur a des ailes » ?', 'les indices montrent que le voleur est un oiseau', ['le voleur s\'est envolé en avion', 'le voleur est un ange'], 'La plume grise et les empreintes vers le poulailler : le voleur est <strong>un oiseau</strong> du poulailler !'],
       ] }),
     ],
     poesie: [
@@ -1924,11 +1924,11 @@ En passant de fleur en fleur, l'abeille transporte aussi le pollen. Grâce à el
       ]) }),
       lxRecit('ciel-toit', { img: 'Vue de toits (Effet de neige) - Gustave Caillebotte.jpg', leg: 'Vue de toits, effet de neige, peinte par Gustave Caillebotte en 1878', q: [
         ['Que voit le poète par-dessus le toit ?', 'le ciel, bleu et calme', ['la mer', 'la pluie'], '« Le ciel est, par-dessus le toit, / Si <strong>bleu</strong>, si <strong>calme</strong> ! »'],
-        ['Quels bruits entend-il ?', 'une cloche et un oiseau', ['une voiture et un chien', 'des enfants qui jouent'], 'Une <strong>cloche</strong> « doucement tinte » et un <strong>oiseau</strong> « chante sa plainte ».'],
+        ['Quels bruits est-ce qu\'il entend ?', 'une cloche et un oiseau', ['une voiture et un chien', 'des enfants qui jouent'], 'Une <strong>cloche</strong> « doucement tinte » et un <strong>oiseau</strong> « chante sa plainte ».'],
         ['Où se trouve le poète quand il écrit ce poème ?', 'enfermé, en prison', ['sur un bateau', 'dans une forêt'], 'Verlaine a écrit ce poème <strong>en prison</strong> : il ne voit le ciel que par-dessus le toit. D\'où sa tristesse.'],
         ['Que regrette le poète à la fin ?', 'sa jeunesse gâchée', ['ses vacances', 'son chat'], '« Qu\'as-tu fait, ô toi que voilà, / De ta <strong>jeunesse</strong> ? » Il se reproche ce qu\'il en a fait.'],
         ['Quel est le registre de ce poème ?', 'lyrique et mélancolique : il exprime la tristesse du poète', ['comique', 'épique'], 'Le poète exprime ses <strong>sentiments</strong>, sa tristesse : c\'est le registre <strong>lyrique</strong>.'],
-        ['Comment appelle-t-on un groupe de vers séparé par un blanc ?', 'une strophe', ['un paragraphe', 'un chapitre'], 'Dans un poème, les vers sont groupés en <strong>strophes</strong>.'],
+        ['Comment nommer un groupe de vers séparé par un blanc ?', 'une strophe', ['un paragraphe', 'un chapitre'], 'Dans un poème, les vers sont groupés en <strong>strophes</strong>.'],
       ] }),
       lxTexte('65', 'Le Renard et la Cigogne (le début)', { img: 'Jean-Baptiste Oudry - Renard et la cigogne (1747).jpg', leg: 'Le Renard et la Cigogne, peints par Jean-Baptiste Oudry en 1747', q: [
         ['Quel est le genre de ce texte ?', 'une fable, en vers', ['un conte', 'un documentaire'], 'Des animaux qui parlent, une petite histoire en vers, et bientôt une morale : c\'est une <strong>fable</strong>.'],
@@ -1942,9 +1942,9 @@ SGANARELLE. — Ô la grande fatigue que d'avoir une femme !
 MARTINE. — Voyez un peu l'habile homme !
 SGANARELLE. — Oui, habile homme : trouve-moi un faiseur de fagots qui sache, comme moi, raisonner des choses, qui ait servi six ans un fameux médecin, et qui ait su, dans son jeune âge, son rudiment par cœur.`), q: [
         ['Qui sont Sganarelle et Martine ?', 'un mari et sa femme', ['un père et sa fille', 'un médecin et sa malade'], '« Je ne me suis point <strong>mariée</strong> avec toi » : ce sont <strong>mari et femme</strong>.'],
-        ['Que font-ils au début de la pièce ?', 'ils se disputent', ['ils se marient', 'ils soignent un malade'], 'Chacun veut être le maître : ils <strong>se disputent</strong>. C\'est une scène de ménage.'],
+        ['Qu\'est-ce qu\'ils font au début de la pièce ?', 'ils se disputent', ['ils se marient', 'ils soignent un malade'], 'Chacun veut être le maître : ils <strong>se disputent</strong>. C\'est une scène de ménage.'],
         ['Quel est le métier de Sganarelle ?', 'faiseur de fagots : il coupe du bois', ['médecin', 'boulanger'], 'Il se dit lui-même « <strong>faiseur de fagots</strong> » : il fait des fagots, des paquets de petit bois.'],
-        ['De quoi Sganarelle se vante-t-il ?', 'd\'avoir servi un fameux médecin et d\'être savant', ['d\'être très riche', 'd\'être très fort'], 'Il a <strong>servi six ans un médecin</strong> : il se croit savant. Ce détail prépare la suite : on le fera passer pour un médecin !'],
+        ['De quoi est-ce que Sganarelle se vante ?', 'd\'avoir servi un fameux médecin et d\'être savant', ['d\'être très riche', 'd\'être très fort'], 'Il a <strong>servi six ans un médecin</strong> : il se croit savant. Ce détail prépare la suite : on le fera passer pour un médecin !'],
         ['Que veut dire « vivre à ma fantaisie » ?', 'vivre comme je le veux', ['vivre dans un rêve', 'vivre loin de moi'], 'Martine veut que son mari vive <strong>comme elle le veut</strong>.'],
         ['Comment s\'appelle ce qu\'un personnage dit avant qu\'un autre lui réponde ?', 'une réplique', ['une didascalie', 'un vers'], 'Chaque prise de parole est une <strong>réplique</strong>. Les répliques s\'enchaînent : c\'est le dialogue.'],
         ['Quel est le genre de ce texte ?', 'une comédie, pièce de théâtre qui fait rire', ['une tragédie', 'un roman'], 'Molière a écrit des <strong>comédies</strong> : des pièces de théâtre qui font rire et finissent bien.'],
@@ -1958,9 +1958,9 @@ RENART. — Bien sûr, j'en garde toujours pour l'offrir à mes amis… Ysengrin
 <em>Les animaux éclatent de rire. Ysengrin devient rouge de colère.</em>
 NOBLE, <em>à part</em>. — Ce Renart est un coquin… mais qu'il a de l'esprit !`), q: [
         ['Qui est le roi des animaux ?', 'Noble, le lion', ['Ysengrin, le loup', 'Renart'], 'La didascalie le dit : « la cour du roi <strong>Noble, le lion</strong> ».'],
-        ['De quoi Renart est-il accusé ?', 'd\'avoir volé les jambons d\'Ysengrin', ['d\'avoir mangé un agneau', 'd\'avoir menti au roi'], 'Le roi le dit : il est accusé d\'avoir <strong>volé les jambons</strong> d\'Ysengrin.'],
-        ['« Innocent comme un agneau qui vient de naître » : de quelle figure de style s\'agit-il ?', 'une comparaison', ['une métaphore', 'une rime'], 'L\'outil « <strong>comme</strong> » relie Renart et l\'agneau : c\'est une <strong>comparaison</strong>. Et c\'est drôle, venant d\'un voleur !'],
-        ['Comment Renart se défend-il ?', 'il ment et fait rire tout le monde', ['il avoue tout', 'il s\'enfuit'], 'Il prétend garder le jambon pour l\'offrir… et en propose à sa victime ! Il <strong>ruse</strong> et fait rire.'],
+        ['De quoi est-ce que Renart est accusé ?', 'd\'avoir volé les jambons d\'Ysengrin', ['d\'avoir mangé un agneau', 'd\'avoir menti au roi'], 'Le roi le dit : il est accusé d\'avoir <strong>volé les jambons</strong> d\'Ysengrin.'],
+        ['« Innocent comme un agneau qui vient de naître » : de quelle figure de style est-ce qu\'il s\'agit ?', 'une comparaison', ['une métaphore', 'une rime'], 'L\'outil « <strong>comme</strong> » relie Renart et l\'agneau : c\'est une <strong>comparaison</strong>. Et c\'est drôle, venant d\'un voleur !'],
+        ['Comment est-ce que Renart se défend ?', 'il ment et fait rire tout le monde', ['il avoue tout', 'il s\'enfuit'], 'Il prétend garder le jambon pour l\'offrir… et en propose à sa victime ! Il <strong>ruse</strong> et fait rire.'],
         ['Que veut dire « à part » dans la dernière didascalie ?', 'le roi parle pour lui, les autres ne l\'entendent pas', ['le roi sort de scène', 'le roi parle très fort'], 'Un <strong>aparté</strong> : le personnage dit une phrase que seuls les spectateurs entendent.'],
         ['Que pense le roi de Renart ?', 'c\'est un coquin, mais il est très malin', ['il est innocent', 'il est bête'], '« Un <strong>coquin</strong>… mais qu\'il a de l\'<strong>esprit</strong> ! » Le roi admire sa ruse.'],
         ['Quel est le registre de cette scène ?', 'comique', ['tragique', 'pathétique'], 'Le mensonge énorme de Renart, le rire des animaux, la colère d\'Ysengrin : la scène est <strong>comique</strong>.'],
@@ -1977,7 +1977,7 @@ M. RONCE, <em>il baisse la tête</em>. — … Bon. Je vais tout vous dire.`), q
         ['Que prétend le jardinier ?', 'qu\'il dormait chez lui', ['qu\'il était au jardin', 'qu\'il était chez la comtesse'], 'Il dit : « <strong>Je dormais</strong>, comme tous les soirs. »'],
         ['Quel indice montre qu\'il ment ?', 'ses bottes pleines de boue fraîche', ['son collier', 'son chapeau mouillé'], 'S\'il avait dormi, ses bottes ne seraient pas pleines de <strong>boue fraîche</strong> : il est sorti sous la pluie.'],
         ['Que montre la didascalie « il cache ses pieds sous la chaise » ?', 'il est gêné : il a quelque chose à cacher', ['il a froid aux pieds', 'il veut dormir'], 'Ce geste montre sa <strong>gêne</strong> : il ne veut pas qu\'on regarde ses bottes.'],
-        ['Pourquoi l\'explication « j\'ai arrosé mes fleurs » est-elle absurde ?', 'on n\'arrose pas sous la pluie, la nuit', ['il n\'a pas de fleurs', 'les fleurs n\'aiment pas l\'eau'], 'Il pleuvait, et il était neuf heures du soir : <strong>personne n\'arrose dans ces conditions</strong>.'],
+        ['Pourquoi est-ce que l\'explication « j\'ai arrosé mes fleurs » est absurde ?', 'on n\'arrose pas sous la pluie, la nuit', ['il n\'a pas de fleurs', 'les fleurs n\'aiment pas l\'eau'], 'Il pleuvait, et il était neuf heures du soir : <strong>personne n\'arrose dans ces conditions</strong>.'],
         ['Quel est le genre de cette histoire ?', 'une histoire policière, jouée au théâtre', ['un conte merveilleux', 'une fable'], 'Une disparition, une enquêtrice, des indices, un suspect : c\'est une <strong>enquête policière</strong>, écrite comme une scène de théâtre.'],
         ['Quel est le registre de cette scène ?', 'dramatique : on attend de savoir la vérité', ['lyrique', 'merveilleux'], 'Les questions précises, le suspect qui se trouble : la tension monte jusqu\'à l\'aveu. C\'est <strong>dramatique</strong>.'],
       ] },
@@ -1988,10 +1988,10 @@ Le magma est plus léger que les roches qui l'entourent : il monte lentement ver
 Certains volcans sont calmes : la lave coule comme une rivière de feu. D'autres sont explosifs : ils projettent des cendres et des blocs de roche très haut dans le ciel.
 En l'an soixante-dix-neuf, le Vésuve, en Italie, a enseveli la ville romaine de Pompéi sous les cendres. Les archéologues l'ont retrouvée presque intacte, dix-sept siècles plus tard.`, q: [
         ['Comment s\'appelle la roche fondue sous la terre ?', 'le magma', ['la lave', 'le cratère'], 'Sous la terre, c\'est le <strong>magma</strong> ; quand il sort, on l\'appelle la <strong>lave</strong>.'],
-        ['Pourquoi le magma monte-t-il ?', 'parce qu\'il est plus léger que les roches autour', ['parce qu\'il est attiré par le soleil', 'parce que la pluie le pousse'], 'Le texte l\'explique : il est <strong>plus léger</strong>, alors il monte.'],
-        ['Comment appelle-t-on la sortie du magma ?', 'une éruption', ['un tremblement de terre', 'une avalanche'], 'Quand le magma jaillit, c\'est une <strong>éruption</strong>.'],
+        ['Pourquoi est-ce que le magma monte ?', 'parce qu\'il est plus léger que les roches autour', ['parce qu\'il est attiré par le soleil', 'parce que la pluie le pousse'], 'Le texte l\'explique : il est <strong>plus léger</strong>, alors il monte.'],
+        ['Comment nommer la sortie du magma ?', 'une éruption', ['un tremblement de terre', 'une avalanche'], 'Quand le magma jaillit, c\'est une <strong>éruption</strong>.'],
         ['Que projettent les volcans explosifs ?', 'des cendres et des blocs de roche', ['de l\'eau chaude', 'de la neige'], 'Ils projettent <strong>des cendres et des blocs de roche</strong>.'],
-        ['Quelle ville le Vésuve a-t-il ensevelie ?', 'Pompéi', ['Rome', 'Paris'], 'En soixante-dix-neuf, la ville romaine de <strong>Pompéi</strong> a été ensevelie sous les cendres.'],
+        ['Quelle ville est-ce que le Vésuve a ensevelie ?', 'Pompéi', ['Rome', 'Paris'], 'En soixante-dix-neuf, la ville romaine de <strong>Pompéi</strong> a été ensevelie sous les cendres.'],
         ['Quel type de texte est-ce ?', 'un documentaire scientifique', ['un récit d\'aventure', 'un conte'], 'Il explique un phénomène réel, sans personnage inventé : c\'est un <strong>documentaire</strong>.'],
       ] },
       { id: 'chateau', titre: 'La vie au château fort', source: MNEMO, img: 'Les Très Riches Heures du duc de Berry septembre.jpg', leg: 'Le château de Saumur, dans les Très Riches Heures du duc de Berry, vers 1440', texte: `Au Moyen Âge, le seigneur vit dans un château fort. D'abord en bois, les châteaux sont construits en pierre à partir du onzième siècle.
@@ -2010,10 +2010,10 @@ Autour du château, les paysans cultivent les terres du seigneur. En échange de
 Comment le sait-on ? Grâce aux fossiles : des os, des dents, des œufs ou des empreintes, transformés en pierre au fil du temps. Les savants qui les étudient sont les paléontologues.
 Au dix-neuvième siècle, on connaissait encore très mal les dinosaures. À Londres, en 1854, on en a sculpté de grandeur nature : l'iguanodon y ressemble à un gros lézard à quatre pattes, avec une corne sur le nez. Aujourd'hui, on sait que cette « corne » était en fait… un pouce !
 Les découvertes continuent : on sait maintenant que beaucoup de dinosaures avaient des plumes, et que les oiseaux sont leurs descendants.`, q: [
-        ['Il y a combien de temps les dinosaures ont-ils disparu ?', 'soixante-six millions d\'années', ['six mille ans', 'cent ans'], 'Ils ont disparu il y a <strong>soixante-six millions d\'années</strong>, bien avant les premiers hommes.'],
+        ['Il y a combien de temps est-ce que les dinosaures ont disparu ?', 'soixante-six millions d\'années', ['six mille ans', 'cent ans'], 'Ils ont disparu il y a <strong>soixante-six millions d\'années</strong>, bien avant les premiers hommes.'],
         ['Qu\'est-ce qu\'un fossile ?', 'un reste d\'animal ou de plante transformé en pierre', ['un dinosaure vivant', 'un dessin ancien'], 'Os, dents, œufs, empreintes <strong>transformés en pierre</strong> : ce sont les fossiles.'],
         ['Comment s\'appellent les savants qui étudient les fossiles ?', 'les paléontologues', ['les astronomes', 'les archéologues'], 'Ce sont les <strong>paléontologues</strong>. (Les archéologues, eux, étudient les traces des hommes.)'],
-        ['Quelle erreur faisait-on sur l\'iguanodon en 1854 ?', 'on prenait son pouce pour une corne sur le nez', ['on le croyait vivant', 'on pensait qu\'il volait'], 'Sa « corne » était en réalité <strong>un pouce</strong> ! Les savants se trompent parfois, puis corrigent.'],
+        ['Quelle erreur est-ce qu\'on faisait sur l\'iguanodon en 1854 ?', 'on prenait son pouce pour une corne sur le nez', ['on le croyait vivant', 'on pensait qu\'il volait'], 'Sa « corne » était en réalité <strong>un pouce</strong> ! Les savants se trompent parfois, puis corrigent.'],
         ['Qui sont les descendants des dinosaures ?', 'les oiseaux', ['les lézards', 'les crocodiles'], 'On sait aujourd\'hui que <strong>les oiseaux</strong> descendent des dinosaures.'],
         ['Quel type de texte est-ce ?', 'un documentaire', ['un récit inventé', 'un poème'], 'Il présente des connaissances scientifiques et leur histoire : c\'est un <strong>documentaire</strong>.'],
       ] },
@@ -2031,10 +2031,10 @@ Ulysse, au lieu de trembler, réfléchit. Il offrit au géant un vin très fort.
 Alors les Grecs enfoncèrent un pieu brûlant dans son œil unique. Polyphème hurla ; les autres Cyclopes accoururent : « Qui t'attaque ? — Personne ! Personne me tue ! » Croyant qu'il délirait, ils repartirent.
 Le lendemain, cachés sous le ventre des moutons, Ulysse et ses compagnons sortirent de la caverne.`, q: [
         ['Qu\'ont de particulier les Cyclopes ?', 'un seul œil au milieu du front', ['quatre bras', 'des ailes'], 'Les Cyclopes sont des géants qui n\'ont <strong>qu\'un œil</strong> au milieu du front.'],
-        ['Pourquoi Ulysse et ses compagnons ne peuvent-ils pas sortir ?', 'un rocher énorme ferme la caverne', ['la porte est fermée à clé', 'la mer monte'], 'Polyphème ferme l\'entrée avec un <strong>rocher</strong> que vingt chariots n\'auraient pu déplacer.'],
-        ['Pourquoi Ulysse dit-il s\'appeler « Personne » ?', 'pour que les autres Cyclopes ne comprennent pas qui attaque', ['parce qu\'il a oublié son nom', 'pour être poli'], 'Quand Polyphème crie « <strong>Personne</strong> me tue ! », les autres croient que personne ne l\'attaque. C\'est la <strong>ruse</strong> d\'Ulysse.'],
-        ['Comment les Grecs sortent-ils de la caverne ?', 'cachés sous le ventre des moutons', ['en volant', 'en creusant un tunnel'], 'Le Cyclope aveugle tâte le dos des moutons ; les Grecs sont <strong>sous leur ventre</strong>.'],
-        ['Quelle qualité d\'Ulysse ce récit met-il en valeur ?', 'la ruse, l\'intelligence', ['la force', 'la beauté'], 'Ulysse ne peut pas vaincre le géant par la force : il le vainc par la <strong>ruse</strong>.'],
+        ['Pourquoi est-ce qu\'Ulysse et ses compagnons ne peuvent pas sortir ?', 'un rocher énorme ferme la caverne', ['la porte est fermée à clé', 'la mer monte'], 'Polyphème ferme l\'entrée avec un <strong>rocher</strong> que vingt chariots n\'auraient pu déplacer.'],
+        ['Pourquoi est-ce qu\'Ulysse dit s\'appeler « Personne » ?', 'pour que les autres Cyclopes ne comprennent pas qui attaque', ['parce qu\'il a oublié son nom', 'pour être poli'], 'Quand Polyphème crie « <strong>Personne</strong> me tue ! », les autres croient que personne ne l\'attaque. C\'est la <strong>ruse</strong> d\'Ulysse.'],
+        ['Comment est-ce que les Grecs sortent de la caverne ?', 'cachés sous le ventre des moutons', ['en volant', 'en creusant un tunnel'], 'Le Cyclope aveugle tâte le dos des moutons ; les Grecs sont <strong>sous leur ventre</strong>.'],
+        ['Quelle qualité d\'Ulysse est-ce que ce récit met en valeur ?', 'la ruse, l\'intelligence', ['la force', 'la beauté'], 'Ulysse ne peut pas vaincre le géant par la force : il le vainc par la <strong>ruse</strong>.'],
         ['À quel genre appartient l\'Odyssée ?', 'l\'épopée', ['le roman policier', 'le documentaire'], 'Un long récit des exploits d\'un héros, avec des créatures merveilleuses et des dieux : c\'est une <strong>épopée</strong>.'],
         ['Quel est le registre de ce récit ?', 'épique : il grandit les exploits d\'un héros', ['lyrique', 'comique seulement'], 'Un géant, un danger mortel, un héros qui triomphe : c\'est <strong>épique</strong>. (Le jeu de mots sur « Personne » ajoute un peu de comique.)'],
       ] },
@@ -2042,9 +2042,9 @@ Le lendemain, cachés sous le ventre des moutons, Ulysse et ses compagnons sorti
 Renart eut une idée. Il se coucha au milieu du chemin, les pattes en l'air, la langue pendante, comme s'il était mort. « Regarde, un renard mort ! dit un marchand. Sa fourrure vaut bien quelques sous ! » Ils le jetèrent sur la charrette, au milieu des poissons.
 Pendant que les marchands bavardaient, Renart, sans bruit, avala des harengs et se passa autour du cou des colliers d'anguilles. Puis il sauta de la charrette.
 « Merci, messieurs ! leur cria-t-il. Gardez la fourrure, je garde les anguilles ! » Et il s'enfuit vers son terrier, où sa femme Hermeline et ses enfants l'accueillirent avec joie.`, q: [
-        ['Pourquoi Renart cherche-t-il de la nourriture ?', 'c\'est l\'hiver et sa famille meurt de faim', ['il veut faire une fête', 'il veut vendre des poissons'], 'Le texte commence ainsi : <strong>c\'est l\'hiver</strong>, et sa famille <strong>meurt de faim</strong>.'],
-        ['Quelle ruse Renart utilise-t-il ?', 'il fait semblant d\'être mort', ['il se déguise en marchand', 'il achète les poissons'], 'Il se couche les pattes en l\'air, la langue pendante : il <strong>fait le mort</strong>.'],
-        ['Pourquoi les marchands le prennent-ils sur la charrette ?', 'pour vendre sa fourrure', ['pour le soigner', 'pour le manger'], '« Sa <strong>fourrure</strong> vaut bien quelques sous ! » Ils pensent en tirer de l\'argent.'],
+        ['Pourquoi est-ce que Renart cherche de la nourriture ?', 'c\'est l\'hiver et sa famille meurt de faim', ['il veut faire une fête', 'il veut vendre des poissons'], 'Le texte commence ainsi : <strong>c\'est l\'hiver</strong>, et sa famille <strong>meurt de faim</strong>.'],
+        ['Quelle ruse est-ce que Renart utilise ?', 'il fait semblant d\'être mort', ['il se déguise en marchand', 'il achète les poissons'], 'Il se couche les pattes en l\'air, la langue pendante : il <strong>fait le mort</strong>.'],
+        ['Pourquoi est-ce que les marchands le prennent sur la charrette ?', 'pour vendre sa fourrure', ['pour le soigner', 'pour le manger'], '« Sa <strong>fourrure</strong> vaut bien quelques sous ! » Ils pensent en tirer de l\'argent.'],
         ['Qui est Hermeline ?', 'la femme de Renart', ['une marchande', 'une anguille'], 'Hermeline est <strong>la femme de Renart</strong>, qui l\'attend au terrier.'],
         ['Que montre la dernière phrase de Renart aux marchands ?', 'il se moque d\'eux', ['il les remercie sincèrement', 'il s\'excuse'], '« Gardez la fourrure, je garde les anguilles ! » Il <strong>se moque</strong> d\'eux : ce sont eux qui ont été dupés.'],
         ['De quand date le Roman de Renart ?', 'du Moyen Âge', ['de l\'Antiquité', 'du vingtième siècle'], 'Le Roman de Renart a été écrit au <strong>Moyen Âge</strong>, à partir du douzième siècle.'],
@@ -2058,23 +2058,23 @@ Pendant que les marchands bavardaient, Renart, sans bruit, avala des harengs et 
       lxRecit('mignonne', { img: 'Redoute - Rosa gallica pontiana.jpg', leg: 'Une rose, peinte par Pierre-Joseph Redouté (début du XIXe siècle)', q: [
         ['À qui parle le poète ?', 'à une jeune fille, sa « Mignonne »', ['à une rose', 'à un ami'], 'Il s\'adresse à une jeune fille qu\'il appelle « <strong>Mignonne</strong> ».'],
         ['Que propose le poète au début ?', 'd\'aller voir une rose', ['de cueillir des fruits', 'de faire un voyage'], '« Mignonne, allons voir si la <strong>rose</strong>… »'],
-        ['Qu\'est-il arrivé à la rose le soir ?', 'elle a perdu sa beauté', ['elle s\'est ouverte', 'elle a été cueillie'], 'Le matin, elle était belle ; le soir, ses <strong>beautés sont tombées</strong>.'],
+        ['Qu\'est-ce qui est arrivé à la rose le soir ?', 'elle a perdu sa beauté', ['elle s\'est ouverte', 'elle a été cueillie'], 'Le matin, elle était belle ; le soir, ses <strong>beautés sont tombées</strong>.'],
         ['Que représente la rose dans ce poème ?', 'la jeunesse et la beauté, qui passent vite', ['l\'amour éternel', 'le jardin du poète'], 'La rose qui fane en un jour montre que <strong>la jeunesse passe vite</strong>.'],
         ['Que conseille le poète à la fin ?', 'de profiter de sa jeunesse', ['de planter des roses', 'de rester chez soi'], '« <strong>Cueillez</strong> votre jeunesse » : profitez-en avant qu\'elle ne fane.'],
         ['Quel est le registre de ce poème ?', 'lyrique', ['épique', 'comique'], 'Le poète exprime ses sentiments et une méditation sur le temps : c\'est <strong>lyrique</strong>.'],
       ] }),
       lxRecit('chanson-automne', { img: 'Levitan Autumn leaves 1879 gtg.jpg', leg: 'Feuilles d\'automne, peintes par Isaac Levitan en 1879', q: [
         ['Quelle saison évoque ce poème ?', 'l\'automne', ['le printemps', 'l\'été'], 'Le titre et les « violons de l\'<strong>automne</strong> » le disent.'],
-        ['« Les sanglots longs des violons » : à quoi le son des violons est-il comparé ?', 'à des pleurs', ['à des rires', 'à des chants d\'oiseaux'], 'Les <strong>sanglots</strong>, ce sont des pleurs : la musique semble pleurer.'],
+        ['« Les sanglots longs des violons » : à quoi est-ce que le son des violons est comparé ?', 'à des pleurs', ['à des rires', 'à des chants d\'oiseaux'], 'Les <strong>sanglots</strong>, ce sont des pleurs : la musique semble pleurer.'],
         ['Comment sont les vers de ce poème ?', 'très courts', ['très longs', 'tous de douze syllabes'], 'Les vers ont seulement <strong>quatre ou trois syllabes</strong> : cela donne une musique lente et triste.'],
-        ['À quoi le poète se compare-t-il à la fin ?', 'à une feuille morte emportée par le vent', ['à un violon', 'à un arbre'], '« Pareil à la / <strong>Feuille morte</strong> » : il se sent emporté, sans force.'],
+        ['À quoi est-ce que le poète se compare à la fin ?', 'à une feuille morte emportée par le vent', ['à un violon', 'à un arbre'], '« Pareil à la / <strong>Feuille morte</strong> » : il se sent emporté, sans force.'],
         ['Quel sentiment exprime le poète ?', 'la tristesse, la mélancolie', ['la colère', 'la joie'], 'Pleurs, souvenirs, feuille morte : c\'est la <strong>mélancolie</strong>.'],
         ['Quel est le registre de ce poème ?', 'lyrique', ['comique', 'épique'], 'Le poète exprime ses sentiments personnels : c\'est <strong>lyrique</strong>.'],
       ] }),
     ],
     theatre: [
       lxTexte('65', 'L\'Avare (acte IV, scène 7)', { theatre: true, img: 'Harpagon, dans la piece de l\'Avare (de Moliere) (BM 1871,1209.2550).jpg', leg: 'Harpagon, dans L\'Avare de Molière, gravure (British Museum)', q: [
-        ['Pourquoi Harpagon pose-t-il tant de questions sans réponse ?', 'il est affolé et ne sait plus quoi faire', ['il interroge le public pour un jeu', 'il fait un exercice de grammaire'], 'Qui ? Où ? Que faire ? Ces questions montrent son <strong>affolement</strong>.'],
+        ['Pourquoi est-ce qu\'Harpagon pose tant de questions sans réponse ?', 'il est affolé et ne sait plus quoi faire', ['il interroge le public pour un jeu', 'il fait un exercice de grammaire'], 'Qui ? Où ? Que faire ? Ces questions montrent son <strong>affolement</strong>.'],
       ] }),
       { id: 'jourdain', titre: 'Le Bourgeois gentilhomme (acte II, scène 4)', source: 'Molière, <em>Le Bourgeois gentilhomme</em>, 1670', theatre: true, img: 'Man en vrouw in duel met degens Le Bourgeois Gentil-Homme (titel op object), RP-P-OB-66.278.jpg', leg: 'Une scène du Bourgeois gentilhomme, gravure ancienne (Rijksmuseum)', texte: SCENE(`
 MAÎTRE DE PHILOSOPHIE. — Tout ce qui n'est point prose est vers ; et tout ce qui n'est point vers est prose.
@@ -2086,7 +2086,7 @@ MONSIEUR JOURDAIN. — Par ma foi ! il y a plus de quarante ans que je dis de la
         ['Qui donne une leçon à Monsieur Jourdain ?', 'le maître de philosophie', ['Nicole', 'un médecin'], 'C\'est le <strong>maître de philosophie</strong>, l\'un des professeurs que Monsieur Jourdain paie.'],
         ['Qu\'est-ce que la prose ?', 'la façon d\'écrire et de parler ordinaire, sans vers', ['la poésie', 'une langue étrangère'], 'La <strong>prose</strong>, c\'est le langage ordinaire, qui n\'est pas découpé en vers.'],
         ['Qu\'apprend Monsieur Jourdain avec étonnement ?', 'qu\'il fait de la prose depuis toujours', ['qu\'il est poète', 'qu\'il parle mal'], 'Il découvre qu\'il « dit de la prose » depuis <strong>plus de quarante ans</strong> sans le savoir.'],
-        ['Pourquoi cette scène fait-elle rire ?', 'Monsieur Jourdain s\'émerveille d\'une chose très simple', ['le maître tombe par terre', 'Nicole se met en colère'], 'Il est ébahi par une évidence : son <strong>naïveté</strong> fait rire. C\'est le comique de caractère.'],
+        ['Pourquoi est-ce que cette scène fait rire ?', 'Monsieur Jourdain s\'émerveille d\'une chose très simple', ['le maître tombe par terre', 'Nicole se met en colère'], 'Il est ébahi par une évidence : son <strong>naïveté</strong> fait rire. C\'est le comique de caractère.'],
         ['Que veut Monsieur Jourdain, le « bourgeois gentilhomme » ?', 'devenir un noble, un homme de qualité', ['devenir professeur', 'devenir pauvre'], 'Bourgeois riche, il veut <strong>imiter les nobles</strong> : d\'où ses leçons de danse, d\'armes et de philosophie.'],
         ['Comment est écrite cette pièce ?', 'en prose', ['en vers', 'en alexandrins'], 'Justement : les personnages parlent <strong>en prose</strong>, comme dans la vie.'],
         ['Quel est le genre de cette pièce ?', 'une comédie', ['une tragédie', 'une épopée'], 'Molière se moque d\'un personnage ridicule pour faire rire : c\'est une <strong>comédie</strong>.'],
@@ -2101,9 +2101,9 @@ SCAPIN. — La justice en pleine mer ! Vous moquez-vous des gens ?
 GÉRONTE. — Que diable allait-il faire dans cette galère ?`), q: [
         ['Qui est Scapin ?', 'un valet rusé', ['le fils de Géronte', 'un Turc'], 'Scapin est un <strong>valet</strong> plein de ruses : le titre parle de ses « fourberies », ses tromperies.'],
         ['Que réclame le Turc, d\'après Scapin ?', 'cinq cents écus', ['une galère', 'Géronte lui-même'], 'Il réclame une rançon de <strong>cinq cents écus</strong>. En vérité, Scapin a tout inventé pour tirer de l\'argent au vieil avare.'],
-        ['Quelle réplique Géronte répète-t-il ?', '« Que diable allait-il faire dans cette galère ? »', ['« Au voleur ! »', '« Va-t\'en, Scapin »'], 'Il la répète sans cesse : c\'est un <strong>comique de répétition</strong>. La réplique est devenue proverbiale.'],
-        ['Pourquoi Géronte répète-t-il cette question au lieu de payer ?', 'il est avare et ne veut pas donner son argent', ['il est sourd', 'il ne comprend pas le français'], 'Plutôt que de payer pour sauver son fils, il se lamente : il est <strong>avare</strong>.'],
-        ['Pourquoi l\'idée d\'envoyer « la justice en pleine mer » est-elle ridicule ?', 'on ne peut pas poursuivre un bateau en haute mer avec des juges', ['la mer est trop froide', 'le Turc est un juge'], 'Scapin se moque : la justice ne peut rien <strong>en pleine mer</strong>. Géronte cherche n\'importe quelle solution pour ne pas payer.'],
+        ['Quelle réplique est-ce que Géronte répète ?', '« Que diable allait-il faire dans cette galère ? »', ['« Au voleur ! »', '« Va-t\'en, Scapin »'], 'Il la répète sans cesse : c\'est un <strong>comique de répétition</strong>. La réplique est devenue proverbiale.'],
+        ['Pourquoi est-ce que Géronte répète cette question au lieu de payer ?', 'il est avare et ne veut pas donner son argent', ['il est sourd', 'il ne comprend pas le français'], 'Plutôt que de payer pour sauver son fils, il se lamente : il est <strong>avare</strong>.'],
+        ['Pourquoi est-ce que l\'idée d\'envoyer « la justice en pleine mer » est ridicule ?', 'on ne peut pas poursuivre un bateau en haute mer avec des juges', ['la mer est trop froide', 'le Turc est un juge'], 'Scapin se moque : la justice ne peut rien <strong>en pleine mer</strong>. Géronte cherche n\'importe quelle solution pour ne pas payer.'],
         ['À quoi sert la phrase en italique au début ?', 'à expliquer la situation avant la scène', ['à dire une réplique', 'à donner la morale'], 'C\'est une <strong>didascalie</strong> ajoutée pour comprendre ce qui se passe avant l\'extrait.'],
         ['Quel est le registre de cette scène ?', 'comique', ['tragique', 'lyrique'], 'Le valet rusé qui berne le vieil avare, la répétition : c\'est <strong>comique</strong>.'],
       ] },
@@ -2114,7 +2114,7 @@ Pendant les Jeux, une trêve sacrée était proclamée : les cités grecques arr
 Les épreuves étaient la course à pied, la lutte, le pugilat, ancêtre de la boxe, les courses de chars, et le pentathlon : course, saut, lancer du disque, lancer du javelot et lutte. Les athlètes concouraient nus.
 Le vainqueur ne recevait ni or ni argent, mais une couronne d'olivier. Dans sa cité, pourtant, il devenait un héros : on composait des poèmes en son honneur et on sculptait sa statue.`, q: [
         ['Où avaient lieu les Jeux olympiques ?', 'à Olympie, en Grèce', ['à Rome', 'à Athènes'], 'Le nom des Jeux vient de la ville d\'<strong>Olympie</strong>, en Grèce.'],
-        ['En l\'honneur de quel dieu étaient-ils organisés ?', 'Zeus', ['Apollon', 'Poséidon'], 'Les Jeux honoraient <strong>Zeus</strong>, le roi des dieux.'],
+        ['En l\'honneur de quel dieu est-ce qu\'ils étaient organisés ?', 'Zeus', ['Apollon', 'Poséidon'], 'Les Jeux honoraient <strong>Zeus</strong>, le roi des dieux.'],
         ['Qu\'était la trêve sacrée ?', 'un arrêt des guerres pendant les Jeux', ['une course sacrée', 'une prière à Zeus'], 'Les cités <strong>arrêtaient de se faire la guerre</strong> pour que chacun puisse venir aux Jeux.'],
         ['Qu\'est-ce que le pentathlon ?', 'une épreuve de cinq disciplines', ['une course de chars', 'un combat de boxe'], 'Penta veut dire « cinq » en grec : course, saut, disque, javelot et lutte, <strong>cinq épreuves</strong>.'],
         ['Que recevait le vainqueur ?', 'une couronne d\'olivier', ['une médaille d\'or', 'un sac d\'argent'], 'Il recevait seulement une <strong>couronne d\'olivier</strong>, mais une gloire immense.'],
@@ -2125,11 +2125,11 @@ Le vainqueur ne recevait ni or ni argent, mais une couronne d'olivier. Dans sa c
 Leur secret, c'est la croisée d'ogives : des arcs de pierre qui se croisent sous la voûte et répartissent son poids sur des piliers. À l'extérieur, les arcs-boutants épaulent les murs. Ainsi, les murs n'ont plus besoin d'être épais : on peut les percer de grandes fenêtres.
 Ces fenêtres sont fermées par des vitraux, des morceaux de verre coloré assemblés avec du plomb. Ils racontent la Bible en images à des fidèles qui, pour la plupart, ne savaient pas lire.
 Bâtir une cathédrale demandait souvent plus d'un siècle de travail, et des centaines d'ouvriers : tailleurs de pierre, charpentiers, verriers, sculpteurs.`, q: [
-        ['À partir de quand construit-on les cathédrales gothiques ?', 'à partir du douzième siècle', ['dans l\'Antiquité', 'au vingtième siècle'], 'Le texte le dit : <strong>à partir du douzième siècle</strong>, en plein Moyen Âge.'],
+        ['À partir de quand est-ce qu\'on construit les cathédrales gothiques ?', 'à partir du douzième siècle', ['dans l\'Antiquité', 'au vingtième siècle'], 'Le texte le dit : <strong>à partir du douzième siècle</strong>, en plein Moyen Âge.'],
         ['À quoi sert la croisée d\'ogives ?', 'à répartir le poids de la voûte sur des piliers', ['à décorer les fenêtres', 'à faire sonner les cloches'], 'Les arcs de pierre qui se croisent <strong>répartissent le poids</strong> de la voûte.'],
         ['Que permettent les arcs-boutants ?', 'des murs moins épais, percés de grandes fenêtres', ['des tours plus hautes', 'des cloches plus lourdes'], 'Les arcs-boutants épaulent les murs : ils peuvent être plus minces, avec de <strong>grandes fenêtres</strong>.'],
         ['Qu\'est-ce qu\'un vitrail ?', 'des morceaux de verre coloré assemblés avec du plomb', ['un tableau peint sur le mur', 'une statue de pierre'], 'Le <strong>vitrail</strong> est fait de verre coloré tenu par du plomb.'],
-        ['Pourquoi les vitraux racontent-ils la Bible en images ?', 'la plupart des fidèles ne savaient pas lire', ['les images étaient moins chères', 'les livres étaient interdits'], 'Les images permettaient de comprendre les histoires <strong>sans savoir lire</strong>.'],
+        ['Pourquoi est-ce que les vitraux racontent la Bible en images ?', 'la plupart des fidèles ne savaient pas lire', ['les images étaient moins chères', 'les livres étaient interdits'], 'Les images permettaient de comprendre les histoires <strong>sans savoir lire</strong>.'],
         ['Combien de temps durait souvent la construction ?', 'plus d\'un siècle', ['quelques mois', 'dix ans'], 'Bâtir une cathédrale demandait souvent <strong>plus d\'un siècle</strong>.'],
         ['Quel type de texte est-ce ?', 'un documentaire', ['un récit de chevalerie', 'un poème'], 'Il explique, avec des mots techniques définis, comment on bâtissait : c\'est un <strong>documentaire</strong>.'],
       ] },
@@ -2137,11 +2137,11 @@ Bâtir une cathédrale demandait souvent plus d'un siècle de travail, et des ce
 Les premiers murs ont été construits par les Romains. Au Moyen Âge, la cité a été agrandie et renforcée : entre les deux enceintes, un espace découvert, les lices, permettait de piéger les assaillants.
 Au dix-neuvième siècle, la cité tombait en ruine, et l'on pensait la démolir. L'architecte Viollet-le-Duc l'a restaurée entre 1853 et 1879. Il lui a rendu ses tours, mais il a parfois imaginé ce qu'il ne savait pas : les toits pointus d'ardoise, par exemple, ressemblent plus aux châteaux du nord qu'à ceux du Midi.
 Aujourd'hui, Carcassonne est inscrite au patrimoine mondial de l'Unesco, et des millions de visiteurs viennent chaque année parcourir ses remparts.`, q: [
-        ['Combien Carcassonne a-t-elle d\'enceintes de remparts ?', 'deux', ['une', 'cinq'], 'La cité a <strong>deux enceintes</strong>, avec cinquante-deux tours.'],
+        ['Combien est-ce que Carcassonne a d\'enceintes de remparts ?', 'deux', ['une', 'cinq'], 'La cité a <strong>deux enceintes</strong>, avec cinquante-deux tours.'],
         ['Qui a construit les premiers murs ?', 'les Romains', ['les Grecs', 'Viollet-le-Duc'], 'Les premiers murs sont <strong>romains</strong> ; ils ont été renforcés au Moyen Âge.'],
         ['À quoi servaient les lices ?', 'à piéger les assaillants entre les deux enceintes', ['à organiser des fêtes', 'à garder les chevaux'], 'Les assaillants qui franchissaient la première enceinte étaient <strong>piégés</strong> à découvert.'],
         ['Qui a restauré la cité au dix-neuvième siècle ?', 'l\'architecte Viollet-le-Duc', ['un roi de France', 'les Romains'], '<strong>Viollet-le-Duc</strong> l\'a restaurée, et l\'a sauvée de la démolition.'],
-        ['Quel reproche peut-on faire à cette restauration ?', 'Viollet-le-Duc a imaginé des détails, comme les toits d\'ardoise', ['il a démoli des tours', 'il a construit trop vite'], 'Il a parfois <strong>inventé</strong> : les toits pointus d\'ardoise ne sont pas ceux du Midi.'],
+        ['Quel reproche est-ce qu\'on peut faire à cette restauration ?', 'Viollet-le-Duc a imaginé des détails, comme les toits d\'ardoise', ['il a démoli des tours', 'il a construit trop vite'], 'Il a parfois <strong>inventé</strong> : les toits pointus d\'ardoise ne sont pas ceux du Midi.'],
         ['Quel type de texte est-ce ?', 'un documentaire', ['un récit de chevalerie', 'une pièce de théâtre'], 'Il présente un monument réel et son histoire : c\'est un <strong>documentaire</strong>.'],
       ] },
     ],
@@ -2160,8 +2160,8 @@ Aujourd'hui, Carcassonne est inscrite au patrimoine mondial de l'Unesco, et des 
         ['Dans quel milieu est née l\'héroïne ?', 'dans une famille d\'employés, modeste', ['dans une famille noble', 'dans une famille de paysans'], 'Elle est née « dans une famille d\'<strong>employés</strong> » : un milieu modeste.'],
         ['« Comme par une erreur du destin » : que pense l\'héroïne ?', 'qu\'elle méritait une vie plus riche', ['qu\'elle est heureuse', 'qu\'elle a eu de la chance'], 'Elle se croit faite pour le luxe : sa naissance modeste lui semble une <strong>erreur</strong>.'],
         ['Qu\'est-ce qu\'une dot ?', 'l\'argent qu\'une jeune fille apportait en se mariant', ['un bijou', 'un diplôme'], 'Au dix-neuvième siècle, la <strong>dot</strong> était la somme apportée par la famille de la mariée.'],
-        ['« Connue, comprise, aimée, épousée » : quel procédé reconnaît-on ?', 'une gradation, une énumération qui monte', ['une comparaison', 'une antithèse'], 'Les verbes s\'enchaînent jusqu\'au rêve suprême, « épousée » par un riche : c\'est une <strong>gradation</strong>.'],
-        ['Qui épouse-t-elle finalement ?', 'un petit commis de ministère', ['un homme riche et distingué', 'un ministre'], '« Elle se laissa marier avec un <strong>petit commis</strong> » : un employé de bureau modeste.'],
+        ['« Connue, comprise, aimée, épousée » : quel procédé est-ce qu\'on reconnaît ?', 'une gradation, une énumération qui monte', ['une comparaison', 'une antithèse'], 'Les verbes s\'enchaînent jusqu\'au rêve suprême, « épousée » par un riche : c\'est une <strong>gradation</strong>.'],
+        ['Qui est-ce qu\'elle épouse finalement ?', 'un petit commis de ministère', ['un homme riche et distingué', 'un ministre'], '« Elle se laissa marier avec un <strong>petit commis</strong> » : un employé de bureau modeste.'],
         ['« Elle se laissa marier » : que suggère cette expression ?', 'elle subit ce mariage sans enthousiasme', ['elle est folle de joie', 'elle choisit son mari avec soin'], 'Elle « se laisse » faire : ce mariage est une <strong>résignation</strong>, pas un choix amoureux.'],
         ['À quel mouvement littéraire appartient Maupassant ?', 'le réalisme', ['le romantisme', 'le classicisme'], 'Maupassant peint la société telle qu\'elle est, avec ses rêves et ses humiliations : c\'est le <strong>réalisme</strong>.'],
       ] },
@@ -2176,9 +2176,9 @@ Aujourd'hui, Carcassonne est inscrite au patrimoine mondial de l'Unesco, et des 
       lxRecit('mirabeau', { img: 'Paris 16e - Pont Mirabeau - La Ville de Paris (Jean-Antoine Injalbert) 01.jpg', leg: 'Une statue du pont Mirabeau, à Paris, par Jean-Antoine Injalbert', q: [
         ['Que voit couler le poète sous le pont Mirabeau ?', 'la Seine', ['le Rhône', 'la Loire'], '« Sous le pont Mirabeau coule <strong>la Seine</strong> » : le pont est à Paris.'],
         ['Qu\'est-ce que la Seine qui coule représente ?', 'le temps qui passe et l\'amour qui s\'en va', ['la joie de vivre', 'la guerre'], 'L\'eau qui coule sans revenir, c\'est <strong>le temps</strong>, et l\'amour perdu.'],
-        ['Que remarque-t-on dans la ponctuation du poème ?', 'il n\'y a aucune ponctuation', ['il y a beaucoup de points d\'exclamation', 'chaque vers finit par un point'], 'Apollinaire a <strong>supprimé la ponctuation</strong> : les vers coulent comme l\'eau.'],
-        ['« Vienne la nuit sonne l\'heure / Les jours s\'en vont je demeure » : comment appelle-t-on ces vers qui reviennent ?', 'un refrain', ['une rime', 'une strophe'], 'Ils reviennent entre les strophes, comme dans une chanson : c\'est un <strong>refrain</strong>.'],
-        ['« Les jours s\'en vont je demeure » : quelle opposition le poète exprime-t-il ?', 'le temps passe, mais lui reste avec son chagrin', ['le jour et la nuit', 'la ville et la campagne'], 'Tout s\'en va, lui <strong>demeure</strong> : c\'est une <strong>antithèse</strong> qui dit la solitude.'],
+        ['Qu\'est-ce qu\'on remarque dans la ponctuation du poème ?', 'il n\'y a aucune ponctuation', ['il y a beaucoup de points d\'exclamation', 'chaque vers finit par un point'], 'Apollinaire a <strong>supprimé la ponctuation</strong> : les vers coulent comme l\'eau.'],
+        ['« Vienne la nuit sonne l\'heure / Les jours s\'en vont je demeure » : comment nommer ces vers qui reviennent ?', 'un refrain', ['une rime', 'une strophe'], 'Ils reviennent entre les strophes, comme dans une chanson : c\'est un <strong>refrain</strong>.'],
+        ['« Les jours s\'en vont je demeure » : quelle opposition est-ce que le poète exprime ?', 'le temps passe, mais lui reste avec son chagrin', ['le jour et la nuit', 'la ville et la campagne'], 'Tout s\'en va, lui <strong>demeure</strong> : c\'est une <strong>antithèse</strong> qui dit la solitude.'],
         ['Quel est le registre de ce poème ?', 'lyrique', ['épique', 'satirique'], 'Le poète exprime la mélancolie d\'un amour perdu : c\'est <strong>lyrique</strong>.'],
       ] }),
     ],
@@ -2191,10 +2191,10 @@ DON DIÈGUE. — Agréable colère ! / Digne ressentiment à ma douleur bien dou
 DON RODRIGUE. — De quoi ?
 DON DIÈGUE. — D'un affront si cruel, / Qu'à l'honneur de tous deux il porte un coup mortel : / D'un soufflet.`), q: [
         ['Que veut dire « as-tu du cœur ? » ici ?', 'as-tu du courage ?', ['es-tu amoureux ?', 'es-tu malade ?'], 'Au dix-septième siècle, le <strong>cœur</strong> désigne aussi le <strong>courage</strong>.'],
-        ['Pourquoi Rodrigue répond-il « Tout autre que mon père l\'éprouverait sur l\'heure » ?', 'il se sent offensé par la question, et le prouverait à tout autre', ['il refuse d\'aider son père', 'il ne comprend pas la question'], 'Douter de son courage est une insulte : tout autre que son père, il le <strong>provoquerait en duel</strong>.'],
+        ['Pourquoi est-ce que Rodrigue répond « Tout autre que mon père l\'éprouverait sur l\'heure » ?', 'il se sent offensé par la question, et le prouverait à tout autre', ['il refuse d\'aider son père', 'il ne comprend pas la question'], 'Douter de son courage est une insulte : tout autre que son père, il le <strong>provoquerait en duel</strong>.'],
         ['Qu\'est-ce qu\'un « soufflet » ?', 'une gifle', ['un coup d\'épée', 'une insulte écrite'], 'Le <strong>soufflet</strong> est une gifle : un affront terrible pour un noble.'],
         ['Que demande Don Diègue à son fils ?', 'de le venger', ['de partir à la guerre', 'd\'épouser Chimène'], '« Viens <strong>me venger</strong> » : trop vieux pour se battre, il confie sa vengeance à son fils.'],
-        ['Pourquoi cette vengeance est-elle un dilemme tragique pour Rodrigue ?', 'il devra combattre le père de la femme qu\'il aime', ['il ne sait pas se battre', 'il a peur de son père'], 'L\'offenseur est le père de <strong>Chimène</strong> : venger son père, c\'est perdre son amour. C\'est le célèbre <strong>dilemme cornélien</strong>.'],
+        ['Pourquoi est-ce que cette vengeance est un dilemme tragique pour Rodrigue ?', 'il devra combattre le père de la femme qu\'il aime', ['il ne sait pas se battre', 'il a peur de son père'], 'L\'offenseur est le père de <strong>Chimène</strong> : venger son père, c\'est perdre son amour. C\'est le célèbre <strong>dilemme cornélien</strong>.'],
         ['Comment sont écrits ces vers ?', 'en alexandrins, partagés entre les personnages', ['en vers de huit syllabes', 'en prose'], 'Les vers ont <strong>douze syllabes</strong> ; certains sont partagés entre deux répliques (« Rodrigue, as-tu du cœur ? — Tout autre que mon père »).'],
         ['À quel genre appartient Le Cid ?', 'la tragi-comédie, proche de la tragédie', ['la farce', 'le roman'], 'Corneille l\'a appelée <strong>tragi-comédie</strong> : des héros nobles, un dilemme, mais une fin heureuse.'],
       ] },
@@ -2203,10 +2203,10 @@ DON DIÈGUE. — D'un affront si cruel, / Qu'à l'honneur de tous deux il porte 
 RUY BLAS. — Bon appétit, messieurs ! — Ô ministres intègres ! / Conseillers vertueux ! voilà votre façon / De servir, serviteurs qui pillez la maison ! / Donc vous n'avez pas honte et vous choisissez l'heure, / L'heure sombre où l'Espagne agonisante pleure ! / Donc vous n'avez ici pas d'autres intérêts / Que d'emplir votre poche et vous enfuir après !`), q: [
         ['À qui s\'adresse Ruy Blas ?', 'aux ministres du roi', ['au roi', 'au peuple'], 'Il interpelle les <strong>ministres</strong> : « Bon appétit, messieurs ! »'],
         ['« Bon appétit, messieurs ! » : quel est le sens de cette formule ?', 'elle est ironique : les ministres dévorent les richesses du pays', ['Ruy Blas les invite à dîner', 'Ruy Blas a faim'], 'Ils ne mangent pas : ils <strong>pillent</strong>. La politesse est <strong>ironique</strong>.'],
-        ['« Ô ministres intègres ! Conseillers vertueux ! » : quelle figure reconnaît-on ?', 'l\'antiphrase : dire le contraire de ce qu\'on pense', ['la comparaison', 'la personnification'], 'Ruy Blas pense qu\'ils sont malhonnêtes : il dit « intègres » pour dire le contraire. C\'est une <strong>antiphrase</strong>, une forme d\'ironie.'],
+        ['« Ô ministres intègres ! Conseillers vertueux ! » : quelle figure est-ce qu\'on reconnaît ?', 'l\'antiphrase : dire le contraire de ce qu\'on pense', ['la comparaison', 'la personnification'], 'Ruy Blas pense qu\'ils sont malhonnêtes : il dit « intègres » pour dire le contraire. C\'est une <strong>antiphrase</strong>, une forme d\'ironie.'],
         ['« L\'Espagne agonisante pleure » : quelle figure de style ?', 'une personnification', ['une antithèse', 'une hyperbole seulement'], 'Le pays est présenté comme une <strong>personne mourante</strong> qui pleure.'],
         ['Que reproche Ruy Blas aux ministres ?', 'de penser à s\'enrichir au lieu de servir le pays', ['d\'être trop vieux', 'de faire la guerre'], 'Ils n\'ont « pas d\'autres intérêts / Que <strong>remplir leur poche</strong> ».'],
-        ['Comment appelle-t-on une longue réplique comme celle-ci ?', 'une tirade', ['un aparté', 'une stichomythie'], 'Une longue réplique, adressée à d\'autres personnages présents, est une <strong>tirade</strong>.'],
+        ['Comment nommer une longue réplique comme celle-ci ?', 'une tirade', ['un aparté', 'une stichomythie'], 'Une longue réplique, adressée à d\'autres personnages présents, est une <strong>tirade</strong>.'],
         ['Quel est le registre de cette tirade ?', 'polémique et satirique : elle attaque et dénonce', ['comique seulement', 'lyrique'], 'Ruy Blas <strong>dénonce</strong> avec violence la corruption : c\'est un registre <strong>polémique</strong>.'],
       ] },
       { id: 'cyrano', titre: 'Cyrano de Bergerac (acte I, scène 4)', source: 'Edmond Rostand, <em>Cyrano de Bergerac</em>, 1897 (le début de la tirade du nez)', theatre: true, vers: true, img: 'M. Coquelin aîné. Porte Saint-Martin. Cyrano de Bergerac - btv1b53215826b.jpg', leg: 'Constant Coquelin, le premier Cyrano, au théâtre de la Porte-Saint-Martin en 1897 (Bibliothèque nationale de France)', texte: SCENE(`
@@ -2214,7 +2214,7 @@ RUY BLAS. — Bon appétit, messieurs ! — Ô ministres intègres ! / Conseille
 CYRANO. — Ah ! non ! c'est un peu court, jeune homme ! / On pouvait dire… Oh ! Dieu ! … bien des choses en somme… / En variant le ton, — par exemple, tenez : / Agressif : « Moi, monsieur, si j'avais un tel nez, / Il faudrait sur-le-champ que je me l'amputasse ! » / Amical : « Mais il doit tremper dans votre tasse : / Pour boire, faites-vous fabriquer un hanap ! » / Descriptif : « C'est un roc ! … c'est un pic ! … c'est un cap ! / Que dis-je, c'est un cap ? … C'est une péninsule ! »`), q: [
         ['Que reproche Cyrano au vicomte ?', 'sa moquerie est trop courte, trop pauvre', ['il a été trop méchant', 'il a menti'], '« C\'est un peu <strong>court</strong>, jeune homme ! » Le vicomte manque d\'esprit.'],
         ['Que fait Cyrano dans cette tirade ?', 'il se moque lui-même de son nez, mieux que le vicomte', ['il pleure sur son nez', 'il provoque le vicomte en duel immédiatement'], 'Il montre tout ce qu\'on aurait pu dire, « en variant le ton » : il <strong>se moque de lui-même</strong> avec plus d\'esprit.'],
-        ['« C\'est un roc ! … c\'est un pic ! … c\'est un cap ! … C\'est une péninsule ! » : quelle figure reconnaît-on ?', 'une gradation hyperbolique', ['une litote', 'une personnification'], 'Chaque mot est plus grand que le précédent : c\'est une <strong>gradation</strong>, une exagération (hyperbole) de plus en plus forte.'],
+        ['« C\'est un roc ! … c\'est un pic ! … c\'est un cap ! … C\'est une péninsule ! » : quelle figure est-ce qu\'on reconnaît ?', 'une gradation hyperbolique', ['une litote', 'une personnification'], 'Chaque mot est plus grand que le précédent : c\'est une <strong>gradation</strong>, une exagération (hyperbole) de plus en plus forte.'],
         ['Qu\'est-ce qu\'un « hanap » ?', 'une grande coupe à boire', ['un chapeau', 'une épée'], 'Le <strong>hanap</strong> est une grande coupe : le nez tremperait dans une tasse ordinaire !'],
         ['« Agressif », « Amical », « Descriptif » : à quoi servent ces mots ?', 'ils annoncent chaque ton de la moquerie', ['ce sont des noms de personnages', 'ce sont des didascalies pour l\'éclairage'], 'Cyrano <strong>varie le ton</strong> : chaque mot annonce une façon différente de se moquer.'],
         ['Quel est le registre de cette tirade ?', 'comique, avec beaucoup d\'esprit', ['tragique', 'pathétique'], 'Le jeu sur les mots et les exagérations font <strong>rire</strong> : c\'est comique.'],
@@ -2224,9 +2224,9 @@ CYRANO. — Ah ! non ! c'est un peu court, jeune homme ! / On pouvait dire… Oh
     doc: [
       { id: 'misere', titre: 'Discours sur la misère (extrait)', source: 'Victor Hugo, discours à l\'Assemblée nationale, 9 juillet 1849', img: 'Victor Hugo by Étienne Carjat 1876 - full.jpg', leg: 'Victor Hugo, photographié par Étienne Carjat en 1876', texte: `Je ne suis pas, messieurs, de ceux qui croient qu'on peut supprimer la souffrance en ce monde ; la souffrance est une loi divine ; mais je suis de ceux qui pensent et qui affirment qu'on peut détruire la misère.
 Remarquez-le bien, messieurs, je ne dis pas diminuer, amoindrir, limiter, circonscrire, je dis détruire. La misère est une maladie du corps social comme la lèpre était une maladie du corps humain ; la misère peut disparaître comme la lèpre a disparu.`, q: [
-        ['À qui Victor Hugo s\'adresse-t-il ?', 'aux députés de l\'Assemblée', ['à ses lecteurs', 'aux pauvres'], '« <strong>Messieurs</strong> » : il parle aux <strong>députés</strong>, à l\'Assemblée nationale.'],
+        ['À qui est-ce que Victor Hugo s\'adresse ?', 'aux députés de l\'Assemblée', ['à ses lecteurs', 'aux pauvres'], '« <strong>Messieurs</strong> » : il parle aux <strong>députés</strong>, à l\'Assemblée nationale.'],
         ['Quelle est la thèse de Victor Hugo ?', 'on peut détruire la misère', ['on peut supprimer toute souffrance', 'la misère est une fatalité'], 'Sa thèse : « on peut <strong>détruire la misère</strong> ».'],
-        ['Que distingue-t-il soigneusement ?', 'la souffrance, inévitable, et la misère, qu\'on peut détruire', ['les riches et les pauvres', 'la lèpre et la peste'], 'Il <strong>concède</strong> que la souffrance existera toujours, pour mieux affirmer que la misère, elle, peut disparaître.'],
+        ['Qu\'est-ce qu\'il distingue soigneusement ?', 'la souffrance, inévitable, et la misère, qu\'on peut détruire', ['les riches et les pauvres', 'la lèpre et la peste'], 'Il <strong>concède</strong> que la souffrance existera toujours, pour mieux affirmer que la misère, elle, peut disparaître.'],
         ['« Diminuer, amoindrir, limiter, circonscrire » : pourquoi cette énumération ?', 'pour rejeter les solutions timides et insister sur « détruire »', ['pour montrer son vocabulaire', 'pour décrire la misère'], 'Il écarte les mots trop faibles pour frapper avec le seul qui compte : <strong>détruire</strong>.'],
         ['« La misère est une maladie du corps social comme la lèpre » : quel est le rôle de cette comparaison ?', 'convaincre que la misère peut disparaître, comme la lèpre', ['faire peur aux députés', 'parler de médecine'], 'Puisque la lèpre a disparu, la misère le peut aussi : c\'est un <strong>argument par analogie</strong>.'],
         ['Quel type de texte est-ce ?', 'un discours argumentatif', ['un récit', 'un poème lyrique'], 'Hugo défend une thèse avec des arguments, pour convaincre : c\'est un texte <strong>argumentatif</strong>.'],
@@ -2238,22 +2238,22 @@ En 1838, Daguerre a photographié le boulevard du Temple, à Paris. La rue étai
 La photographie a bouleversé la peinture : libérés de l'obligation de reproduire exactement la réalité, les peintres impressionnistes ont cherché à peindre la lumière et les sensations.`, q: [
         ['Qui a réalisé la plus ancienne photographie conservée ?', 'Nicéphore Niépce', ['Louis Daguerre', 'Claude Monet'], 'C\'est <strong>Nicéphore Niépce</strong>, en Bourgogne.'],
         ['Qu\'est-ce que le daguerréotype ?', 'une image unique sur une plaque de cuivre argentée', ['un appareil de cinéma', 'une peinture à l\'huile'], 'Le <strong>daguerréotype</strong> donne une image précise mais <strong>unique</strong>, sur cuivre argenté.'],
-        ['Pourquoi le boulevard du Temple paraît-il vide ?', 'la pose était longue : ce qui bougeait n\'a pas laissé de trace', ['la photo a été prise la nuit', 'la rue était fermée'], 'Pendant la <strong>longue pose</strong>, voitures et passants ont bougé : ils ont disparu de l\'image.'],
-        ['Pourquoi un homme apparaît-il sur la photo ?', 'il est resté immobile pendant qu\'on lui cirait les chaussures', ['il a posé exprès', 'c\'était Daguerre lui-même'], 'Il est resté <strong>immobile</strong> assez longtemps pour s\'imprimer sur la plaque.'],
+        ['Pourquoi est-ce que le boulevard du Temple paraît vide ?', 'la pose était longue : ce qui bougeait n\'a pas laissé de trace', ['la photo a été prise la nuit', 'la rue était fermée'], 'Pendant la <strong>longue pose</strong>, voitures et passants ont bougé : ils ont disparu de l\'image.'],
+        ['Pourquoi est-ce qu\'un homme apparaît sur la photo ?', 'il est resté immobile pendant qu\'on lui cirait les chaussures', ['il a posé exprès', 'c\'était Daguerre lui-même'], 'Il est resté <strong>immobile</strong> assez longtemps pour s\'imprimer sur la plaque.'],
         ['Quelle a été la conséquence de la photographie sur la peinture ?', 'les impressionnistes ont cherché à peindre la lumière et les sensations', ['la peinture a disparu', 'les peintres ont copié les photos'], 'Libérés de la copie exacte du réel, les peintres ont exploré <strong>la lumière et les sensations</strong>.'],
-        ['Comment le texte est-il organisé ?', 'dans l\'ordre chronologique', ['du plus important au moins important', 'par ordre alphabétique'], 'De Niépce à l\'impressionnisme : le texte suit l\'<strong>ordre chronologique</strong>.'],
+        ['Comment est-ce que le texte est organisé ?', 'dans l\'ordre chronologique', ['du plus important au moins important', 'par ordre alphabétique'], 'De Niépce à l\'impressionnisme : le texte suit l\'<strong>ordre chronologique</strong>.'],
         ['Quel type de texte est-ce ?', 'un documentaire, explicatif', ['un récit fantastique', 'un texte polémique'], 'Il explique une invention et ses conséquences : c\'est un texte <strong>explicatif</strong>, un documentaire.'],
       ] },
       { id: 'haussmann', titre: 'Paris transformé par Haussmann', source: MNEMO, img: 'Charles Marville, Mairie du 11e Arrondissement.jpg', leg: 'Une rue de Paris photographiée par Charles Marville, photographe de la ville sous Haussmann', texte: `Au milieu du dix-neuvième siècle, Paris est une ville étouffante : ruelles étroites et sombres, maisons insalubres, pas d'égouts. Le choléra y fait des milliers de morts.
 En 1853, l'empereur Napoléon III confie au préfet Haussmann la transformation de la capitale. En dix-sept ans, des milliers d'immeubles anciens sont démolis. On perce de larges boulevards rectilignes, bordés d'immeubles de pierre aux façades alignées, avec leur balcon au deuxième et au cinquième étage.
 Haussmann fait aussi construire des égouts, des fontaines, des gares, et aménager des parcs, comme les Buttes-Chaumont.
 Ces travaux ont rendu Paris plus sain et plus beau. Mais ils ont aussi chassé les ouvriers vers les faubourgs, car les loyers des nouveaux immeubles étaient trop chers. Et certains y ont vu une arrière-pensée : des boulevards larges et droits sont difficiles à barrer de barricades, et faciles à parcourir pour la troupe.`, q: [
-        ['Pourquoi fallait-il transformer Paris ?', 'la ville était insalubre et le choléra tuait des milliers de gens', ['la ville était trop petite pour l\'empereur', 'il fallait construire une tour'], 'Ruelles sombres, pas d\'égouts, <strong>choléra</strong> : la ville était <strong>insalubre</strong>.'],
+        ['Pourquoi est-ce qu\'il fallait transformer Paris ?', 'la ville était insalubre et le choléra tuait des milliers de gens', ['la ville était trop petite pour l\'empereur', 'il fallait construire une tour'], 'Ruelles sombres, pas d\'égouts, <strong>choléra</strong> : la ville était <strong>insalubre</strong>.'],
         ['Qui a confié les travaux à Haussmann ?', 'l\'empereur Napoléon III', ['le roi Louis XIV', 'le général de Gaulle'], 'En 1853, <strong>Napoléon III</strong> confie ces travaux au préfet Haussmann.'],
-        ['Que reconnaît-on à un immeuble haussmannien ?', 'des façades de pierre alignées, avec des balcons au deuxième et au cinquième étage', ['des murs de brique rouge', 'des toits de chaume'], 'Pierre, façades alignées, <strong>balcons au deuxième et au cinquième</strong> : le style haussmannien.'],
-        ['Quelle conséquence sociale le texte souligne-t-il ?', 'les ouvriers ont été chassés vers les faubourgs', ['les ouvriers sont devenus riches', 'les nobles ont quitté Paris'], 'Les loyers trop chers ont <strong>chassé les ouvriers</strong> vers les faubourgs.'],
-        ['Quelle « arrière-pensée » certains ont-ils prêtée à Haussmann ?', 'empêcher les barricades et faciliter le passage de la troupe', ['faire de la place pour les voitures', 'construire des églises'], 'De larges boulevards sont <strong>difficiles à barricader</strong> : un argument politique, celui du maintien de l\'ordre.'],
-        ['Comment le texte présente-t-il les travaux ?', 'en donnant leurs avantages et leurs inconvénients', ['seulement en les louant', 'seulement en les critiquant'], 'Il montre les <strong>bienfaits</strong> (santé, beauté) puis les <strong>critiques</strong> : il nuance.'],
+        ['Qu\'est-ce qu\'on reconnaît à un immeuble haussmannien ?', 'des façades de pierre alignées, avec des balcons au deuxième et au cinquième étage', ['des murs de brique rouge', 'des toits de chaume'], 'Pierre, façades alignées, <strong>balcons au deuxième et au cinquième</strong> : le style haussmannien.'],
+        ['Quelle conséquence sociale est-ce que le texte souligne ?', 'les ouvriers ont été chassés vers les faubourgs', ['les ouvriers sont devenus riches', 'les nobles ont quitté Paris'], 'Les loyers trop chers ont <strong>chassé les ouvriers</strong> vers les faubourgs.'],
+        ['Quelle « arrière-pensée » est-ce que certains ont prêtée à Haussmann ?', 'empêcher les barricades et faciliter le passage de la troupe', ['faire de la place pour les voitures', 'construire des églises'], 'De larges boulevards sont <strong>difficiles à barricader</strong> : un argument politique, celui du maintien de l\'ordre.'],
+        ['Comment est-ce que le texte présente les travaux ?', 'en donnant leurs avantages et leurs inconvénients', ['seulement en les louant', 'seulement en les critiquant'], 'Il montre les <strong>bienfaits</strong> (santé, beauté) puis les <strong>critiques</strong> : il nuance.'],
         ['Quel type de texte est-ce ?', 'un documentaire historique', ['un récit réaliste', 'un poème'], 'Il explique et analyse des faits historiques : c\'est un <strong>documentaire</strong>.'],
       ] },
     ],
@@ -2298,7 +2298,7 @@ const IMITER = {
   ],
   'dent': [
     ['Tu ajoutes une réplique à Léo. Laquelle garde son caractère et sa façon de parler ?', 'LÉO. — Papa ! Ve crois que ve l\'entends, la fouris !', ['LÉO. — Je dors profondément, cher père.', 'LÉO. — La souris est un rongeur.'], 'Léo <strong>zozote</strong> (« ve », « fouris ») et ne peut pas s\'empêcher de parler : c\'est ce qui rend la scène drôle.'],
-    ['Quelle didascalie peut-on ajouter quand Léo se réveille le matin ?', 'Le matin. Léo soulève son oreiller et pousse un cri de joie.', ['Léo dit : « J\'ai une pièce ! »', 'Il était une fois un matin.'], 'Une <strong>didascalie</strong> dit ce qu\'on voit et ce que font les personnages, sans réplique.'],
+    ['Quelle didascalie est-ce qu\'on peut ajouter quand Léo se réveille le matin ?', 'Le matin. Léo soulève son oreiller et pousse un cri de joie.', ['Léo dit : « J\'ai une pièce ! »', 'Il était une fois un matin.'], 'Une <strong>didascalie</strong> dit ce qu\'on voit et ce que font les personnages, sans réplique.'],
   ],
   'glaces': [
     ['Tu ajoutes une réplique au marchand. Laquelle continue la scène de façon comique ?', 'LE MARCHAND. — Une échelle, non. Mais j\'ai un parachute, si elle tombe !', ['LE MARCHAND. — Cela fait deux euros, merci.', 'LE MARCHAND. — La glace est faite avec du lait.'], 'On garde l\'<strong>exagération</strong> qui fait rire : une glace si haute qu\'il faudrait un parachute.'],
@@ -2343,7 +2343,7 @@ const IMITER = {
   ],
   'Le Renard et la Cigogne (le début)': [
     ['Quelle suite imite la vengeance de la Cigogne ?', 'La Cigogne l\'invita, et servit le repas dans un vase au long col étroit.', ['La Cigogne pardonna au Renard.', 'La cigogne est un oiseau migrateur.'], 'C\'est la suite de la fable : la Cigogne <strong>rend la pareille</strong> au Renard.'],
-    ['Quelle morale peut-on écrire pour cette fable ?', 'Trompeurs, c\'est pour vous que j\'écris : attendez-vous à la pareille.', ['Les renards aiment la soupe.', 'Il faut manger lentement.'], 'C\'est la vraie morale de La Fontaine : qui trompe sera <strong>trompé à son tour</strong>.'],
+    ['Quelle morale est-ce qu\'on peut écrire pour cette fable ?', 'Trompeurs, c\'est pour vous que j\'écris : attendez-vous à la pareille.', ['Les renards aiment la soupe.', 'Il faut manger lentement.'], 'C\'est la vraie morale de La Fontaine : qui trompe sera <strong>trompé à son tour</strong>.'],
   ],
   'medecin': [
     ['Quelle réplique de Martine garde le ton de la dispute ?', 'MARTINE. — Un faiseur de fagots, qui se vante d\'être savant ! Voyez le beau docteur !', ['MARTINE. — Tu as raison, mon chéri.', 'MARTINE. — Les fagots sont faits de bois.'], 'Martine <strong>se moque</strong> de son mari : la dispute continue, c\'est le ressort comique.'],
@@ -2351,7 +2351,7 @@ const IMITER = {
   ],
   'proces': [
     ['Quelle réplique de Renart garde son caractère de rusé ?', 'RENART. — Majesté, ces jambons étaient tombés du ciel : je les ai seulement ramassés.', ['RENART. — Pardon, j\'avoue tout.', 'RENART. — Je suis un renard roux.'], 'Renart <strong>ment</strong> avec aplomb : c\'est ce qui fait rire.'],
-    ['Quel aparté peut-on donner à Ysengrin ?', 'YSENGRIN, à part. — Un jour, je l\'attraperai, ce coquin…', ['YSENGRIN. — Bonjour à tous.', 'YSENGRIN, criant à tous. — Je suis furieux !'], 'Un <strong>aparté</strong> est dit pour le public seul : « à part ».'],
+    ['Quel aparté est-ce qu\'on peut donner à Ysengrin ?', 'YSENGRIN, à part. — Un jour, je l\'attraperai, ce coquin…', ['YSENGRIN. — Bonjour à tous.', 'YSENGRIN, criant à tous. — Je suis furieux !'], 'Un <strong>aparté</strong> est dit pour le public seul : « à part ».'],
   ],
   'interro': [
     ['Quelle question de l\'inspectrice imite sa méthode ?', 'L\'INSPECTRICE. — Et ces brins de paille sur votre veste, ils viennent aussi de vos fleurs ?', ['L\'INSPECTRICE. — Vous avez l\'air gentil.', 'L\'INSPECTRICE. — Quel temps fait-il ?'], 'L\'inspectrice confronte le suspect à un <strong>indice</strong> précis.'],
@@ -2441,7 +2441,7 @@ const IMITER = {
   ],
   'Le Pont Mirabeau (le début)': [
     ['Quel refrain imite celui d\'Apollinaire ?', 'Passe le vent tourne la page / Les ans s\'en vont je suis le même', ['Il fait beau aujourd\'hui', 'Le vent souffle sur Paris'], 'Même <strong>construction</strong> sans ponctuation, et la même opposition : le temps passe, moi je reste.'],
-    ['Pourquoi le modèle n\'a-t-il pas de ponctuation, et que faut-il faire pour l\'imiter ?', 'écrire sans ponctuation, pour que les vers coulent comme l\'eau', ['mettre un point à chaque vers', 'écrire en prose'], 'Apollinaire a <strong>supprimé la ponctuation</strong> : on l\'imite en faisant de même.'],
+    ['Pourquoi est-ce que le modèle n\'a pas de ponctuation, et qu\'est-ce qu\'il faut faire pour l\'imiter ?', 'écrire sans ponctuation, pour que les vers coulent comme l\'eau', ['mettre un point à chaque vers', 'écrire en prose'], 'Apollinaire a <strong>supprimé la ponctuation</strong> : on l\'imite en faisant de même.'],
   ],
   'cid': [
     ['Quel alexandrin imite le dilemme de Rodrigue ?', 'Il faut venger un père, et perdre une maîtresse.', ['Je vais aller me promener.', 'Mon père est très vieux.'], 'C\'est un vers des stances de Rodrigue : deux devoirs <strong>opposés</strong>, en douze syllabes.'],
@@ -3079,56 +3079,56 @@ function lxQuestionForme(T, genre) {
 const PROCEDES = {
   /* ---------- CE : un procédé, la comparaison d'abord ---------- */
   chatbotte: [['Le plus jeune fils dit : « Mes frères, disait-il, pourront gagner leur vie… ». À quoi servent les guillemets « … » ?', 'à montrer qu\'un personnage parle', ['à montrer un titre', 'à montrer que c\'est la fin'], 'Les <strong>guillemets</strong> ouvrent et ferment les <strong>paroles d\'un personnage</strong>. Quand tu écris une histoire, utilise-les pour faire parler tes personnages.']],
-  claudine: [['« un enfant allongé, comme un matou, sur une grosse branche » : à quoi l\'enfant est-il comparé ?', 'à un chat', ['à une branche', 'à un oiseau'], 'Un matou, c\'est un chat. L\'enfant est allongé sur la branche <strong>comme</strong> un chat : c\'est une <strong>comparaison</strong>. Le mot « comme » rapproche deux choses qui se ressemblent, pour qu\'on voie mieux la scène.']],
-  'Le Corbeau et le Renard': [['« Que vous êtes joli ! que vous me semblez beau ! » Pourquoi le Renard emploie-t-il des points d\'exclamation ?', 'pour faire croire qu\'il admire le Corbeau', ['parce qu\'il pose une question', 'parce qu\'il est en colère'], 'Le <strong>point d\'exclamation</strong> montre un sentiment fort, ici l\'<strong>admiration</strong>. Mais c\'est une admiration fausse : le Renard flatte le Corbeau pour avoir le fromage.']],
-  'La Cigale et la Fourmi': [['La Cigale et la Fourmi parlent comme des personnes. Comment appelle-t-on ce procédé ?', 'une personnification', ['une comparaison', 'une rime'], 'Donner à un animal ou à une chose des actions humaines (parler, prêter, danser), c\'est une <strong>personnification</strong>. Les fables l\'utilisent pour parler des défauts des hommes.']],
-  'La Grenouille qui se veut faire aussi grosse que le Bœuf': [['« Elle, qui n\'était pas grosse en tout comme un œuf » : à quoi la Grenouille est-elle comparée ?', 'à un œuf', ['à un bœuf', 'à une pomme'], 'La Grenouille n\'est pas plus grosse qu\'<strong>un œuf</strong> : c\'est une <strong>comparaison</strong>, avec le mot « comme ». Elle montre combien la Grenouille est petite à côté du Bœuf.']],
+  claudine: [['« un enfant allongé, comme un matou, sur une grosse branche » : à quoi est-ce que l\'enfant est comparé ?', 'à un chat', ['à une branche', 'à un oiseau'], 'Un matou, c\'est un chat. L\'enfant est allongé sur la branche <strong>comme</strong> un chat : c\'est une <strong>comparaison</strong>. Le mot « comme » rapproche deux choses qui se ressemblent, pour qu\'on voie mieux la scène.']],
+  'Le Corbeau et le Renard': [['« Que vous êtes joli ! que vous me semblez beau ! » Pourquoi est-ce que le Renard emploie des points d\'exclamation ?', 'pour faire croire qu\'il admire le Corbeau', ['parce qu\'il pose une question', 'parce qu\'il est en colère'], 'Le <strong>point d\'exclamation</strong> montre un sentiment fort, ici l\'<strong>admiration</strong>. Mais c\'est une admiration fausse : le Renard flatte le Corbeau pour avoir le fromage.']],
+  'La Cigale et la Fourmi': [['La Cigale et la Fourmi parlent comme des personnes. Comment nommer ce procédé ?', 'une personnification', ['une comparaison', 'une rime'], 'Donner à un animal ou à une chose des actions humaines (parler, prêter, danser), c\'est une <strong>personnification</strong>. Les fables l\'utilisent pour parler des défauts des hommes.']],
+  'La Grenouille qui se veut faire aussi grosse que le Bœuf': [['« Elle, qui n\'était pas grosse en tout comme un œuf » : à quoi est-ce que la Grenouille est comparée ?', 'à un œuf', ['à un bœuf', 'à une pomme'], 'La Grenouille n\'est pas plus grosse qu\'<strong>un œuf</strong> : c\'est une <strong>comparaison</strong>, avec le mot « comme ». Elle montre combien la Grenouille est petite à côté du Bœuf.']],
   diner: [['Dans « KIKI-LA-DOUCETTE, hautain », à quoi sert le mot « hautain » ?', 'à dire comment le personnage parle', ['à dire le nom du personnage', 'à dire où se passe la scène'], '« Hautain », « gêné », « embarrassé » : ce sont des <strong>didascalies</strong>. Elles disent à l\'acteur <strong>comment</strong> jouer le personnage. On ne les lit pas à voix haute.']],
   malade: [['« Drelin, drelin, drelin » : que représentent ces mots ?', 'le bruit de la sonnette', ['le nom de la servante', 'une chanson'], 'Un mot qui imite un bruit s\'appelle une <strong>onomatopée</strong>. Argan la <strong>répète</strong> sans arrêt : cette répétition fait rire, et elle montre son impatience.']],
   sophie: [['« elle était colère, elle est devenue douce ; elle était gourmande, elle est devenue sobre » : qu\'est-ce qui se répète ?', 'la même construction : « elle était… elle est devenue… »', ['le même défaut', 'le même prénom'], 'La phrase reprend plusieurs fois la <strong>même construction</strong>. Cette <strong>répétition</strong> montre bien le changement : chaque défaut devient une qualité.']],
-  'hugo-amiens': [['« bien sage, bien douce, bien tranquille, bien bonne » : quel mot Victor Hugo répète-t-il ?', 'bien', ['sage', 'douce'], 'Victor Hugo <strong>répète</strong> le mot « bien » devant chaque qualité. Cette <strong>répétition</strong> insiste : il veut que sa fille soit très gentille avec sa mère.']],
-  'hugo-treport': [['« c\'est bien beau ; mais […] cela me paraîtrait bien laid » : quels mots Victor Hugo oppose-t-il ?', 'beau et laid', ['mer et papa', 'lettre et joues'], 'Victor Hugo <strong>oppose</strong> deux mots contraires, « beau » et « laid ». Il veut dire que la mer n\'est rien pour lui sans sa famille : <strong>l\'opposition</strong> rend son idée plus forte.']],
+  'hugo-amiens': [['« bien sage, bien douce, bien tranquille, bien bonne » : quel mot est-ce que Victor Hugo répète ?', 'bien', ['sage', 'douce'], 'Victor Hugo <strong>répète</strong> le mot « bien » devant chaque qualité. Cette <strong>répétition</strong> insiste : il veut que sa fille soit très gentille avec sa mère.']],
+  'hugo-treport': [['« c\'est bien beau ; mais […] cela me paraîtrait bien laid » : quels mots est-ce que Victor Hugo oppose ?', 'beau et laid', ['mer et papa', 'lettre et joues'], 'Victor Hugo <strong>oppose</strong> deux mots contraires, « beau » et « laid ». Il veut dire que la mer n\'est rien pour lui sans sa famille : <strong>l\'opposition</strong> rend son idée plus forte.']],
   herisson: [['« Le hérisson surpris se hâta de se rouler en boule » : à quoi ressemble alors le hérisson ?', 'à une boule couverte de piquants', ['à une larve blanche', 'à une laitue'], 'L\'auteur dit que le hérisson se roule « en boule » : c\'est une <strong>image</strong>. Elle aide le lecteur à voir l\'animal, roulé sur lui-même pour se protéger.']],
-  taupe: [['La fourrure de la taupe est « plus douce que le plus fin velours ». À quoi est-elle comparée ?', 'au velours', ['à la terre', 'aux dents'], 'L\'oncle Paul <strong>compare</strong> la fourrure à du <strong>velours</strong>, un tissu très doux. Une <strong>comparaison</strong> aide à imaginer ce qu\'on ne peut pas toucher.']],
-  chauves: [['« La tête d\'une chauve-souris n\'est guère plus grosse qu\'une forte noisette. » À quoi la tête est-elle comparée ?', 'à une noisette', ['à un ogre', 'à un chat'], 'La tête est <strong>comparée</strong> à une <strong>noisette</strong> : on voit tout de suite qu\'elle est toute petite. Les documentaires utilisent des <strong>comparaisons</strong> pour donner une idée de la taille.']],
+  taupe: [['La fourrure de la taupe est « plus douce que le plus fin velours ». À quoi est-ce qu\'elle est comparée ?', 'au velours', ['à la terre', 'aux dents'], 'L\'oncle Paul <strong>compare</strong> la fourrure à du <strong>velours</strong>, un tissu très doux. Une <strong>comparaison</strong> aide à imaginer ce qu\'on ne peut pas toucher.']],
+  chauves: [['« La tête d\'une chauve-souris n\'est guère plus grosse qu\'une forte noisette. » À quoi est-ce que la tête est comparée ?', 'à une noisette', ['à un ogre', 'à un chat'], 'La tête est <strong>comparée</strong> à une <strong>noisette</strong> : on voit tout de suite qu\'elle est toute petite. Les documentaires utilisent des <strong>comparaisons</strong> pour donner une idée de la taille.']],
 
   /* ---------- CM : deux procédés ---------- */
   'La Chèvre de monsieur Seguin (le début)': [
-    ['« qu\'elle était jolie la petite chèvre de M. Seguin ! qu\'elle était jolie avec ses yeux doux » : pourquoi le narrateur répète-t-il « qu\'elle était jolie » ?', 'pour insister sur la beauté de la chèvre', ['parce qu\'il a oublié', 'pour se moquer de la chèvre'], 'La <strong>répétition</strong> et le <strong>point d\'exclamation</strong> montrent l\'admiration du narrateur : il insiste sur la beauté de la chèvre.'],
-    ['« Ah ! Gringoire, qu\'elle était jolie » : à qui le narrateur parle-t-il ?', 'à Gringoire, un ami à qui il écrit', ['à la chèvre', 'à M. Seguin'], 'Le narrateur s\'adresse directement à <strong>Gringoire</strong>, son ami poète : c\'est une <strong>apostrophe</strong>. L\'histoire de la chèvre est une leçon qu\'il veut lui donner.'],
+    ['« qu\'elle était jolie la petite chèvre de M. Seguin ! qu\'elle était jolie avec ses yeux doux » : pourquoi est-ce que le narrateur répète « qu\'elle était jolie » ?', 'pour insister sur la beauté de la chèvre', ['parce qu\'il a oublié', 'pour se moquer de la chèvre'], 'La <strong>répétition</strong> et le <strong>point d\'exclamation</strong> montrent l\'admiration du narrateur : il insiste sur la beauté de la chèvre.'],
+    ['« Ah ! Gringoire, qu\'elle était jolie » : à qui est-ce que le narrateur parle ?', 'à Gringoire, un ami à qui il écrit', ['à la chèvre', 'à M. Seguin'], 'Le narrateur s\'adresse directement à <strong>Gringoire</strong>, son ami poète : c\'est une <strong>apostrophe</strong>. L\'histoire de la chèvre est une leçon qu\'il veut lui donner.'],
   ],
   ilemyst: [
     ['« des montagnes d\'eau » : que veut montrer cette image ?', 'que les vagues étaient immenses', ['qu\'il y avait des montagnes dans la mer', 'qu\'il faisait très froid'], 'Les vagues ne sont pas de vraies montagnes : c\'est une <strong>image</strong> (une métaphore) qui <strong>exagère</strong> pour montrer leur hauteur terrible.'],
-    ['« Villes renversées, forêts déracinées, rivages dévastés… » : comment appelle-t-on cette liste ?', 'une énumération', ['une comparaison', 'un dialogue'], 'Une liste de mots ou de groupes de mots, c\'est une <strong>énumération</strong>. Ici, elle accumule les dégâts pour montrer la puissance de l\'ouragan.'],
+    ['« Villes renversées, forêts déracinées, rivages dévastés… » : comment nommer cette liste ?', 'une énumération', ['une comparaison', 'un dialogue'], 'Une liste de mots ou de groupes de mots, c\'est une <strong>énumération</strong>. Ici, elle accumule les dégâts pour montrer la puissance de l\'ouragan.'],
   ],
   lupin: [
     ['« Arsène Lupin, c\'était peut-être ce monsieur… ou celui-là… mon voisin de table… » : que montrent les points de suspension ?', 'que le narrateur cherche et que tout le monde peut être Lupin', ['que le narrateur a fini de parler', 'que Lupin est arrêté'], 'Les <strong>points de suspension</strong> montrent une pensée qui hésite. Le narrateur regarde autour de lui : n\'importe qui pourrait être le voleur. Cela crée du <strong>suspense</strong>.'],
-    ['« — Voyons, vous, monsieur d\'Andrézy… » : comment le narrateur fait-il parler miss Nelly ?', 'avec un tiret, au discours direct', ['sans rapporter ses paroles', 'dans une lettre'], 'Le <strong>tiret</strong> annonce que quelqu\'un parle : on entend ses paroles exactes, c\'est le <strong>discours direct</strong>. Il rend la scène vivante.'],
+    ['« — Voyons, vous, monsieur d\'Andrézy… » : comment est-ce que le narrateur fait parler miss Nelly ?', 'avec un tiret, au discours direct', ['sans rapporter ses paroles', 'dans une lettre'], 'Le <strong>tiret</strong> annonce que quelqu\'un parle : on entend ses paroles exactes, c\'est le <strong>discours direct</strong>. Il rend la scène vivante.'],
   ],
   "Le Loup et l'Agneau": [
     ['« Si ce n\'est toi, c\'est donc ton frère. » puis « C\'est donc quelqu\'un des tiens » : que montre la répétition de « c\'est donc » ?', 'que le Loup cherche n\'importe quel prétexte', ['que le Loup a raison', 'que l\'Agneau a un frère'], 'L\'Agneau répond juste à chaque accusation, alors le Loup en invente une autre : la <strong>répétition</strong> de « c\'est donc » montre sa <strong>mauvaise foi</strong>.'],
-    ['« La raison du plus fort est toujours la meilleure » : comment appelle-t-on cette phrase ?', 'la morale', ['le titre', 'une didascalie'], 'La <strong>morale</strong> donne la leçon de la fable. Ici, elle est au début : La Fontaine annonce ce que l\'histoire va prouver.'],
+    ['« La raison du plus fort est toujours la meilleure » : comment nommer cette phrase ?', 'la morale', ['le titre', 'une didascalie'], 'La <strong>morale</strong> donne la leçon de la fable. Ici, elle est au début : La Fontaine annonce ce que l\'histoire va prouver.'],
   ],
   'Le ciel est, par-dessus le toit': [
-    ['« par-dessus le toit », « qu\'on voit », « toi que voilà » reviennent deux fois. Quel effet ces répétitions produisent-elles ?', 'une musique douce, comme une chanson', ['un effet de colère', 'un effet comique'], 'Les mots qui reviennent font comme le <strong>refrain</strong> d\'une chanson : la <strong>répétition</strong> donne au poème une musique calme et triste.'],
-    ['« ô toi que voilà / Pleurant sans cesse » : à qui le poète parle-t-il ?', 'à lui-même', ['à l\'oiseau', 'à la ville'], 'Le poète s\'adresse à <strong>lui-même</strong>, comme à un autre : c\'est une <strong>apostrophe</strong>. Il se reproche d\'avoir gâché sa jeunesse.'],
+    ['« par-dessus le toit », « qu\'on voit », « toi que voilà » reviennent deux fois. Quel effet est-ce que ces répétitions produisent ?', 'une musique douce, comme une chanson', ['un effet de colère', 'un effet comique'], 'Les mots qui reviennent font comme le <strong>refrain</strong> d\'une chanson : la <strong>répétition</strong> donne au poème une musique calme et triste.'],
+    ['« ô toi que voilà / Pleurant sans cesse » : à qui est-ce que le poète parle ?', 'à lui-même', ['à l\'oiseau', 'à la ville'], 'Le poète s\'adresse à <strong>lui-même</strong>, comme à un autre : c\'est une <strong>apostrophe</strong>. Il se reproche d\'avoir gâché sa jeunesse.'],
   ],
   'Le Renard et la Cigogne (le début)': [
-    ['« Honteux comme un Renard qu\'une Poule aurait pris » : pourquoi cette comparaison est-elle drôle ?', 'd\'habitude, c\'est le renard qui prend la poule', ['parce que les poules sont honteuses', 'parce que le Renard aime les poules'], 'La <strong>comparaison</strong> renverse les rôles : le chasseur se fait prendre par sa proie. C\'est exactement ce qui arrive au Renard, trompé à son tour.'],
-    ['« Trompeurs, c\'est pour vous que j\'écris » : à qui La Fontaine s\'adresse-t-il ?', 'aux trompeurs, à tous ceux qui jouent des tours', ['à la Cigogne', 'au Renard seulement'], 'La Fontaine parle directement à ses lecteurs, les « trompeurs » : c\'est une <strong>apostrophe</strong>, qui introduit la <strong>morale</strong>.'],
+    ['« Honteux comme un Renard qu\'une Poule aurait pris » : pourquoi est-ce que cette comparaison est drôle ?', 'd\'habitude, c\'est le renard qui prend la poule', ['parce que les poules sont honteuses', 'parce que le Renard aime les poules'], 'La <strong>comparaison</strong> renverse les rôles : le chasseur se fait prendre par sa proie. C\'est exactement ce qui arrive au Renard, trompé à son tour.'],
+    ['« Trompeurs, c\'est pour vous que j\'écris » : à qui est-ce que La Fontaine s\'adresse ?', 'aux trompeurs, à tous ceux qui jouent des tours', ['à la Cigogne', 'au Renard seulement'], 'La Fontaine parle directement à ses lecteurs, les « trompeurs » : c\'est une <strong>apostrophe</strong>, qui introduit la <strong>morale</strong>.'],
   ],
   medecin: [
     ['« Peste du fou fieffé ! — Peste de la carogne ! » Pourquoi est-ce drôle ?', 'Sganarelle répond avec les mêmes mots que sa femme', ['les deux personnages sont d\'accord', 'Sganarelle s\'excuse'], 'Sganarelle reprend la même <strong>construction</strong> que Martine pour lui renvoyer l\'insulte : les répliques se répondent comme une balle qu\'on se renvoie. C\'est le <strong>comique de mots</strong>.'],
-    ['Martine dit : « un débauché, un traître, qui me mange tout ce que j\'ai ! » Sganarelle répond : « j\'en bois une partie. » Que fait-il ?', 'il joue sur les mots au lieu de s\'excuser', ['il avoue qu\'il a tort', 'il change de sujet'], '« Manger son bien », c\'est dépenser tout son argent. Sganarelle prend le mot au pied de la lettre : il ne mange pas tout, il en <strong>boit</strong> une partie. Ce <strong>jeu de mots</strong> fait rire.'],
+    ['Martine dit : « un débauché, un traître, qui me mange tout ce que j\'ai ! » Sganarelle répond : « j\'en bois une partie. » Qu\'est-ce qu\'il fait ?', 'il joue sur les mots au lieu de s\'excuser', ['il avoue qu\'il a tort', 'il change de sujet'], '« Manger son bien », c\'est dépenser tout son argent. Sganarelle prend le mot au pied de la lettre : il ne mange pas tout, il en <strong>boit</strong> une partie. Ce <strong>jeu de mots</strong> fait rire.'],
   ],
   grammaire: [['« Il paraît qu\'elle avait avalé un petit morceau de carafe… mal enterré. » Qu\'est-ce qui fait rire ?', 'Jean avoue sans le vouloir qu\'il cache la vaisselle cassée', ['la vache est malade', 'Machut est triste'], 'Jean enterre la vaisselle qu\'il casse, et cela finit par tuer la vache ! Ce qui fait rire, c\'est la <strong>situation</strong> absurde : c\'est le <strong>comique de situation</strong>.']],
-  perrichon: [['« du haut de la mère de Glace » : pourquoi le commandant se moque-t-il de Perrichon ?', 'il a écrit « mère » au lieu de « mer »', ['il a fait un dessin raté', 'il a oublié de signer'], '« Mer » et « mère » se prononcent pareil : ce sont des <strong>homonymes</strong>. La faute montre que Perrichon veut paraître savant, mais fait des fautes. C\'est le <strong>comique de mots</strong>.']],
+  perrichon: [['« du haut de la mère de Glace » : pourquoi est-ce que le commandant se moque de Perrichon ?', 'il a écrit « mère » au lieu de « mer »', ['il a fait un dessin raté', 'il a oublié de signer'], '« Mer » et « mère » se prononcent pareil : ce sont des <strong>homonymes</strong>. La faute montre que Perrichon veut paraître savant, mais fait des fautes. C\'est le <strong>comique de mots</strong>.']],
   installation: [
-    ['« une petite pièce blanchie à la chaux, basse et voûtée comme un réfectoire de couvent » : à quoi la pièce est-elle comparée ?', 'à la salle à manger d\'un couvent', ['à un moulin', 'à une forêt de pins'], 'Un réfectoire est la salle où les moines prennent leurs repas. La <strong>comparaison</strong> fait voir une pièce simple, blanche, calme.'],
+    ['« une petite pièce blanchie à la chaux, basse et voûtée comme un réfectoire de couvent » : à quoi est-ce que la pièce est comparée ?', 'à la salle à manger d\'un couvent', ['à un moulin', 'à une forêt de pins'], 'Un réfectoire est la salle où les moines prennent leurs repas. La <strong>comparaison</strong> fait voir une pièce simple, blanche, calme.'],
     ['« un son de fifre, un courlis dans les lavandes, un grelot de mules sur la route » : que fait le narrateur dans cette énumération ?', 'il fait entendre les petits bruits de la campagne', ['il décrit son moulin', 'il se plaint du bruit'], 'L\'<strong>énumération</strong> fait entendre, un à un, les rares bruits : on sent le grand calme de la Provence.'],
   ],
   'hugo-etaples': [
-    ['« La vague de la haute mer l\'effacera cette nuit, mais ce que rien n\'effacera, c\'est l\'amour » : quel mot Victor Hugo reprend-il ?', 'effacer', ['vague', 'nuit'], 'Le nom tracé sur le sable s\'efface ; l\'amour, lui, ne s\'efface pas. Victor Hugo <strong>reprend</strong> le verbe pour <strong>opposer</strong> les deux : son amour durera toujours.'],
+    ['« La vague de la haute mer l\'effacera cette nuit, mais ce que rien n\'effacera, c\'est l\'amour » : quel mot est-ce que Victor Hugo reprend ?', 'effacer', ['vague', 'nuit'], 'Le nom tracé sur le sable s\'efface ; l\'amour, lui, ne s\'efface pas. Victor Hugo <strong>reprend</strong> le verbe pour <strong>opposer</strong> les deux : son amour durera toujours.'],
     ['Victor Hugo appelle sa fille « mon pauvre petit ange ». Que veut dire cette image ?', 'qu\'elle est douce et précieuse pour lui', ['qu\'elle a des ailes', 'qu\'elle est très sage en classe'], 'Sa fille n\'est pas un vrai ange : c\'est une <strong>image</strong> (une métaphore) qui montre combien il la trouve douce et combien il l\'aime.'],
   ],
   'hugo-juin': [
@@ -3146,18 +3146,18 @@ const PROCEDES = {
 
   /* ---------- 6e – 5e : deux ou trois procédés ---------- */
   "L'Odyssée (le début)": [
-    ['« Hermès, le guetteur rayonnant », « le Père des dieux et des hommes », « cet Ulysse divin » : comment appelle-t-on ces expressions qui accompagnent un nom ?', 'des épithètes', ['des onomatopées', 'des didascalies'], 'Homère accompagne souvent un nom d\'une expression qui le caractérise : ce sont des <strong>épithètes</strong> (on dit « épithètes homériques »). Elles reviennent comme des formules et aidaient les poètes à réciter.'],
+    ['« Hermès, le guetteur rayonnant », « le Père des dieux et des hommes », « cet Ulysse divin » : comment nommer ces expressions qui accompagnent un nom ?', 'des épithètes', ['des onomatopées', 'des didascalies'], 'Homère accompagne souvent un nom d\'une expression qui le caractérise : ce sont des <strong>épithètes</strong> (on dit « épithètes homériques »). Elles reviennent comme des formules et aidaient les poètes à réciter.'],
     ['« Celui qui tant erra…, Celui qui visita les cités…, Celui qui, sur les mers… » : quel procédé reconnais-tu ?', 'une anaphore', ['une comparaison', 'une onomatopée'], 'La reprise de « Celui qui » au début de chaque groupe est une <strong>anaphore</strong>. Elle insiste sur le héros et ses épreuves avant même de dire son nom.'],
     ['« Ah ! misère ! Écoutez les mortels mettre en cause les dieux ! » : que montrent ces exclamations de Zeus ?', 'son agacement contre les hommes qui accusent les dieux', ['sa joie', 'sa peur des hommes'], 'Les <strong>exclamations</strong> donnent le ton : Zeus est agacé. Pour lui, les hommes sont responsables de leurs malheurs, « par leur propre sottise ».'],
   ],
   cyclope: [
-    ['« Vous avez déjà vu percer à la tarière des poutres de navire… C\'est ainsi qu\'en son œil, nous tenions et tournions notre pointe de feu » : à quoi Ulysse compare-t-il son geste ?', 'au travail des charpentiers qui percent le bois d\'un navire', ['à un forgeron', 'à un berger'], 'C\'est une <strong>comparaison</strong> longue et précise, typique de l\'épopée. Elle fait voir le geste : le pieu tourne dans l\'œil comme un outil qui perce le bois.'],
+    ['« Vous avez déjà vu percer à la tarière des poutres de navire… C\'est ainsi qu\'en son œil, nous tenions et tournions notre pointe de feu » : à quoi est-ce qu\'Ulysse compare son geste ?', 'au travail des charpentiers qui percent le bois d\'un navire', ['à un forgeron', 'à un berger'], 'C\'est une <strong>comparaison</strong> longue et précise, typique de l\'épopée. Elle fait voir le geste : le pieu tourne dans l\'œil comme un outil qui perce le bois.'],
     ['« le sommeil le prend, invincible dompteur » : que fait ici le sommeil ?', 'il agit comme une personne qui dompte le Cyclope', ['il fait peur à Ulysse', 'il ne fait rien'], 'Le sommeil « prend » le géant, comme un dompteur que personne ne peut vaincre : c\'est une <strong>personnification</strong>. Même le Cyclope est vaincu par plus fort que lui.'],
     ['« Trois fois, j\'apporte l\'outre, et trois fois, comme un fol, il avale d\'un trait ! » : que souligne cette répétition ?', 'la quantité de vin que boit le Cyclope, et le succès de la ruse', ['la fatigue d\'Ulysse', 'la générosité du Cyclope'], 'La <strong>répétition</strong> de « trois fois » insiste : le géant boit sans mesure, et la ruse d\'Ulysse fonctionne.'],
   ],
   renart: [
-    ['« Que fait-il ? » : pourquoi le narrateur pose-t-il cette question ?', 'pour créer du suspense avant de raconter la ruse', ['parce qu\'il ne sait pas', 'pour parler aux marchands'], 'Le narrateur pose une question au lecteur et y répond aussitôt : cela crée un petit <strong>suspense</strong> et rend le récit vivant.'],
-    ['« J\'ai fait avec vous un partage de frère : j\'ai mangé vos plus gros harengs et j\'emporte vos meilleures anguilles » : comment Renart parle-t-il ?', 'avec ironie : il dit « partage de frère » alors qu\'il a tout volé', ['avec tristesse', 'avec respect'], 'Renart dit le contraire de ce qu\'il pense : c\'est de l\'<strong>ironie</strong>. Il se moque des marchands qu\'il vient de voler.'],
+    ['« Que fait-il ? » : pourquoi est-ce que le narrateur pose cette question ?', 'pour créer du suspense avant de raconter la ruse', ['parce qu\'il ne sait pas', 'pour parler aux marchands'], 'Le narrateur pose une question au lecteur et y répond aussitôt : cela crée un petit <strong>suspense</strong> et rend le récit vivant.'],
+    ['« J\'ai fait avec vous un partage de frère : j\'ai mangé vos plus gros harengs et j\'emporte vos meilleures anguilles » : comment est-ce que Renart parle ?', 'avec ironie : il dit « partage de frère » alors qu\'il a tout volé', ['avec tristesse', 'avec respect'], 'Renart dit le contraire de ce qu\'il pense : c\'est de l\'<strong>ironie</strong>. Il se moque des marchands qu\'il vient de voler.'],
   ],
   "Demain, dès l'aube": [
     ['« le jour pour moi sera comme la nuit » : que veut dire cette comparaison ?', 'le poète est si triste qu\'il ne voit plus la lumière', ['le poète marchera la nuit', 'il fera très sombre ce jour-là'], 'La <strong>comparaison</strong> rapproche deux <strong>contraires</strong>, le jour et la nuit : le chagrin éteint tout.'],
@@ -3172,8 +3172,8 @@ const PROCEDES = {
     ['« Les sanglots longs / Des violons / De l\'automne » : que désignent ces violons ?', 'le vent d\'automne qui gémit', ['un orchestre qui joue', 'des oiseaux'], 'Le vent qui siffle est appelé « violons » et ses plaintes « sanglots » : c\'est une <strong>métaphore</strong>. On entend aussi les sons « on » répétés (longs, violons, monotone) : c\'est une <strong>assonance</strong>, la musique de la tristesse.'],
   ],
   "L'Avare (acte IV, scène 7)": [
-    ['« je me meurs ; je suis mort ; je suis enterré » : comment ces mots sont-ils rangés ?', 'du plus faible au plus fort (une gradation)', ['dans le désordre', 'du plus fort au plus faible'], 'Chaque mot va plus loin que le précédent : c\'est une <strong>gradation</strong>. Harpagon exagère, et cette exagération fait rire.'],
-    ['« Rends-moi mon argent, coquin… Ah ! c\'est moi ! » Que se passe-t-il ?', 'Harpagon s\'attrape lui-même par le bras en croyant tenir le voleur', ['Harpagon attrape le voleur', 'Harpagon retrouve son argent'], 'Harpagon se prend par le bras : la didascalie le dit. Ce geste absurde montre sa folie. C\'est le <strong>comique de geste</strong>.'],
+    ['« je me meurs ; je suis mort ; je suis enterré » : comment est-ce que ces mots sont rangés ?', 'du plus faible au plus fort (une gradation)', ['dans le désordre', 'du plus fort au plus faible'], 'Chaque mot va plus loin que le précédent : c\'est une <strong>gradation</strong>. Harpagon exagère, et cette exagération fait rire.'],
+    ['« Rends-moi mon argent, coquin… Ah ! c\'est moi ! » Qu\'est-ce qui se passe ?', 'Harpagon s\'attrape lui-même par le bras en croyant tenir le voleur', ['Harpagon attrape le voleur', 'Harpagon retrouve son argent'], 'Harpagon se prend par le bras : la didascalie le dit. Ce geste absurde montre sa folie. C\'est le <strong>comique de geste</strong>.'],
     ['« des commissaires, des archers, des prévôts, des juges, des gênes, des potences, et des bourreaux ! » Quel procédé reconnais-tu ?', 'une énumération', ['une comparaison', 'une question'], 'L\'<strong>énumération</strong>, de plus en plus violente, montre qu\'Harpagon perd toute mesure : il veut punir le monde entier.'],
   ],
   jourdain: [
@@ -3181,7 +3181,7 @@ const PROCEDES = {
     ['Monsieur Jourdain découvre qu\'il dit de la prose depuis quarante ans. Qu\'est-ce que cela montre de lui ?', 'il est naïf et veut paraître savant', ['il est très savant', 'il se moque du maître'], 'Monsieur Jourdain s\'émerveille d\'une chose banale : sa <strong>naïveté</strong> fait rire. C\'est le <strong>comique de caractère</strong>.'],
   ],
   scapin: [
-    ['Géronte répète « Que diable allait-il faire dans cette galère ? ». Comment appelle-t-on ce procédé ?', 'le comique de répétition', ['le comique de geste', 'une comparaison'], 'La même réplique revient plusieurs fois : c\'est le <strong>comique de répétition</strong>. Il montre que Géronte n\'accepte pas de payer.'],
+    ['Géronte répète « Que diable allait-il faire dans cette galère ? ». Comment nommer ce procédé ?', 'le comique de répétition', ['le comique de geste', 'une comparaison'], 'La même réplique revient plusieurs fois : c\'est le <strong>comique de répétition</strong>. Il montre que Géronte n\'accepte pas de payer.'],
     ['« Croit-il, le traître, que mille cinq cents livres se trouvent dans le pas d\'un cheval ? » Que veut dire Géronte ?', 'que l\'argent ne se trouve pas par terre, au hasard', ['qu\'il a perdu son cheval', 'que le Turc est à cheval'], 'C\'est une <strong>expression imagée</strong> : on ne trouve pas de l\'argent par terre. Géronte, avare, trouve la somme énorme.'],
   ],
   sevigne: [
@@ -3193,7 +3193,7 @@ const PROCEDES = {
     ['« Je laisserai derrière moi le beau temps […] mais devant moi je t\'aurai » : quels mots s\'opposent ?', 'derrière et devant', ['beau temps et soleil', 'moi et toi'], 'L\'<strong>opposition</strong> derrière / devant montre ce qui compte : il quitte le soleil sans regret, puisqu\'il va retrouver sa fille.'],
   ],
   olympie: [
-    ['« la théorie des « m\'as-tu vu ? » » : pourquoi l\'auteur emploie-t-il cette expression ?', 'pour se moquer de ceux qui viennent seulement pour se montrer', ['pour poser une vraie question', 'pour citer un athlète'], '« M\'as-tu vu ? » est une expression familière, entre guillemets : l\'auteur se moque gentiment des curieux. C\'est une touche d\'<strong>humour</strong> dans un documentaire.'],
+    ['« la théorie des « m\'as-tu vu ? » » : pourquoi est-ce que l\'auteur emploie cette expression ?', 'pour se moquer de ceux qui viennent seulement pour se montrer', ['pour poser une vraie question', 'pour citer un athlète'], '« M\'as-tu vu ? » est une expression familière, entre guillemets : l\'auteur se moque gentiment des curieux. C\'est une touche d\'<strong>humour</strong> dans un documentaire.'],
     ['« Le stade d\'Olympie, long de 211 mètres, large de 32 et pouvant contenir 40 000 spectateurs » : à quoi servent ces nombres ?', 'à donner des informations précises', ['à raconter une histoire', 'à faire une comparaison'], 'Un documentaire donne des <strong>chiffres précis</strong> : ils prouvent que l\'information est vraie et aident à imaginer la taille du stade.'],
   ],
   notredame: [
@@ -3202,19 +3202,19 @@ const PROCEDES = {
   ],
   carcassonne: [
     ['À quoi servent « Les Romains. — » et « Les Visigoths. — » ?', 'à annoncer chaque partie, comme des titres', ['à faire parler des personnages', 'à donner des dates'], 'Ce sont des <strong>intertitres</strong> : ils découpent le documentaire en parties. Les parties suivent l\'ordre du temps : c\'est un plan <strong>chronologique</strong>.'],
-    ['Pourquoi le texte donne-t-il des dates précises (436, 439, 508) ?', 'pour situer chaque événement dans le temps', ['pour faire un calcul', 'pour donner l\'âge de l\'auteur'], 'Un texte d\'histoire s\'appuie sur des <strong>dates</strong> : elles prouvent les faits et montrent l\'ordre des événements.'],
+    ['Pourquoi est-ce que le texte donne des dates précises (436, 439, 508) ?', 'pour situer chaque événement dans le temps', ['pour faire un calcul', 'pour donner l\'âge de l\'auteur'], 'Un texte d\'histoire s\'appuie sur des <strong>dates</strong> : elles prouvent les faits et montrent l\'ordre des événements.'],
   ],
 
   /* ---------- 4e – 3e : trois procédés, plus systématiques ---------- */
   'Le Horla (le début)': [
-    ['« 12 mai. — » : quelle forme le récit prend-il ?', 'celle d\'un journal intime', ['celle d\'une lettre', 'celle d\'une pièce de théâtre'], 'Les <strong>dates</strong> et le « je » montrent un <strong>journal intime</strong>. Le lecteur suit jour après jour ce que vit le narrateur, et il ne sait que ce que le narrateur sait.'],
+    ['« 12 mai. — » : quelle forme est-ce que le récit prend ?', 'celle d\'un journal intime', ['celle d\'une lettre', 'celle d\'une pièce de théâtre'], 'Les <strong>dates</strong> et le « je » montrent un <strong>journal intime</strong>. Le lecteur suit jour après jour ce que vit le narrateur, et il ne sait que ce que le narrateur sait.'],
     ['« tout ce que nous voyons sans le regarder, tout ce que nous frôlons sans le connaître… » : quel procédé reconnais-tu ?', 'une anaphore', ['une comparaison', 'une onomatopée'], 'La reprise de « tout ce que » au début de chaque groupe est une <strong>anaphore</strong>. Elle donne le sentiment d\'un monde invisible qui nous entoure de partout.'],
     ['« un remorqueur, gros comme une mouche » : que montre cette comparaison ?', 'que le bateau est très loin', ['que le bateau est minuscule', 'que le bateau est sale'], 'La <strong>comparaison</strong> traduit ce que voit le narrateur : de loin, le remorqueur paraît tout petit. Elle installe aussi l\'idée que nos sens nous trompent.'],
   ],
   'Germinal (le début)': [
-    ['« la respiration grosse et longue d\'un échappement de vapeur » : comment la mine est-elle présentée ?', 'comme un monstre vivant qui respire', ['comme une maison accueillante', 'comme une ruine abandonnée'], 'La mine « respire » : c\'est une <strong>personnification</strong>. Zola fait de la mine un monstre, qui dévorera les hommes.'],
+    ['« la respiration grosse et longue d\'un échappement de vapeur » : comment est-ce que la mine est présentée ?', 'comme un monstre vivant qui respire', ['comme une maison accueillante', 'comme une ruine abandonnée'], 'La mine « respire » : c\'est une <strong>personnification</strong>. Zola fait de la mine un monstre, qui dévorera les hommes.'],
     ['« une bise glaciale, dont les grandes haleines régulières passaient comme des coups de faux » : qu\'évoque cette comparaison ?', 'la mort, car la faux est l\'outil de la Mort', ['la moisson joyeuse', 'un orage d\'été'], 'La faux coupe les blés, et c\'est l\'arme de la Mort. La <strong>comparaison</strong> rend le froid violent et menaçant.'],
-    ['« le pavé se déroulait avec la rectitude d\'une jetée, au milieu de l\'embrun aveuglant des ténèbres » : quelle image Zola développe-t-il ?', 'la plaine comme une mer', ['la plaine comme une forêt', 'la plaine comme une ville'], 'Jetée, embrun, et plus haut « rafales larges comme sur une mer » : l\'image de la mer revient d\'un bout à l\'autre. C\'est une <strong>métaphore filée</strong>.'],
+    ['« le pavé se déroulait avec la rectitude d\'une jetée, au milieu de l\'embrun aveuglant des ténèbres » : quelle image est-ce que Zola développe ?', 'la plaine comme une mer', ['la plaine comme une forêt', 'la plaine comme une ville'], 'Jetée, embrun, et plus haut « rafales larges comme sur une mer » : l\'image de la mer revient d\'un bout à l\'autre. C\'est une <strong>métaphore filée</strong>.'],
   ],
   parure: [
     ['« Elle songeait aux antichambres muettes… Elle songeait aux grands salons… » : quel procédé reconnais-tu ?', 'une anaphore', ['une comparaison', 'une question rhétorique'], 'La reprise de « Elle songeait » est une <strong>anaphore</strong>. Elle montre que Mathilde rêve sans fin d\'une vie de luxe.'],
@@ -3223,32 +3223,32 @@ const PROCEDES = {
   ],
   'Le Dormeur du val': [
     ['« C\'est un trou de verdure où chante une rivière » : quel procédé reconnais-tu ?', 'une personnification', ['une comparaison', 'une gradation'], 'La rivière « chante » : c\'est une <strong>personnification</strong>. La nature est vivante, joyeuse, ce qui rend la fin plus cruelle.'],
-    ['« Nature, berce-le chaudement : il a froid. » À qui le poète parle-t-il ?', 'à la Nature', ['au soldat', 'au lecteur'], 'Le poète s\'adresse à la Nature comme à une mère : c\'est une <strong>apostrophe</strong>. Le froid annonce déjà la mort.'],
-    ['« Il a deux trous rouges au côté droit. » Pourquoi ce dernier vers est-il si fort ?', 'il révèle d\'un coup que le soldat est mort', ['il décrit les fleurs', 'il annonce que le soldat se réveille'], 'Tout le poème semble décrire un jeune homme endormi ; le dernier vers révèle la vérité. C\'est une <strong>chute</strong>, qui crée un choc.'],
+    ['« Nature, berce-le chaudement : il a froid. » À qui est-ce que le poète parle ?', 'à la Nature', ['au soldat', 'au lecteur'], 'Le poète s\'adresse à la Nature comme à une mère : c\'est une <strong>apostrophe</strong>. Le froid annonce déjà la mort.'],
+    ['« Il a deux trous rouges au côté droit. » Pourquoi est-ce que ce dernier vers est si fort ?', 'il révèle d\'un coup que le soldat est mort', ['il décrit les fleurs', 'il annonce que le soldat se réveille'], 'Tout le poème semble décrire un jeune homme endormi ; le dernier vers révèle la vérité. C\'est une <strong>chute</strong>, qui crée un choc.'],
   ],
   "L'Albatros": [
     ['Les ailes de l\'albatros traînent « comme des avirons » : que montre cette comparaison ?', 'que ses grandes ailes sont lourdes et inutiles sur le pont', ['qu\'il vole très vite', 'qu\'il aide les marins'], 'Les avirons sont les rames d\'un bateau : la <strong>comparaison</strong> montre l\'oiseau maladroit, ses ailes traînant par terre.'],
     ['« Le Poète est semblable au prince des nuées » : que fait Baudelaire dans cette strophe ?', 'il explique que l\'albatros représente le poète', ['il décrit un autre oiseau', 'il parle d\'un roi'], 'Toute l\'histoire de l\'albatros était une image du poète : c\'est une <strong>allégorie</strong>. La <strong>comparaison</strong> (« semblable à ») la révèle à la fin.'],
-    ['« Ses ailes de géant l\'empêchent de marcher. » Qu\'y a-t-il de paradoxal ?', 'ce qui fait sa grandeur dans le ciel le rend ridicule sur terre', ['ses ailes sont trop petites', 'il ne sait pas voler'], 'Ce qui est une force devient une faiblesse : c\'est un <strong>paradoxe</strong>. Le poète, génial dans son art, est maladroit parmi les hommes.'],
+    ['« Ses ailes de géant l\'empêchent de marcher. » Qu\'est-ce qu\'il y a de paradoxal ?', 'ce qui fait sa grandeur dans le ciel le rend ridicule sur terre', ['ses ailes sont trop petites', 'il ne sait pas voler'], 'Ce qui est une force devient une faiblesse : c\'est un <strong>paradoxe</strong>. Le poète, génial dans son art, est maladroit parmi les hommes.'],
   ],
   'Le Pont Mirabeau (le début)': [
-    ['« Vienne la nuit sonne l\'heure / Les jours s\'en vont je demeure » revient plusieurs fois. Comment appelle-t-on ces vers ?', 'un refrain', ['une morale', 'une strophe de conclusion'], 'Les vers qui reviennent entre les strophes forment un <strong>refrain</strong>, comme dans une chanson. Ils marquent le temps qui passe, toujours pareil.'],
+    ['« Vienne la nuit sonne l\'heure / Les jours s\'en vont je demeure » revient plusieurs fois. Comment nommer ces vers ?', 'un refrain', ['une morale', 'une strophe de conclusion'], 'Les vers qui reviennent entre les strophes forment un <strong>refrain</strong>, comme dans une chanson. Ils marquent le temps qui passe, toujours pareil.'],
     ['« L\'amour s\'en va comme cette eau courante » : que compare le poète ?', 'l\'amour qui passe et la Seine qui coule', ['l\'amour et le pont', 'la nuit et le jour'], 'La <strong>comparaison</strong> relie l\'amour perdu au fleuve : l\'un et l\'autre passent sans revenir.'],
   ],
   cid: [
-    ['« va, cours, vole, et nous venge » : comment les verbes sont-ils rangés ?', 'du plus lent au plus rapide (une gradation)', ['dans le désordre', 'du plus rapide au plus lent'], 'Aller, courir, voler : chaque verbe va plus vite que le précédent. Cette <strong>gradation</strong> montre l\'urgence de la vengeance.'],
-    ['« Meurs ou tue. » : pourquoi cette phrase est-elle si courte ?', 'pour donner un ordre brutal, sans autre choix possible', ['parce que Don Diègue est fatigué', 'parce que la rime l\'oblige'], 'Deux verbes à l\'impératif, deux <strong>contraires</strong> (mourir / tuer) et rien d\'autre : cette phrase très brève est un ordre sans appel. Elle montre qu\'il n\'y a pas d\'autre issue que le combat.'],
+    ['« va, cours, vole, et nous venge » : comment est-ce que les verbes sont rangés ?', 'du plus lent au plus rapide (une gradation)', ['dans le désordre', 'du plus rapide au plus lent'], 'Aller, courir, voler : chaque verbe va plus vite que le précédent. Cette <strong>gradation</strong> montre l\'urgence de la vengeance.'],
+    ['« Meurs ou tue. » : pourquoi est-ce que cette phrase est si courte ?', 'pour donner un ordre brutal, sans autre choix possible', ['parce que Don Diègue est fatigué', 'parce que la rime l\'oblige'], 'Deux verbes à l\'impératif, deux <strong>contraires</strong> (mourir / tuer) et rien d\'autre : cette phrase très brève est un ordre sans appel. Elle montre qu\'il n\'y a pas d\'autre issue que le combat.'],
     ['« Ce n\'est que dans le sang qu\'on lave un tel outrage » : quelle image reconnais-tu ?', 'une métaphore : l\'outrage est une tache que seul le sang peut laver', ['une comparaison avec « comme »', 'une onomatopée'], 'L\'offense est vue comme une <strong>tache</strong> qu\'il faut <strong>laver</strong>, et seul le sang le peut : c\'est une <strong>métaphore</strong>. Elle dit, en une image, que seul un duel peut réparer l\'honneur.'],
   ],
   ruyblas: [
-    ['« Ô ministres intègres ! / Conseillers vertueux ! » Ruy Blas pense-t-il vraiment que les ministres sont honnêtes ?', 'non : il dit le contraire de ce qu\'il pense', ['oui, il les admire', 'il ne sait pas'], 'Ruy Blas dit « intègres » et « vertueux » pour des voleurs : c\'est une <strong>antiphrase</strong>, une forme d\'<strong>ironie</strong>. Elle rend sa colère plus cinglante.'],
+    ['« Ô ministres intègres ! / Conseillers vertueux ! » Est-ce que Ruy Blas pense vraiment que les ministres sont honnêtes ?', 'non : il dit le contraire de ce qu\'il pense', ['oui, il les admire', 'il ne sait pas'], 'Ruy Blas dit « intègres » et « vertueux » pour des voleurs : c\'est une <strong>antiphrase</strong>, une forme d\'<strong>ironie</strong>. Elle rend sa colère plus cinglante.'],
     ['« Et vous osez !… » : que montrent l\'exclamation et les points de suspension ?', 'une indignation si forte que la phrase reste inachevée', ['une hésitation', 'une question'], 'L\'<strong>exclamation</strong> inachevée montre que Ruy Blas étouffe de colère : c\'est le ton de l\'<strong>indignation</strong>.'],
     ['« Morsures d\'affamés sur un vaisseau perdu ! » : qu\'évoque cette image ?', 'des gens qui se dévorent entre eux, comme des naufragés', ['un festin sur un bateau', 'une bataille navale'], 'C\'est une <strong>métaphore</strong> : l\'Espagne est un navire en perdition où chacun dévore son voisin.'],
   ],
   cyrano: [
-    ['« C\'est un roc !… c\'est un pic !… c\'est un cap ! / Que dis-je, c\'est un cap ?… C\'est une péninsule ! » Comment ces mots sont-ils rangés ?', 'de plus en plus grand (une gradation)', ['de plus en plus petit', 'dans le désordre'], 'Le roc, le pic, le cap, la péninsule : chaque mot est plus grand que le précédent. Cette <strong>gradation</strong> et cette <strong>hyperbole</strong> font rire.'],
+    ['« C\'est un roc !… c\'est un pic !… c\'est un cap ! / Que dis-je, c\'est un cap ?… C\'est une péninsule ! » Comment est-ce que ces mots sont rangés ?', 'de plus en plus grand (une gradation)', ['de plus en plus petit', 'dans le désordre'], 'Le roc, le pic, le cap, la péninsule : chaque mot est plus grand que le précédent. Cette <strong>gradation</strong> et cette <strong>hyperbole</strong> font rire.'],
     ['« Curieux », « Gracieux », « Truculent », « Pédant »… : que fait Cyrano dans cette tirade ?', 'il dit la même chose sur son nez sur tous les tons possibles', ['il décrit des personnages', 'il insulte chacun des spectateurs'], 'Cyrano fait varier le <strong>ton</strong> (le registre) de chaque moquerie : c\'est une <strong>énumération</strong> virtuose, qui montre son esprit.'],
-    ['« Vous n\'avez que les trois qui forment le mot : sot ! » Comment appelle-t-on ce mot final qui frappe ?', 'une chute (ou une pointe)', ['un refrain', 'une didascalie'], 'La tirade finit sur un mot bref et cinglant : c\'est une <strong>pointe</strong>, une <strong>chute</strong>. Cyrano retourne la moquerie contre le vicomte.'],
+    ['« Vous n\'avez que les trois qui forment le mot : sot ! » Comment nommer ce mot final qui frappe ?', 'une chute (ou une pointe)', ['un refrain', 'une didascalie'], 'La tirade finit sur un mot bref et cinglant : c\'est une <strong>pointe</strong>, une <strong>chute</strong>. Cyrano retourne la moquerie contre le vicomte.'],
   ],
   persanes: [
     ['« je fus regardé comme si j\'avais été envoyé du ciel » : quel procédé reconnais-tu ?', 'une hyperbole (une exagération)', ['une litote', 'une onomatopée'], 'Rica exagère l\'effet qu\'il produit : c\'est une <strong>hyperbole</strong>. Elle montre la curiosité excessive des Parisiens.'],
@@ -3257,7 +3257,7 @@ const PROCEDES = {
   ],
   jaccuse: [
     ['« la vérité est en marche, et rien ne l\'arrêtera » : quel procédé reconnais-tu ?', 'une personnification', ['une antithèse', 'une onomatopée'], 'La vérité « marche » comme une personne : c\'est une <strong>personnification</strong>. Elle exprime la confiance de Zola.'],
-    ['« Quand on enferme la vérité sous terre, elle s\'y amasse, elle y prend une force telle d\'explosion… » : quelle image Zola développe-t-il ?', 'la vérité comme une poudre qui finit par exploser', ['la vérité comme une plante', 'la vérité comme un trésor caché'], 'Enfermer, s\'amasser, explosion, éclater, tout sauter : l\'image se poursuit d\'un mot à l\'autre. C\'est une <strong>métaphore filée</strong>.'],
+    ['« Quand on enferme la vérité sous terre, elle s\'y amasse, elle y prend une force telle d\'explosion… » : quelle image est-ce que Zola développe ?', 'la vérité comme une poudre qui finit par exploser', ['la vérité comme une plante', 'la vérité comme un trésor caché'], 'Enfermer, s\'amasser, explosion, éclater, tout sauter : l\'image se poursuit d\'un mot à l\'autre. C\'est une <strong>métaphore filée</strong>.'],
   ],
   misere: [
     ['« La misère est une maladie du corps social comme la lèpre était une maladie du corps humain » : que veut prouver Victor Hugo avec cette comparaison ?', 'que la misère peut disparaître, comme la lèpre a disparu', ['que la misère est contagieuse', 'que les pauvres sont malades'], 'La <strong>comparaison</strong> sert d\'<strong>argument</strong> : puisqu\'on a vaincu la lèpre, on peut vaincre la misère.'],
@@ -3331,9 +3331,9 @@ const MEP_HOMERE = {
       ['Quels mots montrent que ce texte fait partie du genre des épopées ?', 'un long poème qui chante les exploits d\'un héros et l\'intervention des dieux', ['une date, un destinataire, une signature', 'un narrateur qui raconte des événements au passé'], 'Un long poème qui chante les exploits d\'un héros et l\'intervention des dieux : c\'est une <strong>épopée</strong>.'],
       ['Qui est « l\'Homme aux mille tours » ?', 'Ulysse', ['Achille', 'Hercule'], 'C\'est Ulysse, le héros de l\'Odyssée : son nom n\'apparaît qu\'un peu plus loin, « cet Ulysse divin ».'],
       ['Que veut dire « aux mille tours » ?', 'plein de ruses', ['qui a fait mille voyages', 'très fort'], 'Un « tour », c\'est une ruse (« jouer un tour ») : Ulysse est célèbre pour son intelligence, comme la ruse du cheval de Troie.'],
-      ['À qui le poète demande-t-il de raconter l\'histoire ?', 'à la Muse, la « fille de Zeus »', ['à Ulysse', 'aux dieux de l\'Olympe'], '« Viens, ô fille de Zeus, nous dire… » : la Muse est la déesse qui inspire les poètes.'],
-      ['Quelle ville Ulysse a-t-il pillée ?', 'Troie', ['Athènes', 'Ithaque'], '« De Troade, il eut pillé la ville sainte » : la Troade est la région de Troie.'],
-      ['Pourquoi les compagnons d\'Ulysse sont-ils morts ?', 'ils ont mangé les bœufs du Soleil', ['une tempête les a noyés', 'le Cyclope les a tous mangés'], '« Ces fous qui, du Soleil, avaient mangé les bœufs » : ils sont punis par leur « propre sottise ».'],
+      ['À qui est-ce que le poète demande de raconter l\'histoire ?', 'à la Muse, la « fille de Zeus »', ['à Ulysse', 'aux dieux de l\'Olympe'], '« Viens, ô fille de Zeus, nous dire… » : la Muse est la déesse qui inspire les poètes.'],
+      ['Quelle ville est-ce qu\'Ulysse a pillée ?', 'Troie', ['Athènes', 'Ithaque'], '« De Troade, il eut pillé la ville sainte » : la Troade est la région de Troie.'],
+      ['Pourquoi est-ce que les compagnons d\'Ulysse sont morts ?', 'ils ont mangé les bœufs du Soleil', ['une tempête les a noyés', 'le Cyclope les a tous mangés'], '« Ces fous qui, du Soleil, avaient mangé les bœufs » : ils sont punis par leur « propre sottise ».'],
       ['Qui retient Ulysse captif ?', 'la nymphe Calypso', ['la magicienne Circé', 'sa femme Pénélope'], '« Une nymphe auguste le retenait captif au creux de ses cavernes, Calypso ».'],
       ['Quel dieu poursuit Ulysse de sa haine ?', 'Posidon, le dieu de la mer', ['Zeus', 'Hermès'], '« Tous les dieux le plaignaient, sauf un seul, Posidon » (on écrit aussi Poséidon).'],
       ['Quel est le registre de ce début ?', 'épique', ['comique', 'lyrique'], 'Le texte grandit les exploits et les souffrances d\'un héros : c\'est le <strong>registre épique</strong>.'],
@@ -3348,12 +3348,12 @@ const MEP_HOMERE = {
       ['Qui raconte cet épisode ?', 'Ulysse lui-même, qui dit « je »', ['le Cyclope', 'un compagnon d\'Ulysse'], '« Alors je viens à lui, tout près, et je lui parle » : Ulysse raconte ses aventures à la <strong>première personne</strong>.'],
       ['Quels mots montrent que ce texte fait partie du genre des épopées ?', 'un héros, un monstre, des exploits racontés en grand', ['une date, un destinataire, une signature', 'des informations vraies, des chiffres, des explications'], 'Un héros, un monstre, des exploits racontés en grand : c\'est une <strong>épopée</strong>.'],
       ['Qu\'est-ce qu\'un Cyclope ?', 'un géant qui n\'a qu\'un œil', ['un dieu de la mer', 'un navire'], 'Les Cyclopes sont des géants avec un seul œil au milieu du front ; celui-ci s\'appelle Polyphème.'],
-      ['Pourquoi Ulysse et ses compagnons ne peuvent-ils pas sortir ?', 'un gros rocher bouche l\'entrée de la caverne', ['ils sont attachés', 'la mer monte'], '« Avec son gros rocher, qu\'il lève et met debout, il a bouché l\'entrée. »'],
-      ['Pourquoi Ulysse fait-il boire du vin au Cyclope ?', 'pour l\'enivrer et le rendre moins méfiant', ['pour lui faire plaisir', 'pour le soigner'], '« Je vois bientôt le vin l\'envahir jusqu\'au cœur » : Ulysse prépare sa <strong>ruse</strong>.'],
-      ['Quel nom Ulysse donne-t-il au Cyclope ?', '« Personne »', ['« Ulysse »', '« Zeus »'], 'Plus tard, le Cyclope criera « Qui me tue ? Personne ! », et ses voisins ne viendront pas l\'aider.'],
+      ['Pourquoi est-ce qu\'Ulysse et ses compagnons ne peuvent pas sortir ?', 'un gros rocher bouche l\'entrée de la caverne', ['ils sont attachés', 'la mer monte'], '« Avec son gros rocher, qu\'il lève et met debout, il a bouché l\'entrée. »'],
+      ['Pourquoi est-ce qu\'Ulysse fait boire du vin au Cyclope ?', 'pour l\'enivrer et le rendre moins méfiant', ['pour lui faire plaisir', 'pour le soigner'], '« Je vois bientôt le vin l\'envahir jusqu\'au cœur » : Ulysse prépare sa <strong>ruse</strong>.'],
+      ['Quel nom est-ce qu\'Ulysse donne au Cyclope ?', '« Personne »', ['« Ulysse »', '« Zeus »'], 'Plus tard, le Cyclope criera « Qui me tue ? Personne ! », et ses voisins ne viendront pas l\'aider.'],
       ['Quel est le « présent » promis par le Cyclope ?', 'manger Ulysse en dernier', ['un trésor', 'un bateau'], 'C\'est un cadeau terrible et ironique : « je mangerai Personne le dernier, après tous ses amis ».'],
-      ['Avec quoi Ulysse crève-t-il l\'œil du Cyclope ?', 'un pieu d\'olivier durci dans le feu', ['une épée', 'une lance de bronze'], '« Quand le pieu d\'olivier est au point de flamber… je le tire du feu ».'],
-      ['Quelle qualité d\'Ulysse ce passage met-il en valeur ?', 'la ruse', ['la force', 'la beauté'], 'Ulysse ne peut pas vaincre le géant par la force : il le vainc par la <strong>ruse</strong>.'],
+      ['Avec quoi est-ce qu\'Ulysse crève l\'œil du Cyclope ?', 'un pieu d\'olivier durci dans le feu', ['une épée', 'une lance de bronze'], '« Quand le pieu d\'olivier est au point de flamber… je le tire du feu ».'],
+      ['Quelle qualité d\'Ulysse est-ce que ce passage met en valeur ?', 'la ruse', ['la force', 'la beauté'], 'Ulysse ne peut pas vaincre le géant par la force : il le vainc par la <strong>ruse</strong>.'],
     ],
     bilan: `Ce texte est un extrait de l'${MEP_T('Odyssée')}, l'${MEP_T('épopée')} d'${MEP_T('Homère')}, traduite par Victor Bérard. ${MEP_T('Ulysse')} raconte lui-même, à la ${MEP_T('première personne')}, comment il est enfermé avec ses compagnons dans la caverne du Cyclope, qui les dévore. Il l'enivre avec du vin et lui dit s'appeler « Personne » : c'est une ${MEP_T('ruse')}. Quand le géant s'endort, Ulysse et ses compagnons lui crèvent son œil unique avec un pieu d'olivier brûlant.`,
     suite: { resume: 'Polyphème hurle, et les autres Cyclopes accourent ; mais quand il crie que « Personne » le tue, ils repartent en croyant qu\'il délire. Le lendemain, Ulysse et ses compagnons s\'échappent, cachés sous le ventre des béliers.' },
@@ -3451,7 +3451,7 @@ const COMMENTAIRE = {
   /* ----- 6e – 5e ----- */
   "L'Odyssée (le début)": [
     THEMES('le héros Ulysse et les dieux', 'la cuisine et les repas', 'la guerre de Troie racontée en détail', 'Le texte présente le <strong>héros</strong>, Ulysse, puis les <strong>dieux</strong> qui décident de son sort : deux thèmes, deux parties du bilan.'),
-    ['« erra », « angoisses », « épreuves » : quel champ lexical ces mots forment-ils ?', 'le champ lexical de la souffrance et de l\'errance', ['le champ lexical de la fête', 'le champ lexical de la nature'], 'Ces mots appartiennent au même <strong>champ lexical</strong> : ils montrent tout ce qu\'Ulysse a enduré.'],
+    ['« erra », « angoisses », « épreuves » : quel champ lexical est-ce que ces mots forment ?', 'le champ lexical de la souffrance et de l\'errance', ['le champ lexical de la fête', 'le champ lexical de la nature'], 'Ces mots appartiennent au même <strong>champ lexical</strong> : ils montrent tout ce qu\'Ulysse a enduré.'],
   ],
   cyclope: [
     THEMES('la force du monstre et la ruse du héros', 'l\'amitié entre Ulysse et le Cyclope', 'la vie des bergers', 'Deux thèmes s\'opposent : la <strong>force</strong> brutale du Cyclope et l\'<strong>intelligence</strong> d\'Ulysse.'),
@@ -3459,11 +3459,11 @@ const COMMENTAIRE = {
   ],
   renart: [
     THEMES('la faim et la ruse', 'l\'amour et la jalousie', 'la mer et les voyages', 'Le texte part de la <strong>faim</strong> de Renart, en hiver, et montre sa <strong>ruse</strong> pour la satisfaire.'),
-    ['« à bout de provisions », « disette », « grosse faim » : quel champ lexical ces mots forment-ils ?', 'le champ lexical du manque, de la faim', ['le champ lexical de la richesse', 'le champ lexical de la fête'], 'C\'est le <strong>champ lexical</strong> de la faim : il explique pourquoi Renart ruse.'],
+    ['« à bout de provisions », « disette », « grosse faim » : quel champ lexical est-ce que ces mots forment ?', 'le champ lexical du manque, de la faim', ['le champ lexical de la richesse', 'le champ lexical de la fête'], 'C\'est le <strong>champ lexical</strong> de la faim : il explique pourquoi Renart ruse.'],
   ],
   "Demain, dès l'aube": [
     THEMES('le voyage et le deuil', 'les vacances et la joie', 'la guerre et le courage', 'Le poème raconte un <strong>voyage</strong> à pied, et l\'on découvre à la fin qu\'il s\'agit d\'un <strong>deuil</strong>.'),
-    ['« je partirai », « j\'irai », « je marcherai », « j\'arriverai » : quel temps domine, et quel effet produit-il ?', 'le futur : le poète annonce un trajet qu\'il fera sûrement, comme un rituel', ['le passé simple : il raconte un souvenir', 'le présent : il décrit ce qu\'il voit'], 'Le <strong>futur</strong> rythme la marche : le poète est décidé, rien ne l\'arrêtera.'],
+    ['« je partirai », « j\'irai », « je marcherai », « j\'arriverai » : quel temps domine, et quel effet est-ce qu\'il produit ?', 'le futur : le poète annonce un trajet qu\'il fera sûrement, comme un rituel', ['le passé simple : il raconte un souvenir', 'le présent : il décrit ce qu\'il voit'], 'Le <strong>futur</strong> rythme la marche : le poète est décidé, rien ne l\'arrêtera.'],
   ],
   'Mignonne, allons voir si la rose': [
     THEMES('la rose et la jeunesse qui passe', 'le jardinage et les fleurs', 'la guerre et la mort', 'La <strong>rose</strong> est le symbole de la <strong>jeunesse</strong>, qui passe aussi vite qu\'une journée.'),
@@ -3471,15 +3471,15 @@ const COMMENTAIRE = {
   ],
   "Chanson d'automne": [
     THEMES('l\'automne et la mélancolie', 'l\'été et la joie', 'la musique et la danse', 'L\'<strong>automne</strong> du paysage est l\'image de la <strong>mélancolie</strong> du poète.'),
-    ['« sanglots », « blessent », « langueur », « blême », « je pleure » : quel champ lexical ces mots forment-ils ?', 'le champ lexical de la tristesse', ['le champ lexical de la colère', 'le champ lexical de la saison'], 'C\'est le <strong>champ lexical</strong> de la tristesse : il exprime la mélancolie du poète.'],
+    ['« sanglots », « blessent », « langueur », « blême », « je pleure » : quel champ lexical est-ce que ces mots forment ?', 'le champ lexical de la tristesse', ['le champ lexical de la colère', 'le champ lexical de la saison'], 'C\'est le <strong>champ lexical</strong> de la tristesse : il exprime la mélancolie du poète.'],
   ],
   "L'Avare (acte IV, scène 7)": [
     THEMES('l\'argent et la folie d\'Harpagon', 'l\'amour et le mariage', 'la justice et les juges', 'Le monologue montre l\'<strong>argent</strong>, aimé comme une personne, et la <strong>folie</strong> d\'Harpagon qui l\'a perdu.'),
-    ['« mon cher ami », « mon support, ma consolation, ma joie » : à qui Harpagon parle-t-il ainsi, et pourquoi est-ce comique ?', 'à son argent : il lui parle avec des mots d\'amour, comme à une personne', ['à son fils : il l\'aime tendrement', 'au public : il le remercie'], 'Le <strong>champ lexical</strong> de l\'amour, appliqué à l\'argent, montre son avarice : c\'est un <strong>comique de caractère</strong>.'],
+    ['« mon cher ami », « mon support, ma consolation, ma joie » : à qui est-ce qu\'Harpagon parle ainsi, et pourquoi est-ce que c\'est comique ?', 'à son argent : il lui parle avec des mots d\'amour, comme à une personne', ['à son fils : il l\'aime tendrement', 'au public : il le remercie'], 'Le <strong>champ lexical</strong> de l\'amour, appliqué à l\'argent, montre son avarice : c\'est un <strong>comique de caractère</strong>.'],
   ],
   jourdain: [
     THEMES('le savoir et la vanité de monsieur Jourdain', 'la guerre et l\'honneur', 'la nature et les saisons', 'La leçon parle du <strong>savoir</strong>, et le comique vient de la <strong>vanité</strong> de Jourdain, qui veut paraître savant et galant.'),
-    ['Le maître répète la même phrase dans cinq ordres différents : quel comique cela crée-t-il ?', 'un comique de mots : la phrase devient absurde', ['un comique de gestes : les personnages tombent', 'aucun : c\'est une vraie leçon de grammaire'], 'En changeant l\'ordre des mots, le maître rend la phrase absurde : c\'est un <strong>comique de mots</strong>.'],
+    ['Le maître répète la même phrase dans cinq ordres différents : quel comique est-ce que cela crée ?', 'un comique de mots : la phrase devient absurde', ['un comique de gestes : les personnages tombent', 'aucun : c\'est une vraie leçon de grammaire'], 'En changeant l\'ordre des mots, le maître rend la phrase absurde : c\'est un <strong>comique de mots</strong>.'],
   ],
   scapin: [
     THEMES('la ruse du valet et l\'avarice du maître', 'l\'amitié entre deux vieillards', 'la vie des marins turcs', 'Le valet <strong>rusé</strong> s\'oppose au maître <strong>avare</strong> : c\'est tout le comique de la scène.'),
@@ -3491,7 +3491,7 @@ const COMMENTAIRE = {
   ],
   'hugo-marseille': [
     THEMES('le voyage et la famille', 'la politique et la guerre', 'la mer et les marins', 'Hugo oppose le <strong>voyage</strong>, plein de beaux paysages, au bonheur de la <strong>famille</strong>.'),
-    ['« on s\'en va, parce qu\'on a besoin de distraction, et l\'on revient, parce qu\'on a besoin de bonheur » : comment cette phrase est-elle construite ?', 'sur une opposition : partir et revenir, distraction et bonheur', ['sur une comparaison avec « comme »', 'sur une énumération de lieux'], 'La phrase oppose deux mouvements : c\'est une <strong>maxime</strong> construite sur une <strong>opposition</strong>, qui résume la lettre.'],
+    ['« on s\'en va, parce qu\'on a besoin de distraction, et l\'on revient, parce qu\'on a besoin de bonheur » : comment est-ce que cette phrase est construite ?', 'sur une opposition : partir et revenir, distraction et bonheur', ['sur une comparaison avec « comme »', 'sur une énumération de lieux'], 'La phrase oppose deux mouvements : c\'est une <strong>maxime</strong> construite sur une <strong>opposition</strong>, qui résume la lettre.'],
   ],
   olympie: [
     THEMES('le lieu d\'Olympie et l\'organisation des Jeux', 'la vie d\'un athlète célèbre', 'la mythologie grecque', 'Le texte présente le <strong>lieu</strong>, puis l\'<strong>organisation des Jeux</strong>, avec des dates et des règles.'),
@@ -3499,7 +3499,7 @@ const COMMENTAIRE = {
   ],
   notredame: [
     THEMES('la façade de la cathédrale et l\'admiration pour le Moyen Âge', 'la vie de Quasimodo', 'la construction des ponts de Paris', 'Hugo <strong>décrit</strong> la façade et exprime son <strong>admiration</strong> pour l\'art du Moyen Âge.'),
-    ['« ogive », « rosace », « arcades à trèfle », « colonnettes » : quel champ lexical ces mots forment-ils ?', 'le champ lexical de l\'architecture', ['le champ lexical de la musique', 'le champ lexical de la nature'], 'C\'est le <strong>champ lexical</strong> de l\'architecture : un vocabulaire précis pour décrire le monument.'],
+    ['« ogive », « rosace », « arcades à trèfle », « colonnettes » : quel champ lexical est-ce que ces mots forment ?', 'le champ lexical de l\'architecture', ['le champ lexical de la musique', 'le champ lexical de la nature'], 'C\'est le <strong>champ lexical</strong> de l\'architecture : un vocabulaire précis pour décrire le monument.'],
   ],
   carcassonne: [
     THEMES('la géographie et l\'histoire de la ville', 'la vie quotidienne des habitants', 'la restauration des remparts', 'Le texte explique la <strong>situation</strong> de Carcassonne, puis son <strong>histoire</strong> : l\'une explique l\'autre.'),
@@ -3540,7 +3540,7 @@ const COMMENTAIRE = {
   cid: [
     PROBLEME('Comment cette scène place-t-elle Rodrigue devant un choix impossible ?', 'Pourquoi Don Diègue est-il vieux ?', 'Qui a gagné la bataille ?', 'La problématique porte sur l\'<strong>enjeu</strong> de la scène : le dilemme.'),
     PLAN('la honte d\'un père ; une scène rapide et tendue ; le dilemme de Rodrigue', 'le début ; le milieu ; la fin de la scène', 'Don Diègue ; Rodrigue ; le Comte', 'Le bon plan montre comment la scène <strong>conduit</strong> au dilemme.'),
-    ['« Meurs ou tue » : pourquoi cette formule est-elle si forte ?', 'trois mots seulement, deux impératifs : elle ne laisse aucun autre choix', ['elle est très longue et détaillée', 'elle montre que Don Diègue hésite'], 'La brièveté et les <strong>impératifs</strong> rendent l\'ordre absolu : l\'honneur exige le combat.'],
+    ['« Meurs ou tue » : pourquoi est-ce que cette formule est si forte ?', 'trois mots seulement, deux impératifs : elle ne laisse aucun autre choix', ['elle est très longue et détaillée', 'elle montre que Don Diègue hésite'], 'La brièveté et les <strong>impératifs</strong> rendent l\'ordre absolu : l\'honneur exige le combat.'],
   ],
   ruyblas: [
     PROBLEME('Comment Ruy Blas dénonce-t-il la corruption des puissants ?', 'Combien de vaisseaux l\'Espagne a-t-elle perdus ?', 'Pourquoi Ruy Blas est-il devenu ministre ?', 'La problématique porte sur le <strong>but</strong> du discours : dénoncer.'),
@@ -3555,7 +3555,7 @@ const COMMENTAIRE = {
   persanes: [
     PROBLEME('Comment Montesquieu se sert-il du regard d\'un étranger pour critiquer les Parisiens ?', 'Quelle est la ville natale de Rica ?', 'Pourquoi Rica change-t-il de tailleur ?', 'La problématique porte sur le <strong>procédé</strong> du regard étranger et sur la <strong>critique</strong>.'),
     PLAN('une lettre fictive ; la curiosité extravagante des Parisiens ; une critique de l\'apparence', 'Paris ; les Tuileries ; les spectacles', 'l\'arrivée ; le changement d\'habit ; le départ', 'Le premier plan mène du <strong>cadre</strong> à la <strong>critique</strong>.'),
-    ['« Comment peut-on être Persan ? » : pourquoi cette question est-elle absurde ?', 'parce que les Parisiens jugent étrange tout ce qui n\'est pas comme eux', ['parce que Rica n\'est pas Persan', 'parce que la Perse n\'existe pas'], 'La question montre l\'esprit étroit des Parisiens : c\'est la <strong>satire</strong> des <strong>Lumières</strong>.'],
+    ['« Comment peut-on être Persan ? » : pourquoi est-ce que cette question est absurde ?', 'parce que les Parisiens jugent étrange tout ce qui n\'est pas comme eux', ['parce que Rica n\'est pas Persan', 'parce que la Perse n\'existe pas'], 'La question montre l\'esprit étroit des Parisiens : c\'est la <strong>satire</strong> des <strong>Lumières</strong>.'],
   ],
   jaccuse: [
     PROBLEME('Comment Zola transforme-t-il une lettre en arme pour la vérité ?', 'Qui est le président de la République ?', 'Dans quel journal travaille Zola ?', 'La problématique porte sur le <strong>but</strong> de la lettre et sur sa force.'),
@@ -3570,7 +3570,7 @@ const COMMENTAIRE = {
   baudelaire: [
     PROBLEME('Pourquoi Baudelaire refuse-t-il que la photographie soit considérée comme un art ?', 'Qui a inventé la photographie ?', 'Combien coûtait une photographie ?', 'La problématique porte sur la <strong>thèse</strong> de Baudelaire.'),
     PLAN('la moquerie du public ; une condamnation violente ; le rôle de servante de la photographie', 'Daguerre ; Narcisse ; l\'astronome', 'la peinture ; la sculpture ; l\'imprimerie', 'Le plan suit l\'<strong>argumentation</strong> : critique, condamnation, thèse.'),
-    ['« Credo », « Dieu vengeur », « Messie » : pourquoi Baudelaire emploie-t-il ces mots religieux ?', 'pour se moquer, avec ironie, d\'un public qui fait de la photographie une religion', ['parce qu\'il parle d\'un tableau religieux', 'pour féliciter Daguerre'], 'Ce <strong>champ lexical</strong> religieux est <strong>ironique</strong> : il ridiculise la foi naïve du public.'],
+    ['« Credo », « Dieu vengeur », « Messie » : pourquoi est-ce que Baudelaire emploie ces mots religieux ?', 'pour se moquer, avec ironie, d\'un public qui fait de la photographie une religion', ['parce qu\'il parle d\'un tableau religieux', 'pour féliciter Daguerre'], 'Ce <strong>champ lexical</strong> religieux est <strong>ironique</strong> : il ridiculise la foi naïve du public.'],
   ],
 };
 /* ============================================================
@@ -3598,7 +3598,7 @@ Le Chat, qui entendait ce discours, mais qui n'en fit pas semblant, lui dit d'un
         q: [
           ['Que laisse le meunier à ses trois enfants ?', 'un moulin, un âne et un chat', ['une maison et de l\'argent', 'un château et des chevaux'], 'Le texte le dit au début : « son moulin, son âne et son chat ».'],
           ['Qui reçoit le chat ?', 'le plus jeune fils', ['l\'aîné', 'le second'], '« Le plus jeune n\'eut que le chat. »'],
-          ['Pourquoi le plus jeune fils est-il triste ?', 'il pense qu\'il va mourir de faim avec un simple chat', ['il n\'aime pas les chats', 'ses frères sont méchants'], 'Il pense qu\'un chat ne lui permettra pas de gagner sa vie : « il faudra que je meure de faim ».'],
+          ['Pourquoi est-ce que le plus jeune fils est triste ?', 'il pense qu\'il va mourir de faim avec un simple chat', ['il n\'aime pas les chats', 'ses frères sont méchants'], 'Il pense qu\'un chat ne lui permettra pas de gagner sa vie : « il faudra que je meure de faim ».'],
           ['Que demande le Chat à son maître ?', 'un sac et une paire de bottes', ['un chapeau et une épée', 'à manger'], 'Il demande « un sac » et « une paire de bottes » : d\'où son nom, le Chat botté.'],
           ['Qu\'a d\'étonnant ce chat ?', 'il parle comme une personne', ['il est très gros', 'il sait voler'], 'Un chat qui parle et qui a des idées : c\'est le <strong>merveilleux</strong> du conte.'],
           ['Quels mots montrent que ce texte fait partie du genre des contes ?', 'un animal qui parle, un meunier et ses trois fils, un héritage', ['des chiffres et des explications', 'des vers qui riment'], 'Des personnages de conte (le meunier, les trois fils) et un animal qui parle : c\'est un <strong>conte</strong>.'],
@@ -3621,7 +3621,7 @@ Nulle part. Cependant au-dessus d'elle, parmi le feuillage du noyer, brillait le
           ['Que crie la mère ?', '« Les enfants ! Où sont les enfants ? »', ['« À table ! »', '« Au secours ! »'], 'Elle « jetait par les airs son appel : Les enfants ! Où sont les enfants ? ».'],
           ['Qu\'est-ce qu\'un écho ?', 'un son qui revient après avoir heurté un mur', ['un cri d\'oiseau', 'une réponse des enfants'], 'L\'appel « heurtait le grand mur » et « revenait » : c\'est un <strong>écho</strong>. Seul l\'écho répond : « Hou… enfants… »'],
           ['Où se cache l\'enfant ?', 'dans le noyer, sur une grosse branche', ['dans la maison', 'derrière la remise'], '« Parmi le feuillage du noyer », sur une grosse branche.'],
-          ['« Allongé, comme un matou » : de quelle figure de style s\'agit-il ?', 'une comparaison', ['une rime', 'une question'], 'Le mot « <strong>comme</strong> » compare l\'enfant à un matou, un gros chat : c\'est une <strong>comparaison</strong>.'],
+          ['« Allongé, comme un matou » : de quelle figure de style est-ce qu\'il s\'agit ?', 'une comparaison', ['une rime', 'une question'], 'Le mot « <strong>comme</strong> » compare l\'enfant à un matou, un gros chat : c\'est une <strong>comparaison</strong>.'],
           ['À quel genre de textes appartient ce texte ?', 'un récit de souvenirs d\'enfance', ['un conte de fées', 'un documentaire'], 'Colette raconte des choses qu\'elle a vécues, enfant : ce sont des <strong>souvenirs</strong>, un récit vrai.'],
         ],
         bilan: `Ce texte est un ${T_('récit')} de ${T_('souvenirs')} écrit par ${T_('Colette')}. La ${T_('narratrice')} se souvient de son enfance, dans la grande maison de famille. La mère cherche ses enfants dans le jardin et crie : « Où sont les enfants ? ». Seul l'${T_('écho')} répond, car les enfants se cachent et se taisent, comme l'enfant allongé dans le noyer, « ${T_('comme')} un matou ».`,
@@ -3656,10 +3656,10 @@ KIKI-LA-DOUCETTE. — Elle t'a grondé, je parie… Qu'est-ce que tu as fait enc
 TOBY-CHIEN, <em>gêné</em>. — Elle m'a dit de retourner au salon, parce que… parce que je mangeais aussi des mirabelles.`),
         q: [
           ['Qui sont Kiki-la-Doucette et Toby-Chien ?', 'un chat et un chien', ['deux enfants', 'deux chats'], 'Les noms le disent : Kiki est le chat (il fait ronron), Toby est le chien.'],
-          ['De quoi se disputent-ils au début ?', 'pour savoir qui ronfle', ['pour une balle', 'pour une place sur le canapé'], '« Tu ronfles. — Non, c\'est toi. » Chacun accuse l\'autre.'],
-          ['Pourquoi ont-ils faim et s\'inquiètent-ils ?', 'le dîner est en retard', ['ils sont malades', 'ils n\'aiment pas leur repas'], 'Le titre le dit : <strong>le dîner est en retard</strong>. On n\'entend pas les assiettes.'],
+          ['De quoi est-ce qu\'ils se disputent au début ?', 'pour savoir qui ronfle', ['pour une balle', 'pour une place sur le canapé'], '« Tu ronfles. — Non, c\'est toi. » Chacun accuse l\'autre.'],
+          ['Pourquoi est-ce qu\'ils ont faim et qu\'ils s\'inquiètent ?', 'le dîner est en retard', ['ils sont malades', 'ils n\'aiment pas leur repas'], 'Le titre le dit : <strong>le dîner est en retard</strong>. On n\'entend pas les assiettes.'],
           ['Qui est « Elle », avec une majuscule ?', 'leur maîtresse', ['une chatte', 'la cuisinière'], 'Elle, c\'est la <strong>maîtresse</strong> des bêtes. La majuscule montre combien elle est importante pour eux.'],
-          ['Pourquoi Toby a-t-il été grondé ?', 'il mangeait des mirabelles', ['il a cassé une assiette', 'il a mordu le chat'], '« Je mangeais aussi des mirabelles » : un chien gourmand de fruits !'],
+          ['Pourquoi est-ce que Toby a été grondé ?', 'il mangeait des mirabelles', ['il a cassé une assiette', 'il a mordu le chat'], '« Je mangeais aussi des mirabelles » : un chien gourmand de fruits !'],
           ['À quoi servent les mots en italique, comme « hautain » ou « gêné » ?', 'à dire comment le personnage parle ou ce qu\'il fait', ['à donner le titre', 'à dire ce que pense l\'auteur'], 'Ce sont les <strong>didascalies</strong> : elles disent le ton et les gestes.'],
           ['À quel genre de textes appartient ce texte ?', 'un dialogue de théâtre', ['un documentaire sur les animaux', 'un poème'], 'Le nom de celui qui parle, un tiret, sa réplique : on le lit comme une <strong>scène de théâtre</strong>.'],
         ],
@@ -3688,9 +3688,9 @@ TOINETTE. — Ah !`),
         q: [
           ['Qui appelle, et qui doit venir ?', 'Argan appelle sa servante Toinette', ['Toinette appelle son maître', 'Argan appelle le médecin'], 'Argan sonne et appelle « Toinette », sa <strong>servante</strong>.'],
           ['Que veut dire « Drelin, drelin, drelin » ?', 'c\'est le bruit de la sonnette', ['c\'est un chant', 'c\'est le nom de la servante'], 'C\'est une <strong>onomatopée</strong> : un mot qui imite un bruit, ici celui de la sonnette.'],
-          ['Pourquoi Toinette fait-elle semblant de s\'être cogné la tête ?', 'pour qu\'Argan ne puisse pas la gronder', ['parce qu\'elle a vraiment mal', 'pour aller chez le médecin'], 'Elle prend les devants : c\'est lui qui l\'a pressée ! La didascalie dit qu\'elle « fait <strong>semblant</strong> ».'],
-          ['Pourquoi Toinette répète-t-elle « Ah ! » ?', 'pour couper la parole à Argan et l\'empêcher de la gronder', ['parce qu\'elle a peur', 'parce qu\'elle chante'], 'À chaque fois qu\'Argan commence, elle l\'<strong>interrompt</strong> : il ne peut jamais finir sa phrase.'],
-          ['Argan est-il vraiment en train de mourir ?', 'non, il exagère', ['oui, il est très malade', 'on ne sait pas'], 'Il croit qu\'on le laissera « mourir » parce qu\'on ne vient pas assez vite : il <strong>exagère</strong>. C\'est un malade… imaginaire !'],
+          ['Pourquoi est-ce que Toinette fait semblant de s\'être cogné la tête ?', 'pour qu\'Argan ne puisse pas la gronder', ['parce qu\'elle a vraiment mal', 'pour aller chez le médecin'], 'Elle prend les devants : c\'est lui qui l\'a pressée ! La didascalie dit qu\'elle « fait <strong>semblant</strong> ».'],
+          ['Pourquoi est-ce que Toinette répète « Ah ! » ?', 'pour couper la parole à Argan et l\'empêcher de la gronder', ['parce qu\'elle a peur', 'parce qu\'elle chante'], 'À chaque fois qu\'Argan commence, elle l\'<strong>interrompt</strong> : il ne peut jamais finir sa phrase.'],
+          ['Est-ce qu\'Argan est vraiment en train de mourir ?', 'non, il exagère', ['oui, il est très malade', 'on ne sait pas'], 'Il croit qu\'on le laissera « mourir » parce qu\'on ne vient pas assez vite : il <strong>exagère</strong>. C\'est un malade… imaginaire !'],
           ['Que signifient les crochets […] dans le texte ?', 'qu\'un passage a été coupé', ['qu\'on ne sait pas lire ce mot', 'que le personnage se tait'], 'Les <strong>crochets</strong> […] montrent qu\'on a enlevé un morceau du texte original.'],
           ['À quel genre de textes appartient ce texte ?', 'une comédie, pièce de théâtre qui fait rire', ['une tragédie', 'un conte'], 'Molière a écrit des <strong>comédies</strong>. Ici, on rit des répétitions et de la ruse de la servante.'],
         ],
@@ -3714,7 +3714,7 @@ Voici des histoires vraies d'une petite fille que grand'mère a beaucoup connue 
 Comtesse de Ségur, née Rostopchine.`,
         q: [
           ['Qui écrit cette lettre ?', 'une grand-mère, la comtesse de Ségur', ['une petite fille', 'Sophie'], 'La lettre est signée : « <strong>Comtesse de Ségur</strong> ». Elle parle d\'elle-même en disant « grand\'mère ».'],
-          ['À qui est-elle adressée ?', 'à sa petite-fille Élisabeth', ['à Sophie', 'à sa fille'], 'Le début le dit : « À ma petite-fille Élisabeth Fresneau ». C\'est le <strong>destinataire</strong>.'],
+          ['À qui est-ce qu\'elle est adressée ?', 'à sa petite-fille Élisabeth', ['à Sophie', 'à sa fille'], 'Le début le dit : « À ma petite-fille Élisabeth Fresneau ». C\'est le <strong>destinataire</strong>.'],
           ['Quels défauts avait la petite fille de l\'histoire ?', 'elle était colère, gourmande, menteuse', ['elle était timide et paresseuse', 'elle était triste'], '« Elle était colère… gourmande… menteuse… voleuse… méchante. »'],
           ['Qu\'est devenue la petite fille en grandissant ?', 'douce, sobre, sincère, honnête et bonne', ['encore plus méchante', 'très riche'], 'Chaque défaut est corrigé : elle est devenue <strong>bonne</strong>.'],
           ['Qui est en réalité cette petite fille de l\'histoire ?', 'Sophie, c\'est la grand-mère elle-même quand elle était petite', ['Élisabeth', 'une amie de la grand-mère'], '« Grand\'mère n\'a pas toujours été bonne » : la comtesse de Ségur se cache derrière Sophie.'],
@@ -3736,7 +3736,7 @@ V.`,
         q: [
           ['Qui écrit cette lettre, et à qui ?', 'Victor Hugo, à sa fille Léopoldine', ['Léopoldine, à son père', 'Victor Hugo, à sa femme'], 'Il signe « Ton petit papa » ; il écrit à « ma Didine », le petit nom de sa fille <strong>Léopoldine</strong>.'],
           ['Que pense Victor Hugo de son papier ?', 'qu\'il est vilain', ['qu\'il est très beau', 'qu\'il est trop petit'], '« Je t\'écris sur de bien vilain papier » ; mais il veut le rendre « charmant » avec de jolies choses.'],
-          ['Que demande-t-il à sa fille ?', 'd\'être sage et de remplacer son père auprès de sa mère', ['de lui écrire un poème', 'de rentrer à Paris'], '« Il faut que tu me remplaces près d\'elle. »'],
+          ['Qu\'est-ce qu\'il demande à sa fille ?', 'd\'être sage et de remplacer son père auprès de sa mère', ['de lui écrire un poème', 'de rentrer à Paris'], '« Il faut que tu me remplaces près d\'elle. »'],
           ['Qui sont Charlot, Toto et Dédé ?', 'les frères et la sœur de Léopoldine', ['des chiens', 'des amis de Victor Hugo'], 'Ce sont les autres enfants de Victor Hugo, appelés par leurs petits noms.'],
           ['Que montrent les petits noms, comme « Didine » ?', 'la tendresse du père', ['la colère du père', 'que le père a oublié les vrais noms'], 'On donne des petits noms à ceux qu\'on <strong>aime</strong>.'],
           ['Où se trouve Léopoldine pendant ce temps ?', 'à Angers', ['à Paris', 'à Amiens'], '« Pendant que tu es heureuse à <strong>Angers</strong>. » Le père, lui, écrit d\'Amiens.'],
@@ -3756,12 +3756,12 @@ Adieu, à bientôt, ma Didinette ; écris-moi, et dis à ta maman qu'elle te don
 Ton petit papa,
 V.`,
         q: [
-          ['D\'où Victor Hugo écrit-il ?', 'du Tréport, au bord de la mer', ['de Paris', 'd\'Angers'], 'Le lieu est écrit en haut : « Du <strong>Tréport</strong> ». Il dit : « Je suis au bord de la mer ».'],
-          ['À quoi Victor Hugo répond-il ?', 'à une lettre de sa fille', ['à un journal', 'à une invitation'], '« Merci de ta bonne petite lettre » : il <strong>répond</strong> à sa fille.'],
-          ['Pourquoi la mer lui paraîtrait-elle laide ?', 'c\'est une plaisanterie : il veut dire qu\'elle serait encore plus belle avec sa famille', ['parce qu\'il pleut', 'parce qu\'il n\'aime pas la mer'], 'C\'est une façon tendre et drôle de dire que sa famille lui manque.'],
+          ['D\'où est-ce que Victor Hugo écrit ?', 'du Tréport, au bord de la mer', ['de Paris', 'd\'Angers'], 'Le lieu est écrit en haut : « Du <strong>Tréport</strong> ». Il dit : « Je suis au bord de la mer ».'],
+          ['À quoi est-ce que Victor Hugo répond ?', 'à une lettre de sa fille', ['à un journal', 'à une invitation'], '« Merci de ta bonne petite lettre » : il <strong>répond</strong> à sa fille.'],
+          ['Pourquoi est-ce que la mer lui paraîtrait laide ?', 'c\'est une plaisanterie : il veut dire qu\'elle serait encore plus belle avec sa famille', ['parce qu\'il pleut', 'parce qu\'il n\'aime pas la mer'], 'C\'est une façon tendre et drôle de dire que sa famille lui manque.'],
           ['Quelle histoire a raconté Léopoldine ?', 'des vaches qui ont donné à boire au grand-père', ['un voyage en bateau', 'une chute de cheval'], '« L\'histoire des vaches qui ont donné à boire à ton grand-papa. »'],
           ['Qu\'est-ce que Léopoldine doit recevoir de sa maman ?', 'un baiser et dix sous', ['un livre', 'une poupée'], '« Dis à ta maman qu\'elle te donne un baiser et la somme de dix sous. »'],
-          ['« Ma Poupée », « ma Didinette » : comment appelle-t-on ces mots ?', 'des petits noms affectueux', ['des injures', 'des noms de lieux'], 'Ce sont des <strong>mots affectueux</strong>, pour dire la tendresse.'],
+          ['« Ma Poupée », « ma Didinette » : comment nommer ces mots ?', 'des petits noms affectueux', ['des injures', 'des noms de lieux'], 'Ce sont des <strong>mots affectueux</strong>, pour dire la tendresse.'],
           ['À quel genre de textes appartient ce texte ?', 'une lettre', ['un poème', 'un récit d\'aventure'], 'Une date, un lieu, un destinataire, une signature : c\'est une <strong>lettre</strong>.'],
         ],
         bilan: `Ce texte est une ${T_('lettre')} de ${T_('Victor Hugo')} à sa fille Léopoldine. Il écrit du Tréport, au bord de la mer, et ${T_('répond')} à une lettre de sa fille. Il plaisante avec tendresse : la mer lui paraîtrait laide si sa famille n'était pas là. Les ${T_('mots affectueux')} (« ma Poupée », « ma Didinette ») et la ${T_('signature')} « Ton petit papa » montrent son amour.`,
@@ -3785,12 +3785,12 @@ V.`,
           `Et les voilà contents, Hurlu, Berlu, deux diables / Dont, vous en conviendrez, l'ingéniosité, / Tout en leur procurant un festin délectable, / Méritait de passer à la postérité.`,
         ],
         q: [
-          ['Combien cette planche compte-t-elle de cases ?', 'huit', ['quatre', 'douze'], 'Deux rangées de quatre images : <strong>huit cases</strong>. Chaque image d\'une bande dessinée s\'appelle une <strong>case</strong> (ou une vignette).'],
+          ['Combien est-ce que cette planche compte de cases ?', 'huit', ['quatre', 'douze'], 'Deux rangées de quatre images : <strong>huit cases</strong>. Chaque image d\'une bande dessinée s\'appelle une <strong>case</strong> (ou une vignette).'],
           ['Comment s\'appellent les deux gamins ?', 'Hurlu et Berlu', ['Pierre et Paul', 'Toto et Titi'], 'Case 1 : Hurlu est enfermé, Berlu a une arbalète.'],
-          ['Pourquoi Hurlu est-il enfermé dans sa chambre ?', 'il est puni', ['il est malade', 'il dort'], '« Par pénitence » : il est <strong>puni</strong>, « mis sous clef ».'],
+          ['Pourquoi est-ce qu\'Hurlu est enfermé dans sa chambre ?', 'il est puni', ['il est malade', 'il dort'], '« Par pénitence » : il est <strong>puni</strong>, « mis sous clef ».'],
           ['Où se trouve le gâteau au début ?', 'sur le bord d\'une fenêtre, entre les deux garçons', ['dans la cuisine', 'dans les mains de Berlu'], 'Case 2 : « trop bas pour l\'un, trop haut pour l\'autre ».'],
-          ['Comment le gâteau arrive-t-il jusqu\'à Berlu ?', 'Hurlu fait tomber un pot de fleurs sur un soufflet, qui souffle le gâteau', ['un oiseau l\'apporte', 'Berlu grimpe au mur'], 'Cases 3 et 4 : le pot écrase le soufflet, le courant d\'air <strong>lance</strong> le gâteau.'],
-          ['Comment Berlu partage-t-il le gâteau ?', 'il en tire un morceau à Hurlu avec son arbalète', ['il le mange tout seul', 'il le jette par terre'], 'Cases 6 et 7 : le morceau de gâteau sert de <strong>flèche</strong> !'],
+          ['Comment est-ce que le gâteau arrive jusqu\'à Berlu ?', 'Hurlu fait tomber un pot de fleurs sur un soufflet, qui souffle le gâteau', ['un oiseau l\'apporte', 'Berlu grimpe au mur'], 'Cases 3 et 4 : le pot écrase le soufflet, le courant d\'air <strong>lance</strong> le gâteau.'],
+          ['Comment est-ce que Berlu partage le gâteau ?', 'il en tire un morceau à Hurlu avec son arbalète', ['il le mange tout seul', 'il le jette par terre'], 'Cases 6 et 7 : le morceau de gâteau sert de <strong>flèche</strong> !'],
           ['Comment s\'appelle le texte écrit sous chaque case ?', 'une légende', ['une bulle', 'un titre'], 'Ici, le texte est <strong>sous</strong> l\'image : c\'est une <strong>légende</strong>. Les bulles, au-dessus des personnages, viendront plus tard.'],
           ['Quelle impression laisse cette histoire ?', 'elle est drôle et ingénieuse', ['elle est triste', 'elle fait peur'], 'Les ruses des deux gourmands font <strong>rire</strong> : c\'est une histoire <strong>comique</strong>.'],
         ],
@@ -3807,9 +3807,9 @@ V.`,
 Les enfants s'accroupirent derrière une ramée de pois pour ne pas être vus. Le hérisson, tantôt grattant avec les pattes, tantôt fouillant du bout du museau, finit par déterrer une grosse larve blanche. Les enfants accoururent pour examiner le gibier capturé. Le hérisson surpris se hâta de se rouler en boule partout garnie de piquants. Dans le ver déterré, Jules reconnut sans peine une larve de hanneton.`,
         q: [
           ['Où vivent les hérissons de l\'oncle Paul ?', 'dans son jardin, entouré de murs', ['dans une cage', 'dans la forêt'], '« Dans son jardin, enclos de murs », l\'oncle les laisse errer.'],
-          ['Pourquoi l\'oncle a-t-il mis des hérissons dans son jardin ?', 'pour qu\'ils mangent les insectes nuisibles', ['pour faire joli', 'pour les vendre'], 'Jules le devine : « pour faire la guerre aux insectes nuisibles ». Le hérisson est un <strong>auxiliaire</strong> du jardinier.'],
-          ['Pourquoi les enfants se cachent-ils ?', 'pour observer le hérisson sans le déranger', ['pour jouer à cache-cache', 'parce qu\'ils ont peur'], 'Ils s\'accroupissent « pour ne pas être vus » : on <strong>observe</strong> les animaux en silence.'],
-          ['Avec quoi le hérisson cherche-t-il sa nourriture ?', 'avec ses pattes et son museau', ['avec ses piquants', 'avec sa queue'], '« Tantôt grattant avec les pattes, tantôt fouillant du bout du museau. »'],
+          ['Pourquoi est-ce que l\'oncle a mis des hérissons dans son jardin ?', 'pour qu\'ils mangent les insectes nuisibles', ['pour faire joli', 'pour les vendre'], 'Jules le devine : « pour faire la guerre aux insectes nuisibles ». Le hérisson est un <strong>auxiliaire</strong> du jardinier.'],
+          ['Pourquoi est-ce que les enfants se cachent ?', 'pour observer le hérisson sans le déranger', ['pour jouer à cache-cache', 'parce qu\'ils ont peur'], 'Ils s\'accroupissent « pour ne pas être vus » : on <strong>observe</strong> les animaux en silence.'],
+          ['Avec quoi est-ce que le hérisson cherche sa nourriture ?', 'avec ses pattes et son museau', ['avec ses piquants', 'avec sa queue'], '« Tantôt grattant avec les pattes, tantôt fouillant du bout du museau. »'],
           ['Que trouve le hérisson dans la terre ?', 'une larve de hanneton', ['une carotte', 'un caillou'], 'Une grosse larve blanche : Jules reconnaît « une larve de hanneton », qui mange les racines des plantes.'],
           ['Que fait le hérisson quand les enfants arrivent ?', 'il se roule en boule', ['il s\'enfuit en courant', 'il mord'], 'Surpris, « il se hâta de se rouler en boule » : ses <strong>piquants</strong> le protègent.'],
           ['À quel genre de textes appartient ce texte ?', 'un documentaire, raconté comme une petite histoire', ['un conte merveilleux', 'une fable'], 'Fabre, un savant, <strong>explique</strong> la vraie vie du hérisson à travers une scène avec des enfants : c\'est un <strong>documentaire</strong>.'],
@@ -3825,8 +3825,8 @@ Paul. — C'est grand dommage que la taupe nous porte préjudice par ses fouille
 Louis. — J'ai toujours ouï dire et j'ai cru jusqu'ici que la taupe se nourrissait d'herbages, de racines principalement, et qu'elle creusait sous terre afin de s'en procurer.
 Paul. — Rappelez-vous la phrase qui résume nos premières conversations : Montre-moi tes dents, et je dirai ce que tu manges.`,
         q: [
-          ['Pourquoi l\'oncle Paul a-t-il pris la taupe ?', 'elle abîmait les plantations du jardin', ['pour en faire un animal de compagnie', 'pour la manger'], 'Elle « bouleversait plantations et semis » en creusant.'],
-          ['À quoi Fabre compare-t-il les pattes de devant de la taupe ?', 'à de larges pelles', ['à des ailes', 'à des griffes de chat'], '« Ses pattes de devant, larges <strong>pelles</strong> qui remuent la terre. »'],
+          ['Pourquoi est-ce que l\'oncle Paul a pris la taupe ?', 'elle abîmait les plantations du jardin', ['pour en faire un animal de compagnie', 'pour la manger'], 'Elle « bouleversait plantations et semis » en creusant.'],
+          ['À quoi est-ce que Fabre compare les pattes de devant de la taupe ?', 'à de larges pelles', ['à des ailes', 'à des griffes de chat'], '« Ses pattes de devant, larges <strong>pelles</strong> qui remuent la terre. »'],
           ['Comment sont les yeux de la taupe ?', 'tout petits, presque inutiles', ['très grands', 'rouges'], '« Ses yeux réduits à des points à peu près sans usage » : sous terre, elle n\'en a pas besoin.'],
           ['Que croyait Louis ?', 'que la taupe mangeait des racines', ['que la taupe mangeait des oiseaux', 'que la taupe ne mangeait rien'], 'Louis croyait qu\'elle mangeait « des herbages, des racines » : c\'est une <strong>idée fausse</strong>.'],
           ['Que mange vraiment la taupe ?', 'des vers et des insectes : c\'est une chasseuse de « vermine »', ['des racines', 'des carottes'], 'L\'oncle dit qu\'il n\'y a pas « de destructeur de vermine plus acharné ».'],
@@ -3847,17 +3847,17 @@ Louis. — J'en suis sûr maintenant : la chauve-souris se nourrit de proie.
 Émile. — C'est un chasseur avide de carnage. Le chat n'a pas des dents plus féroces d'aspect.
 Paul. — Tout cela est fort juste. Oui, la chauve-souris est un chasseur, un mangeur de proie vivante, un petit ogre à qui toujours il faut de la chair fraîche. La tête d'une chauve-souris n'est guère plus grosse qu'une forte noisette.`,
         q: [
-          ['Quelle question l\'oncle Paul pose-t-il aux enfants ?', 'de quoi se nourrissent les chauves-souris', ['où dorment les chauves-souris', 'combien d\'ailes elles ont'], 'Sa première phrase : « de quoi se nourrissent-elles ? »'],
-          ['Comment les enfants vont-ils trouver la réponse ?', 'en observant la forme des dents', ['en lisant un livre', 'en demandant à leur maman'], '« Vous aurez la satisfaction de le trouver vous-mêmes d\'après la forme des <strong>dents</strong>. »'],
+          ['Quelle question est-ce que l\'oncle Paul pose aux enfants ?', 'de quoi se nourrissent les chauves-souris', ['où dorment les chauves-souris', 'combien d\'ailes elles ont'], 'Sa première phrase : « de quoi se nourrissent-elles ? »'],
+          ['Comment est-ce que les enfants vont trouver la réponse ?', 'en observant la forme des dents', ['en lisant un livre', 'en demandant à leur maman'], '« Vous aurez la satisfaction de le trouver vous-mêmes d\'après la forme des <strong>dents</strong>. »'],
           ['Qu\'est-ce qu\'un animal carnassier ?', 'un animal qui mange de la viande, des proies', ['un animal qui mange des plantes', 'un animal qui dort le jour'], 'Les « crocs aigus » sont ceux d\'un <strong>carnassier</strong>, un mangeur de proies.'],
-          ['À quel animal Émile compare-t-il la chauve-souris ?', 'au chat', ['au chien', 'à l\'oiseau'], '« Le chat n\'a pas des dents plus féroces d\'aspect. »'],
-          ['Pourquoi l\'oncle appelle-t-il la chauve-souris « un petit ogre » ?', 'pour dire qu\'elle mange beaucoup de proies vivantes, malgré sa petite taille', ['parce qu\'elle mange les enfants', 'parce qu\'elle est géante'], 'C\'est une <strong>image</strong> drôle : un ogre, mais tout petit, avec une tête grosse comme une noisette.'],
-          ['Comment ce texte est-il présenté ?', 'comme un dialogue entre l\'oncle et les enfants', ['comme un poème', 'comme une liste de chiffres'], 'Les noms (Paul, Jules, Louis, Émile) puis leurs paroles : c\'est un <strong>dialogue</strong>.'],
+          ['À quel animal est-ce qu\'Émile compare la chauve-souris ?', 'au chat', ['au chien', 'à l\'oiseau'], '« Le chat n\'a pas des dents plus féroces d\'aspect. »'],
+          ['Pourquoi est-ce que l\'oncle appelle la chauve-souris « un petit ogre » ?', 'pour dire qu\'elle mange beaucoup de proies vivantes, malgré sa petite taille', ['parce qu\'elle mange les enfants', 'parce qu\'elle est géante'], 'C\'est une <strong>image</strong> drôle : un ogre, mais tout petit, avec une tête grosse comme une noisette.'],
+          ['Comment est-ce que ce texte est présenté ?', 'comme un dialogue entre l\'oncle et les enfants', ['comme un poème', 'comme une liste de chiffres'], 'Les noms (Paul, Jules, Louis, Émile) puis leurs paroles : c\'est un <strong>dialogue</strong>.'],
           ['À quel genre de textes appartient ce texte ?', 'un documentaire, sous forme de dialogue', ['une pièce de théâtre comique', 'un conte'], 'Le dialogue sert à <strong>expliquer</strong> comment vivent les chauves-souris : c\'est un documentaire.'],
         ],
         bilan: `Ce texte est un ${T_('documentaire')} de ${T_('Jean-Henri Fabre')}, écrit sous forme de ${T_('dialogue')}. L'oncle Paul pose une question aux enfants : de quoi se nourrissent les chauves-souris ? En observant leurs ${T_('dents')}, les enfants trouvent la réponse : ce sont des ${T_('carnassiers')}, des chasseurs d'insectes. L'oncle les appelle « un petit ogre » : c'est une ${T_('image')}.`,
         imiter: [
-          ['Quelle question l\'oncle pourrait-il poser ensuite, à la manière du texte ?', 'Paul. — Et à quel moment de la journée chassent-elles, qui de vous me le dira ?', ['Paul. — Allez jouer, maintenant.', 'Paul. — Les chauves-souris sont noires.'], 'L\'oncle fait <strong>chercher</strong> les enfants par des questions : c\'est sa méthode.'],
+          ['Quelle question est-ce que l\'oncle pourrait poser ensuite, à la manière du texte ?', 'Paul. — Et à quel moment de la journée chassent-elles, qui de vous me le dira ?', ['Paul. — Allez jouer, maintenant.', 'Paul. — Les chauves-souris sont noires.'], 'L\'oncle fait <strong>chercher</strong> les enfants par des questions : c\'est sa méthode.'],
           ['Quelle image imite « un petit ogre à qui toujours il faut de la chair fraîche » pour parler de la mésange ?', 'un petit gendarme du jardin, qui arrête les chenilles', ['un petit oiseau', 'un oiseau bleu et jaune'], 'Une <strong>image</strong> drôle qui fait comprendre le rôle de l\'animal.'],
         ] },
     ],
@@ -3885,10 +3885,10 @@ Telles sont les paroles qui éclataient en l'air, au-dessus de ce vaste désert 
         q: [
           ['Où se trouvent les personnages ?', 'dans la nacelle d\'un ballon, au-dessus de la mer', ['sur un bateau', 'sur une île'], 'Ils parlent du « ballon » et de « la nacelle », et « la mer est sous la nacelle ».'],
           ['Quel est leur problème ?', 'le ballon tombe vers la mer', ['ils sont perdus dans le désert', 'ils n\'ont plus d\'eau'], '« Nous descendons ! … Nous tombons ! »'],
-          ['Pourquoi jettent-ils du lest ?', 'pour alléger le ballon et le faire remonter', ['pour nourrir les poissons', 'pour faire du bruit'], 'Le <strong>lest</strong>, ce sont des sacs de sable : en les jetant, le ballon devient plus léger.'],
-          ['Pourquoi le texte commence-t-il par des répliques sans dire qui parle ?', 'pour nous plonger tout de suite dans l\'action et le danger', ['parce que l\'auteur a oublié', 'parce que c\'est un poème'], 'On entend des cris avant de savoir qui crie : c\'est un début <strong>in medias res</strong>, « au milieu de l\'action ».'],
+          ['Pourquoi est-ce qu\'ils jettent du lest ?', 'pour alléger le ballon et le faire remonter', ['pour nourrir les poissons', 'pour faire du bruit'], 'Le <strong>lest</strong>, ce sont des sacs de sable : en les jetant, le ballon devient plus léger.'],
+          ['Pourquoi est-ce que le texte commence par des répliques sans dire qui parle ?', 'pour nous plonger tout de suite dans l\'action et le danger', ['parce que l\'auteur a oublié', 'parce que c\'est un poème'], 'On entend des cris avant de savoir qui crie : c\'est un début <strong>in medias res</strong>, « au milieu de l\'action ».'],
           ['Au-dessus de quel océan se passe la scène ?', 'le Pacifique', ['l\'Atlantique', 'la Méditerranée'], '« Au-dessus de ce vaste désert d\'eau du <strong>Pacifique</strong>. »'],
-          ['« Ce vaste désert d\'eau » : de quelle figure s\'agit-il ?', 'une métaphore : la mer est vue comme un désert', ['une comparaison avec « comme »', 'une rime'], 'Sans mot de comparaison, la mer immense et vide devient un <strong>désert</strong> : c\'est une métaphore.'],
+          ['« Ce vaste désert d\'eau » : de quelle figure est-ce qu\'il s\'agit ?', 'une métaphore : la mer est vue comme un désert', ['une comparaison avec « comme »', 'une rime'], 'Sans mot de comparaison, la mer immense et vide devient un <strong>désert</strong> : c\'est une métaphore.'],
           ['Quel est le registre de ce début ?', 'dramatique : on tremble pour les personnages', ['comique', 'lyrique'], 'Le danger, les exclamations, l\'urgence : le début est <strong>dramatique</strong>.'],
           ['À quel genre de textes appartient ce texte ?', 'un roman d\'aventure', ['une fable', 'un documentaire'], 'Un ballon dans la tempête, des héros en danger : c\'est un <strong>roman d\'aventure</strong> de Jules Verne.'],
         ],
@@ -3907,9 +3907,9 @@ Arsène Lupin parmi nous ! l'insaisissable cambrioleur dont on racontait les pro
           ['Où se passe l\'histoire ?', 'sur un grand bateau, en pleine mer', ['dans un train', 'dans un château'], '« À cinq cents milles des côtes françaises » : on est sur un <strong>paquebot</strong> qui traverse l\'océan.'],
           ['Quelle nouvelle apporte le télégraphe sans fil ?', 'Arsène Lupin est à bord', ['une tempête arrive', 'le bateau va couler'], '« Arsène Lupin à votre bord. »'],
           ['Quels indices donne la dépêche sur Lupin ?', 'première classe, cheveux blonds, blessure au bras droit, voyage seul, nom commençant par R', ['il porte un chapeau noir', 'il est très grand'], 'Ce sont des <strong>indices</strong> pour le reconnaître parmi les passagers.'],
-          ['Pourquoi ne connaît-on pas son nom entier ?', 'un coup de tonnerre a interrompu la dépêche', ['Lupin a volé la dépêche', 'le capitaine l\'a déchirée'], 'Le tonnerre coupe les ondes : on ne sait que l\'<strong>initiale</strong>, R.'],
+          ['Pourquoi est-ce qu\'on ne connaît pas son nom entier ?', 'un coup de tonnerre a interrompu la dépêche', ['Lupin a volé la dépêche', 'le capitaine l\'a déchirée'], 'Le tonnerre coupe les ondes : on ne sait que l\'<strong>initiale</strong>, R.'],
           ['Qu\'est-ce qu\'un « gentleman-cambrioleur » ?', 'un voleur élégant et poli', ['un policier anglais', 'un capitaine de bateau'], 'Lupin vole, mais avec élégance, dans « les châteaux et les salons ».'],
-          ['Pourquoi Lupin est-il « l\'homme aux mille déguisements » ?', 'il prend toutes sortes d\'apparences pour ne pas être reconnu', ['il a mille costumes de fête', 'il travaille au théâtre'], 'Chauffeur, ténor, vieillard, médecin russe… L\'<strong>énumération</strong> montre qu\'il peut être n\'importe qui.'],
+          ['Pourquoi est-ce que Lupin est « l\'homme aux mille déguisements » ?', 'il prend toutes sortes d\'apparences pour ne pas être reconnu', ['il a mille costumes de fête', 'il travaille au théâtre'], 'Chauffeur, ténor, vieillard, médecin russe… L\'<strong>énumération</strong> montre qu\'il peut être n\'importe qui.'],
           ['Qui raconte l\'histoire ?', 'un passager du bateau, qui dit « nous »', ['Arsène Lupin, qui dit « je »', 'le capitaine'], '« Nous transmettait », « parmi nous » : le narrateur est l\'un des passagers.'],
           ['À quel genre de textes appartient ce texte ?', 'un récit policier', ['un conte merveilleux', 'une fable'], 'Un célèbre voleur caché parmi les passagers, des indices : c\'est un <strong>récit policier</strong>.'],
         ],
@@ -3951,10 +3951,10 @@ JEAN. — On ne casse pourtant rien…`),
         q: [
           ['Que casse Jean au début de la scène ?', 'le saladier doré', ['une assiette', 'une carafe'], 'Le saladier lui échappe : « Sacrebleu ! le saladier doré ! »'],
           ['Qui est Machut ?', 'le vétérinaire', ['le maître de Jean', 'le frère de Blanche'], 'Jean le dit : « Ah ! ce n\'est que le <strong>vétérinaire</strong> ! »'],
-          ['« Paf ! » : comment appelle-t-on ce mot ?', 'une onomatopée', ['une didascalie', 'une rime'], '« Paf ! » imite le bruit du saladier qui se casse : c\'est une <strong>onomatopée</strong>.'],
+          ['« Paf ! » : comment nommer ce mot ?', 'une onomatopée', ['une didascalie', 'une rime'], '« Paf ! » imite le bruit du saladier qui se casse : c\'est une <strong>onomatopée</strong>.'],
           ['Que fait Jean des morceaux de vaisselle cassée ?', 'il les enterre au fond du jardin', ['il les recolle', 'il les montre à son maître'], '« J\'enterre les morceaux au fond du jardin… près de l\'abricotier. »'],
-          ['Pourquoi la réplique « On ne casse pourtant rien… » fait-elle rire ?', 'Jean ment, alors que le public vient de le voir casser le saladier', ['Jean est sincère', 'Blanche le croit cassé'], 'Le public sait la vérité, Blanche non : c\'est un <strong>comique de situation</strong>.'],
-          ['« Cette fabrique de castagnettes » : de quoi Machut se moque-t-il ?', 'du bruit de la vaisselle que Jean casse', ['de la musique', 'de la cuisine'], 'Les morceaux qui s\'entrechoquent font penser à des <strong>castagnettes</strong> : c\'est une image moqueuse.'],
+          ['Pourquoi est-ce que la réplique « On ne casse pourtant rien… » fait rire ?', 'Jean ment, alors que le public vient de le voir casser le saladier', ['Jean est sincère', 'Blanche le croit cassé'], 'Le public sait la vérité, Blanche non : c\'est un <strong>comique de situation</strong>.'],
+          ['« Cette fabrique de castagnettes » : de quoi est-ce que Machut se moque ?', 'du bruit de la vaisselle que Jean casse', ['de la musique', 'de la cuisine'], 'Les morceaux qui s\'entrechoquent font penser à des <strong>castagnettes</strong> : c\'est une image moqueuse.'],
           ['À quel genre de textes appartient ce texte ?', 'une comédie', ['une tragédie', 'un documentaire'], 'Un domestique maladroit qui ment pour cacher ses bêtises : c\'est une <strong>comédie</strong>.'],
         ],
         bilan: `Ce texte est le début d'une ${T_('comédie')} d'${T_('Eugène Labiche')}, La Grammaire. Jean, le domestique, casse le saladier doré et enterre les morceaux au fond du jardin. Quand Blanche cherche le saladier, il ${T_('ment')} : « On ne casse pourtant rien… ». Le public sait la vérité : c'est un ${T_('comique de situation')}. « Paf ! » est une ${T_('onomatopée')}.`,
@@ -3985,7 +3985,7 @@ PERRICHON, <em>à l'aubergiste, lui montrant le livre ouvert sur la table</em>. 
         ],
         bilan: `Ce texte est un extrait d'une ${T_('comédie')} d'${T_('Eugène Labiche')}. Monsieur Perrichon, un riche bourgeois en voyage dans les Alpes, écrit une pensée solennelle sur le livre de l'auberge… avec une faute : « mère de Glace ». « Mer » et « mère » sont des ${T_('homophones')}. Daniel le flatte tout haut et se moque de lui en ${T_('aparté')}. Perrichon est ${T_('vaniteux')} et ridicule.`,
         imiter: [
-          ['Quelle pensée solennelle et ridicule Perrichon pourrait-il écrire ensuite ?', '« Que la montagne est haute quand on la regarde d\'en bas ! »', ['« J\'ai bien mangé. »', '« La montagne fait trois mille mètres. »'], 'Une <strong>évidence</strong> dite avec emphase : c\'est le comique de Perrichon.'],
+          ['Quelle pensée solennelle et ridicule est-ce que Perrichon pourrait écrire ensuite ?', '« Que la montagne est haute quand on la regarde d\'en bas ! »', ['« J\'ai bien mangé. »', '« La montagne fait trois mille mètres. »'], 'Une <strong>évidence</strong> dite avec emphase : c\'est le comique de Perrichon.'],
           ['Quel aparté peut ajouter Armand ?', 'ARMAND, à part. — Pauvre Perrichon… il ne sait même pas écrire « mer » !', ['ARMAND. — Bravo, monsieur Perrichon !', 'ARMAND, criant. — Il a fait une faute !'], 'L\'<strong>aparté</strong> est dit pour le public seul.'],
         ] },
     ],
@@ -3995,9 +3995,9 @@ PERRICHON, <em>à l'aubergiste, lui montrant le livre ouvert sur la table</em>. 
 Quelqu'un de très étonné aussi, en me voyant, c'est le locataire du premier, un vieux hibou sinistre, à tête de penseur, qui habite le moulin depuis plus de vingt ans. Il m'a regardé un moment avec son œil rond ; puis, tout effaré de ne pas me reconnaître, il s'est mis à faire : « Hou ! hou ! » et à secouer péniblement ses ailes grises de poussière.`,
         q: [
           ['Où vient de s\'installer le narrateur ?', 'dans un vieux moulin abandonné', ['dans un château', 'dans une ferme'], 'Les lapins voyaient « la porte du <strong>moulin</strong> fermée » depuis longtemps.'],
-          ['Pourquoi les lapins sont-ils étonnés ?', 'ils croyaient qu\'il n\'y avait plus de meunier', ['ils n\'ont jamais vu d\'homme', 'il fait nuit'], 'Ils croyaient « que la race des meuniers était éteinte ».'],
+          ['Pourquoi est-ce que les lapins sont étonnés ?', 'ils croyaient qu\'il n\'y avait plus de meunier', ['ils n\'ont jamais vu d\'homme', 'il fait nuit'], 'Ils croyaient « que la race des meuniers était éteinte ».'],
           ['Que font les lapins la nuit de son arrivée ?', 'ils sont assis en rond, au clair de lune', ['ils dorment', 'ils mangent les murs'], '« Une vingtaine assis en rond… en train de se chauffer les pattes à un rayon de lune. » L\'image est <strong>drôle</strong>.'],
-          ['« Frrt ! » : comment appelle-t-on ce mot ?', 'une onomatopée', ['une rime', 'un nom de lapin'], '« Frrt ! » imite le bruit des lapins qui s\'enfuient : c\'est une <strong>onomatopée</strong>.'],
+          ['« Frrt ! » : comment nommer ce mot ?', 'une onomatopée', ['une rime', 'un nom de lapin'], '« Frrt ! » imite le bruit des lapins qui s\'enfuient : c\'est une <strong>onomatopée</strong>.'],
           ['Qui est « le locataire du premier » ?', 'un vieux hibou', ['un meunier', 'un voisin'], 'C\'est « un vieux hibou sinistre, à tête de penseur », qui habite le moulin depuis vingt ans. Daudet parle de lui comme d\'une personne.'],
           ['Que montre la phrase « J\'espère bien qu\'ils reviendront » ?', 'le narrateur aime les animaux et veut partager le moulin avec eux', ['il veut les chasser', 'il a peur des lapins'], 'Il est <strong>amusé</strong> et <strong>tendre</strong> avec les bêtes.'],
           ['À quel genre de textes appartient ce texte ?', 'une lettre, dans un livre de lettres', ['une pièce de théâtre', 'une fable'], 'Ce texte ouvre les <strong>Lettres de mon moulin</strong> : Daudet écrit à ses amis parisiens pour raconter sa vie en Provence.'],
@@ -4015,11 +4015,11 @@ Et puis, mon ange, j'ai tracé ton nom sur le sable : Didi. La vague de la haute
 Ton petit père,
 V.`,
         q: [
-          ['D\'où Victor Hugo écrit-il cette lettre ?', 'd\'Étaples, au bord de la mer', ['de Paris', 'de Calais'], 'Le lieu et la date sont en haut de la lettre : « <strong>Étaples</strong>, près Boulogne-sur-Mer ».'],
-          ['Quelles villes a-t-il traversées ?', 'Dunkerque, Calais et Boulogne-sur-Mer', ['Paris et Lyon', 'Rouen et Le Havre'], '« J\'ai passé Dunkerque, j\'ai passé Calais, j\'ai passé Boulogne-sur-Mer » : la répétition de « j\'ai passé » montre le long voyage.'],
-          ['Que glisse-t-il dans la lettre ?', 'une fleur cueillie dans la dune', ['un coquillage', 'une photographie'], '« J\'ai cueilli pour toi cette fleur dans la dune. »'],
+          ['D\'où est-ce que Victor Hugo écrit cette lettre ?', 'd\'Étaples, au bord de la mer', ['de Paris', 'de Calais'], 'Le lieu et la date sont en haut de la lettre : « <strong>Étaples</strong>, près Boulogne-sur-Mer ».'],
+          ['Quelles villes est-ce qu\'il a traversées ?', 'Dunkerque, Calais et Boulogne-sur-Mer', ['Paris et Lyon', 'Rouen et Le Havre'], '« J\'ai passé Dunkerque, j\'ai passé Calais, j\'ai passé Boulogne-sur-Mer » : la répétition de « j\'ai passé » montre le long voyage.'],
+          ['Qu\'est-ce qu\'il glisse dans la lettre ?', 'une fleur cueillie dans la dune', ['un coquillage', 'une photographie'], '« J\'ai cueilli pour toi cette fleur dans la dune. »'],
           ['Une « pensée » : quels sont les deux sens de ce mot ici ?', 'une fleur, et une pensée pour sa fille', ['un livre et une idée', 'une vague et un nuage'], 'La <strong>pensée</strong> est une fleur ; c\'est aussi le fait de penser à quelqu\'un. Hugo joue sur les deux sens.'],
-          ['Qu\'a-t-il écrit sur le sable ?', 'le nom de sa fille, « Didi »', ['son propre nom', 'un poème'], '« J\'ai tracé ton nom sur le sable : Didi. »'],
+          ['Qu\'est-ce qu\'il a écrit sur le sable ?', 'le nom de sa fille, « Didi »', ['son propre nom', 'un poème'], '« J\'ai tracé ton nom sur le sable : Didi. »'],
           ['Que veut dire la dernière phrase avant la signature ?', 'la mer effacera le nom, mais jamais l\'amour du père', ['le père oubliera sa fille', 'il faut éviter la mer la nuit'], 'Le nom s\'efface, l\'amour reste : c\'est une <strong>opposition</strong> pleine de tendresse.'],
           ['À quel genre de textes appartient ce texte ?', 'une lettre', ['un récit d\'aventure', 'une fable'], 'Un lieu, une date, un destinataire (« ma Didine »), une signature : c\'est une <strong>lettre</strong>.'],
         ],
@@ -4035,9 +4035,9 @@ Je te réponds tout de suite, chère enfant, afin que cette lettre t'arrive avan
 Il ne faut pas t'étonner si ta bonne mère ne t'a pas écrit. Elle est bien occupée, tu le sais. Elle a toute la maison à tenir, et elle passe tous les jours quatre heures à faire travailler ce pauvre ange de Dédé.
 Moi je te remercie d'avoir copié ces vers. J'ai pris quelques heures aux promenades, aux jeux, aux causeries sous les arbres ; mais puisque cela ne t'a pas ennuyée, je suis content. Cela t'a fait penser à ton père qui n'a besoin de rien pour penser à toi.`,
         q: [
-          ['Pourquoi Victor Hugo répond-il « tout de suite » ?', 'pour que la lettre arrive avant le départ de sa fille', ['parce qu\'il est en colère', 'parce qu\'il part en voyage'], '« Afin que cette lettre t\'arrive avant ton départ. »'],
+          ['Pourquoi est-ce que Victor Hugo répond « tout de suite » ?', 'pour que la lettre arrive avant le départ de sa fille', ['parce qu\'il est en colère', 'parce qu\'il part en voyage'], '« Afin que cette lettre t\'arrive avant ton départ. »'],
           ['Qu\'est-ce qui suffit au bonheur des parents ?', 'savoir leur fille heureuse', ['recevoir de l\'argent', 'qu\'elle rentre vite'], '« Tu t\'amuses, tu es contente, cela suffit à tes parents. »'],
-          ['Pourquoi la mère n\'a-t-elle pas écrit ?', 'elle est très occupée par la maison et par Dédé', ['elle est fâchée', 'elle est en voyage'], 'Elle a « toute la maison à tenir » et fait travailler Dédé quatre heures par jour.'],
+          ['Pourquoi est-ce que la mère n\'a pas écrit ?', 'elle est très occupée par la maison et par Dédé', ['elle est fâchée', 'elle est en voyage'], 'Elle a « toute la maison à tenir » et fait travailler Dédé quatre heures par jour.'],
           ['Qui est Dédé ?', 'la petite sœur de Léopoldine', ['le chien de la famille', 'la cuisinière'], 'Dédé, c\'est Adèle, la plus jeune des enfants : la mère la « fait travailler ».'],
           ['Qu\'a fait Léopoldine pour son père ?', 'elle a copié des vers', ['elle a dessiné', 'elle a cuisiné'], '« Je te remercie d\'avoir copié ces vers » : les poèmes de son père.'],
           ['Que veut dire « ton père qui n\'a besoin de rien pour penser à toi » ?', 'il pense à elle tout le temps, sans qu\'on le lui rappelle', ['il l\'a oubliée', 'il veut un cadeau'], 'C\'est une façon tendre de dire qu\'elle est <strong>toujours</strong> dans ses pensées.'],
@@ -4062,12 +4062,12 @@ Moi je te remercie d'avoir copié ces vers. J'ai pris quelques heures aux promen
           `Il vous suffit alors de le cueillir, à la grande joie de toute la basse-cour. Comme je vous le disais, c'est donc un piège très simple : le tout est de savoir s'en servir…`,
         ],
         q: [
-          ['Que veut-on attraper avec ce piège ?', 'un renard qui mange les volailles', ['un lapin', 'un loup'], 'Le titre de la planche le dit : se débarrasser d\'un renard « qui a la mauvaise habitude de dévorer vos volailles ».'],
-          ['Que met-on sur le bloc de bois pour attirer le renard ?', 'un pigeon mort', ['un morceau de fromage', 'une poule vivante'], 'Case 1 : le pigeon mort est attaché à un bout de la corde.'],
-          ['Qu\'y a-t-il à l\'autre bout de la corde ?', 'une bougie allumée, sous la queue de l\'âne', ['une cloche', 'une pierre'], 'Cases 1 et 3 : quand le renard tire le pigeon, la bougie glisse sous la queue de l\'âne.'],
+          ['Qu\'est-ce qu\'on veut attraper avec ce piège ?', 'un renard qui mange les volailles', ['un lapin', 'un loup'], 'Le titre de la planche le dit : se débarrasser d\'un renard « qui a la mauvaise habitude de dévorer vos volailles ».'],
+          ['Qu\'est-ce qu\'on met sur le bloc de bois pour attirer le renard ?', 'un pigeon mort', ['un morceau de fromage', 'une poule vivante'], 'Case 1 : le pigeon mort est attaché à un bout de la corde.'],
+          ['Qu\'est-ce qu\'il y a à l\'autre bout de la corde ?', 'une bougie allumée, sous la queue de l\'âne', ['une cloche', 'une pierre'], 'Cases 1 et 3 : quand le renard tire le pigeon, la bougie glisse sous la queue de l\'âne.'],
           ['Que fait l\'âne quand la bougie lui brûle la queue ?', 'une formidable ruade', ['il s\'enfuit', 'il se met à braire'], 'Case 4 : l\'âne lance une <strong>ruade</strong>, un grand coup de pattes arrière, qui envoie le renard en l\'air.'],
           ['Où tombe le renard ?', 'dans le baquet d\'eau des canards', ['sur le toit', 'dans la forêt'], 'Case 5 : il pique une tête dans le <strong>baquet</strong> des canards.'],
-          ['« Maître Aliboron » : qui désigne-t-on ainsi ?', 'l\'âne', ['le renard', 'le fermier'], 'C\'est un vieux surnom de l\'<strong>âne</strong>, que La Fontaine emploie déjà. Le renard, lui, est « Maître Renard ».'],
+          ['« Maître Aliboron » : qui est-ce qu\'on désigne ainsi ?', 'l\'âne', ['le renard', 'le fermier'], 'C\'est un vieux surnom de l\'<strong>âne</strong>, que La Fontaine emploie déjà. Le renard, lui, est « Maître Renard ».'],
           ['Le texte s\'adresse au lecteur (« vous »). Pourquoi ?', 'pour faire comme un mode d\'emploi, de façon comique', ['parce que c\'est une lettre', 'parce que le lecteur est un renard'], 'La planche imite un <strong>mode d\'emploi</strong> sérieux pour un piège farfelu : c\'est ce qui fait rire.'],
           ['Combien de cases compte la planche ?', 'six', ['quatre', 'dix'], 'Trois rangées de deux images : six <strong>cases</strong>, chacune avec sa <strong>légende</strong> dessous.'],
         ],
@@ -4085,8 +4085,8 @@ L'enfant est le conservateur par excellence. Avec lui se conserveront les grossi
         q: [
           ['De quelle fable parle Fabre ?', 'La Cigale et la Fourmi, de La Fontaine', ['Le Corbeau et le Renard', 'Le Loup et l\'Agneau'], 'Il cite la Cigale « fort dépourvue quand la bise est venue », chez la Fourmi.'],
           ['Où vit la cigale, d\'après Fabre ?', 'dans le Midi, la région de l\'olivier', ['partout en France', 'dans les montagnes'], 'Elle est « cantonnée dans la région de l\'olivier » : le sud de la France.'],
-          ['Quelle première erreur de la fable Fabre relève-t-il ?', 'il n\'y a plus de cigales en hiver', ['les cigales ne chantent pas', 'les fourmis n\'existent pas'], 'La Cigale ne peut pas avoir faim l\'hiver : « il n\'y a plus de Cigales en hiver ».'],
-          ['Pourquoi la cigale ne peut-elle pas manger de grains de blé ?', 'elle n\'a pas de mâchoires, mais un suçoir', ['elle n\'aime pas le blé', 'le blé est trop cher'], 'Son « délicat <strong>suçoir</strong> » lui sert à aspirer la sève des arbres.'],
+          ['Quelle première erreur de la fable est-ce que Fabre relève ?', 'il n\'y a plus de cigales en hiver', ['les cigales ne chantent pas', 'les fourmis n\'existent pas'], 'La Cigale ne peut pas avoir faim l\'hiver : « il n\'y a plus de Cigales en hiver ».'],
+          ['Pourquoi est-ce que la cigale ne peut pas manger de grains de blé ?', 'elle n\'a pas de mâchoires, mais un suçoir', ['elle n\'aime pas le blé', 'le blé est trop cher'], 'Son « délicat <strong>suçoir</strong> » lui sert à aspirer la sève des arbres.'],
           ['Que veut dire « l\'enfant est le conservateur par excellence » ?', 'ce qu\'un enfant apprend par cœur, il le garde toute sa vie', ['les enfants aiment les vieilles choses', 'les enfants gardent leurs jouets'], 'Les fables apprises enfant restent en mémoire, même quand elles disent des choses fausses.'],
           ['Que cherche à montrer ce texte ?', 'que la fable se trompe sur la vraie vie de la cigale', ['que La Fontaine est un mauvais poète', 'que les fourmis sont méchantes'], 'Fabre <strong>corrige</strong> les erreurs scientifiques de la fable.'],
           ['À quel genre de textes appartient ce texte ?', 'un documentaire scientifique', ['une fable', 'un conte'], 'Un savant, l\'entomologiste Fabre, <strong>explique</strong> la vraie vie d\'un insecte : c\'est un documentaire.'],
@@ -4103,10 +4103,10 @@ En tête est l'hirondelle, chauve-souris du plein jour, comme la chauve-souris e
         q: [
           ['Que chassent les hirondelles ?', 'des insectes volants', ['des souris', 'des poissons'], 'Moucherons, phalènes, teignes, cousins : des <strong>insectes</strong>, attrapés en vol.'],
           ['Comment est le bec de l\'hirondelle ?', 'court, mais très largement ouvert', ['long et pointu', 'crochu'], 'Un bec « court, mais très largement ouvert », où « la proie s\'engouffre toute seule ».'],
-          ['Pourquoi lui faut-il des ailes infatigables ?', 'pour poursuivre longtemps des insectes rapides', ['pour porter de lourdes proies', 'pour nager'], 'Il faut suivre « la fuite désespérée d\'un gibier lancé à toute vitesse ».'],
+          ['Pourquoi est-ce qu\'il lui faut des ailes infatigables ?', 'pour poursuivre longtemps des insectes rapides', ['pour porter de lourdes proies', 'pour nager'], 'Il faut suivre « la fuite désespérée d\'un gibier lancé à toute vitesse ».'],
           ['Que veut dire « l\'hirondelle, chauve-souris du plein jour » ?', 'elle chasse les insectes le jour, comme la chauve-souris la nuit', ['elle dort la tête en bas', 'elle a des ailes de peau'], 'Fabre <strong>compare</strong> les deux chasseuses d\'insectes : l\'une de jour, l\'autre de nuit.'],
-          ['« Les plaines de l\'air » : de quelle figure s\'agit-il ?', 'une métaphore', ['une comparaison avec « comme »', 'une onomatopée'], 'Le ciel devient une <strong>plaine</strong> où l\'on chasse : c\'est une métaphore.'],
-          ['Comment le texte est-il organisé ?', 'il décrit d\'abord ce qu\'il faut à un chasseur volant, puis présente l\'hirondelle', ['il raconte une histoire', 'il donne une liste de chiffres'], 'D\'abord les <strong>caractéristiques</strong> (bec, ailes), puis l\'<strong>exemple</strong> : l\'hirondelle.'],
+          ['« Les plaines de l\'air » : de quelle figure est-ce qu\'il s\'agit ?', 'une métaphore', ['une comparaison avec « comme »', 'une onomatopée'], 'Le ciel devient une <strong>plaine</strong> où l\'on chasse : c\'est une métaphore.'],
+          ['Comment est-ce que le texte est organisé ?', 'il décrit d\'abord ce qu\'il faut à un chasseur volant, puis présente l\'hirondelle', ['il raconte une histoire', 'il donne une liste de chiffres'], 'D\'abord les <strong>caractéristiques</strong> (bec, ailes), puis l\'<strong>exemple</strong> : l\'hirondelle.'],
           ['À quel genre de textes appartient ce texte ?', 'un documentaire', ['un poème', 'une lettre'], 'Il <strong>explique</strong> comment l\'hirondelle est faite pour chasser : c\'est un documentaire.'],
         ],
         bilan: `Ce texte est un ${T_('documentaire')} de ${T_('Jean-Henri Fabre')}. Il ${T_('explique')} ce qu'il faut à un oiseau pour chasser les insectes en vol : un bec court mais très large, et des ailes infatigables. L'hirondelle en est le meilleur exemple : c'est « la chauve-souris du plein jour », une ${T_('comparaison')}. « Les plaines de l'air » est une ${T_('métaphore')}.`,
@@ -4134,11 +4134,11 @@ Je parlai ainsi, et, dans son âme farouche, il me répondit :
         q: [
           ['Qui raconte cet épisode ?', 'Ulysse lui-même, qui dit « je »', ['le Cyclope', 'un compagnon d\'Ulysse'], '« Je m\'approchai du Kyklôps » : dans ce chant, Ulysse raconte ses aventures à la <strong>première personne</strong>.'],
           ['Qu\'est-ce que le Kyklôps ?', 'un Cyclope, un géant qui n\'a qu\'un œil', ['un dieu de la mer', 'un navire'], 'Leconte de Lisle garde l\'orthographe grecque : <strong>Kyklôps</strong>, le Cyclope Polyphème.'],
-          ['Pourquoi Ulysse et ses compagnons ne peuvent-ils pas sortir ?', 'une énorme pierre ferme l\'entrée de la caverne', ['ils sont attachés', 'la mer monte'], '« Il plaça l\'énorme pierre devant l\'entrée. »'],
-          ['Pourquoi Ulysse fait-il boire du vin au Cyclope ?', 'pour l\'enivrer et le rendre moins méfiant', ['pour lui faire plaisir', 'pour le soigner'], '« Dès que le vin eut troublé son esprit » : Ulysse prépare sa <strong>ruse</strong>.'],
-          ['Pourquoi Ulysse dit-il s\'appeler « Personne » ?', 'pour que les autres Cyclopes ne comprennent pas qui l\'attaque', ['pour être modeste', 'parce qu\'il a oublié son nom'], 'Plus tard, le Cyclope criera « Personne me tue ! », et ses voisins ne viendront pas l\'aider.'],
+          ['Pourquoi est-ce qu\'Ulysse et ses compagnons ne peuvent pas sortir ?', 'une énorme pierre ferme l\'entrée de la caverne', ['ils sont attachés', 'la mer monte'], '« Il plaça l\'énorme pierre devant l\'entrée. »'],
+          ['Pourquoi est-ce qu\'Ulysse fait boire du vin au Cyclope ?', 'pour l\'enivrer et le rendre moins méfiant', ['pour lui faire plaisir', 'pour le soigner'], '« Dès que le vin eut troublé son esprit » : Ulysse prépare sa <strong>ruse</strong>.'],
+          ['Pourquoi est-ce qu\'Ulysse dit s\'appeler « Personne » ?', 'pour que les autres Cyclopes ne comprennent pas qui l\'attaque', ['pour être modeste', 'parce qu\'il a oublié son nom'], 'Plus tard, le Cyclope criera « Personne me tue ! », et ses voisins ne viendront pas l\'aider.'],
           ['Quel est le « présent hospitalier » promis par le Cyclope ?', 'manger Ulysse en dernier', ['un trésor', 'un bateau'], 'C\'est un cadeau terrible et ironique : « Je mangerai Personne après tous ses compagnons ».'],
-          ['Quelle qualité d\'Ulysse ce passage met-il en valeur ?', 'la ruse', ['la force', 'la beauté'], 'Ulysse ne peut pas vaincre le géant par la force : il le vainc par la <strong>ruse</strong>.'],
+          ['Quelle qualité d\'Ulysse est-ce que ce passage met en valeur ?', 'la ruse', ['la force', 'la beauté'], 'Ulysse ne peut pas vaincre le géant par la force : il le vainc par la <strong>ruse</strong>.'],
           ['À quel genre de textes appartient ce texte ?', 'l\'épopée', ['le roman policier', 'la fable'], 'Un héros, un monstre, des exploits racontés en grand : c\'est une <strong>épopée</strong>.'],
         ],
         bilan: `Ce texte est un extrait de l'${T_('Odyssée')}, l'${T_('épopée')} d'${T_('Homère')}. ${T_('Ulysse')} raconte lui-même, à la ${T_('première personne')}, comment il a été enfermé avec ses compagnons dans la caverne du Cyclope, qui les dévore. Il l'enivre avec du vin et lui dit s'appeler « Personne » : c'est une ${T_('ruse')}. Le Cyclope promet, comme cadeau, de le manger en dernier. Le registre est ${T_('épique')}.`,
@@ -4153,12 +4153,12 @@ Enfin il entend un mouvement de roues. C'étaient des marchands qui revenaient d
 Son plan est bientôt fait : il rampe sans être aperçu jusqu'au milieu du chemin, il s'étend et se vautre, jambes écartées, dents rechignées, la langue pantelante, sans mouvement et sans haleine. La voiture avance ; un des marchands regarde, voit un corps immobile : « C'est un goupil, dit l'autre ; descendons, emparons-nous-en. » Ils le poussent du pied, le pincent et le tirent ; et comme ils le voient immobile, ils ne doutent pas qu'il ne soit mort. « Que peut valoir sa pelisse ? — Quatre livres, dit l'un. — Dites cinq, reprend l'autre. Jetons-le sur la charrette. »
 Ainsi dit, ainsi fait. Pendant qu'ils se promettent de découdre, en arrivant, la robe de Renart, celui-ci ne s'en inquiète guère ; il sait qu'entre faire et dire il y a souvent un long trajet.`,
         q: [
-          ['Pourquoi Renart sort-il de chez lui ?', 'c\'est l\'hiver et il n\'a plus de provisions', ['il veut se promener', 'il cherche un ami'], '« Il était souvent à bout de provisions » ; c\'est un jour de « profonde disette ».'],
+          ['Pourquoi est-ce que Renart sort de chez lui ?', 'c\'est l\'hiver et il n\'a plus de provisions', ['il veut se promener', 'il cherche un ami'], '« Il était souvent à bout de provisions » ; c\'est un jour de « profonde disette ».'],
           ['Comment s\'appelle le terrier de Renart ?', 'Maupertuis', ['Malebranche', 'Ysengrin'], '« Il sortit de <strong>Maupertuis</strong> », son château-terrier.'],
           ['Que transportent les marchands ?', 'des harengs, des anguilles et des lamproies', ['du blé', 'des poules'], 'Ils reviennent de la mer avec du <strong>poisson</strong>.'],
           ['Quelle ruse utilise Renart ?', 'il fait le mort au milieu du chemin', ['il se déguise en marchand', 'il achète le poisson'], 'Il s\'étend « sans mouvement et sans haleine » : il <strong>fait le mort</strong>.'],
           ['Qu\'est-ce qu\'un goupil ?', 'un renard, dans l\'ancien français', ['un loup', 'un chien'], 'Au Moyen Âge, le renard s\'appelait le <strong>goupil</strong>. Le nom « Renart » est devenu si célèbre qu\'il a remplacé le mot !'],
-          ['Pourquoi les marchands le prennent-ils ?', 'pour vendre sa fourrure', ['pour le soigner', 'pour l\'enterrer'], '« Que peut valoir sa pelisse ? » La <strong>pelisse</strong>, c\'est sa fourrure.'],
+          ['Pourquoi est-ce que les marchands le prennent ?', 'pour vendre sa fourrure', ['pour le soigner', 'pour l\'enterrer'], '« Que peut valoir sa pelisse ? » La <strong>pelisse</strong>, c\'est sa fourrure.'],
           ['« Entre faire et dire il y a souvent un long trajet » : que pense Renart ?', 'les marchands parlent, mais il ne les laissera pas faire', ['il va être tué', 'il a peur'], 'C\'est un <strong>proverbe</strong> : ce qu\'on annonce ne se réalise pas toujours.'],
           ['À quel genre de textes appartient ce texte ?', 'un récit du Moyen Âge, avec des animaux qui agissent comme des hommes', ['un documentaire sur les renards', 'une lettre'], 'Le <strong>Roman de Renart</strong> raconte, au Moyen Âge, les ruses d\'un renard rusé.'],
         ],
@@ -4191,9 +4191,9 @@ Ainsi dit, ainsi fait. Pendant qu'ils se promettent de découdre, en arrivant, l
         texte: `Je m'en vais vous mander la chose la plus étonnante, la plus surprenante, la plus merveilleuse, la plus miraculeuse, la plus triomphante, la plus étourdissante, la plus inouïe, la plus singulière, la plus extraordinaire, la plus incroyable, la plus imprévue, la plus grande, la plus petite, la plus rare, la plus commune, la plus éclatante, la plus secrète jusqu'à aujourd'hui, la plus brillante, la plus digne d'envie ; une chose que nous ne saurions croire à Paris, comment la pourrait-on croire à Lyon ? une chose qui fait crier miséricorde à tout le monde ; une chose enfin qui se fera dimanche, où ceux qui la verront croiront avoir la berlue. Je ne puis me résoudre à la dire, devinez-la, je vous le donne en trois ; jetez-vous votre langue aux chiens ? Hé bien ! il faut donc vous la dire : M. de Lauzun épouse dimanche au Louvre, devinez qui ? Je vous le donne en quatre, je vous le donne en dix, je vous le donne en cent.`,
         q: [
           ['Que veut dire « Je m\'en vais vous mander » ?', 'je vais vous annoncer par lettre', ['je vais vous commander', 'je vais vous demander'], 'Au dix-septième siècle, « <strong>mander</strong> », c\'est faire savoir, par lettre.'],
-          ['Que remarque-t-on dans la première phrase ?', 'une très longue énumération d\'adjectifs', ['une question', 'des rimes'], 'La plus étonnante, la plus surprenante, la plus merveilleuse… C\'est une <strong>énumération</strong>, et une <strong>hyperbole</strong>.'],
-          ['« La plus grande, la plus petite » : que remarque-t-on ?', 'des mots de sens contraires, pour s\'amuser', ['une erreur de l\'autrice', 'une rime'], 'Elle associe des <strong>contraires</strong> : c\'est un jeu, pour piquer la curiosité.'],
-          ['Pourquoi Madame de Sévigné retarde-t-elle la nouvelle ?', 'pour créer du suspense et amuser son correspondant', ['parce qu\'elle l\'a oubliée', 'parce que c\'est un secret d\'État'], '« Devinez-la, je vous le donne en trois » : elle fait <strong>attendre</strong>, comme dans un jeu.'],
+          ['Qu\'est-ce qu\'on remarque dans la première phrase ?', 'une très longue énumération d\'adjectifs', ['une question', 'des rimes'], 'La plus étonnante, la plus surprenante, la plus merveilleuse… C\'est une <strong>énumération</strong>, et une <strong>hyperbole</strong>.'],
+          ['« La plus grande, la plus petite » : qu\'est-ce qu\'on remarque ?', 'des mots de sens contraires, pour s\'amuser', ['une erreur de l\'autrice', 'une rime'], 'Elle associe des <strong>contraires</strong> : c\'est un jeu, pour piquer la curiosité.'],
+          ['Pourquoi est-ce que Madame de Sévigné retarde la nouvelle ?', 'pour créer du suspense et amuser son correspondant', ['parce qu\'elle l\'a oubliée', 'parce que c\'est un secret d\'État'], '« Devinez-la, je vous le donne en trois » : elle fait <strong>attendre</strong>, comme dans un jeu.'],
           ['Que veut dire « jetez-vous votre langue aux chiens ? »', 'renoncez-vous à deviner ?', ['avez-vous faim ?', 'êtes-vous fâché ?'], 'C\'est l\'ancienne forme de l\'expression « donner sa langue au chat ».'],
           ['Quelle est la nouvelle, enfin ?', 'Monsieur de Lauzun se marie dimanche au Louvre', ['le roi est mort', 'la guerre est déclarée'], '« M. de Lauzun épouse dimanche au Louvre »… et elle fait encore deviner avec qui !'],
           ['À quel genre de textes appartient ce texte ?', 'une lettre', ['une pièce de théâtre', 'un roman'], 'Madame de Sévigné est célèbre pour ses <strong>lettres</strong>, vivantes et pleines d\'esprit.'],
@@ -4210,11 +4210,11 @@ J'ai lu tes deux bonnes lettres, ma Didine, et elles m'ont donné bien de la joi
 Dans une quinzaine de jours, je vous reverrai, je vous embrasserai, nous en aurons pour longtemps à être ensemble et je serai bien heureux.
 Vois-tu, chère fille, on s'en va, parce qu'on a besoin de distraction, et l'on revient, parce qu'on a besoin de bonheur.`,
         q: [
-          ['D\'où Victor Hugo écrit-il ?', 'de Marseille', ['de Paris', 'des Alpes'], 'Le lieu est en tête de la lettre : <strong>Marseille</strong>.'],
+          ['D\'où est-ce que Victor Hugo écrit ?', 'de Marseille', ['de Paris', 'des Alpes'], 'Le lieu est en tête de la lettre : <strong>Marseille</strong>.'],
           ['Qu\'est-ce qui vaut mieux, pour lui, que les Alpes et la Méditerranée ?', 'sa maison et ses enfants sur ses genoux', ['un bon repas', 'ses livres'], '« Ma cheminée, mon vieux canapé bleu et vous tous sur mes genoux. »'],
-          ['« Le beau ciel, les belles montagnes, la belle mer, tout cela n\'est rien » : que veut-il dire ?', 'les paysages ne remplacent pas sa famille', ['il n\'aime pas voyager', 'il fait mauvais'], 'Il <strong>oppose</strong> les beautés du voyage et le bonheur simple de la famille.'],
-          ['Dans quel état est-il en lisant les lettres de sa fille ?', 'ému, les larmes aux yeux', ['en colère', 'indifférent'], '« Avec les larmes aux yeux » : il est <strong>ému</strong>.'],
-          ['Quand reverra-t-il sa famille ?', 'dans une quinzaine de jours', ['demain', 'dans un an'], '« Dans une quinzaine de jours, je vous reverrai. »'],
+          ['« Le beau ciel, les belles montagnes, la belle mer, tout cela n\'est rien » : qu\'est-ce qu\'il veut dire ?', 'les paysages ne remplacent pas sa famille', ['il n\'aime pas voyager', 'il fait mauvais'], 'Il <strong>oppose</strong> les beautés du voyage et le bonheur simple de la famille.'],
+          ['Dans quel état est-ce qu\'il est en lisant les lettres de sa fille ?', 'ému, les larmes aux yeux', ['en colère', 'indifférent'], '« Avec les larmes aux yeux » : il est <strong>ému</strong>.'],
+          ['Quand est-ce qu\'il reverra sa famille ?', 'dans une quinzaine de jours', ['demain', 'dans un an'], '« Dans une quinzaine de jours, je vous reverrai. »'],
           ['Que veut dire la dernière phrase ?', 'on voyage pour se distraire, mais le vrai bonheur est chez soi', ['il ne faut jamais voyager', 'il faut toujours partir'], '« On s\'en va… parce qu\'on a besoin de distraction, et l\'on revient, parce qu\'on a besoin de bonheur. » C\'est une <strong>maxime</strong>, une phrase qui résume une vérité.'],
           ['À quel genre de textes appartient ce texte ?', 'une lettre', ['un poème', 'un récit d\'aventure'], 'Un lieu, une date, un destinataire (« ma Didine ») : c\'est une <strong>lettre</strong>.'],
         ],
@@ -4233,10 +4233,10 @@ Vois-tu, chère fille, on s'en va, parce qu'on a besoin de distraction, et l'on 
           `Voyons alors le truc en action : le lapin sans défiance flaire la carotte et entre dans le panier. C'est le moment précis où le chien, sollicité à la fois par son instinct et une injonction pressante de son maître, intervient en se lançant sur l'intrus. Or le poids du chien fait monter le panier, et la longueur de la corde est calculée pour que, quand le chien touche terre, le panier soit à portée de la main de Monsieur Finfinet qui se hâte d'appréhender son contenu par les oreilles…. et voilà !… il n'y a plus qu'à préparer la gibelotte.`,
         ],
         q: [
-          ['Pourquoi Monsieur Finfinet installe-t-il son piège ?', 'il a du monde à dîner', ['il veut un animal de compagnie', 'il veut protéger son jardin'], '« A-t-il du monde à dîner, vite il installe son piège. »'],
+          ['Pourquoi est-ce que Monsieur Finfinet installe son piège ?', 'il a du monde à dîner', ['il veut un animal de compagnie', 'il veut protéger son jardin'], '« A-t-il du monde à dîner, vite il installe son piège. »'],
           ['Quels sont les éléments du piège ?', 'un panier, une carotte, une corde et un chien dressé', ['une cage et du fromage', 'un filet et un fusil'], 'Le texte les énumère : des éléments « des plus ordinaires ».'],
           ['Où se trouve le chien au début ?', 'en haut du rocher, attaché à la corde', ['dans le panier', 'à côté du lapin'], 'Sur les premières cases, le chien est couché en haut, au bout de la corde qui passe sur une branche.'],
-          ['Que se passe-t-il quand le chien saute sur le lapin ?', 'son poids fait monter le panier où le lapin est entré', ['le panier tombe dans la rivière', 'le lapin s\'enfuit'], 'C\'est le principe de la <strong>poulie</strong> : le chien descend, le panier monte.'],
+          ['Qu\'est-ce qui se passe quand le chien saute sur le lapin ?', 'son poids fait monter le panier où le lapin est entré', ['le panier tombe dans la rivière', 'le lapin s\'enfuit'], 'C\'est le principe de la <strong>poulie</strong> : le chien descend, le panier monte.'],
           ['Où attend Monsieur Finfinet ?', 'caché en haut du rocher, pour attraper le panier', ['dans sa cuisine', 'derrière un arbre en bas'], 'Dernière case : il apparaît en haut et prend le lapin « par les oreilles ».'],
           ['Qu\'est-ce qu\'une « gibelotte » ?', 'un plat de lapin cuit dans une sauce au vin', ['un piège', 'un panier'], 'La <strong>gibelotte</strong> est un ragoût de lapin : le dîner est prêt !'],
           ['Qu\'a de particulier cette planche ?', 'les cases sont muettes : le texte est en dessous, d\'un seul bloc', ['chaque case a une bulle', 'il n\'y a aucun texte'], 'Les six cases n\'ont ni bulle ni légende : on comprend l\'histoire par les <strong>images</strong>, le texte explique en dessous.'],
@@ -4258,7 +4258,7 @@ Il devait faire chaud car les Jeux se célébraient à la pleine lune qui suit l
           ['Où se trouve Olympie ?', 'en Grèce, dans le Péloponnèse', ['en Italie', 'en Égypte'], '« Dans la partie centrale du <strong>Péloponnèse</strong> », au sud de la Grèce.'],
           ['Combien de temps a duré l\'histoire d\'Olympie ?', 'mille cent soixante-dix ans', ['cent ans', 'dix siècles exactement'], 'De 776 avant J.-C. à 394 après J.-C. : 1170 ans.'],
           ['Tous les combien avaient lieu les Jeux ?', 'tous les quatre ans', ['tous les ans', 'tous les dix ans'], 'Comme aujourd\'hui : <strong>tous les quatre ans</strong>.'],
-          ['Que fallait-il pour pouvoir concourir ?', 'être libre, et n\'avoir commis ni crime ni impiété', ['être riche', 'être né à Olympie'], 'Les esclaves et les criminels n\'avaient pas le droit de concourir.'],
+          ['Qu\'est-ce qu\'il fallait pour pouvoir concourir ?', 'être libre, et n\'avoir commis ni crime ni impiété', ['être riche', 'être né à Olympie'], 'Les esclaves et les criminels n\'avaient pas le droit de concourir.'],
           ['Que proclamaient les « messagers de Zeus » ?', 'la trêve sainte', ['la victoire d\'un athlète', 'la guerre'], 'La <strong>trêve</strong> : on arrêtait les guerres pour que chacun puisse venir aux Jeux.'],
           ['Qui a écrit ce texte ?', 'Pierre de Coubertin, qui a recréé les Jeux olympiques modernes', ['un athlète grec', 'Homère'], 'Coubertin a fondé les Jeux olympiques modernes en 1894 : il connaît bien leur histoire.'],
           ['À quel genre de textes appartient ce texte ?', 'un documentaire historique', ['une épopée', 'un mythe'], 'Des lieux, des dates, des faits : le texte <strong>informe</strong> sur l\'histoire des Jeux.'],
@@ -4272,11 +4272,11 @@ Il devait faire chaud car les Jeux se célébraient à la pleine lune qui suit l
         texte: `Il est, à coup sûr, peu de plus belles pages architecturales que cette façade où, successivement et à la fois, les trois portails creusés en ogive, le cordon brodé et dentelé des vingt-huit niches royales, l'immense rosace centrale flanquée de ses deux fenêtres latérales, la haute et frêle galerie d'arcades à trèfle qui porte une lourde plate-forme sur ses fines colonnettes, enfin les deux noires et massives tours avec leurs auvents d'ardoise, parties harmonieuses d'un tout magnifique, superposées en cinq étages gigantesques, se développent à l'œil, en foule et sans trouble, avec leurs innombrables détails de statuaire, de sculpture et de ciselure ; vaste symphonie en pierre, pour ainsi dire ; œuvre colossale d'un homme et d'un peuple.`,
         q: [
           ['Que décrit Victor Hugo ?', 'la façade de la cathédrale Notre-Dame de Paris', ['un château fort', 'une maison'], 'Le titre du roman et le texte : « cette <strong>façade</strong> », avec ses tours et ses portails.'],
-          ['Combien de portails y a-t-il ?', 'trois', ['un', 'cinq'], '« Les <strong>trois portails</strong> creusés en ogive. »'],
+          ['Combien de portails est-ce qu\'il y a ?', 'trois', ['un', 'cinq'], '« Les <strong>trois portails</strong> creusés en ogive. »'],
           ['Qu\'est-ce qu\'une rosace ?', 'un grand vitrail rond, en forme de fleur', ['une tour', 'une porte'], 'L\'<strong>immense rosace</strong> est au centre de la façade.'],
           ['Combien d\'étages compte la façade, selon Hugo ?', 'cinq', ['deux', 'dix'], '« Superposées en cinq étages gigantesques. »'],
-          ['Dans quel ordre la description est-elle faite ?', 'de bas en haut : portails, galerie des rois, rosace, galerie, tours', ['de haut en bas', 'de gauche à droite'], 'L\'œil monte des portails jusqu\'aux tours : la description suit un <strong>ordre</strong>.'],
-          ['« Vaste symphonie en pierre » : de quelle figure s\'agit-il ?', 'une métaphore : la façade est comparée à une musique', ['une comparaison avec « comme »', 'une onomatopée'], 'Les parties s\'accordent comme les instruments d\'un orchestre : c\'est une <strong>métaphore</strong>.'],
+          ['Dans quel ordre est-ce que la description est faite ?', 'de bas en haut : portails, galerie des rois, rosace, galerie, tours', ['de haut en bas', 'de gauche à droite'], 'L\'œil monte des portails jusqu\'aux tours : la description suit un <strong>ordre</strong>.'],
+          ['« Vaste symphonie en pierre » : de quelle figure est-ce qu\'il s\'agit ?', 'une métaphore : la façade est comparée à une musique', ['une comparaison avec « comme »', 'une onomatopée'], 'Les parties s\'accordent comme les instruments d\'un orchestre : c\'est une <strong>métaphore</strong>.'],
           ['Que veut dire « œuvre colossale d\'un homme et d\'un peuple » ?', 'la cathédrale a été bâtie par un architecte et par tout un peuple d\'ouvriers', ['un seul homme l\'a construite', 'le peuple l\'a détruite'], 'Hugo rend hommage à tous ceux qui l\'ont <strong>bâtie</strong>.'],
           ['À quel genre de textes appartient ce texte ?', 'une description, dans un roman', ['un poème', 'une lettre'], 'Dans son <strong>roman</strong>, Hugo s\'arrête pour <strong>décrire</strong> la cathédrale, avec admiration.'],
         ],
@@ -4288,11 +4288,11 @@ Il devait faire chaud car les Jeux se célébraient à la pleine lune qui suit l
       { id: 'carcassonne', titre: 'La situation de Carcassonne', source: 'Eugène Viollet-le-Duc, <em>La Cité de Carcassonne</em>, 1853 (édition de 1890)', img: 'Ramparts of the historic fortified city of Carcassone 05.jpg', leg: 'Les remparts de la cité de Carcassonne',
         texte: `Le plateau sur lequel est assise la Cité de Carcassonne commande la vallée de l'Aude, qui coule au pied de ce plateau, et par conséquent la route naturelle de Narbonne à Toulouse. Il s'élève entre la Montagne-Noire, derniers contreforts des Cévennes, et les versants des Pyrénées, précisément au sommet de l'angle que forme la rivière de l'Aude en quittant ces versants abrupts, pour se détourner vers l'Est. Carcassonne se trouve ainsi à cheval sur la seule vallée qui conduise de la Méditerranée à l'Océan et à l'entrée des défilés qui pénètrent en Espagne.`,
         q: [
-          ['Sur quoi la Cité de Carcassonne est-elle bâtie ?', 'sur un plateau', ['au fond d\'une vallée', 'sur une île'], '« Le <strong>plateau</strong> sur lequel est assise la Cité. »'],
+          ['Sur quoi est-ce que la Cité de Carcassonne est bâtie ?', 'sur un plateau', ['au fond d\'une vallée', 'sur une île'], '« Le <strong>plateau</strong> sur lequel est assise la Cité. »'],
           ['Quelle rivière coule au pied de Carcassonne ?', 'l\'Aude', ['la Seine', 'le Rhône'], '« La vallée de l\'<strong>Aude</strong>, qui coule au pied de ce plateau. »'],
           ['Que veut dire « commande la vallée » ?', 'domine et contrôle la vallée', ['donne des ordres à la vallée', 'achète la vallée'], 'D\'en haut, on <strong>surveille</strong> le passage : c\'est un lieu stratégique.'],
           ['Entre quelles montagnes se trouve Carcassonne ?', 'la Montagne-Noire et les Pyrénées', ['les Alpes et le Jura', 'les Vosges et les Alpes'], 'Entre la Montagne-Noire, au nord, et les Pyrénées, au sud.'],
-          ['Pourquoi la position de Carcassonne est-elle importante ?', 'elle contrôle la seule vallée entre la Méditerranée et l\'Océan, et la route de l\'Espagne', ['il y fait beau', 'il y a de l\'or'], 'C\'est un <strong>passage obligé</strong> : qui tient Carcassonne contrôle la route.'],
+          ['Pourquoi est-ce que la position de Carcassonne est importante ?', 'elle contrôle la seule vallée entre la Méditerranée et l\'Océan, et la route de l\'Espagne', ['il y fait beau', 'il y a de l\'or'], 'C\'est un <strong>passage obligé</strong> : qui tient Carcassonne contrôle la route.'],
           ['Qui a écrit ce texte ?', 'Viollet-le-Duc, l\'architecte qui a restauré la Cité', ['un chevalier du Moyen Âge', 'un touriste'], 'Ce texte vient du rapport de 1853 qui a sauvé la Cité de la démolition.'],
           ['À quel genre de textes appartient ce texte ?', 'un documentaire, de géographie et d\'histoire', ['un récit de chevalerie', 'un poème'], 'Il <strong>explique</strong>, avec des noms de lieux précis, pourquoi Carcassonne a été bâtie là.'],
         ],
@@ -4341,9 +4341,9 @@ Les habitants de Paris sont d'une curiosité qui va jusqu'à l'extravagance. Lor
           ['Qui écrit cette lettre, et à qui ?', 'Rica, un Persan, à son ami Ibben', ['Montesquieu à un ami parisien', 'un Parisien à un Persan'], 'En tête : « <strong>Rica à Ibben</strong> ». Montesquieu invente des lettres écrites par des voyageurs persans.'],
           ['Que reproche Rica aux Parisiens ?', 'une curiosité excessive', ['leur méchanceté', 'leur pauvreté'], '« Une curiosité qui va jusqu\'à l\'<strong>extravagance</strong>. »'],
           ['Que montre l\'énumération « vieillards, hommes, femmes, enfants » ?', 'que tout le monde, sans exception, veut le voir', ['que Paris est peuplé', 'qu\'il aime les enfants'], 'L\'<strong>énumération</strong> grossit l\'effet : tout Paris est curieux.'],
-          ['Pourquoi la remarque « Il faut avouer qu\'il a l\'air bien persan » est-elle comique ?', 'ceux qui la font n\'ont jamais vu de Persan', ['Rica n\'est pas persan', 'elle est méchante'], 'Des gens « presque jamais sortis de leur chambre » jugent de l\'air persan : c\'est <strong>absurde</strong>.'],
+          ['Pourquoi est-ce que la remarque « Il faut avouer qu\'il a l\'air bien persan » est comique ?', 'ceux qui la font n\'ont jamais vu de Persan', ['Rica n\'est pas persan', 'elle est méchante'], 'Des gens « presque jamais sortis de leur chambre » jugent de l\'air persan : c\'est <strong>absurde</strong>.'],
           ['« Je me voyais multiplié dans toutes les boutiques » : que dénonce Montesquieu ?', 'l\'engouement des Parisiens pour la mode et l\'exotisme', ['la peinture', 'les marchands'], 'Le Persan devient une <strong>mode</strong> : on vend ses portraits partout.'],
-          ['Pourquoi Montesquieu fait-il parler un Persan ?', 'pour regarder la société française avec un œil étranger et la critiquer', ['parce qu\'il était persan', 'pour apprendre le persan'], 'C\'est le <strong>regard étranger</strong> : ce qui nous semble normal devient étrange, et critiquable.'],
+          ['Pourquoi est-ce que Montesquieu fait parler un Persan ?', 'pour regarder la société française avec un œil étranger et la critiquer', ['parce qu\'il était persan', 'pour apprendre le persan'], 'C\'est le <strong>regard étranger</strong> : ce qui nous semble normal devient étrange, et critiquable.'],
           ['Quel est le registre de cette lettre ?', 'satirique : elle se moque pour critiquer', ['tragique', 'lyrique'], 'Montesquieu se moque des Parisiens pour dénoncer leurs travers : c\'est la <strong>satire</strong>.'],
           ['À quel genre de textes appartient ce texte ?', 'une lettre, dans un roman épistolaire', ['un journal intime', 'une pièce de théâtre'], 'Les Lettres persanes sont un <strong>roman épistolaire</strong> : un roman fait de lettres.'],
         ],
@@ -4362,10 +4362,10 @@ J'attends.
 Veuillez agréer, monsieur le Président, l'assurance de mon profond respect.
 ÉMILE ZOLA`,
         q: [
-          ['À qui Zola adresse-t-il cette lettre ?', 'au président de la République', ['à Dreyfus', 'à un ami'], 'La formule finale le dit : « Veuillez agréer, <strong>monsieur le Président</strong> ».'],
-          ['Où cette lettre a-t-elle été publiée ?', 'dans un journal, L\'Aurore', ['dans un livre', 'elle n\'a jamais été publiée'], 'C\'est une <strong>lettre ouverte</strong> : publiée dans un journal, elle s\'adresse aussi à tous les lecteurs.'],
+          ['À qui est-ce que Zola adresse cette lettre ?', 'au président de la République', ['à Dreyfus', 'à un ami'], 'La formule finale le dit : « Veuillez agréer, <strong>monsieur le Président</strong> ».'],
+          ['Où est-ce que cette lettre a été publiée ?', 'dans un journal, L\'Aurore', ['dans un livre', 'elle n\'a jamais été publiée'], 'C\'est une <strong>lettre ouverte</strong> : publiée dans un journal, elle s\'adresse aussi à tous les lecteurs.'],
           ['Quelle figure de style donne sa force au texte ?', 'l\'anaphore « J\'accuse… »', ['la comparaison', 'la rime'], 'La répétition de « J\'accuse » en tête de phrase est une <strong>anaphore</strong> : elle martèle les accusations.'],
-          ['De quoi Zola accuse-t-il les militaires ?', 'd\'avoir fait condamner un innocent et de le cacher', ['d\'avoir perdu une guerre', 'd\'avoir volé de l\'argent'], 'C\'est l\'affaire Dreyfus : un capitaine innocent condamné. Zola parle d\'« erreur judiciaire ».'],
+          ['De quoi est-ce que Zola accuse les militaires ?', 'd\'avoir fait condamner un innocent et de le cacher', ['d\'avoir perdu une guerre', 'd\'avoir volé de l\'argent'], 'C\'est l\'affaire Dreyfus : un capitaine innocent condamné. Zola parle d\'« erreur judiciaire ».'],
           ['Que risque Zola en écrivant cette lettre ?', 'un procès pour diffamation', ['rien du tout', 'de perdre son métier de journaliste'], 'Il cite lui-même la loi sur la presse : il s\'expose « volontairement » à un <strong>procès</strong>.'],
           ['« Je n\'ai qu\'une passion, celle de la lumière » : que veut dire Zola ?', 'il veut que la vérité soit connue de tous', ['il aime le soleil', 'il veut de l\'électricité'], 'La <strong>lumière</strong> est une métaphore de la vérité et de la justice.'],
           ['Quel est le registre de ce texte ?', 'polémique : il attaque avec force pour défendre la justice', ['comique', 'lyrique'], 'Zola attaque nommément des coupables : c\'est le registre <strong>polémique</strong>, celui du combat.'],
@@ -4390,8 +4390,8 @@ Veuillez agréer, monsieur le Président, l'assurance de mon profond respect.
           ['Que fait Monsieur Jabot dans la première case ?', 'il glisse en dansant', ['il chante', 'il se marie'], 'La légende le dit : « Mr Jabot <strong>glisse</strong> au plus beau moment ».'],
           ['Qu\'est-ce que la « galope » ?', 'une danse rapide, au bal', ['une course de chevaux', 'un plat'], 'Le galop, ou « galope », est une <strong>danse</strong> très vive du dix-neuvième siècle.'],
           ['Que montre la deuxième case ?', 'tous les danseurs tombent les uns sur les autres', ['Monsieur Jabot se relève seul', 'le bal s\'arrête calmement'], 'La chute de Jabot provoque une <strong>réaction en chaîne</strong> : c\'est le « dérangement ».'],
-          ['Pourquoi « du dérangement » est-il drôle ?', 'c\'est un mot faible pour décrire une énorme chute collective', ['c\'est un mot vulgaire', 'c\'est une faute'], 'C\'est une <strong>litote</strong> : on dit moins pour faire entendre plus. Le contraste entre le texte et l\'image fait rire.'],
-          ['Comment le texte et l\'image travaillent-ils ensemble ?', 'le texte est bref, l\'image montre ce qu\'il ne dit pas', ['le texte répète exactement l\'image', 'il n\'y a pas de texte'], 'Dans la bande dessinée, le <strong>texte</strong> et l\'<strong>image</strong> se complètent.'],
+          ['Pourquoi est-ce que « du dérangement » est drôle ?', 'c\'est un mot faible pour décrire une énorme chute collective', ['c\'est un mot vulgaire', 'c\'est une faute'], 'C\'est une <strong>litote</strong> : on dit moins pour faire entendre plus. Le contraste entre le texte et l\'image fait rire.'],
+          ['Comment est-ce que le texte et l\'image travaillent ensemble ?', 'le texte est bref, l\'image montre ce qu\'il ne dit pas', ['le texte répète exactement l\'image', 'il n\'y a pas de texte'], 'Dans la bande dessinée, le <strong>texte</strong> et l\'<strong>image</strong> se complètent.'],
           ['Que se moque Töpffer, à travers Monsieur Jabot ?', 'd\'un homme vaniteux qui veut briller dans le beau monde', ['des enfants', 'des chevaux'], 'Monsieur Jabot veut se faire remarquer dans les salons : c\'est une <strong>satire</strong> du bourgeois prétentieux.'],
           ['À quel genre de textes appartient ce texte ?', 'une histoire en images, l\'ancêtre de la bande dessinée', ['un poème', 'une lettre'], 'Des <strong>cases</strong> qui se suivent, avec une <strong>légende</strong> : c\'est l\'histoire en images, inventée par Töpffer.'],
         ],
@@ -4409,11 +4409,11 @@ Veuillez agréer, monsieur le Président, l'assurance de mon profond respect.
         texte: `En matière de peinture et de statuaire, le Credo actuel des gens du monde est celui-ci : « Je crois à la nature et je ne crois qu'à la nature. Je crois que l'art est et ne peut être que la reproduction exacte de la nature. Ainsi l'industrie qui nous donnerait un résultat identique à la nature serait l'art absolu. » Un Dieu vengeur a exaucé les vœux de cette multitude. Daguerre fut son Messie. Et alors elle se dit : « Puisque la photographie nous donne toutes les garanties désirables d'exactitude (ils croient cela, les insensés !), l'art, c'est la photographie. » À partir de ce moment, la société immonde se rua, comme un seul Narcisse, pour contempler sa triviale image sur le métal.
 Il faut donc que la photographie rentre dans son véritable devoir, qui est d'être la servante des sciences et des arts, mais la très humble servante, comme l'imprimerie et la sténographie, qui n'ont ni créé ni suppléé la littérature.`,
         q: [
-          ['Quelle idée Baudelaire attaque-t-il ?', 'que l\'art doit être la copie exacte de la nature', ['que la peinture est inutile', 'que la nature est laide'], 'Il résume le « Credo » du public : l\'art serait « la reproduction exacte de la nature ».'],
-          ['Pourquoi, selon ce public, la photographie serait-elle l\'art absolu ?', 'parce qu\'elle reproduit la nature exactement', ['parce qu\'elle coûte cher', 'parce qu\'elle est en couleur'], 'Si l\'art est une copie exacte, la machine qui copie le mieux devient l\'art.'],
+          ['Quelle idée est-ce que Baudelaire attaque ?', 'que l\'art doit être la copie exacte de la nature', ['que la peinture est inutile', 'que la nature est laide'], 'Il résume le « Credo » du public : l\'art serait « la reproduction exacte de la nature ».'],
+          ['Pourquoi est-ce que, selon ce public, la photographie serait l\'art absolu ?', 'parce qu\'elle reproduit la nature exactement', ['parce qu\'elle coûte cher', 'parce qu\'elle est en couleur'], 'Si l\'art est une copie exacte, la machine qui copie le mieux devient l\'art.'],
           ['« Daguerre fut son Messie » : quel est le ton de cette phrase ?', 'ironique : Baudelaire se moque de cette adoration', ['admiratif', 'neutre'], 'Il emploie des mots religieux (Credo, Dieu, Messie) pour se <strong>moquer</strong> de ce culte.'],
           ['« Comme un seul Narcisse » : que reproche Baudelaire au public ?', 'de s\'admirer lui-même, par vanité', ['d\'aimer les fleurs', 'd\'être triste'], 'Narcisse, dans le mythe, tombe amoureux de son reflet : le public se rue pour voir son propre portrait.'],
-          ['Quel rôle Baudelaire accorde-t-il à la photographie ?', 'être la servante des sciences et des arts', ['remplacer la peinture', 'disparaître'], 'Elle doit rester « la très humble <strong>servante</strong> », comme l\'imprimerie.'],
+          ['Quel rôle est-ce que Baudelaire accorde à la photographie ?', 'être la servante des sciences et des arts', ['remplacer la peinture', 'disparaître'], 'Elle doit rester « la très humble <strong>servante</strong> », comme l\'imprimerie.'],
           ['Quel est le registre de ce texte ?', 'polémique et satirique', ['lyrique', 'merveilleux'], 'Il attaque avec violence (« les insensés », « la société immonde ») : c\'est <strong>polémique</strong>.'],
           ['À quel genre de textes appartient ce texte ?', 'un texte argumentatif, une critique d\'art', ['un poème', 'un récit'], 'Baudelaire défend une <strong>thèse</strong> sur l\'art : c\'est un texte argumentatif.'],
         ],
@@ -6554,7 +6554,7 @@ const SAVANTS = [
       { q: 'Qu\'a écrit Jean de La Fontaine ?', r: 'des fables', f: ['des romans policiers', 'des dictionnaires'], e: 'Il a écrit environ deux cent quarante <strong>fables</strong> en vers.' },
       { q: 'Dans les fables de La Fontaine, qui parle comme des hommes ?', r: 'les animaux', f: ['les arbres seulement', 'les rois seulement'], e: 'Le renard, le loup, la cigale, la fourmi… Chacun ressemble à un genre de personne.' },
       { q: 'Comment s\'appelle la leçon à la fin d\'une fable ?', r: 'la morale', f: ['le refrain', 'le titre'], e: 'La fable instruit en amusant : la <strong>morale</strong> donne la leçon.' },
-      { q: 'À quel auteur grec La Fontaine a-t-il emprunté de vieilles histoires ?', r: 'Ésope', f: ['Homère', 'Molière'], e: 'Ésope racontait déjà des fables d\'animaux, en prose, il y a plus de deux mille cinq cents ans.' },
+      { q: 'À quel auteur grec est-ce que La Fontaine a emprunté de vieilles histoires ?', r: 'Ésope', f: ['Homère', 'Molière'], e: 'Ésope racontait déjà des fables d\'animaux, en prose, il y a plus de deux mille cinq cents ans.' },
       { q: 'Où est né Jean de La Fontaine ?', r: 'à Château-Thierry', f: ['à Marseille', 'à Rome'], e: 'Sa maison natale, au bord de la Marne, est devenue un musée.' },
     ],
     cours: [2],
@@ -6566,9 +6566,9 @@ const SAVANTS = [
     portrait: { src: cm('Portrait de Charles Perrault par Charles Le Brun.jpg'), leg: 'Charles Perrault, portrait attribué à Charles Le Brun' },
     texte: `Je m'appelle Charles Perrault. Je suis né à Paris en 1628, dans une famille de sept enfants. J'ai fait de longues études, et je suis devenu avocat. [image: ${cm('Claude Lefebvre - Portrait of Jean-Baptiste Colbert - WGA12628.jpg')} | Jean-Baptiste Colbert, ministre de Louis XIV, peint par Claude Lefebvre | 8] Ensuite, j'ai travaillé pour Colbert, le ministre du roi Louis XIV. Je l'ai aidé à choisir les artistes qui ont décoré les palais du roi, et j'ai suivi la construction de Versailles. Je suis aussi entré à l'Académie française. [image: ${cm('Perrault (1697) - Frontispice - Clouzier.png')} | Une vieille femme raconte des contes, image du livre de mil six cent quatre-vingt-dix-sept | 8] À la fin de ma vie, j'ai eu une idée nouvelle : écrire les contes que les nourrices racontaient aux enfants au coin du feu. En 1697, j'ai publié un petit livre, les *Histoires ou contes du temps passé*. [image: ${cm('GustaveDore She was astonished to see how her grandmother looked.1.jpg')} | *Le Petit Chaperon rouge*, illustré par Gustave Doré | 8] Dans ce livre, on trouve *Le Petit Chaperon rouge*. Dans ma version, le loup mange la petite fille, et une morale avertit les enfants de se méfier des inconnus trop aimables. [image: ${cm('Gustave Dore le chat botte.jpg')} | *Le Chat botté*, illustré par Gustave Doré | 8] On y trouve aussi *Le Chat botté*, un chat malin qui rend son maître riche. [image: ${cm('Gustave dore cendrillon4.jpg')} | *Cendrillon*, illustrée par Gustave Doré | 8] Et puis *Cendrillon*, *La Belle au bois dormant*, *Barbe bleue*, *Le Petit Poucet*. Ce sont des contes merveilleux : les fées et la magie y paraissent naturelles. Je suis mort à Paris en 1703. Mes contes ont fait le tour du monde. [retour | 5]`,
     questions: [
-      { q: 'Quel genre de textes Charles Perrault a-t-il rendu célèbre ?', r: 'des contes', f: ['des fables', 'des pièces de théâtre'], e: 'En 1697, il a publié les *Histoires ou contes du temps passé*.' },
+      { q: 'Quel genre de textes est-ce que Charles Perrault a rendu célèbre ?', r: 'des contes', f: ['des fables', 'des pièces de théâtre'], e: 'En 1697, il a publié les *Histoires ou contes du temps passé*.' },
       { q: 'Lequel de ces contes est de Charles Perrault ?', r: '*Le Petit Chaperon rouge*', f: ['*Le Corbeau et le Renard*', '*L\'Avare*'], e: 'Il a aussi écrit *Cendrillon*, *Le Chat botté*, *Le Petit Poucet*.' },
-      { q: 'Pour quel roi Charles Perrault a-t-il travaillé, auprès du ministre Colbert ?', r: 'Louis XIV', f: ['François Ier', 'Napoléon'], e: 'Il a suivi les grands travaux du roi, et la construction de Versailles.' },
+      { q: 'Pour quel roi est-ce que Charles Perrault a travaillé, auprès du ministre Colbert ?', r: 'Louis XIV', f: ['François Ier', 'Napoléon'], e: 'Il a suivi les grands travaux du roi, et la construction de Versailles.' },
       { q: 'D\'où viennent les histoires des contes de Perrault ?', r: 'des contes racontés aux enfants au coin du feu', f: ['des journaux', 'des livres de science'], e: 'Perrault a mis par écrit des histoires que l\'on se racontait de vive voix.' },
       { q: 'Dans les contes de Perrault, à quel registre appartiennent la magie et les fées ?', r: 'merveilleux', f: ['comique', 'policier'], e: 'Le merveilleux : personne ne s\'étonne de la magie dans l\'histoire.' },
     ],
@@ -6582,9 +6582,9 @@ const SAVANTS = [
     texte: `Mon vrai nom est Jean-Baptiste Poquelin. Je suis né à Paris en 1622. Mon père était tapissier du roi, et il voulait que je prenne sa suite. Mais moi, j'aimais le théâtre. [image: ${cm('Plaque Illustre-Théâtre, 12 rue Mazarine, Paris 6.jpg')} | La plaque de l'Illustre Théâtre, rue Mazarine, à Paris | 8] À vingt et un ans, avec la comédienne Madeleine Béjart et quelques amis, j'ai fondé une troupe : l'Illustre Théâtre. C'est à ce moment que j'ai choisi le nom de Molière. La troupe n'a pas eu de succès, et j'ai même été emprisonné pour dettes. [image: ${cm('Louis XIV et Molière déjeunant à Versailles.jpg')} | Louis XIV et Molière déjeunant à Versailles, tableau de Jean-Léon Gérôme | 8] Alors nous sommes partis sur les routes, et pendant treize ans nous avons joué dans les villes de province. Revenu à Paris, j'ai plu au jeune roi Louis XIV, qui m'a protégé et m'a confié des fêtes à Versailles. J'étais à la fois comédien, chef de troupe et auteur. [image: ${cm('Oeuvres de Molière -Le malade imaginaire - Bret - Isidore Stanislas Helman.jpg')} | Une scène du *Malade imaginaire*, gravure du XVIIIe siècle | 8] J'ai écrit plus de trente comédies. Dans *L'Avare*, je me moque d'un vieil homme qui aime son argent plus que tout ; dans *Le Bourgeois gentilhomme*, d'un riche marchand qui veut jouer au noble. J'ai voulu corriger les défauts des hommes en les faisant rire. Le 17 février 1673, j'ai joué le rôle principal du *Malade imaginaire*. Pendant la représentation, j'ai été pris d'un malaise, et je suis mort quelques heures plus tard. Aujourd'hui, on appelle le français « la langue de Molière ». [retour | 5]`,
     questions: [
       { q: 'Quel était le vrai nom de Molière ?', r: 'Jean-Baptiste Poquelin', f: ['Jean de La Fontaine', 'Pierre Corneille'], e: 'Il a pris le nom de Molière quand il a fondé sa troupe.' },
-      { q: 'Quel genre de pièces Molière a-t-il surtout écrit ?', r: 'des comédies', f: ['des tragédies', 'des épopées'], e: '*L\'Avare*, *Le Bourgeois gentilhomme*, *Le Malade imaginaire* sont des comédies.' },
+      { q: 'Quel genre de pièces est-ce que Molière a surtout écrit ?', r: 'des comédies', f: ['des tragédies', 'des épopées'], e: '*L\'Avare*, *Le Bourgeois gentilhomme*, *Le Malade imaginaire* sont des comédies.' },
       { q: 'Quel roi a protégé Molière ?', r: 'Louis XIV', f: ['Henri IV', 'Louis XVI'], e: 'Le jeune Louis XIV lui a confié des fêtes à Versailles.' },
-      { q: 'Dans *L\'Avare*, de quoi Molière se moque-t-il ?', r: 'd\'un homme qui aime son argent plus que tout', f: ['d\'un médecin', 'd\'un roi cruel'], e: 'Harpagon, l\'avare, cache sa cassette d\'or dans son jardin.' },
+      { q: 'Dans *L\'Avare*, de quoi est-ce que Molière se moque ?', r: 'd\'un homme qui aime son argent plus que tout', f: ['d\'un médecin', 'd\'un roi cruel'], e: 'Harpagon, l\'avare, cache sa cassette d\'or dans son jardin.' },
       { q: 'Que voulait faire Molière avec ses comédies ?', r: 'corriger les défauts des hommes en les faisant rire', f: ['faire peur', 'raconter des exploits'], e: 'Rire des défauts, c\'est apprendre à les reconnaître.' },
     ],
     cours: [1],
@@ -6596,10 +6596,10 @@ const SAVANTS = [
     portrait: { src: cm('Cliché Bertall - Victor Hugo - Google Art Project.jpg'), leg: 'Victor Hugo, photographie de Bertall' },
     texte: `Je m'appelle Victor Hugo. Je suis né à Besançon en 1802. Mon père était général dans les armées de Napoléon. [image: ${cm('Achille Devéria, Victor Hugo, 1829, NGA 208390.jpg')} | Victor Hugo à vingt-sept ans, par Achille Devéria | 8] Très jeune, j'ai voulu devenir écrivain. À vingt ans, j'ai publié mes premiers poèmes, et je suis devenu le chef des écrivains romantiques, qui voulaient libérer la littérature des vieilles règles. [image: ${cm('Notre-Dame de Paris, Livre II, chapitre IV Esmeralda, Phœbus et Quasimodo, 2017.0.4026.jpg')} | Esmeralda et Quasimodo, une illustration de *Notre-Dame de Paris* | 8] En 1831, j'ai publié *Notre-Dame de Paris*, l'histoire de Quasimodo, le sonneur de cloches au grand cœur, et de la belle Esmeralda. Ce roman a aidé à sauver la cathédrale, qu'on laissait tomber en ruine. [image: ${cm('Léopoldine Hugo à 13 ans 1837.jpg')} | Léopoldine, la fille aînée de Victor Hugo, à treize ans | 8] En 1843, ma fille Léopoldine s'est noyée dans la Seine, à Villequier. Ce malheur m'a brisé. Des années plus tard, j'ai écrit pour elle *Demain, dès l'aube*, un poème lyrique de mon recueil *Les Contemplations*. [image: ${cm('Victor Hugo à Hauteville House - Guernesey.jpg')} | Hauteville House, ma maison d'exil à Guernesey | 8] Je me suis aussi engagé en politique. Je me suis opposé à Napoléon III, qui avait pris le pouvoir par la force, et j'ai dû quitter la France. J'ai vécu en exil pendant près de vingt ans, sur l'île de Guernesey. [image: ${cm('Les Misérables Jean Valjean et Cosette, 2337.jpg')} | Jean Valjean et Cosette, personnages des *Misérables* | 8] C'est là que j'ai achevé *Les Misérables*, le roman de Jean Valjean, un ancien forçat, et de la petite Cosette. J'y ai dénoncé la misère et l'injustice. [image: ${cm('Funérailles de Victor Hugo, Arc de Triomphe, PH9612.jpg')} | Le cercueil de Victor Hugo sous l'Arc de triomphe, en juin dix-huit cent quatre-vingt-cinq | 8] Je suis mort à Paris en 1885. Plus d'un million de personnes ont suivi mon cercueil jusqu'au Panthéon. [retour | 5]`,
     questions: [
-      { q: 'Lequel de ces romans Victor Hugo a-t-il écrit ?', r: '*Les Misérables*', f: ['*Germinal*', '*Le Horla*'], e: 'Il a aussi écrit *Notre-Dame de Paris*. *Germinal* est de Zola, *Le Horla* de Maupassant.' },
-      { q: 'Pour qui Victor Hugo a-t-il écrit *Demain, dès l\'aube* ?', r: 'pour sa fille Léopoldine, morte noyée', f: ['pour le roi', 'pour un ami marin'], e: 'C\'est un poème <strong>lyrique</strong> : il exprime le chagrin d\'un père.' },
-      { q: 'Pourquoi Victor Hugo a-t-il vécu en exil ?', r: 'parce qu\'il s\'opposait à Napoléon III', f: ['parce qu\'il était ruiné', 'pour soigner sa santé'], e: 'Il a vécu près de vingt ans à Guernesey, une île anglo-normande.' },
-      { q: 'À quel mouvement littéraire Victor Hugo appartient-il ?', r: 'le romantisme', f: ['le naturalisme', 'le classicisme'], e: 'Les romantiques voulaient libérer la littérature des vieilles règles et exprimer les sentiments.' },
+      { q: 'Lequel de ces romans est-ce que Victor Hugo a écrit ?', r: '*Les Misérables*', f: ['*Germinal*', '*Le Horla*'], e: 'Il a aussi écrit *Notre-Dame de Paris*. *Germinal* est de Zola, *Le Horla* de Maupassant.' },
+      { q: 'Pour qui est-ce que Victor Hugo a écrit *Demain, dès l\'aube* ?', r: 'pour sa fille Léopoldine, morte noyée', f: ['pour le roi', 'pour un ami marin'], e: 'C\'est un poème <strong>lyrique</strong> : il exprime le chagrin d\'un père.' },
+      { q: 'Pourquoi est-ce que Victor Hugo a vécu en exil ?', r: 'parce qu\'il s\'opposait à Napoléon III', f: ['parce qu\'il était ruiné', 'pour soigner sa santé'], e: 'Il a vécu près de vingt ans à Guernesey, une île anglo-normande.' },
+      { q: 'À quel mouvement littéraire est-ce que Victor Hugo appartient ?', r: 'le romantisme', f: ['le naturalisme', 'le classicisme'], e: 'Les romantiques voulaient libérer la littérature des vieilles règles et exprimer les sentiments.' },
       { q: 'Dans le roman de Victor Hugo, qui est Quasimodo ?', r: 'le sonneur de cloches de Notre-Dame de Paris', f: ['un forçat évadé', 'un roi de France'], e: 'Le forçat, c\'est Jean Valjean, dans *Les Misérables*.' },
     ],
     cours: [3],
@@ -6614,9 +6614,9 @@ const SAVANTS = [
     questions: [
       { q: 'Quel livre de Colette raconte son enfance ?', r: '*La Maison de Claudine*', f: ['*Le Chat botté*', 'Les *Fables*'], e: 'Dans *La Maison de Claudine*, Colette raconte la maison, le jardin et sa mère, Sido.' },
       { q: 'Dans les *Dialogues de bêtes* de Colette, qui parle ?', r: 'un chat et un chien', f: ['un corbeau et un renard', 'une cigale et une fourmi'], e: 'Kiki-la-Doucette, le chat, et Toby-Chien, le chien, parlent comme des personnes.' },
-      { q: 'Comment Colette appelait-elle sa mère ?', r: 'Sido', f: ['Claudine', 'Kiki'], e: 'Sido lui a appris à regarder la nature et les bêtes.' },
-      { q: 'Dans quelle région Colette est-elle née ?', r: 'en Bourgogne', f: ['en Provence', 'en Bretagne'], e: 'Elle est née à Saint-Sauveur-en-Puisaye, un village de Bourgogne.' },
-      { q: 'Quelle « première » Colette a-t-elle réalisée ?', r: 'la première femme à présider l\'Académie Goncourt', f: ['la première femme pilote', 'la première femme médecin'], e: 'L\'Académie Goncourt décerne chaque année un grand prix littéraire.' },
+      { q: 'Comment est-ce que Colette appelait sa mère ?', r: 'Sido', f: ['Claudine', 'Kiki'], e: 'Sido lui a appris à regarder la nature et les bêtes.' },
+      { q: 'Dans quelle région est-ce que Colette est née ?', r: 'en Bourgogne', f: ['en Provence', 'en Bretagne'], e: 'Elle est née à Saint-Sauveur-en-Puisaye, un village de Bourgogne.' },
+      { q: 'Quelle « première » est-ce que Colette a réalisée ?', r: 'la première femme à présider l\'Académie Goncourt', f: ['la première femme pilote', 'la première femme médecin'], e: 'L\'Académie Goncourt décerne chaque année un grand prix littéraire.' },
     ],
     cours: [1],
   },
@@ -6627,11 +6627,11 @@ const SAVANTS = [
     portrait: { src: cm('Jean Henri Fabre Nadar.jpg'), leg: 'Jean-Henri Fabre, photographié par Nadar' },
     texte: `Je m'appelle Jean-Henri Fabre. Je suis né en 1823 à Saint-Léons, un village de l'Aveyron. Mes parents étaient de pauvres paysans. Tout petit, je passais des heures à regarder les insectes dans les prés. [image: ${cm('Jean Henri Fabre Nadar.jpg')} | Jean-Henri Fabre, photographié par Nadar | 8] J'ai beaucoup travaillé à l'école, et je suis devenu instituteur, puis professeur. J'ai appris presque tout seul les mathématiques et les sciences naturelles. [image: ${cm('Harmas de Jean-Henri Fabre à Sérignan.jpg')} | L'Harmas, ma maison et mon jardin à Sérignan, en Provence | 8] J'ai aussi écrit des livres de sciences pour les enfants. Dans *Les Auxiliaires*, l'oncle Paul explique à ses neveux quels animaux aident le jardinier : le hérisson, la taupe, la chauve-souris, l'hirondelle. [image: ${cm("J. H Fabre dans l'Harmas de Sérignan-du-Comtat.jpg")} | Jean-Henri Fabre dans son jardin de l'Harmas | 8] En 1879, je me suis installé à Sérignan, dans une maison avec un grand jardin plein d'insectes, que j'ai appelé l'Harmas. Pendant trente ans, j'y ai observé les abeilles, les scarabées, les cigales. J'ai raconté tout ce que j'ai vu dans mes *Souvenirs entomologiques*. Je suis mort à Sérignan en 1915. On m'a surnommé « l'Homère des insectes ». [retour | 5]`,
     questions: [
-      { q: 'Quels animaux Jean-Henri Fabre a-t-il observés toute sa vie ?', r: 'les insectes', f: ['les poissons', 'les lions'], e: 'Abeilles, scarabées, cigales : il a raconté ses observations dans les *Souvenirs entomologiques*.' },
+      { q: 'Quels animaux est-ce que Jean-Henri Fabre a observés toute sa vie ?', r: 'les insectes', f: ['les poissons', 'les lions'], e: 'Abeilles, scarabées, cigales : il a raconté ses observations dans les *Souvenirs entomologiques*.' },
       { q: 'Quel était le métier de Jean-Henri Fabre ?', r: 'instituteur, puis professeur', f: ['médecin', 'marin'], e: 'Fils de paysans pauvres, il a appris presque seul les sciences.' },
       { q: 'Comment s\'appelle la maison de Fabre, avec son jardin plein d\'insectes ?', r: 'l\'Harmas', f: ['le Moulin', 'le Louvre'], e: 'Il s\'y est installé en 1879, à Sérignan, en Provence.' },
       { q: 'Dans *Les Auxiliaires* de Fabre, qui explique les animaux aux enfants ?', r: 'l\'oncle Paul', f: ['le Chat botté', 'monsieur Seguin'], e: 'L\'oncle Paul montre aux enfants les animaux utiles au jardinier.' },
-      { q: 'Quel surnom a-t-on donné à Fabre ?', r: 'l\'Homère des insectes', f: ['le roi des fables', 'le père des contes'], e: 'Il a raconté la vie des insectes comme un grand poète raconte des aventures.' },
+      { q: 'Quel surnom est-ce qu\'on a donné à Fabre ?', r: 'l\'Homère des insectes', f: ['le roi des fables', 'le père des contes'], e: 'Il a raconté la vie des insectes comme un grand poète raconte des aventures.' },
     ],
     cours: [0],
   },
@@ -6643,10 +6643,10 @@ const SAVANTS = [
     texte: `Je m'appelle Alphonse Daudet. Je suis né à Nîmes, dans le sud de la France, en 1840. Ma famille a été ruinée quand j'étais enfant, et j'ai dû travailler très jeune comme surveillant dans un collège. [image: ${cm('Nadar Alphonse Daudet.jpg')} | Alphonse Daudet, photographié par Nadar | 8] À dix-sept ans, je suis parti à Paris rejoindre mon frère, pour devenir écrivain. J'ai raconté ces années difficiles dans *Le Petit Chose*. [image: ${cm('Le moulin de Daudet (Fontvieille, 13).jpg')} | Le moulin de Fontvieille, qu'on appelle aujourd'hui le moulin de Daudet | 8] J'aimais retourner en Provence. À Fontvieille, près d'Arles, je séjournais chez des amis, et je me promenais sur la colline des moulins. C'est là que j'ai imaginé les *Lettres de mon moulin* : un écrivain s'installe dans un vieux moulin et écrit à ses amis de Paris. [image: ${cm('La Chèvre de monsieur Seguin de Daudet.jpg')} | *La Chèvre de monsieur Seguin*, dans une édition illustrée des *Lettres de mon moulin* | 8] Dans ce livre, il y a *La Chèvre de monsieur Seguin*, la petite chèvre qui veut la liberté et qui se bat toute la nuit contre le loup. J'ai aussi inventé Tartarin de Tarascon, un Provençal vantard qui part chasser le lion. Je suis mort à Paris en 1897. [retour | 5]`,
     questions: [
       { q: 'Dans quel livre se trouve *La Chèvre de monsieur Seguin* ?', r: 'les *Lettres de mon moulin*', f: ['les *Fables*', 'les *Contes du temps passé*'], e: 'Un écrivain installé dans un moulin écrit à ses amis de Paris.' },
-      { q: 'De quelle région Alphonse Daudet raconte-t-il la vie ?', r: 'la Provence', f: ['la Bretagne', 'l\'Alsace'], e: 'Né à Nîmes, il aimait Fontvieille, près d\'Arles, et ses moulins.' },
-      { q: 'Quel personnage vantard Daudet a-t-il inventé ?', r: 'Tartarin de Tarascon', f: ['Arsène Lupin', 'Monsieur Jourdain'], e: 'Tartarin part chasser le lion… et se ridiculise.' },
-      { q: 'Dans quel livre Daudet raconte-t-il sa jeunesse difficile ?', r: '*Le Petit Chose*', f: ['*Le Horla*', '*L\'Île mystérieuse*'], e: 'Il y raconte ses débuts comme surveillant dans un collège.' },
-      { q: 'Chez Daudet, contre qui la chèvre de monsieur Seguin se bat-elle ?', r: 'contre le loup', f: ['contre un renard', 'contre un ours'], e: 'Elle se bat toute la nuit, pour sa liberté.' },
+      { q: 'De quelle région est-ce qu\'Alphonse Daudet raconte la vie ?', r: 'la Provence', f: ['la Bretagne', 'l\'Alsace'], e: 'Né à Nîmes, il aimait Fontvieille, près d\'Arles, et ses moulins.' },
+      { q: 'Quel personnage vantard est-ce que Daudet a inventé ?', r: 'Tartarin de Tarascon', f: ['Arsène Lupin', 'Monsieur Jourdain'], e: 'Tartarin part chasser le lion… et se ridiculise.' },
+      { q: 'Dans quel livre est-ce que Daudet raconte sa jeunesse difficile ?', r: '*Le Petit Chose*', f: ['*Le Horla*', '*L\'Île mystérieuse*'], e: 'Il y raconte ses débuts comme surveillant dans un collège.' },
+      { q: 'Chez Daudet, contre qui est-ce que la chèvre de monsieur Seguin se bat ?', r: 'contre le loup', f: ['contre un renard', 'contre un ours'], e: 'Elle se bat toute la nuit, pour sa liberté.' },
     ],
     cours: [0],
   },
@@ -6659,9 +6659,9 @@ const SAVANTS = [
     questions: [
       { q: 'Comment s\'appelle le sous-marin du capitaine Nemo ?', r: 'le Nautilus', f: ['le Titanic', 'la Calypso'], e: 'On le découvre dans *Vingt mille lieues sous les mers*.' },
       { q: 'Comment s\'appelle la collection des romans de Jules Verne ?', r: 'les *Voyages extraordinaires*', f: ['les *Contes du temps passé*', 'les *Lettres de mon moulin*'], e: 'Il l\'a créée avec son éditeur, Pierre-Jules Hetzel.' },
-      { q: 'Dans *L\'Île mystérieuse*, comment les naufragés survivent-ils ?', r: 'grâce à la science', f: ['grâce à la magie', 'grâce à des pirates'], e: 'Jules Verne se renseignait beaucoup sur les sciences de son temps.' },
-      { q: 'Dans quelle ville Jules Verne est-il né ?', r: 'à Nantes', f: ['à Marseille', 'à Lyon'], e: 'Un grand port : enfant, il regardait partir les bateaux.' },
-      { q: 'Chez Jules Verne, pourquoi Phileas Fogg fait-il le tour du monde ?', r: 'pour gagner un pari', f: ['pour fuir la police', 'pour trouver un trésor'], e: 'Il doit faire le tour de la Terre en quatre-vingts jours.' },
+      { q: 'Dans *L\'Île mystérieuse*, comment est-ce que les naufragés survivent ?', r: 'grâce à la science', f: ['grâce à la magie', 'grâce à des pirates'], e: 'Jules Verne se renseignait beaucoup sur les sciences de son temps.' },
+      { q: 'Dans quelle ville est-ce que Jules Verne est né ?', r: 'à Nantes', f: ['à Marseille', 'à Lyon'], e: 'Un grand port : enfant, il regardait partir les bateaux.' },
+      { q: 'Chez Jules Verne, pourquoi est-ce que Phileas Fogg fait le tour du monde ?', r: 'pour gagner un pari', f: ['pour fuir la police', 'pour trouver un trésor'], e: 'Il doit faire le tour de la Terre en quatre-vingts jours.' },
     ],
     cours: [1],
   },
@@ -6687,11 +6687,11 @@ const SAVANTS = [
     portrait: { src: cm('N°15 Robert Nanteuil Portrait de la Marquise de Sévigné Pastel (Musée Carnavalet, Paris). CP1477.jpg'), leg: 'Madame de Sévigné, d\'après un pastel de Robert Nanteuil, musée Carnavalet' },
     texte: `Je m'appelle Marie de Rabutin-Chantal. Je suis née à Paris en 1626. J'ai perdu mes parents très jeune, et c'est un oncle qui m'a élevée. Il m'a fait donner une très bonne éducation. [image: ${cm('N°15 Robert Nanteuil Portrait de la Marquise de Sévigné Pastel (Musée Carnavalet, Paris). CP1477.jpg')} | Mon portrait, d'après un pastel de Robert Nanteuil | 8] À dix-huit ans, j'ai épousé le marquis de Sévigné : je suis devenue la marquise de Sévigné. Mais mon mari a été tué en duel quelques années plus tard, et je suis restée seule avec mes deux enfants. [image: ${cm('Château des Rochers-Sévigné.jpg')} | Le château des Rochers, ma maison en Bretagne | 8] Ma fille s'est mariée avec le comte de Grignan, et elle est partie vivre en Provence. Elle me manquait tant que je lui ai écrit presque chaque jour, pendant plus de vingt ans. [image: ${cm('Hôtel de Carnavalet - jardin.jpg')} | L'hôtel Carnavalet, à Paris, où j'ai habité ; c'est aujourd'hui un musée | 8] Dans mes lettres, je racontais tout : les fêtes de la cour de Louis XIV, les mariages, les nouvelles de Paris, comme un journal. Je les écrivais comme on parle, avec vivacité. Je suis morte en Provence, chez ma fille, en 1696. Mes lettres ont été publiées après ma mort, et on les lit encore comme des chefs-d'œuvre. [retour | 5]`,
     questions: [
-      { q: 'À qui Madame de Sévigné a-t-elle écrit le plus de lettres ?', r: 'à sa fille', f: ['au roi Louis XIV', 'à son mari'], e: 'Sa fille, Madame de Grignan, vivait en Provence. Elle lui écrivait presque chaque jour.' },
-      { q: 'Sous quel roi Madame de Sévigné a-t-elle vécu ?', r: 'Louis XIV', f: ['Henri IV', 'Napoléon'], e: 'Elle raconte les fêtes et les nouvelles de la cour de Louis XIV.' },
+      { q: 'À qui est-ce que Madame de Sévigné a écrit le plus de lettres ?', r: 'à sa fille', f: ['au roi Louis XIV', 'à son mari'], e: 'Sa fille, Madame de Grignan, vivait en Provence. Elle lui écrivait presque chaque jour.' },
+      { q: 'Sous quel roi est-ce que Madame de Sévigné a vécu ?', r: 'Louis XIV', f: ['Henri IV', 'Napoléon'], e: 'Elle raconte les fêtes et les nouvelles de la cour de Louis XIV.' },
       { q: 'De quoi parlent les lettres de Madame de Sévigné ?', r: 'des nouvelles de Paris et de la cour', f: ['de voyages en mer', 'de sciences'], e: 'Ses lettres sont comme un journal de son époque.' },
-      { q: 'Quand les lettres de Madame de Sévigné ont-elles été publiées ?', r: 'après sa mort', f: ['chaque semaine, dans un journal', 'avant son mariage'], e: 'Elles n\'étaient pas écrites pour être publiées, mais pour sa fille.' },
-      { q: 'Comment Madame de Sévigné écrivait-elle ?', r: 'comme on parle, avec vivacité', f: ['en vers, avec des rimes', 'en latin'], e: 'C\'est ce naturel qui fait le charme de ses lettres.' },
+      { q: 'Quand est-ce que les lettres de Madame de Sévigné ont été publiées ?', r: 'après sa mort', f: ['chaque semaine, dans un journal', 'avant son mariage'], e: 'Elles n\'étaient pas écrites pour être publiées, mais pour sa fille.' },
+      { q: 'Comment est-ce que Madame de Sévigné écrivait ?', r: 'comme on parle, avec vivacité', f: ['en vers, avec des rimes', 'en latin'], e: 'C\'est ce naturel qui fait le charme de ses lettres.' },
     ],
     cours: [0],
   },
@@ -6702,10 +6702,10 @@ const SAVANTS = [
     portrait: { src: cm('Guy de Maupassant - photo atelier Nadar.jpg'), leg: 'Guy de Maupassant, photographié par l\'atelier Nadar' },
     texte: `Je m'appelle Guy de Maupassant. Je suis né en Normandie en 1850, au château de Miromesnil, près de Dieppe. [image: ${cm('Château de Miromesnil 1.jpg')} | Le château de Miromesnil, où je suis né | 8] J'ai grandi à Étretat, au bord de la mer, avec ma mère. J'aimais la campagne normande, les paysans, les pêcheurs : on les retrouve dans beaucoup de mes histoires. [image: ${cm('Gustave Flaubert portrait photo.jpg')} | Gustave Flaubert, mon maître, photographié par Nadar | 8] Après la guerre de 1870, je suis devenu employé de bureau dans des ministères, à Paris. Le dimanche, j'allais voir le grand écrivain Gustave Flaubert, un ami de ma mère. Il corrigeait mes textes et m'apprenait à regarder le monde avec précision. [image: ${cm('Guy de Maupassant - photo atelier Nadar.jpg')} | Guy de Maupassant, photographié par l'atelier Nadar | 8] En 1880, ma nouvelle *Boule de suif* a eu un grand succès. Alors j'ai quitté les bureaux pour écrire. En dix ans, j'ai écrit plus de trois cents nouvelles et six romans, comme *Bel-Ami*. Dans *La Parure*, une femme pauvre emprunte un bijou pour aller au bal. Dans *Le Horla*, un homme sent près de lui un être invisible : c'est une nouvelle fantastique. [image: ${cm('G de Maupassant à La Guillette en 1888.jpg')} | Guy de Maupassant avec des amis, devant sa maison d'Étretat, en 1888 | 8] À la fin de ma vie, j'ai été très malade, et je suis mort à Paris en 1893, à quarante-deux ans. [retour | 5]`,
     questions: [
-      { q: 'Quel genre de récits courts Maupassant a-t-il surtout écrit ?', r: 'des nouvelles', f: ['des fables', 'des épopées'], e: 'Il a écrit plus de trois cents <strong>nouvelles</strong>.' },
+      { q: 'Quel genre de récits courts est-ce que Maupassant a surtout écrit ?', r: 'des nouvelles', f: ['des fables', 'des épopées'], e: 'Il a écrit plus de trois cents <strong>nouvelles</strong>.' },
       { q: 'Quel grand écrivain a été le maître de Maupassant ?', r: 'Gustave Flaubert', f: ['Victor Hugo', 'Molière'], e: 'Flaubert corrigeait ses textes et lui apprenait la précision.' },
       { q: 'À quel registre appartient la nouvelle <em>Le Horla</em> ?', r: 'fantastique', f: ['comique', 'policière'], e: 'Le narrateur sent près de lui un être invisible : on hésite entre la folie et le surnaturel.' },
-      { q: 'Dans quelle région Maupassant a-t-il grandi ?', r: 'en Normandie', f: ['en Provence', 'en Bourgogne'], e: 'À Étretat, au bord de la mer : la Normandie est le décor de beaucoup de ses histoires.' },
+      { q: 'Dans quelle région est-ce que Maupassant a grandi ?', r: 'en Normandie', f: ['en Provence', 'en Bourgogne'], e: 'À Étretat, au bord de la mer : la Normandie est le décor de beaucoup de ses histoires.' },
       { q: 'Quel était le métier de Maupassant avant d\'être écrivain ?', r: 'employé de bureau dans des ministères', f: ['marin', 'médecin'], e: 'Comme monsieur Loisel, le mari de *La Parure* !' },
     ],
     cours: [2],
@@ -6717,9 +6717,9 @@ const SAVANTS = [
     portrait: { src: cm('Manet, Edouard - Portrait of Emile Zola.jpg'), leg: 'Émile Zola, portrait par Édouard Manet, musée d\'Orsay' },
     texte: `Je m'appelle Émile Zola. Je suis né à Paris en 1840, mais j'ai grandi à Aix-en-Provence. Au collège, j'avais un ami inséparable, le futur peintre Paul Cézanne. [image: ${cm("Paul Cézanne - portrait d'Emile Zola.jpg")} | Mon portrait, peint par mon ami Paul Cézanne | 8] Mon père est mort quand j'avais sept ans, et nous sommes devenus pauvres. À Paris, j'ai travaillé chez un éditeur, Hachette, et j'ai écrit des articles dans les journaux. [image: ${cm('Manet, Edouard - Portrait of Emile Zola.jpg')} | Mon portrait par Édouard Manet, que j'avais défendu dans les journaux | 8] Puis j'ai eu un grand projet : raconter, en vingt romans, l'histoire d'une famille, les *Rougon-Macquart*. Je voulais montrer la société telle qu'elle est, avec ses ouvriers, ses paysans, ses commerçants : c'est le naturalisme. [image: ${cm('La Révolte des ouvriers (Germinal) - estampe - Henri Rivière ; Émile Zola - btv1b10840294c.jpg')} | La révolte des mineurs de *Germinal*, estampe d'Henri Rivière | 8] Pour écrire *Germinal*, je suis allé dans le Nord, et je suis descendu au fond d'une mine. J'y raconte la misère des mineurs et leur grève. [image: ${cm('Château de Médan, par Paul Cézanne, Yorck.jpg')} | Médan, le village où j'avais ma maison, peint par Paul Cézanne | 8] En 1898, j'ai publié dans le journal *L'Aurore* une lettre au président de la République : *J'accuse…!* J'y défendais le capitaine Dreyfus, condamné alors qu'il était innocent. J'ai été condamné à mon tour, et j'ai dû partir en Angleterre. Dreyfus a finalement été reconnu innocent. Je suis mort à Paris en 1902, et je repose aujourd'hui au Panthéon. [retour | 5]`,
     questions: [
-      { q: 'Qui Zola a-t-il défendu dans *J\'accuse…!* ?', r: 'le capitaine Dreyfus, condamné alors qu\'il était innocent', f: ['un mineur en grève', 'le président de la République'], e: 'La lettre est adressée au président de la République Félix Faure, dans le journal *L\'Aurore*.' },
+      { q: 'Qui est-ce que Zola a défendu dans *J\'accuse…!* ?', r: 'le capitaine Dreyfus, condamné alors qu\'il était innocent', f: ['un mineur en grève', 'le président de la République'], e: 'La lettre est adressée au président de la République Félix Faure, dans le journal *L\'Aurore*.' },
       { q: 'Comment s\'appelle la famille dont Zola raconte l\'histoire en vingt romans ?', r: 'les Rougon-Macquart', f: ['les Misérables', 'les Thénardier'], e: '*Germinal* et *L\'Assommoir* en font partie.' },
-      { q: 'Quel mouvement littéraire Zola a-t-il dirigé ?', r: 'le naturalisme', f: ['le romantisme', 'le surréalisme'], e: 'Montrer la société telle qu\'elle est, en s\'appuyant sur des enquêtes.' },
+      { q: 'Quel mouvement littéraire est-ce que Zola a dirigé ?', r: 'le naturalisme', f: ['le romantisme', 'le surréalisme'], e: 'Montrer la société telle qu\'elle est, en s\'appuyant sur des enquêtes.' },
       { q: 'Que raconte *Germinal*, le roman de Zola ?', r: 'la misère et la grève des mineurs', f: ['un voyage sous la mer', 'la vie à la cour du roi'], e: 'Zola est descendu au fond d\'une mine pour préparer son roman.' },
       { q: 'Quel peintre était l\'ami d\'enfance de Zola ?', r: 'Paul Cézanne', f: ['Claude Monet', 'Pablo Picasso'], e: 'Ils se sont connus au collège, à Aix-en-Provence.' },
     ],
@@ -6733,11 +6733,11 @@ const SAVANTS = [
     portrait: { src: cm('Rimbaud-Carjat-02.jpg'), leg: 'Arthur Rimbaud, photographié par Étienne Carjat' },
     texte: `Je m'appelle Arthur Rimbaud. Je suis né en 1854 à Charleville, dans les Ardennes, près de la frontière belge. Mon père, un officier, a quitté la famille quand j'avais six ans, et ma mère nous a élevés avec une grande sévérité. [image: ${cm('Arthur Rimbaud 1866 fond C Gide.jpg')} | Moi à douze ans, le jour de ma première communion | 8] Au collège, j'étais un élève brillant : je remportais presque tous les prix, et j'écrivais déjà des vers en latin. En 1870, un jeune professeur, Georges Izambard, m'a prêté des livres et m'a fait lire les poètes de mon temps. [image: ${cm('Charleville Musée Rimbaud.jpg')} | Le Vieux Moulin de Charleville, au bord de la Meuse : c'est aujourd'hui le musée Rimbaud | 8] Cette année-là, la guerre a éclaté entre la France et la Prusse. Je me suis enfui plusieurs fois de chez moi, à pied, sur les routes. Sur un cahier, j'ai recopié mes premiers grands poèmes, comme *Le Dormeur du val* : un jeune soldat semble dormir dans l'herbe, au soleil… [image: ${cm('Rimbaud-Carjat-02.jpg')} | Mon portrait par le photographe Étienne Carjat, à Paris, en octobre de l'année 1871 | 8] En 1871, j'ai envoyé mes poèmes au poète Paul Verlaine. Il m'a répondu : « Venez, chère grande âme, on vous appelle, on vous attend. » Je suis parti pour Paris avec mon poème *Le Bateau ivre*. [image: ${cm('Henri Fantin-Latour - The Corner of the Table, 1872.jpg')} | *Un coin de table*, peint par Henri Fantin-Latour : Verlaine et moi sommes assis à gauche | 8] Avec Verlaine, j'ai voyagé en Belgique et à Londres. Puis nous nous sommes violemment disputés, et nous nous sommes séparés. [image: ${cm('Rimbaud & Verlaine by Félix Régamey.jpg')} | Verlaine et moi dans une rue de Londres, dessinés par Félix Régamey | 8] En 1873, j'ai publié *Une saison en enfer* : c'est le seul livre que j'ai fait imprimer moi-même. J'ai aussi écrit les *Illuminations*, des poèmes en prose. Et puis, vers vingt ans, j'ai cessé d'écrire. [image: ${cm("Rimbaud's Saison en Enfer 1873.jpg")} | La couverture d'*Une saison en enfer*, imprimé à Bruxelles | 8] J'ai parcouru l'Europe, puis je suis parti en Afrique. À Harar, en Éthiopie, je suis devenu commerçant : je vendais du café, des peaux et des tissus. Pendant ce temps, à Paris, Verlaine faisait connaître mes poèmes. [image: ${cm('Autoportrait de Rimbaud à Harar en 1883.jpg')} | Je me suis photographié moi-même à Harar, pour l'envoyer à ma famille | 8] Malade, je suis rentré en France, et je suis mort à Marseille en 1891, à trente-sept ans. Mes poèmes, écrits avant mes vingt ans, ont changé la poésie. Verlaine m'avait surnommé « l'homme aux semelles de vent ». [retour | 5]`,
     questions: [
-      { q: 'Dans quelle ville Arthur Rimbaud est-il né ?', r: 'à Charleville, dans les Ardennes', f: ['à Paris', 'à Marseille'], e: 'Il est né à Charleville en 1854 ; le musée Rimbaud s\'y trouve aujourd\'hui.' },
+      { q: 'Dans quelle ville est-ce qu\'Arthur Rimbaud est né ?', r: 'à Charleville, dans les Ardennes', f: ['à Paris', 'à Marseille'], e: 'Il est né à Charleville en 1854 ; le musée Rimbaud s\'y trouve aujourd\'hui.' },
       { q: 'Quel poète a invité Rimbaud à venir à Paris ?', r: 'Paul Verlaine', f: ['Victor Hugo', 'Charles Baudelaire'], e: 'Verlaine lui a répondu : « Venez, chère grande âme, on vous appelle, on vous attend. »' },
       { q: 'Quel est le seul livre que Rimbaud a fait imprimer lui-même ?', r: '*Une saison en enfer*', f: ['*Les Fleurs du mal*', '*Alcools*'], e: 'Il l\'a fait imprimer à Bruxelles en 1873.' },
-      { q: 'À quel âge Rimbaud a-t-il cessé d\'écrire des poèmes ?', r: 'vers vingt ans', f: ['vers quarante ans', 'vers soixante ans'], e: 'Toute son œuvre a été écrite avant ses vingt ans.' },
-      { q: 'Où Rimbaud a-t-il vécu comme commerçant ?', r: 'à Harar, en Éthiopie', f: ['à Londres', 'à Bruxelles'], e: 'Il y vendait du café, des peaux et des tissus.' },
+      { q: 'À quel âge est-ce que Rimbaud a cessé d\'écrire des poèmes ?', r: 'vers vingt ans', f: ['vers quarante ans', 'vers soixante ans'], e: 'Toute son œuvre a été écrite avant ses vingt ans.' },
+      { q: 'Où est-ce que Rimbaud a vécu comme commerçant ?', r: 'à Harar, en Éthiopie', f: ['à Londres', 'à Bruxelles'], e: 'Il y vendait du café, des peaux et des tissus.' },
     ],
     cours: [0],
   },
@@ -6768,7 +6768,7 @@ SAVANTS.push(...[
   "texte": "Tu viens de lire des récits. Un tableau aussi peut raconter des histoires, et même des centaines à la fois ! Voici *Les Jeux d'enfants*, peint en 1560 par Pieter Bruegel l'Ancien. Il est à Vienne, en Autriche. Sur une grande place de village, plus de deux cents enfants jouent. Les savants ont compté plus de quatre-vingts jeux différents ! Ici, des enfants font rouler des cerceaux. Là, ils jouent aux osselets, à colin-maillard, les yeux bandés, ou à saute-mouton. Un garçon fait des bulles avec une vessie de cochon gonflée, un autre marche sur des échasses. Certains jeux existent toujours : la toupie, les billes, la balançoire, le jeu du chat qui court après les autres. Pour raconter ce tableau, tu peux choisir un enfant et inventer son histoire : à quoi joue-t-il ? avec qui ? que va-t-il se passer ensuite ? Dans l'exercice suivant, tu vas lire des poèmes.",
   "questions": [
    {
-    "q": "Combien de jeux différents a-t-on comptés dans le tableau ?",
+    "q": "Combien de jeux différents est-ce qu'on a comptés dans le tableau ?",
     "r": "plus de quatre-vingts",
     "f": [
      "trois",
@@ -6857,7 +6857,7 @@ SAVANTS.push(...[
     "e": "C'est une expression imagée : <strong>il pleut très fort</strong>."
    },
    {
-    "q": "Combien de proverbes environ le tableau contient-il ?",
+    "q": "Combien de proverbes environ est-ce que le tableau contient ?",
     "r": "plus d'une centaine",
     "f": [
      "un seul",
@@ -6892,7 +6892,7 @@ SAVANTS.push(...[
   "texte": "Tu viens de lire des récits d'aventures. L'un des plus anciens est l'*Odyssée*, du poète grec Homère. Ulysse et ses compagnons sont prisonniers dans la grotte d'un géant à un seul œil, le cyclope Polyphème, qui veut les dévorer. Ulysse, le rusé, lui dit qu'il s'appelle Personne. Il l'enivre, puis lui crève son œil unique avec un pieu brûlant. Quand les autres cyclopes demandent qui l'a blessé, Polyphème hurle : « Personne ! ». Alors personne ne vient l'aider. Voici la fin de l'histoire, peinte en 1829 par l'Anglais William Turner. Le tableau est à la National Gallery, à Londres. Le navire d'Ulysse, aux voiles rouges et or, s'éloigne dans la lumière du soleil levant. Ulysse, debout, se moque du géant. En haut, à peine visible dans les nuages et la fumée, la silhouette énorme de Polyphème se tord de douleur. Turner ne raconte pas toute l'histoire : il en choisit le moment le plus fort, et c'est la lumière qui raconte la victoire d'Ulysse. Dans l'exercice suivant, tu vas lire des poèmes.",
   "questions": [
    {
-    "q": "Quel nom Ulysse donne-t-il au cyclope ?",
+    "q": "Quel nom est-ce qu'Ulysse donne au cyclope ?",
     "r": "Personne",
     "f": [
      "Ulysse",
@@ -6981,7 +6981,7 @@ SAVANTS.push(...[
     "e": "Il vivait <strong>dans un labyrinthe</strong>, en Crète."
    },
    {
-    "q": "Comment Canova a-t-il montré Thésée ?",
+    "q": "Comment est-ce que Canova a montré Thésée ?",
     "r": "assis, calme, après sa victoire",
     "f": [
      "en plein combat",
@@ -7016,7 +7016,7 @@ SAVANTS.push(...[
   "texte": "Tu viens de lire des poèmes. Il y a deux mille ans, le poète latin Ovide a écrit un très long poème : les *Métamorphoses*. Il y raconte des transformations magiques. Le dieu Apollon tombe amoureux de la nymphe Daphné. Mais elle ne l'aime pas et s'enfuit. Il la poursuit en courant. Au moment où il va l'attraper, Daphné supplie son père, un dieu du fleuve, de la sauver. Aussitôt, elle se transforme en arbre : un laurier. Le sculpteur Le Bernin a sculpté cet instant précis, entre 1622 et 1625, dans un seul bloc de marbre. L'œuvre est à Rome, à la galerie Borghèse. Regarde : Apollon touche Daphné. Mais déjà, ses doigts deviennent des feuilles, ses pieds deviennent des racines, et une écorce monte autour de ses jambes. Le marbre semble aussi léger que des feuilles ! Depuis, le laurier est l'arbre d'Apollon. On couronnait de laurier les poètes et les vainqueurs. Dans l'exercice suivant, tu vas lire une scène de théâtre.",
   "questions": [
    {
-    "q": "En quel arbre Daphné se transforme-t-elle ?",
+    "q": "En quel arbre est-ce que Daphné se transforme ?",
     "r": "un laurier",
     "f": [
      "un chêne",
@@ -7145,7 +7145,7 @@ SAVANTS.push(...[
   "texte": "Tu viens de lire des récits. Quand on est tout petit, ce sont les parents, ou la nounou, qui lisent les histoires. L'assistant maternel, qu'on appelle souvent la nounou, garde chez lui de jeunes enfants pendant que leurs parents travaillent. Il leur prépare les repas, les fait dormir, joue avec eux, les emmène au parc. Il leur lit aussi des histoires, en changeant de voix pour chaque personnage : c'est comme cela que les enfants découvrent les livres. Autrefois, dans les familles riches, une gouvernante s'occupait des enfants. Sur ce tableau de Chardin, elle brosse le chapeau d'un petit garçon qui part à l'école, avant de le laisser partir. Pour devenir assistant maternel, il faut suivre une formation et recevoir un agrément : on doit savoir assurer la sécurité des petits.",
   "questions": [
    {
-    "q": "Comment appelle-t-on souvent l'assistant maternel ?",
+    "q": "Comment est-ce qu'on appelle souvent l'assistant maternel ?",
     "r": "la nounou",
     "f": [
      "le maître",
@@ -7195,7 +7195,7 @@ SAVANTS.push(...[
   "texte": "Tu viens de lire un documentaire : un texte qui informe. Le journaliste, lui, informe chaque jour sur ce qui se passe dans le monde. Il cherche l'information : il se rend sur place, interroge des témoins, consulte des documents. Puis il la vérifie auprès de plusieurs sources, pour ne pas répandre une fausse nouvelle. Un bon article répond dès le début à six questions : qui, quoi, où, quand, comment, et pourquoi. Il porte un titre court et frappant, qui donne envie de lire. Il y a cent vingt ans, les journaux comme le *Petit Journal* vendaient des millions d'exemplaires. Leur une, en couleurs, montrait l'événement de la semaine. Aujourd'hui, les journalistes écrivent aussi pour Internet, la radio et la télévision. Dans une démocratie, la liberté de la presse est essentielle : elle permet aux citoyens d'être informés et de se faire leur propre opinion.",
   "questions": [
    {
-    "q": "Pourquoi le journaliste vérifie-t-il ses informations à plusieurs sources ?",
+    "q": "Pourquoi est-ce que le journaliste vérifie ses informations à plusieurs sources ?",
     "r": "pour ne pas répandre une fausse nouvelle",
     "f": [
      "pour écrire plus long",
@@ -7213,7 +7213,7 @@ SAVANTS.push(...[
     "e": "À <strong>six questions</strong> : qui, quoi, où, quand, comment, pourquoi."
    },
    {
-    "q": "Pourquoi la liberté de la presse est-elle essentielle en démocratie ?",
+    "q": "Pourquoi est-ce que la liberté de la presse est essentielle en démocratie ?",
     "r": "elle permet aux citoyens d'être informés",
     "f": [
      "elle fait vendre du papier",
@@ -7300,7 +7300,7 @@ SAVANTS.push(...[
   "texte": "Tu viens de lire une scène de théâtre. Le théâtre est fait pour être joué, et c'est un loisir passionnant ! Dans un club de théâtre, on apprend son texte par cœur, puis on travaille la voix, les gestes, les déplacements sur scène. On apprend à écouter les autres comédiens et à leur répondre au bon moment. Le théâtre aide aussi à vaincre la timidité : parler fort, regarder le public, oser se tromper. Voici la Comédie-Française, à Paris. Fondée en 1680 par Louis XIV, c'est la plus ancienne troupe de théâtre du monde encore en activité. On l'appelle la maison de Molière, car on y joue toujours ses pièces. Les mots de la scène sont précis : les répliques, la tirade, l'aparté quand un personnage parle au public sans que les autres l'entendent.",
   "questions": [
    {
-    "q": "Comment surnomme-t-on la Comédie-Française ?",
+    "q": "Comment est-ce qu'on surnomme la Comédie-Française ?",
     "r": "la maison de Molière",
     "f": [
      "la maison de Victor Hugo",
@@ -8799,7 +8799,7 @@ SAVANTS.push(...[
     "e": "« Le Horla » : <strong>Guy de Maupassant</strong> (1887)."
    },
    {
-    "q": "Quelle œuvre raconte cette histoire ? Dans son journal, un homme note qu'un être invisible boit son eau, la nuit. Devient-il fou ?",
+    "q": "Quelle œuvre raconte cette histoire ? Dans son journal, un homme note qu'un être invisible boit son eau, la nuit. Est-ce qu'il devient fou ?",
     "r": "Le Horla",
     "f": [
      "Les Oiseaux",

@@ -61,7 +61,7 @@
    v42 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v43 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v66';
+const APP_VERSION = 'v67';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -1103,7 +1103,7 @@ const B_ETATS = [
   { q: 'Un <strong>glaçon</strong> est de l\'eau. Dans quel état ?', r: 'solide', f: ['liquide'], e: 'Le glaçon, c\'est de l\'eau à l\'état <strong>solide</strong> : il garde sa forme. Quand il fond, il devient de l\'eau liquide.' },
   { q: 'Dans quel état est le <strong>miel</strong> ?', r: 'un liquide', f: ['un solide'], e: 'Le miel coule lentement (il est épais, on dit « visqueux »), mais il coule et prend la forme du pot : c\'est un <strong>liquide</strong>.' },
   { q: 'Quelle forme prend un liquide ?', r: 'du récipient qui le contient', f: ['d\'une boule', 'qu\'il avait avant'], e: 'Verse de l\'eau dans un verre, puis dans une bouteille : elle prend à chaque fois la forme du <strong>récipient</strong>.' },
-  { q: 'Peut-on prendre un liquide entre ses doigts ?', r: 'Non, il coule', f: ['Oui, comme un caillou'], e: 'Un liquide <strong>coule</strong> entre les doigts : il n\'a pas de forme propre.' },
+  { q: 'Est-ce qu\'on peut prendre un liquide entre ses doigts ?', r: 'Non, il coule', f: ['Oui, comme un caillou'], e: 'Un liquide <strong>coule</strong> entre les doigts : il n\'a pas de forme propre.' },
   { q: 'On verse l\'eau d\'un verre dans une bouteille. Qu\'est-ce qui arrive à l\'eau ?', r: 'prend la forme de la bouteille', f: ['garde la forme du verre', 'disparaît'], e: 'Un liquide n\'a pas de forme propre : il prend celle du récipient. La quantité d\'eau, elle, ne change pas.' },
   { q: 'Pour transformer de l\'eau liquide en glace, où est-ce qu\'on la met ?', r: 'au congélateur', f: ['sur le radiateur', 'au soleil'], e: 'Il faut <strong>refroidir</strong> l\'eau très fort : au congélateur, elle devient de la glace.' },
   { q: 'Un solide a une <strong>forme propre</strong>. Qu\'est-ce que cela veut dire ?', r: 'qu\'il garde sa forme tout seul', f: ['qu\'il prend la forme du récipient', 'qu\'il est toujours propre'], e: 'Un solide garde sa forme quand on le change de récipient : un crayon reste un crayon !', n: 1 },
@@ -1149,7 +1149,7 @@ function fabEau(p) {
 GEN.eau = genMixte(B_EAU, 'Les changements d\'état de l\'eau', fabEau, 0.45);
 
 const B_AIR = [
-  { q: 'L\'air est-il de la matière ?', r: 'Oui, même s\'il est invisible', f: ['Non, l\'air c\'est du vide'], e: 'On ne le voit pas, mais l\'air est bien de la <strong>matière</strong> : il prend de la place, il pèse, on peut le sentir quand il bouge (le vent).' },
+  { q: 'Est-ce que l\'air est de la matière ?', r: 'Oui, même s\'il est invisible', f: ['Non, l\'air c\'est du vide'], e: 'On ne le voit pas, mais l\'air est bien de la <strong>matière</strong> : il prend de la place, il pèse, on peut le sentir quand il bouge (le vent).' },
   { q: 'Qu\'est-ce qu\'il y a dans une bouteille « vide » et bouchée ?', r: 'est pleine d\'air', f: ['ne contient rien du tout'], e: 'Une bouteille « vide » est <strong>pleine d\'air</strong>. Plonge-la dans l\'eau et ouvre-la : des bulles d\'air sortent !' },
   { q: 'Que désigne le <strong>vent</strong> ?', r: 'de l\'air qui se déplace', f: ['de la vapeur', 'de la lumière'], e: 'Le vent, c\'est de l\'<strong>air en mouvement</strong>. On ne le voit pas, mais on voit ce qu\'il fait bouger (les feuilles, les nuages).' },
   { q: 'Comment montrer que l\'air existe ?', r: 'En plongeant une bouteille vide dans l\'eau : des bulles sortent', f: ['En le regardant avec une loupe', 'En le goûtant'], e: 'Les <strong>bulles</strong> qui sortent de la bouteille sont faites de l\'air qui était dedans : l\'air existe et prend de la place.' },
@@ -1161,7 +1161,7 @@ const B_AIR = [
   { q: 'On bouche le bout d\'une seringue pleine d\'air et on pousse le piston : il s\'enfonce un peu. Comment qualifier l\'air ?', r: 'compressible', f: ['liquide', 'solide'], e: 'On peut <strong>comprimer</strong> l\'air : le serrer dans moins de place. Avec de l\'eau, le piston ne s\'enfoncerait presque pas.', n: 1 },
   { q: 'On comprime l\'air d\'une seringue bouchée, puis on lâche le piston. Qu\'est-ce qui se passe ?', r: 'revient en arrière', f: ['reste enfoncé', 'sort de la seringue'], e: 'L\'air comprimé pousse pour reprendre sa place : le piston <strong>revient</strong>. C\'est ce qui rend les ballons et les pneus « élastiques ».', n: 1 },
   { q: 'De quoi est rempli un pneu de vélo ?', r: 'd\'air comprimé', f: ['de mousse', 'd\'eau'], e: 'On gonfle le pneu avec une pompe : on y fait entrer beaucoup d\'air, qui est <strong>comprimé</strong>.', n: 1 },
-  { q: 'Pourquoi un parachute ralentit-il la chute ?', r: 'L\'air freine sa descente', f: ['Il est plus léger que l\'air', 'Le vent le pousse vers le haut'], e: 'Le parachute est très large : en tombant, il doit pousser beaucoup d\'air, et l\'<strong>air le freine</strong>. Encore une preuve que l\'air est de la matière.', n: 1 },
+  { q: 'Pourquoi est-ce qu\'un parachute ralentit la chute ?', r: 'L\'air freine sa descente', f: ['Il est plus léger que l\'air', 'Le vent le pousse vers le haut'], e: 'Le parachute est très large : en tombant, il doit pousser beaucoup d\'air, et l\'<strong>air le freine</strong>. Encore une preuve que l\'air est de la matière.', n: 1 },
 ];
 GEN.air = genBanque(B_AIR, 'L\'air');
 
@@ -1175,7 +1175,7 @@ const B_MOUV = [
   { q: 'Grâce à quoi est-ce qu\'un voilier avance ?', r: 'au vent dans sa voile', f: ['à l\'eau qui chauffe', 'à la lumière'], e: 'Le <strong>vent</strong> pousse la voile : il fait avancer le bateau sans moteur.' },
   { q: 'Qu\'est-ce qu\'il faut faire pour faire bouger un objet immobile ?', r: 'le pousser ou le tirer', f: ['le regarder longtemps', 'le peindre'], e: 'Un objet se met en mouvement quand on <strong>agit</strong> sur lui : on le pousse, on le tire, ou le vent, l\'eau le poussent.' },
   { q: 'Pour comparer deux lancers de balle, qu\'est-ce qu\'on mesure ?', r: 'la distance du départ au point où la balle tombe', f: ['la couleur de la balle', 'la taille du lanceur'], e: 'On mesure la <strong>distance</strong> entre le point de départ et le point d\'arrivée, avec un mètre ruban.' },
-  { q: 'Quelle unité utilise-t-on pour une distance ?', r: 'le mètre', f: ['le kilogramme', 'le litre'], e: 'Les distances se mesurent en <strong>mètres</strong> (m), en centimètres (cm), en kilomètres (km)…', n: 1 },
+  { q: 'Quelle unité est-ce qu\'on utilise pour une distance ?', r: 'le mètre', f: ['le kilogramme', 'le litre'], e: 'Les distances se mesurent en <strong>mètres</strong> (m), en centimètres (cm), en kilomètres (km)…', n: 1 },
   { q: 'Une voiture A fait 10 m en 5 secondes, une voiture B fait 10 m en 8 secondes. Quelle est la plus rapide ?', r: 'la voiture A', f: ['la voiture B', 'aucune des deux'], e: 'Même distance (10 m) : la plus rapide est celle qui met <strong>le moins de temps</strong>, la voiture A (5 s).', n: 1 },
   { q: 'Comment descend une petite voiture lâchée en haut d\'une pente ?', r: 'descend de plus en plus vite', f: ['reste immobile', 'monte'], e: 'Sur une pente, la voiture <strong>accélère</strong> : elle va de plus en plus vite en descendant.', n: 1 },
   { q: 'À quoi est-ce que le vent et l\'eau qui coule peuvent servir ?', r: 'produire de l\'électricité', f: ['fabriquer de l\'essence', 'rien du tout'], e: 'Les éoliennes (vent) et les barrages (eau) fabriquent de l\'<strong>électricité</strong> : ce sont des énergies qui ne s\'épuisent pas.', n: 1 },
@@ -1193,14 +1193,14 @@ const B_VIVANT = [
   { q: 'De quoi est-ce qu\'une plante a besoin pour vivre ?', r: 'de lumière, d\'eau et d\'air', f: ['de pain et de lait', 'de rien du tout'], e: 'Une plante verte a besoin de <strong>lumière</strong>, d\'<strong>eau</strong>, d\'<strong>air</strong> (et de sels minéraux pris dans le sol). Elle fabrique elle-même sa nourriture.' },
   { q: 'De quoi est-ce qu\'un animal a besoin pour vivre ?', r: 'de nourriture, d\'eau et d\'air', f: ['seulement de lumière', 'de rien'], e: 'Un animal doit <strong>manger</strong>, <strong>boire</strong> et <strong>respirer</strong>. Contrairement à la plante, il ne fabrique pas sa nourriture.' },
   { q: 'Qu\'est-ce qui arrive à une plante qu\'on n\'arrose plus ?', r: 'se fane, puis meurt', f: ['pousse plus vite', 'reste toujours pareille'], e: 'Sans eau, la plante <strong>se fane</strong> (elle devient molle), puis elle <strong>meurt</strong> : l\'eau est un besoin vital.' },
-  { q: 'Un robot qui bouge et qui parle est-il vivant ?', r: 'Non', f: ['Oui'], e: 'Le robot ne naît pas, ne grandit pas, ne se nourrit pas et ne se reproduit pas : il <strong>n\'est pas vivant</strong>. Bouger ne suffit pas.' },
+  { q: 'Est-ce qu\'un robot qui bouge et qui parle est vivant ?', r: 'Non', f: ['Oui'], e: 'Le robot ne naît pas, ne grandit pas, ne se nourrit pas et ne se reproduit pas : il <strong>n\'est pas vivant</strong>. Bouger ne suffit pas.' },
   { q: 'De quoi est-ce qu\'un chat a besoin ?', r: 'de manger, de boire et de respirer', f: ['seulement de dormir', 'de lumière pour fabriquer sa nourriture'], e: 'Comme tous les animaux, le chat doit <strong>manger, boire et respirer</strong>.' },
   { q: 'Une poule pond des œufs. Qu\'est-ce que cela montre ?', r: 'se reproduit', f: ['respire', 'se nourrit'], e: 'Pondre des œufs, d\'où sortiront des poussins, c\'est <strong>se reproduire</strong>.' },
-  { q: 'Le feu grandit et bouge. Est-il vivant ?', r: 'Non', f: ['Oui'], e: 'Le feu ne naît pas d\'un parent, ne se nourrit pas, ne se reproduit pas comme un être vivant : il <strong>n\'est pas vivant</strong>.', n: 1 },
+  { q: 'Le feu grandit et bouge. Est-ce qu\'il est vivant ?', r: 'Non', f: ['Oui'], e: 'Le feu ne naît pas d\'un parent, ne se nourrit pas, ne se reproduit pas comme un être vivant : il <strong>n\'est pas vivant</strong>.', n: 1 },
   { q: 'Lequel est <strong>vivant</strong> ?', r: 'un champignon', f: ['l\'eau d\'une rivière', 'un caillou'], e: 'Le champignon naît (d\'une spore), se nourrit, grandit, se reproduit : il est <strong>vivant</strong>. Ce n\'est ni un animal ni une plante !', n: 1 },
   { q: 'Une feuille morte est tombée de l\'arbre. Est-ce qu\'elle est vivante ?', r: 'd\'origine vivante, mais plus vivante', f: ['vivante', 'un minéral, comme un caillou'], e: 'La feuille a fait partie d\'un être vivant : elle est <strong>d\'origine vivante</strong>. Mais, détachée et morte, elle ne vit plus.', n: 1 },
-  { q: 'Les poissons respirent-ils ?', r: 'Oui, avec leurs branchies', f: ['Non, ils n\'ont pas besoin d\'air'], e: 'Les poissons <strong>respirent</strong> : leurs <strong>branchies</strong> prennent le dioxygène dissous dans l\'eau.', n: 1 },
-  { q: 'Les plantes respirent-elles ?', r: 'Oui, comme tous les êtres vivants', f: ['Non, jamais'], e: 'Tous les êtres vivants <strong>respirent</strong>, les plantes aussi, jour et nuit.', n: 1 },
+  { q: 'Est-ce que les poissons respirent ?', r: 'Oui, avec leurs branchies', f: ['Non, ils n\'ont pas besoin d\'air'], e: 'Les poissons <strong>respirent</strong> : leurs <strong>branchies</strong> prennent le dioxygène dissous dans l\'eau.', n: 1 },
+  { q: 'Est-ce que les plantes respirent ?', r: 'Oui, comme tous les êtres vivants', f: ['Non, jamais'], e: 'Tous les êtres vivants <strong>respirent</strong>, les plantes aussi, jour et nuit.', n: 1 },
   { q: 'Qu\'est-ce qui arrive à une graine plantée dans le noir, avec de l\'eau ?', r: 'germe, mais la jeune plante devient pâle et fragile', f: ['ne germe jamais', 'pousse aussi bien qu\'à la lumière'], e: 'Une graine peut <strong>germer</strong> dans le noir grâce à ses réserves. Mais ensuite, sans <strong>lumière</strong>, la jeune plante ne peut pas fabriquer sa nourriture : elle reste pâle et finit par mourir.', n: 1 },
 ];
 GEN.vivant = genBanque(B_VIVANT, 'Le vivant et ses besoins');
@@ -1318,7 +1318,7 @@ const B_SECU = [
   { q: 'On voit un fil électrique abîmé. Qu\'est-ce qu\'il faut faire ?', r: 'ne pas le toucher et prévenir un adulte', f: ['le réparer avec du scotch', 'le toucher pour voir'], e: 'Un fil dénudé peut donner une décharge électrique : on <strong>ne le touche pas</strong> et on <strong>prévient un adulte</strong>.' },
   { q: 'Pourquoi est-ce qu\'il faut faire attention à l\'électricité des prises de la maison ?', r: 'dangereuse, elle peut tuer', f: ['sans danger, comme une pile', 'sans danger si on va vite'], e: 'Les prises délivrent 230 volts : c\'est <strong>très dangereux</strong>. On ne met jamais d\'objet dans une prise.' },
   { q: 'Pour débrancher un appareil, sur quoi est-ce qu\'on tire ?', r: 'sur la prise, pas sur le fil', f: ['sur le fil', 'avec les dents'], e: 'Tirer sur le fil peut l\'abîmer et le dénuder : on tient la <strong>prise</strong>.' },
-  { q: 'Peut-on verser un produit ménager dans une bouteille de jus vide ?', r: 'Non, jamais', f: ['Oui, si on la rince', 'Oui, c\'est plus pratique'], e: 'Quelqu\'un pourrait le <strong>boire par erreur</strong> ! Un produit dangereux reste dans son flacon d\'origine, rangé en hauteur.' },
+  { q: 'Est-ce qu\'on peut verser un produit ménager dans une bouteille de jus vide ?', r: 'Non, jamais', f: ['Oui, si on la rince', 'Oui, c\'est plus pratique'], e: 'Quelqu\'un pourrait le <strong>boire par erreur</strong> ! Un produit dangereux reste dans son flacon d\'origine, rangé en hauteur.' },
   { q: 'Avec qui est-ce qu\'on prend des médicaments ?', r: 'se prennent seulement avec un adulte', f: ['se prennent comme des bonbons', 'se partagent avec les copains'], e: 'Un médicament peut être dangereux : on le prend <strong>seulement quand un adulte le donne</strong>.' },
   { q: 'Quel est le numéro d\'appel des <strong>pompiers</strong> en France ?', r: 18, e: 'Les pompiers : le <strong>18</strong>. Le SAMU : le 15. Le numéro d\'urgence européen : le 112.' },
   { q: 'Quel est le numéro d\'appel du <strong>SAMU</strong> (urgences médicales) ?', r: 15, e: 'Le SAMU : le <strong>15</strong>. On dit calmement son nom, l\'adresse et ce qui s\'est passé.', n: 1 },
@@ -1326,7 +1326,7 @@ const B_SECU = [
   { q: 'Sur un flacon, une <strong>flamme</strong> dans un losange rouge : qu\'est-ce que cela veut dire ?', r: 'peut prendre feu facilement', f: ['se boit chaud', 'est sans danger'], e: 'La flamme signale un produit <strong>inflammable</strong> : jamais près d\'une flamme ou d\'une source de chaleur.', n: 1 },
   { q: 'Sur un flacon, une <strong>tête de mort</strong> : qu\'est-ce que cela veut dire ?', r: 'est un poison très dangereux', f: ['est pour Halloween', 'est périmé'], e: 'La tête de mort signale un produit <strong>toxique</strong> : très dangereux à avaler, à respirer ou sur la peau.', n: 1 },
   { q: 'Sur un flacon, un dessin de main et de matière <strong>rongées</strong> par un liquide : qu\'est-ce que cela veut dire ?', r: 'brûle la peau et les yeux', f: ['lave bien les mains', 'est un aliment'], e: 'Ce pictogramme signale un produit <strong>corrosif</strong> (comme l\'eau de Javel concentrée) : il ronge la peau et abîme les yeux.', n: 1 },
-  { q: 'Pourquoi met-on des cache-prises quand il y a un bébé à la maison ?', r: 'Pour qu\'il ne mette pas ses doigts ou un objet dans la prise', f: ['Pour faire joli', 'Pour économiser l\'électricité'], e: 'Un petit enfant ne connaît pas le danger : le <strong>cache-prise</strong> l\'empêche de toucher le courant.', n: 1 },
+  { q: 'Pourquoi est-ce qu\'on met des cache-prises quand il y a un bébé à la maison ?', r: 'Pour qu\'il ne mette pas ses doigts ou un objet dans la prise', f: ['Pour faire joli', 'Pour économiser l\'électricité'], e: 'Un petit enfant ne connaît pas le danger : le <strong>cache-prise</strong> l\'empêche de toucher le courant.', n: 1 },
 ];
 GEN.secu = genBanque(B_SECU, 'La sécurité à la maison');
 
@@ -1431,7 +1431,7 @@ const B_MATERIAUX = [
   { q: 'À partir de quoi est-ce que le verre est fabriqué ?', r: 'sable fondu', f: ['pétrole', 'bois'], e: 'On chauffe du <strong>sable</strong> à plus de 1 400 °C : il fond et devient du verre en refroidissant.' },
   { q: 'À partir de quoi est-ce que le plastique est surtout fabriqué ?', r: 'pétrole', f: ['sable', 'laine'], e: 'La plupart des plastiques viennent du <strong>pétrole</strong>.' },
   { q: 'Qu\'est-ce qu\'un aimant attire ?', r: 'le fer (et l\'acier)', f: ['tous les métaux', 'le bois et le plastique'], e: 'L\'aimant attire les objets en <strong>fer</strong> ou en acier (et quelques autres métaux rares). Il n\'attire ni l\'aluminium d\'une canette, ni le cuivre, ni le bois.' },
-  { q: 'Une canette en aluminium est-elle attirée par un aimant ?', r: 'Non', f: ['Oui, car c\'est un métal'], e: 'Attention au piège : <strong>tous les métaux ne sont pas attirés</strong> par l\'aimant. L\'aluminium ne l\'est pas. C\'est ainsi qu\'on trie les canettes d\'acier et d\'aluminium.' },
+  { q: 'Est-ce qu\'une canette en aluminium est attirée par un aimant ?', r: 'Non', f: ['Oui, car c\'est un métal'], e: 'Attention au piège : <strong>tous les métaux ne sont pas attirés</strong> par l\'aimant. L\'aluminium ne l\'est pas. C\'est ainsi qu\'on trie les canettes d\'acier et d\'aluminium.' },
   { q: 'Comment nommer un matériau qui laisse passer le courant électrique ?', r: 'conducteur', f: ['isolant', 'magnétique'], e: 'Les <strong>métaux</strong> sont conducteurs : c\'est pourquoi les fils électriques sont en cuivre.' },
   { q: 'Pourquoi est-ce qu\'il y a du plastique autour des fils électriques ?', r: 'isolant', f: ['conducteur', 'magnétique'], e: 'Le plastique ne laisse pas passer le courant : il est <strong>isolant</strong>. Il nous protège.' },
   { q: 'Pour fabriquer une poignée de casserole qui ne brûle pas les doigts, quel matériau est-ce qu\'on choisit ?', r: 'du bois ou du plastique dur', f: ['du métal', 'du verre fin'], e: 'Le métal conduit très bien la <strong>chaleur</strong>. Le bois et certains plastiques la conduisent mal : ce sont des <strong>isolants thermiques</strong>.', n: 1 },
@@ -1451,10 +1451,10 @@ const B_MELANGES = [
   { q: 'Qu\'est-ce qui arrive au sable dans l\'eau ?', r: 'ne se dissout pas et tombe au fond', f: ['se dissout', 'flotte toujours'], e: 'Le sable est <strong>insoluble</strong> : il ne se dissout pas, et laissé au repos il <strong>tombe au fond</strong>.' },
   { q: 'Comment est-ce qu\'on peut séparer le sable de l\'eau ?', r: 'filtrer avec un filtre à café', f: ['ajouter du sel', 'secouer très fort'], e: 'La <strong>filtration</strong> : l\'eau passe à travers le filtre, les grains de sable restent dedans.' },
   { q: 'Comment nommer le fait de laisser reposer de l\'eau boueuse pour que la terre tombe au fond ?', r: 'la décantation', f: ['la filtration', 'la dissolution'], e: 'La <strong>décantation</strong> : les particules lourdes tombent au fond. On peut ensuite verser doucement l\'eau du dessus.' },
-  { q: 'Peut-on récupérer le sel dissous dans de l\'eau salée en la filtrant ?', r: 'Non, il passe à travers le filtre', f: ['Oui, il reste dans le filtre'], e: 'Le sel dissous est en morceaux si petits qu\'il <strong>traverse le filtre</strong>. Pour le récupérer, on fait évaporer l\'eau : c\'est ainsi que fonctionnent les marais salants.', n: 1 },
+  { q: 'Est-ce qu\'on peut récupérer le sel dissous dans de l\'eau salée en la filtrant ?', r: 'Non, il passe à travers le filtre', f: ['Oui, il reste dans le filtre'], e: 'Le sel dissous est en morceaux si petits qu\'il <strong>traverse le filtre</strong>. Pour le récupérer, on fait évaporer l\'eau : c\'est ainsi que fonctionnent les marais salants.', n: 1 },
   { q: 'Comment récupérer le sel d\'une eau salée ?', r: 'en faisant évaporer l\'eau', f: ['en la filtrant', 'en la mettant au congélateur'], e: 'L\'eau s\'<strong>évapore</strong>, le sel reste. C\'est le principe des marais salants.', n: 1 },
   { q: 'On met de plus en plus de sel dans un verre d\'eau. Qu\'est-ce qui arrive à la fin ?', r: 'le sel ne se dissout plus et reste au fond', f: ['on peut en mettre sans fin', 'l\'eau devient solide'], e: 'Une quantité d\'eau ne peut dissoudre qu\'une quantité <strong>limitée</strong> de sel : on dit que la solution est <strong>saturée</strong>.', n: 1 },
-  { q: 'Le sucre fond-il dans le café ?', r: 'Non, il se dissout', f: ['Oui, il fond'], e: 'Fondre, c\'est passer de solide à liquide par la <strong>chaleur</strong> (la glace fond). Le sucre, lui, se <strong>dissout</strong> : il se disperse dans le liquide. Les deux mots ne veulent pas dire la même chose.', n: 1 },
+  { q: 'Est-ce que le sucre fond dans le café ?', r: 'Non, il se dissout', f: ['Oui, il fond'], e: 'Fondre, c\'est passer de solide à liquide par la <strong>chaleur</strong> (la glace fond). Le sucre, lui, se <strong>dissout</strong> : il se disperse dans le liquide. Les deux mots ne veulent pas dire la même chose.', n: 1 },
   { q: 'Dans une station d\'épuration, quelles techniques est-ce qu\'on utilise pour nettoyer l\'eau ?', r: 'la décantation et la filtration', f: ['la dissolution', 'l\'aimantation'], e: 'On laisse <strong>décanter</strong> l\'eau dans de grands bassins, puis on la <strong>filtre</strong> (et des bactéries mangent les saletés).', n: 1 },
   { q: 'Quel mélange donnent l\'eau et le sirop ?', r: 'homogène', f: ['hétérogène'], e: 'Une fois bien remué, on ne distingue plus l\'eau et le sirop : le mélange est <strong>homogène</strong>.', n: 1 },
 ];
@@ -1549,7 +1549,7 @@ const B_DIGESTION = [
   { q: 'À quoi servent les dents ?', r: 'à couper et broyer les aliments', f: ['à digérer les nutriments', 'à respirer'], e: 'Les <strong>incisives</strong> coupent, les canines déchirent, les <strong>molaires</strong> broient.' },
   { q: 'Comment nommer les très petits éléments, issus des aliments, qui passent dans le sang ?', r: 'les nutriments', f: ['les excréments', 'les sucs'], e: 'Les <strong>nutriments</strong> : le sang les apporte à toutes les parties du corps.', n: 1 },
   { q: 'À quoi servent les sucs digestifs (salive, suc gastrique…) ?', r: 'transformer les aliments en nutriments', f: ['colorer les aliments', 'refroidir l\'estomac'], e: 'Les <strong>sucs digestifs</strong> découpent les aliments en morceaux minuscules : les nutriments.', n: 1 },
-  { q: 'Pourquoi faut-il bien mâcher ?', r: 'pour faciliter la digestion', f: ['pour avaler plus vite', 'ça ne sert à rien'], e: 'Des morceaux plus petits sont plus vite <strong>transformés</strong> par les sucs digestifs.', n: 1 },
+  { q: 'Pourquoi est-ce qu\'il faut bien mâcher ?', r: 'pour faciliter la digestion', f: ['pour avaler plus vite', 'ça ne sert à rien'], e: 'Des morceaux plus petits sont plus vite <strong>transformés</strong> par les sucs digestifs.', n: 1 },
   { q: 'Quel est le rôle du foie et du pancréas dans la digestion ?', r: 'fabriquent des sucs qui aident la digestion', f: ['font partie du tube digestif', 'servent à respirer'], e: 'Le foie et le pancréas ne sont pas traversés par les aliments, mais ils envoient leurs <strong>sucs digestifs</strong> dans l\'intestin.', n: 1 },
   { q: 'À quoi servent les fibres des fruits, des légumes et du pain complet ?', r: 'aident l\'intestin à bien fonctionner', f: ['sont dangereuses', 'ne servent à rien'], e: 'Les <strong>fibres</strong> ne sont pas digérées, mais elles aident les restes à avancer dans l\'intestin.', n: 1 },
 ];
@@ -1610,7 +1610,7 @@ const B_BIODIV = [
   { q: 'De quels animaux est-ce que les oiseaux descendent ?', r: 'de dinosaures', f: ['des poissons volants', 'des chauves-souris'], e: 'Des fossiles de dinosaures à plumes le montrent : les <strong>oiseaux</strong> sont des descendants de dinosaures.', n: 1 },
   { q: 'Qu\'est-ce qui se passe quand on coupe une forêt pour construire une route ?', r: 'détruit le milieu de vie de nombreuses espèces', f: ['n\'a aucun effet sur les animaux', 'augmente la biodiversité'], e: 'Détruire un <strong>milieu</strong> est la première cause de disparition des espèces.' },
   { q: 'Quelle action protège la biodiversité ?', r: 'laisser une haie et un coin de jardin sauvage', f: ['utiliser beaucoup d\'insecticides', 'goudronner les jardins'], e: 'Les haies et les coins sauvages offrent <strong>abri et nourriture</strong> aux insectes, aux oiseaux, aux hérissons.' },
-  { q: 'Pourquoi les abeilles sont-elles si importantes ?', r: 'elles pollinisent beaucoup de plantes que nous mangeons', f: ['elles mangent les moustiques', 'elles nettoient l\'eau'], e: 'En transportant le pollen, elles permettent aux fleurs de devenir des <strong>fruits</strong> : sans pollinisateurs, beaucoup de fruits et légumes disparaîtraient.', n: 1 },
+  { q: 'Pourquoi est-ce que les abeilles sont si importantes ?', r: 'elles pollinisent beaucoup de plantes que nous mangeons', f: ['elles mangent les moustiques', 'elles nettoient l\'eau'], e: 'En transportant le pollen, elles permettent aux fleurs de devenir des <strong>fruits</strong> : sans pollinisateurs, beaucoup de fruits et légumes disparaîtraient.', n: 1 },
   { q: 'Une espèce venue d\'ailleurs se répand et nuit aux espèces locales. Comment nommer cette espèce ?', r: 'invasive', f: ['éteinte', 'fossile'], e: 'Une espèce <strong>invasive</strong> (comme le frelon asiatique en France) prend la place des espèces locales.', n: 1 },
   { q: 'À quoi servent les parcs nationaux et les réserves naturelles ?', r: 'protéger des milieux et leurs espèces', f: ['élever des animaux pour les manger', 'construire des usines'], e: 'Ce sont des espaces <strong>protégés</strong> où la nature est préservée.', n: 1 },
   { q: 'Quelles sont les conséquences de la pollution des rivières par des produits chimiques ?', r: 'peut tuer les poissons et les plantes aquatiques', f: ['nourrit les poissons', 'n\'a aucun effet'], e: 'Les produits toxiques empoisonnent les êtres vivants du milieu, et toute la <strong>chaîne alimentaire</strong> est touchée.', n: 1 },
@@ -1853,7 +1853,7 @@ const B_MASSE = [
   { q: 'Quelle est l\'unité de masse du système international ?', r: 'le kilogramme', f: ['le litre', 'le mètre'], e: 'Le <strong>kilogramme</strong> (kg). On utilise aussi le gramme et la tonne.' },
   { q: 'Pour lire le volume dans une éprouvette, où doit être l\'œil ?', r: 'à la hauteur du bas du ménisque', f: ['au-dessus de l\'éprouvette', 'en dessous de l\'éprouvette'], e: 'La surface de l\'eau est un peu creusée (le <strong>ménisque</strong>) : on lit le bas de ce creux, l\'œil à sa hauteur.', n: 1 },
   { q: 'Quelle est la masse d\'un litre d\'eau ?', r: '1 kg', f: ['1 g', '10 kg'], e: '1 L d\'eau pèse environ <strong>1 kg</strong> (1 mL d\'eau pèse 1 g). Ce n\'est pas vrai pour tous les liquides : 1 L d\'huile pèse moins.', n: 1 },
-  { q: '1 L d\'huile et 1 L d\'eau ont-ils la même masse ?', r: 'Non, l\'huile est plus légère', f: ['Oui, même volume donc même masse'], e: 'Même volume ne veut pas dire même masse : l\'huile est <strong>moins dense</strong> que l\'eau (c\'est pourquoi elle flotte).', n: 1 },
+  { q: 'Est-ce que 1 L d\'huile et 1 L d\'eau ont la même masse ?', r: 'Non, l\'huile est plus légère', f: ['Oui, même volume donc même masse'], e: 'Même volume ne veut pas dire même masse : l\'huile est <strong>moins dense</strong> que l\'eau (c\'est pourquoi elle flotte).', n: 1 },
   { q: 'Masse et volume, est-ce la même chose ?', r: 'Non : la masse se mesure en kg, le volume en L ou en m³', f: ['Oui, ce sont deux mots pour la même chose'], e: 'La <strong>masse</strong> (kg) dit combien de matière il y a ; le <strong>volume</strong> (L, m³) dit quelle place elle occupe. Un kilo de plumes prend beaucoup plus de place qu\'un kilo de plomb !' },
 ];
 GEN.masse = genMixte(B_MASSE, 'Masse et volume', fabMasse, 0.6);
@@ -1885,7 +1885,7 @@ const B_CIRC65 = [
   { q: 'Dans un circuit en série, qu\'est-ce qui arrive si une lampe grille ?', r: 'toutes les lampes s\'éteignent', f: ['les autres brillent encore', 'les autres brillent plus fort'], e: 'En <strong>série</strong>, il n\'y a qu\'une boucle : elle est coupée, plus rien ne fonctionne.' },
   { q: 'Comment sont branchées les lampes et les prises d\'une maison ?', r: 'en dérivation', f: ['en série'], e: 'En <strong>dérivation</strong>, chaque appareil fonctionne même si on en éteint un autre.' },
   { q: 'Un appareil électrique qui fonctionne chauffe toujours un peu. Comment nommer cette chaleur ?', r: 'de l\'énergie perdue (énergie thermique)', f: ['de l\'énergie créée', 'impossible'], e: 'L\'énergie ne disparaît pas et ne se crée pas : une partie devient de la <strong>chaleur</strong>, souvent inutile. On parle de pertes.', n: 1 },
-  { q: 'L\'énergie peut-elle disparaître ?', r: 'Non, elle se transforme', f: ['Oui, elle s\'use'], e: 'L\'énergie se <strong>conserve</strong> : elle passe d\'une forme à une autre (l\'énergie électrique d\'une lampe devient de la lumière et de la chaleur), mais elle ne disparaît pas.', n: 1 },
+  { q: 'Est-ce que l\'énergie peut disparaître ?', r: 'Non, elle se transforme', f: ['Oui, elle s\'use'], e: 'L\'énergie se <strong>conserve</strong> : elle passe d\'une forme à une autre (l\'énergie électrique d\'une lampe devient de la lumière et de la chaleur), mais elle ne disparaît pas.', n: 1 },
   { q: 'Deux lampes en série, avec une seule pile : comment est-ce qu\'elles brillent ?', r: 'moins fort qu\'une seule lampe', f: ['plus fort qu\'une seule lampe', 'exactement pareil'], e: 'En série, les lampes se <strong>partagent</strong> la tension de la pile : chacune brille moins.', n: 1 },
 ];
 GEN.circuits65 = genMixte(B_CIRC65, 'Circuits en série et en dérivation', fabDeuxLampes, 0.7);
@@ -1946,7 +1946,7 @@ const B_CELLULE = [
   { q: 'De combien de cellules est formé l\'être humain ? Quel mot le décrit ?', r: 'pluricellulaire', f: ['unicellulaire'], e: 'Nous sommes faits de milliers de milliards de cellules : nous sommes <strong>pluricellulaires</strong>.' },
   { q: 'Qu\'a une cellule végétale qu\'une cellule animale n\'a pas ?', r: 'une paroi et des chloroplastes', f: ['un noyau', 'une membrane'], e: 'La cellule végétale a une <strong>paroi</strong> rigide autour de la membrane et des <strong>chloroplastes</strong> verts (pour la photosynthèse).', n: 1 },
   { q: 'Qu\'est-ce que les chloroplastes donnent aux plantes ?', r: 'leur couleur verte', f: ['leur odeur', 'leurs racines'], e: 'Ils contiennent la <strong>chlorophylle</strong>, verte, qui capte la lumière.', n: 1 },
-  { q: 'Les bactéries ont-elles un noyau ?', r: 'Non', f: ['Oui, comme toutes les cellules'], e: 'Les bactéries sont des cellules <strong>sans noyau</strong> : leur ADN flotte dans le cytoplasme.', n: 1 },
+  { q: 'Est-ce que les bactéries ont un noyau ?', r: 'Non', f: ['Oui, comme toutes les cellules'], e: 'Les bactéries sont des cellules <strong>sans noyau</strong> : leur ADN flotte dans le cytoplasme.', n: 1 },
 ];
 GEN.cellule = genMixte(B_CELLULE, 'La cellule', fabMicroscope, 0.25);
 
@@ -1969,7 +1969,7 @@ const B_MICROBES = [
   { q: 'Grâce à quoi est-ce que la pâte à pain gonfle ?', r: 'la levure, un champignon microscopique', f: ['des bactéries du yaourt', 'l\'eau chaude seulement'], e: 'La <strong>levure</strong> transforme les sucres de la farine et rejette du gaz carbonique : les bulles font gonfler la pâte.' },
   { q: 'Comment nommer la transformation d\'un aliment par des micro-organismes ?', r: 'la fermentation', f: ['la germination', 'la cuisson'], e: 'La <strong>fermentation</strong> donne le yaourt, le fromage, le pain, la choucroute…' },
   { q: 'Que sont les micro-organismes ?', r: 'des êtres vivants invisibles à l\'œil nu', f: ['des poussières', 'des minéraux'], e: 'Bactéries, levures : ce sont des <strong>êtres vivants</strong> microscopiques.' },
-  { q: 'Tous les microbes sont-ils dangereux ?', r: 'Non, beaucoup sont utiles', f: ['Oui, tous rendent malade'], e: 'La plupart sont <strong>inoffensifs</strong> ou utiles : fermentations, digestion (nos intestins en contiennent des milliards), décomposition.' },
+  { q: 'Est-ce que tous les microbes sont dangereux ?', r: 'Non, beaucoup sont utiles', f: ['Oui, tous rendent malade'], e: 'La plupart sont <strong>inoffensifs</strong> ou utiles : fermentations, digestion (nos intestins en contiennent des milliards), décomposition.' },
   { q: 'Pourquoi est-ce qu\'on met les aliments au réfrigérateur ?', r: 'ralentit la multiplication des microbes', f: ['tue tous les microbes', 'les fait se multiplier plus vite'], e: 'Le froid <strong>ralentit</strong> les microbes sans les tuer. La cuisson à haute température, elle, en tue beaucoup.', n: 1 },
   { q: 'En quoi consiste la pasteurisation, inventée par Pasteur ?', r: 'chauffer un aliment pour tuer la plupart des microbes', f: ['le congeler', 'ajouter des microbes'], e: 'On chauffe le lait par exemple vers 72 °C quelques secondes : les microbes dangereux sont détruits et il se conserve plus longtemps.', n: 1 },
   { q: 'Que cherche à faire l\'agriculture raisonnée ?', r: 'produire en limitant les engrais et les pesticides', f: ['utiliser le plus de pesticides possible', 'ne rien produire'], e: 'Elle utilise engrais et traitements <strong>seulement quand il le faut</strong>, pour protéger les sols, l\'eau et la santé.', n: 1 },
@@ -2051,12 +2051,12 @@ const B_SYSTSOL = [
   { q: 'Qu\'est-ce qui rend surtout la vie possible sur Terre ?', r: 'de l\'eau liquide', f: ['beaucoup de volcans', 'des anneaux'], e: 'Grâce à sa <strong>distance au Soleil</strong>, la Terre n\'est ni trop chaude ni trop froide : l\'eau y reste liquide.' },
   { q: 'Quel est le rôle de l\'atmosphère de la Terre ?', r: 'nous protège et garde une température douce', f: ['n\'existe pas', 'est faite d\'eau liquide'], e: 'L\'<strong>atmosphère</strong> filtre certains rayons du Soleil et garde la chaleur (effet de serre naturel).' },
   { q: 'Quel type de planètes sont Jupiter et Saturne ?', r: 'gazeuses, géantes', f: ['rocheuses, petites', 'en glace d\'eau'], e: 'Jupiter, Saturne, Uranus, Neptune : planètes <strong>géantes gazeuses</strong>. Mercure, Vénus, la Terre, Mars : planètes <strong>rocheuses</strong>.' },
-  { q: 'Pourquoi n\'y a-t-il pas d\'eau liquide à la surface de Vénus ?', r: 'il y fait beaucoup trop chaud', f: ['il y fait trop froid', 'elle est trop loin du Soleil'], e: 'Vénus a une atmosphère épaisse qui crée un effet de serre énorme : plus de 450 °C ! L\'eau ne peut pas y être liquide.', n: 1 },
+  { q: 'Pourquoi est-ce qu\'il n\'y a pas d\'eau liquide à la surface de Vénus ?', r: 'il y fait beaucoup trop chaud', f: ['il y fait trop froid', 'elle est trop loin du Soleil'], e: 'Vénus a une atmosphère épaisse qui crée un effet de serre énorme : plus de 450 °C ! L\'eau ne peut pas y être liquide.', n: 1 },
   { q: 'Sur Mars aujourd\'hui, sous quelle forme se trouve surtout l\'eau ?', r: 'sous forme de glace', f: ['dans de grands océans', 'nulle part, jamais'], e: 'Mars est froide et son atmosphère très mince : l\'eau y est surtout en <strong>glace</strong> (aux pôles, dans le sol). Elle a peut-être coulé autrefois.', n: 1 },
   { q: 'Quelle est la différence entre la météo et le climat ?', r: 'la météo, c\'est le temps d\'un jour ; le climat, la moyenne sur 30 ans', f: ['ce sont deux mots pour la même chose', 'le climat, c\'est la météo de demain'], e: '<strong>Météo</strong> : quelques jours. <strong>Climat</strong> : moyenne sur une trentaine d\'années.', n: 1 },
   { q: 'Où et quand sont apparues les premières formes de vie sur Terre ?', r: 'dans les océans, il y a plus de 3,5 milliards d\'années', f: ['sur la terre ferme il y a 1 000 ans', 'avec les dinosaures'], e: 'Les plus anciennes traces de vie (des êtres <strong>unicellulaires</strong>) ont plus de 3,5 milliards d\'années, dans les océans.', n: 1 },
   { q: 'La Lune n\'a pas d\'atmosphère. Quelle en est la conséquence ?', r: 'il y fait très chaud le jour et très froid la nuit', f: ['il y pleut souvent', 'on peut y respirer'], e: 'Sans atmosphère pour garder la chaleur, la température passe de plus de 100 °C à moins de −150 °C.', n: 1 },
-  { q: 'La Terre est-elle la seule planète du système solaire où l\'on connaît la vie ?', r: 'Oui, à ce jour', f: ['Non, on en a trouvé sur Mars'], e: 'Les scientifiques cherchent, mais pour l\'instant la <strong>Terre</strong> est la seule planète où la vie est connue.' },
+  { q: 'Est-ce que la Terre est la seule planète du système solaire où l\'on connaît la vie ?', r: 'Oui, à ce jour', f: ['Non, on en a trouvé sur Mars'], e: 'Les scientifiques cherchent, mais pour l\'instant la <strong>Terre</strong> est la seule planète où la vie est connue.' },
   { q: 'Les planètes rocheuses sont Mercure, Vénus, la Terre, et laquelle encore ?', r: 'Mars', f: ['Jupiter', 'Neptune'], e: 'Les quatre planètes <strong>rocheuses</strong>, les plus proches du Soleil : Mercure, Vénus, la Terre, <strong>Mars</strong>.' },
 ];
 GEN.systsol = genBanque(B_SYSTSOL, 'La Terre dans le système solaire');
@@ -2086,7 +2086,7 @@ const B_STRUCT = [
   { q: 'Quel matériau est-ce qu\'on choisit pour le cadre d\'un vélo de course ?', r: 'à la fois léger et résistant (aluminium, carbone)', f: ['lourd et fragile', 'mou comme le caoutchouc'], e: 'Le choix d\'un matériau tient compte de ses <strong>propriétés</strong> (masse, résistance, prix).', n: 1 },
   { q: 'Pourquoi est-ce qu\'un tabouret à trois pieds est intéressant ?', r: 'est toujours stable, même sur un sol irrégulier', f: ['est moins stable qu\'à quatre pieds sur sol plat', 'tombe toujours'], e: 'Trois points forment toujours un plan : les trois pieds touchent le sol, il <strong>ne boite jamais</strong>.', n: 1 },
   { q: 'Une étagère chargée de livres se courbe au milieu. Quelle sollicitation est-ce qu\'elle subit ?', r: 'la flexion', f: ['la traction', 'la torsion'], e: 'Elle se <strong>courbe</strong> sous la charge : flexion.' },
-  { q: 'Pourquoi les poutres métalliques ont-elles souvent une forme en « I » ?', r: 'pour résister à la flexion avec peu de matière', f: ['pour être plus jolies', 'pour être plus lourdes'], e: 'La forme en <strong>I</strong> met la matière là où elle travaille le plus : la poutre est rigide et légère.', n: 1 },
+  { q: 'Pourquoi est-ce que les poutres métalliques ont souvent une forme en « I » ?', r: 'pour résister à la flexion avec peu de matière', f: ['pour être plus jolies', 'pour être plus lourdes'], e: 'La forme en <strong>I</strong> met la matière là où elle travaille le plus : la poutre est rigide et légère.', n: 1 },
 ];
 GEN.struct = genBanque(B_STRUCT, 'Matériaux et structures');
 
@@ -2521,7 +2521,7 @@ const QUIZ = {
     { q: 'Avec quel instrument est-ce qu\'on mesure la température ?', r: 'un thermomètre', f: ['une balance', 'un chronomètre'], e: 'Le <strong>thermomètre</strong> mesure la température en degrés Celsius (°C).' },
     { q: 'Quand une flaque sèche au soleil, qu\'est-ce qui arrive à l\'eau ?', r: 's\'évapore', f: ['gèle', 'se condense'], e: 'L\'eau devient de la vapeur invisible : elle <strong>s\'évapore</strong>.' },
     { q: 'Est-ce qu\'on peut voir l\'air ?', r: 'de la matière invisible', f: ['du vide', 'un liquide'], e: 'L\'air est de la <strong>matière</strong> : il occupe de la place et il pèse.' },
-    { q: 'L\'air pèse-t-il quelque chose ?', r: 'Oui, un peu', f: ['Non, rien du tout'], e: 'Oui : un litre d\'air pèse un peu plus d\'<strong>un gramme</strong>.' },
+    { q: 'Est-ce que l\'air pèse quelque chose ?', r: 'Oui, un peu', f: ['Non, rien du tout'], e: 'Oui : un litre d\'air pèse un peu plus d\'<strong>un gramme</strong>.' },
     { q: 'On peut serrer l\'air dans une seringue bouchée. Quel mot décrit l\'air ?', r: 'compressible', f: ['incompressible', 'solide'], e: 'L\'air est <strong>compressible</strong> : on peut le comprimer.' },
     { q: 'Que désigne le vent ?', r: 'de l\'air en mouvement', f: ['de la vapeur', 'du bruit'], e: 'Le vent est de l\'<strong>air qui se déplace</strong>.' },
     { q: 'Pour une même distance, qui est le plus rapide ?', r: 'le moins de temps', f: ['le plus de temps'], e: 'Même distance : le plus rapide met <strong>le moins de temps</strong>.' },
@@ -2545,7 +2545,7 @@ const QUIZ = {
     { q: 'Une graine commence à pousser. Quel verbe décrit cela ?', r: 'germe', f: ['fleurit', 'fane'], e: 'La graine <strong>germe</strong>.' },
     { q: 'Où se trouvent les graines ?', r: 'le fruit', f: ['la racine', 'la feuille'], e: 'La fleur devient un <strong>fruit</strong> qui contient les graines.' },
     { q: 'Combien d\'heures de sommeil par nuit à ton âge, environ ?', r: 10, u: 'h', e: 'Environ <strong>10 heures</strong> (entre 9 et 12 heures).', v: 'Combien d\'heures de sommeil par nuit à ton âge, environ ?' },
-    { q: 'Combien de fois par jour se brosse-t-on les dents ?', r: 2, e: '<strong>Deux fois</strong> par jour, matin et soir, pendant 2 minutes.' },
+    { q: 'Combien de fois par jour est-ce qu\'on se brosse les dents ?', r: 2, e: '<strong>Deux fois</strong> par jour, matin et soir, pendant 2 minutes.' },
     { q: 'Combien de fruits et légumes par jour, au moins ?', r: 5, e: '<strong>Au moins 5</strong> fruits et légumes par jour.' },
     { q: 'Comment nommer les dents qui tombent vers 6 ans ?', r: 'les dents de lait', f: ['les dents de sagesse', 'les dents définitives'], e: 'Les <strong>dents de lait</strong> tombent et laissent la place aux dents définitives.' },
   ],
@@ -2606,7 +2606,7 @@ Object.assign(QUIZ, {
     { q: 'En quoi est-ce qu\'un moteur électrique transforme l\'électricité ?', r: 'mouvement', f: ['lumière', 'son'], e: 'Le moteur transforme l\'énergie électrique en <strong>mouvement</strong>.' },
     { q: 'Quels signaux est-ce que le téléphone portable utilise ?', r: 'radio', f: ['sonores', 'lumineux'], e: 'Des <strong>ondes radio</strong>, invisibles.' },
     { q: 'À quoi sert un signal ?', r: 'transmettre une information', f: ['produire de l\'énergie'], e: 'Un signal transporte une <strong>information</strong>.' },
-    { q: 'Le son peut-il se propager dans le vide ?', r: 'Non', f: ['Oui'], e: 'Le son a besoin de matière : <strong>pas de son dans le vide</strong>.' },
+    { q: 'Est-ce que le son peut se propager dans le vide ?', r: 'Non', f: ['Oui'], e: 'Le son a besoin de matière : <strong>pas de son dans le vide</strong>.' },
   ],
   'cm-vivant': [
     { q: 'Qu\'est-ce qu\'on regarde pour classer les êtres vivants ?', r: 'les attributs qu\'ils partagent', f: ['où ils vivent', 'ce qu\'ils mangent'], e: 'On classe selon ce qu\'ils <strong>ont</strong> en commun.' },
@@ -2667,7 +2667,7 @@ Object.assign(QUIZ, {
     { q: 'Une voiture parcourt 120 km en 2 h. À combien de km/h est-ce qu\'elle roule ?', r: 60, u: 'km/h', e: 'En divisant 120 kilomètres par 2 heures, on trouve une vitesse de <strong>60 km/h</strong>.', v: 'Une voiture qui parcourt 120 kilomètres en 2 heures roule à combien de kilomètres heure ?' },
     { q: 'Deux lampes sont l\'une après l\'autre sur une seule boucle. Comment est-ce qu\'elles sont branchées ?', r: 'en série', f: ['en dérivation'], e: '<strong>En série</strong>.' },
     { q: 'Comment sont branchées les prises d\'une maison ?', r: 'en dérivation', f: ['en série'], e: '<strong>En dérivation</strong> : chaque appareil a sa boucle.' },
-    { q: 'L\'énergie peut-elle disparaître ?', r: 'Non, elle se transforme', f: ['Oui'], e: 'L\'énergie se <strong>conserve</strong> ; une partie devient souvent de la chaleur.' },
+    { q: 'Est-ce que l\'énergie peut disparaître ?', r: 'Non, elle se transforme', f: ['Oui'], e: 'L\'énergie se <strong>conserve</strong> ; une partie devient souvent de la chaleur.' },
     { q: 'Comment sont les particules dans un gaz ?', r: 'très éloignées et agitées', f: ['serrées et ordonnées', 'serrées et en désordre'], e: 'Gaz : particules <strong>très éloignées</strong>.' },
     { q: 'Comment sont les particules dans un solide ?', r: 'serrées et ordonnées', f: ['très éloignées', 'serrées et en désordre'], e: 'Solide : <strong>serrées et ordonnées</strong>.' },
     { q: 'Lors d\'un changement d\'état, qu\'est-ce qui arrive à la masse ?', r: 'se conserve', f: ['augmente', 'diminue'], e: 'La masse se <strong>conserve</strong>.' },
@@ -2736,7 +2736,7 @@ Object.assign(QUIZ, {
     { q: 'En série, que font les tensions ?', r: 's\'additionnent', f: ['sont égales', 'sont nulles'], e: 'Dans un circuit en série, la tension totale est égale à la somme des tensions de chaque dipôle.' },
     { q: 'Quelle est la vitesse du son dans l\'air, en mètres par seconde ?', r: 340, u: 'm/s', e: 'Environ <strong>340 m/s</strong>.', v: 'La vitesse du son dans l\'air est d\'environ combien de mètres par seconde ?' },
     { q: 'Quelle est la vitesse de la lumière ?', r: '300 000 km/s', f: ['340 m/s', '300 km/h'], e: '<strong>300 000 km/s</strong>.' },
-    { q: 'Le son peut-il se propager dans le vide ?', r: 'Non', f: ['Oui'], e: 'Non : il lui faut de la <strong>matière</strong>.' },
+    { q: 'Est-ce que le son peut se propager dans le vide ?', r: 'Non', f: ['Oui'], e: 'Non : il lui faut de la <strong>matière</strong>.' },
     { q: 'Que contient le noyau d\'un atome ?', r: 'des protons et des neutrons', f: ['des électrons', 'des molécules'], e: '<strong>Protons</strong> et <strong>neutrons</strong>.' },
     { q: 'Quelle est la charge électrique d\'un atome ?', r: 'neutre', f: ['positif', 'négatif'], e: 'Autant d\'électrons que de protons : <strong>neutre</strong>.' },
     { q: 'Comment est une solution de pH inférieur à 7 ?', r: 'acide', f: ['basique', 'neutre'], e: 'pH &lt; 7 : <strong>acide</strong>.' },
@@ -3262,7 +3262,7 @@ const SCENES_CE = {
   'Un <strong>glaçon</strong> est de l\'eau. Dans quel état ?': ['cuisine', [e('glacon', 50, 3)]],
   'Dans quel état est le <strong>miel</strong> ?': ['cuisine', [e('table', 50, 2.4), e('miel', 50, 2, {}, 150), e('abeille', 78, 1.6, {}, 80)]],
   'Quelle forme prend un liquide ?': ['cuisine', [e('verreEau', 30, 3), e('bouteille', 70, 3)]],
-  'Peut-on prendre un liquide entre ses doigts ?': ['maison', [e('leo', 50, 1.6, { bras: 'tend' }), e('gouttes', 64, 1.6, {}, 150)]],
+  'Est-ce qu\'on peut prendre un liquide entre ses doigts ?': ['maison', [e('leo', 50, 1.6, { bras: 'tend' }), e('gouttes', 64, 1.6, {}, 150)]],
   'On verse l\'eau d\'un verre dans une bouteille. Qu\'est-ce qui arrive à l\'eau ?': [['cuisine', [e('verreEau', 50, 3)]], ['cuisine', [e('bouteille', 50, 3.2)]]],
   'Pour transformer de l\'eau liquide en glace, où est-ce qu\'on la met ?': ['cuisine', [e('verreEau', 30, 2.4), e('frigo', 70, 1.9)]],
   'Un solide a une <strong>forme propre</strong>. Qu\'est-ce que cela veut dire ?': ['maison', [e('pierre', 30, 2.4), e('cadeau', 70, 2)]],
@@ -3289,7 +3289,7 @@ const SCENES_CE = {
   'Quand l\'eau gèle, que devient son volume ?': [['cuisine', [e('bouteille', 50, 3.2)]], ['neige', [e('bouteille', 50, 3.2, {}, null), e('eclairs', 62, 1, {}, 110)]]],
   'On fait fondre un glaçon de 20 g. Quelle est la masse de l\'eau obtenue ?': [['cuisine', [e('balance', 50, 2.4), e('glacon', 50, 1.4, {}, 160)]], ['cuisine', [e('balance', 50, 2.4), e('verreEau', 50, 1.4, {}, 160)]]],
   /* ---------- L'air ---------- */
-  'L\'air est-il de la matière ?': ['parc', [e('arbre', 30, 1.6), e('nuage', 70, 1.4, {}, 70), e('mouvement', 60, 1, {}, 120)]],
+  'Est-ce que l\'air est de la matière ?': ['parc', [e('arbre', 30, 1.6), e('nuage', 70, 1.4, {}, 70), e('mouvement', 60, 1, {}, 120)]],
   'Qu\'est-ce qu\'il y a dans une bouteille « vide » et bouchée ?': ['cuisine', [e('bouteille', 50, 3.4)]],
   'Que désigne le <strong>vent</strong> ?': ['parc', [e('arbre', 35, 1.8), e('mouvement', 75, 1.6, {}, 110), e('feuilles', 80, 1.6, {}, 140)]],
   'Comment montrer que l\'air existe ?': ['mer', [e('bouteille', 50, 3, {}, 200), e('bulles', 54, 1.6, {}, 120)]],
@@ -3301,7 +3301,7 @@ const SCENES_CE = {
   'On bouche le bout d\'une seringue pleine d\'air et on pousse le piston : il s\'enfonce un peu. Comment qualifier l\'air ?': ['classe', [e('seringue', 50, 2.6, {}, 150)]],
   'On comprime l\'air d\'une seringue bouchée, puis on lâche le piston. Qu\'est-ce qui se passe ?': ['classe', [e('seringue', 50, 2.6, {}, 150)]],
   'De quoi est rempli un pneu de vélo ?': ['rue', [e('velo', 50, 2.2)]],
-  'Pourquoi un parachute ralentit-il la chute ?': ['ciel', [e('parachute', 50, 1.8, {}, 190)]],
+  'Pourquoi est-ce qu\'un parachute ralentit la chute ?': ['ciel', [e('parachute', 50, 1.8, {}, 190)]],
   /* ---------- Mouvements et énergie ---------- */
   'Quel instrument est-ce que j\'utilise pour mesurer la distance parcourue par une petite voiture ?': ['maison', [e('voiture', 30, .9), e('metre', 70, 1.8)]],
   'Quel instrument est-ce qu\'on utilise pour mesurer une durée ?': ['parc', [e('hugo', 30, 1.4, { bras: 'deux' }), e('chrono', 70, 2.2)]],
@@ -3312,7 +3312,7 @@ const SCENES_CE = {
   'Grâce à quoi est-ce qu\'un voilier avance ?': ['mer', [e('voilier', 50, 2, {}, 140), e('mouvement', 26, 1.2, {}, 90)]],
   'Qu\'est-ce qu\'il faut faire pour faire bouger un objet immobile ?': ['parc', [e('ballon', 50, 2)]],
   'Pour comparer deux lancers de balle, qu\'est-ce qu\'on mesure ?': ['parc', [e('tom', 20, 1.3, { bras: 'haut' }), e('ballon', 80, 1.6)]],
-  'Quelle unité utilise-t-on pour une distance ?': ['classe', [e('regle', 50, 2.4, {}, 150)]],
+  'Quelle unité est-ce qu\'on utilise pour une distance ?': ['classe', [e('regle', 50, 2.4, {}, 150)]],
   'Une voiture A fait 10 m en 5 secondes, une voiture B fait 10 m en 8 secondes. Quelle est la plus rapide ?': ['route', [e('voiture', 30, .8, {}, 150), e('voiture', 70, .8, { c: '#3498db' }), e('chrono', 88, 1.4, {}, 70)]],
   'Comment descend une petite voiture lâchée en haut d\'une pente ?': ['montagne', [e('voiture', 30, .7, {}, 110)]],
   'À quoi est-ce que le vent et l\'eau qui coule peuvent servir ?': [['ferme', [e('eolienne', 50, 1.6)]], ['jardin', [e('moulinEau', 45, 1.8)]]],
@@ -3325,13 +3325,13 @@ const SCENES_CE = {
   'De quoi est-ce qu\'une plante a besoin pour vivre ?': ['jardin', [e('plantePot', 50, 2.4), e('soleil', 82, 1, {}, 40)]],
   'De quoi est-ce qu\'un animal a besoin pour vivre ?': ['maison', [e('chien', 40, 2.2, { c: '#c8874b' }), e('gamelle', 72, 2)]],
   'Qu\'est-ce qui arrive à une plante qu\'on n\'arrose plus ?': [['maison', [e('plantePot', 50, 2.6)]], ['maison', [e('plantePot', 50, 2.6, { n: 'fanee' })]]],
-  'Un robot qui bouge et qui parle est-il vivant ?': ['maison', [e('robot', 50, 2.2), e('bulle', 62, 1, { t: 'Bonjour !' }, 70)]],
+  'Est-ce qu\'un robot qui bouge et qui parle est vivant ?': ['maison', [e('robot', 50, 2.2), e('bulle', 62, 1, { t: 'Bonjour !' }, 70)]],
   'De quoi est-ce qu\'un chat a besoin ?': ['maison', [e('chat', 40, 2.4), e('gamelle', 72, 2)]],
   'Une poule pond des œufs. Qu\'est-ce que cela montre ?': ['ferme', [e('poule', 40, 2.4), e('oeufs', 70, 2)]],
-  'Le feu grandit et bouge. Est-il vivant ?': ['foret', [e('flammes', 40, 2.4), e('sapin', 85, 1.4)]],
+  'Le feu grandit et bouge. Est-ce qu\'il est vivant ?': ['foret', [e('flammes', 40, 2.4), e('sapin', 85, 1.4)]],
   'Une feuille morte est tombée de l\'arbre. Est-ce qu\'elle est vivante ?': ['foret', [e('arbre', 30, 1.6), e('feuilles', 66, 2.4)]],
-  'Les poissons respirent-ils ?': ['mer', [e('poisson', 50, 3, {}, 170), e('bulles', 64, 1.4, {}, 130)]],
-  'Les plantes respirent-elles ?': ['jardin', [e('plantePot', 50, 2.6)]],
+  'Est-ce que les poissons respirent ?': ['mer', [e('poisson', 50, 3, {}, 170), e('bulles', 64, 1.4, {}, 130)]],
+  'Est-ce que les plantes respirent ?': ['jardin', [e('plantePot', 50, 2.6)]],
   'Qu\'est-ce qui arrive à une graine plantée dans le noir, avec de l\'eau ?': ['nuit', [e('plantePot', 50, 2.4, { n: 'pale' })]],
   /* ---------- Grandir et rester en bonne santé ---------- */
   'Qu\'est-ce qui arrive aux <strong>dents de lait</strong> ?': ['maison', [e('dent', 50, 3)]],
@@ -3425,7 +3425,7 @@ const SCENES_CE = {
   'On voit un fil électrique abîmé. Qu\'est-ce qu\'il faut faire ?': ['maison', [e('prise', 40, 2.4, {}, 170), e('eclairs', 66, 1, {}, 120)]],
   'Pourquoi est-ce qu\'il faut faire attention à l\'électricité des prises de la maison ?': ['maison', [e('prise', 50, 3, {}, 170)]],
   'Pour débrancher un appareil, sur quoi est-ce qu\'on tire ?': ['maison', [e('prise', 40, 2.4, {}, 170), e('lampe', 75, 1.6)]],
-  'Peut-on verser un produit ménager dans une bouteille de jus vide ?': ['cuisine', [e('flacon', 35, 2), e('bouteille', 70, 2.6)]],
+  'Est-ce qu\'on peut verser un produit ménager dans une bouteille de jus vide ?': ['cuisine', [e('flacon', 35, 2), e('bouteille', 70, 2.6)]],
   'Avec qui est-ce qu\'on prend des médicaments ?': ['maison', [e('medicaments', 50, 2.6)]],
   'Quel est le numéro d\'appel des <strong>pompiers</strong> en France ?': ['rue', [e('telephone', 50, 2.6)]],
   'Quel est le numéro d\'appel du <strong>SAMU</strong> (urgences médicales) ?': ['rue', [e('telephone', 50, 2.6)]],
@@ -3433,7 +3433,7 @@ const SCENES_CE = {
   'Sur un flacon, une <strong>flamme</strong> dans un losange rouge : qu\'est-ce que cela veut dire ?': ['maison', [e('flacon', 50, 2.8, { n: 'flamme' })]],
   'Sur un flacon, une <strong>tête de mort</strong> : qu\'est-ce que cela veut dire ?': ['maison', [e('flacon', 50, 2.8, { n: 'tete' })]],
   'Sur un flacon, un dessin de main et de matière <strong>rongées</strong> par un liquide : qu\'est-ce que cela veut dire ?': ['maison', [e('flacon', 50, 2.8, { n: 'corrosif' })]],
-  'Pourquoi met-on des cache-prises quand il y a un bébé à la maison ?': ['maison', [e('bebe', 35, 2), e('prise', 70, 1.8, {}, 170)]],
+  'Pourquoi est-ce qu\'on met des cache-prises quand il y a un bébé à la maison ?': ['maison', [e('bebe', 35, 2), e('prise', 70, 1.8, {}, 170)]],
   /* ---------- Le jour, la nuit, les saisons et le système solaire ---------- */
   'Pourquoi est-ce qu\'il y a le jour et la nuit ?': ['ciel', [e('soleilGrand', 25, 1.4, {}, 110), e('terre', 72, 2)]],
   'En combien de temps est-ce que la Terre fait un tour complet sur elle-même ?': ['ciel', [e('terre', 50, 2.6)]],
@@ -3469,7 +3469,7 @@ const SCENES_QUIZ_CE = {
   'Avec quel instrument est-ce qu\'on mesure la température ?': ['maison', [e('leo', 50, 1.6)]],
   'Quand une flaque sèche au soleil, qu\'est-ce qui arrive à l\'eau ?': ['jardin', [e('flaque', 45, 1.6), e('soleil', 80, 1.2, {}, 40)]],
   'Est-ce qu\'on peut voir l\'air ?': ['parc', [e('arbre', 30, 1.6), e('mouvement', 70, 1.4, {}, 120)]],
-  'L\'air pèse-t-il quelque chose ?': ['maison', [e('balance', 50, 2.6), e('ballonFete', 50, 1.4, {}, 210)]],
+  'Est-ce que l\'air pèse quelque chose ?': ['maison', [e('balance', 50, 2.6), e('ballonFete', 50, 1.4, {}, 210)]],
   'On peut serrer l\'air dans une seringue bouchée. Quel mot décrit l\'air ?': ['classe', [e('seringue', 50, 2.6, {}, 150)]],
   'Que désigne le vent ?': ['mer', [e('voilier', 50, 2, {}, 140), e('mouvement', 26, 1.2, {}, 90)]],
   'Pour une même distance, qui est le plus rapide ?': ['parc', [e('leo', 35, 1.3, { bras: 'deux' }), e('lina', 70, 1.3, { bras: 'deux' }), e('chrono', 88, 1.4, {}, 70)]],
@@ -3491,7 +3491,7 @@ const SCENES_QUIZ_CE = {
   'Une graine commence à pousser. Quel verbe décrit cela ?': ['jardin', [e('pousse', 50, 2.4)]],
   'Où se trouvent les graines ?': ['cuisine', [e('pommeCoupee', 50, 3)]],
   'Combien d\'heures de sommeil par nuit à ton âge, environ ?': ['nuit', [e('lit', 50, 2), e('zzz', 60, 1, {}, 120), e('lune', 82, 1, {}, 40)]],
-  'Combien de fois par jour se brosse-t-on les dents ?': ['maison', [e('brosseDents', 50, 2.2, {}, 150), e('dent', 80, 1.6, {}, 170)]],
+  'Combien de fois par jour est-ce qu\'on se brosse les dents ?': ['maison', [e('brosseDents', 50, 2.2, {}, 150), e('dent', 80, 1.6, {}, 170)]],
   'Combien de fruits et légumes par jour, au moins ?': ['marche', [e('panier', 50, 2.4), e('pomme', 40, 1.4, {}, 150), e('carotte', 58, 1.4, {}, 150)]],
   'Comment nommer les dents qui tombent vers 6 ans ?': ['maison', [e('lina', 50, 1.6, { visage: 'rit' }), e('dent', 75, 1.4, {}, 110)]],
   'Comment nommer ce à quoi sert un objet ?': ['classe', [e('ciseaux', 30, 2.4, {}, 170), e('parapluie', 70, 1.8)]],
@@ -3584,7 +3584,7 @@ plusCE(B_AIR, [
   ["Quel est le gaz de l'air que nous respirons qui est indispensable à la vie ?", "l'oxygène", ["la vapeur", "le sable"], "Nous avons besoin de l'<strong>oxygène</strong> (son nom exact est le dioxygène) de l'air pour vivre.", ['parc', [e('leo', 35, 1.4), e('arbre', 72, 1.6)]], { n: 1 }],
   ["Comment nommer un vent qui souffle très très fort ?", "une tempête", ["du brouillard", "une canicule"], "Une <strong>tempête</strong> est un vent très violent, qui peut casser des branches.", ['mer', [e('bateau', 50, 1.4), e('nuage', 30, 1.4, {}, 50)]]],
   ["Quand est-ce qu'un voilier n'avance pas ?", "il n'y a pas de vent", ["il fait soleil", "la mer est bleue"], "C'est le <strong>vent</strong> qui pousse la voile : sans vent, le voilier reste sur place.", ['mer', [e('voilier', 50, 1.8)]]],
-  ["On bouche le bout d'une seringue pleine d'air. Peut-on enfoncer le piston jusqu'au bout ?", "Non, l'air enfermé résiste", ["Oui, facilement", "Oui, l'air disparaît"], "L'air se laisse un peu comprimer, mais il prend toujours de la place : il <strong>résiste</strong> et repousse le piston.", ['classe', [e('seringue', 50, 2.4)]], { n: 1 }],
+  ["On bouche le bout d'une seringue pleine d'air. Est-ce qu'on peut enfoncer le piston jusqu'au bout ?", "Non, l'air enfermé résiste", ["Oui, facilement", "Oui, l'air disparaît"], "L'air se laisse un peu comprimer, mais il prend toujours de la place : il <strong>résiste</strong> et repousse le piston.", ['classe', [e('seringue', 50, 2.4)]], { n: 1 }],
   ["On appuie sur un sac en plastique gonflé et bien fermé. Qu\'est-ce qui se passe ?", "résiste, car il est plein d'air", ["s'écrase tout de suite à plat", "se remplit d'eau"], "Le sac est plein d'<strong>air</strong> : l'air enfermé prend de la place et résiste quand on appuie.", ['maison', [e('leo', 50, 1.4)]]],
   ["Pour savoir dans quel sens souffle le vent, qu\'est-ce qu\'on regarde ?", "un drapeau ou une manche à air", ["un thermomètre", "une balance"], "Le <strong>drapeau</strong> ou la manche à air se tournent dans le sens où va le vent.", ['plage', [e('parasol', 30, 1.6), e('voilier', 72, 1.2)]], { n: 1 }],
   ["Qu'est-ce que fait l'air chaud ?", "monte", ["descend", "reste toujours au sol"], "L'air chaud est plus léger que l'air froid : il <strong>monte</strong>. C'est pour ça qu'une montgolfière s'élève quand on chauffe l'air de son ballon.", ['ciel', [e('nuage', 50, 1.6, {}, 80)]], { n: 1 }],
@@ -3607,8 +3607,8 @@ plusCE(B_MOUV, [
   ["Où est-ce que notre corps trouve l'énergie pour courir et jouer ?", "dans la nourriture", ["dans les vêtements", "dans les chaussures"], "Les aliments donnent à notre corps l'<strong>énergie</strong> dont il a besoin pour bouger, grandir et réfléchir.", ['cuisine', [e('table', 50, 2.4), e('pain', 40, 1.4, {}, 131), e('pomme', 62, 1.4, {}, 131)]]],
   ["Qu\'est-ce que le Soleil nous apporte ?", "de la lumière et de la chaleur", ["de la pluie", "du bruit"], "Le Soleil nous envoie de la <strong>lumière</strong> et de la <strong>chaleur</strong> : c'est une source d'énergie.", ['jardin', [e('soleil', 70, 1.4, {}, 50), e('fleur', 30, 2)]]],
   ["À quoi correspond un mètre ?", "100 centimètres", ["10 centimètres", "1 000 centimètres"], "Un mètre équivaut à <strong>100 centimètres</strong>. Une règle de 20 cm mesure donc un cinquième de mètre.", ['classe', [e('metre', 50, 2)]], { n: 1 }],
-  ["Combien de secondes y a-t-il dans une minute ?", 60, null, "Une minute compte <strong>60 secondes</strong>.", ['classe', [e('chrono', 50, 2.4)]], { n: 1, u: 's', v: "Combien de secondes y a-t-il dans une minute ?" }],
-  ["Un enfant fait 5 fois le tour d'une cour de 20 m. Quelle distance a-t-il parcourue ?", 100, null, "Cinq tours de 20 mètres font <strong>100 mètres</strong>, puisque 5 fois 20 font 100.", ['parc', [e('garcon', 50, 1.4)]], { n: 1, u: 'm', v: "Un enfant fait 5 fois le tour d'une cour de 20 mètres. Quelle distance a-t-il parcourue, en mètres ?" }],
+  ["Combien de secondes est-ce qu'il y a dans une minute ?", 60, null, "Une minute compte <strong>60 secondes</strong>.", ['classe', [e('chrono', 50, 2.4)]], { n: 1, u: 's', v: "Combien de secondes est-ce qu'il y a dans une minute ?" }],
+  ["Un enfant fait 5 fois le tour d'une cour de 20 m. Quelle distance est-ce qu'il a parcourue ?", 100, null, "Cinq tours de 20 mètres font <strong>100 mètres</strong>, puisque 5 fois 20 font 100.", ['parc', [e('garcon', 50, 1.4)]], { n: 1, u: 'm', v: "Un enfant fait 5 fois le tour d'une cour de 20 mètres. Quelle distance a-t-il parcourue, en mètres ?" }],
   ["On tire vers soi la corde attachée à un chariot. Qu\'est-ce que fait le chariot ?", "avance vers nous", ["s'éloigne", "s'envole"], "Quand on <strong>tire</strong>, l'objet vient vers nous ; quand on <strong>pousse</strong>, il s'éloigne.", ['parc', [e('leo', 35, 1.4), e('corde', 60, 1.4)]]],
   ["Comment est-ce qu\'on fait avancer une trottinette ?", "pousse le sol avec le pied", ["souffle dessus", "la regarde"], "En <strong>poussant</strong> le sol avec le pied, on met la trottinette en mouvement.", ['rue', [e('lina', 50, 1.4)]]],
 ]);
@@ -3631,7 +3631,7 @@ plusCE(B_VIVANT, [
   ["D'où vient le bois d'une table ?", "d'origine vivante : il vient d'un arbre", ["d'origine minérale, comme la pierre", "du plastique"], "Le bois vient des <strong>arbres</strong> : c'est une matière d'origine vivante (végétale).", ['maison', [e('table', 50, 2.6)]], { n: 1 }],
   ["Est-ce que le sable et les cailloux sont vivants ?", "non vivants (des minéraux)", ["vivants", "d'origine animale"], "Le sable et les cailloux ne naissent pas, ne grandissent pas : ce sont des <strong>minéraux</strong>, non vivants.", ['plage', [e('tasSable', 35, 2), e('pierre', 70, 2)]], { n: 1 }],
   ["De quoi est-ce que les animaux et les plantes ont tous besoin ?", "d'eau", ["de lumière électrique", "de jouets"], "Sans <strong>eau</strong>, aucun être vivant ne peut vivre.", ['jardin', [e('chien', 30, 1.6), e('fleur', 70, 2)]]],
-  ["Pourquoi pose-t-on les plantes d'intérieur près d'une fenêtre ?", "Pour qu'elles aient de la lumière", ["Pour qu'elles voient dehors", "Pour qu'elles aient froid"], "Les plantes ont besoin de <strong>lumière</strong> pour fabriquer leur nourriture.", ['maison', [e('fenetre', 50, 2.2), e('plantePot', 50, 1.6, {}, 190)]]],
+  ["Pourquoi est-ce qu'on pose les plantes d'intérieur près d'une fenêtre ?", "Pour qu'elles aient de la lumière", ["Pour qu'elles voient dehors", "Pour qu'elles aient froid"], "Les plantes ont besoin de <strong>lumière</strong> pour fabriquer leur nourriture.", ['maison', [e('fenetre', 50, 2.2), e('plantePot', 50, 1.6, {}, 190)]]],
   ["Est-ce qu\'une graine est vivante ?", "vivante : elle peut germer", ["un petit caillou", "un objet en plastique"], "La graine contient une petite plante endormie : elle est <strong>vivante</strong> et peut germer.", ['jardin', [e('graine', 50, 2.4)]], { n: 1 }],
 ]);
 
@@ -3770,7 +3770,7 @@ plusCE(B_SECU, [
   ["Avant de traverser, dans quel ordre est-ce qu\'on regarde ?", "à gauche, à droite, puis encore à gauche", ["seulement devant soi", "son téléphone"], "On regarde des <strong>deux côtés</strong>, et on traverse quand aucune voiture n'arrive.", ['rue', [e('leo', 50, 1.4)]]],
   ["Le feu des piétons est rouge. Qu\'est-ce qu\'on fait ?", "attend", ["traverse en courant", "traverse doucement"], "Feu <strong>rouge</strong> : on attend que le petit bonhomme passe au vert.", ['rue', [e('lina', 40, 1.4), e('voiture', 75, .7)]]],
   ["En voiture, comment doit être un enfant ?", "être attaché, dans un siège adapté", ["rester debout", "s'asseoir sans ceinture"], "La <strong>ceinture</strong> et le siège adapté protègent en cas de freinage brusque ou d'accident.", ['route', [e('voiture', 50, 1)]]],
-  ["Au bord de la piscine, peut-on courir ?", "Non, on peut glisser et tomber", ["Oui, c'est plus rapide"], "Le sol mouillé <strong>glisse</strong> : on marche au bord du bassin.", ['piscine', [e('plongeoir', 60, 1.4)]]],
+  ["Au bord de la piscine, est-ce qu'on peut courir ?", "Non, on peut glisser et tomber", ["Oui, c'est plus rapide"], "Le sol mouillé <strong>glisse</strong> : on marche au bord du bassin.", ['piscine', [e('plongeoir', 60, 1.4)]]],
   ["Qu\'est-ce qu\'on dit quand on appelle les secours ?", "son nom, l'adresse et ce qui se passe", ["seulement « au secours », puis on raccroche", "rien du tout"], "Les secours ont besoin de savoir <strong>qui</strong> appelle, <strong>où</strong> venir et <strong>ce qui se passe</strong>. On raccroche seulement quand ils le disent.", ['maison', [e('telephone', 50, 2.2)]], { n: 1 }],
   ["Qu'est-ce qu'il faut faire avec un chien qu'on ne connaît pas ?", "on ne le caresse pas sans demander à son maître", ["on le caresse tout de suite", "on lui tire la queue"], "Un chien inconnu peut avoir peur et mordre : on <strong>demande d'abord</strong> à son maître.", ['rue', [e('chien', 50, 1.8)]]],
   ["À quel numéro est-ce que les personnes sourdes ou malentendantes peuvent appeler les secours par SMS ?", 114, null, "Le <strong>114</strong> reçoit les SMS d'urgence des personnes qui ne peuvent pas parler ou entendre au téléphone.", ['maison', [e('telephone', 50, 2.2)]], { n: 1, v: "Les personnes sourdes ou malentendantes peuvent appeler les secours par message, à quel numéro ?" }],
@@ -3781,7 +3781,7 @@ plusCE(B_TERRE, [
   ["De quel côté est-ce que le Soleil se couche ?", "à l'ouest", ["à l'est", "au nord"], "Le Soleil se lève à l'est et se couche à l'<strong>ouest</strong>.", ['montagne', [e('soleil', 50, 1.4, {}, 150)]]],
   ["Où est le Soleil vers midi ?", "au plus haut dans le ciel", ["caché sous la Terre", "tout près de l'horizon"], "Vers le milieu de la journée, le Soleil atteint sa position <strong>la plus haute</strong>.", ['jardin', [e('arbre', 40, 1.6)]]],
   ["En été, en France, comment sont les jours ?", "plus longs que les nuits", ["plus courts que les nuits", "de 6 heures seulement"], "En été, le Soleil se lève tôt et se couche tard : les jours sont <strong>plus longs</strong> que les nuits.", ['plage', [e('parasol', 50, 1.8)]]],
-  ["Combien y a-t-il de saisons dans une année ?", 4, null, "Printemps, été, automne, hiver : <strong>4</strong> saisons.", ['jardin', [e('pommier', 50, 1.8)]], { v: "Combien y a-t-il de saisons dans une année ?" }],
+  ["Combien est-ce qu'il y a de saisons dans une année ?", 4, null, "Printemps, été, automne, hiver : <strong>4</strong> saisons.", ['jardin', [e('pommier', 50, 1.8)]], { v: "Combien est-ce qu'il y a de saisons dans une année ?" }],
   ["Combien d'heures dure une journée entière (le jour et la nuit) ?", 24, null, "La Terre fait un tour sur elle-même en <strong>24 heures</strong>.", ['maison', [e('reveil', 50, 2.2)]], { n: 1, u: 'h', v: "Combien d'heures dure une journée entière, le jour et la nuit ?" }],
   ["Quelle est la forme de la Terre ?", "d'une boule", ["d'une assiette plate", "d'un cube"], "La Terre est une grosse <strong>boule</strong> : on le voit sur les photos prises depuis l'espace.", ['ciel', [e('nuage', 50, 1.6, {}, 80)]]],
   ["Quelle est l'étoile la plus proche de la Terre ?", "le Soleil", ["la Lune", "Mars"], "Le <strong>Soleil</strong> est une étoile, et c'est la plus proche de nous. La Lune n'est pas une étoile, et Mars est une planète.", ['nuit', [e('maison', 50, 1.4)]], { n: 1 }],
@@ -5383,7 +5383,7 @@ const SAVANTS = [
   "texte": "Je m'appelle Antoni van Leeuwenhoek. Je suis né en 1632 à Delft, aux Pays-Bas. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Vermeer-view-of-delft.jpg/1280px-Vermeer-view-of-delft.jpg | Vue de Delft, tableau de Johannes Vermeer, Mauritshuis, La Haye | 5] À seize ans, je suis parti à Amsterdam pour apprendre le métier de marchand de tissus. Puis je suis revenu à Delft, ma ville, où j'ai ouvert ma boutique. Pour vérifier la finesse des étoffes, les marchands utilisaient des loupes. [image: https://upload.wikimedia.org/wikipedia/commons/d/de/Leeuwenhoek_Microscope.png | Réplique d'un microscope de Leeuwenhoek | enchaîné 10] Moi, j'ai appris à fabriquer mes propres lentilles, toutes petites, presque comme des perles de verre. Je les ai fixées entre deux plaques de métal : c'étaient mes microscopes. Ils grossissaient plus de deux cents fois ! [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Leiden_Museum_Boerhaave_single_lens_microscope_071815_06.jpg/1280px-Leiden_Museum_Boerhaave_single_lens_microscope_071815_06.jpg | Un microscope en argent de Leeuwenhoek, musée Boerhaave, Leyde | enchaîné 10] J'en ai fabriqué des centaines. Je regardais tout : la peau, le sang, les insectes, le bois, les graines. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Plate_XXVIII_-_Illustrations_to_Leeuwenhoeks_Letter_on_the_animalcules_found_on_Duckweed.jpg/1280px-Plate_XXVIII_-_Illustrations_to_Leeuwenhoeks_Letter_on_the_animalcules_found_on_Duckweed.jpg | Des « animalcules » dessinés pour une lettre de Leeuwenhoek, 1702 | enchaîné 10] En 1674, j'ai regardé une goutte d'eau d'un lac. Elle grouillait de minuscules êtres vivants, qui nageaient dans tous les sens ! Je les ai appelés des « animalcules », c'est-à-dire des petits animaux. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Vorticella_1.jpg/1280px-Vorticella_1.jpg | Des vorticelles, êtres vivants minuscules, vues au microscope aujourd'hui | enchaîné 10] Personne avant moi n'avait vu ces êtres vivants : ils sont bien trop petits pour nos yeux. Ils mangent, ils bougent, ils se reproduisent, comme tous les êtres vivants. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Bacteria_from_Leeuwenhoek%2C_Arcana_naturae%2C_1695_Wellcome_M0010661.jpg/1280px-Bacteria_from_Leeuwenhoek%2C_Arcana_naturae%2C_1695_Wellcome_M0010661.jpg | Des bactéries dessinées par Leeuwenhoek, dans un livre de 1695 | enchaîné 10] J'ai même gratté un peu de la pâte blanche qui se dépose sur les dents. Au microscope, j'y ai vu des êtres encore plus petits : ce sont les bactéries. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Antoni_van_Leeuwenhoek_letters_to_the_Royal_Society_3.jpg/1280px-Antoni_van_Leeuwenhoek_letters_to_the_Royal_Society_3.jpg | Des lettres de Leeuwenhoek à la Société royale de Londres | enchaîné 10] Je ne parlais que le néerlandais, et je n'avais pas fait d'études. Mais j'ai envoyé mes découvertes, avec des dessins, dans des centaines de lettres aux savants de la Société royale de Londres. En 1680, ils m'ont accueilli parmi eux. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Graf_Leeuwenhoek2.jpg/1280px-Graf_Leeuwenhoek2.jpg | La tombe de Leeuwenhoek, Vieille Église de Delft | enchaîné 10] J'ai continué à observer jusqu'à la fin de ma vie. Je suis mort à Delft à quatre-vingt-dix ans. [retour | 5]",
   "questions": [
    {
-    "q": "Quel instrument Leeuwenhoek a-t-il fabriqué lui-même ?",
+    "q": "Quel instrument est-ce que Leeuwenhoek a fabriqué lui-même ?",
     "r": "le microscope",
     "f": [
      "la lunette",
@@ -5410,7 +5410,7 @@ const SAVANTS = [
     "e": "Leeuwenhoek était <strong>marchand de tissus</strong> à Delft, aux Pays-Bas."
    },
    {
-    "q": "Les bactéries sont-elles des êtres vivants ?",
+    "q": "Est-ce que les bactéries sont des êtres vivants ?",
     "r": "oui",
     "f": [
      "non"
@@ -5445,7 +5445,7 @@ const SAVANTS = [
     "texte": "Je suis le microscope électronique. Je vois des choses mille fois plus petites que ce que voyait Leeuwenhoek. [image: https://upload.wikimedia.org/wikipedia/commons/d/de/Leeuwenhoek_Microscope.png | Un microscope de Leeuwenhoek | 5] Antoni van Leeuwenhoek grossissait les choses environ deux cent cinquante fois, avec une seule petite lentille de verre. Il a vu les bactéries. Mais avec la lumière, on ne peut pas voir plus petit qu'environ un millième de millimètre. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Ernst_Ruska_Electron_Microscope_-_Deutsches_Museum_-_Munich.jpg/1280px-Ernst_Ruska_Electron_Microscope_-_Deutsches_Museum_-_Munich.jpg | L'un des premiers microscopes électroniques d'Ernst Ruska, au Deutsches Museum de Munich | enchaîné 10] En 1931, en Allemagne, Ernst Ruska et Max Knoll ont eu l'idée de remplacer la lumière par des électrons, de minuscules grains d'électricité. Je suis né ainsi. Aujourd'hui, je peux grossir plus d'un million de fois. [image: https://upload.wikimedia.org/wikipedia/commons/2/2a/Misc_pollen_colorized.jpg | Des grains de pollen de fleurs, au microscope électronique | enchaîné 10] Grâce à moi, on a vu pour la première fois les virus, bien plus petits que les bactéries. On peut même apercevoir des atomes. Je sers aux médecins, aux biologistes et aux fabricants de puces électroniques. [retour | 5]",
     "questions": [
      {
-      "q": "Par quoi le microscope électronique remplace-t-il la lumière ?",
+      "q": "Par quoi est-ce que le microscope électronique remplace la lumière ?",
       "r": "par des électrons",
       "f": [
        "par du son",
@@ -5454,7 +5454,7 @@ const SAVANTS = [
       "e": "Il utilise des <strong>électrons</strong> au lieu de la lumière."
      },
      {
-      "q": "Quels êtres a-t-on vus pour la première fois au microscope électronique ?",
+      "q": "Quels êtres est-ce qu'on a vus pour la première fois au microscope électronique ?",
       "r": "les virus",
       "f": [
        "les éléphants",
@@ -5511,7 +5511,7 @@ const SAVANTS = [
     "e": "Linné vivait <strong>en Suède</strong>, à Uppsala."
    },
    {
-    "q": "Comment appelait-on Linné quand il était petit ?",
+    "q": "Comment est-ce qu'on appelait Linné quand il était petit ?",
     "r": "le petit botaniste",
     "f": [
      "le petit savant",
@@ -5561,7 +5561,7 @@ const SAVANTS = [
     "e": "Franklin a montré que <strong>la foudre est de l'électricité</strong>. Attention : son expérience était très dangereuse !"
    },
    {
-    "q": "Quel objet Franklin a-t-il inventé pour protéger les maisons de la foudre ?",
+    "q": "Quel objet est-ce que Franklin a inventé pour protéger les maisons de la foudre ?",
     "r": "le paratonnerre",
     "f": [
      "le parapluie",
@@ -5570,7 +5570,7 @@ const SAVANTS = [
     "e": "Franklin a inventé <strong>le paratonnerre</strong> : une tige de métal qui conduit la foudre jusque dans la terre."
    },
    {
-    "q": "Pourquoi la tige du paratonnerre est-elle en métal ?",
+    "q": "Pourquoi est-ce que la tige du paratonnerre est en métal ?",
     "r": "parce que le métal laisse passer l'électricité",
     "f": [
      "parce que le métal est joli",
@@ -5588,7 +5588,7 @@ const SAVANTS = [
     "e": "Franklin a commencé comme <strong>imprimeur</strong>, chez son grand frère."
    },
    {
-    "q": "Peut-on refaire l'expérience du cerf-volant pendant un orage ?",
+    "q": "Est-ce qu'on peut refaire l'expérience du cerf-volant pendant un orage ?",
     "r": "non, jamais : c'est très dangereux",
     "f": [
      "oui, avec une clé",
@@ -5672,7 +5672,7 @@ const SAVANTS = [
     "e": "Un vaccin <strong>apprend au corps à se défendre</strong> contre une maladie, avant qu'elle n'arrive."
    },
    {
-    "q": "Contre quelle maladie Pasteur a-t-il sauvé le petit Joseph Meister ?",
+    "q": "Contre quelle maladie est-ce que Pasteur a sauvé le petit Joseph Meister ?",
     "r": "la rage",
     "f": [
      "la grippe",
@@ -5690,7 +5690,7 @@ const SAVANTS = [
     "e": "C'est <strong>la pasteurisation</strong>, du nom de Pasteur."
    },
    {
-    "q": "Dans quelle région Pasteur est-il né ?",
+    "q": "Dans quelle région est-ce que Pasteur est né ?",
     "r": "dans le Jura",
     "f": [
      "en Bretagne",
@@ -5751,7 +5751,7 @@ const SAVANTS = [
   "titre": "Anders Celsius et le thermomètre",
   "questions": [
    {
-    "q": "À quelle température la glace fond-elle ?",
+    "q": "À quelle température est-ce que la glace fond ?",
     "r": "0 °C",
     "f": [
      "100 °C",
@@ -5760,7 +5760,7 @@ const SAVANTS = [
     "e": "La glace fond à <strong>0 °C</strong>."
    },
    {
-    "q": "À quelle température l'eau bout-elle ?",
+    "q": "À quelle température est-ce que l'eau bout ?",
     "r": "100 °C",
     "f": [
      "0 °C",
@@ -5846,7 +5846,7 @@ const SAVANTS = [
     "e": "Une éolienne transforme la force du vent en <strong>électricité</strong>."
    },
    {
-    "q": "Pourquoi dit-on que le vent est une énergie renouvelable ?",
+    "q": "Pourquoi est-ce qu'on dit que le vent est une énergie renouvelable ?",
     "r": "parce qu'il ne s'épuise jamais",
     "f": [
      "parce qu'il coûte cher",
@@ -5879,7 +5879,7 @@ const SAVANTS = [
   "titre": "Copernic met le Soleil au centre",
   "questions": [
    {
-    "q": "Selon Copernic, qu'y a-t-il au centre, autour duquel tournent les planètes ?",
+    "q": "Selon Copernic, qu'est-ce qu'il y a au centre, autour duquel tournent les planètes ?",
     "r": "le Soleil",
     "f": [
      "la Terre",
@@ -5906,7 +5906,7 @@ const SAVANTS = [
     "e": "La Terre tourne sur elle-même en <strong>un jour</strong> : c'est ce qui fait le jour et la nuit."
    },
    {
-    "q": "Dans quel pays Copernic est-il né ?",
+    "q": "Dans quel pays est-ce que Copernic est né ?",
     "r": "en Pologne",
     "f": [
      "en Italie",
@@ -5915,7 +5915,7 @@ const SAVANTS = [
     "e": "Copernic est né à Toruń, <strong>en Pologne</strong>."
    },
    {
-    "q": "Pourquoi le Soleil semble-t-il se lever et se coucher ?",
+    "q": "Pourquoi est-ce que le Soleil semble se lever et se coucher ?",
     "r": "parce que la Terre tourne sur elle-même",
     "f": [
      "parce que le Soleil tourne autour de la Terre",
@@ -5952,7 +5952,7 @@ const SAVANTS = [
   "titre": "Galilée et sa lunette",
   "questions": [
    {
-    "q": "Quel instrument Galilée a-t-il tourné vers le ciel ?",
+    "q": "Quel instrument est-ce que Galilée a tourné vers le ciel ?",
     "r": "une lunette",
     "f": [
      "un microscope",
@@ -5988,7 +5988,7 @@ const SAVANTS = [
     "e": "Comme Copernic, Galilée a montré que <strong>la Terre tourne autour du Soleil</strong>."
    },
    {
-    "q": "Pourquoi Galilée a-t-il été jugé à Rome ?",
+    "q": "Pourquoi est-ce que Galilée a été jugé à Rome ?",
     "r": "parce que l'Église enseignait que la Terre était immobile",
     "f": [
      "parce qu'il avait volé une lunette",
@@ -6015,7 +6015,7 @@ const SAVANTS = [
     "texte": "Je suis le télescope spatial. Je regarde l'Univers depuis l'espace, au-dessus des nuages et de l'air qui trouble la vue. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Galilei_telescopes%2C_Museo_Galileo%2C_Florence%2C_Inv._242%2C_2428%2C_224088.jpg/1280px-Galilei_telescopes%2C_Museo_Galileo%2C_Florence%2C_Inv._242%2C_2428%2C_224088.jpg | Les lunettes de Galilée, au musée Galilée de Florence | 5] Mon ancêtre, c'est la petite lunette de Galilée. En 1610, avec elle, il a découvert les satellites de Jupiter et les montagnes de la Lune. Après lui, les astronomes ont construit des instruments de plus en plus grands. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Hubble_Space_Telescope_over_Earth_%28during_the_STS-109_mission%29.jpg/1280px-Hubble_Space_Telescope_over_Earth_%28during_the_STS-109_mission%29.jpg | Le télescope spatial Hubble, en orbite autour de la Terre | enchaîné 10] En 1990, on a envoyé dans l'espace le télescope Hubble, grand comme un autobus. Pendant plus de trente ans, il a photographié des galaxies lointaines et aidé à mesurer l'âge de l'Univers. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/James_Webb_Primary_Mirror.jpg/1280px-James_Webb_Primary_Mirror.jpg | Le grand miroir doré du télescope James Webb, en préparation | enchaîné 10] En 2021, son successeur, le télescope James Webb, est parti encore plus loin, à un million et demi de kilomètres de la Terre. Son miroir doré mesure six mètres et demi. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Carina_Nebula_field_JWST_NIRCam.jpg/1280px-Carina_Nebula_field_JWST_NIRCam.jpg | La nébuleuse de la Carène, photographiée par le télescope James Webb | enchaîné 10] Aujourd'hui, je vois des étoiles en train de naître et des galaxies nées peu après le début de l'Univers. Galilée n'aurait jamais imaginé de telles images. [retour | 5]",
     "questions": [
      {
-      "q": "Pourquoi place-t-on un télescope dans l'espace ?",
+      "q": "Pourquoi est-ce qu'on place un télescope dans l'espace ?",
       "r": "pour voir sans l'air qui trouble la vue",
       "f": [
        "pour qu'il soit plus près du Soleil",
@@ -6178,7 +6178,7 @@ const SAVANTS = [
     "e": "<strong>Le volt</strong> est l'unité de la tension électrique : une pile de 1,5 volt, une prise de 230 volts."
    },
    {
-    "q": "À qui Volta a-t-il présenté sa pile à Paris ?",
+    "q": "À qui est-ce que Volta a présenté sa pile à Paris ?",
     "r": "à Napoléon Bonaparte",
     "f": [
      "à Louis XIV",
@@ -6253,7 +6253,7 @@ const SAVANTS = [
   "titre": "Ibn al-Haytham et la lumière",
   "questions": [
    {
-    "q": "Selon Ibn al-Haytham, comment voit-on un objet ?",
+    "q": "Selon Ibn al-Haytham, comment est-ce qu'on voit un objet ?",
     "r": "la lumière renvoyée par l'objet entre dans l'œil",
     "f": [
      "l'œil envoie des rayons vers l'objet",
@@ -6289,7 +6289,7 @@ const SAVANTS = [
     "e": "Le Soleil est <strong>une source primaire</strong> : il produit sa lumière. La Lune, elle, renvoie la lumière du Soleil."
    },
    {
-    "q": "Dans quelle ville Ibn al-Haytham a-t-il passé la plus grande partie de sa vie ?",
+    "q": "Dans quelle ville est-ce qu'Ibn al-Haytham a passé la plus grande partie de sa vie ?",
     "r": "au Caire",
     "f": [
      "à Paris",
@@ -6364,7 +6364,7 @@ const SAVANTS = [
     "e": "La masse totale <strong>se conserve</strong> : « rien ne se perd, rien ne se crée »."
    },
    {
-    "q": "Quel gaz, qui permet de brûler et de respirer, Lavoisier a-t-il nommé ?",
+    "q": "Quel gaz, qui permet de brûler et de respirer, est-ce que Lavoisier a nommé ?",
     "r": "l'oxygène",
     "f": [
      "l'azote",
@@ -6373,7 +6373,7 @@ const SAVANTS = [
     "e": "Lavoisier a nommé <strong>l'oxygène</strong>."
    },
    {
-    "q": "De quels gaz l'eau est-elle faite ?",
+    "q": "De quels gaz est-ce que l'eau est faite ?",
     "r": "d'hydrogène et d'oxygène",
     "f": [
      "d'azote et de carbone",
@@ -6391,7 +6391,7 @@ const SAVANTS = [
     "e": "<strong>Marie-Anne Lavoisier</strong> prenait les notes, traduisait et dessinait les instruments."
    },
    {
-    "q": "Quel instrument Lavoisier utilisait-il sans cesse ?",
+    "q": "Quel instrument est-ce que Lavoisier utilisait sans cesse ?",
     "r": "la balance",
     "f": [
      "la boussole",
@@ -6457,7 +6457,7 @@ const SAVANTS = [
   "titre": "Charles Darwin et l'arbre du vivant",
   "questions": [
    {
-    "q": "Sur quel navire Darwin a-t-il fait le tour du monde ?",
+    "q": "Sur quel navire est-ce que Darwin a fait le tour du monde ?",
     "r": "le Beagle",
     "f": [
      "le Titanic",
@@ -6466,7 +6466,7 @@ const SAVANTS = [
     "e": "Darwin a voyagé cinq ans sur <strong>le Beagle</strong>."
    },
    {
-    "q": "Dans quelles îles Darwin a-t-il observé tortues et pinsons ?",
+    "q": "Dans quelles îles est-ce que Darwin a observé tortues et pinsons ?",
     "r": "les îles Galápagos",
     "f": [
      "les îles Canaries",
@@ -6552,7 +6552,7 @@ const SAVANTS = [
     "e": "C'est <strong>la Pangée</strong>, il y a environ 200 millions d'années."
    },
    {
-    "q": "Quelle preuve Wegener a-t-il trouvée ?",
+    "q": "Quelle preuve est-ce que Wegener a trouvée ?",
     "r": "les mêmes fossiles de part et d'autre de l'Atlantique",
     "f": [
      "des traces de pneus",
@@ -6593,7 +6593,7 @@ const SAVANTS = [
   "titre": "Robert Hooke et les cellules",
   "questions": [
    {
-    "q": "Quel nom Hooke a-t-il donné aux petites cases qu'il a vues dans le liège ?",
+    "q": "Quel nom est-ce qu'Hooke a donné aux petites cases qu'il a vues dans le liège ?",
     "r": "des cellules",
     "f": [
      "des grains",
@@ -6602,7 +6602,7 @@ const SAVANTS = [
     "e": "Hooke les a appelées <strong>des cellules</strong>, comme les chambres des moines."
    },
    {
-    "q": "Quel instrument Hooke a-t-il amélioré ?",
+    "q": "Quel instrument est-ce qu'Hooke a amélioré ?",
     "r": "le microscope",
     "f": [
      "la lunette",
@@ -6620,7 +6620,7 @@ const SAVANTS = [
     "e": "Tous les êtres vivants sont faits <strong>de cellules</strong> : une seule chez la bactérie, des milliards chez l'être humain."
    },
    {
-    "q": "Avec quel instrument observe-t-on les cellules ?",
+    "q": "Avec quel instrument est-ce qu'on observe les cellules ?",
     "r": "le microscope",
     "f": [
      "la loupe seule",
@@ -6729,7 +6729,7 @@ const SAVANTS = [
     "texte": "Je suis le satellite artificiel. Je tourne autour de la Terre, et je ne tombe pas. Ou plutôt, je tombe sans cesse, mais je vais si vite que la Terre s'arrondit sous moi avant que je l'atteigne. [image: https://upload.wikimedia.org/wikipedia/commons/9/95/Voyager_Golden_Record_110._Page_of_book_%28Newton%2C_System_of_the_World%29.png | Le dessin du canon de Newton, dans son Système du monde | 5] C'est Isaac Newton qui m'a imaginé le premier. Il a dessiné un canon placé au sommet d'une très haute montagne. Si l'on tire le boulet assez fort, il retombe toujours vers la Terre, mais il fait le tour de la planète sans jamais la toucher : il est en orbite, comme la Lune. [image: https://upload.wikimedia.org/wikipedia/commons/0/07/Sputnik_1_satellite_replica.png | Une copie de Spoutnik 1, le premier satellite artificiel, 1957 | enchaîné 10] Il a fallu attendre deux cent soixante-dix ans et des fusées assez puissantes pour que je naisse. Le 4 octobre 1957, le premier d'entre nous, Spoutnik 1, a été lancé par l'Union soviétique. C'était une boule de métal avec quatre antennes, qui faisait bip, bip, en tournant autour de la Terre en une heure et demie. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Meteosat_1_Musee_du_Bourget_P1020355.JPG/1280px-Meteosat_1_Musee_du_Bourget_P1020355.JPG | Une maquette de Meteosat 1, premier satellite météorologique européen, 1977, au musée de l'Air et de l'Espace du Bourget | enchaîné 10] Depuis, nous sommes des milliers. Certains observent les nuages pour prévoir le temps, d'autres transmettent la télévision et le téléphone, d'autres encore vous guident sur les routes. Et pour calculer ma trajectoire, les ingénieurs utilisent toujours la loi de la gravitation de Newton. [retour | 5]",
     "questions": [
      {
-      "q": "Pourquoi un satellite ne tombe-t-il pas sur la Terre ?",
+      "q": "Pourquoi est-ce qu'un satellite ne tombe pas sur la Terre ?",
       "r": "il va si vite qu'il tourne autour en tombant sans cesse",
       "f": [
        "il n'a pas de poids",
@@ -6781,7 +6781,7 @@ const SAVANTS = [
     "e": "Il a rangé les éléments dans un <strong>tableau</strong> : le tableau périodique."
    },
    {
-    "q": "Pourquoi Mendeleïev a-t-il laissé des cases vides ?",
+    "q": "Pourquoi est-ce que Mendeleïev a laissé des cases vides ?",
     "r": "pour des éléments pas encore découverts",
     "f": [
      "par manque de place",
@@ -6808,7 +6808,7 @@ const SAVANTS = [
     "e": "La matière est faite d'<strong>atomes</strong>, souvent assemblés en <strong>molécules</strong>."
    },
    {
-    "q": "Dans quelle région Mendeleïev est-il né ?",
+    "q": "Dans quelle région est-ce que Mendeleïev est né ?",
     "r": "en Sibérie",
     "f": [
      "en Écosse",
@@ -6840,7 +6840,7 @@ const SAVANTS = [
     "texte": "Je suis le gallium, un métal argenté. Mendeleïev m'a annoncé avant que quiconque m'ait vu. [image: https://upload.wikimedia.org/wikipedia/commons/3/35/Mendeleev%27s_1871_periodic_table.jpg | Le tableau de Mendeleïev, où une case attendait le gallium sous l'aluminium | 5] En 1871, dans son tableau, il m'a laissé une case vide, sous l'aluminium. Il m'a appelé eka-aluminium, et il a décrit à l'avance ma masse, ma densité et la façon dont je me comporte. [image: https://upload.wikimedia.org/wikipedia/commons/6/69/Lecoq_de_Boisbaudran.jpg | Paul-Émile Lecoq de Boisbaudran, le chimiste français qui a découvert le gallium | enchaîné 10] En 1875, un chimiste français, Paul-Émile Lecoq de Boisbaudran, m'a découvert dans un minerai. Il m'a donné le nom de gallium, en souvenir de la Gaule, l'ancien nom de la France. [image: https://upload.wikimedia.org/wikipedia/commons/e/e7/Spectre_electrique_du_Chlorure_de_Gallium.jpeg | Le spectre lumineux du gallium, dessiné par Lecoq de Boisbaudran, 1877 | enchaîné 10] Il m'a reconnu grâce à la lumière que j'émets quand on me chauffe : deux raies violettes que personne n'avait jamais vues. Mes propriétés étaient presque exactement celles que Mendeleïev avait prévues. Son tableau est devenu célèbre. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Blue_and_white_led_lights_next_to_a_bush.JPG/1280px-Blue_and_white_led_lights_next_to_a_bush.JPG | Des lampes à LED | enchaîné 10] Aujourd'hui, je suis partout autour de vous. Associé à l'azote, je fabrique la lumière bleue et blanche des LED, dans les lampes, les écrans et les téléphones. Et je fonds dans la main : vers trente degrés, je deviens liquide. [retour | 5]",
     "questions": [
      {
-      "q": "Comment Mendeleïev avait-il appelé le gallium avant sa découverte ?",
+      "q": "Comment est-ce que Mendeleïev avait appelé le gallium avant sa découverte ?",
       "r": "l'eka-aluminium",
       "f": [
        "le mendélévium",
@@ -6858,7 +6858,7 @@ const SAVANTS = [
       "e": "Lecoq de Boisbaudran l'a nommé d'après <strong>la Gaule</strong>."
      },
      {
-      "q": "Où trouve-t-on du gallium aujourd'hui ?",
+      "q": "Où est-ce qu'on trouve du gallium aujourd'hui ?",
       "r": "dans les LED des lampes et des écrans",
       "f": [
        "dans le sel de cuisine",
@@ -6883,7 +6883,7 @@ const SAVANTS = [
   "titre": "Marie Curie et la radioactivité",
   "questions": [
    {
-    "q": "Pourquoi Marie Curie a-t-elle appelé un élément « polonium » ?",
+    "q": "Pourquoi est-ce que Marie Curie a appelé un élément « polonium » ?",
     "r": "en souvenir de la Pologne, son pays",
     "f": [
      "à cause du pôle Nord",
@@ -6892,7 +6892,7 @@ const SAVANTS = [
     "e": "Le <strong>polonium</strong> rappelle la Pologne, son pays natal."
    },
    {
-    "q": "Combien de prix Nobel Marie Curie a-t-elle reçus ?",
+    "q": "Combien de prix Nobel est-ce que Marie Curie a reçus ?",
     "r": "deux",
     "f": [
      "un",
@@ -6919,7 +6919,7 @@ const SAVANTS = [
     "e": "Dans la <strong>radioactivité</strong>, le noyau de l'atome se transforme et émet des rayons."
    },
    {
-    "q": "Comment appelait-on les voitures de radiologie de Marie Curie ?",
+    "q": "Comment est-ce qu'on appelait les voitures de radiologie de Marie Curie ?",
     "r": "les petites Curies",
     "f": [
      "les Curie-mobiles",
@@ -6960,7 +6960,7 @@ const SAVANTS = [
       "e": "La <strong>radiothérapie</strong> détruit les cellules malades avec des rayons."
      },
      {
-      "q": "Quel institut Marie Curie a-t-elle fondé à Paris ?",
+      "q": "Quel institut est-ce que Marie Curie a fondé à Paris ?",
       "r": "l'Institut du radium, aujourd'hui Institut Curie",
       "f": [
        "l'Institut Pasteur",
@@ -6969,7 +6969,7 @@ const SAVANTS = [
       "e": "L'<strong>Institut du radium</strong>, devenu l'Institut Curie."
      },
      {
-      "q": "Pourquoi faut-il diriger les rayons très précisément ?",
+      "q": "Pourquoi est-ce qu'il faut diriger les rayons très précisément ?",
       "r": "pour épargner les cellules saines",
       "f": [
        "pour économiser l'électricité",
@@ -6994,7 +6994,7 @@ const SAVANTS = [
   "titre": "Gregor Mendel et l'hérédité",
   "questions": [
    {
-    "q": "Avec quelles plantes Mendel a-t-il fait ses expériences ?",
+    "q": "Avec quelles plantes est-ce que Mendel a fait ses expériences ?",
     "r": "des petits pois",
     "f": [
      "des roses",
@@ -7114,7 +7114,7 @@ const SAVANTS = [
     "e": "<em>Vacca</em> veut dire <strong>la vache</strong> : le premier vaccin venait de la vaccine des vaches."
    },
    {
-    "q": "Contre quelle maladie Jenner a-t-il créé le premier vaccin ?",
+    "q": "Contre quelle maladie est-ce que Jenner a créé le premier vaccin ?",
     "r": "la variole",
     "f": [
      "la rage",
@@ -7173,7 +7173,7 @@ const SAVANTS = [
     "texte": "Je suis l'éradication de la variole. Je suis la première victoire de l'humanité tout entière sur une maladie : depuis 1980, la variole n'existe plus nulle part sur Terre. [image: https://upload.wikimedia.org/wikipedia/commons/0/07/An_inquiry_into_the_causes_and_effects_of_the_variolae_vaccinae.JPG | Le livre d'Edward Jenner sur la vaccine, 1798 | 5] Tout a commencé en 1796, avec le vaccin d'Edward Jenner. Pendant le XIXe siècle, la vaccination s'est répandue, et la variole a reculé dans de nombreux pays. Mais au milieu du XXe siècle, elle tuait encore des millions de personnes chaque année, surtout dans les pays pauvres. [image: https://upload.wikimedia.org/wikipedia/commons/8/86/Smallpox_eradication_team.jpg | Des médecins du programme mondial d'éradication de la variole, en 1966 | enchaîné 10] En 1967, l'Organisation mondiale de la santé a lancé un grand programme. Des milliers de vaccinateurs ont parcouru les villages d'Afrique et d'Asie. Dès qu'un malade était signalé, ils vaccinaient toutes les personnes autour de lui, pour arrêter la maladie. [image: https://upload.wikimedia.org/wikipedia/commons/5/52/Smallpox_Eradication_Logo.jpg | Le sceau de l'Organisation mondiale de la santé : variole zéro, 26 octobre 1979 | enchaîné 10] Le dernier malade a été soigné en Somalie, en octobre 1977. Il a guéri. Deux ans plus tard, on n'avait trouvé aucun autre cas. En mai 1980, l'Organisation mondiale de la santé a déclaré la variole éradiquée. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Smallpox_vaccination%2C_statue_outside_the_WHO_HQ_entrance%2C_Geneva.JPG/1280px-Smallpox_vaccination%2C_statue_outside_the_WHO_HQ_entrance%2C_Geneva.JPG | La statue de la vaccination contre la variole, à Genève | enchaîné 10] Aujourd'hui, on n'a plus besoin de se faire vacciner contre la variole : elle a disparu. Je montre ce que la science et la coopération entre les pays peuvent accomplir. [retour | 5]",
     "questions": [
      {
-      "q": "Depuis quand la variole a-t-elle disparu de la Terre ?",
+      "q": "Depuis quand est-ce que la variole a disparu de la Terre ?",
       "r": "depuis 1980",
       "f": [
        "depuis 1796",
@@ -7243,7 +7243,7 @@ const SAVANTS = [
     "e": "L'<strong>alternateur</strong> transforme l'énergie cinétique (mouvement) en énergie électrique."
    },
    {
-    "q": "Comment Faraday est-il devenu l'assistant de Davy ?",
+    "q": "Comment est-ce que Faraday est devenu l'assistant de Davy ?",
     "r": "en lui envoyant ses notes de cours, reliées",
     "f": [
      "en gagnant un concours",
@@ -7252,7 +7252,7 @@ const SAVANTS = [
     "e": "Il a envoyé à Davy <strong>ses notes reliées</strong>."
    },
    {
-    "q": "Pour qui Faraday donnait-il des conférences à Noël ?",
+    "q": "Pour qui est-ce que Faraday donnait des conférences à Noël ?",
     "r": "pour les jeunes",
     "f": [
      "pour le roi",
@@ -7345,7 +7345,7 @@ const SAVANTS = [
     "e": "Il était employé au <strong>bureau des brevets</strong> de Berne."
    },
    {
-    "q": "Pourquoi Einstein a-t-il reçu le prix Nobel ?",
+    "q": "Pourquoi est-ce qu'Einstein a reçu le prix Nobel ?",
     "r": "pour son explication de la lumière",
     "f": [
      "pour la bombe atomique",
@@ -7363,7 +7363,7 @@ const SAVANTS = [
     "e": "C'est la <strong>relativité</strong> : le temps dépend du mouvement."
    },
    {
-    "q": "Que s'est-il passé pendant l'éclipse de 1919 ?",
+    "q": "Qu'est-ce qui s'est passé pendant l'éclipse de 1919 ?",
     "r": "on a mesuré que la lumière est déviée par le Soleil",
     "f": [
      "on a vu une nouvelle planète",
@@ -7395,7 +7395,7 @@ const SAVANTS = [
     "texte": "Je suis le GPS, le système qui vous dit où vous êtes, à quelques mètres près, partout sur la Terre. [image: https://upload.wikimedia.org/wikipedia/commons/8/8d/GPS_Satellite_NASA_art-iif.jpg | Un satellite GPS en orbite, vue d'artiste | 5] Je suis fait d'une trentaine de satellites, qui tournent à vingt mille kilomètres d'altitude. Chacun envoie sans arrêt un message : voici où je suis, et voici l'heure exacte. Votre téléphone reçoit les messages de plusieurs satellites, et calcule sa position à partir du temps mis par chaque message pour arriver. [image: https://upload.wikimedia.org/wikipedia/commons/4/43/NIST-F2_cesium_fountain_atomic_clock.jpg | Une horloge atomique au césium, aux États-Unis | enchaîné 10] Pour cela, il faut connaître l'heure avec une précision incroyable. Mes satellites portent des horloges atomiques, qui se trompent de moins d'un milliardième de seconde. [image: https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Einstein_1921_by_F_Schmutzer_-_restoration.jpg/1280px-Einstein_1921_by_F_Schmutzer_-_restoration.jpg | Albert Einstein en 1921 | enchaîné 10] Et c'est là qu'Albert Einstein m'est indispensable. Il a montré que le temps ne s'écoule pas à la même vitesse partout : là-haut, parce que mes satellites vont vite et qu'ils sont loin de la Terre, leurs horloges avancent d'environ trente-huit millionièmes de seconde par jour. Ça paraît minuscule. Mais si on ne corrigeait pas ce décalage, je me tromperais de plus de dix kilomètres chaque jour ! Ainsi, chaque fois que vous suivez un itinéraire sur votre téléphone, la théorie de la relativité travaille pour vous. [retour | 5]",
     "questions": [
      {
-      "q": "Comment un téléphone calcule-t-il sa position avec le GPS ?",
+      "q": "Comment est-ce qu'un téléphone calcule sa position avec le GPS ?",
       "r": "grâce au temps mis par les messages de plusieurs satellites",
       "f": [
        "en regardant les étoiles",
@@ -7404,7 +7404,7 @@ const SAVANTS = [
       "e": "Il mesure le <strong>temps de trajet</strong> des messages de plusieurs satellites."
      },
      {
-      "q": "Pourquoi les horloges des satellites GPS doivent-elles être corrigées ?",
+      "q": "Pourquoi est-ce que les horloges des satellites GPS doivent être corrigées ?",
       "r": "parce que le temps ne s'écoule pas pareil là-haut",
       "f": [
        "parce qu'elles sont mal fabriquées",
@@ -7460,7 +7460,7 @@ SAVANTS.push(...[
     "e": "C'est <strong>Vincent van Gogh</strong>, en 1888."
    },
    {
-    "q": "Que trouve-t-on au cœur d'un tournesol fané ?",
+    "q": "Qu'est-ce qu'on trouve au cœur d'un tournesol fané ?",
     "r": "des graines",
     "f": [
      "du miel",
@@ -7478,7 +7478,7 @@ SAVANTS.push(...[
     "e": "Elle germe et donne un <strong>nouveau tournesol</strong>."
    },
    {
-    "q": "Pourquoi ce tableau montre-t-il le cycle de vie ?",
+    "q": "Pourquoi est-ce que ce tableau montre le cycle de vie ?",
     "r": "les fleurs sont à des âges différents",
     "f": [
      "il y a un calendrier",
@@ -7513,7 +7513,7 @@ SAVANTS.push(...[
   "texte": "Tu viens de voir les changements d'état de l'eau : quand il fait très froid, l'eau liquide devient de la glace. Voici un hiver d'il y a plus de quatre cent cinquante ans, peint par Pieter Bruegel l'Ancien en 1565. Le tableau s'appelle *Les Chasseurs dans la neige*. Il est à Vienne, en Autriche. À gauche, des chasseurs rentrent au village avec leurs chiens, fatigués, dans la neige épaisse. En bas, dans la vallée, les étangs sont gelés. La glace est assez solide pour porter tout le monde : des enfants patinent, jouent à la toupie ou au palet, et quelqu'un tire un traîneau. Les arbres sont nus, le ciel est gris-vert et glacé. Les toits sont blancs de neige. La neige, c'est aussi de l'eau, sous forme solide. [image: https://commons.wikimedia.org/wiki/Special:FilePath/The_Harvesters.jpg?width=1280 | Les Moissonneurs, du même Bruegel : la même campagne, en été | 5] Bruegel a peint les autres saisons. En été, l'eau des étangs redevient liquide et les champs de blé sont dorés. Dans l'exercice suivant, tu vas découvrir une matière invisible : l'air. [retour | 5]",
   "questions": [
    {
-    "q": "Pourquoi les enfants peuvent-ils patiner sur les étangs ?",
+    "q": "Pourquoi est-ce que les enfants peuvent patiner sur les étangs ?",
     "r": "l'eau a gelé",
     "f": [
      "l'eau s'est évaporée",
@@ -7584,7 +7584,7 @@ SAVANTS.push(...[
     "e": "C'est <strong>Vincent van Gogh</strong>, en 1889."
    },
    {
-    "q": "Pourquoi fait-il nuit ?",
+    "q": "Pourquoi est-ce qu'il fait nuit ?",
     "r": "notre côté de la Terre ne voit plus le Soleil",
     "f": [
      "le Soleil s'éteint",
@@ -7664,7 +7664,7 @@ SAVANTS.push(...[
     "e": "C'est <strong>Jean-Baptiste Oudry</strong>, en 1749."
    },
    {
-    "q": "Pourquoi le tableau d'Oudry était-il plus juste que la gravure de Dürer ?",
+    "q": "Pourquoi est-ce que le tableau d'Oudry était plus juste que la gravure de Dürer ?",
     "r": "il a été fait en regardant le vrai animal",
     "f": [
      "il est en couleur",
@@ -7717,7 +7717,7 @@ SAVANTS.push(...[
     "e": "L'antilope est herbivore : elle mange de l'<strong>herbe</strong>."
    },
    {
-    "q": "Où Henri Rousseau observait-il les plantes de ses jungles ?",
+    "q": "Où est-ce qu'Henri Rousseau observait les plantes de ses jungles ?",
     "r": "au Jardin des Plantes, à Paris",
     "f": [
      "en Amazonie",
@@ -7726,7 +7726,7 @@ SAVANTS.push(...[
     "e": "Il ne quittait pas Paris : il observait au <strong>Jardin des Plantes</strong>."
    },
    {
-    "q": "Comment appelle-t-on la grande variété des êtres vivants ?",
+    "q": "Comment nommer la grande variété des êtres vivants ?",
     "r": "la biodiversité",
     "f": [
      "la photosynthèse",
@@ -7770,7 +7770,7 @@ SAVANTS.push(...[
     "e": "Il soulève les <strong>muscles de l'avant-bras</strong>, qui font plier les doigts."
    },
    {
-    "q": "Comment appelle-t-on la science qui étudie l'intérieur du corps ?",
+    "q": "Comment nommer la science qui étudie l'intérieur du corps ?",
     "r": "l'anatomie",
     "f": [
      "l'astronomie",
@@ -7885,7 +7885,7 @@ SAVANTS.push(...[
   "texte": "Tu viens d'étudier les transformations chimiques simples. Le feu, la combustion, change la matière. Voici une forge, il y a près de quatre siècles. Elle a été peinte vers 1640 par Louis Le Nain. Le tableau est au musée du Louvre. Au centre, le forgeron tient une barre de fer dans le feu. Le métal chauffé devient rouge, puis orange : il devient plus mou, et on peut le tordre et le marteler. Le feu brûle du charbon. Un soufflet envoie de l'air pour l'attiser : sans le dioxygène de l'air, il n'y a pas de combustion. Autour du forgeron, sa famille s'est arrêtée de travailler et nous regarde, calme et digne. Le Nain aimait peindre les gens modestes avec respect. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Joseph_Wright_-_An_Iron_Forge_-_Google_Art_Project.jpg?width=1280 | Une forge de fer, peinte par Joseph Wright of Derby | 5] Un siècle plus tard, en Angleterre, Joseph Wright of Derby peint lui aussi une forge, éclairée par le fer brûlant. Avec la révolution industrielle, les forges deviennent de grandes usines. Dans l'exercice suivant, tu vas calculer des vitesses moyennes. [retour | 5]",
   "questions": [
    {
-    "q": "Pourquoi le forgeron chauffe-t-il le fer ?",
+    "q": "Pourquoi est-ce que le forgeron chauffe le fer ?",
     "r": "pour pouvoir le façonner",
     "f": [
      "pour le faire fondre en eau",
@@ -7894,7 +7894,7 @@ SAVANTS.push(...[
     "e": "Chaud, le fer devient plus mou : on peut <strong>le façonner</strong>."
    },
    {
-    "q": "Que faut-il au feu pour brûler ?",
+    "q": "Qu'est-ce qu'il faut au feu pour brûler ?",
     "r": "du dioxygène, contenu dans l'air",
     "f": [
      "de l'eau",
@@ -8027,7 +8027,7 @@ SAVANTS.push(...[
     "e": "C'est le <strong>poids</strong>, l'attraction de la Terre."
    },
    {
-    "q": "À quel endroit la balançoire va-t-elle le plus vite ?",
+    "q": "À quel endroit est-ce que la balançoire va le plus vite ?",
     "r": "au point le plus bas",
     "f": [
      "au point le plus haut",
@@ -8086,7 +8086,7 @@ SAVANTS.push(...[
     "e": "Le motif était inscrit sur des <strong>cartes perforées</strong>."
    },
    {
-    "q": "Dans quelle ville Jacquard a-t-il inventé son métier ?",
+    "q": "Dans quelle ville est-ce que Jacquard a inventé son métier ?",
     "r": "Lyon",
     "f": [
      "Paris",
@@ -8095,7 +8095,7 @@ SAVANTS.push(...[
     "e": "À <strong>Lyon</strong>, la ville de la soie."
    },
    {
-    "q": "Pourquoi dit-on que le métier Jacquard est l'ancêtre du programme ?",
+    "q": "Pourquoi est-ce qu'on dit que le métier Jacquard est l'ancêtre du programme ?",
     "r": "la même machine suit des instructions différentes",
     "f": [
      "il est électrique",
@@ -8155,7 +8155,7 @@ SAVANTS.push(...[
     "e": "C'est <strong>Thomas Edison</strong>, en 1879."
    },
    {
-    "q": "Que faut-il faire tourner près d'une bobine pour produire du courant ?",
+    "q": "Qu'est-ce qu'il faut faire tourner près d'une bobine pour produire du courant ?",
     "r": "un aimant",
     "f": [
      "une pile",
@@ -8224,7 +8224,7 @@ SAVANTS.push(...[
     "e": "TSF veut dire <strong>télégraphie sans fil</strong> : c'est la radio."
    },
    {
-    "q": "Comment le téléphone portable transporte-t-il la voix ?",
+    "q": "Comment est-ce que le téléphone portable transporte la voix ?",
     "r": "par des ondes, sans fil",
     "f": [
      "par un long fil",
@@ -8257,7 +8257,7 @@ SAVANTS.push(...[
   "texte": "Tu viens d'étudier la chaîne d'énergie et la chaîne d'information : un objet capte une information, la traite, puis agit. Un robot fonctionne exactement ainsi. Le premier robot industriel a été installé en 1961 dans une usine de voitures, aux États-Unis. C'était un bras qui saisissait des pièces de métal brûlantes. Aujourd'hui, dans les usines automobiles, des centaines de bras robotisés soudent, peignent et assemblent les voitures, jour et nuit, avec une grande précision. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Ocado_warehouse_bots.jpg?width=1280 | Des robots qui préparent les commandes dans un entrepôt de livraison | 5] Dans les grands entrepôts, des robots roulent sur des grilles pour aller chercher les produits et préparer les commandes passées sur Internet. Les robots font les tâches répétitives, pénibles ou dangereuses. Mais ils remplacent aussi certains emplois. D'autres métiers apparaissent : il faut des personnes pour concevoir les robots, les programmer, les réparer et les surveiller. Demain, des robots travailleront aussi dans les champs, les hôpitaux et les maisons. Apprendre à les comprendre, c'est se préparer à ces nouveaux métiers. Dans l'exercice suivant, tu vas étudier les matériaux et les structures. [retour | 5]",
   "questions": [
    {
-    "q": "Quel genre de tâches les robots font-ils surtout ?",
+    "q": "Quel genre de tâches est-ce que les robots font surtout ?",
     "r": "les tâches répétitives, pénibles ou dangereuses",
     "f": [
      "les tâches artistiques",
@@ -8275,7 +8275,7 @@ SAVANTS.push(...[
     "e": "C'était dans une usine de <strong>voitures</strong>, en 1961."
    },
    {
-    "q": "Quels nouveaux métiers les robots créent-ils ?",
+    "q": "Quels nouveaux métiers est-ce que les robots créent ?",
     "r": "les concevoir, les programmer et les réparer",
     "f": [
      "aucun métier",
@@ -8377,7 +8377,7 @@ SAVANTS.push(...[
   "texte": "Tu viens de découvrir la simulation numérique : un ordinateur calcule ce qui va se passer, en suivant des règles. Une intelligence artificielle va plus loin : elle apprend toute seule une partie de ses règles. Comment apprendre à un programme à reconnaître un chat sur une photo ? On ne lui explique pas ce qu'est une oreille ou une moustache. On lui montre des millions de photos, en lui disant à chaque fois : chat, ou pas chat. Le programme est fait de neurones artificiels, des petits calculs reliés entre eux comme sur ce schéma. À chaque erreur, il ajuste un peu ses calculs. Après des millions d'exemples, il reconnaît les chats sur des photos qu'il n'a jamais vues. Aujourd'hui, l'intelligence artificielle traduit des textes, reconnaît la voix, aide les médecins à lire des radiographies, et répond aux questions dans des conversations écrites. Mais elle peut se tromper, inventer des réponses fausses avec beaucoup d'assurance, ou reproduire les erreurs des exemples qu'on lui a donnés. Il faut toujours vérifier ses réponses et garder son esprit critique. Demain, elle sera dans de nombreux métiers. Ce qui comptera, c'est de savoir s'en servir intelligemment, et de décider ensemble de ce qu'on lui confie. Dans l'exercice suivant, tu vas étudier les variables, les événements et les capteurs.",
   "questions": [
    {
-    "q": "Comment une intelligence artificielle apprend-elle à reconnaître un chat ?",
+    "q": "Comment est-ce qu'une intelligence artificielle apprend à reconnaître un chat ?",
     "r": "avec des millions d'exemples",
     "f": [
      "en lisant un dictionnaire",
@@ -8395,7 +8395,7 @@ SAVANTS.push(...[
     "e": "Ce sont <strong>de petits calculs reliés entre eux</strong>."
    },
    {
-    "q": "Que faut-il toujours faire avec les réponses d'une intelligence artificielle ?",
+    "q": "Qu'est-ce qu'il faut toujours faire avec les réponses d'une intelligence artificielle ?",
     "r": "les vérifier",
     "f": [
      "les croire sans réfléchir",
@@ -8455,7 +8455,7 @@ SAVANTS.push(...[
     "e": "Ils livrent <strong>du sang et des médicaments</strong> aux hôpitaux éloignés."
    },
    {
-    "q": "Comment un drone suit-il tout seul son trajet ?",
+    "q": "Comment est-ce qu'un drone suit tout seul son trajet ?",
     "r": "grâce au GPS",
     "f": [
      "grâce à une boussole seulement",
@@ -8497,7 +8497,7 @@ SAVANTS.push(...[
   "texte": "Tu viens de voir comment on passe d'un cahier des charges à un prototype, le premier exemplaire d'un objet qu'on teste. L'imprimante 3D a changé la façon de fabriquer les prototypes. On dessine d'abord l'objet sur un ordinateur, en trois dimensions. Puis un logiciel le découpe en tranches très fines. L'imprimante fait fondre un fil de plastique et le dépose, comme un pistolet à colle très précis, tranche après tranche. Les couches se collent les unes sur les autres, et l'objet monte peu à peu. En quelques heures, on peut tenir dans sa main la pièce qu'on a imaginée le matin, la tester, la corriger, et en imprimer une nouvelle. Aujourd'hui, on imprime des pièces de machines, des prothèses de main adaptées à chaque enfant, des maquettes d'architectes. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Eco-sustainable_3D_printed_house_%22Tecla%22.jpg?width=1280 | Tecla, une maison imprimée en terre crue, en Italie | 5] On imprime même des maisons ! En Italie, la maison Tecla a été imprimée en terre crue, un matériau local et recyclable. Dans l'exercice suivant, tu vas programmer avec des boucles. [retour | 5]",
   "questions": [
    {
-    "q": "Comment une imprimante 3D fabrique-t-elle un objet ?",
+    "q": "Comment est-ce qu'une imprimante 3D fabrique un objet ?",
     "r": "couche par couche",
     "f": [
      "d'un seul coup",
@@ -8524,7 +8524,7 @@ SAVANTS.push(...[
     "e": "Elle a été imprimée <strong>en terre crue</strong>."
    },
    {
-    "q": "Que fait-on d'abord avant d'imprimer en 3D ?",
+    "q": "Qu'est-ce qu'on fait d'abord avant d'imprimer en 3D ?",
     "r": "on dessine l'objet sur ordinateur",
     "f": [
      "on le peint",
@@ -8566,7 +8566,7 @@ SAVANTS.push(...[
     "e": "Il transforme <strong>la lumière du Soleil</strong>."
    },
    {
-    "q": "Pourquoi installe-t-on des éoliennes en mer ?",
+    "q": "Pourquoi est-ce qu'on installe des éoliennes en mer ?",
     "r": "le vent y est plus fort et plus régulier",
     "f": [
      "il y a moins de poissons",
@@ -8635,7 +8635,7 @@ SAVANTS.push(...[
     "e": "L'IRM montre <strong>l'intérieur du corps, sans opérer</strong>."
    },
    {
-    "q": "Contre quelle maladie a-t-on utilisé des vaccins à ARN messager en 2020 ?",
+    "q": "Contre quelle maladie est-ce qu'on a utilisé des vaccins à ARN messager en 2020 ?",
     "r": "le Covid",
     "f": [
      "la rage",
@@ -8764,7 +8764,7 @@ SAVANTS.push(...[
     "e": "Le programme a été écrit par <strong>des ingénieurs</strong>."
    },
    {
-    "q": "Comment la tondeuse robot connaît-elle la limite du jardin ?",
+    "q": "Comment est-ce que la tondeuse robot connaît la limite du jardin ?",
     "r": "grâce à un fil caché",
     "f": [
      "elle regarde la carte",
@@ -8806,7 +8806,7 @@ SAVANTS.push(...[
     "e": "C'est <strong>une grosse batterie</strong>."
    },
    {
-    "q": "Où recharge-t-on une voiture électrique ?",
+    "q": "Où est-ce qu'on recharge une voiture électrique ?",
     "r": "à une prise ou à une borne",
     "f": [
      "à une fontaine",
@@ -8875,7 +8875,7 @@ SAVANTS.push(...[
     "e": "Le vent fait tourner <strong>les pales</strong>."
    },
    {
-    "q": "Pourquoi dit-on que ces énergies sont propres ?",
+    "q": "Pourquoi est-ce qu'on dit que ces énergies sont propres ?",
     "r": "elles ne rejettent pas de fumée",
     "f": [
      "elles sont toujours lavées",
@@ -8935,7 +8935,7 @@ SAVANTS.push(...[
     "e": "Il a découvert que <strong>de l'eau liquide coulait autrefois</strong> sur Mars."
    },
    {
-    "q": "Pourquoi les robots de Mars doivent-ils décider seuls de certaines choses ?",
+    "q": "Pourquoi est-ce que les robots de Mars doivent décider seuls de certaines choses ?",
     "r": "les messages mettent plusieurs minutes à arriver",
     "f": [
      "ils n'ont pas de radio",
@@ -9032,7 +9032,7 @@ SAVANTS.push(...[
   "texte": "Tu viens de voir comment grandir et rester en bonne santé. Pour garder des dents saines, il y a un spécialiste : le dentiste. Le dentiste soigne les dents abîmées. Quand une dent a une carie, un petit trou fait par les microbes et le sucre, il la nettoie et la bouche avec un plombage. Il vérifie aussi que les nouvelles dents poussent bien. Vers six ans, les dents de lait tombent une à une, et les dents définitives les remplacent. Celles-là, on les garde toute sa vie ! Pour éviter les caries, le dentiste donne toujours les mêmes conseils : se brosser les dents au moins deux fois par jour, pendant deux minutes, et ne pas manger trop de sucreries. Il faut aller chez le dentiste une fois par an, même quand on n'a pas mal.",
   "questions": [
    {
-    "q": "Combien de fois par jour faut-il se brosser les dents ?",
+    "q": "Combien de fois par jour est-ce qu'il faut se brosser les dents ?",
     "r": "au moins deux fois",
     "f": [
      "une fois par semaine",
@@ -9050,7 +9050,7 @@ SAVANTS.push(...[
     "e": "Une carie est <strong>un petit trou dans la dent</strong>, fait par les microbes et le sucre."
    },
    {
-    "q": "Vers quel âge les dents de lait commencent-elles à tomber ?",
+    "q": "Vers quel âge est-ce que les dents de lait commencent à tomber ?",
     "r": "vers six ans",
     "f": [
      "à un an",
@@ -9082,7 +9082,7 @@ SAVANTS.push(...[
   "texte": "Tu viens d'étudier les changements d'état de l'eau. Le plombier, lui, connaît bien l'eau : il la fait arriver dans les maisons. Il installe les tuyaux, les robinets, les lavabos, les douches et les toilettes. Il répare les fuites et débouche les éviers. Son outil le plus connu est la clé à tuyau, qui serre et desserre les raccords, comme sur cette image. L'hiver, le plombier est très occupé. Quand il gèle, l'eau des tuyaux devient de la glace. Or la glace prend plus de place que l'eau liquide : elle pousse sur les parois, et le tuyau peut éclater ! C'est pourquoi on protège les tuyaux du froid. Le plombier installe aussi souvent le chauffage : on dit qu'il est plombier-chauffagiste.",
   "questions": [
    {
-    "q": "Pourquoi un tuyau peut-il éclater quand il gèle ?",
+    "q": "Pourquoi est-ce qu'un tuyau peut éclater quand il gèle ?",
     "r": "la glace prend plus de place que l'eau",
     "f": [
      "l'eau s'évapore",
@@ -9182,7 +9182,7 @@ SAVANTS.push(...[
   "texte": "Tu viens d'étudier les besoins des êtres vivants. Les plantes ont besoin d'eau, de lumière et d'une bonne terre. Le jardinier le sait bien ! Le jardinier-paysagiste crée et entretient les jardins, les parcs et les espaces verts des villes. Il plante des arbres, des fleurs et des légumes, taille les haies et tond les pelouses. Sur ce tableau de Gustave Caillebotte, deux jardiniers arrosent un potager, avec de grands arrosoirs. Les cloches de verre protègent les jeunes plants du froid. Le jardinier choisit les plantes selon la lumière : certaines aiment le soleil, d'autres l'ombre. Il observe la terre, l'arrose quand elle est sèche, et lutte contre les insectes nuisibles, de plus en plus sans produits chimiques. Le mot jardinier s'écrit avec ier à la fin, comme beaucoup de noms de métiers : pâtissier, pompier, fermier.",
   "questions": [
    {
-    "q": "De quoi les plantes ont-elles besoin pour vivre ?",
+    "q": "De quoi est-ce que les plantes ont besoin pour vivre ?",
     "r": "d'eau, de lumière et de terre",
     "f": [
      "de chocolat",
@@ -9232,7 +9232,7 @@ SAVANTS.push(...[
   "texte": "Tu viens d'étudier la décomposition : des microbes et des petits êtres vivants transforment les restes des êtres vivants. C'est utile dans la nature, mais pas dans notre assiette ! Le boucher découpe la viande de bœuf, de veau, d'agneau ou de porc, et la prépare pour ses clients : des steaks, des rôtis, de la viande hachée. Pour que la viande ne s'abîme pas, il la garde dans une grande chambre froide. Le froid ralentit beaucoup les microbes. C'est la chaîne du froid : de l'abattoir à ton réfrigérateur, la viande doit toujours rester au frais. Le boucher travaille avec des couteaux très bien aiguisés et un tablier épais. Il doit être très propre : il se lave les mains et nettoie ses outils sans arrêt. Voici une boucherie d'il y a plus de quatre cents ans, en Italie, peinte par Annibale Carrache : les bouchers découpent et pèsent la viande sur une balance.",
   "questions": [
    {
-    "q": "Pourquoi le boucher garde-t-il la viande au froid ?",
+    "q": "Pourquoi est-ce que le boucher garde la viande au froid ?",
     "r": "le froid ralentit les microbes",
     "f": [
      "pour qu'elle soit plus lourde",
@@ -9241,7 +9241,7 @@ SAVANTS.push(...[
     "e": "<strong>Le froid ralentit les microbes</strong> qui abîment la viande."
    },
    {
-    "q": "Comment appelle-t-on le fait de garder les aliments au froid de bout en bout ?",
+    "q": "Comment nommer le fait de garder les aliments au froid de bout en bout ?",
     "r": "la chaîne du froid",
     "f": [
      "la chaîne alimentaire",
@@ -9400,7 +9400,7 @@ SAVANTS.push(...[
     "e": "Il évite que le chariot <strong>bascule vers l'avant</strong>."
    },
    {
-    "q": "Que faut-il pour conduire un chariot élévateur ?",
+    "q": "Qu'est-ce qu'il faut pour conduire un chariot élévateur ?",
     "r": "un permis spécial",
     "f": [
      "rien du tout",
@@ -9432,7 +9432,7 @@ SAVANTS.push(...[
   "texte": "Tu viens de voir que des microbes décomposent la matière. Certains microbes nous rendent aussi malades. C'est pourquoi le ménage est si important. L'agent d'entretien nettoie les écoles, les bureaux, les gares et les hôpitaux. Souvent tôt le matin ou tard le soir, quand les lieux sont vides. Il balaie, lave les sols, nettoie les toilettes et les poignées de porte, vide les poubelles. Il sait quels produits utiliser et comment les manipuler sans danger. À l'hôpital, son rôle est essentiel : en désinfectant les chambres, il empêche les microbes de passer d'un malade à l'autre. Voici une jeune servante qui récure une casserole, peinte par Chardin il y a près de trois cents ans. Chardin aimait montrer avec respect les gestes simples du travail quotidien.",
   "questions": [
    {
-    "q": "Pourquoi le nettoyage est-il important à l'hôpital ?",
+    "q": "Pourquoi est-ce que le nettoyage est important à l'hôpital ?",
     "r": "il empêche les microbes de passer d'un malade à l'autre",
     "f": [
      "pour que ça sente bon seulement",
@@ -9441,7 +9441,7 @@ SAVANTS.push(...[
     "e": "Il <strong>empêche les microbes de passer d'un malade à l'autre</strong>."
    },
    {
-    "q": "Quand l'agent d'entretien travaille-t-il souvent ?",
+    "q": "Quand est-ce que l'agent d'entretien travaille souvent ?",
     "r": "tôt le matin ou tard le soir",
     "f": [
      "seulement à midi",
@@ -9491,7 +9491,7 @@ SAVANTS.push(...[
     "e": "Les poils sont un caractère des <strong>mammifères</strong>."
    },
    {
-    "q": "De combien un cheveu pousse-t-il environ par mois ?",
+    "q": "De combien est-ce qu'un cheveu pousse environ par mois ?",
     "r": "un centimètre",
     "f": [
      "un mètre",
@@ -9541,7 +9541,7 @@ SAVANTS.push(...[
     "e": "Il <strong>écrit des programmes</strong>."
    },
    {
-    "q": "Comment appelle-t-on une erreur dans un programme ?",
+    "q": "Comment nommer une erreur dans un programme ?",
     "r": "un bug",
     "f": [
      "un bonus",
@@ -9650,7 +9650,7 @@ SAVANTS.push(...[
     "e": "Il transforme <strong>l'énergie du carburant en mouvement</strong>."
    },
    {
-    "q": "Comment le mécanicien lit-il les messages d'erreur d'une voiture moderne ?",
+    "q": "Comment est-ce que le mécanicien lit les messages d'erreur d'une voiture moderne ?",
     "r": "avec un ordinateur",
     "f": [
      "avec une loupe",
@@ -9700,7 +9700,7 @@ SAVANTS.push(...[
     "e": "L'arc dépasse <strong>trois mille degrés</strong>."
    },
    {
-    "q": "Pourquoi le soudeur porte-t-il un masque foncé ?",
+    "q": "Pourquoi est-ce que le soudeur porte un masque foncé ?",
     "r": "la lumière de l'arc brûlerait les yeux",
     "f": [
      "pour faire peur",
@@ -9741,7 +9741,7 @@ SAVANTS.push(...[
     "e": "C'est la <strong>maintenance préventive</strong>."
    },
    {
-    "q": "Avec quel appareil le technicien mesure-t-il les tensions ?",
+    "q": "Avec quel appareil est-ce que le technicien mesure les tensions ?",
     "r": "un multimètre",
     "f": [
      "un thermomètre",
@@ -9750,7 +9750,7 @@ SAVANTS.push(...[
     "e": "Il utilise <strong>un multimètre</strong>."
    },
    {
-    "q": "Pourquoi ce métier est-il de plus en plus demandé ?",
+    "q": "Pourquoi est-ce que ce métier est de plus en plus demandé ?",
     "r": "il y a de plus en plus de robots et de machines automatiques",
     "f": [
      "les machines ne tombent plus en panne",
@@ -9800,7 +9800,7 @@ SAVANTS.push(...[
     "e": "Le comburant est <strong>le dioxygène</strong>."
    },
    {
-    "q": "Que faut-il faire si de l'huile prend feu dans une casserole ?",
+    "q": "Qu'est-ce qu'il faut faire si de l'huile prend feu dans une casserole ?",
     "r": "la couvrir avec un couvercle",
     "f": [
      "jeter de l'eau dessus",
@@ -9837,7 +9837,7 @@ SAVANTS.push(...[
   "texte": "Tu viens d'étudier la respiration. En natation, il faut apprendre à bien respirer ! Sous l'eau, on ne peut pas respirer. Le nageur souffle donc l'air par la bouche et le nez quand il a la tête dans l'eau, puis inspire vite en tournant la tête sur le côté. L'effort de la nage fait travailler tout le corps. Le cœur bat plus vite pour envoyer plus de sang, et donc plus de dioxygène, aux muscles. Pourquoi flotte-t-on ? Nos poumons remplis d'air nous rendent plus légers que l'eau. C'est pour cela qu'on flotte mieux en gonflant ses poumons. Voici, peints par Georges Seurat en 1884, des jeunes gens qui se baignent dans la Seine, près de Paris, un dimanche d'été. Aujourd'hui, apprendre à nager est obligatoire à l'école : c'est un savoir qui peut sauver la vie.",
   "questions": [
    {
-    "q": "Quand le nageur expire-t-il l'air ?",
+    "q": "Quand est-ce que le nageur expire l'air ?",
     "r": "quand il a la tête dans l'eau",
     "f": [
      "jamais",
@@ -9855,7 +9855,7 @@ SAVANTS.push(...[
     "e": "<strong>L'air dans nos poumons</strong> nous rend plus légers que l'eau."
    },
    {
-    "q": "Pourquoi le cœur bat-il plus vite pendant l'effort ?",
+    "q": "Pourquoi est-ce que le cœur bat plus vite pendant l'effort ?",
     "r": "pour apporter plus de dioxygène aux muscles",
     "f": [
      "parce qu'il a peur",
