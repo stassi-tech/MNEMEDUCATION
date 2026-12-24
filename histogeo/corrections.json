@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v15",
- "maj": "2026-12-24T09:24:07.442Z",
+ "maj": "2026-12-24T09:36:08.068Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -2295,7 +2295,8 @@
     "Sales contract Shuruppak Louvre AO3766.jpg",
     "Contrat sumérien : vente d’un champ et d’une maison, en écriture pré-cunéiforme, vers 2600 av. J.-C, Musée du Louvre"
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "e": "L'écriture cunéiforme en Mésopotamie date d'environ <strong>3000 av. J.-C<strong>."
   },
   "q1um6x52": {
    "q": "Quelle œuvre raconte cette histoire ? Un éléphant à carreaux de toutes les couleurs voudrait être gris comme les autres."
@@ -2617,6 +2618,12 @@
     "Robe d'audience de directeur de greffe de cour d'appel"
    ],
    "docOu": "c"
+  },
+  "q19l090j": {
+   "e": "L'apparition de la roue date d'environ <strong>4000 av. J.-C<strong>."
+  },
+  "q2sgr8l": {
+   "e": "Le début du Néolithique au Proche-Orient date d'environ <strong>10 000 av. J.-C<strong>."
   }
  },
  "ajouts": []
