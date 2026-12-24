@@ -871,11 +871,21 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
        question est longue ou suivie d'une image, le bloc centré remontait sous l'étiquette accrochée en haut. Le tableau garde
        maintenant toujours la place de l'étiquette au-dessus, et une question qui a une image est écrite un peu moins gros. */
     + '@media (min-width:560px){.sentence-card:has(.mm-enonce > .mm-cours):not(:has(.mm-explic-tableau)):not(:has(.tx-explic)){padding-top:70px !important}}'
+    /* v48 (24 déc. 2026, Stéphane : « la même taille de caractère pour le titre, question de culture, et pour la question ») :
+       tant que la question est seule au tableau (avant la réponse), l'étiquette « Question de culture / de cours » est écrite
+       à la taille de la question (un peu moins en hauteur, parce qu'elle est en capitales espacées). Après la réponse, elle
+       redevient petite, pour laisser la place à la correction. */
+    + '@media (min-width:560px){.sentence-card:not(:has(.mm-explic-tableau)):not(:has(.tx-explic)) .mm-enonce > .mm-cours{font-size:.8em !important;letter-spacing:.08em}'
+    + '}'
     + '@media (min-width:560px) and (max-width:899px){.sentence-card:not(:has(.mm-explic-tableau)):not(:has(.tx-explic)):has(img, svg.mm-svg, .mj-livre, .mj-affiche) .mm-enonce:has(> .mm-cours){font-size:clamp(1.3rem,3.6vw,1.75rem)}}'
     /* v38 (23 déc. 2026, Stéphane : « la bande est trop étroite pour la présentation des films… l'élargir à la dimension d'un
        écran ») : sur tablette et téléphone, l'affiche Mneméducation d'un film se met en largeur, comme un écran de cinéma :
        l'image à gauche, le titre et le résumé à droite, la pellicule de chaque côté */
-    + '@media (max-width:899px){#nat-sentence .mj-affiche{max-width:min(640px,100%) !important;width:100%;zoom:1}'
+    /* v47 (24 déc. 2026, Stéphane : « la présentation du film sur la bande, c'est trop étroit… élargir la bande aux dimensions de
+       l'écran ») : l'affiche couchée (image à gauche, titre et résumé à droite) sert maintenant aussi sur ordinateur, en plus grand ;
+       et le résumé au dos des livres est justifié. */
+    + '#nat-sentence .mj-dos .mj-resume{text-align:justify;-webkit-hyphens:auto;hyphens:auto}'
+    + '@media (min-width:0px){#nat-sentence .mj-affiche{max-width:min(640px,100%) !important;width:100%;zoom:1}'
     + '#nat-sentence .mj-affiche .mj-cadre{display:grid;grid-template-columns:38% 1fr;grid-template-rows:auto auto 1fr auto;column-gap:4px}'
     + '#nat-sentence .mj-affiche .mj-image{grid-column:1;grid-row:1 / span 4;aspect-ratio:auto;min-height:100%}'
     + '#nat-sentence .mj-affiche .mj-image::after{background:linear-gradient(to right,rgba(0,0,0,0) 55%,rgba(22,22,22,.9))}'
@@ -884,6 +894,11 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
     + '#nat-sentence .mj-affiche .mj-real{grid-column:2;text-align:left;padding:0 10px;margin:6px 0 6px;font-size:.62rem;letter-spacing:.14em}'
     + '#nat-sentence .mj-affiche .mj-syno{grid-column:2;font-size:.78rem;line-height:1.4;padding:0 10px 6px;margin:0}'
     + '#nat-sentence .mj-affiche .mj-bas{grid-column:2;padding:6px 10px 8px}}'
+    + '@media (min-width:900px){#nat-sentence .mj-affiche{max-width:min(900px,100%) !important}'
+    + '#nat-sentence .mj-affiche .mj-titre{font-size:1.9rem !important;margin-top:20px !important;padding:0 18px !important}'
+    + '#nat-sentence .mj-affiche .mj-real{font-size:.8rem !important;padding:0 18px !important;margin:10px 0 12px !important}'
+    + '#nat-sentence .mj-affiche .mj-syno{font-size:1.05rem !important;line-height:1.5 !important;padding:0 18px 12px !important}'
+    + '#nat-sentence .mj-affiche .mj-bas{padding:8px 18px 12px !important}#nat-sentence .mj-affiche .mj-haut{font-size:.62rem !important}}'
     + '@media (min-width:560px) and (max-width:899px){.answer-card:has(> .character-stage){display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,34%);column-gap:18px;align-items:start}'
     + '.answer-card:has(> .character-stage) > *{grid-column:1}'
     + '.answer-card > .character-stage{grid-column:2 !important;grid-row:1 / span 6;margin:0 !important;align-self:start}'

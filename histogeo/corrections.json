@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v15",
- "maj": "2026-12-24T09:07:48.516Z",
+ "maj": "2026-12-24T09:24:07.442Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -2607,6 +2607,16 @@
    "p": "Quand des citoyens élisent des représentants, c'est <strong>la démocratie représentative</strong>.",
    "x": "En France, on élit par exemple les députés et les maires, qui décident au nom des citoyens.",
    "e": "<span class=\"mnemo-phrase\">Quand des citoyens élisent des représentants, c'est <strong>la démocratie représentative</strong>.</span> En France, on élit par exemple les députés et les maires, qui décident au nom des citoyens."
+  },
+  "qfu5l26": {
+   "sansImages": [
+    "f:képi gendarmerie gav"
+   ],
+   "doc": [
+    "Robe d'audience de directeur de greffe de cour d'appel.svg",
+    "Robe d'audience de directeur de greffe de cour d'appel"
+   ],
+   "docOu": "c"
   }
  },
  "ajouts": []
