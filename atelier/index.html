@@ -104,7 +104,7 @@
 <div id="bandeau"></div>
 <main>
   <section class="panneau" id="gauche">
-    <input type="search" id="cherche" placeholder="Chercher un mot dans les questions…" />
+    <input type="search" id="cherche" placeholder="Un mot, ou un numéro de question (1074)…" />
     <select id="serie"><option value="">Toutes les séries</option></select>
     <select id="filtre">
       <option value="">Toutes les questions</option>
@@ -134,7 +134,7 @@
 <iframe id="coulisse" title="Application ouverte en coulisse" aria-hidden="true"></iframe>
 <script>
 'use strict';
-const VERSION_ATELIER = 'v14';
+const VERSION_ATELIER = 'v15';
 const APPS = [
   { id: 'gram', nom: 'MNEMOGRAM' }, { id: 'ortho', nom: 'MNEMORTHO' }, { id: 'textes', nom: 'MNEMOTEXTES' },
   { id: 'maths', nom: 'MNEMOMATHS' }, { id: 'sciences', nom: 'MNEMOSCIENCES' }, { id: 'histogeo', nom: 'MNEMOHISTOGEO' },
@@ -342,6 +342,22 @@ function elements() {
 function dessineListe() {
   if (!inv || !corr) return;
   const mot = net($('cherche').value).toLowerCase(), serie = $('serie').value, filtre = $('filtre').value, motP = plat(mot);
+  /* v15 (24 déc. 2026, Stéphane : « appeler directement une question par son numéro ») : si on tape seulement un numéro
+     (1074, H1074, n° 1074), on va droit à cette question et elle s'ouvre tout de suite, au lieu de chercher le nombre
+     dans les textes (où 1074 pourrait aussi être une année). */
+  const num = mot.replace(/^(?:r[ée]f|n°|no|num[ée]ro)\.?\s*/i, '').trim().toUpperCase();
+  if (/^[A-Z]?\d+$/.test(num)) {
+    const cherche = /^\d+$/.test(num) ? `${NUMEROS.lettre}${num}` : num;
+    const x = elements().find((e) => e.type === 'q' && refDe(e.q.cle).toUpperCase() === cherche);
+    if (x) {
+      $('compte').textContent = `Question n° ${refDe(x.q.cle)}`;
+      const t = net(x.v.q).slice(0, 110), nomSerie = (inv.parConteneur.get(x.conteneur) || {}).nom || '';
+      $('liste').innerHTML = `<div class="ligne on"><span class="serie">${esc(nomSerie)}<span class="ref">n° ${esc(refDe(x.q.cle))}</span></span>${esc(t) || '<em>(sans énoncé)</em>'}</div>`;
+      $('liste').querySelector('.ligne').addEventListener('click', () => ouvre(x));
+      if (!choisie || choisie.id !== x.q.cle) ouvre(x);
+      return;
+    }
+  }
   const L = elements().filter((x) => {
     if (x.type === 'v' && !mot) return false;   /* les questions fabriquées n'apparaissent qu'en cherchant un mot */
     if (serie && x.conteneur !== serie) return false;

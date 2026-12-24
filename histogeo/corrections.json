@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v14",
- "maj": "2026-12-23T16:07:47.034Z",
+ "maj": "2026-12-24T09:01:08.365Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -614,7 +614,7 @@
    "x": "Il y est arrivé en 1822, grâce à la pierre de Rosette. On a pu enfin lire les textes de l'Égypte ancienne.",
    "e": "<span class=\"mnemo-phrase\">C'est <strong>Jean-François Champollion</strong> qui a déchiffré les hiéroglyphes.</span> Il y est arrivé en 1822, grâce à la pierre de Rosette. On a pu enfin lire les textes de l'Égypte ancienne."
   },
-  "q38o363": {
+  "q16twdik": {
    "doc": [
     "Rosetta Stone - front face - corrected image.jpg",
     "La Pierre de Rosette"
@@ -719,14 +719,14 @@
     "Affiche de la sortie en salles américaine du film de Charlie Chaplin de 1940, \"Le Grand Dictateur\""
    ]
   },
-  "q176s0q4": {
+  "qyglwvf": {
    "q": "Quelle saison montre le tableau \"Les Moissonneurs\" de Pieter Bruegel l’Ancien ?",
    "doc": [
     "The Harvesters.jpg",
     "Pieter Bruegel l’Ancien, Les Moissonneurs, 1565"
    ]
   },
-  "qtcngmk": {
+  "qggjhbf": {
    "q": "Qui a peint \"Les Moissonneurs\" ?",
    "doc": [
     "The Harvesters.jpg",
@@ -1019,14 +1019,14 @@
    ],
    "legOu": "c"
   },
-  "qpb2yg0": {
+  "qdf808": {
    "doc": [
     "Statue of Liberty, Liberty Island, New York - April 2026.jpg",
     "Auguste Bartholdi, La Liberté éclairant le monde, 1876-1886"
    ],
    "docOu": "c"
   },
-  "qt25hb3": {
+  "q1rl1wak": {
    "q": "Que fait la servante du tableau \"La Laitière\" de Vermeer ?",
    "doc": [
     "Johannes Vermeer - Het melkmeisje - Google Art Project.jpg",
@@ -1034,7 +1034,7 @@
    ],
    "docOu": "c"
   },
-  "q1f6kddy": {
+  "qtlxbb9": {
    "q": "Qui a peint \"La Laitière\" ?",
    "doc": [
     "Johannes Vermeer - Het melkmeisje - Google Art Project.jpg",
@@ -1076,7 +1076,7 @@
    ],
    "docOu": "c"
   },
-  "q1c1jwb8": {
+  "qtadc24": {
    "doc": [
     "La Montagne Sainte-Victoire vue de la carrière Bibémus, par Paul Cézanne.jpg",
     ""
@@ -1100,7 +1100,7 @@
    ],
    "docOu": "c"
   },
-  "q453bow": {
+  "qeg6dy5": {
    "doc": [
     "Gustave Courbet - La vague - Google Art Project.jpg",
     "Gustave Courbet, La Vague, 1869-1870"
@@ -1108,13 +1108,13 @@
    "docOu": "c",
    "q": "Qui a peint \"La Vague\" ?"
   },
-  "q10utmys": {
+  "qr8dctl": {
    "doc": [
     "Gustave Courbet - La vague - Google Art Project.jpg",
     "Gustave Courbet, La Vague, 1869-1870"
    ]
   },
-  "q1fx1y6h": {
+  "q1yqqbde": {
    "q": "Qui a peint \"La Liberté guidant le peuple\" ?",
    "doc": [
     "La Liberté guidant le peuple - Eugène Delacroix - Musée du Louvre Peintures RF 129 - après restauration 2024.jpg",
@@ -1144,7 +1144,7 @@
    "q": "\"La rue Montorgueil à Paris. Célébration du 30 juin 1878\" : comment est-ce que Monet a peint les drapeaux ?",
    "docOu": "c"
   },
-  "qlxul62": {
+  "qsh36xf": {
    "doc": [
     "Claude Monet - The Rue Montorgueil in Paris. Celebration of June 30, 1878 - Google Art Project.jpg",
     "Claude Monet, \"La rue Montorgueil à Paris. Célébration du 30 juin 1878\", 1878"
@@ -1241,7 +1241,7 @@
    "q": "Quel peintre a peint \"Le Serment du Jeu de paume\" ?",
    "legOu": "c"
   },
-  "q18x81q1": {
+  "q1020f9f": {
    "q": "Quel peintre a réalisé \"L'École d'Athènes\" ?",
    "doc": [
     "\"The School of Athens\" by Raffaello Sanzio da Urbino.jpg",
@@ -1284,19 +1284,19 @@
    ],
    "legOu": "c"
   },
-  "q2ysc8z": {
+  "qqiz1gi": {
    "doc": [
     "Van Eyck - Arnolfini Portrait.jpg",
     "Jan Van Eyck, \"Les Epoux Arnolfini\", 1434"
    ]
   },
-  "q1lu4v1h": {
+  "q1kcj0hw": {
    "doc": [
     "Van Eyck - Arnolfini Portrait.jpg",
     "Jan Van Eyck, \"Les Epoux Arnolfini\", 1434"
    ]
   },
-  "q17nfxnp": {
+  "qb2tyja": {
    "q": "Qui a peint \"La Ville\" en 1919 ?",
    "doc": [
     "Fernand Léger, 1919, The City (La Ville), oil on canvas, 231.1 x 298.4 cm, Philadelphia Museum of Art.jpg",
@@ -1318,7 +1318,7 @@
    ],
    "docOu": "c"
   },
-  "qrbvpaf": {
+  "q1x85r6i": {
    "doc": [
     "Kirchner - Self Portrait as a Soldier (1915).jpg",
     " Ernst Ludwig Kirchner, \"Autoportrait en tant que soldat\", 1915"
@@ -1332,7 +1332,7 @@
    "q": "Qui a écrit « L'Île au trésor » ?",
    "docOu": "c"
   },
-  "quspfba": {
+  "qbtwruv": {
    "doc": [
     "Остров-сокровищ-первое-иллюстрированное-издание.jpg",
     "Georges Roux, Illustration pour \"L'Ile au Trésor\", 1885"
@@ -1405,7 +1405,7 @@
    ],
    "docOu": "c"
   },
-  "q1unzlqs": {
+  "q1tz9hdl": {
    "doc": [
     "Charles Le Brun - Louis XIV Visiting the Gobelins Factory - WGA12552.jpg",
     " Tapisserie inspirée d'un carton de Charles Le Brun, Louis XIV visitant l’usine des Gobelins,\t1673 "
@@ -1518,7 +1518,7 @@
    ],
    "docOu": "c"
   },
-  "q2j3rc7": {
+  "qqklufo": {
    "doc": [
     "Fernand Léger, 1919, The City (La Ville), oil on canvas, 231.1 x 298.4 cm, Philadelphia Museum of Art.jpg",
     "Fernand Léger, \"La Ville\", 1919"
@@ -1622,7 +1622,7 @@
    ],
    "docOu": "c"
   },
-  "q1lb8ir8": {
+  "q1xuyqw": {
    "doc": [
     "Le Sacre de Napoléon, David, 1804.jpg",
     "\t Jacques-Louis David, \"Le Sacre de l’empereur Napoléon Ier et le couronnement de l’impératrice Joséphine dans la cathédrale Notre-Dame de Paris, le 2 décembre 1804\", 1807"
@@ -1803,7 +1803,7 @@
    ],
    "docOu": "c"
   },
-  "q43wniz": {
+  "q15zyrvr": {
    "doc": [
     "Jacques-Louis David - Le Sacre de Napoléon.jpg",
     "\"Le Sacre de Napoléon\", par Jacques-Louis David"
@@ -1898,7 +1898,7 @@
    ],
    "docOu": "c"
   },
-  "q1lhexl8": {
+  "qlnpmab": {
    "q": "Pendant la guerre de Cent ans, combien de bourgeois se livrent au roi d'Angleterre ?",
    "doc": [
     "Statue bourgeois calais rodin.jpg",
@@ -1911,7 +1911,7 @@
     "Auguste Rodin, Les Bourgeois de Calais,1884–1889"
    ]
   },
-  "q1criwro": {
+  "q1oclmrf": {
    "doc": [
     "Statue bourgeois calais rodin.jpg",
     "Auguste Rodin, Les Bourgeois de Calais,1884–1889"
@@ -1959,7 +1959,7 @@
    ],
    "docOu": "c"
   },
-  "q1qkpxao": {
+  "q1aeivfv": {
    "q": "Quelle révolution montre \"La Liberté guidant le peuple\" ?",
    "doc": [
     "La Liberté guidant le peuple - Eugène Delacroix - Musée du Louvre Peintures RF 129 - après restauration 2024.jpg",
@@ -1973,7 +1973,7 @@
     "Notre-Dame de Paris"
    ]
   },
-  "qdqwfcj": {
+  "qjnbse7": {
    "q": "Dans le tableau d'Holbein, quels objets montrent l'intérêt des Ambassadeurs pour les grandes découvertes ?"
   },
   "q156okpj": {
@@ -2598,8 +2598,10 @@
   "q1fwn2ik": {
    "legOu": "c"
   },
-  "q16nz3w4": {
-   "q": "Dans quelle ville siège le Parlement européen, que Simone Veil a présidé à partir de 1979 ?"
+  "q1tsuaa4": {
+   "p": "Selon le Code civil (2015), les animaux sont <strong>des êtres vivants doués de sensibilité</strong>.",
+   "x": "Leur bien-être doit être respecté.",
+   "e": "<span class=\"mnemo-phrase\">Selon le Code civil (2015), les animaux sont <strong>des êtres vivants doués de sensibilité</strong>.</span> Leur bien-être doit être respecté."
   }
  },
  "ajouts": []
