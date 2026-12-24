@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v83';
+const APP_VERSION = 'v88';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -2629,7 +2629,11 @@ Object.assign(QUIZ, {
 
 function questionsQuiz(cle, n) {
   return shuffle(QUIZ[cle]).slice(0, n).map((x) => {
-    const base = { enonce: `<span class="mm-cours">Question de cours</span>${x.q.replace(/…/, '<span class="mm-trou">…</span>')}`, voix: x.v || x.q.replace(/…/g, ''), explication: x.e, notion: 'Quiz de cours', court: x.q.replace(/<[^>]+>/g, '').slice(0, 90) };
+    const base = { enonce: `<span class="mm-cours">Question de cours</span>${x.q}`, voix: x.v || x.q.replace(/…/g, ''), explication: x.e, notion: 'Quiz de cours', court: x.q.replace(/<[^>]+>/g, '').slice(0, 90) };
+    /* 24 déc. 2026 : une question sur une œuvre d'art (quiz de culture) montre l'œuvre au tableau */
+    if (x.figureQ && x.figureQ.src && typeof figDoc === 'function') {
+      try { base.figure = figDoc(decodeURIComponent(String(x.figureQ.src).replace(/^.*FilePath\//, '').replace(/\?.*$/, '')).replace(/_/g, ' '), x.figureQ.leg || ''); } catch (e) {}
+    }
     return { ...base, choix: shuffle([x.r, ...x.f]).map((v) => ({ v, html: v })), bonne: x.r, rep: x.r };
   });
 }
@@ -3237,6 +3241,9 @@ function plusEvenement(q) {
     }
     if (!plus) return '';
     const deja = String(q.explication || '').replace(/<[^>]+>/g, '');
+    /* 24 déc. 2026 (Stéphane : « beaucoup de répétitions ») : ce complément ne sert qu'à donner au moins deux phrases à une
+       explication trop courte ; si l'explication en a déjà deux, on n'ajoute rien (sinon on répète la date, le lieu…) */
+    if ((deja.match(/[^.!?…]+[.!?…]+(\s|$)/g) || []).length >= 2) return '';
     return deja.includes(plus.replace(/<[^>]+>/g, '').slice(0, 40)) ? '' : plus;
   } catch (e) { return ''; }
 }
@@ -6239,10 +6246,7 @@ const SAVANTS = [
     "e": "Un <strong>monument aux morts</strong>."
    }
   ],
-  "cours": [
-   1,
-   2
-  ],
+  "cours": [1, 2, 3],
   "portrait": {
    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/F%C3%A9lix_Vallotton%2C_1917_-_Verdun.jpg?width=1280",
    "leg": "Verdun, peint par Félix Vallotton en 1917"
@@ -6307,10 +6311,7 @@ const SAVANTS = [
     "e": "En <strong>1933</strong>."
    }
   ],
-  "cours": [
-   1,
-   4
-  ],
+  "cours": [0, 1, 4],
   "portrait": {
    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/M%C3%A9morial_de_la_Shoah_%40_Paris_%2831889709714%29.jpg?width=1280",
    "leg": "Le mur des noms, au Mémorial de la Shoah, à Paris"
@@ -7819,7 +7820,7 @@ SAVANTS.push(...[
     "e": "C'est une <strong>locomotive à vapeur</strong> de la Great Western Railway."
    },
    {
-    "q": "Quel animal court devant le train ?",
+    "q": "Dans Pluie, vapeur et vitesse, le tableau de Turner, quel animal court devant le train ?",
     "r": "un lièvre",
     "f": [
      "un cheval",
@@ -12422,7 +12423,9 @@ function diapoEntreeParcours(sav) {
     });
     /* les questions « à retenir » rejoignent le quiz de cours de la partie */
     const cours = QUIZ[`${L[k].classes[0]}-${s.partie}`];
-    if (cours && s.cours) s.cours.forEach((i) => { if (s.questions[i]) { cours.push(diapoAvecNom(s, s.questions[i])); (window.COURS_PRIS = window.COURS_PRIS || new Set()).add(s.questions[i]); } });   /* 21 déc. 2026 : pas en double dans le quiz de culture */
+    /* 24 déc. 2026 (Stéphane : « Quel animal court devant le train ? » — une question sur un tableau va avec le tableau, dans le
+       quiz de culture) : les questions des œuvres d'art ne rejoignent plus le quiz de cours */
+    if (cours && s.cours && !s.oeuvre) s.cours.forEach((i) => { if (s.questions[i]) { cours.push(diapoAvecNom(s, s.questions[i])); (window.COURS_PRIS = window.COURS_PRIS || new Set()).add(s.questions[i]); } });   /* 21 déc. 2026 : pas en double dans le quiz de culture */
   });
 })();
 /* 13 déc. 2026 (Stéphane) : dans le quiz de culture (et le quiz de cours), les questions viennent de plusieurs films :
@@ -12448,7 +12451,9 @@ function diapoAvecNom(s, x) {
      Une question qui a besoin de dire de qui elle parle sera réécrite dans l'atelier. */
   const avecNom = (t) => t;
   void q;
-  return new Proxy(x, { get(t, k) { if (k === 'q') return avecNom(t.q); if (k === 'v') return t.v ? avecNom(t.v) : t.v; if (k === '__copie') return true; return t[k]; } });
+  /* 24 déc. 2026 : une question sur une œuvre d'art montre l'œuvre au tableau, avec la question */
+  const figQ = s && s.oeuvre && s.portrait ? s.portrait : null;
+  return new Proxy(x, { get(t, k) { if (k === 'figureQ') return figQ; if (k === 'q') return avecNom(t.q); if (k === 'v') return t.v ? avecNom(t.v) : t.v; if (k === '__copie') return true; return t[k]; } });
 }
 /* 3 déc. 2026 (idée de Stéphane) : le QUIZ DE CULTURE. Après le quiz de cours de chaque page (un niveau, un domaine),
    un quiz qui reprend les questions de tous les films de la page : les savants et leurs réalisations. Il vient en

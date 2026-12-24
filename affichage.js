@@ -839,6 +839,11 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
     /* v35 (23 déc. 2026, Stéphane, sur smartphone : « la question est trop grande et ça se chevauche ») : sur un téléphone,
        l'étiquette reste au-dessus de la question (sans être accrochée en haut du tableau), la question est moins grosse et
        commence en haut du tableau ; après la réponse, elle a la taille de la correction */
+    /* v46 (24 déc. 2026, Stéphane, sur smartphone : la jaquette du livre « se déforme complètement ») : un téléphone est trop étroit
+       pour la quatrième de couverture, dont le résumé débordait et étirait tout le livre. Sur téléphone, on montre seulement la
+       tranche et la couverture, en plus grand (le résumé est déjà dans la correction). */
+    + '@media (max-width:559px){#nat-sentence .mj-livre{max-width:min(100%,300px) !important}#nat-sentence .mj-livre .mj-dos{display:none !important}'
+    + '#nat-sentence .mj-livre .mj-face{width:84% !important}#nat-sentence .mj-livre .mj-tranche{width:12% !important}}'
     + '@media (max-width:559px){.sentence-card:has(.mm-enonce > .mm-cours){justify-content:flex-start !important;min-height:0 !important}'
     + '.sentence-card .mm-enonce > .mm-cours{position:static !important;float:left !important;width:100% !important}'
     + '.sentence-card:not(:has(.mm-explic-tableau)):not(:has(.tx-explic)) .mm-enonce:has(> .mm-cours){font-size:1.3rem;line-height:1.4;margin-top:4px}'
