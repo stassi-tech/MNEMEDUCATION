@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v15",
- "maj": "2026-12-24T14:13:57.523Z",
+ "maj": "2026-12-24T15:29:01.244Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -2112,7 +2112,15 @@
    "q": "Dans quelle ville siège le Parlement européen, que Simone Veil a présidé à partir de 1979 ?"
   },
   "qj5dqjc": {
-   "q": "Comment est-ce qu'on se protège aujourd'hui des submersions marines ?"
+   "q": "Comment est-ce qu'on se protège aujourd'hui des submersions marines ?",
+   "sansImages": [
+    "f:la mer orageuse gustave courbet"
+   ],
+   "doc": [
+    "Batz-sur-Mer Digue.jpg",
+    "Batz-sur-Mer - La digue de la plage Saint-Michel"
+   ],
+   "docOu": "c"
   },
   "q1wvdk5z": {
    "doc": [
@@ -2431,7 +2439,15 @@
    "q": "Comment s'appelle le grand filet traîné par un chalutier ?"
   },
   "q173xffq": {
-   "q": "Où est-ce que le poisson est vendu au retour de la pêche ?"
+   "q": "Où est-ce que le poisson est vendu au retour de la pêche ?",
+   "sansImages": [
+    "f:killybegs harbour fishing trawler so 716 sheanne 2007 08 21"
+   ],
+   "doc": [
+    "Criée La Turballe tour glace.jpg",
+    "La Ccriée de La Turballe, chargement d’un camion réfrigéré et tour à glace"
+   ],
+   "docOu": "c"
   },
   "q13qh3uj": {
    "q": "A quoi servent les quotas de pêche ?"
@@ -2649,6 +2665,22 @@
    "doc": [
     "Louis XIV in Armour.jpg",
     "Louis XIV en 1661"
+   ],
+   "docOu": "c"
+  },
+  "q1o3tqvc": {
+   "q": "Quel problème menace les stations de ski de basse altitude ?",
+   "p": "Les stations de ski de basse altitude sont menacées par <strong>le manque de neige</strong> dû au réchauffement climatique.",
+   "x": "Ces stations doivent trouver d'autres activités, comme la randonnée.",
+   "e": "<span class=\"mnemo-phrase\">Les stations de ski de basse altitude sont menacées par <strong>le manque de neige</strong> dû au réchauffement climatique.</span> Ces stations doivent trouver d'autres activités, comme la randonnée."
+  },
+  "qadqf55": {
+   "sansImages": [
+    "f:caspar david friedrich wanderer above the sea of fog"
+   ],
+   "doc": [
+    "Boussole d'arpenteur - (signé -) Manche A Paris - btv1b100617746 (1 of 3).jpg",
+    "Une boussole"
    ],
    "docOu": "c"
   }
