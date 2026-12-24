@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v15",
- "maj": "2026-12-24T09:36:08.068Z",
+ "maj": "2026-12-24T09:40:37.077Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -2496,7 +2496,10 @@
     "Auguste Leloir - Homère.jpg",
     "Jean-Baptiste Auguste Leloir, \"Homère\", 1841"
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "p": "Les poèmes d'Homère datent du <strong>VIIIe siècle av. J.-C.</strong>. \"L'Iliade\" évoque la guerre de Troie, \"l'Odyssée\", le retour d'Ulysse dans sa patrie.",
+   "x": "",
+   "e": "<span class=\"mnemo-phrase\">Les poèmes d'Homère datent du <strong>VIIIe siècle av. J.-C.</strong>. \"L'Iliade\" évoque la guerre de Troie, \"l'Odyssée\", le retour d'Ulysse dans sa patrie.</span>"
   },
   "q15ezmw5": {
    "doc": [
@@ -2624,6 +2627,11 @@
   },
   "q2sgr8l": {
    "e": "Le début du Néolithique au Proche-Orient date d'environ <strong>10 000 av. J.-C<strong>."
+  },
+  "q21mrms": {
+   "sansImages": [
+    "f:jean léon gérôme the death of caesar walters 37884"
+   ]
   }
  },
  "ajouts": []
