@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v90';
+const APP_VERSION = 'v91';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -1130,7 +1130,18 @@ function questionDate(R) {
 }
 function phraseDate(R, fort = true) {
   const lib = R[1], d = fort ? `<strong>${dateDe(R)}</strong>` : dateDe(R);
-  const fortDe = (t) => (fort ? t.replace(dateDe(R), `<strong>${dateDe(R)}</strong>`) : t);
+  /* 24 déc. 2026 (Stéphane : « souvent… la date dans la correction n'est pas en jaune ») : la date est réécrite pour la voix
+     (« 336-323 » devient « des années 336 à 323 », « vers 3000 » devient « d'environ 3000 ») ; on met alors en jaune la date
+     ainsi réécrite, sans le petit mot qui l'introduit. */
+  const fortDe = (t) => {
+    if (!fort) return t;
+    if (t.includes(dateDe(R))) return t.replace(dateDe(R), `<strong>${dateDe(R)}</strong>`);
+    for (const x of [dateDu(dateDe(R)), dateEn(dateDe(R))]) {
+      const m = /^(des années |dans les années |d'environ |d'|du |de |au |le |en )?(.*)$/.exec(x);
+      if (t.includes(x)) return t.replace(x, `${m[1] || ''}<strong>${m[2]}</strong>`);
+    }
+    return t;
+  };
   const fin = (t) => (/\.$/.test(t.replace(/<[^>]+>/g, '')) ? t : `${t}.`), v = lib.includes(',') ? ',' : '';
   if (repereNominal(lib)) return fin(`${majuscule(lib)}${v} ${pluriel(lib) ? 'datent' : 'date'} ${fortDe(dateDu(dateDe(R)))}`);
   return fin(`${majuscule(lib)}${v} ${fortDe(dateEn(dateDe(R)))}`);
@@ -3111,7 +3122,7 @@ const EVENEMENTS = [
   [/poèmes d'Homère/, ['antique|ville:Troie']],
   [/Massalia/, ['antique|ville:Massalia', 'antique|ville:Phocée']],   /* 23 déc. 2026 : Phocée aussi, d'où venaient les fondateurs */
   [/Périclès/, ['antique|ville:Athènes']],
-  [/conquêtes d'Alexandre/, ['antique|ville:Alexandrie', 'antique|ville:Babylone']],
+  [/conquêtes d'Alexandre/, ["monde|region:l'Empire perse", 'monde|region:la Macédoine']],   /* 24 déc. 2026 : la carte de l'Empire perse conquis */
   [/Hégire/, ['monde|lieu:La Mecque', 'monde|lieu:Médine']],
   [/couronnement de Charlemagne/, ["europe|region:l'empire de Charlemagne"]],   /* 23 déc. 2026 (Stéphane) : l'empire plutôt que Rome */
   [/première croisade/, ['antique|ville:Jérusalem']],
