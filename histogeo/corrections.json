@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v15",
- "maj": "2026-12-24T10:03:15.533Z",
+ "maj": "2026-12-24T13:56:46.480Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -2626,7 +2626,7 @@
    "e": "L'apparition de la roue date d'environ <strong>4000 av. J.-C.</strong>"
   },
   "q2sgr8l": {
-   "e": "Le début du Néolithique au Proche-Orient date d'environ <strong>10 000 av. J.-C</strong>."
+   "e": "Le début du Néolithique au Proche-Orient date d'environ <strong>10 000 av. J.-C.</strong>"
   },
   "q21mrms": {
    "sansImages": [
@@ -2639,15 +2639,18 @@
    "docOu": "c"
   },
   "qpmxzfr": {
-   "e": "La fondation de Massalia date d'environ 600 av. J.-C. Des Grecs venus de Phocée fondent <strong>Massalia</strong>. vers <strong>600 av. J.-C.</strong> On appelle encore les Marseillais les Phocéens.  "
+   "e": "La fondation de Massalia date d'environ <strong>600 av. J.-C.</strong> Des Grecs venus de Phocée fondent <strong>Massalia</strong>, l'actuelle Marseille. C'est pourquoi on appelle encore les Marseillais les Phocéens."
   },
   "qelr7vv": {
-   "q": "A partir de quelle année Louis XIV gouverne-t-il seul ?",
+   "q": "À partir de quelle année est-ce que Louis XIV gouverne seul ?",
    "doc": [
     "Louis XIV in Armour.jpg",
     "Louis XIV en 1661"
    ],
    "docOu": "c"
+  },
+  "q16nz3w4": {
+   "q": "Dans quelle ville siège le Parlement européen, que Simone Veil a présidé à partir de 1979 ?"
   }
  },
  "ajouts": []
