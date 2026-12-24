@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v15",
- "maj": "2026-12-24T13:56:46.480Z",
+ "maj": "2026-12-24T14:13:57.523Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -612,7 +612,10 @@
    "q": "Quel savant a déchiffré les hiéroglyphes ?",
    "p": "C'est <strong>Jean-François Champollion</strong> qui a déchiffré les hiéroglyphes.",
    "x": "Il y est arrivé en 1822, grâce à la pierre de Rosette. On a pu enfin lire les textes de l'Égypte ancienne.",
-   "e": "<span class=\"mnemo-phrase\">C'est <strong>Jean-François Champollion</strong> qui a déchiffré les hiéroglyphes.</span> Il y est arrivé en 1822, grâce à la pierre de Rosette. On a pu enfin lire les textes de l'Égypte ancienne."
+   "e": "<span class=\"mnemo-phrase\">C'est <strong>Jean-François Champollion</strong> qui a déchiffré les hiéroglyphes.</span> Il y est arrivé en 1822, grâce à la pierre de Rosette. On a pu enfin lire les textes de l'Égypte ancienne.",
+   "sansImages": [
+    "f:jean francois champollion bartholdi statue"
+   ]
   },
   "q38o363": {
    "doc": [
@@ -2648,9 +2651,6 @@
     "Louis XIV en 1661"
    ],
    "docOu": "c"
-  },
-  "q16nz3w4": {
-   "q": "Dans quelle ville siège le Parlement européen, que Simone Veil a présidé à partir de 1979 ?"
   }
  },
  "ajouts": []
