@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v15",
- "maj": "2026-12-24T15:29:01.244Z",
+ "maj": "2026-12-25T06:50:04.735Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -2682,9 +2682,6 @@
    ],
    "docOu": "c"
   },
-  "q16nz3w4": {
-   "q": "Dans quelle ville siège le Parlement européen, que Simone Veil a présidé à partir de 1979 ?"
-  },
   "qdwhb5p": {
    "p": "La prise de Bagdad par les Mongols date de <strong>1258</strong>.",
    "x": "Partis des steppes de Mongolie, les cavaliers de Gengis Khan, puis ses fils et ses petits-fils, conquièrent en quelques dizaines d'années un immense empire : la Chine, l'Asie centrale, l'Iran, et jusqu'à la Russie. Ils détruisent alors Bagdad, la capitale du calife, l'une des plus grandes villes du monde. Mais cet empire trop vaste se divise bientôt en quatre royaumes ; Kubilaï Khan, un petit-fils de Gengis Khan, devient empereur de Chine.",
@@ -2694,6 +2691,11 @@
    "p": "L'appel à la première croisade date de <strong>1095</strong>.",
    "x": "Le pape Urbain II le lance à Clermont, en France : il demande aux chrétiens d'aller délivrer Jérusalem, la ville où Jésus est mort. Les croisés prennent la ville en 1099, et l'un de leurs chefs, Godefroy de Bouillon, est choisi pour la gouverner, sans vouloir porter le titre de roi. Sur le tableau, les croisés tombent à genoux en découvrant enfin Jérusalem, au loin.",
    "e": "<span class=\"mnemo-phrase\">L'appel à la première croisade date de <strong>1095</strong>.</span> Le pape Urbain II le lance à Clermont, en France : il demande aux chrétiens d'aller délivrer Jérusalem, la ville où Jésus est mort. Les croisés prennent la ville en 1099, et l'un de leurs chefs, Godefroy de Bouillon, est choisi pour la gouverner, sans vouloir porter le titre de roi. Sur le tableau, les croisés tombent à genoux en découvrant enfin Jérusalem, au loin."
+  },
+  "q46orad": {
+   "p": "Les Grecs fondent Massalia, l'actuelle Marseille, vers <strong>600 av. J.-C.</strong>",
+   "x": "Des Grecs venus de Phocée fondent <strong>Massalia</strong> vers <strong>600 av. J.-C.</strong. On appelle encore les Marseillais les Phocéens. Grâce à Massalia, les Gaulois commercent avec les peuples de la Méditerranée.",
+   "e": "<span class=\"mnemo-phrase\">Les Grecs fondent Massalia, l'actuelle Marseille, vers <strong>600 av. J.-C.</strong></span> Des Grecs venus de Phocée fondent <strong>Massalia</strong> vers <strong>600 av. J.-C.</strong. On appelle encore les Marseillais les Phocéens. Grâce à Massalia, les Gaulois commercent avec les peuples de la Méditerranée."
   }
  },
  "ajouts": []

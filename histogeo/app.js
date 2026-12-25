@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v97';
+const APP_VERSION = 'v98';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -2663,8 +2663,8 @@ function dessinePortail() {
     let n = 0, nb = 0;
     const L0 = PARCOURS[partie].map((e, k) => ({ e, k })).filter(({ e }) => e.classes.includes(classeAccueil));
     /* v25 : à la fin de la partie, le Bilan (texte), puis Quiz 1 (sens global), Quiz 2 (définitions de cours), Quiz 3 (culture) */
-    const L = [...L0.filter(({ e }) => !e.bilan && !e.bilanTexte && !e.avenir && !e.quizCours), ...L0.filter(({ e }) => e.bilanTexte), ...L0.filter(({ e }) => e.bilan), ...L0.filter(({ e }) => e.quizCours && !e.culture), ...L0.filter(({ e }) => e.culture), ...L0.filter(({ e }) => e.avenir)];
-    const nEx = L.filter(({ e }) => !e.bilan && !e.bilanTexte && !e.avenir && !e.quizCours && !e.savant).length, premierBilan = L.findIndex(({ e }) => e.bilan || e.bilanTexte), premierQuiz = L.findIndex(({ e }) => e.quizCours), premierAvenir = L.findIndex(({ e }) => e.avenir);
+    const L = [...L0.filter(({ e }) => !e.bilan && !e.bilanTexte && !e.avenir && !e.quizCours), ...L0.filter(({ e }) => e.bilanTexte), ...L0.filter(({ e }) => e.bilan), ...L0.filter(({ e }) => e.quizCours && !e.culture && !e.themes), ...L0.filter(({ e }) => e.culture && !e.themes), ...L0.filter(({ e }) => e.themes && !e.culture), ...L0.filter(({ e }) => e.themes && e.culture), ...L0.filter(({ e }) => e.avenir)];   /* 25 déc. 2026 : puis les quiz 4 et 5 (approfondir un thème) */
+    const nEx = L.filter(({ e }) => !e.bilan && !e.bilanTexte && !e.avenir && !e.quizCours && !e.savant).length, premierBilan = L.findIndex(({ e }) => e.bilan || e.bilanTexte), premierQuiz = L.findIndex(({ e }) => e.quizCours), premierAvenir = L.findIndex(({ e }) => e.avenir), premierTheme = L.findIndex(({ e }) => e.themes);
     let nq = 0;
     const nBilans = L.filter(({ e }) => e.bilan).length, nQuiz = L.filter(({ e }) => e.quizCours).length;
     const titreEx = nEx ? `<p class="home-etape"><strong>Apprendre pas à pas</strong> : ${nEx} exercices, une notion à la fois, avec des questions de plus en plus difficiles. Les questions changent à chaque partie.</p>` : '';
@@ -2679,8 +2679,10 @@ function dessinePortail() {
     const titreAvenir = '<p class="home-etape"><strong>Bientôt</strong> : les exercices prévus par le programme, qui arrivent.</p>';
     document.querySelector(`[data-liste="${partie}"]`).innerHTML = titreEx + L.map(({ e, k }, idx) => {
       /* 3 déc. 2026 : « Bilan » et « Quiz » tout court quand il n'y en a qu'un ; numérotés quand il y en a plusieurs */
-      const nom = e.bilanTexte ? 'Bilan' : e.bilan ? (nBilans > 1 ? `Quiz 1 (${++nb})` : 'Quiz 1') : e.culture ? 'Quiz 3' : e.quizCours ? 'Quiz 2' : e.avenir || e.savant ? '' : `Exercice ${++n}`;
-      const avant = (idx === premierBilan ? titreBilan : '') + (idx === premierQuiz ? titreQuiz : '') + (idx === premierAvenir ? titreAvenir : '');
+      const nom = e.bilanTexte ? 'Bilan' : e.bilan ? (nBilans > 1 ? `Quiz 1 (${++nb})` : 'Quiz 1') : e.themes ? (e.culture ? 'Quiz 5' : 'Quiz 4') : e.culture ? 'Quiz 3' : e.quizCours ? 'Quiz 2' : e.avenir || e.savant ? '' : `Exercice ${++n}`;
+      const avant = (idx === premierBilan ? titreBilan : '') + (idx === premierQuiz ? titreQuiz : '') + (idx === premierTheme ? '<p class="home-etape"><strong>Approfondir</strong> : pour aller plus loin, choisis un seul thème du programme. Le quiz 4 porte sur le cours, le quiz 5 sur les personnages et les œuvres d\'art ; on y trouve des questions plus précises.</p>' : '') + (idx === premierAvenir ? titreAvenir : '');
+      /* 25 déc. 2026 : les quiz 4 et 5 s'ouvrent sur la liste des thèmes du programme */
+      if (e.sous) return avant + `<details class="home-themes"><summary class="home-mode-button bilan quiz"><span class="label"><strong>${nom}</strong><br>${e.titre}</span></summary><div class="home-themes-liste">${e.sous.map((t, j) => `<button type="button" class="home-mode-button bilan quiz home-theme" data-theme-partie="${partie}" data-k="${k}" data-j="${j}" data-nom="${nom}"><span class="label">${esc(t.titre)}<br><small>${t.nb} questions</small></span></button>`).join('')}</div></details>`;
       /* le diaporama d'un savant, glissé après l'exercice qui lui correspond (voir x-parcours-savants.js) */
       if (e.savant) return avant + diapoCaseAccueil(e, partie, k);
       return avant + (e.avenir
@@ -2698,6 +2700,10 @@ function dessinePortail() {
     if (e.savant) { diapoOuvreQuestions(e, p); return; }
     if (e.bilanTexte) { ouvreBilanTexte(e, p); return; }
     openGame({ ...e, partie: p, titreComplet: `${C.nom} · ${PARTIES_NOM[p]} · ${b.dataset.nom.toLowerCase()} : ${e.titre}` });
+  }));
+  document.querySelectorAll('[data-theme-partie]').forEach((b) => b.addEventListener('click', () => {
+    const p = b.dataset.themePartie, e = PARCOURS[p][Number(b.dataset.k)], t = e.sous[Number(b.dataset.j)], C = CLASSES.find((c) => c.id === classeAccueil);
+    openGame({ ...e, quiz: t.quiz, n: t.n, jeu: `${e.jeu}-${t.quiz}`, partie: p, titre: t.titre, titreComplet: `${C.nom} · ${PARTIES_NOM[p]} · ${b.dataset.nom.toLowerCase()} : ${t.titre}` });
   }));
   document.querySelectorAll('[data-savant-voir]').forEach((b) => b.addEventListener('click', () => {
     const p = b.dataset.savantVoir, e = PARCOURS[p][Number(b.dataset.k)];
@@ -12954,6 +12960,146 @@ questionsQuiz = function (cle, n) {
   return L;
 };
 dessinePortail();
+/* ============================================================
+   QUIZ 4 ET QUIZ 5 : APPROFONDIR UN THÈME DU PROGRAMME (25 déc. 2026, idée de Stéphane)
+   Pourquoi : un joueur qui veut se spécialiser (par exemple sur « Transformations de l'Europe, XVIe – XVIIe siècles »)
+   doit pouvoir ne jouer que sur ce thème, et y trouver davantage de matière que dans les quiz 2 et 3.
+   - Quiz 4 (cours) : un choix parmi les thèmes du programme de la page ; chaque quiz reprend les questions de cours
+     de ce thème, plus des questions nouvelles, plus précises (QUIZ_THEMES_PLUS).
+   - Quiz 5 (culture) : même chose avec les questions de culture (films, œuvres d'art…) du thème, plus des questions
+     sur des artistes et des œuvres qu'aucun diaporama ne présente.
+   Pour commencer : l'histoire de 6e – 5e. Chaque question de cours existante est rangée dans son thème
+   par les mots qu'elle contient (THEMES_MOTS) ; une question des films va dans le thème de son film.
+   ============================================================ */
+const THEMES_MOTS = {
+  '65-histoire': [
+    ['65-prehist', /Néolithique|Paléolithique|apparition de la roue|Préhistoire|nomade|Lascaux/i],
+    ['65-orient', /cunéiforme|Ramsès|pharaon|Hébreux|dieu unique|Hittite|Abou Simbel|Qadesh|Égypte/i],
+    ['65-grecs', /Homère|Massalia|Périclès|Alexandre|démocratie|citoyen|Athènes|olympiques|cité indépendante|cité-État|Grèce|grec/i],
+    ['65-celtes', /Alésia|gauloise|Gaule|César|gallo-romain|juillet|Octave|Auguste|Pax romana|Empire romain/i],
+    ['65-chretientes', /Hégire|Coran|musulman|Charlemagne|croisade|Bagdad|Constantinople|Justinien|Sainte-Sophie|Haroun|calife|byzantin|arabe|Mongols/i],
+    ['65-feodal', /vassal|fief|seigneur|féodal|chevalier|Arnolfini/i],
+    ['65-europe16', /Colomb|Luther|Réforme|Saint-Barthélemy|édit de Nantes|Louis XIV|humaniste|Léonard|Joconde|Renaissance|imprimerie|copiait les livres|Amérindiens|XVIe siècle/i],
+  ],
+};
+/* un film placé après la carte du monde antique (Auguste) appartient au thème de Rome et de la Gaule */
+const THEMES_FILM = { '65-antique': '65-celtes' };
+
+/* Les questions nouvelles, plus précises, thème par thème. Pour commencer : les transformations de l'Europe. */
+const QUIZ_THEMES_PLUS = {
+  '65-prehist': {
+    cours: [
+      { q: "Il y a environ 300 000 ans, en Afrique, quelle espèce humaine apparaît, celle à laquelle nous appartenons ?", r: 'Homo sapiens', f: ['Homo erectus', "l'homme de Néandertal"],
+        e: "C'est <strong>Homo sapiens</strong>, notre espèce. Partie d'Afrique, elle se répand peu à peu sur tous les continents. Pendant longtemps, elle vit en même temps que d'autres espèces humaines, comme l'homme de Néandertal en Europe." },
+      { q: "Au Paléolithique, comment s'appellent les hommes qui vivent de la chasse, de la pêche et de la cueillette ?", r: 'des chasseurs-cueilleurs', f: ['des agriculteurs', 'des éleveurs'],
+        e: "Ce sont <strong>des chasseurs-cueilleurs</strong>. Ils suivent les troupeaux et les saisons, sans rien cultiver. Ils fabriquent des outils en pierre taillée, en os et en bois." },
+      { q: "Au Néolithique, quels sont les deux grands changements dans la façon de se nourrir ?", r: "l'agriculture et l'élevage", f: ['la chasse et la cueillette', 'la pêche et le commerce'],
+        e: "Ce sont <strong>l'agriculture et l'élevage</strong>. Les hommes cultivent des céréales et domestiquent des animaux, comme le mouton ou la chèvre. Ils deviennent sédentaires et construisent les premiers villages." },
+      { q: "Au Néolithique, comment s'appellent les grandes pierres dressées, comme à Carnac, en Bretagne ?", r: 'des menhirs', f: ['des pyramides', 'des oppidums'],
+        e: "Ce sont <strong>des menhirs</strong>. À Carnac, près de trois mille menhirs sont alignés sur plusieurs kilomètres. Les hommes du Néolithique dressaient aussi des dolmens, de grandes tables de pierre qui servaient de tombeaux." },
+      { q: "Il y a plus de 15 000 ans, par où est-ce que les premiers hommes sont passés pour arriver en Amérique ?", r: 'par le détroit de Béring', f: ["par l'océan Atlantique", "par l'Afrique"],
+        e: "Ils sont passés <strong>par le détroit de Béring</strong>, entre l'Asie et l'Amérique. Pendant la dernière glaciation, le niveau de la mer était plus bas : une bande de terre reliait la Sibérie à l'Alaska, et les hommes l'ont traversée à pied." },
+    ],
+    culture: [
+      { q: "Il y a environ 36 000 ans, dans quelle grotte de l'Ardèche ont été peints des lions, des rhinocéros et des chevaux ?", r: 'la grotte Chauvet', f: ['la grotte de Lascaux', 'la grotte de Niaux'],
+        e: "C'est <strong>la grotte Chauvet</strong>, découverte en 1994. Ses peintures sont parmi les plus anciennes du monde. Les artistes ont utilisé les bosses de la paroi pour donner du relief et du mouvement aux animaux." },
+      { q: "Il y a environ 18 000 ans, dans quelle grotte de Dordogne ont été peints des taureaux et des chevaux, découverts par quatre adolescents ?", r: 'la grotte de Lascaux', f: ['la grotte Chauvet', "la grotte d'Altamira"],
+        e: "C'est <strong>la grotte de Lascaux</strong>, découverte en 1940. On la surnomme la chapelle Sixtine de la Préhistoire. Pour protéger ses peintures, elle est fermée au public : on visite une copie fidèle, Lascaux IV." },
+      { q: "Quelle petite tête de femme, sculptée dans de l'ivoire de mammouth il y a environ 25 000 ans, est l'un des plus anciens visages humains ?", r: 'la Dame de Brassempouy', f: ['la Vénus de Milo', 'la Joconde'],
+        e: "C'est <strong>la Dame de Brassempouy</strong>, trouvée dans les Landes. Elle mesure à peine trois centimètres. On y voit un visage avec une coiffure en quadrillage, mais sans bouche." },
+      { q: "Il y a plus de 5 000 ans, qui est Ötzi, retrouvé dans un glacier des Alpes ?", r: 'un homme du Néolithique conservé dans la glace', f: ['un chevalier du Moyen Âge', 'un soldat romain'],
+        e: "C'est <strong>un homme du Néolithique conservé dans la glace</strong>, avec ses vêtements, son arc et sa hache en cuivre. Grâce à lui, on sait ce qu'il mangeait, comment il s'habillait, et même qu'il a été tué d'une flèche." },
+    ],
+  },
+  '65-feodal': {
+    cours: [
+      { q: "Au Moyen Âge, comment s'appelle la terre que le seigneur donne à son vassal ?", r: 'un fief', f: ['un oppidum', 'une paroisse'],
+        e: "C'est <strong>un fief</strong>. En échange, le vassal jure fidélité à son seigneur et lui doit son aide à la guerre. Le fief peut être une terre, un château ou un revenu." },
+      { q: "Au Moyen Âge, comment s'appellent les paysans attachés à la terre de leur seigneur, qu'ils ne peuvent pas quitter ?", r: 'les serfs', f: ['les vassaux', 'les chevaliers'],
+        e: "Ce sont <strong>les serfs</strong>. Ils cultivent la terre du seigneur, lui doivent des corvées et des redevances, et ne peuvent ni partir ni se marier sans son accord. Les paysans libres, eux, s'appellent des vilains." },
+      { q: "Au Moyen Âge, comment s'appelle le travail gratuit que les paysans doivent faire pour leur seigneur ?", r: 'la corvée', f: ['la dîme', 'la taille'],
+        e: "C'est <strong>la corvée</strong> : quelques jours par an, les paysans labourent les champs du seigneur et réparent ses chemins ou son château. Ils doivent aussi payer la dîme à l'Église, un dixième de leurs récoltes." },
+      { q: "Au XIIe siècle, quel style apparaît avec des cathédrales très hautes, de grands vitraux et des voûtes en croisée d'ogives ?", r: 'le style gothique', f: ['le style roman', 'le style baroque'],
+        e: "C'est <strong>le style gothique</strong>. Grâce aux croisées d'ogives et aux arcs-boutants, les murs peuvent être plus fins et percés de grands vitraux qui laissent entrer la lumière. Notre-Dame de Paris et la cathédrale de Chartres en sont de célèbres exemples." },
+      { q: "Au Moyen Âge, comment s'appelle la cérémonie où un jeune noble devient chevalier ?", r: "l'adoubement", f: ['le sacre', "l'hommage"],
+        e: "C'est <strong>l'adoubement</strong>. Le jeune homme reçoit son épée et ses éperons, puis un coup du plat de la main ou de l'épée sur la nuque. Il promet de défendre l'Église, les faibles et son seigneur." },
+      { q: "En 1429, pendant la guerre de Cent Ans, quelle jeune femme délivre Orléans, assiégée par les Anglais ?", r: "Jeanne d'Arc", f: ["Aliénor d'Aquitaine", 'Catherine de Médicis'],
+        e: "C'est <strong>Jeanne d'Arc</strong>. Elle conduit ensuite le roi Charles VII à Reims pour son sacre. Capturée par les Anglais, elle est jugée et brûlée à Rouen, deux ans plus tard." },
+    ],
+  },
+  '65-europe16': {
+    cours: [
+      { q: 'En 1543, quel savant polonais affirme que la Terre tourne autour du Soleil ?', r: 'Nicolas Copernic', f: ['Galilée', 'Ptolémée'],
+        e: "C'est <strong>Nicolas Copernic</strong>. Jusque-là, on pensait que la Terre était immobile au centre du monde et que le Soleil tournait autour d'elle. Son idée sera confirmée au siècle suivant par Galilée, grâce à la lunette astronomique." },
+      { q: "En 1539, quel roi de France impose le français dans les actes officiels, à la place du latin ?", r: 'François Ier', f: ['Henri IV', 'Louis XIV'],
+        e: "C'est <strong>François Ier</strong>, par l'ordonnance de Villers-Cotterêts. Désormais, les jugements et les actes officiels doivent être écrits en français, et non plus en latin, pour que chacun les comprenne. C'est l'un des plus anciens textes de loi encore en vigueur en France." },
+      { q: "En 1519, quel navigateur portugais, au service du roi d'Espagne, part pour le premier tour du monde ?", r: 'Fernand de Magellan', f: ['Vasco de Gama', 'Christophe Colomb'],
+        e: "C'est <strong>Fernand de Magellan</strong>. Il meurt en route, aux Philippines, mais l'un de ses navires revient en Espagne trois ans après le départ. Ce voyage prouve qu'on peut faire le tour de la Terre par la mer." },
+      { q: "En 1521, quel conquérant espagnol s'empare de l'Empire aztèque, au Mexique ?", r: 'Hernán Cortés', f: ['Francisco Pizarro', 'Fernand de Magellan'],
+        e: "C'est <strong>Hernán Cortés</strong>. Avec quelques centaines de soldats, des chevaux, des armes à feu et l'aide de peuples ennemis des Aztèques, il prend leur capitale, Tenochtitlan, l'actuelle Mexico. Quelques années plus tard, Francisco Pizarro conquiert l'Empire inca, au Pérou." },
+      { q: "Au XVIe siècle, comment s'appelle le commerce des Africains réduits en esclavage et emmenés de force vers l'Amérique ?", r: 'la traite négrière', f: ['la route de la soie', 'la croisade'],
+        e: "C'est <strong>la traite négrière</strong>. Les Européens achètent des captifs sur les côtes d'Afrique et les transportent à travers l'Atlantique, entassés dans des navires, pour les faire travailler dans les plantations et les mines d'Amérique. Des millions de personnes en sont victimes, jusqu'au dix-neuvième siècle." },
+      { q: 'Au XVIIe siècle, quel château est-ce que Louis XIV fait agrandir pour y installer sa cour ?', r: 'le château de Versailles', f: ['le château de Chambord', 'le palais du Louvre'],
+        e: "C'est <strong>le château de Versailles</strong>. Louis XIV s'y installe avec toute sa cour en 1682 : les nobles vivent près du roi, qui les surveille et les occupe par les fêtes et les cérémonies. Versailles devient le symbole de la monarchie absolue." },
+    ],
+    culture: [
+      { q: 'Au début du XVIe siècle, à Rome, quel artiste peint le plafond de la chapelle Sixtine ?', r: 'Michel-Ange', f: ['Raphaël', 'Léonard de Vinci'],
+        e: "C'est <strong>Michel-Ange</strong>. Pendant quatre ans, perché sur un échafaudage, il y peint des centaines de personnages de la Bible, dont la célèbre Création d'Adam. Il était aussi sculpteur : on lui doit le David de Florence." },
+      { q: 'Vers 1500, quel peintre et graveur allemand, de Nuremberg, a dessiné un lièvre célèbre ?', r: 'Albrecht Dürer', f: ['Hans Holbein', 'Rembrandt'],
+        e: "C'est <strong>Albrecht Dürer</strong>. Il voyage en Italie et rapporte en Allemagne les idées de la Renaissance. Ses gravures, imprimées en grand nombre, le rendent célèbre dans toute l'Europe." },
+      { q: 'En 1580, quel écrivain français publie les Essais, où il cherche à se connaître lui-même ?', r: 'Michel de Montaigne', f: ['François Rabelais', 'Molière'],
+        e: "C'est <strong>Michel de Montaigne</strong>. Dans ses Essais, il parle de lui, de l'éducation, de la tolérance, avec une question restée célèbre : « Que sais-je ? ». C'est un grand humaniste, qui doute de tout et respecte les autres peuples." },
+      { q: "Au XVIe siècle, quel écrivain humaniste français raconte les aventures des géants Gargantua et Pantagruel ?", r: 'François Rabelais', f: ['Michel de Montaigne', 'Jean de La Fontaine'],
+        e: "C'est <strong>François Rabelais</strong>. Derrière les blagues et les repas gigantesques, il défend les idées des humanistes : une éducation qui apprend tout, les langues, les sciences et le sport. Dans son abbaye imaginaire de Thélème, la seule règle est : « Fais ce que voudras »." },
+      { q: "Au XVIe siècle, quel château de la Loire, construit pour François Ier, possède un célèbre escalier à double révolution ?", r: 'le château de Chambord', f: ['le château de Versailles', 'le château de Chenonceau'],
+        e: "C'est <strong>le château de Chambord</strong>. Son escalier en double hélice permet à deux personnes de monter et de descendre sans jamais se croiser. On en attribue souvent l'idée à Léonard de Vinci, que François Ier avait invité en France." },
+      { q: 'Au XVIIe siècle, quel peintre hollandais a peint La Jeune Fille à la perle ?', r: 'Johannes Vermeer', f: ['Rembrandt', 'Rubens'],
+        e: "C'est <strong>Johannes Vermeer</strong>, de la ville de Delft. Il peint surtout des scènes calmes de la vie de tous les jours, éclairées par la lumière douce d'une fenêtre. Ce portrait est si célèbre qu'on l'appelle parfois la Joconde du Nord." },
+    ],
+  },
+};
+
+(function () {
+  if (typeof CLASSES === 'undefined') return;
+  Object.keys(THEMES_MOTS).forEach((cleCours) => {
+    const [cls, partie] = cleCours.split('-');
+    const L = PARCOURS[partie]; if (!L || !QUIZ[cleCours]) return;
+    const regles = THEMES_MOTS[cleCours];
+    const themeDe = (x) => { const t = String(x.q || '').replace(/<[^>]+>/g, ' ') + ' ' + String(x.r || ''); const f = regles.find(([, re]) => re.test(t)); return f ? f[0] : null; };
+    const pasCours = (x) => !(window.COURS_PRIS && window.COURS_PRIS.has(x));
+    const themes = regles.map(([id]) => L.find((e) => e.jeu === id)).filter(Boolean);
+    const sous4 = [], sous5 = [];
+    themes.forEach((th) => {
+      const titre = String(th.titre).replace(/\s*\((6e|5e)\)\s*$/, '');
+      const plus = QUIZ_THEMES_PLUS[th.jeu] || {};
+      /* les films du thème : ceux placés juste après l'exercice (et ceux de la carte antique, pour Rome) */
+      const films = SAVANTS.filter((s) => s.partie === partie && s.questions && (s.apres === th.jeu || THEMES_FILM[s.apres] === th.jeu));
+      const cours = [...QUIZ[cleCours].filter((x) => themeDe(x) === th.jeu), ...(plus.cours || [])];
+      const culture = [...films.flatMap((s) => s.questions.filter(pasCours).map((x) => diapoAvecNom(s, x))), ...(plus.culture || [])];
+      if (cours.length >= 4) { const k = `th4-${th.jeu}`; QUIZ[k] = cours; NOTION_QUIZ[k] = `Approfondir : ${titre}`; sous4.push({ titre, quiz: k, n: Math.min(12, cours.length), nb: cours.length }); }
+      if (culture.length >= 4) { const k = `th5-${th.jeu}`; QUIZ[k] = culture; NOTION_QUIZ[k] = `Culture : ${titre}`; sous5.push({ titre, quiz: k, n: Math.min(12, culture.length), nb: culture.length }); }
+    });
+    const consigne = (genre) => `<strong>Approfondir un thème</strong> : des questions ${genre} sur ce seul thème du programme, dont certaines plus précises que dans les quiz 2 et 3. Si tu te trompes, tu as droit à un deuxième essai.`;
+    if (sous4.length) L.push({ jeu: `${cls}-th4-${partie}`, quizCours: true, themes: true, classes: [cls], titre: 'Approfondir un thème : les questions de cours', sous: sous4, consigne: consigne('de cours') });
+    if (sous5.length) L.push({ jeu: `${cls}-th5-${partie}`, quizCours: true, themes: true, culture: true, classes: [cls], titre: 'Approfondir un thème : personnages, œuvres d\'art…', sous: sous5, consigne: consigne('de culture') });
+  });
+  /* l'étiquette au-dessus de la question */
+  const q0 = questionsQuiz;
+  questionsQuiz = function (cle, n) {
+    const L = q0(cle, n);
+    if (String(cle).startsWith('th5-')) L.forEach((q) => { q.enonce = q.enonce.replace('>Question de cours<', '>Question de culture<'); });
+    return L;
+  };
+})();
+(function () {
+  const st = document.createElement('style');
+  st.textContent = '.home-themes{display:block;margin:0}.home-themes[open]{grid-column:1/-1}.home-themes>summary{list-style:none;cursor:pointer}.home-themes>summary::-webkit-details-marker{display:none}'
+    + '.home-themes>summary .label::after{content:" ▸";}.home-themes[open]>summary .label::after{content:" ▾";}'
+    + '.home-themes-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin:8px 0 12px 18px}'
+    + '.home-themes-liste .home-theme small{opacity:.75;font-weight:400}';
+  document.head.appendChild(st);
+})();
+if (typeof dessinePortail === 'function') try { dessinePortail(); } catch (e) {}
 /* ============================================================
    🏫 EN CLASSE : SANS COMPTE, SANS RISQUE (3 déc. 2026)
    Retour de Stéphane : des enseignants veulent utiliser les applications en séance. Il faut une explication
