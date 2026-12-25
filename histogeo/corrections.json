@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
- "atelier": "v15",
- "maj": "2026-12-25T06:50:04.735Z",
+ "atelier": "v17",
+ "maj": "2026-12-25T09:14:59.674Z",
  "racines": [
   "CE_TEMPS",
   "CE_TRACES",
@@ -66,7 +66,8 @@
   "EMC_43_DEMOCRATIE",
   "QUIZ",
   "SAVANTS",
-  "BILANS"
+  "BILANS",
+  "QUIZ_THEMES_PLUS"
  ],
  "modifs": {
   "q1nkcwhi": {
@@ -2691,8 +2692,8 @@
   "q1o3tqvc": {
    "q": "Quel problème menace les stations de ski de basse altitude ?",
    "p": "Les stations de ski de basse altitude sont menacées par <strong>le manque de neige</strong> dû au réchauffement climatique.",
-   "x": "Ces stations doivent trouver d'autres activités, comme la randonnée.",
-   "e": "<span class=\"mnemo-phrase\">Les stations de ski de basse altitude sont menacées par <strong>le manque de neige</strong> dû au réchauffement climatique.</span> Ces stations doivent trouver d'autres activités, comme la randonnée."
+   "x": "Avec le réchauffement climatique, il neige de moins en moins en dessous de mille cinq cents mètres. Ces stations doivent trouver d'autres activités, comme la randonnée ou le VTT.",
+   "e": "<span class=\"mnemo-phrase\">Les stations de ski de basse altitude sont menacées par <strong>le manque de neige</strong> dû au réchauffement climatique.</span> Avec le réchauffement climatique, il neige de moins en moins en dessous de mille cinq cents mètres. Ces stations doivent trouver d'autres activités, comme la randonnée ou le VTT."
   },
   "qadqf55": {
    "sansImages": [
@@ -2718,9 +2719,6 @@
    "p": "Les Grecs fondent Massalia, l'actuelle Marseille, vers <strong>600 av. J.-C.</strong>",
    "x": "Ils viennent de Phocée, une cité grecque d'Asie Mineure : c'est pourquoi on appelle encore les Marseillais les Phocéens. Grâce à Massalia, les Gaulois commercent avec les peuples de la Méditerranée.",
    "e": "<span class=\"mnemo-phrase\">Les Grecs fondent Massalia, l'actuelle Marseille, vers <strong>600 av. J.-C.</strong></span> Ils viennent de Phocée, une cité grecque d'Asie Mineure : c'est pourquoi on appelle encore les Marseillais les Phocéens. Grâce à Massalia, les Gaulois commercent avec les peuples de la Méditerranée."
-  },
-  "q16nz3w4": {
-   "q": "Dans quelle ville siège le Parlement européen, que Simone Veil a présidé à partir de 1979 ?"
   },
   "q1muffx4": {
    "p": "L'Empire romain d'Occident prend fin en <strong>476</strong>.",
@@ -2796,6 +2794,94 @@
    "p": "La chrétienté se divise au XVIe siècle <strong>parce qu'avec la Réforme, les protestants se séparent de l'Église catholique</strong>.",
    "x": "Luther, puis Calvin, refusent l'autorité du pape et veulent une religion plus proche de la Bible. En France, cette division conduit aux guerres de Religion.",
    "e": "<span class=\"mnemo-phrase\">La chrétienté se divise au XVIe siècle <strong>parce qu'avec la Réforme, les protestants se séparent de l'Église catholique</strong>.</span> Luther, puis Calvin, refusent l'autorité du pape et veulent une religion plus proche de la Bible. En France, cette division conduit aux guerres de Religion."
+  },
+  "q1pxbmv8": {
+   "sansImages": [
+    "c:f:hittite chariot"
+   ]
+  },
+  "q16nz3w4": {
+   "q": "Dans quelle ville siège le Parlement européen, que Simone Veil a présidé à partir de 1979 ?"
+  },
+  "q1k2ge4x": {
+   "p": "Chaque carte du monde déforme un peu la réalité <strong>parce que la Terre est ronde, et qu'il est impossible de l'aplatir sans la déformer</strong>.",
+   "x": "C'est comme si l'on voulait aplatir une peau d'orange : il faut la déchirer ou l'étirer. Chaque façon de faire, qu'on appelle une projection, fait un choix.",
+   "e": "<span class=\"mnemo-phrase\">Chaque carte du monde déforme un peu la réalité <strong>parce que la Terre est ronde, et qu'il est impossible de l'aplatir sans la déformer</strong>.</span> C'est comme si l'on voulait aplatir une peau d'orange : il faut la déchirer ou l'étirer. Chaque façon de faire, qu'on appelle une projection, fait un choix."
+  },
+  "q2okmx8": {
+   "p": "Non : <strong>la population se concentre en Asie et en Europe, alors que les déserts et les régions froides sont presque vides</strong>.",
+   "x": "Il existe de grands foyers de peuplement, très peuplés, et de grands vides. Plus de la moitié de l'humanité vit en Asie.",
+   "e": "<span class=\"mnemo-phrase\">Non : <strong>la population se concentre en Asie et en Europe, alors que les déserts et les régions froides sont presque vides</strong>.</span> Il existe de grands foyers de peuplement, très peuplés, et de grands vides. Plus de la moitié de l'humanité vit en Asie."
+  },
+  "q14nqwxi": {
+   "p": "En plus des chances qu'elle offre, la ville révèle <strong>de grandes inégalités, entre quartiers d'affaires et habitat informel sans eau ni électricité</strong>.",
+   "x": "Les métropoles concentrent à la fois les richesses et la pauvreté. Les gratte-ciel côtoient des quartiers construits sans autorisation, avec des matériaux de fortune.",
+   "e": "<span class=\"mnemo-phrase\">En plus des chances qu'elle offre, la ville révèle <strong>de grandes inégalités, entre quartiers d'affaires et habitat informel sans eau ni électricité</strong>.</span> Les métropoles concentrent à la fois les richesses et la pauvreté. Les gratte-ciel côtoient des quartiers construits sans autorisation, avec des matériaux de fortune."
+  },
+  "qnrwg3a": {
+   "p": "Les hommes habitent les espaces difficiles car <strong>ils s'y adaptent grâce à leurs techniques, et y développent parfois le tourisme</strong>.",
+   "x": "Dans les déserts, les montagnes ou les forêts, ils trouvent des façons de vivre adaptées au climat et au relief. Certains de ces espaces attirent aussi les touristes.",
+   "e": "<span class=\"mnemo-phrase\">Les hommes habitent les espaces difficiles car <strong>ils s'y adaptent grâce à leurs techniques, et y développent parfois le tourisme</strong>.</span> Dans les déserts, les montagnes ou les forêts, ils trouvent des façons de vivre adaptées au climat et au relief. Certains de ces espaces attirent aussi les touristes."
+  },
+  "qtfe3ae": {
+   "p": "Un même séisme fait plus de victimes dans un pays pauvre <strong>parce que la population y est plus vulnérable : constructions fragiles, moins de prévention et de secours</strong>.",
+   "x": "Le risque naît de la rencontre entre un aléa, comme un séisme, et une population vulnérable. Plus un pays est pauvre, moins il peut se protéger.",
+   "e": "<span class=\"mnemo-phrase\">Un même séisme fait plus de victimes dans un pays pauvre <strong>parce que la population y est plus vulnérable : constructions fragiles, moins de prévention et de secours</strong>.</span> Le risque naît de la rencontre entre un aléa, comme un séisme, et une population vulnérable. Plus un pays est pauvre, moins il peut se protéger."
+  },
+  "qefxw96": {
+   "p": "L'IDH mesure <strong>le développement d'un pays, en combinant la richesse, la santé et l'éducation</strong>.",
+   "x": "Il va plus loin que la seule richesse : un pays riche dont les habitants sont mal soignés ou peu instruits n'est pas vraiment développé. Plus l'indice est proche de 1, plus le pays est développé.",
+   "e": "<span class=\"mnemo-phrase\">L'IDH mesure <strong>le développement d'un pays, en combinant la richesse, la santé et l'éducation</strong>.</span> Il va plus loin que la seule richesse : un pays riche dont les habitants sont mal soignés ou peu instruits n'est pas vraiment développé. Plus l'indice est proche de 1, plus le pays est développé."
+  },
+  "q1b92ujr": {
+   "p": "Non : <strong>l'écart reste immense, mais certains pays, en Asie surtout, se sont fortement développés</strong>.",
+   "x": "Le développement progresse dans le monde, mais de façon inégale. Des pays comme la Chine ou la Corée du Sud se sont beaucoup enrichis en quelques dizaines d'années.",
+   "e": "<span class=\"mnemo-phrase\">Non : <strong>l'écart reste immense, mais certains pays, en Asie surtout, se sont fortement développés</strong>.</span> Le développement progresse dans le monde, mais de façon inégale. Des pays comme la Chine ou la Corée du Sud se sont beaucoup enrichis en quelques dizaines d'années."
+  },
+  "q1wa2u1z": {
+   "p": "Le réchauffement climatique est lié à nos ressources <strong>parce que brûler le pétrole et le charbon rejette des gaz qui renforcent l'effet de serre</strong>.",
+   "x": "Ces énergies fossiles fournissent encore la plus grande partie de l'énergie du monde. En brûlant, elles rejettent du CO₂, qui retient la chaleur de la Terre.",
+   "e": "<span class=\"mnemo-phrase\">Le réchauffement climatique est lié à nos ressources <strong>parce que brûler le pétrole et le charbon rejette des gaz qui renforcent l'effet de serre</strong>.</span> Ces énergies fossiles fournissent encore la plus grande partie de l'énergie du monde. En brûlant, elles rejettent du CO₂, qui retient la chaleur de la Terre."
+  },
+  "q10x259g": {
+   "p": "Les pays ne sont pas d'accord sur la lutte contre le réchauffement <strong>parce que les pays riches ont pollué les premiers, et que les pays pauvres veulent se développer à leur tour</strong>.",
+   "x": "Le développement durable pose la question du partage des efforts. Qui doit faire le plus pour réduire la pollution ?",
+   "e": "<span class=\"mnemo-phrase\">Les pays ne sont pas d'accord sur la lutte contre le réchauffement <strong>parce que les pays riches ont pollué les premiers, et que les pays pauvres veulent se développer à leur tour</strong>.</span> Le développement durable pose la question du partage des efforts. Qui doit faire le plus pour réduire la pollution ?"
+  },
+  "q1wo46wd": {
+   "p": "Un bon représentant, comme un délégué de classe, est <strong>quelqu'un qui sert l'intérêt général, c'est-à-dire ce qui est bon pour tous, et pas seulement ses amis</strong>.",
+   "x": "Il écoute tout le monde et porte la parole de la classe, même quand il n'est pas d'accord. L'intérêt général dépasse les intérêts particuliers.",
+   "e": "<span class=\"mnemo-phrase\">Un bon représentant, comme un délégué de classe, est <strong>quelqu'un qui sert l'intérêt général, c'est-à-dire ce qui est bon pour tous, et pas seulement ses amis</strong>.</span> Il écoute tout le monde et porte la parole de la classe, même quand il n'est pas d'accord. L'intérêt général dépasse les intérêts particuliers."
+  },
+  "q1hq2ohs": {
+   "p": "La laïcité à l'école sert <strong>à protéger les élèves de toute pression et à leur permettre d'apprendre ensemble, quelles que soient leurs croyances</strong>.",
+   "x": "L'école publique est neutre : elle ne favorise aucune religion. Chacun y est respecté, croyant ou non.",
+   "e": "<span class=\"mnemo-phrase\">La laïcité à l'école sert <strong>à protéger les élèves de toute pression et à leur permettre d'apprendre ensemble, quelles que soient leurs croyances</strong>.</span> L'école publique est neutre : elle ne favorise aucune religion. Chacun y est respecté, croyant ou non."
+  },
+  "q1yy74xq": {
+   "p": "Il faut être prudent sur les réseaux sociaux <strong>parce que ce qu'on publie peut rester visible longtemps, et qu'il faut respecter sa vie privée et celle des autres</strong>.",
+   "x": "Une photo ou un message peut être copié et partagé sans qu'on puisse le retirer. Il ne faut jamais publier la photo de quelqu'un sans son accord.",
+   "e": "<span class=\"mnemo-phrase\">Il faut être prudent sur les réseaux sociaux <strong>parce que ce qu'on publie peut rester visible longtemps, et qu'il faut respecter sa vie privée et celle des autres</strong>.</span> Une photo ou un message peut être copié et partagé sans qu'on puisse le retirer. Il ne faut jamais publier la photo de quelqu'un sans son accord."
+  },
+  "q119dt9a": {
+   "p": "Face à l'intelligence artificielle, il faut garder <strong>son esprit critique, car elle peut se tromper ou fabriquer de fausses images</strong>.",
+   "x": "L'intelligence artificielle rend de grands services, mais elle peut inventer des informations fausses. Il faut donc toujours vérifier ce qu'elle dit.",
+   "e": "<span class=\"mnemo-phrase\">Face à l'intelligence artificielle, il faut garder <strong>son esprit critique, car elle peut se tromper ou fabriquer de fausses images</strong>.</span> L'intelligence artificielle rend de grands services, mais elle peut inventer des informations fausses. Il faut donc toujours vérifier ce qu'elle dit."
+  },
+  "qtjw54a": {
+   "p": "L'égalité entre les femmes et les hommes est complète <strong>dans la loi, mais pas encore dans les faits</strong>.",
+   "x": "Les salaires, les métiers et les tâches à la maison restent souvent inégaux. L'égalité réelle reste à construire.",
+   "e": "<span class=\"mnemo-phrase\">L'égalité entre les femmes et les hommes est complète <strong>dans la loi, mais pas encore dans les faits</strong>.</span> Les salaires, les métiers et les tâches à la maison restent souvent inégaux. L'égalité réelle reste à construire."
+  },
+  "qxt9yp3": {
+   "p": "La solidarité s'organise <strong>par les associations, par l'État avec la Sécurité sociale, et par la sécurité civile lors des catastrophes</strong>.",
+   "x": "La fraternité se vit à plusieurs niveaux : entre voisins, dans les associations, et grâce à l'État. Chacun contribue selon ses moyens.",
+   "e": "<span class=\"mnemo-phrase\">La solidarité s'organise <strong>par les associations, par l'État avec la Sécurité sociale, et par la sécurité civile lors des catastrophes</strong>.</span> La fraternité se vit à plusieurs niveaux : entre voisins, dans les associations, et grâce à l'État. Chacun contribue selon ses moyens."
+  },
+  "qaetmcl": {
+   "p": "La démocratie règle les débats sur ces valeurs <strong>par la discussion et par la loi, en écoutant les différents points de vue</strong>.",
+   "x": "Dans une démocratie, on a le droit de ne pas être d'accord. Les désaccords se règlent par le débat et par le vote, jamais par la violence.",
+   "e": "<span class=\"mnemo-phrase\">La démocratie règle les débats sur ces valeurs <strong>par la discussion et par la loi, en écoutant les différents points de vue</strong>.</span> Dans une démocratie, on a le droit de ne pas être d'accord. Les désaccords se règlent par le débat et par le vote, jamais par la violence."
   }
  },
  "ajouts": []
