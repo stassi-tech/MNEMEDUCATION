@@ -1118,3 +1118,98 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
   }
   window.MNEMO_PRE_PRONONCIATION = prePrononciation;
 })();
+
+/* ============================================================
+   v51 (25 déc. 2026, Stéphane : « quand on écoute le bilan, il faut pouvoir s'arrêter à un moment et reprendre au même
+   moment ; là, si on coupe, on est obligé de tout relire : il faut un petit moteur avancer, reculer, pause »).
+   LE LECTEUR DES BILANS. Le texte est lu phrase par phrase : ⏸ met en pause, ▶ reprend à la phrase où l'on s'est arrêté,
+   ⏮ et ⏭ reculent ou avancent d'une phrase, ⏹ arrête et revient au début. Le passage lu est surligné et reste visible.
+   Un clic sur un paragraphe fait commencer la lecture à cet endroit. Si on ferme le bilan, il garde la phrase où l'on en
+   était : à la prochaine ouverture, ▶ Reprendre repart de là. Toutes les applis qui ont un bilan à lire en profitent.
+   ============================================================ */
+(function lecteurBilans() {
+  const ev = (n) => { try { return (0, eval)(n); } catch (e) { return undefined; } };
+  const remplace = (nom, f) => { try { window.__f = f; (0, eval)(`${nom} = window.__f`); delete window.__f; return true; } catch (e) { return false; } };
+  const ob = ev('ouvreBilanTexte'), fb = ev('fermeBilanTexte');
+  if (typeof ob !== 'function' || ob.__lecteur || !('speechSynthesis' in window)) return;
+  let M = [], idx = 0, etat = 'arret', jeton = 0, cle = '';
+  const synth = window.speechSynthesis;
+  const garde = () => { try { if (cle) localStorage.setItem(cle, String(idx)); } catch (e) {} };
+  const relit = () => { try { return Number(localStorage.getItem(cle)) || 0; } catch (e) { return 0; } };
+  const $o = () => document.getElementById('bilan-texte');
+  function decoupe() {
+    const corps = $o().querySelector('.bt-corps'); M = [];
+    corps.querySelectorAll('h2, h3, h4, p, .bt-base').forEach((el) => {
+      if (el.tagName === 'P' && el.closest('.bt-base')) return;
+      const c = el.cloneNode(true); c.querySelectorAll('.bt-base-tag, figure').forEach((x) => x.remove());
+      const t = c.textContent.replace(/\s+/g, ' ').trim(); if (!t) return;
+      const debut = M.length;
+      t.split(/(?<=[.!?…])\s+(?=[A-ZÀ-ÖØ-Ý«"0-9])/u).forEach((s) => { if (s.trim()) M.push({ el, t: s.trim() }); });
+      el.classList.add('bt-cliquable'); el.title = 'Cliquer pour écouter à partir d\'ici';
+      el.onclick = () => { idx = debut; etat = 'lecture'; dis(idx); };
+    });
+  }
+  function surligne() {
+    const o = $o(); if (!o) return;
+    o.querySelectorAll('.bt-lu').forEach((x) => x.classList.remove('bt-lu'));
+    const m = M[idx]; if (!m || etat === 'arret') return;
+    m.el.classList.add('bt-lu');
+    try { m.el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+  }
+  function boutons() {
+    const o = $o(); if (!o) return;
+    const b = o.querySelector('.bt-ecoute'); if (!b) return;
+    b.textContent = etat === 'lecture' ? '⏸ Pause' : (idx > 0 ? '▶ Reprendre' : '🔊 Écouter');
+    o.querySelectorAll('.bt-nav').forEach((x) => { x.hidden = etat === 'arret' && idx === 0; });
+    const n = o.querySelector('.bt-ou'); if (n) n.textContent = M.length && (etat !== 'arret' || idx > 0) ? `phrase ${Math.min(idx + 1, M.length)} / ${M.length}` : '';
+  }
+  function dis(i) {
+    jeton += 1; const j = jeton; synth.cancel();
+    if (i >= M.length) { etat = 'arret'; idx = 0; garde(); surligne(); boutons(); return; }
+    idx = Math.max(0, i); surligne(); boutons(); garde();
+    let vol = 3; try { vol = ev('volumeLevel'); } catch (e) {}
+    if (!vol) return;
+    const pick = ev('pickFrenchVoice'), fix = ev('fixPronunciation'), ST = ev('VOICE_STYLES') || {};
+    const v = typeof pick === 'function' ? pick('femme') : null;
+    let txt = M[idx].t; try { if (typeof fix === 'function') txt = fix(txt, v); } catch (e) {}
+    const u = new SpeechSynthesisUtterance(String(txt).replace(/…/g, ', '));
+    u.lang = 'fr-FR'; if (v) u.voice = v;
+    const st = ST.phrase || ST.good || { rate: 1, pitch: 1 };
+    u.volume = vol / 5; u.rate = st.rate; u.pitch = st.pitch;
+    u.onend = () => { if (j !== jeton || etat !== 'lecture') return; dis(idx + 1); };
+    synth.speak(u);
+  }
+  function arme() {
+    const o = $o(); if (!o) return;
+    const tete = o.querySelector('.bt-tete'), b = o.querySelector('.bt-ecoute');
+    if (!tete || !b) return;
+    if (!o.querySelector('.bt-lecteur')) {
+      const g = document.createElement('div'); g.className = 'bt-lecteur';
+      b.replaceWith(g);
+      g.innerHTML = '<button type="button" class="bt-nav bt-prec" title="Phrase précédente" aria-label="Phrase précédente">⏮</button>';
+      g.appendChild(b);
+      g.insertAdjacentHTML('beforeend', '<button type="button" class="bt-nav bt-suiv" title="Phrase suivante" aria-label="Phrase suivante">⏭</button><button type="button" class="bt-nav bt-stop" title="Arrêter et revenir au début" aria-label="Arrêter">⏹</button><span class="bt-ou"></span>');
+      g.querySelector('.bt-prec').onclick = () => { idx = Math.max(0, idx - 1); if (etat === 'lecture') dis(idx); else { surligneArret(); } };
+      g.querySelector('.bt-suiv').onclick = () => { idx = Math.min(M.length - 1, idx + 1); if (etat === 'lecture') dis(idx); else { surligneArret(); } };
+      g.querySelector('.bt-stop').onclick = () => { jeton += 1; synth.cancel(); etat = 'arret'; idx = 0; garde(); surligne(); boutons(); };
+    }
+    const h2 = o.querySelector('.bt-corps h2');
+    cle = `mnemo-lecture|${location.pathname}|${h2 ? h2.textContent : ''}`;
+    jeton += 1; synth.cancel(); etat = 'arret';
+    decoupe(); idx = Math.min(relit(), Math.max(0, M.length - 1));
+    b.onclick = () => {
+      if (etat === 'lecture') { etat = 'pause'; jeton += 1; synth.cancel(); garde(); boutons(); return; }
+      etat = 'lecture'; dis(idx);
+    };
+    if (idx > 0) { etat = 'pause'; surligne(); }
+    boutons();
+  }
+  function surligneArret() { if (etat === 'arret') etat = 'pause'; surligne(); garde(); boutons(); }
+  const ob2 = function (...a) { const r = ob.apply(this, a); try { arme(); } catch (e) {} return r; };
+  ob2.__lecteur = true; remplace('ouvreBilanTexte', ob2);
+  if (typeof fb === 'function') remplace('fermeBilanTexte', function (...a) { if (etat === 'lecture') { etat = 'pause'; } jeton += 1; garde(); return fb.apply(this, a); });
+  const st = document.createElement('style');
+  st.textContent = '.bt-lecteur{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.bt-lecteur .bt-nav{border:1px solid #ded8cc;background:#fff;border-radius:18px;padding:5px 10px;cursor:pointer;font:600 .9rem Arial,sans-serif}.bt-lecteur .bt-nav[hidden]{display:none}.bt-ou{font:.8rem Arial,sans-serif;color:#8a7f6a;margin-left:4px}'
+    + '.bt-corps .bt-lu{background:#fff3c4;box-shadow:-8px 0 0 #fff3c4,8px 0 0 #fff3c4;border-radius:4px;transition:background .3s}.bt-corps .bt-cliquable{cursor:pointer}';
+  document.head.appendChild(st);
+})();
