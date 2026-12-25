@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v101';
+const APP_VERSION = 'v102';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -13269,6 +13269,9 @@ function boutonApprofondir(q, span) {
     ev.stopPropagation();
     q.explication = lg; q.approfondie = true;
     span.innerHTML = typeof nbspFr === 'function' ? nbspFr(lg) : lg;
+    /* la voix enchaîne sur la suite, sans reprendre le début ni couper la phrase en cours */
+    const suite = String(SUITES_APPROFONDIES[cleEnonce(q)] || '').replace(/<[^>]+>/g, ' ');
+    try { if (typeof speak === 'function') speak(typeof voixMaths === 'function' ? voixMaths(suite) : suite, 'femme', 'phrase', true); } catch (x) {}
   });
 }
 /* ============================================================
