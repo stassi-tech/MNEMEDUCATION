@@ -135,7 +135,7 @@
 <iframe id="coulisse" title="Application ouverte en coulisse" aria-hidden="true"></iframe>
 <script>
 'use strict';
-const VERSION_ATELIER = 'v17';
+const VERSION_ATELIER = 'v18';
 /* v17 (25 déc. 2026, Stéphane : « aller directement dans l'application à une question, sans refaire tout le questionnaire,
    réservé à l'administrateur ») : ouvrir l'atelier fait de ce navigateur celui de l'administrateur ; les applications y montrent
    alors un petit bouton « Aller à la question n° … ». Chaque question de l'atelier a aussi son lien « Voir dans l'application ». */
@@ -162,6 +162,33 @@ $('refs').addEventListener('change', () => { try { localStorage.setItem('mnemo-r
 let NUMEROS = { lettre: '', n: {} };
 /* v14 (23 déc. 2026, Stéphane : « dans l'atelier, je n'ai pas tous les éléments donnés par l'application ») : les phrases-réponses (phrases.json) */
 let PHRASES = {};
+/* v18 (25 déc. 2026, Stéphane : « voir le prolongement de la question, pour le corriger s'il y a des répétitions ») : les suites
+   du bouton 🔎 Approfondir sont dans <application>/approfondi.json (clé : l'énoncé en minuscules, sans ponctuation).
+   L'atelier les lit, les montre sous l'explication, avec la correction longue en entier, et réécrit ce fichier. */
+let SUITES = null, minuteurSuites = null;
+const platS = (t) => String(t || '').replace(/<[^>]+>/g, ' ').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const courtS = (t) => platS(String(t || '').replace(/<[^>]+>/g, '').slice(0, 90));
+function cleSuite(q) { if (!SUITES) return null; const c = courtS(q), p = platS(q); return c in SUITES ? c : p in SUITES ? p : null; }
+function suiteActuelle() { if (!SUITES || !choisie || choisie.type !== 'q') return ''; const v = valeurs(); const k = cleSuite(v.q) || cleSuite(choisie.q.orig.q); return k ? SUITES[k] : ''; }
+function changeSuite(t) {
+  const v = valeurs(), p = platS(v.q), c = courtS(v.q);
+  [c, p, courtS(choisie.q.orig.q), platS(choisie.q.orig.q)].forEach((k) => { delete SUITES[k]; });
+  if (t.trim()) SUITES[p] = t.trim();
+  $('e-s')?.classList.add('change'); apercuLong();
+  clearTimeout(minuteurSuites);
+  if (!racine) { etat('Pas encore enregistré : choisis d\'abord ton dossier MNEMEDUCATION (bouton en haut).', true); return; }
+  minuteurSuites = setTimeout(async () => {
+    try { await ecrisFichier(await dossierApp(true), 'approfondi.json', JSON.stringify(SUITES, null, 1)); etat(`Prolongement enregistré dans ${app.id}/approfondi.json. Il restera à publier avec GitHub Desktop.`); }
+    catch (e) { etat(`Prolongement pas enregistré : ${e.message}`, true); }
+  }, 700);
+}
+function apercuLong() {
+  const el = $('e-long'); if (!el) return;
+  const v = valeurs(), deux = corrigeeEnDeux(v), ph = deux ? phraseDe(v) : null;
+  const debut = deux ? `<b style="color:#8a6d16">${ph.p}</b> ${ph.x}` : (v.e || '');
+  const s = $('e-s') ? $('e-s').value : suiteActuelle();
+  el.innerHTML = s.trim() ? `${debut} <span style="color:#d9822b">${s}</span>` : `${debut} <em style="opacity:.6">(pas de prolongement : le bouton Approfondir n'apparaît pas)</em>`;
+}
 const refDe = (cle) => { const k = NUMEROS.n[cle]; return k ? `${NUMEROS.lettre}${k}` : String(cle || '').replace(/^q/, ''); };
 /* v10 : comparer des textes sans les accents, la ponctuation ni les majuscules */
 const plat = (t) => net(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/g, 'oe').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -272,6 +299,9 @@ async function chargeVues() {
   try { const r = await fetch(`../${app.id}/numeros.json`, { cache: 'no-cache' }); if (r.ok) NUMEROS = await r.json(); } catch (e) {}
   PHRASES = {};
   try { const r = await fetch(`../${app.id}/phrases.json`, { cache: 'no-cache' }); if (r.ok) PHRASES = await r.json(); } catch (e) {}
+  SUITES = null;
+  try { if (racine) { const f = await lisFichier(await dossierApp(), 'approfondi.json'); if (f) SUITES = JSON.parse(await f.text()); } } catch (e) { console.warn(e); }
+  if (!SUITES) try { const r = await fetch(`../${app.id}/approfondi.json`, { cache: 'no-cache' }); if (r.ok) SUITES = await r.json(); } catch (e) {}
   VUES = []; vuesParCle = new Map(); vuesLibres = [];
   try { const r = await fetch(`vues/${app.id}.json`, { cache: 'no-cache' }); if (r.ok) VUES = await r.json(); } catch (e) {}
   DESSINS = {};
@@ -432,6 +462,8 @@ function dessineEditeur() {
       ${corrigeeEnDeux(v) ? `<label class="champ">Phrase-réponse <small>(la première phrase de la correction, avec la réponse en gras : elle s'écrit en jaune)</small></label>${outils('e-p')}<textarea id="e-p" class="${'p' in (corr.modifs[choisie.q?.cle] || {}) ? 'change' : ''}" rows="2">${esc(phraseDe(v).p)}</textarea>
       <label class="champ">Explication <small>(elle suit la phrase-réponse, dans le même paragraphe ; c'est exactement ce que l'élève lit au tableau)</small></label>${outils('e-x')}<textarea id="e-x" class="${'x' in (corr.modifs[choisie.q?.cle] || {}) ? 'change' : ''}" rows="4">${esc(phraseDe(v).x)}</textarea>`
       : `<label class="champ">Explication <small>(elle s'écrit au tableau après la réponse)</small></label>${outils('e-e')}<textarea id="e-e" class="${ch('e')}" rows="4">${esc(v.e)}</textarea>`}
+      ${SUITES && choisie.type === 'q' ? `<label class="champ">Prolongement, pour le bouton 🔎 Approfondir <small>(il s'ajoute à la fin de la correction, en orange ; vide = pas de bouton)</small></label>${outils('e-s')}<textarea id="e-s" rows="7">${esc(suiteActuelle())}</textarea>
+      <label class="champ">La correction longue, en entier <small>(pour repérer les répétitions)</small></label><div id="e-long" style="background:#fffdf6;border:1px solid #e2d6bf;border-radius:8px;padding:8px 10px;line-height:1.5;font-size:.92rem"></div>` : ''}
       ${inv.images ? blocZones(v) : blocCarte(v)}`;
   }
   if (imagesPossibles && f === 'texte') {
@@ -479,8 +511,13 @@ function dessineEditeur() {
   $('droite').innerHTML = h;
   if ($('apercu-img')) montreImage($('apercu-img'), f === 'texte' ? v.img : v.doc[0]);
   const relie = (id, cle, conv) => { const el = $(id); if (el) el.addEventListener('input', () => change(cle, conv ? conv(el.value) : el.value)); };
+  /* v18 : quand l'énoncé change, son prolongement le suit (la clé du prolongement, c'est l'énoncé) */
   relie('e-q', 'q'); relie('e-e', 'e');
+  if ($('e-q') && SUITES && choisie.type === 'q') $('e-q').addEventListener('input', () => { const s = $('e-s') ? $('e-s').value : ''; if (s.trim()) changeSuite(s); });
   ['e-p', 'e-x'].forEach((id) => $(id)?.addEventListener('input', () => changePhrase($('e-p').value, $('e-x').value)));
+  ['e-p', 'e-x', 'e-e'].forEach((id) => $(id)?.addEventListener('input', () => apercuLong()));
+  $('e-s')?.addEventListener('input', () => changeSuite($('e-s').value));
+  apercuLong();
   brancheCarte(v);
   if (inv.images) brancheZones();
   relie('e-r', 'r', (t) => (nombre && t.trim() !== '' && !Number.isNaN(Number(t.replace(',', '.'))) ? Number(t.replace(',', '.')) : t));
