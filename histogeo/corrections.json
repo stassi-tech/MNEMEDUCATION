@@ -466,7 +466,10 @@
     "Pont Wilson sur la Loire à Tours en soirée d'été (juin 2023) 2.JPG",
     "La Loire à Tours"
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "p": "Ce fleuve, le plus long de France, est <strong>la Loire</strong>.",
+   "x": "La Loire mesure plus de mille kilomètres et se jette dans l'océan Atlantique. Elle traverse Orléans, Tours et Nantes.",
+   "e": "<span class=\"mnemo-phrase\">Ce fleuve, le plus long de France, est <strong>la Loire</strong>.</span> La Loire mesure plus de mille kilomètres et se jette dans l'océan Atlantique. Elle traverse Orléans, Tours et Nantes."
   },
   "q1gcgr23": {
    "doc": [
@@ -2082,7 +2085,10 @@
     "Landing of Columbus (2).jpg",
     "John Vanderlyn, Le débarquement de Colomb, 1847 "
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "p": "Christophe Colomb arrive en Amérique <strong>en 1492</strong>.",
+   "x": "Il voulait atteindre l'Asie en naviguant vers l'ouest. Cette date marque la fin du Moyen Âge et le début des Temps modernes.",
+   "e": "<span class=\"mnemo-phrase\">Christophe Colomb arrive en Amérique <strong>en 1492</strong>.</span> Il voulait atteindre l'Asie en naviguant vers l'ouest. Cette date marque la fin du Moyen Âge et le début des Temps modernes."
   },
   "q4kdgbg": {
    "doc": [
@@ -2153,7 +2159,10 @@
    "doc": [
     "JulesFerryBonnat.jpg",
     "Jules Ferry, par Léon Bonnat"
-   ]
+   ],
+   "p": "Les lois de Jules Ferry sur l'école datent <strong>de 1881 et 1882</strong>.",
+   "x": "Elles rendent l'école primaire gratuite, obligatoire de six à treize ans, et laïque.",
+   "e": "<span class=\"mnemo-phrase\">Les lois de Jules Ferry sur l'école datent <strong>de 1881 et 1882</strong>.</span> Elles rendent l'école primaire gratuite, obligatoire de six à treize ans, et laïque."
   },
   "qu0onu7": {
    "doc": [
@@ -2273,7 +2282,10 @@
    "doc": [
     "Abbaye de Cluny 2025 -20.jpg",
     "L'abbaye de Cluny"
-   ]
+   ],
+   "p": "L'abbaye de Cluny a été fondée <strong>en 910</strong>, en Bourgogne.",
+   "x": "Ses moines prient, travaillent et recopient les livres. Elle devient l'une des plus grandes abbayes de la chrétienté.",
+   "e": "<span class=\"mnemo-phrase\">L'abbaye de Cluny a été fondée <strong>en 910</strong>, en Bourgogne.</span> Ses moines prient, travaillent et recopient les livres. Elle devient l'une des plus grandes abbayes de la chrétienté."
   },
   "qqnulji": {
    "q": "Combien de chiffres a un code postal français ?"
@@ -2365,7 +2377,10 @@
     "Le Sacre de Napoléon, David, 1804.jpg",
     "\t Jacques-Louis David, \"Le Sacre de l’empereur Napoléon Ier et le couronnement de l’impératrice Joséphine dans la cathédrale Notre-Dame de Paris, le 2 décembre 1804\", 1807"
    ],
-   "legOu": "c"
+   "legOu": "c",
+   "p": "Le sacre de Napoléon a lieu <strong>le 2 décembre 1804</strong>, à Notre-Dame de Paris.",
+   "x": "Napoléon se couronne lui-même empereur des Français, en présence du pape. Le peintre David a représenté la scène.",
+   "e": "<span class=\"mnemo-phrase\">Le sacre de Napoléon a lieu <strong>le 2 décembre 1804</strong>, à Notre-Dame de Paris.</span> Napoléon se couronne lui-même empereur des Français, en présence du pape. Le peintre David a représenté la scène."
   },
   "q1enx77a": {
    "q": "Quels bateaux géants arrivent aujourd'hui au Havre ?"
@@ -2377,7 +2392,10 @@
    "doc": [
     "François Ier Louvre.jpg",
     "Portrait de François Ier, par Jean Clouet"
-   ]
+   ],
+   "p": "François Ier devient roi <strong>en 1515</strong>.",
+   "x": "La même année, il remporte la bataille de Marignan, en Italie. C'est un roi de la Renaissance, ami des arts.",
+   "e": "<span class=\"mnemo-phrase\">François Ier devient roi <strong>en 1515</strong>.</span> La même année, il remporte la bataille de Marignan, en Italie. C'est un roi de la Renaissance, ami des arts."
   },
   "q7zx87e": {
    "doc": [
@@ -2421,20 +2439,29 @@
    "doc": [
     "Affiche A tous les Français 05-04063.jpg",
     "L'affiche « À tous les Français », Londres, 1940"
-   ]
+   ],
+   "p": "L'appel du général de Gaulle date <strong>du 18 juin 1940</strong>.",
+   "x": "Depuis Londres, à la radio, il appelle les Français à continuer le combat contre l'Allemagne.",
+   "e": "<span class=\"mnemo-phrase\">L'appel du général de Gaulle date <strong>du 18 juin 1940</strong>.</span> Depuis Londres, à la radio, il appelle les Français à continuer le combat contre l'Allemagne."
   },
   "qsy9fp5": {
    "doc": [
     "Prise de la Bastille.jpg",
     "La prise de la Bastille, peinte par Jean-Pierre Houël"
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "p": "La prise de la Bastille date <strong>du 14 juillet 1789</strong>.",
+   "x": "Le peuple de Paris prend cette prison-forteresse, symbole du pouvoir du roi. Le 14 juillet est devenu notre fête nationale.",
+   "e": "<span class=\"mnemo-phrase\">La prise de la Bastille date <strong>du 14 juillet 1789</strong>.</span> Le peuple de Paris prend cette prison-forteresse, symbole du pouvoir du roi. Le 14 juillet est devenu notre fête nationale."
   },
   "q1lmu3xc": {
    "doc": [
     "Facade-notre-dame-paris-ciel-bleu.JPG",
     "Notre-Dame de Paris"
-   ]
+   ],
+   "p": "La construction de Notre-Dame de Paris commence <strong>en 1163</strong>.",
+   "x": "C'est une cathédrale de style gothique, avec de grands vitraux et des arcs-boutants. Il a fallu près de deux siècles pour l'achever.",
+   "e": "<span class=\"mnemo-phrase\">La construction de Notre-Dame de Paris commence <strong>en 1163</strong>.</span> C'est une cathédrale de style gothique, avec de grands vitraux et des arcs-boutants. Il a fallu près de deux siècles pour l'achever."
   },
   "qx4fvk1": {
    "q": "Qui a écrit « Otto, autobiographie d'un ours en peluche » ?"
@@ -3216,6 +3243,156 @@
    "p": "L'agriculture est née <strong>vers 10 000 avant Jésus-Christ</strong>, au Proche-Orient.",
    "x": "C'est le début du Néolithique : les hommes se mettent à cultiver la terre et à élever des animaux. Ils deviennent sédentaires et construisent des villages.",
    "e": "<span class=\"mnemo-phrase\">L'agriculture est née <strong>vers 10 000 avant Jésus-Christ</strong>, au Proche-Orient.</span> C'est le début du Néolithique : les hommes se mettent à cultiver la terre et à élever des animaux. Ils deviennent sédentaires et construisent des villages."
+  },
+  "q18r2ruh": {
+   "p": "Léonard de Vinci s'installe en France <strong>en 1516</strong>, invité par François Ier.",
+   "x": "Il vit au Clos Lucé, près d'Amboise, jusqu'à sa mort, en 1519. Il a apporté avec lui La Joconde.",
+   "e": "<span class=\"mnemo-phrase\">Léonard de Vinci s'installe en France <strong>en 1516</strong>, invité par François Ier.</span> Il vit au Clos Lucé, près d'Amboise, jusqu'à sa mort, en 1519. Il a apporté avec lui La Joconde."
+  },
+  "q1594289": {
+   "p": "L'expédition de Magellan revient du premier tour du monde <strong>en 1522</strong>.",
+   "x": "Elle était partie d'Espagne en 1519. Magellan meurt en route, et un seul navire, la Victoria, rentre en Espagne.",
+   "e": "<span class=\"mnemo-phrase\">L'expédition de Magellan revient du premier tour du monde <strong>en 1522</strong>.</span> Elle était partie d'Espagne en 1519. Magellan meurt en route, et un seul navire, la Victoria, rentre en Espagne."
+  },
+  "q143p10": {
+   "p": "L'édit de Nantes date <strong>de 1598</strong>.",
+   "x": "Signé par Henri IV, il permet aux protestants de pratiquer leur religion, sous conditions. Il met fin aux guerres de Religion.",
+   "e": "<span class=\"mnemo-phrase\">L'édit de Nantes date <strong>de 1598</strong>.</span> Signé par Henri IV, il permet aux protestants de pratiquer leur religion, sous conditions. Il met fin aux guerres de Religion."
+  },
+  "qjypb1n": {
+   "p": "Louis XIV devient roi <strong>en 1643</strong>, à quatre ans.",
+   "x": "Sa mère et le cardinal Mazarin gouvernent d'abord à sa place. À partir de 1661, il gouverne seul : c'est la monarchie absolue.",
+   "e": "<span class=\"mnemo-phrase\">Louis XIV devient roi <strong>en 1643</strong>, à quatre ans.</span> Sa mère et le cardinal Mazarin gouvernent d'abord à sa place. À partir de 1661, il gouverne seul : c'est la monarchie absolue."
+  },
+  "q1lokdp8": {
+   "p": "Le Code noir date <strong>de 1685</strong>.",
+   "x": "Signé sous Louis XIV, il organise l'esclavage dans les colonies françaises. Il fait de l'esclave un « bien meuble », qui appartient à son maître.",
+   "e": "<span class=\"mnemo-phrase\">Le Code noir date <strong>de 1685</strong>.</span> Signé sous Louis XIV, il organise l'esclavage dans les colonies françaises. Il fait de l'esclave un « bien meuble », qui appartient à son maître."
+  },
+  "qn1qfb4": {
+   "p": "La République est proclamée <strong>en septembre 1792</strong>.",
+   "x": "Le roi Louis XVI a été renversé en août. Une nouvelle assemblée, la Convention, proclame la République le 21 septembre.",
+   "e": "<span class=\"mnemo-phrase\">La République est proclamée <strong>en septembre 1792</strong>.</span> Le roi Louis XVI a été renversé en août. Une nouvelle assemblée, la Convention, proclame la République le 21 septembre."
+  },
+  "qnypgww": {
+   "p": "La première abolition de l'esclavage date <strong>de 1794</strong>.",
+   "x": "La Convention abolit l'esclavage dans toutes les colonies françaises : les esclaves deviennent libres et citoyens.",
+   "e": "<span class=\"mnemo-phrase\">La première abolition de l'esclavage date <strong>de 1794</strong>.</span> La Convention abolit l'esclavage dans toutes les colonies françaises : les esclaves deviennent libres et citoyens."
+  },
+  "qjnvmt9": {
+   "p": "Pasteur met au point le vaccin contre la rage <strong>en 1885</strong>.",
+   "x": "Il sauve le jeune Joseph Meister, mordu par un chien enragé. C'est un grand progrès de la médecine.",
+   "e": "<span class=\"mnemo-phrase\">Pasteur met au point le vaccin contre la rage <strong>en 1885</strong>.</span> Il sauve le jeune Joseph Meister, mordu par un chien enragé. C'est un grand progrès de la médecine."
+  },
+  "q1gqz8w3": {
+   "p": "La séparation des Églises et de l'État date <strong>de 1905</strong>.",
+   "x": "L'État garantit la liberté de culte, mais ne paie aucune religion. C'est la laïcité.",
+   "e": "<span class=\"mnemo-phrase\">La séparation des Églises et de l'État date <strong>de 1905</strong>.</span> L'État garantit la liberté de culte, mais ne paie aucune religion. C'est la laïcité."
+  },
+  "qqt5rrw": {
+   "p": "L'armistice de la Première Guerre mondiale est signé <strong>le 11 novembre 1918</strong>.",
+   "x": "Les combats s'arrêtent à onze heures du matin. Le 11 novembre est devenu un jour férié en mémoire des soldats morts.",
+   "e": "<span class=\"mnemo-phrase\">L'armistice de la Première Guerre mondiale est signé <strong>le 11 novembre 1918</strong>.</span> Les combats s'arrêtent à onze heures du matin. Le 11 novembre est devenu un jour férié en mémoire des soldats morts."
+  },
+  "qzjvbom": {
+   "p": "La rafle du Vél d'Hiv a lieu <strong>en juillet 1942</strong>.",
+   "x": "La police française arrête plus de treize mille Juifs à Paris, dont quatre mille enfants. Ils sont ensuite déportés.",
+   "e": "<span class=\"mnemo-phrase\">La rafle du Vél d'Hiv a lieu <strong>en juillet 1942</strong>.</span> La police française arrête plus de treize mille Juifs à Paris, dont quatre mille enfants. Ils sont ensuite déportés."
+  },
+  "qr2sgd6": {
+   "p": "Le débarquement en Normandie a lieu <strong>le 6 juin 1944</strong>.",
+   "x": "Des milliers de soldats alliés, américains, britanniques, canadiens et français, débarquent sur les plages normandes. C'est le début de la libération de la France.",
+   "e": "<span class=\"mnemo-phrase\">Le débarquement en Normandie a lieu <strong>le 6 juin 1944</strong>.</span> Des milliers de soldats alliés, américains, britanniques, canadiens et français, débarquent sur les plages normandes. C'est le début de la libération de la France."
+  },
+  "qhexu9p": {
+   "p": "La guerre s'arrête en Europe <strong>le 8 mai 1945</strong>.",
+   "x": "Ce jour-là, l'Allemagne nazie capitule. Le 8 mai est devenu un jour férié en France.",
+   "e": "<span class=\"mnemo-phrase\">La guerre s'arrête en Europe <strong>le 8 mai 1945</strong>.</span> Ce jour-là, l'Allemagne nazie capitule. Le 8 mai est devenu un jour férié en France."
+  },
+  "q1aartak": {
+   "p": "Le traité de Rome date <strong>de 1957</strong>.",
+   "x": "Six pays, dont la France et l'Allemagne, créent la Communauté économique européenne. C'est l'ancêtre de l'Union européenne.",
+   "e": "<span class=\"mnemo-phrase\">Le traité de Rome date <strong>de 1957</strong>.</span> Six pays, dont la France et l'Allemagne, créent la Communauté économique européenne. C'est l'ancêtre de l'Union européenne."
+  },
+  "qqpevwo": {
+   "p": "La Ve République est née <strong>en 1958</strong>.",
+   "x": "Elle a été fondée par le général de Gaulle. C'est toujours notre République aujourd'hui.",
+   "e": "<span class=\"mnemo-phrase\">La Ve République est née <strong>en 1958</strong>.</span> Elle a été fondée par le général de Gaulle. C'est toujours notre République aujourd'hui."
+  },
+  "qjp1fuy": {
+   "p": "Les pièces et les billets en euros circulent en France <strong>depuis 2002</strong>.",
+   "x": "L'euro a remplacé le franc le 1er janvier 2002. C'est la monnaie commune de nombreux pays de l'Union européenne.",
+   "e": "<span class=\"mnemo-phrase\">Les pièces et les billets en euros circulent en France <strong>depuis 2002</strong>.</span> L'euro a remplacé le franc le 1er janvier 2002. C'est la monnaie commune de nombreux pays de l'Union européenne."
+  },
+  "qcw7idt": {
+   "p": "Au Moyen Âge, la société est organisée <strong>autour du seigneur, qui protège les paysans</strong> ; en échange, ils travaillent pour lui et lui paient des taxes.",
+   "x": "L'Église tient aussi une place immense : chaque village forme une paroisse, et les paysans donnent la dîme. Dans les villes, les bourgeois s'enrichissent.",
+   "e": "<span class=\"mnemo-phrase\">Au Moyen Âge, la société est organisée <strong>autour du seigneur, qui protège les paysans</strong> ; en échange, ils travaillent pour lui et lui paient des taxes.</span> L'Église tient aussi une place immense : chaque village forme une paroisse, et les paysans donnent la dîme. Dans les villes, les bourgeois s'enrichissent."
+  },
+  "qrpvdw2": {
+   "p": "Dans la monarchie absolue de Louis XIV, <strong>le roi gouverne seul, sans partager le pouvoir</strong>.",
+   "x": "Il fait les lois, rend la justice et commande l'armée, et dit tenir son pouvoir de Dieu. On l'appelle le Roi-Soleil.",
+   "e": "<span class=\"mnemo-phrase\">Dans la monarchie absolue de Louis XIV, <strong>le roi gouverne seul, sans partager le pouvoir</strong>.</span> Il fait les lois, rend la justice et commande l'armée, et dit tenir son pouvoir de Dieu. On l'appelle le Roi-Soleil."
+  },
+  "q1wu43i1": {
+   "p": "La face sombre des grandes explorations, c'est <strong>la conquête des terres découvertes, la traite et l'esclavage</strong>.",
+   "x": "Les Européens conquièrent l'Amérique, où beaucoup d'Amérindiens meurent. Des millions d'Africains sont réduits en esclavage pour travailler dans les plantations.",
+   "e": "<span class=\"mnemo-phrase\">La face sombre des grandes explorations, c'est <strong>la conquête des terres découvertes, la traite et l'esclavage</strong>.</span> Les Européens conquièrent l'Amérique, où beaucoup d'Amérindiens meurent. Des millions d'Africains sont réduits en esclavage pour travailler dans les plantations."
+  },
+  "q6htjpx": {
+   "p": "La Déclaration des droits de l'homme et du citoyen affirme <strong>que les hommes naissent et demeurent libres et égaux en droits</strong>.",
+   "x": "Adoptée le 26 août 1789, elle met fin à la société d'ordres : il n'y a plus de privilèges, tous sont égaux devant la loi.",
+   "e": "<span class=\"mnemo-phrase\">La Déclaration des droits de l'homme et du citoyen affirme <strong>que les hommes naissent et demeurent libres et égaux en droits</strong>.</span> Adoptée le 26 août 1789, elle met fin à la société d'ordres : il n'y a plus de privilèges, tous sont égaux devant la loi."
+  },
+  "q1d1mhvp": {
+   "p": "Napoléon est un personnage contrasté <strong>parce qu'il crée le Code civil, mais rétablit l'esclavage</strong>.",
+   "x": "Il garde certains acquis de la Révolution, comme l'égalité devant la loi, mais il gouverne seul et entraîne la France dans de longues guerres.",
+   "e": "<span class=\"mnemo-phrase\">Napoléon est un personnage contrasté <strong>parce qu'il crée le Code civil, mais rétablit l'esclavage</strong>.</span> Il garde certains acquis de la Révolution, comme l'égalité devant la loi, mais il gouverne seul et entraîne la France dans de longues guerres."
+  },
+  "qiwnj7s": {
+   "p": "Au XIXe siècle, la République apporte aux Français <strong>le droit de vote des hommes, la fin de l'esclavage et l'école pour tous</strong>.",
+   "x": "En 1848, la IIe République établit le suffrage universel masculin et abolit l'esclavage. Dans les années 1880, les lois de Jules Ferry rendent l'école gratuite, obligatoire et laïque.",
+   "e": "<span class=\"mnemo-phrase\">Au XIXe siècle, la République apporte aux Français <strong>le droit de vote des hommes, la fin de l'esclavage et l'école pour tous</strong>.</span> En 1848, la IIe République établit le suffrage universel masculin et abolit l'esclavage. Dans les années 1880, les lois de Jules Ferry rendent l'école gratuite, obligatoire et laïque."
+  },
+  "q1lnjs3c": {
+   "p": "Avec la machine à vapeur, <strong>le pays se couvre d'usines et de voies ferrées</strong>.",
+   "x": "C'est l'âge industriel : les usines fabriquent beaucoup plus vite, et le train transporte voyageurs et marchandises. Les ouvriers y travaillent dur.",
+   "e": "<span class=\"mnemo-phrase\">Avec la machine à vapeur, <strong>le pays se couvre d'usines et de voies ferrées</strong>.</span> C'est l'âge industriel : les usines fabriquent beaucoup plus vite, et le train transporte voyageurs et marchandises. Les ouvriers y travaillent dur."
+  },
+  "qthi53o": {
+   "p": "On parle de guerres mondiales <strong>parce qu'elles touchent de nombreux pays, sur plusieurs continents</strong>.",
+   "x": "Toute la population est concernée : les soldats au front, mais aussi les civils, qui travaillent pour la guerre et subissent les bombardements.",
+   "e": "<span class=\"mnemo-phrase\">On parle de guerres mondiales <strong>parce qu'elles touchent de nombreux pays, sur plusieurs continents</strong>.</span> Toute la population est concernée : les soldats au front, mais aussi les civils, qui travaillent pour la guerre et subissent les bombardements."
+  },
+  "qwrx5mi": {
+   "p": "Pendant la Seconde Guerre mondiale, <strong>certains Français collaborent avec l'Allemagne, d'autres résistent</strong>.",
+   "x": "Le régime de Vichy, dirigé par Pétain, choisit la collaboration. Les résistants, à l'appel du général de Gaulle, continuent le combat.",
+   "e": "<span class=\"mnemo-phrase\">Pendant la Seconde Guerre mondiale, <strong>certains Français collaborent avec l'Allemagne, d'autres résistent</strong>.</span> Le régime de Vichy, dirigé par Pétain, choisit la collaboration. Les résistants, à l'appel du général de Gaulle, continuent le combat."
+  },
+  "q12kl5dg": {
+   "p": "Après 1945, <strong>les femmes votent, la Ve République est fondée, et la France construit l'Europe</strong>.",
+   "x": "Les Françaises votent pour la première fois en 1945. En 1958, de Gaulle fonde la Ve République, et en 2002, l'euro devient notre monnaie.",
+   "e": "<span class=\"mnemo-phrase\">Après 1945, <strong>les femmes votent, la Ve République est fondée, et la France construit l'Europe</strong>.</span> Les Françaises votent pour la première fois en 1945. En 1958, de Gaulle fonde la Ve République, et en 2002, l'euro devient notre monnaie."
+  },
+  "q11sa3fe": {
+   "p": "Non : tous les hommes ne vivent pas de la même façon sur la Terre ; <strong>certains vivent dans de grandes villes, d'autres à la campagne</strong>.",
+   "x": "Sur chaque continent, il y a de très grandes villes, comme Tokyo, Le Caire ou New York, mais aussi des villages entourés de champs.",
+   "e": "<span class=\"mnemo-phrase\">Non : tous les hommes ne vivent pas de la même façon sur la Terre ; <strong>certains vivent dans de grandes villes, d'autres à la campagne</strong>.</span> Sur chaque continent, il y a de très grandes villes, comme Tokyo, Le Caire ou New York, mais aussi des villages entourés de champs."
+  },
+  "q4kvqrd": {
+   "p": "Certains paysages sont difficiles à habiter <strong>parce qu'il y fait trop chaud, trop froid ou trop sec</strong>.",
+   "x": "C'est le cas des déserts, chauds comme le Sahara ou froids comme l'Antarctique, et des hautes montagnes. Les hommes s'y adaptent, mais ils y sont peu nombreux.",
+   "e": "<span class=\"mnemo-phrase\">Certains paysages sont difficiles à habiter <strong>parce qu'il y fait trop chaud, trop froid ou trop sec</strong>.</span> C'est le cas des déserts, chauds comme le Sahara ou froids comme l'Antarctique, et des hautes montagnes. Les hommes s'y adaptent, mais ils y sont peu nombreux."
+  },
+  "q176yke2": {
+   "p": "Non : <strong>les Français sont plus nombreux dans les grandes villes et sur les côtes</strong>, et moins dans les montagnes.",
+   "x": "La population est inégalement répartie. La région parisienne, les grandes villes comme Lyon ou Marseille et les bords de mer sont très peuplés.",
+   "e": "<span class=\"mnemo-phrase\">Non : <strong>les Français sont plus nombreux dans les grandes villes et sur les côtes</strong>, et moins dans les montagnes.</span> La population est inégalement répartie. La région parisienne, les grandes villes comme Lyon ou Marseille et les bords de mer sont très peuplés."
+  },
+  "qs7k76w": {
+   "p": "Les paysages où travaillent les Français montrent <strong>que les métiers sont variés</strong> : champs, usines, bureaux, magasins, stations touristiques.",
+   "x": "Chaque métier dessine un paysage : le paysage agricole de l'agriculteur, le paysage industriel des usines, le quartier d'affaires des bureaux.",
+   "e": "<span class=\"mnemo-phrase\">Les paysages où travaillent les Français montrent <strong>que les métiers sont variés</strong> : champs, usines, bureaux, magasins, stations touristiques.</span> Chaque métier dessine un paysage : le paysage agricole de l'agriculteur, le paysage industriel des usines, le quartier d'affaires des bureaux."
   }
  },
  "ajouts": []
