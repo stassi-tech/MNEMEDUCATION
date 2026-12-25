@@ -589,7 +589,47 @@
     };
   }
 
-  window.MNEMO_CORRECTIONS = { inventaire, applique, figureDoc, urlImage, cle: (x) => CLES.get(x), version: 'v14' };
+  /* v25 (25 déc. 2026, Stéphane : « aller directement à une question, sans refaire tout le questionnaire, réservé à
+     l'administrateur »). L'adresse ?voir=H913 (le lien « Voir dans l'application » de l'atelier) ouvre le quiz qui contient
+     cette question et l'affiche tout de suite. Dans le navigateur où l'atelier a été ouvert (l'administrateur), un petit bouton
+     🔢, en bas à gauche, demande le numéro. Les joueurs ne le voient pas. */
+  async function allerA(saisie) {
+    const num = parseInt(String(saisie || '').replace(/\D+/g, ''), 10);
+    if (!num) return false;
+    let N = null;
+    try { const r = await fetch('numeros.json', { cache: 'no-cache' }); if (r.ok) N = await r.json(); } catch (e) {}
+    const cle = N && N.n && Object.keys(N.n).find((k) => N.n[k] === num);
+    if (!cle || typeof QUIZ === 'undefined') { alert(`La question n° ${num} est introuvable.`); return false; }
+    const cles = Object.keys(QUIZ).filter((k) => Array.isArray(QUIZ[k]) && !k.startsWith('__'));
+    cles.sort((a, b) => (/^th[45]-/.test(a) ? 1 : 0) - (/^th[45]-/.test(b) ? 1 : 0));
+    let quiz = null, x = null;
+    for (const k of cles) { const t = QUIZ[k].find((y) => y && CLES.get(y) === cle); if (t) { quiz = k; x = t; break; } }
+    if (!x) { alert(`La question n° ${num} n'est dans aucun quiz : elle se trouve sans doute dans un film ou un exercice.`); return false; }
+    const enonce = plat(estTuple(x) ? x[0] : x.q);
+    if (typeof openGame !== 'function') return false;
+    openGame({ quiz, n: 999, titre: `Question n° ${(N.lettre || '')}${num}` });
+    await new Promise((ok) => setTimeout(ok, 400));
+    const dep = document.getElementById('nat-start-button'); if (dep && dep.offsetParent) dep.click();
+    await new Promise((ok) => setTimeout(ok, 400));
+    if (typeof game === 'undefined' || !game.questions) return false;
+    const i = game.questions.findIndex((q) => plat(q.court || q.voix || q.enonce) === enonce || plat(q.enonce || '').endsWith(enonce));
+    if (i >= 0) { game.index = i; showQuestion(); }
+    return i >= 0;
+  }
+  (function boutonAdmin() {
+    let admin = false; try { admin = localStorage.getItem('mnemo-admin') === '1'; } catch (e) {}
+    const voir = new URLSearchParams(location.search).get('voir');
+    const lance = () => { if (voir) setTimeout(() => allerA(voir), 1200); };
+    if (document.readyState === 'complete') lance(); else window.addEventListener('load', lance);
+    if (!admin) return;
+    const pose = () => {
+      if (document.getElementById('mnemo-aller')) return;
+      document.body.insertAdjacentHTML('beforeend', '<button type="button" id="mnemo-aller" title="Administrateur : aller directement à une question" style="position:fixed;left:10px;bottom:10px;z-index:500;font:600 13px system-ui,sans-serif;background:#fffdf9;border:1px solid #b9a27a;border-radius:16px;padding:5px 12px;cursor:pointer;opacity:.8">🔢 Aller à la question…</button>');
+      document.getElementById('mnemo-aller').addEventListener('click', () => { const v = prompt('Numéro de la question (par exemple 913 ou H913) :'); if (v) allerA(v); });
+    };
+    if (document.body) pose(); else document.addEventListener('DOMContentLoaded', pose);
+  })();
+  window.MNEMO_CORRECTIONS = { allerA, inventaire, applique, figureDoc, urlImage, cle: (x) => CLES.get(x), version: 'v14' };
   surveilleImagesLocales();
   if (ATELIER) return;
   brancheImages();

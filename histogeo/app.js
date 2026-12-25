@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v100';
+const APP_VERSION = 'v101';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -2924,7 +2924,7 @@ function repondu(juste) {
   if (q.figureCorrection) { const f = document.querySelector('#nat-sentence .mm-figure'); if (f) f.innerHTML = q.figureCorrection; }
   /* v14 : l'explication s'écrit sur le tableau, sous la question et la figure ; la marge de droite garde la
      consigne, les réponses et les sorciers */
-  { const plus = typeof plusEvenement === 'function' ? plusEvenement(q) : ''; $('nat-sentence').insertAdjacentHTML('beforeend', `<span class="mm-explic-tableau">${nbspFr(plus ? `${q.explication} ${plus}` : q.explication)}</span>`); }   /* 22 déc. : l'explication de plus de l'événement (l'irrigation) */
+  { const plus = typeof plusEvenement === 'function' ? plusEvenement(q) : ''; $('nat-sentence').insertAdjacentHTML('beforeend', `<span class="mm-explic-tableau">${nbspFr(plus ? `${q.explication} ${plus}` : q.explication)}</span>`);  if (!plus && typeof boutonApprofondir === 'function') boutonApprofondir(q, [...document.querySelectorAll('#nat-sentence .mm-explic-tableau')].pop()); }   /* 22 déc. : l'explication de plus de l'événement (l'irrigation) */
   if (q.carteLieu) $('nat-sentence').insertAdjacentHTML('beforeend', `<span class="mm-figure hg-lieu-correction">${q.carteLieu}</span>`);   /* v25 : où se trouve le lieu cité */
   { const auto = typeof carteAuto === 'function' ? carteAuto(q) : ''; if (auto) $('nat-sentence').insertAdjacentHTML('beforeend', `<span class="mm-figure hg-lieu-correction">${auto}</span>`); }   /* 22 déc. : la carte du lieu cité, trouvée toute seule */
   { const im = typeof imageEvenement === 'function' ? imageEvenement(q) : ''; if (im) $('nat-sentence').insertAdjacentHTML('beforeend', im); }   /* 22 déc. : l'image de l'événement (la tablette pour l'écriture) */
@@ -13023,23 +13023,27 @@ const BILANS_THEMES = {
     culture: "Le quiz 5 te fait rencontrer d'autres artistes et écrivains de ces deux siècles : l'Allemand Albrecht Dürer, le Hollandais Vermeer, Hans Holbein et ses Ambassadeurs, Montaigne et ses Essais.",
   },
 };
-/* 25 déc. 2026 (Stéphane : « au niveau normal, les réponses font 2 ou 3 lignes ; si on arrive à 5, 6 lignes ou plus, c'est qu'on
-   est au niveau approfondissement ») : ces corrections longues ne s'affichent que dans les quiz 4 et 5 ; les quiz 1 à 3 montrent
-   la version courte (phrases.json, corrections.json). La clé : l'énoncé de la question, en minuscules, sans ponctuation. */
-const EXPLICATIONS_APPROFONDIES = {
- "de quand date l apparition de la roue": "<span class=\"mnemo-phrase\">L'apparition de la roue date d'environ <strong>4000 av. J.-C.</strong></span> Personne ne l'a inventée seul : on en trouve les plus anciennes traces en Mésopotamie et en Europe centrale. Elle a d'abord servi aux potiers : le tour, en tournant, permet de façonner un vase bien rond. Fixée ensuite sur un essieu, elle fait rouler les chariots : ce sont d'abord des roues pleines, faites de planches de bois, lourdes mais solides. Vers 2000 av. J.-C. apparaissent les roues à rayons, plus légères, qui rendent les chars plus rapides ; plus tard, on les entoure d'un cercle de fer pour les renforcer. Enfin, depuis la fin du dix-neuvième siècle, les roues des vélos et des voitures portent un pneu en caoutchouc gonflé d'air, qui amortit les secousses.",
- "quand est ce que périclès gouverne athènes": "<span class=\"mnemo-phrase\">Périclès gouverne Athènes au <strong>Ve siècle av. J.-C.</strong></span> Il n'est pas roi : il est stratège, c'est-à-dire chef de l'armée, élu chaque année par les citoyens, et réélu quinze fois. Il renforce la démocratie : les citoyens pauvres reçoivent une petite somme d'argent pour pouvoir siéger dans les tribunaux. Il fait reconstruire les temples de l'Acropole, avec le Parthénon, et développe la flotte qui fait d'Athènes la cité la plus puissante de Grèce. Il meurt de la peste, au début de la guerre contre Sparte.",
- "de quand date l appel à la première croisade": "<span class=\"mnemo-phrase\">L'appel à la première croisade date de <strong>1095</strong>.</span> Le pape Urbain II le lance à Clermont, en France : il demande aux chrétiens d'aller délivrer Jérusalem, la ville où Jésus est mort. Les croisés prennent la ville en 1099, et l'un de leurs chefs, Godefroy de Bouillon, est choisi pour la gouverner, sans vouloir porter le titre de roi. Sur le tableau, les croisés tombent à genoux en découvrant enfin Jérusalem, au loin.",
- "de quand date la prise de bagdad par les mongols": "<span class=\"mnemo-phrase\">La prise de Bagdad par les Mongols date de <strong>1258</strong>.</span> Partis des steppes de Mongolie, les cavaliers de Gengis Khan, puis ses fils et ses petits-fils, conquièrent en quelques dizaines d'années un immense empire : la Chine, l'Asie centrale, l'Iran, et jusqu'à la Russie. Ils détruisent alors Bagdad, la capitale du calife, l'une des plus grandes villes du monde. Mais cet empire trop vaste se divise bientôt en quatre royaumes ; Kubilaï Khan, un petit-fils de Gengis Khan, devient empereur de Chine.",
- "au moyen âge comment nommer celui qui reçoit un fief et jure fidélité à son seigneur": "<span class=\"mnemo-phrase\">Celui qui reçoit un fief et jure fidélité à son seigneur est <strong>le vassal</strong>. Celui qui donne le fief est le suzerain.</span> Le vassal promet de ne jamais nuire à son seigneur. Surtout, il lui doit l'aide militaire : il part combattre avec lui, avec son propre cheval et ses armes, en général quarante jours par an, et sans limite si les terres du seigneur sont attaquées ; il garde aussi son château. Il doit encore payer dans certains cas, par exemple la rançon du seigneur fait prisonnier, et venir le conseiller quand il l'appelle. En échange, le suzerain le protège ; s'il trahit, le vassal perd son fief.",
- "au xvie siècle en allemagne comment s appelle le mouvement de luther qui rompt avec l église catholique": "<span class=\"mnemo-phrase\">Le mouvement de Luther qui rompt avec l'Église catholique est <strong>la Réforme protestante</strong>.</span> Les protestants refusent l'autorité du pape. Leur religion se veut plus simple et plus proche de la Bible : ils gardent la foi en Jésus-Christ, mais abandonnent par exemple le culte de la Vierge Marie et des saints. Leurs offices sont dits dans la langue du pays, et non plus en latin, pour que chacun comprenne. Enfin, le pasteur, qui dirige le culte protestant, peut se marier, alors que le prêtre catholique ne le peut pas.",
- "comment nommer les savants qui relisent les auteurs antiques au xvie siècle": "<span class=\"mnemo-phrase\">Les savants qui relisent les auteurs antiques au XVIe siècle sont <strong>les humanistes</strong>, comme Érasme.</span> Ils lisent les textes grecs et latins pour mieux comprendre l'homme, et se demandent comment il peut être heureux dès cette vie, dans une société plus juste. Ils réfléchissent aussi au roi idéal et aux moyens d'éviter les guerres : Érasme écrit ainsi L'Éducation du prince chrétien. C'est une idée nouvelle : jusque-là, l'Église enseignait surtout que le vrai bonheur venait après la mort, au paradis, quelles que soient les souffrances endurées sur terre.",
- "quel territoire est ce que césar a conquis de 58 à 50 avant jésus christ": "<span class=\"mnemo-phrase\">De 58 à 50 avant Jésus-Christ, César a conquis <strong>la Gaule</strong>.</span> Le sud de la Gaule, qu'on appelait la Narbonnaise, était déjà romain depuis 121 avant Jésus-Christ : sur la carte, les terres déjà romaines sont en rose. César a ajouté tout le reste de la Gaule, en jaune, jusqu'au Rhin. Il a vaincu Vercingétorix à Alésia, en 52 avant Jésus-Christ, et la Gaule est ensuite devenue une province romaine.",
- "à rome qui a succédé à césar assassiné en 44 avant jésus christ et est devenu le premier empereur en 27 avant jésus christ": "<span class=\"mnemo-phrase\">À Rome, c'est <strong>Octave</strong>, le fils adoptif de César, qui lui a succédé, puis qui est devenu le premier empereur sous le nom d'<strong>Auguste</strong>.</span> César a été assassiné en 44 avant Jésus-Christ. Octave a ensuite gagné la guerre contre Marc Antoine, puis il a gouverné seul. En 27 avant Jésus-Christ, le Sénat lui a donné le nom d'Auguste : c'est le début de l'Empire romain.",
- "les époux arnolfini que reflète le petit miroir rond au fond du tableau": "<span class=\"mnemo-phrase\">Le petit miroir rond au fond du tableau reflète <strong>toute la pièce</strong>, vue de dos.</span> On y voit la pièce de dos et deux personnes à la porte. Au-dessus, le peintre a écrit en latin : « Jan van Eyck fut ici ». Ce miroir bombé, qu'on appelle un <strong>miroir de sorcière</strong>, est convexe : les objets y paraissent plus petits, mais il montre un champ beaucoup plus large qu'un miroir plat : presque toute la pièce d'un seul coup d'œil. Les banquiers et les marchands s'en servaient pour surveiller leur boutique sans quitter leur place : c'est un peu l'ancêtre de la caméra de surveillance. Rien d'étonnant à en trouver un chez Arnolfini, un riche marchand. Aujourd'hui, ces miroirs de sorcière sont revenus à la mode dans la décoration, et on retrouve des miroirs convexes aux carrefours et dans les magasins.",
- "qui a peint les époux arnolfini": "<span class=\"mnemo-phrase\"><em>Les Époux Arnolfini</em> ont été peints par <strong>Jan van Eyck</strong>, en 1434.</span> Il l'a peint à Bruges, en Flandre, pour Giovanni Arnolfini et son épouse, un riche couple de marchands venus de Lucques, en Italie, et installés à Bruges. En commandant ce tableau, ils veulent montrer leur prospérité : les beaux vêtements garnis de fourrure, le lustre de cuivre, le tapis d'Orient et les oranges, un fruit rare et cher. Ce tableau est célèbre pour ses détails minuscules.",
- "quel objet caché apparaît quand on regarde le tableau de côté": "<span class=\"mnemo-phrase\">Quand on regarde le tableau de côté, on voit apparaître <strong>un crâne</strong>.</span> Cette forme étrange, qu'on appelle une anamorphose, rappelle que la vie est courte : même les puissants mourront. Mais ces deux ambassadeurs français sont aussi des humanistes : autour d'eux, le globe, les instruments de mesure, les livres et le luth montrent leur goût pour le savoir. Puisque la vie est courte, il faut en profiter pour apprendre et être heureux dès ce monde."
+/* 25 déc. 2026 (Stéphane : « au niveau normal, les réponses font 2 ou 3 lignes ; au-delà, c'est l'approfondissement » ;
+   puis : « dans le niveau normal, un petit bouton Approfondir : la correction s'allonge, mais elle commence toujours de la même
+   façon ; dans les quiz d'approfondissement, on a directement la réponse longue »). Ce sont donc des SUITES : elles s'ajoutent
+   à la correction courte (phrases.json, corrections.json, atelier), qui reste le début. La clé : l'énoncé, en minuscules,
+   sans ponctuation. */
+const SUITES_APPROFONDIES = {
+ "au moyen âge comment nommer celui qui reçoit un fief et jure fidélité à son seigneur": "L'aide militaire est la plus importante : le vassal part combattre avec son seigneur, avec son propre cheval et ses armes, en général quarante jours par an, et sans limite si les terres du seigneur sont attaquées ; il garde aussi son château. Il doit encore l'aider à payer dans certains cas, par exemple sa rançon s'il est fait prisonnier, et venir le conseiller quand il l'appelle. Il promet enfin de ne jamais lui nuire : s'il trahit, il perd son fief.",
+ "de quand date l apparition de la roue": "Personne ne l'a inventée seul. Les premières roues de chariot sont pleines, faites de planches de bois, lourdes mais solides. Vers 2000 av. J.-C. apparaissent les roues à rayons, plus légères, qui rendent les chars plus rapides ; plus tard, on les entoure d'un cercle de fer pour les renforcer. Enfin, depuis la fin du dix-neuvième siècle, les roues des vélos et des voitures portent un pneu en caoutchouc gonflé d'air, qui amortit les secousses.",
+ "quand est ce que périclès gouverne athènes": "Stratège, cela veut dire chef de l'armée ; Périclès est réélu quinze fois. Pour que les citoyens pauvres puissent siéger dans les tribunaux, il leur fait verser une petite somme d'argent. Il développe aussi la flotte, qui fait d'Athènes la cité la plus puissante de Grèce. Il meurt de la peste, au début de la guerre contre Sparte.",
+ "de quand date l appel à la première croisade": "L'un de leurs chefs, Godefroy de Bouillon, est choisi pour gouverner Jérusalem, mais il refuse de porter le titre de roi. Sur le tableau, les croisés tombent à genoux en découvrant enfin la ville sainte, au loin.",
+ "de quand date la prise de bagdad par les mongols": "Leur premier grand chef, Gengis Khan, puis ses fils et ses petits-fils ont soumis en quelques dizaines d'années la Chine, l'Asie centrale, l'Iran, et jusqu'à la Russie. Mais cet empire trop vaste se divise bientôt en quatre royaumes ; Kubilaï Khan, un petit-fils de Gengis Khan, devient empereur de Chine.",
+ "au xvie siècle en allemagne comment s appelle le mouvement de luther qui rompt avec l église catholique": "Ils gardent la foi en Jésus-Christ, mais abandonnent par exemple le culte de la Vierge Marie et des saints. Enfin, le pasteur, qui dirige le culte protestant, peut se marier, alors que le prêtre catholique ne le peut pas.",
+ "comment nommer les savants qui relisent les auteurs antiques au xvie siècle": "Ils réfléchissent aussi au roi idéal, sage et instruit, et aux moyens d'éviter les guerres : Érasme écrit ainsi L'Éducation du prince chrétien. C'est une idée nouvelle : jusque-là, l'Église enseignait surtout que le vrai bonheur venait après la mort, au paradis, quelles que soient les souffrances endurées sur terre.",
+ "quel territoire est ce que césar a conquis de 58 à 50 avant jésus christ": "Ce sud de la Gaule, qu'on appelait la Narbonnaise, était romain depuis 121 avant Jésus-Christ. Après sa victoire, César a étendu la conquête jusqu'au Rhin, et la Gaule tout entière est devenue une province romaine.",
+ "à rome qui a succédé à césar assassiné en 44 avant jésus christ et est devenu le premier empereur en 27 avant jésus christ": "Entre-temps, Octave a dû vaincre Marc Antoine, l'ancien lieutenant de César, allié à la reine d'Égypte Cléopâtre. Il a ensuite gouverné seul, tout en gardant les apparences de la République.",
+ "qui a peint les époux arnolfini": "Jan van Eyck est célèbre pour ses détails minuscules : on distingue chaque poil de la fourrure et chaque reflet du lustre. Le tapis d'Orient, très cher lui aussi, dit encore la richesse de ces marchands.",
+ "les époux arnolfini que reflète le petit miroir rond au fond du tableau": "Ce miroir convexe rend les objets plus petits, mais il montre un champ beaucoup plus large qu'un miroir plat. On y voit la pièce de dos, et deux personnes à la porte. Les banquiers et les marchands s'en servaient pour surveiller leur boutique sans quitter leur place : c'est un peu l'ancêtre de la caméra de surveillance. Aujourd'hui, on retrouve des miroirs convexes aux carrefours et dans les magasins.",
+ "quel objet caché apparaît quand on regarde le tableau de côté": "On y voit aussi un luth dont une corde est cassée, autre signe que tout finit par se briser. Pour ces humanistes, puisque la vie est courte, il faut en profiter pour apprendre et être heureux dès ce monde."
 };
+const cleEnonce = (q) => String((q && (q.court || q.voix)) || '').replace(/<[^>]+>/g, ' ').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+function approfondiDe(q) { const s = SUITES_APPROFONDIES[cleEnonce(q)]; return s ? `${q.explication} ${s}` : ''; }
 /* un film placé après la carte du monde antique (Auguste) appartient au thème de Rome et de la Gaule */
 const THEMES_FILM = { '65-antique': '65-celtes' };
 
@@ -13226,10 +13230,7 @@ const estCulture = (x) => { const t = `${String((x && x.q) || '').replace(/<[^>]
     else if (mc && QUIZ[`${mc[1]}-histoire`]) { QUIZ.__tirage = [...QUIZ[cle], ...QUIZ[`${mc[1]}-histoire`].filter(estCulture)]; L = q0('__tirage', n); delete QUIZ.__tirage; L.forEach((q) => { q.enonce = q.enonce.replace('>Question de cours<', '>Question de culture<'); }); }
     else L = q0(cle, n);
     if (String(cle).startsWith('th5-')) L.forEach((q) => { q.enonce = q.enonce.replace('>Question de cours<', '>Question de culture<'); });
-    if (/^th[45]-/.test(String(cle))) L.forEach((q) => {
-      const k = String(q.court || q.voix || '').replace(/<[^>]+>/g, ' ').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-      if (EXPLICATIONS_APPROFONDIES[k]) q.explication = EXPLICATIONS_APPROFONDIES[k];
-    });
+    if (/^th[45]-/.test(String(cle))) L.forEach((q) => { const lg = approfondiDe(q); if (lg) { q.explication = lg; q.approfondie = true; } });
     return L;
   };
 })();
@@ -13252,6 +13253,23 @@ function ouvreBilanTheme(id, nom, lance) {
     pied.innerHTML = `<button type="button" class="primary-button bt-quiz">J'ai lu le bilan : ${nom} →</button>`;
     pied.querySelector('.bt-quiz').addEventListener('click', () => { fermeBilanTexte(); lance(); });
   }
+}
+
+/* le bouton « Approfondir » sous la correction courte des quiz 1 à 3 */
+(function () {
+  const st = document.createElement('style');
+  st.textContent = '.hg-approfondir{display:block;margin:10px auto 0;font:600 .62em system-ui,sans-serif;color:#f6e7a8;background:transparent;border:1px solid rgba(246,231,168,.6);border-radius:16px;padding:4px 14px;cursor:pointer}.hg-approfondir:hover{background:rgba(246,231,168,.12)}';
+  document.head.appendChild(st);
+})();
+function boutonApprofondir(q, span) {
+  if (!q || q.approfondie || !span) return;
+  const lg = approfondiDe(q); if (!lg) return;
+  span.insertAdjacentHTML('beforeend', '<button type="button" class="hg-approfondir">🔎 Approfondir</button>');
+  span.querySelector('.hg-approfondir').addEventListener('click', (ev) => {
+    ev.stopPropagation();
+    q.explication = lg; q.approfondie = true;
+    span.innerHTML = typeof nbspFr === 'function' ? nbspFr(lg) : lg;
+  });
 }
 /* ============================================================
    🏫 EN CLASSE : SANS COMPTE, SANS RISQUE (3 déc. 2026)
