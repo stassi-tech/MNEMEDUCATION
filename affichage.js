@@ -1213,3 +1213,71 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
     + '.bt-corps .bt-lu{background:#fff3c4;box-shadow:-8px 0 0 #fff3c4,8px 0 0 #fff3c4;border-radius:4px;transition:background .3s}.bt-corps .bt-cliquable{cursor:pointer}';
   document.head.appendChild(st);
 })();
+
+/* ============================================================
+   v52 (25 déc. 2026, Stéphane : « j'étais obligé de scroller ; il faut que l'ensemble tienne sur une page d'ordinateur :
+   on remonte les titres, on élargit la réponse, on rapetisse l'image… qu'il y ait une espèce d'équilibre »).
+   LA CORRECTION TIENT SUR L'ÉCRAN. Sur un écran d'ordinateur (au moins 900 pixels de large), après la réponse, on essaie dans
+   l'ordre, en s'arrêtant dès que tout tient : 1. remonter le tableau (moins de marge en haut et en bas) ; 2. élargir le texte de
+   la correction à toute la largeur du tableau ; 3. rapetisser les images (jamais moins de 170 pixels de haut) ; 4. mettre la
+   première image à droite du texte ; 5. réduire un peu les caractères (jusqu'à 82 %). Tout est refait à chaque changement
+   (« Approfondir », retour à la correction courte, image chargée, fenêtre redimensionnée).
+   ============================================================ */
+(function tableauSurUnePage() {
+  const st = document.createElement('style');
+  st.textContent = '.mm-fit-a.sentence-card{padding-top:14px !important;padding-bottom:40px !important}'
+    + '.mm-fit-a #nat-sentence .mm-enonce{margin-top:0 !important}'
+    + '.mm-fit-b #nat-sentence .mm-explic-tableau{max-width:none !important;width:auto !important;margin-left:0 !important;margin-right:0 !important}'
+    + '.mm-fit-d #nat-sentence > figure.mm-fit-cote{float:right;width:36% !important;max-width:36% !important;margin:6px 0 8px 18px !important}'
+    + '.mm-fit-d #nat-sentence > figure.mm-fit-cote img{max-height:none !important;width:100% !important;height:auto !important}';
+  document.head.appendChild(st);
+  let enCours = false, minuteur = 0;
+  const trop = () => document.documentElement.scrollHeight - window.innerHeight;
+  function ajuste() {
+    const n = document.getElementById('nat-sentence'); const card = n && n.closest('.sentence-card');
+    if (!n || !card || enCours) return;
+    enCours = true;
+    try {
+      /* on repart de zéro */
+      card.classList.remove('mm-fit-a', 'mm-fit-b', 'mm-fit-d');
+      const ex = n.querySelector('.mm-explic-tableau');
+      n.querySelectorAll('.mm-fit-cote').forEach((f) => { f.classList.remove('mm-fit-cote'); if (f.dataset.fitMove && ex) { ex.after(f); delete f.dataset.fitMove; } });
+      n.querySelectorAll('img[data-fit]').forEach((i) => { i.style.maxHeight = ''; delete i.dataset.fit; });
+      if (ex && ex.dataset.fitFs) { ex.style.fontSize = ex.dataset.fitFs0 || ''; delete ex.dataset.fitFs; }
+      if (!ex || window.innerWidth < 900 || n.offsetParent === null) return;
+      if (trop() <= 0) return;
+      card.classList.add('mm-fit-a'); if (trop() <= 0) return;
+      card.classList.add('mm-fit-b'); if (trop() <= 0) return;
+      const imgs = [...n.querySelectorAll(':scope > figure img, :scope > .mm-figure img, :scope > span.mm-figure svg')].filter((i) => i.getBoundingClientRect().height > 0);
+      if (imgs.length) {
+        const surplus = trop();
+        imgs.forEach((i) => {
+          const h = i.getBoundingClientRect().height;
+          const cible = Math.max(170, h - surplus);
+          if (cible < h) { i.style.maxHeight = `${Math.round(cible)}px`; i.style.width = 'auto'; i.dataset.fit = '1'; }
+        });
+        if (trop() <= 0) return;
+        const fig = n.querySelector(':scope > figure');
+        if (fig && ex) {
+          imgs.forEach((i) => { i.style.maxHeight = ''; delete i.dataset.fit; });
+          fig.classList.add('mm-fit-cote'); card.classList.add('mm-fit-d');
+          if (fig.compareDocumentPosition(ex) & Node.DOCUMENT_POSITION_PRECEDING) { fig.dataset.fitMove = '1'; n.insertBefore(fig, ex); }
+          if (trop() <= 0) return;
+        }
+      }
+      if (ex) {
+        const f0 = parseFloat(getComputedStyle(ex).fontSize);
+        ex.dataset.fitFs0 = ex.style.fontSize || ''; ex.dataset.fitFs = '1';
+        for (let k = 0.95; k >= 0.82 && trop() > 0; k -= 0.03) ex.style.fontSize = `${Math.round(f0 * k * 10) / 10}px`;
+      }
+    } catch (e) {} finally { enCours = false; }
+  }
+  const plusTard = () => { clearTimeout(minuteur); minuteur = setTimeout(ajuste, 60); };
+  const branche = () => {
+    const n = document.getElementById('nat-sentence'); if (!n) { setTimeout(branche, 500); return; }
+    new MutationObserver(() => { if (!enCours) plusTard(); }).observe(n, { childList: true, subtree: true, characterData: true });
+    n.addEventListener('load', (e) => { if (e.target.tagName === 'IMG') plusTard(); }, true);
+  };
+  window.addEventListener('resize', plusTard);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', branche); else branche();
+})();
