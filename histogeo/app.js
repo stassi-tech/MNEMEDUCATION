@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v102';
+const APP_VERSION = 'v104';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -2663,24 +2663,36 @@ function dessinePortail() {
     let n = 0, nb = 0;
     const L0 = PARCOURS[partie].map((e, k) => ({ e, k })).filter(({ e }) => e.classes.includes(classeAccueil));
     /* v25 : à la fin de la partie, le Bilan (texte), puis Quiz 1 (sens global), Quiz 2 (définitions de cours), Quiz 3 (culture) */
-    const L = [...L0.filter(({ e }) => !e.bilan && !e.bilanTexte && !e.avenir && !e.quizCours), ...L0.filter(({ e }) => e.bilanTexte), ...L0.filter(({ e }) => e.bilan), ...L0.filter(({ e }) => e.quizCours && !e.culture && !e.themes), ...L0.filter(({ e }) => e.culture && !e.themes), ...L0.filter(({ e }) => e.themes && !e.culture), ...L0.filter(({ e }) => e.themes && e.culture), ...L0.filter(({ e }) => e.avenir)];   /* 25 déc. 2026 : puis les quiz 4 et 5 (approfondir un thème) */
-    const nEx = L.filter(({ e }) => !e.bilan && !e.bilanTexte && !e.avenir && !e.quizCours && !e.savant).length, premierBilan = L.findIndex(({ e }) => e.bilan || e.bilanTexte), premierQuiz = L.findIndex(({ e }) => e.quizCours), premierAvenir = L.findIndex(({ e }) => e.avenir), premierTheme = L.findIndex(({ e }) => e.themes);
+    /* 25 déc. 2026 : Bilan du cours | Bilan culturel ; Quiz 1 (cours) | Quiz 2 (culture) ; Bilan approfondi | Bilan culturel approfondi ;
+       Quiz 3 | Quiz 4. Une page qui n'a pas encore de bilan écrit garde l'ancien ordre (quiz 1 sens global, quiz 2, quiz 3). */
+    const BT = ({ e }) => e.bilanTexte && !e.approfondi;
+    const L = [...L0.filter(({ e }) => !e.bilan && !e.bilanTexte && !e.avenir && !e.quizCours),
+      ...L0.filter((x) => BT(x) && !x.e.culture), ...L0.filter((x) => BT(x) && x.e.culture), ...L0.filter(({ e }) => e.bilan),
+      ...L0.filter(({ e }) => e.quizCours && !e.culture && !e.themes), ...L0.filter(({ e }) => e.quizCours && e.culture && !e.themes),
+      ...L0.filter(({ e }) => e.bilanTexte && e.approfondi && !e.culture), ...L0.filter(({ e }) => e.bilanTexte && e.approfondi && e.culture),
+      ...L0.filter(({ e }) => e.themes && !e.culture), ...L0.filter(({ e }) => e.themes && e.culture), ...L0.filter(({ e }) => e.avenir)];   /* 25 déc. 2026 : puis les quiz 4 et 5 (approfondir un thème) */
+    const nEx = L.filter(({ e }) => !e.bilan && !e.bilanTexte && !e.avenir && !e.quizCours && !e.savant).length, premierBilan = L.findIndex(({ e }) => e.bilan || e.bilanTexte), premierQuiz = L.findIndex(({ e }) => e.quizCours), premierAvenir = L.findIndex(({ e }) => e.avenir), premierTheme = L.findIndex(({ e }) => e.themes || e.approfondi);
     let nq = 0;
     const nBilans = L.filter(({ e }) => e.bilan).length, nQuiz = L.filter(({ e }) => e.quizCours).length;
     const titreEx = nEx ? `<p class="home-etape"><strong>Apprendre pas à pas</strong> : ${nEx} exercices, une notion à la fois, avec des questions de plus en plus difficiles. Les questions changent à chaque partie.</p>` : '';
     const avecTables = L.some(({ e }) => e.oral), avecCulture = L.some(({ e }) => e.culture);
     const avecTexte = L.some(({ e }) => e.bilanTexte);
-    const titreBilan = avecTexte
+    const nouveau = avecTexte && !L.some(({ e }) => e.bilan);   /* 25 déc. 2026 : quiz 1 = cours, quiz 2 = culture, quiz 3 et 4 = approfondir */
+    const titreBilan = nouveau
+      ? `<p class="home-etape"><strong>Faire le bilan</strong> : lis ce qu'il faut retenir${L.some(({ e }) => e.bilanTexte && e.culture && !e.approfondi) ? ' du cours et de la culture' : ' du cours'}, puis vérifie que tu le sais avec le quiz 1 (les définitions de cours)${avecCulture ? ' et le quiz 2 (les prolongements culturels : personnages, œuvres d\'art, métiers…)' : ''}.</p>`
+      : avecTexte
       ? '<p class="home-etape"><strong>Faire le bilan</strong> : lis ce qu\'il faut retenir de toute la partie, puis vérifie que tu as compris avec le quiz 1.</p>'
       : `<p class="home-etape"><strong>Faire le bilan</strong> : le quiz 1 mélange toutes les notions de la partie${avecTables ? ', et les tables à savoir par cœur' : ''}.</p>`;
-    const titreQuiz = avecCulture
+    const titreQuiz = nouveau ? '' : avecCulture
       ? '<p class="home-etape"><strong>Retenir</strong> : le quiz 2 sur les définitions de cours (toujours les mêmes questions, à savoir par cœur) et le quiz 3 sur les prolongements culturels (personnages, œuvres d\'art, métiers… de cette page).</p>'
       : '<p class="home-etape"><strong>Retenir le cours</strong> : le quiz 2 sur les définitions de cours. Ce sont toujours les mêmes questions qui reviennent.</p>';
     const titreAvenir = '<p class="home-etape"><strong>Bientôt</strong> : les exercices prévus par le programme, qui arrivent.</p>';
     document.querySelector(`[data-liste="${partie}"]`).innerHTML = titreEx + L.map(({ e, k }, idx) => {
       /* 3 déc. 2026 : « Bilan » et « Quiz » tout court quand il n'y en a qu'un ; numérotés quand il y en a plusieurs */
-      const nom = e.bilanTexte ? 'Bilan' : e.bilan ? (nBilans > 1 ? `Quiz 1 (${++nb})` : 'Quiz 1') : e.themes ? (e.culture ? 'Quiz 5' : 'Quiz 4') : e.culture ? 'Quiz 3' : e.quizCours ? 'Quiz 2' : e.avenir || e.savant ? '' : `Exercice ${++n}`;
-      const avant = (idx === premierBilan ? titreBilan : '') + (idx === premierQuiz ? titreQuiz : '') + (idx === premierTheme ? '<p class="home-etape"><strong>Approfondir</strong> : pour aller plus loin, choisis un seul thème du programme. Le quiz 4 porte sur le cours, le quiz 5 sur les personnages et les œuvres d\'art ; on y trouve des questions plus précises.</p>' : '') + (idx === premierAvenir ? titreAvenir : '');
+      const nom = e.bilanTexte ? (e.approfondi ? (e.culture ? 'Bilan culturel approfondi' : 'Bilan approfondi') : (e.culture ? 'Bilan culturel' : 'Bilan')) : e.bilan ? (nBilans > 1 ? `Quiz 1 (${++nb})` : 'Quiz 1')
+        : nouveau && e.themes ? (e.culture ? 'Quiz 4' : 'Quiz 3') : nouveau && e.quizCours ? (e.culture ? 'Quiz 2' : 'Quiz 1')
+        : e.themes ? (e.culture ? 'Quiz 5' : 'Quiz 4') : e.culture ? 'Quiz 3' : e.quizCours ? 'Quiz 2' : e.avenir || e.savant ? '' : `Exercice ${++n}`;
+      const avant = (idx === premierBilan ? titreBilan : '') + (idx === premierQuiz ? titreQuiz : '') + (idx === premierTheme ? (nouveau ? '<p class="home-etape"><strong>Approfondir</strong> : pour aller un peu plus loin. Le bilan approfondi reprend chaque chapitre et le prolonge ; le quiz 3 porte sur le cours, le quiz 4 sur la culture. Dans chaque quiz, tu choisis un thème du programme.</p>' : '<p class="home-etape"><strong>Approfondir</strong> : pour aller plus loin, choisis un seul thème du programme. Le quiz 4 porte sur le cours, le quiz 5 sur les personnages et les œuvres d\'art ; on y trouve des questions plus précises.</p>') : '') + (idx === premierAvenir ? titreAvenir : '');
       /* 25 déc. 2026 : les quiz 4 et 5 s'ouvrent sur la liste des thèmes du programme */
       if (e.sous) return avant + `<details class="home-themes"><summary class="home-mode-button bilan quiz"><span class="label"><strong>${nom}</strong><br>${e.titre}</span></summary><div class="home-themes-liste">${e.sous.map((t, j) => `<button type="button" class="home-mode-button bilan quiz home-theme" data-theme-partie="${partie}" data-k="${k}" data-j="${j}" data-nom="${nom}"><span class="label">${esc(t.titre)}<br><small>${t.nb} questions</small></span></button>`).join('')}</div></details>`;
       /* le diaporama d'un savant, glissé après l'exercice qui lui correspond (voir x-parcours-savants.js) */
@@ -2705,7 +2717,7 @@ function dessinePortail() {
     const p = b.dataset.themePartie, e = PARCOURS[p][Number(b.dataset.k)], t = e.sous[Number(b.dataset.j)], C = CLASSES.find((c) => c.id === classeAccueil);
     const lance = () => openGame({ ...e, quiz: t.quiz, n: t.n, jeu: `${e.jeu}-${t.quiz}`, partie: p, titre: t.titre, titreComplet: `${C.nom} · ${PARTIES_NOM[p]} · ${b.dataset.nom.toLowerCase()} : ${t.titre}` });
     /* le bilan détaillé du thème se lit d'abord ; son bouton lance ensuite le quiz */
-    if (t.bilan && typeof ouvreBilanTheme === 'function') ouvreBilanTheme(t.bilan, b.dataset.nom, lance); else lance();
+    if (t.bilan && typeof ouvreBilanTheme === 'function') ouvreBilanTheme(t.bilan, b.dataset.nom, lance, t.bilanCulture); else lance();
   }));
   document.querySelectorAll('[data-savant-voir]').forEach((b) => b.addEventListener('click', () => {
     const p = b.dataset.savantVoir, e = PARCOURS[p][Number(b.dataset.k)];
@@ -12914,11 +12926,15 @@ function ouvreBilanTexte(e, partie) {
     o.addEventListener('click', (ev) => { if (ev.target === o) fermeBilanTexte(); });
   }
   o.querySelector('.bt-corps').innerHTML = `<h2>${B.titre}</h2><p class="bt-intro">${B.intro}</p>`
-    + B.parties.map((p, i) => `<h3>${i + 1}. ${p.titre}</h3><p>${p.texte}</p>`).join('')
+    + B.parties.map((p, i) => `<h3>${i + 1}. ${p.titre}</h3>${p.html || `<p>${p.texte}</p>`}`).join('')
     + (B.culture ? `<h3>Pour aller plus loin</h3><p>${B.culture}</p>` : '');
   /* le quiz 1 suit le bilan : un bouton pour s'y rendre directement */
-  const q1 = PARCOURS[partie].findIndex((x) => x.bilan && x.classes.some((c) => e.classes.includes(c)));
-  o.querySelector('.bt-pied').innerHTML = q1 >= 0 ? '<button type="button" class="primary-button bt-quiz">Vérifie que tu as compris : Quiz 1 →</button>' : '';
+  /* 25 déc. 2026 : le bilan du cours mène au quiz 1 (cours), le bilan culturel au quiz 2 (culture) ; s'il reste un ancien quiz 1
+     (« le sens global »), c'est lui ; les bilans approfondis n'ont pas de bouton (on choisit ensuite un thème) */
+  const de = (x) => x.classes.some((c) => e.classes.includes(c));
+  let q1 = e.approfondi ? -1 : PARCOURS[partie].findIndex((x) => x.bilan && de(x));
+  if (!e.approfondi && q1 < 0) q1 = PARCOURS[partie].findIndex((x) => x.quizCours && !x.themes && !!x.culture === !!e.culture && de(x));
+  o.querySelector('.bt-pied').innerHTML = q1 >= 0 ? `<button type="button" class="primary-button bt-quiz">Vérifie que tu le sais : ${e.culture ? 'Quiz 2' : 'Quiz 1'} →</button>` : '';
   o.querySelector('.bt-quiz')?.addEventListener('click', () => {
     fermeBilanTexte();
     const b = document.querySelector(`[data-partie-ex="${partie}"][data-k="${q1}"]`);
@@ -13044,6 +13060,109 @@ const SUITES_APPROFONDIES = {
 };
 const cleEnonce = (q) => String((q && (q.court || q.voix)) || '').replace(/<[^>]+>/g, ' ').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 function approfondiDe(q) { const s = SUITES_APPROFONDIES[cleEnonce(q)]; return s ? `${q.explication} ${s}` : ''; }
+/* ============================================================
+   25 déc. 2026 (Stéphane) : LES QUATRE BILANS D'UNE PAGE
+   « Bilan du cours, ce qu'il faut retenir ; à côté, le même encart, bilan culturel. Quiz 1, les définitions de cours ;
+   quiz 2, les prolongements culturels. En dessous, un bilan approfondi du cours et, à côté, un bilan culturel approfondi,
+   avec le quiz 3 (approfondir le cours) et le quiz 4 (approfondir la culture). Le bilan approfondi doit être un prolongement
+   du bilan de cours : les mêmes chapitres, rallongés, sous-partie par sous-partie ; on sent que la base est la même, mais
+   qu'on saute un niveau. »
+   - BILANS_CULTURE : le bilan culturel du niveau normal, chapitre par chapitre, dans l'ordre du bilan de cours.
+   - APPROFONDIS : pour chaque chapitre du bilan de cours (et du bilan culturel), les sous-parties qui le prolongent.
+     Le chapitre approfondi s'ouvre sur le texte du bilan de base, encadré, puis viennent les sous-parties.
+   ============================================================ */
+const BILANS_CULTURE = {
+  '65-histoire': {
+    titre: 'Ce qu\'il faut retenir : la culture, en 6e et 5e',
+    intro: 'Les diaporamas et les fiches de cette page t\'ont fait rencontrer des personnages, des œuvres d\'art et des livres. Voici ce qu\'il faut en retenir, dans l\'ordre du programme. Le quiz 2 te pose des questions sur tout cela.',
+    parties: [
+      { titre: 'Les premiers humains', texte: 'Les hommes du Paléolithique ont laissé les premières œuvres d\'art de l\'humanité : des animaux peints sur les parois des <strong>grottes</strong>, comme à Lascaux, en Dordogne, ou à Chauvet, en Ardèche, et de petites sculptures en os ou en ivoire.' },
+      { titre: 'L\'Orient ancien', texte: 'Le pharaon <strong>Ramsès II</strong>, que les Égyptiens considèrent comme le fils des dieux, fait creuser les temples d\'Abou Simbel ; au XXe siècle, on les a déplacés pour qu\'ils ne soient pas engloutis par un lac de barrage. Après la bataille de Qadesh, il signe avec les Hittites un traité de paix écrit sur des tablettes d\'argile. Bien plus tard, le Français <strong>Champollion</strong> déchiffre les hiéroglyphes grâce à la pierre de Rosette, où le même texte est aussi écrit en grec.' },
+      { titre: 'Le monde grec', texte: 'Les poèmes d\'<strong>Homère</strong>, l\'Iliade et l\'Odyssée, sont les récits que tous les Grecs connaissent. À Athènes, au temps de <strong>Périclès</strong>, les citoyens votent sur la colline de la Pnyx, et le Parthénon est dédié à la déesse Athéna ; la cité entre ensuite en guerre contre Sparte. <strong>Alexandre le Grand</strong>, roi de Macédoine et élève du philosophe Aristote, conduit son armée jusqu\'à l\'Indus. Aux Jeux olympiques, le vainqueur reçoit une couronne d\'olivier ; Pierre de Coubertin a fait renaître ces Jeux en 1896. Bien plus tard, à la Renaissance, le peintre <strong>Raphaël</strong> représente les savants grecs dans une fresque, L\'École d\'Athènes : Platon y montre le ciel du doigt, et Euclide trace une figure de géométrie.' },
+      { titre: 'Celtes, Gaulois et Romains', texte: '<strong>Jules César</strong> raconte lui-même sa conquête dans un livre, la Guerre des Gaules ; il meurt assassiné par des sénateurs, à Rome, en 44 avant Jésus-Christ. Son fils adoptif, Octave, bat Marc Antoine et Cléopâtre, puis devient le premier empereur sous le nom d\'<strong>Auguste</strong>. L\'Empire romain entoure alors la Méditerranée. En Gaule romaine, le <strong>pont du Gard</strong>, un aqueduc, amenait l\'eau jusqu\'à Nîmes.' },
+      { titre: 'Chrétientés et islam', texte: 'À Constantinople, la capitale de l\'Empire byzantin, l\'empereur <strong>Justinien</strong> règne avec l\'impératrice Théodora ; on les voit tous les deux sur les mosaïques de Ravenne, en Italie. À Bagdad, le calife <strong>Haroun al-Rachid</strong>, le chef des musulmans, offre un éléphant à Charlemagne. Les savants de Bagdad transmettent les chiffres venus de l\'Inde, que nous appelons les chiffres arabes.' },
+      { titre: 'La société féodale', texte: 'Le peintre flamand <strong>Jan van Eyck</strong> réalise en 1434 le portrait des Époux Arnolfini, un riche marchand de Bruges et son épouse : le petit miroir rond, au fond, reflète toute la pièce. Au XIIe siècle, <strong>Chrétien de Troyes</strong> raconte les aventures des chevaliers, comme Yvain, le Chevalier au lion. La légende de <strong>Robin des Bois</strong>, le bandit au grand cœur de la forêt de Sherwood, est née elle aussi au Moyen Âge.' },
+      { titre: 'L\'Europe s\'ouvre au monde et se divise', texte: 'En 1492, <strong>Christophe Colomb</strong>, payé par l\'Espagne, pense atteindre les Indes ; il débarque dans les Antilles, chez les Taïnos. <strong>Léonard de Vinci</strong>, invité en France par François Ier, écrit ses carnets à l\'envers et dessine l\'Homme de Vitruve, qui montre les proportions idéales du corps humain. Dans Les Ambassadeurs, <strong>Hans Holbein</strong> peint deux Français entourés de globes et d\'instruments ; un crâne caché n\'apparaît que lorsqu\'on regarde le tableau de côté. À Mayence, <strong>Gutenberg</strong> imprime des livres avec des caractères mobiles, de petites lettres de métal séparées.' },
+    ],
+  },
+};
+
+const APPROFONDIS = {
+  '65-histoire': {
+    cours: {
+      titre: 'Approfondir le cours : l\'histoire en 6e et 5e',
+      intro: 'Ce bilan reprend, chapitre par chapitre, ce qu\'il faut retenir. Le texte encadré est celui que tu connais déjà ; ce qui suit le prolonge. Le quiz 3 te pose des questions sur tout ce qui est écrit ici.',
+      ext: {
+        '65-prehist': [
+          { titre: 'Des origines africaines', texte: 'Les plus anciens fossiles du genre humain ont été trouvés en Afrique de l\'Est ; ils ont plus de deux millions d\'années. Un premier humain, Homo erectus, quitte l\'Afrique et se répand en Asie et en Europe. Notre espèce, Homo sapiens, apparaît en Afrique il y a environ 300 000 ans. Elle gagne ensuite tous les continents : l\'Australie, en bateau, il y a plus de 50 000 ans, et l\'Amérique il y a plus de 15 000 ans, par le détroit de Béring. Pendant la période glaciaire, le niveau des mers était si bas qu\'on pouvait y passer à pied. En Europe, l\'homme de Néandertal vit à côté d\'Homo sapiens, puis disparaît il y a environ 40 000 ans.' },
+          { titre: 'La vie au Paléolithique', texte: 'Les chasseurs-cueilleurs sont nomades : ils suivent les troupeaux de rennes, de chevaux ou de mammouths, et vivent dans des abris sous roche ou des huttes. Ils taillent la pierre pour fabriquer des outils, comme le biface, et travaillent l\'os et le bois de renne. Depuis environ 400 000 ans, ils maîtrisent le feu : il sert à cuire les aliments, à se chauffer, à s\'éclairer et à éloigner les bêtes sauvages. Ils enterrent leurs morts, sculptent et peignent les parois des grottes.' },
+          { titre: 'La révolution néolithique', texte: 'Vers 10 000 avant Jésus-Christ, au Proche-Orient, dans une région en forme d\'arc qu\'on appelle le Croissant fertile, des hommes commencent à cultiver le blé et l\'orge, et à élever des moutons, des chèvres et des bœufs. Ils deviennent sédentaires et construisent des villages. Ils inventent la poterie, pour conserver les récoltes, polissent la pierre pour fabriquer des haches qui servent à abattre les arbres et à défricher la forêt, et tissent la laine. L\'agriculture gagne peu à peu l\'Europe. La population augmente, mais les inégalités et les guerres apparaissent aussi. Les hommes du Néolithique dressent des mégalithes : des menhirs, des alignements comme à Carnac, et des dolmens, de grandes tombes collectives faites de pierres dressées recouvertes d\'une dalle. À la fin du Néolithique, ils apprennent à travailler le cuivre, puis le bronze, et la roue apparaît, vers 4000 avant Jésus-Christ.' },
+        ],
+        '65-orient': [
+          { titre: 'Les premières villes et les premiers États', texte: 'En Mésopotamie, entre le Tigre et l\'Euphrate, les paysans creusent des canaux d\'irrigation qui donnent de riches récoltes. Vers 3500 avant Jésus-Christ apparaissent les premières villes, comme Uruk ou Ur. Chacune est une cité-État, avec son roi, ses scribes et son grand temple en étages, la ziggourat. Vers 1750 avant Jésus-Christ, Hammurabi, roi de Babylone, fait graver ses lois sur une grande stèle de pierre : c\'est l\'un des plus anciens recueils de lois connus. En Égypte, chaque été, la crue du Nil dépose sur les champs un limon noir et fertile. Le pays est unifié sous l\'autorité d\'un seul roi, le pharaon, maître des terres et des eaux, que les Égyptiens considèrent comme le fils des dieux.' },
+          { titre: 'L\'invention de l\'écriture', texte: 'Vers 3300 avant Jésus-Christ, en Mésopotamie, les scribes notent d\'abord des dessins pour compter les sacs de grain et les têtes de bétail. Peu à peu, ces signes deviennent des sons : c\'est l\'écriture cunéiforme, tracée avec un roseau taillé, le calame, sur des tablettes d\'argile. En Égypte, on écrit en hiéroglyphes, sur la pierre des temples et sur des feuilles de papyrus. Les scribes, qui apprennent à écrire pendant de longues années, sont peu nombreux et très respectés : ils tiennent les comptes, notent les impôts et les lois.' },
+          { titre: 'Ramsès II, un pharaon guerrier et bâtisseur', texte: 'Ramsès II règne sur l\'Égypte au XIIIe siècle avant Jésus-Christ, pendant plus de soixante ans. Vers 1274 avant Jésus-Christ, il affronte les Hittites à Qadesh, en Syrie ; quelques années plus tard, les deux peuples signent l\'un des plus anciens traités de paix connus. Ramsès fait aussi creuser dans la falaise les temples d\'Abou Simbel, gardés par quatre statues géantes à son image.' },
+          { titre: 'Les Hébreux et le dieu unique', texte: 'Les Hébreux sont un peuple du Proche-Orient. Contrairement à leurs voisins, ils croient en un dieu unique : c\'est le monothéisme. Leurs récits sont rassemblés dans la Bible hébraïque. Elle raconte l\'histoire d\'Abraham, puis celle de Moïse, qui fait sortir les Hébreux d\'Égypte et reçoit de Dieu les Tables de la Loi, avec les dix commandements. À Jérusalem, le roi Salomon fait construire un grand temple. Le judaïsme est la religion des Hébreux ; le christianisme, puis l\'islam, en ont hérité la croyance en un dieu unique.' },
+        ],
+        '65-grecs': [
+          { titre: 'Des cités indépendantes, un même monde', texte: 'La Grèce est un pays de montagnes, tourné vers la mer. Ses habitants vivent dans des cités indépendantes, comme Athènes, Sparte ou Corinthe, souvent rivales. Sparte est une cité de soldats, où les garçons sont entraînés à la guerre dès l\'âge de sept ans. Beaucoup de cités fondent des colonies tout autour de la Méditerranée : vers 600 avant Jésus-Christ, des Grecs venus de Phocée fondent Massalia, l\'actuelle Marseille. Tous les Grecs partagent pourtant la même langue et les mêmes dieux, qui vivent sur le mont Olympe, autour de Zeus. Ils se retrouvent dans de grands sanctuaires : à Delphes, ils consultent l\'oracle du dieu Apollon ; à Olympie, ils célèbrent Zeus par des Jeux, tous les quatre ans, pendant une trêve sacrée qui interrompt les guerres.' },
+          { titre: 'La démocratie athénienne', texte: 'À Athènes, la démocratie naît à la fin du VIe siècle avant Jésus-Christ, avec les réformes de Clisthène. Les citoyens se réunissent en assemblée, l\'ecclésia, sur la colline de la Pnyx : ils votent les lois et décident de la guerre et de la paix. La plupart des magistrats et des juges sont tirés au sort. Les citoyens peuvent même exiler pour dix ans un homme jugé dangereux, en écrivant son nom sur un morceau de poterie : c\'est l\'ostracisme. Seuls les stratèges, les chefs de l\'armée, sont élus ; Périclès l\'est quinze fois. Les citoyens sont les hommes nés d\'un père et d\'une mère athéniens : à peine un habitant sur dix. Au Ve siècle avant Jésus-Christ, Athènes repousse les Perses, à Marathon puis à Salamine, et devient la cité la plus puissante de Grèce, grâce à sa flotte. En 431 avant Jésus-Christ commence contre Sparte une longue guerre qu\'Athènes finit par perdre.' },
+          { titre: 'Alexandre le Grand et le monde hellénistique', texte: 'En 336 avant Jésus-Christ, Alexandre devient roi de Macédoine, au nord de la Grèce ; il a eu pour professeur le philosophe Aristote. En une dizaine d\'années, il conquiert l\'immense Empire perse, l\'Égypte, où il fonde Alexandrie, et va jusqu\'à l\'Indus. Il meurt à Babylone, en 323 avant Jésus-Christ, à trente-deux ans. Ses généraux se partagent son empire, mais la langue et la culture grecques se répandent dans tout l\'Orient. À Alexandrie, une immense bibliothèque rassemble tous les livres connus, et un phare géant guide les navires.' },
+        ],
+        '65-celtes': [
+          { titre: 'Le monde des Celtes', texte: 'Les Celtes sont des peuples qui parlent des langues proches, de l\'Europe centrale jusqu\'aux îles Britanniques. En Gaule vivent une soixantaine de peuples, comme les Arvernes, les Éduens ou les Parisii. Ils habitent des fermes, des villages et des villes fortifiées sur des hauteurs, les oppidums, comme Bibracte ou Gergovie. Ce sont d\'habiles agriculteurs et d\'excellents artisans du fer ; on leur doit le tonneau. Les druides sont à la fois des prêtres, des juges et des maîtres : ils enseignent par la parole, sans écrire. Les Gaulois écrivent très peu ; on connaît leur histoire par les auteurs grecs et romains, et par les fouilles des archéologues. Ils commercent avec les Grecs de Massalia, à qui ils achètent du vin.' },
+          { titre: 'La conquête de la Gaule', texte: 'Le sud de la Gaule, la Narbonnaise, est romain depuis 121 avant Jésus-Christ. De 58 à 50 avant Jésus-Christ, Jules César conquiert tout le reste. En 52 avant Jésus-Christ, le chef arverne Vercingétorix réunit de nombreux peuples gaulois et bat César à Gergovie. Mais il est ensuite assiégé dans l\'oppidum d\'Alésia ; affamé, il se rend. César raconte lui-même cette guerre dans un livre, la Guerre des Gaules.' },
+          { titre: 'La Gaule romaine', texte: 'La Gaule se couvre de villes à la romaine, avec un forum, des temples, des thermes, un théâtre, un amphithéâtre pour les combats de gladiateurs, et des aqueducs qui amènent l\'eau. Lugdunum, l\'actuelle Lyon, devient la capitale des Gaules. Des voies romaines, pavées et droites, relient les villes entre elles. Les Gaulois adoptent peu à peu le latin, d\'où vient le français, et les dieux romains. En 212, l\'empereur Caracalla accorde la citoyenneté romaine à tous les hommes libres de l\'Empire.' },
+          { titre: 'De la République à l\'Empire', texte: 'Selon la légende, Rome a été fondée en 753 avant Jésus-Christ. D\'abord gouvernée par des rois, elle devient une République : chaque année, les citoyens élisent deux consuls, conseillés par le Sénat. Devenu trop puissant, César est assassiné en 44 avant Jésus-Christ. Son fils adoptif, Octave, bat Marc Antoine et Cléopâtre à la bataille d\'Actium, puis reçoit du Sénat le titre d\'Auguste, en 27 avant Jésus-Christ : il est le premier empereur. Commence alors une longue période de paix, la paix romaine, qui dure deux siècles. Les chrétiens, d\'abord persécutés, voient leur religion devenir celle de l\'Empire à la fin du IVe siècle. En 476, le dernier empereur romain d\'Occident est renversé.' },
+        ],
+        '65-chretientes': [
+          { titre: 'L\'Empire byzantin', texte: 'Au IVe siècle, l\'empereur Constantin fonde Constantinople, sur l\'ancienne ville grecque de Byzance. Après la chute de Rome, en 476, l\'Empire romain d\'Orient continue : c\'est l\'Empire byzantin. On y parle grec, et l\'empereur est aussi le protecteur de l\'Église. Au VIe siècle, Justinien reconquiert l\'Italie, fait rassembler les lois romaines dans un grand recueil et reconstruire Sainte-Sophie. En 1054, les chrétiens d\'Orient, les orthodoxes, et ceux d\'Occident, les catholiques, se séparent. En 1453, les Turcs ottomans prennent Constantinople, qui devient Istanbul.' },
+          { titre: 'L\'Occident chrétien et Charlemagne', texte: 'En Occident, des royaumes se forment sur les ruines de l\'Empire romain ; celui des Francs devient le plus puissant. Charlemagne, roi des Francs à partir de 768, conquiert une grande partie de l\'Europe de l\'Ouest. Le jour de Noël de l\'an 800, à Rome, le pape le couronne empereur. Depuis son palais d\'Aix-la-Chapelle, il fait surveiller les comtes par des envoyés, les missi dominici, et encourage la création d\'écoles. En 843, par le traité de Verdun, ses petits-fils se partagent l\'empire en trois royaumes.' },
+          { titre: 'La naissance de l\'islam', texte: 'Au début du VIIe siècle, à La Mecque, en Arabie, Mahomet dit recevoir des révélations de Dieu, qui seront rassemblées dans le Coran. Mal accueilli, il part en 622 pour la ville de Médine : c\'est l\'Hégire, qui marque le début du calendrier musulman. À sa mort, ses successeurs, les califes, conquièrent en un siècle un immense empire, de l\'Espagne jusqu\'à l\'Inde. Bagdad, fondée au VIIIe siècle, devient leur capitale. Dans la Maison de la sagesse, les savants traduisent en arabe les livres grecs, et transmettent les chiffres venus de l\'Inde.' },
+          { titre: 'Croisades et rencontres', texte: 'En 1095, le pape Urbain II appelle les chrétiens à délivrer Jérusalem. Les croisés prennent la ville quatre ans plus tard et fondent des États chrétiens en Orient. En 1187, le sultan Saladin reprend Jérusalem. Mais les croisades ne sont pas seulement des guerres : les Occidentaux découvrent en Orient la soie, les épices, le sucre et les savoirs des médecins et des savants arabes.' },
+          { titre: 'L\'Empire mongol', img: ['images/empire-mongol-anime.svg', 'L\'expansion de l\'Empire mongol, de 1206 à 1279 : la carte se remplit étape par étape'],
+            texte: 'Suis la carte : elle se remplit étape par étape. En 1206, Gengis Khan unit les tribus nomades de Mongolie, autour de Karakorum. Ses cavaliers, très mobiles, conquièrent le nord de la Chine, avec Pékin, puis l\'Asie centrale et la ville de Samarcande. À sa mort, en 1227, ses fils et ses petits-fils continuent : ils soumettent la Russie, avec Kiev, et l\'Iran. En 1258, ils prennent Bagdad, la capitale du calife, et la détruisent. Enfin, Kubilaï Khan, un petit-fils de Gengis Khan, achève la conquête de la Chine en 1279 et devient empereur de Chine. C\'est le plus grand empire d\'un seul tenant de l\'histoire, de la mer de Chine jusqu\'aux portes de l\'Europe ; mais, trop vaste, il se divise bientôt en quatre royaumes.' },
+        ],
+      },
+    },
+    culture: {
+      titre: 'Approfondir la culture : l\'histoire en 6e et 5e',
+      intro: 'Ce bilan reprend, chapitre par chapitre, le bilan culturel. Le texte encadré est celui que tu connais déjà ; ce qui suit te fait rencontrer d\'autres artistes, d\'autres œuvres et d\'autres livres. Le quiz 4 te pose des questions sur tout ce qui est écrit ici.',
+      ext: {
+        '65-prehist': [
+          { titre: 'L\'art des grottes', texte: 'La grotte Chauvet, en Ardèche, a été peinte il y a environ 36 000 ans : on y voit des lions, des rhinocéros et des chevaux. Celle de Lascaux, en Dordogne, a environ 18 000 ans ; elle a été découverte en 1940 par quatre adolescents. Les artistes utilisaient des pigments, comme l\'ocre rouge ou jaune et le charbon de bois ; ils peignaient avec les doigts, des pinceaux, ou en soufflant la couleur. Ils travaillaient à la lumière de petites lampes à graisse.' },
+          { titre: 'Sculptures et traces', texte: 'La Dame de Brassempouy, une petite tête de femme sculptée dans de l\'ivoire de mammouth il y a environ 25 000 ans, est l\'un des plus anciens visages humains connus. En 1991, on a retrouvé dans un glacier des Alpes Ötzi, un homme du Néolithique mort il y a plus de 5 000 ans, conservé par la glace avec ses vêtements, sa hache en cuivre et son arc.' },
+        ],
+        '65-orient': [
+          { titre: 'Les pyramides et les tombeaux', texte: 'Les pharaons se font construire de gigantesques tombeaux. À Gizeh, près du Caire, la grande pyramide de Khéops, haute de près de cent cinquante mètres, a été bâtie il y a plus de 4 500 ans. Plus tard, les pharaons sont enterrés dans des tombes creusées dans la Vallée des Rois. En 1922, l\'archéologue anglais Howard Carter y découvre le tombeau presque intact du jeune pharaon Toutânkhamon, avec son célèbre masque d\'or.' },
+          { titre: 'Les trésors de Mésopotamie', texte: 'La stèle de Hammurabi, où sont gravées ses lois, est conservée au musée du Louvre. À Babylone, au VIe siècle avant Jésus-Christ, le roi Nabuchodonosor fait construire la porte d\'Ishtar, couverte de briques bleues émaillées, ornées de lions et de dragons ; on peut la voir aujourd\'hui reconstruite dans un musée de Berlin.' },
+        ],
+        '65-grecs': [
+          { titre: 'Homère, l\'Iliade et l\'Odyssée', texte: 'L\'Iliade raconte un épisode de la guerre de Troie, avec la colère du héros Achille. L\'Odyssée raconte le long retour d\'Ulysse, qui a imaginé la ruse du cheval de bois pour prendre Troie : pendant dix ans, il affronte le cyclope, les sirènes et la magicienne Circé avant de retrouver son épouse Pénélope, à Ithaque.' },
+          { titre: 'Le théâtre et la sculpture', texte: 'Les Grecs inventent le théâtre. Dans de grands théâtres en plein air, comme celui d\'Épidaure, des acteurs masqués jouent des tragédies, comme celles de Sophocle, et des comédies. Les sculpteurs grecs cherchent la beauté parfaite du corps humain. Phidias dirige la décoration du Parthénon. La Vénus de Milo et la Victoire de Samothrace, deux statues grecques célèbres, sont aujourd\'hui au musée du Louvre.' },
+        ],
+        '65-celtes': [
+          { titre: 'Les monuments romains', texte: 'À Rome, le Colisée, un immense amphithéâtre, peut accueillir cinquante mille spectateurs venus voir les combats de gladiateurs. En Gaule, la Maison carrée de Nîmes est un temple romain presque intact, et les arènes de Nîmes et d\'Arles accueillent encore des spectacles.' },
+          { titre: 'Pompéi et Virgile', texte: 'En 79, l\'éruption du Vésuve ensevelit la ville romaine de Pompéi, près de Naples, sous les cendres. Les fouilles ont fait réapparaître ses rues, ses maisons, ses peintures et même les formes des habitants. Au temps d\'Auguste, le poète Virgile écrit l\'Énéide : il y raconte comment le Troyen Énée, fuyant Troie en flammes, est venu fonder en Italie le peuple dont descendent les Romains.' },
+        ],
+        '65-chretientes': [
+          { titre: 'Mosaïques et mosquées', texte: 'Les Byzantins décorent leurs églises de mosaïques à fond d\'or et peignent des icônes, des images saintes sur bois devant lesquelles on prie. Dans le monde musulman, on ne représente pas Dieu ; les mosquées sont décorées de calligraphies et de motifs géométriques. La grande mosquée de Cordoue, en Espagne, avec sa forêt de colonnes et d\'arcs rouges et blancs, est l\'une des plus belles.' },
+          { titre: 'Les Mille et Une Nuits', texte: 'Le calife Haroun al-Rachid est l\'un des héros des Mille et Une Nuits, un grand recueil de contes. Pour ne pas être tuée par le roi, son épouse Shéhérazade lui raconte chaque nuit une histoire, qu\'elle s\'arrête toujours au moment le plus passionnant : Aladin, Ali Baba et les quarante voleurs, ou les voyages de Sinbad le marin.' },
+        ],
+        '65-feodal': [
+          { titre: 'Chansons et romans de chevalerie', texte: 'La Chanson de Roland, écrite vers la fin du XIe siècle, raconte la mort héroïque de Roland, neveu de Charlemagne, à Roncevaux, dans les Pyrénées. Au XIIe siècle, Chrétien de Troyes écrit en français des romans sur les chevaliers du roi Arthur, comme Lancelot, Perceval ou Yvain, le Chevalier au lion.' },
+          { titre: 'Tapisseries, enluminures et vitraux', texte: 'La tapisserie de Bayeux, une broderie longue de soixante-dix mètres, raconte comme une bande dessinée la conquête de l\'Angleterre par Guillaume le Conquérant, en 1066. Les moines ornent les manuscrits de peintures, les enluminures ; au XVe siècle, les frères de Limbourg peignent pour le duc de Berry les Très Riches Heures, où l\'on voit les travaux des paysans, mois par mois. À Paris, Saint Louis fait construire la Sainte-Chapelle, dont les murs sont presque entièrement faits de vitraux. Avec les styles roman et gothique, l\'Église couvre l\'Europe de cathédrales.' },
+          { titre: 'Jan van Eyck', texte: 'Le Flamand Jan van Eyck perfectionne la peinture à l\'huile, qui permet des couleurs éclatantes et des détails minuscules. Dans Les Époux Arnolfini, on distingue chaque poil de la fourrure et chaque reflet du lustre ; au-dessus du miroir, il a écrit en latin : « Jan van Eyck fut ici ».' },
+        ],
+        '65-europe16': [
+          { titre: 'Les géants de la Renaissance italienne', texte: 'Au début du XVIe siècle, à Rome, Michel-Ange peint le plafond de la chapelle Sixtine, avec la Création d\'Adam ; sculpteur, il a aussi réalisé le David de Florence. Raphaël décore les appartements du pape, avec L\'École d\'Athènes. Léonard de Vinci réalise La Joconde ; François Ier l\'achète, et elle est aujourd\'hui au Louvre.' },
+          { titre: 'La Renaissance dans le reste de l\'Europe', texte: 'Vers 1500, l\'Allemand Albrecht Dürer, de Nuremberg, voyage en Italie, puis rapporte les idées de la Renaissance dans son pays ; ses gravures et son célèbre lièvre le rendent fameux. En France, François Ier fait construire le château de Chambord, avec son escalier à double révolution. François Rabelais raconte les aventures des géants Gargantua et Pantagruel, et Michel de Montaigne publie ses Essais en 1580. Au XVIIe siècle, en Hollande, Vermeer peint des scènes calmes de la vie quotidienne, comme La Jeune Fille à la perle.' },
+        ],
+      },
+    },
+  },
+};
+
 /* un film placé après la carte du monde antique (Auguste) appartient au thème de Rome et de la Gaule */
 const THEMES_FILM = { '65-antique': '65-celtes' };
 
@@ -13051,6 +13170,16 @@ const THEMES_FILM = { '65-antique': '65-celtes' };
 const QUIZ_THEMES_PLUS = {
   '65-prehist': {
     cours: [
+      { q: "Il y a environ 40 000 ans, en Europe, quelle espèce humaine disparaît, après avoir longtemps vécu à côté d'Homo sapiens ?", r: "l'homme de Néandertal", f: ['Homo erectus', 'Homo sapiens'],
+        e: "C'est <strong>l'homme de Néandertal</strong>. Il vivait en Europe et au Proche-Orient bien avant l'arrivée d'Homo sapiens. Les savants ont découvert que nous portons encore un peu de ses gènes." },
+      { q: "Au Paléolithique, à quoi sert le feu, que les hommes maîtrisent depuis environ 400 000 ans ?", r: 'à cuire les aliments, se chauffer, s\'éclairer et éloigner les bêtes', f: ['à fondre le bronze pour fabriquer des armes et des bijoux', 'à cuire les poteries qui servent à conserver les récoltes'],
+        e: "<strong>Le feu sert à cuire les aliments, à se chauffer, à s'éclairer et à éloigner les bêtes sauvages.</strong> Le bronze et la poterie n'apparaissent que bien plus tard, à la fin du Néolithique et au Néolithique." },
+      { q: "Vers 10 000 avant Jésus-Christ, au Proche-Orient, comment s'appelle la région en forme d'arc où apparaissent les premiers agriculteurs ?", r: 'le Croissant fertile', f: ['la vallée du Gange', 'la plaine du Pô'],
+        e: "C'est <strong>le Croissant fertile</strong>, qui va de la vallée du Nil à la Mésopotamie, en passant par le Levant. On y cultive le blé et l'orge, et on y élève des moutons, des chèvres et des bœufs." },
+      { q: "Au Néolithique, pourquoi est-ce que les hommes fabriquent des haches en pierre polie ?", r: 'pour abattre les arbres et défricher la forêt', f: ['pour chasser les mammouths dans les steppes glacées', 'pour graver des animaux sur les parois des grottes'],
+        e: "<strong>Les haches en pierre polie servent à abattre les arbres et à défricher la forêt</strong>, pour y semer des champs. Le polissage les rend plus solides et plus tranchantes que la pierre taillée." },
+      { q: "Au Néolithique, comment s'appelle une grande tombe collective faite de pierres dressées recouvertes d'une dalle ?", r: 'un dolmen', f: ['un menhir', 'un oppidum'],
+        e: "C'est <strong>un dolmen</strong>. Le menhir, lui, est une seule grande pierre dressée. Dolmens et menhirs sont des mégalithes, mot qui veut dire « grandes pierres »." },
       { q: "Il y a environ 300 000 ans, en Afrique, quelle espèce humaine apparaît, celle à laquelle nous appartenons ?", r: 'Homo sapiens', f: ['Homo erectus', "l'homme de Néandertal"],
         e: "C'est <strong>Homo sapiens</strong>, notre espèce. Partie d'Afrique, elle se répand peu à peu sur tous les continents. Pendant longtemps, elle vit en même temps que d'autres espèces humaines, comme l'homme de Néandertal en Europe." },
       { q: "Au Paléolithique, comment s'appellent les hommes qui vivent de la chasse, de la pêche et de la cueillette ?", r: 'des chasseurs-cueilleurs', f: ['des agriculteurs', 'des éleveurs'],
@@ -13063,6 +13192,8 @@ const QUIZ_THEMES_PLUS = {
         e: "Ils sont passés <strong>par le détroit de Béring</strong>, entre l'Asie et l'Amérique. Pendant la dernière glaciation, le niveau de la mer était plus bas : une bande de terre reliait la Sibérie à l'Alaska, et les hommes l'ont traversée à pied." },
     ],
     culture: [
+      { q: "Au Paléolithique, avec quoi est-ce que les artistes des grottes fabriquaient leurs couleurs ?", r: "avec de l'ocre et du charbon de bois", f: ["avec des fleurs écrasées dans de l'huile d'olive", 'avec de la peinture achetée aux marchands du Proche-Orient'],
+        e: "<strong>Ils utilisaient de l'ocre, une terre rouge ou jaune, et du charbon de bois.</strong> Ils peignaient avec les doigts, des pinceaux, ou en soufflant la couleur, à la lumière de petites lampes à graisse." },
       { q: "Il y a environ 36 000 ans, dans quelle grotte de l'Ardèche ont été peints des lions, des rhinocéros et des chevaux ?", r: 'la grotte Chauvet', f: ['la grotte de Lascaux', 'la grotte de Niaux'],
         e: "C'est <strong>la grotte Chauvet</strong>, découverte en 1994. Ses peintures sont parmi les plus anciennes du monde. Les artistes ont utilisé les bosses de la paroi pour donner du relief et du mouvement aux animaux." },
       { q: "Il y a environ 18 000 ans, dans quelle grotte de Dordogne ont été peints des taureaux et des chevaux, découverts par quatre adolescents ?", r: 'la grotte de Lascaux', f: ['la grotte Chauvet', "la grotte d'Altamira"],
@@ -13071,6 +13202,92 @@ const QUIZ_THEMES_PLUS = {
         e: "C'est <strong>la Dame de Brassempouy</strong>, trouvée dans les Landes. Elle mesure à peine trois centimètres. On y voit un visage avec une coiffure en quadrillage, mais sans bouche." },
       { q: "Il y a plus de 5 000 ans, qui est Ötzi, retrouvé dans un glacier des Alpes ?", r: 'un homme du Néolithique conservé dans la glace', f: ['un chevalier du Moyen Âge', 'un soldat romain'],
         e: "C'est <strong>un homme du Néolithique conservé dans la glace</strong>, avec ses vêtements, son arc et sa hache en cuivre. Grâce à lui, on sait ce qu'il mangeait, comment il s'habillait, et même qu'il a été tué d'une flèche." },
+    ],
+  },
+  '65-orient': {
+    cours: [
+      { q: "Vers 1750 avant Jésus-Christ, quel roi de Babylone fait graver ses lois sur une grande stèle de pierre ?", r: 'Hammurabi', f: ['Ramsès II', 'Nabuchodonosor'],
+        e: "C'est <strong>Hammurabi</strong>. Son code est l'un des plus anciens recueils de lois connus : il fixe les peines pour les vols, les dettes ou les blessures. La stèle est aujourd'hui au musée du Louvre." },
+      { q: "Dans l'Antiquité, en Mésopotamie, comment s'appelle le grand temple en étages qui domine chaque cité ?", r: 'la ziggourat', f: ['la pyramide', 'le Parthénon'],
+        e: "C'est <strong>la ziggourat</strong>, une tour en étages faite de briques. Au sommet se trouvait un sanctuaire dédié au dieu de la cité." },
+      { q: "Dans l'Égypte ancienne, pourquoi est-ce que la crue du Nil est une chance pour les paysans ?", r: 'parce qu\'elle dépose sur les champs un limon noir et fertile', f: ['parce qu\'elle chasse les crocodiles loin des villages', 'parce qu\'elle remplit les pyramides d\'eau fraîche'],
+        e: "<strong>La crue dépose sur les champs un limon noir et fertile.</strong> Chaque été, le fleuve déborde ; quand l'eau se retire, les paysans sèment dans cette terre riche. Sans le Nil, l'Égypte ne serait qu'un désert." },
+      { q: "Dans l'Antiquité, au Proche-Orient, selon la Bible, quel chef des Hébreux reçoit de Dieu les Tables de la Loi ?", r: 'Moïse', f: ['Abraham', 'Salomon'],
+        e: "C'est <strong>Moïse</strong>, qui a fait sortir les Hébreux d'Égypte. Sur les Tables de la Loi sont écrits les dix commandements. Le roi Salomon, lui, fait construire plus tard le Temple de Jérusalem." },
+    ],
+    culture: [
+      { q: "En 1922, dans la Vallée des Rois, en Égypte, quel tombeau presque intact est-ce que l'archéologue Howard Carter découvre ?", r: 'celui de Toutânkhamon', f: ['celui de Ramsès II', 'celui de Khéops'],
+        e: "C'est <strong>celui de Toutânkhamon</strong>, un pharaon mort très jeune. Son tombeau était rempli de trésors, dont un célèbre masque d'or, aujourd'hui au musée du Caire." },
+      { q: "Il y a plus de 4 500 ans, à Gizeh, près du Caire, pour quel pharaon est construite la plus grande des pyramides ?", r: 'Khéops', f: ['Toutânkhamon', 'Ramsès II'],
+        e: "C'est <strong>Khéops</strong>. Sa pyramide, haute de près de cent cinquante mètres, est le tombeau du pharaon. C'est la seule des sept merveilles du monde antique encore debout." },
+      { q: "Au VIe siècle avant Jésus-Christ, à Babylone, quelle porte couverte de briques bleues fait construire le roi Nabuchodonosor ?", r: "la porte d'Ishtar", f: ['la porte des Lions de Mycènes', 'la porte de Brandebourg'],
+        e: "C'est <strong>la porte d'Ishtar</strong>, du nom d'une déesse. Ses briques bleues émaillées sont ornées de lions et de dragons. On peut la voir aujourd'hui reconstruite dans un musée de Berlin." },
+    ],
+  },
+  '65-grecs': {
+    cours: [
+      { q: "Au Ve siècle avant Jésus-Christ, à Athènes, comment s'appelle l'assemblée des citoyens qui vote les lois ?", r: "l'ecclésia", f: ['le Sénat', "l'agora"],
+        e: "C'est <strong>l'ecclésia</strong>. Elle se réunit sur la colline de la Pnyx ; les citoyens y votent les lois et décident de la guerre et de la paix. L'agora, elle, est la place du marché." },
+      { q: "Dans l'Athènes du Ve siècle avant Jésus-Christ, comment s'appelle le vote qui exile pour dix ans un homme jugé dangereux ?", r: "l'ostracisme", f: ['le tirage au sort', "l'hommage"],
+        e: "C'est <strong>l'ostracisme</strong>. Les citoyens écrivaient le nom de l'homme sur un morceau de poterie, un ostrakon. Le tirage au sort, lui, servait à désigner la plupart des magistrats et des juges." },
+      { q: "En 490 avant Jésus-Christ, à Marathon, quel ennemi est-ce que les Athéniens repoussent ?", r: 'les Perses', f: ['les Spartiates', 'les Romains'],
+        e: "Ce sont <strong>les Perses</strong>. Selon la légende, un messager court jusqu'à Athènes pour annoncer la victoire, puis meurt d'épuisement : la course du marathon vient de là. Dix ans plus tard, les Grecs battent encore les Perses, sur mer, à Salamine." },
+      { q: "Dans la Grèce antique, dans quel sanctuaire est-ce que les Grecs consultent l'oracle du dieu Apollon ?", r: 'à Delphes', f: ['à Olympie', 'à Sparte'],
+        e: "C'est <strong>à Delphes</strong>. Une prêtresse, la Pythie, y transmet les réponses du dieu à ceux qui viennent l'interroger. Olympie, elle, est le sanctuaire de Zeus, où ont lieu les Jeux." },
+    ],
+    culture: [
+      { q: "Dans l'Odyssée d'Homère, quel héros grec met dix ans à rentrer chez lui, à Ithaque, après la guerre de Troie ?", r: 'Ulysse', f: ['Achille', 'Hector'],
+        e: "C'est <strong>Ulysse</strong>, qui avait imaginé la ruse du cheval de bois pour prendre Troie. Sur la route du retour, il affronte le cyclope, les sirènes et la magicienne Circé, avant de retrouver son épouse Pénélope." },
+      { q: "Dans la Grèce antique, que portent les acteurs dans les grands théâtres en plein air, comme celui d'Épidaure ?", r: 'des masques', f: ['des perruques poudrées', 'des armures de bronze'],
+        e: "Ils portent <strong>des masques</strong>, qui montrent de loin le personnage et ses sentiments. Les Grecs ont inventé le théâtre : la tragédie, comme celles de Sophocle, et la comédie." },
+      { q: "Au IIe siècle avant Jésus-Christ, quelle statue grecque de déesse, aux bras disparus, est aujourd'hui au musée du Louvre ?", r: 'la Vénus de Milo', f: ['la Joconde', 'la Dame de Brassempouy'],
+        e: "C'est <strong>la Vénus de Milo</strong>, découverte en 1820 sur l'île grecque de Milo. Avec la Victoire de Samothrace, c'est l'une des statues grecques les plus célèbres du Louvre." },
+    ],
+  },
+  '65-celtes': {
+    cours: [
+      { q: "Dans l'Antiquité, en Gaule, qui sont les druides ?", r: 'des prêtres, qui sont aussi des juges et des maîtres', f: ['des chefs de guerre élus par les guerriers', 'des marchands venus de Massalia'],
+        e: "<strong>Les druides sont des prêtres, qui sont aussi des juges et des maîtres.</strong> Ils enseignent par la parole, sans rien écrire : c'est pourquoi nous connaissons surtout les Gaulois par les auteurs grecs et romains et par l'archéologie." },
+      { q: "En 52 avant Jésus-Christ, près de quel oppidum est-ce que Vercingétorix bat d'abord Jules César ?", r: 'Gergovie', f: ['Alésia', 'Bibracte'],
+        e: "C'est <strong>Gergovie</strong>, près de l'actuelle Clermont-Ferrand. Mais quelques mois plus tard, Vercingétorix est assiégé dans l'oppidum d'Alésia ; affamé, il se rend à César." },
+      { q: "Dans la Gaule romaine, quelle ville devient la capitale des Gaules ?", r: 'Lugdunum, l\'actuelle Lyon', f: ['Lutèce, l\'actuelle Paris', 'Massalia, l\'actuelle Marseille'],
+        e: "C'est <strong>Lugdunum, l'actuelle Lyon</strong>. De là partent les grandes voies romaines qui traversent la Gaule. On y voit encore un théâtre romain sur la colline de Fourvière." },
+      { q: "En 212, quel empereur romain accorde la citoyenneté romaine à tous les hommes libres de l'Empire ?", r: 'Caracalla', f: ['Auguste', 'Jules César'],
+        e: "C'est <strong>Caracalla</strong>. Désormais, un Gaulois, un Égyptien ou un Syrien libre est citoyen romain, comme un habitant de Rome." },
+      { q: "Sous la République romaine, comment s'appellent les deux magistrats élus chaque année pour gouverner Rome ?", r: 'les consuls', f: ['les empereurs', 'les druides'],
+        e: "Ce sont <strong>les consuls</strong>. Ils sont élus pour un an seulement, et conseillés par le Sénat, une assemblée d'anciens magistrats. La République dure près de cinq siècles, jusqu'à Auguste." },
+    ],
+    culture: [
+      { q: "En 79, près de Naples, quelle ville romaine est ensevelie sous les cendres du Vésuve ?", r: 'Pompéi', f: ['Ostie', 'Ravenne'],
+        e: "C'est <strong>Pompéi</strong>. Les fouilles ont fait réapparaître ses rues, ses maisons, ses boutiques et ses peintures murales : on y voit comment vivaient les Romains." },
+      { q: "Au Ier siècle, à Rome, quel immense amphithéâtre accueille les combats de gladiateurs ?", r: 'le Colisée', f: ['le Panthéon', 'le Parthénon'],
+        e: "C'est <strong>le Colisée</strong>, qui pouvait accueillir cinquante mille spectateurs. En Gaule, les arènes de Nîmes et d'Arles sont construites sur le même modèle." },
+      { q: "Au temps d'Auguste, quel poète romain écrit l'Énéide, l'histoire du Troyen Énée venu fonder le peuple romain ?", r: 'Virgile', f: ['Homère', 'Jules César'],
+        e: "C'est <strong>Virgile</strong>. Dans l'Énéide, Énée fuit Troie en flammes et arrive en Italie après un long voyage : les Romains se disaient ses descendants." },
+    ],
+  },
+  '65-chretientes': {
+    cours: [
+      { q: "Au IVe siècle, quel empereur romain fonde Constantinople, sur l'ancienne ville grecque de Byzance ?", r: 'Constantin', f: ['Justinien', 'Auguste'],
+        e: "C'est <strong>Constantin</strong>, le premier empereur chrétien. Après la chute de Rome, Constantinople devient la capitale de l'Empire romain d'Orient, l'Empire byzantin." },
+      { q: "En 1054, comment s'appellent les chrétiens d'Orient qui se séparent de ceux d'Occident, les catholiques ?", r: 'les orthodoxes', f: ['les protestants', 'les musulmans'],
+        e: "Ce sont <strong>les orthodoxes</strong>. Ils refusent l'autorité du pape de Rome et suivent le patriarche de Constantinople. Les protestants, eux, se séparent de l'Église catholique bien plus tard, au XVIe siècle." },
+      { q: "Au temps de Charlemagne, comment s'appellent les envoyés qui surveillent les comtes dans tout l'empire ?", r: 'les missi dominici', f: ['les vassaux', 'les califes'],
+        e: "Ce sont <strong>les missi dominici</strong>, mots latins qui veulent dire « les envoyés du maître ». Ils voyagent deux par deux, un comte et un évêque, pour vérifier que les ordres de l'empereur sont appliqués." },
+      { q: "En 843, par quel traité est-ce que les petits-fils de Charlemagne se partagent son empire en trois royaumes ?", r: 'le traité de Verdun', f: ['le traité de Versailles', 'le traité de Qadesh'],
+        e: "C'est <strong>le traité de Verdun</strong>. La partie ouest deviendra la France, la partie est l'Allemagne." },
+      { q: "Au XIIIe siècle, quel petit-fils de Gengis Khan achève la conquête de la Chine et devient empereur de Chine ?", r: 'Kubilaï Khan', f: ['Tamerlan', 'Haroun al-Rachid'],
+        e: "C'est <strong>Kubilaï Khan</strong>, en 1279. Parti de Mongolie en 1206 avec Gengis Khan, l'empire s'étend alors de la mer de Chine jusqu'à la Russie, en passant par Bagdad, prise en 1258. Trop vaste, il se divise bientôt en quatre royaumes." },
+      { q: "En 1187, quel sultan reprend Jérusalem aux croisés ?", r: 'Saladin', f: ['Haroun al-Rachid', 'Soliman le Magnifique'],
+        e: "C'est <strong>Saladin</strong>. Il a laissé partir une grande partie des habitants chrétiens contre rançon. Les croisés ne reprendront jamais durablement la ville." },
+    ],
+    culture: [
+      { q: "Dans l'Empire byzantin, comment s'appellent les images saintes peintes sur bois, devant lesquelles on prie ?", r: 'des icônes', f: ['des enluminures', 'des fresques'],
+        e: "Ce sont <strong>des icônes</strong>. Les églises byzantines sont aussi décorées de mosaïques à fond d'or. Les chrétiens orthodoxes prient encore aujourd'hui devant des icônes." },
+      { q: "Au Moyen Âge, en Espagne, quelle grande mosquée est célèbre pour sa forêt de colonnes et d'arcs rouges et blancs ?", r: 'la grande mosquée de Cordoue', f: ['Sainte-Sophie de Constantinople', 'la mosquée de Bagdad'],
+        e: "C'est <strong>la grande mosquée de Cordoue</strong>. Comme les autres mosquées, elle ne représente ni Dieu ni le Prophète : elle est décorée de calligraphies et de motifs géométriques." },
+      { q: "Dans les Mille et Une Nuits, quelle jeune femme raconte chaque nuit une histoire au roi pour ne pas être tuée ?", r: 'Shéhérazade', f: ['Théodora', 'Cléopâtre'],
+        e: "C'est <strong>Shéhérazade</strong>. Elle s'arrête toujours au moment le plus passionnant, pour que le roi veuille connaître la suite. Parmi ses contes : Aladin, Ali Baba ou Sinbad le marin ; le calife Haroun al-Rachid y apparaît souvent." },
     ],
   },
   '65-feodal': {
@@ -13119,6 +13336,14 @@ const QUIZ_THEMES_PLUS = {
         e: "C'est <strong>Jeanne d'Arc</strong>. Elle conduit ensuite le roi Charles VII à Reims pour son sacre. Capturée par les Anglais, elle est jugée et brûlée à Rouen, deux ans plus tard." },
     ],
     culture: [
+      { q: "Vers la fin du XIe siècle, quelle chanson de geste raconte la mort héroïque du neveu de Charlemagne à Roncevaux ?", r: 'la Chanson de Roland', f: ['Yvain ou le Chevalier au lion', "l'Énéide"],
+        e: "C'est <strong>la Chanson de Roland</strong>. Attaqué dans les Pyrénées, Roland refuse longtemps de sonner du cor pour appeler Charlemagne à l'aide. C'est l'un des plus anciens textes de la littérature française." },
+      { q: "Au XIe siècle, quelle longue broderie raconte la conquête de l'Angleterre par Guillaume le Conquérant ?", r: 'la tapisserie de Bayeux', f: ['les Très Riches Heures du duc de Berry', 'la Dame à la licorne'],
+        e: "C'est <strong>la tapisserie de Bayeux</strong>, longue de soixante-dix mètres. Elle raconte, comme une bande dessinée, la bataille d'Hastings, en 1066. On la voit à Bayeux, en Normandie." },
+      { q: "Au XVe siècle, quel livre peint par les frères de Limbourg montre, mois par mois, les travaux des paysans et des seigneurs ?", r: 'les Très Riches Heures du duc de Berry', f: ['la tapisserie de Bayeux', 'la Chanson de Roland'],
+        e: "Ce sont <strong>les Très Riches Heures du duc de Berry</strong>, un livre de prières décoré d'enluminures. Chaque mois a sa peinture : les labours, les moissons, les vendanges, les fêtes au château." },
+      { q: "Au XIIIe siècle, à Paris, quelle chapelle aux murs presque entièrement faits de vitraux est construite par Saint Louis ?", r: 'la Sainte-Chapelle', f: ['la chapelle Sixtine', 'la basilique de Saint-Denis'],
+        e: "C'est <strong>la Sainte-Chapelle</strong>, construite pour abriter la couronne d'épines du Christ, que le roi avait achetée. Ses vitraux racontent plus d'un millier de scènes de la Bible." },
       { q: "Aux XIe et XIIe siècles, quel style d'église a des murs épais, des fenêtres étroites et des voûtes en berceau ?", r: 'le style roman', f: ['le style gothique', 'le style baroque'],
         e: "C'est <strong>le style roman</strong>. Les murs doivent être épais pour porter le poids des voûtes de pierre : les fenêtres restent donc petites, et l'église est sombre. Le style gothique, au siècle suivant, permettra d'ouvrir de grands vitraux." },
       { q: "Au XIIe siècle, en France, quel écrivain raconte les aventures du chevalier Yvain et de son lion ?", r: 'Chrétien de Troyes', f: ['Jean de La Fontaine', 'François Rabelais'],
@@ -13214,10 +13439,10 @@ const estCulture = (x) => { const t = `${String((x && x.q) || '').replace(/<[^>]
       const tous = [...QUIZ[cleCours].filter((x) => themeDe(x) === th.jeu), ...(plus.cours || [])];
       const cours = tous.filter((x) => !estCulture(x));
       const culture = [...tous.filter(estCulture), ...films.filter((f) => f.sorte !== 'lecture').flatMap((s) => s.questions.filter(pasCours).map((x) => diapoAvecNom(s, x))), ...(plus.culture || [])];
-      if (cours.length >= 4) { const k = `th4-${th.jeu}`; QUIZ[k] = cours; NOTION_QUIZ[k] = `Approfondir : ${titre}`; sous4.push({ titre, quiz: k, n: Math.min(12, cours.length), nb: cours.length, bilan: BILANS_THEMES[th.jeu] ? th.jeu : '' }); }
-      if (culture.length >= 4) { const k = `th5-${th.jeu}`; QUIZ[k] = culture; NOTION_QUIZ[k] = `Culture : ${titre}`; sous5.push({ titre, quiz: k, n: Math.min(12, culture.length), nb: culture.length, bilan: BILANS_THEMES[th.jeu] ? th.jeu : '' }); }
+      if (cours.length >= 4) { const k = `th4-${th.jeu}`; QUIZ[k] = cours; NOTION_QUIZ[k] = `Approfondir : ${titre}`; sous4.push({ titre, quiz: k, n: Math.min(12, cours.length), nb: cours.length, bilan: th.jeu }); }
+      if (culture.length >= 4) { const k = `th5-${th.jeu}`; QUIZ[k] = culture; NOTION_QUIZ[k] = `Culture : ${titre}`; sous5.push({ titre, quiz: k, n: Math.min(12, culture.length), nb: culture.length, bilan: th.jeu, bilanCulture: true }); }
     });
-    const consigne = (genre) => `<strong>Approfondir un thème</strong> : des questions ${genre} sur ce seul thème du programme, dont certaines plus précises que dans les quiz 2 et 3. Si tu te trompes, tu as droit à un deuxième essai.`;
+    const consigne = (genre) => `<strong>Approfondir un thème</strong> : des questions ${genre} sur ce seul thème du programme, dont certaines plus précises que dans les quiz 1 et 2. Si tu te trompes, tu as droit à un deuxième essai.`;
     if (sous4.length) L.push({ jeu: `${cls}-th4-${partie}`, quizCours: true, themes: true, classes: [cls], titre: 'Approfondir un thème : les questions de cours', sous: sous4, consigne: consigne('de cours') });
     if (sous5.length) L.push({ jeu: `${cls}-th5-${partie}`, quizCours: true, themes: true, culture: true, classes: [cls], titre: 'Approfondir un thème : personnages, œuvres d\'art…', sous: sous5, consigne: consigne('de culture') });
   });
@@ -13243,14 +13468,16 @@ const estCulture = (x) => { const t = `${String((x && x.q) || '').replace(/<[^>]
   document.head.appendChild(st);
 })();
 if (typeof dessinePortail === 'function') try { dessinePortail(); } catch (e) {}
-/* ouvre le bilan détaillé d'un thème dans la même fenêtre que les bilans de la partie cours */
-function ouvreBilanTheme(id, nom, lance) {
-  const B = BILANS_THEMES[id]; if (!B || typeof ouvreBilanTexte !== 'function') { lance(); return; }
-  BILANS[`bt-${id}`] = B;
-  ouvreBilanTexte({ jeu: `bt-${id}`, bilanTexte: `bt-${id}`, classes: [] }, 'histoire');
+/* ouvre le chapitre approfondi d'un thème (cours ou culture), puis lance le quiz */
+function ouvreBilanTheme(id, nom, lance, culture) {
+  const page = Object.keys(CHAPITRES_APPROFONDIS).find((k) => CHAPITRES_APPROFONDIS[k][culture ? 'culture' : 'cours'][id]);
+  const ch = page && CHAPITRES_APPROFONDIS[page][culture ? 'culture' : 'cours'][id];
+  if (!ch || typeof ouvreBilanTexte !== 'function') { lance(); return; }
+  BILANS[`bt-${id}`] = { titre: ch.titre, intro: culture ? 'Ce que tu sais déjà, puis ce qui le prolonge.' : 'Ce que tu sais déjà, puis ce qui le prolonge. Lis ce chapitre avant de jouer : toutes les questions qui suivent en viennent.', parties: [ch] };
+  ouvreBilanTexte({ jeu: `bt-${id}`, bilanTexte: `bt-${id}`, classes: [], approfondi: true }, 'histoire');
   const pied = document.querySelector('#bilan-texte .bt-pied');
   if (pied) {
-    pied.innerHTML = `<button type="button" class="primary-button bt-quiz">J'ai lu le bilan : ${nom} →</button>`;
+    pied.innerHTML = `<button type="button" class="primary-button bt-quiz">J'ai lu : ${nom} →</button>`;
     pied.querySelector('.bt-quiz').addEventListener('click', () => { fermeBilanTexte(); lance(); });
   }
 }
@@ -13274,6 +13501,66 @@ function boutonApprofondir(q, span) {
     try { if (typeof speak === 'function') speak(typeof voixMaths === 'function' ? voixMaths(suite) : suite, 'femme', 'phrase', true); } catch (x) {}
   });
 }
+
+/* ============================================================
+   25 déc. 2026 : LA NOUVELLE FIN DE PAGE (voir le commentaire de BILANS_CULTURE)
+   Faire le bilan : Bilan du cours | Bilan culturel, puis Quiz 1 (cours) | Quiz 2 (culture).
+   Approfondir : Bilan approfondi du cours | Bilan culturel approfondi, puis Quiz 3 | Quiz 4.
+   L'ancien quiz 1 (« le sens global ») rejoint le quiz de cours (choix de Stéphane) : ses questions de réflexion
+   (« pourquoi… », « comment… ») s'y mêlent aux définitions. Celles qui portent sur le programme lui-même sont retirées.
+   ============================================================ */
+const CHAPITRES_APPROFONDIS = {};
+(function () {
+  if (typeof CLASSES === 'undefined') return;
+  const base = (B, i) => (B && B.parties[i]) || null;
+  PARTIES.forEach((partie) => {
+    CLASSES.forEach((C) => {
+      const cls = C.id, cle = `${cls}-${partie}`, L = PARCOURS[partie]; if (!L) return;
+      const aTexte = L.some((e) => e.bilanTexte && e.classes.includes(cls));
+      if (!aTexte) return;
+      /* 1. l'ancien quiz 1 rejoint le quiz de cours */
+      const cours = L.find((e) => e.quizCours && !e.culture && !e.themes && e.classes.includes(cls));
+      const anciens = L.filter((e) => e.bilan && e.classes.includes(cls));
+      if (cours && QUIZ[cours.quiz]) anciens.forEach((e) => {
+        (QUIZ[e.quiz] || []).filter((x) => !/\b(6e|5e|4e|3e|CE1|CE2|CM1|CM2|CM)\b|\ble bilan\b/.test(String(x.q))).forEach((x) => QUIZ[cours.quiz].push(x));
+        L.splice(L.indexOf(e), 1);
+      });
+      if (cours) cours.n = Math.max(cours.n || 0, 15);
+      /* 2. le bilan culturel */
+      if (BILANS_CULTURE[cle]) {
+        BILANS[`c-${cle}`] = BILANS_CULTURE[cle];
+        L.push({ jeu: `${cls}-bilan-culture-${partie}`, bilanTexte: `c-${cle}`, culture: true, titre: 'Ce qu\'il faut retenir : la culture', classes: [cls] });
+      }
+      /* 3. les bilans approfondis : chaque chapitre du bilan de base, encadré, puis ses sous-parties */
+      const A = APPROFONDIS[cle]; if (!A) return;
+      const themes = (THEMES_MOTS[`${cls}-${partie}`] || []).map(([id]) => id);
+      CHAPITRES_APPROFONDIS[cle] = { cours: {}, culture: {} };
+      const fait = (sorte, Bbase) => {
+        const ext = A[sorte] && A[sorte].ext; if (!ext) return null;
+        const parties = [];
+        themes.forEach((id, i) => {
+          let S = ext[id];
+          if (!S && sorte === 'cours' && BILANS_THEMES[id]) S = BILANS_THEMES[id].parties;
+          const b = base(Bbase, i); if (!S || !b) return;
+          const ch = {
+            titre: b.titre,
+            texte: `${b.texte} ${S.map((x) => `${x.titre}. ${x.texte}`).join(' ')}`,
+            html: `<div class="bt-base"><span class="bt-base-tag">Ce que tu sais déjà</span>${b.texte}</div>${S.map((x) => `<h4>${x.titre}</h4>${x.img ? `<figure class="bt-fig"><img src="${x.img[0]}" alt="${x.img[1].replace(/"/g, '')}"><figcaption>${x.img[1]}</figcaption></figure>` : ''}<p>${x.texte}</p>`).join('')}`,
+          };
+          parties.push(ch); CHAPITRES_APPROFONDIS[cle][sorte][id] = ch;
+        });
+        return parties.length ? { titre: A[sorte].titre, intro: A[sorte].intro, parties } : null;
+      };
+      const Bc = fait('cours', BILANS[cle]), Bu = fait('culture', BILANS_CULTURE[cle]);
+      if (Bc) { BILANS[`a-${cle}`] = Bc; L.push({ jeu: `${cls}-bilan-approfondi-${partie}`, bilanTexte: `a-${cle}`, approfondi: true, titre: 'Approfondir le cours : le bilan détaillé', classes: [cls] }); }
+      if (Bu) { BILANS[`ac-${cle}`] = Bu; L.push({ jeu: `${cls}-bilan-culture-approfondi-${partie}`, bilanTexte: `ac-${cle}`, approfondi: true, culture: true, titre: 'Approfondir la culture : le bilan détaillé', classes: [cls] }); }
+    });
+  });
+  const st = document.createElement('style');
+  st.textContent = '.bt-base{border-left:4px solid #c9a227;background:#faf3de;padding:8px 14px;margin:6px 0 10px;border-radius:0 6px 6px 0;text-align:justify;line-height:1.6}.bt-base-tag{display:block;font:600 .75em system-ui,sans-serif;color:#8a6d16;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}.bt-corps h4{margin:12px 0 4px;color:#7a5a1e;font-size:1.02em}.bt-fig{margin:8px 0}.bt-fig img{width:100%;height:auto;border-radius:6px;border:1px solid #d8cdb2}.bt-fig figcaption{font-size:.85em;font-style:italic;color:#6b5d45;text-align:center}';
+  document.head.appendChild(st);
+  if (typeof dessinePortail === 'function') try { dessinePortail(); } catch (e) {}
+})();
 /* ============================================================
    🏫 EN CLASSE : SANS COMPTE, SANS RISQUE (3 déc. 2026)
    Retour de Stéphane : des enseignants veulent utiliser les applications en séance. Il faut une explication
