@@ -151,6 +151,7 @@
       if ('legOu' in m) x.legOu = m.legOu;
       if ('docs' in m) { if (m.docs && m.docs.length) x.docs = m.docs.map((d) => d.slice()); else delete x.docs; }
       if ('lieu' in m) { if (Array.isArray(m.lieu)) x.lieu = m.lieu.slice(); else delete x.lieu; }   /* v19 : la carte choisie dans l'atelier (liste vide = pas de carte) */
+      poseImagesDeuxZones(x, m);
       placeImage(x);
     } else if (f === 'tuple') {
       if ('q' in m) x[0] = m.q; if ('r' in m) x[1] = m.r; if ('f' in m) x[2] = m.f.slice(); if ('e' in m) x[3] = m.e;
@@ -165,6 +166,7 @@
     if (a.docOu) o.docOu = a.docOu;
     if (a.legOu) o.legOu = a.legOu;
     if (a.docs && a.docs.length) o.docs = a.docs.map((d) => d.slice());
+    poseImagesDeuxZones(o, a);
     placeImage(o);
     return o;
   }
@@ -172,8 +174,25 @@
      « c » seulement dans la correction, « qc » dans les deux. Une image réservée à la correction est retirée de la
      question (le programme ne la voit plus) et gardée dans IMAGES_CORRECTION, retrouvée ensuite par le texte de l'énoncé. */
   const IMAGES_CORRECTION = [];
+  /* v24 (25 déc. 2026, Stéphane : « dans la question, je veux telle image ; dans la correction, je veux telle image ») :
+     l'atelier pose désormais deux listes séparées. imgQ : les images montrées avec la question (trois au plus, côte à côte) ;
+     imgC : les images ajoutées à la correction. Les anciennes corrections (doc, docs, docOu) restent lues comme avant. */
+  function poseImagesDeuxZones(x, m) {
+    if (!m || !(Array.isArray(m.imgQ) || Array.isArray(m.imgC))) return;
+    const Q = (m.imgQ || []).filter((d) => d && d[0]).map((d) => d.slice()), C = (m.imgC || []).filter((d) => d && d[0]).map((d) => d.slice());
+    delete x.doc; delete x.docs; delete x.docCorrection; delete x.__legCachee;
+    if (Q.length) { x.doc = Q[0]; if (Q.length > 1) x.docs = Q.slice(1, 3); x.docOu = 'q'; } else delete x.docOu;
+    x.imgC = C;
+    if (!Q.length && C.length) IMAGES_CORRECTION.push({ t: net(x.q || x.enonce || '').replace(/…/g, '').trim().slice(0, 70), p: plat(x.q || x.enonce || ''), src: x.q || x.enonce || '', docs: C });
+  }
   function placeImage(x) {
     if (!x || !Array.isArray(x.doc) || !x.doc[0]) return;
+    if (Array.isArray(x.imgC)) {   /* v24 : les deux listes de l'atelier */
+      const Q = [x.doc, ...(x.docs || [])].map((d) => d.slice());
+      IMAGES_CORRECTION.push({ t: net(x.q || x.enonce || '').replace(/…/g, '').trim().slice(0, 70), p: plat(x.q || x.enonce || ''), src: x.q || x.enonce || '', docs: [...x.imgC, ...Q] });
+      if (x.legOu === 'c' && !x.__legCachee) { const cache = (d) => (d && d[1] ? [d[0], `<span class="mnemo-leg-correction">${d[1]}</span>`] : d); x.doc = cache(x.doc); if (x.docs) x.docs = x.docs.map(cache); x.__legCachee = true; }
+      return;
+    }
     /* 16 déc. 2026 : « dans la question et la correction » n'existe plus (Stéphane : l'image donnait la réponse) → correction seule */
     const ou = x.docOu === 'qc' ? 'c' : (x.docOu || 'q'), toutes = [x.doc, ...(x.docs || [])].map((d) => d.slice());
     /* 16 déc. 2026 (Stéphane) : toute image posée dans l'atelier, même « dans la question », est aussi retenue par le texte
@@ -211,6 +230,13 @@
     { const nom = (u) => { try { return decodeURIComponent(String(u || '')).replace(/^.*(FilePath\/|\/)/, '').replace(/[?#].*$/, '').replace(/_/g, ' ').toLowerCase(); } catch (e) { return ''; } };
       const jaq = [...zone.querySelectorAll('.hg-jaquette, .mj-bloc')].map((j) => { try { return decodeURIComponent(j.innerHTML).replace(/_/g, ' ').toLowerCase(); } catch (e) { return j.innerHTML.replace(/_/g, ' ').toLowerCase(); } }).join(' ');
       if (jaq) zone.querySelectorAll('figure.hg-doc').forEach((fig) => { if (fig.closest('.hg-jaquette, .mj-bloc')) return; const im = fig.querySelector('img'); const n = im && nom(im.getAttribute('src')); if (n && n.length > 6 && jaq.includes(n)) fig.remove(); }); }
+    /* v24 (25 déc. 2026, Stéphane, Massalia : « deux cartes qui se superposent, qui n'ont pas lieu de se superposer ») : quand la
+       correction ajoute sa carte, la carte montrée avec la question n'est pas répétée à côté : la carte de la correction suffit. */
+    if (zone.querySelector(':scope > .mm-explic-tableau')) {
+      const cartes = [...zone.querySelectorAll('.hg-carte svg, .hg-lieu-correction svg')].filter((sv) => !sv.parentElement.closest('svg'));
+      const deQ = cartes.filter((sv) => sv.dataset.mnemoZone === 'q'), deC = cartes.filter((sv) => sv.dataset.mnemoZone !== 'q');
+      if (deQ.length && deC.length) deQ.forEach((sv) => { const el = sv.closest('.hg-carte') || sv.closest('figure') || sv, boite = el.parentElement; el.remove(); if (boite && boite !== zone && /mnemo-images|mnemo-cote|mm-figure/.test(boite.className) && !boite.querySelector('img, svg')) boite.remove(); });
+    }
     /* v23 (25 déc. 2026, Stéphane, « Les Ambassadeurs » : « quand un tableau figure dans la question, ce n'est pas la peine qu'on le
        voie en double avec la correction ; il suffit de remettre la correction au-dessus de la première image ») : si l'œuvre montrée
        avec la question revient dans la correction (même fichier, ou une légende qui cite la même œuvre et le même peintre, même
@@ -260,18 +286,18 @@
   function imagesDeZone(zone) {
     const L = [];
     if (!zone) return L;
-    zone.querySelectorAll('.hg-jaquette, .mj-bloc').forEach((el) => { if (!el.parentElement.closest('.hg-jaquette, .mj-bloc')) L.push({ id: 'jaquette', el: el.closest('.hg-jaquette') || el }); });
+    zone.querySelectorAll('.hg-jaquette, .mj-bloc').forEach((el) => { if (!el.parentElement.closest('.hg-jaquette, .mj-bloc')) L.push({ id: 'jaquette', el: el.closest('.hg-jaquette') || el, z: el.dataset.mnemoZone === 'q' ? 'q' : 'c' }); });
     zone.querySelectorAll('svg').forEach((sv) => {
       if (sv.parentElement && sv.parentElement.closest('svg')) return;
       if (sv.closest('.hg-jaquette, .mj-bloc, button')) return;
       const bb = sv.getBoundingClientRect(); if (bb.width && bb.width < 60) return;
       const id = sv.closest('.hg-frise') ? 'frise' : sv.closest('.hg-carte, .hg-lieu-correction') ? 'carte' : 'dessin';
-      L.push({ id, el: sv.closest('.mm-figure, figure') || sv });
+      L.push({ id, el: sv.closest('.mm-figure, figure') || sv, z: sv.dataset.mnemoZone === 'q' ? 'q' : 'c' });
     });
     zone.querySelectorAll('img').forEach((im) => {
       if (im.closest('.hg-jaquette, .mj-bloc')) return;
       const k = cleFichier(im.getAttribute('src')); if (!k) return;
-      L.push({ id: `f:${k}`, el: im.closest('figure') || im });
+      L.push({ id: `f:${k}`, el: im.closest('figure') || im, z: im.dataset.mnemoZone === 'q' ? 'q' : 'c' });
     });
     return L;
   }
@@ -293,8 +319,8 @@
     const sans = SANS_IMAGES[k.c]; if (!sans) return;
     const g = ev('game'); if (!g || g.questions[g.index] !== k.q) return;
     const zone = document.getElementById('nat-sentence');
-    imagesDeZone(zone).forEach(({ id, el }) => {
-      if (!sans.includes(id) || !el.isConnected) return;
+    imagesDeZone(zone).forEach(({ id, el, z }) => {
+      if (!(sans.includes(id) || sans.includes(`${z}:${id}`)) || !el.isConnected) return;   /* v24 : « q:carte » n'enlève que la carte de la question, « c:carte » celle de la correction */
       const boite = el.parentElement; el.remove();
       if (boite && boite !== zone && /mnemo-images|mnemo-cote|mm-figure/.test(boite.className) && !boite.querySelector('img, svg')) boite.remove();
     });
@@ -368,7 +394,8 @@
         const x = imageAtelierDe(q.enonce || q.q || '');
         /* pas deux fois la même image : si la question la montre déjà (exercice où elle est « dans la question »), rien de plus */
         const dejaLa = (d) => { const f = String(d[0] || ''); return f && [f, f.replace(/ /g, '_'), encodeURIComponent(f.replace(/ /g, '_'))].some((v) => zone.innerHTML.includes(v)); };
-        if (x && !x.docs.some(dejaLa)) { zone.insertAdjacentHTML('beforeend', figuresDocs(x.docs)); zone.lastElementChild.classList.add('mnemo-img-correction'); montreCredits(); }
+        const manque = x ? x.docs.filter((d) => !dejaLa(d)) : [];   /* v24 : seulement les images qui ne sont pas déjà au tableau */
+        if (x && manque.length) { zone.insertAdjacentHTML('beforeend', figuresDocs(manque)); zone.lastElementChild.classList.add('mnemo-img-correction'); montreCredits(); }
         else if (!x) ajouteImagesVues(zone, q.enonce || q.q || '', q.bonne ?? q.rep);
       } catch (e) {}
       try { rangeImages(document.getElementById('nat-sentence')); } catch (e) {}
@@ -380,7 +407,7 @@
     /* v7 : deux fois la même image dans la question elle-même : on en retire une */
     if (typeof showQuestion === 'function' && !showQuestion.__mnemoCorr) {
       const sq = showQuestion;
-      const sq2 = function () { const r = sq.apply(this, arguments); try { rangeImages(document.getElementById('nat-sentence')); } catch (e) {} try { montreRef(); } catch (e) {} enleveImages().catch(() => {}); return r; };
+      const sq2 = function () { const r = sq.apply(this, arguments); try { document.getElementById('nat-sentence')?.querySelectorAll('svg, img, .hg-jaquette, .mj-bloc').forEach((el) => { el.dataset.mnemoZone = 'q'; }); } catch (e) {} try { rangeImages(document.getElementById('nat-sentence')); } catch (e) {} try { montreRef(); } catch (e) {} enleveImages().catch(() => {}); return r; };
       sq2.__mnemoCorr = true;
       try { showQuestion = sq2; } catch (e) {}
     }

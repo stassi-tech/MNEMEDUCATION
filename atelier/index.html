@@ -134,7 +134,7 @@
 <iframe id="coulisse" title="Application ouverte en coulisse" aria-hidden="true"></iframe>
 <script>
 'use strict';
-const VERSION_ATELIER = 'v15';
+const VERSION_ATELIER = 'v16';
 const APPS = [
   { id: 'gram', nom: 'MNEMOGRAM' }, { id: 'ortho', nom: 'MNEMORTHO' }, { id: 'textes', nom: 'MNEMOTEXTES' },
   { id: 'maths', nom: 'MNEMOMATHS' }, { id: 'sciences', nom: 'MNEMOSCIENCES' }, { id: 'histogeo', nom: 'MNEMOHISTOGEO' },
@@ -292,7 +292,7 @@ const NIV_VUE = { ce: 'CE', cm: 'CM', 65: '6e – 5e', 43: '4e – 3e' };
 const serieVue = (t) => String(t || '').replace(/^(ce|cm|65|43) · /, (m0, k) => `${NIV_VUE[k]} · `);
 const vuesDe = (x) => (x.type === 'q' ? vuesParCle.get(x.q.cle) || [] : x.type === 'v' ? [x.vue] : []);
 const imagesAppli = (x) => vuesDe(x).some((v) => v.iq.length || v.ic.length);
-function vignette([f, leg, id, couv], cle) {
+function vignette([f, leg, id, couv], cle, zone) {
   let src;
   const jaq = /^jaq:/.test(f);
   if (jaq) src = couv && !/^https?:/.test(couv) ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(String(couv).replace(/ /g, '_'))}?width=300` : couv || '';
@@ -302,19 +302,22 @@ function vignette([f, leg, id, couv], cle) {
   else src = `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(String(f).replace(/ /g, '_'))}?width=300`;
   const nom = jaq ? `${f === 'jaq:film' ? '🎞 Affiche du film' : '📕 Jaquette du livre'} « ${leg} »` : /^svg:/.test(f) ? (id === 'carte' ? 'carte' : id === 'frise' ? 'frise' : 'dessin du programme (carte, frise, schéma)') : leg || f;
   /* 22 déc. 2026 (Stéphane) : chaque image que le programme montre peut être enlevée de cette question */
-  const sans = cle && id ? ((corr.modifs[cle] || {}).sansImages || []).includes(id) : false;
-  const bouton = cle && id ? `<button type="button" class="b-sansimg" data-id="${esc(id)}">${sans ? '↺ Remettre' : '✕ Enlever'}</button>` : '';
+  const SI = (corr.modifs[cle] || {}).sansImages || [];
+  const sans = cle && id ? (SI.includes(id) || (zone && SI.includes(`${zone}:${id}`))) : false;
+  const bouton = cle && id ? `<button type="button" class="b-sansimg" data-id="${esc(id)}" data-zone="${zone || ''}">${sans ? '↺ Remettre' : '✕ Enlever'}</button>` : '';
   return `<figure class="${sans ? 'enlevee' : ''}${jaq ? ' jaq' : ''}"><img src="${esc(src)}" alt="" loading="lazy" ${/^svg:/.test(f) ? `data-dessin="${esc(f.slice(4))}"` : 'onerror="this.style.display=\'none\'"'} /><span>${esc(net(nom)).slice(0, 90)}${sans ? '<br><b>enlevée</b>' : ''}</span>${bouton}</figure>`;
 }
-function blocVues(L, libre, cle) {
+function blocVues(L, libre, cle, sansImages) {
   if (!L.length) return `<div class="vues"><h3>Ce que l'élève voit aujourd'hui</h3><p style="font-size:.82rem;margin:0;color:#6f675d">Je n'ai pas vu cette question en faisant jouer l'application (elle est peut-être rare, ou réservée à un niveau). Rien d'autre n'est affiché que ce qui est ci-dessus.</p></div>`;
   let h = `<div class="vues"><h3>Ce que l'élève voit aujourd'hui dans l'application</h3>`;
   if (!libre) h += '<p style="font-size:.78rem;margin:0 0 6px;color:#6f675d">Ce sont les images que le programme montre déjà (cartes, frises, photos, images des diaporamas). Une image que tu poses ci-dessus s\'y ajoute ; si c\'est la même, l\'application n\'en montre qu\'une. Le bouton « ✕ Enlever » retire une image de cette question, partout où elle est posée ; « ↺ Remettre » la fait revenir.</p>';
   L.slice(0, 6).forEach((v) => {
     h += `<div class="vue"><div class="ou">${esc(v.s.slice(0, 3).map(serieVue).join(' ; '))}${v.s.length > 3 ? '…' : ''}</div><div><b>Au tableau :</b> ${esc(v.q)}<br><b>Réponse :</b> ${esc(v.r)}</div>`;
-    if (v.iq.length) h += `<div class="ou">Dans la question :</div><div class="vign">${v.iq.map((i) => vignette(i, cle)).join('')}</div>`;
-    if (v.ic.length) h += `<div class="ou">Avec la correction :</div><div class="vign">${v.ic.map((i) => vignette(i, cle)).join('')}</div>`;
+    if (!sansImages) {
+    if (v.iq.length) h += `<div class="ou">Dans la question :</div><div class="vign">${v.iq.map((i) => vignette(i, cle, 'q')).join('')}</div>`;
+    if (v.ic.length) h += `<div class="ou">Avec la correction :</div><div class="vign">${v.ic.map((i) => vignette(i, cle, 'c')).join('')}</div>`;
     if (!v.iq.length && !v.ic.length) h += '<div class="ou">Aucune image.</div>';
+    }
     h += '</div>';
   });
   if (L.length > 6) h += `<p class="ou">… et ${L.length - 6} autres présentations de la même question.</p>`;
@@ -424,9 +427,9 @@ function dessineEditeur() {
       ${corrigeeEnDeux(v) ? `<label class="champ">Phrase-réponse <small>(la première phrase de la correction, avec la réponse en gras : elle s'écrit en jaune)</small></label>${outils('e-p')}<textarea id="e-p" class="${'p' in (corr.modifs[choisie.q?.cle] || {}) ? 'change' : ''}" rows="2">${esc(phraseDe(v).p)}</textarea>
       <label class="champ">Explication <small>(elle suit la phrase-réponse, dans le même paragraphe ; c'est exactement ce que l'élève lit au tableau)</small></label>${outils('e-x')}<textarea id="e-x" class="${'x' in (corr.modifs[choisie.q?.cle] || {}) ? 'change' : ''}" rows="4">${esc(phraseDe(v).x)}</textarea>`
       : `<label class="champ">Explication <small>(elle s'écrit au tableau après la réponse)</small></label>${outils('e-e')}<textarea id="e-e" class="${ch('e')}" rows="4">${esc(v.e)}</textarea>`}
-      ${blocCarte(v)}`;
+      ${inv.images ? blocZones(v) : blocCarte(v)}`;
   }
-  if (imagesPossibles) {
+  if (imagesPossibles && f === 'texte') {
     const doc = f === 'texte' ? (v.img ? [v.img, v.leg] : null) : v.doc;
     const docO = o ? (f === 'texte' ? [o.img, o.leg] : o.doc) : null;
     h += `<label class="champ">Image${o && !egal(doc, docO) ? ' <span class="badge b-mod">changée</span>' : ''}</label>
@@ -458,7 +461,7 @@ function dessineEditeur() {
   } else if (f === 'tuple') {
     h += '<p style="font-size:.82rem;color:#6f675d;margin-top:12px">Ces questions-là (questions sur un texte) n\'ont pas d\'image à elles : l\'image est celle du texte, que l\'on change dans « Image du texte ». On peut les corriger ou les supprimer ; pour en ajouter une, demande-le-moi.</p>';
   }
-  if (choisie.type === 'q' && f !== 'texte') h += blocVues(vuesParCle.get(choisie.q.cle) || [], false, choisie.q.cle);
+  if (choisie.type === 'q' && f !== 'texte') h += blocVues(vuesParCle.get(choisie.q.cle) || [], false, choisie.q.cle, !!inv.images);
   h += `<div class="rangee" style="margin-top:16px">`;
   if (choisie.type === 'q') {
     if (corr.modifs[choisie.q.cle] && !sup) h += '<button type="button" id="b-orig">↺ Revenir à l\'original</button>';
@@ -474,6 +477,7 @@ function dessineEditeur() {
   relie('e-q', 'q'); relie('e-e', 'e');
   ['e-p', 'e-x'].forEach((id) => $(id)?.addEventListener('input', () => changePhrase($('e-p').value, $('e-x').value)));
   brancheCarte(v);
+  if (inv.images) brancheZones();
   relie('e-r', 'r', (t) => (nombre && t.trim() !== '' && !Number.isNaN(Number(t.replace(',', '.'))) ? Number(t.replace(',', '.')) : t));
   relie('e-f', 'f', (t) => t.split('\n').map((s) => s.trim()).filter(Boolean));
   if ($('e-leg')) $('e-leg').addEventListener('input', () => { const val = valeurs(); const l = document.querySelector('#apercu .leg'); if (l) l.textContent = $('e-leg').value; if (f === 'texte') change('leg', $('e-leg').value); else change('doc', [val.doc[0], $('e-leg').value]); });
@@ -544,9 +548,13 @@ function dessineEditeur() {
   });
   $('b-sansimg')?.addEventListener('click', () => { const L = (valeurs().docs || []).map((x) => x.slice()); if (L.length) { change('doc', L.shift()); change('docs', L.length ? L : null); } else change('doc', null); dessineEditeur(); });
   document.querySelectorAll('.b-sansimg').forEach((b) => b.addEventListener('click', () => {
-    const cle = choisie.q.cle, id = b.dataset.id, m = corr.modifs[cle] || {};
-    const L = (m.sansImages || []).slice(), i = L.indexOf(id);
-    if (i >= 0) L.splice(i, 1); else L.push(id);
+    const cle = choisie.q.cle, id = b.dataset.id, z = b.dataset.zone, m = corr.modifs[cle] || {};
+    let L = (m.sansImages || []).slice();
+    /* v16 : une image s'enlève de la question OU de la correction (« q:carte », « c:carte ») */
+    if (!z) { const i = L.indexOf(id); if (i >= 0) L.splice(i, 1); else L.push(id); }
+    else if (L.includes(id)) { L = L.filter((x) => x !== id); L.push(`${z === 'q' ? 'c' : 'q'}:${id}`); }
+    else if (L.includes(`${z}:${id}`)) L = L.filter((x) => x !== `${z}:${id}`);
+    else L.push(`${z}:${id}`);
     if (L.length) m.sansImages = L; else delete m.sansImages;
     if (Object.keys(m).length) corr.modifs[cle] = m; else delete corr.modifs[cle];
     enregistre(); dessineEditeur(); dessineListe();
@@ -607,6 +615,67 @@ function carteDe(v, lieux) {
     return fw.carteAuto({ enonce: v.q, bonne: v.r, rep: v.r, explication: `${p} ${x}` }) || '';
   } catch (e) { return ''; }
 }
+/* ------------------------------------------------------------
+   v16 (25 déc. 2026, Stéphane : « dans la question, je veux telle image, ou j'en prends pas ; dans la correction, je veux
+   telle image ») : LES IMAGES EN DEUX ZONES. Pour chaque zone, ce que l'élève voit aujourd'hui (images et cartes du
+   programme, que l'on peut enlever de CETTE zone seulement), puis les images que tu y poses toi-même.
+   Les images posées sont gardées dans deux listes : imgQ (question, trois au plus) et imgC (correction).
+   ------------------------------------------------------------ */
+const listeQ = (v) => (Array.isArray(v.imgQ) ? v.imgQ : v.doc && v.doc[0] && (v.docOu || 'q') === 'q' ? [v.doc, ...(v.docs || [])] : []).map((d) => d.slice());
+const listeC = (v) => (Array.isArray(v.imgC) ? v.imgC : v.doc && v.doc[0] && /c/.test(v.docOu || '') ? [v.doc, ...(v.docs || [])] : []).map((d) => d.slice());
+const idFichier = (f) => { const fw = fenetreApp(); try { if (fw && fw.MNEMO_ID_FICHIER) return fw.MNEMO_ID_FICHIER(f); } catch (e) {} return 'f:' + plat(String(f).replace(/\.[a-z]+$/i, '')); };
+function poseListes(Q, C) {
+  /* une fois les deux listes posées, les anciens champs (doc, docs, docOu) ne servent plus */
+  change('imgQ', Q.slice(0, 3)); change('imgC', C);
+  if (choisie.type === 'a') { delete choisie.a.doc; delete choisie.a.docs; delete choisie.a.docOu; enregistre(); return; }
+  const o = origine(); if (o && o.doc) change('doc', null); else { const m = corr.modifs[choisie.q?.cle] || {}; delete m.doc; }
+  const m = corr.modifs[choisie.q?.cle]; if (m) { delete m.docs; delete m.docOu; enregistre(); }
+}
+function blocZones(v) {
+  const cle = choisie.type === 'q' ? choisie.q.cle : null;
+  const vues = cle ? vuesParCle.get(cle) || [] : [];
+  const Q = listeQ(v), C = listeC(v), miennes = new Set([...Q, ...C].map((d) => idFichier(d[0])));
+  const prog = (champ) => { const vus = new Set(), L = []; vues.forEach((x) => x[champ].forEach((i) => { const k = `${i[0]}|${i[2]}`; if (vus.has(k) || miennes.has(i[2])) return; vus.add(k); L.push(i); })); return L; };
+  const ligne = (d, z, i) => `<div class="rangee img-posee" style="align-items:center;gap:10px;margin-top:8px"><div class="apercu" style="padding:6px;margin:0;width:120px;flex:none"><img class="ap-zone" data-f="${esc(d[0])}" alt="" style="max-height:80px" /></div>
+      <div style="flex:1;min-width:200px"><input class="texte e-legz" data-z="${z}" data-i="${i}" value="${esc(d[1] || '')}" placeholder="Sa légende (ce que montre l'image)" /></div>
+      <button type="button" class="b-deplace" data-z="${z}" data-i="${i}" title="La faire passer dans l'autre zone">${z === 'q' ? '↓ Dans la correction' : '↑ Dans la question'}</button>
+      <button type="button" class="danger b-retz" data-z="${z}" data-i="${i}">✕ Retirer</button></div>`;
+  const ajout = (z) => `<div class="rangee" style="margin-top:8px"><input class="texte e-lienz" data-z="${z}" placeholder="Adresse d'une image de Commons" style="flex:1;min-width:220px" /><button type="button" class="b-lienz" data-z="${z}">➕ Ajouter</button>
+      <button type="button" class="b-commonsz" data-z="${z}">🔍 Chercher sur Commons</button><button type="button" class="b-localz" data-z="${z}">📁 De mon ordinateur</button>${presseImage() ? `<button type="button" class="b-collez" data-z="${z}">📋 Coller l'image copiée</button>` : ''}</div>`;
+  const zone = (z, titre, aide, P, L) => `<div class="zone-img" style="margin-top:16px;border:1px solid #d8ccb8;border-radius:10px;padding:10px 12px;background:${z === 'q' ? '#f7f2e8' : '#eef5ee'}">
+      <h3 style="margin:0 0 4px;font-size:1rem">${titre}</h3><p style="font-size:.78rem;margin:0 0 6px;color:#6f675d">${aide}</p>
+      ${P.length ? `<div class="ou" style="font-size:.8rem;font-weight:700">Ce que le programme montre (photo, carte, frise…) :</div><div class="vue"><div class="vign">${P.map((i) => vignette(i, cle, z)).join('')}</div></div>` : `<div class="ou" style="font-size:.8rem;opacity:.75">Le programme ne montre rien ici${vues.length ? '' : ' (ou je n\'ai pas vu cette question en faisant jouer l\'application)'}.</div>`}
+      <div class="ou" style="font-size:.8rem;font-weight:700;margin-top:8px">Tes images :</div>${L.length ? L.map((d, i) => ligne(d, z, i)).join('') : '<div class="ou" style="font-size:.8rem;opacity:.75">aucune</div>'}
+      ${z === 'q' && L.length ? `<label style="display:flex;gap:6px;align-items:center;font-size:.85rem;margin-top:6px"><input type="checkbox" id="leg-cachee" ${v.legOu === 'c' ? 'checked' : ''}/> cacher la légende jusqu'à la réponse (si elle donne la réponse)</label>` : ''}
+      ${z === 'q' && L.length >= 3 ? '<div class="ou" style="font-size:.78rem">Trois images au plus dans la question.</div>' : ajout(z)}
+      ${z === 'c' ? blocCarte(v) : ''}</div>`;
+  return zone('q', '🖼 Dans la question', 'Ce que l\'élève voit en même temps que la question. Attention : une image ne doit pas donner la réponse.', prog('iq'), Q)
+    + zone('c', '✅ Dans la correction', 'Ce qui apparaît avec la correction, après la réponse.', prog('ic'), C);
+}
+function brancheZones() {
+  document.querySelectorAll('img.ap-zone').forEach((im) => montreImage(im, im.dataset.f));
+  const listes = () => { const v = valeurs(); return { q: listeQ(v), c: listeC(v) }; };
+  const pose = (L) => { poseListes(L.q, L.c); };
+  document.querySelectorAll('.e-legz').forEach((el) => el.addEventListener('input', () => { const L = listes(); L[el.dataset.z][+el.dataset.i][1] = el.value; pose(L); }));
+  document.querySelectorAll('.b-retz').forEach((b) => b.addEventListener('click', () => { const L = listes(); L[b.dataset.z].splice(+b.dataset.i, 1); pose(L); dessineEditeur(); }));
+  document.querySelectorAll('.b-deplace').forEach((b) => b.addEventListener('click', () => {
+    const L = listes(), z = b.dataset.z, autre = z === 'q' ? 'c' : 'q';
+    if (autre === 'q' && L.q.length >= 3) { etat('Trois images au plus dans la question.', true); return; }
+    L[autre].push(L[z].splice(+b.dataset.i, 1)[0]); pose(L); dessineEditeur();
+  }));
+  const ajoute = (z, nom) => { CIBLE_ZONE = z; poseImage(nom, ''); };
+  document.querySelectorAll('.b-lienz').forEach((b) => b.addEventListener('click', () => { const el = document.querySelector(`.e-lienz[data-z="${b.dataset.z}"]`); const nom = nomDepuisLien(el.value); if (!nom) { etat('Je ne reconnais pas cette adresse de Commons.', true); return; } ajoute(b.dataset.z, nom); etat('Image ajoutée. Écris sa légende.'); }));
+  document.querySelectorAll('.e-lienz').forEach((el) => el.addEventListener('keydown', (e) => { if (e.key === 'Enter') document.querySelector(`.b-lienz[data-z="${el.dataset.z}"]`).click(); }));
+  document.querySelectorAll('.b-commonsz').forEach((b) => b.addEventListener('click', () => { CIBLE_ZONE = b.dataset.z; ouvreCommons(); }));
+  document.querySelectorAll('.b-localz').forEach((b) => b.addEventListener('click', () => { CIBLE_ZONE = b.dataset.z; $('fichier-image').click(); }));
+  document.querySelectorAll('.b-collez').forEach((b) => b.addEventListener('click', () => {
+    const p = presseImage(); if (!p) return;
+    if (/^images\//.test(p.f) && p.app !== app) { etat('Cette image vient de ton ordinateur et elle est rangée dans une autre appli : ajoute-la de nouveau avec « De mon ordinateur ».', true); return; }
+    CIBLE_ZONE = b.dataset.z; poseImage(p.f, p.leg || ''); etat('Image collée.');
+  }));
+  $('leg-cachee')?.addEventListener('change', (e) => change('legOu', e.target.checked ? 'c' : 'q'));
+}
+let CIBLE_ZONE = null;   /* v16 : la zone (q ou c) où va la prochaine image choisie */
 function blocCarte(v) {
   const fw = fenetreApp();
   if (!app || app.id !== 'histogeo' || !fw || typeof fw.figLieux !== 'function' || choisie.type !== 'q') return '';
@@ -684,6 +753,13 @@ function presseImage() {
 let CIBLE_IMAGE = 0;   /* v7 : 0 = la première image ; 1 ou 2 = la deuxième ou la troisième */
 function poseImage(fichier, legende) {
   const f = formeChoisie(), v = valeurs();
+  if (CIBLE_ZONE && f !== 'texte') {   /* v16 : l'image va dans la zone choisie (question ou correction) */
+    const L = { q: listeQ(v), c: listeC(v) }, z = CIBLE_ZONE; CIBLE_ZONE = null;
+    if (z === 'q' && L.q.length >= 3) { etat('Trois images au plus dans la question.', true); return; }
+    L[z].push([fichier, legende || '']); poseListes(L.q, L.c); dessineEditeur();
+    setTimeout(() => { const el = [...document.querySelectorAll(`.e-legz[data-z="${z}"]`)].pop(); if (el) el.focus(); }, 50);
+    return;
+  }
   if (CIBLE_IMAGE > 0 && f !== 'texte') {
     const L = (v.docs || []).map((d) => d.slice()), i = CIBLE_IMAGE - 1;
     L[i] = [fichier, (L[i] && L[i][1]) || legende || ''];
