@@ -1,8 +1,9 @@
 {
  "app": "histogeo",
  "atelier": "v17",
- "maj": "2026-12-25T09:14:59.674Z",
+ "maj": "2026-12-25T18:47:23.711Z",
  "racines": [
+  "BANQUES_EXERCICES",
   "CE_TEMPS",
   "CE_TRACES",
   "CE_PREHIST",
@@ -156,7 +157,10 @@
     "King Hugh Capet.jpg",
     " Charles de Steuben, Hughes Capet, 1837, Château de Versailles"
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "p": "En 987, <strong>Hugues Capet</strong> est élu roi de France.",
+   "x": "Ce sont les grands seigneurs du royaume qui le choisissent. Ses descendants, les Capétiens, régneront pendant des siècles.",
+   "e": "<span class=\"mnemo-phrase\">En 987, <strong>Hugues Capet</strong> est élu roi de France.</span> Ce sont les grands seigneurs du royaume qui le choisissent. Ses descendants, les Capétiens, régneront pendant des siècles."
   },
   "q1b10rw9": {
    "doc": [
@@ -1162,7 +1166,9 @@
    ],
    "docOu": "c",
    "q": "À la Préhistoire, comment est nommé l'art de peindre sur les parois des grottes ?",
-   "e": "Il s'agit de l'<strong>art pariétal</strong> comme dans la grotte de Lascaux.\n"
+   "e": "<span class=\"mnemo-phrase\">L'art de peindre sur les parois des grottes s'appelle <strong>l'art pariétal</strong>.</span> Le mot vient du latin paries, qui veut dire « paroi ». Les grottes de Lascaux et de Chauvet en sont couvertes.",
+   "p": "L'art de peindre sur les parois des grottes s'appelle <strong>l'art pariétal</strong>.",
+   "x": "Le mot vient du latin paries, qui veut dire « paroi ». Les grottes de Lascaux et de Chauvet en sont couvertes."
   },
   "qye1uk9": {
    "doc": [
@@ -2042,7 +2048,10 @@
     "King Hugh Capet.jpg",
     " Charles de Steuben, Hughes Capet, 1837, Château de Versailles"
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "p": "Hugues Capet est élu roi de France <strong>en 987</strong>.",
+   "x": "Ce sont les grands seigneurs du royaume qui le choisissent. Ses descendants, les Capétiens, régneront pendant des siècles.",
+   "e": "<span class=\"mnemo-phrase\">Hugues Capet est élu roi de France <strong>en 987</strong>.</span> Ce sont les grands seigneurs du royaume qui le choisissent. Ses descendants, les Capétiens, régneront pendant des siècles."
   },
   "q1vnwm06": {
    "doc": [
@@ -2051,7 +2060,9 @@
    ],
    "docOu": "c",
    "q": "Quand est-ce que Jeanne d'Arc délivre Orléans des Anglais?",
-   "e": "Jeanne d'Arc délivre Orléans des Anglais en <strong>1429</strong>."
+   "e": "<span class=\"mnemo-phrase\">Jeanne d'Arc délivre Orléans des Anglais <strong>en 1429</strong>.</span> Les Anglais assiégeaient la ville depuis des mois. Avec l'armée du roi, Jeanne d'Arc les oblige à partir, puis elle fait sacrer Charles VII à Reims.",
+   "p": "Jeanne d'Arc délivre Orléans des Anglais <strong>en 1429</strong>.",
+   "x": "Les Anglais assiégeaient la ville depuis des mois. Avec l'armée du roi, Jeanne d'Arc les oblige à partir, puis elle fait sacrer Charles VII à Reims."
   },
   "q1noe5vi": {
    "q": "Comment nommer aujourd'hui le maître de l'école primaire ?"
@@ -2061,7 +2072,10 @@
     "Landing of Columbus (2).jpg",
     "John Vanderlyn, Le débarquement de Colomb, 1847 "
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "p": "Christophe Colomb arrive en Amérique <strong>en 1492</strong>.",
+   "x": "Il voulait atteindre l'Asie en traversant l'océan vers l'ouest. Cette date marque le début des Temps modernes.",
+   "e": "<span class=\"mnemo-phrase\">Christophe Colomb arrive en Amérique <strong>en 1492</strong>.</span> Il voulait atteindre l'Asie en traversant l'océan vers l'ouest. Cette date marque le début des Temps modernes."
   },
   "qx45t75": {
    "doc": [
@@ -2104,7 +2118,10 @@
    ]
   },
   "q7kl8pt": {
-   "q": "Qu'est-ce qui s'est passé pour la Gaule après la défaite de Vercingétorix à Alésia, en 52 avant Jésus-Christ ?"
+   "q": "Qu'est-ce qui s'est passé pour la Gaule après la défaite de Vercingétorix à Alésia, en 52 avant Jésus-Christ ?",
+   "p": "Après la défaite de Vercingétorix, <strong>la Gaule est devenue romaine</strong> : c'est une province de l'Empire romain.",
+   "x": "Peu à peu, les Gaulois ont adopté le latin, d'où vient le français, et la façon de vivre des Romains. On les appelle les Gallo-Romains.",
+   "e": "<span class=\"mnemo-phrase\">Après la défaite de Vercingétorix, <strong>la Gaule est devenue romaine</strong> : c'est une province de l'Empire romain.</span> Peu à peu, les Gaulois ont adopté le latin, d'où vient le français, et la façon de vivre des Romains. On les appelle les Gallo-Romains."
   },
   "qidgm0w": {
    "q": "Depuis les lois de Jules Ferry, dans les années 1880, que veut dire « école laïque » ?"
@@ -2143,14 +2160,20 @@
     "Lionel Royer - Vercingetorix Throwing down His Weapons at the feet of Julius Caesar.jpg",
     "Vercingétorix jette ses armes aux pieds de César, peint par Lionel Royer en 1899"
    ],
-   "legOu": "c"
+   "legOu": "c",
+   "p": "Vercingétorix est vaincu à Alésia <strong>en 52 avant Jésus-Christ</strong>.",
+   "x": "Assiégé par l'armée de Jules César, il doit se rendre. La Gaule devient alors romaine.",
+   "e": "<span class=\"mnemo-phrase\">Vercingétorix est vaincu à Alésia <strong>en 52 avant Jésus-Christ</strong>.</span> Assiégé par l'armée de Jules César, il doit se rendre. La Gaule devient alors romaine."
   },
   "q1lxfg84": {
    "doc": [
     "Statue-Augustus.jpg",
     "La statue d'Auguste dite « de Prima Porta »"
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "p": "Auguste devient le premier empereur romain <strong>en 27 avant Jésus-Christ</strong>.",
+   "x": "Avant lui, Rome était une République. Sous son règne, l'Empire romain connaît une longue période de paix.",
+   "e": "<span class=\"mnemo-phrase\">Auguste devient le premier empereur romain <strong>en 27 avant Jésus-Christ</strong>.</span> Avant lui, Rome était une République. Sous son règne, l'Empire romain connaît une longue période de paix."
   },
   "qal8dr1": {
    "q": "Au Ier siècle, au temps de l'empereur Auguste, quelle mer était au centre de l'Empire romain ?"
@@ -2241,7 +2264,10 @@
     "Otzi museo.jpg",
     "Reconstruction des vêtements néolithiques d’Ötzi, incluant des outils de chasse et d’autres outils."
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "p": "Ötzi vivait dans les Alpes <strong>vers 3200 avant Jésus-Christ</strong>, à la fin de la Préhistoire.",
+   "x": "Son corps a été conservé dans la glace d'un glacier. Il avait avec lui ses vêtements, son arc et une hache en cuivre.",
+   "e": "<span class=\"mnemo-phrase\">Ötzi vivait dans les Alpes <strong>vers 3200 avant Jésus-Christ</strong>, à la fin de la Préhistoire.</span> Son corps a été conservé dans la glace d'un glacier. Il avait avec lui ses vêtements, son arc et une hache en cuivre."
   },
   "q1xrut21": {
    "doc": [
@@ -2303,7 +2329,10 @@
     "Sales contract Shuruppak Louvre AO3766.jpg",
     "Contrat sumérien : vente d’un champ et d’une maison, en écriture pré-cunéiforme, vers 2600 av. J.-C, Musée du Louvre"
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "p": "L'écriture a été inventée <strong>vers 3000 avant Jésus-Christ</strong>, en Mésopotamie.",
+   "x": "Elle marque la fin de la Préhistoire et le début de l'Antiquité. Grâce aux écrits, on connaît beaucoup mieux la vie des hommes.",
+   "e": "<span class=\"mnemo-phrase\">L'écriture a été inventée <strong>vers 3000 avant Jésus-Christ</strong>, en Mésopotamie.</span> Elle marque la fin de la Préhistoire et le début de l'Antiquité. Grâce aux écrits, on connaît beaucoup mieux la vie des hommes."
   },
   "q771va": {
    "doc": [
@@ -2484,7 +2513,10 @@
    "e": "<span class=\"mnemo-phrase\">Constantinople est prise par les Turcs ottomans en <strong>1453</strong>.</span> Le sultan Mehmet II s'empare de la capitale de l'Empire byzantin, qui disparaît. La ville devient Istanbul, la capitale de l'Empire ottoman."
   },
   "q4xw9e1": {
-   "legOu": "c"
+   "legOu": "c",
+   "p": "Le premier empereur romain est <strong>Auguste</strong>.",
+   "x": "Il devient empereur en 27 avant Jésus-Christ, après la mort de Jules César. Sous son règne, l'Empire connaît une longue période de paix.",
+   "e": "<span class=\"mnemo-phrase\">Le premier empereur romain est <strong>Auguste</strong>.</span> Il devient empereur en 27 avant Jésus-Christ, après la mort de Jules César. Sous son règne, l'Empire connaît une longue période de paix."
   },
   "q1pxp85d": {
    "sansImages": [
@@ -2802,9 +2834,6 @@
    "sansImages": [
     "c:f:hittite chariot"
    ]
-  },
-  "q16nz3w4": {
-   "q": "Dans quelle ville siège le Parlement européen, que Simone Veil a présidé à partir de 1979 ?"
   },
   "q1k2ge4x": {
    "p": "Chaque carte du monde déforme un peu la réalité <strong>parce que la Terre est ronde, et qu'il est impossible de l'aplatir sans la déformer</strong>.",
@@ -3125,6 +3154,68 @@
    "p": "Après 1944, <strong>la République est refondée : les femmes votent, la Sécurité sociale est créée, puis la Ve République naît en 1958</strong>.",
    "x": "Le programme du Conseil national de la Résistance inspire de grandes réformes. La société française se transforme profondément.",
    "e": "<span class=\"mnemo-phrase\">Après 1944, <strong>la République est refondée : les femmes votent, la Sécurité sociale est créée, puis la Ve République naît en 1958</strong>.</span> Le programme du Conseil national de la Résistance inspire de grandes réformes. La société française se transforme profondément."
+  },
+  "q10hbene": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "All Gizah Pyramids.jpg",
+     "Les pyramides de Gizeh"
+    ]
+   ]
+  },
+  "q1buqpd9": {
+   "p": "Philippe Auguste gagne la bataille de Bouvines <strong>en 1214</strong>.",
+   "x": "À Bouvines, près de Lille, il bat l'empereur germanique et ses alliés. Cette victoire renforce beaucoup le pouvoir du roi de France.",
+   "e": "<span class=\"mnemo-phrase\">Philippe Auguste gagne la bataille de Bouvines <strong>en 1214</strong>.</span> À Bouvines, près de Lille, il bat l'empereur germanique et ses alliés. Cette victoire renforce beaucoup le pouvoir du roi de France."
+  },
+  "q1152248": {
+   "p": "Entre le Paléolithique et le Néolithique, <strong>les hommes deviennent agriculteurs et éleveurs, et s'installent dans des villages</strong>.",
+   "x": "Au Paléolithique, ils étaient chasseurs-cueilleurs et nomades. Au Néolithique, ils restent près de leurs champs : ils deviennent sédentaires.",
+   "e": "<span class=\"mnemo-phrase\">Entre le Paléolithique et le Néolithique, <strong>les hommes deviennent agriculteurs et éleveurs, et s'installent dans des villages</strong>.</span> Au Paléolithique, ils étaient chasseurs-cueilleurs et nomades. Au Néolithique, ils restent près de leurs champs : ils deviennent sédentaires."
+  },
+  "qlxlwed": {
+   "p": "Un siècle compte <strong>cent ans</strong>.",
+   "x": "Dix ans font une décennie, cent ans un siècle, mille ans un millénaire. On écrit les siècles en chiffres romains : nous vivons au XXIe siècle.",
+   "e": "<span class=\"mnemo-phrase\">Un siècle compte <strong>cent ans</strong>.</span> Dix ans font une décennie, cent ans un siècle, mille ans un millénaire. On écrit les siècles en chiffres romains : nous vivons au XXIe siècle."
+  },
+  "qgxatgd": {
+   "p": "La fin de l'Empire romain d'Occident date de <strong>476</strong>.",
+   "x": "Cette année-là, le dernier empereur romain d'Occident perd son trône. C'est la fin de l'Antiquité et le début du Moyen Âge.",
+   "e": "<span class=\"mnemo-phrase\">La fin de l'Empire romain d'Occident date de <strong>476</strong>.</span> Cette année-là, le dernier empereur romain d'Occident perd son trône. C'est la fin de l'Antiquité et le début du Moyen Âge."
+  },
+  "q113r6li": {
+   "p": "On connaît le passé <strong>grâce aux traces qu'il a laissées</strong> : objets, monuments, écrits, tableaux et témoignages.",
+   "x": "Les archéologues fouillent le sol pour retrouver les objets anciens. Les historiens étudient toutes ces traces pour raconter le passé.",
+   "e": "<span class=\"mnemo-phrase\">On connaît le passé <strong>grâce aux traces qu'il a laissées</strong> : objets, monuments, écrits, tableaux et témoignages.</span> Les archéologues fouillent le sol pour retrouver les objets anciens. Les historiens étudient toutes ces traces pour raconter le passé."
+  },
+  "qw4czqh": {
+   "p": "Après la bataille d'Alésia, <strong>la Gaule devient romaine</strong>, et les Gaulois adoptent peu à peu la façon de vivre des Romains.",
+   "x": "Les Gaulois abandonnent peu à peu leur langue pour le latin, d'où vient le français. Leurs villes sont rebâties à la romaine, avec un forum, des thermes et un amphithéâtre.",
+   "e": "<span class=\"mnemo-phrase\">Après la bataille d'Alésia, <strong>la Gaule devient romaine</strong>, et les Gaulois adoptent peu à peu la façon de vivre des Romains.</span> Les Gaulois abandonnent peu à peu leur langue pour le latin, d'où vient le français. Leurs villes sont rebâties à la romaine, avec un forum, des thermes et un amphithéâtre."
+  },
+  "qk93bef": {
+   "p": "Les premiers hommes marchent sur la Lune <strong>en 1969</strong>.",
+   "x": "Ce sont deux astronautes américains, Neil Armstrong et Buzz Aldrin. Des millions de personnes regardent ce moment à la télévision.",
+   "e": "<span class=\"mnemo-phrase\">Les premiers hommes marchent sur la Lune <strong>en 1969</strong>.</span> Ce sont deux astronautes américains, Neil Armstrong et Buzz Aldrin. Des millions de personnes regardent ce moment à la télévision."
+  },
+  "q6mjp22": {
+   "p": "Le royaume de France s'est construit <strong>peu à peu, grâce à des rois comme Hugues Capet, Charlemagne ou Louis XIV</strong>.",
+   "x": "Au début, le roi ne contrôlait qu'un petit territoire. Par les guerres, les mariages et les héritages, les rois ont agrandi et renforcé le royaume.",
+   "e": "<span class=\"mnemo-phrase\">Le royaume de France s'est construit <strong>peu à peu, grâce à des rois comme Hugues Capet, Charlemagne ou Louis XIV</strong>.</span> Au début, le roi ne contrôlait qu'un petit territoire. Par les guerres, les mariages et les héritages, les rois ont agrandi et renforcé le royaume."
+  },
+  "q3fok2b": {
+   "p": "La Révolution française commence <strong>en 1789</strong>.",
+   "x": "Les Français se révoltent contre le pouvoir absolu du roi. Cette date marque le début de l'Époque contemporaine.",
+   "e": "<span class=\"mnemo-phrase\">La Révolution française commence <strong>en 1789</strong>.</span> Les Français se révoltent contre le pouvoir absolu du roi. Cette date marque le début de l'Époque contemporaine."
+  },
+  "q16nz3w4": {
+   "q": "Dans quelle ville siège le Parlement européen, que Simone Veil a présidé à partir de 1979 ?"
+  },
+  "q1p0bufb": {
+   "p": "L'agriculture est née <strong>vers 10 000 avant Jésus-Christ</strong>, au Proche-Orient.",
+   "x": "C'est le début du Néolithique : les hommes se mettent à cultiver la terre et à élever des animaux. Ils deviennent sédentaires et construisent des villages.",
+   "e": "<span class=\"mnemo-phrase\">L'agriculture est née <strong>vers 10 000 avant Jésus-Christ</strong>, au Proche-Orient.</span> C'est le début du Néolithique : les hommes se mettent à cultiver la terre et à élever des animaux. Ils deviennent sédentaires et construisent des villages."
   }
  },
  "ajouts": []
