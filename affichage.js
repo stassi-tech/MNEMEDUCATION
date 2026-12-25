@@ -1055,6 +1055,24 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
       const mot2 = (w === 'ans' ? 'an' : mot.replace(/^h/i, ''));
       return parts.join('') + c + mot2;
     });
+    /* v50 (25 déc. 2026, Stéphane : « premiers humains », la liaison n'est pas faite avec le z) : LA LIAISON APRÈS UN ADJECTIF AU PLURIEL
+       placé devant le nom. Comme pour les nombres, on écrit ce qu'on entend, en collant la liaison au mot qui suit :
+       « premiers humains » → « premiézumains », « grands hommes » → « granzommes », « nouveaux outils » → « nouvozoutils ».
+       Devant un h, seulement quand il est muet (homme, humain, habitant, histoire…) ; jamais devant un h aspiré (héros, haut…). */
+    {
+      const ADJ = { premiers: 'premié', premières: 'premièr', derniers: 'dernié', dernières: 'dernièr', grands: 'gran', grandes: 'grand', petits: 'peti', petites: 'petit',
+        nouveaux: 'nouvo', nouvelles: 'nouvel', beaux: 'bo', belles: 'bèl', vieux: 'vieu', vieilles: 'vièy', gros: 'gro', grosses: 'gross', mauvais: 'mauvè', mauvaises: 'mauvèz',
+        autres: 'ôtr', plusieurs: 'plusieur', nombreux: 'nombreu', nombreuses: 'nombreuz', quels: 'kèl', quelles: 'kèl', anciennes: 'ancièn', longues: 'long', hauts: 'ô', hautes: 'ôt',
+        vrais: 'vrè', vraies: 'vrè', seuls: 'seul', seules: 'seul', mêmes: 'mèm', jeunes: 'jeun', riches: 'rich', pauvres: 'pôvr', immenses: 'immens', différents: 'différen', différentes: 'différent' };
+      const H_MUET = /^h(umain|omme|abitant|eure|istoire|iver|erbe|ôpital|ommage|onneur|uile|umaniste|éritier|ôtel|abitude|ectare|ébreu|ellène|ellénistique|orizon|ymne)/i;
+      out = out.replace(/(?<![\p{L}'’-])(premiers|premières|derniers|dernières|grands|grandes|petits|petites|nouveaux|nouvelles|beaux|belles|vieux|vieilles|gros|grosses|mauvais|mauvaises|autres|plusieurs|nombreux|nombreuses|quels|quelles|anciennes|longues|hauts|hautes|vrais|vraies|seuls|seules|mêmes|jeunes|riches|pauvres|immenses|différents|différentes)[ \u00a0]((?:h)?[aeiouyéèêâîôûœAEIOUYÉÈÊÂÎÔÛŒ][\p{L}'’-]*)/gu, (m, adj, mot) => {
+        if (/^h/i.test(mot) && !H_MUET.test(mot)) return m;
+        if (PAS_NOM.has(mot.toLowerCase())) return m;
+        const r = ADJ[adj.toLowerCase()]; if (!r) return m;
+        const c = adj[0] === adj[0].toUpperCase() ? r[0].toUpperCase() + r.slice(1) : r;
+        return `${c}z${mot.replace(/^h/i, '')}`;
+      });
+    }
     return out;
   }
   const fp = ev('fixPronunciation');
