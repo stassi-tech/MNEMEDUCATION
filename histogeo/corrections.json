@@ -2074,7 +2074,10 @@
     "Landing of Columbus (2).jpg",
     "John Vanderlyn, Le débarquement de Colomb, 1847 "
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "p": "Christophe Colomb arrive en Amérique en <strong>1492</strong>.",
+   "x": "Parti d'Espagne pour atteindre les Indes par l'ouest, il aborde en réalité dans les Antilles. Il ne sait pas qu'il a atteint un continent inconnu des Européens.",
+   "e": "<span class=\"mnemo-phrase\">Christophe Colomb arrive en Amérique en <strong>1492</strong>.</span> Parti d'Espagne pour atteindre les Indes par l'ouest, il aborde en réalité dans les Antilles. Il ne sait pas qu'il a atteint un continent inconnu des Européens."
   },
   "q133gki8": {
    "q": " Qui a écrit « Le Petit Nicolas » ?"
@@ -2123,7 +2126,10 @@
    "doc": [
     "Charlemagne Emperor.jpg",
     "Louis-Félix Amiel, Charlemagne empereur d’Occident, 1837 "
-   ]
+   ],
+   "p": "Charlemagne est couronné empereur à Rome, le jour de Noël de l'an <strong>800</strong>.",
+   "x": "C'est le pape qui le couronne, dans la basilique Saint-Pierre. Charlemagne devient ainsi le premier empereur d'Occident depuis la chute de Rome.",
+   "e": "<span class=\"mnemo-phrase\">Charlemagne est couronné empereur à Rome, le jour de Noël de l'an <strong>800</strong>.</span> C'est le pape qui le couronne, dans la basilique Saint-Pierre. Charlemagne devient ainsi le premier empereur d'Occident depuis la chute de Rome."
   },
   "q1ynbshe": {
    "doc": [
@@ -2304,7 +2310,9 @@
     "Contrat sumérien : vente d’un champ et d’une maison, en écriture pré-cunéiforme, vers 2600 av. J.-C, Musée du Louvre"
    ],
    "docOu": "c",
-   "e": "L'écriture cunéiforme en Mésopotamie date d'environ <strong>3000 av. J.-C.</strong>"
+   "e": "<span class=\"mnemo-phrase\">L'écriture cunéiforme apparaît en Mésopotamie vers <strong>3000 avant Jésus-Christ</strong>.</span> Ses signes en forme de clous sont tracés avec un roseau taillé dans l'argile humide. Les scribes s'en servent d'abord pour compter les récoltes et les troupeaux.",
+   "p": "L'écriture cunéiforme apparaît en Mésopotamie vers <strong>3000 avant Jésus-Christ</strong>.",
+   "x": "Ses signes en forme de clous sont tracés avec un roseau taillé dans l'argile humide. Les scribes s'en servent d'abord pour compter les récoltes et les troupeaux."
   },
   "q1um6x52": {
    "q": "Quelle œuvre raconte cette histoire ? Un éléphant à carreaux de toutes les couleurs voudrait être gris comme les autres."
@@ -2317,7 +2325,10 @@
     "La masacre de San Bartolomé, por François Dubois.jpg",
     "François Dubois, \"Le Massacre de la Saint-Barthélemy\", 1580 environ"
    ],
-   "legOu": "c"
+   "legOu": "c",
+   "p": "Le massacre de la Saint-Barthélemy date de <strong>1572</strong>.",
+   "x": "Dans la nuit du 24 août, à Paris, des milliers de protestants sont tués par des catholiques. C'est l'épisode le plus sanglant des guerres de Religion.",
+   "e": "<span class=\"mnemo-phrase\">Le massacre de la Saint-Barthélemy date de <strong>1572</strong>.</span> Dans la nuit du 24 août, à Paris, des milliers de protestants sont tués par des catholiques. C'est l'épisode le plus sanglant des guerres de Religion."
   },
   "qnwndcu": {
    "doc": [
@@ -2409,7 +2420,10 @@
    "docOu": "c",
    "sansImages": [
     "f:battle of issus mosaic museo archeologico nazionale naples 2013 05 16 16 25 06 bw"
-   ]
+   ],
+   "p": "Les conquêtes d'Alexandre le Grand ont lieu <strong>de 336 à 323 avant Jésus-Christ</strong>.",
+   "x": "En une dizaine d'années, le jeune roi de Macédoine conquiert l'immense Empire perse. Son empire va de la Grèce jusqu'à l'Inde.",
+   "e": "<span class=\"mnemo-phrase\">Les conquêtes d'Alexandre le Grand ont lieu <strong>de 336 à 323 avant Jésus-Christ</strong>.</span> En une dizaine d'années, le jeune roi de Macédoine conquiert l'immense Empire perse. Son empire va de la Grèce jusqu'à l'Inde."
   },
   "q11avcmj": {
    "q": "Aux VIIIe et IXe siècles, dans quelle langue est-ce que les savants de Bagdad ont traduit les livres grecs ?"
@@ -2460,7 +2474,10 @@
     "Benjamin-Constant-The Entry of Mahomet II into Constantinople-1876.jpg",
     " Jean-Joseph Benjamin-Constant, \"L’Entrée du sultan Mehmet II à Constantinople le vingt-neuf mai 1453\", 1876"
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "p": "Constantinople est prise par les Turcs ottomans en <strong>1453</strong>.",
+   "x": "Le sultan Mehmet II s'empare de la capitale de l'Empire byzantin, qui disparaît. La ville devient Istanbul, la capitale de l'Empire ottoman.",
+   "e": "<span class=\"mnemo-phrase\">Constantinople est prise par les Turcs ottomans en <strong>1453</strong>.</span> Le sultan Mehmet II s'empare de la capitale de l'Empire byzantin, qui disparaît. La ville devient Istanbul, la capitale de l'Empire ottoman."
   },
   "q4xw9e1": {
    "legOu": "c"
@@ -2512,9 +2529,9 @@
     "Jean-Baptiste Auguste Leloir, \"Homère\", 1841"
    ],
    "docOu": "c",
-   "p": "Les poèmes d'Homère datent du <strong>VIIIe siècle av. J.-C.</strong>. \"L'Iliade\" évoque la guerre de Troie, \"l'Odyssée\", le retour d'Ulysse dans sa patrie.",
-   "x": "",
-   "e": "<span class=\"mnemo-phrase\">Les poèmes d'Homère datent du <strong>VIIIe siècle av. J.-C.</strong>. \"L'Iliade\" évoque la guerre de Troie, \"l'Odyssée\", le retour d'Ulysse dans sa patrie.</span>"
+   "p": "Les poèmes d'Homère datent du <strong>VIIIe siècle avant Jésus-Christ</strong>.",
+   "x": "L'Iliade raconte un épisode de la guerre de Troie, et l'Odyssée le long retour d'Ulysse dans sa patrie. Tous les Grecs connaissaient ces récits.",
+   "e": "<span class=\"mnemo-phrase\">Les poèmes d'Homère datent du <strong>VIIIe siècle avant Jésus-Christ</strong>.</span> L'Iliade raconte un épisode de la guerre de Troie, et l'Odyssée le long retour d'Ulysse dans sa patrie. Tous les Grecs connaissaient ces récits."
   },
   "q15ezmw5": {
    "doc": [
@@ -2643,7 +2660,9 @@
    "e": "<span class=\"mnemo-phrase\">L'apparition de la roue date d'environ <strong>4000 av. J.-C.</strong></span> Elle a d'abord servi aux potiers, pour façonner des vases bien ronds, puis aux chariots, fixée sur un essieu. On en trouve les plus anciennes traces en Mésopotamie et en Europe centrale."
   },
   "q2sgr8l": {
-   "e": "Le début du Néolithique au Proche-Orient date d'environ <strong>10 000 av. J.-C.</strong>"
+   "e": "<span class=\"mnemo-phrase\">Le Néolithique commence au Proche-Orient vers <strong>10 000 avant Jésus-Christ</strong>.</span> C'est le moment où des hommes commencent à cultiver des plantes et à élever des animaux. Ils cessent alors de suivre les troupeaux et s'installent dans des villages.",
+   "p": "Le Néolithique commence au Proche-Orient vers <strong>10 000 avant Jésus-Christ</strong>.",
+   "x": "C'est le moment où des hommes commencent à cultiver des plantes et à élever des animaux. Ils cessent alors de suivre les troupeaux et s'installent dans des villages."
   },
   "q21mrms": {
    "sansImages": [
@@ -2664,7 +2683,10 @@
     "Louis XIV in Armour.jpg",
     "Louis XIV en 1661"
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "p": "Louis XIV gouverne seul à partir de <strong>1661</strong>.",
+   "x": "À la mort du cardinal Mazarin, qui gouvernait pour lui, il décide de ne plus avoir de Premier ministre. Il commence ainsi à exercer une monarchie absolue.",
+   "e": "<span class=\"mnemo-phrase\">Louis XIV gouverne seul à partir de <strong>1661</strong>.</span> À la mort du cardinal Mazarin, qui gouvernait pour lui, il décide de ne plus avoir de Premier ministre. Il commence ainsi à exercer une monarchie absolue."
   },
   "q1o3tqvc": {
    "q": "Quel problème menace les stations de ski de basse altitude ?",
@@ -2699,6 +2721,81 @@
   },
   "q16nz3w4": {
    "q": "Dans quelle ville siège le Parlement européen, que Simone Veil a présidé à partir de 1979 ?"
+  },
+  "q1muffx4": {
+   "p": "L'Empire romain d'Occident prend fin en <strong>476</strong>.",
+   "x": "Cette année-là, le dernier empereur romain d'Occident est renversé par un chef germain. Cette date marque traditionnellement le début du Moyen Âge.",
+   "e": "<span class=\"mnemo-phrase\">L'Empire romain d'Occident prend fin en <strong>476</strong>.</span> Cette année-là, le dernier empereur romain d'Occident est renversé par un chef germain. Cette date marque traditionnellement le début du Moyen Âge."
+  },
+  "q1rvtu9s": {
+   "p": "L'Hégire date de <strong>622</strong>.",
+   "x": "Cette année-là, Mahomet quitte La Mecque pour la ville de Médine. Cet événement marque le début du calendrier musulman.",
+   "e": "<span class=\"mnemo-phrase\">L'Hégire date de <strong>622</strong>.</span> Cette année-là, Mahomet quitte La Mecque pour la ville de Médine. Cet événement marque le début du calendrier musulman."
+  },
+  "qotx44o": {
+   "p": "Luther lance la Réforme en <strong>1517</strong>.",
+   "x": "Ce moine allemand dénonce la vente des indulgences par l'Église. Ses partisans, qui refusent l'autorité du pape, sont appelés les protestants.",
+   "e": "<span class=\"mnemo-phrase\">Luther lance la Réforme en <strong>1517</strong>.</span> Ce moine allemand dénonce la vente des indulgences par l'Église. Ses partisans, qui refusent l'autorité du pape, sont appelés les protestants."
+  },
+  "q1guxeex": {
+   "p": "L'édit de Nantes date de <strong>1598</strong>.",
+   "x": "Par cet édit, le roi Henri IV accorde aux protestants la liberté de culte dans certains lieux. Il met fin aux guerres de Religion.",
+   "e": "<span class=\"mnemo-phrase\">L'édit de Nantes date de <strong>1598</strong>.</span> Par cet édit, le roi Henri IV accorde aux protestants la liberté de culte dans certains lieux. Il met fin aux guerres de Religion."
+  },
+  "q1hzhd2t": {
+   "p": "Au Néolithique, <strong>certains hommes deviennent agriculteurs et éleveurs, et s'installent dans des villages</strong>.",
+   "x": "Ils cessent d'être des chasseurs-cueilleurs nomades et deviennent sédentaires. Ce changement commence au Proche-Orient, vers 10 000 avant Jésus-Christ.",
+   "e": "<span class=\"mnemo-phrase\">Au Néolithique, <strong>certains hommes deviennent agriculteurs et éleveurs, et s'installent dans des villages</strong>.</span> Ils cessent d'être des chasseurs-cueilleurs nomades et deviennent sédentaires. Ce changement commence au Proche-Orient, vers 10 000 avant Jésus-Christ."
+  },
+  "q14lf85r": {
+   "p": "L'écriture est inventée dans l'Orient ancien <strong>pour compter les récoltes, noter les lois et gérer les premiers États</strong>.",
+   "x": "Les rois et les temples ont besoin de savoir ce qui est récolté, stocké et dû en impôts. Les scribes, à leur service, notent tout sur des tablettes ou des papyrus.",
+   "e": "<span class=\"mnemo-phrase\">L'écriture est inventée dans l'Orient ancien <strong>pour compter les récoltes, noter les lois et gérer les premiers États</strong>.</span> Les rois et les temples ont besoin de savoir ce qui est récolté, stocké et dû en impôts. Les scribes, à leur service, notent tout sur des tablettes ou des papyrus."
+  },
+  "q1amt3ia": {
+   "p": "Ce qui distingue le judaïsme, c'est que <strong>les Hébreux croient en un dieu unique</strong> : c'est le premier monothéisme.",
+   "x": "Le judaïsme ne reconnaît qu'un seul Dieu, Yahvé. Les autres peuples de l'Orient ancien, les Égyptiens ou les Mésopotamiens, sont polythéistes : ils adorent de nombreux dieux.",
+   "e": "<span class=\"mnemo-phrase\">Ce qui distingue le judaïsme, c'est que <strong>les Hébreux croient en un dieu unique</strong> : c'est le premier monothéisme.</span> Le judaïsme ne reconnaît qu'un seul Dieu, Yahvé. Les autres peuples de l'Orient ancien, les Égyptiens ou les Mésopotamiens, sont polythéistes : ils adorent de nombreux dieux."
+  },
+  "q9fhjen": {
+   "p": "Malgré leurs cités rivales, les Grecs sont unis par <strong>la même langue, les mêmes dieux, les mêmes récits, et de grands sanctuaires comme Olympie</strong>.",
+   "x": "Ils se sentent appartenir à un même monde, qu'ils appellent l'Hellade. Ceux qui ne parlent pas grec, ils les appellent les barbares.",
+   "e": "<span class=\"mnemo-phrase\">Malgré leurs cités rivales, les Grecs sont unis par <strong>la même langue, les mêmes dieux, les mêmes récits, et de grands sanctuaires comme Olympie</strong>.</span> Ils se sentent appartenir à un même monde, qu'ils appellent l'Hellade. Ceux qui ne parlent pas grec, ils les appellent les barbares."
+  },
+  "q1qqhhn3": {
+   "p": "La limite de la démocratie athénienne, c'est que <strong>les femmes, les étrangers et les esclaves n'ont pas le droit d'y participer</strong>.",
+   "x": "Seuls les hommes nés d'un père et d'une mère athéniens sont citoyens. Ils ne représentent qu'un habitant sur dix environ.",
+   "e": "<span class=\"mnemo-phrase\">La limite de la démocratie athénienne, c'est que <strong>les femmes, les étrangers et les esclaves n'ont pas le droit d'y participer</strong>.</span> Seuls les hommes nés d'un père et d'une mère athéniens sont citoyens. Ils ne représentent qu'un habitant sur dix environ."
+  },
+  "qwfq93": {
+   "p": "Du VIe au XIIIe siècle se côtoient <strong>l'Empire byzantin, l'Europe chrétienne de l'Ouest et le monde musulman</strong>.",
+   "x": "À l'est, l'Empire byzantin est chrétien et parle grec ; à l'ouest, l'Europe de Charlemagne est chrétienne et latine. Au sud, l'islam se répand de l'Espagne jusqu'à l'Inde.",
+   "e": "<span class=\"mnemo-phrase\">Du VIe au XIIIe siècle se côtoient <strong>l'Empire byzantin, l'Europe chrétienne de l'Ouest et le monde musulman</strong>.</span> À l'est, l'Empire byzantin est chrétien et parle grec ; à l'ouest, l'Europe de Charlemagne est chrétienne et latine. Au sud, l'islam se répand de l'Espagne jusqu'à l'Inde."
+  },
+  "qso0lat": {
+   "p": "Non : <strong>chrétiens et musulmans se font parfois la guerre, mais ils échangent aussi des marchandises et des savoirs</strong>.",
+   "x": "Les croisades les opposent, mais les marchands commercent sans cesse autour de la Méditerranée. Les savants chrétiens apprennent beaucoup des livres arabes.",
+   "e": "<span class=\"mnemo-phrase\">Non : <strong>chrétiens et musulmans se font parfois la guerre, mais ils échangent aussi des marchandises et des savoirs</strong>.</span> Les croisades les opposent, mais les marchands commercent sans cesse autour de la Méditerranée. Les savants chrétiens apprennent beaucoup des livres arabes."
+  },
+  "qjs3ng0": {
+   "p": "La société féodale est organisée <strong>par des liens entre seigneurs et vassaux, avec des paysans qui travaillent la terre et une Église qui encadre toute la vie</strong>.",
+   "x": "Un seigneur, le suzerain, donne une terre, le fief, à un vassal qui lui jure fidélité. Les paysans, les plus nombreux, travaillent sur les terres des seigneurs.",
+   "e": "<span class=\"mnemo-phrase\">La société féodale est organisée <strong>par des liens entre seigneurs et vassaux, avec des paysans qui travaillent la terre et une Église qui encadre toute la vie</strong>.</span> Un seigneur, le suzerain, donne une terre, le fief, à un vassal qui lui jure fidélité. Les paysans, les plus nombreux, travaillent sur les terres des seigneurs."
+  },
+  "qmw7kkc": {
+   "p": "L'humanisme et l'imprimerie apportent <strong>de nouvelles idées, qui placent l'homme au centre, et des livres diffusés beaucoup plus largement</strong>.",
+   "x": "Les humanistes relisent les auteurs antiques pour mieux comprendre l'homme. Grâce à l'imprimerie de Gutenberg, leurs idées circulent vite dans toute l'Europe.",
+   "e": "<span class=\"mnemo-phrase\">L'humanisme et l'imprimerie apportent <strong>de nouvelles idées, qui placent l'homme au centre, et des livres diffusés beaucoup plus largement</strong>.</span> Les humanistes relisent les auteurs antiques pour mieux comprendre l'homme. Grâce à l'imprimerie de Gutenberg, leurs idées circulent vite dans toute l'Europe."
+  },
+  "q5bus9c": {
+   "p": "La face sombre de la rencontre avec l'Amérique, c'est <strong>la conquête et la mort de millions d'Amérindiens</strong>.",
+   "x": "Les Amérindiens meurent de la guerre, du travail forcé et surtout des maladies venues d'Europe. En un siècle, la population de l'Amérique s'effondre.",
+   "e": "<span class=\"mnemo-phrase\">La face sombre de la rencontre avec l'Amérique, c'est <strong>la conquête et la mort de millions d'Amérindiens</strong>.</span> Les Amérindiens meurent de la guerre, du travail forcé et surtout des maladies venues d'Europe. En un siècle, la population de l'Amérique s'effondre."
+  },
+  "q1cph35u": {
+   "p": "La chrétienté se divise au XVIe siècle <strong>parce qu'avec la Réforme, les protestants se séparent de l'Église catholique</strong>.",
+   "x": "Luther, puis Calvin, refusent l'autorité du pape et veulent une religion plus proche de la Bible. En France, cette division conduit aux guerres de Religion.",
+   "e": "<span class=\"mnemo-phrase\">La chrétienté se divise au XVIe siècle <strong>parce qu'avec la Réforme, les protestants se séparent de l'Église catholique</strong>.</span> Luther, puis Calvin, refusent l'autorité du pape et veulent une religion plus proche de la Bible. En France, cette division conduit aux guerres de Religion."
   }
  },
  "ajouts": []
