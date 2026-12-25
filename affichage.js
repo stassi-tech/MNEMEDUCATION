@@ -1032,7 +1032,7 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
     out = out.replace(/(?<![\p{L}])(sur|parmi)\s+(dix|six|10|6)(?![\p{L}\p{N},.])/giu, (m, p, n) => `${p} ${/^(dix|10)$/i.test(n) ? 'disse' : 'sisse'}`);
     /* 22 déc. 2026 (Stéphane : « deux ans » lu sans liaison) : LA LIAISON APRÈS UN NOMBRE, en lettres ou en chiffres.
        Le nombre est écrit en lettres et sa dernière syllabe est collée au mot qui suit, avec la consonne de liaison :
-       « deux ans » → « deuzan », « 3 enfants » → « troizenfants », « 32 ans » → « trente-deuzan », « cinq ans » → « sinkan ».
+       « deux ans » → « deuzan », « 3 enfants » → « troizenfants », « 32 ans » → « trente-deuzan », « six ans » → « sizan ».
        Les années (1789 ans n'existe pas : un nombre à 4 chiffres sans espace) ne sont pas touchées. */
     out = out.replace(/(?<![\p{L}\p{N},.\u00a0\u202f'’-])((?:\d{1,3}(?:[\u00a0\u202f ]\d{3})+|\d{1,3})|(?:[\p{L}]+-)*(?:un|deux|trois|cinq|six|sept|huit|neuf|dix|vingt|cent|cents))[ \u00a0]((?:h?)[aeiouyéèêâîôûœ][\p{L}'’-]*)/giu, (m, nb, mot) => {
       const w = mot.toLowerCase();
@@ -1046,7 +1046,10 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
         lettres = enLettres(n);
       } else if (/^(un|vingt|cent|neuf)$/i.test(nb) === false && !/^(deux|trois|cinq|six|sept|huit|dix|cents)$/i.test(nb.split('-').pop())) return m;
       const parts = lettres.split(/([ -])/); const der = parts.pop().toLowerCase();
-      const COLLE = { deux: 'deuz', trois: 'troiz', cinq: 'sink', six: 'siz', sept: 'sèt', huit: 'huit', dix: 'diz', vingt: 'vint', cent: 'sent', cents: 'senz', vingts: 'vinz', un: (/\d/.test(nb) ? 'unn' : null), neuf: (/^(ans|heures|hommes)$/.test(w) ? 'neuv' : 'neuf') };
+      const COLLE = { deux: 'deuz', trois: 'troiz', six: 'siz', sept: 'sèt', huit: 'huit', dix: 'diz', vingt: 'vint', cent: 'sent', cents: 'senz', vingts: 'vinz', un: (/\d/.test(nb) ? 'unn' : null), neuf: (/^(ans|heures|hommes)$/.test(w) ? 'neuv' : 'neuf') };
+      /* v114 (24 déc. 2026, Stéphane : « cinq heures » lu comme le verbe anglais « to sink ») : le q de « cinq » s'entend toujours,
+         la liaison se fait donc toute seule ; on laisse le mot écrit normalement (« 5 heures » → « cinq heures »). */
+      if (der === 'cinq') return parts.join('') + (/\d/.test(nb) ? der : nb.split('-').pop()) + ' ' + mot;
       const c = COLLE[der];
       if (!c) return m;
       const mot2 = (w === 'ans' ? 'an' : mot.replace(/^h/i, ''));
