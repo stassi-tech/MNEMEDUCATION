@@ -604,7 +604,7 @@
     cles.sort((a, b) => (/^th[45]-/.test(a) ? 1 : 0) - (/^th[45]-/.test(b) ? 1 : 0));
     let quiz = null, x = null;
     for (const k of cles) { const t = QUIZ[k].find((y) => y && CLES.get(y) === cle); if (t) { quiz = k; x = t; break; } }
-    if (!x) { alert(`La question n° ${num} n'est dans aucun quiz : elle se trouve sans doute dans un film ou un exercice.`); return false; }
+    if (!x) { if (typeof window.mnemoVoirHorsQuiz === 'function' && window.mnemoVoirHorsQuiz(cle, `Question n° ${(N.lettre || '')}${num}`)) return true; alert(`La question n° ${num} n'est dans aucun quiz ni aucun exercice : elle se trouve dans un film.`); return false; }
     const enonce = plat(estTuple(x) ? x[0] : x.q);
     if (typeof openGame !== 'function') return false;
     openGame({ quiz, n: 999, titre: `Question n° ${(N.lettre || '')}${num}` });
@@ -629,7 +629,7 @@
     };
     if (document.body) pose(); else document.addEventListener('DOMContentLoaded', pose);
   })();
-  window.MNEMO_CORRECTIONS = { allerA, inventaire, applique, figureDoc, urlImage, cle: (x) => CLES.get(x), version: 'v14' };
+  window.MNEMO_CORRECTIONS = { allerA, inventaire, applique, figureDoc, urlImage, cle: (x) => CLES.get(x), version: 'v15' };
   surveilleImagesLocales();
   if (ATELIER) return;
   brancheImages();
