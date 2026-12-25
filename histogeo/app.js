@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v121';
+const APP_VERSION = 'v122';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -916,7 +916,7 @@ const BANQUES_EXERCICES = [];
 function genBanque(B, notion) {
   BANQUES_EXERCICES.push([B, notion]);
   let recents = [];
-  return (p) => {
+  const g = (p) => {
     const neuf = (L) => L.filter((x) => !recents.includes(x));
     const faciles = B.filter((x) => !x.n), dures = B.filter((x) => x.n);
     const voulu = p < 0.45 || !dures.length ? faciles : dures;
@@ -927,6 +927,8 @@ function genBanque(B, notion) {
     recents = [...recents, x].slice(-(B.length - 1));
     return depuisBanque(x, notion);
   };
+  g.banque = B;   /* 26 déc. 2026 : le quiz 3 du thème reprend les questions de l'exercice */
+  return g;
 }
 function depuisBanque(x, notion) {
   let figure;
@@ -942,7 +944,9 @@ function depuisBanque(x, notion) {
 /* une partie avec des questions fabriquées (cartes, frise) et des questions de banque, mélangées */
 function genMixte(B, notion, fab, part = 0.4) {
   const g = genBanque(B, notion);
-  return (p) => (Math.random() < part ? fab(p) : g(p));
+  const m = (p) => (Math.random() < part ? fab(p) : g(p));
+  m.banque = B;
+  return m;
 }
 /* fabrique une question de carte : « Quel est ce fleuve ? » avec trois autres du même genre pour leurrer */
 /* 22 déc. 2026 (Stéphane : « chaque réponse : une phrase avec la réponse en jaune, puis une explication ») : CE QU'IL FAUT
@@ -14039,7 +14043,7 @@ const QUIZ_THEMES_PLUS = {
     { q: "En 1991, qui a retrouvé Ötzi, dans un glacier des Alpes ?", r: 'deux randonneurs', f: ['un pilote d’hélicoptère', 'des enfants en classe de neige'],
       e: "Ce sont <strong>deux randonneurs</strong> qui ont aperçu son corps, sorti de la glace. Ils croyaient d'abord avoir trouvé un alpiniste mort récemment. Les savants ont découvert ensuite qu'il avait plus de cinq mille ans." },
   ] },
-  'ce-rome': { culture: [
+  'ce-rome': { cours: [{"q": "Chez les Gaulois, qui étaient à la fois prêtres et juges ?", "r": "les druides", "f": ["les gladiateurs", "les sénateurs"], "e": "C'étaient <strong>les druides</strong>. Ils dirigeaient les cérémonies religieuses, rendaient la justice et transmettaient les connaissances, par la parole, car ils n'écrivaient pas leurs savoirs."}, {"q": "Quel objet est-ce que les Gaulois ont inventé, pour conserver et transporter le vin ?", "r": "le tonneau", "f": ["l'amphore", "la bouteille en verre"], "e": "Les Gaulois ont inventé <strong>le tonneau</strong>, en bois. Il était plus solide et plus léger que l'amphore en terre cuite des Romains, qui se cassait facilement."}, {"q": "En 52 avant Jésus-Christ, avant Alésia, où est-ce que Vercingétorix avait d'abord battu Jules César ?", "r": "à Gergovie", "f": ["à Lutèce", "à Rome"], "e": "Il l'avait battu <strong>à Gergovie</strong>, près de l'actuelle Clermont-Ferrand, en Auvergne. Quelques mois plus tard, César prend sa revanche à Alésia."}, {"q": "En 52 avant Jésus-Christ, à Alésia, comment est-ce que Jules César a obligé les Gaulois à se rendre ?", "r": "il a entouré la ville de murs, pour les affamer", "f": ["il a creusé un tunnel sous la ville", "il les a payés avec de l'or"], "e": "César <strong>a entouré la ville de murs, pour les affamer</strong>. Personne ne pouvait plus entrer ni sortir ; affamés, les Gaulois ont dû se rendre, et Vercingétorix a déposé les armes."}, {"q": "Dans une ville romaine, qu'est-ce qu'on fait sur le forum ?", "r": "du commerce, on rend la justice et on discute", "f": ["on regarde des combats de gladiateurs", "on se baigne dans l'eau chaude"], "e": "Sur le forum, on fait <strong>du commerce, on rend la justice et on discute</strong>. C'est le cœur de la ville ; les combats de gladiateurs ont lieu à l'amphithéâtre, et les bains aux thermes."}, {"q": "Dans un aqueduc romain, comment est-ce que l'eau avance jusqu'à la ville ?", "r": "grâce à une pente très faible", "f": ["grâce à des pompes électriques", "portée par des esclaves dans des seaux"], "e": "L'eau avance <strong>grâce à une pente très faible</strong> : elle descend toute seule, doucement, sur des dizaines de kilomètres. Les ingénieurs romains calculaient cette pente avec une grande précision."}, {"q": "Dans la Gaule romaine, quelle ville est devenue Paris ?", "r": "Lutèce", "f": ["Alésia", "Nîmes"], "e": "C'est <strong>Lutèce</strong>. On peut encore y visiter des thermes construits il y a environ dix-huit siècles, et les arènes de Lutèce, un amphithéâtre."}, {"q": "Dans la Gaule romaine, quel monument de Nîmes est un amphithéâtre encore debout ?", "r": "les arènes de Nîmes", "f": ["la Maison carrée", "le pont du Gard"], "e": "Ce sont <strong>les arènes de Nîmes</strong>. On y regardait les combats de gladiateurs ; la Maison carrée, elle, est un temple, et le pont du Gard un aqueduc."}, {"q": "Dans l'Empire romain, qui étaient souvent les esclaves ?", "r": "des prisonniers de guerre", "f": ["des citoyens romains riches", "des sénateurs"], "e": "C'étaient souvent <strong>des prisonniers de guerre</strong>. Ils travaillaient sans être payés, dans les maisons, les champs et les mines, et appartenaient à un maître."}, {"q": "En 476, qui se partagent l'ancien Empire romain d'Occident ?", "r": "des rois venus de Germanie, comme les Francs", "f": ["les Gaulois de Vercingétorix", "les rois de France capétiens"], "e": "Ce sont <strong>des rois venus de Germanie, comme les Francs</strong>. Le dernier empereur romain d'Occident perd son trône : c'est la fin de l'Antiquité et le début du Moyen Âge."}], culture: [
     { q: "Quel empereur des Français a fait élever la grande statue de Vercingétorix à Alésia, en 1865 ?", r: 'Napoléon III', f: ['Napoléon Ier', 'Louis XIV'],
       e: "C'est <strong>Napoléon III</strong>, le neveu de Napoléon Ier. Il s'intéressait beaucoup à l'histoire des Gaulois et a fait fouiller le site d'Alésia. Louis XIV, lui, était roi, bien avant." },
     { q: "Comment est-ce que Vercingétorix est représenté sur sa statue d'Alésia, au XIXe siècle ?", r: 'avec une grande moustache et de longs cheveux', f: ['avec un casque romain et une toge', 'avec une couronne et un manteau royal'],
@@ -14316,10 +14320,14 @@ const estCulture = (x) => { const t = `${String((x && x.q) || '').replace(/<[^>]
       const plus = QUIZ_THEMES_PLUS[th.jeu] || {};
       /* les films du thème : ceux placés juste après l'exercice (et ceux de la carte antique, pour Rome) */
       const films = SAVANTS.filter((s) => s.partie === partie && s.questions && (s.apres === th.jeu || THEMES_FILM[s.apres] === th.jeu));
-      const tous = [...QUIZ[cleCours].filter((x) => themeDe(x) === th.jeu), ...(plus.cours || [])];
+      /* 26 déc. 2026 (Stéphane : « le quiz 3 doit être cumulatif, avec deux fois plus de questions ») : les questions du quiz 1,
+         celles de l'exercice (sauf celles qui ont besoin d'une carte ou d'une frise au tableau), puis les questions nouvelles */
+      const q1 = QUIZ[cleCours].filter((x) => themeDe(x) === th.jeu);
+      const banque = ((GEN[th.jeu] && GEN[th.jeu].banque) || []).filter((x) => !x.carte && !x.frise && !q1.some((y) => y.q === x.q));
+      const tous = [...q1, ...banque, ...(plus.cours || [])];
       const cours = tous.filter((x) => !estCulture(x));
       const culture = [...tous.filter(estCulture), ...films.filter((f) => f.sorte !== 'lecture').flatMap((s) => s.questions.filter(pasCours).map((x) => diapoAvecNom(s, x))), ...(plus.culture || [])];
-      if (cours.length >= 4) { const k = `th4-${th.jeu}`; QUIZ[k] = cours; NOTION_QUIZ[k] = `Approfondir : ${titre}`; sous4.push({ titre, quiz: k, n: Math.min(12, cours.length), nb: cours.length, bilan: th.jeu }); }
+      if (cours.length >= 4) { const k = `th4-${th.jeu}`; QUIZ[k] = cours; NOTION_QUIZ[k] = `Approfondir : ${titre}`; sous4.push({ titre, quiz: k, n: Math.min(30, cours.length), nb: cours.length, bilan: th.jeu }); }
       if (culture.length >= 4) { const k = `th5-${th.jeu}`; QUIZ[k] = culture; NOTION_QUIZ[k] = `Culture : ${titre}`; sous5.push({ titre, quiz: k, n: Math.min(12, culture.length), nb: culture.length, bilan: th.jeu, bilanCulture: true }); }
     });
     const consigne = (genre) => `<strong>Approfondir un thème</strong> : des questions ${genre} sur ce seul thème du programme, dont certaines plus précises que dans les quiz 1 et 2. Si tu te trompes, tu as droit à un deuxième essai.`;
