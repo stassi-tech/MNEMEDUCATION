@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v108';
+const APP_VERSION = 'v109';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -3299,7 +3299,7 @@ const CARTES_FORCEES = [
   [/une énergie qui ne s'épuise pas/, []],
   [/phénomène qui réchauffe la Terre/, []],
   [/apparition de la roue/, []],   /* 25 déc. 2026 (Stéphane, H886) : les photos de la roue, pas de carte */
-  [/prise de Bagdad par les Mongols/, ["monde|region:l'Empire mongol", 'monde|route:vers la Chine', "monde|route:vers l'Iran et Bagdad", "monde|route:vers la Russie et l'Europe", 'monde|lieu:Karakorum', 'monde|lieu:Pékin', 'monde|lieu:Bagdad']],   /* 25 déc. 2026 (Stéphane, H898) */   /* 24 déc. 2026 (Stéphane, H949) : le schéma de l'effet de serre */   /* 24 déc. 2026 (Stéphane, H947) : le logo seul */   /* 24 déc. 2026 (Stéphane, H946) : la carte de l'IDH de Commons suffit */
+  [/prise de Bagdad par les Mongols/, []],   /* 25 déc. 2026 (Stéphane) : la carte animée de l'expansion mongole la remplace (images-quiz.json) */
   [/trois grands (<strong>)?foyers de peuplement/, ["monde|region:l'Asie de l'Est", "monde|region:l'Asie du Sud", "monde|region:l'Europe"]],   /* 24 déc. 2026 (Stéphane, H939) */
   [/quel empire est-ce qu'Alexandre le Grand a conquis/, ["monde|region:l'Empire perse", 'monde|region:la Macédoine']],   /* 24 déc. 2026 (Stéphane) : la carte de l'Empire perse */
   [/Colomb/, ['monde|route:le premier voyage de Colomb', 'monde|lieu:Palos', 'monde|lieu:les Antilles']],   /* 23 déc. 2026 (Stéphane) : le tracé du voyage, de l'Espagne aux Antilles */   /* 23 déc. 2026 (Stéphane) : la question du miroir ne demande pas de lieu : pas de carte */
@@ -13632,7 +13632,7 @@ function ouvreBilanTheme(id, nom, lance, culture) {
 /* le bouton « Approfondir » sous la correction courte des quiz 1 à 3 */
 (function () {
   const st = document.createElement('style');
-  st.textContent = '.hg-approfondir{display:block;margin:10px auto 0;font:600 .62em system-ui,sans-serif;color:#f6e7a8;background:transparent;border:1px solid rgba(246,231,168,.6);border-radius:16px;padding:4px 14px;cursor:pointer}.hg-approfondir:hover{background:rgba(246,231,168,.12)}'
+  st.textContent = '.hg-approfondir{display:block;margin:10px auto 0;font:600 .62em system-ui,sans-serif;color:#f6e7a8;background:transparent;border:1px solid rgba(246,231,168,.6);border-radius:16px;padding:4px 14px;cursor:pointer}.hg-approfondir:hover{background:rgba(246,231,168,.12)}#nat-sentence .hg-suite{color:#ffb15c}.hg-revenir{color:#ffb15c;border-color:rgba(255,177,92,.6)}'
     /* Stéphane : « niveau supérieur égale meilleur lecteur, capable de lire des caractères un peu plus fins » : la correction
        longue s'écrit un peu plus petit, pour tenir sur un écran d'ordinateur avec ses images */
     + '';
@@ -13643,20 +13643,34 @@ function ouvreBilanTheme(id, nom, lance, culture) {
 function retrecit(span) {
   try { const f = parseFloat(getComputedStyle(span).fontSize); if (f && !span.dataset.retreci) { span.style.fontSize = `${Math.round(f * 0.85 * 10) / 10}px`; span.style.lineHeight = '1.45'; span.dataset.retreci = '1'; } } catch (e) {}
 }
+/* 25 déc. 2026 (Stéphane : « comment un joueur peut s'améliorer : quand on lit la deuxième explication, on doit pouvoir revenir
+   en arrière, voir ce qui a été rajouté ; et ce qui est rajouté, dans une autre couleur, l'orange ») : la suite s'écrit en orange,
+   et un bouton « ↩ Revenir à la correction courte » permet de comparer les deux niveaux, autant de fois qu'on veut. */
 function boutonApprofondir(q, span) {
-  if (q && q.approfondie && span) { retrecit(span); return; }
-  if (!q || q.approfondie || !span) return;
-  const lg = approfondiDe(q); if (!lg) return;
-  span.insertAdjacentHTML('beforeend', '<button type="button" class="hg-approfondir">🔎 Approfondir</button>');
-  span.querySelector('.hg-approfondir').addEventListener('click', (ev) => {
-    ev.stopPropagation();
-    q.explication = lg; q.approfondie = true;
-    retrecit(span);
-    span.innerHTML = typeof nbspFr === 'function' ? nbspFr(lg) : lg;
-    /* la voix enchaîne sur la suite, sans reprendre le début ni couper la phrase en cours */
-    const suite = String(SUITES_APPROFONDIES[cleEnonce(q)] || '').replace(/<[^>]+>/g, ' ');
-    try { if (typeof speak === 'function') speak(typeof voixMaths === 'function' ? voixMaths(suite) : suite, 'femme', 'phrase', true); } catch (x) {}
-  });
+  if (q && q.approfondie && span && !q.court0) { retrecit(span); return; }
+  if (!q || !span) return;
+  const s = SUITES_APPROFONDIES[cleEnonce(q)]; if (!s) return;
+  const court = q.court0 || q.explication, long = `${court} <span class="hg-suite">${s}</span>`;
+  q.court0 = court;
+  const fmt = (t) => (typeof nbspFr === 'function' ? nbspFr(t) : t);
+  const taille0 = span.style.fontSize, ligne0 = span.style.lineHeight;
+  const montre = (approfondi) => {
+    if (approfondi) { retrecit(span); span.innerHTML = fmt(long); q.explication = long; q.approfondie = true; }
+    else { span.style.fontSize = taille0; span.style.lineHeight = ligne0; delete span.dataset.retreci; span.innerHTML = fmt(court); q.explication = court; q.approfondie = false; }
+    span.insertAdjacentHTML('beforeend', approfondi
+      ? '<button type="button" class="hg-approfondir hg-revenir">↩ Revenir à la correction courte</button>'
+      : '<button type="button" class="hg-approfondir">🔎 Approfondir</button>');
+    span.querySelector('.hg-approfondir').addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      montre(!approfondi);
+      if (!approfondi) {
+        /* la voix enchaîne sur la suite, sans reprendre le début ni couper la phrase en cours */
+        const suite = String(s).replace(/<[^>]+>/g, ' ');
+        try { if (typeof speak === 'function') speak(typeof voixMaths === 'function' ? voixMaths(suite) : suite, 'femme', 'phrase', true); } catch (x) {}
+      } else { try { speechSynthesis.cancel(); } catch (x) {} }
+    });
+  };
+  montre(false);
 }
 
 /* ============================================================

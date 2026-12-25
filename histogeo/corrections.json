@@ -2380,7 +2380,10 @@
    "doc": [
     "Jacques-Louis David - Le Sacre de Napoléon.jpg",
     "\"Le Sacre de Napoléon\", par Jacques-Louis David"
-   ]
+   ],
+   "p": "Napoléon devient empereur en <strong>1804</strong>.",
+   "x": "Le 2 décembre, à Notre-Dame de Paris, Bonaparte se couronne lui-même empereur des Français. Il garde certaines conquêtes de la Révolution, mais gouverne seul.",
+   "e": "<span class=\"mnemo-phrase\">Napoléon devient empereur en <strong>1804</strong>.</span> Le 2 décembre, à Notre-Dame de Paris, Bonaparte se couronne lui-même empereur des Français. Il garde certaines conquêtes de la Révolution, mais gouverne seul."
   },
   "qvzp99j": {
    "q": "Pendant la Seconde Guerre mondiale, quel était le symbole de la France libre du général de Gaulle ?"
@@ -2882,6 +2885,246 @@
    "p": "La démocratie règle les débats sur ces valeurs <strong>par la discussion et par la loi, en écoutant les différents points de vue</strong>.",
    "x": "Dans une démocratie, on a le droit de ne pas être d'accord. Les désaccords se règlent par le débat et par le vote, jamais par la violence.",
    "e": "<span class=\"mnemo-phrase\">La démocratie règle les débats sur ces valeurs <strong>par la discussion et par la loi, en écoutant les différents points de vue</strong>.</span> Dans une démocratie, on a le droit de ne pas être d'accord. Les désaccords se règlent par le débat et par le vote, jamais par la violence."
+  },
+  "qzwatng": {
+   "p": "Le premier volume de l'Encyclopédie paraît en <strong>1751</strong>.",
+   "x": "Dirigée par Diderot et d'Alembert, elle veut rassembler toutes les connaissances de son temps. C'est l'œuvre majeure des Lumières.",
+   "e": "<span class=\"mnemo-phrase\">Le premier volume de l'Encyclopédie paraît en <strong>1751</strong>.</span> Dirigée par Diderot et d'Alembert, elle veut rassembler toutes les connaissances de son temps. C'est l'œuvre majeure des Lumières."
+  },
+  "q1xno525": {
+   "p": "La déclaration d'indépendance des États-Unis date de <strong>1776</strong>.",
+   "x": "Le 4 juillet, treize colonies anglaises d'Amérique du Nord se déclarent indépendantes du roi d'Angleterre. Elles forment un nouveau pays, les États-Unis.",
+   "e": "<span class=\"mnemo-phrase\">La déclaration d'indépendance des États-Unis date de <strong>1776</strong>.</span> Le 4 juillet, treize colonies anglaises d'Amérique du Nord se déclarent indépendantes du roi d'Angleterre. Elles forment un nouveau pays, les États-Unis."
+  },
+  "q1lgfd7y": {
+   "p": "La Révolution française commence en <strong>1789</strong>.",
+   "x": "Les Français mettent fin à la monarchie absolue et aux privilèges de la noblesse et du clergé. Le 26 août, ils proclament la Déclaration des droits de l'homme et du citoyen.",
+   "e": "<span class=\"mnemo-phrase\">La Révolution française commence en <strong>1789</strong>.</span> Les Français mettent fin à la monarchie absolue et aux privilèges de la noblesse et du clergé. Le 26 août, ils proclament la Déclaration des droits de l'homme et du citoyen."
+  },
+  "qpbuq1k": {
+   "p": "La Ire République est proclamée en <strong>1792</strong>.",
+   "x": "Le 21 septembre, la Convention abolit la monarchie. Le roi Louis XVI, accusé de trahison, est jugé puis guillotiné au début de l'année suivante.",
+   "e": "<span class=\"mnemo-phrase\">La Ire République est proclamée en <strong>1792</strong>.</span> Le 21 septembre, la Convention abolit la monarchie. Le roi Louis XVI, accusé de trahison, est jugé puis guillotiné au début de l'année suivante."
+  },
+  "q14918rh": {
+   "p": "Le coup d'État de Bonaparte a lieu en <strong>1799</strong>.",
+   "x": "Le jeune général, rendu célèbre par ses victoires en Italie et en Égypte, prend le pouvoir à Paris. C'est la fin de la Révolution.",
+   "e": "<span class=\"mnemo-phrase\">Le coup d'État de Bonaparte a lieu en <strong>1799</strong>.</span> Le jeune général, rendu célèbre par ses victoires en Italie et en Égypte, prend le pouvoir à Paris. C'est la fin de la Révolution."
+  },
+  "q1amf0xv": {
+   "p": "La bataille de Waterloo a lieu en <strong>1815</strong>.",
+   "x": "Napoléon y est définitivement vaincu par les Anglais et les Prussiens, en Belgique. Il est exilé sur l'île de Sainte-Hélène, où il meurt six ans plus tard.",
+   "e": "<span class=\"mnemo-phrase\">La bataille de Waterloo a lieu en <strong>1815</strong>.</span> Napoléon y est définitivement vaincu par les Anglais et les Prussiens, en Belgique. Il est exilé sur l'île de Sainte-Hélène, où il meurt six ans plus tard."
+  },
+  "q961us2": {
+   "p": "Les Trois Glorieuses ont lieu en <strong>1830</strong>.",
+   "x": "Pendant trois jours de juillet, les Parisiens se révoltent contre le roi Charles X, qui voulait supprimer des libertés. Il est remplacé par Louis-Philippe.",
+   "e": "<span class=\"mnemo-phrase\">Les Trois Glorieuses ont lieu en <strong>1830</strong>.</span> Pendant trois jours de juillet, les Parisiens se révoltent contre le roi Charles X, qui voulait supprimer des libertés. Il est remplacé par Louis-Philippe."
+  },
+  "qwodrgp": {
+   "p": "La IIIe République est proclamée en <strong>1870</strong>.",
+   "x": "Le 4 septembre, après la défaite de Napoléon III face à la Prusse, à Sedan, les Parisiens proclament la République. Elle durera jusqu'en 1940.",
+   "e": "<span class=\"mnemo-phrase\">La IIIe République est proclamée en <strong>1870</strong>.</span> Le 4 septembre, après la défaite de Napoléon III face à la Prusse, à Sedan, les Parisiens proclament la République. Elle durera jusqu'en 1940."
+  },
+  "q1hesmh": {
+   "p": "La Commune de Paris a lieu en <strong>1871</strong>.",
+   "x": "Après la défaite contre la Prusse, une partie des Parisiens refuse l'autorité du gouvernement et se gouverne elle-même. La Commune est écrasée dans le sang.",
+   "e": "<span class=\"mnemo-phrase\">La Commune de Paris a lieu en <strong>1871</strong>.</span> Après la défaite contre la Prusse, une partie des Parisiens refuse l'autorité du gouvernement et se gouverne elle-même. La Commune est écrasée dans le sang."
+  },
+  "q18ca2i5": {
+   "p": "La conférence de Berlin se tient <strong>de 1884 à 1885</strong>.",
+   "x": "Les grandes puissances européennes y fixent des règles pour se partager l'Afrique. Aucun Africain n'est invité.",
+   "e": "<span class=\"mnemo-phrase\">La conférence de Berlin se tient <strong>de 1884 à 1885</strong>.</span> Les grandes puissances européennes y fixent des règles pour se partager l'Afrique. Aucun Africain n'est invité."
+  },
+  "q1qtk2i0": {
+   "p": "« J'accuse… ! » d'Émile Zola paraît en <strong>1898</strong>.",
+   "x": "Dans cette lettre ouverte au président de la République, Zola défend le capitaine Dreyfus, condamné à tort. Il accuse l'armée d'avoir caché la vérité.",
+   "e": "<span class=\"mnemo-phrase\">« J'accuse… ! » d'Émile Zola paraît en <strong>1898</strong>.</span> Dans cette lettre ouverte au président de la République, Zola défend le capitaine Dreyfus, condamné à tort. Il accuse l'armée d'avoir caché la vérité."
+  },
+  "q1qehig1": {
+   "p": "La loi de séparation des Églises et de l'État date de <strong>1905</strong>.",
+   "x": "Depuis cette loi, l'État ne reconnaît et ne finance aucune religion. Il garantit à chacun la liberté de croire ou de ne pas croire : c'est la laïcité.",
+   "e": "<span class=\"mnemo-phrase\">La loi de séparation des Églises et de l'État date de <strong>1905</strong>.</span> Depuis cette loi, l'État ne reconnaît et ne finance aucune religion. Il garantit à chacun la liberté de croire ou de ne pas croire : c'est la laïcité."
+  },
+  "q13c0vts": {
+   "p": "La Première Guerre mondiale commence en <strong>1914</strong>.",
+   "x": "Au début du mois d'août, les grandes puissances européennes entrent en guerre les unes contre les autres. La guerre dure plus de quatre ans.",
+   "e": "<span class=\"mnemo-phrase\">La Première Guerre mondiale commence en <strong>1914</strong>.</span> Au début du mois d'août, les grandes puissances européennes entrent en guerre les unes contre les autres. La guerre dure plus de quatre ans."
+  },
+  "q1u4rnuu": {
+   "p": "La bataille de Verdun a lieu en <strong>1916</strong>.",
+   "x": "Elle dure dix mois, de février à décembre, et fait plus de trois cent mille morts. Elle est devenue le symbole de la Grande Guerre.",
+   "e": "<span class=\"mnemo-phrase\">La bataille de Verdun a lieu en <strong>1916</strong>.</span> Elle dure dix mois, de février à décembre, et fait plus de trois cent mille morts. Elle est devenue le symbole de la Grande Guerre."
+  },
+  "q1ur29qs": {
+   "p": "La révolution bolchevique a lieu en Russie en <strong>1917</strong>.",
+   "x": "En octobre, Lénine et les bolcheviks prennent le pouvoir. Ils veulent construire une société communiste, sans propriété privée.",
+   "e": "<span class=\"mnemo-phrase\">La révolution bolchevique a lieu en Russie en <strong>1917</strong>.</span> En octobre, Lénine et les bolcheviks prennent le pouvoir. Ils veulent construire une société communiste, sans propriété privée."
+  },
+  "qy08g2m": {
+   "p": "L'armistice est signé le <strong>11 novembre 1918</strong>.",
+   "x": "Il met fin aux combats de la Première Guerre mondiale. Chaque année, le 11 novembre, on rend hommage aux soldats morts.",
+   "e": "<span class=\"mnemo-phrase\">L'armistice est signé le <strong>11 novembre 1918</strong>.</span> Il met fin aux combats de la Première Guerre mondiale. Chaque année, le 11 novembre, on rend hommage aux soldats morts."
+  },
+  "q1ni76xa": {
+   "p": "Le krach de Wall Street a lieu en <strong>1929</strong>.",
+   "x": "En octobre, la Bourse de New York s'effondre. C'est le début d'une grave crise économique mondiale.",
+   "e": "<span class=\"mnemo-phrase\">Le krach de Wall Street a lieu en <strong>1929</strong>.</span> En octobre, la Bourse de New York s'effondre. C'est le début d'une grave crise économique mondiale."
+  },
+  "qu64fft": {
+   "p": "Hitler devient chancelier d'Allemagne en <strong>1933</strong>.",
+   "x": "Le 30 janvier, il est nommé chef du gouvernement. En quelques mois, il supprime les libertés et installe une dictature.",
+   "e": "<span class=\"mnemo-phrase\">Hitler devient chancelier d'Allemagne en <strong>1933</strong>.</span> Le 30 janvier, il est nommé chef du gouvernement. En quelques mois, il supprime les libertés et installe une dictature."
+  },
+  "q1wiq0r1": {
+   "p": "Le Front populaire arrive au pouvoir en <strong>1936</strong>.",
+   "x": "Cette union des partis de gauche, menée par Léon Blum, gagne les élections. Elle obtient pour les ouvriers les congés payés et la semaine de quarante heures.",
+   "e": "<span class=\"mnemo-phrase\">Le Front populaire arrive au pouvoir en <strong>1936</strong>.</span> Cette union des partis de gauche, menée par Léon Blum, gagne les élections. Elle obtient pour les ouvriers les congés payés et la semaine de quarante heures."
+  },
+  "q1wmo2cm": {
+   "p": "La Seconde Guerre mondiale commence en <strong>1939</strong>.",
+   "x": "Le 1er septembre, l'Allemagne d'Hitler envahit la Pologne. Deux jours plus tard, le Royaume-Uni et la France lui déclarent la guerre.",
+   "e": "<span class=\"mnemo-phrase\">La Seconde Guerre mondiale commence en <strong>1939</strong>.</span> Le 1er septembre, l'Allemagne d'Hitler envahit la Pologne. Deux jours plus tard, le Royaume-Uni et la France lui déclarent la guerre."
+  },
+  "q4rta4f": {
+   "p": "L'appel du général de Gaulle date du <strong>18 juin 1940</strong>.",
+   "x": "Depuis Londres, à la radio de la BBC, il appelle les Français à continuer le combat contre l'Allemagne. C'est l'acte de naissance de la France libre.",
+   "e": "<span class=\"mnemo-phrase\">L'appel du général de Gaulle date du <strong>18 juin 1940</strong>.</span> Depuis Londres, à la radio de la BBC, il appelle les Français à continuer le combat contre l'Allemagne. C'est l'acte de naissance de la France libre."
+  },
+  "qkxjpw3": {
+   "p": "Le débarquement en Normandie a lieu le <strong>6 juin 1944</strong>.",
+   "x": "Ce jour-là, des milliers de soldats alliés débarquent sur les plages normandes. C'est le début de la libération de la France.",
+   "e": "<span class=\"mnemo-phrase\">Le débarquement en Normandie a lieu le <strong>6 juin 1944</strong>.</span> Ce jour-là, des milliers de soldats alliés débarquent sur les plages normandes. C'est le début de la libération de la France."
+  },
+  "q1q77xj1": {
+   "p": "L'Allemagne capitule le <strong>8 mai 1945</strong>.",
+   "x": "C'est la fin de la Seconde Guerre mondiale en Europe. Hitler s'était suicidé quelques jours plus tôt, dans Berlin encerclée par l'Armée rouge.",
+   "e": "<span class=\"mnemo-phrase\">L'Allemagne capitule le <strong>8 mai 1945</strong>.</span> C'est la fin de la Seconde Guerre mondiale en Europe. Hitler s'était suicidé quelques jours plus tôt, dans Berlin encerclée par l'Armée rouge."
+  },
+  "q1uokicx": {
+   "p": "L'Inde devient indépendante en <strong>1947</strong>.",
+   "x": "Après une longue lutte non violente menée par Gandhi, le Royaume-Uni accorde l'indépendance à sa colonie. Elle est divisée en deux pays, l'Inde et le Pakistan.",
+   "e": "<span class=\"mnemo-phrase\">L'Inde devient indépendante en <strong>1947</strong>.</span> Après une longue lutte non violente menée par Gandhi, le Royaume-Uni accorde l'indépendance à sa colonie. Elle est divisée en deux pays, l'Inde et le Pakistan."
+  },
+  "q1biw2yt": {
+   "p": "Le traité de Rome date de <strong>1957</strong>.",
+   "x": "Six pays européens, dont la France et l'Allemagne, créent la Communauté économique européenne. C'est une étape essentielle de la construction européenne.",
+   "e": "<span class=\"mnemo-phrase\">Le traité de Rome date de <strong>1957</strong>.</span> Six pays européens, dont la France et l'Allemagne, créent la Communauté économique européenne. C'est une étape essentielle de la construction européenne."
+  },
+  "qozzcw1": {
+   "p": "La Ve République naît en <strong>1958</strong>.",
+   "x": "En pleine guerre d'Algérie, le général de Gaulle revient au pouvoir et fait adopter une nouvelle Constitution. C'est encore celle d'aujourd'hui.",
+   "e": "<span class=\"mnemo-phrase\">La Ve République naît en <strong>1958</strong>.</span> En pleine guerre d'Algérie, le général de Gaulle revient au pouvoir et fait adopter une nouvelle Constitution. C'est encore celle d'aujourd'hui."
+  },
+  "qyklfoa": {
+   "p": "Le mur de Berlin est construit en <strong>1961</strong>.",
+   "x": "Les dirigeants de l'Allemagne de l'Est le font construire en une nuit, pour empêcher les habitants de fuir vers l'Ouest. Il devient le symbole de la guerre froide.",
+   "e": "<span class=\"mnemo-phrase\">Le mur de Berlin est construit en <strong>1961</strong>.</span> Les dirigeants de l'Allemagne de l'Est le font construire en une nuit, pour empêcher les habitants de fuir vers l'Ouest. Il devient le symbole de la guerre froide."
+  },
+  "qaigc99": {
+   "p": "L'Algérie devient indépendante en <strong>1962</strong>.",
+   "x": "Elle l'obtient après huit années d'une guerre très violente contre la France. Des centaines de milliers de Français d'Algérie et de harkis quittent alors le pays.",
+   "e": "<span class=\"mnemo-phrase\">L'Algérie devient indépendante en <strong>1962</strong>.</span> Elle l'obtient après huit années d'une guerre très violente contre la France. Des centaines de milliers de Français d'Algérie et de harkis quittent alors le pays."
+  },
+  "q1ww09nc": {
+   "p": "La gauche arrive au pouvoir avec François Mitterrand en <strong>1981</strong>.",
+   "x": "C'est la première alternance de la Ve République : le pouvoir passe pacifiquement de la droite à la gauche. Cela montre que la démocratie fonctionne.",
+   "e": "<span class=\"mnemo-phrase\">La gauche arrive au pouvoir avec François Mitterrand en <strong>1981</strong>.</span> C'est la première alternance de la Ve République : le pouvoir passe pacifiquement de la droite à la gauche. Cela montre que la démocratie fonctionne."
+  },
+  "q9qja8e": {
+   "p": "Le mur de Berlin tombe en <strong>1989</strong>.",
+   "x": "Le 9 novembre, sous la pression de la population, les frontières s'ouvrent, et les Berlinois commencent à abattre le mur. C'est le signe de la fin de la guerre froide.",
+   "e": "<span class=\"mnemo-phrase\">Le mur de Berlin tombe en <strong>1989</strong>.</span> Le 9 novembre, sous la pression de la population, les frontières s'ouvrent, et les Berlinois commencent à abattre le mur. C'est le signe de la fin de la guerre froide."
+  },
+  "q1qzx30p": {
+   "p": "L'URSS disparaît en <strong>1991</strong>.",
+   "x": "En décembre, elle éclate en quinze pays indépendants, dont la Russie. C'est la fin de la guerre froide.",
+   "e": "<span class=\"mnemo-phrase\">L'URSS disparaît en <strong>1991</strong>.</span> En décembre, elle éclate en quinze pays indépendants, dont la Russie. C'est la fin de la guerre froide."
+  },
+  "q1ybeawn": {
+   "p": "Le traité de Maastricht date de <strong>1992</strong>.",
+   "x": "Il crée l'Union européenne et prévoit une monnaie commune, l'euro. Il crée aussi la citoyenneté européenne.",
+   "e": "<span class=\"mnemo-phrase\">Le traité de Maastricht date de <strong>1992</strong>.</span> Il crée l'Union européenne et prévoit une monnaie commune, l'euro. Il crée aussi la citoyenneté européenne."
+  },
+  "q6tj4f8": {
+   "p": "Les attentats du 11 septembre ont lieu en <strong>2001</strong>.",
+   "x": "Ce jour-là, des terroristes islamistes d'Al-Qaïda détournent des avions et les lancent sur les tours du World Trade Center, à New York, et sur le Pentagone. Près de trois mille personnes sont tuées.",
+   "e": "<span class=\"mnemo-phrase\">Les attentats du 11 septembre ont lieu en <strong>2001</strong>.</span> Ce jour-là, des terroristes islamistes d'Al-Qaïda détournent des avions et les lancent sur les tours du World Trade Center, à New York, et sur le Pentagone. Près de trois mille personnes sont tuées."
+  },
+  "q996w68": {
+   "p": "La richesse des grands ports européens au XVIIIe siècle repose <strong>sur le commerce avec les colonies, fondé sur la traite et le travail des esclaves dans les plantations</strong>.",
+   "x": "Des ports comme Bordeaux ou Nantes s'enrichissent grâce au commerce triangulaire. Le sucre, le café et le coton produits par les esclaves sont revendus très cher en Europe.",
+   "e": "<span class=\"mnemo-phrase\">La richesse des grands ports européens au XVIIIe siècle repose <strong>sur le commerce avec les colonies, fondé sur la traite et le travail des esclaves dans les plantations</strong>.</span> Des ports comme Bordeaux ou Nantes s'enrichissent grâce au commerce triangulaire. Le sucre, le café et le coton produits par les esclaves sont revendus très cher en Europe."
+  },
+  "qb1r27d": {
+   "p": "Les philosophes des Lumières veulent <strong>éclairer les hommes par la raison, combattre l'intolérance et défendre la liberté contre l'arbitraire</strong>.",
+   "x": "Voltaire, Montesquieu, Rousseau et Diderot critiquent la monarchie absolue et le pouvoir de l'Église. Ils veulent que chacun pense par lui-même.",
+   "e": "<span class=\"mnemo-phrase\">Les philosophes des Lumières veulent <strong>éclairer les hommes par la raison, combattre l'intolérance et défendre la liberté contre l'arbitraire</strong>.</span> Voltaire, Montesquieu, Rousseau et Diderot critiquent la monarchie absolue et le pouvoir de l'Église. Ils veulent que chacun pense par lui-même."
+  },
+  "q18nc2cg": {
+   "p": "En 1789, la Révolution française <strong>met fin à la monarchie absolue et aux privilèges, et proclame les droits de l'homme et du citoyen</strong>.",
+   "x": "Le roi ne peut plus gouverner seul, et tous les Français deviennent égaux devant la loi. La Déclaration du 26 août affirme la liberté et l'égalité.",
+   "e": "<span class=\"mnemo-phrase\">En 1789, la Révolution française <strong>met fin à la monarchie absolue et aux privilèges, et proclame les droits de l'homme et du citoyen</strong>.</span> Le roi ne peut plus gouverner seul, et tous les Français deviennent égaux devant la loi. La Déclaration du 26 août affirme la liberté et l'égalité."
+  },
+  "q13xbuyl": {
+   "p": "La Terreur montre la face sombre de la Révolution <strong>parce qu'au nom de la défense de la Révolution, on arrête et on exécute sans vrais procès</strong>.",
+   "x": "La Révolution avait proclamé des droits, mais la Terreur les bafoue. Des dizaines de milliers de personnes sont guillotinées ou massacrées.",
+   "e": "<span class=\"mnemo-phrase\">La Terreur montre la face sombre de la Révolution <strong>parce qu'au nom de la défense de la Révolution, on arrête et on exécute sans vrais procès</strong>.</span> La Révolution avait proclamé des droits, mais la Terreur les bafoue. Des dizaines de milliers de personnes sont guillotinées ou massacrées."
+  },
+  "q139u4kp": {
+   "p": "La révolution industrielle change la vie des gens car <strong>les usines attirent les paysans en ville, où naît un monde ouvrier qui vit et travaille dans des conditions très dures</strong>.",
+   "x": "Grâce à la machine à vapeur, au charbon et au chemin de fer, la production augmente énormément. Mais les ouvriers travaillent douze heures par jour, pour de faibles salaires.",
+   "e": "<span class=\"mnemo-phrase\">La révolution industrielle change la vie des gens car <strong>les usines attirent les paysans en ville, où naît un monde ouvrier qui vit et travaille dans des conditions très dures</strong>.</span> Grâce à la machine à vapeur, au charbon et au chemin de fer, la production augmente énormément. Mais les ouvriers travaillent douze heures par jour, pour de faibles salaires."
+  },
+  "q1geajx3": {
+   "p": "Les Européens justifient la colonisation en prétendant <strong>apporter la « civilisation »</strong>, mais cette idée <strong>cache la domination et l'exploitation des peuples colonisés</strong>.",
+   "x": "Les colonisés n'ont pas les mêmes droits que les Européens. Leurs terres et leurs richesses sont exploitées au profit des métropoles.",
+   "e": "<span class=\"mnemo-phrase\">Les Européens justifient la colonisation en prétendant <strong>apporter la « civilisation »</strong>, mais cette idée <strong>cache la domination et l'exploitation des peuples colonisés</strong>.</span> Les colonisés n'ont pas les mêmes droits que les Européens. Leurs terres et leurs richesses sont exploitées au profit des métropoles."
+  },
+  "q8c36ox": {
+   "p": "L'affaire Dreyfus montre <strong>que le pays est divisé, que l'antisémitisme est fort, mais que la justice et les droits finissent par l'emporter</strong>.",
+   "x": "Zola et d'autres défendent un innocent condamné parce qu'il était juif. La France se déchire entre dreyfusards et antidreyfusards.",
+   "e": "<span class=\"mnemo-phrase\">L'affaire Dreyfus montre <strong>que le pays est divisé, que l'antisémitisme est fort, mais que la justice et les droits finissent par l'emporter</strong>.</span> Zola et d'autres défendent un innocent condamné parce qu'il était juif. La France se déchire entre dreyfusards et antidreyfusards."
+  },
+  "qlpjg8u": {
+   "p": "On parle de « guerres totales » entre 1914 et 1945 <strong>parce que toute la société et toute l'économie sont mobilisées, et que les civils deviennent aussi des cibles</strong>.",
+   "x": "La guerre ne touche plus seulement les soldats : les usines, les femmes, les enfants et la propagande participent à l'effort de guerre. Les civils sont bombardés, déportés ou exterminés.",
+   "e": "<span class=\"mnemo-phrase\">On parle de « guerres totales » entre 1914 et 1945 <strong>parce que toute la société et toute l'économie sont mobilisées, et que les civils deviennent aussi des cibles</strong>.</span> La guerre ne touche plus seulement les soldats : les usines, les femmes, les enfants et la propagande participent à l'effort de guerre. Les civils sont bombardés, déportés ou exterminés."
+  },
+  "q1qjkwp4": {
+   "p": "Les régimes de Staline, Mussolini et Hitler ont en commun <strong>un parti unique, la propagande, la terreur et le culte du chef</strong>.",
+   "x": "Ces régimes totalitaires veulent contrôler toute la société, jusqu'à la pensée de chaque individu. Les opposants sont emprisonnés ou tués.",
+   "e": "<span class=\"mnemo-phrase\">Les régimes de Staline, Mussolini et Hitler ont en commun <strong>un parti unique, la propagande, la terreur et le culte du chef</strong>.</span> Ces régimes totalitaires veulent contrôler toute la société, jusqu'à la pensée de chaque individu. Les opposants sont emprisonnés ou tués."
+  },
+  "q1el6xgr": {
+   "p": "La Shoah représente <strong>l'assassinat organisé de six millions de Juifs par les nazis</strong>.",
+   "x": "C'est un génocide : les nazis ont voulu faire disparaître tous les Juifs d'Europe, simplement parce qu'ils étaient juifs. La guerre est aussi une guerre d'anéantissement.",
+   "e": "<span class=\"mnemo-phrase\">La Shoah représente <strong>l'assassinat organisé de six millions de Juifs par les nazis</strong>.</span> C'est un génocide : les nazis ont voulu faire disparaître tous les Juifs d'Europe, simplement parce qu'ils étaient juifs. La guerre est aussi une guerre d'anéantissement."
+  },
+  "qnturxx": {
+   "p": "Face à la défaite de 1940, les Français ont deux choix : <strong>la collaboration avec l'Allemagne, derrière Pétain, ou la Résistance, avec le général de Gaulle</strong>.",
+   "x": "Le régime de Vichy, dirigé par le maréchal Pétain, collabore avec l'occupant nazi. D'autres Français refusent la défaite et entrent dans la Résistance.",
+   "e": "<span class=\"mnemo-phrase\">Face à la défaite de 1940, les Français ont deux choix : <strong>la collaboration avec l'Allemagne, derrière Pétain, ou la Résistance, avec le général de Gaulle</strong>.</span> Le régime de Vichy, dirigé par le maréchal Pétain, collabore avec l'occupant nazi. D'autres Français refusent la défaite et entrent dans la Résistance."
+  },
+  "q14sp01f": {
+   "p": "La guerre froide est <strong>un affrontement entre les États-Unis et l'URSS, de 1947 à 1991, sans guerre directe entre eux</strong>.",
+   "x": "Deux blocs s'opposent, avec deux modèles : la démocratie libérale d'un côté, le communisme de l'autre. Le mur de Berlin en devient le symbole.",
+   "e": "<span class=\"mnemo-phrase\">La guerre froide est <strong>un affrontement entre les États-Unis et l'URSS, de 1947 à 1991, sans guerre directe entre eux</strong>.</span> Deux blocs s'opposent, avec deux modèles : la démocratie libérale d'un côté, le communisme de l'autre. Le mur de Berlin en devient le symbole."
+  },
+  "q1sx9n6h": {
+   "p": "La décolonisation et la construction européenne montrent <strong>que le monde change en profondeur après 1945</strong>.",
+   "x": "Les colonies deviennent indépendantes, parfois après des guerres, comme en Algérie. En Europe, d'anciens ennemis s'unissent pour garantir la paix.",
+   "e": "<span class=\"mnemo-phrase\">La décolonisation et la construction européenne montrent <strong>que le monde change en profondeur après 1945</strong>.</span> Les colonies deviennent indépendantes, parfois après des guerres, comme en Algérie. En Europe, d'anciens ennemis s'unissent pour garantir la paix."
+  },
+  "q1yh6ihf": {
+   "p": "Martin Luther King et Nelson Mandela ont en commun d'avoir <strong>lutté contre la ségrégation raciale pour l'égalité des droits</strong>.",
+   "x": "L'un aux États-Unis, l'autre contre l'apartheid en Afrique du Sud. Tous deux ont reçu le prix Nobel de la paix.",
+   "e": "<span class=\"mnemo-phrase\">Martin Luther King et Nelson Mandela ont en commun d'avoir <strong>lutté contre la ségrégation raciale pour l'égalité des droits</strong>.</span> L'un aux États-Unis, l'autre contre l'apartheid en Afrique du Sud. Tous deux ont reçu le prix Nobel de la paix."
+  },
+  "q1s32t2z": {
+   "p": "Après 1944, <strong>la République est refondée : les femmes votent, la Sécurité sociale est créée, puis la Ve République naît en 1958</strong>.",
+   "x": "Le programme du Conseil national de la Résistance inspire de grandes réformes. La société française se transforme profondément.",
+   "e": "<span class=\"mnemo-phrase\">Après 1944, <strong>la République est refondée : les femmes votent, la Sécurité sociale est créée, puis la Ve République naît en 1958</strong>.</span> Le programme du Conseil national de la Résistance inspire de grandes réformes. La société française se transforme profondément."
   }
  },
  "ajouts": []
