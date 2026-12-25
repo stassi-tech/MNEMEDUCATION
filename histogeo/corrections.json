@@ -569,8 +569,7 @@
    "docOu": "c"
   },
   "q13968q9": {
-   "q": "Dans le royaume de France, comme au temps des Capétiens, comment nommer une suite de rois d'une même famille ?",
-   "e": "Une <strong>dynastie</strong> : la dynastie des Capétiens est suivie par la dynastie des Valois."
+   "q": "Dans le royaume de France, comme au temps des Capétiens, comment nommer une suite de rois d'une même famille ?"
   },
   "q4aejgr": {
    "legOu": "c"
@@ -1989,11 +1988,12 @@
    "e": "Le <strong>tropique du Cancer</strong> (23° Nord) ; au sud, le <strong>tropique du Capricorne</strong> (23° Sud). Entre les deux : la zone intertropicale, chaude."
   },
   "q120eyk": {
-   "q": "Sur une carte au vingt-cinq millième, que représente 1 cm ?",
-   "e": "1 centimètre représente <strong>250 mètres</strong>."
+   "q": "Sur une carte au vingt-cinq millième, que représente 1 cm ?"
   },
   "qaxuxu5": {
-   "e": "l'Asie de l'Est, l'Asie du Sud et l'Europe. Ces trois <strong>foyers</strong> rassemblent plus de la moitié de l'humanité. Au contraire, les <strong>zones vides</strong> sont les déserts,  les forêts denses, les hautes montagnes, les régions polaires."
+   "e": "<span class=\"mnemo-phrase\">Les trois grands foyers de peuplement du monde sont <strong>l'Asie de l'Est, l'Asie du Sud et l'Europe</strong>.</span> Ces trois foyers rassemblent plus de la moitié de l'humanité. Au contraire, les <strong>zones vides</strong> sont les déserts, les forêts denses, les hautes montagnes et les régions polaires.",
+   "p": "Les trois grands foyers de peuplement du monde sont <strong>l'Asie de l'Est, l'Asie du Sud et l'Europe</strong>.",
+   "x": "Ces trois foyers rassemblent plus de la moitié de l'humanité. Au contraire, les <strong>zones vides</strong> sont les déserts, les forêts denses, les hautes montagnes et les régions polaires."
   },
   "q5vcdic": {
    "q": "Quels sont les trois grands foyers de peuplement ?",
@@ -2001,16 +2001,14 @@
    "f": [
     "le Sahara, l'Amazonie, l'Antarctique",
     "l'Amérique, l'Afrique, l'Océanie"
-   ],
-   "e": "l'Asie de l'Est, l'Asie du Sud, l'Europe."
+   ]
   },
   "q10qkssp": {
    "r": "Non : elle se concentre en Asie et en Europe, alors que déserts et régions froides sont presque vides",
    "f": [
     "Oui : chaque continent compte à peu près le même nombre d'habitants au kilomètre carré",
     "Non : la plupart des habitants vivent dans les déserts chauds et les régions polaires"
-   ],
-   "e": "Non : elle se concentre en Asie et en Europe, alors que déserts et régions froides sont presque vides"
+   ]
   },
   "q1r18muv": {
    "e": "Le <strong>solde naturel</strong>, c'est la différence entre les naissances et les décès. Le <strong>solde migratoire</strong> c'est la différence entre les arrivées et les départs."
@@ -2027,14 +2025,13 @@
   "qmdchki": {
    "e": "Les métropoles offrent des <strong>emplois</strong>, des universités, des hôpitaux, des loisirs ; mais elles provoquent aussi la pollution, les embouteillages, les logements chers."
   },
-  "quokrf": {
-   "e": "Les <strong>transports en commun</strong> qui également polluent moins."
-  },
   "q90hlec": {
    "r": "en créant des cultures en terrasses, des tunnels, des stations de ski"
   },
   "q9cttw1": {
-   "e": "causé par les activités humaines. Des accidents dans une centrale nucléaire (comme à Tchernobyl en 1986 ; ou à Fukushima en 2011)  sont des risques <strong>anthropiques</strong>."
+   "e": "<span class=\"mnemo-phrase\">Un risque anthropique est un risque <strong>causé par les activités humaines</strong>.</span> Un accident dans une centrale nucléaire, comme à Tchernobyl en 1986 ou à Fukushima en 2011, est un risque <strong>anthropique</strong>.",
+   "p": "Un risque anthropique est un risque <strong>causé par les activités humaines</strong>.",
+   "x": "Un accident dans une centrale nucléaire, comme à Tchernobyl en 1986 ou à Fukushima en 2011, est un risque <strong>anthropique</strong>."
   },
   "q1qc73po": {
    "q": "Dans l'Antiquité, au Proche-Orient et en Égypte, que montre ce panneau de mosaïque de coquillages et de lapis-lazuli, l'« Étendard d'Ur » ?"
@@ -2257,8 +2254,8 @@
     "Hans Holbein le Jeune, Les Ambassadeurs, 1533"
    ],
    "p": "Quand on regarde le tableau de côté, on voit apparaître <strong>un crâne</strong>.",
-   "x": "Cette forme étrange, qu'on appelle une anamorphose, rappelle que la vie est courte. Même les puissants mourront.",
-   "e": "<span class=\"mnemo-phrase\">Quand on regarde le tableau de côté, on voit apparaître <strong>un crâne</strong>.</span> Cette forme étrange, qu'on appelle une anamorphose, rappelle que la vie est courte. Même les puissants mourront."
+   "x": "Cette forme étrange, qu'on appelle une anamorphose, rappelle que la vie est courte : même les puissants mourront. Mais ces deux ambassadeurs français sont aussi des humanistes : autour d'eux, le globe, les instruments de mesure, les livres et le luth montrent leur goût pour le savoir. Puisque la vie est courte, il faut en profiter pour apprendre et être heureux dès ce monde.",
+   "e": "<span class=\"mnemo-phrase\">Quand on regarde le tableau de côté, on voit apparaître <strong>un crâne</strong>.</span> Cette forme étrange, qu'on appelle une anamorphose, rappelle que la vie est courte : même les puissants mourront. Mais ces deux ambassadeurs français sont aussi des humanistes : autour d'eux, le globe, les instruments de mesure, les livres et le luth montrent leur goût pour le savoir. Puisque la vie est courte, il faut en profiter pour apprendre et être heureux dès ce monde."
   },
   "qd8f8du": {
    "q": "\"Les Époux Arnolfini\" : que reflète le petit miroir rond au fond du tableau ?",
@@ -2453,7 +2450,6 @@
    "q": "A quoi servent les quotas de pêche ?"
   },
   "q52pb15": {
-   "e": "C'est être <strong>nomade</strong> ; le contraire, c'est être <strong>sédentaire</strong>.",
    "q": "À la Préhistoire, comment nommer le fait de se déplacer sans cesse, sans habitation fixe ?"
   },
   "q19b7v0w": {
@@ -2642,7 +2638,9 @@
    "docOu": "c"
   },
   "q19l090j": {
-   "e": "L'apparition de la roue date d'environ <strong>4000 av. J.-C.</strong>"
+   "p": "L'apparition de la roue date d'environ <strong>4000 av. J.-C.</strong>",
+   "x": "Personne ne l'a inventée seul : on en trouve les plus anciennes traces en Mésopotamie et en Europe centrale. Elle a d'abord servi aux potiers : le tour, en tournant, permet de façonner un vase bien rond. Fixée ensuite sur un essieu, elle fait rouler les chariots : ce sont d'abord des roues pleines, faites de planches de bois, lourdes mais solides. Vers 2000 av. J.-C. apparaissent les roues à rayons, plus légères, qui rendent les chars plus rapides ; plus tard, on les entoure d'un cercle de fer pour les renforcer. Enfin, depuis la fin du dix-neuvième siècle, les roues des vélos et des voitures portent un pneu en caoutchouc gonflé d'air, qui amortit les secousses.",
+   "e": "<span class=\"mnemo-phrase\">L'apparition de la roue date d'environ <strong>4000 av. J.-C.</strong></span> Personne ne l'a inventée seul : on en trouve les plus anciennes traces en Mésopotamie et en Europe centrale. Elle a d'abord servi aux potiers : le tour, en tournant, permet de façonner un vase bien rond. Fixée ensuite sur un essieu, elle fait rouler les chariots : ce sont d'abord des roues pleines, faites de planches de bois, lourdes mais solides. Vers 2000 av. J.-C. apparaissent les roues à rayons, plus légères, qui rendent les chars plus rapides ; plus tard, on les entoure d'un cercle de fer pour les renforcer. Enfin, depuis la fin du dix-neuvième siècle, les roues des vélos et des voitures portent un pneu en caoutchouc gonflé d'air, qui amortit les secousses."
   },
   "q2sgr8l": {
    "e": "Le début du Néolithique au Proche-Orient date d'environ <strong>10 000 av. J.-C.</strong>"
@@ -2683,6 +2681,19 @@
     "Une boussole"
    ],
    "docOu": "c"
+  },
+  "q16nz3w4": {
+   "q": "Dans quelle ville siège le Parlement européen, que Simone Veil a présidé à partir de 1979 ?"
+  },
+  "qdwhb5p": {
+   "p": "La prise de Bagdad par les Mongols date de <strong>1258</strong>.",
+   "x": "Partis des steppes de Mongolie, les cavaliers de Gengis Khan, puis ses fils et ses petits-fils, conquièrent en quelques dizaines d'années un immense empire : la Chine, l'Asie centrale, l'Iran, et jusqu'à la Russie. Ils détruisent alors Bagdad, la capitale du calife, l'une des plus grandes villes du monde. Mais cet empire trop vaste se divise bientôt en quatre royaumes ; Kubilaï Khan, un petit-fils de Gengis Khan, devient empereur de Chine.",
+   "e": "<span class=\"mnemo-phrase\">La prise de Bagdad par les Mongols date de <strong>1258</strong>.</span> Partis des steppes de Mongolie, les cavaliers de Gengis Khan, puis ses fils et ses petits-fils, conquièrent en quelques dizaines d'années un immense empire : la Chine, l'Asie centrale, l'Iran, et jusqu'à la Russie. Ils détruisent alors Bagdad, la capitale du calife, l'une des plus grandes villes du monde. Mais cet empire trop vaste se divise bientôt en quatre royaumes ; Kubilaï Khan, un petit-fils de Gengis Khan, devient empereur de Chine."
+  },
+  "q1cazlq6": {
+   "p": "L'appel à la première croisade date de <strong>1095</strong>.",
+   "x": "Le pape Urbain II le lance à Clermont, en France : il demande aux chrétiens d'aller délivrer Jérusalem, la ville où Jésus est mort. Les croisés prennent la ville en 1099, et l'un de leurs chefs, Godefroy de Bouillon, est choisi pour la gouverner, sans vouloir porter le titre de roi. Sur le tableau, les croisés tombent à genoux en découvrant enfin Jérusalem, au loin.",
+   "e": "<span class=\"mnemo-phrase\">L'appel à la première croisade date de <strong>1095</strong>.</span> Le pape Urbain II le lance à Clermont, en France : il demande aux chrétiens d'aller délivrer Jérusalem, la ville où Jésus est mort. Les croisés prennent la ville en 1099, et l'un de leurs chefs, Godefroy de Bouillon, est choisi pour la gouverner, sans vouloir porter le titre de roi. Sur le tableau, les croisés tombent à genoux en découvrant enfin Jérusalem, au loin."
   }
  },
  "ajouts": []

@@ -211,6 +211,26 @@
     { const nom = (u) => { try { return decodeURIComponent(String(u || '')).replace(/^.*(FilePath\/|\/)/, '').replace(/[?#].*$/, '').replace(/_/g, ' ').toLowerCase(); } catch (e) { return ''; } };
       const jaq = [...zone.querySelectorAll('.hg-jaquette, .mj-bloc')].map((j) => { try { return decodeURIComponent(j.innerHTML).replace(/_/g, ' ').toLowerCase(); } catch (e) { return j.innerHTML.replace(/_/g, ' ').toLowerCase(); } }).join(' ');
       if (jaq) zone.querySelectorAll('figure.hg-doc').forEach((fig) => { if (fig.closest('.hg-jaquette, .mj-bloc')) return; const im = fig.querySelector('img'); const n = im && nom(im.getAttribute('src')); if (n && n.length > 6 && jaq.includes(n)) fig.remove(); }); }
+    /* v23 (25 déc. 2026, Stéphane, « Les Ambassadeurs » : « quand un tableau figure dans la question, ce n'est pas la peine qu'on le
+       voie en double avec la correction ; il suffit de remettre la correction au-dessus de la première image ») : si l'œuvre montrée
+       avec la question revient dans la correction (même fichier, ou une légende qui cite la même œuvre et le même peintre, même
+       écrite autrement), la deuxième est retirée et l'image de la question descend sous le texte de la correction. */
+    { const ex = zone.querySelector(':scope > .mm-explic-tableau');
+      if (ex) {
+        const VIDES = new Set(['tableau', 'musee', 'museum', 'national', 'gallery', 'wikimedia', 'commons', 'jeune', 'vieux', 'portrait', 'peinture', 'fresque', 'vers', 'siecle', 'paris', 'londres', 'louvre']);
+        const mots = (fig) => new Set(plat(fig.querySelector('figcaption')?.textContent || '').split(/\s+/).filter((m) => m.length >= 5 && !VIDES.has(m) && !/^\d+$/.test(m)));
+        const avecImg = (el) => el.matches('figure, .mm-figure') && !el.matches('.hg-lieu-correction') && el.querySelector('img');
+        const enfantsZ = [...zone.children], i = enfantsZ.indexOf(ex);
+        const avant = enfantsZ.slice(0, i).filter(avecImg);
+        const apres = [...zone.querySelectorAll('figure')].filter((f) => (ex.compareDocumentPosition(f) & Node.DOCUMENT_POSITION_FOLLOWING) && !ex.contains(f) && f.querySelector('img') && !f.closest('.hg-lieu-correction, .hg-jaquette, .mj-bloc'));
+        avant.forEach((q) => {
+          const fq = q.matches('figure') ? q : q.querySelector('figure') || q, kq = cleFichier(q.querySelector('img').getAttribute('src')), mq = mots(fq);
+          const jumelle = apres.find((f) => f.isConnected && (cleFichier(f.querySelector('img').getAttribute('src')) === kq || [...mots(f)].filter((m) => mq.has(m)).length >= 2));
+          if (!jumelle) return;
+          const boite = jumelle.parentElement; jumelle.replaceWith(q);
+          if (boite && boite !== zone && boite.classList.contains('mnemo-images') && !boite.querySelector('img')) boite.remove();
+        });
+      } }
     const estImage = (el) => el && el.nodeType === 1 && !el.classList.contains('mnemo-cote') && (el.matches('figure.hg-doc, .mnemo-images, .mm-figure.hg-lieu-correction, .mnemo-img-correction, .mm-figure') && !!el.querySelector('img, svg'));
     /* v18 (23 déc. 2026, Stéphane, « Les Ambassadeurs » : « la carte et le tableau doivent être côte à côte ») : quand la correction
        ajoute la carte du lieu et que l'image de la question est restée au-dessus, l'image descend à côté de la carte. */
