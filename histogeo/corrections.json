@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v18",
- "maj": "2026-12-25T22:24:14.872Z",
+ "maj": "2026-12-25T22:43:08.293Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -2130,7 +2130,18 @@
    "q": "Qu'est-ce qui s'est passé pour la Gaule après la défaite de Vercingétorix à Alésia, en 52 avant Jésus-Christ ?",
    "p": "Après la défaite de Vercingétorix, <strong>la Gaule est devenue romaine</strong> : c'est une province de l'Empire romain.",
    "x": "Peu à peu, les Gaulois ont adopté le latin, d'où vient le français, et la façon de vivre des Romains. On les appelle les Gallo-Romains.",
-   "e": "<span class=\"mnemo-phrase\">Après la défaite de Vercingétorix, <strong>la Gaule est devenue romaine</strong> : c'est une province de l'Empire romain.</span> Peu à peu, les Gaulois ont adopté le latin, d'où vient le français, et la façon de vivre des Romains. On les appelle les Gallo-Romains."
+   "e": "<span class=\"mnemo-phrase\">Après la défaite de Vercingétorix, <strong>la Gaule est devenue romaine</strong> : c'est une province de l'Empire romain.</span> Peu à peu, les Gaulois ont adopté le latin, d'où vient le français, et la façon de vivre des Romains. On les appelle les Gallo-Romains.",
+   "imgQ": [],
+   "imgC": [
+    [
+     "0 Théâtre romain d'Orange (1).jpg",
+     "Le théâtre romain d'Orange, l'un des mieux conservés du monde romain"
+    ]
+   ],
+   "doc": null,
+   "sansImages": [
+    "c:f:musee cluny frigidarium 02"
+   ]
   },
   "qidgm0w": {
    "q": "Depuis les lois de Jules Ferry, dans les années 1880, que veut dire « école laïque » ?"
