@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v98';
+const APP_VERSION = 'v99';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -2703,7 +2703,9 @@ function dessinePortail() {
   }));
   document.querySelectorAll('[data-theme-partie]').forEach((b) => b.addEventListener('click', () => {
     const p = b.dataset.themePartie, e = PARCOURS[p][Number(b.dataset.k)], t = e.sous[Number(b.dataset.j)], C = CLASSES.find((c) => c.id === classeAccueil);
-    openGame({ ...e, quiz: t.quiz, n: t.n, jeu: `${e.jeu}-${t.quiz}`, partie: p, titre: t.titre, titreComplet: `${C.nom} · ${PARTIES_NOM[p]} · ${b.dataset.nom.toLowerCase()} : ${t.titre}` });
+    const lance = () => openGame({ ...e, quiz: t.quiz, n: t.n, jeu: `${e.jeu}-${t.quiz}`, partie: p, titre: t.titre, titreComplet: `${C.nom} · ${PARTIES_NOM[p]} · ${b.dataset.nom.toLowerCase()} : ${t.titre}` });
+    /* le bilan détaillé du thème se lit d'abord ; son bouton lance ensuite le quiz */
+    if (t.bilan && typeof ouvreBilanTheme === 'function') ouvreBilanTheme(t.bilan, b.dataset.nom, lance); else lance();
   }));
   document.querySelectorAll('[data-savant-voir]').forEach((b) => b.addEventListener('click', () => {
     const p = b.dataset.savantVoir, e = PARCOURS[p][Number(b.dataset.k)];
@@ -12900,7 +12902,7 @@ const BILANS = {
 })();
 
 function bilanTexteBrut(B) {
-  return [B.titre, B.intro, ...B.parties.map((p) => `${p.titre}. ${p.texte}`), B.culture || ''].join(' ').replace(/<[^>]+>/g, '');
+  return [B.titre, B.intro, ...B.parties.map((p) => `${p.titre}. ${p.texte}`), B.culture || ''].join(' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 }
 function ouvreBilanTexte(e, partie) {
   const B = BILANS[e.bilanTexte]; if (!B) return;
@@ -12982,6 +12984,28 @@ const THEMES_MOTS = {
     ['65-europe16', /Colomb|Luther|Réforme|Saint-Barthélemy|édit de Nantes|Louis XIV|humaniste|Léonard|Joconde|Renaissance|imprimerie|copiait les livres|Amérindiens|XVIe siècle/i],
   ],
 };
+/* Le bilan détaillé de chaque thème, à lire avant les quiz 4 et 5 (25 déc. 2026, idée de Stéphane : « qu'il lise ce bilan
+   d'abord, un bilan beaucoup plus détaillé que le petit bilan de la partie cours ; les questions viennent ensuite l'illustrer »).
+   Les questions nouvelles de QUIZ_THEMES_PLUS sont tirées de ce texte : tout ce qu'elles demandent s'y trouve. */
+const BILANS_THEMES = {
+  '65-europe16': {
+    titre: "Les transformations de l'Europe et son ouverture sur le monde, aux XVIe et XVIIe siècles",
+    intro: "Entre la fin du XVe siècle et le XVIIe siècle, l'Europe change profondément. Ses navigateurs atteignent des continents qu'elle ignorait. Ses savants et ses artistes regardent l'homme et le monde avec des yeux neufs. Sa religion se divise, et ses rois deviennent de plus en plus puissants. Lis ce bilan avant de jouer : toutes les questions qui suivent en viennent.",
+    parties: [
+      { titre: "Les grandes découvertes : l'Europe s'ouvre au monde",
+        texte: "À la fin du XVe siècle, les Européens veulent atteindre l'Asie par la mer, pour acheter directement les épices et la soie. Grâce à la caravelle, un navire léger et rapide, à la boussole et à l'astrolabe, ils osent s'éloigner des côtes. En 1492, Christophe Colomb, un Génois au service des rois d'Espagne, traverse l'Atlantique vers l'ouest : il croit être arrivé aux Indes, mais il a abordé un continent que les Européens ne connaissaient pas, l'Amérique. En 1498, le Portugais Vasco de Gama contourne l'Afrique et atteint l'Inde. Parti en 1519, Magellan lance le premier tour du monde ; il meurt en route, mais l'un de ses navires revient en Espagne trois ans plus tard.</p><p>Les Espagnols conquièrent ensuite l'Amérique. En 1521, Hernán Cortés s'empare de l'Empire aztèque, au Mexique ; dans les années 1530, Francisco Pizarro abat l'Empire inca, au Pérou. Les Amérindiens meurent en très grand nombre, tués par la guerre, le travail forcé et surtout par les maladies venues d'Europe, comme la variole, contre lesquelles leur corps n'est pas protégé. Pour les remplacer dans les plantations et les mines, les Européens organisent la traite négrière : des millions d'Africains sont emmenés de force à travers l'Atlantique et réduits en esclavage. L'or et l'argent d'Amérique enrichissent l'Espagne, et les ports de l'Atlantique, comme Séville et Lisbonne, deviennent les plus actifs d'Europe.</p><p>Deux souverains dominent alors le monde. Charles Quint, empereur et roi d'Espagne, règne sur une grande partie de l'Europe et sur l'Amérique espagnole : son empire est si vaste que le soleil ne s'y couche jamais. Face à lui, Soliman le Magnifique, sultan de l'Empire ottoman, gouverne depuis Istanbul des terres qui vont de la Hongrie jusqu'à l'Égypte ; en 1529, ses armées assiègent Vienne, en Autriche. Le roi de France François Ier, ennemi de Charles Quint, n'hésite pas à s'allier avec ce sultan musulman." },
+      { titre: "L'humanisme : l'homme au centre du monde",
+        texte: "Vers 1450, à Mayence, en Allemagne, Gutenberg met au point l'imprimerie à caractères mobiles. Avant lui, les livres étaient copiés à la main, lentement, et coûtaient très cher. Désormais, on peut en fabriquer des centaines d'exemplaires identiques : les idées circulent beaucoup plus vite dans toute l'Europe. Les humanistes en profitent. Ce sont des savants qui relisent les auteurs de l'Antiquité grecque et romaine dans leur langue d'origine, et qui veulent mieux comprendre l'homme, sa place dans le monde et ce qui peut le rendre heureux dès cette vie, et pas seulement après la mort. Le plus célèbre est le Hollandais Érasme, qui voyage dans toute l'Europe et correspond avec des savants de nombreux pays.</p><p>Cette curiosité transforme la médecine. Au Moyen Âge, les médecins apprenaient surtout dans les livres anciens, comme ceux du Grec Galien, sans vérifier ce qu'ils disaient. Les humanistes, eux, veulent voir par eux-mêmes. En 1543, le médecin flamand André Vésale publie un grand livre d'anatomie, illustré de planches très précises, réalisées à partir de dissections : il a ouvert lui-même des corps humains pour en observer les muscles, les os et les organes. Il découvre ainsi que Galien s'était trompé sur bien des points, parce qu'il avait surtout disséqué des animaux. C'est une révolution : on fait désormais confiance à l'observation plutôt qu'à l'autorité des anciens. En France, le chirurgien Ambroise Paré soigne les blessés de guerre : au lieu de brûler les plaies au fer rouge, il ligature les artères, ce qui épargne aux blessés d'atroces souffrances et sauve beaucoup de vies. La même année que Vésale, l'astronome polonais Copernic affirme que la Terre tourne autour du Soleil, et non l'inverse : là encore, l'observation et le calcul remettent en cause ce que l'on croyait depuis l'Antiquité.</p><p>Les humanistes accordent une grande place à l'éducation, car pour eux un homme bien instruit devient meilleur. Dans Gargantua, l'écrivain François Rabelais se moque des vieux maîtres qui font apprendre par cœur, pendant des années, sans rien comprendre. Avec son nouveau maître, le géant Gargantua apprend le grec, le latin et l'hébreu pour lire les textes anciens, mais aussi les mathématiques, l'astronomie, la musique, les plantes et les animaux ; il fait du sport chaque jour, nage, monte à cheval, et observe la nature pendant ses promenades. Pour Rabelais, le savoir doit servir le bien : « Science sans conscience n'est que ruine de l'âme ». Dans l'abbaye de Thélème, qu'il imagine, il n'y a ni murs ni horloges, et une seule règle : « Fais ce que voudras », car des personnes libres et bien éduquées font naturellement le bien.</p><p>Cette éducation doit d'abord former de bons princes. Pour les humanistes, le roi idéal n'est pas un conquérant : c'est un homme instruit et sage, qui gouverne pour le bonheur de son peuple et évite les guerres. Érasme l'explique en 1516 dans L'Éducation du prince chrétien, un livre écrit pour le jeune Charles Quint. Rabelais le montre en riant : le roi Picrochole, colérique et vaniteux, déclenche une guerre absurde pour une dispute entre des marchands de galettes et des bergers, et rêve déjà de conquérir le monde ; le bon roi Grandgousier, le père de Gargantua, cherche au contraire la paix, rend plus qu'on ne lui réclame et traite bien les prisonniers. À la fin du siècle, Michel de Montaigne invite à son tour à douter de soi et à respecter les autres peuples, comme les Amérindiens, que les Européens appellent à tort des sauvages." },
+      { titre: "La Renaissance des arts",
+        texte: "Les artistes partagent ces idées. En Italie d'abord, à Florence et à Rome, puis dans toute l'Europe, ils s'inspirent des statues et des monuments antiques et cherchent à représenter le monde tel qu'on le voit. Grâce à la perspective, leurs tableaux donnent l'illusion de la profondeur ; ils étudient l'anatomie pour peindre des corps exacts. Léonard de Vinci, peintre, ingénieur et savant, réalise La Joconde au début du XVIe siècle ; Michel-Ange sculpte le David et couvre de peintures le plafond de la chapelle Sixtine ; Raphaël décore les appartements du pape. Les princes et les papes deviennent des mécènes : ils protègent et paient les artistes, pour montrer leur richesse et leur goût. François Ier fait venir Léonard de Vinci en France, à Amboise, et fait construire sur les bords de la Loire des châteaux comme Chambord." },
+      { titre: "Les Réformes et les guerres de religion",
+        texte: "Au début du XVIe siècle, beaucoup de chrétiens reprochent à l'Église catholique d'être trop riche et de s'éloigner de l'Évangile. Elle vend des indulgences : en échange d'argent, les fidèles croient obtenir le pardon de leurs péchés. En 1517, en Allemagne, le moine Martin Luther dénonce ce commerce. Pour lui, seule la foi en Dieu sauve le croyant, et chacun doit pouvoir lire la Bible : il la traduit en allemand, et l'imprimerie la répand partout. Ses partisans refusent l'autorité du pape ; on les appelle les protestants. Depuis Genève, le Français Jean Calvin diffuse une autre forme de protestantisme. Les protestants simplifient le culte : ils prient dans leur langue, ne rendent pas de culte aux saints ni à la Vierge Marie, et leurs pasteurs peuvent se marier. L'Église catholique réagit par la Réforme catholique : à partir de 1545, au concile de Trente, elle corrige les abus, forme mieux ses prêtres et réaffirme sa doctrine.</p><p>En France, catholiques et protestants s'affrontent pendant plus de trente ans : ce sont les guerres de religion. Dans la nuit du 24 août 1572, à Paris, des milliers de protestants sont massacrés : c'est la Saint-Barthélemy. Le roi Henri IV, protestant devenu catholique, ramène la paix : en 1598, par l'édit de Nantes, il accorde aux protestants la liberté de culte dans certains lieux. C'est l'une des premières fois, en Europe, que deux religions sont tolérées dans un même royaume." },
+      { titre: "Du prince de la Renaissance au roi absolu",
+        texte: "Pendant ce temps, le pouvoir du roi de France grandit. François Ier est un prince de la Renaissance, ami des arts, qui renforce son autorité : en 1539, par l'ordonnance de Villers-Cotterêts, il impose le français à la place du latin dans les actes officiels. Au XVIIe siècle, Louis XIV pousse cette évolution jusqu'au bout : c'est la monarchie absolue. Le roi affirme tenir son pouvoir de Dieu seul ; il fait les lois, rend la justice, décide de la guerre et de la paix, sans partager son pouvoir avec personne. Il prend pour emblème le Soleil. À Versailles, où il s'installe en 1682, il oblige les grands nobles à vivre près de lui, à la cour, pour mieux les surveiller. En 1685, il révoque l'édit de Nantes : les protestants doivent se convertir ou fuir le royaume. On est loin du roi idéal des humanistes : Louis XIV a mené de nombreuses guerres, et sur son lit de mort, il a confié à son arrière-petit-fils, le futur Louis XV, qu'il avait trop aimé la guerre." },
+    ],
+    culture: "Le quiz 5 te fait rencontrer d'autres artistes et écrivains de ces deux siècles : l'Allemand Albrecht Dürer, le Hollandais Vermeer, Hans Holbein et ses Ambassadeurs, Montaigne et ses Essais.",
+  },
+};
 /* un film placé après la carte du monde antique (Auguste) appartient au thème de Rome et de la Gaule */
 const THEMES_FILM = { '65-antique': '65-celtes' };
 
@@ -13026,9 +13050,35 @@ const QUIZ_THEMES_PLUS = {
       { q: "En 1429, pendant la guerre de Cent Ans, quelle jeune femme délivre Orléans, assiégée par les Anglais ?", r: "Jeanne d'Arc", f: ["Aliénor d'Aquitaine", 'Catherine de Médicis'],
         e: "C'est <strong>Jeanne d'Arc</strong>. Elle conduit ensuite le roi Charles VII à Reims pour son sacre. Capturée par les Anglais, elle est jugée et brûlée à Rouen, deux ans plus tard." },
     ],
+    culture: [
+      { q: "Au XIIe siècle, en France, quel écrivain raconte les aventures du chevalier Yvain et de son lion ?", r: 'Chrétien de Troyes', f: ['Jean de La Fontaine', 'François Rabelais'],
+        e: "C'est <strong>Chrétien de Troyes</strong>. Ses romans de chevalerie, écrits en français et non en latin, racontent les exploits des chevaliers du roi Arthur, comme Lancelot, Perceval ou Yvain. Ils montrent l'idéal du chevalier : courageux, fidèle et protecteur des faibles." },
+    ],
   },
   '65-europe16': {
     cours: [
+      { q: "En 1543, quel médecin flamand publie un grand livre d'anatomie, illustré à partir de dissections de corps humains ?", r: 'André Vésale', f: ['Ambroise Paré', 'Hippocrate'],
+        e: "C'est <strong>André Vésale</strong>. Il a ouvert lui-même des corps humains pour en observer les muscles, les os et les organes, et il découvre que le médecin grec Galien, qu'on suivait depuis l'Antiquité, s'était trompé sur bien des points." },
+      { q: "Au XVIe siècle, en Europe, pourquoi est-ce que les dissections de Vésale changent la médecine ?", r: "parce qu'on fait désormais confiance à l'observation du corps plutôt qu'aux livres anciens", f: ["parce qu'elles permettent pour la première fois d'opérer les malades sans douleur", "parce qu'elles prouvent que les maladies sont envoyées par les étoiles"],
+        e: "<strong>On fait désormais confiance à l'observation du corps plutôt qu'aux livres anciens.</strong> Au Moyen Âge, les médecins apprenaient dans les livres de Galien sans les vérifier. Vésale montre qu'il faut regarder par soi-même : c'est l'esprit des humanistes." },
+      { q: "Au XVIe siècle, en France, quel chirurgien soigne les blessés de guerre en ligaturant leurs artères, au lieu de brûler les plaies au fer rouge ?", r: 'Ambroise Paré', f: ['André Vésale', 'Louis Pasteur'],
+        e: "C'est <strong>Ambroise Paré</strong>. En ligaturant les artères, il arrête le sang sans le fer rouge : il épargne aux blessés d'atroces souffrances et sauve beaucoup de vies." },
+      { q: "Au XVIe siècle, pour les humanistes comme Érasme, comment est-ce que le roi idéal doit gouverner ?", r: "en homme sage et instruit, pour le bonheur de son peuple, en évitant les guerres", f: ["en conquérant le plus de terres possible, pour agrandir sans cesse son royaume", "en obéissant en tout au pape, qui choisit lui-même les lois du royaume"],
+        e: "<strong>Le roi idéal gouverne en homme sage et instruit, pour le bonheur de son peuple, en évitant les guerres.</strong> Ce n'est pas un conquérant. C'est pour cela que les humanistes accordent tant de place à l'éducation des princes." },
+      { q: "Au XVIe siècle, quel empereur, roi d'Espagne, règne sur un empire si vaste que le soleil ne s'y couche jamais ?", r: 'Charles Quint', f: ['François Ier', 'Soliman le Magnifique'],
+        e: "C'est <strong>Charles Quint</strong>. Il règne sur une grande partie de l'Europe et sur l'Amérique espagnole. Le roi de France François Ier est son grand ennemi." },
+      { q: "En 1529, quel sultan de l'Empire ottoman assiège Vienne, en Autriche ?", r: 'Soliman le Magnifique', f: ['Mehmet II', 'Haroun al-Rachid'],
+        e: "C'est <strong>Soliman le Magnifique</strong>. Depuis Istanbul, il gouverne des terres qui vont de la Hongrie jusqu'à l'Égypte. François Ier, l'ennemi de Charles Quint, s'allie avec lui." },
+      { q: "Dans les années 1530, au Pérou, quel conquérant espagnol abat l'Empire inca ?", r: 'Francisco Pizarro', f: ['Hernán Cortés', 'Christophe Colomb'],
+        e: "C'est <strong>Francisco Pizarro</strong>. Quelques années plus tôt, Hernán Cortés s'était emparé de l'Empire aztèque, au Mexique. L'or et l'argent de ces terres enrichissent l'Espagne." },
+      { q: "Au XVIe siècle, depuis la ville de Genève, quel réformateur français diffuse une autre forme de protestantisme ?", r: 'Jean Calvin', f: ['Martin Luther', 'Érasme'],
+        e: "C'est <strong>Jean Calvin</strong>. Comme Luther, il refuse l'autorité du pape et veut que chacun lise la Bible. Ses partisans, en France, sont appelés les huguenots." },
+      { q: "Au XVIe siècle, comment s'appelle le concile où l'Église catholique organise sa réponse à la Réforme protestante ?", r: 'le concile de Trente', f: ['le concile de Nicée', 'le concile de Clermont'],
+        e: "C'est <strong>le concile de Trente</strong>, réuni à partir de 1545 dans le nord de l'Italie. L'Église y corrige les abus, forme mieux ses prêtres et réaffirme sa doctrine : c'est la Réforme catholique." },
+      { q: "Au XVIIe siècle, en France, de qui est-ce que Louis XIV affirme tenir son pouvoir ?", r: 'de Dieu seul', f: ['du peuple, qui l\'a choisi', 'des grands nobles du royaume'],
+        e: "<strong>Louis XIV affirme tenir son pouvoir de Dieu seul.</strong> Il fait les lois, rend la justice, décide de la guerre et de la paix sans partager son pouvoir : c'est la monarchie absolue." },
+      { q: "En 1685, en France, quelle décision de Louis XIV oblige les protestants à se convertir ou à fuir le royaume ?", r: "la révocation de l'édit de Nantes", f: ["la signature de l'édit de Nantes", "l'ordonnance de Villers-Cotterêts"],
+        e: "C'est <strong>la révocation de l'édit de Nantes</strong>. Henri IV avait accordé aux protestants la liberté de culte. Louis XIV la leur retire : beaucoup partent vers la Hollande, l'Angleterre ou la Prusse." },
       { q: 'En 1543, quel savant polonais affirme que la Terre tourne autour du Soleil ?', r: 'Nicolas Copernic', f: ['Galilée', 'Ptolémée'],
         e: "C'est <strong>Nicolas Copernic</strong>. Jusque-là, on pensait que la Terre était immobile au centre du monde et que le Soleil tournait autour d'elle. Son idée sera confirmée au siècle suivant par Galilée, grâce à la lunette astronomique." },
       { q: "En 1539, quel roi de France impose le français dans les actes officiels, à la place du latin ?", r: 'François Ier', f: ['Henri IV', 'Louis XIV'],
@@ -13043,6 +13093,16 @@ const QUIZ_THEMES_PLUS = {
         e: "C'est <strong>le château de Versailles</strong>. Louis XIV s'y installe avec toute sa cour en 1682 : les nobles vivent près du roi, qui les surveille et les occupe par les fêtes et les cérémonies. Versailles devient le symbole de la monarchie absolue." },
     ],
     culture: [
+      { q: "Au XVIe siècle, dans Gargantua, quelle est la seule règle de l'abbaye de Thélème, imaginée par Rabelais ?", r: '« Fais ce que voudras »', f: ['« Prie et travaille »', '« Obéis à ton seigneur »'],
+        e: "C'est <strong>« Fais ce que voudras »</strong>. Dans cette abbaye, il n'y a ni murs ni horloges. Pour Rabelais, des personnes libres et bien éduquées font naturellement le bien." },
+      { q: "Au XVIe siècle, dans le roman de Rabelais, qu'est-ce que le géant Gargantua apprend avec son nouveau maître ?", r: 'les langues anciennes, les sciences et la musique, et il fait du sport chaque jour', f: ['seulement à réciter par cœur, pendant des années, des livres de grammaire latine', "seulement à manier l'épée et à monter à cheval, comme un chevalier"],
+        e: "<strong>Gargantua apprend les langues anciennes, les sciences et la musique, et il fait du sport chaque jour.</strong> Rabelais se moque des vieux maîtres qui font apprendre par cœur sans comprendre. Pour lui, « science sans conscience n'est que ruine de l'âme »." },
+      { q: "Au XVIe siècle, dans le roman de Rabelais, pourquoi est-ce que le roi Picrochole est le contraire d'un bon roi ?", r: 'il déclenche une guerre absurde pour une dispute à propos de galettes, et rêve de conquérir le monde', f: ['il refuse de défendre son royaume, même quand ses ennemis viennent le piller', 'il passe toutes ses journées à étudier le grec, sans jamais gouverner'],
+        e: "<strong>Picrochole déclenche une guerre absurde pour une dispute à propos de galettes, et rêve de conquérir le monde.</strong> Face à lui, le bon roi Grandgousier, le père de Gargantua, cherche la paix et traite bien les prisonniers : c'est le roi idéal des humanistes." },
+      { q: "En 1516, quel humaniste hollandais écrit L'Éducation du prince chrétien pour le jeune Charles Quint ?", r: 'Érasme', f: ['Michel de Montaigne', 'Nicolas Copernic'],
+        e: "C'est <strong>Érasme</strong>. Il y explique que le bon prince doit être instruit et sage, gouverner pour le bonheur de son peuple et éviter les guerres. Il voyage dans toute l'Europe et correspond avec des savants de nombreux pays." },
+      { q: "À la fin du XVIe siècle, quel écrivain humaniste reproche aux Européens d'appeler les Amérindiens des sauvages ?", r: 'Michel de Montaigne', f: ['François Rabelais', 'Christophe Colomb'],
+        e: "C'est <strong>Michel de Montaigne</strong>. Dans ses Essais, il explique que chacun appelle sauvage ce qui n'est pas dans ses habitudes. Il invite à douter de soi et à respecter les autres peuples." },
       { q: 'Au début du XVIe siècle, à Rome, quel artiste peint le plafond de la chapelle Sixtine ?', r: 'Michel-Ange', f: ['Raphaël', 'Léonard de Vinci'],
         e: "C'est <strong>Michel-Ange</strong>. Pendant quatre ans, perché sur un échafaudage, il y peint des centaines de personnages de la Bible, dont la célèbre Création d'Adam. Il était aussi sculpteur : on lui doit le David de Florence." },
       { q: 'Vers 1500, quel peintre et graveur allemand, de Nuremberg, a dessiné un lièvre célèbre ?', r: 'Albrecht Dürer', f: ['Hans Holbein', 'Rembrandt'],
@@ -13059,6 +13119,13 @@ const QUIZ_THEMES_PLUS = {
   },
 };
 
+/* 25 déc. 2026 (Stéphane : « toute question relative à un écrivain, à un peintre, à un tableau doit passer dans les questions
+   culturelles ; il ne faut plus en avoir dans les questions de cours ») : une question sur les arts et les lettres va dans le quiz de
+   culture (quiz 3, quiz 5), jamais dans le quiz de cours (quiz 2, quiz 4). Les questions gardent leur place dans la banque (leur
+   numéro ne change pas) : seul le tirage du quiz les répartit. */
+const CULTURE_RE = /(peint|tableau|fresque|sculpt|statue|écrivain|poème|poète|\broman\b|a écrit|raconte|œuvre|graveur|Sixtine|Joconde|Homère|Iliade|Odyssée|vitrail|vitraux|cathédrale|architecte|musicien|compositeur)/i;
+const estCulture = (x) => { const t = `${String((x && x.q) || '').replace(/<[^>]+>/g, ' ')} ${x && x.r}`; return CULTURE_RE.test(t) && !/Déclaration des droits/.test(t); };
+/* les questions des encarts « Des livres et des films » restent dans le quiz 3 de la page, mais pas dans les thèmes du programme */
 (function () {
   if (typeof CLASSES === 'undefined') return;
   Object.keys(THEMES_MOTS).forEach((cleCours) => {
@@ -13074,10 +13141,11 @@ const QUIZ_THEMES_PLUS = {
       const plus = QUIZ_THEMES_PLUS[th.jeu] || {};
       /* les films du thème : ceux placés juste après l'exercice (et ceux de la carte antique, pour Rome) */
       const films = SAVANTS.filter((s) => s.partie === partie && s.questions && (s.apres === th.jeu || THEMES_FILM[s.apres] === th.jeu));
-      const cours = [...QUIZ[cleCours].filter((x) => themeDe(x) === th.jeu), ...(plus.cours || [])];
-      const culture = [...films.flatMap((s) => s.questions.filter(pasCours).map((x) => diapoAvecNom(s, x))), ...(plus.culture || [])];
-      if (cours.length >= 4) { const k = `th4-${th.jeu}`; QUIZ[k] = cours; NOTION_QUIZ[k] = `Approfondir : ${titre}`; sous4.push({ titre, quiz: k, n: Math.min(12, cours.length), nb: cours.length }); }
-      if (culture.length >= 4) { const k = `th5-${th.jeu}`; QUIZ[k] = culture; NOTION_QUIZ[k] = `Culture : ${titre}`; sous5.push({ titre, quiz: k, n: Math.min(12, culture.length), nb: culture.length }); }
+      const tous = [...QUIZ[cleCours].filter((x) => themeDe(x) === th.jeu), ...(plus.cours || [])];
+      const cours = tous.filter((x) => !estCulture(x));
+      const culture = [...tous.filter(estCulture), ...films.filter((f) => f.sorte !== 'lecture').flatMap((s) => s.questions.filter(pasCours).map((x) => diapoAvecNom(s, x))), ...(plus.culture || [])];
+      if (cours.length >= 4) { const k = `th4-${th.jeu}`; QUIZ[k] = cours; NOTION_QUIZ[k] = `Approfondir : ${titre}`; sous4.push({ titre, quiz: k, n: Math.min(12, cours.length), nb: cours.length, bilan: BILANS_THEMES[th.jeu] ? th.jeu : '' }); }
+      if (culture.length >= 4) { const k = `th5-${th.jeu}`; QUIZ[k] = culture; NOTION_QUIZ[k] = `Culture : ${titre}`; sous5.push({ titre, quiz: k, n: Math.min(12, culture.length), nb: culture.length, bilan: BILANS_THEMES[th.jeu] ? th.jeu : '' }); }
     });
     const consigne = (genre) => `<strong>Approfondir un thème</strong> : des questions ${genre} sur ce seul thème du programme, dont certaines plus précises que dans les quiz 2 et 3. Si tu te trompes, tu as droit à un deuxième essai.`;
     if (sous4.length) L.push({ jeu: `${cls}-th4-${partie}`, quizCours: true, themes: true, classes: [cls], titre: 'Approfondir un thème : les questions de cours', sous: sous4, consigne: consigne('de cours') });
@@ -13086,7 +13154,11 @@ const QUIZ_THEMES_PLUS = {
   /* l'étiquette au-dessus de la question */
   const q0 = questionsQuiz;
   questionsQuiz = function (cle, n) {
-    const L = q0(cle, n);
+    const m = /^(ce|cm|65|43)-histoire$/.exec(cle), mc = /^cult-(ce|cm|65|43)-histoire$/.exec(cle);
+    let L;
+    if (m && QUIZ[`cult-${m[1]}-histoire`]) { QUIZ.__tirage = QUIZ[cle].filter((x) => !estCulture(x)); L = q0('__tirage', n); delete QUIZ.__tirage; }
+    else if (mc && QUIZ[`${mc[1]}-histoire`]) { QUIZ.__tirage = [...QUIZ[cle], ...QUIZ[`${mc[1]}-histoire`].filter(estCulture)]; L = q0('__tirage', n); delete QUIZ.__tirage; L.forEach((q) => { q.enonce = q.enonce.replace('>Question de cours<', '>Question de culture<'); }); }
+    else L = q0(cle, n);
     if (String(cle).startsWith('th5-')) L.forEach((q) => { q.enonce = q.enonce.replace('>Question de cours<', '>Question de culture<'); });
     return L;
   };
@@ -13100,6 +13172,17 @@ const QUIZ_THEMES_PLUS = {
   document.head.appendChild(st);
 })();
 if (typeof dessinePortail === 'function') try { dessinePortail(); } catch (e) {}
+/* ouvre le bilan détaillé d'un thème dans la même fenêtre que les bilans de la partie cours */
+function ouvreBilanTheme(id, nom, lance) {
+  const B = BILANS_THEMES[id]; if (!B || typeof ouvreBilanTexte !== 'function') { lance(); return; }
+  BILANS[`bt-${id}`] = B;
+  ouvreBilanTexte({ jeu: `bt-${id}`, bilanTexte: `bt-${id}`, classes: [] }, 'histoire');
+  const pied = document.querySelector('#bilan-texte .bt-pied');
+  if (pied) {
+    pied.innerHTML = `<button type="button" class="primary-button bt-quiz">J'ai lu le bilan : ${nom} →</button>`;
+    pied.querySelector('.bt-quiz').addEventListener('click', () => { fermeBilanTexte(); lance(); });
+  }
+}
 /* ============================================================
    🏫 EN CLASSE : SANS COMPTE, SANS RISQUE (3 déc. 2026)
    Retour de Stéphane : des enseignants veulent utiliser les applications en séance. Il faut une explication
