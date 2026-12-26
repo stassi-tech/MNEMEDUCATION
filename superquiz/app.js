@@ -22,7 +22,7 @@
    le total reste de 4 000 : on a retiré autant de questions fabriquées en français et en sciences.
    Une question : [identifiant, catégorie, niveau, question, bonne réponse, [mauvaises réponses], explication, voix, figure, images de la correction]
    ============================================================ */
-const APP_VERSION = 'v11';
+const APP_VERSION = 'v12';
 const $ = (id) => document.getElementById(id);
 const CATS = {
   fr: { nom: 'Français', court: 'Français', coul: '#9a5b2a' },
@@ -348,6 +348,7 @@ function questionSuivante(cat) {
   $('reponses').innerHTML = choix.map((t, i) => `<button type="button" class="rep" data-i="${i}">${t}</button>`).join('');
   $('reponses').querySelectorAll('.rep').forEach((b) => b.addEventListener('click', () => repond(b, choix[Number(b.dataset.i)] === bonne)));
   $('correction').classList.add('hidden'); $('suivant').classList.add('hidden');
+  $('ecouter').textContent = '🔊 Écouter'; $('ecouter').title = 'Écouter la question';
   majCamembert();
   if (window.speechSynthesis && speechSynthesis.speaking) speechSynthesis.cancel();
 }
@@ -381,6 +382,8 @@ function repond(b, juste) {
   }
   $('correction').innerHTML = msg + imagesVues(P.q[9]); $('correction').className = `correction ${juste ? 'ok' : 'non'}`;
   $('suivant').classList.remove('hidden');
+  /* v12 (26 déc. 2026, Stéphane) : pendant la correction, le bouton relit la question puis la réponse et son explication */
+  $('ecouter').textContent = '🔊 Réécouter la question-réponse'; $('ecouter').title = 'Réécouter la question et la réponse';
   $('suivant').textContent = P.mode === 'defi' ? (Object.keys(P.parts).length === 6 ? 'Voir ma victoire →' : 'Retour à la roue →') : (P.n >= P.total ? 'Voir mon score →' : 'Question suivante →');
   majCamembert();
 }
@@ -401,6 +404,11 @@ $('ecouter').addEventListener('click', () => {
   /* v9 (23 déc. 2026) : la même prononciation que les autres applis (prononciation.js : règles, tables, réglages de l'atelier) */
   const v = speechSynthesis.getVoices().find((x) => /^fr/i.test(x.lang));
   let dit = `${voix || plat(texte).replace(/…/g, ', …')}. ${reps.join(' ? ')} ?`;
+  const corr = $('correction');
+  if (corr && !corr.classList.contains('hidden')) {
+    const c = corr.cloneNode(true); c.querySelectorAll('.sq-imgs').forEach((x) => x.remove());
+    dit = `${voix || plat(texte).replace(/…/g, ', …')}. ${c.textContent.replace(/\s+/g, ' ').trim()}`;
+  }
   try { if (window.MNEMO_PRON) dit = window.MNEMO_PRON.fix(dit, v || null); } catch (e) {}
   const u = new SpeechSynthesisUtterance(dit);
   u.lang = 'fr-FR'; if (v) u.voice = v; u.rate = 0.95;

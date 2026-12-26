@@ -86,7 +86,7 @@
    v42 : sur les boutons de l'accueil, en petit : combien de fois l'exercice a été fait et la moyenne (avec un compte)
 */
 /* v44 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v67';
+const APP_VERSION = 'v68';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -8067,10 +8067,28 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && game.repondu && !$('nat-correction').classList.contains('hidden') && !$('natures-panel').classList.contains('hidden') && document.activeElement?.id !== 'mm-input') { e.preventDefault(); nextQuestion(); }
 });
 /* le bouton de la voix lit la question (avec ses nombres et ses signes dits en mots) */
+/* 26 déc. 2026 (Stéphane : « quand on est sur une correction, le bouton d'en bas doit indiquer « réécouter la question-réponse »,
+   qu'on ait les deux ») : la correction affichée, le bouton relit la question, puis la phrase-réponse et son explication
+   (la version approfondie si elle est ouverte). Avant la réponse, il lit seulement la question, comme avant. */
+const LAB_QR = '🔊 Réécouter la question-réponse';
+const enCorrection = () => !$('nat-correction').classList.contains('hidden');
+function majBoutonEcoute() {
+  const b = $('nat-listen-button'); if (!b) return;
+  if (enCorrection()) {
+    if (b.textContent === LAB_QR || /texte/i.test(b.textContent)) return;
+    b.dataset.lab0 = b.textContent; b.dataset.tit0 = b.title || '';
+    b.textContent = LAB_QR; b.title = 'Réécouter la question et la réponse';
+  } else if (b.dataset.lab0 !== undefined) {
+    if (b.textContent === LAB_QR) { b.textContent = b.dataset.lab0; b.title = b.dataset.tit0; }
+    delete b.dataset.lab0; delete b.dataset.tit0;
+  }
+}
+try { new MutationObserver(majBoutonEcoute).observe($('nat-correction'), { attributes: true, attributeFilter: ['class'] }); } catch (x) {}
 $('nat-listen-button').addEventListener('click', () => {
   const q = game.questions[game.index]; if (!q) return;
   const prev = volumeLevel; if (!volumeLevel) volumeLevel = 3;
   speak(voixMaths(q.voix || q.enonce), 'femme', 'phrase');
+  if (enCorrection() && $('nat-listen-button').textContent === LAB_QR) speak(explicationDite(), 'femme', 'phrase', true);
   volumeLevel = prev;
 });
 $('results-replay').addEventListener('click', startGame);

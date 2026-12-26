@@ -66,7 +66,7 @@
    v47 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v48 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v71';
+const APP_VERSION = 'v72';
 /* v66 (22 déc. 2026) : « Écris sous forme décimale : 10 puissance −4 » donnait 0 (le nombre était arrondi au millième) : on garde tous les chiffres après la virgule. */
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
@@ -4733,10 +4733,28 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && game.repondu && !$('nat-correction').classList.contains('hidden') && !$('natures-panel').classList.contains('hidden') && document.activeElement?.id !== 'mm-input') { e.preventDefault(); nextQuestion(); }
 });
 /* le bouton de la voix lit la question (avec ses nombres et ses signes dits en mots) */
+/* 26 déc. 2026 (Stéphane : « quand on est sur une correction, le bouton d'en bas doit indiquer « réécouter la question-réponse »,
+   qu'on ait les deux ») : la correction affichée, le bouton relit la question, puis la phrase-réponse et son explication
+   (la version approfondie si elle est ouverte). Avant la réponse, il lit seulement la question, comme avant. */
+const LAB_QR = '🔊 Réécouter la question-réponse';
+const enCorrection = () => !$('nat-correction').classList.contains('hidden');
+function majBoutonEcoute() {
+  const b = $('nat-listen-button'); if (!b) return;
+  if (enCorrection()) {
+    if (b.textContent === LAB_QR || /texte/i.test(b.textContent)) return;
+    b.dataset.lab0 = b.textContent; b.dataset.tit0 = b.title || '';
+    b.textContent = LAB_QR; b.title = 'Réécouter la question et la réponse';
+  } else if (b.dataset.lab0 !== undefined) {
+    if (b.textContent === LAB_QR) { b.textContent = b.dataset.lab0; b.title = b.dataset.tit0; }
+    delete b.dataset.lab0; delete b.dataset.tit0;
+  }
+}
+try { new MutationObserver(majBoutonEcoute).observe($('nat-correction'), { attributes: true, attributeFilter: ['class'] }); } catch (x) {}
 $('nat-listen-button').addEventListener('click', () => {
   const q = game.questions[game.index]; if (!q) return;
   const prev = volumeLevel; if (!volumeLevel) volumeLevel = 3;
   speak(voixMaths(q.voix || q.enonce), 'femme', 'phrase');
+  if (enCorrection() && $('nat-listen-button').textContent === LAB_QR) speak(explicationDite(), 'femme', 'phrase', true);
   volumeLevel = prev;
 });
 $('results-replay').addEventListener('click', startGame);

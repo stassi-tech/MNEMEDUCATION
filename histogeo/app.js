@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v128';
+const APP_VERSION = 'v129';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -4064,10 +4064,28 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && game.repondu && !$('nat-correction').classList.contains('hidden') && !$('natures-panel').classList.contains('hidden') && document.activeElement?.id !== 'mm-input') { e.preventDefault(); nextQuestion(); }
 });
 /* le bouton de la voix lit la question (avec ses nombres et ses signes dits en mots) */
+/* 26 déc. 2026 (Stéphane : « quand on est sur une correction, le bouton d'en bas doit indiquer « réécouter la question-réponse »,
+   qu'on ait les deux ») : la correction affichée, le bouton relit la question, puis la phrase-réponse et son explication
+   (la version approfondie si elle est ouverte). Avant la réponse, il lit seulement la question, comme avant. */
+const LAB_QR = '🔊 Réécouter la question-réponse';
+const enCorrection = () => !$('nat-correction').classList.contains('hidden');
+function majBoutonEcoute() {
+  const b = $('nat-listen-button'); if (!b) return;
+  if (enCorrection()) {
+    if (b.textContent === LAB_QR || /texte/i.test(b.textContent)) return;
+    b.dataset.lab0 = b.textContent; b.dataset.tit0 = b.title || '';
+    b.textContent = LAB_QR; b.title = 'Réécouter la question et la réponse';
+  } else if (b.dataset.lab0 !== undefined) {
+    if (b.textContent === LAB_QR) { b.textContent = b.dataset.lab0; b.title = b.dataset.tit0; }
+    delete b.dataset.lab0; delete b.dataset.tit0;
+  }
+}
+try { new MutationObserver(majBoutonEcoute).observe($('nat-correction'), { attributes: true, attributeFilter: ['class'] }); } catch (x) {}
 $('nat-listen-button').addEventListener('click', () => {
   const q = game.questions[game.index]; if (!q) return;
   const prev = volumeLevel; if (!volumeLevel) volumeLevel = 3;
   speak(voixMaths(q.voix || q.enonce), 'femme', 'phrase');
+  if (enCorrection() && $('nat-listen-button').textContent === LAB_QR) speak(explicationDite(), 'femme', 'phrase', true);
   volumeLevel = prev;
 });
 $('results-replay').addEventListener('click', startGame);

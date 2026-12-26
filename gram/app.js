@@ -52,7 +52,7 @@ function versLeTableau() {
    v122 : la voix traduit en phrases les « + » et les « = » des formules (voir formulesEnMots).
    v121 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation,
    fiche du joueur, scores) ; le choix droitier / gaucher est aussi dans Mes paramètres techniques.*/
-const APP_VERSION = 'v156';
+const APP_VERSION = 'v157';
 
 const $ = (id) => document.getElementById(id);
 
@@ -7242,6 +7242,29 @@ $('nat-listen-button').addEventListener('click', () => {
   if (q.tf) { speak(TRANSFOS[currentGame.tf][q.t].texte.replace(/\{([^>}]+)>[^}]*\}/g, '$1').replace(/ ([.,])/g, '$1'), 'femme', 'phrase'); volumeLevel = prev; return; }
   if (q.tm) { speak(TEXTES_TM[q.t].texte.replace(/\{([^}|]+)\|[^}]*\}/g, '$1').replace(/ ([.,])/g, '$1'), 'femme', 'phrase'); volumeLevel = prev; return; }
   speak(phraseTexte(q.gv ? motsGV(q) : motsDe(q)).replace(/(\S)\.(\S)/g, '$1. $2').replace(/\(…\)/g, '').trim(), 'femme', 'phrase');
+  volumeLevel = prev;
+});
+/* 26 déc. 2026 (Stéphane : « quand on est sur une correction, le bouton d'en bas doit indiquer « réécouter la question-réponse »,
+   qu'on ait les deux ») : la correction affichée, le bouton relit la question (premier écouteur, ci-dessus), puis enchaîne
+   la phrase-réponse et son explication. Les boutons « Relire la phrase / tout le texte » des textes ne changent pas. */
+const LAB_QR = '🔊 Réécouter la question-réponse';
+const enCorrection = () => !$('nat-correction').classList.contains('hidden');
+function majBoutonEcoute() {
+  const b = $('nat-listen-button'); if (!b) return;
+  if (enCorrection()) {
+    if (b.textContent === LAB_QR || /texte|relire/i.test(b.textContent)) return;
+    b.dataset.lab0 = b.textContent; b.dataset.tit0 = b.title || '';
+    b.textContent = LAB_QR; b.title = 'Réécouter la question et la réponse';
+  } else if (b.dataset.lab0 !== undefined) {
+    if (b.textContent === LAB_QR) { b.textContent = b.dataset.lab0; b.title = b.dataset.tit0; }
+    delete b.dataset.lab0; delete b.dataset.tit0;
+  }
+}
+try { new MutationObserver(majBoutonEcoute).observe($('nat-correction'), { attributes: true, attributeFilter: ['class'] }); } catch (x) {}
+$('nat-listen-button').addEventListener('click', () => {
+  if (!enCorrection() || $('nat-listen-button').textContent !== LAB_QR) return;
+  const prev = volumeLevel; if (!volumeLevel) volumeLevel = 3;
+  try { speak(explanationSpoken(), 'femme', 'phrase', true); } catch (x) {}
   volumeLevel = prev;
 });
 $('results-replay').addEventListener('click', startGame);
