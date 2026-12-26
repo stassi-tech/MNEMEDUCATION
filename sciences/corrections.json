@@ -1,7 +1,7 @@
 {
  "app": "sciences",
  "atelier": "v18",
- "maj": "2026-12-26T15:36:32.555Z",
+ "maj": "2026-12-26T19:01:19.615Z",
  "racines": [
   "B_ETATS",
   "B_EAU",
@@ -83,6 +83,15 @@
   },
   "q4r8dtk": {
    "q": "Grâce à quoi un cerf-volant tient-il dans le ciel ?"
+  },
+  "qgo46bf": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Glass graduated cylinder-250ml 1.jpg",
+     "Un cylindre gradué en millilitres"
+    ]
+   ]
   }
  },
  "ajouts": []
