@@ -66,7 +66,7 @@
    v47 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v48 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v73';
+const APP_VERSION = 'v74';
 /* v66 (22 déc. 2026) : « Écris sous forme décimale : 10 puissance −4 » donnait 0 (le nombre était arrondi au millième) : on garde tous les chiffres après la virgule. */
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
@@ -378,6 +378,10 @@ const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const LETTRE_DITE = { a: 'a', b: 'bé', c: 'cé', d: 'dé', e: 'eu', é: 'é', è: 'è', ê: 'ê', f: 'èf', g: 'jé', h: 'ache', i: 'i', î: 'i', j: 'ji', k: 'ka', l: 'èl', m: 'èm', n: 'èn', o: 'o', ô: 'ô', p: 'pé', q: 'ku', r: 'èr', s: 'èss', t: 'té', u: 'u', û: 'u', v: 'vé', w: 'double vé', x: 'iks', y: 'i grec', z: 'zèd', ç: 'cé cédille', â: 'â' };
 const GENT_NOMS = new Set(['argent', 'agent', 'agents', 'urgent', 'sergent', 'régent', 'négligent', 'intelligent', 'diligent', 'indulgent', 'émergent', 'gent', 'entregent', 'contingent', 'tangent', 'convergent', 'divergent']);
 function reglesPrononciation(out) {
+  /* 26 déc. 2026 (Stéphane, question S33 : « il « disparaît » » se lisait « il… disparaît ») : la voix marque un silence à chaque
+     guillemet. Autour d'un mot ou de quelques mots, ce silence coupe la phrase au mauvais endroit : on retire ces guillemets de ce
+     qui est lu (l'écran ne change pas). Les longues citations gardent les leurs. */
+  out = String(out).replace(/«[\s\u00a0\u202f]*([^«»]{1,60}?)[\s\u00a0\u202f]*»/g, (m, t) => (t.trim().split(/\s+/).length <= 4 ? t : m));
   /* une terminaison écrite seule (-ez, -ons, -ent, -er) se lit lettre par lettre : « e, z » et non « é » */
   out = out.replace(/(^|[\s«(])-([a-zàâçéèêîôûœ]{1,5})(?=[\s»,.;:)!?]|$)/giu, (m, a, t) => `${a}${[...t.toLowerCase()].map((l) => LETTRE_DITE[l] || l).join(', ')}`);
   /* futur et conditionnel en -rr- (courir, mourir, pouvoir, voir, envoyer, acquérir) : on fait entendre le double r */

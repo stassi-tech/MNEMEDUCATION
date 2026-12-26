@@ -78,6 +78,8 @@ function regles(t) {
     .replace(/(?<![\p{L}\p{N}'’-])(\p{L}{2,}os)(?![\p{L}\p{N}'’-])/gu, (m) => { const b = m.toLowerCase(); if (OS_MUET.has(b)) return m; return (OS_SAVANTS.has(b) || /^\p{Lu}\p{Ll}/u.test(m)) ? m + 's' : m; });
 }
 function fix(text, voice) {
+  /* 26 déc. 2026 : pas de silence au milieu d'une phrase pour des guillemets autour d'un mot ou de quelques mots */
+  text = String(text || '').replace(/«[\s\u00a0\u202f]*([^«»]{1,60}?)[\s\u00a0\u202f]*»/g, (m, t) => (t.trim().split(/\s+/).length <= 4 ? t : m));
   let out = regles(text);
   const NB = '(?<![\\p{L}\\p{N}])', NA = '(?![\\p{L}\\p{N}])';
   const vo = pronOverrides(voice) || {};

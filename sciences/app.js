@@ -61,7 +61,7 @@
    v42 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v43 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v79';
+const APP_VERSION = 'v81';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -375,6 +375,10 @@ const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const LETTRE_DITE = { a: 'a', b: 'bé', c: 'cé', d: 'dé', e: 'eu', é: 'é', è: 'è', ê: 'ê', f: 'èf', g: 'jé', h: 'ache', i: 'i', î: 'i', j: 'ji', k: 'ka', l: 'èl', m: 'èm', n: 'èn', o: 'o', ô: 'ô', p: 'pé', q: 'ku', r: 'èr', s: 'èss', t: 'té', u: 'u', û: 'u', v: 'vé', w: 'double vé', x: 'iks', y: 'i grec', z: 'zèd', ç: 'cé cédille', â: 'â' };
 const GENT_NOMS = new Set(['argent', 'agent', 'agents', 'urgent', 'sergent', 'régent', 'négligent', 'intelligent', 'diligent', 'indulgent', 'émergent', 'gent', 'entregent', 'contingent', 'tangent', 'convergent', 'divergent']);
 function reglesPrononciation(out) {
+  /* 26 déc. 2026 (Stéphane, question S33 : « il « disparaît » » se lisait « il… disparaît ») : la voix marque un silence à chaque
+     guillemet. Autour d'un mot ou de quelques mots, ce silence coupe la phrase au mauvais endroit : on retire ces guillemets de ce
+     qui est lu (l'écran ne change pas). Les longues citations gardent les leurs. */
+  out = String(out).replace(/«[\s\u00a0\u202f]*([^«»]{1,60}?)[\s\u00a0\u202f]*»/g, (m, t) => (t.trim().split(/\s+/).length <= 4 ? t : m));
   /* une terminaison écrite seule (-ez, -ons, -ent, -er) se lit lettre par lettre : « e, z » et non « é » */
   out = out.replace(/(^|[\s«(])-([a-zàâçéèêîôûœ]{1,5})(?=[\s»,.;:)!?]|$)/giu, (m, a, t) => `${a}${[...t.toLowerCase()].map((l) => LETTRE_DITE[l] || l).join(', ')}`);
   /* futur et conditionnel en -rr- (courir, mourir, pouvoir, voir, envoyer, acquérir) : on fait entendre le double r */
@@ -3005,6 +3009,8 @@ const ILLUS = (function () {
     cloche: () => `<path d="M-12 0 Q-12 -22 0 -24 Q12 -22 12 0 Z" fill="#f1c40f" ${ST}/><circle cx="0" cy="2" r="3" fill="${K}"/>`,
     billes: () => ['#e74c3c', '#3498db', '#2ecc71', '#f1c40f'].map((c, i) => `<circle cx="${-12 + i * 8}" cy="-4" r="3.5" fill="${c}" ${ST} stroke-width="1"/>`).join(''),
     corde: () => `<path d="M-22 -2 Q0 30 22 -2" fill="none" stroke="#e74c3c" stroke-width="2.5"/>`,
+    /* 26 déc. 2026 (Stéphane : « l'enfant qui tire quelque chose : dessine-le ») : un petit chariot, avec sa corde tendue vers la main de l'enfant placé à sa gauche */
+    chariot: () => `<path d="M-23 -15 Q-38 -26 -51 -43" fill="none" stroke="#8e5b2e" stroke-width="2.5" stroke-linecap="round"/><path d="M-20 -38 L4 -38 L4 -26 L-20 -26 Z" fill="#c98a4b" ${ST}/><path d="M-8 -38 L-8 -26" ${ST} stroke-width="1.5"/><path d="M-24 -26 L24 -26 L22 -10 L-22 -10 Z" fill="#e74c3c" ${ST}/><circle cx="-13" cy="-6" r="6" fill="#555" ${ST}/><circle cx="13" cy="-6" r="6" fill="#555" ${ST}/><circle cx="-13" cy="-6" r="2" fill="#ddd"/><circle cx="13" cy="-6" r="2" fill="#ddd"/>`,
     tracteur: () => `<path d="M-30 -14 L-30 -34 L4 -34 L4 -50 L24 -50 L24 -14 Z" fill="#27ae60" ${ST}/><path d="M8 -46 L20 -46 L20 -34 L8 -34 Z" fill="#cfefff" ${ST}/><circle cx="12" cy="-14" r="16" fill="${K}"/><circle cx="12" cy="-14" r="6" fill="#f1c40f"/><circle cx="-22" cy="-10" r="10" fill="${K}"/><circle cx="-22" cy="-10" r="4" fill="#f1c40f"/>`,
     foin: () => `<path d="M-22 0 Q-24 -26 0 -28 Q24 -26 22 0 Z" fill="#f4d03f" ${ST}/><path d="M-12 -6 l4 -12 M0 -4 l0 -16 M10 -6 l-2 -14" stroke="#c9a227" stroke-width="1.5"/>`,
     mare: () => `<ellipse cx="0" cy="-2" rx="54" ry="10" fill="#5dade2" ${ST}/>`,
@@ -3614,7 +3620,7 @@ plusCE(B_MOUV, [
   ["À quoi correspond un mètre ?", "100 centimètres", ["10 centimètres", "1 000 centimètres"], "Un mètre équivaut à <strong>100 centimètres</strong>. Une règle de 20 cm mesure donc un cinquième de mètre.", ['classe', [e('metre', 50, 2)]], { n: 1 }],
   ["Combien de secondes est-ce qu'il y a dans une minute ?", 60, null, "Une minute compte <strong>60 secondes</strong>.", ['classe', [e('chrono', 50, 2.4)]], { n: 1, u: 's', v: "Combien de secondes est-ce qu'il y a dans une minute ?" }],
   ["Un enfant fait 5 fois le tour d'une cour de 20 m. Quelle distance est-ce qu'il a parcourue ?", 100, null, "Cinq tours de 20 mètres font <strong>100 mètres</strong>, puisque 5 fois 20 font 100.", ['parc', [e('garcon', 50, 1.4)]], { n: 1, u: 'm', v: "Un enfant fait 5 fois le tour d'une cour de 20 mètres. Quelle distance a-t-il parcourue, en mètres ?" }],
-  ["On tire vers soi la corde attachée à un chariot. Qu\'est-ce que fait le chariot ?", "avance vers nous", ["s'éloigne", "s'envole"], "Quand on <strong>tire</strong>, l'objet vient vers nous ; quand on <strong>pousse</strong>, il s'éloigne.", ['parc', [e('leo', 35, 1.4), e('corde', 60, 1.4)]]],
+  ["On tire vers soi la corde attachée à un chariot. Qu\'est-ce que fait le chariot ?", "avance vers nous", ["s'éloigne", "s'envole"], "Quand on <strong>tire</strong>, l'objet vient vers nous ; quand on <strong>pousse</strong>, il s'éloigne.", ['parc', [e('leo', 30, 1.4, { bras: 'tend' }), e('chariot', 68, 1.4)]]],
   ["Comment est-ce qu\'on fait avancer une trottinette ?", "pousse le sol avec le pied", ["souffle dessus", "la regarde"], "En <strong>poussant</strong> le sol avec le pied, on met la trottinette en mouvement.", ['rue', [e('lina', 50, 1.4)]]],
 ]);
 
@@ -12766,6 +12772,47 @@ const estCulture = (x) => { const t = `${String((x && x.q) || '').replace(/<[^>]
 function bilanTexteBrut(B) {
   return [B.titre, B.intro, ...B.parties.map((p) => `${p.titre}. ${p.texte}`), B.culture || ''].join(' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 }
+/* 26 déc. 2026 (Stéphane : « dans le bilan culturel, la chronologie n'est pas dans l'ordre chronologique ; il faut remettre les
+   choses dans l'ordre ») : quand un chapitre a au moins deux dates, ses paragraphes (ou ses phrases, dans le petit bilan) sont
+   rangés par date, et la colonne de droite suit le même ordre. Une ligne sans date (« Vienne ») reste avec le paragraphe dont
+   elle parle. Les chapitres sans dates (les notions du cours) ne bougent pas. */
+function ordonneChrono(p) {
+  try {
+    const anDe = (t) => {
+      const s = String(t || '').replace(/<[^>]+>/g, ' ');
+      const av = s.match(/(\d[\d\s]{0,6})\s*avant\s+J/i); if (av) return -parseInt(av[1].replace(/\s/g, ''), 10);
+      const m = s.match(/(?<![\d,])(1\d{3}|20\d{2})(?![\d])/); return m ? +m[1] : null;
+    };
+    const ch = p.chrono || [];
+    if (ch.filter((x) => anDe(x[0]) !== null || anDe(x[1]) !== null).length < 2) return p;
+    /* les morceaux du texte : un paragraphe titré (<h4>…<p>) ou, dans le petit bilan, une phrase qui commence un nouveau sujet */
+    let blocs = [];
+    if (p.html && /<h4>/.test(p.html)) blocs = p.html.split(/(?=<h4>)/).filter((b) => b.trim());
+    else {
+      const ph = String(p.texte || '').split(/(?<=[.!?])\s+(?=[A-ZÀÉÈÎÔÙ«])/);
+      ph.forEach((f) => { if (!blocs.length || anDe(f) !== null || /^(?:L[ea]s?|Le|La|Les|L')\s*<strong>/.test(f)) blocs.push(f); else blocs[blocs.length - 1] += ` ${f}`; });
+    }
+    if (blocs.length < 2) return p;
+    const nu = (t) => String(t || '').replace(/<[^>]+>/g, ' ').toLowerCase();
+    const B = blocs.map((t, k) => ({ t, k, an: anDe(t), txt: nu(t) }));   /* l'année d'un morceau : la première qu'il cite */
+    const ordre = B.slice().sort((a, b) => (a.an === null ? 1e9 : a.an) - (b.an === null ? 1e9 : b.an) || a.k - b.k);
+    /* chaque ligne de la chronologie va avec le morceau de texte qui en parle (les mots de la ligne qu'on y retrouve) */
+    let prec = 0;
+    const lignes = ch.map((x, j) => {
+      const mots = nu(`${x[0]} ${x[1]}`).split(/[^a-zàâçéèêëîïôûùüœ0-9]+/).filter((m) => m.length > 3);
+      let best = -1, score = 0;
+      B.forEach((b, k) => { const sc = mots.filter((m) => b.txt.includes(m)).length; if (sc > score) { score = sc; best = k; } });
+      if (best < 0) best = prec; prec = best;
+      return { x, j, bloc: best, an: anDe(x[0]) ?? anDe(x[1]) };
+    });
+    /* la colonne : strictement dans l'ordre des dates ; les lignes sans date (un lieu, une notion) viennent ensuite */
+    lignes.sort((a, b) => (a.an === null ? 1e9 : a.an) - (b.an === null ? 1e9 : b.an) || a.j - b.j);
+    const q = { ...p, chrono: lignes.map((l) => l.x) };
+    if (p.html && /<h4>/.test(p.html)) q.html = ordre.map((b) => b.t).join('');
+    else q.texte = ordre.map((b) => b.t).join(' ');
+    return q;
+  } catch (e) { return p; }
+}
 function ouvreBilanTexte(e, partie) {
   const B = BILANS[e.bilanTexte]; if (!B) return;
   let o = $('bilan-texte');
@@ -12778,7 +12825,7 @@ function ouvreBilanTexte(e, partie) {
   o.querySelector('.bt-corps').innerHTML = `<h2>${B.titre}</h2><p class="bt-intro">${B.intro}</p>`
     /* 25 déc. 2026 (Stéphane) : deux colonnes, le texte à gauche, sa chronologie à droite (en rouge dans le bilan approfondi :
        les dates qui sont aussi dans le premier bilan) */
-    + B.parties.map((p, i) => { const corps = p.html || `<p>${p.texte}</p>`; return `<h3>${i + 1}. ${p.titre}</h3>${p.chrono && p.chrono.length ? `<div class="bt-2col"><div class="bt-txt">${corps}</div><aside class="bt-chrono" aria-label="${p.colTitre || 'Chronologie'}"><div class="bt-chrono-t">${p.colTitre || 'Chronologie'}</div><ol>${p.chrono.map((x) => `<li${x[2] === 2 ? ' class="bt-chr-socle"' : ''}><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ol></aside></div>` : corps}`; }).join('')
+    + B.parties.map((p0, i) => { const p = /^a?c-/.test(e.bilanTexte || '') ? ordonneChrono(p0) : p0; const corps = p.html || `<p>${p.texte}</p>`; return `<h3>${i + 1}. ${p.titre}</h3>${p.chrono && p.chrono.length ? `<div class="bt-2col"><div class="bt-txt">${corps}</div><aside class="bt-chrono" aria-label="${p.colTitre || 'Chronologie'}"><div class="bt-chrono-t">${p.colTitre || 'Chronologie'}</div><ol>${p.chrono.map((x) => `<li${x[2] === 2 ? ' class="bt-chr-socle"' : ''}><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ol></aside></div>` : corps}`; }).join('')
     + (B.culture ? `<h3>Pour aller plus loin</h3><p>${B.culture}</p>` : '');
   /* le quiz 1 suit le bilan : un bouton pour s'y rendre directement */
   /* 25 déc. 2026 : le bilan du cours mène au quiz 1 (cours), le bilan culturel au quiz 2 (culture) ; s'il reste un ancien quiz 1
