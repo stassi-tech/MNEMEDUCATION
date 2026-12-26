@@ -61,7 +61,7 @@
    v42 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v43 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v78';
+const APP_VERSION = 'v79';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -965,6 +965,7 @@ const ligne = (x1, y1, x2, y2, c = CRAIE, w = 3) => `<line x1="${x1}" y1="${y1}"
    e: explication, n: 0 (facile, 1re année du cycle) ou 1 (plus difficile, 2e année), u: unité, fig: schéma (texte ou fonction), v: phrase lue }.
    Au début de la partie on tire surtout des questions faciles, à la fin surtout des difficiles. */
 function genBanque(B, notion) {
+  (window.__MNEMO_BANQUES = window.__MNEMO_BANQUES || []).push([B, notion]);   /* 26 déc. 2026 : pour « Aller à la question… » */
   /* la banque se souvient des questions qu'elle vient de poser, pour ne pas les reposer dans la même partie */
   let recents = [];
   const g = (p) => {
@@ -13073,3 +13074,24 @@ function dessinePortailBilan() {
 dessinePortail = function () { dessinePortailBilan.apply(this, arguments); try { portailMarque(); } catch (e) {} };
 
 try { dessinePortail(); } catch (e) {}
+
+/* 26 déc. 2026 (Stéphane : « je tape revoir la question S83 et l'appli me dit que ce n'est qu'une question sur un film,
+   alors qu'elle est dans un exercice ») : « 🔢 Aller à la question… » ne cherchait que dans les quiz. Comme dans
+   MNEMOHISTOGEO, il cherche maintenant aussi dans les banques des exercices (Apprendre pas à pas) : la question
+   s'ouvre seule, comme un exercice d'une question. Les banques sont notées au moment où genBanque les reçoit. */
+window.mnemoVoirHorsQuiz = function (cle, titre) {
+  try {
+    const net = (s) => String(s == null ? '' : s).replace(/<[^>]+>/g, '').replace(/&nbsp;|[\u00a0\u202f]/g, ' ').replace(/\s+/g, ' ').trim();
+    const hache = (s) => { let h = 5381; for (const c of s) h = ((h * 33) ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
+    const cleDe = (y) => (window.MNEMO_CORRECTIONS && MNEMO_CORRECTIONS.cle(y)) || (y && typeof y.q === 'string' ? `q${hache(`${net(y.q)}|${y.r}`)}` : '');
+    for (const [B, notion] of (window.__MNEMO_BANQUES || [])) {
+      const x = (B || []).find((y) => cleDe(y) === cle);
+      if (!x) continue;
+      GEN.__voir = () => depuisBanque(x, notion);
+      openGame({ gen: '__voir', n: 1, titre });
+      setTimeout(() => { const d = document.getElementById('nat-start-button'); if (d && d.offsetParent) d.click(); }, 400);
+      return true;
+    }
+  } catch (e) { console.warn(e); }
+  return false;
+};

@@ -70,7 +70,7 @@
          la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
          Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v49';
+const APP_VERSION = 'v50';
 
 
 const $ = (id) => document.getElementById(id);
@@ -892,6 +892,7 @@ const T = '<span class="mm-trou">…</span>';
    mot: true pour une réponse à écrire (dictée de mots), aussi: [autres graphies acceptées] }.
    Au début de la partie on tire surtout des questions faciles, à la fin surtout des difficiles. */
 function genBanque(B, notion) {
+  (window.__MNEMO_BANQUES = window.__MNEMO_BANQUES || []).push([B, notion]);   /* 26 déc. 2026 : pour « Aller à la question… » */
   /* la banque se souvient des questions qu'elle vient de poser, pour ne pas les reposer de sitôt */
   let recents = [];
   return (p) => {
@@ -11033,3 +11034,24 @@ questionsQuiz = function (cle, n) {
   return L;
 };
 try { dessinePortail(); } catch (e) {}
+
+/* 26 déc. 2026 (Stéphane : « je tape revoir la question S83 et l'appli me dit que ce n'est qu'une question sur un film,
+   alors qu'elle est dans un exercice ») : « 🔢 Aller à la question… » ne cherchait que dans les quiz. Comme dans
+   MNEMOHISTOGEO, il cherche maintenant aussi dans les banques des exercices (Apprendre pas à pas) : la question
+   s'ouvre seule, comme un exercice d'une question. Les banques sont notées au moment où genBanque les reçoit. */
+window.mnemoVoirHorsQuiz = function (cle, titre) {
+  try {
+    const net = (s) => String(s == null ? '' : s).replace(/<[^>]+>/g, '').replace(/&nbsp;|[\u00a0\u202f]/g, ' ').replace(/\s+/g, ' ').trim();
+    const hache = (s) => { let h = 5381; for (const c of s) h = ((h * 33) ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
+    const cleDe = (y) => (window.MNEMO_CORRECTIONS && MNEMO_CORRECTIONS.cle(y)) || (y && typeof y.q === 'string' ? `q${hache(`${net(y.q)}|${y.r}`)}` : '');
+    for (const [B, notion] of (window.__MNEMO_BANQUES || [])) {
+      const x = (B || []).find((y) => cleDe(y) === cle);
+      if (!x) continue;
+      GEN.__voir = () => depuisBanque(x, notion);
+      openGame({ gen: '__voir', n: 1, titre });
+      setTimeout(() => { const d = document.getElementById('nat-start-button'); if (d && d.offsetParent) d.click(); }, 400);
+      return true;
+    }
+  } catch (e) { console.warn(e); }
+  return false;
+};
