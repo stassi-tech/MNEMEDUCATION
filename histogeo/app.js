@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v127';
+const APP_VERSION = 'v128';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -298,7 +298,7 @@ const PRON_COMMUNE = {
   "s'est assis": "s'est tassis", "s'est assise": "s'est tassise",
   'vont à': 'von ta', 'fait un': 'fai tun', 'en amérique': 'en nAmérique',
   'nez orange': 'né orange', 'chacun aura': 'chacun, aura',
-  'chassent': 'chasse', 'montons': 'mon-tons', 'gelaient': 'jelè', 'levons': 'leuvons',
+  'chassent': 'chasse', 'gardent': 'garde', 'montons': 'mon-tons', 'gelaient': 'jelè', 'levons': 'leuvons',
   'les os': 'lé zo', 'des os': 'dé zo', 'ses os': 'sé zo',
   /* 7 déc. 2026 : signalés par Stéphane (mots lus à l'anglaise, liaisons oubliées) */
   'mœurs': 'meurs', 'moeurs': 'meurs', 'multiplications': 'multiplicassion', 'logarithmes': 'logaritme', 'logarithme': 'logaritme',

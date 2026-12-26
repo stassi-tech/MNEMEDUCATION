@@ -61,7 +61,7 @@
    v42 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v43 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v71';
+const APP_VERSION = 'v73';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -323,7 +323,7 @@ const PRON_COMMUNE = {
   "s'est assis": "s'est tassis", "s'est assise": "s'est tassise",
   'vont à': 'von ta', 'fait un': 'fai tun', 'en amérique': 'en nAmérique',
   'nez orange': 'né orange', 'chacun aura': 'chacun, aura',
-  'chassent': 'chasse', 'montons': 'mon-tons', 'gelaient': 'jelè', 'levons': 'leuvons',
+  'chassent': 'chasse', 'gardent': 'garde', 'montons': 'mon-tons', 'gelaient': 'jelè', 'levons': 'leuvons',
   'les os': 'lé zo', 'des os': 'dé zo', 'ses os': 'sé zo',
   /* 7 déc. 2026 : signalés par Stéphane (mots lus à l'anglaise, liaisons oubliées) */
   'mœurs': 'meurs', 'moeurs': 'meurs', 'multiplications': 'multiplicassion', 'logarithmes': 'logaritme', 'logarithme': 'logaritme',
@@ -1143,7 +1143,7 @@ function fabEau(p) {
   if (Math.random() < 0.5) {
     const t = p < 0.5 ? 5 * rnd(1, 18) : pick([-15, -10, -5, 5 * rnd(1, 19), 5 * rnd(1, 19)]);
     return { enonce: 'Quelle température indique ce <strong>thermomètre</strong> ?', figure: figThermo(t, t < 0 ? { min: -30, max: 40 } : { min: 0, max: 100 }), saisie: { type: 'nombre', bonne: t, unite: '°C', neg: t < 0 }, rep: `${fmtN(t)} degrés`, notion,
-      explication: `Le haut du liquide rouge s'arrête en face de <strong>${fmtN(t)} °C</strong>. Les grands traits sont de 10 en 10 et les petits traits de 5 en 5.${t < 0 ? ' Au-dessous de 0, les températures sont <strong>négatives</strong> : on dit « moins ' + -t + ' degrés ».' : ''}` };
+      explication: `Le haut du liquide rouge s'arrête en face de <strong>${fmtN(t)} °C</strong>. Les grands traits vont de dix en dix, et les petits traits de cinq en cinq.${t < 0 ? ' Au-dessous de 0, les températures sont <strong>négatives</strong> : on dit « moins ' + -t + ' degrés ».' : ''}` };
   }
   const t = p < 0.5 ? pick([-15, -10, -5, 20, 40, 60, 80]) : pick([-15, -5, 5, 15, 35, 55, 75, 95, 105]);
   const bonne = etatEau(t);
