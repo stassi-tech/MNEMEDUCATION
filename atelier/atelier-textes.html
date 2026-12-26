@@ -4524,7 +4524,7 @@ recall(); recallWorks(); showWorkName(); showRegState(); loadUserPron(false);
    ====================================================================================== */
 (function () {
   'use strict';
-  const MNE_VERSION = 'v2';
+  const MNE_VERSION = 'v3';
   const APPS = [['gram', 'MNEMOGRAM'], ['ortho', 'MNEMORTHO'], ['textes', 'MNEMOTEXTES'], ['maths', 'MNEMOMATHS'], ['sciences', 'MNEMOSCIENCES'], ['histogeo', 'MNEMOHISTOGEO']];
   document.title = 'Atelier de textes — Mneméducation (diaporamas)';
   document.querySelector('header h1').innerHTML = `Atelier de textes — Mneméducation <small style="font-size:.6em;font-weight:600;color:var(--muted);margin-left:6px" title="Numéro de version de cet outil">${MNE_VERSION}</small>`;
@@ -4580,6 +4580,39 @@ recall(); recallWorks(); showWorkName(); showRegState(); loadUserPron(false);
     return null;
   };
 
+  /* v3 (26 déc. 2026, Stéphane : « l'image qui sert pour le titre, je ne peux pas la changer ») : L'IMAGE DU TITRE.
+     Dans Mnemart, le portrait venait du fichier maître ; ici, on le choisit dans la palette : chaque image a un bouton
+     « 🖼 Image du titre ». Le choix est gardé dans ce navigateur jusqu'à « 💾 Enregistrer », qui l'écrit dans diaporamas.json
+     (portrait : image et légende) ; l'application l'affiche alors au début et à la fin du diaporama. */
+  const PIMG = (() => { try { return JSON.parse(localStorage.getItem('mnemo-atelier-portraits') || '{}') || {}; } catch (e) { return {}; } })();
+  const gardePimg = () => { try { localStorage.setItem('mnemo-atelier-portraits', JSON.stringify(PIMG)); } catch (e) {} };
+  function metEnTitre(a, url, cap) {
+    if (!a || !a.mne || !url) return;
+    commitText();
+    const ancien = a.photos[0];
+    a.photos = [{ url, cap: cap || '' }].concat(a.photos.filter((p) => p.url !== url));
+    a.image = url; a.portraitCap = cap || ''; a.mne.portrait = { ...a.mne.portrait, src: url, leg: cap || '' };
+    if (S.pcap) delete S.pcap[a.key];
+    if (S.extra[a.key]) { S.extra[a.key] = S.extra[a.key].filter((x) => x.url !== url); if (!S.extra[a.key].length) delete S.extra[a.key]; }
+    PIMG[a.key] = { url, cap: cap || '' }; gardePimg(); saveLocal();
+    renderAll();
+    say(`Image du titre changée${ancien && ancien.url !== url ? ' (l’ancienne reste dans la palette)' : ''}. Clique sur 💾 Enregistrer dans l’application pour la garder.`, 'good');
+  }
+  const renderPaletteMnemart = renderPalette;
+  renderPalette = function () {
+    renderPaletteMnemart();
+    const a = curArtist(); if (!a || !a.mne) return;
+    const n = paletteItems().length;
+    [...document.querySelectorAll('#palList > .pi')].slice(0, n).forEach((d, i) => {
+      if (!d.dataset.url || d.querySelector('.mneTitre')) return;
+      if (i === 0) { d.insertAdjacentHTML('afterbegin', '<div class="mneTitre" style="font-size:.72rem;font-weight:700;color:var(--acc)">🖼 Image du titre</div>'); return; }
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'mneTitre'; b.textContent = '🖼 Image du titre';
+      b.title = 'Mettre cette image au début et à la fin du diaporama, à la place de l’image actuelle du titre';
+      b.onclick = () => metEnTitre(a, d.dataset.url, (d.querySelector('input') || {}).value || '');
+      (d.querySelector('.ins') || d).after(b);
+    });
+  };
+
   /* ---------- lire les diaporamas d'une application ---------- */
   const MNE = { app: '', modifs: {} };
   const imagesDuTexte = (t) => [...String(t || '').matchAll(/\[\s*image\s*:\s*([^|\]]+)\|?\s*([^|\]]*)/gi)].map((m) => ({ url: m[1].trim(), cap: m[2].trim() }));
@@ -4602,6 +4635,7 @@ recall(); recallWorks(); showWorkName(); showRegState(); loadUserPron(false);
       const m = MNE.modifs[cle] || {};
       const texte = typeof m.texte === 'string' ? m.texte : x.texte;
       const portrait = { ...(x.portrait || {}), ...(m.portrait || {}) };
+      const pi = PIMG[`${app}§${cle}`]; if (pi && pi.url) { portrait.src = pi.url; portrait.leg = pi.cap || ''; }
       const a = { i: list.length, prenom: nom, patronyme: '', surnom: '', key: `${app}§${cle}`, bio: texte, image: portrait.src || '', portraitCap: portrait.leg || '', work: '', workText: '', voice: '', dates: niveau };
       a.mne = { app, cle, niveau, sorte, portrait };
       a.photos = []; if (a.image) a.photos.push({ url: a.image, cap: a.portraitCap || 'Portrait' });
@@ -4651,9 +4685,10 @@ recall(); recallWorks(); showWorkName(); showRegState(); loadUserPron(false);
     if (!(await autorise())) { say('Pas enregistré : choisis ton dossier MNEMEDUCATION (bouton 📁 en haut).', 'err'); return; }
     const modifs = { ...MNE.modifs }; let n = 0, retire = 0, meta = 0;
     S.artists.forEach((a) => {
-      const k = `${a.key}|bio`; const e = S.edits[k]; const cap = S.pcap && S.pcap[a.key];
-      if (!e && cap === undefined) return;
+      const k = `${a.key}|bio`; const e = S.edits[k]; const cap = S.pcap && S.pcap[a.key]; const pi = PIMG[a.key];
+      if (!e && cap === undefined && !pi) return;
       const m = { ...(modifs[a.mne.cle] || {}) };
+      if (pi && pi.url) m.portrait = { ...(m.portrait || {}), src: pi.url, leg: cap !== undefined ? cap : (pi.cap || '') };
       if (e) { const p = pourAppli(e.text); m.texte = p.texte; retire += p.retire; if (p.meta) meta += 1; }
       if (cap !== undefined) m.portrait = { ...(m.portrait || {}), leg: cap };
       modifs[a.mne.cle] = m; n += 1;
@@ -4663,6 +4698,7 @@ recall(); recallWorks(); showWorkName(); showRegState(); loadUserPron(false);
       const fh = await d.getFileHandle('diaporamas.json', { create: true }); const w = await fh.createWritable();
       await w.write(JSON.stringify({ app: MNE.app, atelier: `atelier-textes ${MNE_VERSION}`, maj: new Date().toISOString(), modifs }, null, 1)); await w.close();
       MNE.modifs = modifs;
+      Object.keys(PIMG).forEach((k) => { if (k.startsWith(MNE.app + '§')) delete PIMG[k]; }); gardePimg();
       /* ce qui est enregistré devient le texte de référence */
       S.artists.forEach((a) => { const m = modifs[a.mne.cle]; if (m && typeof m.texte === 'string') { a.bio = m.texte; } const k = `${a.key}|bio`; if (S.edits[k]) delete S.edits[k]; });
       saveLocal(); S.saved.bio = sig('bio');
