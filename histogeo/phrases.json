@@ -278,22 +278,32 @@
   "p": "Les victimes du massacre de la Saint-Barthélemy sont <strong>les protestants</strong>."
  },
  "q3thrho": {
-  "p": "Cette ligne imaginaire qui partage la Terre en deux hémisphères est <strong>l'équateur</strong>."
+  "p": "Cette ligne imaginaire qui partage la Terre en deux hémisphères est <strong>l'équateur</strong>.",
+  "x": "Sa latitude est de zéro degré : il sépare l'hémisphère Nord et l'hémisphère Sud. Il traverse l'Amérique du Sud, l'Afrique et l'Indonésie.",
+  "e": "-"
  },
  "q1ax6b1g": {
   "p": "Cette ligne, au nord de l'équateur, est <strong>le tropique du Cancer</strong>."
  },
  "q1xxwl1": {
-  "p": "Cette ligne, au sud de l'équateur, est <strong>le tropique du Capricorne</strong>."
+  "p": "Cette ligne, au sud de l'équateur, est <strong>le tropique du Capricorne</strong>.",
+  "x": "Il passe vers vingt-trois degrés de latitude sud, par le Brésil, l'Afrique australe et l'Australie. Au nord, son jumeau est le tropique du Cancer.",
+  "e": "-"
  },
  "q168swbq": {
-  "p": "Le plus grand océan du monde est <strong>l'océan Pacifique</strong>."
+  "p": "Le plus grand océan du monde est <strong>l'océan Pacifique</strong>.",
+  "x": "Il couvre à lui seul près d'un tiers de la surface de la Terre. Il s'étend entre l'Asie, l'Océanie et l'Amérique.",
+  "e": "-"
  },
  "qwlf4fz": {
-  "p": "Le plus grand continent est <strong>l'Asie</strong>."
+  "p": "Le plus grand continent est <strong>l'Asie</strong>.",
+  "x": "C'est aussi le continent le plus peuplé : environ six humains sur dix y vivent. On y trouve la Chine, l'Inde, le Japon ou l'Indonésie.",
+  "e": "-"
  },
  "qm6di8i": {
-  "p": "Le pays le plus peuplé du monde, depuis l'année deux mille vingt-trois, est <strong>l'Inde</strong>."
+  "p": "Le pays le plus peuplé du monde, depuis l'année deux mille vingt-trois, est <strong>l'Inde</strong>.",
+  "x": "En 2023, elle a dépassé la Chine : chacune compte plus d'un milliard quatre cents millions d'habitants. Sa population est beaucoup plus jeune que celle de la Chine.",
+  "e": "-"
  },
  "q38m8ue": {
   "p": "Cette métropole d'Asie est <strong>Tokyo</strong>.",
@@ -301,13 +311,19 @@
   "x": "Avec son agglomération, elle compte environ trente-sept millions d'habitants : c'est la plus grande du monde. C'est la capitale du Japon."
  },
  "q11eobrr": {
-  "p": "Cette métropole d'Amérique centrale est <strong>Mexico</strong>."
+  "p": "Cette métropole d'Amérique centrale est <strong>Mexico</strong>.",
+  "x": "C'est la capitale du Mexique, l'une des plus grandes métropoles du monde. Elle est construite à plus de deux mille mètres d'altitude, sur un ancien lac.",
+  "e": "-"
  },
  "qeprn69": {
-  "p": "Cette grande forêt tropicale est <strong>la forêt amazonienne</strong>."
+  "p": "Cette grande forêt tropicale est <strong>la forêt amazonienne</strong>.",
+  "x": "Elle s'étend surtout au Brésil, autour du fleuve Amazone. Avec la forêt du bassin du Congo et celle d'Indonésie, c'est l'une des trois grandes forêts tropicales.",
+  "e": "-"
  },
  "qsdtqmx": {
-  "p": "Ces montagnes, les plus hautes du monde, ce sont celles de <strong>l'Himalaya</strong>."
+  "p": "Ces montagnes, les plus hautes du monde, ce sont celles de <strong>l'Himalaya</strong>.",
+  "x": "Il porte l'Everest, le plus haut sommet du monde, qui culmine à huit mille huit cent quarante-neuf mètres. Il s'étend entre l'Inde, le Népal et la Chine.",
+  "e": "-"
  },
  "q1hzma0e": {
   "p": "Le delta très peuplé menacé par la montée de la mer est <strong>le delta du Gange</strong>, au Bangladesh."
@@ -1841,10 +1857,14 @@
   "p": "À Athènes, seuls <strong>les hommes libres, nés de parents athéniens</strong>, peuvent être citoyens."
  },
  "qky937p": {
-  "p": "Ce désert chaud d'Amérique du Sud est <strong>le désert d'Atacama</strong>."
+  "p": "Ce désert chaud d'Amérique du Sud est <strong>le désert d'Atacama</strong>.",
+  "x": "Il se trouve au Chili, entre l'océan Pacifique et la cordillère des Andes. Il n'y pleut presque jamais.",
+  "e": "-"
  },
  "q1l8lcyh": {
-  "p": "Ce désert d'Asie est <strong>le désert de Gobi</strong>."
+  "p": "Ce désert d'Asie est <strong>le désert de Gobi</strong>.",
+  "x": "Il s'étend en Mongolie et dans le nord de la Chine. L'hiver, il y fait très froid, et l'été très chaud.",
+  "e": "-"
  },
  "qllbn7a": {
   "p": "La commune est dirigée par <strong>le maire, avec le conseil municipal</strong>."
@@ -2473,7 +2493,9 @@
   "p": "Une projection, c'est <strong>une façon de représenter la Terre ronde sur une carte plate</strong>."
  },
  "qvty44b": {
-  "p": "Un planisphère, c'est <strong>une carte du monde entier représenté à plat</strong>."
+  "p": "Un planisphère, c'est <strong>une carte du monde entier représenté à plat</strong>.",
+  "x": "Le mot vient du latin et du grec, et veut dire « sphère à plat ». Comme la Terre est ronde, un planisphère la déforme toujours un peu.",
+  "e": "-"
  },
  "q1r18muv": {
   "p": "Le solde naturel, c'est <strong>la différence entre les naissances et les décès</strong>."
@@ -2482,10 +2504,14 @@
   "p": "L'espérance de vie à la naissance, c'est <strong>le nombre moyen d'années qu'un nouveau-né peut espérer vivre</strong>."
  },
  "q1sofi6p": {
-  "p": "La densité de population, c'est <strong>le nombre d'habitants par kilomètre carré</strong>."
+  "p": "La densité de population, c'est <strong>le nombre d'habitants par kilomètre carré</strong>.",
+  "x": "On l'obtient en divisant le nombre d'habitants par la surface. En France, elle est d'environ cent vingt habitants par kilomètre carré.",
+  "e": "-"
  },
  "q2q9jqu": {
-  "p": "Un foyer de peuplement, c'est <strong>une région où vivent de très nombreux habitants</strong>."
+  "p": "Un foyer de peuplement, c'est <strong>une région où vivent de très nombreux habitants</strong>.",
+  "x": "Les trois grands foyers sont l'Asie de l'Est, l'Asie du Sud et l'Europe. Ensemble, ils rassemblent plus de la moitié de l'humanité.",
+  "e": "-"
  },
  "q4l0agh": {
   "p": "Une métropole, c'est <strong>une très grande ville qui concentre population, richesses et pouvoirs</strong>.",
@@ -2503,7 +2529,9 @@
   "x": "Des lotissements, des zones commerciales et des routes remplacent les champs. Les habitants doivent alors souvent prendre la voiture pour aller travailler."
  },
  "qmlm3a1": {
-  "p": "Le CBD (Central Business District), c'est <strong>le quartier des affaires</strong>."
+  "p": "Le CBD (Central Business District), c'est <strong>le quartier des affaires</strong>.",
+  "x": "On y trouve les sièges des grandes entreprises et des banques, dans des gratte-ciel. À Paris, c'est le quartier de La Défense.",
+  "e": "-"
  },
  "qk9mp0l": {
   "p": "Une contrainte naturelle, c'est <strong>une difficulté imposée par la nature (froid, sécheresse, relief…)</strong>."
@@ -2512,10 +2540,14 @@
   "p": "Un aléa, c'est <strong>un phénomène naturel ou humain qui peut se produire (séisme, cyclone, accident)</strong>."
  },
  "qvyw3ha": {
-  "p": "La vulnérabilité, c'est <strong>la fragilité d'une population face à un aléa</strong>."
+  "p": "La vulnérabilité, c'est <strong>la fragilité d'une population face à un aléa</strong>.",
+  "x": "Plus une population est pauvre et mal protégée, plus elle est vulnérable. Des maisons fragiles, peu de secours ou pas d'alerte augmentent la vulnérabilité.",
+  "e": "-"
  },
  "q1r1rh9y": {
-  "p": "Un séisme, c'est <strong>un tremblement de terre</strong>."
+  "p": "Un séisme, c'est <strong>un tremblement de terre</strong>.",
+  "x": "Le sol tremble quand les grandes plaques de la surface de la Terre bougent. Les séismes sont fréquents au Japon, en Italie ou au Chili.",
+  "e": "-"
  },
  "q1oilsj7": {
   "p": "Une crue, c'est <strong>la montée des eaux d'un cours d'eau</strong>.",
@@ -2529,19 +2561,27 @@
   "p": "La transition démographique, c'est <strong>le passage d'une forte natalité et mortalité à une faible natalité et mortalité</strong>."
  },
  "q1mpbo2": {
-  "p": "Le taux de fécondité, c'est <strong>le nombre moyen d'enfants par femme</strong>."
+  "p": "Le taux de fécondité, c'est <strong>le nombre moyen d'enfants par femme</strong>.",
+  "x": "Il faut environ deux enfants par femme pour qu'une population se renouvelle. Au Niger, les femmes en ont plus de six ; en Corée du Sud, moins d'un.",
+  "e": "-"
  },
  "q1yuycf4": {
   "p": "Une énergie renouvelable, c'est <strong>une énergie qui ne s'épuise pas (soleil, vent, eau)</strong>."
  },
  "q1rnx088": {
-  "p": "Le développement durable, c'est <strong>répondre aux besoins d'aujourd'hui sans compromettre ceux des générations futures</strong>."
+  "p": "Le développement durable, c'est <strong>répondre aux besoins d'aujourd'hui sans compromettre ceux des générations futures</strong>.",
+  "x": "Il cherche à concilier l'économie, la société et l'environnement. Par exemple, développer les énergies renouvelables, ou réduire le gaspillage.",
+  "e": "-"
  },
  "q1492llj": {
-  "p": "L'irrigation, c'est <strong>apporter de l'eau aux cultures par des canaux ou des tuyaux</strong>."
+  "p": "L'irrigation, c'est <strong>apporter de l'eau aux cultures par des canaux ou des tuyaux</strong>.",
+  "x": "L'irrigation permet de cultiver dans les régions sèches. Mais elle consomme beaucoup d'eau : l'agriculture utilise environ sept litres sur dix de l'eau douce prélevée dans le monde.",
+  "e": "-"
  },
  "qdj6lf3": {
-  "p": "La déforestation, c'est <strong>la destruction des forêts</strong>."
+  "p": "La déforestation, c'est <strong>la destruction des forêts</strong>.",
+  "x": "On abat les arbres pour faire place aux champs, aux élevages ou aux palmiers à huile. Elle menace surtout l'Amazonie et l'Indonésie.",
+  "e": "-"
  },
  "q16zqjm3": {
   "p": "L'exode rural, au XIXe siècle, c'est <strong>le départ des paysans vers les villes et les usines</strong>.",
@@ -3465,10 +3505,14 @@
   "p": "En réalité, l'Afrique est <strong>environ quatorze fois plus grande</strong> que le Groenland."
  },
  "qlwkjoi": {
-  "p": "La latitude d'un lieu indique <strong>sa position au nord ou au sud de l'équateur</strong>."
+  "p": "La latitude d'un lieu indique <strong>sa position au nord ou au sud de l'équateur</strong>.",
+  "x": "Elle se mesure en degrés, à partir de l'équateur, de zéro jusqu'à quatre-vingt-dix degrés aux pôles. Paris, par exemple, est à environ quarante-neuf degrés de latitude nord.",
+  "e": "-"
  },
  "q1wxu09": {
-  "p": "La longitude d'un lieu indique <strong>sa position à l'est ou à l'ouest du méridien de Greenwich</strong>."
+  "p": "La longitude d'un lieu indique <strong>sa position à l'est ou à l'ouest du méridien de Greenwich</strong>.",
+  "x": "Elle se mesure en degrés, à partir du méridien de Greenwich, vers l'est ou vers l'ouest. Avec la latitude, elle permet de situer précisément n'importe quel lieu.",
+  "e": "-"
  },
  "qaxuxu5": {
   "p": "Les trois grands foyers de peuplement du monde sont <strong>l'Asie de l'Est, l'Asie du Sud et l'Europe</strong>."
@@ -3482,13 +3526,19 @@
   "x": "Le froid, la chaleur, le manque d'eau ou l'altitude y rendent la vie difficile. Les hommes s'y installent peu, ou seulement pour exploiter des ressources."
  },
  "q1d40tu7": {
-  "p": "Le taux de mortalité mesure <strong>le nombre de décès pour mille habitants en un an</strong>."
+  "p": "Le taux de mortalité mesure <strong>le nombre de décès pour mille habitants en un an</strong>.",
+  "x": "On le compare au taux de natalité : si les naissances sont plus nombreuses que les décès, la population augmente. Il a beaucoup baissé grâce aux progrès de la médecine.",
+  "e": "-"
  },
  "q11r4p8j": {
-  "p": "La majorité de la population mondiale vit <strong>en Asie</strong>."
+  "p": "La majorité de la population mondiale vit <strong>en Asie</strong>.",
+  "x": "Environ six humains sur dix vivent en Asie, surtout en Chine et en Inde. L'Afrique vient en deuxième position, et sa population augmente vite.",
+  "e": "-"
  },
  "q1l3gh02": {
-  "p": "Une mégapole est une ville de plus de <strong>10 millions d'habitants</strong>."
+  "p": "Une mégapole est une ville de plus de <strong>10 millions d'habitants</strong>.",
+  "x": "Tokyo, Delhi, Shanghai ou Le Caire sont des mégapoles. Elles sont de plus en plus nombreuses, surtout en Asie et en Afrique.",
+  "e": "-"
  },
  "quokrf": {
   "p": "Pour limiter les embouteillages, beaucoup de métropoles développent <strong>les transports en commun (métro, tramway)</strong>.",
@@ -3499,16 +3549,24 @@
   "p": "Les Pays-Bas, dont une grande partie est sous le niveau de la mer, se protègent par <strong>des digues et des polders</strong>."
  },
  "q1olzgbf": {
-  "p": "Les régions polaires sont difficiles à habiter à cause <strong>du froid extrême</strong>."
+  "p": "Les régions polaires sont difficiles à habiter à cause <strong>du froid extrême</strong>.",
+  "x": "Il y fait très froid toute l'année, et la nuit dure des mois en hiver. Le sol est gelé, et presque rien ne pousse.",
+  "e": "-"
  },
  "q1wf4loq": {
-  "p": "Les Inuits vivent <strong>dans l'Arctique (Groenland, nord du Canada)</strong>."
+  "p": "Les Inuits vivent <strong>dans l'Arctique (Groenland, nord du Canada)</strong>.",
+  "x": "Ils se sont adaptés au grand froid, en chassant le phoque et en pêchant. Aujourd'hui, la plupart vivent dans des maisons modernes.",
+  "e": "-"
  },
  "qc3l604": {
-  "p": "Une oasis permet de vivre dans le désert grâce <strong>à la présence d'eau</strong>."
+  "p": "Une oasis permet de vivre dans le désert grâce <strong>à la présence d'eau</strong>.",
+  "x": "L'eau d'une source ou d'une nappe souterraine permet de cultiver des palmiers-dattiers et des légumes. Autour d'elle se forme un îlot de verdure au milieu du désert.",
+  "e": "-"
  },
  "q1vb40e3": {
-  "p": "Le Sahara est <strong>le plus grand désert chaud du monde</strong>."
+  "p": "Le Sahara est <strong>le plus grand désert chaud du monde</strong>.",
+  "x": "Il couvre une grande partie de l'Afrique du Nord, sur une surface presque égale à celle des États-Unis. Il fait très chaud le jour, et il pleut très peu.",
+  "e": "-"
  },
  "q1pbqd4w": {
   "p": "Ce cyclone est <strong>l'ouragan Katrina</strong>."
@@ -3520,10 +3578,14 @@
   "p": "Un risque anthropique est un risque <strong>causé par les activités humaines</strong>."
  },
  "q9kn2aq": {
-  "p": "Un tsunami est <strong>une vague géante provoquée par un séisme sous la mer</strong>."
+  "p": "Un tsunami est <strong>une vague géante provoquée par un séisme sous la mer</strong>.",
+  "x": "Quand le fond de la mer bouge, il soulève l'eau, qui forme une vague immense en arrivant sur la côte. En 2004, un tsunami a frappé les côtes de l'océan Indien.",
+  "e": "-"
  },
  "q1ydr71v": {
-  "p": "Un risque majeur, c'est la rencontre <strong>d'un aléa et d'une population vulnérable</strong>."
+  "p": "Un risque majeur, c'est la rencontre <strong>d'un aléa et d'une population vulnérable</strong>.",
+  "x": "Sans population exposée, il n'y a pas de risque. Un séisme dans un désert vide est un aléa, mais pas une catastrophe.",
+  "e": "-"
  },
  "q1jvbxaw": {
   "p": "Pour se protéger des séismes, le Japon construit <strong>des bâtiments parasismiques</strong>.",
@@ -3531,10 +3593,14 @@
   "e": "-"
  },
  "q1m4tmkf": {
-  "p": "Un plan de prévention des risques (PPR) sert à <strong>interdire ou limiter les constructions dans les zones dangereuses</strong>."
+  "p": "Un plan de prévention des risques (PPR) sert à <strong>interdire ou limiter les constructions dans les zones dangereuses</strong>.",
+  "x": "On évite de construire là où l'aléa est fort, par exemple au bord d'une rivière qui déborde. Chaque commune exposée doit en avoir un.",
+  "e": "-"
  },
  "qmbky04": {
-  "p": "La population mondiale a dépassé 8 milliards en <strong>2022</strong>."
+  "p": "La population mondiale a dépassé 8 milliards en <strong>2022</strong>.",
+  "x": "En 1950, la Terre ne comptait que deux milliards et demi d'habitants. La population a donc plus que triplé en un peu plus de soixante-dix ans.",
+  "e": "-"
  },
  "qxjpvs7": {
   "p": "L'IDH prend en compte <strong>le revenu, l'espérance de vie et l'éducation</strong>."
@@ -3543,19 +3609,29 @@
   "p": "Les pays où la croissance démographique est la plus forte se trouvent surtout <strong>en Afrique subsaharienne</strong>."
  },
  "q1qx9m3i": {
-  "p": "La favela de Rocinha, à Rio, montre <strong>la pauvreté au cœur d'une grande métropole</strong>."
+  "p": "La favela de Rocinha, à Rio, montre <strong>la pauvreté au cœur d'une grande métropole</strong>.",
+  "x": "Les inégalités existent entre les pays, mais aussi à l'intérieur d'une même ville. À Rio de Janeiro, la favela de Rocinha est toute proche de quartiers très riches.",
+  "e": "-"
  },
  "q9fqc79": {
-  "p": "Un pays où la population vieillit beaucoup, c'est par exemple <strong>le Japon</strong>."
+  "p": "Un pays où la population vieillit beaucoup, c'est par exemple <strong>le Japon</strong>.",
+  "x": "Au Japon, plus d'un habitant sur quatre a plus de soixante-cinq ans. On y naît peu, et on y vit très longtemps.",
+  "e": "-"
  },
  "qwjb7xf": {
-  "p": "L'espérance de vie est plus faible <strong>dans les pays les plus pauvres</strong>."
+  "p": "L'espérance de vie est plus faible <strong>dans les pays les plus pauvres</strong>.",
+  "x": "L'accès aux soins, à l'eau potable et à une bonne alimentation y est plus difficile. Dans certains pays d'Afrique, elle reste autour de soixante ans.",
+  "e": "-"
  },
  "q1y0dktx": {
-  "p": "Le pays le plus peuplé d'Afrique est <strong>le Nigeria</strong>."
+  "p": "Le pays le plus peuplé d'Afrique est <strong>le Nigeria</strong>.",
+  "x": "Il compte plus de deux cents millions d'habitants, et sa population augmente très vite. Sa plus grande ville est Lagos.",
+  "e": "-"
  },
  "qe97euj": {
-  "p": "Un bidonville se développe quand <strong>des habitants pauvres arrivent en ville plus vite qu'on ne construit de logements</strong>."
+  "p": "Un bidonville se développe quand <strong>des habitants pauvres arrivent en ville plus vite qu'on ne construit de logements</strong>.",
+  "x": "Les nouveaux venus construisent eux-mêmes leur abri, avec des matériaux de récupération. Ils s'installent souvent sur des terrains dangereux, comme des pentes ou des bords de rivière.",
+  "e": "-"
  },
  "q1swld3u": {
   "p": "Les « pays du Nord » et les « pays du Sud » désignent surtout <strong>les pays riches et les pays en développement</strong>.",
@@ -3563,7 +3639,9 @@
   "e": "-"
  },
  "q1khrsm2": {
-  "p": "Les énergies fossiles (charbon, pétrole, gaz) posent problème car <strong>elles s'épuisent et émettent des gaz à effet de serre</strong>."
+  "p": "Les énergies fossiles (charbon, pétrole, gaz) posent problème car <strong>elles s'épuisent et émettent des gaz à effet de serre</strong>.",
+  "x": "Ces énergies se sont formées en millions d'années, et elles finiront par manquer. En brûlant, elles rejettent du CO₂, qui réchauffe le climat.",
+  "e": "-"
  },
  "q14xk068": {
   "p": "L'accès à l'eau est difficile surtout <strong>dans les régions sèches et les pays pauvres</strong>."
@@ -3572,7 +3650,9 @@
   "p": "Pour nourrir une humanité en croissance, on peut <strong>produire plus et mieux, réduire le gaspillage</strong>."
  },
  "q10vb9eg": {
-  "p": "Le pétrole est une énergie <strong>fossile et non renouvelable</strong>."
+  "p": "Le pétrole est une énergie <strong>fossile et non renouvelable</strong>.",
+  "x": "Il s'est formé en millions d'années, à partir de restes d'êtres vivants : on ne peut donc pas le remplacer. Le charbon et le gaz sont aussi des énergies fossiles.",
+  "e": "-"
  },
  "qc8uxbj": {
   "p": "Une éolienne produit de l'électricité grâce <strong>au vent</strong>.",
@@ -3590,7 +3670,9 @@
   "x": "Elle utilise des engrais naturels et respecte des règles contrôlées. Ses produits portent le logo « AB », mais coûtent souvent plus cher."
  },
  "qqkgby4": {
-  "p": "Économiser l'eau au quotidien, c'est par exemple <strong>prendre une douche plutôt qu'un bain</strong>."
+  "p": "Économiser l'eau au quotidien, c'est par exemple <strong>prendre une douche plutôt qu'un bain</strong>.",
+  "x": "Une douche de quelques minutes utilise environ trois fois moins d'eau qu'un bain. On peut aussi fermer le robinet pendant qu'on se brosse les dents.",
+  "e": "-"
  },
  "qv0wubq": {
   "p": "Le changement climatique actuel est surtout causé par <strong>les gaz à effet de serre émis par les activités humaines</strong>."
@@ -3611,22 +3693,34 @@
   "p": "La centrale de Fukushima (Japon) a été frappée en 2011 par <strong>un tsunami provoqué par un séisme</strong>."
  },
  "q1pt79jj": {
-  "p": "Les gaz à effet de serre, comme le CO2 <strong>retiennent la chaleur dans l'atmosphère</strong>."
+  "p": "Les gaz à effet de serre, comme le CO2 <strong>retiennent la chaleur dans l'atmosphère</strong>.",
+  "x": "Ils agissent comme la vitre d'une serre, qui laisse entrer la lumière et retient la chaleur. Trop de ces gaz réchauffent la planète.",
+  "e": "-"
  },
  "q6iifp": {
-  "p": "Le GIEC est un groupe de scientifiques qui étudie <strong>le changement climatique</strong>."
+  "p": "Le GIEC est un groupe de scientifiques qui étudie <strong>le changement climatique</strong>.",
+  "x": "GIEC veut dire Groupe d'experts intergouvernemental sur l'évolution du climat. Il publie des rapports pour aider les gouvernements à décider.",
+  "e": "-"
  },
  "q10z3xqa": {
-  "p": "La fonte des glaciers et des calottes glaciaires entraîne <strong>la montée du niveau des mers</strong>."
+  "p": "La fonte des glaciers et des calottes glaciaires entraîne <strong>la montée du niveau des mers</strong>.",
+  "x": "L'eau des glaces terrestres, comme celles du Groenland et de l'Antarctique, rejoint l'océan. La montée des mers menace les côtes basses et les petites îles.",
+  "e": "-"
  },
  "q1jlskbm": {
-  "p": "Un réfugié climatique quitte son lieu de vie à cause <strong>des effets du changement climatique (sécheresse, montée des eaux)</strong>."
+  "p": "Un réfugié climatique quitte son lieu de vie à cause <strong>des effets du changement climatique (sécheresse, montée des eaux)</strong>.",
+  "x": "La sécheresse ou la montée de la mer rendent certaines régions difficiles à habiter. Au Sahel, par exemple, des paysans partent vers les villes.",
+  "e": "-"
  },
  "qzbmjj4": {
-  "p": "Prendre le train plutôt que l'avion permet <strong>de rejeter beaucoup moins de gaz à effet de serre</strong>."
+  "p": "Prendre le train plutôt que l'avion permet <strong>de rejeter beaucoup moins de gaz à effet de serre</strong>.",
+  "x": "La plupart des trains roulent à l'électricité, et transportent des centaines de voyageurs à la fois. L'avion, lui, brûle beaucoup de carburant.",
+  "e": "-"
  },
  "qt0uwl1": {
-  "p": "Les îles basses du Pacifique, comme Tuvalu, sont menacées par <strong>la montée du niveau de la mer</strong>."
+  "p": "Les îles basses du Pacifique, comme Tuvalu, sont menacées par <strong>la montée du niveau de la mer</strong>.",
+  "x": "Leurs terres sont à peine au-dessus de l'eau : à Tuvalu, le point le plus haut ne dépasse pas cinq mètres. Leurs habitants pourraient devoir partir.",
+  "e": "-"
  },
  "q1k36i5a": {
   "p": "Au XVIIIe siècle, les grands ports français comme Bordeaux et Nantes s'enrichissent grâce <strong>au commerce colonial et à la traite négrière</strong>."
