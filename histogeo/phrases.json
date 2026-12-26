@@ -351,7 +351,9 @@
   "p": "Aujourd'hui, <strong>plus de la moitié</strong> de l'humanité vit en ville."
  },
  "q18dtc7z": {
-  "p": "Le pays le plus visité au monde par les touristes internationaux est <strong>la France</strong>."
+  "p": "Le pays le plus visité au monde par les touristes internationaux est <strong>la France</strong>.",
+  "x": "La France accueille environ cent millions de touristes étrangers par an. Paris, la Côte d'Azur, les Alpes ou les châteaux de la Loire les attirent.",
+  "e": "-"
  },
  "q64h7v9": {
   "p": "<strong>Près de 90 %</strong> du commerce mondial de marchandises passe par la mer."
@@ -2594,31 +2596,47 @@
   "x": "Les étudiants réclamaient plus de liberté, et des millions d'ouvriers ont fait grève pour de meilleurs salaires. Ce mouvement a changé les mentalités et la société française."
  },
  "qdwir00": {
-  "p": "La gentrification, c'est <strong>l'arrivée de populations aisées dans un quartier populaire</strong>."
+  "p": "La gentrification, c'est <strong>l'arrivée de populations aisées dans un quartier populaire</strong>.",
+  "x": "Des habitants plus aisés rénovent les logements et ouvrent des commerces : les loyers montent. Les habitants modestes doivent alors souvent partir.",
+  "e": "-"
  },
  "q2vn52p": {
-  "p": "La ségrégation spatiale, c'est <strong>la séparation des habitants dans des quartiers selon leurs revenus</strong>."
+  "p": "La ségrégation spatiale, c'est <strong>la séparation des habitants dans des quartiers selon leurs revenus</strong>.",
+  "x": "Riches et pauvres vivent dans des quartiers différents, qui se côtoient peu. À Rio de Janeiro, les favelas dominent les quartiers riches du bord de mer.",
+  "e": "-"
  },
  "qgzrafp": {
-  "p": "Un écoquartier, c'est <strong>un quartier conçu pour respecter l'environnement</strong>."
+  "p": "Un écoquartier, c'est <strong>un quartier conçu pour respecter l'environnement</strong>.",
+  "x": "L'écoquartier économise l'énergie et l'eau, avec des maisons bien isolées et des panneaux solaires. On y circule surtout à pied, à vélo ou en transports en commun.",
+  "e": "-"
  },
  "qrsa2xv": {
-  "p": "Un réfugié, c'est <strong>une personne qui fuit son pays pour échapper à la guerre ou aux persécutions</strong>."
+  "p": "Un réfugié, c'est <strong>une personne qui fuit son pays pour échapper à la guerre ou aux persécutions</strong>.",
+  "x": "Un réfugié est protégé par la convention de Genève, signée en 1951. Il ne peut pas être renvoyé dans un pays où sa vie est menacée.",
+  "e": "-"
  },
  "qmz1nm0": {
-  "p": "Une zone économique exclusive (ZEE), c'est <strong>l'espace maritime où un État exploite seul les ressources, jusqu'à 200 milles des côtes</strong>."
+  "p": "Une zone économique exclusive (ZEE), c'est <strong>l'espace maritime où un État exploite seul les ressources, jusqu'à 200 milles des côtes</strong>.",
+  "x": "Un mille marin mesure environ un kilomètre huit cent cinquante-deux mètres. Grâce à ses outre-mer, la France possède la deuxième ZEE du monde.",
+  "e": "-"
  },
  "q1coypzg": {
   "p": "La Sun Belt, aux États-Unis, c'est <strong>la « ceinture du soleil » du sud et de l'ouest, très dynamique</strong>."
  },
  "q1fs3cx": {
-  "p": "L'interface, en géographie, c'est <strong>une zone de contact entre deux espaces différents qui échangent</strong>."
+  "p": "L'interface, en géographie, c'est <strong>une zone de contact entre deux espaces différents qui échangent</strong>.",
+  "x": "Les littoraux et les frontières sont des interfaces. Par exemple, la Méditerranée met en contact l'Europe et l'Afrique.",
+  "e": "-"
  },
  "q11bd4o0": {
-  "p": "Une délocalisation, c'est <strong>le transfert d'une usine vers un pays où produire coûte moins cher</strong>."
+  "p": "Une délocalisation, c'est <strong>le transfert d'une usine vers un pays où produire coûte moins cher</strong>.",
+  "x": "Les délocalisations ont touché le textile, l'électronique ou l'automobile. Elles ont fait fermer des usines dans les vieilles régions industrielles.",
+  "e": "-"
  },
  "q3fuslc": {
-  "p": "Une relocalisation, c'est <strong>le retour d'une production dans son pays d'origine</strong>."
+  "p": "Une relocalisation, c'est <strong>le retour d'une production dans son pays d'origine</strong>.",
+  "x": "Certaines entreprises relocalisent pour être plus proches de leurs clients, ou pour moins dépendre de pays lointains. Les États les y encouragent, surtout depuis la pandémie de covid.",
+  "e": "-"
  },
  "q157nu8u": {
   "p": "Une zone franche, c'est <strong>un espace où les entreprises paient moins d'impôts et de droits de douane</strong>.",
@@ -2635,7 +2653,9 @@
   "p": "Aménager le territoire, c'est <strong>agir pour réduire les inégalités entre les territoires</strong>."
  },
  "q1se8066": {
-  "p": "Le littoral attire de plus en plus d'habitants : c'est <strong>la littoralisation</strong>."
+  "p": "Le littoral attire de plus en plus d'habitants : c'est <strong>la littoralisation</strong>.",
+  "x": "La littoralisation concentre la population et les activités au bord de la mer. Elle menace les paysages et les milieux naturels des côtes.",
+  "e": "-"
  },
  "q1osabal": {
   "p": "Respecter les autres, c'est <strong>les écouter et ne pas les blesser, ni par des gestes ni par des mots</strong>."
@@ -3933,13 +3953,17 @@
   "p": "Une ville mondiale comme New York, Londres ou Tokyo <strong>concentre les pouvoirs de commandement de l'économie mondiale</strong>."
  },
  "qoxbz0p": {
-  "p": "Cette photographie de Shanghai montre <strong>le quartier d'affaires de Pudong</strong>."
+  "p": "Cette photographie de Shanghai montre <strong>le quartier d'affaires de Pudong</strong>.",
+  "x": "En trente ans, Pudong, autrefois couvert de champs et d'entrepôts, est devenu le symbole de la puissance économique chinoise. Ses gratte-ciel abritent banques et grandes entreprises.",
+  "e": "-"
  },
  "qxjr8ul": {
   "p": "Une ville « inégalement connectée » est une ville <strong>peu reliée aux grands réseaux</strong> : aéroports, ports, Internet."
  },
  "q1py9j4e": {
-  "p": "Les périphéries d'une ville, ce sont <strong>les espaces autour du centre, souvent moins favorisés</strong>."
+  "p": "Les périphéries d'une ville, ce sont <strong>les espaces autour du centre, souvent moins favorisés</strong>.",
+  "x": "Elles s'opposent au centre, où se concentrent les pouvoirs et les richesses. Cette opposition entre centre et périphérie se retrouve à toutes les échelles, de la ville au monde.",
+  "e": "-"
  },
  "q1lry1bg": {
   "p": "Une mégapole est <strong>une ville de plus de dix millions d'habitants</strong>.",
@@ -3947,40 +3971,60 @@
   "x": "Tokyo, Delhi, Shanghai ou São Paulo sont des mégapoles. La plupart se trouvent aujourd'hui en Asie."
  },
  "q12nlitk": {
-  "p": "Une ville connectée au monde par ses ports, aéroports et sièges d'entreprises est <strong>une métropole mondiale</strong>."
+  "p": "Une ville connectée au monde par ses ports, aéroports et sièges d'entreprises est <strong>une métropole mondiale</strong>.",
+  "x": "Les métropoles mondiales sont les nœuds de la mondialisation : les hommes, les marchandises et les informations y passent. New York, Londres, Paris, Tokyo ou Shanghai en font partie.",
+  "e": "-"
  },
  "q1l0ca2r": {
-  "p": "Les villes de plus de 10 millions d'habitants sont surtout situées <strong>en Asie</strong>."
+  "p": "Les villes de plus de 10 millions d'habitants sont surtout situées <strong>en Asie</strong>.",
+  "x": "Tokyo, Delhi, Shanghai ou Dacca : la plupart des mégapoles sont en Asie. Mais elles grandissent aussi vite en Afrique, comme Lagos ou Kinshasa.",
+  "e": "-"
  },
  "qwtlde8": {
-  "p": "Une gated community est <strong>un quartier résidentiel fermé et gardé</strong>."
+  "p": "Une gated community est <strong>un quartier résidentiel fermé et gardé</strong>.",
+  "x": "Ces quartiers sont entourés de murs et surveillés par des gardiens : on n'y entre pas librement. Ils se multiplient en Amérique et en Afrique du Sud.",
+  "e": "-"
  },
  "q1ieer5k": {
-  "p": "Le périurbain s'est développé grâce <strong>à la voiture individuelle</strong>."
+  "p": "Le périurbain s'est développé grâce <strong>à la voiture individuelle</strong>.",
+  "x": "La voiture a permis d'habiter loin de son travail, dans une maison avec un jardin. Mais les trajets quotidiens sont longs, et la voiture pollue.",
+  "e": "-"
  },
  "q13jv491": {
-  "p": "Les mobilités pendulaires, ce sont <strong>les trajets quotidiens entre domicile et travail</strong>."
+  "p": "Les mobilités pendulaires, ce sont <strong>les trajets quotidiens entre domicile et travail</strong>.",
+  "x": "Chaque jour, des millions d'actifs vont travailler en ville et rentrent le soir. On les appelle pendulaires, comme le balancier d'une pendule.",
+  "e": "-"
  },
  "q14z0wx": {
   "p": "Un migrant international est une personne qui <strong>vit dans un autre pays que celui où elle est née</strong>."
  },
  "q1n0zb18": {
-  "p": "Un effet négatif du tourisme peut être <strong>le surtourisme et la pollution</strong>."
+  "p": "Un effet négatif du tourisme peut être <strong>le surtourisme et la pollution</strong>.",
+  "x": "Venise, Barcelone ou le Mont-Saint-Michel souffrent de surtourisme. Les touristes y sont si nombreux qu'ils abîment les lieux et gênent les habitants.",
+  "e": "-"
  },
  "q13ug9": {
   "p": "Les remises <strong>sont une ressource importante pour beaucoup de pays pauvres</strong>."
  },
  "q1b1prm2": {
-  "p": "Les principaux pays d'accueil des migrants internationaux sont <strong>les États-Unis, l'Allemagne, l'Arabie saoudite</strong>."
+  "p": "Les principaux pays d'accueil des migrants internationaux sont <strong>les États-Unis, l'Allemagne, l'Arabie saoudite</strong>.",
+  "x": "Les pays riches et les pays du golfe Persique accueillent beaucoup de migrants, qui viennent y travailler. Les États-Unis sont de loin le premier pays d'accueil.",
+  "e": "-"
  },
  "q94hhdi": {
-  "p": "Les migrations Sud-Sud sont <strong>des migrations entre pays en développement</strong>."
+  "p": "Les migrations Sud-Sud sont <strong>des migrations entre pays en développement</strong>.",
+  "x": "Près de la moitié des migrations se font entre pays du Sud, par exemple vers les pays du Golfe ou entre pays d'Afrique. Elles sont souvent moins connues que les migrations vers l'Europe.",
+  "e": "-"
  },
  "q1rmcb2j": {
-  "p": "Une frontière très surveillée entre les États-Unis et le Mexique est marquée par <strong>un mur et des contrôles</strong>."
+  "p": "Une frontière très surveillée entre les États-Unis et le Mexique est marquée par <strong>un mur et des contrôles</strong>.",
+  "x": "C'est l'une des frontières les plus franchies et les plus surveillées du monde. Beaucoup de migrants d'Amérique centrale tentent de la passer.",
+  "e": "-"
  },
  "q1j9wsjj": {
-  "p": "La Méditerranée est une interface Nord-Sud où <strong>beaucoup de migrants risquent leur vie pour atteindre l'Europe</strong>."
+  "p": "La Méditerranée est une interface Nord-Sud où <strong>beaucoup de migrants risquent leur vie pour atteindre l'Europe</strong>.",
+  "x": "Des migrants venus d'Afrique et du Moyen-Orient tentent la traversée sur des bateaux surchargés. Des milliers y meurent chaque année.",
+  "e": "-"
  },
  "q9tnkev": {
   "p": "Le tourisme de masse peut avoir comme inconvénient <strong>la pollution et la hausse des loyers pour les habitants</strong>.",
@@ -3988,7 +4032,9 @@
   "x": "À Venise ou à Barcelone, les touristes sont si nombreux que les habitants ne peuvent plus se loger. On parle de surtourisme."
  },
  "q19xdy96": {
-  "p": "Un touriste est une personne qui <strong>se déplace hors de chez elle pour ses loisirs, au moins une nuit</strong>."
+  "p": "Un touriste est une personne qui <strong>se déplace hors de chez elle pour ses loisirs, au moins une nuit</strong>.",
+  "x": "Contrairement au migrant, le touriste revient chez lui après son séjour. Il voyage pour ses loisirs, pas pour s'installer.",
+  "e": "-"
  },
  "q1d9rk30": {
   "p": "Le conteneur a révolutionné le transport parce qu'il <strong>standardise le chargement et le rend rapide et bon marché</strong>."
@@ -3997,52 +4043,80 @@
   "p": "Les détroits comme Ormuz, Malacca ou Gibraltar sont <strong>des passages stratégiques pour le commerce maritime</strong>."
  },
  "q1g4144w": {
-  "p": "Les trois grands pôles de la mondialisation sont souvent <strong>l'Amérique du Nord, l'Europe de l'Ouest et l'Asie de l'Est</strong>."
+  "p": "Les trois grands pôles de la mondialisation sont souvent <strong>l'Amérique du Nord, l'Europe de l'Ouest et l'Asie de l'Est</strong>.",
+  "x": "Ces trois pôles concentrent la richesse, les grandes entreprises et les échanges. On les appelle parfois la Triade.",
+  "e": "-"
  },
  "q18z9nmv": {
-  "p": "Un porte-conteneurs géant peut transporter <strong>plus de vingt mille conteneurs</strong>."
+  "p": "Un porte-conteneurs géant peut transporter <strong>plus de vingt mille conteneurs</strong>.",
+  "x": "Les plus grands porte-conteneurs mesurent environ quatre cents mètres de long. Ils relient surtout l'Asie à l'Europe et à l'Amérique.",
+  "e": "-"
  },
  "qlhhldq": {
-  "p": "Le plus grand port du monde par le trafic de conteneurs est <strong>Shanghai</strong>."
+  "p": "Le plus grand port du monde par le trafic de conteneurs est <strong>Shanghai</strong>.",
+  "x": "Shanghai, en Chine, est le premier port de conteneurs du monde. Les grands ports d'Asie, comme Singapour ou Ningbo, dominent le classement.",
+  "e": "-"
  },
  "q5rqqlg": {
-  "p": "Un hub aéroportuaire est <strong>un aéroport où de nombreuses lignes se croisent et se correspondent</strong>."
+  "p": "Un hub aéroportuaire est <strong>un aéroport où de nombreuses lignes se croisent et se correspondent</strong>.",
+  "x": "Les passagers y changent d'avion pour rejoindre leur destination finale. Roissy-Charles-de-Gaulle, près de Paris, est un grand hub.",
+  "e": "-"
  },
  "q1dln9ht": {
-  "p": "Les flux immatériels sont <strong>des échanges d'informations, d'argent ou de données</strong>."
+  "p": "Les flux immatériels sont <strong>des échanges d'informations, d'argent ou de données</strong>.",
+  "x": "Ces flux ne se voient pas, mais ils passent par des câbles sous-marins et des satellites. Internet et la finance sont des flux immatériels.",
+  "e": "-"
  },
  "q15lq7j5": {
-  "p": "Les GAFAM sont <strong>de grandes entreprises américaines du numérique</strong>."
+  "p": "Les GAFAM sont <strong>de grandes entreprises américaines du numérique</strong>.",
+  "x": "Ce sont Google, Apple, Facebook, devenu Meta, Amazon et Microsoft. Elles comptent parmi les entreprises les plus riches du monde.",
+  "e": "-"
  },
  "q1twxn9k": {
   "p": "Les espaces productifs, ce sont <strong>les espaces où l'on crée des richesses : agricoles, industriels, de services</strong>."
  },
  "q1kk6198": {
-  "p": "Un technopôle, comme Sophia-Antipolis, réunit <strong>des entreprises de haute technologie, des universités et des laboratoires</strong>."
+  "p": "Un technopôle, comme Sophia-Antipolis, réunit <strong>des entreprises de haute technologie, des universités et des laboratoires</strong>.",
+  "x": "Un technopôle associe la recherche et l'industrie de pointe, pour inventer de nouveaux produits. Sophia-Antipolis, près de Nice, est le plus ancien de France.",
+  "e": "-"
  },
  "q9pojsu": {
-  "p": "Les espaces de faible densité, comme une partie du Massif central, ont des atouts <strong>nature, tourisme vert, agriculture de qualité, télétravail</strong>."
+  "p": "Les espaces de faible densité, comme une partie du Massif central, ont des atouts <strong>nature, tourisme vert, agriculture de qualité, télétravail</strong>.",
+  "x": "Ces espaces attirent de nouveaux habitants, qu'on appelle des néo-ruraux, et des touristes. Le télétravail permet d'y vivre en travaillant pour une entreprise lointaine.",
+  "e": "-"
  },
  "qf99oyl": {
   "p": "Les territoires ultramarins, ce sont <strong>les territoires français situés outre-mer</strong>."
  },
  "qcpsfxt": {
-  "p": "La « diagonale du vide » désigne <strong>des espaces peu peuplés, du nord-est au sud-ouest de la France</strong>."
+  "p": "La « diagonale du vide » désigne <strong>des espaces peu peuplés, du nord-est au sud-ouest de la France</strong>.",
+  "x": "Cette diagonale traverse le pays des Ardennes et de la Meuse jusqu'aux Landes et aux Pyrénées. Ses villages ont perdu beaucoup d'habitants depuis un siècle.",
+  "e": "-"
  },
  "q5v5his": {
-  "p": "Le premier secteur d'emploi en France est <strong>le secteur tertiaire (services)</strong>."
+  "p": "Le premier secteur d'emploi en France est <strong>le secteur tertiaire (services)</strong>.",
+  "x": "Plus des trois quarts des actifs travaillent dans les services : commerce, santé, enseignement, transports, tourisme. L'industrie et l'agriculture emploient beaucoup moins de monde.",
+  "e": "-"
  },
  "qb25exy": {
-  "p": "Un pôle de compétitivité rassemble <strong>entreprises, laboratoires et formations autour d'un même domaine</strong>."
+  "p": "Un pôle de compétitivité rassemble <strong>entreprises, laboratoires et formations autour d'un même domaine</strong>.",
+  "x": "Aerospace Valley, autour de Toulouse et de Bordeaux, est un pôle de compétitivité de l'aéronautique et de l'espace. Il en existe dans toutes les régions.",
+  "e": "-"
  },
  "q1pclwqw": {
-  "p": "La loi Littoral de 1986 vise à <strong>protéger les côtes de la construction excessive</strong>."
+  "p": "La loi Littoral de 1986 vise à <strong>protéger les côtes de la construction excessive</strong>.",
+  "x": "La loi Littoral limite l'urbanisation des côtes, pour protéger les paysages et les milieux naturels. Elle interdit par exemple de construire tout près du rivage, hors des villes.",
+  "e": "-"
  },
  "qm4w89p": {
-  "p": "La Guyane abrite <strong>le centre spatial de Kourou</strong>."
+  "p": "La Guyane abrite <strong>le centre spatial de Kourou</strong>.",
+  "x": "Les fusées Ariane décollent de Kourou, en Guyane. La base a été choisie parce qu'elle est proche de l'équateur.",
+  "e": "-"
  },
  "q1wy2cuz": {
-  "p": "Les citoyens européens peuvent circuler librement entre la plupart des pays de l'Union grâce <strong>à l'espace Schengen</strong>."
+  "p": "Les citoyens européens peuvent circuler librement entre la plupart des pays de l'Union grâce <strong>à l'espace Schengen</strong>.",
+  "x": "Dans l'espace Schengen, il n'y a plus de contrôles aux frontières intérieures. On peut passer de France en Allemagne ou en Espagne sans montrer ses papiers.",
+  "e": "-"
  },
  "q1gjldqj": {
   "p": "Le Parlement européen est élu <strong>au suffrage universel direct par les citoyens européens</strong>."
@@ -4054,19 +4128,29 @@
   "p": "Les régions européennes les plus riches forment un axe allant de Londres à Milan, appelé <strong>la « dorsale européenne »</strong>."
  },
  "q10paeay": {
-  "p": "La Commission européenne siège à <strong>Bruxelles</strong>."
+  "p": "La Commission européenne siège à <strong>Bruxelles</strong>.",
+  "x": "La Commission propose les lois de l'Union et veille à ce qu'elles soient appliquées. Ses membres, les commissaires, viennent de chacun des vingt-sept pays.",
+  "e": "-"
  },
  "qg6xqha": {
-  "p": "La Banque centrale européenne, qui gère l'euro, siège à <strong>Francfort</strong>."
+  "p": "La Banque centrale européenne, qui gère l'euro, siège à <strong>Francfort</strong>.",
+  "x": "La BCE est à Francfort, en Allemagne. Elle veille à ce que les prix ne montent pas trop vite dans la zone euro.",
+  "e": "-"
  },
  "q18hh5l5": {
-  "p": "La politique agricole commune (PAC) sert à <strong>aider les agriculteurs européens</strong>."
+  "p": "La politique agricole commune (PAC) sert à <strong>aider les agriculteurs européens</strong>.",
+  "x": "La PAC est l'une des plus anciennes politiques européennes, créée dans les années soixante. Elle aide les agriculteurs à vivre de leur travail et à nourrir l'Europe.",
+  "e": "-"
  },
  "q1tg2lih": {
-  "p": "La mégalopole européenne s'étend <strong>de Londres à Milan</strong>."
+  "p": "La mégalopole européenne s'étend <strong>de Londres à Milan</strong>.",
+  "x": "Cette dorsale concentre la population, les villes et les richesses de l'Europe. Elle passe par le Benelux, la vallée du Rhin et la Suisse.",
+  "e": "-"
  },
  "qnaoco0": {
-  "p": "Un travailleur frontalier est <strong>une personne qui vit dans un pays et travaille dans le pays voisin</strong>."
+  "p": "Un travailleur frontalier est <strong>une personne qui vit dans un pays et travaille dans le pays voisin</strong>.",
+  "x": "Beaucoup de Français sont frontaliers au Luxembourg, en Suisse, en Allemagne ou en Belgique. Ils traversent la frontière chaque jour pour aller travailler.",
+  "e": "-"
  },
  "q13hbwe6": {
   "p": "La peur, la joie, la tristesse, la colère sont <strong>des émotions</strong>."
