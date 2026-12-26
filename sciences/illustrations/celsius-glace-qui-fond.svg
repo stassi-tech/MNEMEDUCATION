@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 820" width="1000" height="820" font-family="Arial, Helvetica, sans-serif" xmlns:c2pa="http://c2pa.org/manifest"><title>Glace qui fond : autrefois et aujourd’hui</title><rect width="1000" height="820" fill="#fbf8f1"/><rect x="16" y="16" width="468.0" height="788" rx="22" fill="#f6eedd" stroke="#b9a98a" stroke-width="3"/>
+<text x="250.0" y="68" font-size="36" font-weight="700" fill="#3b3226" text-anchor="middle">Autrefois</text>
+<text x="250.0" y="104" font-size="24" fill="#6b5e4a" text-anchor="middle">échelle de Celsius, en 1742</text>
+<g transform="translate(180 0) scale(0.8 1) translate(-180 0)"><path d="M60 470 L80 740 H280 L300 470" fill="#e8f4fb" fill-opacity=".6" stroke="#46413a" stroke-width="4"/>
+<path d="M68 590 L79 735 H281 L292 590 z" fill="#9fd6f2" fill-opacity=".7"/>
+<rect x="90" y="530" width="60" height="60" rx="9" transform="rotate(12 120 560)" fill="#f2fbff" stroke="#8ab9d4" stroke-width="3"/>
+<path d="M102 544 l16 -6" stroke="#fff" stroke-width="5" stroke-linecap="round" transform="rotate(12 120 560)"/>
+<rect x="165" y="510" width="60" height="60" rx="9" transform="rotate(-10 195 540)" fill="#f2fbff" stroke="#8ab9d4" stroke-width="3"/>
+<path d="M177 524 l16 -6" stroke="#fff" stroke-width="5" stroke-linecap="round" transform="rotate(-10 195 540)"/>
+<rect x="205" y="580" width="60" height="60" rx="9" transform="rotate(20 235 610)" fill="#f2fbff" stroke="#8ab9d4" stroke-width="3"/>
+<path d="M217 594 l16 -6" stroke="#fff" stroke-width="5" stroke-linecap="round" transform="rotate(20 235 610)"/>
+<rect x="120" y="610" width="60" height="60" rx="9" transform="rotate(-18 150 640)" fill="#f2fbff" stroke="#8ab9d4" stroke-width="3"/>
+<path d="M132 624 l16 -6" stroke="#fff" stroke-width="5" stroke-linecap="round" transform="rotate(-18 150 640)"/>
+<rect x="190" y="650" width="60" height="60" rx="9" transform="rotate(8 220 680)" fill="#f2fbff" stroke="#8ab9d4" stroke-width="3"/>
+<path d="M202 664 l16 -6" stroke="#fff" stroke-width="5" stroke-linecap="round" transform="rotate(8 220 680)"/>
+<rect x="80" y="660" width="60" height="60" rx="9" transform="rotate(25 110 690)" fill="#f2fbff" stroke="#8ab9d4" stroke-width="3"/>
+<path d="M92 674 l16 -6" stroke="#fff" stroke-width="5" stroke-linecap="round" transform="rotate(25 110 690)"/></g>
+<rect x="183" y="120" width="44" height="560" rx="22" fill="#fdfdfb" stroke="#46413a" stroke-width="4"/>
+<circle cx="205" cy="690" r="40" fill="#d62828" stroke="#46413a" stroke-width="4"/>
+<rect x="196" y="560" width="18" height="130" fill="#d62828"/>
+<circle cx="193" cy="680" r="9" fill="#fff" opacity=".45"/>
+<line x1="227" y1="200.0" x2="253" y2="200.0" stroke="#46413a" stroke-width="3"/>
+<text x="261" y="208.0" font-size="24" fill="#46413a" font-weight="700" stroke="#fbf8f1" stroke-width="5" paint-order="stroke">0</text>
+<line x1="227" y1="236.0" x2="241" y2="236.0" stroke="#46413a" stroke-width="2"/>
+<text x="261" y="244.0" font-size="19" fill="#46413a" font-weight="400" stroke="#fbf8f1" stroke-width="5" paint-order="stroke">10</text>
+<line x1="227" y1="272.0" x2="241" y2="272.0" stroke="#46413a" stroke-width="2"/>
+<text x="261" y="280.0" font-size="19" fill="#46413a" font-weight="400" stroke="#fbf8f1" stroke-width="5" paint-order="stroke">20</text>
+<line x1="227" y1="308.0" x2="241" y2="308.0" stroke="#46413a" stroke-width="2"/>
+<text x="261" y="316.0" font-size="19" fill="#46413a" font-weight="400" stroke="#fbf8f1" stroke-width="5" paint-order="stroke">30</text>
+<line x1="227" y1="344.0" x2="241" y2="344.0" stroke="#46413a" stroke-width="2"/>
+<text x="261" y="352.0" font-size="19" fill="#46413a" font-weight="400" stroke="#fbf8f1" stroke-width="5" paint-order="stroke">40</text>
+<line x1="227" y1="380.0" x2="253" y2="380.0" stroke="#46413a" stroke-width="3"/>
+<text x="261" y="388.0" font-size="24" fill="#46413a" font-weight="700" stroke="#fbf8f1" stroke-width="5" paint-order="stroke">50</text>
+<line x1="227" y1="416.0" x2="241" y2="416.0" stroke="#46413a" stroke-width="2"/>
+<text x="261" y="424.0" font-size="19" fill="#46413a" font-weight="400" stroke="#fbf8f1" stroke-width="5" paint-order="stroke">60</text>
+<line x1="227" y1="452.0" x2="241" y2="452.0" stroke="#46413a" stroke-width="2"/>
+<text x="261" y="460.0" font-size="19" fill="#46413a" font-weight="400" stroke="#fbf8f1" stroke-width="5" paint-order="stroke">70</text>
+<line x1="227" y1="488.0" x2="241" y2="488.0" stroke="#46413a" stroke-width="2"/>
+<text x="261" y="496.0" font-size="19" fill="#46413a" font-weight="400" stroke="#fbf8f1" stroke-width="5" paint-order="stroke">80</text>
+<line x1="227" y1="524.0" x2="241" y2="524.0" stroke="#46413a" stroke-width="2"/>
+<text x="261" y="532.0" font-size="19" fill="#46413a" font-weight="400" stroke="#fbf8f1" stroke-width="5" paint-order="stroke">90</text>
+<line x1="227" y1="560.0" x2="253" y2="560.0" stroke="#46413a" stroke-width="3"/>
+<text x="261" y="568.0" font-size="24" fill="#46413a" font-weight="700" stroke="#fbf8f1" stroke-width="5" paint-order="stroke">100</text>
+<path d="M313 560 l34 -18 v36 z" fill="#1d5fa8"/>
+<rect x="345" y="524" width="118" height="72" rx="14" fill="#1d5fa8"/>
+<text x="404" y="574" font-size="38" font-weight="700" fill="#fff" text-anchor="middle">100°</text><rect x="516.0" y="16" width="468.0" height="788" rx="22" fill="#e7f1e4" stroke="#b9a98a" stroke-width="3"/>
+<text x="750.0" y="68" font-size="36" font-weight="700" fill="#3b3226" text-anchor="middle">Aujourd’hui</text>
+<text x="750.0" y="104" font-size="24" fill="#6b5e4a" text-anchor="middle">l’échelle retournée</text>
+<g transform="translate(680.0 0) scale(0.8 1) translate(-680.0 0)"><path d="M560.0 470 L580.0 740 H780.0 L800.0 470" fill="#e8f4fb" fill-opacity=".6" stroke="#46413a" stroke-width="4"/>
+<path d="M568.0 590 L579.0 735 H781.0 L792.0 590 z" fill="#9fd6f2" fill-opacity=".7"/>
+<rect x="590.0" y="530" width="60" height="60" rx="9" transform="rotate(12 620.0 560)" fill="#f2fbff" stroke="#8ab9d4" stroke-width="3"/>
+<path d="M602.0 544 l16 -6" stroke="#fff" stroke-width="5" stroke-linecap="round" transform="rotate(12 620.0 560)"/>
+<rect x="665.0" y="510" width="60" height="60" rx="9" transform="rotate(-10 695.0 540)" fill="#f2fbff" stroke="#8ab9d4" stroke-width="3"/>
+<path d="M677.0 524 l16 -6" stroke="#fff" stroke-width="5" stroke-linecap="round" transform="rotate(-10 695.0 540)"/>
+<rect x="705.0" y="580" width="60" height="60" rx="9" transform="rotate(20 735.0 610)" fill="#f2fbff" stroke="#8ab9d4" stroke-width="3"/>
+<path d="M717.0 594 l16 -6" stroke="#fff" stroke-width="5" stroke-linecap="round" transform="rotate(20 735.0 610)"/>
+<rect x="620.0" y="610" width="60" height="60" rx="9" transform="rotate(-18 650.0 640)" fill="#f2fbff" stroke="#8ab9d4" stroke-width="3"/>
+<path d="M632.0 624 l16 -6" stroke="#fff" stroke-width="5" stroke-linecap="round" transform="rotate(-18 650.0 640)"/>
+<rect x="690.0" y="650" width="60" height="60" rx="9" transform="rotate(8 720.0 680)" fill="#f2fbff" stroke="#8ab9d4" stroke-width="3"/>
+<path d="M702.0 664 l16 -6" stroke="#fff" stroke-width="5" stroke-linecap="round" transform="rotate(8 720.0 680)"/>
+<rect x="580.0" y="660" width="60" height="60" rx="9" transform="rotate(25 610.0 690)" fill="#f2fbff" stroke="#8ab9d4" stroke-width="3"/>
+<path d="M592.0 674 l16 -6" stroke="#fff" stroke-width="5" stroke-linecap="round" transform="rotate(25 610.0 690)"/></g>
+<rect x="683.0" y="120" width="44" height="560" rx="22" fill="#fdfdfb" stroke="#46413a" stroke-width="4"/>
+<circle cx="705.0" cy="690" r="40" fill="#d62828" stroke="#46413a" stroke-width="4"/>
+<rect x="696.0" y="560" width="18" height="130" fill="#d62828"/>
+<circle cx="693.0" cy="680" r="9" fill="#fff" opacity=".45"/>
+<line x1="727.0" y1="200.0" x2="753.0" y2="200.0" stroke="#46413a" stroke-width="3"/>
+<text x="761.0" y="208.0" font-size="24" fill="#46413a" font-weight="700" stroke="#fbf8f1" stroke-width="5" paint-order="stroke">100</text>
+<line x1="727.0" y1="236.0" x2="741.0" y2="236.0" stroke="#46413a" stroke-width="2"/>
+<text x="761.0" y="244.0" font-size="19" fill="#46413a" font-weight="400" stroke="#fbf8f1" stroke-width="5" paint-order="stroke">90</text>
+<line x1="727.0" y1="272.0" x2="741.0" y2="272.0" stroke="#46413a" stroke-width="2"/>
+<text x="761.0" y="280.0" font-size="19" fill="#46413a" font-weight="400" stroke="#fbf8f1" stroke-width="5" paint-order="stroke">80</text>
+<line x1="727.0" y1="308.0" x2="741.0" y2="308.0" stroke="#46413a" stroke-width="2"/>
+<text x="761.0" y="316.0" font-size="19" fill="#46413a" font-weight="400" stroke="#fbf8f1" stroke-width="5" paint-order="stroke">70</text>
+<line x1="727.0" y1="344.0" x2="741.0" y2="344.0" stroke="#46413a" stroke-width="2"/>
+<text x="761.0" y="352.0" font-size="19" fill="#46413a" font-weight="400" stroke="#fbf8f1" stroke-width="5" paint-order="stroke">60</text>
+<line x1="727.0" y1="380.0" x2="753.0" y2="380.0" stroke="#46413a" stroke-width="3"/>
+<text x="761.0" y="388.0" font-size="24" fill="#46413a" font-weight="700" stroke="#fbf8f1" stroke-width="5" paint-order="stroke">50</text>
+<line x1="727.0" y1="416.0" x2="741.0" y2="416.0" stroke="#46413a" stroke-width="2"/>
+<text x="761.0" y="424.0" font-size="19" fill="#46413a" font-weight="400" stroke="#fbf8f1" stroke-width="5" paint-order="stroke">40</text>
+<line x1="727.0" y1="452.0" x2="741.0" y2="452.0" stroke="#46413a" stroke-width="2"/>
+<text x="761.0" y="460.0" font-size="19" fill="#46413a" font-weight="400" stroke="#fbf8f1" stroke-width="5" paint-order="stroke">30</text>
+<line x1="727.0" y1="488.0" x2="741.0" y2="488.0" stroke="#46413a" stroke-width="2"/>
+<text x="761.0" y="496.0" font-size="19" fill="#46413a" font-weight="400" stroke="#fbf8f1" stroke-width="5" paint-order="stroke">20</text>
+<line x1="727.0" y1="524.0" x2="741.0" y2="524.0" stroke="#46413a" stroke-width="2"/>
+<text x="761.0" y="532.0" font-size="19" fill="#46413a" font-weight="400" stroke="#fbf8f1" stroke-width="5" paint-order="stroke">10</text>
+<line x1="727.0" y1="560.0" x2="753.0" y2="560.0" stroke="#46413a" stroke-width="3"/>
+<text x="761.0" y="568.0" font-size="24" fill="#46413a" font-weight="700" stroke="#fbf8f1" stroke-width="5" paint-order="stroke">0</text>
+<path d="M813.0 560 l34 -18 v36 z" fill="#1d5fa8"/>
+<rect x="845.0" y="524" width="118" height="72" rx="14" fill="#1d5fa8"/>
+<text x="904.0" y="574" font-size="38" font-weight="700" fill="#fff" text-anchor="middle">0°</text><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTphYjU2NThhYi04OGEzLTQ0YWEtYmE1MS0zMWQ4NTBiNjIzZTUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaKdfVi3s20JnrKOnYodZmagAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo5NTM3N2MyZC02ZjIzLTRkMjYtYmExNi0xZTQzNTAxNmMyYmZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoaPeeiqVC2S4x4hQYITBljAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggHtTx5Kf1HITgxPQcK3nu+1eGeS0674/X7EupLbLNfwikZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaIibtM1Z1/4LEeVMFUoMm7EAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIMObhjJCMCPgvehHEFSgNHV+azkYcsn0xzNicG7Y8QzfZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSjcZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmFiNTY1OGFiLTg4YTMtNDRhYS1iYTUxLTMxZDg1MGI2MjNlNS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjlmZWYzZTVlLWU1YTctNDk3Yi1hMWRkLWQzZWE3ODhlMTA1YnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAe1PHkp/UchODE9Bwree77V4Z5LTrvj9fsS6ktss1/CKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggnOB/MRQtpD5pa+4xVutxgwxV1fyY//9D/NEjtUFoAGmiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggFe2pETzmDtK89b0NnDz3MuWvcBLB6TqNVpGKT245nWR0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQJacUMjwf9ZxDigUDtFo108LXmolLQtdX5zi1o8r56DYhDzY3zYiU/GudKa3wVYC4d3M1IJDCf0qH9RfFvBrTBI=</c2pa:manifest></metadata></svg>
