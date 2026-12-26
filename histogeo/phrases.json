@@ -381,13 +381,17 @@
   "x": "Le Royaume-Uni l'a quittée en deux mille vingt : c'est le Brexit. D'autres pays, comme l'Ukraine, ont demandé à y entrer."
  },
  "q3u8v3z": {
-  "p": "Si un camarade a fait tomber son plateau, <strong>je l'aide à ramasser</strong>."
+  "p": "Si un camarade a fait tomber son plateau, <strong>je l'aide à ramasser</strong>.",
+  "x": "Aider, c'est faire preuve d'entraide et de respect. Un autre jour, c'est toi qui auras besoin d'aide.",
+  "e": "-"
  },
  "q1l7iz24": {
   "p": "Si un élève te fait du mal dans la cour, c'est <strong>un adulte de l'école</strong> qui peut t'aider."
  },
  "qk60xzd": {
-  "p": "Si un camarade est tout seul dans la cour, je peux <strong>lui proposer de jouer avec moi</strong>."
+  "p": "Si un camarade est tout seul dans la cour, je peux <strong>lui proposer de jouer avec moi</strong>.",
+  "x": "Inclure les autres, c'est être solidaire. Personne n'aime rester seul : un simple « tu viens jouer ? » peut changer sa journée.",
+  "e": "-"
  },
  "q1hdztdx": {
   "p": "La devise de la République française est <strong>« Liberté, Égalité, Fraternité »</strong> : elle est écrite sur les mairies et les écoles.",
@@ -400,13 +404,17 @@
   "x": "Le bleu et le rouge sont les couleurs de Paris, le blanc celle du roi. Le drapeau tricolore est né pendant la Révolution."
  },
  "q1nua4u9": {
-  "p": "L'hymne national de la France s'appelle <strong>La Marseillaise</strong>."
+  "p": "L'hymne national de la France s'appelle <strong>La Marseillaise</strong>.",
+  "x": "La Marseillaise a été composée en 1792 par Rouget de Lisle, pendant la Révolution. On la chante lors des cérémonies et des grands matchs.",
+  "e": "-"
  },
  "q5um06j": {
   "p": "La fête nationale a lieu <strong>le 14 juillet</strong>."
  },
  "q1rzssbx": {
-  "p": "À la tête de la France, il y a <strong>le président de la République</strong>."
+  "p": "À la tête de la France, il y a <strong>le président de la République</strong>.",
+  "x": "Le président de la République est élu par les Français tous les cinq ans. Il travaille au palais de l'Élysée, à Paris.",
+  "e": "-"
  },
  "q8juahu": {
   "p": "Si je n'en ai pas envie, je peux <strong>dire « non »</strong>, car mon corps m'appartient."
@@ -425,7 +433,9 @@
   "p": "<strong>Le droit d'aller à l'école</strong> est un droit de l'enfant."
  },
  "qg2ydmk": {
-  "p": "Pour signaler un harcèlement, on appelle le numéro gratuit <strong>3018</strong>."
+  "p": "Pour signaler un harcèlement, on appelle le numéro gratuit <strong>3018</strong>.",
+  "x": "Le 3018 répond aux victimes et aux témoins de harcèlement, y compris sur Internet. Le 18 appelle les pompiers, et le 15 le SAMU.",
+  "e": "-"
  },
  "qs43d9t": {
   "p": "Le maire est élu par <strong>le conseil municipal, lui-même élu par les habitants</strong>."
@@ -2689,7 +2699,9 @@
   "e": "-"
  },
  "q1fy6rh4": {
-  "p": "Être bénévole, c'est <strong>aider les autres sans être payé</strong>."
+  "p": "Être bénévole, c'est <strong>aider les autres sans être payé</strong>.",
+  "x": "Un bénévole donne de son temps pour les autres, gratuitement. Beaucoup d'associations vivent grâce aux bénévoles.",
+  "e": "-"
  },
  "qif685n": {
   "p": "La laïcité à l'école, c'est <strong>la neutralité de l'école et la liberté de croire ou de ne pas croire</strong>."
@@ -2698,10 +2710,14 @@
   "p": "Se moquer d'un élève tous les jours, l'insulter en ligne, l'exclure toujours : c'est <strong>du harcèlement</strong>."
  },
  "q1asqa8t": {
-  "p": "Servir l'intérêt général, c'est <strong>agir pour le bien de tous, pas pour son intérêt personnel</strong>."
+  "p": "Servir l'intérêt général, c'est <strong>agir pour le bien de tous, pas pour son intérêt personnel</strong>.",
+  "x": "Les élus et les agents publics doivent servir l'intérêt général. Ils agissent pour tous, et non pour leur famille ou leurs amis.",
+  "e": "-"
  },
  "q8mm996": {
-  "p": "Une infox, c'est <strong>une fausse information diffusée comme si elle était vraie</strong>."
+  "p": "Une infox, c'est <strong>une fausse information diffusée comme si elle était vraie</strong>.",
+  "x": "Elle circule très vite sur les réseaux sociaux, car on la partage sans vérifier. Elle cherche souvent à faire peur ou à mettre en colère.",
+  "e": "-"
  },
  "q1biw99d": {
   "p": "L'abstention, c'est <strong>ne pas aller voter</strong>.",
@@ -2709,7 +2725,9 @@
   "x": "Quand beaucoup de citoyens ne votent pas, les élus représentent moins bien la population. Voter est un droit, mais aussi un devoir civique."
  },
  "q152kcxv": {
-  "p": "La fraternité, c'est <strong>le lien de solidarité entre les citoyens</strong>."
+  "p": "La fraternité, c'est <strong>le lien de solidarité entre les citoyens</strong>.",
+  "x": "La fraternité invite à l'entraide : c'est la troisième valeur de la devise. Elle lie tous les citoyens, qu'ils se connaissent ou non.",
+  "e": "-"
  },
  "q1b5x8ls": {
   "p": "Une association loi 1901, c'est <strong>un groupe de personnes réunies pour un but commun, sans chercher à faire de bénéfices</strong>."
@@ -4159,28 +4177,40 @@
   "p": "Le bien, c'est par exemple <strong>partager, aider, dire la vérité</strong>."
  },
  "q14bv0uo": {
-  "p": "Lever le doigt avant de parler en classe permet <strong>que chacun puisse s'exprimer à son tour</strong>."
+  "p": "Lever le doigt avant de parler en classe permet <strong>que chacun puisse s'exprimer à son tour</strong>.",
+  "x": "Ainsi, on s'écoute les uns les autres, et personne ne parle en même temps. Celui qui parle sans attendre empêche les autres d'être entendus.",
+  "e": "-"
  },
  "q15z92sd": {
-  "p": "Le règlement de l'école sert à <strong>permettre à tous de vivre ensemble en sécurité</strong>."
+  "p": "Le règlement de l'école sert à <strong>permettre à tous de vivre ensemble en sécurité</strong>.",
+  "x": "Il est le même pour tout le monde, élèves comme adultes. Il dit par exemple ce qu'on peut faire dans la cour, et ce qui est interdit.",
+  "e": "-"
  },
  "ql3sj0q": {
-  "p": "Trier ses déchets, éteindre la lumière, fermer le robinet : ce sont <strong>des écogestes</strong>."
+  "p": "Trier ses déchets, éteindre la lumière, fermer le robinet : ce sont <strong>des écogestes</strong>.",
+  "x": "Ce sont de petits gestes de tous les jours pour protéger la planète. Chacun peut agir, à l'école comme à la maison.",
+  "e": "-"
  },
  "qrx5zec": {
   "p": "La Convention internationale des droits de l'enfant a été adoptée par l'ONU en <strong>1989</strong>."
  },
  "qq84qxw": {
-  "p": "Un enfant en danger peut appeler gratuitement le <strong>119</strong>."
+  "p": "Un enfant en danger peut appeler gratuitement le <strong>119</strong>.",
+  "x": "Le 119, « Allô enfance en danger », répond jour et nuit, gratuitement. On peut aussi y appeler pour un autre enfant qu'on croit en danger.",
+  "e": "-"
  },
  "q1lo06s9": {
   "p": "Le délégué de classe est <strong>un élève élu pour représenter ses camarades</strong>."
  },
  "quic9iz": {
-  "p": "L'égalité entre les filles et les garçons signifie <strong>qu'ils ont les mêmes droits</strong>."
+  "p": "L'égalité entre les filles et les garçons signifie <strong>qu'ils ont les mêmes droits</strong>.",
+  "x": "C'est un principe de la République : les filles et les garçons ont les mêmes droits. Ils doivent aussi avoir les mêmes chances, à l'école comme dans les métiers.",
+  "e": "-"
  },
  "q113cqfc": {
-  "p": "La France compte environ <strong>35 000 communes</strong>."
+  "p": "La France compte environ <strong>35 000 communes</strong>.",
+  "x": "Près de trente-cinq mille communes : c'est la plus petite cellule de la démocratie. Chacune a son maire et son conseil municipal.",
+  "e": "-"
  },
  "qc0ewz": {
   "p": "Le Parlement français est composé <strong>de l'Assemblée nationale et du Sénat</strong>.",
@@ -4204,7 +4234,9 @@
   "e": "-"
  },
  "qqxcvso": {
-  "p": "Dans une démocratie représentative <strong>les citoyens élisent des représentants qui décident en leur nom</strong>."
+  "p": "Dans une démocratie représentative <strong>les citoyens élisent des représentants qui décident en leur nom</strong>.",
+  "x": "Les députés, les sénateurs ou les conseillers municipaux sont des représentants élus. Ils décident au nom des citoyens qui les ont choisis.",
+  "e": "-"
  },
  "q1e419x1": {
   "p": "La Charte de la laïcité affichée dans les écoles date de <strong>2013</strong>."
@@ -4213,13 +4245,17 @@
   "p": "La loi de 1905 <strong>sépare les Églises et l'État</strong>."
  },
  "qbekp41": {
-  "p": "Publier la photo d'un camarade sur un réseau social sans son accord <strong>est interdit : c'est son droit à l'image</strong>."
+  "p": "Publier la photo d'un camarade sur un réseau social sans son accord <strong>est interdit : c'est son droit à l'image</strong>.",
+  "x": "Chacun a droit au respect de sa vie privée et de son image, en ligne aussi. Il faut toujours demander l'accord de la personne avant de publier sa photo.",
+  "e": "-"
  },
  "q1qqb23r": {
   "p": "Une intelligence artificielle qui répond à tes questions <strong>peut se tromper : il faut vérifier</strong>."
  },
  "q604wqg": {
-  "p": "Les données personnelles <strong>doivent être protégées</strong> : on ne les donne pas à n'importe qui."
+  "p": "Les données personnelles <strong>doivent être protégées</strong> : on ne les donne pas à n'importe qui.",
+  "x": "En Europe, le RGPD, depuis 2018, protège les données personnelles. On ne donne pas son adresse ou ses photos à n'importe qui sur Internet.",
+  "e": "-"
  },
  "q197bscs": {
   "p": "En France, on peut voter à partir de <strong>18 ans</strong>.",
@@ -4227,19 +4263,27 @@
   "x": "Avant mille neuf cent soixante-quatorze, il fallait avoir vingt et un ans. Pour voter, il faut aussi être inscrit sur les listes électorales."
  },
  "q1dy8oeq": {
-  "p": "Pour vérifier une information, il faut <strong>consulter plusieurs sources fiables</strong>."
+  "p": "Pour vérifier une information, il faut <strong>consulter plusieurs sources fiables</strong>.",
+  "x": "On compare plusieurs sources sérieuses et on cherche l'origine de l'information. On vérifie aussi sa date, car une vieille information peut être ressortie.",
+  "e": "-"
  },
  "q12of5a1": {
-  "p": "Les députés sont élus pour <strong>5 ans</strong>."
+  "p": "Les députés sont élus pour <strong>5 ans</strong>.",
+  "x": "Ils votent les lois à l'Assemblée nationale. Ils sont cinq cent soixante-dix-sept, élus au suffrage universel direct.",
+  "e": "-"
  },
  "qp7wbsz": {
   "p": "Les femmes votent en France depuis <strong>1944 (premier vote en 1945)</strong>."
  },
  "q2lbr4t": {
-  "p": "La loi sur la parité (2000) veut <strong>autant de femmes que d'hommes parmi les candidats aux élections</strong>."
+  "p": "La loi sur la parité (2000) veut <strong>autant de femmes que d'hommes parmi les candidats aux élections</strong>.",
+  "x": "La parité favorise l'égal accès des femmes et des hommes aux mandats électoraux. Les partis qui ne la respectent pas reçoivent moins d'argent public.",
+  "e": "-"
  },
  "qu2lhss": {
-  "p": "Le racisme, l'antisémitisme, l'homophobie sont <strong>des discriminations punies par la loi</strong>."
+  "p": "Le racisme, l'antisémitisme, l'homophobie sont <strong>des discriminations punies par la loi</strong>.",
+  "x": "Ce sont des atteintes à l'égalité et à la dignité, que la loi punit. Elles visent une personne pour son origine, sa religion ou son orientation.",
+  "e": "-"
  },
  "qydptya": {
   "p": "La Sécurité sociale, créée en 1945, est une forme de <strong>solidarité nationale</strong>."
@@ -4254,7 +4298,9 @@
   "p": "Simone Veil, ministre puis première présidente du Parlement européen élu, est connue pour <strong>son combat pour les droits des femmes et la construction européenne</strong>."
  },
  "q1xvl2gv": {
-  "p": "Une discrimination est <strong>interdite et punie par la loi</strong>."
+  "p": "Une discrimination est <strong>interdite et punie par la loi</strong>.",
+  "x": "Elle est interdite et punie par la loi, qui protège l'égalité de tous. On peut être condamné à une amende, et même à la prison.",
+  "e": "-"
  },
  "q7oaird": {
   "p": "Le Défenseur des droits aide <strong>les personnes victimes de discriminations</strong>.",
@@ -4265,7 +4311,9 @@
   "p": "Un État de droit, c'est un État où <strong>tout le monde, y compris l'État, doit respecter le droit</strong>."
  },
  "qqbi37g": {
-  "p": "La présomption d'innocence signifie <strong>qu'une personne est innocente tant qu'elle n'a pas été jugée coupable</strong>."
+  "p": "La présomption d'innocence signifie <strong>qu'une personne est innocente tant qu'elle n'a pas été jugée coupable</strong>.",
+  "x": "C'est un principe de la Déclaration de 1789, dans son article 9. Tant que la justice ne s'est pas prononcée, personne ne doit être traité comme coupable.",
+  "e": "-"
  },
  "q1ujdjvh": {
   "p": "La peine de mort a été abolie en France en <strong>1981</strong>."
@@ -4283,10 +4331,14 @@
   "p": "Le Défenseur des droits peut être saisi <strong>gratuitement par toute personne qui pense que ses droits ne sont pas respectés</strong>."
  },
  "q1d300pc": {
-  "p": "La Déclaration universelle des droits de l'homme est adoptée par l'ONU en <strong>1948</strong>."
+  "p": "La Déclaration universelle des droits de l'homme est adoptée par l'ONU en <strong>1948</strong>.",
+  "x": "Le juriste français René Cassin a participé à sa rédaction. Elle a été adoptée à Paris, au palais de Chaillot, le 10 décembre 1948.",
+  "e": "-"
  },
  "qjt2wzo": {
-  "p": "Un juge doit être <strong>indépendant et impartial</strong>."
+  "p": "Un juge doit être <strong>indépendant et impartial</strong>.",
+  "x": "Il juge selon la loi, sans parti pris, et personne ne peut lui donner d'ordres. Ainsi, chacun est jugé de la même façon.",
+  "e": "-"
  },
  "q8ntmzo": {
   "p": "La Constitution de la Ve République date de <strong>1958</strong>."
@@ -4295,7 +4347,9 @@
   "p": "Selon l'article 1er de la Constitution, la France est une République <strong>indivisible, laïque, démocratique et sociale</strong>."
  },
  "q11gslu4": {
-  "p": "Le président de la République est élu pour <strong>5 ans, au suffrage universel direct</strong>."
+  "p": "Le président de la République est élu pour <strong>5 ans, au suffrage universel direct</strong>.",
+  "x": "Le mandat de cinq ans, le quinquennat, a remplacé le mandat de sept ans, le septennat, depuis 2002. Tous les citoyens votent directement pour choisir le président.",
+  "e": "-"
  },
  "q1f46mqs": {
   "p": "Une fausse information se reconnaît souvent <strong>à l'absence de source fiable et à un titre fait pour choquer</strong>."
@@ -4307,7 +4361,9 @@
   "p": "Les syndicats sont autorisés en France depuis <strong>1884</strong>."
  },
  "qhmsg3v": {
-  "p": "S'engager au collège, c'est par exemple <strong>être délégué, éco-délégué ou membre du conseil de la vie collégienne</strong>."
+  "p": "S'engager au collège, c'est par exemple <strong>être délégué, éco-délégué ou membre du conseil de la vie collégienne</strong>.",
+  "x": "La démocratie scolaire prépare à l'engagement du citoyen. Les élèves y apprennent à représenter les autres et à débattre.",
+  "e": "-"
  },
  "q3sfouy": {
   "p": "Un siècle équivaut à <strong>100 ans</strong>."
