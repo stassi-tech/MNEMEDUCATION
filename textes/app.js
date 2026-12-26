@@ -70,7 +70,7 @@
          la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
          Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v48';
+const APP_VERSION = 'v49';
 
 
 const $ = (id) => document.getElementById(id);
@@ -6795,7 +6795,7 @@ SAVANTS.push(...[
     "e": "On a compté <strong>plus de quatre-vingts</strong> jeux."
    },
    {
-    "q": "Qui a peint Les Jeux d'enfants ?",
+    "q": "Qui a peint <em>Les Jeux d'enfants</em> ?",
     "r": "Pieter Bruegel l'Ancien",
     "f": [
      "Claude Monet",
@@ -6937,7 +6937,7 @@ SAVANTS.push(...[
     "e": "C'est <strong>Homère</strong>, dans l'Odyssée."
    },
    {
-    "q": "Qui a peint Ulysse se moquant de Polyphème ?",
+    "q": "Qui a peint <em>Ulysse se moquant de Polyphème</em> ?",
     "r": "William Turner",
     "f": [
      "Eugène Delacroix",
@@ -7114,7 +7114,7 @@ SAVANTS.push(...[
     "e": "On ne la voit pas sur scène : c'est <strong>la reine</strong> qui la raconte."
    },
    {
-    "q": "Qui a peint Ophélie ?",
+    "q": "Qui a peint <em>Ophélie</em> ?",
     "r": "John Everett Millais",
     "f": [
      "William Turner",
@@ -7286,7 +7286,7 @@ SAVANTS.push(...[
     "e": "C'est <strong>la comédie-ballet</strong>."
    },
    {
-    "q": "Qui a peint la Danse à la campagne ?",
+    "q": "Qui a peint la <em>Danse à la campagne</em> ?",
     "r": "Renoir",
     "f": [
      "Molière",

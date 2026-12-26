@@ -66,7 +66,7 @@
    v47 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v48 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v72';
+const APP_VERSION = 'v73';
 /* v66 (22 déc. 2026) : « Écris sous forme décimale : 10 puissance −4 » donnait 0 (le nombre était arrondi au millième) : on garde tous les chiffres après la virgule. */
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
@@ -7593,7 +7593,7 @@ SAVANTS.push(...[
     "e": "La balance est <strong>en équilibre</strong> : les deux plateaux ont la même masse."
    },
    {
-    "q": "Qui a peint la Femme tenant une balance ?",
+    "q": "Qui a peint la <em>Femme tenant une balance</em> ?",
     "r": "Johannes Vermeer",
     "f": [
      "Rembrandt",
@@ -7726,7 +7726,7 @@ SAVANTS.push(...[
     "e": "Tous les points d'un cercle sont <strong>à la même distance du centre</strong>."
    },
    {
-    "q": "Qui a peint Quelques cercles ?",
+    "q": "Qui a peint <em>Quelques cercles</em> ?",
     "r": "Wassily Kandinsky",
     "f": [
      "Piet Mondrian",
@@ -7832,7 +7832,7 @@ SAVANTS.push(...[
     "e": "C'est le <strong>point de fuite</strong>."
    },
    {
-    "q": "Où se trouve le point de fuite de La Cène ?",
+    "q": "Où se trouve le point de fuite de <em>La Cène</em> ?",
     "r": "sur le visage du Christ",
     "f": [
      "sur la table",
@@ -7841,7 +7841,7 @@ SAVANTS.push(...[
     "e": "Il est sur <strong>la tempe du Christ</strong>, au centre du tableau."
    },
    {
-    "q": "Qui a peint La Cène ?",
+    "q": "Qui a peint <em>La Cène</em> ?",
     "r": "Léonard de Vinci",
     "f": [
      "Raphaël",
@@ -7903,7 +7903,7 @@ SAVANTS.push(...[
     "e": "Chaque carte a <strong>la même chance d'être tirée</strong>."
    },
    {
-    "q": "Qui a peint Les Tricheurs ?",
+    "q": "Qui a peint <em>Les Tricheurs</em> ?",
     "r": "le Caravage",
     "f": [
      "Cézanne",
@@ -8120,7 +8120,7 @@ SAVANTS.push(...[
     "e": "C'est <strong>le papier avec le total à payer</strong>."
    },
    {
-    "q": "Qui a peint La Serveuse de bocks ?",
+    "q": "Qui a peint <em>La Serveuse de bocks</em> ?",
     "r": "Édouard Manet",
     "f": [
      "Rembrandt",
@@ -8370,7 +8370,7 @@ SAVANTS.push(...[
     "e": "Deux fois moins : <strong>100 g</strong>."
    },
    {
-    "q": "Qui a peint la Vieille femme faisant frire des œufs ?",
+    "q": "Qui a peint la <em>Vieille femme faisant frire des œufs</em> ?",
     "r": "Velázquez",
     "f": [
      "Monet",
