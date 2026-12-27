@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v18",
- "maj": "2026-12-27T21:26:12.469Z",
+ "maj": "2026-12-27T21:37:22.802Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -3993,6 +3993,11 @@
      "Bataille de Verdun 1916.jpg",
      "Soldats français à Verdun, 1916"
     ]
+   ]
+  },
+  "q6eowej": {
+   "sansImages": [
+    "c:carte"
    ]
   }
  },
