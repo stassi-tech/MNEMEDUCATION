@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v18",
- "maj": "2026-12-27T21:21:14.546Z",
+ "maj": "2026-12-27T21:26:12.469Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -3043,7 +3043,14 @@
   "q1u4rnuu": {
    "p": "La bataille de Verdun a lieu en <strong>1916</strong>.",
    "x": "Elle dure dix mois, de février à décembre, et fait plus de trois cent mille morts. Elle est devenue le symbole de la Grande Guerre.",
-   "e": "<span class=\"mnemo-phrase\">La bataille de Verdun a lieu en <strong>1916</strong>.</span> Elle dure dix mois, de février à décembre, et fait plus de trois cent mille morts. Elle est devenue le symbole de la Grande Guerre."
+   "e": "<span class=\"mnemo-phrase\">La bataille de Verdun a lieu en <strong>1916</strong>.</span> Elle dure dix mois, de février à décembre, et fait plus de trois cent mille morts. Elle est devenue le symbole de la Grande Guerre.",
+   "imgQ": [],
+   "imgC": [
+    [
+     "Bataille de Verdun 1916.jpg",
+     "Soldats français à Verdun, 1916"
+    ]
+   ]
   },
   "q1ur29qs": {
    "p": "La révolution bolchevique a lieu en Russie en <strong>1917</strong>.",
@@ -3937,6 +3944,54 @@
     [
      "Berlin Wall Collapse (cropped).jpg",
      "La Chute du mur de Berlin"
+    ]
+   ]
+  },
+  "q1x3nmxg": {
+   "sansImages": [
+    "c:f:verdun 1916 btv1b6952126f"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Bataille de Verdun 1916.jpg",
+     "Soldats français à Verdun, 1916"
+    ]
+   ]
+  },
+  "qfn72bb": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Bataille de Verdun 1916.jpg",
+     "Soldats français à Verdun, 1916"
+    ]
+   ]
+  },
+  "q7gcf7p": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Bataille de Verdun 1916.jpg",
+     "Soldats français à Verdun, 1916"
+    ]
+   ]
+  },
+  "q3va5w4": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Bataille de Verdun 1916.jpg",
+     "Soldats français à Verdun, 1916"
+    ]
+   ]
+  },
+  "qcu1hz": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Bataille de Verdun 1916.jpg",
+     "Soldats français à Verdun, 1916"
     ]
    ]
   }
