@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v18",
- "maj": "2026-12-27T09:08:35.580Z",
+ "maj": "2026-12-27T12:34:02.547Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -3493,7 +3493,10 @@
      "The morning after the Battle of Waterloo on June 19, 1815, by John Heaviside Clark (Deutsches Historisches Museum, Berlin).jpg",
      "John Heaviside Clark, \"Le matin suivant la bataille de Waterloo, le 19 juin 1815\", 1816"
     ]
-   ]
+   ],
+   "p": "La bataille qui marque la fin de l'Empire de Napoléon, en 1815, est <strong>la bataille de Waterloo</strong>.",
+   "x": "Vaincu à Waterloo, en Belgique, en juin 1815, par les Anglais et les Prussiens, Napoléon abdique. Il est exilé à Sainte-Hélène, où il meurt en 1821.",
+   "e": "<span class=\"mnemo-phrase\">La bataille qui marque la fin de l'Empire de Napoléon, en 1815, est <strong>la bataille de Waterloo</strong>.</span> Vaincu à Waterloo, en Belgique, en juin 1815, par les Anglais et les Prussiens, Napoléon abdique. Il est exilé à Sainte-Hélène, où il meurt en 1821."
   },
   "qr81zg1": {
    "q": "Que fait Bonaparte le 18 brumaire an VIII (le 9 novembre 1799) ?",
