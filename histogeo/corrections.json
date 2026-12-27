@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v18",
- "maj": "2026-12-27T20:00:19.957Z",
+ "maj": "2026-12-27T20:12:38.598Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -800,7 +800,12 @@
    "q": "Qu'est-ce que la loi de 1975, défendue par Simone Veil, autorise ?",
    "p": "La loi Veil de 1975<strong>autorise l'interruption volontaire de grossesse</strong>.",
    "x": "Ministre de la Santé, Simone Veil fait voter en 1975 la loi qui autorise l'interruption volontaire de grossesse, l'IVG. Elle affronte de violentes attaques.",
-   "e": "<span class=\"mnemo-phrase\">La loi Veil de 1975<strong>autorise l'interruption volontaire de grossesse</strong>.</span> Ministre de la Santé, Simone Veil fait voter en 1975 la loi qui autorise l'interruption volontaire de grossesse, l'IVG. Elle affronte de violentes attaques."
+   "e": "<span class=\"mnemo-phrase\">La loi Veil de 1975<strong>autorise l'interruption volontaire de grossesse</strong>.</span> Ministre de la Santé, Simone Veil fait voter en 1975 la loi qui autorise l'interruption volontaire de grossesse, l'IVG. Elle affronte de violentes attaques.",
+   "r": "Elle autorise l'interruption volontaire de grossesse",
+   "f": [
+    "Elle crée l'euro",
+    "Elle abolit la peine de mort"
+   ]
   },
   "q1qyh1z1": {
    "doc": [
