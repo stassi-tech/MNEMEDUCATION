@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v18",
- "maj": "2026-12-27T07:51:51.413Z",
+ "maj": "2026-12-27T08:15:33.888Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -3482,6 +3482,42 @@
      "John Heaviside Clark, \"Le matin suivant la bataille de Waterloo, le 19 juin 1815\", 1816"
     ]
    ]
+  },
+  "qr81zg1": {
+   "q": "Que fait Bonaparte le 18 brumaire an VIII (le 9 novembre 1799) ?",
+   "r": "Il prend le pouvoir par un coup d'État",
+   "f": [
+    "Il est battu à Waterloo",
+    "Il abolit l'esclavage"
+   ],
+   "p": "Le 18 brumaire an VIII (9 novembre 1799), Bonaparte <strong>prend le pouvoir par un coup d'État</strong>.",
+   "x": "Bonaparte, général rendu célèbre par ses victoires en Italie et en Égypte, renverse le Directoire avec l'aide de ses soldats. Il devient Premier consul. ",
+   "e": "<span class=\"mnemo-phrase\">Le 18 brumaire an VIII (9 novembre 1799), Bonaparte <strong>prend le pouvoir par un coup d'État</strong>.</span> Bonaparte, général rendu célèbre par ses victoires en Italie et en Égypte, renverse le Directoire avec l'aide de ses soldats. Il devient Premier consul.",
+   "imgQ": [],
+   "imgC": [
+    [
+     "Bouchot - Le general Bonaparte au Conseil des Cinq-Cents.jpg",
+     "François Bouchot, \"Napoléon Bonaparte lors du coup d’État du 18 Brumaire à Saint-Cloud.\", 1840"
+    ]
+   ]
+  },
+  "q1fujvj5": {
+   "q": "En créant <em>Le Code civil</em>, les préfets, le baccalauréat, que veut faire Napoléon ?",
+   "r": "Il consolide certains acquis de la Révolution dans un régime autoritaire",
+   "f": [
+    "Il rétablit tous les privilèges",
+    "Il crée une démocratie parlementaire"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Code civil des Français.jpg",
+     "Le Code civil de 1804"
+    ]
+   ]
+  },
+  "q1k36i5a": {
+   "q": "Au XVIIIe siècle, grâce à quoi les grands ports français comme Bordeaux et Nantes s'enrichissent ?"
   }
  },
  "ajouts": []
