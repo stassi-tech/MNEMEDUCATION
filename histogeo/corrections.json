@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v18",
- "maj": "2026-12-27T08:15:33.888Z",
+ "maj": "2026-12-27T08:21:03.395Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -3452,9 +3452,9 @@
    "e": "<span class=\"mnemo-phrase\">Les idées des Lumières se diffusent notamment dans <strong>les salons, les cafés et les académies</strong>.</span> Dans les salons, souvent tenus par des femmes, comme Madame Geoffrin, philosophes, savants et artistes se rencontrent et discutent."
   },
   "qnllls4": {
-   "p": "La Déclaration des droits de l'homme et du citoyen est adoptée en <strong>1789</strong>, le 26 août.",
+   "p": "La <em>Déclaration des droits de l'homme et du citoyen</em> est adoptée en <strong>1789</strong>, le 26 août.",
    "x": " Son premier article débute par cette phrase: « Les hommes naissent et demeurent libres et égaux en droits ».",
-   "e": "<span class=\"mnemo-phrase\">La Déclaration des droits de l'homme et du citoyen est adoptée en <strong>1789</strong>, le 26 août.</span> Son premier article débute par cette phrase: « Les hommes naissent et demeurent libres et égaux en droits ».",
+   "e": "<span class=\"mnemo-phrase\">La <em>Déclaration des droits de l'homme et du citoyen</em> est adoptée en <strong>1789</strong>, le 26 août.</span> Son premier article débute par cette phrase: « Les hommes naissent et demeurent libres et égaux en droits ».",
    "imgQ": [],
    "imgC": [
     [
@@ -3462,7 +3462,7 @@
      "\"Déclaration des droits de l'homme et du citoyen\",1789"
     ]
    ],
-   "q": "En quelle année la Déclaration des droits de l'homme et du citoyen est-elle adoptée ?"
+   "q": "En quelle année la <em>Déclaration des droits de l'homme et du citoyen</em> est-elle adoptée ?"
   },
   "q1aoqezb": {
    "imgQ": [],
