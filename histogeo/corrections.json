@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v18",
- "maj": "2026-12-27T07:42:20.812Z",
+ "maj": "2026-12-27T07:51:51.413Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -3473,6 +3473,15 @@
     ]
    ],
    "doc": null
+  },
+  "quy01l9": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "The morning after the Battle of Waterloo on June 19, 1815, by John Heaviside Clark (Deutsches Historisches Museum, Berlin).jpg",
+     "John Heaviside Clark, \"Le matin suivant la bataille de Waterloo, le 19 juin 1815\", 1816"
+    ]
+   ]
   }
  },
  "ajouts": []
