@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v18",
- "maj": "2026-12-27T20:21:49.929Z",
+ "maj": "2026-12-27T20:29:43.009Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -3893,7 +3893,14 @@
    "q": "En France, sous la Ve République, qu'est-ce qu'une cohabitation ?",
    "p": "Une cohabitation, c'est quand <strong>le président et le Premier ministre sont de camps opposés</strong>.",
    "x": "Première cohabitation en <strong>1986</strong> : le président Mitterrand, de gauche, nomme Jacques Chirac, de droite, Premier ministre.",
-   "e": "<span class=\"mnemo-phrase\">Une cohabitation, c'est quand <strong>le président et le Premier ministre sont de camps opposés</strong>.</span> Première cohabitation en <strong>1986</strong> : le président Mitterrand, de gauche, nomme Jacques Chirac, de droite, Premier ministre."
+   "e": "<span class=\"mnemo-phrase\">Une cohabitation, c'est quand <strong>le président et le Premier ministre sont de camps opposés</strong>.</span> Première cohabitation en <strong>1986</strong> : le président Mitterrand, de gauche, nomme Jacques Chirac, de droite, Premier ministre.",
+   "imgQ": [],
+   "imgC": [
+    [
+     "EEG-top in Den Haag vergadering ministers van Buitenlandse Zaken vergadering, Bestanddeelnr 933-6981 (cropped).jpg",
+     "François Mitterrand et Jacques Chirac au sommet européen de la Haye en 1986"
+    ]
+   ]
   }
  },
  "ajouts": []
