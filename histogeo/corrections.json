@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v18",
- "maj": "2026-12-27T20:29:43.009Z",
+ "maj": "2026-12-27T20:58:58.686Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -3901,6 +3901,9 @@
      "François Mitterrand et Jacques Chirac au sommet européen de la Haye en 1986"
     ]
    ]
+  },
+  "qxdkkqt": {
+   "q": "En 1793 et 1794, à Paris, quel comité Robespierre a-t-il dirigé ?"
   }
  },
  "ajouts": []
