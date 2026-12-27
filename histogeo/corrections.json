@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v18",
- "maj": "2026-12-27T20:12:38.598Z",
+ "maj": "2026-12-27T20:17:53.795Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -3878,6 +3878,9 @@
      "François Mitterrand en avril 1981"
     ]
    ]
+  },
+  "q15n7nqi": {
+   "q": "En quelle année la peine de mort est-elle abolie en France ?"
   }
  },
  "ajouts": []
