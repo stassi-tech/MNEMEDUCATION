@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v18",
- "maj": "2026-12-25T22:43:08.293Z",
+ "maj": "2026-12-27T07:24:27.472Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -68,7 +68,10 @@
   "QUIZ",
   "SAVANTS",
   "BILANS",
-  "QUIZ_THEMES_PLUS"
+  "QUIZ_THEMES_PLUS",
+  "QUIZ_THEMES_CUMUL",
+  "QUIZ_THEMES_CUMUL_43",
+  "QUIZ_THEMES_CUMUL_65H"
  ],
  "modifs": {
   "q1nkcwhi": {
@@ -3409,6 +3412,25 @@
    "p": "Un siècle équivaut à <strong>100 ans</strong>.",
    "x": "Une décennie équivaut à 10 ans et un millénaire à 1 000 ans.",
    "e": "<span class=\"mnemo-phrase\">Un siècle équivaut à <strong>100 ans</strong>.</span> Une décennie équivaut à 10 ans et un millénaire à 1 000 ans."
+  },
+  "q1b3v4cg": {
+   "p": "Napoléon rétablit l'esclavage en <strong>1802</strong>,",
+   "x": "à la demande des planteurs des colonies. Il ne sera aboli définitivement qu'en 1848.",
+   "e": "<span class=\"mnemo-phrase\">Napoléon rétablit l'esclavage en <strong>1802</strong>,</span> à la demande des planteurs des colonies. Il ne sera aboli définitivement qu'en 1848."
+  },
+  "q1rq5j3i": {
+   "r": "Elles proclament leur indépendance",
+   "f": [
+    "Elles deviennent françaises",
+    "Elles abolissent l'esclavage"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "The Declaration of Independence, July 4, 1776, by John Trumbull.jpg",
+     "John Trumbull, \"La Déclaration d’Indépendance, 4 juillet 1776\", 1786-1820"
+    ]
+   ]
   }
  },
  "ajouts": []
