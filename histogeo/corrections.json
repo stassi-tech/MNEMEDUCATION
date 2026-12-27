@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v18",
- "maj": "2026-12-27T08:21:03.395Z",
+ "maj": "2026-12-27T08:58:35.123Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -1878,7 +1878,11 @@
     "Antoine-Jean Gros - Allégorie de la première République Française.jpg",
     "Antoine-Jean Gros, \"Allégorie de la première République française\", 1794"
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "r": "La monarchie est abolie : la Ire République commence",
+   "p": "Le 21 septembre 1792 <strong>la monarchie est abolie : la Ire République commence</strong>.",
+   "x": "Le 20 septembre 1792, à Valmy, l'armée française a arrêté les Prussiens, qui menaçaient Paris. Le lendemain, La Convention, une assemblée élue par tous les hommes, abolit la royauté et proclame la République. ",
+   "e": "<span class=\"mnemo-phrase\">Le 21 septembre 1792 <strong>la monarchie est abolie : la Ire République commence</strong>.</span> Le 20 septembre 1792, à Valmy, l'armée française a arrêté les Prussiens, qui menaçaient Paris. Le lendemain, La Convention, une assemblée élue par tous les hommes, abolit la royauté et proclame la République."
   },
   "qtf11eh": {
    "doc": [
