@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v18",
- "maj": "2026-12-27T07:26:59.659Z",
+ "maj": "2026-12-27T07:35:16.415Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -3441,12 +3441,20 @@
     ]
    ],
    "doc": null,
-   "q": "Où les idées des Lumières se diffusent-elles ?",
-   "r": "dans les salons, les cafés et l'Encyclopédie",
+   "q": "Dans quels lieux les idées des Lumières se diffusent-elles ?",
+   "r": "dans les salons, les cafés et les académies",
    "f": [
     "dans les tranchées",
     "dans les usines"
-   ]
+   ],
+   "p": "Les idées des Lumières se diffusent notamment dans <strong>les salons, les cafés et les académies</strong>.",
+   "x": "Dans les salons, souvent tenus par des femmes, comme Madame Geoffrin, philosophes, savants et artistes se rencontrent et discutent.",
+   "e": "<span class=\"mnemo-phrase\">Les idées des Lumières se diffusent notamment dans <strong>les salons, les cafés et les académies</strong>.</span> Dans les salons, souvent tenus par des femmes, comme Madame Geoffrin, philosophes, savants et artistes se rencontrent et discutent."
+  },
+  "qnllls4": {
+   "p": "La Déclaration des droits de l'homme et du citoyen est adoptée en <strong>1789</strong>, le 26 août.",
+   "x": " Elle débute par cette phrase: « Les hommes naissent et demeurent libres et égaux en droits ».",
+   "e": "<span class=\"mnemo-phrase\">La Déclaration des droits de l'homme et du citoyen est adoptée en <strong>1789</strong>, le 26 août.</span> Elle débute par cette phrase: « Les hommes naissent et demeurent libres et égaux en droits »."
   }
  },
  "ajouts": []
