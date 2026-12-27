@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v18",
- "maj": "2026-12-27T07:24:27.472Z",
+ "maj": "2026-12-27T07:26:59.659Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -3430,6 +3430,22 @@
      "The Declaration of Independence, July 4, 1776, by John Trumbull.jpg",
      "John Trumbull, \"La Déclaration d’Indépendance, 4 juillet 1776\", 1786-1820"
     ]
+   ]
+  },
+  "q1cu6u45": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Anicet-Charles-Gabriel Lemonnier - In the Salon of Madame Geoffrin in 1755 - WGA12652.jpg",
+     "Le salon de Madame Geoffrin en 1755, par Lemonnier"
+    ]
+   ],
+   "doc": null,
+   "q": "Où les idées des Lumières se diffusent-elles ?",
+   "r": "dans les salons, les cafés et l'Encyclopédie",
+   "f": [
+    "dans les tranchées",
+    "dans les usines"
    ]
   }
  },
