@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v18",
- "maj": "2026-12-27T20:17:53.795Z",
+ "maj": "2026-12-27T20:21:49.929Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -3880,7 +3880,20 @@
    ]
   },
   "q15n7nqi": {
-   "q": "En quelle année la peine de mort est-elle abolie en France ?"
+   "q": "En quelle année la peine de mort est-elle abolie en France ?",
+   "imgQ": [],
+   "imgC": [
+    [
+     "Badinter 2001 (cropped).jpg",
+     "Robert Badinter au premier Congrès Mondial contre la Peine de Mort, 2001"
+    ]
+   ]
+  },
+  "q1ci4i": {
+   "q": "En France, sous la Ve République, qu'est-ce qu'une cohabitation ?",
+   "p": "Une cohabitation, c'est quand <strong>le président et le Premier ministre sont de camps opposés</strong>.",
+   "x": "Première cohabitation en <strong>1986</strong> : le président Mitterrand, de gauche, nomme Jacques Chirac, de droite, Premier ministre.",
+   "e": "<span class=\"mnemo-phrase\">Une cohabitation, c'est quand <strong>le président et le Premier ministre sont de camps opposés</strong>.</span> Première cohabitation en <strong>1986</strong> : le président Mitterrand, de gauche, nomme Jacques Chirac, de droite, Premier ministre."
   }
  },
  "ajouts": []
