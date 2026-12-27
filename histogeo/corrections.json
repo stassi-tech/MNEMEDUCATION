@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v18",
- "maj": "2026-12-27T12:34:02.547Z",
+ "maj": "2026-12-27T18:05:19.642Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -939,7 +939,10 @@
     "JulesFerryBonnat.jpg",
     "Jules Ferry, par Léon Bonnat"
    ],
-   "q": "En France, comment est l'école primaire après la loi Ferry de 1882 ?"
+   "q": "En France, comment est l'école primaire après la loi Ferry de 1882 ?",
+   "p": "La loi Ferry de 1882 rend l'école primaire <strong>obligatoire et laïque</strong>.",
+   "x": "On n'y enseigne aucune religion.",
+   "e": "<span class=\"mnemo-phrase\">La loi Ferry de 1882 rend l'école primaire <strong>obligatoire et laïque</strong>.</span> On n'y enseigne aucune religion."
   },
   "q11jw264": {
    "doc": [
@@ -3533,6 +3536,151 @@
   },
   "q1k36i5a": {
    "q": "Au XVIIIe siècle, grâce à quoi les grands ports français comme Bordeaux et Nantes s'enrichissent ?"
+  },
+  "q1tpu069": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Waldeck-Rousseau (Nadar).jpg",
+     "Paul Nadar, \" Pierre Waldeck-Rousseau \", 1902"
+    ]
+   ]
+  },
+  "qp0yeyt": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Kongokonferenz.jpg",
+     "Dessin des participants à la conférence de Berlin en 1884"
+    ]
+   ],
+   "doc": null,
+   "sansImages": [
+    "q:f:cartoon depicting leopold 2 and other emperial powers at berlin conference 1884"
+   ]
+  },
+  "q1y52ea8": {
+   "r": "en syndicats",
+   "f": [
+    "en seigneuries",
+    "en cités-États"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Confédération Générale du Travail logo.svg",
+     "Logo de la CGT en 2027"
+    ]
+   ]
+  },
+  "q1jr7guo": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Philipp Jakob Loutherbourg d. J. 002.jpg",
+     "\"Coalbrookdale la nuit\", par Loutherbourg (1801)"
+    ]
+   ],
+   "doc": null,
+   "r": "En Grande-Bretagne",
+   "f": [
+    "En Russie",
+    "En Italie"
+   ]
+  },
+  "q31vwr2": {
+   "r": "Ils n'ont pas les mêmes droits que les colons",
+   "f": [
+    "Ils sont tous citoyens français",
+    "Ils votent les lois à Paris"
+   ]
+  },
+  "q1q397qw": {
+   "p": "En 1848, Karl Marx et Friedrich Engels publient <strong>le <em>Manifeste du Parti communiste</em></strong>.",
+   "x": "Le <em>Manifeste</em> appelle les prolétaires de tous les pays à s'unir contre la bourgeoisie. Il annonce la naissance du communisme.",
+   "e": "<span class=\"mnemo-phrase\">En 1848, Karl Marx et Friedrich Engels publient <strong>le <em>Manifeste du Parti communiste</em></strong>.</span> Le <em>Manifeste</em> appelle les prolétaires de tous les pays à s'unir contre la bourgeoisie. Il annonce la naissance du communisme.",
+   "imgQ": [],
+   "imgC": [
+    [
+     "Karl Marx 001 restored.jpg",
+     "Karl Marx en 1870"
+    ]
+   ]
+  },
+  "qc9bbo7": {
+   "q": "Au XIXe siècle, que désigne le prolétariat ?",
+   "r": "L'ensemble des ouvriers qui ne possèdent que leur force de travail",
+   "f": [
+    "Les propriétaires d'usines",
+    "Les nobles"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Karl Marx 001 restored.jpg",
+     "Karl Marx en 1870"
+    ]
+   ]
+  },
+  "qqqrox2": {
+   "r": "La bourgeoisie",
+   "f": [
+    "La noblesse",
+    "Le clergé"
+   ],
+   "imgQ": [
+    [
+     "Karl Marx 001 restored.jpg",
+     "Karl Marx en 1870"
+    ]
+   ],
+   "imgC": []
+  },
+  "q1n4k6fy": {
+   "q": "Au XIXe siècle, que montre le succès du <em>Petit Journal</em>, journal populaire bon marché ?",
+   "p": "Le <em>Petit Journal</em>, journal populaire bon marché, montre que <strong>la presse devient un média de masse</strong>.",
+   "x": "Avec l'école et les progrès de l'imprimerie, la <strong>presse</strong> touche des millions de lecteurs à la fin du XIXe siècle.",
+   "e": "<span class=\"mnemo-phrase\">Le <em>Petit Journal</em>, journal populaire bon marché, montre que <strong>la presse devient un média de masse</strong>.</span> Avec l'école et les progrès de l'imprimerie, la <strong>presse</strong> touche des millions de lecteurs à la fin du XIXe siècle.",
+   "r": "La presse devient un média de masse",
+   "f": [
+    "Personne ne lit au XIXe siècle",
+    "Les journaux sont interdits"
+   ],
+   "imgQ": [
+    [
+     "Le Petit Journal - Bazar de la Charité.jpg",
+     "Couverture du Petit Journal, supplément illustré, 16 mai 1897, numéro 339, Incendie du Bazar de la Charité, le sinistre."
+    ]
+   ],
+   "imgC": []
+  },
+  "q1he79j": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Napoleon übergibt seinen Degen.JPG",
+     "La reddition de Napoléon III à Sedan"
+    ]
+   ]
+  },
+  "q1aem23c": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Dégradation d'Alfred Dreyfus - Le Petit Journal (janvier 1895).jpg",
+     "\"Dégradation d'Alfred Dreyfus, dégradation dans la Cour Morland de l'École militaire à Paris\", une du supplément illustré du Petit Journal, dimanche 13 janvier 1895"
+    ],
+    [
+     "L'aurore. Deuxième année. Numéro 87. Jeudi 13 janvier 1898. J'accuse. Paris Musées 20231001210027.jpg",
+     "« J'accuse… ! » d'Émile Zola, L'Aurore, 13 janvier 1898"
+    ]
+   ],
+   "doc": null,
+   "r": "Un officier juif accusé à tort de trahison",
+   "f": [
+    "Un roi déchu",
+    "Un savant"
+   ]
   }
  },
  "ajouts": []
