@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v18",
- "maj": "2026-12-27T20:58:58.686Z",
+ "maj": "2026-12-27T21:21:14.546Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -3068,7 +3068,17 @@
   "q1wiq0r1": {
    "p": "Le Front populaire arrive au pouvoir en <strong>1936</strong>.",
    "x": "Cette union des partis de gauche, menée par Léon Blum, gagne les élections. Elle obtient pour les ouvriers les congés payés et la semaine de quarante heures.",
-   "e": "<span class=\"mnemo-phrase\">Le Front populaire arrive au pouvoir en <strong>1936</strong>.</span> Cette union des partis de gauche, menée par Léon Blum, gagne les élections. Elle obtient pour les ouvriers les congés payés et la semaine de quarante heures."
+   "e": "<span class=\"mnemo-phrase\">Le Front populaire arrive au pouvoir en <strong>1936</strong>.</span> Cette union des partis de gauche, menée par Léon Blum, gagne les élections. Elle obtient pour les ouvriers les congés payés et la semaine de quarante heures.",
+   "sansImages": [
+    "c:carte"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Léon Blum 1936.jpg",
+     "Léon Blum en 1936"
+    ]
+   ]
   },
   "q1wmo2cm": {
    "p": "La Seconde Guerre mondiale commence en <strong>1939</strong>.",
@@ -3123,7 +3133,14 @@
   "q9qja8e": {
    "p": "Le mur de Berlin tombe en <strong>1989</strong>.",
    "x": "Le 9 novembre, sous la pression de la population, les frontières s'ouvrent, et les Berlinois commencent à abattre le mur. C'est le signe de la fin de la guerre froide.",
-   "e": "<span class=\"mnemo-phrase\">Le mur de Berlin tombe en <strong>1989</strong>.</span> Le 9 novembre, sous la pression de la population, les frontières s'ouvrent, et les Berlinois commencent à abattre le mur. C'est le signe de la fin de la guerre froide."
+   "e": "<span class=\"mnemo-phrase\">Le mur de Berlin tombe en <strong>1989</strong>.</span> Le 9 novembre, sous la pression de la population, les frontières s'ouvrent, et les Berlinois commencent à abattre le mur. C'est le signe de la fin de la guerre froide.",
+   "imgQ": [],
+   "imgC": [
+    [
+     "Berlin Wall Collapse (cropped).jpg",
+     "La Chute du mur de Berlin"
+    ]
+   ]
   },
   "q1qzx30p": {
    "p": "L'URSS disparaît en <strong>1991</strong>.",
@@ -3904,6 +3921,24 @@
   },
   "qxdkkqt": {
    "q": "En 1793 et 1794, à Paris, quel comité Robespierre a-t-il dirigé ?"
+  },
+  "q13nxxbq": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Berlin Wall Collapse (cropped).jpg",
+     "La Chute du mur de Berlin"
+    ]
+   ]
+  },
+  "qjoyyy0": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Berlin Wall Collapse (cropped).jpg",
+     "La Chute du mur de Berlin"
+    ]
+   ]
   }
  },
  "ajouts": []
