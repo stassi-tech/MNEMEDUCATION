@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v18",
- "maj": "2026-12-27T18:48:02.588Z",
+ "maj": "2026-12-27T20:00:19.957Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -796,7 +796,11 @@
     "Prinses Juliana bij uitreiking Four Freedoms Awards in Middelburg Simone Veil, Bestanddeelnr 933-0124 - Restoration.png",
     "Simone Veil en 1984"
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "q": "Qu'est-ce que la loi de 1975, défendue par Simone Veil, autorise ?",
+   "p": "La loi Veil de 1975<strong>autorise l'interruption volontaire de grossesse</strong>.",
+   "x": "Ministre de la Santé, Simone Veil fait voter en 1975 la loi qui autorise l'interruption volontaire de grossesse, l'IVG. Elle affronte de violentes attaques.",
+   "e": "<span class=\"mnemo-phrase\">La loi Veil de 1975<strong>autorise l'interruption volontaire de grossesse</strong>.</span> Ministre de la Santé, Simone Veil fait voter en 1975 la loi qui autorise l'interruption volontaire de grossesse, l'IVG. Elle affronte de violentes attaques."
   },
   "q1qyh1z1": {
    "doc": [
@@ -3764,6 +3768,109 @@
     [
      "Confédération Générale du Travail logo.svg",
      "Logo de la CGT en 2027"
+    ]
+   ]
+  },
+  "qogarm0": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Yalta summit 1945 with Churchill, Roosevelt, Stalin.jpg",
+     "Churchill, Roosevelt et Staline à Yalta, février 1945"
+    ]
+   ],
+   "doc": null,
+   "q": "Qui est-ce que la conférence de Yalta de février 1945 réunit ?"
+  },
+  "qdopjm7": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Signing Cuba Quarantine Proclamation. President Kennedy. White House, Oval Office. - NARA - 194218.jpg",
+     "Signature de la Proclamation du blocus pour Cuba par le président Kennedy. Maison-Blanche, Bureau ovale."
+    ]
+   ]
+  },
+  "q126dozs": {
+   "q": "Dans le monde, après 1945, que désigne la décolonisation ?"
+  },
+  "q8upsll": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Small Flag of the United Nations ZP.svg",
+     "Logo de l'ONU"
+    ]
+   ]
+  },
+  "q1cyg7j3": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "American Airlines Flight 11 approach (third frame) (right).jpg",
+     "L'attentat sur le World Trade Center à New York"
+    ]
+   ]
+  },
+  "q1i722rx": {
+   "legOu": "c"
+  },
+  "qi5joiu": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Flag of the Soviet Union.svg",
+     "La drapeau de l'URSS"
+    ]
+   ]
+  },
+  "q1hcv3cx": {
+   "q": "Quels pays est-ce que la guerre froide oppose ?",
+   "p": "La guerre froide oppose <strong>les États-Unis et l'URSS</strong>.",
+   "x": "De 1947 à 1991, deux blocs s'affrontent sans guerre directe : le bloc de l'Ouest dominé par les États-Unis démocratiques et capitalistes et le bloc de l'Est, l'URSS communiste.",
+   "e": "<span class=\"mnemo-phrase\">La guerre froide oppose <strong>les États-Unis et l'URSS</strong>.</span> De 1947 à 1991, deux blocs s'affrontent sans guerre directe : le bloc de l'Ouest dominé par les États-Unis démocratiques et capitalistes et le bloc de l'Est, l'URSS communiste.",
+   "imgQ": [],
+   "imgC": []
+  },
+  "q1sjj348": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Berlin Wall Collapse (cropped).jpg",
+     "La Chute du mur de Berlin"
+    ]
+   ]
+  },
+  "qii7s8t": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Valéry Giscard d'Estaing (1975).jpg",
+     "Valéry Giscard d’Estaing en 1975"
+    ]
+   ]
+  },
+  "qs7av67": {
+   "p": "La loi sur la parité de 2000 oblige <strong>les partis à présenter autant de femmes que d'hommes aux élections</strong>.",
+   "x": "La loi de 2000 oblige les partis à présenter autant de femmes que d'hommes aux élections. La parité vise l'égalité dans la vie politique.",
+   "e": "<span class=\"mnemo-phrase\">La loi sur la parité de 2000 oblige <strong>les partis à présenter autant de femmes que d'hommes aux élections</strong>.</span> La loi de 2000 oblige les partis à présenter autant de femmes que d'hommes aux élections. La parité vise l'égalité dans la vie politique.",
+   "q": "Qu'est-ce que la loi sur la parité de 2000 oblige à faire ?"
+  },
+  "q2e973r": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "1200x680 24mai68.jpg",
+     "Manifestation en mai 68 contre De Gaulle"
+    ]
+   ]
+  },
+  "qwif6bi": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Mitterrand 1 avril 1981.jpg",
+     "François Mitterrand en avril 1981"
     ]
    ]
   }
