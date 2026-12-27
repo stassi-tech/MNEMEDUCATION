@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v18",
- "maj": "2026-12-27T08:58:35.123Z",
+ "maj": "2026-12-27T09:08:35.580Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -3420,7 +3420,14 @@
   "q1b3v4cg": {
    "p": "Napoléon rétablit l'esclavage en <strong>1802</strong>,",
    "x": "à la demande des planteurs des colonies. Il ne sera aboli définitivement qu'en 1848.",
-   "e": "<span class=\"mnemo-phrase\">Napoléon rétablit l'esclavage en <strong>1802</strong>,</span> à la demande des planteurs des colonies. Il ne sera aboli définitivement qu'en 1848."
+   "e": "<span class=\"mnemo-phrase\">Napoléon rétablit l'esclavage en <strong>1802</strong>,</span> à la demande des planteurs des colonies. Il ne sera aboli définitivement qu'en 1848.",
+   "imgQ": [],
+   "imgC": [
+    [
+     "Esclaves de la Guadeloupe charroyant du fumier.png",
+     "« Esclaves de la Guadeloupe charroyant du fumier », vers 1835. Lithographie parue dans la Revue des colonies de Cyrille Bissette."
+    ]
+   ]
   },
   "q1rq5j3i": {
    "r": "Elles proclament leur indépendance",
@@ -3476,7 +3483,8 @@
      "Portrait de Montesquieu"
     ]
    ],
-   "doc": null
+   "doc": null,
+   "q": "Quel philosophe des Lumières défend la séparation des pouvoirs dans son essai <em>De l'esprit des lois</em> publié en 1748 ?"
   },
   "quy01l9": {
    "imgQ": [],
