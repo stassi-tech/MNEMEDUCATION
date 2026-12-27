@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v18",
- "maj": "2026-12-27T18:05:19.642Z",
+ "maj": "2026-12-27T18:48:02.588Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -3680,6 +3680,91 @@
    "f": [
     "Un roi déchu",
     "Un savant"
+   ]
+  },
+  "q1oq4pgj": {
+   "r": "Loi sur la liberté de la presse, liberté syndicale, école gratuite, laïque et obligatoire",
+   "f": [
+    "Loi du rétablissement de l'esclavage",
+    "Loi sur la suppression du suffrage universel"
+   ],
+   "p": "Les grandes lois républicaines des années 1880 sont <strong>la loi sur la liberté de la presse en 1881, sur la liberté syndicale en 1884, et la loi de l'école gratuite, laïque et obligatoire en 1881-1882</strong>.",
+   "x": "Ces lois enracinent la République dans le pays, de même que la liberté de réunion.",
+   "e": "<span class=\"mnemo-phrase\">Les grandes lois républicaines des années 1880 sont <strong>la loi sur la liberté de la presse en 1881, sur la liberté syndicale en 1884, et la loi de l'école gratuite, laïque et obligatoire en 1881-1882</strong>.</span> Ces lois enracinent la République dans le pays, de même que la liberté de réunion."
+  },
+  "q10bucoo": {
+   "q": "Qu'est-ce que la Commune de Paris qui a lieu en 1871 ?",
+   "r": "Une insurrection parisienne écrasée par le gouvernement",
+   "f": [
+    "Une fête nationale",
+    "Une loi sur l'école"
+   ],
+   "p": "La Commune de Paris en 1871 est <strong>une insurrection parisienne écrasée par le gouvernement</strong>.",
+   "x": "Au printemps 1871, Paris se soulève ; la <strong>Commune</strong> est écrasée pendant la « Semaine sanglante » en mai 1871.",
+   "e": "<span class=\"mnemo-phrase\">La Commune de Paris en 1871 est <strong>une insurrection parisienne écrasée par le gouvernement</strong>.</span> Au printemps 1871, Paris se soulève ; la <strong>Commune</strong> est écrasée pendant la « Semaine sanglante » en mai 1871.",
+   "imgQ": [],
+   "imgC": [
+    [
+     "Maximilien Luce - A Street in Paris in May 1871 - Google Art Project.jpg",
+     "Maximilien Luce, \"Une rue de Paris en 1871\", 1903-1905"
+    ]
+   ]
+  },
+  "qtdge7o": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Confédération Générale du Travail logo.svg",
+     "Logo de la CGT en 2027"
+    ]
+   ]
+  },
+  "qto6kve": {
+   "sansImages": [
+    "c:f:adolph menzel eisenwalzwerk google art project"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Confédération Générale du Travail logo.svg",
+     "Logo de la CGT en 2027"
+    ]
+   ]
+  },
+  "q1dk0mmi": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Confédération Générale du Travail logo.svg",
+     "Logo de la CGT en 2027"
+    ]
+   ]
+  },
+  "q1o3zvvl": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Confédération Générale du Travail logo.svg",
+     "Logo de la CGT en 2027"
+    ]
+   ]
+  },
+  "q13hb4gn": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Confédération Générale du Travail logo.svg",
+     "Logo de la CGT en 2027"
+    ]
+   ]
+  },
+  "qw0egih": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Confédération Générale du Travail logo.svg",
+     "Logo de la CGT en 2027"
+    ]
    ]
   }
  },
