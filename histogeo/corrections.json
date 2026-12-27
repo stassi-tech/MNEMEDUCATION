@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v18",
- "maj": "2026-12-27T22:02:37.045Z",
+ "maj": "2026-12-27T22:10:01.207Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -4004,6 +4004,9 @@
    "sansImages": [
     "c:carte"
    ]
+  },
+  "qnbzx1q": {
+   "q": "Dans Du contrat social, en 1762, de quoi Rousseau parle-t-il ?"
   }
  },
  "ajouts": []
