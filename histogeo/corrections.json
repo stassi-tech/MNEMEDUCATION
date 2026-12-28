@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v18",
- "maj": "2026-12-27T22:10:01.207Z",
+ "maj": "2026-12-28T16:22:40.783Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -762,16 +762,19 @@
    "docOu": "c"
   },
   "q1lfyn8l": {
-   "doc": [
-    "Prinses Juliana bij uitreiking Four Freedoms Awards in Middelburg Simone Veil, Bestanddeelnr 933-0124 - Restoration.png",
-    "Simone Veil en 1984"
-   ],
-   "docOu": "c",
-   "docs": [
+   "imgQ": [],
+   "imgC": [
     [
-     "Parlement européen - espace officiel (Strasbourg).jpg",
-     "Le Parlement Européen"
+     "Prinses Juliana bij uitreiking Four Freedoms Awards in Middelburg Simone Veil, Bestanddeelnr 933-0124 - Restoration.png",
+     "Simone Veil en 1984"
+    ],
+    [
+     "European Parliament Strasbourg Hemicycle - Diliff.jpg",
+     "L'hémicycle du Parlement européen"
     ]
+   ],
+   "sansImages": [
+    "c:f:parlement européen espace officiel strasbourg"
    ]
   },
   "qppyinr": {
@@ -2166,7 +2169,17 @@
    "q": "Depuis les lois de Jules Ferry, dans les années 1880, que veut dire « école laïque » ?"
   },
   "q16e139x": {
-   "q": "Dans quelle ville siège le Parlement européen, que Simone Veil a présidé à partir de 1979 ?"
+   "q": "Dans quelle ville siège le Parlement européen, que Simone Veil a présidé à partir de 1979 ?",
+   "sansImages": [
+    "c:f:straßburg frankreich petite france 2011 1759"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "European Parliament Strasbourg Hemicycle - Diliff.jpg",
+     "L'hémicycle du Parlement européen"
+    ]
+   ]
   },
   "qj5dqjc": {
    "q": "Comment est-ce qu'on se protège aujourd'hui des submersions marines ?",
@@ -4007,6 +4020,61 @@
   },
   "qnbzx1q": {
    "q": "Dans Du contrat social, en 1762, de quoi Rousseau parle-t-il ?"
+  },
+  "q1gjldqj": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "European Parliament Strasbourg Hemicycle - Diliff.jpg",
+     "L'hémicycle du Parlement européen"
+    ]
+   ]
+  },
+  "q13fjsuo": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "European Parliament Strasbourg Hemicycle - Diliff.jpg",
+     ""
+    ]
+   ]
+  },
+  "q1xk5ho0": {
+   "imgQ": [],
+   "imgC": []
+  },
+  "q16nz3w4": {
+   "sansImages": [
+    "q:f:straßburg frankreich petite france 2011 1759",
+    "c:f:straßburg frankreich petite france 2011 1759"
+   ]
+  },
+  "qoecvvg": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "European Parliament Strasbourg Hemicycle - Diliff.jpg",
+     "L'hémicycle du Parlement européen"
+    ]
+   ]
+  },
+  "qpwr2s7": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "European Parliament Strasbourg Hemicycle - Diliff.jpg",
+     "L'hémicycle du Parlement européen"
+    ]
+   ]
+  },
+  "q1xulnfo": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Straßburg (Frankreich), Petite France -- 2011 -- 1759.jpg",
+     "Une vue de cette ville aujourd'hui"
+    ]
+   ]
   }
  },
  "ajouts": []
