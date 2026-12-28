@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v18",
- "maj": "2026-12-28T20:33:28.311Z",
+ "maj": "2026-12-28T20:36:48.914Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -4085,6 +4085,9 @@
   },
   "qaad1g4": {
    "q": "Où le pêcheur travaille-t-il ?"
+  },
+  "qlskh5l": {
+   "q": "Au XXe siècle, en URSS ou en Allemagne nazie, comment nommer un régime qui veut contrôler toute la société par l'existence d'un parti unique, de la propagande et de la terreur ?"
   }
  },
  "ajouts": []
