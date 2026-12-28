@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v18",
- "maj": "2026-12-28T20:25:32.674Z",
+ "maj": "2026-12-28T20:29:00.198Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -87,7 +87,7 @@
     "Sur la pierre levée de Poitiers.jpg",
     "La Pierre levée de Poitiers, dessinée par Albert Robida en 1886 pour le <em>Pantagruel</em> de Rabelais"
    ],
-   "q": "La Pierre levée de Poitiers, sur ce dessin, est un <strong>dolmen</strong>. À quelle époque de la Préhistoire est-ce que les menhirs et les dolmens ont été dressés ?",
+   "q": "La Pierre levée de Poitiers, sur ce dessin, est un <strong>dolmen</strong>. À quelle époque de la Préhistoire les menhirs et les dolmens ont-ils été dressés ?",
    "e": "Les grandes pierres levées (<strong>menhirs</strong>) et les tombes faites de grandes dalles (<strong>dolmens</strong>), comme la Pierre levée de Poitiers, datent du <strong>Néolithique</strong>."
   },
   "q17aefwm": {
@@ -272,7 +272,8 @@
    "docOu": "c"
   },
   "q9nm8b5": {
-   "docOu": "c"
+   "docOu": "c",
+   "q": "Dans l'Antiquité, où les Romains allaient-ils voir les combats de gladiateurs ?"
   },
   "qlzn07t": {
    "docOu": "qc"
