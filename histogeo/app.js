@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v131';
+const APP_VERSION = 'v132';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -350,6 +350,8 @@ const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const LETTRE_DITE = { a: 'a', b: 'bé', c: 'cé', d: 'dé', e: 'eu', é: 'é', è: 'è', ê: 'ê', f: 'èf', g: 'jé', h: 'ache', i: 'i', î: 'i', j: 'ji', k: 'ka', l: 'èl', m: 'èm', n: 'èn', o: 'o', ô: 'ô', p: 'pé', q: 'ku', r: 'èr', s: 'èss', t: 'té', u: 'u', û: 'u', v: 'vé', w: 'double vé', x: 'iks', y: 'i grec', z: 'zèd', ç: 'cé cédille', â: 'â' };
 const GENT_NOMS = new Set(['argent', 'agent', 'agents', 'urgent', 'sergent', 'régent', 'négligent', 'intelligent', 'diligent', 'indulgent', 'émergent', 'gent', 'entregent', 'contingent', 'tangent', 'convergent', 'divergent']);
 function reglesPrononciation(out) {
+  /* 28 déc. 2026 (Stéphane : « certains acquis », « deux ans » lus sans liaison, « deux anes ») : liaison en z obligatoire */
+  out = String(out).replace(/(?<![\p{L}])(deux|trois|certains|certaines|plusieurs|quelques)\s+(?=[aeiouyàâéèêîïôûœ])/giu, (m, d) => `${({ deux: 'deu', trois: 'troi', certains: 'certain', certaines: 'certaine', plusieurs: 'plusieur', quelques: 'quelque' })[d.toLowerCase()] || d} z`);
   /* 26 déc. 2026 (Stéphane, question S33 : « il « disparaît » » se lisait « il… disparaît ») : la voix marque un silence à chaque
      guillemet. Autour d'un mot ou de quelques mots, ce silence coupe la phrase au mauvais endroit : on retire ces guillemets de ce
      qui est lu (l'écran ne change pas). Les longues citations gardent les leurs. */
@@ -14492,7 +14494,7 @@ function ouvreBilanTheme(id, nom, lance, culture) {
 /* le bouton « Approfondir » sous la correction courte des quiz 1 à 3 */
 (function () {
   const st = document.createElement('style');
-  st.textContent = '.hg-approfondir{display:block;margin:10px auto 0;font:600 .62em system-ui,sans-serif;color:#f6e7a8;background:transparent;border:1px solid rgba(246,231,168,.6);border-radius:16px;padding:4px 14px;cursor:pointer}.hg-approfondir:hover{background:rgba(246,231,168,.12)}#nat-sentence .hg-suite{color:#ffb15c}.hg-revenir{color:#ffb15c;border-color:rgba(255,177,92,.6)}'
+  st.textContent = '.hg-approfondir{display:block;margin:10px auto 0;font:600 .62em system-ui,sans-serif;color:#f6e7a8;background:transparent;border:1px solid rgba(246,231,168,.6);border-radius:16px;padding:4px 14px;cursor:pointer}.hg-approfondir:hover{background:rgba(246,231,168,.12)}#nat-sentence .hg-suite{color:#ffb15c}#nat-sentence .hg-suite em{color:inherit}.hg-revenir{color:#ffb15c;border-color:rgba(255,177,92,.6)}'
     /* Stéphane : « niveau supérieur égale meilleur lecteur, capable de lire des caractères un peu plus fins » : la correction
        longue s'écrit un peu plus petit, pour tenir sur un écran d'ordinateur avec ses images */
     + '';

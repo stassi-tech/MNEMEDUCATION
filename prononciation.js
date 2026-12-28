@@ -81,6 +81,8 @@ function fix(text, voice) {
   /* 26 déc. 2026 : pas de silence au milieu d'une phrase pour des guillemets autour d'un mot ou de quelques mots */
   text = String(text || '').replace(/«[\s\u00a0\u202f]*([^«»]{1,60}?)[\s\u00a0\u202f]*»/g, (m, t) => (t.trim().split(/\s+/).length <= 4 ? t : m));
   let out = regles(text);
+  /* 28 déc. 2026 (Stéphane : « certains acquis », « deux ans » lus sans liaison, « deux anes ») : liaison en z obligatoire */
+  out = String(out).replace(/(?<![\p{L}])(deux|trois|certains|certaines|plusieurs|quelques)\s+(?=[aeiouyàâéèêîïôûœ])/giu, (m, d) => `${({ deux: 'deu', trois: 'troi', certains: 'certain', certaines: 'certaine', plusieurs: 'plusieur', quelques: 'quelque' })[d.toLowerCase()] || d} z`);
   const NB = '(?<![\\p{L}\\p{N}])', NA = '(?![\\p{L}\\p{N}])';
   const vo = pronOverrides(voice) || {};
   const keys = [...new Set([...Object.keys(PRON_COMMUNE), ...Object.keys(vo)])].sort((a, b) => b.length - a.length);

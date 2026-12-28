@@ -3585,7 +3585,15 @@
    ]
   },
   "q1k36i5a": {
-   "q": "Au XVIIIe siècle, grâce à quoi les grands ports français comme Bordeaux et Nantes s'enrichissent ?"
+   "q": "Au XVIIIe siècle, grâce à quoi les grands ports français comme Bordeaux et Nantes s'enrichissent ?",
+   "imgC": [
+    [
+     "images/commerce-triangulaire.svg",
+     "Le commerce triangulaire au XVIIIe siècle (carte Mnemeducation)"
+    ]
+   ],
+   "lieu": [],
+   "imgQ": []
   },
   "q1tpu069": {
    "imgQ": [],
@@ -3867,8 +3875,13 @@
     [
      "Flag of the Soviet Union.svg",
      "La drapeau de l'URSS"
+    ],
+    [
+     "images/urss-russie-anime.svg",
+     "De l'URSS à la Russie : l'éclatement de 1991 (carte animée Mnemeducation)"
     ]
-   ]
+   ],
+   "lieu": []
   },
   "q1hcv3cx": {
    "q": "Quels pays est-ce que la guerre froide oppose ?",
@@ -4088,6 +4101,16 @@
   },
   "qlskh5l": {
    "q": "Au XXe siècle, en URSS ou en Allemagne nazie, comment nommer un régime qui veut contrôler toute la société par l'existence d'un parti unique, de la propagande et de la terreur ?"
+  },
+  "qu92tit": {
+   "imgC": [
+    [
+     "images/ue-27.svg",
+     "L'Union européenne et ses vingt-sept États membres (carte Mnemeducation)"
+    ]
+   ],
+   "lieu": [],
+   "imgQ": []
   }
  },
  "ajouts": []

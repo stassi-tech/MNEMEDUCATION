@@ -135,7 +135,7 @@
 <iframe id="coulisse" title="Application ouverte en coulisse" aria-hidden="true"></iframe>
 <script>
 'use strict';
-const VERSION_ATELIER = 'v18';
+const VERSION_ATELIER = 'v19';
 /* v17 (25 déc. 2026, Stéphane : « aller directement dans l'application à une question, sans refaire tout le questionnaire,
    réservé à l'administrateur ») : ouvrir l'atelier fait de ce navigateur celui de l'administrateur ; les applications y montrent
    alors un petit bouton « Aller à la question n° … ». Chaque question de l'atelier a aussi son lien « Voir dans l'application ». */
@@ -340,7 +340,8 @@ function vignette([f, leg, id, couv], cle, zone) {
   const SI = (corr.modifs[cle] || {}).sansImages || [];
   const sans = cle && id ? (SI.includes(id) || (zone && SI.includes(`${zone}:${id}`))) : false;
   const bouton = cle && id ? `<button type="button" class="b-sansimg" data-id="${esc(id)}" data-zone="${zone || ''}">${sans ? '↺ Remettre' : '✕ Enlever'}</button>` : '';
-  return `<figure class="${sans ? 'enlevee' : ''}${jaq ? ' jaq' : ''}"><img src="${esc(src)}" alt="" loading="lazy" ${/^svg:/.test(f) ? `data-dessin="${esc(f.slice(4))}"` : 'onerror="this.style.display=\'none\'"'} /><span>${esc(net(nom)).slice(0, 90)}${sans ? '<br><b>enlevée</b>' : ''}</span>${bouton}</figure>`;
+  const copie = !jaq && !/^svg:/.test(f) ? `<button type="button" class="b-copiev" data-f="${esc(f)}" data-leg="${esc(leg || '')}" title="Copier cette image et sa légende">📋 Copier</button>` : '';
+  return `<figure class="${sans ? 'enlevee' : ''}${jaq ? ' jaq' : ''}"><img src="${esc(src)}" alt="" loading="lazy" ${/^svg:/.test(f) ? `data-dessin="${esc(f.slice(4))}"` : 'onerror="this.style.display=\'none\'"'} /><span>${esc(net(nom)).slice(0, 90)}${sans ? '<br><b>enlevée</b>' : ''}</span>${bouton}${copie}</figure>`;
 }
 function blocVues(L, libre, cle, sansImages) {
   if (!L.length) return `<div class="vues"><h3>Ce que l'élève voit aujourd'hui</h3><p style="font-size:.82rem;margin:0;color:#6f675d">Je n'ai pas vu cette question en faisant jouer l'application (elle est peut-être rare, ou réservée à un niveau). Rien d'autre n'est affiché que ce qui est ci-dessus.</p></div>`;
@@ -681,6 +682,7 @@ function blocZones(v) {
   const ligne = (d, z, i) => `<div class="rangee img-posee" style="align-items:center;gap:10px;margin-top:8px"><div class="apercu" style="padding:6px;margin:0;width:120px;flex:none"><img class="ap-zone" data-f="${esc(d[0])}" alt="" style="max-height:80px" /></div>
       <div style="flex:1;min-width:200px"><input class="texte e-legz" data-z="${z}" data-i="${i}" value="${esc(d[1] || '')}" placeholder="Sa légende (ce que montre l'image)" /></div>
       <button type="button" class="b-deplace" data-z="${z}" data-i="${i}" title="La faire passer dans l'autre zone">${z === 'q' ? '↓ Dans la correction' : '↑ Dans la question'}</button>
+      <button type="button" class="b-copiez" data-z="${z}" data-i="${i}" title="Copier cette image et sa légende, pour la coller dans une autre question">📋 Copier</button>
       <button type="button" class="danger b-retz" data-z="${z}" data-i="${i}">✕ Retirer</button></div>`;
   const ajout = (z) => `<div class="rangee" style="margin-top:8px"><input class="texte e-lienz" data-z="${z}" placeholder="Adresse d'une image de Commons" style="flex:1;min-width:220px" /><button type="button" class="b-lienz" data-z="${z}">➕ Ajouter</button>
       <button type="button" class="b-commonsz" data-z="${z}">🔍 Chercher sur Commons</button><button type="button" class="b-localz" data-z="${z}">📁 De mon ordinateur</button>${presseImage() ? `<button type="button" class="b-collez" data-z="${z}">📋 Coller l'image copiée</button>` : ''}</div>`;
@@ -710,6 +712,17 @@ function brancheZones() {
   document.querySelectorAll('.e-lienz').forEach((el) => el.addEventListener('keydown', (e) => { if (e.key === 'Enter') document.querySelector(`.b-lienz[data-z="${el.dataset.z}"]`).click(); }));
   document.querySelectorAll('.b-commonsz').forEach((b) => b.addEventListener('click', () => { CIBLE_ZONE = b.dataset.z; ouvreCommons(); }));
   document.querySelectorAll('.b-localz').forEach((b) => b.addEventListener('click', () => { CIBLE_ZONE = b.dataset.z; $('fichier-image').click(); }));
+  /* v19 (28 déc. 2026, Stéphane : « je n'ai plus le copier-coller des images ») : depuis les deux zones, le bouton « Copier »
+     avait disparu ; on le remet sur chaque image posée, et sur chaque photo que le programme montre. */
+  document.querySelectorAll('.b-copiez').forEach((b) => b.addEventListener('click', () => {
+    const L = listes(), d = L[b.dataset.z][+b.dataset.i]; if (!d) return;
+    PRESSE = { app: app, f: d[0], leg: d[1] || '' }; try { localStorage.setItem('atelier-presse-image', JSON.stringify(PRESSE)); } catch (e) {}
+    dessineEditeur(); etat('Image et légende copiées. Ouvre une autre question, puis clique sur « 📋 Coller l\'image copiée ».');
+  }));
+  document.querySelectorAll('.b-copiev').forEach((b) => b.addEventListener('click', () => {
+    PRESSE = { app: app, f: b.dataset.f, leg: b.dataset.leg || '' }; try { localStorage.setItem('atelier-presse-image', JSON.stringify(PRESSE)); } catch (e) {}
+    dessineEditeur(); etat('Image et légende copiées. Ouvre une autre question, puis clique sur « 📋 Coller l\'image copiée ».');
+  }));
   document.querySelectorAll('.b-collez').forEach((b) => b.addEventListener('click', () => {
     const p = presseImage(); if (!p) return;
     if (/^images\//.test(p.f) && p.app !== app) { etat('Cette image vient de ton ordinateur et elle est rangée dans une autre appli : ajoute-la de nouveau avec « De mon ordinateur ».', true); return; }
@@ -718,9 +731,14 @@ function brancheZones() {
   $('leg-cachee')?.addEventListener('change', (e) => change('legOu', e.target.checked ? 'c' : 'q'));
 }
 let CIBLE_ZONE = null;   /* v16 : la zone (q ou c) où va la prochaine image choisie */
+let essaisCarte = 0;
+function attendCarte() { if (essaisCarte > 30) return; essaisCarte += 1; setTimeout(() => { const fw = fenetreApp(); if (fw && typeof fw.figLieux === 'function') { essaisCarte = 0; dessineEditeur(); } else attendCarte(); }, 500); }
 function blocCarte(v) {
   const fw = fenetreApp();
-  if (!app || app.id !== 'histogeo' || !fw || typeof fw.figLieux !== 'function' || choisie.type !== 'q') return '';
+  if (!app || app.id !== 'histogeo' || choisie.type !== 'q') return '';
+  /* v19 (28 déc. 2026, Stéphane : « H521, on ne voit pas la carte dans l'atelier ») : l'application en coulisse n'avait pas
+     fini de se charger ; on attend qu'elle soit prête, puis on redessine, au lieu de ne rien montrer. */
+  if (!fw || typeof fw.figLieux !== 'function') { attendCarte(); return '<div class="carte-atelier" style="margin-top:14px;border-top:1px dashed #cdbfa9;padding-top:10px"><label class="champ" style="margin-top:0">Carte</label><div class="leg" style="opacity:.75">La carte se prépare…</div></div>'; }
   const lieu = v.lieu, mode = Array.isArray(lieu) ? (lieu.length ? 'choix' : 'aucune') : 'auto';
   const svg = carteDe(v, lieu);
   const noms = (fw.MNEMO_LIEUX ? fw.MNEMO_LIEUX() : []).filter((k) => /\|(lieu|ville|pays|region|zone|fleuve|mer|montagne|continent|ocean):/.test(k));

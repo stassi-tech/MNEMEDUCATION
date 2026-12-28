@@ -1,0 +1,262 @@
+/* ======================================================================================
+   MNEMEDUCATION — themes.js (v1, 28 déc. 2026) : LA PRÉSENTATION PAR THÈMES, ET LE SUPER QUIZ
+   Pour MNEMOSCIENCES et MNEMOHISTOGEO (chargé après app.js).
+
+   Demandes de Stéphane :
+   - 26 déc. 2026 : « réorganiser par thèmes » : chaque thème est un pavé qu'on ouvre, avec son exercice, ses diaporamas,
+     son bilan, et trois quiz de plus en plus longs (10, 20, 30 questions), cours et culture mélangés.
+   - 28 déc. 2026 : « en dessous des blocs thématiques, on va simplement mettre un super quiz ; on ne remet pas les bilans.
+     Le contenu du super quiz dépend de ce qui a été coché plus haut par le joueur. S'il n'y a rien de culturel, il n'y a
+     que des questions de cours. Si un ou deux boutons culturels ont été cochés, les questions dépendent de ces boutons.
+     Dans le bouton de chaque thème, une petite image, pour que ce soit plus vivant. Les thèmes, un super quiz. »
+
+   Un thème = un exercice du parcours (l'ordre est celui de THEMES_MOTS quand il existe, sinon celui des exercices),
+   avec les diaporamas qui le suivent dans le parcours.
+   Les six « boutons culturels » sont ceux de « Ton parcours » (affichage.js) : personnages, œuvres d'art, métiers,
+   technologie, loisirs, lire et voir. Ce qui est décoché est rangé dans localStorage, clé mnemo-affichage-prolongements.
+   ====================================================================================== */
+(function presentationParTheme() {
+  if (/[?&]atelier=1/.test(location.search)) return;
+  const APP = (location.pathname.match(/\/(histogeo|sciences)\//) || [])[1] || 'sciences';
+  const CLE_VUE = `mnemo${APP}-vue`;
+  const vue = () => { try { return localStorage.getItem(CLE_VUE) || localStorage.getItem('mnemosciences-vue') || 'theme'; } catch (e) { return 'theme'; } };
+  const SORTES = { personnage: 'personnages', oeuvre: 'œuvres d\'art', metier: 'métiers', technologie: 'technologie', loisir: 'loisirs', lecture: 'lire et voir' };
+  const NB_SUPER = 20;
+  const st = document.createElement('style');
+  st.textContent = `.th-bascule{grid-column:1/-1;display:flex;gap:6px;justify-content:center;align-items:center;font:600 .78rem system-ui,sans-serif;color:#6b5a3e;margin:-4px 0 2px}
+  .th-bascule button{font:inherit;border:1px solid #b9a27a;background:#fffdf9;color:#6b5a3e;border-radius:14px;padding:3px 12px;cursor:pointer}
+  .th-bascule button.on{background:#6b4a2b;color:#fff;border-color:#6b4a2b}
+  .th-pave{grid-column:1/-1;border:2px solid var(--cta-dark,#4a3220);border-radius:6px;background:#fffdf9;overflow:hidden}
+  .th-pave>summary{list-style:none;cursor:pointer;background:var(--cta,#6b4a2b);color:#fff;padding:10px 16px 10px 10px;display:flex;align-items:center;gap:14px;min-height:64px}
+  .th-pave>summary::-webkit-details-marker{display:none}
+  .th-pave>summary .th-img{width:56px;height:56px;flex:0 0 56px;border-radius:6px;object-fit:cover;background:#f3e7cf;border:2px solid rgba(255,255,255,.55)}
+  .th-pave>summary .th-img-vide{display:flex;align-items:center;justify-content:center;font-size:26px}
+  .th-pave>summary .th-num{font:700 .8rem system-ui,sans-serif;opacity:.85;white-space:nowrap}
+  .th-pave>summary .th-titre{font:700 1.12rem system-ui,sans-serif;flex:1}
+  .th-pave>summary .th-ouvre{font-size:1.1rem;transition:transform .2s}
+  .th-pave[open]>summary .th-ouvre{transform:rotate(90deg)}
+  .th-corps{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px}
+  .th-corps .home-etape{grid-column:1/-1;margin:4px 0 0}
+  .th-corps .home-mode-button{padding:14px}
+  .th-fin{grid-column:1/-1}
+  .th-super{grid-column:1/-1}
+  .th-super .home-mode-button{padding:18px;font-size:1.05rem}
+  @media (max-width:900px){.th-corps{grid-template-columns:1fr}}
+  @media (max-width:520px){.th-pave>summary .th-img{width:44px;height:44px;flex-basis:44px}.th-pave>summary .th-titre{font-size:1rem}}`;
+  document.head.appendChild(st);
+
+  const plat = (s) => String(s || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+  const estExercice = (e) => !e.savant && !e.prolongement && !e.bilan && !e.bilanTexte && !e.quizCours && !e.avenir && !e.themes && !e.oral;
+  const sortesCachees = () => { try { return JSON.parse(localStorage.getItem('mnemo-affichage-prolongements') || '[]'); } catch (e) { return []; } };
+  const sorteFilm = (f) => {
+    if (f.sorte) return f.sorte;
+    const sv = (SAVANTS || []).find((x) => x.id === f.savant) || {};
+    if (sv.sorte) return sv.sorte;
+    if (/^sav-li-/.test(f.savant || f.quiz || '') || f.prolongement) return 'lecture';
+    if (APP === 'sciences' && (f.savant === 'moulin' || f.jeu === 'moulin')) return 'technologie';
+    return sv.oeuvre ? 'oeuvre' : 'personnage';
+  };
+  /* la petite image du thème : le portrait du premier diaporama (en vignette de 120 pixels) */
+  const vignette = (src) => {
+    src = String(src || ''); if (!src) return '';
+    if (/Special:FilePath/.test(src)) return src.replace(/([?&]width=)\d+/, '$1120').replace(/(Special:FilePath\/[^?]+)$/, '$1?width=120');
+    let m = src.match(/^(https:\/\/upload\.wikimedia\.org\/wikipedia\/commons)\/([0-9a-f])\/([0-9a-f]{2})\/([^/?#]+)$/);
+    if (m) return `${m[1]}/thumb/${m[2]}/${m[3]}/${m[4]}/120px-${m[4]}${/\.svg$/i.test(m[4]) ? '.png' : ''}`;
+    m = src.match(/^(https:\/\/(?:upload|thumb)\.wikimedia\.org\/wikipedia\/commons\/thumb\/.+\/)\d+px-([^/]+)$/);
+    if (m) return `${m[1]}120px-${m[2]}`;
+    return src;
+  };
+
+  function themes(cls, partie) {
+    const cleCours = `${cls}-${partie}`, L = PARCOURS[partie]; if (!L) return [];
+    const regles = (typeof THEMES_MOTS !== 'undefined' && THEMES_MOTS[cleCours]) || null;
+    const ids = regles ? regles.map(([id]) => id) : L.filter((e) => e.classes.includes(cls) && estExercice(e)).map((e) => e.jeu);
+    const themeDe = (x) => { if (!regles) return null; const t = String(x.q || '').replace(/<[^>]+>/g, ' ') + ' ' + String(x.r || ''); const f = regles.find(([, re]) => re.test(t)); return f ? f[0] : null; };
+    const PLUS = (typeof QUIZ_THEMES_PLUS !== 'undefined' && QUIZ_THEMES_PLUS) || {};
+    return ids.map((id) => {
+      const k = L.findIndex((e) => e.jeu === id && e.classes.includes(cls)); if (k < 0) return null;
+      const th = L[k], titre = String(th.titre).replace(/\s*\((6e|5e|4e|3e|CE1|CE2|CM1|CM2)\)\s*$/, '');
+      const films = []; for (let j = k + 1; j < L.length && (L[j].savant || L[j].prolongement); j++) if (L[j].classes.includes(cls)) films.push(j);
+      const filmsInfo = films.map((j) => L[j]).map((f) => {
+        const sv = (SAVANTS || []).find((x) => x.id === f.savant) || {};
+        const mots = plat(`${sv.nom || ''} ${f.titre || ''}`).split(/[^a-zàâçéèêëîïôûùüœ]+/).filter((m) => m.length > 4 && !/^(œuvre|oeuvre|métier|diaporama|questions|loisir)$/.test(m));
+        return { sorte: sorteFilm(f), q: QUIZ[f.quiz || f.savant] || [], mots, portrait: sv.portrait && sv.portrait.src, li: /^sav-li-/.test(f.savant || f.quiz || '') || !!f.prolongement };
+      });
+      const vus = new Set();
+      const filmQ = filmsInfo.filter((f) => !f.li).flatMap((f) => f.q);
+      const q2 = [...(QUIZ[`cult-${cleCours}`] || []).filter((x) => themeDe(x) === id), ...filmQ, ...(QUIZ[cleCours] || []).filter((x) => themeDe(x) === id && estCulture(x))]
+        .filter((x) => { const t = plat(x.q || x[0]); if (!t || vus.has(t)) return false; vus.add(t); return true; });
+      const q1 = (QUIZ[cleCours] || []).filter((x) => themeDe(x) === id && !estCulture(x) && !vus.has(plat(x.q || x[0])));
+      if (q1.length) { QUIZ[`t1-${id}`] = q1; NOTION_QUIZ[`t1-${id}`] = titre; }
+      if (q2.length) { QUIZ[`cult-t2-${id}`] = q2; NOTION_QUIZ[`cult-t2-${id}`] = `Culture : ${titre}`; }
+      const g = GEN[th.gen || th.jeu], plus = PLUS[th.jeu] || {};
+      const banque = ((g && g.banque) || []).filter((x) => typeof x.r === 'number' || Array.isArray(x.f)).filter((x) => !q1.some((y) => y.q === x.q));
+      const pools = {
+        c1: [...q1, ...banque.filter((x) => !x.n)], c2: banque.filter((x) => x.n), c3: [...(plus.cours || [])],
+        u1: filmsInfo.filter((f) => !f.li).flatMap((f) => f.q.map((x) => ({ x, sorte: f.sorte }))),
+        u2: (QUIZ[`cult-${cleCours}`] || []).filter((x) => themeDe(x) === id), u3: [...(plus.culture || [])], filmsInfo,
+      };
+      const image = (filmsInfo.find((f) => f.portrait && !f.li) || filmsInfo.find((f) => f.portrait) || {}).portrait || '';
+      return { id, k, titre, films, pools, image };
+    }).filter(Boolean);
+  }
+  const bouton = (cl, attrs, nom, titre) => `<button type="button" class="home-mode-button${cl}" ${attrs}><span class="label"><strong>${nom}</strong><br>${titre}</span></button>`;
+  const esc = (s) => String(s || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+  let THEMES_PAR_PARTIE = {};
+  function dessineThemes() {
+    const cls = classeAccueil, C = CLASSES.find((c) => c.id === cls);
+    const bascule = () => `<div class="th-bascule">Présentation : <button type="button" data-vue="theme" class="${vue() === 'theme' ? 'on' : ''}">par thèmes</button><button type="button" data-vue="etapes" class="${vue() === 'etapes' ? 'on' : ''}">par étapes</button></div>`;
+    PARTIES.forEach((partie) => {
+      const zone = document.querySelector(`[data-liste="${partie}"]`); if (!zone) return;
+      if (vue() !== 'theme') { zone.insertAdjacentHTML('afterbegin', bascule()); return; }
+      const T = themes(cls, partie); if (!T.length) return;
+      THEMES_PAR_PARTIE[partie] = T;
+      const L = PARCOURS[partie];
+      const caseFilm = (j) => (L[j].savant ? diapoCaseAccueil(L[j], partie, j) : (typeof prolongCaseAccueil === 'function' ? prolongCaseAccueil(L[j], partie, j) : ''));
+      let html = bascule() + `<p class="home-etape" style="grid-column:1/-1"><strong>${T.length} thèmes</strong> : ouvre un thème pour faire son exercice, voir ses diaporamas, lire son bilan et jouer ses trois quiz. Puis, pour finir, le super quiz mélange toute la partie.</p>`;
+      html += T.map((t, i) => {
+        const img = t.image ? `<img class="th-img" src="${esc(vignette(t.image))}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;th-img th-img-vide&quot;>📘</span>'" />` : '<span class="th-img th-img-vide">📘</span>';
+        return `<details class="th-pave" data-th="${t.id}"><summary>${img}<span class="th-num">Thème ${i + 1}</span><span class="th-titre">${t.titre}</span><span class="th-ouvre">▸</span></summary><div class="th-corps">
+          <p class="home-etape"><strong>Apprendre</strong> : l'exercice, avec des questions de plus en plus difficiles${t.films.length ? ', puis les diaporamas du thème' : ''}.</p>
+          ${bouton('', `data-partie-ex="${partie}" data-k="${t.k}" data-nom="Exercice"`, 'Exercice', t.titre)}${t.films.map(caseFilm).join('')}
+          ${chapitres(t.id).length ? `<p class="home-etape"><strong>Retenir</strong> : le bilan du thème (cours et culture). Les phrases en rouge sont l'essentiel ; le reste les prolonge.</p>
+          <div class="th-fin">${bouton(' bilan bilan-lire', `data-th-bilan="${partie}|${t.id}"`, 'Bilan du thème', `${t.titre} : le cours et la culture`)}</div>` : ''}
+          <p class="home-etape"><strong>Vérifier</strong> : trois quiz de plus en plus longs et difficiles, sur le cours et sur la culture que tu as choisie en haut de la page.</p>
+          ${bouton(' bilan quiz', `data-th-niv="${partie}|${t.id}|1"`, 'Quiz niveau 1', '10 questions : l\'essentiel')}
+          ${bouton(' bilan quiz', `data-th-niv="${partie}|${t.id}|2"`, 'Quiz niveau 2', '20 questions : plus de détails')}
+          <div class="th-fin">${bouton(' bilan quiz', `data-th-niv="${partie}|${t.id}|3"`, 'Quiz niveau 3', '30 questions : tout le thème, avec des corrections plus longues')}</div>
+        </div></details>`;
+      }).join('');
+      const cache = sortesCachees(), choisies = Object.keys(SORTES).filter((s) => !cache.includes(s));
+      const sous = choisies.length ? `${NB_SUPER} questions au hasard, dans tous les thèmes : le cours, et la culture que tu as cochée (${choisies.map((s) => SORTES[s]).join(', ')})` : `${NB_SUPER} questions de cours au hasard, dans tous les thèmes (tu n'as coché aucune culture en haut de la page)`;
+      html += `<p class="home-etape" style="grid-column:1/-1"><strong>Pour finir</strong> : toute la partie, mélangée.</p><div class="th-super">${bouton(' bilan quiz', `data-th-super="${partie}"`, '⭐ Super quiz', sous)}</div>`;
+      zone.innerHTML = html;
+      completeImages(zone, T);
+      try { const o = sessionStorage.getItem(`mnemo-th-${partie}`); if (o) { const d = zone.querySelector(`[data-th="${o}"]`); if (d) d.open = true; } } catch (e) {}
+      zone.querySelectorAll('.th-pave').forEach((d) => d.addEventListener('toggle', () => { if (d.open) { zone.querySelectorAll('.th-pave').forEach((x) => { if (x !== d) x.open = false; }); try { sessionStorage.setItem(`mnemo-th-${partie}`, d.dataset.th); } catch (e) {} } }));
+      zone.querySelectorAll('[data-partie-ex]').forEach((b) => b.addEventListener('click', () => {
+        const e = L[Number(b.dataset.k)];
+        if (e.savant) { diapoOuvreQuestions(e, partie); return; }
+        if (e.bilanTexte) { ouvreBilanTexte(e, partie); return; }
+        openGame({ ...e, partie, titreComplet: `${C.nom} · ${PARTIES_NOM[partie]} · ${e.prolongement ? 'prolongement' : b.dataset.nom.toLowerCase()} : ${e.titre}` });
+      }));
+      zone.querySelectorAll('[data-savant-voir]').forEach((b) => b.addEventListener('click', () => diapoLance(diapoSavant(L[Number(b.dataset.k)].savant), { depuis: 'parcours' })));
+      zone.querySelectorAll('[data-th-bilan]').forEach((b) => b.addEventListener('click', () => {
+        const [, id] = b.dataset.thBilan.split('|'), t = T.find((x) => x.id === id), parties = chapitres(id);
+        if (!parties.length) return;
+        BILANS[`btt-${id}`] = { titre: t.titre, intro: '<span class="bt-socle">Les phrases écrites ainsi</span> sont l\'essentiel, celui du quiz niveau 1. Le reste les prolonge, pour les niveaux 2 et 3.', parties };
+        ouvreBilanTexte({ jeu: `btt-${id}`, bilanTexte: `btt-${id}`, classes: [], approfondi: true }, partie);
+        const pied = document.querySelector('#bilan-texte .bt-pied');
+        if (pied) { pied.innerHTML = '<button type="button" class="primary-button bt-quiz">J\'ai lu : Quiz niveau 1 →</button>'; pied.querySelector('.bt-quiz').addEventListener('click', () => { fermeBilanTexte(); lanceNiveau(partie, t, 1); }); }
+      }));
+      zone.querySelectorAll('[data-th-niv]').forEach((b) => b.addEventListener('click', () => { const [, id, n] = b.dataset.thNiv.split('|'); lanceNiveau(partie, T.find((x) => x.id === id), Number(n)); }));
+      zone.querySelectorAll('[data-th-super]').forEach((b) => b.addEventListener('click', () => lanceSuper(partie)));
+    });
+    document.querySelectorAll('.th-bascule [data-vue]').forEach((b) => b.addEventListener('click', () => { try { localStorage.setItem(CLE_VUE, b.dataset.vue); } catch (e) {} dessinePortail(); }));
+    function lanceNiveau(partie, t, n) {
+      const cle = `niv-${t.id}-${n}`;
+      NIVEAUX[cle] = { t, n }; QUIZ[cle] = QUIZ[cle] || [{ q: '·', r: '·', f: ['·'] }];
+      const nb = [10, 20, 30][n - 1];
+      const consigne = `<strong>Quiz niveau ${n}</strong>, sur le thème « ${t.titre} » : ${nb} questions${n === 1 ? ' sur l\'essentiel' : n === 2 ? ', avec plus de détails' : ' sur tout le thème, avec des corrections plus longues'}. Les questions de culture portent sur ce que tu as choisi en haut de la page. Si tu te trompes, tu as droit à un deuxième essai. Chaque bonne réponse du premier coup vaut 1 point.`;
+      openGame({ jeu: `${classeAccueil}-${cle}`, quiz: cle, n: nb, quizCours: true, partie, titre: `${t.titre} : quiz niveau ${n}`, titreComplet: `${C.nom} · ${PARTIES_NOM[partie]} · quiz niveau ${n} : ${t.titre}`, consigne });
+    }
+    function lanceSuper(partie) {
+      const T = THEMES_PAR_PARTIE[partie] || []; if (!T.length) return;
+      const cle = `super-${classeAccueil}-${partie}`;
+      NIVEAUX[cle] = { super: true, T, partie }; QUIZ[cle] = QUIZ[cle] || [{ q: '·', r: '·', f: ['·'] }];
+      const cache = sortesCachees(), choisies = Object.keys(SORTES).filter((s) => !cache.includes(s));
+      const consigne = `<strong>Super quiz</strong> : ${NB_SUPER} questions tirées au hasard dans tous les thèmes de la partie « ${PARTIES_NOM[partie]} ». ${choisies.length ? `Les questions de culture portent sur ce que tu as coché en haut de la page : ${choisies.map((s) => SORTES[s]).join(', ')}.` : 'Tu n\'as coché aucune culture en haut de la page : toutes les questions portent sur le cours.'} Si tu te trompes, tu as droit à un deuxième essai.`;
+      openGame({ jeu: `${classeAccueil}-${cle}`, quiz: cle, n: NB_SUPER, quizCours: true, partie, titre: `${PARTIES_NOM[partie]} : super quiz`, titreComplet: `${C.nom} · ${PARTIES_NOM[partie]} · super quiz`, consigne });
+    }
+  }
+  /* un thème sans diaporama : sa petite image vient d'une question de son exercice qui a une image (images-quiz.json) */
+  let IMQ = null;
+  const platQ = (t) => String(t == null ? '' : t).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const srcImage = (f) => (/^https?:/.test(f) ? f : /^images\//.test(f) ? f : `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(String(f).replace(/ /g, '_'))}?width=120`);
+  function completeImages(zone, T) {
+    const vides = [...zone.querySelectorAll('.th-pave')].filter((d) => d.querySelector('.th-img-vide'));
+    if (!vides.length) return;
+    (IMQ || (IMQ = fetch('images-quiz.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : [])).catch(() => []))).then((L) => {
+      const M = new Map(); (Array.isArray(L) ? L : []).forEach((x) => { if (x && x.q && x.d && x.d[0] && !/\.svg$/i.test(x.d[0][0]) && !M.has(x.q)) M.set(x.q, x.d[0][0]); });
+      vides.forEach((d) => {
+        const t = T.find((x) => x.id === d.dataset.th); if (!t) return;
+        const q = [...t.pools.c1, ...t.pools.c2, ...t.pools.c3].map((x) => M.get(platQ(x.q))).find(Boolean);
+        const sp = d.querySelector('.th-img-vide'); if (q && sp) sp.outerHTML = `<img class="th-img" src="${esc(srcImage(q))}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;th-img th-img-vide&quot;>📘</span>'" />`;
+      });
+    });
+  }
+  function chapitres(id) {
+    if (typeof CHAPITRES_APPROFONDIS === 'undefined') return [];
+    const ch = (sorte) => { const page = Object.keys(CHAPITRES_APPROFONDIS).find((k) => CHAPITRES_APPROFONDIS[k][sorte] && CHAPITRES_APPROFONDIS[k][sorte][id]); return page ? CHAPITRES_APPROFONDIS[page][sorte][id] : null; };
+    return [ch('cours'), ch('culture')].filter(Boolean);
+  }
+
+  /* LA FABRICATION DES QUIZ : niveaux d'un thème, et super quiz de la partie */
+  const NIVEAUX = {};
+  const qPrec = questionsQuiz;
+  const BANQUES = new Set(); Object.values(GEN || {}).forEach((g) => g && Array.isArray(g.banque) && g.banque.forEach((x) => BANQUES.add(x)));
+  const tire = (L, k) => shuffle(L.slice()).slice(0, Math.max(0, k));
+  /* une question de culture qui ne vient pas directement d'un diaporama : on la rattache au diaporama dont elle parle */
+  const sorteParMots = (x, filmsInfo) => { const tx = plat(`${x.q} ${x.r}`); const f = filmsInfo.find((fi) => fi.mots.some((m) => tx.includes(m))); return f ? f.sorte : null; };
+  function fabrique(C, U, titreNotion, longues) {
+    const fab = (L, culture) => {
+      const ban = L.filter((x) => BANQUES.has(x));
+      const aut = L.filter((x) => !ban.includes(x));
+      QUIZ.__niv = aut; const La = aut.length ? qPrec('__niv', aut.length) : []; delete QUIZ.__niv;
+      const Lb = ban.map((x) => { const b = depuisBanque(x, titreNotion(x)); return { ...b, enonce: `<span class="mm-cours">Question de cours</span>${b.enonce}`, court: String(x.q).replace(/<[^>]+>/g, '') }; });
+      const R = [...La, ...Lb];
+      if (culture) R.forEach((q) => { q.enonce = String(q.enonce).replace('>Question de cours<', '>Question de culture<'); });
+      return R;
+    };
+    const R = shuffle([...fab(C, false), ...fab(U, true)]);
+    if (longues) R.forEach((q) => { const lg = approfondiDe(q); if (lg) q.explication = lg; q.approfondie = true; });
+    return R;
+  }
+  questionsQuiz = function (cle, n) {
+    const spec = NIVEAUX[cle]; if (!spec) return qPrec(cle, n);
+    const cache = sortesCachees(), permise = (so) => !cache.includes(so || 'personnage');
+    if (spec.super) return superQuiz(spec, n, permise);
+    const { t, n: niv } = spec, P = t.pools;
+    const cours = [...P.c1, ...(niv >= 2 ? P.c2 : []), ...(niv >= 3 ? P.c3 : [])];
+    const vus = new Set(cours.map((x) => plat(x.q)));
+    const culture = [...P.u1.filter((o) => permise(o.sorte)).map((o) => o.x), ...(niv >= 2 ? P.u2.filter((x) => permise(sorteParMots(x, P.filmsInfo))) : []), ...(niv >= 3 ? P.u3.filter((x) => permise(sorteParMots(x, P.filmsInfo))) : [])]
+      .filter((x) => { const k = plat(x.q); if (!k || vus.has(k)) return false; vus.add(k); return true; });
+    let nu = Math.min(culture.length, Math.round(n / 3)), nc = Math.min(cours.length, n - nu);
+    nu = Math.min(culture.length, n - nc);
+    return fabrique(tire(cours, nc), tire(culture, nu), () => NOTION_QUIZ[`t1-${t.id}`] || t.titre, niv === 3);
+  };
+  /* toutes les questions de culture d'une partie, rangées par sorte (personnage, œuvre, métier, technologie, loisir, lecture) :
+     celles des diaporamas, celles des quiz de culture des thèmes, et la batterie écrite pour le super quiz (CULTURE_SUPER) */
+  function cultureParSorte(T, partie, cls, permise, vus = new Set()) {
+    const tousFilms = T.flatMap((t) => t.pools.filmsInfo);
+    const parSorte = {};
+    const range = (x, so) => { const k = plat(x.q); if (!k || vus.has(k) || !permise(so)) return; vus.add(k); (parSorte[so || 'personnage'] = parSorte[so || 'personnage'] || []).push(x); };
+    tousFilms.forEach((f) => f.q.forEach((x) => range(x, f.sorte)));
+    T.forEach((t) => [...t.pools.u2, ...t.pools.u3].forEach((x) => range(x, sorteParMots(x, tousFilms))));
+    (QUIZ[`cult-${cls}-${partie}`] || []).forEach((x) => range(x, sorteParMots(x, tousFilms)));
+    const B = (typeof CULTURE_SUPER !== 'undefined' && CULTURE_SUPER[`${cls}-${partie}`]) || {};
+    Object.keys(B).forEach((so) => (B[so] || []).forEach((x) => range(x, so)));
+    return parSorte;
+  }
+  /* le super quiz : du cours de tous les thèmes ; un tiers de culture, réparti entre les sortes cochées */
+  function superQuiz(spec, n, permise) {
+    const { T, partie } = spec, cls = classeAccueil;
+    const notion = new Map();
+    const cours = [], vus = new Set();
+    T.forEach((t) => [...t.pools.c1, ...t.pools.c2, ...t.pools.c3].forEach((x) => { const k = plat(x.q); if (!k || vus.has(k)) return; vus.add(k); cours.push(x); notion.set(x, NOTION_QUIZ[`t1-${t.id}`] || t.titre); }));
+    const parSorte = cultureParSorte(T, partie, cls, permise, vus);
+    const sortes = Object.keys(parSorte).filter((s) => parSorte[s].length);
+    let nu = sortes.length ? Math.round(n / 3) : 0;
+    const U = [];
+    const files = sortes.map((s) => shuffle(parSorte[s].slice()));
+    for (let i = 0; U.length < nu && files.some((f) => f.length); i = (i + 1) % files.length) { const f = files[i]; if (f.length) U.push(f.pop()); }
+    nu = U.length;
+    const nc = Math.min(cours.length, n - nu);
+    return fabrique(tire(cours, nc), U, (x) => notion.get(x) || PARTIES_NOM[partie], false);
+  }
+  window.MNEMO_THEMES = { themes, NIVEAUX, compte: (cls, partie) => { const P = cultureParSorte(themes(cls, partie), partie, cls, () => true); const o = {}; Object.keys(SORTES).forEach((so) => { o[so] = (P[so] || []).length; }); return o; }, version: 'v1' };
+  const avant = dessinePortail;
+  dessinePortail = function () { avant.apply(this, arguments); try { dessineThemes(); } catch (e) { console.warn(e); } };
+  try { dessinePortail(); } catch (e) {}
+})();

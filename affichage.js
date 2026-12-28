@@ -1,5 +1,5 @@
 /* ============================================================
-   MNEMEDUCATION — affichage.js (v10, 17 déc. 2026 ; v10 : sur le portail, pas de case seule au bout d'une rangée dans les groupes Bilan / Quiz ; v9 : plus d'inversion du sujet dans les questions (« est-ce que ») ; v8 : bouton « Suivant » en fin de partie pour continuer le parcours ; après un sans-faute, plus de « réponses qui t'ont échappé » ; v7 : v7 : le lien vers Mnemart va à mnemart.fr/peinturesculpture/, nouvelle adresse de l'application de peinture ; v6 : arrivée directe depuis le moteur de recherche du portail (?aller=…) ; v5 : les encarts bleus « Lire et voir » (fiche + petits diaporamas) ; v4 : étiquettes « Personnage », « Métier », « Loisir » et lien vers le diaporama de l'artiste dans Mnemart ; v2 : la technologie, en violet ; v3 : « Ton parcours » et quiz de culture selon le parcours choisi)
+   MNEMEDUCATION — affichage.js (v13, 28 déc. 2026 ; v13 : on garde l'inversion avec est-il, est-elle, a-t-il, a-t-elle, a-t-on ; v10 : v10 : sur le portail, pas de case seule au bout d'une rangée dans les groupes Bilan / Quiz ; v9 : plus d'inversion du sujet dans les questions (« est-ce que ») ; v8 : bouton « Suivant » en fin de partie pour continuer le parcours ; après un sans-faute, plus de « réponses qui t'ont échappé » ; v7 : v7 : le lien vers Mnemart va à mnemart.fr/peinturesculpture/, nouvelle adresse de l'application de peinture ; v6 : arrivée directe depuis le moteur de recherche du portail (?aller=…) ; v5 : les encarts bleus « Lire et voir » (fiche + petits diaporamas) ; v4 : étiquettes « Personnage », « Métier », « Loisir » et lien vers le diaporama de l'artiste dans Mnemart ; v2 : la technologie, en violet ; v3 : « Ton parcours » et quiz de culture selon le parcours choisi)
    Commun à toutes les applications. Deux choses, demandées par Stéphane :
    1. UN CODE COULEUR POUR LES PROLONGEMENTS, dans la liste des exercices :
         noir   = un personnage (savant, écrivain, personnage historique)
@@ -431,7 +431,7 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
     try { window.showResults = g; (0, eval)('showResults = window.showResults'); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', brancheSuivant); else brancheSuivant();
-  window.MNEMO_AFFICHAGE = { version: 'v12', sorteDe };
+  window.MNEMO_AFFICHAGE = { version: 'v13', sorteDe };
 })();
 
 /* ============================================================
@@ -475,7 +475,15 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
   /* sansInversion : remplace, dans les questions, l'inversion du pronom sujet (« Pourquoi les villes attirent-elles … ? »)
      par la tournure « est-ce que » (« Pourquoi est-ce que les villes attirent … ? »), mieux lue par la voix de synthèse.
      Ne touche jamais ce qui est entre guillemets « … » (phrases citées ou à étudier). */
+  /* 28 déc. 2026 (Stéphane) : « est-ce que » est parfois lourd. Avec être et avoir, l'inversion se lit bien :
+     « Est-il… ? », « A-t-elle… ? », « Pourquoi a-t-on… ? ». On la garde, et on la rétablit là où une question
+     avait été écrite « est-ce qu'il est / est-ce qu'elle a / est-ce qu'on a ». */
+  const GARDE = (verbe0, pron, verbe = String(verbe0).replace(/^.*['’]/, '')) => (/^est$/i.test(verbe) && /^(il|elle)$/.test(pron)) || (/^a$/i.test(verbe) && /^(il|elle|on)$/.test(pron));
+  const avecInversion = (t) => String(t)
+    .replace(/(Q|q)u'est-ce qu'(il|elle|on) (est|a)(?![\p{L}'’-])/gu, (m, Q, p, v) => (v === 'est' && p === 'on' ? m : `${Q}u'${v === 'a' ? 'a-t-' : 'est-'}${p}`))
+    .replace(/(E|e)st-ce qu'(il|elle|on) (est|a)(?![\p{L}'’-])/gu, (m, E, p, v) => (v === 'est' && p === 'on' ? m : `${v === 'a' ? (E === 'E' ? 'A' : 'a') + '-t-' : (E === 'E' ? 'E' : 'e') + 'st-'}${p}`));
   function sansInversion(texte) {
+    if (typeof texte === 'string' && /st-ce qu'(il|elle|on) (est|a)/.test(texte)) texte = avecInversion(texte);
     if (typeof texte !== 'string' || texte.indexOf('?') < 0 || !/-(?:t-)?(?:il|elle|ils|elles|on|je|tu|nous|vous)(?![A-Za-zÀ-ÿ-])/.test(texte)) return texte;
     const L = 'A-Za-zÀ-ÖØ-öø-ÿœŒ';
     const re = new RegExp(`(^|[.!?…:;]\\s+|>\\s*)([^.!?…:;<>]*?)([${L}'’]+)-(?:t-)?(il|elle|ils|elles|on|je|tu|nous|vous)(?![${L}-])([^?]*?)(?=\\?)`, 'g');
@@ -495,6 +503,7 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
     const DEB = 'Le|La|Les|Un|Une|Ce|Cet|Cette|Ces|Son|Sa|Ses|Leur|Leurs|Mon|Ma|Mes|Ton|Ta|Tes|Notre|Nos|Votre|Vos|Tout|Tous|Toute|Toutes|Chaque';
     const pre = new RegExp(`(^|[.!?…]\\s+)((?:(?:${DEB})\\s|L').*?<[^?]*?)\\s([${L}]+)-(?:t-)?(il|elle|ils|elles)(?![${L}-])(?=[^?]*\\?)`, 'g');
     texte = texte.replace(pre, (tout, bord, sujet, verbe, pron, pos) => {
+      if (GARDE(verbe, pron)) return tout;
       if (dansGuillemets(pos) || /[.!?…«»]/.test(sujet.replace(/<[^>]*>/g, ''))) return tout;
       return `${bord}Est-ce ${/^[aeiouyàâäéèêëîïôöûüœ]/i.test(sujet) ? "qu'" : 'que '}${sujet.charAt(0).toLowerCase()}${sujet.slice(1)} ${verbe}`;
     });
@@ -503,6 +512,7 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
       /* une phrase qui commencerait au milieu, juste après une balise (« La fraction <b>6</b> est-elle… ») : on ne la touche pas */
       if (/>/.test(bord) && /^[a-zà-ÿ]/.test((tete + verbe).trim()) && !/<br\s*\/?>\s*$|<\/?(p|li|div|h\d)[^>]*>\s*$/i.test(texte.slice(0, pos + bord.length))) return tout;
       if (/^(rendez|vis)$/i.test(verbe) || /\d/.test(verbe)) return tout;
+      if (GARDE(verbe, pron)) return tout;   /* 28 déc. 2026 : est-il, est-elle, a-t-il, a-t-elle, a-t-on restent tels quels */
       const T = tok(tete + ' ' + verbe).filter(Boolean);
       let v = T.pop();
       const clit = [];

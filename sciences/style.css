@@ -884,7 +884,7 @@ body[data-ambiance] .home-mode-button .desc { color:inherit; opacity:.85; }
    ============================================================ */
 .mm-ardoise { display:flex; flex-direction:column; align-items:center; gap:16px; width:100%; font-family:"Comic Sans MS","Chalkboard SE",cursive; }
 .mm-enonce { display:block; font-size:clamp(1.3rem,2.6vw,2.2rem); line-height:1.45; }
-.mm-enonce strong { color:#ffe066; font-weight:700; }
+.mm-enonce strong { color:inherit; font-weight:700; }   /* 28 déc. 2026 (Stéphane) : pas de mots en jaune dans la question en bleu */
 .mm-pb { display:block; font-size:clamp(1.15rem,2.1vw,1.75rem); text-align:left; line-height:1.55; }
 .mm-lettres { display:inline-block; margin-top:8px; color:#ffe066; font-style:italic; }
 .mm-trou { display:inline-block; min-width:1.6em; border-bottom:3px dashed #ff9ec7; color:#ff9ec7; text-align:center; }
@@ -1241,3 +1241,6 @@ body.lefty .quiz-grid > * { direction:ltr; }
   .sentence-card { min-height:0; padding-top:22px; }
   .artwork-card.sentence-card { min-height:0; }
 }
+
+/* 28 déc. 2026 (Stéphane) : les réponses commencent par une majuscule */
+.nature-button::first-letter { text-transform:uppercase; }
