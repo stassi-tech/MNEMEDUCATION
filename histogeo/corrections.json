@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v18",
- "maj": "2026-12-28T20:15:53.744Z",
+ "maj": "2026-12-28T20:21:47.528Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -2477,7 +2477,8 @@
    ],
    "p": "Napoléon devient empereur en <strong>1804</strong>.",
    "x": "Le 2 décembre, à Notre-Dame de Paris, Bonaparte se couronne lui-même empereur des Français. Il garde certaines conquêtes de la Révolution, mais gouverne seul.",
-   "e": "<span class=\"mnemo-phrase\">Napoléon devient empereur en <strong>1804</strong>.</span> Le 2 décembre, à Notre-Dame de Paris, Bonaparte se couronne lui-même empereur des Français. Il garde certaines conquêtes de la Révolution, mais gouverne seul."
+   "e": "<span class=\"mnemo-phrase\">Napoléon devient empereur en <strong>1804</strong>.</span> Le 2 décembre, à Notre-Dame de Paris, Bonaparte se couronne lui-même empereur des Français. Il garde certaines conquêtes de la Révolution, mais gouverne seul.",
+   "q": "Quand Napoléon devient-il empereur ?"
   },
   "qvzp99j": {
    "q": "Pendant la Seconde Guerre mondiale, quel était le symbole de la France libre du général de Gaulle ?"
