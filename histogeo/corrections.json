@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v18",
- "maj": "2026-12-28T20:29:00.198Z",
+ "maj": "2026-12-28T20:33:28.311Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -846,7 +846,8 @@
     "Panthéon - Jeanne d'Arc sur le bûcher (hlw16 0301).jpg",
     "Eugène Lenepveu, Jeanne d'Arc sur le bûcher, 1886"
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "q": "En quelle année Jeanne d'Arc meurt-elle brûlée à Rouen ?"
   },
   "qe3pw4d": {
    "doc": [
@@ -4066,6 +4067,24 @@
   },
   "qp7g7zs": {
    "q": "Avec quel événement l'Époque contemporaine commence-t-elle, en <strong>1789</strong> ?"
+  },
+  "q18e6qm1": {
+   "q": "Au Moyen Âge, dans le royaume de France, que crée le roi pour payer ses soldats ?"
+  },
+  "qjefiyd": {
+   "q": "Au Moyen Âge, dans le royaume de France, selon la tradition, où Saint Louis rendait-il la justice ?"
+  },
+  "q18zqxie": {
+   "q": "Combien d'habitants la Terre compte-t-elle aujourd'hui ?"
+  },
+  "qd19dec": {
+   "q": "Cette image prise de nuit par un satellite montre les lumières des villes. Où les humains sont-ils nombreux ?"
+  },
+  "q1cfutqa": {
+   "q": "En France, où la population est-elle la plus nombreuse ?"
+  },
+  "qaad1g4": {
+   "q": "Où le pêcheur travaille-t-il ?"
   }
  },
  "ajouts": []
