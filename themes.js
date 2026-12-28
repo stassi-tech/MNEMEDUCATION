@@ -128,6 +128,18 @@
           <div class="th-fin">${bouton(' bilan quiz', `data-th-niv="${partie}|${t.id}|3"`, 'Quiz niveau 3', '30 questions : tout le thème, avec des corrections plus longues')}</div>
         </div></details>`;
       }).join('');
+      /* les exercices qui ne sont pas des thèmes (la frise, les cartes muettes, la carte du monde antique), avec les
+         diaporamas qui les suivent : un dernier pavé « Repères », pour qu'aucun ne disparaisse de l'accueil */
+      const ids = new Set(T.map((t) => t.id)), filmsVus = new Set(T.flatMap((t) => t.films));
+      const reperes = L.map((e, k) => ({ e, k })).filter(({ e }) => e.classes.includes(cls) && estExercice(e) && !ids.has(e.jeu));
+      const filmsSeuls = L.map((e, k) => ({ e, k })).filter(({ e, k }) => e.classes.includes(cls) && (e.savant || e.prolongement) && !filmsVus.has(k));
+      if (reperes.length || filmsSeuls.length) {
+        html += `<details class="th-pave" data-th="reperes"><summary><span class="th-img th-img-vide">🧭</span><span class="th-num">Repères</span><span class="th-titre">${reperes.length ? reperes.map(({ e }) => String(e.titre).replace(/\s*\((6e|5e|4e|3e|CE1|CE2|CM1|CM2)\)\s*$/, '')).join(' ; ') : 'Pour aller plus loin'}</span><span class="th-ouvre">▸</span></summary><div class="th-corps">
+          <p class="home-etape"><strong>S'entraîner</strong> : les repères à connaître, utiles dans tous les thèmes.</p>
+          ${reperes.map(({ e, k }) => bouton('', `data-partie-ex="${partie}" data-k="${k}" data-nom="Exercice"`, 'Exercice', String(e.titre).replace(/\s*\((6e|5e|4e|3e|CE1|CE2|CM1|CM2)\)\s*$/, ''))).join('')}
+          ${filmsSeuls.map(({ k }) => caseFilm(k)).join('')}
+        </div></details>`;
+      }
       const cache = sortesCachees(), choisies = Object.keys(SORTES).filter((s) => !cache.includes(s));
       const sous = choisies.length ? `${NB_SUPER} questions au hasard, dans tous les thèmes : le cours, et la culture que tu as cochée (${choisies.map((s) => SORTES[s]).join(', ')})` : `${NB_SUPER} questions de cours au hasard, dans tous les thèmes (tu n'as coché aucune culture en haut de la page)`;
       html += `<p class="home-etape" style="grid-column:1/-1"><strong>Pour finir</strong> : toute la partie, mélangée.</p><div class="th-super">${bouton(' bilan quiz', `data-th-super="${partie}"`, '⭐ Super quiz', sous)}</div>`;
