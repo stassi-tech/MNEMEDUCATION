@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v132';
+const APP_VERSION = 'v133';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -15083,3 +15083,288 @@ document.addEventListener('click', (ev) => { const b = ev.target.closest && ev.t
   };
   if (document.body) demarre(); else document.addEventListener('DOMContentLoaded', demarre);
 })();
+
+/* ============================================================
+   LA BATTERIE DE CULTURE DU SUPER QUIZ (29 déc. 2026, demande de Stéphane : « il faut avoir une batterie de questions
+   possibles pour les six boutons culturels »). Pour chaque partie, des questions de culture rangées par sorte
+   (personnage, oeuvre, metier, technologie, loisir, lecture), là où les diaporamas n'en donnaient pas assez
+   (au moins six par sorte). Le super quiz (../themes.js) ne prend que les sortes cochées dans « Ton parcours ».
+   Elles se corrigent dans l'atelier des questions, comme les autres.
+   ============================================================ */
+const CULTURE_SUPER = {
+  "ce-histoire": {
+    "oeuvre": [
+      {"q": "Quelle grotte, en Ardèche, est ornée de lions et de chevaux peints il y a plus de trente mille ans ?", "r": "La grotte Chauvet", "f": ["La grotte de Lascaux", "Le mont Saint-Michel"], "e": "C'est <strong>la grotte Chauvet</strong>, découverte en 1994. Ses peintures sont parmi les plus anciennes du monde."},
+      {"q": "Quelle longue broderie raconte la conquête de l'Angleterre par Guillaume le Conquérant ?", "r": "La tapisserie de Bayeux", "f": ["La Joconde", "La Dame à la licorne"], "e": "C'est <strong>la tapisserie de Bayeux</strong>, longue de près de soixante-dix mètres. Elle raconte la bataille d'Hastings, en 1066."},
+    ],
+    "metier": [
+      {"q": "Au Moyen Âge, qui construisait les cathédrales en taillant la pierre ?", "r": "Les tailleurs de pierre", "f": ["Les chevaliers", "Les moines copistes"], "e": "Ce sont <strong>les tailleurs de pierre</strong>, avec les maçons et les charpentiers. Le chantier d'une cathédrale durait souvent plus de cent ans."},
+      {"q": "Au Moyen Âge, quel métier consistait à recopier les livres à la main ?", "r": "Moine copiste", "f": ["Imprimeur", "Journaliste"], "e": "C'était le travail du <strong>moine copiste</strong>. Il écrivait à la plume sur du parchemin, dans un monastère."},
+      {"q": "Au Moyen Âge, qui fabriquait les armes et les fers des chevaux ?", "r": "Le forgeron", "f": ["Le meunier", "Le cordonnier"], "e": "C'était <strong>le forgeron</strong>. Il chauffait le fer dans sa forge, puis le frappait sur l'enclume."},
+    ],
+    "technologie": [
+      {"q": "Quelle construction des Romains amenait l'eau des montagnes jusqu'aux villes ?", "r": "L'aqueduc", "f": ["Le moulin à vent", "L'imprimerie"], "e": "C'est <strong>l'aqueduc</strong>, comme le pont du Gard, près de Nîmes. L'eau y coulait doucement, grâce à une très légère pente."},
+      {"q": "Comment est-ce que les hommes de la Préhistoire allumaient un feu ?", "r": "En frappant des pierres ou en frottant du bois", "f": ["Avec des allumettes", "Avec un briquet en plastique"], "e": "Ils allumaient le feu <strong>en frappant des pierres ou en frottant du bois</strong>. Les étincelles ou la chaleur enflammaient de l'herbe sèche."},
+      {"q": "Au Néolithique, quel outil en pierre polie servait à abattre les arbres ?", "r": "La hache", "f": ["La scie électrique", "La tronçonneuse"], "e": "C'était <strong>la hache</strong> en pierre polie, fixée à un manche en bois. Elle permettait de défricher la forêt pour cultiver."},
+      {"q": "Au Moyen Âge, quelle machine utilisait la force d'une rivière pour moudre le grain ?", "r": "Le moulin à eau", "f": ["La machine à vapeur", "L'éolienne"], "e": "C'était <strong>le moulin à eau</strong>. Le courant faisait tourner une roue, qui entraînait la meule."},
+      {"q": "Quelle invention, venue d'Allemagne, permet d'imprimer des livres beaucoup plus vite ?", "r": "L'imprimerie", "f": ["La photographie", "Le téléphone"], "e": "C'est <strong>l'imprimerie</strong>, mise au point par Gutenberg, à Mayence. Avant elle, les livres étaient recopiés à la main."},
+      {"q": "Quelle machine de guerre lançait de grosses pierres contre les murailles des châteaux forts ?", "r": "Le trébuchet", "f": ["La montgolfière", "Le char d'assaut"], "e": "C'était <strong>le trébuchet</strong>, une immense catapulte en bois. Son lourd contrepoids projetait des pierres par-dessus les remparts."},
+    ],
+    "loisir": [
+      {"q": "Dans les arènes romaines, quels combattants s'affrontaient devant le public ?", "r": "Les gladiateurs", "f": ["Les chevaliers", "Les mousquetaires"], "e": "C'étaient <strong>les gladiateurs</strong>, souvent des esclaves ou des prisonniers. On peut encore voir les arènes de Nîmes et d'Arles."},
+      {"q": "Où est-ce que les Romains allaient se laver, nager et discuter ?", "r": "Aux thermes", "f": ["Au cinéma", "Au château fort"], "e": "Ils allaient <strong>aux thermes</strong>, des bains publics. Il y avait des salles d'eau froide, tiède et chaude."},
+      {"q": "Au Moyen Âge, quel spectacle opposait deux chevaliers à cheval, armés d'une lance ?", "r": "Le tournoi", "f": ["Le match de football", "La course de chars"], "e": "C'était <strong>le tournoi</strong>, avec ses joutes. Chaque chevalier essayait de faire tomber l'autre de son cheval."},
+      {"q": "Quel jeu de balle, ancêtre du tennis, était pratiqué par les rois de France ?", "r": "Le jeu de paume", "f": ["Le rugby", "Le basket"], "e": "C'était <strong>le jeu de paume</strong>. Au début, on frappait la balle avec la paume de la main, puis avec une raquette."},
+      {"q": "Au Moyen Âge, qui allait de château en château pour chanter et raconter des histoires ?", "r": "Les troubadours", "f": ["Les gladiateurs", "Les pharaons"], "e": "C'étaient <strong>les troubadours</strong> et les jongleurs. Ils chantaient l'amour et les exploits des chevaliers."},
+      {"q": "Dans quel grand monument est-ce que les Romains regardaient les courses de chars ?", "r": "Le cirque", "f": ["Le temple", "Le forum"], "e": "Ils les regardaient au <strong>cirque</strong>, autour d'une très longue piste. Le plus grand, à Rome, accueillait plus de cent mille spectateurs."},
+    ],
+  },
+  "ce-geo": {
+    "metier": [
+      {"q": "Quel métier consiste à dessiner les plans des maisons et des immeubles ?", "r": "Architecte", "f": ["Pompier", "Facteur"], "e": "C'est le métier d'<strong>architecte</strong>. Il imagine le bâtiment, puis il suit le chantier."},
+      {"q": "Quel métier consiste à cultiver la terre et à élever des animaux ?", "r": "Agriculteur", "f": ["Informaticien", "Avocat"], "e": "C'est le métier d'<strong>agriculteur</strong>. Ils sont beaucoup moins nombreux qu'autrefois, car les machines font une grande partie du travail."},
+    ],
+    "technologie": [
+      {"q": "Quel appareil permet de monter dans les grands immeubles sans prendre l'escalier ?", "r": "L'ascenseur", "f": ["Le téléphérique", "La grue"], "e": "C'est <strong>l'ascenseur</strong>. Sans lui, on n'aurait pas pu construire les très hauts immeubles des villes."},
+      {"q": "Quel moyen de transport roule sous la terre, dans les grandes villes ?", "r": "Le métro", "f": ["Le tramway", "Le bateau"], "e": "C'est <strong>le métro</strong>. À Paris, la première ligne a ouvert en 1900, pour l'Exposition universelle."},
+      {"q": "Avec quel appareil est-ce qu'on trouve son chemin grâce aux satellites ?", "r": "Le GPS", "f": ["La boussole", "Le thermomètre"], "e": "C'est <strong>le GPS</strong>. Il reçoit les signaux de satellites qui tournent autour de la Terre."},
+      {"q": "Quelle machine aide l'agriculteur à labourer et à tirer sa remorque ?", "r": "Le tracteur", "f": ["Le camion de pompiers", "La pelleteuse"], "e": "C'est <strong>le tracteur</strong>. Il a remplacé les chevaux et les bœufs dans les champs."},
+      {"q": "Quel appareil, posé sur les toits, produit de l'électricité grâce à la lumière du soleil ?", "r": "Le panneau solaire", "f": ["La cheminée", "L'antenne de télévision"], "e": "C'est <strong>le panneau solaire</strong>. Il transforme la lumière du soleil en électricité, sans fumée."},
+      {"q": "Sur les chantiers, quelle machine soulève les charges très lourdes pour construire les immeubles ?", "r": "La grue", "f": ["Le vélo", "La tondeuse"], "e": "C'est <strong>la grue</strong>, avec son long bras de métal. Le grutier la dirige depuis une cabine, tout en haut."},
+    ],
+    "loisir": [
+      {"q": "Où est-ce que beaucoup de Français partent en vacances l'été ?", "r": "Au bord de la mer", "f": ["Sur la Lune", "Au pôle Sud"], "e": "Beaucoup partent <strong>au bord de la mer</strong>, sur les plages de l'Atlantique et de la Méditerranée. D'autres préfèrent la montagne ou la campagne."},
+      {"q": "En hiver, quel sport pratique-t-on dans les stations des Alpes et des Pyrénées ?", "r": "Le ski", "f": ["Le surf", "La voile"], "e": "On y pratique <strong>le ski</strong>. Les stations de ski font vivre de nombreux villages de montagne."},
+      {"q": "Quelle célèbre course cycliste fait le tour de la France chaque été ?", "r": "Le Tour de France", "f": ["Le Paris-Dakar", "Les 24 Heures du Mans"], "e": "C'est <strong>le Tour de France</strong>, créé en 1903. Le premier du classement porte le maillot jaune."},
+      {"q": "Quel parc, dans les Alpes, protège les bouquetins et les chamois ?", "r": "Le parc national de la Vanoise", "f": ["Le jardin du Luxembourg", "Le parc des Princes"], "e": "C'est <strong>le parc national de la Vanoise</strong>, le premier parc national de France, créé en 1963. On y fait de belles randonnées."},
+      {"q": "Dans quelle ville se trouve la tour Eiffel, très visitée par les touristes ?", "r": "À Paris", "f": ["À Lyon", "À Marseille"], "e": "Elle se trouve <strong>à Paris</strong>, et a été construite pour l'Exposition universelle de 1889. Des millions de touristes la visitent chaque année."},
+      {"q": "Où est-ce qu'on peut se promener, jouer et pique-niquer au cœur des villes ?", "r": "Dans les parcs et les jardins publics", "f": ["Sur l'autoroute", "Dans les usines"], "e": "On le fait <strong>dans les parcs et les jardins publics</strong>. Ils apportent de la verdure et de la fraîcheur en ville."},
+    ],
+    "lecture": [
+      {"q": "Dans le livre « Le Tour de la France par deux enfants », que font André et Julien ?", "r": "Ils voyagent à travers la France", "f": ["Ils vont sur la Lune", "Ils traversent l'océan à la nage"], "e": "Les deux frères <strong>voyagent à travers la France</strong>, de région en région. Ce livre a servi très longtemps à apprendre la géographie aux écoliers."},
+      {"q": "Dans « Le Petit Prince », d'Antoine de Saint-Exupéry, d'où vient le petit prince ?", "r": "D'une toute petite planète", "f": ["D'une grande ville", "D'une île déserte"], "e": "Il vient <strong>d'une toute petite planète</strong>, l'astéroïde B 612. Il y vit avec une rose."},
+      {"q": "Dans le film d'animation « Kirikou et la sorcière », où se passe l'histoire ?", "r": "Dans un village d'Afrique", "f": ["Dans une ville du Canada", "Sur une île du Pacifique"], "e": "L'histoire se passe <strong>dans un village d'Afrique</strong>, menacé par la sorcière Karaba. Le film est de Michel Ocelot."},
+      {"q": "Dans « Heidi », où vit la petite fille avec son grand-père ?", "r": "Dans les montagnes de Suisse", "f": ["Dans un port de Bretagne", "Dans le désert"], "e": "Heidi vit <strong>dans les montagnes de Suisse</strong>, dans un chalet des Alpes. Le livre a été écrit par Johanna Spyri."},
+      {"q": "Dans « Le Tour du monde en quatre-vingts jours », de Jules Verne, quel pari fait Phileas Fogg ?", "r": "Il parie qu'il fera le tour de la Terre en quatre-vingts jours", "f": ["Il parie qu'il ira sur la Lune", "Il parie qu'il traversera l'Afrique à pied"], "e": "Phileas Fogg <strong>parie qu'il fera le tour de la Terre en quatre-vingts jours</strong>. Il voyage en train, en bateau et même à dos d'éléphant."},
+      {"q": "Dans « Robinson Crusoé », où vit Robinson après son naufrage ?", "r": "Sur une île déserte", "f": ["Dans une grande ville", "Au sommet d'une montagne"], "e": "Robinson vit <strong>sur une île déserte</strong>, pendant de longues années. Il doit construire sa maison et trouver sa nourriture."},
+    ],
+  },
+  "ce-emc": {
+    "metier": [
+      {"q": "Quel métier consiste à protéger les habitants et à faire respecter la loi ?", "r": "Policier", "f": ["Boulanger", "Jardinier"], "e": "C'est le métier de <strong>policier</strong>, ou de gendarme. Ils veillent à la sécurité de tous."},
+      {"q": "Quel métier consiste à porter secours lors des incendies et des accidents ?", "r": "Pompier", "f": ["Coiffeur", "Musicien"], "e": "C'est le métier de <strong>pompier</strong>. En France, beaucoup de pompiers sont des volontaires, qui ont un autre métier à côté."},
+      {"q": "À la mairie, qui célèbre les mariages ?", "r": "Le maire ou l'un de ses adjoints", "f": ["Le directeur de l'école", "Le boulanger"], "e": "C'est <strong>le maire ou l'un de ses adjoints</strong>. Le maire est élu par le conseil municipal."},
+    ],
+    "technologie": [
+      {"q": "Dans le bureau de vote, dans quoi glisse-t-on son enveloppe ?", "r": "Dans une urne transparente", "f": ["Dans une boîte aux lettres", "Dans un ordinateur"], "e": "On la glisse <strong>dans une urne transparente</strong>. Ainsi, tout le monde peut voir qu'elle était vide au départ."},
+      {"q": "Sur Internet, que faut-il garder secret pour protéger ses comptes ?", "r": "Son mot de passe", "f": ["Son prénom", "La couleur de son vélo"], "e": "Il faut garder secret <strong>son mot de passe</strong>. On ne le donne à personne, même à un ami."},
+      {"q": "Que faut-il faire avant de publier la photo d'un camarade sur Internet ?", "r": "Lui demander son accord", "f": ["Rien du tout", "La colorier"], "e": "Il faut toujours <strong>lui demander son accord</strong>. Chacun a droit au respect de son image."},
+      {"q": "Quel numéro est-ce qu'on appelle pour joindre les pompiers ?", "r": "Le 18", "f": ["Le 12", "Le 36"], "e": "On appelle <strong>le 18</strong>. Le 112 fonctionne aussi, partout en Europe."},
+      {"q": "Quel signal lumineux règle la circulation des voitures et des piétons aux carrefours ?", "r": "Le feu tricolore", "f": ["Le phare", "Le lampadaire"], "e": "C'est <strong>le feu tricolore</strong> : rouge, orange et vert. Le piéton traverse quand le petit bonhomme est vert."},
+      {"q": "Quel appareil mesure la vitesse des voitures au bord des routes ?", "r": "Le radar", "f": ["Le thermomètre", "La balance"], "e": "C'est <strong>le radar</strong>. Il aide à faire respecter les limitations de vitesse, pour éviter les accidents."},
+    ],
+    "loisir": [
+      {"q": "Dans un match de football, qui fait respecter les règles du jeu ?", "r": "L'arbitre", "f": ["Le gardien de but", "Le supporter"], "e": "C'est <strong>l'arbitre</strong>, avec son sifflet. Les joueurs doivent respecter ses décisions."},
+      {"q": "Au football, que veut dire le carton rouge ?", "r": "Le joueur est exclu du match", "f": ["Le joueur a marqué un but", "Le match est terminé"], "e": "Le carton rouge veut dire que <strong>le joueur est exclu du match</strong>. Le carton jaune n'est qu'un avertissement."},
+      {"q": "Lors de quelle fête voit-on un grand défilé militaire sur les Champs-Élysées ?", "r": "Le 14 Juillet", "f": ["Noël", "Le 1er Mai"], "e": "C'est <strong>le 14 Juillet</strong>, la fête nationale. Le soir, on tire des feux d'artifice partout en France."},
+      {"q": "Dans le sport, que veut dire le fair-play ?", "r": "Respecter ses adversaires et les règles", "f": ["Gagner à tout prix", "Tricher sans se faire voir"], "e": "Le fair-play, c'est <strong>respecter ses adversaires et les règles</strong>. On serre la main de l'autre équipe à la fin du match."},
+      {"q": "Quel grand événement sportif réunit des athlètes du monde entier tous les quatre ans ?", "r": "Les Jeux olympiques", "f": ["Le Tour de France", "La fête du sport de l'école"], "e": "Ce sont <strong>les Jeux olympiques</strong>. Leurs cinq anneaux représentent l'union des continents."},
+      {"q": "Dans une bibliothèque municipale, que peut-on faire gratuitement ?", "r": "Emprunter des livres", "f": ["Acheter des jouets", "Manger au restaurant"], "e": "On peut <strong>emprunter des livres</strong>, et les rendre après quelques semaines. Il faut en prendre soin, car ils sont à tout le monde."},
+    ],
+    "lecture": [
+      {"q": "Dans « Le Petit Prince », que dit le renard de l'essentiel ?", "r": "Il est invisible pour les yeux", "f": ["Il est écrit dans les livres", "Il se trouve dans l'argent"], "e": "Pour le renard, l'essentiel <strong>est invisible pour les yeux</strong>. On ne voit bien qu'avec le cœur."},
+      {"q": "Que nous apprend la fable « La Cigale et la Fourmi », de La Fontaine ?", "r": "Il faut prévoir l'avenir", "f": ["Il faut toujours chanter", "Il ne faut jamais travailler"], "e": "La fable nous apprend qu'<strong>il faut prévoir l'avenir</strong>. La cigale a chanté tout l'été et n'a rien gardé pour l'hiver."},
+    ],
+  },
+  "cm-histoire": {
+    "metier": [
+      {"q": "Au Moyen Âge, quel artisan fabriquait les vitraux des cathédrales ?", "r": "Le maître verrier", "f": ["Le forgeron", "Le tisserand"], "e": "C'était <strong>le maître verrier</strong>. Il assemblait des morceaux de verre colorés avec des baguettes de plomb."},
+      {"q": "Pendant la Première Guerre mondiale, qui soignait les soldats blessés près du front ?", "r": "Les infirmières", "f": ["Les poilus", "Les généraux"], "e": "C'étaient <strong>les infirmières</strong>, souvent bénévoles. Marie Curie a aussi organisé des voitures de radiologie pour soigner les blessés."},
+    ],
+    "technologie": [
+      {"q": "Quelle machine, perfectionnée par James Watt, a permis la révolution industrielle ?", "r": "La machine à vapeur", "f": ["L'ordinateur", "Le moulin à vent"], "e": "C'est <strong>la machine à vapeur</strong>. Elle faisait tourner les usines et avancer les trains."},
+      {"q": "Quel moyen de transport se développe en France au dix-neuvième siècle, avec des locomotives à vapeur ?", "r": "Le chemin de fer", "f": ["L'avion", "La fusée"], "e": "C'est <strong>le chemin de fer</strong>. La première ligne de voyageurs a relié Paris à Saint-Germain-en-Laye en 1837."},
+      {"q": "Quel instrument aidait les navigateurs des grandes découvertes à garder leur direction ?", "r": "La boussole", "f": ["Le téléphone", "Le GPS"], "e": "C'était <strong>la boussole</strong>, venue de Chine. Avec l'astrolabe, elle a permis de traverser les océans."},
+      {"q": "Quel bateau, léger et rapide, a permis à Christophe Colomb de traverser l'Atlantique ?", "r": "La caravelle", "f": ["Le paquebot", "Le sous-marin"], "e": "C'était <strong>la caravelle</strong>, avec ses voiles carrées et triangulaires. La Niña et la Pinta, deux des navires de Colomb, étaient des caravelles."},
+      {"q": "Pendant la Première Guerre mondiale, quelle arme nouvelle roulait sur des chenilles ?", "r": "Le char d'assaut", "f": ["La montgolfière", "Le trébuchet"], "e": "C'était <strong>le char d'assaut</strong>, apparu en 1916. Il pouvait franchir les tranchées et les barbelés."},
+      {"q": "Quelle découverte de Louis Pasteur protège contre des maladies comme la rage ?", "r": "Le vaccin", "f": ["Le microscope", "La radio"], "e": "C'est <strong>le vaccin</strong> contre la rage, essayé pour la première fois en 1885 sur un enfant, Joseph Meister. Pasteur a sauvé de nombreuses vies."},
+    ],
+    "loisir": [
+      {"q": "Sous Louis XIV, quelles grandes fêtes animaient le château de Versailles ?", "r": "Des ballets, des pièces de théâtre et des feux d'artifice", "f": ["Des matchs de football", "Des concerts de rock"], "e": "On y donnait <strong>des ballets, des pièces de théâtre et des feux d'artifice</strong>. Le roi lui-même dansait dans les ballets."},
+      {"q": "Quel sport, venu d'Angleterre, devient populaire en France à la fin du dix-neuvième siècle ?", "r": "Le football", "f": ["Le jeu de paume", "Le tir à l'arc"], "e": "C'est <strong>le football</strong>. Ses règles modernes ont été fixées en Angleterre, en 1863."},
+      {"q": "En 1936, que permettent les premiers congés payés aux ouvriers ?", "r": "Partir en vacances", "f": ["Travailler le dimanche", "Ne plus jamais travailler"], "e": "Les congés payés leur permettent de <strong>partir en vacances</strong>, souvent pour la première fois. Beaucoup découvrent la mer."},
+    ],
+  },
+  "cm-geo": {
+    "oeuvre": [
+      {"q": "Quel peintre a représenté le pont japonais et les nymphéas de son jardin de Giverny ?", "r": "Claude Monet", "f": ["Pablo Picasso", "Léonard de Vinci"], "e": "C'est <strong>Claude Monet</strong>. Il avait aménagé lui-même son jardin et son bassin, en Normandie."},
+      {"q": "Quel immense pont, au-dessus de la vallée du Tarn, est l'un des plus hauts du monde ?", "r": "Le viaduc de Millau", "f": ["Le pont du Gard", "Le pont Neuf"], "e": "C'est <strong>le viaduc de Millau</strong>, inauguré en 2004. Son plus haut pilier, avec son mât, dépasse trois cents mètres."},
+    ],
+    "loisir": [
+      {"q": "Quel pays reçoit le plus de touristes étrangers au monde ?", "r": "La France", "f": ["L'Islande", "Le Tchad"], "e": "C'est <strong>la France</strong>, avec près de cent millions de visiteurs étrangers par an. Ils viennent pour Paris, les plages, la montagne et les châteaux."},
+      {"q": "Sur le canal du Midi, que font aujourd'hui de nombreux touristes ?", "r": "Des promenades en bateau", "f": ["Du ski", "De la plongée sous-marine"], "e": "Ils font <strong>des promenades en bateau</strong>, au rythme des écluses. Le canal a été creusé au dix-septième siècle, sous Louis XIV."},
+      {"q": "Quel grand événement sportif s'est tenu à Paris en 2024 ?", "r": "Les Jeux olympiques et paralympiques", "f": ["La Coupe du monde de rugby", "Le Tour d'Italie"], "e": "Paris a accueilli <strong>les Jeux olympiques et paralympiques</strong> en 2024. Des épreuves ont eu lieu au pied de la tour Eiffel."},
+      {"q": "Quel moyen de transport sans moteur est encouragé dans les villes grâce aux pistes cyclables ?", "r": "Le vélo", "f": ["Le scooter", "La moto"], "e": "C'est <strong>le vélo</strong>. Il ne pollue pas, et il est bon pour la santé."},
+      {"q": "Dans les Alpes, quel sommet, le plus haut d'Europe de l'Ouest, attire les alpinistes ?", "r": "Le mont Blanc", "f": ["Le puy de Dôme", "Le Vésuve"], "e": "C'est <strong>le mont Blanc</strong>, à plus de quatre mille huit cents mètres. Sa première ascension date de 1786."},
+      {"q": "Quel phénomène attire les touristes autour du Mont-Saint-Michel ?", "r": "Les grandes marées", "f": ["Les volcans", "Les geysers"], "e": "Ce sont <strong>les grandes marées</strong> : la mer monte très vite autour du rocher. Le Mont-Saint-Michel est l'un des sites les plus visités de France."},
+    ],
+    "lecture": [
+      {"q": "Dans « Vingt mille lieues sous les mers », de Jules Verne, comment s'appelle le sous-marin du capitaine Nemo ?", "r": "Le Nautilus", "f": ["Le Titanic", "Le Pourquoi-Pas"], "e": "Il s'appelle <strong>le Nautilus</strong>. Le capitaine Nemo explore avec lui les océans du monde entier."},
+      {"q": "Dans « L'Homme qui plantait des arbres », de Jean Giono, que fait le berger Elzéard Bouffier ?", "r": "Il plante des milliers d'arbres", "f": ["Il construit une autoroute", "Il cherche de l'or"], "e": "Le berger <strong>plante des milliers d'arbres</strong> dans une région déserte de Provence. Peu à peu, la forêt, l'eau et les villages reviennent."},
+      {"q": "Dans « Le Royaume de Kensuké », de Michael Morpurgo, où se retrouve Michael ?", "r": "Sur une île du Pacifique", "f": ["Dans un désert d'Afrique", "Au pôle Nord"], "e": "Michael se retrouve <strong>sur une île du Pacifique</strong>, après être tombé de son bateau. Il y rencontre Kensuké, un vieux Japonais."},
+      {"q": "Dans le film « La Marche de l'empereur », quels animaux traversent la glace de l'Antarctique ?", "r": "Des manchots empereurs", "f": ["Des ours polaires", "Des chameaux"], "e": "Ce sont <strong>des manchots empereurs</strong>. Ils marchent des kilomètres pour aller pondre et élever leurs petits."},
+      {"q": "Dans « Le Merveilleux Voyage de Nils Holgersson », sur quel animal Nils traverse-t-il la Suède ?", "r": "Sur le dos d'une oie", "f": ["Sur un cheval", "Sur un dauphin"], "e": "Nils voyage <strong>sur le dos d'une oie</strong>, avec des oies sauvages. Selma Lagerlöf a écrit ce livre pour faire découvrir la Suède aux écoliers."},
+      {"q": "Que découvre-t-on dans le film « Océans », de Jacques Perrin ?", "r": "La vie des animaux marins", "f": ["La vie des insectes", "L'histoire des rois de France"], "e": "On découvre <strong>la vie des animaux marins</strong>, des baleines aux méduses. Le film montre aussi que les océans sont menacés."},
+    ],
+  },
+  "cm-emc": {
+    "metier": [
+      {"q": "Quel métier consiste à défendre une personne devant un tribunal ?", "r": "Avocat", "f": ["Juge", "Maire"], "e": "C'est le métier d'<strong>avocat</strong>. Le juge, lui, décide de la peine."},
+      {"q": "Quel professionnel aide les familles en difficulté et protège les enfants en danger ?", "r": "L'assistante sociale", "f": ["Le facteur", "Le plombier"], "e": "C'est <strong>l'assistante sociale</strong>, ou l'assistant social. Il travaille avec les juges et les écoles pour aider les enfants."},
+    ],
+    "technologie": [
+      {"q": "Quel numéro gratuit peut-on appeler quand un enfant est en danger ?", "r": "Le 119", "f": ["Le 15", "Le 17"], "e": "C'est <strong>le 119</strong>, Allô Enfance en danger. On peut appeler jour et nuit, et l'appel n'apparaît pas sur les factures."},
+      {"q": "Que faut-il faire si on est harcelé sur Internet ?", "r": "En parler à un adulte de confiance", "f": ["Ne rien dire à personne", "Répondre par des insultes"], "e": "Il faut <strong>en parler à un adulte de confiance</strong>. Le numéro 3018 aide aussi les jeunes victimes de cyberharcèlement."},
+      {"q": "Dans quelques communes, quel appareil remplace l'urne pour voter ?", "r": "La machine à voter", "f": ["La photocopieuse", "Le distributeur de billets"], "e": "C'est <strong>la machine à voter</strong>, utilisée dans quelques communes. Dans la plupart, on vote encore avec un bulletin et une urne."},
+      {"q": "Pourquoi faut-il vérifier une information trouvée sur Internet ?", "r": "Parce qu'elle peut être fausse", "f": ["Parce qu'Internet ment toujours", "Parce qu'il est interdit de lire"], "e": "Il faut la vérifier <strong>parce qu'elle peut être fausse</strong>. On regarde qui l'a écrite, et si d'autres sources sérieuses disent la même chose."},
+      {"q": "Quelle écriture permet aux personnes aveugles de lire ?", "r": "Le braille", "f": ["La langue des signes", "Le morse"], "e": "C'est <strong>le braille</strong>, avec des points en relief. Il a été inventé par Louis Braille, un Français devenu aveugle enfant."},
+      {"q": "Comment peut-on suivre les décisions du conseil municipal de sa commune ?", "r": "Sur le site internet de la mairie", "f": ["Dans le carnet de santé", "Sur une chaîne de télévision étrangère"], "e": "On peut les suivre <strong>sur le site internet de la mairie</strong>, ou dans le bulletin municipal. Les séances du conseil municipal sont aussi ouvertes au public."},
+    ],
+    "loisir": [
+      {"q": "Quels jeux, organisés après les Jeux olympiques, réunissent des athlètes en situation de handicap ?", "r": "Les Jeux paralympiques", "f": ["Les jeux vidéo", "Les Jeux d'hiver"], "e": "Ce sont <strong>les Jeux paralympiques</strong>. En 2024, ils ont eu lieu à Paris."},
+      {"q": "Dans un club de sport, qui sont souvent les entraîneurs des enfants ?", "r": "Des bénévoles", "f": ["Des rois", "Des robots"], "e": "Ce sont souvent <strong>des bénévoles</strong>, qui donnent leur temps sans être payés. Les associations font vivre le sport dans chaque commune."},
+      {"q": "Quel événement, chaque année en septembre, permet de visiter gratuitement de nombreux monuments ?", "r": "Les Journées du patrimoine", "f": ["La fête de la musique", "Le 14 Juillet"], "e": "Ce sont <strong>les Journées du patrimoine</strong>. On peut visiter des lieux souvent fermés, comme le palais de l'Élysée."},
+      {"q": "Le 21 juin, quelle fête invite chacun à jouer de la musique dans la rue ?", "r": "La fête de la musique", "f": ["La fête des mères", "Halloween"], "e": "C'est <strong>la fête de la musique</strong>, créée en 1982. Ce jour-là, amateurs et professionnels jouent gratuitement partout en France."},
+      {"q": "Dans un jeu ou un sport, pourquoi est-ce qu'on respecte les règles ?", "r": "Pour que le jeu soit juste pour tous", "f": ["Pour gagner plus facilement", "Pour faire plaisir à l'arbitre"], "e": "On respecte les règles <strong>pour que le jeu soit juste pour tous</strong>. Sans règles, il n'y aurait plus de jeu."},
+      {"q": "Quel grand événement de solidarité, chaque année en décembre, collecte de l'argent contre les maladies rares ?", "r": "Le Téléthon", "f": ["Le Tour de France", "Le Grand Prix de Monaco"], "e": "C'est <strong>le Téléthon</strong>. Les dons aident la recherche et les malades."},
+    ],
+    "lecture": [
+      {"q": "Dans le roman « Wonder », de R. J. Palacio, pourquoi Auggie est-il différent des autres enfants ?", "r": "Il a un visage déformé depuis sa naissance", "f": ["Il est très riche", "Il vient d'une autre planète"], "e": "Auggie <strong>a un visage déformé depuis sa naissance</strong>. À l'école, il affronte les moqueries, mais il se fait de vrais amis."},
+      {"q": "Dans « Le Journal d'Anne Frank », où se cache Anne avec sa famille ?", "r": "Dans une annexe secrète, à Amsterdam", "f": ["Dans une grotte des Alpes", "Sur un bateau"], "e": "Anne se cache <strong>dans une annexe secrète, à Amsterdam</strong>, pour échapper aux nazis. Elle y écrit son journal pendant plus de deux ans."},
+    ],
+  },
+  "65-histoire": {
+    "metier": [
+      {"q": "Dans l'Égypte ancienne, qui savait écrire les hiéroglyphes et tenait les comptes ?", "r": "Le scribe", "f": ["Le pharaon", "Le paysan"], "e": "C'était <strong>le scribe</strong>. On le représente souvent assis en tailleur, un papyrus sur les genoux."},
+      {"q": "Au Moyen Âge, qui dirigeait le chantier d'une cathédrale gothique ?", "r": "Le maître d'œuvre", "f": ["Le seigneur", "Le troubadour"], "e": "C'était <strong>le maître d'œuvre</strong>, l'architecte du Moyen Âge. Il dirigeait les tailleurs de pierre, les maçons et les verriers."},
+      {"q": "Au Moyen Âge, qui allait vendre des épices et des draps aux foires de Champagne ?", "r": "Le marchand", "f": ["Le moine", "Le chevalier"], "e": "C'était <strong>le marchand</strong>. Aux foires de Champagne, on venait d'Italie et de Flandre pour faire du commerce."},
+      {"q": "Dans l'armée romaine, comment s'appelait le soldat qui servait dans une légion ?", "r": "Le légionnaire", "f": ["Le samouraï", "Le mousquetaire"], "e": "C'était <strong>le légionnaire</strong>, un soldat de métier. Il servait de longues années, et construisait aussi des routes et des camps."},
+      {"q": "À la Renaissance, quel est le métier de Gutenberg, à Mayence ?", "r": "Imprimeur", "f": ["Peintre", "Navigateur"], "e": "Gutenberg est <strong>imprimeur</strong>. Il met au point des caractères mobiles en métal, que l'on peut assembler pour composer une page."},
+      {"q": "Dans un monastère du Moyen Âge, qui décorait les manuscrits de petites images peintes ?", "r": "L'enlumineur", "f": ["Le forgeron", "Le jongleur"], "e": "C'était <strong>l'enlumineur</strong>. Il peignait des images et des lettres décorées, parfois avec de l'or."},
+    ],
+    "technologie": [
+      {"q": "Quel support d'écriture les Égyptiens fabriquaient-ils avec une plante des bords du Nil ?", "r": "Le papyrus", "f": ["Le parchemin", "Le plastique"], "e": "C'était <strong>le papyrus</strong>, fait avec les tiges d'une plante. On écrivait dessus avec un roseau taillé."},
+      {"q": "Quel instrument, perfectionné par les savants arabes, sert à mesurer la hauteur des étoiles ?", "r": "L'astrolabe", "f": ["Le télescope", "Le baromètre"], "e": "C'est <strong>l'astrolabe</strong>. Il aidait à connaître l'heure, et plus tard à se repérer en mer."},
+    ],
+    "loisir": [
+      {"q": "Dans la Grèce antique, où est-ce qu'on assistait aux tragédies et aux comédies ?", "r": "Au théâtre", "f": ["Au cirque", "Aux thermes"], "e": "On y assistait <strong>au théâtre</strong>, en plein air, creusé dans une colline. Celui d'Épidaure pouvait accueillir environ quatorze mille spectateurs."},
+      {"q": "Quel jeu de stratégie, venu d'Inde et de Perse, arrive en Europe au Moyen Âge grâce aux Arabes ?", "r": "Les échecs", "f": ["Le Monopoly", "Les dames chinoises"], "e": "Ce sont <strong>les échecs</strong>. On y retrouve un roi, des cavaliers et des tours, comme dans un royaume médiéval."},
+    ],
+  },
+  "65-geo": {
+    "technologie": [
+      {"q": "Quel appareil donne sa position exacte grâce aux satellites ?", "r": "Le GPS", "f": ["Le sextant", "La boussole"], "e": "C'est <strong>le GPS</strong>, qui reçoit les signaux de plusieurs satellites. Il donne la latitude et la longitude du lieu où on se trouve."},
+      {"q": "Quelle installation transforme l'eau de mer en eau douce, dans les pays très secs ?", "r": "L'usine de dessalement", "f": ["Le barrage", "La centrale nucléaire"], "e": "C'est <strong>l'usine de dessalement</strong>. Elle retire le sel de l'eau de mer, mais consomme beaucoup d'énergie."},
+      {"q": "Aux Pays-Bas, quelles constructions protègent les terres situées sous le niveau de la mer ?", "r": "Les digues", "f": ["Les gratte-ciel", "Les tunnels"], "e": "Ce sont <strong>les digues</strong>. Les Néerlandais ont gagné de nombreuses terres sur la mer : les polders."},
+      {"q": "Dans les métropoles, quel moyen de transport file sur des rails au milieu des rues ?", "r": "Le tramway", "f": ["Le téléphérique", "Le paquebot"], "e": "C'est <strong>le tramway</strong>. Il revient dans de nombreuses villes françaises, car il pollue moins que la voiture."},
+      {"q": "Quel appareil enregistre les secousses de la terre, dans les régions exposées aux séismes ?", "r": "Le sismographe", "f": ["L'anémomètre", "Le thermomètre"], "e": "C'est <strong>le sismographe</strong>. Il enregistre les séismes et aide à surveiller les volcans."},
+      {"q": "Quelle technique permet de cultiver dans les régions sèches en apportant de l'eau aux plantes ?", "r": "L'irrigation", "f": ["Le labour", "La pêche"], "e": "C'est <strong>l'irrigation</strong>, par des canaux ou des tuyaux. Le goutte-à-goutte économise beaucoup d'eau."},
+    ],
+    "lecture": [
+      {"q": "Dans le film « Une vérité qui dérange », de quel danger Al Gore veut-il alerter le public ?", "r": "Le réchauffement climatique", "f": ["Les tremblements de terre", "La disparition des dinosaures"], "e": "Il veut alerter du danger du <strong>réchauffement climatique</strong>, causé par les activités humaines. Le film est sorti en 2006."},
+      {"q": "Dans « Le Vieil Homme et la Mer », d'Ernest Hemingway, quel poisson le pêcheur Santiago combat-il ?", "r": "Un énorme espadon", "f": ["Une baleine bleue", "Un requin blanc"], "e": "Santiago se bat pendant trois jours avec <strong>un énorme espadon</strong>, au large de Cuba. Mais les requins dévorent sa prise."},
+      {"q": "Comment est filmé le documentaire « Home », de Yann Arthus-Bertrand ?", "r": "Vu du ciel, depuis un hélicoptère", "f": ["Sous la mer, depuis un sous-marin", "Depuis la Lune"], "e": "Il est filmé <strong>vu du ciel, depuis un hélicoptère</strong>, dans une cinquantaine de pays. Il montre la beauté de la Terre et les menaces qui pèsent sur elle."},
+      {"q": "Dans « Les Raisins de la colère », de John Steinbeck, pourquoi la famille Joad quitte-t-elle l'Oklahoma ?", "r": "À cause de la sécheresse et de la misère", "f": ["Pour faire le tour du monde", "Pour aller chercher de l'or en Alaska"], "e": "Elle part <strong>à cause de la sécheresse et de la misère</strong>, vers la Californie. Le roman raconte les grandes migrations des années trente aux États-Unis."},
+      {"q": "Dans le film d'animation « Wall-E », dans quel état est la Terre ?", "r": "Elle est couverte de déchets", "f": ["Elle est couverte de forêts", "Elle est entièrement sous l'eau"], "e": "La Terre <strong>est couverte de déchets</strong>, et les humains l'ont quittée. Le petit robot Wall-E range et compacte les ordures."},
+      {"q": "Que fait découvrir le film « Le Monde du silence », de Jacques-Yves Cousteau et Louis Malle ?", "r": "Les fonds marins", "f": ["Les déserts", "Les grandes villes"], "e": "Il fait découvrir <strong>les fonds marins</strong>, filmés en couleur. Le film a reçu la Palme d'or au festival de Cannes en 1956."},
+    ],
+  },
+  "65-emc": {
+    "personnage": [
+      {"q": "Qui a fondé les Restos du cœur, en 1985 ?", "r": "Coluche", "f": ["Victor Hugo", "Jules Ferry"], "e": "C'est <strong>Coluche</strong>, un humoriste. Les Restos du cœur distribuent des repas gratuits aux personnes dans le besoin."},
+      {"q": "Quel prêtre a lancé un appel à la radio pour les sans-abri, pendant l'hiver 1954 ?", "r": "L'abbé Pierre", "f": ["Saint Louis", "Jules Ferry"], "e": "C'est <strong>l'abbé Pierre</strong>, fondateur d'Emmaüs. Son appel a provoqué un grand élan de solidarité."},
+      {"q": "Quelle femme a été la première à recevoir un prix Nobel ?", "r": "Marie Curie", "f": ["Simone Veil", "Olympe de Gouges"], "e": "C'est <strong>Marie Curie</strong>, en 1903. Elle a aussi été la première femme professeure à la Sorbonne."},
+      {"q": "Quelle Américaine a refusé, en 1955, de céder sa place à un Blanc dans un bus ?", "r": "Rosa Parks", "f": ["Simone Veil", "Marie Curie"], "e": "C'est <strong>Rosa Parks</strong>, à Montgomery, aux États-Unis. Son geste a lancé un grand mouvement contre la ségrégation."},
+    ],
+    "oeuvre": [
+      {"q": "Quel tableau d'Eugène Delacroix montre une femme brandissant le drapeau tricolore ?", "r": "La Liberté guidant le peuple", "f": ["La Joconde", "Le Radeau de la Méduse"], "e": "C'est <strong>La Liberté guidant le peuple</strong>, peint en 1830. On peut le voir au musée du Louvre."},
+      {"q": "Quelle statue, offerte par la France aux États-Unis, symbolise la liberté ?", "r": "La statue de la Liberté", "f": ["Le Penseur", "La Vénus de Milo"], "e": "C'est <strong>la statue de la Liberté</strong>, à New York, inaugurée en 1886. Elle a été conçue par Bartholdi, avec une structure de Gustave Eiffel."},
+      {"q": "Dans les mairies, quel buste représente la République française ?", "r": "Marianne", "f": ["Jeanne d'Arc", "Napoléon"], "e": "C'est <strong>Marianne</strong>, coiffée du bonnet phrygien. Des actrices et des chanteuses lui ont prêté leurs traits."},
+      {"q": "Quel tableau de Picasso dénonce le bombardement d'une ville pendant la guerre d'Espagne ?", "r": "Guernica", "f": ["Les Tournesols", "La Nuit étoilée"], "e": "C'est <strong>Guernica</strong>, peint en 1937. C'est un cri contre la violence faite aux civils."},
+      {"q": "Quelle chanson est l'hymne national de la France ?", "r": "La Marseillaise", "f": ["Le Chant des partisans", "À la claire fontaine"], "e": "C'est <strong>La Marseillaise</strong>. Elle a été composée par Rouget de Lisle en 1792."},
+      {"q": "Quelle fresque de Sienne montre les effets du bon et du mauvais gouvernement ?", "r": "L'Allégorie du bon et du mauvais gouvernement", "f": ["L'École d'Athènes", "La Cène"], "e": "C'est <strong>l'Allégorie du bon et du mauvais gouvernement</strong>, peinte par Ambrogio Lorenzetti. Elle montre qu'une ville bien gouvernée vit dans la paix et la prospérité."},
+    ],
+    "technologie": [
+      {"q": "Sur un réseau social, que fait l'algorithme pour retenir l'utilisateur ?", "r": "Il lui propose des contenus qui lui plaisent", "f": ["Il éteint l'écran", "Il vérifie chaque information"], "e": "L'algorithme <strong>lui propose des contenus qui lui plaisent</strong>, pour qu'il reste connecté. On risque alors de ne voir qu'un seul point de vue."},
+      {"q": "Quel outil permet de savoir si une photo trouvée sur Internet a déjà été publiée ailleurs ?", "r": "La recherche d'image inversée", "f": ["La calculatrice", "Le correcteur d'orthographe"], "e": "C'est <strong>la recherche d'image inversée</strong>. Elle permet de découvrir qu'une photo a été sortie de son contexte."},
+      {"q": "Qu'est-ce qu'un hypertrucage, qu'on appelle aussi deepfake ?", "r": "Une fausse vidéo fabriquée par ordinateur", "f": ["Un jeu vidéo de football", "Un virus informatique"], "e": "C'est <strong>une fausse vidéo fabriquée par ordinateur</strong>, souvent avec l'intelligence artificielle. On peut y faire dire à quelqu'un ce qu'il n'a jamais dit."},
+      {"q": "Quel aménagement permet à une personne en fauteuil roulant d'entrer dans un bâtiment ?", "r": "Une rampe d'accès", "f": ["Un escalier en colimaçon", "Une échelle"], "e": "C'est <strong>une rampe d'accès</strong>, ou un ascenseur. Depuis une loi de 2005, les lieux publics doivent être accessibles aux personnes handicapées."},
+      {"q": "Quel système envoie un message d'alerte sur les téléphones en cas de danger grave ?", "r": "FR-Alert", "f": ["Le Minitel", "La radio CB"], "e": "C'est <strong>FR-Alert</strong>, mis en place en 2022. Il prévient la population d'une catastrophe, comme une inondation."},
+      {"q": "Pourquoi ne faut-il pas donner son adresse à un inconnu sur Internet ?", "r": "Pour protéger sa vie privée et sa sécurité", "f": ["Parce que c'est trop long à écrire", "Parce que les ordinateurs n'aiment pas les adresses"], "e": "Il ne faut pas la donner <strong>pour protéger sa vie privée et sa sécurité</strong>. Ce qui est publié sur Internet peut rester longtemps et être vu par tous."},
+    ],
+    "loisir": [
+      {"q": "Quel sport se joue lors du Tournoi des Six Nations ?", "r": "Le rugby", "f": ["Le tennis", "Le handball"], "e": "C'est <strong>le rugby</strong>. Le tournoi oppose la France, l'Angleterre, l'Écosse, le pays de Galles, l'Irlande et l'Italie."},
+      {"q": "Quel mouvement de jeunesse, fondé par Baden-Powell, apprend la vie en groupe et l'entraide ?", "r": "Le scoutisme", "f": ["La Légion étrangère", "Le Tour de France"], "e": "C'est <strong>le scoutisme</strong>, né en Angleterre en 1907. Les scouts font du camping et apprennent à rendre service."},
+      {"q": "Dans le sport, que veut dire la mixité ?", "r": "Filles et garçons jouent ensemble", "f": ["Les joueurs changent d'équipe", "Le match se joue sans arbitre"], "e": "La mixité, c'est quand <strong>filles et garçons jouent ensemble</strong>. Beaucoup de clubs proposent des équipes mixtes chez les jeunes."},
+      {"q": "Quelle compétition de football féminin s'est déroulée en France en 2019 ?", "r": "La Coupe du monde féminine", "f": ["Le Tour de France", "Roland-Garros"], "e": "La France a accueilli <strong>la Coupe du monde féminine</strong> de football en 2019. Les États-Unis l'ont gagnée."},
+      {"q": "Quel tournoi de tennis se joue chaque printemps à Paris, sur terre battue ?", "r": "Roland-Garros", "f": ["Wimbledon", "L'Open d'Australie"], "e": "C'est <strong>Roland-Garros</strong>. Le stade porte le nom d'un aviateur français."},
+      {"q": "Que permet la carte de bibliothèque, gratuite dans beaucoup de communes ?", "r": "D'emprunter des livres, des films et de la musique", "f": ["De voyager gratuitement en avion", "De ne plus aller à l'école"], "e": "Elle permet <strong>d'emprunter des livres, des films et de la musique</strong>. Les bibliothèques sont un service public ouvert à tous."},
+    ],
+    "lecture": [
+      {"q": "Dans « Matin brun », de Franck Pavloff, quelle couleur le gouvernement impose-t-il ?", "r": "Le brun", "f": ["Le rouge", "Le vert"], "e": "Le gouvernement impose <strong>le brun</strong>, pour les chiens, les chats, puis les journaux. Ce petit livre montre comment une dictature s'installe quand on laisse faire."},
+    ],
+  },
+  "43-histoire": {
+    "metier": [
+      {"q": "Au dix-neuvième siècle, quel métier très dur des enfants exerçaient-ils au fond des mines ?", "r": "Mineur", "f": ["Notaire", "Pilote"], "e": "Ils étaient <strong>mineurs</strong>, et poussaient les wagonnets de charbon. Une loi de 1841 a commencé à limiter le travail des enfants."},
+      {"q": "Pendant la Première Guerre mondiale, comment appelait-on les ouvrières des usines d'armement ?", "r": "Les munitionnettes", "f": ["Les suffragettes", "Les cantinières"], "e": "On les appelait <strong>les munitionnettes</strong>. Elles fabriquaient les obus pendant que les hommes étaient au front."},
+      {"q": "Au dix-neuvième siècle, quel métier se développe avec les grands journaux à bas prix ?", "r": "Journaliste", "f": ["Chevalier", "Alchimiste"], "e": "C'est le métier de <strong>journaliste</strong>. Grâce aux rotatives et à l'école, la presse devient un média de masse."},
+    ],
+    "technologie": [
+      {"q": "Quelle invention des frères Lumière, en 1895, permet de projeter des images animées ?", "r": "Le cinématographe", "f": ["La télévision", "Le téléphone"], "e": "C'est <strong>le cinématographe</strong>. La première projection publique payante a eu lieu à Paris, en décembre 1895."},
+      {"q": "Pendant la Seconde Guerre mondiale, quelle machine les Allemands utilisaient-ils pour coder leurs messages ?", "r": "Enigma", "f": ["Ariane", "Concorde"], "e": "C'était <strong>Enigma</strong>. Le mathématicien Alan Turing et son équipe ont réussi à déchiffrer ses messages."},
+    ],
+    "loisir": [
+      {"q": "En 1924, quelle ville a accueilli les Jeux olympiques, cent ans avant 2024 ?", "r": "Paris", "f": ["Londres", "Berlin"], "e": "C'est <strong>Paris</strong>. La ville avait déjà accueilli les Jeux en 1900, et les a reçus une troisième fois en 2024."},
+      {"q": "Dans les années vingt, quelle danse venue des États-Unis devient à la mode ?", "r": "Le charleston", "f": ["Le menuet", "La valse"], "e": "C'est <strong>le charleston</strong>, sur une musique de jazz. On appelle cette période les Années folles."},
+      {"q": "En 1998, quelle compétition la France a-t-elle gagnée au Stade de France ?", "r": "La Coupe du monde de football", "f": ["Le Tournoi des Six Nations", "Le Tour de France"], "e": "La France a gagné <strong>la Coupe du monde de football</strong> en 1998. Elle l'a gagnée une deuxième fois en 2018."},
+    ],
+  },
+  "43-geo": {
+    "metier": [
+      {"q": "Quel métier consiste à conduire les camions qui transportent les marchandises à travers l'Europe ?", "r": "Chauffeur routier", "f": ["Contrôleur aérien", "Docker"], "e": "C'est le métier de <strong>chauffeur routier</strong>. En Europe, la plupart des marchandises voyagent encore par la route."},
+      {"q": "Dans un grand port comme Le Havre, quel métier consiste à charger et décharger les conteneurs ?", "r": "Docker", "f": ["Viticulteur", "Berger"], "e": "C'est le métier de <strong>docker</strong>, aidé par d'immenses portiques. Le Havre est le premier port français pour les conteneurs."},
+      {"q": "Quel métier consiste à aménager les villes, les quartiers et les transports ?", "r": "Urbaniste", "f": ["Géologue", "Pharmacien"], "e": "C'est le métier d'<strong>urbaniste</strong>. Il prévoit où construire les logements, les parcs et les lignes de tramway."},
+    ],
+    "lecture": [
+      {"q": "Que raconte le roman « Eldorado », de Laurent Gaudé ?", "r": "Le voyage de migrants vers l'Europe", "f": ["La conquête de l'Ouest américain", "La vie d'un roi du Moyen Âge"], "e": "Laurent Gaudé raconte <strong>le voyage de migrants vers l'Europe</strong>, et un commandant qui surveille la Méditerranée. Le roman est paru en 2006."},
+      {"q": "Dans le film « Les Temps modernes », que critique Charlie Chaplin ?", "r": "Le travail à la chaîne dans les usines", "f": ["La vie des chevaliers", "Les voyages dans l'espace"], "e": "Chaplin critique <strong>le travail à la chaîne dans les usines</strong>. Son personnage finit même avalé par une énorme machine."},
+    ],
+  },
+  "43-emc": {
+    "oeuvre": [
+      {"q": "Quelle photographie de 1989 montre un homme seul face à une colonne de chars, à Pékin ?", "r": "L'Homme de Tian'anmen", "f": ["Le Baiser de l'Hôtel de Ville", "Le Lever du drapeau sur Iwo Jima"], "e": "C'est <strong>l'Homme de Tian'anmen</strong>, appelé aussi le Rebelle inconnu. Il est devenu un symbole de la résistance à la dictature."},
+      {"q": "Que montre le tableau de Goya « Le Trois Mai 1808 » ?", "r": "Des soldats qui fusillent des civils", "f": ["Une fête de village", "Le couronnement d'un roi"], "e": "Il montre <strong>des soldats qui fusillent des civils</strong> espagnols. C'est un cri contre la violence d'un pouvoir sans limites."},
+      {"q": "Quel journaliste a dessiné le roi Louis-Philippe en forme de poire ?", "r": "Charles Philipon", "f": ["Victor Hugo", "Émile Zola"], "e": "C'est <strong>Charles Philipon</strong>, en 1831. Poursuivi pour ce dessin, il a montré au tribunal que n'importe quel visage pouvait devenir une poire."},
+      {"q": "Quel tableau de Norman Rockwell montre une fillette noire escortée par des policiers vers son école ?", "r": "Le Problème avec lequel nous vivons tous", "f": ["Les Glaneuses", "La Nuit étoilée"], "e": "C'est <strong>Le Problème avec lequel nous vivons tous</strong>, peint en 1964. Il montre Ruby Bridges, six ans, qui entre dans une école réservée aux Blancs."},
+      {"q": "Quelle figure aux yeux bandés, avec une balance et un glaive, représente la justice ?", "r": "Thémis", "f": ["Marianne", "La Victoire de Samothrace"], "e": "C'est <strong>Thémis</strong>, la Justice. La balance représente l'équilibre, le bandeau l'impartialité, le glaive la force de la loi."},
+      {"q": "Quel monument parisien accueille les grands personnages de la République, comme Simone Veil ?", "r": "Le Panthéon", "f": ["L'Arc de triomphe", "La tour Eiffel"], "e": "C'est <strong>le Panthéon</strong>. Sur sa façade, on lit : Aux grands hommes, la patrie reconnaissante."},
+    ],
+    "technologie": [
+      {"q": "Quel organisme français veille au respect de la vie privée et des données personnelles ?", "r": "La CNIL", "f": ["L'ONU", "La SNCF"], "e": "C'est <strong>la CNIL</strong>, créée en 1978. On peut s'adresser à elle si ses données sont mal utilisées."},
+      {"q": "Qu'est-ce que la reconnaissance faciale ?", "r": "Une technique qui identifie une personne grâce à son visage", "f": ["Un jeu de cartes", "Un vaccin"], "e": "C'est <strong>une technique qui identifie une personne grâce à son visage</strong>. Elle pose la question de l'équilibre entre sécurité et liberté."},
+      {"q": "Que se passe-t-il quand on est enfermé dans une bulle de filtre, sur les réseaux sociaux ?", "r": "On ne voit plus que des contenus qui confirment ses idées", "f": ["On ne peut plus se connecter", "On reçoit des messages de l'État"], "e": "Dans une bulle de filtre, <strong>on ne voit plus que des contenus qui confirment ses idées</strong>. Cela peut nuire au débat démocratique."},
+      {"q": "Depuis 2022, comment peut-on demander une procuration pour voter ?", "r": "En ligne, sur Internet", "f": ["Par pigeon voyageur", "Par télégramme"], "e": "On peut la demander <strong>en ligne, sur Internet</strong>, puis la valider au commissariat ou à la gendarmerie. La procuration permet à un autre électeur de voter à sa place."},
+      {"q": "Quelle technique protège les messages pour que seuls l'expéditeur et le destinataire puissent les lire ?", "r": "Le chiffrement", "f": ["Le zoom", "La photocopie"], "e": "C'est <strong>le chiffrement</strong>. Il protège le secret des correspondances, qui est une liberté."},
+      {"q": "Quel réseau, créé aux États-Unis en 1969, est l'ancêtre d'Internet ?", "r": "Arpanet", "f": ["Le Minitel", "Ariane"], "e": "C'est <strong>Arpanet</strong>. Internet est aujourd'hui un espace où s'exercent les libertés, mais aussi des abus."},
+    ],
+    "loisir": [
+      {"q": "Quel athlète américain a levé le poing ganté sur le podium des Jeux de Mexico, en 1968, contre le racisme ?", "r": "Tommie Smith", "f": ["Usain Bolt", "Michael Jordan"], "e": "C'est <strong>Tommie Smith</strong>, avec John Carlos. Leur geste dénonçait la ségrégation aux États-Unis."},
+      {"q": "Quel joueur, auteur de deux buts en finale en 1998, est devenu un symbole de la France unie et diverse ?", "r": "Zinédine Zidane", "f": ["Michel Platini", "Kylian Mbappé"], "e": "C'est <strong>Zinédine Zidane</strong>. L'équipe de 1998 a été vue comme le symbole d'une France diverse."},
+      {"q": "Quel athlète noir américain a remporté quatre médailles d'or aux Jeux de Berlin, en 1936 ?", "r": "Jesse Owens", "f": ["Carl Lewis", "Pelé"], "e": "C'est <strong>Jesse Owens</strong>. Ses victoires ont démenti les idées racistes des nazis."},
+      {"q": "Dans un stade, qu'est-ce que la loi interdit aux supporters ?", "r": "Les chants et les insultes racistes", "f": ["D'encourager leur équipe", "De porter un maillot"], "e": "La loi interdit <strong>les chants et les insultes racistes</strong>, punis par les tribunaux. Le sport doit rester un lieu de respect."},
+      {"q": "Quel festival de cinéma remet chaque année la Palme d'or ?", "r": "Le festival de Cannes", "f": ["Le festival d'Avignon", "Les Victoires de la musique"], "e": "C'est <strong>le festival de Cannes</strong>, créé en 1946. Des films y défendent souvent la liberté et les droits humains."},
+      {"q": "Pourquoi les clubs de sport sont-ils souvent des associations ?", "r": "Grâce à la liberté d'association", "f": ["Parce que le sport est interdit", "Parce que l'État paie tout"], "e": "C'est <strong>grâce à la liberté d'association</strong>, garantie par la loi de 1901. Plus d'un million d'associations font vivre la France."},
+    ],
+  },
+};
