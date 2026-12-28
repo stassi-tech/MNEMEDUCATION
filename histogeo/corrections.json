@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v18",
- "maj": "2026-12-28T20:21:47.528Z",
+ "maj": "2026-12-28T20:25:32.674Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -4062,6 +4062,9 @@
      "Une vue de cette ville aujourd'hui"
     ]
    ]
+  },
+  "qp7g7zs": {
+   "q": "Avec quel événement l'Époque contemporaine commence-t-elle, en <strong>1789</strong> ?"
   }
  },
  "ajouts": []
