@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v18",
- "maj": "2026-12-28T16:22:40.783Z",
+ "maj": "2026-12-28T20:15:53.744Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -759,7 +759,8 @@
     "Prinses Juliana bij uitreiking Four Freedoms Awards in Middelburg Simone Veil, Bestanddeelnr 933-0124 - Restoration.png",
     "Simone Veil en 1984"
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "q": "Quelle loi Simone Veil a-t-elle fait voter en 1975 ?"
   },
   "q1lfyn8l": {
    "imgQ": [],
@@ -2169,17 +2170,17 @@
    "q": "Depuis les lois de Jules Ferry, dans les années 1880, que veut dire « école laïque » ?"
   },
   "q16e139x": {
-   "q": "Dans quelle ville siège le Parlement européen, que Simone Veil a présidé à partir de 1979 ?",
-   "sansImages": [
-    "c:f:straßburg frankreich petite france 2011 1759"
-   ],
    "imgQ": [],
    "imgC": [
     [
      "European Parliament Strasbourg Hemicycle - Diliff.jpg",
      "L'hémicycle du Parlement européen"
     ]
-   ]
+   ],
+   "sansImages": [
+    "c:f:straßburg frankreich petite france 2011 1759"
+   ],
+   "q": "Dans quelle ville siège le Parlement européen, que Simone Veil a présidé à partir de 1979 ?"
   },
   "qj5dqjc": {
    "q": "Comment est-ce qu'on se protège aujourd'hui des submersions marines ?",
@@ -4042,21 +4043,6 @@
   "q1xk5ho0": {
    "imgQ": [],
    "imgC": []
-  },
-  "q16nz3w4": {
-   "sansImages": [
-    "q:f:straßburg frankreich petite france 2011 1759",
-    "c:f:straßburg frankreich petite france 2011 1759"
-   ]
-  },
-  "qoecvvg": {
-   "imgQ": [],
-   "imgC": [
-    [
-     "European Parliament Strasbourg Hemicycle - Diliff.jpg",
-     "L'hémicycle du Parlement européen"
-    ]
-   ]
   },
   "qpwr2s7": {
    "imgQ": [],
