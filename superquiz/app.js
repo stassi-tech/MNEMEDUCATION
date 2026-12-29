@@ -33,7 +33,13 @@
      lire et voir) est décochée dans son appli n'est pas posée (sortes.js dit la sorte, liens.js l'appli) ;
    - un accueil plus simple : le niveau, les matières (toutes cochées au départ), le nombre de questions, puis
      « Jouer » ou « Le grand défi » ; le bilan devient un lien. */
-const APP_VERSION = 'v21';
+/* v22 (30 déc. 2026, demande de Stéphane) : comme dans les applis —
+   - l'étiquette rose « Question de cours », « Question culturelle » ou « Exercice » (SQ_TYPES, dans sortes.js) ;
+   - le numéro de la question (n° O512…, celui de l'atelier de l'appli : numeros.json), pour la retrouver et la changer ;
+   - la matière précise : Français · Orthographe, Grammaire ou Textes ;
+   - la voix lit la question et les réponses, puis, après la réponse, la phrase complète et l'explication ;
+   - après la réponse, la phrase complète apparaît au tableau (le trou rempli, ou la phrase-réponse de l'appli). */
+const APP_VERSION = 'v22';
 const $ = (id) => document.getElementById(id);
 const CATS = {
   fr: { nom: 'Français', court: 'Français', coul: '#9a5b2a' },
@@ -77,7 +83,7 @@ function chargeNiveaux(L) {
 /* v21 : la sorte de chaque question de prolongement culturel (sortes.js), et les choix de chaque appli */
 let SORTES_P = null;
 const chargeSortes = () => SORTES_P || (SORTES_P = new Promise((ok) => {
-  const sc = document.createElement('script'); sc.src = 'sortes.js?v=1'; sc.onload = () => ok(); sc.onerror = () => ok(); document.head.appendChild(sc);
+  const sc = document.createElement('script'); sc.src = 'sortes.js?v=2'; sc.onload = () => ok(); sc.onerror = () => ok(); document.head.appendChild(sc);
 }));
 const APPS_NOMS = { histogeo: 'histoire-géo', sciences: 'sciences', maths: 'maths', textes: 'textes', ortho: 'orthographe', gram: 'grammaire' };
 const SORTES_NOMS = { personnage: 'personnages', oeuvre: 'œuvres d\'art', metier: 'métiers', technologie: 'technologie', loisir: 'loisirs', lecture: 'lire et voir' };
@@ -102,12 +108,12 @@ const chargeLiens = () => LIENS || (LIENS = new Promise((ok) => {
 const jsonApp = (app, f) => fetch(`../${app}/${f}`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 function donneesApp(app) {
   if (DONNEES[app]) return DONNEES[app];
-  return (DONNEES[app] = Promise.all([jsonApp(app, 'corrections.json'), jsonApp(app, 'phrases.json'), jsonApp(app, 'anciennes-cles.json'), /^(histogeo|sciences)$/.test(app) ? jsonApp(app, 'approfondi.json') : null])
-    .then(([C, P, A, S]) => {
+  return (DONNEES[app] = Promise.all([jsonApp(app, 'corrections.json'), jsonApp(app, 'phrases.json'), jsonApp(app, 'anciennes-cles.json'), /^(histogeo|sciences)$/.test(app) ? jsonApp(app, 'approfondi.json') : null, jsonApp(app, 'numeros.json')])
+    .then(([C, P, A, S, N]) => {
       const M = {}, mod = (C && C.modifs) || {};
       const fin = (k) => { let n = 0; while (A && A[k] && n < 20) { k = A[k]; n += 1; } return k; };
       Object.keys(mod).forEach((k) => { const k2 = fin(k); M[k2] = k2 === k ? { ...(M[k2] || {}), ...mod[k] } : { ...mod[k], ...(M[k2] || {}) }; });
-      const D = { M, P: P || {}, S: S || {} }; DONNEES[app].__v = D; return D;
+      const D = { M, P: P || {}, S: S || {}, N: N || { lettre: '', n: {} } }; DONNEES[app].__v = D; return D;
     }));
 }
 function chargeAtelier(L) {
@@ -467,6 +473,27 @@ function sansInversionQ(q) {
   } catch (e) { return q; }
 }
 
+const SOUS = { ortho: 'Orthographe', gram: 'Grammaire', textes: 'Lecture et textes', histogeo: 'Histoire-géo', sciences: 'Sciences', maths: 'Maths' };
+const TYPES_NOMS = { co: 'Question de cours', cu: 'Question culturelle', ex: 'Exercice' };
+const sansFleches = (t) => String(t || '').replace(/⟦[^⟧]*⟧/g, '');   /* les repères de flèche de l'orthographe (⟦mot⟧) : ils ne s'affichent pas, comme dans l'appli */
+const point = (t) => { t = String(t || '').trim(); return !t ? '' : /[.?!…:]$/.test(t) ? t : `${t}.`; };
+function numeroDe(id) {
+  const l = (window.SQ_LIENS || {})[id]; if (!l) return '';
+  const D = DONNEES[l[0]] && DONNEES[l[0]].__v; const k = D && D.N && D.N.n[l[1]];
+  return k ? `n° ${D.N.lettre}${k}` : '';
+}
+let voixOn = lit('superquiz-voix', true);
+const majVoixBtn = () => { const b = $('voix-btn'); if (b) { b.textContent = voixOn ? '🔊 Voix' : '🔇 Voix coupée'; b.setAttribute('aria-pressed', String(voixOn)); } };
+setTimeout(() => { const b = $('voix-btn'); if (!b) return; majVoixBtn(); b.addEventListener('click', () => { voixOn = !voixOn; ecrit('superquiz-voix', voixOn); if (!voixOn && 'speechSynthesis' in window) speechSynthesis.cancel(); majVoixBtn(); }); }, 0);
+function dire(t) {
+  if (!voixOn || !('speechSynthesis' in window) || !t) return;
+  speechSynthesis.cancel();
+  const v = speechSynthesis.getVoices().find((x) => /^fr/i.test(x.lang));
+  let d = t; try { if (window.MNEMO_PRON) d = window.MNEMO_PRON.fix(d, v || null); } catch (e) {}
+  const u = new SpeechSynthesisUtterance(d); u.lang = 'fr-FR'; if (v) u.voice = v; u.rate = 0.95;
+  setTimeout(() => speechSynthesis.speak(u), 120);
+}
+const texteDit = (h) => { const z = document.createElement('div'); z.innerHTML = h; z.querySelectorAll('.sq-imgs, figure, .sq-type').forEach((x) => x.remove()); z.querySelectorAll('.sq-phrase').forEach((x) => x.prepend(' ')); return z.textContent.replace(/\s+/g, ' ').trim(); };
 function questionSuivante(cat) {
   if (P.mode !== 'defi' && P.n >= P.total) { finPartie(); return; }
   let q0 = null, essais = 0;
@@ -478,8 +505,11 @@ function questionSuivante(cat) {
   P.q = q; P.posees.push(q[0]);
   montre('jeu');
   const [id, c, niv, texte, bonne, fausses, , , fig] = q;
-  $('cat').textContent = `${CATS[c].nom} · ${NIVEAUX.find((n) => n.id === niv).nom}${prog.ok[id] ? ' · ✔ déjà réussie' : prog.ko[id] ? ' · à revoir' : ''}`; $('cat').style.background = CATS[c].coul;
-  $('question').innerHTML = texte;
+  const app = ((window.SQ_LIENS || {})[id] || [])[0];
+  const sous = (c === 'fr' || c === 'cu') && SOUS[app] ? ` · ${SOUS[app]}` : '';
+  $('cat').textContent = `${CATS[c].nom}${sous} · ${NIVEAUX.find((n) => n.id === niv).nom}${prog.ok[id] ? ' · ✔ déjà réussie' : prog.ko[id] ? ' · à revoir' : ''}`; $('cat').style.background = CATS[c].coul;
+  const ty = (window.SQ_TYPES || {})[id], num = numeroDe(id);
+  $('question').innerHTML = `${ty || num ? `<span class="sq-type">${ty ? TYPES_NOMS[ty] : ''}${num ? `<span class="sq-num">${num}</span>` : ''}</span>` : ''}${texte}`;
   $('figure').innerHTML = fig || '';
   $('progression').textContent = progression();
   $('score').textContent = `${P.bonnes} bonne${P.bonnes > 1 ? 's' : ''} réponse${P.bonnes > 1 ? 's' : ''}`;
@@ -489,7 +519,7 @@ function questionSuivante(cat) {
   $('correction').classList.add('hidden'); $('suivant').classList.add('hidden');
   $('ecouter').textContent = '🔊 Écouter'; $('ecouter').title = 'Écouter la question';
   majCamembert();
-  if (window.speechSynthesis && speechSynthesis.speaking) speechSynthesis.cancel();
+  dire(`${point(q[7] || texteDit(texte).replace(/\s*…/g, ', …'))} ${choix.map((t) => texteDit(t)).join(' ? ')} ?`);
 }
 /* v7 (18 déc. 2026, demande de Stéphane) : la correction montre les mêmes images que celles vues dans les exercices
    et les diaporamas des applications (10e case d'une question : [[image, légende], …]). Toujours dans la correction :
@@ -513,7 +543,19 @@ function repond(b, juste) {
   $('reponses').querySelectorAll('.rep').forEach((x) => { x.disabled = true; if (P.choix[Number(x.dataset.i)] === bonne) x.classList.add('bonne'); });
   if (juste) { b.classList.add('bonne'); P.bonnes += 1; P.parCat[c][0] += 1; } else b.classList.add('fausse');
   let msg = juste ? `<strong>Bravo !</strong>${deja ? '' : ' <span class="coche">✔ Une question de plus dans ton bilan.</span>'} ` : `<strong>Ce n'est pas ça.</strong> La bonne réponse : <strong>${bonne}</strong>. `;
-  if (expl && plat(expl) !== plat(bonne)) msg += expl;
+  /* v22 : la phrase complète au tableau — le trou rempli par la bonne réponse, sinon la phrase-réponse de l'appli */
+  let e2 = sansFleches(expl || '');
+  const ph = /^\s*<span class="mnemo-phrase">([\s\S]*?)<\/span>/.exec(e2);
+  const qz = $('question'), ty = qz.querySelector('.sq-type'), tyH = ty ? ty.outerHTML : '';
+  const corps = String(P.q[3]);
+  const rep = `<span class="sq-rep">${bonne}</span>`;
+  let tableau = '';
+  if (/<span class="mm-trou">[^<]*<\/span>/.test(corps)) tableau = corps.replace(/<span class="mm-trou">[^<]*<\/span>/, rep);
+  else if (/…/.test(plat(corps)) && !/\?\s*$/.test(plat(corps))) tableau = corps.replace(/…/, rep);
+  if (tableau) { qz.innerHTML = tyH + tableau; if (ph) e2 = e2.replace(ph[0], ''); }
+  else if (ph) { qz.innerHTML = `${tyH}${corps}<span class="sq-phrase">${ph[1]}</span>`; e2 = e2.replace(ph[0], ''); }
+  else qz.innerHTML = `${tyH}${corps}<span class="sq-phrase">${bonne}</span>`;   /* au moins la bonne réponse au tableau */
+  if (e2.trim() && plat(e2) !== plat(bonne)) msg += e2;
   if (P.mode === 'defi' && juste && !P.parts[c]) {
     P.points[c] += 1;
     if (P.points[c] >= PARTS_POUR_GAGNER) { P.parts[c] = true; msg += `<br><strong>🎉 Tu gagnes la part ${CATS[c].nom} !</strong>`; }
@@ -525,6 +567,7 @@ function repond(b, juste) {
   $('ecouter').textContent = '🔊 Réécouter la question-réponse'; $('ecouter').title = 'Réécouter la question et la réponse';
   $('suivant').textContent = P.mode === 'defi' ? (Object.keys(P.parts).length === 6 ? 'Voir ma victoire →' : 'Retour à la roue →') : (P.n >= P.total ? 'Voir mon score →' : 'Question suivante →');
   majCamembert();
+  dire(`${juste ? 'Bravo !' : `Non. La bonne réponse : ${point(texteDit(bonne))}`} ${point(texteDit(qz.innerHTML))} ${texteDit(e2)}`);
 }
 $('suivant').addEventListener('click', () => {
   if (P.mode === 'defi') {
@@ -539,19 +582,17 @@ $('ecouter').addEventListener('click', () => {
   if (!('speechSynthesis' in window) || !P || !P.q) return;
   speechSynthesis.cancel();
   const [, , , texte, , , , voix] = P.q;
-  const reps = [...$('reponses').querySelectorAll('.rep')].map((b) => plat(b.innerHTML));
+  const reps = [...$('reponses').querySelectorAll('.rep')].map((b) => texteDit(b.innerHTML));
   /* v9 (23 déc. 2026) : la même prononciation que les autres applis (prononciation.js : règles, tables, réglages de l'atelier) */
   const v = speechSynthesis.getVoices().find((x) => /^fr/i.test(x.lang));
-  let dit = `${voix || plat(texte).replace(/…/g, ', …')}. ${reps.join(' ? ')} ?`;
+  let dit = `${point(voix || texteDit(texte).replace(/\s*…/g, ', …'))} ${reps.join(' ? ')} ?`;
   const corr = $('correction');
   if (corr && !corr.classList.contains('hidden')) {
     const c = corr.cloneNode(true); c.querySelectorAll('.sq-imgs').forEach((x) => x.remove());
     dit = `${voix || plat(texte).replace(/…/g, ', …')}. ${c.textContent.replace(/\s+/g, ' ').trim()}`;
   }
-  try { if (window.MNEMO_PRON) dit = window.MNEMO_PRON.fix(dit, v || null); } catch (e) {}
-  const u = new SpeechSynthesisUtterance(dit);
-  u.lang = 'fr-FR'; if (v) u.voice = v; u.rate = 0.95;
-  speechSynthesis.speak(u);
+  if (corr && !corr.classList.contains('hidden')) dit = `${point(texteDit($('question').innerHTML))} ${texteDit(corr.innerHTML.replace(/<strong>Bravo !<\/strong>/, '').replace(/<span class="coche">[\s\S]*?<\/span>/, ''))}`;
+  const avant = voixOn; voixOn = true; dire(dit); voixOn = avant; void v;
 });
 
 /* ---------- le camembert et la roue ---------- */

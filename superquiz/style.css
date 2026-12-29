@@ -159,3 +159,10 @@ main { padding:20px 14px 40px; }
 .jeu-jouer .jeu-nom { font-size:1.4rem; } .jeu-jouer .jeu-txt { color:rgba(255,255,255,.88); } .jeu-jouer .jeu-ico { font-size:2.2rem; }
 .lien-bilan { display:block; margin:14px auto 4px; background:none; border:0; color:var(--accent-dark); font:700 .92rem Arial,sans-serif; text-decoration:underline; cursor:pointer; }
 @media (max-width:640px) { .jeux { grid-template-columns:1fr !important; } }
+
+/* v11 (30 déc. 2026) : l'étiquette rose et le numéro, la phrase complète au tableau */
+.sq-type { display:block; font:700 .74rem Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; color:#ff9ec7; margin-bottom:8px; }
+.sq-num { font:400 .78rem monospace; letter-spacing:0; text-transform:none; color:rgba(244,241,230,.6); margin-left:10px; }
+.sq-rep { color:#ffe17a; font-weight:700; border-bottom:2px solid #ffe17a; }
+.sq-phrase { display:block; margin-top:12px; color:#ffe17a; font-size:.92em; }
+.haut-jeu .quitter + .quitter { margin-left:0; }
