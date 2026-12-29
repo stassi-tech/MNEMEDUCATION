@@ -307,6 +307,7 @@
 
   /* ---------- le jeu ---------- */
   const qz = { items: [], i: 0, rep: null };
+  window.QZ_TIRAGE = tirage;   /* 29 déc. 2026 : le super quiz de la partie y pioche ses questions de cours */
   window.QZ_TEXTES = (cle) => ['facile', 'moyen', 'difficile'].map((n, k) => ({ titre: `Quiz ${n}`, texte: '', niv: k, nb: NB[k], cle }));
   const QZ = () => qz.items[qz.i];
   window.showQuestionQZ = function () {

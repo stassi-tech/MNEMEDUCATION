@@ -52,7 +52,7 @@ function versLeTableau() {
    v122 : la voix traduit en phrases les « + » et les « = » des formules (voir formulesEnMots).
    v121 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation,
    fiche du joueur, scores) ; le choix droitier / gaucher est aussi dans Mes paramètres techniques.*/
-const APP_VERSION = 'v159';
+const APP_VERSION = 'v160';
 
 const $ = (id) => document.getElementById(id);
 
@@ -9464,4 +9464,127 @@ function fermeBilanTexte() {
   document.head.appendChild(st);
 })();
 
+try { dessinePortail(); } catch (e) {}
+
+/* ============================================================
+   29 déc. 2026 (Stéphane : « la même présentation pour toutes les applications : par thème, avec un super quiz
+   à la fin ») : MNEMOGRAM a son propre moteur (des textes à annoter, pas des listes de questions), il ne peut donc
+   pas utiliser themes.js tel quel. Même présentation, adaptée :
+   - un thème = un exercice (une notion), suivi de ses diaporamas s'il en a ;
+   - les révisions (de longs textes qui mêlent toutes les notions) restent, dans un dernier pavé « Réviser » ;
+   - le bilan de l'année et ses quiz disparaissent de l'accueil, comme dans les autres applications ;
+   - à la fin, un seul super quiz de 20 questions : du cours (les quiz de cours de la partie, et les questions du
+     bilan) et, pour un tiers au plus, de la culture, selon les cases cochées dans « Ton parcours ».
+   ============================================================ */
+(function themesGram() {
+  const SORTES = { personnage: 'personnages', oeuvre: 'œuvres d\'art', metier: 'métiers', technologie: 'technologie', loisir: 'loisirs', lecture: 'lire et voir' };
+  const NB = 20;
+  const st = document.createElement('style');
+  st.textContent = `.th-pave{grid-column:1/-1;border:2px solid var(--cta-dark,#4a3220);border-radius:6px;background:#fffdf9;overflow:hidden}
+  .th-pave>summary{list-style:none;cursor:pointer;background:var(--cta,#6b4a2b);color:#fff;padding:10px 16px 10px 10px;display:flex;align-items:center;gap:14px;min-height:64px}
+  .th-pave>summary::-webkit-details-marker{display:none}
+  .th-pave>summary .th-img{width:56px;height:56px;flex:0 0 56px;border-radius:6px;object-fit:cover;background:#f3e7cf;border:2px solid rgba(255,255,255,.55)}
+  .th-pave>summary .th-img-vide{display:flex;align-items:center;justify-content:center;font-size:26px}
+  .th-pave>summary .th-num{font:700 .8rem system-ui,sans-serif;opacity:.85;white-space:nowrap}
+  .th-pave>summary .th-titre{font:700 1.12rem system-ui,sans-serif;flex:1}
+  .th-pave>summary .th-ouvre{font-size:1.1rem;transition:transform .2s}
+  .th-pave[open]>summary .th-ouvre{transform:rotate(90deg)}
+  .th-corps{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px}
+  .th-corps .home-etape{grid-column:1/-1;margin:4px 0 0}
+  .th-corps .home-mode-button{padding:14px}
+  .th-super{grid-column:1/-1}.th-super .home-mode-button{padding:18px;font-size:1.05rem}
+  .dq-c::first-letter{text-transform:uppercase}
+  .dq-cult{display:block;font:700 .72rem system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#b0477a;margin-bottom:4px}
+  @media (max-width:900px){.th-corps{grid-template-columns:1fr}}
+  @media (max-width:520px){.th-pave>summary .th-img{width:44px;height:44px;flex-basis:44px}.th-pave>summary .th-titre{font-size:1rem}}`;
+  document.head.appendChild(st);
+  const EMO = { mots: '🔤', temps: '⏳', phrase: '✍️' };
+  const cachees = () => { try { return JSON.parse(localStorage.getItem('mnemo-affichage-prolongements') || '[]'); } catch (e) { return []; } };
+  const sorteDe = (sv) => (sv && sv.sorte) || (sv && sv.oeuvre ? 'oeuvre' : 'personnage');
+  const estEx = (e) => !e.savant && !e.bilan && !e.cours && !e.bilanTexte && !e.bilanQuiz && !e.avenir;
+  const bouton = (cl, attrs, nom, titre) => `<button type="button" class="home-mode-button${cl}" ${attrs}><span class="label"><strong>${nom}</strong><br>${titre}</span></button>`;
+  const mel = (a) => { const b = a.slice(); for (let k = b.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [b[k], b[j]] = [b[j], b[k]]; } return b; };
+  const net = (t) => String(t == null ? '' : t).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  function themesDe(cls, partie) {
+    const L = PARCOURS[partie] || [];
+    return L.map((e, k) => ({ e, k })).filter(({ e }) => e.classes.includes(cls) && estEx(e)).map(({ e, k }) => {
+      const films = []; for (let j = k + 1; j < L.length && L[j].savant; j++) if (L[j].classes.includes(cls)) films.push(j);
+      const sv = films.map((j) => diapoSavant(L[j].savant)).find((s) => s && s.portrait && s.portrait.src);
+      return { e, k, films, image: sv ? sv.portrait.src : '' };
+    });
+  }
+  /* les questions du super quiz, au format des petites fenêtres de questions (q, r, f, e) */
+  function questionsSuper(cls, partie) {
+    const cours = [];
+    /* le quiz facile n'a que huit questions : on en tire plusieurs, les exemples changent d'un tirage à l'autre */
+    for (let t = 0; t < 6; t++) try { (window.QZ_TIRAGE ? window.QZ_TIRAGE(`${cls}-${partie}`, 0) : []).forEach((it) => { if (it.t === 'qcm' && it.bon != null) cours.push({ q: it.q, r: net(it.bon), f: (it.choix || []).map(net).filter((c) => c !== net(it.bon)), e: it.expl || '' }); }); } catch (e) {}
+    const B = BILANS[`${cls}-${partie}`]; if (B && B.questions) cours.push(...B.questions.map((x) => ({ ...x, r: net(x.r), f: (x.f || []).map(net) })));
+    const cache = cachees(), L = PARCOURS[partie] || [];
+    const parSorte = {};
+    L.filter((e) => e.savant && e.classes.includes(cls)).forEach((e) => {
+      const sv = diapoSavant(e.savant); if (!sv || !sv.questions) return;
+      const so = sorteDe(sv); if (cache.includes(so)) return;
+      (parSorte[so] = parSorte[so] || []).push(...sv.questions.map((x) => ({ ...x, r: net(x.r), f: (x.f || []).map(net), v: net(x.v || x.q), q: `<span class="dq-cult">Question de culture</span>${x.q}` })));
+    });
+    const files = Object.values(parSorte).map((f) => mel(f)), U = [];
+    for (let i = 0; U.length < Math.round(NB / 3) && files.some((f) => f.length); i = (i + 1) % files.length) { const f = files[i]; if (f.length) U.push(f.pop()); }
+    const vus = new Set(), C = mel(cours).filter((x) => { const k = net(x.q); if (vus.has(k)) return false; vus.add(k); return true; }).slice(0, NB - U.length);
+    return mel([...C, ...U]);
+  }
+  function lanceSuper(cls, partie) {
+    const Q = questionsSuper(cls, partie); if (!Q.length) return;
+    diapoQuiz({ nom: `Super quiz : ${PARTIES_NOM[partie].toLowerCase()}`, estSuper: { cls, partie }, questions: Q });
+  }
+  const fin0 = diapoQuizFin;
+  diapoQuizFin = function () {
+    const sav = diapoQ.sav;
+    if (!sav || !sav.estSuper) { fin0.apply(this, arguments); return; }
+    const s = diapoQ.score, n = diapoQ.L.length;
+    $('dq-progres').textContent = '';
+    $('dq-corps').innerHTML = `<p class="dq-score">${s} bonne${s > 1 ? 's' : ''} réponse${s > 1 ? 's' : ''} sur ${n}</p>
+      <p class="dq-q">${s === n ? 'Un sans-faute : bravo !' : s >= Math.ceil(n * 0.6) ? 'Très bien !' : 'Revois les thèmes où tu as hésité, puis réessaie : tu feras mieux !'}</p>
+      <div class="diapo-fin"><button type="button" class="diapo-fin-b" data-a="encore">⟲ Un autre super quiz</button><button type="button" class="diapo-fin-b" data-a="fermer">✕ Fermer</button></div>`;
+    $('dq-corps').querySelector('[data-a="encore"]').addEventListener('click', () => lanceSuper(sav.estSuper.cls, sav.estSuper.partie));
+    $('dq-corps').querySelector('[data-a="fermer"]').addEventListener('click', () => $('diapo-quiz').classList.add('hidden'));
+    try { if (typeof saveScore === 'function') saveScore({ jeu: sav.nom, niveau: 0, score: s, total: n, erreurs: [], parNature: {}, date: new Date().toISOString() }); } catch (e) {}
+  };
+  function dessine() {
+    const cls = classeAccueil, C = CLASSES.find((c) => c.id === cls);
+    Object.keys(PARCOURS).forEach((partie) => {
+      const zone = document.querySelector(`[data-liste="${partie}"]`); if (!zone) return;
+      const T = themesDe(cls, partie); if (!T.length) return;
+      const L = PARCOURS[partie];
+      const rev = L.map((e, k) => ({ e, k })).filter(({ e }) => e.classes.includes(cls) && e.bilan && !e.cours && !e.avenir);
+      let html = `<p class="home-etape" style="grid-column:1/-1"><strong>${T.length} thèmes</strong> : ouvre un thème pour faire son exercice${T.some((t) => t.films.length) ? ' et voir ses diaporamas' : ''}.</p>`;
+      html += T.map((t, i) => {
+        const titre = String(t.e.titre);
+        const img = t.image ? `<img class="th-img" src="${esc(t.image)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;th-img th-img-vide&quot;>${EMO[partie]}</span>'" />` : `<span class="th-img th-img-vide">${EMO[partie]}</span>`;
+        return `<details class="th-pave" data-th="${t.e.jeu}"><summary>${img}<span class="th-num">Thème ${i + 1}</span><span class="th-titre">${titre}</span><span class="th-ouvre">▸</span></summary><div class="th-corps">
+          <p class="home-etape"><strong>Apprendre</strong> : l'exercice, avec quatre textes de plus en plus longs${t.films.length ? ', puis le diaporama' : ''}.</p>
+          ${t.e.avenir ? '' : bouton('', `data-partie-ex="${partie}" data-k="${t.k}" data-nom="Exercice"`, 'Exercice', titre)}${t.films.map((j) => diapoCaseAccueil(L[j], partie, j)).join('')}
+        </div></details>`;
+      }).join('');
+      if (rev.length) html += `<details class="th-pave" data-th="reviser"><summary><span class="th-img th-img-vide">🔁</span><span class="th-num">Réviser</span><span class="th-titre">Toutes les notions de la partie, mélangées</span><span class="th-ouvre">▸</span></summary><div class="th-corps">
+          <p class="home-etape"><strong>Réviser</strong> : des textes de plus en plus longs, où reviennent toutes les notions des thèmes.</p>
+          ${rev.map(({ e, k }, i) => bouton(' bilan', `data-partie-ex="${partie}" data-k="${k}" data-nom="Révision ${i + 1}"`, `Révision ${i + 1}`, e.titre)).join('')}
+        </div></details>`;
+      const choisies = Object.keys(SORTES).filter((s) => !cachees().includes(s));
+      html += `<p class="home-etape" style="grid-column:1/-1"><strong>Pour finir</strong> : toute la partie, mélangée.</p><div class="th-super">${bouton(' bilan quiz', `data-th-super="${partie}"`, '⭐ Super quiz', `${NB} questions au hasard : le cours de tous les thèmes${choisies.length ? `, et la culture que tu as cochée (${choisies.map((s) => SORTES[s]).join(', ')})` : ''}`)}</div>`;
+      zone.innerHTML = html;
+      try { const o = sessionStorage.getItem(`mnemogram-th-${partie}`); if (o) { const d = zone.querySelector(`[data-th="${o}"]`); if (d) d.open = true; } } catch (e) {}
+      zone.querySelectorAll('.th-pave').forEach((d) => d.addEventListener('toggle', () => { if (d.open) { zone.querySelectorAll('.th-pave').forEach((x) => { if (x !== d) x.open = false; }); try { sessionStorage.setItem(`mnemogram-th-${partie}`, d.dataset.th); } catch (e) {} } }));
+      zone.querySelectorAll('[data-partie-ex]').forEach((b) => b.addEventListener('click', () => {
+        const e = L[Number(b.dataset.k)];
+        if (e.savant) { diapoOuvreQuestions(e, partie); return; }
+        exerciceChoisi = { ...e, partie, titreComplet: `${C.nom} · ${PARTIES_NOM[partie]} · ${b.dataset.nom.toLowerCase()} : ${e.titre}` };
+        openGame(e.jeu);
+      }));
+      zone.querySelectorAll('[data-savant-voir]').forEach((b) => b.addEventListener('click', () => diapoLance(diapoSavant(L[Number(b.dataset.k)].savant), { depuis: 'parcours' })));
+      zone.querySelectorAll('[data-th-super]').forEach((b) => b.addEventListener('click', () => lanceSuper(cls, partie)));
+    });
+  }
+  const avant = dessinePortail;
+  dessinePortail = function () { avant.apply(this, arguments); try { dessine(); } catch (e) { console.warn(e); } };
+  window.MNEMOGRAM_THEMES = { questionsSuper, themesDe };
+})();
 try { dessinePortail(); } catch (e) {}
