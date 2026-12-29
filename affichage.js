@@ -487,7 +487,19 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
     ils: ['sont', 'ont'],
     elles: ['sont', 'ont'],
   };
-  const GARDE = (verbe0, pron, verbe = String(verbe0).replace(/^.*['’]/, '')) => !!(INV_OK[pron] && INV_OK[pron].includes(verbe.toLowerCase()));
+  /* 29 déc. 2026 (Stéphane) : LA LOI DE LA LIAISON. La voix lit bien toutes les inversions dès qu'on colle le son de liaison
+     au pronom (« dit-il » dit « di-tile », « prend-il » « pren-tile », « viennent-ils » « vienne-tiles », « résume-t-on »
+     « résume-ton ») : c'est fait plus bas, pour la voix seulement. Plus besoin de liste verbe par verbe : toute inversion
+     reste, et « est-ce qu'il / qu'elle / qu'on / qu'ils / qu'elles » + verbe conjugué reprend l'inversion. INV_OK reste
+     comme mémoire des verbes vérifiés un à un dans l'atelier phonétique. */
+  const PAS_VERBE = new Set(['ne', "n'", 'pas', 'plus', 'aussi', 'toujours', 'jamais', 'déjà', 'encore', 'bien', 'vraiment', 'souvent', 'alors', 'donc', 'enfin', 'ensuite', 'parfois', 'seulement', 'peut-être', 'également', 'tout', 'tous', 'très', 'que', 'qui', 'quand', 'comme', 'si', 'et', 'ou', 'mais']);
+  const GARDE = (verbe0, pron, verbe = String(verbe0).replace(/^.*['’]/, '').toLowerCase()) => {
+    if (INV_OK[pron] && INV_OK[pron].includes(verbe)) return true;
+    if (PAS_VERBE.has(verbe) || verbe.length < 2) return false;
+    if (/^(il|elle|on)$/.test(pron)) return /(?:[aeët]|[^aeiouy]d|c)$/.test(verbe);
+    if (/^(ils|elles)$/.test(pron)) return /nt$/.test(verbe);
+    return true;   /* je, tu, nous, vous : l'inversion simple, sans « t », se lit bien (« Que fais-tu ? ») */
+  };
   const inverse = (v, p) => `${v}-${/[ae]$/.test(v) ? 't-' : ''}${p}`;
   const CL = "(?:(?:l'|le |la |les |lui |leur |y |en |s'|se )?)";
   const reEstce = new RegExp(`(^|[\\s>(])(Qu'est-ce qu'|qu'est-ce qu'|Est-ce qu'|est-ce qu')(il|elle|on|ils|elles) (${CL})([\\p{L}]+)(?![\\p{L}'’-])`, 'gu');
@@ -1322,7 +1334,7 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
   /* 29 déc. 2026 (Stéphane) : une majuscule accentuée (« À », « É ») est lue « A accent grave ». Pour la voix seulement,
      on l'écrit en minuscule : « à », « école » se lisent normalement. Le texte affiché garde ses majuscules. */
   const majAccents = (t) => String(t).replace(/[ÀÂÄÉÈÊËÎÏÔÖÙÛÜÇŒÆ]/g, (c) => c.toLowerCase());
-  const INV_DIT = { il: 'tile', elle: 'telle', on: 'ton', ils: 'tile', elles: 'telles' };
+  const INV_DIT = { il: 'tile', elle: 'telle', on: 'ton', ils: 'tiles', elles: 'telles' };
   const inversionsDites = (t) => String(t).replace(/([\p{L}]+)-(?:t-)?(il|elle|on|ils|elles)(?![\p{L}'’-])/gu, (m, v, p) => {
     let b = v;
     if (/^est$/i.test(v)) return m;   /* « est-il », « est-elle » : déjà bien lus */

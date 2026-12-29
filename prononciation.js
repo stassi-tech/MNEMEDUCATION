@@ -89,7 +89,7 @@ function fix(text, voice) {
   /* 29 déc. 2026 (Stéphane) : une majuscule accentuée (« À », « É ») est lue « A accent grave ». Pour la voix seulement,
      on l'écrit en minuscule : « à », « école » se lisent normalement. Le texte affiché garde ses majuscules. */
   const majAccents = (t) => String(t).replace(/[ÀÂÄÉÈÊËÎÏÔÖÙÛÜÇŒÆ]/g, (c) => c.toLowerCase());
-  const INV_DIT = { il: 'tile', elle: 'telle', on: 'ton', ils: 'tile', elles: 'telles' };
+  const INV_DIT = { il: 'tile', elle: 'telle', on: 'ton', ils: 'tiles', elles: 'telles' };
   const inversionsDites = (t) => String(t).replace(/([\p{L}]+)-(?:t-)?(il|elle|on|ils|elles)(?![\p{L}'’-])/gu, (m, v, p) => {
     let b = v;
     if (/^est$/i.test(v)) return m;   /* « est-il », « est-elle » : déjà bien lus */

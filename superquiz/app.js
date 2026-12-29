@@ -305,7 +305,15 @@ const INV_OK = {
   ils: ['sont', 'ont'],
   elles: ['sont', 'ont'],
 };
-const GARDE_SQ = (verbe0, pron, verbe = String(verbe0).replace(/^.*['’]/, '')) => !!(INV_OK[pron] && INV_OK[pron].includes(verbe.toLowerCase()));
+/* 29 déc. 2026 (Stéphane) : la loi de la liaison (prononciation.js) fait bien lire toutes les inversions : plus de liste verbe par verbe */
+const PAS_VERBE_SQ = new Set(['ne', "n'", 'pas', 'plus', 'aussi', 'toujours', 'jamais', 'déjà', 'encore', 'bien', 'vraiment', 'souvent', 'alors', 'donc', 'enfin', 'ensuite', 'parfois', 'seulement', 'peut-être', 'également', 'tout', 'tous', 'très', 'que', 'qui', 'quand', 'comme', 'si', 'et', 'ou', 'mais']);
+const GARDE_SQ = (verbe0, pron, verbe = String(verbe0).replace(/^.*['’]/, '').toLowerCase()) => {
+  if (INV_OK[pron] && INV_OK[pron].includes(verbe)) return true;
+  if (PAS_VERBE_SQ.has(verbe) || verbe.length < 2) return false;
+  if (/^(il|elle|on)$/.test(pron)) return /(?:[aeët]|[^aeiouy]d|c)$/.test(verbe);
+  if (/^(ils|elles)$/.test(pron)) return /nt$/.test(verbe);
+  return true;
+};
 const inverse = (v, p) => `${v}-${/[ae]$/.test(v) ? 't-' : ''}${p}`;
 const CL = "(?:(?:l'|le |la |les |lui |leur |y |en |s'|se )?)";
 const reEstce = new RegExp(`(^|[\\s>(])(Qu'est-ce qu'|qu'est-ce qu'|Est-ce qu'|est-ce qu')(il|elle|on|ils|elles) (${CL})([\\p{L}]+)(?![\\p{L}'’-])`, 'gu');
