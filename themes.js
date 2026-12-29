@@ -159,7 +159,7 @@
         return `<details class="th-pave" data-th="${t.id}"><summary>${img}<span class="th-num">Thème ${i + 1}</span><span class="th-titre">${t.titre}</span><span class="th-ouvre">▸</span></summary><div class="th-corps">
           <p class="home-etape"><strong>Apprendre</strong> : l'exercice, avec des questions de plus en plus difficiles${t.films.length ? ', puis les diaporamas du thème' : ''}.</p>
           ${bouton('', `data-partie-ex="${partie}" data-k="${t.k}" data-nom="Exercice"`, 'Exercice', t.titre)}${t.films.map(caseFilm).join('')}
-          ${rappels(t).length ? `<p class="home-etape"><strong>Se rappeler</strong> : ${rappels(t).length > 1 ? 'des diaporamas' : 'un diaporama'} des années précédentes, qui ${rappels(t).length > 1 ? 'reviennent' : 'revient'} sur ce thème.</p>${rappels(t).map(caseRappel).join('')}` : ''}
+          ${rappels(t).map(caseRappel).join('')}
           ${!RICHE ? '' : `${chapitres(t.id).length ? `<p class="home-etape"><strong>Retenir</strong> : le bilan du thème (cours et culture). Les phrases en rouge sont l'essentiel ; le reste les prolonge.</p>
           <div class="th-fin">${bouton(' bilan bilan-lire', `data-th-bilan="${partie}|${t.id}"`, 'Bilan du thème', `${t.titre} : le cours et la culture`)}</div>` : ''}
           <p class="home-etape"><strong>Vérifier</strong> : trois quiz de plus en plus longs et difficiles, sur le cours et sur la culture que tu as choisie en haut de la page.</p>

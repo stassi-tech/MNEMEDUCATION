@@ -431,7 +431,7 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
     try { window.showResults = g; (0, eval)('showResults = window.showResults'); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', brancheSuivant); else brancheSuivant();
-  window.MNEMO_AFFICHAGE = { version: 'v14', sorteDe };
+  window.MNEMO_AFFICHAGE = { version: 'v15', sorteDe };
 })();
 
 /* ============================================================
@@ -478,12 +478,31 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
   /* 28 déc. 2026 (Stéphane) : « est-ce que » est parfois lourd. Avec être et avoir, l'inversion se lit bien :
      « Est-il… ? », « A-t-elle… ? », « Pourquoi a-t-on… ? ». On la garde, et on la rétablit là où une question
      avait été écrite « est-ce qu'il est / est-ce qu'elle a / est-ce qu'on a ». */
-  const GARDE = (verbe0, pron, verbe = String(verbe0).replace(/^.*['’]/, '')) => (/^est$/i.test(verbe) && /^(il|elle)$/.test(pron)) || (/^a$/i.test(verbe) && /^(il|elle|on)$/.test(pron));
-  const avecInversion = (t) => String(t)
-    .replace(/(Q|q)u'est-ce qu'(il|elle|on) (est|a)(?![\p{L}'’-])/gu, (m, Q, p, v) => (v === 'est' && p === 'on' ? m : `${Q}u'${v === 'a' ? 'a-t-' : 'est-'}${p}`))
-    .replace(/(E|e)st-ce qu'(il|elle|on) (est|a)(?![\p{L}'’-])/gu, (m, E, p, v) => (v === 'est' && p === 'on' ? m : `${v === 'a' ? (E === 'E' ? 'A' : 'a') + '-t-' : (E === 'E' ? 'E' : 'e') + 'st-'}${p}`));
+  /* 29 déc. 2026 : Stéphane a vérifié dans l'atelier phonétique que la voix lit bien ces inversions ; elles restent,
+     et une question écrite « est-ce qu'il fait / est-ce qu'on peut… » reprend l'inversion (« fait-il », « peut-on »). */
+  const INV_OK = {
+    il: ['est', 'a', 'appelle', 'arrive', 'compte', 'devient', 'dure', 'fait', 'faut', 'met', 'parle', 'passe', 'peut', 'prend', 'reçoit', 'rend', 'sert', 'va', 'vient'],
+    elle: ['est', 'a', 'arrive', 'compte', 'devient', 'dure', 'fait', 'met', 'parle', 'passe', 'peut', 'prend', 'reçoit', 'rend', 'sert', 'va'],
+    on: ['est', 'a', 'appelle', 'connaît', 'dit', 'doit', 'peut', 'sait', 'trouve'],
+    ils: ['sont', 'ont'],
+    elles: ['sont', 'ont'],
+  };
+  const GARDE = (verbe0, pron, verbe = String(verbe0).replace(/^.*['’]/, '')) => !!(INV_OK[pron] && INV_OK[pron].includes(verbe.toLowerCase()));
+  const inverse = (v, p) => `${v}-${/[ae]$/.test(v) ? 't-' : ''}${p}`;
+  const CL = "(?:(?:l'|le |la |les |lui |leur |y |en |s'|se )?)";
+  const reEstce = new RegExp(`(^|[\\s>(])(Qu'est-ce qu'|qu'est-ce qu'|Est-ce qu'|est-ce qu')(il|elle|on|ils|elles) (${CL})([\\p{L}]+)(?![\\p{L}'’-])`, 'gu');
+  const avecInversion = (t) => String(t).replace(reEstce, (m, b, ec, p, cl, v, pos, tout) => {
+    if (!GARDE(v, p)) return m;
+    const av = tout.slice(0, pos); if ((av.split('«').length - 1) > (av.split('»').length - 1)) return m;   /* phrase citée : on n'y touche pas */
+    const inv = `${cl}${inverse(v, p)}`;
+    const voy = /^[aeiouyàâéèêîïôû]/i.test(inv);
+    if (/^Qu'/.test(ec)) return `${b}${voy ? "Qu'" : 'Que '}${inv}`;
+    if (/^qu'/.test(ec)) return `${b}${voy ? "qu'" : 'que '}${inv}`;
+    if (/^E/.test(ec)) return `${b}${inv.charAt(0).toUpperCase()}${inv.slice(1)}`;
+    return `${b}${inv}`;
+  });
   function sansInversion(texte) {
-    if (typeof texte === 'string' && /st-ce qu'(il|elle|on) (est|a)/.test(texte)) texte = avecInversion(texte);
+    if (typeof texte === 'string' && /st-ce qu'(il|elle|on|ils|elles) /.test(texte)) texte = avecInversion(texte);
     if (typeof texte !== 'string' || texte.indexOf('?') < 0 || !/-(?:t-)?(?:il|elle|ils|elles|on|je|tu|nous|vous)(?![A-Za-zÀ-ÿ-])/.test(texte)) return texte;
     const L = 'A-Za-zÀ-ÖØ-öø-ÿœŒ';
     const re = new RegExp(`(^|[.!?…:;]\\s+|>\\s*)([^.!?…:;<>]*?)([${L}'’]+)-(?:t-)?(il|elle|ils|elles|on|je|tu|nous|vous)(?![${L}-])([^?]*?)(?=\\?)`, 'g');

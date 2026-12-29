@@ -22,7 +22,7 @@
    le total reste de 4 000 : on a retiré autant de questions fabriquées en français et en sciences.
    Une question : [identifiant, catégorie, niveau, question, bonne réponse, [mauvaises réponses], explication, voix, figure, images de la correction]
    ============================================================ */
-const APP_VERSION = 'v18';
+const APP_VERSION = 'v19';
 const $ = (id) => document.getElementById(id);
 const CATS = {
   fr: { nom: 'Français', court: 'Français', coul: '#9a5b2a' },
@@ -298,8 +298,29 @@ function progression() {
    par la tournure « est-ce que » (« Pourquoi est-ce que les villes attirent … ? »), mieux lue par la voix de synthèse.
    Ne touche jamais ce qui est entre guillemets « … » (phrases citées ou à étudier). */
 (function () { const st = document.createElement('style'); st.textContent = '.sq-ctx{display:inline-block;margin:0 0 6px;padding:2px 10px;border-radius:10px;background:rgba(255,255,255,.12);color:#ffd27a;font:600 .85rem system-ui,sans-serif}.sq-ctx.hidden{display:none}.rep::first-letter{text-transform:uppercase}'; document.head.appendChild(st); })();
-const GARDE_SQ = (verbe0, pron, verbe = String(verbe0).replace(/^.*['’]/, '')) => (/^est$/i.test(verbe) && /^(il|elle)$/.test(pron)) || (/^a$/i.test(verbe) && /^(il|elle|on)$/.test(pron));
+const INV_OK = {
+  il: ['est', 'a', 'appelle', 'arrive', 'compte', 'devient', 'dure', 'fait', 'faut', 'met', 'parle', 'passe', 'peut', 'prend', 'reçoit', 'rend', 'sert', 'va', 'vient'],
+  elle: ['est', 'a', 'arrive', 'compte', 'devient', 'dure', 'fait', 'met', 'parle', 'passe', 'peut', 'prend', 'reçoit', 'rend', 'sert', 'va'],
+  on: ['est', 'a', 'appelle', 'connaît', 'dit', 'doit', 'peut', 'sait', 'trouve'],
+  ils: ['sont', 'ont'],
+  elles: ['sont', 'ont'],
+};
+const GARDE_SQ = (verbe0, pron, verbe = String(verbe0).replace(/^.*['’]/, '')) => !!(INV_OK[pron] && INV_OK[pron].includes(verbe.toLowerCase()));
+const inverse = (v, p) => `${v}-${/[ae]$/.test(v) ? 't-' : ''}${p}`;
+const CL = "(?:(?:l'|le |la |les |lui |leur |y |en |s'|se )?)";
+const reEstce = new RegExp(`(^|[\\s>(])(Qu'est-ce qu'|qu'est-ce qu'|Est-ce qu'|est-ce qu')(il|elle|on|ils|elles) (${CL})([\\p{L}]+)(?![\\p{L}'’-])`, 'gu');
+const avecInversion = (t) => String(t).replace(reEstce, (m, b, ec, p, cl, v, pos, tout) => {
+  if (!GARDE_SQ(v, p)) return m;
+  const av = tout.slice(0, pos); if ((av.split('«').length - 1) > (av.split('»').length - 1)) return m;   /* phrase citée : on n'y touche pas */
+  const inv = `${cl}${inverse(v, p)}`;
+  const voy = /^[aeiouyàâéèêîïôû]/i.test(inv);
+  if (/^Qu'/.test(ec)) return `${b}${voy ? "Qu'" : 'Que '}${inv}`;
+  if (/^qu'/.test(ec)) return `${b}${voy ? "qu'" : 'que '}${inv}`;
+  if (/^E/.test(ec)) return `${b}${inv.charAt(0).toUpperCase()}${inv.slice(1)}`;
+  return `${b}${inv}`;
+});
 function sansInversion(texte) {
+  if (typeof texte === 'string' && /st-ce qu'(il|elle|on|ils|elles) /.test(texte)) texte = avecInversion(texte);   /* 29 déc. 2026 : les inversions vérifiées par Stéphane */
   if (typeof texte !== 'string' || texte.indexOf('?') < 0 || !/-(?:t-)?(?:il|elle|ils|elles|on|je|tu|nous|vous)(?![A-Za-zÀ-ÿ-])/.test(texte)) return texte;
   const L = 'A-Za-zÀ-ÖØ-öø-ÿœŒ';
   const re = new RegExp(`(^|[.!?…:;]\\s+|>\\s*)([^.!?…:;<>]*?)([${L}'’]+)-(?:t-)?(il|elle|ils|elles|on|je|tu|nous|vous)(?![${L}-])([^?]*?)(?=\\?)`, 'g');
