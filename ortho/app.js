@@ -86,7 +86,7 @@
    v42 : sur les boutons de l'accueil, en petit : combien de fois l'exercice a été fait et la moyenne (avec un compte)
 */
 /* v44 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v76';
+const APP_VERSION = 'v78';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -9425,6 +9425,934 @@ saveScore = async function (r) { const x = await portailSave0(r); if (portailSco
 const diapoDe = (nom) => (/^[aeiouyéèêàâîôûh]/i.test(nom) ? "d'" : 'de ');
 function diapoSavant(id) { return SAVANTS.find((s) => s.id === id); }
 /* l'entrée de la progression qui correspond à un savant (et sa partie) */
+/* ============================================================
+   29 déc. 2026 (Stéphane : « tu peux compléter les diaporamas dans les parties où il en manque ») : DIX NOUVEAUX DIAPORAMAS
+   pour l'orthographe, qui n'en avait que onze pour cinquante-cinq thèmes. Chacun a sa place d'origine (« apres ») et il est
+   remis, comme rappel, dans les thèmes d'autres niveaux (RAPPELS_THEMES), avec une introduction propre (liens-diapos.js).
+   ============================================================ */
+SAVANTS.push(...[
+ {
+  "niveau": "6e – 5e",
+  "nom": "Louis Braille",
+  "dates": "1809 – 1852",
+  "domaine": "L'écriture des aveugles",
+  "voix": "homme",
+  "id": "braille",
+  "partie": "regles",
+  "apres": "65-r45",
+  "titre": "Louis Braille, l'écriture en relief",
+  "retenir": "Aveugle depuis l'enfance, il a inventé en 1829 une écriture faite de six points en relief, que les aveugles lisent du bout des doigts ; chaque lettre, chaque accent y a son signe.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Le_monument_de_Braille_%C3%A0_Coupvray_CIPB0032.jpg?width=1280",
+   "leg": "Le monument de Louis Braille, à Coupvray, son village natal"
+  },
+  "texte": "Je m'appelle Louis Braille. Je suis né en 1809 à Coupvray, un village à l'est de Paris. Mon père était bourrelier : il fabriquait des harnais pour les chevaux. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Coupvray-06.jpg?width=1280 | Une plaque à Coupvray, en hommage à Louis Braille | 6] À trois ans, en jouant dans son atelier, je me suis blessé à l'œil avec un outil pointu, une alêne. L'infection a gagné mes deux yeux : à cinq ans, j'étais complètement aveugle. À dix ans, je suis entré à l'Institution royale des jeunes aveugles, à Paris. Les livres y étaient imprimés en grosses lettres en relief : ils étaient énormes, et on les lisait très lentement. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Comparative_Lettering_Hauy-Barbier-Braille.jpg?width=1280 | Trois écritures pour les aveugles : les lettres en relief, les points de Barbier, et les points de Braille | enchaîné 8] Un jour, un officier, Charles Barbier, est venu nous montrer une écriture faite de points, imaginée pour lire la nuit, sans lumière. Elle notait les sons, pas l'orthographe, et elle était compliquée. À quinze ans, j'ai eu une idée : une écriture avec seulement six points, rangés comme sur un domino. En les combinant, on obtient soixante-trois signes : toutes les lettres, les accents, la ponctuation, les chiffres, et même les notes de musique. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Louis_Braille%27s_slate.jpg?width=1280 | La tablette et le poinçon de Louis Braille, pour écrire les points en creux | enchaîné 8] J'ai publié ma méthode en 1829. Avec une tablette et un poinçon, les aveugles pouvaient enfin écrire eux-mêmes, et se relire du bout des doigts. Mon écriture ne note pas seulement les sons : elle respecte l'orthographe. Le s du pluriel, le e muet, l'accent de à ou de où, la différence entre ce et se, ses et ces : tout y est. Un élève aveugle apprend donc l'orthographe comme toi. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Braille_closeup.jpg?width=1280 | Une page écrite en braille | 6] Je suis devenu professeur dans mon école. Je suis mort à Paris en 1852, à quarante-trois ans. Aujourd'hui, mon écriture, le braille, est utilisée dans le monde entier. En 1952, mon corps a été transféré au Panthéon. [retour | 5]",
+  "questions": [
+   {
+    "q": "Comment est-ce que Louis Braille est devenu aveugle ?",
+    "r": "Il s'est blessé à l'œil avec un outil, à trois ans.",
+    "f": [
+     "Il est devenu aveugle en regardant le soleil.",
+     "Il est né aveugle."
+    ],
+    "e": "Il s'est blessé avec une <strong>alêne</strong>, dans l'atelier de son père ; l'infection a gagné ses deux yeux."
+   },
+   {
+    "q": "Combien de points est-ce que le braille utilise pour former chaque signe ?",
+    "r": "Il utilise six points.",
+    "f": [
+     "Il utilise douze points.",
+     "Il utilise trois points."
+    ],
+    "e": "Six points, rangés comme sur un domino, donnent <strong>soixante-trois</strong> combinaisons."
+   },
+   {
+    "q": "Comment est-ce qu'on lit le braille ?",
+    "r": "On le lit du bout des doigts.",
+    "f": [
+     "On le lit avec une loupe.",
+     "On le lit à voix haute seulement."
+    ],
+    "e": "Les points sont en relief : on les lit en les <strong>touchant</strong>."
+   },
+   {
+    "q": "Est-ce que le braille respecte l'orthographe ?",
+    "r": "Oui, il note toutes les lettres, même muettes, et les accents.",
+    "f": [
+     "Non, il note seulement les sons.",
+     "Non, il n'a pas d'accents."
+    ],
+    "e": "Le braille note <strong>l'orthographe</strong> : le s du pluriel, les accents, ce et se, ses et ces."
+   },
+   {
+    "q": "Où est-ce que Louis Braille repose depuis 1952 ?",
+    "r": "Il repose au Panthéon, à Paris.",
+    "f": [
+     "Il repose à Londres.",
+     "Il repose dans une cathédrale de Rome."
+    ],
+    "e": "Son corps a été transféré au <strong>Panthéon</strong> en 1952."
+   }
+  ],
+  "cours": [
+   3
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Claude Favre de Vaugelas",
+  "dates": "1585 – 1650",
+  "domaine": "Grammaire",
+  "voix": "homme",
+  "id": "vaugelas",
+  "partie": "regles",
+  "apres": "43-r6",
+  "titre": "Vaugelas et le bon usage",
+  "retenir": "Grammairien, l'un des premiers membres de l'Académie française, il a publié en 1647 les Remarques sur la langue françoise, où il décide des questions de langue d'après le bon usage.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Claude_Favre_de_Vaugelas_-_Versailles_MV_2891.png?width=1280",
+   "leg": "Claude Favre de Vaugelas en 1635, château de Versailles"
+  },
+  "texte": "Je m'appelle Claude Favre de Vaugelas. Je suis né en 1585 à Meximieux, dans la Bresse, une région qui est aujourd'hui dans le département de l'Ain. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Plaque_de_la_maison_natale_de_Vaugelas_%C3%A0_Meximieux.JPG?width=1280 | La plaque de ma maison natale, à Meximieux | 6] J'ai passé ma vie à Paris, à la cour, au service de grands seigneurs, comme Gaston d'Orléans, le frère du roi Louis XIII. À la cour, j'écoutais avec passion la façon dont on parlait. Au dix-septième siècle, la langue française hésitait encore sur beaucoup de points. Faut-il accorder le verbe avec le premier mot du sujet, ou avec son sens ? Faut-il dire la plupart des gens pense, ou pensent ? J'ai étudié des centaines de questions de ce genre. En 1634, je suis devenu l'un des premiers membres de l'Académie française, que le cardinal de Richelieu venait de fonder. J'y ai beaucoup travaillé au dictionnaire. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Remarque_sur_la_langue_fran%C3%A7aise.jpeg?width=1280 | Le frontispice de mes Remarques sur la langue françoise, en 1647 | enchaîné 8] En 1647, j'ai publié mon grand livre : les *Remarques sur la langue françoise*. Pour chaque question, je donnais ma réponse d'après le bon usage : la façon de parler des gens les plus cultivés de la cour, et la façon d'écrire des meilleurs auteurs de mon temps. Ce sont ces questions que je tranchais. Pour la plupart, la règle d'aujourd'hui est claire : le verbe se met au pluriel, parce que l'on pense à plusieurs personnes. On écrit donc : la plupart des gens pensent. Je ne voulais pas inventer des règles : je voulais observer l'usage, puis le noter clairement. Mon livre a guidé les écrivains et les grammairiens pendant plus d'un siècle. J'ai fini ma vie pauvre, poursuivi par mes créanciers. Je suis mort à Paris en 1650. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quel grand livre est-ce que Vaugelas a publié en 1647 ?",
+    "r": "Il a publié les <em>Remarques sur la langue françoise</em>.",
+    "f": [
+     "Il a publié le premier dictionnaire Larousse.",
+     "Il a publié un recueil de fables."
+    ],
+    "e": "Ses <strong><em>Remarques sur la langue françoise</em></strong> répondent à des centaines de questions de langue."
+   },
+   {
+    "q": "Sur quoi est-ce que Vaugelas fondait ses réponses ?",
+    "r": "Il les fondait sur le bon usage de la cour et des bons auteurs.",
+    "f": [
+     "Il les fondait sur les règles du latin seulement.",
+     "Il les fondait sur le tirage au sort."
+    ],
+    "e": "Il observait le <strong>bon usage</strong> : la façon de parler de la cour et d'écrire des meilleurs auteurs."
+   },
+   {
+    "q": "Quelle phrase est correcte, selon la règle d'aujourd'hui ?",
+    "r": "La plupart des gens pensent.",
+    "f": [
+     "La plupart des gens pense.",
+     "La plupart des gens penses."
+    ],
+    "e": "Avec <strong>la plupart</strong>, on pense à plusieurs personnes : le verbe se met au pluriel."
+   },
+   {
+    "q": "De quelle institution est-ce que Vaugelas a été l'un des premiers membres ?",
+    "r": "Il a été l'un des premiers membres de l'Académie française.",
+    "f": [
+     "Il a été l'un des premiers membres de l'Académie des sciences.",
+     "Il a été l'un des premiers membres du Parlement européen."
+    ],
+    "e": "Il est entré à l'<strong>Académie française</strong> dès sa fondation par Richelieu."
+   },
+   {
+    "q": "Où est-ce que Vaugelas est né ?",
+    "r": "Il est né à Meximieux, dans la Bresse.",
+    "f": [
+     "Il est né à Marseille.",
+     "Il est né à Bruxelles."
+    ],
+    "e": "Il est né à <strong>Meximieux</strong>, aujourd'hui dans le département de l'Ain."
+   }
+  ],
+  "cours": [
+   2
+  ]
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Bernard Pivot",
+  "dates": "1935 – 2024",
+  "domaine": "La dictée",
+  "voix": "homme",
+  "id": "pivot",
+  "partie": "lexique",
+  "apres": "65-mots",
+  "titre": "Bernard Pivot et les dictées",
+  "retenir": "Journaliste, il a animé l'émission de livres Apostrophes et créé en 1985 les Championnats de France d'orthographe, devenus les Dicos d'or : ses dictées ont fait aimer l'orthographe à des millions de gens.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Bernard_Pivot_2008.jpg?width=1280",
+   "leg": "Bernard Pivot à Paris, en 2008"
+  },
+  "texte": "Je m'appelle Bernard Pivot. Je suis né en 1935 à Lyon. J'ai grandi entre la ville et la campagne du Beaujolais, où ma famille avait des vignes. Je suis devenu journaliste. Je parlais des livres et des écrivains, d'abord dans les journaux, puis à la télévision. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Bernard_Pivot_1986.png?width=1280 | Bernard Pivot à Toulouse, en 1986 | 6] De 1975 à 1990, j'ai animé une émission très célèbre, *Apostrophes*. Chaque vendredi soir, des écrivains venaient parler de leurs livres. Des millions de Français la regardaient, et le lendemain, ils couraient chez le libraire. En 1985, j'ai eu une idée un peu folle : organiser un grand concours de dictée, les Championnats de France d'orthographe. Ils sont devenus ensuite les Dicos d'or. Des milliers de candidats, enfants et adultes, de France et de tous les pays où l'on parle français, ont participé. J'écrivais moi-même les dictées. Je les remplissais de pièges : des pluriels étranges, comme des choux, des hiboux et des bijoux ; des consonnes doubles, comme dans un appel ou une colonne ; des accords de participe passé ; des mots rares, que l'on cherchait dans le dictionnaire. Mais je voulais surtout que l'orthographe soit une fête. Une faute n'est pas un drame : c'est une occasion d'apprendre un mot et de comprendre une règle. Plus tard, j'ai été président de l'académie Goncourt, qui donne chaque année le plus célèbre prix littéraire de France. Je suis mort en 2024, à quatre-vingt-neuf ans. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quel grand concours est-ce que Bernard Pivot a créé en 1985 ?",
+    "r": "Il a créé les Championnats de France d'orthographe.",
+    "f": [
+     "Il a créé le Tour de France.",
+     "Il a créé un concours de chant."
+    ],
+    "e": "Il a créé les <strong>Championnats de France d'orthographe</strong>, devenus les Dicos d'or."
+   },
+   {
+    "q": "Comment s'appelait sa célèbre émission sur les livres ?",
+    "r": "Elle s'appelait <em>Apostrophes</em>.",
+    "f": [
+     "Elle s'appelait <em>Questions pour un champion</em>.",
+     "Elle s'appelait <em>Le Journal de midi</em>."
+    ],
+    "e": "De 1975 à 1990, il a animé <strong><em>Apostrophes</em></strong>."
+   },
+   {
+    "q": "Quel est le pluriel de « bijou » ?",
+    "r": "Le pluriel de « bijou » est « bijoux ».",
+    "f": [
+     "Le pluriel de « bijou » est « bijous ».",
+     "Le pluriel de « bijou » est « bijou »."
+    ],
+    "e": "Bijou, caillou, chou, genou, hibou, joujou, pou prennent un <strong>x</strong> au pluriel."
+   },
+   {
+    "q": "Pour Bernard Pivot, qu'est-ce qu'une faute d'orthographe ?",
+    "r": "C'est une occasion d'apprendre un mot et une règle.",
+    "f": [
+     "C'est un drame dont il faut avoir honte.",
+     "C'est une chose sans importance qu'on peut oublier."
+    ],
+    "e": "Il voulait que l'orthographe soit une <strong>fête</strong> : une faute est une occasion d'apprendre."
+   },
+   {
+    "q": "Dans quelle ville est-ce que Bernard Pivot est né ?",
+    "r": "Il est né à Lyon.",
+    "f": [
+     "Il est né à Lille.",
+     "Il est né à Bordeaux."
+    ],
+    "e": "Il est né à <strong>Lyon</strong>, en 1935."
+   }
+  ],
+  "cours": [
+   2
+  ]
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Correcteur",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-correcteur",
+  "partie": "regles",
+  "apres": "65-r3",
+  "titre": "Un métier : correcteur",
+  "retenir": "Dans les maisons d'édition et les journaux, le correcteur relit les textes avant l'impression et corrige les fautes d'accord, d'orthographe et de ponctuation, avec des signes dans la marge.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Epreuve_coup_de_d%C3%A9.png?width=1280",
+   "leg": "Une épreuve corrigée à la main : le poème de Mallarmé, Un coup de dés, avant son impression"
+  },
+  "texte": "Tu viens d'étudier l'accord de l'adjectif avec le nom. Il existe un métier où l'on traque ces fautes toute la journée : correcteur. Avant qu'un livre, un journal ou une affiche soient imprimés, le correcteur relit le texte mot à mot. On lui donne une épreuve : le texte tel qu'il sera imprimé. Il vérifie les accords : une maison blanche, des maisons blanches, des robes bleu marine. Il vérifie les accords du verbe avec son sujet, les participes passés, les homophones comme c'est et s'est. Il vérifie aussi la ponctuation, les majuscules et les accents. Quand il trouve une faute, il ne l'efface pas : il fait un petit signe dans le texte, et il écrit la correction dans la marge, avec des signes que tous les imprimeurs connaissent. Regarde cette épreuve d'un poème de Mallarmé : elle est couverte de corrections. Aujourd'hui, le correcteur travaille souvent sur un écran, mais son métier reste le même : un œil très attentif, une excellente connaissance des règles, et de bons dictionnaires toujours à portée de main.",
+  "questions": [
+   {
+    "q": "Que fait un correcteur ?",
+    "r": "Il relit les textes et corrige les fautes avant l'impression.",
+    "f": [
+     "Il répare les imprimantes.",
+     "Il écrit les romans à la place des écrivains."
+    ],
+    "e": "Le correcteur <strong>relit</strong> les textes et corrige les fautes avant qu'ils soient imprimés."
+   },
+   {
+    "q": "Quelle expression est bien accordée ?",
+    "r": "On écrit : des maisons blanches.",
+    "f": [
+     "On écrit : des maisons blanche.",
+     "On écrit : des maison blanches."
+    ],
+    "e": "L'adjectif s'accorde avec le nom : <strong>des maisons blanches</strong>."
+   },
+   {
+    "q": "Où est-ce que le correcteur écrit ses corrections, sur une épreuve ?",
+    "r": "Il les écrit dans la marge, avec des signes.",
+    "f": [
+     "Il les écrit au dos de la feuille.",
+     "Il les dit à voix haute, sans rien écrire."
+    ],
+    "e": "Il fait un signe dans le texte et écrit la correction <strong>dans la marge</strong>."
+   }
+  ],
+  "cours": [
+   1
+  ]
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Le correcteur orthographique",
+  "dates": "Aujourd'hui",
+  "domaine": "Technologie",
+  "voix": "homme",
+  "sorte": "technologie",
+  "id": "te-correcteur",
+  "partie": "regles",
+  "apres": "65-homo",
+  "titre": "Technologie : le correcteur orthographique",
+  "retenir": "Le correcteur orthographique de l'ordinateur souligne les mots qu'il ne trouve pas dans son dictionnaire ; mais il ne comprend pas toujours le sens, et il laisse passer beaucoup d'homophones mal choisis.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Correcteur.png?width=1280",
+   "leg": "Un mot souligné en rouge par le correcteur orthographique, avec des propositions"
+  },
+  "texte": "Tu viens d'étudier les homophones, comme quand et quant, plutôt et plus tôt. Sur un ordinateur ou un téléphone, un programme t'aide à les écrire : le correcteur orthographique. Les premiers correcteurs ont été créés par des informaticiens américains, dans les années soixante-dix. Leur idée était simple : comparer chaque mot tapé avec une longue liste de mots, un dictionnaire. Si le mot n'y est pas, il est souligné en rouge. Mais voilà le piège. Si tu écris : quand à moi, je reste, chaque mot existe dans le dictionnaire ! Le correcteur simple ne voit rien. Pourtant, il fallait écrire quant à moi, avec un t. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Spell_checker.jpg?width=1280 | Un poème anglais célèbre, plein de mots justes mais mal choisis, que le correcteur laisse passer | enchaîné 8] Des Anglais s'en sont amusés : ils ont écrit un poème entier avec des homophones mal choisis. Le correcteur ne trouve aucune faute, et pourtant presque chaque vers est faux ! Aujourd'hui, les correcteurs de grammaire sont plus malins : ils regardent les mots autour, et proposent souvent la bonne orthographe. Mais ils se trompent encore. Le dernier mot, c'est toi qui l'as : il faut comprendre le sens de la phrase pour choisir le bon homophone.",
+  "questions": [
+   {
+    "q": "Comment est-ce que le correcteur orthographique simple repère une faute ?",
+    "r": "Il cherche le mot dans son dictionnaire, et le souligne s'il ne le trouve pas.",
+    "f": [
+     "Il lit le texte à voix haute.",
+     "Il demande l'avis d'un professeur."
+    ],
+    "e": "Il compare chaque mot avec son <strong>dictionnaire</strong>."
+   },
+   {
+    "q": "Pourquoi est-ce qu'il laisse passer « quand à moi » ?",
+    "r": "Parce que chaque mot existe, même si le sens est faux.",
+    "f": [
+     "Parce qu'il n'aime pas la lettre q.",
+     "Parce qu'il ne lit jamais les petits mots."
+    ],
+    "e": "Chaque mot existe dans le dictionnaire : seul le <strong>sens</strong> montre qu'il fallait écrire quant."
+   },
+   {
+    "q": "Qui doit avoir le dernier mot sur l'orthographe d'un homophone ?",
+    "r": "C'est celui qui écrit, en comprenant le sens.",
+    "f": [
+     "C'est toujours l'ordinateur.",
+     "C'est le premier mot proposé par le téléphone."
+    ],
+    "e": "Il faut <strong>comprendre le sens</strong> de la phrase pour choisir le bon homophone."
+   }
+  ],
+  "cours": [
+   1
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Écrivain public",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "homme",
+  "sorte": "metier",
+  "id": "me-ecrivain-public",
+  "partie": "regles",
+  "apres": "cm-r7",
+  "titre": "Un métier : écrivain public",
+  "retenir": "L'écrivain public écrit des lettres pour ceux qui ne savent pas ou n'osent pas écrire : il choisit les bons mots et soigne l'orthographe, qui compte beaucoup dans une lettre officielle.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/110418_D%C6%B0%C6%A1ng_V%C4%83n_Ng%E1%BB%99_writing_letters_at_Ho_Chi_Minh_City_post_office.jpg?width=1280",
+   "leg": "Monsieur Dương Văn Ngộ, écrivain public à la grande poste de Hô Chi Minh-Ville, au Viêt Nam"
+  },
+  "texte": "Tu viens d'étudier ai et ais : je chanterai, je chanterais. Il existe un métier où l'on écrit ces terminaisons toute la journée : écrivain public. Autrefois, beaucoup de gens ne savaient pas écrire. Ils allaient voir un écrivain public, installé sur la place du marché, qui écrivait pour eux leurs lettres d'amour, de nouvelles ou de demande. Aujourd'hui encore, il existe des écrivains publics. Ils aident les personnes qui ont du mal avec l'écrit, ou avec la langue française : pour une lettre à l'administration, un dossier, une demande d'emploi. Regarde ce monsieur : pendant des années, à la grande poste de Hô Chi Minh-Ville, au Viêt Nam, il a écrit et traduit des lettres en français et en anglais pour les visiteurs. Dans une lettre, l'écrivain public doit choisir le bon temps. Je vous enverrai le dossier demain : c'est un futur, avec ai. Je souhaiterais un rendez-vous : c'est un conditionnel, plus poli, avec ais. Une erreur d'orthographe peut donner une mauvaise image de celui qui écrit : alors l'écrivain public relit toujours avec soin.",
+  "questions": [
+   {
+    "q": "Que fait un écrivain public ?",
+    "r": "Il écrit des lettres pour ceux qui en ont besoin.",
+    "f": [
+     "Il vend des journaux sur la place.",
+     "Il imprime des livres."
+    ],
+    "e": "L'écrivain public <strong>écrit des lettres</strong> pour les autres."
+   },
+   {
+    "q": "Dans « je souhaiterais un rendez-vous », à quel temps est le verbe ?",
+    "r": "Il est au conditionnel, plus poli.",
+    "f": [
+     "Il est au futur.",
+     "Il est au passé simple."
+    ],
+    "e": "Souhaiterais, avec <strong>ais</strong>, est au conditionnel : c'est une formule de politesse."
+   },
+   {
+    "q": "Comment écrit-on le verbe dans « Demain, je vous enverr… le dossier » ?",
+    "r": "On écrit « enverrai », au futur.",
+    "f": [
+     "On écrit « enverrais », au conditionnel.",
+     "On écrit « envoyerai »."
+    ],
+    "e": "Demain : c'est sûr, c'est le futur, <strong>enverrai</strong>."
+   }
+  ],
+  "cours": [
+   1
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Le Scrabble",
+  "dates": "Un jeu",
+  "domaine": "Loisir",
+  "voix": "femme",
+  "sorte": "loisir",
+  "id": "lo-scrabble",
+  "partie": "lexique",
+  "apres": "cm-doubles",
+  "titre": "Un loisir : le Scrabble",
+  "retenir": "Au Scrabble, on forme des mots avec des lettres tirées au hasard ; un mot mal orthographié est refusé : une consonne double oubliée, et tous les points sont perdus.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Festival_de_scrabble_Aix-les-Bains.jpg?width=1280",
+   "leg": "Une salle de tournoi au festival de Scrabble d'Aix-les-Bains"
+  },
+  "texte": "Tu viens d'étudier les consonnes doubles : un ballon, une colonne, apporter. Il existe un jeu où une consonne de trop ou de moins coûte cher : le Scrabble. Le Scrabble a été inventé aux États-Unis par un architecte, Alfred Butts, pendant les années trente, une période où il n'avait plus de travail. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Alfred_Butts_letter_frequencies.JPG?width=1280 | Le tableau d'Alfred Butts, qui a compté les lettres les plus fréquentes dans les journaux et le dictionnaire | enchaîné 8] Pour choisir combien de jetons donner à chaque lettre, il a compté, à la main, les lettres les plus fréquentes dans les journaux. Les lettres fréquentes rapportent peu de points ; les lettres rares en rapportent beaucoup. En français, le E vaut un point, mais le K, le W, le X, le Y et le Z en valent dix. Chaque joueur tire sept lettres et cherche à former un mot sur la grille. Mais attention : le mot doit exister, et il doit être parfaitement écrit. Si tu poses balon avec un seul l, le mot est refusé ! Les joueurs vérifient dans un dictionnaire officiel. Dans les pays où l'on parle français, beaucoup de joueurs pratiquent le Scrabble duplicate : tous les joueurs ont les mêmes lettres en même temps, et cherchent le meilleur mot. Il y a des tournois, et même des championnats du monde. C'est un jeu formidable pour apprendre l'orthographe des mots.",
+  "questions": [
+   {
+    "q": "Que se passe-t-il au Scrabble si un mot est mal orthographié ?",
+    "r": "Le mot est refusé, et il ne rapporte aucun point.",
+    "f": [
+     "Le mot rapporte la moitié des points.",
+     "On a le droit de le garder."
+    ],
+    "e": "Un mot mal écrit est <strong>refusé</strong>."
+   },
+   {
+    "q": "Combien de points est-ce que la lettre Z vaut au Scrabble en français ?",
+    "r": "Elle vaut dix points.",
+    "f": [
+     "Elle vaut un point.",
+     "Elle vaut cinq points."
+    ],
+    "e": "Les lettres rares, comme le <strong>Z</strong>, valent dix points."
+   },
+   {
+    "q": "Quel mot est bien écrit ?",
+    "r": "On écrit « ballon », avec deux l.",
+    "f": [
+     "On écrit « balon », avec un l.",
+     "On écrit « ballonn », avec deux n."
+    ],
+    "e": "<strong>Ballon</strong> s'écrit avec deux l."
+   }
+  ],
+  "cours": [
+   2
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Les mots croisés",
+  "dates": "Un jeu",
+  "domaine": "Loisir",
+  "voix": "homme",
+  "sorte": "loisir",
+  "id": "lo-mots-croises",
+  "partie": "lexique",
+  "apres": "43-prefixes",
+  "titre": "Un loisir : les mots croisés",
+  "retenir": "Les mots croisés, inventés en 1913 par Arthur Wynne, obligent à trouver un mot d'après sa définition, et à l'écrire exactement : une seule lettre fausse, et toute la grille s'écroule.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/First_crossword.png?width=1280",
+   "leg": "La première grille de mots croisés, publiée à New York en décembre 1913 (reconstitution)"
+  },
+  "texte": "Tu viens d'étudier les préfixes savants : hyper, hypo, anti, ante. Il existe un jeu où ces petits morceaux de mots sont précieux : les mots croisés. La première grille a été publiée le vingt et un décembre 1913, dans un journal de New York, par un journaliste né à Liverpool, Arthur Wynne. Elle avait la forme d'un losange. Le jeu a eu un succès immense, et il est arrivé en France dans les années vingt. Le principe est simple : pour chaque case, une définition. Le mot trouvé horizontalement croise un mot trouvé verticalement : ils partagent une lettre. Si tu te trompes d'une seule lettre, le mot qui croise devient impossible. Les auteurs de mots croisés adorent les définitions qui jouent avec les préfixes. Sous la peau : hypodermique. D'avant le déluge : antédiluvien. Contre le gel : antigel. Ne confonds pas anti, qui veut dire contre, et anté, qui veut dire avant ! L'écrivain Georges Perec a composé pendant des années des grilles pour un journal. Les mots croisés sont un jeu, mais aussi une école de vocabulaire et d'orthographe.",
+  "questions": [
+   {
+    "q": "Qui a publié la première grille de mots croisés ?",
+    "r": "C'est Arthur Wynne, en 1913, à New York.",
+    "f": [
+     "C'est Victor Hugo, à Paris.",
+     "C'est Alfred Butts, l'inventeur du Scrabble."
+    ],
+    "e": "La première grille a été publiée par <strong>Arthur Wynne</strong> en 1913."
+   },
+   {
+    "q": "Que veut dire le préfixe « anti » ?",
+    "r": "Il veut dire contre.",
+    "f": [
+     "Il veut dire avant.",
+     "Il veut dire sous."
+    ],
+    "e": "<strong>Anti</strong> veut dire contre, comme dans antigel ; anté veut dire avant."
+   },
+   {
+    "q": "Que se passe-t-il si on se trompe d'une lettre dans une grille ?",
+    "r": "Le mot qui croise devient impossible à écrire.",
+    "f": [
+     "Rien, la grille l'accepte.",
+     "On gagne un point bonus."
+    ],
+    "e": "Les mots se <strong>croisent</strong> : une lettre fausse bloque le mot voisin."
+   }
+  ],
+  "cours": [
+   1
+  ]
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "Sous-titreur",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-sous-titreur",
+  "partie": "regles",
+  "apres": "cm-r2",
+  "titre": "Un métier : sous-titreur",
+  "retenir": "Le sous-titreur écrit les sous-titres des films et des émissions : il doit écrire vite, court et sans faute, car on entend « il chante » et « ils chantent » de la même façon, mais on ne les écrit pas pareil.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Example_of_subtitles_%28Charade%2C_1963%29.jpg?width=1280",
+   "leg": "Des sous-titres au bas de l'image, dans un film de 1963"
+  },
+  "texte": "Tu viens d'étudier l'accord du verbe avec son sujet. Il existe un métier où ces accords sont écrits en grand, sous les yeux de tout le monde : sous-titreur. Quand un film est en langue étrangère, ou quand des personnes sourdes ou malentendantes regardent la télévision, des sous-titres apparaissent en bas de l'écran. Quelqu'un les a écrits : c'est le sous-titreur. Son travail est difficile. Les sous-titres doivent être courts : deux lignes au plus, pour qu'on ait le temps de les lire. Ils doivent apparaître exactement au moment où le personnage parle. Et ils doivent être sans faute, car des milliers de personnes les lisent ! Or, beaucoup d'accords ne s'entendent pas. Il chante et ils chantent se prononcent pareil. L'enfant joue et les enfants jouent aussi. Le sous-titreur doit toujours chercher le sujet du verbe pour bien l'accorder. Pour les personnes sourdes, il écrit aussi les bruits importants, entre parenthèses : une porte claque, le téléphone sonne. Grâce à lui, chacun peut suivre le film.",
+  "questions": [
+   {
+    "q": "Que fait un sous-titreur ?",
+    "r": "Il écrit les sous-titres des films et des émissions.",
+    "f": [
+     "Il traduit les livres de poésie seulement.",
+     "Il installe les écrans dans les cinémas."
+    ],
+    "e": "Le sous-titreur écrit les <strong>sous-titres</strong> qui apparaissent en bas de l'écran."
+   },
+   {
+    "q": "Pourquoi est-ce que l'accord du verbe est un piège pour le sous-titreur ?",
+    "r": "Parce que « il chante » et « ils chantent » se prononcent pareil.",
+    "f": [
+     "Parce que les verbes ne s'écrivent pas dans les sous-titres.",
+     "Parce qu'il écrit tout en majuscules."
+    ],
+    "e": "Beaucoup d'accords <strong>ne s'entendent pas</strong> : il faut chercher le sujet."
+   },
+   {
+    "q": "Quelle phrase est bien accordée ?",
+    "r": "Les enfants jouent dans le jardin.",
+    "f": [
+     "Les enfants joue dans le jardin.",
+     "Les enfants joues dans le jardin."
+    ],
+    "e": "Le sujet est les enfants, au pluriel : <strong>jouent</strong>."
+   }
+  ],
+  "cours": [
+   2
+  ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "La machine à écrire et le clavier",
+  "dates": "Hier et aujourd'hui",
+  "domaine": "Technologie",
+  "voix": "homme",
+  "sorte": "technologie",
+  "id": "te-clavier",
+  "partie": "regles",
+  "apres": "43-r1",
+  "titre": "Technologie : du clavier de la machine à écrire à celui de l'ordinateur",
+  "retenir": "Le clavier vient des machines à écrire du dix-neuvième siècle ; le clavier français AZERTY a des touches pour é, è, à, ù et ç, et depuis 2019 une nouvelle norme permet de taper facilement les majuscules accentuées.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/KB_France.svg?width=1280",
+   "leg": "Le clavier français AZERTY, avec ses touches é, è, à, ù et ç"
+  },
+  "texte": "Tu viens d'étudier é, er et ez. Sur ton clavier, é a sa propre touche : c'est l'une des particularités du clavier français. D'où vient-il ? [image: https://commons.wikimedia.org/wiki/Special:FilePath/Sholes_typewriter.jpg?width=1280 | Un des premiers modèles de machine à écrire de Christopher Sholes, aux États-Unis, vers 1870 | enchaîné 8] Les premières machines à écrire vendues en grand nombre ont été inventées aux États-Unis, par Christopher Sholes et ses associés, à la fin des années 1860. Leurs touches étaient rangées dans un ordre étonnant, Q, W, E, R, T, Y : le clavier QWERTY. En France, on a adapté ce clavier à la langue française : c'est le clavier AZERTY. On y a ajouté des touches pour les lettres accentuées les plus fréquentes : é, è, à, ù, et le ç. Mais une touche ne choisit pas pour toi ! Taper é au lieu de er, c'est écrire un participe passé au lieu d'un infinitif : il faut toujours réfléchir. Remplace par vendre ou par vendu : tu sauras quelle touche choisir. Il restait un problème : sur l'ancien clavier AZERTY, il était très difficile de taper une majuscule accentuée, comme le É de École. Pourtant, en français, les majuscules gardent leur accent. En 2019, une nouvelle norme française de clavier a été publiée pour régler ce problème, et pour taper facilement les guillemets français et d'autres signes.",
+  "questions": [
+   {
+    "q": "D'où vient le clavier de nos ordinateurs ?",
+    "r": "Il vient des machines à écrire du dix-neuvième siècle.",
+    "f": [
+     "Il vient des pianos du Moyen Âge.",
+     "Il a été inventé avec les téléphones portables."
+    ],
+    "e": "Le clavier vient des <strong>machines à écrire</strong> inventées à la fin du dix-neuvième siècle."
+   },
+   {
+    "q": "Quelle touche est propre au clavier français AZERTY ?",
+    "r": "La touche é.",
+    "f": [
+     "La touche ß.",
+     "La touche ñ."
+    ],
+    "e": "Le clavier français a des touches pour <strong>é, è, à, ù et ç</strong>."
+   },
+   {
+    "q": "Comment choisir entre « é » et « er » à la fin d'un verbe ?",
+    "r": "On remplace par « vendre » ou par « vendu ».",
+    "f": [
+     "On choisit la touche la plus proche.",
+     "On écrit toujours « é »."
+    ],
+    "e": "Si on peut dire vendre, on écrit <strong>er</strong> ; si on peut dire vendu, on écrit <strong>é</strong>."
+   }
+  ],
+  "cours": [
+   2
+  ]
+ }
+]);
+/* 29 déc. 2026 (Stéphane : « ok » pour une deuxième série) : SEPT DIAPORAMAS DE PLUS pour l'orthographe. */
+SAVANTS.push(...[
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Orthophoniste",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "id": "me-orthophoniste",
+  "partie": "lexique",
+  "apres": "ce-sons",
+  "titre": "Un métier : orthophoniste",
+  "retenir": "L'orthophoniste aide les enfants et les adultes qui ont du mal à parler, à lire ou à écrire ; il travaille beaucoup sur les sons et les lettres qui les écrivent.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Student_doing_speech_therapy%28GN08932%29.jpg?width=1280",
+   "leg": "Une séance d'orthophonie, vers 1945"
+  },
+  "texte": "Tu viens d'étudier un son qui peut s'écrire de plusieurs façons : o, au, eau. Pour certains enfants, c'est très difficile. Il existe un métier pour les aider : orthophoniste. L'orthophoniste reçoit des enfants qui ont du mal à prononcer certains sons, à lire, ou à écrire sans fautes. Parfois, c'est une dyslexie : les lettres et les sons se mélangent dans la tête. Pendant les séances, il propose des jeux. On écoute un son, on cherche toutes les façons de l'écrire : un bateau, un chapeau, une auto, un vélo. On classe les mots, on fabrique des listes, on invente des phrases. Petit à petit, l'enfant trouve des astuces pour se souvenir : le chat et la chatte, donc chat avec un t. Il progresse à son rythme. L'orthophoniste aide aussi les adultes, par exemple après un accident. C'est un métier de patience, qui demande de très bien connaître la langue française et ses sons.",
+  "questions": [
+   {
+    "q": "Qui est-ce que l'orthophoniste aide ?",
+    "r": "Il aide ceux qui ont du mal à parler, à lire ou à écrire.",
+    "f": [
+     "Il aide ceux qui ont mal aux dents.",
+     "Il aide ceux qui veulent apprendre à nager."
+    ],
+    "e": "L'orthophoniste aide ceux qui ont des difficultés avec la <strong>parole</strong>, la <strong>lecture</strong> ou l'<strong>écriture</strong>."
+   },
+   {
+    "q": "Quel mot s'écrit avec « eau » ?",
+    "r": "On écrit « bateau ».",
+    "f": [
+     "On écrit « vélo ».",
+     "On écrit « auto »."
+    ],
+    "e": "<strong>Bateau</strong> s'écrit avec eau ; vélo avec o ; auto avec au."
+   },
+   {
+    "q": "Comment se souvenir du t muet de « chat » ?",
+    "r": "On pense à « la chatte », où on l'entend.",
+    "f": [
+     "On le devine au hasard.",
+     "On regarde la couleur du chat."
+    ],
+    "e": "Le féminin <strong>chatte</strong> fait entendre le t."
+   }
+  ],
+  "cours": [
+   1
+  ],
+  "sorte": "metier"
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Les rébus",
+  "dates": "Un jeu",
+  "domaine": "Loisir",
+  "voix": "homme",
+  "id": "lo-rebus",
+  "partie": "lexique",
+  "apres": "ce-homolex",
+  "titre": "Un loisir : les rébus",
+  "retenir": "Un rébus écrit une phrase avec des dessins qui représentent des sons : il montre que deux mots qui se prononcent pareil ne s'écrivent pas forcément pareil.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/BilderdijkRebus1791.jpg?width=1280",
+   "leg": "Un rébus dessiné dans une lettre par le poète hollandais Bilderdijk, en 1791"
+  },
+  "texte": "Tu viens d'étudier les mots qui se prononcent pareil, comme ver, verre et vert. Il existe un jeu qui s'amuse justement avec les sons : le rébus. Dans un rébus, on remplace les mots par des dessins qui se prononcent de la même façon. Un chat, puis un pot : chat-pot, chapeau ! Un pain, puis un sapin : on entend pin deux fois, mais on ne l'écrit pas pareil. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Germain_Hardouyn_-_Book_of_Hours_-_Walters_9282.jpg?width=1280 | Un rébus à la dernière page d'un livre de prières imprimé à Paris en 1525 | 8] Les rébus sont très anciens. Il y a cinq siècles déjà, un imprimeur parisien en a caché un à la fin d'un livre de prières. Des poètes en dessinaient dans leurs lettres, pour amuser leurs amis. Le rébus est un jeu de sons, pas d'orthographe. Pour le résoudre, on dit les mots à voix haute. Mais pour écrire la phrase trouvée, il faut choisir la bonne orthographe : un ver de terre n'est pas un verre d'eau ! Essaie d'en inventer : c'est un excellent moyen de repérer les mots qui se prononcent pareil.",
+  "questions": [
+   {
+    "q": "Avec quoi est-ce qu'on écrit un rébus ?",
+    "r": "On l'écrit avec des dessins qui représentent des sons.",
+    "f": [
+     "On l'écrit avec des chiffres seulement.",
+     "On l'écrit à l'envers, dans un miroir."
+    ],
+    "e": "Le rébus remplace les mots par des <strong>dessins</strong> qui se prononcent pareil."
+   },
+   {
+    "q": "Quel mot donne le rébus « chat » + « pot » ?",
+    "r": "Il donne « chapeau ».",
+    "f": [
+     "Il donne « château ».",
+     "Il donne « chaton »."
+    ],
+    "e": "Chat-pot se prononce <strong>chapeau</strong>."
+   },
+   {
+    "q": "Dans « un verre d'eau », comment s'écrit « verre » ?",
+    "r": "On écrit « verre », avec deux r et un e.",
+    "f": [
+     "On écrit « ver », comme le ver de terre.",
+     "On écrit « vert », comme la couleur."
+    ],
+    "e": "Le récipient s'écrit <strong>verre</strong> ; ver de terre et vert ne s'écrivent pas pareil."
+   }
+  ],
+  "cours": [
+   2
+  ],
+  "sorte": "loisir"
+ },
+ {
+  "niveau": "CM1 – CM2",
+  "nom": "En classe, le travail des petits",
+  "dates": "Jean Geoffroy, 1889",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-geoffroy",
+  "partie": "lexique",
+  "apres": "cm-mots",
+  "titre": "Une œuvre : En classe, le travail des petits, de Jean Geoffroy",
+  "retenir": "Un tableau de Jean Geoffroy (1889) : une classe de petits écoliers penchés sur leur travail, au temps où l'école de Jules Ferry venait de devenir obligatoire.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Jean_Geoffroy_-_En_classe%2C_le_travail_des_petits.jpg?width=1280",
+   "leg": "Jean Geoffroy, En classe, le travail des petits, 1889"
+  },
+  "texte": "Tu viens d'apprendre une liste de mots par cœur. Les enfants de ce tableau faisaient la même chose, il y a plus d'un siècle. Ce tableau s'appelle *En classe, le travail des petits*. Il a été peint en 1889 par Jean Geoffroy, un peintre qui aimait représenter les enfants et l'école. Regarde ces petits écoliers, en blouse, assis sur de longs bancs de bois. Chacun est penché sur son ardoise ou sur son cahier. Certains s'appliquent, la langue entre les dents ; d'autres rêvent un peu. À cette époque, l'école venait de devenir gratuite, obligatoire et laïque, grâce aux lois de Jules Ferry. Tous les enfants de France apprenaient à lire, à écrire et à compter. On écrivait avec un porte-plume, que l'on trempait dans l'encrier. Chaque jour, il y avait une dictée, et l'on apprenait des listes de mots par cœur, avec leurs lettres muettes et leurs accents. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Cancre_Jean_Geoffroy.jpg?width=1280 | Un dessin de Jean Geoffroy : un petit écolier, l'air songeur, devant le tableau noir | 6] Jean Geoffroy a fait beaucoup d'autres images de l'école, comme ce petit garçon devant le tableau noir. Ses images ont été reproduites dans les livres et sur les murs des classes. [retour | 4]",
+  "questions": [
+   {
+    "q": "Qui a peint le tableau <em>En classe, le travail des petits</em> ?",
+    "r": "C'est Jean Geoffroy, en 1889.",
+    "f": [
+     "C'est Claude Monet, en 1872.",
+     "C'est Léonard de Vinci, en 1503."
+    ],
+    "e": "Le tableau a été peint par <strong>Jean Geoffroy</strong>, en 1889."
+   },
+   {
+    "q": "Avec quoi est-ce que les écoliers de cette époque écrivaient ?",
+    "r": "Ils écrivaient avec un porte-plume trempé dans l'encrier.",
+    "f": [
+     "Ils écrivaient avec un stylo à bille.",
+     "Ils écrivaient sur un ordinateur."
+    ],
+    "e": "On écrivait avec un <strong>porte-plume</strong> et de l'encre."
+   },
+   {
+    "q": "Que s'est-il passé pour l'école à l'époque de ce tableau ?",
+    "r": "Elle est devenue gratuite, obligatoire et laïque.",
+    "f": [
+     "Elle a été fermée pendant dix ans.",
+     "Elle est devenue réservée aux garçons."
+    ],
+    "e": "Avec les lois de <strong>Jules Ferry</strong>, l'école est devenue gratuite, obligatoire et laïque."
+   }
+  ],
+  "cours": [
+   2
+  ],
+  "oeuvre": true
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Raymond Queneau",
+  "dates": "1903 – 1976",
+  "domaine": "Jeux de langue",
+  "voix": "homme",
+  "id": "queneau",
+  "partie": "regles",
+  "apres": "65-homo",
+  "titre": "Raymond Queneau, le jongleur de mots",
+  "retenir": "Écrivain, il a joué avec la langue : Zazie dans le métro commence par « Doukipudonktan », écrit comme on le prononce, et ses Cent mille milliards de poèmes se composent en tournant des bandes de papier.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Raymond_Queneau_S.jpg?width=1280",
+   "leg": "Un portrait dessiné de Raymond Queneau, par Jean-Max Albert"
+  },
+  "texte": "Je m'appelle Raymond Queneau. Je suis né en 1903 au Havre, en Normandie. J'ai été employé de banque, journaliste, puis écrivain et éditeur à Paris. Toute ma vie, j'ai aimé jouer avec les mots. J'ai remarqué une chose : en français, on ne parle pas comme on écrit. Le français écrit est plein de lettres muettes et d'homophones que l'oreille ne distingue pas. En 1959, j'ai publié un roman, *Zazie dans le métro*. Il commence par un mot étrange : Doukipudonktan. Lis-le à voix haute : c'est d'où qu'ils puent donc tant, écrit comme on le prononce, sans aucune orthographe ! C'était une plaisanterie, mais aussi une façon de montrer combien l'orthographe est précieuse : sans elle, il faut tout lire à voix haute pour comprendre. Dans *Exercices de style*, j'ai raconté quatre-vingt-dix-neuf fois la même petite histoire, dans un autobus, de quatre-vingt-dix-neuf façons différentes. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Queneau_sonnets.jpg?width=1280 | Cent mille milliards de poèmes : chaque vers est sur une bande de papier qu'on peut tourner | enchaîné 8] En 1961, j'ai publié *Cent mille milliards de poèmes* : dix poèmes, dont chaque vers est imprimé sur une bande de papier. En tournant les bandes, on peut composer cent mille milliards de poèmes différents ! Il faudrait des millions d'années pour tous les lire. En 1960, avec mon ami François Le Lionnais, j'ai fondé l'Oulipo, un groupe d'écrivains qui inventent des contraintes pour écrire autrement. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Alphabet_Raymond_Queneau.jpg?width=1280 | Une page de l'Alphabet de Raymond Queneau, gravée par Claude Stassart-Springer | 6] Je suis mort à Paris en 1976. [retour | 5]",
+  "questions": [
+   {
+    "q": "Comment commence le roman <em>Zazie dans le métro</em> ?",
+    "r": "Il commence par « Doukipudonktan », écrit comme on le prononce.",
+    "f": [
+     "Il commence par « Il était une fois ».",
+     "Il commence par une liste de stations de métro."
+    ],
+    "e": "<strong>Doukipudonktan</strong> : d'où qu'ils puent donc tant, écrit sans orthographe."
+   },
+   {
+    "q": "Que montre ce mot étrange sur l'orthographe ?",
+    "r": "Sans orthographe, il faut tout lire à voix haute pour comprendre.",
+    "f": [
+     "L'orthographe ne sert à rien.",
+     "On peut écrire comme on veut dans un livre."
+    ],
+    "e": "L'orthographe aide à <strong>comprendre</strong> en lisant, sans passer par l'oreille."
+   },
+   {
+    "q": "Combien de fois Queneau raconte-t-il la même histoire dans <em>Exercices de style</em> ?",
+    "r": "Il la raconte quatre-vingt-dix-neuf fois.",
+    "f": [
+     "Il la raconte deux fois.",
+     "Il la raconte mille fois."
+    ],
+    "e": "Il raconte la même histoire de <strong>quatre-vingt-dix-neuf</strong> façons."
+   },
+   {
+    "q": "Comment fonctionnent les <em>Cent mille milliards de poèmes</em> ?",
+    "r": "On tourne des bandes de papier pour changer chaque vers.",
+    "f": [
+     "On jette des dés pour choisir les mots.",
+     "On les écoute à la radio."
+    ],
+    "e": "Chaque vers est sur une <strong>bande de papier</strong> : on les combine."
+   },
+   {
+    "q": "Quel groupe d'écrivains Queneau a-t-il fondé en 1960 ?",
+    "r": "Il a fondé l'Oulipo.",
+    "f": [
+     "Il a fondé l'Académie française.",
+     "Il a fondé la Pléiade."
+    ],
+    "e": "Avec François Le Lionnais, il a fondé l'<strong>Oulipo</strong>."
+   }
+  ],
+  "cours": [
+   1
+  ]
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "Calligraphe",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "id": "me-calligraphe",
+  "partie": "lexique",
+  "apres": "65-accents",
+  "titre": "Un métier : calligraphe",
+  "retenir": "Le calligraphe trace de belles lettres à la plume ou au pinceau ; pour lui, chaque accent, chaque cédille, chaque tréma fait partie du dessin du mot.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Calligraphers_Jean_Larshe_u_Katharina_Piper.jpg?width=1280",
+   "leg": "Deux calligraphes, lors d'une exposition internationale de calligraphie"
+  },
+  "texte": "Tu viens d'étudier les accents, le tréma et la cédille. Il existe un métier où ces petits signes sont dessinés avec un soin extrême : calligraphe. Le mot calligraphie vient du grec : kallos, la beauté, et graphein, écrire. C'est l'art de la belle écriture. Au Moyen Âge, des moines copiaient les livres à la main, en traçant chaque lettre à la plume. Ils ornaient les premières lettres de dessins et de couleurs : ce sont les lettrines. Aujourd'hui, le calligraphe écrit des diplômes, des cartes d'invitation, des affiches, des enseignes, ou crée des œuvres d'art. Il travaille avec des plumes de formes différentes, des encres et des pinceaux. Pour lui, un accent n'est pas un détail : il fait partie du dessin du mot. Un é sans son accent aigu, un ç sans sa cédille, un maïs sans son tréma, c'est un mot mal écrit, et un dessin raté. Le calligraphe doit donc connaître parfaitement l'orthographe : une faute, et toute la page est à recommencer !",
+  "questions": [
+   {
+    "q": "Que veut dire le mot « calligraphie » ?",
+    "r": "Il veut dire l'art de la belle écriture.",
+    "f": [
+     "Il veut dire l'art de la belle musique.",
+     "Il veut dire l'art de bien calculer."
+    ],
+    "e": "Kallos, la beauté, et graphein, écrire : la <strong>belle écriture</strong>."
+   },
+   {
+    "q": "Quel signe porte le mot « maïs » ?",
+    "r": "Il porte un tréma sur le i.",
+    "f": [
+     "Il porte une cédille sous le a.",
+     "Il porte un accent grave sur le s."
+    ],
+    "e": "Le <strong>tréma</strong> indique qu'on prononce le a et le i séparément."
+   },
+   {
+    "q": "Que fait le calligraphe s'il fait une faute d'orthographe ?",
+    "r": "Il doit recommencer toute la page.",
+    "f": [
+     "Il la cache avec un dessin.",
+     "Il la laisse, car personne ne la voit."
+    ],
+    "e": "À la plume, on ne peut pas effacer : la page est <strong>à recommencer</strong>."
+   }
+  ],
+  "cours": [
+   1
+  ],
+  "sorte": "metier"
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Les SMS",
+  "dates": "Depuis 1992",
+  "domaine": "Technologie",
+  "voix": "homme",
+  "id": "te-sms",
+  "partie": "regles",
+  "apres": "43-homo",
+  "titre": "Technologie : les SMS et l'écriture abrégée",
+  "retenir": "Le premier SMS a été envoyé en 1992 ; pour écrire vite, on a inventé une écriture abrégée, qui joue avec les sons, mais l'orthographe reste indispensable dès qu'on écrit pour être bien compris.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Bjr_cv_%3F.png?width=1280",
+   "leg": "Bonjour, ça va ? écrit en langage SMS"
+  },
+  "texte": "Tu viens d'étudier des homophones difficiles : quel que, quelque, quoique, quoi que. Sur un téléphone, beaucoup de gens n'y font plus attention. Voici l'histoire des SMS. Le premier SMS a été envoyé le trois décembre 1992, en Angleterre, depuis un ordinateur vers un téléphone. Il disait simplement : joyeux Noël, en anglais. Au début, un SMS ne pouvait pas dépasser cent soixante caractères, et il fallait appuyer plusieurs fois sur la même touche pour obtenir une lettre. Alors les utilisateurs ont inventé une écriture abrégée, qui joue avec les sons : bjr pour bonjour, cv pour ça va, koi pour quoi, 2m1 pour demain. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Mobile_phone_text_messages.jpg?width=1280 | Des SMS sur l'écran d'un téléphone | enchaîné 8] Cette écriture est rapide, mais elle efface toutes les différences que l'orthographe permet de voir. Kel ke soit ton choix : quel que, ou quelque ? On ne sait plus ! Entre amis, l'écriture abrégée peut être un jeu. Mais dans une lettre de motivation, un devoir ou un message à un adulte, il faut écrire correctement : l'orthographe montre le respect pour celui qui lit, et elle évite les malentendus.",
+  "questions": [
+   {
+    "q": "Quand est-ce que le premier SMS a été envoyé ?",
+    "r": "Il a été envoyé en 1992.",
+    "f": [
+     "Il a été envoyé en 1950.",
+     "Il a été envoyé en 2010."
+    ],
+    "e": "Le premier SMS a été envoyé le trois décembre <strong>1992</strong>."
+   },
+   {
+    "q": "Que veut dire « bjr » en langage SMS ?",
+    "r": "Il veut dire « bonjour ».",
+    "f": [
+     "Il veut dire « bon retour ».",
+     "Il veut dire « bijou rare »."
+    ],
+    "e": "<strong>Bjr</strong> abrège bonjour."
+   },
+   {
+    "q": "Quelle phrase est bien écrite ?",
+    "r": "Quels que soient tes goûts, tu trouveras un livre.",
+    "f": [
+     "Quelque soient tes goûts, tu trouveras un livre.",
+     "Kel ke soit tes goûts, tu trouveras un livre."
+    ],
+    "e": "Devant le verbe être, on écrit <strong>quel que</strong>, accordé : quels que soient tes goûts."
+   }
+  ],
+  "cours": [
+   2
+  ],
+  "sorte": "technologie"
+ },
+ {
+  "niveau": "6e – 5e",
+  "nom": "La dictée vocale",
+  "dates": "Aujourd'hui",
+  "domaine": "Technologie",
+  "voix": "femme",
+  "id": "te-dictee-vocale",
+  "partie": "lexique",
+  "apres": "65-paronymes",
+  "titre": "Technologie : la dictée vocale",
+  "retenir": "Un logiciel de dictée vocale transforme la voix en texte écrit ; pour choisir entre des mots qui se prononcent pareil ou presque, il doit deviner le sens de la phrase, et il se trompe souvent.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Esquema_ASR.jpg?width=1280",
+   "leg": "Le schéma d'un logiciel de reconnaissance de la parole : analyser la voix, comparer à des modèles, reconnaître les mots"
+  },
+  "texte": "Tu viens d'étudier les homophones et les paronymes : censé et sensé, conjecture et conjoncture. Imagine maintenant une machine qui doit les écrire en t'écoutant : c'est la dictée vocale. Sur un téléphone ou un ordinateur, tu peux parler, et le texte s'écrit tout seul. Le logiciel découpe ta voix en petits sons, puis il cherche les mots qui leur correspondent. Mais en français, beaucoup de mots se prononcent pareil. Si tu dis : il est censé venir, la machine entend un son. Doit-elle écrire censé, avec un c, qui veut dire supposé, ou sensé, avec un s, qui veut dire raisonnable ? Pour choisir, le logiciel regarde les mots autour, et il calcule quelle phrase est la plus probable. Il a appris cela en lisant des millions de textes. Souvent, il trouve. Parfois, il se trompe, et la phrase devient absurde. C'est pourquoi il faut toujours relire un texte dicté. La machine entend les sons ; toi, tu comprends le sens, et c'est le sens qui décide de l'orthographe.",
+  "questions": [
+   {
+    "q": "Que fait un logiciel de dictée vocale ?",
+    "r": "Il transforme la voix en texte écrit.",
+    "f": [
+     "Il lit les livres à voix haute.",
+     "Il traduit les chansons."
+    ],
+    "e": "Il transforme la <strong>voix</strong> en <strong>texte</strong>."
+   },
+   {
+    "q": "Que veut dire « censé », avec un c ?",
+    "r": "Il veut dire supposé.",
+    "f": [
+     "Il veut dire raisonnable.",
+     "Il veut dire fatigué."
+    ],
+    "e": "<strong>Censé</strong> veut dire supposé ; sensé, avec un s, veut dire raisonnable."
+   },
+   {
+    "q": "Pourquoi faut-il relire un texte dicté à la machine ?",
+    "r": "Parce qu'elle entend les sons mais ne comprend pas toujours le sens.",
+    "f": [
+     "Parce qu'elle écrit toujours en majuscules.",
+     "Parce qu'elle oublie un mot sur deux."
+    ],
+    "e": "La machine se trompe entre les <strong>homophones</strong> : seul le sens décide."
+   }
+  ],
+  "cours": [
+   1
+  ],
+  "sorte": "technologie"
+ }
+]);
 function diapoEntreeParcours(sav) {
   if (!sav || !sav.id) return null;
   for (const partie of PARTIES) {
@@ -10494,16 +11422,21 @@ const RAPPELS_THEMES = {
    "estienne"
   ],
   "cm-grec": [
-   "larousse"
+   "larousse",
+   "me-calligraphe"
   ],
   "cm-homolex": [
-   "catach"
+   "catach",
+   "lo-rebus"
   ],
   "cm-affixes": [
    "me-boulanger"
   ],
   "cm-mots": [
    "regles:richelieu"
+  ],
+  "cm-doubles": [
+   "lo-mots-croises"
   ]
  },
  "65-lexique": {
@@ -10512,10 +11445,18 @@ const RAPPELS_THEMES = {
    "littre"
   ],
   "65-suffixes": [
-   "me-comptable"
+   "me-comptable",
+   "me-orthophoniste"
   ],
   "65-paronymes": [
    "catach"
+  ],
+  "65-pluriels": [
+   "lo-scrabble",
+   "lo-mots-croises"
+  ],
+  "65-mots": [
+   "oe-geoffroy"
   ]
  },
  "43-lexique": {
@@ -10529,17 +11470,46 @@ const RAPPELS_THEMES = {
   "43-nombres": [
    "tory",
    "me-comptable"
+  ],
+  "43-paronymes": [
+   "regles:te-correcteur",
+   "te-dictee-vocale"
+  ],
+  "43-mots": [
+   "pivot",
+   "oe-geoffroy"
+  ],
+  "43-prefixes": [
+   "me-orthophoniste"
   ]
  },
  "cm-regles": {
   "cm-homo": [
-   "merimee"
+   "merimee",
+   "lexique:te-dictee-vocale"
   ],
   "cm-r9": [
    "marot"
   ],
   "cm-r1": [
-   "lexique:voltaire-ortho"
+   "lexique:voltaire-ortho",
+   "te-clavier"
+  ],
+  "cm-r3": [
+   "me-correcteur"
+  ],
+  "cm-r5": [
+   "te-correcteur",
+   "braille"
+  ],
+  "cm-r4": [
+   "lexique:pivot"
+  ],
+  "cm-r2": [
+   "queneau"
+  ],
+  "cm-r7": [
+   "te-sms"
   ]
  },
  "65-regles": {
@@ -10548,7 +11518,18 @@ const RAPPELS_THEMES = {
    "marot"
   ],
   "65-r7": [
-   "lexique:voltaire-ortho"
+   "lexique:voltaire-ortho",
+   "te-sms"
+  ],
+  "65-r1": [
+   "me-ecrivain-public",
+   "te-clavier"
+  ],
+  "65-r2": [
+   "me-sous-titreur"
+  ],
+  "65-r6": [
+   "vaugelas"
   ]
  },
  "43-regles": {
@@ -10557,6 +11538,23 @@ const RAPPELS_THEMES = {
   ],
   "43-homo": [
    "richelieu"
+  ],
+  "43-r3": [
+   "me-correcteur"
+  ],
+  "43-r2": [
+   "me-sous-titreur",
+   "queneau"
+  ],
+  "43-r10": [
+   "me-ecrivain-public"
+  ],
+  "43-r7": [
+   "lexique:lo-scrabble"
+  ],
+  "43-r45": [
+   "braille",
+   "lexique:lo-rebus"
   ]
  },
  "ce-lexique": {
@@ -10564,7 +11562,8 @@ const RAPPELS_THEMES = {
    "catach"
   ],
   "ce-muette": [
-   "littre"
+   "littre",
+   "lo-scrabble"
   ],
   "ce-histoire": [
    "tory"
@@ -10573,7 +11572,8 @@ const RAPPELS_THEMES = {
    "larousse"
   ],
   "ce-mots": [
-   "regles:richelieu"
+   "regles:richelieu",
+   "oe-geoffroy"
   ],
   "ce-familles": [
    "me-comptable"
@@ -10581,10 +11581,23 @@ const RAPPELS_THEMES = {
  },
  "ce-regles": {
   "ce-r2": [
-   "lexique:voltaire-ortho"
+   "lexique:voltaire-ortho",
+   "me-sous-titreur"
   ],
   "ce-r1": [
-   "marot"
+   "marot",
+   "te-clavier"
+  ],
+  "ce-r3": [
+   "me-correcteur",
+   "lexique:pivot"
+  ],
+  "ce-homo": [
+   "te-correcteur",
+   "lexique:te-dictee-vocale"
+  ],
+  "ce-r5": [
+   "braille"
   ]
  }
 };
