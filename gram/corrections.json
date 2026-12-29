@@ -1,0 +1,734 @@
+{
+ "app": "gram",
+ "atelier": "",
+ "maj": "2026-12-29",
+ "racines": [
+  "SAVANTS",
+  "BILANS",
+  "CULTURE_SUPER"
+ ],
+ "modifs": {
+  "q1pguzml": {
+   "r": "C'est un livre de conjugaison",
+   "f": [
+    "C'est un atlas du monde",
+    "C'est un livre de cuisine"
+   ]
+  },
+  "q13a59lw": {
+   "r": "On cherche son modèle de conjugaison",
+   "f": [
+    "On cherche sa couleur",
+    "On cherche son nombre de lettres"
+   ]
+  },
+  "qaa9r4v": {
+   "r": "Il l'a écrite avec son frère Henri",
+   "f": [
+    "Il l'a écrite avec Victor Hugo",
+    "Il l'a écrite avec le roi"
+   ]
+  },
+  "qme135o": {
+   "r": "Il a publié les Remarques sur la langue françoise",
+   "f": [
+    "Il a publié un livre de recettes",
+    "Il a publié un atlas de la France"
+   ]
+  },
+  "q1dtydfz": {
+   "r": "C'est la façon la plus soignée de parler et d'écrire",
+   "f": [
+    "C'est la bonne façon d'utiliser un outil",
+    "C'est la politesse à table"
+   ]
+  },
+  "q6aent7": {
+   "r": "C'est le cardinal de Richelieu",
+   "f": [
+    "C'est Napoléon",
+    "C'est Charlemagne"
+   ]
+  },
+  "q1g4r3il": {
+   "r": "Il s'accorde avec le nom « fleurs »",
+   "f": [
+    "Il s'accorde avec le déterminant « des » seulement",
+    "Il ne s'accorde avec rien"
+   ]
+  },
+  "q157owhj": {
+   "r": "Il a traduit la vie d'Alexandre le Grand",
+   "f": [
+    "Il a traduit les fables de La Fontaine",
+    "Il a traduit la Bible"
+   ]
+  },
+  "qelbn3z": {
+   "r": "Ils ont publié la Grammaire générale et raisonnée",
+   "f": [
+    "Ils ont publié les Remarques sur la langue françoise",
+    "Ils ont publié le Dictionnaire de l'Académie"
+   ]
+  },
+  "q1jiak5c": {
+   "r": "Il a enseigné à Port-Royal des Champs",
+   "f": [
+    "Il a enseigné au Mont-Saint-Michel",
+    "Il a enseigné à Cluny"
+   ]
+  },
+  "qvkn6k7": {
+   "r": "Ils apprenaient d'abord à lire en français",
+   "f": [
+    "Ils apprenaient d'abord à lire en latin",
+    "Ils apprenaient d'abord à lire en grec"
+   ]
+  },
+  "qjs7pc7": {
+   "r": "Il a déchiffré les hiéroglyphes égyptiens",
+   "f": [
+    "Il a déchiffré l'alphabet grec",
+    "Il a déchiffré les runes des Vikings"
+   ]
+  },
+  "q3o2n1g": {
+   "r": "C'est la pierre de Rosette",
+   "f": [
+    "C'est la pierre philosophale",
+    "C'est la pierre de Carnac"
+   ]
+  },
+  "qa93fnv": {
+   "r": "Le même texte y est aussi écrit en grec",
+   "f": [
+    "Elle est gravée en français",
+    "C'est une carte de l'Égypte"
+   ]
+  },
+  "q1q4aakg": {
+   "r": "Ils mélangent des signes pour les sons et des signes pour le sens",
+   "f": [
+    "Ils mélangent seulement des dessins d'animaux",
+    "Ils mélangent seulement des lettres, comme notre alphabet"
+   ]
+  },
+  "q47q4x4": {
+   "r": "C'est le verbe avoir : on peut dire « il avait faim »",
+   "f": [
+    "C'est une préposition",
+    "C'est un nom"
+   ]
+  },
+  "q1qvdbvy": {
+   "r": "Ils commencent par « Il était une fois »",
+   "f": [
+    "Ils commencent par « Demain, je partirai »",
+    "Ils commencent par « Hier soir, j'ai vu »"
+   ]
+  },
+  "q1vdijj7": {
+   "r": "Il est à l'imparfait",
+   "f": [
+    "Il est au futur",
+    "Il est au présent"
+   ]
+  },
+  "qzh6tmz": {
+   "r": "C'est le Petit Chaperon rouge",
+   "f": [
+    "C'est Blanche-Neige et les sept nains",
+    "C'est le Vilain Petit Canard"
+   ]
+  },
+  "qi3ato7": {
+   "r": "Il sert à installer le décor et présenter les personnages",
+   "f": [
+    "Il sert à dire ce qui va se passer demain",
+    "Il sert à donner un ordre aux personnages"
+   ]
+  },
+  "q101qi4u": {
+   "r": "Il pensait que tous les mots ont les mêmes droits, les simples comme les rares",
+   "f": [
+    "Il pensait que seuls les mots nobles et rares méritent d'entrer dans un poème",
+    "Il pensait qu'il fallait supprimer les adjectifs pour écrire de beaux poèmes"
+   ]
+  },
+  "q14tcf81": {
+   "r": "Parce que c'était le bonnet des révolutionnaires : il voulait une révolution dans les mots",
+   "f": [
+    "Parce qu'il portait toujours un bonnet rouge pour écrire ses poèmes",
+    "Parce que son dictionnaire avait une couverture toute rouge"
+   ]
+  },
+  "q15v5osh": {
+   "r": "Il a vécu en exil sur l'île de Guernesey",
+   "f": [
+    "Il a vécu en exil en Amérique, à New York",
+    "Il a vécu en exil en Italie, à Rome"
+   ]
+  },
+  "q1g2is76": {
+   "r": "Elles reposent au Panthéon",
+   "f": [
+    "Elles reposent à Versailles",
+    "Elles reposent à Notre-Dame de Paris"
+   ]
+  },
+  "q1rb8zuz": {
+   "r": "Il s'appelle le Nautilus",
+   "f": [
+    "Il s'appelle le Titanic",
+    "Il s'appelle le Calypso"
+   ]
+  },
+  "qtb7x63": {
+   "r": "Elles sont au passé simple",
+   "f": [
+    "Elles sont au futur simple",
+    "Elles sont au présent de l'impératif"
+   ]
+  },
+  "q11mhm2w": {
+   "r": "Ils sont à l'imparfait",
+   "f": [
+    "Ils sont au passé simple",
+    "Ils sont au futur antérieur"
+   ]
+  },
+  "q1ha6x2o": {
+   "r": "Il parie de faire le tour de la Terre en quatre-vingts jours",
+   "f": [
+    "Il parie d'aller sur la Lune en quatre-vingts jours",
+    "Il parie de traverser l'océan à la nage en quatre-vingts jours"
+   ]
+  },
+  "q1vjwhh": {
+   "r": "Il est né à Nantes",
+   "f": [
+    "Il est né à Paris",
+    "Il est né à Marseille"
+   ]
+  },
+  "qgcxvqy": {
+   "r": "Parce que tout passe par les paroles des personnages, qui questionnent, s'étonnent et ordonnent",
+   "f": [
+    "Parce qu'un narrateur raconte toute l'histoire, du début à la fin",
+    "Parce que les acteurs lisent seulement des descriptions de paysages"
+   ]
+  },
+  "qbvycuo": {
+   "r": "Il découvre qu'il fait de la prose sans le savoir",
+   "f": [
+    "Il découvre qu'il sait parler toutes les langues du monde",
+    "Il découvre qu'il est le fils caché du roi"
+   ]
+  },
+  "qhtsm8n": {
+   "r": "On la surnomme la maison de Molière",
+   "f": [
+    "On la surnomme la maison de Victor Hugo",
+    "On la surnomme le palais du roi"
+   ]
+  },
+  "ql904yi": {
+   "r": "C'est un repas énorme, joyeux et abondant",
+   "f": [
+    "C'est un repas très léger, pris en silence",
+    "C'est un repas servi seulement aux enfants"
+   ]
+  },
+  "q1bsqau5": {
+   "r": "Il les fabriquait avec le latin et le grec, ou en déformant des mots pour faire rire",
+   "f": [
+    "Il les fabriquait en empruntant tous ses mots à l'anglais",
+    "Il les fabriquait en tirant des lettres au hasard dans un chapeau"
+   ]
+  },
+  "q8yi9m5": {
+   "r": "C'est le rire",
+   "f": [
+    "C'est la colère",
+    "C'est le silence"
+   ]
+  },
+  "q1wkpxh": {
+   "r": "Il est au conditionnel présent",
+   "f": [
+    "Il est au futur",
+    "Il est au passé simple"
+   ]
+  },
+  "qxkkx9o": {
+   "r": "On les tapait sur une machine à écrire",
+   "f": [
+    "On les tapait sur un téléphone",
+    "On les tapait sur une tablette"
+   ]
+  },
+  "q17ex4x7": {
+   "r": "J'ai appris que chaque mot a une nature et une fonction, et que les mots qui vont ensemble s'accordent",
+   "f": [
+    "J'ai appris que tous les mots se ressemblent et jouent exactement le même rôle dans la phrase",
+    "J'ai appris que seuls les verbes comptent, et que les autres mots ne servent pas à grand-chose"
+   ]
+  },
+  "q2tzzhz": {
+   "r": "La nature dit ce qu'est le mot ; la fonction, le rôle qu'il joue dans la phrase",
+   "f": [
+    "La nature dit si le mot est long ; la fonction, s'il est court",
+    "La nature dit si le mot est joli ; la fonction, s'il est utile"
+   ]
+  },
+  "q6ke28h": {
+   "r": "Ce sont le déterminant et l'adjectif, qui prennent le genre et le nombre du nom",
+   "f": [
+    "C'est seulement le nom, car le déterminant et l'adjectif ne changent jamais",
+    "C'est seulement le verbe, qui change selon le nom qui le suit"
+   ]
+  },
+  "q112rfo5": {
+   "r": "On le trouve en posant la question « qui est-ce qui ? » devant le verbe",
+   "f": [
+    "On le trouve en prenant toujours le dernier mot de la phrase",
+    "On le trouve en cherchant le mot qui a une majuscule"
+   ]
+  },
+  "qx4cumc": {
+   "r": "Elle sert à comprendre comment la phrase est construite, pour mieux lire et bien écrire",
+   "f": [
+    "Elle sert à coller des étiquettes sur les mots, sans que cela serve à rien d'autre",
+    "Elle sert à apprendre des mots difficiles pour les réciter par cœur"
+   ]
+  },
+  "q1kde4jl": {
+   "r": "Sa forme change selon le moment de l'action : passé, présent ou futur",
+   "f": [
+    "Sa première lettre change selon la longueur de la phrase",
+    "Rien du tout : un verbe s'écrit toujours de la même façon"
+   ]
+  },
+  "q6kudns": {
+   "r": "C'est son nom, celui qu'on trouve dans le dictionnaire, comme chanter",
+   "f": [
+    "C'est la forme du verbe au futur, comme chantera",
+    "C'est la dernière lettre du verbe, comme le r de chanter"
+   ]
+  },
+  "qi28dsi": {
+   "r": "On l'emploie pour une action qui durait ou se répétait dans le passé",
+   "f": [
+    "On l'emploie pour une action qui se passera demain",
+    "On l'emploie pour une action qui se passe en ce moment"
+   ]
+  },
+  "q1q54mux": {
+   "r": "Il se forme avec l'auxiliaire avoir ou être, suivi du participe passé",
+   "f": [
+    "Il se forme avec la terminaison -ait ajoutée au verbe",
+    "Il se forme avec le mot « demain » placé devant le verbe"
+   ]
+  },
+  "q1jyzm7i": {
+   "r": "Parce qu'il dit quand se passe l'action",
+   "f": [
+    "Parce qu'il dit qui fait l'action",
+    "Parce qu'il dit où se passe l'action"
+   ]
+  },
+  "q7al36p": {
+   "r": "Elle a un sens, commence par une majuscule et se termine par un point",
+   "f": [
+    "Elle contient toujours au moins dix mots, dont plusieurs verbes",
+    "Elle commence toujours par le mot « le » et finit par une virgule"
+   ]
+  },
+  "q17wfu34": {
+   "r": "Elle sert à poser une question",
+   "f": [
+    "Elle sert à donner un ordre",
+    "Elle sert à raconter une histoire"
+   ]
+  },
+  "qj3wkkc": {
+   "r": "On la rend négative avec ne… pas, ou un autre mot de négation",
+   "f": [
+    "On la rend négative en ajoutant un point d'exclamation à la fin",
+    "On la rend négative en mettant le verbe au futur"
+   ]
+  },
+  "q1mtr7a8": {
+   "r": "On les montre avec des guillemets, ou des tirets dans un dialogue",
+   "f": [
+    "On les montre avec des parenthèses autour de tout le texte",
+    "On les montre en écrivant ses paroles en majuscules"
+   ]
+  },
+  "qghl8l7": {
+   "r": "Parce qu'elle aide le lecteur à comprendre le texte",
+   "f": [
+    "Parce qu'elle rend le texte plus long",
+    "Parce qu'elle remplace les mots difficiles"
+   ]
+  },
+  "q14s9uf6": {
+   "r": "J'ai appris à distinguer mots variables et invariables, à reconnaître les fonctions et à faire tous les accords",
+   "f": [
+    "J'ai appris à écrire tous les mots en lettres attachées, sans jamais lever le crayon de la feuille",
+    "J'ai appris à trouver et à réciter les mots les plus longs de toute la langue française"
+   ]
+  },
+  "q1wqpntj": {
+   "r": "C'est un mot qui ne change jamais de forme, comme un adverbe ou une préposition",
+   "f": [
+    "C'est un mot qui change toujours de forme au pluriel et au féminin",
+    "C'est un mot qui n'a aucun sens et qu'on peut toujours supprimer"
+   ]
+  },
+  "q12z0q6o": {
+   "r": "Le complément de phrase peut être déplacé ou supprimé, pas le complément du verbe",
+   "f": [
+    "Le complément de phrase est toujours plus long que le complément du verbe",
+    "Le complément de phrase commence toujours par une majuscule"
+   ]
+  },
+  "q5ue0he": {
+   "r": "Il s'accorde avec le sujet",
+   "f": [
+    "Il s'accorde avec le verbe",
+    "Il s'accorde avec le complément de phrase"
+   ]
+  },
+  "qwsook9": {
+   "r": "Pour écrire juste, sans fautes d'accord",
+   "f": [
+    "Pour savoir combien de mots compte la phrase",
+    "Pour pouvoir supprimer les mots inutiles"
+   ]
+  },
+  "q13kay64": {
+   "r": "J'ai surtout appris à choisir le bon temps pour raconter une histoire au passé",
+   "f": [
+    "J'ai surtout appris à conjuguer tous les verbes uniquement au présent",
+    "J'ai surtout appris à éviter le passé dans tous les textes"
+   ]
+  },
+  "q1tvvb1x": {
+   "r": "L'imparfait décrit le décor qui dure ; le passé simple raconte les actions soudaines",
+   "f": [
+    "L'imparfait raconte l'avenir ; le passé simple raconte le présent",
+    "Il n'y en a aucune : on peut toujours employer l'un pour l'autre"
+   ]
+  },
+  "q1jef5rc": {
+   "r": "Il dit ce qui s'était passé avant une autre action passée",
+   "f": [
+    "Il dit ce qui se passera après demain",
+    "Il dit ce qui se passe exactement en ce moment"
+   ]
+  },
+  "q1u06jdi": {
+   "r": "Il sert à dire ce qui pourrait arriver, ou à faire une demande polie",
+   "f": [
+    "Il sert à donner un ordre, sans sujet exprimé",
+    "Il sert à raconter une action terminée dans le passé"
+   ]
+  },
+  "q11xb802": {
+   "r": "Il donne un ordre ou un conseil, sans sujet exprimé",
+   "f": [
+    "Il décrit toujours le décor d'une histoire",
+    "Il ne s'emploie qu'avec le pronom « je »"
+   ]
+  },
+  "q12fjqs9": {
+   "r": "J'ai découvert la phrase complexe, faite de plusieurs propositions, et deux façons de rapporter des paroles",
+   "f": [
+    "J'ai découvert que toutes les phrases doivent avoir exactement le même nombre de mots et de virgules",
+    "J'ai découvert que la ponctuation ne sert plus à rien dans une phrase complexe, très longue"
+   ]
+  },
+  "q1pahbha": {
+   "r": "C'est une phrase sans verbe conjugué",
+   "f": [
+    "C'est une phrase qui contient beaucoup de noms propres",
+    "C'est une phrase qui pose toujours une question"
+   ]
+  },
+  "q5b5r9g": {
+   "r": "On compte les verbes conjugués : un verbe, une proposition",
+   "f": [
+    "On compte les virgules de la phrase",
+    "On compte les mots qui commencent par une majuscule"
+   ]
+  },
+  "q18raakt": {
+   "r": "Ce sont des propositions reliées par une conjonction comme mais, et, car",
+   "f": [
+    "Ce sont des propositions séparées seulement par une virgule",
+    "Ce sont des propositions placées dans deux phrases différentes"
+   ]
+  },
+  "q7f3wx0": {
+   "r": "Le direct cite les paroles entre guillemets ; l'indirect les intègre à la phrase",
+   "f": [
+    "Le direct est toujours au futur ; l'indirect toujours au passé",
+    "Le direct s'écrit en majuscules ; l'indirect en minuscules"
+   ]
+  },
+  "qnl60e3": {
+   "r": "Ils représentent la boîte à outils de toute la grammaire du collège",
+   "f": [
+    "Ils représentent une liste de mots à oublier après la 6e",
+    "Ils représentent un jeu de devinettes sans lien avec l'écriture"
+   ]
+  },
+  "q1ekqy7r": {
+   "r": "Le COD se construit sans préposition, le COI avec une préposition",
+   "f": [
+    "Le COD est toujours un nom propre, le COI un nom commun",
+    "Le COD se place toujours avant le verbe, le COI toujours après"
+   ]
+  },
+  "q80t9vc": {
+   "r": "L'apposition est séparée du nom par une virgule",
+   "f": [
+    "L'apposition est toujours un verbe conjugué",
+    "L'apposition se place toujours en fin de phrase"
+   ]
+  },
+  "q1my86t0": {
+   "r": "Il s'accorde avec le COD, seulement s'il est placé avant le verbe",
+   "f": [
+    "Il s'accorde avec le sujet du verbe, dans tous les cas",
+    "Il ne s'accorde jamais, quelle que soit la phrase"
+   ]
+  },
+  "q12qhmkc": {
+   "r": "Non, et elles ont changé au fil du temps ; l'essentiel est de comprendre la phrase",
+   "f": [
+    "Oui, et ces étiquettes n'ont jamais changé depuis l'Antiquité grecque et latine",
+    "Non, et c'est bien la preuve que la grammaire ne sert à rien du tout"
+   ]
+  },
+  "q1dut4yq": {
+   "r": "J'ai appris les temps composés, le subjonctif, les sept modes, et le rôle des temps dans un récit",
+   "f": [
+    "J'ai appris seulement le présent de l'indicatif, pour tous les verbes des trois groupes",
+    "J'ai appris qu'il ne faut plus jamais employer le passé simple, jugé trop ancien et trop difficile"
+   ]
+  },
+  "q1ga58xq": {
+   "r": "Il exprime une action accomplie, antérieure à une autre",
+   "f": [
+    "Il exprime une action qui n'a jamais eu lieu",
+    "Il exprime une action qui se répète chaque jour"
+   ]
+  },
+  "q1g8u2z2": {
+   "r": "On l'emploie pour ce qui est souhaité, craint ou possible, souvent après que",
+   "f": [
+    "On l'emploie pour raconter les actions principales d'un récit",
+    "On l'emploie pour donner un ordre, sans sujet exprimé"
+   ]
+  },
+  "q1j7xz0t": {
+   "r": "Non : il peut exprimer une vérité générale, une habitude ou rendre un récit vivant",
+   "f": [
+    "Oui : il ne s'emploie jamais pour exprimer autre chose que le moment présent",
+    "Non : il exprime toujours le passé lointain, comme l'Antiquité"
+   ]
+  },
+  "q19xgiun": {
+   "r": "Il sert à décrire le décor, l'arrière-plan",
+   "f": [
+    "Il sert à raconter les actions soudaines du premier plan",
+    "Il sert à donner des ordres aux personnages"
+   ]
+  },
+  "q1nig36z": {
+   "r": "J'ai appris à compter ses propositions, dire comment elles sont reliées et reconnaître les subordonnées",
+   "f": [
+    "J'ai appris à la transformer toujours en plusieurs phrases simples, sans exception, pour la rendre plus claire",
+    "J'ai appris à supprimer toutes ses propositions sauf la première, qui est la seule importante"
+   ]
+  },
+  "q17qn5zh": {
+   "r": "On répond à la totale par oui ou non ; la partielle porte sur un élément",
+   "f": [
+    "La totale a toujours un point d'exclamation ; la partielle n'en a pas",
+    "La totale est au passé ; la partielle est au futur"
+   ]
+  },
+  "q2y98ol": {
+   "r": "C'est une proposition qui dépend d'une principale, introduite par un mot subordonnant",
+   "f": [
+    "C'est une proposition qui se suffit toujours à elle-même, sans aucune autre",
+    "C'est une proposition sans aucun verbe conjugué, comme une phrase nominale"
+   ]
+  },
+  "q1k31unm": {
+   "r": "Ils servent à exprimer le lien logique entre les idées",
+   "f": [
+    "Ils servent à remplacer les verbes conjugués",
+    "Ils servent à marquer la fin d'un paragraphe"
+   ]
+  },
+  "qpcgsbs": {
+   "r": "Les pronoms, et parfois les temps et les mots de temps",
+   "f": [
+    "Seulement la ponctuation, sans rien d'autre",
+    "Rien : on garde exactement les mêmes mots"
+   ]
+  },
+  "qpu7wzn": {
+   "r": "Elle devient un outil d'interprétation : on se demande pourquoi l'auteur a choisi tel mot",
+   "f": [
+    "Elle devient une simple liste d'étiquettes à coller, sans réfléchir au sens",
+    "Elle devient une matière qu'on abandonne pour ne faire que de l'orthographe"
+   ]
+  },
+  "qzwlhh2": {
+   "r": "Ils montrent le regard positif ou négatif de celui qui écrit",
+   "f": [
+    "Ils montrent l'âge exact de l'auteur du texte",
+    "Ils montrent le nombre de personnages du récit"
+   ]
+  },
+  "qs20o2s": {
+   "r": "Elle sert à rendre un texte plus concis, comme dans les titres de presse",
+   "f": [
+    "Elle sert à transformer tous les noms en verbes conjugués",
+    "Elle sert à allonger les phrases pour les rendre plus belles"
+   ]
+  },
+  "q1rm6ykt": {
+   "r": "Oui : le pouvoir est un nom, pouvoir est un verbe",
+   "f": [
+    "Non : un mot garde toujours la même nature",
+    "Oui, mais seulement les noms propres"
+   ]
+  },
+  "qf064z1": {
+   "r": "Parce que ces choix orientent la lecture et révèlent un point de vue",
+   "f": [
+    "Parce que les auteurs choisissent toujours leurs mots au hasard",
+    "Parce qu'il faut toujours supprimer les expansions d'un texte"
+   ]
+  },
+  "qm0ggme": {
+   "r": "Il m'apprend que choisir un temps, c'est faire un choix de sens",
+   "f": [
+    "Il m'apprend que tous les temps veulent dire exactement la même chose",
+    "Il m'apprend que le temps se choisit au hasard, selon la longueur du verbe"
+   ]
+  },
+  "q81ik5d": {
+   "r": "Le passé simple coupe l'action du présent ; le passé composé garde un lien avec le présent",
+   "f": [
+    "Le passé simple exprime le futur ; le passé composé exprime le présent",
+    "Il n'y en a aucune : ils s'emploient toujours l'un pour l'autre"
+   ]
+  },
+  "q1a24byf": {
+   "r": "C'est la façon de présenter un fait comme certain, probable, possible ou hypothétique",
+   "f": [
+    "C'est la façon d'écrire tout un texte uniquement au présent de l'indicatif",
+    "C'est la façon de supprimer tous les adjectifs et les adverbes d'un texte"
+   ]
+  },
+  "q1kq75na": {
+   "r": "Il se construit en associant les temps : si j'avais le temps, je viendrais",
+   "f": [
+    "Il se construit en mettant tous les verbes au passé simple",
+    "Il se construit en supprimant le mot si de la phrase"
+   ]
+  },
+  "qvib8pk": {
+   "r": "C'est faire passer tous ses verbes du système du présent à celui du passé, ou l'inverse",
+   "f": [
+    "C'est traduire un texte d'une langue étrangère vers le français, mot à mot",
+    "C'est recopier un texte sans rien y changer, en soignant seulement l'écriture"
+   ]
+  },
+  "qy86ljo": {
+   "r": "Il m'apprend qu'elle est un choix, et qu'on se demande toujours pourquoi l'auteur l'a fait",
+   "f": [
+    "Il m'apprend qu'elle est toujours la même, quel que soit le texte ou l'auteur",
+    "Il m'apprend qu'elle ne change jamais le sens de ce qu'on dit, quoi qu'on fasse"
+   ]
+  },
+  "qxxpa4p": {
+   "r": "On l'emploie pour mettre en valeur celui qui subit, ou effacer celui qui agit",
+   "f": [
+    "On l'emploie pour raconter une histoire au futur, sans aucun complément",
+    "On l'emploie pour poser une question sans point d'interrogation"
+   ]
+  },
+  "q1vfrhcj": {
+   "r": "C'est la voix du personnage mêlée à celle du narrateur, sans guillemets ni verbe de parole",
+   "f": [
+    "Ce sont des paroles toujours placées entre guillemets et suivies d'un tiret",
+    "C'est un dialogue entre deux narrateurs qui ne parlent jamais aux personnages"
+   ]
+  },
+  "q12zj3k3": {
+   "r": "On peut l'exprimer de quatre façons : subordination, coordination, adverbe, préposition",
+   "f": [
+    "On peut l'exprimer d'une seule façon, avec une conjonction de subordination",
+    "On peut l'exprimer de dix façons différentes, toutes avec des verbes"
+   ]
+  },
+  "qvpga4": {
+   "r": "Pour rendre une argumentation plus claire et plus convaincante",
+   "f": [
+    "Pour allonger un texte sans rien ajouter au sens",
+    "Pour éviter d'avoir à relier les idées entre elles"
+   ]
+  },
+  "q1ar0iww": {
+   "r": "C'est dessinateur de bandes dessinées",
+   "f": [
+    "C'est peintre en bâtiment",
+    "C'est architecte"
+   ]
+  },
+  "q16l12mw": {
+   "r": "C'est la reconnaissance de caractères",
+   "f": [
+    "C'est la compression",
+    "C'est le zoom"
+   ]
+  },
+  "q5l7hlk": {
+   "r": "Ce sont les modèles de langage",
+   "f": [
+    "Ce sont les antivirus",
+    "Ce sont les tableurs"
+   ]
+  },
+  "qirb0g9": {
+   "r": "Le temps ralentit à cause de la gravité très forte",
+   "f": [
+    "Le temps ralentit à cause du froid",
+    "Le temps ralentit à cause d'une panne des montres"
+   ]
+  },
+  "q12t84ov": {
+   "r": "C'est un logiciel de présentation",
+   "f": [
+    "C'est un tableur",
+    "C'est un navigateur"
+   ]
+  },
+  "q1deiqyt": {
+   "r": "C'est un battle de rap",
+   "f": [
+    "C'est un karaoké",
+    "C'est une chorale"
+   ]
+  }
+ },
+ "ajouts": []
+}

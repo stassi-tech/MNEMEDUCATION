@@ -65,7 +65,1846 @@
  ],
  "modifs": {
   "q1skefw2": {
-   "q": "D'où vient l'idée de la règle d'accord du participe passé que Clément Marot a fait entrer dans le français ?"
+   "q": "D'où vient l'idée de la règle d'accord du participe passé que Clément Marot a fait entrer dans le français ?",
+   "r": "Elle vient de la langue italienne, que Marot avait observée",
+   "f": [
+    "Elle vient du latin des moines du Moyen Âge",
+    "Elle vient de l'anglais des marins de Calais"
+   ]
+  },
+  "q17ktyrj": {
+   "r": "Il remplace un s disparu",
+   "f": [
+    "Il remplace un e disparu",
+    "Il ne remplace rien du tout"
+   ]
+  },
+  "qwbhyya": {
+   "r": "Le mot vient du grec",
+   "f": [
+    "Le mot vient de l'anglais",
+    "Le mot vient du latin"
+   ]
+  },
+  "q15ko00j": {
+   "r": "Il veut dire l'eau",
+   "f": [
+    "Il veut dire le ciel",
+    "Il veut dire la couleur"
+   ]
+  },
+  "q4gbgj7": {
+   "r": "Il veut dire le pied",
+   "f": [
+    "Il veut dire la pédale",
+    "Il veut dire le père"
+   ]
+  },
+  "qbsktyl": {
+   "r": "Il remplace le s de castellum",
+   "f": [
+    "Il remplace le l de castellum",
+    "Il ne remplace rien"
+   ]
+  },
+  "q1uqujp6": {
+   "r": "Il veut dire la langue",
+   "f": [
+    "Il veut dire le lien",
+    "Il veut dire la ligne"
+   ]
+  },
+  "qqyal0a": {
+   "r": "Il veut dire la voix, le son",
+   "f": [
+    "Il veut dire la lumière",
+    "Il veut dire la main"
+   ]
+  },
+  "qbwrc81": {
+   "r": "Il veut dire la lumière",
+   "f": [
+    "Il veut dire la peinture",
+    "Il veut dire le papier"
+   ]
+  },
+  "q1oylmwm": {
+   "r": "Il veut dire le temps",
+   "f": [
+    "Il veut dire la course",
+    "Il veut dire le nombre"
+   ]
+  },
+  "q1tpulei": {
+   "r": "Il veut dire la parole, l'étude",
+   "f": [
+    "Il veut dire la loi",
+    "Il veut dire le lieu"
+   ]
+  },
+  "qauuzkt": {
+   "r": "Il veut dire le fleuve",
+   "f": [
+    "Il veut dire la bouche",
+    "Il veut dire la boue"
+   ]
+  },
+  "q16tixiu": {
+   "r": "C'est le y",
+   "f": [
+    "C'est le c",
+    "C'est le r"
+   ]
+  },
+  "qfkzv4z": {
+   "r": "Il veut dire le livre",
+   "f": [
+    "Il veut dire la lettre",
+    "Il veut dire le bureau"
+   ]
+  },
+  "q1ki00tm": {
+   "r": "Il veut dire la mesure",
+   "f": [
+    "Il veut dire la mer",
+    "Il veut dire la marche"
+   ]
+  },
+  "qch4u43": {
+   "r": "Il veut dire l'animal",
+   "f": [
+    "Il veut dire le jardin",
+    "Il veut dire la cage"
+   ]
+  },
+  "q1yn2625": {
+   "r": "Le mot vient du grec pharmakon, le remède",
+   "f": [
+    "Le ph est plus joli",
+    "Le f n'existait pas"
+   ]
+  },
+  "q65yxjx": {
+   "r": "Il veut dire le peuple",
+   "f": [
+    "Il veut dire le diable",
+    "Il veut dire la maison"
+   ]
+  },
+  "q1hrg78": {
+   "r": "Il veut dire le lézard",
+   "f": [
+    "Il veut dire le dragon",
+    "Il veut dire l'oiseau"
+   ]
+  },
+  "qvhs2ps": {
+   "r": "Il veut dire la course, la piste",
+   "f": [
+    "Il veut dire le dromadaire",
+    "Il veut dire le toit"
+   ]
+  },
+  "qld0of8": {
+   "r": "Non, il ne prend pas d'accent",
+   "f": [
+    "Oui, il prend un accent aigu",
+    "Oui, il prend un accent grave"
+   ]
+  },
+  "qbpqrsx": {
+   "r": "C'est à cause du préfixe latin ad-",
+   "f": [
+    "C'est par hasard",
+    "C'est parce que ce sont des verbes"
+   ]
+  },
+  "q10sy0gp": {
+   "r": "Il veut dire qui mange",
+   "f": [
+    "Il veut dire qui vit",
+    "Il veut dire qui aime"
+   ]
+  },
+  "q1r4er50": {
+   "r": "Il veut dire qui tue",
+   "f": [
+    "Il veut dire qui soigne",
+    "Il veut dire qui attire"
+   ]
+  },
+  "q10160ue": {
+   "r": "Il veut dire l'eau",
+   "f": [
+    "Il veut dire l'air",
+    "Il veut dire la couleur"
+   ]
+  },
+  "q1sfz6rf": {
+   "r": "Il veut dire l'eau",
+   "f": [
+    "Il veut dire l'hélice",
+    "Il veut dire la vitesse"
+   ]
+  },
+  "q1eg2qc1": {
+   "r": "Il veut dire la vie",
+   "f": [
+    "Il veut dire la terre",
+    "Il veut dire le livre"
+   ]
+  },
+  "qh1du7c": {
+   "r": "Il veut dire le champ",
+   "f": [
+    "Il veut dire l'aigle",
+    "Il veut dire l'âge"
+   ]
+  },
+  "q1tdlw2y": {
+   "r": "C'est écrit à la main",
+   "f": [
+    "C'est écrit à la plume",
+    "C'est écrit avec la tête"
+   ]
+  },
+  "q1ta1wux": {
+   "r": "Il veut dire petite voix, qu'on rend plus forte",
+   "f": [
+    "Il veut dire voix lointaine",
+    "Il veut dire téléphone de poche"
+   ]
+  },
+  "q6fbend": {
+   "r": "Il marche sur quatre pieds",
+   "f": [
+    "Il marche sur quatre roues",
+    "Il marche sur deux pieds"
+   ]
+  },
+  "q1mgcygn": {
+   "r": "Il veut dire la sagesse",
+   "f": [
+    "Il veut dire la musique",
+    "Il veut dire la science des nombres"
+   ]
+  },
+  "qk47scr": {
+   "r": "Il veut dire l'être humain",
+   "f": [
+    "Il veut dire l'animal",
+    "Il veut dire la plante"
+   ]
+  },
+  "qvsiv5i": {
+   "r": "Il veut dire la feuille",
+   "f": [
+    "Il veut dire la fleur",
+    "Il veut dire le soleil"
+   ]
+  },
+  "q17ah368": {
+   "r": "Il veut dire le sang",
+   "f": [
+    "Il veut dire la douleur",
+    "Il veut dire la peau"
+   ]
+  },
+  "qtg71tu": {
+   "r": "Il veut dire l'enfant",
+   "f": [
+    "Il veut dire le pied",
+    "Il veut dire la paix"
+   ]
+  },
+  "q1ttdg1n": {
+   "r": "C'est la science de la terre",
+   "f": [
+    "C'est la science de l'eau",
+    "C'est la science de la géométrie"
+   ]
+  },
+  "qf2g6rr": {
+   "r": "Il veut dire la lumière",
+   "f": [
+    "Il veut dire la photographie",
+    "Il veut dire la plante"
+   ]
+  },
+  "q153prq4": {
+   "r": "Il vit dans l'eau et sur terre",
+   "f": [
+    "Il vit deux fois plus longtemps",
+    "Il vit en troupeau"
+   ]
+  },
+  "q1co4lj9": {
+   "r": "Il veut dire le côté",
+   "f": [
+    "Il veut dire le lait",
+    "Il veut dire la latitude"
+   ]
+  },
+  "q33vxbf": {
+   "r": "Il veut dire en arrière",
+   "f": [
+    "Il veut dire en avant",
+    "Il veut dire de nouveau"
+   ]
+  },
+  "q13d1bmy": {
+   "r": "Il veut dire à travers, au-delà",
+   "f": [
+    "Il veut dire sous",
+    "Il veut dire avant"
+   ]
+  },
+  "qp0qyo5": {
+   "r": "Ils n'ont pas de e final, sauf l'heure, la demeure et le beurre",
+   "f": [
+    "Ils ont toujours un e final",
+    "Ils prennent un s"
+   ]
+  },
+  "q1djq5sk": {
+   "r": "C'est un laboratoire",
+   "f": [
+    "C'est un couloir",
+    "C'est un miroir"
+   ]
+  },
+  "qrsje1i": {
+   "r": "Ils ont toujours un e final",
+   "f": [
+    "Ils n'ont jamais de e final",
+    "Ils prennent un s"
+   ]
+  },
+  "q159kwci": {
+   "r": "Ce sont des doublets : un mot populaire et un mot savant",
+   "f": [
+    "Ce sont des synonymes",
+    "Ce sont des homophones"
+   ]
+  },
+  "q4ul21b": {
+   "r": "On croyait qu'il venait de pondus, le poids",
+   "f": [
+    "On croyait qu'il venait de pes, pedis, le pied",
+    "On croyait qu'il venait de podium"
+   ]
+  },
+  "q8cszos": {
+   "r": "Il vient d'une confusion avec le latin legatum et le mot lais",
+   "f": [
+    "Il vient du verbe léguer",
+    "Il vient d'un pluriel ancien"
+   ]
+  },
+  "qllb50t": {
+   "r": "On voulait qu'on ne lise pas v, car u et v s'écrivaient pareil",
+   "f": [
+    "On voulait faire joli",
+    "On voulait marquer une origine grecque"
+   ]
+  },
+  "q1b2qz2f": {
+   "r": "On le croyait venu du grec, alors qu'il vient de l'arabe et du persan",
+   "f": [
+    "On le croyait venu du latin",
+    "On le croyait venu de l'anglais"
+   ]
+  },
+  "qkxqqpx": {
+   "r": "Il remplace un s, comme dans hospitalier",
+   "f": [
+    "Il remplace un e",
+    "Il remplace un h"
+   ]
+  },
+  "q11vatwu": {
+   "r": "Il remplace un s, comme dans bestial",
+   "f": [
+    "Il remplace un e",
+    "Il remplace un t"
+   ]
+  },
+  "q1i1m5ov": {
+   "r": "Il remplace un s, comme dans crustacé",
+   "f": [
+    "Il remplace un u",
+    "Il remplace un t"
+   ]
+  },
+  "q1kzf365": {
+   "r": "Il remplace un s, comme dans l'ancien asne",
+   "f": [
+    "Il remplace un a",
+    "Il remplace un n"
+   ]
+  },
+  "q1ucxvi7": {
+   "r": "L'ancien français disait disner",
+   "f": [
+    "Le i est long",
+    "Il vient du grec"
+   ]
+  },
+  "qmu28go": {
+   "r": "C'est graphein, écrire",
+   "f": [
+    "C'est graphis, le crayon",
+    "C'est phônê, la voix"
+   ]
+  },
+  "qb187n": {
+   "r": "Elle veut dire en haine",
+   "f": [
+    "Elle veut dire en dedans",
+    "Elle veut dire sans vie"
+   ]
+  },
+  "q9zgj3l": {
+   "r": "Il désignait un instrument de torture à trois pieux",
+   "f": [
+    "Il désignait un outil de paysan",
+    "Il désignait une charrue"
+   ]
+  },
+  "q17eyubk": {
+   "r": "Il veut dire le pain",
+   "f": [
+    "Il veut dire le pays",
+    "Il veut dire la paix"
+   ]
+  },
+  "q1mx9m04": {
+   "r": "Le nombre est un numéro : la quatre-vingtième page",
+   "f": [
+    "Il est seul",
+    "C'est une erreur"
+   ]
+  },
+  "q15kg9cj": {
+   "r": "Il s'écrit avec une minuscule : lundi",
+   "f": [
+    "Il s'écrit avec une majuscule : Lundi",
+    "Il s'écrit au pluriel : lundis"
+   ]
+  },
+  "qa76eed": {
+   "r": "Ce sont des paronymes",
+   "f": [
+    "Ce sont des homophones",
+    "Ce sont des mots de la même famille"
+   ]
+  },
+  "qnosd5k": {
+   "r": "C'est une lettre muette",
+   "f": [
+    "C'est une lettre double",
+    "C'est une lettre accentuée"
+   ]
+  },
+  "q1qju9ls": {
+   "r": "On cherche un mot de la même famille",
+   "f": [
+    "On cherche un mot qui rime avec lui",
+    "On cherche un mot plus court"
+   ]
+  },
+  "q1nu882z": {
+   "r": "Ils ont le même radical",
+   "f": [
+    "Ils ont la même première lettre",
+    "Ils ont le même nombre de lettres"
+   ]
+  },
+  "qwbv4el": {
+   "r": "C'est le radical",
+   "f": [
+    "C'est le préfixe",
+    "C'est le suffixe"
+   ]
+  },
+  "q1rllba2": {
+   "r": "C'est un préfixe",
+   "f": [
+    "C'est un suffixe",
+    "C'est un radical"
+   ]
+  },
+  "q1h3pklm": {
+   "r": "C'est un suffixe",
+   "f": [
+    "C'est un préfixe",
+    "C'est un radical"
+   ]
+  },
+  "q135gf1i": {
+   "r": "Il veut dire de nouveau",
+   "f": [
+    "Il veut dire le contraire",
+    "Il veut dire petit"
+   ]
+  },
+  "q1hzv9h1": {
+   "r": "Il veut dire le contraire",
+   "f": [
+    "Il veut dire de nouveau",
+    "Il veut dire très"
+   ]
+  },
+  "q1n4unrj": {
+   "r": "C'est la dérivation",
+   "f": [
+    "C'est la conjugaison",
+    "C'est l'accord"
+   ]
+  },
+  "q1e47lab": {
+   "r": "Ce sont des homophones",
+   "f": [
+    "Ce sont des mots de la même famille",
+    "Ce sont des synonymes"
+   ]
+  },
+  "qlfz32s": {
+   "r": "On regarde le sens de la phrase",
+   "f": [
+    "On regarde la longueur du mot",
+    "On regarde la première lettre"
+   ]
+  },
+  "qua1m6d": {
+   "r": "Il remplace souvent un s qui a disparu",
+   "f": [
+    "Il remplace souvent un e muet",
+    "Il remplace souvent un deuxième accent"
+   ]
+  },
+  "q5w159e": {
+   "r": "Il vient des mots latins dont ils sont tirés",
+   "f": [
+    "Il vient du grec",
+    "Il ne vient de nulle part"
+   ]
+  },
+  "q1ukv1wg": {
+   "r": "On ajoute une cédille",
+   "f": [
+    "On ajoute un accent",
+    "On ajoute un tréma"
+   ]
+  },
+  "q1tunrar": {
+   "r": "C'est un mot invariable",
+   "f": [
+    "C'est un mot variable",
+    "C'est un homophone"
+   ]
+  },
+  "qegpeni": {
+   "r": "On l'écrit quand on ne peut pas dire « avait »",
+   "f": [
+    "On l'écrit quand on peut dire « avait »",
+    "On l'écrit quand le mot est au pluriel"
+   ]
+  },
+  "qyrn38t": {
+   "r": "On écrit l'infinitif en -er",
+   "f": [
+    "On écrit le participe en -é",
+    "On écrit le verbe en -ez"
+   ]
+  },
+  "q12m465q": {
+   "r": "Il s'accorde avec le nom",
+   "f": [
+    "Il s'accorde avec le verbe",
+    "Il ne s'accorde avec rien"
+   ]
+  },
+  "q2exo09": {
+   "r": "Ils prennent un s",
+   "f": [
+    "Ils prennent un t",
+    "Ils ne prennent rien"
+   ]
+  },
+  "qap65pn": {
+   "r": "Ils prennent un x",
+   "f": [
+    "Ils prennent un s",
+    "Ils ne prennent rien"
+   ]
+  },
+  "qg8f1km": {
+   "r": "Il prend souvent un e",
+   "f": [
+    "Il prend souvent un s",
+    "Il prend souvent un x"
+   ]
+  },
+  "q134zlqe": {
+   "r": "On écrit ses pour dire les siens, à lui ou à elle",
+   "f": [
+    "On écrit ses pour ceux que je montre",
+    "On écrit ses pour dire il est"
+   ]
+  },
+  "q1whzqw": {
+   "r": "On écrit ces quand on montre quelque chose",
+   "f": [
+    "On écrit ces quand ce sont les siens",
+    "On écrit ces pour le verbe être"
+   ]
+  },
+  "q1py5qmp": {
+   "r": "Il devient il, ce qui donne illisible",
+   "f": [
+    "Il devient im, ce qui donne imlisible",
+    "Il reste in, ce qui donne inlisible"
+   ]
+  },
+  "qcvf5ox": {
+   "r": "Il devient ir, ce qui donne irréel",
+   "f": [
+    "Il devient il, ce qui donne ilréel",
+    "Il reste in, ce qui donne inréel"
+   ]
+  },
+  "q1xza6ek": {
+   "r": "Elle s'explique par le préfixe latin ad, qui a pris la première lettre du radical",
+   "f": [
+    "Elle s'explique par une erreur ancienne",
+    "Elle s'explique par l'influence de l'anglais"
+   ]
+  },
+  "q18m22j": {
+   "r": "Ils prennent le suffixe mission, avec deux s",
+   "f": [
+    "Ils prennent le suffixe mition",
+    "Ils prennent le suffixe mision"
+   ]
+  },
+  "q3c267u": {
+   "r": "Ils ne prennent pas de e final",
+   "f": [
+    "Ils prennent toujours un e final",
+    "Ils prennent un s"
+   ]
+  },
+  "q1d1l738": {
+   "r": "On part du féminin douce : douce + ment",
+   "f": [
+    "On part du masculin doux : doux + ment",
+    "On part du pluriel"
+   ]
+  },
+  "q1bpmlsc": {
+   "r": "C'est un mot venu du latin, qui a beaucoup changé en passant de bouche en bouche",
+   "f": [
+    "C'est un mot que tout le monde aime",
+    "C'est un mot inventé récemment"
+   ]
+  },
+  "q13lzm43": {
+   "r": "C'est un mot fabriqué plus tard par des savants, resté proche du latin",
+   "f": [
+    "C'est un mot très long",
+    "C'est un mot que seuls les savants connaissent"
+   ]
+  },
+  "q5yr3ve": {
+   "r": "C'est tempus, qu'on retrouve dans temporaire",
+   "f": [
+    "C'est tempête",
+    "C'est tampon"
+   ]
+  },
+  "qimlwoc": {
+   "r": "C'est digitus, qu'on retrouve dans digital",
+   "f": [
+    "C'est dignitas",
+    "C'est dogma"
+   ]
+  },
+  "qnffhqm": {
+   "r": "Il veut dire la voix, le son",
+   "f": [
+    "Il veut dire la lumière",
+    "Il veut dire le téléphone"
+   ]
+  },
+  "q1mflics": {
+   "r": "Il vient de la lettre grecque upsilon",
+   "f": [
+    "Il vient de deux i collés",
+    "Il vient de la lettre j"
+   ]
+  },
+  "qrkuz7n": {
+   "r": "Non, il ne prend jamais d'accent",
+   "f": [
+    "Oui, il prend un accent aigu",
+    "Oui, il prend un accent grave"
+   ]
+  },
+  "q5nnpst": {
+   "r": "Ils n'ont en général pas de e final",
+   "f": [
+    "Ils ont toujours un e final",
+    "Ils prennent un t"
+   ]
+  },
+  "qdr5wlg": {
+   "r": "On s'aide de leur famille de mots",
+   "f": [
+    "On s'aide de leur longueur",
+    "On s'aide de leur première lettre"
+   ]
+  },
+  "q1vejevn": {
+   "r": "Il indique le lieu ou le moment",
+   "f": [
+    "Il indique un choix",
+    "Il indique une opposition"
+   ]
+  },
+  "q18iegi5": {
+   "r": "Il veut dire ici, à cet endroit",
+   "f": [
+    "Il veut dire le, la",
+    "Il veut dire il l'avait"
+   ]
+  },
+  "q11erohe": {
+   "r": "Non, il ne prend jamais de s",
+   "f": [
+    "Oui, il prend un s au pluriel",
+    "Oui, il prend un x"
+   ]
+  },
+  "qh6xa0": {
+   "r": "Il s'écrit -ais, -ait ou -aient",
+   "f": [
+    "Il s'écrit -é",
+    "Il s'écrit -er"
+   ]
+  },
+  "q1dt3mua": {
+   "r": "Il est à l'infinitif",
+   "f": [
+    "Il est au participe passé",
+    "Il est à l'imparfait"
+   ]
+  },
+  "q64c0rj": {
+   "r": "Le sujet est « les chiens »",
+   "f": [
+    "Le sujet est « mon voisin »",
+    "Le sujet est « aboient »"
+   ]
+  },
+  "qiop71h": {
+   "r": "Il s'accorde avec le sujet",
+   "f": [
+    "Il s'accorde avec le verbe",
+    "Il ne s'accorde avec rien"
+   ]
+  },
+  "q1c97p0v": {
+   "r": "Il se met au masculin pluriel",
+   "f": [
+    "Il se met au féminin pluriel",
+    "Il se met au singulier"
+   ]
+  },
+  "q12eszyw": {
+   "r": "On l'écrit devant un verbe pronominal",
+   "f": [
+    "On l'écrit devant un nom",
+    "On l'écrit devant qui, que, dont"
+   ]
+  },
+  "qlefdqh": {
+   "r": "On l'écrit devant un nom, devant être, ou devant qui, que, quoi, dont",
+   "f": [
+    "On l'écrit devant un verbe pronominal",
+    "On ne l'écrit jamais"
+   ]
+  },
+  "q178t2vy": {
+   "r": "On l'écrit devant un participe, avec un verbe pronominal",
+   "f": [
+    "On l'écrit devant un nom",
+    "On l'écrit quand on montre"
+   ]
+  },
+  "q2lyvua": {
+   "r": "On le met au féminin",
+   "f": [
+    "On le met au pluriel",
+    "On le met à l'infinitif"
+   ]
+  },
+  "q15rk1cq": {
+   "r": "Il s'accorde avec le sujet",
+   "f": [
+    "Il s'accorde avec le COD",
+    "Il ne s'accorde avec rien"
+   ]
+  },
+  "q11przo7": {
+   "r": "Non, il ne s'accorde pas avec le sujet",
+   "f": [
+    "Oui, il s'accorde avec le sujet",
+    "Oui, il s'accorde toujours"
+   ]
+  },
+  "q1pu6hi": {
+   "r": "C'est un mot fabriqué sur un radical latin ou grec et resté proche de lui",
+   "f": [
+    "C'est un mot très ancien et populaire",
+    "C'est un mot venu de l'anglais"
+   ]
+  },
+  "qnzk2ti": {
+   "r": "Il veut dire qui mange",
+   "f": [
+    "Il veut dire qui vole",
+    "Il veut dire qui vit"
+   ]
+  },
+  "q1by5tu9": {
+   "r": "Il veut dire qui tue",
+   "f": [
+    "Il veut dire qui coupe",
+    "Il veut dire qui cède"
+   ]
+  },
+  "q7j1ldx": {
+   "r": "Ils veulent dire l'eau",
+   "f": [
+    "Ils veulent dire l'air",
+    "Ils veulent dire le feu"
+   ]
+  },
+  "q1flifhf": {
+   "r": "Il veut dire qui aime",
+   "f": [
+    "Il veut dire qui écrit",
+    "Il veut dire qui fuit"
+   ]
+  },
+  "q143ruj1": {
+   "r": "Ce sont l'heure, la demeure, le beurre",
+   "f": [
+    "Ce sont la fleur, la peur, le cœur",
+    "Ce sont la couleur, la chaleur, l'odeur"
+   ]
+  },
+  "q1wjpqb8": {
+   "r": "Ils n'ont pas de e final, sauf quelques noms de contenu, comme la dictée ou la montée",
+   "f": [
+    "Ils ont toujours un e",
+    "Ils prennent un s"
+   ]
+  },
+  "q1rfb73": {
+   "r": "Il s'écrit avec aille, comme une trouvaille",
+   "f": [
+    "Il s'écrit avec ail aussi",
+    "Il s'écrit avec ale"
+   ]
+  },
+  "qx0l5ed": {
+   "r": "Il fait prononcer la voyelle à part",
+   "f": [
+    "Il allonge le son",
+    "Il remplace un s disparu"
+   ]
+  },
+  "q1vweyxv": {
+   "r": "Elle fait dire [s] au c devant a, o, u",
+   "f": [
+    "Elle fait dire [k] au c",
+    "Elle remplace un e"
+   ]
+  },
+  "q1u5kqig": {
+   "r": "Non, il ne prend pas d'accent",
+   "f": [
+    "Oui, il prend un accent aigu",
+    "Oui, il prend un accent grave"
+   ]
+  },
+  "q19ciw6z": {
+   "r": "Ce sont bijou, caillou, chou, genou, hibou, joujou, pou",
+   "f": [
+    "Ce sont clou, trou, fou, sou, cou, bisou, kangourou",
+    "Ce sont tous les noms en ou"
+   ]
+  },
+  "qa494il": {
+   "r": "Ce sont bal, carnaval, chacal, festival, récital, régal",
+   "f": [
+    "Ce sont cheval, journal, animal",
+    "Ce sont tous les noms en al"
+   ]
+  },
+  "q1e90xn3": {
+   "r": "C'est un groupe de chanteurs",
+   "f": [
+    "C'est l'organe qui bat",
+    "C'est le centre d'une ville"
+   ]
+  },
+  "qkwit3f": {
+   "r": "C'est le travail à faire",
+   "f": [
+    "C'est une salissure",
+    "C'est un animal"
+   ]
+  },
+  "q42lpxb": {
+   "r": "Il a proposé d'ajouter l'apostrophe, les accents et la cédille",
+   "f": [
+    "Il a proposé d'ajouter les chiffres arabes et le point d'exclamation",
+    "Il a proposé d'ajouter des lettres nouvelles, venues de l'alphabet grec"
+   ]
+  },
+  "q1v67zbd": {
+   "r": "Il veut dire de préférence",
+   "f": [
+    "Il veut dire plus tôt que prévu",
+    "Il veut dire beaucoup"
+   ]
+  },
+  "q1clv8y8": {
+   "r": "Il est invariable, sauf devant un adjectif féminin commençant par une consonne",
+   "f": [
+    "Il s'accorde toujours",
+    "Il prend toujours un s"
+   ]
+  },
+  "qk0k8o9": {
+   "r": "Il se met au pluriel",
+   "f": [
+    "Il se met au singulier",
+    "Il se met à l'infinitif"
+   ]
+  },
+  "q13ogrjj": {
+   "r": "Il s'accorde avec moi, à la première personne",
+   "f": [
+    "Il s'accorde avec c'",
+    "Il s'accorde à la troisième personne"
+   ]
+  },
+  "ql0007r": {
+   "r": "Ils sont invariables, sauf rose, mauve, fauve, écarlate…",
+   "f": [
+    "Ils s'accordent toujours",
+    "Ils prennent un x"
+   ]
+  },
+  "qwr770k": {
+   "r": "Il est invariable et suivi d'un trait d'union",
+   "f": [
+    "Il s'accorde",
+    "Il prend toujours un e"
+   ]
+  },
+  "q11rwyj8": {
+   "r": "On choisit selon le sens : peut-on compter ce dont on parle ?",
+   "f": [
+    "On met toujours le pluriel",
+    "On met toujours le singulier"
+   ]
+  },
+  "q1mv3jt6": {
+   "r": "On emploie le conditionnel, en -ais",
+   "f": [
+    "On emploie le futur, en -ai",
+    "On emploie le subjonctif"
+   ]
+  },
+  "q19qzovj": {
+   "r": "Elle est au passé simple : je sortis, je chantai",
+   "f": [
+    "Elle est à l'imparfait",
+    "Elle est au conditionnel"
+   ]
+  },
+  "q1r2wxeg": {
+   "r": "C'est pris, dans il a pris",
+   "f": [
+    "C'est prit, dans il prit",
+    "Ce sont les deux"
+   ]
+  },
+  "q1fw6if9": {
+   "r": "Il s'accorde avec le COD, s'il est placé avant",
+   "f": [
+    "Il s'accorde avec le sujet",
+    "Il ne s'accorde jamais"
+   ]
+  },
+  "qlqchry": {
+   "r": "Il s'accorde avec le sujet",
+   "f": [
+    "Il s'accorde avec le COD",
+    "Il ne s'accorde jamais"
+   ]
+  },
+  "qke4u66": {
+   "r": "Le COD, les mains, est placé après",
+   "f": [
+    "C'est un verbe pronominal",
+    "Le sujet est féminin"
+   ]
+  },
+  "q1nwsx2v": {
+   "r": "On emploie le subjonctif",
+   "f": [
+    "On emploie l'indicatif",
+    "On emploie le conditionnel"
+   ]
+  },
+  "qymnvkk": {
+   "r": "Il exprime une action réelle, certaine",
+   "f": [
+    "Il exprime une idée, un souhait, un doute",
+    "Il exprime un ordre"
+   ]
+  },
+  "q19jb6zu": {
+   "r": "On emploie l'indicatif",
+   "f": [
+    "On emploie le subjonctif",
+    "On emploie le conditionnel"
+   ]
+  },
+  "qu4k740": {
+   "r": "On emploie le subjonctif",
+   "f": [
+    "On emploie l'indicatif",
+    "On emploie l'infinitif"
+   ]
+  },
+  "qrbamxk": {
+   "r": "Il a fondé l'Académie française",
+   "f": [
+    "Il a fondé l'école gratuite et obligatoire",
+    "Il a fondé la Bibliothèque nationale"
+   ]
+  },
+  "qvd8cs5": {
+   "r": "Ce sont des doublets",
+   "f": [
+    "Ce sont des synonymes",
+    "Ce sont des homophones"
+   ]
+  },
+  "qyi71qh": {
+   "r": "C'est pensum, ce qui est pesé",
+   "f": [
+    "C'est pes, pedis, le pied",
+    "C'est podium"
+   ]
+  },
+  "qd93o1s": {
+   "r": "On voulait qu'on ne lise pas v, car u et v s'écrivaient pareil",
+   "f": [
+    "On voulait marquer une origine grecque",
+    "On voulait allonger le son"
+   ]
+  },
+  "q14ij79l": {
+   "r": "Elles s'expliquent par le préfixe latin ad, qui prend la première lettre du radical",
+   "f": [
+    "Elles s'expliquent par une règle de prononciation",
+    "Elles s'expliquent par l'influence de l'anglais"
+   ]
+  },
+  "q1co8tuw": {
+   "r": "Il veut dire à l'intérieur",
+   "f": [
+    "Il veut dire entre, lui aussi",
+    "Il veut dire contre"
+   ]
+  },
+  "quqmglh": {
+   "r": "C'est une entrée brusque",
+   "f": [
+    "C'est la sortie d'un volcan",
+    "C'est une maladie de peau"
+   ]
+  },
+  "q1i1bje9": {
+   "r": "Il veut dire qui va arriver très bientôt",
+   "f": [
+    "Il veut dire remarquable",
+    "Il veut dire immense"
+   ]
+  },
+  "qaz8ptj": {
+   "r": "C'est le fait de briser une serrure ou une porte",
+   "f": [
+    "C'est une faute contre la loi",
+    "C'est une peur soudaine"
+   ]
+  },
+  "qymijoo": {
+   "r": "Ils en prennent un quand ils sont multipliés et terminent le nombre",
+   "f": [
+    "Ils en prennent un quand ils sont au pluriel",
+    "Ils en prennent toujours un"
+   ]
+  },
+  "q2jaqd": {
+   "r": "Ce sont des noms, et ils prennent un s au pluriel",
+   "f": [
+    "Ils sont invariables",
+    "Ils prennent un x"
+   ]
+  },
+  "qmntmj5": {
+   "r": "On met des traits d'union partout",
+   "f": [
+    "On met des traits d'union seulement sous cent",
+    "On ne met aucun trait d'union"
+   ]
+  },
+  "quc388": {
+   "r": "Il prend une minuscule : le français",
+   "f": [
+    "Il prend aussi une majuscule",
+    "Il n'existe qu'au pluriel"
+   ]
+  },
+  "q1m81o7z": {
+   "r": "On écrivait « françois », avec oi",
+   "f": [
+    "On écrivait « franssais », avec deux s",
+    "On écrivait « francès », avec un accent grave"
+   ]
+  },
+  "qbwncw2": {
+   "r": "On l'emploie devant le verbe être au subjonctif, et quel s'accorde avec le sujet",
+   "f": [
+    "On l'emploie devant un nom",
+    "On l'emploie devant un nombre"
+   ]
+  },
+  "q1ljgaju": {
+   "r": "Il veut dire environ, et il est invariable",
+   "f": [
+    "Il veut dire plusieurs",
+    "Il veut dire quel que soit"
+   ]
+  },
+  "q12ib8mh": {
+   "r": "Il est au singulier",
+   "f": [
+    "Il est au pluriel",
+    "Il est au subjonctif"
+   ]
+  },
+  "q2ijigv": {
+   "r": "Il est au pluriel",
+   "f": [
+    "Il est au singulier",
+    "Il est à l'infinitif"
+   ]
+  },
+  "qod4z6k": {
+   "r": "Il est à l'infinitif",
+   "f": [
+    "Il est au participe passé",
+    "Il est à l'imparfait"
+   ]
+  },
+  "q11dhtvs": {
+   "r": "Il se met au féminin",
+   "f": [
+    "Il se met au masculin",
+    "Il se met au singulier"
+   ]
+  },
+  "q1jl1e45": {
+   "r": "Chaque coup est donné avec un seul poing",
+   "f": [
+    "Poing est invariable",
+    "C'est une exception"
+   ]
+  },
+  "q3o17xy": {
+   "r": "Il se met au conditionnel : je serais",
+   "f": [
+    "Il se met au futur : je serai",
+    "Il se met au subjonctif"
+   ]
+  },
+  "q6snmcc": {
+   "r": "On ne veut pas le confondre avec l'article du",
+   "f": [
+    "Il vient du grec",
+    "Il en prend toujours un, même au féminin"
+   ]
+  },
+  "qmanbr2": {
+   "r": "Se est COI : on parle à quelqu'un",
+   "f": [
+    "Parler est un verbe du premier groupe",
+    "Le sujet est féminin"
+   ]
+  },
+  "quahmni": {
+   "r": "On met le subjonctif",
+   "f": [
+    "On met l'indicatif",
+    "On met le conditionnel"
+   ]
+  },
+  "qq5i6o": {
+   "r": "On met souvent le subjonctif",
+   "f": [
+    "On met souvent l'indicatif",
+    "On met souvent l'infinitif"
+   ]
+  },
+  "qvj81vp": {
+   "r": "On met l'indicatif",
+   "f": [
+    "On met le subjonctif",
+    "On met le conditionnel"
+   ]
+  },
+  "qqhrprb": {
+   "r": "On met le subjonctif",
+   "f": [
+    "On met l'indicatif",
+    "On met le futur"
+   ]
+  },
+  "q1ryoamy": {
+   "r": "Le participe passé s'accorde avec le complément placé avant le verbe",
+   "f": [
+    "Le participe passé s'accorde toujours avec le sujet du verbe",
+    "Le participe passé ne s'accorde jamais"
+   ]
+  },
+  "qx01ubx": {
+   "r": "Il a publié l'un des premiers dictionnaires français",
+   "f": [
+    "Il a publié un livre de cuisine",
+    "Il a publié une carte du monde"
+   ]
+  },
+  "q1sfrbjx": {
+   "r": "Le mot vient du latin « tempus »",
+   "f": [
+    "C'est plus joli",
+    "On l'entendait au Moyen Âge en anglais"
+   ]
+  },
+  "qiaedza": {
+   "r": "C'est une lettre muette",
+   "f": [
+    "C'est une lettre double",
+    "C'est une majuscule"
+   ]
+  },
+  "q90eb0j": {
+   "r": "C'est un dictionnaire de la langue française",
+   "f": [
+    "C'est un livre de cuisine",
+    "C'est une carte du ciel"
+   ]
+  },
+  "q1mg0dp6": {
+   "r": "C'est son origine : le mot d'où il vient",
+   "f": [
+    "C'est sa prononciation",
+    "C'est son nombre de lettres"
+   ]
+  },
+  "q1moj7m4": {
+   "r": "Il y a travaillé près de trente ans",
+   "f": [
+    "Il y a travaillé un an",
+    "Il y a travaillé cent ans"
+   ]
+  },
+  "qka0k67": {
+   "r": "Ce sont sa femme et sa fille",
+   "f": [
+    "C'est le roi",
+    "Ce sont ses élèves de médecine"
+   ]
+  },
+  "q1786rxk": {
+   "r": "C'était « Je sème à tout vent »",
+   "f": [
+    "C'était « Toujours plus loin »",
+    "C'était « Lire, c'est grandir »"
+   ]
+  },
+  "qoycw88": {
+   "r": "C'est le Nouveau Dictionnaire de la langue française",
+   "f": [
+    "C'est le Dictionnaire de l'Académie",
+    "C'est le Littré"
+   ]
+  },
+  "q1qssol4": {
+   "r": "Il apprend les radicaux qui viennent du grec",
+   "f": [
+    "Il apprend à cultiver des plantes grecques",
+    "Il apprend la cuisine grecque"
+   ]
+  },
+  "qku5zs1": {
+   "r": "Il veut dire la terre",
+   "f": [
+    "Il veut dire l'eau",
+    "Il veut dire le feu"
+   ]
+  },
+  "q1n7ftu5": {
+   "r": "Elle a étudié l'histoire de l'orthographe française",
+   "f": [
+    "Elle a étudié les volcans d'Égypte",
+    "Elle a étudié la musique du Moyen Âge"
+   ]
+  },
+  "q1yahevw": {
+   "r": "C'est une information de grammaire : le pluriel",
+   "f": [
+    "C'est une information sur la prononciation",
+    "C'est une information sur l'étymologie grecque"
+   ]
+  },
+  "q1iof3v5": {
+   "r": "Ce sont des homophones, que l'orthographe distingue",
+   "f": [
+    "Ce sont des synonymes",
+    "Ce sont des antonymes"
+   ]
+  },
+  "q1qdn5f0": {
+   "r": "On l'entend au féminin « verte »",
+   "f": [
+    "C'est par hasard",
+    "Le mot vient du grec"
+   ]
+  },
+  "qogyttc": {
+   "r": "Il l'a écrite pour amuser l'empereur, l'impératrice et leurs invités",
+   "f": [
+    "Il l'a écrite pour les élèves de son école, à la fin de l'année",
+    "Il l'a écrite pour les soldats de l'armée, avant une bataille"
+   ]
+  },
+  "q1mzi0u2": {
+   "r": "Elle a eu lieu au château de Compiègne",
+   "f": [
+    "Elle a eu lieu au château de Versailles",
+    "Elle a eu lieu au château de Chambord"
+   ]
+  },
+  "q1qau94c": {
+   "r": "C'est un ambassadeur venu d'Autriche, avec trois fautes",
+   "f": [
+    "C'est l'impératrice Eugénie, sans aucune faute",
+    "C'est Prosper Mérimée lui-même, devant tout le monde"
+   ]
+  },
+  "qdhx9gn": {
+   "r": "Il a sauvé de vieux monuments partout en France",
+   "f": [
+    "Il a construit la tour Eiffel, à Paris",
+    "Il a dirigé l'armée de Napoléon III"
+   ]
+  },
+  "q1p1i3uw": {
+   "r": "Elle sert à faire lire le c comme un s devant a, o et u",
+   "f": [
+    "Elle sert à faire lire le c comme un k devant e et i",
+    "Elle sert à montrer qu'une lettre ne se prononce pas"
+   ]
+  },
+  "q61ojio": {
+   "r": "Elle vient de son voyage en Italie, où il a vu les inscriptions des Romains",
+   "f": [
+    "Elle vient des livres chinois qu'il a lus à Paris",
+    "Elle vient des manuscrits grecs de son père"
+   ]
+  },
+  "qd57xg8": {
+   "r": "Sa mission est de donner des règles à la langue, et de rédiger un dictionnaire et une grammaire",
+   "f": [
+    "Sa mission est de choisir le roi de France, et d'écrire ses discours officiels",
+    "Sa mission est d'enseigner le latin aux enfants des nobles, dans les châteaux"
+   ]
+  },
+  "qppzccs": {
+   "r": "Il a paru en 1694, longtemps après la mort de Richelieu",
+   "f": [
+    "Il a paru en 1635, l'année même de la fondation",
+    "Il a paru en 1789, pendant la Révolution française"
+   ]
+  },
+  "qh58u0p": {
+   "r": "On les surnomme les Immortels",
+   "f": [
+    "On les surnomme les Mousquetaires",
+    "On les surnomme les Sages du roi"
+   ]
+  },
+  "qswd206": {
+   "r": "Parce que la langue change, et que l'Académie en suit l'usage",
+   "f": [
+    "Parce que tous les exemplaires ont brûlé dans un incendie",
+    "Parce que chaque roi voulait son propre dictionnaire"
+   ]
+  },
+  "qgdujwa": {
+   "r": "Elle doit être la peinture de la voix : elle doit ressembler à ce qu'on dit",
+   "f": [
+    "Elle doit être la mémoire du latin : elle doit garder toutes les lettres anciennes",
+    "Elle doit être un secret des savants : elle doit être difficile pour tous"
+   ]
+  },
+  "q1mwkqoe": {
+   "r": "Elle l'a adoptée en 1835, après la mort de Voltaire",
+   "f": [
+    "Elle l'a adoptée en 1694, dans son premier dictionnaire",
+    "Elle l'a adoptée en 1789, au début de la Révolution"
+   ]
+  },
+  "qpy6e54": {
+   "r": "Non, mais il l'a employée dans ses livres et l'a défendue sans relâche",
+   "f": [
+    "Oui, il l'a inventée seul et imposée par une loi du roi",
+    "Non, et il s'y est toujours opposé de toutes ses forces"
+   ]
+  },
+  "q12sd471": {
+   "r": "Il l'a fixée dans une épigramme adressée à ses élèves, en 1538",
+   "f": [
+    "Il l'a fixée dans le premier dictionnaire de l'Académie française",
+    "Il l'a fixée dans une loi signée par le roi, pour tout le royaume"
+   ]
+  },
+  "q1y5tmu0": {
+   "r": "Parce qu'on le soupçonnait d'être protestant",
+   "f": [
+    "Parce qu'il avait perdu une bataille contre l'Angleterre",
+    "Parce qu'il refusait d'écrire des poèmes pour le roi"
+   ]
+  },
+  "qbrl71r": {
+   "r": "C'est la levure",
+   "f": [
+    "C'est le sel",
+    "C'est le sucre glace"
+   ]
+  },
+  "qdtfd1h": {
+   "r": "Il commence très tôt, souvent la nuit",
+   "f": [
+    "Il commence à midi",
+    "Il commence le soir seulement"
+   ]
+  },
+  "q1h5r0ph": {
+   "r": "C'est le p",
+   "f": [
+    "C'est le h",
+    "C'est le s"
+   ]
+  },
+  "q1rj9oa9": {
+   "r": "Il note l'argent qui entre et qui sort",
+   "f": [
+    "Il note les notes des élèves",
+    "Il note la météo"
+   ]
+  },
+  "qvgsyz3": {
+   "r": "Il m'apprend qu'elle n'est pas faite au hasard : elle garde la trace de la famille et de l'histoire des mots",
+   "f": [
+    "Il m'apprend qu'elle est faite au hasard, et qu'il faut donc tout apprendre par cœur sans réfléchir",
+    "Il m'apprend qu'elle change chaque année, et qu'il faut donc réapprendre tous les mots chaque rentrée"
+   ]
+  },
+  "qgd52fl": {
+   "r": "On la trouve en cherchant un mot de la même famille ou le féminin, où on l'entend",
+   "f": [
+    "On la trouve en ajoutant toujours un e à la fin du mot, pour faire plus joli",
+    "On la trouve en écrivant le mot très vite, sans s'arrêter pour réfléchir"
+   ]
+  },
+  "qiawezt": {
+   "r": "Cela sert à l'écrire plus facilement, car les mots d'une même famille se ressemblent",
+   "f": [
+    "Cela sert à savoir combien de lettres il a, en comptant celles de ses cousins",
+    "Cela ne sert à rien du tout, car les mots d'une même famille ne se ressemblent jamais"
+   ]
+  },
+  "q1m63zlp": {
+   "r": "Il faut regarder attentivement le mot et retenir son image",
+   "f": [
+    "Il faut choisir toujours la façon d'écrire la plus courte",
+    "Il faut écrire le son de toutes les façons à la fois"
+   ]
+  },
+  "qv86xns": {
+   "r": "On choisit grâce au sens de la phrase, qui dit de quel mot on parle",
+   "f": [
+    "On choisit grâce à la longueur de la phrase, qui dit quel mot choisir",
+    "On choisit grâce au premier mot de la phrase, qui donne toujours la réponse"
+   ]
+  },
+  "qzl9qr8": {
+   "r": "Pour que celui qui nous lit comprenne sans se tromper, car une lettre peut changer le sens",
+   "f": [
+    "Pour faire plaisir à la maîtresse, même si cela ne change rien pour le lecteur",
+    "Pour écrire plus vite, car les mots bien écrits sont toujours plus courts"
+   ]
+  },
+  "q742802": {
+   "r": "Il m'apprend qu'elle s'explique souvent par l'histoire des mots, venus du latin et du grec, ou par leur construction",
+   "f": [
+    "Il m'apprend qu'elle a été inventée l'an dernier, et qu'elle n'a donc aucune histoire à raconter",
+    "Il m'apprend qu'elle vient de l'anglais, et que tous les mots doivent s'écrire comme en anglais"
+   ]
+  },
+  "qouu2ky": {
+   "r": "Parce que le préfixe in change de forme devant certaines lettres et s'ajoute au mot",
+   "f": [
+    "Parce qu'on double toujours la première consonne de tous les mots longs",
+    "Parce que ces mots viennent de l'anglais, où l'on double toutes les lettres"
+   ]
+  },
+  "q1smdawz": {
+   "r": "On le reconnaît à certaines lettres, comme ph, th, y ou rh",
+   "f": [
+    "On le reconnaît à sa longueur, car tous les mots grecs ont plus de dix lettres",
+    "On le reconnaît à son accent, car tous les mots grecs ont un accent grave"
+   ]
+  },
+  "q1il6glg": {
+   "r": "Non : la plupart le font, mais il y a des exceptions à retenir, comme apercevoir",
+   "f": [
+    "Oui : sans aucune exception, tous les mots qui commencent par ap- prennent deux p",
+    "Non : aucun mot qui commence par ap- ne prend jamais deux p, quel que soit son sens"
+   ]
+  },
+  "q1brryj4": {
+   "r": "On les écrit bien en connaissant leur sens et leur famille : compter, conteur, comtesse",
+   "f": [
+    "On les écrit bien en choisissant le plus court, car c'est toujours le plus juste",
+    "On les écrit bien en écrivant les trois à la suite, pour être sûr d'avoir le bon"
+   ]
+  },
+  "q14u579x": {
+   "r": "Oui, doucement : elle a évolué au fil des siècles, et tout le monde n'est pas d'accord sur ce qu'il faudrait changer",
+   "f": [
+    "Non : elle est la même depuis l'Antiquité, et aucun savant ni aucun écrivain n'a jamais voulu la changer",
+    "Oui, très vite : elle change chaque année, et chacun peut désormais écrire les mots comme il le veut"
+   ]
+  },
+  "q1hfeqa8": {
+   "r": "Il m'apprend qu'il faut souvent savoir d'où il vient et ce qu'il veut dire",
+   "f": [
+    "Il m'apprend qu'il suffit de l'écrire comme on l'entend, sans chercher plus loin",
+    "Il m'apprend qu'il faut le chercher à chaque fois dans le dictionnaire, sans rien retenir"
+   ]
+  },
+  "q1q2igs1": {
+   "r": "Cela sert à comprendre et à écrire des centaines de mots qui les contiennent",
+   "f": [
+    "Cela sert à parler latin et grec couramment avec ses camarades de classe",
+    "Cela ne sert à rien, car les mots français n'ont plus rien à voir avec le latin"
+   ]
+  },
+  "qqeojw7": {
+   "r": "Parce qu'ils changent la prononciation et parfois le sens du mot",
+   "f": [
+    "Parce qu'ils rendent les mots plus jolis, sans rien changer d'autre",
+    "Parce qu'ils indiquent toujours qu'un mot vient de l'anglais"
+   ]
+  },
+  "q1sxk9mw": {
+   "r": "Parce qu'ils se ressemblent beaucoup mais n'ont pas le même sens",
+   "f": [
+    "Parce qu'ils s'écrivent exactement pareil mais ne se prononcent pas pareil",
+    "Parce qu'ils sont interdits dans les rédactions et les dictées"
+   ]
+  },
+  "q1te0809": {
+   "r": "Parce qu'elle a été fixée peu à peu et garde des traces de son histoire",
+   "f": [
+    "Parce que les dictionnaires se trompent et que personne ne les corrige",
+    "Parce que chaque région de France a sa propre orthographe officielle"
+   ]
+  },
+  "q16rtibb": {
+   "r": "Oui : on en discute toujours, et en 1990 des rectifications ont accepté de nouvelles graphies",
+   "f": [
+    "Non : elle est interdite de changement depuis le Moyen Âge, par une loi du roi",
+    "Oui : chaque élève peut décider de sa propre orthographe, dans toutes ses copies"
+   ]
+  },
+  "qluh1tq": {
+   "r": "Parce que comprendre d'où viennent les mots aide à retenir leurs exceptions",
+   "f": [
+    "Parce que l'orthographe n'existe que dans les livres d'histoire anciens",
+    "Parce que les règles d'orthographe ont toutes été inventées par un seul roi"
+   ]
+  },
+  "qlrj8ku": {
+   "r": "C'est un doublet : deux mots français issus du même mot latin, l'un populaire, l'autre savant",
+   "f": [
+    "C'est un doublet : deux mots qui s'écrivent pareil mais ne se prononcent pas de la même façon",
+    "C'est un doublet : un mot qui contient deux fois la même lettre, comme une consonne double"
+   ]
+  },
+  "q13ca0f5": {
+   "r": "Parce qu'on a ajouté ces lettres pour rappeler leur origine latine",
+   "f": [
+    "Parce qu'on prononçait autrefois toutes ces lettres, sans exception",
+    "Parce qu'elles servent à distinguer le singulier du pluriel"
+   ]
+  },
+  "qr6rr7m": {
+   "r": "Parce que les confondre change complètement le sens du mot",
+   "f": [
+    "Parce qu'ils sont tous interchangeables et veulent dire la même chose",
+    "Parce qu'ils ne s'emploient que dans les mots étrangers"
+   ]
+  },
+  "qtmioy8": {
+   "r": "Parce que les familles de mots ont des irrégularités héritées de leur histoire",
+   "f": [
+    "Parce que l'un des deux est mal écrit dans tous les dictionnaires",
+    "Parce que la règle double toujours la consonne dans les verbes"
+   ]
+  },
+  "qjir1hc": {
+   "r": "Certains y voient un progrès plus logique, d'autres craignent de perdre la mémoire des mots",
+   "f": [
+    "Personne n'en a jamais parlé, car elles n'ont rien changé du tout à l'orthographe",
+    "Elles ont interdit l'ancienne orthographe, qui est désormais comptée comme une faute"
+   ]
+  },
+  "q1cpyq7f": {
+   "r": "Le secret est qu'on remplace un mot par un autre, et qu'on regarde si la phrase a encore du sens",
+   "f": [
+    "Le secret est qu'on écrit toujours le mot le plus long, pour être sûr de ne rien oublier",
+    "Le secret est qu'on choisit au hasard, puis qu'on demande à son voisin s'il est d'accord"
+   ]
+  },
+  "q1l8xy71": {
+   "r": "On le fait pour savoir si on doit écrire a sans accent ou à avec accent",
+   "f": [
+    "On le fait pour que la phrase soit plus longue et plus belle à lire",
+    "On le fait pour mettre toute l'histoire au passé, sans exception"
+   ]
+  },
+  "qyzet0j": {
+   "r": "On remplace par un verbe comme mordre ou mordu, et on écoute ce qui sonne juste",
+   "f": [
+    "On écrit toujours er à la fin d'un mot, quel que soit le sens de la phrase",
+    "On écrit toujours é quand le mot est court, et er quand il est long"
+   ]
+  },
+  "qig9asv": {
+   "r": "Il s'accorde avec son sujet, qu'on trouve en posant la question qui est-ce qui",
+   "f": [
+    "Il s'accorde avec le mot qui est juste avant lui, quel qu'il soit",
+    "Il s'accorde avec le dernier mot de la phrase, juste avant le point"
+   ]
+  },
+  "q1a0lzhg": {
+   "r": "Ce sont le déterminant, le nom et l'adjectif, qui s'accordent ensemble",
+   "f": [
+    "C'est seulement le nom, car l'adjectif ne change jamais de forme",
+    "C'est seulement le déterminant, car le nom reste toujours pareil"
+   ]
+  },
+  "q816zvr": {
+   "r": "Parce qu'une même astuce marche pour des milliers de phrases",
+   "f": [
+    "Parce qu'elles obligent à apprendre chaque phrase par cœur",
+    "Parce qu'elles permettent d'écrire sans jamais se relire"
+   ]
+  },
+  "q11ne25p": {
+   "r": "L'idée est qu'on remplace le mot, ou qu'on change le temps ou la personne, et qu'on écoute ce qui sonne juste",
+   "f": [
+    "L'idée est qu'on écrit le mot comme on l'entend, sans jamais se poser de question",
+    "L'idée est qu'on apprend chaque phrase par cœur, car aucune règle ne marche toujours"
+   ]
+  },
+  "q8mt4yl": {
+   "r": "On écrit où pour un lieu ou un moment, ou quand on peut dire ou bien",
+   "f": [
+    "On écrit où quand la phrase est longue, ou quand elle est courte",
+    "On écrit toujours où, car l'accent ne change jamais le sens"
+   ]
+  },
+  "q1yb610g": {
+   "r": "Il s'accorde avec son sujet, même s'il est éloigné ou placé après le verbe",
+   "f": [
+    "Il s'accorde avec le mot le plus proche du verbe, même si ce n'est pas le sujet",
+    "Il s'accorde avec le premier nom de la phrase, quel que soit son rôle"
+   ]
+  },
+  "q17198yy": {
+   "r": "On remplace je par nous : mangerons, c'est le futur ; mangerions, le conditionnel",
+   "f": [
+    "On écrit toujours ais, car c'est la terminaison la plus courante",
+    "On écrit ai quand la phrase est au passé, et ais quand elle est au présent"
+   ]
+  },
+  "q1k1x12b": {
+   "r": "Il s'accorde avec le sujet quand l'auxiliaire est être, mais pas avec avoir",
+   "f": [
+    "Il s'accorde avec le sujet quand l'auxiliaire est avoir, mais pas avec être",
+    "Il ne s'accorde jamais, car le participe passé ne change jamais de forme"
+   ]
+  },
+  "qua26br": {
+   "r": "Parce que les règles ne servent que si on s'arrête pour les appliquer aux mots douteux",
+   "f": [
+    "Parce que relire permet d'ajouter des mots, pour rendre le texte plus long",
+    "Parce que relire suffit, même sans connaître les règles d'orthographe"
+   ]
+  },
+  "qo97jwt": {
+   "r": "Elles reposent sur une méthode : identifier la nature et la fonction des mots, puis remplacer pour vérifier",
+   "f": [
+    "Elles reposent sur une méthode : apprendre chaque phrase par cœur, car les règles ont trop d'exceptions",
+    "Elles reposent sur une méthode : écrire comme on parle, car l'oral donne toujours la bonne orthographe"
+   ]
+  },
+  "q1bhu83h": {
+   "r": "Parce que le singulier ou le pluriel dépend de ce que l'on veut dire : une salade de fruits",
+   "f": [
+    "Parce que tous les noms placés après de sont toujours au singulier, quel que soit le sens",
+    "Parce que tous les noms placés après de sont toujours au pluriel, quel que soit le sens"
+   ]
+  },
+  "q6rhj26": {
+   "r": "Il s'accorde avec le complément d'objet direct, seulement s'il est placé avant le verbe",
+   "f": [
+    "Il s'accorde avec le sujet, toujours, comme avec l'auxiliaire être",
+    "Il ne s'accorde jamais, quelle que soit la place du complément d'objet direct"
+   ]
+  },
+  "qcmou0h": {
+   "r": "On l'emploie après des expressions comme il faut que ou bien que",
+   "f": [
+    "On l'emploie après toutes les conjonctions, sans aucune exception",
+    "On l'emploie seulement dans les questions, jamais dans les autres phrases"
+   ]
+  },
+  "q1vdqc3j": {
+   "r": "Parce qu'elles apprennent à se poser les bonnes questions devant chaque mot douteux",
+   "f": [
+    "Parce qu'elles sont trop nombreuses pour être apprises, et qu'il faut les oublier",
+    "Parce qu'elles changent à chaque phrase, et qu'il faut les réinventer"
+   ]
+  },
+  "q15599b5": {
+   "r": "L'enjeu est d'écrire seul un texte juste, en repérant les mots douteux et en leur appliquant la bonne règle",
+   "f": [
+    "L'enjeu est d'apprendre de nouvelles règles chaque semaine, sans jamais revoir les anciennes",
+    "L'enjeu est d'écrire le plus vite possible, sans jamais prendre le temps de se relire"
+   ]
+  },
+  "q1iqcpkl": {
+   "r": "Quel que, en deux mots, s'emploie devant un verbe et s'accorde ; quelque veut dire un peu ou quelques",
+   "f": [
+    "Quel que s'emploie toujours au début de la phrase, et quelque toujours à la fin",
+    "Il n'y a aucune différence : on peut écrire l'un ou l'autre comme on le préfère"
+   ]
+  },
+  "q1tdgvw1": {
+   "r": "Parce qu'il faut chercher le complément d'objet direct pour savoir s'il s'accorde",
+   "f": [
+    "Parce qu'ils ne s'accordent jamais, quelle que soit la phrase",
+    "Parce qu'ils s'accordent toujours avec le dernier mot de la phrase"
+   ]
+  },
+  "q7ccptf": {
+   "r": "Non : ceux qui viennent d'un nom ou qui sont composés restent invariables",
+   "f": [
+    "Oui : tous les adjectifs de couleur prennent un s au pluriel, sans exception",
+    "Non : aucun adjectif de couleur ne s'accorde jamais en français"
+   ]
+  },
+  "q18orw21": {
+   "r": "Non : ils aident, mais se trompent souvent sur les accords, il faut garder la main",
+   "f": [
+    "Oui : ils ne se trompent jamais, et il est donc inutile de se relire soi-même",
+    "Non : ils sont interdits au collège, et il ne faut jamais les utiliser pour écrire"
+   ]
+  },
+  "q1214tzc": {
+   "r": "Ils se relisent, en appliquant la même méthode depuis le CE à des phrases plus complexes",
+   "f": [
+    "Ils écrivent sans jamais se relire, car ils ne font jamais de faute, même dans les accords",
+    "Ils recopient des textes déjà écrits par d'autres, pour être sûrs d'éviter toute faute"
+   ]
+  },
+  "qd4wl3d": {
+   "r": "C'est la machine à écrire",
+   "f": [
+    "C'est le grille-pain",
+    "C'est la télévision"
+   ]
+  },
+  "q11kly2t": {
+   "r": "C'est le stylo à bille",
+   "f": [
+    "C'est le crayon à papier",
+    "C'est le pinceau"
+   ]
+  },
+  "q1kblbz6": {
+   "r": "Il se trouve à Paris, à Montmartre",
+   "f": [
+    "Il se trouve à Lyon",
+    "Il se trouve à Marseille"
+   ]
+  },
+  "qfn6i6m": {
+   "r": "C'est la reconnaissance de caractères",
+   "f": [
+    "C'est la compression",
+    "C'est la retouche photo"
+   ]
+  },
+  "q2rlgbb": {
+   "r": "C'est la machine à écrire",
+   "f": [
+    "C'est le télégraphe",
+    "C'est le phonographe"
+   ]
+  },
+  "qbi3fzz": {
+   "r": "Il donne une leçon de français",
+   "f": [
+    "Il donne une leçon de calcul",
+    "Il donne une leçon de musique"
+   ]
   }
  }
 }

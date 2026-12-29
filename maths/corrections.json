@@ -13,16 +13,2682 @@
  ],
  "modifs": {
   "q1snxerz": {
-   "q": "Qu'est-ce qu'Ératosthène a observé à Alexandrie pour calculer le tour de la Terre ?"
+   "q": "Qu'est-ce qu'Ératosthène a observé à Alexandrie pour calculer le tour de la Terre ?",
+   "r": "Il a observé l'ombre d'un bâton au soleil",
+   "f": [
+    "Il a observé les étoiles avec une lunette",
+    "Il a observé la hauteur des vagues"
+   ]
   },
   "q1b92bm7": {
-   "q": "Qu'est-ce qui est arrivé au mathématicien Leonhard Euler à la fin de sa vie ?"
+   "q": "Qu'est-ce qui est arrivé au mathématicien Leonhard Euler à la fin de sa vie ?",
+   "r": "Il est devenu presque aveugle, mais a continué à calculer",
+   "f": [
+    "Il a arrêté les mathématiques",
+    "Il est devenu roi de Prusse"
+   ]
   },
   "q1k52mn3": {
-   "q": "Comment est-ce que la machine de Charles Babbage, pour laquelle Ada Lovelace a écrit un programme, devait recevoir ses instructions ?"
+   "q": "Comment est-ce que la machine de Charles Babbage, pour laquelle Ada Lovelace a écrit un programme, devait recevoir ses instructions ?",
+   "r": "Elle devait les recevoir par des cartes perforées",
+   "f": [
+    "Elle devait les recevoir par la voix",
+    "Elle devait les recevoir par un clavier"
+   ]
   },
   "qqy66og": {
-   "q": "Dans quelle ville est-ce que le livre du mathématicien indien Brahmagupta a été traduit en arabe ?"
+   "q": "Dans quelle ville est-ce que le livre du mathématicien indien Brahmagupta a été traduit en arabe ?",
+   "r": "Il a été traduit à Bagdad",
+   "f": [
+    "Il a été traduit à Rome",
+    "Il a été traduit à Paris"
+   ]
+  },
+  "q1ngqvyk": {
+   "r": "C'est la somme",
+   "f": [
+    "C'est la différence",
+    "C'est le produit"
+   ]
+  },
+  "qj07o9k": {
+   "r": "C'est la différence",
+   "f": [
+    "C'est la somme",
+    "C'est le produit"
+   ]
+  },
+  "q1uoezfq": {
+   "r": "C'est le produit",
+   "f": [
+    "C'est la somme",
+    "C'est la différence"
+   ]
+  },
+  "qi2ed9x": {
+   "r": "Cela revient à écrire un 0 à sa droite",
+   "f": [
+    "Cela revient à ajouter 10",
+    "Cela revient à enlever un 0"
+   ]
+  },
+  "q13jn0v5": {
+   "r": "C'est ce nombre ajouté à lui-même",
+   "f": [
+    "C'est ce nombre multiplié par 10",
+    "C'est la moitié de ce nombre"
+   ]
+  },
+  "q860jr5": {
+   "r": "C'est ce nombre partagé en 2 parts égales",
+   "f": [
+    "C'est ce nombre multiplié par 2",
+    "C'est ce nombre moins 2"
+   ]
+  },
+  "q14lphf2": {
+   "r": "On peut faire une addition",
+   "f": [
+    "On peut faire une multiplication",
+    "On peut faire une autre soustraction"
+   ]
+  },
+  "qk2gw7t": {
+   "r": "Il indique en combien de parts égales on partage",
+   "f": [
+    "Il indique combien de parts on prend",
+    "Il indique la taille de chaque part"
+   ]
+  },
+  "q126m4wt": {
+   "r": "On fait une addition",
+   "f": [
+    "On fait une soustraction",
+    "On fait une division"
+   ]
+  },
+  "q4q9uwh": {
+   "r": "On fait une multiplication",
+   "f": [
+    "On fait une addition de deux nombres",
+    "On fait une soustraction"
+   ]
+  },
+  "qtcx6rx": {
+   "r": "On y trouve des lapins",
+   "f": [
+    "On y trouve des poules",
+    "On y trouve des chevaux"
+   ]
+  },
+  "qlbi7fm": {
+   "r": "Ils s'appellent les bâtons de Neper",
+   "f": [
+    "Ils s'appellent les bâtons de Pascal",
+    "Ils s'appellent les règles de Napier"
+   ]
+  },
+  "q1coi4ac": {
+   "r": "Elle s'appelle la pascaline",
+   "f": [
+    "Elle s'appelle la calculette",
+    "Elle s'appelle l'ordinateur"
+   ]
+  },
+  "q1o6c3vc": {
+   "r": "Elle fait avancer la roue voisine",
+   "f": [
+    "Elle s'arrête",
+    "Elle recule"
+   ]
+  },
+  "q1a1lnis": {
+   "r": "Elle indique les heures",
+   "f": [
+    "Elle indique les minutes",
+    "Elle indique les secondes"
+   ]
+  },
+  "q4pmfa5": {
+   "r": "C'est la longueur de son tour",
+   "f": [
+    "C'est la place qu'elle occupe",
+    "C'est la longueur de son plus grand côté"
+   ]
+  },
+  "q1witmij": {
+   "r": "J'utilise la règle graduée",
+   "f": [
+    "J'utilise la balance",
+    "J'utilise le compas"
+   ]
+  },
+  "qx97q5q": {
+   "r": "J'utilise une balance",
+   "f": [
+    "J'utilise une règle",
+    "J'utilise un verre doseur"
+   ]
+  },
+  "qrmliw6": {
+   "r": "C'est le kilomètre",
+   "f": [
+    "C'est le centimètre",
+    "C'est le mètre"
+   ]
+  },
+  "q6x2g6o": {
+   "r": "Elle tient une balance",
+   "f": [
+    "Elle tient une règle",
+    "Elle tient une horloge"
+   ]
+  },
+  "qi5v6k1": {
+   "r": "Elle est en équilibre",
+   "f": [
+    "Elle est cassée",
+    "Elle est vide"
+   ]
+  },
+  "q1go3eew": {
+   "r": "Il a 4 côtés égaux et 4 angles droits",
+   "f": [
+    "Il a 4 côtés égaux, sans angle droit",
+    "Il a 2 longueurs et 2 largeurs"
+   ]
+  },
+  "qj620gv": {
+   "r": "Il a 4 côtés de même longueur",
+   "f": [
+    "Il a 4 angles droits",
+    "Il a 3 côtés égaux"
+   ]
+  },
+  "q1pggp71": {
+   "r": "Il a un angle droit",
+   "f": [
+    "Il a trois côtés égaux",
+    "Il a quatre côtés"
+   ]
+  },
+  "qpqyy7t": {
+   "r": "J'utilise l'équerre",
+   "f": [
+    "J'utilise le compas",
+    "J'utilise la règle"
+   ]
+  },
+  "q196krvk": {
+   "r": "J'utilise le compas",
+   "f": [
+    "J'utilise l'équerre",
+    "J'utilise la règle"
+   ]
+  },
+  "qqq1rhm": {
+   "r": "C'est un rayon",
+   "f": [
+    "C'est un diamètre",
+    "C'est un côté"
+   ]
+  },
+  "qi4wctg": {
+   "r": "C'est un diamètre",
+   "f": [
+    "C'est un rayon",
+    "C'est un axe"
+   ]
+  },
+  "q1kvdxp0": {
+   "r": "C'est la boule",
+   "f": [
+    "C'est le cube",
+    "C'est la pyramide"
+   ]
+  },
+  "qpvcju0": {
+   "r": "C'est le cône",
+   "f": [
+    "C'est le cylindre",
+    "C'est la pyramide"
+   ]
+  },
+  "qtyy8s2": {
+   "r": "Elles se superposent quand on plie",
+   "f": [
+    "Elles sont de couleurs différentes",
+    "Elles sont de formes différentes"
+   ]
+  },
+  "q1welu1v": {
+   "r": "On donne d'abord la lettre de la colonne",
+   "f": [
+    "On donne d'abord le numéro de la ligne",
+    "On donne d'abord le nombre de cases"
+   ]
+  },
+  "q116ycdj": {
+   "r": "C'est un carré",
+   "f": [
+    "C'est un cercle",
+    "C'est un triangle"
+   ]
+  },
+  "qpcen0i": {
+   "r": "Il a peint un carré",
+   "f": [
+    "Il a peint un cercle",
+    "Il a peint un triangle"
+   ]
+  },
+  "qq3x950": {
+   "r": "Il en a quatre",
+   "f": [
+    "Il en a trois",
+    "Il en a six"
+   ]
+  },
+  "qztygd5": {
+   "r": "Il a besoin d'un plan",
+   "f": [
+    "Il a besoin d'une équerre",
+    "Il a besoin d'un thermomètre"
+   ]
+  },
+  "q1jmnll6": {
+   "r": "C'est le même nombre",
+   "f": [
+    "Ce sont deux nombres différents",
+    "3,50 est plus grand"
+   ]
+  },
+  "qox6x8w": {
+   "r": "C'est le numérateur",
+   "f": [
+    "C'est le dénominateur",
+    "C'est le quotient"
+   ]
+  },
+  "q5mfstf": {
+   "r": "C'est le dénominateur",
+   "f": [
+    "C'est le numérateur",
+    "C'est le diviseur"
+   ]
+  },
+  "qkvy1tt": {
+   "r": "Le numérateur est plus grand que le dénominateur",
+   "f": [
+    "Le dénominateur est plus grand que le numérateur",
+    "Les deux nombres sont pairs"
+   ]
+  },
+  "qysq5m5": {
+   "r": "C'est le quotient",
+   "f": [
+    "C'est le produit",
+    "C'est le reste"
+   ]
+  },
+  "q1v5zkmg": {
+   "r": "Il est toujours plus petit que le diviseur",
+   "f": [
+    "Il est toujours plus grand que le diviseur",
+    "Il est toujours égal à zéro"
+   ]
+  },
+  "q1au10o6": {
+   "r": "On les déplace de 2 rangs vers la gauche",
+   "f": [
+    "On les déplace de 2 rangs vers la droite",
+    "On les déplace d'un rang vers la gauche"
+   ]
+  },
+  "q1d9cgqb": {
+   "r": "Le nombre devient 10 fois plus petit",
+   "f": [
+    "Le nombre devient 10 fois plus grand",
+    "Le nombre a 10 de moins"
+   ]
+  },
+  "q1vvbl8f": {
+   "r": "On aligne les virgules",
+   "f": [
+    "On aligne les derniers chiffres à droite",
+    "On aligne les premiers chiffres à gauche"
+   ]
+  },
+  "q1arnkvg": {
+   "r": "Il a proposé de compter par dix",
+   "f": [
+    "Il a proposé de compter par douze",
+    "Il a proposé de compter par soixante"
+   ]
+  },
+  "q18aqdae": {
+   "r": "On calcule (longueur + largeur) × 2",
+   "f": [
+    "On calcule longueur × largeur",
+    "On calcule longueur × 4"
+   ]
+  },
+  "qsyw4mc": {
+   "r": "On calcule longueur × largeur × hauteur",
+   "f": [
+    "On calcule longueur + largeur + hauteur",
+    "On calcule longueur × largeur"
+   ]
+  },
+  "q1fwyazc": {
+   "r": "C'est un angle plus petit qu'un angle droit",
+   "f": [
+    "C'est un angle plus grand qu'un angle droit",
+    "C'est un angle égal à un angle droit"
+   ]
+  },
+  "qto55r": {
+   "r": "C'est un angle plus grand qu'un angle droit",
+   "f": [
+    "C'est un angle plus petit qu'un angle droit",
+    "C'est un angle égal à 180°"
+   ]
+  },
+  "q7y33en": {
+   "r": "On utilise le rapporteur",
+   "f": [
+    "On utilise l'équerre",
+    "On utilise le compas"
+   ]
+  },
+  "q1os61rp": {
+   "r": "Cela correspond à la moitié",
+   "f": [
+    "Cela correspond au quart",
+    "Cela correspond au dixième"
+   ]
+  },
+  "q1udyzlb": {
+   "r": "Cela correspond au quart",
+   "f": [
+    "Cela correspond à la moitié",
+    "Cela correspond au cinquième"
+   ]
+  },
+  "qgat8mu": {
+   "r": "Cela correspond au dixième",
+   "f": [
+    "Cela correspond à la moitié",
+    "Cela correspond au centième"
+   ]
+  },
+  "qgpofwz": {
+   "r": "On parcourt 60 km en 1 heure",
+   "f": [
+    "On parcourt 60 km en 1 minute",
+    "On parcourt 1 km en 60 heures"
+   ]
+  },
+  "q1m0vo7z": {
+   "r": "Elles forment un angle droit",
+   "f": [
+    "Elles forment un angle aigu",
+    "Elles forment un angle plat"
+   ]
+  },
+  "q1sa1cd3": {
+   "r": "Elles ne se coupent jamais",
+   "f": [
+    "Elles se coupent à angle droit",
+    "Elles se coupent une fois"
+   ]
+  },
+  "qv4eia3": {
+   "r": "J'utilise l'équerre",
+   "f": [
+    "J'utilise le compas",
+    "J'utilise le rapporteur"
+   ]
+  },
+  "q1ic8z9x": {
+   "r": "Il a 2 côtés de même longueur",
+   "f": [
+    "Il a 3 côtés de même longueur",
+    "Il a un angle droit"
+   ]
+  },
+  "q1v68jqg": {
+   "r": "Il a 3 côtés de même longueur",
+   "f": [
+    "Il a 2 côtés de même longueur",
+    "Il a un angle droit"
+   ]
+  },
+  "q19uhamv": {
+   "r": "Elles ont la même longueur",
+   "f": [
+    "Elles sont perpendiculaires",
+    "Elles n'ont rien de particulier"
+   ]
+  },
+  "qh3w2wz": {
+   "r": "Il en a une infinité",
+   "f": [
+    "Il en a un seul",
+    "Il n'en a aucun"
+   ]
+  },
+  "qxkuq8w": {
+   "r": "Il le fait tourner d'un quart de tour, vers sa droite à lui",
+   "f": [
+    "Il lui fait faire un demi-tour",
+    "Il le fait tourner vers la droite de l'écran, toujours"
+   ]
+  },
+  "qi2dibw": {
+   "r": "C'est l'architecte",
+   "f": [
+    "C'est le maçon",
+    "C'est le peintre"
+   ]
+  },
+  "qd3hfxo": {
+   "r": "Elle s'inspire de la boule",
+   "f": [
+    "Elle s'inspire du cube",
+    "Elle s'inspire de la pyramide"
+   ]
+  },
+  "quk801p": {
+   "r": "Elles ont la forme d'un pavé droit ou d'un cube",
+   "f": [
+    "Elles ont la forme d'une boule",
+    "Elles ont la forme d'un cône"
+   ]
+  },
+  "q1dbwa0q": {
+   "r": "Il s'inspire de la boule",
+   "f": [
+    "Il s'inspire du cube",
+    "Il s'inspire de la pyramide"
+   ]
+  },
+  "q9ep4yn": {
+   "r": "Il les trace avec l'équerre",
+   "f": [
+    "Il les trace avec le compas",
+    "Il les trace avec le thermomètre"
+   ]
+  },
+  "q9abqr3": {
+   "r": "Il fait penser à une tour",
+   "f": [
+    "Il fait penser à une pyramide",
+    "Il fait penser à un toit à deux pentes"
+   ]
+  },
+  "qhw9xt4": {
+   "r": "On la désigne par une lettre et un nombre, comme B4",
+   "f": [
+    "On la désigne par une couleur",
+    "On la désigne par un seul nombre"
+   ]
+  },
+  "q1cxbhvi": {
+   "r": "Il répond « à l'eau »",
+   "f": [
+    "Il répond « touché »",
+    "Il répond « coulé »"
+   ]
+  },
+  "q1k51jqc": {
+   "r": "Il le dit quand toutes les cases du bateau ont été touchées",
+   "f": [
+    "Il le dit dès qu'une case du bateau est touchée",
+    "Il le dit quand le tir tombe à côté du bateau"
+   ]
+  },
+  "q1m1151s": {
+   "r": "Non, seulement en ligne ou en colonne",
+   "f": [
+    "Oui, comme on veut",
+    "Oui, mais seulement le plus grand"
+   ]
+  },
+  "q1inel5c": {
+   "r": "Il en a une pour ses bateaux, une pour noter ses tirs",
+   "f": [
+    "Il en a deux pour jouer deux fois plus vite",
+    "Il en a une pour le matin, une pour l'après-midi"
+   ]
+  },
+  "q1cu4yrf": {
+   "r": "On y joue depuis plus de cent ans",
+   "f": [
+    "On y joue depuis dix ans",
+    "On y joue depuis deux mille ans"
+   ]
+  },
+  "qy8312o": {
+   "r": "Il vaut mieux tirer sur une case voisine, à côté de la case touchée",
+   "f": [
+    "Il vaut mieux tirer très loin, à l'autre bout de la grille",
+    "Il vaut mieux tirer sur la même case"
+   ]
+  },
+  "qiqrcc3": {
+   "r": "C'est le cadran solaire",
+   "f": [
+    "C'est la montre",
+    "C'est le sablier"
+   ]
+  },
+  "qcvc9g8": {
+   "r": "L'ombre d'une tige tourne avec le soleil",
+   "f": [
+    "Un ressort fait tourner une aiguille",
+    "Du sable coule dans un trou"
+   ]
+  },
+  "qu9lueh": {
+   "r": "Elle est la plus courte à midi",
+   "f": [
+    "Elle est la plus courte le matin",
+    "Elle est la plus courte le soir"
+   ]
+  },
+  "qihfeuj": {
+   "r": "Sans soleil, il n'y a pas d'ombre",
+   "f": [
+    "Il a besoin de pluie",
+    "Il faut le retourner"
+   ]
+  },
+  "q8vpish": {
+   "r": "Ils le mesuraient avec une clepsydre, une horloge à eau",
+   "f": [
+    "Ils le mesuraient avec un cadran solaire",
+    "Ils le mesuraient avec une montre"
+   ]
+  },
+  "qfeatks": {
+   "r": "On regarde le niveau de l'eau",
+   "f": [
+    "On écoute le bruit de l'eau",
+    "On regarde la couleur de l'eau"
+   ]
+  },
+  "q17m9fp": {
+   "r": "Elle servait à limiter le temps de parole",
+   "f": [
+    "Elle servait à arroser les plantes",
+    "Elle servait à donner à boire aux juges"
+   ]
+  },
+  "q1yrgoxy": {
+   "r": "Elle brûle toujours à la même vitesse",
+   "f": [
+    "Elle change de couleur chaque heure",
+    "Elle s'éteint toute seule à midi"
+   ]
+  },
+  "qq5czks": {
+   "r": "Il servait à mesurer les tours de garde des marins",
+   "f": [
+    "Il servait à lester le bateau",
+    "Il servait à trouver le nord"
+   ]
+  },
+  "qyzthpw": {
+   "r": "C'est l'horloge à pendule de Huygens",
+   "f": [
+    "C'est le sablier",
+    "C'est la bougie graduée"
+   ]
+  },
+  "q1ekvrwj": {
+   "r": "On effectue d'abord les multiplications et les divisions",
+   "f": [
+    "On effectue d'abord les additions et les soustractions",
+    "On effectue d'abord les calculs de gauche à droite, dans l'ordre"
+   ]
+  },
+  "q1w91byc": {
+   "r": "On commence par les calculs entre parenthèses",
+   "f": [
+    "On commence par les multiplications",
+    "On commence par le calcul le plus à gauche"
+   ]
+  },
+  "q1uuq0ih": {
+   "r": "La somme de ses chiffres est dans la table de 3",
+   "f": [
+    "Il se termine par 3",
+    "Son chiffre des unités est pair"
+   ]
+  },
+  "q1nilti1": {
+   "r": "La somme de ses chiffres est dans la table de 9",
+   "f": [
+    "Il se termine par 9",
+    "Il est divisible par 3"
+   ]
+  },
+  "q7v5j1t": {
+   "r": "Il se termine par 0 ou 5",
+   "f": [
+    "Il se termine par 5 seulement",
+    "La somme de ses chiffres vaut 5"
+   ]
+  },
+  "qdpu3ee": {
+   "r": "On divise le numérateur et le dénominateur par un même nombre",
+   "f": [
+    "On soustrait le même nombre en haut et en bas",
+    "On divise seulement le numérateur"
+   ]
+  },
+  "q1ftfhmn": {
+   "r": "On additionne les numérateurs et on garde le dénominateur",
+   "f": [
+    "On additionne les numérateurs et les dénominateurs",
+    "On multiplie les numérateurs"
+   ]
+  },
+  "qtopig9": {
+   "r": "Il est plus petit qu'un nombre positif",
+   "f": [
+    "Il est plus grand qu'un nombre positif",
+    "Il est plus petit que −10"
+   ]
+  },
+  "qsw6bp5": {
+   "r": "On calcule 2 × π × R",
+   "f": [
+    "On calcule π × R × R",
+    "On calcule 2 × R"
+   ]
+  },
+  "q1727cqk": {
+   "r": "On calcule π × R × R",
+   "f": [
+    "On calcule 2 × π × R",
+    "On calcule π × 2 × R"
+   ]
+  },
+  "q140buxk": {
+   "r": "On calcule base × hauteur ÷ 2",
+   "f": [
+    "On calcule base × hauteur",
+    "On calcule la somme des trois côtés"
+   ]
+  },
+  "q14bls1g": {
+   "r": "On calcule c × c × c",
+   "f": [
+    "On calcule c × c",
+    "On calcule 6 × c"
+   ]
+  },
+  "qju3e81": {
+   "r": "On calcule aire de la base × hauteur",
+   "f": [
+    "On calcule aire de la base × hauteur ÷ 3",
+    "On calcule périmètre de la base × hauteur"
+   ]
+  },
+  "q5u3kl0": {
+   "r": "C'est le coefficient de proportionnalité",
+   "f": [
+    "C'est le quotient",
+    "C'est le pourcentage"
+   ]
+  },
+  "qts0st8": {
+   "r": "On calcule somme des valeurs ÷ nombre de valeurs",
+   "f": [
+    "On calcule plus grande valeur − plus petite valeur",
+    "On prend la valeur du milieu"
+   ]
+  },
+  "q104ir9b": {
+   "r": "On calcule effectif ÷ effectif total",
+   "f": [
+    "On calcule effectif × effectif total",
+    "On calcule effectif total ÷ effectif"
+   ]
+  },
+  "q7bjk1a": {
+   "r": "Il y a 2 garçons pour 3 filles",
+   "f": [
+    "Il y a 2 garçons et 3 filles en tout",
+    "Il y a 2 filles pour 3 garçons"
+   ]
+  },
+  "qjoj1uj": {
+   "r": "C'est le segment d'extrémités A et B",
+   "f": [
+    "C'est la droite passant par A et B",
+    "C'est la longueur du segment"
+   ]
+  },
+  "q88kitk": {
+   "r": "C'est la droite passant par A et B",
+   "f": [
+    "C'est le segment d'extrémités A et B",
+    "C'est la demi-droite d'origine A"
+   ]
+  },
+  "q1kfqg8g": {
+   "r": "C'est la demi-droite d'origine A passant par B",
+   "f": [
+    "C'est la demi-droite d'origine B passant par A",
+    "C'est le segment [AB]"
+   ]
+  },
+  "q8gnakc": {
+   "r": "C'est la droite perpendiculaire au segment en son milieu",
+   "f": [
+    "C'est la droite parallèle au segment",
+    "C'est le milieu du segment"
+   ]
+  },
+  "q1f0tah7": {
+   "r": "Il est à égale distance de A et de B",
+   "f": [
+    "Il est plus près de A que de B",
+    "Il est toujours le milieu de [AB]"
+   ]
+  },
+  "q2c8b3v": {
+   "r": "Elles conservent les longueurs, les angles et les aires",
+   "f": [
+    "Elles conservent seulement les longueurs",
+    "Elles conservent seulement les aires"
+   ]
+  },
+  "q19ynm72": {
+   "r": "C'est un demi-tour autour de O",
+   "f": [
+    "C'est un quart de tour autour de O",
+    "C'est un pliage le long d'une droite"
+   ]
+  },
+  "q4r3gfl": {
+   "r": "O est le milieu de [AA']",
+   "f": [
+    "O est sur la médiatrice de [AA'], loin du segment",
+    "O est confondu avec A"
+   ]
+  },
+  "q1nizfbf": {
+   "r": "Elles se coupent en leur milieu",
+   "f": [
+    "Elles sont toujours perpendiculaires",
+    "Elles ont toujours la même longueur"
+   ]
+  },
+  "q1fme91m": {
+   "r": "Ils sont parallèles et de même longueur",
+   "f": [
+    "Ils sont perpendiculaires",
+    "Ils sont de longueurs différentes"
+   ]
+  },
+  "q1hy2hh9": {
+   "r": "C'est un losange",
+   "f": [
+    "C'est un rectangle",
+    "C'est un trapèze"
+   ]
+  },
+  "q1157fje": {
+   "r": "C'est un rectangle",
+   "f": [
+    "C'est un losange",
+    "C'est un trapèze"
+   ]
+  },
+  "qhuh473": {
+   "r": "Il se trouve sur le visage du Christ",
+   "f": [
+    "Il se trouve sur la table",
+    "Il se trouve en bas à gauche"
+   ]
+  },
+  "q1p4et9t": {
+   "r": "On multiplie les numérateurs entre eux et les dénominateurs entre eux",
+   "f": [
+    "On met au même dénominateur, puis on multiplie les numérateurs",
+    "On multiplie en croix"
+   ]
+  },
+  "qi6efii": {
+   "r": "Cela revient à multiplier par son inverse",
+   "f": [
+    "Cela revient à diviser les numérateurs et les dénominateurs",
+    "Cela revient à multiplier par son opposé"
+   ]
+  },
+  "q1l9c3ky": {
+   "r": "Il est compris entre 1 et 10, 10 exclu",
+   "f": [
+    "Il est plus grand que 10",
+    "Il est compris entre 0 et 1"
+   ]
+  },
+  "q1ijbm61": {
+   "r": "C'est transformer une somme en produit",
+   "f": [
+    "C'est transformer un produit en somme",
+    "C'est calculer la valeur d'une expression"
+   ]
+  },
+  "qlsg9km": {
+   "r": "On peut l'ajouter ou le soustraire aux deux membres",
+   "f": [
+    "On peut l'ajouter ou le soustraire seulement au membre de gauche",
+    "On peut l'ajouter ou le soustraire seulement si c'est un nombre positif"
+   ]
+  },
+  "q1t3q7ym": {
+   "r": "L'un au moins de ses facteurs est nul",
+   "f": [
+    "Tous ses facteurs sont nuls",
+    "Ses facteurs sont opposés"
+   ]
+  },
+  "q161q6ku": {
+   "r": "On change le sens de l'inégalité",
+   "f": [
+    "Le sens ne change pas",
+    "On change les signes de tous les nombres"
+   ]
+  },
+  "q15j7f6x": {
+   "r": "Il en a deux : 1 et lui-même",
+   "f": [
+    "Il en a un seul",
+    "Ses diviseurs sont tous impairs"
+   ]
+  },
+  "q12sfikl": {
+   "r": "Son numérateur et son dénominateur n'ont pas d'autre diviseur commun que 1",
+   "f": [
+    "Son numérateur est premier",
+    "Son dénominateur est plus grand que son numérateur"
+   ]
+  },
+  "q1m9oenx": {
+   "r": "C'est une droite",
+   "f": [
+    "C'est une courbe en U",
+    "C'est un cercle"
+   ]
+  },
+  "q18e6v8t": {
+   "r": "C'est l'ordonnée à l'origine",
+   "f": [
+    "C'est le coefficient directeur",
+    "C'est l'antécédent de 0"
+   ]
+  },
+  "q1f7cywe": {
+   "r": "Il cherchait quand une équation peut se résoudre par une formule",
+   "f": [
+    "Il cherchait comment mesurer la hauteur des montagnes",
+    "Il cherchait comment calculer la vitesse de la lumière"
+   ]
+  },
+  "qkoykyi": {
+   "r": "Il a inventé le groupe",
+   "f": [
+    "Il a inventé le nombre zéro",
+    "Il a inventé la fraction"
+   ]
+  },
+  "qi0250s": {
+   "r": "C'est la valeur qui partage la série rangée en deux groupes de même effectif",
+   "f": [
+    "C'est la valeur qui apparaît le plus souvent",
+    "C'est la valeur égale à la moyenne"
+   ]
+  },
+  "q5k81hi": {
+   "r": "Il faut d'abord ranger les valeurs dans l'ordre",
+   "f": [
+    "Il faut d'abord calculer la moyenne",
+    "Il faut d'abord enlever la plus grande valeur"
+   ]
+  },
+  "q4j1s90": {
+   "r": "C'est la plus grande valeur moins la plus petite",
+   "f": [
+    "C'est le nombre de valeurs",
+    "C'est la somme des valeurs"
+   ]
+  },
+  "q1q5w9kp": {
+   "r": "Elle est toujours comprise entre 0 et 1",
+   "f": [
+    "Elle est toujours comprise entre 0 et 100",
+    "Elle est toujours plus grande que 1"
+   ]
+  },
+  "q1j9dlem": {
+   "r": "On l'obtient en multipliant les probabilités le long des branches",
+   "f": [
+    "On l'obtient en additionnant les probabilités le long des branches",
+    "On l'obtient en comptant les branches"
+   ]
+  },
+  "q1ijymr8": {
+   "r": "5 litres s'écoulent chaque minute",
+   "f": [
+    "Il faut 5 minutes pour un litre",
+    "Il y a 5 litres en tout"
+   ]
+  },
+  "qev02j4": {
+   "r": "On calcule (aire de la base × hauteur) ÷ 3",
+   "f": [
+    "On calcule aire de la base × hauteur",
+    "On calcule (aire de la base × hauteur) ÷ 2"
+   ]
+  },
+  "q1b1h0gf": {
+   "r": "On calcule 4/3 × π × r³",
+   "f": [
+    "On calcule 4 × π × r²",
+    "On calcule π × r² × h"
+   ]
+  },
+  "qczz1tu": {
+   "r": "On calcule 4 × π × r²",
+   "f": [
+    "On calcule π × r²",
+    "On calcule 4/3 × π × r³"
+   ]
+  },
+  "q7tnocq": {
+   "r": "C'est le côté opposé à l'angle droit",
+   "f": [
+    "C'est le plus petit côté",
+    "C'est un côté de l'angle droit"
+   ]
+  },
+  "qgphuhz": {
+   "r": "On utilise la réciproque du théorème de Pythagore",
+   "f": [
+    "On utilise le théorème de Pythagore",
+    "On utilise le théorème de Thalès"
+   ]
+  },
+  "q1e5j76t": {
+   "r": "On a besoin de deux droites parallèles coupant deux droites sécantes",
+   "f": [
+    "On a besoin d'un triangle rectangle",
+    "On a besoin de deux droites perpendiculaires"
+   ]
+  },
+  "qc379wr": {
+   "r": "On utilise la contraposée du théorème de Thalès",
+   "f": [
+    "On utilise le théorème de Pythagore",
+    "On utilise la réciproque de Pythagore"
+   ]
+  },
+  "q10bm88m": {
+   "r": "On calcule côté adjacent ÷ hypoténuse",
+   "f": [
+    "On calcule côté opposé ÷ hypoténuse",
+    "On calcule côté opposé ÷ côté adjacent"
+   ]
+  },
+  "q1h8v976": {
+   "r": "On calcule côté opposé ÷ hypoténuse",
+   "f": [
+    "On calcule côté adjacent ÷ hypoténuse",
+    "On calcule hypoténuse ÷ côté opposé"
+   ]
+  },
+  "qypcux0": {
+   "r": "On calcule côté opposé ÷ côté adjacent",
+   "f": [
+    "On calcule côté adjacent ÷ côté opposé",
+    "On calcule côté opposé ÷ hypoténuse"
+   ]
+  },
+  "qv7ryby": {
+   "r": "Il est toujours compris entre 0 et 1",
+   "f": [
+    "Il est toujours plus grand que 1",
+    "Il est égal à l'angle divisé par 90"
+   ]
+  },
+  "q1sqyaz5": {
+   "r": "Elle fait glisser une figure sans la tourner",
+   "f": [
+    "Elle fait tourner une figure autour d'un point",
+    "Elle retourne une figure comme un miroir"
+   ]
+  },
+  "q1eei4a9": {
+   "r": "Elle est définie par un centre et un angle",
+   "f": [
+    "Elle est définie par un axe",
+    "Elle est définie par un centre et un rapport"
+   ]
+  },
+  "qyyqklb": {
+   "r": "Elles conservent les longueurs, les angles et les aires",
+   "f": [
+    "Elles conservent seulement les angles",
+    "Elles conservent seulement les longueurs"
+   ]
+  },
+  "q1053jxy": {
+   "r": "Elle est définie par un centre et un rapport",
+   "f": [
+    "Elle est définie par un centre et un angle",
+    "Elle est définie par un axe et un rapport"
+   ]
+  },
+  "q1dvvyia": {
+   "r": "Elle la place de l'autre côté du centre",
+   "f": [
+    "Elle la place du même côté que la figure",
+    "Elle la place sur la figure elle-même"
+   ]
+  },
+  "q17iwgbh": {
+   "r": "Elle l'indique par rapport à l'équateur",
+   "f": [
+    "Elle l'indique par rapport au méridien de Greenwich",
+    "Elle l'indique par rapport au pôle Sud"
+   ]
+  },
+  "q1ydfyhp": {
+   "r": "Elle l'indique par rapport au méridien de Greenwich",
+   "f": [
+    "Elle l'indique par rapport à l'équateur",
+    "Elle l'indique par rapport au pôle Nord"
+   ]
+  },
+  "ql7mrav": {
+   "r": "Ils ont des côtés proportionnels",
+   "f": [
+    "Ils ont la même aire",
+    "Ils ont des côtés égaux"
+   ]
+  },
+  "q1srvj5m": {
+   "r": "Ils sont nés en Inde",
+   "f": [
+    "Ils sont nés en Arabie",
+    "Ils sont nés en Italie"
+   ]
+  },
+  "q19o025k": {
+   "r": "C'est le zéro",
+   "f": [
+    "C'est le un",
+    "C'est le neuf"
+   ]
+  },
+  "q1bypzo2": {
+   "r": "Il est né à Pise",
+   "f": [
+    "Il est né à Rome",
+    "Il est né à Venise"
+   ]
+  },
+  "q1rcyzbp": {
+   "r": "Il les a appris en Afrique du Nord",
+   "f": [
+    "Il les a appris en Inde",
+    "Il les a appris en Angleterre"
+   ]
+  },
+  "q1alxo16": {
+   "r": "On écrit les nombres avec peu de chiffres et on calcule facilement",
+   "f": [
+    "Ils sont plus jolis",
+    "Ils ont plus de lettres"
+   ]
+  },
+  "q1sqbu0r": {
+   "r": "Ils servent à multiplier",
+   "f": [
+    "Ils servent à mesurer",
+    "Ils servent à écrire"
+   ]
+  },
+  "q1ki959u": {
+   "r": "Ce sont les tables de multiplication",
+   "f": [
+    "Ce sont les lettres de l'alphabet",
+    "Ce sont les jours de la semaine"
+   ]
+  },
+  "q1jq1wv0": {
+   "r": "Il vivait en Écosse",
+   "f": [
+    "Il vivait en France",
+    "Il vivait en Italie"
+   ]
+  },
+  "q5fgu51": {
+   "r": "Ce sont les astronomes et les marins",
+   "f": [
+    "Ce sont les boulangers",
+    "Ce sont les musiciens"
+   ]
+  },
+  "qfe2rw": {
+   "r": "Elle servait à faire rapidement des multiplications",
+   "f": [
+    "Elle servait à tracer des cercles",
+    "Elle servait à mesurer la température"
+   ]
+  },
+  "qe9c7kq": {
+   "r": "C'est la calculatrice de poche",
+   "f": [
+    "C'est le boulier",
+    "C'est la Pascaline"
+   ]
+  },
+  "q1hvj6to": {
+   "r": "Il voulait aider son père à calculer les impôts",
+   "f": [
+    "Il voulait jouer avec ses sœurs",
+    "Il voulait mesurer les montagnes"
+   ]
+  },
+  "qc98sig": {
+   "r": "Il est né en Auvergne",
+   "f": [
+    "Il est né en Bretagne",
+    "Il est né en Provence"
+   ]
+  },
+  "qjcbc8h": {
+   "r": "C'est la Pascaline",
+   "f": [
+    "C'est la boussole",
+    "C'est l'horloge"
+   ]
+  },
+  "q1muoay2": {
+   "r": "Elle calculait avec des roues dentées",
+   "f": [
+    "Elle calculait avec de l'électricité",
+    "Elle calculait avec des cailloux"
+   ]
+  },
+  "q1gk1dah": {
+   "r": "Il a inventé l'horloge à pendule",
+   "f": [
+    "Il a inventé le sablier",
+    "Il a inventé le cadran solaire"
+   ]
+  },
+  "q6c3x8h": {
+   "r": "Elles pouvaient se tromper d'un quart d'heure",
+   "f": [
+    "Elles pouvaient se tromper d'une seconde",
+    "Elles pouvaient se tromper d'une semaine"
+   ]
+  },
+  "q1lce2ny": {
+   "r": "Il vivait aux Pays-Bas",
+   "f": [
+    "Il vivait en Italie",
+    "Il vivait en Espagne"
+   ]
+  },
+  "q1o9r5tt": {
+   "r": "Elle indique les minutes",
+   "f": [
+    "Elle indique les heures",
+    "Elle indique les jours"
+   ]
+  },
+  "q1kohrap": {
+   "r": "Il a ajouté un pendule",
+   "f": [
+    "Il a ajouté une sonnerie",
+    "Il a ajouté un écran"
+   ]
+  },
+  "qoovak6": {
+   "r": "Elle pouvait se tromper d'un quart d'heure",
+   "f": [
+    "Elle pouvait se tromper d'une seconde",
+    "Elle pouvait se tromper d'une semaine"
+   ]
+  },
+  "q13uunoe": {
+   "r": "Il a aidé à créer le mètre",
+   "f": [
+    "Il a aidé à créer le litre",
+    "Il a aidé à créer l'heure"
+   ]
+  },
+  "qcj2f47": {
+   "r": "Elles changeaient d'une ville à l'autre",
+   "f": [
+    "Elles étaient les mêmes partout",
+    "Elles n'existaient pas"
+   ]
+  },
+  "q5rb4pm": {
+   "r": "On utilisait le pied, la toise, l'aune",
+   "f": [
+    "On utilisait le centimètre et le kilomètre",
+    "On utilisait le litre et le gramme"
+   ]
+  },
+  "qvjg47w": {
+   "r": "On peut en voir un sur un mur de Paris, rue de Vaugirard",
+   "f": [
+    "On peut en voir un au sommet de la tour Eiffel",
+    "On peut en voir un sur la Lune"
+   ]
+  },
+  "q13eypm8": {
+   "r": "Il apprenait avec un compas et une règle",
+   "f": [
+    "Il apprenait avec un pinceau et une gomme",
+    "Il apprenait avec une loupe et une balance"
+   ]
+  },
+  "q1m1plu7": {
+   "r": "C'est le compas",
+   "f": [
+    "C'est l'équerre",
+    "C'est la règle"
+   ]
+  },
+  "qivjuiq": {
+   "r": "Les deux moitiés se superposent",
+   "f": [
+    "La figure disparaît",
+    "Les deux moitiés sont différentes"
+   ]
+  },
+  "q1gbxvim": {
+   "r": "Elles donnent la même somme",
+   "f": [
+    "Elles donnent des sommes différentes",
+    "Elles donnent toujours zéro"
+   ]
+  },
+  "q141nijz": {
+   "r": "Il a inventé de dessiner un objet vu de face et vu de dessus",
+   "f": [
+    "Il a inventé de compter avec des jetons",
+    "Il a inventé de mesurer le tour de la Terre"
+   ]
+  },
+  "q6rdkkr": {
+   "r": "Il a fondé l'École polytechnique",
+   "f": [
+    "Il a fondé la Sorbonne",
+    "Il a fondé l'école maternelle"
+   ]
+  },
+  "q18vwkh9": {
+   "r": "Il a dessiné le plan de sa ville",
+   "f": [
+    "Il a dessiné un château fort",
+    "Il a dessiné une carte du ciel"
+   ]
+  },
+  "q170lrgu": {
+   "r": "C'est un cube",
+   "f": [
+    "C'est une pyramide",
+    "C'est un cylindre"
+   ]
+  },
+  "q1r5ebtq": {
+   "r": "Il le dessinait en vue de face, de dessus et de côté",
+   "f": [
+    "Il le dessinait seulement de face",
+    "Il le dessinait en couleurs"
+   ]
+  },
+  "qjtkpzh": {
+   "r": "Ils dessinent sur ordinateur, en trois dimensions",
+   "f": [
+    "Ils dessinent sur du sable",
+    "Ils dessinent avec de la craie"
+   ]
+  },
+  "q1xzgr1m": {
+   "r": "Il a fait connaître l'abaque",
+   "f": [
+    "Il a fait connaître la calculatrice",
+    "Il a fait connaître la règle graduée"
+   ]
+  },
+  "qmh7ulk": {
+   "r": "Chaque colonne correspond à un rang : unités, dizaines, centaines…",
+   "f": [
+    "Chaque colonne correspond à une couleur",
+    "Chaque colonne correspond à un jour de la semaine"
+   ]
+  },
+  "q762jhz": {
+   "r": "Il les a étudiées en Catalogne",
+   "f": [
+    "Il les a étudiées en Angleterre",
+    "Il les a étudiées en Russie"
+   ]
+  },
+  "qd7g4y1": {
+   "r": "Il vaut autant de fois 1 000",
+   "f": [
+    "Il vaut autant de fois 100",
+    "Il vaut autant de fois 10"
+   ]
+  },
+  "qc1009i": {
+   "r": "Ce sont les dixièmes",
+   "f": [
+    "Ce sont les centièmes",
+    "Ce sont les dizaines"
+   ]
+  },
+  "q1sgi6a0": {
+   "r": "Il a construit un char à voile",
+   "f": [
+    "Il a construit une fusée",
+    "Il a construit un sous-marin"
+   ]
+  },
+  "qbbwepy": {
+   "r": "Il est né à Bruges",
+   "f": [
+    "Il est né à Paris",
+    "Il est né à Rome"
+   ]
+  },
+  "qrx0qv7": {
+   "r": "Il devait vérifier si sa couronne était en or pur",
+   "f": [
+    "Il devait vérifier si son palais était solide",
+    "Il devait vérifier si ses soldats étaient nombreux"
+   ]
+  },
+  "qrbixnr": {
+   "r": "On peut les soulever avec un levier",
+   "f": [
+    "On peut les soulever avec une loupe",
+    "On peut les soulever avec un compas"
+   ]
+  },
+  "q1oy3zv8": {
+   "r": "Il vivait en Sicile",
+   "f": [
+    "Il vivait en Corse",
+    "Il vivait en Crète"
+   ]
+  },
+  "q13nk8n1": {
+   "r": "Il mesure un peu plus de 3 fois son diamètre",
+   "f": [
+    "Il mesure 2 fois son diamètre",
+    "Il mesure 10 fois son diamètre"
+   ]
+  },
+  "q1a59en2": {
+   "r": "Elle sert à faire monter l'eau",
+   "f": [
+    "Elle sert à visser des planches",
+    "Elle sert à mesurer la pluie"
+   ]
+  },
+  "qpltxer": {
+   "r": "On en utilise encore aux Pays-Bas, pour pomper l'eau",
+   "f": [
+    "On en utilise encore dans les avions",
+    "On en utilise encore dans les téléphones"
+   ]
+  },
+  "qe0r4d0": {
+   "r": "Il a mesuré le tour de la Terre",
+   "f": [
+    "Il a mesuré la hauteur d'une pyramide",
+    "Il a mesuré la distance de la Lune"
+   ]
+  },
+  "q6wkywj": {
+   "r": "Elle s'appelait l'Académie",
+   "f": [
+    "Elle s'appelait le Lycée",
+    "Elle s'appelait la Sorbonne"
+   ]
+  },
+  "qv6a4xs": {
+   "r": "Il s'appelle les Éléments",
+   "f": [
+    "Il s'appelle la Summa",
+    "Il s'appelle le Discours de la méthode"
+   ]
+  },
+  "qsvbv2r": {
+   "r": "Il a enseigné à Alexandrie",
+   "f": [
+    "Il a enseigné à Rome",
+    "Il a enseigné à Babylone"
+   ]
+  },
+  "qo8n5cf": {
+   "r": "C'est la droite perpendiculaire au segment en son milieu",
+   "f": [
+    "C'est une droite parallèle au segment",
+    "C'est une droite qui passe par une seule extrémité"
+   ]
+  },
+  "q77h3m5": {
+   "r": "Il les construit avec la règle et le compas",
+   "f": [
+    "Il les construit avec l'équerre et le rapporteur",
+    "Il les construit avec la balance et le mètre"
+   ]
+  },
+  "q1q1layw": {
+   "r": "Il passe une seule droite",
+   "f": [
+    "Il passe deux droites",
+    "Il passe une infinité de droites"
+   ]
+  },
+  "q1fl9hj": {
+   "r": "Elle enseignait à Alexandrie",
+   "f": [
+    "Elle enseignait à Athènes",
+    "Elle enseignait à Rome"
+   ]
+  },
+  "qlbw9h1": {
+   "r": "On la mesure grâce à des angles",
+   "f": [
+    "On la mesure grâce à des poids",
+    "On la mesure grâce à des volumes"
+   ]
+  },
+  "q1hum1w4": {
+   "r": "Il les appelait les dettes",
+   "f": [
+    "Il les appelait les fortunes",
+    "Il les appelait les zéros"
+   ]
+  },
+  "qeyoejd": {
+   "r": "Il vivait en Inde",
+   "f": [
+    "Il vivait en Grèce",
+    "Il vivait en Chine"
+   ]
+  },
+  "qqlsjo8": {
+   "r": "C'est la règle de trois",
+   "f": [
+    "C'est la règle des signes",
+    "C'est la preuve par neuf"
+   ]
+  },
+  "qprctl4": {
+   "r": "Il a expliqué la comptabilité en partie double",
+   "f": [
+    "Il a expliqué la vaccination",
+    "Il a expliqué la triangulation"
+   ]
+  },
+  "q1atn359": {
+   "r": "Il l'a écrite en italien",
+   "f": [
+    "Il l'a écrite en latin",
+    "Il l'a écrite en grec"
+   ]
+  },
+  "qqnunqw": {
+   "r": "C'est le Discours de la méthode",
+   "f": [
+    "Ce sont les Éléments",
+    "C'est la Summa"
+   ]
+  },
+  "qod12zt": {
+   "r": "On le repère par deux nombres : sa colonne et sa ligne",
+   "f": [
+    "On le repère par une seule lettre",
+    "On le repère seulement par sa couleur"
+   ]
+  },
+  "q1cy5su4": {
+   "r": "Ce sont le rouge, le vert et le bleu",
+   "f": [
+    "Ce sont le jaune, le rouge et le noir",
+    "Ce sont le blanc, le gris et le noir"
+   ]
+  },
+  "q139gtjl": {
+   "r": "Elles ont montré que beaucoup de soldats mouraient de maladies dues à la saleté",
+   "f": [
+    "Elles ont montré que les soldats mouraient surtout de froid",
+    "Elles ont montré que les hôpitaux étaient trop propres"
+   ]
+  },
+  "qiidnjj": {
+   "r": "Ils l'ont surnommée la dame à la lampe",
+   "f": [
+    "Ils l'ont surnommée la dame aux chiffres",
+    "Ils l'ont surnommée la dame en blanc"
+   ]
+  },
+  "q61ai5g": {
+   "r": "On peut utiliser un diagramme",
+   "f": [
+    "On peut utiliser un poème",
+    "On peut utiliser une recette"
+   ]
+  },
+  "q1j0cqq7": {
+   "r": "Elle représente un effectif plus grand",
+   "f": [
+    "Elle représente un effectif plus petit",
+    "Elle représente toujours la moitié"
+   ]
+  },
+  "q1wb987i": {
+   "r": "Elle a montré que l'hygiène sauvait des vies",
+   "f": [
+    "Elle a montré que les hôpitaux coûtaient trop cher",
+    "Elle a montré que les soldats mangeaient mal"
+   ]
+  },
+  "qpadjhs": {
+   "r": "C'est le 12 mai, jour de son anniversaire",
+   "f": [
+    "C'est le 1er janvier",
+    "C'est le 14 juillet"
+   ]
+  },
+  "q1k8sqem": {
+   "r": "C'est l'hypoténuse",
+   "f": [
+    "C'est la médiane",
+    "C'est la hauteur"
+   ]
+  },
+  "q1hycyf7": {
+   "r": "Il l'a fondée à Crotone, dans le sud de l'Italie",
+   "f": [
+    "Il l'a fondée à Athènes",
+    "Il l'a fondée à Alexandrie"
+   ]
+  },
+  "qzdnfr7": {
+   "r": "Ce sont les Babyloniens",
+   "f": [
+    "Ce sont les Romains",
+    "Ce sont les Vikings"
+   ]
+  },
+  "q1itf825": {
+   "r": "Il l'a mesurée grâce à son ombre",
+   "f": [
+    "Il l'a mesurée en grimpant au sommet",
+    "Il l'a mesurée avec une très longue corde"
+   ]
+  },
+  "qwol4tw": {
+   "r": "Il a annoncé une éclipse de Soleil",
+   "f": [
+    "Il a annoncé un tremblement de terre",
+    "Il a annoncé le passage d'une comète"
+   ]
+  },
+  "ql8v2v4": {
+   "r": "Il les partageait par lettres",
+   "f": [
+    "Il les partageait dans des journaux",
+    "Il les partageait à la télévision"
+   ]
+  },
+  "q1jctpqa": {
+   "r": "Il est égal à côté adjacent ÷ hypoténuse",
+   "f": [
+    "Il est égal à côté opposé ÷ hypoténuse",
+    "Il est égal à hypoténuse ÷ côté adjacent"
+   ]
+  },
+  "q146jtpi": {
+   "r": "Il est égal à côté opposé ÷ hypoténuse",
+   "f": [
+    "Il est égal à côté adjacent ÷ hypoténuse",
+    "Il est égal à côté opposé ÷ côté adjacent"
+   ]
+  },
+  "qwfvyci": {
+   "r": "Il est né à Bâle, en Suisse",
+   "f": [
+    "Il est né à Paris",
+    "Il est né à Vienne"
+   ]
+  },
+  "qkxex4": {
+   "r": "Il a rendu habituelle l'écriture f(x) pour une fonction",
+   "f": [
+    "Il a rendu habituel le signe = pour l'égalité",
+    "Il a rendu habituel le signe % pour les pourcentages"
+   ]
+  },
+  "q1eb2arh": {
+   "r": "Ils ont utilisé un immense réseau de triangles",
+   "f": [
+    "Ils ont utilisé des photographies prises d'avion",
+    "Ils ont utilisé des satellites"
+   ]
+  },
+  "qs9yhvu": {
+   "r": "Ils les mesuraient souvent du haut des clochers",
+   "f": [
+    "Ils les mesuraient du fond des rivières",
+    "Ils les mesuraient d'une montgolfière"
+   ]
+  },
+  "q3hbd1b": {
+   "r": "Ils ont utilisé la trigonométrie",
+   "f": [
+    "Ils ont utilisé les probabilités",
+    "Ils ont utilisé les statistiques"
+   ]
+  },
+  "q9qw5ob": {
+   "r": "Il en a deux : 1 et lui-même",
+   "f": [
+    "Il en a un seul",
+    "Il en a trois"
+   ]
+  },
+  "qhm4wna": {
+   "r": "Elle était interdite aux femmes",
+   "f": [
+    "Elle habitait trop loin",
+    "Elle était trop jeune"
+   ]
+  },
+  "qukjf6e": {
+   "r": "Elle a gagné le grand prix de l'Académie des sciences",
+   "f": [
+    "Elle a gagné le prix Nobel",
+    "Elle a gagné une médaille olympique"
+   ]
+  },
+  "q3theor": {
+   "r": "Elle a été construite pour l'Exposition universelle de 1889",
+   "f": [
+    "Elle a été construite pour les Jeux olympiques de 1924",
+    "Elle a été construite pour le couronnement de Napoléon"
+   ]
+  },
+  "q9cnjvm": {
+   "r": "C'est l'élasticité",
+   "f": [
+    "C'est la gravité",
+    "C'est la radioactivité"
+   ]
+  },
+  "q1qpibtv": {
+   "r": "Aucune femme n'a été choisie parmi les 72 savants",
+   "f": [
+    "Elle était étrangère",
+    "Elle n'avait rien découvert"
+   ]
+  },
+  "q1i6uzsf": {
+   "r": "Elle a écrit le premier programme informatique publié",
+   "f": [
+    "Elle a écrit le premier roman policier",
+    "Elle a écrit le premier dictionnaire anglais"
+   ]
+  },
+  "q14tzq69": {
+   "r": "Pour la machine analytique de Charles Babbage",
+   "f": [
+    "Pour la machine à vapeur de James Watt",
+    "Pour la Pascaline"
+   ]
+  },
+  "q124id90": {
+   "r": "Elle lui associe un seul nombre, noté f(x)",
+   "f": [
+    "Elle lui associe plusieurs nombres",
+    "Elle lui associe toujours le nombre 0"
+   ]
+  },
+  "q3ltuso": {
+   "r": "Il fonctionnait avec des lampes électroniques",
+   "f": [
+    "Il fonctionnait avec des transistors",
+    "Il fonctionnait avec des roues dentées"
+   ]
+  },
+  "qotn2jk": {
+   "r": "C'est un tout petit interrupteur électronique",
+   "f": [
+    "C'est une grosse lampe",
+    "C'est un écran"
+   ]
+  },
+  "q1mfz74l": {
+   "r": "C'est un circuit de calcul gravé sur une puce de silicium",
+   "f": [
+    "C'est un très petit clavier",
+    "C'est une pile électrique"
+   ]
+  },
+  "q1xyct5s": {
+   "r": "Elle a été construite pour l'Exposition universelle de 1889",
+   "f": [
+    "Elle a été construite pour les Jeux olympiques de Paris",
+    "Elle a été construite pour le couronnement d'un roi"
+   ]
+  },
+  "q1mwk8tm": {
+   "r": "On la mesure en tonnes",
+   "f": [
+    "On la mesure en mètres",
+    "On la mesure en litres"
+   ]
+  },
+  "quvsjas": {
+   "r": "Elle est construite en fer",
+   "f": [
+    "Elle est construite en pierre",
+    "Elle est construite en bois"
+   ]
+  },
+  "q1se10vs": {
+   "r": "Ce sont des triangles",
+   "f": [
+    "Ce sont des rectangles",
+    "Ce sont des cercles"
+   ]
+  },
+  "q1vwhc0r": {
+   "r": "C'était un pharaon, roi de l'Égypte",
+   "f": [
+    "C'était un empereur romain",
+    "C'était un chevalier du Moyen Âge"
+   ]
+  },
+  "qdll4ls": {
+   "r": "Elle se trouve près du Nil",
+   "f": [
+    "Elle se trouve près de la Seine",
+    "Elle se trouve près du Rhin"
+   ]
+  },
+  "q1mj2rmn": {
+   "r": "Ils les écrivaient comme des sommes de fractions dont le numérateur est un",
+   "f": [
+    "Ils les écrivaient toujours avec un numérateur égal à dix",
+    "Ils les écrivaient avec des nombres à virgule, comme nous"
+   ]
+  },
+  "qmnugai": {
+   "r": "Il porte le nom d'Henry Rhind, l'Écossais qui l'a acheté en 1858",
+   "f": [
+    "Il porte le nom du fleuve qui traverse l'Égypte",
+    "Il porte le nom du pharaon qui l'a commandé"
+   ]
+  },
+  "q13830oi": {
+   "r": "On y trouve des partages de pains et de grains",
+   "f": [
+    "On y trouve des calculs de vitesse de trains",
+    "On y trouve des problèmes de monnaie en euros"
+   ]
+  },
+  "q10ix4k1": {
+   "r": "Il est conservé au British Museum, à Londres",
+   "f": [
+    "Il est conservé au musée du Louvre, à Paris",
+    "Il est conservé au musée du Caire, en Égypte"
+   ]
+  },
+  "qhwdmk2": {
+   "r": "Il est mort à vingt ans",
+   "f": [
+    "Il est mort à quarante ans",
+    "Il est mort à soixante-dix ans"
+   ]
+  },
+  "q1n9iwda": {
+   "r": "Il a écrit une lettre pour résumer ses découvertes",
+   "f": [
+    "Il a brûlé tous ses cahiers de mathématiques",
+    "Il a passé le concours de Polytechnique"
+   ]
+  },
+  "q14o2qsu": {
+   "r": "Elle se trouve à Grenade, en Espagne",
+   "f": [
+    "Elle se trouve à Rome, en Italie",
+    "Elle se trouve au Caire, en Égypte"
+   ]
+  },
+  "q1dm93a4": {
+   "r": "C'est une translation",
+   "f": [
+    "C'est une rotation",
+    "C'est une homothétie"
+   ]
+  },
+  "q1kw890s": {
+   "r": "C'est une rotation",
+   "f": [
+    "C'est une translation",
+    "C'est une symétrie axiale"
+   ]
+  },
+  "q1xx9u0y": {
+   "r": "On les pesait pour connaître leur valeur",
+   "f": [
+    "On les pesait pour les faire fondre",
+    "On les pesait pour jouer"
+   ]
+  },
+  "q1o3pgve": {
+   "r": "C'est l'art abstrait",
+   "f": [
+    "C'est le portrait",
+    "C'est le paysage"
+   ]
+  },
+  "q7rk0gd": {
+   "r": "Il était de Russie",
+   "f": [
+    "Il était de France",
+    "Il était d'Italie"
+   ]
+  },
+  "q1ddnenc": {
+   "r": "C'est le cercle",
+   "f": [
+    "C'est le carré",
+    "C'est le triangle"
+   ]
+  },
+  "q1omkf2y": {
+   "r": "C'est le compas",
+   "f": [
+    "C'est l'équerre",
+    "C'est la balance"
+   ]
+  },
+  "q1uxqkf5": {
+   "r": "Ils sont tous à la même distance",
+   "f": [
+    "Ils sont tous très loin",
+    "Ils sont tous collés au centre"
+   ]
+  },
+  "q1msxfjh": {
+   "r": "Ce sont des rectangles et des carrés",
+   "f": [
+    "Ce sont des cercles",
+    "Ce sont des triangles"
+   ]
+  },
+  "q1b1q2ym": {
+   "r": "Elles se croisent à angle droit",
+   "f": [
+    "Elles se croisent en biais",
+    "Elles se croisent en cercle"
+   ]
+  },
+  "q18jfn5a": {
+   "r": "C'est le carré rouge",
+   "f": [
+    "C'est le rectangle jaune",
+    "C'est le rectangle bleu"
+   ]
+  },
+  "q14fa0h4": {
+   "r": "C'est le point de fuite",
+   "f": [
+    "C'est le point final",
+    "C'est le centre du cercle"
+   ]
+  },
+  "q1i2xctu": {
+   "r": "Elle sert à donner une impression de profondeur",
+   "f": [
+    "Elle sert à mesurer les angles",
+    "Elle sert à colorier plus vite"
+   ]
+  },
+  "q1s9wsge": {
+   "r": "Chaque carte a la même chance d'être tirée",
+   "f": [
+    "Chaque carte rouge a plus de chance",
+    "Aucune carte n'a de chance"
+   ]
+  },
+  "qrhczcl": {
+   "r": "C'est le Caravage",
+   "f": [
+    "C'est Cézanne",
+    "C'est Vermeer"
+   ]
+  },
+  "q8ud7n3": {
+   "r": "Elle est de 4 sur 52, soit 1 sur 13",
+   "f": [
+    "Elle est de 1 sur 2",
+    "Elle est de 1 sur 52"
+   ]
+  },
+  "qa832ku": {
+   "r": "Il compte l'argent de sa caisse",
+   "f": [
+    "Il fait le pain",
+    "Il range la mer"
+   ]
+  },
+  "q1lp66sv": {
+   "r": "C'est l'équerre",
+   "f": [
+    "C'est le compas",
+    "C'est le marteau"
+   ]
+  },
+  "qqaevir": {
+   "r": "Il fabrique des meubles, des portes et des fenêtres en bois",
+   "f": [
+    "Il fabrique du pain",
+    "Il fabrique des médicaments"
+   ]
+  },
+  "q6kfndn": {
+   "r": "Elle doit bien fermer",
+   "f": [
+    "Elle doit être plus lourde",
+    "C'est seulement pour la décoration"
+   ]
+  },
+  "qzh6vpw": {
+   "r": "C'est le vélo cargo",
+   "f": [
+    "C'est le camion",
+    "C'est la camionnette à essence"
+   ]
+  },
+  "q52ll3l": {
+   "r": "Cela veut dire la colonne B et la ligne 3",
+   "f": [
+    "Cela veut dire la page 3 du livre B",
+    "Cela veut dire trois bus"
+   ]
+  },
+  "q1tu37i1": {
+   "r": "C'est le papier avec le prix à payer",
+   "f": [
+    "C'est un plat",
+    "C'est une table"
+   ]
+  },
+  "qhjwke8": {
+   "r": "Elle doit payer le loyer, l'électricité, les vendeurs",
+   "f": [
+    "Elle ne doit rien payer du tout",
+    "Elle doit payer seulement les bonbons"
+   ]
+  },
+  "q5gi7g": {
+   "r": "Il vérifie la valeur des pièces d'or",
+   "f": [
+    "Il vérifie l'heure",
+    "Il vérifie la météo"
+   ]
+  },
+  "q1nq4zdp": {
+   "r": "On calcule longueur × largeur × hauteur",
+   "f": [
+    "On calcule longueur + largeur",
+    "On calcule longueur × 4"
+   ]
+  },
+  "q1fpcsk2": {
+   "r": "Il travaille dans un entrepôt",
+   "f": [
+    "Il travaille dans un hôpital",
+    "Il travaille sur un bateau"
+   ]
+  },
+  "qogy8n1": {
+   "r": "Il le mesure avec une seringue ou un gobelet gradué",
+   "f": [
+    "Il le mesure à l'œil",
+    "Il le mesure au hasard, avec une cuillère à soupe"
+   ]
+  },
+  "q1i5stpg": {
+   "r": "C'est un pavé droit",
+   "f": [
+    "C'est une sphère",
+    "C'est une pyramide"
+   ]
+  },
+  "q4n7lk0": {
+   "r": "C'est le fil à plomb",
+   "f": [
+    "C'est le compas",
+    "C'est le thermomètre"
+   ]
+  },
+  "q6pt0da": {
+   "r": "Il prépare les murs",
+   "f": [
+    "Il mange",
+    "Il démolit la maison"
+   ]
+  },
+  "q1wmbhq0": {
+   "r": "Il doit éviter les accidents dus à la fatigue",
+   "f": [
+    "Il doit manger plus",
+    "Il doit attendre la nuit"
+   ]
+  },
+  "qbuabk3": {
+   "r": "On la mesure en kilomètres par heure",
+   "f": [
+    "On la mesure en kilogrammes",
+    "On la mesure en litres"
+   ]
+  },
+  "q1w65dwy": {
+   "r": "C'est le client qui emprunte",
+   "f": [
+    "C'est la banque",
+    "Personne n'en paie"
+   ]
+  },
+  "qtki12k": {
+   "r": "Il se trouve dans l'Aveyron",
+   "f": [
+    "Il se trouve dans le Finistère",
+    "Il se trouve dans le Nord"
+   ]
+  },
+  "q1nrblvb": {
+   "r": "Il lui sert à calculer des longueurs qu'on ne peut pas mesurer",
+   "f": [
+    "Il lui sert à peindre les ponts",
+    "Il lui sert à choisir les couleurs"
+   ]
+  },
+  "qzx10zh": {
+   "r": "Il porte le maillot jaune",
+   "f": [
+    "Il porte le maillot vert",
+    "Il porte une couronne"
+   ]
+  },
+  "qfextj3": {
+   "r": "On le chronomètre au centième de seconde",
+   "f": [
+    "On le chronomètre à la minute",
+    "On le chronomètre à l'heure"
+   ]
+  },
+  "qms5oti": {
+   "r": "Il recevait une amphore d'huile d'olive",
+   "f": [
+    "Il recevait une voiture",
+    "Il recevait un diplôme"
+   ]
+  },
+  "qnvhk6j": {
+   "r": "Elle désigne la colonne e et la ligne 4",
+   "f": [
+    "Elle désigne la quatrième pièce",
+    "Elle désigne le roi"
+   ]
+  },
+  "q1svgq7f": {
+   "r": "Il est né en Inde",
+   "f": [
+    "Il est né en France",
+    "Il est né au Brésil"
+   ]
+  },
+  "q1pehl54": {
+   "r": "J'ai appris à lire, comparer et calculer avec les nombres, à découvrir les fractions et à résoudre des problèmes",
+   "f": [
+    "J'ai appris à dessiner des figures avec une règle, une équerre et un compas, sans aucun calcul",
+    "J'ai appris à lire l'heure et à mesurer des longueurs avec une règle graduée, en centimètres"
+   ]
+  },
+  "qddqq33": {
+   "r": "J'ai découvert les grands nombres, les décimaux et les fractions, et comment calculer avec eux",
+   "f": [
+    "J'ai découvert seulement les nombres de zéro à cent, sans les décimaux ni les fractions",
+    "J'ai découvert les figures géométriques, les solides et leurs patrons, avec les instruments"
+   ]
+  },
+  "qi4my2l": {
+   "r": "J'ai appris à calculer aires et volumes avec des formules, et à lire des données avec les statistiques et les probabilités",
+   "f": [
+    "J'ai appris à lire l'heure, à compter la monnaie et à mesurer des longueurs avec une règle",
+    "J'ai appris à reconnaître les figures planes et les solides simples, sans aucune formule"
+   ]
+  },
+  "q1vjezir": {
+   "r": "J'ai appris à reconnaître et tracer des figures et des solides, et à me repérer dans l'espace",
+   "f": [
+    "J'ai appris à additionner et à soustraire de grands nombres, en posant les opérations",
+    "J'ai appris à lire l'heure sur une horloge à aiguilles et à calculer des durées"
+   ]
+  },
+  "q176lywl": {
+   "r": "J'ai appris un vocabulaire précis pour décrire les figures et les solides, et à programmer des déplacements",
+   "f": [
+    "J'ai appris à calculer des pourcentages, des échelles et des vitesses moyennes",
+    "J'ai appris à lire et à écrire les grands nombres, jusqu'aux milliards"
+   ]
+  },
+  "q1nzqmpu": {
+   "r": "Parce qu'elle donne sa valeur : unités, dizaines, centaines…",
+   "f": [
+    "Parce qu'elle dit si le nombre est pair ou impair",
+    "Parce qu'elle n'a aucune importance pour la valeur du nombre"
+   ]
+  },
+  "qnduygt": {
+   "r": "Parce qu'elles servent dans tous les calculs",
+   "f": [
+    "Parce qu'elles remplacent toutes les additions",
+    "Parce qu'on ne s'en sert que pour les fractions"
+   ]
+  },
+  "q5h4t22": {
+   "r": "C'est une partie d'un tout partagé en parts égales",
+   "f": [
+    "C'est un nombre qui a toujours trois chiffres",
+    "C'est une opération qui remplace la multiplication"
+   ]
+  },
+  "q4x9c9d": {
+   "r": "Il faut vérifier que la réponse a du sens",
+   "f": [
+    "Il faut effacer tous les calculs faits au brouillon",
+    "Il faut recommencer le problème depuis le début, sans raison"
+   ]
+  },
+  "q1v7orjj": {
+   "r": "Le 2 vaut deux dixièmes",
+   "f": [
+    "Le 2 vaut deux centaines",
+    "Le 2 vaut deux unités"
+   ]
+  },
+  "qkdq6zb": {
+   "r": "Oui : un demi est égal à deux quarts",
+   "f": [
+    "Non : deux fractions différentes ne sont jamais égales",
+    "Oui, mais seulement si elles ont le même dénominateur"
+   ]
+  },
+  "q1lp1aya": {
+   "r": "C'est ce qui reste, toujours plus petit que le diviseur",
+   "f": [
+    "C'est le résultat principal de la division, appelé quotient",
+    "C'est le nombre qu'on divise, appelé dividende"
+   ]
+  },
+  "q1fqet31": {
+   "r": "Cela sert à repérer une erreur de calcul",
+   "f": [
+    "Cela sert à éviter de faire le calcul",
+    "Cela sert à trouver le résultat exact sans calculer"
+   ]
+  },
+  "qcon27h": {
+   "r": "Ils s'élargissent aux nombres relatifs, négatifs ou positifs, et aux lettres qui représentent des nombres",
+   "f": [
+    "Ils s'élargissent aux chiffres romains, qui remplacent les chiffres arabes",
+    "Ils s'élargissent aux nombres décimaux, qu'on découvre pour la première fois"
+   ]
+  },
+  "q1gxvjh5": {
+   "r": "Il en faut une pour qu'un même calcul donne toujours le même résultat",
+   "f": [
+    "Il en faut une pour que les calculs soient plus longs",
+    "Il en faut une pour éviter de faire des multiplications"
+   ]
+  },
+  "q7wi2nr": {
+   "r": "Ils servent à mesurer ce qui peut être en dessous de zéro, comme les températures",
+   "f": [
+    "Ils servent à compter les objets d'une collection, un par un",
+    "Ils servent à écrire les très grands nombres, comme les milliards"
+   ]
+  },
+  "q1pzojwy": {
+   "r": "C'est une expression où des lettres remplacent des nombres",
+   "f": [
+    "C'est une phrase écrite sans aucun chiffre",
+    "C'est une opération écrite en toutes lettres"
+   ]
+  },
+  "q1rog9p8": {
+   "r": "C'est un quotient : trois quarts, c'est trois divisé par quatre",
+   "f": [
+    "C'est un nombre toujours plus grand que un",
+    "C'est une addition de deux nombres entiers"
+   ]
+  },
+  "qtz5g80": {
+   "r": "Il devient algébrique : on calcule avec des lettres, on résout des équations, on étudie des fonctions",
+   "f": [
+    "Il devient plus simple : on n'utilise plus que les nombres entiers, sans fractions",
+    "Il disparaît au profit de la géométrie et des théorèmes de Pythagore et de Thalès"
+   ]
+  },
+  "qqoz2i": {
+   "r": "Elle sert à écrire les très grands et les très petits nombres",
+   "f": [
+    "Elle sert à écrire les nombres en chiffres romains",
+    "Elle sert à remplacer les fractions par des lettres"
+   ]
+  },
+  "q1x148up": {
+   "r": "Développer transforme un produit en somme ; factoriser fait l'inverse",
+   "f": [
+    "Développer multiplie par dix ; factoriser divise par dix",
+    "Il n'y en a aucune : ce sont deux mots pour la même chose"
+   ]
+  },
+  "qqzbjw6": {
+   "r": "C'est trouver la ou les valeurs de l'inconnue qui rendent l'égalité vraie",
+   "f": [
+    "C'est tracer une droite sur un graphique, à la règle",
+    "C'est écrire un nombre décimal sous forme de fraction"
+   ]
+  },
+  "q15p1d76": {
+   "r": "Ils servent à protéger les messages secrets sur Internet",
+   "f": [
+    "Ils servent à mesurer les angles d'un triangle",
+    "Ils servent à calculer l'aire d'un disque"
+   ]
+  },
+  "qmcggpj": {
+   "r": "C'est comparer une grandeur à une unité",
+   "f": [
+    "C'est dessiner une figure avec précision",
+    "C'est compter les objets un par un"
+   ]
+  },
+  "qthg8ht": {
+   "r": "C'est le gramme",
+   "f": [
+    "C'est le kilomètre",
+    "C'est le litre"
+   ]
+  },
+  "q16m3tje": {
+   "r": "On le calcule en additionnant les longueurs de tous ses côtés",
+   "f": [
+    "On le calcule en multipliant le nombre de ses côtés par deux",
+    "On le calcule en comptant le nombre de ses angles droits"
+   ]
+  },
+  "qd8fj18": {
+   "r": "Le périmètre est la longueur du contour ; l'aire est la surface intérieure",
+   "f": [
+    "Le périmètre mesure le volume ; l'aire mesure le poids",
+    "Il n'y en a aucune : ce sont deux noms pour la même mesure"
+   ]
+  },
+  "q14v32zm": {
+   "r": "On le mesure en degrés",
+   "f": [
+    "On le mesure en centimètres",
+    "On le mesure en litres"
+   ]
+  },
+  "q68w8q9": {
+   "r": "Elles le sont quand on passe de l'une à l'autre en multipliant toujours par le même nombre",
+   "f": [
+    "Elles le sont quand elles sont toujours égales l'une à l'autre",
+    "Elles le sont quand elles augmentent toutes les deux, n'importe comment"
+   ]
+  },
+  "qtp1q3u": {
+   "r": "Ce sont les pourcentages, les échelles des cartes et les vitesses",
+   "f": [
+    "Ce sont le tirage au sort, la loterie et les jeux de hasard",
+    "Ce sont la météo, les nuages et la couleur du ciel"
+   ]
+  },
+  "q11aoy29": {
+   "r": "Elles servent à comparer des mesures exprimées dans des unités différentes",
+   "f": [
+    "Elles servent à transformer une longueur en masse",
+    "Elles servent à calculer une aire sans multiplier"
+   ]
+  },
+  "qsgqioq": {
+   "r": "Parce qu'un graphique peut tromper selon la façon dont il présente les données",
+   "f": [
+    "Parce que les graphiques sont toujours faux et qu'il ne faut jamais s'y fier",
+    "Parce qu'il est interdit d'utiliser des graphiques en mathématiques"
+   ]
+  },
+  "qgth4mj": {
+   "r": "Elle est d'un sixième",
+   "f": [
+    "Elle est d'un demi",
+    "Elle est de six"
+   ]
+  },
+  "q1hbo83u": {
+   "r": "Parce qu'elle peut cacher de grandes inégalités dans une série",
+   "f": [
+    "Parce qu'elle est toujours plus grande que la médiane",
+    "Parce qu'on ne peut la calculer que pour des nombres entiers"
+   ]
+  },
+  "qzjyzfp": {
+   "r": "C'est une grandeur qui combine deux grandeurs, comme une distance divisée par une durée",
+   "f": [
+    "C'est une grandeur qu'on mesure avec deux instruments à la fois",
+    "C'est une grandeur qui n'a pas d'unité de mesure, comme un pourcentage"
+   ]
+  },
+  "ql9difz": {
+   "r": "Il est multiplié par huit",
+   "f": [
+    "Il est multiplié par deux",
+    "Il est multiplié par quatre"
+   ]
+  },
+  "qrk1kc9": {
+   "r": "Non : on obtient un prix plus bas qu'au départ",
+   "f": [
+    "Oui : les deux évolutions s'annulent exactement",
+    "Non : on obtient un prix plus élevé qu'au départ"
+   ]
+  },
+  "q10qzio6": {
+   "r": "Cela sert à ne pas se laisser tromper par les chiffres",
+   "f": [
+    "Cela sert à mesurer la longueur d'un cercle",
+    "Cela sert à résoudre des équations du second degré"
+   ]
+  },
+  "qolyfoj": {
+   "r": "Un solide a de l'épaisseur",
+   "f": [
+    "Un solide est toujours rond",
+    "Un solide n'a jamais de côtés"
+   ]
+  },
+  "qn4qq6q": {
+   "r": "Elle sert à vérifier et tracer les angles droits",
+   "f": [
+    "Elle sert à tracer des cercles",
+    "Elle sert à mesurer des masses"
+   ]
+  },
+  "q1a9cwyl": {
+   "r": "Ce sont deux moitiés qui se correspondent de part et d'autre d'un axe, comme dans un miroir",
+   "f": [
+    "C'est une figure qui a toujours trois côtés égaux et trois angles égaux",
+    "C'est une façon de compter les faces et les sommets d'un solide"
+   ]
+  },
+  "q8ce92j": {
+   "r": "On la repère par une lettre et un nombre",
+   "f": [
+    "On la repère par sa couleur",
+    "On la repère par la longueur de ses côtés"
+   ]
+  },
+  "q13hf3j": {
+   "r": "Ce sont deux droites qui ne se coupent jamais",
+   "f": [
+    "Ce sont deux droites qui se coupent à angle droit",
+    "Ce sont deux droites qui ont la même longueur"
+   ]
+  },
+  "q1uqtt7": {
+   "r": "C'est une figure plane qu'on peut plier pour fabriquer un solide",
+   "f": [
+    "C'est un instrument pour tracer des cercles et des arcs",
+    "C'est le plus grand côté d'un triangle rectangle"
+   ]
+  },
+  "qj4ncog": {
+   "r": "Il en a quatre",
+   "f": [
+    "Il en a deux",
+    "Il en a un seul"
+   ]
+  },
+  "qgbobu5": {
+   "r": "C'est une suite d'instructions précises, dans le bon ordre",
+   "f": [
+    "C'est un dessin fait à main levée",
+    "C'est une liste de nombres rangés au hasard"
+   ]
+  },
+  "qkwq6j7": {
+   "r": "Elle devient plus rigoureuse : notations précises, définitions, démonstrations",
+   "f": [
+    "Elle devient plus simple : on n'utilise plus d'instruments",
+    "Elle disparaît au profit du calcul littéral et des équations"
+   ]
+  },
+  "qft6s8r": {
+   "r": "Elle désigne le segment d'extrémités A et B",
+   "f": [
+    "Elle désigne la droite qui passe par A et B",
+    "Elle désigne la longueur entre A et B"
+   ]
+  },
+  "q10515i7": {
+   "r": "C'est la droite perpendiculaire qui passe par son milieu",
+   "f": [
+    "C'est la droite parallèle qui passe par une extrémité",
+    "C'est le plus grand côté d'un triangle rectangle"
+   ]
+  },
+  "qtmywsm": {
+   "r": "Parce qu'elle prouve qu'une propriété est vraie dans tous les cas",
+   "f": [
+    "Parce qu'elle est plus rapide à faire qu'un dessin",
+    "Parce qu'un dessin est toujours faux, même tracé avec soin"
+   ]
+  },
+  "qeeky4": {
+   "r": "Ils servent à calculer des longueurs qu'on ne peut pas mesurer directement",
+   "f": [
+    "Ils servent à dessiner des figures plus jolies et plus précises",
+    "Ils servent à éviter d'utiliser une règle et un compas"
+   ]
+  },
+  "qyvkvbm": {
+   "r": "Elle permet de prouver qu'un triangle est rectangle",
+   "f": [
+    "Elle permet de calculer l'aire d'un disque",
+    "Elle permet de mesurer un angle au rapporteur"
+   ]
+  },
+  "qg7nxn0": {
+   "r": "On l'utilise pour calculer la hauteur d'un arbre à partir de son ombre",
+   "f": [
+    "On l'utilise pour calculer la probabilité d'un événement",
+    "On l'utilise pour résoudre une équation du premier degré"
+   ]
+  },
+  "q1f7voed": {
+   "r": "Ils relient un angle d'un triangle rectangle et les longueurs de ses côtés",
+   "f": [
+    "Ils relient deux nombres premiers, entre eux",
+    "Ils relient une vitesse, une distance et une durée"
+   ]
+  },
+  "q1ae5kbv": {
+   "r": "C'est l'homothétie",
+   "f": [
+    "C'est la translation",
+    "C'est la rotation"
+   ]
+  },
+  "q1fjb4mb": {
+   "r": "C'est le compteur de vitesse",
+   "f": [
+    "C'est le rétroviseur",
+    "C'est le klaxon"
+   ]
+  },
+  "q10jettq": {
+   "r": "Il le sait grâce à des satellites",
+   "f": [
+    "Il le sait grâce à la boussole",
+    "Il le sait grâce aux étoiles"
+   ]
+  },
+  "q1k1xgdb": {
+   "r": "Il prend les bottes de sept lieues",
+   "f": [
+    "Il prend les bottes de cuir",
+    "Il prend les bottes de pluie"
+   ]
+  },
+  "q11xbts7": {
+   "r": "Elles le sont pour ranger le plus de miel avec le moins de cire",
+   "f": [
+    "Elles le sont pour être plus jolies",
+    "Elles le sont parce que les abeilles ont six pattes"
+   ]
+  },
+  "q1gufxwj": {
+   "r": "Il demande le double sur chaque case suivante",
+   "f": [
+    "Il demande un grain de plus sur chaque case",
+    "Il demande dix grains sur chaque case"
+   ]
+  },
+  "q6istws": {
+   "r": "C'est un démon des nombres",
+   "f": [
+    "C'est un dragon",
+    "C'est un fantôme"
+   ]
+  },
+  "q1psnrp0": {
+   "r": "C'est le radar de vitesse",
+   "f": [
+    "C'est le radar météo",
+    "C'est le sonar"
+   ]
+  },
+  "q1a2mgu0": {
+   "r": "Elles ont une forme de parabole",
+   "f": [
+    "Elles ont une forme de cube",
+    "Elles ont une forme de pyramide"
+   ]
+  },
+  "q11zuujr": {
+   "r": "C'est un logiciel de CAO",
+   "f": [
+    "C'est un tableur",
+    "C'est un traitement de texte"
+   ]
+  },
+  "qktx9ob": {
+   "r": "Ce sont des hexagones et des pentagones",
+   "f": [
+    "Ce sont des carrés et des triangles",
+    "Ce sont des cercles"
+   ]
+  },
+  "q1w1ffrr": {
+   "r": "C'est le jeu de go",
+   "f": [
+    "Ce sont les échecs",
+    "Ce sont les dames"
+   ]
+  },
+  "qvevhnr": {
+   "r": "C'est un obus tiré par un canon géant",
+   "f": [
+    "C'est une fusée à étages",
+    "C'est une montgolfière"
+   ]
+  },
+  "q5x9oue": {
+   "r": "Elle demande une robe couleur du temps",
+   "f": [
+    "Elle demande une robe couleur de la nuit",
+    "Elle demande une robe en papier"
+   ]
+  },
+  "qhtqftg": {
+   "r": "Elle repose sur le chiffrement des données",
+   "f": [
+    "Elle repose sur la couleur de la carte",
+    "Elle repose sur la vitesse de la connexion"
+   ]
+  },
+  "qbpm9jo": {
+   "r": "Parce qu'il y a des millions de combinaisons possibles",
+   "f": [
+    "Parce que les boules sont truquées",
+    "Parce qu'il n'y a que dix numéros"
+   ]
+  },
+  "q1yjrrgy": {
+   "r": "Il est agent d'entretien dans une université",
+   "f": [
+    "Il est professeur",
+    "Il est banquier"
+   ]
+  },
+  "quvw1iv": {
+   "r": "Elle repose sur une constante de la physique",
+   "f": [
+    "Elle repose sur un cylindre de métal gardé à Sèvres",
+    "Elle repose sur un litre d'eau"
+   ]
+  },
+  "q354sdk": {
+   "r": "Le temps ralentit à cause de la gravité très forte",
+   "f": [
+    "Le temps ralentit à cause du froid",
+    "Le temps ralentit à cause de leurs montres cassées"
+   ]
+  },
+  "q11le8s0": {
+   "r": "La règle est que l'angle d'arrivée est égal à l'angle de départ",
+   "f": [
+    "La règle est que la boule va toujours tout droit",
+    "La règle est que la boule tourne en cercle"
+   ]
   }
  }
 }
