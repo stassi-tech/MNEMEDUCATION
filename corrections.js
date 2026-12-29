@@ -141,9 +141,12 @@
   /* --- Écrire une correction dans une question --- */
   const TEXTES_ATELIER = new Set();
   window.MNEMO_TEXTES_ATELIER = TEXTES_ATELIER;
+  const ENONCES0 = {}; window.MNEMO_ENONCES0 = ENONCES0;
   function ecrit(x, m) {
     const f = forme(x);
     if ('q' in m && m.q) TEXTES_ATELIER.add(plat(m.q));   /* v7 : un énoncé réécrit par Stéphane ne sera plus reformulé par l'application */
+    /* 29 déc. 2026 : l'énoncé d'origine, pour retrouver ce qui lui est attaché par son texte (la suite de la correction, approfondi.json) */
+    if ('q' in m && m.q) { const avant = f === 'objet' ? x.q : f === 'tuple' ? x[0] : ''; if (avant && plat(avant) !== plat(m.q)) ENONCES0[plat(m.q)] = plat(avant); }
     if (f === 'objet') {
       if ('q' in m) x.q = m.q; if ('r' in m) x.r = m.r; if ('f' in m) x.f = m.f.slice(); if ('e' in m) x.e = m.e;
       if ('doc' in m) { if (m.doc) x.doc = m.doc.slice(); else delete x.doc; }

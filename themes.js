@@ -17,9 +17,12 @@
    ====================================================================================== */
 (function presentationParTheme() {
   if (/[?&]atelier=1/.test(location.search)) return;
-  const APP = (location.pathname.match(/\/(histogeo|sciences)\//) || [])[1] || 'sciences';
+  const APP = (location.pathname.match(/\/(histogeo|sciences|ortho|maths|textes|gram)\//) || [])[1] || 'sciences';
+  /* 29 déc. 2026 : « la même présentation pour toutes les applications ». Histoire-géo et sciences ont des thèmes riches
+     (bilan du thème, trois quiz de niveau) ; dans les autres applis, un thème = un exercice et ses diaporamas. */
+  const RICHE = typeof THEMES_MOTS !== 'undefined' || typeof QUIZ_THEMES_PLUS !== 'undefined';
   const CLE_VUE = `mnemo${APP}-vue`;
-  const vue = () => { try { return localStorage.getItem(CLE_VUE) || localStorage.getItem('mnemosciences-vue') || 'theme'; } catch (e) { return 'theme'; } };
+  const vue = () => 'theme';   /* 29 déc. 2026 (Stéphane) : une seule présentation, par thèmes ; plus de « par étapes » */
   const SORTES = { personnage: 'personnages', oeuvre: 'œuvres d\'art', metier: 'métiers', technologie: 'technologie', loisir: 'loisirs', lecture: 'lire et voir' };
   const NB_SUPER = 20;
   const st = document.createElement('style');
@@ -46,7 +49,7 @@
   document.head.appendChild(st);
 
   const plat = (s) => String(s || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
-  const estExercice = (e) => !e.savant && !e.prolongement && !e.bilan && !e.bilanTexte && !e.quizCours && !e.avenir && !e.themes && !e.oral;
+  const estExercice = (e) => !e.savant && !e.prolongement && !e.bilan && !e.bilanTexte && !e.quizCours && !e.avenir && !e.themes && !e.oral && !e.mix && !e.rapide && !e.culture && !e.bilanQuiz && !(e.quiz && !e.gen && RICHE);
   const sortesCachees = () => { try { return JSON.parse(localStorage.getItem('mnemo-affichage-prolongements') || '[]'); } catch (e) { return []; } };
   const sorteFilm = (f) => {
     if (f.sorte) return f.sorte;
@@ -69,6 +72,7 @@
 
   function themes(cls, partie) {
     const cleCours = `${cls}-${partie}`, L = PARCOURS[partie]; if (!L) return [];
+    if (!RICHE) return themesSimples(cls, partie, L);
     const regles = (typeof THEMES_MOTS !== 'undefined' && THEMES_MOTS[cleCours]) || null;
     const ids = regles ? regles.map(([id]) => id) : L.filter((e) => e.classes.includes(cls) && estExercice(e)).map((e) => e.jeu);
     const themeDe = (x) => { if (!regles) return null; const t = String(x.q || '').replace(/<[^>]+>/g, ' ') + ' ' + String(x.r || ''); const f = regles.find(([, re]) => re.test(t)); return f ? f[0] : null; };
@@ -100,6 +104,19 @@
       return { id, k, titre, films, pools, image };
     }).filter(Boolean);
   }
+  function themesSimples(cls, partie, L) {
+    return L.map((e, k) => ({ e, k })).filter(({ e }) => e.classes.includes(cls) && estExercice(e)).map(({ e: th, k }) => {
+      const films = []; for (let j = k + 1; j < L.length && (L[j].savant || L[j].prolongement); j++) if (L[j].classes.includes(cls)) films.push(j);
+      const filmsInfo = films.map((j) => L[j]).map((f) => {
+        const sv = (SAVANTS || []).find((x) => x.id === f.savant) || {};
+        const mots = plat(`${sv.nom || ''} ${f.titre || ''}`).split(/[^a-zàâçéèêëîïôûùüœ]+/).filter((m) => m.length > 4 && !/^(œuvre|oeuvre|métier|diaporama|questions|loisir)$/.test(m));
+        return { sorte: sorteFilm(f), q: (typeof QUIZ !== 'undefined' && QUIZ[f.quiz || f.savant]) || sv.questions || [], mots, portrait: sv.portrait && sv.portrait.src, li: /^sav-li-/.test(f.savant || f.quiz || '') || !!f.prolongement };
+      });
+      const titre = String(th.titre).replace(/\s*\((6e|5e|4e|3e|CE1|CE2|CM1|CM2|CE|CM|6e – 5e|4e – 3e)\)\s*$/, '');
+      const image = (filmsInfo.find((f) => f.portrait && !f.li) || filmsInfo.find((f) => f.portrait) || {}).portrait || '';
+      return { id: th.jeu, k, titre, films, gen: th.gen, quizEx: !th.gen && th.quiz ? th.quiz : null, image, pools: { c1: [], c2: [], c3: [], u1: filmsInfo.flatMap((f) => f.q.map((x) => ({ x, sorte: f.sorte }))), u2: [], u3: [], filmsInfo } };
+    });
+  }
   const bouton = (cl, attrs, nom, titre) => `<button type="button" class="home-mode-button${cl}" ${attrs}><span class="label"><strong>${nom}</strong><br>${titre}</span></button>`;
   const esc = (s) => String(s || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
@@ -109,23 +126,23 @@
     const bascule = () => `<div class="th-bascule">Présentation : <button type="button" data-vue="theme" class="${vue() === 'theme' ? 'on' : ''}">par thèmes</button><button type="button" data-vue="etapes" class="${vue() === 'etapes' ? 'on' : ''}">par étapes</button></div>`;
     PARTIES.forEach((partie) => {
       const zone = document.querySelector(`[data-liste="${partie}"]`); if (!zone) return;
-      if (vue() !== 'theme') { zone.insertAdjacentHTML('afterbegin', bascule()); return; }
+
       const T = themes(cls, partie); if (!T.length) return;
       THEMES_PAR_PARTIE[partie] = T;
       const L = PARCOURS[partie];
       const caseFilm = (j) => (L[j].savant ? diapoCaseAccueil(L[j], partie, j) : (typeof prolongCaseAccueil === 'function' ? prolongCaseAccueil(L[j], partie, j) : ''));
-      let html = bascule() + `<p class="home-etape" style="grid-column:1/-1"><strong>${T.length} thèmes</strong> : ouvre un thème pour faire son exercice, voir ses diaporamas, lire son bilan et jouer ses trois quiz. Puis, pour finir, le super quiz mélange toute la partie.</p>`;
+      let html = `<p class="home-etape" style="grid-column:1/-1"><strong>${T.length} thèmes</strong> : ${RICHE ? 'ouvre un thème pour faire son exercice, voir ses diaporamas, lire son bilan et jouer ses trois quiz' : 'ouvre un thème pour faire son exercice et voir ses diaporamas'}. Puis, pour finir, le super quiz mélange toute la partie.</p>`;
       html += T.map((t, i) => {
         const img = t.image ? `<img class="th-img" src="${esc(vignette(t.image))}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;th-img th-img-vide&quot;>📘</span>'" />` : '<span class="th-img th-img-vide">📘</span>';
         return `<details class="th-pave" data-th="${t.id}"><summary>${img}<span class="th-num">Thème ${i + 1}</span><span class="th-titre">${t.titre}</span><span class="th-ouvre">▸</span></summary><div class="th-corps">
           <p class="home-etape"><strong>Apprendre</strong> : l'exercice, avec des questions de plus en plus difficiles${t.films.length ? ', puis les diaporamas du thème' : ''}.</p>
           ${bouton('', `data-partie-ex="${partie}" data-k="${t.k}" data-nom="Exercice"`, 'Exercice', t.titre)}${t.films.map(caseFilm).join('')}
-          ${chapitres(t.id).length ? `<p class="home-etape"><strong>Retenir</strong> : le bilan du thème (cours et culture). Les phrases en rouge sont l'essentiel ; le reste les prolonge.</p>
+          ${!RICHE ? '' : `${chapitres(t.id).length ? `<p class="home-etape"><strong>Retenir</strong> : le bilan du thème (cours et culture). Les phrases en rouge sont l'essentiel ; le reste les prolonge.</p>
           <div class="th-fin">${bouton(' bilan bilan-lire', `data-th-bilan="${partie}|${t.id}"`, 'Bilan du thème', `${t.titre} : le cours et la culture`)}</div>` : ''}
           <p class="home-etape"><strong>Vérifier</strong> : trois quiz de plus en plus longs et difficiles, sur le cours et sur la culture que tu as choisie en haut de la page.</p>
           ${bouton(' bilan quiz', `data-th-niv="${partie}|${t.id}|1"`, 'Quiz niveau 1', '10 questions : l\'essentiel')}
           ${bouton(' bilan quiz', `data-th-niv="${partie}|${t.id}|2"`, 'Quiz niveau 2', '20 questions : plus de détails')}
-          <div class="th-fin">${bouton(' bilan quiz', `data-th-niv="${partie}|${t.id}|3"`, 'Quiz niveau 3', '30 questions : tout le thème, avec des corrections plus longues')}</div>
+          <div class="th-fin">${bouton(' bilan quiz', `data-th-niv="${partie}|${t.id}|3"`, 'Quiz niveau 3', '30 questions : tout le thème')}</div>`}
         </div></details>`;
       }).join('');
       /* les exercices qui ne sont pas des thèmes (la frise, les cartes muettes, la carte du monde antique), avec les
@@ -170,7 +187,7 @@
       const cle = `niv-${t.id}-${n}`;
       NIVEAUX[cle] = { t, n }; QUIZ[cle] = QUIZ[cle] || [{ q: '·', r: '·', f: ['·'] }];
       const nb = [10, 20, 30][n - 1];
-      const consigne = `<strong>Quiz niveau ${n}</strong>, sur le thème « ${t.titre} » : ${nb} questions${n === 1 ? ' sur l\'essentiel' : n === 2 ? ', avec plus de détails' : ' sur tout le thème, avec des corrections plus longues'}. Les questions de culture portent sur ce que tu as choisi en haut de la page. Si tu te trompes, tu as droit à un deuxième essai. Chaque bonne réponse du premier coup vaut 1 point.`;
+      const consigne = `<strong>Quiz niveau ${n}</strong>, sur le thème « ${t.titre} » : ${nb} questions${n === 1 ? ' sur l\'essentiel' : n === 2 ? ', avec plus de détails' : ' sur tout le thème'}. Les questions de culture portent sur ce que tu as choisi en haut de la page. Si tu te trompes, tu as droit à un deuxième essai. Chaque bonne réponse du premier coup vaut 1 point.`;
       openGame({ jeu: `${classeAccueil}-${cle}`, quiz: cle, n: nb, quizCours: true, partie, titre: `${t.titre} : quiz niveau ${n}`, titreComplet: `${C.nom} · ${PARTIES_NOM[partie]} · quiz niveau ${n} : ${t.titre}`, consigne });
     }
     function lanceSuper(partie) {
@@ -207,7 +224,7 @@
   /* LA FABRICATION DES QUIZ : niveaux d'un thème, et super quiz de la partie */
   const NIVEAUX = {};
   const qPrec = questionsQuiz;
-  const BANQUES = new Set(); Object.values(GEN || {}).forEach((g) => g && Array.isArray(g.banque) && g.banque.forEach((x) => BANQUES.add(x)));
+  const BANQUES = new Set(); Object.values((typeof GEN !== 'undefined' && GEN) || {}).forEach((g) => g && Array.isArray(g.banque) && g.banque.forEach((x) => BANQUES.add(x)));
   const tire = (L, k) => shuffle(L.slice()).slice(0, Math.max(0, k));
   /* une question de culture qui ne vient pas directement d'un diaporama : on la rattache au diaporama dont elle parle */
   const sorteParMots = (x, filmsInfo) => { const tx = plat(`${x.q} ${x.r}`); const f = filmsInfo.find((fi) => fi.mots.some((m) => tx.includes(m))); return f ? f.sorte : null; };
@@ -236,7 +253,7 @@
       .filter((x) => { const k = plat(x.q); if (!k || vus.has(k)) return false; vus.add(k); return true; });
     let nu = Math.min(culture.length, Math.round(n / 3)), nc = Math.min(cours.length, n - nu);
     nu = Math.min(culture.length, n - nc);
-    return fabrique(tire(cours, nc), tire(culture, nu), () => NOTION_QUIZ[`t1-${t.id}`] || t.titre, niv === 3);
+    return fabrique(tire(cours, nc), tire(culture, nu), () => NOTION_QUIZ[`t1-${t.id}`] || t.titre, false);
   };
   /* toutes les questions de culture d'une partie, rangées par sorte (personnage, œuvre, métier, technologie, loisir, lecture) :
      celles des diaporamas, celles des quiz de culture des thèmes, et la batterie écrite pour le super quiz (CULTURE_SUPER) */
@@ -247,6 +264,7 @@
     tousFilms.forEach((f) => f.q.forEach((x) => range(x, f.sorte)));
     T.forEach((t) => [...t.pools.u2, ...t.pools.u3].forEach((x) => range(x, sorteParMots(x, tousFilms))));
     (QUIZ[`cult-${cls}-${partie}`] || []).forEach((x) => range(x, sorteParMots(x, tousFilms)));
+    if (!RICHE) (PARCOURS[partie] || []).filter((e) => e.culture && e.quiz && e.classes.includes(cls)).forEach((e) => (QUIZ[e.quiz] || []).forEach((x) => range(x, sorteParMots(x, tousFilms))));
     const B = (typeof CULTURE_SUPER !== 'undefined' && CULTURE_SUPER[`${cls}-${partie}`]) || {};
     Object.keys(B).forEach((so) => (B[so] || []).forEach((x) => range(x, so)));
     return parSorte;
@@ -257,6 +275,23 @@
     const notion = new Map();
     const cours = [], vus = new Set();
     T.forEach((t) => [...t.pools.c1, ...t.pools.c2, ...t.pools.c3].forEach((x) => { const k = plat(x.q); if (!k || vus.has(k)) return; vus.add(k); cours.push(x); notion.set(x, NOTION_QUIZ[`t1-${t.id}`] || t.titre); }));
+    if (!RICHE) {
+      const gens = [...new Set(T.map((t) => t.gen).filter((g) => g && GEN[g]))];
+      const parS = cultureParSorte(T, partie, cls, permise, new Set());
+      const so = Object.keys(parS).filter((x) => parS[x].length);
+      let nu2 = so.length ? Math.round(n / 3) : 0; const U2 = []; const fl = so.map((x) => shuffle(parS[x].slice()));
+      for (let i = 0; U2.length < nu2 && fl.some((f) => f.length); i = (i + 1) % fl.length) { const f = fl[i]; if (f.length) U2.push(f.pop()); }
+      /* le cours : les exercices fabriqués par un générateur, et ceux qui sont des listes de questions (les lectures de MNEMOTEXTES) */
+      const listes = T.filter((t) => t.quizEx && QUIZ[t.quizEx]).flatMap((t) => QUIZ[t.quizEx]);
+      const nc2 = n - U2.length, nl = gens.length ? Math.min(listes.length, Math.round(nc2 * listes.length / (listes.length + 10 * gens.length))) : Math.min(listes.length, nc2);
+      const ng = gens.length ? nc2 - nl : 0;
+      const C2 = ng ? fabriqueQuestions({ mix: gens, n: ng }) : [];
+      QUIZ.__super = shuffle(listes).slice(0, nl); const L2 = nl ? qPrec('__super', nl) : []; delete QUIZ.__super;
+      QUIZ.__super = U2; const Q2 = U2.length ? qPrec('__super', U2.length) : []; delete QUIZ.__super;
+      Q2.forEach((q) => { q.enonce = String(q.enonce).replace('>Question de cours<', '>Question de culture<'); });
+      C2.push(...L2);
+      return shuffle([...C2, ...Q2]);
+    }
     const parSorte = cultureParSorte(T, partie, cls, permise, vus);
     const sortes = Object.keys(parSorte).filter((s) => parSorte[s].length);
     let nu = sortes.length ? Math.round(n / 3) : 0;

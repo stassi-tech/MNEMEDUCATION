@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v133';
+const APP_VERSION = 'v134';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -13103,7 +13103,7 @@ const THEMES_MOTS = {
     ['cm-depuis45', /vot|traité de Rome|Ve République|Cinquième République|1965|euros?|sociale|peine de mort|Lune|mur de Berlin|Trente Glorieuses|majorité|Internet|après 1945/i],
   ],
   "43-histoire": [
-    ['43-xviii', /XVIIIe|Lumières|Montesquieu|Voltaire|Rousseau|Encyclopédie|1776|Révolution française|1789|1792|Terreur|Robespierre|Bonaparte|Napoléon|Waterloo|Saint-Domingue|Louverture|Haïti|Calas|Ferney|Brookes|1794|1799|1804|1815|Convention/i],
+    ['43-xviii', /XVIIIe|Lumières|Montesquieu|Voltaire|Rousseau|Encyclopédie|1776|Révolution française|1789|1792|la Terreur montre|pendant la Terreur|guillotin|loi des suspects|Robespierre|Bonaparte|Napoléon|Waterloo|Saint-Domingue|Louverture|Haïti|Calas|Ferney|Brookes|1794|1799|1804|1815|Convention/i],
     ['43-xix', /révolution industrielle|vapeur|charbon|Watt|Stephenson|Turner|Menzel|syndicats|prolétariat|Marx|exode rural|chemin de fer|Petit Journal|colonisation|coloni|Berlin \(1884|conférence de Berlin|Algérie, à partir|indigènes|cinéma|Lumière|douze heures/i],
     ['43-france19', /Trois Glorieuses|1830|1848|suffrage|Schœlcher|IIIe République|1870|Commune|Dreyfus|Zola|J'accuse|1905|Jaurès|Ferry|Auclert|Sedan|Second Empire|Delacroix|Liberté guidant|Misérables|Hugo|Humanité/i],
     ['43-guerres', /bolchevique|capitulation de l'Allemagne|Première Guerre|guerre totale|Verdun|Arméniens|bolcheviks|Lénine|armistice|1929|krach|Hitler|totalitaire|Staline|Mussolini|Front populaire|Seconde Guerre|Shoah|Vichy|18 juin|Jean Moulin|Conseil national|Yalta|Hiroshima|Normandie|poilus|Kirchner|Orwell|Remarque|Kubrick|Maus|Anne Frank|Malle|Dictateur|Goulag|1914|1916|1933|1936|1939/i],
@@ -13194,8 +13194,8 @@ const SUITES_APPROFONDIES = {
 };
 const cleEnonce = (q) => String((q && (q.court || q.voix)) || '').replace(/<[^>]+>/g, ' ').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 /* 25 déc. 2026 : dans les exercices, « court » est l'énoncé coupé à 90 caractères : on cherche aussi par l'énoncé complet */
-function suiteDe(q) { if (!q) return ''; const pl = (t) => String(t || '').replace(/<[^>]+>/g, ' ').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim(); return SUITES_APPROFONDIES[cleEnonce(q)] || SUITES_APPROFONDIES[pl(q.enonce)] || SUITES_APPROFONDIES[pl(q.q)] || ''; }
-function approfondiDe(q) { const s = suiteDe(q); return s ? `${q.explication} <span class="hg-suite">${s}</span>` : ''; }
+function suiteDe(q) { if (!q) return ''; const pl = (t) => String(t || '').replace(/<[^>]+>/g, ' ').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim(); const E0 = window.MNEMO_ENONCES0 || {}, cles = [cleEnonce(q), pl(q.voix), pl(String(q.enonce || '').replace(/<span class="mm-cours">[^<]*<\/span>/, '')), pl(q.enonce), pl(q.q)].filter(Boolean); for (const k of cles) { if (SUITES_APPROFONDIES[k]) return SUITES_APPROFONDIES[k]; if (E0[k] && SUITES_APPROFONDIES[E0[k]]) return SUITES_APPROFONDIES[E0[k]]; } return ''; }
+function approfondiDe(q) { const s = suiteDe(q); if (!s) return ''; if (String(q.explication || '').includes(String(s).slice(0, 40))) return q.explication; return `${q.explication} ${s}`; }   /* 29 déc. 2026 : sans orange, et jamais deux fois */
 /* 25 déc. 2026 : les suites approfondies de toutes les questions sont dans approfondi.json (clé : l'énoncé, comme ci-dessus) */
 try { fetch('approfondi.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).then((d) => Object.assign(SUITES_APPROFONDIES, d)).catch(() => {}); } catch (e) {}
 /* ============================================================
@@ -14509,6 +14509,10 @@ function retrecit(span) {
    en arrière, voir ce qui a été rajouté ; et ce qui est rajouté, dans une autre couleur, l'orange ») : la suite s'écrit en orange,
    et un bouton « ↩ Revenir à la correction courte » permet de comparer les deux niveaux, autant de fois qu'on veut. */
 function boutonApprofondir(q, span) {
+  /* 29 déc. 2026 (Stéphane : « garder toutes les prolongations de réponse, la réponse est meilleure une fois prolongée ; tu les
+     mets sans extension ») : plus de bouton 🔎 ni d'orange ; la suite s'ajoute directement à la correction, et la voix la lit. */
+  if (!q || !span || q.court0) return;
+  { const s0 = suiteDe(q); if (!s0) return; q.court0 = q.explication; q.explication = String(q.explication).replace(/<span class="hg-suite">([\s\S]*?)<\/span>/g, '$1'); if (!q.explication.includes(String(s0).slice(0, 40))) q.explication = `${q.explication} ${s0}`; span.innerHTML = typeof nbspFr === 'function' ? nbspFr(q.explication) : q.explication; retrecit(span); return; }
   if (q && q.approfondie && span && !q.court0) { retrecit(span); return; }
   if (!q || !span) return;
   const s = suiteDe(q); if (!s) return;
