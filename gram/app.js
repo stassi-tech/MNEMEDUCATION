@@ -52,7 +52,7 @@ function versLeTableau() {
    v122 : la voix traduit en phrases les « + » et les « = » des formules (voir formulesEnMots).
    v121 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation,
    fiche du joueur, scores) ; le choix droitier / gaucher est aussi dans Mes paramètres techniques.*/
-const APP_VERSION = 'v164';
+const APP_VERSION = 'v165';
 
 const $ = (id) => document.getElementById(id);
 
@@ -9495,6 +9495,7 @@ try { dessinePortail(); } catch (e) {}
   .th-corps .home-etape{grid-column:1/-1;margin:4px 0 0}
   .th-corps .home-mode-button{padding:14px}
   .th-super{grid-column:1/-1}.th-super .home-mode-button{padding:18px;font-size:1.05rem}
+  .th-super-tete{margin:0 0 8px;text-align:center}.th-super-choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.th-super-choix .home-mode-button{padding:14px;font-size:1rem}
   .dq-c::first-letter{text-transform:uppercase}
   .dq-cult{display:block;font:700 .72rem system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#b0477a;margin-bottom:4px}
   @media (max-width:900px){.th-corps{grid-template-columns:1fr}}
@@ -9516,7 +9517,8 @@ try { dessinePortail(); } catch (e) {}
     });
   }
   /* les questions du super quiz, au format des petites fenêtres de questions (q, r, f, e) */
-  function questionsSuper(cls, partie) {
+  function questionsSuper(cls, partie, nb = NB) {
+    const NBQ = nb === 'max' ? 100000 : nb;
     const cours = [];
     /* le quiz facile n'a que huit questions : on en tire plusieurs, les exemples changent d'un tirage à l'autre */
     for (let t = 0; t < 6; t++) try { (window.QZ_TIRAGE ? window.QZ_TIRAGE(`${cls}-${partie}`, 0) : []).forEach((it) => { if (it.t === 'qcm' && it.bon != null) cours.push({ q: it.q, r: net(it.bon), f: (it.choix || []).map(net).filter((c) => c !== net(it.bon)), e: it.expl || '' }); }); } catch (e) {}
@@ -9532,13 +9534,13 @@ try { dessinePortail(); } catch (e) {}
     const CS = (typeof CULTURE_SUPER !== 'undefined' && CULTURE_SUPER[`${cls}-${partie}`]) || {};
     Object.keys(CS).forEach((so) => { if (cache.includes(so)) return; (parSorte[so] = parSorte[so] || []).push(...CS[so].map((x) => ({ ...x, r: net(x.r), f: (x.f || []).map(net), v: net(x.v || x.q), q: `<span class="dq-cult">Question de culture</span>${x.q}` }))); });
     const files = Object.values(parSorte).map((f) => mel(f)), U = [];
-    for (let i = 0; U.length < Math.round(NB / 3) && files.some((f) => f.length); i = (i + 1) % files.length) { const f = files[i]; if (f.length) U.push(f.pop()); }
-    const vus = new Set(), C = mel(cours).filter((x) => { const k = net(x.q); if (vus.has(k)) return false; vus.add(k); return true; }).slice(0, NB - U.length);
+    for (let i = 0; U.length < (nb === 'max' ? 100000 : Math.round(NBQ / 3)) && files.some((f) => f.length); i = (i + 1) % files.length) { const f = files[i]; if (f.length) U.push(f.pop()); }
+    const vus = new Set(), C = mel(cours).filter((x) => { const k = net(x.q); if (vus.has(k)) return false; vus.add(k); return true; }).slice(0, NBQ - U.length);
     return mel([...C, ...U]);
   }
-  function lanceSuper(cls, partie) {
-    const Q = questionsSuper(cls, partie); if (!Q.length) return;
-    diapoQuiz({ nom: `Super quiz : ${PARTIES_NOM[partie].toLowerCase()}`, estSuper: { cls, partie }, questions: Q });
+  function lanceSuper(cls, partie, nb = NB) {
+    const Q = questionsSuper(cls, partie, nb); if (!Q.length) return;
+    diapoQuiz({ nom: `Super quiz : ${PARTIES_NOM[partie].toLowerCase()}`, estSuper: { cls, partie, nb }, questions: Q });
   }
   const fin0 = diapoQuizFin;
   diapoQuizFin = function () {
@@ -9549,7 +9551,7 @@ try { dessinePortail(); } catch (e) {}
     $('dq-corps').innerHTML = `<p class="dq-score">${s} bonne${s > 1 ? 's' : ''} réponse${s > 1 ? 's' : ''} sur ${n}</p>
       <p class="dq-q">${s === n ? 'Un sans-faute : bravo !' : s >= Math.ceil(n * 0.6) ? 'Très bien !' : 'Revois les thèmes où tu as hésité, puis réessaie : tu feras mieux !'}</p>
       <div class="diapo-fin"><button type="button" class="diapo-fin-b" data-a="encore">⟲ Un autre super quiz</button><button type="button" class="diapo-fin-b" data-a="fermer">✕ Fermer</button></div>`;
-    $('dq-corps').querySelector('[data-a="encore"]').addEventListener('click', () => lanceSuper(sav.estSuper.cls, sav.estSuper.partie));
+    $('dq-corps').querySelector('[data-a="encore"]').addEventListener('click', () => lanceSuper(sav.estSuper.cls, sav.estSuper.partie, sav.estSuper.nb));
     $('dq-corps').querySelector('[data-a="fermer"]').addEventListener('click', () => $('diapo-quiz').classList.add('hidden'));
     try { if (typeof saveScore === 'function') saveScore({ jeu: sav.nom, niveau: 0, score: s, total: n, erreurs: [], parNature: {}, date: new Date().toISOString() }); } catch (e) {}
   };
@@ -9574,7 +9576,9 @@ try { dessinePortail(); } catch (e) {}
           ${rev.map(({ e, k }, i) => bouton(' bilan', `data-partie-ex="${partie}" data-k="${k}" data-nom="Révision ${i + 1}"`, `Révision ${i + 1}`, e.titre)).join('')}
         </div></details>`;
       const choisies = Object.keys(SORTES).filter((s) => !cachees().includes(s));
-      html += `<p class="home-etape" style="grid-column:1/-1"><strong>Pour finir</strong> : toute la partie, mélangée.</p><div class="th-super">${bouton(' bilan quiz', `data-th-super="${partie}"`, '⭐ Super quiz', `${NB} questions au hasard : le cours de tous les thèmes${choisies.length ? `, et la culture que tu as cochée (${choisies.map((s) => SORTES[s]).join(', ')})` : ''}`)}</div>`;
+      /* 29 déc. 2026 (demande de Stéphane) : 20 questions, 40, ou le maximum */
+      let nMax = 0; try { nMax = questionsSuper(cls, partie, 'max').length; } catch (e) {}
+      html += `<p class="home-etape" style="grid-column:1/-1"><strong>Pour finir</strong> : toute la partie, mélangée.</p><div class="th-super"><p class="th-super-tete"><strong>⭐ Super quiz</strong> — le cours de tous les thèmes${choisies.length ? `, et la culture que tu as cochée (${choisies.map((s) => SORTES[s]).join(', ')})` : ''}. Combien de questions ?</p><div class="th-super-choix">${[20, 40].filter((x) => !nMax || x < nMax).map((x) => bouton(' bilan quiz', `data-th-super="${partie}|${x}"`, `${x} questions`, 'au hasard')).join('')}${nMax ? bouton(' bilan quiz', `data-th-super="${partie}|max"`, 'Le maximum', `toutes les questions possibles (${nMax})`) : ''}</div></div>`;
       zone.innerHTML = html;
       try { const o = sessionStorage.getItem(`mnemogram-th-${partie}`); if (o) { const d = zone.querySelector(`[data-th="${o}"]`); if (d) d.open = true; } } catch (e) {}
       zone.querySelectorAll('.th-pave').forEach((d) => d.addEventListener('toggle', () => { if (d.open) { zone.querySelectorAll('.th-pave').forEach((x) => { if (x !== d) x.open = false; }); try { sessionStorage.setItem(`mnemogram-th-${partie}`, d.dataset.th); } catch (e) {} } }));
@@ -9585,7 +9589,7 @@ try { dessinePortail(); } catch (e) {}
         openGame(e.jeu);
       }));
       zone.querySelectorAll('[data-savant-voir]').forEach((b) => b.addEventListener('click', () => diapoLance(diapoSavant(L[Number(b.dataset.k)].savant), { depuis: 'parcours' })));
-      zone.querySelectorAll('[data-th-super]').forEach((b) => b.addEventListener('click', () => lanceSuper(cls, partie)));
+      zone.querySelectorAll('[data-th-super]').forEach((b) => b.addEventListener('click', () => { const v = b.dataset.thSuper.split('|')[1]; lanceSuper(cls, partie, v === 'max' ? 'max' : Number(v) || NB); }));
     });
   }
   const avant = dessinePortail;

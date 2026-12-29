@@ -45,6 +45,14 @@
   .th-corps .home-mode-button{padding:14px}
   .th-fin{grid-column:1/-1}
   .th-super{grid-column:1/-1}
+  .th-revoir-carte{max-width:760px;max-height:86vh;overflow:auto}
+  .th-revoir-btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+  .th-revoir-liste{padding-left:22px}.th-revoir-liste li{margin:0 0 10px}
+  .th-revoir-liste .rv-q{display:block}.th-revoir-liste .rv-r{display:block;color:#1e7a3c;font-weight:600}.th-revoir-liste .rv-t{display:block;font-size:.8em;opacity:.65}
+  .th-revoir .home-mode-button{background:#5b6b7a}
+  .th-super-tete{margin:0 0 8px;text-align:center}
+  .th-super-choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .th-super-choix .home-mode-button{padding:14px;font-size:1rem}
   .th-super .home-mode-button{padding:18px;font-size:1.05rem}
   @media (max-width:900px){.th-corps{grid-template-columns:1fr}}
   @media (max-width:520px){.th-pave>summary .th-img{width:44px;height:44px;flex-basis:44px}.th-pave>summary .th-titre{font-size:1rem}}`;
@@ -199,8 +207,12 @@
         </div></details>`;
       }
       const cache = sortesCachees(), choisies = Object.keys(SORTES).filter((s) => !cache.includes(s));
-      const sous = choisies.length ? `${NB_SUPER} questions au hasard, dans tous les thèmes : le cours, et la culture que tu as cochée (${choisies.map((s) => SORTES[s]).join(', ')})` : `${NB_SUPER} questions de cours au hasard, dans tous les thèmes (tu n'as coché aucune culture en haut de la page)`;
-      html += `<p class="home-etape" style="grid-column:1/-1"><strong>Pour finir</strong> : toute la partie, mélangée.</p><div class="th-super">${bouton(' bilan quiz', `data-th-super="${partie}"`, '⭐ Super quiz', sous)}</div>`;
+      const sous = choisies.length ? `dans tous les thèmes : le cours, et la culture que tu as cochée (${choisies.map((s) => SORTES[s]).join(', ')})` : `le cours de tous les thèmes (tu n'as coché aucune culture en haut de la page)`;
+      /* 29 déc. 2026 (demande de Stéphane) : le super quiz se joue en 20 questions, en 40, ou avec toutes les questions possibles */
+      let nMax = 0; try { nMax = maxSuper(partie); } catch (e) {}
+      const choix = [20, 40].filter((x) => !nMax || x < nMax);
+      html += `<p class="home-etape" style="grid-column:1/-1"><strong>Pour finir</strong> : toute la partie, mélangée.</p><div class="th-super"><p class="th-super-tete"><strong>⭐ Super quiz</strong> — ${sous}. Combien de questions ?</p><div class="th-super-choix">${choix.map((x) => bouton(' bilan quiz', `data-th-super="${partie}|${x}"`, `${x} questions`, 'au hasard')).join('')}${nMax ? bouton(' bilan quiz', `data-th-super="${partie}|max"`, 'Le maximum', `toutes les questions possibles (${nMax})`) : ''}</div></div>`;
+      { const nr = aRevoir(partie).length; html += `<div class="th-super th-revoir"><button type="button" class="home-mode-button bilan" data-th-revoir="${partie}"><span class="label"><strong>📋 Mes questions à revoir${nr ? ` (${nr})` : ''}</strong><br>${nr ? 'les questions ratées dans les exercices et les quiz de cette partie, pas encore réussies depuis' : 'aucune pour l\'instant : les questions que tu rates s\'ajouteront ici'}</span></button></div>`; }
       zone.innerHTML = html;
       completeImages(zone, T);
       try { const o = sessionStorage.getItem(`mnemo-th-${partie}`); if (o) { const d = zone.querySelector(`[data-th="${o}"]`); if (d) d.open = true; } } catch (e) {}
@@ -219,7 +231,8 @@
         if (pied) { pied.innerHTML = '<button type="button" class="primary-button bt-quiz">J\'ai lu : Quiz niveau 1 →</button>'; pied.querySelector('.bt-quiz').addEventListener('click', () => { fermeBilanTexte(); lanceNiveau(partie, t, 1); }); }
       }));
       zone.querySelectorAll('[data-th-niv]').forEach((b) => b.addEventListener('click', () => { const [, id, n] = b.dataset.thNiv.split('|'); lanceNiveau(partie, T.find((x) => x.id === id), Number(n)); }));
-      zone.querySelectorAll('[data-th-super]').forEach((b) => b.addEventListener('click', () => lanceSuper(partie)));
+      zone.querySelectorAll('[data-th-revoir]').forEach((b) => b.addEventListener('click', () => ouvreRevoir(b.dataset.thRevoir)));
+      zone.querySelectorAll('[data-th-super]').forEach((b) => b.addEventListener('click', () => { const v = b.dataset.thSuper.split('|')[1]; lanceSuper(partie, v === 'max' ? 'max' : Number(v) || NB_SUPER); }));
     });
     document.querySelectorAll('.th-bascule [data-vue]').forEach((b) => b.addEventListener('click', () => { try { localStorage.setItem(CLE_VUE, b.dataset.vue); } catch (e) {} dessinePortail(); }));
     function lanceNiveau(partie, t, n) {
@@ -229,13 +242,14 @@
       const consigne = `<strong>Quiz niveau ${n}</strong>, sur le thème « ${t.titre} » : ${nb} questions${n === 1 ? ' sur l\'essentiel' : n === 2 ? ', avec plus de détails' : ' sur tout le thème'}. Les questions de culture portent sur ce que tu as choisi en haut de la page. Si tu te trompes, tu as droit à un deuxième essai. Chaque bonne réponse du premier coup vaut 1 point.`;
       openGame({ jeu: `${classeAccueil}-${cle}`, quiz: cle, n: nb, quizCours: true, partie, titre: `${t.titre} : quiz niveau ${n}`, titreComplet: `${C.nom} · ${PARTIES_NOM[partie]} · quiz niveau ${n} : ${t.titre}`, consigne });
     }
-    function lanceSuper(partie) {
+    function lanceSuper(partie, combien) {
       const T = THEMES_PAR_PARTIE[partie] || []; if (!T.length) return;
+      const NB = combien === 'max' ? Math.max(1, maxSuper(partie)) : (combien || NB_SUPER);
       const cle = `super-${classeAccueil}-${partie}`;
       NIVEAUX[cle] = { super: true, T, partie }; QUIZ[cle] = QUIZ[cle] || [{ q: '·', r: '·', f: ['·'] }];
       const cache = sortesCachees(), choisies = Object.keys(SORTES).filter((s) => !cache.includes(s));
-      const consigne = `<strong>Super quiz</strong> : ${NB_SUPER} questions tirées au hasard dans tous les thèmes de la partie « ${PARTIES_NOM[partie]} ». ${choisies.length ? `Les questions de culture portent sur ce que tu as coché en haut de la page : ${choisies.map((s) => SORTES[s]).join(', ')}.` : 'Tu n\'as coché aucune culture en haut de la page : toutes les questions portent sur le cours.'} Si tu te trompes, tu as droit à un deuxième essai.`;
-      openGame({ jeu: `${classeAccueil}-${cle}`, quiz: cle, n: NB_SUPER, quizCours: true, partie, titre: `${PARTIES_NOM[partie]} : super quiz`, titreComplet: `${C.nom} · ${PARTIES_NOM[partie]} · super quiz`, consigne });
+      const consigne = `<strong>Super quiz</strong> : ${combien === 'max' ? `Toutes les questions possibles (${NB})` : `${NB} questions tirées au hasard`} dans tous les thèmes de la partie « ${PARTIES_NOM[partie]} ». ${choisies.length ? `Les questions de culture portent sur ce que tu as coché en haut de la page : ${choisies.map((s) => SORTES[s]).join(', ')}.` : 'Tu n\'as coché aucune culture en haut de la page : toutes les questions portent sur le cours.'} Si tu te trompes, tu as droit à un deuxième essai.`;
+      openGame({ jeu: `${classeAccueil}-${cle}`, quiz: cle, n: NB, quizCours: true, partie, titre: `${PARTIES_NOM[partie]} : super quiz`, titreComplet: `${C.nom} · ${PARTIES_NOM[partie]} · super quiz`, consigne });
     }
   }
   /* un thème sans diaporama : sa petite image vient d'une question de son exercice qui a une image (images-quiz.json) */
@@ -293,6 +307,7 @@
     const spec = NIVEAUX[cle]; if (!spec) return qPrec(cle, n);
     const cache = sortesCachees(), permise = (so) => !cache.includes(so || 'personnage');
     if (spec.super) return superQuiz(spec, n, permise);
+    if (spec.revoir) return shuffle(aRevoir(spec.partie).map((x) => { try { return JSON.parse(x.q); } catch (e) { return null; } }).filter(Boolean)).slice(0, n);
     const { t, n: niv } = spec, P = t.pools;
     const cours = [...P.c1, ...(niv >= 2 ? P.c2 : []), ...(niv >= 3 ? P.c3 : [])];
     const vus = new Set(cours.map((x) => plat(x.q)));
@@ -317,6 +332,69 @@
     return parSorte;
   }
   /* le super quiz : du cours de tous les thèmes ; un tiers de culture, réparti entre les sortes cochées */
+
+  /* 29 déc. 2026 (demande de Stéphane) : LES QUESTIONS À REVOIR, comme dans le super quiz. Chaque question ratée au premier
+     essai, dans un exercice ou un quiz, est gardée sur cet appareil (localStorage), avec sa partie et son niveau ; dès
+     qu'elle est réussie du premier coup, elle sort de la liste. Le bouton « 📋 Mes questions à revoir », en fin de
+     partie, montre la liste (question et bonne réponse) et permet de les rejouer. */
+  const CLE_REVOIR = `mnemo-revoir-${APP}`;
+  const litRevoir = () => { try { return JSON.parse(localStorage.getItem(CLE_REVOIR) || '{}') || {}; } catch (e) { return {}; } };
+  const ecritRevoir = (R) => { try { localStorage.setItem(CLE_REVOIR, JSON.stringify(R)); } catch (e) { /* plein : on oublie les plus anciennes */ const K = Object.keys(R).sort((a, b) => (R[a].d || 0) - (R[b].d || 0)); K.slice(0, Math.ceil(K.length / 3)).forEach((k) => delete R[k]); try { localStorage.setItem(CLE_REVOIR, JSON.stringify(R)); } catch (e2) {} } };
+  function aRevoir(partie) { const R = litRevoir(); return Object.values(R).filter((x) => x.cls === classeAccueil && (!partie || x.partie === partie)).sort((a, b) => b.d - a.d); }
+  const texteQ = (q) => plat(q.court || q.enonce || q.voix || '').replace(/^question de (cours|culture)\s*/, '');
+  if (typeof repondu === 'function' && typeof game !== 'undefined') {
+    const avantRep = repondu;
+    repondu = function (juste) {
+      try {
+        const q = game.questions[game.index], cg = typeof currentGame !== 'undefined' ? currentGame : null;
+        const k = texteQ(q).slice(0, 200);
+        if (k && cg && cg.partie) {
+          const R = litRevoir();
+          if (juste && game.essais === 0) { if (R[k]) { delete R[k]; ecritRevoir(R); } }
+          else if (!(cg.quiz && NIVEAUX[cg.quiz] && NIVEAUX[cg.quiz].revoir && R[k])) {
+            const ser = JSON.stringify(q, (key, v) => (typeof v === 'function' ? undefined : v));
+            if (ser && ser.length < 20000) { R[k] = { q: ser, cls: classeAccueil, partie: cg.partie, titre: cg.titre || '', question: String(q.court || q.enonce || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').replace(/^\s*Question de (cours|culture)\s*/, '').trim().slice(0, 300), bonne: String(q.rep != null ? q.rep : q.bonne != null ? q.bonne : '').replace(/<[^>]+>/g, ''), d: Date.now() }; ecritRevoir(R); }
+          }
+        }
+      } catch (e) { console.warn(e); }
+      return avantRep.apply(this, arguments);
+    };
+  }
+  function ouvreRevoir(partie) {
+    let M = document.getElementById('th-revoir-modal');
+    if (!M) {
+      M = document.createElement('div'); M.id = 'th-revoir-modal'; M.className = 'modal-backdrop';
+      M.innerHTML = '<div class="modal-card th-revoir-carte"><div class="diapo-head"><h2>📋 Mes questions à revoir</h2><button type="button" class="diapo-x" aria-label="Fermer" title="Fermer">✕</button></div><div class="th-revoir-corps"></div></div>';
+      document.body.appendChild(M);
+      M.addEventListener('click', (e) => { if (e.target === M || e.target.closest('.diapo-x')) M.classList.add('hidden'); });
+    }
+    const L = aRevoir(partie), corps = M.querySelector('.th-revoir-corps');
+    corps.innerHTML = !L.length
+      ? '<p>Aucune question à revoir dans cette partie : bravo ! Les questions que tu rates dans les exercices et les quiz s\'ajouteront ici, jusqu\'à ce que tu les réussisses du premier coup.</p>'
+      : `<p>${L.length} question${L.length > 1 ? 's' : ''} ratée${L.length > 1 ? 's' : ''} dans la partie « ${esc(PARTIES_NOM[partie] || partie)} », pas encore réussie${L.length > 1 ? 's' : ''} depuis. Relis la bonne réponse, puis rejoue-les : chaque question réussie du premier coup sort de la liste.</p>
+        <div class="th-revoir-btns">${[10, 20].filter((x) => x < L.length).map((x) => `<button type="button" class="primary-button" data-rv="${x}">Rejouer ${x} questions</button>`).join('')}<button type="button" class="primary-button" data-rv="${L.length}">${L.length > 1 ? `Rejouer les ${L.length} questions` : 'Rejouer cette question'}</button></div>
+        <ol class="th-revoir-liste">${L.map((x) => `<li><span class="rv-q">${esc(x.question)}</span><span class="rv-r">✔ ${esc(x.bonne)}</span>${x.titre ? `<span class="rv-t">${esc(x.titre)}</span>` : ''}</li>`).join('')}</ol>`;
+    corps.querySelectorAll('[data-rv]').forEach((b) => b.addEventListener('click', () => {
+      M.classList.add('hidden');
+      const n = Number(b.dataset.rv), cle = `revoir-${classeAccueil}-${partie}`;
+      NIVEAUX[cle] = { revoir: true, partie }; QUIZ[cle] = QUIZ[cle] || [{ q: '·', r: '·', f: ['·'] }];
+      openGame({ jeu: `${classeAccueil}-${cle}`, quiz: cle, n, quizCours: true, partie, titre: `${PARTIES_NOM[partie]} : questions à revoir`, titreComplet: `${(CLASSES.find((c) => c.id === classeAccueil) || {}).nom || ''} · ${PARTIES_NOM[partie]} · questions à revoir`, consigne: `<strong>Questions à revoir</strong> : ${n} questions que tu avais ratées. Chaque question réussie du premier coup sort de ta liste. Si tu te trompes, tu as droit à un deuxième essai.` });
+    }));
+    M.classList.remove('hidden');
+  }
+  /* le nombre de questions du super quiz « maximum » : tout le cours et toute la culture cochée de la partie */
+  function maxSuper(partie) {
+    const T = THEMES_PAR_PARTIE[partie] || []; if (!T.length) return 0;
+    const cache = sortesCachees(), permise = (so) => !cache.includes(so || 'personnage');
+    const vus = new Set(); let nc = 0;
+    T.forEach((t) => [...t.pools.c1, ...t.pools.c2, ...t.pools.c3].forEach((x) => { const k = plat(x.q); if (!k || vus.has(k)) return; vus.add(k); nc += 1; }));
+    const P = cultureParSorte(T, partie, classeAccueil, permise, RICHE ? vus : new Set());
+    const nu = Object.values(P).reduce((a, L) => a + L.length, 0);
+    if (RICHE) return nc + nu;
+    const gens = [...new Set(T.map((t) => t.gen).filter((g) => g && GEN[g]))];
+    const listes = T.filter((t) => t.quizEx && QUIZ[t.quizEx]).reduce((a, t) => a + QUIZ[t.quizEx].length, 0);
+    return nu + listes + 10 * gens.length;
+  }
   function superQuiz(spec, n, permise) {
     const { T, partie } = spec, cls = classeAccueil;
     const notion = new Map();
