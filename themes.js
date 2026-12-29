@@ -26,7 +26,8 @@
   const SORTES = { personnage: 'personnages', oeuvre: 'œuvres d\'art', metier: 'métiers', technologie: 'technologie', loisir: 'loisirs', lecture: 'lire et voir' };
   const NB_SUPER = 20;
   const st = document.createElement('style');
-  st.textContent = `.th-bascule{grid-column:1/-1;display:flex;gap:6px;justify-content:center;align-items:center;font:600 .78rem system-ui,sans-serif;color:#6b5a3e;margin:-4px 0 2px}
+  st.textContent = `.mm-ctx{text-transform:none;letter-spacing:.02em;color:#ffd27a;font-weight:600}
+  .th-bascule{grid-column:1/-1;display:flex;gap:6px;justify-content:center;align-items:center;font:600 .78rem system-ui,sans-serif;color:#6b5a3e;margin:-4px 0 2px}
   .th-bascule button{font:inherit;border:1px solid #b9a27a;background:#fffdf9;color:#6b5a3e;border-radius:14px;padding:3px 12px;cursor:pointer}
   .th-bascule button.on{background:#6b4a2b;color:#fff;border-color:#6b4a2b}
   .th-pave{grid-column:1/-1;border:2px solid var(--cta-dark,#4a3220);border-radius:6px;background:#fffdf9;overflow:hidden}
@@ -49,6 +50,19 @@
   document.head.appendChild(st);
 
   const plat = (s) => String(s || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+  /* 29 déc. 2026 (Stéphane : « des questions du super quiz sont impossibles à résoudre, on manque de références », par
+     exemple « Par quels mots commence le grand discours de 1963 ? ») : une question tirée d'un diaporama, posée hors du
+     diaporama, dit de quel diaporama elle vient, à côté de l'étiquette « Question de culture ». */
+  const CTXQ = new Map();
+  const noteCtx = (L, nom) => { if (nom) (L || []).forEach((x) => { const k = plat(x && (x.q || x[0])); if (k && !CTXQ.has(k)) CTXQ.set(k, nom); }); };
+  const ctxify = (R) => R.forEach((q) => {
+    if (!q || !/>Question de culture</.test(q.enonce || '') || /mm-ctx/.test(q.enonce)) return;
+    const txt = plat(String(q.enonce).replace(/<span class="mm-cours">[^<]*<\/span>/, '')), n = CTXQ.get(txt);
+    /* la question nomme déjà le diaporama (« pourquoi est-ce que l'écrivain Voltaire… ») : rien à ajouter */
+    const sans = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    if (n && sans(plat(n)).split(/[^a-z0-9]+/).filter((m) => m.length > 3).some((m) => sans(txt).includes(m))) return;
+    if (n) q.enonce = String(q.enonce).replace('>Question de culture<', `>Question de culture<span class="mm-ctx"> · diaporama : ${String(n).replace(/[<>]/g, '')}</span><`);
+  });
   const estExercice = (e) => !e.savant && !e.prolongement && !e.bilan && !e.bilanTexte && !e.quizCours && !e.avenir && !e.themes && !e.oral && !e.mix && !e.rapide && !e.culture && !e.bilanQuiz && !(e.quiz && !e.gen && RICHE);
   const sortesCachees = () => { try { return JSON.parse(localStorage.getItem('mnemo-affichage-prolongements') || '[]'); } catch (e) { return []; } };
   const sorteFilm = (f) => {
@@ -84,7 +98,9 @@
       const filmsInfo = films.map((j) => L[j]).map((f) => {
         const sv = (SAVANTS || []).find((x) => x.id === f.savant) || {};
         const mots = plat(`${sv.nom || ''} ${f.titre || ''}`).split(/[^a-zàâçéèêëîïôûùüœ]+/).filter((m) => m.length > 4 && !/^(œuvre|oeuvre|métier|diaporama|questions|loisir)$/.test(m));
-        return { sorte: sorteFilm(f), q: QUIZ[f.quiz || f.savant] || [], mots, portrait: sv.portrait && sv.portrait.src, li: /^sav-li-/.test(f.savant || f.quiz || '') || !!f.prolongement };
+        const li = /^(sav-)?li-/.test(f.savant || f.quiz || '') || !!f.prolongement, qq = QUIZ[f.quiz || f.savant] || [];
+        if (!li) noteCtx(qq, sv.nom || f.titre);
+        return { sorte: sorteFilm(f), q: qq, mots, portrait: sv.portrait && sv.portrait.src, li };
       });
       const vus = new Set();
       const filmQ = filmsInfo.filter((f) => !f.li).flatMap((f) => f.q);
@@ -110,7 +126,9 @@
       const filmsInfo = films.map((j) => L[j]).map((f) => {
         const sv = (SAVANTS || []).find((x) => x.id === f.savant) || {};
         const mots = plat(`${sv.nom || ''} ${f.titre || ''}`).split(/[^a-zàâçéèêëîïôûùüœ]+/).filter((m) => m.length > 4 && !/^(œuvre|oeuvre|métier|diaporama|questions|loisir)$/.test(m));
-        return { sorte: sorteFilm(f), q: (typeof QUIZ !== 'undefined' && QUIZ[f.quiz || f.savant]) || sv.questions || [], mots, portrait: sv.portrait && sv.portrait.src, li: /^sav-li-/.test(f.savant || f.quiz || '') || !!f.prolongement };
+        const li = /^(sav-)?li-/.test(f.savant || f.quiz || '') || !!f.prolongement, qq = (typeof QUIZ !== 'undefined' && QUIZ[f.quiz || f.savant]) || sv.questions || [];
+        if (!li) noteCtx(qq, sv.nom || f.titre);
+        return { sorte: sorteFilm(f), q: qq, mots, portrait: sv.portrait && sv.portrait.src, li };
       });
       const titre = String(th.titre).replace(/\s*\((6e|5e|4e|3e|CE1|CE2|CM1|CM2|CE|CM|6e – 5e|4e – 3e)\)\s*$/, '');
       const image = (filmsInfo.find((f) => f.portrait && !f.li) || filmsInfo.find((f) => f.portrait) || {}).portrait || '';
@@ -239,6 +257,7 @@
       return R;
     };
     const R = shuffle([...fab(C, false), ...fab(U, true)]);
+    ctxify(R);
     if (longues) R.forEach((q) => { const lg = approfondiDe(q); if (lg) q.explication = lg; q.approfondie = true; });
     return R;
   }
@@ -289,6 +308,7 @@
       QUIZ.__super = shuffle(listes).slice(0, nl); const L2 = nl ? qPrec('__super', nl) : []; delete QUIZ.__super;
       QUIZ.__super = U2; const Q2 = U2.length ? qPrec('__super', U2.length) : []; delete QUIZ.__super;
       Q2.forEach((q) => { q.enonce = String(q.enonce).replace('>Question de cours<', '>Question de culture<'); });
+      ctxify(Q2);
       C2.push(...L2);
       return shuffle([...C2, ...Q2]);
     }

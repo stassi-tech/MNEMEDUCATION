@@ -22,7 +22,7 @@
    le total reste de 4 000 : on a retiré autant de questions fabriquées en français et en sciences.
    Une question : [identifiant, catégorie, niveau, question, bonne réponse, [mauvaises réponses], explication, voix, figure, images de la correction]
    ============================================================ */
-const APP_VERSION = 'v16';
+const APP_VERSION = 'v17';
 const $ = (id) => document.getElementById(id);
 const CATS = {
   fr: { nom: 'Français', court: 'Français', coul: '#9a5b2a' },
@@ -58,7 +58,7 @@ if (!Array.isArray(reglages.niveaux) || !reglages.niveaux.length) reglages.nivea
 const charges = {};   /* une promesse par niveau : un fichier n'est jamais chargé deux fois, même si on le demande deux fois de suite */
 function chargeNiveaux(L) {
   return Promise.all(L.map((n) => charges[n] || (charges[n] = new Promise((ok, ko) => {
-    const s = document.createElement('script'); s.src = `questions-${n}.js?v=19`;
+    const s = document.createElement('script'); s.src = `questions-${n}.js?v=20`;
     s.onload = ok; s.onerror = () => { delete charges[n]; ko(); }; document.head.appendChild(s);
   }))));
 }
@@ -73,7 +73,7 @@ const toutes = () => window.SQ_Q || [];
    de lien : elles n'existent pas dans l'atelier. ---------- */
 let LIENS = null; const DONNEES = {};
 const chargeLiens = () => LIENS || (LIENS = new Promise((ok) => {
-  const sc = document.createElement('script'); sc.src = 'liens.js?v=1'; sc.onload = () => ok(window.SQ_LIENS || {}); sc.onerror = () => ok({}); document.head.appendChild(sc);
+  const sc = document.createElement('script'); sc.src = 'liens.js?v=2'; sc.onload = () => ok(window.SQ_LIENS || {}); sc.onerror = () => ok({}); document.head.appendChild(sc);
 }));
 const jsonApp = (app, f) => fetch(`../${app}/${f}`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 function donneesApp(app) {
@@ -297,6 +297,7 @@ function progression() {
 /* sansInversion : remplace, dans les questions, l'inversion du pronom sujet (« Pourquoi les villes attirent-elles … ? »)
    par la tournure « est-ce que » (« Pourquoi est-ce que les villes attirent … ? »), mieux lue par la voix de synthèse.
    Ne touche jamais ce qui est entre guillemets « … » (phrases citées ou à étudier). */
+(function () { const st = document.createElement('style'); st.textContent = '.sq-ctx{display:inline-block;margin:0 0 6px;padding:2px 10px;border-radius:10px;background:rgba(255,255,255,.12);color:#ffd27a;font:600 .85rem system-ui,sans-serif}.sq-ctx.hidden{display:none}.rep::first-letter{text-transform:uppercase}'; document.head.appendChild(st); })();
 const GARDE_SQ = (verbe0, pron, verbe = String(verbe0).replace(/^.*['’]/, '')) => (/^est$/i.test(verbe) && /^(il|elle)$/.test(pron)) || (/^a$/i.test(verbe) && /^(il|elle|on)$/.test(pron));
 function sansInversion(texte) {
   if (typeof texte !== 'string' || texte.indexOf('?') < 0 || !/-(?:t-)?(?:il|elle|ils|elles|on|je|tu|nous|vous)(?![A-Za-zÀ-ÿ-])/.test(texte)) return texte;
@@ -402,6 +403,8 @@ function questionSuivante(cat) {
   montre('jeu');
   const [id, c, niv, texte, bonne, fausses, , , fig] = q;
   $('cat').textContent = `${CATS[c].nom} · ${NIVEAUX.find((n) => n.id === niv).nom}${prog.ok[id] ? ' · ✔ déjà réussie' : prog.ko[id] ? ' · à revoir' : ''}`; $('cat').style.background = CATS[c].coul;
+  /* 29 déc. 2026 : une question tirée d'un diaporama dit de quel diaporama elle vient (sinon, « le grand discours de 1963 » reste une énigme) */
+  { const cx = (window.SQ_CTX || {})[id]; $('ctx').textContent = cx ? `Diaporama : ${cx}` : ''; $('ctx').classList.toggle('hidden', !cx); }
   $('question').innerHTML = texte;
   $('figure').innerHTML = fig || '';
   $('progression').textContent = progression();

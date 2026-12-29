@@ -52,7 +52,7 @@ function versLeTableau() {
    v122 : la voix traduit en phrases les « + » et les « = » des formules (voir formulesEnMots).
    v121 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation,
    fiche du joueur, scores) ; le choix droitier / gaucher est aussi dans Mes paramètres techniques.*/
-const APP_VERSION = 'v160';
+const APP_VERSION = 'v161';
 
 const $ = (id) => document.getElementById(id);
 
@@ -9524,7 +9524,7 @@ try { dessinePortail(); } catch (e) {}
     L.filter((e) => e.savant && e.classes.includes(cls)).forEach((e) => {
       const sv = diapoSavant(e.savant); if (!sv || !sv.questions) return;
       const so = sorteDe(sv); if (cache.includes(so)) return;
-      (parSorte[so] = parSorte[so] || []).push(...sv.questions.map((x) => ({ ...x, r: net(x.r), f: (x.f || []).map(net), v: net(x.v || x.q), q: `<span class="dq-cult">Question de culture</span>${x.q}` })));
+      (parSorte[so] = parSorte[so] || []).push(...sv.questions.map((x) => ({ ...x, r: net(x.r), f: (x.f || []).map(net), v: net(x.v || x.q), q: `<span class="dq-cult">Question de culture${(() => { const sa = (t) => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); return sa(sv.nom || '').split(/[^a-z0-9]+/).filter((m) => m.length > 3).some((m) => sa(x.q).includes(m)) ? '' : ` · diaporama : ${esc(sv.nom || '')}`; })()}</span>${x.q}` })));
     });
     const files = Object.values(parSorte).map((f) => mel(f)), U = [];
     for (let i = 0; U.length < Math.round(NB / 3) && files.some((f) => f.length); i = (i + 1) % files.length) { const f = files[i]; if (f.length) U.push(f.pop()); }
