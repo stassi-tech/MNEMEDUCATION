@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v140';
+const APP_VERSION = 'v141';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -15572,7 +15572,8 @@ const RAPPELS_THEMES = {
   ],
   "cm-depuis45": [
    "veil",
-   "li-43-egalite"
+   "li-43-egalite",
+   "lo-jeux-olympiques"
   ]
  },
  "65-histoire": {
@@ -15618,11 +15619,15 @@ const RAPPELS_THEMES = {
   "43-guerres": [
    "degaulle"
   ],
-  "43-republique": []
+  "43-republique": [
+   "emc:me-aide-soignant",
+   "emc:oe-montorgueil"
+  ]
  },
  "ce-geo": {
   "ce-peuplee": [
-   "oe-la-ville"
+   "oe-la-ville",
+   "histoire:lo-jeux-olympiques"
   ],
   "ce-milieux": [
    "lo-ski",
@@ -15631,7 +15636,8 @@ const RAPPELS_THEMES = {
   ],
   "ce-france": [
    "lo-vacances",
-   "me-conducteur-train"
+   "me-conducteur-train",
+   "te-transports-futur"
   ],
   "ce-loger": [
    "me-ouvrier-batiment",
@@ -15648,7 +15654,8 @@ const RAPPELS_THEMES = {
    "me-pecheur"
   ],
   "cm-inegalites": [
-   "me-couturier"
+   "me-couturier",
+   "histoire:mandela"
   ],
   "cm-deplacer": [
    "marcopolo",
@@ -15660,10 +15667,16 @@ const RAPPELS_THEMES = {
    "te-travail-demain"
   ],
   "cm-territoire": [
-   "lo-vacances"
+   "lo-vacances",
+   "lo-ski"
   ],
   "cm-eau": [
    "oe-vague"
+  ],
+  "cm-ue": [
+   "histoire:leonard",
+   "histoire:te-imprimerie",
+   "lo-football"
   ]
  },
  "65-geo": {
@@ -15671,7 +15684,8 @@ const RAPPELS_THEMES = {
    "marcopolo"
   ],
   "65-peuplement": [
-   "oe-la-ville"
+   "oe-la-ville",
+   "histoire:me-saisonnier"
   ],
   "65-metropole": [
    "te-transports-futur",
@@ -15680,14 +15694,20 @@ const RAPPELS_THEMES = {
   "65-contraintes": [
    "oe-sainte-victoire"
   ],
-  "65-risques": [],
+  "65-risques": [
+   "emc:me-militaire"
+  ],
   "65-demo": [
-   "me-agriculteur"
+   "me-agriculteur",
+   "histoire:me-enseignant"
   ],
   "65-ressources": [
    "oe-quatre-fleuves"
   ],
-  "65-climat": []
+  "65-climat": [
+   "histoire:te-vapeur",
+   "te-auto-avion"
+  ]
  },
  "43-geo": {
   "43-urbain": [
@@ -15705,7 +15725,11 @@ const RAPPELS_THEMES = {
    "me-conducteur-train",
    "lo-ski"
   ],
-  "43-ue": []
+  "43-ue": [
+   "me-pecheur",
+   "histoire:te-imprimerie",
+   "histoire:leonard"
+  ]
  },
  "ce-emc": {
   "ce-emc-regles": [

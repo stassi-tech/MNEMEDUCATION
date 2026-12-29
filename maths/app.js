@@ -66,7 +66,7 @@
    v47 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v48 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v80';
+const APP_VERSION = 'v81';
 /* v66 (22 déc. 2026) : « Écris sous forme décimale : 10 puissance −4 » donnait 0 (le nombre était arrondi au millième) : on garde tous les chiffres après la virgule. */
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
@@ -10742,10 +10742,18 @@ const RAPPELS_THEMES = {
   "ce-addsous": [
    "me-banque"
   ],
-  "ce-tables": [],
-  "ce-mult": [],
-  "ce-frac": [],
-  "ce-pb": []
+  "ce-tables": [
+   "grandeurs:lo-des"
+  ],
+  "ce-mult": [
+   "grandeurs:oe-tricheurs"
+  ],
+  "ce-frac": [
+   "stevin"
+  ],
+  "ce-pb": [
+   "geometrie:me-ingenieur"
+  ]
  },
  "cm-nombres": {
   "cm-grands": [
@@ -10754,15 +10762,21 @@ const RAPPELS_THEMES = {
   ],
   "cm-dec": [],
   "cm-frac": [
-   "ahmes"
+   "ahmes",
+   "grandeurs:lo-des"
   ],
   "cm-calc": [
    "pascal",
    "lovelace",
    "me-serveur"
   ],
-  "cm-div": [],
-  "cm-pb": []
+  "cm-div": [
+   "fibonacci",
+   "me-banque"
+  ],
+  "cm-pb": [
+   "grandeurs:nightingale"
+  ]
  },
  "65-nombres": {
   "65-prio": [
@@ -10782,7 +10796,8 @@ const RAPPELS_THEMES = {
    "me-banque"
   ],
   "65-litt": [
-   "galois"
+   "galois",
+   "geometrie:pythagore"
   ]
  },
  "43-nombres": {
@@ -10792,15 +10807,19 @@ const RAPPELS_THEMES = {
    "stevin"
   ],
   "43-puis": [
-   "pascal"
+   "pascal",
+   "grandeurs:eratosthene"
   ],
   "43-dev": [
    "khwarizmi",
    "descartes"
   ],
-  "43-equ": [],
+  "43-equ": [
+   "ahmes"
+  ],
   "43-arith": [
-   "fibonacci"
+   "fibonacci",
+   "geometrie:euclide"
   ],
   "43-fonc": [
    "me-commercant"
@@ -10843,29 +10862,35 @@ const RAPPELS_THEMES = {
   ],
   "cm-pct": [
    "me-vendeur",
-   "me-chauffeur"
+   "me-chauffeur",
+   "me-caissier"
   ],
-  "cm-conv": [],
+  "cm-conv": [
+   "huygens"
+  ],
   "cm-vol": []
  },
  "65-grandeurs": {
   "65-cercle": [
    "archimede",
-   "eratosthene"
+   "eratosthene",
+   "geometrie:oe-kandinsky-cercles"
   ],
   "65-aires": [
    "oe-mondrian"
   ],
   "65-vol": [
    "me-magasinier",
-   "me-cuisinier"
+   "me-cuisinier",
+   "geometrie:kheops"
   ],
   "65-prop": [
    "me-infirmier",
    "me-vendeur"
   ],
   "65-stat": [
-   "lo-tour-de-france"
+   "lo-tour-de-france",
+   "nombres:lo-course"
   ],
   "65-proba": [
    "fermat",
@@ -10878,7 +10903,8 @@ const RAPPELS_THEMES = {
    "pacioli"
   ],
   "43-stat": [
-   "nightingale"
+   "nightingale",
+   "nombres:lo-course"
   ],
   "43-comp": [
    "me-infirmier"
@@ -10903,7 +10929,8 @@ const RAPPELS_THEMES = {
    "pythagore"
   ],
   "ce-sym": [
-   "oe-alhambra"
+   "oe-alhambra",
+   "oe-cene"
   ],
   "ce-cercle": []
  },
@@ -10923,17 +10950,22 @@ const RAPPELS_THEMES = {
   ],
   "cm-sym": [
    "oe-alhambra",
-   "oe-cene"
+   "oe-cene",
+   "durer"
   ],
-  "cm-solides": [],
+  "cm-solides": [
+   "euler"
+  ],
   "cm-prog": [
    "me-livreur",
-   "lo-echecs"
+   "lo-echecs",
+   "nombres:descartes"
   ]
  },
  "65-geometrie": {
   "65-nota": [
-   "thales"
+   "thales",
+   "euler"
   ],
   "65-medi": [
    "me-ingenieur"
@@ -10960,7 +10992,9 @@ const RAPPELS_THEMES = {
   "43-thales": [
    "hypatie"
   ],
-  "43-trigo": [],
+  "43-trigo": [
+   "grandeurs:delambre"
+  ],
   "43-homo": [
    "oe-cene",
    "monge"

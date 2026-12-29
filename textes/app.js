@@ -70,7 +70,7 @@
          la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
          Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v57';
+const APP_VERSION = 'v58';
 
 
 const $ = (id) => document.getElementById(id);
@@ -11224,7 +11224,8 @@ const RAPPELS_THEMES = {
    "hugo"
   ],
   "ce-theatre": [
-   "moliere"
+   "moliere",
+   "oe-ophelie"
   ],
   "ce-lettres": [
    "sevigne",
@@ -11252,7 +11253,9 @@ const RAPPELS_THEMES = {
  },
  "65-lire": {
   "65-poemes": [],
-  "65-theatre": [],
+  "65-theatre": [
+   "dire:bernhardt"
+  ],
   "65-lettres": [
    "colette"
   ],
@@ -11315,26 +11318,41 @@ const RAPPELS_THEMES = {
   "43-ecrire-doc": []
  },
  "ce-dire": {
-  "ce-dire-grenouille": [],
-  "ce-dire-corbeau": [],
-  "ce-dire-cigale": [],
+  "ce-dire-grenouille": [
+   "lire:perrault"
+  ],
+  "ce-dire-corbeau": [
+   "li-65-ruse"
+  ],
+  "ce-dire-cigale": [
+   "lire:oe-proverbes"
+  ],
   "ce-scene-diner": [],
-  "ce-scene-malade": []
+  "ce-scene-malade": [
+   "lire:lo-theatre"
+  ]
  },
  "cm-dire": {
-  "cm-dire-chaperon": [],
+  "cm-dire-chaperon": [
+   "lire:li-ce-contes"
+  ],
   "cm-dire-loup-agneau": [
-   "lire:lafontaine"
+   "lire:lafontaine",
+   "lire:li-43-violence"
   ],
   "cm-dire-ciel-toit": [
    "baudelaire"
   ],
-  "cm-scene-medecin": [],
+  "cm-scene-medecin": [
+   "lo-danse"
+  ],
   "cm-scene-grammaire": [
    "bernhardt",
    "lire:moliere"
   ],
-  "cm-scene-perrichon": []
+  "cm-scene-perrichon": [
+   "lire:flaubert"
+  ]
  },
  "65-dire": {
   "65-dire-chanson-automne": [
@@ -11357,7 +11375,9 @@ const RAPPELS_THEMES = {
    "verlaine"
   ],
   "43-dire-albatros": [],
-  "43-dire-mirabeau": [],
+  "43-dire-mirabeau": [
+   "lire:oe-apollon-daphne"
+  ],
   "43-scene-cid": [
    "lire:moliere",
    "li-65-ruse"

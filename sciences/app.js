@@ -61,7 +61,7 @@
    v42 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v43 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v93';
+const APP_VERSION = 'v94';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -14134,7 +14134,8 @@ const RAPPELS_THEMES = {
    "me-chocolatier"
   ],
   "65-courant": [
-   "me-soudeur"
+   "me-soudeur",
+   "technique:te-voiture-electrique"
   ],
   "65-lumiere": [
    "oe-grande-jatte"
@@ -14155,7 +14156,8 @@ const RAPPELS_THEMES = {
    "lo-photographie"
   ],
   "43-atome": [
-   "me-pharmacien"
+   "me-pharmacien",
+   "vivant:me-coiffeur"
   ],
   "43-forces": [
    "montgolfier",
@@ -14187,7 +14189,8 @@ const RAPPELS_THEMES = {
    "linne"
   ],
   "cm-digestion": [
-   "me-dentiste"
+   "me-dentiste",
+   "leeuwenhoek"
   ],
   "cm-decompo": [
    "lo-jardinage",
@@ -14201,7 +14204,8 @@ const RAPPELS_THEMES = {
    "te-medecine-demain"
   ],
   "cm-biodiv": [
-   "darwin"
+   "darwin",
+   "li-ce-nature"
   ]
  },
  "65-vivant": {
@@ -14216,7 +14220,8 @@ const RAPPELS_THEMES = {
   ],
   "65-microbes": [
    "jenner",
-   "me-eleveur"
+   "me-eleveur",
+   "me-boucher"
   ],
   "65-climat": [
    "li-43-ecologie",
@@ -14234,9 +14239,13 @@ const RAPPELS_THEMES = {
   ]
  },
  "43-vivant": {
-  "43-repro": [],
+  "43-repro": [
+   "leeuwenhoek",
+   "harvey"
+  ],
   "43-nerfs": [
-   "oe-lecon-anatomie"
+   "oe-lecon-anatomie",
+   "me-dentiste"
   ],
   "43-genetique": [
    "hooke",
@@ -14244,7 +14253,8 @@ const RAPPELS_THEMES = {
   ],
   "43-evolution": [
    "linne",
-   "oe-clara"
+   "oe-clara",
+   "me-eleveur"
   ],
   "43-immuno": [
    "pasteur",
@@ -14253,6 +14263,9 @@ const RAPPELS_THEMES = {
   "43-enjeux": [
    "li-65-nature",
    "li-ce-nature"
+  ],
+  "43-tecto": [
+   "technique:wegener"
   ]
  },
  "ce-technique": {
@@ -14269,7 +14282,8 @@ const RAPPELS_THEMES = {
    "me-cariste"
   ],
   "ce-secu": [
-   "me-technicien-maintenance"
+   "me-technicien-maintenance",
+   "matiere:me-pompier"
   ],
   "ce-terre": [
    "copernic",
@@ -14292,7 +14306,8 @@ const RAPPELS_THEMES = {
    "lo-jeux-video"
   ],
   "cm-recycle": [
-   "te-voiture-electrique"
+   "te-voiture-electrique",
+   "matiere:te-energie-demain"
   ],
   "cm-reseau": [
    "te-intelligence-artificielle"
@@ -14319,10 +14334,12 @@ const RAPPELS_THEMES = {
    "franklin"
   ],
   "65-struct": [
-   "te-robots-explorateurs"
+   "te-robots-explorateurs",
+   "matiere:me-technicien-eolien"
   ],
   "65-ordi": [
-   "te-robots-maison"
+   "te-robots-maison",
+   "te-voiture-autonome"
   ]
  },
  "43-technique": {
@@ -14344,7 +14361,8 @@ const RAPPELS_THEMES = {
   ],
   "43-cyber": [
    "chappe",
-   "me-developpeur"
+   "me-developpeur",
+   "me-agent-securite"
   ],
   "43-fonc": [
    "babbage",

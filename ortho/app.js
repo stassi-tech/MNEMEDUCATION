@@ -86,7 +86,7 @@
    v42 : sur les boutons de l'accueil, en petit : combien de fois l'exercice a été fait et la moyenne (avec un compte)
 */
 /* v44 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v75';
+const APP_VERSION = 'v76';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -10492,12 +10492,30 @@ const RAPPELS_THEMES = {
  "cm-lexique": {
   "cm-latin": [
    "estienne"
+  ],
+  "cm-grec": [
+   "larousse"
+  ],
+  "cm-homolex": [
+   "catach"
+  ],
+  "cm-affixes": [
+   "me-boulanger"
+  ],
+  "cm-mots": [
+   "regles:richelieu"
   ]
  },
  "65-lexique": {
   "65-radicaux": [
    "estienne",
    "littre"
+  ],
+  "65-suffixes": [
+   "me-comptable"
+  ],
+  "65-paronymes": [
+   "catach"
   ]
  },
  "43-lexique": {
@@ -10509,17 +10527,28 @@ const RAPPELS_THEMES = {
    "larousse"
   ],
   "43-nombres": [
-   "tory"
+   "tory",
+   "me-comptable"
   ]
  },
  "cm-regles": {
   "cm-homo": [
    "merimee"
+  ],
+  "cm-r9": [
+   "marot"
+  ],
+  "cm-r1": [
+   "lexique:voltaire-ortho"
   ]
  },
  "65-regles": {
   "65-r89": [
-   "merimee"
+   "merimee",
+   "marot"
+  ],
+  "65-r7": [
+   "lexique:voltaire-ortho"
   ]
  },
  "43-regles": {
@@ -10528,6 +10557,34 @@ const RAPPELS_THEMES = {
   ],
   "43-homo": [
    "richelieu"
+  ]
+ },
+ "ce-lexique": {
+  "ce-sons": [
+   "catach"
+  ],
+  "ce-muette": [
+   "littre"
+  ],
+  "ce-histoire": [
+   "tory"
+  ],
+  "ce-homolex": [
+   "larousse"
+  ],
+  "ce-mots": [
+   "regles:richelieu"
+  ],
+  "ce-familles": [
+   "me-comptable"
+  ]
+ },
+ "ce-regles": {
+  "ce-r2": [
+   "lexique:voltaire-ortho"
+  ],
+  "ce-r1": [
+   "marot"
   ]
  }
 };

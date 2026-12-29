@@ -146,6 +146,28 @@
   const bouton = (cl, attrs, nom, titre) => `<button type="button" class="home-mode-button${cl}" ${attrs}><span class="label"><strong>${nom}</strong><br>${titre}</span></button>`;
   const esc = (s) => String(s || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
+  const lienDiapo = (tid, sid) => { const D = (typeof LIENS_DIAPOS !== 'undefined' && LIENS_DIAPOS) || {}; return tid && sid ? D[`${tid}|${sid}`] || null : null; };
+  /* le diaporama, tel qu'on le voit depuis ce thème : l'introduction avant le premier mot, la conclusion à la fin, dite
+     sur le portrait (les volets se referment d'abord), puis la pause finale habituelle */
+  /* un diaporama écrit pour suivre un exercice commence souvent par « Tu viens d'étudier… » et finit par « Dans l'exercice
+     suivant… » : remis ailleurs, ces phrases seraient fausses. On les rend neutres (« À l'école, on étudie… »), on retire
+     l'annonce de l'exercice suivant, et c'est l'introduction propre au thème qui fait le lien. */
+  const VERBES_ECOLE = { étudier: 'étudie', voir: 'voit', apprendre: 'apprend', découvrir: 'découvre', travailler: 'travaille', revoir: 'revoit', parler: 'parle', calculer: 'calcule', faire: 'fait', lire: 'lit', écrire: 'écrit', programmer: 'programme', construire: 'construit', analyser: 'analyse', résoudre: 'résout', compter: 'compte' };
+  function neutralise(t) {
+    return String(t)
+      .replace(/Tu viens d(?:e |')(étudier|voir|apprendre|découvrir|travailler|revoir|parler|calculer|faire|lire|écrire|programmer|construire|analyser|résoudre|compter)\b([^.!?]*[.!?])/g, (m, v, reste) => `À l'école, on ${VERBES_ECOLE[v]}${reste.replace(/(^|\s)à te(?=\s)/g, '$1à se').replace(/(^|\s)te (?=[a-zéèêàâîôû])/g, '$1se ').replace(/ et de (programmer|construire|calculer)\b/g, (x, w) => ` et on ${VERBES_ECOLE[w]}`)}`)
+      .replace(/,\s*comme tu viens de le faire/g, ', comme on le fait à l\'école')
+      .replace(/\s*Tu vas le découvrir juste après\s*!/g, '')
+      .replace(/le poème que tu as appris/g, 'un poème très célèbre')
+      .replace(/\s*Dans l'exercice suivant[^.!?]*[.!?]/g, '');
+  }
+  function avecLien(sav, tid, rappel) {
+    const L = sav && lienDiapo(tid, sav.id); if (!L && !rappel) return sav;
+    if (!L) return { ...sav, texte: neutralise(sav.texte || '') };
+    const t = neutralise(sav.texte || ''), m = t.match(/\[retour[^\]]*\]\s*$/);
+    const corps = m ? t.slice(0, m.index) : t, fin = m ? m[0] : '[retour | 4]';
+    return { ...sav, texte: `${L.intro ? `${L.intro} ` : ''}${corps}${L.fin ? ` [retour | 0] ${L.fin} ` : ' '}${fin}`, lienDe: tid };
+  }
   let THEMES_PAR_PARTIE = {};
   function dessineThemes() {
     const cls = classeAccueil, C = CLASSES.find((c) => c.id === cls);
@@ -174,18 +196,30 @@
       ORDRE.forEach((c, n) => PARTIES.forEach((p0) => Object.values(RAPT[`${c}-${p0}`] || {}).forEach((ls) => ls.forEach((x) => { const [p, id] = (/^([a-z]+):(.+)$/.exec(x) || [0, p0, x]).slice(1); const k = cleP(p, id); if (premier.has(k) && n < premier.get(k)) premier.set(k, n); }))));
       const rappels = (t) => (RAP[t.id] || []).map((x) => { const [p, id] = ref(x); return [p, (PARCOURS[p] || []).findIndex((e) => idDe(e) === id)]; })
         .filter(([p, j], n, A) => j >= 0 && !(p === partie && t.films.includes(j)) && A.findIndex(([q, k]) => q === p && k === j) === n);
-      const caseRappelDe = (p, j) => {
-        const n = premier.get(cleP(p, idDe(PARCOURS[p][j]))), html = caseFilmDe(p, j);
+      /* 29 déc. 2026 (Stéphane : « sur les diaporamas existants, il faut les adapter en faisant le rapport avec les parties
+         nouvelles où ils figurent… ce n'est pas tout à fait les mêmes diaporamas selon la perspective ») : un diaporama
+         remis dans un autre thème y reçoit sa propre introduction et sa propre conclusion (LIENS_DIAPOS, dans
+         liens-diapos.js de chaque appli), et sous son titre, l'angle sous lequel on le regarde ici. */
+      const caseRappelDe = (p, j, t) => {
+        const id0 = idDe(PARCOURS[p][j]), L = t && lienDiapo(t.id, id0);
+        const n = premier.get(cleP(p, id0));
+        let html = caseFilmDe(p, j);
+        const estRappel = t && !(p === partie && t.films.includes(j));
+        if (estRappel) html = html.replace('data-savant-voir=', 'data-rappel="1" data-savant-voir=');
+        if (L) {
+          html = html.replace('data-savant-voir=', `data-lien="${esc(t.id)}" data-savant-voir=`);
+          if (L.angle) html = html.replace(/<span class="sav-sous">[\s\S]*?<\/span>/, `<span class="sav-sous">${esc(L.angle)}</span>`);
+        }
         if (n == null || n >= ic) return html;
         return html.replace('<div class="sav-corps">', `<div class="sav-corps"><span class="th-rappel-et">🔁 Rappel · ${CLASSES[n].nom}</span>`);
       };
-      const caseRappel = (j) => caseRappelDe(partie, j);
+      const caseRappel = (j, t) => caseRappelDe(partie, j, t);
       let html = `<p class="home-etape" style="grid-column:1/-1"><strong>${T.length} thèmes</strong> : ${RICHE ? 'ouvre un thème pour faire son exercice, voir ses diaporamas, lire son bilan et jouer ses trois quiz' : 'ouvre un thème pour faire son exercice et voir ses diaporamas'}. Puis, pour finir, le super quiz mélange toute la partie.</p>`;
       html += T.map((t, i) => {
         const img = t.image ? `<img class="th-img" src="${esc(vignette(t.image))}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;th-img th-img-vide&quot;>📘</span>'" />` : '<span class="th-img th-img-vide">📘</span>';
         return `<details class="th-pave" data-th="${t.id}"><summary>${img}<span class="th-num">Thème ${i + 1}</span><span class="th-titre">${t.titre}</span><span class="th-ouvre">▸</span></summary><div class="th-corps">
           <p class="home-etape"><strong>Apprendre</strong> : l'exercice, avec des questions de plus en plus difficiles${t.films.length || rappels(t).length ? ', puis les diaporamas du thème' : ''}.</p>
-          ${bouton('', `data-partie-ex="${partie}" data-k="${t.k}" data-nom="Exercice"`, 'Exercice', t.titre)}${t.films.map(caseRappel).join('')}${rappels(t).map(([p, j]) => caseRappelDe(p, j)).join('')}
+          ${bouton('', `data-partie-ex="${partie}" data-k="${t.k}" data-nom="Exercice"`, 'Exercice', t.titre)}${t.films.map((j) => caseRappel(j, t)).join('')}${rappels(t).map(([p, j]) => caseRappelDe(p, j, t)).join('')}
           ${!RICHE ? '' : `${chapitres(t.id).length ? `<p class="home-etape"><strong>Retenir</strong> : le bilan du thème (cours et culture). Les phrases en rouge sont l'essentiel ; le reste les prolonge.</p>
           <div class="th-fin">${bouton(' bilan bilan-lire', `data-th-bilan="${partie}|${t.id}"`, 'Bilan du thème', `${t.titre} : le cours et la culture`)}</div>` : ''}
           <p class="home-etape"><strong>Vérifier</strong> : trois quiz de plus en plus longs et difficiles, sur le cours et sur la culture que tu as choisie en haut de la page.</p>
@@ -223,7 +257,7 @@
         if (e.bilanTexte) { ouvreBilanTexte(e, pe); return; }
         openGame({ ...e, partie: pe, titreComplet: `${C.nom} · ${PARTIES_NOM[pe]} · ${e.prolongement ? 'prolongement' : b.dataset.nom.toLowerCase()} : ${e.titre}` });
       }));
-      zone.querySelectorAll('[data-savant-voir]').forEach((b) => b.addEventListener('click', () => diapoLance(diapoSavant((PARCOURS[b.dataset.savantVoir] || L)[Number(b.dataset.k)].savant), { depuis: 'parcours' })));
+      zone.querySelectorAll('[data-savant-voir]').forEach((b) => b.addEventListener('click', () => diapoLance(avecLien(diapoSavant((PARCOURS[b.dataset.savantVoir] || L)[Number(b.dataset.k)].savant), b.dataset.lien, b.dataset.rappel === '1'), { depuis: 'parcours' })));
       zone.querySelectorAll('[data-th-bilan]').forEach((b) => b.addEventListener('click', () => {
         const [, id] = b.dataset.thBilan.split('|'), t = T.find((x) => x.id === id);
         if (!ouvreBilan(partie, id, t.titre)) return;
