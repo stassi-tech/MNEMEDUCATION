@@ -22,7 +22,12 @@
    le total reste de 4 000 : on a retiré autant de questions fabriquées en français et en sciences.
    Une question : [identifiant, catégorie, niveau, question, bonne réponse, [mauvaises réponses], explication, voix, figure, images de la correction]
    ============================================================ */
-const APP_VERSION = 'v19';
+/* v20 (29 déc. 2026, demande de Stéphane : « au lieu d'avoir 5 000 questions automatiques, est-ce qu'on ne peut pas retrouver
+   simplement les questions ? Changer une question dans une appli la changerait aussi dans le super quiz ») : la réserve est
+   refaite à partir des applications elles-mêmes : exactement leurs questions (quiz, exercices, diaporamas, culture), plus de
+   questions fabriquées à part. Chacune garde son lien avec l'application (liens.js) : ce que l'atelier y change s'applique
+   en direct. Les questions qui existaient déjà gardent leur identifiant : le bilan des joueurs ne bouge pas. */
+const APP_VERSION = 'v20';
 const $ = (id) => document.getElementById(id);
 const CATS = {
   fr: { nom: 'Français', court: 'Français', coul: '#9a5b2a' },
@@ -58,7 +63,7 @@ if (!Array.isArray(reglages.niveaux) || !reglages.niveaux.length) reglages.nivea
 const charges = {};   /* une promesse par niveau : un fichier n'est jamais chargé deux fois, même si on le demande deux fois de suite */
 function chargeNiveaux(L) {
   return Promise.all(L.map((n) => charges[n] || (charges[n] = new Promise((ok, ko) => {
-    const s = document.createElement('script'); s.src = `questions-${n}.js?v=20`;
+    const s = document.createElement('script'); s.src = `questions-${n}.js?v=21`;
     s.onload = ok; s.onerror = () => { delete charges[n]; ko(); }; document.head.appendChild(s);
   }))));
 }
@@ -73,7 +78,7 @@ const toutes = () => window.SQ_Q || [];
    de lien : elles n'existent pas dans l'atelier. ---------- */
 let LIENS = null; const DONNEES = {};
 const chargeLiens = () => LIENS || (LIENS = new Promise((ok) => {
-  const sc = document.createElement('script'); sc.src = 'liens.js?v=2'; sc.onload = () => ok(window.SQ_LIENS || {}); sc.onerror = () => ok({}); document.head.appendChild(sc);
+  const sc = document.createElement('script'); sc.src = 'liens.js?v=3'; sc.onload = () => ok(window.SQ_LIENS || {}); sc.onerror = () => ok({}); document.head.appendChild(sc);
 }));
 const jsonApp = (app, f) => fetch(`../${app}/${f}`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 function donneesApp(app) {
@@ -113,6 +118,7 @@ function commeLAppli(q) {
   const sans = new Set((m.sansImages || []).map(nomFichier));
   let imgsC = (Array.isArray(c[9]) ? c[9] : []).filter(([f]) => !sans.has(nomFichier(f)));
   let fig = c[8] || '';
+  if (!fig && Array.isArray(q[10]) && q[10].length) fig = figureDe(q[10]);   /* 29 déc. 2026 : l'image posée dans la question, dans l'application */
   if (fig && [...sans].some((n) => n && nomFichier((fig.match(/src="([^"]+)"/) || [])[1]) === n)) fig = '';
   if (m.docOu === 'c' && fig) { c.figC = fig; fig = ''; }
   if (Array.isArray(m.imgQ) && m.imgQ.length) fig = figureDe(m.imgQ);

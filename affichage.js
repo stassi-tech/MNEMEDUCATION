@@ -163,6 +163,8 @@
           const sel = type === 'film' ? `[data-savant-voir="${partie}"][data-k="${k}"]` : `[data-partie-ex="${partie}"][data-k="${k}"]`;
           const b = document.querySelector(sel);
           const caseEl = b && (b.closest('.home-savant') || b);
+          /* 29 déc. 2026 : avec la présentation par thèmes, la case est dans un pavé fermé : on l'ouvre d'abord */
+          if (caseEl) { const det = caseEl.closest('details'); if (det && !det.open) det.open = true; }
           if (caseEl) { caseEl.scrollIntoView({ block: 'center', behavior: 'smooth' }); caseEl.classList.add('mnemo-cible'); setTimeout(() => caseEl.classList.remove('mnemo-cible'), 6000); }
           let z = document.getElementById('mnemo-aller');
           if (!z) { z = document.createElement('div'); z.id = 'mnemo-aller'; document.body.appendChild(z); }
@@ -1352,4 +1354,70 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
   };
   branche();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', branche);
+})();
+/* ============================================================
+   29 déc. 2026 (Stéphane : « au départ n'apparaît que l'élément de réponse ; puis une petite flèche : si tu veux aller
+   plus loin, déplie l'autre partie du texte, comme une paperolle ; et encore plus loin, la troisième »).
+   LA CORRECTION QUI SE DÉPLIE, pour toutes les applications (MNEMOHISTOGEO a la sienne, la même) :
+   1. l'élément de réponse (la phrase-réponse, en tête de l'explication) ;
+   2. la première explication (le reste de l'explication) ;
+   3. la deuxième explication, s'il y en a une (l'approfondissement), sans répéter ce qui a déjà été dit.
+   La voix lit l'élément de réponse, puis chaque partie au moment où le joueur la déplie. On travaille sur le tableau
+   tel qu'il est écrit (images, mots en rouge, tableaux compris) : on coupe juste après la phrase-réponse.
+   ============================================================ */
+(function () {
+  const st = document.createElement('style');
+  st.textContent = '.mm-explic-tableau.mc-dep .mnemo-phrase{display:inline}.mc-dep-p.ouvert[style*="--bloc"]{display:block}' + '.mc-dep-p{display:none;opacity:0}.mc-dep-p.ouvert{display:inline;animation:mc-dep-dep .6s ease forwards}@keyframes mc-dep-dep{from{opacity:0}to{opacity:1}}' + '.mc-dep-b{display:inline-flex;vertical-align:middle;margin:0 .25em;padding:2px 3px;background:transparent;border:0;cursor:pointer;border-radius:4px;transition:transform .3s,background .3s}' + '.mc-dep-b:hover{background:rgba(246,231,168,.18)}.mc-dep-b.ouvert{transform:rotate(-12deg) scale(.9);opacity:.75}.mc-dep-b[hidden]{display:none}';
+  document.head.appendChild(st);
+  const plat = (x) => String(x || '').replace(/<[^>]+>/g, ' ').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  window.deplieTableau = function (span, q, suite) {
+    try {
+      if (q) delete q.__dit;
+      if (!span || !q || span.classList.contains('mc-dep') || span.classList.contains('hg-dep')) return false;
+      const mp = span.querySelector('.mnemo-phrase');
+      const r = document.createRange();
+      if (mp) r.setStartAfter(mp);
+      else {
+        /* pas de phrase-réponse repérée : on coupe après la première phrase */
+        const tw = document.createTreeWalker(span, NodeFilter.SHOW_TEXT); let n, ok = false;
+        while ((n = tw.nextNode())) { const m = /[.!?»](?=\s+[A-ZÀ-Ý«])/.exec(n.nodeValue); if (m) { r.setStart(n, m.index + 1); ok = true; break; } }
+        if (!ok) return false;
+      }
+      r.setEnd(span, span.childNodes.length);
+      const avant = document.createRange(); avant.setStart(span, 0); avant.setEnd(r.startContainer, r.startOffset);
+      const p1t = avant.toString().trim();
+      const tmp = document.createElement('div'); tmp.appendChild(r.cloneContents());
+      const p2 = tmp.textContent.trim() ? tmp.innerHTML.trim() : '';
+      if (!mp && tmp.textContent.trim().length < 30) return false;
+      const deja = plat(`${p1t} ${tmp.textContent}`);
+      const p3 = String(suite || '').split(/(?<=[.!?])\s+(?=[A-ZÀ-Ý«])/).filter((ph) => { const k = plat(ph); return k && !deja.includes(k.slice(0, 50)); }).join(' ').trim();
+      if (!p2 && !p3) return false;
+      r.deleteContents();
+      const fmt = (t) => (typeof nbspFr === 'function' ? nbspFr(t) : t);   // eslint-disable-line no-undef
+      const etapes = [p2, p3 ? fmt(p3) : ''].filter(Boolean);
+      /* un seul paragraphe : au bout de chaque partie, une petite page qui déplie la suite ; elle reste, pour replier */
+      const PAGE = '<svg viewBox="0 0 16 18" width="0.95em" height="1.05em" aria-hidden="true"><path d="M2 1h8l4 4v12H2z" fill="#fffdf4" stroke="#7a5c35" stroke-width="1.2"/><path d="M10 1v4h4" fill="#e8d9b5" stroke="#7a5c35" stroke-width="1.2"/><path d="M4.5 8h7M4.5 10.5h7M4.5 13h5" stroke="#b39a6b" stroke-width="1"/></svg>';
+      q.__dit = p1t;   /* la voix lit d'abord l'élément de réponse seul (q.explication ne change pas) */
+      span.classList.add('mc-dep');
+      const bloc = (t) => /<(table|div|p|ul|ol|br)\b/i.test(t);
+      span.insertAdjacentHTML('beforeend', etapes.map((t, k) => `<button type="button" class="mc-dep-b" data-k="${k}"${k ? ' hidden' : ''} title="Lire la suite, si tu veux" aria-label="Lire la suite" aria-expanded="false">${PAGE}</button><span class="mc-dep-p" data-k="${k}"${bloc(t) ? ' style="--bloc:1"' : ''}> ${t}</span>`).join(''));
+      const ferme = (k0) => {
+        span.querySelectorAll('.mc-dep-p').forEach((x) => { if (Number(x.dataset.k) >= k0) x.classList.remove('ouvert'); });
+        span.querySelectorAll('.mc-dep-b').forEach((x) => { const k = Number(x.dataset.k); if (k >= k0) { x.classList.remove('ouvert'); x.setAttribute('aria-expanded', 'false'); x.title = 'Lire la suite, si tu veux'; } if (k > k0) x.hidden = true; });
+        q.__dit = [p1t, ...[...span.querySelectorAll('.mc-dep-p.ouvert')].map((x) => x.textContent)].join(' ');
+        try { speechSynthesis.cancel(); } catch (x) {}
+      };
+      span.querySelectorAll('.mc-dep-b').forEach((b) => b.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        const k = Number(b.dataset.k), part = span.querySelector(`.mc-dep-p[data-k="${k}"]`);
+        if (b.classList.contains('ouvert')) { ferme(k); return; }
+        b.classList.add('ouvert'); b.setAttribute('aria-expanded', 'true'); b.title = 'Replier'; part.classList.add('ouvert');
+        const s2 = span.querySelector(`.mc-dep-b[data-k="${k + 1}"]`); if (s2) s2.hidden = false;
+        q.__dit = [p1t, ...[...span.querySelectorAll('.mc-dep-p.ouvert')].map((x) => x.textContent)].join(' ');
+        const dit = part.textContent;
+        try { if (typeof window.speak === 'function') window.speak(typeof window.voixMaths === 'function' ? window.voixMaths(dit) : dit, 'femme', 'phrase', true); } catch (x) {}
+      }));
+      return true;
+    } catch (e) { return false; }
+  };
 })();

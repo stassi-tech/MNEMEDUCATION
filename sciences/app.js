@@ -61,7 +61,7 @@
    v42 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v43 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v94';
+const APP_VERSION = 'v95';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -4282,7 +4282,9 @@ function repondu(juste) {
   /* v14 : l'explication s'écrit sur le tableau, sous la question et la figure ; la marge de droite garde la
      consigne, les réponses et les sorciers */
   $('nat-sentence').insertAdjacentHTML('beforeend', `<span class="mm-explic-tableau${q.approfondie ? ' mm-explic-longue' : ''}">${nbspFr(q.explication)}</span>`);
-  if (typeof boutonApprofondir === 'function') try { boutonApprofondir(q, [...document.querySelectorAll('#nat-sentence .mm-explic-tableau')].pop()); } catch (e) {}   /* 26 déc. 2026 : 🔎 Approfondir */
+  /* 29 déc. 2026 : la correction se déplie (élément de réponse, puis « Va plus loin », puis « Encore plus loin ») */
+  { const sp = [...document.querySelectorAll('#nat-sentence .mm-explic-tableau')].pop(); const fait = typeof deplieTableau === 'function' && deplieTableau(sp, q, typeof suiteDe === 'function' ? suiteDe(q) : '');
+    if (!fait && typeof boutonApprofondir === 'function') try { boutonApprofondir(q, sp); } catch (e) {} }   /* 26 déc. 2026 : 🔎 Approfondir */
   $('nat-correction-details').innerHTML = '';
   $('nat-correction').classList.remove('hidden');
   $('nat-verdict-square').className = `verdict-square ${juste ? (game.essais === 0 ? 'correct' : 'half') : 'wrong'}`;
@@ -4327,7 +4329,7 @@ function fillMessage(tpl, rep, adulte) {
   }
   return msg;
 }
-const explicationDite = () => voixMaths(String(game.questions[game.index]?.explication || '').replace(/<table[\s\S]*?<\/table>/g, ' ').replace(/•/g, ''));
+const explicationDite = () => voixMaths(String(game.questions[game.index]?.__dit || game.questions[game.index]?.explication || '').replace(/<table[\s\S]*?<\/table>/g, ' ').replace(/•/g, ''));
 function showCharacter(camp) {
   const corr = !$('nat-correction').classList.contains('hidden');
   if (!optSorciers(playerProfile)) {

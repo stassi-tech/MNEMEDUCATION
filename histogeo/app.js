@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v142';
+const APP_VERSION = 'v143';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -14653,11 +14653,7 @@ function retrecit(span) {
    partie au moment où le joueur la déplie. */
 (function () {
   const st = document.createElement('style');
-  st.textContent = '.hg-dep{display:block}.hg-dep-1{display:block}.hg-dep-p{display:block;overflow:hidden;max-height:0;opacity:0;transition:max-height .7s ease,opacity .5s ease,margin .5s ease;margin-top:0}'
-    + '.hg-dep-p.ouvert{max-height:60em;opacity:1;margin-top:.45em}'
-    + '.hg-dep-b{display:flex;width:fit-content;align-items:center;gap:.4em;margin:.55em 0 0;font:600 .58em system-ui,sans-serif;color:#f6e7a8;background:rgba(255,255,255,.06);border:1px dashed rgba(246,231,168,.7);border-radius:16px;padding:4px 14px;cursor:pointer}'
-    + '.hg-dep-b:hover{background:rgba(246,231,168,.15)}.hg-dep-b .fl{display:inline-block;transition:transform .3s}.hg-dep-b small{font-weight:400;opacity:.8}'
-    + '.hg-dep-b.fait,.hg-dep-b[hidden]{display:none}';
+  st.textContent = '.hg-dep-1{display:inline}' + '.hg-dep-p{display:none;opacity:0}.hg-dep-p.ouvert{display:inline;animation:hg-dep-dep .6s ease forwards}@keyframes hg-dep-dep{from{opacity:0}to{opacity:1}}' + '.hg-dep-b{display:inline-flex;vertical-align:middle;margin:0 .25em;padding:2px 3px;background:transparent;border:0;cursor:pointer;border-radius:4px;transition:transform .3s,background .3s}' + '.hg-dep-b:hover{background:rgba(246,231,168,.18)}.hg-dep-b.ouvert{transform:rotate(-12deg) scale(.9);opacity:.75}.hg-dep-b[hidden]{display:none}';
   document.head.appendChild(st);
 })();
 function partiesCorrection(q) {
@@ -14684,21 +14680,29 @@ function deplieCorrection(q, span) {
   if (!q.court0) q.court0 = q.explication;
   const fmt = (t) => (typeof nbspFr === 'function' ? nbspFr(t) : t);
   const etapes = [P.p2, P.p3].filter(Boolean);
-  const libelles = [['Va plus loin', 'si tu veux'], ['Encore plus loin', 'pour les curieux']];
+  /* 29 déc. 2026, précision de Stéphane : « un seul paragraphe ; au bout de chaque réponse, une petite page qui se déplie ;
+     on la déplie, la suite du paragraphe apparaît ; on laisse la petite page, pour pouvoir replier et ne garder que l'élément
+     de réponse ». */
+  const PAGE = '<svg viewBox="0 0 16 18" width="0.95em" height="1.05em" aria-hidden="true"><path d="M2 1h8l4 4v12H2z" fill="#fffdf4" stroke="#7a5c35" stroke-width="1.2"/><path d="M10 1v4h4" fill="#e8d9b5" stroke="#7a5c35" stroke-width="1.2"/><path d="M4.5 8h7M4.5 10.5h7M4.5 13h5" stroke="#b39a6b" stroke-width="1"/></svg>';
   q.explication = P.p1;
   span.classList.add('hg-dep');
   span.innerHTML = `<span class="hg-dep-1">${fmt(P.p1)}</span>`
-    + etapes.map((t, k) => `<button type="button" class="hg-dep-b" data-k="${k}"${k ? ' hidden' : ''}><span class="fl">▾</span> ${libelles[k][0]} <small>${libelles[k][1]}</small></button><span class="hg-dep-p" data-k="${k}">${fmt(t)}</span>`).join('');
+    + etapes.map((t, k) => `<button type="button" class="hg-dep-b" data-k="${k}"${k ? ' hidden' : ''} title="Lire la suite, si tu veux" aria-label="Lire la suite" aria-expanded="false">${PAGE}</button><span class="hg-dep-p" data-k="${k}"> ${fmt(t)}</span>`).join('');
+  const ferme = (k0) => {
+    span.querySelectorAll('.hg-dep-p').forEach((x) => { if (Number(x.dataset.k) >= k0) x.classList.remove('ouvert'); });
+    span.querySelectorAll('.hg-dep-b').forEach((x) => { const k = Number(x.dataset.k); if (k >= k0) { x.classList.remove('ouvert'); x.setAttribute('aria-expanded', 'false'); x.title = 'Lire la suite, si tu veux'; } if (k > k0) x.hidden = true; });
+    q.explication = [P.p1, ...etapes.slice(0, k0)].join(' ');
+    try { speechSynthesis.cancel(); } catch (x) {}
+  };
   span.querySelectorAll('.hg-dep-b').forEach((b) => b.addEventListener('click', (ev) => {
     ev.stopPropagation();
     const k = Number(b.dataset.k), part = span.querySelector(`.hg-dep-p[data-k="${k}"]`);
-    b.classList.add('fait'); part.classList.add('ouvert');
+    if (b.classList.contains('ouvert')) { ferme(k); return; }
+    b.classList.add('ouvert'); b.setAttribute('aria-expanded', 'true'); b.title = 'Replier'; part.classList.add('ouvert');
     const suivant = span.querySelector(`.hg-dep-b[data-k="${k + 1}"]`); if (suivant) suivant.hidden = false;
     q.explication = [P.p1, ...etapes.slice(0, k + 1)].join(' ');
-    if (k === 1 || etapes.length === 1 && P.p3) retrecit(span);
     const dit = String(etapes[k]).replace(/<[^>]+>/g, ' ');
     try { if (typeof speak === 'function') speak(typeof voixMaths === 'function' ? voixMaths(dit) : dit, 'femme', 'phrase', true); } catch (x) {}
-    setTimeout(() => { try { part.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (x) {} }, 350);
   }));
   return true;
 }

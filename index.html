@@ -184,7 +184,7 @@
       </details>
 
       <p class="pied">Un seul compte pour toutes les applications.<br />© 2026 MNEMÉDUCATION, Tours, France · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="mailto:contact@mnemeducation.fr">contact@mnemeducation.fr</a><br /><span id="mnemo-version" style="font-size:.75em;opacity:.6"></span></p>
-      <script src="version.js?v=180"></script>
+      <script src="version.js?v=181"></script>
       <script>document.getElementById('mnemo-version').textContent = window.MNEMO_VERSION || '';</script>
     </section>
   </main>
@@ -230,7 +230,7 @@
       const norm = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').replace(/[^a-z0-9]+/g, ' ').trim();
       const racine = (w) => (w.length > 4 ? (/[^e]aux$/.test(w) ? w.replace(/aux$/, 'al') : w.replace(/[sx]$/, '')) : w);   /* pluriels : circuits → circuit, chevaux → cheval */
       let IDX = null, charge = null;
-      const charger = () => charge || (charge = fetch('recherche.json?v=1').then((r) => r.json()).then((d) => {
+      const charger = () => charge || (charge = fetch('recherche.json?v=2').then((r) => r.json()).then((d) => {
         IDX = d.map((x) => ({ ...x, mt: norm(`${x.ti} ${x.st || ''}`).split(' ').map(racine), mk: norm(`${x.k} ${x.p}`).split(' ').map(racine), mx: norm(x.x).split(' ').map(racine) }));
       }));
       const trouve = (mots, t) => mots.some((w) => w === t || (t.length >= 4 && w.startsWith(t)));

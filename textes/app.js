@@ -70,7 +70,7 @@
          la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
          Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v58';
+const APP_VERSION = 'v59';
 
 
 const $ = (id) => document.getElementById(id);
@@ -5396,6 +5396,8 @@ function repondu(juste) {
   if (q.explicMarge) $('mm-zone').insertAdjacentHTML('beforeend', `<div class="tx-explic">${presenteTableau(nbspFr(sansFleches(q.explication)))}</div>`);
   else $('nat-sentence').insertAdjacentHTML('beforeend', `<span class="mm-explic-tableau">${img ? `<span class="mm-image-mot">${img}</span>` : ''}${presenteTableau(nbspFr(sansFleches(q.explication)))}</span>`);
   rougitCitations();
+  /* 29 déc. 2026 : la correction se déplie (élément de réponse, puis « Va plus loin », puis « Encore plus loin ») */
+  if (!q.explicMarge && typeof deplieTableau === 'function') deplieTableau([...document.querySelectorAll('#nat-sentence .mm-explic-tableau')].pop(), q, '');
   $('nat-correction-details').innerHTML = '';
   $('nat-correction').classList.remove('hidden');
   $('nat-verdict-square').className = `verdict-square ${juste ? (game.essais === 0 ? 'correct' : 'half') : 'wrong'}`;
@@ -5445,7 +5447,7 @@ function fillMessage(tpl, rep, adulte) {
 /* 7 déc. 2026 (Stéphane) : « quand les phrases sont bien rédigées à l'écrit, la voix doit les redire telles quelles ».
    La voix lit donc l'explication écrite ; elle ne garde sa version orale que si l'écrit est une formule (+, =, →). */
 const ecritEnFormule = (e) => /[+=→]/.test(String(e || '').replace(/<[^>]+>/g, '').replace(/⟦[^⟧]*⟧/g, ''));
-const explicationBrute = () => String((() => { const q = game.questions[game.index] || {}; return q.oral && (!q.explication || ecritEnFormule(q.explication)) ? q.oral : (q.explication || q.oral || ''); })()).replace(/<table[\s\S]*?<\/table>/g, ' ').replace(/•/g, '');
+const explicationBrute = () => String((() => { const q = game.questions[game.index] || {}; if (q.__dit) return q.__dit; return q.oral && (!q.explication || ecritEnFormule(q.explication)) ? q.oral : (q.explication || q.oral || ''); })()).replace(/<table[\s\S]*?<\/table>/g, ' ').replace(/•/g, '');
 const explicationDite = () => voixMaths(sansFleches(explicationBrute()));
 function showCharacter(camp) {
   const corr = !$('nat-correction').classList.contains('hidden');
