@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v138';
+const APP_VERSION = 'v139';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -15420,7 +15420,6 @@ const RAPPELS_THEMES = {
    "robespierre"
   ],
   "cm-republique": [
-   "robespierre",
    "louverture"
   ],
   "cm-republicaine": [
@@ -15436,8 +15435,7 @@ const RAPPELS_THEMES = {
   "cm-guerre1": [
    "poilus",
    "oe-kirchner-soldat",
-   "li-43-guerre14",
-   "degaulle"
+   "li-43-guerre14"
   ],
   "cm-guerre2": [
    "moulin",
@@ -15445,14 +15443,11 @@ const RAPPELS_THEMES = {
   ],
   "cm-depuis45": [
    "veil",
-   "degaulle",
    "li-43-egalite"
   ]
  },
  "65-histoire": {
-  "65-orient": [
-   "alexandre"
-  ],
+  "65-orient": [],
   "65-celtes": [
    "vercingetorix",
    "auguste"
@@ -15482,19 +15477,15 @@ const RAPPELS_THEMES = {
    "oe-sacre"
   ],
   "43-xix": [
-   "schoelcher",
-   "me-ouvrier-usine"
+   "schoelcher"
   ],
   "43-france19": [
-   "ferry",
-   "schoelcher"
+   "ferry"
   ],
   "43-guerres": [
    "degaulle"
   ],
-  "43-republique": [
-   "degaulle"
-  ]
+  "43-republique": []
  },
  "ce-geo": {
   "ce-peuplee": [
@@ -15507,18 +15498,15 @@ const RAPPELS_THEMES = {
   ],
   "ce-france": [
    "lo-vacances",
-   "me-conducteur-train",
-   "oe-sainte-victoire"
+   "me-conducteur-train"
   ],
   "ce-loger": [
    "me-ouvrier-batiment",
-   "oe-la-ville",
    "te-villes-intelligentes"
   ],
   "ce-travailler": [
    "me-agriculteur",
-   "me-couturier",
-   "me-pecheur"
+   "me-couturier"
   ]
  },
  "cm-geo": {
@@ -15539,12 +15527,10 @@ const RAPPELS_THEMES = {
    "te-travail-demain"
   ],
   "cm-territoire": [
-   "lo-vacances",
-   "me-conducteur-train"
+   "lo-vacances"
   ],
   "cm-eau": [
-   "oe-vague",
-   "me-pecheur"
+   "oe-vague"
   ]
  },
  "65-geo": {
@@ -15552,33 +15538,23 @@ const RAPPELS_THEMES = {
    "marcopolo"
   ],
   "65-peuplement": [
-   "oe-la-ville",
-   "marcopolo"
+   "oe-la-ville"
   ],
   "65-metropole": [
    "te-transports-futur",
-   "oe-la-ville",
    "te-villes-intelligentes"
   ],
   "65-contraintes": [
-   "oe-sainte-victoire",
-   "lo-randonnee"
+   "oe-sainte-victoire"
   ],
-  "65-risques": [
-   "lo-ski"
-  ],
+  "65-risques": [],
   "65-demo": [
    "me-agriculteur"
   ],
   "65-ressources": [
-   "me-agriculteur",
    "oe-quatre-fleuves"
   ],
-  "65-climat": [
-   "te-transports-futur",
-   "lo-ski",
-   "oe-vague"
-  ]
+  "65-climat": []
  },
  "43-geo": {
   "43-urbain": [
@@ -15586,7 +15562,6 @@ const RAPPELS_THEMES = {
   ],
   "43-mobilites": [
    "te-auto-avion",
-   "te-transports-futur",
    "marcopolo"
   ],
   "43-mondialisation": [
@@ -15597,10 +15572,7 @@ const RAPPELS_THEMES = {
    "me-conducteur-train",
    "lo-ski"
   ],
-  "43-ue": [
-   "te-auto-avion",
-   "lo-football"
-  ]
+  "43-ue": []
  },
  "ce-emc": {
   "ce-emc-regles": [

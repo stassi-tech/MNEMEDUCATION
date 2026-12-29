@@ -70,7 +70,7 @@
          la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
          Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v56';
+const APP_VERSION = 'v57';
 
 
 const $ = (id) => document.getElementById(id);
@@ -11224,17 +11224,14 @@ const RAPPELS_THEMES = {
    "hugo"
   ],
   "ce-theatre": [
-   "moliere",
-   "dire:bernhardt"
+   "moliere"
   ],
   "ce-lettres": [
    "sevigne",
-   "daudet",
-   "colette"
+   "daudet"
   ],
   "ce-docs": [
-   "verne",
-   "lo-bande-dessinee"
+   "verne"
   ]
  },
  "cm-lire": {
@@ -11273,152 +11270,71 @@ const RAPPELS_THEMES = {
    "sevigne"
   ],
   "43-docs": [
-   "me-journaliste",
-   "li-43-education"
+   "me-journaliste"
   ]
  },
  "ce-ecrire": {
-  "ce-ecrire-recit": [
-   "lire:li-ce-contes",
-   "lire:lo-bande-dessinee",
-   "lire:oe-jeux-enfants"
-  ],
-  "ce-ecrire-poesie": [
-   "dire:ronsard",
-   "lire:hugo"
-  ],
-  "ce-ecrire-theatre": [
-   "dire:bernhardt",
-   "lire:me-assistant-maternel"
-  ],
+  "ce-ecrire-recit": [],
+  "ce-ecrire-poesie": [],
+  "ce-ecrire-theatre": [],
   "ce-ecrire-lettre": [
-   "lire:colette",
-   "lire:daudet",
    "lire:me-journaliste"
   ],
-  "ce-ecrire-doc": [
-   "lire:verne",
-   "lire:lo-bande-dessinee"
-  ]
+  "ce-ecrire-doc": []
  },
  "cm-ecrire": {
-  "cm-ecrire-recit": [
-   "lire:perrault",
-   "lire:andersen",
-   "lire:li-cm-heros"
-  ],
+  "cm-ecrire-recit": [],
   "cm-ecrire-poesie": [
-   "lire:oe-proverbes",
    "dire:ronsard"
   ],
   "cm-ecrire-theatre": [
    "dire:li-65-ruse"
   ],
-  "cm-ecrire-lettre": [
-   "lire:daudet",
-   "lire:zola"
-  ],
+  "cm-ecrire-lettre": [],
   "cm-ecrire-doc": [
-   "lire:fabre",
    "lire:me-journaliste"
   ]
  },
  "65-ecrire": {
-  "65-ecrire-recit": [
-   "lire:homere",
-   "lire:li-65-monstre",
-   "lire:oe-ulysse-polypheme",
-   "lire:oe-thesee-minotaure"
-  ],
-  "65-ecrire-poesie": [
-   "lire:ovide",
-   "dire:ronsard",
-   "lire:oe-apollon-daphne"
-  ],
-  "65-ecrire-theatre": [
-   "dire:li-65-ruse",
-   "dire:lo-danse"
-  ],
+  "65-ecrire-recit": [],
+  "65-ecrire-poesie": [],
+  "65-ecrire-theatre": [],
   "65-ecrire-lettre": [
-   "lire:sevigne",
    "lire:daudet",
    "lire:li-43-malheur"
   ],
   "65-ecrire-doc": [
-   "lire:fabre",
-   "lire:verne",
-   "lire:zola"
+   "lire:verne"
   ]
  },
  "43-ecrire": {
-  "43-ecrire-recit": [
-   "lire:maupassant",
-   "lire:flaubert",
-   "lire:li-43-fantastique",
-   "lire:li-43-education"
-  ],
-  "43-ecrire-poesie": [
-   "lire:rimbaud",
-   "dire:baudelaire",
-   "dire:li-43-fantaisie"
-  ],
-  "43-ecrire-theatre": [
-   "lire:oe-ophelie",
-   "lire:lo-theatre"
-  ],
-  "43-ecrire-lettre": [
-   "lire:li-43-malheur",
-   "lire:sevigne",
-   "lire:li-43-lecon"
-  ],
-  "43-ecrire-doc": [
-   "lire:li-43-violence",
-   "lire:me-journaliste",
-   "lire:li-43-education"
-  ]
+  "43-ecrire-recit": [],
+  "43-ecrire-poesie": [],
+  "43-ecrire-theatre": [],
+  "43-ecrire-lettre": [],
+  "43-ecrire-doc": []
  },
  "ce-dire": {
-  "ce-dire-grenouille": [
-   "lire:lafontaine",
-   "lire:li-ce-contes"
-  ],
-  "ce-dire-corbeau": [
-   "lire:lafontaine",
-   "lire:li-ce-contes"
-  ],
-  "ce-dire-cigale": [
-   "lire:lafontaine",
-   "lire:li-ce-contes"
-  ],
-  "ce-scene-diner": [
-   "lire:colette"
-  ],
-  "ce-scene-malade": [
-   "lire:moliere",
-   "bernhardt"
-  ]
+  "ce-dire-grenouille": [],
+  "ce-dire-corbeau": [],
+  "ce-dire-cigale": [],
+  "ce-scene-diner": [],
+  "ce-scene-malade": []
  },
  "cm-dire": {
-  "cm-dire-chaperon": [
-   "lire:perrault",
-   "lire:andersen"
-  ],
+  "cm-dire-chaperon": [],
   "cm-dire-loup-agneau": [
    "lire:lafontaine"
   ],
   "cm-dire-ciel-toit": [
    "baudelaire"
   ],
-  "cm-scene-medecin": [
-   "li-65-ruse"
-  ],
+  "cm-scene-medecin": [],
   "cm-scene-grammaire": [
    "bernhardt",
    "lire:moliere"
   ],
-  "cm-scene-perrichon": [
-   "lire:verne"
-  ]
+  "cm-scene-perrichon": []
  },
  "65-dire": {
   "65-dire-chanson-automne": [
@@ -11428,36 +11344,20 @@ const RAPPELS_THEMES = {
   ],
   "65-dire-demain": [
    "lire:hugo",
-   "lire:li-43-malheur",
    "lire:li-43-lecon"
   ],
-  "65-dire-mignonne": [
-   "lire:li-43-lecon",
-   "lire:ovide",
-   "lire:oe-apollon-daphne"
-  ],
+  "65-dire-mignonne": [],
   "65-scene-scapin": [
    "lire:lo-theatre"
   ],
-  "65-scene-jourdain": [
-   "lire:lo-theatre"
-  ]
+  "65-scene-jourdain": []
  },
  "43-dire": {
   "43-dire-dormeur": [
-   "lire:rimbaud",
-   "lire:li-43-violence",
    "verlaine"
   ],
-  "43-dire-albatros": [
-   "verlaine",
-   "lire:rimbaud"
-  ],
-  "43-dire-mirabeau": [
-   "verlaine",
-   "baudelaire",
-   "lire:li-43-lecon"
-  ],
+  "43-dire-albatros": [],
+  "43-dire-mirabeau": [],
   "43-scene-cid": [
    "lire:moliere",
    "li-65-ruse"

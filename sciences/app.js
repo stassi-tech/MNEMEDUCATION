@@ -61,7 +61,7 @@
    v42 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v43 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v91';
+const APP_VERSION = 'v92';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -14005,12 +14005,8 @@ const RAPPELS_THEMES = {
   "ce-etats": [
    "me-soudeur"
   ],
-  "ce-eau": [
-   "me-meteorologue"
-  ],
-  "ce-air": [
-   "me-technicien-eolien"
-  ]
+  "ce-eau": [],
+  "ce-air": []
  },
  "cm-matiere": {
   "cm-materiaux": [
@@ -14048,18 +14044,14 @@ const RAPPELS_THEMES = {
  "65-matiere": {
   "65-masse": [
    "montgolfier",
-   "newton",
-   "lavoisier",
-   "me-pharmacien"
+   "newton"
   ],
   "65-transfo": [
    "palissy",
-   "lavoisier",
    "me-pompier"
   ],
   "65-vitesse": [
    "oe-gare-saint-lazare",
-   "newton",
    "oe-escarpolette"
   ],
   "65-circuits": [
@@ -14073,14 +14065,10 @@ const RAPPELS_THEMES = {
    "me-chocolatier"
   ],
   "65-courant": [
-   "me-electricien",
-   "volta",
-   "faraday",
    "me-soudeur"
   ],
   "65-lumiere": [
-   "oe-grande-jatte",
-   "newton"
+   "oe-grande-jatte"
   ]
  },
  "43-matiere": {
@@ -14090,8 +14078,7 @@ const RAPPELS_THEMES = {
   ],
   "43-ohm": [
    "volta",
-   "me-electricien",
-   "faraday"
+   "me-electricien"
   ],
   "43-son": [
    "te-telephone-radio",
@@ -14099,8 +14086,7 @@ const RAPPELS_THEMES = {
    "lo-photographie"
   ],
   "43-atome": [
-   "me-pharmacien",
-   "lavoisier"
+   "me-pharmacien"
   ],
   "43-forces": [
    "montgolfier",
@@ -14121,7 +14107,6 @@ const RAPPELS_THEMES = {
    "lo-natation"
   ],
   "ce-cycle": [
-   "me-eleveur",
    "mendel"
   ],
   "ce-chaine": [
@@ -14133,9 +14118,7 @@ const RAPPELS_THEMES = {
    "linne"
   ],
   "cm-digestion": [
-   "me-dentiste",
-   "me-boucher",
-   "me-medecin"
+   "me-dentiste"
   ],
   "cm-decompo": [
    "lo-jardinage",
@@ -14149,9 +14132,7 @@ const RAPPELS_THEMES = {
    "te-medecine-demain"
   ],
   "cm-biodiv": [
-   "darwin",
-   "linne",
-   "oe-clara"
+   "darwin"
   ]
  },
  "65-vivant": {
@@ -14165,7 +14146,6 @@ const RAPPELS_THEMES = {
    "oe-clara"
   ],
   "65-microbes": [
-   "pasteur",
    "jenner",
    "me-eleveur"
   ],
@@ -14185,22 +14165,17 @@ const RAPPELS_THEMES = {
   ]
  },
  "43-vivant": {
-  "43-repro": [
-   "te-medecine-demain"
-  ],
+  "43-repro": [],
   "43-nerfs": [
-   "oe-lecon-anatomie",
-   "te-medecine-demain"
+   "oe-lecon-anatomie"
   ],
   "43-genetique": [
    "hooke",
    "darwin"
   ],
   "43-evolution": [
-   "darwin",
    "linne",
-   "oe-clara",
-   "mendel"
+   "oe-clara"
   ],
   "43-immuno": [
    "pasteur",
@@ -14245,29 +14220,22 @@ const RAPPELS_THEMES = {
    "lo-jeux-video"
   ],
   "cm-recycle": [
-   "te-energies-propres",
-   "li-cm-nature",
    "te-voiture-electrique"
   ],
   "cm-reseau": [
-   "me-developpeur",
    "te-intelligence-artificielle"
   ],
   "cm-climat": [
-   "te-voiture-electrique",
    "li-ce-moderne"
   ]
  },
  "65-technique": {
   "65-cdc": [
-   "te-robots-usines",
-   "me-mecanicien",
    "me-cariste"
   ],
   "65-cond": [
    "me-developpeur",
-   "te-jacquard",
-   "babbage"
+   "te-jacquard"
   ],
   "65-systsol": [
    "copernic",
@@ -14279,29 +14247,22 @@ const RAPPELS_THEMES = {
    "franklin"
   ],
   "65-struct": [
-   "te-impression-3d",
-   "me-mecanicien",
    "te-robots-explorateurs"
   ],
   "65-ordi": [
-   "te-robots-explorateurs",
-   "te-robots-maison",
-   "te-robots-usines"
+   "te-robots-maison"
   ]
  },
  "43-technique": {
   "43-connecte": [
-   "te-robots-maison",
-   "te-voiture-autonome"
+   "te-robots-maison"
   ],
   "43-simu": [
-   "te-espace-demain",
-   "einstein"
+   "te-espace-demain"
   ],
   "43-carte": [
    "te-robots-usines",
-   "te-robots-explorateurs",
-   "te-drones"
+   "te-robots-explorateurs"
   ],
   "43-projet": [
    "te-energies-propres",
@@ -14311,7 +14272,6 @@ const RAPPELS_THEMES = {
   ],
   "43-cyber": [
    "chappe",
-   "te-intelligence-artificielle",
    "me-developpeur"
   ],
   "43-fonc": [

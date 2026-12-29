@@ -1,7 +1,7 @@
 {
  "app": "sciences",
  "atelier": "v18",
- "maj": "2026-12-26T19:13:22.673Z",
+ "maj": "2026-12-29",
  "racines": [
   "B_ETATS",
   "B_EAU",
@@ -79,10 +79,20 @@
  ],
  "modifs": {
   "q13fsvkd": {
-   "q": "Les feuilles des arbres bougent quand il y a..."
+   "q": "Les feuilles des arbres bougent quand il y a...",
+   "r": "Elles bougent quand il y a du vent",
+   "f": [
+    "Elles bougent seulement quand il y a du soleil",
+    "Elles bougent quand il y a de la lumière"
+   ]
   },
   "q4r8dtk": {
-   "q": "Grâce à quoi un cerf-volant tient-il dans le ciel ?"
+   "q": "Grâce à quoi un cerf-volant tient-il dans le ciel ?",
+   "r": "Il tient grâce au vent",
+   "f": [
+    "Il tient grâce à une pile",
+    "Il tient grâce à la pluie"
+   ]
   },
   "qgo46bf": {
    "imgQ": [],
@@ -91,6 +101,11 @@
      "Glass graduated cylinder-250ml 1.jpg",
      "Un cylindre gradué en millilitres"
     ]
+   ],
+   "r": "On utilise un verre doseur gradué",
+   "f": [
+    "On utilise une règle",
+    "On utilise un thermomètre"
    ]
   },
   "q1o0ie7": {
@@ -122,6 +137,3317 @@
   },
   "q1azmpzl": {
    "q": "Pourquoi est-ce que le métier de technicien de maintenance est de plus en plus demandé ?"
+  },
+  "q1h12u30": {
+   "r": "Il prend la forme du récipient qui le contient",
+   "f": [
+    "Il prend la forme d'une boule",
+    "Il garde la forme qu'il avait avant"
+   ]
+  },
+  "q1twy7w5": {
+   "r": "Elle prend la forme de la bouteille",
+   "f": [
+    "Elle garde la forme du verre",
+    "Elle disparaît"
+   ]
+  },
+  "q1e00zlf": {
+   "r": "On la met au congélateur",
+   "f": [
+    "On la met sur le radiateur",
+    "On la met au soleil"
+   ]
+  },
+  "qzewqiq": {
+   "r": "Cela veut dire qu'il garde sa forme tout seul",
+   "f": [
+    "Cela veut dire qu'il prend la forme du récipient",
+    "Cela veut dire qu'il est toujours propre"
+   ]
+  },
+  "qr2zkyu": {
+   "r": "Il fond et devient liquide",
+   "f": [
+    "Il devient plus dur",
+    "Il ne change pas"
+   ]
+  },
+  "qv756oe": {
+   "r": "Il devient de l'eau liquide",
+   "f": [
+    "Il devient du sable",
+    "Il devient de l'air"
+   ]
+  },
+  "qrcsaru": {
+   "r": "Il prend la forme du bol",
+   "f": [
+    "Il garde la forme de la brique",
+    "Il devient solide"
+   ]
+  },
+  "qekpz99": {
+   "r": "C'est un solide en grains",
+   "f": [
+    "C'est un liquide",
+    "C'est de l'eau"
+   ]
+  },
+  "q17pdx7y": {
+   "r": "C'est la fusion",
+   "f": [
+    "C'est la solidification",
+    "C'est la condensation"
+   ]
+  },
+  "q4c0zab": {
+   "r": "C'est la solidification",
+   "f": [
+    "C'est la fusion",
+    "C'est la vaporisation"
+   ]
+  },
+  "q1kbjk7d": {
+   "r": "Il fait moins de 0 °C",
+   "f": [
+    "Il fait plus de 30 °C",
+    "Il fait exactement 100 °C"
+   ]
+  },
+  "qehsp9c": {
+   "r": "C'est la vaporisation",
+   "f": [
+    "C'est la condensation",
+    "C'est la fusion"
+   ]
+  },
+  "qpo2lz2": {
+   "r": "C'est la condensation",
+   "f": [
+    "C'est la vaporisation",
+    "C'est la solidification"
+   ]
+  },
+  "q8f8w9y": {
+   "r": "C'est de la vapeur d'eau redevenue liquide",
+   "f": [
+    "C'est de l'eau qui a traversé la vitre",
+    "C'est de la glace"
+   ]
+  },
+  "qn0ead5": {
+   "r": "C'est un gaz invisible",
+   "f": [
+    "C'est un nuage blanc qu'on voit toujours",
+    "C'est un solide"
+   ]
+  },
+  "q1cswj91": {
+   "r": "Elle devient de l'eau liquide",
+   "f": [
+    "Elle devient de l'air",
+    "Elle devient du sable"
+   ]
+  },
+  "q1iuarbw": {
+   "r": "Elle disparaît peu à peu, car l'eau s'évapore",
+   "f": [
+    "Elle devient de la glace",
+    "Elle grossit toute seule"
+   ]
+  },
+  "q1eg0okj": {
+   "r": "Ils sont faits de minuscules gouttes d'eau",
+   "f": [
+    "Ils sont faits de fumée",
+    "Ils sont faits de coton"
+   ]
+  },
+  "qixakp2": {
+   "r": "Elles sont solides, ce sont des billes de glace",
+   "f": [
+    "Elles sont liquides",
+    "Elles sont gazeuses"
+   ]
+  },
+  "qp90k7i": {
+   "r": "La chaleur et le vent aident l'eau à s'évaporer",
+   "f": [
+    "Le soleil boit l'eau",
+    "Le vent fait geler l'eau"
+   ]
+  },
+  "q8hc4aj": {
+   "r": "Elles sont faites de vapeur d'eau",
+   "f": [
+    "Elles sont faites d'air",
+    "Elles sont faites de glace"
+   ]
+  },
+  "qeehgv8": {
+   "r": "Elle vient de la vapeur d'eau de l'air qui se condense",
+   "f": [
+    "Elle vient des fleurs qui pleurent",
+    "Elle vient de la mer"
+   ]
+  },
+  "qedyiaw": {
+   "r": "Elle peut être solide, liquide ou gazeuse",
+   "f": [
+    "Elle peut être chaude, froide ou tiède",
+    "Elle peut être glace, neige ou grêle"
+   ]
+  },
+  "q1svcj38": {
+   "r": "Il fond le plus vite dans un endroit chaud",
+   "f": [
+    "Il fond le plus vite au congélateur",
+    "Il fond le plus vite dans la neige"
+   ]
+  },
+  "q17exsg5": {
+   "r": "La vapeur d'eau de l'air se condense dessus",
+   "f": [
+    "L'eau traverse le verre",
+    "La bouteille fuit"
+   ]
+  },
+  "q12jbmi5": {
+   "r": "Elle devient de la glace",
+   "f": [
+    "Elle devient de la vapeur",
+    "Elle devient du sable"
+   ]
+  },
+  "qjv2365": {
+   "r": "Elle devient d'abord de l'eau liquide",
+   "f": [
+    "Elle devient d'abord de la vapeur",
+    "Elle devient d'abord de la neige"
+   ]
+  },
+  "qm0j19n": {
+   "r": "L'eau prend plus de place en gelant",
+   "f": [
+    "La glace est chaude",
+    "Le froid fait fondre le plastique"
+   ]
+  },
+  "qf4vewh": {
+   "r": "Ce sont de toutes petites gouttes d'eau",
+   "f": [
+    "C'est de la fumée de feu",
+    "C'est de la glace"
+   ]
+  },
+  "q1z0dtt": {
+   "r": "C'est de l'air qui se déplace",
+   "f": [
+    "C'est de la vapeur",
+    "C'est de la lumière"
+   ]
+  },
+  "q1sspex6": {
+   "r": "On plonge une bouteille vide dans l'eau : des bulles sortent",
+   "f": [
+    "On le regarde avec une loupe",
+    "On le goûte"
+   ]
+  },
+  "q1r53agq": {
+   "r": "Elles remontent à la surface",
+   "f": [
+    "Elles coulent au fond",
+    "Elles restent au milieu"
+   ]
+  },
+  "q18fw883": {
+   "r": "On y fait entrer de l'air",
+   "f": [
+    "On le remplit de vide",
+    "On le chauffe"
+   ]
+  },
+  "q1f5b7x0": {
+   "r": "On respire de l'air",
+   "f": [
+    "On respire de l'eau",
+    "On respire seulement de la vapeur"
+   ]
+  },
+  "q12efaps": {
+   "r": "L'air prisonnier prend la place",
+   "f": [
+    "Le verre est trop lourd",
+    "L'eau a peur"
+   ]
+  },
+  "q1q35phz": {
+   "r": "Il est rempli d'air comprimé",
+   "f": [
+    "Il est rempli de mousse",
+    "Il est rempli d'eau"
+   ]
+  },
+  "q1kdr79g": {
+   "r": "L'air freine sa descente",
+   "f": [
+    "Il est plus léger que l'air",
+    "Le vent le pousse vers le haut"
+   ]
+  },
+  "qe3rux3": {
+   "r": "On utilise une pompe",
+   "f": [
+    "On utilise un tuyau d'eau",
+    "On utilise une loupe"
+   ]
+  },
+  "q1jjc6th": {
+   "r": "On voit des bulles d'air",
+   "f": [
+    "On voit de la glace",
+    "On ne voit rien du tout"
+   ]
+  },
+  "qtwmxcp": {
+   "r": "Il part en se dégonflant, car l'air sort",
+   "f": [
+    "Il reste immobile",
+    "Il grossit"
+   ]
+  },
+  "q1bi6fl2": {
+   "r": "L'air le porte",
+   "f": [
+    "Il ne pèse rien",
+    "Il n'y a pas d'air en hauteur"
+   ]
+  },
+  "q8hhz85": {
+   "r": "C'est l'oxygène",
+   "f": [
+    "C'est la vapeur",
+    "C'est le sable"
+   ]
+  },
+  "q1nyz0be": {
+   "r": "C'est une tempête",
+   "f": [
+    "C'est du brouillard",
+    "C'est une canicule"
+   ]
+  },
+  "q1eoy6pd": {
+   "r": "Il n'avance pas quand il n'y a pas de vent",
+   "f": [
+    "Il n'avance pas quand il fait soleil",
+    "Il n'avance pas quand la mer est bleue"
+   ]
+  },
+  "q1wpwce0": {
+   "r": "Non, l'air enfermé résiste",
+   "f": [
+    "Oui, facilement",
+    "Oui, l'air disparaît"
+   ]
+  },
+  "q17mt4rx": {
+   "r": "Il résiste, car il est plein d'air",
+   "f": [
+    "Il s'écrase tout de suite à plat",
+    "Il se remplit d'eau"
+   ]
+  },
+  "qzfvtux": {
+   "r": "On regarde un drapeau ou une manche à air",
+   "f": [
+    "On regarde un thermomètre",
+    "On regarde une balance"
+   ]
+  },
+  "q1b9w2qa": {
+   "r": "Elles sont faites d'un gaz",
+   "f": [
+    "Elles sont faites d'eau",
+    "Elles sont faites de sucre"
+   ]
+  },
+  "q1rxy0q2": {
+   "r": "J'utilise un mètre ou une règle",
+   "f": [
+    "J'utilise une balance",
+    "J'utilise un thermomètre"
+   ]
+  },
+  "q1swsssm": {
+   "r": "On utilise un chronomètre",
+   "f": [
+    "On utilise une règle",
+    "On utilise une balance"
+   ]
+  },
+  "qapqe8u": {
+   "r": "C'est celui qui met le moins de temps",
+   "f": [
+    "C'est celui qui met le plus de temps",
+    "C'est celui qui est le plus grand"
+   ]
+  },
+  "q1g72a07": {
+   "r": "C'est celle qui va le plus loin",
+   "f": [
+    "C'est celle qui va le moins loin",
+    "C'est celle qui est la plus lourde"
+   ]
+  },
+  "qnjo8bs": {
+   "r": "C'est le vent",
+   "f": [
+    "C'est la pluie",
+    "C'est un moteur à essence"
+   ]
+  },
+  "q7sgz64": {
+   "r": "C'est l'eau qui coule",
+   "f": [
+    "C'est le soleil",
+    "C'est la neige"
+   ]
+  },
+  "qwe3ifq": {
+   "r": "Il avance grâce au vent dans sa voile",
+   "f": [
+    "Il avance grâce à l'eau qui chauffe",
+    "Il avance grâce à la lumière"
+   ]
+  },
+  "qwf7l6y": {
+   "r": "Il faut le pousser ou le tirer",
+   "f": [
+    "Il faut le regarder longtemps",
+    "Il faut le peindre"
+   ]
+  },
+  "q1npkoeg": {
+   "r": "On mesure la distance du départ au point où la balle tombe",
+   "f": [
+    "On mesure la couleur de la balle",
+    "On mesure la taille du lanceur"
+   ]
+  },
+  "q1xlxezb": {
+   "r": "On utilise le mètre",
+   "f": [
+    "On utilise le kilogramme",
+    "On utilise le litre"
+   ]
+  },
+  "qcnpl16": {
+   "r": "C'est la voiture A",
+   "f": [
+    "C'est la voiture B",
+    "Aucune des deux n'est plus rapide"
+   ]
+  },
+  "q12mq99": {
+   "r": "Elle descend de plus en plus vite",
+   "f": [
+    "Elle reste immobile",
+    "Elle monte"
+   ]
+  },
+  "quqeol4": {
+   "r": "Elle monte en ralentissant, puis retombe",
+   "f": [
+    "Elle monte toujours plus vite",
+    "Elle reste en l'air"
+   ]
+  },
+  "q1s34f99": {
+   "r": "On utilise les freins",
+   "f": [
+    "On utilise la sonnette",
+    "On utilise la selle"
+   ]
+  },
+  "qyqr2xi": {
+   "r": "Il tombe vers le sol",
+   "f": [
+    "Il monte au ciel",
+    "Il reste en l'air"
+   ]
+  },
+  "qlkyyxg": {
+   "r": "Elle peut allumer une lampe ou faire tourner un petit moteur",
+   "f": [
+    "Elle peut faire pousser une plante",
+    "Elle peut faire geler l'eau"
+   ]
+  },
+  "q16n406p": {
+   "r": "On lui donne de l'énergie",
+   "f": [
+    "On lui donne de l'eau",
+    "On lui donne de l'air"
+   ]
+  },
+  "q1p1t7bi": {
+   "r": "Elle a besoin d'énergie, d'essence ou d'électricité",
+   "f": [
+    "Elle a besoin de peinture",
+    "Elle a besoin de musique"
+   ]
+  },
+  "q1ka0hfc": {
+   "r": "Il la trouve dans la nourriture",
+   "f": [
+    "Il la trouve dans les vêtements",
+    "Il la trouve dans les chaussures"
+   ]
+  },
+  "q1pvtxc9": {
+   "r": "Il nous apporte de la lumière et de la chaleur",
+   "f": [
+    "Il nous apporte de la pluie",
+    "Il nous apporte du bruit"
+   ]
+  },
+  "q3bvtwu": {
+   "r": "On pousse le sol avec le pied",
+   "f": [
+    "On souffle dessus",
+    "On la regarde"
+   ]
+  },
+  "q19fulgs": {
+   "r": "Il naît, se nourrit, grandit, se reproduit et meurt",
+   "f": [
+    "Il ne change jamais",
+    "Il bouge, c'est tout"
+   ]
+  },
+  "q1xbe7p9": {
+   "r": "Elle a besoin de lumière, d'eau et d'air",
+   "f": [
+    "Elle a besoin de pain et de lait",
+    "Elle n'a besoin de rien"
+   ]
+  },
+  "qbmr01h": {
+   "r": "Il a besoin de nourriture, d'eau et d'air",
+   "f": [
+    "Il a seulement besoin de lumière",
+    "Il n'a besoin de rien"
+   ]
+  },
+  "q110kzgd": {
+   "r": "Elle se fane, puis meurt",
+   "f": [
+    "Elle pousse plus vite",
+    "Elle reste toujours pareille"
+   ]
+  },
+  "q1fa83v6": {
+   "r": "Il a besoin de manger, de boire et de respirer",
+   "f": [
+    "Il a seulement besoin de dormir",
+    "Il a besoin de lumière pour fabriquer sa nourriture"
+   ]
+  },
+  "q1lmngja": {
+   "r": "Elle est d'origine vivante, mais elle n'est plus vivante",
+   "f": [
+    "Elle est vivante",
+    "C'est un minéral, comme un caillou"
+   ]
+  },
+  "q1a9mshd": {
+   "r": "Elle germe, mais la jeune plante devient pâle et fragile",
+   "f": [
+    "Elle ne germe jamais",
+    "Elle pousse aussi bien qu'à la lumière"
+   ]
+  },
+  "qpgl0tv": {
+   "r": "Elles ont besoin de la lumière du soleil",
+   "f": [
+    "Elles ont besoin de la nuit",
+    "Elles ont besoin du bruit"
+   ]
+  },
+  "q19vp4tf": {
+   "r": "Elle jaunit et pousse mal",
+   "f": [
+    "Elle devient plus verte",
+    "Elle ne change pas"
+   ]
+  },
+  "quh6v2h": {
+   "r": "Cela veut dire qu'il dort tout l'hiver dans un abri",
+   "f": [
+    "Cela veut dire qu'il part dans les pays chauds",
+    "Cela veut dire qu'il mange sans arrêt"
+   ]
+  },
+  "q11c1hqu": {
+   "r": "Ils se déplacent pour chercher leur nourriture, fuir ou trouver un abri",
+   "f": [
+    "Ils se déplacent sans raison",
+    "Ils se déplacent pour devenir des plantes"
+   ]
+  },
+  "q1nuq29l": {
+   "r": "Il est vivant : il respire, mange et grandit",
+   "f": [
+    "Il n'est pas encore vivant",
+    "Il est vivant seulement quand il parle"
+   ]
+  },
+  "qx25ygh": {
+   "r": "Elle le prend grâce à ses racines",
+   "f": [
+    "Elle le prend grâce à ses fleurs",
+    "Elle le prend grâce à ses fruits"
+   ]
+  },
+  "qkyzlht": {
+   "r": "Il donne un poussin",
+   "f": [
+    "Il donne une graine",
+    "Il donne un caillou"
+   ]
+  },
+  "q157uz6y": {
+   "r": "Il est d'origine vivante : il vient d'un arbre",
+   "f": [
+    "Il est d'origine minérale, comme la pierre",
+    "Il vient du plastique"
+   ]
+  },
+  "qxj386z": {
+   "r": "Non, ce sont des minéraux, non vivants",
+   "f": [
+    "Oui, ils sont vivants",
+    "Ils sont d'origine animale"
+   ]
+  },
+  "qila4ek": {
+   "r": "Ils ont tous besoin d'eau",
+   "f": [
+    "Ils ont tous besoin de lumière électrique",
+    "Ils ont tous besoin de jouets"
+   ]
+  },
+  "q19novic": {
+   "r": "On les pose là pour qu'elles aient de la lumière",
+   "f": [
+    "On les pose là pour qu'elles voient dehors",
+    "On les pose là pour qu'elles aient froid"
+   ]
+  },
+  "q13mrhtu": {
+   "r": "Oui, elle est vivante : elle peut germer",
+   "f": [
+    "Non, c'est un petit caillou",
+    "Non, c'est un objet en plastique"
+   ]
+  },
+  "q101hz29": {
+   "r": "Elles tombent et sont remplacées par les dents définitives",
+   "f": [
+    "Elles repoussent toute la vie",
+    "Elles ne tombent jamais"
+   ]
+  },
+  "qwtgbqe": {
+   "r": "Il faut les brosser deux fois par jour, pendant 2 minutes",
+   "f": [
+    "Il faut les brosser une fois par semaine",
+    "Il faut les brosser seulement quand elles font mal"
+   ]
+  },
+  "qh22lab": {
+   "r": "C'est manger un peu de tout, chaque jour",
+   "f": [
+    "C'est manger seulement ce qu'on préfère",
+    "C'est manger beaucoup de sucreries"
+   ]
+  },
+  "q5chg8p": {
+   "r": "Il faut en manger au moins 5 par jour",
+   "f": [
+    "Il faut en manger une fois par mois",
+    "Il ne faut jamais en manger"
+   ]
+  },
+  "qozy6x7": {
+   "r": "Il faut les manger en petite quantité, de temps en temps",
+   "f": [
+    "Il faut les manger à chaque repas",
+    "Il faut les manger à la place du dîner"
+   ]
+  },
+  "q1xhmc1e": {
+   "r": "Il faut se laver les mains",
+   "f": [
+    "Il faut se brosser les dents",
+    "Il faut courir"
+   ]
+  },
+  "q1049oi4": {
+   "r": "Il faut aussi bouger et faire du sport",
+   "f": [
+    "Il faut rester assis toute la journée",
+    "Il faut dormir le moins possible"
+   ]
+  },
+  "qdna7sb": {
+   "r": "Il doit dormir 10 heures par nuit",
+   "f": [
+    "Il doit dormir 5 heures par nuit",
+    "Il doit dormir 20 heures par nuit"
+   ]
+  },
+  "q1pwqx6i": {
+   "r": "Il mesure sa taille et sa masse",
+   "f": [
+    "Il mesure la couleur de ses yeux",
+    "Il mesure la longueur de ses cheveux"
+   ]
+  },
+  "qd1lrfw": {
+   "r": "Il est utile aux os et aux dents",
+   "f": [
+    "Il est utile aux cheveux",
+    "Il est utile aux yeux"
+   ]
+  },
+  "q2g87rq": {
+   "r": "On se lave les mains pour enlever les microbes",
+   "f": [
+    "On se lave les mains pour les avoir plus chaudes",
+    "Ça ne sert à rien"
+   ]
+  },
+  "q6i4r3": {
+   "r": "Il faut se brosser les dents",
+   "f": [
+    "Il faut boire un soda",
+    "Il faut aller dormir tout de suite"
+   ]
+  },
+  "qtfo95k": {
+   "r": "C'est un trou dans une dent, causé par le sucre et les microbes",
+   "f": [
+    "C'est une dent qui pousse",
+    "C'est une dent très propre"
+   ]
+  },
+  "q1p5u8vb": {
+   "r": "On y va au moins une fois par an",
+   "f": [
+    "On n'y va jamais",
+    "On y va seulement quand on est adulte"
+   ]
+  },
+  "q8262gr": {
+   "r": "Il donne de l'énergie pour la matinée",
+   "f": [
+    "Il ne sert à rien",
+    "Il fait dormir"
+   ]
+  },
+  "q2khg82": {
+   "r": "Ils apportent surtout des vitamines",
+   "f": [
+    "Ils apportent surtout du sel",
+    "Ils apportent surtout de la graisse"
+   ]
+  },
+  "q1355sh2": {
+   "r": "C'est mauvais pour les dents et la santé",
+   "f": [
+    "Ils remplacent l'eau",
+    "Ils rendent les dents plus solides"
+   ]
+  },
+  "qcz0k32": {
+   "r": "On met son coude devant son nez et sa bouche",
+   "f": [
+    "On ne met rien du tout",
+    "On met sa main sur son voisin"
+   ]
+  },
+  "qka7gz1": {
+   "r": "Il sert à reposer le corps et à grandir",
+   "f": [
+    "Il ne sert à rien",
+    "Il sert à avoir faim"
+   ]
+  },
+  "qav1d6q": {
+   "r": "On boit de l'eau",
+   "f": [
+    "On boit du soda",
+    "On ne boit rien"
+   ]
+  },
+  "q18ees3z": {
+   "r": "On met de la crème solaire et un chapeau",
+   "f": [
+    "On met un manteau d'hiver",
+    "On ne met rien du tout"
+   ]
+  },
+  "qv0f0tn": {
+   "r": "C'est le squelette",
+   "f": [
+    "Ce sont les muscles",
+    "C'est la peau"
+   ]
+  },
+  "q215nt0": {
+   "r": "Ils servent à faire bouger le corps",
+   "f": [
+    "Ils servent seulement à digérer",
+    "Ils servent à voir"
+   ]
+  },
+  "qaq1kti": {
+   "r": "Elle est plus haute que 38 °C",
+   "f": [
+    "Elle est plus basse que 30 °C",
+    "Elle est de 20 °C"
+   ]
+  },
+  "q7eg4hh": {
+   "r": "Elle devient un papillon",
+   "f": [
+    "Elle devient une abeille",
+    "Elle devient un ver de terre"
+   ]
+  },
+  "q137jkp0": {
+   "r": "Il devient une grenouille",
+   "f": [
+    "Il devient un poisson",
+    "Il devient un serpent"
+   ]
+  },
+  "qkkf7bu": {
+   "r": "C'est la métamorphose",
+   "f": [
+    "C'est la germination",
+    "C'est la respiration"
+   ]
+  },
+  "q1jpq315": {
+   "r": "Il est d'abord un œuf, puis une chenille, puis une chrysalide, enfin un papillon",
+   "f": [
+    "Il est d'abord une chenille, puis un œuf, puis un papillon, enfin une chrysalide",
+    "Il est d'abord un papillon, puis une chrysalide, puis une chenille, enfin un œuf"
+   ]
+  },
+  "q6hondn": {
+   "r": "Il ressemble déjà à un chat adulte et grandit peu à peu",
+   "f": [
+    "Il passe par une chrysalide",
+    "Il vit d'abord dans l'eau"
+   ]
+  },
+  "q1q1xuem": {
+   "r": "C'est le chien",
+   "f": [
+    "C'est le papillon",
+    "C'est la grenouille"
+   ]
+  },
+  "q1kwjry6": {
+   "r": "Elle pond des œufs, d'où sortent des poussins",
+   "f": [
+    "Elle pond des poussins vivants",
+    "Elle pond des graines"
+   ]
+  },
+  "qncky7y": {
+   "r": "Elles se trouvent dans le fruit",
+   "f": [
+    "Elles se trouvent dans la racine",
+    "Elles se trouvent dans la tige"
+   ]
+  },
+  "q1fmpq7k": {
+   "r": "Elle devient un fruit",
+   "f": [
+    "Elle devient une racine",
+    "Elle devient une graine toute seule, sans fruit"
+   ]
+  },
+  "qczf86e": {
+   "r": "La graine donne une jeune plante, puis une plante adulte, puis une fleur, enfin un fruit",
+   "f": [
+    "La fleur donne une graine, puis un fruit, enfin une plante",
+    "Le fruit donne une fleur, puis une graine, enfin une racine"
+   ]
+  },
+  "qixwflc": {
+   "r": "C'est la racine qui sort en premier",
+   "f": [
+    "C'est la fleur qui sort en premier",
+    "C'est le fruit qui sort en premier"
+   ]
+  },
+  "q19tendv": {
+   "r": "Ce sont des insectes, comme les abeilles, et le vent",
+   "f": [
+    "Ce sont les racines",
+    "C'est seulement la pluie"
+   ]
+  },
+  "q1pq12b1": {
+   "r": "C'est le veau",
+   "f": [
+    "C'est le poulain",
+    "C'est l'agneau"
+   ]
+  },
+  "q1nfvoez": {
+   "r": "C'est le poulain",
+   "f": [
+    "C'est le veau",
+    "C'est le chevreau"
+   ]
+  },
+  "qys0q1p": {
+   "r": "C'est le poussin",
+   "f": [
+    "C'est le caneton",
+    "C'est le chaton"
+   ]
+  },
+  "q6gz85h": {
+   "r": "C'est l'agneau",
+   "f": [
+    "C'est le poulain",
+    "C'est le porcelet"
+   ]
+  },
+  "qhdbrra": {
+   "r": "C'est le caneton",
+   "f": [
+    "C'est le poussin",
+    "C'est le lapereau"
+   ]
+  },
+  "qcyozro": {
+   "r": "Elle s'enferme dans une chrysalide",
+   "f": [
+    "Elle s'enferme dans un nid",
+    "Elle s'enferme dans une toile d'araignée"
+   ]
+  },
+  "qapsti4": {
+   "r": "Elle les pond dans l'eau",
+   "f": [
+    "Elle les pond dans un nid d'oiseau",
+    "Elle les pond dans la terre sèche"
+   ]
+  },
+  "q4hl800": {
+   "r": "Il respire dans l'eau, comme un poisson",
+   "f": [
+    "Il respire hors de l'eau, comme un chat",
+    "Il ne respire pas"
+   ]
+  },
+  "q9r58kz": {
+   "r": "Il pond des œufs",
+   "f": [
+    "Il pond des chenilles déjà grandes",
+    "Il pond des graines"
+   ]
+  },
+  "qi0cw9b": {
+   "r": "Il devient un chien",
+   "f": [
+    "Il devient un chat",
+    "Il devient un loup"
+   ]
+  },
+  "qmu1adl": {
+   "r": "C'est une graine",
+   "f": [
+    "C'est une feuille",
+    "C'est une racine"
+   ]
+  },
+  "q1igeaom": {
+   "r": "Elle a besoin d'eau et d'un peu de chaleur",
+   "f": [
+    "Elle a besoin de sel",
+    "Elle a besoin de bruit"
+   ]
+  },
+  "qbovmdu": {
+   "r": "Elle se tourne vers la lumière",
+   "f": [
+    "Elle se tourne vers le noir",
+    "Elle se tourne vers le sol"
+   ]
+  },
+  "q1h2rppj": {
+   "r": "C'est la graine du chêne",
+   "f": [
+    "C'est la graine du pommier",
+    "C'est la graine du sapin"
+   ]
+  },
+  "q1m5opeo": {
+   "r": "Il casse la coquille avec son bec",
+   "f": [
+    "Il ouvre une petite porte",
+    "Il attend que la poule l'ouvre"
+   ]
+  },
+  "qr2csdb": {
+   "r": "Elles tombent en automne",
+   "f": [
+    "Elles tombent au printemps",
+    "Elles tombent en été"
+   ]
+  },
+  "q9bx76w": {
+   "r": "C'est le renard",
+   "f": [
+    "C'est la carotte",
+    "C'est la vache"
+   ]
+  },
+  "q1n0upod": {
+   "r": "C'est le hérisson",
+   "f": [
+    "C'est la vache",
+    "C'est la carotte"
+   ]
+  },
+  "q17fqrav": {
+   "r": "C'est la mésange",
+   "f": [
+    "C'est le lapin",
+    "C'est la vache"
+   ]
+  },
+  "q15b2ety": {
+   "r": "C'est le rosier",
+   "f": [
+    "C'est la mésange",
+    "C'est le renard"
+   ]
+  },
+  "q1tm3za5": {
+   "r": "C'est la chouette",
+   "f": [
+    "C'est le blé",
+    "Personne ne la mange"
+   ]
+  },
+  "q1gi7ra7": {
+   "r": "Il y a toujours un végétal",
+   "f": [
+    "Il y a toujours un carnivore",
+    "Il y a toujours un omnivore"
+   ]
+  },
+  "q14ga8c2": {
+   "r": "Ils auraient moins à manger",
+   "f": [
+    "Ils n'en seraient pas gênés",
+    "Ils deviendraient herbivores"
+   ]
+  },
+  "qykzunu": {
+   "r": "C'est le mouton",
+   "f": [
+    "C'est le renard",
+    "C'est le poisson"
+   ]
+  },
+  "qv93i1b": {
+   "r": "C'est le gros poisson",
+   "f": [
+    "C'est la vache",
+    "C'est la salade"
+   ]
+  },
+  "qq5cbcu": {
+   "r": "C'est la souris",
+   "f": [
+    "C'est le lion",
+    "C'est la vache"
+   ]
+  },
+  "q1u58vej": {
+   "r": "C'est l'être humain",
+   "f": [
+    "C'est la salade",
+    "C'est la souris"
+   ]
+  },
+  "q1qlcynh": {
+   "r": "Elles fabriquent leur propre nourriture",
+   "f": [
+    "Elles mangent des animaux",
+    "Elles mangent des cailloux"
+   ]
+  },
+  "q1nzokbi": {
+   "r": "On peut accueillir des hérissons",
+   "f": [
+    "On peut accueillir des pucerons",
+    "On peut accueillir des chenilles"
+   ]
+  },
+  "qu5pzm8": {
+   "r": "Elle montre qui mange qui",
+   "f": [
+    "Elle montre qui joue avec qui",
+    "Elle montre qui habite où"
+   ]
+  },
+  "qhsgzvd": {
+   "r": "Il se nourrit de feuilles mortes et de terre",
+   "f": [
+    "Il se nourrit de souris",
+    "Il se nourrit de poissons"
+   ]
+  },
+  "q4lfilm": {
+   "r": "Elle sert à couper",
+   "f": [
+    "Elle sert à coller",
+    "Elle sert à mesurer"
+   ]
+  },
+  "q1yf5g3o": {
+   "r": "Elle sert à éclairer",
+   "f": [
+    "Elle sert à chauffer",
+    "Elle sert à mesurer"
+   ]
+  },
+  "qaetqs9": {
+   "r": "Il sert à tailler les crayons",
+   "f": [
+    "Il sert à effacer",
+    "Il sert à couper le papier"
+   ]
+  },
+  "qh6h3dj": {
+   "r": "Il sert à se protéger de la pluie",
+   "f": [
+    "Il sert à se protéger du froid",
+    "Il sert à marcher plus vite"
+   ]
+  },
+  "qmn0g40": {
+   "r": "Elle sert à mesurer une masse",
+   "f": [
+    "Elle sert à mesurer une longueur",
+    "Elle sert à mesurer la température"
+   ]
+  },
+  "q57k2di": {
+   "r": "Il sert à mesurer la température",
+   "f": [
+    "Il sert à mesurer le temps",
+    "Il sert à peser"
+   ]
+  },
+  "q1o0ikz5": {
+   "r": "On utilise le clavier",
+   "f": [
+    "On utilise l'écran",
+    "On utilise les haut-parleurs"
+   ]
+  },
+  "q1ijm9": {
+   "r": "On utilise la souris ou le pavé tactile",
+   "f": [
+    "On utilise seulement le clavier",
+    "On utilise l'imprimante"
+   ]
+  },
+  "q1ofhjp2": {
+   "r": "On utilise l'imprimante",
+   "f": [
+    "On utilise l'écran",
+    "On utilise la souris"
+   ]
+  },
+  "qdzfkd9": {
+   "r": "Ce sont des outils numériques",
+   "f": [
+    "Ce sont des êtres vivants",
+    "Ce sont des instruments de musique"
+   ]
+  },
+  "qzyoxbr": {
+   "r": "Elle sert à trouver le nord",
+   "f": [
+    "Elle sert à mesurer la vitesse",
+    "Elle sert à éclairer"
+   ]
+  },
+  "q6j3qmk": {
+   "r": "Il faut vérifier d'où elle vient",
+   "f": [
+    "Il faut toujours la croire",
+    "Il faut la recopier sans réfléchir"
+   ]
+  },
+  "q1hq0jx4": {
+   "r": "Il ne faut pas répondre, et il faut prévenir un adulte",
+   "f": [
+    "Il faut répondre tout de suite",
+    "Il faut lui envoyer une photo"
+   ]
+  },
+  "qjfn9eg": {
+   "r": "Il sert à enfoncer des clous",
+   "f": [
+    "Il sert à couper du papier",
+    "Il sert à mesurer"
+   ]
+  },
+  "q1s438b6": {
+   "r": "Elle sert à tracer des traits droits et à mesurer",
+   "f": [
+    "Elle sert à couper",
+    "Elle sert à coller"
+   ]
+  },
+  "q1cs9i7": {
+   "r": "Il sert à sonner à l'heure choisie",
+   "f": [
+    "Il sert à éclairer",
+    "Il sert à chauffer"
+   ]
+  },
+  "q1o1keq4": {
+   "r": "Elle sert à creuser la terre ou le sable",
+   "f": [
+    "Elle sert à écrire",
+    "Elle sert à se laver"
+   ]
+  },
+  "qyxrqna": {
+   "r": "Il sert à prendre des photos",
+   "f": [
+    "Il sert à téléphoner",
+    "Il sert à cuire"
+   ]
+  },
+  "qgagpoh": {
+   "r": "Il sert à garder les aliments au frais",
+   "f": [
+    "Il sert à chauffer les plats",
+    "Il sert à laver la vaisselle"
+   ]
+  },
+  "q11qakzq": {
+   "r": "Elle sert à monter en hauteur",
+   "f": [
+    "Elle sert à couper du bois",
+    "Elle sert à mesurer"
+   ]
+  },
+  "qaae355": {
+   "r": "Elles servent à faire tourner les roues avec les pieds",
+   "f": [
+    "Elles servent à freiner",
+    "Elles servent à éclairer la route"
+   ]
+  },
+  "qvotkob": {
+   "r": "Le métal supporte la chaleur du feu",
+   "f": [
+    "Le métal est mou",
+    "Le métal fond tout de suite"
+   ]
+  },
+  "qatgc6h": {
+   "r": "Il sert à garder la chaleur du corps",
+   "f": [
+    "Il sert à refroidir",
+    "Il sert à faire de la lumière"
+   ]
+  },
+  "q1mdw37y": {
+   "r": "Il sert à voir les images et le texte",
+   "f": [
+    "Il sert à écrire le texte",
+    "Il sert à imprimer"
+   ]
+  },
+  "qfaebwx": {
+   "r": "Il y va avec un adulte",
+   "f": [
+    "Il clique sur tout ce qu'il voit",
+    "Il donne son adresse quand on la demande"
+   ]
+  },
+  "q158yp53": {
+   "r": "Il faut lui demander son accord",
+   "f": [
+    "Il ne faut rien lui dire",
+    "Il faut la changer pour rire"
+   ]
+  },
+  "qiub704": {
+   "r": "On peut le donner ou le réparer",
+   "f": [
+    "Il faut toujours le jeter",
+    "Il devient dangereux"
+   ]
+  },
+  "q16727ob": {
+   "r": "Elle va dans la poubelle de tri, pour être recyclée",
+   "f": [
+    "Elle va dans la nature",
+    "Elle va dans les toilettes"
+   ]
+  },
+  "q1ohoqfs": {
+   "r": "C'est la pile",
+   "f": [
+    "C'est l'ampoule",
+    "Ce sont les fils"
+   ]
+  },
+  "qg1s85w": {
+   "r": "Il sert à ouvrir ou fermer le circuit",
+   "f": [
+    "Il sert à fabriquer de l'électricité",
+    "Il sert à rendre l'ampoule plus brillante"
+   ]
+  },
+  "q41xabe": {
+   "r": "Il est ouvert quand il est coupé quelque part",
+   "f": [
+    "Il est ouvert quand l'ampoule brille",
+    "Il est ouvert quand la pile est neuve"
+   ]
+  },
+  "qyed083": {
+   "r": "Elle a une borne + et une borne −",
+   "f": [
+    "Elle a deux bornes +",
+    "Elle a une seule borne"
+   ]
+  },
+  "qyej1vm": {
+   "r": "Le circuit est ouvert, rien ne s'allume",
+   "f": [
+    "Le courant passe quand même",
+    "La pile se recharge"
+   ]
+  },
+  "q7634d3": {
+   "r": "Le métal laisse passer le courant",
+   "f": [
+    "Le métal est joli",
+    "Le métal bloque le courant"
+   ]
+  },
+  "q1b34oyp": {
+   "r": "Non, elles ne sont pas pareilles : la prise est très dangereuse",
+   "f": [
+    "Elles sont aussi dangereuses l'une que l'autre",
+    "Elles sont sans danger toutes les deux"
+   ]
+  },
+  "q1fgypq8": {
+   "r": "Le plastique les protège et empêche de toucher le métal",
+   "f": [
+    "Le plastique les rend seulement jolis",
+    "Le plastique fait passer le courant"
+   ]
+  },
+  "q1r9gizo": {
+   "r": "Elle donne de la lumière et un peu de chaleur",
+   "f": [
+    "Elle donne de l'eau",
+    "Elle donne du vent"
+   ]
+  },
+  "q1ip9k12": {
+   "r": "Elle s'éteint ou brille faiblement",
+   "f": [
+    "Elle brille plus fort",
+    "Elle change de couleur"
+   ]
+  },
+  "q1ae6ahz": {
+   "r": "On la jette dans un bac de collecte spécial",
+   "f": [
+    "On la jette dans la poubelle de la cuisine",
+    "On la jette dans la nature"
+   ]
+  },
+  "q1a1ak01": {
+   "r": "Il sert à allumer et éteindre la lumière",
+   "f": [
+    "Il sert à ouvrir la porte",
+    "Il sert à chauffer la classe"
+   ]
+  },
+  "q1blozm": {
+   "r": "Il faut relier l'ampoule aux deux bornes de la pile",
+   "f": [
+    "Il faut relier l'ampoule à une seule borne",
+    "Il faut relier l'ampoule à une prise de la maison"
+   ]
+  },
+  "qht037c": {
+   "r": "Il ne faut jamais mettre un objet dans une prise électrique",
+   "f": [
+    "Il ne faut jamais allumer une lampe de poche",
+    "Il ne faut jamais changer une pile avec un adulte"
+   ]
+  },
+  "q1mn4mn7": {
+   "r": "Ce sont de l'électricité très dangereuse",
+   "f": [
+    "C'est de l'eau",
+    "C'est de la lumière sans danger"
+   ]
+  },
+  "q1pjsjcf": {
+   "r": "Elles tournent en sens contraires",
+   "f": [
+    "Elles tournent dans le même sens",
+    "Elles ne tournent jamais"
+   ]
+  },
+  "qfhn6au": {
+   "r": "Elle relie le pédalier et la roue arrière",
+   "f": [
+    "Elle relie les deux roues",
+    "Elle relie le guidon et la selle"
+   ]
+  },
+  "qyku5xr": {
+   "r": "Elle sert à soulever une charge en tirant sur une corde",
+   "f": [
+    "Elle sert à couper du bois",
+    "Elle sert à éclairer"
+   ]
+  },
+  "q1i5uqhj": {
+   "r": "Ils utilisent un levier",
+   "f": [
+    "Ils utilisent un engrenage",
+    "Ils utilisent une poulie"
+   ]
+  },
+  "q1ij1phv": {
+   "r": "Elle sert à faire tourner quelque chose à la main",
+   "f": [
+    "Elle sert à mesurer une longueur",
+    "Elle sert à souder"
+   ]
+  },
+  "q34ixge": {
+   "r": "On appuie loin du point d'appui",
+   "f": [
+    "On appuie tout près du point d'appui",
+    "On appuie sur la charge"
+   ]
+  },
+  "q1l8awmw": {
+   "r": "Elle tourne plus vite que la grande",
+   "f": [
+    "Elle tourne moins vite que la grande",
+    "Elle tourne à la même vitesse"
+   ]
+  },
+  "qp5kxam": {
+   "r": "L'adulte s'assoit plus près du milieu",
+   "f": [
+    "L'adulte s'assoit au bout",
+    "Ils s'assoient tous les deux au bout"
+   ]
+  },
+  "q1vkknlw": {
+   "r": "Ce sont le plateau et le pignon",
+   "f": [
+    "Ce sont la selle et le guidon",
+    "Ce sont les pédales et le frein"
+   ]
+  },
+  "q1145o5q": {
+   "r": "Elles servent à faire rouler les objets facilement",
+   "f": [
+    "Elles servent à couper",
+    "Elles servent à éclairer"
+   ]
+  },
+  "q1x3qdkr": {
+   "r": "Elle les soulève grâce à des câbles et des poulies",
+   "f": [
+    "Elle les soulève grâce à des ballons",
+    "Elle les soulève grâce à des ressorts de lit"
+   ]
+  },
+  "q1tdpdzn": {
+   "r": "Il est au milieu",
+   "f": [
+    "Il est au bout",
+    "Il est sous un siège"
+   ]
+  },
+  "qrs9qox": {
+   "r": "Elle sert à transporter des charges lourdes plus facilement",
+   "f": [
+    "Elle sert à transporter seulement de l'eau",
+    "Elle sert à transporter des personnes très vite"
+   ]
+  },
+  "q1uoxtb8": {
+   "r": "On utilise un casse-noix",
+   "f": [
+    "On utilise une règle",
+    "On utilise une cuillère"
+   ]
+  },
+  "qdmlbgi": {
+   "r": "On tourne une manivelle",
+   "f": [
+    "On tourne une pédale",
+    "On tourne un interrupteur"
+   ]
+  },
+  "qdgougn": {
+   "r": "C'est un levier",
+   "f": [
+    "C'est une roue",
+    "C'est une poulie"
+   ]
+  },
+  "q1prfc6y": {
+   "r": "On pousse loin des gonds, du côté de la poignée",
+   "f": [
+    "On pousse tout près des gonds",
+    "On pousse au milieu du sol"
+   ]
+  },
+  "q1626htc": {
+   "r": "Il tourne autour d'un axe",
+   "f": [
+    "Il avance en ligne droite",
+    "Il monte et descend"
+   ]
+  },
+  "q8xbkrg": {
+   "r": "L'eau conduit le courant, et on peut s'électrocuter",
+   "f": [
+    "Les mains sèches sont plus dangereuses",
+    "C'est seulement dangereux quand il fait jour"
+   ]
+  },
+  "q10wgca": {
+   "r": "Il ne faut pas le toucher et il faut prévenir un adulte",
+   "f": [
+    "Il faut le réparer avec du scotch",
+    "Il faut le toucher pour voir"
+   ]
+  },
+  "q108ytvi": {
+   "r": "Elle est dangereuse, elle peut tuer",
+   "f": [
+    "Elle est sans danger, comme une pile",
+    "Elle est sans danger si on va vite"
+   ]
+  },
+  "q15q5xx2": {
+   "r": "On tire sur la prise, pas sur le fil",
+   "f": [
+    "On tire sur le fil",
+    "On tire avec les dents"
+   ]
+  },
+  "q1y9c3yt": {
+   "r": "On les prend seulement avec un adulte",
+   "f": [
+    "On les prend comme des bonbons",
+    "On les partage avec les copains"
+   ]
+  },
+  "qtq2fxw": {
+   "r": "Cela veut dire que le produit peut prendre feu facilement",
+   "f": [
+    "Cela veut dire que le produit se boit chaud",
+    "Cela veut dire que le produit est sans danger"
+   ]
+  },
+  "qflhnw9": {
+   "r": "Cela veut dire que le produit est un poison très dangereux",
+   "f": [
+    "Cela veut dire que le produit est pour Halloween",
+    "Cela veut dire que le produit est périmé"
+   ]
+  },
+  "q3m1tnd": {
+   "r": "Cela veut dire que le produit brûle la peau et les yeux",
+   "f": [
+    "Cela veut dire que le produit lave bien les mains",
+    "Cela veut dire que le produit est un aliment"
+   ]
+  },
+  "q11pxqmf": {
+   "r": "On en met pour qu'il ne mette pas ses doigts ou un objet dans la prise",
+   "f": [
+    "On en met pour faire joli",
+    "On en met pour économiser l'électricité"
+   ]
+  },
+  "q1f1q2wh": {
+   "r": "On peut se brûler",
+   "f": [
+    "Elle est sale",
+    "Elle est fragile"
+   ]
+  },
+  "q1w5n0uh": {
+   "r": "Il prend des gants de cuisine",
+   "f": [
+    "Il prend ses doigts",
+    "Il prend un torchon mouillé"
+   ]
+  },
+  "q1w8pyeb": {
+   "r": "Non, ce ne sont pas des jouets",
+   "f": [
+    "Oui, ce sont des jouets",
+    "Ils servent à éclairer la chambre"
+   ]
+  },
+  "q1olth6f": {
+   "r": "Il faut sortir vite et faire appeler les pompiers",
+   "f": [
+    "Il faut se cacher sous le lit",
+    "Il faut aller chercher ses jouets"
+   ]
+  },
+  "q1r9qi72": {
+   "r": "On se déplace à quatre pattes, près du sol",
+   "f": [
+    "On se déplace debout sur une chaise",
+    "On se déplace en courant les yeux fermés"
+   ]
+  },
+  "q1m8jnu4": {
+   "r": "On les range en hauteur, hors de portée des enfants",
+   "f": [
+    "On les range par terre",
+    "On les range dans le frigo avec les jus"
+   ]
+  },
+  "q1i5tmuz": {
+   "r": "Il faut prévenir tout de suite un adulte",
+   "f": [
+    "Il faut attendre sans rien dire",
+    "Il faut boire du soda"
+   ]
+  },
+  "qhmmahz": {
+   "r": "Il sert à protéger la tête en cas de chute",
+   "f": [
+    "Il sert à avoir chaud",
+    "Il sert à écouter de la musique"
+   ]
+  },
+  "q1cgt7dc": {
+   "r": "On passe sur le passage piéton",
+   "f": [
+    "On passe n'importe où",
+    "On passe entre deux voitures garées"
+   ]
+  },
+  "qvdaa49": {
+   "r": "On regarde à gauche, à droite, puis encore à gauche",
+   "f": [
+    "On regarde seulement devant soi",
+    "On regarde son téléphone"
+   ]
+  },
+  "q1pp6tqz": {
+   "r": "Il doit être attaché, dans un siège adapté",
+   "f": [
+    "Il peut rester debout",
+    "Il peut s'asseoir sans ceinture"
+   ]
+  },
+  "qp5pyre": {
+   "r": "On dit son nom, l'adresse et ce qui se passe",
+   "f": [
+    "On dit seulement « au secours », puis on raccroche",
+    "On ne dit rien du tout"
+   ]
+  },
+  "q1f2z9rr": {
+   "r": "On ne le caresse pas sans demander à son maître",
+   "f": [
+    "On le caresse tout de suite",
+    "On lui tire la queue"
+   ]
+  },
+  "q1olpvaa": {
+   "r": "La Terre tourne sur elle-même",
+   "f": [
+    "Le Soleil s'éteint la nuit",
+    "Les nuages cachent le Soleil"
+   ]
+  },
+  "q8gz5gm": {
+   "r": "Elle le fait en 24 heures, un jour",
+   "f": [
+    "Elle le fait en une semaine",
+    "Elle le fait en un an"
+   ]
+  },
+  "q1o4dxkp": {
+   "r": "Il se lève à l'est",
+   "f": [
+    "Il se lève à l'ouest",
+    "Il se lève au nord"
+   ]
+  },
+  "qs1do12": {
+   "r": "Ce sont le printemps, l'été, l'automne, puis l'hiver",
+   "f": [
+    "Ce sont le printemps, l'automne, l'été, puis l'hiver",
+    "Ce sont le printemps, l'hiver, l'été, puis l'automne"
+   ]
+  },
+  "q6vahul": {
+   "r": "Ils sont plus courts que les nuits",
+   "f": [
+    "Ils sont plus longs que les nuits",
+    "Ils sont aussi longs que les nuits"
+   ]
+  },
+  "qbxio50": {
+   "r": "Elle est la plus courte vers le milieu de la journée",
+   "f": [
+    "Elle est la plus courte le matin",
+    "Elle est la plus courte le soir"
+   ]
+  },
+  "q16fvu8o": {
+   "r": "C'est une étoile",
+   "f": [
+    "C'est une planète",
+    "C'est un satellite"
+   ]
+  },
+  "qwpgcw0": {
+   "r": "C'est une planète",
+   "f": [
+    "C'est une étoile",
+    "C'est un satellite"
+   ]
+  },
+  "q89pu05": {
+   "r": "Elle tourne autour de la Terre",
+   "f": [
+    "Elle tourne autour de Mars",
+    "Elle ne bouge jamais"
+   ]
+  },
+  "q1upf5p3": {
+   "r": "Le Soleil l'éclaire",
+   "f": [
+    "Elle produit sa propre lumière",
+    "Elle est en feu"
+   ]
+  },
+  "q1q4hygp": {
+   "r": "Elle le fait en un an",
+   "f": [
+    "Elle le fait en un jour",
+    "Elle le fait en un mois"
+   ]
+  },
+  "q63w7ox": {
+   "r": "Elle le fait en un mois",
+   "f": [
+    "Elle le fait en un jour",
+    "Elle le fait en un an"
+   ]
+  },
+  "q1vdahfn": {
+   "r": "Il se couche à l'ouest",
+   "f": [
+    "Il se couche à l'est",
+    "Il se couche au nord"
+   ]
+  },
+  "q1vjb1ms": {
+   "r": "Il est au plus haut dans le ciel",
+   "f": [
+    "Il est caché sous la Terre",
+    "Il est tout près de l'horizon"
+   ]
+  },
+  "q1j7mu70": {
+   "r": "Ils sont plus longs que les nuits",
+   "f": [
+    "Ils sont plus courts que les nuits",
+    "Ils durent 6 heures seulement"
+   ]
+  },
+  "q1ambdpm": {
+   "r": "Elle a la forme d'une boule",
+   "f": [
+    "Elle a la forme d'une assiette plate",
+    "Elle a la forme d'un cube"
+   ]
+  },
+  "q1b7k9e4": {
+   "r": "C'est le Soleil",
+   "f": [
+    "C'est la Lune",
+    "C'est Mars"
+   ]
+  },
+  "qn5cdy": {
+   "r": "Ce sont les phases de la Lune",
+   "f": [
+    "Ce sont les saisons de la Lune",
+    "Ce sont les éclipses"
+   ]
+  },
+  "q1ktrhr2": {
+   "r": "Elle se trouve du côté opposé au Soleil",
+   "f": [
+    "Elle se trouve du côté du Soleil",
+    "Elle se trouve toujours devant toi"
+   ]
+  },
+  "qhwoowa": {
+   "r": "Elle tourne autour du Soleil",
+   "f": [
+    "Elle tourne autour de la Lune",
+    "Elle tourne autour de Mars"
+   ]
+  },
+  "q1j2buvf": {
+   "r": "Ils partent dans une fusée",
+   "f": [
+    "Ils partent dans un avion",
+    "Ils partent dans un bateau"
+   ]
+  },
+  "q1pxf6t2": {
+   "r": "On les voit la nuit",
+   "f": [
+    "On les voit seulement à midi",
+    "On ne les voit jamais"
+   ]
+  },
+  "q1qaphyd": {
+   "r": "Cela abîme les yeux",
+   "f": [
+    "Il est trop loin pour être vu",
+    "Cela fait éternuer"
+   ]
+  },
+  "q1i7fbhm": {
+   "r": "Ils sont d'origine vivante, c'est de la matière organique",
+   "f": [
+    "Ils sont d'origine minérale",
+    "Ils sont métalliques"
+   ]
+  },
+  "qopuyy": {
+   "r": "Il attire le fer et l'acier",
+   "f": [
+    "Il attire tous les métaux",
+    "Il attire le bois et le plastique"
+   ]
+  },
+  "qgjytw9": {
+   "r": "On choisit du bois ou du plastique dur",
+   "f": [
+    "On choisit du métal",
+    "On choisit du verre fin"
+   ]
+  },
+  "qk30uvc": {
+   "r": "On le place dans un circuit avec une pile et une ampoule",
+   "f": [
+    "On le place près d'un aimant",
+    "On le place dans l'eau"
+   ]
+  },
+  "qw6c8q9": {
+   "r": "C'est le fait d'être attiré par un aimant",
+   "f": [
+    "C'est le fait de laisser passer le courant",
+    "C'est le fait de flotter"
+   ]
+  },
+  "qujfznj": {
+   "r": "Il est conducteur, mais il n'est pas attiré par l'aimant",
+   "f": [
+    "Il est isolant",
+    "Il est attiré par l'aimant"
+   ]
+  },
+  "qsk274n": {
+   "r": "Elle conduit un peu le courant",
+   "f": [
+    "C'est un parfait isolant",
+    "Elle est magnétique"
+   ]
+  },
+  "q4bmp19": {
+   "r": "Elles se séparent : l'huile flotte au-dessus",
+   "f": [
+    "Elles forment un mélange homogène",
+    "L'huile coule au fond"
+   ]
+  },
+  "q14yjs3i": {
+   "r": "Il ne se dissout pas et tombe au fond",
+   "f": [
+    "Il se dissout",
+    "Il flotte toujours"
+   ]
+  },
+  "qt2fru": {
+   "r": "On peut filtrer avec un filtre à café",
+   "f": [
+    "On peut ajouter du sel",
+    "On peut secouer très fort"
+   ]
+  },
+  "q1q8lloo": {
+   "r": "C'est la décantation",
+   "f": [
+    "C'est la filtration",
+    "C'est la dissolution"
+   ]
+  },
+  "q13g7u": {
+   "r": "On fait évaporer l'eau",
+   "f": [
+    "On la filtre",
+    "On la met au congélateur"
+   ]
+  },
+  "qv82euv": {
+   "r": "Le sel ne se dissout plus et reste au fond",
+   "f": [
+    "On peut en mettre sans fin",
+    "L'eau devient solide"
+   ]
+  },
+  "q1u89dbr": {
+   "r": "On utilise la décantation et la filtration",
+   "f": [
+    "On utilise la dissolution",
+    "On utilise l'aimantation"
+   ]
+  },
+  "q7gctl9": {
+   "r": "Elle utilise l'énergie du vent",
+   "f": [
+    "Elle utilise l'énergie du charbon",
+    "Elle utilise l'énergie de l'uranium"
+   ]
+  },
+  "q1tai0hr": {
+   "r": "Il utilise l'énergie de l'eau",
+   "f": [
+    "Il utilise l'énergie du soleil",
+    "Il utilise l'énergie du gaz"
+   ]
+  },
+  "q1rccszn": {
+   "r": "Il l'est si on replante les arbres coupés",
+   "f": [
+    "Il l'est si on le brûle vite",
+    "Il ne l'est jamais"
+   ]
+  },
+  "qodva5f": {
+   "r": "Cela rejette du dioxyde de carbone, qui réchauffe le climat",
+   "f": [
+    "Cela rejette de l'oxygène pur",
+    "Cela ne rejette rien du tout"
+   ]
+  },
+  "ql6adus": {
+   "r": "Il utilise l'énergie des aliments",
+   "f": [
+    "Il utilise directement l'énergie du soleil",
+    "Il utilise l'électricité"
+   ]
+  },
+  "q5jiys3": {
+   "r": "Elle vient de l'uranium, non renouvelable",
+   "f": [
+    "Elle vient du vent",
+    "Elle vient du soleil"
+   ]
+  },
+  "q1yhy076": {
+   "r": "On peut éteindre la lumière en quittant une pièce",
+   "f": [
+    "On peut laisser la télé en veille toute la nuit",
+    "On peut ouvrir les fenêtres avec le chauffage allumé"
+   ]
+  },
+  "q2kxxl4": {
+   "r": "Ils ne sont pas toujours disponibles",
+   "f": [
+    "Ils polluent beaucoup",
+    "Ils vont s'épuiser bientôt"
+   ]
+  },
+  "q1rqsvqt": {
+   "r": "C'est une source qui se renouvelle assez vite pour ne pas s'épuiser",
+   "f": [
+    "C'est une source qui ne coûte rien",
+    "C'est une source qui ne sert qu'une fois"
+   ]
+  },
+  "qotg3gw": {
+   "r": "Il va de plus en plus vite",
+   "f": [
+    "Il va toujours à la même vitesse",
+    "Il ralentit"
+   ]
+  },
+  "qjf4nd4": {
+   "r": "On dit quelle est sa trajectoire et comment varie sa vitesse",
+   "f": [
+    "On dit de quelle couleur est l'objet",
+    "On dit combien l'objet pèse"
+   ]
+  },
+  "qeksrd1": {
+   "r": "On trouve la source, puis le convertisseur, puis la forme d'énergie utile",
+   "f": [
+    "On trouve le convertisseur, puis la source, puis l'énergie",
+    "On trouve l'énergie, puis la source, puis le convertisseur"
+   ]
+  },
+  "q1f6i3nz": {
+   "r": "L'éolienne est le convertisseur",
+   "f": [
+    "L'éolienne est la source",
+    "L'éolienne est l'énergie utile"
+   ]
+  },
+  "q198o4e8": {
+   "r": "C'est une énergie perdue",
+   "f": [
+    "C'est le but de l'ampoule",
+    "C'est impossible"
+   ]
+  },
+  "qe0depe": {
+   "r": "Il la transforme en mouvement, avec beaucoup de chaleur perdue",
+   "f": [
+    "Il la transforme en lumière",
+    "Il la transforme seulement en électricité"
+   ]
+  },
+  "q1p0xxg6": {
+   "r": "Il peut être transmis par des sons, des lumières ou la radio",
+   "f": [
+    "Il ne peut être transmis que par écrit",
+    "Il ne peut être transmis que par la voix"
+   ]
+  },
+  "q28q9b9": {
+   "r": "C'est la télécommande",
+   "f": [
+    "C'est la télévision",
+    "C'est le canapé"
+   ]
+  },
+  "qzyrn5x": {
+   "r": "Elle envoie un signal infrarouge, une lumière invisible",
+   "f": [
+    "Elle envoie un signal sonore",
+    "Elle envoie un signal qu'on voit à l'œil nu"
+   ]
+  },
+  "qj8bste": {
+   "r": "Elle reçoit des ondes radio transformées en son",
+   "f": [
+    "Elle reçoit le son directement de la station",
+    "Elle reçoit de la lumière"
+   ]
+  },
+  "q820xdm": {
+   "r": "Il se propage dans l'air, l'eau et les solides, mais pas dans le vide",
+   "f": [
+    "Il se propage seulement dans l'air",
+    "Il se propage aussi dans le vide de l'espace"
+   ]
+  },
+  "qfstbs0": {
+   "r": "On regarde ce qu'ils ont, leurs attributs",
+   "f": [
+    "On regarde où ils vivent",
+    "On regarde ce qu'ils mangent"
+   ]
+  },
+  "q1y9i82c": {
+   "r": "Ils ont tous un squelette intérieur : ce sont des vertébrés",
+   "f": [
+    "Ils ont tous des poils",
+    "Ils ont tous des plumes"
+   ]
+  },
+  "qa1ims9": {
+   "r": "Ce sont les mammifères",
+   "f": [
+    "Ce sont les oiseaux",
+    "Ce sont les reptiles"
+   ]
+  },
+  "qt3x4kg": {
+   "r": "Ce sont les oiseaux",
+   "f": [
+    "Ce sont les mammifères",
+    "Ce sont les insectes"
+   ]
+  },
+  "qi6flg": {
+   "r": "C'est un mammifère",
+   "f": [
+    "C'est un oiseau",
+    "C'est un insecte"
+   ]
+  },
+  "q1kni0a0": {
+   "r": "C'est un mammifère",
+   "f": [
+    "C'est un poisson",
+    "C'est un reptile"
+   ]
+  },
+  "q1lnsn7b": {
+   "r": "C'est un oiseau",
+   "f": [
+    "C'est un mammifère",
+    "C'est un poisson"
+   ]
+  },
+  "qlhbuo2": {
+   "r": "C'est un invertébré",
+   "f": [
+    "C'est un vertébré",
+    "C'est un mammifère"
+   ]
+  },
+  "q1czwwy4": {
+   "r": "Ils ont tous les deux des mamelles",
+   "f": [
+    "Ils ont tous les deux des nageoires",
+    "Ils ont tous les deux des plumes"
+   ]
+  },
+  "q8t2y60": {
+   "r": "Ils ont tous quatre membres",
+   "f": [
+    "Ils ont tous des écailles",
+    "Ils ont tous des poils"
+   ]
+  },
+  "q1rga3ea": {
+   "r": "C'est un reptile",
+   "f": [
+    "C'est un poisson",
+    "C'est un mammifère"
+   ]
+  },
+  "q1srovkn": {
+   "r": "Elle commence dans la bouche",
+   "f": [
+    "Elle commence dans l'estomac",
+    "Elle commence dans l'intestin"
+   ]
+  },
+  "qeq4zod": {
+   "r": "Ils descendent par l'œsophage",
+   "f": [
+    "Ils descendent par la trachée",
+    "Ils descendent par l'intestin grêle"
+   ]
+  },
+  "q15g8evb": {
+   "r": "Ils passent par la bouche, l'œsophage, l'estomac, l'intestin grêle, puis le gros intestin",
+   "f": [
+    "Ils passent par la bouche, l'estomac, l'œsophage, le gros intestin, puis l'intestin grêle",
+    "Ils passent par la bouche, l'intestin grêle, l'estomac, puis l'œsophage"
+   ]
+  },
+  "q164tiaw": {
+   "r": "Il brasse les aliments et les transforme avec des sucs",
+   "f": [
+    "Il fabrique les dents",
+    "Il envoie l'air aux poumons"
+   ]
+  },
+  "qdx02i5": {
+   "r": "Ils passent dans le sang au niveau de l'intestin grêle",
+   "f": [
+    "Ils passent dans le sang au niveau de l'œsophage",
+    "Ils passent dans le sang au niveau des dents"
+   ]
+  },
+  "q1rorl11": {
+   "r": "Il est rejeté sous forme d'excréments",
+   "f": [
+    "Il reste dans l'estomac pour toujours",
+    "Il repart dans la bouche"
+   ]
+  },
+  "q1s2hgxm": {
+   "r": "Elles servent à couper et broyer les aliments",
+   "f": [
+    "Elles servent à digérer les nutriments",
+    "Elles servent à respirer"
+   ]
+  },
+  "qbhyk9k": {
+   "r": "Ce sont les nutriments",
+   "f": [
+    "Ce sont les excréments",
+    "Ce sont les sucs"
+   ]
+  },
+  "q1qgkhbu": {
+   "r": "Ils servent à transformer les aliments en nutriments",
+   "f": [
+    "Ils servent à colorer les aliments",
+    "Ils servent à refroidir l'estomac"
+   ]
+  },
+  "q1lbbbg8": {
+   "r": "Bien mâcher facilite la digestion",
+   "f": [
+    "Bien mâcher fait avaler plus vite",
+    "Ça ne sert à rien"
+   ]
+  },
+  "qt7p5u1": {
+   "r": "Ils fabriquent des sucs qui aident la digestion",
+   "f": [
+    "Ils font partie du tube digestif",
+    "Ils servent à respirer"
+   ]
+  },
+  "q1k55i2o": {
+   "r": "Elles aident l'intestin à bien fonctionner",
+   "f": [
+    "Elles sont dangereuses",
+    "Elles ne servent à rien"
+   ]
+  },
+  "qyyfsi2": {
+   "r": "Elles se décomposent peu à peu",
+   "f": [
+    "Elles restent intactes pour toujours",
+    "Elles repartent sur l'arbre"
+   ]
+  },
+  "q4cquex": {
+   "r": "Ce sont les décomposeurs",
+   "f": [
+    "Ce sont les prédateurs",
+    "Ce sont les herbivores"
+   ]
+  },
+  "q1vkob2m": {
+   "r": "C'est la terre noire riche, faite de matière décomposée",
+   "f": [
+    "C'est du sable",
+    "C'est une roche"
+   ]
+  },
+  "qv4ksof": {
+   "r": "On y met les épluchures et les restes de végétaux",
+   "f": [
+    "On y met le plastique et le verre",
+    "On y met les piles usagées"
+   ]
+  },
+  "q1ieeff": {
+   "r": "Il sert à nourrir les plantes du jardin",
+   "f": [
+    "Il sert à fabriquer du plastique",
+    "Il sert à nourrir les chats"
+   ]
+  },
+  "q7pe8bf": {
+   "r": "Elle met des centaines d'années à se dégrader",
+   "f": [
+    "Elle se décompose en un mois",
+    "Elle devient du compost"
+   ]
+  },
+  "q1fuju3w": {
+   "r": "Ils décomposent la matière morte",
+   "f": [
+    "Ils fabriquent de la lumière",
+    "Ils mangent les cailloux"
+   ]
+  },
+  "q18o1nmv": {
+   "r": "Elle retourne au sol et nourrit de nouvelles plantes",
+   "f": [
+    "Elle disparaît complètement",
+    "Elle devient tout de suite du pétrole"
+   ]
+  },
+  "qcq2zvc": {
+   "r": "Elle serait couverte de feuilles et de cadavres",
+   "f": [
+    "Elle pousserait plus vite",
+    "Elle ne changerait pas"
+   ]
+  },
+  "q15ri64o": {
+   "r": "Elle se décompose le plus vite quand il fait doux et humide",
+   "f": [
+    "Elle se décompose le plus vite quand il gèle",
+    "Elle se décompose le plus vite dans un sac fermé"
+   ]
+  },
+  "q1bdtvku": {
+   "r": "Il entre dans les poumons",
+   "f": [
+    "Il entre dans l'estomac",
+    "Il entre dans le cœur"
+   ]
+  },
+  "q6rm2mi": {
+   "r": "Il prend le dioxygène",
+   "f": [
+    "Il prend le dioxyde de carbone",
+    "Il prend la vapeur d'eau"
+   ]
+  },
+  "q89kp9t": {
+   "r": "C'est un muscle qui pompe le sang",
+   "f": [
+    "C'est un os",
+    "C'est un poumon"
+   ]
+  },
+  "qf085cu": {
+   "r": "Il circule dans les vaisseaux sanguins",
+   "f": [
+    "Il circule dans l'œsophage",
+    "Il circule dans les nerfs"
+   ]
+  },
+  "q1o89ydf": {
+   "r": "Il transporte le dioxygène et les nutriments",
+   "f": [
+    "Il transporte seulement de l'eau",
+    "Il transporte l'air jusqu'à l'estomac"
+   ]
+  },
+  "q198db2y": {
+   "r": "Il rapporte le dioxyde de carbone",
+   "f": [
+    "Il rapporte le dioxygène",
+    "Il rapporte les nutriments"
+   ]
+  },
+  "q18i4clr": {
+   "r": "Ils se font dans de minuscules sacs, les alvéoles",
+   "f": [
+    "Ils se font dans la trachée",
+    "Ils se font dans le cœur"
+   ]
+  },
+  "q1jg2jg7": {
+   "r": "Ce sont les artères",
+   "f": [
+    "Ce sont les veines",
+    "Ce sont les bronches"
+   ]
+  },
+  "q1qw9qis": {
+   "r": "Il abîme surtout les poumons et le cœur",
+   "f": [
+    "Il abîme seulement les dents",
+    "Il abîme surtout les cheveux"
+   ]
+  },
+  "q1dxx842": {
+   "r": "C'est le pouls",
+   "f": [
+    "C'est la respiration",
+    "C'est la digestion"
+   ]
+  },
+  "qee7yuw": {
+   "r": "C'est la période où le corps de l'enfant devient capable de se reproduire",
+   "f": [
+    "C'est une maladie",
+    "C'est la naissance"
+   ]
+  },
+  "q78q9qp": {
+   "r": "Non, chacun change à son rythme, plus tôt ou plus tard",
+   "f": [
+    "Oui, tout le monde change au même âge",
+    "Seuls les garçons changent"
+   ]
+  },
+  "qtjputc": {
+   "r": "Des poils apparaissent et on grandit vite",
+   "f": [
+    "On rapetisse",
+    "Rien ne change"
+   ]
+  },
+  "q1wbpjok": {
+   "r": "Les seins se développent et les premières règles arrivent",
+   "f": [
+    "La voix devient plus grave",
+    "La barbe pousse"
+   ]
+  },
+  "q1vpbq0h": {
+   "r": "C'est l'ovule",
+   "f": [
+    "C'est le spermatozoïde",
+    "C'est le placenta"
+   ]
+  },
+  "qng49u4": {
+   "r": "C'est le spermatozoïde",
+   "f": [
+    "C'est l'ovule",
+    "C'est l'embryon"
+   ]
+  },
+  "q15et683": {
+   "r": "C'est la fécondation",
+   "f": [
+    "C'est la naissance",
+    "C'est la digestion"
+   ]
+  },
+  "qs2vs9q": {
+   "r": "Il se développe dans l'utérus de sa mère",
+   "f": [
+    "Il se développe dans l'estomac de sa mère",
+    "Il se développe dans un œuf pondu"
+   ]
+  },
+  "q1m9b8h0": {
+   "r": "Il les reçoit par le cordon ombilical et le placenta",
+   "f": [
+    "Il les reçoit par sa bouche",
+    "Il les reçoit par ses poumons"
+   ]
+  },
+  "q16mz0e6": {
+   "r": "La transpiration devient plus forte",
+   "f": [
+    "La peau devient sale toute seule",
+    "Ce n'est pas utile"
+   ]
+  },
+  "q1ibs11": {
+   "r": "C'est la diversité de tous les êtres vivants",
+   "f": [
+    "C'est le nombre d'êtres humains",
+    "C'est la couleur des fleurs"
+   ]
+  },
+  "q13003vo": {
+   "r": "C'est la trace d'un être vivant très ancien, conservée dans la roche",
+   "f": [
+    "C'est un caillou ordinaire",
+    "C'est un animal vivant"
+   ]
+  },
+  "q284usp": {
+   "r": "C'est l'évolution",
+   "f": [
+    "C'est la digestion",
+    "C'est la germination"
+   ]
+  },
+  "qpahy67": {
+   "r": "Ils descendent de dinosaures",
+   "f": [
+    "Ils descendent des poissons volants",
+    "Ils descendent des chauves-souris"
+   ]
+  },
+  "qdgubre": {
+   "r": "On détruit le milieu de vie de nombreuses espèces",
+   "f": [
+    "Cela n'a aucun effet sur les animaux",
+    "Cela augmente la biodiversité"
+   ]
+  },
+  "q1jkd6zx": {
+   "r": "Laisser une haie et un coin de jardin sauvage la protège",
+   "f": [
+    "Utiliser beaucoup d'insecticides la protège",
+    "Goudronner les jardins la protège"
+   ]
+  },
+  "quwovm3": {
+   "r": "Elles pollinisent beaucoup de plantes que nous mangeons",
+   "f": [
+    "Elles mangent les moustiques",
+    "Elles nettoient l'eau"
+   ]
+  },
+  "qgeabmw": {
+   "r": "Ils servent à protéger des milieux et leurs espèces",
+   "f": [
+    "Ils servent à élever des animaux pour les manger",
+    "Ils servent à construire des usines"
+   ]
+  },
+  "q1ute0xh": {
+   "r": "Elle peut tuer les poissons et les plantes aquatiques",
+   "f": [
+    "Elle nourrit les poissons",
+    "Elle n'a aucun effet"
+   ]
+  },
+  "q1vk0rqc": {
+   "r": "Elles descendent d'espèces plus anciennes",
+   "f": [
+    "Elles existent sans changer depuis toujours",
+    "Elles sont toutes apparues en même temps"
+   ]
+  },
+  "q10t04uu": {
+   "r": "Il répond à un besoin",
+   "f": [
+    "Il répond à une couleur",
+    "Il répond au hasard"
+   ]
+  },
+  "qxz3jbw": {
+   "r": "Elle est de conserver les aliments au froid",
+   "f": [
+    "Elle est d'être joli dans la cuisine",
+    "Elle est de faire de la lumière"
+   ]
+  },
+  "qwgt2kt": {
+   "r": "Cela concerne la fonction d'estime",
+   "f": [
+    "Cela concerne la fonction d'usage",
+    "Cela concerne la fonction technique"
+   ]
+  },
+  "qxbgwrq": {
+   "r": "Elles correspondent à la fonction d'estime",
+   "f": [
+    "Elles correspondent à la fonction d'usage",
+    "Elles correspondent à la fonction de sécurité"
+   ]
+  },
+  "q3putuh": {
+   "r": "C'est le rôle de cette pièce dans l'objet",
+   "f": [
+    "C'est le prix de l'objet",
+    "C'est sa couleur"
+   ]
+  },
+  "q1ttqzpk": {
+   "r": "On l'améliore avec de nouvelles techniques et de nouveaux matériaux",
+   "f": [
+    "Il se transforme tout seul",
+    "Il ne change jamais"
+   ]
+  },
+  "qb6jmle": {
+   "r": "On peut le démonter et observer le rôle de chaque pièce",
+   "f": [
+    "On peut le peindre",
+    "On peut le regarder de loin"
+   ]
+  },
+  "q1c9eux0": {
+   "r": "Elle est de transporter de l'eau pour boire",
+   "f": [
+    "Elle est d'avoir de jolies couleurs",
+    "Elle est de faire de la lumière"
+   ]
+  },
+  "qpbfan3": {
+   "r": "Il sert à ralentir et arrêter la roue",
+   "f": [
+    "Il sert à faire avancer le vélo",
+    "Il sert à éclairer la route"
+   ]
+  },
+  "q13m1d0s": {
+   "r": "Cela concerne la fonction d'estime",
+   "f": [
+    "Cela concerne la fonction d'usage",
+    "Cela concerne la fonction technique"
+   ]
+  },
+  "q1018xtu": {
+   "r": "C'est une suite d'instructions pour faire une tâche",
+   "f": [
+    "C'est un ordinateur",
+    "C'est un jeu vidéo"
+   ]
+  },
+  "qvg8z1c": {
+   "r": "C'est un logiciel pour programmer avec des blocs",
+   "f": [
+    "C'est un jeu de cartes",
+    "C'est un moteur de recherche"
+   ]
+  },
+  "q1ujj8dp": {
+   "r": "On utilise une boucle « répéter »",
+   "f": [
+    "On utilise un interrupteur",
+    "On utilise une souris"
+   ]
+  },
+  "q1azye7f": {
+   "r": "Il peut répéter 4 fois : avancer, tourner d'un quart de tour",
+   "f": [
+    "Il peut répéter 3 fois : avancer, tourner d'un quart de tour",
+    "Il peut avancer 4 fois sans tourner"
+   ]
+  },
+  "qmrgwzl": {
+   "r": "C'est une erreur dans un programme",
+   "f": [
+    "C'est un ordinateur neuf",
+    "C'est une instruction qui marche"
+   ]
+  },
+  "qk28lt8": {
+   "r": "L'axe de la Terre est penché",
+   "f": [
+    "La Terre s'éloigne beaucoup du Soleil en hiver",
+    "La Lune cache le Soleil"
+   ]
+  },
+  "qwhz99k": {
+   "r": "C'est l'hiver",
+   "f": [
+    "C'est aussi l'été",
+    "C'est le printemps"
+   ]
+  },
+  "q1wsff1n": {
+   "r": "Il rejette de la lave, des cendres et des gaz",
+   "f": [
+    "Il rejette de l'eau douce",
+    "Il rejette du sable de plage"
+   ]
+  },
+  "q21k4mk": {
+   "r": "C'est un séisme",
+   "f": [
+    "C'est une éruption",
+    "C'est une marée"
+   ]
+  },
+  "qy6jjua": {
+   "r": "C'est de la roche fondue",
+   "f": [
+    "C'est de l'eau très chaude",
+    "C'est du feu"
+   ]
+  },
+  "q1a74ilg": {
+   "r": "Il faut se protéger sous une table, loin des fenêtres",
+   "f": [
+    "Il faut courir dans l'escalier",
+    "Il faut sortir sous les balcons"
+   ]
+  },
+  "q1b30hu0": {
+   "r": "Il peut provoquer un tsunami",
+   "f": [
+    "Il peut provoquer une tornade",
+    "Il peut provoquer une éclipse"
+   ]
+  },
+  "q1f8fes4": {
+   "r": "Ils sont éteints ou endormis depuis des milliers d'années",
+   "f": [
+    "Ils crachent de la lave chaque année",
+    "Ils n'ont jamais existé"
+   ]
+  },
+  "qqgobbc": {
+   "r": "On choisit le verre, car il est transparent",
+   "f": [
+    "On choisit le bois",
+    "On choisit le métal"
+   ]
+  },
+  "qwsk4zx": {
+   "r": "Il conduit bien le courant",
+   "f": [
+    "Il est joli",
+    "Il est isolant"
+   ]
+  },
+  "q1wwwjtk": {
+   "r": "On les jette dans le conteneur à verre",
+   "f": [
+    "On les jette avec les épluchures",
+    "On les jette dans la nature"
+   ]
+  },
+  "q5kh71y": {
+   "r": "C'est transformer un déchet en nouvelle matière première",
+   "f": [
+    "C'est jeter un déchet dans la nature",
+    "C'est brûler tous les déchets"
+   ]
+  },
+  "q1vsv8sq": {
+   "r": "Elle se recycle et peut redevenir une canette",
+   "f": [
+    "Elle ne se recycle pas",
+    "Elle se décompose en un mois"
+   ]
+  },
+  "q60gdhk": {
+   "r": "C'est celui qu'on ne produit pas",
+   "f": [
+    "C'est celui qu'on brûle",
+    "C'est celui qu'on enterre"
+   ]
+  },
+  "qo0ggis": {
+   "r": "On les rapporte dans un point de collecte",
+   "f": [
+    "On les jette à la poubelle ordinaire",
+    "On les met au compost"
+   ]
+  },
+  "q1vjxexh": {
+   "r": "Il est solide, ne rouille pas et dure longtemps",
+   "f": [
+    "Il est jetable",
+    "Il fond au soleil"
+   ]
+  },
+  "qcaipa5": {
+   "r": "Elle utilise du pétrole, une ressource qui s'épuise",
+   "f": [
+    "Elle utilise seulement de l'eau",
+    "Elle utilise du sable"
+   ]
+  },
+  "qrwcxhw": {
+   "r": "Il permet de couper moins d'arbres",
+   "f": [
+    "Il permet d'utiliser plus de pétrole",
+    "Il permet de fabriquer du verre"
+   ]
+  },
+  "qf801fj": {
+   "r": "Le métal résiste à la chaleur et la conduit bien",
+   "f": [
+    "Le métal est transparent",
+    "Le métal est un isolant électrique"
+   ]
+  },
+  "q1b9ik25": {
+   "r": "On les jette dans la poubelle de tri, pour le recyclage",
+   "f": [
+    "On les jette dans le conteneur à verre",
+    "On les jette dans la nature"
+   ]
+  },
+  "q1xz5ekc": {
+   "r": "Ils forment un réseau",
+   "f": [
+    "Ils forment un algorithme",
+    "Ils forment un circuit électrique"
+   ]
+  },
+  "q8bm6md": {
+   "r": "C'est un immense réseau qui relie des réseaux du monde entier",
+   "f": [
+    "C'est un seul gros ordinateur",
+    "C'est un logiciel de dessin"
+   ]
+  },
+  "q11q78es": {
+   "r": "Elle sert à relier les appareils de la maison à Internet",
+   "f": [
+    "Elle sert à recharger les piles",
+    "Elle sert à imprimer"
+   ]
+  },
+  "qywp23i": {
+   "r": "Il permet de se connecter sans fil, par des ondes radio",
+   "f": [
+    "Il permet de se connecter seulement avec un câble",
+    "Il permet de se connecter avec de la lumière visible"
+   ]
+  },
+  "q14nhzua": {
+   "r": "Ce sont les ordinateurs d'une école reliés entre eux",
+   "f": [
+    "Ce sont tous les ordinateurs du monde",
+    "C'est une seule tablette"
+   ]
+  },
+  "q1qgvc2a": {
+   "r": "C'est un ordinateur qui fournit des services aux autres",
+   "f": [
+    "C'est un câble",
+    "C'est un clavier"
+   ]
+  },
+  "qkz1ny1": {
+   "r": "C'est un routeur",
+   "f": [
+    "C'est une imprimante",
+    "C'est une souris"
+   ]
+  },
+  "q9j9x1d": {
+   "r": "Elles peuvent être vues et copiées par n'importe qui",
+   "f": [
+    "Internet les efface tout de suite",
+    "Il n'y a aucun risque"
+   ]
+  },
+  "q167eost": {
+   "r": "Il sert à relier un ordinateur au réseau par un fil",
+   "f": [
+    "Il sert à recharger la souris",
+    "Il sert à imprimer des photos"
+   ]
+  },
+  "q1thk66d": {
+   "r": "Il passe par des serveurs de messagerie avant d'arriver",
+   "f": [
+    "Il passe directement d'un écran à l'autre",
+    "Il passe par la poste"
+   ]
+  },
+  "q1ey3eac": {
+   "r": "Ce sont des fichiers stockés sur des serveurs, loin de chez soi",
+   "f": [
+    "Ce sont des données cachées dans les nuages du ciel",
+    "Ce sont des fichiers sur une clé USB"
+   ]
+  },
+  "qjdbwlq": {
+   "r": "Il faut être connecté à un réseau relié à Internet",
+   "f": [
+    "Il suffit d'avoir un clavier",
+    "Il suffit d'avoir une imprimante"
+   ]
+  },
+  "q6av2na": {
+   "r": "Ce sont des ressources naturelles",
+   "f": [
+    "Ce sont des déchets",
+    "Ce sont des objets techniques"
+   ]
+  },
+  "qky6fv4": {
+   "r": "On peut prendre une douche plutôt qu'un bain",
+   "f": [
+    "On peut laisser couler le robinet en se brossant les dents",
+    "On peut arroser en plein soleil"
+   ]
+  },
+  "q1wurdcl": {
+   "r": "Il se réchauffe surtout à cause des gaz rejetés par les activités humaines",
+   "f": [
+    "Il se réchauffe à cause de la Lune",
+    "Il se réchauffe à cause des volcans éteints"
+   ]
+  },
+  "q1xdo99y": {
+   "r": "Les glaciers fondent",
+   "f": [
+    "Les hivers sont toujours plus froids partout",
+    "Les océans disparaissent"
+   ]
+  },
+  "q3p7ew5": {
+   "r": "C'est le vélo",
+   "f": [
+    "C'est l'avion",
+    "C'est la voiture, avec une seule personne"
+   ]
+  },
+  "qzls1kr": {
+   "r": "On évite de construire des maisons au bord des rivières qui débordent",
+   "f": [
+    "On évite de planter des arbres",
+    "On évite de nettoyer les fossés"
+   ]
+  },
+  "qsd9guy": {
+   "r": "Ce sont des gaz de l'atmosphère qui retiennent la chaleur de la Terre",
+   "f": [
+    "C'est une serre de jardin géante",
+    "C'est un trou dans le Soleil"
+   ]
+  },
+  "q1efpqbl": {
+   "r": "Elles servent à prévenir des orages, des tempêtes ou des canicules",
+   "f": [
+    "Elles servent à empêcher la pluie",
+    "Elles servent à changer le climat"
+   ]
+  },
+  "q1whd7v9": {
+   "r": "C'est le temps qu'il fait un jour donné, à un endroit",
+   "f": [
+    "C'est le temps qu'il fait en moyenne sur 30 ans",
+    "C'est le temps sur toute la planète, pour toujours"
+   ]
+  },
+  "qxv8qrt": {
+   "r": "Ils absorbent du dioxyde de carbone",
+   "f": [
+    "Ils rejettent du pétrole",
+    "Ils chauffent l'air"
+   ]
+  },
+  "q1mrrb7l": {
+   "r": "C'est une période de très fortes chaleurs, jour et nuit",
+   "f": [
+    "C'est une tempête de neige",
+    "C'est une petite pluie"
+   ]
+  },
+  "qh8k9tb": {
+   "r": "On utilise une balance",
+   "f": [
+    "On utilise une éprouvette",
+    "On utilise un thermomètre"
+   ]
+  },
+  "q1qjvukd": {
+   "r": "On utilise une éprouvette graduée",
+   "f": [
+    "On utilise une balance",
+    "On utilise un dynamomètre"
+   ]
+  },
+  "q162ke9f": {
+   "r": "C'est le kilogramme",
+   "f": [
+    "C'est le litre",
+    "C'est le mètre"
+   ]
+  },
+  "qg78bki": {
+   "r": "L'œil doit être à la hauteur du bas du ménisque",
+   "f": [
+    "L'œil doit être au-dessus de l'éprouvette",
+    "L'œil doit être en dessous de l'éprouvette"
+   ]
+  },
+  "q1xoyhaj": {
+   "r": "C'est une transformation chimique",
+   "f": [
+    "C'est un changement d'état",
+    "C'est un simple mélange"
+   ]
+  },
+  "q1bhsv97": {
+   "r": "C'est une transformation chimique",
+   "f": [
+    "C'est un changement d'état",
+    "C'est une dissolution"
+   ]
+  },
+  "qevdlyu": {
+   "r": "Il subit une transformation chimique",
+   "f": [
+    "Il subit un changement d'état",
+    "Il subit un mélange"
+   ]
+  },
+  "qcy8r0s": {
+   "r": "Cela montre qu'un gaz nouveau se forme : c'est une transformation chimique",
+   "f": [
+    "Cela montre que le vinaigre bout",
+    "Cela montre qu'il ne se passe rien"
+   ]
+  },
+  "qhg3glk": {
+   "r": "C'est un glaçon qui fond",
+   "f": [
+    "C'est un gaz qui se dégage",
+    "C'est un changement de couleur inattendu"
+   ]
+  },
+  "qzrqio9": {
+   "r": "On fait évaporer l'eau et on vérifie qu'on retrouve le sel",
+   "f": [
+    "On le goûte",
+    "On le secoue"
+   ]
+  },
+  "q16erglk": {
+   "r": "Elle consomme de la cire et le dioxygène de l'air",
+   "f": [
+    "Elle consomme seulement de la cire",
+    "Elle consomme de l'eau"
+   ]
+  },
+  "qn14zyv": {
+   "r": "C'est v = d ÷ t",
+   "f": [
+    "C'est v = d × t",
+    "C'est v = t ÷ d"
+   ]
+  },
+  "q1e0ctlk": {
+   "r": "Elle indique le nombre de kilomètres parcourus en une heure",
+   "f": [
+    "Elle indique le nombre d'heures pour un kilomètre",
+    "Elle indique la distance totale"
+   ]
+  },
+  "q1mryk1t": {
+   "r": "Elle tient compte de tout le trajet, arrêts compris",
+   "f": [
+    "Elle tient compte seulement de la vitesse la plus grande",
+    "Elle tient compte seulement des moments sans arrêt"
+   ]
+  },
+  "qy4z37m": {
+   "r": "Toutes les lampes s'éteignent",
+   "f": [
+    "Les autres brillent encore",
+    "Les autres brillent plus fort"
+   ]
+  },
+  "q1hblkl4": {
+   "r": "C'est de l'énergie perdue, de l'énergie thermique",
+   "f": [
+    "C'est de l'énergie créée",
+    "C'est impossible"
+   ]
+  },
+  "q18fy2if": {
+   "r": "Elles brillent moins fort qu'une seule lampe",
+   "f": [
+    "Elles brillent plus fort qu'une seule lampe",
+    "Elles brillent exactement pareil"
+   ]
+  },
+  "q1xa8xq9": {
+   "r": "Elle est faite de minuscules particules, les molécules",
+   "f": [
+    "Elle est faite d'un seul bloc continu",
+    "Elle est faite de lumière"
+   ]
+  },
+  "q18ijbht": {
+   "r": "Elles sont serrées et ordonnées, elles vibrent sur place",
+   "f": [
+    "Elles sont éloignées et en désordre",
+    "Elles sont immobiles et très espacées"
+   ]
+  },
+  "qhu71hm": {
+   "r": "Elles sont serrées mais en désordre, elles glissent les unes sur les autres",
+   "f": [
+    "Elles sont éloignées les unes des autres",
+    "Elles sont rangées comme dans un solide"
+   ]
+  },
+  "q5uyn57": {
+   "r": "Elles sont très éloignées et en mouvement rapide",
+   "f": [
+    "Elles sont serrées et ordonnées",
+    "Elles sont collées les unes aux autres"
+   ]
+  },
+  "q1strmb1": {
+   "r": "Ses particules sont très éloignées",
+   "f": [
+    "Ses particules rapetissent",
+    "Il disparaît"
+   ]
+  },
+  "q1d0dtfq": {
+   "r": "Elle est formée de deux atomes d'hydrogène et d'un atome d'oxygène",
+   "f": [
+    "Elle est formée d'un seul atome",
+    "Elle est formée de trois atomes d'oxygène"
+   ]
+  },
+  "qd67oiy": {
+   "r": "Il circule de la borne + vers la borne −",
+   "f": [
+    "Il circule de la borne − vers la borne +",
+    "Il circule dans les deux sens à la fois"
+   ]
+  },
+  "q1t1wvfg": {
+   "r": "Elle ne laisse passer le courant que dans un sens",
+   "f": [
+    "Elle laisse passer le courant dans les deux sens",
+    "Elle produit de l'électricité"
+   ]
+  },
+  "qnzx4rj": {
+   "r": "Il sert à faire circuler le courant dans le circuit",
+   "f": [
+    "Il sert à bloquer le courant",
+    "Il sert à mesurer le courant"
+   ]
+  },
+  "q1wmpzsg": {
+   "r": "C'est un cercle avec une croix",
+   "f": [
+    "C'est un carré vide",
+    "Ce sont deux traits parallèles"
+   ]
+  },
+  "q1g82efr": {
+   "r": "Le courant passe par un fil sans traverser l'appareil",
+   "f": [
+    "Le circuit est ouvert",
+    "On éteint l'interrupteur"
+   ]
+  },
+  "qajwixj": {
+   "r": "C'est le Soleil",
+   "f": [
+    "C'est la Lune",
+    "C'est un miroir"
+   ]
+  },
+  "qs94kbq": {
+   "r": "C'est un objet diffusant : elle renvoie la lumière du Soleil",
+   "f": [
+    "C'est une source primaire de lumière",
+    "C'est une étoile"
+   ]
+  },
+  "q16fh4bp": {
+   "r": "Elle se propage en ligne droite",
+   "f": [
+    "Elle se propage en zigzag",
+    "Elle se propage en cercle"
+   ]
+  },
+  "qloyz2g": {
+   "r": "Elle se forme quand un objet opaque arrête la lumière",
+   "f": [
+    "Elle se forme quand un objet transparent laisse passer la lumière",
+    "Elle se forme quand il fait nuit"
+   ]
+  },
+  "q1i6u6y3": {
+   "r": "Il faut que de la lumière venant de l'objet entre dans notre œil",
+   "f": [
+    "Il faut que notre œil envoie de la lumière vers l'objet",
+    "Il faut que l'objet soit chaud"
+   ]
+  },
+  "qh55obk": {
+   "r": "Elle se produit quand la Lune passe entre le Soleil et la Terre",
+   "f": [
+    "Elle se produit quand la Terre passe entre le Soleil et la Lune",
+    "Elle se produit quand le Soleil s'éteint"
+   ]
+  },
+  "q4npcoy": {
+   "r": "Elle se produit quand la Terre passe entre le Soleil et la Lune",
+   "f": [
+    "Elle se produit quand la Lune passe entre le Soleil et la Terre",
+    "Elle se produit quand un nuage cache la Lune"
+   ]
+  },
+  "qk2gjd7": {
+   "r": "On voit une partie plus ou moins grande de sa face éclairée",
+   "f": [
+    "L'ombre de la Terre la cache chaque soir",
+    "La Lune change de forme"
+   ]
+  },
+  "q1yjtumt": {
+   "r": "On utilise un microscope",
+   "f": [
+    "On utilise des jumelles",
+    "On utilise une loupe de cuisine"
+   ]
+  },
+  "qqxcpko": {
+   "r": "C'est le noyau",
+   "f": [
+    "C'est la membrane",
+    "C'est le cytoplasme"
+   ]
+  },
+  "qiwolni": {
+   "r": "C'est la membrane",
+   "f": [
+    "C'est le noyau",
+    "C'est la paroi"
+   ]
+  },
+  "q1x662ui": {
+   "r": "C'est le cytoplasme",
+   "f": [
+    "C'est la membrane",
+    "C'est le chloroplaste"
+   ]
+  },
+  "qt4lpgi": {
+   "r": "Elle a une paroi et des chloroplastes",
+   "f": [
+    "Elle a un noyau",
+    "Elle a une membrane"
+   ]
+  },
+  "qdpja8o": {
+   "r": "On se base sur les attributs qu'ils partagent",
+   "f": [
+    "On se base sur leur milieu de vie",
+    "On se base sur leur taille"
+   ]
+  },
+  "q4hbp2": {
+   "r": "Ils ont une colonne vertébrale",
+   "f": [
+    "Ils ont des plumes",
+    "Ils ont des poils"
+   ]
+  },
+  "qbn8psu": {
+   "r": "Il se trouve dans le groupe des vertébrés",
+   "f": [
+    "Il se trouve dans le groupe des oiseaux",
+    "Il se trouve dans le groupe des insectes"
+   ]
+  },
+  "qecmc3m": {
+   "r": "Il a des mamelles et des poumons : c'est un mammifère",
+   "f": [
+    "Il a des branchies : c'est un poisson",
+    "Il a des plumes"
+   ]
+  },
+  "q1megv83": {
+   "r": "Plus elles partagent d'attributs, plus elles sont proches parentes",
+   "f": [
+    "Moins elles sont parentes",
+    "Plus elles sont grandes"
+   ]
+  },
+  "q6t1869": {
+   "r": "Il montre les liens de parenté entre espèces",
+   "f": [
+    "Il montre les arbres d'une forêt",
+    "Il montre la taille des animaux"
+   ]
+  },
+  "q4gvyc3": {
+   "r": "C'est le chimpanzé",
+   "f": [
+    "C'est le chien",
+    "C'est le dauphin"
+   ]
+  },
+  "q1vj7hdh": {
+   "r": "Il est plus proche des oiseaux que des lézards",
+   "f": [
+    "Il est plus proche des poissons que des oiseaux",
+    "Il est plus proche des mammifères"
+   ]
+  },
+  "q1eloas4": {
+   "r": "Elle partage les poils et les mamelles",
+   "f": [
+    "Elle partage les ailes",
+    "Elle partage les plumes"
+   ]
+  },
+  "qy3br4k": {
+   "r": "Ils appartiennent au groupe des mollusques",
+   "f": [
+    "Ils appartiennent au groupe des vertébrés",
+    "Ils appartiennent au groupe des insectes"
+   ]
+  },
+  "q1g12kh9": {
+   "r": "On utilise des bactéries",
+   "f": [
+    "On utilise de la levure de boulanger",
+    "On utilise du sel"
+   ]
+  },
+  "qstn3ds": {
+   "r": "Elle gonfle grâce à la levure, un champignon microscopique",
+   "f": [
+    "Elle gonfle grâce aux bactéries du yaourt",
+    "Elle gonfle seulement grâce à l'eau chaude"
+   ]
+  },
+  "q10ya5gw": {
+   "r": "C'est la fermentation",
+   "f": [
+    "C'est la germination",
+    "C'est la cuisson"
+   ]
+  },
+  "q1jorzgt": {
+   "r": "Ce sont des êtres vivants invisibles à l'œil nu",
+   "f": [
+    "Ce sont des poussières",
+    "Ce sont des minéraux"
+   ]
+  },
+  "q3tbfn": {
+   "r": "Le froid ralentit la multiplication des microbes",
+   "f": [
+    "Le froid tue tous les microbes",
+    "Le froid les fait se multiplier plus vite"
+   ]
+  },
+  "q1o47hzq": {
+   "r": "Elle consiste à chauffer un aliment pour tuer la plupart des microbes",
+   "f": [
+    "Elle consiste à le congeler",
+    "Elle consiste à ajouter des microbes"
+   ]
   }
  },
  "ajouts": []
