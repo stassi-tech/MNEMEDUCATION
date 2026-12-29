@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v141';
+const APP_VERSION = 'v142';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -14645,10 +14645,72 @@ function retrecit(span) {
 /* 25 déc. 2026 (Stéphane : « comment un joueur peut s'améliorer : quand on lit la deuxième explication, on doit pouvoir revenir
    en arrière, voir ce qui a été rajouté ; et ce qui est rajouté, dans une autre couleur, l'orange ») : la suite s'écrit en orange,
    et un bouton « ↩ Revenir à la correction courte » permet de comparer les deux niveaux, autant de fois qu'on veut. */
+/* LA CORRECTION QUI SE DÉPLIE (29 déc. 2026) : trois temps.
+   1. l'élément de réponse (la phrase-réponse, en tête de l'explication) ;
+   2. la première explication (la suite de l'explication courte) ;
+   3. la deuxième explication (l'approfondissement, sans répéter ce qui a déjà été dit).
+   Rien n'est obligatoire : une flèche propose d'aller plus loin ; la voix lit d'abord l'élément de réponse, puis chaque
+   partie au moment où le joueur la déplie. */
+(function () {
+  const st = document.createElement('style');
+  st.textContent = '.hg-dep{display:block}.hg-dep-1{display:block}.hg-dep-p{display:block;overflow:hidden;max-height:0;opacity:0;transition:max-height .7s ease,opacity .5s ease,margin .5s ease;margin-top:0}'
+    + '.hg-dep-p.ouvert{max-height:60em;opacity:1;margin-top:.45em}'
+    + '.hg-dep-b{display:flex;width:fit-content;align-items:center;gap:.4em;margin:.55em 0 0;font:600 .58em system-ui,sans-serif;color:#f6e7a8;background:rgba(255,255,255,.06);border:1px dashed rgba(246,231,168,.7);border-radius:16px;padding:4px 14px;cursor:pointer}'
+    + '.hg-dep-b:hover{background:rgba(246,231,168,.15)}.hg-dep-b .fl{display:inline-block;transition:transform .3s}.hg-dep-b small{font-weight:400;opacity:.8}'
+    + '.hg-dep-b.fait,.hg-dep-b[hidden]{display:none}';
+  document.head.appendChild(st);
+})();
+function partiesCorrection(q) {
+  if (q.__parties) return q.__parties;
+  const base = String(q.court0 || q.explication || '').replace(/<span class="hg-suite">([\s\S]*?)<\/span>/g, '$1');
+  const m = base.match(/^\s*(<span class="mnemo-phrase">[\s\S]*?<\/span>)\s*([\s\S]*)$/);
+  let p1, p2;
+  if (m) { p1 = m[1]; p2 = m[2].trim(); }
+  else {
+    const t = base.match(/^([\s\S]*?[.!?»])(\s+)([A-ZÀ-Ý«<][\s\S]*)$/);
+    if (!t) return null;
+    p1 = t[1]; p2 = t[3].trim();
+  }
+  const plat = (x) => String(x).replace(/<[^>]+>/g, ' ').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const deja = plat(`${p1} ${p2}`);
+  const suite = typeof suiteDe === 'function' ? suiteDe(q) : '';
+  const p3 = String(suite || '').split(/(?<=[.!?])\s+(?=[A-ZÀ-Ý«])/).filter((ph) => { const k = plat(ph); return k && !deja.includes(k.slice(0, 50)); }).join(' ').trim();
+  if (!p2 && !p3) return null;
+  q.__parties = { p1, p2, p3 };
+  return q.__parties;
+}
+function deplieCorrection(q, span) {
+  const P = partiesCorrection(q); if (!P) return false;
+  if (!q.court0) q.court0 = q.explication;
+  const fmt = (t) => (typeof nbspFr === 'function' ? nbspFr(t) : t);
+  const etapes = [P.p2, P.p3].filter(Boolean);
+  const libelles = [['Va plus loin', 'si tu veux'], ['Encore plus loin', 'pour les curieux']];
+  q.explication = P.p1;
+  span.classList.add('hg-dep');
+  span.innerHTML = `<span class="hg-dep-1">${fmt(P.p1)}</span>`
+    + etapes.map((t, k) => `<button type="button" class="hg-dep-b" data-k="${k}"${k ? ' hidden' : ''}><span class="fl">▾</span> ${libelles[k][0]} <small>${libelles[k][1]}</small></button><span class="hg-dep-p" data-k="${k}">${fmt(t)}</span>`).join('');
+  span.querySelectorAll('.hg-dep-b').forEach((b) => b.addEventListener('click', (ev) => {
+    ev.stopPropagation();
+    const k = Number(b.dataset.k), part = span.querySelector(`.hg-dep-p[data-k="${k}"]`);
+    b.classList.add('fait'); part.classList.add('ouvert');
+    const suivant = span.querySelector(`.hg-dep-b[data-k="${k + 1}"]`); if (suivant) suivant.hidden = false;
+    q.explication = [P.p1, ...etapes.slice(0, k + 1)].join(' ');
+    if (k === 1 || etapes.length === 1 && P.p3) retrecit(span);
+    const dit = String(etapes[k]).replace(/<[^>]+>/g, ' ');
+    try { if (typeof speak === 'function') speak(typeof voixMaths === 'function' ? voixMaths(dit) : dit, 'femme', 'phrase', true); } catch (x) {}
+    setTimeout(() => { try { part.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (x) {} }, 350);
+  }));
+  return true;
+}
 function boutonApprofondir(q, span) {
   /* 29 déc. 2026 (Stéphane : « garder toutes les prolongations de réponse, la réponse est meilleure une fois prolongée ; tu les
      mets sans extension ») : plus de bouton 🔎 ni d'orange ; la suite s'ajoute directement à la correction, et la voix la lit. */
-  if (!q || !span || q.court0) return;
+  /* 29 déc. 2026, deuxième demande de Stéphane (« au départ n'apparaît que l'élément de réponse ; puis une petite flèche :
+     si tu veux aller plus loin, déplie l'autre partie du texte, comme une paperolle ; et encore plus loin, la troisième.
+     Un gros pavé peut affoler certains joueurs ») : la correction se déplie en trois temps, au choix du joueur. */
+  if (!q || !span) return;
+  if (deplieCorrection(q, span)) return;
+  if (q.court0) return;
   { const s0 = suiteDe(q); if (!s0) return; q.court0 = q.explication; q.explication = String(q.explication).replace(/<span class="hg-suite">([\s\S]*?)<\/span>/g, '$1'); if (!q.explication.includes(String(s0).slice(0, 40))) q.explication = `${q.explication} ${s0}`; span.innerHTML = typeof nbspFr === 'function' ? nbspFr(q.explication) : q.explication; retrecit(span); return; }
   if (q && q.approfondie && span && !q.court0) { retrecit(span); return; }
   if (!q || !span) return;
