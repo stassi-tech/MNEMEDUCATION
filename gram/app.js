@@ -52,7 +52,7 @@ function versLeTableau() {
    v122 : la voix traduit en phrases les « + » et les « = » des formules (voir formulesEnMots).
    v121 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation,
    fiche du joueur, scores) ; le choix droitier / gaucher est aussi dans Mes paramètres techniques.*/
-const APP_VERSION = 'v165';
+const APP_VERSION = 'v166';
 
 const $ = (id) => document.getElementById(id);
 
@@ -9496,6 +9496,7 @@ try { dessinePortail(); } catch (e) {}
   .th-corps .home-mode-button{padding:14px}
   .th-super{grid-column:1/-1}.th-super .home-mode-button{padding:18px;font-size:1.05rem}
   .th-super-tete{margin:0 0 8px;text-align:center}.th-super-choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.th-super-choix .home-mode-button{padding:14px;font-size:1rem}
+  .th-revoir-carte{max-width:760px;max-height:86vh;overflow:auto}.th-revoir-btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}.th-revoir-liste{padding-left:22px}.th-revoir-liste li{margin:0 0 10px}.th-revoir-liste .rv-q,.th-revoir-liste .rv-r,.th-revoir-liste .rv-t{display:block}.th-revoir-liste .rv-r{color:#1e7a3c;font-weight:600}.th-revoir-liste .rv-t{font-size:.8em;opacity:.65}.rv-ok{margin-top:3px;font-size:.8rem;padding:2px 8px;border-radius:6px;border:1px solid #1e7a3c;background:#fff;color:#1e7a3c;cursor:pointer}.th-revoir .home-mode-button{background:#5b6b7a}
   .dq-c::first-letter{text-transform:uppercase}
   .dq-cult{display:block;font:700 .72rem system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#b0477a;margin-bottom:4px}
   @media (max-width:900px){.th-corps{grid-template-columns:1fr}}
@@ -9555,6 +9556,62 @@ try { dessinePortail(); } catch (e) {}
     $('dq-corps').querySelector('[data-a="fermer"]').addEventListener('click', () => $('diapo-quiz').classList.add('hidden'));
     try { if (typeof saveScore === 'function') saveScore({ jeu: sav.nom, niveau: 0, score: s, total: n, erreurs: [], parNature: {}, date: new Date().toISOString() }); } catch (e) {}
   };
+  /* 29 déc. 2026 (demande de Stéphane) : MES QUESTIONS À REVOIR. Les erreurs des exercices (le mot, la phrase, la bonne
+     réponse) et les questions ratées des quiz (films, super quiz) sont gardées sur cet appareil, partie par partie. Une
+     question de quiz réussie du premier coup sort de la liste ; une erreur d'exercice se retire avec « ✓ Revu ». */
+  const CLE_RV = 'mnemo-revoir-gram';
+  const litRV = () => { try { return JSON.parse(localStorage.getItem(CLE_RV) || '{}') || {}; } catch (e) { return {}; } };
+  const ecritRV = (R) => { const K = Object.keys(R); if (K.length > 300) K.sort((a, b) => R[a].d - R[b].d).slice(0, K.length - 300).forEach((k) => delete R[k]); try { localStorage.setItem(CLE_RV, JSON.stringify(R)); } catch (e) {} };
+  const rvDe = (cls, partie) => Object.entries(litRV()).filter(([, x]) => x.cls === cls && x.partie === partie).sort((a, b) => b[1].d - a[1].d);
+  const plRV = (t) => String(t || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  const partieDuFilm = (sav) => { if (!sav) return null; if (sav.estSuper) return sav.estSuper.partie; if (sav.revoirGram) return sav.revoirGram.partie; return Object.keys(PARCOURS).find((p) => (PARCOURS[p] || []).some((e) => e.savant === sav.id)) || null; };
+  const sv0 = saveScore;
+  saveScore = function (r) {
+    try {
+      const g = typeof exerciceChoisi !== 'undefined' ? exerciceChoisi : null;
+      if (r && (r.erreurs || []).length && g && g.partie && !/^Diaporama/.test(r.jeu || '')) {
+        const R = litRV();
+        r.erreurs.forEach((e) => { const k = `ex|${plRV(e.mot)}|${plRV(e.phrase)}|${plRV(e.bonne)}`.slice(0, 300); R[k] = { t: 'ex', cls: classeAccueil, partie: g.partie, titre: g.titre || '', mot: plRV(e.mot), phrase: plRV(e.phrase), bonne: plRV(e.bonne), choisie: plRV(e.choisie), d: Date.now() }; });
+        ecritRV(R);
+      }
+    } catch (e) { console.warn(e); }
+    return sv0.apply(this, arguments);
+  };
+  const rep0 = diapoQuizRepond;
+  diapoQuizRepond = function (b) {
+    const q = diapoQ && diapoQ.L ? diapoQ.L[diapoQ.i] : null, avant = diapoQ ? diapoQ.essais : 0;
+    const r = rep0.apply(this, arguments);
+    try {
+      if (q && document.querySelector('#dq-corps .dq-suite')) {
+        const partie = partieDuFilm(diapoQ.sav); if (!partie) return r;
+        const R = litRV(), k = `q|${plRV(q.q).replace(/^Question de culture\s*/, '')}`.slice(0, 300);
+        const bon = b.dataset.v === String(q.r);
+        if (bon && avant === 0) { if (R[k]) { delete R[k]; ecritRV(R); } }
+        else { R[k] = { t: 'q', cls: classeAccueil, partie, titre: (diapoQ.sav && diapoQ.sav.nom) || '', q: { q: q.q, r: q.r, f: q.f, e: q.e, v: q.v }, question: plRV(q.q).replace(/^Question de culture\s*/, ''), bonne: plRV(q.r), d: Date.now() }; ecritRV(R); }
+      }
+    } catch (e) { console.warn(e); }
+    return r;
+  };
+  function ouvreRevoirGram(cls, partie) {
+    let M = document.getElementById('th-revoir-modal');
+    if (!M) {
+      M = document.createElement('div'); M.id = 'th-revoir-modal'; M.className = 'modal-backdrop';
+      M.innerHTML = '<div class="modal-card th-revoir-carte"><div class="diapo-head"><h2>📋 Mes questions à revoir</h2><button type="button" class="diapo-x" aria-label="Fermer" title="Fermer">✕</button></div><div class="th-revoir-corps"></div></div>';
+      document.body.appendChild(M);
+      M.addEventListener('click', (e) => { if (e.target === M || e.target.closest('.diapo-x')) M.classList.add('hidden'); });
+    }
+    const dessineListe = () => {
+      const L = rvDe(cls, partie), Q = L.filter(([, x]) => x.t === 'q'), X = L.filter(([, x]) => x.t === 'ex'), corps = M.querySelector('.th-revoir-corps');
+      if (!L.length) { corps.innerHTML = '<p>Rien à revoir dans cette partie : bravo ! Les erreurs que tu fais dans les exercices et les quiz s\'ajouteront ici.</p>'; return; }
+      corps.innerHTML = `<p>Dans la partie « ${esc(PARTIES_NOM[partie] || partie)} » : relis la bonne réponse, puis rejoue les questions de quiz. Une question réussie du premier coup sort de la liste ; pour une erreur d'exercice, touche « ✓ Revu » quand tu l'as comprise.</p>
+        ${Q.length ? `<h3>Questions de quiz (${Q.length})</h3><div class="th-revoir-btns"><button type="button" class="primary-button" data-rv-jouer>${Q.length > 1 ? `Rejouer les ${Q.length} questions` : 'Rejouer cette question'}</button></div><ol class="th-revoir-liste">${Q.map(([, x]) => `<li><span class="rv-q">${esc(x.question)}</span><span class="rv-r">✔ ${esc(x.bonne)}</span>${x.titre ? `<span class="rv-t">${esc(x.titre)}</span>` : ''}</li>`).join('')}</ol>` : ''}
+        ${X.length ? `<h3>Erreurs dans les exercices (${X.length})</h3><ol class="th-revoir-liste">${X.map(([k, x]) => `<li><span class="rv-q"><strong>${esc(x.mot)}</strong>${x.phrase ? ` — ${esc(x.phrase)}` : ''}</span><span class="rv-r">✔ ${esc(x.bonne)}</span>${x.choisie ? `<span class="rv-t">Tu avais répondu : ${esc(x.choisie)}${x.titre ? ` · ${esc(x.titre)}` : ''}</span>` : ''}<button type="button" class="rv-ok" data-rv-ok="${esc(k)}">✓ Revu</button></li>`).join('')}</ol>` : ''}`;
+      corps.querySelectorAll('[data-rv-ok]').forEach((b) => b.addEventListener('click', () => { const R = litRV(); delete R[b.dataset.rvOk]; ecritRV(R); dessineListe(); try { dessinePortail(); } catch (e) {} }));
+      const j = corps.querySelector('[data-rv-jouer]');
+      if (j) j.addEventListener('click', () => { M.classList.add('hidden'); diapoQuiz({ nom: `Questions à revoir : ${(PARTIES_NOM[partie] || '').toLowerCase()}`, revoirGram: { cls, partie }, questions: mel(Q.map(([, x]) => ({ ...x.q }))) }); });
+    };
+    dessineListe(); M.classList.remove('hidden');
+  }
   function dessine() {
     const cls = classeAccueil, C = CLASSES.find((c) => c.id === cls);
     Object.keys(PARCOURS).forEach((partie) => {
@@ -9579,6 +9636,7 @@ try { dessinePortail(); } catch (e) {}
       /* 29 déc. 2026 (demande de Stéphane) : 20 questions, 40, ou le maximum */
       let nMax = 0; try { nMax = questionsSuper(cls, partie, 'max').length; } catch (e) {}
       html += `<p class="home-etape" style="grid-column:1/-1"><strong>Pour finir</strong> : toute la partie, mélangée.</p><div class="th-super"><p class="th-super-tete"><strong>⭐ Super quiz</strong> — le cours de tous les thèmes${choisies.length ? `, et la culture que tu as cochée (${choisies.map((s) => SORTES[s]).join(', ')})` : ''}. Combien de questions ?</p><div class="th-super-choix">${[20, 40].filter((x) => !nMax || x < nMax).map((x) => bouton(' bilan quiz', `data-th-super="${partie}|${x}"`, `${x} questions`, 'au hasard')).join('')}${nMax ? bouton(' bilan quiz', `data-th-super="${partie}|max"`, 'Le maximum', `toutes les questions possibles (${nMax})`) : ''}</div></div>`;
+      { const nr = rvDe(cls, partie).length; html += `<div class="th-super th-revoir"><button type="button" class="home-mode-button bilan" data-th-revoir="${partie}"><span class="label"><strong>📋 Mes questions à revoir${nr ? ` (${nr})` : ''}</strong><br>${nr ? 'tes erreurs dans les exercices et les quiz de cette partie' : 'aucune pour l\'instant : tes erreurs s\'ajouteront ici'}</span></button></div>`; }
       zone.innerHTML = html;
       try { const o = sessionStorage.getItem(`mnemogram-th-${partie}`); if (o) { const d = zone.querySelector(`[data-th="${o}"]`); if (d) d.open = true; } } catch (e) {}
       zone.querySelectorAll('.th-pave').forEach((d) => d.addEventListener('toggle', () => { if (d.open) { zone.querySelectorAll('.th-pave').forEach((x) => { if (x !== d) x.open = false; }); try { sessionStorage.setItem(`mnemogram-th-${partie}`, d.dataset.th); } catch (e) {} } }));
@@ -9589,6 +9647,7 @@ try { dessinePortail(); } catch (e) {}
         openGame(e.jeu);
       }));
       zone.querySelectorAll('[data-savant-voir]').forEach((b) => b.addEventListener('click', () => diapoLance(diapoSavant(L[Number(b.dataset.k)].savant), { depuis: 'parcours' })));
+      zone.querySelectorAll('[data-th-revoir]').forEach((b) => b.addEventListener('click', () => ouvreRevoirGram(cls, partie)));
       zone.querySelectorAll('[data-th-super]').forEach((b) => b.addEventListener('click', () => { const v = b.dataset.thSuper.split('|')[1]; lanceSuper(cls, partie, v === 'max' ? 'max' : Number(v) || NB); }));
     });
   }
