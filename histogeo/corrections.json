@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v18",
- "maj": "2026-12-28T20:36:48.914Z",
+ "maj": "2026-12-29",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -1898,9 +1898,9 @@
    ],
    "docOu": "c",
    "r": "La monarchie est abolie : la Ire République commence",
-   "p": "Le 21 septembre 1792 <strong>la monarchie est abolie : la Ire République commence</strong>.",
-   "x": "Le 20 septembre 1792, à Valmy, l'armée française a arrêté les Prussiens, qui menaçaient Paris. Le lendemain, La Convention, une assemblée élue par tous les hommes, abolit la royauté et proclame la République. ",
-   "e": "<span class=\"mnemo-phrase\">Le 21 septembre 1792 <strong>la monarchie est abolie : la Ire République commence</strong>.</span> Le 20 septembre 1792, à Valmy, l'armée française a arrêté les Prussiens, qui menaçaient Paris. Le lendemain, La Convention, une assemblée élue par tous les hommes, abolit la royauté et proclame la République."
+   "p": "Le 21 septembre 1792, <strong>la monarchie est abolie : la Ire République commence</strong>.",
+   "x": "La veille, à Valmy, l'armée française a arrêté les Prussiens, qui menaçaient Paris. La Convention, une assemblée élue par tous les hommes, abolit alors la royauté et proclame la République.",
+   "e": "<span class=\"mnemo-phrase\">Le 21 septembre 1792, <strong>la monarchie est abolie : la Ire République commence</strong>.</span> La veille, à Valmy, l'armée française a arrêté les Prussiens, qui menaçaient Paris. La Convention, une assemblée élue par tous les hommes, abolit alors la royauté et proclame la République."
   },
   "qtf11eh": {
    "doc": [
@@ -3184,22 +3184,42 @@
   "q996w68": {
    "p": "La richesse des grands ports européens au XVIIIe siècle repose <strong>sur le commerce avec les colonies, fondé sur la traite et le travail des esclaves dans les plantations</strong>.",
    "x": "Des ports comme Bordeaux ou Nantes s'enrichissent grâce au commerce triangulaire. Le sucre, le café et le coton produits par les esclaves sont revendus très cher en Europe.",
-   "e": "<span class=\"mnemo-phrase\">La richesse des grands ports européens au XVIIIe siècle repose <strong>sur le commerce avec les colonies, fondé sur la traite et le travail des esclaves dans les plantations</strong>.</span> Des ports comme Bordeaux ou Nantes s'enrichissent grâce au commerce triangulaire. Le sucre, le café et le coton produits par les esclaves sont revendus très cher en Europe."
+   "e": "<span class=\"mnemo-phrase\">La richesse des grands ports européens au XVIIIe siècle repose <strong>sur le commerce avec les colonies, fondé sur la traite et le travail des esclaves dans les plantations</strong>.</span> Des ports comme Bordeaux ou Nantes s'enrichissent grâce au commerce triangulaire. Le sucre, le café et le coton produits par les esclaves sont revendus très cher en Europe.",
+   "r": "Elle repose sur le commerce avec les colonies, fondé sur la traite et le travail des esclaves dans les plantations",
+   "f": [
+    "Elle repose sur l'exportation du charbon et des machines fabriquées dans les usines",
+    "Elle repose sur la pêche à la baleine et la vente des fourrures du Grand Nord"
+   ]
   },
   "qb1r27d": {
    "p": "Les philosophes des Lumières veulent <strong>éclairer les hommes par la raison, combattre l'intolérance et défendre la liberté contre l'arbitraire</strong>.",
    "x": "Voltaire, Montesquieu, Rousseau et Diderot critiquent la monarchie absolue et le pouvoir de l'Église. Ils veulent que chacun pense par lui-même.",
-   "e": "<span class=\"mnemo-phrase\">Les philosophes des Lumières veulent <strong>éclairer les hommes par la raison, combattre l'intolérance et défendre la liberté contre l'arbitraire</strong>.</span> Voltaire, Montesquieu, Rousseau et Diderot critiquent la monarchie absolue et le pouvoir de l'Église. Ils veulent que chacun pense par lui-même."
+   "e": "<span class=\"mnemo-phrase\">Les philosophes des Lumières veulent <strong>éclairer les hommes par la raison, combattre l'intolérance et défendre la liberté contre l'arbitraire</strong>.</span> Voltaire, Montesquieu, Rousseau et Diderot critiquent la monarchie absolue et le pouvoir de l'Église. Ils veulent que chacun pense par lui-même.",
+   "r": "Ils veulent éclairer les hommes par la raison, combattre l'intolérance et défendre la liberté",
+   "f": [
+    "Ils veulent renforcer le pouvoir du roi absolu, pour que le royaume soit plus puissant",
+    "Ils veulent rendre l'Église plus puissante, pour que tous partagent la même religion"
+   ]
   },
   "q18nc2cg": {
    "p": "En 1789, la Révolution française <strong>met fin à la monarchie absolue et aux privilèges, et proclame les droits de l'homme et du citoyen</strong>.",
    "x": "Le roi ne peut plus gouverner seul, et tous les Français deviennent égaux devant la loi. La Déclaration du 26 août affirme la liberté et l'égalité.",
-   "e": "<span class=\"mnemo-phrase\">En 1789, la Révolution française <strong>met fin à la monarchie absolue et aux privilèges, et proclame les droits de l'homme et du citoyen</strong>.</span> Le roi ne peut plus gouverner seul, et tous les Français deviennent égaux devant la loi. La Déclaration du 26 août affirme la liberté et l'égalité."
+   "e": "<span class=\"mnemo-phrase\">En 1789, la Révolution française <strong>met fin à la monarchie absolue et aux privilèges, et proclame les droits de l'homme et du citoyen</strong>.</span> Le roi ne peut plus gouverner seul, et tous les Français deviennent égaux devant la loi. La Déclaration du 26 août affirme la liberté et l'égalité.",
+   "r": "Elle met fin à la monarchie absolue et aux privilèges, et proclame les droits de l'homme et du citoyen",
+   "f": [
+    "Elle donne le droit de vote aux femmes et supprime l'esclavage dans toutes les colonies",
+    "Elle fait de Napoléon un empereur et donne à la France un empire jusqu'en Russie"
+   ]
   },
   "q13xbuyl": {
-   "p": "La Terreur montre la face sombre de la Révolution <strong>parce qu'au nom de la défense de la Révolution, on arrête et on exécute sans vrais procès</strong>.",
+   "p": "La Terreur montre la face sombre de la Révolution <strong>parce qu'au nom de la défense de la Révolution, des milliers d'opposants sont guillotinés sans vrai procès</strong>.",
    "x": "La Révolution avait proclamé des droits, mais la Terreur les bafoue. Des dizaines de milliers de personnes sont guillotinées ou massacrées.",
-   "e": "<span class=\"mnemo-phrase\">La Terreur montre la face sombre de la Révolution <strong>parce qu'au nom de la défense de la Révolution, on arrête et on exécute sans vrais procès</strong>.</span> La Révolution avait proclamé des droits, mais la Terreur les bafoue. Des dizaines de milliers de personnes sont guillotinées ou massacrées."
+   "e": "<span class=\"mnemo-phrase\">La Terreur montre la face sombre de la Révolution <strong>parce qu'au nom de la défense de la Révolution, des milliers d'opposants sont guillotinés sans vrai procès</strong>.</span> La Révolution avait proclamé des droits, mais la Terreur les bafoue. Des dizaines de milliers de personnes sont guillotinées ou massacrées.",
+   "r": "Parce qu'au nom de la défense de la Révolution, des milliers d'opposants sont guillotinés sans vrai procès",
+   "f": [
+    "Parce que le roi reprend le pouvoir et punit tous ceux qui avaient pris la Bastille",
+    "Parce que les armées étrangères occupent Paris et chassent les révolutionnaires"
+   ]
   },
   "q139u4kp": {
    "p": "La révolution industrielle change la vie des gens car <strong>les usines attirent les paysans en ville, où naît un monde ouvrier qui vit et travaille dans des conditions très dures</strong>.",
@@ -3506,10 +3526,10 @@
    ],
    "doc": null,
    "q": "Dans quels lieux les idées des Lumières se diffusent-elles ?",
-   "r": "dans les salons, les cafés et les académies",
+   "r": "Elles se diffusent dans les salons, les cafés et les académies",
    "f": [
-    "dans les tranchées",
-    "dans les usines"
+    "Elles se diffusent dans les tranchées",
+    "Elles se diffusent dans les usines"
    ],
    "p": "Les idées des Lumières se diffusent notamment dans <strong>les salons, les cafés et les académies</strong>.",
    "x": "Dans les salons, souvent tenus par des femmes, comme Madame Geoffrin, philosophes, savants et artistes se rencontrent et discutent.",
@@ -3517,8 +3537,8 @@
   },
   "qnllls4": {
    "p": "La <em>Déclaration des droits de l'homme et du citoyen</em> est adoptée en <strong>1789</strong>, le 26 août.",
-   "x": " Son premier article débute par cette phrase: « Les hommes naissent et demeurent libres et égaux en droits ».",
-   "e": "<span class=\"mnemo-phrase\">La <em>Déclaration des droits de l'homme et du citoyen</em> est adoptée en <strong>1789</strong>, le 26 août.</span> Son premier article débute par cette phrase: « Les hommes naissent et demeurent libres et égaux en droits ».",
+   "x": "Son premier article commence par cette phrase : « Les hommes naissent et demeurent libres et égaux en droits. »",
+   "e": "<span class=\"mnemo-phrase\">La <em>Déclaration des droits de l'homme et du citoyen</em> est adoptée en <strong>1789</strong>, le 26 août.</span> Son premier article commence par cette phrase : « Les hommes naissent et demeurent libres et égaux en droits. »",
    "imgQ": [],
    "imgC": [
     [
@@ -3537,7 +3557,7 @@
     ]
    ],
    "doc": null,
-   "q": "Quel philosophe des Lumières défend la séparation des pouvoirs dans son essai <em>De l'esprit des lois</em> publié en 1748 ?"
+   "q": "Quel philosophe des Lumières défend la séparation des pouvoirs dans son essai <em>De l'esprit des lois</em>, publié en 1748 ?"
   },
   "quy01l9": {
    "imgQ": [],
@@ -3552,15 +3572,15 @@
    "e": "<span class=\"mnemo-phrase\">La bataille qui marque la fin de l'Empire de Napoléon, en 1815, est <strong>la bataille de Waterloo</strong>.</span> Vaincu à Waterloo, en Belgique, en juin 1815, par les Anglais et les Prussiens, Napoléon abdique. Il est exilé à Sainte-Hélène, où il meurt en 1821."
   },
   "qr81zg1": {
-   "q": "Que fait Bonaparte le 18 brumaire an VIII (le 9 novembre 1799) ?",
+   "q": "Que fait Bonaparte le 18 brumaire an VIII, c'est-à-dire le 9 novembre 1799 ?",
    "r": "Il prend le pouvoir par un coup d'État",
    "f": [
     "Il est battu à Waterloo",
     "Il abolit l'esclavage"
    ],
-   "p": "Le 18 brumaire an VIII (9 novembre 1799), Bonaparte <strong>prend le pouvoir par un coup d'État</strong>.",
-   "x": "Bonaparte, général rendu célèbre par ses victoires en Italie et en Égypte, renverse le Directoire avec l'aide de ses soldats. Il devient Premier consul. ",
-   "e": "<span class=\"mnemo-phrase\">Le 18 brumaire an VIII (9 novembre 1799), Bonaparte <strong>prend le pouvoir par un coup d'État</strong>.</span> Bonaparte, général rendu célèbre par ses victoires en Italie et en Égypte, renverse le Directoire avec l'aide de ses soldats. Il devient Premier consul.",
+   "p": "Le 18 brumaire an VIII, c'est-à-dire le 9 novembre 1799, Bonaparte <strong>prend le pouvoir par un coup d'État</strong>.",
+   "x": "Ce général, rendu célèbre par ses victoires en Italie et en Égypte, renverse le Directoire avec l'aide de ses soldats. Il devient Premier consul.",
+   "e": "<span class=\"mnemo-phrase\">Le 18 brumaire an VIII, c'est-à-dire le 9 novembre 1799, Bonaparte <strong>prend le pouvoir par un coup d'État</strong>.</span> Ce général, rendu célèbre par ses victoires en Italie et en Égypte, renverse le Directoire avec l'aide de ses soldats. Il devient Premier consul.",
    "imgQ": [],
    "imgC": [
     [
@@ -3570,7 +3590,7 @@
    ]
   },
   "q1fujvj5": {
-   "q": "En créant <em>Le Code civil</em>, les préfets, le baccalauréat, que veut faire Napoléon ?",
+   "q": "En créant le <em>Code civil</em>, les préfets et le baccalauréat, que veut faire Napoléon ?",
    "r": "Il consolide certains acquis de la Révolution dans un régime autoritaire",
    "f": [
     "Il rétablit tous les privilèges",
@@ -3585,7 +3605,7 @@
    ]
   },
   "q1k36i5a": {
-   "q": "Au XVIIIe siècle, grâce à quoi les grands ports français comme Bordeaux et Nantes s'enrichissent ?",
+   "q": "Au XVIIIe siècle, grâce à quoi est-ce que les grands ports français, comme Bordeaux et Nantes, s'enrichissent ?",
    "imgC": [
     [
      "images/commerce-triangulaire.svg",
@@ -3593,7 +3613,12 @@
     ]
    ],
    "lieu": [],
-   "imgQ": []
+   "imgQ": [],
+   "r": "Ils s'enrichissent grâce au commerce colonial et à la traite négrière",
+   "f": [
+    "Ils s'enrichissent grâce à la pêche à la morue",
+    "Ils s'enrichissent grâce au tourisme"
+   ]
   },
   "q1tpu069": {
    "imgQ": [],
@@ -4036,7 +4061,12 @@
    ]
   },
   "qnbzx1q": {
-   "q": "Dans Du contrat social, en 1762, de quoi Rousseau parle-t-il ?"
+   "q": "Dans <em>Du contrat social</em>, en 1762, de quoi Rousseau parle-t-il ?",
+   "r": "Il parle de la souveraineté du peuple",
+   "f": [
+    "Il parle de la monarchie absolue",
+    "Il parle de la conquête de l'Amérique"
+   ]
   },
   "q1gjldqj": {
    "imgQ": [],
@@ -4111,6 +4141,62 @@
    ],
    "lieu": [],
    "imgQ": []
+  },
+  "q1wl8u0e": {
+   "q": "Ce plan du navire négrier <em>Brookes</em>, dessiné en 1788, a été diffusé par les abolitionnistes. Dans quel but ?",
+   "r": "Ils voulaient dénoncer les conditions inhumaines de la traite",
+   "f": [
+    "Ils voulaient vanter la rapidité du navire",
+    "Ils voulaient recruter des marins"
+   ],
+   "p": "Les abolitionnistes ont diffusé le plan du navire négrier <em>Brookes</em> pour <strong>dénoncer les conditions inhumaines de la traite</strong>.",
+   "x": "Plus de quatre cent cinquante captifs y sont entassés : ce plan est devenu une arme des abolitionnistes britanniques.",
+   "e": "<span class=\"mnemo-phrase\">Les abolitionnistes ont diffusé le plan du navire négrier <em>Brookes</em> pour <strong>dénoncer les conditions inhumaines de la traite</strong>.</span> Plus de quatre cent cinquante captifs y sont entassés : ce plan est devenu une arme des abolitionnistes britanniques."
+  },
+  "q1rw4tqp": {
+   "q": "Dans <em>De l'esprit des lois</em>, en 1748, quels pouvoirs est-ce que Montesquieu veut séparer ?"
+  },
+  "q1onabh5": {
+   "r": "Il s'installe à Ferney, tout près de la Suisse",
+   "f": [
+    "Il s'installe à Versailles, près du roi",
+    "Il s'installe à Londres"
+   ]
+  },
+  "q19mvq7l": {
+   "r": "Elle affirme que tous les hommes sont créés égaux",
+   "f": [
+    "Elle affirme que le roi d'Angleterre a tous les pouvoirs",
+    "Elle affirme que l'esclavage est interdit partout"
+   ]
+  },
+  "qbiq0hy": {
+   "r": "Ils se proclament Assemblée nationale",
+   "f": [
+    "Ils se proclament Comité de salut public",
+    "Ils se proclament Convention"
+   ]
+  },
+  "q19xnyqt": {
+   "r": "Elle est en guerre contre l'Autriche et la Prusse",
+   "f": [
+    "Elle est en guerre contre l'Espagne et le Portugal",
+    "Elle est en guerre contre les États-Unis et le Canada"
+   ]
+  },
+  "q425czy": {
+   "r": "Elle permet d'arrêter tous ceux qu'on soupçonne d'être ennemis de la Révolution",
+   "f": [
+    "Elle permet de libérer tous les prisonniers",
+    "Elle permet de rétablir la monarchie"
+   ]
+  },
+  "ql7v8ay": {
+   "r": "Il meurt au fort de Joux, dans le Jura",
+   "f": [
+    "Il meurt à la Bastille",
+    "Il meurt à Sainte-Hélène"
+   ]
   }
  },
  "ajouts": []

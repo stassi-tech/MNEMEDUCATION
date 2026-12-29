@@ -61,7 +61,7 @@
    v42 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v43 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v86';
+const APP_VERSION = 'v87';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -13692,3 +13692,300 @@ window.mnemoVoirHorsQuiz = function (cle, titre) {
    Un bouton permet de revenir à la présentation par étapes, pour comparer.
    ============================================================ */
 /* 28 déc. 2026 : cette présentation est passée dans ../themes.js, commun à MNEMOSCIENCES et MNEMOHISTOGEO (avec le super quiz). */
+
+/* ============================================================
+   LA BATTERIE DE CULTURE DU SUPER QUIZ (29 déc. 2026, demande de Stéphane : « il faut avoir une batterie de questions
+   possibles pour les six boutons culturels »). Pour chaque partie, des questions de culture rangées par sorte
+   (personnage, oeuvre, metier, technologie, loisir, lecture), là où les diaporamas n'en donnaient pas assez
+   (au moins six par sorte). Le super quiz (../themes.js) ne prend que les sortes cochées dans « Ton parcours ».
+   Elles se corrigent dans l'atelier des questions, comme les autres.
+   ============================================================ */
+const CULTURE_SUPER = {
+  "ce-matiere": {
+    "loisir": [
+      {"q": "Quel jeu de neige consiste à faire rouler une boule pour qu'elle grossisse ?", "r": "Faire un bonhomme de neige", "f": ["Faire une course de luge", "Jouer aux billes"], "e": "On fait <strong>un bonhomme de neige</strong> en roulant des boules de neige. Quand il fait plus chaud, la neige fond et redevient de l'eau."},
+    ],
+    "lecture": [
+      {"q": "Dans le film d'animation « La Reine des neiges », quel pouvoir possède Elsa ?", "r": "Elle transforme tout en glace et en neige", "f": ["Elle peut voler", "Elle devient invisible"], "e": "Elsa <strong>transforme tout en glace et en neige</strong>. Quand elle apprend à maîtriser son pouvoir, la glace fond et l'été revient."},
+      {"q": "Dans le conte « Le Bonhomme de neige », d'Andersen, que devient le bonhomme au printemps ?", "r": "Il fond", "f": ["Il s'envole", "Il devient un arbre"], "e": "Au printemps, le bonhomme de neige <strong>fond</strong>, comme toute la neige. La chaleur fait passer l'eau de l'état solide à l'état liquide."},
+      {"q": "Dans « Les Trois Petits Cochons », quelle maison résiste au souffle du loup ?", "r": "La maison en briques", "f": ["La maison en paille", "La maison en bois"], "e": "C'est <strong>la maison en briques</strong>, solide et lourde. Le loup souffle, mais il ne peut pas la renverser."},
+      {"q": "Dans « Le Magicien d'Oz », que fait la méchante sorcière quand Dorothée lui jette un seau d'eau ?", "r": "Elle fond", "f": ["Elle s'envole", "Elle devient géante"], "e": "La sorcière <strong>fond</strong> et disparaît. Dans la vraie vie, l'eau ne fait pas fondre les gens : elle dissout seulement le sucre ou le sel !"},
+      {"q": "Dans le film « Là-haut », de Pixar, comment Carl fait-il s'envoler sa maison ?", "r": "Avec des milliers de ballons gonflés", "f": ["Avec un moteur de fusée", "Avec des ailes d'oiseau"], "e": "Il l'attache à <strong>des milliers de ballons gonflés</strong>. Les ballons contiennent un gaz plus léger que l'air, qui les fait monter."},
+      {"q": "Dans « Les Aventures de Tintin : Le Temple du Soleil », que se passe-t-il pendant l'éclipse ?", "r": "La Lune cache le Soleil en plein jour", "f": ["Il se met à neiger", "La mer disparaît"], "e": "Pendant l'éclipse, <strong>la Lune cache le Soleil en plein jour</strong>, et le ciel devient sombre. Tintin s'en sert pour impressionner ceux qui veulent le sacrifier."},
+    ],
+  },
+  "ce-vivant": {
+    "oeuvre": [
+      {"q": "Quel peintre a représenté un lièvre avec chaque poil, à l'aquarelle, il y a plus de cinq cents ans ?", "r": "Albrecht Dürer", "f": ["Claude Monet", "Pablo Picasso"], "e": "C'est <strong>Albrecht Dürer</strong>, en 1502. Son Jeune Lièvre est si précis qu'on croit pouvoir le caresser."},
+    ],
+    "technologie": [
+      {"q": "Quel instrument permet d'observer de tout petits êtres vivants, invisibles à l'œil nu ?", "r": "Le microscope", "f": ["Le télescope", "Le thermomètre"], "e": "C'est <strong>le microscope</strong>. Il grossit des centaines de fois, et permet de voir les cellules et les microbes."},
+      {"q": "Quel appareil le médecin utilise-t-il pour écouter le cœur et les poumons ?", "r": "Le stéthoscope", "f": ["Le marteau", "La loupe"], "e": "C'est <strong>le stéthoscope</strong>, inventé par le médecin français René Laennec. Il permet d'entendre les battements du cœur et la respiration."},
+      {"q": "Quel objet, dans la cuisine, garde les aliments au froid pour qu'ils se conservent plus longtemps ?", "r": "Le réfrigérateur", "f": ["Le four", "Le grille-pain"], "e": "C'est <strong>le réfrigérateur</strong>. Le froid ralentit le développement des microbes qui abîment les aliments."},
+      {"q": "Avec quel appareil est-ce qu'on mesure la température du corps quand on a de la fièvre ?", "r": "Le thermomètre médical", "f": ["Le baromètre", "La balance"], "e": "On utilise <strong>le thermomètre médical</strong>. Au-dessus de trente-huit degrés, on a de la fièvre."},
+      {"q": "Quel abri vitré permet de faire pousser des plantes au chaud, même en hiver ?", "r": "La serre", "f": ["Le garage", "La cave"], "e": "C'est <strong>la serre</strong>. Le verre laisse entrer la lumière du soleil et garde la chaleur à l'intérieur."},
+      {"q": "Quel appareil photo spécial, caché dans la nature, photographie les animaux la nuit ?", "r": "Le piège photographique", "f": ["Le scanner", "La photocopieuse"], "e": "C'est <strong>le piège photographique</strong>. Il se déclenche tout seul quand un animal passe devant lui."},
+    ],
+  },
+  "ce-technique": {
+    "metier": [
+      {"q": "Quel métier consiste à installer et réparer les circuits électriques des maisons ?", "r": "Électricien", "f": ["Boulanger", "Facteur"], "e": "C'est le métier d'<strong>électricien</strong>. Il coupe toujours le courant avant de travailler, pour ne pas s'électrocuter."},
+      {"q": "Quel métier consiste à réparer les voitures dans un garage ?", "r": "Mécanicien", "f": ["Pharmacien", "Fleuriste"], "e": "C'est le métier de <strong>mécanicien</strong>. Il connaît le moteur, les freins et tous les rouages de la voiture."},
+    ],
+    "oeuvre": [
+      {"q": "Quelle œuvre de Léonard de Vinci est un dessin de machine volante ?", "r": "La vis aérienne", "f": ["La Joconde", "La Cène"], "e": "C'est <strong>la vis aérienne</strong>, une sorte d'ancêtre de l'hélicoptère. Léonard de Vinci a rempli ses carnets de dessins de machines."},
+      {"q": "Quel peintre a représenté des horloges molles qui coulent, dans La Persistance de la mémoire ?", "r": "Salvador Dalí", "f": ["Claude Monet", "Vincent van Gogh"], "e": "C'est <strong>Salvador Dalí</strong>, en 1931. Ses montres semblent fondre au soleil, comme du fromage."},
+      {"q": "Quelle grande tour de fer, à Paris, a été construite par l'entreprise de Gustave Eiffel ?", "r": "La tour Eiffel", "f": ["La tour de Pise", "Big Ben"], "e": "C'est <strong>la tour Eiffel</strong>, achevée en 1889. Elle est faite de plus de dix-huit mille pièces de fer assemblées par des rivets."},
+      {"q": "Quel peintre a représenté des machines et des roues dentées colorées, comme dans Les Disques ?", "r": "Fernand Léger", "f": ["Léonard de Vinci", "Paul Cézanne"], "e": "C'est <strong>Fernand Léger</strong>. Il aimait peindre les machines, les tubes et les rouages du monde moderne."},
+      {"q": "Quel célèbre film de Charlie Chaplin montre un ouvrier pris dans les rouages d'une machine ?", "r": "Les Temps modernes", "f": ["Le Kid", "La Ruée vers l'or"], "e": "C'est <strong>Les Temps modernes</strong>, en 1936. Charlot y glisse entre d'énormes roues dentées, comme un engrenage."},
+      {"q": "Quelle sculpture de Tinguely, à Paris, est une fontaine pleine de machines qui bougent ?", "r": "La fontaine Stravinsky", "f": ["La Vénus de Milo", "Le Penseur"], "e": "C'est <strong>la fontaine Stravinsky</strong>, près du centre Pompidou, avec Niki de Saint Phalle. Ses sculptures tournent et crachent de l'eau grâce à de petits moteurs."},
+    ],
+    "loisir": [
+      {"q": "Quel jouet à construire est fait de petites briques en plastique qui s'emboîtent ?", "r": "Les briques de construction", "f": ["Le cerf-volant", "La toupie"], "e": "Ce sont <strong>les briques de construction</strong>. On peut y ajouter des moteurs, des roues et des engrenages pour faire bouger ses créations."},
+      {"q": "Quel jouet tourne très longtemps sur sa pointe quand on le lance ?", "r": "La toupie", "f": ["Le ballon", "La poupée"], "e": "C'est <strong>la toupie</strong>. Plus elle tourne vite, plus elle reste longtemps en équilibre."},
+      {"q": "Dans une fête foraine, quel manège fait tourner les enfants sur des chevaux de bois ?", "r": "Le carrousel", "f": ["Les montagnes russes", "La grande roue"], "e": "C'est <strong>le carrousel</strong>, ou manège. Un moteur électrique fait tourner son plateau."},
+      {"q": "Quel engin à deux roues fait-on avancer en appuyant sur des pédales ?", "r": "Le vélo", "f": ["La trottinette électrique", "Le skateboard"], "e": "C'est <strong>le vélo</strong>. Les pédales font tourner une roue dentée, qui entraîne la chaîne et la roue arrière."},
+      {"q": "Quel petit robot, programmé avec des flèches, se déplace sur le sol dans certaines classes ?", "r": "Un robot de sol programmable", "f": ["Un aspirateur", "Un drone de course"], "e": "C'est <strong>un robot de sol programmable</strong>. On lui donne une suite d'ordres, avancer ou tourner, et il les suit dans l'ordre."},
+      {"q": "Quel jouet ancien avance tout seul quand on remonte son ressort avec une clé ?", "r": "Un jouet mécanique", "f": ["Une poupée de chiffon", "Un ballon"], "e": "C'est <strong>un jouet mécanique</strong>. Le ressort se détend peu à peu et fait tourner de petites roues dentées."},
+    ],
+    "lecture": [
+      {"q": "Dans le film « Wall-E », quel est le travail du petit robot sur la Terre ?", "r": "Ranger et compacter les déchets", "f": ["Planter des fleurs", "Construire des maisons"], "e": "Wall-E doit <strong>ranger et compacter les déchets</strong> laissés par les humains. Il garde les objets qu'il trouve beaux."},
+      {"q": "Dans « Le Robot sauvage », de Peter Brown, où se réveille le robot Roz ?", "r": "Sur une île sauvage", "f": ["Dans une usine", "Sur la Lune"], "e": "Roz se réveille <strong>sur une île sauvage</strong>, après un naufrage. Elle apprend à vivre avec les animaux."},
+      {"q": "Dans « Charlie et la chocolaterie », de Roald Dahl, qui dirige l'usine de chocolat ?", "r": "Willy Wonka", "f": ["Le capitaine Haddock", "Mary Poppins"], "e": "C'est <strong>Willy Wonka</strong>, un inventeur un peu fou. Son usine est pleine de machines extraordinaires."},
+      {"q": "Dans le film « Les Nouveaux Héros », comment s'appelle le gros robot infirmier gonflable ?", "r": "Baymax", "f": ["R2-D2", "Wall-E"], "e": "Il s'appelle <strong>Baymax</strong>. Il a été construit pour soigner les gens, et devient un super-héros."},
+    ],
+  },
+  "cm-matiere": {
+    "oeuvre": [
+      {"q": "Quel tableau de Joseph Wright of Derby montre une expérience où un oiseau manque d'air ?", "r": "Une expérience sur un oiseau dans une pompe à air", "f": ["La Joconde", "Le Radeau de la Méduse"], "e": "C'est <strong>Une expérience sur un oiseau dans une pompe à air</strong>, peint en 1768. Le savant retire l'air du globe de verre, et l'oiseau manque d'air."},
+      {"q": "Quel peintre a représenté la gare Saint-Lazare et ses nuages de vapeur ?", "r": "Claude Monet", "f": ["Léonard de Vinci", "Rembrandt"], "e": "C'est <strong>Claude Monet</strong>, en 1877. La vapeur des locomotives devient un nuage de couleurs."},
+      {"q": "Quel tableau de Turner montre une locomotive lancée sous la pluie ?", "r": "Pluie, vapeur et vitesse", "f": ["Les Tournesols", "La Nuit étoilée"], "e": "C'est <strong>Pluie, vapeur et vitesse</strong>, de William Turner, en 1844. On y voit un train foncer sur un pont, dans le brouillard."},
+      {"q": "Quel artiste a créé des mobiles, des sculptures qui bougent avec l'air ?", "r": "Alexander Calder", "f": ["Auguste Rodin", "Camille Claudel"], "e": "C'est <strong>Alexander Calder</strong>. Ses mobiles, très légers, tournent au moindre courant d'air."},
+      {"q": "Quel peintre a réalisé La Fée Électricité, une immense fresque pour l'Exposition de 1937 ?", "r": "Raoul Dufy", "f": ["Paul Gauguin", "Henri Matisse"], "e": "C'est <strong>Raoul Dufy</strong>. Sa Fée Électricité raconte l'histoire de l'électricité, avec plus de cent savants et inventeurs."},
+      {"q": "Quel tableau de Van Gogh montre un ciel tourbillonnant au-dessus d'un village, la nuit ?", "r": "La Nuit étoilée", "f": ["Les Tournesols", "La Chambre"], "e": "C'est <strong>La Nuit étoilée</strong>, peinte en 1889. Les étoiles et la Lune y semblent tourner dans le ciel."},
+    ],
+    "metier": [
+      {"q": "Quel métier consiste à surveiller une centrale électrique ?", "r": "Technicien de centrale", "f": ["Boulanger", "Libraire"], "e": "C'est le métier de <strong>technicien de centrale</strong>. Il surveille les machines qui produisent l'électricité, jour et nuit."},
+      {"q": "Quel métier consiste à fabriquer des objets en verre en soufflant dans une canne ?", "r": "Souffleur de verre", "f": ["Potier", "Forgeron"], "e": "C'est le métier de <strong>souffleur de verre</strong>. Le verre, chauffé à plus de mille degrés, devient pâteux et se travaille facilement."},
+      {"q": "Quel métier consiste à analyser l'eau du robinet pour vérifier qu'elle est potable ?", "r": "Technicien de laboratoire", "f": ["Plombier", "Jardinier"], "e": "C'est le métier de <strong>technicien de laboratoire</strong>. Il cherche dans l'eau les microbes et les substances dangereuses."},
+    ],
+    "loisir": [
+      {"q": "Quel sport de glisse se pratique sur une planche, poussé par une voile et le vent ?", "r": "La planche à voile", "f": ["Le ski", "Le patinage"], "e": "C'est <strong>la planche à voile</strong>. Le vent pousse la voile, et le véliplanchiste la dirige en l'inclinant."},
+      {"q": "Quel sport se pratique sur la glace, avec des lames sous les chaussures ?", "r": "Le patinage", "f": ["Le surf", "L'escalade"], "e": "C'est <strong>le patinage</strong>. La lame glisse sur une très fine couche d'eau, à la surface de la glace."},
+      {"q": "Quel spectacle de nuit fait exploser des fusées colorées dans le ciel ?", "r": "Le feu d'artifice", "f": ["Le cirque", "Le cinéma"], "e": "C'est <strong>le feu d'artifice</strong>. Chaque couleur vient d'un métal qui brûle : le cuivre donne du bleu, le sodium du jaune."},
+      {"q": "Quel engin volant sans moteur glisse dans l'air depuis une colline ?", "r": "Le parapente", "f": ["La montgolfière", "L'hélicoptère"], "e": "C'est <strong>le parapente</strong>. Il utilise les courants d'air chaud qui montent pour rester en l'air longtemps."},
+      {"q": "Quel jeu d'été consiste à faire glisser des bulles de savon dans l'air ?", "r": "Faire des bulles de savon", "f": ["Jouer aux échecs", "Faire un puzzle"], "e": "Les <strong>bulles de savon</strong> sont de fines couches d'eau savonneuse qui enferment de l'air. Leurs couleurs changent avec la lumière."},
+      {"q": "Quel sport consiste à descendre une rivière en canoë ou en kayak ?", "r": "Le canoë-kayak", "f": ["Le tennis", "Le judo"], "e": "C'est <strong>le canoë-kayak</strong>. Le courant de la rivière pousse le bateau, et la pagaie permet de le diriger."},
+    ],
+    "lecture": [
+      {"q": "Dans « De la Terre à la Lune », de Jules Verne, comment les héros partent-ils vers la Lune ?", "r": "Dans un obus tiré par un énorme canon", "f": ["Sur un dragon", "Avec des ballons"], "e": "Ils partent <strong>dans un obus tiré par un énorme canon</strong>. Jules Verne a imaginé ce voyage en 1865, bien avant les vraies fusées."},
+      {"q": "Dans l'album « On a marché sur la Lune », qui accompagne Tintin dans la fusée ?", "r": "Le capitaine Haddock et Milou", "f": ["Astérix et Obélix", "Le Petit Prince"], "e": "Tintin part avec <strong>le capitaine Haddock et Milou</strong>, et le professeur Tournesol. Hergé a publié cette histoire quinze ans avant les vrais premiers pas sur la Lune."},
+      {"q": "Dans le film « Gravity », où se passe l'histoire ?", "r": "Dans l'espace, autour de la Terre", "f": ["Au fond de la mer", "Dans une forêt"], "e": "L'histoire se passe <strong>dans l'espace, autour de la Terre</strong>. Une astronaute doit survivre après la destruction de sa navette."},
+      {"q": "Dans « Voyage au centre de la Terre », de Jules Verne, par où les explorateurs entrent-ils sous terre ?", "r": "Par un volcan d'Islande", "f": ["Par une grotte du Sahara", "Par un puits en Bretagne"], "e": "Ils entrent <strong>par un volcan d'Islande</strong>, le Sneffels. Ils ressortent par le Stromboli, un volcan d'Italie."},
+      {"q": "Dans « Les Indes noires », de Jules Verne, où vivent les personnages ?", "r": "Dans une mine de charbon", "f": ["Sur une île", "Dans un ballon"], "e": "Ils vivent <strong>dans une mine de charbon</strong>, en Écosse. Le charbon était alors la grande source d'énergie des machines à vapeur."},
+      {"q": "Dans le film « Apollo 13 », quel problème les astronautes doivent-ils affronter ?", "r": "Une explosion dans leur vaisseau", "f": ["Une tempête de neige", "Une attaque de pirates"], "e": "Ils affrontent <strong>une explosion dans leur vaisseau</strong>, en route vers la Lune. Ils réussissent pourtant à revenir sur Terre, en 1970."},
+    ],
+  },
+  "cm-vivant": {
+    "technologie": [
+      {"q": "Quel appareil permet de voir l'intérieur du corps, comme les os, sans opérer ?", "r": "La radiographie", "f": ["Le microscope", "Le télescope"], "e": "C'est <strong>la radiographie</strong>, grâce aux rayons X découverts en 1895. On voit sur l'image les os, et parfois une fracture."},
+      {"q": "Quelle invention d'Alexander Fleming a permis de soigner les infections causées par des bactéries ?", "r": "La pénicilline", "f": ["Le vaccin contre la rage", "L'aspirine"], "e": "C'est <strong>la pénicilline</strong>, le premier antibiotique, découvert en 1928. Elle a sauvé des millions de vies."},
+      {"q": "Quel instrument, dans un laboratoire, grossit les cellules pour qu'on puisse les observer ?", "r": "Le microscope", "f": ["Les jumelles", "La loupe de poche"], "e": "C'est <strong>le microscope</strong>. Robert Hooke a été l'un des premiers à observer des cellules, en 1665."},
+      {"q": "Quelle machine, dans les fermes modernes, trait les vaches toute seule ?", "r": "Le robot de traite", "f": ["Le tracteur", "La moissonneuse"], "e": "C'est <strong>le robot de traite</strong>. La vache vient d'elle-même, et le robot recueille son lait."},
+      {"q": "Avec quel appareil les scientifiques suivent-ils le trajet des oiseaux migrateurs ?", "r": "Une balise GPS", "f": ["Une boussole", "Un télescope"], "e": "Ils utilisent <strong>une balise GPS</strong>, très légère, fixée sur l'oiseau. Elle envoie sa position grâce aux satellites."},
+      {"q": "Quel appareil, dans les hôpitaux, aide les prématurés à grandir au chaud ?", "r": "La couveuse", "f": ["Le réfrigérateur", "Le scanner"], "e": "C'est <strong>la couveuse</strong>. Elle garde le bébé à une température constante, comme dans le ventre de sa mère."},
+    ],
+    "loisir": [
+      {"q": "Quel loisir consiste à observer les oiseaux dans la nature, avec des jumelles ?", "r": "L'ornithologie", "f": ["La pêche", "La chasse"], "e": "C'est <strong>l'ornithologie</strong>. Il faut être patient, silencieux, et savoir reconnaître les chants."},
+      {"q": "Quel loisir consiste à cultiver des fruits et des légumes dans un petit terrain ?", "r": "Le jardinage", "f": ["La couture", "La cuisine"], "e": "C'est <strong>le jardinage</strong>. On y observe le cycle des plantes, de la graine au fruit."},
+      {"q": "Quel sport aquatique se pratique avec un masque, un tuba et des palmes pour observer les poissons ?", "r": "La randonnée palmée", "f": ["Le water-polo", "L'aviron"], "e": "C'est <strong>la randonnée palmée</strong>. On nage en surface et on découvre la vie sous-marine sans plonger profond."},
+    ],
+    "lecture": [
+      {"q": "Dans « Le Livre de la jungle », de Rudyard Kipling, par quels animaux Mowgli est-il élevé ?", "r": "Par des loups", "f": ["Par des singes", "Par des éléphants"], "e": "Mowgli est élevé <strong>par des loups</strong>, dans la jungle de l'Inde. Il a pour amis Baloo l'ours et Bagheera la panthère."},
+      {"q": "Dans « Le Vilain Petit Canard », d'Andersen, que devient le petit oiseau moqué de tous ?", "r": "Un magnifique cygne", "f": ["Un canard doré", "Un aigle"], "e": "Il devient <strong>un magnifique cygne</strong>. Il n'avait jamais été un canard : c'est ainsi qu'il a grandi."},
+      {"q": "Dans le film « Microcosmos », quels animaux sont filmés de très près ?", "r": "Les insectes", "f": ["Les baleines", "Les éléphants"], "e": "Ce sont <strong>les insectes</strong> et les petites bêtes des prés. Le film les montre comme des géants."},
+      {"q": "Dans « Le Roi Lion », qu'explique Mufasa à Simba sur les lions et les antilopes ?", "r": "Que tous les êtres vivants sont reliés dans le cycle de la vie", "f": ["Que les lions sont végétariens", "Que les antilopes sont plus fortes que les lions"], "e": "Mufasa explique <strong>que tous les êtres vivants sont reliés dans le cycle de la vie</strong>. Les lions mangent les antilopes, puis leur corps nourrit l'herbe que mangent les antilopes."},
+      {"q": "Dans « Les Fourmis », de Bernard Werber, de quoi parle le roman ?", "r": "De la vie d'une fourmilière", "f": ["D'un voyage sur Mars", "D'un roi de France"], "e": "Le roman raconte <strong>la vie d'une fourmilière</strong>, vue par les fourmis elles-mêmes. Il mêle aventure et vraies observations scientifiques."},
+      {"q": "Dans « L'Enfant et la rivière », d'Henri Bosco, que découvre Pascalet ?", "r": "La vie sauvage au bord d'une rivière", "f": ["Une ville sous la mer", "Un trésor de pirates"], "e": "Pascalet découvre <strong>la vie sauvage au bord d'une rivière</strong>, avec ses poissons, ses oiseaux et ses saisons. Il y vit une grande aventure avec Gatzo."},
+    ],
+  },
+  "cm-technique": {
+    "oeuvre": [
+      {"q": "Quelle fresque de Diego Rivera montre des ouvriers au travail dans une usine de voitures, à Detroit ?", "r": "Les fresques de l'industrie de Detroit", "f": ["La Cène", "L'École d'Athènes"], "e": "Ce sont <strong>les fresques de l'industrie de Detroit</strong>, peintes en 1932 et 1933. On y voit les machines et les chaînes de montage des usines Ford."},
+    ],
+    "loisir": [
+      {"q": "Quel jeu vidéo de construction permet de bâtir des mondes avec des blocs ?", "r": "Un jeu de construction en blocs", "f": ["Un jeu de cartes", "Un jeu de l'oie"], "e": "Ce sont <strong>les jeux de construction en blocs</strong>. Certains permettent même de fabriquer des circuits électriques."},
+      {"q": "Quel loisir consiste à faire voler un petit appareil télécommandé avec des hélices ?", "r": "Le pilotage de drone", "f": ["Le parachute", "Le saut en longueur"], "e": "C'est <strong>le pilotage de drone</strong>. Ses quatre hélices le maintiennent en l'air, et une petite caméra filme le paysage."},
+      {"q": "Quel sport consiste à dévaler une piste à vélo, sur des bosses et des virages ?", "r": "Le BMX", "f": ["Le rugby", "La natation"], "e": "C'est <strong>le BMX</strong>, devenu un sport olympique. Le vélo est petit, solide et très maniable."},
+      {"q": "Dans quel lieu peut-on voir des machines anciennes et des inventions, à Paris ?", "r": "Au musée des Arts et Métiers", "f": ["Au zoo de Vincennes", "À l'opéra Garnier"], "e": "On peut les voir <strong>au musée des Arts et Métiers</strong>. On y trouve l'avion de Clément Ader et le pendule de Foucault."},
+      {"q": "Quel club permet aux enfants de programmer des robots et de les faire combattre ou courir ?", "r": "Un club de robotique", "f": ["Un club de théâtre", "Un club de chant"], "e": "C'est <strong>un club de robotique</strong>. On y apprend à monter des moteurs, des capteurs, et à écrire de petits programmes."},
+      {"q": "Quel jeu de société consiste à faire tomber des dominos les uns après les autres ?", "r": "Une réaction en chaîne de dominos", "f": ["Le jeu de l'oie", "Les petits chevaux"], "e": "C'est <strong>une réaction en chaîne de dominos</strong>. Chaque domino transmet son mouvement au suivant, comme dans une machine."},
+    ],
+    "lecture": [
+      {"q": "Dans « L'Île mystérieuse », de Jules Verne, comment les naufragés arrivent-ils sur l'île ?", "r": "En ballon", "f": ["En avion", "En sous-marin"], "e": "Ils arrivent <strong>en ballon</strong>, poussés par une tempête. Grâce à l'ingénieur Cyrus Smith, ils fabriquent tout ce dont ils ont besoin."},
+      {"q": "Dans le film « Le Château dans le ciel », de Hayao Miyazaki, qu'est-ce que Laputa ?", "r": "Une île qui flotte dans le ciel", "f": ["Un sous-marin", "Une ville sous la terre"], "e": "Laputa est <strong>une île qui flotte dans le ciel</strong>, gardée par de vieux robots. Le film est plein de machines volantes."},
+      {"q": "Dans « Hugo Cabret », de Brian Selznick, que répare le jeune Hugo ?", "r": "Un automate", "f": ["Une voiture", "Un bateau"], "e": "Hugo répare <strong>un automate</strong>, un robot ancien capable de dessiner. Il vit caché dans les horloges d'une gare de Paris."},
+      {"q": "Dans le film « Les Indestructibles », quel héros invente les costumes des super-héros ?", "r": "Edna Mode", "f": ["Bob Parr", "Syndrome"], "e": "C'est <strong>Edna Mode</strong>, une créatrice de génie. Elle invente des costumes qui résistent au feu et s'étirent sans se déchirer."},
+    ],
+  },
+  "65-matiere": {
+    "metier": [
+      {"q": "Quel métier consiste à étudier les volcans et à surveiller leurs éruptions ?", "r": "Volcanologue", "f": ["Géomètre", "Astronome"], "e": "C'est le métier de <strong>volcanologue</strong>. Haroun Tazieff et Katia et Maurice Krafft l'ont rendu célèbre."},
+      {"q": "Quel métier consiste à étudier les étoiles, les planètes et les galaxies ?", "r": "Astronome", "f": ["Astrologue", "Géographe"], "e": "C'est le métier d'<strong>astronome</strong>. Il observe le ciel avec des télescopes, sur Terre ou dans l'espace."},
+    ],
+    "technologie": [
+      {"q": "Quel instrument Galilée a-t-il tourné vers le ciel, en 1609, pour observer la Lune ?", "r": "La lunette astronomique", "f": ["Le microscope", "Le baromètre"], "e": "C'est <strong>la lunette astronomique</strong>. Galilée y a vu les montagnes de la Lune et les satellites de Jupiter."},
+      {"q": "Quel télescope spatial, lancé en 2021, observe les galaxies les plus lointaines ?", "r": "Le télescope James Webb", "f": ["Le télescope de Galilée", "Le télescope du Pic du Midi"], "e": "C'est <strong>le télescope James Webb</strong>. Il observe la lumière infrarouge, invisible à nos yeux."},
+      {"q": "Quel appareil mesure la pression de l'air, pour prévoir le temps ?", "r": "Le baromètre", "f": ["Le thermomètre", "Le pluviomètre"], "e": "C'est <strong>le baromètre</strong>, inventé par Torricelli. Quand la pression baisse, le mauvais temps arrive souvent."},
+      {"q": "Quelle installation, au fond de l'eau, transforme la force des marées en électricité ?", "r": "L'usine marémotrice", "f": ["La centrale à charbon", "La pompe à chaleur"], "e": "C'est <strong>l'usine marémotrice</strong>, comme celle de la Rance, en Bretagne, ouverte en 1966. La marée fait tourner des turbines."},
+      {"q": "Quel appareil, dans les maisons, prend la chaleur de l'air extérieur pour chauffer l'intérieur ?", "r": "La pompe à chaleur", "f": ["La cheminée", "Le radiateur électrique"], "e": "C'est <strong>la pompe à chaleur</strong>. Elle fonctionne comme un réfrigérateur à l'envers."},
+      {"q": "Quel engin a permis aux humains de marcher sur la Lune en 1969 ?", "r": "La fusée Saturn V", "f": ["La navette spatiale", "Le Concorde"], "e": "C'est <strong>la fusée Saturn V</strong>, qui a lancé la mission Apollo 11. Neil Armstrong et Buzz Aldrin ont marché sur la Lune."},
+    ],
+    "loisir": [
+      {"q": "Quel loisir consiste à observer les étoiles et les planètes la nuit ?", "r": "L'astronomie amateur", "f": ["La spéléologie", "La pêche"], "e": "C'est <strong>l'astronomie amateur</strong>. Loin des lumières des villes, on voit bien mieux la Voie lactée."},
+      {"q": "Quel loisir consiste à explorer les grottes et les rivières souterraines ?", "r": "La spéléologie", "f": ["L'alpinisme", "Le parachutisme"], "e": "C'est <strong>la spéléologie</strong>. Les grottes calcaires sont creusées par l'eau pendant des milliers d'années."},
+      {"q": "Dans quel parc d'attractions, près de Poitiers, découvre-t-on des films et des spectacles sur les sciences ?", "r": "Le Futuroscope", "f": ["Le Puy du Fou", "Le parc Astérix"], "e": "C'est <strong>le Futuroscope</strong>, ouvert en 1987. On y trouve des attractions sur l'espace, l'image et les nouvelles technologies."},
+    ],
+    "lecture": [
+      {"q": "Dans « Le Petit Prince », sur quelle planète le petit prince rencontre-t-il l'allumeur de réverbères ?", "r": "Sur une planète qui tourne de plus en plus vite", "f": ["Sur la Terre", "Sur la Lune"], "e": "Il le rencontre <strong>sur une planète qui tourne de plus en plus vite</strong>. L'allumeur doit allumer et éteindre son réverbère sans arrêt."},
+      {"q": "Dans « Seul sur Mars », d'Andy Weir, que doit faire l'astronaute Mark Watney ?", "r": "Survivre seul sur Mars", "f": ["Explorer le fond des océans", "Traverser le désert du Sahara"], "e": "Il doit <strong>survivre seul sur Mars</strong>, oublié par son équipage. Il fait pousser des pommes de terre grâce à ses connaissances scientifiques."},
+      {"q": "Dans le film « Interstellar », pourquoi les astronautes partent-ils dans l'espace ?", "r": "Pour trouver une nouvelle planète habitable", "f": ["Pour chercher de l'or", "Pour fuir des extraterrestres"], "e": "Ils partent <strong>pour trouver une nouvelle planète habitable</strong>, car la Terre devient invivable. Le film parle aussi du temps et des trous noirs."},
+      {"q": "Dans « Vingt mille lieues sous les mers », d'où le Nautilus tire-t-il son énergie ?", "r": "De l'électricité", "f": ["Du charbon", "Du vent"], "e": "Le Nautilus tire son énergie <strong>de l'électricité</strong>, que Nemo fabrique avec l'eau de mer. Jules Verne imaginait déjà un sous-marin électrique."},
+      {"q": "Dans la bande dessinée « Objectif Lune », d'Hergé, quelle couleur a la fusée de Tintin ?", "r": "Rouge et blanc, en damier", "f": ["Toute noire", "Verte à pois jaunes"], "e": "La fusée est <strong>rouge et blanc, en damier</strong>. Elle est devenue l'une des fusées les plus célèbres de la bande dessinée."},
+      {"q": "Dans le film « Le Voyage dans la Lune », de Georges Méliès, où atterrit l'obus des savants ?", "r": "Dans l'œil de la Lune", "f": ["Dans la mer", "Sur le Soleil"], "e": "L'obus atterrit <strong>dans l'œil de la Lune</strong>, qui a un visage. Ce film de 1902 est l'un des premiers films de science-fiction."},
+    ],
+  },
+  "65-vivant": {
+    "oeuvre": [
+      {"q": "Quel peintre a représenté des tournesols à tous les âges, des boutons aux fleurs fanées ?", "r": "Vincent van Gogh", "f": ["Claude Monet", "Paul Cézanne"], "e": "C'est <strong>Vincent van Gogh</strong>, en 1888. Son bouquet montre tout le cycle de vie de la fleur."},
+    ],
+    "metier": [
+      {"q": "Quel métier consiste à soigner les animaux malades ?", "r": "Vétérinaire", "f": ["Dentiste", "Boucher"], "e": "C'est le métier de <strong>vétérinaire</strong>. Il soigne les animaux de compagnie, mais aussi ceux des fermes et des zoos."},
+      {"q": "Quel métier consiste à étudier la vie dans les océans ?", "r": "Biologiste marin", "f": ["Plombier", "Géomètre"], "e": "C'est le métier de <strong>biologiste marin</strong>. Il étudie les poissons, le plancton et les coraux, souvent en plongée."},
+      {"q": "Quel métier consiste à protéger la faune et la flore d'un parc naturel ?", "r": "Garde forestier", "f": ["Contrôleur", "Banquier"], "e": "C'est le métier de <strong>garde forestier</strong>, ou de garde de parc national. Il surveille la forêt et informe les visiteurs."},
+      {"q": "Quel métier consiste à cultiver la vigne et à faire le vin ?", "r": "Viticulteur", "f": ["Apiculteur", "Éleveur"], "e": "C'est le métier de <strong>viticulteur</strong>. Les levures transforment le sucre du raisin en alcool : c'est la fermentation."},
+      {"q": "Quel métier consiste à élever des abeilles pour récolter le miel ?", "r": "Apiculteur", "f": ["Ostréiculteur", "Pêcheur"], "e": "C'est le métier d'<strong>apiculteur</strong>. En butinant, les abeilles pollinisent aussi les fleurs, ce qui permet la formation des fruits."},
+      {"q": "Quel métier consiste à aider les médecins en faisant des analyses de sang ?", "r": "Technicien de laboratoire médical", "f": ["Kinésithérapeute", "Ambulancier"], "e": "C'est le métier de <strong>technicien de laboratoire médical</strong>. Il observe le sang au microscope et mesure ce qu'il contient."},
+    ],
+    "technologie": [
+      {"q": "Quel instrument a permis à Antoni van Leeuwenhoek d'observer les premiers microbes ?", "r": "Un microscope de sa fabrication", "f": ["Une lunette astronomique", "Un appareil photo"], "e": "Il a utilisé <strong>un microscope de sa fabrication</strong>, au dix-septième siècle. Il a vu de minuscules êtres vivants dans une goutte d'eau."},
+      {"q": "Quel appareil permet de suivre la vie des animaux grâce à un collier ou une balise ?", "r": "Le collier GPS", "f": ["Le thermomètre", "La loupe"], "e": "C'est <strong>le collier GPS</strong>. Les scientifiques découvrent ainsi les déplacements des loups ou des ours."},
+      {"q": "Quelle technique permet de faire pousser des plantes sans terre, dans de l'eau enrichie ?", "r": "La culture hydroponique", "f": ["Le labour", "Le compost"], "e": "C'est <strong>la culture hydroponique</strong>. Les racines trempent dans une eau qui contient tous les sels minéraux nécessaires."},
+      {"q": "Quel appareil, dans les champs, compte et cartographie les plantes vues du ciel ?", "r": "Le drone agricole", "f": ["La charrue", "Le moulin"], "e": "C'est <strong>le drone agricole</strong>. Ses caméras repèrent les zones malades ou qui manquent d'eau."},
+      {"q": "Que fabrique un composteur, au fond du jardin ?", "r": "De l'engrais naturel avec les déchets", "f": ["De l'électricité", "De l'eau potable"], "e": "Il fabrique <strong>de l'engrais naturel avec les déchets</strong> de cuisine. Les vers et les champignons décomposent la matière, qui nourrit ensuite les plantes."},
+      {"q": "Quel appareil permet d'entendre les chauves-souris, qui crient trop aigu pour nos oreilles ?", "r": "Un détecteur d'ultrasons", "f": ["Un mégaphone", "Un sifflet"], "e": "C'est <strong>un détecteur d'ultrasons</strong>. Les chauves-souris s'orientent grâce à l'écho de leurs cris."},
+    ],
+    "loisir": [
+      {"q": "Quel loisir consiste à ramasser des champignons en forêt, à l'automne ?", "r": "La cueillette des champignons", "f": ["La pêche à la ligne", "Le jardinage"], "e": "C'est <strong>la cueillette des champignons</strong>. Il faut toujours les faire vérifier par un pharmacien, car certains sont mortels."},
+      {"q": "Quel loisir consiste à faire un herbier en collectionnant des plantes séchées ?", "r": "La botanique", "f": ["La philatélie", "La numismatique"], "e": "C'est <strong>la botanique</strong>. On sèche les plantes entre des feuilles de papier, puis on note leur nom et leur lieu de récolte."},
+      {"q": "Quel lieu permet de découvrir des animaux sauvages et de participer à leur protection ?", "r": "Le parc zoologique", "f": ["La piscine", "Le cinéma"], "e": "C'est <strong>le parc zoologique</strong>. Beaucoup de zoos font naître des espèces menacées pour les sauver."},
+      {"q": "Quelle activité permet d'observer les poissons et les coraux sous l'eau, avec une bouteille d'air ?", "r": "La plongée sous-marine", "f": ["Le surf", "L'aviron"], "e": "C'est <strong>la plongée sous-marine</strong>. Le scaphandre autonome a été mis au point par Cousteau et Gagnan, en 1943."},
+      {"q": "Quelle course de longue distance, de quarante-deux kilomètres, demande beaucoup d'endurance ?", "r": "Le marathon", "f": ["Le sprint", "Le saut en hauteur"], "e": "C'est <strong>le marathon</strong>. Pendant l'effort, le cœur bat plus vite pour apporter plus d'oxygène aux muscles."},
+      {"q": "Quel loisir consiste à randonner en montagne en observant la faune et la flore ?", "r": "La randonnée", "f": ["Le bowling", "Le karting"], "e": "C'est <strong>la randonnée</strong>. En altitude, la végétation change : prairies, forêts de conifères, puis rochers."},
+    ],
+    "lecture": [
+      {"q": "Dans « L'Origine des espèces », qu'a expliqué Charles Darwin ?", "r": "Comment les espèces évoluent", "f": ["Comment fonctionne une fusée", "Comment fabriquer du pain"], "e": "Darwin y explique <strong>comment les espèces évoluent</strong>, par la sélection naturelle. Le livre est paru en 1859."},
+      {"q": "Dans le film « La Marche de l'empereur », qui garde l'œuf pendant l'hiver ?", "r": "Le père manchot", "f": ["La mère manchot", "Les deux à tour de rôle"], "e": "C'est <strong>le père manchot</strong>, qui le garde sur ses pattes pendant des semaines sans manger. La mère revient ensuite nourrir le petit."},
+    ],
+  },
+  "65-technique": {
+    "oeuvre": [
+      {"q": "Quel peintre a représenté le pont de l'Europe, à la gare Saint-Lazare, avec ses poutres de fer ?", "r": "Gustave Caillebotte", "f": ["Rembrandt", "Botticelli"], "e": "C'est <strong>Gustave Caillebotte</strong>, en 1876. Il aimait peindre le Paris moderne et ses constructions métalliques."},
+    ],
+    "metier": [
+      {"q": "Quel métier consiste à concevoir des ponts, des routes et des bâtiments ?", "r": "Ingénieur en génie civil", "f": ["Libraire", "Coiffeur"], "e": "C'est le métier d'<strong>ingénieur en génie civil</strong>. Il calcule les forces pour que la construction résiste."},
+      {"q": "Quel métier consiste à écrire des programmes pour les ordinateurs ?", "r": "Développeur informatique", "f": ["Imprimeur", "Menuisier"], "e": "C'est le métier de <strong>développeur informatique</strong>. Il écrit, dans un langage de programmation, les instructions que suit la machine."},
+    ],
+    "loisir": [
+      {"q": "Quel loisir consiste à construire des maquettes d'avions ou de bateaux ?", "r": "Le modélisme", "f": ["La broderie", "La danse"], "e": "C'est <strong>le modélisme</strong>. Certaines maquettes volent ou naviguent vraiment, grâce à de petits moteurs."},
+      {"q": "Quelle course automobile se dispute sur un circuit pendant vingt-quatre heures, au Mans ?", "r": "Les 24 Heures du Mans", "f": ["Le Tour de France", "Le marathon de Paris"], "e": "Ce sont <strong>les 24 Heures du Mans</strong>, créées en 1923. Les ingénieurs y testent des moteurs toujours plus économes."},
+    ],
+    "lecture": [
+      {"q": "Dans « Ready Player One », d'Ernest Cline, où les personnages passent-ils la plupart de leur temps ?", "r": "Dans un monde virtuel, l'OASIS", "f": ["Sur une île déserte", "Dans un château fort"], "e": "Ils vivent surtout <strong>dans un monde virtuel, l'OASIS</strong>, avec des casques de réalité virtuelle. Le roman montre les rêves et les dangers des écrans."},
+      {"q": "Dans le roman « Frankenstein », de Mary Shelley, que crée le savant Victor Frankenstein ?", "r": "Une créature vivante", "f": ["Une machine à voyager dans le temps", "Un sous-marin"], "e": "Il crée <strong>une créature vivante</strong>, à partir de morceaux de corps. Le roman pose la question des limites de la science."},
+      {"q": "Dans « La Machine à explorer le temps », de H. G. Wells, que permet l'invention du héros ?", "r": "Voyager dans le temps", "f": ["Voler comme un oiseau", "Devenir invisible"], "e": "Elle permet de <strong>voyager dans le temps</strong>. Le voyageur part dans un futur très lointain."},
+      {"q": "Dans le film « Retour vers le futur », quelle voiture sert de machine à voyager dans le temps ?", "r": "Une DeLorean", "f": ["Une 2CV", "Une Formule 1"], "e": "C'est <strong>une DeLorean</strong>, transformée par le savant Doc Brown. Elle voyage dans le temps à cent quarante kilomètres à l'heure."},
+      {"q": "Dans « Les Robots », d'Isaac Asimov, quelle est la première loi des robots ?", "r": "Un robot ne doit pas blesser un être humain", "f": ["Un robot doit toujours gagner", "Un robot doit obéir aux autres robots"], "e": "Selon la première loi, <strong>un robot ne doit pas blesser un être humain</strong>. Asimov a imaginé ces lois en 1942."},
+      {"q": "Dans « Les Aventures de Tintin : L'Affaire Tournesol », qu'a inventé le professeur Tournesol ?", "r": "Une machine à ultrasons qui brise le verre", "f": ["Une fusée", "Un sous-marin requin"], "e": "Tournesol a inventé <strong>une machine à ultrasons qui brise le verre</strong>. Des espions veulent en faire une arme."},
+    ],
+  },
+  "43-matiere": {
+    "technologie": [
+      {"q": "Quel accélérateur de particules, près de Genève, est le plus grand du monde ?", "r": "Le LHC du CERN", "f": ["La tour Eiffel", "Le tunnel sous la Manche"], "e": "C'est <strong>le LHC du CERN</strong>, un anneau souterrain de vingt-sept kilomètres. On y a découvert le boson de Higgs en 2012."},
+      {"q": "Quel projet international, construit en Provence, veut produire de l'énergie par fusion nucléaire ?", "r": "ITER", "f": ["Ariane", "Galileo"], "e": "C'est <strong>ITER</strong>, à Cadarache. Il veut reproduire sur Terre la réaction qui fait briller le Soleil."},
+    ],
+    "loisir": [
+      {"q": "Quel jeu consiste à faire rebondir une balle sur la table, de part et d'autre d'un filet ?", "r": "Le tennis de table", "f": ["Le bowling", "Le billard"], "e": "C'est <strong>le tennis de table</strong>. La balle, très légère, peut dépasser cent kilomètres à l'heure."},
+      {"q": "Au billard, que se passe-t-il quand une boule en frappe une autre de plein fouet ?", "r": "Elle lui transmet son mouvement", "f": ["Elle rebondit plus vite", "Elle se met à flotter"], "e": "Elle <strong>lui transmet son mouvement</strong> : la première s'arrête, la seconde part. C'est une belle leçon sur l'énergie et les chocs."},
+      {"q": "Quel sport extrême consiste à sauter d'un pont attaché à un élastique ?", "r": "Le saut à l'élastique", "f": ["Le curling", "La pétanque"], "e": "C'est <strong>le saut à l'élastique</strong>. L'élastique stocke l'énergie de la chute, puis la rend en faisant remonter le sauteur."},
+    ],
+    "lecture": [
+      {"q": "Dans « Vingt mille lieues sous les mers », quelle est la devise du capitaine Nemo ?", "r": "Mobile dans l'élément mobile", "f": ["Un pour tous, tous pour un", "Toujours plus haut"], "e": "La devise est <strong>Mobile dans l'élément mobile</strong>, en latin Mobilis in mobili. Elle rappelle que le Nautilus se déplace dans l'eau."},
+      {"q": "Dans le film « Seul sur Mars », comment l'astronaute fabrique-t-il de l'eau ?", "r": "En brûlant de l'hydrogène", "f": ["En faisant fondre du sable", "En pressant des pommes de terre"], "e": "Il fabrique de l'eau <strong>en brûlant de l'hydrogène</strong> : l'hydrogène et l'oxygène se combinent. C'est une vraie réaction chimique."},
+      {"q": "Dans « Les Palmes de M. Schutz », quel couple de savants découvre le radium ?", "r": "Pierre et Marie Curie", "f": ["Louis et Auguste Lumière", "Les frères Montgolfier"], "e": "Ce sont <strong>Pierre et Marie Curie</strong>, en 1898. La pièce de Jean-Noël Fenwick raconte leur découverte avec humour."},
+      {"q": "Dans le roman « Le Rayon vert », de Jules Verne, que cherchent à voir les personnages ?", "r": "Un éclair vert au coucher du soleil", "f": ["Une aurore polaire rouge", "Une éclipse de Lune"], "e": "Ils cherchent à voir <strong>un éclair vert au coucher du soleil</strong>. Ce phénomène rare vient de la façon dont l'air dévie la lumière."},
+      {"q": "Dans le film « Oppenheimer », de Christopher Nolan, quel projet raconte-t-on ?", "r": "La fabrication de la première bombe atomique", "f": ["La conquête de la Lune", "L'invention de l'imprimerie"], "e": "Le film raconte <strong>la fabrication de la première bombe atomique</strong>, pendant la Seconde Guerre mondiale. Il montre les dilemmes du physicien Robert Oppenheimer."},
+      {"q": "Dans « Le Petit Prince », pourquoi la planète du petit prince a-t-elle besoin d'être ramonée ?", "r": "Elle a des volcans", "f": ["Elle a des cheminées", "Elle a des usines"], "e": "Sa planète <strong>a des volcans</strong>, deux en activité et un éteint. Le petit prince les ramone pour qu'ils brûlent doucement."},
+    ],
+  },
+  "43-vivant": {
+    "oeuvre": [
+      {"q": "Quel tableau de Rembrandt montre un médecin qui dissèque un bras devant ses collègues ?", "r": "La Leçon d'anatomie du docteur Tulp", "f": ["La Ronde de nuit", "Les Ambassadeurs"], "e": "C'est <strong>La Leçon d'anatomie du docteur Tulp</strong>, peinte en 1632. On y voit les muscles et les tendons de l'avant-bras."},
+      {"q": "Quel dessin de Léonard de Vinci représente un homme dans un cercle et un carré ?", "r": "L'Homme de Vitruve", "f": ["La Joconde", "La Dame à l'hermine"], "e": "C'est <strong>l'Homme de Vitruve</strong>. Léonard y étudie les proportions du corps humain."},
+      {"q": "Quel peintre a représenté un médecin au chevet d'une enfant malade, dans Science et Charité ?", "r": "Pablo Picasso", "f": ["Claude Monet", "Salvador Dalí"], "e": "C'est <strong>Pablo Picasso</strong>, à quinze ans, en 1897. Le médecin prend le pouls de la malade."},
+      {"q": "Quelle sculpture de Rodin montre un homme assis qui réfléchit, le menton dans la main ?", "r": "Le Penseur", "f": ["Le Baiser", "La Porte de l'Enfer"], "e": "C'est <strong>Le Penseur</strong>. Rodin y montre la force des muscles d'un corps au repos, plongé dans ses pensées."},
+      {"q": "Quel artiste a peint des planches très précises des oiseaux d'Amérique ?", "r": "John James Audubon", "f": ["Vincent van Gogh", "Henri Matisse"], "e": "C'est <strong>John James Audubon</strong>, au dix-neuvième siècle. Ses Oiseaux d'Amérique représentent plus de quatre cents espèces."},
+      {"q": "Quel film d'animation de 2001 explore l'intérieur du corps humain et ses défenses ?", "r": "Osmosis Jones", "f": ["Toy Story", "Shrek"], "e": "C'est <strong>Osmosis Jones</strong>. Un globule blanc y combat un virus, comme un policier poursuit un criminel."},
+    ],
+    "metier": [
+      {"q": "Quel métier consiste à étudier les gènes et l'ADN ?", "r": "Généticien", "f": ["Géologue", "Graphiste"], "e": "C'est le métier de <strong>généticien</strong>. Il étudie l'information héréditaire, transmise des parents aux enfants."},
+      {"q": "Quel métier consiste à préparer et délivrer les médicaments ?", "r": "Pharmacien", "f": ["Infirmier", "Chirurgien"], "e": "C'est le métier de <strong>pharmacien</strong>. Il vérifie l'ordonnance et explique comment prendre le médicament."},
+      {"q": "Quel métier consiste à étudier les fossiles pour reconstituer l'histoire de la vie ?", "r": "Paléontologue", "f": ["Archéologue", "Astronome"], "e": "C'est le métier de <strong>paléontologue</strong>. Les fossiles montrent comment les espèces ont évolué sur des millions d'années."},
+      {"q": "Quel métier consiste à étudier l'alimentation et à conseiller pour bien manger ?", "r": "Diététicien", "f": ["Boulanger", "Cuisinier"], "e": "C'est le métier de <strong>diététicien</strong>. Il aide à équilibrer les repas selon les besoins de chacun."},
+      {"q": "Quel métier consiste à soigner les dents ?", "r": "Dentiste", "f": ["Ophtalmologiste", "Cardiologue"], "e": "C'est le métier de <strong>dentiste</strong>. Les bactéries de la bouche transforment le sucre en acide, qui attaque l'émail des dents."},
+      {"q": "Quel métier consiste à étudier les virus et à mettre au point des vaccins ?", "r": "Virologue", "f": ["Vétérinaire", "Infirmier scolaire"], "e": "C'est le métier de <strong>virologue</strong>. Il étudie comment les virus se multiplient, pour mieux les combattre."},
+    ],
+    "technologie": [
+      {"q": "Quel examen médical utilise un aimant puissant pour voir l'intérieur du corps ?", "r": "L'IRM", "f": ["La radiographie", "L'échographie"], "e": "C'est <strong>l'IRM</strong>, l'imagerie par résonance magnétique. Elle montre très bien le cerveau et les muscles."},
+      {"q": "Quel appareil utilise des ultrasons pour voir un bébé dans le ventre de sa mère ?", "r": "L'échographe", "f": ["Le scanner", "Le stéthoscope"], "e": "C'est <strong>l'échographe</strong>. Les ultrasons rebondissent sur les organes et forment une image."},
+    ],
+    "loisir": [
+      {"q": "Quel sport d'endurance enchaîne la natation, le vélo et la course à pied ?", "r": "Le triathlon", "f": ["Le pentathlon", "Le biathlon"], "e": "C'est <strong>le triathlon</strong>. L'organisme doit fournir de l'énergie aux muscles pendant des heures."},
+      {"q": "Pourquoi les sportifs s'entraînent-ils parfois en altitude ?", "r": "Pour que leur sang transporte mieux l'oxygène", "f": ["Pour voir de beaux paysages", "Pour avoir moins chaud"], "e": "Ils s'entraînent en altitude <strong>pour que leur sang transporte mieux l'oxygène</strong>. Le corps fabrique plus de globules rouges."},
+      {"q": "Quel loisir consiste à faire des séances de yoga ou de relaxation pour se détendre ?", "r": "La relaxation", "f": ["Le karting", "Le paintball"], "e": "C'est <strong>la relaxation</strong>. Respirer lentement fait baisser le rythme du cœur et réduit le stress."},
+      {"q": "Lors d'une course, pourquoi faut-il boire régulièrement ?", "r": "Pour remplacer l'eau perdue par la transpiration", "f": ["Pour courir plus vite", "Pour avoir moins faim"], "e": "Il faut boire <strong>pour remplacer l'eau perdue par la transpiration</strong>. La sueur refroidit le corps en s'évaporant."},
+      {"q": "Quel sport de combat japonais repose sur l'équilibre et les projections ?", "r": "Le judo", "f": ["Le cricket", "Le golf"], "e": "C'est <strong>le judo</strong>. Il demande de la souplesse, de la force et une bonne coordination des muscles."},
+      {"q": "Quel loisir consiste à goûter et reconnaître les saveurs et les arômes ?", "r": "La dégustation", "f": ["La broderie", "Le dessin"], "e": "C'est <strong>la dégustation</strong>. La langue perçoit le sucré, le salé, l'acide, l'amer et l'umami ; le nez fait le reste."},
+    ],
+    "lecture": [
+      {"q": "Dans « Le Gène égoïste », de Richard Dawkins, de quoi parle l'auteur ?", "r": "Du rôle des gènes dans l'évolution", "f": ["De l'histoire de Rome", "De la construction des ponts"], "e": "Dawkins parle <strong>du rôle des gènes dans l'évolution</strong>. Le livre a rendu ces idées accessibles au grand public."},
+    ],
+  },
+  "43-technique": {
+    "oeuvre": [
+      {"q": "Quel artiste coréen a créé des œuvres faites d'écrans de télévision ?", "r": "Nam June Paik", "f": ["Claude Monet", "Auguste Rodin"], "e": "C'est <strong>Nam June Paik</strong>, le père de l'art vidéo. Il assemblait des téléviseurs comme des sculptures."},
+      {"q": "Quel film de Stanley Kubrick met en scène HAL, un ordinateur qui prend le contrôle d'un vaisseau ?", "r": "2001, l'Odyssée de l'espace", "f": ["Les Temps modernes", "Le Kid"], "e": "C'est <strong>2001, l'Odyssée de l'espace</strong>, en 1968. HAL refuse d'obéir aux astronautes."},
+      {"q": "Quel film de Fritz Lang, en 1927, montre une ville du futur et une femme robot ?", "r": "Metropolis", "f": ["Nosferatu", "Le Cabinet du docteur Caligari"], "e": "C'est <strong>Metropolis</strong>. Son robot Maria est l'un des premiers robots du cinéma."},
+      {"q": "Quel artiste suisse a réalisé des sculptures avec des machines qui bougent toutes seules, les Méta-matics ?", "r": "Jean Tinguely", "f": ["Auguste Rodin", "Aristide Maillol"], "e": "C'est <strong>Jean Tinguely</strong>. Ses Méta-matics sont des machines qui dessinent toutes seules."},
+      {"q": "Quel tableau de Robert Delaunay rend hommage à Louis Blériot et à l'aviation ?", "r": "Hommage à Blériot", "f": ["La Tour de Babel", "Les Nymphéas"], "e": "C'est <strong>Hommage à Blériot</strong>, peint en 1914. Ses cercles de couleur évoquent les hélices et le ciel."},
+      {"q": "Quel film d'animation japonais montre un garçon dans un monde virtuel, sur Internet ?", "r": "Summer Wars", "f": ["Mon voisin Totoro", "Princesse Mononoké"], "e": "C'est <strong>Summer Wars</strong>, de Mamoru Hosoda. Une intelligence artificielle y menace le monde réel."},
+    ],
+    "metier": [
+      {"q": "Quel métier consiste à protéger les ordinateurs et les réseaux contre les pirates ?", "r": "Expert en cybersécurité", "f": ["Électricien", "Mécanicien"], "e": "C'est le métier d'<strong>expert en cybersécurité</strong>. Il cherche les failles avant que des pirates ne les trouvent."},
+      {"q": "Quel métier consiste à concevoir des robots ?", "r": "Roboticien", "f": ["Chaudronnier", "Cordonnier"], "e": "C'est le métier de <strong>roboticien</strong>. Il associe la mécanique, l'électronique et l'informatique."},
+    ],
+    "loisir": [
+      {"q": "Quel loisir consiste à créer ses propres jeux vidéo ?", "r": "La programmation de jeux", "f": ["La poterie", "La couture"], "e": "C'est <strong>la programmation de jeux</strong>. Avec des logiciels gratuits, on peut créer un jeu simple dès le collège."},
+      {"q": "Quel sport électronique se pratique en compétition sur des jeux vidéo ?", "r": "L'e-sport", "f": ["Le curling", "L'escrime"], "e": "C'est <strong>l'e-sport</strong>. Des tournois réunissent des milliers de spectateurs, dans des salles ou en ligne."},
+      {"q": "Quel atelier partagé permet de fabriquer des objets avec une imprimante 3D ?", "r": "Un fablab", "f": ["Une boulangerie", "Un vestiaire"], "e": "C'est <strong>un fablab</strong>, un laboratoire de fabrication ouvert à tous. On y trouve des imprimantes 3D et des découpeuses laser."},
+      {"q": "Quel loisir consiste à piloter un drone en course, avec des lunettes vidéo ?", "r": "La course de drones", "f": ["Le parapente", "Le deltaplane"], "e": "C'est <strong>la course de drones</strong>. Le pilote voit comme s'il était à bord, grâce à la caméra."},
+      {"q": "Quel concours invite les collégiens à programmer des robots chaque année ?", "r": "Un concours de robotique", "f": ["Un concours de chant", "Un concours de pâtisserie"], "e": "C'est <strong>un concours de robotique</strong>. Les équipes construisent et programment des robots pour réussir des épreuves."},
+      {"q": "Quel loisir consiste à résoudre des énigmes enfermé dans une pièce, en équipe ?", "r": "L'escape game", "f": ["Le bowling", "Le karaoké"], "e": "C'est <strong>l'escape game</strong>. Certains utilisent des capteurs et des mécanismes électroniques pour ouvrir les portes."},
+    ],
+    "lecture": [
+      {"q": "Dans « 1984 », de George Orwell, qu'est-ce que le télécran ?", "r": "Un écran qui surveille les habitants", "f": ["Une télévision de divertissement", "Un ordinateur de jeux"], "e": "C'est <strong>un écran qui surveille les habitants</strong>, chez eux. Il montre comment la technologie peut servir une dictature."},
+      {"q": "Dans le film « Her », de qui le héros tombe-t-il amoureux ?", "r": "D'une intelligence artificielle", "f": ["D'une actrice", "D'un robot de cuisine"], "e": "Il tombe amoureux <strong>d'une intelligence artificielle</strong>, qui parle avec lui. Le film interroge notre relation aux machines."},
+      {"q": "Dans le film « Matrix », qu'est-ce que la Matrice ?", "r": "Un monde virtuel créé par des machines", "f": ["Une ville sous la mer", "Un jeu de société"], "e": "La Matrice est <strong>un monde virtuel créé par des machines</strong>, pour tromper les humains. Le héros, Neo, découvre la vérité."},
+    ],
+  },
+};
