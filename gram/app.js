@@ -52,7 +52,7 @@ function versLeTableau() {
    v122 : la voix traduit en phrases les « + » et les « = » des formules (voir formulesEnMots).
    v121 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation,
    fiche du joueur, scores) ; le choix droitier / gaucher est aussi dans Mes paramètres techniques.*/
-const APP_VERSION = 'v166';
+const APP_VERSION = 'v167';
 
 const $ = (id) => document.getElementById(id);
 
@@ -9503,7 +9503,7 @@ try { dessinePortail(); } catch (e) {}
   @media (max-width:520px){.th-pave>summary .th-img{width:44px;height:44px;flex-basis:44px}.th-pave>summary .th-titre{font-size:1rem}}`;
   document.head.appendChild(st);
   const EMO = { mots: '🔤', temps: '⏳', phrase: '✍️' };
-  const cachees = () => { try { return JSON.parse(localStorage.getItem('mnemo-affichage-prolongements') || '[]'); } catch (e) { return []; } };
+  const cachees = () => { try { const v = localStorage.getItem('mnemo-affichage-prolongements-gram'); return JSON.parse(v == null ? (localStorage.getItem('mnemo-affichage-prolongements') || '[]') : v); } catch (e) { return []; } };   /* 30 déc. 2026 : un choix par appli */
   const sorteDe = (sv) => (sv && sv.sorte) || (sv && sv.oeuvre ? 'oeuvre' : 'personnage');
   const estEx = (e) => !e.savant && !e.bilan && !e.cours && !e.bilanTexte && !e.bilanQuiz && !e.avenir;
   const bouton = (cl, attrs, nom, titre) => `<button type="button" class="home-mode-button${cl}" ${attrs}><span class="label"><strong>${nom}</strong><br>${titre}</span></button>`;

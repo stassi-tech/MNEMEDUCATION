@@ -10,7 +10,7 @@
   <meta name="description" content="Le super quiz de Mneméducation : français, mathématiques, sciences, histoire, géographie, culture et arts, du CE1 à la 3e." />
   <link rel="icon" href="icone.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#22352b" />
-  <link rel="stylesheet" href="style.css?v=9" />
+  <link rel="stylesheet" href="style.css?v=10" />
   <!-- le compte : le même service que les applications Mneméducation (connexion par e-mail) -->
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -43,33 +43,26 @@
       <p class="aide">Un seul niveau, ou plusieurs pour un super quiz cumulatif.</p>
       <div class="niveaux" id="niveaux"></div>
 
-      <h2 class="etape">2. Combien de questions ?</h2>
-      <p class="aide">Pour la partie rapide et pour une seule matière.</p>
+      <h2 class="etape">2. Tes matières</h2>
+      <p class="aide">Toutes cochées, c'est le vrai super quiz. Touche une matière pour la laisser de côté.</p>
+      <div class="matieres" id="matieres"></div>
+      <p class="culture-choix" id="culture-choix"></p>
+
+      <h2 class="etape">3. Combien de questions ?</h2>
       <div class="niveaux" id="nombres"></div>
+      <div class="sources-bloc"><span class="sources-titre" id="etape-source">Lesquelles :</span><div class="sources" id="sources"></div></div>
 
-      <h2 class="etape" id="etape-source">3. Quelles questions ?</h2>
-      <div class="sources" id="sources"></div>
-
-      <h2 class="etape">4. Choisis ton jeu</h2>
       <div class="jeux">
+        <button type="button" class="jeu jeu-jouer" data-mode="rapide">
+          <span class="jeu-ico">▶</span><span class="jeu-nom">Jouer</span>
+          <span class="jeu-txt">Le nombre de questions que tu as choisi, dans tes matières.</span>
+        </button>
         <button type="button" class="jeu" data-mode="defi">
           <span class="jeu-ico">🏆</span><span class="jeu-nom">Le grand défi</span>
-          <span class="jeu-txt">La roue choisit la matière. Deux bonnes réponses dans une matière : tu gagnes sa part. Gagne les six parts !</span>
-        </button>
-        <button type="button" class="jeu" data-mode="rapide">
-          <span class="jeu-ico">⚡</span><span class="jeu-nom">Partie rapide</span>
-          <span class="jeu-txt">Le nombre de questions que tu as choisi, toutes matières mélangées.</span>
-        </button>
-        <button type="button" class="jeu" data-mode="matiere">
-          <span class="jeu-ico">🎯</span><span class="jeu-nom">Une seule matière</span>
-          <span class="jeu-txt">Le nombre de questions que tu as choisi, dans la matière de ton choix.</span>
-        </button>
-        <button type="button" class="jeu" data-mode="bilan">
-          <span class="jeu-ico">📊</span><span class="jeu-nom">Mon bilan</span>
-          <span class="jeu-txt">Les questions que tu as réussies, et celles qu'il te reste à revoir.</span>
+          <span class="jeu-txt">La roue choisit la matière parmi les six. Deux bonnes réponses dans une matière : tu gagnes sa part. Gagne les six parts !</span>
         </button>
       </div>
-      <div class="matieres hidden" id="matieres"></div>
+      <button type="button" class="lien-bilan" data-mode="bilan">📊 Mon bilan : les questions que tu as réussies, et celles qu'il te reste à revoir</button>
       <p class="compte" id="compte"></p>
       <p class="records" id="records"></p>
       <p class="aide" id="compte-etat"></p>
@@ -127,10 +120,10 @@
     </section>
   </main>
 
-  <script src="../version.js?v=182"></script>
+  <script src="../version.js?v=183"></script>
 
   <script defer src="../prononciation.js?v=9"></script>
-  <script defer src="app.js?v=21"></script>
+  <script defer src="app.js?v=22"></script>
   <script defer src="../loupe.js?v=1"></script>
 </body>
 </html>

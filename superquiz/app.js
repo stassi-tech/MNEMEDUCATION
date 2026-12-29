@@ -27,7 +27,13 @@
    refaite à partir des applications elles-mêmes : exactement leurs questions (quiz, exercices, diaporamas, culture), plus de
    questions fabriquées à part. Chacune garde son lien avec l'application (liens.js) : ce que l'atelier y change s'applique
    en direct. Les questions qui existaient déjà gardent leur identifiant : le bilan des joueurs ne bouge pas. */
-const APP_VERSION = 'v20';
+/* v21 (30 déc. 2026, demande de Stéphane) :
+   - le super quiz suit les PROLONGEMENTS CULTURELS choisis dans chaque appli (« Ton parcours », un choix par appli) :
+     une question de diaporama ou de prolongement dont la sorte (personnage, œuvre d'art, métier, technologie, loisir,
+     lire et voir) est décochée dans son appli n'est pas posée (sortes.js dit la sorte, liens.js l'appli) ;
+   - un accueil plus simple : le niveau, les matières (toutes cochées au départ), le nombre de questions, puis
+     « Jouer » ou « Le grand défi » ; le bilan devient un lien. */
+const APP_VERSION = 'v21';
 const $ = (id) => document.getElementById(id);
 const CATS = {
   fr: { nom: 'Français', court: 'Français', coul: '#9a5b2a' },
@@ -56,17 +62,30 @@ const plat = (t) => String(t == null ? '' : t).replace(/<[^>]+>/g, ' ').replace(
 const esc = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const nb = (n) => n.toLocaleString('fr-FR');
 
-let reglages = Object.assign({ niveaux: ['ce'], nombre: 20, source: 'hasard' }, lit(CLE, {}));
+let reglages = Object.assign({ niveaux: ['ce'], nombre: 20, source: 'hasard', cats: ORDRE_CATS.slice() }, lit(CLE, {}));
+if (!Array.isArray(reglages.cats) || !reglages.cats.length) reglages.cats = ORDRE_CATS.slice();
 if (!Array.isArray(reglages.niveaux) || !reglages.niveaux.length) reglages.niveaux = ['ce'];
 
 /* ---------- les questions (un fichier par niveau, chargé à la demande) ---------- */
 const charges = {};   /* une promesse par niveau : un fichier n'est jamais chargé deux fois, même si on le demande deux fois de suite */
 function chargeNiveaux(L) {
-  return Promise.all(L.map((n) => charges[n] || (charges[n] = new Promise((ok, ko) => {
-    const s = document.createElement('script'); s.src = `questions-${n}.js?v=21`;
+  return Promise.all([...L.map((n) => charges[n] || (charges[n] = new Promise((ok, ko) => {
+    const s = document.createElement('script'); s.src = `questions-${n}.js?v=22`;
     s.onload = ok; s.onerror = () => { delete charges[n]; ko(); }; document.head.appendChild(s);
-  }))));
+  }))), chargeLiens(), chargeSortes()]);
 }
+/* v21 : la sorte de chaque question de prolongement culturel (sortes.js), et les choix de chaque appli */
+let SORTES_P = null;
+const chargeSortes = () => SORTES_P || (SORTES_P = new Promise((ok) => {
+  const sc = document.createElement('script'); sc.src = 'sortes.js?v=1'; sc.onload = () => ok(); sc.onerror = () => ok(); document.head.appendChild(sc);
+}));
+const APPS_NOMS = { histogeo: 'histoire-géo', sciences: 'sciences', maths: 'maths', textes: 'textes', ortho: 'orthographe', gram: 'grammaire' };
+const SORTES_NOMS = { personnage: 'personnages', oeuvre: 'œuvres d\'art', metier: 'métiers', technologie: 'technologie', loisir: 'loisirs', lecture: 'lire et voir' };
+const cacheesApp = (app) => { try { const v = localStorage.getItem(`mnemo-affichage-prolongements-${app}`); return JSON.parse(v == null ? (localStorage.getItem('mnemo-affichage-prolongements') || '[]') : v) || []; } catch (e) { return []; } };
+const gardeCulture = (q) => {
+  const so = (window.SQ_SORTES || {})[q[0]]; if (!so) return true;
+  const l = (window.SQ_LIENS || {})[q[0]]; return !(l && cacheesApp(l[0]).includes(so));
+};
 const toutes = () => window.SQ_Q || [];
 
 /* ---------- v16 (29 déc. 2026, demande de Stéphane : « les questions du super quiz doivent être les mêmes que les questions
@@ -126,7 +145,9 @@ function commeLAppli(q) {
   c[8] = fig; c[9] = imgsC;
   DEJA.set(q, c); return c;
 }
-const reserve = () => toutes().filter((q) => reglages.niveaux.includes(q[2]));
+const reserve = () => toutes().filter((q) => reglages.niveaux.includes(q[2]) && gardeCulture(q));
+const catsChoisies = () => ORDRE_CATS.filter((c) => reglages.cats.includes(c));
+const reserveCats = () => reserve().filter((q) => reglages.cats.includes(q[1]));
 
 /* ---------- LE BILAN : ce que le joueur a réussi, ce qu'il doit revoir ---------- */
 let auth = null, db = null, compte = null;
@@ -245,12 +266,19 @@ function dessineAccueil() {
   }));
   $('nombres').innerHTML = NOMBRES.map((n) => `<button type="button" class="niveau petit${reglages.nombre === n ? ' on' : ''}" data-nb="${n}">${n}</button>`).join('');
   $('nombres').querySelectorAll('[data-nb]').forEach((b) => b.addEventListener('click', () => { reglages.nombre = Number(b.dataset.nb); ecrit(CLE, reglages); dessineAccueil(); }));
-  $('matieres').innerHTML = ORDRE_CATS.map((c) => `<button type="button" class="matiere" data-c="${c}" style="background:${CATS[c].coul}">${CATS[c].nom}</button>`).join('');
-  $('matieres').querySelectorAll('.matiere').forEach((b) => b.addEventListener('click', () => commence('matiere', b.dataset.c)));
+  /* v21 : les matières se cochent (toutes au départ) : décocher, c'est laisser une matière de côté pour « Jouer » */
+  $('matieres').innerHTML = ORDRE_CATS.map((c) => { const on = reglages.cats.includes(c); return `<button type="button" class="matiere${on ? ' on' : ''}" data-c="${c}" aria-pressed="${on}" style="--c:${CATS[c].coul}">${on ? '✓ ' : ''}${CATS[c].nom}</button>`; }).join('');
+  $('matieres').querySelectorAll('.matiere').forEach((b) => b.addEventListener('click', () => {
+    const c = b.dataset.c; const L = reglages.cats.includes(c) ? reglages.cats.filter((x) => x !== c) : [...reglages.cats, c];
+    if (!L.length) return;
+    reglages.cats = ORDRE_CATS.filter((x) => L.includes(x)); ecrit(CLE, reglages); dessineAccueil();
+  }));
+  dessineCulture();
   chargeNiveaux(reglages.niveaux).then(() => {
-    const R = reserve();
+    const R = reserveCats();
     const ok = R.filter((q) => prog.ok[q[0]]).length;
-    $('compte').innerHTML = `<strong>${nb(R.length)}</strong> questions pour ${reglages.niveaux.length > 1 ? 'ces niveaux' : 'ce niveau'} · tu en as déjà réussi <strong>${nb(ok)}</strong>.`;
+    const toutes6 = reglages.cats.length === ORDRE_CATS.length;
+    $('compte').innerHTML = `<strong>${nb(R.length)}</strong> questions pour ${reglages.niveaux.length > 1 ? 'ces niveaux' : 'ce niveau'}${toutes6 ? '' : (reglages.cats.length > 1 ? ' et ces matières' : ' et cette matière')} · tu en as déjà réussi <strong>${nb(ok)}</strong>.`;
     $('sources').innerHTML = SOURCES.map((s) => {
       const n = poolSource(R, s.id).length, vide = s.id !== 'hasard' && !n;
       return `<button type="button" class="source${reglages.source === s.id ? ' on' : ''}${vide ? ' vide' : ''}" data-s="${s.id}"${vide ? ' disabled' : ''}><b>${s.nom}</b><small>${s.id === 'memes' ? (n ? `${n} questions` : 'aucune partie encore') : `${nb(n)} ${s.aide}`}</small></button>`;
@@ -261,9 +289,17 @@ function dessineAccueil() {
   const rec = lit(CLE_REC, {}); const k = reglages.niveaux.join('+');
   $('records').textContent = rec[k] ? `Ton record au grand défi pour ${reglages.niveaux.length > 1 ? 'ces niveaux' : 'ce niveau'} : les six parts en ${rec[k]} questions.` : '';
 }
-document.querySelectorAll('.jeu').forEach((b) => b.addEventListener('click', () => {
-  if (b.dataset.mode === 'matiere') { $('matieres').classList.toggle('hidden'); return; }
+/* v21 : la ligne qui rappelle les choix de prolongements culturels de chaque appli */
+function dessineCulture() {
+  const z = $('culture-choix'); if (!z) return;
+  const L = Object.keys(APPS_NOMS).map((a) => [a, cacheesApp(a)]).filter(([, c]) => c.length);
+  if (!L.length) { z.innerHTML = '🎭 Le super quiz suit les <strong>prolongements culturels</strong> que tu choisis dans chaque appli («\u00a0Ton parcours\u00a0»). Pour l\'instant, tu les as tous gardés.'; return; }
+  const dit = ([a, c]) => { const tous = Object.keys(SORTES_NOMS).every((s) => c.includes(s)); return `${APPS_NOMS[a]} : ${tous ? 'aucun prolongement' : `sans ${c.map((s) => SORTES_NOMS[s] || s).join(', ')}`}`; };
+  z.innerHTML = `🎭 Le super quiz suit les <strong>prolongements culturels</strong> que tu as choisis dans chaque appli («\u00a0Ton parcours\u00a0») : ${L.map(dit).join(' ; ')}. Les questions de ce que tu as laissé de côté ne sont pas posées.`;
+}
+document.querySelectorAll('.jeu, .lien-bilan').forEach((b) => b.addEventListener('click', () => {
   if (b.dataset.mode === 'bilan') { montreBilan(); return; }
+  if (b.dataset.mode === 'rapide' && reglages.cats.length === 1) { commence('matiere', reglages.cats[0]); return; }
   commence(b.dataset.mode);
 }));
 
@@ -275,6 +311,7 @@ function commence(mode, cat, liste) {
     const R = liste ? toutes().filter((q) => liste.includes(q[0])) : reserve();
     let pool = liste ? R : poolSource(R, reglages.source);
     if (cat) pool = pool.filter((q) => q[1] === cat);
+    else if (mode === 'rapide' && !liste) pool = pool.filter((q) => reglages.cats.includes(q[1]));   /* v21 : les matières cochées */
     if (!pool.length && mode !== 'defi') { alert('Il n\'y a plus de questions de ce type pour ce choix. Change de niveau ou choisis « Au hasard ».'); return; }
     const total = mode === 'defi' ? 0 : (reglages.source === 'memes' && !liste ? pool.length : Math.min(liste ? pool.length : reglages.nombre, pool.length));
     P = { mode, cat, pool, vues: new Set(), n: 0, bonnes: 0, parts: {}, points: {}, parCat: {}, total, posees: [] };
@@ -287,9 +324,10 @@ function commence(mode, cat, liste) {
 function tire(cat) {
   if (P.ordre && P.ordre.length) { const q = P.ordre.shift(); P.vues.add(q); return q; }
   let L = P.pool.filter((q) => (!cat || q[1] === cat) && !P.vues.has(q));
-  if (!L.length) L = reserve().filter((q) => (!cat || q[1] === cat) && !P.vues.has(q));   /* le choix est épuisé : toutes les questions */
-  if (!L.length) { P.vues = new Set(); L = reserve().filter((q) => !cat || q[1] === cat); }
-  if (!cat && P.mode === 'rapide') { const c = ORDRE_CATS[P.n % ORDRE_CATS.length]; const L2 = L.filter((q) => q[1] === c); if (L2.length) L = L2; }   /* on alterne les matières */
+  const base = () => (P.mode === 'rapide' ? reserveCats() : reserve());   /* v21 : en partie rapide, seulement les matières cochées */
+  if (!L.length) L = base().filter((q) => (!cat || q[1] === cat) && !P.vues.has(q));   /* le choix est épuisé : toutes les questions */
+  if (!L.length) { P.vues = new Set(); L = base().filter((q) => !cat || q[1] === cat); }
+  if (!cat && P.mode === 'rapide') { const CC = catsChoisies(); const c = CC[P.n % CC.length]; const L2 = L.filter((q) => q[1] === c); if (L2.length) L = L2; }   /* on alterne les matières */
   const q = L[Math.floor(Math.random() * L.length)]; P.vues.add(q); return q;
 }
 function progression() {

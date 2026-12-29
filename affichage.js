@@ -26,11 +26,14 @@
     { id: 'loisir', nom: 'Loisirs', icone: '⚽' },
     { id: 'lecture', nom: 'Lire et voir', icone: '📚' },
   ];
-  const CLE = 'mnemo-affichage-prolongements';
-  const caches = () => { try { return JSON.parse(localStorage.getItem(CLE) || '[]'); } catch (e) { return []; } };
   /* v2 : les diaporamas et prolongements déjà faits qui relèvent de la technologie (par appli : en histoire-géo,
      « moulin » est Jean Moulin, pas le moulin à vent !). Les nouveaux porteront directement sorte: 'technologie'. */
   const APP = (location.pathname.match(/\/(histogeo|sciences|maths|textes|ortho|gram)\//) || [])[1] || '';
+  /* v60 (30 déc. 2026, demande de Stéphane) : le choix des prolongements se fait APPLI PAR APPLI (aucun prolongement en
+     orthographe, certains en histoire-géo…). Une clé par appli ; tant qu'une appli n'a pas encore de choix à elle, elle
+     reprend l'ancien choix commun. Le super quiz lit ces mêmes clés. */
+  const CLE = APP ? `mnemo-affichage-prolongements-${APP}` : 'mnemo-affichage-prolongements';
+  const caches = () => { try { const v = localStorage.getItem(CLE); return JSON.parse(v == null ? (localStorage.getItem('mnemo-affichage-prolongements') || '[]') : v); } catch (e) { return []; } };
   const TECHNO = { sciences: ['moulin'], maths: ['ce-temps-ancien'] };
   const ev = (n) => { try { return (0, eval)(n); } catch (e) { return undefined; } };
 
@@ -226,7 +229,7 @@
     if (!z) { z = document.createElement('div'); z.id = 'mnemo-affichage'; note.insertAdjacentElement('afterend', z); }
     z.dataset.sig = sig;
     const C = caches();
-    z.innerHTML = `<div class="mnemo-aff-tete"><strong>Ton parcours</strong> — Mneméducation te propose de relier ce que tu apprends à l'école à la culture : l'art, les grands personnages, la technologie, les métiers, les loisirs, les livres et les films. Choisis ce qui apparaît entre les exercices :</div>
+    z.innerHTML = `<div class="mnemo-aff-tete"><strong>Ton parcours</strong> — Mneméducation te propose de relier ce que tu apprends à l'école à la culture : l'art, les grands personnages, la technologie, les métiers, les loisirs, les livres et les films. Choisis ce qui apparaît entre les exercices <em>de cette appli</em> (le super quiz suivra ce choix) :</div>
       <div class="mnemo-aff-cases">${presentes.map((s) => `<label class="mnemo-aff sorte-${s.id}"><input type="checkbox" data-sorte-aff="${s.id}"${C.includes(s.id) ? '' : ' checked'} /> ${s.icone} ${s.nom}</label>`).join('')}
       <button type="button" class="mnemo-aff-bouton" data-aff-tout="1">Tout afficher (conseillé)</button><button type="button" class="mnemo-aff-bouton discret" data-aff-tout="0">Seulement les exercices</button></div>
       ${etat(presentes)}`;

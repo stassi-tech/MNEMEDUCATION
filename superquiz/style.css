@@ -143,3 +143,19 @@ main { padding:20px 14px 40px; }
 .correction { text-align:justify; text-indent:1.6em; }
 .correction * { text-indent:0; }
 .correction :is(figure, figcaption, .mnemo-images, .sq-images) { text-align:center; }
+
+/* v10 (30 déc. 2026) : accueil simplifié — matières à cocher, deux jeux, le bilan en lien, la ligne des prolongements */
+.matiere { background:#fff !important; color:var(--c) !important; border:2px solid var(--c) !important; opacity:.75; }
+.matiere.on { background:var(--c) !important; color:#fff !important; opacity:1; }
+.culture-choix { font:.86rem/1.45 Arial,sans-serif; color:var(--muted); max-width:640px; margin:10px auto 0; }
+.culture-choix strong { color:#c2417a; }
+.sources-bloc { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px; margin-top:12px; font-family:Arial,sans-serif; }
+.sources-titre { font-size:.85rem; color:var(--muted); }
+.sources-bloc .sources { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; }
+.sources-bloc .source { flex-direction:row; align-items:baseline; gap:6px; padding:5px 12px; border-radius:18px; border-width:1px; }
+.sources-bloc .source b { font-size:.82rem; } .sources-bloc .source small { font-size:.74rem; }
+.jeux { grid-template-columns:2fr 1fr !important; margin-top:22px; }
+.jeu-jouer { background:var(--accent); border-color:var(--accent); color:#fff; padding:22px 12px; }
+.jeu-jouer .jeu-nom { font-size:1.4rem; } .jeu-jouer .jeu-txt { color:rgba(255,255,255,.88); } .jeu-jouer .jeu-ico { font-size:2.2rem; }
+.lien-bilan { display:block; margin:14px auto 4px; background:none; border:0; color:var(--accent-dark); font:700 .92rem Arial,sans-serif; text-decoration:underline; cursor:pointer; }
+@media (max-width:640px) { .jeux { grid-template-columns:1fr !important; } }

@@ -13,7 +13,7 @@
    Un thème = un exercice du parcours (l'ordre est celui de THEMES_MOTS quand il existe, sinon celui des exercices),
    avec les diaporamas qui le suivent dans le parcours.
    Les six « boutons culturels » sont ceux de « Ton parcours » (affichage.js) : personnages, œuvres d'art, métiers,
-   technologie, loisirs, lire et voir. Ce qui est décoché est rangé dans localStorage, clé mnemo-affichage-prolongements.
+   technologie, loisirs, lire et voir. Ce qui est décoché est rangé dans localStorage, clé mnemo-affichage-prolongements-<appli> (un choix par appli depuis le 30 déc. 2026).
    ====================================================================================== */
 (function presentationParTheme() {
   if (/[?&]atelier=1/.test(location.search)) return;
@@ -72,7 +72,7 @@
     if (n) q.enonce = String(q.enonce).replace('>Question de culture<', `>Question de culture<span class="mm-ctx"> · diaporama : ${String(n).replace(/[<>]/g, '')}</span><`);
   });
   const estExercice = (e) => !e.savant && !e.prolongement && !e.bilan && !e.bilanTexte && !e.quizCours && !e.avenir && !e.themes && !e.oral && !e.mix && !e.rapide && !e.culture && !e.bilanQuiz && !(e.quiz && !e.gen && RICHE);
-  const sortesCachees = () => { try { return JSON.parse(localStorage.getItem('mnemo-affichage-prolongements') || '[]'); } catch (e) { return []; } };
+  const sortesCachees = () => { try { const v = localStorage.getItem(`mnemo-affichage-prolongements-${APP}`); return JSON.parse(v == null ? (localStorage.getItem('mnemo-affichage-prolongements') || '[]') : v); } catch (e) { return []; } };   /* 30 déc. 2026 : un choix par appli */
   const sorteFilm = (f) => {
     if (f.sorte) return f.sorte;
     const sv = (SAVANTS || []).find((x) => x.id === f.savant) || {};
