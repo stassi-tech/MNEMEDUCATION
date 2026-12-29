@@ -70,7 +70,7 @@
          la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
          Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v52';
+const APP_VERSION = 'v53';
 
 
 const $ = (id) => document.getElementById(id);
@@ -11060,4 +11060,153 @@ window.mnemoVoirHorsQuiz = function (cle, titre) {
     }
   } catch (e) { console.warn(e); }
   return false;
+};
+
+
+/* ============================================================
+   LA BATTERIE DE CULTURE DU SUPER QUIZ (29 déc. 2026, Stéphane : « équilibrer les différentes parties… au moins 3
+   prolongations culturelles par partie »). Pour chaque partie, des questions de culture rangées par sorte (personnage,
+   oeuvre, metier, technologie, loisir, lecture), là où les diaporamas n'en donnaient pas trois. Le super quiz
+   ne prend que les sortes cochées dans « Ton parcours ». Elles se corrigent dans l'atelier des questions, comme les autres.
+   ============================================================ */
+const CULTURE_SUPER = {
+  "ce-lire": {
+    "technologie": [
+      {"q": "Quel appareil permet de lire des livres numériques sur un écran qui ressemble à du papier ?", "r": "La liseuse", "f": ["La console de jeux", "Le four à micro-ondes"], "e": "C'est <strong>la liseuse</strong>. Elle peut contenir des centaines de livres."},
+      {"q": "Comment s'appelle un livre lu à voix haute et enregistré, que l'on écoute avec un casque ?", "r": "Un livre audio", "f": ["Un livre-jeu", "Un album photo"], "e": "C'est <strong>un livre audio</strong>. Un comédien lit l'histoire en changeant de voix pour chaque personnage."},
+      {"q": "Grâce à quelle invention de Gutenberg les livres sont-ils devenus beaucoup plus nombreux ?", "r": "L'imprimerie", "f": ["La radio", "Le téléphone"], "e": "C'est grâce à <strong>l'imprimerie</strong>. Avant, chaque livre était recopié à la main."},
+    ],
+  },
+  "ce-dire": {
+    "oeuvre": [
+      {"q": "Dans quel grand bâtiment de Paris, au plafond peint par Chagall, joue-t-on des opéras et des ballets ?", "r": "L'Opéra Garnier", "f": ["La tour Eiffel", "Le Louvre"], "e": "C'est <strong>l'Opéra Garnier</strong>. Le plafond de sa grande salle a été peint par Marc Chagall en 1964."},
+      {"q": "Quel tableau de Léonard de Vinci montre une dame au sourire mystérieux ?", "r": "La <em>Joconde</em>", "f": ["La <em>Liberté guidant le peuple</em>", "Les <em>Tournesols</em>"], "e": "C'est <strong>la <em>Joconde</em></strong>, exposée au Louvre. Beaucoup se demandent ce que dit son sourire."},
+      {"q": "Quelle sculpture d'Auguste Rodin montre un homme assis, le menton sur la main, en train de réfléchir ?", "r": "<em>Le Penseur</em>", "f": ["<em>La Vénus de Milo</em>", "<em>Le Discobole</em>"], "e": "C'est <strong><em>Le Penseur</em></strong>. On le voit au musée Rodin, à Paris."},
+    ],
+    "metier": [
+      {"q": "Quel métier consiste à jouer des rôles au théâtre ou au cinéma ?", "r": "Comédien", "f": ["Mécanicien", "Pâtissier"], "e": "C'est le métier de <strong>comédien</strong>. Il apprend son texte par cœur et le dit avec le ton juste."},
+      {"q": "Quel métier consiste à présenter les informations à la radio ou à la télévision ?", "r": "Présentateur", "f": ["Facteur", "Fleuriste"], "e": "C'est le métier de <strong>présentateur</strong>. Il doit parler clairement, sans aller trop vite."},
+      {"q": "Quel métier consiste à raconter des contes et des histoires devant un public ?", "r": "Conteur", "f": ["Coiffeur", "Plombier"], "e": "C'est le métier de <strong>conteur</strong>. Il fait vivre l'histoire avec sa voix et ses gestes."},
+    ],
+    "technologie": [
+      {"q": "Quel appareil, inventé à la fin du XIXe siècle, a permis d'entendre une voix à des kilomètres de distance ?", "r": "Le téléphone", "f": ["La boussole", "Le télescope"], "e": "C'est <strong>le téléphone</strong>. Alexander Graham Bell l'a fait breveter en 1876."},
+      {"q": "Quel appareil grossit le son de la voix pour qu'une grande salle puisse l'entendre ?", "r": "Le micro", "f": ["La lampe", "Le ventilateur"], "e": "C'est <strong>le micro</strong>, branché sur des haut-parleurs."},
+      {"q": "Quel appareil, inventé par Thomas Edison, a enregistré la voix pour la première fois ?", "r": "Le phonographe", "f": ["La télévision", "L'ordinateur"], "e": "C'est <strong>le phonographe</strong>, en 1877. Edison y a enregistré une comptine."},
+    ],
+    "loisir": [
+      {"q": "Quel spectacle met en scène de petits personnages animés par une main cachée, comme Guignol ?", "r": "Les marionnettes", "f": ["Le cirque", "Le cinéma"], "e": "Ce sont <strong>les marionnettes</strong>. Guignol est né à Lyon, il y a plus de deux cents ans."},
+      {"q": "Dans quel jeu fait-on deviner un mot ou un film uniquement par des gestes, sans parler ?", "r": "Le mime", "f": ["Le pendu", "Le loto"], "e": "C'est <strong>le mime</strong>. Les gestes et le visage remplacent les mots."},
+      {"q": "Comment s'appelle une petite chanson ou un poème que l'on dit pour savoir qui sera « le loup » ?", "r": "Une comptine", "f": ["Une fable", "Un roman"], "e": "C'est <strong>une comptine</strong>, comme « Am stram gram »."},
+    ],
+    "lecture": [
+      {"q": "Quel petit ours en peluche, créé par A. A. Milne, adore le miel ?", "r": "Winnie l'ourson", "f": ["Paddington", "Baloo"], "e": "C'est <strong>Winnie l'ourson</strong>, qui vit dans la forêt des Rêves bleus."},
+      {"q": "Dans le conte, que dit le loup au Petit Chaperon rouge quand elle lui demande pourquoi il a de si grandes dents ?", "r": "« C'est pour mieux te manger ! »", "f": ["« C'est pour mieux te voir ! »", "« C'est pour mieux t'entendre ! »"], "e": "Il répond <strong>« C'est pour mieux te manger ! »</strong>. On joue souvent ce dialogue à deux voix."},
+      {"q": "Dans <em>Le Corbeau et le Renard</em>, que tient le corbeau dans son bec ?", "r": "Un fromage", "f": ["Une pomme", "Un ver de terre"], "e": "Il tient <strong>un fromage</strong>. Le renard le flatte pour qu'il ouvre le bec et le laisse tomber."},
+    ],
+  },
+  "cm-lire": {
+    "metier": [
+      {"q": "Quel métier consiste à vendre des livres et à conseiller les lecteurs dans une boutique ?", "r": "Libraire", "f": ["Bibliothécaire", "Imprimeur"], "e": "C'est le métier de <strong>libraire</strong>. Le bibliothécaire, lui, prête les livres."},
+      {"q": "Quel métier consiste à dessiner les images d'un album ou d'un livre ?", "r": "Illustrateur", "f": ["Éditeur", "Correcteur"], "e": "C'est le métier d'<strong>illustrateur</strong>. Ses images racontent l'histoire avec le texte."},
+      {"q": "Quel métier consiste à écrire des romans ou des albums ?", "r": "Écrivain", "f": ["Libraire", "Relieur"], "e": "C'est le métier d'<strong>écrivain</strong>. Certains écrivent surtout pour la jeunesse."},
+    ],
+    "technologie": [
+      {"q": "Quel appareil permet de lire des livres numériques sur un écran qui ne fatigue pas les yeux ?", "r": "La liseuse", "f": ["La tablette graphique", "La télévision"], "e": "C'est <strong>la liseuse</strong>. Son écran à encre électronique ressemble à du papier."},
+      {"q": "Quel site encyclopédique en ligne, écrit par des bénévoles, sert souvent à faire des recherches ?", "r": "Wikipédia", "f": ["YouTube", "Instagram"], "e": "C'est <strong>Wikipédia</strong>. Il faut toujours vérifier ses informations dans d'autres sources."},
+      {"q": "Avant l'imprimerie, sur quoi les moines du Moyen Âge recopiaient-ils les livres ?", "r": "Sur du parchemin", "f": ["Sur du plastique", "Sur des écrans"], "e": "Ils écrivaient <strong>sur du parchemin</strong>, une peau d'animal préparée."},
+    ],
+  },
+  "cm-dire": {
+    "oeuvre": [
+      {"q": "Quel tableau d'Edvard Munch montre un personnage qui crie, les mains sur le visage ?", "r": "<em>Le Cri</em>", "f": ["<em>La Joconde</em>", "<em>Les Nymphéas</em>"], "e": "C'est <strong><em>Le Cri</em></strong>, peint en 1893. On croit presque entendre le personnage."},
+      {"q": "Dans quel théâtre de Paris, fondé en 1680, joue-t-on encore les pièces de Molière ?", "r": "La Comédie-Française", "f": ["L'Opéra Garnier", "Le Grand Rex"], "e": "C'est <strong>la Comédie-Française</strong>, qu'on appelle aussi « la maison de Molière »."},
+      {"q": "Quel tableau de Delacroix montre une femme brandissant un drapeau tricolore au milieu des combattants ?", "r": "<em>La Liberté guidant le peuple</em>", "f": ["<em>Le Radeau de la Méduse</em>", "<em>Le Sacre de Napoléon</em>"], "e": "C'est <strong><em>La Liberté guidant le peuple</em></strong>, peint après la révolution de 1830."},
+    ],
+    "metier": [
+      {"q": "Quel métier consiste à diriger les comédiens et à organiser une pièce de théâtre ?", "r": "Metteur en scène", "f": ["Souffleur", "Ouvreur"], "e": "C'est le métier de <strong>metteur en scène</strong>. Il décide des déplacements, des voix et des décors."},
+      {"q": "Au théâtre, qui aide discrètement l'acteur qui a oublié son texte ?", "r": "Le souffleur", "f": ["Le régisseur", "Le décorateur"], "e": "C'est <strong>le souffleur</strong>, caché près de la scène, qui murmure les répliques."},
+      {"q": "Quel métier consiste à prêter sa voix à un personnage de dessin animé ou de film étranger ?", "r": "Comédien de doublage", "f": ["Ingénieur du son", "Cascadeur"], "e": "C'est le métier de <strong>comédien de doublage</strong>. Sa voix doit suivre exactement les lèvres du personnage."},
+    ],
+    "technologie": [
+      {"q": "Quel appareil, inventé au début du XXe siècle, a permis d'écouter des voix venues de très loin, sans fil ?", "r": "La radio", "f": ["Le phonographe", "Le télégraphe"], "e": "C'est <strong>la radio</strong>. Les ondes transportent la voix à travers l'air."},
+      {"q": "Comment s'appelle une émission enregistrée que l'on peut écouter quand on veut, sur internet ?", "r": "Un podcast", "f": ["Un SMS", "Un courriel"], "e": "C'est <strong>un podcast</strong>. Beaucoup racontent des histoires ou expliquent des sujets."},
+      {"q": "Quel outil d'un téléphone transforme ce que l'on dit en texte écrit ?", "r": "La dictée vocale", "f": ["L'appareil photo", "La calculatrice"], "e": "C'est <strong>la dictée vocale</strong>. Il faut articuler pour qu'elle comprenne bien."},
+    ],
+    "loisir": [
+      {"q": "Quel concours oral demande d'improviser une histoire à plusieurs, sur un thème tiré au sort ?", "r": "Le match d'improvisation", "f": ["Le marathon", "La course d'orientation"], "e": "C'est <strong>le match d'improvisation</strong>. Deux équipes inventent des scènes sans les avoir préparées."},
+      {"q": "Comment s'appelle l'art de faire parler une marionnette sans bouger les lèvres ?", "r": "La ventriloquie", "f": ["La jonglerie", "La magie"], "e": "C'est <strong>la ventriloquie</strong>. La voix semble sortir de la marionnette."},
+      {"q": "Dans quel jeu chacun répète-t-il à l'oreille de son voisin la phrase entendue, qui se transforme peu à peu ?", "r": "Le téléphone sans fil", "f": ["Le jeu des sept familles", "La bataille"], "e": "C'est <strong>le téléphone sans fil</strong>. À la fin, la phrase est souvent très différente."},
+    ],
+    "lecture": [
+      {"q": "Dans quelle fable de La Fontaine un animal lent gagne-t-il la course contre un animal très rapide ?", "r": "<em>Le Lièvre et la Tortue</em>", "f": ["<em>Le Loup et l'Agneau</em>", "<em>La Cigale et la Fourmi</em>"], "e": "C'est <strong><em>Le Lièvre et la Tortue</em></strong>. La morale : « Rien ne sert de courir ; il faut partir à point. »"},
+    ],
+  },
+  "65-lire": {
+    "technologie": [
+      {"q": "Quel lieu, dans un collège, prête des livres et offre des ordinateurs pour faire des recherches ?", "r": "Le CDI", "f": ["Le gymnase", "La cantine"], "e": "C'est <strong>le CDI</strong>, le centre de documentation et d'information, animé par le professeur documentaliste."},
+      {"q": "Quelle invention du XVe siècle a permis de multiplier les livres et de répandre les idées ?", "r": "L'imprimerie", "f": ["La boussole", "La machine à vapeur"], "e": "C'est <strong>l'imprimerie</strong>, mise au point par Gutenberg vers 1450."},
+      {"q": "Quel outil numérique propose de lire un texte à voix haute pour ceux qui ont du mal à lire ?", "r": "La synthèse vocale", "f": ["Le correcteur d'orthographe", "Le tableur"], "e": "C'est <strong>la synthèse vocale</strong>. C'est elle qui lit les questions dans cette application."},
+    ],
+    "loisir": [
+      {"q": "Dans quel genre de livre le lecteur choisit-il la suite de l'histoire en allant à tel ou tel paragraphe ?", "r": "Le livre dont vous êtes le héros", "f": ["Le dictionnaire", "La bande dessinée"], "e": "C'est <strong>le livre dont vous êtes le héros</strong>. Chaque choix mène à une aventure différente."},
+      {"q": "Comment s'appelle un jeu où les joueurs résolvent des énigmes pour sortir d'une pièce fermée ?", "r": "Un escape game", "f": ["Un karaoké", "Un bowling"], "e": "C'est <strong>un escape game</strong>. Il faut bien lire les indices et les relier entre eux."},
+      {"q": "Comment appelle-t-on les livres de bandes dessinées japonaises, qui se lisent de droite à gauche ?", "r": "Les mangas", "f": ["Les comics", "Les romans-photos"], "e": "Ce sont <strong>les mangas</strong>. On commence par ce qui serait, pour nous, la dernière page."},
+    ],
+  },
+  "65-dire": {
+    "oeuvre": [
+      {"q": "Quel théâtre antique, très bien conservé, se trouve dans la ville d'Orange, en Provence ?", "r": "Le théâtre antique d'Orange", "f": ["Le Colisée", "Le Parthénon"], "e": "C'est <strong>le théâtre antique d'Orange</strong>, construit par les Romains. On y joue encore des opéras."},
+      {"q": "Quel tableau d'Edvard Munch montre un personnage qui hurle sous un ciel rouge ?", "r": "<em>Le Cri</em>", "f": ["<em>Guernica</em>", "<em>Le Penseur</em>"], "e": "C'est <strong><em>Le Cri</em></strong>. Munch voulait peindre une angoisse que les mots ne disent pas."},
+      {"q": "Au théâtre grec antique, que portaient les acteurs sur le visage ?", "r": "Des masques", "f": ["Des lunettes", "Des chapeaux"], "e": "Ils portaient <strong>des masques</strong>. Le masque montrait le personnage et faisait porter la voix."},
+    ],
+    "metier": [
+      {"q": "Quel métier, au tribunal, consiste à défendre un accusé par la parole ?", "r": "Avocat", "f": ["Greffier", "Huissier"], "e": "C'est le métier d'<strong>avocat</strong>. Sa plaidoirie doit convaincre le juge."},
+      {"q": "Quel métier consiste à commenter un match en direct à la radio ou à la télévision ?", "r": "Commentateur sportif", "f": ["Arbitre", "Entraîneur"], "e": "C'est le métier de <strong>commentateur sportif</strong>. Il décrit l'action en temps réel."},
+      {"q": "Quel métier consiste à guider les visiteurs d'un musée en leur racontant l'histoire des œuvres ?", "r": "Guide-conférencier", "f": ["Gardien de musée", "Restaurateur d'œuvres"], "e": "C'est le métier de <strong>guide-conférencier</strong>. Il doit parler clairement et captiver son public."},
+    ],
+    "technologie": [
+      {"q": "Quel appareil, inventé par Thomas Edison en 1877, a été le premier à enregistrer et à reproduire la voix ?", "r": "Le phonographe", "f": ["Le gramophone", "Le magnétophone"], "e": "C'est <strong>le phonographe</strong>. Edison y a enregistré « Mary had a little lamb »."},
+      {"q": "Comment appelle-t-on une réunion à distance où l'on se voit et se parle par écran interposé ?", "r": "Une visioconférence", "f": ["Un télégramme", "Un fax"], "e": "C'est <strong>une visioconférence</strong>. Il faut attendre son tour pour parler."},
+      {"q": "Quel assistant vocal d'Apple répond aux questions posées à voix haute ?", "r": "Siri", "f": ["Wikipédia", "Excel"], "e": "C'est <strong>Siri</strong>. Il reconnaît la voix et répond par une voix de synthèse."},
+    ],
+  },
+  "43-lire": {
+    "metier": [
+      {"q": "Quel métier consiste à choisir les manuscrits à publier et à accompagner les auteurs ?", "r": "Éditeur", "f": ["Libraire", "Imprimeur"], "e": "C'est le métier d'<strong>éditeur</strong>. Il reçoit des centaines de manuscrits chaque année."},
+      {"q": "Quel métier consiste à écrire des critiques de livres dans les journaux ?", "r": "Critique littéraire", "f": ["Correcteur", "Traducteur"], "e": "C'est le métier de <strong>critique littéraire</strong>. Il donne envie de lire, ou met en garde."},
+      {"q": "Quel métier consiste à faire passer un roman d'une langue étrangère en français ?", "r": "Traducteur", "f": ["Interprète", "Bibliothécaire"], "e": "C'est le métier de <strong>traducteur</strong>. Il doit rendre le style de l'auteur, pas seulement le sens."},
+    ],
+    "technologie": [
+      {"q": "Quelle bibliothèque numérique de la Bibliothèque nationale de France met en ligne des millions de documents ?", "r": "Gallica", "f": ["Wikipédia", "Netflix"], "e": "C'est <strong>Gallica</strong>. On y lit gratuitement des livres anciens et des journaux d'autrefois."},
+      {"q": "Quelle technique de l'imprimerie de Gutenberg permettait de réutiliser les lettres d'un livre à l'autre ?", "r": "Les caractères mobiles", "f": ["La photocopie", "La gravure sur bois"], "e": "Ce sont <strong>les caractères mobiles</strong>, de petites lettres de métal que l'on assemble puis que l'on range."},
+      {"q": "Quel outil d'intelligence artificielle peut résumer un texte, mais se trompe parfois ?", "r": "Un agent conversationnel", "f": ["Un tableur", "Un antivirus"], "e": "C'est <strong>un agent conversationnel</strong>. Il faut toujours vérifier ce qu'il affirme."},
+    ],
+    "loisir": [
+      {"q": "Comment s'appelle un club où des lecteurs se retrouvent pour parler des livres qu'ils ont lus ?", "r": "Un club de lecture", "f": ["Un club de foot", "Un ciné-club"], "e": "C'est <strong>un club de lecture</strong>. Chacun donne son avis et découvre ceux des autres."},
+      {"q": "Dans quel jeu de rôle les joueurs inventent-ils une histoire, guidés par un meneur de jeu ?", "r": "Donjons et Dragons", "f": ["Monopoly", "Les échecs"], "e": "C'est <strong>Donjons et Dragons</strong>, créé en 1974. Le meneur raconte, les joueurs décident."},
+      {"q": "Quel festival d'Angoulême récompense chaque année les meilleures bandes dessinées ?", "r": "Le Festival international de la bande dessinée", "f": ["Le Festival de Cannes", "Le Printemps de Bourges"], "e": "C'est <strong>le Festival international de la bande dessinée</strong>, créé en 1974."},
+    ],
+  },
+  "43-dire": {
+    "oeuvre": [
+      {"q": "Quel tableau de Picasso, peint en 1937, dénonce le bombardement d'une ville basque ?", "r": "<em>Guernica</em>", "f": ["<em>Les Demoiselles d'Avignon</em>", "<em>La Joconde</em>"], "e": "C'est <strong><em>Guernica</em></strong>. Le tableau crie l'horreur de la guerre sans un seul mot."},
+      {"q": "Dans quelle ville se déroule chaque été le plus grand festival de théâtre de France, créé par Jean Vilar ?", "r": "À Avignon", "f": ["À Cannes", "À Lyon"], "e": "C'est <strong>à Avignon</strong>, depuis 1947. La cour d'honneur du palais des Papes sert de scène."},
+      {"q": "Quel théâtre élisabéthain de Londres, en bois et à ciel ouvert, a vu jouer les pièces de Shakespeare ?", "r": "Le théâtre du Globe", "f": ["Le Colisée", "La Scala"], "e": "C'est <strong>le théâtre du Globe</strong>. Il a été reconstruit à l'identique en 1997."},
+    ],
+    "metier": [
+      {"q": "Quel métier, à l'Assemblée nationale, consiste à débattre et à voter les lois ?", "r": "Député", "f": ["Préfet", "Juge"], "e": "C'est le métier de <strong>député</strong>. Ses discours doivent convaincre ses collègues."},
+      {"q": "Quel métier consiste à écrire et à dire sur scène des textes poétiques et rythmés, comme Grand Corps Malade ?", "r": "Slameur", "f": ["Souffleur", "Régisseur"], "e": "C'est le métier de <strong>slameur</strong>. Le slam est une poésie dite à voix haute."},
+      {"q": "Quel métier consiste à animer des débats et à donner la parole à chacun à la radio ?", "r": "Animateur", "f": ["Monteur", "Cadreur"], "e": "C'est le métier d'<strong>animateur</strong>. Il veille au respect du temps de parole."},
+    ],
+    "technologie": [
+      {"q": "Quel logiciel de présentation permet d'afficher des diapositives pendant un exposé oral ?", "r": "Un logiciel de présentation, comme PowerPoint", "f": ["Un tableur, comme Excel", "Un navigateur, comme Firefox"], "e": "C'est <strong>un logiciel de présentation, comme PowerPoint</strong>. Les diapositives aident, mais ne remplacent pas la parole."},
+      {"q": "Quelle plateforme de vidéos, créée en 2005, a fait naître le métier de vidéaste ?", "r": "YouTube", "f": ["Wikipédia", "Gallica"], "e": "C'est <strong>YouTube</strong>. Les vidéastes y parlent face à la caméra à des millions de spectateurs."},
+      {"q": "Comment s'appelle l'appareil qui fait défiler le texte devant les présentateurs du journal télévisé ?", "r": "Le prompteur", "f": ["Le micro-cravate", "Le projecteur"], "e": "C'est <strong>le prompteur</strong>. Il permet de lire en regardant la caméra."},
+    ],
+    "loisir": [
+      {"q": "Comment s'appelle le concours d'éloquence où des élèves s'affrontent par des discours, comme dans le film <em>À voix haute</em> ?", "r": "Un concours d'éloquence", "f": ["Un concours de dictée", "Un concours de chant"], "e": "C'est <strong>un concours d'éloquence</strong>. Le film suit des étudiants de Seine-Saint-Denis qui préparent le concours Eloquentia."},
+      {"q": "Quel art de la scène consiste à raconter des histoires drôles seul face au public ?", "r": "Le stand-up", "f": ["Le mime", "La danse"], "e": "C'est <strong>le stand-up</strong>. L'humoriste parle directement au public."},
+      {"q": "Comment s'appelle une soirée où chacun peut venir dire un texte au micro, souvent du slam ?", "r": "Une scène ouverte", "f": ["Un vernissage", "Une kermesse"], "e": "C'est <strong>une scène ouverte</strong>. Tout le monde peut s'inscrire et monter sur scène."},
+    ],
+  },
 };

@@ -66,7 +66,7 @@
    v47 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v48 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v75';
+const APP_VERSION = 'v76';
 /* v66 (22 déc. 2026) : « Écris sous forme décimale : 10 puissance −4 » donnait 0 (le nombre était arrondi au millième) : on garde tous les chiffres après la virgule. */
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
@@ -10497,3 +10497,227 @@ questionsQuiz = function (cle, n) {
   return L;
 };
 try { dessinePortail(); } catch (e) {}
+
+
+/* ============================================================
+   LA BATTERIE DE CULTURE DU SUPER QUIZ (29 déc. 2026, Stéphane : « équilibrer les différentes parties… au moins 3
+   prolongations culturelles par partie »). Pour chaque partie, des questions de culture rangées par sorte (personnage,
+   oeuvre, metier, technologie, loisir, lecture), là où les diaporamas n'en donnaient pas trois. Le super quiz
+   ne prend que les sortes cochées dans « Ton parcours ». Elles se corrigent dans l'atelier des questions, comme les autres.
+   ============================================================ */
+const CULTURE_SUPER = {
+  "ce-nombres": {
+    "oeuvre": [
+      {"q": "Dans quel pays se trouvent les grandes pyramides de Gizeh, construites par des bâtisseurs qui savaient très bien compter et mesurer ?", "r": "En Égypte", "f": ["En Italie", "Au Mexique"], "e": "Elles se trouvent <strong>en Égypte</strong>. La plus grande, celle de Khéops, a été la plus haute construction du monde pendant près de quatre mille ans."},
+      {"q": "Quel peintre a rempli ses tableaux de lignes noires et de carrés rouges, jaunes et bleus ?", "r": "Piet Mondrian", "f": ["Claude Monet", "Vincent van Gogh"], "e": "C'est <strong>Piet Mondrian</strong>. Ses tableaux ressemblent à des grilles de couleurs."},
+      {"q": "Quel peintre a fait de nombreux tableaux remplis de points de couleur ?", "r": "Georges Seurat", "f": ["Pablo Picasso", "Henri Matisse"], "e": "C'est <strong>Georges Seurat</strong>. De près, on voit des milliers de petits points ; de loin, ils forment une image."},
+    ],
+    "technologie": [
+      {"q": "Quel objet très ancien permet de compter en faisant glisser des boules sur des tiges ?", "r": "Le boulier", "f": ["La balance", "Le sablier"], "e": "C'est <strong>le boulier</strong>. On l'utilise encore pour apprendre à calculer, en Chine et au Japon."},
+      {"q": "Quelle petite machine électronique fait les additions et les multiplications à notre place ?", "r": "La calculatrice", "f": ["Le téléphone fixe", "Le réveil"], "e": "C'est <strong>la calculatrice</strong>. Il faut quand même savoir calculer pour vérifier son résultat."},
+      {"q": "À la caisse du magasin, que lit le lecteur laser sur chaque produit ?", "r": "Le code-barres", "f": ["Le poids", "La couleur"], "e": "Il lit <strong>le code-barres</strong>. Ses barres noires et blanches cachent un nombre qui donne le prix."},
+    ],
+    "loisir": [
+      {"q": "Dans quel jeu lance-t-on deux dés et avance-t-on son pion autour du plateau pour acheter des rues ?", "r": "Le Monopoly", "f": ["Les échecs", "Le Scrabble"], "e": "C'est <strong>le Monopoly</strong>. On y compte beaucoup : les cases, les loyers et l'argent."},
+      {"q": "Combien de points y a-t-il en tout sur un dé à six faces ?", "r": "Vingt et un", "f": ["Six", "Trente-six"], "e": "Il y en a <strong>vingt et un</strong> : 1 + 2 + 3 + 4 + 5 + 6. Les faces opposées font toujours sept."},
+      {"q": "Quel jeu de cartes consiste à poser une carte de même couleur ou de même nombre, et à crier un mot quand il n'en reste qu'une ?", "r": "Le Uno", "f": ["La bataille", "Le Mistigri"], "e": "C'est <strong>le Uno</strong>. Quand il ne te reste qu'une carte, il faut crier « Uno ! »."},
+    ],
+    "lecture": [
+      {"q": "Dans le conte, combien de nains vivent avec Blanche-Neige ?", "r": "Sept", "f": ["Trois", "Douze"], "e": "Ils sont <strong>sept</strong>. Ils travaillent à la mine et rentrent le soir dans leur petite maison."},
+      {"q": "Dans le conte des <em>Mille et Une Nuits</em>, combien de voleurs Ali Baba découvre-t-il dans la caverne ?", "r": "Quarante", "f": ["Dix", "Cent"], "e": "Ce sont <strong>quarante</strong> voleurs. Pour ouvrir la caverne, il faut dire « Sésame, ouvre-toi ! »."},
+      {"q": "Dans le film de Disney, combien de chiots dalmatiens Cruella veut-elle voler pour s'en faire un manteau ?", "r": "Quatre-vingt-dix-neuf", "f": ["Dix", "Mille"], "e": "Elle veut en voler <strong>quatre-vingt-dix-neuf</strong>. Avec Pongo et Perdita, cela fait les <em>101 Dalmatiens</em>."},
+    ],
+  },
+  "ce-grandeurs": {
+    "technologie": [
+      {"q": "Quel objet mesure le temps avec du sable qui coule d'une ampoule de verre dans une autre ?", "r": "Le sablier", "f": ["Le thermomètre", "La boussole"], "e": "C'est <strong>le sablier</strong>. Quand tout le sable est passé en bas, le temps choisi est écoulé."},
+      {"q": "Quel appareil indique la température ?", "r": "Le thermomètre", "f": ["La balance", "Le mètre"], "e": "C'est <strong>le thermomètre</strong>. On mesure la température en degrés."},
+      {"q": "Quel objet très ancien donne l'heure grâce à l'ombre d'un bâton au soleil ?", "r": "Le cadran solaire", "f": ["Le réveil", "Le baromètre"], "e": "C'est <strong>le cadran solaire</strong>. L'ombre tourne avec le soleil, comme une aiguille."},
+    ],
+    "loisir": [
+      {"q": "Dans quel sport mesure-t-on avec un mètre à quelle distance la boule s'est arrêtée du cochonnet ?", "r": "La pétanque", "f": ["Le football", "Le judo"], "e": "C'est <strong>la pétanque</strong>. Quand deux boules sont très proches, on sort le mètre pour savoir laquelle gagne."},
+      {"q": "En cuisine, quel instrument sert à peser la farine et le sucre d'une recette de gâteau ?", "r": "La balance", "f": ["Le fouet", "Le rouleau à pâtisserie"], "e": "C'est <strong>la balance</strong>. Une recette donne les masses en grammes."},
+      {"q": "Combien de temps dure une mi-temps d'un match de football ?", "r": "Quarante-cinq minutes", "f": ["Dix minutes", "Deux heures"], "e": "Elle dure <strong>quarante-cinq minutes</strong>. Un match entier dure donc quatre-vingt-dix minutes, sans les arrêts de jeu."},
+    ],
+  },
+  "ce-geometrie": {
+    "technologie": [
+      {"q": "Quel instrument sert à tracer des cercles ?", "r": "Le compas", "f": ["L'équerre", "La gomme"], "e": "C'est <strong>le compas</strong>. Sa pointe reste au centre, et la mine tourne autour."},
+      {"q": "Quel instrument sert à vérifier qu'un angle est droit ?", "r": "L'équerre", "f": ["Le compas", "Le rapporteur"], "e": "C'est <strong>l'équerre</strong>. Les maçons et les menuisiers en utilisent de très grandes."},
+      {"q": "Quelle machine fabrique des objets en déposant de fines couches de plastique les unes sur les autres ?", "r": "L'imprimante 3D", "f": ["Le lave-vaisselle", "Le photocopieur"], "e": "C'est <strong>l'imprimante 3D</strong>. Elle suit un modèle dessiné sur l'ordinateur, couche par couche."},
+    ],
+  },
+  "cm-nombres": {
+    "oeuvre": [
+      {"q": "Quel grand peintre allemand a placé un carré magique dans sa gravure <em>Melencolia I</em>, en 1514 ?", "r": "Albrecht Dürer", "f": ["Léonard de Vinci", "Rembrandt"], "e": "C'est <strong>Albrecht Dürer</strong>. Dans son carré, chaque ligne, chaque colonne et chaque diagonale font trente-quatre."},
+      {"q": "Quel monument de Paris a été construit avec environ dix-huit mille pièces de fer, pour l'Exposition universelle de 1889 ?", "r": "La tour Eiffel", "f": ["L'Arc de triomphe", "Le Panthéon"], "e": "C'est <strong>la tour Eiffel</strong>. Tous ses calculs ont été faits à la main par les ingénieurs de Gustave Eiffel."},
+      {"q": "Quel artiste américain a peint de grands tableaux de chiffres, comme <em>0 à 9</em> ?", "r": "Jasper Johns", "f": ["Andy Warhol", "Claude Monet"], "e": "C'est <strong>Jasper Johns</strong>. Il aimait peindre des choses que tout le monde connaît : des chiffres, des drapeaux, des cibles."},
+    ],
+    "technologie": [
+      {"q": "Quelle machine à calculer, inventée par Blaise Pascal en 1642, faisait des additions avec des roues dentées ?", "r": "La pascaline", "f": ["La calculatrice de poche", "Le boulier"], "e": "C'est <strong>la pascaline</strong>. Pascal l'a inventée à dix-neuf ans, pour aider son père, qui collectait les impôts."},
+      {"q": "Avec seulement deux chiffres, lesquels, les ordinateurs écrivent-ils tous les nombres ?", "r": "0 et 1", "f": ["1 et 2", "5 et 10"], "e": "Ils n'utilisent que <strong>0 et 1</strong> : c'est le système binaire. Le courant passe, ou ne passe pas."},
+      {"q": "Quel petit carré de points noirs et blancs, lu par un téléphone, ouvre une page sur internet ?", "r": "Le QR code", "f": ["Le code-barres", "Le code postal"], "e": "C'est <strong>le QR code</strong>. Il contient bien plus d'informations qu'un code-barres."},
+    ],
+    "lecture": [
+      {"q": "Dans <em>Le Petit Prince</em>, que les grandes personnes aiment-elles, selon le narrateur ?", "r": "Les chiffres", "f": ["Les fleurs", "Les dessins"], "e": "Elles aiment <strong>les chiffres</strong> : pour connaître une maison, elles veulent savoir combien elle coûte."},
+      {"q": "Dans <em>Le Tour du monde en quatre-vingts jours</em>, pourquoi Phileas Fogg gagne-t-il son pari alors qu'il croit avoir un jour de retard ?", "r": "Il a gagné un jour en voyageant vers l'est", "f": ["Il a pris un raccourci", "Il a triché avec sa montre"], "e": "<strong>Il a gagné un jour en voyageant vers l'est</strong>. À chaque fuseau horaire franchi, sa journée était un peu plus courte."},
+      {"q": "Dans quel dessin animé de Disney Donald découvre-t-il les mathématiques au pays des mathémagiques ?", "r": "<em>Donald au pays des mathémagiques</em>", "f": ["<em>Fantasia</em>", "<em>Pinocchio</em>"], "e": "C'est <strong><em>Donald au pays des mathémagiques</em></strong>, de 1959. Donald y découvre les nombres dans la musique, les jeux et la nature."},
+    ],
+  },
+  "cm-grandeurs": {
+    "technologie": [
+      {"q": "Pendant quelle période de l'histoire de France a-t-on inventé le mètre, pour remplacer les anciennes mesures ?", "r": "La Révolution française", "f": ["Le Moyen Âge", "L'Antiquité"], "e": "Elle a été définie pendant <strong>la Révolution française</strong>. Avant, chaque région avait ses propres mesures."},
+      {"q": "Quel appareil, dans une voiture, indique la vitesse ?", "r": "Le compteur de vitesse", "f": ["Le rétroviseur", "Le klaxon"], "e": "C'est <strong>le compteur de vitesse</strong>. Il indique la vitesse en kilomètres par heure."},
+      {"q": "Grâce à quoi le GPS d'un téléphone sait-il où l'on se trouve ?", "r": "Grâce à des satellites", "f": ["Grâce à la boussole", "Grâce aux étoiles"], "e": "Il le sait <strong>grâce à des satellites</strong>. Il mesure la distance qui le sépare de plusieurs d'entre eux."},
+    ],
+    "loisir": [
+      {"q": "Quelle est la longueur d'une course de marathon ?", "r": "Environ quarante-deux kilomètres", "f": ["Cent mètres", "Mille kilomètres"], "e": "C'est <strong>environ quarante-deux kilomètres</strong>, exactement 42,195 kilomètres."},
+      {"q": "Dans quel jeu fait-on tomber des quilles avec une grosse boule ?", "r": "Le bowling", "f": ["Le billard", "Le golf"], "e": "C'est <strong>le bowling</strong>. Il y a dix quilles, placées en triangle."},
+      {"q": "Quel jeu de construction danois, avec des briques qui s'emboîtent, permet de bâtir à toutes les tailles ?", "r": "Les Lego", "f": ["Les Kapla", "Le Meccano"], "e": "Ce sont <strong>les Lego</strong>. Toutes les briques respectent des mesures précises, pour s'emboîter parfaitement."},
+    ],
+    "lecture": [
+      {"q": "Dans le roman de Jonathan Swift, comment s'appelle le pays des tout petits hommes, où arrive Gulliver ?", "r": "Lilliput", "f": ["Narnia", "Utopia"], "e": "C'est <strong>Lilliput</strong>. Gulliver y paraît douze fois plus grand que les habitants."},
+      {"q": "Dans <em>Alice au pays des merveilles</em>, que se passe-t-il quand Alice boit le contenu de la petite bouteille ?", "r": "Elle rapetisse", "f": ["Elle s'envole", "Elle devient invisible"], "e": "<strong>Elle rapetisse</strong>, puis elle grandit en mangeant un gâteau. Lewis Carroll était professeur de mathématiques."},
+      {"q": "Dans le conte de Perrault, quelles bottes le Petit Poucet prend-il à l'ogre pour faire de très grands pas ?", "r": "Les bottes de sept lieues", "f": ["Les bottes de cuir", "Les bottes de pluie"], "e": "Ce sont <strong>les bottes de sept lieues</strong>. Une lieue mesurait environ quatre kilomètres."},
+    ],
+  },
+  "cm-geometrie": {
+    "oeuvre": [
+      {"q": "Quel artiste néerlandais a dessiné des escaliers impossibles et des oiseaux qui se transforment en poissons ?", "r": "M. C. Escher", "f": ["Rembrandt", "Vermeer"], "e": "C'est <strong>Maurits Cornelis Escher</strong>. Ses dessins jouent avec la géométrie et trompent l'œil."},
+      {"q": "Quel dessin de Léonard de Vinci montre un homme inscrit dans un cercle et dans un carré ?", "r": "L'<em>Homme de Vitruve</em>", "f": ["La <em>Joconde</em>", "La <em>Cène</em>"], "e": "C'est <strong>l'<em>Homme de Vitruve</em></strong>. Léonard y étudie les proportions du corps humain."},
+      {"q": "Quelle pyramide de verre, construite en 1989, sert d'entrée au musée du Louvre ?", "r": "La pyramide du Louvre", "f": ["La pyramide de Khéops", "La Géode"], "e": "C'est <strong>la pyramide du Louvre</strong>, de l'architecte Ieoh Ming Pei. Elle est faite de losanges et de triangles de verre."},
+    ],
+    "technologie": [
+      {"q": "Quel instrument sert à mesurer les angles ?", "r": "Le rapporteur", "f": ["Le compas", "La règle"], "e": "C'est <strong>le rapporteur</strong>. Les angles se mesurent en degrés."},
+      {"q": "Pourquoi les alvéoles des ruches des abeilles sont-elles des hexagones ?", "r": "Pour ranger le plus de miel avec le moins de cire", "f": ["Pour être plus jolies", "Parce que les abeilles ont six pattes"], "e": "C'est <strong>pour ranger le plus de miel avec le moins de cire</strong>. Les hexagones s'emboîtent sans laisser de trou."},
+      {"q": "Sur l'ordinateur, quel logiciel permet de construire des figures géométriques avec la souris ?", "r": "GeoGebra", "f": ["Word", "Paint"], "e": "C'est <strong>GeoGebra</strong>. On peut y déplacer un point et voir la figure changer."},
+    ],
+    "loisir": [
+      {"q": "Quel casse-tête chinois de sept pièces permet de former des animaux et des personnages ?", "r": "Le tangram", "f": ["Le sudoku", "Le Rubik's Cube"], "e": "C'est <strong>le tangram</strong> : cinq triangles, un carré et un parallélogramme."},
+      {"q": "Comment s'appelle l'art japonais de plier une feuille de papier pour en faire une figure ?", "r": "L'origami", "f": ["Le manga", "Le judo"], "e": "C'est <strong>l'origami</strong>. On ne coupe pas et on ne colle pas : on plie seulement."},
+      {"q": "Quel cube coloré, inventé en 1974 par un Hongrois, faut-il tourner pour que chaque face soit d'une seule couleur ?", "r": "Le Rubik's Cube", "f": ["Le Lego", "Le dé"], "e": "C'est <strong>le Rubik's Cube</strong>, d'Ernő Rubik. Il a plus de quarante milliards de milliards de positions."},
+    ],
+    "lecture": [
+      {"q": "Dans <em>Le Petit Prince</em>, que le petit garçon demande-t-il au pilote de lui dessiner ?", "r": "Un mouton", "f": ["Une maison", "Un avion"], "e": "Il demande <strong>un mouton</strong>. Le pilote finit par dessiner une caisse : le mouton est dedans."},
+      {"q": "Quel roman d'Edwin Abbott raconte la vie d'un carré dans un monde tout plat, à deux dimensions ?", "r": "<em>Flatland</em>", "f": ["<em>Utopia</em>", "<em>Gulliver</em>"], "e": "C'est <strong><em>Flatland</em></strong>, publié en 1884. Un carré y découvre qu'il existe une troisième dimension."},
+      {"q": "Dans le roman de Jules Verne, quel sous-marin pilote le capitaine Nemo ?", "r": "Le <em>Nautilus</em>", "f": ["Le <em>Titanic</em>", "Le <em>Pourquoi-Pas ?</em>"], "e": "C'est <strong>le <em>Nautilus</em></strong>, dans <em>Vingt mille lieues sous les mers</em>. Sa forme est celle d'un long fuseau."},
+    ],
+  },
+  "65-nombres": {
+    "oeuvre": [
+      {"q": "Quel nombre, environ 1,618, a-t-on cherché dans les proportions du Parthénon et de nombreux tableaux ?", "r": "Le nombre d'or", "f": ["Le nombre pi", "Le zéro"], "e": "C'est <strong>le nombre d'or</strong>. Beaucoup d'artistes de la Renaissance l'ont utilisé pour leurs compositions."},
+      {"q": "Quelle œuvre d'Albrecht Dürer contient un carré magique dont toutes les lignes font trente-quatre ?", "r": "<em>Melencolia I</em>", "f": ["<em>Le Lièvre</em>", "<em>Les Mains en prière</em>"], "e": "C'est <strong><em>Melencolia I</em></strong>, de 1514. La date 1514 est même cachée dans la dernière ligne du carré."},
+      {"q": "Quel artiste a peint <em>Carré noir sur fond blanc</em>, en 1915 ?", "r": "Kasimir Malevitch", "f": ["Piet Mondrian", "Wassily Kandinsky"], "e": "C'est <strong>Kasimir Malevitch</strong>. Avec une seule forme géométrique, il voulait aller à l'essentiel de la peinture."},
+    ],
+    "metier": [
+      {"q": "Quel métier consiste à tenir les comptes d'une entreprise ?", "r": "Comptable", "f": ["Architecte", "Géomètre"], "e": "C'est le métier de <strong>comptable</strong>. Il enregistre toutes les dépenses et toutes les recettes."},
+      {"q": "Quel métier consiste à étudier des nombres en grande quantité, pour faire des sondages ou des prévisions ?", "r": "Statisticien", "f": ["Pharmacien", "Bibliothécaire"], "e": "C'est le métier de <strong>statisticien</strong>. Il calcule des moyennes et des pourcentages."},
+      {"q": "Quel métier consiste à écrire les programmes qui font fonctionner les ordinateurs et les applications ?", "r": "Développeur informatique", "f": ["Électricien", "Imprimeur"], "e": "C'est le métier de <strong>développeur informatique</strong>. Ses programmes sont faits de calculs et de conditions."},
+    ],
+    "technologie": [
+      {"q": "Quel fut l'un des premiers ordinateurs électroniques, construit aux États-Unis en 1945, qui pesait trente tonnes ?", "r": "L'ENIAC", "f": ["Le Minitel", "Le Macintosh"], "e": "C'est <strong>l'ENIAC</strong>. Il occupait une grande salle et faisait des milliers d'additions par seconde."},
+      {"q": "Dans quel logiciel range-t-on des nombres dans des cases, pour faire calculer des sommes et des moyennes ?", "r": "Un tableur", "f": ["Un traitement de texte", "Un navigateur"], "e": "C'est <strong>un tableur</strong>. Une formule recalcule tout dès qu'un nombre change."},
+      {"q": "Comment s'appelle une suite d'instructions précises pour résoudre un problème, comme une recette ?", "r": "Un algorithme", "f": ["Un théorème", "Un logarithme"], "e": "C'est <strong>un algorithme</strong>. Le mot vient du nom du savant persan al-Khwarizmi."},
+    ],
+    "loisir": [
+      {"q": "Quelle grille de neuf cases sur neuf faut-il remplir avec les chiffres de 1 à 9, sans répétition ?", "r": "Le sudoku", "f": ["Les mots croisés", "Le morpion"], "e": "C'est <strong>le sudoku</strong>. Chaque ligne, chaque colonne et chaque carré contient une seule fois chaque chiffre."},
+      {"q": "Selon la légende des échecs, que demande l'inventeur du jeu : un grain de blé sur la première case, puis…", "r": "Le double sur chaque case suivante", "f": ["Un grain de plus sur chaque case", "Dix grains sur chaque case"], "e": "Il demande <strong>le double sur chaque case suivante</strong>. Sur la soixante-quatrième case, il faudrait plus de blé que le monde n'en produit."},
+      {"q": "Dans quel jeu de société faut-il deviner une combinaison secrète de couleurs grâce à des indices ?", "r": "Le Mastermind", "f": ["Le Monopoly", "Le Cluedo"], "e": "C'est <strong>le Mastermind</strong>. Il faut raisonner logiquement pour trouver la solution en peu d'essais."},
+    ],
+    "lecture": [
+      {"q": "Dans <em>Le Démon des maths</em>, de Hans Magnus Enzensberger, qui vient rendre visite au jeune Robert dans ses rêves ?", "r": "Un démon des nombres", "f": ["Un dragon", "Un fantôme"], "e": "C'est <strong>un démon des nombres</strong>. Pendant douze nuits, il lui fait découvrir les nombres en s'amusant."},
+      {"q": "Quel film raconte l'histoire de trois mathématiciennes afro-américaines qui ont aidé la NASA à envoyer des astronautes dans l'espace ?", "r": "<em>Les Figures de l'ombre</em>", "f": ["<em>Apollo 13</em>", "<em>Gravity</em>"], "e": "C'est <strong><em>Les Figures de l'ombre</em></strong>. Katherine Johnson y vérifie à la main les calculs des trajectoires."},
+      {"q": "Dans le roman de Denis Guedj, <em>Le Théorème du perroquet</em>, qui aide la famille à découvrir l'histoire des mathématiques ?", "r": "Un perroquet", "f": ["Un chat", "Un robot"], "e": "C'est <strong>un perroquet</strong>, qui parle et qui sait beaucoup de choses. Le roman raconte l'histoire des grands mathématiciens."},
+    ],
+  },
+  "65-grandeurs": {
+    "oeuvre": [
+      {"q": "Quel architecte a imaginé le Modulor, une échelle de mesures fondée sur la taille d'un homme ?", "r": "Le Corbusier", "f": ["Gustave Eiffel", "Jean Nouvel"], "e": "C'est <strong>Le Corbusier</strong>. Il s'en servait pour donner aux maisons des dimensions faites pour l'homme."},
+      {"q": "Quel tableau de Salvador Dalí montre des montres molles qui coulent ?", "r": "<em>La Persistance de la mémoire</em>", "f": ["<em>La Joconde</em>", "<em>Guernica</em>"], "e": "C'est <strong><em>La Persistance de la mémoire</em></strong>, de 1931. Le temps semble y fondre comme du fromage au soleil."},
+      {"q": "Quelle grande sphère, au parc de la Villette à Paris, abrite un cinéma au plafond en forme de coupole ?", "r": "La Géode", "f": ["L'Atomium", "Le Panthéon"], "e": "C'est <strong>la Géode</strong>, couverte de plus de six mille triangles d'acier."},
+    ],
+    "technologie": [
+      {"q": "Quel appareil mesure la pression de l'air, pour prévoir le temps qu'il va faire ?", "r": "Le baromètre", "f": ["Le thermomètre", "Le chronomètre"], "e": "C'est <strong>le baromètre</strong>. Quand la pression baisse, la pluie arrive souvent."},
+      {"q": "Quel appareil mesure le temps au centième de seconde, dans les courses ?", "r": "Le chronomètre", "f": ["Le baromètre", "Le sablier"], "e": "C'est <strong>le chronomètre</strong>. Aux Jeux olympiques, le temps est mesuré au millième de seconde."},
+      {"q": "Quel radar, au bord des routes, mesure la vitesse des voitures ?", "r": "Le radar de vitesse", "f": ["Le radar météo", "Le sonar"], "e": "C'est <strong>le radar de vitesse</strong>. Il envoie une onde qui rebondit sur la voiture."},
+    ],
+    "lecture": [
+      {"q": "Dans quel film des parents rétrécissent-ils par erreur leurs enfants à la taille d'une fourmi ?", "r": "<em>Chérie, j'ai rétréci les gosses</em>", "f": ["<em>Maman, j'ai raté l'avion</em>", "<em>Jumanji</em>"], "e": "C'est <strong><em>Chérie, j'ai rétréci les gosses</em></strong>. Dans le jardin, un brin d'herbe devient un arbre."},
+      {"q": "Dans <em>Les Voyages de Gulliver</em>, comment s'appelle le pays des géants ?", "r": "Brobdingnag", "f": ["Lilliput", "Laputa"], "e": "C'est <strong>Brobdingnag</strong>. Gulliver y est aussi petit qu'un Lilliputien l'était pour lui."},
+      {"q": "Dans le roman de Jules Verne, quelle distance le <em>Nautilus</em> parcourt-il sous les mers, selon le titre ?", "r": "Vingt mille lieues", "f": ["Mille kilomètres", "Cent milles"], "e": "Il parcourt <strong>vingt mille lieues</strong>, soit environ quatre-vingt mille kilomètres : deux fois le tour de la Terre."},
+    ],
+  },
+  "65-geometrie": {
+    "metier": [
+      {"q": "Quel métier consiste à dessiner les plans des maisons et des bâtiments ?", "r": "Architecte", "f": ["Comptable", "Boulanger"], "e": "C'est le métier d'<strong>architecte</strong>. Ses plans sont tracés à l'échelle."},
+      {"q": "Quel métier consiste à mesurer les terrains et à tracer leurs limites ?", "r": "Géomètre", "f": ["Géologue", "Géographe"], "e": "C'est le métier de <strong>géomètre</strong>. Le mot veut dire, en grec, « celui qui mesure la terre »."},
+      {"q": "Quel métier consiste à dessiner les cartes de géographie ?", "r": "Cartographe", "f": ["Photographe", "Calligraphe"], "e": "C'est le métier de <strong>cartographe</strong>. Une carte est une figure à l'échelle du territoire."},
+    ],
+    "technologie": [
+      {"q": "Quel appareil de géomètre, posé sur un trépied, mesure les angles avec précision ?", "r": "Le théodolite", "f": ["Le télescope", "Le microscope"], "e": "C'est <strong>le théodolite</strong>. Il permet de mesurer des terrains et de tracer des routes."},
+      {"q": "Quelle forme ont la plupart des antennes paraboliques, qui renvoient les ondes vers un seul point ?", "r": "Une forme de parabole", "f": ["Une forme de cube", "Une forme de pyramide"], "e": "Elles ont <strong>une forme de parabole</strong>. Toutes les ondes reçues se concentrent au même point."},
+      {"q": "Quel logiciel permet aux architectes et aux ingénieurs de dessiner des objets en trois dimensions ?", "r": "Un logiciel de CAO", "f": ["Un tableur", "Un traitement de texte"], "e": "C'est <strong>un logiciel de CAO</strong>, de conception assistée par ordinateur."},
+    ],
+    "loisir": [
+      {"q": "Quel jeu vidéo consiste à emboîter des pièces de quatre carrés qui tombent, pour compléter des lignes ?", "r": "Tetris", "f": ["Mario", "Pac-Man"], "e": "C'est <strong>Tetris</strong>, inventé en 1984 par le Russe Alexeï Pajitnov."},
+      {"q": "Sur un ballon de football classique, quelles formes sont cousues ensemble ?", "r": "Des hexagones et des pentagones", "f": ["Des carrés et des triangles", "Des cercles"], "e": "Ce sont <strong>des hexagones et des pentagones</strong> : vingt hexagones blancs et douze pentagones noirs."},
+      {"q": "Dans quel jeu de plateau chinois pose-t-on des pierres noires et blanches pour encercler des territoires ?", "r": "Le jeu de go", "f": ["Les échecs", "Les dames"], "e": "C'est <strong>le jeu de go</strong>. Son plateau a dix-neuf lignes sur dix-neuf."},
+    ],
+    "lecture": [
+      {"q": "Dans le roman de Jules Verne, quelle machine en forme de grand obus envoie trois hommes autour de la Lune ?", "r": "Un obus tiré par un canon géant", "f": ["Une fusée à étages", "Une montgolfière"], "e": "C'est <strong>un obus tiré par un canon géant</strong>, dans <em>De la Terre à la Lune</em>. Jules Verne a fait de vrais calculs de trajectoire."},
+      {"q": "Quel film d'animation de Pixar se passe en grande partie à l'intérieur de la tête d'une petite fille, Riley ?", "r": "<em>Vice-Versa</em>", "f": ["<em>Toy Story</em>", "<em>Cars</em>"], "e": "C'est <strong><em>Vice-Versa</em></strong>. Le film a été dessiné en trois dimensions, avec des milliers de calculs géométriques."},
+      {"q": "Dans le conte de Perrault <em>Peau d'Âne</em>, quelle robe la princesse demande-t-elle en premier ?", "r": "Une robe couleur du temps", "f": ["Une robe couleur de la nuit", "Une robe en papier"], "e": "Elle demande <strong>une robe couleur du temps</strong>, puis couleur de la lune, puis couleur du soleil."},
+    ],
+  },
+  "43-nombres": {
+    "oeuvre": [
+      {"q": "Quel artiste hongrois-français a créé des tableaux d'illusion d'optique faits de carrés et de cercles, dans l'art optique ?", "r": "Victor Vasarely", "f": ["Pierre Soulages", "Yves Klein"], "e": "C'est <strong>Victor Vasarely</strong>. Ses grilles semblent se gonfler ou se creuser."},
+      {"q": "Quel artiste, Roman Opałka, a peint toute sa vie la suite des nombres, de 1 jusqu'à plus de cinq millions ?", "r": "Roman Opałka", "f": ["Jasper Johns", "Andy Warhol"], "e": "C'est <strong>Roman Opałka</strong>. À partir de 1965, il a peint les nombres un à un, en blanc sur des fonds de plus en plus clairs."},
+      {"q": "Quel monument de Bruxelles représente un cristal de fer agrandi cent soixante-cinq milliards de fois ?", "r": "L'Atomium", "f": ["La Géode", "Le Manneken-Pis"], "e": "C'est <strong>l'Atomium</strong>, construit pour l'Exposition universelle de 1958. Ses neuf sphères représentent des atomes."},
+    ],
+    "technologie": [
+      {"q": "Quel mathématicien britannique a contribué à casser le code de la machine Enigma, pendant la Seconde Guerre mondiale ?", "r": "Alan Turing", "f": ["Isaac Newton", "Albert Einstein"], "e": "C'est <strong>Alan Turing</strong>, considéré comme l'un des pères de l'informatique."},
+      {"q": "Sur quoi repose la sécurité des paiements par carte bancaire sur internet ?", "r": "Sur le chiffrement des données", "f": ["Sur la couleur de la carte", "Sur la vitesse de la connexion"], "e": "Elle repose <strong>sur le chiffrement des données</strong>, grâce à des calculs sur de très grands nombres premiers."},
+      {"q": "Quelle intelligence artificielle de Google a battu en 2016 le champion du monde de go ?", "r": "AlphaGo", "f": ["Siri", "Deep Blue"], "e": "C'est <strong>AlphaGo</strong>. Deep Blue, d'IBM, avait battu le champion du monde d'échecs en 1997."},
+    ],
+    "loisir": [
+      {"q": "Au loto, pourquoi est-il très difficile de gagner le gros lot ?", "r": "Parce qu'il y a des millions de combinaisons possibles", "f": ["Parce que les boules sont truquées", "Parce qu'il n'y a que dix numéros"], "e": "C'est <strong>parce qu'il y a des millions de combinaisons possibles</strong>. Les probabilités l'expliquent très bien."},
+      {"q": "Dans quel jeu de cartes faut-il approcher le total de vingt et un sans le dépasser ?", "r": "Le blackjack", "f": ["Le tarot", "La belote"], "e": "C'est <strong>le blackjack</strong>. Les joueurs calculent leurs chances de tirer une bonne carte."},
+      {"q": "Dans quel jeu télévisé les candidats doivent-ils atteindre un nombre avec six plaques et les quatre opérations ?", "r": "<em>Des chiffres et des lettres</em>", "f": ["<em>Questions pour un champion</em>", "<em>Fort Boyard</em>"], "e": "C'est <strong><em>Des chiffres et des lettres</em></strong>, avec son célèbre « Le compte est bon »."},
+    ],
+    "lecture": [
+      {"q": "Quel film raconte comment Alan Turing et son équipe ont cassé le code Enigma ?", "r": "<em>Imitation Game</em>", "f": ["<em>Interstellar</em>", "<em>Titanic</em>"], "e": "C'est <strong><em>Imitation Game</em></strong>, sorti en 2014. Turing y construit une machine pour décoder les messages."},
+      {"q": "Dans le film <em>Will Hunting</em>, quel métier exerce le jeune génie des mathématiques au début de l'histoire ?", "r": "Agent d'entretien dans une université", "f": ["Professeur", "Banquier"], "e": "Il est <strong>agent d'entretien dans une université</strong>. Il résout en cachette un problème laissé au tableau."},
+      {"q": "Quel film raconte la vie du mathématicien John Nash, prix Nobel d'économie ?", "r": "<em>Un homme d'exception</em>", "f": ["<em>Forrest Gump</em>", "<em>Le Cercle des poètes disparus</em>"], "e": "C'est <strong><em>Un homme d'exception</em></strong>, sorti en 2001."},
+    ],
+  },
+  "43-grandeurs": {
+    "technologie": [
+      {"q": "Quelle horloge, la plus précise du monde, mesure le temps grâce aux vibrations des atomes ?", "r": "L'horloge atomique", "f": ["L'horloge à pendule", "Le cadran solaire"], "e": "C'est <strong>l'horloge atomique</strong>. Elle ne se décale que d'une seconde en des millions d'années."},
+      {"q": "Quelle unité mesure la puissance d'un appareil électrique, comme une ampoule ?", "r": "Le watt", "f": ["Le mètre", "Le litre"], "e": "C'est <strong>le watt</strong>, du nom de l'ingénieur écossais James Watt."},
+      {"q": "Depuis 2019, sur quoi repose la définition du kilogramme ?", "r": "Sur une constante de la physique", "f": ["Sur un cylindre de métal gardé à Sèvres", "Sur un litre d'eau"], "e": "Elle repose <strong>sur une constante de la physique</strong>, la constante de Planck. Avant, c'était un cylindre de platine gardé près de Paris."},
+    ],
+    "lecture": [
+      {"q": "Dans le film <em>Interstellar</em>, pourquoi le temps passe-t-il plus lentement pour les astronautes près du trou noir ?", "r": "À cause de la gravité très forte", "f": ["À cause du froid", "À cause de leurs montres cassées"], "e": "C'est <strong>à cause de la gravité très forte</strong>. Une heure là-bas vaut sept ans sur Terre, comme le prévoit la relativité d'Einstein."},
+      {"q": "Dans <em>De la Terre à la Lune</em>, de Jules Verne, d'où l'énorme canon tire-t-il l'obus vers la Lune ?", "r": "De Floride", "f": ["De Paris", "De Moscou"], "e": "Il tire <strong>de Floride</strong>. Un siècle plus tard, les fusées Apollo partiront justement de Floride."},
+      {"q": "Quel roman de H. G. Wells imagine une machine pour voyager dans le temps ?", "r": "<em>La Machine à explorer le temps</em>", "f": ["<em>La Guerre des mondes</em>", "<em>L'Homme invisible</em>"], "e": "C'est <strong><em>La Machine à explorer le temps</em></strong>, publié en 1895."},
+    ],
+  },
+  "43-geometrie": {
+    "technologie": [
+      {"q": "Grâce à quel calcul le GPS trouve-t-il notre position à partir des distances à plusieurs satellites ?", "r": "La trilatération", "f": ["La multiplication", "La division"], "e": "C'est <strong>la trilatération</strong>. Chaque distance donne une sphère ; leur point commun est notre position."},
+      {"q": "Quelle technique permet de représenter un objet en trois dimensions sur un écran plat, dans les jeux vidéo ?", "r": "La modélisation 3D", "f": ["La photographie", "L'aquarelle"], "e": "C'est <strong>la modélisation 3D</strong>. Les objets y sont faits de milliers de petits triangles."},
+      {"q": "Quel savant grec aurait mesuré le tour de la Terre en comparant des ombres dans deux villes d'Égypte ?", "r": "Ératosthène", "f": ["Pythagore", "Thalès"], "e": "C'est <strong>Ératosthène</strong>, au IIIe siècle avant notre ère. Son résultat était très proche de la réalité."},
+    ],
+    "loisir": [
+      {"q": "Au billard, quelle règle géométrique aide à viser une bande ?", "r": "L'angle d'arrivée est égal à l'angle de départ", "f": ["La boule va toujours tout droit", "La boule tourne en cercle"], "e": "On utilise le fait que <strong>l'angle d'arrivée est égal à l'angle de départ</strong>, comme pour la lumière sur un miroir."},
+      {"q": "Quel jeu de construction en bois consiste à empiler des planchettes toutes identiques ?", "r": "Les Kapla", "f": ["Les Lego", "Le Meccano"], "e": "Ce sont <strong>les Kapla</strong>. Leurs planchettes ont des dimensions dans le rapport 1, 3 et 15."},
+      {"q": "Quel sport se joue sur un terrain de cent cinq mètres sur soixante-huit environ, avec des buts rectangulaires ?", "r": "Le football", "f": ["Le tennis", "Le basket-ball"], "e": "C'est <strong>le football</strong>. Le rond central a un rayon de 9,15 mètres."},
+    ],
+    "lecture": [
+      {"q": "Quel film de Christopher Nolan montre une ville qui se replie sur elle-même, comme une feuille ?", "r": "<em>Inception</em>", "f": ["<em>Titanic</em>", "<em>Avatar</em>"], "e": "C'est <strong><em>Inception</em></strong>. Les décors s'inspirent des escaliers impossibles de Penrose et d'Escher."},
+      {"q": "Quel roman d'Edwin Abbott raconte la vie d'un carré dans un monde à deux dimensions ?", "r": "<em>Flatland</em>", "f": ["<em>Utopia</em>", "<em>Candide</em>"], "e": "C'est <strong><em>Flatland</em></strong>. Le carré y découvre, stupéfait, une sphère venue d'un monde à trois dimensions."},
+      {"q": "Dans quel dessin animé de Disney de 1959 Donald découvre-t-il le nombre d'or dans les pentagrammes et les monuments ?", "r": "<em>Donald au pays des mathémagiques</em>", "f": ["<em>Fantasia</em>", "<em>Bambi</em>"], "e": "C'est <strong><em>Donald au pays des mathémagiques</em></strong>. Il y voit le rectangle d'or dans le Parthénon."},
+    ],
+  },
+};
