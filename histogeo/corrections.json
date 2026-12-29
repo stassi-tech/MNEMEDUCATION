@@ -803,9 +803,9 @@
    ],
    "docOu": "c",
    "q": "Qu'est-ce que la loi de 1975, défendue par Simone Veil, autorise ?",
-   "p": "La loi Veil de 1975<strong>autorise l'interruption volontaire de grossesse</strong>.",
+   "p": "La loi Veil de 1975 <strong>autorise l'interruption volontaire de grossesse</strong>.",
    "x": "Ministre de la Santé, Simone Veil fait voter en 1975 la loi qui autorise l'interruption volontaire de grossesse, l'IVG. Elle affronte de violentes attaques.",
-   "e": "<span class=\"mnemo-phrase\">La loi Veil de 1975<strong>autorise l'interruption volontaire de grossesse</strong>.</span> Ministre de la Santé, Simone Veil fait voter en 1975 la loi qui autorise l'interruption volontaire de grossesse, l'IVG. Elle affronte de violentes attaques.",
+   "e": "<span class=\"mnemo-phrase\">La loi Veil de 1975 <strong>autorise l'interruption volontaire de grossesse</strong>.</span> Ministre de la Santé, Simone Veil fait voter en 1975 la loi qui autorise l'interruption volontaire de grossesse, l'IVG. Elle affronte de violentes attaques.",
    "r": "Elle autorise l'interruption volontaire de grossesse",
    "f": [
     "Elle crée l'euro",
@@ -957,7 +957,12 @@
    "q": "En France, comment est l'école primaire après la loi Ferry de 1882 ?",
    "p": "La loi Ferry de 1882 rend l'école primaire <strong>obligatoire et laïque</strong>.",
    "x": "On n'y enseigne aucune religion.",
-   "e": "<span class=\"mnemo-phrase\">La loi Ferry de 1882 rend l'école primaire <strong>obligatoire et laïque</strong>.</span> On n'y enseigne aucune religion."
+   "e": "<span class=\"mnemo-phrase\">La loi Ferry de 1882 rend l'école primaire <strong>obligatoire et laïque</strong>.</span> On n'y enseigne aucune religion.",
+   "r": "Elle est gratuite, obligatoire et laïque",
+   "f": [
+    "Elle est payante et réservée aux familles riches",
+    "Elle est réservée aux garçons"
+   ]
   },
   "q11jw264": {
    "doc": [
@@ -3030,22 +3035,43 @@
   "qwodrgp": {
    "p": "La IIIe République est proclamée en <strong>1870</strong>.",
    "x": "Le 4 septembre, après la défaite de Napoléon III face à la Prusse, à Sedan, les Parisiens proclament la République. Elle durera jusqu'en 1940.",
-   "e": "<span class=\"mnemo-phrase\">La IIIe République est proclamée en <strong>1870</strong>.</span> Le 4 septembre, après la défaite de Napoléon III face à la Prusse, à Sedan, les Parisiens proclament la République. Elle durera jusqu'en 1940."
+   "e": "<span class=\"mnemo-phrase\">La IIIe République est proclamée en <strong>1870</strong>.</span> Le 4 septembre, après la défaite de Napoléon III face à la Prusse, à Sedan, les Parisiens proclament la République. Elle durera jusqu'en 1940.",
+   "f": [
+    "1848",
+    "1871",
+    "1885"
+   ]
   },
   "q1hesmh": {
    "p": "La Commune de Paris a lieu en <strong>1871</strong>.",
    "x": "Après la défaite contre la Prusse, une partie des Parisiens refuse l'autorité du gouvernement et se gouverne elle-même. La Commune est écrasée dans le sang.",
-   "e": "<span class=\"mnemo-phrase\">La Commune de Paris a lieu en <strong>1871</strong>.</span> Après la défaite contre la Prusse, une partie des Parisiens refuse l'autorité du gouvernement et se gouverne elle-même. La Commune est écrasée dans le sang."
+   "e": "<span class=\"mnemo-phrase\">La Commune de Paris a lieu en <strong>1871</strong>.</span> Après la défaite contre la Prusse, une partie des Parisiens refuse l'autorité du gouvernement et se gouverne elle-même. La Commune est écrasée dans le sang.",
+   "f": [
+    "1870",
+    "1885",
+    "1898"
+   ]
   },
   "q18ca2i5": {
    "p": "La conférence de Berlin se tient <strong>de 1884 à 1885</strong>.",
    "x": "Les grandes puissances européennes y fixent des règles pour se partager l'Afrique. Aucun Africain n'est invité.",
-   "e": "<span class=\"mnemo-phrase\">La conférence de Berlin se tient <strong>de 1884 à 1885</strong>.</span> Les grandes puissances européennes y fixent des règles pour se partager l'Afrique. Aucun Africain n'est invité."
+   "e": "<span class=\"mnemo-phrase\">La conférence de Berlin se tient <strong>de 1884 à 1885</strong>.</span> Les grandes puissances européennes y fixent des règles pour se partager l'Afrique. Aucun Africain n'est invité.",
+   "r": "De 1884 à 1885",
+   "f": [
+    "En 1871",
+    "En 1898",
+    "En 1905"
+   ]
   },
   "q1qtk2i0": {
    "p": "« J'accuse… ! » d'Émile Zola paraît en <strong>1898</strong>.",
    "x": "Dans cette lettre ouverte au président de la République, Zola défend le capitaine Dreyfus, condamné à tort. Il accuse l'armée d'avoir caché la vérité.",
-   "e": "<span class=\"mnemo-phrase\">« J'accuse… ! » d'Émile Zola paraît en <strong>1898</strong>.</span> Dans cette lettre ouverte au président de la République, Zola défend le capitaine Dreyfus, condamné à tort. Il accuse l'armée d'avoir caché la vérité."
+   "e": "<span class=\"mnemo-phrase\">« J'accuse… ! » d'Émile Zola paraît en <strong>1898</strong>.</span> Dans cette lettre ouverte au président de la République, Zola défend le capitaine Dreyfus, condamné à tort. Il accuse l'armée d'avoir caché la vérité.",
+   "f": [
+    "1885",
+    "1905",
+    "1914"
+   ]
   },
   "q1qehig1": {
    "p": "La loi de séparation des Églises et de l'État date de <strong>1905</strong>.",
@@ -3224,57 +3250,112 @@
   "q139u4kp": {
    "p": "La révolution industrielle change la vie des gens car <strong>les usines attirent les paysans en ville, où naît un monde ouvrier qui vit et travaille dans des conditions très dures</strong>.",
    "x": "Grâce à la machine à vapeur, au charbon et au chemin de fer, la production augmente énormément. Mais les ouvriers travaillent douze heures par jour, pour de faibles salaires.",
-   "e": "<span class=\"mnemo-phrase\">La révolution industrielle change la vie des gens car <strong>les usines attirent les paysans en ville, où naît un monde ouvrier qui vit et travaille dans des conditions très dures</strong>.</span> Grâce à la machine à vapeur, au charbon et au chemin de fer, la production augmente énormément. Mais les ouvriers travaillent douze heures par jour, pour de faibles salaires."
+   "e": "<span class=\"mnemo-phrase\">La révolution industrielle change la vie des gens car <strong>les usines attirent les paysans en ville, où naît un monde ouvrier qui vit et travaille dans des conditions très dures</strong>.</span> Grâce à la machine à vapeur, au charbon et au chemin de fer, la production augmente énormément. Mais les ouvriers travaillent douze heures par jour, pour de faibles salaires.",
+   "r": "Les usines attirent les paysans vers les villes, où naît un monde ouvrier aux conditions de travail très dures",
+   "f": [
+    "Les machines suppriment le travail pénible, et les ouvriers travaillent beaucoup moins qu'avant, pour un meilleur salaire",
+    "Les villes se vident, car les nouvelles usines s'installent toutes à la campagne"
+   ]
   },
   "q1geajx3": {
    "p": "Les Européens justifient la colonisation en prétendant <strong>apporter la « civilisation »</strong>, mais cette idée <strong>cache la domination et l'exploitation des peuples colonisés</strong>.",
    "x": "Les colonisés n'ont pas les mêmes droits que les Européens. Leurs terres et leurs richesses sont exploitées au profit des métropoles.",
-   "e": "<span class=\"mnemo-phrase\">Les Européens justifient la colonisation en prétendant <strong>apporter la « civilisation »</strong>, mais cette idée <strong>cache la domination et l'exploitation des peuples colonisés</strong>.</span> Les colonisés n'ont pas les mêmes droits que les Européens. Leurs terres et leurs richesses sont exploitées au profit des métropoles."
+   "e": "<span class=\"mnemo-phrase\">Les Européens justifient la colonisation en prétendant <strong>apporter la « civilisation »</strong>, mais cette idée <strong>cache la domination et l'exploitation des peuples colonisés</strong>.</span> Les colonisés n'ont pas les mêmes droits que les Européens. Leurs terres et leurs richesses sont exploitées au profit des métropoles.",
+   "r": "Ils prétendent apporter la « civilisation », mais ils dominent et exploitent les terres, les richesses et les hommes",
+   "f": [
+    "Ils disent vouloir protéger les colonisés, et leur donnent aussitôt les mêmes droits et les mêmes terres qu'aux colons",
+    "Ils disent vouloir commercer librement, et quittent les colonies dès que les échanges sont bien établis"
+   ]
   },
   "q8c36ox": {
    "p": "L'affaire Dreyfus montre <strong>que le pays est divisé, que l'antisémitisme est fort, mais que la justice et les droits finissent par l'emporter</strong>.",
    "x": "Zola et d'autres défendent un innocent condamné parce qu'il était juif. La France se déchire entre dreyfusards et antidreyfusards.",
-   "e": "<span class=\"mnemo-phrase\">L'affaire Dreyfus montre <strong>que le pays est divisé, que l'antisémitisme est fort, mais que la justice et les droits finissent par l'emporter</strong>.</span> Zola et d'autres défendent un innocent condamné parce qu'il était juif. La France se déchire entre dreyfusards et antidreyfusards."
+   "e": "<span class=\"mnemo-phrase\">L'affaire Dreyfus montre <strong>que le pays est divisé, que l'antisémitisme est fort, mais que la justice et les droits finissent par l'emporter</strong>.</span> Zola et d'autres défendent un innocent condamné parce qu'il était juif. La France se déchire entre dreyfusards et antidreyfusards.",
+   "r": "Elle montre que le pays est divisé et que l'antisémitisme est fort, mais que des intellectuels se battent pour la justice et la vérité",
+   "f": [
+    "Elle montre que tous les Français sont unis derrière l'armée, sans aucun débat sur la condamnation de l'officier",
+    "Elle montre que la République est renversée par l'armée, qui reprend le pouvoir et supprime les élections"
+   ]
   },
   "qlpjg8u": {
    "p": "On parle de « guerres totales » entre 1914 et 1945 <strong>parce que toute la société et toute l'économie sont mobilisées, et que les civils deviennent aussi des cibles</strong>.",
    "x": "La guerre ne touche plus seulement les soldats : les usines, les femmes, les enfants et la propagande participent à l'effort de guerre. Les civils sont bombardés, déportés ou exterminés.",
-   "e": "<span class=\"mnemo-phrase\">On parle de « guerres totales » entre 1914 et 1945 <strong>parce que toute la société et toute l'économie sont mobilisées, et que les civils deviennent aussi des cibles</strong>.</span> La guerre ne touche plus seulement les soldats : les usines, les femmes, les enfants et la propagande participent à l'effort de guerre. Les civils sont bombardés, déportés ou exterminés."
+   "e": "<span class=\"mnemo-phrase\">On parle de « guerres totales » entre 1914 et 1945 <strong>parce que toute la société et toute l'économie sont mobilisées, et que les civils deviennent aussi des cibles</strong>.</span> La guerre ne touche plus seulement les soldats : les usines, les femmes, les enfants et la propagande participent à l'effort de guerre. Les civils sont bombardés, déportés ou exterminés.",
+   "r": "Parce que toute la société et toute l'économie sont mobilisées, et que les civils deviennent aussi des cibles",
+   "f": [
+    "Parce que tous les pays du monde y participent, sans exception, du premier au dernier jour",
+    "Parce qu'elles se terminent toujours par la disparition complète du pays vaincu"
+   ]
   },
   "q1qjkwp4": {
    "p": "Les régimes de Staline, Mussolini et Hitler ont en commun <strong>un parti unique, la propagande, la terreur et le culte du chef</strong>.",
    "x": "Ces régimes totalitaires veulent contrôler toute la société, jusqu'à la pensée de chaque individu. Les opposants sont emprisonnés ou tués.",
-   "e": "<span class=\"mnemo-phrase\">Les régimes de Staline, Mussolini et Hitler ont en commun <strong>un parti unique, la propagande, la terreur et le culte du chef</strong>.</span> Ces régimes totalitaires veulent contrôler toute la société, jusqu'à la pensée de chaque individu. Les opposants sont emprisonnés ou tués."
+   "e": "<span class=\"mnemo-phrase\">Les régimes de Staline, Mussolini et Hitler ont en commun <strong>un parti unique, la propagande, la terreur et le culte du chef</strong>.</span> Ces régimes totalitaires veulent contrôler toute la société, jusqu'à la pensée de chaque individu. Les opposants sont emprisonnés ou tués.",
+   "r": "Ils ont en commun un parti unique, la propagande, la terreur et le culte du chef, pour contrôler jusqu'aux pensées",
+   "f": [
+    "Ils ont en commun des élections libres, une presse indépendante et le respect des droits des opposants",
+    "Ils ont en commun une alliance militaire avec la France et le Royaume-Uni contre tous les autres pays"
+   ]
   },
   "q1el6xgr": {
    "p": "La Shoah représente <strong>l'assassinat organisé de six millions de Juifs par les nazis</strong>.",
    "x": "C'est un génocide : les nazis ont voulu faire disparaître tous les Juifs d'Europe, simplement parce qu'ils étaient juifs. La guerre est aussi une guerre d'anéantissement.",
-   "e": "<span class=\"mnemo-phrase\">La Shoah représente <strong>l'assassinat organisé de six millions de Juifs par les nazis</strong>.</span> C'est un génocide : les nazis ont voulu faire disparaître tous les Juifs d'Europe, simplement parce qu'ils étaient juifs. La guerre est aussi une guerre d'anéantissement."
+   "e": "<span class=\"mnemo-phrase\">La Shoah représente <strong>l'assassinat organisé de six millions de Juifs par les nazis</strong>.</span> C'est un génocide : les nazis ont voulu faire disparaître tous les Juifs d'Europe, simplement parce qu'ils étaient juifs. La guerre est aussi une guerre d'anéantissement.",
+   "r": "Elle représente l'assassinat organisé de six millions de Juifs par les nazis : un génocide",
+   "f": [
+    "Elle représente une grande bataille navale entre l'Allemagne et les États-Unis dans l'océan Pacifique",
+    "Elle représente le traité de paix signé en 1945 entre les Alliés et l'Allemagne"
+   ]
   },
   "qnturxx": {
    "p": "Face à la défaite de 1940, les Français ont deux choix : <strong>la collaboration avec l'Allemagne, derrière Pétain, ou la Résistance, avec le général de Gaulle</strong>.",
    "x": "Le régime de Vichy, dirigé par le maréchal Pétain, collabore avec l'occupant nazi. D'autres Français refusent la défaite et entrent dans la Résistance.",
-   "e": "<span class=\"mnemo-phrase\">Face à la défaite de 1940, les Français ont deux choix : <strong>la collaboration avec l'Allemagne, derrière Pétain, ou la Résistance, avec le général de Gaulle</strong>.</span> Le régime de Vichy, dirigé par le maréchal Pétain, collabore avec l'occupant nazi. D'autres Français refusent la défaite et entrent dans la Résistance."
+   "e": "<span class=\"mnemo-phrase\">Face à la défaite de 1940, les Français ont deux choix : <strong>la collaboration avec l'Allemagne, derrière Pétain, ou la Résistance, avec le général de Gaulle</strong>.</span> Le régime de Vichy, dirigé par le maréchal Pétain, collabore avec l'occupant nazi. D'autres Français refusent la défaite et entrent dans la Résistance.",
+   "r": "Ils peuvent choisir la collaboration avec l'Allemagne, derrière Vichy, ou la Résistance, avec de Gaulle et Jean Moulin",
+   "f": [
+    "Ils peuvent choisir la fuite en Amérique, ou l'engagement dans l'armée allemande",
+    "Ils peuvent choisir l'alliance avec l'Italie contre l'Allemagne, ou la neutralité, comme la Suisse"
+   ]
   },
   "q14sp01f": {
    "p": "La guerre froide est <strong>un affrontement entre les États-Unis et l'URSS, de 1947 à 1991, sans guerre directe entre eux</strong>.",
    "x": "Deux blocs s'opposent, avec deux modèles : la démocratie libérale d'un côté, le communisme de l'autre. Le mur de Berlin en devient le symbole.",
-   "e": "<span class=\"mnemo-phrase\">La guerre froide est <strong>un affrontement entre les États-Unis et l'URSS, de 1947 à 1991, sans guerre directe entre eux</strong>.</span> Deux blocs s'opposent, avec deux modèles : la démocratie libérale d'un côté, le communisme de l'autre. Le mur de Berlin en devient le symbole."
+   "e": "<span class=\"mnemo-phrase\">La guerre froide est <strong>un affrontement entre les États-Unis et l'URSS, de 1947 à 1991, sans guerre directe entre eux</strong>.</span> Deux blocs s'opposent, avec deux modèles : la démocratie libérale d'un côté, le communisme de l'autre. Le mur de Berlin en devient le symbole.",
+   "r": "C'est un affrontement entre les États-Unis et l'URSS, sans combat direct entre eux, mais avec la menace nucléaire",
+   "f": [
+    "C'est une guerre entre la France et l'Allemagne, menée surtout l'hiver, dans les montagnes",
+    "C'est la conquête des pôles par les grandes puissances, pour exploiter leurs richesses"
+   ]
   },
   "q1sx9n6h": {
    "p": "La décolonisation et la construction européenne montrent <strong>que le monde change en profondeur après 1945</strong>.",
    "x": "Les colonies deviennent indépendantes, parfois après des guerres, comme en Algérie. En Europe, d'anciens ennemis s'unissent pour garantir la paix.",
-   "e": "<span class=\"mnemo-phrase\">La décolonisation et la construction européenne montrent <strong>que le monde change en profondeur après 1945</strong>.</span> Les colonies deviennent indépendantes, parfois après des guerres, comme en Algérie. En Europe, d'anciens ennemis s'unissent pour garantir la paix."
+   "e": "<span class=\"mnemo-phrase\">La décolonisation et la construction européenne montrent <strong>que le monde change en profondeur après 1945</strong>.</span> Les colonies deviennent indépendantes, parfois après des guerres, comme en Algérie. En Europe, d'anciens ennemis s'unissent pour garantir la paix.",
+   "r": "Elles montrent que le monde change en profondeur : les colonies deviennent indépendantes et d'anciens ennemis s'unissent en Europe",
+   "f": [
+    "Elles montrent que l'Europe reprend ses colonies et que les pays européens se font de nouveau la guerre",
+    "Elles montrent que les États-Unis gouvernent directement l'Europe et l'Afrique jusqu'à la fin du siècle"
+   ]
   },
   "q1yh6ihf": {
    "p": "Martin Luther King et Nelson Mandela ont en commun d'avoir <strong>lutté contre la ségrégation raciale pour l'égalité des droits</strong>.",
    "x": "L'un aux États-Unis, l'autre contre l'apartheid en Afrique du Sud. Tous deux ont reçu le prix Nobel de la paix.",
-   "e": "<span class=\"mnemo-phrase\">Martin Luther King et Nelson Mandela ont en commun d'avoir <strong>lutté contre la ségrégation raciale pour l'égalité des droits</strong>.</span> L'un aux États-Unis, l'autre contre l'apartheid en Afrique du Sud. Tous deux ont reçu le prix Nobel de la paix."
+   "e": "<span class=\"mnemo-phrase\">Martin Luther King et Nelson Mandela ont en commun d'avoir <strong>lutté contre la ségrégation raciale pour l'égalité des droits</strong>.</span> L'un aux États-Unis, l'autre contre l'apartheid en Afrique du Sud. Tous deux ont reçu le prix Nobel de la paix.",
+   "r": "Ils ont lutté contre la ségrégation et le racisme, pour l'égalité des droits",
+   "f": [
+    "Ils ont dirigé ensemble l'ONU, juste après la Seconde Guerre mondiale, pour préserver la paix",
+    "Ils ont mené la guerre froide, chacun à la tête de l'un des deux blocs ennemis"
+   ]
   },
   "q1s32t2z": {
    "p": "Après 1944, <strong>la République est refondée : les femmes votent, la Sécurité sociale est créée, puis la Ve République naît en 1958</strong>.",
    "x": "Le programme du Conseil national de la Résistance inspire de grandes réformes. La société française se transforme profondément.",
-   "e": "<span class=\"mnemo-phrase\">Après 1944, <strong>la République est refondée : les femmes votent, la Sécurité sociale est créée, puis la Ve République naît en 1958</strong>.</span> Le programme du Conseil national de la Résistance inspire de grandes réformes. La société française se transforme profondément."
+   "e": "<span class=\"mnemo-phrase\">Après 1944, <strong>la République est refondée : les femmes votent, la Sécurité sociale est créée, puis la Ve République naît en 1958</strong>.</span> Le programme du Conseil national de la Résistance inspire de grandes réformes. La société française se transforme profondément.",
+   "r": "La République est refondée : les femmes votent, la Sécurité sociale protège, puis naît la Ve République",
+   "f": [
+    "La monarchie est rétablie, et le roi choisit seul les ministres et les députés",
+    "La France abandonne la démocratie et confie le pouvoir à l'armée pendant trente ans"
+   ]
   },
   "q10hbene": {
    "imgQ": [],
@@ -3627,6 +3708,11 @@
      "Waldeck-Rousseau (Nadar).jpg",
      "Paul Nadar, \" Pierre Waldeck-Rousseau \", 1902"
     ]
+   ],
+   "r": "Elle autorise les syndicats",
+   "f": [
+    "Elle autorise le vote des femmes",
+    "Elle autorise le travail des enfants dès huit ans"
    ]
   },
   "qp0yeyt": {
@@ -3640,13 +3726,22 @@
    "doc": null,
    "sansImages": [
     "q:f:cartoon depicting leopold 2 and other emperial powers at berlin conference 1884"
-   ]
+   ],
+   "q": "Qu'est-ce que la conférence de Berlin, réunie en 1884 et 1885, organise ?",
+   "r": "Elle organise le partage de l'Afrique entre les puissances européennes",
+   "f": [
+    "Elle organise l'abolition de l'esclavage",
+    "Elle organise la paix entre la France et l'Allemagne"
+   ],
+   "p": "La conférence de Berlin, réunie en 1884 et 1885, organise <strong>le partage de l'Afrique entre les puissances européennes</strong>.",
+   "x": "À Berlin, les puissances européennes se fixent des règles pour se partager l'Afrique, sans jamais consulter les Africains.",
+   "e": "<span class=\"mnemo-phrase\">La conférence de Berlin, réunie en 1884 et 1885, organise <strong>le partage de l'Afrique entre les puissances européennes</strong>.</span> À Berlin, les puissances européennes se fixent des règles pour se partager l'Afrique, sans jamais consulter les Africains."
   },
   "q1y52ea8": {
-   "r": "en syndicats",
+   "r": "Ils s'organisent en syndicats",
    "f": [
-    "en seigneuries",
-    "en cités-États"
+    "Ils s'organisent en seigneuries",
+    "Ils s'organisent en cités-États"
    ],
    "imgQ": [],
    "imgC": [
@@ -3676,7 +3771,10 @@
    "f": [
     "Ils sont tous citoyens français",
     "Ils votent les lois à Paris"
-   ]
+   ],
+   "p": "Dans les colonies, les « indigènes » <strong>n'ont pas les mêmes droits que les colons</strong>.",
+   "x": "La <strong>société coloniale</strong> est inégale : les colonisés sont soumis au code de l'indigénat, qui leur impose le travail forcé et des impôts particuliers.",
+   "e": "<span class=\"mnemo-phrase\">Dans les colonies, les « indigènes » <strong>n'ont pas les mêmes droits que les colons</strong>.</span> La <strong>société coloniale</strong> est inégale : les colonisés sont soumis au code de l'indigénat, qui leur impose le travail forcé et des impôts particuliers."
   },
   "q1q397qw": {
    "p": "En 1848, Karl Marx et Friedrich Engels publient <strong>le <em>Manifeste du Parti communiste</em></strong>.",
@@ -3688,6 +3786,11 @@
      "Karl Marx 001 restored.jpg",
      "Karl Marx en 1870"
     ]
+   ],
+   "r": "Ils publient le <em>Manifeste du Parti communiste</em>",
+   "f": [
+    "Ils publient le <em>Code civil</em>",
+    "Ils publient la <em>Déclaration des droits de l'homme</em>"
    ]
   },
   "qc9bbo7": {
@@ -3706,10 +3809,10 @@
    ]
   },
   "qqqrox2": {
-   "r": "La bourgeoisie",
+   "r": "Il l'oppose à la bourgeoisie",
    "f": [
-    "La noblesse",
-    "Le clergé"
+    "Il l'oppose à la noblesse",
+    "Il l'oppose au clergé"
    ],
    "imgQ": [
     [
@@ -3744,6 +3847,11 @@
      "Napoleon übergibt seinen Degen.JPG",
      "La reddition de Napoléon III à Sedan"
     ]
+   ],
+   "r": "Elle entraîne la chute du Second Empire",
+   "f": [
+    "Elle entraîne la Révolution française",
+    "Elle entraîne la fin de la IIIe République"
    ]
   },
   "q1aem23c": {
@@ -3759,28 +3867,28 @@
     ]
    ],
    "doc": null,
-   "r": "Un officier juif accusé à tort de trahison",
+   "r": "C'était un officier juif accusé à tort de trahison",
    "f": [
-    "Un roi déchu",
-    "Un savant"
+    "C'était un roi renversé",
+    "C'était un savant célèbre"
    ]
   },
   "q1oq4pgj": {
-   "r": "Loi sur la liberté de la presse, liberté syndicale, école gratuite, laïque et obligatoire",
+   "r": "Ce sont les lois sur la liberté de la presse, sur la liberté syndicale et sur l'école gratuite, laïque et obligatoire",
    "f": [
-    "Loi du rétablissement de l'esclavage",
-    "Loi sur la suppression du suffrage universel"
+    "Ce sont les lois qui rétablissent l'esclavage dans les colonies",
+    "Ce sont les lois qui suppriment le suffrage universel"
    ],
-   "p": "Les grandes lois républicaines des années 1880 sont <strong>la loi sur la liberté de la presse en 1881, sur la liberté syndicale en 1884, et la loi de l'école gratuite, laïque et obligatoire en 1881-1882</strong>.",
+   "p": "Les grandes lois républicaines des années 1880 sont <strong>la loi sur la liberté de la presse, en 1881, la loi sur la liberté syndicale, en 1884, et les lois sur l'école gratuite, laïque et obligatoire, en 1881 et 1882</strong>.",
    "x": "Ces lois enracinent la République dans le pays, de même que la liberté de réunion.",
-   "e": "<span class=\"mnemo-phrase\">Les grandes lois républicaines des années 1880 sont <strong>la loi sur la liberté de la presse en 1881, sur la liberté syndicale en 1884, et la loi de l'école gratuite, laïque et obligatoire en 1881-1882</strong>.</span> Ces lois enracinent la République dans le pays, de même que la liberté de réunion."
+   "e": "<span class=\"mnemo-phrase\">Les grandes lois républicaines des années 1880 sont <strong>la loi sur la liberté de la presse, en 1881, la loi sur la liberté syndicale, en 1884, et les lois sur l'école gratuite, laïque et obligatoire, en 1881 et 1882</strong>.</span> Ces lois enracinent la République dans le pays, de même que la liberté de réunion."
   },
   "q10bucoo": {
    "q": "Qu'est-ce que la Commune de Paris qui a lieu en 1871 ?",
-   "r": "Une insurrection parisienne écrasée par le gouvernement",
+   "r": "C'est une insurrection parisienne écrasée par le gouvernement",
    "f": [
-    "Une fête nationale",
-    "Une loi sur l'école"
+    "C'est une fête nationale",
+    "C'est une loi sur l'école"
    ],
    "p": "La Commune de Paris en 1871 est <strong>une insurrection parisienne écrasée par le gouvernement</strong>.",
    "x": "Au printemps 1871, Paris se soulève ; la <strong>Commune</strong> est écrasée pendant la « Semaine sanglante » en mai 1871.",
@@ -3859,7 +3967,15 @@
     ]
    ],
    "doc": null,
-   "q": "Qui est-ce que la conférence de Yalta de février 1945 réunit ?"
+   "q": "Qui est-ce que la conférence de Yalta de février 1945 réunit ?",
+   "r": "Elle réunit Roosevelt, Churchill et Staline",
+   "f": [
+    "Elle réunit de Gaulle, Hitler et Mussolini",
+    "Elle réunit Kennedy, Khrouchtchev et Castro"
+   ],
+   "p": "En février 1945, la conférence de Yalta réunit <strong>Roosevelt, Churchill et Staline</strong>.",
+   "x": "À Yalta, en Crimée, les trois Grands préparent la fin de la guerre et l'après-guerre.",
+   "e": "<span class=\"mnemo-phrase\">En février 1945, la conférence de Yalta réunit <strong>Roosevelt, Churchill et Staline</strong>.</span> À Yalta, en Crimée, les trois Grands préparent la fin de la guerre et l'après-guerre."
   },
   "qdopjm7": {
    "imgQ": [],
@@ -3868,10 +3984,23 @@
      "Signing Cuba Quarantine Proclamation. President Kennedy. White House, Oval Office. - NARA - 194218.jpg",
      "Signature de la Proclamation du blocus pour Cuba par le président Kennedy. Maison-Blanche, Bureau ovale."
     ]
+   ],
+   "r": "Les États-Unis et l'URSS s'opposent, au sujet de missiles nucléaires installés à Cuba",
+   "f": [
+    "La France et l'Algérie s'opposent, au sujet du pétrole du Sahara",
+    "La Chine et le Japon s'opposent, au sujet d'une île du Pacifique"
    ]
   },
   "q126dozs": {
-   "q": "Dans le monde, après 1945, que désigne la décolonisation ?"
+   "q": "Dans le monde, après 1945, que désigne la décolonisation ?",
+   "r": "Elle désigne l'accès à l'indépendance des peuples colonisés",
+   "f": [
+    "Elle désigne la conquête de nouvelles colonies",
+    "Elle désigne la construction européenne"
+   ],
+   "p": "La décolonisation, c'est <strong>l'accès à l'indépendance des peuples colonisés</strong>.",
+   "x": "L'Inde devient indépendante en 1947, la plupart des pays d'Afrique dans les années 1960, et l'Algérie en 1962, après une longue guerre.",
+   "e": "<span class=\"mnemo-phrase\">La décolonisation, c'est <strong>l'accès à l'indépendance des peuples colonisés</strong>.</span> L'Inde devient indépendante en 1947, la plupart des pays d'Afrique dans les années 1960, et l'Algérie en 1962, après une longue guerre."
   },
   "q8upsll": {
    "imgQ": [],
@@ -3880,7 +4009,11 @@
      "Small Flag of the United Nations ZP.svg",
      "Logo de l'ONU"
     ]
-   ]
+   ],
+   "q": "En quelle année est-ce que l'Organisation des Nations unies, l'ONU, est créée ?",
+   "p": "L'Organisation des Nations unies, l'ONU, est créée en <strong>1945</strong>.",
+   "x": "Elle naît après la Seconde Guerre mondiale, pour maintenir la paix et faire respecter les droits de l'homme. Son siège est à New York.",
+   "e": "<span class=\"mnemo-phrase\">L'Organisation des Nations unies, l'ONU, est créée en <strong>1945</strong>.</span> Elle naît après la Seconde Guerre mondiale, pour maintenir la paix et faire respecter les droits de l'homme. Son siège est à New York."
   },
   "q1cyg7j3": {
    "imgQ": [],
@@ -3889,10 +4022,20 @@
      "American Airlines Flight 11 approach (third frame) (right).jpg",
      "L'attentat sur le World Trade Center à New York"
     ]
+   ],
+   "r": "Des attentats terroristes frappent les États-Unis",
+   "f": [
+    "Le mur de Berlin tombe",
+    "L'euro est créé"
    ]
   },
   "q1i722rx": {
-   "legOu": "c"
+   "legOu": "c",
+   "r": "Il illustre le rapprochement entre les deux blocs, à la fin de la guerre froide",
+   "f": [
+    "Il illustre le début de la guerre froide",
+    "Il illustre la crise de 1929"
+   ]
   },
   "qi5joiu": {
    "imgQ": [],
@@ -3914,7 +4057,12 @@
    "x": "De 1947 à 1991, deux blocs s'affrontent sans guerre directe : le bloc de l'Ouest dominé par les États-Unis démocratiques et capitalistes et le bloc de l'Est, l'URSS communiste.",
    "e": "<span class=\"mnemo-phrase\">La guerre froide oppose <strong>les États-Unis et l'URSS</strong>.</span> De 1947 à 1991, deux blocs s'affrontent sans guerre directe : le bloc de l'Ouest dominé par les États-Unis démocratiques et capitalistes et le bloc de l'Est, l'URSS communiste.",
    "imgQ": [],
-   "imgC": []
+   "imgC": [],
+   "r": "Elle oppose les États-Unis et l'URSS",
+   "f": [
+    "Elle oppose la France et l'Allemagne",
+    "Elle oppose le Japon et la Chine"
+   ]
   },
   "q1sjj348": {
    "imgQ": [],
@@ -3938,7 +4086,12 @@
    "p": "La loi sur la parité de 2000 oblige <strong>les partis à présenter autant de femmes que d'hommes aux élections</strong>.",
    "x": "La loi de 2000 oblige les partis à présenter autant de femmes que d'hommes aux élections. La parité vise l'égalité dans la vie politique.",
    "e": "<span class=\"mnemo-phrase\">La loi sur la parité de 2000 oblige <strong>les partis à présenter autant de femmes que d'hommes aux élections</strong>.</span> La loi de 2000 oblige les partis à présenter autant de femmes que d'hommes aux élections. La parité vise l'égalité dans la vie politique.",
-   "q": "Qu'est-ce que la loi sur la parité de 2000 oblige à faire ?"
+   "q": "Qu'est-ce que la loi sur la parité de 2000 oblige à faire ?",
+   "r": "Elle oblige les partis à présenter autant de femmes que d'hommes aux élections",
+   "f": [
+    "Elle oblige les femmes à voter",
+    "Elle oblige les entreprises à embaucher des hommes"
+   ]
   },
   "q2e973r": {
    "imgQ": [],
@@ -3947,6 +4100,11 @@
      "1200x680 24mai68.jpg",
      "Manifestation en mai 68 contre De Gaulle"
     ]
+   ],
+   "r": "C'est un grand mouvement de contestation des étudiants, accompagné de grèves ouvrières",
+   "f": [
+    "C'est la fin de la guerre d'Algérie",
+    "C'est l'élection de François Mitterrand"
    ]
   },
   "qwif6bi": {
@@ -3956,6 +4114,11 @@
      "Mitterrand 1 avril 1981.jpg",
      "François Mitterrand en avril 1981"
     ]
+   ],
+   "r": "C'est la première alternance : la gauche arrive au pouvoir sous la Ve République",
+   "f": [
+    "C'est la première élection d'une femme présidente",
+    "C'est la première élection au suffrage universel"
    ]
   },
   "q15n7nqi": {
@@ -3979,6 +4142,11 @@
      "EEG-top in Den Haag vergadering ministers van Buitenlandse Zaken vergadering, Bestanddeelnr 933-6981 (cropped).jpg",
      "François Mitterrand et Jacques Chirac au sommet européen de la Haye en 1986"
     ]
+   ],
+   "r": "C'est quand le président et le Premier ministre sont de camps opposés",
+   "f": [
+    "C'est quand deux présidents gouvernent ensemble",
+    "C'est quand le Parlement est supprimé"
    ]
   },
   "qxdkkqt": {
@@ -4039,6 +4207,11 @@
      "Bataille de Verdun 1916.jpg",
      "Soldats français à Verdun, 1916"
     ]
+   ],
+   "r": "Elle dure dix mois",
+   "f": [
+    "Elle dure une journée",
+    "Elle dure dix ans"
    ]
   },
   "qcu1hz": {
@@ -4088,7 +4261,12 @@
   },
   "q1xk5ho0": {
    "imgQ": [],
-   "imgC": []
+   "imgC": [],
+   "r": "Elle est ministre de la Santé",
+   "f": [
+    "Elle est présidente de la République",
+    "Elle est maire de Paris"
+   ]
   },
   "qpwr2s7": {
    "imgQ": [],
@@ -4196,6 +4374,356 @@
    "f": [
     "Il meurt à la Bastille",
     "Il meurt à Sainte-Hélène"
+   ]
+  },
+  "q16zqjm3": {
+   "r": "Il désigne le départ des paysans vers les villes et les usines",
+   "f": [
+    "Il désigne l'arrivée de citadins à la campagne",
+    "Il désigne le départ des Français vers les colonies"
+   ],
+   "p": "Au XIXe siècle, l'exode rural désigne <strong>le départ des paysans vers les villes et les usines</strong>.",
+   "x": "Les campagnes manquent de travail, alors que les usines embauchent. Cet exode fournit la main-d'œuvre de l'industrie.",
+   "e": "<span class=\"mnemo-phrase\">Au XIXe siècle, l'exode rural désigne <strong>le départ des paysans vers les villes et les usines</strong>.</span> Les campagnes manquent de travail, alors que les usines embauchent. Cet exode fournit la main-d'œuvre de l'industrie."
+  },
+  "q4jpliv": {
+   "r": "Elle commence la conquête de l'Algérie, à partir de 1830",
+   "f": [
+    "Elle commence la conquête du Canada",
+    "Elle commence la conquête du Brésil"
+   ]
+  },
+  "q1s5mzrq": {
+   "r": "Il y voit une domination fondée sur la violence et l'inégalité",
+   "f": [
+    "Il y voit une aide désintéressée",
+    "Il y voit un simple voyage"
+   ],
+   "p": "Aujourd'hui, l'historien voit dans la « mission civilisatrice » <strong>une domination fondée sur la violence et l'inégalité</strong>.",
+   "x": "Conquêtes militaires, exploitation des ressources, inégalités : la colonisation est une <strong>domination</strong>.",
+   "e": "<span class=\"mnemo-phrase\">Aujourd'hui, l'historien voit dans la « mission civilisatrice » <strong>une domination fondée sur la violence et l'inégalité</strong>.</span> Conquêtes militaires, exploitation des ressources, inégalités : la colonisation est une <strong>domination</strong>."
+  },
+  "ql9xx4y": {
+   "r": "Elle devient le premier pays industriel grâce à son charbon, son fer, ses capitaux et ses colonies",
+   "f": [
+    "Elle devient le premier pays industriel grâce à son climat très chaud",
+    "Elle devient le premier pays industriel grâce à ses grandes forêts tropicales"
+   ]
+  },
+  "q8klqau": {
+   "r": "C'est le textile",
+   "f": [
+    "C'est l'automobile",
+    "C'est l'informatique"
+   ]
+  },
+  "q16ks1qj": {
+   "r": "Ils vivent dans des quartiers pauvres et insalubres",
+   "f": [
+    "Ils vivent dans des châteaux",
+    "Ils vivent dans des villages de vacances"
+   ]
+  },
+  "q2mmfgv": {
+   "q": "En 1848, à quoi est-ce que le <em>Manifeste du Parti communiste</em> appelle les prolétaires ?",
+   "r": "Il les appelle à s'unir, dans tous les pays",
+   "f": [
+    "Il les appelle à obéir à leurs patrons",
+    "Il les appelle à quitter l'Europe"
+   ]
+  },
+  "q1q57c14": {
+   "r": "Elle a lieu à Paris",
+   "f": [
+    "Elle a lieu à Londres",
+    "Elle a lieu à New York"
+   ]
+  },
+  "qosl7lk": {
+   "r": "Elles fournissent le caoutchouc, le coton ou l'arachide",
+   "f": [
+    "Elles fournissent le pétrole et l'uranium",
+    "Elles fournissent des ordinateurs"
+   ]
+  },
+  "q11j963f": {
+   "r": "Ils sont soumis au code de l'indigénat",
+   "f": [
+    "Ils sont soumis au <em>Code civil</em>",
+    "Ils sont soumis au <em>Code noir</em>"
+   ]
+  },
+  "qp316j9": {
+   "r": "Elles renversent le roi Charles X",
+   "f": [
+    "Elles proclament l'Empire",
+    "Elles donnent le droit de vote aux femmes"
+   ],
+   "p": "En 1830, les « Trois Glorieuses » <strong>renversent le roi Charles X</strong>.",
+   "x": "Delacroix a peint <em>La Liberté guidant le peuple</em> en souvenir des <strong>Trois Glorieuses</strong>, ces trois journées de juillet 1830.",
+   "e": "<span class=\"mnemo-phrase\">En 1830, les « Trois Glorieuses » <strong>renversent le roi Charles X</strong>.</span> Delacroix a peint <em>La Liberté guidant le peuple</em> en souvenir des <strong>Trois Glorieuses</strong>, ces trois journées de juillet 1830."
+  },
+  "q1jgzkz1": {
+   "r": "Elle adopte le suffrage universel masculin",
+   "f": [
+    "Elle adopte le suffrage universel des hommes et des femmes",
+    "Elle adopte le suffrage censitaire"
+   ],
+   "p": "En 1848, la France adopte <strong>le suffrage universel masculin</strong>.",
+   "x": "Tous les hommes de plus de vingt et un ans peuvent voter. Avant, seuls les plus riches votaient : c'était le <strong>suffrage censitaire</strong>.",
+   "e": "<span class=\"mnemo-phrase\">En 1848, la France adopte <strong>le suffrage universel masculin</strong>.</span> Tous les hommes de plus de vingt et un ans peuvent voter. Avant, seuls les plus riches votaient : c'était le <strong>suffrage censitaire</strong>."
+  },
+  "q1p93use": {
+   "r": "Elle se bat pour le droit de vote des femmes",
+   "f": [
+    "Elle se bat pour le retour du roi",
+    "Elle se bat pour la colonisation"
+   ]
+  },
+  "q1kfy20k": {
+   "r": "Elle garantit la liberté de conscience et sépare les Églises et l'État",
+   "f": [
+    "Elle garantit le droit de vote des femmes",
+    "Elle garantit la gratuité des transports"
+   ]
+  },
+  "qngo36r": {
+   "r": "Il a fondé <em>L'Humanité</em>",
+   "f": [
+    "Il a fondé <em>Le Petit Journal</em>",
+    "Il a fondé <em>Le Monde</em>"
+   ]
+  },
+  "qw8yb1z": {
+   "r": "C'était le commandant Esterhazy",
+   "f": [
+    "C'était Émile Zola",
+    "C'était Jean Jaurès"
+   ]
+  },
+  "q116rsc0": {
+   "q": "Dans la première moitié du XXe siècle, qu'est-ce qu'une guerre totale ?",
+   "r": "C'est une guerre qui mobilise toutes les ressources d'un pays : soldats, civils et économie",
+   "f": [
+    "C'est une guerre qui ne dure qu'une journée",
+    "C'est une guerre qui n'engage que des soldats professionnels"
+   ]
+  },
+  "qkih01k": {
+   "q": "De quoi est-ce que la bataille de Verdun, en 1916, est le symbole ?",
+   "r": "Elle est le symbole de la violence de masse et de l'enlisement de la guerre",
+   "f": [
+    "Elle est le symbole de la victoire rapide de 1914",
+    "Elle est le symbole de la Seconde Guerre mondiale"
+   ],
+   "p": "La bataille de Verdun, en 1916, est le symbole de <strong>la violence de masse et de l'enlisement de la guerre</strong>.",
+   "x": "À <strong>Verdun</strong>, environ trois cent mille soldats français et allemands meurent en dix mois.",
+   "e": "<span class=\"mnemo-phrase\">La bataille de Verdun, en 1916, est le symbole de <strong>la violence de masse et de l'enlisement de la guerre</strong>.</span> À <strong>Verdun</strong>, environ trois cent mille soldats français et allemands meurent en dix mois."
+  },
+  "q1fnueh2": {
+   "r": "Il commet un génocide",
+   "f": [
+    "Il signe une alliance avec eux",
+    "Il leur accorde une réforme agraire"
+   ]
+  },
+  "qkf6151": {
+   "r": "Ce sont les bolcheviks de Lénine",
+   "f": [
+    "C'est le tsar Nicolas II",
+    "C'est Hitler"
+   ],
+   "p": "En Russie, en 1917, les révolutions mènent au pouvoir <strong>les bolcheviks de Lénine</strong>.",
+   "x": "En octobre 1917, <strong>Lénine</strong> et les bolcheviks prennent le pouvoir. En 1922 naît l'URSS, le premier État communiste.",
+   "e": "<span class=\"mnemo-phrase\">En Russie, en 1917, les révolutions mènent au pouvoir <strong>les bolcheviks de Lénine</strong>.</span> En octobre 1917, <strong>Lénine</strong> et les bolcheviks prennent le pouvoir. En 1922 naît l'URSS, le premier État communiste."
+  },
+  "qqwv18f": {
+   "q": "Dans la première moitié du XXe siècle, que cherche à faire un régime totalitaire ?",
+   "r": "Il cherche à contrôler toute la société et à embrigader les individus",
+   "f": [
+    "Il cherche à garantir les libertés",
+    "Il cherche à organiser des élections libres"
+   ]
+  },
+  "q9c0m5z": {
+   "r": "Elle commence par le krach de la Bourse de New York",
+   "f": [
+    "Elle commence par la prise de la Bastille",
+    "Elle commence par la chute du mur de Berlin"
+   ]
+  },
+  "q8igvou": {
+   "r": "Elle désigne l'extermination d'environ six millions de Juifs d'Europe par les nazis",
+   "f": [
+    "Elle désigne une bataille de 1944",
+    "Elle désigne une loi de Vichy sur le travail"
+   ]
+  },
+  "q1488v89": {
+   "r": "Il obtient les congés payés et la semaine de quarante heures",
+   "f": [
+    "Il obtient le droit de vote des femmes",
+    "Il obtient l'école obligatoire"
+   ]
+  },
+  "q14mey3s": {
+   "r": "Elles entraînent la capitulation du Japon",
+   "f": [
+    "Elles déclenchent la Seconde Guerre mondiale",
+    "Elles entraînent la capitulation de l'Allemagne"
+   ]
+  },
+  "qsx3wsn": {
+   "r": "Il met fin à la République et collabore avec l'Allemagne",
+   "f": [
+    "Il organise la Résistance",
+    "Il libère Paris en 1944"
+   ],
+   "p": "Le régime de Vichy, dirigé par le maréchal Pétain, <strong>met fin à la République et collabore avec l'Allemagne</strong>.",
+   "x": "De 1940 à 1944, l'« État français » de <strong>Vichy</strong> supprime la République, adopte des lois antisémites et collabore avec l'occupant.",
+   "e": "<span class=\"mnemo-phrase\">Le régime de Vichy, dirigé par le maréchal Pétain, <strong>met fin à la République et collabore avec l'Allemagne</strong>.</span> De 1940 à 1944, l'« État français » de <strong>Vichy</strong> supprime la République, adopte des lois antisémites et collabore avec l'occupant."
+  },
+  "qkwfoo0": {
+   "q": "Quel est le rôle du Conseil national de la Résistance, le CNR, créé en 1943 par Jean Moulin ?",
+   "r": "Il unifie la Résistance et prépare l'après-guerre",
+   "f": [
+    "Il dirige le régime de Vichy",
+    "Il signe l'armistice de 1940"
+   ],
+   "p": "Le Conseil national de la Résistance, créé en 1943 par Jean Moulin, <strong>unifie la Résistance et prépare l'après-guerre</strong>.",
+   "x": "Le <strong>CNR</strong> rassemble les mouvements, les partis et les syndicats. Son programme inspire la Sécurité sociale, créée en 1945.",
+   "e": "<span class=\"mnemo-phrase\">Le Conseil national de la Résistance, créé en 1943 par Jean Moulin, <strong>unifie la Résistance et prépare l'après-guerre</strong>.</span> Le <strong>CNR</strong> rassemble les mouvements, les partis et les syndicats. Son programme inspire la Sécurité sociale, créée en 1945."
+  },
+  "q1rolg7t": {
+   "r": "Elle sert à encourager la population",
+   "f": [
+    "Elle sert à soigner les blessés",
+    "Elle sert à négocier la paix"
+   ]
+  },
+  "q8yxeul": {
+   "r": "Elle provoque le chômage et la misère",
+   "f": [
+    "Elle apporte la richesse pour tous",
+    "Elle met fin aux guerres"
+   ]
+  },
+  "qz2m3v9": {
+   "r": "C'est un ensemble de camps de travail forcé",
+   "f": [
+    "C'est un grand parc d'attractions",
+    "C'est une assemblée élue"
+   ]
+  },
+  "q1pp8mmh": {
+   "r": "Ce sont les lois de Nuremberg",
+   "f": [
+    "Ce sont les lois de Jules Ferry",
+    "Ce sont les lois de Waldeck-Rousseau"
+   ]
+  },
+  "q7z1ekr": {
+   "r": "Il est arrêté à Caluire, près de Lyon",
+   "f": [
+    "Il est arrêté à Londres",
+    "Il est arrêté à Vichy"
+   ]
+  },
+  "q1camm0c": {
+   "r": "Elle a fait plus de soixante millions de morts, dont une majorité de civils",
+   "f": [
+    "Elle a fait environ un million de morts, surtout des soldats",
+    "Elle a fait quelques milliers de morts"
+   ]
+  },
+  "qhbcn9u": {
+   "r": "Il l'a menée par la non-violence",
+   "f": [
+    "Il l'a menée par la guerre totale",
+    "Il l'a menée par le terrorisme"
+   ],
+   "p": "Gandhi a mené la lutte pour l'indépendance de l'Inde par <strong>la non-violence</strong>.",
+   "x": "<strong>Gandhi</strong> prône la désobéissance civile non violente, comme pendant la marche du sel, en 1930. L'Inde est indépendante en 1947.",
+   "e": "<span class=\"mnemo-phrase\">Gandhi a mené la lutte pour l'indépendance de l'Inde par <strong>la non-violence</strong>.</span> <strong>Gandhi</strong> prône la désobéissance civile non violente, comme pendant la marche du sel, en 1930. L'Inde est indépendante en 1947."
+  },
+  "qcud1cs": {
+   "p": "L'Algérie devient indépendante en <strong>1962</strong>.",
+   "x": "Après une guerre commencée en 1954, les accords d'Évian ouvrent la voie à l'<strong>indépendance de l'Algérie</strong>, proclamée en juillet 1962.",
+   "e": "<span class=\"mnemo-phrase\">L'Algérie devient indépendante en <strong>1962</strong>.</span> Après une guerre commencée en 1954, les accords d'Évian ouvrent la voie à l'<strong>indépendance de l'Algérie</strong>, proclamée en juillet 1962."
+  },
+  "q1xn3l6f": {
+   "r": "Elle siège à New York",
+   "f": [
+    "Elle siège à Paris",
+    "Elle siège à Moscou"
+   ]
+  },
+  "q4khgv2": {
+   "r": "Il défend le communisme et le parti unique",
+   "f": [
+    "Il défend le capitalisme et la démocratie",
+    "Il défend la monarchie absolue"
+   ]
+  },
+  "q1kgs9xl": {
+   "r": "Ce sont les accords d'Évian",
+   "f": [
+    "Ce sont les accords de Yalta",
+    "C'est le traité de Versailles"
+   ]
+  },
+  "qed8wcq": {
+   "p": "La Sécurité sociale est créée en <strong>1945</strong>.",
+   "x": "Inspirée du programme du CNR, la <strong>Sécurité sociale</strong> protège contre la maladie, la vieillesse et les accidents du travail.",
+   "e": "<span class=\"mnemo-phrase\">La Sécurité sociale est créée en <strong>1945</strong>.</span> Inspirée du programme du CNR, la <strong>Sécurité sociale</strong> protège contre la maladie, la vieillesse et les accidents du travail."
+  },
+  "q10eunvs": {
+   "r": "C'est un régime parlementaire, aux gouvernements instables",
+   "f": [
+    "C'est un régime présidentiel très fort",
+    "C'est une monarchie"
+   ],
+   "p": "La IVe République, de 1946 à 1958, est un régime <strong>parlementaire, aux gouvernements instables</strong>.",
+   "x": "Les gouvernements changent souvent, et la guerre d'Algérie fait tomber ce régime en 1958.",
+   "e": "<span class=\"mnemo-phrase\">La IVe République, de 1946 à 1958, est un régime <strong>parlementaire, aux gouvernements instables</strong>.</span> Les gouvernements changent souvent, et la guerre d'Algérie fait tomber ce régime en 1958."
+  },
+  "qgktqe7": {
+   "q": "La Constitution de la Ve République, adoptée en 1958, renforce le pouvoir de qui ?",
+   "r": "Elle renforce le pouvoir du président de la République",
+   "f": [
+    "Elle renforce le pouvoir du roi",
+    "Elle renforce le pouvoir des préfets"
+   ],
+   "p": "La Constitution de la Ve République, adoptée en 1958, renforce le pouvoir <strong>du président de la République</strong>.",
+   "x": "La <strong>Ve République</strong> donne un rôle central au <strong>président</strong>, élu au suffrage universel direct depuis 1962.",
+   "e": "<span class=\"mnemo-phrase\">La Constitution de la Ve République, adoptée en 1958, renforce le pouvoir <strong>du président de la République</strong>.</span> La <strong>Ve République</strong> donne un rôle central au <strong>président</strong>, élu au suffrage universel direct depuis 1962."
+  },
+  "q85b3fh": {
+   "r": "Elles votent aux élections municipales",
+   "f": [
+    "Elles votent à l'élection du président",
+    "Elles votent aux élections européennes"
+   ]
+  },
+  "quodqed": {
+   "r": "Elle protège contre la maladie, la vieillesse et les accidents du travail",
+   "f": [
+    "Elle protège contre les inondations",
+    "Elle protège contre les guerres"
+   ]
+  },
+  "q11zwiun": {
+   "r": "C'est la guerre d'Algérie",
+   "f": [
+    "C'est Mai 68",
+    "C'est la chute du mur de Berlin"
+   ]
+  },
+  "q174r6tp": {
+   "r": "Elle est adoptée par référendum",
+   "f": [
+    "Elle est adoptée par le roi",
+    "Elle est adoptée par le pape"
    ]
   }
  },
