@@ -22,7 +22,7 @@
    le total reste de 4 000 : on a retiré autant de questions fabriquées en français et en sciences.
    Une question : [identifiant, catégorie, niveau, question, bonne réponse, [mauvaises réponses], explication, voix, figure, images de la correction]
    ============================================================ */
-const APP_VERSION = 'v15';
+const APP_VERSION = 'v16';
 const $ = (id) => document.getElementById(id);
 const CATS = {
   fr: { nom: 'Français', court: 'Français', coul: '#9a5b2a' },
@@ -58,11 +58,68 @@ if (!Array.isArray(reglages.niveaux) || !reglages.niveaux.length) reglages.nivea
 const charges = {};   /* une promesse par niveau : un fichier n'est jamais chargé deux fois, même si on le demande deux fois de suite */
 function chargeNiveaux(L) {
   return Promise.all(L.map((n) => charges[n] || (charges[n] = new Promise((ok, ko) => {
-    const s = document.createElement('script'); s.src = `questions-${n}.js?v=18`;
+    const s = document.createElement('script'); s.src = `questions-${n}.js?v=19`;
     s.onload = ok; s.onerror = () => { delete charges[n]; ko(); }; document.head.appendChild(s);
   }))));
 }
 const toutes = () => window.SQ_Q || [];
+
+/* ---------- v16 (29 déc. 2026, demande de Stéphane : « les questions du super quiz doivent être les mêmes que les questions
+   de quiz dans les applis : il faut absolument les lier ») : liens.js dit, pour chaque question du super quiz qui vient
+   d'une application, de quelle question il s'agit [appli, clé de l'atelier]. On lit alors, dans le dossier de cette appli,
+   ce que l'atelier y a changé (corrections.json : énoncé, réponses, explication, images, question supprimée), la
+   phrase-réponse (phrases.json) et le prolongement de la correction (approfondi.json). Le super quiz montre donc la
+   question exactement comme l'application. Les questions fabriquées au hasard (calculs, phrases à analyser…) n'ont pas
+   de lien : elles n'existent pas dans l'atelier. ---------- */
+let LIENS = null; const DONNEES = {};
+const chargeLiens = () => LIENS || (LIENS = new Promise((ok) => {
+  const sc = document.createElement('script'); sc.src = 'liens.js?v=1'; sc.onload = () => ok(window.SQ_LIENS || {}); sc.onerror = () => ok({}); document.head.appendChild(sc);
+}));
+const jsonApp = (app, f) => fetch(`../${app}/${f}`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+function donneesApp(app) {
+  if (DONNEES[app]) return DONNEES[app];
+  return (DONNEES[app] = Promise.all([jsonApp(app, 'corrections.json'), jsonApp(app, 'phrases.json'), jsonApp(app, 'anciennes-cles.json'), /^(histogeo|sciences)$/.test(app) ? jsonApp(app, 'approfondi.json') : null])
+    .then(([C, P, A, S]) => {
+      const M = {}, mod = (C && C.modifs) || {};
+      const fin = (k) => { let n = 0; while (A && A[k] && n < 20) { k = A[k]; n += 1; } return k; };
+      Object.keys(mod).forEach((k) => { const k2 = fin(k); M[k2] = k2 === k ? { ...(M[k2] || {}), ...mod[k] } : { ...mod[k], ...(M[k2] || {}) }; });
+      const D = { M, P: P || {}, S: S || {} }; DONNEES[app].__v = D; return D;
+    }));
+}
+function chargeAtelier(L) {
+  return chargeLiens().then((Li) => { const apps = new Set(); L.forEach((q) => { const l = Li[q[0]]; if (l) apps.add(l[0]); }); return Promise.all([...apps].map(donneesApp)); }).catch(() => null);
+}
+const platA = (t) => String(t || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const nomFichier = (f) => decodeURIComponent(String(f || '').replace(/^.*\/(?:\d+px-)?/, '').replace(/\?.*$/, '')).replace(/_/g, ' ').toLowerCase();
+const figureDe = (L) => (Array.isArray(L) && L.length ? imagesVues(L).replace('class="sq-imgs"', 'class="sq-imgs sq-imgs-q"') : '');
+/* la question telle que l'application la montre ; null si elle a été supprimée dans l'atelier */
+const DEJA = new Map();
+function commeLAppli(q) {
+  if (!q || !window.SQ_LIENS) return q;
+  if (DEJA.has(q)) return DEJA.get(q);
+  const l = window.SQ_LIENS[q[0]]; if (!l) return q;
+  const D = DONNEES[l[0]] && DONNEES[l[0]].__v; if (!D) return q;
+  const m = D.M[l[1]] || {}, ph = D.P[l[1]];
+  if (m.supprime) { DEJA.set(q, null); return null; }
+  const c = q.slice();
+  if (m.q) { c[3] = m.q; c[7] = ''; }
+  if (m.r !== undefined && m.r !== '') c[4] = m.r;
+  if (Array.isArray(m.f)) c[5] = m.f.slice();
+  if (m.e) c[6] = m.e;
+  else if (ph && ph.p && !/mnemo-phrase/.test(c[6] || '')) c[6] = `<span class="mnemo-phrase">${ph.p}</span>${ph.e === '-' || !c[6] ? '' : ` ${c[6]}`}${ph.x ? ` ${ph.x}` : ''}`;
+  const suite = D.S[platA(c[3])] || D.S[platA(q[3])];
+  if (suite && !platA(c[6]).includes(platA(suite).slice(0, 40))) c[6] = `${c[6]} ${suite}`;
+  /* les images : retirées dans l'atelier, posées dans la question ou la correction, ou l'image du programme déplacée */
+  const sans = new Set((m.sansImages || []).map(nomFichier));
+  let imgsC = (Array.isArray(c[9]) ? c[9] : []).filter(([f]) => !sans.has(nomFichier(f)));
+  let fig = c[8] || '';
+  if (fig && [...sans].some((n) => n && nomFichier((fig.match(/src="([^"]+)"/) || [])[1]) === n)) fig = '';
+  if (m.docOu === 'c' && fig) { c.figC = fig; fig = ''; }
+  if (Array.isArray(m.imgQ) && m.imgQ.length) fig = figureDe(m.imgQ);
+  if (Array.isArray(m.imgC) && m.imgC.length) { const vus = new Set(imgsC.map(([f]) => nomFichier(f))); imgsC = [...imgsC, ...m.imgC.filter(([f]) => !vus.has(nomFichier(f)))]; }
+  c[8] = fig; c[9] = imgsC;
+  DEJA.set(q, c); return c;
+}
 const reserve = () => toutes().filter((q) => reglages.niveaux.includes(q[2]));
 
 /* ---------- LE BILAN : ce que le joueur a réussi, ce qu'il doit revoir ---------- */
@@ -208,7 +265,7 @@ document.querySelectorAll('.jeu').forEach((b) => b.addEventListener('click', () 
 let P = null;
 function montre(id) { ['accueil', 'jeu', 'roue-ecran', 'fin', 'bilan'].forEach((x) => $(x).classList.toggle('hidden', x !== id)); window.scrollTo(0, 0); }
 function commence(mode, cat, liste) {
-  chargeNiveaux(liste ? NIVEAUX.map((n) => n.id) : reglages.niveaux).then(() => {
+  chargeNiveaux(liste ? NIVEAUX.map((n) => n.id) : reglages.niveaux).then(() => chargeAtelier(liste ? toutes() : reserve())).then(() => {
     const R = liste ? toutes().filter((q) => liste.includes(q[0])) : reserve();
     let pool = liste ? R : poolSource(R, reglages.source);
     if (cat) pool = pool.filter((q) => q[1] === cat);
@@ -240,6 +297,7 @@ function progression() {
 /* sansInversion : remplace, dans les questions, l'inversion du pronom sujet (« Pourquoi les villes attirent-elles … ? »)
    par la tournure « est-ce que » (« Pourquoi est-ce que les villes attirent … ? »), mieux lue par la voix de synthèse.
    Ne touche jamais ce qui est entre guillemets « … » (phrases citées ou à étudier). */
+const GARDE_SQ = (verbe0, pron, verbe = String(verbe0).replace(/^.*['’]/, '')) => (/^est$/i.test(verbe) && /^(il|elle)$/.test(pron)) || (/^a$/i.test(verbe) && /^(il|elle|on)$/.test(pron));
 function sansInversion(texte) {
   if (typeof texte !== 'string' || texte.indexOf('?') < 0 || !/-(?:t-)?(?:il|elle|ils|elles|on|je|tu|nous|vous)(?![A-Za-zÀ-ÿ-])/.test(texte)) return texte;
   const L = 'A-Za-zÀ-ÖØ-öø-ÿœŒ';
@@ -260,6 +318,7 @@ function sansInversion(texte) {
   const DEB = 'Le|La|Les|Un|Une|Ce|Cet|Cette|Ces|Son|Sa|Ses|Leur|Leurs|Mon|Ma|Mes|Ton|Ta|Tes|Notre|Nos|Votre|Vos|Tout|Tous|Toute|Toutes|Chaque';
   const pre = new RegExp(`(^|[.!?…]\\s+)((?:(?:${DEB})\\s|L').*?<[^?]*?)\\s([${L}]+)-(?:t-)?(il|elle|ils|elles)(?![${L}-])(?=[^?]*\\?)`, 'g');
   texte = texte.replace(pre, (tout, bord, sujet, verbe, pron, pos) => {
+    if (GARDE_SQ(verbe, pron)) return tout;
     if (dansGuillemets(pos) || /[.!?…«»]/.test(sujet.replace(/<[^>]*>/g, ''))) return tout;
     return `${bord}Est-ce ${/^[aeiouyàâäéèêëîïôöûüœ]/i.test(sujet) ? "qu'" : 'que '}${sujet.charAt(0).toLowerCase()}${sujet.slice(1)} ${verbe}`;
   });
@@ -268,6 +327,7 @@ function sansInversion(texte) {
     /* une phrase qui commencerait au milieu, juste après une balise (« La fraction <b>6</b> est-elle… ») : on ne la touche pas */
     if (/>/.test(bord) && /^[a-zà-ÿ]/.test((tete + verbe).trim()) && !/<br\s*\/?>\s*$|<\/?(p|li|div|h\d)[^>]*>\s*$/i.test(texte.slice(0, pos + bord.length))) return tout;
     if (/^(rendez|vis)$/i.test(verbe) || /\d/.test(verbe)) return tout;
+    if (GARDE_SQ(verbe, pron)) return tout;   /* 29 déc. 2026 : est-il, est-elle, a-t-il, a-t-elle, a-t-on restent tels quels, comme dans les applis */
     const T = tok(tete + ' ' + verbe).filter(Boolean);
     let v = T.pop();
     const clit = [];
@@ -329,13 +389,15 @@ function sansInversion(texte) {
 function sansInversionQ(q) {
   try {
     if (!q || /mm-trou|…\s/.test(q[3])) return q;
-    const c = q.slice(); c[3] = sansInversion(c[3]); if (c[7]) c[7] = sansInversion(c[7]); return c;
+    const c = q.slice(); if (q.figC) c.figC = q.figC; c[3] = sansInversion(c[3]); if (c[7]) c[7] = sansInversion(c[7]); return c;
   } catch (e) { return q; }
 }
 
 function questionSuivante(cat) {
   if (P.mode !== 'defi' && P.n >= P.total) { finPartie(); return; }
-  const q = sansInversionQ(tire(cat || (P.mode === 'matiere' ? P.cat : null)));
+  let q0 = null, essais = 0;
+  do { q0 = commeLAppli(tire(cat || (P.mode === 'matiere' ? P.cat : null))); essais += 1; } while (!q0 && essais < 50);   /* une question supprimée dans l'atelier ne revient pas */
+  const q = sansInversionQ(q0);
   P.q = q; P.posees.push(q[0]);
   montre('jeu');
   const [id, c, niv, texte, bonne, fausses, , , fig] = q;
@@ -380,7 +442,7 @@ function repond(b, juste) {
     if (P.points[c] >= PARTS_POUR_GAGNER) { P.parts[c] = true; msg += `<br><strong>🎉 Tu gagnes la part ${CATS[c].nom} !</strong>`; }
     else msg += `<br>Encore ${PARTS_POUR_GAGNER - P.points[c]} bonne réponse en ${CATS[c].nom} pour gagner sa part.`;
   }
-  $('correction').innerHTML = msg + imagesVues(P.q[9]); $('correction').className = `correction ${juste ? 'ok' : 'non'}`;
+  $('correction').innerHTML = msg + (P.q.figC || '') + imagesVues(P.q[9]); $('correction').className = `correction ${juste ? 'ok' : 'non'}`;
   $('suivant').classList.remove('hidden');
   /* v12 (26 déc. 2026, Stéphane) : pendant la correction, le bouton relit la question puis la réponse et son explication */
   $('ecouter').textContent = '🔊 Réécouter la question-réponse'; $('ecouter').title = 'Réécouter la question et la réponse';
