@@ -61,7 +61,7 @@
    v42 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v43 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v92';
+const APP_VERSION = 'v93';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -7996,6 +7996,75 @@ const SAVANTS = [
     ]
    }
   ]
+ },
+ {
+  "niveau": "4e – 3e",
+  "nom": "Volcanologue",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-volcanologue",
+  "partie": "vivant",
+  "apres": "43-tecto",
+  "titre": "Un métier : volcanologue",
+  "retenir": "Le volcanologue étudie les volcans et surveille leurs signaux : séismes, gonflement du sol, gaz ; il ne peut pas empêcher une éruption, mais il aide à protéger la population.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Molten_Lava_Sampling_by_Volcanologist.jpg?width=1280",
+   "leg": "Un volcanologue prélève de la lave en fusion, à Hawaï"
+  },
+  "texte": "Tu viens d'étudier les plaques, les volcans et les séismes. Certains scientifiques passent leur vie au plus près des volcans : ce sont les volcanologues. Leur premier travail, c'est la surveillance. Avant une éruption, le magma remonte sous le volcan. Il fait trembler la roche : de petits séismes se multiplient. Il pousse aussi le sol, qui gonfle de quelques centimètres. Enfin, le volcan rejette plus de gaz. Pour tout mesurer, les volcanologues installent des sismomètres, des récepteurs GPS très précis et des capteurs de gaz, tout autour du cratère. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Collecting_Gas_Sample_at_a_Fumarole_%2817932082790%29.jpg?width=1280 | Un volcanologue prélève les gaz d'une fumerolle | 6] En France, l'observatoire volcanologique du Piton de la Fournaise surveille jour et nuit l'un des volcans les plus actifs du monde, à La Réunion. Parfois, il faut aller sur le terrain. Avec une combinaison qui protège de la chaleur, le volcanologue prélève de la lave encore liquide, à plus de mille degrés, pour l'analyser au laboratoire. Le métier reste dangereux. Les nuées ardentes, ces nuages brûlants de gaz et de cendres, dévalent les pentes à des centaines de kilomètres à l'heure. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Pyroclastic_flows_at_Mayon_Volcano.jpg?width=1280 | Des nuées ardentes dévalent les pentes du volcan Mayon, aux Philippines | 6] En 1902, une nuée ardente de la montagne Pelée a détruit la ville de Saint-Pierre, en Martinique, et fait près de trente mille victimes. Les volcanologues ne peuvent pas empêcher une éruption. Mais en reconnaissant les signaux d'alerte, ils permettent d'évacuer les habitants à temps. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Haroun_Tazieff-FIG_1990_%281%29-Cropped.jpg?width=1280 | Haroun Tazieff, volcanologue célèbre, qui a fait découvrir les volcans au grand public | 6] Le Français Haroun Tazieff a filmé des éruptions du monde entier et fait connaître ce métier à des millions de personnes. [retour | 5]",
+  "questions": [
+   {
+    "q": "Quels signaux annoncent qu'une éruption se prépare ?",
+    "r": "De petits séismes, un sol qui gonfle et plus de gaz",
+    "f": [
+     "Une baisse de la température de l'air",
+     "Un changement de couleur de la mer"
+    ],
+    "e": "Le magma qui monte fait trembler la roche, <strong>gonfler le sol</strong> et dégager <strong>plus de gaz</strong>."
+   },
+   {
+    "q": "Quel appareil enregistre les petits séismes sous un volcan ?",
+    "r": "C'est le sismomètre",
+    "f": [
+     "C'est le thermomètre",
+     "C'est le baromètre"
+    ],
+    "e": "Le <strong>sismomètre</strong> enregistre les tremblements du sol."
+   },
+   {
+    "q": "Quel volcan très actif est surveillé par un observatoire français, à La Réunion ?",
+    "r": "C'est le Piton de la Fournaise",
+    "f": [
+     "C'est le Vésuve",
+     "C'est le puy de Dôme"
+    ],
+    "e": "L'observatoire du <strong>Piton de la Fournaise</strong> le surveille jour et nuit."
+   },
+   {
+    "q": "Qu'est-ce qu'une nuée ardente ?",
+    "r": "C'est un nuage brûlant de gaz et de cendres qui dévale les pentes",
+    "f": [
+     "C'est une coulée de lave très lente",
+     "C'est un nuage de pluie au-dessus du cratère"
+    ],
+    "e": "La nuée ardente, brûlante et très rapide, est le danger le plus redoutable des volcans explosifs."
+   },
+   {
+    "q": "À quoi sert surtout la surveillance des volcans ?",
+    "r": "Elle permet d'évacuer les habitants à temps",
+    "f": [
+     "Elle permet d'empêcher les éruptions",
+     "Elle permet de fabriquer de l'électricité"
+    ],
+    "e": "On ne peut pas empêcher une éruption, mais on peut <strong>évacuer la population</strong> à temps."
+   }
+  ],
+  "cours": [
+   0,
+   4
+  ]
  }
 ];
 /* ============================================================
@@ -14210,6 +14279,9 @@ const RAPPELS_THEMES = {
   ]
  },
  "cm-technique": {
+  "cm-terre2": [
+   "me-volcanologue"
+  ],
   "cm-analyse": [
    "te-robots-maison",
    "te-impression-3d",

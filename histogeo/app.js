@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v139';
+const APP_VERSION = 'v140';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -6883,6 +6883,135 @@ const SAVANTS = [
    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Manet%2C_Edouard_-_Portrait_of_Emile_Zola.jpg?width=1280",
    "leg": "Émile Zola, peint par Édouard Manet"
   }
+ },
+ {
+  "niveau": "CE1 – CE2",
+  "nom": "Archéologue",
+  "dates": "Un métier",
+  "domaine": "Métier",
+  "voix": "femme",
+  "sorte": "metier",
+  "id": "me-archeologue",
+  "partie": "histoire",
+  "apres": "ce-traces",
+  "titre": "Un métier : archéologue",
+  "retenir": "L'archéologue fouille le sol avec patience pour retrouver les traces du passé : objets, os, murs ; il note tout, puis il étudie ses trouvailles.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Archaeologist_excavating_a_ceramic_at_86_Lexden_Road%2C_Colchester%2C_Essex%2C_January_2023.jpg?width=1280",
+   "leg": "Une archéologue dégage une poterie enfouie dans le sol"
+  },
+  "texte": "Tu viens de découvrir les traces du passé. Mais qui va les chercher sous la terre ? C'est l'archéologue. Avant de construire une route ou une maison, on appelle souvent des archéologues : ils vérifient que le sol ne cache pas un trésor du passé. Ils creusent d'abord avec une petite pelle mécanique, puis à la main. Plus ils approchent, plus ils vont doucement : avec une truelle, une petite brosse, parfois même un pinceau. Un morceau de poterie, une pièce de monnaie, un os, une vieille pierre taillée : chaque objet est une trace précieuse. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Archaeologist_bagging_up_finds_at_Liverpool_Street_Worksite%2C_Liverpool_Street_%28Crossrail_XSM10%29.jpg?width=1280 | Un archéologue range ses trouvailles dans des sachets étiquetés | 6] Avant d'enlever un objet, l'archéologue le photographie, le dessine et note l'endroit exact où il était. Puis il le range dans un sachet, avec une étiquette. Pourquoi tant de soin ? Parce qu'une fouille détruit le terrain : on ne peut pas la recommencer. Tout ce qui n'est pas noté est perdu pour toujours. Ensuite, le travail continue au laboratoire. On lave les objets, on les compare, on calcule leur âge. Peu à peu, on comprend comment vivaient les gens d'autrefois. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Abbe_Breuil_in_Lascaux_caves_at_La_Mouthe_Wellcome_M0010911.jpg?width=1280 | L'abbé Breuil, grand savant de la Préhistoire, dans une grotte ornée | 6] Certains archéologues étudient même les grottes peintes par les hommes de la Préhistoire. L'abbé Breuil, un savant célèbre, a passé sa vie à les dessiner et à les expliquer. Dans l'exercice suivant, tu vas justement remonter jusqu'à la Préhistoire. [retour | 5]",
+  "questions": [
+   {
+    "q": "Que fait l'archéologue ?",
+    "r": "Il fouille le sol pour retrouver les traces du passé",
+    "f": [
+     "Il construit des maisons neuves",
+     "Il vend des objets anciens au marché"
+    ],
+    "e": "L'archéologue <strong>fouille le sol</strong> pour retrouver les traces du passé."
+   },
+   {
+    "q": "Avec quels outils est-ce que l'archéologue dégage un objet fragile ?",
+    "r": "Il utilise une truelle, une brosse et un pinceau",
+    "f": [
+     "Il utilise un marteau et une pioche",
+     "Il utilise une grosse pelleteuse"
+    ],
+    "e": "Plus il approche de l'objet, plus il travaille doucement : <strong>truelle, brosse, pinceau</strong>."
+   },
+   {
+    "q": "Pourquoi est-ce que l'archéologue note l'endroit exact de chaque objet ?",
+    "r": "Une fouille détruit le terrain : ce qui n'est pas noté est perdu",
+    "f": [
+     "Il veut le retrouver pour le revendre",
+     "Il doit payer un impôt pour chaque objet"
+    ],
+    "e": "Une fouille <strong>ne se recommence pas</strong> : tout ce qui n'est pas noté est perdu pour toujours."
+   },
+   {
+    "q": "Où est-ce que les objets trouvés sont étudiés après la fouille ?",
+    "r": "Ils sont étudiés au laboratoire",
+    "f": [
+     "Ils sont jetés à la poubelle",
+     "Ils restent enterrés dans le trou"
+    ],
+    "e": "Au <strong>laboratoire</strong>, on lave les objets, on les compare et on calcule leur âge."
+   }
+  ],
+  "cours": [
+   0,
+   2
+  ]
+ },
+{
+  "niveau": "CE1 – CE2",
+  "nom": "La grotte de Lascaux",
+  "dates": "Il y a environ dix-huit mille ans",
+  "domaine": "Œuvre d'art",
+  "voix": "femme",
+  "id": "oe-lascaux",
+  "partie": "histoire",
+  "apres": "ce-prehist",
+  "oeuvre": true,
+  "titre": "Une œuvre : la grotte de Lascaux",
+  "retenir": "Une grotte de Dordogne ornée par les hommes de la Préhistoire, il y a environ dix-huit mille ans : chevaux, taureaux, cerfs peints sur les parois ; on visite aujourd'hui sa copie.",
+  "portrait": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/LascauxStier.jpg?width=1280",
+   "leg": "Un grand taureau noir peint sur une paroi de la grotte de Lascaux, en Dordogne"
+  },
+  "texte": "Tu viens de découvrir la vie des hommes de la Préhistoire. Ils ne savaient pas écrire, mais ils savaient peindre ! Voici la plus célèbre de leurs œuvres : la grotte de Lascaux, en Dordogne. En septembre 1940, quatre adolescents partent explorer un trou dans la colline, près du village de Montignac. Ils se glissent sous la terre, une petite lampe à la main. Soudain, sur les murs, des animaux apparaissent : des chevaux, des taureaux immenses, des cerfs, des bouquetins. Ils viennent de découvrir un trésor vieux d'environ dix-huit mille ans. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Lascaux_painting.jpg?width=1280 | Chevaux et taureaux peints sur les parois de Lascaux | 6] Les hommes de la Préhistoire ont peint et gravé plusieurs centaines d'animaux. Le plus grand taureau mesure plus de cinq mètres de long ! Leurs couleurs venaient de la terre : du rouge et du jaune tirés de l'ocre, du noir tiré du charbon de bois. Ils les appliquaient avec les doigts, avec des tampons de fourrure, ou en soufflant la poudre de couleur. Pour voir clair dans la grotte, ils s'éclairaient avec des lampes en pierre remplies de graisse animale. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Swimming_stags.jpg?width=1280 | Des têtes de cerfs qui semblent traverser une rivière à la nage | 6] Pourquoi ont-ils peint ces animaux, dans le noir, si loin de l'entrée ? Personne ne le sait vraiment. Les savants proposent plusieurs explications, mais le mystère reste entier. Après la découverte, des milliers de visiteurs sont venus. Leur souffle et la lumière ont commencé à abîmer les peintures. Alors, on a fermé la grotte au public, en 1963. [image: https://commons.wikimedia.org/wiki/Special:FilePath/Lascaux_II.jpg?width=1280 | Dans Lascaux II, la copie de la grotte, les peintres ont reproduit les animaux | 6] Pour que tout le monde puisse quand même voir ces merveilles, des artistes ont fabriqué une copie de la grotte, juste à côté. Aujourd'hui, on visite Lascaux IV, une copie complète, à Montignac. La vraie grotte, elle, est surveillée et protégée par des scientifiques. [retour | 5]",
+  "questions": [
+   {
+    "q": "Dans quelle région de France se trouve la grotte de Lascaux ?",
+    "r": "Elle se trouve en Dordogne",
+    "f": [
+     "Elle se trouve en Bretagne",
+     "Elle se trouve en Alsace"
+    ],
+    "e": "La grotte de Lascaux se trouve en <strong>Dordogne</strong>, près de Montignac."
+   },
+   {
+    "q": "Qui a découvert la grotte de Lascaux, en 1940 ?",
+    "r": "Ce sont quatre adolescents",
+    "f": [
+     "C'est un roi de France",
+     "C'est un grand savant célèbre"
+    ],
+    "e": "Ce sont <strong>quatre adolescents</strong>, partis explorer un trou dans la colline."
+   },
+   {
+    "q": "Quels sujets sont peints sur les parois de Lascaux ?",
+    "r": "Ce sont surtout des animaux : chevaux, taureaux, cerfs",
+    "f": [
+     "Ce sont surtout des maisons et des villages",
+     "Ce sont surtout des rois et des reines"
+    ],
+    "e": "Les hommes de la Préhistoire ont surtout peint des <strong>animaux</strong>."
+   },
+   {
+    "q": "Avec quoi est-ce que les peintres de Lascaux s'éclairaient dans la grotte ?",
+    "r": "Ils s'éclairaient avec des lampes remplies de graisse",
+    "f": [
+     "Ils s'éclairaient avec des ampoules électriques",
+     "Ils s'éclairaient avec des bougies de cire"
+    ],
+    "e": "Ils utilisaient des <strong>lampes en pierre remplies de graisse</strong> animale."
+   },
+   {
+    "q": "Pourquoi est-ce qu'on a fermé la grotte de Lascaux au public ?",
+    "r": "Le souffle des visiteurs abîmait les peintures",
+    "f": [
+     "La grotte était trop petite pour un musée",
+     "Les peintures avaient toutes disparu"
+    ],
+    "e": "Le <strong>souffle des visiteurs</strong> et la lumière abîmaient les peintures. On visite donc une copie."
+   }
+  ],
+  "cours": [
+   0,
+   2
+  ]
  }
 ];
 /* ============================================================
@@ -15447,6 +15576,10 @@ const RAPPELS_THEMES = {
   ]
  },
  "65-histoire": {
+  "65-prehist": [
+   "oe-lascaux",
+   "me-archeologue"
+  ],
   "65-orient": [],
   "65-celtes": [
    "vercingetorix",
