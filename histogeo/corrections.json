@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
- "atelier": "v18",
- "maj": "2026-12-29",
+ "atelier": "v20",
+ "maj": "2026-12-29T08:57:09.175Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -71,7 +71,8 @@
   "QUIZ_THEMES_PLUS",
   "QUIZ_THEMES_CUMUL",
   "QUIZ_THEMES_CUMUL_43",
-  "QUIZ_THEMES_CUMUL_65H"
+  "QUIZ_THEMES_CUMUL_65H",
+  "CULTURE_SUPER"
  ],
  "modifs": {
   "q1nkcwhi": {
@@ -4725,6 +4726,9 @@
     "Elle est adoptée par le roi",
     "Elle est adoptée par le pape"
    ]
+  },
+  "q1px65sx": {
+   "q": "Sous la Ve République, depuis quand le président de la République est-il élu au suffrage universel direct ?"
   }
  },
  "ajouts": []
