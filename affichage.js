@@ -431,7 +431,7 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
     try { window.showResults = g; (0, eval)('showResults = window.showResults'); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', brancheSuivant); else brancheSuivant();
-  window.MNEMO_AFFICHAGE = { version: 'v13', sorteDe };
+  window.MNEMO_AFFICHAGE = { version: 'v14', sorteDe };
 })();
 
 /* ============================================================
@@ -1290,4 +1290,20 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
   };
   window.addEventListener('resize', plusTard);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', branche); else branche();
+})();
+
+/* v14 (29 déc. 2026, Stéphane : « la voix lit "Question de cours". Elle n'a pas à lire ça, elle lit simplement la question
+   elle-même ») : l'étiquette écrite en haut du tableau (Question de cours, de culture, sur le bilan, sur le diaporama) est faite
+   pour les yeux. Quand une question n'a pas de texte à dire préparé à part, la voix lisait l'énoncé entier, étiquette comprise.
+   On retire maintenant l'étiquette du début de tout ce que la voix va dire. */
+(function () {
+  const ETIQ = /^\s*(?:Question de cours|Question de culture|Question sur le bilan|Question sur le diaporama)\s*[:.·—-]?\s*/i;
+  const branche = () => {
+    if (typeof window.speak !== 'function' || window.speak.__sansEtiquette) return;
+    const s0 = window.speak;
+    window.speak = function (t, ...a) { return s0.call(this, typeof t === 'string' ? t.replace(ETIQ, '') : t, ...a); };
+    window.speak.__sansEtiquette = true;
+  };
+  branche();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', branche);
 })();
