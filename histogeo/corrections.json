@@ -286,13 +286,29 @@
    "docOu": "c"
   },
   "qgd6c4v": {
-   "docOu": "qc"
+   "docOu": "qc",
+   "r": "Ce sont des paysans qui travaillent sur la terre du seigneur",
+   "f": [
+    "Ce sont des chevaliers",
+    "Ce sont des moines"
+   ],
+   "p": "Ce sont <strong>des paysans qui travaillent sur la terre du seigneur</strong>.",
+   "x": "Dans la <strong>seigneurie</strong>, les paysans cultivent les terres que le seigneur se réserve, et lui doivent des corvées.",
+   "e": "<span class=\"mnemo-phrase\">Ce sont <strong>des paysans qui travaillent sur la terre du seigneur</strong>.</span> Dans la <strong>seigneurie</strong>, les paysans cultivent les terres que le seigneur se réserve, et lui doivent des corvées."
   },
   "qmwrggu": {
    "docOu": "qc"
   },
   "q1o6zg9x": {
-   "docOu": "qc"
+   "docOu": "qc",
+   "r": "Il servait à voter l'exil d'un homme jugé dangereux pour la cité",
+   "f": [
+    "Il servait à payer au marché",
+    "Il servait à écrire une lettre"
+   ],
+   "p": "Ce tesson servait <strong>à voter l'exil d'un homme jugé dangereux pour la cité</strong>.",
+   "x": "C'est un <strong>ostracon</strong> : les citoyens y écrivaient le nom de celui qu'ils voulaient exiler pour dix ans. On appelle ce vote l'ostracisme.",
+   "e": "<span class=\"mnemo-phrase\">Ce tesson servait <strong>à voter l'exil d'un homme jugé dangereux pour la cité</strong>.</span> C'est un <strong>ostracon</strong> : les citoyens y écrivaient le nom de celui qu'ils voulaient exiler pour dix ans. On appelle ce vote l'ostracisme."
   },
   "qb6g8so": {
    "doc": [
@@ -1005,7 +1021,12 @@
     "The space between two fortification lines with a reconstitution of a camp, Alesia (7700345702).jpg",
     "Reconstitution du siège d'Alésia"
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "r": "Il marque la victoire de César sur Vercingétorix",
+   "f": [
+    "Il marque la fondation de Marseille",
+    "Il marque la victoire des Gaulois"
+   ]
   },
   "q1yslxn6": {
    "doc": [
@@ -1478,7 +1499,12 @@
     "John Calvin Museum Catharijneconvent RMCC s84 cropped.png",
     "Portrait anonyme de Jean Calvin, 1550 environ"
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "r": "C'était un réformateur protestant installé à Genève",
+   "f": [
+    "C'était un pape",
+    "C'était un explorateur"
+   ]
   },
   "q1siy8c6": {
    "doc": [
@@ -1555,7 +1581,12 @@
     "Château d'Angers, South view 20170611 1.jpg",
     "Le château fort d'Angers"
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "r": "Il sert à protéger le seigneur et les habitants de ses terres",
+   "f": [
+    "Il sert à accueillir les pèlerins",
+    "Il sert à stocker le blé du roi"
+   ]
   },
   "q2j3rc7": {
    "doc": [
@@ -1643,7 +1674,12 @@
     "Edmund blair leighton accolade.jpg",
     "Edmund Blair Leighton, \"L'Adoubement\", 1901"
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "r": "Cela veut dire qu'il devient chevalier, lors d'une cérémonie",
+   "f": [
+    "Cela veut dire qu'il entre au monastère",
+    "Cela veut dire qu'il devient roi"
+   ]
   },
   "q1kx1tlr": {
    "doc": [
@@ -1860,7 +1896,12 @@
     "Louis-Félix Amiel-Philippe II dit Philippe-Auguste Roi de France (1165-1223).jpg",
     " Louis-Félix Amiel, \"Philippe II dit Philippe-Auguste, roi de France\", 1837"
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "r": "Il a agrandi le domaine royal et renforcé son administration",
+   "f": [
+    "Il a perdu tout son royaume",
+    "Il est devenu empereur romain"
+   ]
   },
   "qo5j974": {
    "doc": [
@@ -2075,7 +2116,15 @@
    "x": "Un accident dans une centrale nucléaire, comme à Tchernobyl en 1986 ou à Fukushima en 2011, est un risque <strong>anthropique</strong>."
   },
   "q1qc73po": {
-   "q": "Dans l'Antiquité, au Proche-Orient et en Égypte, que montre ce panneau de mosaïque de coquillages et de lapis-lazuli, l'« Étendard d'Ur » ?"
+   "q": "Dans l'Antiquité, au Proche-Orient et en Égypte, que montre ce panneau de mosaïque de coquillages et de lapis-lazuli, l'« Étendard d'Ur » ?",
+   "r": "Il montre l'armée d'un roi de la cité d'Ur",
+   "f": [
+    "Il montre des pharaons égyptiens",
+    "Il montre des chevaliers"
+   ],
+   "p": "L'Étendard d'Ur montre <strong>l'armée d'un roi de la cité d'Ur</strong>.",
+   "x": "Réalisé vers 2500 av. J.-C., l'<strong>Étendard d'Ur</strong> montre le roi, ses chars, ses soldats et des prisonniers.",
+   "e": "<span class=\"mnemo-phrase\">L'Étendard d'Ur montre <strong>l'armée d'un roi de la cité d'Ur</strong>.</span> Réalisé vers 2500 av. J.-C., l'<strong>Étendard d'Ur</strong> montre le roi, ses chars, ses soldats et des prisonniers."
   },
   "q1u6pidl": {
    "doc": [
@@ -2540,7 +2589,13 @@
    ],
    "p": "Les conquêtes d'Alexandre le Grand ont lieu <strong>de 336 à 323 avant Jésus-Christ</strong>.",
    "x": "En une dizaine d'années, le jeune roi de Macédoine conquiert l'immense Empire perse. Son empire va de la Grèce jusqu'à l'Inde.",
-   "e": "<span class=\"mnemo-phrase\">Les conquêtes d'Alexandre le Grand ont lieu <strong>de 336 à 323 avant Jésus-Christ</strong>.</span> En une dizaine d'années, le jeune roi de Macédoine conquiert l'immense Empire perse. Son empire va de la Grèce jusqu'à l'Inde."
+   "e": "<span class=\"mnemo-phrase\">Les conquêtes d'Alexandre le Grand ont lieu <strong>de 336 à 323 avant Jésus-Christ</strong>.</span> En une dizaine d'années, le jeune roi de Macédoine conquiert l'immense Empire perse. Son empire va de la Grèce jusqu'à l'Inde.",
+   "r": "De 336 à 323 avant Jésus-Christ",
+   "f": [
+    "Au VIIIe siècle avant Jésus-Christ",
+    "Au Ve siècle avant Jésus-Christ",
+    "Vers 3000 avant Jésus-Christ"
+   ]
   },
   "q11avcmj": {
    "q": "Aux VIIIe et IXe siècles, dans quelle langue est-ce que les savants de Bagdad ont traduit les livres grecs ?"
@@ -2658,7 +2713,10 @@
     "Abu Simbel Egypt 12.jpg",
     "Les temples d'Abou Simbel"
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "p": "Le grand temple d'Abou Simbel a été construit par le pharaon <strong>Ramsès II</strong>.",
+   "x": "Au XIIIe siècle av. J.-C., <strong>Ramsès II</strong> a fait tailler dans la falaise ce temple orné de quatre statues colossales de lui-même.",
+   "e": "<span class=\"mnemo-phrase\">Le grand temple d'Abou Simbel a été construit par le pharaon <strong>Ramsès II</strong>.</span> Au XIIIe siècle av. J.-C., <strong>Ramsès II</strong> a fait tailler dans la falaise ce temple orné de quatre statues colossales de lui-même."
   },
   "qdxpg70": {
    "sansImages": [
@@ -2695,7 +2753,12 @@
     "Artgate Fondazione Cariplo - Hayez Francesco, Papa Urbano II sulla piazza di Clermont predica la prima crociata.jpg",
     "Francesco Hayez, \"Le pape Urbain II prêchant la première croisade sur la place de Clermont\", 1835"
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "r": "Ce sont des expéditions de chrétiens pour délivrer les lieux saints de Jérusalem",
+   "f": [
+    "Ce sont des voyages de commerce vers l'Amérique",
+    "Ce sont des fêtes religieuses"
+   ]
   },
   "q1w6ou2w": {
    "doc": [
@@ -2736,7 +2799,13 @@
     "Lionel Royer - Vercingetorix Throwing down His Weapons at the feet of Julius Caesar.jpg",
     "Vercingétorix jette ses armes aux pieds de César, peint par Lionel Royer en 1899"
    ],
-   "legOu": "c"
+   "legOu": "c",
+   "r": "En 52 avant Jésus-Christ",
+   "f": [
+    "Vers 600 avant Jésus-Christ",
+    "En 336 avant Jésus-Christ",
+    "Au XIIIe siècle avant Jésus-Christ"
+   ]
   },
   "qm19n2": {
    "sansImages": [
@@ -2832,7 +2901,13 @@
   "q1cazlq6": {
    "p": "L'appel à la première croisade date de <strong>1095</strong>.",
    "x": "Le pape Urbain II la lance à Clermont, en France, pour délivrer Jérusalem, la ville où Jésus est mort. Les croisés prennent la ville quatre ans plus tard.",
-   "e": "<span class=\"mnemo-phrase\">L'appel à la première croisade date de <strong>1095</strong>.</span> Le pape Urbain II la lance à Clermont, en France, pour délivrer Jérusalem, la ville où Jésus est mort. Les croisés prennent la ville quatre ans plus tard."
+   "e": "<span class=\"mnemo-phrase\">L'appel à la première croisade date de <strong>1095</strong>.</span> Le pape Urbain II la lance à Clermont, en France, pour délivrer Jérusalem, la ville où Jésus est mort. Les croisés prennent la ville quatre ans plus tard.",
+   "r": "1095",
+   "f": [
+    "476",
+    "800",
+    "622"
+   ]
   },
   "q46orad": {
    "p": "Les Grecs fondent Massalia, l'actuelle Marseille, vers <strong>600 av. J.-C.</strong>",
@@ -2847,7 +2922,13 @@
   "q1rvtu9s": {
    "p": "L'Hégire date de <strong>622</strong>.",
    "x": "Cette année-là, Mahomet quitte La Mecque pour la ville de Médine. Cet événement marque le début du calendrier musulman.",
-   "e": "<span class=\"mnemo-phrase\">L'Hégire date de <strong>622</strong>.</span> Cette année-là, Mahomet quitte La Mecque pour la ville de Médine. Cet événement marque le début du calendrier musulman."
+   "e": "<span class=\"mnemo-phrase\">L'Hégire date de <strong>622</strong>.</span> Cette année-là, Mahomet quitte La Mecque pour la ville de Médine. Cet événement marque le début du calendrier musulman.",
+   "r": "622",
+   "f": [
+    "476",
+    "Vers 600 avant Jésus-Christ",
+    "800"
+   ]
   },
   "qotx44o": {
    "p": "Luther lance la Réforme en <strong>1517</strong>.",
@@ -2862,7 +2943,12 @@
   "q1hzhd2t": {
    "p": "Au Néolithique, <strong>certains hommes deviennent agriculteurs et éleveurs, et s'installent dans des villages</strong>.",
    "x": "Ils cessent d'être des chasseurs-cueilleurs nomades et deviennent sédentaires. Ce changement commence au Proche-Orient, vers 10 000 avant Jésus-Christ.",
-   "e": "<span class=\"mnemo-phrase\">Au Néolithique, <strong>certains hommes deviennent agriculteurs et éleveurs, et s'installent dans des villages</strong>.</span> Ils cessent d'être des chasseurs-cueilleurs nomades et deviennent sédentaires. Ce changement commence au Proche-Orient, vers 10 000 avant Jésus-Christ."
+   "e": "<span class=\"mnemo-phrase\">Au Néolithique, <strong>certains hommes deviennent agriculteurs et éleveurs, et s'installent dans des villages</strong>.</span> Ils cessent d'être des chasseurs-cueilleurs nomades et deviennent sédentaires. Ce changement commence au Proche-Orient, vers 10 000 avant Jésus-Christ.",
+   "r": "Certains hommes deviennent agriculteurs et éleveurs, et s'installent dans des villages",
+   "f": [
+    "Les hommes inventent l'écriture et fondent les premiers grands empires",
+    "Les hommes quittent l'Afrique pour la première fois et découvrent le feu"
+   ]
   },
   "q14lf85r": {
    "p": "L'écriture est inventée dans l'Orient ancien <strong>pour compter les récoltes, noter les lois et gérer les premiers États</strong>.",
@@ -2872,12 +2958,22 @@
   "q1amt3ia": {
    "p": "Ce qui distingue le judaïsme, c'est que <strong>les Hébreux croient en un dieu unique</strong> : c'est le premier monothéisme.",
    "x": "Le judaïsme ne reconnaît qu'un seul Dieu, Yahvé. Les autres peuples de l'Orient ancien, les Égyptiens ou les Mésopotamiens, sont polythéistes : ils adorent de nombreux dieux.",
-   "e": "<span class=\"mnemo-phrase\">Ce qui distingue le judaïsme, c'est que <strong>les Hébreux croient en un dieu unique</strong> : c'est le premier monothéisme.</span> Le judaïsme ne reconnaît qu'un seul Dieu, Yahvé. Les autres peuples de l'Orient ancien, les Égyptiens ou les Mésopotamiens, sont polythéistes : ils adorent de nombreux dieux."
+   "e": "<span class=\"mnemo-phrase\">Ce qui distingue le judaïsme, c'est que <strong>les Hébreux croient en un dieu unique</strong> : c'est le premier monothéisme.</span> Le judaïsme ne reconnaît qu'un seul Dieu, Yahvé. Les autres peuples de l'Orient ancien, les Égyptiens ou les Mésopotamiens, sont polythéistes : ils adorent de nombreux dieux.",
+   "r": "Les Hébreux croient en un dieu unique : c'est le premier monothéisme",
+   "f": [
+    "Les Hébreux ne croient en aucun dieu et rejettent toutes les religions",
+    "Les Hébreux adorent le pharaon comme le plus grand de tous les dieux"
+   ]
   },
   "q9fhjen": {
    "p": "Malgré leurs cités rivales, les Grecs sont unis par <strong>la même langue, les mêmes dieux, les mêmes récits, et de grands sanctuaires comme Olympie</strong>.",
    "x": "Ils se sentent appartenir à un même monde, qu'ils appellent l'Hellade. Ceux qui ne parlent pas grec, ils les appellent les barbares.",
-   "e": "<span class=\"mnemo-phrase\">Malgré leurs cités rivales, les Grecs sont unis par <strong>la même langue, les mêmes dieux, les mêmes récits, et de grands sanctuaires comme Olympie</strong>.</span> Ils se sentent appartenir à un même monde, qu'ils appellent l'Hellade. Ceux qui ne parlent pas grec, ils les appellent les barbares."
+   "e": "<span class=\"mnemo-phrase\">Malgré leurs cités rivales, les Grecs sont unis par <strong>la même langue, les mêmes dieux, les mêmes récits, et de grands sanctuaires comme Olympie</strong>.</span> Ils se sentent appartenir à un même monde, qu'ils appellent l'Hellade. Ceux qui ne parlent pas grec, ils les appellent les barbares.",
+   "r": "Ils partagent la même langue, les mêmes dieux, les mêmes récits, et de grands sanctuaires comme Olympie",
+   "f": [
+    "Ils obéissent à un même roi, qui gouverne toutes les cités depuis son palais de Sparte",
+    "Ils forment une même armée, qui interdit toute guerre entre les cités"
+   ]
   },
   "q1qqhhn3": {
    "p": "La limite de la démocratie athénienne, c'est que <strong>les femmes, les étrangers et les esclaves n'ont pas le droit d'y participer</strong>.",
@@ -2892,17 +2988,32 @@
   "qso0lat": {
    "p": "Non : <strong>chrétiens et musulmans se font parfois la guerre, mais ils échangent aussi des marchandises et des savoirs</strong>.",
    "x": "Les croisades les opposent, mais les marchands commercent sans cesse autour de la Méditerranée. Les savants chrétiens apprennent beaucoup des livres arabes.",
-   "e": "<span class=\"mnemo-phrase\">Non : <strong>chrétiens et musulmans se font parfois la guerre, mais ils échangent aussi des marchandises et des savoirs</strong>.</span> Les croisades les opposent, mais les marchands commercent sans cesse autour de la Méditerranée. Les savants chrétiens apprennent beaucoup des livres arabes."
+   "e": "<span class=\"mnemo-phrase\">Non : <strong>chrétiens et musulmans se font parfois la guerre, mais ils échangent aussi des marchandises et des savoirs</strong>.</span> Les croisades les opposent, mais les marchands commercent sans cesse autour de la Méditerranée. Les savants chrétiens apprennent beaucoup des livres arabes.",
+   "r": "Non : ils se font parfois la guerre, mais échangent aussi marchandises et savoirs",
+   "f": [
+    "Oui : ils ne se rencontrent que sur les champs de bataille, sans jamais commercer",
+    "Non : ils vivent tous dans le même pays, sous l'autorité d'un seul roi"
+   ]
   },
   "qjs3ng0": {
    "p": "La société féodale est organisée <strong>par des liens entre seigneurs et vassaux, avec des paysans qui travaillent la terre et une Église qui encadre toute la vie</strong>.",
    "x": "Un seigneur, le suzerain, donne une terre, le fief, à un vassal qui lui jure fidélité. Les paysans, les plus nombreux, travaillent sur les terres des seigneurs.",
-   "e": "<span class=\"mnemo-phrase\">La société féodale est organisée <strong>par des liens entre seigneurs et vassaux, avec des paysans qui travaillent la terre et une Église qui encadre toute la vie</strong>.</span> Un seigneur, le suzerain, donne une terre, le fief, à un vassal qui lui jure fidélité. Les paysans, les plus nombreux, travaillent sur les terres des seigneurs."
+   "e": "<span class=\"mnemo-phrase\">La société féodale est organisée <strong>par des liens entre seigneurs et vassaux, avec des paysans qui travaillent la terre et une Église qui encadre toute la vie</strong>.</span> Un seigneur, le suzerain, donne une terre, le fief, à un vassal qui lui jure fidélité. Les paysans, les plus nombreux, travaillent sur les terres des seigneurs.",
+   "r": "Elle repose sur des liens entre seigneurs et vassaux, avec des paysans qui travaillent la terre et une Église très présente",
+   "f": [
+    "Elle repose sur des élections, où les paysans choisissent eux-mêmes leur seigneur pour cinq ans",
+    "Elle repose sur les usines, où vassaux et paysans travaillent pour les marchands des villes"
+   ]
   },
   "qmw7kkc": {
    "p": "L'humanisme et l'imprimerie apportent <strong>de nouvelles idées, qui placent l'homme au centre, et des livres diffusés beaucoup plus largement</strong>.",
    "x": "Les humanistes relisent les auteurs antiques pour mieux comprendre l'homme. Grâce à l'imprimerie de Gutenberg, leurs idées circulent vite dans toute l'Europe.",
-   "e": "<span class=\"mnemo-phrase\">L'humanisme et l'imprimerie apportent <strong>de nouvelles idées, qui placent l'homme au centre, et des livres diffusés beaucoup plus largement</strong>.</span> Les humanistes relisent les auteurs antiques pour mieux comprendre l'homme. Grâce à l'imprimerie de Gutenberg, leurs idées circulent vite dans toute l'Europe."
+   "e": "<span class=\"mnemo-phrase\">L'humanisme et l'imprimerie apportent <strong>de nouvelles idées, qui placent l'homme au centre, et des livres diffusés beaucoup plus largement</strong>.</span> Les humanistes relisent les auteurs antiques pour mieux comprendre l'homme. Grâce à l'imprimerie de Gutenberg, leurs idées circulent vite dans toute l'Europe.",
+   "r": "Ils apportent de nouvelles idées, qui placent l'homme au centre, et des livres bien plus nombreux",
+   "f": [
+    "Ils apportent l'interdiction de lire les textes antiques, jugés trop dangereux",
+    "Ils apportent la fin de toute peinture et de toute sculpture en Europe"
+   ]
   },
   "q5bus9c": {
    "p": "La face sombre de la rencontre avec l'Amérique, c'est <strong>la conquête et la mort de millions d'Amérindiens</strong>.",
@@ -2912,7 +3023,12 @@
   "q1cph35u": {
    "p": "La chrétienté se divise au XVIe siècle <strong>parce qu'avec la Réforme, les protestants se séparent de l'Église catholique</strong>.",
    "x": "Luther, puis Calvin, refusent l'autorité du pape et veulent une religion plus proche de la Bible. En France, cette division conduit aux guerres de Religion.",
-   "e": "<span class=\"mnemo-phrase\">La chrétienté se divise au XVIe siècle <strong>parce qu'avec la Réforme, les protestants se séparent de l'Église catholique</strong>.</span> Luther, puis Calvin, refusent l'autorité du pape et veulent une religion plus proche de la Bible. En France, cette division conduit aux guerres de Religion."
+   "e": "<span class=\"mnemo-phrase\">La chrétienté se divise au XVIe siècle <strong>parce qu'avec la Réforme, les protestants se séparent de l'Église catholique</strong>.</span> Luther, puis Calvin, refusent l'autorité du pape et veulent une religion plus proche de la Bible. En France, cette division conduit aux guerres de Religion.",
+   "r": "Avec la Réforme, les protestants se séparent de l'Église catholique",
+   "f": [
+    "Le pape décide de quitter Rome pour vivre à Constantinople",
+    "Les humanistes interdisent toutes les religions en Europe"
+   ]
   },
   "q1pxbmv8": {
    "sansImages": [
@@ -4751,6 +4867,449 @@
   },
   "qitc88o": {
    "q": "Dans <em>Le Sacre de Napoléon</em>, de Jacques-Louis David, qui est-ce que Napoléon couronne ?"
+  },
+  "q6bowpw": {
+   "r": "Ce sont deux espèces humaines qui ont vécu en même temps",
+   "f": [
+    "C'est la même personne, sous deux noms",
+    "Ce sont deux espèces de singes"
+   ]
+  },
+  "q1vgteft": {
+   "r": "C'est apprivoiser et élever des animaux, sélectionner et cultiver des plantes",
+   "f": [
+    "C'est chasser les animaux sauvages",
+    "C'est construire des maisons"
+   ]
+  },
+  "qhbc6p0": {
+   "r": "Il commence entre 10 000 et 9 000 avant Jésus-Christ",
+   "f": [
+    "Il commence vers 400 000 avant Jésus-Christ",
+    "Il commence en 52 avant Jésus-Christ"
+   ]
+  },
+  "q8uegsx": {
+   "r": "C'est l'âge de la pierre taillée",
+   "f": [
+    "C'est l'âge du bronze",
+    "C'est l'âge de la pierre polie"
+   ]
+  },
+  "qomz0vr": {
+   "r": "Ils deviennent sédentaires : ils vivent dans des villages",
+   "f": [
+    "Ils deviennent nomades : ils suivent les troupeaux",
+    "Ils deviennent des citadins, dans de grandes villes"
+   ]
+  },
+  "q1chwc05": {
+   "r": "Ils montrent qu'ils avaient des croyances et honoraient leurs morts",
+   "f": [
+    "Ils montrent qu'ils n'enterraient jamais leurs morts",
+    "Ils montrent qu'ils savaient écrire"
+   ]
+  },
+  "qd3idhb": {
+   "r": "Il sert à cuire les aliments, à se chauffer, à s'éclairer et à éloigner les bêtes",
+   "f": [
+    "Il sert à fondre le bronze pour fabriquer des armes et des bijoux",
+    "Il sert à cuire les poteries qui conservent les récoltes"
+   ]
+  },
+  "q16t88r1": {
+   "r": "Ils les fabriquent pour abattre les arbres et défricher la forêt",
+   "f": [
+    "Ils les fabriquent pour chasser les mammouths dans les steppes glacées",
+    "Ils les fabriquent pour graver des animaux sur les parois des grottes"
+   ]
+  },
+  "q6jgvsg": {
+   "r": "Ce sont l'agriculture et l'élevage",
+   "f": [
+    "Ce sont la chasse et la cueillette",
+    "Ce sont la pêche et le commerce"
+   ]
+  },
+  "q1it1lp8": {
+   "r": "Ils sont passés par le détroit de Béring",
+   "f": [
+    "Ils sont passés par l'océan Atlantique",
+    "Ils sont passés par l'Afrique"
+   ]
+  },
+  "q1yhjn1i": {
+   "r": "Il l'atteint en bateau",
+   "f": [
+    "Il l'atteint à pied, sur la glace",
+    "Il l'atteint à dos de cheval"
+   ]
+  },
+  "q1xwp9fo": {
+   "r": "Ils l'inventent pour conserver les récoltes",
+   "f": [
+    "Ils l'inventent pour peindre les grottes",
+    "Ils l'inventent pour faire du feu"
+   ]
+  },
+  "qf4b1h4": {
+   "r": "C'est une ville indépendante qui gouverne les terres autour d'elle",
+   "f": [
+    "C'est un empire immense",
+    "C'est un village sans chef"
+   ]
+  },
+  "qepa1aj": {
+   "r": "Ce sont les signes de l'écriture de l'Égypte ancienne",
+   "f": [
+    "Ce sont des temples grecs",
+    "Ce sont des tablettes d'argile"
+   ]
+  },
+  "q1f9axbf": {
+   "r": "Il sait lire et écrire, et travaille pour le pharaon",
+   "f": [
+    "Il cultive les champs",
+    "Il combat dans l'armée"
+   ]
+  },
+  "q1okwgx8": {
+   "r": "C'est une région en arc, du Nil à la Mésopotamie, où sont nés l'agriculture et les premiers États",
+   "f": [
+    "C'est un pain égyptien",
+    "C'est une île grecque"
+   ]
+  },
+  "qsrie68": {
+   "r": "Ils croyaient qu'une vie existe après la mort",
+   "f": [
+    "Ils croyaient que rien n'existe après la mort",
+    "Ils croyaient qu'il n'y avait qu'un seul dieu"
+   ],
+   "p": "Les Égyptiens croyaient <strong>qu'une vie existe après la mort</strong>.",
+   "x": "Le cœur du mort est pesé face à la plume de Maât, la déesse de la justice. Les Égyptiens momifient les corps.",
+   "e": "<span class=\"mnemo-phrase\">Les Égyptiens croyaient <strong>qu'une vie existe après la mort</strong>.</span> Le cœur du mort est pesé face à la plume de Maât, la déesse de la justice. Les Égyptiens momifient les corps."
+  },
+  "q1hw3bhd": {
+   "r": "Elle dépose sur les champs un limon noir et fertile",
+   "f": [
+    "Elle chasse les crocodiles loin des villages",
+    "Elle remplit les pyramides d'eau fraîche"
+   ]
+  },
+  "q1b1rgmy": {
+   "r": "Ils la tracent avec un roseau taillé, le calame, sur des tablettes d'argile",
+   "f": [
+    "Ils la tracent avec une plume d'oie, sur du papier",
+    "Ils la tracent avec un pinceau, sur de la soie"
+   ]
+  },
+  "qb37skf": {
+   "r": "Il appartient aux citoyens : c'est la démocratie",
+   "f": [
+    "Il appartient à un roi",
+    "Il appartient à un pharaon"
+   ],
+   "p": "À Athènes, au Ve siècle av. J.-C., le pouvoir appartient <strong>aux citoyens : c'est la démocratie</strong>.",
+   "x": "Le mot <strong>démocratie</strong> vient du grec <em>dêmos</em>, le peuple, et <em>kratos</em>, le pouvoir. Les citoyens votent les lois à l'Assemblée.",
+   "e": "<span class=\"mnemo-phrase\">À Athènes, au Ve siècle av. J.-C., le pouvoir appartient <strong>aux citoyens : c'est la démocratie</strong>.</span> Le mot <strong>démocratie</strong> vient du grec <em>dêmos</em>, le peuple, et <em>kratos</em>, le pouvoir. Les citoyens votent les lois à l'Assemblée."
+  },
+  "q1266d3i": {
+   "r": "Ce sont les hommes libres, nés de parents athéniens, de plus de dix-huit ans",
+   "f": [
+    "Ce sont tous les habitants de la cité",
+    "Ce sont les femmes et les esclaves"
+   ],
+   "p": "À Athènes, seuls <strong>les hommes libres, nés de parents athéniens</strong>, peuvent être citoyens.",
+   "x": "Les femmes, les étrangers, qu'on appelle métèques, et les esclaves ne sont pas citoyens.",
+   "e": "<span class=\"mnemo-phrase\">À Athènes, seuls <strong>les hommes libres, nés de parents athéniens</strong>, peuvent être citoyens.</span> Les femmes, les étrangers, qu'on appelle métèques, et les esclaves ne sont pas citoyens."
+  },
+  "q8h7veg": {
+   "r": "Ils participent aux Jeux, en l'honneur de Zeus",
+   "f": [
+    "Ils élisent un roi commun",
+    "Ils se préparent à faire la guerre"
+   ]
+  },
+  "qslmp5c": {
+   "r": "C'est un lieu sacré où l'on honore un dieu",
+   "f": [
+    "C'est un marché",
+    "C'est un camp militaire"
+   ]
+  },
+  "q1rl3o4j": {
+   "r": "Il a conquis un immense empire, de la Grèce à l'Inde",
+   "f": [
+    "Il a fondé Rome",
+    "Il a construit les pyramides"
+   ]
+  },
+  "qacrow6": {
+   "r": "Elle devient romaine : villes, routes et langue latine s'y répandent",
+   "f": [
+    "Elle devient grecque, et adopte la démocratie athénienne",
+    "Elle devient indépendante, et Vercingétorix en devient roi"
+   ]
+  },
+  "q16rguww": {
+   "r": "C'est une ville fortifiée sur une hauteur",
+   "f": [
+    "C'est un temple romain",
+    "C'est un bateau"
+   ]
+  },
+  "q1ylzbh6": {
+   "r": "C'est un prêtre, qui est aussi un savant et un juge",
+   "f": [
+    "C'est un guerrier",
+    "C'est un marchand grec"
+   ]
+  },
+  "q1sbq51q": {
+   "r": "Ils vivent surtout de l'agriculture et de l'élevage",
+   "f": [
+    "Ils vivent surtout du commerce de l'or",
+    "Ils vivent surtout de la pêche en haute mer"
+   ]
+  },
+  "q18z24n3": {
+   "r": "Ils savent travailler les métaux, comme le fer et l'or",
+   "f": [
+    "Ils savent travailler la porcelaine",
+    "Ils savent travailler la soie"
+   ]
+  },
+  "qlrgymv": {
+   "r": "Il venait de Grèce",
+   "f": [
+    "Il venait de Chine",
+    "Il venait d'Amérique"
+   ]
+  },
+  "qqvzxqp": {
+   "r": "C'est la civilisation celte de l'âge du fer",
+   "f": [
+    "C'est une dynastie de pharaons",
+    "C'est une ville grecque"
+   ]
+  },
+  "qzofvs8": {
+   "r": "C'est l'adoption par les peuples conquis de la langue et des modes de vie romains",
+   "f": [
+    "C'est la destruction de Rome",
+    "C'est la construction des pyramides"
+   ]
+  },
+  "qlziylt": {
+   "r": "Ce sont des prêtres, qui sont aussi des juges et des maîtres",
+   "f": [
+    "Ce sont des chefs de guerre élus par les guerriers",
+    "Ce sont des marchands venus de Massalia"
+   ]
+  },
+  "q1o7voyv": {
+   "r": "Jésus-Christ y a été crucifié et mis au tombeau",
+   "f": [
+    "Jésus-Christ y est né",
+    "Le pape y habite"
+   ]
+  },
+  "qcr471c": {
+   "r": "C'est l'Espagne sous domination musulmane",
+   "f": [
+    "C'est la capitale de l'Empire byzantin",
+    "C'est un royaume chrétien du nord de l'Europe"
+   ]
+  },
+  "q11nbvt2": {
+   "r": "Elle devient la capitale du califat abbasside",
+   "f": [
+    "Elle devient la capitale de Charlemagne",
+    "Elle devient une ville grecque"
+   ]
+  },
+  "q1ygsmo3": {
+   "r": "C'est le successeur de Mahomet, chef des musulmans",
+   "f": [
+    "C'est un empereur chrétien",
+    "C'est un moine"
+   ]
+  },
+  "q8igal3": {
+   "r": "Il devient son vassal",
+   "f": [
+    "Il devient son suzerain",
+    "Il devient son serf"
+   ],
+   "q": "Au Moyen Âge, un seigneur reçoit une terre, appelée fief, d'un autre seigneur. Qu'est-ce qu'il devient pour ce seigneur ?",
+   "p": "Au Moyen Âge, un seigneur qui reçoit un fief d'un autre seigneur devient son <strong>vassal</strong>.",
+   "x": "Le vassal prête hommage à son suzerain et lui jure fidélité. En échange, il reçoit ce fief, une terre.",
+   "e": "<span class=\"mnemo-phrase\">Au Moyen Âge, un seigneur qui reçoit un fief d'un autre seigneur devient son <strong>vassal</strong>.</span> Le vassal prête hommage à son suzerain et lui jure fidélité. En échange, il reçoit ce fief, une terre."
+  },
+  "q1cxzp6f": {
+   "r": "Ce sont ceux qui travaillent",
+   "f": [
+    "Ce sont ceux qui gouvernent",
+    "Ce sont ceux qui voyagent"
+   ]
+  },
+  "q1cnxrn3": {
+   "r": "Elles grandissent grâce au commerce et à l'artisanat",
+   "f": [
+    "Elles grandissent grâce à la disparition des campagnes",
+    "Elles grandissent grâce à l'arrivée du chemin de fer"
+   ]
+  },
+  "q1dip6pe": {
+   "r": "C'est un paysan attaché à la terre de son seigneur",
+   "f": [
+    "C'est un chevalier",
+    "C'est un moine"
+   ]
+  },
+  "q114zjat": {
+   "r": "Ce sont de grands marchés où viennent des marchands de toute l'Europe",
+   "f": [
+    "Ce sont des fêtes religieuses",
+    "Ce sont des batailles"
+   ]
+  },
+  "q15ffe1o": {
+   "r": "Elles leur donnent des libertés face au seigneur",
+   "f": [
+    "Elles leur donnent un roi",
+    "Elles leur donnent une armée de chevaliers"
+   ]
+  },
+  "qf1lomv": {
+   "r": "Il est réputé pour sa justice et sa piété",
+   "f": [
+    "Il est réputé pour ses conquêtes en Amérique",
+    "Il est réputé pour son goût du luxe à Versailles"
+   ],
+   "q": "Au Moyen Âge, dans l'Occident féodal, pour quelles qualités est-ce que le roi Louis IX, appelé Saint Louis, est réputé ?",
+   "p": "Le roi Louis IX, appelé Saint Louis, est réputé pour <strong>sa justice et sa piété</strong>.",
+   "x": "Roi de 1226 à 1270, il rend la justice et part en croisade. Il est fait saint peu après sa mort.",
+   "e": "<span class=\"mnemo-phrase\">Le roi Louis IX, appelé Saint Louis, est réputé pour <strong>sa justice et sa piété</strong>.</span> Roi de 1226 à 1270, il rend la justice et part en croisade. Il est fait saint peu après sa mort."
+  },
+  "q1vqfd0j": {
+   "r": "Ce sont les bourgeois, le clergé et des artisans spécialisés",
+   "f": [
+    "Ce sont des esclaves romains",
+    "Ce sont les pharaons"
+   ]
+  },
+  "q1ft6bbg": {
+   "r": "Il lui doit l'aide militaire, le conseil, et parfois une aide en argent",
+   "f": [
+    "Il lui doit la dîme, versée chaque année à l'Église de sa paroisse",
+    "Il lui doit la corvée, des journées de travail gratuit dans ses champs"
+   ]
+  },
+  "qlya7z8": {
+   "r": "Ils sont construits en bois, sur une butte de terre appelée la motte",
+   "f": [
+    "Ils sont construits en pierre, avec un donjon carré et de hauts remparts",
+    "Ils sont construits en brique, au bord des fleuves"
+   ]
+  },
+  "q1m53j45": {
+   "r": "Elle éclate parce que le roi d'Angleterre réclame la couronne de France",
+   "f": [
+    "Elle éclate parce que les Anglais veulent les colonies françaises",
+    "Elle éclate parce que le pape a chassé le roi de France de l'Église"
+   ]
+  },
+  "q15gg66b": {
+   "r": "Il règne sur l'Espagne, les Pays-Bas, l'Empire germanique et l'Amérique espagnole",
+   "f": [
+    "Il règne sur la France seulement",
+    "Il règne sur l'Empire ottoman"
+   ]
+  },
+  "q15h8m7g": {
+   "r": "Ils veulent redécouvrir les textes antiques et placer l'homme au centre de la réflexion",
+   "f": [
+    "Ils veulent interdire les livres",
+    "Ils veulent revenir aux croyances du Moyen Âge"
+   ]
+  },
+  "q1w1af87": {
+   "r": "Ce sont des papiers qui promettent de réduire la punition des péchés après la mort",
+   "f": [
+    "Ce sont des impôts payés au roi",
+    "Ce sont des billets pour entrer dans les églises"
+   ]
+  },
+  "q146hvdg": {
+   "r": "Pour lui, seule la foi en Dieu sauve, pas l'argent",
+   "f": [
+    "Il veut que l'Église devienne plus riche",
+    "Il refuse de payer des impôts au roi"
+   ]
+  },
+  "q2x5xcs": {
+   "r": "Ils refusent celle du pape et des évêques",
+   "f": [
+    "Ils refusent celle de la Bible",
+    "Ils refusent celle de Jésus-Christ"
+   ]
+  },
+  "q10rt6e1": {
+   "r": "Ils rejettent le culte de la Vierge Marie et des saints",
+   "f": [
+    "Ils rejettent la croyance en Dieu",
+    "Ils rejettent la lecture de la Bible"
+   ]
+  },
+  "q1x6m4zs": {
+   "r": "Ils sont de la Renaissance italienne",
+   "f": [
+    "Ils sont de l'Antiquité romaine",
+    "Ils sont de l'époque romane"
+   ]
+  },
+  "q1wk9x9n": {
+   "r": "Ce sont les protestants",
+   "f": [
+    "Ce sont les catholiques",
+    "Ce sont les musulmans"
+   ],
+   "q": "Ce tableau montre le massacre de la Saint-Barthélemy, en 1572. Qui en sont les victimes ?"
+  },
+  "q1p7ro2u": {
+   "r": "Il est un exemple de prince de la Renaissance, mécène des artistes",
+   "f": [
+    "Il est un exemple de roi absolu",
+    "Il est un exemple de moine copiste"
+   ]
+  },
+  "qxv8o6a": {
+   "r": "On fait désormais confiance à l'observation du corps plutôt qu'aux livres anciens",
+   "f": [
+    "Elles permettent d'opérer les malades sans douleur",
+    "Elles prouvent que les maladies sont envoyées par les étoiles"
+   ]
+  },
+  "qosprhg": {
+   "r": "Il doit gouverner en homme sage et instruit, pour le bonheur de son peuple, en évitant les guerres",
+   "f": [
+    "Il doit conquérir le plus de terres possible, pour agrandir sans cesse son royaume",
+    "Il doit obéir en tout au pape, qui choisit les lois du royaume"
+   ]
+  },
+  "q1ynz5tf": {
+   "r": "Il affirme le tenir de Dieu seul",
+   "f": [
+    "Il affirme le tenir du peuple, qui l'a choisi",
+    "Il affirme le tenir des grands nobles du royaume"
+   ]
+  },
+  "q19nc2f3": {
+   "p": "L'écriture cunéiforme apparaît vers 3000 av. J.-C. en <strong>Mésopotamie</strong>.",
+   "x": "On écrit en appuyant un roseau taillé dans l'argile : les signes ont la forme de petits clous, <em>cuneus</em> en latin.",
+   "e": "<span class=\"mnemo-phrase\">L'écriture cunéiforme apparaît vers 3000 av. J.-C. en <strong>Mésopotamie</strong>.</span> On écrit en appuyant un roseau taillé dans l'argile : les signes ont la forme de petits clous, <em>cuneus</em> en latin."
   }
  },
  "ajouts": []
