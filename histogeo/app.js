@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v143';
+const APP_VERSION = 'v144';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -2106,7 +2106,7 @@ const H43_XVIII = [
   { q: 'Ce plan du navire négrier <em>Brookes</em> (1788) a été diffusé par les abolitionnistes. Dans quel but ?', r: 'dénoncer les conditions inhumaines de la traite', f: ['vanter la rapidité du navire', 'recruter des marins'], e: 'Plus de 450 captifs entassés : ce plan est devenu une arme des <strong>abolitionnistes</strong> britanniques.', doc: ['Brookes slave ship, British Library (cropped).jpg', 'Plan du navire négrier Brookes, 1788'] },
   { q: 'Quel philosophe des Lumières défend la séparation des pouvoirs dans <em>De l\'esprit des lois</em> (1748) ?', r: 'Montesquieu', f: ['Voltaire', 'Rousseau'], e: '<strong>Montesquieu</strong> veut séparer les pouvoirs législatif, exécutif et judiciaire pour éviter le despotisme.', doc: ['Montesquieu 1.png', 'Portrait de Montesquieu'] },
   { q: 'Où est-ce que les idées des Lumières se diffusent ?', r: 'les salons, les cafés et l\'Encyclopédie', f: ['les tranchées', 'les usines'], e: 'Dans les <strong>salons</strong> (comme celui de Madame Geoffrin), les cafés, les académies, on discute des idées nouvelles.', doc: ['Anicet-Charles-Gabriel Lemonnier - In the Salon of Madame Geoffrin in 1755 - WGA12652.jpg', 'Le salon de Madame Geoffrin en 1755, par Lemonnier'] },
-  { q: 'Que font les treize colonies anglaises d\'Amérique le 4 juillet 1776 ?', r: 'proclament leur indépendance', f: ['deviennent françaises', 'abolissent l\'esclavage'], e: 'La <strong>déclaration d\'indépendance</strong> des États-Unis (1776) inspire les révolutionnaires français.', lieu: ['monde|pays:les États-Unis'] },
+  { q: 'Que font les treize colonies anglaises d\'Amérique le 4 juillet 1776 ?', r: 'proclament leur indépendance', f: ['deviennent françaises', 'abolissent l\'esclavage'], e: 'La <strong>déclaration d\'indépendance</strong> des États-Unis (1776) inspire les révolutionnaires français.' },   /* 30 déc. 2026 : la carte des treize colonies (CARTES_FORCEES) remplace celle du monde */
   { q: 'Qu\'est-ce qui se passe en France le 21 septembre 1792 ?', r: 'la monarchie est abolie : la Ire République commence', f: ['Napoléon devient empereur', 'Louis XVI est sacré'], e: 'La Convention abolit la royauté ; Louis XVI est guillotiné en janvier 1793.' },
   { q: 'Que fait Bonaparte le 18 brumaire an VIII (novembre 1799) ?', r: 'prend le pouvoir par un coup d\'État', f: ['est battu à Waterloo', 'abolit l\'esclavage'], e: 'Par le coup d\'État du <strong>18 Brumaire</strong>, Bonaparte devient Premier consul ; il se fait sacrer empereur en 1804.', n: 1 },
   { q: 'Quelle bataille, en 1815, marque la fin de l\'Empire de Napoléon ?', r: 'Waterloo', f: ['Austerlitz', 'Verdun'], e: 'Vaincu à <strong>Waterloo</strong> (juin 1815), Napoléon est exilé à Sainte-Hélène.', n: 1, lieu: ['europe|lieu:Waterloo'] },
@@ -3284,7 +3284,7 @@ const EXPLIC_EVENEMENTS = [
   [/attentats du 11 septembre/, "Des terroristes ont détourné des avions et les ont lancés contre les tours du World Trade Center, à New York. Près de trois mille personnes sont mortes."],
 ];
 /* 22 déc. 2026 : dans les quiz, l'énoncé commence par « Question de cours » : on l'enlève avant de chercher l'événement */
-const ETIQ_EV = /^\s*(Question de cours|Question de culture|Question sur le bilan|Question sur le diaporama|Question)\s+/i;
+const ETIQ_EV = /^\s*(Question de cours|Question de culture|Question culturelle|Question sur le bilan|Question sur le diaporama|Exercice|Question)\s+/i;
 function evenementQ(q) {
   const ev = evenementDe(q.rep || q.bonne || '');
   if (ev) return ev;
@@ -3321,6 +3321,9 @@ function imageEvenement(q) {
 /* 23 déc. 2026 (Stéphane, Les Époux Arnolfini) : des cartes choisies à la main pour certaines questions,
    quand les lieux cités au hasard du texte (« l'Italie ») ne montrent pas l'essentiel (la circulation des marchands) */
 const CARTES_FORCEES = [
+  /* 30 déc. 2026 (Stéphane, H519 : « ce qu'il faut, c'est la carte des treize États américains qui demandent leur indépendance ») :
+     pour l'indépendance des États-Unis, la carte des treize colonies en 1775, à la place de la carte du monde */
+  [/treize colonies|indépendance des États-Unis|déclaration d'indépendance des États|Déclaration d'indépendance/i, { img: ['Thirteen Colonies 1775 map-fr.svg', 'Les treize colonies anglaises d\'Amérique du Nord, qui proclament leur indépendance en 1776'] }],
   [/Jeanne d'Arc, partie de Domrémy/, ["france|route:le parcours de Jeanne d'Arc", 'france|étape:Domrémy', 'france|ville:Chinon', 'france|étape:Tours', 'france|ville:Orléans', 'france|ville:Reims', 'france|ville:Rouen']],   /* 25 déc. 2026 (Stéphane) : le parcours de Jeanne d'Arc */
   [/De quand date l'invention de l'écriture/, ['antique|region:Mésopotamie', 'antique|fleuve:le Tigre', "antique|fleuve:l'Euphrate", 'antique|ville:Uruk']],   /* H754 (25 déc. 2026, Stéphane) : le Tigre et l'Euphrate, dont parle le prolongement */
   [/Charlemagne, roi des Francs, est devenu empereur/, ["europe|region:l'empire de Charlemagne", 'europe|ville:Rome', 'europe|ville:Aix-la-Chapelle']],   /* H778 (25 déc. 2026, Stéphane) : tout l'empire, avec Rome */
@@ -3342,7 +3345,7 @@ function carteAuto(q) {
     if (q.sansCarte) return '';                                          /* 23 déc. 2026 : « pas de carte », choisi dans l'atelier */
     if (q.carteLieu && /hg-carte/.test(q.carteLieu)) return '';          /* une carte posée à la main (ou choisie dans l'atelier) */
     { const t = `${q.enonce || ''} ${q.rep || q.bonne || ''} ${q.explication || ''}`.replace(/<[^>]+>/g, ' ');
-      const f = CARTES_FORCEES.find(([re]) => re.test(t)); if (f) return f[1].length ? figLieux(f[1]) : ''; }
+      const f = CARTES_FORCEES.find(([re]) => re.test(t)); if (f) { if (f[1] && f[1].img) return window.MNEMO_CORRECTIONS && window.MNEMO_CORRECTIONS.figureDoc ? window.MNEMO_CORRECTIONS.figureDoc(f[1].img) : ''; return f[1].length ? figLieux(f[1]) : ''; } }
     if (q.figure && /hg-carte(?!-lieu)/.test(q.figure)) return '';      /* la question est déjà une carte */
     const rep = q.rep || q.bonne || '';
     const ev = evenementQ(q);

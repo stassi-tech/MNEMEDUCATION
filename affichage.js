@@ -707,7 +707,7 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
   /* 3. la question qui finit par « … » : la correction commence par la phrase complète */
   const net = (t) => String(t || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
   const plat = (t) => net(t).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-  const ETIQUETTE = /^(Question de cours|Question de culture|Question sur le bilan|Question sur le diaporama|Question)\s+/i;
+  const ETIQUETTE = /^(Question de cours|Question de culture|Question culturelle|Question sur le bilan|Question sur le diaporama|Exercice|Question)\s+/i;
   const PETIT = /^(Le|La|Les|L'|L’|Un|Une|Des|Du|De|D'|D’|En|Au|Aux|À|Dans|Sur|Par|Pour|Avec|Il|Elle|Ils|Elles|On|Son|Sa|Ses|Leur|Leurs|Ce|Cet|Cette|Ces)(?=[\s'’])/;
   const MOTS_VIDES = new Set('les des une est que qui dans pour par avec sur aux son ses leur leurs elle ils sont ont cette ces pas plus tout comme mais'.split(' '));
   const motsDe = (t) => new Set(plat(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(' ').filter((w) => w.length > 2 && !MOTS_VIDES.has(w)));
@@ -1330,7 +1330,7 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
    pour les yeux. Quand une question n'a pas de texte à dire préparé à part, la voix lisait l'énoncé entier, étiquette comprise.
    On retire maintenant l'étiquette du début de tout ce que la voix va dire. */
 (function () {
-  const ETIQ = /^\s*(?:Question de cours|Question de culture|Question sur le bilan|Question sur le diaporama)\s*[:.·—-]?\s*/i;
+  const ETIQ = /^\s*(?:Question de cours|Question de culture|Question culturelle|Question sur le bilan|Question sur le diaporama|Exercice)\s*[:.·—-]?\s*/i;
   /* 29 déc. 2026 (Stéphane, d'après l'atelier phonétique : « choisit-il = choisi-tile », « mesure-t-on = mesure-ton ») :
      dans une inversion, la voix lit mieux quand la liaison est collée au pronom. On l'écrit ainsi, pour la voix seulement. */
   /* 29 déc. 2026 (Stéphane) : une majuscule accentuée (« À », « É ») est lue « A accent grave ». Pour la voix seulement,
@@ -1420,4 +1420,40 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
       return true;
     } catch (e) { return false; }
   };
+})();
+/* ============================================================
+   30 déc. 2026 (Stéphane : « chaque question, maintenant, il faut qu'en rose apparaisse soit question de cours, soit question
+   culturelle, soit exercice ») : l'étiquette rose, en haut du tableau, dit toujours d'où vient la question.
+   - Question de cours : les quiz de cours et les questions du bilan ;
+   - Question culturelle : les questions de culture et celles des diaporamas ;
+   - Exercice : toutes les questions des exercices, qui n'avaient pas d'étiquette.
+   ============================================================ */
+(function () {
+  const nom = (t) => (/culture|culturelle|diaporama/i.test(t) ? 'Question culturelle' : /cours|bilan/i.test(t) ? 'Question de cours' : t);
+  function etiquette(q) {
+    if (!q || typeof q.enonce !== 'string' || q.__etiq) return;
+    if (/class="mm-cours"/.test(q.enonce)) q.enonce = q.enonce.replace(/(<span class="mm-cours">)([^<]*)/, (m, a, t) => a + nom(t));
+    else if (/class="dq-cult"/.test(q.enonce)) { /* MNEMOGRAM : sa propre étiquette de culture */ }
+    else if (q.enonce.trim()) q.enonce = `<span class="mm-cours">Exercice</span>${q.enonce}`;
+    q.__etiq = true;
+  }
+  const st = document.createElement('style');
+  st.textContent = '.mc-etiq-ex{display:block;text-align:center;color:#ff9ec7;font:600 .5em system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:0 0 .5em}';
+  document.head.appendChild(st);
+  function branche() {
+    if (typeof window.showQuestion !== 'function' || window.showQuestion.__etiq) return;
+    const s0 = window.showQuestion;
+    window.showQuestion = function (...a) {
+      try { const g = (0, eval)('typeof game !== "undefined" ? game : null'); if (g && g.questions) etiquette(g.questions[g.index]); } catch (e) {}
+      const r = s0.apply(this, a);
+      /* MNEMOGRAM : ses exercices écrivent une phrase à analyser, sans énoncé : l'étiquette « Exercice » se pose au-dessus */
+      try {
+        const ns = document.getElementById('nat-sentence');
+        if (/\/gram\//.test(location.pathname) && ns && !ns.querySelector('.mm-cours, .dq-cult, .mc-etiq-ex')) ns.insertAdjacentHTML('afterbegin', '<span class="mc-etiq-ex">Exercice</span>');
+      } catch (e) {}
+      return r;
+    };
+    window.showQuestion.__etiq = true;
+  }
+  if (document.readyState === 'complete') branche(); else window.addEventListener('load', branche);
 })();
