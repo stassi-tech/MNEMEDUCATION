@@ -135,7 +135,7 @@
 <iframe id="coulisse" title="Application ouverte en coulisse" aria-hidden="true"></iframe>
 <script>
 'use strict';
-const VERSION_ATELIER = 'v19';
+const VERSION_ATELIER = 'v20';
 /* v17 (25 déc. 2026, Stéphane : « aller directement dans l'application à une question, sans refaire tout le questionnaire,
    réservé à l'administrateur ») : ouvrir l'atelier fait de ce navigateur celui de l'administrateur ; les applications y montrent
    alors un petit bouton « Aller à la question n° … ». Chaque question de l'atelier a aussi son lien « Voir dans l'application ». */
@@ -163,7 +163,7 @@ let NUMEROS = { lettre: '', n: {} };
 /* v14 (23 déc. 2026, Stéphane : « dans l'atelier, je n'ai pas tous les éléments donnés par l'application ») : les phrases-réponses (phrases.json) */
 let PHRASES = {};
 /* v18 (25 déc. 2026, Stéphane : « voir le prolongement de la question, pour le corriger s'il y a des répétitions ») : les suites
-   du bouton 🔎 Approfondir sont dans <application>/approfondi.json (clé : l'énoncé en minuscules, sans ponctuation).
+   du prolongement (ajouté directement à la correction depuis le 29 déc. 2026) sont dans <application>/approfondi.json (clé : l'énoncé en minuscules, sans ponctuation).
    L'atelier les lit, les montre sous l'explication, avec la correction longue en entier, et réécrit ce fichier. */
 let SUITES = null, minuteurSuites = null;
 const platS = (t) => String(t || '').replace(/<[^>]+>/g, ' ').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
@@ -172,6 +172,10 @@ function cleSuite(q) { if (!SUITES) return null; const c = courtS(q), p = platS(
 function suiteActuelle() { if (!SUITES || !choisie || choisie.type !== 'q') return ''; const v = valeurs(); const k = cleSuite(v.q) || cleSuite(choisie.q.orig.q); return k ? SUITES[k] : ''; }
 function changeSuite(t) {
   const v = valeurs(), p = platS(v.q), c = courtS(v.q);
+  /* v20 (29 déc. 2026) : quand l'énoncé change lettre par lettre, l'ancienne clé restait dans le fichier, une par lettre tapée
+     (« … préhistoi », « … préhistoir »…). On retire donc aussi toute clé qui portait le même prolongement. */
+  const ancien = suiteActuelle();
+  if (ancien) Object.keys(SUITES).forEach((k) => { if (SUITES[k] === ancien) delete SUITES[k]; });
   [c, p, courtS(choisie.q.orig.q), platS(choisie.q.orig.q)].forEach((k) => { delete SUITES[k]; });
   if (t.trim()) SUITES[p] = t.trim();
   $('e-s')?.classList.add('change'); apercuLong();
@@ -463,7 +467,7 @@ function dessineEditeur() {
       ${corrigeeEnDeux(v) ? `<label class="champ">Phrase-réponse <small>(la première phrase de la correction, avec la réponse en gras : elle s'écrit en jaune)</small></label>${outils('e-p')}<textarea id="e-p" class="${'p' in (corr.modifs[choisie.q?.cle] || {}) ? 'change' : ''}" rows="2">${esc(phraseDe(v).p)}</textarea>
       <label class="champ">Explication <small>(elle suit la phrase-réponse, dans le même paragraphe ; c'est exactement ce que l'élève lit au tableau)</small></label>${outils('e-x')}<textarea id="e-x" class="${'x' in (corr.modifs[choisie.q?.cle] || {}) ? 'change' : ''}" rows="4">${esc(phraseDe(v).x)}</textarea>`
       : `<label class="champ">Explication <small>(elle s'écrit au tableau après la réponse)</small></label>${outils('e-e')}<textarea id="e-e" class="${ch('e')}" rows="4">${esc(v.e)}</textarea>`}
-      ${SUITES && choisie.type === 'q' ? `<label class="champ">Prolongement, pour le bouton 🔎 Approfondir <small>(il s'ajoute à la fin de la correction, en orange ; vide = pas de bouton)</small></label>${outils('e-s')}<textarea id="e-s" rows="7">${esc(suiteActuelle())}</textarea>
+      ${SUITES && choisie.type === 'q' ? `<label class="champ">Prolongement <small>(il s'ajoute directement à la fin de la correction ; vide = pas de prolongement)</small></label>${outils('e-s')}<textarea id="e-s" rows="7">${esc(suiteActuelle())}</textarea>
       <label class="champ">La correction longue, en entier <small>(pour repérer les répétitions)</small></label><div id="e-long" style="background:#fffdf6;border:1px solid #e2d6bf;border-radius:8px;padding:8px 10px;line-height:1.5;font-size:.92rem"></div>` : ''}
       ${inv.images ? blocZones(v) : blocCarte(v)}`;
   }

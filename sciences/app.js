@@ -61,7 +61,7 @@
    v42 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v43 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v87';
+const APP_VERSION = 'v88';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -13303,8 +13303,8 @@ const SUITES_APPROFONDIES = {};
 
 const cleEnonce = (q) => String((q && (q.court || q.voix)) || '').replace(/<[^>]+>/g, ' ').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 /* 25 déc. 2026 : dans les exercices, « court » est l'énoncé coupé à 90 caractères : on cherche aussi par l'énoncé complet */
-function suiteDe(q) { if (!q) return ''; const pl = (t) => String(t || '').replace(/<[^>]+>/g, ' ').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim(); return SUITES_APPROFONDIES[cleEnonce(q)] || SUITES_APPROFONDIES[pl(q.enonce)] || SUITES_APPROFONDIES[pl(q.q)] || ''; }
-function approfondiDe(q) { const s = suiteDe(q); return s ? `${q.explication} <span class="hg-suite">${s}</span>` : ''; }
+function suiteDe(q) { if (!q) return ''; const pl = (t) => String(t || '').replace(/<[^>]+>/g, ' ').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim(); const E0 = window.MNEMO_ENONCES0 || {}, cles = [cleEnonce(q), pl(q.voix), pl(String(q.enonce || '').replace(/<span class="mm-cours">[^<]*<\/span>/, '')), pl(q.enonce), pl(q.q)].filter(Boolean); for (const k of cles) { if (SUITES_APPROFONDIES[k]) return SUITES_APPROFONDIES[k]; if (E0[k] && SUITES_APPROFONDIES[E0[k]]) return SUITES_APPROFONDIES[E0[k]]; } return ''; }
+function approfondiDe(q) { const s = suiteDe(q); if (!s) return ''; if (String(q.explication || '').includes(String(s).slice(0, 40))) return q.explication; return `${q.explication} ${s}`; }   /* 29 déc. 2026 : sans orange, et jamais deux fois */
 /* 25 déc. 2026 : les suites approfondies de toutes les questions sont dans approfondi.json (clé : l'énoncé, comme ci-dessus) */
 try { fetch('approfondi.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).then((d) => Object.assign(SUITES_APPROFONDIES, d)).catch(() => {}); } catch (e) {}
 const CULTURE_RE = /(saisonnier|jeu de paume|tennis|Roland-Garros|vendanges|les foins|peint|tableau|fresque|sculpt|statue|écrivain|poème|poète|\broman\b|a écrit|raconte|œuvre|graveur|Sixtine|Joconde|Homère|Iliade|Odyssée|vitrail|vitraux|cathédrale|architecte|musicien|compositeur)/i;
@@ -13459,6 +13459,10 @@ function retrecit(span) {
    en arrière, voir ce qui a été rajouté ; et ce qui est rajouté, dans une autre couleur, l'orange ») : la suite s'écrit en orange,
    et un bouton « ↩ Revenir à la correction courte » permet de comparer les deux niveaux, autant de fois qu'on veut. */
 function boutonApprofondir(q, span) {
+  /* 29 déc. 2026 (Stéphane : « garder toutes les prolongations de réponse, la réponse est meilleure une fois prolongée ; tu les
+     mets sans extension ») : plus de bouton 🔎 ni d'orange ; la suite s'ajoute directement à la correction, et la voix la lit. */
+  if (!q || !span || q.court0) return;
+  { const s0 = suiteDe(q); if (!s0) return; q.court0 = q.explication; q.explication = String(q.explication).replace(/<span class="hg-suite">([\s\S]*?)<\/span>/g, '$1'); if (!q.explication.includes(String(s0).slice(0, 40))) q.explication = `${q.explication} ${s0}`; span.innerHTML = typeof nbspFr === 'function' ? nbspFr(q.explication) : q.explication; retrecit(span); return; }
   if (q && q.approfondie && span && !q.court0) { retrecit(span); return; }
   if (!q || !span) return;
   const s = suiteDe(q); if (!s) return;
