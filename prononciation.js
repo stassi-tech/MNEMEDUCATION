@@ -82,6 +82,22 @@ function fix(text, voice) {
   text = String(text || '').replace(/«[\s\u00a0\u202f]*([^«»]{1,60}?)[\s\u00a0\u202f]*»/g, (m, t) => (t.trim().split(/\s+/).length <= 4 ? t : m));
   let out = regles(text);
   /* 28 déc. 2026 (Stéphane : « certains acquis », « deux ans » lus sans liaison, « deux anes ») : liaison en z obligatoire */
+  /* 29 déc. 2026 (Stéphane, d'après l'atelier phonétique : « choisit-il = choisi-tile », « mesure-t-on = mesure-ton ») :
+     dans une inversion, la voix lit mieux quand la liaison est collée au pronom. On l'écrit ainsi, pour la voix seulement. */
+  /* 29 déc. 2026 (Stéphane) : une majuscule accentuée (« À », « É ») est lue « A accent grave ». Pour la voix seulement,
+     on l'écrit en minuscule : « à », « école » se lisent normalement. Le texte affiché garde ses majuscules. */
+  const majAccents = (t) => String(t).replace(/[ÀÂÄÉÈÊËÎÏÔÖÙÛÜÇŒÆ]/g, (c) => c.toLowerCase());
+  const INV_DIT = { il: 'tile', elle: 'telle', on: 'ton', ils: 'tile', elles: 'telles' };
+  const inversionsDites = (t) => String(t).replace(/([\p{L}]+)-(?:t-)?(il|elle|on|ils|elles)(?![\p{L}'’-])/gu, (m, v, p) => {
+    let b = v;
+    if (/^est$/i.test(v)) return m;   /* « est-il », « est-elle » : déjà bien lus */
+    if (/[aeéiouy]$/i.test(v)) b = v;
+    else if (/ent$/i.test(v) && /^(ils|elles)$/.test(p) && !/^(sont|ont|vont|font)$/i.test(v)) b = `${v.slice(0, -3)}e`;
+    else if (/[td]$/i.test(v)) { b = v.slice(0, -1); if (/^es$/i.test(b)) b = v[0] === 'E' ? 'È' : 'è'; else if (/[^é]e$/i.test(b) || /^e$/i.test(b)) b = `${b.slice(0, -1)}è`; }
+    else return m;
+    return `${b}-${INV_DIT[p]}`;
+  });
+  out = majAccents(inversionsDites(out));
   out = String(out).replace(/(?<![\p{L}])(deux|trois|certains|certaines|plusieurs|quelques)\s+(?=[aeiouyàâéèêîïôûœ])/giu, (m, d) => `${({ deux: 'deu', trois: 'troi', certains: 'certain', certaines: 'certaine', plusieurs: 'plusieur', quelques: 'quelque' })[d.toLowerCase()] || d} z`);
   const NB = '(?<![\\p{L}\\p{N}])', NA = '(?![\\p{L}\\p{N}])';
   const vo = pronOverrides(voice) || {};

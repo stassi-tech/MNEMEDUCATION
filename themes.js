@@ -149,17 +149,29 @@
       THEMES_PAR_PARTIE[partie] = T;
       const L = PARCOURS[partie];
       const caseFilm = (j) => (L[j].savant ? diapoCaseAccueil(L[j], partie, j) : (typeof prolongCaseAccueil === 'function' ? prolongCaseAccueil(L[j], partie, j) : ''));
-      /* 29 déc. 2026 (Stéphane) : les rappels, des diaporamas des niveaux précédents choisis pour ce thème (RAPPELS_THEMES, dans app.js) */
-      const RAP = (typeof RAPPELS_THEMES !== 'undefined' && RAPPELS_THEMES[`${cls}-${partie}`]) || {};
-      const rappels = (t) => (RAP[t.id] || []).map((id) => L.findIndex((e) => e.savant === id)).filter((j) => j >= 0 && !t.films.includes(j));
-      const caseRappel = (j) => { const C0 = CLASSES.find((c) => c.id === L[j].classes[0]); return caseFilm(j).replace('<div class="sav-corps">', `<div class="sav-corps"><span class="th-rappel-et">🔁 Rappel${C0 ? ` · ${C0.nom}` : ''}</span>`); };
+      /* 29 déc. 2026 (Stéphane : « au moins 4 prolongements culturels par pavé… si tu en anticipes un, au moment où il arrive
+         dans un autre, rappel ») : RAPPELS_THEMES (dans app.js) ajoute à un thème des diaporamas d'autres niveaux, plus anciens
+         (rappels) ou plus avancés (anticipés). Un diaporama porte l'étiquette « Rappel » partout où l'élève l'a déjà pu voir
+         à un niveau précédent, même à sa place d'origine s'il a été anticipé plus tôt. */
+      const ORDRE = CLASSES.map((c) => c.id), ic = ORDRE.indexOf(cls);
+      const RAPT = (typeof RAPPELS_THEMES !== 'undefined' && RAPPELS_THEMES) || {};
+      const RAP = RAPT[`${cls}-${partie}`] || {};
+      const idDe = (e) => e && (e.savant || e.quiz);
+      const premier = new Map();
+      L.forEach((e) => { const id = idDe(e); if (id && (e.savant || e.prolongement)) { const n = ORDRE.indexOf(e.classes[0]); if (!premier.has(id) || n < premier.get(id)) premier.set(id, n); } });
+      ORDRE.forEach((c, n) => Object.values(RAPT[`${c}-${partie}`] || {}).forEach((ls) => ls.forEach((id) => { if (premier.has(id) && n < premier.get(id)) premier.set(id, n); })));
+      const rappels = (t) => (RAP[t.id] || []).map((id) => L.findIndex((e) => idDe(e) === id)).filter((j, n, A) => j >= 0 && !t.films.includes(j) && A.indexOf(j) === n);
+      const caseRappel = (j) => {
+        const n = premier.get(idDe(L[j])), html = caseFilm(j);
+        if (n == null || n >= ic) return html;
+        return html.replace('<div class="sav-corps">', `<div class="sav-corps"><span class="th-rappel-et">🔁 Rappel · ${CLASSES[n].nom}</span>`);
+      };
       let html = `<p class="home-etape" style="grid-column:1/-1"><strong>${T.length} thèmes</strong> : ${RICHE ? 'ouvre un thème pour faire son exercice, voir ses diaporamas, lire son bilan et jouer ses trois quiz' : 'ouvre un thème pour faire son exercice et voir ses diaporamas'}. Puis, pour finir, le super quiz mélange toute la partie.</p>`;
       html += T.map((t, i) => {
         const img = t.image ? `<img class="th-img" src="${esc(vignette(t.image))}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;th-img th-img-vide&quot;>📘</span>'" />` : '<span class="th-img th-img-vide">📘</span>';
         return `<details class="th-pave" data-th="${t.id}"><summary>${img}<span class="th-num">Thème ${i + 1}</span><span class="th-titre">${t.titre}</span><span class="th-ouvre">▸</span></summary><div class="th-corps">
-          <p class="home-etape"><strong>Apprendre</strong> : l'exercice, avec des questions de plus en plus difficiles${t.films.length ? ', puis les diaporamas du thème' : ''}.</p>
-          ${bouton('', `data-partie-ex="${partie}" data-k="${t.k}" data-nom="Exercice"`, 'Exercice', t.titre)}${t.films.map(caseFilm).join('')}
-          ${rappels(t).map(caseRappel).join('')}
+          <p class="home-etape"><strong>Apprendre</strong> : l'exercice, avec des questions de plus en plus difficiles${t.films.length || rappels(t).length ? ', puis les diaporamas du thème' : ''}.</p>
+          ${bouton('', `data-partie-ex="${partie}" data-k="${t.k}" data-nom="Exercice"`, 'Exercice', t.titre)}${t.films.map(caseRappel).join('')}${rappels(t).map(caseRappel).join('')}
           ${!RICHE ? '' : `${chapitres(t.id).length ? `<p class="home-etape"><strong>Retenir</strong> : le bilan du thème (cours et culture). Les phrases en rouge sont l'essentiel ; le reste les prolonge.</p>
           <div class="th-fin">${bouton(' bilan bilan-lire', `data-th-bilan="${partie}|${t.id}"`, 'Bilan du thème', `${t.titre} : le cours et la culture`)}</div>` : ''}
           <p class="home-etape"><strong>Vérifier</strong> : trois quiz de plus en plus longs et difficiles, sur le cours et sur la culture que tu as choisie en haut de la page.</p>

@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v135';
+const APP_VERSION = 'v136';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -15378,6 +15378,23 @@ const CULTURE_SUPER = {
    il faut que ça ait un sens par rapport à la leçon ») : pour chaque thème, les diaporamas des niveaux précédents qui le
    rappellent, choisis un par un. ../themes.js les montre dans le pavé du thème, avec l'étiquette « Rappel ». */
 const RAPPELS_THEMES = {
+ "ce-histoire": {
+  "ce-temps": [
+   "li-cm-guerre"
+  ],
+  "ce-traces": [
+   "oe-champollion",
+   "ramses",
+   "oe-bourgeois-calais"
+  ],
+  "ce-rome": [
+   "cesar",
+   "auguste"
+  ],
+  "ce-royaume": [
+   "clovis"
+  ]
+ },
  "cm-histoire": {
   "cm-moyenage": [
    "charlemagne",
@@ -15386,14 +15403,51 @@ const RAPPELS_THEMES = {
   "cm-monarchie": [
    "louis14"
   ],
+  "cm-explorations": [
+   "colomb",
+   "li-65-inconnu",
+   "oe-ambassadeurs"
+  ],
+  "cm-1789": [
+   "robespierre"
+  ],
+  "cm-republique": [
+   "robespierre",
+   "louverture"
+  ],
   "cm-republicaine": [
    "ferry",
-   "me-enseignant"
+   "me-enseignant",
+   "jaures"
+  ],
+  "cm-industrie": [
+   "te-vapeur",
+   "oe-pluie-vapeur",
+   "me-ouvrier-usine"
+  ],
+  "cm-guerre1": [
+   "poilus",
+   "oe-kirchner-soldat",
+   "li-43-guerre14",
+   "degaulle"
+  ],
+  "cm-guerre2": [
+   "moulin",
+   "li-43-nazisme"
+  ],
+  "cm-depuis45": [
+   "veil",
+   "degaulle",
+   "li-43-egalite"
   ]
  },
  "65-histoire": {
+  "65-orient": [
+   "alexandre"
+  ],
   "65-celtes": [
-   "vercingetorix"
+   "vercingetorix",
+   "auguste"
   ],
   "65-chretientes": [
    "clovis",
@@ -15419,44 +15473,113 @@ const RAPPELS_THEMES = {
    "napoleon",
    "oe-sacre"
   ],
+  "43-xix": [
+   "schoelcher",
+   "me-ouvrier-usine"
+  ],
   "43-france19": [
    "ferry",
    "schoelcher"
   ],
   "43-guerres": [
    "degaulle"
+  ],
+  "43-republique": [
+   "degaulle"
+  ]
+ },
+ "ce-geo": {
+  "ce-peuplee": [
+   "oe-la-ville"
+  ],
+  "ce-milieux": [
+   "lo-ski",
+   "oe-vague",
+   "me-pecheur"
+  ],
+  "ce-france": [
+   "lo-vacances",
+   "me-conducteur-train",
+   "oe-sainte-victoire"
+  ],
+  "ce-loger": [
+   "me-ouvrier-batiment",
+   "oe-la-ville",
+   "te-villes-intelligentes"
+  ],
+  "ce-travailler": [
+   "me-agriculteur",
+   "me-couturier",
+   "me-pecheur"
   ]
  },
  "cm-geo": {
-  "cm-deplacer": [
-   "marcopolo"
-  ],
   "cm-nourrir": [
-   "oe-laitiere"
+   "oe-laitiere",
+   "me-pecheur"
+  ],
+  "cm-inegalites": [
+   "me-couturier"
+  ],
+  "cm-deplacer": [
+   "marcopolo",
+   "me-conducteur-train"
   ],
   "cm-internet": [
-   "me-facteur"
+   "me-facteur",
+   "te-villes-intelligentes",
+   "te-travail-demain"
+  ],
+  "cm-territoire": [
+   "lo-vacances",
+   "me-conducteur-train"
+  ],
+  "cm-eau": [
+   "oe-vague",
+   "me-pecheur"
   ]
  },
  "65-geo": {
   "65-reperer": [
    "marcopolo"
   ],
+  "65-peuplement": [
+   "oe-la-ville",
+   "marcopolo"
+  ],
   "65-metropole": [
-   "te-transports-futur"
+   "te-transports-futur",
+   "oe-la-ville",
+   "te-villes-intelligentes"
   ],
   "65-contraintes": [
-   "oe-sainte-victoire"
+   "oe-sainte-victoire",
+   "lo-randonnee"
+  ],
+  "65-risques": [
+   "lo-ski"
+  ],
+  "65-demo": [
+   "me-agriculteur"
   ],
   "65-ressources": [
    "me-agriculteur",
    "oe-quatre-fleuves"
+  ],
+  "65-climat": [
+   "te-transports-futur",
+   "lo-ski",
+   "oe-vague"
   ]
  },
  "43-geo": {
+  "43-urbain": [
+   "te-transports-futur"
+  ],
   "43-mobilites": [
    "te-auto-avion",
-   "te-transports-futur"
+   "te-transports-futur",
+   "marcopolo"
   ],
   "43-mondialisation": [
    "te-ordinateur"
@@ -15465,11 +15588,25 @@ const RAPPELS_THEMES = {
    "me-agriculteur",
    "me-conducteur-train",
    "lo-ski"
+  ],
+  "43-ue": [
+   "te-auto-avion",
+   "lo-football"
+  ]
+ },
+ "ce-emc": {
+  "ce-emc-regles": [
+   "me-gendarme",
+   "li-cm-place"
+  ],
+  "ce-emc-republique": [
+   "oe-statue-liberte"
   ]
  },
  "cm-emc": {
   "cm-emc-societe": [
-   "me-aide-soignant"
+   "me-aide-soignant",
+   "li-65-autrui"
   ],
   "cm-emc-republique": [
    "rouget-de-lisle",
@@ -15479,11 +15616,13 @@ const RAPPELS_THEMES = {
  "65-emc": {
   "65-emc-democratie": [
    "cassin",
-   "oe-statue-liberte"
+   "oe-statue-liberte",
+   "me-avocat"
   ],
   "65-emc-egalite": [
    "me-aide-domicile",
-   "me-aide-soignant"
+   "me-aide-soignant",
+   "li-ce-ensemble"
   ]
  },
  "43-emc": {

@@ -431,7 +431,7 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
     try { window.showResults = g; (0, eval)('showResults = window.showResults'); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', brancheSuivant); else brancheSuivant();
-  window.MNEMO_AFFICHAGE = { version: 'v15', sorteDe };
+  window.MNEMO_AFFICHAGE = { version: 'v17', sorteDe };
 })();
 
 /* ============================================================
@@ -1317,10 +1317,25 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
    On retire maintenant l'étiquette du début de tout ce que la voix va dire. */
 (function () {
   const ETIQ = /^\s*(?:Question de cours|Question de culture|Question sur le bilan|Question sur le diaporama)\s*[:.·—-]?\s*/i;
+  /* 29 déc. 2026 (Stéphane, d'après l'atelier phonétique : « choisit-il = choisi-tile », « mesure-t-on = mesure-ton ») :
+     dans une inversion, la voix lit mieux quand la liaison est collée au pronom. On l'écrit ainsi, pour la voix seulement. */
+  /* 29 déc. 2026 (Stéphane) : une majuscule accentuée (« À », « É ») est lue « A accent grave ». Pour la voix seulement,
+     on l'écrit en minuscule : « à », « école » se lisent normalement. Le texte affiché garde ses majuscules. */
+  const majAccents = (t) => String(t).replace(/[ÀÂÄÉÈÊËÎÏÔÖÙÛÜÇŒÆ]/g, (c) => c.toLowerCase());
+  const INV_DIT = { il: 'tile', elle: 'telle', on: 'ton', ils: 'tile', elles: 'telles' };
+  const inversionsDites = (t) => String(t).replace(/([\p{L}]+)-(?:t-)?(il|elle|on|ils|elles)(?![\p{L}'’-])/gu, (m, v, p) => {
+    let b = v;
+    if (/^est$/i.test(v)) return m;   /* « est-il », « est-elle » : déjà bien lus */
+    if (/[aeéiouy]$/i.test(v)) b = v;
+    else if (/ent$/i.test(v) && /^(ils|elles)$/.test(p) && !/^(sont|ont|vont|font)$/i.test(v)) b = `${v.slice(0, -3)}e`;
+    else if (/[td]$/i.test(v)) { b = v.slice(0, -1); if (/^es$/i.test(b)) b = v[0] === 'E' ? 'È' : 'è'; else if (/[^é]e$/i.test(b) || /^e$/i.test(b)) b = `${b.slice(0, -1)}è`; }
+    else return m;
+    return `${b}-${INV_DIT[p]}`;
+  });
   const branche = () => {
     if (typeof window.speak !== 'function' || window.speak.__sansEtiquette) return;
     const s0 = window.speak;
-    window.speak = function (t, ...a) { return s0.call(this, typeof t === 'string' ? t.replace(ETIQ, '') : t, ...a); };
+    window.speak = function (t, ...a) { return s0.call(this, typeof t === 'string' ? majAccents(inversionsDites(t.replace(ETIQ, ''))) : t, ...a); };
     window.speak.__sansEtiquette = true;
   };
   branche();
