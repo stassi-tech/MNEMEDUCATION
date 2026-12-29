@@ -61,7 +61,7 @@
    v42 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v43 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v88';
+const APP_VERSION = 'v89';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -13992,4 +13992,169 @@ const CULTURE_SUPER = {
       {"q": "Dans le film « Matrix », qu'est-ce que la Matrice ?", "r": "Un monde virtuel créé par des machines", "f": ["Une ville sous la mer", "Un jeu de société"], "e": "La Matrice est <strong>un monde virtuel créé par des machines</strong>, pour tromper les humains. Le héros, Neo, découvre la vérité."},
     ],
   },
+};
+
+
+/* 29 déc. 2026 (Stéphane : « remettre certains diaporamas d'un niveau sur un autre niveau, comme une espèce de rappel…
+   il faut que ça ait un sens par rapport à la leçon ») : pour chaque thème, les diaporamas des niveaux précédents qui le
+   rappellent, choisis un par un. ../themes.js les montre dans le pavé du thème, avec l'étiquette « Rappel ». */
+const RAPPELS_THEMES = {
+ "cm-matiere": {
+  "cm-materiaux": [
+   "palissy"
+  ],
+  "cm-melanges": [
+   "me-chocolatier"
+  ],
+  "cm-energie": [
+   "moulin",
+   "watt",
+   "me-technicien-eolien"
+  ],
+  "cm-mouv": [
+   "montgolfier"
+  ],
+  "cm-conv": [
+   "oe-gare-saint-lazare"
+  ]
+ },
+ "65-matiere": {
+  "65-masse": [
+   "montgolfier"
+  ],
+  "65-transfo": [
+   "palissy"
+  ],
+  "65-circuits": [
+   "volta",
+   "te-electricite"
+  ],
+  "65-courant": [
+   "me-electricien"
+  ],
+  "65-particules": [
+   "celsius",
+   "me-chocolatier"
+  ]
+ },
+ "43-matiere": {
+  "43-combustion": [
+   "lavoisier",
+   "oe-forge-lenain"
+  ],
+  "43-ohm": [
+   "volta",
+   "me-electricien"
+  ],
+  "43-son": [
+   "te-telephone-radio",
+   "alhaytham",
+   "lo-photographie"
+  ],
+  "43-atome": [
+   "me-pharmacien"
+  ],
+  "43-forces": [
+   "montgolfier"
+  ],
+  "43-energie": [
+   "watt",
+   "moulin",
+   "te-electricite"
+  ]
+ },
+ "cm-vivant": {
+  "cm-classe": [
+   "linne"
+  ],
+  "cm-digestion": [
+   "me-dentiste"
+  ],
+  "cm-decompo": [
+   "lo-jardinage",
+   "me-jardinier"
+  ]
+ },
+ "65-vivant": {
+  "65-cellule": [
+   "leeuwenhoek"
+  ],
+  "65-parente": [
+   "linne",
+   "oe-clara"
+  ],
+  "65-microbes": [
+   "pasteur"
+  ],
+  "65-effort": [
+   "harvey",
+   "lo-natation",
+   "me-medecin"
+  ],
+  "65-plantes": [
+   "oe-tournesols",
+   "lo-jardinage"
+  ]
+ },
+ "43-vivant": {
+  "43-evolution": [
+   "darwin"
+  ],
+  "43-immuno": [
+   "pasteur",
+   "me-medecin"
+  ],
+  "43-genetique": [
+   "hooke"
+  ],
+  "43-nerfs": [
+   "oe-lecon-anatomie"
+  ]
+ },
+ "cm-technique": {
+  "cm-analyse": [
+   "te-robots-maison"
+  ],
+  "cm-climat": [
+   "te-voiture-electrique"
+  ]
+ },
+ "65-technique": {
+  "65-cond": [
+   "me-developpeur",
+   "te-jacquard"
+  ],
+  "65-systsol": [
+   "copernic",
+   "galilee",
+   "oe-nuit-etoilee"
+  ],
+  "65-chaines": [
+   "chappe",
+   "franklin"
+  ],
+  "65-ordi": [
+   "te-robots-explorateurs",
+   "te-robots-maison"
+  ]
+ },
+ "43-technique": {
+  "43-connecte": [
+   "te-robots-maison"
+  ],
+  "43-carte": [
+   "te-robots-usines"
+  ],
+  "43-projet": [
+   "te-energies-propres",
+   "te-impression-3d"
+  ],
+  "43-cyber": [
+   "chappe"
+  ],
+  "43-fonc": [
+   "babbage",
+   "lo-jeux-video"
+  ]
+ }
 };

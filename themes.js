@@ -26,7 +26,8 @@
   const SORTES = { personnage: 'personnages', oeuvre: 'œuvres d\'art', metier: 'métiers', technologie: 'technologie', loisir: 'loisirs', lecture: 'lire et voir' };
   const NB_SUPER = 20;
   const st = document.createElement('style');
-  st.textContent = `.mm-ctx{text-transform:none;letter-spacing:.02em;color:#ffd27a;font-weight:600}
+  st.textContent = `.th-rappel-et{display:inline-block;align-self:flex-start;font:700 .72rem system-ui,sans-serif;color:#fff;background:#7a5c35;border-radius:9px;padding:1px 8px;margin-bottom:3px}
+  .mm-ctx{text-transform:none;letter-spacing:.02em;color:#ffd27a;font-weight:600}
   .th-bascule{grid-column:1/-1;display:flex;gap:6px;justify-content:center;align-items:center;font:600 .78rem system-ui,sans-serif;color:#6b5a3e;margin:-4px 0 2px}
   .th-bascule button{font:inherit;border:1px solid #b9a27a;background:#fffdf9;color:#6b5a3e;border-radius:14px;padding:3px 12px;cursor:pointer}
   .th-bascule button.on{background:#6b4a2b;color:#fff;border-color:#6b4a2b}
@@ -148,12 +149,17 @@
       THEMES_PAR_PARTIE[partie] = T;
       const L = PARCOURS[partie];
       const caseFilm = (j) => (L[j].savant ? diapoCaseAccueil(L[j], partie, j) : (typeof prolongCaseAccueil === 'function' ? prolongCaseAccueil(L[j], partie, j) : ''));
+      /* 29 déc. 2026 (Stéphane) : les rappels, des diaporamas des niveaux précédents choisis pour ce thème (RAPPELS_THEMES, dans app.js) */
+      const RAP = (typeof RAPPELS_THEMES !== 'undefined' && RAPPELS_THEMES[`${cls}-${partie}`]) || {};
+      const rappels = (t) => (RAP[t.id] || []).map((id) => L.findIndex((e) => e.savant === id)).filter((j) => j >= 0 && !t.films.includes(j));
+      const caseRappel = (j) => { const C0 = CLASSES.find((c) => c.id === L[j].classes[0]); return caseFilm(j).replace('<div class="sav-corps">', `<div class="sav-corps"><span class="th-rappel-et">🔁 Rappel${C0 ? ` · ${C0.nom}` : ''}</span>`); };
       let html = `<p class="home-etape" style="grid-column:1/-1"><strong>${T.length} thèmes</strong> : ${RICHE ? 'ouvre un thème pour faire son exercice, voir ses diaporamas, lire son bilan et jouer ses trois quiz' : 'ouvre un thème pour faire son exercice et voir ses diaporamas'}. Puis, pour finir, le super quiz mélange toute la partie.</p>`;
       html += T.map((t, i) => {
         const img = t.image ? `<img class="th-img" src="${esc(vignette(t.image))}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;th-img th-img-vide&quot;>📘</span>'" />` : '<span class="th-img th-img-vide">📘</span>';
         return `<details class="th-pave" data-th="${t.id}"><summary>${img}<span class="th-num">Thème ${i + 1}</span><span class="th-titre">${t.titre}</span><span class="th-ouvre">▸</span></summary><div class="th-corps">
           <p class="home-etape"><strong>Apprendre</strong> : l'exercice, avec des questions de plus en plus difficiles${t.films.length ? ', puis les diaporamas du thème' : ''}.</p>
           ${bouton('', `data-partie-ex="${partie}" data-k="${t.k}" data-nom="Exercice"`, 'Exercice', t.titre)}${t.films.map(caseFilm).join('')}
+          ${rappels(t).length ? `<p class="home-etape"><strong>Se rappeler</strong> : ${rappels(t).length > 1 ? 'des diaporamas' : 'un diaporama'} des années précédentes, qui ${rappels(t).length > 1 ? 'reviennent' : 'revient'} sur ce thème.</p>${rappels(t).map(caseRappel).join('')}` : ''}
           ${!RICHE ? '' : `${chapitres(t.id).length ? `<p class="home-etape"><strong>Retenir</strong> : le bilan du thème (cours et culture). Les phrases en rouge sont l'essentiel ; le reste les prolonge.</p>
           <div class="th-fin">${bouton(' bilan bilan-lire', `data-th-bilan="${partie}|${t.id}"`, 'Bilan du thème', `${t.titre} : le cours et la culture`)}</div>` : ''}
           <p class="home-etape"><strong>Vérifier</strong> : trois quiz de plus en plus longs et difficiles, sur le cours et sur la culture que tu as choisie en haut de la page.</p>

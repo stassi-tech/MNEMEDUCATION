@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v134';
+const APP_VERSION = 'v135';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -15371,4 +15371,129 @@ const CULTURE_SUPER = {
       {"q": "Pourquoi les clubs de sport sont-ils souvent des associations ?", "r": "Grâce à la liberté d'association", "f": ["Parce que le sport est interdit", "Parce que l'État paie tout"], "e": "C'est <strong>grâce à la liberté d'association</strong>, garantie par la loi de 1901. Plus d'un million d'associations font vivre la France."},
     ],
   },
+};
+
+
+/* 29 déc. 2026 (Stéphane : « remettre certains diaporamas d'un niveau sur un autre niveau, comme une espèce de rappel…
+   il faut que ça ait un sens par rapport à la leçon ») : pour chaque thème, les diaporamas des niveaux précédents qui le
+   rappellent, choisis un par un. ../themes.js les montre dans le pavé du thème, avec l'étiquette « Rappel ». */
+const RAPPELS_THEMES = {
+ "cm-histoire": {
+  "cm-moyenage": [
+   "charlemagne",
+   "jeannedarc"
+  ],
+  "cm-monarchie": [
+   "louis14"
+  ],
+  "cm-republicaine": [
+   "ferry",
+   "me-enseignant"
+  ]
+ },
+ "65-histoire": {
+  "65-celtes": [
+   "vercingetorix"
+  ],
+  "65-chretientes": [
+   "clovis",
+   "charlemagne",
+   "saintlouis"
+  ],
+  "65-feodal": [
+   "alienor",
+   "jeannedarc",
+   "oe-bourgeois-calais"
+  ],
+  "65-europe16": [
+   "francois1",
+   "henri4",
+   "louis14",
+   "oe-moissonneurs"
+  ]
+ },
+ "43-histoire": {
+  "43-xviii": [
+   "gouges",
+   "oe-jeu-de-paume",
+   "napoleon",
+   "oe-sacre"
+  ],
+  "43-france19": [
+   "ferry",
+   "schoelcher"
+  ],
+  "43-guerres": [
+   "degaulle"
+  ]
+ },
+ "cm-geo": {
+  "cm-deplacer": [
+   "marcopolo"
+  ],
+  "cm-nourrir": [
+   "oe-laitiere"
+  ],
+  "cm-internet": [
+   "me-facteur"
+  ]
+ },
+ "65-geo": {
+  "65-reperer": [
+   "marcopolo"
+  ],
+  "65-metropole": [
+   "te-transports-futur"
+  ],
+  "65-contraintes": [
+   "oe-sainte-victoire"
+  ],
+  "65-ressources": [
+   "me-agriculteur",
+   "oe-quatre-fleuves"
+  ]
+ },
+ "43-geo": {
+  "43-mobilites": [
+   "te-auto-avion",
+   "te-transports-futur"
+  ],
+  "43-mondialisation": [
+   "te-ordinateur"
+  ],
+  "43-france": [
+   "me-agriculteur",
+   "me-conducteur-train",
+   "lo-ski"
+  ]
+ },
+ "cm-emc": {
+  "cm-emc-societe": [
+   "me-aide-soignant"
+  ],
+  "cm-emc-republique": [
+   "rouget-de-lisle",
+   "oe-montorgueil"
+  ]
+ },
+ "65-emc": {
+  "65-emc-democratie": [
+   "cassin",
+   "oe-statue-liberte"
+  ],
+  "65-emc-egalite": [
+   "me-aide-domicile",
+   "me-aide-soignant"
+  ]
+ },
+ "43-emc": {
+  "43-emc-droit": [
+   "cassin",
+   "me-gendarme"
+  ],
+  "43-emc-democratie": [
+   "rouget-de-lisle",
+   "oe-statue-liberte"
+  ]
+ }
 };

@@ -52,7 +52,7 @@ function versLeTableau() {
    v122 : la voix traduit en phrases les « + » et les « = » des formules (voir formulesEnMots).
    v121 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation,
    fiche du joueur, scores) ; le choix droitier / gaucher est aussi dans Mes paramètres techniques.*/
-const APP_VERSION = 'v162';
+const APP_VERSION = 'v163';
 
 const $ = (id) => document.getElementById(id);
 
@@ -9526,6 +9526,9 @@ try { dessinePortail(); } catch (e) {}
       const so = sorteDe(sv); if (cache.includes(so)) return;
       (parSorte[so] = parSorte[so] || []).push(...sv.questions.map((x) => ({ ...x, r: net(x.r), f: (x.f || []).map(net), v: net(x.v || x.q), q: `<span class="dq-cult">Question de culture</span>${x.q}` })));
     });
+    /* la batterie de culture écrite pour le super quiz (fin du fichier), pour les sortes cochées */
+    const CS = (typeof CULTURE_SUPER !== 'undefined' && CULTURE_SUPER[`${cls}-${partie}`]) || {};
+    Object.keys(CS).forEach((so) => { if (cache.includes(so)) return; (parSorte[so] = parSorte[so] || []).push(...CS[so].map((x) => ({ ...x, r: net(x.r), f: (x.f || []).map(net), v: net(x.v || x.q), q: `<span class="dq-cult">Question de culture</span>${x.q}` }))); });
     const files = Object.values(parSorte).map((f) => mel(f)), U = [];
     for (let i = 0; U.length < Math.round(NB / 3) && files.some((f) => f.length); i = (i + 1) % files.length) { const f = files[i]; if (f.length) U.push(f.pop()); }
     const vus = new Set(), C = mel(cours).filter((x) => { const k = net(x.q); if (vus.has(k)) return false; vus.add(k); return true; }).slice(0, NB - U.length);
@@ -9588,3 +9591,367 @@ try { dessinePortail(); } catch (e) {}
   window.MNEMOGRAM_THEMES = { questionsSuper, themesDe };
 })();
 try { dessinePortail(); } catch (e) {}
+
+
+/* ============================================================
+   LA BATTERIE DE CULTURE DU SUPER QUIZ (29 déc. 2026, Stéphane : « équilibrer les différentes parties… au moins 3
+   prolongations culturelles par partie »). Pour chaque partie, des questions de culture rangées par sorte (personnage,
+   oeuvre, metier, technologie, loisir, lecture), là où les diaporamas n'en donnaient pas trois. Le super quiz
+   ne prend que les sortes cochées dans « Ton parcours ». Elles se corrigent dans l'atelier des questions, comme les autres.
+   ============================================================ */
+const CULTURE_SUPER = {
+  "ce-mots": {
+    "personnage": [
+      {"q": "Quel écrivain a écrit <em>La Grammaire est une chanson douce</em>, où les mots vivent sur une île ?", "r": "Erik Orsenna", "f": ["Victor Hugo", "Jules Verne"], "e": "C'est <strong>Erik Orsenna</strong>. Dans son livre, les noms, les adjectifs et les verbes ont chacun leur maison."},
+      {"q": "Quel poète a écrit beaucoup de poèmes pour les enfants, comme « Le Cancre » et « Pour faire le portrait d'un oiseau » ?", "r": "Jacques Prévert", "f": ["Molière", "Charles Perrault"], "e": "C'est <strong>Jacques Prévert</strong>. Ses poèmes jouent souvent avec les mots de tous les jours."},
+      {"q": "Quel auteur a écrit les fables du <em>Corbeau et le Renard</em>, où les animaux parlent ?", "r": "Jean de La Fontaine", "f": ["Charles Perrault", "Hans Christian Andersen"], "e": "C'est <strong>Jean de La Fontaine</strong>. Dans ses fables, chaque animal est nommé avec une majuscule, comme un nom propre."},
+    ],
+    "oeuvre": [
+      {"q": "Quel peintre a fait le portrait d'une jeune fille qui lit, dans <em>La Liseuse</em> ?", "r": "Jean-Honoré Fragonard", "f": ["Claude Monet", "Pablo Picasso"], "e": "C'est <strong>Jean-Honoré Fragonard</strong>. La jeune fille tient un petit livre et lit en silence."},
+      {"q": "Quel tableau de Jean Siméon Chardin montre une grande sœur qui apprend à lire à un petit enfant ?", "r": "<em>La Jeune Maîtresse d'école</em>", "f": ["<em>La Joconde</em>", "<em>Les Tournesols</em>"], "e": "C'est <strong><em>La Jeune Maîtresse d'école</em></strong>. Elle montre les lettres avec une aiguille."},
+      {"q": "Quelle sculpture d'Auguste Rodin montre un homme assis qui réfléchit, le menton dans la main ?", "r": "<em>Le Penseur</em>", "f": ["<em>La Vénus de Milo</em>", "<em>Le Baiser</em>"], "e": "C'est <strong><em>Le Penseur</em></strong>. Avant d'écrire une phrase, il faut aussi réfléchir !"},
+    ],
+    "metier": [
+      {"q": "Quel métier consiste à apprendre aux élèves à lire, à écrire et à reconnaître les noms et les verbes ?", "r": "Professeur des écoles", "f": ["Mécanicien", "Jardinier"], "e": "C'est le métier de <strong>professeur des écoles</strong>."},
+      {"q": "Quel métier consiste à écrire des histoires pour les enfants ?", "r": "Auteur", "f": ["Facteur", "Plombier"], "e": "C'est le métier d'<strong>auteur</strong>. Il choisit ses mots avec soin."},
+      {"q": "Quel métier aide les enfants qui ont du mal à parler ou à lire ?", "r": "Orthophoniste", "f": ["Dentiste", "Pharmacien"], "e": "C'est le métier d'<strong>orthophoniste</strong>. Il fait faire des jeux avec les sons et les mots."},
+    ],
+    "technologie": [
+      {"q": "Quel outil de l'ordinateur souligne les mots mal écrits ou mal accordés ?", "r": "Le correcteur", "f": ["La souris", "Le haut-parleur"], "e": "C'est <strong>le correcteur</strong>. Il aide, mais il ne remplace pas la relecture."},
+      {"q": "Quelle voix, fabriquée par un ordinateur, peut lire un texte à haute voix ?", "r": "La synthèse vocale", "f": ["Le micro", "La radio"], "e": "C'est <strong>la synthèse vocale</strong>. C'est elle qui te lit les questions."},
+      {"q": "Quelle invention de Gutenberg a permis d'imprimer des livres ?", "r": "L'imprimerie", "f": ["Le téléphone", "La télévision"], "e": "C'est <strong>l'imprimerie</strong>, vers 1450."},
+    ],
+    "loisir": [
+      {"q": "Dans quel jeu faut-il trouver, pour une lettre tirée au hasard, un prénom, un animal, un fruit… ?", "r": "Le petit bac", "f": ["Le pendu", "La marelle"], "e": "C'est <strong>le petit bac</strong>. Chaque catégorie est un nom commun, sauf le prénom, un nom propre !"},
+      {"q": "Dans quel jeu de cartes réunit-on le père, la mère, le fils et la fille d'une même famille ?", "r": "Le jeu des sept familles", "f": ["La bataille", "Le Uno"], "e": "C'est <strong>le jeu des sept familles</strong>. On demande : « Dans la famille Boulanger, je voudrais le fils »."},
+      {"q": "Dans quel jeu chacun écrit-il un morceau de phrase sans voir celui des autres ?", "r": "Le cadavre exquis", "f": ["Le loto", "Les dominos"], "e": "C'est <strong>le cadavre exquis</strong>. Un nom, un adjectif, un verbe… et une phrase très drôle à la fin !"},
+    ],
+    "lecture": [
+      {"q": "Dans les livres de Pef, quel prince mélange les mots qui se ressemblent et dit « la belle lisse poire » pour « la belle histoire » ?", "r": "Le prince de Motordu", "f": ["Le Petit Prince", "Le Prince charmant"], "e": "C'est <strong>le prince de Motordu</strong>. Changer une seule lettre change tout le sens du mot."},
+      {"q": "Quel petit garçon des livres de Goscinny et Sempé a un copain gourmand nommé Alceste ?", "r": "Le Petit Nicolas", "f": ["Tintin", "Titeuf"], "e": "C'est <strong>le Petit Nicolas</strong>. Il raconte ses histoires à l'école."},
+      {"q": "Quel petit garçon vient d'une autre planète et demande « S'il vous plaît… dessine-moi un mouton » ?", "r": "Le Petit Prince", "f": ["Peter Pan", "Pinocchio"], "e": "C'est <strong>le Petit Prince</strong>, d'Antoine de Saint-Exupéry."},
+    ],
+  },
+  "ce-temps": {
+    "oeuvre": [
+      {"q": "Quel monument de Paris porte sur sa façade une grande horloge, celle de l'ancienne gare d'Orsay ?", "r": "Le musée d'Orsay", "f": ["La tour Eiffel", "Le Louvre"], "e": "C'est <strong>le musée d'Orsay</strong>. Ses grandes horloges rappellent qu'il a d'abord été une gare."},
+      {"q": "Quel tableau de Salvador Dalí montre des montres molles, comme si le temps fondait ?", "r": "<em>La Persistance de la mémoire</em>", "f": ["<em>Les Tournesols</em>", "<em>Le Cri</em>"], "e": "C'est <strong><em>La Persistance de la mémoire</em></strong>. Passé, présent, futur : le temps est un drôle de sujet !"},
+      {"q": "Quelle horloge très ancienne, dans la cathédrale de Strasbourg, fait défiler des personnages ?", "r": "L'horloge astronomique", "f": ["Le cadran solaire", "La pendule à coucou"], "e": "C'est <strong>l'horloge astronomique</strong> de Strasbourg. À midi trente, ses automates se mettent en marche."},
+    ],
+    "metier": [
+      {"q": "Quel métier consiste à réparer les montres et les horloges ?", "r": "Horloger", "f": ["Boulanger", "Facteur"], "e": "C'est le métier d'<strong>horloger</strong>."},
+      {"q": "Quel métier consiste à annoncer le temps qu'il fera demain ?", "r": "Météorologue", "f": ["Maçon", "Coiffeur"], "e": "C'est le métier de <strong>météorologue</strong>. Il parle souvent au futur : « Il pleuvra demain »."},
+      {"q": "Quel métier consiste à raconter ce qui s'est passé dans le monde, à la radio ou dans le journal ?", "r": "Journaliste", "f": ["Cuisinier", "Jardinier"], "e": "C'est le métier de <strong>journaliste</strong>. Il raconte souvent au passé composé."},
+    ],
+    "technologie": [
+      {"q": "Quel objet mesure le temps avec du sable qui coule ?", "r": "Le sablier", "f": ["Le thermomètre", "La balance"], "e": "C'est <strong>le sablier</strong>."},
+      {"q": "Quel appareil enregistre une émission pour la regarder plus tard ?", "r": "Le magnétoscope", "f": ["Le grille-pain", "L'aspirateur"], "e": "C'est <strong>le magnétoscope</strong>, remplacé aujourd'hui par l'enregistrement numérique."},
+      {"q": "Quel objet très ancien donne l'heure grâce à l'ombre d'un bâton ?", "r": "Le cadran solaire", "f": ["Le réveil", "Le chronomètre"], "e": "C'est <strong>le cadran solaire</strong>."},
+    ],
+    "loisir": [
+      {"q": "Par quelle formule commencent la plupart des contes ?", "r": "« Il était une fois »", "f": ["« Bonjour à tous »", "« Fin de l'histoire »"], "e": "Ils commencent par <strong>« Il était une fois »</strong>, à l'imparfait."},
+      {"q": "Quel jeu de dés invite à inventer une histoire avec les images tirées au hasard ?", "r": "Les Story Cubes", "f": ["Le Monopoly", "Les échecs"], "e": "Ce sont <strong>les Story Cubes</strong>. On raconte souvent au passé, comme un conte."},
+      {"q": "Quelle fête marque le passage d'une année à l'autre, le 31 décembre à minuit ?", "r": "La Saint-Sylvestre", "f": ["Noël", "Pâques"], "e": "C'est <strong>la Saint-Sylvestre</strong>. À minuit, la nouvelle année commence."},
+    ],
+    "lecture": [
+      {"q": "Dans le conte de Perrault, à quelle heure le carrosse de Cendrillon redevient-il une citrouille ?", "r": "À minuit", "f": ["À midi", "À six heures"], "e": "C'est <strong>à minuit</strong>. Cendrillon doit partir avant le dernier coup de l'horloge."},
+      {"q": "Dans <em>Alice au pays des merveilles</em>, quel animal court en regardant sa montre et en disant qu'il est en retard ?", "r": "Le lapin blanc", "f": ["Le chat", "La chenille"], "e": "C'est <strong>le lapin blanc</strong>. Alice le suit dans son terrier."},
+      {"q": "Dans <em>La Belle au bois dormant</em>, combien de temps la princesse dort-elle ?", "r": "Cent ans", "f": ["Une nuit", "Une semaine"], "e": "Elle dort <strong>cent ans</strong>, jusqu'à l'arrivée du prince."},
+    ],
+  },
+  "ce-phrase": {
+    "personnage": [
+      {"q": "Quel écrivain a raconté les aventures d'Astérix avec le dessinateur Albert Uderzo ?", "r": "René Goscinny", "f": ["Hergé", "Jules Verne"], "e": "C'est <strong>René Goscinny</strong>. Dans les bulles, les personnages parlent : c'est le dialogue."},
+      {"q": "Quel dessinateur belge a créé Tintin et le capitaine Haddock ?", "r": "Hergé", "f": ["Uderzo", "Franquin"], "e": "C'est <strong>Hergé</strong>. Le capitaine Haddock pousse beaucoup de phrases exclamatives : « Mille sabords ! »"},
+      {"q": "Quel auteur a écrit les contes <em>Le Petit Poucet</em> et <em>Le Chat botté</em> ?", "r": "Charles Perrault", "f": ["Jean de La Fontaine", "Victor Hugo"], "e": "C'est <strong>Charles Perrault</strong>, au XVIIe siècle."},
+    ],
+    "oeuvre": [
+      {"q": "Quel peintre a fait <em>La Liberté guidant le peuple</em>, où une femme lève un drapeau ?", "r": "Eugène Delacroix", "f": ["Claude Monet", "Vincent van Gogh"], "e": "C'est <strong>Eugène Delacroix</strong>. Son tableau semble crier une phrase exclamative !"},
+      {"q": "Quel tableau d'Edvard Munch montre un personnage qui crie ?", "r": "<em>Le Cri</em>", "f": ["<em>La Joconde</em>", "<em>Le Penseur</em>"], "e": "C'est <strong><em>Le Cri</em></strong>. On imagine un point d'exclamation au-dessus de lui."},
+      {"q": "Quel tableau de Léonard de Vinci montre une dame au sourire mystérieux, qui semble poser une question ?", "r": "La <em>Joconde</em>", "f": ["<em>Le Cri</em>", "<em>Les Nymphéas</em>"], "e": "C'est <strong>la <em>Joconde</em></strong>, au musée du Louvre."},
+    ],
+    "metier": [
+      {"q": "Quel métier consiste à jouer un personnage et à dire son texte au théâtre ?", "r": "Comédien", "f": ["Pompier", "Boucher"], "e": "C'est le métier de <strong>comédien</strong>. Il fait entendre les points d'interrogation et d'exclamation."},
+      {"q": "Quel métier consiste à dessiner des bandes dessinées, avec des bulles ?", "r": "Dessinateur de bandes dessinées", "f": ["Peintre en bâtiment", "Architecte"], "e": "C'est le métier de <strong>dessinateur de bandes dessinées</strong>."},
+      {"q": "Quel métier consiste à poser des questions à des personnes célèbres pour un journal ?", "r": "Journaliste", "f": ["Facteur", "Maçon"], "e": "C'est le métier de <strong>journaliste</strong>. Une interview est faite de phrases interrogatives."},
+    ],
+    "technologie": [
+      {"q": "Sur un clavier, quelle touche permet d'écrire une majuscule en début de phrase ?", "r": "La touche Majuscule", "f": ["La touche Espace", "La touche Entrée"], "e": "C'est <strong>la touche Majuscule</strong>. Une phrase commence toujours par une majuscule."},
+      {"q": "Quel appareil permet de parler à quelqu'un qui est très loin ?", "r": "Le téléphone", "f": ["Le réfrigérateur", "Le lave-linge"], "e": "C'est <strong>le téléphone</strong>, inventé au XIXe siècle."},
+      {"q": "Comment s'appellent les petits dessins qu'on ajoute à un message, comme un visage qui sourit ?", "r": "Les émojis", "f": ["Les pixels", "Les virgules"], "e": "Ce sont <strong>les émojis</strong>. Ils montrent une émotion, comme un point d'exclamation."},
+    ],
+    "loisir": [
+      {"q": "Dans quel jeu est-il interdit de répondre par « oui » ou par « non » ?", "r": "Ni oui ni non", "f": ["Le pendu", "La bataille"], "e": "C'est <strong>ni oui ni non</strong>. Il faut faire attention aux questions pièges !"},
+      {"q": "Comment s'appelle une petite question amusante dont il faut trouver la réponse, comme « Qu'est-ce qui a des dents mais ne mord pas ? »", "r": "Une devinette", "f": ["Une comptine", "Une berceuse"], "e": "C'est <strong>une devinette</strong>. Elle se termine par un point d'interrogation."},
+      {"q": "Quel spectacle de marionnettes est né à Lyon, avec un personnage qui crie « Gare au gendarme ! » ?", "r": "Guignol", "f": ["Pinocchio", "Polichinelle"], "e": "C'est <strong>Guignol</strong>. Les enfants lui répondent en criant."},
+    ],
+    "lecture": [
+      {"q": "Dans <em>Le Petit Chaperon rouge</em>, que répond le loup quand la petite fille lui demande pourquoi il a de si grandes dents ?", "r": "« C'est pour mieux te manger ! »", "f": ["« C'est pour mieux te voir ! »", "« C'est pour mieux chanter ! »"], "e": "Il répond <strong>« C'est pour mieux te manger ! »</strong>. Le dialogue se joue à deux voix."},
+      {"q": "Dans les albums de Claude Ponti, quel petit poussin vit de grandes aventures ?", "r": "Blaise", "f": ["Titi", "Piou-Piou"], "e": "C'est <strong>Blaise</strong>, le poussin masqué de Claude Ponti."},
+      {"q": "Dans l'album de Tomi Ungerer <em>Le Géant de Zéralda</em>, qu'est-ce qui fait changer l'ogre ?", "r": "La bonne cuisine de Zéralda", "f": ["Un sortilège", "Une forte fièvre"], "e": "C'est <strong>la bonne cuisine de Zéralda</strong> : après l'avoir goûtée, l'ogre ne veut plus manger d'enfants."},
+    ],
+  },
+  "cm-mots": {
+    "oeuvre": [
+      {"q": "Quel peintre hollandais a peint <em>Femme lisant une lettre</em>, près d'une fenêtre ?", "r": "Johannes Vermeer", "f": ["Rembrandt", "Van Gogh"], "e": "C'est <strong>Johannes Vermeer</strong>. On ne voit pas la lettre : chacun imagine les mots."},
+      {"q": "Quelle broderie du Moyen Âge raconte la conquête de l'Angleterre avec des images et des phrases en latin ?", "r": "La tapisserie de Bayeux", "f": ["La Dame à la licorne", "La Joconde"], "e": "C'est <strong>la tapisserie de Bayeux</strong>, longue d'environ soixante-dix mètres."},
+      {"q": "Quel peintre belge a écrit des mots sous des objets, comme « Ceci n'est pas une pipe » ?", "r": "René Magritte", "f": ["Claude Monet", "Paul Cézanne"], "e": "C'est <strong>René Magritte</strong>. Il joue avec la différence entre le mot et la chose."},
+    ],
+    "metier": [
+      {"q": "Quel métier consiste à écrire des lettres pour les personnes qui ne savent pas bien écrire ?", "r": "Écrivain public", "f": ["Bibliothécaire", "Imprimeur"], "e": "C'est le métier d'<strong>écrivain public</strong>. Il soigne l'orthographe et les accords."},
+      {"q": "Quel métier consiste à faire passer un livre d'une langue étrangère en français ?", "r": "Traducteur", "f": ["Libraire", "Relieur"], "e": "C'est le métier de <strong>traducteur</strong>. Il doit connaître la grammaire des deux langues."},
+      {"q": "Quel métier consiste à relire un livre pour y chasser les fautes avant qu'il soit imprimé ?", "r": "Correcteur", "f": ["Illustrateur", "Vendeur"], "e": "C'est le métier de <strong>correcteur</strong>."},
+    ],
+    "technologie": [
+      {"q": "Quel outil des logiciels de traitement de texte signale aussi les fautes d'accord ?", "r": "Le correcteur grammatical", "f": ["Le tableur", "La calculatrice"], "e": "C'est <strong>le correcteur grammatical</strong>. Il ne voit pas toutes les erreurs."},
+      {"q": "Quel service en ligne traduit automatiquement un texte d'une langue à une autre ?", "r": "La traduction automatique", "f": ["La météo", "Le GPS"], "e": "C'est <strong>la traduction automatique</strong>. Elle se trompe encore parfois sur les accords."},
+      {"q": "Quel appareil d'autrefois servait à taper les lettres sur une feuille, touche après touche ?", "r": "La machine à écrire", "f": ["La radio", "Le télégraphe"], "e": "C'est <strong>la machine à écrire</strong>."},
+    ],
+    "loisir": [
+      {"q": "Dans quel jeu forme-t-on des mots avec des lettres sur une grille pour marquer des points ?", "r": "Le Scrabble", "f": ["Le Monopoly", "Les échecs"], "e": "C'est <strong>le Scrabble</strong>. Le pluriel d'un nom peut faire gagner des points !"},
+      {"q": "Comment s'appelle un mot qui se lit dans les deux sens, comme « radar » ?", "r": "Un palindrome", "f": ["Un synonyme", "Un antonyme"], "e": "C'est <strong>un palindrome</strong>."},
+      {"q": "Comment s'appelle une devinette en plusieurs parties : « Mon premier est… mon deuxième est… mon tout est… » ?", "r": "Une charade", "f": ["Un rébus", "Une comptine"], "e": "C'est <strong>une charade</strong>."},
+    ],
+    "lecture": [
+      {"q": "Dans <em>La Grammaire est une chanson douce</em>, d'Erik Orsenna, où les mots vivent-ils ?", "r": "Dans une ville, chacun dans sa maison selon sa nature", "f": ["Dans un dictionnaire fermé à clé", "Sur une étoile"], "e": "Ils vivent <strong>dans une ville, chacun dans sa maison selon sa nature</strong> : les noms, les adjectifs, les verbes…"},
+      {"q": "Quel géant de Roald Dahl parle en déformant les mots et souffle des rêves dans les chambres ?", "r": "Le Bon Gros Géant", "f": ["Le géant de Zéralda", "Le Grand Méchant Loup"], "e": "C'est <strong>le Bon Gros Géant</strong>, le BGG."},
+      {"q": "Quel pantin de bois voit son nez s'allonger quand il ment ?", "r": "Pinocchio", "f": ["Tintin", "Peter Pan"], "e": "C'est <strong>Pinocchio</strong>, de Carlo Collodi."},
+    ],
+  },
+  "cm-temps": {
+    "personnage": [
+      {"q": "Quel éditeur a donné son nom à un célèbre livre de conjugaison, qu'on appelle encore « le Bescherelle » ?", "r": "Louis-Nicolas Bescherelle", "f": ["Pierre Larousse", "Émile Littré"], "e": "C'est <strong>Louis-Nicolas Bescherelle</strong>, qui l'a écrit avec son frère Henri."},
+      {"q": "Quel écrivain a raconté, au passé simple, les aventures de Phileas Fogg autour du monde ?", "r": "Jules Verne", "f": ["Victor Hugo", "Alexandre Dumas"], "e": "C'est <strong>Jules Verne</strong>, dans <em>Le Tour du monde en quatre-vingts jours</em>."},
+      {"q": "Quel écrivain a écrit <em>Les Trois Mousquetaires</em>, avec d'Artagnan ?", "r": "Alexandre Dumas", "f": ["Jules Verne", "Molière"], "e": "C'est <strong>Alexandre Dumas</strong>. Ses romans d'aventures sont racontés au passé simple."},
+    ],
+    "oeuvre": [
+      {"q": "Quel tableau de Salvador Dalí montre des montres molles ?", "r": "<em>La Persistance de la mémoire</em>", "f": ["<em>Guernica</em>", "<em>Le Cri</em>"], "e": "C'est <strong><em>La Persistance de la mémoire</em></strong>, de 1931."},
+      {"q": "Quelle horloge astronomique célèbre se trouve dans la cathédrale de Strasbourg ?", "r": "L'horloge astronomique de Strasbourg", "f": ["Big Ben", "La tour de l'Horloge de Rouen"], "e": "C'est <strong>l'horloge astronomique de Strasbourg</strong>, avec ses automates."},
+      {"q": "Quel monument de Londres est célèbre pour sa grande horloge ?", "r": "Big Ben", "f": ["La tour de Londres", "Buckingham Palace"], "e": "C'est <strong>Big Ben</strong>, le nom de la grosse cloche de la tour."},
+    ],
+    "metier": [
+      {"q": "Quel métier consiste à étudier le passé à partir des documents ?", "r": "Historien", "f": ["Météorologue", "Astronaute"], "e": "C'est le métier d'<strong>historien</strong>. Il écrit souvent au passé et au présent de narration."},
+      {"q": "Quel métier consiste à prévoir le temps qu'il fera ?", "r": "Météorologue", "f": ["Géologue", "Archéologue"], "e": "C'est le métier de <strong>météorologue</strong>. Ses bulletins sont au futur."},
+      {"q": "Quel métier consiste à fouiller le sol pour retrouver les traces du passé ?", "r": "Archéologue", "f": ["Astronome", "Mineur"], "e": "C'est le métier d'<strong>archéologue</strong>."},
+    ],
+    "technologie": [
+      {"q": "Quel appareil permet de mesurer précisément le temps d'une course ?", "r": "Le chronomètre", "f": ["Le thermomètre", "Le baromètre"], "e": "C'est <strong>le chronomètre</strong>."},
+      {"q": "Quel outil d'un téléphone rappelle un rendez-vous dans le futur ?", "r": "L'agenda numérique", "f": ["L'appareil photo", "La lampe"], "e": "C'est <strong>l'agenda numérique</strong>."},
+      {"q": "Quelle horloge est la plus précise du monde ?", "r": "L'horloge atomique", "f": ["Le cadran solaire", "La clepsydre"], "e": "C'est <strong>l'horloge atomique</strong>."},
+    ],
+    "loisir": [
+      {"q": "Quel jeu demande de deviner un mot en le mimant, sans parler ?", "r": "Le mime", "f": ["Le Scrabble", "Le sudoku"], "e": "C'est <strong>le mime</strong>."},
+      {"q": "Quelle fête célèbre-t-on le 14 juillet, en souvenir de la prise de la Bastille en 1789 ?", "r": "La fête nationale", "f": ["Noël", "La Saint-Sylvestre"], "e": "C'est <strong>la fête nationale</strong>. On raconte la prise de la Bastille au passé."},
+      {"q": "Quel jeu de société consiste à faire deviner des mots en un temps limité, en plusieurs manches ?", "r": "Time's Up", "f": ["Les échecs", "Les dames"], "e": "C'est <strong>Time's Up</strong>. Un sablier mesure le temps de chaque équipe."},
+    ],
+    "lecture": [
+      {"q": "Dans quel roman de H. G. Wells un savant voyage-t-il dans le passé et dans le futur ?", "r": "<em>La Machine à explorer le temps</em>", "f": ["<em>L'Homme invisible</em>", "<em>Robinson Crusoé</em>"], "e": "C'est <strong><em>La Machine à explorer le temps</em></strong>."},
+      {"q": "Dans quel film Marty McFly voyage-t-il dans le passé à bord d'une voiture ?", "r": "<em>Retour vers le futur</em>", "f": ["<em>Cars</em>", "<em>Jumanji</em>"], "e": "C'est <strong><em>Retour vers le futur</em></strong>, sorti en 1985."},
+      {"q": "Dans quel livre une petite fille, Anne Frank, raconte-t-elle sa vie cachée pendant la guerre ?", "r": "Le <em>Journal d'Anne Frank</em>", "f": ["<em>Le Petit Prince</em>", "<em>Matilda</em>"], "e": "C'est <strong>le <em>Journal d'Anne Frank</em></strong>. Un journal mêle le passé et le présent."},
+    ],
+  },
+  "cm-phrase": {
+    "personnage": [
+      {"q": "Quel dessinateur a créé Gaston Lagaffe, qui dit souvent « M'enfin ! » ?", "r": "André Franquin", "f": ["Hergé", "Uderzo"], "e": "C'est <strong>André Franquin</strong>. « M'enfin ! » est une interjection."},
+      {"q": "Quel écrivain a écrit <em>Les Misérables</em> et de nombreux poèmes ?", "r": "Victor Hugo", "f": ["Jules Verne", "Molière"], "e": "C'est <strong>Victor Hugo</strong>, au XIXe siècle."},
+      {"q": "Quel poète a écrit le poème « Le Cancre », qui dit non avec la tête mais oui avec le cœur ?", "r": "Jacques Prévert", "f": ["Paul Verlaine", "Arthur Rimbaud"], "e": "C'est <strong>Jacques Prévert</strong>. Le poème joue avec la forme négative et la forme affirmative."},
+    ],
+    "oeuvre": [
+      {"q": "Quel tableau de Picasso, peint en 1937, montre les cris des victimes d'un bombardement ?", "r": "<em>Guernica</em>", "f": ["<em>La Joconde</em>", "<em>Les Nymphéas</em>"], "e": "C'est <strong><em>Guernica</em></strong>."},
+      {"q": "Quelle statue de Paris montre Marianne, symbole de la République, au centre d'une grande place ?", "r": "La statue de la République", "f": ["La Vénus de Milo", "Le Penseur"], "e": "C'est <strong>la statue de la République</strong>, place de la République."},
+      {"q": "Quel peintre du pop art a peint des cases de bandes dessinées avec des bulles géantes ?", "r": "Roy Lichtenstein", "f": ["Claude Monet", "Rembrandt"], "e": "C'est <strong>Roy Lichtenstein</strong>. Dans ses bulles, les phrases sont souvent exclamatives."},
+    ],
+    "metier": [
+      {"q": "Quel métier consiste à défendre quelqu'un au tribunal par de longs discours ?", "r": "Avocat", "f": ["Greffier", "Gendarme"], "e": "C'est le métier d'<strong>avocat</strong>."},
+      {"q": "Quel métier consiste à interroger des personnes à la radio ou à la télévision ?", "r": "Journaliste", "f": ["Monteur", "Cadreur"], "e": "C'est le métier de <strong>journaliste</strong>."},
+      {"q": "Quel métier consiste à écrire les dialogues d'un film ?", "r": "Dialoguiste", "f": ["Costumier", "Maquilleur"], "e": "C'est le métier de <strong>dialoguiste</strong>. Les répliques sont mises entre tirets dans le scénario."},
+    ],
+    "technologie": [
+      {"q": "Comment s'appelle le court message écrit qu'on envoie avec un téléphone ?", "r": "Un SMS", "f": ["Un courrier", "Un télégramme"], "e": "C'est <strong>un SMS</strong>. On oublie souvent la ponctuation, mais elle change le sens !"},
+      {"q": "Quel outil de l'ordinateur transforme la voix en texte écrit ?", "r": "La dictée vocale", "f": ["L'imprimante", "Le scanner"], "e": "C'est <strong>la dictée vocale</strong>. Il faut dire « point » ou « virgule » pour ponctuer."},
+      {"q": "Quel appareil, inventé par Edison, a enregistré la voix pour la première fois ?", "r": "Le phonographe", "f": ["La télévision", "Le téléphone"], "e": "C'est <strong>le phonographe</strong>, en 1877."},
+    ],
+    "loisir": [
+      {"q": "Comment s'appelle le spectacle où des comédiens inventent des scènes sur un thème tiré au sort ?", "r": "Le match d'improvisation", "f": ["Le cirque", "L'opéra"], "e": "C'est <strong>le match d'improvisation</strong>."},
+      {"q": "Dans quel jeu répète-t-on à l'oreille de son voisin une phrase qui se déforme peu à peu ?", "r": "Le téléphone sans fil", "f": ["La bataille", "Le Uno"], "e": "C'est <strong>le téléphone sans fil</strong>."},
+      {"q": "Quelle forme de poésie dite à voix haute, rythmée, est pratiquée par Grand Corps Malade ?", "r": "Le slam", "f": ["L'opéra", "La fable"], "e": "C'est <strong>le slam</strong>."},
+    ],
+    "lecture": [
+      {"q": "Dans les albums de Tintin, quel personnage lance des jurons comme « Tonnerre de Brest ! » ?", "r": "Le capitaine Haddock", "f": ["Le professeur Tournesol", "Milou"], "e": "C'est <strong>le capitaine Haddock</strong>. Ses jurons sont des phrases exclamatives."},
+      {"q": "Dans <em>Le Roi Lion</em>, quelle expression veut dire « pas de soucis » ?", "r": "« Hakuna matata »", "f": ["« Abracadabra »", "« Sésame, ouvre-toi »"], "e": "C'est <strong>« Hakuna matata »</strong>, en swahili."},
+      {"q": "Dans quel conte des <em>Mille et Une Nuits</em> faut-il dire « Sésame, ouvre-toi ! » pour ouvrir une caverne ?", "r": "<em>Ali Baba et les quarante voleurs</em>", "f": ["<em>Aladin</em>", "<em>Sindbad le marin</em>"], "e": "C'est <strong><em>Ali Baba et les quarante voleurs</em></strong>. C'est une phrase injonctive."},
+    ],
+  },
+  "65-mots": {
+    "personnage": [
+      {"q": "Quel grammairien du XVIIe siècle voulait fixer le « bon usage » de la langue française ?", "r": "Claude Favre de Vaugelas", "f": ["Jean Racine", "Blaise Pascal"], "e": "C'est <strong>Claude Favre de Vaugelas</strong>, membre de l'Académie française."},
+      {"q": "Quel grammairien belge a écrit <em>Le Bon Usage</em>, une grammaire très célèbre parue en 1936 ?", "r": "Maurice Grevisse", "f": ["Pierre Larousse", "Émile Littré"], "e": "C'est <strong>Maurice Grevisse</strong>. Son livre est encore réédité."},
+      {"q": "Quel savant suisse est considéré comme le fondateur de la linguistique moderne ?", "r": "Ferdinand de Saussure", "f": ["Jean-Jacques Rousseau", "Albert Einstein"], "e": "C'est <strong>Ferdinand de Saussure</strong>. Il distinguait la langue et la parole."},
+    ],
+    "oeuvre": [
+      {"q": "Quel tableau de Rembrandt montre une vieille femme lisant un gros livre ?", "r": "<em>Vieille Femme lisant</em>", "f": ["<em>La Ronde de nuit</em>", "<em>La Leçon d'anatomie</em>"], "e": "C'est <strong><em>Vieille Femme lisant</em></strong>, peint en 1631."},
+      {"q": "Quelle pierre a permis à Champollion de déchiffrer les hiéroglyphes ?", "r": "La pierre de Rosette", "f": ["La pierre de Carnac", "Le Code de Hammurabi"], "e": "C'est <strong>la pierre de Rosette</strong>. En comparant les écritures, il a retrouvé le sens des mots."},
+      {"q": "Quel manuscrit du XVe siècle, aux enluminures célèbres, a été réalisé pour le duc de Berry ?", "r": "<em>Les Très Riches Heures du duc de Berry</em>", "f": ["<em>Le Livre de Kells</em>", "<em>La Chanson de Roland</em>"], "e": "Ce sont <strong><em>Les Très Riches Heures du duc de Berry</em></strong>."},
+    ],
+    "metier": [
+      {"q": "Quel spécialiste étudie le fonctionnement des langues ?", "r": "Le linguiste", "f": ["Le géologue", "Le biologiste"], "e": "C'est <strong>le linguiste</strong>."},
+      {"q": "Quel métier consiste à écrire des dictionnaires ?", "r": "Lexicographe", "f": ["Cartographe", "Typographe"], "e": "C'est le métier de <strong>lexicographe</strong>."},
+      {"q": "Quel métier consiste à traduire un discours à voix haute, en direct ?", "r": "Interprète", "f": ["Traducteur", "Rédacteur"], "e": "C'est le métier d'<strong>interprète</strong>."},
+    ],
+    "technologie": [
+      {"q": "Quel dictionnaire en ligne, écrit par des bénévoles, donne la définition et la nature des mots ?", "r": "Le Wiktionnaire", "f": ["YouTube", "Google Maps"], "e": "C'est <strong>le Wiktionnaire</strong>, le cousin de Wikipédia."},
+      {"q": "Comment s'appelle un programme qui répond par écrit aux questions, comme une conversation ?", "r": "Un agent conversationnel", "f": ["Un antivirus", "Un tableur"], "e": "C'est <strong>un agent conversationnel</strong>, une intelligence artificielle. Il faut vérifier ses réponses."},
+      {"q": "Quel outil reconnaît les mots d'une page photographiée pour en faire un texte modifiable ?", "r": "La reconnaissance de caractères", "f": ["La compression", "Le zoom"], "e": "C'est <strong>la reconnaissance de caractères</strong>."},
+    ],
+    "loisir": [
+      {"q": "Comment s'appelle un mot formé avec les lettres d'un autre mélangées, comme « niche » pour « chien » ?", "r": "Une anagramme", "f": ["Un palindrome", "Un homonyme"], "e": "C'est <strong>une anagramme</strong>."},
+      {"q": "Dans quel jeu de société fait-on deviner un mot sans prononcer les mots interdits ?", "r": "Taboo", "f": ["Cluedo", "Risk"], "e": "C'est <strong>Taboo</strong>. Il faut trouver des synonymes."},
+      {"q": "Comment s'appelle un mot inventé en mélangeant deux mots, comme « franglais » ?", "r": "Un mot-valise", "f": ["Un antonyme", "Un homonyme"], "e": "C'est <strong>un mot-valise</strong>."},
+    ],
+    "lecture": [
+      {"q": "Quel livre de Raymond Queneau raconte quatre-vingt-dix-neuf fois la même histoire, de façons différentes ?", "r": "<em>Exercices de style</em>", "f": ["<em>Zazie dans le métro</em>", "<em>La Disparition</em>"], "e": "C'est <strong><em>Exercices de style</em></strong>."},
+      {"q": "Quel poète grec a raconté les aventures d'Ulysse dans l'<em>Odyssée</em> ?", "r": "Homère", "f": ["Virgile", "Ésope"], "e": "C'est <strong>Homère</strong>."},
+      {"q": "Dans la saga <em>Harry Potter</em>, quelle formule permet de faire léviter les objets ?", "r": "« Wingardium leviosa »", "f": ["« Abracadabra »", "« Sésame, ouvre-toi »"], "e": "C'est <strong>« Wingardium leviosa »</strong>, une formule inventée à partir du latin et de l'anglais."},
+    ],
+  },
+  "65-temps": {
+    "oeuvre": [
+      {"q": "Quel tableau de Jacques-Louis David montre le couronnement de Napoléon, en 1804 ?", "r": "<em>Le Sacre de Napoléon</em>", "f": ["<em>Le Radeau de la Méduse</em>", "<em>Guernica</em>"], "e": "C'est <strong><em>Le Sacre de Napoléon</em></strong>, un événement passé raconté en peinture."},
+      {"q": "Quelle tapisserie médiévale raconte la bataille d'Hastings comme une bande dessinée ?", "r": "La tapisserie de Bayeux", "f": ["La Dame à la licorne", "L'Apocalypse d'Angers"], "e": "C'est <strong>la tapisserie de Bayeux</strong>. Elle raconte l'histoire dans l'ordre chronologique."},
+      {"q": "Quel tableau de Salvador Dalí montre des montres molles dans un paysage ?", "r": "<em>La Persistance de la mémoire</em>", "f": ["<em>Le Cri</em>", "<em>Les Nymphéas</em>"], "e": "C'est <strong><em>La Persistance de la mémoire</em></strong>."},
+    ],
+    "technologie": [
+      {"q": "Quelle machine imaginée par H. G. Wells permet de voyager dans le temps ?", "r": "La machine à explorer le temps", "f": ["Le Nautilus", "La DeLorean"], "e": "C'est <strong>la machine à explorer le temps</strong>, dans son roman de 1895."},
+      {"q": "Quel appareil, inventé par les frères Lumière, a permis de filmer et de projeter des images animées ?", "r": "Le cinématographe", "f": ["Le phonographe", "Le télescope"], "e": "C'est <strong>le cinématographe</strong>, en 1895."},
+      {"q": "Comment s'appelle l'horloge qui mesure le temps avec de l'eau qui s'écoule, utilisée dans l'Antiquité ?", "r": "La clepsydre", "f": ["Le sablier", "Le cadran solaire"], "e": "C'est <strong>la clepsydre</strong>."},
+    ],
+    "loisir": [
+      {"q": "Quel genre de jeu vidéo raconte une histoire dont le joueur choisit la suite ?", "r": "Le jeu d'aventure", "f": ["Le jeu de course", "Le jeu de sport"], "e": "C'est <strong>le jeu d'aventure</strong>. Le récit change selon tes choix."},
+      {"q": "Dans quel genre de livre le lecteur choisit-il la suite en allant à un paragraphe ?", "r": "Le livre dont vous êtes le héros", "f": ["Le dictionnaire", "L'atlas"], "e": "C'est <strong>le livre dont vous êtes le héros</strong>, souvent écrit à la deuxième personne et au présent."},
+      {"q": "Quel jeu de rôle, créé en 1974, fait inventer une histoire à plusieurs, guidée par un meneur ?", "r": "Donjons et Dragons", "f": ["Monopoly", "Scrabble"], "e": "C'est <strong>Donjons et Dragons</strong>."},
+    ],
+    "lecture": [
+      {"q": "Quel roman de Jules Verne raconte un voyage dans un sous-marin, le <em>Nautilus</em> ?", "r": "<em>Vingt mille lieues sous les mers</em>", "f": ["<em>Le Tour du monde en quatre-vingts jours</em>", "<em>Cinq semaines en ballon</em>"], "e": "C'est <strong><em>Vingt mille lieues sous les mers</em></strong>, raconté au passé par le professeur Aronnax."},
+      {"q": "Dans quel film d'animation le jeune Miguel rejoint-il le pays des morts, le jour de la fête des morts au Mexique ?", "r": "<em>Coco</em>", "f": ["<em>Vaiana</em>", "<em>Encanto</em>"], "e": "C'est <strong><em>Coco</em></strong>, de Pixar. Il y découvre le passé de sa famille."},
+      {"q": "Quel roman de chevalerie de Chrétien de Troyes raconte les exploits d'un chevalier accompagné d'un lion ?", "r": "<em>Yvain ou le Chevalier au lion</em>", "f": ["<em>Le Roman de Renart</em>", "<em>La Chanson de Roland</em>"], "e": "C'est <strong><em>Yvain ou le Chevalier au lion</em></strong>, au XIIe siècle."},
+    ],
+  },
+  "65-phrase": {
+    "oeuvre": [
+      {"q": "Quel théâtre de Paris, fondé en 1680, est surnommé « la maison de Molière » ?", "r": "La Comédie-Française", "f": ["L'Opéra Garnier", "Le Grand Rex"], "e": "C'est <strong>la Comédie-Française</strong>."},
+      {"q": "Quel tableau d'Edvard Munch montre un personnage qui hurle ?", "r": "<em>Le Cri</em>", "f": ["<em>La Joconde</em>", "<em>Le Penseur</em>"], "e": "C'est <strong><em>Le Cri</em></strong>, peint en 1893."},
+      {"q": "Quel peintre a écrit « Ceci n'est pas une pipe » sous un tableau de pipe ?", "r": "René Magritte", "f": ["Salvador Dalí", "Pablo Picasso"], "e": "C'est <strong>René Magritte</strong>. Sa phrase est à la forme négative."},
+    ],
+    "metier": [
+      {"q": "Au théâtre, qui murmure leur texte aux comédiens qui l'ont oublié ?", "r": "Le souffleur", "f": ["Le régisseur", "L'ouvreur"], "e": "C'est <strong>le souffleur</strong>."},
+      {"q": "Quel métier consiste à diriger les comédiens et à organiser une pièce ?", "r": "Metteur en scène", "f": ["Costumier", "Décorateur"], "e": "C'est le métier de <strong>metteur en scène</strong>."},
+      {"q": "Quel métier consiste à prêter sa voix à un personnage de film étranger ?", "r": "Comédien de doublage", "f": ["Cascadeur", "Monteur"], "e": "C'est le métier de <strong>comédien de doublage</strong>."},
+    ],
+    "technologie": [
+      {"q": "Quel appareil fait défiler le texte devant les présentateurs du journal télévisé ?", "r": "Le prompteur", "f": ["Le micro-cravate", "Le projecteur"], "e": "C'est <strong>le prompteur</strong>."},
+      {"q": "Quel assistant vocal d'Apple répond aux questions posées à voix haute ?", "r": "Siri", "f": ["Word", "Excel"], "e": "C'est <strong>Siri</strong>. On lui pose des phrases interrogatives ou injonctives."},
+      {"q": "Quel outil des plateformes vidéo écrit automatiquement à l'écran les paroles des personnages ?", "r": "Le sous-titrage automatique", "f": ["Le montage", "La bande-annonce"], "e": "C'est <strong>le sous-titrage automatique</strong>. Il aide les personnes sourdes ou malentendantes."},
+    ],
+    "loisir": [
+      {"q": "Quel art de la scène consiste à raconter des histoires drôles seul face au public ?", "r": "Le stand-up", "f": ["Le mime", "La danse"], "e": "C'est <strong>le stand-up</strong>."},
+      {"q": "Comment s'appelle une soirée où chacun peut dire un texte au micro, souvent du slam ?", "r": "Une scène ouverte", "f": ["Un vernissage", "Une kermesse"], "e": "C'est <strong>une scène ouverte</strong>."},
+      {"q": "Quel jeu de société mise sur l'interrogatoire pour découvrir le coupable, l'arme et le lieu ?", "r": "Cluedo", "f": ["Monopoly", "Uno"], "e": "C'est <strong>Cluedo</strong>. On pose des questions pour éliminer les suspects."},
+    ],
+    "lecture": [
+      {"q": "Dans quelle pièce de Molière Monsieur Jourdain découvre-t-il qu'il fait de la prose sans le savoir ?", "r": "<em>Le Bourgeois gentilhomme</em>", "f": ["<em>L'Avare</em>", "<em>Le Malade imaginaire</em>"], "e": "C'est <strong><em>Le Bourgeois gentilhomme</em></strong>."},
+      {"q": "Dans quelle pièce de Molière Harpagon crie-t-il « Au voleur ! » en cherchant sa cassette ?", "r": "<em>L'Avare</em>", "f": ["<em>Les Fourberies de Scapin</em>", "<em>Le Médecin malgré lui</em>"], "e": "C'est <strong><em>L'Avare</em></strong>. Son monologue est plein de phrases exclamatives."},
+      {"q": "Quel roman de Lewis Carroll est plein de dialogues absurdes, comme celui avec le Chat du Cheshire ?", "r": "<em>Alice au pays des merveilles</em>", "f": ["<em>Peter Pan</em>", "<em>Le Magicien d'Oz</em>"], "e": "C'est <strong><em>Alice au pays des merveilles</em></strong>."},
+    ],
+  },
+  "43-mots": {
+    "oeuvre": [
+      {"q": "Quel grand ouvrage, dirigé par Diderot et d'Alembert, voulait rassembler tous les savoirs du XVIIIe siècle ?", "r": "L'<em>Encyclopédie</em>", "f": ["Le <em>Code civil</em>", "Le <em>Bon Usage</em>"], "e": "C'est <strong>l'<em>Encyclopédie</em></strong>, publiée à partir de 1751."},
+      {"q": "Quel jeune peintre new-yorkais remplissait ses tableaux de mots, de listes et de phrases barrées ?", "r": "Jean-Michel Basquiat", "f": ["Edward Hopper", "Claude Monet"], "e": "C'est <strong>Jean-Michel Basquiat</strong>."},
+      {"q": "Quel artiste du pop art a fait de grandes peintures de cases de BD avec des onomatopées comme « Whaam! » ?", "r": "Roy Lichtenstein", "f": ["Andy Warhol", "Keith Haring"], "e": "C'est <strong>Roy Lichtenstein</strong>. Une onomatopée est un mot qui imite un bruit."},
+    ],
+    "metier": [
+      {"q": "Quel métier consiste à écrire les textes et les slogans des publicités ?", "r": "Concepteur-rédacteur", "f": ["Graphiste", "Imprimeur"], "e": "C'est le métier de <strong>concepteur-rédacteur</strong>."},
+      {"q": "Quel métier consiste à écrire les paroles des chansons ?", "r": "Parolier", "f": ["Compositeur", "Ingénieur du son"], "e": "C'est le métier de <strong>parolier</strong>."},
+      {"q": "Quel professionnel de santé soigne les troubles du langage, comme la dyslexie ?", "r": "L'orthophoniste", "f": ["Le kinésithérapeute", "L'ophtalmologiste"], "e": "C'est <strong>l'orthophoniste</strong>."},
+    ],
+    "technologie": [
+      {"q": "Quel code informatique attribue un numéro à chaque caractère de presque toutes les écritures du monde ?", "r": "L'Unicode", "f": ["Le morse", "Le braille"], "e": "C'est <strong>l'Unicode</strong>."},
+      {"q": "Quelle machine chiffrait les messages allemands pendant la Seconde Guerre mondiale ?", "r": "Enigma", "f": ["Colossus", "Le Minitel"], "e": "C'est <strong>Enigma</strong>, percée par l'équipe d'Alan Turing."},
+      {"q": "Comment s'appellent les programmes d'intelligence artificielle entraînés sur des milliards de phrases pour écrire des textes ?", "r": "Les modèles de langage", "f": ["Les antivirus", "Les tableurs"], "e": "Ce sont <strong>les modèles de langage</strong>. Ils imitent la grammaire, mais peuvent se tromper sur les faits."},
+    ],
+    "loisir": [
+      {"q": "Comment s'appelle le roman de Georges Perec écrit sans la lettre e ?", "r": "<em>La Disparition</em>", "f": ["<em>Les Choses</em>", "<em>Exercices de style</em>"], "e": "C'est <strong><em>La Disparition</em></strong>."},
+      {"q": "Quel groupe d'écrivains, fondé par Raymond Queneau, invente des jeux d'écriture à contraintes ?", "r": "L'Oulipo", "f": ["La Pléiade", "Les surréalistes"], "e": "C'est <strong>l'Oulipo</strong>."},
+      {"q": "Dans quel jeu chaque mot commence-t-il par la dernière syllabe du précédent ?", "r": "Marabout, bout de ficelle", "f": ["Ni oui ni non", "Pierre, feuille, ciseaux"], "e": "C'est <strong>marabout, bout de ficelle</strong>."},
+    ],
+    "lecture": [
+      {"q": "Dans <em>1984</em>, de George Orwell, quelle langue appauvrie le régime impose-t-il ?", "r": "La novlangue", "f": ["L'espéranto", "Le latin"], "e": "C'est <strong>la novlangue</strong>. Moins de mots, c'est moins de pensées."},
+      {"q": "Quel écrivain a inventé des langues entières, comme l'elfique, pour <em>Le Seigneur des anneaux</em> ?", "r": "J. R. R. Tolkien", "f": ["J. K. Rowling", "C. S. Lewis"], "e": "C'est <strong>J. R. R. Tolkien</strong>, professeur de langues anciennes."},
+      {"q": "Quel roman de Raymond Queneau commence par le mot « Doukipudonktan » ?", "r": "<em>Zazie dans le métro</em>", "f": ["<em>Exercices de style</em>", "<em>Pierrot mon ami</em>"], "e": "C'est <strong><em>Zazie dans le métro</em></strong>. Queneau écrit la langue parlée telle qu'on l'entend."},
+    ],
+  },
+  "43-temps": {
+    "personnage": [
+      {"q": "Quel écrivain a commencé <em>L'Étranger</em> par « Aujourd'hui, maman est morte », au passé composé ?", "r": "Albert Camus", "f": ["Jean-Paul Sartre", "Marcel Proust"], "e": "C'est <strong>Albert Camus</strong>. Son roman est presque entièrement au passé composé."},
+      {"q": "Quel écrivain a écrit <em>À la recherche du temps perdu</em>, célèbre pour l'épisode de la madeleine ?", "r": "Marcel Proust", "f": ["Émile Zola", "Gustave Flaubert"], "e": "C'est <strong>Marcel Proust</strong>. Le goût d'une madeleine fait revenir tout son passé."},
+      {"q": "Quel écrivain a écrit <em>Madame Bovary</em> et lisait ses phrases à voix haute dans son « gueuloir » ?", "r": "Gustave Flaubert", "f": ["Victor Hugo", "Stendhal"], "e": "C'est <strong>Gustave Flaubert</strong>. Il voulait que chaque phrase sonne juste."},
+    ],
+    "oeuvre": [
+      {"q": "Quel monument de Paris garde la tombe du Soldat inconnu, en mémoire de la Grande Guerre ?", "r": "L'Arc de triomphe", "f": ["La tour Eiffel", "Le Panthéon"], "e": "C'est <strong>l'Arc de triomphe</strong>. La flamme du souvenir y est ravivée chaque soir."},
+      {"q": "Quel tableau de Picasso garde la mémoire du bombardement d'une ville basque en 1937 ?", "r": "<em>Guernica</em>", "f": ["<em>Les Demoiselles d'Avignon</em>", "<em>La Vie</em>"], "e": "C'est <strong><em>Guernica</em></strong>."},
+      {"q": "Quel monument de Normandie, sur une colline, rappelle le débarquement du 6 juin 1944 ?", "r": "Le cimetière américain de Colleville-sur-Mer", "f": ["Le mont Saint-Michel", "La cathédrale de Rouen"], "e": "C'est <strong>le cimetière américain de Colleville-sur-Mer</strong>, au-dessus d'Omaha Beach."},
+    ],
+    "metier": [
+      {"q": "Quel métier consiste à écrire chaque semaine un article personnel dans un journal ?", "r": "Chroniqueur", "f": ["Imprimeur", "Livreur"], "e": "C'est le métier de <strong>chroniqueur</strong>."},
+      {"q": "Quel métier consiste à écrire la vie d'une personne célèbre ?", "r": "Biographe", "f": ["Géographe", "Photographe"], "e": "C'est le métier de <strong>biographe</strong>. Il emploie les temps du passé."},
+      {"q": "Quel métier consiste à garder et classer les documents anciens ?", "r": "Archiviste", "f": ["Antiquaire", "Brocanteur"], "e": "C'est le métier d'<strong>archiviste</strong>."},
+    ],
+    "technologie": [
+      {"q": "Quelle horloge, la plus précise du monde, mesure le temps grâce aux atomes ?", "r": "L'horloge atomique", "f": ["La clepsydre", "L'horloge à pendule"], "e": "C'est <strong>l'horloge atomique</strong>."},
+      {"q": "Quelle bibliothèque numérique de la BnF met en ligne des journaux et des livres d'autrefois ?", "r": "Gallica", "f": ["Netflix", "YouTube"], "e": "C'est <strong>Gallica</strong>."},
+      {"q": "Quel site permet de retrouver d'anciennes versions des pages web ?", "r": "La Wayback Machine", "f": ["Wikipédia", "Google Maps"], "e": "C'est <strong>la Wayback Machine</strong>, qui archive internet depuis 1996."},
+    ],
+    "loisir": [
+      {"q": "Quel jeu vidéo propose de vivre l'histoire de l'humanité en construisant une civilisation ?", "r": "Civilization", "f": ["Tetris", "Pac-Man"], "e": "C'est <strong>Civilization</strong>."},
+      {"q": "Quel genre de film imagine le futur, souvent avec des robots ou des voyages spatiaux ?", "r": "La science-fiction", "f": ["Le western", "La comédie musicale"], "e": "C'est <strong>la science-fiction</strong>, où l'on parle volontiers au futur."},
+      {"q": "Comment s'appelle un jeu où l'on reconstitue une scène historique en costume ?", "r": "La reconstitution historique", "f": ["Le karaoké", "Le bowling"], "e": "C'est <strong>la reconstitution historique</strong>."},
+    ],
+    "lecture": [
+      {"q": "Quel roman de H. G. Wells imagine une machine pour voyager dans le temps ?", "r": "<em>La Machine à explorer le temps</em>", "f": ["<em>La Guerre des mondes</em>", "<em>L'Homme invisible</em>"], "e": "C'est <strong><em>La Machine à explorer le temps</em></strong>."},
+      {"q": "Dans le film <em>Interstellar</em>, pourquoi le temps passe-t-il plus lentement près du trou noir ?", "r": "À cause de la gravité très forte", "f": ["À cause du froid", "À cause d'une panne des montres"], "e": "C'est <strong>à cause de la gravité très forte</strong>."},
+      {"q": "Quel roman de Maupassant prend la forme d'un journal intime où le narrateur croit être hanté ?", "r": "<em>Le Horla</em>", "f": ["<em>Bel-Ami</em>", "<em>Une vie</em>"], "e": "C'est <strong><em>Le Horla</em></strong>. Le journal fait alterner passé composé et présent."},
+    ],
+  },
+  "43-phrase": {
+    "personnage": [
+      {"q": "Quel écrivain est célèbre pour ses phrases très longues, dans <em>À la recherche du temps perdu</em> ?", "r": "Marcel Proust", "f": ["Albert Camus", "Jules Renard"], "e": "C'est <strong>Marcel Proust</strong>. Certaines de ses phrases dépassent une page !"},
+      {"q": "Quel orateur a défendu l'abolition de la peine de mort devant l'Assemblée nationale en 1981 ?", "r": "Robert Badinter", "f": ["Jean Jaurès", "Charles de Gaulle"], "e": "C'est <strong>Robert Badinter</strong>. Son discours est un modèle d'argumentation."},
+      {"q": "Quel écrivain, dans « J'accuse… ! », a défendu le capitaine Dreyfus en 1898 ?", "r": "Émile Zola", "f": ["Victor Hugo", "Gustave Flaubert"], "e": "C'est <strong>Émile Zola</strong>. Chaque paragraphe commence par « J'accuse »."},
+    ],
+    "oeuvre": [
+      {"q": "Dans quelle ville a lieu chaque été le grand festival de théâtre créé par Jean Vilar ?", "r": "À Avignon", "f": ["À Cannes", "À Lyon"], "e": "C'est <strong>à Avignon</strong>, depuis 1947."},
+      {"q": "Quel théâtre de Londres, en bois et à ciel ouvert, a vu jouer les pièces de Shakespeare ?", "r": "Le théâtre du Globe", "f": ["Le Colisée", "La Scala"], "e": "C'est <strong>le théâtre du Globe</strong>."},
+      {"q": "Quel mouvement artistique fabriquait des poèmes avec des mots tirés au hasard d'un chapeau ?", "r": "Le dadaïsme", "f": ["L'impressionnisme", "Le cubisme"], "e": "C'est <strong>le dadaïsme</strong>, avec Tristan Tzara."},
+    ],
+    "metier": [
+      {"q": "Quel métier, à l'Assemblée nationale, consiste à débattre et à voter les lois ?", "r": "Député", "f": ["Préfet", "Juge"], "e": "C'est le métier de <strong>député</strong>."},
+      {"q": "Quel métier consiste à écrire les scénarios et les dialogues des films ?", "r": "Scénariste", "f": ["Monteur", "Producteur"], "e": "C'est le métier de <strong>scénariste</strong>."},
+      {"q": "Quel métier consiste à animer un débat en donnant la parole à chacun ?", "r": "Animateur", "f": ["Cadreur", "Monteur"], "e": "C'est le métier d'<strong>animateur</strong>."},
+    ],
+    "technologie": [
+      {"q": "Quelle plateforme de vidéos, créée en 2005, a fait naître le métier de vidéaste ?", "r": "YouTube", "f": ["Wikipédia", "Gallica"], "e": "C'est <strong>YouTube</strong>."},
+      {"q": "Quel logiciel affiche des diapositives pendant un exposé ?", "r": "Un logiciel de présentation", "f": ["Un tableur", "Un navigateur"], "e": "C'est <strong>un logiciel de présentation</strong>."},
+      {"q": "Quel langage sert à écrire les pages web ?", "r": "Le HTML", "f": ["Le morse", "Le braille"], "e": "C'est <strong>le HTML</strong>."},
+    ],
+    "loisir": [
+      {"q": "Comment s'appelle le concours où des élèves s'affrontent par des discours, comme dans le film <em>À voix haute</em> ?", "r": "Un concours d'éloquence", "f": ["Un concours de chant", "Un concours de dictée"], "e": "C'est <strong>un concours d'éloquence</strong>."},
+      {"q": "Quel jeu de société oppose deux équipes qui retrouvent des mots grâce à des indices d'un seul mot ?", "r": "Codenames", "f": ["Risk", "Catan"], "e": "C'est <strong>Codenames</strong>."},
+      {"q": "Comment s'appelle une joute verbale où deux artistes improvisent des rimes l'un contre l'autre ?", "r": "Un battle de rap", "f": ["Un karaoké", "Une chorale"], "e": "C'est <strong>un battle de rap</strong>."},
+    ],
+    "lecture": [
+      {"q": "Dans la pièce d'Edmond Rostand, qu'écrit Cyrano à Roxane au nom de Christian ?", "r": "Des lettres d'amour", "f": ["Des recettes", "Des chansons militaires"], "e": "Il écrit <strong>des lettres d'amour</strong>."},
+      {"q": "Quel recueil de Charles Baudelaire, publié en 1857, a été condamné par la justice ?", "r": "<em>Les Fleurs du mal</em>", "f": ["<em>Les Contemplations</em>", "<em>Alcools</em>"], "e": "C'est <strong><em>Les Fleurs du mal</em></strong>."},
+      {"q": "Quel roman de Ray Bradbury imagine un monde où les pompiers brûlent les livres ?", "r": "<em>Fahrenheit 451</em>", "f": ["<em>1984</em>", "<em>Le Meilleur des mondes</em>"], "e": "C'est <strong><em>Fahrenheit 451</em></strong>."},
+    ],
+  },
+};

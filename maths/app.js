@@ -66,7 +66,7 @@
    v47 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v48 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v76';
+const APP_VERSION = 'v77';
 /* v66 (22 déc. 2026) : « Écris sous forme décimale : 10 puissance −4 » donnait 0 (le nombre était arrondi au millième) : on garde tous les chiffres après la virgule. */
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
@@ -10720,4 +10720,145 @@ const CULTURE_SUPER = {
       {"q": "Dans quel dessin animé de Disney de 1959 Donald découvre-t-il le nombre d'or dans les pentagrammes et les monuments ?", "r": "<em>Donald au pays des mathémagiques</em>", "f": ["<em>Fantasia</em>", "<em>Bambi</em>"], "e": "C'est <strong><em>Donald au pays des mathémagiques</em></strong>. Il y voit le rectangle d'or dans le Parthénon."},
     ],
   },
+};
+
+
+/* 29 déc. 2026 (Stéphane : « remettre certains diaporamas d'un niveau sur un autre niveau, comme une espèce de rappel…
+   il faut que ça ait un sens par rapport à la leçon ») : pour chaque thème, les diaporamas des niveaux précédents qui le
+   rappellent, choisis un par un. ../themes.js les montre dans le pavé du thème, avec l'étiquette « Rappel ». */
+const RAPPELS_THEMES = {
+ "cm-nombres": {
+  "cm-grands": [
+   "khwarizmi"
+  ],
+  "cm-dec": [
+   "napier"
+  ],
+  "cm-frac": [
+   "fibonacci"
+  ],
+  "cm-calc": [
+   "pascal"
+  ],
+  "cm-pb": [
+   "me-serveur"
+  ]
+ },
+ "65-nombres": {
+  "65-prio": [
+   "pascal"
+  ],
+  "65-divis": [
+   "khwarizmi"
+  ],
+  "65-frac": [
+   "fibonacci"
+  ],
+  "65-rel": [
+   "stevin"
+  ]
+ },
+ "43-nombres": {
+  "43-puis": [
+   "napier"
+  ],
+  "43-equ": [
+   "khwarizmi"
+  ],
+  "43-mul": [
+   "brahmagupta"
+  ],
+  "43-fonc": [
+   "descartes"
+  ]
+ },
+ "cm-grandeurs": {
+  "cm-conv": [
+   "delambre"
+  ],
+  "cm-prop": [
+   "me-caissier"
+  ]
+ },
+ "65-grandeurs": {
+  "65-cercle": [
+   "eratosthene"
+  ],
+  "65-aires": [
+   "oe-mondrian"
+  ],
+  "65-vol": [
+   "archimede",
+   "me-magasinier"
+  ],
+  "65-prop": [
+   "me-cuisinier"
+  ]
+ },
+ "43-grandeurs": {
+  "43-proba": [
+   "lo-des",
+   "pacioli"
+  ],
+  "43-stat": [
+   "nightingale"
+  ],
+  "43-comp": [
+   "me-infirmier"
+  ],
+  "43-vol": [
+   "archimede"
+  ]
+ },
+ "cm-geometrie": {
+  "cm-droites": [
+   "me-menuisier"
+  ],
+  "cm-poly": [
+   "oe-carre-noir"
+  ],
+  "cm-patron": [
+   "monge"
+  ],
+  "cm-sym": [
+   "durer"
+  ],
+  "cm-solides": [
+   "kheops"
+  ],
+  "cm-prog": [
+   "me-livreur"
+  ]
+ },
+ "65-geometrie": {
+  "65-medi": [
+   "oe-kandinsky-cercles"
+  ],
+  "65-sym": [
+   "durer"
+  ],
+  "65-angles": [
+   "me-menuisier"
+  ],
+  "65-para": [
+   "oe-carre-noir"
+  ]
+ },
+ "43-geometrie": {
+  "43-pyth": [
+   "euclide"
+  ],
+  "43-thales": [
+   "kheops"
+  ],
+  "43-trigo": [
+   "hypatie"
+  ],
+  "43-homo": [
+   "oe-cene"
+  ],
+  "43-transl": [
+   "durer"
+  ]
+ }
 };

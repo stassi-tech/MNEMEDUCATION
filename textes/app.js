@@ -70,7 +70,7 @@
          la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
          Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v53';
+const APP_VERSION = 'v54';
 
 
 const $ = (id) => document.getElementById(id);
@@ -11209,4 +11209,76 @@ const CULTURE_SUPER = {
       {"q": "Comment s'appelle une soirée où chacun peut venir dire un texte au micro, souvent du slam ?", "r": "Une scène ouverte", "f": ["Un vernissage", "Une kermesse"], "e": "C'est <strong>une scène ouverte</strong>. Tout le monde peut s'inscrire et monter sur scène."},
     ],
   },
+};
+
+
+/* 29 déc. 2026 (Stéphane : « remettre certains diaporamas d'un niveau sur un autre niveau, comme une espèce de rappel…
+   il faut que ça ait un sens par rapport à la leçon ») : pour chaque thème, les diaporamas des niveaux précédents qui le
+   rappellent, choisis un par un. ../themes.js les montre dans le pavé du thème, avec l'étiquette « Rappel ». */
+const RAPPELS_THEMES = {
+ "cm-lire": {
+  "cm-recits": [
+   "colette"
+  ],
+  "cm-poemes": [
+   "lafontaine"
+  ],
+  "cm-docs": [
+   "fabre"
+  ]
+ },
+ "65-lire": {
+  "65-recits": [
+   "perrault",
+   "verne"
+  ],
+  "65-poemes": [
+   "lafontaine"
+  ],
+  "65-theatre": [
+   "lo-theatre"
+  ],
+  "65-docs": [
+   "fabre"
+  ]
+ },
+ "43-lire": {
+  "43-recits": [
+   "daudet",
+   "homere"
+  ],
+  "43-theatre": [
+   "moliere"
+  ],
+  "43-lettres": [
+   "sevigne"
+  ],
+  "43-poemes": [
+   "ovide"
+  ],
+  "43-docs": [
+   "me-journaliste"
+  ]
+ },
+ "cm-dire": {
+  "cm-scene-medecin": [
+   "bernhardt"
+  ]
+ },
+ "65-dire": {
+  "65-dire-chanson-automne": [
+   "verlaine"
+  ],
+  "65-scene-scapin": [
+   "bernhardt"
+  ]
+ },
+ "43-dire": {
+  "43-dire-dormeur": [
+   "verlaine"
+  ],
+  "43-scene-cid": [
+   "bernhardt"
+  ]
+ }
 };

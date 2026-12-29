@@ -86,7 +86,7 @@
    v42 : sur les boutons de l'accueil, en petit : combien de fois l'exercice a été fait et la moyenne (avec un compte)
 */
 /* v44 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v72';
+const APP_VERSION = 'v73';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -10480,4 +10480,52 @@ const CULTURE_SUPER = {
       {"q": "Quel roman de Ray Bradbury imagine un monde où les pompiers brûlent les livres ?", "r": "<em>Fahrenheit 451</em>", "f": ["<em>1984</em>", "<em>Le Meilleur des mondes</em>"], "e": "C'est <strong><em>Fahrenheit 451</em></strong>, la température à laquelle le papier s'enflamme."},
     ],
   },
+};
+
+
+/* 29 déc. 2026 (Stéphane : « remettre certains diaporamas d'un niveau sur un autre niveau, comme une espèce de rappel…
+   il faut que ça ait un sens par rapport à la leçon ») : pour chaque thème, les diaporamas des niveaux précédents qui le
+   rappellent, choisis un par un. ../themes.js les montre dans le pavé du thème, avec l'étiquette « Rappel ». */
+const RAPPELS_THEMES = {
+ "cm-lexique": {
+  "cm-latin": [
+   "estienne"
+  ]
+ },
+ "65-lexique": {
+  "65-radicaux": [
+   "estienne",
+   "littre"
+  ]
+ },
+ "43-lexique": {
+  "43-etymo": [
+   "littre",
+   "estienne"
+  ],
+  "43-familles": [
+   "larousse"
+  ],
+  "43-nombres": [
+   "tory"
+  ]
+ },
+ "cm-regles": {
+  "cm-homo": [
+   "merimee"
+  ]
+ },
+ "65-regles": {
+  "65-r89": [
+   "merimee"
+  ]
+ },
+ "43-regles": {
+  "43-r89": [
+   "merimee"
+  ],
+  "43-homo": [
+   "richelieu"
+  ]
+ }
 };
