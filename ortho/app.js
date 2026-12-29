@@ -86,7 +86,7 @@
    v42 : sur les boutons de l'accueil, en petit : combien de fois l'exercice a été fait et la moyenne (avec un compte)
 */
 /* v44 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v71';
+const APP_VERSION = 'v72';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -10259,4 +10259,225 @@ window.mnemoVoirHorsQuiz = function (cle, titre) {
     }
   } catch (e) { console.warn(e); }
   return false;
+};
+
+
+/* ============================================================
+   LA BATTERIE DE CULTURE DU SUPER QUIZ (29 déc. 2026, Stéphane : « équilibrer les différentes parties… au moins 3
+   prolongations culturelles par partie »). Pour chaque partie, des questions de culture rangées par sorte (personnage,
+   oeuvre, metier, technologie, loisir, lecture), là où les diaporamas n'en donnaient pas trois. Le super quiz (../themes.js)
+   ne prend que les sortes cochées dans « Ton parcours ». Elles se corrigent dans l'atelier des questions, comme les autres.
+   ============================================================ */
+const CULTURE_SUPER = {
+  "ce-lexique": {
+    "oeuvre": [
+      {"q": "Quelle pierre gravée a permis à Champollion de lire les hiéroglyphes ?", "r": "La pierre de Rosette", "f": ["La pierre de Carnac", "La pierre ponce"], "e": "C'est <strong>la pierre de Rosette</strong>. Le même texte y est gravé en trois écritures : Champollion a pu les comparer."},
+      {"q": "Au Moyen Âge, comment appelle-t-on les belles images peintes dans les livres écrits à la main ?", "r": "Les enluminures", "f": ["Les affiches", "Les photographies"], "e": "Ce sont <strong>les enluminures</strong>. Les moines les peignaient avec des couleurs vives, et parfois avec de l'or."},
+      {"q": "Comment s'appelle un poème dont les mots dessinent une forme, comme la pluie qui tombe ?", "r": "Un calligramme", "f": ["Une fable", "Un roman"], "e": "C'est <strong>un calligramme</strong>. Le poète Guillaume Apollinaire en a écrit beaucoup, par exemple « Il pleut »."},
+    ],
+    "technologie": [
+      {"q": "Qui a inventé en Europe l'imprimerie avec des lettres mobiles, vers 1450 ?", "r": "Gutenberg", "f": ["Louis Braille", "Thomas Edison"], "e": "C'est <strong>Gutenberg</strong>. Grâce à lui, on a pu fabriquer des livres bien plus vite qu'en les recopiant à la main."},
+      {"q": "Quelle écriture faite de points en relief permet aux aveugles de lire avec les doigts ?", "r": "Le braille", "f": ["Le morse", "Les hiéroglyphes"], "e": "C'est <strong>le braille</strong>, inventé par Louis Braille, un jeune Français aveugle."},
+      {"q": "Sur un ordinateur, quel outil souligne en rouge les mots mal écrits ?", "r": "Le correcteur d'orthographe", "f": ["La calculatrice", "L'imprimante"], "e": "C'est <strong>le correcteur d'orthographe</strong>. Mais il se trompe parfois : il faut toujours se relire."},
+    ],
+    "loisir": [
+      {"q": "Dans quel jeu forme-t-on des mots avec des lettres posées sur une grille, pour marquer des points ?", "r": "Le Scrabble", "f": ["Les dames", "Le Monopoly"], "e": "C'est <strong>le Scrabble</strong>. Les lettres rares, comme le W ou le Z, rapportent beaucoup de points."},
+      {"q": "Quel jeu consiste à retrouver des mots cachés dans une grille de lettres ?", "r": "Les mots mêlés", "f": ["Le sudoku", "Le loto"], "e": "Ce sont <strong>les mots mêlés</strong>. Les mots se cachent dans tous les sens : en ligne, en colonne et en diagonale."},
+      {"q": "Dans quel jeu devine-t-on un mot lettre par lettre, avant que le dessin ne soit terminé ?", "r": "Le pendu", "f": ["La marelle", "La bataille"], "e": "C'est <strong>le pendu</strong>. On commence souvent par les voyelles, comme le E ou le A."},
+    ],
+    "lecture": [
+      {"q": "Dans l'album <em>La Grande Fabrique de mots</em>, que faut-il faire pour pouvoir prononcer les mots ?", "r": "Il faut les acheter", "f": ["Il faut les dessiner", "Il faut les chanter"], "e": "Dans ce pays, <strong>il faut acheter les mots</strong> pour pouvoir les dire. Le petit Philéas n'en a que trois pour parler à Cybelle."},
+      {"q": "Dans les livres de Pef, quel prince mélange les mots et dit « la belle lisse poire » pour « la belle histoire » ?", "r": "Le prince de Motordu", "f": ["Le Petit Prince", "Le prince Charmant"], "e": "C'est <strong>le prince de Motordu</strong>. Il joue avec les mots qui se ressemblent, et cela fait beaucoup rire."},
+      {"q": "Quel petit garçon des livres de Goscinny et Sempé raconte sa vie à l'école avec ses copains Alceste et Clotaire ?", "r": "Le Petit Nicolas", "f": ["Tintin", "Astérix"], "e": "C'est <strong>le Petit Nicolas</strong>. Il raconte ses aventures avec ses propres mots d'enfant."},
+    ],
+  },
+  "ce-regles": {
+    "oeuvre": [
+      {"q": "Quel peintre a écrit « Ceci n'est pas une pipe » sous une pipe qu'il avait peinte ?", "r": "René Magritte", "f": ["Claude Monet", "Pablo Picasso"], "e": "C'est <strong>René Magritte</strong>. Il voulait dire que son tableau est l'image d'une pipe, pas une vraie pipe."},
+      {"q": "Quelle longue broderie du Moyen Âge raconte une histoire avec des images et des phrases en latin ?", "r": "La tapisserie de Bayeux", "f": ["La Joconde", "La tour Eiffel"], "e": "C'est <strong>la tapisserie de Bayeux</strong>. Elle raconte la conquête de l'Angleterre par Guillaume le Conquérant."},
+      {"q": "Dans quel pays peut-on voir des hiéroglyphes gravés sur les murs des temples ?", "r": "En Égypte", "f": ["En Chine", "Au Canada"], "e": "C'est <strong>en Égypte</strong>. Les hiéroglyphes sont l'écriture des anciens Égyptiens, faite de petits dessins."},
+    ],
+    "metier": [
+      {"q": "Quel métier consiste à écrire les lettres de façon très belle, à la plume ou au pinceau ?", "r": "Calligraphe", "f": ["Pompier", "Plombier"], "e": "C'est le métier de <strong>calligraphe</strong>. Chaque lettre est tracée avec soin, comme un dessin."},
+      {"q": "Quel métier consiste à relire un livre pour enlever les fautes avant qu'il soit imprimé ?", "r": "Correcteur", "f": ["Libraire", "Facteur"], "e": "C'est le métier de <strong>correcteur</strong>. Il traque les fautes d'orthographe, d'accord et de ponctuation."},
+      {"q": "Quel métier consiste à apprendre aux enfants à lire et à écrire ?", "r": "Professeur des écoles", "f": ["Boulanger", "Jardinier"], "e": "C'est le métier de <strong>professeur des écoles</strong>. Il enseigne aussi les règles d'orthographe."},
+    ],
+    "technologie": [
+      {"q": "Quel code envoie des messages avec des points et des traits ?", "r": "Le morse", "f": ["Le braille", "Le code de la route"], "e": "C'est <strong>le morse</strong>. Chaque lettre a son code : le S, par exemple, c'est trois points."},
+      {"q": "Quelle machine d'autrefois tapait les lettres sur une feuille de papier, touche après touche ?", "r": "La machine à écrire", "f": ["Le grille-pain", "La télévision"], "e": "C'est <strong>la machine à écrire</strong>. On ne pouvait pas effacer facilement : il fallait taper sans faute."},
+      {"q": "Autrefois, à l'école, avec quoi écrivait-on en le trempant dans un encrier ?", "r": "Le porte-plume", "f": ["Le feutre", "Le crayon de couleur"], "e": "C'était <strong>le porte-plume</strong>. Il fallait faire attention à ne pas faire de taches d'encre."},
+    ],
+    "loisir": [
+      {"q": "Comment appelle-t-on une phrase difficile à dire très vite, comme « Les chaussettes de l'archiduchesse… » ?", "r": "Un virelangue", "f": ["Une devinette", "Une comptine"], "e": "C'est <strong>un virelangue</strong>. Les sons qui se ressemblent font trébucher la langue."},
+      {"q": "Dans quel jeu chacun écrit-il un morceau de phrase sans voir ce que les autres ont écrit ?", "r": "Le cadavre exquis", "f": ["Le morpion", "Le pendu"], "e": "C'est <strong>le cadavre exquis</strong>. À la fin, on lit la phrase entière, souvent très drôle."},
+      {"q": "Dans quel jeu place-t-on dans une grille des mots dont on lit la définition ?", "r": "Les mots croisés", "f": ["Le sudoku", "Les dominos"], "e": "Ce sont <strong>les mots croisés</strong>. Une seule lettre fausse, et les autres mots ne tombent plus juste."},
+    ],
+    "lecture": [
+      {"q": "Quel géant de Roald Dahl parle en mélangeant les mots et souffle de beaux rêves dans les chambres des enfants ?", "r": "Le Bon Gros Géant", "f": ["Le Grand Méchant Loup", "Le Chat botté"], "e": "C'est <strong>le Bon Gros Géant</strong>. Il invente des mots extraordinaires, car il n'est jamais allé à l'école."},
+      {"q": "Qui a écrit les fables <em>Le Corbeau et le Renard</em> et <em>La Cigale et la Fourmi</em> ?", "r": "Jean de La Fontaine", "f": ["Charles Perrault", "Victor Hugo"], "e": "C'est <strong>Jean de La Fontaine</strong>. Ses fables mettent en scène des animaux pour donner une leçon."},
+      {"q": "Dans quel conte de Charles Perrault une jeune fille perd-elle une pantoufle de verre ?", "r": "Cendrillon", "f": ["Blanche-Neige", "Le Petit Chaperon rouge"], "e": "C'est <strong>Cendrillon</strong>. Le prince retrouve la jeune fille grâce à la pantoufle."},
+    ],
+  },
+  "cm-lexique": {
+    "oeuvre": [
+      {"q": "Quel manuscrit irlandais du Moyen Âge, aux lettres richement décorées, est conservé à Dublin ?", "r": "Le Livre de Kells", "f": ["La Bible de Gutenberg", "Le Code civil"], "e": "C'est <strong>le Livre de Kells</strong>. Ses premières lettres sont couvertes d'entrelacs et d'animaux."},
+      {"q": "Quel célèbre livre du XVe siècle montre, dans ses enluminures, les travaux de chaque mois de l'année ?", "r": "Les Très Riches Heures du duc de Berry", "f": ["Le Livre de Kells", "La tapisserie de Bayeux"], "e": "Ce sont <strong>les Très Riches Heures du duc de Berry</strong>. On y voit les paysans au travail devant les châteaux."},
+      {"q": "Quelle suite de six tapisseries, au musée de Cluny, porte l'inscription « À mon seul désir » ?", "r": "La Dame à la licorne", "f": ["La tapisserie de Bayeux", "Le Radeau de la Méduse"], "e": "C'est <strong>la Dame à la licorne</strong>. Cinq tapisseries montrent les cinq sens ; la sixième garde son mystère."},
+    ],
+    "technologie": [
+      {"q": "À la fin du XVIIIe siècle, quelle invention de Claude Chappe transmettait des messages avec des bras articulés, en haut de tours ?", "r": "Le télégraphe optique", "f": ["Le téléphone", "La radio"], "e": "C'est <strong>le télégraphe optique</strong>. Chaque position des bras voulait dire une lettre ou un mot."},
+      {"q": "Comment s'appelle la disposition des lettres des claviers français, qui commence par A, Z, E, R, T, Y ?", "r": "AZERTY", "f": ["QWERTY", "ABCDEF"], "e": "C'est le clavier <strong>AZERTY</strong>, nommé d'après ses six premières lettres."},
+      {"q": "Quel outil d'écriture, mis au point par László Biró, a remplacé le porte-plume ?", "r": "Le stylo à bille", "f": ["Le crayon à papier", "Le pinceau"], "e": "C'est <strong>le stylo à bille</strong>. Une petite bille au bout du stylo dépose l'encre sur le papier."},
+    ],
+    "loisir": [
+      {"q": "Quel championnat d'orthographe, créé par Bernard Pivot, réunissait chaque année des milliers de joueurs autour d'une dictée ?", "r": "Les Dicos d'or", "f": ["Le Tour de France", "Les Jeux olympiques"], "e": "Ce sont <strong>les Dicos d'or</strong>. La dictée finale était retransmise à la télévision."},
+      {"q": "Comment appelle-t-on un mot qui se lit de la même façon dans les deux sens, comme « kayak » ?", "r": "Un palindrome", "f": ["Une anagramme", "Un synonyme"], "e": "C'est <strong>un palindrome</strong>. « Radar » et « Laval » en sont aussi."},
+      {"q": "Quel jeu télévisé demande de former le mot le plus long avec des lettres tirées au hasard ?", "r": "Des chiffres et des lettres", "f": ["Fort Boyard", "Le Juste Prix"], "e": "C'est <strong>Des chiffres et des lettres</strong>, l'un des plus anciens jeux de la télévision française."},
+    ],
+    "lecture": [
+      {"q": "Qui a écrit <em>Le Petit Prince</em> ?", "r": "Antoine de Saint-Exupéry", "f": ["Jules Verne", "Victor Hugo"], "e": "C'est <strong>Antoine de Saint-Exupéry</strong>, qui était aussi aviateur. Il a dessiné lui-même les illustrations."},
+      {"q": "Dans le roman de Jules Verne, en combien de jours Phileas Fogg doit-il faire le tour du monde ?", "r": "En quatre-vingts jours", "f": ["En dix jours", "En trois ans"], "e": "Il doit le faire <strong>en quatre-vingts jours</strong>, pour gagner un pari."},
+      {"q": "Dans le roman de Roald Dahl, quel don Matilda a-t-elle, en plus d'adorer lire ?", "r": "Elle fait bouger les objets par la pensée", "f": ["Elle parle aux animaux", "Elle devient invisible"], "e": "<strong>Elle fait bouger les objets par la pensée</strong>. Elle a appris à lire toute seule, très jeune."},
+    ],
+  },
+  "cm-regles": {
+    "personnage": [
+      {"q": "Quel cardinal a fondé l'Académie française en 1635 ?", "r": "Richelieu", "f": ["Mazarin", "Colbert"], "e": "C'est <strong>Richelieu</strong>, ministre de Louis XIII. L'Académie veille depuis sur la langue française."},
+      {"q": "Quel éditeur a créé les dictionnaires dont l'emblème est une semeuse qui souffle sur un pissenlit ?", "r": "Pierre Larousse", "f": ["Émile Littré", "Jules Ferry"], "e": "C'est <strong>Pierre Larousse</strong>. Sa devise est « Je sème à tout vent »."},
+      {"q": "Quel roi a imposé le français dans les textes officiels, en 1539 ?", "r": "François Ier", "f": ["Louis XIV", "Henri IV"], "e": "C'est <strong>François Ier</strong>, par l'ordonnance de Villers-Cotterêts. Avant, ces textes étaient souvent en latin."},
+    ],
+    "oeuvre": [
+      {"q": "Quel recueil de Guillaume Apollinaire réunit des poèmes dessinés, comme « Il pleut » ?", "r": "<em>Calligrammes</em>", "f": ["<em>Les Fables</em>", "<em>Les Misérables</em>"], "e": "C'est <strong><em>Calligrammes</em></strong>, publié en 1918. Les vers y prennent la forme de ce dont ils parlent."},
+      {"q": "Quel artiste niçois est célèbre pour ses tableaux couverts de phrases écrites à la main, en blanc sur fond noir ?", "r": "Ben", "f": ["Henri Matisse", "Marc Chagall"], "e": "C'est <strong>Ben</strong>. Ses phrases, souvent drôles, font réfléchir sur l'art."},
+      {"q": "Où se trouve le « mur des je t'aime », couvert de cette phrase écrite dans plus de deux cents langues ?", "r": "À Paris, à Montmartre", "f": ["À Lyon", "À Marseille"], "e": "Il se trouve <strong>à Paris, à Montmartre</strong>. Des visiteurs du monde entier y cherchent leur langue."},
+    ],
+    "metier": [
+      {"q": "Comment s'appelle le métier de ceux qui écrivent les dictionnaires ?", "r": "Lexicographe", "f": ["Géographe", "Photographe"], "e": "C'est le métier de <strong>lexicographe</strong>. Il choisit les mots, leur orthographe et leurs définitions."},
+      {"q": "Quel métier consiste à faire passer un texte d'une langue dans une autre ?", "r": "Traducteur", "f": ["Imprimeur", "Facteur"], "e": "C'est le métier de <strong>traducteur</strong>. Il doit connaître parfaitement les deux langues."},
+      {"q": "Dans une imprimerie d'autrefois, qui assemblait une à une les petites lettres de plomb pour former les lignes ?", "r": "Le typographe", "f": ["Le relieur", "Le libraire"], "e": "C'était <strong>le typographe</strong>. Il plaçait les lettres à l'envers, pour qu'elles s'impriment à l'endroit."},
+    ],
+    "technologie": [
+      {"q": "Sur un téléphone, quel outil propose de finir les mots qu'on commence à taper ?", "r": "La saisie prédictive", "f": ["La boussole", "La lampe de poche"], "e": "C'est <strong>la saisie prédictive</strong>. Elle devine le mot, mais pas toujours le bon accord !"},
+      {"q": "En quelle matière étaient les lettres mobiles de l'imprimerie de Gutenberg ?", "r": "En métal", "f": ["En papier", "En verre"], "e": "Elles étaient <strong>en métal</strong>, un mélange de plomb et d'autres métaux, coulé dans des moules."},
+      {"q": "Quelle matière, inventée en Chine, a remplacé peu à peu le parchemin pour écrire ?", "r": "Le papier", "f": ["Le plastique", "Le verre"], "e": "C'est <strong>le papier</strong>. Il coûtait bien moins cher que le parchemin, fait de peau d'animal."},
+    ],
+    "loisir": [
+      {"q": "Quel jeu consiste à mélanger les lettres d'un mot pour en former un autre, comme « chien » et « niche » ?", "r": "L'anagramme", "f": ["Le palindrome", "Le virelangue"], "e": "C'est <strong>l'anagramme</strong>. « Marie » et « aimer » sont aussi des anagrammes."},
+      {"q": "Comment s'appelle une devinette où des dessins et des lettres forment un mot, comme un chat et un pot pour « chapeau » ?", "r": "Un rébus", "f": ["Un calligramme", "Un poème"], "e": "C'est <strong>un rébus</strong>. On lit les images à voix haute pour trouver le mot."},
+      {"q": "Quel jeu de lettres, devenu très populaire en 2022, demande de trouver un mot de cinq lettres en six essais ?", "r": "Wordle", "f": ["Tetris", "Minecraft"], "e": "C'est <strong>Wordle</strong>. Des couleurs indiquent les lettres bien placées et les lettres mal placées."},
+    ],
+    "lecture": [
+      {"q": "Quel roman de Victor Hugo raconte l'histoire de Jean Valjean et de Cosette ?", "r": "<em>Les Misérables</em>", "f": ["<em>Le Petit Prince</em>", "<em>Notre-Dame de Paris</em>"], "e": "C'est <strong><em>Les Misérables</em></strong>, publié en 1862. Jean Valjean a été condamné pour avoir volé un pain."},
+      {"q": "Dans le roman de Lewis Carroll, quelle petite fille suit un lapin blanc et tombe dans son terrier ?", "r": "Alice", "f": ["Wendy", "Heidi"], "e": "C'est <strong>Alice</strong>, qui arrive au pays des merveilles. Le livre est plein de jeux de mots."},
+      {"q": "Quel pantin de bois, créé par Collodi, voit son nez s'allonger quand il ment ?", "r": "Pinocchio", "f": ["Tintin", "Peter Pan"], "e": "C'est <strong>Pinocchio</strong>. Il rêve de devenir un vrai petit garçon."},
+    ],
+  },
+  "65-lexique": {
+    "oeuvre": [
+      {"q": "Quelle pierre gravée, découverte en Égypte en 1799, a permis à Champollion de déchiffrer les hiéroglyphes ?", "r": "La pierre de Rosette", "f": ["Le Code de Hammurabi", "La stèle de Carnac"], "e": "C'est <strong>la pierre de Rosette</strong>. Un même texte y est gravé en hiéroglyphes, en démotique et en grec ancien."},
+      {"q": "Quel texte de lois babylonien, gravé sur une grande stèle de basalte, est exposé au musée du Louvre ?", "r": "Le Code de Hammurabi", "f": ["La pierre de Rosette", "La Déclaration des droits de l'homme"], "e": "C'est <strong>le Code de Hammurabi</strong>, gravé en écriture cunéiforme il y a près de quatre mille ans."},
+      {"q": "Quel est le premier grand livre imprimé en Europe par Gutenberg, vers 1455 ?", "r": "La Bible", "f": ["<em>Le Roman de Renart</em>", "L'<em>Encyclopédie</em>"], "e": "C'est <strong>la Bible</strong>, imprimée en latin. Il en reste aujourd'hui moins de cinquante exemplaires."},
+    ],
+    "metier": [
+      {"q": "Quel spécialiste étudie l'origine et l'histoire des mots ?", "r": "L'étymologiste", "f": ["L'entomologiste", "L'archéologue"], "e": "C'est <strong>l'étymologiste</strong>. Il retrouve, par exemple, le mot latin d'où vient un mot français."},
+      {"q": "Comment s'appelle le spécialiste qui déchiffre les écritures anciennes, comme celles des manuscrits du Moyen Âge ?", "r": "Le paléographe", "f": ["Le paléontologue", "Le géographe"], "e": "C'est <strong>le paléographe</strong>. Il sait lire des écritures et des abréviations oubliées."},
+      {"q": "Quel métier consiste à assembler les pages d'un livre et à lui fabriquer une couverture ?", "r": "Relieur", "f": ["Imprimeur", "Éditeur"], "e": "C'est le métier de <strong>relieur</strong>. Il coud les cahiers de pages et pose une couverture solide."},
+    ],
+    "technologie": [
+      {"q": "Quelle invention de Samuel Morse permettait d'envoyer des messages par un fil électrique, dès les années 1840 ?", "r": "Le télégraphe électrique", "f": ["Le téléphone", "La radio"], "e": "C'est <strong>le télégraphe électrique</strong>. Les lettres y sont codées en points et en traits."},
+      {"q": "Quelle disposition des touches est utilisée sur les claviers anglais et américains ?", "r": "QWERTY", "f": ["AZERTY", "ABCDEF"], "e": "C'est le clavier <strong>QWERTY</strong>. Le clavier français AZERTY en est une variante."},
+      {"q": "Quelle encyclopédie en ligne, créée en 2001, est écrite par des milliers de bénévoles ?", "r": "Wikipédia", "f": ["YouTube", "Google Maps"], "e": "C'est <strong>Wikipédia</strong>. Tout le monde peut la corriger : il faut donc vérifier ses sources."},
+    ],
+    "loisir": [
+      {"q": "Comment s'appelle un texte écrit sans jamais employer une certaine lettre ?", "r": "Un lipogramme", "f": ["Un palindrome", "Un acrostiche"], "e": "C'est <strong>un lipogramme</strong>. Georges Perec a écrit tout un roman sans la lettre e."},
+      {"q": "Comment s'appelle un poème dont les premières lettres des vers, lues de haut en bas, forment un mot ?", "r": "Un acrostiche", "f": ["Un calligramme", "Un haïku"], "e": "C'est <strong>un acrostiche</strong>. On peut ainsi cacher un prénom dans un poème."},
+      {"q": "Quel groupe d'écrivains, fondé en 1960 par Raymond Queneau, invente des jeux d'écriture à contraintes ?", "r": "L'Oulipo", "f": ["La Pléiade", "L'Académie française"], "e": "C'est <strong>l'Oulipo</strong>, l'Ouvroir de littérature potentielle. Ses membres écrivent en s'imposant des règles."},
+    ],
+    "lecture": [
+      {"q": "Dans quel roman de Jules Verne le professeur Lidenbrock déchiffre-t-il un vieux message codé qui l'entraîne sous terre ?", "r": "<em>Voyage au centre de la Terre</em>", "f": ["<em>Vingt mille lieues sous les mers</em>", "<em>Le Tour du monde en quatre-vingts jours</em>"], "e": "C'est <strong><em>Voyage au centre de la Terre</em></strong>. Le message, écrit en lettres anciennes, indique l'entrée d'un volcan."},
+      {"q": "Dans la saga <em>Harry Potter</em>, comment s'appelle l'école de sorcellerie ?", "r": "Poudlard", "f": ["Narnia", "Neverland"], "e": "C'est <strong>Poudlard</strong>. En anglais, elle s'appelle Hogwarts : les traducteurs ont inventé un nom français."},
+      {"q": "Quel poète grec a raconté, dans l'<em>Odyssée</em>, le long retour d'Ulysse ?", "r": "Homère", "f": ["Virgile", "Ovide"], "e": "C'est <strong>Homère</strong>. Son récit a donné le mot « odyssée », qui désigne un long voyage plein d'aventures."},
+    ],
+  },
+  "65-regles": {
+    "oeuvre": [
+      {"q": "Quel tableau de René Magritte porte l'inscription « Ceci n'est pas une pipe » ?", "r": "<em>La Trahison des images</em>", "f": ["<em>Le Fils de l'homme</em>", "<em>La Persistance de la mémoire</em>"], "e": "C'est <strong><em>La Trahison des images</em></strong>. Le mot et l'image ne sont pas la chose elle-même."},
+      {"q": "Quel peintre cubiste a collé, comme Picasso, des morceaux de journaux et des lettres dans ses tableaux ?", "r": "Georges Braque", "f": ["Claude Monet", "Auguste Renoir"], "e": "C'est <strong>Georges Braque</strong>. À partir de 1912, il invente avec Picasso les papiers collés."},
+      {"q": "Quelle sculpture de Robert Indiana, faite de quatre lettres empilées, est devenue célèbre dans le monde entier ?", "r": "<em>LOVE</em>", "f": ["<em>STOP</em>", "<em>HELLO</em>"], "e": "C'est <strong><em>LOVE</em></strong>. Ses lettres rouges, avec un O penché, ont été reproduites partout."},
+    ],
+    "metier": [
+      {"q": "Quel métier consiste à écrire des articles pour un journal ?", "r": "Journaliste", "f": ["Libraire", "Bibliothécaire"], "e": "C'est le métier de <strong>journaliste</strong>. Ses textes sont relus avant d'être publiés."},
+      {"q": "Dans une maison d'édition, qui choisit les textes à publier et suit la fabrication des livres ?", "r": "L'éditeur", "f": ["L'imprimeur", "Le relieur"], "e": "C'est <strong>l'éditeur</strong>. Il travaille avec l'auteur, le correcteur et l'imprimeur."},
+      {"q": "Quel métier consiste à prêter des livres et à conseiller les lecteurs dans une médiathèque ?", "r": "Bibliothécaire", "f": ["Libraire", "Éditeur"], "e": "C'est le métier de <strong>bibliothécaire</strong>. Le libraire, lui, vend les livres."},
+    ],
+    "technologie": [
+      {"q": "Dans un logiciel de traitement de texte, quel outil corrige aussi les fautes d'accord ?", "r": "Le correcteur grammatical", "f": ["Le tableur", "Le navigateur"], "e": "C'est <strong>le correcteur grammatical</strong>. Il repère beaucoup d'erreurs, mais pas toutes."},
+      {"q": "Comment s'appelle la technique qui transforme la photo d'une page en texte que l'on peut modifier ?", "r": "La reconnaissance de caractères", "f": ["La compression", "La retouche photo"], "e": "C'est <strong>la reconnaissance de caractères</strong>. L'ordinateur reconnaît la forme de chaque lettre."},
+      {"q": "Quelle machine du XIXe siècle a fait connaître le clavier QWERTY ?", "r": "La machine à écrire", "f": ["Le télégraphe", "Le phonographe"], "e": "C'est <strong>la machine à écrire</strong>. Les ordinateurs ont gardé la disposition de son clavier."},
+    ],
+    "loisir": [
+      {"q": "Comment appelle-t-on une phrase qui contient toutes les lettres de l'alphabet ?", "r": "Un pangramme", "f": ["Un palindrome", "Un lipogramme"], "e": "C'est <strong>un pangramme</strong>, par exemple : « Portez ce vieux whisky au juge blond qui fume »."},
+      {"q": "Dans quel jeu de société faut-il faire deviner un mot sans prononcer les mots interdits écrits sur la carte ?", "r": "Taboo", "f": ["Monopoly", "Cluedo"], "e": "C'est <strong>Taboo</strong>. Il faut trouver d'autres mots, des synonymes ou des définitions."},
+      {"q": "Comment s'appelle un jeu de mots qui joue sur deux sens d'un mot, ou sur deux mots qui se prononcent de la même façon ?", "r": "Un calembour", "f": ["Un proverbe", "Une comparaison"], "e": "C'est <strong>un calembour</strong>. Les homophones, comme « verre » et « vert », en fournissent beaucoup."},
+    ],
+    "lecture": [
+      {"q": "Quel roman de Daniel Defoe raconte la vie d'un naufragé seul sur une île ?", "r": "<em>Robinson Crusoé</em>", "f": ["<em>L'Île au trésor</em>", "<em>Moby Dick</em>"], "e": "C'est <strong><em>Robinson Crusoé</em></strong>. Il vit vingt-huit ans sur son île."},
+      {"q": "Dans le conte de Perrault, que sème le Petit Poucet la première fois, pour retrouver son chemin ?", "r": "Des cailloux blancs", "f": ["Des miettes de pain", "Des plumes"], "e": "Il sème <strong>des cailloux blancs</strong>. La deuxième fois, ce sont des miettes de pain, que les oiseaux mangent."},
+      {"q": "Dans quelle pièce de Molière un bourgeois découvre-t-il qu'il fait de la prose sans le savoir ?", "r": "<em>Le Bourgeois gentilhomme</em>", "f": ["<em>L'Avare</em>", "<em>Le Malade imaginaire</em>"], "e": "C'est <strong><em>Le Bourgeois gentilhomme</em></strong>. Monsieur Jourdain prend des leçons pour parler comme les nobles."},
+    ],
+  },
+  "43-lexique": {
+    "oeuvre": [
+      {"q": "Quel grand ouvrage du XVIIIe siècle, dirigé par Diderot et d'Alembert, voulait rassembler tous les savoirs ?", "r": "L'<em>Encyclopédie</em>", "f": ["Le <em>Dictionnaire de l'Académie</em>", "Le <em>Code civil</em>"], "e": "C'est <strong>l'<em>Encyclopédie</em></strong>, publiée à partir de 1751. Ses articles diffusent les idées des Lumières."},
+      {"q": "En quelle année paraît la première édition du <em>Dictionnaire de l'Académie française</em> ?", "r": "En 1694", "f": ["En 1539", "En 1789"], "e": "Elle paraît <strong>en 1694</strong>, près de soixante ans après la création de l'Académie."},
+      {"q": "Quel jeune artiste new-yorkais signait ses premiers graffitis « SAMO » avant de devenir un peintre célèbre ?", "r": "Jean-Michel Basquiat", "f": ["Andy Warhol", "Keith Haring"], "e": "C'est <strong>Jean-Michel Basquiat</strong>. Ses tableaux mêlent dessins, mots et listes barrées."},
+    ],
+    "metier": [
+      {"q": "Quel métier consiste à dessiner de nouveaux caractères d'imprimerie, comme les polices des ordinateurs ?", "r": "Dessinateur de caractères", "f": ["Imprimeur", "Webmestre"], "e": "C'est le métier de <strong>dessinateur de caractères</strong>. Chaque police doit rester lisible, même en petit."},
+      {"q": "Quel métier consiste à traduire un discours à voix haute, en direct, d'une langue dans une autre ?", "r": "Interprète", "f": ["Rédacteur", "Correcteur"], "e": "C'est le métier d'<strong>interprète</strong>. Le traducteur, lui, travaille sur des textes écrits."},
+      {"q": "Quel métier consiste à écrire les textes et les slogans des publicités ?", "r": "Concepteur-rédacteur", "f": ["Graphiste", "Imprimeur"], "e": "C'est le métier de <strong>concepteur-rédacteur</strong>. Il joue souvent avec les mots pour être remarqué."},
+    ],
+    "technologie": [
+      {"q": "Quel code informatique attribue un numéro à chaque caractère de presque toutes les écritures du monde ?", "r": "L'Unicode", "f": ["Le morse", "Le braille"], "e": "C'est <strong>l'Unicode</strong>. Grâce à lui, un « é » ou un idéogramme chinois s'affiche partout de la même façon."},
+      {"q": "Quel service de traduction automatique en ligne Google a-t-il lancé en 2006 ?", "r": "Google Traduction", "f": ["Google Maps", "Gmail"], "e": "C'est <strong>Google Traduction</strong>. Il progresse beaucoup, mais fait encore des contresens."},
+      {"q": "Quel jeune Français aveugle a publié, en 1829, une écriture faite de points en relief ?", "r": "Louis Braille", "f": ["Valentin Haüy", "Samuel Morse"], "e": "C'est <strong>Louis Braille</strong>. Il avait perdu la vue enfant, après un accident dans l'atelier de son père."},
+    ],
+    "loisir": [
+      {"q": "Quel livre de Raymond Queneau raconte quatre-vingt-dix-neuf fois la même petite histoire, de façons différentes ?", "r": "<em>Exercices de style</em>", "f": ["<em>Zazie dans le métro</em>", "<em>La Disparition</em>"], "e": "C'est <strong><em>Exercices de style</em></strong>. Une scène banale dans un autobus y est racontée dans tous les tons."},
+      {"q": "Comment s'appelle le roman de Georges Perec écrit sans la lettre e ?", "r": "<em>La Disparition</em>", "f": ["<em>Les Choses</em>", "<em>Exercices de style</em>"], "e": "C'est <strong><em>La Disparition</em></strong>. Plus de trois cents pages sans un seul e."},
+      {"q": "Dans quel jeu de société fait-on deviner des mots en les dessinant ?", "r": "Pictionary", "f": ["Scrabble", "Uno"], "e": "C'est <strong>Pictionary</strong>. Il est interdit d'écrire des lettres ou des chiffres sur le dessin."},
+    ],
+    "lecture": [
+      {"q": "Dans <em>1984</em>, de George Orwell, comment s'appelle la langue appauvrie que le régime impose ?", "r": "La novlangue", "f": ["L'espéranto", "Le latin"], "e": "C'est <strong>la novlangue</strong>. En supprimant des mots, le pouvoir veut empêcher les gens de penser."},
+      {"q": "Quel écrivain a inventé des langues entières, comme l'elfique, pour <em>Le Seigneur des anneaux</em> ?", "r": "J. R. R. Tolkien", "f": ["J. K. Rowling", "Jules Verne"], "e": "C'est <strong>J. R. R. Tolkien</strong>, professeur de langues anciennes à Oxford."},
+      {"q": "Dans <em>La Dernière Classe</em>, d'Alphonse Daudet, quelle leçon le maître donne-t-il pour la dernière fois en Alsace ?", "r": "Une leçon de français", "f": ["Une leçon de calcul", "Une leçon de musique"], "e": "C'est <strong>une leçon de français</strong>. Après la défaite de 1871, l'allemand doit être enseigné à la place."},
+    ],
+  },
+  "43-regles": {
+    "oeuvre": [
+      {"q": "Quel mouvement artistique, avec Tristan Tzara, fabriquait des poèmes avec des mots tirés au hasard d'un chapeau ?", "r": "Le dadaïsme", "f": ["L'impressionnisme", "Le romantisme"], "e": "C'est <strong>le dadaïsme</strong>, né pendant la Première Guerre mondiale. Il se moque des règles de l'art."},
+      {"q": "Quel artiste du pop art a peint les boîtes de soupe Campbell, avec leur étiquette ?", "r": "Andy Warhol", "f": ["Roy Lichtenstein", "Jackson Pollock"], "e": "C'est <strong>Andy Warhol</strong>. Il fait entrer les objets de la vie courante dans les musées."},
+      {"q": "Quel peintre du pop art a peint des tableaux comme des cases de bande dessinée, avec des bulles et des onomatopées ?", "r": "Roy Lichtenstein", "f": ["Andy Warhol", "Keith Haring"], "e": "C'est <strong>Roy Lichtenstein</strong>. Son tableau <em>Whaam!</em> reprend une explosion de bande dessinée."},
+    ],
+    "metier": [
+      {"q": "Quel métier consiste à écrire l'histoire et les dialogues d'un film ?", "r": "Scénariste", "f": ["Monteur", "Producteur"], "e": "C'est le métier de <strong>scénariste</strong>. Son texte guide les acteurs et le réalisateur."},
+      {"q": "Dans un journal, qui relit les articles pour corriger l'orthographe et la grammaire ?", "r": "Le correcteur", "f": ["Le reporter", "Le photographe"], "e": "C'est <strong>le correcteur</strong>. Il vérifie aussi les noms propres et la ponctuation."},
+      {"q": "Quel métier consiste à écrire les paroles des chansons ?", "r": "Parolier", "f": ["Compositeur", "Ingénieur du son"], "e": "C'est le métier de <strong>parolier</strong>. Le compositeur, lui, écrit la musique."},
+    ],
+    "technologie": [
+      {"q": "Quel code informatique de 1963, à l'origine, ne contenait pas les lettres accentuées ?", "r": "L'ASCII", "f": ["L'Unicode", "Le HTML"], "e": "C'est <strong>l'ASCII</strong>, conçu aux États-Unis. Les accents français ont dû attendre d'autres codes."},
+      {"q": "Quel langage sert à écrire les pages web ?", "r": "Le HTML", "f": ["Le morse", "Le braille"], "e": "C'est <strong>le HTML</strong>. Il décrit les titres, les paragraphes et les liens d'une page."},
+      {"q": "Quelle machine les armées allemandes utilisaient-elles pour chiffrer leurs messages pendant la Seconde Guerre mondiale ?", "r": "Enigma", "f": ["Colossus", "Le Minitel"], "e": "C'est <strong>Enigma</strong>. Les Alliés, avec le mathématicien Alan Turing, ont réussi à percer son code."},
+    ],
+    "loisir": [
+      {"q": "Dans quel jeu chacun dit-il un mot qui commence par la dernière syllabe du mot précédent ?", "r": "Marabout, bout de ficelle", "f": ["Pierre, feuille, ciseaux", "Ni oui ni non"], "e": "C'est <strong>marabout, bout de ficelle</strong>. Marabout, bout de ficelle, selle de cheval…"},
+      {"q": "Comment appelle-t-on un mot inventé en soudant deux mots, comme « franglais » ?", "r": "Un mot-valise", "f": ["Un homonyme", "Un antonyme"], "e": "C'est <strong>un mot-valise</strong> : « franglais » réunit « français » et « anglais »."},
+      {"q": "Dans quel jeu de société deux équipes retrouvent-elles des mots grâce à des indices d'un seul mot ?", "r": "Codenames", "f": ["Risk", "Catan"], "e": "C'est <strong>Codenames</strong>. Un seul indice doit faire penser à plusieurs mots à la fois."},
+    ],
+    "lecture": [
+      {"q": "Dans la pièce d'Edmond Rostand, qu'écrit Cyrano à Roxane, au nom de Christian ?", "r": "Des lettres d'amour", "f": ["Des recettes", "Des chansons militaires"], "e": "Il écrit <strong>des lettres d'amour</strong>. Roxane aime l'âme de ces lettres sans savoir qui les a écrites."},
+      {"q": "Quel recueil de poèmes de Charles Baudelaire, publié en 1857, a été condamné par la justice ?", "r": "<em>Les Fleurs du mal</em>", "f": ["<em>Les Contemplations</em>", "<em>Alcools</em>"], "e": "C'est <strong><em>Les Fleurs du mal</em></strong>. Six poèmes ont été interdits pendant près d'un siècle."},
+      {"q": "Quel roman de Ray Bradbury imagine un monde où les pompiers brûlent les livres ?", "r": "<em>Fahrenheit 451</em>", "f": ["<em>1984</em>", "<em>Le Meilleur des mondes</em>"], "e": "C'est <strong><em>Fahrenheit 451</em></strong>, la température à laquelle le papier s'enflamme."},
+    ],
+  },
 };
