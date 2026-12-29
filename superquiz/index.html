@@ -10,7 +10,7 @@
   <meta name="description" content="Le super quiz de Mneméducation : français, mathématiques, sciences, histoire, géographie, culture et arts, du CE1 à la 3e." />
   <link rel="icon" href="icone.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#22352b" />
-  <link rel="stylesheet" href="style.css?v=11" />
+  <link rel="stylesheet" href="style.css?v=12" />
   <!-- le compte : le même service que les applications Mneméducation (connexion par e-mail) -->
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -76,6 +76,10 @@
         <button type="button" class="quitter" id="voix-btn" title="La voix lit les questions et les corrections">🔊 Voix</button>
         <button type="button" class="quitter" id="quitter">✕ Arrêter</button>
       </div>
+      <div class="cat-haut" id="cat-haut"></div>
+      <div class="sq-attente hidden" id="sq-attente">Un instant : la question s'ouvre dans son application…</div>
+      <div class="sq-msg hidden" id="sq-msg"></div>
+      <div class="sq-cadres" id="sq-cadres"></div>
       <div class="ardoise" id="ardoise">
         <div class="cat" id="cat"></div>
         <div class="sq-ctx hidden" id="ctx"></div>
@@ -121,10 +125,10 @@
     </section>
   </main>
 
-  <script src="../version.js?v=184"></script>
+  <script src="../version.js?v=185"></script>
 
   <script defer src="../prononciation.js?v=9"></script>
-  <script defer src="app.js?v=23"></script>
+  <script defer src="app.js?v=24"></script>
   <script defer src="../loupe.js?v=1"></script>
 </body>
 </html>

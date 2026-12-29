@@ -166,3 +166,13 @@ main { padding:20px 14px 40px; }
 .sq-rep { color:#ffe17a; font-weight:700; border-bottom:2px solid #ffe17a; }
 .sq-phrase { display:block; margin-top:12px; color:#ffe17a; font-size:.92em; }
 .haut-jeu .quitter + .quitter { margin-left:0; }
+
+/* v12 (30 déc. 2026) : la question se joue dans la page de son appli, dans un cadre */
+.cat-haut { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 8px; font-family:Arial,sans-serif; }
+.sq-badge { color:#fff; font:700 .82rem Arial,sans-serif; padding:5px 12px; border-radius:14px; letter-spacing:.03em; }
+.sq-num-haut { font:.8rem monospace; color:var(--muted); }
+.sq-cadre { display:block; width:100%; height:620px; border:0; border-radius:10px; background:transparent; }
+.sq-cadre.hidden { display:none; }
+.sq-attente { padding:40px 10px; text-align:center; color:var(--muted); font-family:Arial,sans-serif; }
+.sq-msg { margin:0 0 8px; padding:8px 12px; border-radius:8px; background:#fff4d6; font-family:Arial,sans-serif; }
+#jeu.panneau { max-width:1240px; }

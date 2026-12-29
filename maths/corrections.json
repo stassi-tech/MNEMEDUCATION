@@ -1,7 +1,7 @@
 {
  "app": "maths",
- "atelier": "v18",
- "maj": "2026-12-29",
+ "atelier": "v20",
+ "maj": "2026-12-29T23:38:37.274Z",
  "racines": [
   "QUIZ",
   "ARCHI_QUESTIONS",
@@ -2689,6 +2689,17 @@
     "La règle est que la boule va toujours tout droit",
     "La règle est que la boule tourne en cercle"
    ]
+  },
+  "qmkxnjs": {
+   "r": "1 sur 6",
+   "f": [
+    "1 sur 3",
+    "3 sur 6"
+   ],
+   "p": "La probabilité d'obtenir 3 en lançant un dé à 6 faces est <strong>1 sur 6</strong>.",
+   "x": "Une face favorable sur 6 : <strong>1 sur 6</strong>.",
+   "e": "<span class=\"mnemo-phrase\">La probabilité d'obtenir 3 en lançant un dé à 6 faces est <strong>1 sur 6</strong>.</span> Une face favorable sur 6 : <strong>1 sur 6</strong>."
   }
- }
+ },
+ "ajouts": []
 }

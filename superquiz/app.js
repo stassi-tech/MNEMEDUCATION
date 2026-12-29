@@ -39,7 +39,12 @@
    - la matière précise : Français · Orthographe, Grammaire ou Textes ;
    - la voix lit la question et les réponses, puis, après la réponse, la phrase complète et l'explication ;
    - après la réponse, la phrase complète apparaît au tableau (le trou rempli, ou la phrase-réponse de l'appli). */
-const APP_VERSION = 'v22';
+/* v23 (30 déc. 2026, demande de Stéphane : « pourquoi une page différente ? j'utiliserais exactement les mêmes pages ») :
+   chaque question se joue DANS LA PAGE DE SON APPLI, ouverte dans un cadre (?sq=1, voir corrections.js) : même tableau,
+   même étiquette, même voix, même correction. Le super quiz garde au-dessus son bandeau : la roue, la question n sur N,
+   le score, la matière et le numéro. Les questions de grammaire (et une question que l'appli ne retrouve pas) restent
+   montrées par le super quiz lui-même. */
+const APP_VERSION = 'v23';
 const $ = (id) => document.getElementById(id);
 const CATS = {
   fr: { nom: 'Français', court: 'Français', coul: '#9a5b2a' },
@@ -494,6 +499,71 @@ function dire(t) {
   setTimeout(() => speechSynthesis.speak(u), 120);
 }
 const texteDit = (h) => { const z = document.createElement('div'); z.innerHTML = h; z.querySelectorAll('.sq-imgs, figure, .sq-type').forEach((x) => x.remove()); z.querySelectorAll('.sq-phrase').forEach((x) => x.prepend(' ')); return z.textContent.replace(/\s+/g, ' ').trim(); };
+/* ---------- v23 : les cadres des applis ---------- */
+const CADRES = {}, APPS_CADRE = new Set(['histogeo', 'sciences', 'maths', 'textes', 'ortho']);
+function cadre(app) {
+  if (CADRES[app]) return CADRES[app];
+  const f = document.createElement('iframe');
+  f.className = 'sq-cadre hidden'; f.dataset.app = app; f.title = `Question de l'application ${SOUS[app] || app}`;
+  f.src = `../${app}/index.html?sq=1`;
+  $('sq-cadres').appendChild(f);
+  return (CADRES[app] = new Promise((ok) => {
+    const t0 = Date.now();
+    const essai = () => { try { const w = f.contentWindow; if (w && w.MNEMO_SQ && w.MNEMO_SQ.pret) { ok(f); return; } } catch (e) {} if (Date.now() - t0 < 25000) setTimeout(essai, 200); else ok(null); };
+    essai();
+  }));
+}
+window.MNEMO_SQ_HOTE = {
+  rep(juste) { if (!P || !P.q || P.qRepondue) return; P.qRepondue = true; const m = compteReponse(juste); $('sq-msg').innerHTML = m; $('sq-msg').classList.toggle('hidden', !m); majEntete(); },
+  suivant() { if (P && P.qRepondue) $('suivant').click(); },
+  hauteur(chemin, h) { const app = (String(chemin).match(/\/(histogeo|sciences|maths|textes|ortho)\//) || [])[1]; const f = document.querySelector(`.sq-cadre[data-app="${app}"]`); if (f && h > 200) f.style.height = `${h}px`; },
+};
+function majEntete() {
+  $('progression').textContent = progression();
+  $('score').textContent = `${P.bonnes} bonne${P.bonnes > 1 ? 's' : ''} réponse${P.bonnes > 1 ? 's' : ''}`;
+  majCamembert();
+}
+/* le score d'une réponse (commun aux deux affichages) ; rend le message du grand défi */
+function compteReponse(juste) {
+  const [id, c] = P.q;
+  P.n += 1; P.parCat[c][1] += 1;
+  note(id, juste);
+  if (juste) { P.bonnes += 1; P.parCat[c][0] += 1; }
+  let msg = '';
+  if (P.mode === 'defi' && juste && !P.parts[c]) {
+    P.points[c] += 1;
+    if (P.points[c] >= PARTS_POUR_GAGNER) { P.parts[c] = true; msg = `<strong>🎉 Tu gagnes la part ${CATS[c].nom} !</strong>`; }
+    else msg = `Encore ${PARTS_POUR_GAGNER - P.points[c]} bonne réponse en ${CATS[c].nom} pour gagner sa part.`;
+  }
+  return msg;
+}
+async function dansLAppli(q) {
+  const [id, c, niv] = q, l = (window.SQ_LIENS || {})[id];
+  if (!l || !APPS_CADRE.has(l[0])) return false;
+  const app = l[0];
+  $('ardoise').classList.add('hidden'); $('reponses').classList.add('hidden'); $('correction').classList.add('hidden'); $('suivant').classList.add('hidden');
+  $('sq-msg').classList.add('hidden');
+  document.querySelectorAll('.sq-cadre').forEach((f) => f.classList.add('hidden'));
+  $('sq-attente').classList.remove('hidden');
+  const f = await cadre(app);
+  if (!f || P.q !== q) return !!f;
+  let ok = false;
+  try { ok = await f.contentWindow.MNEMO_SQ.montre(l[1], `Super quiz · ${CATS[c].nom}`); } catch (e) { ok = false; }
+  $('sq-attente').classList.add('hidden');
+  if (!ok) return false;
+  f.classList.remove('hidden'); $('voix-btn').classList.add('hidden');
+  /* on prépare déjà les autres applis du choix, en arrière-plan */
+  setTimeout(() => { const apps = new Set(P.pool.map((x) => ((window.SQ_LIENS || {})[x[0]] || [])[0]).filter((a) => APPS_CADRE.has(a))); apps.forEach((a) => cadre(a)); }, 1500);
+  return true;
+}
+function enteteQuestion(q) {
+  const [id, c, niv] = q;
+  const app = ((window.SQ_LIENS || {})[id] || [])[0];
+  const sous = (c === 'fr' || c === 'cu') && SOUS[app] ? ` · ${SOUS[app]}` : '';
+  const num = numeroDe(id);
+  const t = `${CATS[c].nom}${sous} · ${NIVEAUX.find((n) => n.id === niv).nom}${prog.ok[id] ? ' · ✔ déjà réussie' : prog.ko[id] ? ' · à revoir' : ''}`;
+  $('cat-haut').innerHTML = `<span class="sq-badge" style="background:${CATS[c].coul}">${esc(t)}</span>${num ? `<span class="sq-num-haut">${num}</span>` : ''}`;
+}
 function questionSuivante(cat) {
   if (P.mode !== 'defi' && P.n >= P.total) { finPartie(); return; }
   let q0 = null, essais = 0;
@@ -502,8 +572,16 @@ function questionSuivante(cat) {
   /* 29 déc. 2026 (Stéphane : « et la réponse avec le schéma ») : la frise des périodes, avec sa flèche, montre la réponse ;
      dans l'application, elle n'apparaît qu'avec la correction. Ici aussi. */
   if (q && q[8] && /hg-frise/.test(q[8])) { q.figC = `${q.figC || ''}${q[8]}`; q[8] = ''; }
-  P.q = q; P.posees.push(q[0]);
+  P.q = q; P.posees.push(q[0]); P.qRepondue = false;
   montre('jeu');
+  enteteQuestion(q); majEntete();
+  dansLAppli(q).then((ok) => { if (!ok && P.q === q) afficheIci(q); });
+}
+/* l'ancien affichage du super quiz : pour la grammaire, ou si l'appli ne retrouve pas la question */
+function afficheIci(q) {
+  document.querySelectorAll('.sq-cadre').forEach((f) => f.classList.add('hidden'));
+  $('sq-attente').classList.add('hidden'); $('sq-msg').classList.add('hidden');
+  $('ardoise').classList.remove('hidden'); $('reponses').classList.remove('hidden'); $('voix-btn').classList.remove('hidden');
   const [id, c, niv, texte, bonne, fausses, , , fig] = q;
   const app = ((window.SQ_LIENS || {})[id] || [])[0];
   const sous = (c === 'fr' || c === 'cu') && SOUS[app] ? ` · ${SOUS[app]}` : '';
@@ -537,11 +615,11 @@ function imagesVues(L) {
 }
 function repond(b, juste) {
   const [id, c, , , bonne, , expl] = P.q;
-  P.n += 1; P.parCat[c][1] += 1;
+  if (P.qRepondue) return; P.qRepondue = true;
   const deja = !!prog.ok[id];
-  note(id, juste);
+  const msgDefi = compteReponse(juste);
   $('reponses').querySelectorAll('.rep').forEach((x) => { x.disabled = true; if (P.choix[Number(x.dataset.i)] === bonne) x.classList.add('bonne'); });
-  if (juste) { b.classList.add('bonne'); P.bonnes += 1; P.parCat[c][0] += 1; } else b.classList.add('fausse');
+  if (juste) b.classList.add('bonne'); else b.classList.add('fausse');
   let msg = juste ? `<strong>Bravo !</strong>${deja ? '' : ' <span class="coche">✔ Une question de plus dans ton bilan.</span>'} ` : `<strong>Ce n'est pas ça.</strong> La bonne réponse : <strong>${bonne}</strong>. `;
   /* v22 : la phrase complète au tableau — le trou rempli par la bonne réponse, sinon la phrase-réponse de l'appli */
   let e2 = sansFleches(expl || '');
@@ -556,11 +634,7 @@ function repond(b, juste) {
   else if (ph) { qz.innerHTML = `${tyH}${corps}<span class="sq-phrase">${ph[1]}</span>`; e2 = e2.replace(ph[0], ''); }
   else qz.innerHTML = `${tyH}${corps}<span class="sq-phrase">${bonne}</span>`;   /* au moins la bonne réponse au tableau */
   if (e2.trim() && plat(e2) !== plat(bonne)) msg += e2;
-  if (P.mode === 'defi' && juste && !P.parts[c]) {
-    P.points[c] += 1;
-    if (P.points[c] >= PARTS_POUR_GAGNER) { P.parts[c] = true; msg += `<br><strong>🎉 Tu gagnes la part ${CATS[c].nom} !</strong>`; }
-    else msg += `<br>Encore ${PARTS_POUR_GAGNER - P.points[c]} bonne réponse en ${CATS[c].nom} pour gagner sa part.`;
-  }
+  if (msgDefi) msg += `<br>${msgDefi}`;
   $('correction').innerHTML = msg + (P.q.figC || '') + imagesVues(P.q[9]); $('correction').className = `correction ${juste ? 'ok' : 'non'}`;
   $('suivant').classList.remove('hidden');
   /* v12 (26 déc. 2026, Stéphane) : pendant la correction, le bouton relit la question puis la réponse et son explication */

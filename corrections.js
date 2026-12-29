@@ -632,7 +632,83 @@
     };
     if (document.body) pose(); else document.addEventListener('DOMContentLoaded', pose);
   })();
-  window.MNEMO_CORRECTIONS = { allerA, inventaire, applique, figureDoc, urlImage, cle: (x) => CLES.get(x), version: 'v15' };
+
+  /* v16 (30 déc. 2026, demande de Stéphane : « pourquoi une page différente ? j'utiliserais exactement les mêmes ») :
+     LE SUPER QUIZ JOUE DANS LA PAGE DE L'APPLI. La page du super quiz ouvre l'appli dans un cadre (?sq=1) et lui demande
+     une question par sa clé d'atelier : l'appli la montre avec sa propre page de jeu (le tableau, l'étiquette, la voix,
+     la correction qui se déplie, les cartes et les images). L'appli dit au super quiz si la réponse est juste, et le
+     bouton « Suivant » passe la main au super quiz. Le haut de l'appli (bandeau, progression) est caché : le super quiz
+     a le sien (la roue, le score, la matière, le numéro). */
+  (function superquiz() {
+    if (!/[?&]sq=1\b/.test(location.search)) return;
+    let P = null; try { P = window.parent !== window ? window.parent : null; } catch (e) { P = null; }
+    const H = () => { try { return P && P.MNEMO_SQ_HOTE; } catch (e) { return null; } };
+    /* la voix passe par la page du super quiz : elle a déjà le droit de parler (le clic sur « Jouer ») */
+    try { if (P && P.speechSynthesis) { Object.defineProperty(window, 'speechSynthesis', { value: P.speechSynthesis, configurable: true }); window.SpeechSynthesisUtterance = P.SpeechSynthesisUtterance; } } catch (e) {}
+    document.documentElement.classList.add('mnemo-sq');
+    const st = document.createElement('style');
+    st.textContent = `html.mnemo-sq #global-topbar, html.mnemo-sq #natures-panel .progress-row, html.mnemo-sq #natures-panel .progress-track, html.mnemo-sq #nat-ready-screen,
+      html.mnemo-sq #welcome-panel, html.mnemo-sq #results-panel, html.mnemo-sq #bg-mosaic, html.mnemo-sq #mnemo-aller { display:none !important; }
+      html.mnemo-sq body { padding-top:0 !important; margin-top:0 !important; min-height:0 !important; }
+      html.mnemo-sq .main-content { padding-top:8px !important; margin-top:0 !important; min-height:0 !important; }`;
+    (document.head || document.documentElement).appendChild(st);
+    let pret = null;
+    const prepare = () => pret || (pret = inventaire().then(() => true).catch(() => true));
+    function accroche() {
+      if (typeof repondu === 'function' && !repondu.__sq) {
+        const avant = repondu;
+        const apres = function (juste) {
+          const r = avant.apply(this, arguments);
+          try { const g = ev('game'); H().rep(!!juste && !(g && g.essais > 0)); } catch (e) {}
+          try { const nb = document.getElementById('nat-next-button'); if (nb) nb.textContent = 'Question suivante →'; } catch (e) {}
+          return r;
+        };
+        apres.__sq = true; apres.__mnemoCorr = avant.__mnemoCorr; repondu = apres; window.repondu = apres;
+      }
+    }
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest && e.target.closest('#nat-next-button');
+      const g = ev('game');
+      if (b && g && g.repondu) { e.stopImmediatePropagation(); e.preventDefault(); try { H().suivant(); } catch (er) {} }
+    }, true);
+    const attend = (ms) => new Promise((ok) => setTimeout(ok, ms));
+    const enonceDe = (x) => plat(estTuple(x) ? x[0] : x.q);
+    async function montre(cle, titre) {
+      await prepare(); accroche();
+      if ('speechSynthesis' in window) speechSynthesis.cancel();
+      const Q = ev('QUIZ'), g = ev('game');
+      if (!Q || !g || typeof openGame !== 'function' || typeof startGame !== 'function') return false;
+      const trouveDans = (L) => (Array.isArray(L) ? L.find((y) => y && CLES.get(y) === cle) : null);
+      let quiz = null, x = null;
+      const cles = Object.keys(Q).filter((k) => Array.isArray(Q[k]) && !k.startsWith('__'));
+      cles.sort((a, b) => (/^(th[45]-|t[12]-|cult-t2-)/.test(a) ? 1 : 0) - (/^(th[45]-|t[12]-|cult-t2-)/.test(b) ? 1 : 0));
+      for (const k of cles) { const t = trouveDans(Q[k]); if (t) { quiz = k; x = t; break; } }
+      const seule = (i) => { g.questions = [g.questions[i]]; g.index = 0; showQuestion(); return true; };
+      if (x) {
+        openGame({ quiz, n: 999, titre }); startGame();
+        const e0 = enonceDe(x);
+        const i = (g.questions || []).findIndex((q) => plat(q.court || q.voix || q.enonce) === e0 || plat(q.enonce || '').endsWith(e0));
+        if (i >= 0) return seule(i);
+      }
+      if (!x) { for (const s of (ev('SAVANTS') || [])) { const t = trouveDans(s.questions); if (t) { x = t; break; } } }
+      if (x) {
+        Q.__sq = [x]; openGame({ quiz: '__sq', n: 1, titre }); startGame();
+        if (g.questions && g.questions.length) return seule(0);
+      }
+      if (typeof window.mnemoVoirHorsQuiz === 'function' && window.mnemoVoirHorsQuiz(cle, titre)) {
+        await attend(450); if (typeof startGame === 'function' && !(g.questions && g.questions.length && g.index === 0 && document.querySelector('#nat-quiz-grid:not(.hidden)'))) startGame();
+        return !!(g.questions && g.questions.length);
+      }
+      return false;
+    }
+    /* la hauteur de la page de jeu, pour que le cadre du super quiz s'ajuste */
+    const zone = () => document.getElementById('natures-panel') || document.body;
+    try { new ResizeObserver(() => { try { H().hauteur(location.pathname, Math.ceil(zone().getBoundingClientRect().bottom + window.scrollY + 16)); } catch (e) {} }).observe(document.body); } catch (e) {}
+    window.MNEMO_SQ = { montre, prepare, pret: false };
+    const go = () => setTimeout(() => prepare().then(() => { window.MNEMO_SQ.pret = true; }), 600);
+    if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+  })();
+  window.MNEMO_CORRECTIONS = { allerA, inventaire, applique, figureDoc, urlImage, cle: (x) => CLES.get(x), version: 'v16' };
   surveilleImagesLocales();
   if (ATELIER) return;
   brancheImages();
