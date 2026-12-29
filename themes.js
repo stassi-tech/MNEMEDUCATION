@@ -148,30 +148,36 @@
       const T = themes(cls, partie); if (!T.length) return;
       THEMES_PAR_PARTIE[partie] = T;
       const L = PARCOURS[partie];
-      const caseFilm = (j) => (L[j].savant ? diapoCaseAccueil(L[j], partie, j) : (typeof prolongCaseAccueil === 'function' ? prolongCaseAccueil(L[j], partie, j) : ''));
+      const caseFilmDe = (p, j) => { const LL = PARCOURS[p]; return LL[j].savant ? diapoCaseAccueil(LL[j], p, j) : (typeof prolongCaseAccueil === 'function' ? prolongCaseAccueil(LL[j], p, j) : ''); };
+      const caseFilm = (j) => caseFilmDe(partie, j);
       /* 29 déc. 2026 (Stéphane : « au moins 4 prolongements culturels par pavé… si tu en anticipes un, au moment où il arrive
          dans un autre, rappel ») : RAPPELS_THEMES (dans app.js) ajoute à un thème des diaporamas d'autres niveaux, plus anciens
          (rappels) ou plus avancés (anticipés). Un diaporama porte l'étiquette « Rappel » partout où l'élève l'a déjà pu voir
-         à un niveau précédent, même à sa place d'origine s'il a été anticipé plus tôt. */
+         à un niveau précédent, même à sa place d'origine s'il a été anticipé plus tôt. Une entrée « partie:id » va chercher
+         un diaporama d'une autre partie (ex. les thèmes « Écrire », qui n'en ont pas en propre). */
       const ORDRE = CLASSES.map((c) => c.id), ic = ORDRE.indexOf(cls);
       const RAPT = (typeof RAPPELS_THEMES !== 'undefined' && RAPPELS_THEMES) || {};
       const RAP = RAPT[`${cls}-${partie}`] || {};
       const idDe = (e) => e && (e.savant || e.quiz);
       const premier = new Map();
-      L.forEach((e) => { const id = idDe(e); if (id && (e.savant || e.prolongement)) { const n = ORDRE.indexOf(e.classes[0]); if (!premier.has(id) || n < premier.get(id)) premier.set(id, n); } });
-      ORDRE.forEach((c, n) => Object.values(RAPT[`${c}-${partie}`] || {}).forEach((ls) => ls.forEach((id) => { if (premier.has(id) && n < premier.get(id)) premier.set(id, n); })));
-      const rappels = (t) => (RAP[t.id] || []).map((id) => L.findIndex((e) => idDe(e) === id)).filter((j, n, A) => j >= 0 && !t.films.includes(j) && A.indexOf(j) === n);
-      const caseRappel = (j) => {
-        const n = premier.get(idDe(L[j])), html = caseFilm(j);
+      const cleP = (p, id) => `${p}:${id}`;
+      const ref = (x) => { const m = /^([a-z]+):(.+)$/.exec(x); return m && PARCOURS[m[1]] ? [m[1], m[2]] : [partie, x]; };
+      PARTIES.forEach((p) => (PARCOURS[p] || []).forEach((e) => { const id = idDe(e); if (id && (e.savant || e.prolongement)) { const n = ORDRE.indexOf(e.classes[0]), k = cleP(p, id); if (!premier.has(k) || n < premier.get(k)) premier.set(k, n); } }));
+      ORDRE.forEach((c, n) => PARTIES.forEach((p0) => Object.values(RAPT[`${c}-${p0}`] || {}).forEach((ls) => ls.forEach((x) => { const [p, id] = (/^([a-z]+):(.+)$/.exec(x) || [0, p0, x]).slice(1); const k = cleP(p, id); if (premier.has(k) && n < premier.get(k)) premier.set(k, n); }))));
+      const rappels = (t) => (RAP[t.id] || []).map((x) => { const [p, id] = ref(x); return [p, (PARCOURS[p] || []).findIndex((e) => idDe(e) === id)]; })
+        .filter(([p, j], n, A) => j >= 0 && !(p === partie && t.films.includes(j)) && A.findIndex(([q, k]) => q === p && k === j) === n);
+      const caseRappelDe = (p, j) => {
+        const n = premier.get(cleP(p, idDe(PARCOURS[p][j]))), html = caseFilmDe(p, j);
         if (n == null || n >= ic) return html;
         return html.replace('<div class="sav-corps">', `<div class="sav-corps"><span class="th-rappel-et">🔁 Rappel · ${CLASSES[n].nom}</span>`);
       };
+      const caseRappel = (j) => caseRappelDe(partie, j);
       let html = `<p class="home-etape" style="grid-column:1/-1"><strong>${T.length} thèmes</strong> : ${RICHE ? 'ouvre un thème pour faire son exercice, voir ses diaporamas, lire son bilan et jouer ses trois quiz' : 'ouvre un thème pour faire son exercice et voir ses diaporamas'}. Puis, pour finir, le super quiz mélange toute la partie.</p>`;
       html += T.map((t, i) => {
         const img = t.image ? `<img class="th-img" src="${esc(vignette(t.image))}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;th-img th-img-vide&quot;>📘</span>'" />` : '<span class="th-img th-img-vide">📘</span>';
         return `<details class="th-pave" data-th="${t.id}"><summary>${img}<span class="th-num">Thème ${i + 1}</span><span class="th-titre">${t.titre}</span><span class="th-ouvre">▸</span></summary><div class="th-corps">
           <p class="home-etape"><strong>Apprendre</strong> : l'exercice, avec des questions de plus en plus difficiles${t.films.length || rappels(t).length ? ', puis les diaporamas du thème' : ''}.</p>
-          ${bouton('', `data-partie-ex="${partie}" data-k="${t.k}" data-nom="Exercice"`, 'Exercice', t.titre)}${t.films.map(caseRappel).join('')}${rappels(t).map(caseRappel).join('')}
+          ${bouton('', `data-partie-ex="${partie}" data-k="${t.k}" data-nom="Exercice"`, 'Exercice', t.titre)}${t.films.map(caseRappel).join('')}${rappels(t).map(([p, j]) => caseRappelDe(p, j)).join('')}
           ${!RICHE ? '' : `${chapitres(t.id).length ? `<p class="home-etape"><strong>Retenir</strong> : le bilan du thème (cours et culture). Les phrases en rouge sont l'essentiel ; le reste les prolonge.</p>
           <div class="th-fin">${bouton(' bilan bilan-lire', `data-th-bilan="${partie}|${t.id}"`, 'Bilan du thème', `${t.titre} : le cours et la culture`)}</div>` : ''}
           <p class="home-etape"><strong>Vérifier</strong> : trois quiz de plus en plus longs et difficiles, sur le cours et sur la culture que tu as choisie en haut de la page.</p>
@@ -200,12 +206,12 @@
       try { const o = sessionStorage.getItem(`mnemo-th-${partie}`); if (o) { const d = zone.querySelector(`[data-th="${o}"]`); if (d) d.open = true; } } catch (e) {}
       zone.querySelectorAll('.th-pave').forEach((d) => d.addEventListener('toggle', () => { if (d.open) { zone.querySelectorAll('.th-pave').forEach((x) => { if (x !== d) x.open = false; }); try { sessionStorage.setItem(`mnemo-th-${partie}`, d.dataset.th); } catch (e) {} } }));
       zone.querySelectorAll('[data-partie-ex]').forEach((b) => b.addEventListener('click', () => {
-        const e = L[Number(b.dataset.k)];
-        if (e.savant) { diapoOuvreQuestions(e, partie); return; }
-        if (e.bilanTexte) { ouvreBilanTexte(e, partie); return; }
-        openGame({ ...e, partie, titreComplet: `${C.nom} · ${PARTIES_NOM[partie]} · ${e.prolongement ? 'prolongement' : b.dataset.nom.toLowerCase()} : ${e.titre}` });
+        const pe = PARCOURS[b.dataset.partieEx] ? b.dataset.partieEx : partie, e = PARCOURS[pe][Number(b.dataset.k)]; /* un rappel peut venir d'une autre partie */
+        if (e.savant) { diapoOuvreQuestions(e, pe); return; }
+        if (e.bilanTexte) { ouvreBilanTexte(e, pe); return; }
+        openGame({ ...e, partie: pe, titreComplet: `${C.nom} · ${PARTIES_NOM[pe]} · ${e.prolongement ? 'prolongement' : b.dataset.nom.toLowerCase()} : ${e.titre}` });
       }));
-      zone.querySelectorAll('[data-savant-voir]').forEach((b) => b.addEventListener('click', () => diapoLance(diapoSavant(L[Number(b.dataset.k)].savant), { depuis: 'parcours' })));
+      zone.querySelectorAll('[data-savant-voir]').forEach((b) => b.addEventListener('click', () => diapoLance(diapoSavant((PARCOURS[b.dataset.savantVoir] || L)[Number(b.dataset.k)].savant), { depuis: 'parcours' })));
       zone.querySelectorAll('[data-th-bilan]').forEach((b) => b.addEventListener('click', () => {
         const [, id] = b.dataset.thBilan.split('|'), t = T.find((x) => x.id === id), parties = chapitres(id);
         if (!parties.length) return;

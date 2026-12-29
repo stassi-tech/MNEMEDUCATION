@@ -61,7 +61,7 @@
    v42 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v43 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v89';
+const APP_VERSION = 'v90';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -13999,12 +13999,28 @@ const CULTURE_SUPER = {
    il faut que ça ait un sens par rapport à la leçon ») : pour chaque thème, les diaporamas des niveaux précédents qui le
    rappellent, choisis un par un. ../themes.js les montre dans le pavé du thème, avec l'étiquette « Rappel ». */
 const RAPPELS_THEMES = {
+ "ce-matiere": {
+  "ce-etats": [
+   "me-soudeur"
+  ],
+  "ce-eau": [
+   "me-meteorologue"
+  ],
+  "ce-air": [
+   "me-technicien-eolien"
+  ]
+ },
  "cm-matiere": {
   "cm-materiaux": [
-   "palissy"
+   "palissy",
+   "oe-forge-lenain",
+   "me-soudeur",
+   "me-plombier"
   ],
   "cm-melanges": [
-   "me-chocolatier"
+   "me-chocolatier",
+   "me-pharmacien",
+   "lavoisier"
   ],
   "cm-energie": [
    "moulin",
@@ -14012,29 +14028,57 @@ const RAPPELS_THEMES = {
    "me-technicien-eolien"
   ],
   "cm-mouv": [
-   "montgolfier"
+   "montgolfier",
+   "newton",
+   "lo-cerf-volant",
+   "oe-escarpolette"
   ],
   "cm-conv": [
-   "oe-gare-saint-lazare"
+   "oe-gare-saint-lazare",
+   "faraday"
+  ],
+  "cm-signaux": [
+   "alhaytham",
+   "lo-musique",
+   "lo-photographie"
   ]
  },
  "65-matiere": {
   "65-masse": [
-   "montgolfier"
+   "montgolfier",
+   "newton",
+   "lavoisier",
+   "me-pharmacien"
   ],
   "65-transfo": [
-   "palissy"
+   "palissy",
+   "lavoisier",
+   "me-pompier"
+  ],
+  "65-vitesse": [
+   "oe-gare-saint-lazare",
+   "newton",
+   "oe-escarpolette"
   ],
   "65-circuits": [
    "volta",
-   "te-electricite"
-  ],
-  "65-courant": [
+   "te-electricite",
+   "faraday",
    "me-electricien"
   ],
   "65-particules": [
    "celsius",
    "me-chocolatier"
+  ],
+  "65-courant": [
+   "me-electricien",
+   "volta",
+   "faraday",
+   "me-soudeur"
+  ],
+  "65-lumiere": [
+   "oe-grande-jatte",
+   "newton"
   ]
  },
  "43-matiere": {
@@ -14044,7 +14088,8 @@ const RAPPELS_THEMES = {
   ],
   "43-ohm": [
    "volta",
-   "me-electricien"
+   "me-electricien",
+   "faraday"
   ],
   "43-son": [
    "te-telephone-radio",
@@ -14052,10 +14097,12 @@ const RAPPELS_THEMES = {
    "lo-photographie"
   ],
   "43-atome": [
-   "me-pharmacien"
+   "me-pharmacien",
+   "lavoisier"
   ],
   "43-forces": [
-   "montgolfier"
+   "montgolfier",
+   "lo-cerf-volant"
   ],
   "43-energie": [
    "watt",
@@ -14063,28 +14110,66 @@ const RAPPELS_THEMES = {
    "te-electricite"
   ]
  },
+ "ce-vivant": {
+  "ce-vivant": [
+   "darwin"
+  ],
+  "ce-sante": [
+   "me-medecin",
+   "lo-natation"
+  ],
+  "ce-cycle": [
+   "me-eleveur",
+   "mendel"
+  ],
+  "ce-chaine": [
+   "oe-lion-antilope"
+  ]
+ },
  "cm-vivant": {
   "cm-classe": [
    "linne"
   ],
   "cm-digestion": [
-   "me-dentiste"
+   "me-dentiste",
+   "me-boucher",
+   "me-medecin"
   ],
   "cm-decompo": [
    "lo-jardinage",
    "me-jardinier"
+  ],
+  "cm-respi": [
+   "oe-lecon-anatomie"
+  ],
+  "cm-repro": [
+   "mendel",
+   "te-medecine-demain"
+  ],
+  "cm-biodiv": [
+   "darwin",
+   "linne",
+   "oe-clara"
   ]
  },
  "65-vivant": {
   "65-cellule": [
-   "leeuwenhoek"
+   "leeuwenhoek",
+   "pasteur",
+   "mendel"
   ],
   "65-parente": [
    "linne",
    "oe-clara"
   ],
   "65-microbes": [
-   "pasteur"
+   "pasteur",
+   "jenner",
+   "me-eleveur"
+  ],
+  "65-climat": [
+   "li-43-ecologie",
+   "li-ce-nature"
   ],
   "65-effort": [
    "harvey",
@@ -14093,36 +14178,94 @@ const RAPPELS_THEMES = {
   ],
   "65-plantes": [
    "oe-tournesols",
-   "lo-jardinage"
+   "lo-jardinage",
+   "me-jardinier"
   ]
  },
  "43-vivant": {
-  "43-evolution": [
+  "43-repro": [
+   "te-medecine-demain"
+  ],
+  "43-nerfs": [
+   "oe-lecon-anatomie",
+   "te-medecine-demain"
+  ],
+  "43-genetique": [
+   "hooke",
    "darwin"
+  ],
+  "43-evolution": [
+   "darwin",
+   "linne",
+   "oe-clara",
+   "mendel"
   ],
   "43-immuno": [
    "pasteur",
    "me-medecin"
   ],
-  "43-genetique": [
-   "hooke"
+  "43-enjeux": [
+   "li-65-nature",
+   "li-ce-nature"
+  ]
+ },
+ "ce-technique": {
+  "ce-objets": [
+   "te-impression-3d",
+   "lo-jeux-video"
   ],
-  "43-nerfs": [
-   "oe-lecon-anatomie"
+  "ce-circuit": [
+   "te-energies-propres"
+  ],
+  "ce-meca": [
+   "te-jacquard",
+   "me-mecanicien",
+   "me-cariste"
+  ],
+  "ce-secu": [
+   "me-technicien-maintenance"
+  ],
+  "ce-terre": [
+   "copernic",
+   "galilee",
+   "oe-nuit-etoilee",
+   "oe-astronome"
   ]
  },
  "cm-technique": {
   "cm-analyse": [
-   "te-robots-maison"
+   "te-robots-maison",
+   "te-impression-3d",
+   "me-mecanicien"
+  ],
+  "cm-algo": [
+   "babbage",
+   "lo-jeux-video"
+  ],
+  "cm-recycle": [
+   "te-energies-propres",
+   "li-cm-nature",
+   "te-voiture-electrique"
+  ],
+  "cm-reseau": [
+   "me-developpeur",
+   "te-intelligence-artificielle"
   ],
   "cm-climat": [
-   "te-voiture-electrique"
+   "te-voiture-electrique",
+   "li-ce-moderne"
   ]
  },
  "65-technique": {
+  "65-cdc": [
+   "te-robots-usines",
+   "me-mecanicien",
+   "me-cariste"
+  ],
   "65-cond": [
    "me-developpeur",
-   "te-jacquard"
+   "te-jacquard",
+   "babbage"
   ],
   "65-systsol": [
    "copernic",
@@ -14133,28 +14276,46 @@ const RAPPELS_THEMES = {
    "chappe",
    "franklin"
   ],
+  "65-struct": [
+   "te-impression-3d",
+   "me-mecanicien",
+   "te-robots-explorateurs"
+  ],
   "65-ordi": [
    "te-robots-explorateurs",
-   "te-robots-maison"
+   "te-robots-maison",
+   "te-robots-usines"
   ]
  },
  "43-technique": {
   "43-connecte": [
-   "te-robots-maison"
+   "te-robots-maison",
+   "te-voiture-autonome"
+  ],
+  "43-simu": [
+   "te-espace-demain",
+   "einstein"
   ],
   "43-carte": [
-   "te-robots-usines"
+   "te-robots-usines",
+   "te-robots-explorateurs",
+   "te-drones"
   ],
   "43-projet": [
    "te-energies-propres",
-   "te-impression-3d"
+   "te-impression-3d",
+   "te-voiture-electrique",
+   "li-cm-nature"
   ],
   "43-cyber": [
-   "chappe"
+   "chappe",
+   "te-intelligence-artificielle",
+   "me-developpeur"
   ],
   "43-fonc": [
    "babbage",
-   "lo-jeux-video"
+   "lo-jeux-video",
+   "te-jacquard"
   ]
  }
 };
