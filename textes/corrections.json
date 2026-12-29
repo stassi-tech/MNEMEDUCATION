@@ -1,0 +1,49 @@
+{
+ "app": "textes",
+ "atelier": "v18",
+ "maj": "2026-12-29",
+ "racines": [
+  "TEXTES",
+  "NARRATEURS",
+  "THEATRE",
+  "MANIERES",
+  "MOTS_LIENS",
+  "DIALOGUES",
+  "DESCRIRE",
+  "TRANSFORMER",
+  "ARGUMENTER",
+  "FIG_ECRIRE",
+  "LECTURES_V5",
+  "IMITER",
+  "NARRATEUR",
+  "PROCEDES",
+  "MEP_HOMERE",
+  "COMMENTAIRE",
+  "CORPUS",
+  "LECTURES",
+  "QUIZ",
+  "SAVANTS",
+  "BILANS_ANNEE",
+  "CULTURE_SUPER"
+ ],
+ "modifs": {
+  "q1ywvdei": {
+   "q": "Combien de proverbes environ est-ce que le tableau de Bruegel <em>Les Proverbes flamands</em> contient ?"
+  },
+  "qcmom8z": {
+   "q": "Combien de jeux différents est-ce qu'on a comptés dans le tableau de Bruegel <em>Les Jeux d'enfants</em> ?"
+  },
+  "qi1z4iu": {
+   "q": "Dans une histoire, pour ne pas répéter « le loup », qu'est-ce que l'auteur peut écrire ?"
+  },
+  "q7wmyf6": {
+   "q": "Quel surnom est-ce qu'on a donné à la comédienne Sarah Bernhardt ?"
+  },
+  "q1mqlia4": {
+   "q": "Qui a dessiné les affiches de la comédienne Sarah Bernhardt ?"
+  },
+  "q159htc": {
+   "q": "Dans le tableau <em>Ophélie</em>, de John Everett Millais, qu'est-ce qui entoure la jeune femme ?"
+  }
+ }
+}

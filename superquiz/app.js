@@ -22,7 +22,7 @@
    le total reste de 4 000 : on a retiré autant de questions fabriquées en français et en sciences.
    Une question : [identifiant, catégorie, niveau, question, bonne réponse, [mauvaises réponses], explication, voix, figure, images de la correction]
    ============================================================ */
-const APP_VERSION = 'v17';
+const APP_VERSION = 'v18';
 const $ = (id) => document.getElementById(id);
 const CATS = {
   fr: { nom: 'Français', court: 'Français', coul: '#9a5b2a' },
@@ -399,12 +399,13 @@ function questionSuivante(cat) {
   let q0 = null, essais = 0;
   do { q0 = commeLAppli(tire(cat || (P.mode === 'matiere' ? P.cat : null))); essais += 1; } while (!q0 && essais < 50);   /* une question supprimée dans l'atelier ne revient pas */
   const q = sansInversionQ(q0);
+  /* 29 déc. 2026 (Stéphane : « et la réponse avec le schéma ») : la frise des périodes, avec sa flèche, montre la réponse ;
+     dans l'application, elle n'apparaît qu'avec la correction. Ici aussi. */
+  if (q && q[8] && /hg-frise/.test(q[8])) { q.figC = `${q.figC || ''}${q[8]}`; q[8] = ''; }
   P.q = q; P.posees.push(q[0]);
   montre('jeu');
   const [id, c, niv, texte, bonne, fausses, , , fig] = q;
   $('cat').textContent = `${CATS[c].nom} · ${NIVEAUX.find((n) => n.id === niv).nom}${prog.ok[id] ? ' · ✔ déjà réussie' : prog.ko[id] ? ' · à revoir' : ''}`; $('cat').style.background = CATS[c].coul;
-  /* 29 déc. 2026 : une question tirée d'un diaporama dit de quel diaporama elle vient (sinon, « le grand discours de 1963 » reste une énigme) */
-  { const cx = (window.SQ_CTX || {})[id]; $('ctx').textContent = cx ? `Diaporama : ${cx}` : ''; $('ctx').classList.toggle('hidden', !cx); }
   $('question').innerHTML = texte;
   $('figure').innerHTML = fig || '';
   $('progression').textContent = progression();

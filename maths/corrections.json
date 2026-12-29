@@ -1,0 +1,28 @@
+{
+ "app": "maths",
+ "atelier": "v18",
+ "maj": "2026-12-29",
+ "racines": [
+  "QUIZ",
+  "ARCHI_QUESTIONS",
+  "BN_QUESTIONS",
+  "TA_QUESTIONS",
+  "SAVANTS",
+  "BILANS",
+  "CULTURE_SUPER"
+ ],
+ "modifs": {
+  "q1snxerz": {
+   "q": "Qu'est-ce qu'Ératosthène a observé à Alexandrie pour calculer le tour de la Terre ?"
+  },
+  "q1b92bm7": {
+   "q": "Qu'est-ce qui est arrivé au mathématicien Leonhard Euler à la fin de sa vie ?"
+  },
+  "q1k52mn3": {
+   "q": "Comment est-ce que la machine de Charles Babbage, pour laquelle Ada Lovelace a écrit un programme, devait recevoir ses instructions ?"
+  },
+  "qqy66og": {
+   "q": "Dans quelle ville est-ce que le livre du mathématicien indien Brahmagupta a été traduit en arabe ?"
+  }
+ }
+}

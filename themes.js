@@ -50,9 +50,8 @@
   document.head.appendChild(st);
 
   const plat = (s) => String(s || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
-  /* 29 déc. 2026 (Stéphane : « des questions du super quiz sont impossibles à résoudre, on manque de références », par
-     exemple « Par quels mots commence le grand discours de 1963 ? ») : une question tirée d'un diaporama, posée hors du
-     diaporama, dit de quel diaporama elle vient, à côté de l'étiquette « Question de culture ». */
+  /* (29 déc. 2026, essai retiré le même jour : pas de nom de diaporama ajouté automatiquement devant les questions, règle de
+     Stéphane du 23 déc. ; les questions qui manquent de référence sont récrites une par une dans l'atelier.) */
   const CTXQ = new Map();
   const noteCtx = (L, nom) => { if (nom) (L || []).forEach((x) => { const k = plat(x && (x.q || x[0])); if (k && !CTXQ.has(k)) CTXQ.set(k, nom); }); };
   const ctxify = (R) => R.forEach((q) => {
@@ -257,7 +256,6 @@
       return R;
     };
     const R = shuffle([...fab(C, false), ...fab(U, true)]);
-    ctxify(R);
     if (longues) R.forEach((q) => { const lg = approfondiDe(q); if (lg) q.explication = lg; q.approfondie = true; });
     return R;
   }
@@ -308,7 +306,6 @@
       QUIZ.__super = shuffle(listes).slice(0, nl); const L2 = nl ? qPrec('__super', nl) : []; delete QUIZ.__super;
       QUIZ.__super = U2; const Q2 = U2.length ? qPrec('__super', U2.length) : []; delete QUIZ.__super;
       Q2.forEach((q) => { q.enonce = String(q.enonce).replace('>Question de cours<', '>Question de culture<'); });
-      ctxify(Q2);
       C2.push(...L2);
       return shuffle([...C2, ...Q2]);
     }
