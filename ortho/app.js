@@ -86,7 +86,7 @@
    v42 : sur les boutons de l'accueil, en petit : combien de fois l'exercice a été fait et la moyenne (avec un compte)
 */
 /* v44 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v73';
+const APP_VERSION = 'v74';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -333,6 +333,8 @@ function pickFrenchVoice(prefer) {
    Un nom commun se dit pareil au singulier et au pluriel : régler « sœur » règle aussi « sœurs ».
    ------------------------------------------------------------ */
 const PRON_COMMUNE = {
+  /* 29 déc. 2026 (Stéphane) : pas de liaison « océan nIndien » ; la virgule la coupe */
+  'océan indien': 'océan, Indien',
   'sœur': 'seur',
   'soeur': 'seur',
   'poisson': 'Pouasson',

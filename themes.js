@@ -213,10 +213,8 @@
       }));
       zone.querySelectorAll('[data-savant-voir]').forEach((b) => b.addEventListener('click', () => diapoLance(diapoSavant((PARCOURS[b.dataset.savantVoir] || L)[Number(b.dataset.k)].savant), { depuis: 'parcours' })));
       zone.querySelectorAll('[data-th-bilan]').forEach((b) => b.addEventListener('click', () => {
-        const [, id] = b.dataset.thBilan.split('|'), t = T.find((x) => x.id === id), parties = chapitres(id);
-        if (!parties.length) return;
-        BILANS[`btt-${id}`] = { titre: t.titre, intro: '<span class="bt-socle">Les phrases écrites ainsi</span> sont l\'essentiel, celui du quiz niveau 1. Le reste les prolonge, pour les niveaux 2 et 3.', parties };
-        ouvreBilanTexte({ jeu: `btt-${id}`, bilanTexte: `btt-${id}`, classes: [], approfondi: true }, partie);
+        const [, id] = b.dataset.thBilan.split('|'), t = T.find((x) => x.id === id);
+        if (!ouvreBilan(partie, id, t.titre)) return;
         const pied = document.querySelector('#bilan-texte .bt-pied');
         if (pied) { pied.innerHTML = '<button type="button" class="primary-button bt-quiz">J\'ai lu : Quiz niveau 1 →</button>'; pied.querySelector('.bt-quiz').addEventListener('click', () => { fermeBilanTexte(); lanceNiveau(partie, t, 1); }); }
       }));
@@ -255,6 +253,14 @@
         const sp = d.querySelector('.th-img-vide'); if (q && sp) sp.outerHTML = `<img class="th-img" src="${esc(srcImage(q))}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;th-img th-img-vide&quot;>📘</span>'" />`;
       });
     });
+  }
+  /* le bilan d'un thème (fiche bilan) : ouvert depuis le pavé du thème, ou depuis le bouton 📖 du bandeau (passerelles.js) */
+  function ouvreBilan(partie, id, titre) {
+    const parties = chapitres(id); if (!parties.length) return false;
+    const t = { titre };
+    BILANS[`btt-${id}`] = { titre: t.titre, intro: '<span class="bt-socle">Les phrases écrites ainsi</span> sont l\'essentiel, celui du quiz niveau 1. Le reste les prolonge, pour les niveaux 2 et 3.', parties };
+    ouvreBilanTexte({ jeu: `btt-${id}`, bilanTexte: `btt-${id}`, classes: [], approfondi: true }, partie);
+    return true;
   }
   function chapitres(id) {
     if (typeof CHAPITRES_APPROFONDIS === 'undefined') return [];
@@ -343,7 +349,7 @@
     const nc = Math.min(cours.length, n - nu);
     return fabrique(tire(cours, nc), U, (x) => notion.get(x) || PARTIES_NOM[partie], false);
   }
-  window.MNEMO_THEMES = { themes, NIVEAUX, compte: (cls, partie) => { const P = cultureParSorte(themes(cls, partie), partie, cls, () => true); const o = {}; Object.keys(SORTES).forEach((so) => { o[so] = (P[so] || []).length; }); return o; }, version: 'v1' };
+  window.MNEMO_THEMES = { themes, NIVEAUX, chapitres, ouvreBilan, RICHE, compte: (cls, partie) => { const P = cultureParSorte(themes(cls, partie), partie, cls, () => true); const o = {}; Object.keys(SORTES).forEach((so) => { o[so] = (P[so] || []).length; }); return o; }, version: 'v1' };
   const avant = dessinePortail;
   dessinePortail = function () { avant.apply(this, arguments); try { dessineThemes(); } catch (e) { console.warn(e); } };
   try { dessinePortail(); } catch (e) {}

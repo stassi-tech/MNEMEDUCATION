@@ -52,7 +52,7 @@ function versLeTableau() {
    v122 : la voix traduit en phrases les « + » et les « = » des formules (voir formulesEnMots).
    v121 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation,
    fiche du joueur, scores) ; le choix droitier / gaucher est aussi dans Mes paramètres techniques.*/
-const APP_VERSION = 'v163';
+const APP_VERSION = 'v164';
 
 const $ = (id) => document.getElementById(id);
 
@@ -929,6 +929,8 @@ function pickFrenchVoice(prefer) {
    Un nom commun se dit pareil au singulier et au pluriel : régler « sœur » règle aussi « sœurs ».
    ------------------------------------------------------------ */
 const PRON_COMMUNE = {
+  /* 29 déc. 2026 (Stéphane) : pas de liaison « océan nIndien » ; la virgule la coupe */
+  'océan indien': 'océan, Indien',
   'sœur': 'seur',
   'soeur': 'seur',
   'poisson': 'Pouasson',

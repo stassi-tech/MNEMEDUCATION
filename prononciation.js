@@ -9,6 +9,8 @@
    ====================================================================================== */
 (function () {
 const PRON_COMMUNE = {
+  /* 29 déc. 2026 (Stéphane) : pas de liaison « océan nIndien » ; la virgule la coupe */
+  'océan indien': 'océan, Indien',
   'sœur': 'seur',
   'soeur': 'seur',
   'poisson': 'Pouasson',

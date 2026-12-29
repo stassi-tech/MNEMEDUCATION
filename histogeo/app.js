@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v136';
+const APP_VERSION = 'v138';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -284,6 +284,8 @@ function pickFrenchVoice(prefer) {
    Un nom commun se dit pareil au singulier et au pluriel : régler « sœur » règle aussi « sœurs ».
    ------------------------------------------------------------ */
 const PRON_COMMUNE = {
+  /* 29 déc. 2026 (Stéphane) : pas de liaison « océan nIndien » ; la virgule la coupe */
+  'océan indien': 'océan, Indien',
   'sœur': 'seur',
   'soeur': 'seur',
   'poisson': 'Pouasson',
@@ -799,6 +801,12 @@ function figCarte(ids, o = {}) {
   if (C.cotes) s += `<path d="${C.fond}" fill="rgba(244,241,230,.13)" stroke="none"/><path d="${C.cotes}" fill="none" stroke="${CRAIE}" stroke-width="1.2" stroke-opacity=".8" stroke-linejoin="round"/>`;
   else s += `<path d="${C.fond}" fill="rgba(244,241,230,.13)" stroke="${CRAIE}" stroke-width=".8" stroke-opacity=".55" stroke-linejoin="round"/>`;
   (o.fleuvesFond || []).forEach((id) => { const e = ELEMENTS[id]; if (e && e.l) s += `<path d="${e.l}" fill="none" stroke="${BLEU}" stroke-width="1.6" stroke-opacity=".55"/>`; });
+  /* 29 déc. 2026 (Stéphane : « on a l'impression que la Turquie peut faire partie de l'Union européenne ; mets vraiment les 27
+     dans une autre couleur ») : sur les cartes des pays de l'Union, les 27 sont teintés en bleu, avec une légende. */
+  if (o.fondUE && ELEMENTS['europe|groupe:UE']) {
+    s += `<path d="${ELEMENTS['europe|groupe:UE'].d}" fill="${BLEU}" fill-opacity=".32" stroke="${BLEU}" stroke-width="1" stroke-opacity=".7" stroke-linejoin="round"/>`;
+    s += `<rect x="10" y="${C.h - 34}" width="18" height="14" rx="2" fill="${BLEU}" fill-opacity=".45" stroke="${BLEU}"/>${txt(34, C.h - 27, 'les 27 pays de l\'Union européenne', { taille: 14, ancre: 'start' })}`;
+  }
   const couleurs = [JAUNE, ROSE, VERT, BLEU];
   L.forEach((e, i) => {
     const t = typeDe(e.id), c = L.length > 1 ? couleurs[i % couleurs.length] : (t === 'fleuve' ? BLEU : JAUNE);
@@ -1771,7 +1779,7 @@ function fabCartesCM() {
   if (t === 'villes') return qCarte(CM_CARTES_IDS.villes, 'Quelle est cette grande ville ?', 'Les grandes villes de France', (n) => `C'est <strong>${n}</strong>.`);
   if (t === 'fleuves') return qCarte(CE_CARTES_IDS.fleuvesFr, 'Quel est ce fleuve ?', 'Les fleuves de France', (n) => `C'est <strong>${n}</strong>.`);
   if (t === 'montagnes') return qCarte(CE_CARTES_IDS.montagnesFr, 'Quel est ce massif ?', 'Les montagnes de France', (n) => `C'est ${n === 'la Corse' ? 'le massif de <strong>la Corse</strong>' : `<strong>${n}</strong>`}.`);
-  return qCarte(CM_CARTES_IDS.ue, 'Quel est ce pays de l\'Union européenne ?', 'Les pays de l\'Union européenne', (n) => `C'est <strong>${n}</strong>.`);
+  return qCarte(CM_CARTES_IDS.ue, 'Quel est ce pays de l\'Union européenne ?', 'Les pays de l\'Union européenne', (n) => `C'est <strong>${n}</strong>.`, { fondUE: true });
 }
 GEN['cm-nourrir'] = genBanque(CM_NOURRIR, 'Se nourrir');
 GEN['cm-inegalites'] = genBanque(CM_INEGALITES, 'Les inégalités dans le monde');
@@ -2293,7 +2301,7 @@ const G43_CARTES_IDS = {
 function fabCartes43() {
   const t = pick(['pays', 'ue', 'ue', 'regions', 'villes']);
   if (t === 'pays') return qCarte(G43_CARTES_IDS.pays, 'Quel est ce pays ?', 'Les grandes puissances et les pays du monde', (n) => `C'est <strong>${n}</strong>.`);
-  if (t === 'ue') return qCarte([...G43_CARTES_IDS.ue, ...G43_CARTES_IDS.horsUE], 'Quel est ce pays d\'Europe ?', 'Les pays d\'Europe', (n) => `C'est <strong>${n}</strong>${G43_CARTES_IDS.horsUE.some((x) => x.endsWith(n)) ? ', qui ne fait pas partie de l\'Union européenne' : ', membre de l\'Union européenne'}.`);
+  if (t === 'ue') return qCarte([...G43_CARTES_IDS.ue, ...G43_CARTES_IDS.horsUE], 'Quel est ce pays d\'Europe ?', 'Les pays d\'Europe', (n) => `C'est <strong>${n}</strong>${G43_CARTES_IDS.horsUE.some((x) => x.endsWith(n)) ? ', qui ne fait pas partie de l\'Union européenne' : ', membre de l\'Union européenne'}.`, { fondUE: true });
   if (t === 'regions') return qCarte(CM_CARTES_IDS.regions, 'Quelle est cette région ?', 'Les régions françaises', (n) => `C'est la région <strong>${n}</strong>.`);
   return qCarte(CM_CARTES_IDS.villes, 'Quelle est cette grande ville de France ?', 'Les grandes villes de France', (n) => `C'est <strong>${n}</strong>.`);
 }
@@ -3125,7 +3133,7 @@ function lieuxCites(texte, reponse = '') {
   let fam = null, best = 0;
   ordre.forEach((f) => { if (!parFam[f]) return; const n = parFam[f].size + ([...parFam[f].values()].some(dansRep) ? 0.5 : 0); if (n > best) { best = n; fam = f; } });
   if (!fam) return [];
-  return [...parFam[fam].values()].sort((a, b) => a.pos - b.pos).slice(0, 3).map((x) => x.id);
+  return [...parFam[fam].values()].sort((a, b) => a.pos - b.pos).slice(0, 5).map((x) => x.id);   /* 29 déc. 2026 (Stéphane : « il manque Mayotte et la Réunion ») : jusqu’à cinq lieux, pas trois */
 }
 
 /* 22 déc. 2026 (Stéphane, sur « Lequel de ces trois événements s'est passé le plus récemment ? ») : LA CARTE DE L'ÉVÉNEMENT.

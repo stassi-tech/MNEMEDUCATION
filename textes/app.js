@@ -70,7 +70,7 @@
          la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
          Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v55';
+const APP_VERSION = 'v56';
 
 
 const $ = (id) => document.getElementById(id);
@@ -318,6 +318,8 @@ function pickFrenchVoice(prefer) {
    Un nom commun se dit pareil au singulier et au pluriel : régler « sœur » règle aussi « sœurs ».
    ------------------------------------------------------------ */
 const PRON_COMMUNE = {
+  /* 29 déc. 2026 (Stéphane) : pas de liaison « océan nIndien » ; la virgule la coupe */
+  'océan indien': 'océan, Indien',
   'sœur': 'seur',
   'soeur': 'seur',
   'poisson': 'Pouasson',
