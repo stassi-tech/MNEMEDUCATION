@@ -61,7 +61,7 @@
    v42 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v43 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v95';
+const APP_VERSION = 'v96';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -988,6 +988,7 @@ function genBanque(B, notion) {
     return depuisBanque(x, notion);
   };
   g.banque = B;   /* 26 déc. 2026 : le quiz 3 de l'exercice reprend ses questions */
+  g.__banque = B;   /* 30 déc. 2026 : pour retrouver la partie d'une question de banque (les photos de la correction) */
   return g;
 }
 function depuisBanque(x, notion) {
@@ -13752,7 +13753,10 @@ window.mnemoVoirHorsQuiz = function (cle, titre) {
       const x = (B || []).find((y) => cleDe(y) === cle);
       if (!x) continue;
       GEN.__voir = () => depuisBanque(x, notion);
-      openGame({ gen: '__voir', n: 1, titre });
+      /* 30 déc. 2026 (Stéphane, S220) : la partie (le vivant, la matière, la technique) décide de la photo de la correction */
+      let partie;
+      try { for (const p of Object.keys(PARCOURS)) { if ((PARCOURS[p] || []).some((e) => e && e.gen && GEN[e.gen] && GEN[e.gen].__banque === B)) { partie = p; break; } } } catch (e) {}
+      openGame({ gen: '__voir', n: 1, titre, partie });
       setTimeout(() => { const d = document.getElementById('nat-start-button'); if (d && d.offsetParent) d.click(); }, 400);
       return true;
     }

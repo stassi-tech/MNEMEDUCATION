@@ -1,7 +1,7 @@
 {
  "app": "maths",
  "atelier": "v20",
- "maj": "2026-12-30T06:33:54.044Z",
+ "maj": "2026-12-30T06:41:23.528Z",
  "racines": [
   "QUIZ",
   "ARCHI_QUESTIONS",
@@ -2706,6 +2706,11 @@
    "p": "La probabilité d'obtenir 3 en lançant un dé à 6 faces est <strong>1 sur 6</strong>.",
    "x": "Une face favorable sur 6 : <strong>1 sur 6</strong>.",
    "e": "<span class=\"mnemo-phrase\">La probabilité d'obtenir 3 en lançant un dé à 6 faces est <strong>1 sur 6</strong>.</span> Une face favorable sur 6 : <strong>1 sur 6</strong>."
+  },
+  "q1bv2tgw": {
+   "p": "Une aire se mesure en <strong>cm², m²…</strong>.",
+   "x": "",
+   "e": "<span class=\"mnemo-phrase\">Une aire se mesure en <strong>cm², m²…</strong>.</span>"
   }
  },
  "ajouts": []

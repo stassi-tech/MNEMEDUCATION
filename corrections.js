@@ -684,9 +684,12 @@
       const cles = Object.keys(Q).filter((k) => Array.isArray(Q[k]) && !k.startsWith('__'));
       cles.sort((a, b) => (/^(th[45]-|t[12]-|cult-t2-)/.test(a) ? 1 : 0) - (/^(th[45]-|t[12]-|cult-t2-)/.test(b) ? 1 : 0));
       for (const k of cles) { const t = trouveDans(Q[k]); if (t) { quiz = k; x = t; break; } }
+      /* 30 déc. 2026 (Stéphane, S220) : la partie de l'appli (le vivant, la matière…) décide de certaines images de la correction */
+      const partieDe = (k) => { try { const P = ev('PARCOURS') || {}; for (const p of Object.keys(P)) if ((P[p] || []).some((e) => e && (e.quiz === k || e.quizCulture === k || e.jeu === k))) return p; const m = String(k).match(/^(?:ce|cm|65|43)-([a-z]+)/); return m ? m[1] : undefined; } catch (e) { return undefined; } };
+      const posePartie = (k) => { try { const cg = ev('currentGame'); if (cg && !cg.partie) { const p = partieDe(k); if (p) cg.partie = p; } } catch (e) {} };
       const seule = (i) => { g.questions = [g.questions[i]]; g.index = 0; showQuestion(); return true; };
       if (x) {
-        openGame({ quiz, n: 999, titre }); startGame();
+        openGame({ quiz, n: 999, titre }); posePartie(quiz); startGame();
         const e0 = enonceDe(x);
         const i = (g.questions || []).findIndex((q) => plat(q.court || q.voix || q.enonce) === e0 || plat(q.enonce || '').endsWith(e0));
         if (i >= 0) return seule(i);
