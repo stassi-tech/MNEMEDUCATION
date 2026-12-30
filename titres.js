@@ -126,7 +126,13 @@
     ms.forEach((m) => { if (m.type === 'characterData') file.add(m.target); else m.addedNodes.forEach((n) => file.add(n)); });
     if (!prevu) { prevu = true; (window.queueMicrotask || setTimeout)(vide); }
   });
+  /* v2 (30 déc. 2026, Stéphane : « tous les mots de la question doivent être en bleu, le titre en italique ») : le titre garde
+     la couleur du texte autour (bleu dans la question, blanc ou jaune dans la correction) et passe en italique, même là où
+     l'appli donne une autre couleur ou une écriture droite à ses italiques */
+  const st = document.createElement('style');
+  st.textContent = 'em.mnemo-titre{font-style:italic !important;color:inherit !important;font-weight:inherit !important;font-family:inherit !important;}';
+  (document.head || document.documentElement).appendChild(st);
   const go = () => { parcourt(document.body); obs.observe(document.body, { childList: true, subtree: true, characterData: true }); };
   if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
-  window.MNEMO_TITRES = { TITRES, ENTRE_GUILLEMETS, parcourt, version: 'v1' };
+  window.MNEMO_TITRES = { TITRES, ENTRE_GUILLEMETS, parcourt, version: 'v2' };
 })();

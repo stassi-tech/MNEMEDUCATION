@@ -66,7 +66,7 @@
    v47 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v48 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v83';
+const APP_VERSION = 'v84';
 /* v66 (22 déc. 2026) : « Écris sous forme décimale : 10 puissance −4 » donnait 0 (le nombre était arrondi au millième) : on garde tous les chiffres après la virgule. */
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
@@ -3571,7 +3571,7 @@ Object.assign(QUIZ, {
     { q: 'Prendre 20 % d\'un nombre : par quoi est-ce qu\'on le multiplie ?', r: '20/100', f: ['20', '100/20'], e: '20 % = <strong>20/100</strong> = 0,2.' },
     { q: 'Combien font 10 % de 350 ?', r: 35, e: '10 %, c\'est le dixième : 350 ÷ 10 = <strong>35</strong>.' },
     { q: 'Comment calculer la moyenne d\'une série ?', r: 'somme des valeurs ÷ nombre de valeurs', f: ['plus grande valeur − plus petite valeur', 'valeur du milieu'], e: 'Moyenne = <strong>somme des valeurs ÷ nombre de valeurs</strong>.' },
-    { q: 'Comment calculer la fréquence d\'une valeur ?', r: 'effectif ÷ effectif total', f: ['effectif × effectif total', 'effectif total ÷ effectif'], e: 'Fréquence = <strong>effectif ÷ effectif total</strong> (×100 pour un pourcentage).' },
+    { q: 'Comment calculer la fréquence d\'une valeur ?', r: 'effectif ÷ effectif total', f: ['effectif × effectif total', 'effectif total ÷ effectif'], e: 'Par exemple, dans une classe de 25 élèves, 5 élèves sont nés en juin : la fréquence des naissances en juin est <strong>5 ÷ 25 = 0,2</strong>. Pour l\'écrire en pourcentage, on multiplie par 100 : 0,2 × 100 = 20, soit 20 % des élèves.' },   /* 30 déc. 2026 (Stéphane, M193) : un exemple, au lieu de répéter la formule */
     { q: 'Entre quels nombres est toujours comprise une probabilité ?', r: '0 et 1', f: ['0 et 100', '−1 et 1'], e: 'Une probabilité est entre <strong>0 (impossible) et 1 (certain)</strong>.' },
     { q: 'Quelle est la probabilité d\'un événement impossible ?', r: 0, e: 'Un événement impossible a une probabilité de <strong>0</strong>.' },
     { q: 'Quelle est la probabilité d\'un événement certain ?', r: 1, e: 'Un événement certain a une probabilité de <strong>1</strong>.' },

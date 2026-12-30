@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
- "atelier": "v20",
- "maj": "2026-12-29",
+ "atelier": "v21",
+ "maj": "2026-12-30T07:08:12.387Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -1835,17 +1835,17 @@
    "docOu": "c"
   },
   "qbekrmt": {
+   "r": "Ils écrivaient avec une plume et de l'encre",
+   "f": [
+    "Ils écrivaient avec un ordinateur",
+    "Ils écrivaient avec un feutre"
+   ],
    "doc": [
     "Jean Geoffroy - En classe, le travail des petits.jpg",
     " Henri Jules Jean Geoffroy, \"En classe, le travail des petits\", 1889"
    ],
    "docOu": "c",
-   "q": "À l'école de Jules Ferry, à la fin du XIXe siècle, avec quoi écrivaient les élèves ?",
-   "r": "Ils écrivaient avec une plume et de l'encre",
-   "f": [
-    "Ils écrivaient avec un ordinateur",
-    "Ils écrivaient avec un feutre"
-   ]
+   "q": "À l'école de Jules Ferry, à la fin du XIXe siècle, avec quoi écrivaient les élèves ?"
   },
   "qvty44b": {
    "doc": [
@@ -13768,13 +13768,6 @@
     "Il prévient le facteur"
    ]
   },
-  "q9eab38": {
-   "r": "Ils écrivaient avec une plume et de l'encre",
-   "f": [
-    "Ils écrivaient avec un stylo à bille",
-    "Ils écrivaient avec un ordinateur"
-   ]
-  },
   "q1xljel3": {
    "r": "C'est retourner la terre pour l'aérer",
    "f": [
@@ -14151,6 +14144,15 @@
    "f": [
     "Elle permet de publier des insultes",
     "Elle permet d'interdire les journaux"
+   ]
+  },
+  "q1se8066": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Baie et plage de La Baule en fin de journée (octobre 2022).JPG",
+     "Baie et plage de La Baule"
+    ]
    ]
   }
  },

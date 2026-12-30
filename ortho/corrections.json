@@ -1,7 +1,7 @@
 {
  "app": "ortho",
  "atelier": "v20",
- "maj": "2026-12-30T06:52:44.497Z",
+ "maj": "2026-12-30T06:56:38.715Z",
  "racines": [
   "B_MUETTE",
   "B_FAMILLES",
@@ -1906,6 +1906,9 @@
     "Il donne une leçon de calcul",
     "Il donne une leçon de musique"
    ]
+  },
+  "qbio6oi": {
+   "q": "Je me<span class=\"mm-trou\">…</span> et je partis sans un mot."
   }
  },
  "ajouts": []

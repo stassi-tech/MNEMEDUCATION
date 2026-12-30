@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v145';
+const APP_VERSION = 'v146';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -2610,7 +2610,7 @@ Object.assign(QUIZ, {
     { q: 'Qui est la femme qui représente la République ?', r: 'Marianne', f: ['Jeanne d\'Arc', 'Clio'], e: '<strong>Marianne</strong>.' },
     { q: 'Quel jour est la fête nationale ?', r: 'le 14 juillet', f: ['le 8 mai', 'le 1er mai'], e: 'Le <strong>14 juillet</strong>.' },
     { q: 'Qui dirige la commune ?', r: 'le maire', f: ['le préfet', 'le président'], e: 'Le <strong>maire</strong>, avec le conseil municipal.' },
-    { q: 'Qui est à la tête de l\'État ?', r: 'le président de la République', f: ['le maire', 'le Premier ministre'], e: 'Le <strong>président de la République</strong>.' },
+    { q: 'Qui est à la tête de l\'État ?', r: 'le président de la République', f: ['le maire', 'le Premier ministre'], e: 'Le <strong>président de la République</strong>.', figC: () => frisePresidents() },   /* 30 déc. 2026 (Stéphane, H1041) */
     { q: 'La joie, la peur, la colère, la tristesse : comment nommer ces sentiments ?', r: 'émotions', f: ['règles', 'symboles'], e: 'Des <strong>émotions</strong>.' },
     { q: 'Comment s\'appellent les petits gestes pour protéger la planète ?', r: 'les écogestes', f: ['les règles de politesse', 'les jeux de cour'], e: 'Les <strong>écogestes</strong>.' },
     { q: 'Demander avant de toucher quelqu\'un et respecter son « non » : qu\'est-ce qu\'on respecte ainsi ?', r: 'consentement', f: ['emploi du temps', 'drapeau'], e: 'Le <strong>consentement</strong>.' },
@@ -2661,6 +2661,25 @@ Object.assign(QUIZ, {
   ],
 });
 
+/* 30 déc. 2026 (Stéphane, H1041) : la frise des présidents de la Ve République, dans la correction.
+   À METTRE À JOUR après l'élection d'avril 2027 (le successeur d'Emmanuel Macron entre en fonction en mai 2027). */
+function frisePresidents() {
+  const P = [['Charles', 'de Gaulle', 1959, 1969], ['Georges', 'Pompidou', 1969, 1974], ['Valéry Giscard', "d'Estaing", 1974, 1981],
+    ['François', 'Mitterrand', 1981, 1995], ['Jacques', 'Chirac', 1995, 2007], ['Nicolas', 'Sarkozy', 2007, 2012],
+    ['François', 'Hollande', 2012, 2017], ['Emmanuel', 'Macron', 2017, 2027]];
+  const x0 = 30, x1 = 610, a0 = 1959, a1 = 2027, X = (a) => x0 + ((a - a0) * (x1 - x0)) / (a1 - a0);
+  const rang = [1, 0, 1, 0, 1, 0, 1, 0];
+  let s = txt(320, 18, 'Les présidents de la Ve République', { taille: 22, gras: true, c: JAUNE });
+  P.forEach(([pr, nom, d, f], i) => {
+    const xa = X(d), xb = X(f), xm = (xa + xb) / 2, y = rang[i] ? 178 : 118;
+    s += `<rect x="${xa}" y="62" width="${xb - xa}" height="20" fill="${i % 2 ? BLEU : JAUNE}" fill-opacity="${i === 7 ? 0.45 : 0.75}" stroke="${CRAIE}" stroke-width="1.5"/>`;
+    s += `<line x1="${xm}" y1="84" x2="${xm}" y2="${y - 12}" stroke="${CRAIE}" stroke-width="1" stroke-dasharray="3 3"/>`;
+    s += txt(xm, y, pr, { taille: 15, c: CRAIE }) + txt(xm, y + 19, nom, { taille: 18, gras: true, c: CRAIE });
+    s += txt(xa, 50, String(d), { taille: 14, c: CRAIE });
+  });
+  s += txt(X(2027), 50, "aujourd'hui", { taille: 13, c: ROSE, ancre: 'end' });
+  return svgArdoise(640, 215, s, 'Frise des présidents de la Cinquième République : Charles de Gaulle, Georges Pompidou, Valéry Giscard d\'Estaing, François Mitterrand, Jacques Chirac, Nicolas Sarkozy, François Hollande, Emmanuel Macron');
+}
 function questionsQuiz(cle, n) {
   return shuffle(QUIZ[cle]).slice(0, n).map((x) => {
     /* 26 déc. 2026 : une question d'exercice reprise dans le quiz 3 garde sa carte, sa frise ou son image */
@@ -2668,7 +2687,7 @@ function questionsQuiz(cle, n) {
       const b = depuisBanque(x, 'Quiz de cours');
       return { ...b, enonce: `<span class="mm-cours">Question de cours</span>${b.enonce}`, voix: x.v || String(x.q).replace(/<[^>]+>/g, ''), court: String(x.q).replace(/<[^>]+>/g, '').slice(0, 90) };
     }
-    const base = { enonce: `<span class="mm-cours">Question de cours</span>${x.q}`, voix: x.v || x.q.replace(/…/g, ''), explication: x.e, notion: 'Quiz de cours', court: x.q.replace(/<[^>]+>/g, '').slice(0, 90) };
+    const base = { figureCorrection: typeof x.figC === 'function' ? x.figC() : x.figC, enonce: `<span class="mm-cours">Question de cours</span>${x.q}`, voix: x.v || x.q.replace(/…/g, ''), explication: x.e, notion: 'Quiz de cours', court: x.q.replace(/<[^>]+>/g, '').slice(0, 90) };
     /* 24 déc. 2026 : une question sur une œuvre d'art (quiz de culture) montre l'œuvre au tableau */
     if (x.figureQ && x.figureQ.src && typeof figDoc === 'function') {
       try { base.figure = figDoc(decodeURIComponent(String(x.figureQ.src).replace(/^.*FilePath\//, '').replace(/\?.*$/, '')).replace(/_/g, ' '), x.figureQ.leg || ''); } catch (e) {}
@@ -2961,7 +2980,7 @@ function repondu(juste) {
   const inp = $('mm-input'); if (inp) { inp.readOnly = true; inp.classList.add(juste ? 'juste' : 'montree'); }
   $('mm-indice')?.classList.add('hidden');
   document.querySelectorAll('#nat-sentence .hg-apres-reponse').forEach((x) => x.classList.remove('hg-apres-reponse'));   /* 16 déc. : la photo du lieu, avec la correction */
-  if (q.figureCorrection) { const f = document.querySelector('#nat-sentence .mm-figure'); if (f) f.innerHTML = q.figureCorrection; }
+  if (q.figureCorrection) { const f = document.querySelector('#nat-sentence .mm-figure'); if (f) f.innerHTML = q.figureCorrection; else document.querySelector('#nat-sentence .mm-enonce')?.insertAdjacentHTML('afterend', `<span class="mm-figure">${q.figureCorrection}</span>`); }
   /* v14 : l'explication s'écrit sur le tableau, sous la question et la figure ; la marge de droite garde la
      consigne, les réponses et les sorciers */
   { const plus = typeof plusEvenement === 'function' ? plusEvenement(q) : ''; $('nat-sentence').insertAdjacentHTML('beforeend', `<span class="mm-explic-tableau${q.approfondie ? ' mm-explic-longue' : ''}">${nbspFr(plus ? `${q.explication} ${plus}` : q.explication)}</span>`);  if (!plus && typeof boutonApprofondir === 'function') boutonApprofondir(q, [...document.querySelectorAll('#nat-sentence .mm-explic-tableau')].pop()); }   /* 22 déc. : l'explication de plus de l'événement (l'irrigation) */

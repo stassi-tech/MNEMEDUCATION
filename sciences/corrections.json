@@ -1,7 +1,7 @@
 {
  "app": "sciences",
  "atelier": "v20",
- "maj": "2026-12-30T06:35:00.143Z",
+ "maj": "2026-12-30T07:02:21.798Z",
  "racines": [
   "B_ETATS",
   "B_EAU",
@@ -10803,6 +10803,13 @@
    "f": [
     "Ils permettent de savoir quel produit sent le meilleur",
     "Ils décorent les étagères de la cuisine"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "GHS-pictogram-flamme.svg",
+     "Pictogramme pour produit inflammable"
+    ]
    ]
   },
   "q17ydiy9": {
