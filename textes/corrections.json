@@ -1,7 +1,7 @@
 {
  "app": "textes",
  "atelier": "v21",
- "maj": "2026-12-30T15:49:01.954Z",
+ "maj": "2026-12-30T20:06:03.605Z",
  "racines": [
   "TEXTES",
   "NARRATEURS",
@@ -1446,6 +1446,9 @@
    "f": [
     "Ils s'appelaient des troubadours",
     "Ils s'appelaient des comédiens"
+   ],
+   "sansImages": [
+    "c:f:homer herma louvre ma5053"
    ]
   },
   "q135zqak": {

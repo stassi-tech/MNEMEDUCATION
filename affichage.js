@@ -1457,7 +1457,10 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
        « huit » écrit, pour qu'il se lie bien à « euros » */
     const eurosDits = (t) => String(t).replace(/(\d+)(?:,(\d{1,2}))?[\s\u00a0\u202f]?€/g, (m, n, c) => `${n} ${n === '1' ? 'euro' : 'euros'}${c ? ` ${c.length === 1 ? c + '0' : c}` : ''}`)
       .replace(/(?<![\d,.])(1?8)[\s\u00a0]+(euros?)(?![\p{L}])/gu, (m, n) => `${n === '8' ? 'huite' : 'dix-huite'} euros`);
-    window.speak = function (t, ...a) { return s0.call(this, typeof t === 'string' ? majAccents(inversionsDites(eurosDits(t.replace(ETIQ, '')))) : t, ...a); };
+    /* v201 : « en s'accompagnant » était lu « en seconde, accompagnant » (la voix prend « s » pour l'abréviation de seconde) :
+       pour la voix seulement, on colle le « s » au verbe (« en saccompagnant »), ce qui se prononce pareil. */
+    const enSeDit = (t) => String(t).replace(/\b([Ee]n) s['’](?=[a-zàâäéèêëîïôöûüœh])/g, '$1 s');
+    window.speak = function (t, ...a) { return s0.call(this, typeof t === 'string' ? majAccents(inversionsDites(eurosDits(enSeDit(t.replace(ETIQ, ''))))) : t, ...a); };
     window.speak.__sansEtiquette = true;
   };
   branche();
