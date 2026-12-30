@@ -86,7 +86,7 @@
    v42 : sur les boutons de l'accueil, en petit : combien de fois l'exercice a été fait et la moyenne (avec un compte)
 */
 /* v44 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v82';
+const APP_VERSION = 'v83';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -5328,6 +5328,108 @@ reecrit(B_R89_43, [
   `Il a vécu pendant des années : « les années » dit combien de temps, ce n'est pas un complément d'objet. Le participe reste invariable : vécu.`,
   `Ici, il a vécu des dangers : il les a connus, traversés. « Que », qui remplace ⟦dangers⟧ « les dangers », est un vrai complément placé avant : le participe s'accorde, au masculin pluriel. Vécu<strong>s</strong>.`,
   `Le verbe « se promener » se construit avec ⟦=sommes⟧ « être ». Le participe s'accorde avec le sujet ⟦Nous⟧ « nous », ici au masculin pluriel : promené<strong>s</strong>.`,
+]);
+
+/* ============================================================
+   v83 (30 déc. 2026, Stéphane, à partir de sa correction d'O1253) : LES DEUX QUESTIONS DU PARTICIPE PASSÉ
+   Pour les verbes du 2e et du 3e groupe, deux règles distinctes, posées l'une après l'autre :
+   1. l'orthographe lexicale du participe : on le met au féminin pour entendre sa dernière lettre (une chose écrite → écrit) ;
+   2. l'accord : auxiliaire être → accord avec le sujet ; auxiliaire avoir → accord seulement avec un complément d'objet placé avant.
+   (Au 1er groupe, le participe se termine toujours par « é » : seule la deuxième question se pose, on n'y touche pas.)
+   ============================================================ */
+const ppLex = (fem, l) => `Première question à te poser : quelle est l'orthographe lexicale de ce participe passé ? Mets-le au féminin : on dit « ${fem} ». ${l ? `On entend le « ${l} », donc le participe passé se termine par un « ${l} ».` : 'On n\'entend aucune lettre de plus, donc le participe passé n\'a pas de lettre muette.'}`;
+const ppAcc = (t) => `Deuxième question : le participe passé s'accorde-t-il ? ${t}`;
+const pp2 = (fem, l, t) => `${ppLex(fem, l)} ${ppAcc(t)}`;
+const ppAvNon = (aux, cod) => `Regarde l'auxiliaire : c'est ⟦=${aux}⟧ « avoir ». Demande-toi s'il y a un complément d'objet placé avant le verbe. ${cod ? `Le complément « ${cod} » est placé après.` : 'Il n\'y en a pas.'} Donc le participe ne s'accorde pas.`;
+const ppAvOui = (fl, cod, genre, forme) => `Regarde l'auxiliaire : c'est « avoir ». Demande-toi s'il y a un complément d'objet placé avant le verbe. Oui : ⟦${fl}⟧ « ${cod} ». Donc le participe s'accorde avec lui, ${genre} : ${forme}.`;
+const ppEtre = (aux, fl, sujet, genre, forme) => `Regarde l'auxiliaire : c'est ⟦=${aux}⟧ « être ». Avec « être », le participe s'accorde avec le sujet, ⟦${fl}⟧ « ${sujet} », ${genre} : ${forme}.`;
+const ppAEte = (aux, fl, sujet, genre, forme) => `Attention : « ${aux} été », c'est le verbe être. Le participe s'accorde donc avec le sujet ⟦${fl}⟧ « ${sujet} », ${genre} : ${forme}.`;
+/* garde l'explication d'accord déjà écrite, et pose avant elle la question de l'orthographe lexicale */
+const ppAvant = (B, k, fem, l) => (B[k] ? pp2(fem, l, B[k].e) : null);
+const ppVide = null;
+const ppQue = (que, fl, nom, genre, forme) => `Regarde l'auxiliaire : c'est « avoir ». Demande-toi s'il y a un complément d'objet placé avant le verbe. Oui : « ${que} », qui remplace ⟦${fl}⟧ « ${nom} ». Donc le participe s'accorde avec lui, ${genre} : ${forme}.`;
+reecrit(B_R9CM, [
+  pp2('une fille partie', '', ppEtre('sont', 'filles', 'les filles', 'au féminin pluriel', 'parti<strong>es</strong>')),
+  ppVide, ppVide, ppVide,
+  pp2('une chose finie', '', ppAvNon('a', 'ses devoirs')),
+  ppVide,
+  pp2('une fleur cueillie', '', ppQue('que', 'fleurs', 'les fleurs', 'au féminin pluriel', 'cueilli<strong>es</strong>')),
+  pp2('une porte repeinte', 't', ppAvNon('a', 'son vélo')),
+  pp2('une leçon apprise', 's', ppAvNon('as', 'ta leçon')),
+  pp2('une chose dite', 't', ppAvNon('a', 'la vérité')),
+  pp2('une chose prise', 's', ppAvNon('avons', 'le gâteau')),
+  pp2('une porte ouverte', 't', ppAvNon('ont', 'la porte')),
+  ppVide, ppVide, ppVide, ppVide, ppVide,
+  pp2('une fille revenue', '', ppEtre('sont', 'Elles', 'elles', 'au féminin pluriel', 'revenu<strong>es</strong>')),
+  pp2('une chose vue', '', ppAvNon('avons', 'un bon film')),
+  pp2('une boisson bue', '', ppAvNon('a', 'le lait')),
+  pp2('une lettre lue', '', ppAvNon('ont', 'la lettre')),
+  pp2('une chose dite', 't', ppAvNon('a', 'la vérité')),
+  pp2('une chose prise', 's', `${ppAvNon('ont', 'le bus')} Même si le sujet est « mes sœurs », le participe ne change pas.`),
+  pp2('une lettre écrite', 't', ppEtre('est', 'lettre', 'la lettre', 'au féminin', 'écrit<strong>e</strong>')),
+  pp2('une chose faite', 't', ppAvNon('a', 'ses devoirs')),
+  pp2('une chanson écrite', 't', `Regarde l'auxiliaire : c'est « avoir ». Demande-toi s'il y a un complément d'objet placé avant le verbe. Oui : « qu' », qui remplace ⟦chanson⟧ « la chanson ». Donc le participe s'accorde avec lui, au féminin : écrit<strong>e</strong>.`),
+  pp2('une pomme cueillie', '', `Regarde l'auxiliaire : c'est « avoir ». Demande-toi s'il y a un complément d'objet placé avant le verbe. Oui : ⟦les⟧ « les », qui remplace les pommes. Donc le participe s'accorde avec lui, au féminin pluriel : cueilli<strong>es</strong>.`),
+  pp2('une fenêtre ouverte', 't', ppAEte('a', 'fenêtre', 'la fenêtre', 'au féminin', 'ouvert<strong>e</strong>')),
+  ppVide,
+  pp2('une maison construite', 't', ppAEte('a', 'maison', 'la maison', 'au féminin', 'construit<strong>e</strong>')),
+]);
+reecrit(B_R89_65, [
+  pp2('une chose mise', 's', ppAvNon('a', 'sa veste')),
+  pp2('une chose mise', 's', ppQue("l'", 'l', 'sa veste', 'au féminin', 'mis<strong>e</strong>')),
+  ppVide,
+  pp2('une chose écrite', 't', ppQue('que', 'lettres', 'les lettres', 'au féminin pluriel', 'écrit<strong>es</strong>')),
+  pp2('une chose écrite', 't', ppAvNon('ai', 'des lettres')),
+  pp2('une chose battue', '', `Regarde l'auxiliaire : c'est ⟦=sont⟧ « être ». Ils se sont battus l'un contre l'autre : le participe s'accorde avec le sujet ⟦Ils⟧ « ils », au masculin pluriel : battu<strong>s</strong>.`),
+  ppVide, ppVide, ppVide,
+  pp2('une porte ouverte', 't', ppAvNon('a', 'la porte')),
+  pp2('une porte ouverte', 't', ppQue("qu'", 'porte', 'la porte', 'au féminin', 'ouvert<strong>e</strong>')),
+  pp2('une chose prise', 's', ppAvNon('avons', 'le train')),
+  pp2('une chose faite', 't', ppAvNon('a', 'ses devoirs')),
+  pp2('une chose faite', 't', ppQue("qu'", 'gâteaux', 'les gâteaux', 'au masculin pluriel', 'fait<strong>s</strong>')),
+  pp2('une fille partie', '', ppEtre('est', 'Elle', 'elle', 'au féminin singulier', 'parti<strong>e</strong>')),
+  ppVide,
+  pp2('une chose dite', 't', ppAvNon('a', 'la vérité')),
+  pp2('une chose dite', 't', ppQue("l'", 'l', 'cette histoire', 'au féminin', 'dit<strong>e</strong>')),
+  pp2('une chance saisie', '', ppAvNon('ont', 'leur chance')),
+  pp2('une fille grandie', '', `Regarde l'auxiliaire : c'est ⟦=ont⟧ « avoir ». Demande-toi s'il y a un complément d'objet placé avant le verbe. Il n'y a pas du tout de complément : on a grandi, c'est tout. Donc le participe ne s'accorde pas.`),
+  pp2('une fille surprise', 's', ppAEte('a', 'Elle', 'elle', 'au féminin', 'surpris<strong>e</strong>')),
+  pp2('une femme élue', '', ppAEte('ont', 'Ils', 'ils', 'au masculin pluriel', 'élu<strong>s</strong>')),
+  pp2('une chose entendue', '', ppAvNon('ai', 'un drôle de bruit')),
+  pp2('une chose eue', '', `Regarde l'auxiliaire : c'est « avoir ». Demande-toi s'il y a un complément d'objet placé avant le verbe. Oui : ⟦peur⟧ « quelle peur », placé en tête de la phrase. « Peur » est un nom féminin : le participe s'accorde, eu<strong>e</strong>.`),
+  ppVide,
+  pp2('une maison construite', 't', ppAEte('a', 'maison', 'la maison', 'au féminin', 'construit<strong>e</strong>')),
+  pp2('une chose offerte', 't', `Attention au piège ! Le verbe se construit avec « être », mais ils ont offert quoi ? ⟦cadeaux⟧ « des cadeaux ». Ce complément est placé après le verbe : le participe ne s'accorde pas.`),
+  pp2('une chose offerte', 't', `Ils se sont offert quoi ? « qu' », qui remplace ⟦cadeaux⟧ « les cadeaux ». Ce complément est placé avant le verbe : le participe s'accorde, au masculin pluriel : offert<strong>s</strong>.`),
+  pp2('une chose finie', '', ppAvNon('avons', 'nos devoirs')),
+  pp2('une tarte cuite', 't', ppQue('que', 'tarte', 'la tarte', 'au féminin', 'cuit<strong>e</strong>')),
+]);
+reecrit(B_R89_43, [
+  ppAvant(B_R89_43, 0, 'une chose faite', 't'),
+  ppVide,
+  ppAvant(B_R89_43, 2, 'une chose entendue', ''),
+  ppAvant(B_R89_43, 3, 'une chose entendue', ''),
+  ppAvant(B_R89_43, 4, 'une chose faite', 't'),
+  ppVide, ppVide, ppVide, ppVide,
+  ppAvant(B_R89_43, 9, 'une chose aperçue', ''),
+  ppVide,
+  ppAvant(B_R89_43, 11, 'une chose écrite', 't'),
+  ppAvant(B_R89_43, 12, 'une chose écrite', 't'),
+  ppVide, ppVide, ppVide,
+  ppAvant(B_R89_43, 16, 'une chose faite', 't'),
+  ppAvant(B_R89_43, 17, 'une chose faite', 't'),
+  ppVide,
+  pp2('une chose remise', 's', `L'auxiliaire est « avoir », et le complément « sa veste » est placé après. Donc le participe ne s'accorde pas.`),
+  ppAvant(B_R89_43, 20, 'une fille assise', 's'),
+  ppVide,
+  ppAvant(B_R89_43, 22, 'une faute commise', 's'),
+  ppAvant(B_R89_43, 23, 'une femme élue', ''),
+  ppAvant(B_R89_43, 24, 'une chose offerte', 't'),
+  ppAvant(B_R89_43, 25, 'une lettre lue', ''),
+  ppVide,
+  ppAvant(B_R89_43, 27, 'une vie vécue', ''),
+  ppAvant(B_R89_43, 28, 'une vie vécue', ''),
+  ppVide,
 ]);
 
 /* --- Règle 10 en 4e – 3e --- */
