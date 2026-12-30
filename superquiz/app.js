@@ -44,7 +44,7 @@
    même étiquette, même voix, même correction. Le super quiz garde au-dessus son bandeau : la roue, la question n sur N,
    le score, la matière et le numéro. Les questions de grammaire (et une question que l'appli ne retrouve pas) restent
    montrées par le super quiz lui-même. */
-const APP_VERSION = 'v24';   /* v24 : le cadre a la hauteur de l'écran (plus de tremblement) ; les questions de culture des applis s'ouvrent aussi dans leur page */
+const APP_VERSION = 'v25';   /* v24 : le cadre a la hauteur de l'écran (plus de tremblement) ; les questions de culture des applis s'ouvrent aussi dans leur page */
 const $ = (id) => document.getElementById(id);
 const CATS = {
   fr: { nom: 'Français', court: 'Français', coul: '#9a5b2a' },
@@ -522,8 +522,12 @@ window.MNEMO_SQ_HOTE = {
 };
 function tailleCadres() {
   const z = $('sq-cadres'); if (!z) return;
-  const h = Math.max(560, window.innerHeight - 70);
+  /* 30 déc. 2026 (Stéphane : « tout doit tenir sur une même page ») : le cadre va jusqu'au bas de l'écran, sans faire descendre la page */
+  const haut = z.getBoundingClientRect().top + window.scrollY;
+  const h = Math.max(420, window.innerHeight - haut - 6);
   document.querySelectorAll('.sq-cadre').forEach((f) => { f.style.height = `${h}px`; });
+  const deborde = document.documentElement.scrollHeight - window.innerHeight;   /* ce qui dépasse encore (marges du bas) */
+  if (deborde > 0) document.querySelectorAll('.sq-cadre').forEach((f) => { f.style.height = `${Math.max(420, h - deborde)}px`; });
 }
 window.addEventListener('resize', tailleCadres);
 const _rien = {
@@ -562,7 +566,7 @@ async function dansLAppli(q) {
   $('sq-attente').classList.add('hidden');
   if (!ok) return false;
   f.classList.remove('hidden'); $('voix-btn').classList.add('hidden'); tailleCadres();
-  try { $('jeu').scrollIntoView({ block: 'start' }); } catch (e) {}
+  try { window.scrollTo(0, 0); } catch (e) {}
   /* on prépare déjà les autres applis du choix, en arrière-plan */
   setTimeout(() => { const apps = new Set(P.pool.map((x) => ((window.SQ_LIENS || {})[x[0]] || [])[0]).filter((a) => APPS_CADRE.has(a))); apps.forEach((a) => cadre(a)); }, 1500);
   return true;

@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v21",
- "maj": "2026-12-30T07:08:12.387Z",
+ "maj": "2026-12-30T16:14:56.979Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -4146,7 +4146,20 @@
   "qu64fft": {
    "p": "Hitler devient chancelier d'Allemagne en <strong>1933</strong>.",
    "x": "Le 30 janvier, il est nommé chef du gouvernement. En quelques mois, il supprime les libertés et installe une dictature.",
-   "e": "<span class=\"mnemo-phrase\">Hitler devient chancelier d'Allemagne en <strong>1933</strong>.</span> Le 30 janvier, il est nommé chef du gouvernement. En quelques mois, il supprime les libertés et installe une dictature."
+   "e": "<span class=\"mnemo-phrase\">Hitler devient chancelier d'Allemagne en <strong>1933</strong>.</span> Le 30 janvier, il est nommé chef du gouvernement. En quelques mois, il supprime les libertés et installe une dictature.",
+   "imgQ": [],
+   "imgC": [
+    [
+     "Enabling Act in colour.jpg",
+     "  Adolf Hitler prononce un discours le 23 mars 1933"
+    ]
+   ],
+   "r": "En 1933",
+   "f": [
+    "En 1929",
+    "En 1936",
+    "En 1939"
+   ]
   },
   "q1wiq0r1": {
    "p": "Le Front populaire arrive au pouvoir en <strong>1936</strong>.",

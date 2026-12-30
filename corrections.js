@@ -520,6 +520,10 @@
       faits.add(x);
       /* v14 (22 déc. 2026, Stéphane : « chaque réponse doit comprendre au moins deux phrases rédigées ») : x, l'explication
          écrite pour la phrase-réponse, vient après elle (et après l'ancienne explication, quand elle est gardée) */
+      /* 30 déc. 2026 (Stéphane : « quand l'élément de réponse et la première explication disent strictement la même chose,
+         ne laisser que l'élément de réponse ») : les phrases de l'explication qui redisent la phrase-réponse (mêmes mots en
+         jaune, à peu près autant de mots) sont retirées */
+      if (typeof x[ie] === 'string' && x[ie]) x[ie] = sansRedite(ph.p, x[ie]);
       x[ie] = `<span class="mnemo-phrase">${ph.p}</span>${ph.e === '-' || !x[ie] ? '' : ` ${x[ie]}`}${ph.x ? ` ${ph.x}` : ''}`;
       n += 1;
     });
@@ -605,6 +609,27 @@
   const cleDeVue = (y) => (y ? CLES.get(y) || CLES.get(origineDe(y)) : undefined);
   /* l'entrée du parcours qui joue ce quiz (le film d'un savant, avec sa partie) : la page de jeu l'ouvre comme depuis le parcours */
   const entreeDuQuiz = (k) => { try { const P = ev('PARCOURS') || {}; for (const p of Object.keys(P)) { const e = (P[p] || []).find((x) => x && x.quiz === k); if (e) return { ...e, partie: e.partie || p }; } } catch (e) {} return null; };
+  /* une phrase de l'explication qui redit la phrase-réponse : même texte, ou mêmes mots en jaune et à peu près autant de mots */
+  function sansRedite(p, e) {
+    const motsP = plat(p).split(' ').filter(Boolean), jP = plat((String(p).match(/<strong>[\s\S]*?<\/strong>/g) || []).join(' '));
+    const phrases = String(e).split(/(?<=[.!?])\s+(?=[A-ZÀ-Ý«<])/);
+    while (phrases.length) {
+      const s0 = phrases[0], ps = plat(s0); if (!ps) { phrases.shift(); continue; }
+      const jS = plat((s0.match(/<strong>[\s\S]*?<\/strong>/g) || []).join(' '));
+      const nS = ps.split(' ').length;
+      const setP = new Set(motsP);
+      const commun = ps.split(' ').filter((w) => setP.has(w)).length / Math.max(nS, motsP.length);
+      if (ps.split(' ').some((w) => /\d/.test(w) && !setP.has(w))) break;   /* elle donne un exemple chiffré (7/4, 45 ÷ 10) : on la garde */
+      const meme = ps === plat(p) || (commun >= 0.8 && (!jS || jS === jP)) || (!jS && jP && ps === jP)
+        || (nS <= 3 && ps.split(' ').every((w) => setP.has(w)));   /* une phrase courte dont tous les mots sont déjà dans la phrase-réponse (« À Croisset. ») */
+      if (!meme) break;
+      phrases.shift();
+    }
+    const r = phrases.join(' ').trim();
+    if (r !== String(e).trim()) (window.MNEMO_REDITES = window.MNEMO_REDITES || []).push([p, e]);   /* pour vérifier : la liste des redites retirées */
+    return r;
+  }
+  window.MNEMO_SANS_REDITE = sansRedite;
   async function allerA(saisie) {
     const num = parseInt(String(saisie || '').replace(/\D+/g, ''), 10);
     if (!num) return false;
@@ -677,6 +702,7 @@
     st.textContent = `html.mnemo-sq #global-topbar, html.mnemo-sq #natures-panel .progress-row, html.mnemo-sq #natures-panel .progress-track, html.mnemo-sq #nat-ready-screen,
       html.mnemo-sq #welcome-panel, html.mnemo-sq #results-panel, html.mnemo-sq #bg-mosaic, html.mnemo-sq #mnemo-aller { display:none !important; }
       html.mnemo-sq .mm-cours, html.mnemo-sq .dq-cult, html.mnemo-sq .mc-etiq-ex { display:none !important; }   /* 30 déc. 2026 (Stéphane) : pas d'étiquette rose dans le super quiz */
+      html.mnemo-sq #natures-panel, html.mnemo-sq #nat-quiz-grid, html.mnemo-sq .quiz-grid { margin-top:0 !important; padding-top:0 !important; }
       html.mnemo-sq body { padding-top:0 !important; margin-top:0 !important; min-height:0 !important; }
       html.mnemo-sq .main-content { padding-top:8px !important; margin-top:0 !important; min-height:0 !important; }`;
     (document.head || document.documentElement).appendChild(st);

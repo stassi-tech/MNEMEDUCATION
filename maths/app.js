@@ -66,7 +66,7 @@
    v47 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v48 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v85';
+const APP_VERSION = 'v86';
 /* v66 (22 déc. 2026) : « Écris sous forme décimale : 10 puissance −4 » donnait 0 (le nombre était arrondi au millième) : on garde tous les chiffres après la virgule. */
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
@@ -3259,9 +3259,35 @@ const QUIZ = {
 };
 /* les quiz deviennent des questions comme les autres (même affichage, même score) */
 const NOTION_QUIZ = { 'ce-nombres': 'Cours : nombres et calculs', 'ce-grandeurs': 'Cours : grandeurs et mesures', 'ce-geometrie': 'Cours : espace et géométrie', 'cm-nombres': 'Cours : nombres et calculs', 'cm-grandeurs': 'Cours : grandeurs et mesures', 'cm-geometrie': 'Cours : espace et géométrie' };
+/* 30 déc. 2026 (Stéphane : « remettre à chaque fois un exemple, un schéma, pour redonner l'image du triangle équilatéral
+   ou d'autres notions ») : dans les questions de cours de géométrie, la figure de la notion vient dans la correction. */
+function figureNotion(q) {
+  const t = String(q || '').replace(/<[^>]+>/g, ' ').toLowerCase();
+  const W = 320, H = 240;
+  const tri = (a, b, c, L, o = {}) => figPolygone(centre(pointsTriangle(a, b, c, 34), W, H), L, o);
+  if (/triangle équilatéral|triangles équilatéraux/.test(t)) return tri(4, 4, 4, ['4 cm', '4 cm', '4 cm'], { label: 'Un triangle équilatéral : 3 côtés de même longueur' });
+  if (/triangle isocèle|triangles isocèles/.test(t)) return tri(3, 5, 5, ['5 cm', '3 cm', '5 cm'], { label: 'Un triangle isocèle : 2 côtés de même longueur' });
+  if (/triangle rectangle|triangles rectangles/.test(t)) return figPolygone(centre([[0, 0], [170, 0], [0, -120]], W, H), null, { droits: [0], label: 'Un triangle rectangle : un angle droit' });
+  if (/\blosange/.test(t)) return figPolygone(centre([[0, 0], [80, -60], [160, 0], [80, 60]], W, H), ['3 cm', '3 cm', '3 cm', '3 cm'], { label: 'Un losange : 4 côtés de même longueur' });
+  if (/parallélogramme/.test(t)) return figPolygone(centre([[0, 0], [160, 0], [210, -100], [50, -100]], W, H), null, { label: 'Un parallélogramme : les côtés opposés sont parallèles' });
+  if (/\bcarrés?\b/.test(t) && !/mètre carré|carré d|au carré|carrés? de/.test(t)) return figPolygone(centre([[0, 0], [130, 0], [130, -130], [0, -130]], W, H), ['3 cm', '3 cm', '3 cm', '3 cm'], { droits: [0, 1, 2, 3], label: 'Un carré : 4 côtés égaux et 4 angles droits' });
+  if (/\brectangles?\b/.test(t) && !/triangle/.test(t)) return figPolygone(centre([[0, 0], [190, 0], [190, -110], [0, -110]], W, H), ['5 cm', '3 cm', '5 cm', '3 cm'], { droits: [0, 1, 2, 3], label: 'Un rectangle : 4 angles droits' });
+  if (/\bcubes?\b/.test(t)) return figSolide('cube');
+  if (/pavé/.test(t)) return figSolide('pave');
+  if (/cylindre/.test(t)) return figSolide('cylindre');
+  if (/\bcônes?\b/.test(t)) return figSolide('cone');
+  if (/pyramide/.test(t)) return figSolide('pyramide');
+  if (/\bboule|sphère/.test(t)) return figSolide('boule');
+  if (/angle droit/.test(t)) return figAngle(90, 10, true);
+  if (/angle aigu/.test(t)) return figAngle(50, 10);
+  if (/angle obtus/.test(t)) return figAngle(130, 10);
+  if (/diamètre/.test(t)) return figCercle('diametre', 20);
+  if (/rayon/.test(t)) return figCercle('rayon', 30);
+  return '';
+}
 function questionsQuiz(cle, n) {
   return shuffle(QUIZ[cle]).slice(0, n).map((x) => {
-    const base = { figureCorrection: typeof x.figC === 'function' ? x.figC() : x.figC,   /* 30 déc. 2026 : une figure dans la correction d'une question de cours */
+    const base = { figureCorrection: typeof x.figC === 'function' ? x.figC() : (x.figC || figureNotion(`${x.q} ${x.r}`) || undefined),   /* 30 déc. 2026 : une figure dans la correction d'une question de cours */
       enonce: `<span class="mm-cours">Question de cours</span>${x.q.replace(/…/, '<span class="mm-trou">…</span>')}`, voix: x.v || (typeof x.r === 'number' ? x.q : x.q.replace(/…/g, '')), explication: x.e, notion: NOTION_QUIZ[cle], court: x.q.replace(/<[^>]+>/g, '') };
     if (typeof x.r === 'number') return { ...base, saisie: { type: 'nombre', bonne: x.r, unite: x.u, neg: x.r < 0 }, rep: fmtN(x.r) };
     return { ...base, choix: shuffle([x.r, ...x.f]).map((v) => ({ v, html: v })), bonne: x.r, rep: x.r };

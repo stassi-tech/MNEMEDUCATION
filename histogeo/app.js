@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v147';
+const APP_VERSION = 'v148';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -14698,6 +14698,7 @@ function partiesCorrection(q) {
   return q.__parties;
 }
 function deplieCorrection(q, span) {
+  try { if (window.MNEMO_TAILLE_CORR) window.MNEMO_TAILLE_CORR(span); } catch (e) {}   /* 30 déc. 2026 : la correction un peu plus petite que la question */
   const P = partiesCorrection(q); if (!P) return false;
   if (!q.court0) q.court0 = q.explication;
   const fmt = (t) => (typeof nbspFr === 'function' ? nbspFr(t) : t);
