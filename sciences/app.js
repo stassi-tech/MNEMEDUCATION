@@ -61,7 +61,7 @@
    v42 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v43 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v97';
+const APP_VERSION = 'v98';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -12148,7 +12148,7 @@ function diapoAvecNom(s, x) {
      Une question qui a besoin de dire de qui elle parle sera réécrite dans l'atelier. */
   const avecNom = (t) => t;
   void q;
-  return new Proxy(x, { get(t, k) { if (k === 'q') return avecNom(t.q); if (k === 'v') return t.v ? avecNom(t.v) : t.v; if (k === '__copie') return true; return t[k]; } });
+  return new Proxy(x, { get(t, k) { if (k === 'q') return avecNom(t.q); if (k === 'v') return t.v ? avecNom(t.v) : t.v; if (k === '__copie') return true; if (k === '__cible') return t; return t[k]; } });
 }
 /* 3 déc. 2026 (idée de Stéphane) : le QUIZ DE CULTURE. Après le quiz de cours de chaque page (un niveau, un domaine),
    un quiz qui reprend les questions de tous les films de la page : les savants et leurs réalisations. Il vient en

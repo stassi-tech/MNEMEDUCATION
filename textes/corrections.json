@@ -1,7 +1,7 @@
 {
  "app": "textes",
- "atelier": "v18",
- "maj": "2026-12-29",
+ "atelier": "v21",
+ "maj": "2026-12-30T15:49:01.954Z",
  "racines": [
   "TEXTES",
   "NARRATEURS",
@@ -7033,6 +7033,14 @@
     "C'est une lettre : quelqu'un qui écrit à une personne précise et lui dit « tu » ou « vous »",
     "C'est un récit : des paragraphes qui racontent une histoire, avec des personnages"
    ]
+  },
+  "qh2b5a8": {
+   "r": "Des auteurs anonymes",
+   "q": "Par qui a été écrit « Le Roman de Renart » ?",
+   "p": "« Le Roman de Renart » a été écrit par <strong>des auteurs anonymes</strong>, au Moyen Âge.",
+   "x": "Plusieurs poètes du Moyen Âge, dont on ne connaît pas les noms, ont écrit ces histoires. Le nom commun \"renard\" vient du nom propre de ce héros.",
+   "e": "<span class=\"mnemo-phrase\">« Le Roman de Renart » a été écrit par <strong>des auteurs anonymes</strong>, au Moyen Âge.</span> Plusieurs poètes du Moyen Âge, dont on ne connaît pas les noms, ont écrit ces histoires. Le nom commun \"renard\" vient du nom propre de ce héros."
   }
- }
+ },
+ "ajouts": []
 }

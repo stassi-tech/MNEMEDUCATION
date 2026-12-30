@@ -70,7 +70,7 @@
          la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
          Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v59';
+const APP_VERSION = 'v60';
 
 
 const $ = (id) => document.getElementById(id);
@@ -9827,7 +9827,7 @@ function diapoEntreeParcours(sav) {
   }
   return null;
 }
-const vueTxEm = (q) => new Proxy(q, { get(t, k) { if (k === 'q' || k === 'e') return txEm(t[k]); if (k === '__copie') return true; return t[k]; } });   /* 21 déc. 2026 : une vue, pas une copie (voir diapoAvecNom) */
+const vueTxEm = (q) => new Proxy(q, { get(t, k) { if (k === 'q' || k === 'e') return txEm(t[k]); if (k === '__copie') return true; if (k === '__cible') return t; return t[k]; } });   /* 21 déc. 2026 : une vue, pas une copie (voir diapoAvecNom) */
 (function () {
   SAVANTS.forEach((s) => {
     if (!s.id || !s.apres || !s.questions || !s.partie || !PARCOURS[s.partie]) return;
@@ -9866,7 +9866,7 @@ function diapoAvecNom(s, x) {
      une question qui a besoin de dire de qui elle parle sera réécrite dans l'atelier. */
   const avecNom = (t) => t;
   void q;
-  return new Proxy(x, { get(t, k) { if (k === 'q') return avecNom(t.q); if (k === 'v') return t.v ? avecNom(t.v) : t.v; if (k === '__copie') return true; return t[k]; } });
+  return new Proxy(x, { get(t, k) { if (k === 'q') return avecNom(t.q); if (k === 'v') return t.v ? avecNom(t.v) : t.v; if (k === '__copie') return true; if (k === '__cible') return t; return t[k]; } });
 }
 /* MNEMOTEXTES : les questions d'un écrivain, titres en italique et nom de l'écrivain si besoin */
 function diapoQuestions(x) { return x.questions.filter((q, i) => !(x.cours || []).includes(i)).map((q) => diapoAvecNom(x, vueTxEm(q))); }   /* 21 déc. 2026 : les questions « à retenir », déjà dans le quiz de cours, ne reviennent pas dans le quiz de culture */

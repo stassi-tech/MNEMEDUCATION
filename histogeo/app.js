@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v146';
+const APP_VERSION = 'v147';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -12695,7 +12695,7 @@ function diapoAvecNom(s, x) {
   void q;
   /* 24 déc. 2026 : une question sur une œuvre d'art montre l'œuvre au tableau, avec la question */
   const figQ = s && s.oeuvre && s.portrait ? s.portrait : null;
-  return new Proxy(x, { get(t, k) { if (k === 'figureQ') return figQ; if (k === 'q') return avecNom(t.q); if (k === 'v') return t.v ? avecNom(t.v) : t.v; if (k === '__copie') return true; return t[k]; } });
+  return new Proxy(x, { get(t, k) { if (k === 'figureQ') return figQ; if (k === 'q') return avecNom(t.q); if (k === 'v') return t.v ? avecNom(t.v) : t.v; if (k === '__copie') return true; if (k === '__cible') return t; return t[k]; } });
 }
 /* 3 déc. 2026 (idée de Stéphane) : le QUIZ DE CULTURE. Après le quiz de cours de chaque page (un niveau, un domaine),
    un quiz qui reprend les questions de tous les films de la page : les savants et leurs réalisations. Il vient en

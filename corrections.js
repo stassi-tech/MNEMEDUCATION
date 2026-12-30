@@ -425,7 +425,10 @@
   function imageVueDe(enonce, bonne) {
     if (!IMAGES_VUES.length) return null;
     const t = ` ${plat(enonce)} `, r = plat(bonne);
-    return IMAGES_VUES.find((x) => (!x.r || x.r === r) && ((x.q && x.q.length >= 10 && t.includes(` ${x.q} `)) || (x.qi && t.includes(` ${x.qi} `)))) || null;
+    /* 30 déc. 2026 (Stéphane, T1505) : la bonne réponse a pu être réécrite en phrase dans l'atelier (« Il a vécu et écrit à
+       Croisset… » au lieu de « à Croisset… ») : la réponse de la liste peut être contenue dans la nouvelle, ou l'inverse */
+    const memeRep = (x) => !x.r || x.r === r || (x.r.length >= 3 && ` ${r} `.includes(` ${x.r} `)) || (r.length >= 3 && ` ${x.r} `.includes(` ${r} `));
+    return IMAGES_VUES.find((x) => memeRep(x) && ((x.q && x.q.length >= 10 && t.includes(` ${x.q} `)) || (x.qi && t.includes(` ${x.qi} `)))) || null;
   }
   function figureVue([f, leg]) {
     if (!/^https?:/.test(f)) return figureDoc([f, leg]);
@@ -596,6 +599,12 @@
      l'administrateur »). L'adresse ?voir=H913 (le lien « Voir dans l'application » de l'atelier) ouvre le quiz qui contient
      cette question et l'affiche tout de suite. Dans le navigateur où l'atelier a été ouvert (l'administrateur), un petit bouton
      🔢, en bas à gauche, demande le numéro. Les joueurs ne le voient pas. */
+  /* 30 déc. 2026 (Stéphane, T1505) : les questions des films sont montrées dans les quiz par une « vue » (un Proxy) ;
+     sa clé est celle de la question d'origine, que la vue donne par __cible */
+  const origineDe = (y) => { let o = y, n = 0; try { while (o && o.__cible && o.__cible !== o && n < 5) { o = o.__cible; n += 1; } } catch (e) {} return o; };
+  const cleDeVue = (y) => (y ? CLES.get(y) || CLES.get(origineDe(y)) : undefined);
+  /* l'entrée du parcours qui joue ce quiz (le film d'un savant, avec sa partie) : la page de jeu l'ouvre comme depuis le parcours */
+  const entreeDuQuiz = (k) => { try { const P = ev('PARCOURS') || {}; for (const p of Object.keys(P)) { const e = (P[p] || []).find((x) => x && x.quiz === k); if (e) return { ...e, partie: e.partie || p }; } } catch (e) {} return null; };
   async function allerA(saisie) {
     const num = parseInt(String(saisie || '').replace(/\D+/g, ''), 10);
     if (!num) return false;
@@ -606,11 +615,13 @@
     const cles = Object.keys(QUIZ).filter((k) => Array.isArray(QUIZ[k]) && !k.startsWith('__'));
     cles.sort((a, b) => (/^th[45]-/.test(a) ? 1 : 0) - (/^th[45]-/.test(b) ? 1 : 0));
     let quiz = null, x = null;
-    for (const k of cles) { const t = QUIZ[k].find((y) => y && CLES.get(y) === cle); if (t) { quiz = k; x = t; break; } }
+    cles.sort((a, b) => (/^sav-/.test(b) ? 1 : 0) - (/^sav-/.test(a) ? 1 : 0));   /* une question de film : d'abord le quiz de son film */
+    for (const k of cles) { const t = QUIZ[k].find((y) => y && cleDeVue(y) === cle); if (t) { quiz = k; x = t; break; } }
     if (!x) { if (typeof window.mnemoVoirHorsQuiz === 'function' && window.mnemoVoirHorsQuiz(cle, `Question n° ${(N.lettre || '')}${num}`)) return true; alert(`La question n° ${num} n'est dans aucun quiz ni aucun exercice : elle se trouve dans un film.`); return false; }
     const enonce = plat(estTuple(x) ? x[0] : x.q);
     if (typeof openGame !== 'function') return false;
-    openGame({ quiz, n: 999, titre: `Question n° ${(N.lettre || '')}${num}` });
+    const ent = entreeDuQuiz(quiz);
+    openGame({ ...(ent || {}), quiz, n: 999, titre: `Question n° ${(N.lettre || '')}${num}` });
     await new Promise((ok) => setTimeout(ok, 400));
     const dep = document.getElementById('nat-start-button'); if (dep && dep.offsetParent) dep.click();
     await new Promise((ok) => setTimeout(ok, 400));
@@ -679,17 +690,19 @@
       if ('speechSynthesis' in window) speechSynthesis.cancel();
       const Q = ev('QUIZ'), g = ev('game');
       if (!Q || !g || typeof openGame !== 'function' || typeof startGame !== 'function') return false;
-      const trouveDans = (L) => (Array.isArray(L) ? L.find((y) => y && CLES.get(y) === cle) : null);
+      const trouveDans = (L) => (Array.isArray(L) ? L.find((y) => y && cleDeVue(y) === cle) : null);
       let quiz = null, x = null;
       const cles = Object.keys(Q).filter((k) => Array.isArray(Q[k]) && !k.startsWith('__'));
       cles.sort((a, b) => (/^(th[45]-|t[12]-|cult-t2-)/.test(a) ? 1 : 0) - (/^(th[45]-|t[12]-|cult-t2-)/.test(b) ? 1 : 0));
+      cles.sort((a, b) => (/^sav-/.test(b) ? 1 : 0) - (/^sav-/.test(a) ? 1 : 0));
       for (const k of cles) { const t = trouveDans(Q[k]); if (t) { quiz = k; x = t; break; } }
       /* 30 déc. 2026 (Stéphane, S220) : la partie de l'appli (le vivant, la matière…) décide de certaines images de la correction */
       const partieDe = (k) => { try { const P = ev('PARCOURS') || {}; for (const p of Object.keys(P)) if ((P[p] || []).some((e) => e && (e.quiz === k || e.quizCulture === k || e.jeu === k))) return p; const m = String(k).match(/^(?:ce|cm|65|43)-([a-z]+)/); return m ? m[1] : undefined; } catch (e) { return undefined; } };
       const posePartie = (k) => { try { const cg = ev('currentGame'); if (cg && !cg.partie) { const p = partieDe(k); if (p) cg.partie = p; } } catch (e) {} };
       const seule = (i) => { g.questions = [g.questions[i]]; g.index = 0; showQuestion(); return true; };
       if (x) {
-        openGame({ quiz, n: 999, titre }); posePartie(quiz); startGame();
+        const ent = entreeDuQuiz(quiz);
+        openGame({ ...(ent || {}), quiz, n: 999, titre }); posePartie(quiz); startGame();
         const e0 = enonceDe(x);
         const i = (g.questions || []).findIndex((q) => plat(q.court || q.voix || q.enonce) === e0 || plat(q.enonce || '').endsWith(e0));
         if (i >= 0) return seule(i);
