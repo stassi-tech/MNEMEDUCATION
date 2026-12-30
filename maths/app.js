@@ -66,7 +66,7 @@
    v47 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v48 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v82';
+const APP_VERSION = 'v83';
 /* v66 (22 déc. 2026) : « Écris sous forme décimale : 10 puissance −4 » donnait 0 (le nombre était arrondi au millième) : on garde tous les chiffres après la virgule. */
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
@@ -3188,7 +3188,8 @@ const QUIZ = {
     { q: 'Quel solide peut rouler dans toutes les directions ?', r: 'la boule', f: ['le cube', 'la pyramide'], e: '<strong>La boule</strong> est toute ronde : elle roule dans tous les sens.' },
     { q: 'Quel solide a une pointe et une base en forme de disque ?', r: 'le cône', f: ['le cylindre', 'la pyramide'], e: 'C\'est <strong>le cône</strong>, comme un cornet de glace.' },
     { q: 'Un axe de symétrie partage une figure en deux moitiés. Comment sont ces deux moitiés ?', r: 'qui se superposent quand on plie', f: ['de couleurs différentes', 'de formes différentes'], e: 'En pliant le long de l\'axe, les deux moitiés <strong>se superposent exactement</strong>.' },
-    { q: 'Pour nommer la case B3 d\'un quadrillage, qu\'est-ce qu\'on donne d\'abord ?', r: 'la lettre de la colonne', f: ['le numéro de la ligne', 'le nombre de cases'], e: 'D\'abord <strong>la lettre de la colonne</strong>, puis le numéro de la ligne.' },
+    { q: 'Pour nommer la case B3 d\'un quadrillage, qu\'est-ce qu\'on donne d\'abord ?', r: 'la lettre de la colonne', f: ['le numéro de la ligne', 'le nombre de cases'], e: 'D\'abord <strong>la lettre de la colonne</strong>, puis le numéro de la ligne. Sur ce quadrillage, la case B3 est dans la colonne B, et dans la ligne 3.',
+      figC: () => figQuadrillage(5, 4, [[1, 1]], { reperes: true }) },   /* 30 déc. 2026 (Stéphane, M66) : un exemple de quadrillage, dans la correction */
   ],
   'cm-nombres': [
     { q: 'Un million, c\'est combien de milliers ?', r: 1000, u: 'milliers', e: '1 million = <strong>1 000 milliers</strong> = 1 000 000.' },
@@ -3260,7 +3261,8 @@ const QUIZ = {
 const NOTION_QUIZ = { 'ce-nombres': 'Cours : nombres et calculs', 'ce-grandeurs': 'Cours : grandeurs et mesures', 'ce-geometrie': 'Cours : espace et géométrie', 'cm-nombres': 'Cours : nombres et calculs', 'cm-grandeurs': 'Cours : grandeurs et mesures', 'cm-geometrie': 'Cours : espace et géométrie' };
 function questionsQuiz(cle, n) {
   return shuffle(QUIZ[cle]).slice(0, n).map((x) => {
-    const base = { enonce: `<span class="mm-cours">Question de cours</span>${x.q.replace(/…/, '<span class="mm-trou">…</span>')}`, voix: x.v || (typeof x.r === 'number' ? x.q : x.q.replace(/…/g, '')), explication: x.e, notion: NOTION_QUIZ[cle], court: x.q.replace(/<[^>]+>/g, '') };
+    const base = { figureCorrection: typeof x.figC === 'function' ? x.figC() : x.figC,   /* 30 déc. 2026 : une figure dans la correction d'une question de cours */
+      enonce: `<span class="mm-cours">Question de cours</span>${x.q.replace(/…/, '<span class="mm-trou">…</span>')}`, voix: x.v || (typeof x.r === 'number' ? x.q : x.q.replace(/…/g, '')), explication: x.e, notion: NOTION_QUIZ[cle], court: x.q.replace(/<[^>]+>/g, '') };
     if (typeof x.r === 'number') return { ...base, saisie: { type: 'nombre', bonne: x.r, unite: x.u, neg: x.r < 0 }, rep: fmtN(x.r) };
     return { ...base, choix: shuffle([x.r, ...x.f]).map((v) => ({ v, html: v })), bonne: x.r, rep: x.r };
   });
@@ -3967,7 +3969,7 @@ function repondu(juste) {
   document.querySelectorAll('#mm-zone button').forEach((b) => { b.disabled = true; if (!b.classList.contains('correct') && !b.classList.contains('wrong') && b.classList.contains('nature-button')) b.classList.add('faded'); });
   const inp = $('mm-input'); if (inp) { inp.readOnly = true; inp.classList.add(juste ? 'juste' : 'montree'); }
   $('mm-indice')?.classList.add('hidden');
-  if (q.figureCorrection) { const f = document.querySelector('#nat-sentence .mm-figure'); if (f) f.innerHTML = q.figureCorrection; }
+  if (q.figureCorrection) { const f = document.querySelector('#nat-sentence .mm-figure'); if (f) f.innerHTML = q.figureCorrection; else document.querySelector('#nat-sentence .mm-enonce')?.insertAdjacentHTML('afterend', `<span class="mm-figure">${q.figureCorrection}</span>`); }
   /* v12 : l'explication s'écrit sur le tableau, sous la question et la figure ; la marge garde la consigne,
      les réponses et les sorciers */
   $('nat-sentence').insertAdjacentHTML('beforeend', `<span class="mm-explic-tableau">${nbspFr(q.explication)}</span>`);
