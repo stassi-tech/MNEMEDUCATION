@@ -337,6 +337,8 @@
     if (longues) R.forEach((q) => { const lg = approfondiDe(q); if (lg) q.explication = lg; q.approfondie = true; });
     return R;
   }
+  /* 30 déc. 2026 : le super quiz (corrections.js) fabrique une question isolée comme l'appli le fait dans ses quiz */
+  window.MNEMO_FABRIQUE = (x, culture) => fabrique(culture ? [] : [x], culture ? [x] : [], () => '', false);
   questionsQuiz = function (cle, n) {
     const spec = NIVEAUX[cle]; if (!spec) return qPrec(cle, n);
     const cache = sortesCachees(), permise = (so) => !cache.includes(so || 'personnage');

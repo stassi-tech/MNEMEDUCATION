@@ -1,7 +1,7 @@
 {
  "app": "sciences",
- "atelier": "v18",
- "maj": "2026-12-29",
+ "atelier": "v20",
+ "maj": "2026-12-30T06:35:00.143Z",
  "racines": [
   "B_ETATS",
   "B_EAU",
@@ -75,7 +75,8 @@
   "QUIZ",
   "SAVANTS",
   "BILANS",
-  "QUIZ_THEMES_PLUS"
+  "QUIZ_THEMES_PLUS",
+  "CULTURE_SUPER"
  ],
  "modifs": {
   "q13fsvkd": {
@@ -1113,7 +1114,8 @@
    "f": [
     "Elle a besoin de sel",
     "Elle a besoin de bruit"
-   ]
+   ],
+   "q": "De quoi une graine a-t-elle besoin pour germer ?"
   },
   "qbovmdu": {
    "r": "Elle se tourne vers la lumière",

@@ -1352,7 +1352,11 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
   const branche = () => {
     if (typeof window.speak !== 'function' || window.speak.__sansEtiquette) return;
     const s0 = window.speak;
-    window.speak = function (t, ...a) { return s0.call(this, typeof t === 'string' ? majAccents(inversionsDites(t.replace(ETIQ, ''))) : t, ...a); };
+    /* 30 déc. 2026 (Stéphane : « 8 € on entend comme huit roses ») : pour la voix, € en toutes lettres, et le t de
+       « huit » écrit, pour qu'il se lie bien à « euros » */
+    const eurosDits = (t) => String(t).replace(/(\d+)(?:,(\d{1,2}))?[\s\u00a0\u202f]?€/g, (m, n, c) => `${n} ${n === '1' ? 'euro' : 'euros'}${c ? ` ${c.length === 1 ? c + '0' : c}` : ''}`)
+      .replace(/(?<![\d,.])(1?8)[\s\u00a0]+(euros?)(?![\p{L}])/gu, (m, n) => `${n === '8' ? 'huite' : 'dix-huite'} euros`);
+    window.speak = function (t, ...a) { return s0.call(this, typeof t === 'string' ? majAccents(inversionsDites(eurosDits(t.replace(ETIQ, '')))) : t, ...a); };
     window.speak.__sansEtiquette = true;
   };
   branche();

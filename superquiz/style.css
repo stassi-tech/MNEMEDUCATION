@@ -176,3 +176,7 @@ main { padding:20px 14px 40px; }
 .sq-attente { padding:40px 10px; text-align:center; color:var(--muted); font-family:Arial,sans-serif; }
 .sq-msg { margin:0 0 8px; padding:8px 12px; border-radius:8px; background:#fff4d6; font-family:Arial,sans-serif; }
 #jeu.panneau { max-width:1240px; }
+.sq-type { display:none !important; }   /* 30 déc. 2026 (Stéphane) : pas d'étiquette rose dans le super quiz */
+/* 30 déc. 2026 (Stéphane) : pendant le jeu, le super quiz occupe toute la page, comme une appli */
+#jeu.panneau { max-width:none !important; margin:0 !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; background:transparent !important; padding:6px 14px 10px !important; }
+#jeu .sq-cadre { border-radius:0; }

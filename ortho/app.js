@@ -86,7 +86,7 @@
    v42 : sur les boutons de l'accueil, en petit : combien de fois l'exercice a été fait et la moyenne (avec un compte)
 */
 /* v44 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v79';
+const APP_VERSION = 'v80';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -7786,7 +7786,7 @@ function rougitCitations() {
   const bas = (s) => s.toLocaleLowerCase('fr');
   const motifs = morceaux.map(({ r, i }) => {
     const g = mot.slice(Math.max(0, i - 2), i).replace(/^.*[^\p{L}]/u, ''), d = mot.slice(i + r.length, i + r.length + 2).replace(/[^\p{L}].*$/u, '');
-    return { r: bas(r), g: bas(g), d: bas(d) };
+    return { r: bas(r), g: bas(g), d: bas(d), entier: !g && !d };   /* 30 déc. 2026 : le mot entier est la réponse (« a ») */
   });
   const rougit = (cite) => {
     const b = bas(cite);
@@ -7794,6 +7794,7 @@ function rougitCitations() {
     const marques = new Array(cite.length).fill(false);
     motifs.forEach((m) => {
       /* le morceau rouge, avec une ou deux lettres avant (sinon après) pour le retrouver au même endroit */
+      if (m.entier) return;   /* 30 déc. 2026 (Stéphane) : la réponse est un mot entier (« a » dans l'accord sujet-verbe) : seulement ce mot, déjà rougi plus haut, jamais le « a » d'« accidents » */
       const essais = m.g ? [m.g, m.g.slice(-1)].map((g) => [g, '']) : [['', m.d], ['', m.d.slice(0, 1)]];
       for (const [g, d] of essais) {
         const motif = g + m.r + d; if (motif.length <= m.r.length && m.r.length < 2) continue;
@@ -7802,7 +7803,7 @@ function rougitCitations() {
         if (trouve) break;
       }
       /* la lettre du début du mot (le « h » de « heure ») : on la marque au début des mots de la famille (« horaire ») */
-      if (!m.g && !marques.some(Boolean) && b.startsWith(m.r)) for (let x = 0; x < m.r.length; x += 1) marques[x] = true;
+      if (!m.g && !m.entier && !marques.some(Boolean) && b.startsWith(m.r)) for (let x = 0; x < m.r.length; x += 1) marques[x] = true;
     });
     if (!marques.some(Boolean)) return cite;
     let out = '', dedans = false;

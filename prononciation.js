@@ -71,8 +71,14 @@ const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const OS_MUET = new Set(['gros', 'dos', 'repos', 'propos', 'clos', 'enclos', 'éclos', 'héros', 'os', 'nos', 'vos', 'chaos', 'tournedos', 'dispos', 'campos', 'los']);
 const OS_SAVANTS = new Set(['démos', 'logos', 'ethos', 'pathos', 'cosmos', 'kosmos', 'kouros', 'thanatos', 'éros', 'chronos', 'rhinocéros', 'albatros', 'mérinos', 'tacos', 'nachos', 'lotos', 'bios', 'topos']);
 const FORCES = { hawkins: 'Hôkinnze' };
+/* 30 déc. 2026 (Stéphane : « 8 € on entend comme huit roses ») : pour la voix, le symbole € s'écrit en toutes lettres,
+   « 8 euros », « 2 euros 50 », « 1 euro » ; le texte affiché garde le symbole. */
+const euros = (t) => String(t).replace(/(\d[\d\s\u00a0\u202f]*)(?:[.,](\d{1,2}))?[\s\u00a0\u202f]*€/g, (m, e, c) => {
+  const n = e.replace(/[\s\u00a0\u202f]/g, ''); const u = n === '1' ? 'euro' : 'euros';
+  return c ? `${n} ${u} ${c.length === 1 ? c + '0' : c}` : `${n} ${u}`;
+}).replace(/€/g, 'euros').replace(/(?<![\d,.])(1?8) (euros?)(?![\p{L}])/gu, (m, n) => `${n === '8' ? 'huite' : 'dix-huite'} euros`);
 function regles(t) {
-  return String(t || '')
+  return euros(String(t || ''))
     .replace(/(?<![\p{L}\p{N}])(hawkins)(?![\p{L}\p{N}])/giu, (m) => (/Windows/i.test(navigator.userAgent || '') ? FORCES[m.toLowerCase()] || m : m))   /* 23 déc. 2026 : seulement pour la voix de Windows */
     .replace(/(?<![\p{L}])(ne|n['’]) ?l['’]est(?![\p{L}])/giu, (m, ne) => `${/^n['’]$/i.test(ne) ? ne : ne + ' '}lè`)
     .replace(/(?<![\p{L}\p{N}-])([Oo]n) (?=[aeiouyàâéèêëîïôöùûüœAEIOUYÀÂÉÈÊÎÔŒ])/gu, "$1 n'")

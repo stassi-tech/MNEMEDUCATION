@@ -44,7 +44,7 @@
    même étiquette, même voix, même correction. Le super quiz garde au-dessus son bandeau : la roue, la question n sur N,
    le score, la matière et le numéro. Les questions de grammaire (et une question que l'appli ne retrouve pas) restent
    montrées par le super quiz lui-même. */
-const APP_VERSION = 'v23';
+const APP_VERSION = 'v24';   /* v24 : le cadre a la hauteur de l'écran (plus de tremblement) ; les questions de culture des applis s'ouvrent aussi dans leur page */
 const $ = (id) => document.getElementById(id);
 const CATS = {
   fr: { nom: 'Français', court: 'Français', coul: '#9a5b2a' },
@@ -516,7 +516,17 @@ function cadre(app) {
 window.MNEMO_SQ_HOTE = {
   rep(juste) { if (!P || !P.q || P.qRepondue) return; P.qRepondue = true; const m = compteReponse(juste); $('sq-msg').innerHTML = m; $('sq-msg').classList.toggle('hidden', !m); majEntete(); },
   suivant() { if (P && P.qRepondue) $('suivant').click(); },
-  hauteur(chemin, h) { const app = (String(chemin).match(/\/(histogeo|sciences|maths|textes|ortho)\//) || [])[1]; const f = document.querySelector(`.sq-cadre[data-app="${app}"]`); if (f && h > 200) f.style.height = `${h}px`; },
+  /* v24 : la hauteur du cadre ne suit plus la page de l'appli (la page de l'appli suit la hauteur de sa fenêtre :
+     les deux se poussaient l'une l'autre, et tout tremblait). Le cadre prend la hauteur de l'écran, comme l'appli seule. */
+  hauteur() {},
+};
+function tailleCadres() {
+  const z = $('sq-cadres'); if (!z) return;
+  const h = Math.max(560, window.innerHeight - 70);
+  document.querySelectorAll('.sq-cadre').forEach((f) => { f.style.height = `${h}px`; });
+}
+window.addEventListener('resize', tailleCadres);
+const _rien = {
 };
 function majEntete() {
   $('progression').textContent = progression();
@@ -551,7 +561,8 @@ async function dansLAppli(q) {
   try { ok = await f.contentWindow.MNEMO_SQ.montre(l[1], `Super quiz · ${CATS[c].nom}`); } catch (e) { ok = false; }
   $('sq-attente').classList.add('hidden');
   if (!ok) return false;
-  f.classList.remove('hidden'); $('voix-btn').classList.add('hidden');
+  f.classList.remove('hidden'); $('voix-btn').classList.add('hidden'); tailleCadres();
+  try { $('jeu').scrollIntoView({ block: 'start' }); } catch (e) {}
   /* on prépare déjà les autres applis du choix, en arrière-plan */
   setTimeout(() => { const apps = new Set(P.pool.map((x) => ((window.SQ_LIENS || {})[x[0]] || [])[0]).filter((a) => APPS_CADRE.has(a))); apps.forEach((a) => cadre(a)); }, 1500);
   return true;

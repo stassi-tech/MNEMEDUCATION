@@ -649,6 +649,7 @@
     const st = document.createElement('style');
     st.textContent = `html.mnemo-sq #global-topbar, html.mnemo-sq #natures-panel .progress-row, html.mnemo-sq #natures-panel .progress-track, html.mnemo-sq #nat-ready-screen,
       html.mnemo-sq #welcome-panel, html.mnemo-sq #results-panel, html.mnemo-sq #bg-mosaic, html.mnemo-sq #mnemo-aller { display:none !important; }
+      html.mnemo-sq .mm-cours, html.mnemo-sq .dq-cult, html.mnemo-sq .mc-etiq-ex { display:none !important; }   /* 30 déc. 2026 (Stéphane) : pas d'étiquette rose dans le super quiz */
       html.mnemo-sq body { padding-top:0 !important; margin-top:0 !important; min-height:0 !important; }
       html.mnemo-sq .main-content { padding-top:8px !important; margin-top:0 !important; min-height:0 !important; }`;
     (document.head || document.documentElement).appendChild(st);
@@ -691,8 +692,18 @@
         if (i >= 0) return seule(i);
       }
       if (!x) { for (const s of (ev('SAVANTS') || [])) { const t = trouveDans(s.questions); if (t) { x = t; break; } } }
+      let culture = !!x;   /* une question de diaporama est une question culturelle */
+      /* les autres réserves de questions (la batterie du super quiz, les quiz en plus des thèmes) : on y cherche partout */
+      const cherche = (o, chemin, prof) => {
+        if (!o || prof > 4) return null;
+        if (Array.isArray(o)) { const t = trouveDans(o); return t ? [t, chemin] : null; }
+        if (typeof o === 'object') for (const k of Object.keys(o)) { const r = cherche(o[k], `${chemin}/${k}`, prof + 1); if (r) return r; }
+        return null;
+      };
+      if (!x) for (const nom of ['CULTURE_SUPER', 'QUIZ_THEMES_PLUS']) { const r = cherche(ev(nom), nom, 0); if (r) { x = r[0]; culture = nom === 'CULTURE_SUPER' || /culture/i.test(r[1]); break; } }
       if (x) {
         Q.__sq = [x]; openGame({ quiz: '__sq', n: 1, titre }); startGame();
+        if (typeof window.MNEMO_FABRIQUE === 'function') { try { const L = window.MNEMO_FABRIQUE(x, culture); if (L && L.length) { g.questions = L; g.index = 0; showQuestion(); return true; } } catch (e) {} }
         if (g.questions && g.questions.length) return seule(0);
       }
       if (typeof window.mnemoVoirHorsQuiz === 'function' && window.mnemoVoirHorsQuiz(cle, titre)) {

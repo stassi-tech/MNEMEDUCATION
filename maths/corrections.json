@@ -1,7 +1,7 @@
 {
  "app": "maths",
  "atelier": "v20",
- "maj": "2026-12-29T23:38:37.274Z",
+ "maj": "2026-12-30T06:33:54.044Z",
  "racines": [
   "QUIZ",
   "ARCHI_QUESTIONS",
@@ -588,6 +588,13 @@
    "f": [
     "Un ressort fait tourner une aiguille",
     "Du sable coule dans un trou"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Cadran solaire de la Faculté de médecine de Montpellier.jpg",
+     "Cadran solaire sur la façade de la Faculté de médecine de Montpellier, portant l’inscription « H TEXNH MAKPH » (« L’art est long »), extraite des aphorismes d’Hippocrate."
+    ]
    ]
   },
   "qu9lueh": {
