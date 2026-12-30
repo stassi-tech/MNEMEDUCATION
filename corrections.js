@@ -617,6 +617,22 @@
     let quiz = null, x = null;
     cles.sort((a, b) => (/^sav-/.test(b) ? 1 : 0) - (/^sav-/.test(a) ? 1 : 0));   /* une question de film : d'abord le quiz de son film */
     for (const k of cles) { const t = QUIZ[k].find((y) => y && cleDeVue(y) === cle); if (t) { quiz = k; x = t; break; } }
+    if (!x) {
+      /* 30 déc. 2026 (Stéphane) : une question de film (ou d'une autre réserve) qu'aucun quiz ne contient : on la joue seule,
+         fabriquée comme une question culturelle */
+      const titre = `Question n° ${(N.lettre || '')}${num}`;
+      let y = null, culture = false;
+      const dans = (L) => (Array.isArray(L) ? L.find((z) => z && cleDeVue(z) === cle) : null);
+      for (const sv of (ev('SAVANTS') || [])) { const t = dans(sv.questions); if (t) { y = t; culture = true; break; } }
+      const cherche = (o, ch, prof) => { if (!o || prof > 4) return null; if (Array.isArray(o)) { const t = dans(o); return t ? [t, ch] : null; } if (typeof o === 'object') for (const k of Object.keys(o)) { const r = cherche(o[k], `${ch}/${k}`, prof + 1); if (r) return r; } return null; };
+      if (!y) for (const nom of ['CULTURE_SUPER', 'QUIZ_THEMES_PLUS']) { const r = cherche(ev(nom), nom, 0); if (r) { y = r[0]; culture = nom === 'CULTURE_SUPER' || /culture/i.test(r[1]); break; } }
+      if (y && typeof openGame === 'function' && typeof startGame === 'function') {
+        QUIZ.__voir = [y]; openGame({ quiz: '__voir', n: 1, titre }); startGame();
+        const g = ev('game');
+        try { if (g && typeof window.MNEMO_FABRIQUE === 'function') { const L = window.MNEMO_FABRIQUE(y, culture); if (L && L.length) { g.questions = L; g.index = 0; showQuestion(); } } } catch (e) {}
+        return true;
+      }
+    }
     if (!x) { if (typeof window.mnemoVoirHorsQuiz === 'function' && window.mnemoVoirHorsQuiz(cle, `Question n° ${(N.lettre || '')}${num}`)) return true; alert(`La question n° ${num} n'est dans aucun quiz ni aucun exercice : elle se trouve dans un film.`); return false; }
     const enonce = plat(estTuple(x) ? x[0] : x.q);
     if (typeof openGame !== 'function') return false;

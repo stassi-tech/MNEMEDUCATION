@@ -1374,7 +1374,7 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
    ============================================================ */
 (function () {
   const st = document.createElement('style');
-  st.textContent = '.mm-explic-tableau.mc-dep .mnemo-phrase{display:inline}.mc-dep-p.ouvert[style*="--bloc"]{display:block}' + '.mc-dep-p{display:none;opacity:0}.mc-dep-p.ouvert{display:inline;animation:mc-dep-dep .6s ease forwards}@keyframes mc-dep-dep{from{opacity:0}to{opacity:1}}' + '.mc-dep-b{display:inline-flex;vertical-align:middle;margin:0 .25em;padding:2px 3px;background:transparent;border:0;cursor:pointer;border-radius:4px;transition:transform .3s,background .3s}' + '.mc-dep-b:hover{background:rgba(246,231,168,.18)}.mc-dep-b.ouvert{transform:rotate(-12deg) scale(.9);opacity:.75}.mc-dep-b[hidden]{display:none}';
+  st.textContent = '.mm-explic-tableau .mnemo-phrase strong,.mm-explic-tableau .mnemo-phrase b,.mm-explic-tableau strong.mnemo-jaune{color:#ffe066 !important}' /* 30 déc. 2026 : la réponse en jaune, dans toutes les applis */ + '.mm-explic-tableau.mc-dep .mnemo-phrase{display:inline}.mc-dep-p.ouvert[style*="--bloc"]{display:block}' + '.mc-dep-p{display:none;opacity:0}.mc-dep-p.ouvert{display:inline;animation:mc-dep-dep .6s ease forwards}@keyframes mc-dep-dep{from{opacity:0}to{opacity:1}}' + '.mc-dep-b{display:inline-flex;vertical-align:middle;margin:0 .25em;padding:2px 3px;background:transparent;border:0;cursor:pointer;border-radius:4px;transition:transform .3s,background .3s}' + '.mc-dep-b:hover{background:rgba(246,231,168,.18)}.mc-dep-b.ouvert{transform:rotate(-12deg) scale(.9);opacity:.75}.mc-dep-b[hidden]{display:none}';
   document.head.appendChild(st);
   const plat = (x) => String(x || '').replace(/<[^>]+>/g, ' ').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   /* 30 déc. 2026 (Stéphane : « le mot important toujours en jaune ») : si la première phrase de la correction n'a aucun mot
@@ -1396,7 +1396,7 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
         const m = re.exec(n.nodeValue);
         if (m && pos + m.index < lim && !n.parentElement.closest('strong, b, a')) {
           const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
-          const st = document.createElement('strong'); r.surroundContents(st); return;
+          const st = document.createElement('strong'); st.className = 'mnemo-jaune'; r.surroundContents(st); return;
         }
         pos += n.nodeValue.length;
       }
@@ -1407,6 +1407,8 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
       if (q) delete q.__dit;
       if (!span || !q || span.classList.contains('mc-dep') || span.classList.contains('hg-dep')) return false;
       jaunit(span, q);
+      /* 30 déc. 2026 (Stéphane) : la correction s'écrit à la même taille que la question, pas plus grand */
+      try { const en = document.querySelector('#nat-sentence .mm-enonce'); const fe = en ? parseFloat(getComputedStyle(en).fontSize) : 0, fx = parseFloat(getComputedStyle(span).fontSize); if (fe && fx > fe) span.style.fontSize = `${Math.max(16, fe)}px`; } catch (e) {}
       const mp = span.querySelector('.mnemo-phrase');
       const r = document.createRange();
       if (mp) r.setStartAfter(mp);
