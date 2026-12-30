@@ -135,7 +135,7 @@
 <iframe id="coulisse" title="Application ouverte en coulisse" aria-hidden="true"></iframe>
 <script>
 'use strict';
-const VERSION_ATELIER = 'v21';
+const VERSION_ATELIER = 'v22';
 /* v17 (25 déc. 2026, Stéphane : « aller directement dans l'application à une question, sans refaire tout le questionnaire,
    réservé à l'administrateur ») : ouvrir l'atelier fait de ce navigateur celui de l'administrateur ; les applications y montrent
    alors un petit bouton « Aller à la question n° … ». Chaque question de l'atelier a aussi son lien « Voir dans l'application ». */
@@ -186,6 +186,29 @@ function changeSuite(t) {
     catch (e) { etat(`Prolongement pas enregistré : ${e.message}`, true); }
   }, 700);
 }
+/* v22 (30 déc. 2026, Stéphane : « il faut que je voie exactement dans l'atelier ce qui est écrit dans l'application, au
+   guillemet près ») : sous les champs, la correction telle que l'appli l'écrit au tableau. On passe le texte par les
+   fonctions de l'appli elle-même (ouverte en coulisse) : les mots en italique deviennent « entre guillemets » en
+   orthographe, une lettre seule aussi (« f »), les répétitions de la phrase-réponse sont retirées… */
+function apercuTableau() {
+  const el = $('e-tableau'); if (!el || !choisie) return;
+  try {
+    const v = valeurs(), deux = corrigeeEnDeux(v), ph = deux ? phraseDe(v) : null, fw = fenetreApp();
+    let x = deux ? ph.x : (v.e || '');
+    if (deux && fw && typeof fw.MNEMO_SANS_REDITE === 'function') x = fw.MNEMO_SANS_REDITE(ph.p, x);
+    let h = deux ? `<span class="ap-phrase">${ph.p}</span> ${x}` : x;
+    if (fw && typeof fw.presenteTableau === 'function') h = fw.presenteTableau(h);
+    if (app.id === 'ortho' && fw && typeof fw.sansFleches === 'function') h = fw.sansFleches(h);
+    h = h.replace(/⟦[^⟧]*⟧/g, '');
+    el.innerHTML = h || '<em style="opacity:.6">(pas de correction)</em>';
+    el.classList.toggle('em-droit', app.id === 'textes');
+  } catch (e) { el.textContent = ''; }
+}
+document.addEventListener('input', (e) => { if (/^e-(p|x|e|s|q|r)$/.test(e.target.id || '')) apercuTableau(); });
+const stAp = document.createElement('style');
+stAp.textContent = '.apercu-tableau{background:#243b30;color:#fff;border:6px solid #7a5530;border-radius:8px;padding:12px 16px;font:1.05rem/1.55 Georgia,serif;text-align:justify}'
+  + '.apercu-tableau strong,.apercu-tableau b,.apercu-tableau .terme{color:#ffe066}.apercu-tableau .lettre-rouge{color:#ff4a3a}.apercu-tableau.em-droit em{font-style:normal}';
+document.head.appendChild(stAp);
 function apercuLong() {
   const el = $('e-long'); if (!el) return;
   const v = valeurs(), deux = corrigeeEnDeux(v), ph = deux ? phraseDe(v) : null;
@@ -469,6 +492,7 @@ function dessineEditeur() {
       : `<label class="champ">Explication <small>(elle s'écrit au tableau après la réponse)</small></label>${outils('e-e')}<textarea id="e-e" class="${ch('e')}" rows="4">${esc(v.e)}</textarea>`}
       ${SUITES && choisie.type === 'q' ? `<label class="champ">Prolongement <small>(il s'ajoute directement à la fin de la correction ; vide = pas de prolongement)</small></label>${outils('e-s')}<textarea id="e-s" rows="7">${esc(suiteActuelle())}</textarea>
       <label class="champ">La correction longue, en entier <small>(pour repérer les répétitions)</small></label><div id="e-long" style="background:#fffdf6;border:1px solid #e2d6bf;border-radius:8px;padding:8px 10px;line-height:1.5;font-size:.92rem"></div>` : ''}
+      <label class="champ">Au tableau, l'élève lira exactement <small>(avec les guillemets, les lettres et les mots en jaune que l'appli ajoute ; tes <i>italiques</i> deviennent souvent des « guillemets »)</small></label><div id="e-tableau" class="apercu-tableau"></div>
       ${inv.images ? blocZones(v) : blocCarte(v)}`;
   }
   if (imagesPossibles && f === 'texte') {
@@ -522,7 +546,7 @@ function dessineEditeur() {
   ['e-p', 'e-x'].forEach((id) => $(id)?.addEventListener('input', () => changePhrase($('e-p').value, $('e-x').value)));
   ['e-p', 'e-x', 'e-e'].forEach((id) => $(id)?.addEventListener('input', () => apercuLong()));
   $('e-s')?.addEventListener('input', () => changeSuite($('e-s').value));
-  apercuLong();
+  apercuLong(); apercuTableau();
   brancheCarte(v);
   if (inv.images) brancheZones();
   relie('e-r', 'r', (t) => (nombre && t.trim() !== '' && !Number.isNaN(Number(t.replace(',', '.'))) ? Number(t.replace(',', '.')) : t));
