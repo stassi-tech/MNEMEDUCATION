@@ -86,7 +86,7 @@
    v42 : sur les boutons de l'accueil, en petit : combien de fois l'exercice a été fait et la moyenne (avec un compte)
 */
 /* v44 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v80';
+const APP_VERSION = 'v81';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -7685,6 +7685,11 @@ function ecritSurTableau(q) {
   const dansMot = [...document.querySelectorAll('#nat-sentence .mm-enonce strong')].find((x) => x.textContent.includes('…'));
   if (dansMot && mot.length <= 4 && !quizCours) { dansMot.innerHTML = dansMot.innerHTML.replace('…', `<span class="mm-ecrit colle">${rougeTout}</span>`); return; }
   const en = document.querySelector('#nat-sentence .mm-enonce');
+  /* 30 déc. 2026 (Stéphane : « répétition ») : une question sans trou dont la correction commence déjà par la réponse
+     (« C'est l'étymologiste. ») : on n'écrit pas la réponse une deuxième fois sous la question */
+  const platO = (t) => String(t || '').replace(/<[^>]+>/g, ' ').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const premiere = platO(String(q.explication || '').split(/(?<=[.!?])\s/)[0]);
+  if (platO(mot) && ` ${premiere} `.includes(` ${platO(mot)} `)) return;
   if (en) en.insertAdjacentHTML('beforeend', `<span class="mm-ecrit-ligne">${html}</span>`);
 }
 
