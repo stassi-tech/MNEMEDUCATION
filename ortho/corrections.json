@@ -1,7 +1,7 @@
 {
  "app": "ortho",
  "atelier": "v21",
- "maj": "2026-12-30T16:20:15.479Z",
+ "maj": "2026-12-30T19:53:34.407Z",
  "racines": [
   "B_MUETTE",
   "B_FAMILLES",
@@ -1914,6 +1914,9 @@
    "p": "Il fait un gros <strong>effort</strong>.",
    "x": "<strong>effort</strong> est formé du préfixe <em>ex</em> (devenu <em>ef</em>) et du radical <em>fort</em>. ll commence donc par deux f. Et on ne met jamais d'accent sur un e placé devant une consonne double.",
    "e": "<span class=\"mnemo-phrase\">Il fait un gros <strong>effort</strong>.</span> <strong>effort</strong> est formé du préfixe <em>ex</em> (devenu <em>ef</em>) et du radical <em>fort</em>. ll commence donc par deux f. Et on ne met jamais d'accent sur un e placé devant une consonne double."
+  },
+  "q1mlq4vi": {
+   "e": "Première question à te poser: quel est l'orthographe lexicale de ce participe passé? On dit « une chose écrite », donc le participe passé se termine par un t. Deuxième question : le participe passé s'accorde-t-il? Regarde l'auxiliaire : c'est ⟦=ai⟧ « avoir ». Demande toi s'il y a un complément d'objet placé avant le verbe. Le complément « des lettres » est placé après. Donc le participe ne s'accorde pas.  "
   }
  },
  "ajouts": []

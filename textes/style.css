@@ -1088,8 +1088,9 @@ body[data-ambiance] .home-mode-button .desc { color:inherit; opacity:.85; }
 
 /* v12 : sur le tableau, trois signes seulement : le blanc pour le texte, le jaune pour les mots du cours,
    le rouge pour les lettres difficiles ; les mots cités sont entre guillemets (plus de bleu ni de saumon) */
-.mm-enonce strong, .mm-enonce em, .mm-aide, .mm-aide em, .mm-dictee { color:#fff; }
-.mm-enonce em { font-style:normal; }
+.mm-enonce strong, .mm-aide, .mm-aide em, .mm-dictee { color:#fff; }
+/* v199 : dans les textes, *…* dans une question marque un titre d'œuvre : italique, de la couleur de la question */
+.mm-enonce em { font-style:italic; color:inherit; }
 .mm-cours { color:#e8e8e8; }
 .mm-explic-tableau { color:#fff; }
 .mm-explic-tableau strong, .mm-explic-tableau em { color:#fff; font-style:normal; }

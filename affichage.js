@@ -543,6 +543,13 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
     for (const c of [w, sing(w), w.replace(/aux$/, 'al'), w.replace(/eaux$/, 'eau')]) { if (F.has(c)) return 'f'; if (M.has(c)) return 'm'; }
     return null;
   };
+  /* v199 : un nom pluriel absent du lexique : on devine son genre par sa fin (naufragés, voyageurs → ils ; fusées, inventions → elles) */
+  const genreFin = (w0) => {
+    const w = w0.toLowerCase();
+    if (/(ées|euses|rices|ettes|elles|tions|sions|ances|ences|ures|ités|ières|ines)$/.test(w)) return 'f';
+    if (/(és|eurs|ants|ains|iens|ons|ats|iers|ards|aux|eaux|ismes|ages|ents)$/.test(w)) return 'm';
+    return null;
+  };
   const tok = (s) => (s.match(/[^\s'’]*['’]|[^\s]+/g) || []).map((t) => t.replace('’', "'"));
   const joint = (T) => T.reduce((a, t) => a + (a === '' || /'$/.test(a) ? '' : ' ') + t, '');
   const IRR = /^(vient|tient|devient|revient|prend|rend|vend|attend|entend|comprend|apprend|surprend|dépend|descend|répond|fond|perd|met|permet|admet|promet|remet|soumet|transmet|commet|peut|veut|vaut|faut|sait|fait|dit|lit|vit|suit|écrit|décrit|croit|voit|doit|reçoit|conçoit|boit|craint|peint|atteint|naît|connaît|paraît|apparaît|disparaît|reconnaît|plaît|fut|dut|put|sut|vécut|mourut|naquit|prit|mit|fit|conquit|construit|détruit|produit|conduit|traduit|réduit|meurt|sert|dort|sort|part|court)$/;
@@ -558,7 +565,11 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
     if (DET_P.has(b0)) {
       if (S.length < 2) return null;
       /* le premier mot qui suit le déterminant (nom, ou adjectif accordé) */
+      /* v199 : « des milliers de personnes » : c'est le nom après « de » qui décide ; « les tours » (de Chappe) : elles */
+      if (/^(milliers|millions|centaines|dizaines|milliards)$/i.test(S[1] || '') && /^(de|d')$/i.test(S[2] || '') && S[3]) { const g = genre(S[3]) || genreFin(S[3]); return g === 'f' ? 'elles' : g === 'm' ? 'ils' : null; }
+      if (/^tours$/i.test(S[1] || '')) return 'elles';
       for (let k = 1; k < Math.min(S.length, 4); k += 1) { const g = genre(S[k]); if (g) return g === 'f' ? 'elles' : 'ils'; if (/^(de|d'|du|des)$/i.test(S[k])) break; }
+      if (S.length === 2) { const g = genreFin(S[1]); if (g) return g === 'f' ? 'elles' : 'ils'; }
       return null;
     }
     if (/^[A-ZÀ-Þ]/.test(t0) && S.every((t) => /^[A-ZÀ-Þ]/.test(t) || /^(de|d'|du|des|la|le|von|van|da|di|ibn|ben|el|al|y|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII|XIII|XIV|XV|XVI|XVIII)$/.test(t))) {
@@ -585,6 +596,8 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
       for (let i = 1; i < T.length; i += 1) {
         if (CLIT.has(T[i].toLowerCase())) continue;
         if (estVerbe(T[i])) { k = i; break; }
+        /* « les naufragés survivent » : après « les + nom », un mot en -ent est le verbe (sauf souvent, parent…) */
+        if (i === 2 && DET_P.has(T[0].toLowerCase()) && /ent$/.test(T[i]) && !/^[A-ZÀ-Þ]/.test(T[i]) && !/ment$/i.test(T[i]) && !/^(souvent|parent|agent|accident|content|absent|présent|récent|différent|urgent|argent|vent|dent|cent|talent|serpent|torrent|patient|client|ensuite)$/i.test(T[i])) { k = i; break; }
       }
       if (k < 1) return tout;
       let j = k; while (j > 0 && CLIT.has(T[j - 1].toLowerCase())) j -= 1;

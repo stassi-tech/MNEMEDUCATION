@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v21",
- "maj": "2026-12-30T16:35:43.015Z",
+ "maj": "2026-12-30T19:46:59.191Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -6737,6 +6737,13 @@
    "f": [
     "Il réunit le blanc du roi avec le vert et le jaune",
     "Il réunit le blanc du roi avec le noir et l'or"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Cocarde tricolore.svg",
+     "Cocarde tricolore"
+    ]
    ]
   },
   "q1xapfs5": {
