@@ -1,7 +1,7 @@
 {
  "app": "ortho",
- "atelier": "v18",
- "maj": "2026-12-29",
+ "atelier": "v20",
+ "maj": "2026-12-30T06:52:44.497Z",
  "racines": [
   "B_MUETTE",
   "B_FAMILLES",
@@ -1400,7 +1400,8 @@
    "f": [
     "C'est par hasard",
     "Le mot vient du grec"
-   ]
+   ],
+   "q": "Comment sait-on qu'on écrit un t à la fin de « vert » ?"
   },
   "qogyttc": {
    "r": "Il l'a écrite pour amuser l'empereur, l'impératrice et leurs invités",
@@ -1906,5 +1907,6 @@
     "Il donne une leçon de musique"
    ]
   }
- }
+ },
+ "ajouts": []
 }

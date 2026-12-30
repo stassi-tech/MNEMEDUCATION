@@ -135,7 +135,7 @@
 <iframe id="coulisse" title="Application ouverte en coulisse" aria-hidden="true"></iframe>
 <script>
 'use strict';
-const VERSION_ATELIER = 'v20';
+const VERSION_ATELIER = 'v21';
 /* v17 (25 déc. 2026, Stéphane : « aller directement dans l'application à une question, sans refaire tout le questionnaire,
    réservé à l'administrateur ») : ouvrir l'atelier fait de ce navigateur celui de l'administrateur ; les applications y montrent
    alors un petit bouton « Aller à la question n° … ». Chaque question de l'atelier a aussi son lien « Voir dans l'application ». */
@@ -612,8 +612,29 @@ function dessineEditeur() {
   $('b-supprimer-ajout')?.addEventListener('click', () => { if (confirm('Supprimer cette question ajoutée ?')) { corr.ajouts = corr.ajouts.filter((a) => a !== choisie.a); choisie = null; enregistre(); $('droite').innerHTML = '<p class="vide">Question supprimée.</p>'; dessineListe(); } });
   $('b-ajout')?.addEventListener('click', ajouteQuestion);
 }
-const outils = (id) => `<div class="outils-texte"><button type="button" data-pour="${id}" data-balise="strong" title="Mettre en gras le texte sélectionné"><b>G</b></button><button type="button" data-pour="${id}" data-balise="em" title="Mettre en italique le texte sélectionné"><i>I</i></button></div>`;
+const outils = (id) => `<div class="outils-texte"><button type="button" data-pour="${id}" data-balise="jaune" class="b-jaune" title="Mettre en jaune au tableau : sélectionne le mot (double-clic) puis clique ici, ou clique sans rien sélectionner et tape le mot" style="background:#ffe066;font-weight:700">Jaune</button><button type="button" data-pour="${id}" data-balise="strong" title="Mettre en gras le texte sélectionné"><b>G</b></button><button type="button" data-pour="${id}" data-balise="em" title="Mettre en italique le texte sélectionné"><i>I</i></button></div>`;
+/* v21 (30 déc. 2026, Stéphane : « une fonction mettre en jaune tel mot, sans taper les balises ») : le bouton « Jaune »
+   met les mots choisis en jaune au tableau (c'est la balise <strong>). Avec une sélection : ces mots-là. Sans sélection :
+   l'atelier demande le mot et le met en jaune là où il apparaît d'abord dans le champ. */
+function metEnJaune(id) {
+  const t = $(id); let a = t.selectionStart, b = t.selectionEnd;
+  if (a === b) {
+    const mot = (prompt('Quel mot (ou quels mots) mettre en jaune ?') || '').trim();
+    if (!mot) return;
+    const bas = t.value.toLowerCase(); let k = -1, from = 0;
+    while ((k = bas.indexOf(mot.toLowerCase(), from)) >= 0) {
+      const avant = t.value.slice(0, k); const ouverts = (avant.match(/<strong>/g) || []).length - (avant.match(/<\/strong>/g) || []).length;
+      if (ouverts <= 0 && !/<[^>]*$/.test(avant)) break;
+      from = k + 1;
+    }
+    if (k < 0) { alert(`Je ne trouve pas « ${mot} » dans ce champ (ou il est déjà en jaune).`); return; }
+    a = k; b = k + mot.length;
+  }
+  t.value = `${t.value.slice(0, a)}<strong>${t.value.slice(a, b)}</strong>${t.value.slice(b)}`;
+  t.dispatchEvent(new Event('input'));
+}
 function entoure(id, balise) {
+  if (balise === 'jaune') { metEnJaune(id); return; }
   const t = $(id), a = t.selectionStart, b = t.selectionEnd;
   if (a === b) { alert('Sélectionne d\'abord les mots à mettre en forme.'); return; }
   t.value = `${t.value.slice(0, a)}<${balise}>${t.value.slice(a, b)}</${balise}>${t.value.slice(b)}`;

@@ -1377,10 +1377,36 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
   st.textContent = '.mm-explic-tableau.mc-dep .mnemo-phrase{display:inline}.mc-dep-p.ouvert[style*="--bloc"]{display:block}' + '.mc-dep-p{display:none;opacity:0}.mc-dep-p.ouvert{display:inline;animation:mc-dep-dep .6s ease forwards}@keyframes mc-dep-dep{from{opacity:0}to{opacity:1}}' + '.mc-dep-b{display:inline-flex;vertical-align:middle;margin:0 .25em;padding:2px 3px;background:transparent;border:0;cursor:pointer;border-radius:4px;transition:transform .3s,background .3s}' + '.mc-dep-b:hover{background:rgba(246,231,168,.18)}.mc-dep-b.ouvert{transform:rotate(-12deg) scale(.9);opacity:.75}.mc-dep-b[hidden]{display:none}';
   document.head.appendChild(st);
   const plat = (x) => String(x || '').replace(/<[^>]+>/g, ' ').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  /* 30 déc. 2026 (Stéphane : « le mot important toujours en jaune ») : si la première phrase de la correction n'a aucun mot
+     en gras (donc en jaune au tableau), on y met en jaune la bonne réponse quand elle y est écrite. */
+  function jaunit(span, q) {
+    try {
+      const mp = span.querySelector('.mnemo-phrase');
+      const zone = mp || span;
+      const premiere = (() => { const t = zone.textContent; const m = /[.!?](?=\s+[A-ZÀ-Ý«]|\s*$)/.exec(t); return m ? t.slice(0, m.index + 1) : t; })();
+      const gras = [...zone.querySelectorAll('strong, b')].some((g) => premiere.includes(g.textContent.trim()) && g.textContent.trim());
+      if (gras) return;
+      const rep = String(q.rep ?? q.bonne ?? '').replace(/<[^>]+>/g, '').replace(/^\s*(c'est|ce sont|il|elle|ils|elles|on)\s+/i, '').trim();
+      if (rep.length < 2 || rep.length > 80) return;
+      const lim = premiere.length;
+      const tw = document.createTreeWalker(zone, NodeFilter.SHOW_TEXT); let n, pos = 0;
+      const re = new RegExp(`(?<![\\p{L}\\p{N}])${rep.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/['’]/g, "['’]")}(?![\\p{L}\\p{N}])`, 'iu');
+      while ((n = tw.nextNode())) {
+        if (pos >= lim) break;
+        const m = re.exec(n.nodeValue);
+        if (m && pos + m.index < lim && !n.parentElement.closest('strong, b, a')) {
+          const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+          const st = document.createElement('strong'); r.surroundContents(st); return;
+        }
+        pos += n.nodeValue.length;
+      }
+    } catch (e) { /* au moindre doute, on laisse */ }
+  }
   window.deplieTableau = function (span, q, suite) {
     try {
       if (q) delete q.__dit;
       if (!span || !q || span.classList.contains('mc-dep') || span.classList.contains('hg-dep')) return false;
+      jaunit(span, q);
       const mp = span.querySelector('.mnemo-phrase');
       const r = document.createRange();
       if (mp) r.setStartAfter(mp);
