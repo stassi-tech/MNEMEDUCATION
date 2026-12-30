@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v21",
- "maj": "2026-12-30T16:14:56.979Z",
+ "maj": "2026-12-30T16:35:43.015Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -14165,6 +14165,15 @@
     [
      "Baie et plage de La Baule en fin de journée (octobre 2022).JPG",
      "Baie et plage de La Baule"
+    ]
+   ]
+  },
+  "q7rzwi": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Cocoa 007.jpg",
+     "Un cacaoyer"
     ]
    ]
   }
