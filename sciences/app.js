@@ -61,7 +61,7 @@
    v42 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v43 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v96';
+const APP_VERSION = 'v97';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -2587,12 +2587,55 @@ const QUIZ = {
   ],
 };
 const NOTION_QUIZ = { 'ce-matiere': 'Cours CE : matière, mouvement, énergie', 'ce-vivant': 'Cours CE : le vivant', 'ce-technique': 'Cours CE : objets techniques et Terre' };
+/* 30 déc. 2026 (Stéphane) : une petite animation de la tectonique des plaques dans la correction — la plaque océanique
+   plonge sous la plaque continentale (subduction) : au contact, un séisme ; plus bas, la roche fond, le magma monte et
+   le volcan entre en éruption. Dessin à la craie animé (SVG), en boucle. */
+function figTectonique() {
+  const lieu = (x, y, t, o = {}) => txt(x, y, t, { taille: o.taille || 12, c: o.c || CRAIE, gras: o.gras });
+  let s = '';
+  s += `<rect x="0" y="104" width="420" height="146" fill="#ff8c3c" fill-opacity=".22"/>`;   /* le manteau */
+  s += `<rect x="0" y="68" width="232" height="22" fill="${BLEU}" fill-opacity=".35"/>`;       /* l'océan */
+  /* la plaque continentale et le volcan */
+  s += `<path d="M232,90 Q262,92 300,82 L420,76 L420,132 L302,132 Q272,112 238,100 Z" fill="#a7835e" stroke="${CRAIE}" stroke-width="2"/>`;
+  s += `<path d="M312,82 L333,50 L347,50 L370,80 Z" fill="#8a5a36" stroke="${CRAIE}" stroke-width="2"/>`;
+  s += `<ellipse cx="340" cy="118" rx="16" ry="7" fill="${ROUGE}" fill-opacity=".8"><animate attributeName="rx" values="12;18;12" dur="3s" repeatCount="indefinite"/></ellipse>`;
+  s += `<path d="M340,112 L340,52" stroke="${ROUGE}" stroke-width="4" stroke-dasharray="5 5"><animate attributeName="stroke-dashoffset" values="20;0" dur="0.8s" repeatCount="indefinite"/></path>`;
+  /* la plaque océanique, qui avance et plonge */
+  s += `<path d="M0,90 L230,90 Q266,100 300,150 L330,206 L312,214 L283,160 Q252,113 225,106 L0,106 Z" fill="#7d8a99" stroke="${CRAIE}" stroke-width="2"/>`;
+  s += `<path d="M0,98 L228,98 Q262,108 292,156 L320,209" fill="none" stroke="${CRAIE}" stroke-width="2" stroke-dasharray="7 9"><animate attributeName="stroke-dashoffset" values="0;-32" dur="1.4s" repeatCount="indefinite"/></path>`;
+  s += `<path d="M150,124 L196,124" stroke="${JAUNE}" stroke-width="3"/><path d="M196,124 l-9,-5 l0,10 Z" fill="${JAUNE}"/>`;
+  /* le magma : des gouttes qui montent de la plaque qui fond jusqu'au volcan */
+  [0, 1, 2].forEach((k) => {
+    s += `<circle r="5" fill="${ROUGE}"><animateMotion dur="3s" begin="${k}s" repeatCount="indefinite" path="M300,172 Q318,140 336,120 L340,56"/><animate attributeName="opacity" values="0;1;1;0" dur="3s" begin="${k}s" repeatCount="indefinite"/></circle>`;
+  });
+  /* l'éruption : des projections de lave et un nuage de cendres */
+  [[-14, 0], [-5, 0.3], [6, 0.6], [15, 0.9], [0, 1.2]].forEach(([dx, b]) => {
+    s += `<circle cx="${340 + dx}" cy="48" r="3.5" fill="${JAUNE}"><animate attributeName="cy" values="48;14;48" dur="1.5s" begin="${b}s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" dur="1.5s" begin="${b}s" repeatCount="indefinite"/></circle>`;
+  });
+  [[330, 0], [350, 1], [340, 2]].forEach(([x, b]) => {
+    s += `<circle cx="${x}" cy="30" r="6" fill="#bbb" fill-opacity=".7"><animate attributeName="r" values="6;20" dur="3s" begin="${b}s" repeatCount="indefinite"/><animate attributeName="cy" values="34;6" dur="3s" begin="${b}s" repeatCount="indefinite"/><animate attributeName="fill-opacity" values=".7;0" dur="3s" begin="${b}s" repeatCount="indefinite"/></circle>`;
+  });
+  /* le séisme, au contact des deux plaques */
+  [0, 1.5].forEach((b) => {
+    s += `<circle cx="262" cy="112" r="4" fill="none" stroke="${JAUNE}" stroke-width="2.5"><animate attributeName="r" values="4;34" dur="1.5s" begin="${b}s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.5s" begin="${b}s" repeatCount="indefinite"/></circle>`;
+  });
+  s += `<path d="M262,104 l3,6 l7,1 l-5,5 l2,7 l-7,-4 l-7,4 l2,-7 l-5,-5 l7,-1 Z" fill="${JAUNE}"><animate attributeName="opacity" values="1;.2;1" dur="0.5s" repeatCount="indefinite"/></path>`;
+  s += lieu(110, 79, 'océan', { c: '#1d3b52' });
+  s += lieu(90, 140, 'plaque océanique');
+  s += lieu(380, 118, 'plaque', { c: '#2a1a0c' }) + lieu(380, 128, 'continentale', { c: '#2a1a0c', taille: 10 });
+  s += lieu(398, 46, 'volcan', { c: JAUNE, gras: true });
+  s += lieu(222, 146, 'séisme', { c: JAUNE, gras: true });
+  s += lieu(272, 200, 'magma', { c: ROUGE, gras: true });
+  s += lieu(110, 222, 'le manteau, très chaud');
+  return svgArdoise(420, 250, s, 'La tectonique des plaques : une plaque plonge sous l\'autre, un séisme, du magma qui monte et un volcan en éruption');
+}
+
 function questionsQuiz(cle, n) {
   return shuffle(QUIZ[cle]).slice(0, n).map((x) => {
     /* une illustration quand le quiz en a une (CE : scènes dans le style de MNEMOGRAM ; autres niveaux : schémas à la craie) */
     const sc = typeof SCENES_QUIZ_CE !== 'undefined' ? SCENES_QUIZ_CE[x.q] : null;
     const figure = sc ? `<span class="illus-ce">${ILLUS.svgIllus(sc, x.q.replace(/<[^>]+>/g, ''))}</span>` : (typeof schemaQuiz === 'function' ? schemaQuiz(cle, x.q) || undefined : undefined);
-    const base = { figure, enonce: `<span class="mm-cours">Question de cours</span>${x.q.replace(/…/, '<span class="mm-trou">…</span>')}`, voix: x.v || (typeof x.r === 'number' ? x.q : x.q.replace(/…/g, '')), explication: x.e, notion: NOTION_QUIZ[cle], court: x.q.replace(/<[^>]+>/g, '') };
+    const base = { figure, figureCorrection: typeof x.figC === 'function' ? x.figC() : x.figC, enonce: `<span class="mm-cours">Question de cours</span>${x.q.replace(/…/, '<span class="mm-trou">…</span>')}`, voix: x.v || (typeof x.r === 'number' ? x.q : x.q.replace(/…/g, '')), explication: x.e, notion: NOTION_QUIZ[cle], court: x.q.replace(/<[^>]+>/g, '') };
     if (typeof x.r === 'number') return { ...base, saisie: { type: 'nombre', bonne: x.r, unite: x.u, neg: x.r < 0 }, rep: fmtN(x.r) };
     return { ...base, choix: shuffle([x.r, ...x.f]).map((v) => ({ v, html: v })), bonne: x.r, rep: x.r };
   });
@@ -4279,7 +4322,7 @@ function repondu(juste) {
   document.querySelectorAll('#mm-zone button').forEach((b) => { b.disabled = true; if (!b.classList.contains('correct') && !b.classList.contains('wrong') && b.classList.contains('nature-button')) b.classList.add('faded'); });
   const inp = $('mm-input'); if (inp) { inp.readOnly = true; inp.classList.add(juste ? 'juste' : 'montree'); }
   $('mm-indice')?.classList.add('hidden');
-  if (q.figureCorrection) { const f = document.querySelector('#nat-sentence .mm-figure'); if (f) f.innerHTML = q.figureCorrection; }
+  if (q.figureCorrection) { const f = document.querySelector('#nat-sentence .mm-figure'); if (f) f.innerHTML = q.figureCorrection; else document.querySelector('#nat-sentence .mm-enonce')?.insertAdjacentHTML('afterend', `<span class="mm-figure">${q.figureCorrection}</span>`); }
   /* v14 : l'explication s'écrit sur le tableau, sous la question et la figure ; la marge de droite garde la
      consigne, les réponses et les sorciers */
   $('nat-sentence').insertAdjacentHTML('beforeend', `<span class="mm-explic-tableau${q.approfondie ? ' mm-explic-longue' : ''}">${nbspFr(q.explication)}</span>`);
@@ -12959,7 +13002,7 @@ const BILANS = {
       { titre: 'Les enjeux planétaires', texte: 'Les ressources, l\'énergie, le climat et la biodiversité sont des enjeux pour l\'avenir. La science établit les faits, par exemple que le climat se réchauffe à cause des activités humaines ; les choix de société, comme la façon de réduire nos émissions, se discutent ensuite démocratiquement.' },
     ],
     questions: [
-      { q: 'Qu\'est-ce qui provoque les séismes et les volcans ?', r: 'le déplacement des plaques qui forment la surface de la Terre', f: ['la chaleur du Soleil qui fait fondre les roches', 'le poids des grandes villes sur le sol'], e: 'La <strong>tectonique des plaques</strong>.' },
+      { q: 'Qu\'est-ce qui provoque les séismes et les volcans ?', r: 'le déplacement des plaques qui forment la surface de la Terre', f: ['la chaleur du Soleil qui fait fondre les roches', 'le poids des grandes villes sur le sol'], e: 'La <strong>tectonique des plaques</strong>. Sur l\'animation, la plaque océanique plonge sous la plaque continentale : au contact, les roches se bloquent puis cassent d\'un coup, c\'est le séisme. Plus bas, la plaque fond dans le manteau, le magma remonte et le volcan entre en éruption.', figC: () => figTectonique() },   /* 30 déc. 2026 (Stéphane) : une animation */
       { q: 'Que portent les chromosomes ?', r: 'les gènes, qui déterminent nos caractères héréditaires', f: ['les globules blancs qui défendent le corps', 'les hormones de la croissance'], e: 'Chromosomes, ADN, <strong>gènes</strong>.' },
       { q: 'Qu\'est-ce qui explique l\'évolution des espèces, selon Darwin ?', r: 'la sélection naturelle', f: ['la volonté des animaux de changer', 'le hasard des saisons'], e: 'La <strong>sélection naturelle</strong>.' },
       { q: 'À quoi sert la vaccination ?', r: 'à préparer le corps à se défendre contre un microbe', f: ['à guérir une maladie déjà installée depuis longtemps', 'à remplacer le sommeil et l\'alimentation'], e: 'Elle a fait <strong>reculer</strong> de nombreuses maladies.' },
