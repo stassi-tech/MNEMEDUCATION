@@ -1448,6 +1448,8 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
     else if (/ent$/i.test(v) && /^(ils|elles)$/.test(p) && !/^(sont|ont|vont|font)$/i.test(v)) b = `${v.slice(0, -3)}e`;
     else if (/[td]$/i.test(v)) { b = v.slice(0, -1); if (/^es$/i.test(b)) b = v[0] === 'E' ? 'È' : 'è'; else if (/[^é]e$/i.test(b) || /^e$/i.test(b)) b = `${b.slice(0, -1)}è`; }
     else return m;
+    /* v202 : « reconnaî-ton » était lu « reconna-ton » : un « aî » ou « ai » en fin de verbe se dit « è » (reconnè-ton, plè-tile) */
+    b = b.replace(/[aA][iî]$/, (x) => (x[0] === 'A' ? 'È' : 'è'));
     return `${b}-${INV_DIT[p]}`;
   });
   const branche = () => {

@@ -135,7 +135,7 @@
 <iframe id="coulisse" title="Application ouverte en coulisse" aria-hidden="true"></iframe>
 <script>
 'use strict';
-const VERSION_ATELIER = 'v22';
+const VERSION_ATELIER = 'v23';
 /* v17 (25 déc. 2026, Stéphane : « aller directement dans l'application à une question, sans refaire tout le questionnaire,
    réservé à l'administrateur ») : ouvrir l'atelier fait de ce navigateur celui de l'administrateur ; les applications y montrent
    alors un petit bouton « Aller à la question n° … ». Chaque question de l'atelier a aussi son lien « Voir dans l'application ». */
@@ -190,7 +190,19 @@ function changeSuite(t) {
    guillemet près ») : sous les champs, la correction telle que l'appli l'écrit au tableau. On passe le texte par les
    fonctions de l'appli elle-même (ouverte en coulisse) : les mots en italique deviennent « entre guillemets » en
    orthographe, une lettre seule aussi (« f »), les répétitions de la phrase-réponse sont retirées… */
+function apercuQuestion() {
+  /* v23 (30 déc. 2026, Stéphane : « j'ai toujours à quoi est-ce qu'on reconnaît… dans l'atelier, mais dans l'appli à quoi reconnaît-on… ») :
+     l'appli retourne les « est-ce que » au moment d'afficher ; on montre ici la question telle qu'elle s'affichera, quand elle diffère. */
+  const el = $('e-q-tableau'), ta = $('e-q'); if (!el || !ta) return;
+  try {
+    const fw = fenetreApp(), t = ta.value;
+    const vu = fw && typeof fw.sansInversionQuestion === 'function' ? fw.sansInversionQuestion(t) : t;
+    if (vu && vu !== t) { el.innerHTML = `<small>Dans l'appli, la question s'affiche :</small> ${vu}`; el.style.display = ''; }
+    else el.style.display = 'none';
+  } catch (e) { el.style.display = 'none'; }
+}
 function apercuTableau() {
+  apercuQuestion();
   const el = $('e-tableau'); if (!el || !choisie) return;
   try {
     const v = valeurs(), deux = corrigeeEnDeux(v), ph = deux ? phraseDe(v) : null, fw = fenetreApp();
@@ -206,7 +218,8 @@ function apercuTableau() {
 }
 document.addEventListener('input', (e) => { if (/^e-(p|x|e|s|q|r)$/.test(e.target.id || '')) apercuTableau(); });
 const stAp = document.createElement('style');
-stAp.textContent = '.apercu-tableau{background:#243b30;color:#fff;border:6px solid #7a5530;border-radius:8px;padding:12px 16px;font:1.05rem/1.55 Georgia,serif;text-align:justify}'
+stAp.textContent = '.q-tableau{margin:4px 0 8px;padding:6px 10px;border-left:4px solid #8fd3ff;background:#eef7ff;color:#1d4e75;font-size:.95rem}.q-tableau small{color:#5a6b78;margin-right:4px}'
+  + '.apercu-tableau{background:#243b30;color:#fff;border:6px solid #7a5530;border-radius:8px;padding:12px 16px;font:1.05rem/1.55 Georgia,serif;text-align:justify}'
   + '.apercu-tableau strong,.apercu-tableau b,.apercu-tableau .terme{color:#ffe066}.apercu-tableau .lettre-rouge{color:#ff4a3a}.apercu-tableau.em-droit em{font-style:normal}';
 document.head.appendChild(stAp);
 function apercuLong() {
@@ -484,7 +497,7 @@ function dessineEditeur() {
   if (f === 'texte') {
     h += `<p><strong>${esc(v.titre)}</strong></p>`;
   } else {
-    h += `<label class="champ">Énoncé <small>(la question telle qu'elle s'écrit au tableau)</small></label>${outils('e-q')}<textarea id="e-q" class="${ch('q')}">${esc(v.q)}</textarea>
+    h += `<label class="champ">Énoncé <small>(la question telle qu'elle s'écrit au tableau)</small></label>${outils('e-q')}<textarea id="e-q" class="${ch('q')}">${esc(v.q)}</textarea><div id="e-q-tableau" class="q-tableau" style="display:none"></div>
       <label class="champ">Bonne réponse</label><input class="texte${ch('r')}" id="e-r" value="${esc(v.r)}" />
       <label class="champ">Mauvaises réponses <small>${nombre ? '(une par ligne ; vide = l\'élève écrit le nombre au clavier)' : '(une par ligne)'}</small></label><textarea id="e-f" class="${ch('f')}" rows="3">${esc((v.f || []).join('\n'))}</textarea>
       ${corrigeeEnDeux(v) ? `<label class="champ">Phrase-réponse <small>(la première phrase de la correction, avec la réponse en gras : elle s'écrit en jaune)</small></label>${outils('e-p')}<textarea id="e-p" class="${'p' in (corr.modifs[choisie.q?.cle] || {}) ? 'change' : ''}" rows="2">${esc(phraseDe(v).p)}</textarea>

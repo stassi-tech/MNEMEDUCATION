@@ -1,7 +1,7 @@
 {
  "app": "sciences",
- "atelier": "v20",
- "maj": "2026-12-30T07:02:21.798Z",
+ "atelier": "v21",
+ "maj": "2026-12-30T20:14:11.125Z",
  "racines": [
   "B_ETATS",
   "B_EAU",
@@ -10572,7 +10572,8 @@
    "f": [
     "Il garde toujours la même forme, quel que soit le récipient",
     "On ne peut jamais le voir ni le toucher"
-   ]
+   ],
+   "q": "Comment reconnaître un liquide ?"
   },
   "q4qdjht": {
    "r": "Oui, il prend de la place et il pèse",

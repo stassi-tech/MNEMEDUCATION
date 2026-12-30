@@ -1,7 +1,7 @@
 {
  "app": "textes",
  "atelier": "v21",
- "maj": "2026-12-30T20:06:03.605Z",
+ "maj": "2026-12-30T20:10:02.097Z",
  "racines": [
   "TEXTES",
   "NARRATEURS",
@@ -1449,6 +1449,13 @@
    ],
    "sansImages": [
     "c:f:homer herma louvre ma5053"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Homère déifié, dit aussi L'apothéose d'Homère - Jean-Auguste Dominique Ingres - Musée du Louvre Peintures INV 5417 ; C 196.jpg",
+     " Jean-Auguste-Dominique Ingres, \"L’Apothéose d’Homère\", 1827"
+    ]
    ]
   },
   "q135zqak": {
