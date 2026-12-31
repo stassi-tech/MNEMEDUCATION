@@ -1,7 +1,7 @@
 {
  "app": "ortho",
- "atelier": "v22",
- "maj": "2026-12-31T21:35:07.720Z",
+ "atelier": "v23",
+ "maj": "2026-12-31T22:13:55.943Z",
  "racines": [
   "B_MUETTE",
   "B_FAMILLES",
@@ -1941,6 +1941,19 @@
    "p": "Le mot <em>censé</em> veut dire <strong>supposé</strong>, c'est-à-dire qui est tenu pour vrai, ou pour devant se faire, sans qu'on en soit sûr. Par exemple, dans la phrase « Cette nouvelle est censée être vraie », la nouvelle est tenue pour vraie.",
    "x": "Le mot <em>sensé</em>, avec un s, est de la famille de <em>sens</em> : il a pour synonyme <em>raisonnable</em> et signifie qui a du bon sens. Par exemple, dans la phrase « Cet homme est sensé », l'homme est présenté comme raisonnable, plein de bon sens.",
    "e": "<span class=\"mnemo-phrase\">Le mot <em>censé</em> veut dire <strong>supposé</strong>, c'est-à-dire qui est tenu pour vrai, ou pour devant se faire, sans qu'on en soit sûr. Par exemple, dans la phrase « Cette nouvelle est censée être vraie », la nouvelle est tenue pour vraie.</span> Le mot <em>sensé</em>, avec un s, est de la famille de <em>sens</em> : il a pour synonyme <em>raisonnable</em> et signifie qui a du bon sens. Par exemple, dans la phrase « Cet homme est sensé », l'homme est présenté comme raisonnable, plein de bon sens."
+  },
+  "qyy4d31": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Code of Hammurabi IMG 1932.JPG",
+     "Stèle du code de Hammurabi"
+    ]
+   ]
+  },
+  "qui00zc": {
+   "q": "\"Ils <span class=\"mm-trou\">…</span> partis tôt.\" Complète cette phrase avec un des deux homophones possibles.",
+   "e": "Pour choisir entre \"son\" et \"sont\", essaie de dire « étaient » : « ils étaient partis tôt », ça marche ! Cela te prouve qu'il s'agit du verbe être, avec ⟦Ils⟧ « ils » : tu écris « sont », avec un « t ». "
   }
  },
  "ajouts": []

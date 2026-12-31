@@ -6376,5 +6376,10 @@
   "p": "Jeanne d'Arc va d'abord rencontrer le roi Charles VII <strong>à Chinon</strong>, en Touraine.",
   "e": "-",
   "x": "Partie de son village de Domrémy, en Lorraine, elle traverse un pays en guerre, occupé en partie par les Anglais. À Chinon, elle convainc le roi de lui confier une armée pour délivrer Orléans."
+ },
+ "q1q3mj21": {
+  "p": "L'appareil qui donne sa position exacte grâce aux satellites, c'est <strong>le GPS</strong>.",
+  "e": "-",
+  "x": "Le schéma montre comment il fonctionne. D'abord, les satellites GPS tournent autour de la Terre, à plus de vingt mille kilomètres d'altitude, et envoient sans cesse un signal qui donne l'heure exacte et leur position. Le récepteur GPS, dans une voiture, un camion ou un téléphone, capte les signaux d'au moins quatre satellites à la fois. En mesurant le temps que met chaque signal pour lui parvenir, il calcule à quelle distance il se trouve de chaque satellite, et donc sa position sur la Terre : sa latitude, sa longitude et son altitude. Ensuite, quand on veut suivre ce véhicule à distance, le boîtier envoie sa position en temps réel, par un satellite de télécommunication ou par le réseau des téléphones portables. La position arrive sur un ordinateur, où elle s'affiche sur une carte : c'est ainsi qu'une entreprise sait où roulent ses camions. Le récepteur GPS, lui, ne fait que recevoir les signaux : il n'envoie rien aux satellites GPS."
  }
 }

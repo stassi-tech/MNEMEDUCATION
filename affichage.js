@@ -835,6 +835,11 @@ function sansInversion(texte) {
       (sv.questions || []).forEach((x) => {
         const q = x && (typeof x.q === 'string' ? x.q : Array.isArray(x) ? x[0] : ''); if (!q) return;
         const pq = ` ${platC(q)} `; if (!mots.some((m) => pq.includes(` ${m} `))) return;
+        /* une question qui donne déjà son époque (« En 52 avant Jésus-Christ, … », « Au XVIIe siècle, … ») n'a pas besoin du contexte */
+        /* ni une question qui demande le lieu ou l'époque, ni une question dont le contexte donnerait la réponse */
+        if (/(^|\s)(o[uù]|quand)\s|en quelle ann[ée]e|vers quelle ann[ée]e|quel(le)?s? (si[eè]cle|[ée]poque|pays|ville|r[ée]gion|empire|royaume|continent|lieu|endroit)|de quel pays|d'o[uù] /i.test(q)) return;
+        { const r = x && (typeof x.r === 'string' ? x.r : Array.isArray(x) ? String(x[1] || '') : ''); const pc = ` ${platC(c)} `; if (platC(r).split(' ').some((m) => m.length >= 4 && pc.includes(` ${m} `))) return; }
+        if (/\b\d{3,4}\b|si[eè]cle|J[ée]sus-Christ|Antiquit[ée]|Moyen [AÂ]ge|Renaissance|Pr[ée]histoire|R[ée]volution|guerre mondiale|Grande Guerre|Lumi[eè]res|Occupation/i.test(q)) return;
         [q, (() => { try { return queLaQuestion(q); } catch (e) { return q; } })()].forEach((v) => { const k = platC(v); if (k.length >= 8) CARTE_CTX.set(k, c); });
       });
     });
@@ -1754,11 +1759,12 @@ function sansInversion(texte) {
       const rangs = [];   /* deux images dont les hauteurs se chevauchent sont sur la même rangée */
       figs.forEach((el) => { const b = el.getBoundingClientRect(); const r = rangs.find((x) => b.top < x.bas - 10 && b.bottom > x.haut + 10); if (r) { r.w += b.width + 40; r.haut = Math.min(r.haut, b.top); r.bas = Math.max(r.bas, b.bottom); } else rangs.push({ w: b.width + 40, haut: b.top, bas: b.bottom }); });
       const kW = Math.min(...rangs.map((x) => W / x.w));
-      let k = Math.min(1.9, kW);
-      if (k <= 1.02) return;
       const ok = () => z.getBoundingClientRect().bottom <= limite() && card.scrollHeight <= card.clientHeight + 1;
+      let k = Math.min(1.9, kW);
+      if (k <= 1.02) { k = 1; if (ok()) return; }
       pose(k);
-      let n = 0; while (!ok() && k > 1 && n < 40) { k = Math.max(1, k - 0.05); pose(k); n += 1; }
+      /* trop grand (par exemple quand la suite de la correction se déplie) : l'image rapetisse, jusqu'à la moitié de sa taille */
+      let n = 0; while (!ok() && k > 0.5 && n < 60) { k = Math.max(0.5, k - 0.05); pose(k); n += 1; }
     } catch (e) {}
   };
   window.MNEMO_REMPLIT = remplit;
