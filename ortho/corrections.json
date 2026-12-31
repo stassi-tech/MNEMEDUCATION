@@ -1,7 +1,7 @@
 {
  "app": "ortho",
- "atelier": "v21",
- "maj": "2026-12-30T20:00:37.453Z",
+ "atelier": "v23",
+ "maj": "2026-12-31T15:25:45.971Z",
  "racines": [
   "B_MUETTE",
   "B_FAMILLES",
@@ -1917,6 +1917,24 @@
   },
   "q1mlq4vi": {
    "e": "Première question à te poser: quelle est l'orthographe lexicale de ce participe passé? On dit « une chose écrite », donc le participe passé se termine par un t. Deuxième question : le participe passé s'accorde-t-il? Regarde l'auxiliaire : c'est ⟦=ai⟧ « avoir ». Demande-toi s'il y a un complément d'objet placé avant le verbe. Le complément « des lettres » est placé après. Donc le participe ne s'accorde pas.  "
+  },
+  "qev9s08": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "François Ier Louvre.jpg",
+     "Portrait de François Ier, par Jean Clouet"
+    ]
+   ]
+  },
+  "q1muyu6g": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "François Ier Louvre.jpg",
+     "Portrait de François Ier, par Jean Clouet"
+    ]
+   ]
   }
  },
  "ajouts": []
