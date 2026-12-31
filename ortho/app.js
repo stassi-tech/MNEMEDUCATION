@@ -86,7 +86,7 @@
    v42 : sur les boutons de l'accueil, en petit : combien de fois l'exercice a été fait et la moyenne (avec un compte)
 */
 /* v44 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v84';
+const APP_VERSION = 'v85';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -6749,10 +6749,27 @@ function updateProgress() {
   $('nat-progress-bar').style.width = `${(game.index / game.questions.length) * 100}%`;
 }
 const touchesClavier = (h, neg) => ['7', '8', '9', '4', '5', '6', '1', '2', '3', ',', '0', '⌫', ...(h ? ['h'] : []), ...(neg ? ['−'] : [])];
+/* 31 déc. 2026 (Stéphane, O1389) : « Quelle est la bonne écriture ? La … est fermée. » se rédige mieux ainsi :
+   « Dans cette phrase : « La ........ est fermée. », quelle est la bonne orthographe lexicale pour le mot manquant ? »
+   « lexicale » quand les choix diffèrent dans le corps du mot (patinoire / patinnoire) ; sinon (une terminaison, un
+   homophone), simplement « la bonne orthographe ». Seul l'affichage change : la question garde son numéro. */
+function reformuleEcriture(q) {
+  if (!q || q.__reformulee || typeof q.enonce !== 'string') return;
+  const m = /^(\s*<span class="mm-cours">[^<]*<\/span>)?\s*Quelle est la bonne écriture(?:\s|&nbsp;|\u00a0)*\?\s*<br\s*\/?>\s*([\s\S]+)$/.exec(q.enonce);
+  if (!m || !/…/.test(m[2])) return;
+  q.__reformulee = true;
+  const plat = (t) => String(t || '').replace(/<[^>]+>/g, '').trim().toLowerCase();
+  const b = plat(q.bonne || q.rep);
+  const autres = (q.choix || []).map((c) => plat(c && (c.v || c.html || c.texte || c))).filter((w) => w && w !== b);
+  const lexicale = b.length > 3 && autres.some((w) => { let p = 0; while (p < Math.min(w.length, b.length) && w[p] === b[p]) p += 1; return p < b.length - 3 && !/\s/.test(w) && !/\s/.test(b); });
+  const phrase = m[2].trim().replace(/…/, '........');
+  q.enonce = `${m[1] || ''}Dans cette phrase : « ${phrase} », quelle est la bonne orthographe${lexicale ? ' lexicale' : ''} pour le mot manquant ?`;
+}
 function showQuestion() {
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   nouvellesFleches();
   const q = game.questions[game.index];
+  try { reformuleEcriture(q); } catch (e) {}
   game.essais = 0; game.repondu = false;
   clearTimeout(rapideMinuteur);
   $('nat-listen-button').classList.remove('hidden');

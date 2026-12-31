@@ -188,3 +188,18 @@ main { padding:20px 14px 40px; }
 #jeu .info-jeu { flex:0 0 auto; font-size:.82rem; line-height:1.15; }
 #jeu .cat-haut { flex:1; display:flex; align-items:center; gap:8px; margin:0 !important; padding:0 !important; }
 #jeu .cat-haut .sq-badge { font-size:.78rem; padding:3px 10px; }
+
+/* 31 déc. 2026 (Stéphane) : pendant une partie, le camembert, la progression, la matière, le numéro et « Arrêter »
+   sont dans le bandeau du haut ; le tableau gagne toute la hauteur libérée */
+.bandeau .haut-dans-bandeau { display:none !important; }
+body.en-jeu .bandeau { padding:4px 16px; gap:10px; }
+body.en-jeu .bandeau .haut-dans-bandeau { display:flex !important; flex:1; align-items:center; gap:10px; margin:0 !important; padding:0 !important; min-width:0; }
+body.en-jeu .bandeau-titre { display:none; }
+body.en-jeu .bandeau .camembert { width:30px !important; height:30px !important; flex:0 0 auto; }
+body.en-jeu .bandeau .info-jeu { flex:0 0 auto; font-size:.8rem; line-height:1.15; }
+body.en-jeu .bandeau .cat-haut { flex:1; display:flex; align-items:center; gap:8px; margin:0 !important; padding:0 !important; min-width:0; }
+body.en-jeu .bandeau .cat-haut .sq-badge { font-size:.76rem; padding:2px 10px; }
+body.en-jeu .bandeau .quitter { padding:3px 10px; font-size:.8rem; }
+body.en-jeu #jeu.panneau { padding-top:4px !important; }
+body.en-jeu main { padding-top:0 !important; padding-bottom:0 !important; margin-bottom:0 !important; }
+body.en-jeu #jeu.panneau { padding-bottom:4px !important; }

@@ -1,7 +1,7 @@
 {
  "app": "ortho",
- "atelier": "v23",
- "maj": "2026-12-31T15:25:45.971Z",
+ "atelier": "v22",
+ "maj": "2026-12-31T21:35:07.720Z",
  "racines": [
   "B_MUETTE",
   "B_FAMILLES",
@@ -1935,6 +1935,12 @@
      "Portrait de François Ier, par Jean Clouet"
     ]
    ]
+  },
+  "q1yyhdh2": {
+   "q": "Les deux mots <strong>censé</strong> (il est censé venir) et <strong>sensé</strong> (une idée sensée) sont des homophones. Que veut dire <strong>censé</strong> ?",
+   "p": "Le mot censé veut dire <strong>supposé</strong>, qui est tenu pour.... Par exemple dans la phrase \"Cette nouvelle est censée être vraie\", la nouvelle est tenue pour vraie.",
+   "x": "Le mot <em>sensé</em>, avec s, est de la famille de <em>sens</em> et signifie intelligent, qui a du bon sens. Par exemple dans la phrase \"Cet homme est sensé\", l'homme est présenté comme intelligent, plein de bon sens.",
+   "e": "<span class=\"mnemo-phrase\">Le mot censé veut dire <strong>supposé</strong>, qui est tenu pour.... Par exemple dans la phrase \"Cette nouvelle est censée être vraie\", la nouvelle est tenue pour vraie.</span> Le mot <em>sensé</em>, avec s, est de la famille de <em>sens</em> et signifie intelligent, qui a du bon sens. Par exemple dans la phrase \"Cet homme est sensé\", l'homme est présenté comme intelligent, plein de bon sens."
   }
  },
  "ajouts": []

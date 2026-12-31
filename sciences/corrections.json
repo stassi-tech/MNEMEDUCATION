@@ -5544,8 +5544,8 @@
   "q1xe0bnz": {
    "r": "Il est conservé au musée du Louvre",
    "f": [
-    "Il est conservé à New York",
-    "Il est conservé à Londres"
+    "Il est conservé au musée d'Orsay",
+    "Il est conservé au Rijksmuseum, à Amsterdam"
    ]
   },
   "qvvscvz": {
@@ -6118,8 +6118,8 @@
   "qw8dmp8": {
    "r": "Elle est conservée au Louvre",
    "f": [
-    "Elle est conservée à Londres",
-    "Elle est conservée à Madrid"
+    "Elle est conservée au musée d'Orsay",
+    "Elle est conservée au musée du Prado, à Madrid"
    ]
   },
   "q1h6hiw3": {
@@ -8241,6 +8241,12 @@
    "f": [
     "Elle a été construite pour les Jeux olympiques",
     "Elle a été construite pour la Révolution"
+   ],
+   "imgC": [
+    [
+     "Tour Eiffel Wikimedia Commons.jpg",
+     "La tour Eiffel, à Paris"
+    ]
    ]
   },
   "q1u689f": {

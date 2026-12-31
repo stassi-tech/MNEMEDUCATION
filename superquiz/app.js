@@ -44,7 +44,7 @@
    même étiquette, même voix, même correction. Le super quiz garde au-dessus son bandeau : la roue, la question n sur N,
    le score, la matière et le numéro. Les questions de grammaire (et une question que l'appli ne retrouve pas) restent
    montrées par le super quiz lui-même. */
-const APP_VERSION = 'v26';   /* v24 : le cadre a la hauteur de l'écran (plus de tremblement) ; les questions de culture des applis s'ouvrent aussi dans leur page */
+const APP_VERSION = 'v27';   /* v24 : le cadre a la hauteur de l'écran (plus de tremblement) ; les questions de culture des applis s'ouvrent aussi dans leur page */
 const $ = (id) => document.getElementById(id);
 const CATS = {
   fr: { nom: 'Français', court: 'Français', coul: '#9a5b2a' },
@@ -536,6 +536,17 @@ function tailleCadres() {
   if (deborde > 0) document.querySelectorAll('.sq-cadre').forEach((f) => { f.style.height = `${Math.max(420, h - deborde)}px`; });
 }
 window.addEventListener('resize', tailleCadres);
+/* 31 déc. 2026 (Stéphane : « le logo, la matière, le numéro de la question et Arrêter peuvent aller dans le bandeau du super quiz :
+   on peut encore agrandir le tableau ») : pendant une partie, la ligne du jeu monte dans le bandeau du haut, à la place du titre */
+(function enteteDansBandeau() {
+  const jeu = $('jeu'), ligne = jeu && jeu.querySelector('.haut-jeu'), band = document.querySelector('header.bandeau');
+  if (!ligne || !band) return;
+  ligne.classList.add('haut-dans-bandeau');
+  band.insertBefore(ligne, band.querySelector('.bandeau-titre'));
+  const suit = () => { document.body.classList.toggle('en-jeu', !jeu.classList.contains('hidden')); [0, 60, 400].forEach((t) => setTimeout(() => { try { tailleCadres(); } catch (e) {} }, t)); };
+  new MutationObserver(suit).observe(jeu, { attributes: true, attributeFilter: ['class'] });
+  suit();
+})();
 const _rien = {
 };
 function majEntete() {

@@ -669,6 +669,29 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
 const MNEMO_REFORMULE = {
   'Pourquoi est-ce que la règle 6 demande de réfléchir au sens ?':
     'Après « de », comme dans « des pots de confiture » ou « une salade de fruits », pourquoi faut-il réfléchir au sens pour accorder le nom ?',
+  /* 31 déc. 2026 (Stéphane) : les questions de localisation d'une œuvre — « Dans quel musée peut-on voir… », avec l'auteur */
+  "Dans quel musée est-ce qu'on peut voir <em>La rue Montorgueil</em>, de Monet ?":
+    "Dans quel musée peut-on voir <em>La Rue Montorgueil</em>, de Claude Monet, aujourd'hui ?",
+  "Dans quelle ville est-ce que <em>La Ville</em>, de Fernand Léger, est conservée ?":
+    "Dans quelle ville peut-on voir <em>La Ville</em>, de Fernand Léger, aujourd'hui ?",
+  "Dans quel musée est-ce qu'<em>Impression, soleil levant</em> est conservé ?":
+    "Dans quel musée peut-on voir <em>Impression, soleil levant</em>, de Claude Monet, aujourd'hui ?",
+  "Dans quelle ville est-ce qu'on peut voir Le Dénombrement de Bethléem, de Bruegel ?":
+    "Dans quelle ville peut-on voir <em>Le Dénombrement de Bethléem</em>, de Pieter Bruegel l'Ancien, aujourd'hui ?",
+  "Dans quel musée de Paris est-ce qu'on peut voir Les Raboteurs de parquet, de Caillebotte ?":
+    "Dans quel musée de Paris peut-on voir <em>Les Raboteurs de parquet</em>, de Gustave Caillebotte, aujourd'hui ?",
+  "Dans quel musée de Paris est-ce qu'on peut voir les grands tableaux des Nymphéas de Monet ?":
+    "Dans quel musée de Paris peut-on voir les grands tableaux des <em>Nymphéas</em>, de Claude Monet, aujourd'hui ?",
+  "Dans quel musée est-ce qu'on peut voir La Gare Saint-Lazare de Monet ?":
+    "Dans quel musée peut-on voir <em>La Gare Saint-Lazare</em>, de Claude Monet, aujourd'hui ?",
+  "Où est conservée L'Escarpolette de Fragonard ?":
+    "Dans quelle ville peut-on voir <em>L'Escarpolette</em>, de Jean-Honoré Fragonard, aujourd'hui ?",
+  "Où est conservé <em>L'Astronome</em> de Vermeer ?":
+    "Dans quel musée peut-on voir <em>L'Astronome</em>, de Johannes Vermeer, aujourd'hui ?",
+  "Où est conservée <em>La Forge</em> de Louis Le Nain ?":
+    "Dans quel musée peut-on voir <em>La Forge</em>, de Louis Le Nain, aujourd'hui ?",
+  "Où est-ce qu'on peut voir <em>La Ronde de nuit</em>, de Rembrandt ?":
+    "Dans quelle ville peut-on voir <em>La Ronde de nuit</em>, de Rembrandt, aujourd'hui ?",
 };
 window.MNEMO_REFORMULE = MNEMO_REFORMULE;
 function sansInversion(texte) {
@@ -783,6 +806,17 @@ function sansInversion(texte) {
     } catch (e) { return t; }   /* au moindre doute, la question reste telle quelle */
   };
   window.sansInversionQuestion = (t) => queLaQuestion(t);
+  /* 31 déc. 2026 (Stéphane, S3322 « Pour quel événement est-ce que la tour Eiffel a été construite ? ») : certaines questions
+     (banques de questions, questions de cours tirées à part) ne passent pas par la liste du quiz. On retourne donc aussi
+     l'énoncé au moment où il s'écrit au tableau. */
+  const retourneAuTableau = () => {
+    document.querySelectorAll('.mm-enonce').forEach((el) => {
+      if (el.__inv === el.innerHTML || !/[Ee]st-ce qu|Quelle est la bonne écriture/.test(el.textContent)) { el.__inv = el.innerHTML; return; }
+      try { const h = queLaQuestion(el.innerHTML); if (h && h !== el.innerHTML) el.innerHTML = h; } catch (e) {}
+      el.__inv = el.innerHTML;
+    });
+  };
+  new MutationObserver(() => { clearTimeout(retourneAuTableau.t); retourneAuTableau.t = setTimeout(retourneAuTableau, 30); }).observe(document.documentElement, { childList: true, subtree: true });
   if (ATELIER_MODE) return;
   const CHAMPS = ['enonce', 'voix', 'question', 'q'];
   /* 21 déc. 2026 (Stéphane) : un énoncé qu'il a réécrit dans l'atelier s'affiche exactement comme il l'a écrit */
@@ -1579,9 +1613,11 @@ function sansInversion(texte) {
     const motsDits = (t) => MOTS_DITS.reduce((x, [re, d]) => x.replace(re, d), String(t));
     const enSeDit = (t) => String(t).replace(/\b([Ee]n) s['’](?=[a-zàâäéèêëîïôöûüœh])/g, '$1 s');
     /* la voix que l'appli va prendre (celle choisie dans « Mes paramètres techniques », sinon son choix automatique) */
+    /* la voix dit la question comme le tableau l'écrit (« la tour Eiffel a-t-elle été construite ») */
+    const retourneDit = (t) => { try { return /[Ee]st-ce qu/.test(t) && typeof window.MNEMO_INVERSE_NOMS === 'function' ? window.MNEMO_INVERSE_NOMS(t) : t; } catch (e) { return t; } };
     const voixDeLApp = (prefer) => { try { if (typeof window.pickFrenchVoice === 'function') return window.pickFrenchVoice(prefer); } catch (e) {}
       try { const nom = localStorage.getItem('mnemo-voix') || ''; return speechSynthesis.getVoices().find((x) => x.name === nom) || null; } catch (e) { return null; } };
-    window.speak = function (t, ...a) { return s0.call(this, typeof t === 'string' ? majAccents(inversionsDites(eurosDits(enSeDit(motsDits(t.replace(ETIQ, '')))), voixDeLApp(a[0]))) : t, ...a); };
+    window.speak = function (t, ...a) { return s0.call(this, typeof t === 'string' ? majAccents(inversionsDites(eurosDits(enSeDit(motsDits(retourneDit(t.replace(ETIQ, ''))))), voixDeLApp(a[0]))) : t, ...a); };
     window.speak.__sansEtiquette = true;
   };
   branche();

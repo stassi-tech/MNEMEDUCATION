@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v22",
- "maj": "2026-12-30T20:26:22.541Z",
+ "maj": "2026-12-31T21:18:19.180Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -641,7 +641,11 @@
     "Le Pont-Neuf de Toulouse.jpg",
     "La Garonne à Toulouse"
    ],
-   "docOu": "c"
+   "docOu": "c",
+   "sansImages": [
+    "q:f:la garonne et le pont de pierre bordeaux",
+    "q:carte"
+   ]
   },
   "q1uqf67c": {
    "doc": [
@@ -2110,7 +2114,7 @@
    "q": "Comment s'appelle le massacre de protestants de 1572 ?"
   },
   "qmagvcb": {
-   "q": "Où est-ce qu'on peut voir \"Le Sacre de Napoléon\" aujourd'hui ?",
+   "q": "Dans quel musée peut-on voir \"Le Sacre de Napoléon\", de Jacques-Louis David, aujourd'hui ?",
    "doc": [
     "Le Sacre de Napoléon, David, 1804.jpg",
     "\t Jacques-Louis David, \"Le Sacre de l’empereur Napoléon Ier et le couronnement de l’impératrice Joséphine dans la cathédrale Notre-Dame de Paris, le 2 décembre 1804\", 1807"
@@ -2118,8 +2122,8 @@
    "docOu": "c",
    "r": "On peut le voir au musée du Louvre",
    "f": [
-    "On peut le voir à New York",
-    "On peut le voir à Rome"
+    "On peut le voir au musée d'Orsay",
+    "On peut le voir au Metropolitan Museum, à New York"
    ]
   },
   "q1lb8ir8": {
@@ -6070,6 +6074,14 @@
    "f": [
     "C'est un empire immense",
     "C'est un village sans chef"
+   ],
+   "q": "Ur et Uruk étaient des <strong>cités-États</strong> de Mésopotamie. Dans l'Antiquité, au Proche-Orient et en Égypte, que désigne une cité-État ?",
+   "imgQ": [],
+   "imgC": [
+    [
+     "Ziggarut of Ur - M.Lubinski.jpg",
+     "La ziggourat d'Ur"
+    ]
    ]
   },
   "qepa1aj": {
