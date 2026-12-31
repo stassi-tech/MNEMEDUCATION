@@ -1,7 +1,7 @@
 {
  "app": "ortho",
- "atelier": "v23",
- "maj": "2026-12-31T22:13:55.943Z",
+ "atelier": "v24",
+ "maj": "2026-12-31T22:47:42.200Z",
  "racines": [
   "B_MUETTE",
   "B_FAMILLES",
@@ -1949,7 +1949,10 @@
      "Code of Hammurabi IMG 1932.JPG",
      "Stèle du code de Hammurabi"
     ]
-   ]
+   ],
+   "p": "Ce texte de lois babylonien, gravé sur une grande stèle de basalte et exposé au musée du Louvre, c'est <strong>le Code de Hammurabi</strong>.",
+   "x": "Il a été écrit vers 1750 avant Jésus-Christ, en Mésopotamie, sous le règne de Hammurabi, roi de Babylone. La stèle est un bloc de basalte noir haut de plus de deux mètres. En haut, un bas-relief montre le roi Hammurabi, debout, la main levée devant la bouche en signe de respect, face à Shamash, le dieu du Soleil et de la justice, assis sur son trône, qui lui remet les insignes du pouvoir : le roi tient sa justice des dieux. En dessous, le texte est gravé en écriture cunéiforme, en langue akkadienne. Après un prologue qui célèbre le roi, protecteur des faibles, viennent environ deux cent quatre-vingt-deux articles. Chacun décrit une situation et la décision à prendre, par exemple : « Si un homme a crevé l'œil d'un homme libre, on lui crèvera l'œil. » C'est la loi du talion, œil pour œil, dent pour dent. ",
+   "e": "<span class=\"mnemo-phrase\">Ce texte de lois babylonien, gravé sur une grande stèle de basalte et exposé au musée du Louvre, c'est <strong>le Code de Hammurabi</strong>.</span> Il a été écrit vers 1750 avant Jésus-Christ, en Mésopotamie, sous le règne de Hammurabi, roi de Babylone. La stèle est un bloc de basalte noir haut de plus de deux mètres. En haut, un bas-relief montre le roi Hammurabi, debout, la main levée devant la bouche en signe de respect, face à Shamash, le dieu du Soleil et de la justice, assis sur son trône, qui lui remet les insignes du pouvoir : le roi tient sa justice des dieux. En dessous, le texte est gravé en écriture cunéiforme, en langue akkadienne. Après un prologue qui célèbre le roi, protecteur des faibles, viennent environ deux cent quatre-vingt-deux articles. Chacun décrit une situation et la décision à prendre, par exemple : « Si un homme a crevé l'œil d'un homme libre, on lui crèvera l'œil. » C'est la loi du talion, œil pour œil, dent pour dent."
   },
   "qui00zc": {
    "q": "« Ils <span class=\"mm-trou\">…</span> partis tôt. » Complète cette phrase avec un des deux homophones possibles.",

@@ -1534,7 +1534,19 @@ function sansInversion(texte) {
     + '.mm-fit-d #nat-sentence > figure.mm-fit-cote img{width:auto !important;max-width:100% !important;height:auto !important;margin:0 auto}';
   document.head.appendChild(st);
   let enCours = false, minuteur = 0, derniereCle = '';
-  const trop = () => document.documentElement.scrollHeight - window.innerHeight;
+  /* 31 déc. 2026 (Stéphane, S3324 : « la légende déborde un peu sur les boutons des diaporamas ») : ce qui dépasse, c'est
+     ce qui sort de la page, mais aussi ce qui descend sur le bouton « Réécouter » ou sur les boutons « Pour aller plus loin » */
+  const trop = () => {
+    let t = document.documentElement.scrollHeight - window.innerHeight;
+    try {
+      const n = document.getElementById('nat-sentence'), card = n && n.closest('.sentence-card');
+      if (n && card) {
+        let lim = 1e9; card.querySelectorAll('[id$="listen-button"], .ecouter, .mm-renvoi-diapo.bas').forEach((b) => { if (b.offsetParent) lim = Math.min(lim, b.getBoundingClientRect().top - 14); });
+        if (lim < 1e9) t = Math.max(t, Math.ceil(n.getBoundingClientRect().bottom - lim));
+      }
+    } catch (e) {}
+    return t;
+  };
   function ajuste() {
     const n = document.getElementById('nat-sentence'); const card = n && n.closest('.sentence-card');
     if (!n || !card || enCours) return;
@@ -1558,6 +1570,14 @@ function sansInversion(texte) {
       if (trop() <= 0) return;
       card.classList.add('mm-fit-a'); if (trop() <= 0) return;
       card.classList.add('mm-fit-b'); if (trop() <= 0) return;
+      /* 31 déc. 2026 (Stéphane, S3324 : « réduire un tout petit peu les caractères de la réponse, elle occupe trop de place
+         par rapport à l'image ») : avant de rapetisser l'image, ce sont d'abord les caractères qui diminuent un peu */
+      if (ex && n.querySelector('img, svg')) {
+        const f0 = parseFloat(getComputedStyle(ex).fontSize);
+        ex.dataset.fitFs0 = ex.style.fontSize || ''; ex.dataset.fitFs = '1';
+        for (let k = 0.97; k >= 0.85 && trop() > 0; k -= 0.03) ex.style.fontSize = `${Math.round(f0 * k * 10) / 10}px`;
+        if (trop() <= 0) return;
+      }
       /* 30 déc. 2026 (Stéphane : « la carte et les photos s'adaptent à la page, sans avoir à descendre ») : les cartes de la correction aussi */
       const imgs = [...n.querySelectorAll(':scope > figure img, :scope > .mm-figure img, :scope > span.mm-figure svg, .hg-carte > svg, .hg-lieu-correction svg, .hg-lieu-correction img, .mnemo-cote img, .mnemo-cote svg, .mnemo-images img, figure.hg-doc img')].filter((i) => i.getBoundingClientRect().height > 0);
       if (imgs.length) {
@@ -1582,7 +1602,7 @@ function sansInversion(texte) {
       }
       if (ex) {
         const f0 = parseFloat(getComputedStyle(ex).fontSize);
-        ex.dataset.fitFs0 = ex.style.fontSize || ''; ex.dataset.fitFs = '1';
+        if (!ex.dataset.fitFs) ex.dataset.fitFs0 = ex.style.fontSize || ''; ex.dataset.fitFs = '1';
         for (let k = 0.95; k >= 0.82 && trop() > 0; k -= 0.03) ex.style.fontSize = `${Math.round(f0 * k * 10) / 10}px`;
       }
     } catch (e) {} finally {
@@ -1763,8 +1783,9 @@ function sansInversion(texte) {
         else { el.style.maxHeight = 'none'; el.style.maxWidth = 'none'; el.style.width = `${w}px`; el.style.height = `${h}px`; }
       });
       pose(1);
-      const btn = card.querySelector('[id$="listen-button"], .ecouter, .mm-renvoi-diapo.bas');
-      const limite = () => { const cb = card.getBoundingClientRect().bottom - 64; return Math.min(cb, btn ? btn.getBoundingClientRect().top - 22 : cb); };
+      /* 31 déc. 2026 (Stéphane, S3324 : « la légende déborde un peu sur les boutons des diaporamas ») : la limite est le
+         plus haut des éléments du bas du tableau, le bouton « Réécouter » ET les boutons « Pour aller plus loin » */
+      const limite = () => { const cb = card.getBoundingClientRect().bottom - 64; let m = cb; card.querySelectorAll('[id$="listen-button"], .ecouter, .mm-renvoi-diapo.bas').forEach((b) => { if (b.offsetParent) m = Math.min(m, b.getBoundingClientRect().top - 22); }); return m; };
       /* les images d'une même rangée (côte à côte) ne doivent pas dépasser la largeur du tableau */
       const W = z.getBoundingClientRect().width - 24;
       const rangs = [];   /* deux images dont les hauteurs se chevauchent sont sur la même rangée */
@@ -1772,11 +1793,23 @@ function sansInversion(texte) {
       const kW = Math.min(...rangs.map((x) => W / x.w));
       const deb = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight), deb0 = deb();   /* ce qui dépassait déjà avant d'agrandir */
       const ok = () => z.getBoundingClientRect().bottom <= limite() && card.scrollHeight <= card.clientHeight + 1 && deb() <= deb0 + 1;
-      let k = Math.min(1.9, kW);
-      if (k <= 1.02) { k = 1; if (ok()) return; }
-      pose(k);
-      /* trop grand (par exemple quand la suite de la correction se déplie) : l'image rapetisse, jusqu'à la moitié de sa taille */
-      let n = 0; while (!ok() && k > 0.5 && n < 60) { k = Math.max(0.5, k - 0.05); pose(k); n += 1; }
+      const ajuste = () => {
+        let k = Math.min(1.9, kW);
+        if (k <= 1.02) { k = 1; pose(1); if (ok()) return 1; }
+        pose(k);
+        /* trop grand (par exemple quand la suite de la correction se déplie) : l'image rapetisse, jusqu'à la moitié de sa taille */
+        let n = 0; while (!ok() && k > 0.5 && n < 60) { k = Math.max(0.5, k - 0.05); pose(k); n += 1; }
+        return k;
+      };
+      let k = ajuste();
+      /* 31 déc. 2026 (Stéphane, S3324 : « la réponse occupe un peu trop de place par rapport à l'image ») : quand l'image a dû
+         beaucoup rapetisser, ou que rien ne tient, ce sont les caractères de la correction qui diminuent un peu (jusqu'à
+         environ un cinquième), et l'image reprend la place gagnée */
+      const tx = z.querySelector('.mm-explic-tableau');
+      if (tx && (k < 0.9 || !ok())) {
+        let f = parseFloat(getComputedStyle(tx).fontSize) || 20; const fmin = Math.max(16, Math.round(f * 0.8));
+        while ((k < 0.9 || !ok()) && f > fmin) { f -= 1; tx.style.fontSize = `${f}px`; k = ajuste(); }
+      }
     } catch (e) {}
   };
   /* 31 déc. 2026 (Stéphane, O621 : « la page est un peu vide ; centre davantage la réponse ») : une correction courte, sans
@@ -1811,6 +1844,9 @@ function sansInversion(texte) {
       span.style.fontSize = `${base}px`;
       const card = span.closest('.sentence-card, .nat-sentence-card') || span.parentElement;
       if (!card || span.querySelector('img, svg, .mj-bloc, .hg-carte, figure') || card.querySelector('.mm-jaq-question')) return;
+      /* une image ou un schéma accompagne la correction : le texte ne grossit pas, la place va à l'image */
+      const zn = span.closest('#nat-sentence');
+      if (zn && [...zn.querySelectorAll('img, svg')].some((el) => !el.closest('button, .mnemo-loupe-btn') && !(el.parentElement && el.parentElement.closest('svg')))) return;
       setTimeout(() => {
         try {
           const bas = () => { const btn = card.querySelector('[id$="listen-button"], .ecouter'); const cb = card.getBoundingClientRect().bottom - 64; return Math.min(cb, btn ? btn.getBoundingClientRect().top - 8 : cb); };

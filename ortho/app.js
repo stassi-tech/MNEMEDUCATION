@@ -86,7 +86,7 @@
    v42 : sur les boutons de l'accueil, en petit : combien de fois l'exercice a été fait et la moyenne (avec un compte)
 */
 /* v44 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v86';
+const APP_VERSION = 'v87';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -7818,7 +7818,10 @@ function ecritSurTableau(q) {
   /* v17 : dans un quiz de cours, la réponse est une notion (« une lettre muette ») : jamais de rouge, le terme du cours en jaune */
   const quizCours = !!(currentGame?.quizCours || currentGame?.quiz);
   const rouge = quizCours ? esc(mot) : (currentGame?.partie === 'lexique' && (!orthographe || (/\s/.test(mot.trim()) && !q.saisie)))   /* une réponse en plusieurs mots (« quatre pieds ») est un sens, pas une orthographe */ ? esc(mot) : motEnRouge(mot, { autres, lexique, explication: q.explication });
-  const html = `<span class="mm-ecrit">${rouge.includes('lettre-rouge') ? rouge : surligneTermes(rouge)}</span>`;
+  /* 31 déc. 2026 (Stéphane, O621) : dans une question d'homophones, le mot qui vient remplir la phrase (« sont ») s'écrit
+     en bleu, avec sa lettre rouge ; l'explication, elle, reste en blanc */
+  const homoQ = !!(q && (q.__homo || /homophones? possibles/i.test(String(q.enonce || ''))));
+  const html = `<span class="mm-ecrit${homoQ ? ' mot-homo' : ''}">${rouge.includes('lettre-rouge') ? rouge : surligneTermes(rouge)}</span>`;
   /* la réponse peut être une partie de mot (« t » de tricot, « am » de lampe) : elle se colle dans le mot, en rouge */
   const morceau = (el) => { const av = el.previousSibling?.textContent || '', ap = el.nextSibling?.textContent || ''; return /\p{L}$/u.test(av) || /^\p{L}/u.test(ap); };
   const rougeTout = `<b class="lettre-rouge">${esc(mot)}</b>`;
@@ -7903,7 +7906,7 @@ function citeListes(html) {
   }))).join('');
 }
 function presenteTableau(html) { return guillemetsInsecables(citeLettres(surligneTermes(citeListes(guillemette(html))))); }
-if (!document.getElementById('st-mot-homo')) { const st = document.createElement('style'); st.id = 'st-mot-homo'; st.textContent = '#nat-sentence .mot-homo{color:#8fd3ff;font-weight:700}'; document.head.appendChild(st); }
+if (!document.getElementById('st-mot-homo')) { const st = document.createElement('style'); st.id = 'st-mot-homo'; st.textContent = '#nat-sentence .mot-homo, #nat-sentence .mm-ecrit.mot-homo{color:#8fd3ff;font-weight:700}'; document.head.appendChild(st); }
 const LEGENDE_TABLEAU = '<p class="legende-tableau">Sur le tableau : les mots et les morceaux de mots étudiés sont <strong>« entre guillemets »</strong> ; les lettres difficiles sont en <b class="lettre-rouge">rouge</b> ; les mots du cours sont en <span class="terme">jaune</span> : ce sont les notions à savoir définir, qui reviennent dans les quiz de cours.</p>';
 
 /* v13 : LES MÊMES LETTRES EN ROUGE DANS L'EXPLICATION QUE SUR LE MOT DU TABLEAU
@@ -7973,7 +7976,7 @@ function rougitCitations() {
     });
     return out + (dedans ? '</b>' : '');
   };
-  const rougit = (cite) => { const r = rougit0(cite); return homo && bas(cite) === motH ? `<span class="mot-homo">${r}</span>` : r; };
+  const rougit = rougit0;   /* 31 déc. 2026 (Stéphane, O621) : plus de bleu dans l'explication, seulement les lettres rouges */
   /* seulement dans les mots entre guillemets, hors balises déjà rouges */
   const marcheTexte = (n) => {
     if (n.nodeType === 1) { if (n.classList.contains('lettre-rouge') || n.classList.contains('mm-image-mot')) return; [...n.childNodes].forEach(marcheTexte); return; }
