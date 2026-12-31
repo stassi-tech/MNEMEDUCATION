@@ -846,6 +846,14 @@ function sansInversion(texte) {
     return CARTE_CTX;
   };
   window.MNEMO_CONTEXTE_DE = (t) => { const M = carteCtx(); return M ? M.get(platC(t)) || null : null; };
+  /* 31 déc. 2026 (Stéphane, M373 Hypatie : « il faut tout intégrer dans la même phrase : En Égypte, à Alexandrie, vers l'an 400,
+     qui a appris les mathématiques à Hypatie ? Et il faut que dans la correction, on reprenne ces éléments spatio-temporels ») :
+     le contexte ouvre la question, dans la même phrase, et ouvre aussi la phrase de la correction */
+  const MOTS_MIN = new Set(['qui', 'que', 'qu', 'quel', 'quelle', 'quels', 'quelles', 'quoi', 'comment', 'pourquoi', 'combien', 'quand', 'lequel', 'laquelle', 'lesquels', 'lesquelles', 'est', 'il', 'elle', 'ils', 'elles', 'on', 'son', 'sa', 'ses', 'leur', 'leurs', 'le', 'la', 'les', 'l', 'un', 'une', 'des', 'du', 'de', 'd', 'dans', 'avec', 'par', 'pour', 'sur', 'sous', 'chez', 'contre', 'grâce', 'a', 'à', 'au', 'aux', 'en', 'c', 'ce', 'cet', 'cette', 'ces', 'ça', 'cela', 'après', 'avant', 'pendant', 'parmi', 'selon', 'comme', 'enfant', 'jeune', 'vers', 'face', 'devant', 'oui', 'non', 'lorsqu', 'lorsque', 'quand']);
+  const tete = (c) => String(c || '').trim().replace(/[.\s]+$/, '');
+  const minus = (t) => { const m = String(t).match(/^(\s*)([\p{L}]+)/u); if (!m) return t; return MOTS_MIN.has(m[2].toLowerCase()) ? t.replace(/^(\s*)(\p{L})/u, (x, sp, l) => sp + l.toLowerCase()) : t; };
+  const PHR = new Map();   /* phrase de la correction d'origine → phrase avec le contexte (pour la voix) */
+  const premierTexte = (el) => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.textContent.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP) }); return w.nextNode(); };
   const poseContexte = () => {
     const M = carteCtx(); if (!M || !M.size) return;
     document.querySelectorAll('.mm-enonce').forEach((el) => {
@@ -853,17 +861,35 @@ function sansInversion(texte) {
       const copie = el.cloneNode(true); copie.querySelectorAll('.mm-cours, .mnemo-ref').forEach((x) => x.remove());
       const c = M.get(platC(copie.innerHTML)); if (!c) return;
       const lab = el.querySelector(':scope > .mm-cours');
-      const sp = document.createElement('span'); sp.className = 'mm-contexte'; sp.textContent = c;
+      const sp = document.createElement('span'); sp.className = 'mm-contexte'; sp.textContent = `${tete(c)}, `;
       if (lab) lab.after(sp); else el.prepend(sp);
+      let n = sp.nextSibling; while (n && n.nodeType === 3 && !n.textContent.trim()) n = n.nextSibling;
+      const t = n && (n.nodeType === 3 ? n : premierTexte(n)); if (t) t.textContent = minus(t.textContent);
+      el.dataset.ctx = c;
+    });
+    /* la correction reprend le lieu et l'époque */
+    document.querySelectorAll('.mm-explic-tableau .mnemo-phrase').forEach((ph) => {
+      if (ph.dataset.ctx) return;
+      const zone = ph.closest('#nat-sentence') || document; const en = zone.querySelector('.mm-enonce[data-ctx]'); if (!en) return;
+      const c = en.dataset.ctx; const orig = ph.textContent.trim();
+      ph.dataset.ctx = '1';
+      const pc = platC(c).split(' ').filter((m) => m.length >= 4), po = ` ${platC(orig)} `;
+      if (pc.some((m) => po.includes(` ${m} `))) return;   /* la phrase donne déjà le lieu ou l'époque */
+      const t = premierTexte(ph); if (!t) return;
+      t.textContent = minus(t.textContent);
+      const sp = document.createElement('span'); sp.className = 'mm-contexte-r'; sp.textContent = `${tete(c)}, `;
+      ph.prepend(sp);
+      PHR.set(orig, ph.textContent.trim());
     });
   };
-  { const st = document.createElement('style'); st.textContent = '.mm-contexte{display:block;font-size:.82em;opacity:.92;margin:0 0 .25em;font-style:italic}'; (document.head || document.documentElement).appendChild(st); }
+  { const st = document.createElement('style'); st.textContent = '.mm-contexte{display:inline;font-style:normal}'; (document.head || document.documentElement).appendChild(st); }
   new MutationObserver(() => { clearTimeout(poseContexte.t); poseContexte.t = setTimeout(poseContexte, 60); }).observe(document.documentElement, { childList: true, subtree: true });
   window.MNEMO_DIT_CONTEXTE = (t) => {
     try {
       const M = carteCtx(); if (!M || !M.size || typeof t !== 'string') return t;
+      PHR.forEach((v, k) => { if (t.includes(k) && !t.includes(v)) t = t.replace(k, v); });
       const p = platC(t);
-      for (const [k, c] of M) { if (p === k || p.startsWith(`${k} `)) return p.startsWith(platC(c)) ? t : `${c} ${t}`; }
+      for (const [k, c] of M) { if (p === k || p.startsWith(`${k} `)) return p.startsWith(platC(c)) ? t : `${tete(c)}, ${minus(t.trimStart())}`; }
     } catch (e) {}
     return t;
   };
@@ -1559,12 +1585,14 @@ function sansInversion(texte) {
     if (cle === derniereCle) return;
     derniereCle = cle;
     enCours = true;
+    let fOrig = 0;
     try {
+      { const e0 = n.querySelector('.mm-explic-tableau'); if (e0) { if (e0.dataset.fitFs) e0.style.fontSize = e0.dataset.fitFs0 || ''; fOrig = parseFloat(getComputedStyle(e0).fontSize) || 0; e0.dataset.fitF0 = fOrig; } }
       /* on repart de zéro */
       card.classList.remove('mm-fit-a', 'mm-fit-b', 'mm-fit-d');
       const ex = n.querySelector('.mm-explic-tableau');
       n.querySelectorAll('.mm-fit-cote').forEach((f) => { f.classList.remove('mm-fit-cote'); if (f.dataset.fitMove && ex) { ex.after(f); delete f.dataset.fitMove; } });
-      n.querySelectorAll('img[data-fit]').forEach((i) => { i.style.maxHeight = ''; delete i.dataset.fit; });
+      n.querySelectorAll('img[data-fit], svg[data-fit]').forEach((i) => { i.style.maxHeight = ''; delete i.dataset.fit; });
       if (ex && ex.dataset.fitFs) { ex.style.fontSize = ex.dataset.fitFs0 || ''; delete ex.dataset.fitFs; }
       if (!ex || window.innerWidth < 900 || n.offsetParent === null) return;
       if (trop() <= 0) return;
@@ -1606,12 +1634,27 @@ function sansInversion(texte) {
         for (let k = 0.95; k >= 0.82 && trop() > 0; k -= 0.03) ex.style.fontSize = `${Math.round(f0 * k * 10) / 10}px`;
       }
     } catch (e) {} finally {
+      regagne(); setTimeout(regagne, 450); setTimeout(regagne, 1200);
       /* v203 (Stéphane, M403 : « l'image s'ouvre, se referme, en complète vibration ») : nos propres changements (classes,
          tailles) déclenchaient à nouveau l'observateur, qui relançait l'ajustement, et ainsi de suite. On les oublie. */
       if (obs) obs.takeRecords();
       enCours = false;
     }
   }
+  /* 31 déc. 2026 (Stéphane : « équilibrer, que rien ne soit serré ») : une fois que tout tient, s'il reste de la place
+     sous la correction (l'image a rapetissé depuis, par exemple), les caractères puis les images regagnent ce qu'on leur
+     avait pris, sans jamais redéborder */
+  function regagne() {
+    try {
+      const n = document.getElementById('nat-sentence'); if (!n || enCours) return;
+      const ex2 = n.querySelector('.mm-explic-tableau'); if (!ex2 || trop() > 0) return;
+      const fOrig = +ex2.dataset.fitF0 || 0;
+      let f = parseFloat(getComputedStyle(ex2).fontSize) || 0, g = 0;
+      while (ex2.dataset.fitFs && fOrig && f < fOrig - 0.1 && g < 40) { g += 1; const f2 = Math.min(fOrig, f + 0.5); ex2.style.fontSize = `${f2}px`; if (trop() > 0) { ex2.style.fontSize = `${f}px`; break; } f = f2; }
+      n.querySelectorAll('img[data-fit], svg[data-fit]').forEach((i) => { let h = parseFloat(i.style.maxHeight) || 0, g2 = 0; while (h && g2 < 60) { g2 += 1; i.style.maxHeight = `${h + 10}px`; if (trop() > 0 || i.getBoundingClientRect().height < h + 5) { i.style.maxHeight = `${h}px`; break; } h += 10; } });
+    } catch (e) {} finally { if (obs) obs.takeRecords(); }
+  }
+  window.MNEMO_FIT_REGAGNE = regagne;
   let obs = null;
   const plusTard = () => { clearTimeout(minuteur); minuteur = setTimeout(ajuste, 60); };
   const branche = () => {
@@ -1776,7 +1819,7 @@ function sansInversion(texte) {
       if (!figs.length) return;
       /* quand la correction est trop longue pour l'écran, c'est l'ajustement « tient sur une page » (plus bas) qui décide
          de la taille des images : on lui laisse la main */
-      if (card.matches('.mm-fit-d') || z.querySelector('[data-fit]')) { figs.forEach((el) => { el.style.width = ''; el.style.height = ''; el.style.maxWidth = ''; if (!el.dataset.fit) el.style.maxHeight = ''; }); return; }
+      if (card.matches('.mm-fit-d') || z.querySelector('[data-fit]')) { figs.forEach((el) => { el.style.width = ''; el.style.height = ''; el.style.maxWidth = ''; if (!el.dataset.fit) el.style.maxHeight = ''; }); if (window.MNEMO_FIT_REGAGNE) window.MNEMO_FIT_REGAGNE(); return; }
       const pose = (k) => figs.forEach((el) => {
         const w = Math.round(+el.dataset.w0 * k), h = Math.round(+el.dataset.h0 * k);
         if (el.tagName.toLowerCase() === 'img') { el.style.maxHeight = 'none'; el.style.maxWidth = 'none'; el.style.width = `${w}px`; el.style.height = `${h}px`; }
