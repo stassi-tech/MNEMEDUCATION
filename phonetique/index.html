@@ -26,7 +26,7 @@
   button.croix.on { background:#b3261e; color:#fff; }
   button.garde { background:#1d6a3f; color:#fff; border-color:#1d6a3f; }
   h2 { font-size:1rem; margin:20px 0 8px; color:#7a5530; }
-  .ligne { background:#fff; border:1px solid #e4dccb; border-left:6px solid #cfc3a5; border-radius:8px; padding:8px 10px; margin:6px 0; }
+  .bloc-un, .ligne { background:#fff; border:1px solid #e4dccb; border-left:6px solid #cfc3a5; border-radius:8px; padding:8px 10px; margin:6px 0; }
   .ligne.mauvaise { border-left-color:#b3261e; }
   .ligne.perso { border-left-color:#1d6a3f; }
   .haut { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
@@ -55,6 +55,12 @@
     <label>Voix : <select id="voix"></select></label>
     <label>Vitesse : <select id="vitesse"><option value="1.05">normale (questions)</option><option value="1.25">rapide (félicitations)</option><option value="0.9">lente</option></select></label>
   </div>
+  <h2>La liaison après « un » (un angle, un arbre, un oiseau)</h2>
+  <div class="bloc-un" id="bloc-un">
+    <div class="haut"><span class="phrase">Comment mesure-t-on <u>un angle</u> ? Il a planté <u>un arbre</u>. C'est <u>un oiseau</u>. Voici <u>un élève</u>.</span></div>
+    <div class="entend">Écoute chaque écriture, puis garde celle qui sonne juste. Choix actuel : <b id="un-actuel"></b></div>
+    <div class="haut" id="un-variantes" style="margin-top:6px"></div>
+  </div>
   <div id="liste"></div>
 </main>
 <div class="bas">
@@ -63,8 +69,8 @@
   <button id="stop">⏹ Arrêter</button>
   <textarea id="rapport" readonly></textarea>
 </div>
-<script src="../version.js?v=215"></script>
-<script src="../prononciation.js?v=22"></script>
+<script src="../version.js?v=216"></script>
+<script src="../prononciation.js?v=23"></script>
 <script>
 (function () {
   const $ = (id) => document.getElementById(id);
@@ -168,6 +174,30 @@
     }
   });
 
+  /* La liaison après « un » : quatre écritures à essayer ; celle qu'on garde s'applique aux applis de cet appareil */
+  const UN_TEXTE = "Comment mesure-t-on un angle ? Il a planté un arbre. C'est un oiseau. Voici un élève.";
+  const UN_VARS = [['', 'telle quelle (« un angle »)'], ['n', '« un nangle »'], ['trait', '« un-nangle »'], ['pause', '« un, angle »']];
+  const unCle = () => `mnemo-phonetique-un-${famille()}`;
+  const unLu = () => { try { return localStorage.getItem(unCle()); } catch (e) { return null; } };
+  function dessineUn() {
+    const c = unLu();
+    $('un-actuel').textContent = c === null ? 'aucun (telle quelle)' : (UN_VARS.find((x) => x[0] === c) || ['', c])[1];
+    $('un-variantes').innerHTML = UN_VARS.map(([v, lib]) => `<span style="display:inline-flex;gap:4px;align-items:center;border:1px solid #e4dccb;border-radius:8px;padding:4px 6px;${(c || '') === v && c !== null ? 'background:#e7f4ec;border-color:#1d6a3f' : ''}">${lib}
+      <button class="ecoute" data-un="${v}" data-a="un-ecoute">🔊</button><button class="garde" data-un="${v}" data-a="un-garde">Garder</button></span>`).join(' ');
+  }
+  $('un-variantes').addEventListener('click', (ev) => {
+    const b = ev.target.closest('button'); if (!b) return;
+    const v = b.dataset.un;
+    if (b.dataset.a === 'un-ecoute') {
+      speechSynthesis.cancel();
+      window.__MNEMO_UN_OFF = true;
+      let t; try { t = ditLaVoix(window.MNEMO_UN_VARIANTE ? MNEMO_UN_VARIANTE(UN_TEXTE, v) : UN_TEXTE); } finally { window.__MNEMO_UN_OFF = false; }
+      parle(t, true);
+    } else { try { localStorage.setItem(unCle(), v); } catch (e) {} dessineUn(); }
+  });
+  $('voix').addEventListener('change', dessineUn);
+  dessineUn();
+
   $('toutEcouter').addEventListener('click', async () => {
     speechSynthesis.cancel(); let stop = false; $('stop').onclick = () => { stop = true; speechSynthesis.cancel(); };
     for (const { ph } of lignes) { if (stop) break; await parle(sansCrochets(ph)); await new Promise((r) => setTimeout(r, 350)); }
@@ -178,6 +208,7 @@
     const perso = lit(CLE_()), mauv = lit(MAUV_()), v = voixChoisie();
     const l = [`Test phonétique — ${MOBILE ? 'smartphone' : 'PC'} — voix : ${v ? v.name : 'par défaut'} — famille : ${famille() === 'tile' ? 'Hortense/Julie/Paul' : 'autres voix'} — ${window.MNEMO_VERSION || ''}`];
     Object.keys(Object.assign({}, mauv, perso)).forEach((k) => l.push(perso[k] ? `${k} → ${perso[k]}` : `${k} → ne va pas (pas encore de version)`));
+    { const c = unLu(); if (c !== null) l.push(`liaison « un » → ${(UN_VARS.find((x) => x[0] === c) || ['', c])[1]}`); }
     if (l.length === 1) l.push('(aucune correction : tout va bien)');
     const t = l.join('\n'); const r = $('rapport'); r.value = t; r.style.display = 'block'; r.select();
     (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { $('copier').textContent = '✓ Copié : colle-le dans la conversation avec Claude'; })
