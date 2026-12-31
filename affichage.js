@@ -1526,8 +1526,9 @@ function sansInversion(texte) {
   st.textContent = '.mm-fit-a.sentence-card{padding-top:14px !important;padding-bottom:40px !important}'
     + '.mm-fit-a #nat-sentence .mm-enonce{margin-top:0 !important}'
     + '.mm-fit-b #nat-sentence .mm-explic-tableau{max-width:none !important;width:auto !important;margin-left:0 !important;margin-right:0 !important}'
-    + '.mm-fit-d #nat-sentence > figure.mm-fit-cote{float:right;width:36% !important;max-width:36% !important;margin:6px 0 8px 18px !important}'
-    + '.mm-fit-d #nat-sentence > figure.mm-fit-cote img{max-height:none !important;width:100% !important;height:auto !important}';
+    + '.mm-fit-d #nat-sentence{display:block !important}.mm-fit-d #nat-sentence > .mm-enonce{display:block;text-align:center;margin-bottom:10px}'
+    + '.mm-fit-d #nat-sentence > figure.mm-fit-cote{float:right;width:36% !important;max-width:36% !important;margin:24px 0 8px 18px !important}'
+    + '.mm-fit-d #nat-sentence > figure.mm-fit-cote img{width:auto !important;max-width:100% !important;height:auto !important;margin:0 auto}';
   document.head.appendChild(st);
   let enCours = false, minuteur = 0, derniereCle = '';
   const trop = () => document.documentElement.scrollHeight - window.innerHeight;
@@ -1569,6 +1570,10 @@ function sansInversion(texte) {
           imgs.forEach((i) => { i.style.maxHeight = ''; delete i.dataset.fit; });
           fig.classList.add('mm-fit-cote'); card.classList.add('mm-fit-d');
           if (fig.compareDocumentPosition(ex) & Node.DOCUMENT_POSITION_PRECEDING) { fig.dataset.fitMove = '1'; n.insertBefore(fig, ex); }
+          if (trop() <= 0) return;
+          /* 31 déc. 2026 (O2158, la stèle de Hammurabi, une image haute) : à droite du texte, l'image rapetisse aussi
+             tant que la page déborde (jamais moins de 170 pixels de haut) */
+          fig.querySelectorAll('img').forEach((i) => { let h = i.getBoundingClientRect().height; while (trop() > 0 && h > 170) { h = Math.max(170, h - 20); i.style.maxHeight = `${h}px`; i.dataset.fit = '1'; } });
           if (trop() <= 0) return;
         }
       }
@@ -1746,6 +1751,9 @@ function sansInversion(texte) {
         return +el.dataset.w0 >= 80;
       });
       if (!figs.length) return;
+      /* quand la correction est trop longue pour l'écran, c'est l'ajustement « tient sur une page » (plus bas) qui décide
+         de la taille des images : on lui laisse la main */
+      if (card.matches('.mm-fit-d') || z.querySelector('[data-fit]')) { figs.forEach((el) => { el.style.width = ''; el.style.height = ''; el.style.maxWidth = ''; if (!el.dataset.fit) el.style.maxHeight = ''; }); return; }
       const pose = (k) => figs.forEach((el) => {
         const w = Math.round(+el.dataset.w0 * k), h = Math.round(+el.dataset.h0 * k);
         if (el.tagName.toLowerCase() === 'img') { el.style.maxHeight = 'none'; el.style.maxWidth = 'none'; el.style.width = `${w}px`; el.style.height = `${h}px`; }
@@ -1759,7 +1767,8 @@ function sansInversion(texte) {
       const rangs = [];   /* deux images dont les hauteurs se chevauchent sont sur la même rangée */
       figs.forEach((el) => { const b = el.getBoundingClientRect(); const r = rangs.find((x) => b.top < x.bas - 10 && b.bottom > x.haut + 10); if (r) { r.w += b.width + 40; r.haut = Math.min(r.haut, b.top); r.bas = Math.max(r.bas, b.bottom); } else rangs.push({ w: b.width + 40, haut: b.top, bas: b.bottom }); });
       const kW = Math.min(...rangs.map((x) => W / x.w));
-      const ok = () => z.getBoundingClientRect().bottom <= limite() && card.scrollHeight <= card.clientHeight + 1;
+      const deb = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight), deb0 = deb();   /* ce qui dépassait déjà avant d'agrandir */
+      const ok = () => z.getBoundingClientRect().bottom <= limite() && card.scrollHeight <= card.clientHeight + 1 && deb() <= deb0 + 1;
       let k = Math.min(1.9, kW);
       if (k <= 1.02) { k = 1; if (ok()) return; }
       pose(k);
