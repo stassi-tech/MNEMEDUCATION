@@ -135,7 +135,7 @@
 <iframe id="coulisse" title="Application ouverte en coulisse" aria-hidden="true"></iframe>
 <script>
 'use strict';
-const VERSION_ATELIER = 'v23';
+const VERSION_ATELIER = 'v24';
 /* v17 (25 déc. 2026, Stéphane : « aller directement dans l'application à une question, sans refaire tout le questionnaire,
    réservé à l'administrateur ») : ouvrir l'atelier fait de ce navigateur celui de l'administrateur ; les applications y montrent
    alors un petit bouton « Aller à la question n° … ». Chaque question de l'atelier a aussi son lien « Voir dans l'application ». */
@@ -1015,6 +1015,7 @@ async function ficheWord() {
     s.L.forEach((x, i) => {
       const v = x.v, o = x.type === 'q' ? x.q.orig : null, rougeSi = (k) => x.type === 'a' || (o && !egal(v[k], o[k]));
       const barre = x.type === 'q' && estSupprimee(x.q);
+      if (x.type === 'v') return;   /* v24 : les questions fabriquées par le programme n'ont pas de fiche (c'était l'erreur « reading 'forme' ») */
       if ((x.type === 'q' ? x.q.forme : x.a.forme) === 'texte') {
         corps += para(runs(`${i + 1}. Image du texte « ${net(v.titre)} » : `, { gras: true }) + runs(`${v.leg ? net(v.leg) : v.img}`, { rouge: rougeSi('img') || rougeSi('leg') }), { apres: 100 });
         return;

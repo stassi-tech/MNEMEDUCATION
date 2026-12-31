@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
- "atelier": "v22",
- "maj": "2026-12-31T21:18:19.180Z",
+ "atelier": "v23",
+ "maj": "2026-12-31T22:02:16.172Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -14201,6 +14201,15 @@
     [
      "Cocoa 007.jpg",
      "Un cacaoyer"
+    ]
+   ]
+  },
+  "q1q3mj21": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Geolocalisation.png",
+     "Principe de géolocalisation avec GPS. Données transmises en temps réel par satellite télécom ou GSM/GPRS"
     ]
    ]
   }

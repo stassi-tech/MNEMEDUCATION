@@ -398,8 +398,11 @@
         /* pas deux fois la même image : si la question la montre déjà (exercice où elle est « dans la question »), rien de plus */
         const dejaLa = (d) => { const f = String(d[0] || ''); return f && [f, f.replace(/ /g, '_'), encodeURIComponent(f.replace(/ /g, '_'))].some((v) => zone.innerHTML.includes(v)); };
         const manque = x ? x.docs.filter((d) => !dejaLa(d)) : [];   /* v24 : seulement les images qui ne sont pas déjà au tableau */
-        if (x && manque.length) { zone.insertAdjacentHTML('beforeend', figuresDocs(manque)); zone.lastElementChild.classList.add('mnemo-img-correction'); montreCredits(); }
-        else if (!x) ajouteImagesVues(zone, q.enonce || q.q || '', q.bonne ?? q.rep);
+        /* 31 déc. 2026 (Stéphane, T1503 : « le portrait de Flaubert n'apparaît pas, ni la page de titre que j'ai ajoutée ») : comme
+           l'atelier l'annonce, une image posée dans l'atelier S'AJOUTE à celles que le programme montre (le portrait de l'écrivain) ;
+           elle ne les remplace plus. Les images du programme viennent d'abord, puis celles de l'atelier. */
+        ajouteImagesVues(zone, q.enonce || q.q || '', q.bonne ?? q.rep);
+        if (x && manque.length) { const reste = manque.filter((d) => !dejaLa(d)); if (reste.length) { zone.insertAdjacentHTML('beforeend', figuresDocs(reste)); zone.lastElementChild.classList.add('mnemo-img-correction'); montreCredits(); } }
       } catch (e) {}
       try { rangeImages(document.getElementById('nat-sentence')); } catch (e) {}
       enleveImages().catch(() => {});
@@ -428,7 +431,14 @@
     /* 30 déc. 2026 (Stéphane, T1505) : la bonne réponse a pu être réécrite en phrase dans l'atelier (« Il a vécu et écrit à
        Croisset… » au lieu de « à Croisset… ») : la réponse de la liste peut être contenue dans la nouvelle, ou l'inverse */
     const memeRep = (x) => !x.r || x.r === r || (x.r.length >= 3 && ` ${r} `.includes(` ${x.r} `)) || (r.length >= 3 && ` ${x.r} `.includes(` ${r} `));
-    return IMAGES_VUES.find((x) => memeRep(x) && ((x.q && x.q.length >= 10 && t.includes(` ${x.q} `)) || (x.qi && t.includes(` ${x.qi} `)))) || null;
+    /* 31 déc. 2026 (T1503) : la liste a été notée quand la question disait « Pourquoi est-ce que Flaubert a été… » ; l'appli
+       écrit maintenant « Pourquoi Flaubert a-t-il été… ». Les deux formes se reconnaissent : mêmes mots, à « est-ce que »
+       et « -t-il » près. */
+    const mots = (u) => u.split(/\s+/).filter(Boolean);
+    const LIENS = new Set(['est', 'ce', 'que', 'qu', 't', 'il', 'elle', 'on', 'ils', 'elles']);
+    const tm = mots(t).filter((m) => !LIENS.has(m)).join(' ');
+    const memeQ = (x) => { if (!x.q || x.q.length < 10) return false; if (t.includes(` ${x.q} `)) return true; const xm = mots(x.q).filter((m) => !LIENS.has(m)).join(' '); return xm.length >= 12 && ` ${tm} `.includes(` ${xm} `); };
+    return IMAGES_VUES.find((x) => memeRep(x) && (memeQ(x) || (x.qi && t.includes(` ${x.qi} `)))) || null;
   }
   function figureVue([f, leg]) {
     if (!/^https?:/.test(f)) return figureDoc([f, leg]);
