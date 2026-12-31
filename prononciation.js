@@ -105,7 +105,7 @@ function fix(text, voice) {
   /* v206 : les écritures choisies dans la page « Test phonétique », par famille de voix. Celles gardées sur cet appareil
      (localStorage) s'appliquent tout de suite ; celles que Stéphane m'envoie sont recopiées ici. */
   const INV_PERSO = {
-    tile: { 'étaient-ils': 'étaient ils' },   /* Hortense (test du 31 déc. 2026) */
+    tile: {},
     /* Test phonétique du 31 déc. 2026, Charline (PC) : les versions de Stéphane, puis (*) mes propositions sur son modèle
        « verbe + espace + til », pour celles qu'il a marquées sans version. */
     colle: {
@@ -133,11 +133,9 @@ function fix(text, voice) {
     /* 31 déc. 2026 (Stéphane, après le Test phonétique avec Hortense, puis Charline et le smartphone) : UNE SEULE RÈGLE pour
        toutes les voix. On garde le verbe tel qu'il est écrit, on enlève le trait d'union, et on ajoute « til », « telle » ou
        « ton » : « écrit til », « comprend til », « aime telle », « mesure ton », « viennent til », « A til ».
-       Sans trait d'union, la voix ne peut plus y voir le mot anglais « tile ». Pour Hortense, Julie et Paul, l'accent
-       circonflexe tombe (« nait til », « reconnait ton »). Les exceptions sont dans INV_PERSO. */
-    const PRON = F === 'tile' ? { il: 'til', elle: 'telle', on: 'ton', ils: 'til', elles: 'telles' } : { il: 'til', elle: 'telle', on: 'ton', ils: 'til', elles: 'telle' };
-    const verbe = F === 'tile' ? v.replace(/î/g, 'i').replace(/Î/g, 'I') : v;
-    return `${verbe} ${PRON[p]}`;
+       Sans trait d'union, la voix ne peut plus y voir le mot anglais « tile ». Les exceptions sont dans INV_PERSO. */
+    /* (2e test Hortense, même jour : exactement la même règle qu'avec les autres voix, circonflexe et « telle » compris) */
+    return `${v} ${({ il: 'til', elle: 'telle', on: 'ton', ils: 'til', elles: 'telle' })[p]}`;
   });
   out = majAccents(inversionsDites(out, voice));
   out = String(out).replace(/(?<![\p{L}])(deux|trois|certains|certaines|plusieurs|quelques)\s+(?=[aeiouyàâéèêîïôûœ])/giu, (m, d) => `${({ deux: 'deu', trois: 'troi', certains: 'certain', certaines: 'certaine', plusieurs: 'plusieur', quelques: 'quelque' })[d.toLowerCase()] || d} z`);
