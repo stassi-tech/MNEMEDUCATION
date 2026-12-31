@@ -1483,19 +1483,23 @@ function sansInversion(texte) {
       'fait-il': 'faitil',   /* validé par Stéphane sur smartphone */
       'vient-il': 'vient til', 'devient-il': 'devient til', 'prend-il': 'prent til', 'comprend-il': 'comprend til',
       'tient-il': 'tient til', 'connaît-il': 'connaît til', 'choisit-il': 'choisit til',
-      'avait-il': 'avait til', 'eut-il': 'eut til', 'apprend-on': 'apprent ton', 'écrit-elle': 'écrit telle', 'utilise-t-on': 'utilise ton', /* (*) */
+      'avait-il': 'avait til', 'eut-il': 'eut til', 'apprend-on': 'apprand ton', 'apprend-il': 'apprand til', 'prend-on': 'prent ton', 'prend-elle': 'prent telle', 'écrit-elle': 'écrit telle', 'utilise-t-on': 'utilise ton', /* (*) */
     },
   };
   /* ce que la voix canadienne du smartphone veut autrement que Charline (test du 31 déc. 2026) */
   const INV_MOBILE = { 'eut-il': 'ut il', 'faisait-elle': 'faisaitel' };
-  const persoInv = (f) => { let l = {}; try { l = JSON.parse(localStorage.getItem(`mnemo-phonetique-inv-${f}`) || '{}') || {}; } catch (e) {} return Object.assign({}, INV_PERSO[f], f === 'colle' && SUR_MOBILE ? INV_MOBILE : {}, l); };
+  /* et ce que Charline (ordinateur) veut autrement (test du 31 déc. 2026, 2e passage) */
+  const INV_PC_COLLE = { 'fait-il': 'fait til', 'est-il': 'est til' };
+  const persoInv = (f) => { let l = {}; try { l = JSON.parse(localStorage.getItem(`mnemo-phonetique-inv-${f}`) || '{}') || {}; } catch (e) {} return Object.assign({}, INV_PERSO[f], f === 'colle' ? (SUR_MOBILE ? INV_MOBILE : INV_PC_COLLE) : {}, l); };
   window.MNEMO_SUR_MOBILE = SUR_MOBILE; window.MNEMO_FAMILLE_VOIX = familleVoix;
   /* 31 déc. 2026 (Stéphane) : Charline lit « Qu'avait-il » comme « Que avait-il » : pour elle (et les autres voix de
      l'ordinateur, hors Hortense, Julie et Paul), on écrit le son « k » collé au mot suivant : « Kavait til », « Kécrit telle », « Kut til » (qu'eut-il). */
   const quColle = (t, F) => (F === 'colle' && !SUR_MOBILE
     ? String(t).replace(/\b([Qq])u['’]eu(?=t)/g, (m, q) => (q === 'Q' ? 'Ku' : 'ku')).replace(/\b([Qq])u['’](?=[aeiouyàâäéèêëîïôöûüœh])/g, (m, q) => (q === 'Q' ? 'K' : 'k'))
     : String(t));
-  const inversionsDites = (t, voix) => { const F = familleVoix(voix), P = persoInv(F); return quColle(t, F).replace(/([\p{L}]+)-(?:t-)?(il|elle|on|ils|elles)(?![\p{L}'’-])/gu, (m, v, p) => {
+  const inversionsDites = (t, voix) => { const F = familleVoix(voix), P = persoInv(F); return quColle(inversionsSeules(t, F, P), F); };
+  window.MNEMO_QU_COLLE = (t, v) => quColle(t, familleVoix(v));
+  const inversionsSeules = (t, F, P) => String(t).replace(/([\p{L}]+)-(?:t-)?(il|elle|on|ils|elles)(?![\p{L}'’-])/gu, (m, v, p) => {
     const perso = P[m.toLowerCase()];
     if (perso) return /^\p{Lu}/u.test(m) ? perso.charAt(0).toUpperCase() + perso.slice(1) : perso;
     let b = v;
@@ -1508,12 +1512,12 @@ function sansInversion(texte) {
        Même chose pour les autres : « ditil », « atil », « prentil », « viennetil », « résumeton », « faitelle ». */
     /* 31 déc. 2026 : les tests de Stéphane (Charline sur PC, voix canadienne sur smartphone) montrent que ces voix veulent
        presque toujours « le verbe entier + espace + til » : « vient til », « aime telle », « mesure ton », « disent til ».
-       (Un « d » final s'entend « t » : « prent til ».) Les exceptions sont dans INV_PERSO. */
-    if (F === 'colle') return `${v.replace(/d$/, 't')} t${({ ils: 'il', elles: 'elle' })[p] || p}`;
+       Le verbe garde sa forme écrite, « d » compris (« comprend til »). Les exceptions sont dans INV_PERSO. */
+    if (F === 'colle') return `${v} t${({ ils: 'il', elles: 'elle' })[p] || p}`;   /* 31 déc. : la forme du verbe telle quelle (« comprend til ») ; prend et apprend sont dans INV_PERSO */
     /* v202 : « reconnaî-ton » était lu « reconna-ton » : un « aî » ou « ai » en fin de verbe se dit « è » (reconnè-ton, plè-tile) */
     b = b.replace(/[aA][iî]$/, (x) => (x[0] === 'A' ? 'È' : 'è'));
     return `${b}-${INV_DIT[p]}`;
-  }); };
+  });
   const branche = () => {
     if (typeof window.speak !== 'function' || window.speak.__sansEtiquette) return;
     const s0 = window.speak;
