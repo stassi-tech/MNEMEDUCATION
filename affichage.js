@@ -1627,14 +1627,36 @@ function sansInversion(texte) {
       }
     } catch (e) { /* au moindre doute, on laisse */ }
   }
-  window.MNEMO_TAILLE_CORR = (span) => { try { const en = document.querySelector('#nat-sentence .mm-enonce'); const fe = en ? parseFloat(getComputedStyle(en).fontSize) : 0, fx = parseFloat(getComputedStyle(span).fontSize); if (fe && fx > fe * 0.9) span.style.fontSize = `${Math.max(15, Math.round(fe * 0.9))}px`; } catch (e) {} };
+  /* 31 déc. 2026 (Stéphane : « le texte de la réponse est plus petit que le titre : c'est trop petit, on a du mal à lire ;
+     adapter la taille des caractères de façon à ne pas laisser de vide ») : la correction s'écrit au moins aussi grand que
+     la question ; s'il reste de la place au tableau (pas d'image dans la correction), elle grandit, jusqu'à 1,3 fois
+     la question, sans jamais passer sous le bouton « Réécouter ». */
+  window.MNEMO_TAILLE_CORR = (span) => {
+    try {
+      if (!span) return;
+      const en = document.querySelector('#nat-sentence .mm-enonce');
+      const fe = en ? parseFloat(getComputedStyle(en).fontSize) : 0; if (!fe) return;
+      const base = Math.max(17, Math.round(fe));
+      span.style.fontSize = `${base}px`;
+      const card = span.closest('.sentence-card, .nat-sentence-card') || span.parentElement;
+      if (!card || span.querySelector('img, svg, .mj-bloc, .hg-carte, figure') || card.querySelector('.mm-jaq-question')) return;
+      setTimeout(() => {
+        try {
+          const bas = () => { const btn = card.querySelector('[id$="listen-button"], .ecouter'); const cb = card.getBoundingClientRect().bottom - 64; return Math.min(cb, btn ? btn.getBoundingClientRect().top - 8 : cb); };
+          let f = base; const max = Math.round(fe * 1.3);
+          while (f < max && span.getBoundingClientRect().bottom < bas() - 4 && card.scrollHeight <= card.clientHeight) { f += 1; span.style.fontSize = `${f}px`; }
+          while (f > base && (span.getBoundingClientRect().bottom > bas() || card.scrollHeight > card.clientHeight)) { f -= 1; span.style.fontSize = `${f}px`; }
+        } catch (e) {}
+      }, 120);
+    } catch (e) {}
+  };
   window.deplieTableau = function (span, q, suite) {
     try {
       if (q) delete q.__dit;
       if (!span || !q || span.classList.contains('mc-dep') || span.classList.contains('hg-dep')) return false;
       jaunit(span, q);
       /* 30 déc. 2026 (Stéphane) : la correction s'écrit à la même taille que la question, pas plus grand */
-      try { const en = document.querySelector('#nat-sentence .mm-enonce'); const fe = en ? parseFloat(getComputedStyle(en).fontSize) : 0, fx = parseFloat(getComputedStyle(span).fontSize); if (fe && fx > fe * 0.9) span.style.fontSize = `${Math.max(15, Math.round(fe * 0.9))}px`; } catch (e) {}   /* un peu plus petit que la question */
+      try { window.MNEMO_TAILLE_CORR(span); } catch (e) {}   /* 31 déc. 2026 : la taille de la correction (au moins celle de la question, plus grande s'il y a de la place) */
       const mp = span.querySelector('.mnemo-phrase');
       const r = document.createRange();
       if (mp) r.setStartAfter(mp);

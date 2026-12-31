@@ -174,4 +174,116 @@
   }
   const bf = $id('global-fiche-button');
   if (bf && NIVS.length) { const n = bf.cloneNode(true); n.title = 'Les fiches : bilans et aide-mémoire'; n.setAttribute('aria-label', 'Les fiches'); bf.replaceWith(n); n.addEventListener('click', ouvreFiches); }
+
+  /* ---------- 🎬 le renvoi au diaporama, sous la correction (31 déc. 2026, demande de Stéphane : « dès que tu vois que
+     sur une question, il y a une possibilité de renvoi à un diaporama qu'on a fait, mets le lien ») ----------
+     On cherche dans la question et dans la phrase-réponse le nom d'un personnage, le titre d'une œuvre, un métier ou
+     un loisir qui a son diaporama (dans n'importe quelle appli) ; dans le reste de l'explication, seulement les
+     personnages et les œuvres. Deux renvois au plus. Le diaporama s'ouvre par-dessus la page, comme depuis 🎬. */
+  const sansAcc = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’]/g, "'");
+  const MOTS_VIDES = new Set(['louis', 'jean', 'marie', 'charles', 'henri', 'grand', 'saint', 'le', 'la', 'les', 'de', 'ier', 'pierre', 'paul', 'victor', 'claude', 'joseph', 'gustave', 'emile', 'rene', 'leonard', 'nicolas', 'antoine', 'jules', 'robert', 'raymond', 'bernard', 'james', 'albert', 'isaac', 'michael', 'william', 'gregor', 'alfred', 'edward', 'sophie', 'ada', 'florence', 'simon', 'gaspard', 'john', 'christiaan', 'albrecht', 'blaise', 'pierre', 'leonhard', 'evariste', 'anders', 'carl', 'benjamin', 'alessandro', 'dmitri', 'charles', 'hans', 'christian', 'arthur', 'guy', 'alphonse', 'nina', 'prosper', 'geoffroy', 'clement', 'francois', 'lisle', 'rouget', 'aliénor', 'alienor', 'madame', 'aquitaine', 'pise', 'vinci', 'gaulle', 'van', 'von', 'des', 'du', 'd', 'et']);
+  const METIER_AMBIGU = /^(facteur|correcteur|serveur|militaire|commercant|vendeur|secretaire|enseignant|ingenieur|cuisinier|infirmier|medecin|pharmacien|dentiste|plombier|electricien|boucher|boulanger|coiffeur|pompier|journaliste|avocat|policier|gendarme|pecheur|agriculteur|eleveur|jardinier-paysagiste|macon|menuisier|livreur|caissier|magasinier|couturier|comptable|chocolatier|meteorologue|volcanologue|archeologue|calligraphe|orthophoniste|sous-titreur|ecrivain public|soudeur|cariste|facteur)$/;
+  const TOPIQUES_TROP_LARGES = /^(la musique|les vacances|les echecs|la danse|le theatre|le cinema|la photographie|les sms)$/;
+  let CIBLES = null;
+  const cibles = () => {
+    if (CIBLES) return CIBLES;
+    CIBLES = [];
+    Object.keys(TOUS).forEach((app) => (TOUS[app] || []).forEach((s) => {
+      if (!s || !s.texte || !s.nom) return;
+      const nom = String(s.nom).replace(/\.$/, ''), n = sansAcc(nom);
+      if (/[?:]/.test(nom) || / et (l|la|le|les)\b/i.test(nom) && !/Justinien|Arnauld/.test(nom)) return;   /* les grandes questions et les titres doubles : pas de renvoi automatique */
+      const metier = /M[ée]tier/i.test(s.domaine || '') || (METIER_AMBIGU.test(n.toLowerCase()) && !/ /.test(nom));
+      const motif = [];
+      if (metier) {
+        n.split(/\s*,\s*/).forEach((m) => { const b = m.toLowerCase(); motif.push({ re: new RegExp(`\\b(le|la|l'|un|une|les|des|du|au|aux|ce|cette)\\s*${b.replace(/[-]/g, '\\-')}s?\\b`, 'i'), fort: true, type: 'metier' }); });
+      } else if (/^(Le|La|Les|L'|Un|Une|Mémorial|Autoportrait|Composition|Femme|Quelques|Carré|Impression|Pluie|Fontaine|Rhinocéros|Ulysse|Thésée|Apollon|Ophélie)\b/.test(nom)) {
+        /* une œuvre, un thème : seulement le titre entier */
+        const t = n.toLowerCase();
+        if (!TOPIQUES_TROP_LARGES.test(t)) motif.push({ re: new RegExp(`(^|[^A-Za-z-])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![A-Za-z-])`, /^(le|la|les|l')\s?[a-z]/.test(n) && !/[A-Z]/.test(n.slice(1)) ? 'i' : ''), fort: true, type: /[A-Z]/.test(n.slice(1)) ? 'nom' : 'theme' });
+      } else if (false) {
+        if (!TOPIQUES_TROP_LARGES.test(n.toLowerCase())) motif.push({ re: new RegExp(`\\b${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i'), fort: true, type: 'theme' });
+      } else {
+        motif.push({ re: new RegExp(`(^|[^A-Za-z-])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![A-Za-z-])`), fort: false, type: 'nom' });
+        const mots = n.replace(/[()]/g, ' ').split(/[\s'-]+/).filter((w) => /^[A-Z][A-Za-z]+$/.test(w) && w.length >= 4 && !MOTS_VIDES.has(w.toLowerCase()) && !/^[IVXL]+$/.test(w));
+        const dernier = mots[mots.length - 1];
+        if (dernier && mots.length >= 1 && n.split(/\s+/).length > 1) motif.push({ re: new RegExp(`(^|[^A-Za-z-])${dernier}(?![A-Za-z-])(?! [A-Z])`), fort: false, type: 'nom' });
+      }
+      CIBLES.push({ app, id: s.id, nom, motif });
+    }));
+    return CIBLES;
+  };
+  const renvoisPour = (texteQ, texteR, texteE) => {
+    const q = sansAcc(`${texteQ} ${texteR}`), e = sansAcc(texteE), vus = new Set(), out = [];
+    cibles().forEach((c) => {
+      if (vus.has(c.nom)) return;
+      const dansQ = c.motif.some((m) => m.re.test(q));
+      const dansE = !dansQ && c.motif.some((m) => m.type === 'nom' && m.re.test(e));
+      if (dansQ || dansE) { vus.add(c.nom); out.push({ ...c, poids: (dansQ ? 2 : 1) + (c.motif[0].type === 'nom' ? 0.5 : 0) }); }
+    });
+    return out.sort((a, b) => b.poids - a.poids).slice(0, 2);
+  };
+  const stR = document.createElement('style');
+  stR.textContent = '.mm-renvoi-diapo{margin:12px 0 0;font:600 .9rem system-ui,sans-serif;color:#f1e6c8;display:flex;flex-wrap:wrap;gap:6px;align-items:center}'
+    + '.mm-renvoi-diapo button{font:600 .88rem system-ui,sans-serif;color:#2b2016;background:#f3e3b5;border:0;border-radius:14px;padding:4px 12px;cursor:pointer}'
+    + '.mm-renvoi-diapo button:hover{background:#ffe066}';
+  document.head.appendChild(stR);
+  const poseRenvoi = () => {
+    document.querySelectorAll('.mm-explic-tableau').forEach((ex) => {
+      if (ex.__renvoi || !ex.offsetParent) return;
+      ex.__renvoi = true;
+      if (typeof window.MNEMO_TAILLE_CORR === 'function') window.MNEMO_TAILLE_CORR(ex);
+      const zone = ex.closest('#nat-sentence') || ex.parentElement || document;
+      const en = zone.querySelector('.mm-enonce'), ph = ex.querySelector('.mnemo-phrase');
+      const tQ = en ? en.textContent : '', tR = ph ? ph.textContent : '', tE = (ex.textContent || '').replace(tR, '');
+      const R = renvoisPour(tQ, tR, tE);
+      if (!R.length) return;
+      const d = document.createElement('div'); d.className = 'mm-renvoi-diapo';
+      d.innerHTML = `🎬 Pour aller plus loin : ${R.map((r, i) => `<button type="button" data-i="${i}">Le diaporama « ${ech(r.nom)} »</button>`).join('')}`;
+      d.querySelectorAll('button').forEach((b) => b.addEventListener('click', (ev) => {
+        ev.stopPropagation(); const r = R[+b.dataset.i];
+        if (r.app === APP && typeof diapoLance === 'function' && typeof SAVANTS !== 'undefined') { const s = SAVANTS.find((x) => x.id === r.id); if (s) { if ('speechSynthesis' in window) speechSynthesis.cancel(); diapoLance(s, { depuis: 'liste' }); return; } }
+        ouvreAilleurs(r.app, r.id, null);
+      }));
+      ex.appendChild(d);
+    });
+  };
+  window.MNEMO_RENVOIS = renvoisPour;
+  new MutationObserver(() => { clearTimeout(poseRenvoi.t); poseRenvoi.t = setTimeout(poseRenvoi, 120); }).observe(document.body, { childList: true, subtree: true });
+
+  /* ---------- « Quelle œuvre raconte cette histoire ? » : la jaquette masquée (31 déc. 2026, demande de Stéphane) ----------
+     « Mettre la question en haut, reprendre l'idée de la jaquette : le résumé sur la quatrième de couverture, la première
+     de couverture vierge ; la correction, ce serait le titre, la couverture totale. Et si c'est un film, la pellicule. »
+     Au tableau, l'énoncé garde la seule question ; le résumé passe au dos de la jaquette (la voix lit toujours tout). */
+  const platJ = (t) => sansAcc(String(t || '').replace(/<[^>]+>/g, ' ')).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const REFS = () => {
+    const L = [];
+    try { (typeof SAVANTS !== 'undefined' ? SAVANTS : []).forEach((s) => ((s.fiche && s.fiche.refs) || []).forEach((r) => { if (r && r.titre && (r.resume || r.recit)) L.push(r); })); } catch (e) {}
+    return L;
+  };
+  const QJ = /^\s*Quelle (œuvre|oeuvre) raconte cette histoire\s*\?\s*/i;
+  const poseJaquette = () => {
+    if (typeof window.MNEMO_JAQUETTE !== 'function') return;
+    const zone = document.getElementById('nat-sentence'); if (!zone) return;
+    const en = zone.querySelector('.mm-enonce');
+    if (en && !en.__jaq && QJ.test(en.textContent)) {
+      en.__jaq = true;
+      const resume = en.textContent.replace(QJ, '').trim();
+      const r = REFS().find((x) => platJ(x.resume) === platJ(resume) || platJ(x.resume).startsWith(platJ(resume)));
+      if (r) {
+        const o = { type: r.type, titre: r.titre, auteur: r.auteur, annee: r.annee, img: r.img, leg: r.leg, resume: r.resume || resume };
+        en.innerHTML = en.innerHTML.replace(/(Quelle (?:œuvre|oeuvre) raconte cette histoire(?:\s|&nbsp;)*\?)[\s\S]*$/i, '$1');
+        const d = document.createElement('div'); d.className = 'mm-jaq-question'; d.__o = o;
+        d.innerHTML = window.MNEMO_JAQUETTE({ ...o, masque: true });
+        en.insertAdjacentElement('afterend', d);
+      }
+    }
+    const m = zone.querySelector('.mm-jaq-question');
+    if (m && !m.__ouverte && zone.querySelector('.mm-explic-tableau')) {
+      m.__ouverte = true;
+      if (zone.querySelector('.hg-jaquette')) m.remove();   /* histoire-géo pose déjà la jaquette entière dans la correction */
+      else m.innerHTML = window.MNEMO_JAQUETTE(m.__o);
+    }
+  };
+  { const st2 = document.createElement('style'); st2.textContent = '.mm-jaq-question .mj-livre{max-width:440px}.mm-jaq-question .mj-affiche{max-width:250px}.mm-jaq-question .mj-bloc p.mj-avis{font-size:.66rem!important;margin:0 auto 4px!important}'; document.head.appendChild(st2); }
+  new MutationObserver(() => { clearTimeout(poseJaquette.t); poseJaquette.t = setTimeout(poseJaquette, 60); }).observe(document.body, { childList: true, subtree: true });
 })();

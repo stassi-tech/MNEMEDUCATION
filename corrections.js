@@ -613,6 +613,12 @@
   function sansRedite(p, e) {
     const motsP = plat(p).split(' ').filter(Boolean), jP = plat((String(p).match(/<strong>[\s\S]*?<\/strong>/g) || []).join(' '));
     const phrases = String(e).split(/(?<=[.!?])\s+(?=[A-ZÀ-Ý«<])/);
+    /* 31 déc. 2026 (Stéphane, M131 : « C'est l'architecte. C'est l'architecte : il imagine… ») : une explication qui recommence
+       par la phrase-réponse suivie de deux-points ou d'une virgule ne garde que la suite (« Il imagine le bâtiment… ») */
+    if (phrases.length) {
+      const m = /^([^:;,]{3,120}?)\s*[:,]\s*([\s\S]+)$/.exec(phrases[0]);
+      if (m && plat(m[1]) && plat(m[1]) === plat(p)) { const suite = m[2].replace(/^(\s*(?:<[^>]+>)*\s*)(\p{Ll})/u, (x, a, l) => a + l.toUpperCase()); phrases[0] = suite; }
+    }
     while (phrases.length) {
       const s0 = phrases[0], ps = plat(s0); if (!ps) { phrases.shift(); continue; }
       const jS = plat((s0.match(/<strong>[\s\S]*?<\/strong>/g) || []).join(' '));
@@ -704,7 +710,11 @@
       html.mnemo-sq .mm-cours, html.mnemo-sq .dq-cult, html.mnemo-sq .mc-etiq-ex { display:none !important; }   /* 30 déc. 2026 (Stéphane) : pas d'étiquette rose dans le super quiz */
       html.mnemo-sq #natures-panel, html.mnemo-sq #nat-quiz-grid, html.mnemo-sq .quiz-grid { margin-top:0 !important; padding-top:0 !important; }
       html.mnemo-sq body { padding-top:0 !important; margin-top:0 !important; min-height:0 !important; }
-      html.mnemo-sq .main-content { padding-top:8px !important; margin-top:0 !important; min-height:0 !important; }`;
+      html.mnemo-sq .main-content { padding-top:4px !important; margin-top:0 !important; min-height:0 !important; max-width:none !important; }
+      html.mnemo-sq .app-shell { padding:0 6px 4px !important; max-width:none !important; }   /* 31 déc. 2026 (Stéphane : « remonter tout pour faire un tableau plus grand ») */
+      html.mnemo-sq #nat-quiz-grid, html.mnemo-sq #natures-panel { max-width:none !important; }
+      html.mnemo-sq .sentence-card { min-height:calc(100vh - 10px) !important; box-sizing:border-box; }
+      .nat-sentence-card { padding-bottom:58px !important; }   /* le texte ne passe plus sous « Réécouter la question-réponse » */`;
     (document.head || document.documentElement).appendChild(st);
     let pret = null;
     const prepare = () => pret || (pret = inventaire().then(() => true).catch(() => true));

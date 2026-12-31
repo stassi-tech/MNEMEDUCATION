@@ -44,7 +44,7 @@
    même étiquette, même voix, même correction. Le super quiz garde au-dessus son bandeau : la roue, la question n sur N,
    le score, la matière et le numéro. Les questions de grammaire (et une question que l'appli ne retrouve pas) restent
    montrées par le super quiz lui-même. */
-const APP_VERSION = 'v25';   /* v24 : le cadre a la hauteur de l'écran (plus de tremblement) ; les questions de culture des applis s'ouvrent aussi dans leur page */
+const APP_VERSION = 'v26';   /* v24 : le cadre a la hauteur de l'écran (plus de tremblement) ; les questions de culture des applis s'ouvrent aussi dans leur page */
 const $ = (id) => document.getElementById(id);
 const CATS = {
   fr: { nom: 'Français', court: 'Français', coul: '#9a5b2a' },
@@ -310,6 +310,11 @@ function dessineCulture() {
 }
 document.querySelectorAll('.jeu, .lien-bilan').forEach((b) => b.addEventListener('click', () => {
   if (b.dataset.mode === 'bilan') { montreBilan(); return; }
+  if (b.dataset.mode === 'envers') {
+    const L = (prog.derniere || []).slice().reverse();
+    if (!L.length) { alert('Il n\'y a pas encore de partie à refaire : joue d\'abord une partie.'); return; }
+    commence('envers', null, L); return;
+  }
   if (b.dataset.mode === 'rapide' && reglages.cats.length === 1) { commence('matiere', reglages.cats[0]); return; }
   commence(b.dataset.mode);
 }));
@@ -326,6 +331,7 @@ function commence(mode, cat, liste) {
     if (!pool.length && mode !== 'defi') { alert('Il n\'y a plus de questions de ce type pour ce choix. Change de niveau ou choisis « Au hasard ».'); return; }
     const total = mode === 'defi' ? 0 : (reglages.source === 'memes' && !liste ? pool.length : Math.min(liste ? pool.length : reglages.nombre, pool.length));
     P = { mode, cat, pool, vues: new Set(), n: 0, bonnes: 0, parts: {}, points: {}, parCat: {}, total, posees: [] };
+    if (mode === 'envers' && liste) P.ordre = liste.map((id) => pool.find((q) => q[0] === id)).filter(Boolean);
     if (reglages.source === 'memes' && !liste && mode !== 'defi') P.ordre = prog.derniere.map((id) => pool.find((q) => q[0] === id)).filter(Boolean);
     ORDRE_CATS.forEach((c) => { P.points[c] = 0; P.parCat[c] = [0, 0]; });
     if (mode === 'defi') { dessineRoue(); montre('roue-ecran'); majCamembert(); $('roue-msg').textContent = 'Fais tourner la roue pour connaître ta première matière.'; $('roue-msg').style.color = ''; $('tourner').classList.remove('hidden'); $('progression2').textContent = progression(); }
@@ -343,7 +349,7 @@ function tire(cat) {
 }
 function progression() {
   if (P.mode === 'defi') { const n = Object.keys(P.parts).length; return `Le grand défi · ${n} part${n > 1 ? 's' : ''} sur 6 · ${P.n} question${P.n > 1 ? 's' : ''}`; }
-  return `${P.mode === 'matiere' ? CATS[P.cat].nom : P.mode === 'revoir' ? 'À revoir' : 'Partie rapide'} · question ${Math.min(P.n + 1, P.total)} sur ${P.total}`;
+  return `${P.mode === 'matiere' ? CATS[P.cat].nom : P.mode === 'revoir' ? 'À revoir' : P.mode === 'envers' ? 'La dernière partie à l\'envers' : 'Partie rapide'} · question ${Math.min(P.n + 1, P.total)} sur ${P.total}`;
 }
 /* v6 (17 déc. 2026, demande de Stéphane) : plus d'inversion du sujet dans les questions, la voix la lit mal
    (« Pourquoi les villes attirent-elles … ? » devient « Pourquoi est-ce que les villes attirent … ? »).
@@ -588,6 +594,9 @@ function questionSuivante(cat) {
      dans l'application, elle n'apparaît qu'avec la correction. Ici aussi. */
   if (q && q[8] && /hg-frise/.test(q[8])) { q.figC = `${q.figC || ''}${q[8]}`; q[8] = ''; }
   P.q = q; P.posees.push(q[0]); P.qRepondue = false;
+  /* 31 déc. 2026 (Stéphane : « refaire les questions à l'envers ») : la partie en cours est mémorisée question par question,
+     même si on l'arrête avant la fin ; « À l'envers » la rejoue de la dernière question à la première. */
+  if (P.mode !== 'envers' && P.mode !== 'defi') { prog.derniere = P.posees.slice(0, 100); try { ecrit(cleLocale(), { ok: versTexte(prog.ok), ko: versTexte(prog.ko), derniere: prog.derniere, parties: prog.parties }); } catch (e) {} }
   montre('jeu');
   enteteQuestion(q); majEntete();
   dansLAppli(q).then((ok) => { if (!ok && P.q === q) afficheIci(q); });
@@ -718,7 +727,7 @@ $('tourner').addEventListener('click', () => {
 /* ---------- la fin ---------- */
 function finPartie() {
   montre('fin');
-  prog.derniere = P.posees.slice(0, 100);
+  if (P.mode !== 'envers') prog.derniere = P.posees.slice(0, 100);
   prog.parties = [{ d: new Date().toISOString(), m: P.mode, n: P.n, b: P.bonnes, niv: reglages.niveaux.join('+') }, ...(prog.parties || [])].slice(0, 30);
   enregistre();
   if (P.mode === 'defi') {

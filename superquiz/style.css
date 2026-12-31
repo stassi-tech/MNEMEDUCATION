@@ -180,3 +180,11 @@ main { padding:20px 14px 40px; }
 /* 30 déc. 2026 (Stéphane) : pendant le jeu, le super quiz occupe toute la page, comme une appli */
 #jeu.panneau { max-width:none !important; margin:0 !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; background:transparent !important; padding:6px 14px 10px !important; }
 #jeu .sq-cadre { border-radius:0; }
+
+/* 31 déc. 2026 (Stéphane : « le bandeau du haut peut être beaucoup plus fin ; la matière à côté du logo ; remonter tout pour
+   faire un tableau plus grand ») : une seule ligne fine — le camembert, la progression, la matière et le numéro, Arrêter */
+#jeu .haut-jeu { display:flex; align-items:center; gap:12px; margin:0 0 4px !important; padding:0 !important; min-height:0 !important; }
+#jeu .camembert { width:38px !important; height:38px !important; }
+#jeu .info-jeu { flex:0 0 auto; font-size:.82rem; line-height:1.15; }
+#jeu .cat-haut { flex:1; display:flex; align-items:center; gap:8px; margin:0 !important; padding:0 !important; }
+#jeu .cat-haut .sq-badge { font-size:.78rem; padding:3px 10px; }

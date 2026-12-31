@@ -61,7 +61,7 @@
    v42 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v43 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v99';
+const APP_VERSION = 'v100';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -2590,6 +2590,18 @@ const NOTION_QUIZ = { 'ce-matiere': 'Cours CE : matière, mouvement, énergie', 
 /* 30 déc. 2026 (Stéphane) : une petite animation de la tectonique des plaques dans la correction — la plaque océanique
    plonge sous la plaque continentale (subduction) : au contact, un séisme ; plus bas, la roche fond, le magma monte et
    le volcan entre en éruption. Dessin à la craie animé (SVG), en boucle. */
+/* 31 déc. 2026 (Stéphane, S1673) : le triangle du feu — une flamme au centre, les trois côtés nommés */
+function figTriangleFeu() {
+  const T = (x, y, t, c, a) => `<text x="${x}" y="${y}" text-anchor="${a || 'middle'}" font-family="Comic Sans MS, Chalkboard SE, cursive" font-size="19" font-weight="bold" fill="${c}">${t}</text>`;
+  return `<svg class="mm-svg" viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Le triangle du feu" style="max-width:420px">
+    <polygon points="210,30 60,250 360,250" fill="rgba(255,122,107,.12)" stroke="#ffe066" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M210 205 C180 185 185 160 200 140 C200 155 208 160 212 150 C215 135 205 120 214 100 C225 125 245 140 240 170 C238 190 228 202 210 205 Z" fill="#ff9a3c" stroke="#ffd166" stroke-width="2"></path>
+    <path d="M210 200 C198 190 200 175 207 165 C210 175 216 172 218 165 C224 178 222 194 210 200 Z" fill="#ffe066"/>
+    ${T(210, 282, 'Chaleur (allumette, étincelle)', '#ff9ec7')}
+    ${T(118, 135, 'Combustible', '#9be59b', 'end')}${T(112, 156, '(bois, gaz…)', '#9be59b', 'end')}
+    ${T(302, 135, 'Comburant', '#8fd3ff', 'start')}${T(306, 156, '(dioxygène)', '#8fd3ff', 'start')}
+  </svg>`;
+}
 function figTectonique() {
   const lieu = (x, y, t, o = {}) => txt(x, y, t, { taille: o.taille || 12, c: o.c || CRAIE, gras: o.gras });
   let s = '';
@@ -12986,7 +12998,7 @@ const BILANS = {
     ],
     questions: [
       { q: 'De quoi est faite la matière, à l\'échelle microscopique ?', r: 'd\'atomes, qui s\'assemblent en molécules', f: ['de cellules, comme les êtres vivants', 'de lumière, qui se transforme en solide'], e: 'Atomes et <strong>molécules</strong>.' },
-      { q: 'Qu\'est-ce qu\'il faut pour une combustion ?', r: 'un combustible, un comburant et une source de chaleur', f: ['seulement de l\'eau et du sable, mélangés', 'un aimant, une pile et un fil électrique'], e: 'Le <strong>triangle du feu</strong>.' },
+      { q: 'Qu\'est-ce qu\'il faut pour une combustion ?', r: 'un combustible, un comburant et une source de chaleur', f: ['seulement de l\'eau et du sable, mélangés', 'un aimant, une pile et un fil électrique'], e: 'Ces trois éléments forment ce qu\'on appelle le <strong>triangle du feu</strong>. Le combustible, c\'est ce qui brûle : le bois, le papier, le gaz ou l\'essence. Le comburant, c\'est le dioxygène de l\'air, qui entretient la flamme. La chaleur, une allumette ou une étincelle, déclenche la combustion. Si l\'un des trois côtés du triangle manque, le feu s\'éteint : c\'est ainsi que les pompiers le combattent.', figC: () => figTriangleFeu() },   /* 31 déc. 2026 (Stéphane, S1673 : « pas assez rédigé ; une petite visualisation, sous forme de triangle ») */
       { q: 'Que dit la loi d\'Ohm ?', r: 'que la tension est égale à la résistance multipliée par l\'intensité', f: ['que la masse est toujours égale au poids, partout', 'que la vitesse du son est égale à celle de la lumière'], e: 'La loi d\'Ohm s\'écrit U = R × I : la tension est égale à la résistance multipliée par l\'intensité.' },
       { q: 'Pourquoi est-ce qu\'on voit l\'éclair avant d\'entendre le tonnerre ?', r: 'parce que la lumière va beaucoup plus vite que le son', f: ['parce que le tonnerre se produit après l\'éclair, plusieurs minutes plus tard', 'parce que nos yeux sont plus près de l\'orage que nos oreilles'], e: 'Lumière et <strong>son</strong> n\'ont pas la même vitesse.' },
       { q: 'Qu\'est-ce qui change sur la Lune : la masse ou le poids ?', r: 'le poids, alors que la masse reste la même', f: ['la masse, alors que le poids reste le même', 'les deux restent exactement les mêmes'], e: 'Le poids est égal à la masse multipliée par g, et g n\'a pas la même valeur sur la <strong>Lune</strong> que sur Terre : le poids change, la masse non.' },

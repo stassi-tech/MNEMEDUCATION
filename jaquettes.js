@@ -52,6 +52,25 @@
     const st = document.createElement('style'); st.id = 'mnemo-jaquettes-style'; st.textContent = CSS; document.head.appendChild(st);
   }
   const src = (img) => String(img || '').replace(/\?width=\d+/, '?width=800');
+  /* v4 (31 déc. 2026, Stéphane) : pour la question « Quelle œuvre raconte cette histoire ? », la jaquette « masquée » :
+     le résumé sur la quatrième de couverture, la première de couverture vierge (un point d'interrogation) ; pour un film,
+     l'affiche sans titre. La correction montre ensuite la jaquette entière. */
+  function livreMasque(o) {
+    const [c, p] = teinte(o.titre);
+    return `<div class="mj-livre mj-masque" style="--c:${c};--p:${p}" role="img" aria-label="Une jaquette sans titre">
+  <div class="mj-dos"><div class="mj-trait"></div><p class="mj-resume">${ital(o.resume)}</p>
+    <div class="mj-pied"><span>Lire et voir</span><span class="mj-logo">Mé</span></div></div>
+  <div class="mj-tranche"><span></span><span>?</span><span class="mj-logo" style="transform:rotate(90deg)">Mé</span></div>
+  <div class="mj-face" style="display:flex;align-items:center;justify-content:center;background:var(--c)"><span style="font:bold clamp(40px,14cqw,110px) Georgia,serif;color:var(--p);opacity:.9">?</span></div>
+</div>`;
+  }
+  function filmMasque(o) {
+    return `<div class="mj-affiche mj-masque" role="img" aria-label="Une affiche sans titre"><span class="mj-perfo g"></span><span class="mj-perfo d"></span>
+  <div class="mj-cadre"><div class="mj-image" style="background:#0d0d0d;display:flex;align-items:center;justify-content:center"><div class="mj-haut">Mneméducation présente</div><span style="font:bold 5rem Georgia,serif;color:#e2c97f;z-index:1">?</span></div>
+    <p class="mj-syno" style="margin-top:10px">${ital(o.resume)}</p>
+    <div class="mj-bas"><span class="mj-credit"></span><span class="mj-logo">Mé</span></div></div>
+</div>`;
+  }
   function livre(o) {
     const [c, p] = teinte(o.titre);
     return `<div class="mj-livre" style="--c:${c};--p:${p}" role="img" aria-label="${esc(`${o.titre}, ${o.auteur}`)}">
@@ -82,6 +101,7 @@
   window.MNEMO_JAQUETTE = function (o) {
     style(); o = o || {};
     const film_ = o.type === 'Film';
+    if (o.masque) return `<div class="mj-bloc">${film_ ? filmMasque(o) : livreMasque(o)}</div>`;
     return `<div class="mj-bloc">${film_ ? film(o) : livre(o)}<p class="mj-avis">${film_ ? AVIS.film : AVIS.livre}</p></div>`;
   };
 }());

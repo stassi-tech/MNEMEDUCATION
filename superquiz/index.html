@@ -10,7 +10,7 @@
   <meta name="description" content="Le super quiz de Mneméducation : français, mathématiques, sciences, histoire, géographie, culture et arts, du CE1 à la 3e." />
   <link rel="icon" href="icone.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#22352b" />
-  <link rel="stylesheet" href="style.css?v=14" />
+  <link rel="stylesheet" href="style.css?v=15" />
   <!-- le compte : le même service que les applications Mneméducation (connexion par e-mail) -->
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -62,6 +62,7 @@
           <span class="jeu-txt">La roue choisit la matière parmi les six. Deux bonnes réponses dans une matière : tu gagnes sa part. Gagne les six parts !</span>
         </button>
       </div>
+      <button type="button" class="lien-bilan" data-mode="envers">↩ Refaire la dernière partie à l'envers, de la dernière question à la première</button>
       <button type="button" class="lien-bilan" data-mode="bilan">📊 Mon bilan : les questions que tu as réussies, et celles qu'il te reste à revoir</button>
       <p class="compte" id="compte"></p>
       <p class="records" id="records"></p>
@@ -73,10 +74,10 @@
       <div class="haut-jeu">
         <div class="camembert" id="camembert" aria-label="Les parts gagnées"></div>
         <div class="info-jeu"><div id="progression"></div><div id="score"></div></div>
+        <div class="cat-haut" id="cat-haut"></div>
         <button type="button" class="quitter" id="voix-btn" title="La voix lit les questions et les corrections">🔊 Voix</button>
         <button type="button" class="quitter" id="quitter">✕ Arrêter</button>
       </div>
-      <div class="cat-haut" id="cat-haut"></div>
       <div class="sq-attente hidden" id="sq-attente">Un instant : la question s'ouvre dans son application…</div>
       <div class="sq-msg hidden" id="sq-msg"></div>
       <div class="sq-cadres" id="sq-cadres"></div>
@@ -125,11 +126,11 @@
     </section>
   </main>
 
-  <script src="../version.js?v=220"></script>
+  <script src="../version.js?v=221"></script>
 
   <script defer src="../prononciation.js?v=25"></script>
   <script defer src="../titres.js?v=2"></script>
-  <script defer src="app.js?v=26"></script>
+  <script defer src="app.js?v=27"></script>
   <script defer src="../loupe.js?v=1"></script>
 </body>
 </html>

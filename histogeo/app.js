@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v148';
+const APP_VERSION = 'v149';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -3337,9 +3337,28 @@ function imageEvenement(q) {
     return window.MNEMO_CORRECTIONS.figureDoc(ev.doc);
   } catch (e) { return ''; }
 }
+/* 31 déc. 2026 (Stéphane, H322 : « deux cartes côte à côte, l'Europe et l'Union européenne ; pas la peine de mettre le
+   reste du monde ») : à gauche, le continent européen en jaune ; à droite, les 27 pays de l'Union en bleu, les autres pays
+   d'Europe restant pâles, avec le nom de quelques-uns (Royaume-Uni, Suisse, Norvège, Ukraine…). */
+function figEuropeUE() {
+  try {
+    const C = CARTES.europe; if (!C) return '';
+    const HORS = ["europe|pays:le Royaume-Uni", 'europe|pays:la Suisse', 'europe|pays:la Norvège', "europe|pays:l'Ukraine", 'europe|pays:la Turquie', "europe|pays:l'Islande", 'europe|pays:la Serbie'];
+    const UE = Object.keys(ELEMENTS).filter((k) => k.startsWith('europe|pays:') && !HORS.includes(k));
+    const txt = (x, y, t, coul, taille) => `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-family="Comic Sans MS, Chalkboard SE, cursive" font-size="${taille}" font-weight="bold" fill="${coul}" stroke="#1d2b22" stroke-width="5" paint-order="stroke">${t}</text>`;
+    const fond = (remplissage, op) => `<path d="${C.fond}" fill="${remplissage}" fill-opacity="${op}" stroke="${CRAIE}" stroke-width=".8" stroke-opacity=".6" stroke-linejoin="round"/>`;
+    const gauche = svgArdoise(C.w, C.h, fond(JAUNE, 0.45) + txt(C.w * 0.5, C.h * 0.06, "L'Europe : un continent", JAUNE, 34), "Le continent européen");
+    let d = fond(CRAIE, 0.10);
+    UE.forEach((k) => { const e = ELEMENTS[k]; if (e && e.d) d += `<path d="${e.d}" fill="${BLEU}" fill-opacity=".6" stroke="${BLEU}" stroke-width="1.2" stroke-linejoin="round"/>`; });
+    HORS.slice(0, 5).forEach((k) => { const e = ELEMENTS[k]; if (!e) return; const [x, y] = e.lab || centreElement({ id: k, ...e }); d += txt(x, y, majuscule(nomDe(k)), JAUNE, 19); });
+    const droite = svgArdoise(C.w, C.h, d + txt(C.w * 0.5, C.h * 0.06, "L'Union européenne : 27 pays", BLEU, 34), "Les 27 pays de l'Union européenne");
+    return `<span class="hg-deux-cartes" style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;width:100%"><span class="hg-carte hg-carte-lieu" style="flex:1 1 300px;max-width:48%">${gauche}</span><span class="hg-carte hg-carte-lieu" style="flex:1 1 300px;max-width:48%">${droite}</span></span>`;
+  } catch (e) { return ''; }
+}
 /* 23 déc. 2026 (Stéphane, Les Époux Arnolfini) : des cartes choisies à la main pour certaines questions,
    quand les lieux cités au hasard du texte (« l'Italie ») ne montrent pas l'essentiel (la circulation des marchands) */
 const CARTES_FORCEES = [
+  [/Europe\s+et l'\s*Union européenne\s*, est-ce la même chose/, { html: figEuropeUE }],   /* H322 (31 déc. 2026) */
   /* 30 déc. 2026 (Stéphane, H519 : « ce qu'il faut, c'est la carte des treize États américains qui demandent leur indépendance ») :
      pour l'indépendance des États-Unis, la carte des treize colonies en 1775, à la place de la carte du monde */
   [/treize colonies|indépendance des États-Unis|déclaration d'indépendance des États|Déclaration d'indépendance/i, { img: ['Thirteen Colonies 1775 map-fr.svg', 'Les treize colonies anglaises d\'Amérique du Nord, qui proclament leur indépendance en 1776'] }],
@@ -3364,7 +3383,7 @@ function carteAuto(q) {
     if (q.sansCarte) return '';                                          /* 23 déc. 2026 : « pas de carte », choisi dans l'atelier */
     if (q.carteLieu && /hg-carte/.test(q.carteLieu)) return '';          /* une carte posée à la main (ou choisie dans l'atelier) */
     { const t = `${q.enonce || ''} ${q.rep || q.bonne || ''} ${q.explication || ''}`.replace(/<[^>]+>/g, ' ');
-      const f = CARTES_FORCEES.find(([re]) => re.test(t)); if (f) { if (f[1] && f[1].img) return window.MNEMO_CORRECTIONS && window.MNEMO_CORRECTIONS.figureDoc ? window.MNEMO_CORRECTIONS.figureDoc(f[1].img) : ''; return f[1].length ? figLieux(f[1]) : ''; } }
+      const f = CARTES_FORCEES.find(([re]) => re.test(t)); if (f) { if (f[1] && f[1].html) return f[1].html(); if (f[1] && f[1].img) return window.MNEMO_CORRECTIONS && window.MNEMO_CORRECTIONS.figureDoc ? window.MNEMO_CORRECTIONS.figureDoc(f[1].img) : ''; return f[1].length ? figLieux(f[1]) : ''; } }
     if (q.figure && /hg-carte(?!-lieu)/.test(q.figure)) return '';      /* la question est déjà une carte */
     const rep = q.rep || q.bonne || '';
     const ev = evenementQ(q);
