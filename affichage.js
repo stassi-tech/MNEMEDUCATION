@@ -1499,13 +1499,13 @@ function sansInversion(texte) {
   /* 31 déc. 2026 (Stéphane : « Comment mesure-t-on un angle ? » : la voix dit « u-nangle », comme « une angle »).
      La liaison après « un » devant une voyelle s'écrit pour la voix selon la variante choisie dans la page Test phonétique :
      'n' → « un nangle », 'trait' → « un-nangle », 'pause' → « un, angle ». Sans choix, rien ne change. */
-  const UN_CHOIX = { tile: '', colle: '' };
+  const UN_CHOIX = { tile: 'n', colle: '', collePC: 'n' };   /* Charline sur ordinateur aussi : « un nangle » */   /* Hortense : « un nangle » (test du 31 déc. 2026) */
   const UN_MOTS_EXCLUS = /^(à|a|au|aux|et|ou|où|y|en|est|il|elle|on)$/i;
   const unVariante = (t, v) => (!v ? String(t) : String(t).replace(/\b([Uu]n) ([aeiouyàâäéèêëîïôöûüœ][\p{L}'’-]*)/gu, (m, un, w) => {
     if (UN_MOTS_EXCLUS.test(w) || w.length < 3) return m;
     return v === 'n' ? `${un} n${w}` : v === 'trait' ? `${un}-n${w}` : v === 'pause' ? `${un}, ${w}` : m;
   }));
-  const unChoix = (F) => { let c = UN_CHOIX[F] || ''; try { const l = localStorage.getItem(`mnemo-phonetique-un-${F}`); if (l !== null) c = l; } catch (e) {} return c; };
+  const unChoix = (F) => { let c = (F === 'colle' && !SUR_MOBILE ? UN_CHOIX.collePC : UN_CHOIX[F]) || ''; try { const l = localStorage.getItem(`mnemo-phonetique-un-${F}`); if (l !== null) c = l; } catch (e) {} return c; };
   window.MNEMO_UN_VARIANTE = unVariante;
   const inversionsDites = (t, voix) => { const F = familleVoix(voix), P = persoInv(F); return quColle(inversionsSeules(window.__MNEMO_UN_OFF ? t : unVariante(t, unChoix(F)), F, P), F); };
   window.MNEMO_QU_COLLE = (t, v) => quColle(t, familleVoix(v));
