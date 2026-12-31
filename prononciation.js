@@ -105,7 +105,7 @@ function fix(text, voice) {
   /* v206 : les écritures choisies dans la page « Test phonétique », par famille de voix. Celles gardées sur cet appareil
      (localStorage) s'appliquent tout de suite ; celles que Stéphane m'envoie sont recopiées ici. */
   const INV_PERSO = {
-    tile: {},
+    tile: { 'étaient-ils': 'étaient ils' },   /* Hortense (test du 31 déc. 2026) */
     /* Test phonétique du 31 déc. 2026, Charline (PC) : les versions de Stéphane, puis (*) mes propositions sur son modèle
        « verbe + espace + til », pour celles qu'il a marquées sans version. */
     colle: {
@@ -118,7 +118,7 @@ function fix(text, voice) {
   /* ce que la voix canadienne du smartphone veut autrement que Charline (test du 31 déc. 2026) */
   const INV_MOBILE = { 'eut-il': 'ut il', 'faisait-elle': 'faisaitel' };
   /* et ce que Charline (ordinateur) veut autrement (test du 31 déc. 2026, 2e passage) */
-  const INV_PC_COLLE = { 'fait-il': 'fait til', 'est-il': 'est til' };
+  const INV_PC_COLLE = { 'fait-il': 'fait til' };
   const persoInv = (f) => { let l = {}; try { l = JSON.parse(localStorage.getItem(`mnemo-phonetique-inv-${f}`) || '{}') || {}; } catch (e) {} return Object.assign({}, INV_PERSO[f], f === 'colle' ? (SUR_MOBILE ? INV_MOBILE : INV_PC_COLLE) : {}, l); };
   window.MNEMO_SUR_MOBILE = SUR_MOBILE; window.MNEMO_FAMILLE_VOIX = familleVoix;
   /* 31 déc. 2026 (Stéphane) : Charline lit « Qu'avait-il » comme « Que avait-il » : pour elle (et les autres voix de
@@ -131,18 +131,14 @@ function fix(text, voice) {
   const inversionsSeules = (t, F, P) => String(t).replace(/([\p{L}]+)-(?:t-)?(il|elle|on|ils|elles)(?![\p{L}'’-])/gu, (m, v, p) => {
     const perso = P[m.toLowerCase()];
     if (perso) return /^\p{Lu}/u.test(m) ? perso.charAt(0).toUpperCase() + perso.slice(1) : perso;
-    let b = v;
-    if (/^est$/i.test(v)) return m;   /* « est-il », « est-elle » : déjà bien lus */
-    if (/[aeéiouy]$/i.test(v)) b = v;
-    else if (/ent$/i.test(v) && /^(ils|elles)$/.test(p) && !/^(sont|ont|vont|font)$/i.test(v)) b = `${v.slice(0, -3)}e`;
-    else if (/[td]$/i.test(v)) { b = v.slice(0, -1); if (/^es$/i.test(b)) b = v[0] === 'E' ? 'È' : 'è'; else if (/[^é]e$/i.test(b) || /^e$/i.test(b)) b = `${b.slice(0, -1)}è`; }
-    else return m;
-    /* 31 déc. 2026 : les tests de Stéphane (Charline sur PC, voix canadienne sur smartphone) montrent que ces voix veulent
-       presque toujours « le verbe entier + espace + til » : « vient til », « aime telle », « mesure ton », « disent til ».
-       Le verbe garde sa forme écrite, « d » compris (« comprend til »). Les exceptions sont dans INV_PERSO. */
-    if (F === 'colle') return `${v} t${({ ils: 'il', elles: 'elle' })[p] || p}`;   /* 31 déc. : la forme du verbe telle quelle (« comprend til ») ; prend et apprend sont dans INV_PERSO */   /* smartphone : « faitil », tout collé */
-    b = b.replace(/[aA][iî]$/, (x) => (x[0] === 'A' ? 'È' : 'è'));   /* comme dans affichage.js : reconnè-ton, fè-tile */
-    return `${b}-${INV_DIT[p]}`;
+    /* 31 déc. 2026 (Stéphane, après le Test phonétique avec Hortense, puis Charline et le smartphone) : UNE SEULE RÈGLE pour
+       toutes les voix. On garde le verbe tel qu'il est écrit, on enlève le trait d'union, et on ajoute « til », « telle » ou
+       « ton » : « écrit til », « comprend til », « aime telle », « mesure ton », « viennent til », « A til ».
+       Sans trait d'union, la voix ne peut plus y voir le mot anglais « tile ». Pour Hortense, Julie et Paul, l'accent
+       circonflexe tombe (« nait til », « reconnait ton »). Les exceptions sont dans INV_PERSO. */
+    const PRON = F === 'tile' ? { il: 'til', elle: 'telle', on: 'ton', ils: 'til', elles: 'telles' } : { il: 'til', elle: 'telle', on: 'ton', ils: 'til', elles: 'telle' };
+    const verbe = F === 'tile' ? v.replace(/î/g, 'i').replace(/Î/g, 'I') : v;
+    return `${verbe} ${PRON[p]}`;
   });
   out = majAccents(inversionsDites(out, voice));
   out = String(out).replace(/(?<![\p{L}])(deux|trois|certains|certaines|plusieurs|quelques)\s+(?=[aeiouyàâéèêîïôûœ])/giu, (m, d) => `${({ deux: 'deu', trois: 'troi', certains: 'certain', certaines: 'certaine', plusieurs: 'plusieur', quelques: 'quelque' })[d.toLowerCase()] || d} z`);

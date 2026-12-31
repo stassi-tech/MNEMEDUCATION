@@ -63,8 +63,8 @@
   <button id="stop">⏹ Arrêter</button>
   <textarea id="rapport" readonly></textarea>
 </div>
-<script src="../version.js?v=212"></script>
-<script src="../prononciation.js?v=19"></script>
+<script src="../version.js?v=213"></script>
+<script src="../prononciation.js?v=20"></script>
 <script>
 (function () {
   const $ = (id) => document.getElementById(id);
@@ -129,7 +129,7 @@
   }).join('')).join('');
 
   function rafraichit() {
-    const fam = famille(); $('famille').textContent = fam === 'tile' ? 'Hortense, Julie, Paul (« fè-tile »)' : 'les autres voix (« vient til », « Kavait til »)';
+    const fam = famille(); $('famille').textContent = fam === 'tile' ? 'Hortense, Julie, Paul (« fait til », « nait til »)' : 'les autres voix (« vient til », « Kavait til »)';
     const perso = lit(CLE_()), mauv = lit(MAUV_());
     document.querySelectorAll('.ligne').forEach((el) => {
       const f = el.dataset.f, k = f.toLowerCase(), ph = lignes.find((x) => x.f === f).ph;
