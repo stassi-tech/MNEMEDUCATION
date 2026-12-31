@@ -95,22 +95,32 @@ function fix(text, voice) {
   /* 29 déc. 2026 (Stéphane) : une majuscule accentuée (« À », « É ») est lue « A accent grave ». Pour la voix seulement,
      on l'écrit en minuscule : « à », « école » se lisent normalement. Le texte affiché garde ses majuscules. */
   const majAccents = (t) => String(t).replace(/[ÀÂÄÉÈÊËÎÏÔÖÙÛÜÇŒÆ]/g, (c) => c.toLowerCase());
-  /* 31 déc. 2026 (Stéphane) : sur le smartphone, la voix lisait « tile » à l'anglaise (une tuile) : « fait-il » devenait « fè-taïl ».
-     Sur téléphone et tablette, on écrit « till », qui se dit « til » en anglais comme en français. */
+  /* 31 déc. 2026 (Stéphane) : deux familles de voix lisent les inversions différemment.
+     — Hortense, Julie et Paul (les voix de Windows) : « fè-tile », « reconnè-ton », avec le trait d'union.
+     — Toutes les autres (Charline, les voix du smartphone…) : tout collé, « faitil », « reconnaîton », « atil ».
+     Si la voix est inconnue : collé sur smartphone, trait d'union sur ordinateur. */
   const SUR_MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test((typeof navigator !== 'undefined' && navigator.userAgent) || '');
-  const INV_DIT = SUR_MOBILE
-    ? { il: 'till', elle: 'telle', on: 'ton', ils: 'till', elles: 'telles' }
-    : { il: 'tile', elle: 'telle', on: 'ton', ils: 'tiles', elles: 'telles' };
-  const inversionsDites = (t) => String(t).replace(/([\p{L}]+)-(?:t-)?(il|elle|on|ils|elles)(?![\p{L}'’-])/gu, (m, v, p) => {
+  const familleVoix = (v) => { const n = (v && (v.name || v)) || ''; if (typeof n !== 'string' || !n) return SUR_MOBILE ? 'colle' : 'tile'; return /hortense|julie|paul/i.test(n) ? 'tile' : 'colle'; };
+  const INV_DIT = { il: 'tile', elle: 'telle', on: 'ton', ils: 'tiles', elles: 'telles' };
+  /* v206 : les écritures choisies dans la page « Test phonétique », par famille de voix. Celles gardées sur cet appareil
+     (localStorage) s'appliquent tout de suite ; celles que Stéphane m'envoie sont recopiées ici. */
+  const INV_PERSO = { tile: {}, colle: {} };
+  const persoInv = (f) => { let l = {}; try { l = JSON.parse(localStorage.getItem(`mnemo-phonetique-inv-${f}`) || '{}') || {}; } catch (e) {} return Object.assign({}, INV_PERSO[f], l); };
+  window.MNEMO_SUR_MOBILE = SUR_MOBILE; window.MNEMO_FAMILLE_VOIX = familleVoix;
+  const inversionsDites = (t, voix) => { const F = familleVoix(voix), P = persoInv(F); return String(t).replace(/([\p{L}]+)-(?:t-)?(il|elle|on|ils|elles)(?![\p{L}'’-])/gu, (m, v, p) => {
+    const perso = P[m.toLowerCase()];
+    if (perso) return /^\p{Lu}/u.test(m) ? perso.charAt(0).toUpperCase() + perso.slice(1) : perso;
     let b = v;
     if (/^est$/i.test(v)) return m;   /* « est-il », « est-elle » : déjà bien lus */
     if (/[aeéiouy]$/i.test(v)) b = v;
     else if (/ent$/i.test(v) && /^(ils|elles)$/.test(p) && !/^(sont|ont|vont|font)$/i.test(v)) b = `${v.slice(0, -3)}e`;
     else if (/[td]$/i.test(v)) { b = v.slice(0, -1); if (/^es$/i.test(b)) b = v[0] === 'E' ? 'È' : 'è'; else if (/[^é]e$/i.test(b) || /^e$/i.test(b)) b = `${b.slice(0, -1)}è`; }
     else return m;
+    if (F === 'colle') return `${b}t${({ ils: 'il', elles: 'elle' })[p] || p}`;   /* smartphone : « faitil », tout collé */
+    b = b.replace(/[aA][iî]$/, (x) => (x[0] === 'A' ? 'È' : 'è'));   /* comme dans affichage.js : reconnè-ton, fè-tile */
     return `${b}-${INV_DIT[p]}`;
-  });
-  out = majAccents(inversionsDites(out));
+  }); };
+  out = majAccents(inversionsDites(out, voice));
   out = String(out).replace(/(?<![\p{L}])(deux|trois|certains|certaines|plusieurs|quelques)\s+(?=[aeiouyàâéèêîïôûœ])/giu, (m, d) => `${({ deux: 'deu', trois: 'troi', certains: 'certain', certaines: 'certaine', plusieurs: 'plusieur', quelques: 'quelque' })[d.toLowerCase()] || d} z`);
   const NB = '(?<![\\p{L}\\p{N}])', NA = '(?![\\p{L}\\p{N}])';
   const vo = pronOverrides(voice) || {};
