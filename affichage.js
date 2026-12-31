@@ -1480,14 +1480,13 @@ function sansInversion(texte) {
     /* Test phonétique du 31 déc. 2026, Charline (PC) : les versions de Stéphane, puis (*) mes propositions sur son modèle
        « verbe + espace + til », pour celles qu'il a marquées sans version. */
     colle: {
-      'fait-il': 'faitil',   /* validé par Stéphane sur smartphone */
       'vient-il': 'vient til', 'devient-il': 'devient til', 'prend-il': 'prent til', 'comprend-il': 'comprend til',
       'tient-il': 'tient til', 'connaît-il': 'connaît til', 'choisit-il': 'choisit til',
       'avait-il': 'avait til', 'eut-il': 'eut til', 'apprend-on': 'apprand ton', 'apprend-il': 'apprand til', 'prend-on': 'prent ton', 'prend-elle': 'prent telle', 'écrit-elle': 'écrit telle', 'utilise-t-on': 'utilise ton', /* (*) */
     },
   };
   /* ce que la voix canadienne du smartphone veut autrement que Charline (test du 31 déc. 2026) */
-  const INV_MOBILE = { 'eut-il': 'ut il', 'faisait-elle': 'faisaitel' };
+  const INV_MOBILE = { 'prend-il': 'prend-il' };   /* 2e test smartphone (31 déc.) : « eut til », « faisait telle », « fait til » suivent la règle ; « prend-il » se lit bien tel quel */
   /* et ce que Charline (ordinateur) veut autrement (test du 31 déc. 2026, 2e passage) */
   const INV_PC_COLLE = { 'fait-il': 'fait til' };
   const persoInv = (f) => { let l = {}; try { l = JSON.parse(localStorage.getItem(`mnemo-phonetique-inv-${f}`) || '{}') || {}; } catch (e) {} return Object.assign({}, INV_PERSO[f], f === 'colle' ? (SUR_MOBILE ? INV_MOBILE : INV_PC_COLLE) : {}, l); };
