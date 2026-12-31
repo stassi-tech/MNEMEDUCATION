@@ -44,17 +44,23 @@
    même étiquette, même voix, même correction. Le super quiz garde au-dessus son bandeau : la roue, la question n sur N,
    le score, la matière et le numéro. Les questions de grammaire (et une question que l'appli ne retrouve pas) restent
    montrées par le super quiz lui-même. */
-const APP_VERSION = 'v27';   /* v24 : le cadre a la hauteur de l'écran (plus de tremblement) ; les questions de culture des applis s'ouvrent aussi dans leur page */
+const APP_VERSION = 'v28';   /* v24 : le cadre a la hauteur de l'écran (plus de tremblement) ; les questions de culture des applis s'ouvrent aussi dans leur page */
 const $ = (id) => document.getElementById(id);
+/* 31 déc. 2026 (Stéphane : « distinguer mieux les choses : orthographe, grammaire, textes, mathématiques, sciences, histoire,
+   géographie, EMC ; et les prolongements culturels sur une autre ligne, parce que ce ne sont que des prolongements ») :
+   huit matières, comme les applications ; chaque prolongement culturel est rangé dans la matière de son appli */
 const CATS = {
-  fr: { nom: 'Français', court: 'Français', coul: '#9a5b2a' },
+  or: { nom: 'Orthographe', court: 'Orthographe', coul: '#9a5b2a' },
+  gr: { nom: 'Grammaire', court: 'Grammaire', coul: '#7b4fa0' },
+  tx: { nom: 'Textes', court: 'Textes', coul: '#c2417a' },
   ma: { nom: 'Mathématiques', court: 'Maths', coul: '#e07b1a' },
   sc: { nom: 'Sciences', court: 'Sciences', coul: '#2e8b57' },
-  hi: { nom: 'Histoire et EMC', court: 'Histoire', coul: '#d9a400' },
+  hi: { nom: 'Histoire', court: 'Histoire', coul: '#d9a400' },
   ge: { nom: 'Géographie', court: 'Géographie', coul: '#2b6cb0' },
-  cu: { nom: 'Culture et arts', court: 'Culture', coul: '#c2417a' },
+  em: { nom: 'EMC', court: 'EMC', coul: '#2a9d8f' },
 };
-const ORDRE_CATS = ['fr', 'ma', 'sc', 'hi', 'ge', 'cu'];
+const ORDRE_CATS = ['or', 'gr', 'tx', 'ma', 'sc', 'hi', 'ge', 'em'];
+const NB_PARTS = ORDRE_CATS.length, NB_PARTS_MOT = 'huit';
 const NIVEAUX = [{ id: 'ce', nom: 'CE1 – CE2' }, { id: 'cm', nom: 'CM1 – CM2' }, { id: '65', nom: '6e – 5e' }, { id: '43', nom: '4e – 3e' }];
 const NOMBRES = [10, 20, 30, 50, 100];
 const SOURCES = [
@@ -74,6 +80,8 @@ const esc = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({ '&': 
 const nb = (n) => n.toLocaleString('fr-FR');
 
 let reglages = Object.assign({ niveaux: ['ce'], nombre: 20, source: 'hasard', cats: ORDRE_CATS.slice() }, lit(CLE, {}));
+/* les anciens réglages (six matières) : Français devient orthographe, grammaire et textes ; Histoire et EMC, les deux */
+if (Array.isArray(reglages.cats) && reglages.cats.some((c) => !CATS[c])) reglages.cats = [...new Set(reglages.cats.flatMap((c) => ({ fr: ['or', 'gr', 'tx'], hi: ['hi', 'em'], cu: [] }[c] || [c])))].filter((c) => CATS[c]);
 if (!Array.isArray(reglages.cats) || !reglages.cats.length) reglages.cats = ORDRE_CATS.slice();
 if (!Array.isArray(reglages.niveaux) || !reglages.niveaux.length) reglages.niveaux = ['ce'];
 
@@ -81,7 +89,7 @@ if (!Array.isArray(reglages.niveaux) || !reglages.niveaux.length) reglages.nivea
 const charges = {};   /* une promesse par niveau : un fichier n'est jamais chargé deux fois, même si on le demande deux fois de suite */
 function chargeNiveaux(L) {
   return Promise.all([...L.map((n) => charges[n] || (charges[n] = new Promise((ok, ko) => {
-    const s = document.createElement('script'); s.src = `questions-${n}.js?v=22`;
+    const s = document.createElement('script'); s.src = `questions-${n}.js?v=23`;
     s.onload = ok; s.onerror = () => { delete charges[n]; ko(); }; document.head.appendChild(s);
   }))), chargeLiens(), chargeSortes()]);
 }
@@ -298,15 +306,27 @@ function dessineAccueil() {
     $('sources').querySelectorAll('[data-s]').forEach((b) => b.addEventListener('click', () => { reglages.source = b.dataset.s; ecrit(CLE, reglages); dessineAccueil(); }));
   }).catch(() => { $('compte').textContent = 'Les questions ne sont pas disponibles pour le moment (connexion ?).'; });
   const rec = lit(CLE_REC, {}); const k = reglages.niveaux.join('+');
-  $('records').textContent = rec[k] ? `Ton record au grand défi pour ${reglages.niveaux.length > 1 ? 'ces niveaux' : 'ce niveau'} : les six parts en ${rec[k]} questions.` : '';
+  $('records').textContent = rec[k] ? `Ton record au grand défi pour ${reglages.niveaux.length > 1 ? 'ces niveaux' : 'ce niveau'} : toutes les parts en ${rec[k]} questions.` : '';
 }
-/* v21 : la ligne qui rappelle les choix de prolongements culturels de chaque appli */
+/* 31 déc. 2026 (Stéphane : « prolongements culturels plutôt que culture, parce qu'on a l'impression que c'est une matière en
+   soi ; les mettre sur une autre ligne ») : une ligne à part, sous les matières, avec les sortes de prolongements. C'est le même
+   choix que « Ton parcours » dans les applications : décocher ici les laisse de côté partout, et inversement. */
+const ORDRE_SORTES = ['personnage', 'oeuvre', 'metier', 'technologie', 'loisir', 'lecture'];
+const SORTES_LIB = { personnage: 'Personnages', oeuvre: 'Œuvres d\'art', metier: 'Métiers', technologie: 'Technologie', loisir: 'Loisirs', lecture: 'Lire et voir' };
 function dessineCulture() {
   const z = $('culture-choix'); if (!z) return;
-  const L = Object.keys(APPS_NOMS).map((a) => [a, cacheesApp(a)]).filter(([, c]) => c.length);
-  if (!L.length) { z.innerHTML = '🎭 Le super quiz suit les <strong>prolongements culturels</strong> que tu choisis dans chaque appli («\u00a0Ton parcours\u00a0»). Pour l\'instant, tu les as tous gardés.'; return; }
-  const dit = ([a, c]) => { const tous = Object.keys(SORTES_NOMS).every((s) => c.includes(s)); return `${APPS_NOMS[a]} : ${tous ? 'aucun prolongement' : `sans ${c.map((s) => SORTES_NOMS[s] || s).join(', ')}`}`; };
-  z.innerHTML = `🎭 Le super quiz suit les <strong>prolongements culturels</strong> que tu as choisis dans chaque appli («\u00a0Ton parcours\u00a0») : ${L.map(dit).join(' ; ')}. Les questions de ce que tu as laissé de côté ne sont pas posées.`;
+  chargeSortes().then(() => {
+    const presentes = new Set(Object.values(window.SQ_SORTES || {}));
+    const S = ORDRE_SORTES.filter((x) => presentes.has(x)); if (!S.length) { z.innerHTML = ''; return; }
+    const apps = Object.keys(APPS_NOMS);
+    const garde = (so) => apps.some((a) => !cacheesApp(a).includes(so));
+    z.innerHTML = `<span class="pc-titre">🎭 Les prolongements culturels :</span> ${S.map((so) => { const on = garde(so); return `<button type="button" class="prolong${on ? ' on' : ''}" data-so="${so}" aria-pressed="${on}">${on ? '✓ ' : ''}${SORTES_LIB[so]}</button>`; }).join(' ')}<span class="pc-aide">Ce ne sont pas des matières : ils prolongent chaque matière. C'est le même choix que «\u00a0Ton parcours\u00a0» dans les applications.</span>`;
+    z.querySelectorAll('.prolong').forEach((b) => b.addEventListener('click', () => {
+      const so = b.dataset.so, on = garde(so);
+      apps.forEach((a) => { const L = cacheesApp(a).filter((x) => x !== so); if (on) L.push(so); try { localStorage.setItem(`mnemo-affichage-prolongements-${a}`, JSON.stringify(L)); } catch (e) { /* navigation privée */ } });
+      dessineAccueil();
+    }));
+  });
 }
 document.querySelectorAll('.jeu, .lien-bilan').forEach((b) => b.addEventListener('click', () => {
   if (b.dataset.mode === 'bilan') { montreBilan(); return; }
@@ -348,7 +368,7 @@ function tire(cat) {
   const q = L[Math.floor(Math.random() * L.length)]; P.vues.add(q); return q;
 }
 function progression() {
-  if (P.mode === 'defi') { const n = Object.keys(P.parts).length; return `Le grand défi · ${n} part${n > 1 ? 's' : ''} sur 6 · ${P.n} question${P.n > 1 ? 's' : ''}`; }
+  if (P.mode === 'defi') { const n = Object.keys(P.parts).length; return `Le grand défi · ${n} part${n > 1 ? 's' : ''} sur ${NB_PARTS} · ${P.n} question${P.n > 1 ? 's' : ''}`; }
   return `${P.mode === 'matiere' ? CATS[P.cat].nom : P.mode === 'revoir' ? 'À revoir' : P.mode === 'envers' ? 'La dernière partie à l\'envers' : 'Partie rapide'} · question ${Math.min(P.n + 1, P.total)} sur ${P.total}`;
 }
 /* v6 (17 déc. 2026, demande de Stéphane) : plus d'inversion du sujet dans les questions, la voix la lit mal
@@ -591,7 +611,7 @@ async function dansLAppli(q) {
 function enteteQuestion(q) {
   const [id, c, niv] = q;
   const app = ((window.SQ_LIENS || {})[id] || [])[0];
-  const sous = (c === 'fr' || c === 'cu') && SOUS[app] ? ` · ${SOUS[app]}` : '';
+  const sous = (window.SQ_SORTES || {})[id] ? ' · Prolongement culturel' : '';
   const num = numeroDe(id);
   const t = `${CATS[c].nom}${sous} · ${NIVEAUX.find((n) => n.id === niv).nom}${prog.ok[id] ? ' · ✔ déjà réussie' : prog.ko[id] ? ' · à revoir' : ''}`;
   $('cat-haut').innerHTML = `<span class="sq-badge" style="background:${CATS[c].coul}">${esc(t)}</span>${num ? `<span class="sq-num-haut">${num}</span>` : ''}`;
@@ -619,7 +639,7 @@ function afficheIci(q) {
   $('ardoise').classList.remove('hidden'); $('reponses').classList.remove('hidden'); $('voix-btn').classList.remove('hidden');
   const [id, c, niv, texte, bonne, fausses, , , fig] = q;
   const app = ((window.SQ_LIENS || {})[id] || [])[0];
-  const sous = (c === 'fr' || c === 'cu') && SOUS[app] ? ` · ${SOUS[app]}` : '';
+  const sous = (window.SQ_SORTES || {})[id] ? ' · Prolongement culturel' : '';
   $('cat').textContent = `${CATS[c].nom}${sous} · ${NIVEAUX.find((n) => n.id === niv).nom}${prog.ok[id] ? ' · ✔ déjà réussie' : prog.ko[id] ? ' · à revoir' : ''}`; $('cat').style.background = CATS[c].coul;
   const ty = (window.SQ_TYPES || {})[id], num = numeroDe(id);
   $('question').innerHTML = `${ty || num ? `<span class="sq-type">${ty ? TYPES_NOMS[ty] : ''}${num ? `<span class="sq-num">${num}</span>` : ''}</span>` : ''}${texte}`;
@@ -674,13 +694,13 @@ function repond(b, juste) {
   $('suivant').classList.remove('hidden');
   /* v12 (26 déc. 2026, Stéphane) : pendant la correction, le bouton relit la question puis la réponse et son explication */
   $('ecouter').textContent = '🔊 Réécouter la question-réponse'; $('ecouter').title = 'Réécouter la question et la réponse';
-  $('suivant').textContent = P.mode === 'defi' ? (Object.keys(P.parts).length === 6 ? 'Voir ma victoire →' : 'Retour à la roue →') : (P.n >= P.total ? 'Voir mon score →' : 'Question suivante →');
+  $('suivant').textContent = P.mode === 'defi' ? (Object.keys(P.parts).length === NB_PARTS ? 'Voir ma victoire →' : 'Retour à la roue →') : (P.n >= P.total ? 'Voir mon score →' : 'Question suivante →');
   majCamembert();
   dire(`${juste ? 'Bravo !' : `Non. La bonne réponse : ${point(texteDit(bonne))}`} ${point(texteDit(qz.innerHTML))} ${texteDit(e2)}`);
 }
 $('suivant').addEventListener('click', () => {
   if (P.mode === 'defi') {
-    if (Object.keys(P.parts).length === 6) { finPartie(); return; }
+    if (Object.keys(P.parts).length === NB_PARTS) { finPartie(); return; }
     montre('roue-ecran'); $('progression2').textContent = progression(); majCamembert(); $('roue-msg').textContent = ''; $('tourner').classList.remove('hidden'); return;
   }
   questionSuivante();
@@ -714,21 +734,21 @@ function majCamembert() {
   const defi = P.mode === 'defi';
   const svg = `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#fff" stroke="#7a5530" stroke-width="3"/>${ORDRE_CATS.map((c, i) => {
     const gagne = defi ? P.parts[c] : P.parCat[c][0] > 0; const demi = defi && !gagne && P.points[c] > 0;
-    return `<path d="${secteur(i, 6, 44, 50, 50)}" fill="${CATS[c].coul}" opacity="${gagne ? 1 : demi ? 0.35 : 0.08}" stroke="#fff" stroke-width="1.5"><title>${CATS[c].nom}</title></path>`;
+    return `<path d="${secteur(i, NB_PARTS, 44, 50, 50)}" fill="${CATS[c].coul}" opacity="${gagne ? 1 : demi ? 0.35 : 0.08}" stroke="#fff" stroke-width="1.5"><title>${CATS[c].nom}</title></path>`;
   }).join('')}</svg>`;
   $('camembert').innerHTML = svg; $('camembert2').innerHTML = svg;
 }
 let angleRoue = 0;
 function dessineRoue() {
   $('roue').innerHTML = `<svg viewBox="0 0 200 200">${ORDRE_CATS.map((c, i) => {
-    const a = ((i + 0.5) / 6) * 2 * Math.PI - Math.PI / 2, x = 100 + 62 * Math.cos(a), y = 100 + 62 * Math.sin(a);
-    return `<path d="${secteur(i, 6, 98, 100, 100)}" fill="${CATS[c].coul}" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y}" fill="#fff" font-family="Arial" font-weight="700" font-size="11" text-anchor="middle" dominant-baseline="middle" transform="rotate(${((i + 0.5) / 6) * 360} ${x} ${y})">${CATS[c].court}</text>`;
+    const a = ((i + 0.5) / NB_PARTS) * 2 * Math.PI - Math.PI / 2, x = 100 + 68 * Math.cos(a), y = 100 + 68 * Math.sin(a);
+    return `<path d="${secteur(i, NB_PARTS, 98, 100, 100)}" fill="${CATS[c].coul}" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y}" fill="#fff" font-family="Arial" font-weight="700" font-size="7.6" text-anchor="middle" dominant-baseline="middle" transform="rotate(${((i + 0.5) / NB_PARTS) * 360} ${x} ${y})">${CATS[c].court}</text>`;
   }).join('')}<circle cx="100" cy="100" r="14" fill="#fff" stroke="#7a5530" stroke-width="3"/></svg>`;
 }
 $('tourner').addEventListener('click', () => {
   const restantes = ORDRE_CATS.filter((c) => !P.parts[c]);
   const c = restantes[Math.floor(Math.random() * restantes.length)]; const i = ORDRE_CATS.indexOf(c);
-  const cible = 360 - ((i + 0.5) / 6) * 360;   /* la flèche est en haut : on amène le milieu du secteur sous la flèche */
+  const cible = 360 - ((i + 0.5) / NB_PARTS) * 360;   /* la flèche est en haut : on amène le milieu du secteur sous la flèche */
   angleRoue += 1440 + ((cible - (angleRoue % 360)) + 360) % 360;
   $('roue').style.transform = `rotate(${angleRoue}deg)`;
   $('tourner').classList.add('hidden'); $('roue-msg').textContent = '';
@@ -743,7 +763,7 @@ function finPartie() {
   enregistre();
   if (P.mode === 'defi') {
     $('fin-titre').innerHTML = '🏆 Victoire !';
-    $('fin-msg').textContent = `Tu as gagné les six parts en ${P.n} questions, avec ${P.bonnes} bonnes réponses.`;
+    $('fin-msg').textContent = `Tu as gagné les huit parts en ${P.n} questions, avec ${P.bonnes} bonnes réponses.`;
     const rec = lit(CLE_REC, {}); const k = reglages.niveaux.join('+');
     if (!rec[k] || P.n < rec[k]) { rec[k] = P.n; ecrit(CLE_REC, rec); $('fin-msg').textContent += ' C\'est ton nouveau record !'; }
   } else {

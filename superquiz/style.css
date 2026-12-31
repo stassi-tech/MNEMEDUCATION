@@ -203,3 +203,10 @@ body.en-jeu .bandeau .quitter { padding:3px 10px; font-size:.8rem; }
 body.en-jeu #jeu.panneau { padding-top:4px !important; }
 body.en-jeu main { padding-top:0 !important; padding-bottom:0 !important; margin-bottom:0 !important; }
 body.en-jeu #jeu.panneau { padding-bottom:4px !important; }
+/* 31 déc. 2026 : les prolongements culturels, sur leur propre ligne, sous les matières */
+.culture-choix { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; align-items:center; max-width:720px; margin:14px auto 0; padding-top:10px; border-top:1px dashed #d8c9ad; }
+.culture-choix .pc-titre { font:600 .9rem Arial,sans-serif; color:#7a5530; margin-right:4px; }
+.culture-choix .prolong { font:600 .82rem Arial,sans-serif; border:1.5px solid #c9a978; background:#fff; color:#8a7356; border-radius:14px; padding:4px 11px; cursor:pointer; }
+.culture-choix .prolong.on { background:#f6ead2; color:#5a3d1e; border-color:#a07c4a; }
+.culture-choix .pc-aide { flex-basis:100%; text-align:center; font:.78rem/1.4 Arial,sans-serif; color:var(--muted); margin-top:2px; }
+.roue-deco { background:conic-gradient(#9a5b2a 0 45deg, #7b4fa0 45deg 90deg, #c2417a 90deg 135deg, #e07b1a 135deg 180deg, #2e8b57 180deg 225deg, #d9a400 225deg 270deg, #2b6cb0 270deg 315deg, #2a9d8f 315deg 360deg) !important; }
