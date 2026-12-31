@@ -1036,7 +1036,10 @@ function sansInversion(texte) {
   /* v24 (23 déc. 2026, Stéphane : « pas deux paragraphes séparés ; un alinéa au début ; le paragraphe justifié », dans toutes les applis) :
      la phrase-réponse et l'explication s'enchaînent dans un seul paragraphe, avec un retrait sur la première ligne et le texte justifié.
      Les images, leurs légendes et les tableaux gardent leur alignement (pas de retrait, centrés). */
+  /* 31 déc. 2026 (Stéphane : « le bouton Madame Bovary est sur deux lignes ») : les boutons de réponse sont des boîtes flex ;
+     un titre en italique y devenait une deuxième colonne. Ses mots rejoignent maintenant le reste de la phrase. */
   st.textContent = '.mnemo-phrase{display:inline}'
+    + '.nature-button :is(em,i,strong,b,span.mnemo-titre){display:contents}'
     + '.mm-explic-tableau,.tx-explic{text-align:justify;text-indent:1.6em;hyphens:manual}'
     + '.mm-explic-tableau *,.tx-explic *{text-indent:0}'
     + '.mm-explic-tableau :is(figure,figcaption,.mnemo-images,.mnemo-cote,.mm-image-mot),.tx-explic :is(figure,figcaption,.mnemo-images){text-align:center}'

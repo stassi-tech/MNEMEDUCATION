@@ -1,7 +1,7 @@
 {
  "app": "textes",
- "atelier": "v21",
- "maj": "2026-12-30T20:10:02.097Z",
+ "atelier": "v23",
+ "maj": "2026-12-31T21:49:41.027Z",
  "racines": [
   "TEXTES",
   "NARRATEURS",
@@ -1848,6 +1848,13 @@
    "f": [
     "On l'accusait d'avoir copié le roman d'un autre",
     "On l'accusait de ne pas avoir payé ses impôts"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Madame Bovary 1857 (hi-res).jpg",
+     "Page de titre de la première édition de Madame Bovary de Gustave Flaubert (Lévy, Paris, 1857)."
+    ]
    ]
   },
   "q1u0cmib": {
