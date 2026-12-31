@@ -817,6 +817,52 @@ function sansInversion(texte) {
     });
   };
   new MutationObserver(() => { clearTimeout(retourneAuTableau.t); retourneAuTableau.t = setTimeout(retourneAuTableau, 30); }).observe(document.documentElement, { childList: true, subtree: true });
+  /* 31 déc. 2026 (Stéphane : « sur la vie d'un homme ou d'une femme célèbre, n'oublie jamais de mettre au départ de la question
+     le lieu et l'époque : la question est aussi un élément pédagogique pour mémoriser les lieux et les époques ») : LE CONTEXTE.
+     contextes.js donne, pour chaque diaporama, le lieu et l'époque (« En Égypte, à Alexandrie, vers l'an 400. »). Il s'écrit
+     au tableau au-dessus de chaque question qui nomme la personne ou l'œuvre, et la voix le lit avant la question. */
+  const platC = (t) => String(t || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  const VIDES_C = new Set(['les', 'des', 'une', 'pour', 'avec', 'dans', 'sur', 'par', 'leonard', 'jean', 'pierre', 'saint', 'sainte', 'madame', 'monsieur']);
+  let CARTE_CTX = null;
+  const carteCtx = () => {
+    if (CARTE_CTX) return CARTE_CTX;
+    const C = window.MNEMO_CONTEXTES && window.MNEMO_CONTEXTES[app]; let S; try { S = (0, eval)('SAVANTS'); } catch (e) { S = null; }
+    if (!C || !Array.isArray(S)) return null;
+    CARTE_CTX = new Map();
+    S.forEach((sv) => {
+      const c = sv && C[sv.id]; if (!c) return;
+      const mots = platC(String(sv.nom || '').replace(/\(.*?\)/g, ' ') + ' ' + String(sv.nom || '').replace(/^.*\((.*)\).*$/, '$1')).split(' ').filter((m) => m.length >= 4 && !VIDES_C.has(m));
+      (sv.questions || []).forEach((x) => {
+        const q = x && (typeof x.q === 'string' ? x.q : Array.isArray(x) ? x[0] : ''); if (!q) return;
+        const pq = ` ${platC(q)} `; if (!mots.some((m) => pq.includes(` ${m} `))) return;
+        [q, (() => { try { return queLaQuestion(q); } catch (e) { return q; } })()].forEach((v) => { const k = platC(v); if (k.length >= 8) CARTE_CTX.set(k, c); });
+      });
+    });
+    return CARTE_CTX;
+  };
+  window.MNEMO_CONTEXTE_DE = (t) => { const M = carteCtx(); return M ? M.get(platC(t)) || null : null; };
+  const poseContexte = () => {
+    const M = carteCtx(); if (!M || !M.size) return;
+    document.querySelectorAll('.mm-enonce').forEach((el) => {
+      if (el.querySelector('.mm-contexte')) return;
+      const copie = el.cloneNode(true); copie.querySelectorAll('.mm-cours, .mnemo-ref').forEach((x) => x.remove());
+      const c = M.get(platC(copie.innerHTML)); if (!c) return;
+      const lab = el.querySelector(':scope > .mm-cours');
+      const sp = document.createElement('span'); sp.className = 'mm-contexte'; sp.textContent = c;
+      if (lab) lab.after(sp); else el.prepend(sp);
+    });
+  };
+  { const st = document.createElement('style'); st.textContent = '.mm-contexte{display:block;font-size:.82em;opacity:.92;margin:0 0 .25em;font-style:italic}'; (document.head || document.documentElement).appendChild(st); }
+  new MutationObserver(() => { clearTimeout(poseContexte.t); poseContexte.t = setTimeout(poseContexte, 60); }).observe(document.documentElement, { childList: true, subtree: true });
+  window.MNEMO_DIT_CONTEXTE = (t) => {
+    try {
+      const M = carteCtx(); if (!M || !M.size || typeof t !== 'string') return t;
+      const p = platC(t);
+      for (const [k, c] of M) { if (p === k || p.startsWith(`${k} `)) return p.startsWith(platC(c)) ? t : `${c} ${t}`; }
+    } catch (e) {}
+    return t;
+  };
+
   if (ATELIER_MODE) return;
   const CHAMPS = ['enonce', 'voix', 'question', 'q'];
   /* 21 déc. 2026 (Stéphane) : un énoncé qu'il a réécrit dans l'atelier s'affiche exactement comme il l'a écrit */
@@ -1264,6 +1310,12 @@ function sansInversion(texte) {
       out = out.replace(/\b(\p{Lu}[\p{L}-]+) Ier\b/gu, '$1 premier').replace(/\b(\p{Lu}[\p{L}-]+) Ire\b/gu, '$1 première');
       out = out.replace(/\b(Louis|Charles|Henri|François|Philippe|Jean|Napoléon|Ramsès|Thoutmôsis|Aménophis|Édouard|Elizabeth|Élisabeth|Victor-Emmanuel|Guillaume|Pie|Jean-Paul|Benoît|Grégoire|Innocent|Léon|Urbain|Clément|Boniface|Alexandre|Frédéric|Pierre|Catherine|Nicolas|Richard|George|Georges|Jacques|Alphonse|Ferdinand|Isabelle|Rodolphe|Otton|Lothaire|Pépin|Hugues|Robert|Sixte|Jules|Paul|Constantin|Michel|Basile|Mehmed|Soliman|Sélim|Toutânkhamon|Séthi|Hatshepsout|Amenhotep|Ptolémée|Cléopâtre)\s+([IVX]{1,5})\b(?![\p{L}])/gu, (m, nom, r) => `${nom} ${enLettres(rom(r))}`);
     } catch (e) {}
+    /* 31 déc. 2026 (Stéphane, H195 : la voix dit « cent nonante » pour 190) : certaines voix (Belgique, Suisse) disent
+       septante et nonante. Les nombres où l'on entend 70 ou 90 sont écrits en toutes lettres, à la française. */
+    try {
+      const a7090 = (n) => { const t = n % 100, k = Math.floor(n / 1000) % 100; return (t >= 70 && t < 80) || t >= 90 || (n >= 1000 && ((k >= 70 && k < 80) || k >= 90)); };
+      out = out.replace(/(?<![\p{L}\p{N},.\u00a0\u202f])(\d{1,3}(?:[\u00a0\u202f ]\d{3})+|\d{1,6})(?![\p{N}]|[,.]\d)/gu, (m, nb) => { const n = Number(nb.replace(/[\s\u00a0\u202f]/g, '')); return Number.isFinite(n) && n <= 999999 && a7090(n) ? enLettres(n) : m; });
+    } catch (e) {}
     /* unités : « 250 m » → « 250 mètres » (le singulier pour 0, 1 et les nombres à virgule plus petits que 2) */
     out = out.replace(reUnite, (m, nb, u) => { const v = Number(nb.replace(/[\s\u00a0\u202f]/g, '').replace(',', '.')); const L = UNITES[u]; return `${nb} ${v < 2 ? L[0] : L[1]}`; });
     /* 22 déc. 2026 (Stéphane) : l'atelier de prononciation a « Brueghel » (avec un h) ; le texte écrit souvent « Bruegel »,
@@ -1620,7 +1672,7 @@ function sansInversion(texte) {
     const retourneDit = (t) => { try { return /[Ee]st-ce qu/.test(t) && typeof window.MNEMO_INVERSE_NOMS === 'function' ? window.MNEMO_INVERSE_NOMS(t) : t; } catch (e) { return t; } };
     const voixDeLApp = (prefer) => { try { if (typeof window.pickFrenchVoice === 'function') return window.pickFrenchVoice(prefer); } catch (e) {}
       try { const nom = localStorage.getItem('mnemo-voix') || ''; return speechSynthesis.getVoices().find((x) => x.name === nom) || null; } catch (e) { return null; } };
-    window.speak = function (t, ...a) { return s0.call(this, typeof t === 'string' ? majAccents(inversionsDites(eurosDits(enSeDit(motsDits(retourneDit(t.replace(ETIQ, ''))))), voixDeLApp(a[0]))) : t, ...a); };
+    window.speak = function (t, ...a) { if (typeof t === 'string' && window.MNEMO_DIT_CONTEXTE) { try { t = window.MNEMO_DIT_CONTEXTE(t.replace(ETIQ, '')); } catch (e) {} } return s0.call(this, typeof t === 'string' ? majAccents(inversionsDites(eurosDits(enSeDit(motsDits(retourneDit(t.replace(ETIQ, ''))))), voixDeLApp(a[0]))) : t, ...a); };
     window.speak.__sansEtiquette = true;
   };
   branche();
@@ -1670,6 +1722,53 @@ function sansInversion(texte) {
      adapter la taille des caractères de façon à ne pas laisser de vide ») : la correction s'écrit au moins aussi grand que
      la question ; s'il reste de la place au tableau (pas d'image dans la correction), elle grandit, jusqu'à 1,3 fois
      la question, sans jamais passer sous le bouton « Réécouter ». */
+  /* 31 déc. 2026 (Stéphane : « utilise bien toute la page ; le schéma est un peu serré, desserre-le ; ce sont souvent les images
+     qui sont trop serrées ») : LE TABLEAU REMPLI. Le texte du tableau prend plus de largeur, et les images et les schémas
+     grandissent tant qu'il reste de la place au-dessus du bouton « Réécouter », sans jamais faire défiler le tableau. */
+  (function () {
+    const st = document.createElement('style');
+    st.textContent = '#nat-sentence.sentence{max-width:min(94%,1120px)}#nat-sentence .mnemo-images .hg-doc{max-width:none}#nat-sentence .mnemo-cote{max-width:100% !important;width:auto !important}#nat-sentence .mnemo-cote > *{max-width:none !important;flex:0 0 auto !important}';
+    (document.head || document.documentElement).appendChild(st);
+  })();
+  const remplit = () => {
+    try {
+      const z = document.getElementById('nat-sentence'); if (!z) return;
+      const card = z.closest('.sentence-card, .nat-sentence-card'); if (!card || !card.offsetParent) return;
+      const figs = [...z.querySelectorAll('svg, img')].filter((el) => {
+        if (el.closest('button, .mnemo-loupe-btn, .mj-bloc, .hg-jaquette')) return false;
+        if (el.tagName.toLowerCase() === 'svg' && el.parentElement && el.parentElement.closest('svg')) return false;
+        if (!el.dataset.w0) { el.style.width = ''; el.style.height = ''; const b = el.getBoundingClientRect(); if (b.width < 80 || b.height < 50) return false; el.dataset.w0 = b.width; el.dataset.h0 = b.height; }
+        return +el.dataset.w0 >= 80;
+      });
+      if (!figs.length) return;
+      const pose = (k) => figs.forEach((el) => {
+        const w = Math.round(+el.dataset.w0 * k), h = Math.round(+el.dataset.h0 * k);
+        if (el.tagName.toLowerCase() === 'img') { el.style.maxHeight = 'none'; el.style.maxWidth = 'none'; el.style.width = `${w}px`; el.style.height = `${h}px`; }
+        else { el.style.maxHeight = 'none'; el.style.maxWidth = 'none'; el.style.width = `${w}px`; el.style.height = `${h}px`; }
+      });
+      pose(1);
+      const btn = card.querySelector('[id$="listen-button"], .ecouter, .mm-renvoi-diapo.bas');
+      const limite = () => { const cb = card.getBoundingClientRect().bottom - 64; return Math.min(cb, btn ? btn.getBoundingClientRect().top - 22 : cb); };
+      /* les images d'une même rangée (côte à côte) ne doivent pas dépasser la largeur du tableau */
+      const W = z.getBoundingClientRect().width - 24;
+      const rangs = [];   /* deux images dont les hauteurs se chevauchent sont sur la même rangée */
+      figs.forEach((el) => { const b = el.getBoundingClientRect(); const r = rangs.find((x) => b.top < x.bas - 10 && b.bottom > x.haut + 10); if (r) { r.w += b.width + 40; r.haut = Math.min(r.haut, b.top); r.bas = Math.max(r.bas, b.bottom); } else rangs.push({ w: b.width + 40, haut: b.top, bas: b.bottom }); });
+      const kW = Math.min(...rangs.map((x) => W / x.w));
+      let k = Math.min(1.9, kW);
+      if (k <= 1.02) return;
+      const ok = () => z.getBoundingClientRect().bottom <= limite() && card.scrollHeight <= card.clientHeight + 1;
+      pose(k);
+      let n = 0; while (!ok() && k > 1 && n < 40) { k = Math.max(1, k - 0.05); pose(k); n += 1; }
+    } catch (e) {}
+  };
+  window.MNEMO_REMPLIT = remplit;
+  { let t = null; const relance = () => { clearTimeout(t); t = setTimeout(remplit, 350); };
+    const brancheR = () => { const z = document.getElementById('nat-sentence'); if (!z || z.__remplit) return; z.__remplit = true;
+      new MutationObserver((ml) => { if (ml.some((m) => [...m.addedNodes].some((n) => n.nodeType === 1 && (n.matches?.('figure, .mm-figure, .mnemo-images, .mm-explic-tableau, svg, img') || n.querySelector?.('svg, img'))) || m.type === 'attributes')) relance(); }).observe(z, { childList: true, subtree: true });
+      z.addEventListener('load', relance, true);   /* une image qui finit de se charger change la place prise */
+      document.addEventListener('click', (e) => { if (e.target.closest?.('.mc-dep-b, .hg-dep-b')) setTimeout(relance, 60); }, true); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', brancheR); else brancheR();
+    setTimeout(brancheR, 1500); window.addEventListener('resize', () => { document.querySelectorAll('#nat-sentence [data-w0]').forEach((el) => { delete el.dataset.w0; delete el.dataset.h0; }); relance(); }); }
   window.MNEMO_TAILLE_CORR = (span) => {
     try {
       if (!span) return;
