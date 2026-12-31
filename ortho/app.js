@@ -86,7 +86,7 @@
    v42 : sur les boutons de l'accueil, en petit : combien de fois l'exercice a été fait et la moyenne (avec un compte)
 */
 /* v44 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v83';
+const APP_VERSION = 'v84';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -11384,7 +11384,7 @@ const CULTURE_SUPER = {
     "personnage": [
       {"q": "Quel cardinal a fondé l'Académie française en 1635 ?", "r": "Richelieu", "f": ["Mazarin", "Colbert"], "e": "C'est <strong>Richelieu</strong>, ministre de Louis XIII. L'Académie veille depuis sur la langue française."},
       {"q": "Quel éditeur a créé les dictionnaires dont l'emblème est une semeuse qui souffle sur un pissenlit ?", "r": "Pierre Larousse", "f": ["Émile Littré", "Jules Ferry"], "e": "C'est <strong>Pierre Larousse</strong>. Sa devise est « Je sème à tout vent »."},
-      {"q": "Quel roi a imposé le français dans les textes officiels, en 1539 ?", "r": "François Ier", "f": ["Louis XIV", "Henri IV"], "e": "C'est <strong>François Ier</strong>, par l'ordonnance de Villers-Cotterêts. Avant, ces textes étaient souvent en latin."},
+      {"q": "Quel roi a imposé le français dans les textes officiels, en 1539 ?", "r": "François Ier", "f": ["Louis XIV", "Henri IV"], "e": "C'est <strong>François Ier</strong>, par l'ordonnance de Villers-Cotterêts. Avant, ces textes étaient souvent en latin. Aujourd'hui, son château de Villers-Cotterêts abrite la Cité internationale de la langue française : depuis 2023, ce musée et lieu de vie célèbre notre langue et l'œuvre de François Ier."},
     ],
     "oeuvre": [
       {"q": "Quel recueil de Guillaume Apollinaire réunit des poèmes dessinés, comme « Il pleut » ?", "r": "<em>Calligrammes</em>", "f": ["<em>Les Fables</em>", "<em>Les Misérables</em>"], "e": "C'est <strong><em>Calligrammes</em></strong>, publié en 1918. Les vers y prennent la forme de ce dont ils parlent."},

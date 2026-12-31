@@ -1,7 +1,7 @@
 {
  "app": "maths",
- "atelier": "v20",
- "maj": "2026-12-30T06:41:23.528Z",
+ "atelier": "v22",
+ "maj": "2026-12-31T15:32:04.153Z",
  "racines": [
   "QUIZ",
   "ARCHI_QUESTIONS",
@@ -490,6 +490,13 @@
    "f": [
     "C'est le maçon",
     "C'est le peintre"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Architect.png",
+     "\"Architecte à sa planche à dessin\", 1893"
+    ]
    ]
   },
   "qd3hfxo": {
