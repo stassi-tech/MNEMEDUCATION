@@ -1,7 +1,7 @@
 {
  "app": "sciences",
  "atelier": "v23",
- "maj": "2026-12-31T22:33:31.081Z",
+ "maj": "2026-12-31T22:38:55.666Z",
  "racines": [
   "B_ETATS",
   "B_EAU",
@@ -5049,6 +5049,13 @@
    "f": [
     "Il l'a essayé sur lui-même",
     "Il l'a essayé seulement sur un chien"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Rabies vaccination in Pasteur's clinic in Paris. Lithograph Wellcome L0003730.jpg",
+     "La vaccination contre la rage du jeune Joseph Meister"
+    ]
    ]
   },
   "q1tnfcgo": {
@@ -7751,6 +7758,13 @@
    "f": [
     "Il avait une carie",
     "Il s'était cassé la jambe"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Rabies vaccination in Pasteur's clinic in Paris. Lithograph Wellcome L0003730.jpg",
+     "La vaccination contre la rage du jeune Joseph Meister"
+    ]
    ]
   },
   "q16962yb": {
@@ -8261,6 +8275,13 @@
    "f": [
     "Il l'a mis au point contre la grippe",
     "Il l'a mis au point contre la varicelle"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Rabies vaccination in Pasteur's clinic in Paris. Lithograph Wellcome L0003730.jpg",
+     "La vaccination contre la rage du jeune Joseph Meister"
+    ]
    ]
   },
   "q15b836p": {
@@ -11699,6 +11720,13 @@
    "f": [
     "Il l'a sauvé de la grippe",
     "Il l'a sauvé de la varicelle"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Rabies vaccination in Pasteur's clinic in Paris. Lithograph Wellcome L0003730.jpg",
+     "La vaccination contre la rage du jeune Joseph Meister"
+    ]
    ]
   },
   "q1skpbef": {
@@ -17075,7 +17103,20 @@
    "imgC": [
     [
      "Rabies vaccination in Pasteur's clinic in Paris. Lithograph Wellcome L0003730.jpg",
-     ""
+     "La vaccination contre la rage du jeune Joseph Meister"
+    ]
+   ]
+  },
+  "q1k99tf0": {
+   "sansImages": [
+    "c:f:flu vaccination grippe 5116253616",
+    "q:dessin"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Rabies vaccination in Pasteur's clinic in Paris. Lithograph Wellcome L0003730.jpg",
+     "La vaccination contre la rage du jeune Joseph Meister"
     ]
    ]
   }
