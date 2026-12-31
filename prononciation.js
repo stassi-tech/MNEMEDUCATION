@@ -104,10 +104,27 @@ function fix(text, voice) {
   const INV_DIT = { il: 'tile', elle: 'telle', on: 'ton', ils: 'tiles', elles: 'telles' };
   /* v206 : les écritures choisies dans la page « Test phonétique », par famille de voix. Celles gardées sur cet appareil
      (localStorage) s'appliquent tout de suite ; celles que Stéphane m'envoie sont recopiées ici. */
-  const INV_PERSO = { tile: {}, colle: {} };
-  const persoInv = (f) => { let l = {}; try { l = JSON.parse(localStorage.getItem(`mnemo-phonetique-inv-${f}`) || '{}') || {}; } catch (e) {} return Object.assign({}, INV_PERSO[f], l); };
+  const INV_PERSO = {
+    tile: {},
+    /* Test phonétique du 31 déc. 2026, Charline (PC) : les versions de Stéphane, puis (*) mes propositions sur son modèle
+       « verbe + espace + til », pour celles qu'il a marquées sans version. */
+    colle: {
+      'fait-il': 'faitil',   /* validé par Stéphane sur smartphone */
+      'vient-il': 'vient til', 'devient-il': 'devient til', 'prend-il': 'prent til', 'comprend-il': 'comprend til',
+      'tient-il': 'tient til', 'connaît-il': 'connaît til', 'choisit-il': 'choisit til',
+      'avait-il': 'avait til', 'eut-il': 'eut til', 'apprend-on': 'apprent ton', 'écrit-elle': 'écrit telle', 'utilise-t-on': 'utilise ton', /* (*) */
+    },
+  };
+  /* ce que la voix canadienne du smartphone veut autrement que Charline (test du 31 déc. 2026) */
+  const INV_MOBILE = { 'eut-il': 'ut il', 'faisait-elle': 'faisaitel' };
+  const persoInv = (f) => { let l = {}; try { l = JSON.parse(localStorage.getItem(`mnemo-phonetique-inv-${f}`) || '{}') || {}; } catch (e) {} return Object.assign({}, INV_PERSO[f], f === 'colle' && SUR_MOBILE ? INV_MOBILE : {}, l); };
   window.MNEMO_SUR_MOBILE = SUR_MOBILE; window.MNEMO_FAMILLE_VOIX = familleVoix;
-  const inversionsDites = (t, voix) => { const F = familleVoix(voix), P = persoInv(F); return String(t).replace(/([\p{L}]+)-(?:t-)?(il|elle|on|ils|elles)(?![\p{L}'’-])/gu, (m, v, p) => {
+  /* 31 déc. 2026 (Stéphane) : Charline lit « Qu'avait-il » comme « Que avait-il » : pour elle (et les autres voix de
+     l'ordinateur, hors Hortense, Julie et Paul), on écrit le son « k » collé au mot suivant : « Kavait til », « Kécrit telle », « Kut til » (qu'eut-il). */
+  const quColle = (t, F) => (F === 'colle' && !SUR_MOBILE
+    ? String(t).replace(/\b([Qq])u['’]eu(?=t)/g, (m, q) => (q === 'Q' ? 'Ku' : 'ku')).replace(/\b([Qq])u['’](?=[aeiouyàâäéèêëîïôöûüœh])/g, (m, q) => (q === 'Q' ? 'K' : 'k'))
+    : String(t));
+  const inversionsDites = (t, voix) => { const F = familleVoix(voix), P = persoInv(F); return quColle(t, F).replace(/([\p{L}]+)-(?:t-)?(il|elle|on|ils|elles)(?![\p{L}'’-])/gu, (m, v, p) => {
     const perso = P[m.toLowerCase()];
     if (perso) return /^\p{Lu}/u.test(m) ? perso.charAt(0).toUpperCase() + perso.slice(1) : perso;
     let b = v;
@@ -116,7 +133,10 @@ function fix(text, voice) {
     else if (/ent$/i.test(v) && /^(ils|elles)$/.test(p) && !/^(sont|ont|vont|font)$/i.test(v)) b = `${v.slice(0, -3)}e`;
     else if (/[td]$/i.test(v)) { b = v.slice(0, -1); if (/^es$/i.test(b)) b = v[0] === 'E' ? 'È' : 'è'; else if (/[^é]e$/i.test(b) || /^e$/i.test(b)) b = `${b.slice(0, -1)}è`; }
     else return m;
-    if (F === 'colle') return `${b}t${({ ils: 'il', elles: 'elle' })[p] || p}`;   /* smartphone : « faitil », tout collé */
+    /* 31 déc. 2026 : les tests de Stéphane (Charline sur PC, voix canadienne sur smartphone) montrent que ces voix veulent
+       presque toujours « le verbe entier + espace + til » : « vient til », « aime telle », « mesure ton », « disent til ».
+       (Un « d » final s'entend « t » : « prent til ».) Les exceptions sont dans INV_PERSO. */
+    if (F === 'colle') return `${v.replace(/d$/, 't')} t${({ ils: 'il', elles: 'elle' })[p] || p}`;   /* smartphone : « faitil », tout collé */
     b = b.replace(/[aA][iî]$/, (x) => (x[0] === 'A' ? 'È' : 'è'));   /* comme dans affichage.js : reconnè-ton, fè-tile */
     return `${b}-${INV_DIT[p]}`;
   }); };
