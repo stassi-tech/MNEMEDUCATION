@@ -1321,6 +1321,9 @@ function sansInversion(texte) {
       const a7090 = (n) => { const t = n % 100, k = Math.floor(n / 1000) % 100; return (t >= 70 && t < 80) || t >= 90 || (n >= 1000 && ((k >= 70 && k < 80) || k >= 90)); };
       out = out.replace(/(?<![\p{L}\p{N},.\u00a0\u202f])(\d{1,3}(?:[\u00a0\u202f ]\d{3})+|\d{1,6})(?![\p{N}]|[,.]\d)/gu, (m, nb) => { const n = Number(nb.replace(/[\s\u00a0\u202f]/g, '')); return Number.isFinite(n) && n <= 999999 && a7090(n) ? enLettres(n) : m; });
     } catch (e) {}
+    /* 31 déc. 2026 (Stéphane, M511) : les vitesses et les signes d'opération se lisent en toutes lettres */
+    out = out.replace(/(\d)\s*km\s*\/\s*h\b/g, '$1 kilomètres par heure').replace(/(\d)\s*m\s*\/\s*s\b/g, '$1 mètres par seconde').replace(/\bkm\s*\/\s*h\b/g, 'kilomètres par heure')
+      .replace(/\s÷\s/g, ' divisé par ').replace(/\s×\s/g, ' fois ');
     /* unités : « 250 m » → « 250 mètres » (le singulier pour 0, 1 et les nombres à virgule plus petits que 2) */
     out = out.replace(reUnite, (m, nb, u) => { const v = Number(nb.replace(/[\s\u00a0\u202f]/g, '').replace(',', '.')); const L = UNITES[u]; return `${nb} ${v < 2 ? L[0] : L[1]}`; });
     /* 22 déc. 2026 (Stéphane) : l'atelier de prononciation a « Brueghel » (avec un h) ; le texte écrit souvent « Bruegel »,
@@ -1776,8 +1779,23 @@ function sansInversion(texte) {
       let n = 0; while (!ok() && k > 0.5 && n < 60) { k = Math.max(0.5, k - 0.05); pose(k); n += 1; }
     } catch (e) {}
   };
-  window.MNEMO_REMPLIT = remplit;
-  { let t = null; const relance = () => { clearTimeout(t); t = setTimeout(remplit, 350); };
+  /* 31 déc. 2026 (Stéphane, O621 : « la page est un peu vide ; centre davantage la réponse ») : une correction courte, sans
+     image, descend au milieu du tableau au lieu de rester collée en haut */
+  const centre = () => {
+    try {
+      const z = document.getElementById('nat-sentence'); if (!z) return;
+      const card = z.closest('.sentence-card, .nat-sentence-card'); if (!card || !card.offsetParent) return;
+      z.style.marginTop = '';
+      if (!z.querySelector('.mm-explic-tableau') || [...z.querySelectorAll('img, svg')].some((el) => !el.closest('button'))) return;
+      const btn = card.querySelector('[id$="listen-button"], .ecouter');
+      const lim = Math.min(card.getBoundingClientRect().bottom - 64, btn ? btn.getBoundingClientRect().top - 22 : 1e9);
+      const libre = lim - z.getBoundingClientRect().bottom;
+      if (libre > 120) z.style.marginTop = `${Math.round(Math.min(libre * 0.45, 260))}px`;
+    } catch (e) {}
+  };
+  const remplit0 = remplit;
+  window.MNEMO_REMPLIT = () => { remplit0(); centre(); };
+  { let t = null; const relance = () => { clearTimeout(t); t = setTimeout(() => { remplit(); centre(); }, 350); };
     const brancheR = () => { const z = document.getElementById('nat-sentence'); if (!z || z.__remplit) return; z.__remplit = true;
       new MutationObserver((ml) => { if (ml.some((m) => [...m.addedNodes].some((n) => n.nodeType === 1 && (n.matches?.('figure, .mm-figure, .mnemo-images, .mm-explic-tableau, svg, img') || n.querySelector?.('svg, img'))) || m.type === 'attributes')) relance(); }).observe(z, { childList: true, subtree: true });
       z.addEventListener('load', relance, true);   /* une image qui finit de se charger change la place prise */

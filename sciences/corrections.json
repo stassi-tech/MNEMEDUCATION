@@ -1,7 +1,7 @@
 {
  "app": "sciences",
- "atelier": "v21",
- "maj": "2026-12-30T20:14:11.125Z",
+ "atelier": "v23",
+ "maj": "2026-12-31T22:31:15.029Z",
  "racines": [
   "B_ETATS",
   "B_EAU",
@@ -17068,6 +17068,15 @@
    "f": [
     "On souffle dessus",
     "On la regarde"
+   ]
+  },
+  "qog1r1a": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Inoculation of Jean-Baptiste Jupille.jpg",
+     ""
+    ]
    ]
   }
  },

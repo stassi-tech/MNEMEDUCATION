@@ -86,7 +86,7 @@
    v42 : sur les boutons de l'accueil, en petit : combien de fois l'exercice a été fait et la moyenne (avec un compte)
 */
 /* v44 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v85';
+const APP_VERSION = 'v86';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -6765,11 +6765,41 @@ function reformuleEcriture(q) {
   const phrase = m[2].trim().replace(/…/, '........');
   q.enonce = `${m[1] || ''}Dans cette phrase : « ${phrase} », quelle est la bonne orthographe${lexicale ? ' lexicale' : ''} pour le mot manquant ?`;
 }
+/* 31 déc. 2026 (Stéphane, O621) : LES HOMOPHONES, rédigés comme il l'a fait dans l'atelier.
+   La question : « Ils … partis tôt. » Complète cette phrase avec un des deux homophones possibles.
+   L'explication commence par « Pour choisir entre « son » et « sont », … », et « C'est le verbe être » devient
+   « Cela te prouve qu'il s'agit du verbe être ». Sur le tableau, seul le mot étudié porte sa lettre rouge (et il s'écrit en bleu). */
+const platH = (t) => String(t || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const HOMO_Q = new Map();
+try {
+  [B_HOMO, B_HOMO2, B_HOMO3, B_HOMO4, B_HOMOLEX, B_HOMOLEX2, B_PARONYMES].forEach((B) => (B || []).forEach((x) => { if (x && typeof x.q === 'string') HOMO_Q.set(platH(x.q), 1 + ((x.f || []).length)); }));
+  const NOMBRES = { 2: 'deux', 3: 'trois', 4: 'quatre' };
+  const vers = { le: 'du', la: 'de la', "l'": "de l'", un: "d'un", une: "d'une", donc: 'de' };
+  [B_HOMO2, B_HOMO3, B_HOMO4].forEach((B) => (B || []).forEach((x) => {
+    if (!x || typeof x.e !== 'string' || /^\s*Pour choisir/.test(x.e)) return;
+    const mots = [x.r, ...(x.f || [])].map((w) => `« ${String(w).toLowerCase()} »`);
+    const liste = mots.length > 2 ? `${mots.slice(0, -1).join(', ')} et ${mots[mots.length - 1]}` : mots.join(' et ');
+    let e = x.e.replace(/ça marche ! C'est (le |la |l'|un |une |donc )/g, (m, a) => `ça marche ! Cela te prouve qu'il s'agit ${vers[a.trim()] || 'de'}${a.trim() === "l'" ? '' : ' '}`).replace(/ {2,}/g, ' ');
+    if (/^[A-ZÀ-Ý][a-zà-ÿ]/.test(e) && !/^(Je|Il|Elle|On|Ils|Elles|Tu|Nous|Vous)\b/.test(e.split(' ')[0]) ) e = e.charAt(0).toLowerCase() + e.slice(1);
+    else if (/^(Il|Elle|On|Ils|Elles|Tu|Nous|Vous|Je)\b/.test(e)) e = e.charAt(0).toLowerCase() + e.slice(1);
+    x.e = `Pour choisir entre ${liste}, ${e}`;
+    void NOMBRES;
+  }));
+} catch (e) {}
+function reformuleHomophone(q) {
+  if (!q || q.__homo || typeof q.enonce !== 'string') return;
+  const m = /^(\s*<span class="mm-cours">[^<]*<\/span>)?\s*([\s\S]+)$/.exec(q.enonce); if (!m) return;
+  const n = HOMO_Q.get(platH(m[2])); if (!n) return;
+  q.__homo = true;
+  const nb = { 2: 'deux', 3: 'trois', 4: 'quatre' }[n] || String(n);
+  q.enonce = `${m[1] || ''}« ${m[2].trim()} » Complète cette phrase avec un des ${nb} homophones possibles.`;
+}
 function showQuestion() {
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   nouvellesFleches();
   const q = game.questions[game.index];
   try { reformuleEcriture(q); } catch (e) {}
+  try { reformuleHomophone(q); } catch (e) {}
   game.essais = 0; game.repondu = false;
   clearTimeout(rapideMinuteur);
   $('nat-listen-button').classList.remove('hidden');
@@ -7873,6 +7903,7 @@ function citeListes(html) {
   }))).join('');
 }
 function presenteTableau(html) { return guillemetsInsecables(citeLettres(surligneTermes(citeListes(guillemette(html))))); }
+if (!document.getElementById('st-mot-homo')) { const st = document.createElement('style'); st.id = 'st-mot-homo'; st.textContent = '#nat-sentence .mot-homo{color:#8fd3ff;font-weight:700}'; document.head.appendChild(st); }
 const LEGENDE_TABLEAU = '<p class="legende-tableau">Sur le tableau : les mots et les morceaux de mots étudiés sont <strong>« entre guillemets »</strong> ; les lettres difficiles sont en <b class="lettre-rouge">rouge</b> ; les mots du cours sont en <span class="terme">jaune</span> : ce sont les notions à savoir définir, qui reviennent dans les quiz de cours.</p>';
 
 /* v13 : LES MÊMES LETTRES EN ROUGE DANS L'EXPLICATION QUE SUR LE MOT DU TABLEAU
@@ -7912,9 +7943,13 @@ function rougitCitations() {
     const g = mot.slice(Math.max(0, i - 2), i).replace(/^.*[^\p{L}]/u, ''), d = mot.slice(i + r.length, i + r.length + 2).replace(/[^\p{L}].*$/u, '');
     return { r: bas(r), g: bas(g), d: bas(d), entier: !g && !d };   /* 30 déc. 2026 : le mot entier est la réponse (« a ») */
   });
-  const rougit = (cite) => {
+  const qh = game.questions && game.questions[game.index];
+  const homo = !!(qh && (qh.__homo || /homophones? possibles/i.test(String(qh.enonce || '')))), motH = bas(mot.replace(/[^\p{L}'’-]/gu, ''));
+  const rougit0 = (cite) => {
     const b = bas(cite);
     if (motifs.some((m) => m.r === b)) return `<b class="lettre-rouge">${cite}</b>`;
+    /* homophones : seul le mot étudié (« sont ») reçoit sa lettre rouge, pas « étaient » */
+    if (homo && b !== motH) return cite;
     const marques = new Array(cite.length).fill(false);
     motifs.forEach((m) => {
       /* le morceau rouge, avec une ou deux lettres avant (sinon après) pour le retrouver au même endroit */
@@ -7938,6 +7973,7 @@ function rougitCitations() {
     });
     return out + (dedans ? '</b>' : '');
   };
+  const rougit = (cite) => { const r = rougit0(cite); return homo && bas(cite) === motH ? `<span class="mot-homo">${r}</span>` : r; };
   /* seulement dans les mots entre guillemets, hors balises déjà rouges */
   const marcheTexte = (n) => {
     if (n.nodeType === 1) { if (n.classList.contains('lettre-rouge') || n.classList.contains('mm-image-mot')) return; [...n.childNodes].forEach(marcheTexte); return; }

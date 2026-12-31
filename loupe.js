@@ -24,6 +24,9 @@
   .mnemo-loupe-btn { position:absolute; top:6px; left:6px; z-index:5; width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center;
     font-size:16px; line-height:1; cursor:pointer; background:rgba(0,0,0,.72); color:#fff; border:1px solid rgba(255,255,255,.7); box-shadow:0 1px 4px rgba(0,0,0,.35); padding:0; }
   @media (hover:hover) { .mnemo-loupe-btn:hover { transform:scale(1.1); } }
+  /* 31 déc. 2026 (Stéphane, M511 : « la loupe passe sur le camion, elle devrait être au-dessus ; descends ton camion ») */
+  .mnemo-loupe-haut { padding-top:36px !important; }
+  .mnemo-loupe-haut > .mnemo-loupe-btn { top:2px; }
   #mnemo-loupe { position:fixed; inset:0; z-index:100000; background:rgba(15,14,12,.92); display:none; align-items:center; justify-content:center; overflow:hidden; touch-action:none; }
   #mnemo-loupe.ouverte { display:flex; }
   #mnemo-loupe .ml-scene { max-width:96vw; max-height:90vh; display:flex; align-items:center; justify-content:center; transition:transform .18s ease-out; transform-origin:center center; }
@@ -127,7 +130,11 @@
     ['pointerdown', 'pointerup', 'mousedown'].forEach((t) => b.addEventListener(t, (e) => e.stopPropagation()));
     b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); ouvre(cadre); });
     cadre.appendChild(b);
+    cadre.classList.add('mnemo-loupe-haut'); aligne(cadre);
   };
+  /* la loupe, au-dessus de l'image, alignée sur son bord gauche */
+  const aligne = (cadre) => { try { const b = cadre.querySelector(':scope > .mnemo-loupe-btn'); const el = cible(cadre); if (!b || !el) return; const x = el.getBoundingClientRect().left - cadre.getBoundingClientRect().left; b.style.left = `${Math.max(0, Math.round(x))}px`; } catch (e) {} };
+  setInterval(() => document.querySelectorAll('.mnemo-loupe-haut').forEach(aligne), 700);
   let attente = null;
   const balaye = () => { attente = null; document.querySelectorAll(CADRES).forEach(equipe); };
   const plusTard = () => { if (!attente) attente = setTimeout(balaye, 350); };
