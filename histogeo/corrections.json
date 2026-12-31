@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
- "atelier": "v21",
- "maj": "2026-12-30T19:46:59.191Z",
+ "atelier": "v22",
+ "maj": "2026-12-30T20:26:22.541Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -11406,7 +11406,15 @@
    "f": [
     "C'est le Sahara",
     "Ce sont les Alpes"
-   ]
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Ganges River Delta, Bangladesh, India.jpg",
+     "Le delta du Gange vu par un satellite de la NASA"
+    ]
+   ],
+   "doc": null
   },
   "q1olzgbf": {
    "r": "Elles sont difficiles à habiter à cause du froid extrême",

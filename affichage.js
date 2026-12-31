@@ -617,7 +617,19 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
 
   })();
   window.MNEMO_INVERSE_NOMS = inverseNoms;
-  function sansInversion(texte) {
+  /* 31 déc. 2026 (Stéphane, O2031 : « la question est incompréhensible hors contexte ») : quelques énoncés écrits pour la suite
+   d'un diaporama, réécrits à l'affichage pour se comprendre seuls (dans le super quiz). L'énoncé d'origine reste dans le
+   programme : la question garde son numéro et tes réglages de l'atelier. */
+const MNEMO_REFORMULE = {
+  'Pourquoi est-ce que la règle 6 demande de réfléchir au sens ?':
+    'Après « de », comme dans « des pots de confiture » ou « une salade de fruits », pourquoi faut-il réfléchir au sens pour accorder le nom ?',
+};
+window.MNEMO_REFORMULE = MNEMO_REFORMULE;
+function sansInversion(texte) {
+  if (typeof texte === 'string') {
+    const m = texte.match(/^(\s*<span class="mm-cours">[^<]*<\/span>)?\s*([\s\S]*?)\s*$/);
+    if (m && MNEMO_REFORMULE[m[2]]) return (m[1] || '') + MNEMO_REFORMULE[m[2]];
+  }
     try { texte = inverseNoms(texte); } catch (e) {}
     if (typeof texte === 'string' && /st-ce qu'(il|elle|on|ils|elles) /.test(texte)) texte = avecInversion(texte);
     if (typeof texte !== 'string' || texte.indexOf('?') < 0 || !/-(?:t-)?(?:il|elle|ils|elles|on|je|tu|nous|vous)(?![A-Za-zÀ-ÿ-])/.test(texte)) return texte;
@@ -1377,11 +1389,19 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
     + '.mm-fit-d #nat-sentence > figure.mm-fit-cote{float:right;width:36% !important;max-width:36% !important;margin:6px 0 8px 18px !important}'
     + '.mm-fit-d #nat-sentence > figure.mm-fit-cote img{max-height:none !important;width:100% !important;height:auto !important}';
   document.head.appendChild(st);
-  let enCours = false, minuteur = 0;
+  let enCours = false, minuteur = 0, derniereCle = '';
   const trop = () => document.documentElement.scrollHeight - window.innerHeight;
   function ajuste() {
     const n = document.getElementById('nat-sentence'); const card = n && n.closest('.sentence-card');
     if (!n || !card || enCours) return;
+    /* v203 : si rien n'a changé depuis le dernier ajustement (même texte, mêmes images chargées, même fenêtre, mêmes
+       volets ouverts), on ne refait rien : sinon chaque ajustement, en déplaçant une figure, réveillait les autres
+       observateurs de la page, qui relançaient l'ajustement : l'image s'ouvrait et se refermait sans fin. */
+    const cle = [window.innerWidth, window.innerHeight, (n.querySelector('.mm-explic-tableau') || {}).textContent || '', n.querySelectorAll('img').length,
+      [...n.querySelectorAll('img')].filter((i) => i.complete).length, [...n.querySelectorAll('[aria-expanded]')].map((x) => x.getAttribute('aria-expanded')).join(''),
+      (n.querySelector('.mm-enonce') || {}).textContent || ''].join('|');
+    if (cle === derniereCle) return;
+    derniereCle = cle;
     enCours = true;
     try {
       /* on repart de zéro */
@@ -1417,12 +1437,18 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
         ex.dataset.fitFs0 = ex.style.fontSize || ''; ex.dataset.fitFs = '1';
         for (let k = 0.95; k >= 0.82 && trop() > 0; k -= 0.03) ex.style.fontSize = `${Math.round(f0 * k * 10) / 10}px`;
       }
-    } catch (e) {} finally { enCours = false; }
+    } catch (e) {} finally {
+      /* v203 (Stéphane, M403 : « l'image s'ouvre, se referme, en complète vibration ») : nos propres changements (classes,
+         tailles) déclenchaient à nouveau l'observateur, qui relançait l'ajustement, et ainsi de suite. On les oublie. */
+      if (obs) obs.takeRecords();
+      enCours = false;
+    }
   }
+  let obs = null;
   const plusTard = () => { clearTimeout(minuteur); minuteur = setTimeout(ajuste, 60); };
   const branche = () => {
     const n = document.getElementById('nat-sentence'); if (!n) { setTimeout(branche, 500); return; }
-    new MutationObserver(() => { if (!enCours) plusTard(); }).observe(n, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'aria-expanded'] });   /* 30 déc. 2026 : aussi quand on déplie la correction */
+    obs = new MutationObserver(() => { if (!enCours) plusTard(); }); obs.observe(n, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'aria-expanded'] });   /* 30 déc. 2026 : aussi quand on déplie la correction */
     n.addEventListener('load', (e) => { if (e.target.tagName === 'IMG') plusTard(); }, true);
   };
   window.addEventListener('resize', plusTard);
@@ -1440,7 +1466,12 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
   /* 29 déc. 2026 (Stéphane) : une majuscule accentuée (« À », « É ») est lue « A accent grave ». Pour la voix seulement,
      on l'écrit en minuscule : « à », « école » se lisent normalement. Le texte affiché garde ses majuscules. */
   const majAccents = (t) => String(t).replace(/[ÀÂÄÉÈÊËÎÏÔÖÙÛÜÇŒÆ]/g, (c) => c.toLowerCase());
-  const INV_DIT = { il: 'tile', elle: 'telle', on: 'ton', ils: 'tiles', elles: 'telles' };
+  /* 31 déc. 2026 (Stéphane) : sur le smartphone, la voix lisait « tile » à l'anglaise (une tuile) : « fait-il » devenait « fè-taïl ».
+     Sur téléphone et tablette, on écrit « till », qui se dit « til » en anglais comme en français. */
+  const SUR_MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test((typeof navigator !== 'undefined' && navigator.userAgent) || '');
+  const INV_DIT = SUR_MOBILE
+    ? { il: 'till', elle: 'telle', on: 'ton', ils: 'till', elles: 'telles' }
+    : { il: 'tile', elle: 'telle', on: 'ton', ils: 'tiles', elles: 'telles' };
   const inversionsDites = (t) => String(t).replace(/([\p{L}]+)-(?:t-)?(il|elle|on|ils|elles)(?![\p{L}'’-])/gu, (m, v, p) => {
     let b = v;
     if (/^est$/i.test(v)) return m;   /* « est-il », « est-elle » : déjà bien lus */
@@ -1461,8 +1492,11 @@ body.cache-lecture .home-savant.sorte-lecture { display:none !important; }
       .replace(/(?<![\d,.])(1?8)[\s\u00a0]+(euros?)(?![\p{L}])/gu, (m, n) => `${n === '8' ? 'huite' : 'dix-huite'} euros`);
     /* v201 : « en s'accompagnant » était lu « en seconde, accompagnant » (la voix prend « s » pour l'abréviation de seconde) :
        pour la voix seulement, on colle le « s » au verbe (« en saccompagnant »), ce qui se prononce pareil. */
+    /* v203 : noms propres mal lus (« Ötzi vit-il » entendu « six styles ») : écrits comme ils se disent, pour la voix seulement */
+    const MOTS_DITS = [[/\bÖtzi\b/g, 'Eutsi'], [/\bötzi\b/g, 'eutsi']];
+    const motsDits = (t) => MOTS_DITS.reduce((x, [re, d]) => x.replace(re, d), String(t));
     const enSeDit = (t) => String(t).replace(/\b([Ee]n) s['’](?=[a-zàâäéèêëîïôöûüœh])/g, '$1 s');
-    window.speak = function (t, ...a) { return s0.call(this, typeof t === 'string' ? majAccents(inversionsDites(eurosDits(enSeDit(t.replace(ETIQ, ''))))) : t, ...a); };
+    window.speak = function (t, ...a) { return s0.call(this, typeof t === 'string' ? majAccents(inversionsDites(eurosDits(enSeDit(motsDits(t.replace(ETIQ, '')))))) : t, ...a); };
     window.speak.__sansEtiquette = true;
   };
   branche();

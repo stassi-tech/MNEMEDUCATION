@@ -95,7 +95,12 @@ function fix(text, voice) {
   /* 29 déc. 2026 (Stéphane) : une majuscule accentuée (« À », « É ») est lue « A accent grave ». Pour la voix seulement,
      on l'écrit en minuscule : « à », « école » se lisent normalement. Le texte affiché garde ses majuscules. */
   const majAccents = (t) => String(t).replace(/[ÀÂÄÉÈÊËÎÏÔÖÙÛÜÇŒÆ]/g, (c) => c.toLowerCase());
-  const INV_DIT = { il: 'tile', elle: 'telle', on: 'ton', ils: 'tiles', elles: 'telles' };
+  /* 31 déc. 2026 (Stéphane) : sur le smartphone, la voix lisait « tile » à l'anglaise (une tuile) : « fait-il » devenait « fè-taïl ».
+     Sur téléphone et tablette, on écrit « till », qui se dit « til » en anglais comme en français. */
+  const SUR_MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test((typeof navigator !== 'undefined' && navigator.userAgent) || '');
+  const INV_DIT = SUR_MOBILE
+    ? { il: 'till', elle: 'telle', on: 'ton', ils: 'till', elles: 'telles' }
+    : { il: 'tile', elle: 'telle', on: 'ton', ils: 'tiles', elles: 'telles' };
   const inversionsDites = (t) => String(t).replace(/([\p{L}]+)-(?:t-)?(il|elle|on|ils|elles)(?![\p{L}'’-])/gu, (m, v, p) => {
     let b = v;
     if (/^est$/i.test(v)) return m;   /* « est-il », « est-elle » : déjà bien lus */
