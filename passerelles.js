@@ -203,7 +203,16 @@
       } else if (false) {
         if (!TOPIQUES_TROP_LARGES.test(n.toLowerCase())) motif.push({ re: new RegExp(`\\b${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i'), fort: true, type: 'theme' });
       } else {
-        motif.push({ re: new RegExp(`(^|[^A-Za-z-])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![A-Za-z-])`), fort: false, type: 'nom' });
+        /* 1er janv. 2027 (Stéphane : « le diaporama d'Auguste n'a rien à voir avec Auguste Chevalier ») : un nom d'un seul mot
+           (Auguste) ne renvoie pas quand il fait partie d'un autre nom (Philippe Auguste, Auguste Chevalier), et il faut en plus
+           qu'un autre nom propre du diaporama (Rome, Octave…) soit dans la question ou la correction */
+        const seul = !/\s/.test(n);
+        const reN = seul ? new RegExp(`(^|[^A-Za-z-])(?<![A-Z][a-z]+ )${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![A-Za-z-])(?! [A-Z])`) : new RegExp(`(^|[^A-Za-z-])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![A-Za-z-])`);
+        motif.push({ re: reN, fort: false, type: 'nom' });
+        if (seul) {
+          const ctx = [...new Set((sansAcc(String(s.texte)).match(/\b[A-Z][a-z]{3,}\b/g) || []).filter((w) => w !== n && !MOTS_VIDES.has(w.toLowerCase()) && !/^(Dans|Pour|Mais|Avec|Quand|Puis|Alors|Comme|Cette|Elle|Elles|Nous|Vous|Leur|Leurs|Chez|Sous|Sans|Apres|Avant|Depuis|Pendant|Enfin|Aujourd|Voici|Voila|Tout|Tous|Toute|Toutes|Mon|Ton|Son|Notre|Votre|Celui|Celle|Ceux|Ainsi|Donc|Ensuite|Encore|Parce|Lorsque|Chaque|Plus|Moins|Tres|Bien|Bonjour)$/.test(w)))];
+          motif.ctx = ctx;
+        }
         const mots = n.replace(/[()]/g, ' ').split(/[\s'-]+/).filter((w) => /^[A-Z][A-Za-z]+$/.test(w) && w.length >= 4 && !MOTS_VIDES.has(w.toLowerCase()) && !/^[IVXL]+$/.test(w));
         const dernier = mots[mots.length - 1];
         if (dernier && mots.length >= 1 && n.split(/\s+/).length > 1) motif.push({ re: new RegExp(`(^|[^A-Za-z-])${dernier}(?![A-Za-z-])(?! [A-Z])`), fort: false, type: 'nom' });
@@ -216,8 +225,9 @@
     const q = sansAcc(`${texteQ} ${texteR}`), e = sansAcc(texteE), vus = new Set(), out = [];
     cibles().forEach((c) => {
       if (vus.has(c.nom)) return;
-      const dansQ = c.motif.some((m) => m.re.test(q));
-      const dansE = !dansQ && c.motif.some((m) => m.type === 'nom' && m.re.test(e));
+      let dansQ = c.motif.some((m) => m.re.test(q));
+      let dansE = !dansQ && c.motif.some((m) => m.type === 'nom' && m.re.test(e));
+      if ((dansQ || dansE) && c.motif.ctx) { const tout = `${q} ${e}`; if (!c.motif.ctx.some((w) => new RegExp(`(^|[^A-Za-z])${w}(?![A-Za-z])`).test(tout))) { dansQ = false; dansE = false; } }
       if (dansQ || dansE) { vus.add(c.nom); out.push({ ...c, poids: (dansQ ? 2 : 1) + (c.motif[0].type === 'nom' ? 0.5 : 0) }); }
     });
     return out.sort((a, b) => b.poids - a.poids).slice(0, 2);

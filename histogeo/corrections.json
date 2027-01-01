@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
- "atelier": "v23",
- "maj": "2026-12-31T22:02:16.172Z",
+ "atelier": "v24",
+ "maj": "2027-01-01T08:04:13.327Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -14210,6 +14210,19 @@
     [
      "Geolocalisation.png",
      "Principe de géolocalisation avec GPS. Données transmises en temps réel par satellite télécom ou GSM/GPRS"
+    ]
+   ]
+  },
+  "q1pavaxv": {
+   "q": "Quelle est la capitale de la région Grand Est ?",
+   "p": "La capitale de la région Grand Est est <strong>Strasbourg</strong>.",
+   "x": "Strasbourg se trouve en Alsace, au bord du Rhin, tout près de l'Allemagne. Le Parlement européen y siège.",
+   "e": "<span class=\"mnemo-phrase\">La capitale de la région Grand Est est <strong>Strasbourg</strong>.</span> Strasbourg se trouve en Alsace, au bord du Rhin, tout près de l'Allemagne. Le Parlement européen y siège.",
+   "imgQ": [],
+   "imgC": [
+    [
+     "Strasbourg Cathedral Exterior - Diliff.jpg",
+     "La cathédrale de Strasbourg"
     ]
    ]
   }
