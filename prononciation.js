@@ -39,6 +39,8 @@ const PRON_COMMUNE = {
   'grandes écoles': 'grande zécoles', 'grandes école': 'grande zécole', 'grandes entreprises': 'grande zentreprises', 'grandes étapes': 'grande zétapes', 'grandes inventions': 'grande zinventions', 'grandes îles': 'grande zîles', 'grandes idées': 'grande zidées',
   /* 1er janv. 2027 (Stéphane, H1162 « c'est pour cela qu'on a appelé… » : la liaison en n après « on » ne se faisait pas) */
   'on a': 'on na', "qu'on a": "qu'on na", 'on avait': 'on navait', "qu'on avait": "qu'on navait",
+  /* 1er janv. 2027 (Stéphane, G18 : « parce qu'un texte » : la voix disait « qu'une texte ») : « un » détaché de l'apostrophe */
+  "qu'un": "qu' un", "lorsqu'un": "lorsqu' un", "puisqu'un": "puisqu' un", "jusqu'à un": "jusqu'à un",
 };
 const PRON_PAR_VOIX = {
   'français france': { 'paul': '' },
