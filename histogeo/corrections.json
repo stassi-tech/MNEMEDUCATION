@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
- "atelier": "v27",
- "maj": "2027-01-01T14:00:59.878Z",
+ "atelier": "v32",
+ "maj": "2027-01-01T21:58:41.204Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -5566,6 +5566,13 @@
    "f": [
     "Ils se proclament Comité de salut public",
     "Ils se proclament Convention"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Serment du Jeu de Paume - Jacques-Louis David.jpg",
+     "Le Serment du Jeu de Paume, Jacques-Louis David, 1791, Musée Carnavalet, Paris"
+    ]
    ]
   },
   "q19xnyqt": {
@@ -6696,6 +6703,13 @@
    "f": [
     "Ce sont les rois",
     "Ce sont les esclaves"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Réveil du Tiers État.jpg",
+     "Réveil du Tiers État, vers 1789"
+    ]
    ]
   },
   "qwd1pc0": {
@@ -6703,6 +6717,13 @@
    "f": [
     "C'est la noblesse",
     "C'est le clergé"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Réveil du Tiers État.jpg",
+     "Réveil du Tiers État, vers 1789"
+    ]
    ]
   },
   "q2yqlc8": {
@@ -7228,6 +7249,13 @@
    "f": [
     "Elle repose à Versailles",
     "Elle repose au Louvre"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Panthéon, Paris 25 March 2012.jpg",
+     "Le Panthéon à Paris"
+    ]
    ]
   },
   "qmvg9zp": {
@@ -7417,6 +7445,13 @@
    "f": [
     "Il a sculpté la tour Eiffel",
     "Il a sculpté la Marianne de Paris"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "LionBelfort.jpg",
+     "Bartholdi, \"Le Lion de Belfort\", 1879"
+    ]
    ]
   },
   "qjmerkh": {
@@ -7508,6 +7543,14 @@
    "f": [
     "Elle porte une couronne",
     "Elle porte un casque"
+   ],
+   "q": "Quel bonnet Marianne porte-t-elle ?",
+   "imgQ": [],
+   "imgC": [
+    [
+     "Marianne - symbol of French Republic.jpg",
+     "  Buste ancien de Marianne"
+    ]
    ]
   },
   "q2w6tkv": {
@@ -9139,6 +9182,13 @@
    "f": [
     "Ce sont seulement les nobles",
     "Ce sont les maires de toutes les communes"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Serment du Jeu de Paume - Jacques-Louis David.jpg",
+     "Le Serment du Jeu de Paume, Jacques-Louis David, 1791, Musée Carnavalet, Paris"
+    ]
    ]
   },
   "q1f0ais1": {
@@ -9146,6 +9196,13 @@
    "f": [
     "Ils jurent d'obéir toujours au roi",
     "Ils jurent de partir en guerre contre l'Angleterre"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Serment du Jeu de Paume - Jacques-Louis David.jpg",
+     "Le Serment du Jeu de Paume, Jacques-Louis David, 1791, Musée Carnavalet, Paris"
+    ]
    ]
   },
   "q1pcj1mb": {
@@ -9181,7 +9238,14 @@
    "f": [
     "Ils ont prêté serment dans la galerie des Glaces, à Versailles",
     "Ils ont prêté serment dans la cathédrale Notre-Dame de Paris"
-   ]
+   ],
+   "imgQ": [
+    [
+     "Serment du Jeu de Paume - Jacques-Louis David.jpg",
+     "Le Serment du Jeu de Paume, Jacques-Louis David, 1791, Musée Carnavalet, Paris"
+    ]
+   ],
+   "imgC": []
   },
   "q12vvpp8": {
    "r": "Elle a été composée à Strasbourg",
@@ -9244,7 +9308,14 @@
    "f": [
     "Elles reposent à Versailles",
     "Elles reposent à Notre-Dame de Paris"
-   ]
+   ],
+   "imgQ": [
+    [
+     "Panthéon, Paris 25 March 2012.jpg",
+     "Le Panthéon à Paris"
+    ]
+   ],
+   "imgC": []
   },
   "q10loela": {
    "r": "Ils doivent y aller de six à treize ans",
@@ -9279,6 +9350,13 @@
    "f": [
     "On lit « Liberté, Égalité, Fraternité »",
     "On lit « L'État, c'est moi »"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Panthéon, Paris 25 March 2012.jpg",
+     "Le Panthéon à Paris"
+    ]
    ]
   },
   "q1xmzhwn": {
@@ -9286,6 +9364,13 @@
    "f": [
     "On le voit sur le drapeau tricolore",
     "On le voit seulement au musée du Louvre"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Marianne - symbol of French Republic.jpg",
+     "  Buste ancien de Marianne"
+    ]
    ]
   },
   "qioh0r": {
@@ -9349,7 +9434,14 @@
    "f": [
     "Elle célèbre la victoire de 1918",
     "Elle célèbre la naissance de Napoléon"
-   ]
+   ],
+   "imgQ": [
+    [
+     "Eiffelturm.JPG",
+     "Le Tour Eiffel à Paris"
+    ]
+   ],
+   "imgC": []
   },
   "q1clftmw": {
    "r": "C'était un chien enragé",
@@ -13074,6 +13166,21 @@
    "f": [
     "Ce sont la couronne, le château de Versailles, le sceptre, la fleur de lys et le trône du roi",
     "Ce sont la tour Eiffel, le croissant, le béret, le camembert et la baguette de pain"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Marianne - symbol of French Republic.jpg",
+     "  Buste ancien de Marianne"
+    ],
+    [
+     "Drapeau de la France.png",
+     "Le drapeau français"
+    ],
+    [
+     "Fly over Bastille Day 2017.jpg",
+     "Défilé militaire du 14 juillet"
+    ]
    ]
   },
   "q13bfzsk": {
@@ -14244,6 +14351,78 @@
     [
      "Jean Léon Gérôme - Chariot Race - 1983.380 - Art Institute of Chicago.jpg",
      "Jean-Léon Gérôme, \"Course de chars\", 1876 "
+    ]
+   ]
+  },
+  "ql6cqkp": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Eiffelturm.JPG",
+     "Le Tour Eiffel à Paris"
+    ]
+   ]
+  },
+  "q1ys4cav": {
+   "imgQ": [
+    [
+     "Tour Eiffel Wikimedia Commons.jpg",
+     ""
+    ]
+   ],
+   "imgC": []
+  },
+  "qweimc2": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Panthéon, Paris 25 March 2012.jpg",
+     "Le Panthéon à Paris"
+    ]
+   ]
+  },
+  "qcr73vk": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Panthéon, Paris 25 March 2012.jpg",
+     "Le Panthéon à Paris"
+    ]
+   ]
+  },
+  "q16iyc9o": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Badinter 2001 (cropped).jpg",
+     "Robert Badinter au premier Congrès Mondial contre la Peine de Mort, 2001"
+    ]
+   ]
+  },
+  "qxf2zl2": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Badinter 2001 (cropped).jpg",
+     "Robert Badinter au premier Congrès Mondial contre la Peine de Mort, 2001"
+    ]
+   ]
+  },
+  "q7tblnb": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Marianne - symbol of French Republic.jpg",
+     "  Buste ancien de Marianne"
+    ]
+   ]
+  },
+  "q11n65s6": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "1660 blk 19329 zoom.png",
+     "William Rush, \"Justice\", 1812"
     ]
    ]
   }
