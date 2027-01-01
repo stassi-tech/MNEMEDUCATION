@@ -1990,7 +1990,10 @@ function sansInversion(texte) {
     q.__etiq = true;
   }
   const st = document.createElement('style');
-  st.textContent = '.mc-etiq-ex{display:block;text-align:center;color:#ff9ec7;font:600 .5em system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:0 0 .5em}';
+  st.textContent = '.mc-etiq-ex{display:block;text-align:center;color:#ff9ec7;font:600 .5em system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:0 0 .5em}'
+    /* 1er janv. 2027 (Stéphane, O2048 : « il faut déjà enlever "question culturelle" » dans la correction) : l'étiquette rose se
+       voit pendant la question ; dès que la correction s'écrit au tableau, elle disparaît */
+    + '#nat-sentence:has(.mm-explic-tableau) .mm-cours, #nat-sentence:has(.mm-explic-tableau) .mc-etiq-ex, #nat-sentence:has(.tx-explic) .mm-cours{display:none !important}';
   document.head.appendChild(st);
   function branche() {
     if (typeof window.showQuestion !== 'function' || window.showQuestion.__etiq) return;

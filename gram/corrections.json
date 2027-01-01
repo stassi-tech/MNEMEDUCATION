@@ -1,7 +1,7 @@
 {
  "app": "gram",
- "atelier": "v31",
- "maj": "2027-01-01T19:28:37.552Z",
+ "atelier": "v32",
+ "maj": "2027-01-01T20:01:45.527Z",
  "racines": [
   "SAVANTS",
   "BILANS",
@@ -35,6 +35,13 @@
    "f": [
     "Il a publié un livre de recettes",
     "Il a publié un atlas de la France"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Claude Favre de Vaugelas - Versailles MV 2891.png",
+     "Claude Fabre, seigneur de Vaugelas (1585-1650), grammairien, membre de l’Académie française"
+    ]
    ]
   },
   "q1dtydfz": {
@@ -42,6 +49,13 @@
    "f": [
     "C'est la bonne façon d'utiliser un outil",
     "C'est la politesse à table"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Claude Favre de Vaugelas - Versailles MV 2891.png",
+     "Claude Fabre, seigneur de Vaugelas (1585-1650), grammairien, membre de l’Académie française"
+    ]
    ]
   },
   "q6aent7": {
@@ -49,7 +63,9 @@
    "f": [
     "C'est Napoléon",
     "C'est Charlemagne"
-   ]
+   ],
+   "imgQ": [],
+   "imgC": []
   },
   "q1g4r3il": {
    "r": "Il s'accorde avec le nom « fleurs »",
@@ -64,7 +80,14 @@
    "f": [
     "Il a traduit les fables de La Fontaine",
     "Il a traduit la Bible"
-   ]
+   ],
+   "imgQ": [
+    [
+     "Claude Favre de Vaugelas - Versailles MV 2891.png",
+     "Claude Fabre, seigneur de Vaugelas (1585-1650), grammairien, membre de l’Académie française"
+    ]
+   ],
+   "imgC": []
   },
   "qelbn3z": {
    "r": "Ils ont publié la Grammaire générale et raisonnée",
@@ -756,6 +779,15 @@
   },
   "qda98qj": {
    "q": "À quel groupe appartient le verbe « finir », qui fait « nous finissons » ?"
+  },
+  "q1d5366f": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Claude Favre de Vaugelas - Versailles MV 2891.png",
+     "Claude Fabre, seigneur de Vaugelas (1585-1650), grammairien, membre de l’Académie française"
+    ]
+   ]
   }
  },
  "ajouts": []
