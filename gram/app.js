@@ -52,7 +52,7 @@ function versLeTableau() {
    v122 : la voix traduit en phrases les « + » et les « = » des formules (voir formulesEnMots).
    v121 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation,
    fiche du joueur, scores) ; le choix droitier / gaucher est aussi dans Mes paramètres techniques.*/
-const APP_VERSION = 'v172';
+const APP_VERSION = 'v173';
 
 const $ = (id) => document.getElementById(id);
 
@@ -955,6 +955,8 @@ const PRON_COMMUNE = {
   'grandes écoles': 'grande zécoles', 'grandes école': 'grande zécole', 'grandes entreprises': 'grande zentreprises', 'grandes étapes': 'grande zétapes', 'grandes inventions': 'grande zinventions', 'grandes îles': 'grande zîles', 'grandes idées': 'grande zidées',
   /* 1er janv. 2027 (Stéphane, H1162 « c'est pour cela qu'on a appelé… » : la liaison en n après « on » ne se faisait pas) */
   'on a': 'on na', "qu'on a": "qu'on na", 'on avait': 'on navait', "qu'on avait": "qu'on navait",
+  /* 1er janv. 2027 (Stéphane, G18 : « parce qu'un texte » : la voix disait « qu'une texte ») : « un » détaché de l'apostrophe */
+  "qu'un": "qu' un", "lorsqu'un": "lorsqu' un", "puisqu'un": "puisqu' un", "jusqu'à un": "jusqu'à un",
   /* 7 déc. 2026 : signalés par Stéphane (mots lus à l'anglaise, liaisons oubliées) */
   'mœurs': 'meurs', 'moeurs': 'meurs', 'multiplications': 'multiplicassion', 'logarithmes': 'logaritme', 'logarithme': 'logaritme',
   'cent ans': 'sen tan', 'cents ans': 'sen zan', 'un an': 'un nan',
