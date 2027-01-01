@@ -833,7 +833,27 @@
       if (typeof window.MNEMO_FABRIQUE === 'function') { try { const L = window.MNEMO_FABRIQUE(o, false); if (L && L.length) { g.questions = L; g.index = 0; showQuestion(); return true; } } catch (e) {} }
       return !!(g.questions && g.questions.length);
     }
-    window.MNEMO_SQ = { montre, montreQuestion, prepare, pret: false };
+    /* 1er janv. 2027 : une série de questions (le questionnaire d'un diaporama de MNEMOGRAM), posée dans cette page comme
+       les questions de l'appli : tableau, boutons verts, correction, et l'écran des résultats ; fin(score, total) à la fin */
+    async function montreSerie(L, titre, fin) {
+      await prepare(); accroche();
+      if ('speechSynthesis' in window) speechSynthesis.cancel();
+      const Q = ev('QUIZ'), g = ev('game');
+      if (!Q || !g || !L || !L.length || typeof openGame !== 'function' || typeof startGame !== 'function') return false;
+      L.forEach((o) => { try { placeImage(o); } catch (e) {} });
+      Q.__sq = L.slice(); openGame({ quiz: '__sq', n: L.length, titre }); startGame();
+      if (typeof window.MNEMO_FABRIQUE === 'function') {
+        try { const Z = []; L.forEach((o) => { const x = window.MNEMO_FABRIQUE(o, false); if (x && x.length) Z.push(...x); }); if (Z.length) { g.questions = Z; g.index = 0; showQuestion(); } } catch (e) {}
+      }
+      const sr = ev('showResults');
+      if (typeof sr === 'function' && !sr.__serie) {
+        const sr2 = function () { const r = sr.apply(this, arguments); try { const g2 = ev('game'); if (window.__mnemoFinSerie) { const f = window.__mnemoFinSerie; window.__mnemoFinSerie = null; f(g2.score, g2.questions.length); } } catch (e) {} return r; };
+        sr2.__serie = true; try { window.__f = sr2; (0, eval)('showResults = window.__f'); delete window.__f; } catch (e) {}
+      }
+      window.__mnemoFinSerie = fin || null;
+      return !!(g.questions && g.questions.length);
+    }
+    window.MNEMO_SQ = { montre, montreQuestion, montreSerie, prepare, pret: false };
     const go = () => setTimeout(() => prepare().then(() => { window.MNEMO_SQ.pret = true; }), 600);
     if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
   })();
@@ -867,7 +887,16 @@
       return { q: net(q.enonce || q.q || ''), r: net(String(q.bonne ?? q.rep ?? '')), iq: L.filter((x) => x.z === 'q'), ic: L.filter((x) => x.z === 'c') };
     } catch (e) { return null; } finally { window.__mnemoSansEnlever = false; }
   }
-  window.MNEMO_CORRECTIONS = { vueVivante, allerA, inventaire, applique, figureDoc, urlImage, cle: (x) => CLES.get(x), version: 'v16' };
+  /* 1er janv. 2027 (Stéphane : « les questionnaires qui suivent les diaporamas doivent se présenter exactement comme le super
+     quiz ») : les images de la correction d'une question de diaporama de MNEMOGRAM (images vues et images de l'atelier),
+     pour les passer à la page qui pose les questions */
+  const imagesCorrection = (q, r) => {
+    const L = [], vus = new Set(), pose = (d) => { if (!d || !d[0]) return; const k = String(nomImage(d[0])).replace(/_/g, ' '); if (vus.has(k)) return; vus.add(k); L.push([d[0], d[1] || '']); };
+    try { const x = imageAtelierDe(q || ''); if (x && x.docs) x.docs.forEach(pose); } catch (e) {}
+    try { const v = imageVueDe(q, r); if (v && v.d) v.d.forEach(pose); } catch (e) {}
+    return L;
+  };
+  window.MNEMO_CORRECTIONS = { imagesCorrection, vueVivante, allerA, inventaire, applique, figureDoc, urlImage, cle: (x) => CLES.get(x), version: 'v16' };
   surveilleImagesLocales();
   if (ATELIER) return;
   brancheImages();

@@ -52,7 +52,7 @@ function versLeTableau() {
    v122 : la voix traduit en phrases les « + » et les « = » des formules (voir formulesEnMots).
    v121 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation,
    fiche du joueur, scores) ; le choix droitier / gaucher est aussi dans Mes paramètres techniques.*/
-const APP_VERSION = 'v170';
+const APP_VERSION = 'v171';
 
 const $ = (id) => document.getElementById(id);
 
@@ -8633,7 +8633,73 @@ function diapoQuizConstruit() {
     </div>`);
   $('dq-close').addEventListener('click', () => $('diapo-quiz').classList.add('hidden'));
 }
+/* 1er janv. 2027 (Stéphane : « les questionnaires qui suivent les diaporamas ne se présentent plus comme les questions des
+   applications et du super quiz ; il faut qu'ils se présentent exactement comme le super quiz ») : les questions d'un diaporama
+   de MNEMOGRAM se posent maintenant en plein écran, dans la page des questions de MNEMOTEXTES (celle qu'utilise aussi le super
+   quiz pour la grammaire) : tableau, écriture cursive, boutons verts, correction avec ses images, écran des résultats.
+   Le score est toujours enregistré dans le bilan de progression. L'ancienne petite fenêtre reste en secours. */
+function diapoQuizCadre(sav) {
+  let box = $('dq-plein');
+  if (!box) {
+    document.body.insertAdjacentHTML('beforeend', `<div id="dq-plein" style="position:fixed;inset:0;z-index:9000;background:#efe7d8;display:flex;flex-direction:column">
+      <div style="display:flex;align-items:center;gap:10px;padding:6px 12px;background:#fffdf8;border-bottom:1px solid #e3d6bf;font:600 15px system-ui,sans-serif;color:#5b4327">
+        <span id="dq-plein-titre" style="flex:1"></span>
+        <button type="button" id="dq-plein-film" style="padding:5px 12px;border-radius:16px;border:1px solid #c9b99f;background:#fff;cursor:pointer">🎬 Revoir le diaporama</button>
+        <button type="button" id="dq-plein-x" style="padding:5px 12px;border-radius:16px;border:1px solid #c9b99f;background:#fff;cursor:pointer">✕ Fermer</button></div>
+      <iframe id="dq-plein-cadre" title="Questions sur le diaporama" style="flex:1;border:0;width:100%"></iframe></div>`);
+    box = $('dq-plein');
+    box.style.position = 'fixed';
+    $('dq-plein-x').addEventListener('click', () => { box.style.display = 'none'; $('dq-plein-cadre').src = 'about:blank'; });
+  }
+  $('dq-plein-fin')?.remove();
+  $('dq-plein-titre').textContent = `❓ Questions sur le diaporama : ${sav.nom}`;
+  $('dq-plein-film').onclick = () => { box.style.display = 'none'; $('dq-plein-cadre').src = 'about:blank'; diapoLance(sav, { depuis: 'parcours' }); };
+  box.style.display = 'flex';
+  const fr = $('dq-plein-cadre');
+  const mel = (a) => { const b = a.slice(); for (let k = b.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [b[k], b[j]] = [b[j], b[k]]; } return b; };
+  const C = window.MNEMO_CORRECTIONS;
+  const L = mel(sav.questions).map((q) => {
+    const o = { q: q.q, r: q.r, f: (q.f || []).slice(), e: q.e || '' };
+    if (q.v) o.voix = q.v;
+    const ims = C && C.imagesCorrection ? C.imagesCorrection(q.q, q.r) : [];
+    if (ims.length) { o.doc = ims[0]; if (ims.length > 1) o.docs = ims.slice(1, 3); o.docOu = 'c'; }
+    return o;
+  });
+  fr.onload = async () => {
+    if (!/textes/.test(fr.src)) return;
+    let w = null;
+    for (let i = 0; i < 100; i += 1) { w = fr.contentWindow; if (w && w.MNEMO_SQ && w.MNEMO_SQ.pret) break; await new Promise((r) => setTimeout(r, 150)); }
+    if (!w || !w.MNEMO_SQ || !w.MNEMO_SQ.montreSerie) { box.style.display = 'none'; diapoQuizPetit(sav); return; }
+    const ok = await w.MNEMO_SQ.montreSerie(L, sav.nom, (score, total) => {
+      try { if (typeof saveScore === 'function') saveScore({ jeu: `Diaporama : ${sav.nom}`, exercice: diapoEntreeParcours(sav)?.e.jeu, niveau: 0, score, total, erreurs: [], parNature: {}, date: new Date().toISOString() }); } catch (e) {}
+      /* l'écran du score, par-dessus la page des questions */
+      const fin = document.createElement('div');
+      fin.id = 'dq-plein-fin';
+      fin.style.cssText = 'position:absolute;inset:44px 0 0 0;display:flex;align-items:center;justify-content:center;background:rgba(239,231,216,.96)';
+      fin.innerHTML = `<div style="background:#fffdf8;border:1px solid #e3d6bf;border-radius:14px;padding:26px 30px;max-width:520px;text-align:center;font:16px system-ui,sans-serif;color:#3b2a18;box-shadow:0 10px 30px rgba(0,0,0,.15)">
+        <p style="font-size:1.5rem;font-weight:700;margin:0 0 8px">${score} bonne${score > 1 ? 's' : ''} réponse${score > 1 ? 's' : ''} sur ${total}</p>
+        <p style="margin:0 0 18px">${score === total ? 'Un sans-faute : bravo !' : score >= Math.ceil(total * 0.6) ? 'Très bien ! Revois le diaporama pour tout retenir.' : 'Revois le diaporama, puis réessaie : tu feras mieux !'}</p>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          <button type="button" data-a="revoir" style="padding:8px 14px;border-radius:18px;border:1px solid #c9b99f;background:#fff;cursor:pointer">🎬 Revoir le diaporama</button>
+          <button type="button" data-a="encore" style="padding:8px 14px;border-radius:18px;border:1px solid #c9b99f;background:#fff;cursor:pointer">⟲ Refaire les questions</button>
+          <button type="button" data-a="fermer" style="padding:8px 14px;border-radius:18px;border:1px solid #c9b99f;background:#fff;cursor:pointer">✕ Fermer</button></div></div>`;
+      box.appendChild(fin);
+      fin.querySelector('[data-a="revoir"]').onclick = () => $('dq-plein-film').click();
+      fin.querySelector('[data-a="encore"]').onclick = () => diapoQuizCadre(sav);
+      fin.querySelector('[data-a="fermer"]').onclick = () => $('dq-plein-x').click();
+    });
+    if (!ok) { box.style.display = 'none'; diapoQuizPetit(sav); }
+  };
+  fr.src = `../textes/index.html?sq=1&t=${Date.now()}`;
+}
 function diapoQuiz(sav) {
+  if (!sav || !sav.questions) return;
+  if (typeof diapoFilm !== 'undefined' && diapoFilm.actif) diapoFerme(true);
+  $('diapo-picker')?.classList.add('hidden');
+  try { diapoQuizCadre(sav); return; } catch (e) { console.warn(e); }
+  diapoQuizPetit(sav);
+}
+function diapoQuizPetit(sav) {
   if (!sav || !sav.questions) return;
   if (typeof diapoFilm !== 'undefined' && diapoFilm.actif) diapoFerme(true);
   $('diapo-picker')?.classList.add('hidden');

@@ -2028,6 +2028,10 @@ function sansInversion(texte) {
     + 'html.mnemo-c-police #nat-sentence .mm-explic-tableau{font-family:var(--mnemo-c-police) !important}'
     /* 1er janv. 2027 (Stéphane, T1246 : « tout en bleu, comme toutes les questions ») : dans la question, aucun mot en blanc ni en jaune */
     + '#nat-sentence .mm-enonce strong, #nat-sentence .mm-enonce b, #nat-sentence .mm-enonce .terme, #nat-sentence .mm-enonce .mnemo-jaune{color:inherit !important;font-weight:inherit !important}'
+    /* 1er janv. 2027 (Stéphane, O32 : le t de « chocolat » restait blanc au lieu d'être rouge) : la lettre rouge reste rouge dans la
+       question ; et les deux couleurs que l'atelier des questions sait poser (balises <rouge> et <bleu>) valent dans toutes les applis */
+    + '#nat-sentence .lettre-rouge, #nat-sentence .mm-enonce .lettre-rouge, #nat-sentence .mm-enonce b.lettre-rouge{color:#ff1f1f !important}'
+    + '#nat-sentence .mnemo-bleu, .mnemo-bleu{color:#8fd3ff !important}'
     + '#nat-sentence .mm-enonce .mm-cours, #nat-sentence .mm-enonce .mm-contexte + .x{font-family:Arial,sans-serif !important}'
     + '#nat-sentence .mm-enonce .mm-titre-q{font-style:normal !important;text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}';
   (document.head || document.documentElement).appendChild(st);
