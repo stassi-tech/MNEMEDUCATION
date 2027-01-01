@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Atelier de textes — Mneméducation</title>
+<title>Atelier des diaporamas — Mneméducation</title>
 <style>
 :root{--bg:#f6f4ef;--card:#fff;--ink:#222;--muted:#6b6b6b;--line:#ddd7c8;--acc:#1c3a8a;--ok:#1f7a4d;--bad:#c0392b;--tag:#ffe08a}
 *{box-sizing:border-box}
@@ -4524,10 +4524,10 @@ recall(); recallWorks(); showWorkName(); showRegState(); loadUserPron(false);
    ====================================================================================== */
 (function () {
   'use strict';
-  const MNE_VERSION = 'v2';
+  const MNE_VERSION = 'v3';
   const APPS = [['gram', 'MNEMOGRAM'], ['ortho', 'MNEMORTHO'], ['textes', 'MNEMOTEXTES'], ['maths', 'MNEMOMATHS'], ['sciences', 'MNEMOSCIENCES'], ['histogeo', 'MNEMOHISTOGEO']];
-  document.title = 'Atelier de textes — Mneméducation (diaporamas)';
-  document.querySelector('header h1').innerHTML = `Atelier de textes — Mneméducation <small style="font-size:.6em;font-weight:600;color:var(--muted);margin-left:6px" title="Numéro de version de cet outil">${MNE_VERSION}</small>`;
+  document.title = 'Atelier des diaporamas — Mneméducation';
+  document.querySelector('header h1').innerHTML = `Atelier des diaporamas — Mneméducation <small style="font-size:.6em;font-weight:600;color:var(--muted);margin-left:6px" title="Numéro de version de cet outil">${MNE_VERSION}</small>`;
 
   /* ce qui ne sert qu'à Mnemart (fichier maître, fichiers de préparation, site Mnemart) est caché */
   const st = document.createElement('style');
@@ -4540,7 +4540,9 @@ recall(); recallWorks(); showWorkName(); showRegState(); loadUserPron(false);
   const h1 = document.querySelector('header h1');
   h1.insertAdjacentHTML('afterend', `<span id="mneBar">${APPS.map(([id, nom]) => `<button type="button" data-mne="${id}">${nom}</button>`).join('')}
     <button type="button" id="mneDir" title="Le dossier MNEMEDUCATION, celui que tu publies avec GitHub Desktop">📁 Dossier MNEMEDUCATION</button>
-    <span id="mneState"></span></span>`);
+    <span id="mneState"></span>
+    <span id="mneToutBox" style="position:relative;display:inline-flex;gap:4px;align-items:center"><input type="search" id="mneTout" placeholder="🔎 Un diaporama, dans toutes les applis (ex. : Marot)" style="width:300px;padding:5px 8px;border:1px solid #c9b99f;border-radius:8px" /><button type="button" id="mneToutGo">Chercher</button>
+      <div id="mneRes" style="display:none;position:absolute;top:100%;left:0;z-index:500;background:#fff;border:1px solid #c9b99f;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.2);max-height:60vh;overflow:auto;min-width:420px;padding:4px"></div></span></span>`);
   $('bSave').style.display = ''; $('bSave').textContent = '💾 Enregistrer dans l’application';
   $('bSave').title = 'Écrit tes textes dans le fichier diaporamas.json de l’application (dans ton dossier MNEMEDUCATION). Il restera à publier avec GitHub Desktop.';
   $('bCloseText').insertAdjacentHTML('afterend', ' <button type="button" id="mneVoir" title="Ouvre l’application et joue ce diaporama tel qu’il est ici, même pas encore enregistré">▶ Voir dans l’application</button>');
@@ -4622,6 +4624,59 @@ recall(); recallWorks(); showWorkName(); showRegState(); loadUserPron(false);
     if (list.length) setTimeout(() => $('q').focus(), 50);
   }
   document.querySelectorAll('[data-mne]').forEach((b) => { b.onclick = () => ouvreApp(b.dataset.mne); });
+
+  /* v3 (1er janv. 2027, Stéphane : « me permettre de rechercher dans toutes les applications un diaporama, que je n'aie pas à courir
+     d'application en application ») : LA RECHERCHE DANS LES SIX APPLIS. L'atelier lit en coulisse la liste des diaporamas de chaque
+     appli (une seule fois, tant que la page reste ouverte), avec tes textes enregistrés (diaporamas.json), et cherche le mot dans le
+     nom, le titre et le texte. Un clic ouvre l'appli sur ce diaporama. */
+  const TOUS = {};
+  async function diaposDe(app) {
+    if (TOUS[app]) return TOUS[app];
+    let fr = $('mneCoulisseTout');
+    if (!fr) { fr = document.createElement('iframe'); fr.id = 'mneCoulisseTout'; fr.style.cssText = 'position:absolute;width:10px;height:10px;left:-50px;top:-50px;border:0'; document.body.appendChild(fr); }
+    fr.src = `../${app}/index.html?atelier=1&t=${Date.now()}`;
+    await new Promise((ok) => { fr.onload = ok; });
+    let SV = null;
+    for (let i = 0; i < 100 && !SV; i += 1) { try { SV = fr.contentWindow.eval('typeof SAVANTS !== "undefined" ? SAVANTS : null'); } catch (e) {} if (!SV) await new Promise((r) => setTimeout(r, 200)); }
+    const C = await lisJson(app), M = (C && C.modifs) || {};
+    const L = [];
+    const ajoute = (cle, x, nom, niveau, titre) => { const m = M[cle] || {}; const texte = typeof m.texte === 'string' ? m.texte : x.texte; L.push({ app, cle, nom, niveau, titre: titre || '', t: ` ${norm([nom, titre, niveau, texte].join(' '))} ` }); };
+    (SV || []).forEach((s) => {
+      if (!s || !s.id) return;
+      if (s.texte) ajoute(s.id, s, s.nom || s.titre || s.id, s.niveau || '', s.titre || s.domaine || '');
+      (s.realisations || []).forEach((r, j) => { if (r && r.texte) ajoute(`${s.id}#r${j}`, r, `${r.titre || r.nom || 'Réalisation'} (${s.nom})`, s.niveau || '', ''); });
+    });
+    TOUS[app] = L;
+    return L;
+  }
+  let rechTout = 0;
+  async function chercheTout() {
+    const q = norm($('mneTout').value), box = $('mneRes');
+    if (q.length < 2) { box.style.display = 'none'; return; }
+    const n = ++rechTout; box.style.display = 'block';
+    const R = [];
+    for (let i = 0; i < APPS.length; i += 1) {
+      const [app, nom] = APPS[i];
+      if (!TOUS[app]) box.innerHTML = `<p style="margin:6px;font-size:.85rem;color:#6b5a45">Je lis les diaporamas de ${nom} (${i + 1} sur ${APPS.length})… La première fois prend quelques secondes.</p>`;
+      let L = []; try { L = await diaposDe(app); } catch (e) { L = []; }
+      if (n !== rechTout) return;
+      L.forEach((x) => { const dansNom = norm(`${x.nom} ${x.titre}`).includes(q); if (dansNom || x.t.includes(` ${q} `) || (q.length >= 5 && x.t.includes(q))) R.push({ ...x, dansNom, appNom: nom }); });
+    }
+    const f = $('mneCoulisseTout'); if (f) f.src = 'about:blank';
+    R.sort((a, b) => (b.dansNom - a.dansNom));
+    box.innerHTML = R.length ? `<div style="font-size:.78rem;color:#6b5a45;margin:4px 6px">${R.length} diaporama${R.length > 1 ? 's' : ''} (d'abord ceux dont le nom contient le mot, puis ceux dont le texte en parle)</div>`
+      + R.slice(0, 200).map((x, i) => `<button type="button" data-i="${i}" style="display:block;width:100%;text-align:left;border:0;border-top:1px solid #efe5d3;background:#fff;padding:6px 8px;cursor:pointer;font-size:.88rem"><b>${esc(x.appNom)}</b> · ${esc(x.nom)} <span style="color:#8a7350;font-size:.8rem">${esc(x.niveau)}${x.titre ? ` — ${esc(x.titre)}` : ''}</span></button>`).join('')
+      : `<p style="margin:6px;font-size:.85rem">Aucun diaporama ne parle de « ${esc($('mneTout').value)} ».</p>`;
+    box.querySelectorAll('button[data-i]').forEach((b) => b.addEventListener('click', async () => {
+      const x = R[Number(b.dataset.i)]; box.style.display = 'none';
+      if (MNE.app !== x.app) await ouvreApp(x.app);
+      const k = S.artists.findIndex((a) => a.mne && a.mne.cle === x.cle);
+      if (k >= 0) pick(k);
+    }));
+  }
+  $('mneToutGo').onclick = chercheTout;
+  $('mneTout').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); chercheTout(); } if (e.key === 'Escape') $('mneRes').style.display = 'none'; });
+  document.addEventListener('click', (e) => { if (!e.target.closest('#mneToutBox')) $('mneRes').style.display = 'none'; });
   if (location.protocol === 'file:') say('Tu as ouvert l’atelier en double-cliquant sur le fichier : dans ce cas, le navigateur l’empêche de lire les diaporamas. Ouvre-le par son adresse : mnemeducation.fr/atelier/atelier-textes.html', 'err');
 
   /* ---------- le texte tel que l'application le joue ----------
