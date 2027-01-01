@@ -2091,6 +2091,7 @@ function sansInversion(texte) {
       el.dataset.titre = '1';
       if (el.closest('.mm-cours, svg, button')) return;
       el.classList.add('mm-titre-q');
+      try { window.MNEMO_TITRES && window.MNEMO_TITRES.ajoute(el.textContent); } catch (e) {}
       const av = el.previousSibling, ap = el.nextSibling;
       const dejaAv = av && av.nodeType === 3 && GUIL_AV.test(av.nodeValue), dejaAp = ap && ap.nodeType === 3 && GUIL_AP.test(ap.nodeValue);
       if (!dejaAv && !dejaAp) { el.before(document.createTextNode('«\u00a0')); el.after(document.createTextNode('\u00a0»')); }

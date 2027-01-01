@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v32",
- "maj": "2027-01-01T23:29:29.524Z",
+ "maj": "2027-01-01T23:42:09.395Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -703,15 +703,20 @@
    "docOu": "c"
   },
   "qoxbz0p": {
-   "doc": [
-    "Shanghai skyline waterfront pudong 5166168 69 70.jpg",
-    ""
-   ],
+   "doc": null,
    "r": "Elle montre le quartier d'affaires de Pudong",
    "f": [
     "Elle montre un village de pêcheurs",
     "Elle montre un bidonville"
-   ]
+   ],
+   "legOu": "c",
+   "imgQ": [
+    [
+     "Shanghai skyline waterfront pudong 5166168 69 70.jpg",
+     "Le quartier de Pudong à Shangaï"
+    ]
+   ],
+   "imgC": []
   },
   "q1coypzg": {
    "doc": [
@@ -7638,6 +7643,13 @@
    "f": [
     "C'était une grande forêt",
     "C'était un désert"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Shanghai - panoramio (36).jpg",
+     "Le quartier de Pudong à Shangaï"
+    ]
    ]
   },
   "qm1vgve": {
@@ -9976,6 +9988,13 @@
    "f": [
     "Ils travaillent dans des champs",
     "Ils travaillent dans des mines"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "La Défense de Paris (1).jpg",
+     "La Défense"
+    ]
    ]
   },
   "qbkd3r8": {
@@ -14440,6 +14459,51 @@
     [
      "1660 blk 19329 zoom.png",
      "William Rush, \"Justice\", 1812"
+    ]
+   ]
+  },
+  "q1kyf9qp": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "La Défense de Paris (1).jpg",
+     "La Défense"
+    ]
+   ]
+  },
+  "q1dvl7ho": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "La Défense de Paris (1).jpg",
+     "La Défense"
+    ]
+   ]
+  },
+  "q1ns52sz": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "La Défense de Paris (1).jpg",
+     "La Défense"
+    ]
+   ]
+  },
+  "qu7sme6": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Shanghai - panoramio (36).jpg",
+     "Le quartier de Pudong à Shangaï"
+    ]
+   ]
+  },
+  "ql711z7": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Battery Park.JPG",
+     "Manhattan"
     ]
    ]
   }

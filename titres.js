@@ -73,6 +73,8 @@
     'Les Mains en prière', 'Carré noir sur fond blanc', "Les Jeux d'enfants", 'Ulysse se moquant de Polyphème',
     'Danse à la campagne', 'Le Discobole', "Le Fils de l'homme", 'Whaam!', 'La Liseuse', 'Femme lisant une lettre',
     'Le Trois Mai 1808', 'La Marseillaise',
+    /* 2 janv. 2027 : titres relevés dans les explications de toutes les applis */
+    "Chanson d'automne", 'Histoires ou contes du temps passé', 'Contes du temps passé', 'Des chiffres et des lettres', "Description de l'Égypte", 'Discours de la méthode', 'Grammaire générale et raisonnée', 'Grammaire nationale', "J'accuse…!", "L'Art de conjuguer", "L'Assommoir", "L'École d'Athènes", 'La Chèvre de monsieur Seguin', 'La Disme', "La Leçon d'anatomie", 'La Petite Fille aux allumettes', 'La Petite Sirène', 'La Plage de Trouville', 'Le Dénombrement de Bethléem', 'Le Petit Chose', 'Les Bourgeois de Calais', 'Les Proverbes flamands', 'Livre des merveilles', 'Micrographia', 'Principia', 'Questions pour un champion', 'Summa', "Traité d'optique", 'Traité sur la tolérance', 'Une saison en enfer', 'Voyages extraordinaires', 'Éloge de la folie', 'Le Lion ayant faim', 'Point de vue du Gras', 'Les 101 Dalmatiens', '101 Dalmatiens',
   ];
   /* titres qui sont aussi un personnage, un monument, un mot courant : en italique seulement entre guillemets */
   const ENTRE_GUILLEMETS = [
@@ -82,14 +84,23 @@
     'Her', 'Home', 'Océans', 'Sans famille', 'Mon oncle', 'Une vie', 'Le Baiser', 'Les Fourmis', 'Les Robots',
     'Là-haut', 'Paroles', 'Fables', 'Les Fables', 'Contes', 'La Forge', 'Olympia', "J'accuse", "J'accuse…", "J'accuse… !",
     'La Vague', 'La Ville', 'Le Lièvre', 'Les Choses', 'Mary had a little lamb', 'Ophélie', 'Le Baiser',
+    'Apollon et Daphné', 'Fort Boyard', 'Hamlet', "L'Aurore", "L'Escarpolette", "L'Humanité", 'La Divine Proportion', 'La Rue Montorgueil', 'La rue Montorgueil', 'Le Serment du Jeu de paume', 'Les Joueurs de football', 'Métamorphoses', 'Les Métamorphoses', 'Phèdre', 'Éléments', 'Les Éléments', 'Cendrillon', 'Cars', 'La Vie', 'Patients', 'Quelques cercles', 'Gulliver', '1984',
   ];
   const norm = (t) => t.replace(/[’]/g, "'");
   const esc = (t) => norm(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/'/g, "['’]").replace(/ /g, '[ \\u00a0]+');
   const parLongueur = (L) => [...new Set(L)].sort((a, b) => b.length - a.length).map(esc).join('|');
-  const T = parLongueur(TITRES), G = parLongueur([...TITRES, ...ENTRE_GUILLEMETS]);
+  const EN_PLUS = new Set();   /* v3 : les titres trouvés dans la question en cours (soulignés) valent aussi dans sa correction */
+  let T, G, RE, EXACT;
   const L = "A-Za-zÀ-ÖØ-öø-ÿŒœ0-9";
+  function construit() {
+    const plus = [...EN_PLUS];
+    T = parLongueur([...TITRES, ...plus]); G = parLongueur([...TITRES, ...ENTRE_GUILLEMETS, ...plus]);
+    /* « Titre » (espaces normales ou insécables) — ou Titre seul, entre deux limites de mot ; aussi "Titre" et “Titre” (légendes) */
+    RE = new RegExp(`(?:«[\\s\\u00a0\\u202f]*|["“])(${G})(?:[\\s\\u00a0\\u202f]*»|["”])|(?<![${L}'’-])(${T})(?![${L}-])`, 'g');
+    EXACT = new RegExp(`^(?:${G})$`);
+  }
+  construit();
   /* « Titre » (espaces normales ou insécables) — ou Titre seul, entre deux limites de mot */
-  const RE = new RegExp(`(?:«[\\s\\u00a0\\u202f]*|["“])(${G})(?:[\\s\\u00a0\\u202f]*»|["”])|(?<![${L}'’-])(${T})(?![${L}-])`, 'g');   /* aussi "Titre" et “Titre” (légendes des images) */
   const SAUTE = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'INPUT', 'SELECT', 'OPTION', 'EM', 'I', 'CODE', 'svg', 'SVG', 'TITLE']);
   const aSauter = (n) => {
     for (let e = n.parentNode; e && e.nodeType === 1; e = e.parentNode) {
@@ -98,6 +109,15 @@
     }
     return false;
   };
+  const GA = /«[\s\u00a0\u202f]*$/, GP = /^[\s\u00a0\u202f]*»/;
+  /* v3 : un titre déjà en italique dans le texte de l'appli (<em>Summa</em>) est reconnu lui aussi, et mis entre guillemets */
+  function traiteEm(el) {
+    if (el.classList.contains('mnemo-titre') || el.dataset.titre || el.closest('svg, button, textarea, .mnemo-titres-non, .mm-cours, .mj-livre, .mj-bloc, .hg-jaquette')) return;
+    const t = norm(el.textContent.trim()); if (!t || !EXACT.test(t)) return;
+    el.classList.add('mnemo-titre');
+    const av = el.previousSibling, ap = el.nextSibling;
+    if (!(av && av.nodeType === 3 && GA.test(av.nodeValue)) && !(ap && ap.nodeType === 3 && GP.test(ap.nodeValue))) { el.before(document.createTextNode('«\u00a0')); el.after(document.createTextNode('\u00a0»')); }
+  }
   function traiteTexte(n) {
     const s = n.nodeValue; if (!s || s.length < 3) return;
     RE.lastIndex = 0; if (!RE.test(s)) return;
@@ -107,7 +127,13 @@
     while ((m = RE.exec(s))) {
       if (m.index > i) frag.appendChild(document.createTextNode(s.slice(i, m.index)));
       const em = document.createElement('em'); em.className = 'mnemo-titre'; em.textContent = m[1] || m[2];
-      frag.appendChild(em); i = m.index + m[0].length;
+      const dessin = n.parentNode.closest && n.parentNode.closest('.mj-livre, .mj-bloc, .hg-jaquette');
+      const avant = frag.lastChild && frag.lastChild.nodeType === 3 ? frag.lastChild.nodeValue : s.slice(0, m.index);
+      const guil = !dessin && !GA.test(avant);
+      if (guil) frag.appendChild(document.createTextNode('«\u00a0'));
+      frag.appendChild(em);
+      if (guil) frag.appendChild(document.createTextNode('\u00a0»'));
+      i = m.index + m[0].length;
     }
     if (i < s.length) frag.appendChild(document.createTextNode(s.slice(i)));
     n.parentNode.replaceChild(frag, n);
@@ -116,6 +142,8 @@
     if (!racine) return;
     if (racine.nodeType === 3) { traiteTexte(racine); return; }
     if (racine.nodeType !== 1 || SAUTE.has(racine.nodeName)) return;
+    if (racine.matches && racine.matches('em, i, cite')) traiteEm(racine);
+    if (racine.querySelectorAll) racine.querySelectorAll('em, i, cite').forEach(traiteEm);
     const w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT);
     const L2 = []; for (let n = w.nextNode(); n; n = w.nextNode()) L2.push(n);
     L2.forEach(traiteTexte);
@@ -130,9 +158,14 @@
      la couleur du texte autour (bleu dans la question, blanc ou jaune dans la correction) et passe en italique, même là où
      l'appli donne une autre couleur ou une écriture droite à ses italiques */
   const st = document.createElement('style');
-  st.textContent = 'em.mnemo-titre{font-style:italic !important;color:inherit !important;font-weight:inherit !important;font-family:inherit !important;}';
+  /* v3 (2 janv. 2027, Stéphane : « les titres, on les met maintenant entre guillemets, et on les souligne ») : partout, question,
+     correction, légendes des images ; seuls les dessins de livres (jaquettes) gardent leur italique */
+  st.textContent = 'em.mnemo-titre{font-style:normal !important;text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px;color:inherit !important;font-weight:inherit !important;font-family:inherit !important;}'
+    + ':is(.mj-livre,.mj-bloc,.hg-jaquette) em.mnemo-titre{font-style:italic !important;text-decoration:none}';
   (document.head || document.documentElement).appendChild(st);
   const go = () => { parcourt(document.body); obs.observe(document.body, { childList: true, subtree: true, characterData: true }); };
   if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
-  window.MNEMO_TITRES = { TITRES, ENTRE_GUILLEMETS, parcourt, version: 'v2' };
+  /* un titre de la question (souligné par affichage.js) est aussi reconnu dans la correction et les légendes */
+  const ajoute = (t) => { t = norm(String(t || '').trim()); if (t.length < 2 || t.length > 90 || EN_PLUS.has(t) || EXACT.test(t)) return; EN_PLUS.add(t); construit(); };
+  window.MNEMO_TITRES = { TITRES, ENTRE_GUILLEMETS, parcourt, ajoute, version: 'v3' };
 })();
