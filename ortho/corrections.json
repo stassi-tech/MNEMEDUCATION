@@ -1,7 +1,7 @@
 {
  "app": "ortho",
  "atelier": "v27",
- "maj": "2027-01-01T09:05:10.072Z",
+ "maj": "2027-01-01T13:56:30.795Z",
  "racines": [
   "B_MUETTE",
   "B_FAMILLES",
@@ -1099,6 +1099,20 @@
    "f": [
     "Il a fondé l'école gratuite et obligatoire",
     "Il a fondé la Bibliothèque nationale"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Cardinal de Richelieu.jpg",
+     "Philippe de Champaigne, \"Portrait du cardinal de Richelieu\", 1633-1640"
+    ],
+    [
+     "Une vingtaine d'académiciens, au 29 novembre 2007.JPG",
+     "Remise des prix de l’Académie française 2007"
+    ]
+   ],
+   "sansImages": [
+    "c:f:page1 1280px le dictionnaire de l academie françoise 1694 t1 a d djvu"
    ]
   },
   "qvd8cs5": {
@@ -1450,6 +1464,13 @@
    "f": [
     "Sa mission est de choisir le roi de France, et d'écrire ses discours officiels",
     "Sa mission est d'enseigner le latin aux enfants des nobles, dans les châteaux"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Une vingtaine d'académiciens, au 29 novembre 2007.JPG",
+     "Remise des prix de l’Académie française 2007"
+    ]
    ]
   },
   "qppzccs": {
@@ -1457,6 +1478,13 @@
    "f": [
     "Il a paru en 1635, l'année même de la fondation",
     "Il a paru en 1789, pendant la Révolution française"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Une vingtaine d'académiciens, au 29 novembre 2007.JPG",
+     "Remise des prix de l’Académie française 2007"
+    ]
    ]
   },
   "qh58u0p": {
@@ -1464,6 +1492,16 @@
    "f": [
     "On les surnomme les Mousquetaires",
     "On les surnomme les Sages du roi"
+   ],
+   "sansImages": [
+    "c:f:page1 1280px le dictionnaire de l academie françoise 1694 t1 a d djvu"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Une vingtaine d'académiciens, au 29 novembre 2007.JPG",
+     "Remise des prix de l’Académie française 2007"
+    ]
    ]
   },
   "qswd206": {
@@ -1962,6 +2000,28 @@
    "p": "Le pluriel de un « chef-d'œuvre », c'est <strong>des chefs-d'œuvre</strong>.",
    "x": "Dans ce nom composé, seul « chef » est un nom qui peut se mettre au pluriel, « d'œuvre » reste invariable.",
    "e": "<span class=\"mnemo-phrase\">Le pluriel de un « chef-d'œuvre », c'est <strong>des chefs-d'œuvre</strong>.</span> Dans ce nom composé, seul « chef » est un nom qui peut se mettre au pluriel, « d'œuvre » reste invariable."
+  },
+  "qvr018q": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Cardinal de Richelieu.jpg",
+     "Philippe de Champaigne, \"Portrait du cardinal de Richelieu\", 1633-1640"
+    ],
+    [
+     "Une vingtaine d'académiciens, au 29 novembre 2007.JPG",
+     "Remise des prix de l’Académie française 2007"
+    ]
+   ]
+  },
+  "q15w4ztm": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Une vingtaine d'académiciens, au 29 novembre 2007.JPG",
+     "Remise des prix de l’Académie française 2007"
+    ]
+   ]
   }
  },
  "ajouts": []

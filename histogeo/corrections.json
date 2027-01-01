@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
- "atelier": "v24",
- "maj": "2027-01-01T08:17:49.867Z",
+ "atelier": "v27",
+ "maj": "2027-01-01T14:00:59.878Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -14235,6 +14235,15 @@
     [
      "Geolocalisation.png",
      "Principe de géolocalisation avec GPS. Données transmises en temps réel par satellite télécom ou GSM/GPRS"
+    ]
+   ]
+  },
+  "q13egrjh": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Jean Léon Gérôme - Chariot Race - 1983.380 - Art Institute of Chicago.jpg",
+     "Jean-Léon Gérôme, \"Course de chars\", 1876 "
     ]
    ]
   }

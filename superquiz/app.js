@@ -44,7 +44,7 @@
    même étiquette, même voix, même correction. Le super quiz garde au-dessus son bandeau : la roue, la question n sur N,
    le score, la matière et le numéro. Les questions de grammaire (et une question que l'appli ne retrouve pas) restent
    montrées par le super quiz lui-même. */
-const APP_VERSION = 'v33';   /* v24 : le cadre a la hauteur de l'écran (plus de tremblement) ; les questions de culture des applis s'ouvrent aussi dans leur page */
+const APP_VERSION = 'v34';   /* v24 : le cadre a la hauteur de l'écran (plus de tremblement) ; les questions de culture des applis s'ouvrent aussi dans leur page */
 const $ = (id) => document.getElementById(id);
 /* 31 déc. 2026 (Stéphane : « distinguer mieux les choses : orthographe, grammaire, textes, mathématiques, sciences, histoire,
    géographie, EMC ; et les prolongements culturels sur une autre ligne, parce que ce ne sont que des prolongements ») :
@@ -170,16 +170,21 @@ const reserveCats = () => reserve().filter((q) => reglages.cats.includes(q[1]));
 
 /* ---------- LE BILAN : ce que le joueur a réussi, ce qu'il doit revoir ---------- */
 let auth = null, db = null, compte = null;
-let prog = { ok: {}, ko: {}, derniere: [], parties: [] };
+let prog = { ok: {}, ko: {}, derniere: [], derniereT: 0, parties: [] };
 const cleLocale = () => `superquiz-progres-${compte ? compte.uid : 'anonyme'}`;
 const versTexte = (o) => Object.keys(o).join(',');
 const deTexte = (t) => Object.fromEntries(String(t || '').split(',').filter(Boolean).map((k) => [k, 1]));
-function progVide() { return { ok: {}, ko: {}, derniere: [], parties: [] }; }
-function progLocal(cle) { const p = lit(cle, null); return p ? { ok: deTexte(p.ok), ko: deTexte(p.ko), derniere: p.derniere || [], parties: p.parties || [] } : progVide(); }
+function progVide() { return { ok: {}, ko: {}, derniere: [], derniereT: 0, parties: [] }; }
+function progLocal(cle) { const p = lit(cle, null); return p ? { ok: deTexte(p.ok), ko: deTexte(p.ko), derniere: p.derniere || [], derniereT: p.derniereT || 0, parties: p.parties || [] } : progVide(); }
 function fusionne(a, b) {   /* réunit deux bilans : une question réussie l'emporte sur une erreur */
   const ok = Object.assign({}, a.ok, b.ok), ko = Object.assign({}, a.ko, b.ko);
   Object.keys(ok).forEach((k) => delete ko[k]);
-  return { ok, ko, derniere: (b.derniere && b.derniere.length ? b.derniere : a.derniere) || [], parties: [...(a.parties || []), ...(b.parties || [])].sort((x, y) => (x.d > y.d ? -1 : 1)).slice(0, 30) };
+  /* 1er janv. 2027 (Stéphane : « je suis passé de l'ordinateur au téléphone, je veux retrouver les questions faites sur le
+     téléphone ») : la dernière partie gardée est la PLUS RÉCENTE, quel que soit l'appareil où elle a été jouée. Avant, celle
+     de l'appareil l'emportait toujours sur celle du compte, même si elle était plus ancienne. */
+  const aT = a.derniereT || 0, bT = b.derniereT || 0, aL = (a.derniere || []).length, bL = (b.derniere || []).length;
+  const prendB = bL && (!aL || bT > aT);
+  return { ok, ko, derniere: (prendB ? b.derniere : a.derniere) || [], derniereT: prendB ? bT : aT, parties: [...(a.parties || []), ...(b.parties || [])].sort((x, y) => (x.d > y.d ? -1 : 1)).slice(0, 30) };
 }
 let enregistreT = 0;
 /* les deux endroits du compte où le bilan peut être rangé : d'abord le sien, sinon celui de MNEMOHISTOGEO, déjà autorisé */
@@ -187,11 +192,11 @@ const CHEMINS = [['superquiz', 'progres'], ['mnemohistogeo', 'superquiz-progres'
 const refBilan = (i) => db.collection('users').doc(compte.uid).collection(CHEMINS[i][0]).doc(CHEMINS[i][1]);
 let cheminOk = 0;
 function enregistre() {
-  ecrit(cleLocale(), { ok: versTexte(prog.ok), ko: versTexte(prog.ko), derniere: prog.derniere, parties: prog.parties });
+  ecrit(cleLocale(), { ok: versTexte(prog.ok), ko: versTexte(prog.ko), derniere: prog.derniere, derniereT: prog.derniereT, parties: prog.parties });
   clearTimeout(enregistreT);
   if (!db || !compte) return;
   enregistreT = setTimeout(async () => {
-    const donnees = { ok: versTexte(prog.ok), ko: versTexte(prog.ko), derniere: prog.derniere, parties: prog.parties, maj: firebase.firestore.FieldValue.serverTimestamp() };
+    const donnees = { ok: versTexte(prog.ok), ko: versTexte(prog.ko), derniere: prog.derniere, derniereT: prog.derniereT || 0, parties: prog.parties, maj: firebase.firestore.FieldValue.serverTimestamp() };
     for (let i = cheminOk; i < CHEMINS.length; i += 1) {
       try { await refBilan(i).set(donnees); cheminOk = i; majCompte(); return; }
       catch (e) {
@@ -212,7 +217,7 @@ async function chargeProgres() {
       try {
         const s = await refBilan(i).get();
         lu = true;
-        if (s.exists) { const d = s.data(); distant = fusionne(distant, { ok: deTexte(d.ok), ko: deTexte(d.ko), derniere: d.derniere || [], parties: d.parties || [] }); }
+        if (s.exists) { const d = s.data(); distant = fusionne(distant, { ok: deTexte(d.ok), ko: deTexte(d.ko), derniere: d.derniere || [], derniereT: d.derniereT || 0, parties: d.parties || [] }); }
       } catch (e) { console.warn('Lecture du bilan', CHEMINS[i].join('/'), e.code || e); }
     }
     /* ce qui a été joué sans être connecté, sur cet appareil, rejoint le compte */
@@ -252,6 +257,10 @@ function demarreCompte() {
   } catch (e) { console.warn('Firebase', e); }
   if (!auth) { majCompte(); chargeProgres(); return; }
   auth.onAuthStateChanged((u) => { compte = u || null; chargeProgres(); });
+  /* 1er janv. 2027 : quand on revient sur la page (après avoir joué sur un autre appareil), on relit le compte, sauf en pleine partie */
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && compte && !$('accueil').classList.contains('hidden')) chargeProgres();
+  });
 }
 $('compte-btn').addEventListener('click', () => {
   if (compte) {
@@ -328,9 +337,11 @@ function dessineCulture() {
     }));
   });
 }
-document.querySelectorAll('.jeu, .lien-bilan').forEach((b) => b.addEventListener('click', () => {
+document.querySelectorAll('.jeu, .lien-bilan').forEach((b) => b.addEventListener('click', async () => {
   if (b.dataset.mode === 'bilan') { montreBilan(); return; }
   if (b.dataset.mode === 'envers') {
+    /* 1er janv. 2027 : on relit d'abord le compte, pour prendre la partie jouée en dernier, même sur un autre appareil */
+    if (compte) { try { await chargeProgres(); } catch (e) {} }
     const L = (prog.derniere || []).slice().reverse();
     if (!L.length) { alert('Il n\'y a pas encore de partie à refaire : joue d\'abord une partie.'); return; }
     commence('envers', null, L); return;
@@ -636,7 +647,8 @@ function questionSuivante(cat) {
   P.q = q; P.posees.push(q[0]); P.qRepondue = false;
   /* 31 déc. 2026 (Stéphane : « refaire les questions à l'envers ») : la partie en cours est mémorisée question par question,
      même si on l'arrête avant la fin ; « À l'envers » la rejoue de la dernière question à la première. */
-  if (P.mode !== 'envers' && P.mode !== 'defi') { prog.derniere = P.posees.slice(0, 100); try { ecrit(cleLocale(), { ok: versTexte(prog.ok), ko: versTexte(prog.ko), derniere: prog.derniere, parties: prog.parties }); } catch (e) {} }
+  /* 1er janv. 2027 : et elle part aussi dans le compte, pour la retrouver sur un autre appareil (téléphone, tablette, ordinateur) */
+  if (P.mode !== 'envers' && P.mode !== 'defi') { prog.derniere = P.posees.slice(0, 100); prog.derniereT = Date.now(); enregistre(); }
   montre('jeu');
   enteteQuestion(q); majEntete();
   dansLAppli(q).then((ok) => { if (!ok && P.q === q) afficheIci(q); });
@@ -767,7 +779,7 @@ $('tourner').addEventListener('click', () => {
 /* ---------- la fin ---------- */
 function finPartie() {
   montre('fin');
-  if (P.mode !== 'envers') prog.derniere = P.posees.slice(0, 100);
+  if (P.mode !== 'envers' && P.mode !== 'defi') { prog.derniere = P.posees.slice(0, 100); prog.derniereT = Date.now(); }
   prog.parties = [{ d: new Date().toISOString(), m: P.mode, n: P.n, b: P.bonnes, niv: reglages.niveaux.join('+') }, ...(prog.parties || [])].slice(0, 30);
   enregistre();
   if (P.mode === 'defi') {
