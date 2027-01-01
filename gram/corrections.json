@@ -1,7 +1,7 @@
 {
  "app": "gram",
- "atelier": "",
- "maj": "2026-12-29",
+ "atelier": "v31",
+ "maj": "2027-01-01T19:28:37.552Z",
  "racines": [
   "SAVANTS",
   "BILANS",
@@ -78,6 +78,17 @@
    "f": [
     "Il a enseigné au Mont-Saint-Michel",
     "Il a enseigné à Cluny"
+   ],
+   "p": "Claude Lancelot a enseigné <strong>à l'abbaye de Port-Royal des Champs</strong>.",
+   "x": "Il a enseigné aux <strong>Petites Écoles de Port-Royal</strong>, près de Versailles. Il enseignait les langues anciennes, le latin et le grec, moins sur le par coeur et plus en s'appuyant sur l'étymologie. Il enseignait aussi l'italien et l'espagnol. Il a écrit avec Antoine Arnauld, une grammaire générale. ",
+   "e": "<span class=\"mnemo-phrase\">Claude Lancelot a enseigné <strong>à l'abbaye de Port-Royal des Champs</strong>.</span> Il a enseigné aux <strong>Petites Écoles de Port-Royal</strong>, près de Versailles. Il enseignait les langues anciennes, le latin et le grec, moins sur le par coeur et plus en s'appuyant sur l'étymologie. Il enseignait aussi l'italien et l'espagnol. Il a écrit avec Antoine Arnauld, une grammaire générale.",
+   "q": "Dans quelle abbaye est-ce que Claude Lancelot a enseigné au 17e siècle ?",
+   "imgQ": [],
+   "imgC": [
+    [
+     "MCC-20813 Gezicht op het klooster Port-Royal-des-Champs (1).jpg",
+     "Vue générale de l’abbaye de Port-Royal-des-Champs en 1674"
+    ]
    ]
   },
   "qvkn6k7": {

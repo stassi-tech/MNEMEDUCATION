@@ -792,6 +792,10 @@ function sansInversion(texte) {
   window.sansInversion = sansInversion;
   const queLaQuestion = (t) => {
     try {
+    /* 1er janv. 2027 (Stéphane, G12 dans le super quiz : la voix disait « Dans quelle abbaye Lancelot a-t-il enseigné ? » et le
+       tableau gardait « est-ce que ») : l'espace insécable écrite « &nbsp; » devant le « ? » contient un point-virgule, que la
+       recherche de la dernière phrase prenait pour une fin de phrase ; la question n'était alors pas retournée au tableau. */
+    if (typeof t === 'string') t = t.replace(/&nbsp;/g, '\u00a0');
     if (app !== 'textes') return sansInversion(t);
     if (!/\?\s*$/.test(t)) return t;   /* un extrait qui finit par une question : on n'y touche pas */
     /* MNEMOTEXTES : on ne transforme que ce qui vient après le dernier extrait (après le dernier » ou la dernière réplique) */
