@@ -1571,8 +1571,14 @@ function sansInversion(texte) {
   let enCours = false, minuteur = 0, derniereCle = '';
   /* 31 déc. 2026 (Stéphane, S3324 : « la légende déborde un peu sur les boutons des diaporamas ») : ce qui dépasse, c'est
      ce qui sort de la page, mais aussi ce qui descend sur le bouton « Réécouter » ou sur les boutons « Pour aller plus loin » */
+  /* 1er janv. 2027 (Stéphane, H835 dans le super quiz : « la mise en page est instable : le texte était centré, l'image en bas,
+     puis tout d'un coup le texte passe à gauche, petit, et l'image à droite ») : dans le super quiz, l'appli est dans un cadre
+     dont la hauteur suit le contenu avec un temps de retard ; la page du cadre semblait alors déborder un instant (quand on
+     déplie la suite, par exemple), et l'ajustement passait à la mise en page serrée. Dans un cadre, seul compte le tableau :
+     le texte et les images ne doivent pas descendre sur le bouton « Réécouter ». */
+  const dansCadre = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
   const trop = () => {
-    let t = document.documentElement.scrollHeight - window.innerHeight;
+    let t = dansCadre ? -1e9 : document.documentElement.scrollHeight - window.innerHeight;
     try {
       const n = document.getElementById('nat-sentence'), card = n && n.closest('.sentence-card');
       if (n && card) {
