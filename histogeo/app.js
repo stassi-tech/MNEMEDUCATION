@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v152';
+const APP_VERSION = 'v153';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -306,6 +306,8 @@ const PRON_COMMUNE = {
   'les hiéroglyphes': 'lé iéroglyphes', 'des hiéroglyphes': 'dé iéroglyphes', 'ces hiéroglyphes': 'cé iéroglyphes', 'ses hiéroglyphes': 'sé iéroglyphes',
   'un hiéroglyphe': 'un, iéroglyphe', 'aux hiéroglyphes': 'o iéroglyphes', 'en hiéroglyphes': 'en, iéroglyphes',
   'bon employé': 'bon, employé', 'bon est': 'bon, est', 'bon et': 'bon, et',
+  /* 1er janv. 2027 (Stéphane, H1960) : liaison en z de « grandes écoles » */
+  'grandes écoles': 'grande zécoles', 'grandes école': 'grande zécole', 'grandes entreprises': 'grande zentreprises', 'grandes étapes': 'grande zétapes', 'grandes inventions': 'grande zinventions', 'grandes îles': 'grande zîles', 'grandes idées': 'grande zidées',
   /* 7 déc. 2026 : signalés par Stéphane (mots lus à l'anglaise, liaisons oubliées) */
   'mœurs': 'meurs', 'moeurs': 'meurs', 'multiplications': 'multiplicassion', 'logarithmes': 'logaritme', 'logarithme': 'logaritme',
   'cent ans': 'sen tan', 'cents ans': 'sen zan', 'un an': 'un nan',

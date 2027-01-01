@@ -61,7 +61,7 @@
    v42 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v43 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v105';
+const APP_VERSION = 'v107';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -331,6 +331,8 @@ const PRON_COMMUNE = {
   'les hiéroglyphes': 'lé iéroglyphes', 'des hiéroglyphes': 'dé iéroglyphes', 'ces hiéroglyphes': 'cé iéroglyphes', 'ses hiéroglyphes': 'sé iéroglyphes',
   'un hiéroglyphe': 'un, iéroglyphe', 'aux hiéroglyphes': 'o iéroglyphes', 'en hiéroglyphes': 'en, iéroglyphes',
   'bon employé': 'bon, employé', 'bon est': 'bon, est', 'bon et': 'bon, et',
+  /* 1er janv. 2027 (Stéphane, H1960) : liaison en z de « grandes écoles » */
+  'grandes écoles': 'grande zécoles', 'grandes école': 'grande zécole', 'grandes entreprises': 'grande zentreprises', 'grandes étapes': 'grande zétapes', 'grandes inventions': 'grande zinventions', 'grandes îles': 'grande zîles', 'grandes idées': 'grande zidées',
   /* 7 déc. 2026 : signalés par Stéphane (mots lus à l'anglaise, liaisons oubliées) */
   'mœurs': 'meurs', 'moeurs': 'meurs', 'multiplications': 'multiplicassion', 'logarithmes': 'logaritme', 'logarithme': 'logaritme',
   'cent ans': 'sen tan', 'cents ans': 'sen zan', 'un an': 'un nan',
@@ -3768,7 +3770,7 @@ plusCE(B_CHAINE, [
   ["Qu\'est-ce que mange le <strong>loup</strong> ? Quel mot le décrit ?", "carnivore", ["herbivore", "omnivore"], "Le loup chasse d'autres animaux : il est <strong>carnivore</strong>.", ['foret', [e('loup', 50, 1.8)]]],
   ["Qu\'est-ce que mange le <strong>cheval</strong> ? Quel mot le décrit ?", "herbivore", ["carnivore", "omnivore"], "Le cheval mange de l'herbe, du foin, des céréales : il est <strong>herbivore</strong>.", ['ferme', [e('cheval', 50, 1.8)]]],
   ["Qu\'est-ce que mange le <strong>cochon</strong> ? Quel mot le décrit ?", "omnivore", ["herbivore", "carnivore"], "Le cochon mange de tout, plantes et petits animaux : il est <strong>omnivore</strong>.", ['ferme', [e('cochon', 50, 1.8)]], { n: 1 }],
-  ["Qu\'est-ce que mange la <strong>chouette</strong> ? Quel mot la décrit ?", "carnivore", ["herbivore", "omnivore"], "La chouette chasse la nuit des souris et des petits rongeurs : elle est <strong>carnivore</strong>.", ['nuit', [e('arbre', 40, 1.8), e('chouette', 62, 1.6, {}, 110)]]],
+  ["Qu\'est-ce que mange la <strong>chouette</strong> ? Quel mot la décrit ?", "carnivore", ["herbivore", "omnivore"], "Elle se nourrit d'autres animaux : la nuit, elle chasse des souris et de petits rongeurs.", ['nuit', [e('arbre', 40, 1.8), e('chouette', 62, 1.6, {}, 110)]]],
   ["L'<strong>ours brun</strong> mange des baies, du miel et des poissons. Quel mot le décrit ?", "omnivore", ["herbivore", "carnivore"], "Des plantes (baies) et des animaux (poissons) : l'ours est <strong>omnivore</strong>.", ['foret', [e('ours', 50, 1.8)]], { n: 1 }],
   ["Qu\'est-ce que mange la <strong>girafe</strong> ? Quel mot la décrit ?", "herbivore", ["carnivore", "omnivore"], "La girafe mange les feuilles en haut des arbres : elle est <strong>herbivore</strong>.", ['zoo', [e('girafe', 50, 1.8)]]],
   ["Complète la chaîne alimentaire : l'herbe est mangée par un animal, qui est lui-même mangé par le loup. Quel est cet animal ?", "le mouton", ["le renard", "le poisson"], "L'herbe est mangée par le <strong>mouton</strong>, qui peut être mangé par le loup.", ['foret', [e('loup', 70, 1.6), e('buisson', 25, 1.6)]], { n: 1 }],

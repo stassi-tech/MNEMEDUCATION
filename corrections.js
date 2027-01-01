@@ -689,7 +689,11 @@
     const dep = document.getElementById('nat-start-button'); if (dep && dep.offsetParent) dep.click(); else if (silencieux && typeof startGame === 'function') { try { startGame(); } catch (e) {} }
     await new Promise((ok) => setTimeout(ok, 400));
     if (typeof game === 'undefined' || !game.questions) return false;
-    const i = game.questions.findIndex((q) => plat(q.court || q.voix || q.enonce) === enonce || plat(q.enonce || '').endsWith(enonce));
+    /* 1er janv. 2027 : à énoncé égal (« Quel est ce pays… ? »), la question qui a aussi la même réponse */
+    const memeT = (q) => plat(q.court || q.voix || q.enonce) === enonce || plat(q.enonce || '').endsWith(enonce);
+    const rX = (() => { try { return plat(String(estTuple(x) ? x[1] : (x.r ?? x.rep ?? ''))); } catch (e) { return ''; } })();
+    let i = rX ? game.questions.findIndex((q) => memeT(q) && plat(String(q.bonne ?? q.rep ?? '')) === rX) : -1;
+    if (i < 0) i = game.questions.findIndex(memeT);
     if (i >= 0) { game.index = i; showQuestion(); }
     return i >= 0;
   }
@@ -772,7 +776,14 @@
         const ent = entreeDuQuiz(quiz);
         openGame({ ...(ent || {}), quiz, n: 999, titre }); posePartie(quiz); startGame();
         const e0 = enonceDe(x);
-        const i = (g.questions || []).findIndex((q) => plat(q.court || q.voix || q.enonce) === e0 || plat(q.enonce || '').endsWith(e0));
+        /* 1er janv. 2027 (Stéphane, H328 : « l'explication mélange Pologne et Espagne ») : plusieurs questions ont le même
+           énoncé (« Quel est ce pays de l'Union européenne ? ») ; on prend celle qui a aussi la même réponse et la même carte */
+        const memeTexte = (q) => plat(q.court || q.voix || q.enonce) === e0 || plat(q.enonce || '').endsWith(e0);
+        const rx = plat(String(estTuple(x) ? x[1] : (x.r ?? x.rep ?? ''))), cx = estTuple(x) ? '' : String(x.carte || '');
+        const L0 = g.questions || [];
+        let i = L0.findIndex((q) => memeTexte(q) && plat(String(q.bonne ?? q.rep ?? '')) === rx && (!cx || String(q.carte || '') === cx));
+        if (i < 0) i = L0.findIndex((q) => memeTexte(q) && plat(String(q.bonne ?? q.rep ?? '')) === rx);
+        if (i < 0) i = L0.findIndex(memeTexte);
         if (i >= 0) return seule(i);
       }
       if (!x) { for (const s of (ev('SAVANTS') || [])) { const t = trouveDans(s.questions); if (t) { x = t; break; } } }

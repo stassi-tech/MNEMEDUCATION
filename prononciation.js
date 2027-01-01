@@ -35,6 +35,8 @@ const PRON_COMMUNE = {
   'un hiéroglyphe': 'un, iéroglyphe', 'aux hiéroglyphes': 'o iéroglyphes', 'en hiéroglyphes': 'en, iéroglyphes',
   /* 1er janv. 2027 (Stéphane : « bon est prononcé bonne ») : pas de liaison après l'adverbe bon */
   'bon employé': 'bon, employé', 'bon est': 'bon, est', 'bon et': 'bon, et',
+  /* 1er janv. 2027 (Stéphane, H1960) : liaison en z de « grandes écoles » */
+  'grandes écoles': 'grande zécoles', 'grandes école': 'grande zécole', 'grandes entreprises': 'grande zentreprises', 'grandes étapes': 'grande zétapes', 'grandes inventions': 'grande zinventions', 'grandes îles': 'grande zîles', 'grandes idées': 'grande zidées',
 };
 const PRON_PAR_VOIX = {
   'français france': { 'paul': '' },

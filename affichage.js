@@ -1388,11 +1388,14 @@ function sansInversion(texte) {
        placé devant le nom. Comme pour les nombres, on écrit ce qu'on entend, en collant la liaison au mot qui suit :
        « premiers humains » → « premiézumains », « grands hommes » → « granzommes », « nouveaux outils » → « nouvozoutils ».
        Devant un h, seulement quand il est muet (homme, humain, habitant, histoire…) ; jamais devant un h aspiré (héros, haut…). */
+    /* 1er janv. 2027 (Stéphane, H1960 : « grandes écoles » lu « grandzécoles », mal dit) : quand l'adjectif se termine par une
+       consonne qu'on entend (grande, petite, autre…), on garde le mot entier et on met la liaison au début du nom, séparée
+       par un espace : « grande zécoles », « petite zenfants », « autre zidées ». La voix lit alors le mot normalement. */
     {
-      const ADJ = { premiers: 'premié', premières: 'premièr', derniers: 'dernié', dernières: 'dernièr', grands: 'gran', grandes: 'grand', petits: 'peti', petites: 'petit',
-        nouveaux: 'nouvo', nouvelles: 'nouvel', beaux: 'bo', belles: 'bèl', vieux: 'vieu', vieilles: 'vièy', gros: 'gro', grosses: 'gross', mauvais: 'mauvè', mauvaises: 'mauvèz',
-        autres: 'ôtr', plusieurs: 'plusieur', nombreux: 'nombreu', nombreuses: 'nombreuz', quels: 'kèl', quelles: 'kèl', anciennes: 'ancièn', longues: 'long', hauts: 'ô', hautes: 'ôt',
-        vrais: 'vrè', vraies: 'vrè', seuls: 'seul', seules: 'seul', mêmes: 'mèm', jeunes: 'jeun', riches: 'rich', pauvres: 'pôvr', immenses: 'immens', différents: 'différen', différentes: 'différent' };
+      const ADJ = { premiers: 'premié', premières: 'première ', derniers: 'dernié', dernières: 'dernière ', grands: 'gran', grandes: 'grande ', petits: 'peti', petites: 'petite ',
+        nouveaux: 'nouvo', nouvelles: 'nouvelle ', beaux: 'bo', belles: 'belle ', vieux: 'vieu', vieilles: 'vieille ', gros: 'gro', grosses: 'grosse ', mauvais: 'mauvè', mauvaises: 'mauvè ',
+        autres: 'autre ', plusieurs: 'plusieur', nombreux: 'nombreu', nombreuses: 'nombreu ', quels: 'kèl', quelles: 'quelle ', anciennes: 'ancienne ', longues: 'longue ', hauts: 'ô', hautes: 'haute ',
+        vrais: 'vrè', vraies: 'vrè', seuls: 'seul', seules: 'seule ', mêmes: 'même ', jeunes: 'jeune ', riches: 'riche ', pauvres: 'pauvre ', immenses: 'immense ', différents: 'différen', différentes: 'différente ' };
       const H_MUET = /^h(umain|omme|abitant|eure|istoire|iver|erbe|ôpital|ommage|onneur|uile|umaniste|éritier|ôtel|abitude|ectare|ébreu|ellène|ellénistique|orizon|ymne)/i;
       out = out.replace(/(?<![\p{L}'’-])(premiers|premières|derniers|dernières|grands|grandes|petits|petites|nouveaux|nouvelles|beaux|belles|vieux|vieilles|gros|grosses|mauvais|mauvaises|autres|plusieurs|nombreux|nombreuses|quels|quelles|anciennes|longues|hauts|hautes|vrais|vraies|seuls|seules|mêmes|jeunes|riches|pauvres|immenses|différents|différentes)[ \u00a0]((?:h)?[aeiouyéèêâîôûœAEIOUYÉÈÊÂÎÔÛŒ][\p{L}'’-]*)/gu, (m, adj, mot) => {
         if (/^h/i.test(mot) && !H_MUET.test(mot)) return m;
@@ -2019,6 +2022,8 @@ function sansInversion(texte) {
     + `@font-face{font-family:'Mnemo Patrick';src:url('${base}polices/patrick-hand-latin-400-normal.woff2') format('woff2');font-display:swap}`
     + '#nat-sentence .mm-enonce, .sq-question-cursive{font-family:var(--mnemo-q-police,"Mnemo Cursive"),"Mnemo Cursive",cursive !important;font-size:calc(1.1em * var(--mnemo-q-taille,1));letter-spacing:.01em}'
     + 'html.mnemo-c-police #nat-sentence .mm-explic-tableau{font-family:var(--mnemo-c-police) !important}'
+    /* 1er janv. 2027 (Stéphane, T1246 : « tout en bleu, comme toutes les questions ») : dans la question, aucun mot en blanc ni en jaune */
+    + '#nat-sentence .mm-enonce strong, #nat-sentence .mm-enonce b, #nat-sentence .mm-enonce .terme, #nat-sentence .mm-enonce .mnemo-jaune{color:inherit !important;font-weight:inherit !important}'
     + '#nat-sentence .mm-enonce .mm-cours, #nat-sentence .mm-enonce .mm-contexte + .x{font-family:Arial,sans-serif !important}'
     + '#nat-sentence .mm-enonce .mm-titre-q{font-style:normal !important;text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}';
   (document.head || document.documentElement).appendChild(st);
