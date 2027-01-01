@@ -44,7 +44,7 @@
    même étiquette, même voix, même correction. Le super quiz garde au-dessus son bandeau : la roue, la question n sur N,
    le score, la matière et le numéro. Les questions de grammaire (et une question que l'appli ne retrouve pas) restent
    montrées par le super quiz lui-même. */
-const APP_VERSION = 'v29';   /* v24 : le cadre a la hauteur de l'écran (plus de tremblement) ; les questions de culture des applis s'ouvrent aussi dans leur page */
+const APP_VERSION = 'v30';   /* v24 : le cadre a la hauteur de l'écran (plus de tremblement) ; les questions de culture des applis s'ouvrent aussi dans leur page */
 const $ = (id) => document.getElementById(id);
 /* 31 déc. 2026 (Stéphane : « distinguer mieux les choses : orthographe, grammaire, textes, mathématiques, sciences, histoire,
    géographie, EMC ; et les prolongements culturels sur une autre ligne, parce que ce ne sont que des prolongements ») :
@@ -89,14 +89,14 @@ if (!Array.isArray(reglages.niveaux) || !reglages.niveaux.length) reglages.nivea
 const charges = {};   /* une promesse par niveau : un fichier n'est jamais chargé deux fois, même si on le demande deux fois de suite */
 function chargeNiveaux(L) {
   return Promise.all([...L.map((n) => charges[n] || (charges[n] = new Promise((ok, ko) => {
-    const s = document.createElement('script'); s.src = `questions-${n}.js?v=25`;
+    const s = document.createElement('script'); s.src = `questions-${n}.js?v=26`;
     s.onload = ok; s.onerror = () => { delete charges[n]; ko(); }; document.head.appendChild(s);
   }))), chargeLiens(), chargeSortes()]);
 }
 /* v21 : la sorte de chaque question de prolongement culturel (sortes.js), et les choix de chaque appli */
 let SORTES_P = null;
 const chargeSortes = () => SORTES_P || (SORTES_P = new Promise((ok) => {
-  const sc = document.createElement('script'); sc.src = 'sortes.js?v=3'; sc.onload = () => ok(); sc.onerror = () => ok(); document.head.appendChild(sc);
+  const sc = document.createElement('script'); sc.src = 'sortes.js?v=4'; sc.onload = () => ok(); sc.onerror = () => ok(); document.head.appendChild(sc);
 }));
 const APPS_NOMS = { histogeo: 'histoire-géo', sciences: 'sciences', maths: 'maths', textes: 'textes', ortho: 'orthographe', gram: 'grammaire' };
 const SORTES_NOMS = { personnage: 'personnages', oeuvre: 'œuvres d\'art', metier: 'métiers', technologie: 'technologie', loisir: 'loisirs', lecture: 'lire et voir' };
@@ -116,7 +116,7 @@ const toutes = () => window.SQ_Q || [];
    de lien : elles n'existent pas dans l'atelier. ---------- */
 let LIENS = null; const DONNEES = {};
 const chargeLiens = () => LIENS || (LIENS = new Promise((ok) => {
-  const sc = document.createElement('script'); sc.src = 'liens.js?v=4'; sc.onload = () => ok(window.SQ_LIENS || {}); sc.onerror = () => ok({}); document.head.appendChild(sc);
+  const sc = document.createElement('script'); sc.src = 'liens.js?v=5'; sc.onload = () => ok(window.SQ_LIENS || {}); sc.onerror = () => ok({}); document.head.appendChild(sc);
 }));
 const jsonApp = (app, f) => fetch(`../${app}/${f}`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 function donneesApp(app) {
@@ -590,8 +590,11 @@ function compteReponse(juste) {
 }
 async function dansLAppli(q) {
   const [id, c, niv] = q, l = (window.SQ_LIENS || {})[id];
-  if (!l || !APPS_CADRE.has(l[0])) return false;
-  const app = l[0];
+  if (!l) return false;
+  /* 1er janv. 2027 (Stéphane) : la grammaire n'a pas de page de quiz ; ses questions passent par la page de l'appli des textes,
+     pour avoir la même présentation que toutes les autres (tableau, écriture, boutons verts, correction) */
+  const prete = !APPS_CADRE.has(l[0]);
+  const app = prete ? 'textes' : l[0];
   $('ardoise').classList.add('hidden'); $('reponses').classList.add('hidden'); $('correction').classList.add('hidden'); $('suivant').classList.add('hidden');
   $('sq-msg').classList.add('hidden');
   document.querySelectorAll('.sq-cadre').forEach((f) => f.classList.add('hidden'));
@@ -599,7 +602,13 @@ async function dansLAppli(q) {
   const f = await cadre(app);
   if (!f || P.q !== q) return !!f;
   let ok = false;
-  try { ok = await f.contentWindow.MNEMO_SQ.montre(l[1], `Super quiz · ${CATS[c].nom}`); } catch (e) { ok = false; }
+  try {
+    if (prete) {
+      const o = { q: q[3], r: q[4], f: (q[5] || []).slice(), e: q[6] || '' };
+      const im = (q[9] || [])[0]; if (im && im[0]) { o.doc = [im[0], im[1] || '']; o.docOu = 'c'; }
+      ok = await f.contentWindow.MNEMO_SQ.montreQuestion(o, `Super quiz · ${CATS[c].nom}`);
+    } else ok = await f.contentWindow.MNEMO_SQ.montre(l[1], `Super quiz · ${CATS[c].nom}`);
+  } catch (e) { ok = false; }
   $('sq-attente').classList.add('hidden');
   if (!ok) return false;
   f.classList.remove('hidden'); $('voix-btn').classList.add('hidden'); tailleCadres();

@@ -86,7 +86,7 @@
    v42 : sur les boutons de l'accueil, en petit : combien de fois l'exercice a été fait et la moyenne (avec un compte)
 */
 /* v44 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v87';
+const APP_VERSION = 'v90';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -351,6 +351,10 @@ const PRON_COMMUNE = {
   'nez orange': 'né orange', 'chacun aura': 'chacun, aura',
   'chassent': 'chasse', 'gardent': 'garde', 'montons': 'mon-tons', 'gelaient': 'jelè', 'levons': 'leuvons',
   'les os': 'lé zo', 'des os': 'dé zo', 'ses os': 'sé zo',
+  /* 1er janv. 2027 (Stéphane) : h aspiré de hiéroglyphe (« les zhiéroglyphes ») ; pas de liaison après l'adverbe bon */
+  'les hiéroglyphes': 'lé iéroglyphes', 'des hiéroglyphes': 'dé iéroglyphes', 'ces hiéroglyphes': 'cé iéroglyphes', 'ses hiéroglyphes': 'sé iéroglyphes',
+  'un hiéroglyphe': 'un, iéroglyphe', 'aux hiéroglyphes': 'o iéroglyphes', 'en hiéroglyphes': 'en, iéroglyphes',
+  'bon employé': 'bon, employé', 'bon est': 'bon, est', 'bon et': 'bon, et',
   /* 7 déc. 2026 : signalés par Stéphane (mots lus à l'anglaise, liaisons oubliées) */
   'mœurs': 'meurs', 'moeurs': 'meurs', 'multiplications': 'multiplicassion', 'logarithmes': 'logaritme', 'logarithme': 'logaritme',
   'cent ans': 'sen tan', 'cents ans': 'sen zan', 'un an': 'un nan',
@@ -6764,6 +6768,12 @@ function reformuleEcriture(q) {
   const lexicale = b.length > 3 && autres.some((w) => { let p = 0; while (p < Math.min(w.length, b.length) && w[p] === b[p]) p += 1; return p < b.length - 3 && !/\s/.test(w) && !/\s/.test(b); });
   const phrase = m[2].trim().replace(/…/, '........');
   q.enonce = `${m[1] || ''}Dans cette phrase : « ${phrase} », quelle est la bonne orthographe${lexicale ? ' lexicale' : ''} pour le mot manquant ?`;
+  /* 1er janv. 2027 (Stéphane : « la voix lit toujours l'ancienne version ») : la voix disait encore « La rampe de l'escalier.
+     Quelle est la bonne écriture ? ». Elle lit maintenant la nouvelle question ; elle garde le mot dans la phrase, parce
+     qu'entendre le mot aide à l'écrire (le son ne donne pas l'orthographe). */
+  const rep = String(q.bonne || q.rep || '').replace(/<[^>]+>/g, '').trim();
+  const dite = String(m[2]).replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim().replace(/\s*…\s*/, rep ? ` ${rep} ` : ', …, ').replace(/^\s+/, '').replace(/\s*[.!?]?\s*$/, '');
+  q.voix = `Dans cette phrase : ${dite.charAt(0).toUpperCase()}${dite.slice(1)}. Quelle est la bonne orthographe${lexicale ? ' lexicale' : ''} ${rep ? `du mot ${rep}` : 'pour le mot manquant'} ?`;
 }
 /* 31 déc. 2026 (Stéphane, O621) : LES HOMOPHONES, rédigés comme il l'a fait dans l'atelier.
    La question : « Ils … partis tôt. » Complète cette phrase avec un des deux homophones possibles.
@@ -6800,6 +6810,12 @@ function showQuestion() {
   const q = game.questions[game.index];
   try { reformuleEcriture(q); } catch (e) {}
   try { reformuleHomophone(q); } catch (e) {}
+  /* 1er janv. 2027 : quand la question des homophones est rédigée ainsi (par l'atelier ou par reformuleHomophone),
+     la voix lit la phrase puis la même consigne (et plus l'ancienne « Quelle est la bonne écriture ? ») */
+  try {
+    const mh = /Complète cette phrase avec un des (\S+) homophones possibles/.exec(String(q.enonce || ''));
+    if (mh && q.voix && !/homophones/.test(q.voix)) q.voix = `${String(q.voix).replace(/\s+/g, ' ').replace(/\s*Quelle est la bonne écriture[^?]*\?\s*/g, ' ').trim()} Complète cette phrase avec un des ${mh[1]} homophones possibles.`;
+  } catch (e) {}
   game.essais = 0; game.repondu = false;
   clearTimeout(rapideMinuteur);
   $('nat-listen-button').classList.remove('hidden');
@@ -7821,7 +7837,7 @@ function ecritSurTableau(q) {
   /* 31 déc. 2026 (Stéphane, O621) : dans une question d'homophones, le mot qui vient remplir la phrase (« sont ») s'écrit
      en bleu, avec sa lettre rouge ; l'explication, elle, reste en blanc */
   const homoQ = !!(q && (q.__homo || /homophones? possibles/i.test(String(q.enonce || ''))));
-  const html = `<span class="mm-ecrit${homoQ ? ' mot-homo' : ''}">${rouge.includes('lettre-rouge') ? rouge : surligneTermes(rouge)}</span>`;
+  const html = `<span class="mm-ecrit mot-homo">${rouge.includes('lettre-rouge') ? rouge : surligneTermes(rouge)}</span>`;
   /* la réponse peut être une partie de mot (« t » de tricot, « am » de lampe) : elle se colle dans le mot, en rouge */
   const morceau = (el) => { const av = el.previousSibling?.textContent || '', ap = el.nextSibling?.textContent || ''; return /\p{L}$/u.test(av) || /^\p{L}/u.test(ap); };
   const rougeTout = `<b class="lettre-rouge">${esc(mot)}</b>`;

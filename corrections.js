@@ -793,7 +793,18 @@
     /* la hauteur de la page de jeu, pour que le cadre du super quiz s'ajuste */
     const zone = () => document.getElementById('natures-panel') || document.body;
     try { new ResizeObserver(() => { try { H().hauteur(location.pathname, Math.ceil(zone().getBoundingClientRect().bottom + window.scrollY + 16)); } catch (e) {} }).observe(document.body); } catch (e) {}
-    window.MNEMO_SQ = { montre, prepare, pret: false };
+    /* 1er janv. 2027 (Stéphane : « ces pages-là ne se présentent pas comme les autres ») : une question d'une appli qui n'a pas
+       de page de quiz (la grammaire) est montrée telle quelle dans la page d'une autre appli, avec la même présentation. */
+    async function montreQuestion(o, titre) {
+      await prepare(); accroche();
+      if ('speechSynthesis' in window) speechSynthesis.cancel();
+      const Q = ev('QUIZ'), g = ev('game');
+      if (!Q || !g || !o || typeof openGame !== 'function' || typeof startGame !== 'function') return false;
+      Q.__sq = [o]; openGame({ quiz: '__sq', n: 1, titre }); startGame();
+      if (typeof window.MNEMO_FABRIQUE === 'function') { try { const L = window.MNEMO_FABRIQUE(o, false); if (L && L.length) { g.questions = L; g.index = 0; showQuestion(); return true; } } catch (e) {} }
+      return !!(g.questions && g.questions.length);
+    }
+    window.MNEMO_SQ = { montre, montreQuestion, prepare, pret: false };
     const go = () => setTimeout(() => prepare().then(() => { window.MNEMO_SQ.pret = true; }), 600);
     if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
   })();
