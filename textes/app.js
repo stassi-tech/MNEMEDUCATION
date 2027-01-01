@@ -70,7 +70,7 @@
          la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
          Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v60';
+const APP_VERSION = 'v61';
 
 
 const $ = (id) => document.getElementById(id);
@@ -336,6 +336,10 @@ const PRON_COMMUNE = {
   'nez orange': 'né orange', 'chacun aura': 'chacun, aura',
   'chassent': 'chasse', 'gardent': 'garde', 'montons': 'mon-tons', 'gelaient': 'jelè', 'levons': 'leuvons',
   'les os': 'lé zo', 'des os': 'dé zo', 'ses os': 'sé zo',
+  /* 1er janv. 2027 (Stéphane) : h aspiré de hiéroglyphe (« les zhiéroglyphes ») ; pas de liaison après l'adverbe bon */
+  'les hiéroglyphes': 'lé iéroglyphes', 'des hiéroglyphes': 'dé iéroglyphes', 'ces hiéroglyphes': 'cé iéroglyphes', 'ses hiéroglyphes': 'sé iéroglyphes',
+  'un hiéroglyphe': 'un, iéroglyphe', 'aux hiéroglyphes': 'o iéroglyphes', 'en hiéroglyphes': 'en, iéroglyphes',
+  'bon employé': 'bon, employé', 'bon est': 'bon, est', 'bon et': 'bon, et',
   /* 7 déc. 2026 : signalés par Stéphane (mots lus à l'anglaise, liaisons oubliées) */
   'mœurs': 'meurs', 'moeurs': 'meurs', 'multiplications': 'multiplicassion', 'logarithmes': 'logaritme', 'logarithme': 'logaritme',
   'cent ans': 'sen tan', 'cents ans': 'sen zan', 'un an': 'un nan',

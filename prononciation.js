@@ -30,6 +30,11 @@ const PRON_COMMUNE = {
   /* 7 déc. 2026 : signalés par Stéphane (mots lus à l'anglaise, liaisons oubliées) */
   'mœurs': 'meurs', 'moeurs': 'meurs', 'multiplications': 'multiplicassion', 'logarithmes': 'logaritme', 'logarithme': 'logaritme',
   'cent ans': 'sen tan', 'cents ans': 'sen zan', 'un an': 'un nan',
+  /* 1er janv. 2027 (Stéphane : « elle dit les zhiéroglyphes ») : le h de hiéroglyphe est aspiré, pas de liaison */
+  'les hiéroglyphes': 'lé iéroglyphes', 'des hiéroglyphes': 'dé iéroglyphes', 'ces hiéroglyphes': 'cé iéroglyphes', 'ses hiéroglyphes': 'sé iéroglyphes',
+  'un hiéroglyphe': 'un, iéroglyphe', 'aux hiéroglyphes': 'o iéroglyphes', 'en hiéroglyphes': 'en, iéroglyphes',
+  /* 1er janv. 2027 (Stéphane : « bon est prononcé bonne ») : pas de liaison après l'adverbe bon */
+  'bon employé': 'bon, employé', 'bon est': 'bon, est', 'bon et': 'bon, et',
 };
 const PRON_PAR_VOIX = {
   'français france': { 'paul': '' },
