@@ -1,7 +1,7 @@
 {
  "app": "ortho",
- "atelier": "v28",
- "maj": "2027-01-01T14:36:35.192Z",
+ "atelier": "v30",
+ "maj": "2027-01-01T15:03:05.698Z",
  "racines": [
   "B_MUETTE",
   "B_FAMILLES",
@@ -1319,7 +1319,10 @@
    "f": [
     "Le participe passé s'accorde toujours avec le sujet du verbe",
     "Le participe passé ne s'accorde jamais"
-   ]
+   ],
+   "p": "La règle de Marot dit qu'avec l'auxiliaire avoir, <strong>le participe passé s'accorde avec le complément placé avant le verbe</strong>.",
+   "x": "On écrit « Les fleurs que j'ai cueillies » : que, placé avant, remplace les fleurs. Mais « J'ai cueilli des fleurs », sans accord. Marot a importé cette règle de la langue italienne. ",
+   "e": "<span class=\"mnemo-phrase\">La règle de Marot dit qu'avec l'auxiliaire avoir, <strong>le participe passé s'accorde avec le complément placé avant le verbe</strong>.</span> On écrit « Les fleurs que j'ai cueillies » : que, placé avant, remplace les fleurs. Mais « J'ai cueilli des fleurs », sans accord. Marot a importé cette règle de la langue italienne."
   },
   "qx01ubx": {
    "r": "Il a publié l'un des premiers dictionnaires français",
