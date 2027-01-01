@@ -1,7 +1,7 @@
 {
  "app": "ortho",
- "atelier": "v27",
- "maj": "2027-01-01T14:15:50.489Z",
+ "atelier": "v28",
+ "maj": "2027-01-01T14:32:05.150Z",
  "racines": [
   "B_MUETTE",
   "B_FAMILLES",
@@ -70,7 +70,10 @@
    "f": [
     "Elle vient du latin des moines du Moyen Âge",
     "Elle vient de l'anglais des marins de Calais"
-   ]
+   ],
+   "p": "L'idée de cette règle vient <strong>de la langue italienne, que Marot avait observée</strong>.",
+   "x": "Marot avait vécu en Italie, où le participe s'accordait ainsi. Il a voulu introduire cette règle en français dans les années 1533-1534.",
+   "e": "<span class=\"mnemo-phrase\">L'idée de cette règle vient <strong>de la langue italienne, que Marot avait observée</strong>.</span> Marot avait vécu en Italie, où le participe s'accordait ainsi. Il a voulu introduire cette règle en français dans les années 1533-1534."
   },
   "q17ktyrj": {
    "r": "Il remplace un s disparu",
@@ -1546,9 +1549,9 @@
     "Parce qu'il refusait d'écrire des poèmes pour le roi"
    ],
    "q": "Pourquoi est-ce que Clément Marot a dû fuir hors de France en 1534 et 1542 ?",
-   "p": "Clément Marot a dû fuir hors de France <strong><strong>parce qu'on le soupçonnait d'être protestant</strong></strong>. ",
+   "p": "Clément Marot a dû fuir hors de France parce <strong>qu'on le soupçonnait d'être protestant.</strong> ",
    "x": "Dans ses deux exils, ils se réfugiera en Italie. Il meurt d'ailleurs à Turin en 1542.",
-   "e": "<span class=\"mnemo-phrase\">Clément Marot a dû fuir hors de France <strong><strong>parce qu'on le soupçonnait d'être protestant</strong></strong>. </span> Dans ses deux exils, ils se réfugiera en Italie. Il meurt d'ailleurs à Turin en 1542."
+   "e": "<span class=\"mnemo-phrase\">Clément Marot a dû fuir hors de France parce <strong>qu'on le soupçonnait d'être protestant.</strong> </span> Dans ses deux exils, ils se réfugiera en Italie. Il meurt d'ailleurs à Turin en 1542."
   },
   "qbrl71r": {
    "r": "C'est la levure",
