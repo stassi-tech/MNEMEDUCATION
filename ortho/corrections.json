@@ -1,7 +1,7 @@
 {
  "app": "ortho",
- "atelier": "v24",
- "maj": "2026-12-31T22:47:42.200Z",
+ "atelier": "v27",
+ "maj": "2027-01-01T09:05:10.072Z",
  "racines": [
   "B_MUETTE",
   "B_FAMILLES",
@@ -1957,6 +1957,11 @@
   "qui00zc": {
    "q": "« Ils <span class=\"mm-trou\">…</span> partis tôt. » Complète cette phrase avec un des deux homophones possibles.",
    "e": "Pour choisir entre « son » et « sont », essaie de dire « étaient » : « ils étaient partis tôt », ça marche ! Cela te prouve qu'il s'agit du verbe être, avec ⟦Ils⟧ « ils » : tu écris « sont », avec un « t »."
+  },
+  "q1702m8": {
+   "p": "Le pluriel de un « chef-d'œuvre », c'est <strong>des chefs-d'œuvre</strong>.",
+   "x": "Dans ce nom composé, seul « chef » est un nom qui peut se mettre au pluriel, « d'œuvre » reste invariable.",
+   "e": "<span class=\"mnemo-phrase\">Le pluriel de un « chef-d'œuvre », c'est <strong>des chefs-d'œuvre</strong>.</span> Dans ce nom composé, seul « chef » est un nom qui peut se mettre au pluriel, « d'œuvre » reste invariable."
   }
  },
  "ajouts": []
