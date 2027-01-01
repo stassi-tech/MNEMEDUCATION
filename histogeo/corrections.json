@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v32",
- "maj": "2027-01-01T22:34:11.474Z",
+ "maj": "2027-01-01T23:29:29.524Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -3915,6 +3915,13 @@
    "f": [
     "Ils refusent d'y vivre, et ces espaces restent tous totalement vides",
     "Ils les transforment tous en grandes villes, identiques à celles des plaines"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Yuanyang - panoramio.jpg",
+     "Rizières et terrasse à Yuanyang, Chine"
+    ]
    ]
   },
   "qtfe3ae": {

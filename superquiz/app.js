@@ -44,7 +44,7 @@
    même étiquette, même voix, même correction. Le super quiz garde au-dessus son bandeau : la roue, la question n sur N,
    le score, la matière et le numéro. Les questions de grammaire (et une question que l'appli ne retrouve pas) restent
    montrées par le super quiz lui-même. */
-const APP_VERSION = 'v39';   /* v24 : le cadre a la hauteur de l'écran (plus de tremblement) ; les questions de culture des applis s'ouvrent aussi dans leur page */
+const APP_VERSION = 'v40';   /* v24 : le cadre a la hauteur de l'écran (plus de tremblement) ; les questions de culture des applis s'ouvrent aussi dans leur page */
 const $ = (id) => document.getElementById(id);
 /* 31 déc. 2026 (Stéphane : « distinguer mieux les choses : orthographe, grammaire, textes, mathématiques, sciences, histoire,
    géographie, EMC ; et les prolongements culturels sur une autre ligne, parce que ce ne sont que des prolongements ») :
@@ -89,14 +89,14 @@ if (!Array.isArray(reglages.niveaux) || !reglages.niveaux.length) reglages.nivea
 const charges = {};   /* une promesse par niveau : un fichier n'est jamais chargé deux fois, même si on le demande deux fois de suite */
 function chargeNiveaux(L) {
   return Promise.all([...L.map((n) => charges[n] || (charges[n] = new Promise((ok, ko) => {
-    const s = document.createElement('script'); s.src = `questions-${n}.js?v=29`;
+    const s = document.createElement('script'); s.src = `questions-${n}.js?v=30`;
     s.onload = ok; s.onerror = () => { delete charges[n]; ko(); }; document.head.appendChild(s);
   }))), chargeLiens(), chargeSortes()]);
 }
 /* v21 : la sorte de chaque question de prolongement culturel (sortes.js), et les choix de chaque appli */
 let SORTES_P = null;
 const chargeSortes = () => SORTES_P || (SORTES_P = new Promise((ok) => {
-  const sc = document.createElement('script'); sc.src = 'sortes.js?v=4'; sc.onload = () => ok(); sc.onerror = () => ok(); document.head.appendChild(sc);
+  const sc = document.createElement('script'); sc.src = 'sortes.js?v=5'; sc.onload = () => ok(); sc.onerror = () => ok(); document.head.appendChild(sc);
 }));
 const APPS_NOMS = { histogeo: 'histoire-géo', sciences: 'sciences', maths: 'maths', textes: 'textes', ortho: 'orthographe', gram: 'grammaire' };
 const SORTES_NOMS = { personnage: 'personnages', oeuvre: 'œuvres d\'art', metier: 'métiers', technologie: 'technologie', loisir: 'loisirs', lecture: 'lire et voir' };
@@ -116,7 +116,7 @@ const toutes = () => window.SQ_Q || [];
    de lien : elles n'existent pas dans l'atelier. ---------- */
 let LIENS = null; const DONNEES = {};
 const chargeLiens = () => LIENS || (LIENS = new Promise((ok) => {
-  const sc = document.createElement('script'); sc.src = 'liens.js?v=5'; sc.onload = () => ok(window.SQ_LIENS || {}); sc.onerror = () => ok({}); document.head.appendChild(sc);
+  const sc = document.createElement('script'); sc.src = 'liens.js?v=6'; sc.onload = () => ok(window.SQ_LIENS || {}); sc.onerror = () => ok({}); document.head.appendChild(sc);
 }));
 const jsonApp = (app, f) => fetch(`../${app}/${f}`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 function donneesApp(app) {

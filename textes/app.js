@@ -70,7 +70,7 @@
          la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
          Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v66';
+const APP_VERSION = 'v67';
 
 
 const $ = (id) => document.getElementById(id);
@@ -5061,6 +5061,7 @@ const QUIZ = {
     { q: 'Comment nommer un long discours d\'un personnage seul sur scène ?', r: 'un monologue', f: ['un dialogue', 'une didascalie'], e: 'Le monologue d\'Harpagon dans <em>L\'Avare</em> (acte IV, scène 7) est célèbre.' },
     { q: 'Comment est découpée une pièce de théâtre ?', r: 'actes et scènes', f: ['chapitres et paragraphes', 'strophes et vers'], e: 'Une nouvelle scène commence quand un personnage entre ou sort.' },
     { q: 'Comment se termine en général une <strong>comédie</strong> ?', r: 'bien, et fait rire', f: ['par la mort du héros', 'sans dialogue'], e: 'Molière a écrit des comédies : <em>L\'Avare</em>, <em>Le Bourgeois gentilhomme</em>.' },
+    { q: 'Comment s\'appelle le théâtre italien où des comédiens masqués, comme Arlequin, improvisent ?', r: 'la commedia dell\'arte', f: ['la tragédie grecque', 'l\'opéra-comique'], e: 'C\'est la <strong>commedia dell\'arte</strong>. Les comédiens improvisaient à partir d\'une histoire très courte, avec des personnages toujours les mêmes, comme Arlequin ou Pantalon.' },
     { q: 'Combien de syllabes compte un <strong>alexandrin</strong> ?', r: 'douze syllabes', f: ['huit syllabes', 'dix syllabes'], e: '« De-main, dès l\'aube, à l\'heu-re où blan-chit la cam-pagne » : douze syllabes.' },
     { q: 'Avec quels mots est-ce qu\'une <strong>comparaison</strong> rapproche deux choses ?', r: 'un mot comme « comme », « tel », « pareil à »', f: ['aucun mot de comparaison', 'un point d\'exclamation'], e: '« Il est rusé <strong>comme</strong> un renard » : comparaison.' },
     { q: 'Comment est-ce qu\'une <strong>métaphore</strong> rapproche deux choses ?', r: 'sans mot de comparaison', f: ['avec « comme »', 'en répétant un mot'], e: '« Ce garçon est un renard » : on dit qu\'il <em>est</em> un renard, sans « comme ».' },

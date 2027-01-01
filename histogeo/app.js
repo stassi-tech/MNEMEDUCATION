@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v156';
+const APP_VERSION = 'v157';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -2999,7 +2999,7 @@ function repondu(juste) {
   q.carteQEnlevee = !!(q.figure && /hg-carte(?!-lieu)/.test(q.figure) && !document.querySelector('#nat-sentence .mm-figure:not(.hg-lieu-correction) .hg-carte, #nat-sentence .mm-figure:not(.hg-lieu-correction) svg'));
   { const auto = typeof carteAuto === 'function' ? carteAuto(q) : ''; if (auto) $('nat-sentence').insertAdjacentHTML('beforeend', `<span class="mm-figure hg-lieu-correction">${auto}</span>`); }   /* 22 déc. : la carte du lieu cité, trouvée toute seule */
   { const im = typeof imageEvenement === 'function' ? imageEvenement(q) : ''; if (im) $('nat-sentence').insertAdjacentHTML('beforeend', im); }   /* 22 déc. : l'image de l'événement (la tablette pour l'écriture) */
-  { const jq = typeof jaquetteDe === 'function' ? jaquetteDe(q) : ''; if (jq) $('nat-sentence').insertAdjacentHTML('beforeend', `<div class="hg-jaquette">${jq}</div>`); }   /* 22 déc. : la jaquette du livre ou l'affiche du film */
+  { const jq = typeof jaquetteDe === 'function' ? jaquetteDe(q) : ''; if (jq) { $('nat-sentence').insertAdjacentHTML('beforeend', `<div class="hg-jaquette">${jq}</div>`); const ca = $('nat-sentence').querySelector(':scope > .hg-lieu-correction'), ja = $('nat-sentence').querySelector(':scope > .hg-jaquette'); if (ca && ja) { const d = document.createElement('div'); d.className = 'hg-duo'; ca.before(d); d.append(ca, ja); } } }   /* 2 janv. 2027 (demande de Stéphane) : la carte et la jaquette côte à côte sur ordinateur */   /* 22 déc. : la jaquette du livre ou l'affiche du film */
   $('nat-correction-details').innerHTML = '';
   $('nat-correction').classList.remove('hidden');
   $('nat-verdict-square').className = `verdict-square ${juste ? (game.essais === 0 ? 'correct' : 'half') : 'wrong'}`;

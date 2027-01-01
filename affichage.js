@@ -1158,6 +1158,12 @@ function sansInversion(texte) {
     + '@media (max-width:899px){#nat-sentence:has(.mm-explic-tableau) .mm-enonce:has(> .mm-cours){font-size:1.5rem;line-height:1.4}'
     + '#nat-sentence .hg-doc img{max-height:19vh}#nat-sentence .mnemo-cote svg{max-height:19vh}#nat-sentence .mnemo-cote .hg-doc img{max-height:19vh}#nat-sentence .mnemo-cote{margin-top:4px !important}#nat-sentence .hg-doc{margin-top:4px}'
     + '.sentence-card:has(.mm-explic-tableau){padding-bottom:58px}#nat-sentence .mj-livre{max-width:min(640px,32vh)}}'
+    + '#nat-sentence .hg-duo{display:contents}'
+    + '@media (min-width:700px){#nat-sentence .hg-duo{display:flex !important;flex-direction:row;align-items:center;justify-content:center;gap:22px;width:100%;margin:8px 0 0}'
+    + '#nat-sentence .hg-duo > .hg-lieu-correction{flex:1 1 0;min-width:0;max-width:44% !important;margin:0 !important}'
+    + '#nat-sentence .hg-duo > .hg-lieu-correction svg{width:100% !important;height:auto !important;max-height:36vh !important}'
+    + '#nat-sentence .hg-duo > .hg-jaquette{flex:1.35 1 0;min-width:0;max-width:56%;margin:0 !important}'
+    + '#nat-sentence .hg-duo .mj-livre{max-width:100% !important;margin:0 auto !important}}'
     /* v35 (23 déc. 2026, Stéphane, sur smartphone : « la question est trop grande et ça se chevauche ») : sur un téléphone,
        l'étiquette reste au-dessus de la question (sans être accrochée en haut du tableau), la question est moins grosse et
        commence en haut du tableau ; après la réponse, elle a la taille de la correction */
