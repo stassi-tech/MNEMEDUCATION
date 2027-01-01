@@ -157,7 +157,7 @@
 <iframe id="vivant" title="Application ouverte telle que l'élève la voit" aria-hidden="true"></iframe>
 <script>
 'use strict';
-const VERSION_ATELIER = 'v27';
+const VERSION_ATELIER = 'v28';
 /* v17 (25 déc. 2026, Stéphane : « aller directement dans l'application à une question, sans refaire tout le questionnaire,
    réservé à l'administrateur ») : ouvrir l'atelier fait de ce navigateur celui de l'administrateur ; les applications y montrent
    alors un petit bouton « Aller à la question n° … ». Chaque question de l'atelier a aussi son lien « Voir dans l'application ». */
@@ -671,6 +671,7 @@ function dessineEditeur() {
   relie('e-r', 'r', (t) => (nombre && t.trim() !== '' && !Number.isNaN(Number(t.replace(',', '.'))) ? Number(t.replace(',', '.')) : t));
   relie('e-f', 'f', (t) => t.split('\n').map((s) => s.trim()).filter(Boolean));
   if ($('e-leg')) $('e-leg').addEventListener('input', () => { const val = valeurs(); const l = document.querySelector('#apercu .leg'); if (l) l.textContent = $('e-leg').value; if (f === 'texte') change('leg', $('e-leg').value); else change('doc', [val.doc[0], $('e-leg').value]); });
+  prepareChamps();
   document.querySelectorAll('.outils-texte button').forEach((b) => b.addEventListener('click', () => entoure(b.dataset.pour, b.dataset.balise)));
   $('b-commons')?.addEventListener('click', () => ouvreCommons());
   /* v4 : où l'image apparaît, dans la question, dans la correction, ou dans les deux */
@@ -755,55 +756,100 @@ function dessineEditeur() {
   $('b-supprimer-ajout')?.addEventListener('click', () => { if (confirm('Supprimer cette question ajoutée ?')) { corr.ajouts = corr.ajouts.filter((a) => a !== choisie.a); choisie = null; enregistre(); $('droite').innerHTML = '<p class="vide">Question supprimée.</p>'; dessineListe(); } });
   $('b-ajout')?.addEventListener('click', ajouteQuestion);
 }
-const outils = (id) => `<div class="outils-texte"><button type="button" data-pour="${id}" data-balise="jaune" class="b-jaune" title="Mettre en jaune au tableau : sélectionne le mot (double-clic) puis clique ici, ou clique sans rien sélectionner et tape le mot" style="background:#ffe066;font-weight:700">Jaune</button><button type="button" data-pour="${id}" data-balise="strong" title="Mettre en gras le texte sélectionné"><b>G</b></button><button type="button" data-pour="${id}" data-balise="em" title="Mettre en italique le texte sélectionné"><i>I</i></button><button type="button" data-pour="${id}" data-balise="guillemets" title="Mettre entre guillemets le texte sélectionné (ou taper le mot) : « … »" style="font-weight:700">« »</button></div>`;
+const outils = (id) => `<div class="outils-texte"><button type="button" data-pour="${id}" data-balise="jaune" class="b-jaune" title="Mettre en jaune au tableau : sélectionne le mot (double-clic) puis clique ici, ou clique sans rien sélectionner et tape le mot" style="background:#ffe066;font-weight:700">Jaune</button><button type="button" data-pour="${id}" data-balise="strong" title="Mettre en gras le texte sélectionné"><b>G</b></button><button type="button" data-pour="${id}" data-balise="em" title="Mettre en italique le texte sélectionné"><i>I</i></button><button type="button" data-pour="${id}" data-balise="guillemets" title="Mettre entre guillemets le texte sélectionné (ou taper le mot) : « … »" style="font-weight:700">« »</button><button type="button" data-pour="${id}" data-balise="annuler" title="Annuler la dernière modification de ce champ (on peut cliquer plusieurs fois)" style="margin-left:10px">↶ Annuler</button></div>`;
 /* v21 (30 déc. 2026, Stéphane : « une fonction mettre en jaune tel mot, sans taper les balises ») : le bouton « Jaune »
    met les mots choisis en jaune au tableau (c'est la balise <strong>). Avec une sélection : ces mots-là. Sans sélection :
    l'atelier demande le mot et le met en jaune là où il apparaît d'abord dans le champ. */
 function metEnJaune(id) {
-  const t = $(id); let a = t.selectionStart, b = t.selectionEnd;
+  const t = $(id); let a = t.selectionStart, b = t.selectionEnd; const val = brut(t);
   if (a === b) {
     const mot = (prompt('Quel mot (ou quels mots) mettre en jaune ?') || '').trim();
     if (!mot) return;
-    const bas = t.value.toLowerCase(); let k = -1, from = 0;
+    const bas = val.toLowerCase(); let k = -1, from = 0;
     while ((k = bas.indexOf(mot.toLowerCase(), from)) >= 0) {
-      const avant = t.value.slice(0, k); const ouverts = (avant.match(/<strong>/g) || []).length - (avant.match(/<\/strong>/g) || []).length;
+      const avant = val.slice(0, k); const ouverts = (avant.match(/<jaune>/g) || []).length - (avant.match(/<\/jaune>/g) || []).length;
       if (ouverts <= 0 && !/<[^>]*$/.test(avant)) break;
       from = k + 1;
     }
     if (k < 0) { alert(`Je ne trouve pas « ${mot} » dans ce champ (ou il est déjà en jaune).`); return; }
     a = k; b = k + mot.length;
   }
-  t.value = `${t.value.slice(0, a)}<strong>${t.value.slice(a, b)}</strong>${t.value.slice(b)}`;
-  t.dispatchEvent(new Event('input'));
+  metBrut(t, `${val.slice(0, a)}<jaune>${val.slice(a, b)}</jaune>${val.slice(b)}`);
 }
 /* v27 (1er janv. 2027, Stéphane : « j'ai une touche jaune, gras, italique, mais pas la touche guillemets ») : les guillemets
    français, avec leurs espaces insécables, comme dans les applis. Avec une sélection : ces mots-là. Sans sélection :
    l'atelier demande le mot et l'entoure là où il apparaît d'abord. */
 function metEntreGuillemets(id) {
-  const t = $(id); let a = t.selectionStart, b = t.selectionEnd;
+  const t = $(id); let a = t.selectionStart, b = t.selectionEnd; const val = brut(t);
   if (a === b) {
     const mot = (prompt('Quel mot (ou quels mots) mettre entre guillemets ?') || '').trim(); if (!mot) return;
-    const k = t.value.toLowerCase().indexOf(mot.toLowerCase());
+    const k = val.toLowerCase().indexOf(mot.toLowerCase());
     if (k < 0) { alert(`Je ne trouve pas « ${mot} » dans ce champ.`); return; }
     a = k; b = k + mot.length;
   }
-  let sel = t.value.slice(a, b);
-  const av = t.value.slice(0, a), ap = t.value.slice(b);
+  let sel = val.slice(a, b);
+  const av = val.slice(0, a), ap = val.slice(b);
   if (/«[\s\u00a0\u202f]*$/.test(av) && /^[\s\u00a0\u202f]*»/.test(ap)) {   /* déjà entre guillemets : un second clic les retire */
-    t.value = av.replace(/«[\s\u00a0\u202f]*$/, '') + sel + ap.replace(/^[\s\u00a0\u202f]*»/, '');
+    metBrut(t, av.replace(/«[\s\u00a0\u202f]*$/, '') + sel + ap.replace(/^[\s\u00a0\u202f]*»/, ''));
   } else {
     sel = sel.trim();
-    t.value = `${av}«\u00a0${sel}\u00a0»${ap}`;
+    metBrut(t, `${av}«\u00a0${sel}\u00a0»${ap}`);
   }
-  t.dispatchEvent(new Event('input'));
 }
 function entoure(id, balise) {
+  if (balise === 'annuler') { annule(id); return; }
   if (balise === 'jaune') { metEnJaune(id); return; }
   if (balise === 'guillemets') { metEntreGuillemets(id); return; }
-  const t = $(id), a = t.selectionStart, b = t.selectionEnd;
+  const t = $(id), a = t.selectionStart, b = t.selectionEnd, val = brut(t);
   if (a === b) { alert('Sélectionne d\'abord les mots à mettre en forme.'); return; }
-  t.value = `${t.value.slice(0, a)}<${balise}>${t.value.slice(a, b)}</${balise}>${t.value.slice(b)}`;
-  t.dispatchEvent(new Event('input'));
+  const nom = ({ strong: 'gras', b: 'gras', em: 'italique', i: 'italique' })[balise] || balise;
+  metBrut(t, `${val.slice(0, a)}<${nom}>${val.slice(a, b)}</${nom}>${val.slice(b)}`);
+}
+/* v28 (1er janv. 2027, Stéphane : « les balises, que ce soit le jaune ou les guillemets, ça me met toujours la même balise strong ;
+   je suis incapable de savoir ce qui va apparaître ») : DANS L'ATELIER, chaque mise en forme a son nom en clair :
+   <jaune>…</jaune> (le mot écrit en jaune au tableau), <italique>…</italique>, <gras>…</gras> ; les guillemets restent « … ».
+   Les fichiers des applis, eux, gardent leurs balises habituelles (<strong>, <em>, <b>) : la traduction se fait dans les deux sens,
+   à l'affichage du champ et à l'enregistrement. On peut aussi taper ces noms à la main. */
+const versAtelier = (t) => String(t == null ? '' : t)
+  .replace(/<strong(\s[^>]*)?>/gi, '<jaune>').replace(/<\/strong>/gi, '</jaune>')
+  .replace(/<em(\s[^>]*)?>/gi, '<italique>').replace(/<\/em>/gi, '</italique>')
+  .replace(/<i>/gi, '<italique>').replace(/<\/i>/gi, '</italique>')
+  .replace(/<b>/gi, '<gras>').replace(/<\/b>/gi, '</gras>');
+const versFichier = (t) => String(t == null ? '' : t)
+  .replace(/<jaune>/gi, '<strong>').replace(/<\/jaune>/gi, '</strong>')
+  .replace(/<italique>/gi, '<em>').replace(/<\/italique>/gi, '</em>')
+  .replace(/<gras>/gi, '<b>').replace(/<\/gras>/gi, '</b>');
+const VALEUR = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value');
+const brut = (t) => VALEUR.get.call(t);
+/* v28 (même jour, Stéphane : « un petit retour en arrière pour annuler l'erreur que j'ai faite ») : chaque champ garde ses états
+   précédents ; « ↶ Annuler » revient en arrière, une étape à chaque clic (les boutons Jaune, « », etc. et ce qui est tapé). */
+const PILES = {};
+function memorise(t) {
+  const p = PILES[t.id] || (PILES[t.id] = []); const v = brut(t);
+  if (p[p.length - 1] !== v) p.push(v);
+  if (p.length > 100) p.shift();
+}
+function metBrut(t, v) { memorise(t); VALEUR.set.call(t, v); t.dispatchEvent(new Event('input')); }
+function annule(id) {
+  const t = $(id); if (!t) return;
+  const p = PILES[id] || []; const actuel = brut(t);
+  while (p.length && p[p.length - 1] === actuel) p.pop();
+  if (!p.length) { alert('Il n\'y a rien à annuler dans ce champ.'); return; }
+  VALEUR.set.call(t, p.pop()); t.dispatchEvent(new Event('input')); t.focus();
+}
+function prepareChamps() {
+  ['e-q', 'e-p', 'e-x', 'e-e', 'e-s'].forEach((id) => {
+    const t = $(id); if (!t || t.dataset.atelier) return;
+    t.dataset.atelier = '1';
+    VALEUR.set.call(t, versAtelier(brut(t)));
+    /* pour le reste de l'atelier (enregistrement, aperçus), le champ rend le texte au format des applis */
+    Object.defineProperty(t, 'value', { configurable: true, get() { return versFichier(brut(t)); }, set(v) { VALEUR.set.call(t, versAtelier(v)); } });
+    if (PILES[id] && PILES[id].cleChamp !== (choisie && (choisie.q ? choisie.q.cle : choisie.a))) delete PILES[id];
+    const p = PILES[id] || (PILES[id] = []); p.cleChamp = choisie && (choisie.q ? choisie.q.cle : choisie.a);
+    /* ce qui est tapé : on mémorise l'état d'avant chaque série de frappes (une pause d'une seconde en commence une nouvelle) */
+    let dernier = 0;
+    t.addEventListener('beforeinput', () => { const n = Date.now(); if (n - dernier > 1000) memorise(t); dernier = n; });
+  });
 }
 /* v14 (23 déc. 2026, Stéphane) : CE QUE L'ÉLÈVE LIT VRAIMENT APRÈS LA RÉPONSE.
    L'application écrit d'abord la phrase-réponse (phrases.json), puis l'explication. Jusqu'ici, l'atelier ne montrait que

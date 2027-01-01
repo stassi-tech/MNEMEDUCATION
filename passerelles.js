@@ -40,7 +40,6 @@
   .mp-fiche .go{color:#a07a2c;font-weight:700;white-space:nowrap}
   .mp-vide{font:italic .88rem Georgia,serif;color:#8a7350;padding:8px 12px;margin:0;border-top:1px solid #efe5d3}
   body.mm-seul>*:not(#diapo-film){visibility:hidden!important}
-  body.mm-seul #diapo-fin .diapo-fin-q:not(.diapo-fin-real){display:none!important}
   #mp-cadre{position:fixed;inset:0;z-index:100000;border:0;width:100%;height:100%;background:#000}`;
   document.head.appendChild(st);
 
@@ -117,6 +116,30 @@
       diapoLance(cible || s, { depuis: SEUL ? 'parcours' : 'liste' });
     };
     if (document.readyState === 'complete') setTimeout(lance, 300); else window.addEventListener('load', () => setTimeout(lance, 300));
+    /* 1er janv. 2027 (Stéphane : « j'écoutais le diaporama sur Clément Marot, j'ai voulu faire les questions, rien ne s'affiche ») :
+       ouvert depuis une autre appli, le diaporama tourne dans un cadre où tout le reste de la page est caché ; les questions y
+       restaient invisibles. « Réponds aux questions » ouvre maintenant l'appli du diaporama en grand, directement sur ses questions. */
+    if (SEUL) {
+      document.addEventListener('click', (e) => {
+        const b = e.target.closest && e.target.closest('#diapo-fin .diapo-fin-q:not(.diapo-fin-real)');
+        if (!b) return;
+        e.preventDefault(); e.stopImmediatePropagation();
+        const id = (typeof diapoFilm !== 'undefined' && diapoFilm.savant && diapoFilm.savant.id) || idSeul;
+        const adr = `${location.pathname}?questions=${encodeURIComponent(id)}`;
+        try { window.top.location.href = adr; } catch (x) { location.href = adr; }
+      }, true);
+    }
+  }
+
+  /* ---------- arrivée directe sur les questions d'un diaporama (?questions=identifiant) ---------- */
+  const idQuestions = params.get('questions');
+  if (idQuestions && typeof SAVANTS !== 'undefined' && typeof diapoOuvreQuestions === 'function') {
+    const ouvreQ = () => {
+      const s = SAVANTS.find((x) => x.id === idQuestions);
+      const e = s && typeof diapoEntreeParcours === 'function' ? diapoEntreeParcours(s) : null;
+      if (e) diapoOuvreQuestions(e.e, e.partie);
+    };
+    if (document.readyState === 'complete') setTimeout(ouvreQ, 300); else window.addEventListener('load', () => setTimeout(ouvreQ, 300));
   }
 
   /* ---------- 📖 les fiches, niveau par niveau ---------- */
