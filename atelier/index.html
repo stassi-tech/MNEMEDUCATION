@@ -88,7 +88,7 @@
   .vignette img { width:100%; height:120px; object-fit:contain; background:#eee; border-radius:6px; display:block; margin-bottom:4px; }
   .vignette .lic { display:inline-block; margin-top:3px; padding:1px 6px; border-radius:8px; background:#d6f0dc; color:#1e6b38; }
   .vignette .lic.cc { background:#fde2c8; color:#9a4b00; }
-  iframe#coulisse, iframe#vivant { position:absolute; left:-3000px; top:0; width:1100px; height:800px; visibility:hidden; }
+  iframe#coulisse, iframe#vivant, iframe#coulisse-tout { position:absolute; left:-3000px; top:0; width:1100px; height:800px; visibility:hidden; }
   @media (max-width:860px) { main { grid-template-columns:1fr; } #gauche { position:static; max-height:none; } #liste { max-height:45vh; } }
 .voir-app{font:600 13px system-ui,sans-serif;margin-left:10px;color:#2a6f4e;text-decoration:none;border:1px solid #2a6f4e;border-radius:14px;padding:2px 10px;vertical-align:middle}.voir-app:hover{background:#e8f4ec}
 </style>
@@ -127,6 +127,7 @@
 <main>
   <section class="panneau" id="gauche">
     <input type="search" id="cherche" placeholder="Un mot, ou un numéro de question (1074)…" />
+    <button type="button" id="b-tout" title="Chercher ce mot dans les six applications à la fois" style="width:100%;margin:6px 0">🔎 Chercher dans toutes les applis</button>
     <select id="serie"><option value="">Toutes les séries</option></select>
     <select id="filtre">
       <option value="">Toutes les questions</option>
@@ -154,10 +155,11 @@
 </div></div>
 <input type="file" id="fichier-image" accept="image/*" hidden />
 <iframe id="coulisse" title="Application ouverte en coulisse" aria-hidden="true"></iframe>
+<iframe id="coulisse-tout" title="Recherche dans toutes les applications" aria-hidden="true"></iframe>
 <iframe id="vivant" title="Application ouverte telle que l'élève la voit" aria-hidden="true"></iframe>
 <script>
 'use strict';
-const VERSION_ATELIER = 'v29';
+const VERSION_ATELIER = 'v30';
 /* v17 (25 déc. 2026, Stéphane : « aller directement dans l'application à une question, sans refaire tout le questionnaire,
    réservé à l'administrateur ») : ouvrir l'atelier fait de ce navigateur celui de l'administrateur ; les applications y montrent
    alors un petit bouton « Aller à la question n° … ». Chaque question de l'atelier a aussi son lien « Voir dans l'application ». */
@@ -477,6 +479,72 @@ function elements() {
   vuesLibres.forEach((vue) => L.push({ type: 'v', vue, v: { q: vue.q, r: vue.r, e: vue.e }, conteneur: '' }));
   return L;
 }
+/* v30 (1er janv. 2027, Stéphane : « quand je tape un sujet, comme Marot, que je ne sois pas obligé de passer les applications une
+   par une ») : LA RECHERCHE DANS LES SIX APPLIS. L'atelier ouvre chaque appli en coulisse (une seule fois : la liste est gardée
+   tant que la page reste ouverte), lit ses questions avec tes changements (corrections.json) et ses phrases-réponses, et cherche
+   le mot partout : énoncé, réponses, explication, nom de la série. Un clic sur un résultat ouvre l'appli sur cette question. */
+const TOUTES = {};
+async function inventaireDe(a) {
+  if (TOUTES[a.id]) return TOUTES[a.id];
+  const fr = $('coulisse-tout');
+  fr.src = `../${a.id}/index.html?atelier=1&t=${Date.now()}`;
+  await new Promise((ok) => { fr.onload = ok; });
+  let essais = 0;
+  while (!(fr.contentWindow && fr.contentWindow.MNEMO_CORRECTIONS) && essais < 100) { await new Promise((r) => setTimeout(r, 200)); essais += 1; }
+  if (!fr.contentWindow || !fr.contentWindow.MNEMO_CORRECTIONS) return null;
+  await new Promise((r) => setTimeout(r, 400));
+  const I = await fr.contentWindow.MNEMO_CORRECTIONS.inventaire();
+  const lis = async (f) => { try { const r = await fetch(`../${a.id}/${f}`, { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch (e) { return null; } };
+  let C = null;
+  if (racine) { try { const d = await racine.getDirectoryHandle(a.id); const f = await lisFichier(d, 'corrections.json'); if (f) C = JSON.parse(await f.text()); } catch (e) {} }
+  if (!C) C = await lis('corrections.json');
+  const N = (await lis('numeros.json')) || { lettre: '', n: {} }, P = (await lis('phrases.json')) || {};
+  const M = (C && C.modifs) || {}, series = new Map((I.conteneurs || []).map((c) => [c.id, c.nom]));
+  const L = [];
+  I.questions.forEach((q) => {
+    if (q.forme === 'texte') return;
+    const m = M[q.cle] || {}; if (m.supprime) return;
+    const v = { ...q.orig, ...m }, ph = P[q.cle] || {};
+    const serie = series.get(q.conteneur) || '';
+    const ref = N.n && N.n[q.cle] ? `${N.lettre}${N.n[q.cle]}` : '';
+    L.push({ cle: q.cle, ref, q: v.q, serie, t: ` ${plat([v.q, v.r, ...(v.f || []), v.e, v.p, v.x, ph.p, ph.x, serie].join(' '))} ` });
+  });
+  ((C && C.ajouts) || []).forEach((x) => L.push({ cle: x.id, ref: '', q: x.q, serie: 'question ajoutée', t: ` ${plat([x.q, x.r, ...(x.f || []), x.e].join(' '))} ` }));
+  TOUTES[a.id] = L;
+  return L;
+}
+let rechercheTout = 0;
+async function chercheToutes() {
+  const mot = net($('cherche').value), motP = plat(mot);
+  if (motP.length < 2) { alert('Tape d\'abord un mot dans la case (par exemple : Marot).'); return; }
+  const n = ++rechercheTout, R = [];
+  for (let i = 0; i < APPS.length; i += 1) {
+    const a = APPS[i];
+    if (!TOUTES[a.id]) $('liste').innerHTML = `<p class="vide">Je lis les questions de ${a.nom} (${i + 1} sur ${APPS.length})… La première recherche prend un peu de temps ; les suivantes seront immédiates.</p>`;
+    let L = null; try { L = await inventaireDe(a); } catch (e) { L = null; }
+    if (n !== rechercheTout) return;
+    (L || []).forEach((x) => { if (x.t.includes(` ${motP} `) || (motP.length >= 5 && x.t.includes(motP))) R.push({ a, x }); });
+  }
+  $('coulisse-tout').src = 'about:blank';
+  $('compte').textContent = `« ${mot} » : ${R.length} question${R.length > 1 ? 's' : ''} dans toutes les applis`;
+  $('liste').innerHTML = R.slice(0, 400).map((r, i) => `<div class="ligne" data-i="${i}"><span class="serie"><b>${esc(r.a.nom)}</b> · ${esc(r.x.serie)}${r.x.ref ? `<span class="ref">n° ${esc(r.x.ref)}</span>` : ''}</span>${esc(net(r.x.q).slice(0, 110)) || '<em>(sans énoncé)</em>'}</div>`).join('')
+    || `<p class="vide">Aucune question ne contient « ${esc(mot)} », dans aucune appli.</p>`;
+  rebrancheResultats(R);
+}
+function rebrancheResultats(R) {
+  $('liste').querySelectorAll('.ligne').forEach((d) => d.addEventListener('click', async () => {
+    const r = R[Number(d.dataset.i)];
+    if (!app || app.id !== r.a.id || !inv) {
+      const liste = $('liste').innerHTML, compte = $('compte').textContent;
+      await ouvreApp(r.a);
+      $('liste').innerHTML = liste; $('compte').textContent = compte; rebrancheResultats(R);
+    }
+    const x = elements().find((e) => (e.type === 'q' && e.q.cle === r.x.cle) || (e.type === 'a' && e.a.id === r.x.cle));
+    if (x) ouvre(x);
+    $('liste').querySelectorAll('.ligne').forEach((e) => e.classList.toggle('on', e.dataset.i === d.dataset.i));
+  }));
+}
+$('b-tout').addEventListener('click', chercheToutes);
 function dessineListe() {
   if (!inv || !corr) return;
   const mot = net($('cherche').value).toLowerCase(), serie = $('serie').value, filtre = $('filtre').value, motP = plat(mot);

@@ -44,7 +44,7 @@
    même étiquette, même voix, même correction. Le super quiz garde au-dessus son bandeau : la roue, la question n sur N,
    le score, la matière et le numéro. Les questions de grammaire (et une question que l'appli ne retrouve pas) restent
    montrées par le super quiz lui-même. */
-const APP_VERSION = 'v34';   /* v24 : le cadre a la hauteur de l'écran (plus de tremblement) ; les questions de culture des applis s'ouvrent aussi dans leur page */
+const APP_VERSION = 'v35';   /* v24 : le cadre a la hauteur de l'écran (plus de tremblement) ; les questions de culture des applis s'ouvrent aussi dans leur page */
 const $ = (id) => document.getElementById(id);
 /* 31 déc. 2026 (Stéphane : « distinguer mieux les choses : orthographe, grammaire, textes, mathématiques, sciences, histoire,
    géographie, EMC ; et les prolongements culturels sur une autre ligne, parce que ce ne sont que des prolongements ») :
@@ -599,6 +599,14 @@ function compteReponse(juste) {
   }
   return msg;
 }
+let GRAM_ATELIER = null;
+function gramAtelier() {
+  if (!GRAM_ATELIER) {
+    const lis = (f) => fetch(`../gram/${f}`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+    GRAM_ATELIER = Promise.all([lis('corrections.json'), lis('phrases.json')]).then(([c, p]) => ({ c: (c && c.modifs) || {}, p: p || {} }));
+  }
+  return GRAM_ATELIER;
+}
 async function dansLAppli(q) {
   const [id, c, niv] = q, l = (window.SQ_LIENS || {})[id];
   if (!l) return false;
@@ -616,7 +624,17 @@ async function dansLAppli(q) {
   try {
     if (prete) {
       const o = { q: q[3], r: q[4], f: (q[5] || []).slice(), e: q[6] || '' };
-      const ims = (q[9] || []).filter((d) => d && d[0]).map((d) => [d[0], d[1] || '']); if (ims.length) { o.doc = ims[0]; if (ims.length > 1) o.docs = ims.slice(1, 3); o.docOu = 'c'; }
+      let ims = (q[9] || []).filter((d) => d && d[0]).map((d) => [d[0], d[1] || '']);
+      /* 1er janv. 2027 (Stéphane : « les questions du super quiz et celles des applis sont les mêmes ») : pour la grammaire, qui passe
+         par la page des textes, on applique aussi ce qui a été changé dans l'atelier de MNEMOGRAM (énoncé, réponses, explication,
+         images de la correction) et ses phrases-réponses : la question est exactement celle de l'appli. */
+      const G = await gramAtelier(), m = G.c[l[1]] || {}, ph = G.p[l[1]] || {};
+      if ('q' in m) o.q = m.q; if ('r' in m) o.r = m.r; if (Array.isArray(m.f)) o.f = m.f.slice();
+      if ('p' in m || 'x' in m) o.e = [('p' in m ? m.p : ph.p) || '', m.x || ''].filter(Boolean).join(' ');
+      else if ('e' in m) o.e = m.e;
+      else if (ph.p || ph.x) o.e = [ph.p || '', ph.e === '-' ? '' : o.e, ph.x || ''].filter(Boolean).join(' ');
+      if (Array.isArray(m.imgC)) ims = m.imgC.filter((d) => d && d[0]).map((d) => [d[0], d[1] || '']);
+      if (ims.length) { o.doc = ims[0]; if (ims.length > 1) o.docs = ims.slice(1, 3); o.docOu = 'c'; }
       ok = await f.contentWindow.MNEMO_SQ.montreQuestion(o, `Super quiz · ${CATS[c].nom}`);
     } else ok = await f.contentWindow.MNEMO_SQ.montre(l[1], `Super quiz · ${CATS[c].nom}`);
   } catch (e) { ok = false; }
