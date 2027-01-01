@@ -1,7 +1,7 @@
 {
  "app": "gram",
  "atelier": "v32",
- "maj": "2027-01-01T20:01:45.527Z",
+ "maj": "2027-01-01T20:56:58.171Z",
  "racines": [
   "SAVANTS",
   "BILANS",
@@ -127,6 +127,13 @@
    "f": [
     "Il a déchiffré l'alphabet grec",
     "Il a déchiffré les runes des Vikings"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Rosetta Stone - front face - corrected image.jpg",
+     "La Pierre de Rosette"
+    ]
    ]
   },
   "q3o2n1g": {
@@ -134,14 +141,36 @@
    "f": [
     "C'est la pierre philosophale",
     "C'est la pierre de Carnac"
-   ]
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Rosetta Stone - front face - corrected image.jpg",
+     "La Pierre de Rosette"
+    ]
+   ],
+   "q": "Quelle pierre a aidé Chamollion à déchiffrer les hiéroglyphes?",
+   "p": "C'est <strong>la pierre de Rosette</strong> qui l'a aidé à les déchiffrer.",
+   "x": "La pierre de Rosette porte le même texte en hiéroglyphes, en démotique et en grec. Or Champollion parlait le grec ce qui lui a permis de comprendre le sens des  hiéroglyphes ",
+   "e": "<span class=\"mnemo-phrase\">C'est <strong>la pierre de Rosette</strong> qui l'a aidé à les déchiffrer.</span> La pierre de Rosette porte le même texte en hiéroglyphes, en démotique et en grec. Or Champollion parlait le grec ce qui lui a permis de comprendre le sens des  hiéroglyphes"
   },
   "qa93fnv": {
-   "r": "Le même texte y est aussi écrit en grec",
+   "r": "Un texte composé de hiéroglyphes y a une traduction en grec",
    "f": [
     "Elle est gravée en français",
     "C'est une carte de l'Égypte"
-   ]
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Rosetta Stone - front face - corrected image.jpg",
+     "La Pierre de Rosette"
+    ]
+   ],
+   "q": "Pourquoi est-ce que la pierre de Rosette a été utile ?",
+   "p": "La pierre de Rosette a été utile <strong>parce qu'un texte composé de hiéroglyphes y a une traduction en grec</strong>.",
+   "x": "On savait lire <strong>le grec</strong> , donc on pouvait donc comparer. C'est ainsi que Champollion a déchiffré le sens des hiéroglyphes.",
+   "e": "<span class=\"mnemo-phrase\">La pierre de Rosette a été utile <strong>parce qu'un texte composé de hiéroglyphes y a une traduction en grec</strong>.</span> On savait lire <strong>le grec</strong> , donc on pouvait donc comparer. C'est ainsi que Champollion a déchiffré le sens des hiéroglyphes."
   },
   "q1q4aakg": {
    "r": "Ils mélangent des signes pour les sons et des signes pour le sens",
@@ -786,6 +815,15 @@
     [
      "Claude Favre de Vaugelas - Versailles MV 2891.png",
      "Claude Fabre, seigneur de Vaugelas (1585-1650), grammairien, membre de l’Académie française"
+    ]
+   ]
+  },
+  "qcmt7if": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Rosetta Stone - front face - corrected image.jpg",
+     "La Pierre de Rosette"
     ]
    ]
   }

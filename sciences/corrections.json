@@ -11278,7 +11278,8 @@
    "f": [
     "Ils montrent le lieu où vivent les animaux, sur chaque continent",
     "Ils montrent la taille des animaux, du plus grand au plus petit"
-   ]
+   ],
+   "supprime": true
   },
   "q1m1bg2o": {
    "r": "C'est la fabrication de leur matière par les plantes, grâce à la lumière",

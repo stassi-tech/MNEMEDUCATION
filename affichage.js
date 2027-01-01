@@ -1819,7 +1819,12 @@ function sansInversion(texte) {
       + '#nat-sentence .mnemo-cote > *{flex:0 1 100% !important;max-width:100% !important;margin-left:0 !important;margin-right:0 !important}'
       + '#nat-sentence figure, #nat-sentence .mm-figure, #nat-sentence .hg-lieu-correction{max-width:100% !important;float:none !important;margin-left:auto !important;margin-right:auto !important}'
       + '#nat-sentence img{max-width:100% !important;max-height:42vh !important;width:auto !important;height:auto !important;margin-left:auto;margin-right:auto}'
-      + '#nat-sentence svg:not(button svg){max-width:100% !important;height:auto !important}}';
+      + '#nat-sentence svg:not(button svg){max-width:100% !important;height:auto !important}}'
+      /* 1er janv. 2027 (Stéphane, H1162 : la carte et le tableau de Vanderlyn, côte à côte, débordaient du tableau des deux côtés) :
+         sur un écran large, deux images côte à côte se partagent la largeur du tableau, chacune au plus la moitié */
+      + '@media (min-width:700px){#nat-sentence .mnemo-cote:has(> :nth-child(2)){width:100% !important;display:flex !important;flex-wrap:nowrap !important;justify-content:center !important;align-items:flex-start !important;gap:18px !important}'
+      + '#nat-sentence .mnemo-cote:has(> :nth-child(2)) > *{flex:0 1 auto !important;min-width:0 !important;max-width:calc(50% - 9px) !important;left:auto !important;margin-left:0 !important;margin-right:0 !important}'
+      + '#nat-sentence .mnemo-cote:has(> :nth-child(2)) > * :is(img,svg:not(button svg)){max-width:100% !important;height:auto !important}}';
     (document.head || document.documentElement).appendChild(st);
   })();
   const remplit = () => {
@@ -1856,10 +1861,14 @@ function sansInversion(texte) {
       const ok = () => z.getBoundingClientRect().bottom <= limite() && card.scrollHeight <= card.clientHeight + 1 && deb() <= deb0 + 1;
       const ajuste = () => {
         let k = Math.min(1.9, kW);
-        if (k <= 1.02) { k = 1; pose(1); if (ok()) return 1; }
+        /* 1er janv. 2027 (Stéphane, H1162 : la carte et le tableau de Vanderlyn débordaient du tableau, à gauche et à droite) :
+           quand deux images côte à côte sont déjà plus larges que le tableau, elles rapetissent pour y tenir (avant, on ne
+           descendait jamais sous leur taille de départ) */
+        if (k <= 1.02 && kW >= 1) { k = 1; pose(1); if (ok()) return 1; }
         pose(k);
         /* trop grand (par exemple quand la suite de la correction se déplie) : l'image rapetisse, jusqu'à la moitié de sa taille */
-        let n = 0; while (!ok() && k > 0.5 && n < 60) { k = Math.max(0.5, k - 0.05); pose(k); n += 1; }
+        const kMin = Math.min(0.5, kW);
+        let n = 0; while (!ok() && k > kMin && n < 60) { k = Math.max(kMin, k - 0.05); pose(k); n += 1; }
         return k;
       };
       let k = ajuste();

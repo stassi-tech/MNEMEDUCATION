@@ -70,7 +70,7 @@
          la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
          Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v63';
+const APP_VERSION = 'v64';
 
 
 const $ = (id) => document.getElementById(id);
@@ -342,6 +342,8 @@ const PRON_COMMUNE = {
   'bon employé': 'bon, employé', 'bon est': 'bon, est', 'bon et': 'bon, et',
   /* 1er janv. 2027 (Stéphane, H1960) : liaison en z de « grandes écoles » */
   'grandes écoles': 'grande zécoles', 'grandes école': 'grande zécole', 'grandes entreprises': 'grande zentreprises', 'grandes étapes': 'grande zétapes', 'grandes inventions': 'grande zinventions', 'grandes îles': 'grande zîles', 'grandes idées': 'grande zidées',
+  /* 1er janv. 2027 (Stéphane, H1162 « c'est pour cela qu'on a appelé… » : la liaison en n après « on » ne se faisait pas) */
+  'on a': 'on na', "qu'on a": "qu'on na", 'on avait': 'on navait', "qu'on avait": "qu'on navait",
   /* 7 déc. 2026 : signalés par Stéphane (mots lus à l'anglaise, liaisons oubliées) */
   'mœurs': 'meurs', 'moeurs': 'meurs', 'multiplications': 'multiplicassion', 'logarithmes': 'logaritme', 'logarithme': 'logaritme',
   'cent ans': 'sen tan', 'cents ans': 'sen zan', 'un an': 'un nan',

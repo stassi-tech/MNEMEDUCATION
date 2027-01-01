@@ -1,7 +1,7 @@
 {
  "app": "textes",
- "atelier": "v24",
- "maj": "2027-01-01T08:12:02.254Z",
+ "atelier": "v32",
+ "maj": "2027-01-01T20:35:23.109Z",
  "racines": [
   "TEXTES",
   "NARRATEURS",
@@ -1425,6 +1425,13 @@
    "f": [
     "Elle s'appelle les *Contes du temps passé*",
     "Elle s'appelle les *Lettres de mon moulin*"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "HetzelMaitreAntifer.jpg",
+     "Photographie d’un cartonnage Hetzel original"
+    ]
    ]
   },
   "qtm1a0e": {
@@ -1432,6 +1439,14 @@
    "f": [
     "Ils survivent grâce à la magie",
     "Ils survivent grâce à des pirates"
+   ],
+   "q": "Dans « L'Île mystérieuse », comment est-ce que les naufragés survivent ?",
+   "imgQ": [],
+   "imgC": [
+    [
+     "Félix Nadar 1820-1910 portraits Jules Verne (restoration).jpg",
+     "Jules Verne, photographié par Nadar"
+    ]
    ]
   },
   "q199ozf3": {
@@ -1446,7 +1461,11 @@
    "f": [
     "Il le fait pour fuir la police",
     "Il le fait pour trouver un trésor"
-   ]
+   ],
+   "q": "Dans \"Le Tour du Monde en quatre-vingts jours\" de Jules Verne, pourquoi est-ce que Phileas Fogg fait le tour du monde ?",
+   "p": "Dans \"Le Tour du Monde en quatre-vingts jours\" de Jules Verne, Phileas Fogg fait le tour du monde <strong>pour gagner un pari</strong>.",
+   "x": "Il doit faire le tour de la Terre en quatre-vingts jours.",
+   "e": "<span class=\"mnemo-phrase\">Dans \"Le Tour du Monde en quatre-vingts jours\" de Jules Verne, Phileas Fogg fait le tour du monde <strong>pour gagner un pari</strong>.</span> Il doit faire le tour de la Terre en quatre-vingts jours."
   },
   "q1rivboh": {
    "r": "Elle raconte le long retour d'Ulysse chez lui, après la guerre de Troie",
@@ -2373,6 +2392,13 @@
    "f": [
     "La porte est fermée à clé",
     "La mer monte"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Jakob Jordaens 009.jpg",
+     "Ulysse dans la caverne de Polyphème, peint par Jacob Jordaens vers 1635"
+    ]
    ]
   },
   "q14ntokf": {
@@ -2387,6 +2413,13 @@
    "f": [
     "Ils sortent en volant",
     "Ils sortent en creusant un tunnel"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Jakob Jordaens 009.jpg",
+     "Ulysse dans la caverne de Polyphème, peint par Jacob Jordaens vers 1635"
+    ]
    ]
   },
   "q1qdmb1h": {
@@ -4417,6 +4450,13 @@
    "f": [
     "Ils sont attachés",
     "La mer monte"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Jakob Jordaens 009.jpg",
+     "Ulysse dans la caverne de Polyphème, peint par Jacob Jordaens vers 1635"
+    ]
    ]
   },
   "q1kyxdeg": {
@@ -5047,6 +5087,13 @@
    "f": [
     "Ils sont attachés",
     "La mer monte"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Jakob Jordaens 009.jpg",
+     "Ulysse dans la caverne de Polyphème, peint par Jacob Jordaens vers 1635"
+    ]
    ]
   },
   "q1hcp0bp": {
@@ -6370,7 +6417,14 @@
    "f": [
     "C'est une fable",
     "C'est un documentaire"
-   ]
+   ],
+   "imgQ": [
+    [
+     "LÎle mystérieuse.jpg",
+     ""
+    ]
+   ],
+   "imgC": []
   },
   "q1x1eo0g": {
    "r": "C'est un récit policier",
@@ -7071,6 +7125,42 @@
    "p": "« Le Roman de Renart » a été écrit par <strong>des auteurs anonymes</strong>, au Moyen Âge.",
    "x": "Plusieurs poètes du Moyen Âge, dont on ne connaît pas les noms, ont écrit ces histoires. Le nom commun \"renard\" vient du nom propre de ce héros.",
    "e": "<span class=\"mnemo-phrase\">« Le Roman de Renart » a été écrit par <strong>des auteurs anonymes</strong>, au Moyen Âge.</span> Plusieurs poètes du Moyen Âge, dont on ne connaît pas les noms, ont écrit ces histoires. Le nom commun \"renard\" vient du nom propre de ce héros."
+  },
+  "q1kp1lhm": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Félix Nadar 1820-1910 portraits Jules Verne (restoration).jpg",
+     "Jules Verne, photographié par Nadar"
+    ]
+   ]
+  },
+  "q11lgf0y": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Félix Nadar 1820-1910 portraits Jules Verne (restoration).jpg",
+     "Jules Verne, photographié par Nadar"
+    ]
+   ]
+  },
+  "qk5uego": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Félix Nadar 1820-1910 portraits Jules Verne (restoration).jpg",
+     "Jules Verne, photographié par Nadar"
+    ]
+   ]
+  },
+  "q8xr2cz": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Jean Cocteau b Meurisse 1923.jpg",
+     "Jean Cocteau en 1923"
+    ]
+   ]
   }
  },
  "ajouts": []

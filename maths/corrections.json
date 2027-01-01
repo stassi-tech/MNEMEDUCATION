@@ -1,7 +1,7 @@
 {
  "app": "maths",
- "atelier": "v24",
- "maj": "2027-01-01T08:19:59.691Z",
+ "atelier": "v32",
+ "maj": "2027-01-01T20:41:46.215Z",
  "racines": [
   "QUIZ",
   "ARCHI_QUESTIONS",
@@ -2742,6 +2742,15 @@
     [
      "Geolocalisation.png",
      "Principe de géolocalisation avec GPS. Données transmises en temps réel par satellite télécom ou GSM/GPRS"
+    ]
+   ]
+  },
+  "q1netyd3": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "AnalogClockAnimation1 still frame.svg",
+     ""
     ]
    ]
   }

@@ -37,6 +37,8 @@ const PRON_COMMUNE = {
   'bon employé': 'bon, employé', 'bon est': 'bon, est', 'bon et': 'bon, et',
   /* 1er janv. 2027 (Stéphane, H1960) : liaison en z de « grandes écoles » */
   'grandes écoles': 'grande zécoles', 'grandes école': 'grande zécole', 'grandes entreprises': 'grande zentreprises', 'grandes étapes': 'grande zétapes', 'grandes inventions': 'grande zinventions', 'grandes îles': 'grande zîles', 'grandes idées': 'grande zidées',
+  /* 1er janv. 2027 (Stéphane, H1162 « c'est pour cela qu'on a appelé… » : la liaison en n après « on » ne se faisait pas) */
+  'on a': 'on na', "qu'on a": "qu'on na", 'on avait': 'on navait', "qu'on avait": "qu'on navait",
 };
 const PRON_PAR_VOIX = {
   'français france': { 'paul': '' },
