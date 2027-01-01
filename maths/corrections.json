@@ -1,7 +1,7 @@
 {
  "app": "maths",
  "atelier": "v32",
- "maj": "2027-01-01T20:41:46.215Z",
+ "maj": "2027-01-01T22:19:19.823Z",
  "racines": [
   "QUIZ",
   "ARCHI_QUESTIONS",
@@ -1760,6 +1760,13 @@
    "f": [
     "Elle a été construite pour les Jeux olympiques de 1924",
     "Elle a été construite pour le couronnement de Napoléon"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Tour Eiffel Wikimedia Commons.jpg",
+     "La tour Eiffel, vue du Champ-de-Mars"
+    ]
    ]
   },
   "q9cnjvm": {
@@ -2753,6 +2760,15 @@
      ""
     ]
    ]
+  },
+  "q1fu71ip": {
+   "imgQ": [
+    [
+     "Tour Eiffel Wikimedia Commons.jpg",
+     "La tour Eiffel, vue du Champ-de-Mars"
+    ]
+   ],
+   "imgC": []
   }
  },
  "ajouts": []
