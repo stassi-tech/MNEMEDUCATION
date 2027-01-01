@@ -70,7 +70,7 @@
          la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
          Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v61';
+const APP_VERSION = 'v62';
 
 
 const $ = (id) => document.getElementById(id);
@@ -426,7 +426,10 @@ function fixPronunciation(text, voice) {
     const right = Object.prototype.hasOwnProperty.call(vo, k) ? vo[k] : PRON_COMMUNE[k];
     if (right === '' || right === undefined) return;
     const pluriel = /\s/.test(k) ? '' : '(?:s|x)?';
-    out = out.replace(new RegExp(`${NB}${reEsc(k)}${pluriel}${NA}`, 'giu'), right);
+    /* 1er janv. 2027 (Stéphane : « chef-d'œuvre » réglé dans l'atelier de prononciation, mais le f restait dit) : l'atelier écrit
+       « oe » (chef-d'oeuvre) quand le texte écrit « œ » ; les deux se reconnaissent, comme l'apostrophe droite et la courbe */
+    const souple = reEsc(k).replace(/oe|œ/gi, '(?:oe|œ)').replace(/ae|æ/gi, '(?:ae|æ)').replace(/['’]/g, "['’]");
+    out = out.replace(new RegExp(`${NB}${souple}${pluriel}${NA}`, 'giu'), right);
   });
   /* v102 : les sigles se lisent lettre par lettre (COD et non « code », COI et non « quoi ») */
   const SIGLES = { COD: 'cé-o-dé', COI: 'cé-o-i', COS: 'cé-o-èss', CC: 'cé-cé', CCL: 'cé-cé-èl', GN: 'gé-ène', GNS: 'gé-ène-èss', GV: 'gé-vé', CDN: 'cé-dé-ène' };

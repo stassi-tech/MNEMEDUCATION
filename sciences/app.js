@@ -61,7 +61,7 @@
    v42 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v43 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v104';
+const APP_VERSION = 'v105';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -417,7 +417,10 @@ function fixPronunciation(text, voice) {
     const right = Object.prototype.hasOwnProperty.call(vo, k) ? vo[k] : PRON_COMMUNE[k];
     if (right === '' || right === undefined) return;
     const pluriel = /\s/.test(k) ? '' : '(?:s|x)?';
-    out = out.replace(new RegExp(`${NB}${reEsc(k)}${pluriel}${NA}`, 'giu'), right);
+    /* 1er janv. 2027 (Stéphane : « chef-d'œuvre » réglé dans l'atelier de prononciation, mais le f restait dit) : l'atelier écrit
+       « oe » (chef-d'oeuvre) quand le texte écrit « œ » ; les deux se reconnaissent, comme l'apostrophe droite et la courbe */
+    const souple = reEsc(k).replace(/oe|œ/gi, '(?:oe|œ)').replace(/ae|æ/gi, '(?:ae|æ)').replace(/['’]/g, "['’]");
+    out = out.replace(new RegExp(`${NB}${souple}${pluriel}${NA}`, 'giu'), right);
   });
   /* v102 : les sigles se lisent lettre par lettre (COD et non « code », COI et non « quoi ») */
   const SIGLES = { COD: 'cé-o-dé', COI: 'cé-o-i', COS: 'cé-o-èss', CC: 'cé-cé', CCL: 'cé-cé-èl', GN: 'gé-ène', GNS: 'gé-ène-èss', GV: 'gé-vé', CDN: 'cé-dé-ène' };

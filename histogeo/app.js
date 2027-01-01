@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v151';
+const APP_VERSION = 'v152';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -392,7 +392,10 @@ function fixPronunciation(text, voice) {
     const right = Object.prototype.hasOwnProperty.call(vo, k) ? vo[k] : PRON_COMMUNE[k];
     if (right === '' || right === undefined) return;
     const pluriel = /\s/.test(k) ? '' : '(?:s|x)?';
-    out = out.replace(new RegExp(`${NB}${reEsc(k)}${pluriel}${NA}`, 'giu'), right);
+    /* 1er janv. 2027 (Stéphane : « chef-d'œuvre » réglé dans l'atelier de prononciation, mais le f restait dit) : l'atelier écrit
+       « oe » (chef-d'oeuvre) quand le texte écrit « œ » ; les deux se reconnaissent, comme l'apostrophe droite et la courbe */
+    const souple = reEsc(k).replace(/oe|œ/gi, '(?:oe|œ)').replace(/ae|æ/gi, '(?:ae|æ)').replace(/['’]/g, "['’]");
+    out = out.replace(new RegExp(`${NB}${souple}${pluriel}${NA}`, 'giu'), right);
   });
   /* v102 : les sigles se lisent lettre par lettre (COD et non « code », COI et non « quoi ») */
   const SIGLES = { COD: 'cé-o-dé', COI: 'cé-o-i', COS: 'cé-o-èss', CC: 'cé-cé', CCL: 'cé-cé-èl', GN: 'gé-ène', GNS: 'gé-ène-èss', GV: 'gé-vé', CDN: 'cé-dé-ène' };

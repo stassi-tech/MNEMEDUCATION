@@ -162,7 +162,10 @@ function fix(text, voice) {
     const right = Object.prototype.hasOwnProperty.call(vo, k) ? vo[k] : PRON_COMMUNE[k];
     if (right === '' || right === undefined) return;
     const pluriel = /\s/.test(k) ? '' : '(?:s|x)?';
-    out = out.replace(new RegExp(`${NB}${reEsc(k)}${pluriel}${NA}`, 'giu'), right);
+    /* 1er janv. 2027 (Stéphane : « chef-d'œuvre » réglé dans l'atelier de prononciation, mais le f restait dit) : l'atelier écrit
+       « oe » (chef-d'oeuvre) quand le texte écrit « œ » ; les deux se reconnaissent, comme l'apostrophe droite et la courbe */
+    const souple = reEsc(k).replace(/oe|œ/gi, '(?:oe|œ)').replace(/ae|æ/gi, '(?:ae|æ)').replace(/['’]/g, "['’]");
+    out = out.replace(new RegExp(`${NB}${souple}${pluriel}${NA}`, 'giu'), right);
   });
   return out.replace(/-t-(il|elle|on|ils|elles)(?![\p{L}])/giu, ' t$1').replace(/(?<![\p{L}])est-(il|elle|on|ils|elles)(?![\p{L}])/giu, 'èt$1');
 }

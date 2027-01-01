@@ -86,7 +86,7 @@
    v42 : sur les boutons de l'accueil, en petit : combien de fois l'exercice a été fait et la moyenne (avec un compte)
 */
 /* v44 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v92';
+const APP_VERSION = 'v94';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -464,7 +464,10 @@ function fixPronunciation(text, voice) {
     const right = Object.prototype.hasOwnProperty.call(vo, k) ? vo[k] : PRON_COMMUNE[k];
     if (right === '' || right === undefined) return;
     const pluriel = /\s/.test(k) ? '' : '(?:s|x)?';
-    out = out.replace(new RegExp(`${NB}${reEsc(k)}${pluriel}${NA}`, 'giu'), right);
+    /* 1er janv. 2027 (Stéphane : « chef-d'œuvre » réglé dans l'atelier de prononciation, mais le f restait dit) : l'atelier écrit
+       « oe » (chef-d'oeuvre) quand le texte écrit « œ » ; les deux se reconnaissent, comme l'apostrophe droite et la courbe */
+    const souple = reEsc(k).replace(/oe|œ/gi, '(?:oe|œ)').replace(/ae|æ/gi, '(?:ae|æ)').replace(/['’]/g, "['’]");
+    out = out.replace(new RegExp(`${NB}${souple}${pluriel}${NA}`, 'giu'), right);
   });
   /* v102 : les sigles se lisent lettre par lettre (COD et non « code », COI et non « quoi ») */
   const SIGLES = { COD: 'cé-o-dé', COI: 'cé-o-i', COS: 'cé-o-èss', CC: 'cé-cé', CCL: 'cé-cé-èl', GN: 'gé-ène', GNS: 'gé-ène-èss', GV: 'gé-vé', CDN: 'cé-dé-ène' };
@@ -11789,3 +11792,39 @@ const RAPPELS_THEMES = {
   ]
  }
 };
+
+/* 1er janv. 2027 (Stéphane, O978 : « il faut mettre le s de chefs-d'œuvre en rouge pour bien qu'on le visualise ») :
+   DANS UNE QUESTION DE PLURIEL, la ou les lettres qui font le pluriel s'écrivent en rouge dans la correction
+   (des chef«s»-d'œuvre, des travau«x», des chev«aux») : on compare le mot au singulier, pris dans la question, et au pluriel. */
+function marqueLettresPluriel() {
+  try {
+    const q = game.questions[game.index]; if (!q) return;
+    const enonce = String(q.enonce || q.q || '');
+    if (!/pluriel/i.test(enonce.replace(/<[^>]+>/g, ''))) return;
+    const plat = (t) => String(t || '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim();
+    const sing0 = (/<strong>([\s\S]*?)<\/strong>/.exec(enonce) || /«\s*([^»]+?)\s*»/.exec(enonce) || [])[1];
+    if (!sing0) return;
+    const art = /^(un|une|le|la|l['’]|des|les|de|d['’])\s*/i;
+    const sing = plat(sing0).replace(art, ''), plur = plat(q.rep ?? q.bonne ?? '').replace(art, '');
+    if (!sing || !plur || sing.toLowerCase() === plur.toLowerCase() || plur.length > 40) return;
+    /* les lettres du pluriel absentes du singulier (plus longue sous-suite commune) */
+    const a = sing.toLowerCase(), b = plur.toLowerCase(), L = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+    for (let i = a.length - 1; i >= 0; i -= 1) for (let j = b.length - 1; j >= 0; j -= 1) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    const neuves = new Set(); let i = 0, j = 0;
+    while (j < b.length) { if (i < a.length && a[i] === b[j]) { i += 1; j += 1; } else if (i < a.length && L[i + 1][j] >= L[i][j + 1]) i += 1; else { neuves.add(j); j += 1; } }
+    if (!neuves.size || neuves.size > 4) return;
+    document.querySelectorAll('#nat-sentence .mm-explic-tableau').forEach((zone) => {
+      const tw = document.createTreeWalker(zone, NodeFilter.SHOW_TEXT); const noeuds = []; let n;
+      while ((n = tw.nextNode())) if (!n.parentElement.closest('.lettre-rouge, svg, button')) noeuds.push(n);
+      noeuds.forEach((nd) => {
+        const t = nd.nodeValue, k = t.toLowerCase().indexOf(b); if (k < 0) return;
+        const frag = document.createDocumentFragment();
+        frag.appendChild(document.createTextNode(t.slice(0, k)));
+        for (let c = 0; c < plur.length; c += 1) { const ch = t[k + c]; if (neuves.has(c)) { const r = document.createElement('b'); r.className = 'lettre-rouge'; r.textContent = ch; frag.appendChild(r); } else frag.appendChild(document.createTextNode(ch)); }
+        frag.appendChild(document.createTextNode(t.slice(k + plur.length)));
+        nd.replaceWith(frag);
+      });
+    });
+  } catch (e) {}
+}
+{ const repAvant = repondu; repondu = function () { const r = repAvant.apply(this, arguments); setTimeout(marqueLettresPluriel, 60); setTimeout(marqueLettresPluriel, 700); return r; }; }
