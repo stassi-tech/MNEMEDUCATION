@@ -2014,10 +2014,30 @@ function sansInversion(texte) {
   const st = document.createElement('style');
   st.textContent = `@font-face{font-family:'Mnemo Cursive';src:url('${base}polices/dancing-script-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}`
     + `@font-face{font-family:'Mnemo Cursive';src:url('${base}polices/dancing-script-latin-600-normal.woff2') format('woff2');font-weight:600 700;font-display:swap}`
-    + '#nat-sentence .mm-enonce, .sq-question-cursive{font-family:"Mnemo Cursive","Dancing Script",cursive !important;font-size:1.1em;letter-spacing:.01em}'
+    + `@font-face{font-family:'Mnemo Caveat';src:url('${base}polices/caveat-latin-400-normal.woff2') format('woff2');font-display:swap}`
+    + `@font-face{font-family:'Mnemo Kalam';src:url('${base}polices/kalam-latin-400-normal.woff2') format('woff2');font-display:swap}`
+    + `@font-face{font-family:'Mnemo Patrick';src:url('${base}polices/patrick-hand-latin-400-normal.woff2') format('woff2');font-display:swap}`
+    + '#nat-sentence .mm-enonce, .sq-question-cursive{font-family:var(--mnemo-q-police,"Mnemo Cursive"),"Mnemo Cursive",cursive !important;font-size:calc(1.1em * var(--mnemo-q-taille,1));letter-spacing:.01em}'
+    + 'html.mnemo-c-police #nat-sentence .mm-explic-tableau{font-family:var(--mnemo-c-police) !important}'
     + '#nat-sentence .mm-enonce .mm-cours, #nat-sentence .mm-enonce .mm-contexte + .x{font-family:Arial,sans-serif !important}'
     + '#nat-sentence .mm-enonce .mm-titre-q{font-style:normal !important;text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}';
   (document.head || document.documentElement).appendChild(st);
+  /* 1er janv. 2027 (Stéphane : « me donner la possibilité dans l'atelier des questions de régler moi-même la police et la
+     taille des caractères, faire plusieurs essais, puis on généraliserait ») : les réglages viennent de reglages-affichage.json
+     (à la racine du site, écrit par l'atelier) ; un essai fait dans l'atelier, sur cet ordinateur, passe avant (localStorage). */
+  const POLICES = { cursive: '"Mnemo Cursive"', caveat: '"Mnemo Caveat"', kalam: '"Mnemo Kalam"', patrick: '"Mnemo Patrick"', comic: '"Comic Sans MS","Chalkboard SE"', georgia: 'Georgia,"Times New Roman",serif', arial: 'Arial,sans-serif' };
+  window.MNEMO_POLICES = POLICES;
+  const pose = (R) => {
+    if (!R || typeof R !== 'object') return;
+    const h = document.documentElement;
+    if (R.q && POLICES[R.q.police]) h.style.setProperty('--mnemo-q-police', POLICES[R.q.police]);
+    if (R.q && +R.q.taille > 0) h.style.setProperty('--mnemo-q-taille', String(+R.q.taille));
+    if (R.c && POLICES[R.c.police]) { h.style.setProperty('--mnemo-c-police', POLICES[R.c.police]); h.classList.add('mnemo-c-police'); } else h.classList.remove('mnemo-c-police');
+  };
+  window.MNEMO_POSE_REGLAGES = pose;
+  let essai = null; try { essai = JSON.parse(localStorage.getItem('mnemo-reglages-affichage') || 'null'); } catch (e) {}
+  if (essai) pose(essai);
+  else fetch(`${base}reglages-affichage.json`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then(pose).catch(() => {});
   const GUIL_AV = /«[\s\u00a0\u202f]*$/, GUIL_AP = /^[\s\u00a0\u202f]*»/;
   const ORTHO = /\/ortho\//.test(location.pathname);   /* en orthographe, l'italique marque le mot étudié, pas un titre */
   function titres(racine) {

@@ -99,10 +99,31 @@
   <div class="apps" id="apps"></div>
   <span id="dossier"></span>
   <button type="button" id="choisir">📁 Choisir le dossier MNEMEDUCATION</button>
+  <button type="button" id="b-polices" title="Régler la police et la taille des caractères du tableau, faire des essais">🅰 Police et taille</button>
   <a href="atelier-textes.html" style="font-size:.85rem;color:#6b4a2b">→ l'atelier de textes (diaporamas)</a>
   <label id="refs-appli" title="Dans ce navigateur, les applications montrent le numéro de chaque question, à côté de « Question 3 / 10 » : tu le tapes ici pour retrouver la question"><input type="checkbox" id="refs" /> Montrer les numéros dans les applis</label>
 </header>
 <div id="bandeau"></div>
+<div id="polices" style="display:none;margin:10px 18px;padding:12px 16px;background:#fffdf6;border:1px solid #d8ccb5;border-radius:12px">
+  <h3 style="margin:0 0 8px;font-size:1.05rem;color:#6b4a2b">🅰 Police et taille des caractères du tableau</h3>
+  <p style="font-size:.82rem;color:#6f675d;margin:0 0 10px">Fais tes essais ici : l'aperçu change tout de suite. « Essayer dans les applis » applique ton réglage sur cet ordinateur seulement (ouvre une question avec « Voir dans l'application » ou le super quiz). « Garder pour tout le monde » l'écrit dans reglages-affichage.json, dans le dossier MNEMEDUCATION : il faut ensuite publier avec GitHub Desktop.</p>
+  <div class="rangee" style="gap:16px;align-items:center;flex-wrap:wrap">
+    <label>Police de la question <select id="pol-q"></select></label>
+    <label>Taille de la question <input type="range" id="pol-t" min="0.7" max="1.6" step="0.05" /> <b id="pol-tv"></b></label>
+    <label>Police de la correction <select id="pol-c"></select></label>
+  </div>
+  <div id="pol-apercu" style="margin-top:12px;background:#22352b;border:10px solid #7a5530;border-radius:6px;padding:20px 26px;color:#f4f1e6;max-width:900px">
+    <div id="pol-aq" style="color:#8fd3ff;text-align:justify;text-indent:1.5em;line-height:1.5">En France, à Paris, le 2 décembre 1804, dans « <span style="text-decoration:underline">Le Sacre de Napoléon</span> », de Jacques-Louis David, qui est-ce que Napoléon couronne ?</div>
+    <div style="border-top:2px dashed rgba(255,255,255,.3);margin:14px 0"></div>
+    <div id="pol-ac" style="font-family:Georgia,serif;font-size:1.15rem;text-align:justify;text-indent:1.5em;line-height:1.5">Dans ce tableau, Napoléon couronne <b style="color:#ffe066">Joséphine, sa femme</b>. Le pape Pie VII, assis derrière lui, assiste à la cérémonie.</div>
+  </div>
+  <div class="rangee" style="margin-top:10px;gap:10px;flex-wrap:wrap">
+    <button type="button" class="principal" id="pol-essai">▶ Essayer dans les applis (cet ordinateur)</button>
+    <button type="button" id="pol-site">↺ Revenir au réglage du site</button>
+    <button type="button" id="pol-garde">💾 Garder pour tout le monde</button>
+    <span id="pol-etat" style="font-size:.85rem;color:#2e8b4f"></span>
+  </div>
+</div>
 <main>
   <section class="panneau" id="gauche">
     <input type="search" id="cherche" placeholder="Un mot, ou un numéro de question (1074)…" />
@@ -136,7 +157,7 @@
 <iframe id="vivant" title="Application ouverte telle que l'élève la voit" aria-hidden="true"></iframe>
 <script>
 'use strict';
-const VERSION_ATELIER = 'v25';
+const VERSION_ATELIER = 'v26';
 /* v17 (25 déc. 2026, Stéphane : « aller directement dans l'application à une question, sans refaire tout le questionnaire,
    réservé à l'administrateur ») : ouvrir l'atelier fait de ce navigateur celui de l'administrateur ; les applications y montrent
    alors un petit bouton « Aller à la question n° … ». Chaque question de l'atelier a aussi son lien « Voir dans l'application ». */
@@ -153,6 +174,43 @@ const egal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const rangNiveau = (n) => { const i = ['CE1', 'CM1', '6e', '4e'].findIndex((k) => String(n).startsWith(k)); return i < 0 ? 9 : i; };
 const ordreSeries = (a, b) => rangNiveau(a) - rangNiveau(b) || a.localeCompare(b, 'fr', { numeric: true });
 $('version').textContent = VERSION_ATELIER;
+/* v26 (1er janv. 2027, Stéphane : « me donner la possibilité de régler moi-même la police et la taille des caractères, faire
+   plusieurs essais, puis on généraliserait ») */
+(function polices() {
+  const LISTE = [['cursive', 'Écriture cursive (Dancing Script)', '"Mnemo Cursive"'], ['caveat', 'Écriture à la main, fine (Caveat)', '"Mnemo Caveat"'], ['kalam', 'Écriture à la main, ronde (Kalam)', '"Mnemo Kalam"'], ['patrick', 'Écriture d\'écolier (Patrick Hand)', '"Mnemo Patrick"'], ['comic', 'Comic Sans (l\'ancienne, sur PC)', '"Comic Sans MS","Chalkboard SE"'], ['georgia', 'Georgia (livre)', 'Georgia,serif'], ['arial', 'Arial (droite)', 'Arial,sans-serif']];
+  const st = document.createElement('style');
+  st.textContent = [['Mnemo Cursive', 'dancing-script-latin-400-normal'], ['Mnemo Caveat', 'caveat-latin-400-normal'], ['Mnemo Kalam', 'kalam-latin-400-normal'], ['Mnemo Patrick', 'patrick-hand-latin-400-normal']].map(([n, f]) => `@font-face{font-family:'${n}';src:url('../polices/${f}.woff2') format('woff2')}`).join('');
+  document.head.appendChild(st);
+  const opt = (vide) => (vide ? `<option value="">${vide}</option>` : '') + LISTE.map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
+  $('pol-q').innerHTML = opt(''); $('pol-c').innerHTML = opt('Inchangée (Georgia, comme aujourd\'hui)');
+  const fam = (v) => (LISTE.find((x) => x[0] === v) || [])[2] || '';
+  let R = { q: { police: 'cursive', taille: 1 }, c: { police: '' } };
+  const lit = () => ({ q: { police: $('pol-q').value, taille: +$('pol-t').value }, c: { police: $('pol-c').value } });
+  const montre = () => {
+    const r = lit();
+    $('pol-aq').style.fontFamily = fam(r.q.police) || '"Mnemo Cursive"';
+    $('pol-aq').style.fontSize = `${(1.6 * r.q.taille).toFixed(2)}rem`;
+    $('pol-tv').textContent = `${Math.round(r.q.taille * 100)} %`;
+    $('pol-ac').style.fontFamily = fam(r.c.police) || 'Georgia,serif';
+  };
+  const remplit = (x) => { R = x || R; $('pol-q').value = (R.q && R.q.police) || 'cursive'; $('pol-t').value = (R.q && R.q.taille) || 1; $('pol-c').value = (R.c && R.c.police) || ''; montre(); };
+  const duSite = () => fetch('../reglages-affichage.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  $('b-polices').addEventListener('click', async () => {
+    const box = $('polices'); const ouvre = box.style.display === 'none'; box.style.display = ouvre ? '' : 'none';
+    if (!ouvre) return;
+    let essai = null; try { essai = JSON.parse(localStorage.getItem('mnemo-reglages-affichage') || 'null'); } catch (e) {}
+    remplit(essai || (await duSite()));
+    $('pol-etat').textContent = essai ? 'Un essai est en cours sur cet ordinateur.' : '';
+  });
+  ['pol-q', 'pol-t', 'pol-c'].forEach((id) => $(id).addEventListener('input', montre));
+  $('pol-essai').addEventListener('click', () => { try { localStorage.setItem('mnemo-reglages-affichage', JSON.stringify(lit())); } catch (e) {} $('pol-etat').textContent = 'Essai en place sur cet ordinateur : ouvre une question dans l\'application pour voir.'; });
+  $('pol-site').addEventListener('click', async () => { try { localStorage.removeItem('mnemo-reglages-affichage'); } catch (e) {} remplit(await duSite()); $('pol-etat').textContent = 'Retour au réglage du site.'; });
+  $('pol-garde').addEventListener('click', async () => {
+    if (!racine) { $('pol-etat').textContent = 'Choisis d\'abord le dossier MNEMEDUCATION (bouton 📁).'; return; }
+    try { await ecrisFichier(racine, 'reglages-affichage.json', JSON.stringify(lit(), null, 1)); try { localStorage.removeItem('mnemo-reglages-affichage'); } catch (e) {} $('pol-etat').textContent = 'Écrit dans MNEMEDUCATION/reglages-affichage.json : publie avec GitHub Desktop pour que tout le monde l\'ait.'; }
+    catch (e) { $('pol-etat').textContent = `Je n'ai pas pu écrire le fichier : ${e.message}`; }
+  });
+})();
 /* v10 : la réf. de chaque question, montrée aussi dans les applications (dans ce navigateur) quand la case est cochée */
 try { $('refs').checked = localStorage.getItem('mnemo-refs') === '1'; } catch (e) {}
 $('refs').addEventListener('change', () => { try { localStorage.setItem('mnemo-refs', $('refs').checked ? '1' : '0'); } catch (e) {} });
