@@ -88,7 +88,7 @@
   .vignette img { width:100%; height:120px; object-fit:contain; background:#eee; border-radius:6px; display:block; margin-bottom:4px; }
   .vignette .lic { display:inline-block; margin-top:3px; padding:1px 6px; border-radius:8px; background:#d6f0dc; color:#1e6b38; }
   .vignette .lic.cc { background:#fde2c8; color:#9a4b00; }
-  iframe#coulisse { position:absolute; left:-3000px; top:0; width:1100px; height:800px; visibility:hidden; }
+  iframe#coulisse, iframe#vivant { position:absolute; left:-3000px; top:0; width:1100px; height:800px; visibility:hidden; }
   @media (max-width:860px) { main { grid-template-columns:1fr; } #gauche { position:static; max-height:none; } #liste { max-height:45vh; } }
 .voir-app{font:600 13px system-ui,sans-serif;margin-left:10px;color:#2a6f4e;text-decoration:none;border:1px solid #2a6f4e;border-radius:14px;padding:2px 10px;vertical-align:middle}.voir-app:hover{background:#e8f4ec}
 </style>
@@ -133,9 +133,10 @@
 </div></div>
 <input type="file" id="fichier-image" accept="image/*" hidden />
 <iframe id="coulisse" title="Application ouverte en coulisse" aria-hidden="true"></iframe>
+<iframe id="vivant" title="Application ouverte telle que l'élève la voit" aria-hidden="true"></iframe>
 <script>
 'use strict';
-const VERSION_ATELIER = 'v24';
+const VERSION_ATELIER = 'v25';
 /* v17 (25 déc. 2026, Stéphane : « aller directement dans l'application à une question, sans refaire tout le questionnaire,
    réservé à l'administrateur ») : ouvrir l'atelier fait de ce navigateur celui de l'administrateur ; les applications y montrent
    alors un petit bouton « Aller à la question n° … ». Chaque question de l'atelier a aussi son lien « Voir dans l'application ». */
@@ -486,7 +487,54 @@ function ouvre(x) {
 function valeurs() { return choisie.type === 'q' ? actuelle(choisie.q) : choisie.a; }
 function origine() { return choisie.type === 'q' ? choisie.q.orig : null; }
 function formeChoisie() { return choisie.type === 'q' ? choisie.q.forme : choisie.a.forme; }
+/* v25 (1er janv. 2027, Stéphane, H1121 : « une image que je n'ai pas dans l'atelier ; il faut une correspondance exacte entre
+   l'atelier et ce qu'on voit dans les applis ») : « Ce que le programme montre » n'est plus lu dans une liste notée à
+   l'avance (vues/<appli>.json, qui vieillit) : l'atelier ouvre l'appli telle que l'élève la voit, pose la question par son
+   numéro, donne la bonne réponse, et note les images réellement affichées, dans la question et avec la correction.
+   Chaque image peut être enlevée (« ✕ Enlever ») ou remise. */
+const VIVANTES = new Map();
+let vivantApp = null, vivantPret = null, vivantFile = Promise.resolve();
+function vivant() {
+  if (vivantApp === app.id && vivantPret) return vivantPret;
+  vivantApp = app.id;
+  vivantPret = new Promise((ok) => {
+    const fr = $('vivant');
+    fr.onload = () => { let n = 0; const t = setInterval(() => { n += 1; try { if (fr.contentWindow.MNEMO_CORRECTIONS && fr.contentWindow.MNEMO_CORRECTIONS.vueVivante) { clearInterval(t); setTimeout(() => ok(fr.contentWindow), 800); return; } } catch (e) {} if (n > 60) { clearInterval(t); ok(null); } }, 250); };
+    fr.src = `../${app.id}/index.html?sq=1&vue=${Date.now()}`;
+  });
+  return vivantPret;
+}
+function vueVivanteDe(cle) {
+  if (VIVANTES.has(cle)) return Promise.resolve(VIVANTES.get(cle));
+  const num = NUMEROS && NUMEROS.n ? NUMEROS.n[cle] : null;
+  if (!num) return Promise.resolve(null);
+  const tache = vivantFile.then(async () => {
+    const w = await vivant(); if (!w) return null;
+    let r = null; try { r = await w.MNEMO_CORRECTIONS.vueVivante(num); } catch (e) { r = null; }
+    if (!r) return null;
+    const conv = (x) => {
+      if (x.svg) { const k = `vif-${cle}-${x.z}-${x.id}`; DESSINS[k] = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(x.svg.includes('xmlns=') ? x.svg : x.svg.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"'))}`; return [`svg:${k}`, x.leg, x.id]; }
+      return [x.src, x.leg, x.id];
+    };
+    const v = { s: [], q: r.q.replace(/^(Question de cours|Question culturelle|Question sur le diaporama|Question de culture|Question sur le bilan|Exercice)/, ''), r: r.r, iq: r.iq.map(conv), ic: r.ic.map(conv), vivante: true };
+    VIVANTES.set(cle, v);
+    return v;
+  });
+  vivantFile = tache.catch(() => null);
+  return tache;
+}
 function dessineEditeur() {
+  if (choisie && choisie.type === 'q' && formeChoisie() !== 'texte') {
+    const cle = choisie.q.cle;
+    if (VIVANTES.has(cle)) vuesParCle.set(cle, [VIVANTES.get(cle)]);
+    else vueVivanteDe(cle).then((v) => {
+      if (!v || !choisie || choisie.type !== 'q' || choisie.q.cle !== cle) return;
+      vuesParCle.set(cle, [v]);
+      const actif = document.activeElement;
+      if (actif && /^(TEXTAREA|INPUT)$/.test(actif.tagName) && $('droite').contains(actif)) return;   /* ne pas déranger une saisie en cours */
+      dessineEditeur();
+    });
+  }
   const v = valeurs(), o = origine(), f = formeChoisie();
   const cont = inv.parConteneur.get(choisie.type === 'q' ? choisie.q.conteneur : JSON.stringify(choisie.a.conteneur)) || { nom: '' };
   const sup = choisie.type === 'q' && estSupprimee(choisie.q);

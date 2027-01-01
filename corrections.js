@@ -317,6 +317,7 @@
   }
   window.MNEMO_CLE_COURANTE = cleCourante;
   async function enleveImages() {
+    if (window.__mnemoSansEnlever) return;   /* 1er janv. 2027 : l'atelier lit tout ce que le programme montre, même ce qui est enlevé */
     if (!Object.keys(SANS_IMAGES).length) return;
     const k = await cleCourante(); if (!k) return;
     const sans = SANS_IMAGES[k.c]; if (!sans) return;
@@ -646,7 +647,8 @@
     return r;
   }
   window.MNEMO_SANS_REDITE = sansRedite;
-  async function allerA(saisie) {
+  async function allerA(saisie, silencieux) {
+    const alert = (m) => { if (!silencieux) window.alert(m); };
     const num = parseInt(String(saisie || '').replace(/\D+/g, ''), 10);
     if (!num) return false;
     let N = null;
@@ -680,7 +682,7 @@
     const ent = entreeDuQuiz(quiz);
     openGame({ ...(ent || {}), quiz, n: 999, titre: `Question n° ${(N.lettre || '')}${num}` });
     await new Promise((ok) => setTimeout(ok, 400));
-    const dep = document.getElementById('nat-start-button'); if (dep && dep.offsetParent) dep.click();
+    const dep = document.getElementById('nat-start-button'); if (dep && dep.offsetParent) dep.click(); else if (silencieux && typeof startGame === 'function') { try { startGame(); } catch (e) {} }
     await new Promise((ok) => setTimeout(ok, 400));
     if (typeof game === 'undefined' || !game.questions) return false;
     const i = game.questions.findIndex((q) => plat(q.court || q.voix || q.enonce) === enonce || plat(q.enonce || '').endsWith(enonce));
@@ -808,7 +810,37 @@
     const go = () => setTimeout(() => prepare().then(() => { window.MNEMO_SQ.pret = true; }), 600);
     if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
   })();
-  window.MNEMO_CORRECTIONS = { allerA, inventaire, applique, figureDoc, urlImage, cle: (x) => CLES.get(x), version: 'v16' };
+  /* 1er janv. 2027 (Stéphane, H1121 : « une image que je n'ai pas dans l'atelier ; il faut une correspondance exacte entre
+     l'atelier et ce qu'on voit dans les applis ») : L'ATELIER LIT EN DIRECT CE QUE L'APPLI MONTRE. Il ouvre la question par
+     son numéro, note les images de la question, donne la bonne réponse et note les images de la correction, exactement
+     comme l'élève les voit (images du programme, images des exercices et des diaporamas, cartes, frises, et les tiennes). */
+  async function vueVivante(num) {
+    const attendre = (ms) => new Promise((ok) => setTimeout(ok, ms));
+    window.__mnemoSansEnlever = true;
+    try {
+      { const g0 = ev('game'); if (g0) { g0.questions = []; g0.index = 0; g0.repondu = false; } }
+      if (!(await allerA(num, true))) return null;
+      await attendre(600);
+      let g = ev('game');
+      /* une question hors des quiz (banque d'exercices) s'ouvre en deux temps, comme dans le super quiz */
+      if (g && !(g.questions && g.questions.length) && typeof startGame === 'function') { await attendre(450); if (!(g.questions && g.questions.length)) { try { startGame(); } catch (e) {} await attendre(500); } }
+      g = ev('game');
+      const q = g && g.questions && g.questions[g.index]; if (!q) return null;
+      const zone = document.getElementById('nat-sentence'); if (!zone) return null;
+      if (!g.repondu && typeof repondu === 'function') { try { repondu(true); } catch (e) {} }
+      await attendre(1200);
+      const conv = ({ id, el, z }) => {
+        const fig = el.closest ? (el.closest('figure') || el) : el;
+        const leg = net((fig.querySelector && fig.querySelector('figcaption') ? fig.querySelector('figcaption').innerHTML : '') || '').replace(/\s*Wikimedia Commons\s*$/, '');
+        const im = el.tagName === 'IMG' ? el : (el.querySelector ? el.querySelector('img') : null);
+        const sv = el.tagName && el.tagName.toLowerCase() === 'svg' ? el : (el.querySelector ? el.querySelector('svg') : null);
+        return { id, z, leg, src: im ? im.getAttribute('src') : '', svg: !im && sv ? sv.outerHTML : '' };
+      };
+      const L = imagesDeZone(zone).map(conv);
+      return { q: net(q.enonce || q.q || ''), r: net(String(q.bonne ?? q.rep ?? '')), iq: L.filter((x) => x.z === 'q'), ic: L.filter((x) => x.z === 'c') };
+    } catch (e) { return null; } finally { window.__mnemoSansEnlever = false; }
+  }
+  window.MNEMO_CORRECTIONS = { vueVivante, allerA, inventaire, applique, figureDoc, urlImage, cle: (x) => CLES.get(x), version: 'v16' };
   surveilleImagesLocales();
   if (ATELIER) return;
   brancheImages();

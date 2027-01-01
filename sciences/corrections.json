@@ -1,7 +1,7 @@
 {
  "app": "sciences",
- "atelier": "v23",
- "maj": "2026-12-31T22:38:55.666Z",
+ "atelier": "v24",
+ "maj": "2027-01-01T08:19:24.301Z",
  "racines": [
   "B_ETATS",
   "B_EAU",
@@ -154,6 +154,13 @@
    "f": [
     "L'erreur serait d'un millimètre",
     "L'erreur serait d'un mètre"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Geolocalisation.png",
+     "Principe de géolocalisation avec GPS. Données transmises en temps réel par satellite télécom ou GSM/GPRS"
+    ]
    ]
   },
   "q1azmpzl": {
@@ -3614,6 +3621,16 @@
    "f": [
     "Il la calcule en regardant les étoiles",
     "Il la calcule grâce à la boussole"
+   ],
+   "sansImages": [
+    "c:f:iss aug2005"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Geolocalisation.png",
+     "Principe de géolocalisation avec GPS. Données transmises en temps réel par satellite télécom ou GSM/GPRS"
+    ]
    ]
   },
   "q3uwqe2": {
@@ -3621,6 +3638,16 @@
    "f": [
     "Elles sont mal fabriquées",
     "Elles subissent le froid"
+   ],
+   "sansImages": [
+    "c:f:iss aug2005"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Geolocalisation.png",
+     "Principe de géolocalisation avec GPS. Données transmises en temps réel par satellite télécom ou GSM/GPRS"
+    ]
    ]
   },
   "q1mgwd2o": {
@@ -17125,6 +17152,36 @@
    "f": [
     "dix ans",
     "soixante ans"
+   ]
+  },
+  "qes3hlo": {
+   "q": "Un ballon gonflé est-il plus lourd ou plus léger qu'un ballon dégonflé ?"
+  },
+  "qxnzw9m": {
+   "q": "En partant du Soleil, quel est le rang de la Terre parmi les planètes ?"
+  },
+  "qo1py45": {
+   "q": "Pendant une éclipse de Soleil, qu'est-ce qui passe devant le Soleil ?"
+  },
+  "q8mdnln": {
+   "q": "Dans le programme « si le feu est rouge, alors on s'arrête », que fait-on sinon ?"
+  },
+  "qd0k83u": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Geolocalisation.png",
+     "Principe de géolocalisation avec GPS. Données transmises en temps réel par satellite télécom ou GSM/GPRS"
+    ]
+   ]
+  },
+  "qj89pm7": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Geolocalisation.png",
+     "Principe de géolocalisation avec GPS. Données transmises en temps réel par satellite télécom ou GSM/GPRS"
+    ]
    ]
   }
  },

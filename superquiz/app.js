@@ -44,7 +44,7 @@
    même étiquette, même voix, même correction. Le super quiz garde au-dessus son bandeau : la roue, la question n sur N,
    le score, la matière et le numéro. Les questions de grammaire (et une question que l'appli ne retrouve pas) restent
    montrées par le super quiz lui-même. */
-const APP_VERSION = 'v30';   /* v24 : le cadre a la hauteur de l'écran (plus de tremblement) ; les questions de culture des applis s'ouvrent aussi dans leur page */
+const APP_VERSION = 'v31';   /* v24 : le cadre a la hauteur de l'écran (plus de tremblement) ; les questions de culture des applis s'ouvrent aussi dans leur page */
 const $ = (id) => document.getElementById(id);
 /* 31 déc. 2026 (Stéphane : « distinguer mieux les choses : orthographe, grammaire, textes, mathématiques, sciences, histoire,
    géographie, EMC ; et les prolongements culturels sur une autre ligne, parce que ce ne sont que des prolongements ») :
@@ -89,7 +89,7 @@ if (!Array.isArray(reglages.niveaux) || !reglages.niveaux.length) reglages.nivea
 const charges = {};   /* une promesse par niveau : un fichier n'est jamais chargé deux fois, même si on le demande deux fois de suite */
 function chargeNiveaux(L) {
   return Promise.all([...L.map((n) => charges[n] || (charges[n] = new Promise((ok, ko) => {
-    const s = document.createElement('script'); s.src = `questions-${n}.js?v=26`;
+    const s = document.createElement('script'); s.src = `questions-${n}.js?v=27`;
     s.onload = ok; s.onerror = () => { delete charges[n]; ko(); }; document.head.appendChild(s);
   }))), chargeLiens(), chargeSortes()]);
 }

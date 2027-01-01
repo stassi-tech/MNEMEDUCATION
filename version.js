@@ -4,7 +4,7 @@
    et c'est lui qu'on voit dans le bandeau de toutes les applications, du Super quiz et en bas du portail.
    Chaque page charge ce fichier avec « ?v= » suivi du même numéro : une nouvelle publication oblige donc le navigateur
    à le relire. (Les numéros propres à chaque application restent dans leurs fichiers, pour le service worker.) */
-window.MNEMO_VERSION = 'Mé v235';
+window.MNEMO_VERSION = 'Mé v236';
 
 /* 31 déc. 2026 (Stéphane) : un lien « Test phonétique » dans le bandeau, à côté du numéro de version : une page pour écouter
    les inversions (« fait-il », « a-t-il »…) avec la voix des applis, sur le PC comme sur le smartphone. */

@@ -1929,7 +1929,8 @@ function sansInversion(texte) {
       }
       r.setEnd(span, span.childNodes.length);
       const avant = document.createRange(); avant.setStart(span, 0); avant.setEnd(r.startContainer, r.startOffset);
-      const p1t = avant.toString().trim();
+      /* 1er janv. 2027 (Stéphane, O107 : « hommeUn homme et une femme ») : le mot écrit dans un dessin n'est pas lu */
+      const p1t = (() => { const d = document.createElement('div'); d.appendChild(avant.cloneContents()); d.querySelectorAll('svg, figure, .mm-figure, img, .mnemo-images').forEach((x) => x.remove()); return d.textContent.replace(/\s+/g, ' ').trim(); })();
       const tmp = document.createElement('div'); tmp.appendChild(r.cloneContents());
       const p2 = tmp.textContent.trim() ? tmp.innerHTML.trim() : '';
       if (!mp && tmp.textContent.trim().length < 30) return false;

@@ -1,7 +1,7 @@
 {
  "app": "maths",
- "atelier": "v22",
- "maj": "2026-12-31T15:32:04.153Z",
+ "atelier": "v24",
+ "maj": "2027-01-01T08:19:59.691Z",
  "racines": [
   "QUIZ",
   "ARCHI_QUESTIONS",
@@ -294,6 +294,16 @@
    "f": [
     "Il a besoin d'une équerre",
     "Il a besoin d'un thermomètre"
+   ],
+   "sansImages": [
+    "c:f:cargo bike esch alzette 03"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Geolocalisation.png",
+     "Principe de géolocalisation avec GPS. Données transmises en temps réel par satellite télécom ou GSM/GPRS"
+    ]
    ]
   },
   "q1jmnll6": {
@@ -2583,6 +2593,13 @@
    "f": [
     "Il le sait grâce à la boussole",
     "Il le sait grâce aux étoiles"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Geolocalisation.png",
+     "Principe de géolocalisation avec GPS. Données transmises en temps réel par satellite télécom ou GSM/GPRS"
+    ]
    ]
   },
   "q1k1xgdb": {
@@ -2718,6 +2735,15 @@
    "p": "Une aire se mesure en <strong>cm², m²…</strong>.",
    "x": "",
    "e": "<span class=\"mnemo-phrase\">Une aire se mesure en <strong>cm², m²…</strong>.</span>"
+  },
+  "qh67fd8": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Geolocalisation.png",
+     "Principe de géolocalisation avec GPS. Données transmises en temps réel par satellite télécom ou GSM/GPRS"
+    ]
+   ]
   }
  },
  "ajouts": []

@@ -86,7 +86,7 @@
    v42 : sur les boutons de l'accueil, en petit : combien de fois l'exercice a été fait et la moyenne (avec un compte)
 */
 /* v44 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v90';
+const APP_VERSION = 'v92';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -7010,7 +7010,7 @@ function fillMessage(tpl, rep, adulte) {
 /* 7 déc. 2026 (Stéphane) : « quand les phrases sont bien rédigées à l'écrit, la voix doit les redire telles quelles ».
    La voix lit donc l'explication écrite ; elle ne garde sa version orale que si l'écrit est une formule (+, =, →). */
 const ecritEnFormule = (e) => /[+=→]/.test(String(e || '').replace(/<[^>]+>/g, '').replace(/⟦[^⟧]*⟧/g, ''));
-const explicationBrute = () => String((() => { const q = game.questions[game.index] || {}; if (q.__dit) return q.__dit; return q.oral && (!q.explication || ecritEnFormule(q.explication)) ? q.oral : (q.explication || q.oral || ''); })()).replace(/<table[\s\S]*?<\/table>/g, ' ').replace(/•/g, '');
+const explicationBrute = () => String((() => { const q = game.questions[game.index] || {}; if (q.__dit) return q.__dit; return q.oral && (!q.explication || ecritEnFormule(q.explication)) ? q.oral : (q.explication || q.oral || ''); })()).replace(/<table[\s\S]*?<\/table>/g, ' ').replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<figure[\s\S]*?<\/figure>/g, ' ').replace(/•/g, '');   /* 1er janv. 2027 (Stéphane, O107) : la voix ne lit plus le mot écrit dans le dessin (« homme Un homme… ») */
 const explicationDite = () => voixMaths(sansFleches(explicationBrute()));
 function showCharacter(camp) {
   const corr = !$('nat-correction').classList.contains('hidden');
@@ -7922,6 +7922,12 @@ function citeListes(html) {
   }))).join('');
 }
 function presenteTableau(html) { return guillemetsInsecables(citeLettres(surligneTermes(citeListes(guillemette(html))))); }
+/* 1er janv. 2027 (Stéphane, O933 : « trop de couleurs ; le joueur doit se concentrer sur une chose ») : la question est tout
+   en bleu (plus de mot en jaune) ; dans une correction qui attire l'attention sur une lettre, plus de jaune non plus :
+   seule la lettre est en rouge, partout. */
+if (!document.getElementById('st-une-couleur')) { const st = document.createElement('style'); st.id = 'st-une-couleur'; st.textContent = '#nat-sentence .mm-enonce .terme, #nat-sentence .mm-enonce strong{color:inherit !important;font-weight:inherit !important}'
+  + '#nat-sentence .mm-explic-tableau strong, #nat-sentence .mm-explic-tableau .terme{color:inherit !important;font-weight:inherit !important}'
+  + '#nat-sentence .lettre-rouge{color:#ff1f1f !important}'; document.head.appendChild(st); }
 if (!document.getElementById('st-mot-homo')) { const st = document.createElement('style'); st.id = 'st-mot-homo'; st.textContent = '#nat-sentence .mot-homo, #nat-sentence .mm-ecrit.mot-homo{color:#8fd3ff;font-weight:700}'; document.head.appendChild(st); }
 const LEGENDE_TABLEAU = '<p class="legende-tableau">Sur le tableau : les mots et les morceaux de mots étudiés sont <strong>« entre guillemets »</strong> ; les lettres difficiles sont en <b class="lettre-rouge">rouge</b> ; les mots du cours sont en <span class="terme">jaune</span> : ce sont les notions à savoir définir, qui reviennent dans les quiz de cours.</p>';
 

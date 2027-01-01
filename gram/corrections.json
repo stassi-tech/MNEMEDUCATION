@@ -20,7 +20,8 @@
    "f": [
     "On cherche sa couleur",
     "On cherche son nombre de lettres"
-   ]
+   ],
+   "q": "Dans <em>L'Art de conjuguer</em>, que faut-il chercher pour conjuguer un verbe ?"
   },
   "qaa9r4v": {
    "r": "Il l'a écrite avec son frère Henri",
@@ -55,7 +56,8 @@
    "f": [
     "Il s'accorde avec le déterminant « des » seulement",
     "Il ne s'accorde avec rien"
-   ]
+   ],
+   "q": "Dans « des fleurs blanches », avec quel mot l'adjectif « blanches » s'accorde-t-il ?"
   },
   "q157owhj": {
    "r": "Il a traduit la vie d'Alexandre le Grand",
@@ -83,7 +85,8 @@
    "f": [
     "Ils apprenaient d'abord à lire en latin",
     "Ils apprenaient d'abord à lire en grec"
-   ]
+   ],
+   "q": "Au XVIIe siècle, aux Petites Écoles de Port-Royal, dans quelle langue les élèves apprenaient-ils d'abord à lire ?"
   },
   "qjs7pc7": {
    "r": "Il a déchiffré les hiéroglyphes égyptiens",
@@ -111,7 +114,8 @@
    "f": [
     "Ils mélangent seulement des dessins d'animaux",
     "Ils mélangent seulement des lettres, comme notre alphabet"
-   ]
+   ],
+   "q": "Dans l'Égypte antique, que mélangent les hiéroglyphes ?"
   },
   "q47q4x4": {
    "r": "C'est le verbe avoir : on peut dire « il avait faim »",
@@ -728,6 +732,12 @@
     "C'est un karaoké",
     "C'est une chorale"
    ]
+  },
+  "q1tnqqi3": {
+   "q": "À quel groupe appartient le verbe « chanter » ?"
+  },
+  "qda98qj": {
+   "q": "À quel groupe appartient le verbe « finir », qui fait « nous finissons » ?"
   }
  },
  "ajouts": []

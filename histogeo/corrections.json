@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v24",
- "maj": "2027-01-01T08:04:13.327Z",
+ "maj": "2027-01-01T08:17:49.867Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -2254,6 +2254,9 @@
    "doc": [
     "Maximilien de Béthune, 1er. Duc de Sully.png",
     "Maximilien de Béthune, 1er. Duc de Sully et Pair de France, baron et marquis de Rosny (1559 - 1641)"
+   ],
+   "sansImages": [
+    "f:entrée de henri iv à paris de gérard françois musée des beaux arts de chartres eure et loir france"
    ]
   },
   "qt7io12": {
@@ -14223,6 +14226,15 @@
     [
      "Strasbourg Cathedral Exterior - Diliff.jpg",
      "La cathédrale de Strasbourg"
+    ]
+   ]
+  },
+  "q8vmrn5": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Geolocalisation.png",
+     "Principe de géolocalisation avec GPS. Données transmises en temps réel par satellite télécom ou GSM/GPRS"
     ]
    ]
   }
