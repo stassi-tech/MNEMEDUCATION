@@ -44,7 +44,7 @@
    même étiquette, même voix, même correction. Le super quiz garde au-dessus son bandeau : la roue, la question n sur N,
    le score, la matière et le numéro. Les questions de grammaire (et une question que l'appli ne retrouve pas) restent
    montrées par le super quiz lui-même. */
-const APP_VERSION = 'v38';   /* v24 : le cadre a la hauteur de l'écran (plus de tremblement) ; les questions de culture des applis s'ouvrent aussi dans leur page */
+const APP_VERSION = 'v39';   /* v24 : le cadre a la hauteur de l'écran (plus de tremblement) ; les questions de culture des applis s'ouvrent aussi dans leur page */
 const $ = (id) => document.getElementById(id);
 /* 31 déc. 2026 (Stéphane : « distinguer mieux les choses : orthographe, grammaire, textes, mathématiques, sciences, histoire,
    géographie, EMC ; et les prolongements culturels sur une autre ligne, parce que ce ne sont que des prolongements ») :
@@ -633,9 +633,12 @@ async function dansLAppli(q) {
       /* 1er janv. 2027 (Stéphane, G3 : « il y a une répétition dans la correction, et l'atelier ne la montre pas ») : la
          phrase-réponse de l'atelier est marquée comme telle (mnemo-phrase), pour que la page n'en fabrique pas une seconde */
       const PH = (t) => (t ? `<span class="mnemo-phrase">${t}</span>` : '');
-      if ('p' in m || 'x' in m) o.e = [PH('p' in m ? m.p : ph.p), m.x || ''].filter(Boolean).join(' ');
+      /* 1er janv. 2027 (G3, « à l'envers ») : la question arrive souvent déjà mise au goût de l'atelier (commeLAppli, plus haut) ;
+         sa phrase-réponse y est déjà : on ne la remet pas une seconde fois */
+      const dejaPhrase = /mnemo-phrase/.test(o.e);
+      if ('p' in m || 'x' in m) { if (!dejaPhrase) o.e = [PH('p' in m ? m.p : ph.p), m.x || ''].filter(Boolean).join(' '); }
       else if ('e' in m) o.e = m.e;
-      else if (ph.p || ph.x) o.e = [PH(ph.p), ph.e === '-' ? '' : o.e, ph.x || ''].filter(Boolean).join(' ');
+      else if ((ph.p || ph.x) && !dejaPhrase) o.e = [PH(ph.p), ph.e === '-' ? '' : o.e, ph.x || ''].filter(Boolean).join(' ');
       if (Array.isArray(m.imgC)) ims = m.imgC.filter((d) => d && d[0]).map((d) => [d[0], d[1] || '']);
       if (ims.length) { o.doc = ims[0]; if (ims.length > 1) o.docs = ims.slice(1, 3); o.docOu = 'c'; }
       ok = await f.contentWindow.MNEMO_SQ.montreQuestion(o, `Super quiz · ${CATS[c].nom}`);
