@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v32",
- "maj": "2027-01-01T21:58:41.204Z",
+ "maj": "2027-01-01T22:14:52.385Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -12760,6 +12760,13 @@
    "f": [
     "Ce sont le roi, la reine et le dauphin",
     "Ce sont les ouvriers, les bourgeois et les paysans"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Réveil du Tiers État.jpg",
+     "Réveil du Tiers État, vers 1789"
+    ]
    ]
   },
   "qhiz2vj": {
