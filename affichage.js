@@ -2011,8 +2011,14 @@ function sansInversion(texte) {
     /* 1er janv. 2027 (Stéphane, O2048 : « il faut déjà enlever "question culturelle" » dans la correction) : l'étiquette rose se
        voit pendant la question ; dès que la correction s'écrit au tableau, elle disparaît */
     + '#nat-sentence:has(.mm-explic-tableau) .mm-cours, #nat-sentence:has(.mm-explic-tableau) .mc-etiq-ex, #nat-sentence:has(.tx-explic) .mm-cours{display:none !important}';
+  /* 1er janv. 2027, le soir (Stéphane : « supprime partout, dans les applications et dans le super quiz, les mentions en rose
+     question culturelle, question de cours, exercice : c'est inutile, ça prend de la place et c'est ambigu ») : plus aucune
+     étiquette rose, nulle part ; on n'en ajoute plus, et celles qu'écrivent les applis ne s'affichent plus */
+  st.textContent += '.mm-cours, .mc-etiq-ex, .dq-cult, .sq-type{display:none !important}';
   document.head.appendChild(st);
+  const SANS_ETIQUETTE = true;
   function branche() {
+    if (SANS_ETIQUETTE) return;
     if (typeof window.showQuestion !== 'function' || window.showQuestion.__etiq) return;
     const s0 = window.showQuestion;
     window.showQuestion = function (...a) {

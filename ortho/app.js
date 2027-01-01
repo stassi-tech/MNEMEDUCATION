@@ -86,7 +86,7 @@
    v42 : sur les boutons de l'accueil, en petit : combien de fois l'exercice a été fait et la moyenne (avec un compte)
 */
 /* v44 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v103';
+const APP_VERSION = 'v104';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -1088,7 +1088,18 @@ function depuisBanque(x, notion) {
      ligne ») : « Le gâteau est au chocola… » : quelle lettre muette termine ce mot ? Seul l'affichage change : la question, sa
      clé, son numéro et l'atelier restent les mêmes. */
   const enUneLigne = (t) => String(t).replace(/^([\s\S]*?)<br>\s*<span class="mm-aide">([\s\S]*?)<\/span>\s*$/, (m, a, b) => `« ${a.trim()} » : ${b.charAt(0).toLowerCase()}${b.slice(1)}`);
-  const base = { enonce: enUneLigne(x.q), explication: x.e, oral: x.o, notion, voix: x.v, img: x.img, court: x.q.replace(/<[^>]+>/g, '').slice(0, 90) };
+  /* 1er janv. 2027 (Stéphane, O1283 : « la voix ne doit pas prononcer "Il est possible qu'il pleuve" dans la question, sinon
+     elle donne la réponse ; elle dit "Il est possible qu'il…" et le joueur choisit ») : quand les réponses proposées ne se
+     prononcent pas toutes pareil (pleuve, pleut, pleuvra ; surprise, surpris), la voix s'arrête sur le mot manquant. Quand
+     elles se prononcent pareil (grandi, grandis, grandit ; a, à), entendre le mot ne donne pas l'orthographe : elle le dit. */
+  let voix = x.v;
+  try {
+    const son = (w) => { let t = String(w || '').replace(/<[^>]+>/g, '').trim().toLowerCase().replace(/^à$/, 'a').replace(/^où$/, 'ou');
+      t = t.replace(/(ent|es|s|x)$/, ''); t = t.replace(/([aeiouyéèêâîôû])e$/, '$1'); t = t.replace(/[tdp]$/, ''); t = t.replace(/(er|ez|ai)$/, 'é'); return t; };
+    const homo = typeof HOMO_Q !== 'undefined' && HOMO_Q.has(platH(x.q));
+    if (voix && Array.isArray(x.f) && x.f.length && typeof x.r === 'string' && !homo && x.f.some((f) => son(f) !== son(x.r)) && voix.includes(` ${x.r} `)) voix = voix.replace(` ${x.r} `, ' … ');
+  } catch (e) {}
+  const base = { enonce: enUneLigne(x.q), explication: x.e, oral: x.o, notion, voix, img: x.img, court: x.q.replace(/<[^>]+>/g, '').slice(0, 90) };
   if (x.mot) return { ...base, saisie: { type: 'mot', bonnes: [x.r, ...(x.aussi || [])] }, dire: x.dire, rep: x.r };
   if (typeof x.r === 'number') return { ...base, saisie: { type: 'nombre', bonne: x.r, unite: x.u, neg: x.r < 0, tol: x.tol }, rep: `${fmtN(x.r)}${x.u ? ` ${x.u}` : ''}` };
   return { ...base, choix: shuffle([x.r, ...x.f]).map((v) => ({ v, html: v })), bonne: x.r, rep: x.r };

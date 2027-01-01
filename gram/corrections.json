@@ -1,7 +1,7 @@
 {
  "app": "gram",
  "atelier": "v32",
- "maj": "2027-01-01T20:56:58.171Z",
+ "maj": "2027-01-01T23:10:47.545Z",
  "racines": [
   "SAVANTS",
   "BILANS",
@@ -283,7 +283,10 @@
    "f": [
     "Parce qu'un narrateur raconte toute l'histoire, du début à la fin",
     "Parce que les acteurs lisent seulement des descriptions de paysages"
-   ]
+   ],
+   "p": "On trouve toutes les sortes de phrases au théâtre <strong>parce que tout passe par les paroles des personnages</strong>, qui questionnent, s'étonnent et ordonnent.",
+   "x": "Au théâtre, il n'y a pas de narrateur : tout passe par les dialogues. ",
+   "e": "<span class=\"mnemo-phrase\">On trouve toutes les sortes de phrases au théâtre <strong>parce que tout passe par les paroles des personnages</strong>, qui questionnent, s'étonnent et ordonnent.</span> Au théâtre, il n'y a pas de narrateur : tout passe par les dialogues."
   },
   "qbvycuo": {
    "r": "Il découvre qu'il fait de la prose sans le savoir",
@@ -297,6 +300,13 @@
    "f": [
     "On la surnomme la maison de Victor Hugo",
     "On la surnomme le palais du roi"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Comédie Française colonnes.jpg",
+     "La Comédie-Française à Paris"
+    ]
    ]
   },
   "ql904yi": {
@@ -824,6 +834,73 @@
     [
      "Rosetta Stone - front face - corrected image.jpg",
      "La Pierre de Rosette"
+    ]
+   ]
+  },
+  "q1noh7d0": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Portrait de Jean Racine d'après Jean-Baptiste Santerre.jpg",
+     "Portrait de Jean Racine d’après Santerre"
+    ]
+   ]
+  },
+  "q1atrcie": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Molière - Nicolas Mignard (1658).jpg",
+     "Nicolas Mignard, \"Molière  dans le rôle de César\", 1656"
+    ]
+   ]
+  },
+  "qmm8jg8": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Comédie Française colonnes.jpg",
+     "La Comédie-Française à Paris"
+    ]
+   ]
+  },
+  "q1veeyo5": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Stage Cour d'Honneur @ Palais des Papes d'Avignon 03.jpg",
+     "  La cour d'Honneur du palais des Papes pendant le festival, Avignon, Vaucluse, France"
+    ]
+   ]
+  },
+  "q7tru3h": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "London, UK (August 2014) - 156.JPG",
+     "L'extérieur du théâtre du Globe"
+    ],
+    [
+     "A full Globe Theatre, London.jpg",
+     "L'intérieur du théâtre du Globe"
+    ]
+   ]
+  },
+  "qkvpar2": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Apuntador (souffleur) del siglo XVIII.jpg",
+     "Un souffleur au 18e siècle"
+    ]
+   ]
+  },
+  "q1d3yl0d": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Le malade imaginaire - détail.jpg",
+     "Le Malade imaginaire, la consultation par les Diafoirus père et fils, gravure du 18e siècle"
     ]
    ]
   }
