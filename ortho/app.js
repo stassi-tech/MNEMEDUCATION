@@ -86,7 +86,7 @@
    v42 : sur les boutons de l'accueil, en petit : combien de fois l'exercice a été fait et la moyenne (avec un compte)
 */
 /* v44 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v94';
+const APP_VERSION = 'v95';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -11827,4 +11827,44 @@ function marqueLettresPluriel() {
     });
   } catch (e) {}
 }
-{ const repAvant = repondu; repondu = function () { const r = repAvant.apply(this, arguments); setTimeout(marqueLettresPluriel, 60); setTimeout(marqueLettresPluriel, 700); return r; }; }
+/* 1er janv. 2027 (Stéphane, O1386 : « il faut mettre le y et le th en rouge : tous les éléments d'orthographe que l'on veut
+   pointer doivent apparaître en rouge ») : dans la correction, une ou deux ou trois lettres citées entre guillemets
+   (« y », « th », « ph ») s'écrivent en rouge, et ces mêmes lettres en rouge dans le mot de la réponse (sympathique). */
+function marqueGraphemes() {
+  try {
+    const q = game.questions[game.index]; if (!q) return;
+    const rep = String(q.rep ?? q.bonne ?? '').replace(/<[^>]+>/g, '').trim();
+    document.querySelectorAll('#nat-sentence .mm-explic-tableau').forEach((zone) => {
+      const G = new Set();
+      const tw = document.createTreeWalker(zone, NodeFilter.SHOW_TEXT); const noeuds = []; let n;
+      while ((n = tw.nextNode())) if (!n.parentElement.closest('.lettre-rouge, svg, button, .hg-doc, .mnemo-images')) noeuds.push(n);
+      /* 1. les lettres citées : « y », « th » */
+      noeuds.forEach((nd) => {
+        const t = nd.nodeValue; const re = /(«[\s\u00a0\u202f]*)([a-zàâäéèêëîïôöùûüçœæ]{1,3})([\s\u00a0\u202f]*»)/gi; let m, last = 0; const frag = document.createDocumentFragment(); let touche = false;
+        while ((m = re.exec(t))) {
+          if (m[2].length === 3 && !rep.toLowerCase().includes(m[2].toLowerCase())) continue;   /* « sun » (un mot grec) n'est pas une graphie du mot */
+          touche = true; G.add(m[2].toLowerCase());
+          frag.appendChild(document.createTextNode(t.slice(last, m.index) + m[1]));
+          const b = document.createElement('b'); b.className = 'lettre-rouge'; b.textContent = m[2]; frag.appendChild(b);
+          frag.appendChild(document.createTextNode(m[3])); last = m.index + m[0].length;
+        }
+        if (touche) { frag.appendChild(document.createTextNode(t.slice(last))); nd.replaceWith(frag); }
+      });
+      if (!G.size || !rep || /\s/.test(rep) || rep.length > 30) return;
+      /* 2. ces lettres dans le mot de la réponse, s'il n'a pas déjà sa lettre rouge */
+      const motBas = rep.toLowerCase(), pos = new Set();
+      G.forEach((g) => { const k = motBas.indexOf(g); if (k >= 0) for (let c = 0; c < g.length; c += 1) pos.add(k + c); });
+      if (!pos.size) return;
+      const tw2 = document.createTreeWalker(zone, NodeFilter.SHOW_TEXT); const nds = []; let n2;
+      while ((n2 = tw2.nextNode())) if (!n2.parentElement.closest('.lettre-rouge, svg, button, .hg-doc, .mnemo-images')) nds.push(n2);
+      nds.forEach((nd) => {
+        const t = nd.nodeValue, k = t.toLowerCase().indexOf(motBas); if (k < 0) return;
+        if (/\p{L}/u.test(t[k - 1] || '') || /\p{L}/u.test(t[k + rep.length] || '')) return;
+        const frag = document.createDocumentFragment(); frag.appendChild(document.createTextNode(t.slice(0, k)));
+        for (let c = 0; c < rep.length; c += 1) { const ch = t[k + c]; if (pos.has(c)) { const b = document.createElement('b'); b.className = 'lettre-rouge'; b.textContent = ch; frag.appendChild(b); } else frag.appendChild(document.createTextNode(ch)); }
+        frag.appendChild(document.createTextNode(t.slice(k + rep.length))); nd.replaceWith(frag);
+      });
+    });
+  } catch (e) {}
+}
+{ const repAvant = repondu; repondu = function () { const r = repAvant.apply(this, arguments); const f = () => { marqueLettresPluriel(); marqueGraphemes(); }; setTimeout(f, 60); setTimeout(f, 700); document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('.mc-dep-b')) setTimeout(f, 50); }, { once: true }); return r; }; }

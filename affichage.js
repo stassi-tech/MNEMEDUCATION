@@ -2030,7 +2030,7 @@ function sansInversion(texte) {
   const pose = (R) => {
     if (!R || typeof R !== 'object') return;
     const h = document.documentElement;
-    if (R.q && POLICES[R.q.police]) h.style.setProperty('--mnemo-q-police', POLICES[R.q.police]);
+    if (R.q && POLICES[R.q.police]) { h.style.setProperty('--mnemo-q-police', POLICES[R.q.police]); window.__mnemoQPolice = R.q.police; }
     if (R.q && +R.q.taille > 0) h.style.setProperty('--mnemo-q-taille', String(+R.q.taille));
     if (R.c && POLICES[R.c.police]) { h.style.setProperty('--mnemo-c-police', POLICES[R.c.police]); h.classList.add('mnemo-c-police'); } else h.classList.remove('mnemo-c-police');
   };
@@ -2051,7 +2051,40 @@ function sansInversion(texte) {
       if (!dejaAv && !dejaAp) { el.before(document.createTextNode('«\u00a0')); el.after(document.createTextNode('\u00a0»')); }
     });
   }
-  const go = () => { try { titres(document); } catch (e) {} };
+  /* 1er janv. 2027 (Stéphane, O1386 : « la question paraît trop fine par rapport à la réponse ; question et réponse doivent
+     avoir la même taille de caractère ; et le tableau est trop grand par rapport au contenu ») :
+     1. dès que la correction s'affiche, la question prend la taille de la correction, en tenant compte de l'écriture :
+        une cursive paraît plus petite à taille égale, on la grossit d'autant ;
+     2. sur ordinateur, un tableau sans image ni carte ne prend plus toute la hauteur : il s'ajuste à son contenu. */
+  const ECHELLE = { cursive: 1.15, caveat: 1.2, kalam: 1.02, patrick: 1.1, comic: 1, georgia: 1, arial: 0.97 };
+  const stP = document.createElement('style');
+  stP.textContent = '@media (min-width:900px){.sentence-card.mm-leger{min-height:0 !important;height:auto !important;padding-top:46px !important;padding-bottom:84px !important}'
+    + 'html.mnemo-sq .sentence-card.mm-leger{min-height:0 !important}'
+    + '.sentence-card.mm-leger #nat-sentence{justify-content:flex-start !important}}';
+  (document.head || document.documentElement).appendChild(stP);
+  function proportions() {
+    const z = document.getElementById('nat-sentence'); if (!z) return;
+    const card = z.closest('.sentence-card');
+    if (card) {
+      const lourd = [...z.querySelectorAll('img, svg, .hg-jaquette, .mj-bloc')].some((e) => !e.closest('button, .mc-dep-b, .mm-cours, .loupe, [class*="loupe"]') && (e.tagName !== 'svg' || e.getBoundingClientRect().width > 120));
+      const leger = !lourd && window.innerWidth >= 900;
+      card.classList.toggle('mm-leger', leger);
+      /* le tableau fin garde au moins la hauteur de la colonne des réponses, pour que les deux s'alignent */
+      const ac = document.querySelector('.answer-card');
+      if (leger && ac && ac.offsetHeight > 200) card.style.setProperty('min-height', `${ac.offsetHeight}px`, 'important'); else if (card.style.getPropertyValue('min-height')) card.style.removeProperty('min-height');
+    }
+    const q = z.querySelector('.mm-enonce'), c = z.querySelector('.mm-explic-tableau');
+    if (q && c) {
+      const fs = parseFloat(getComputedStyle(c).fontSize) || 0; if (!fs) return;
+      const t = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mnemo-q-taille')) || 1;
+      const k = ECHELLE[window.__mnemoQPolice || 'cursive'] || 1;
+      const voulu = `${(fs * k * t).toFixed(1)}px`;
+      if (q.style.getPropertyValue('font-size') !== voulu) q.style.setProperty('font-size', voulu, 'important');
+    } else if (q && q.dataset.mnemoTailleQ !== '1' && q.style.getPropertyPriority('font-size') === 'important' && !c) q.style.removeProperty('font-size');
+  }
+  let minuteur = null;
+  const go = () => { try { titres(document); } catch (e) {} clearTimeout(minuteur); minuteur = setTimeout(() => { try { proportions(); } catch (e) {} }, 60); setTimeout(() => { try { proportions(); } catch (e) {} }, 900); };
+  window.addEventListener('resize', go);
   try { new MutationObserver(() => go()).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
   if (document.readyState !== 'loading') go(); else document.addEventListener('DOMContentLoaded', go);
 })();
