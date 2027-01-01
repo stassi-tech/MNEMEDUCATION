@@ -1,7 +1,7 @@
 {
  "app": "ortho",
  "atelier": "v27",
- "maj": "2027-01-01T13:56:30.795Z",
+ "maj": "2027-01-01T14:10:44.723Z",
  "racines": [
   "B_MUETTE",
   "B_FAMILLES",
@@ -1544,7 +1544,11 @@
    "f": [
     "Parce qu'il avait perdu une bataille contre l'Angleterre",
     "Parce qu'il refusait d'écrire des poèmes pour le roi"
-   ]
+   ],
+   "q": "Pourquoi est-ce que Clément Marot a dû fuir hors de France en 1534 et 1542 ?",
+   "p": "Clément Marot a dû fuir hors de France <strong>parce qu'on le soupçonnait d'être protestant</strong>. ",
+   "x": "Dans ses deux exils, ils se réfugiera en Italie. Il meurt d'ailleurs à Turin en 1542.",
+   "e": "<span class=\"mnemo-phrase\">Clément Marot a dû fuir hors de France <strong>parce qu'on le soupçonnait d'être protestant</strong>. </span> Dans ses deux exils, ils se réfugiera en Italie. Il meurt d'ailleurs à Turin en 1542."
   },
   "qbrl71r": {
    "r": "C'est la levure",
