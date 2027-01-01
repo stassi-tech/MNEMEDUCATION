@@ -39,8 +39,6 @@ const PRON_COMMUNE = {
   'grandes écoles': 'grande zécoles', 'grandes école': 'grande zécole', 'grandes entreprises': 'grande zentreprises', 'grandes étapes': 'grande zétapes', 'grandes inventions': 'grande zinventions', 'grandes îles': 'grande zîles', 'grandes idées': 'grande zidées',
   /* 1er janv. 2027 (Stéphane, H1162 « c'est pour cela qu'on a appelé… » : la liaison en n après « on » ne se faisait pas) */
   'on a': 'on na', "qu'on a": "qu'on na", 'on avait': 'on navait', "qu'on avait": "qu'on navait",
-  /* 1er janv. 2027 (Stéphane, G18 : « parce qu'un texte » : la voix disait « qu'une texte ») : « un » détaché de l'apostrophe */
-  "qu'un": "qu' un", "lorsqu'un": "lorsqu' un", "puisqu'un": "puisqu' un", "jusqu'à un": "jusqu'à un",
 };
 const PRON_PAR_VOIX = {
   'français france': { 'paul': '' },
@@ -134,7 +132,9 @@ function fix(text, voice) {
   /* 31 déc. 2026 (Stéphane) : Charline lit « Qu'avait-il » comme « Que avait-il » : pour elle (et les autres voix de
      l'ordinateur, hors Hortense, Julie et Paul), on écrit le son « k » collé au mot suivant : « Kavait til », « Kécrit telle », « Kut til » (qu'eut-il). */
   const quColle = (t, F) => (F === 'colle' && !SUR_MOBILE
-    ? String(t).replace(/\b([Qq])u['’]eu(?=t)/g, (m, q) => (q === 'Q' ? 'Ku' : 'ku')).replace(/\b([Qq])u['’](?=[aeiouyàâäéèêëîïôöûüœh])/g, (m, q) => (q === 'Q' ? 'K' : 'k'))
+    /* 1er janv. 2027 (Stéphane, G18 et H63 : « qu'un texte » dit « qu'une texte », puis « oun milliard ») : « kun » se lisait
+       « kune » ; « keun » se lit comme « jeun » : le son « un » */
+    ? String(t).replace(/\b([Qq])u['’]un(?![\p{L}])/gu, (m, q) => (q === 'Q' ? 'Keun' : 'keun')).replace(/\b([Qq])u['’]eu(?=t)/g, (m, q) => (q === 'Q' ? 'Ku' : 'ku')).replace(/\b([Qq])u['’](?=[aeiouyàâäéèêëîïôöûüœh])/g, (m, q) => (q === 'Q' ? 'K' : 'k'))
     : String(t));
   /* 31 déc. 2026 (Stéphane : « Comment mesure-t-on un angle ? » : la voix dit « u-nangle », comme « une angle »).
      La liaison après « un » devant une voyelle s'écrit pour la voix selon la variante choisie dans la page Test phonétique :

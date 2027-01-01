@@ -1714,7 +1714,9 @@ function sansInversion(texte) {
   /* 31 déc. 2026 (Stéphane) : Charline lit « Qu'avait-il » comme « Que avait-il » : pour elle (et les autres voix de
      l'ordinateur, hors Hortense, Julie et Paul), on écrit le son « k » collé au mot suivant : « Kavait til », « Kécrit telle », « Kut til » (qu'eut-il). */
   const quColle = (t, F) => (F === 'colle' && !SUR_MOBILE
-    ? String(t).replace(/\b([Qq])u['’]eu(?=t)/g, (m, q) => (q === 'Q' ? 'Ku' : 'ku')).replace(/\b([Qq])u['’](?=[aeiouyàâäéèêëîïôöûüœh])/g, (m, q) => (q === 'Q' ? 'K' : 'k'))
+    /* 1er janv. 2027 (Stéphane, G18 et H63 : « qu'un texte » dit « qu'une texte », puis « oun milliard ») : « kun » se lisait
+       « kune » ; « keun » se lit comme « jeun » : le son « un » */
+    ? String(t).replace(/\b([Qq])u['’]un(?![\p{L}])/gu, (m, q) => (q === 'Q' ? 'Keun' : 'keun')).replace(/\b([Qq])u['’]eu(?=t)/g, (m, q) => (q === 'Q' ? 'Ku' : 'ku')).replace(/\b([Qq])u['’](?=[aeiouyàâäéèêëîïôöûüœh])/g, (m, q) => (q === 'Q' ? 'K' : 'k'))
     : String(t));
   /* 31 déc. 2026 (Stéphane : « Comment mesure-t-on un angle ? » : la voix dit « u-nangle », comme « une angle »).
      La liaison après « un » devant une voyelle s'écrit pour la voix selon la variante choisie dans la page Test phonétique :
