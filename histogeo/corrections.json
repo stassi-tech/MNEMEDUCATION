@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v32",
- "maj": "2027-01-01T22:14:52.385Z",
+ "maj": "2027-01-01T22:34:11.474Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -5489,7 +5489,10 @@
    ]
   },
   "q18zqxie": {
-   "q": "Combien d'habitants la Terre compte-t-elle aujourd'hui ?"
+   "q": "Combien d'habitants la Terre compte-t-elle aujourd'hui ?",
+   "p": "La Terre compte aujourd'hui environ <strong>8 milliards d'habitants</strong>.",
+   "x": "Il y a deux siècles, nous n'étions qu'un milliard.",
+   "e": "<span class=\"mnemo-phrase\">La Terre compte aujourd'hui environ <strong>8 milliards d'habitants</strong>.</span> Il y a deux siècles, nous n'étions qu'un milliard."
   },
   "qd19dec": {
    "q": "Cette image prise de nuit par un satellite montre les lumières des villes. Où les humains sont-ils nombreux ?",
