@@ -44,7 +44,7 @@
    même étiquette, même voix, même correction. Le super quiz garde au-dessus son bandeau : la roue, la question n sur N,
    le score, la matière et le numéro. Les questions de grammaire (et une question que l'appli ne retrouve pas) restent
    montrées par le super quiz lui-même. */
-const APP_VERSION = 'v31';   /* v24 : le cadre a la hauteur de l'écran (plus de tremblement) ; les questions de culture des applis s'ouvrent aussi dans leur page */
+const APP_VERSION = 'v32';   /* v24 : le cadre a la hauteur de l'écran (plus de tremblement) ; les questions de culture des applis s'ouvrent aussi dans leur page */
 const $ = (id) => document.getElementById(id);
 /* 31 déc. 2026 (Stéphane : « distinguer mieux les choses : orthographe, grammaire, textes, mathématiques, sciences, histoire,
    géographie, EMC ; et les prolongements culturels sur une autre ligne, parce que ce ne sont que des prolongements ») :
@@ -605,7 +605,7 @@ async function dansLAppli(q) {
   try {
     if (prete) {
       const o = { q: q[3], r: q[4], f: (q[5] || []).slice(), e: q[6] || '' };
-      const im = (q[9] || [])[0]; if (im && im[0]) { o.doc = [im[0], im[1] || '']; o.docOu = 'c'; }
+      const ims = (q[9] || []).filter((d) => d && d[0]).map((d) => [d[0], d[1] || '']); if (ims.length) { o.doc = ims[0]; if (ims.length > 1) o.docs = ims.slice(1, 3); o.docOu = 'c'; }
       ok = await f.contentWindow.MNEMO_SQ.montreQuestion(o, `Super quiz · ${CATS[c].nom}`);
     } else ok = await f.contentWindow.MNEMO_SQ.montre(l[1], `Super quiz · ${CATS[c].nom}`);
   } catch (e) { ok = false; }

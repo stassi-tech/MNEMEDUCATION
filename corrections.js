@@ -471,7 +471,11 @@
         if (q && corps && corps.querySelector('.dq-suite')) {
           const z = document.createElement('div'); z.className = 'dq-images';
           corps.insertBefore(z, corps.querySelector('.dq-suite'));
-          ajouteImagesVues(z, q.q, q.r); if (!z.children.length) z.remove();
+          ajouteImagesVues(z, q.q, q.r);
+          /* 1er janv. 2027 (Stéphane, G48 : « dans MNEMOGRAM, je n'ai pas la possibilité de mettre des images ») : les images
+             posées dans l'atelier s'affichent aussi avec la correction des questions des diaporamas de MNEMOGRAM */
+          try { const x = imageAtelierDe(q.q || ''); if (x && x.docs && x.docs.length) { const deja = z.innerHTML; const L = x.docs.filter((d) => d && d[0] && !deja.includes(String(d[0]).replace(/ /g, '_')) && !deja.includes(String(d[0]))); if (L.length) { z.insertAdjacentHTML('beforeend', figuresDocs(L)); montreCredits(); } } } catch (e) {}
+          if (!z.children.length) z.remove();
         }
       } catch (e) {}
       return r;
@@ -604,7 +608,7 @@
       app: location.pathname.split('/').filter(Boolean).slice(-2, -1)[0] || location.pathname.split('/').filter(Boolean)[0] || '',
       titre: document.title,
       racines: noms.filter((n) => racinesUtiles.has(n)),   /* dans l'ordre du programme : la clé d'une question se calcule toujours au même endroit */
-      images: typeof depuisBanque === 'function' || typeof questionsQuiz === 'function',
+      images: typeof depuisBanque === 'function' || typeof questionsQuiz === 'function' || typeof diapoQuizRepond === 'function',   /* 1er janv. 2027 : MNEMOGRAM aussi */
       conteneurs: Object.values(conteneurs).map((c) => ({ ...c, id: JSON.stringify(c.conteneur) })),
       questions,
     };
@@ -802,6 +806,7 @@
       if ('speechSynthesis' in window) speechSynthesis.cancel();
       const Q = ev('QUIZ'), g = ev('game');
       if (!Q || !g || !o || typeof openGame !== 'function' || typeof startGame !== 'function') return false;
+      try { placeImage(o); } catch (e) {}   /* ses images vont avec la correction, comme dans l'appli */
       Q.__sq = [o]; openGame({ quiz: '__sq', n: 1, titre }); startGame();
       if (typeof window.MNEMO_FABRIQUE === 'function') { try { const L = window.MNEMO_FABRIQUE(o, false); if (L && L.length) { g.questions = L; g.index = 0; showQuestion(); return true; } } catch (e) {} }
       return !!(g.questions && g.questions.length);
