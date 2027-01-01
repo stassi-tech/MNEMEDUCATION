@@ -1,7 +1,7 @@
 {
  "app": "textes",
  "atelier": "v32",
- "maj": "2027-01-01T20:35:23.109Z",
+ "maj": "2027-01-01T21:00:57.298Z",
  "racines": [
   "TEXTES",
   "NARRATEURS",
@@ -1531,6 +1531,13 @@
    "f": [
     "Il a grandi en Provence",
     "Il a grandi en Bourgogne"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Aiguille1.jpg",
+     "Les falaises d'Etretat"
+    ]
    ]
   },
   "qtb0yrb": {
