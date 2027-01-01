@@ -73,7 +73,18 @@
   const resoudre = (chemin) => { let v = ev(chemin[0]); for (const k of chemin.slice(1)) { if (v == null) return undefined; v = v[k]; } return v; };
 
   /* --- Les images : une image de Wikimedia Commons, ou une image du dossier « images » de l'application --- */
-  const urlImage = (f, l = 900) => (/^images\//.test(f) ? f : `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(String(f).replace(/ /g, '_'))}?width=${l}`);
+  const nomImage = (f) => {   /* 1er janv. 2027 (Stéphane : une image copiée dans l'atelier puis collée restait « écrasée ») : une adresse complète
+    de Commons (Special:FilePath, upload.wikimedia.org, File:…) ou d'une image d'une appli redevient un simple nom de fichier */
+    f = String(f || ''); if (!/^https?:/i.test(f)) return f;
+    const d = (x) => { try { return decodeURIComponent(x).replace(/_/g, ' '); } catch (e) { return x.replace(/_/g, ' '); } };
+    let m = /Special:FilePath\/([^?#]+)/i.exec(f); if (m) return d(m[1]);
+    m = /upload\.wikimedia\.org\/wikipedia\/commons\/thumb\/[0-9a-f]\/[0-9a-f]{2}\/([^/?#]+)/i.exec(f); if (m) return d(m[1]);
+    m = /upload\.wikimedia\.org\/wikipedia\/commons\/[0-9a-f]\/[0-9a-f]{2}\/([^/?#]+)/i.exec(f); if (m) return d(m[1]);
+    m = /commons\.wikimedia\.org\/wiki\/File:([^?#]+)/i.exec(f); if (m) return d(m[1]);
+    m = /\/(?:gram|ortho|textes|maths|sciences|histogeo)\/(images\/[^?#]+)/i.exec(f); if (m) { try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; } }
+    return f;
+  };
+  const urlImage = (f, l = 900) => (f = nomImage(f), /^https?:/i.test(f) ? f : /^images\//.test(f) ? f : `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(String(f).replace(/ /g, '_'))}?width=${l}`);
   const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   /* v3 : jusqu'à trois images par question (doc, puis docs), côte à côte */
   function figuresDocs(L) {

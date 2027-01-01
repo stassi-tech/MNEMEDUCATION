@@ -1,7 +1,7 @@
 {
  "app": "ortho",
  "atelier": "v28",
- "maj": "2027-01-01T14:32:05.150Z",
+ "maj": "2027-01-01T14:36:35.192Z",
  "racines": [
   "B_MUETTE",
   "B_FAMILLES",
@@ -73,7 +73,14 @@
    ],
    "p": "L'idée de cette règle vient <strong>de la langue italienne, que Marot avait observée</strong>.",
    "x": "Marot avait vécu en Italie, où le participe s'accordait ainsi. Il a voulu introduire cette règle en français dans les années 1533-1534.",
-   "e": "<span class=\"mnemo-phrase\">L'idée de cette règle vient <strong>de la langue italienne, que Marot avait observée</strong>.</span> Marot avait vécu en Italie, où le participe s'accordait ainsi. Il a voulu introduire cette règle en français dans les années 1533-1534."
+   "e": "<span class=\"mnemo-phrase\">L'idée de cette règle vient <strong>de la langue italienne, que Marot avait observée</strong>.</span> Marot avait vécu en Italie, où le participe s'accordait ainsi. Il a voulu introduire cette règle en français dans les années 1533-1534.",
+   "imgQ": [],
+   "imgC": [
+    [
+     "Corneille de Lyon - Portrait présumé de Clément Marot (Huile sur bois, 1536).jpg",
+     "Portrait présumé de Clément Marot, par Corneille de Lyon"
+    ]
+   ]
   },
   "q17ktyrj": {
    "r": "Il remplace un s disparu",
@@ -1551,7 +1558,14 @@
    "q": "Pourquoi est-ce que Clément Marot a dû fuir hors de France en 1534 et 1542 ?",
    "p": "Clément Marot a dû fuir hors de France parce <strong>qu'on le soupçonnait d'être protestant.</strong> ",
    "x": "Dans ses deux exils, ils se réfugiera en Italie. Il meurt d'ailleurs à Turin en 1542.",
-   "e": "<span class=\"mnemo-phrase\">Clément Marot a dû fuir hors de France parce <strong>qu'on le soupçonnait d'être protestant.</strong> </span> Dans ses deux exils, ils se réfugiera en Italie. Il meurt d'ailleurs à Turin en 1542."
+   "e": "<span class=\"mnemo-phrase\">Clément Marot a dû fuir hors de France parce <strong>qu'on le soupçonnait d'être protestant.</strong> </span> Dans ses deux exils, ils se réfugiera en Italie. Il meurt d'ailleurs à Turin en 1542.",
+   "imgQ": [],
+   "imgC": [
+    [
+     "Corneille de Lyon - Portrait présumé de Clément Marot (Huile sur bois, 1536).jpg",
+     "Portrait présumé de Clément Marot, par Corneille de Lyon"
+    ]
+   ]
   },
   "qbrl71r": {
    "r": "C'est la levure",

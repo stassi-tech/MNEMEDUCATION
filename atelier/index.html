@@ -157,7 +157,7 @@
 <iframe id="vivant" title="Application ouverte telle que l'élève la voit" aria-hidden="true"></iframe>
 <script>
 'use strict';
-const VERSION_ATELIER = 'v28';
+const VERSION_ATELIER = 'v29';
 /* v17 (25 déc. 2026, Stéphane : « aller directement dans l'application à une question, sans refaire tout le questionnaire,
    réservé à l'administrateur ») : ouvrir l'atelier fait de ce navigateur celui de l'administrateur ; les applications y montrent
    alors un petit bouton « Aller à la question n° … ». Chaque question de l'atelier a aussi son lien « Voir dans l'application ». */
@@ -952,11 +952,11 @@ function brancheZones() {
      avait disparu ; on le remet sur chaque image posée, et sur chaque photo que le programme montre. */
   document.querySelectorAll('.b-copiez').forEach((b) => b.addEventListener('click', () => {
     const L = listes(), d = L[b.dataset.z][+b.dataset.i]; if (!d) return;
-    PRESSE = { app: app, f: d[0], leg: d[1] || '' }; try { localStorage.setItem('atelier-presse-image', JSON.stringify(PRESSE)); } catch (e) {}
+    PRESSE = { app: app, f: nomImage(d[0]), leg: d[1] || '' }; try { localStorage.setItem('atelier-presse-image', JSON.stringify(PRESSE)); } catch (e) {}
     dessineEditeur(); etat('Image et légende copiées. Ouvre une autre question, puis clique sur « 📋 Coller l\'image copiée ».');
   }));
   document.querySelectorAll('.b-copiev').forEach((b) => b.addEventListener('click', () => {
-    PRESSE = { app: app, f: b.dataset.f, leg: b.dataset.leg || '' }; try { localStorage.setItem('atelier-presse-image', JSON.stringify(PRESSE)); } catch (e) {}
+    PRESSE = { app: app, f: nomImage(b.dataset.f), leg: b.dataset.leg || '' }; try { localStorage.setItem('atelier-presse-image', JSON.stringify(PRESSE)); } catch (e) {}
     dessineEditeur(); etat('Image et légende copiées. Ouvre une autre question, puis clique sur « 📋 Coller l\'image copiée ».');
   }));
   document.querySelectorAll('.b-collez').forEach((b) => b.addEventListener('click', () => {
@@ -1033,9 +1033,21 @@ function ajouteQuestion() {
 /* ------------------------------------------------------------
    LES IMAGES
    ------------------------------------------------------------ */
-const urlCommons = (f, l = 600) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(String(f).replace(/ /g, '_'))}?width=${l}`;
+const nomImage = (f) => {   /* 1er janv. 2027 (Stéphane : une image copiée dans l'atelier puis collée restait « écrasée ») : une adresse complète
+  de Commons (Special:FilePath, upload.wikimedia.org, File:…) ou d'une image d'une appli redevient un simple nom de fichier */
+  f = String(f || ''); if (!/^https?:/i.test(f)) return f;
+  const d = (x) => { try { return decodeURIComponent(x).replace(/_/g, ' '); } catch (e) { return x.replace(/_/g, ' '); } };
+  let m = /Special:FilePath\/([^?#]+)/i.exec(f); if (m) return d(m[1]);
+  m = /upload\.wikimedia\.org\/wikipedia\/commons\/thumb\/[0-9a-f]\/[0-9a-f]{2}\/([^/?#]+)/i.exec(f); if (m) return d(m[1]);
+  m = /upload\.wikimedia\.org\/wikipedia\/commons\/[0-9a-f]\/[0-9a-f]{2}\/([^/?#]+)/i.exec(f); if (m) return d(m[1]);
+  m = /commons\.wikimedia\.org\/wiki\/File:([^?#]+)/i.exec(f); if (m) return d(m[1]);
+  m = /\/(?:gram|ortho|textes|maths|sciences|histogeo)\/(images\/[^?#]+)/i.exec(f); if (m) { try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; } }
+  return f;
+};
+const urlCommons = (f, l = 600) => (f = nomImage(f), /^https?:/i.test(f)) ? f : `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(String(f).replace(/ /g, '_'))}?width=${l}`;
 const imagesLocales = new Map();
 async function montreImage(img, f) {
+  f = nomImage(f);
   if (!/^images\//.test(f)) { img.src = urlCommons(f); return; }
   if (imagesLocales.has(f)) { img.src = imagesLocales.get(f); return; }
   if (racine) { try { const file = await lisFichier(await (await dossierApp()).getDirectoryHandle('images'), f.slice(7)); if (file) { const u = URL.createObjectURL(file); imagesLocales.set(f, u); img.src = u; return; } } catch (e) {} }
@@ -1048,6 +1060,7 @@ function presseImage() {
 }
 let CIBLE_IMAGE = 0;   /* v7 : 0 = la première image ; 1 ou 2 = la deuxième ou la troisième */
 function poseImage(fichier, legende) {
+  fichier = nomImage(fichier);
   const f = formeChoisie(), v = valeurs();
   if (CIBLE_ZONE && f !== 'texte') {   /* v16 : l'image va dans la zone choisie (question ou correction) */
     const L = { q: listeQ(v), c: listeC(v) }, z = CIBLE_ZONE; CIBLE_ZONE = null;
