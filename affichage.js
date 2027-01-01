@@ -2002,3 +2002,36 @@ function sansInversion(texte) {
   }
   if (document.readyState === 'complete') branche(); else window.addEventListener('load', branche);
 })();
+
+/* 1er janv. 2027 (Stéphane : « sur le smartphone, les questions apparaissent en italique ; ça donne un côté un peu passéiste
+   qui correspond bien au tableau noir ; on pourrait généraliser la pratique au PC et à la tablette ») :
+   LA QUESTION S'ÉCRIT EN ÉCRITURE CURSIVE PARTOUT. Le téléphone prenait tout seul une police manuscrite ; on donne la même
+   (Dancing Script, licence libre OFL, rangée dans le dossier polices) à tous les appareils. La correction ne change pas.
+   Du coup, un titre d'œuvre ne peut plus se distinguer par l'italique dans la question : il s'écrit « entre guillemets »
+   et souligné, pour qu'on ne le confonde pas avec des paroles ou un extrait. */
+(function ecritureCursive() {
+  const base = (() => { try { const s = [...document.scripts].find((x) => /affichage\.js/.test(x.src)); return s ? s.src.replace(/affichage\.js.*$/, '') : '../'; } catch (e) { return '../'; } })();
+  const st = document.createElement('style');
+  st.textContent = `@font-face{font-family:'Mnemo Cursive';src:url('${base}polices/dancing-script-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}`
+    + `@font-face{font-family:'Mnemo Cursive';src:url('${base}polices/dancing-script-latin-600-normal.woff2') format('woff2');font-weight:600 700;font-display:swap}`
+    + '#nat-sentence .mm-enonce, .sq-question-cursive{font-family:"Mnemo Cursive","Dancing Script",cursive !important;font-size:1.1em;letter-spacing:.01em}'
+    + '#nat-sentence .mm-enonce .mm-cours, #nat-sentence .mm-enonce .mm-contexte + .x{font-family:Arial,sans-serif !important}'
+    + '#nat-sentence .mm-enonce .mm-titre-q{font-style:normal !important;text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}';
+  (document.head || document.documentElement).appendChild(st);
+  const GUIL_AV = /«[\s\u00a0\u202f]*$/, GUIL_AP = /^[\s\u00a0\u202f]*»/;
+  const ORTHO = /\/ortho\//.test(location.pathname);   /* en orthographe, l'italique marque le mot étudié, pas un titre */
+  function titres(racine) {
+    if (ORTHO) return;
+    (racine || document).querySelectorAll('#nat-sentence .mm-enonce em:not([data-titre]), #nat-sentence .mm-enonce i:not([data-titre]), #nat-sentence .mm-enonce cite:not([data-titre])').forEach((el) => {
+      el.dataset.titre = '1';
+      if (el.closest('.mm-cours, svg, button')) return;
+      el.classList.add('mm-titre-q');
+      const av = el.previousSibling, ap = el.nextSibling;
+      const dejaAv = av && av.nodeType === 3 && GUIL_AV.test(av.nodeValue), dejaAp = ap && ap.nodeType === 3 && GUIL_AP.test(ap.nodeValue);
+      if (!dejaAv && !dejaAp) { el.before(document.createTextNode('«\u00a0')); el.after(document.createTextNode('\u00a0»')); }
+    });
+  }
+  const go = () => { try { titres(document); } catch (e) {} };
+  try { new MutationObserver(() => go()).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+  if (document.readyState !== 'loading') go(); else document.addEventListener('DOMContentLoaded', go);
+})();
