@@ -1241,7 +1241,9 @@ function sansInversion(texte) {
         /* la hauteur réelle du contenu (la page n'est jamais plus courte que l'écran, il faut donc mesurer le bas du jeu) */
         const fin = document.querySelector('#natures-panel') || document.querySelector('.main-content') || document.body;
         const trop = Math.round(fin.getBoundingClientRect().bottom + window.scrollY + 14 - window.innerHeight);
-        const mini = Math.min(140, window.innerHeight * 0.16), maxi = window.innerHeight * (window.innerWidth >= 560 ? 0.5 : 0.4);
+        /* 1er janv. 2027 (Stéphane, capture sur téléphone : l'image de la correction était minuscule) : sur téléphone, jamais moins
+           de trois dixièmes de l'écran ; on fait défiler pour voir les réponses */
+        const mini = window.innerWidth < 560 ? window.innerHeight * 0.3 : Math.min(140, window.innerHeight * 0.16), maxi = window.innerHeight * (window.innerWidth >= 560 ? 0.5 : 0.4);
         const h = Math.max(mini, Math.min(maxi, haut - trop - 4));
         if (Math.abs(h - haut) > 3) imgs.forEach((i) => { i.style.setProperty('max-height', `${Math.round(h)}px`, 'important'); i.style.setProperty('max-width', '100%', 'important'); i.style.setProperty('width', 'auto', 'important'); });
         /* v42 : la photo est déjà à sa taille minimale et la page déborde encore : la carte remonte à côté de la question */
@@ -1803,7 +1805,14 @@ function sansInversion(texte) {
      grandissent tant qu'il reste de la place au-dessus du bouton « Réécouter », sans jamais faire défiler le tableau. */
   (function () {
     const st = document.createElement('style');
-    st.textContent = '#nat-sentence.sentence{max-width:min(94%,1120px)}#nat-sentence .mnemo-images .hg-doc{max-width:none}#nat-sentence .mnemo-cote{max-width:100% !important;width:auto !important}#nat-sentence .mnemo-cote > *{max-width:none !important;flex:0 0 auto !important}';
+    st.textContent = '#nat-sentence.sentence{max-width:min(94%,1120px)}#nat-sentence .mnemo-images .hg-doc{max-width:none}#nat-sentence .mnemo-cote{max-width:100% !important;width:auto !important}#nat-sentence .mnemo-cote > *{max-width:none !important;flex:0 0 auto !important}'
+      /* 1er janv. 2027 (Stéphane, captures sur téléphone : l'image minuscule, ou au contraire poussée hors du tableau) :
+         sur un écran étroit, les images se rangent l'une sous l'autre, à la largeur du tableau, et le tableau s'allonge */
+      + '@media (max-width:699px){#nat-sentence .mnemo-cote{display:flex !important;flex-wrap:wrap !important;justify-content:center !important;gap:12px !important}'
+      + '#nat-sentence .mnemo-cote > *{flex:0 1 100% !important;max-width:100% !important;margin-left:0 !important;margin-right:0 !important}'
+      + '#nat-sentence figure, #nat-sentence .mm-figure, #nat-sentence .hg-lieu-correction{max-width:100% !important;float:none !important;margin-left:auto !important;margin-right:auto !important}'
+      + '#nat-sentence img{max-width:100% !important;max-height:42vh !important;width:auto !important;height:auto !important;margin-left:auto;margin-right:auto}'
+      + '#nat-sentence svg:not(button svg){max-width:100% !important;height:auto !important}}';
     (document.head || document.documentElement).appendChild(st);
   })();
   const remplit = () => {
@@ -1817,6 +1826,8 @@ function sansInversion(texte) {
         return +el.dataset.w0 >= 80;
       });
       if (!figs.length) return;
+      /* 1er janv. 2027 : sur un écran étroit (téléphone), pas d'agrandissement calculé ; ce sont les règles CSS ci-dessus */
+      if (window.innerWidth < 700) { figs.forEach((el) => { el.style.width = ''; el.style.height = ''; el.style.maxWidth = ''; el.style.maxHeight = ''; }); return; }
       /* quand la correction est trop longue pour l'écran, c'est l'ajustement « tient sur une page » (plus bas) qui décide
          de la taille des images : on lui laisse la main */
       if (card.matches('.mm-fit-d') || z.querySelector('[data-fit]')) { figs.forEach((el) => { el.style.width = ''; el.style.height = ''; el.style.maxWidth = ''; if (!el.dataset.fit) el.style.maxHeight = ''; }); if (window.MNEMO_FIT_REGAGNE) window.MNEMO_FIT_REGAGNE(); return; }

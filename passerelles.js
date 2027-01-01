@@ -226,7 +226,8 @@
   stR.textContent = '.mm-renvoi-diapo{margin:12px 0 0;font:600 .9rem system-ui,sans-serif;color:#f1e6c8;display:flex;flex-wrap:wrap;gap:6px;align-items:center}'
     + '.mm-renvoi-diapo button{font:600 .88rem system-ui,sans-serif;color:#2b2016;background:#f3e3b5;border:0;border-radius:14px;padding:4px 12px;cursor:pointer}'
     + '.mm-renvoi-diapo button:hover{background:#ffe066}'
-    + '.mm-renvoi-diapo.bas{position:absolute;right:24px;bottom:22px;margin:0;max-width:58%;justify-content:flex-end;z-index:3}';
+    + '.mm-renvoi-diapo.bas{position:absolute;right:24px;bottom:22px;margin:0;max-width:58%;justify-content:flex-end;z-index:3}'
+    + '@media (max-width:699px){#nat-sentence > .mm-renvoi-diapo{clear:both;justify-content:center;margin:14px 0 4px;width:100%}}';
   document.head.appendChild(stR);
   const poseRenvoi = () => {
     document.querySelectorAll('.mm-renvoi-diapo').forEach((d) => { if (!d.__ex || !d.__ex.isConnected || !d.__ex.offsetParent) d.remove(); });
@@ -249,7 +250,11 @@
       /* 31 déc. 2026 (Stéphane) : en bas à droite du tableau, en face de « Réécouter la question-réponse » */
       const card = ex.closest('.sentence-card, .nat-sentence-card');
       d.__ex = ex;
-      if (card) { if (getComputedStyle(card).position === 'static') card.style.position = 'relative'; d.classList.add('bas'); card.appendChild(d); } else ex.appendChild(d);
+      /* 1er janv. 2027 (Stéphane, captures sur téléphone) : sur un écran étroit, il n'y a pas la place « en face » du bouton
+         Réécouter ; les boutons recouvraient l'image, la légende et ce bouton. Ils passent alors dans le cours du tableau,
+         sous l'image, et le tableau s'allonge (on fait défiler). */
+      if (card && innerWidth >= 700) { if (getComputedStyle(card).position === 'static') card.style.position = 'relative'; d.classList.add('bas'); card.appendChild(d); }
+      else (ex.closest('#nat-sentence') || ex).appendChild(d);
     });
   };
   window.MNEMO_RENVOIS = renvoisPour;

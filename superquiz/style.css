@@ -210,3 +210,20 @@ body.en-jeu #jeu.panneau { padding-bottom:4px !important; }
 .culture-choix .prolong.on { background:#f6ead2; color:#5a3d1e; border-color:#a07c4a; }
 .culture-choix .pc-aide { flex-basis:100%; text-align:center; font:.78rem/1.4 Arial,sans-serif; color:var(--muted); margin-top:2px; }
 .roue-deco { background:conic-gradient(#9a5b2a 0 45deg, #7b4fa0 45deg 90deg, #c2417a 90deg 135deg, #e07b1a 135deg 180deg, #2e8b57 180deg 225deg, #d9a400 225deg 270deg, #2b6cb0 270deg 315deg, #2a9d8f 315deg 360deg) !important; }
+
+/* 1er janv. 2027 (Stéphane, capture sur téléphone) : en partie, le bandeau passe sur deux lignes (le camembert, la partie
+   et la matière dessous), le lien « Test phonétique » est masqué sur les petits écrans, et l'étiquette de la matière
+   n'est plus posée sur la question : elle se place au-dessus, dans le cours du tableau. */
+@media (max-width:700px) {
+  body.en-jeu .bandeau { flex-wrap:wrap; row-gap:4px; padding:4px 10px; }
+  body.en-jeu .bandeau .haut-dans-bandeau { order:10; flex:1 1 100% !important; width:100%; }
+  body.en-jeu .bandeau .haut-dans-bandeau { gap:8px; }
+  body.en-jeu .bandeau .info-jeu { flex:1 1 auto !important; min-width:0; font-size:.74rem; }
+  body.en-jeu .bandeau .cat-haut { flex:0 0 auto !important; }
+  body.en-jeu .bandeau .cat-haut .sq-badge { display:none; }   /* la matière est déjà écrite sur le tableau */
+  body.en-jeu .bandeau .sq-num-haut { font-size:.7rem; white-space:nowrap; }
+  body.en-jeu .bandeau .quitter { white-space:nowrap; padding:3px 8px; font-size:.74rem; flex:0 0 auto; }
+  body.en-jeu .bandeau .retour { font-size:.8rem; }
+  .ardoise { padding-top:14px; }
+  .ardoise .cat { position:static; display:table; margin:0 auto 12px; max-width:100%; text-align:center; font-size:.74rem; }
+}

@@ -1598,10 +1598,10 @@
 ["fb3e8de", "gr", "ce", "Le verbe « chanter » est un verbe du…", "premier groupe", ["deuxième groupe", "troisième groupe"], "Les verbes en -er (sauf aller) sont du <strong>premier groupe</strong>.", "", "", []],
 ["0bf9007", "gr", "ce", "Le verbe « finir » (nous finissons) est un verbe du…", "deuxième groupe", ["premier groupe", "troisième groupe"], "Les verbes en -ir qui font -issons sont du <strong>deuxième groupe</strong>.", "", "", []],
 ["314aa48", "gr", "ce", "Avec qui est-ce que Bescherelle a écrit la Grammaire nationale ?", "avec son frère Henri", ["avec Victor Hugo", "avec le roi"], "Il l'a écrite <strong>avec son frère Henri</strong>.", "", "", []],
-["f5bb1c9", "gr", "ce", "Comment commencent les contes de Perrault ?", "par « Il était une fois »", ["par « Demain, je partirai »", "par « Hier soir, j'ai vu »"], "« <strong>Il était</strong> une fois » : c'est l'imparfait.", "", "", []],
+["f5bb1c9", "tx", "ce", "Comment commencent les contes de Perrault ?", "par « Il était une fois »", ["par « Demain, je partirai »", "par « Hier soir, j'ai vu »"], "« <strong>Il était</strong> une fois » : c'est l'imparfait.", "", "", []],
 ["6554635", "gr", "ce", "À quel temps est le verbe « il était » ?", "à l'imparfait", ["au futur", "au présent"], "« Il <strong>était</strong> » est à l'<strong>imparfait</strong>.", "", "", []],
-["1bdba62", "gr", "ce", "Quel conte est de Charles Perrault ?", "le Petit Chaperon rouge", ["Blanche-Neige et les sept nains", "le Vilain Petit Canard"], "Blanche-Neige est des frères Grimm, le Vilain Petit Canard d'Andersen.", "", "", []],
-["3b47aea", "gr", "ce", "Pour quel roi est-ce que Perrault a travaillé ?", "Louis XIV", ["François Ier", "Napoléon"], "Pour <strong>Louis XIV</strong> et son ministre Colbert.", "", "", []],
+["1bdba62", "tx", "ce", "Quel conte est de Charles Perrault ?", "le Petit Chaperon rouge", ["Blanche-Neige et les sept nains", "le Vilain Petit Canard"], "Blanche-Neige est des frères Grimm, le Vilain Petit Canard d'Andersen.", "", "", []],
+["3b47aea", "tx", "ce", "Pour quel roi est-ce que Perrault a travaillé ?", "Louis XIV", ["François Ier", "Napoléon"], "Pour <strong>Louis XIV</strong> et son ministre Colbert.", "", "", []],
 ["3c218c0", "gr", "ce", "À quoi sert l'imparfait au début d'un conte ?", "à installer le décor et présenter les personnages", ["à dire ce qui va se passer demain", "à donner un ordre aux personnages"], "L'imparfait installe le <strong>décor</strong>.", "", "", []]]);
 /* 1er janv. 2027 (Stéphane : « on va fixer un nombre de 7000 questions, pour que cela tombe sur un chiffre rond ») : 589 questions
    récentes des applications d'histoire-géo et de sciences (exercices ajoutés depuis), surtout en EMC, géographie et histoire. */
