@@ -2734,14 +2734,14 @@
     "1 sur 3",
     "3 sur 6"
    ],
-   "p": "La probabilité d'obtenir 3 en lançant un dé à 6 faces est <strong>1 sur 6</strong>.",
-   "x": "Une face favorable sur 6 : <strong>1 sur 6</strong>.",
-   "e": "<span class=\"mnemo-phrase\">La probabilité d'obtenir 3 en lançant un dé à 6 faces est <strong>1 sur 6</strong>.</span> Une face favorable sur 6 : <strong>1 sur 6</strong>."
+   "p": "La probabilité d'obtenir 3 en lançant un dé à 6 faces est de <strong>1 sur 6</strong>.",
+   "x": "Le dé a six faces, et une seule porte le chiffre trois. Il y a donc une chance sur six d'obtenir trois, si le dé n'est pas truqué.",
+   "e": "<span class=\"mnemo-phrase\">La probabilité d'obtenir 3 en lançant un dé à 6 faces est de <strong>1 sur 6</strong>.</span> Le dé a six faces, et une seule porte le chiffre trois. Il y a donc une chance sur six d'obtenir trois, si le dé n'est pas truqué."
   },
   "q1bv2tgw": {
-   "p": "Une aire se mesure en <strong>cm², m²…</strong>.",
-   "x": "",
-   "e": "<span class=\"mnemo-phrase\">Une aire se mesure en <strong>cm², m²…</strong>.</span>"
+   "p": "Une aire se mesure en <strong>unités carrées, comme le cm² ou le m²</strong>.",
+   "x": "Un centimètre carré est la surface d'un carré d'un centimètre de côté. Pour mesurer une aire, on compte combien de ces petits carrés tiennent dans la figure.",
+   "e": "<span class=\"mnemo-phrase\">Une aire se mesure en <strong>unités carrées, comme le cm² ou le m²</strong>.</span> Un centimètre carré est la surface d'un carré d'un centimètre de côté. Pour mesurer une aire, on compte combien de ces petits carrés tiennent dans la figure."
   },
   "qh67fd8": {
    "imgQ": [],

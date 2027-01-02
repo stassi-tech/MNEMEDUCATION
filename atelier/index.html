@@ -159,7 +159,7 @@
 <iframe id="vivant" title="Application ouverte telle que l'élève la voit" aria-hidden="true"></iframe>
 <script>
 'use strict';
-const VERSION_ATELIER = 'v32';
+const VERSION_ATELIER = 'v33';
 /* v17 (25 déc. 2026, Stéphane : « aller directement dans l'application à une question, sans refaire tout le questionnaire,
    réservé à l'administrateur ») : ouvrir l'atelier fait de ce navigateur celui de l'administrateur ; les applications y montrent
    alors un petit bouton « Aller à la question n° … ». Chaque question de l'atelier a aussi son lien « Voir dans l'application ». */
@@ -824,7 +824,7 @@ function dessineEditeur() {
   $('b-supprimer-ajout')?.addEventListener('click', () => { if (confirm('Supprimer cette question ajoutée ?')) { corr.ajouts = corr.ajouts.filter((a) => a !== choisie.a); choisie = null; enregistre(); $('droite').innerHTML = '<p class="vide">Question supprimée.</p>'; dessineListe(); } });
   $('b-ajout')?.addEventListener('click', ajouteQuestion);
 }
-const outils = (id) => `<div class="outils-texte"><button type="button" data-pour="${id}" data-balise="jaune" class="b-jaune" title="Mettre en jaune au tableau : sélectionne le mot (double-clic) puis clique ici, ou clique sans rien sélectionner et tape le mot" style="background:#ffe066;font-weight:700">Jaune</button><button type="button" data-pour="${id}" data-balise="strong" title="Mettre en gras le texte sélectionné"><b>G</b></button><button type="button" data-pour="${id}" data-balise="em" title="Mettre en italique le texte sélectionné"><i>I</i></button><button type="button" data-pour="${id}" data-balise="guillemets" title="Mettre entre guillemets le texte sélectionné (ou taper le mot) : « … »" style="font-weight:700">« »</button><button type="button" data-pour="${id}" data-balise="bleu" title="Écrire en bleu les lettres ou les mots sélectionnés : &lt;bleu&gt;…&lt;/bleu&gt;" style="color:#1d6fb8;font-weight:700">Bleu</button><button type="button" data-pour="${id}" data-balise="rouge" title="Écrire en rouge les lettres ou les mots sélectionnés (la lettre sur laquelle on attire l'attention) : &lt;rouge&gt;…&lt;/rouge&gt;" style="color:#d41111;font-weight:700">Rouge</button><button type="button" data-pour="${id}" data-balise="annuler" title="Annuler la dernière modification de ce champ (on peut cliquer plusieurs fois)" style="margin-left:10px">↶ Annuler</button></div>`;
+const outils = (id) => `<div class="outils-texte"><button type="button" data-pour="${id}" data-balise="jaune" class="b-jaune" title="Mettre en jaune au tableau : sélectionne le mot (double-clic) puis clique ici, ou clique sans rien sélectionner et tape le mot" style="background:#ffe066;font-weight:700">Jaune</button><button type="button" data-pour="${id}" data-balise="strong" title="Mettre en gras le texte sélectionné"><b>G</b></button><button type="button" data-pour="${id}" data-balise="em" title="Mettre en italique le texte sélectionné"><i>I</i></button><button type="button" data-pour="${id}" data-balise="souligne" title="Souligner le texte sélectionné : &lt;souligne&gt;…&lt;/souligne&gt;"><u>S</u></button><button type="button" data-pour="${id}" data-balise="guillemets" title="Mettre entre guillemets le texte sélectionné (ou taper le mot) : « … »" style="font-weight:700">« »</button><button type="button" data-pour="${id}" data-balise="bleu" title="Écrire en bleu les lettres ou les mots sélectionnés : &lt;bleu&gt;…&lt;/bleu&gt;" style="color:#1d6fb8;font-weight:700">Bleu</button><button type="button" data-pour="${id}" data-balise="rouge" title="Écrire en rouge les lettres ou les mots sélectionnés (la lettre sur laquelle on attire l'attention) : &lt;rouge&gt;…&lt;/rouge&gt;" style="color:#d41111;font-weight:700">Rouge</button><button type="button" data-pour="${id}" data-balise="annuler" title="Annuler la dernière modification de ce champ (on peut cliquer plusieurs fois)" style="margin-left:10px">↶ Annuler</button></div>`;
 /* v21 (30 déc. 2026, Stéphane : « une fonction mettre en jaune tel mot, sans taper les balises ») : le bouton « Jaune »
    met les mots choisis en jaune au tableau (c'est la balise <strong>). Avec une sélection : ces mots-là. Sans sélection :
    l'atelier demande le mot et le met en jaune là où il apparaît d'abord dans le champ. */
@@ -870,7 +870,7 @@ function entoure(id, balise) {
   if (balise === 'guillemets') { metEntreGuillemets(id); return; }
   const t = $(id), a = t.selectionStart, b = t.selectionEnd, val = brut(t);
   if (a === b) { alert('Sélectionne d\'abord les mots à mettre en forme.'); return; }
-  const nom = ({ strong: 'gras', b: 'gras', em: 'italique', i: 'italique', bleu: 'bleu', rouge: 'rouge' })[balise] || balise;
+  const nom = ({ strong: 'gras', b: 'gras', em: 'italique', i: 'italique', u: 'souligne', bleu: 'bleu', rouge: 'rouge' })[balise] || balise;
   metBrut(t, `${val.slice(0, a)}<${nom}>${val.slice(a, b)}</${nom}>${val.slice(b)}`);
 }
 /* v28 (1er janv. 2027, Stéphane : « les balises, que ce soit le jaune ou les guillemets, ça me met toujours la même balise strong ;
@@ -887,13 +887,16 @@ const versAtelier = (t) => String(t == null ? '' : t)
   .replace(/<strong(\s[^>]*)?>/gi, '<jaune>').replace(/<\/strong>/gi, '</jaune>')
   .replace(/<em(\s[^>]*)?>/gi, '<italique>').replace(/<\/em>/gi, '</italique>')
   .replace(/<i>/gi, '<italique>').replace(/<\/i>/gi, '</italique>')
-  .replace(/<b>/gi, '<gras>').replace(/<\/b>/gi, '</gras>');
+  .replace(/<b>/gi, '<gras>').replace(/<\/b>/gi, '</gras>')
+  .replace(/<u(\s[^>]*)?>/gi, '<souligne>').replace(/<\/u>/gi, '</souligne>');
+/* v33 (2 janv. 2027, Stéphane : « il me faut aussi une fonction pour souligner ») : <souligne>…</souligne> = <u>…</u> */
 const versFichier = (t) => String(t == null ? '' : t)
   .replace(/<rouge>/gi, '<b class="lettre-rouge">').replace(/<\/rouge>/gi, '</b>')
   .replace(/<bleu>/gi, '<span class="mnemo-bleu">').replace(/<\/bleu>/gi, '</span>')
   .replace(/<jaune>/gi, '<strong>').replace(/<\/jaune>/gi, '</strong>')
   .replace(/<italique>/gi, '<em>').replace(/<\/italique>/gi, '</em>')
-  .replace(/<gras>/gi, '<b>').replace(/<\/gras>/gi, '</b>');
+  .replace(/<gras>/gi, '<b>').replace(/<\/gras>/gi, '</b>')
+  .replace(/<souligne>/gi, '<u>').replace(/<\/souligne>/gi, '</u>');
 const VALEUR = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value');
 const brut = (t) => VALEUR.get.call(t);
 /* v28 (même jour, Stéphane : « un petit retour en arrière pour annuler l'erreur que j'ai faite ») : chaque champ garde ses états

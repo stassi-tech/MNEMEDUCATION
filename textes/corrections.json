@@ -1,7 +1,7 @@
 {
  "app": "textes",
  "atelier": "v32",
- "maj": "2027-01-01T21:00:57.298Z",
+ "maj": "2027-01-02T00:00:18.761Z",
  "racines": [
   "TEXTES",
   "NARRATEURS",
@@ -7166,6 +7166,27 @@
     [
      "Jean Cocteau b Meurisse 1923.jpg",
      "Jean Cocteau en 1923"
+    ]
+   ]
+  },
+  "q1g8drdt": {
+   "p": "Cette histoire est racontée dans <strong>« Le Seigneur des anneaux »</strong>, de <strong>J. R. R. Tolkien</strong>.",
+   "x": "Frodon part avec ses amis vers le Mordor, où l'Anneau peut être détruit. Il doit résister à son pouvoir qui corrompt.",
+   "e": "<span class=\"mnemo-phrase\">Cette histoire est racontée dans <strong>« Le Seigneur des anneaux »</strong>, de <strong>J. R. R. Tolkien</strong>.</span> Frodon part avec ses amis vers le Mordor, où l'Anneau peut être détruit. Il doit résister à son pouvoir qui corrompt.",
+   "imgQ": [],
+   "imgC": [
+    [
+     "J. R. R. Tolkien, 1911.jpg",
+     "John Ronald Reuel Tolkien — écrivain et philogiste — étudiant, janvier 1911"
+    ]
+   ]
+  },
+  "q5dbkcp": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "J. R. R. Tolkien, 1911.jpg",
+     "John Ronald Reuel Tolkien — écrivain et philogiste — étudiant, janvier 1911"
     ]
    ]
   }
