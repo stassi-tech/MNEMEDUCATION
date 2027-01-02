@@ -1,7 +1,7 @@
 {
  "app": "textes",
- "atelier": "v33",
- "maj": "2027-01-02T08:53:29.468Z",
+ "atelier": "v34",
+ "maj": "2027-01-02T09:04:18.526Z",
  "racines": [
   "TEXTES",
   "NARRATEURS",
@@ -954,6 +954,13 @@
    "f": [
     "Il compte douze vers",
     "Il compte quatre strophes de quatre vers"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Rimbaud manuscrit Voyelles.jpg",
+     "Manuscrit du sonnet \"Voyelles\" d'Arthur Rimbaud"
+    ]
    ]
   },
   "qcadhky": {
@@ -1764,6 +1771,9 @@
    "f": [
     "C'est la tragédie",
     "C'est l'opéra-rock"
+   ],
+   "sansImages": [
+    "c:f:pierre auguste renoir country dance google art project"
    ]
   },
   "q1ssk3pt": {
@@ -7243,6 +7253,11 @@
      "Rimbaud.PNG",
      "Photo de Rimbaud à l'âge de 17 ans par Etienne Carjat, 1872"
     ]
+   ]
+  },
+  "qw6ptlh": {
+   "sansImages": [
+    "c:f:pierre auguste renoir country dance google art project"
    ]
   }
  },

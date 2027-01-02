@@ -1417,7 +1417,7 @@ function sansInversion(texte) {
         if (PAS_NOM.has(mot.toLowerCase())) return m;
         const r = ADJ[adj.toLowerCase()]; if (!r) return m;
         const c = adj[0] === adj[0].toUpperCase() ? r[0].toUpperCase() + r.slice(1) : r;
-        return `${c}z${mot.replace(/^h/i, '')}`;
+        { const m2 = mot.replace(/^h/i, ''); return `${c}z${m2.charAt(0).toLowerCase()}${m2.slice(1)}`; }
       });
     }
     /* 2 janv. 2027 (Stéphane, M584 : « à égale distance des extrémités », la liaison n'est pas faite) : après les déterminants
@@ -1428,7 +1428,7 @@ function sansInversion(texte) {
       out = out.replace(/(?<![\p{L}'’-])(des|les|ces|ses|mes|tes|aux|Des|Les|Ces|Ses|Mes|Tes|Aux) ((?:h?)[aeiouyàâäéèêëîïôöùûüœæAEIOUYÀÂÉÈÊÎÔŒÆ][\p{L}'’-]*)/gu, (m, det, mot) => {
         if (/^h/i.test(mot) && !H_MUET2.test(mot)) return m;
         if (/^(un|une|onze|onzième|oui|ouistiti|yaourt|yoga|yeti|yéti)$/i.test(mot)) return m;
-        return `${det} z${mot.replace(/^h/i, '')}`;
+        { const m2 = mot.replace(/^h/i, ''); return `${det} z${m2.charAt(0).toLowerCase()}${m2.slice(1)}`; }   /* « les zArdennes » était lu « les zèd-ardennes » : la majuscule après le z fait épeler la lettre */
       });
     }
     return out;
