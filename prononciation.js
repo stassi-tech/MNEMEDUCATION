@@ -12,6 +12,8 @@ const PRON_COMMUNE = {
   /* 29 déc. 2026 (Stéphane) : pas de liaison « océan nIndien » ; la virgule la coupe */
   'océan indien': 'océan, Indien',
   'sœur': 'seur',
+  /* 2 janv. 2027 (Stéphane, M155 : « disparaît » était lu « disaraît ») */
+  'disparaît': 'dispa-raît',
   'soeur': 'seur',
   'poisson': 'Pouasson',
   'paul': 'pol',

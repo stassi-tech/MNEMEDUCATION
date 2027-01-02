@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v160';
+const APP_VERSION = 'v161';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -287,6 +287,8 @@ const PRON_COMMUNE = {
   /* 29 déc. 2026 (Stéphane) : pas de liaison « océan nIndien » ; la virgule la coupe */
   'océan indien': 'océan, Indien',
   'sœur': 'seur',
+  /* 2 janv. 2027 (Stéphane, M155 : « disparaît » était lu « disaraît ») */
+  'disparaît': 'dispa-raît',
   'soeur': 'seur',
   'poisson': 'Pouasson',
   'paul': 'pol',
