@@ -1,7 +1,7 @@
 {
  "app": "ortho",
  "atelier": "v33",
- "maj": "2027-01-02T00:03:44.900Z",
+ "maj": "2027-01-02T08:33:35.302Z",
  "racines": [
   "B_MUETTE",
   "B_FAMILLES",
@@ -2079,6 +2079,12 @@
    "p": "Si on se trompe d'une lettre dans une grille de mots croisés, <strong>le mot qui croise devient impossible à écrire</strong>.",
    "x": "Dans une grille de mots croisés, chaque case appartient à deux mots, l'un horizontal et l'autre vertical. Une lettre fausse dans un mot bloque donc aussi le mot voisin, qui ne trouve plus ses lettres. C'est pourquoi il faut vérifier l'orthographe de chaque mot.",
    "e": "<span class=\"mnemo-phrase\">Si on se trompe d'une lettre dans une grille de mots croisés, <strong>le mot qui croise devient impossible à écrire</strong>.</span> Dans une grille de mots croisés, chaque case appartient à deux mots, l'un horizontal et l'autre vertical. Une lettre fausse dans un mot bloque donc aussi le mot voisin, qui ne trouve plus ses lettres. C'est pourquoi il faut vérifier l'orthographe de chaque mot."
+  },
+  "q1iigsot": {
+   "q": "Le verbe latin « proscribere », formé avec le préfixe « pro » signifiant « devant, en public » a donné le verbe français qui veut dire « mettre hors de la loi, interdire ». Quel est ce verbe ?",
+   "p": "Le verbe latin « proscribere », formé avec le préfixe « pro » (devant, en public), a donné le verbe qui veut dire « mettre hors de la loi, interdire » : <strong>proscrire</strong>.",
+   "x": "<em>Proscrire</em> veut dire « interdire ». Attention à ne pas confondre avec la paronyme <em>prescrire</em> qui veut dire « ordonner » : le médecin prescrit un médicament. S'il le proscrit, c'est qu'il 'interdit.",
+   "e": "<span class=\"mnemo-phrase\">Le verbe latin « proscribere », formé avec le préfixe « pro » (devant, en public), a donné le verbe qui veut dire « mettre hors de la loi, interdire » : <strong>proscrire</strong>.</span> <em>Proscrire</em> veut dire « interdire ». Attention à ne pas confondre avec la paronyme <em>prescrire</em> qui veut dire « ordonner » : le médecin prescrit un médicament. S'il le proscrit, c'est qu'il 'interdit."
   }
  },
  "ajouts": []
