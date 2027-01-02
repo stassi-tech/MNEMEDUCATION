@@ -1113,6 +1113,54 @@ function sansInversion(texte) {
     g.__phrase = true; Object.keys(f0).forEach((k) => { g[k] = f0[k]; });
     remplace(nom, g);
   });
+  /* 2 janv. 2027 (Stéphane : « évite les deux-points dans les explications ; souvent, quand il y a deux points, il n'y a pas
+     de phrase rédigée ») : en orthographe, la plupart des explications viennent de phrases modèles. Plutôt que de les réécrire
+     une par une, on remplace ici leurs deux-points par une vraie liaison : un point et une majuscule, ou une virgule quand ce
+     qui suit est très court (« Masculin pluriel, arrivés. »). Les deux-points qui annoncent une citation « … » restent, et on
+     ne touche jamais à ce qui est entre guillemets, ni aux balises. */
+  function sansDeuxPoints(html) {
+    if (typeof html !== 'string' || html.indexOf(':') < 0) return html;
+    const morceaux = html.split(/(<[^>]*>|⟦[^⟧]*⟧)/);
+    let prof = 0;
+    for (let i = 0; i < morceaux.length; i += 2) {
+      let t = morceaux[i]; if (!t) continue;
+      let out = '';
+      for (let j = 0; j < t.length; j += 1) {
+        const ch = t[j];
+        if (ch === '«') prof += 1; else if (ch === '»') prof = Math.max(0, prof - 1);
+        if (ch === ':' && prof === 0 && /[\s\u00a0\u202f]$/.test(out) && /^[\s\u00a0\u202f]/.test(t.slice(j + 1))) {
+          /* ce qui suit, dans ce morceau de texte puis dans les suivants (sans les balises) */
+          let reste = t.slice(j + 1), k = i + 2; while (k < morceaux.length && reste.length < 200) { reste += morceaux[k] || ''; k += 2; }
+          const suite = reste.replace(/^[\s\u00a0\u202f]+/, '');
+          if (!suite || suite[0] === '«' || /^\d/.test(suite)) { out += ch; continue; }
+          const avant = out.replace(/[\s\u00a0\u202f]+$/, '');
+          const phrase = suite.split(/[.!?;]/)[0];
+          const court = phrase.split(/\s+/).filter(Boolean).length <= 3;
+          let s2 = t.slice(j + 1).replace(/^[\s\u00a0\u202f]+/, '');
+          if (/Demande-toi$/.test(avant)) { out = `${avant.replace(/Demande-toi$/, 'Pose-toi la question')}. `; t = t.slice(0, j + 1) + (s2 ? s2[0].toUpperCase() + s2.slice(1) : s2); continue; }
+          if (/(homophones|homonymes|synonymes|contraires)$/.test(avant)) { out = `${avant} sont `; t = t.slice(0, j + 1) + s2.replace(/^([A-ZÀ-Ý])/, (m) => m.toLowerCase()); continue; }
+          if (/(même famille|même radical)$/.test(avant) && !/^dans\b/i.test(s2)) { out = `${avant}, `; t = t.slice(0, j + 1) + s2.replace(/^([A-ZÀ-Ý])(?=[a-zà-ÿ])/, (m) => m.toLowerCase()); continue; }
+          if (/^(les siens|les siennes)\b/.test(s2)) { out = `${avant}, ce sont `; t = t.slice(0, j + 1) + s2; continue; }
+          if (/^(le sien|la sienne)\b/.test(s2)) { out = `${avant}, c'est `; t = t.slice(0, j + 1) + s2; continue; }
+          if (court || /^(le|la|l'|les) [a-zçé]\b/.test(s2) || /muette$/.test(avant)) { out = `${avant}, `; t = t.slice(0, j + 1) + s2; continue; }
+          out = `${avant}. `;
+          t = t.slice(0, j + 1) + (s2 ? s2[0].toUpperCase() + s2.slice(1) : s2);
+          continue;
+        }
+        out += ch;
+      }
+      morceaux[i] = out;
+    }
+    return morceaux.join('');
+  }
+  window.MNEMO_SANS_DEUX_POINTS = sansDeuxPoints;
+  if (app === 'ortho') ['fabriqueQuestions', 'questionsQuiz'].forEach((nom) => {
+    const f0 = ev(nom); if (typeof f0 !== 'function' || f0.__sdp) return;
+    const fix = (q) => { if (q && typeof q === 'object' && typeof q.explication === 'string') q.explication = sansDeuxPoints(q.explication); };
+    const g = function () { const r = f0.apply(this, arguments); try { if (Array.isArray(r)) r.forEach(fix); else fix(r); } catch (e) {} return r; };
+    g.__sdp = true; g.__phrase = f0.__phrase; Object.keys(f0).forEach((k) => { g[k] = f0[k]; });
+    remplace(nom, g);
+  });
   const st = document.createElement('style');
   /* v24 (23 déc. 2026, Stéphane : « pas deux paragraphes séparés ; un alinéa au début ; le paragraphe justifié », dans toutes les applis) :
      la phrase-réponse et l'explication s'enchaînent dans un seul paragraphe, avec un retrait sur la première ligne et le texte justifié.

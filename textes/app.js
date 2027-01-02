@@ -70,7 +70,7 @@
          la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
          Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v70';
+const APP_VERSION = 'v71';
 
 
 const $ = (id) => document.getElementById(id);
@@ -399,6 +399,7 @@ function reglesPrononciation(out) {
   /* 28 déc. 2026 (Stéphane : « certains acquis », « deux ans » lus sans liaison, « deux anes ») : liaison en z obligatoire */
   out = String(out).replace(/(?<![\p{L}])(deux|trois|certains|certaines|plusieurs|quelques)\s+(?=[aeiouyàâéèêîïôûœ])(?!(?:a|à|est|était|avait|ont|eut|fut)(?![\p{L}])|a-t-|est-)/giu, (m, d) => `${({ deux: 'deu', trois: 'troi', certains: 'certain', certaines: 'certaine', plusieurs: 'plusieur', quelques: 'quelque' })[d.toLowerCase()] || d} z`);
   out = String(out).replace(/(^|[\s'’]|\p{Ll})z(\p{Lu})/gu, (m, a1, b) => a1 + 'z' + b.toLowerCase());   /* 2 janv. 2027 (T1381) : « zArdennes » était lu en épelant le z */
+  out = String(out).replace(/(\d)[\s\u00a0\u202f]+([smlgthc])(['’])/g, '$1, $2$3');   /* 2 janv. 2027 (Stéphane, O1429 : « 305 s'écrit » était lu « 305 secondes ») : un nombre suivi de s', m', l'… était pris pour une unité ; une virgule l'en sépare */
   /* 26 déc. 2026 (Stéphane, question S33 : « il « disparaît » » se lisait « il… disparaît ») : la voix marque un silence à chaque
      guillemet. Autour d'un mot ou de quelques mots, ce silence coupe la phrase au mauvais endroit : on retire ces guillemets de ce
      qui est lu (l'écran ne change pas). Les longues citations gardent les leurs. */
@@ -562,7 +563,7 @@ function voixMaths(t) {
   s = s.replace(new RegExp(`(?<![\\p{L}])(${UNITES_RE})…\\s*(${UNITES_RE})(?![\\p{L}\\p{N}])`, 'gu'), (m, a, b) => `des ${UNITES_DITES[a]} aux ${UNITES_DITES[b]}`);
   for (let k = 0; k < 2; k += 1) s = s.replace(new RegExp(`([(,]\\s*)(${UNITES_RE})(?=\\s*[,)])`, 'gu'), (m, a, u) => `${a}${UNITES_DITES[u]}`);
   /* une abréviation n'est remplacée que si elle est isolée : pas de lettre juste après (le « m » de « mètres » reste tel quel) */
-  const fin = '(?![\\p{L}\\p{N}])';
+  const fin = "(?![\\p{L}\\p{N}'’])";   /* 2 janv. 2027 (O1429) : pas d'unité devant une apostrophe (« 12 l'ont vu ») */
   s = s.replace(new RegExp(`(\\d+(?:,\\d+)?) ?(${UNITES_RE})${fin}`, 'gu'), (m, n, u) => nb(n, UNITES_DITES[u]));
   s = s.replace(new RegExp(`combien de (${UNITES_RE})${fin}`, 'gu'), (m, u) => `combien de ${UNITES_DITES[u]}`);
   s = formulesEnMots(s);   /* v25 : en orthographe, « + » et « = » se disent en phrase, jamais « plus » ni « égale » */

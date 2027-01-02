@@ -52,7 +52,7 @@ function versLeTableau() {
    v122 : la voix traduit en phrases les « + » et les « = » des formules (voir formulesEnMots).
    v121 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation,
    fiche du joueur, scores) ; le choix droitier / gaucher est aussi dans Mes paramètres techniques.*/
-const APP_VERSION = 'v177';
+const APP_VERSION = 'v178';
 
 const $ = (id) => document.getElementById(id);
 
@@ -1010,6 +1010,7 @@ function reglesPrononciation(out) {
   /* 28 déc. 2026 (Stéphane : « certains acquis », « deux ans » lus sans liaison, « deux anes ») : liaison en z obligatoire */
   out = String(out).replace(/(?<![\p{L}])(deux|trois|certains|certaines|plusieurs|quelques)\s+(?=[aeiouyàâéèêîïôûœ])(?!(?:a|à|est|était|avait|ont|eut|fut)(?![\p{L}])|a-t-|est-)/giu, (m, d) => `${({ deux: 'deu', trois: 'troi', certains: 'certain', certaines: 'certaine', plusieurs: 'plusieur', quelques: 'quelque' })[d.toLowerCase()] || d} z`);
   out = String(out).replace(/(^|[\s'’]|\p{Ll})z(\p{Lu})/gu, (m, a1, b) => a1 + 'z' + b.toLowerCase());   /* 2 janv. 2027 (T1381) : « zArdennes » était lu en épelant le z */
+  out = String(out).replace(/(\d)[\s\u00a0\u202f]+([smlgthc])(['’])/g, '$1, $2$3');   /* 2 janv. 2027 (Stéphane, O1429 : « 305 s'écrit » était lu « 305 secondes ») : un nombre suivi de s', m', l'… était pris pour une unité ; une virgule l'en sépare */
   /* 26 déc. 2026 (Stéphane, question S33 : « il « disparaît » » se lisait « il… disparaît ») : la voix marque un silence à chaque
      guillemet. Autour d'un mot ou de quelques mots, ce silence coupe la phrase au mauvais endroit : on retire ces guillemets de ce
      qui est lu (l'écran ne change pas). Les longues citations gardent les leurs. */

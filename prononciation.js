@@ -172,6 +172,7 @@ function fix(text, voice) {
   });
   out = majAccents(inversionsDites(out, voice));
   out = String(out).replace(/(?<![\p{L}])(deux|trois|certains|certaines|plusieurs|quelques)\s+(?=[aeiouyàâéèêîïôûœ])(?!(?:a|à|est|était|avait|ont|eut|fut)(?![\p{L}])|a-t-|est-)/giu, (m, d) => `${({ deux: 'deu', trois: 'troi', certains: 'certain', certaines: 'certaine', plusieurs: 'plusieur', quelques: 'quelque' })[d.toLowerCase()] || d} z`);
+  out = String(out).replace(/(\d)[\s\u00a0\u202f]+([smlgthc])(['’])/g, '$1, $2$3');   /* 2 janv. 2027 (O1429) : « 305 s'écrit » était lu « 305 secondes » */
   const NB = '(?<![\\p{L}\\p{N}])', NA = '(?![\\p{L}\\p{N}])';
   const vo = pronOverrides(voice) || {};
   const keys = [...new Set([...Object.keys(PRON_COMMUNE), ...Object.keys(vo)])].sort((a, b) => b.length - a.length);
