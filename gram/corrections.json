@@ -1,7 +1,7 @@
 {
  "app": "gram",
  "atelier": "v34",
- "maj": "2027-01-02T09:23:25.977Z",
+ "maj": "2027-01-02T09:43:46.008Z",
  "racines": [
   "SAVANTS",
   "BILANS",
@@ -136,6 +136,10 @@
     [
      "Rosetta Stone - front face - corrected image.jpg",
      "La Pierre de Rosette"
+    ],
+    [
+     "Minnakht 01.JPG",
+     "Stèle de Minnakht, chef des scribes à Akhmin, 1323 av. J.-C."
     ]
    ]
   },
@@ -150,6 +154,10 @@
     [
      "Rosetta Stone - front face - corrected image.jpg",
      "La Pierre de Rosette"
+    ],
+    [
+     "Minnakht 01.JPG",
+     "Stèle de Minnakht, chef des scribes à Akhmin, 1323 av. J.-C."
     ]
    ],
    "q": "Quelle pierre a aidé Champollion à déchiffrer les hiéroglyphes ?",
@@ -168,6 +176,10 @@
     [
      "Rosetta Stone - front face - corrected image.jpg",
      "La Pierre de Rosette"
+    ],
+    [
+     "Minnakht 01.JPG",
+     "Stèle de Minnakht, chef des scribes à Akhmin, 1323 av. J.-C."
     ]
    ],
    "q": "Pourquoi est-ce que la pierre de Rosette a été utile ?",
@@ -181,7 +193,14 @@
     "Ils mélangent seulement des dessins d'animaux",
     "Ils mélangent seulement des lettres, comme notre alphabet"
    ],
-   "q": "Dans l'Égypte antique, que mélangent les hiéroglyphes ?"
+   "q": "Dans l'Égypte antique, que mélangent les hiéroglyphes ?",
+   "imgQ": [],
+   "imgC": [
+    [
+     "Minnakht 01.JPG",
+     "Stèle de Minnakht, chef des scribes à Akhmin, 1323 av. J.-C."
+    ]
+   ]
   },
   "q47q4x4": {
    "r": "C'est le verbe avoir : on peut dire « il avait faim »",
@@ -837,6 +856,10 @@
     [
      "Rosetta Stone - front face - corrected image.jpg",
      "La Pierre de Rosette"
+    ],
+    [
+     "Minnakht 01.JPG",
+     "Stèle de Minnakht, chef des scribes à Akhmin, 1323 av. J.-C."
     ]
    ]
   },

@@ -1,7 +1,7 @@
 {
  "app": "ortho",
- "atelier": "v33",
- "maj": "2027-01-02T08:33:35.302Z",
+ "atelier": "v34",
+ "maj": "2027-01-02T09:44:25.586Z",
  "racines": [
   "B_MUETTE",
   "B_FAMILLES",
@@ -2062,6 +2062,10 @@
     [
      "Rosetta Stone - front face - corrected image.jpg",
      "La Pierre de Rosette"
+    ],
+    [
+     "Minnakht 01.JPG",
+     "Stèle de Minnakht, chef des scribes à Akhmin, 1323 av. J.-C."
     ]
    ]
   },
@@ -2085,6 +2089,15 @@
    "p": "Le verbe latin « proscribere », formé avec le préfixe « pro » (devant, en public), a donné le verbe qui veut dire « mettre hors de la loi, interdire » : <strong>proscrire</strong>.",
    "x": "<em>Proscrire</em> veut dire « interdire ». Attention à ne pas confondre avec la paronyme <em>prescrire</em> qui veut dire « ordonner » : le médecin prescrit un médicament. S'il le proscrit, c'est qu'il 'interdit.",
    "e": "<span class=\"mnemo-phrase\">Le verbe latin « proscribere », formé avec le préfixe « pro » (devant, en public), a donné le verbe qui veut dire « mettre hors de la loi, interdire » : <strong>proscrire</strong>.</span> <em>Proscrire</em> veut dire « interdire ». Attention à ne pas confondre avec la paronyme <em>prescrire</em> qui veut dire « ordonner » : le médecin prescrit un médicament. S'il le proscrit, c'est qu'il 'interdit."
+  },
+  "q1kk1dkx": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Minnakht 01.JPG",
+     "Stèle de Minnakht, chef des scribes à Akhmin, 1323 av. J.-C."
+    ]
+   ]
   }
  },
  "ajouts": []

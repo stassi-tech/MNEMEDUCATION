@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
- "atelier": "v32",
- "maj": "2027-01-01T23:42:09.395Z",
+ "atelier": "v34",
+ "maj": "2027-01-02T09:46:33.729Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -81,12 +81,14 @@
     "La Pierre levée de Poitiers, dessinée par Albert Robida en 1886 pour le <em>Pantagruel</em> de Rabelais"
    ],
    "q": "Ce dessin montre la Pierre levée de Poitiers, un grand dolmen dressé il y a des milliers d'années et encore debout aujourd'hui. Quel genre de trace du passé est-ce ?",
-   "e": "La Pierre levée de Poitiers est un <strong>dolmen</strong> : un <strong>monument</strong> de pierre construit au Néolithique. Sur ce dessin de 1886, des étudiants viennent s'y amuser, comme dans le roman de Rabelais.",
+   "e": "<span class=\"mnemo-phrase\">C'est <strong>un monument</strong>, un dolmen construit au Néolithique.</span> La Pierre levée de Poitiers est un monument de pierre. Sur ce dessin de 1886, des étudiants viennent s'y amuser, comme dans le roman de Rabelais.",
    "r": "C'est un monument",
    "f": [
     "C'est un écrit",
     "C'est un témoignage"
-   ]
+   ],
+   "p": "C'est <strong>un monument</strong>, un dolmen construit au Néolithique.",
+   "x": "La Pierre levée de Poitiers est un monument de pierre. Sur ce dessin de 1886, des étudiants viennent s'y amuser, comme dans le roman de Rabelais."
   },
   "q1aslb28": {
    "doc": [
@@ -392,8 +394,8 @@
     "Il servait à écrire une lettre"
    ],
    "p": "Ce tesson servait <strong>à voter l'exil d'un homme jugé dangereux pour la cité</strong>.",
-   "x": "C'est un <strong>ostracon</strong> : les citoyens y écrivaient le nom de celui qu'ils voulaient exiler pour dix ans. On appelle ce vote l'ostracisme.",
-   "e": "<span class=\"mnemo-phrase\">Ce tesson servait <strong>à voter l'exil d'un homme jugé dangereux pour la cité</strong>.</span> C'est un <strong>ostracon</strong> : les citoyens y écrivaient le nom de celui qu'ils voulaient exiler pour dix ans. On appelle ce vote l'ostracisme."
+   "x": "C'est un ostracon, sur lequel les citoyens écrivaient le nom de celui qu'ils voulaient exiler pour dix ans. On appelle ce vote l'ostracisme.",
+   "e": "<span class=\"mnemo-phrase\">Ce tesson servait <strong>à voter l'exil d'un homme jugé dangereux pour la cité</strong>.</span> C'est un ostracon, sur lequel les citoyens écrivaient le nom de celui qu'ils voulaient exiler pour dix ans. On appelle ce vote l'ostracisme."
   },
   "qb6g8so": {
    "doc": [
@@ -820,15 +822,21 @@
    ]
   },
   "q38o363": {
-   "doc": [
-    "Rosetta Stone - front face - corrected image.jpg",
-    "La Pierre de Rosette"
-   ],
-   "docOu": "c",
    "r": "C'est la pierre de Rosette",
    "f": [
     "C'est la pierre philosophale",
     "C'est la pierre de Calais"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Rosetta Stone - front face - corrected image.jpg",
+     "La Pierre de Rosette"
+    ],
+    [
+     "Minnakht 01.JPG",
+     "Stèle de Minnakht, chef des scribes à Akhmin, 1323 av. J.-C."
+    ]
    ]
   },
   "qqq8yxe": {
@@ -2462,9 +2470,9 @@
    ],
    "docOu": "c",
    "r": "La monarchie est abolie : la Ire République commence",
-   "p": "Le 21 septembre 1792, <strong>la monarchie est abolie : la Ire République commence</strong>.",
+   "p": "Le 21 septembre 1792, <strong>la monarchie est abolie</strong>, et la Ire République commence.",
    "x": "La veille, à Valmy, l'armée française a arrêté les Prussiens, qui menaçaient Paris. La Convention, une assemblée élue par tous les hommes, abolit alors la royauté et proclame la République.",
-   "e": "<span class=\"mnemo-phrase\">Le 21 septembre 1792, <strong>la monarchie est abolie : la Ire République commence</strong>.</span> La veille, à Valmy, l'armée française a arrêté les Prussiens, qui menaçaient Paris. La Convention, une assemblée élue par tous les hommes, abolit alors la royauté et proclame la République."
+   "e": "<span class=\"mnemo-phrase\">Le 21 septembre 1792, <strong>la monarchie est abolie</strong>, et la Ire République commence.</span> La veille, à Valmy, l'armée française a arrêté les Prussiens, qui menaçaient Paris. La Convention, une assemblée élue par tous les hommes, abolit alors la royauté et proclame la République."
   },
   "qtf11eh": {
    "doc": [
@@ -2629,7 +2637,9 @@
    "q": "Si aux arrivées de population on enlève les départs, qu'est-ce qu'on obtient ?"
   },
   "q1ax6b1g": {
-   "e": "Le <strong>tropique du Cancer</strong> (23° Nord) ; au sud, le <strong>tropique du Capricorne</strong> (23° Sud). Entre les deux : la zone intertropicale, chaude."
+   "e": "<span class=\"mnemo-phrase\">Cette ligne, au nord de l'équateur, est <strong>le tropique du Cancer</strong>.</span> Il se trouve à vingt-trois degrés de latitude Nord. Au sud se trouve le tropique du Capricorne, et entre les deux s'étend la zone intertropicale, qui est chaude.",
+   "p": "Cette ligne, au nord de l'équateur, est <strong>le tropique du Cancer</strong>.",
+   "x": "Il se trouve à vingt-trois degrés de latitude Nord. Au sud se trouve le tropique du Capricorne, et entre les deux s'étend la zone intertropicale, qui est chaude."
   },
   "q120eyk": {
    "q": "Sur une carte au vingt-cinq millième, que représente 1 cm ?"
@@ -2810,9 +2820,9 @@
   },
   "q7kl8pt": {
    "q": "Qu'est-ce qui s'est passé pour la Gaule après la défaite de Vercingétorix à Alésia, en 52 avant Jésus-Christ ?",
-   "p": "Après la défaite de Vercingétorix, <strong>la Gaule est devenue romaine</strong> : c'est une province de l'Empire romain.",
+   "p": "Après la défaite de Vercingétorix, <strong>la Gaule est devenue romaine</strong>, une province de l'Empire romain.",
    "x": "Peu à peu, les Gaulois ont adopté le latin, d'où vient le français, et la façon de vivre des Romains. On les appelle les Gallo-Romains.",
-   "e": "<span class=\"mnemo-phrase\">Après la défaite de Vercingétorix, <strong>la Gaule est devenue romaine</strong> : c'est une province de l'Empire romain.</span> Peu à peu, les Gaulois ont adopté le latin, d'où vient le français, et la façon de vivre des Romains. On les appelle les Gallo-Romains.",
+   "e": "<span class=\"mnemo-phrase\">Après la défaite de Vercingétorix, <strong>la Gaule est devenue romaine</strong>, une province de l'Empire romain.</span> Peu à peu, les Gaulois ont adopté le latin, d'où vient le français, et la façon de vivre des Romains. On les appelle les Gallo-Romains.",
    "imgQ": [],
    "imgC": [
     [
@@ -3089,9 +3099,9 @@
     "Hans Holbein the Younger - The Ambassadors.jpg",
     "Hans Holbein le Jeune, Les Ambassadeurs, 1533"
    ],
-   "p": "Quand on regarde le tableau de côté, on voit apparaître <strong>un crâne</strong>.",
-   "x": "Cette forme étrange, une anamorphose, rappelle que la vie est courte : même les puissants mourront. Mais le globe, les livres et les instruments montrent aussi le goût de ces deux humanistes pour le savoir.",
-   "e": "<span class=\"mnemo-phrase\">Quand on regarde le tableau de côté, on voit apparaître <strong>un crâne</strong>.</span> Cette forme étrange, une anamorphose, rappelle que la vie est courte : même les puissants mourront. Mais le globe, les livres et les instruments montrent aussi le goût de ces deux humanistes pour le savoir.",
+   "p": "L'objet étrange au premier plan est <strong>un crâne</strong>, qu'on voit en regardant le tableau de côté.",
+   "x": "Cette forme étrange, une anamorphose, rappelle que la vie est courte, et que même les puissants mourront. Mais le globe, les livres et les instruments montrent aussi le goût de ces deux humanistes pour le savoir.",
+   "e": "<span class=\"mnemo-phrase\">L'objet étrange au premier plan est <strong>un crâne</strong>, qu'on voit en regardant le tableau de côté.</span> Cette forme étrange, une anamorphose, rappelle que la vie est courte, et que même les puissants mourront. Mais le globe, les livres et les instruments montrent aussi le goût de ces deux humanistes pour le savoir.",
    "q": "Dans le tableau <em>Les Ambassadeurs</em>, de Hans Holbein, quel objet caché apparaît quand on le regarde de côté ?",
    "r": "C'est un crâne",
    "f": [
@@ -3733,8 +3743,8 @@
   },
   "q46orad": {
    "p": "Les Grecs fondent Massalia, l'actuelle Marseille, vers <strong>600 av. J.-C.</strong>",
-   "x": "Ils viennent de Phocée, une cité grecque d'Asie Mineure : c'est pourquoi on appelle encore les Marseillais les Phocéens. Grâce à Massalia, les Gaulois commercent avec les peuples de la Méditerranée.",
-   "e": "<span class=\"mnemo-phrase\">Les Grecs fondent Massalia, l'actuelle Marseille, vers <strong>600 av. J.-C.</strong></span> Ils viennent de Phocée, une cité grecque d'Asie Mineure : c'est pourquoi on appelle encore les Marseillais les Phocéens. Grâce à Massalia, les Gaulois commercent avec les peuples de la Méditerranée."
+   "x": "Ils viennent de Phocée, une cité grecque d'Asie Mineure, c'est pourquoi on appelle encore les Marseillais les Phocéens. Grâce à Massalia, les Gaulois commercent avec les peuples de la Méditerranée.",
+   "e": "<span class=\"mnemo-phrase\">Les Grecs fondent Massalia, l'actuelle Marseille, vers <strong>600 av. J.-C.</strong></span> Ils viennent de Phocée, une cité grecque d'Asie Mineure, c'est pourquoi on appelle encore les Marseillais les Phocéens. Grâce à Massalia, les Gaulois commercent avec les peuples de la Méditerranée."
   },
   "q1muffx4": {
    "p": "L'Empire romain d'Occident prend fin en <strong>476</strong>.",
@@ -3783,9 +3793,9 @@
    ]
   },
   "q1amt3ia": {
-   "p": "Ce qui distingue le judaïsme, c'est que <strong>les Hébreux croient en un dieu unique</strong> : c'est le premier monothéisme.",
-   "x": "Le judaïsme ne reconnaît qu'un seul Dieu, Yahvé. Les autres peuples de l'Orient ancien, les Égyptiens ou les Mésopotamiens, sont polythéistes : ils adorent de nombreux dieux.",
-   "e": "<span class=\"mnemo-phrase\">Ce qui distingue le judaïsme, c'est que <strong>les Hébreux croient en un dieu unique</strong> : c'est le premier monothéisme.</span> Le judaïsme ne reconnaît qu'un seul Dieu, Yahvé. Les autres peuples de l'Orient ancien, les Égyptiens ou les Mésopotamiens, sont polythéistes : ils adorent de nombreux dieux.",
+   "p": "Ce qui distingue le judaïsme, c'est que <strong>les Hébreux croient en un dieu unique</strong>. C'est le premier monothéisme.",
+   "x": "Le judaïsme ne reconnaît qu'un seul Dieu, Yahvé. Les autres peuples de l'Orient ancien, comme les Égyptiens ou les Mésopotamiens, sont polythéistes, car ils adorent de nombreux dieux.",
+   "e": "<span class=\"mnemo-phrase\">Ce qui distingue le judaïsme, c'est que <strong>les Hébreux croient en un dieu unique</strong>. C'est le premier monothéisme.</span> Le judaïsme ne reconnaît qu'un seul Dieu, Yahvé. Les autres peuples de l'Orient ancien, comme les Égyptiens ou les Mésopotamiens, sont polythéistes, car ils adorent de nombreux dieux.",
    "r": "Les Hébreux croient en un dieu unique : c'est le premier monothéisme",
    "f": [
     "Les Hébreux ne croient en aucun dieu et rejettent toutes les religions",
@@ -3823,9 +3833,9 @@
    ]
   },
   "qso0lat": {
-   "p": "Non : <strong>chrétiens et musulmans se font parfois la guerre, mais ils échangent aussi des marchandises et des savoirs</strong>.",
+   "p": "<strong>Non</strong>, chrétiens et musulmans se font parfois la guerre, mais <strong>ils échangent aussi des marchandises et des savoirs</strong>.",
    "x": "Les croisades les opposent, mais les marchands commercent sans cesse autour de la Méditerranée. Les savants chrétiens apprennent beaucoup des livres arabes.",
-   "e": "<span class=\"mnemo-phrase\">Non : <strong>chrétiens et musulmans se font parfois la guerre, mais ils échangent aussi des marchandises et des savoirs</strong>.</span> Les croisades les opposent, mais les marchands commercent sans cesse autour de la Méditerranée. Les savants chrétiens apprennent beaucoup des livres arabes.",
+   "e": "<span class=\"mnemo-phrase\"><strong>Non</strong>, chrétiens et musulmans se font parfois la guerre, mais <strong>ils échangent aussi des marchandises et des savoirs</strong>.</span> Les croisades les opposent, mais les marchands commercent sans cesse autour de la Méditerranée. Les savants chrétiens apprennent beaucoup des livres arabes.",
    "r": "Non : ils se font parfois la guerre, mais échangent aussi marchandises et savoirs",
    "f": [
     "Oui : ils ne se rencontrent que sur les champs de bataille, sans jamais commercer",
@@ -3884,9 +3894,9 @@
    ]
   },
   "q1k2ge4x": {
-   "p": "Chaque carte du monde déforme un peu la réalité <strong>parce que la Terre est ronde, et qu'il est impossible de l'aplatir sans la déformer</strong>.",
-   "x": "C'est comme si l'on voulait aplatir une peau d'orange : il faut la déchirer ou l'étirer. Chaque façon de faire, qu'on appelle une projection, fait un choix.",
-   "e": "<span class=\"mnemo-phrase\">Chaque carte du monde déforme un peu la réalité <strong>parce que la Terre est ronde, et qu'il est impossible de l'aplatir sans la déformer</strong>.</span> C'est comme si l'on voulait aplatir une peau d'orange : il faut la déchirer ou l'étirer. Chaque façon de faire, qu'on appelle une projection, fait un choix.",
+   "p": "Chaque carte du monde déforme un peu la réalité parce que <strong>la Terre est ronde</strong>, et qu'il est impossible de l'aplatir sans la déformer.",
+   "x": "C'est comme si l'on voulait aplatir une peau d'orange, il faut la déchirer ou l'étirer. Chaque façon de faire, qu'on appelle une projection, fait un choix.",
+   "e": "<span class=\"mnemo-phrase\">Chaque carte du monde déforme un peu la réalité parce que <strong>la Terre est ronde</strong>, et qu'il est impossible de l'aplatir sans la déformer.</span> C'est comme si l'on voulait aplatir une peau d'orange, il faut la déchirer ou l'étirer. Chaque façon de faire, qu'on appelle une projection, fait un choix.",
    "r": "La Terre est ronde, et il est impossible de l'aplatir sans la déformer",
    "f": [
     "Les géographes dessinent toujours les pays riches plus grands que les autres",
@@ -3894,9 +3904,9 @@
    ]
   },
   "q2okmx8": {
-   "p": "Non : <strong>la population se concentre en Asie et en Europe, alors que les déserts et les régions froides sont presque vides</strong>.",
+   "p": "<strong>Non</strong>, la population se concentre en Asie et en Europe, alors que les déserts et les régions froides sont presque vides.",
    "x": "Il existe de grands foyers de peuplement, très peuplés, et de grands vides. Plus de la moitié de l'humanité vit en Asie.",
-   "e": "<span class=\"mnemo-phrase\">Non : <strong>la population se concentre en Asie et en Europe, alors que les déserts et les régions froides sont presque vides</strong>.</span> Il existe de grands foyers de peuplement, très peuplés, et de grands vides. Plus de la moitié de l'humanité vit en Asie.",
+   "e": "<span class=\"mnemo-phrase\"><strong>Non</strong>, la population se concentre en Asie et en Europe, alors que les déserts et les régions froides sont presque vides.</span> Il existe de grands foyers de peuplement, très peuplés, et de grands vides. Plus de la moitié de l'humanité vit en Asie.",
    "r": "Non, elle se concentre en Asie et en Europe, alors que déserts et régions froides sont presque vides",
    "f": [
     "Oui, chaque continent compte à peu près le même nombre d'habitants au kilomètre carré",
@@ -3931,9 +3941,9 @@
    ]
   },
   "qtfe3ae": {
-   "p": "Un même séisme fait plus de victimes dans un pays pauvre <strong>parce que la population y est plus vulnérable : constructions fragiles, moins de prévention et de secours</strong>.",
+   "p": "Un même séisme fait plus de victimes dans un pays pauvre parce que <strong>la population y est plus vulnérable</strong>, avec des constructions fragiles, moins de prévention et moins de secours.",
    "x": "Le risque naît de la rencontre entre un aléa, comme un séisme, et une population vulnérable. Plus un pays est pauvre, moins il peut se protéger.",
-   "e": "<span class=\"mnemo-phrase\">Un même séisme fait plus de victimes dans un pays pauvre <strong>parce que la population y est plus vulnérable : constructions fragiles, moins de prévention et de secours</strong>.</span> Le risque naît de la rencontre entre un aléa, comme un séisme, et une population vulnérable. Plus un pays est pauvre, moins il peut se protéger.",
+   "e": "<span class=\"mnemo-phrase\">Un même séisme fait plus de victimes dans un pays pauvre parce que <strong>la population y est plus vulnérable</strong>, avec des constructions fragiles, moins de prévention et moins de secours.</span> Le risque naît de la rencontre entre un aléa, comme un séisme, et une population vulnérable. Plus un pays est pauvre, moins il peut se protéger.",
    "r": "La population y est plus vulnérable : constructions fragiles, moins de prévention et de secours",
    "f": [
     "Les séismes sont toujours plus forts dans les pays pauvres que dans les pays riches",
@@ -3941,9 +3951,9 @@
    ]
   },
   "qefxw96": {
-   "p": "L'IDH mesure <strong>le développement d'un pays, en combinant la richesse, la santé et l'éducation</strong>.",
-   "x": "Il va plus loin que la seule richesse : un pays riche dont les habitants sont mal soignés ou peu instruits n'est pas vraiment développé. Plus l'indice est proche de 1, plus le pays est développé.",
-   "e": "<span class=\"mnemo-phrase\">L'IDH mesure <strong>le développement d'un pays, en combinant la richesse, la santé et l'éducation</strong>.</span> Il va plus loin que la seule richesse : un pays riche dont les habitants sont mal soignés ou peu instruits n'est pas vraiment développé. Plus l'indice est proche de 1, plus le pays est développé.",
+   "p": "L'IDH mesure <strong>le développement d'un pays</strong>, en combinant la richesse, la santé et l'éducation.",
+   "x": "Il va plus loin que la seule richesse, car un pays riche dont les habitants sont mal soignés ou peu instruits n'est pas vraiment développé. Plus l'indice est proche de 1, plus le pays est développé.",
+   "e": "<span class=\"mnemo-phrase\">L'IDH mesure <strong>le développement d'un pays</strong>, en combinant la richesse, la santé et l'éducation.</span> Il va plus loin que la seule richesse, car un pays riche dont les habitants sont mal soignés ou peu instruits n'est pas vraiment développé. Plus l'indice est proche de 1, plus le pays est développé.",
    "r": "Il mesure le développement d'un pays, en combinant la richesse, la santé et l'éducation",
    "f": [
     "Il mesure le nombre d'habitants d'un pays, en comptant les naissances et les décès",
@@ -3951,9 +3961,9 @@
    ]
   },
   "q1b92ujr": {
-   "p": "Non : <strong>l'écart reste immense, mais certains pays, en Asie surtout, se sont fortement développés</strong>.",
+   "p": "<strong>Non</strong>, l'écart reste immense, mais <strong>certains pays, en Asie surtout, se sont fortement développés</strong>.",
    "x": "Le développement progresse dans le monde, mais de façon inégale. Des pays comme la Chine ou la Corée du Sud se sont beaucoup enrichis en quelques dizaines d'années.",
-   "e": "<span class=\"mnemo-phrase\">Non : <strong>l'écart reste immense, mais certains pays, en Asie surtout, se sont fortement développés</strong>.</span> Le développement progresse dans le monde, mais de façon inégale. Des pays comme la Chine ou la Corée du Sud se sont beaucoup enrichis en quelques dizaines d'années.",
+   "e": "<span class=\"mnemo-phrase\"><strong>Non</strong>, l'écart reste immense, mais <strong>certains pays, en Asie surtout, se sont fortement développés</strong>.</span> Le développement progresse dans le monde, mais de façon inégale. Des pays comme la Chine ou la Corée du Sud se sont beaucoup enrichis en quelques dizaines d'années.",
    "r": "Non, il reste immense, mais certains pays, en Asie surtout, se sont fortement développés",
    "f": [
     "Oui, les pays pauvres d'aujourd'hui sont exactement ceux d'il y a mille ans",
@@ -3991,9 +4001,9 @@
    ]
   },
   "q1hq2ohs": {
-   "p": "La laïcité à l'école sert <strong>à protéger les élèves de toute pression et à leur permettre d'apprendre ensemble, quelles que soient leurs croyances</strong>.",
-   "x": "L'école publique est neutre : elle ne favorise aucune religion. Chacun y est respecté, croyant ou non.",
-   "e": "<span class=\"mnemo-phrase\">La laïcité à l'école sert <strong>à protéger les élèves de toute pression et à leur permettre d'apprendre ensemble, quelles que soient leurs croyances</strong>.</span> L'école publique est neutre : elle ne favorise aucune religion. Chacun y est respecté, croyant ou non.",
+   "p": "La laïcité à l'école sert à <strong>protéger les élèves de toute pression</strong> et à leur permettre d'apprendre ensemble, quelles que soient leurs croyances.",
+   "x": "L'école publique est neutre, et elle ne favorise aucune religion. Chacun y est respecté, croyant ou non.",
+   "e": "<span class=\"mnemo-phrase\">La laïcité à l'école sert à <strong>protéger les élèves de toute pression</strong> et à leur permettre d'apprendre ensemble, quelles que soient leurs croyances.</span> L'école publique est neutre, et elle ne favorise aucune religion. Chacun y est respecté, croyant ou non.",
    "r": "Elle protège les élèves de toute pression et leur permet d'apprendre ensemble, quelles que soient leurs convictions",
    "f": [
     "Elle oblige tous les élèves à suivre la religion choisie par la majorité de la classe",
@@ -4031,9 +4041,9 @@
    ]
   },
   "qxt9yp3": {
-   "p": "La solidarité s'organise <strong>par les associations, par l'État avec la Sécurité sociale, et par la sécurité civile lors des catastrophes</strong>.",
-   "x": "La fraternité se vit à plusieurs niveaux : entre voisins, dans les associations, et grâce à l'État. Chacun contribue selon ses moyens.",
-   "e": "<span class=\"mnemo-phrase\">La solidarité s'organise <strong>par les associations, par l'État avec la Sécurité sociale, et par la sécurité civile lors des catastrophes</strong>.</span> La fraternité se vit à plusieurs niveaux : entre voisins, dans les associations, et grâce à l'État. Chacun contribue selon ses moyens.",
+   "p": "La solidarité s'organise <strong>par les associations, par l'État</strong> avec la Sécurité sociale, et par la sécurité civile lors des catastrophes.",
+   "x": "La fraternité se vit à plusieurs niveaux, entre voisins, dans les associations, et grâce à l'État. Chacun contribue selon ses moyens.",
+   "e": "<span class=\"mnemo-phrase\">La solidarité s'organise <strong>par les associations, par l'État</strong> avec la Sécurité sociale, et par la sécurité civile lors des catastrophes.</span> La fraternité se vit à plusieurs niveaux, entre voisins, dans les associations, et grâce à l'État. Chacun contribue selon ses moyens.",
    "r": "Elle s'organise par les associations, par l'État avec la Sécurité sociale, et par la sécurité civile lors des catastrophes",
    "f": [
     "Elle s'organise seulement par les familles, car l'État n'a pas le droit d'aider",
@@ -4128,8 +4138,8 @@
   },
   "q1qehig1": {
    "p": "La loi de séparation des Églises et de l'État date de <strong>1905</strong>.",
-   "x": "Depuis cette loi, l'État ne reconnaît et ne finance aucune religion. Il garantit à chacun la liberté de croire ou de ne pas croire : c'est la laïcité.",
-   "e": "<span class=\"mnemo-phrase\">La loi de séparation des Églises et de l'État date de <strong>1905</strong>.</span> Depuis cette loi, l'État ne reconnaît et ne finance aucune religion. Il garantit à chacun la liberté de croire ou de ne pas croire : c'est la laïcité."
+   "x": "Depuis cette loi, l'État ne reconnaît et ne finance aucune religion. Il garantit à chacun la liberté de croire ou de ne pas croire, c'est la laïcité.",
+   "e": "<span class=\"mnemo-phrase\">La loi de séparation des Églises et de l'État date de <strong>1905</strong>.</span> Depuis cette loi, l'État ne reconnaît et ne finance aucune religion. Il garantit à chacun la liberté de croire ou de ne pas croire, c'est la laïcité."
   },
   "q13c0vts": {
    "p": "La Première Guerre mondiale commence en <strong>1914</strong>.",
@@ -4243,8 +4253,8 @@
   },
   "q1ww09nc": {
    "p": "La gauche arrive au pouvoir avec François Mitterrand en <strong>1981</strong>.",
-   "x": "C'est la première alternance de la Ve République : le pouvoir passe pacifiquement de la droite à la gauche. Cela montre que la démocratie fonctionne.",
-   "e": "<span class=\"mnemo-phrase\">La gauche arrive au pouvoir avec François Mitterrand en <strong>1981</strong>.</span> C'est la première alternance de la Ve République : le pouvoir passe pacifiquement de la droite à la gauche. Cela montre que la démocratie fonctionne."
+   "x": "C'est la première alternance de la Ve République, car le pouvoir passe pacifiquement de la droite à la gauche. Cela montre que la démocratie fonctionne.",
+   "e": "<span class=\"mnemo-phrase\">La gauche arrive au pouvoir avec François Mitterrand en <strong>1981</strong>.</span> C'est la première alternance de la Ve République, car le pouvoir passe pacifiquement de la droite à la gauche. Cela montre que la démocratie fonctionne."
   },
   "q9qja8e": {
    "p": "Le mur de Berlin tombe en <strong>1989</strong>.",
@@ -4344,9 +4354,9 @@
    ]
   },
   "qlpjg8u": {
-   "p": "On parle de « guerres totales » entre 1914 et 1945 <strong>parce que toute la société et toute l'économie sont mobilisées, et que les civils deviennent aussi des cibles</strong>.",
-   "x": "La guerre ne touche plus seulement les soldats : les usines, les femmes, les enfants et la propagande participent à l'effort de guerre. Les civils sont bombardés, déportés ou exterminés.",
-   "e": "<span class=\"mnemo-phrase\">On parle de « guerres totales » entre 1914 et 1945 <strong>parce que toute la société et toute l'économie sont mobilisées, et que les civils deviennent aussi des cibles</strong>.</span> La guerre ne touche plus seulement les soldats : les usines, les femmes, les enfants et la propagande participent à l'effort de guerre. Les civils sont bombardés, déportés ou exterminés.",
+   "p": "On parle de « guerres totales » parce que <strong>toute la société et toute l'économie sont mobilisées</strong>, et que les civils deviennent aussi des cibles.",
+   "x": "La guerre ne touche plus seulement les soldats, car les usines, les femmes, les enfants et la propagande participent à l'effort de guerre. Les civils sont bombardés, déportés ou exterminés.",
+   "e": "<span class=\"mnemo-phrase\">On parle de « guerres totales » parce que <strong>toute la société et toute l'économie sont mobilisées</strong>, et que les civils deviennent aussi des cibles.</span> La guerre ne touche plus seulement les soldats, car les usines, les femmes, les enfants et la propagande participent à l'effort de guerre. Les civils sont bombardés, déportés ou exterminés.",
    "r": "Parce que toute la société et toute l'économie sont mobilisées, et que les civils deviennent aussi des cibles",
    "f": [
     "Parce que tous les pays du monde y participent, sans exception, du premier au dernier jour",
@@ -4365,8 +4375,8 @@
   },
   "q1el6xgr": {
    "p": "La Shoah représente <strong>l'assassinat organisé de six millions de Juifs par les nazis</strong>.",
-   "x": "C'est un génocide : les nazis ont voulu faire disparaître tous les Juifs d'Europe, simplement parce qu'ils étaient juifs. La guerre est aussi une guerre d'anéantissement.",
-   "e": "<span class=\"mnemo-phrase\">La Shoah représente <strong>l'assassinat organisé de six millions de Juifs par les nazis</strong>.</span> C'est un génocide : les nazis ont voulu faire disparaître tous les Juifs d'Europe, simplement parce qu'ils étaient juifs. La guerre est aussi une guerre d'anéantissement.",
+   "x": "C'est un génocide, car les nazis ont voulu faire disparaître tous les Juifs d'Europe, simplement parce qu'ils étaient juifs. La guerre est aussi une guerre d'anéantissement.",
+   "e": "<span class=\"mnemo-phrase\">La Shoah représente <strong>l'assassinat organisé de six millions de Juifs par les nazis</strong>.</span> C'est un génocide, car les nazis ont voulu faire disparaître tous les Juifs d'Europe, simplement parce qu'ils étaient juifs. La guerre est aussi une guerre d'anéantissement.",
    "r": "Elle représente l'assassinat organisé de six millions de Juifs par les nazis : un génocide",
    "f": [
     "Elle représente une grande bataille navale entre l'Allemagne et les États-Unis dans l'océan Pacifique",
@@ -4374,9 +4384,9 @@
    ]
   },
   "qnturxx": {
-   "p": "Face à la défaite de 1940, les Français ont deux choix : <strong>la collaboration avec l'Allemagne, derrière Pétain, ou la Résistance, avec le général de Gaulle</strong>.",
+   "p": "Face à la défaite de 1940, les Français ont deux choix, <strong>la collaboration</strong> avec l'Allemagne, derrière Pétain, ou <strong>la Résistance</strong>, avec le général de Gaulle.",
    "x": "Le régime de Vichy, dirigé par le maréchal Pétain, collabore avec l'occupant nazi. D'autres Français refusent la défaite et entrent dans la Résistance.",
-   "e": "<span class=\"mnemo-phrase\">Face à la défaite de 1940, les Français ont deux choix : <strong>la collaboration avec l'Allemagne, derrière Pétain, ou la Résistance, avec le général de Gaulle</strong>.</span> Le régime de Vichy, dirigé par le maréchal Pétain, collabore avec l'occupant nazi. D'autres Français refusent la défaite et entrent dans la Résistance.",
+   "e": "<span class=\"mnemo-phrase\">Face à la défaite de 1940, les Français ont deux choix, <strong>la collaboration</strong> avec l'Allemagne, derrière Pétain, ou <strong>la Résistance</strong>, avec le général de Gaulle.</span> Le régime de Vichy, dirigé par le maréchal Pétain, collabore avec l'occupant nazi. D'autres Français refusent la défaite et entrent dans la Résistance.",
    "r": "Ils peuvent choisir la collaboration avec l'Allemagne, derrière Vichy, ou la Résistance, avec de Gaulle et Jean Moulin",
    "f": [
     "Ils peuvent choisir la fuite en Amérique, ou l'engagement dans l'armée allemande",
@@ -4384,9 +4394,9 @@
    ]
   },
   "q14sp01f": {
-   "p": "La guerre froide est <strong>un affrontement entre les États-Unis et l'URSS, de 1947 à 1991, sans guerre directe entre eux</strong>.",
-   "x": "Deux blocs s'opposent, avec deux modèles : la démocratie libérale d'un côté, le communisme de l'autre. Le mur de Berlin en devient le symbole.",
-   "e": "<span class=\"mnemo-phrase\">La guerre froide est <strong>un affrontement entre les États-Unis et l'URSS, de 1947 à 1991, sans guerre directe entre eux</strong>.</span> Deux blocs s'opposent, avec deux modèles : la démocratie libérale d'un côté, le communisme de l'autre. Le mur de Berlin en devient le symbole.",
+   "p": "La guerre froide est <strong>un affrontement entre les États-Unis et l'URSS</strong>, de 1947 à 1991, sans guerre directe entre eux.",
+   "x": "Deux blocs s'opposent, avec deux modèles, la démocratie libérale d'un côté, le communisme de l'autre. Le mur de Berlin en devient le symbole.",
+   "e": "<span class=\"mnemo-phrase\">La guerre froide est <strong>un affrontement entre les États-Unis et l'URSS</strong>, de 1947 à 1991, sans guerre directe entre eux.</span> Deux blocs s'opposent, avec deux modèles, la démocratie libérale d'un côté, le communisme de l'autre. Le mur de Berlin en devient le symbole.",
    "r": "C'est un affrontement entre les États-Unis et l'URSS, sans combat direct entre eux, mais avec la menace nucléaire",
    "f": [
     "C'est une guerre entre la France et l'Allemagne, menée surtout l'hiver, dans les montagnes",
@@ -4414,9 +4424,9 @@
    ]
   },
   "q1s32t2z": {
-   "p": "Après 1944, <strong>la République est refondée : les femmes votent, la Sécurité sociale est créée, puis la Ve République naît en 1958</strong>.",
-   "x": "Le programme du Conseil national de la Résistance inspire de grandes réformes. La société française se transforme profondément.",
-   "e": "<span class=\"mnemo-phrase\">Après 1944, <strong>la République est refondée : les femmes votent, la Sécurité sociale est créée, puis la Ve République naît en 1958</strong>.</span> Le programme du Conseil national de la Résistance inspire de grandes réformes. La société française se transforme profondément.",
+   "p": "Après 1944, <strong>la République est refondée</strong>. Les femmes votent, la Sécurité sociale est créée, puis la Ve République naît en 1958.",
+   "x": "Le programme du Conseil national de la Résistance inspire de grandes réformes, et la société française se transforme profondément.",
+   "e": "<span class=\"mnemo-phrase\">Après 1944, <strong>la République est refondée</strong>. Les femmes votent, la Sécurité sociale est créée, puis la Ve République naît en 1958.</span> Le programme du Conseil national de la Résistance inspire de grandes réformes, et la société française se transforme profondément.",
    "r": "La République est refondée : les femmes votent, la Sécurité sociale protège, puis naît la Ve République",
    "f": [
     "La monarchie est rétablie, et le roi choisit seul les ministres et les députés",
@@ -4438,9 +4448,9 @@
    "e": "<span class=\"mnemo-phrase\">Philippe Auguste gagne la bataille de Bouvines <strong>en 1214</strong>.</span> À Bouvines, près de Lille, il bat l'empereur germanique et ses alliés. Cette victoire renforce beaucoup le pouvoir du roi de France."
   },
   "q1152248": {
-   "p": "Entre le Paléolithique et le Néolithique, <strong>les hommes deviennent agriculteurs et éleveurs, et s'installent dans des villages</strong>.",
-   "x": "Au Paléolithique, ils étaient chasseurs-cueilleurs et nomades. Au Néolithique, ils restent près de leurs champs : ils deviennent sédentaires.",
-   "e": "<span class=\"mnemo-phrase\">Entre le Paléolithique et le Néolithique, <strong>les hommes deviennent agriculteurs et éleveurs, et s'installent dans des villages</strong>.</span> Au Paléolithique, ils étaient chasseurs-cueilleurs et nomades. Au Néolithique, ils restent près de leurs champs : ils deviennent sédentaires.",
+   "p": "Entre le Paléolithique et le Néolithique, les hommes <strong>deviennent agriculteurs et éleveurs</strong>, et ils s'installent dans des villages.",
+   "x": "Au Paléolithique, ils étaient chasseurs-cueilleurs et nomades. Au Néolithique, ils restent près de leurs champs, et ils deviennent sédentaires.",
+   "e": "<span class=\"mnemo-phrase\">Entre le Paléolithique et le Néolithique, les hommes <strong>deviennent agriculteurs et éleveurs</strong>, et ils s'installent dans des villages.</span> Au Paléolithique, ils étaient chasseurs-cueilleurs et nomades. Au Néolithique, ils restent près de leurs champs, et ils deviennent sédentaires.",
    "r": "Les hommes deviennent agriculteurs et éleveurs, et s'installent dans des villages",
    "f": [
     "Les hommes inventent les voitures et quittent les grottes pour les villes",
@@ -4449,8 +4459,8 @@
   },
   "qlxlwed": {
    "p": "Un siècle compte <strong>cent ans</strong>.",
-   "x": "Dix ans font une décennie, cent ans un siècle, mille ans un millénaire. On écrit les siècles en chiffres romains : nous vivons au XXIe siècle.",
-   "e": "<span class=\"mnemo-phrase\">Un siècle compte <strong>cent ans</strong>.</span> Dix ans font une décennie, cent ans un siècle, mille ans un millénaire. On écrit les siècles en chiffres romains : nous vivons au XXIe siècle."
+   "x": "Dix ans font une décennie, cent ans un siècle, mille ans un millénaire. On écrit les siècles en chiffres romains, et nous vivons au XXIe siècle.",
+   "e": "<span class=\"mnemo-phrase\">Un siècle compte <strong>cent ans</strong>.</span> Dix ans font une décennie, cent ans un siècle, mille ans un millénaire. On écrit les siècles en chiffres romains, et nous vivons au XXIe siècle."
   },
   "qgxatgd": {
    "p": "La fin de l'Empire romain d'Occident date de <strong>476</strong>.",
@@ -4458,9 +4468,9 @@
    "e": "<span class=\"mnemo-phrase\">La fin de l'Empire romain d'Occident date de <strong>476</strong>.</span> Cette année-là, le dernier empereur romain d'Occident perd son trône. C'est la fin de l'Antiquité et le début du Moyen Âge."
   },
   "q113r6li": {
-   "p": "On connaît le passé <strong>grâce aux traces qu'il a laissées</strong> : objets, monuments, écrits, tableaux et témoignages.",
+   "p": "On connaît le passé <strong>grâce aux traces qu'il a laissées</strong>, comme des objets, des monuments, des écrits, des tableaux et des témoignages.",
    "x": "Les archéologues fouillent le sol pour retrouver les objets anciens. Les historiens étudient toutes ces traces pour raconter le passé.",
-   "e": "<span class=\"mnemo-phrase\">On connaît le passé <strong>grâce aux traces qu'il a laissées</strong> : objets, monuments, écrits, tableaux et témoignages.</span> Les archéologues fouillent le sol pour retrouver les objets anciens. Les historiens étudient toutes ces traces pour raconter le passé.",
+   "e": "<span class=\"mnemo-phrase\">On connaît le passé <strong>grâce aux traces qu'il a laissées</strong>, comme des objets, des monuments, des écrits, des tableaux et des témoignages.</span> Les archéologues fouillent le sol pour retrouver les objets anciens. Les historiens étudient toutes ces traces pour raconter le passé.",
    "r": "On le connaît grâce aux traces qu'il a laissées : objets, monuments, écrits, tableaux et témoignages",
    "f": [
     "On le connaît grâce aux rêves des historiens, qui imaginent ce qui a pu se passer autrefois",
@@ -4499,8 +4509,8 @@
   },
   "q1p0bufb": {
    "p": "L'agriculture est née <strong>vers 10 000 avant Jésus-Christ</strong>, au Proche-Orient.",
-   "x": "C'est le début du Néolithique : les hommes se mettent à cultiver la terre et à élever des animaux. Ils deviennent sédentaires et construisent des villages.",
-   "e": "<span class=\"mnemo-phrase\">L'agriculture est née <strong>vers 10 000 avant Jésus-Christ</strong>, au Proche-Orient.</span> C'est le début du Néolithique : les hommes se mettent à cultiver la terre et à élever des animaux. Ils deviennent sédentaires et construisent des villages."
+   "x": "C'est le début du Néolithique, où les hommes se mettent à cultiver la terre et à élever des animaux. Ils deviennent sédentaires et construisent des villages.",
+   "e": "<span class=\"mnemo-phrase\">L'agriculture est née <strong>vers 10 000 avant Jésus-Christ</strong>, au Proche-Orient.</span> C'est le début du Néolithique, où les hommes se mettent à cultiver la terre et à élever des animaux. Ils deviennent sédentaires et construisent des villages."
   },
   "q18r2ruh": {
    "p": "Léonard de Vinci s'installe en France <strong>en 1516</strong>, invité par François Ier.",
@@ -4518,9 +4528,9 @@
    "e": "<span class=\"mnemo-phrase\">L'édit de Nantes date <strong>de 1598</strong>.</span> Signé par Henri IV, il permet aux protestants de pratiquer leur religion, sous conditions. Il met fin aux guerres de Religion."
   },
   "qjypb1n": {
-   "p": "Louis XIV devient roi <strong>en 1643</strong>, à quatre ans.",
-   "x": "Sa mère et le cardinal Mazarin gouvernent d'abord à sa place. À partir de 1661, il gouverne seul : c'est la monarchie absolue.",
-   "e": "<span class=\"mnemo-phrase\">Louis XIV devient roi <strong>en 1643</strong>, à quatre ans.</span> Sa mère et le cardinal Mazarin gouvernent d'abord à sa place. À partir de 1661, il gouverne seul : c'est la monarchie absolue."
+   "p": "Louis XIV devient roi en <strong>1643</strong>, à quatre ans.",
+   "x": "Sa mère et le cardinal Mazarin gouvernent d'abord à sa place. À partir de 1661, il gouverne seul, c'est la monarchie absolue.",
+   "e": "<span class=\"mnemo-phrase\">Louis XIV devient roi en <strong>1643</strong>, à quatre ans.</span> Sa mère et le cardinal Mazarin gouvernent d'abord à sa place. À partir de 1661, il gouverne seul, c'est la monarchie absolue."
   },
   "q1lokdp8": {
    "p": "Le Code noir date <strong>de 1685</strong>.",
@@ -4533,9 +4543,9 @@
    "e": "<span class=\"mnemo-phrase\">La République est proclamée <strong>en septembre 1792</strong>.</span> Le roi Louis XVI a été renversé en août. Une nouvelle assemblée, la Convention, proclame la République le 21 septembre."
   },
   "qnypgww": {
-   "p": "La première abolition de l'esclavage date <strong>de 1794</strong>.",
-   "x": "La Convention abolit l'esclavage dans toutes les colonies françaises : les esclaves deviennent libres et citoyens.",
-   "e": "<span class=\"mnemo-phrase\">La première abolition de l'esclavage date <strong>de 1794</strong>.</span> La Convention abolit l'esclavage dans toutes les colonies françaises : les esclaves deviennent libres et citoyens."
+   "p": "La première abolition de l'esclavage date de <strong>1794</strong>.",
+   "x": "La Convention abolit l'esclavage dans toutes les colonies françaises, et les esclaves deviennent libres et citoyens.",
+   "e": "<span class=\"mnemo-phrase\">La première abolition de l'esclavage date de <strong>1794</strong>.</span> La Convention abolit l'esclavage dans toutes les colonies françaises, et les esclaves deviennent libres et citoyens."
   },
   "qjnvmt9": {
    "p": "Pasteur met au point le vaccin contre la rage <strong>en 1885</strong>.",
@@ -4583,9 +4593,9 @@
    "e": "<span class=\"mnemo-phrase\">Les pièces et les billets en euros circulent en France <strong>depuis 2002</strong>.</span> L'euro a remplacé le franc le 1er janvier 2002. C'est la monnaie commune de nombreux pays de l'Union européenne."
   },
   "qcw7idt": {
-   "p": "Au Moyen Âge, la société est organisée <strong>autour du seigneur, qui protège les paysans</strong> ; en échange, ils travaillent pour lui et lui paient des taxes.",
-   "x": "L'Église tient aussi une place immense : chaque village forme une paroisse, et les paysans donnent la dîme. Dans les villes, les bourgeois s'enrichissent.",
-   "e": "<span class=\"mnemo-phrase\">Au Moyen Âge, la société est organisée <strong>autour du seigneur, qui protège les paysans</strong> ; en échange, ils travaillent pour lui et lui paient des taxes.</span> L'Église tient aussi une place immense : chaque village forme une paroisse, et les paysans donnent la dîme. Dans les villes, les bourgeois s'enrichissent.",
+   "p": "Au Moyen Âge, la société est organisée <strong>autour du seigneur, qui protège les paysans</strong>, et de l'Église.",
+   "x": "En échange de sa protection, les paysans travaillent pour le seigneur et lui paient des taxes. L'Église tient aussi une place immense, car chaque village forme une paroisse, et les paysans donnent la dîme. Dans les villes, les bourgeois s'enrichissent.",
+   "e": "<span class=\"mnemo-phrase\">Au Moyen Âge, la société est organisée <strong>autour du seigneur, qui protège les paysans</strong>, et de l'Église.</span> En échange de sa protection, les paysans travaillent pour le seigneur et lui paient des taxes. L'Église tient aussi une place immense, car chaque village forme une paroisse, et les paysans donnent la dîme. Dans les villes, les bourgeois s'enrichissent.",
    "r": "Elle est organisée autour du seigneur, qui protège les paysans, et de l'Église, très présente dans la vie de tous",
    "f": [
     "Elle est organisée autour du président de la République, élu par tous les habitants",
@@ -4613,9 +4623,9 @@
    ]
   },
   "q6htjpx": {
-   "p": "La Déclaration des droits de l'homme et du citoyen affirme <strong>que les hommes naissent et demeurent libres et égaux en droits</strong>.",
-   "x": "Adoptée le 26 août 1789, elle met fin à la société d'ordres : il n'y a plus de privilèges, tous sont égaux devant la loi.",
-   "e": "<span class=\"mnemo-phrase\">La Déclaration des droits de l'homme et du citoyen affirme <strong>que les hommes naissent et demeurent libres et égaux en droits</strong>.</span> Adoptée le 26 août 1789, elle met fin à la société d'ordres : il n'y a plus de privilèges, tous sont égaux devant la loi.",
+   "p": "La Déclaration affirme que <strong>les hommes naissent et demeurent libres et égaux en droits</strong>.",
+   "x": "Adoptée le 26 août 1789, elle met fin à la société d'ordres. Il n'y a plus de privilèges, et tous sont égaux devant la loi.",
+   "e": "<span class=\"mnemo-phrase\">La Déclaration affirme que <strong>les hommes naissent et demeurent libres et égaux en droits</strong>.</span> Adoptée le 26 août 1789, elle met fin à la société d'ordres. Il n'y a plus de privilèges, et tous sont égaux devant la loi.",
    "r": "Elle affirme que les hommes naissent et demeurent libres et égaux en droits",
    "f": [
     "Elle affirme que le roi tient son pouvoir de Dieu et peut décider de tout seul",
@@ -4644,8 +4654,8 @@
   },
   "q1lnjs3c": {
    "p": "Avec la machine à vapeur, <strong>le pays se couvre d'usines et de voies ferrées</strong>.",
-   "x": "C'est l'âge industriel : les usines fabriquent beaucoup plus vite, et le train transporte voyageurs et marchandises. Les ouvriers y travaillent dur.",
-   "e": "<span class=\"mnemo-phrase\">Avec la machine à vapeur, <strong>le pays se couvre d'usines et de voies ferrées</strong>.</span> C'est l'âge industriel : les usines fabriquent beaucoup plus vite, et le train transporte voyageurs et marchandises. Les ouvriers y travaillent dur.",
+   "x": "C'est l'âge industriel. Les usines fabriquent beaucoup plus vite, et le train transporte voyageurs et marchandises. Les ouvriers y travaillent dur.",
+   "e": "<span class=\"mnemo-phrase\">Avec la machine à vapeur, <strong>le pays se couvre d'usines et de voies ferrées</strong>.</span> C'est l'âge industriel. Les usines fabriquent beaucoup plus vite, et le train transporte voyageurs et marchandises. Les ouvriers y travaillent dur.",
    "r": "Le pays se couvre d'usines et de voies ferrées, et les ouvriers y travaillent dur",
    "f": [
     "Les paysans quittent les villes pour aller cultiver les champs à la vapeur",
@@ -4653,9 +4663,9 @@
    ]
   },
   "qthi53o": {
-   "p": "On parle de guerres mondiales <strong>parce qu'elles touchent de nombreux pays, sur plusieurs continents</strong>.",
-   "x": "Toute la population est concernée : les soldats au front, mais aussi les civils, qui travaillent pour la guerre et subissent les bombardements.",
-   "e": "<span class=\"mnemo-phrase\">On parle de guerres mondiales <strong>parce qu'elles touchent de nombreux pays, sur plusieurs continents</strong>.</span> Toute la population est concernée : les soldats au front, mais aussi les civils, qui travaillent pour la guerre et subissent les bombardements.",
+   "p": "On parle de guerres mondiales parce qu'<strong>elles touchent de nombreux pays</strong>, sur plusieurs continents.",
+   "x": "Toute la population est concernée, les soldats au front, mais aussi les civils, qui travaillent pour la guerre et subissent les bombardements.",
+   "e": "<span class=\"mnemo-phrase\">On parle de guerres mondiales parce qu'<strong>elles touchent de nombreux pays</strong>, sur plusieurs continents.</span> Toute la population est concernée, les soldats au front, mais aussi les civils, qui travaillent pour la guerre et subissent les bombardements.",
    "r": "Elles touchent de nombreux pays et mobilisent toute la population, pas seulement les soldats",
    "f": [
     "Elles ont duré chacune près de cent ans, d'un bout à l'autre du monde, sans aucune trêve",
@@ -4683,9 +4693,9 @@
    ]
   },
   "q11sa3fe": {
-   "p": "Non : tous les hommes ne vivent pas de la même façon sur la Terre ; <strong>certains vivent dans de grandes villes, d'autres à la campagne</strong>.",
+   "p": "<strong>Non</strong>, tous les hommes ne vivent pas de la même façon sur la Terre. Certains vivent dans de grandes villes, d'autres à la campagne.",
    "x": "Sur chaque continent, il y a de très grandes villes, comme Tokyo, Le Caire ou New York, mais aussi des villages entourés de champs.",
-   "e": "<span class=\"mnemo-phrase\">Non : tous les hommes ne vivent pas de la même façon sur la Terre ; <strong>certains vivent dans de grandes villes, d'autres à la campagne</strong>.</span> Sur chaque continent, il y a de très grandes villes, comme Tokyo, Le Caire ou New York, mais aussi des villages entourés de champs.",
+   "e": "<span class=\"mnemo-phrase\"><strong>Non</strong>, tous les hommes ne vivent pas de la même façon sur la Terre. Certains vivent dans de grandes villes, d'autres à la campagne.</span> Sur chaque continent, il y a de très grandes villes, comme Tokyo, Le Caire ou New York, mais aussi des villages entourés de champs.",
    "r": "Non, certains vivent dans de très grandes villes, d'autres dans des villages",
    "f": [
     "Oui, tous les hommes vivent dans des villes de la même taille",
@@ -4703,9 +4713,9 @@
    ]
   },
   "q176yke2": {
-   "p": "Non : <strong>les Français sont plus nombreux dans les grandes villes et sur les côtes</strong>, et moins dans les montagnes.",
+   "p": "<strong>Non</strong>, les Français sont plus nombreux dans les grandes villes et sur les côtes, et moins dans les montagnes.",
    "x": "La population est inégalement répartie. La région parisienne, les grandes villes comme Lyon ou Marseille et les bords de mer sont très peuplés.",
-   "e": "<span class=\"mnemo-phrase\">Non : <strong>les Français sont plus nombreux dans les grandes villes et sur les côtes</strong>, et moins dans les montagnes.</span> La population est inégalement répartie. La région parisienne, les grandes villes comme Lyon ou Marseille et les bords de mer sont très peuplés.",
+   "e": "<span class=\"mnemo-phrase\"><strong>Non</strong>, les Français sont plus nombreux dans les grandes villes et sur les côtes, et moins dans les montagnes.</span> La population est inégalement répartie. La région parisienne, les grandes villes comme Lyon ou Marseille et les bords de mer sont très peuplés.",
    "r": "Non, ils sont plus nombreux dans les grandes villes et au bord de la mer qu'en montagne",
    "f": [
     "Oui, chaque région de France a exactement le même nombre d'habitants",
@@ -4713,9 +4723,9 @@
    ]
   },
   "qs7k76w": {
-   "p": "Les paysages où travaillent les Français montrent <strong>que les métiers sont variés</strong> : champs, usines, bureaux, magasins, stations touristiques.",
-   "x": "Chaque métier dessine un paysage : le paysage agricole de l'agriculteur, le paysage industriel des usines, le quartier d'affaires des bureaux.",
-   "e": "<span class=\"mnemo-phrase\">Les paysages où travaillent les Français montrent <strong>que les métiers sont variés</strong> : champs, usines, bureaux, magasins, stations touristiques.</span> Chaque métier dessine un paysage : le paysage agricole de l'agriculteur, le paysage industriel des usines, le quartier d'affaires des bureaux.",
+   "p": "Les paysages où travaillent les Français montrent que <strong>les métiers sont variés</strong>, avec des champs, des usines, des bureaux, des magasins et des stations touristiques.",
+   "x": "Chaque métier dessine un paysage, comme le paysage agricole de l'agriculteur, le paysage industriel des usines ou le quartier d'affaires des bureaux.",
+   "e": "<span class=\"mnemo-phrase\">Les paysages où travaillent les Français montrent que <strong>les métiers sont variés</strong>, avec des champs, des usines, des bureaux, des magasins et des stations touristiques.</span> Chaque métier dessine un paysage, comme le paysage agricole de l'agriculteur, le paysage industriel des usines ou le quartier d'affaires des bureaux.",
    "r": "Ils montrent que les métiers sont variés : champs, usines, commerces, bureaux et stations touristiques",
    "f": [
     "Ils montrent que tous les Français travaillent dans la même grande usine, tout près de Paris",
@@ -4773,9 +4783,9 @@
    "e": "<span class=\"mnemo-phrase\">Les idées des Lumières se diffusent notamment dans <strong>les salons, les cafés et les académies</strong>.</span> Dans les salons, souvent tenus par des femmes, comme Madame Geoffrin, philosophes, savants et artistes se rencontrent et discutent."
   },
   "qnllls4": {
-   "p": "La <em>Déclaration des droits de l'homme et du citoyen</em> est adoptée en <strong>1789</strong>, le 26 août.",
-   "x": "Son premier article commence par cette phrase : « Les hommes naissent et demeurent libres et égaux en droits. »",
-   "e": "<span class=\"mnemo-phrase\">La <em>Déclaration des droits de l'homme et du citoyen</em> est adoptée en <strong>1789</strong>, le 26 août.</span> Son premier article commence par cette phrase : « Les hommes naissent et demeurent libres et égaux en droits. »",
+   "p": "La Déclaration des droits de l'homme et du citoyen est adoptée en <strong>1789</strong>, le 26 août.",
+   "x": "Son premier article commence par cette phrase, « Les hommes naissent et demeurent libres et égaux en droits. »",
+   "e": "<span class=\"mnemo-phrase\">La Déclaration des droits de l'homme et du citoyen est adoptée en <strong>1789</strong>, le 26 août.</span> Son premier article commence par cette phrase, « Les hommes naissent et demeurent libres et égaux en droits. »",
    "imgQ": [],
    "imgC": [
     [
@@ -4929,8 +4939,8 @@
     "Ils votent les lois à Paris"
    ],
    "p": "Dans les colonies, les « indigènes » <strong>n'ont pas les mêmes droits que les colons</strong>.",
-   "x": "La <strong>société coloniale</strong> est inégale : les colonisés sont soumis au code de l'indigénat, qui leur impose le travail forcé et des impôts particuliers.",
-   "e": "<span class=\"mnemo-phrase\">Dans les colonies, les « indigènes » <strong>n'ont pas les mêmes droits que les colons</strong>.</span> La <strong>société coloniale</strong> est inégale : les colonisés sont soumis au code de l'indigénat, qui leur impose le travail forcé et des impôts particuliers."
+   "x": "La société coloniale est inégale. Les colonisés sont soumis au code de l'indigénat, qui leur impose le travail forcé et des impôts particuliers.",
+   "e": "<span class=\"mnemo-phrase\">Dans les colonies, les « indigènes » <strong>n'ont pas les mêmes droits que les colons</strong>.</span> La société coloniale est inégale. Les colonisés sont soumis au code de l'indigénat, qui leur impose le travail forcé et des impôts particuliers."
   },
   "q1q397qw": {
    "p": "En 1848, Karl Marx et Friedrich Engels publient <strong>le <em>Manifeste du Parti communiste</em></strong>.",
@@ -5220,8 +5230,8 @@
   "q1hcv3cx": {
    "q": "Quels pays est-ce que la guerre froide oppose ?",
    "p": "La guerre froide oppose <strong>les États-Unis et l'URSS</strong>.",
-   "x": "De 1947 à 1991, deux blocs s'affrontent sans guerre directe : le bloc de l'Ouest dominé par les États-Unis démocratiques et capitalistes et le bloc de l'Est, l'URSS communiste.",
-   "e": "<span class=\"mnemo-phrase\">La guerre froide oppose <strong>les États-Unis et l'URSS</strong>.</span> De 1947 à 1991, deux blocs s'affrontent sans guerre directe : le bloc de l'Ouest dominé par les États-Unis démocratiques et capitalistes et le bloc de l'Est, l'URSS communiste.",
+   "x": "De 1947 à 1991, deux blocs s'affrontent sans guerre directe. D'un côté, le bloc de l'Ouest est dominé par les États-Unis, démocratiques et capitalistes. De l'autre, le bloc de l'Est est mené par l'URSS communiste.",
+   "e": "<span class=\"mnemo-phrase\">La guerre froide oppose <strong>les États-Unis et l'URSS</strong>.</span> De 1947 à 1991, deux blocs s'affrontent sans guerre directe. D'un côté, le bloc de l'Ouest est dominé par les États-Unis, démocratiques et capitalistes. De l'autre, le bloc de l'Est est mené par l'URSS communiste.",
    "imgQ": [],
    "imgC": [],
    "r": "Elle oppose les États-Unis et l'URSS",
@@ -5300,8 +5310,8 @@
   "q1ci4i": {
    "q": "En France, sous la Ve République, qu'est-ce qu'une cohabitation ?",
    "p": "Une cohabitation, c'est quand <strong>le président et le Premier ministre sont de camps opposés</strong>.",
-   "x": "Première cohabitation en <strong>1986</strong> : le président Mitterrand, de gauche, nomme Jacques Chirac, de droite, Premier ministre.",
-   "e": "<span class=\"mnemo-phrase\">Une cohabitation, c'est quand <strong>le président et le Premier ministre sont de camps opposés</strong>.</span> Première cohabitation en <strong>1986</strong> : le président Mitterrand, de gauche, nomme Jacques Chirac, de droite, Premier ministre.",
+   "x": "La première cohabitation a lieu en 1986, quand le président Mitterrand, de gauche, nomme Jacques Chirac, de droite, Premier ministre.",
+   "e": "<span class=\"mnemo-phrase\">Une cohabitation, c'est quand <strong>le président et le Premier ministre sont de camps opposés</strong>.</span> La première cohabitation a lieu en 1986, quand le président Mitterrand, de gauche, nomme Jacques Chirac, de droite, Premier ministre.",
    "imgQ": [],
    "imgC": [
     [
@@ -5551,9 +5561,9 @@
     "Ils voulaient vanter la rapidité du navire",
     "Ils voulaient recruter des marins"
    ],
-   "p": "Les abolitionnistes ont diffusé le plan du navire négrier <em>Brookes</em> pour <strong>dénoncer les conditions inhumaines de la traite</strong>.",
-   "x": "Plus de quatre cent cinquante captifs y sont entassés : ce plan est devenu une arme des abolitionnistes britanniques.",
-   "e": "<span class=\"mnemo-phrase\">Les abolitionnistes ont diffusé le plan du navire négrier <em>Brookes</em> pour <strong>dénoncer les conditions inhumaines de la traite</strong>.</span> Plus de quatre cent cinquante captifs y sont entassés : ce plan est devenu une arme des abolitionnistes britanniques."
+   "p": "Les abolitionnistes ont diffusé ce plan <strong>pour dénoncer les conditions inhumaines de la traite</strong>.",
+   "x": "Plus de quatre cent cinquante captifs y sont entassés, et ce plan est devenu une arme des abolitionnistes britanniques.",
+   "e": "<span class=\"mnemo-phrase\">Les abolitionnistes ont diffusé ce plan <strong>pour dénoncer les conditions inhumaines de la traite</strong>.</span> Plus de quatre cent cinquante captifs y sont entassés, et ce plan est devenu une arme des abolitionnistes britanniques."
   },
   "q1rw4tqp": {
    "q": "Dans <em>De l'esprit des lois</em>, en 1748, quels pouvoirs est-ce que Montesquieu veut séparer ?",
@@ -5636,8 +5646,8 @@
     "Il y voit un simple voyage"
    ],
    "p": "Aujourd'hui, l'historien voit dans la « mission civilisatrice » <strong>une domination fondée sur la violence et l'inégalité</strong>.",
-   "x": "Conquêtes militaires, exploitation des ressources, inégalités : la colonisation est une <strong>domination</strong>.",
-   "e": "<span class=\"mnemo-phrase\">Aujourd'hui, l'historien voit dans la « mission civilisatrice » <strong>une domination fondée sur la violence et l'inégalité</strong>.</span> Conquêtes militaires, exploitation des ressources, inégalités : la colonisation est une <strong>domination</strong>."
+   "x": "Les conquêtes militaires, l'exploitation des ressources et les inégalités montrent que la colonisation est une domination.",
+   "e": "<span class=\"mnemo-phrase\">Aujourd'hui, l'historien voit dans la « mission civilisatrice » <strong>une domination fondée sur la violence et l'inégalité</strong>.</span> Les conquêtes militaires, l'exploitation des ressources et les inégalités montrent que la colonisation est une domination."
   },
   "ql9xx4y": {
    "r": "Elle devient le premier pays industriel grâce à son charbon, son fer, ses capitaux et ses colonies",
@@ -5706,8 +5716,8 @@
     "Elle adopte le suffrage censitaire"
    ],
    "p": "En 1848, la France adopte <strong>le suffrage universel masculin</strong>.",
-   "x": "Tous les hommes de plus de vingt et un ans peuvent voter. Avant, seuls les plus riches votaient : c'était le <strong>suffrage censitaire</strong>.",
-   "e": "<span class=\"mnemo-phrase\">En 1848, la France adopte <strong>le suffrage universel masculin</strong>.</span> Tous les hommes de plus de vingt et un ans peuvent voter. Avant, seuls les plus riches votaient : c'était le <strong>suffrage censitaire</strong>."
+   "x": "Tous les hommes de plus de vingt et un ans peuvent voter. Avant, seuls les plus riches votaient, c'était le suffrage censitaire.",
+   "e": "<span class=\"mnemo-phrase\">En 1848, la France adopte <strong>le suffrage universel masculin</strong>.</span> Tous les hommes de plus de vingt et un ans peuvent voter. Avant, seuls les plus riches votaient, c'était le suffrage censitaire."
   },
   "q1p93use": {
    "r": "Elle se bat pour le droit de vote des femmes",
@@ -6161,9 +6171,9 @@
     "Il appartient à un roi",
     "Il appartient à un pharaon"
    ],
-   "p": "À Athènes, au Ve siècle av. J.-C., le pouvoir appartient <strong>aux citoyens : c'est la démocratie</strong>.",
-   "x": "Le mot <strong>démocratie</strong> vient du grec <em>dêmos</em>, le peuple, et <em>kratos</em>, le pouvoir. Les citoyens votent les lois à l'Assemblée.",
-   "e": "<span class=\"mnemo-phrase\">À Athènes, au Ve siècle av. J.-C., le pouvoir appartient <strong>aux citoyens : c'est la démocratie</strong>.</span> Le mot <strong>démocratie</strong> vient du grec <em>dêmos</em>, le peuple, et <em>kratos</em>, le pouvoir. Les citoyens votent les lois à l'Assemblée."
+   "p": "À Athènes, au Ve siècle av. J.-C., le pouvoir appartient <strong>aux citoyens</strong>, c'est la démocratie.",
+   "x": "Le mot démocratie vient du grec « dêmos », le peuple, et « kratos », le pouvoir. Les citoyens votent les lois à l'Assemblée.",
+   "e": "<span class=\"mnemo-phrase\">À Athènes, au Ve siècle av. J.-C., le pouvoir appartient <strong>aux citoyens</strong>, c'est la démocratie.</span> Le mot démocratie vient du grec « dêmos », le peuple, et « kratos », le pouvoir. Les citoyens votent les lois à l'Assemblée."
   },
   "q1266d3i": {
    "r": "Ce sont les hommes libres, nés de parents athéniens, de plus de dix-huit ans",
@@ -6459,8 +6469,8 @@
   },
   "q19nc2f3": {
    "p": "L'écriture cunéiforme apparaît vers 3000 av. J.-C. en <strong>Mésopotamie</strong>.",
-   "x": "On écrit en appuyant un roseau taillé dans l'argile : les signes ont la forme de petits clous, <em>cuneus</em> en latin.",
-   "e": "<span class=\"mnemo-phrase\">L'écriture cunéiforme apparaît vers 3000 av. J.-C. en <strong>Mésopotamie</strong>.</span> On écrit en appuyant un roseau taillé dans l'argile : les signes ont la forme de petits clous, <em>cuneus</em> en latin."
+   "x": "On écrit en appuyant un roseau taillé dans l'argile, et les signes ont la forme de petits clous, « cuneus » en latin.",
+   "e": "<span class=\"mnemo-phrase\">L'écriture cunéiforme apparaît vers 3000 av. J.-C. en <strong>Mésopotamie</strong>.</span> On écrit en appuyant un roseau taillé dans l'argile, et les signes ont la forme de petits clous, « cuneus » en latin."
   },
   "q1kkzfxe": {
    "r": "C'est un passé proche",
@@ -14505,6 +14515,19 @@
     [
      "Battery Park.JPG",
      "Manhattan"
+    ]
+   ]
+  },
+  "q1j420ra": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Minnakht 01.JPG",
+     "Stèle de Minnakht, chef des scribes à Akhmin, 1323 av. J.-C."
+    ],
+    [
+     "Sitting Egyptian Scribe (drawing).svg",
+     "Un scribe"
     ]
    ]
   }
