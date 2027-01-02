@@ -1,7 +1,7 @@
 {
  "app": "gram",
- "atelier": "v32",
- "maj": "2027-01-01T23:10:47.545Z",
+ "atelier": "v33",
+ "maj": "2027-01-02T00:03:56.270Z",
  "racines": [
   "SAVANTS",
   "BILANS",
@@ -169,8 +169,8 @@
    ],
    "q": "Pourquoi est-ce que la pierre de Rosette a été utile ?",
    "p": "La pierre de Rosette a été utile <strong>parce qu'un texte composé de hiéroglyphes y a une traduction en grec</strong>.",
-   "x": "On savait lire <strong>le grec</strong> , donc on pouvait donc comparer. C'est ainsi que Champollion a déchiffré le sens des hiéroglyphes.",
-   "e": "<span class=\"mnemo-phrase\">La pierre de Rosette a été utile <strong>parce qu'un texte composé de hiéroglyphes y a une traduction en grec</strong>.</span> On savait lire <strong>le grec</strong> , donc on pouvait donc comparer. C'est ainsi que Champollion a déchiffré le sens des hiéroglyphes."
+   "x": "On savait lire <strong>le grec</strong>, donc on pouvait comparer les deux textes. C'est ainsi que Champollion a déchiffré le sens des hiéroglyphes.",
+   "e": "<span class=\"mnemo-phrase\">La pierre de Rosette a été utile <strong>parce qu'un texte composé de hiéroglyphes y a une traduction en grec</strong>.</span> On savait lire <strong>le grec</strong>, donc on pouvait comparer les deux textes. C'est ainsi que Champollion a déchiffré le sens des hiéroglyphes."
   },
   "q1q4aakg": {
    "r": "Ils mélangent des signes pour les sons et des signes pour le sens",
@@ -285,8 +285,8 @@
     "Parce que les acteurs lisent seulement des descriptions de paysages"
    ],
    "p": "On trouve toutes les sortes de phrases au théâtre <strong>parce que tout passe par les paroles des personnages</strong>, qui questionnent, s'étonnent et ordonnent.",
-   "x": "Au théâtre, il n'y a pas de narrateur : tout passe par les dialogues. ",
-   "e": "<span class=\"mnemo-phrase\">On trouve toutes les sortes de phrases au théâtre <strong>parce que tout passe par les paroles des personnages</strong>, qui questionnent, s'étonnent et ordonnent.</span> Au théâtre, il n'y a pas de narrateur : tout passe par les dialogues."
+   "x": "Au théâtre, il n'y a pas de narrateur, et tout passe par les dialogues. Les personnages questionnent, ordonnent, s'exclament et racontent, c'est pourquoi on y trouve toutes les sortes de phrases.",
+   "e": "<span class=\"mnemo-phrase\">On trouve toutes les sortes de phrases au théâtre <strong>parce que tout passe par les paroles des personnages</strong>, qui questionnent, s'étonnent et ordonnent.</span> Au théâtre, il n'y a pas de narrateur, et tout passe par les dialogues. Les personnages questionnent, ordonnent, s'exclament et racontent, c'est pourquoi on y trouve toutes les sortes de phrases."
   },
   "qbvycuo": {
    "r": "Il découvre qu'il fait de la prose sans le savoir",
@@ -901,6 +901,16 @@
     [
      "Le malade imaginaire - détail.jpg",
      "Le Malade imaginaire, la consultation par les Diafoirus père et fils, gravure du 18e siècle"
+    ]
+   ]
+  },
+  "q1qyuxmn": {
+   "q": "Quel écrivain a inventé des langues entières, comme l'elfique, pour «<u>Le Seigneur des anneaux</u>»?",
+   "imgQ": [],
+   "imgC": [
+    [
+     "J. R. R. Tolkien, 1911.jpg",
+     "John Ronald Reuel Tolkien — écrivain et philogiste — étudiant, janvier 1911"
     ]
    ]
   }
