@@ -1,7 +1,7 @@
 {
  "app": "textes",
  "atelier": "v34",
- "maj": "2027-01-02T09:13:09.741Z",
+ "maj": "2027-01-02T15:08:49.762Z",
  "racines": [
   "TEXTES",
   "NARRATEURS",
@@ -1234,10 +1234,25 @@
    ]
   },
   "qwoabes": {
-   "r": "Il fait entendre la grandeur de l'oiseau dans le ciel et sa maladresse sur le pont du navire",
+   "r": "Le contraste entre la grandeur de l'oiseau dans le ciel et sa maladresse sur le pont du navire",
    "f": [
-    "Il fait entendre la différence entre la mer et la montagne, entre l'été et l'hiver",
-    "Il fait entendre l'opposition entre le jour et la nuit, au-dessus de l'océan"
+    "Le contraste entre la mer et la montagne, entre l'été et l'hiver",
+    "Le contraste entre le jour et la nuit, au-dessus de l'océan"
+   ],
+   "q": "Dans le poème de Charles Baudelaire <em><em>L'Albatros</em></em> quel contraste est souligné ?",
+   "p": "Dans le poème de Charles Baudelaire <em><em>L'Albatros</em></em> l'auteur souligne le contraste entre <strong>la grandeur de l'oiseau dans le ciel et sa maladresse sur le pont du navire</strong>.",
+   "x": "Le poète, comme l'albatros, est <strong>exilé</strong> sur le sol, ce qui signifie que l'artiste est parfois marginalisé dans une société qui ne le comprend pas. C'est ce qu'on appelle un artiste maudit. ",
+   "e": "<span class=\"mnemo-phrase\">Dans le poème de Charles Baudelaire <em><em>L'Albatros</em></em> l'auteur souligne le contraste entre <strong>la grandeur de l'oiseau dans le ciel et sa maladresse sur le pont du navire</strong>.</span> Le poète, comme l'albatros, est <strong>exilé</strong> sur le sol, ce qui signifie que l'artiste est parfois marginalisé dans une société qui ne le comprend pas. C'est ce qu'on appelle un artiste maudit.",
+   "imgQ": [],
+   "imgC": [
+    [
+     "Émile Deroy - Charles Baudelaire (1844).jpg",
+     "Emile Deroy, Portrait de Charles Baudelaire, 1844"
+    ],
+    [
+     "Diomedea epomophora in flight 5 - SE Tasmania.jpg",
+     "Albatros en vol"
+    ]
    ]
   },
   "qjruy06": {
