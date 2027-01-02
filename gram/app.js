@@ -52,7 +52,7 @@ function versLeTableau() {
    v122 : la voix traduit en phrases les « + » et les « = » des formules (voir formulesEnMots).
    v121 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation,
    fiche du joueur, scores) ; le choix droitier / gaucher est aussi dans Mes paramètres techniques.*/
-const APP_VERSION = 'v181';
+const APP_VERSION = 'v182';
 
 const $ = (id) => document.getElementById(id);
 
@@ -1049,7 +1049,14 @@ function psAi() {
   ['vrai', 'balai', 'essai', 'délai', 'minerai', 'relai'].forEach((w) => PS_AI.delete(w));
   return PS_AI;
 }
+/* 2 janv. 2027 (Stéphane, O1379 : « en latin, il n'y a pas de e, il n'y a que des é » : « sufflare » était lu « sufflar ») :
+   un mot cité après « latin » se lit à la latine, chaque e se dit é (sufflare → sufflaré, mittere → mittéré) */
+function latinDit(t) {
+  const ecl = (w) => String(w || '').replace(/e/g, 'é');
+  return String(t || '').replace(/((?:^|[\s(])(?:du|en|le|mot|verbe|nom|adjectif|expression|radical|racine|préfixe|suffixe)\s+latin(?:e|s|es)?(?:\s+(?:populaire|classique|médiéval|tardif))?\s*,?\s*[«"“]?[\s\u00a0\u202f]*(?:<[^>]+>)*)([a-zœæ]+)((?:(?:<\/[^>]+>)*[\s\u00a0\u202f]*»?\s*,\s*[«"“]?[\s\u00a0\u202f]*(?:<[^>]+>)*)[a-zœæ]+(?:is|i|ae|orum|us|um|onis|oris|atis)(?![a-zœæ]))?/giu, (m, a, w, r) => (/^(et|est|était|qui|que|de|des|du|le|la|les|et|ou|se|en|a|ont|sont|veut|signifie|avec|pour|par|dans|comme|mais|donc|aussi|populaire|classique)$/i.test(w) ? m : a + ecl(w) + (r ? r.replace(/([a-zœæ]+)$/i, (x) => ecl(x)) : '')));
+}
 function fixPronunciation(text, voice) {
+  text = latinDit(text);
   if (psAi().size) text = String(text || '').replace(/(?<![\p{L}])(\p{L}+ai)(?![\p{L}])/gu, (m, w) => (PS_AI.has(w.toLowerCase()) ? `${w.slice(0, -2)}é` : m));
   /* v136 : au passé simple, « en -a (terminaison -âmes) : arrivâmes » : la voix épelait la terminaison lettre par lettre
      (« a accent circonflexe, m… »). Elle dit maintenant « en a », puis la forme entière, qui suit toujours. */

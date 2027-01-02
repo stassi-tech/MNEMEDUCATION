@@ -86,7 +86,7 @@
    v42 : sur les boutons de l'accueil, en petit : combien de fois l'exercice a été fait et la moyenne (avec un compte)
 */
 /* v44 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v112';
+const APP_VERSION = 'v113';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -463,7 +463,14 @@ function oralSansTerminaisons(text) {
 }
 /* v43 : tout ce qu'on tape : la lettre et son accent réunis en un seul caractère (certains claviers les envoient séparés) */
 document.addEventListener('input', (ev) => { const t = ev.target; if (t && typeof t.value === 'string' && !ev.isComposing) { const n = t.value.normalize('NFC'); if (n !== t.value) { const q = t.selectionStart, d = t.value.length - n.length; t.value = n; try { t.setSelectionRange(q - d, q - d); } catch (e) { /* champ sans curseur */ } } } }, true);
+/* 2 janv. 2027 (Stéphane, O1379 : « en latin, il n'y a pas de e, il n'y a que des é » : « sufflare » était lu « sufflar ») :
+   un mot cité après « latin » se lit à la latine, chaque e se dit é (sufflare → sufflaré, mittere → mittéré) */
+function latinDit(t) {
+  const ecl = (w) => String(w || '').replace(/e/g, 'é');
+  return String(t || '').replace(/((?:^|[\s(])(?:du|en|le|mot|verbe|nom|adjectif|expression|radical|racine|préfixe|suffixe)\s+latin(?:e|s|es)?(?:\s+(?:populaire|classique|médiéval|tardif))?\s*,?\s*[«"“]?[\s\u00a0\u202f]*(?:<[^>]+>)*)([a-zœæ]+)((?:(?:<\/[^>]+>)*[\s\u00a0\u202f]*»?\s*,\s*[«"“]?[\s\u00a0\u202f]*(?:<[^>]+>)*)[a-zœæ]+(?:is|i|ae|orum|us|um|onis|oris|atis)(?![a-zœæ]))?/giu, (m, a, w, r) => (/^(et|est|était|qui|que|de|des|du|le|la|les|et|ou|se|en|a|ont|sont|veut|signifie|avec|pour|par|dans|comme|mais|donc|aussi|populaire|classique)$/i.test(w) ? m : a + ecl(w) + (r ? r.replace(/([a-zœæ]+)$/i, (x) => ecl(x)) : '')));
+}
 function fixPronunciation(text, voice) {
+  text = latinDit(text);
   let out = reglesPrononciation(oralSansTerminaisons(text));
   const NB = '(?<![\\p{L}\\p{N}])', NA = '(?![\\p{L}\\p{N}])';
   const vo = pronOverrides(voice) || {};

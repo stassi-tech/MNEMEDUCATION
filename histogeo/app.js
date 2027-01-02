@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v165';
+const APP_VERSION = 'v166';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -391,7 +391,14 @@ function reglesPrononciation(out) {
   out = out.replace(/\s+([?!])/g, '$1');
   return out;
 }
+/* 2 janv. 2027 (Stéphane, O1379 : « en latin, il n'y a pas de e, il n'y a que des é » : « sufflare » était lu « sufflar ») :
+   un mot cité après « latin » se lit à la latine, chaque e se dit é (sufflare → sufflaré, mittere → mittéré) */
+function latinDit(t) {
+  const ecl = (w) => String(w || '').replace(/e/g, 'é');
+  return String(t || '').replace(/((?:^|[\s(])(?:du|en|le|mot|verbe|nom|adjectif|expression|radical|racine|préfixe|suffixe)\s+latin(?:e|s|es)?(?:\s+(?:populaire|classique|médiéval|tardif))?\s*,?\s*[«"“]?[\s\u00a0\u202f]*(?:<[^>]+>)*)([a-zœæ]+)((?:(?:<\/[^>]+>)*[\s\u00a0\u202f]*»?\s*,\s*[«"“]?[\s\u00a0\u202f]*(?:<[^>]+>)*)[a-zœæ]+(?:is|i|ae|orum|us|um|onis|oris|atis)(?![a-zœæ]))?/giu, (m, a, w, r) => (/^(et|est|était|qui|que|de|des|du|le|la|les|et|ou|se|en|a|ont|sont|veut|signifie|avec|pour|par|dans|comme|mais|donc|aussi|populaire|classique)$/i.test(w) ? m : a + ecl(w) + (r ? r.replace(/([a-zœæ]+)$/i, (x) => ecl(x)) : '')));
+}
 function fixPronunciation(text, voice) {
+  text = latinDit(text);
   let out = reglesPrononciation(String(text || ''));
   const NB = '(?<![\\p{L}\\p{N}])', NA = '(?![\\p{L}\\p{N}])';
   const vo = pronOverrides(voice) || {};

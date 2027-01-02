@@ -1,7 +1,7 @@
 {
  "app": "textes",
  "atelier": "v34",
- "maj": "2027-01-02T15:08:49.762Z",
+ "maj": "2027-01-02T16:13:00.599Z",
  "racines": [
   "TEXTES",
   "NARRATEURS",
@@ -7487,6 +7487,16 @@
   },
   "q1w4tzx7": {
    "q": "Dans la fable de Jean de La Fontaine « Le Corbeau et le Renard », que tient le corbeau dans son bec ?"
+  },
+  "qd9vj7y": {
+   "p": "Un alexandrin est un vers de <strong>douze syllabes</strong>.",
+   "x": "« Demain, dès l'aube, à l'heure où blanchit la campagne » compte douze syllabes. Pour que le compte soit juste, il ne faut pas tenir compte des e muets devant voyelle (\"l'heure où\" se compte en deux syllabes) ni des e muets en fin de vers (\"campagne\" en fin de vers se compte en deux syllabes). Le rythme de l'alexandrin est un <strong>rythme 6//6</strong>, un légère pause devant marquer la séparation des deux <strong>hémistiches</strong>. « Demain, dès l'aube, à l'heure // où blanchit la campagne »",
+   "e": "<span class=\"mnemo-phrase\">Un alexandrin est un vers de <strong>douze syllabes</strong>.</span> « Demain, dès l'aube, à l'heure où blanchit la campagne » compte douze syllabes. Pour que le compte soit juste, il ne faut pas tenir compte des e muets devant voyelle (\"l'heure où\" se compte en deux syllabes) ni des e muets en fin de vers (\"campagne\" en fin de vers se compte en deux syllabes). Le rythme de l'alexandrin est un <strong>rythme 6//6</strong>, un légère pause devant marquer la séparation des deux <strong>hémistiches</strong>. « Demain, dès l'aube, à l'heure // où blanchit la campagne »"
+  },
+  "q1h6cwd8": {
+   "p": "Un alexandrin compte <strong>douze</strong> syllabes. C'est le vers le plus utilisé de la poésie française classique. On l'appelle ainsi à cause d'un ancien poème sur Alexandre le Grand.",
+   "x": "« Demain, dès l'aube, à l'heure où blanchit la campagne » compte douze syllabes. Pour que le compte soit juste, il ne faut pas tenir compte des e muets devant voyelle (\"l'heure où\" se compte en deux syllabes) ni des e muets en fin de vers (\"campagne\" en fin de vers se compte en deux syllabes). Le rythme de l'alexandrin est un <strong>rythme 6//6</strong>, un légère pause devant marquer la séparation des deux <strong>hémistiches</strong>. « Demain, dès l'aube, à l'heure // où blanchit la campagne »",
+   "e": "<span class=\"mnemo-phrase\">Un alexandrin compte <strong>douze</strong> syllabes. C'est le vers le plus utilisé de la poésie française classique. On l'appelle ainsi à cause d'un ancien poème sur Alexandre le Grand.</span> « Demain, dès l'aube, à l'heure où blanchit la campagne » compte douze syllabes. Pour que le compte soit juste, il ne faut pas tenir compte des e muets devant voyelle (\"l'heure où\" se compte en deux syllabes) ni des e muets en fin de vers (\"campagne\" en fin de vers se compte en deux syllabes). Le rythme de l'alexandrin est un <strong>rythme 6//6</strong>, un légère pause devant marquer la séparation des deux <strong>hémistiches</strong>. « Demain, dès l'aube, à l'heure // où blanchit la campagne »"
   }
  },
  "ajouts": []

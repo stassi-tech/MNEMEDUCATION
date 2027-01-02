@@ -1939,7 +1939,11 @@ function sansInversion(texte) {
       const rangs = [];   /* deux images dont les hauteurs se chevauchent sont sur la même rangée */
       figs.forEach((el) => { const b = el.getBoundingClientRect(); const r = rangs.find((x) => b.top < x.bas - 10 && b.bottom > x.haut + 10); if (r) { r.w += b.width + 40; r.haut = Math.min(r.haut, b.top); r.bas = Math.max(r.bas, b.bottom); } else rangs.push({ w: b.width + 40, haut: b.top, bas: b.bottom }); });
       const kW = Math.min(...rangs.map((x) => W / x.w));
-      const deb = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight), deb0 = deb();   /* ce qui dépassait déjà avant d'agrandir */
+      const deb = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      /* 2 janv. 2027 (Stéphane, H1269 : quand on déplie l'explication longue, l'image sortait de l'écran) : ce qui dépasse
+         déjà se mesure avec des images minuscules, c'est-à-dire ce que le texte seul fait dépasser, et non plus avec l'image
+         à sa taille de départ */
+      pose(0.05); const deb0 = deb(); pose(1);
       const ok = () => z.getBoundingClientRect().bottom <= limite() && card.scrollHeight <= card.clientHeight + 1 && deb() <= deb0 + 1;
       const ajuste = () => {
         let k = Math.min(1.9, kW);
@@ -1948,8 +1952,8 @@ function sansInversion(texte) {
            descendait jamais sous leur taille de départ) */
         if (k <= 1.02 && kW >= 1) { k = 1; pose(1); if (ok()) return 1; }
         pose(k);
-        /* trop grand (par exemple quand la suite de la correction se déplie) : l'image rapetisse, jusqu'à la moitié de sa taille */
-        const kMin = Math.min(0.5, kW);
+        /* trop grand (par exemple quand la suite de la correction se déplie) : l'image rapetisse, jusqu'au tiers de sa taille */
+        const kMin = Math.min(0.3, kW);
         let n = 0; while (!ok() && k > kMin && n < 60) { k = Math.max(kMin, k - 0.05); pose(k); n += 1; }
         return k;
       };
@@ -2165,7 +2169,18 @@ function sansInversion(texte) {
   const ORTHO = /\/ortho\//.test(location.pathname);   /* en orthographe, l'italique marque le mot étudié, pas un titre */
   const NON_TITRES = /^(le |la |l['’])?(Nautilus|Pourquoi-Pas ?\??|Titanic|Rocket|Victoria|Santa Maria|Mayflower|Beagle|Endeavour|Belem|Hermione|Homo sapiens|Homo erectus|Homo habilis|Canis lupus|Vacca|cuneus|dêmos|kratos|paries|gated community|Central Business District)$/i;
   function titres(racine) {
-    if (ORTHO) return;
+    /* 2 janv. 2027 (Stéphane, O1379 : « à chaque fois que tu cites un mot, en français ou en latin, il doit être entre guillemets ») :
+       en orthographe, l'italique marque un mot cité : on l'encadre de guillemets (sans le souligner, ce n'est pas un titre) */
+    if (ORTHO) {
+      (racine || document).querySelectorAll('#nat-sentence em:not([data-cite]), #nat-sentence i:not([data-cite])').forEach((el) => {
+        el.dataset.cite = '1';
+        if (el.closest('.mm-cours, svg, button, .nature-button')) return;
+        const av = el.previousSibling, ap = el.nextSibling;
+        const dejaAv = av && av.nodeType === 3 && GUIL_AV.test(av.nodeValue), dejaAp = ap && ap.nodeType === 3 && GUIL_AP.test(ap.nodeValue);
+        if (!dejaAv && !dejaAp && el.textContent.trim()) { el.before(document.createTextNode('«\u202f')); el.after(document.createTextNode('\u202f»')); }
+      });
+      return;
+    }
     (racine || document).querySelectorAll('#nat-sentence .mm-enonce em:not([data-titre]), #nat-sentence .mm-enonce i:not([data-titre]), #nat-sentence .mm-enonce cite:not([data-titre])').forEach((el) => {
       el.dataset.titre = '1';
       if (el.closest('.mm-cours, svg, button')) return;
