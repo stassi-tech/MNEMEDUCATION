@@ -1493,7 +1493,8 @@
    "f": [
     "Le métal est joli",
     "Le métal bloque le courant"
-   ]
+   ],
+   "q": "Pourquoi est-ce que le fil électrique est en métal, en cuivre ?"
   },
   "q1b34oyp": {
    "r": "Non, elles ne sont pas pareilles : la prise est très dangereuse",
@@ -2375,7 +2376,8 @@
    "f": [
     "Ils servent à colorer les aliments",
     "Ils servent à refroidir l'estomac"
-   ]
+   ],
+   "q": "À quoi servent les sucs digestifs, comme la salive ou le suc gastrique ?"
   },
   "q1lbbbg8": {
    "r": "Bien mâcher facilite la digestion",
@@ -2984,14 +2986,16 @@
    "f": [
     "Il sert à recharger la souris",
     "Il sert à imprimer des photos"
-   ]
+   ],
+   "q": "À quoi sert un câble réseau, qu'on appelle aussi câble Ethernet ?"
   },
   "q1thk66d": {
    "r": "Il passe par des serveurs de messagerie avant d'arriver",
    "f": [
     "Il passe directement d'un écran à l'autre",
     "Il passe par la poste"
-   ]
+   ],
+   "q": "Par où passe un courriel, qu'on appelle aussi un e-mail ?"
   },
   "q1ey3eac": {
    "r": "Ce sont des fichiers stockés sur des serveurs, loin de chez soi",
@@ -3285,7 +3289,8 @@
    "f": [
     "C'est la Lune",
     "C'est un miroir"
-   ]
+   ],
+   "q": "Lequel est une <strong>source primaire</strong> de lumière, qui produit sa propre lumière ?"
   },
   "qs94kbq": {
    "r": "C'est un objet diffusant : elle renvoie la lumière du Soleil",
@@ -3334,7 +3339,8 @@
    "f": [
     "L'ombre de la Terre la cache chaque soir",
     "La Lune change de forme"
-   ]
+   ],
+   "q": "Comment s'expliquent les phases de la Lune, comme le croissant ou la pleine lune ?"
   },
   "q1yjtumt": {
    "r": "On utilise un microscope",
@@ -7337,7 +7343,8 @@
    "f": [
     "C'est un arbre",
     "C'est un caillou"
-   ]
+   ],
+   "q": "Lequel est un <strong>objet technique</strong>, c'est-à-dire fabriqué par l'être humain ?"
   },
   "qpicqnj": {
    "r": "C'est une paire de ciseaux",
@@ -7617,7 +7624,8 @@
    "f": [
     "C'est une pierre",
     "C'est un nuage"
-   ]
+   ],
+   "e": "L'arbre naît d'une graine, se nourrit, grandit, se reproduit et meurt : il est <strong>vivant</strong>. La pierre et le nuage ne font rien de tout cela."
   },
   "qymzzoa": {
    "r": "C'est une fourmi",
@@ -7631,7 +7639,8 @@
    "f": [
     "C'est l'eau d'une rivière",
     "C'est un caillou"
-   ]
+   ],
+   "e": "Le champignon naît d'une spore, se nourrit, grandit, se reproduit : il est <strong>vivant</strong>. Ce n'est ni un animal ni une plante !"
   },
   "q1qc82bz": {
    "r": "C'est un escargot",
@@ -7715,7 +7724,8 @@
    "f": [
     "C'est la pomme",
     "C'est le fromage"
-   ]
+   ],
+   "e": "La carotte est un légume, c'est une racine. La pomme est un fruit ; le fromage vient du lait."
   },
   "q1mprfub": {
    "r": "C'est la pomme",
@@ -9359,7 +9369,8 @@
    "f": [
     "Elle garde les fichiers quand l'ordinateur est éteint",
     "Elle affiche les images"
-   ]
+   ],
+   "q": "Quel est le rôle de la mémoire vive, qu'on appelle la RAM ?"
   },
   "q7f8wfi": {
    "r": "On les enregistre sur le disque dur ou le SSD",
@@ -9422,7 +9433,8 @@
    "f": [
     "Elle produit de l'eau",
     "Elle produit du dioxygène"
-   ]
+   ],
+   "q": "Que produit la combustion du carbone, comme le charbon, dans le dioxygène ?"
   },
   "qiz2rar": {
    "r": "Ils se conservent : ils se réarrangent",
@@ -9443,7 +9455,8 @@
    "f": [
     "Elle produit seulement de l'eau",
     "Elle produit du dioxygène"
-   ]
+   ],
+   "q": "Que produit la combustion du méthane, le gaz de ville ?"
   },
   "q14au7bs": {
    "r": "On utilise un voltmètre, branché en dérivation",
@@ -9898,7 +9911,8 @@
    "f": [
     "Ils n'ont pas les mêmes parents",
     "Leurs gènes changent tous les jours"
-   ]
+   ],
+   "q": "Pourquoi est-ce que deux enfants des mêmes parents sont différents, sauf les vrais jumeaux ?"
   },
   "q1euudq6": {
    "r": "Ils ont les mêmes allèles, car ils viennent du même œuf",
@@ -9947,7 +9961,8 @@
    "f": [
     "Elle est mieux cachée",
     "Elle devient noire"
-   ]
+   ],
+   "q": "Qu'est-ce qui arrive à une phalène claire, un papillon, posée sur des troncs noircis par la pollution ?"
   },
   "qbxu3uu": {
    "r": "Non, il ne se transmet pas aux enfants",
@@ -10388,7 +10403,8 @@
    "f": [
     "C'est un jeu vidéo de pêche",
     "C'est une mise à jour officielle"
-   ]
+   ],
+   "q": "Que désigne le « hameçonnage », qu'on appelle aussi « phishing » ?"
   },
   "q1p1jgo5": {
    "r": "Il sert à les rendre illisibles pour ceux qui n'ont pas la clé",
@@ -11033,7 +11049,8 @@
    "f": [
     "C'est la fonction d'usage",
     "C'est la fonction technique"
-   ]
+   ],
+   "q": "Ce qui fait qu'on aime un objet, comme sa couleur, sa forme ou sa marque : comment nommer cette fonction ?"
   },
   "quxr43q": {
    "r": "On utilise une boucle",
@@ -12434,7 +12451,8 @@
    "f": [
     "Elles circulent sous forme de lettres manuscrites",
     "Elles circulent sous forme de sons audibles"
-   ]
+   ],
+   "e": "Elles sont codées en <strong>0 et 1</strong>, puis transmises par des signaux électriques, lumineux, dans la fibre optique, ou radio."
   },
   "q1ilolup": {
    "r": "C'est la collecte et le piratage des données personnelles",
@@ -12504,7 +12522,8 @@
    "f": [
     "C'est un résultat",
     "C'est un périphérique"
-   ]
+   ],
+   "e": "On change une entrée, comme la vitesse, la masse ou le matériau, et on observe l'effet sur la sortie."
   },
   "q1j39gob": {
    "r": "Elle permet de la visualiser et de la tester avant de la fabriquer",
@@ -12644,7 +12663,8 @@
    "f": [
     "C'est un jeu vidéo de pêche",
     "C'est une mise à jour officielle"
-   ]
+   ],
+   "q": "Que désigne le « hameçonnage », qu'on appelle aussi « phishing » ?"
   },
   "q1msdjol": {
    "r": "Il sert à les rendre illisibles pour ceux qui n'ont pas la clé",
@@ -12658,7 +12678,8 @@
    "f": [
     "C'est avoir deux comptes",
     "C'est écrire deux fois son mot de passe"
-   ]
+   ],
+   "e": "Même si le mot de passe est volé, il faut encore le second code, reçu par SMS ou donné par une application."
   },
   "q1e10ddw": {
    "r": "Il sert à traduire un nom de site en adresse IP",
@@ -12672,7 +12693,8 @@
    "f": [
     "C'est un virus",
     "C'est un réseau Wi-Fi"
-   ]
+   ],
+   "e": "Le <strong>RGPD</strong> donne des droits sur ses données, comme y accéder ou les faire effacer, et oblige les entreprises à les protéger."
   },
   "qj0b15d": {
    "r": "Elles permettent de corriger des failles de sécurité",
@@ -12707,7 +12729,8 @@
    "f": [
     "C'est un diagramme de Gantt",
     "C'est un organigramme"
-   ]
+   ],
+   "e": "Elle montre les fonctions, acquérir, traiter et communiquer d'un côté, alimenter, distribuer, convertir et transmettre de l'autre, et les composants qui les réalisent."
   },
   "qwl94db": {
    "r": "Il convertit l'énergie électrique en énergie mécanique",
@@ -12735,7 +12758,8 @@
    "f": [
     "Il sépare le début et la fin",
     "Il sépare les entrées et la couleur"
-   ]
+   ],
+   "e": "En haut, la chaîne d'information décide, et en bas, la chaîne d'énergie agit."
   },
   "q1uacrjw": {
    "r": "Elle est découpée en plaques qui se déplacent lentement",
@@ -12847,7 +12871,8 @@
    "f": [
     "Elles sont commandées par l'estomac",
     "Elles sont commandées par les poumons"
-   ]
+   ],
+   "e": "Une région du cerveau, l'hypothalamus, et l'hypophyse envoie des hormones qui activent testicules et ovaires."
   },
   "q1wil3wq": {
    "r": "Elle a lieu dans une trompe, près de l'ovaire",
@@ -12868,7 +12893,8 @@
    "f": [
     "Il comprend le cœur et les vaisseaux",
     "Il comprend l'estomac et l'intestin"
-   ]
+   ],
+   "e": "Ce sont le cerveau et la moelle épinière, qu'on appelle les centres nerveux, reliés au corps par les nerfs."
   },
   "q178ytsz": {
    "r": "Il va de l'organe des sens au cerveau par un nerf, puis du cerveau au muscle par un autre nerf",
@@ -12889,7 +12915,8 @@
    "f": [
     "Ils améliorent le fonctionnement du cerveau",
     "Ils n'agissent que sur l'estomac"
-   ]
+   ],
+   "e": "Ces substances agissent sur les synapses, les zones de communication entre les neurones, et peuvent rendre dépendant."
   },
   "q14ekk7r": {
    "r": "C'est la synapse",
@@ -12973,7 +13000,8 @@
    "f": [
     "Ils n'ont pas les mêmes parents",
     "Leurs gènes changent tous les jours"
-   ]
+   ],
+   "q": "Pourquoi est-ce que deux enfants des mêmes parents sont différents, sauf les vrais jumeaux ?"
   },
   "q1tuufd0": {
    "r": "Ils ont les mêmes allèles, car ils viennent du même œuf",
@@ -13022,7 +13050,8 @@
    "f": [
     "Elle est mieux cachée",
     "Elle devient noire"
-   ]
+   ],
+   "q": "Qu'est-ce qui arrive à une phalène claire, un papillon, posée sur des troncs noircis par la pollution ?"
   },
   "qb0qq8g": {
    "r": "Non, il ne se transmet pas aux enfants",
@@ -13113,7 +13142,8 @@
    "f": [
     "C'est le rapprochement de la Terre et du Soleil",
     "Ce sont les volcans"
-   ]
+   ],
+   "e": "Le <strong>CO₂</strong> et le méthane émis par les humains renforcent l'effet de serre, comme le constate le GIEC."
   },
   "q3po7ul": {
    "r": "C'est une ressource dont le stock s'épuise, comme le pétrole ou les minerais",
@@ -13183,14 +13213,16 @@
    "f": [
     "Il faut de l'eau",
     "Il faut du dioxyde de carbone"
-   ]
+   ],
+   "e": "C'est le <strong>triangle du feu</strong> : un combustible, un comburant, le dioxygène, et une énergie d'activation, la chaleur. Enlever un des trois éteint le feu."
   },
   "q1o0oqzv": {
    "r": "Elle produit du dioxyde de carbone",
    "f": [
     "Elle produit de l'eau",
     "Elle produit du dioxygène"
-   ]
+   ],
+   "q": "Que produit la combustion du carbone, comme le charbon, dans le dioxygène ?"
   },
   "q1swukab": {
    "r": "Elle peut produire du monoxyde de carbone, un gaz mortel",
@@ -13204,7 +13236,8 @@
    "f": [
     "Elle produit seulement de l'eau",
     "Elle produit du dioxygène"
-   ]
+   ],
+   "q": "Que produit la combustion du méthane, le gaz de ville ?"
   },
   "q1gb09vh": {
    "r": "On utilise un voltmètre, branché en dérivation",
@@ -13267,7 +13300,8 @@
    "f": [
     "Elle les entend entre 0 et 10 Hz",
     "Elle les entend entre 1 et 2 Hz"
-   ]
+   ],
+   "e": "En dessous de 20 Hz : infrasons. Au-dessus de 20 000 Hz : ultrasons, que les chauves-souris utilisent."
   },
   "q1792t6k": {
    "r": "C'est un mélange de toutes les couleurs",
@@ -13323,7 +13357,8 @@
    "f": [
     "C'est une force qui n'existe que sur Terre",
     "C'est la force du vent"
-   ]
+   ],
+   "e": "Tous les corps s'<strong>attirent</strong> : c'est elle qui fait tourner la Lune autour de la Terre et la Terre autour du Soleil, comme l'a montré Newton."
   },
   "q130h8hc": {
    "r": "Elle est la plus forte quand ils sont plus massifs et plus proches",
@@ -13379,14 +13414,16 @@
    "f": [
     "Son énergie cinétique diminue",
     "Elle perd toute son énergie"
-   ]
+   ],
+   "e": "En descendant, elle perd de l'énergie potentielle, et en accélérant, elle gagne de l'énergie cinétique : l'énergie se <strong>transforme</strong>."
   },
   "q490qs2": {
    "r": "C'est le cahier des charges",
    "f": [
     "C'est le mode d'emploi",
     "C'est la facture"
-   ]
+   ],
+   "e": "Le <strong>cahier des charges</strong> liste le besoin, les fonctions et les contraintes, comme la taille, le prix, les matériaux ou la sécurité."
   },
   "qsvgtgo": {
    "r": "C'est une exigence à respecter, comme le prix, la taille ou la sécurité",
@@ -13400,7 +13437,8 @@
    "f": [
     "On utilise un tableur",
     "On utilise un traitement de texte"
-   ]
+   ],
+   "e": "La modélisation 3D, ou CAO, permet de dessiner l'objet en volume, de le tourner, de le modifier facilement."
   },
   "q11fds4k": {
    "r": "On modifie la conception et on teste à nouveau",
@@ -13484,7 +13522,8 @@
    "f": [
     "Elle n'existe pas",
     "Elle est faite d'eau liquide"
-   ]
+   ],
+   "e": "L'<strong>atmosphère</strong> filtre certains rayons du Soleil et garde la chaleur, c'est l'effet de serre naturel."
   },
   "q1yqdhi5": {
    "r": "Il y fait beaucoup trop chaud",
@@ -13498,7 +13537,8 @@
    "f": [
     "Elle se trouve dans de grands océans",
     "Elle ne se trouve nulle part"
-   ]
+   ],
+   "e": "Mars est froide et son atmosphère très mince : l'eau y est surtout en glace, aux pôles et dans le sol. Elle a peut-être coulé autrefois."
   },
   "q1pdsmol": {
    "r": "La météo, c'est le temps d'un jour ; le climat, la moyenne sur 30 ans",
@@ -13512,7 +13552,8 @@
    "f": [
     "Elles sont apparues sur la terre ferme il y a 1 000 ans",
     "Elles sont apparues avec les dinosaures"
-   ]
+   ],
+   "e": "Les plus anciennes traces de vie, laissées par des êtres unicellulaires, ont plus de 3,5 milliards d'années, dans les océans."
   },
   "q15drclc": {
    "r": "Il y fait très chaud le jour et très froid la nuit",
@@ -13645,7 +13686,8 @@
    "f": [
     "Elle garde les fichiers quand l'ordinateur est éteint",
     "Elle affiche les images"
-   ]
+   ],
+   "q": "Quel est le rôle de la mémoire vive, qu'on appelle la RAM ?"
   },
   "qjxep85": {
    "r": "On les enregistre sur le disque dur ou le SSD",
@@ -13722,7 +13764,8 @@
    "f": [
     "Elle a un noyau",
     "Elle a une membrane"
-   ]
+   ],
+   "e": "La cellule végétale a une paroi rigide autour de la membrane et des chloroplastes verts, qui servent à la photosynthèse."
   },
   "q1fvn7ai": {
    "r": "On se base sur les attributs qu'ils partagent",
@@ -13771,14 +13814,16 @@
    "f": [
     "C'est le chien",
     "C'est le dauphin"
-   ]
+   ],
+   "e": "Le <strong>chimpanzé</strong> partage le plus d'attributs avec nous : nous avons un ancêtre commun récent, qui vivait il y a quelques millions d'années."
   },
   "qx602w7": {
    "r": "Il est plus proche des oiseaux que des lézards",
    "f": [
     "Il est plus proche des poissons que des oiseaux",
     "Il est plus proche des mammifères"
-   ]
+   ],
+   "e": "Surprise de la classification : les crocodiles et les oiseaux, qui descendent des dinosaures, ont un <strong>ancêtre commun</strong> plus récent qu'avec les lézards."
   },
   "q11ld7s6": {
    "r": "Ils appartiennent au groupe des mollusques",
@@ -13799,7 +13844,8 @@
    "f": [
     "On utilise de la levure de boulanger",
     "On utilise du sel"
-   ]
+   ],
+   "e": "Des <strong>bactéries</strong> transforment le sucre du lait, le lactose, en acide : le lait s'épaissit."
   },
   "q1lxhakl": {
    "r": "Elle gonfle grâce à la levure, un champignon microscopique",
@@ -13848,7 +13894,8 @@
    "f": [
     "Il est fabriqué seulement grâce à la levure de boulanger",
     "Il est fabriqué seulement grâce à la cuisson"
-   ]
+   ],
+   "e": "Bactéries pour cailler le lait, moisissures, qui sont des champignons, pour certains fromages : le bleu, le camembert."
   },
   "q13eg51g": {
    "r": "Elle décrit le temps d'un lieu sur quelques jours",
@@ -13988,7 +14035,8 @@
    "f": [
     "Elle a besoin de dioxygène",
     "Elle a besoin de sucre"
-   ]
+   ],
+   "e": "Avec la lumière, l'eau, le <strong>dioxyde de carbone</strong> et les sels minéraux, la plante fabrique sa matière, des sucres, et rejette du dioxygène."
   },
   "q31tfpu": {
    "r": "Elles les prélèvent par les racines",
@@ -14023,7 +14071,8 @@
    "f": [
     "Elle transporte seulement de l'eau",
     "Elle transporte de la terre"
-   ]
+   ],
+   "e": "<strong>Sève élaborée</strong> : elle distribue les sucres fabriqués par la photosynthèse à toute la plante, jusqu'aux fruits et aux racines."
   },
   "q1qho1qd": {
    "r": "Elle ne peut plus faire la photosynthèse et dépérit",
@@ -14037,7 +14086,8 @@
    "f": [
     "Elle vient de la terre qu'il mange",
     "Elle vient des insectes"
-   ]
+   ],
+   "e": "Étonnant mais vrai : le bois est fabriqué surtout avec le carbone de l'air, grâce à la photosynthèse, et avec l'eau. Le sol n'apporte que les sels minéraux."
   },
   "q19z17cd": {
    "r": "On utilise une balance",
@@ -14058,14 +14108,16 @@
    "f": [
     "L'œil doit être au-dessus de l'éprouvette",
     "L'œil doit être en dessous de l'éprouvette"
-   ]
+   ],
+   "e": "La surface de l'eau est un peu creusée, c'est le ménisque : on lit le bas de ce creux, l'œil à sa hauteur."
   },
   "q1qz52qb": {
    "r": "C'est une transformation chimique",
    "f": [
     "C'est un changement d'état",
     "C'est un simple mélange"
-   ]
+   ],
+   "e": "De nouvelles substances apparaissent, des cendres et des gaz : c'est une transformation chimique. On ne peut pas refaire du bois avec les cendres."
   },
   "q15x506b": {
    "r": "C'est une transformation chimique",
@@ -14086,7 +14138,8 @@
    "f": [
     "Cela montre que le vinaigre bout",
     "Cela montre qu'il ne se passe rien"
-   ]
+   ],
+   "e": "Les bulles sont un gaz nouveau, du dioxyde de carbone : signe d'une transformation chimique."
   },
   "q12olxv4": {
    "r": "C'est un glaçon qui fond",
@@ -14107,7 +14160,8 @@
    "f": [
     "Elle consomme seulement de la cire",
     "Elle consomme de l'eau"
-   ]
+   ],
+   "e": "Une combustion a besoin d'un combustible, la cire, et d'un comburant, le dioxygène. Sous un verre retourné, la bougie s'éteint."
   },
   "q1lo8xx3": {
    "r": "C'est v = d ÷ t",
@@ -14219,7 +14273,8 @@
    "f": [
     "C'est la Lune",
     "C'est un miroir"
-   ]
+   ],
+   "q": "Lequel est une <strong>source primaire</strong> de lumière, qui produit sa propre lumière ?"
   },
   "qcjpdc2": {
    "r": "C'est un objet diffusant : elle renvoie la lumière du Soleil",
@@ -14268,7 +14323,8 @@
    "f": [
     "L'ombre de la Terre la cache chaque soir",
     "La Lune change de forme"
-   ]
+   ],
+   "q": "Comment s'expliquent les phases de la Lune, comme le croissant ou la pleine lune ?"
   },
   "q1mafjzx": {
    "r": "Il répond à un besoin",
@@ -14380,14 +14436,16 @@
    "f": [
     "C'est aussi l'été",
     "C'est le printemps"
-   ]
+   ],
+   "e": "Les deux moitiés de la Terre, les hémisphères, ont des saisons <strong>inversées</strong> : Noël est en plein été en Australie !"
   },
   "q2nmwrv": {
    "r": "Il rejette de la lave, des cendres et des gaz",
    "f": [
     "Il rejette de l'eau douce",
     "Il rejette du sable de plage"
-   ]
+   ],
+   "e": "La roche fondue, le magma, monte des profondeurs et sort en lave, avec des cendres et des gaz."
   },
   "q1io3s30": {
    "r": "C'est un séisme",
@@ -14464,14 +14522,16 @@
    "f": [
     "C'est celui qu'on brûle",
     "C'est celui qu'on enterre"
-   ]
+   ],
+   "e": "Avant de recycler, on peut réduire, avec moins d'emballages, et réutiliser, avec une gourde plutôt que des bouteilles jetables."
   },
   "qjfctt1": {
    "r": "On les rapporte dans un point de collecte",
    "f": [
     "On les jette à la poubelle ordinaire",
     "On les met au compost"
-   ]
+   ],
+   "e": "Les piles contiennent des métaux <strong>polluants</strong> : on les dépose dans les bacs de collecte des magasins ou de la déchetterie."
   },
   "q15zwpis": {
    "r": "Il est solide, ne rouille pas et dure longtemps",
@@ -14569,14 +14629,16 @@
    "f": [
     "Il sert à recharger la souris",
     "Il sert à imprimer des photos"
-   ]
+   ],
+   "q": "À quoi sert un câble réseau, qu'on appelle aussi câble Ethernet ?"
   },
   "q11mbhbq": {
    "r": "Il passe par des serveurs de messagerie avant d'arriver",
    "f": [
     "Il passe directement d'un écran à l'autre",
     "Il passe par la poste"
-   ]
+   ],
+   "q": "Par où passe un courriel, qu'on appelle aussi un e-mail ?"
   },
   "qau7b3b": {
    "r": "Ce sont des fichiers stockés sur des serveurs, loin de chez soi",
@@ -14590,7 +14652,8 @@
    "f": [
     "Il suffit d'avoir un clavier",
     "Il suffit d'avoir une imprimante"
-   ]
+   ],
+   "e": "L'appareil doit être relié à un réseau, par Wi-Fi, par câble ou par le réseau mobile, connecté à Internet."
   },
   "q2jb9xa": {
    "r": "Ce sont des ressources naturelles",
@@ -14674,7 +14737,8 @@
    "f": [
     "On regarde où ils vivent",
     "On regarde ce qu'ils mangent"
-   ]
+   ],
+   "e": "En sciences, on classe selon ce que les animaux <strong>possèdent</strong> en commun, comme le squelette, les poils, les plumes ou les mamelles, pas selon leur milieu ou leur régime."
   },
   "q1ynaazd": {
    "r": "Ils ont tous un squelette intérieur : ce sont des vertébrés",
@@ -14737,7 +14801,8 @@
    "f": [
     "Ils ont tous des écailles",
     "Ils ont tous des poils"
-   ]
+   ],
+   "e": "Ils ont tous quatre membres, des pattes, ou des ailes et des pattes chez l'oiseau : ce sont des tétrapodes."
   },
   "q1vnm88v": {
    "r": "C'est un reptile",
@@ -14758,7 +14823,8 @@
    "f": [
     "Ils descendent par la trachée",
     "Ils descendent par l'intestin grêle"
-   ]
+   ],
+   "e": "L'<strong>œsophage</strong> est le tuyau qui va de la bouche à l'estomac. La trachée, elle, conduit l'air aux poumons."
   },
   "q1l194x": {
    "r": "Ils passent par la bouche, l'œsophage, l'estomac, l'intestin grêle, puis le gros intestin",
@@ -14800,7 +14866,8 @@
    "f": [
     "Ils servent à colorer les aliments",
     "Ils servent à refroidir l'estomac"
-   ]
+   ],
+   "q": "À quoi servent les sucs digestifs, comme la salive ou le suc gastrique ?"
   },
   "q1f50cpq": {
    "r": "Bien mâcher facilite la digestion",
@@ -14919,7 +14986,8 @@
    "f": [
     "Il transporte seulement de l'eau",
     "Il transporte l'air jusqu'à l'estomac"
-   ]
+   ],
+   "e": "Le sang apporte à chaque organe le dioxygène venu des poumons et les nutriments venus de l'intestin."
   },
   "qvj0cbl": {
    "r": "Il rapporte le dioxyde de carbone",
@@ -15038,7 +15106,8 @@
    "f": [
     "C'est un caillou ordinaire",
     "C'est un animal vivant"
-   ]
+   ],
+   "e": "Les fossiles, comme les os, les coquilles ou les empreintes, montrent que les êtres vivants ont changé au cours du temps."
   },
   "q1d88mmo": {
    "r": "C'est l'évolution",
@@ -15185,7 +15254,8 @@
    "f": [
     "On utilise la dissolution",
     "On utilise l'aimantation"
-   ]
+   ],
+   "e": "On laisse décanter l'eau dans de grands bassins, puis on la filtre, et des bactéries mangent les saletés."
   },
   "qaus02k": {
    "r": "Elle utilise l'énergie du vent",
@@ -15248,21 +15318,24 @@
    "f": [
     "C'est une source qui ne coûte rien",
     "C'est une source qui ne sert qu'une fois"
-   ]
+   ],
+   "e": "Renouvelable : la nature la <strong>reconstitue</strong> à notre échelle de temps, car le soleil revient chaque jour, le vent souffle et la pluie remplit les rivières."
   },
   "qj91c6v": {
    "r": "Il va de plus en plus vite",
    "f": [
     "Il va toujours à la même vitesse",
     "Il ralentit"
-   ]
+   ],
+   "e": "En tombant, un objet <strong>accélère</strong> : la Terre l'attire vers le bas. Dans l'air, le frottement finit par limiter sa vitesse."
   },
   "q12dwbvz": {
    "r": "On dit quelle est sa trajectoire et comment varie sa vitesse",
    "f": [
     "On dit de quelle couleur est l'objet",
     "On dit combien l'objet pèse"
-   ]
+   ],
+   "e": "Décrire un mouvement : la trajectoire, qui peut être une droite, un cercle ou une courbe, et la vitesse, qui peut être constante, augmenter ou diminuer."
   },
   "qwshytz": {
    "r": "On trouve la source, puis le convertisseur, puis la forme d'énergie utile",
@@ -15395,7 +15468,8 @@
    "f": [
     "Ce sont des êtres vivants",
     "Ce sont des instruments de musique"
-   ]
+   ],
+   "e": "Ce sont des <strong>outils numériques</strong> : ils enregistrent et traitent des informations, comme des textes, des images ou des sons."
   },
   "q93h6d8": {
    "r": "Elle sert à trouver le nord",
@@ -15409,7 +15483,8 @@
    "f": [
     "Il faut toujours la croire",
     "Il faut la recopier sans réfléchir"
-   ]
+   ],
+   "e": "Tout le monde peut écrire sur Internet : il faut <strong>vérifier qui l'a écrite</strong> et comparer avec d'autres sources, comme un livre ou un adulte."
   },
   "q1rlq91v": {
    "r": "Il ne faut pas répondre, et il faut prévenir un adulte",
@@ -15563,7 +15638,8 @@
    "f": [
     "Le métal est joli",
     "Le métal bloque le courant"
-   ]
+   ],
+   "q": "Pourquoi est-ce que le fil électrique est en métal, en cuivre ?"
   },
   "q132umbg": {
    "r": "Non, elles ne sont pas pareilles : la prise est très dangereuse",
@@ -15598,7 +15674,8 @@
    "f": [
     "On la jette dans la poubelle de la cuisine",
     "On la jette dans la nature"
-   ]
+   ],
+   "e": "Les piles contiennent des produits qui <strong>polluent</strong> : on les dépose dans un bac de collecte, au supermarché ou à l'école."
   },
   "q1wf88nw": {
    "r": "Il sert à allumer et éteindre la lumière",
@@ -15675,14 +15752,16 @@
    "f": [
     "L'adulte s'assoit au bout",
     "Ils s'assoient tous les deux au bout"
-   ]
+   ],
+   "e": "Le plus lourd doit se mettre plus près du point d'appui, au milieu : c'est la règle du levier."
   },
   "q1k9mizk": {
    "r": "Ce sont le plateau et le pignon",
    "f": [
     "Ce sont la selle et le guidon",
     "Ce sont les pédales et le frein"
-   ]
+   ],
+   "e": "Ce sont le plateau, la grande roue dentée du pédalier, et le pignon, la petite, sur la roue arrière."
   },
   "qz44rze": {
    "r": "Elles servent à faire rouler les objets facilement",
@@ -15801,7 +15880,8 @@
    "f": [
     "Cela veut dire que le produit lave bien les mains",
     "Cela veut dire que le produit est un aliment"
-   ]
+   ],
+   "e": "Ce pictogramme signale un produit corrosif, comme l'eau de Javel concentrée : il ronge la peau et abîme les yeux."
   },
   "q1v8rhd5": {
    "r": "On en met pour qu'il ne mette pas ses doigts ou un objet dans la prise",
@@ -15822,7 +15902,8 @@
    "f": [
     "Il prend ses doigts",
     "Il prend un torchon mouillé"
-   ]
+   ],
+   "e": "Les <strong>gants de cuisine</strong> protègent de la chaleur. Un tissu mouillé, lui, laisse passer la chaleur !"
   },
   "q1417vbh": {
    "r": "Non, ce ne sont pas des jouets",
@@ -15955,7 +16036,8 @@
    "f": [
     "Elle le fait en un jour",
     "Elle le fait en un an"
-   ]
+   ],
+   "e": "Il faut environ un mois, vingt-neuf jours et demi, d'une pleine lune à la suivante. Le mot « mois » vient d'ailleurs de la Lune."
   },
   "qdzk4rd": {
    "r": "Il se couche à l'ouest",
@@ -16039,7 +16121,8 @@
    "f": [
     "Elle a besoin de pain et de lait",
     "Elle n'a besoin de rien"
-   ]
+   ],
+   "e": "Une plante verte a besoin de lumière, d'eau, d'air, et de sels minéraux pris dans le sol. Elle fabrique elle-même sa nourriture."
   },
   "qdxgb0p": {
    "r": "Il a besoin de nourriture, d'eau et d'air",
@@ -16053,7 +16136,8 @@
    "f": [
     "Elle pousse plus vite",
     "Elle reste toujours pareille"
-   ]
+   ],
+   "e": "Sans eau, la plante se fane, elle devient molle, puis elle meurt : l'eau est un besoin vital."
   },
   "q1oqpqzy": {
    "r": "Il a besoin de manger, de boire et de respirer",
@@ -16179,7 +16263,8 @@
    "f": [
     "C'est manger seulement ce qu'on préfère",
     "C'est manger beaucoup de sucreries"
-   ]
+   ],
+   "e": "Manger <strong>varié</strong> : des fruits et légumes, des féculents comme le pain, les pâtes ou le riz, des produits laitiers, un peu de viande, de poisson ou d'œufs."
   },
   "q16jo6t6": {
    "r": "Il faut en manger au moins 5 par jour",
@@ -16221,7 +16306,8 @@
    "f": [
     "Il mesure la couleur de ses yeux",
     "Il mesure la longueur de ses cheveux"
-   ]
+   ],
+   "e": "On mesure la taille en centimètres et la masse en kilogrammes, et on les note sur une courbe de croissance."
   },
   "qirj03z": {
    "r": "Il est utile aux os et aux dents",
@@ -16284,7 +16370,8 @@
    "f": [
     "On ne met rien du tout",
     "On met sa main sur son voisin"
-   ]
+   ],
+   "e": "Éternuer dans son <strong>coude</strong> évite d'envoyer des microbes sur les autres, et sur ses mains."
   },
   "qthcje6": {
    "r": "Il sert à reposer le corps et à grandir",
@@ -16592,7 +16679,8 @@
    "f": [
     "C'est la salade",
     "C'est la souris"
-   ]
+   ],
+   "e": "La vache mange l'herbe, et l'<strong>être humain</strong> mange la viande de la vache, ou boit son lait."
   },
   "q82fi8b": {
    "r": "Elles fabriquent leur propre nourriture",
@@ -16753,7 +16841,8 @@
    "f": [
     "Ils sont faits de fumée",
     "Ils sont faits de coton"
-   ]
+   ],
+   "e": "La vapeur d'eau monte, se refroidit en hauteur et forme de minuscules gouttes d'eau, ou de glace : ce sont les nuages."
   },
   "q1qqlxh5": {
    "r": "Elles sont solides, ce sont des billes de glace",
@@ -16788,7 +16877,8 @@
    "f": [
     "Elle peut être chaude, froide ou tiède",
     "Elle peut être glace, neige ou grêle"
-   ]
+   ],
+   "e": "La glace est solide, l'eau est liquide, la vapeur est un gaz : c'est toujours de l'eau, dans trois états différents."
   },
   "q1i5f9zv": {
    "r": "Il fond le plus vite dans un endroit chaud",
@@ -16816,7 +16906,8 @@
    "f": [
     "Elle devient d'abord de la vapeur",
     "Elle devient d'abord de la neige"
-   ]
+   ],
+   "e": "La glace fond d'abord, elle devient liquide, et si on chauffe encore, l'eau finit par bouillir et devenir vapeur."
   },
   "qtfipo4": {
    "r": "L'eau prend plus de place en gelant",
@@ -16837,7 +16928,8 @@
    "f": [
     "C'est de la vapeur",
     "C'est de la lumière"
-   ]
+   ],
+   "e": "Le vent, c'est de l'<strong>air en mouvement</strong>. On ne le voit pas, mais on voit ce qu'il fait bouger, comme les feuilles ou les nuages."
   },
   "qrt3nwe": {
    "r": "On plonge une bouteille vide dans l'eau : des bulles sortent",
@@ -16935,7 +17027,8 @@
    "f": [
     "C'est la vapeur",
     "C'est le sable"
-   ]
+   ],
+   "e": "Nous avons besoin de l'oxygène de l'air, dont le nom exact est le dioxygène, pour vivre."
   },
   "q197rgvi": {
    "r": "C'est une tempête",
@@ -17054,7 +17147,8 @@
    "f": [
     "C'est la voiture B",
     "Aucune des deux n'est plus rapide"
-   ]
+   ],
+   "e": "Pour la même distance de dix mètres, la plus rapide est celle qui met le moins de temps, la voiture A, avec cinq secondes."
   },
   "qf9e8xu": {
    "r": "Elle descend de plus en plus vite",
@@ -17397,7 +17491,8 @@
    "f": [
     "Ils peuvent servir à fabriquer de l'essence",
     "Ils ne servent à rien du tout"
-   ]
+   ],
+   "e": "Les éoliennes, avec le vent, et les barrages, avec l'eau, fabriquent de l'<strong>électricité</strong> : ce sont des énergies qui ne s'épuisent pas."
   },
   "qde44nn": {
    "r": "On pédale plus vite",
@@ -17635,7 +17730,8 @@
    "f": [
     "Il a disparu",
     "Il s'est évaporé"
-   ]
+   ],
+   "e": "Le sel est toujours là, puisque l'eau est salée, mais en tout petits morceaux invisibles : il s'est <strong>dissous</strong>."
   },
   "q1d7swva": {
    "r": "Il sert à transmettre une information",
@@ -17745,14 +17841,16 @@
    "f": [
     "Elle s'allume quand même",
     "Elle brille plus fort"
-   ]
+   ],
+   "q": "On branche à l'envers une DEL, une diode électroluminescente. Qu'est-ce qui se passe ?"
   },
   "q7qsjea": {
    "r": "Elle ne s'allume pas",
    "f": [
     "Elle s'allume quand même",
     "Elle brille plus fort"
-   ]
+   ],
+   "q": "On branche à l'envers une DEL, une diode électroluminescente. Qu'est-ce qui se passe ?"
   },
   "qm1584w": {
    "r": "Elle devient plus grande",
@@ -17878,7 +17976,8 @@
    "f": [
     "Elle diminue",
     "Elle augmente"
-   ]
+   ],
+   "e": "Les atomes se conservent : la masse totale se conserve. Comme l'a dit Lavoisier : « Rien ne se perd, rien ne se crée, tout se transforme. »"
   },
   "qb9u9t0": {
    "r": "Elle est la même",
@@ -17906,7 +18005,8 @@
    "f": [
     "Il est sans danger",
     "Il est inaudible"
-   ]
+   ],
+   "e": "Au-delà de 85 décibels, dans un concert ou avec un casque trop fort, l'oreille interne peut être lésée <strong>définitivement</strong>."
   },
   "q136uzhn": {
    "r": "Il sert à distribuer l'énergie",
@@ -18071,7 +18171,8 @@
    "r": "Le merle est ovipare",
    "f": [
     "Le merle est vivipare"
-   ]
+   ],
+   "q": "Est-ce que le merle, qui est un oiseau, est ovipare ou vivipare ?"
   },
   "q11hsbdd": {
    "r": "Oui, il est conducteur, c'est pour cela que l'électricité est dangereuse",
@@ -18210,13 +18311,155 @@
    "r": "Le merle est ovipare",
    "f": [
     "Le merle est vivipare"
-   ]
+   ],
+   "q": "Est-ce que le merle, qui est un oiseau, est ovipare ou vivipare ?"
   },
   "q123jst0": {
    "r": "La plupart sont vivipares",
    "f": [
     "La plupart sont ovipares"
    ]
+  },
+  "qgfu9f": {
+   "q": "Lequel est un <strong>objet technique</strong>, c'est-à-dire fabriqué par l'être humain ?"
+  },
+  "q9hxcc8": {
+   "q": "Quel est le numéro d'appel du <strong>SAMU</strong>, pour les urgences médicales ?"
+  },
+  "q9uux4v": {
+   "q": "Combien d'heures dure une journée entière, avec le jour et la nuit ?"
+  },
+  "q1nz38k4": {
+   "q": "Les dinosaures ont disparu, sauf les ancêtres des oiseaux. Comment nommer ces espèces ?"
+  },
+  "qu5t11s": {
+   "q": "On fait fondre 250 g de glace. Combien de grammes d'eau obtient-on ?"
+  },
+  "qmns1py": {
+   "q": "On dissout 20 g de sel dans 200 g d'eau. Combien de grammes pèse l'eau salée ?"
+  },
+  "q1co8ehq": {
+   "q": "Combien de chromosomes contient un gamète humain, un ovule ou un spermatozoïde ?"
+  },
+  "qzuhih2": {
+   "r": "Il fait partie de la chaîne d'information, pour acquérir",
+   "f": [
+    "Il fait partie de la chaîne d'énergie, pour convertir"
+   ]
+  },
+  "q1nfv77r": {
+   "r": "Elles sont non renouvelables, ce sont des énergies fossiles",
+   "f": [
+    "Elles sont renouvelables"
+   ]
+  },
+  "q1px7wvr": {
+   "q": "Comment nommer un phénomène naturel possible, comme une crue ou une tempête ?"
+  },
+  "qnqz127": {
+   "r": "C'est la mémoire vive, la RAM",
+   "f": [
+    "C'est le disque dur"
+   ]
+  },
+  "qomnhwt": {
+   "r": "Il fait partie de la chaîne d'information, pour acquérir",
+   "f": [
+    "Il fait partie de la chaîne d'énergie, pour convertir"
+   ]
+  },
+  "qj4a0x0": {
+   "q": "Combien de chromosomes contient un gamète humain, un ovule ou un spermatozoïde ?"
+  },
+  "q7aojnt": {
+   "q": "On fait fondre 250 g de glace. Combien de grammes d'eau obtient-on ?"
+  },
+  "q22k4mn": {
+   "q": "On dissout 20 g de sel dans 200 g d'eau. Combien de grammes pèse l'eau salée ?"
+  },
+  "qhp2z3h": {
+   "q": "Les dinosaures ont disparu, sauf les ancêtres des oiseaux. Comment nommer ces espèces ?"
+  },
+  "q1j5v2dy": {
+   "q": "Quel est le numéro d'appel du <strong>SAMU</strong>, pour les urgences médicales ?"
+  },
+  "qugufad": {
+   "q": "Combien d'heures dure une journée entière, avec le jour et la nuit ?"
+  },
+  "qhrtd5b": {
+   "e": "L'arbre naît d'une graine, se nourrit, grandit, se reproduit et meurt : il est <strong>vivant</strong>. La pierre et le nuage ne font rien de tout cela."
+  },
+  "qq7hzkv": {
+   "e": "Le champignon naît d'une spore, se nourrit, grandit, se reproduit : il est <strong>vivant</strong>. Ce n'est ni un animal ni une plante !"
+  },
+  "qh69q9f": {
+   "e": "La carotte est un légume, c'est une racine. La pomme est un fruit ; le fromage vient du lait."
+  },
+  "q1ibsgwz": {
+   "e": "La lave visqueuse bloque les gaz qui finissent par exploser : l'éruption est explosive, avec des nuées ardentes, et très dangereuse."
+  },
+  "q10ijdwa": {
+   "e": "Les réactifs, qui sont consommés, sont à gauche de la flèche, et les produits, qui se forment, sont à droite."
+  },
+  "qdft8tq": {
+   "e": "Plus la vibration est rapide, c'est-à-dire plus sa fréquence en hertz est grande, plus le son est <strong>aigu</strong>."
+  },
+  "q1ds6fx6": {
+   "e": "La plupart sont <strong>inoffensifs</strong> ou utiles : fermentations, digestion, car nos intestins en contiennent des milliards, décomposition."
+  },
+  "q1bq4ng7": {
+   "e": "Un litre d'eau pèse environ un kilogramme, et un millilitre d'eau pèse un gramme. Ce n'est pas vrai pour tous les liquides : 1 L d'huile pèse moins."
+  },
+  "q1w0a7nj": {
+   "e": "Même volume ne veut pas dire même masse : l'huile est moins dense que l'eau, c'est pourquoi elle flotte."
+  },
+  "q10faqrh": {
+   "e": "La masse, en kilogrammes, dit combien de matière il y a, et le volume, en litres ou en mètres cubes, dit quelle place elle occupe. Un kilo de plumes prend beaucoup plus de place qu'un kilo de plomb !"
+  },
+  "qvqy8it": {
+   "e": "Le sucre est toujours du sucre, puisque l'eau est sucrée et qu'en évaporant l'eau on le récupère : c'est un <strong>mélange</strong>."
+  },
+  "q2fwlj1": {
+   "e": "Le <strong>https</strong> indique que la connexion au site est sécurisée. On le voit aussi au petit cadenas dans la barre d'adresse."
+  },
+  "qtl8r0i": {
+   "e": "Un insecte a 6 pattes, et souvent des ailes. L'araignée, avec 8 pattes, n'est pas un insecte."
+  },
+  "qfqof56": {
+   "e": "Une espèce invasive, comme le frelon asiatique en France, prend la place des espèces locales."
+  },
+  "q3yxq6p": {
+   "e": "Ces objets sont en métal, en acier ou en aluminium : solide, il conduit bien la chaleur et l'électricité."
+  },
+  "qc2tw9x": {
+   "e": "Fondre, c'est passer de solide à liquide par la chaleur, comme la glace qui fond. Le sucre, lui, se dissout : il se disperse dans le liquide. Les deux mots ne veulent pas dire la même chose."
+  },
+  "qx97dob": {
+   "e": "Ils se sont formés en des millions d'années : les réserves <strong>s'épuisent</strong>. Ce sont des énergies non renouvelables, et ce sont des énergies fossiles."
+  },
+  "qcbx1y7": {
+   "e": "Il monte puis redescend en dessinant une courbe qui n'est pas un cercle : trajectoire curviligne."
+  },
+  "q1hq7gjq": {
+   "e": "L'ampoule est un convertisseur : il transforme l'énergie électrique en lumière, et en un peu de chaleur."
+  },
+  "qh0003q": {
+   "e": "On l'entend de loin : c'est un signal sonore, et le gyrophare est un signal lumineux."
+  },
+  "q1j921ee": {
+   "e": "<strong>Ovipare</strong> : qui pond des œufs, car « ovi » veut dire œuf. Les oiseaux, la plupart des poissons, des reptiles et des insectes."
+  },
+  "qe5y80m": {
+   "e": "Le miel coule lentement, car il est épais, on dit qu'il est « visqueux ». Mais il coule et prend la forme du pot : c'est un <strong>liquide</strong>."
+  },
+  "qsjkr2a": {
+   "e": "La glace fond à zéro degré Celsius. Au-dessous, l'eau gèle ; au-dessus, la glace fond."
+  },
+  "qke7zq9": {
+   "e": "On ne le voit pas, mais l'air est bien de la <strong>matière</strong> : il prend de la place, il pèse, on peut le sentir quand il bouge, c'est le vent."
+  },
+  "qy4btbu": {
+   "e": "Pour la même distance, le plus rapide est celui qui met le moins de temps. C'est Léo, avec dix secondes."
   }
  },
  "ajouts": []

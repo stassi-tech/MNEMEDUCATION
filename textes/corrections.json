@@ -4206,7 +4206,8 @@
    "f": [
     "Il veut faire un calcul",
     "Il veut donner l'âge de l'auteur"
-   ]
+   ],
+   "q": "Pourquoi est-ce que le texte donne des dates précises, comme 436, 439 et 508 ?"
   },
   "qhq0mcx": {
    "r": "Il prend la forme d'un journal intime",
@@ -6299,7 +6300,8 @@
    "f": [
     "C'est une lettre",
     "Le lecteur est un renard"
-   ]
+   ],
+   "q": "Le texte s'adresse au lecteur en lui disant « vous ». Pourquoi ?"
   },
   "q1f9pqmr": {
    "r": "Elle vit dans le Midi, la région de l'olivier",
@@ -7287,6 +7289,20 @@
      "Marquise de sevignee.jpg",
      "Claude Lefèbvre, \"Marie de Rabutin-Chantal, marquise de Sévigné\", 1655"
     ]
+   ]
+  },
+  "q16955s8": {
+   "r": "Non, il exagère",
+   "f": [
+    "Oui, il est blessé",
+    "On ne le sait pas"
+   ]
+  },
+  "qy1kykr": {
+   "r": "Non, il exagère",
+   "f": [
+    "Oui, il est très malade",
+    "On ne le sait pas"
    ]
   }
  },

@@ -2833,6 +2833,51 @@
    "sansImages": [
     "c:f:buste eiffel par bourdelle"
    ]
+  },
+  "q7sthw2": {
+   "r": "Oui, toujours",
+   "f": [
+    "Non, jamais",
+    "Seulement pour les petits nombres"
+   ]
+  },
+  "q1ujvxcc": {
+   "r": "Oui, c'est la même fraction",
+   "f": [
+    "Non, ce n'est pas la même fraction"
+   ]
+  },
+  "q1vy8jgg": {
+   "r": "Elles sont perpendiculaires",
+   "f": [
+    "Elles ont toujours la même longueur",
+    "Elles sont parallèles"
+   ]
+  },
+  "q1wg7w70": {
+   "r": "Il veut dire « appartient à »",
+   "f": [
+    "Il veut dire « est égal à »",
+    "Il veut dire « est parallèle à »"
+   ]
+  },
+  "q1bzj0ft": {
+   "q": "Combien de degrés mesure un angle droit ?"
+  },
+  "q35lxok": {
+   "q": "Combien de degrés mesure un angle plat ?"
+  },
+  "q1snb4af": {
+   "q": "Combien de degrés vaut la somme des angles d'un triangle ?"
+  },
+  "qaditet": {
+   "q": "Dans un triangle équilatéral, combien de degrés mesure chaque angle ?"
+  },
+  "qsy0jp5": {
+   "q": "Dans un parallélogramme, combien de degrés vaut la somme de deux angles consécutifs ?"
+  },
+  "qk4rs5a": {
+   "q": "Combien d'axes de symétrie a un rectangle qui n'est pas un carré ?"
   }
  },
  "ajouts": []

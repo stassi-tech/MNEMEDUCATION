@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v34",
- "maj": "2027-01-02T09:46:33.729Z",
+ "maj": "2027-01-02T14:54:27.357Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -96,12 +96,14 @@
     "La Pierre levée de Poitiers, dessinée par Albert Robida en 1886 pour le <em>Pantagruel</em> de Rabelais"
    ],
    "q": "La Pierre levée de Poitiers, sur ce dessin, est un <strong>dolmen</strong>. À quelle époque de la Préhistoire les menhirs et les dolmens ont-ils été dressés ?",
-   "e": "Les grandes pierres levées (<strong>menhirs</strong>) et les tombes faites de grandes dalles (<strong>dolmens</strong>), comme la Pierre levée de Poitiers, datent du <strong>Néolithique</strong>.",
+   "e": "<span class=\"mnemo-phrase\">Les menhirs et les dolmens ont été dressés <strong>au Néolithique</strong>.</span> Les menhirs sont de grandes pierres levées, et les dolmens des tombes faites de grandes dalles, comme la Pierre levée de Poitiers.",
    "r": "Ils ont été dressés au Néolithique",
    "f": [
     "Ils ont été dressés au Moyen Âge",
     "Ils ont été dressés par les Romains"
-   ]
+   ],
+   "p": "Les menhirs et les dolmens ont été dressés <strong>au Néolithique</strong>.",
+   "x": "Les menhirs sont de grandes pierres levées, et les dolmens des tombes faites de grandes dalles, comme la Pierre levée de Poitiers."
   },
   "q17aefwm": {
    "doc": [
@@ -454,7 +456,8 @@
    ]
   },
   "qba0as0": {
-   "docOu": "c"
+   "docOu": "c",
+   "q": "Qui dirige le premier voyage autour du monde, de 1519 à 1522 ?"
   },
   "qe2eth2": {
    "docOu": "c"
@@ -868,7 +871,8 @@
    "f": [
     "Il montre un château fort",
     "Il montre une ferme"
-   ]
+   ],
+   "q": "Que montre ce tableau peint par Monet en 1877 ?"
   },
   "q4uyjia": {
    "doc": [
@@ -2050,7 +2054,8 @@
    "doc": [
     "Nicolas de Largillière - Portrait de Voltaire (1694-1778) en 1718 - P208 - musée Carnavalet - 5 (cropped).jpg",
     "Nicolas de Largillière, \"Portrait de Voltaire\", 1718"
-   ]
+   ],
+   "q": "Comment s'appelle le mouvement d'idées du XVIIIe siècle, celui de Voltaire et de Diderot ?"
   },
   "q1ynlqpq": {
    "doc": [
@@ -3641,14 +3646,15 @@
    "legOu": "c"
   },
   "q1tsuaa4": {
-   "p": "Selon le Code civil (2015), les animaux sont <strong>des êtres vivants doués de sensibilité</strong>.",
+   "p": "Depuis 2015, le Code civil dit que les animaux sont <strong>des êtres vivants doués de sensibilité</strong>.",
    "x": "Leur bien-être doit être respecté.",
-   "e": "<span class=\"mnemo-phrase\">Selon le Code civil (2015), les animaux sont <strong>des êtres vivants doués de sensibilité</strong>.</span> Leur bien-être doit être respecté.",
+   "e": "<span class=\"mnemo-phrase\">Depuis 2015, le Code civil dit que les animaux sont <strong>des êtres vivants doués de sensibilité</strong>.</span> Leur bien-être doit être respecté.",
    "r": "Ce sont des êtres vivants doués de sensibilité",
    "f": [
     "Ce sont des objets comme les autres",
     "Ce sont des personnes"
-   ]
+   ],
+   "q": "Selon le Code civil, depuis 2015, que sont les animaux ?"
   },
   "q63sa4y": {
    "p": "Quand des citoyens élisent des représentants, c'est <strong>la démocratie représentative</strong>.",
@@ -6498,7 +6504,8 @@
    "f": [
     "C'est l'archéologue",
     "C'est le médecin"
-   ]
+   ],
+   "q": "Qui conserve et range les documents écrits anciens, comme les actes, les lettres et les registres ?"
   },
   "qzxmai7": {
    "r": "C'est l'historien ou l'historienne",
@@ -6715,7 +6722,8 @@
    "f": [
     "Il leur permet de devenir rois",
     "Il leur permet de ne plus payer d'impôts"
-   ]
+   ],
+   "q": "Qu'est-ce que l'édit de Nantes, signé en 1598, permet aux <strong>protestants</strong> ?"
   },
   "q1hlzttm": {
    "r": "Il a tous les pouvoirs",
@@ -6778,7 +6786,8 @@
    "f": [
     "C'est un traité de paix",
     "C'est une déclaration des droits"
-   ]
+   ],
+   "q": "Qu'est-ce que le <strong>Code noir</strong>, publié en 1685 ?"
   },
   "q10d9yfj": {
    "r": "Il appartient à la nation, c'est-à-dire à l'ensemble des citoyens",
@@ -6813,7 +6822,8 @@
    "f": [
     "C'est un journal",
     "C'est un traité de paix"
-   ]
+   ],
+   "q": "Qu'est-ce que le <strong>Code civil</strong>, publié en 1804 ?"
   },
   "q1tnyojq": {
    "r": "Il les crée pour former les futurs cadres de l'État et de l'armée",
@@ -6848,7 +6858,8 @@
    "f": [
     "Elle est payante et religieuse",
     "Elle est réservée aux garçons"
-   ]
+   ],
+   "q": "Comment est l'école primaire après les lois de Jules Ferry, votées en 1881 et 1882 ?"
   },
   "q9swy8l": {
    "r": "Elle établit la séparation des Églises et de l'État",
@@ -7037,7 +7048,8 @@
    "f": [
     "Il crée l'euro",
     "Il crée l'ONU"
-   ]
+   ],
+   "q": "Qu'est-ce que le traité de Rome, signé en 1957, crée ?"
   },
   "q1lh7hkx": {
    "r": "Elles peuvent travailler et ouvrir un compte en banque sans l'accord de leur mari",
@@ -7156,14 +7168,16 @@
    "f": [
     "Il est le même partout",
     "Il est meilleur dans les pays pauvres"
-   ]
+   ],
+   "q": "Comment est l'accès aux soins dans le monde, aux médecins, aux hôpitaux et aux vaccins ?"
   },
   "q5kjt3v": {
    "r": "Il prend en compte la santé, l'éducation et le niveau de vie",
    "f": [
     "Il prend en compte seulement la richesse",
     "Il prend en compte seulement la population"
-   ]
+   ],
+   "q": "Qu'est-ce que l'IDH, l'indice de développement humain, prend en compte ?"
   },
   "qerfz25": {
    "r": "C'est la température à laquelle le papier s'enflamme",
@@ -9915,6 +9929,13 @@
    "f": [
     "On n'y trouve que des usines",
     "On y trouve de grands champs de blé"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Place Saint-Corentin à Quimper.jpg",
+     "Place Saint-Corentin àQuimper"
+    ]
    ]
   },
   "qki7whc": {
@@ -11252,7 +11273,8 @@
    "f": [
     "C'est une bibliothèque",
     "C'est un magasin de téléphones"
-   ]
+   ],
+   "q": "Que désigne un centre de données, qu'on appelle aussi « data center » ?"
   },
   "qavkl36": {
    "r": "C'est une zone où l'on ne capte ni le téléphone ni Internet",
@@ -11525,7 +11547,8 @@
    "f": [
     "C'est un quartier pauvre",
     "C'est une zone agricole"
-   ]
+   ],
+   "q": "Que désigne le CBD, le <em>Central Business District</em> ?"
   },
   "quokrf": {
    "r": "Elles développent les transports en commun, comme le métro et le tramway",
@@ -11666,7 +11689,8 @@
    "f": [
     "Il sert à construire plus près des rivières",
     "Il sert à prévoir la météo"
-   ]
+   ],
+   "q": "À quoi sert un plan de prévention des risques, qu'on appelle un PPR ?"
   },
   "qtjc4ej": {
    "r": "C'est l'amélioration des conditions de vie d'une population",
@@ -11743,7 +11767,8 @@
    "f": [
     "Elles sont inépuisables",
     "Elles ne servent à rien"
-   ]
+   ],
+   "q": "Pourquoi est-ce que les énergies fossiles, comme le charbon, le pétrole et le gaz, posent problème ?"
   },
   "q14xk068": {
    "r": "Il est le plus difficile dans les régions sèches et les pays pauvres",
@@ -11841,14 +11866,16 @@
    "f": [
     "Il veut interdire les voitures",
     "Il veut supprimer les frontières"
-   ]
+   ],
+   "q": "Quel est le but de l'accord de Paris, signé en 2015 ?"
   },
   "q1rmjt1f": {
    "r": "Elle a été frappée par un tsunami provoqué par un séisme",
    "f": [
     "Elle a été frappée par un ouragan",
     "Elle a été frappée par une sécheresse"
-   ]
+   ],
+   "q": "Par quoi est-ce que la centrale japonaise de Fukushima a été frappée en 2011 ?"
   },
   "q1pt79jj": {
    "r": "Ils retiennent la chaleur dans l'atmosphère",
@@ -12009,7 +12036,8 @@
    "f": [
     "Elles n'existent pas",
     "Elles sont interdites"
-   ]
+   ],
+   "q": "Pourquoi est-ce que les <strong>remises</strong>, l'argent envoyé par les migrants à leur famille, sont importantes ?"
   },
   "q1b1prm2": {
    "r": "Ce sont les États-Unis, l'Allemagne et l'Arabie saoudite",
@@ -12065,7 +12093,8 @@
    "f": [
     "C'est un port franc",
     "C'est une zone de pêche interdite à tous"
-   ]
+   ],
+   "q": "Que désigne une <strong>zone économique exclusive</strong>, qu'on appelle une ZEE ?"
   },
   "q1eapitp": {
    "r": "Ce sont des passages stratégiques pour le commerce maritime",
@@ -12240,7 +12269,8 @@
    "f": [
     "Elle sert à construire des routes",
     "Elle sert à organiser l'armée"
-   ]
+   ],
+   "q": "À quoi sert la politique agricole commune, qu'on appelle la PAC ?"
   },
   "q1tg2lih": {
    "r": "Elle s'étend de Londres à Milan",
@@ -12541,14 +12571,16 @@
    "f": [
     "On peut les partager avec tout le monde",
     "Elles n'ont aucune valeur"
-   ]
+   ],
+   "q": "Qu'est-ce qu'il faut faire de ses données personnelles, comme son nom, son adresse ou ses photos ?"
   },
   "q8mm996": {
    "r": "C'est une fausse information diffusée comme si elle était vraie",
    "f": [
     "C'est un journal télévisé",
     "C'est une publicité"
-   ]
+   ],
+   "q": "Que désigne une « fake news », qu'on appelle aussi une infox ?"
   },
   "q1dy8oeq": {
    "r": "Il faut consulter plusieurs sources fiables",
@@ -12576,7 +12608,8 @@
    "f": [
     "Elle veut interdire aux femmes d'être élues",
     "Elle veut supprimer les élections"
-   ]
+   ],
+   "q": "Que veut la loi sur la <strong>parité</strong>, votée en 2000 ?"
   },
   "qu2lhss": {
    "r": "Ce sont des discriminations punies par la loi",
@@ -12604,7 +12637,8 @@
    "f": [
     "Elle organise les élections",
     "Elle organise la fête nationale"
-   ]
+   ],
+   "q": "Lors d'une catastrophe, comme une inondation ou un incendie, qu'est-ce que la sécurité civile organise ?"
   },
   "qobtdn1": {
    "r": "Elle est connue pour son combat pour les droits des femmes et la construction européenne",
@@ -14530,6 +14564,67 @@
      "Un scribe"
     ]
    ]
+  },
+  "q18fz51v": {
+   "r": "Il est densément peuplé",
+   "f": [
+    "Il est vide",
+    "C'est un désert"
+   ]
+  },
+  "qmhxlp1": {
+   "r": "Ils abolissent les privilèges",
+   "f": [
+    "Ils déclarent la guerre",
+    "Ils rétablissent la corvée"
+   ]
+  },
+  "qd6vgue": {
+   "r": "Ils débarquent en Normandie",
+   "f": [
+    "Ils signent la paix",
+    "Ils bombardent Londres"
+   ]
+  },
+  "q1ovpf4j": {
+   "r": "Oui, c'est puni par la loi",
+   "f": [
+    "Non, ce n'est pas puni",
+    "Seulement pour les chiens"
+   ]
+  },
+  "q19a0bde": {
+   "r": "Ils ne se baignent pas",
+   "f": [
+    "Ils ne se promènent pas",
+    "Ils ne portent pas de chapeau"
+   ]
+  },
+  "q1lm5obg": {
+   "r": "On peut payer ses achats",
+   "f": [
+    "On peut voter pour le roi",
+    "On peut cultiver ses champs"
+   ]
+  },
+  "q15nkpm7": {
+   "r": "Oui, elle peut changer de métier",
+   "f": [
+    "Non, jamais",
+    "Seulement si elle déménage à l'étranger"
+   ]
+  },
+  "q17sxgzu": {
+   "q": "Quel pays, sur la carte, est l'un de ceux où l'on mange le plus de calories par habitant ?"
+  },
+  "qtx7prp": {
+   "q": "Quel est le méridien d'origine, celui de longitude 0° ?"
+  },
+  "q7j6ly4": {
+   "q": "Comment nommer une ville qui commande l'économie mondiale, comme New York, Londres ou Tokyo ?"
+  },
+  "q18vlj5r": {
+   "q": "Quel est l'indicateur qui mesure le développement, à partir du revenu, de la santé et de l'éducation ?"
   }
  },
  "ajouts": []

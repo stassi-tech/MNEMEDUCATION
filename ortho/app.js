@@ -86,7 +86,7 @@
    v42 : sur les boutons de l'accueil, en petit : combien de fois l'exercice a été fait et la moyenne (avec un compte)
 */
 /* v44 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v109';
+const APP_VERSION = 'v110';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -7913,6 +7913,10 @@ function guillemette(html) {
     if (x.includes('…')) return tout;                       /* la case à remplir reste telle quelle */
     const avant = src[pos - 1] || '', apres = src[pos + tout.length] || '';
     if (!av && !ap && (/\p{L}/u.test(avant) || /\p{L}/u.test(apres))) return x;   /* un morceau à l'intérieur d'un mot (é-dent-é) */
+    /* 2 janv. 2027 (Stéphane, O1313) : dans la phrase-réponse, la réponse reste en jaune, comme dans l'atelier et dans les
+       autres applis ; elle est aussi entre guillemets, puisque c'est un mot cité */
+    const dansPhrase = balise === 'strong' && src.lastIndexOf('mnemo-phrase', pos) > src.lastIndexOf('</span>', pos);
+    if (dansPhrase) { const t0 = x.replace(/<[^>]+>/g, '').trim(); if (t0 && !/^[\s,;.:!?()]+$/.test(t0)) return (av || ap) ? `${av || ''}<strong class="mnemo-rep">${x}</strong>${ap || ''}` : (TERME_SEUL.test(t0) ? tout : `« <strong class="mnemo-rep">${x}</strong> »`); }
     if (av || ap) return `${av || ''}${x}${ap || ''}`;     /* déjà entre guillemets */
     const texte = x.replace(/<[^>]+>/g, '').trim();
     if (!texte) return tout;
@@ -7957,7 +7961,9 @@ function presenteTableau(html) { return guillemetsInsecables(citeLettres(surlign
    seule la lettre est en rouge, partout. */
 if (!document.getElementById('st-une-couleur')) { const st = document.createElement('style'); st.id = 'st-une-couleur'; st.textContent = '#nat-sentence .mm-enonce .terme, #nat-sentence .mm-enonce strong{color:inherit !important;font-weight:inherit !important}'
   + '#nat-sentence .mm-explic-tableau strong, #nat-sentence .mm-explic-tableau .terme{color:inherit !important;font-weight:inherit !important}'
-  + '#nat-sentence .lettre-rouge{color:#ff1f1f !important}'; document.head.appendChild(st); }
+  + '#nat-sentence .lettre-rouge{color:#ff1f1f !important}'
+  + '#nat-sentence .mm-explic-tableau .mnemo-phrase strong.mnemo-rep:not(:has(.lettre-rouge)){color:#ffe066 !important;font-weight:700 !important}'   /* 2 janv. 2027 (O1313) : la réponse en jaune dans la phrase-réponse, sauf si une lettre y est déjà en rouge */
+  ; document.head.appendChild(st); }
 if (!document.getElementById('st-mot-homo')) { const st = document.createElement('style'); st.id = 'st-mot-homo'; st.textContent = '#nat-sentence .mot-homo, #nat-sentence .mm-ecrit.mot-homo{color:#8fd3ff;font-weight:700}'; document.head.appendChild(st); }
 const LEGENDE_TABLEAU = '<p class="legende-tableau">Sur le tableau : les mots et les morceaux de mots étudiés sont <strong>« entre guillemets »</strong> ; les lettres difficiles sont en <b class="lettre-rouge">rouge</b> ; les mots du cours sont en <span class="terme">jaune</span> : ce sont les notions à savoir définir, qui reviennent dans les quiz de cours.</p>';
 

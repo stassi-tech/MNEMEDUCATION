@@ -1324,3 +1324,5 @@ body.lefty .quiz-grid > * { direction:ltr; }
 .mm-photo-vraie figcaption { font:400 .8rem/1.3 Georgia,serif; color:#e8efe9; margin-top:5px; text-align:center; }
 .mm-photo-vraie figcaption a { color:#ffe066; }
 
+/* 2 janv. 2027 (Stéphane, O1313) : dans la phrase-réponse, la réponse est en jaune, comme dans l'atelier */
+.mm-explic-tableau .mnemo-phrase strong.mnemo-rep, .mnemo-phrase strong.mnemo-rep { color:#ffe066 !important; font-weight:700; }

@@ -1,7 +1,7 @@
 {
  "app": "ortho",
  "atelier": "v34",
- "maj": "2027-01-02T09:44:25.586Z",
+ "maj": "2027-01-02T14:39:58.987Z",
  "racines": [
   "B_MUETTE",
   "B_FAMILLES",
@@ -220,7 +220,8 @@
    "f": [
     "Oui, il prend un accent aigu",
     "Oui, il prend un accent grave"
-   ]
+   ],
+   "q": "Devant une consonne double, comme ll, tt ou ss, est-ce que le e prend un accent ?"
   },
   "qbpqrsx": {
    "r": "C'est à cause du préfixe latin ad-",
@@ -374,7 +375,8 @@
    "f": [
     "Ils ont toujours un e final",
     "Ils prennent un s"
-   ]
+   ],
+   "q": "Les noms en <strong>-eur</strong>, comme la peur, la couleur ou la douleur, ont-ils un e final ?"
   },
   "q1djq5sk": {
    "r": "C'est un laboratoire",
@@ -388,7 +390,8 @@
    "f": [
     "Ils n'ont jamais de e final",
     "Ils prennent un s"
-   ]
+   ],
+   "q": "Les noms en <strong>-ure</strong>, comme la peinture ou l'écriture, ont-ils un e final ?"
   },
   "q159kwci": {
    "r": "Ce sont des doublets : un mot populaire et un mot savant",
@@ -423,7 +426,8 @@
    "f": [
     "On le croyait venu du latin",
     "On le croyait venu de l'anglais"
-   ]
+   ],
+   "q": "Pourquoi est-ce que <strong>nénuphar</strong> s'écrit avec ph, ou avec f depuis 1990 ?"
   },
   "qkxqqpx": {
    "r": "Il remplace un s, comme dans hospitalier",
@@ -458,14 +462,16 @@
    "f": [
     "Le i est long",
     "Il vient du grec"
-   ]
+   ],
+   "q": "Pourquoi est-ce que le mot <strong>dîner</strong> s'écrit avec un accent circonflexe, qui est facultatif depuis 1990 ?"
   },
   "qmu28go": {
    "r": "C'est graphein, écrire",
    "f": [
     "C'est graphis, le crayon",
     "C'est phônê, la voix"
-   ]
+   ],
+   "q": "<strong>Orthographe</strong> vient du grec <em>orthos</em>, qui veut dire droit, correct. Quel est l'autre mot grec ?"
   },
   "qb187n": {
    "r": "Elle veut dire en haine",
@@ -584,7 +590,8 @@
    "f": [
     "On regarde la longueur du mot",
     "On regarde la première lettre"
-   ]
+   ],
+   "q": "Pour écrire le bon homophone, comme un <em>verre</em> d'eau ou la couleur <em>verte</em>, qu'est-ce qu'on regarde ?"
   },
   "qua1m6d": {
    "r": "Il remplace souvent un s qui a disparu",
@@ -619,7 +626,8 @@
    "f": [
     "On l'écrit quand on peut dire « avait »",
     "On l'écrit quand le mot est au pluriel"
-   ]
+   ],
+   "q": "Quand est-ce qu'on écrit <strong>à</strong>, avec un accent ?"
   },
   "qyrn38t": {
    "r": "On écrit l'infinitif en -er",
@@ -647,7 +655,8 @@
    "f": [
     "Ils prennent un s",
     "Ils ne prennent rien"
-   ]
+   ],
+   "q": "Que prennent au pluriel les noms en <strong>-eau</strong>, comme bateau ou gâteau ?"
   },
   "qg8f1km": {
    "r": "Il prend souvent un e",
@@ -675,7 +684,8 @@
    "f": [
     "Il devient im, ce qui donne imlisible",
     "Il reste in, ce qui donne inlisible"
-   ]
+   ],
+   "q": "Le <strong>préfixe</strong> <em>in</em> veut dire « pas », comme dans <em>inutile</em>. Devant un radical qui commence par <strong>l</strong>, comme <em>lisible</em>, qu'est-ce qu'il devient ?"
   },
   "qcvf5ox": {
    "r": "Il devient ir, ce qui donne irréel",
@@ -696,7 +706,8 @@
    "f": [
     "Ils prennent le suffixe mition",
     "Ils prennent le suffixe mision"
-   ]
+   ],
+   "q": "Les verbes formés sur le radical <strong>mettre</strong>, comme admettre ou permettre, donnent des noms avec quel suffixe ?"
   },
   "q3c267u": {
    "r": "Ils ne prennent pas de e final",
@@ -717,14 +728,16 @@
    "f": [
     "C'est un mot que tout le monde aime",
     "C'est un mot inventé récemment"
-   ]
+   ],
+   "q": "Qu'est-ce qu'un mot <strong>populaire</strong>, comme <em>chef</em>, qui vient du latin <em>caput</em> ?"
   },
   "q13lzm43": {
    "r": "C'est un mot fabriqué plus tard par des savants, resté proche du latin",
    "f": [
     "C'est un mot très long",
     "C'est un mot que seuls les savants connaissent"
-   ]
+   ],
+   "q": "Qu'est-ce qu'un mot <strong>savant</strong>, comme <em>capital</em>, qui vient du latin <em>caput</em> ?"
   },
   "q5yr3ve": {
    "r": "C'est tempus, qu'on retrouve dans temporaire",
@@ -780,21 +793,24 @@
    "f": [
     "Il indique un choix",
     "Il indique une opposition"
-   ]
+   ],
+   "q": "Qu'est-ce que <strong>où</strong>, avec un accent, indique ?"
   },
   "q18iegi5": {
    "r": "Il veut dire ici, à cet endroit",
    "f": [
     "Il veut dire le, la",
     "Il veut dire il l'avait"
-   ]
+   ],
+   "q": "Que veut dire <strong>là</strong>, avec un accent ?"
   },
   "q11erohe": {
    "r": "Non, il ne prend jamais de s",
    "f": [
     "Oui, il prend un s au pluriel",
     "Oui, il prend un x"
-   ]
+   ],
+   "q": "Devant un verbe, comme dans « je leur parle », est-ce que <strong>leur</strong> prend un s ?"
   },
   "qh6xa0": {
    "r": "Il s'écrit -ais, -ait ou -aient",
@@ -899,14 +915,16 @@
    "f": [
     "Ils veulent dire l'air",
     "Ils veulent dire le feu"
-   ]
+   ],
+   "q": "Que veulent dire le radical grec <strong>hydr</strong>, comme dans hydravion, et le radical latin <strong>aqua</strong>, comme dans aquarium ?"
   },
   "q1flifhf": {
    "r": "Il veut dire qui aime",
    "f": [
     "Il veut dire qui écrit",
     "Il veut dire qui fuit"
-   ]
+   ],
+   "q": "Le préfixe <strong>philo</strong>, comme dans philosophe, et le suffixe <strong>phile</strong>, comme dans cinéphile, viennent du même mot grec. Que veut dire ce mot ?"
   },
   "q143ruj1": {
    "r": "Ce sont l'heure, la demeure, le beurre",
@@ -927,14 +945,16 @@
    "f": [
     "Il s'écrit avec ail aussi",
     "Il s'écrit avec ale"
-   ]
+   ],
+   "q": "Un nom masculin terminé par le son [aj] s'écrit avec le suffixe <strong>ail</strong>, comme un travail. Et un nom féminin ?"
   },
   "qx0l5ed": {
    "r": "Il fait prononcer la voyelle à part",
    "f": [
     "Il allonge le son",
     "Il remplace un s disparu"
-   ]
+   ],
+   "q": "Dans <strong>maïs</strong> ou <strong>Noël</strong>, à quoi sert le tréma, les deux points sur la voyelle ?"
   },
   "q1vweyxv": {
    "r": "Elle fait dire [s] au c devant a, o, u",
@@ -962,7 +982,8 @@
    "f": [
     "Ce sont cheval, journal, animal",
     "Ce sont tous les noms en al"
-   ]
+   ],
+   "q": "Au pluriel, les noms terminés par <strong>al</strong> font <strong>aux</strong>, comme un cheval, des chevaux. Quelles sont les exceptions ?"
   },
   "q1e90xn3": {
    "r": "C'est un groupe de chanteurs",
@@ -997,7 +1018,8 @@
    "f": [
     "Il s'accorde toujours",
     "Il prend toujours un s"
-   ]
+   ],
+   "q": "Devant un adjectif, comme dans « tout petits », est-ce que <strong>tout</strong> s'accorde ?"
   },
   "qk0k8o9": {
    "r": "Il se met au pluriel",
@@ -1018,7 +1040,8 @@
    "f": [
     "Ils s'accordent toujours",
     "Ils prennent un x"
-   ]
+   ],
+   "q": "Est-ce que les adjectifs de couleur qui viennent d'un nom de fruit ou de chose, comme marron ou orange, s'accordent ?"
   },
   "qwr770k": {
    "r": "Il est invariable et suivi d'un trait d'union",
@@ -1158,14 +1181,16 @@
    "f": [
     "Il veut dire entre, lui aussi",
     "Il veut dire contre"
-   ]
+   ],
+   "q": "Le préfixe <strong>inter</strong>, comme dans international, veut dire « entre ». Que veut dire le préfixe <strong>intra</strong>, comme dans intraveineux ?"
   },
   "quqmglh": {
    "r": "C'est une entrée brusque",
    "f": [
     "C'est la sortie d'un volcan",
     "C'est une maladie de peau"
-   ]
+   ],
+   "q": "<strong>éruption</strong> et <strong>irruption</strong> sont des paronymes, c'est-à-dire des mots presque pareils. Que désigne l'irruption, avec le préfixe <em>in</em>, qui veut dire dans ?"
   },
   "q1i1bje9": {
    "r": "Il veut dire qui va arriver très bientôt",
@@ -1207,7 +1232,8 @@
    "f": [
     "Il prend aussi une majuscule",
     "Il n'existe qu'au pluriel"
-   ]
+   ],
+   "q": "Le nom d'un habitant prend une majuscule, comme <em>les Français</em>. Et le nom de la langue ?"
   },
   "q1m81o7z": {
    "r": "On écrivait « françois », avec oi",
@@ -1277,7 +1303,8 @@
    "f": [
     "Il vient du grec",
     "Il en prend toujours un, même au féminin"
-   ]
+   ],
+   "q": "Règle 8 : pourquoi est-ce que <strong>dû</strong>, le participe de devoir, prend un accent ?"
   },
   "qmanbr2": {
    "r": "Se est COI : on parle à quelqu'un",
@@ -1298,7 +1325,8 @@
    "f": [
     "On met souvent l'indicatif",
     "On met souvent l'infinitif"
-   ]
+   ],
+   "q": "Règle 10 : après un superlatif, comme « le plus beau… que », quel mode est-ce qu'on met souvent ?"
   },
   "qvj81vp": {
    "r": "On met l'indicatif",
@@ -1975,7 +2003,7 @@
   "qnxzc9x": {
    "p": "Il fait un gros <strong>effort</strong>.",
    "x": "<strong>effort</strong> est formé du préfixe <em>ex</em> (devenu <em>ef</em>) et du radical <em>fort</em>. ll commence donc par deux f. Et on ne met jamais d'accent sur un e placé devant une consonne double.",
-   "e": "<span class=\"mnemo-phrase\">Il fait un gros <strong>effort</strong>.</span> <strong>effort</strong> est formé du préfixe <em>ex</em> (devenu <em>ef</em>) et du radical <em>fort</em>. ll commence donc par deux f. Et on ne met jamais d'accent sur un e placé devant une consonne double."
+   "e": "<span class=\"mnemo-phrase\">Il fait un gros effort.</span> effort est formé du préfixe ex, devenu ef, et du radical fort. ll commence donc par deux f. Et on ne met jamais d'accent sur un e placé devant une consonne double."
   },
   "q1mlq4vi": {
    "e": "Première question à te poser: quelle est l'orthographe lexicale de ce participe passé? On dit « une chose écrite », donc le participe passé se termine par un t. Deuxième question : le participe passé s'accorde-t-il? Regarde l'auxiliaire : c'est ⟦=ai⟧ « avoir ». Demande-toi s'il y a un complément d'objet placé avant le verbe. Le complément « des lettres » est placé après. Donc le participe ne s'accorde pas.  "
@@ -1999,7 +2027,7 @@
    ]
   },
   "q1yyhdh2": {
-   "q": "Les deux mots <strong>censé</strong> (il est censé venir) et <strong>sensé</strong> (une idée sensée) sont des homophones. Que veut dire <strong>censé</strong> ?",
+   "q": "Les deux mots <strong>censé</strong>, comme dans « il est censé venir », et <strong>sensé</strong>, comme dans « une idée sensée », sont des homophones. Que veut dire <strong>censé</strong> ?",
    "p": "Le mot <em>censé</em> veut dire <strong>supposé</strong>, c'est-à-dire qui est tenu pour vrai, ou pour devant se faire, sans qu'on en soit sûr. Par exemple, dans la phrase « Cette nouvelle est censée être vraie », la nouvelle est tenue pour vraie.",
    "x": "Le mot <em>sensé</em>, avec un s, est de la famille de <em>sens</em> : il a pour synonyme <em>raisonnable</em> et signifie qui a du bon sens. Par exemple, dans la phrase « Cet homme est sensé », l'homme est présenté comme raisonnable, plein de bon sens.",
    "e": "<span class=\"mnemo-phrase\">Le mot <em>censé</em> veut dire <strong>supposé</strong>, c'est-à-dire qui est tenu pour vrai, ou pour devant se faire, sans qu'on en soit sûr. Par exemple, dans la phrase « Cette nouvelle est censée être vraie », la nouvelle est tenue pour vraie.</span> Le mot <em>sensé</em>, avec un s, est de la famille de <em>sens</em> : il a pour synonyme <em>raisonnable</em> et signifie qui a du bon sens. Par exemple, dans la phrase « Cet homme est sensé », l'homme est présenté comme raisonnable, plein de bon sens."
@@ -2088,7 +2116,7 @@
    "q": "Le verbe latin « proscribere », formé avec le préfixe « pro » signifiant « devant, en public » a donné le verbe français qui veut dire « mettre hors de la loi, interdire ». Quel est ce verbe ?",
    "p": "Le verbe latin « proscribere », formé avec le préfixe « pro » (devant, en public), a donné le verbe qui veut dire « mettre hors de la loi, interdire » : <strong>proscrire</strong>.",
    "x": "<em>Proscrire</em> veut dire « interdire ». Attention à ne pas confondre avec la paronyme <em>prescrire</em> qui veut dire « ordonner » : le médecin prescrit un médicament. S'il le proscrit, c'est qu'il 'interdit.",
-   "e": "<span class=\"mnemo-phrase\">Le verbe latin « proscribere », formé avec le préfixe « pro » (devant, en public), a donné le verbe qui veut dire « mettre hors de la loi, interdire » : <strong>proscrire</strong>.</span> <em>Proscrire</em> veut dire « interdire ». Attention à ne pas confondre avec la paronyme <em>prescrire</em> qui veut dire « ordonner » : le médecin prescrit un médicament. S'il le proscrit, c'est qu'il 'interdit."
+   "e": "<span class=\"mnemo-phrase\">Le verbe latin « proscribere », formé avec le préfixe « pro », devant, en public, a donné le verbe qui veut dire « mettre hors de la loi, interdire » : <strong>proscrire</strong>.</span> <em>Proscrire</em> veut dire « interdire ». Attention à ne pas confondre avec la paronyme <em>prescrire</em> qui veut dire « ordonner » : le médecin prescrit un médicament. S'il le proscrit, c'est qu'il 'interdit."
   },
   "q1kk1dkx": {
    "imgQ": [],
@@ -2098,6 +2126,225 @@
      "Stèle de Minnakht, chef des scribes à Akhmin, 1323 av. J.-C."
     ]
    ]
+  },
+  "q16k17kp": {
+   "q": "Quel est le mot savant qui fait doublet avec <strong>sevrer</strong> dérivant du latin <em>separare</em> ?"
+  },
+  "q18cvb0k": {
+   "e": "Le mot <strong>hibou</strong> imite le cri de l'oiseau dans la nuit : c'est une <strong>onomatopée</strong>. Comme beaucoup de mots qui imitent un bruit, il commence par un h, qu'on écrit mais qu'on n'entend pas. D'autres mots qui imitent un bruit ont aussi un h : le <em><b class=\"lettre-rouge\">h</b>oquet</em>, <em><b class=\"lettre-rouge\">h</b>ennir</em>, le cri du cheval, <em><b class=\"lettre-rouge\">h</b>uer</em>."
+  },
+  "q1jpdjm4": {
+   "e": "Le h de <strong>huit</strong> ne vient pas de l'étymologie, en latin <em>octo</em>. Autrefois, u et v s'écrivaient de la même façon : on a ajouté un h pour qu'on ne lise pas « vit »."
+  },
+  "qfqm6x0": {
+   "e": "Le h de <strong>huile</strong> ne vient pas de l'étymologie, en latin <em>oleum</em>. Il a été ajouté au Moyen Âge pour qu'on ne lise pas « vile », car u et v s'écrivaient pareil."
+  },
+  "q1dyemcc": {
+   "e": "<strong>aujourd'hui</strong> est formé de <em>au jour de hui</em> : <em>hui</em> voulait déjà dire « ce jour », en latin <em>hodie</em>. D'où l'apostrophe et le h."
+  },
+  "q9rbb8l": {
+   "e": "<strong>pomme</strong> vient du latin <em>pomum</em>, qui veut dire le fruit. On écrit deux m, comme dans les mots de sa famille : <em>pommier, pommade</em>."
+  },
+  "qbvbc2j": {
+   "e": "<strong>poisson</strong> vient du latin <em>piscis</em>. On écrit deux s pour entendre [s] entre deux voyelles. Avec un seul s, ce serait <em>poison</em>."
+  },
+  "qeynfgr": {
+   "e": "<strong>Monsieur</strong> est formé de <em>mon</em> et de <em>sieur</em>, qui veut dire seigneur. On prononce « messieu », mais on écrit les deux mots soudés."
+  },
+  "qizzd2m": {
+   "e": "<strong>cœur</strong> vient du latin <em>cor</em>. On écrit <strong>œ</strong> collés ; le mot savant <em>cordial</em>, qui vient du cœur, est de la même famille."
+  },
+  "qjyljgt": {
+   "e": "chariot n'a qu'un r, alors que charrette, de la même famille, en a deux ! Depuis la réforme de 1990, on peut aussi écrire charriot."
+  },
+  "q1717v0l": {
+   "e": "L'étymologie de mettre est le latin mittere : deux t, donc pas d'accent. Le mètre, la mesure, vient du grec metron, avec un seul t."
+  },
+  "qbqvg9w": {
+   "e": "<strong>Lorsque</strong> est formé de <em>lors</em>, qui veut dire alors, et de <em>que</em>, en un seul mot. Devant une voyelle, il s'élide : <em>lorsqu'il</em>."
+  },
+  "qpxn5ax": {
+   "e": "Quelquefois est un mot composé de quelque et de fois, en un seul mot. À ne pas confondre avec quelques fois, qui veut dire plusieurs fois."
+  },
+  "qopq64a": {
+   "e": "<strong>Malgré</strong> est formé de <em>mal</em> et de <em>gré</em>, qui veut dire la volonté : « contre la volonté de ». D'où l'accent aigu de <em>gré</em>."
+  },
+  "q7s6mbw": {
+   "e": "<strong>Néanmoins</strong> est formé de <em>néant</em>, qui veut dire rien, et de <em>moins</em> : « rien de moins ». Le t de <em>néant</em> a disparu, le s de <em>moins</em> est resté."
+  },
+  "q10khnny": {
+   "e": "arrêter est formé du préfixe ad et du radical rester : deux r. L'accent circonflexe remplace un ancien s, car on écrivait arrester."
+  },
+  "q1lmqxhw": {
+   "e": "<strong>accident</strong> vient du latin <em>accidere</em>, formé du préfixe <em>ad</em> et de <em>cadere</em>, qui veut dire tomber : ce qui « tombe » sur quelqu'un. Deux c : le premier se dit [k], le second [s]."
+  },
+  "q19kc6pl": {
+   "e": "<strong>effort</strong> est formé du préfixe <em>ex</em>, qui veut dire hors de, et du radical <em>fort</em> : le x est devenu f, d'où les deux f. Pas d'accent sur le e devant ff."
+  },
+  "q1yxvb07": {
+   "e": "nourrir vient du latin nutrire : deux r, comme dans nourriture. Mais courir n'en a qu'un."
+  },
+  "q17hy7lc": {
+   "e": "<strong>immense</strong> vient du latin <em>immensus</em>, formé du préfixe <em>in</em>, qui veut dire pas, et du radical <em>mensus</em>, qui veut dire mesuré : « qu'on ne peut pas mesurer ». Le n est devenu m, d'où les deux m."
+  },
+  "q11h9x4g": {
+   "e": "Géographie vient du grec gê, qui veut dire la terre, et graphein, qui veut dire écrire, décrire. Le ph reproduit la lettre grecque phi."
+  },
+  "qatosed": {
+   "e": "<strong>Téléphone</strong> vient du grec <em>têle</em>, qui veut dire loin, et <em>phônê</em>, qui veut dire la voix. La voix qui va loin, avec un ph grec."
+  },
+  "q14xgpzy": {
+   "e": "<strong>Hippopotame</strong> vient du grec <em>hippos</em>, qui veut dire le cheval, et <em>potamos</em>, le fleuve, « le cheval du fleuve ». D'où le h et les deux p."
+  },
+  "qz2dzk6": {
+   "e": "<strong>ennemi</strong> vient du latin <em>inimicus</em>, formé du préfixe <em>in</em>, qui veut dire pas, et du radical <em>amicus</em>, qui veut dire ami : « celui qui n'est pas un ami ». Deux n, et le premier e se dit [è]."
+  },
+  "qwhx2lv": {
+   "e": "<strong>Monsieur</strong> est formé de <em>mon</em> et de <em>sieur</em>, qui veut dire seigneur. On prononce « messieu », mais on écrit les deux mots soudés."
+  },
+  "q6gpl57": {
+   "e": "<strong>oignon</strong> vient du latin <em>unio</em>. On prononce [o], mais on écrit <em>oi</em>, une ancienne graphie. Depuis 1990, on peut aussi écrire <em>ognon</em>."
+  },
+  "q3v69oc": {
+   "e": "août vient du latin augustus, le mois de l'empereur Auguste. L'accent circonflexe sur le u est facultatif depuis 1990, et on peut écrire aout."
+  },
+  "qupz2lt": {
+   "e": "<strong>aujourd'hui</strong> est formé de <em>au jour de hui</em> : <em>hui</em> voulait déjà dire « ce jour », en latin <em>hodie</em>. D'où l'apostrophe et le h."
+  },
+  "q2qdb70": {
+   "e": "Quelquefois est un mot composé de quelque et de fois, en un seul mot. À ne pas confondre avec quelques fois, qui veut dire plusieurs fois."
+  },
+  "qppxfae": {
+   "e": "<strong>Néanmoins</strong> est formé de <em>néant</em>, qui veut dire rien, et de <em>moins</em> : « rien de moins ». Le t de <em>néant</em> a disparu, le s de <em>moins</em> est resté."
+  },
+  "q3ji3g5": {
+   "e": "<strong>Atmosphère</strong> vient du grec <em>atmos</em>, qui veut dire la vapeur, et <em>sphaira</em>, la boule. Le ph est grec, comme dans <em>sphère</em>."
+  },
+  "qbw3hk3": {
+   "e": "<strong>Oxygène</strong> vient du grec <em>oxus</em>, qui veut dire acide, et <em>gennân</em>, qui veut dire produire. D'où le x et le y."
+  },
+  "q2gpgun": {
+   "e": "Psychologie vient du grec psukhê, qui veut dire l'âme, l'esprit, et logos, l'étude. D'où ps, y, et ch prononcé [k]."
+  },
+  "q1m9tt76": {
+   "e": "<strong>cauchemar</strong> est formé de l'ancien verbe <em>caucher</em>, qui veut dire presser, et de <em>mare</em>, un fantôme qui étouffe les dormeurs. Pas de d ni de t à la fin."
+  },
+  "quofbdm": {
+   "e": "<strong>poids</strong> vient du latin <em>pensum</em>, qui veut dire ce qui est pesé, de la famille de <em>peser</em>. Le d a été ajouté à la Renaissance, par erreur, en croyant que le mot venait de <em>pondus</em>."
+  },
+  "qvmegap": {
+   "e": "<strong>abîme</strong> vient du latin <em>abyssus</em>, du grec <em>abussos</em>, sans fond, qui a aussi donné <em>abysse</em>. L'accent circonflexe est facultatif depuis 1990."
+  },
+  "q3z4d75": {
+   "e": "rationnel est formé du radical ration, la raison, en latin ratio, et du suffixe el : deux n. Mais rationalité n'en a qu'un !"
+  },
+  "q13m1tpq": {
+   "e": "<strong>Amphithéâtre</strong> vient du grec, du préfixe <em>amphi</em>, qui veut dire autour, et <em>theatron</em>, le théâtre. Les gradins tout autour de la scène."
+  },
+  "q17k7pkz": {
+   "e": "<strong>Chrysanthème</strong> vient du grec <em>khrusos</em>, qui veut dire l'or, et <em>anthemon</em>, la fleur, « la fleur d'or ». D'où ch prononcé [k], y et th."
+  },
+  "q240jpp": {
+   "e": "<strong>Hypothèse</strong> vient du grec, du préfixe <em>hupo</em>, qui veut dire sous, et <em>thesis</em>, ce qu'on pose. D'où le h, le y et le th."
+  },
+  "q1nje2mc": {
+   "e": "<strong>Mythologie</strong> vient du grec <em>muthos</em>, qui veut dire le récit, et <em>logos</em>, l'étude. D'où le y et le th."
+  },
+  "q1f4qkhj": {
+   "q": "Les mots populaires et les mots savants : <em>caput</em>, qui veut dire la tête, a donné le mot populaire <strong>chef</strong>. Quel mot savant est-ce qu'il a donné ?"
+  },
+  "qbnwvbq": {
+   "q": "Quel est le mot savant formé sur le même mot latin que <strong>doigt</strong>, qui vient de <em>digitus</em> ?"
+  },
+  "qjrcqbl": {
+   "q": "Quel est le mot savant formé sur le même mot latin que <strong>eau</strong>, qui vient de <em>aqua</em> ?"
+  },
+  "q8qemxl": {
+   "q": "Quel est le mot savant formé sur le même mot latin que <strong>mère</strong>, qui vient de <em>mater</em> ?"
+  },
+  "q1jfdtus": {
+   "q": "Quel est le mot savant formé sur le même mot latin que <strong>père</strong>, qui vient de <em>pater</em> ?"
+  },
+  "q1vwli17": {
+   "q": "Quel est le mot savant formé sur le même mot latin que <strong>froid</strong>, qui vient de <em>frigidus</em> ?"
+  },
+  "qu5wgo3": {
+   "q": "Quel est le mot savant formé sur le même mot latin que <strong>œil</strong>, qui vient de <em>oculus</em> ?"
+  },
+  "q2kg3c9": {
+   "q": "Quel est le mot savant formé sur le même mot latin que <strong>nuit</strong>, qui vient de <em>nox, noctis</em> ?"
+  },
+  "qoxa1x4": {
+   "q": "Quel est le pluriel de <strong>un bleu</strong>, quand c'est une marque sur la peau ?"
+  },
+  "qh3s9jt": {
+   "q": "Quel est le mot savant qui fait doublet avec <strong>frêle</strong>, dérivant du latin <em>fragilis</em> ?"
+  },
+  "q162ppsg": {
+   "q": "Quel est le mot savant qui fait doublet avec <strong>loyal</strong>, dérivant du latin <em>legalis</em> ?"
+  },
+  "qk68eub": {
+   "q": "Quel est le mot savant qui fait doublet avec <strong>écouter</strong>, dérivant du latin <em>auscultare</em> ?"
+  },
+  "q1g36vev": {
+   "q": "Quel est le mot savant qui fait doublet avec <strong>chose</strong>, dérivant du latin <em>causa</em> ?"
+  },
+  "q1sw52hp": {
+   "q": "Quel est le mot savant qui fait doublet avec <strong>entier</strong>, dérivant du latin <em>integer</em> ?"
+  },
+  "q1vi8tvy": {
+   "q": "Le préfixe d'origine grecque qui marque l'absence, le privatif, qui signifie « sans », ajouté à l'adjectif « moral », donne par dérivation l'adjectif qui qualifie celui qui ne se soucie pas de la morale. Quel est cet adjectif ?"
+  },
+  "q3twy93": {
+   "q": "Le préfixe d'origine latine qui signifie « avec », ajouté au verbe « répondre », en latin « respondere », donne un verbe. Quel est ce verbe ?"
+  },
+  "qt2vbdp": {
+   "q": "Le préfixe d'origine latine « ad », qui veut dire vers, ajouté à l'adjectif « commode » et au suffixe « er », donne par dérivation le verbe qui veut dire « rendre commode, ajuster ». Quel est ce verbe ?"
+  },
+  "q11jjbgo": {
+   "q": "Le préfixe d'origine latine « ad », ajouté au verbe latin « quiescere », qui veut dire se reposer, a donné le verbe qui veut dire « donner son accord ». Quel est ce verbe ?"
+  },
+  "q1pp31ib": {
+   "q": "Le préfixe grec qui signifie « autour », ajouté au nom « mètre », qui veut dire la mesure, donne le nom de la ligne qui fait le tour d'une figure. Quel est ce nom ?"
+  },
+  "q1jj42ah": {
+   "q": "Le préfixe qui signifie « dans, rendre », ajouté à l'adjectif « bel », c'est-à-dire beau, et au suffixe « ir », donne par dérivation le verbe qui veut dire « rendre plus beau ». Quel est ce verbe ?"
+  },
+  "q5f8wkm": {
+   "q": "Le préfixe d'origine latine qui signifie « dans », ajouté au verbe latin « mergere », qui veut dire plonger, a donné le verbe qui veut dire « plonger dans un liquide », le contraire d'« émerger ». Quel est ce verbe ?"
+  },
+  "q10yekcg": {
+   "q": "« les … », pour dire les habitants de Paris"
+  },
+  "q1x9ckaz": {
+   "q": "« la … française », pour dire le pays"
+  },
+  "q1f8t4xt": {
+   "q": "Le mot <strong>orthographe</strong> est formé de deux mots grecs, <em>orthos</em>, qui veut dire correct, et <em>graphein</em>, qui veut dire écrire. Que veut dire ce mot ?"
+  },
+  "qj7fo75": {
+   "q": "On écrit <strong>a</strong>, sans accent, quand on peut le remplacer par quel mot ?"
+  },
+  "qsa0n5s": {
+   "q": "Règle 3 : est-ce que les adjectifs numéraux, comme deux ou quatre, s'accordent ?"
+  },
+  "q4qqsi2": {
+   "q": "Est-ce que les noms de couleur composés, comme bleu marine, s'accordent ?"
+  },
+  "qnjt2un": {
+   "q": "Le préfixe latin <strong>con</strong>, qui veut dire avec, devient <strong>com</strong> devant m, b ou p. Quels mots en sont des exemples ?"
+  },
+  "q19bjgqe": {
+   "q": "Que veut dire le préfixe grec <strong>a</strong> ou <strong>an</strong>, qu'on trouve dans amoral, anormal, analphabète et anonyme ?"
+  },
+  "q5jriob": {
+   "q": "Que veut dire le préfixe grec <strong>dys</strong>, qu'on trouve dans dyslexie et dysfonctionnement ?"
+  },
+  "qkmdzjf": {
+   "q": "Le préfixe <strong>anté</strong>, comme dans antérieur, veut dire « avant ». Que veut dire le préfixe <strong>anti</strong>, comme dans antivol ?"
+  },
+  "ql4imjl": {
+   "q": "Un adjectif employé comme adverbe, après un verbe, comme dans <em>sentir bon, coûter cher, parler fort</em>, s'accorde-t-il ?"
   }
  },
  "ajouts": []
