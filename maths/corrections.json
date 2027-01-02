@@ -1,7 +1,7 @@
 {
  "app": "maths",
- "atelier": "v32",
- "maj": "2027-01-01T22:19:19.823Z",
+ "atelier": "v34",
+ "maj": "2027-01-02T14:34:51.515Z",
  "racines": [
   "QUIZ",
   "ARCHI_QUESTIONS",
@@ -1764,9 +1764,16 @@
    "imgQ": [],
    "imgC": [
     [
-     "Tour Eiffel Wikimedia Commons.jpg",
-     "La tour Eiffel, vue du Champ-de-Mars"
+     "Exposition Universelle de Paris 1889 - Universitäts- und Landesbibliothek Darmstadt.jpg",
+     "Affiche illustrée (chromolithographie) de l'Exposition universelle de Paris de 1889"
+    ],
+    [
+     "Gustave Eiffel 1888 Nadar2.jpg",
+     "Gustave Eiffel photographié par Nadar en 1888"
     ]
+   ],
+   "sansImages": [
+    "c:f:tour eiffel wikimedia commons"
    ]
   },
   "q9cnjvm": {
@@ -1830,6 +1837,20 @@
    "f": [
     "Elle a été construite pour les Jeux olympiques de Paris",
     "Elle a été construite pour le couronnement d'un roi"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Gustave Eiffel 1888 Nadar2.jpg",
+     "Gustave Eiffel photographié par Nadar en 1888"
+    ],
+    [
+     "Exposition Universelle de Paris 1889 - Universitäts- und Landesbibliothek Darmstadt.jpg",
+     "Affiche illustrée (chromolithographie) de l'Exposition universelle de Paris de 1889"
+    ]
+   ],
+   "sansImages": [
+    "c:f:tour eiffel wikimedia commons"
    ]
   },
   "q1mwk8tm": {
@@ -1844,6 +1865,20 @@
    "f": [
     "Elle est construite en pierre",
     "Elle est construite en bois"
+   ],
+   "p": "La tour Eiffel est construite en <strong>fer</strong>, comme les ponts que Gustave Eiffel a conçus.",
+   "x": "Ce matériau est solide et assez léger pour monter très haut. Le fer doit être repeint régulièrement pour ne pas rouiller.",
+   "e": "<span class=\"mnemo-phrase\">La tour Eiffel est construite en <strong>fer</strong>, comme les ponts que Gustave Eiffel a conçus.</span> Ce matériau est solide et assez léger pour monter très haut. Le fer doit être repeint régulièrement pour ne pas rouiller.",
+   "imgQ": [],
+   "imgC": [
+    [
+     "Tour Eiffel Wikimedia Commons.jpg",
+     "La tour Eiffel, vue du Champ-de-Mars"
+    ],
+    [
+     "Garabit.jpg",
+     "Viaduc de Garabit, pont ferroviaire en acier construit par Gustave Eiffel entre 1880 et 1884. Avec ses 565 mètres de long, le pont enjambe la rivière Truyère dans le Cantal, en France, à une altitude de 95 mètres."
+    ]
    ]
   },
   "q1se10vs": {
@@ -2762,19 +2797,42 @@
    ]
   },
   "q1fu71ip": {
-   "imgQ": [
+   "imgQ": [],
+   "imgC": [
     [
-     "Tour Eiffel Wikimedia Commons.jpg",
-     "La tour Eiffel, vue du Champ-de-Mars"
+     "Exposition Universelle de Paris 1889 - Universitäts- und Landesbibliothek Darmstadt.jpg",
+     "Affiche illustrée (chromolithographie) de l'Exposition universelle de Paris de 1889"
+    ],
+    [
+     "Gustave Eiffel 1888 Nadar2.jpg",
+     "Gustave Eiffel photographié par Nadar en 1888"
     ]
    ],
-   "imgC": []
+   "sansImages": [
+    "c:f:tour eiffel wikimedia commons"
+   ]
   },
   "q1rlqmkr": {
    "q": "Dans <em>Le Petit Prince</em>, que demande le petit garçon au pilote de lui dessiner ?"
   },
   "q18zgr2w": {
    "q": "Dans <em>Le Petit Prince</em>, qu'aiment les grandes personnes, selon le narrateur ?"
+  },
+  "q1vonrbi": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Gustave Eiffel 1888 Nadar2.jpg",
+     "Gustave Eiffel photographié par Nadar en 1888"
+    ],
+    [
+     "Garabit.jpg",
+     "Viaduc de Garabit, pont ferroviaire en acier construit par Gustave Eiffel entre 1880 et 1884. Avec ses 565 mètres de long, le pont enjambe la rivière Truyère dans le Cantal, en France, à une altitude de 95 mètres."
+    ]
+   ],
+   "sansImages": [
+    "c:f:buste eiffel par bourdelle"
+   ]
   }
  },
  "ajouts": []

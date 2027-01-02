@@ -10524,10 +10524,10 @@
    ]
   },
   "qbxlm21": {
-   "r": "Non, c'est de la matière invisible",
+   "r": "Non, l'air est invisible",
    "f": [
-    "C'est du vide",
-    "C'est un liquide"
+    "Oui, l'air est rouge",
+    "Oui, l'air est toujours blanc"
    ]
   },
   "q1dfdynt": {
@@ -17204,6 +17204,1019 @@
    "p": "Une glace à la vanille oubliée au soleil <strong>fond</strong>.",
    "x": "La chaleur du soleil fait fondre la glace, qui passe de l'état solide à l'état liquide et coule sur le cornet. Si on la remettait au congélateur, elle redeviendrait solide.",
    "e": "<span class=\"mnemo-phrase\">Une glace à la vanille oubliée au soleil <strong>fond</strong>.</span> La chaleur du soleil fait fondre la glace, qui passe de l'état solide à l'état liquide et coule sur le cornet. Si on la remettait au congélateur, elle redeviendrait solide."
+  },
+  "q36f8hz": {
+   "r": "Il garde sa forme",
+   "f": [
+    "Il prend la forme du verre",
+    "Il coule au fond comme de l'eau et s'étale"
+   ]
+  },
+  "q1nvv2ym": {
+   "r": "Il garde sa forme",
+   "f": [
+    "Il prend la forme du verre",
+    "Il coule au fond comme de l'eau et s'étale"
+   ]
+  },
+  "qngatzl": {
+   "r": "Il redevient solide",
+   "f": [
+    "Il reste liquide pour toujours",
+    "Il devient de l'eau"
+   ]
+  },
+  "qumehns": {
+   "r": "Il redevient solide",
+   "f": [
+    "Il reste liquide pour toujours",
+    "Il devient de l'eau"
+   ]
+  },
+  "q1xafyxw": {
+   "r": "Elle fond et coule",
+   "f": [
+    "Elle devient plus dure",
+    "Elle se transforme en sable"
+   ]
+  },
+  "q15twshp": {
+   "r": "Elle fond et coule",
+   "f": [
+    "Elle devient plus dure",
+    "Elle se transforme en sable"
+   ]
+  },
+  "q115wzyu": {
+   "r": "Elle est la même",
+   "f": [
+    "Elle est plus grande dans le verre",
+    "Elle est plus grande dans l'assiette"
+   ]
+  },
+  "q1iz3l1r": {
+   "r": "Elle est la même",
+   "f": [
+    "Elle est plus grande dans le verre",
+    "Elle est plus grande dans l'assiette"
+   ]
+  },
+  "qr96jhd": {
+   "r": "La glace fond",
+   "f": [
+    "La glace gèle",
+    "La glace bout"
+   ]
+  },
+  "q4la9by": {
+   "r": "La glace fond",
+   "f": [
+    "La glace gèle",
+    "La glace bout"
+   ]
+  },
+  "q1v87j1g": {
+   "r": "L'eau gèle",
+   "f": [
+    "L'eau fond",
+    "L'eau bout"
+   ]
+  },
+  "q1tsi0gr": {
+   "r": "L'eau gèle",
+   "f": [
+    "L'eau fond",
+    "L'eau bout"
+   ]
+  },
+  "q15jm30r": {
+   "r": "Il fond",
+   "f": [
+    "Il grossit",
+    "Il reste un glaçon pour toujours"
+   ]
+  },
+  "q1j27bbo": {
+   "r": "Il fond",
+   "f": [
+    "Il grossit",
+    "Il reste un glaçon pour toujours"
+   ]
+  },
+  "q155saq2": {
+   "r": "L'eau s'évapore",
+   "f": [
+    "L'eau gèle",
+    "L'eau tombe dans le sol"
+   ]
+  },
+  "q1whp2t": {
+   "r": "L'eau s'évapore",
+   "f": [
+    "L'eau gèle",
+    "L'eau tombe dans le sol"
+   ]
+  },
+  "qgrz4av": {
+   "r": "Il augmente",
+   "f": [
+    "Il diminue",
+    "Il ne change pas"
+   ]
+  },
+  "q1jnfqe0": {
+   "r": "Il augmente",
+   "f": [
+    "Il diminue",
+    "Il ne change pas"
+   ]
+  },
+  "q1ai40dt": {
+   "r": "Elle est pleine d'air",
+   "f": [
+    "Elle ne contient rien du tout"
+   ]
+  },
+  "q68n9lx": {
+   "r": "Elle est pleine d'air",
+   "f": [
+    "Elle ne contient rien du tout"
+   ]
+  },
+  "q1xbyqee": {
+   "r": "Le piston revient en arrière",
+   "f": [
+    "Le piston reste enfoncé",
+    "Le piston sort de la seringue"
+   ]
+  },
+  "q139floy": {
+   "r": "Le piston revient en arrière",
+   "f": [
+    "Le piston reste enfoncé",
+    "Le piston sort de la seringue"
+   ]
+  },
+  "qdx84ze": {
+   "r": "Il fait bouger l'air",
+   "f": [
+    "Il chauffe l'air",
+    "Il fait de la lumière"
+   ]
+  },
+  "q2x4x72": {
+   "r": "Il fait bouger l'air",
+   "f": [
+    "Il chauffe l'air",
+    "Il fait de la lumière"
+   ]
+  },
+  "qpqzrj4": {
+   "r": "Il monte",
+   "f": [
+    "Il descend",
+    "Il reste toujours au sol"
+   ]
+  },
+  "qqpkhg4": {
+   "r": "Il monte",
+   "f": [
+    "Il descend",
+    "Il reste toujours au sol"
+   ]
+  },
+  "qxnf27d": {
+   "r": "Ils peuvent servir à produire de l'électricité",
+   "f": [
+    "Ils peuvent servir à fabriquer de l'essence",
+    "Ils ne servent à rien du tout"
+   ]
+  },
+  "q1gs88jq": {
+   "r": "Ils peuvent servir à produire de l'électricité",
+   "f": [
+    "Ils peuvent servir à fabriquer de l'essence",
+    "Ils ne servent à rien du tout"
+   ]
+  },
+  "qde44nn": {
+   "r": "On pédale plus vite",
+   "f": [
+    "On freine",
+    "On arrête de pédaler"
+   ]
+  },
+  "qa90rb0": {
+   "r": "On pédale plus vite",
+   "f": [
+    "On freine",
+    "On arrête de pédaler"
+   ]
+  },
+  "q1t9fcwe": {
+   "r": "Elle finit par s'arrêter",
+   "f": [
+    "Elle finit par accélérer toute seule",
+    "Elle roule pour toujours"
+   ]
+  },
+  "q2zsyqp": {
+   "r": "Elle finit par s'arrêter",
+   "f": [
+    "Elle finit par accélérer toute seule",
+    "Elle roule pour toujours"
+   ]
+  },
+  "q1qh2d7d": {
+   "r": "Il avance vers nous",
+   "f": [
+    "Il s'éloigne",
+    "Il s'envole"
+   ]
+  },
+  "q6yecxi": {
+   "r": "Il avance vers nous",
+   "f": [
+    "Il s'éloigne",
+    "Il s'envole"
+   ]
+  },
+  "qelbju6": {
+   "r": "Cela montre qu'elle se reproduit",
+   "f": [
+    "Cela montre qu'elle respire",
+    "Cela montre qu'elle se nourrit"
+   ]
+  },
+  "q1jywa4y": {
+   "r": "Cela montre qu'elle se reproduit",
+   "f": [
+    "Cela montre qu'elle respire",
+    "Cela montre qu'elle se nourrit"
+   ]
+  },
+  "q1y4mtao": {
+   "r": "Il finit toujours par mourir",
+   "f": [
+    "Il finit par devenir une pierre",
+    "Il reste pareil pour toujours"
+   ]
+  },
+  "q1oiukdo": {
+   "r": "Il finit toujours par mourir",
+   "f": [
+    "Il finit par devenir une pierre",
+    "Il reste pareil pour toujours"
+   ]
+  },
+  "q9k3gb3": {
+   "r": "Oui, il est toujours vivant",
+   "f": [
+    "Non, il est mort",
+    "Non, il est devenu un objet"
+   ]
+  },
+  "q2cyzxv": {
+   "r": "Oui, il est toujours vivant",
+   "f": [
+    "Non, il est mort",
+    "Non, il est devenu un objet"
+   ]
+  },
+  "q1qm4gwj": {
+   "r": "Il retarde l'endormissement",
+   "f": [
+    "Il aide à s'endormir",
+    "Il n'a aucun effet"
+   ]
+  },
+  "q1d0qs7k": {
+   "r": "Il retarde l'endormissement",
+   "f": [
+    "Il aide à s'endormir",
+    "Il n'a aucun effet"
+   ]
+  },
+  "q7lwqf8": {
+   "r": "Elle ne repousse pas",
+   "f": [
+    "Elle repousse l'année suivante",
+    "Elle repousse toujours deux fois"
+   ]
+  },
+  "q1try7b": {
+   "r": "Elle ne repousse pas",
+   "f": [
+    "Elle repousse l'année suivante",
+    "Elle repousse toujours deux fois"
+   ]
+  },
+  "q9mltco": {
+   "r": "Elle augmente",
+   "f": [
+    "Elle diminue",
+    "Elle reste toujours pareille"
+   ]
+  },
+  "q1eccakb": {
+   "r": "Elle augmente",
+   "f": [
+    "Elle diminue",
+    "Elle reste toujours pareille"
+   ]
+  },
+  "qkydpxh": {
+   "r": "La graine germe",
+   "f": [
+    "La graine fleurit",
+    "La graine fane"
+   ]
+  },
+  "q1xxmjq4": {
+   "r": "La graine germe",
+   "f": [
+    "La graine fleurit",
+    "La graine fane"
+   ]
+  },
+  "q6k7fzt": {
+   "r": "Ils deviennent très nombreux",
+   "f": [
+    "Ils disparaissent aussi",
+    "Ils ne changent pas"
+   ]
+  },
+  "q1kspl9b": {
+   "r": "Ils deviennent très nombreux",
+   "f": [
+    "Ils disparaissent aussi",
+    "Ils ne changent pas"
+   ]
+  },
+  "qy37o4t": {
+   "r": "Elles servent à déchirer la viande",
+   "f": [
+    "Elles servent à brouter l'herbe",
+    "Elles servent à casser des noix"
+   ]
+  },
+  "q1ftz9u3": {
+   "r": "Elles servent à déchirer la viande",
+   "f": [
+    "Elles servent à brouter l'herbe",
+    "Elles servent à casser des noix"
+   ]
+  },
+  "q1m23ekv": {
+   "r": "Elles lui servent à écraser l'herbe",
+   "f": [
+    "Elles lui servent à attraper des souris",
+    "Elles lui servent à déchirer la viande"
+   ]
+  },
+  "quqe44p": {
+   "r": "Elles lui servent à écraser l'herbe",
+   "f": [
+    "Elles lui servent à attraper des souris",
+    "Elles lui servent à déchirer la viande"
+   ]
+  },
+  "q1cf7g63": {
+   "r": "Il faut le garder secret",
+   "f": [
+    "Il faut le dire à tout le monde",
+    "Il faut l'écrire sur l'écran"
+   ]
+  },
+  "q1nsmqog": {
+   "r": "Il faut le garder secret",
+   "f": [
+    "Il faut le dire à tout le monde",
+    "Il faut l'écrire sur l'écran"
+   ]
+  },
+  "qvmn17f": {
+   "r": "Il faut tourner",
+   "f": [
+    "Il faut glisser",
+    "Il faut sauter"
+   ]
+  },
+  "q18mggu7": {
+   "r": "Il faut tourner",
+   "f": [
+    "Il faut glisser",
+    "Il faut sauter"
+   ]
+  },
+  "q1kle1ev": {
+   "r": "On attend",
+   "f": [
+    "On traverse en courant",
+    "On traverse doucement"
+   ]
+  },
+  "q26fg95": {
+   "r": "On attend",
+   "f": [
+    "On traverse en courant",
+    "On traverse doucement"
+   ]
+  },
+  "q1v243fk": {
+   "r": "Il s'est dissous",
+   "f": [
+    "Il a disparu",
+    "Il s'est évaporé"
+   ]
+  },
+  "q1yfagyk": {
+   "r": "Il s'est dissous",
+   "f": [
+    "Il a disparu",
+    "Il s'est évaporé"
+   ]
+  },
+  "q1d7swva": {
+   "r": "Il sert à transmettre une information",
+   "f": [
+    "Il sert à produire de l'énergie",
+    "Il sert à mesurer une masse"
+   ]
+  },
+  "q18zx0wo": {
+   "r": "Elle devient plus grave",
+   "f": [
+    "Elle devient plus aiguë",
+    "Elle disparaît"
+   ]
+  },
+  "q1cy3y04": {
+   "r": "Elle devient plus grave",
+   "f": [
+    "Elle devient plus aiguë",
+    "Elle disparaît"
+   ]
+  },
+  "q1s1h4px": {
+   "r": "Il sert à se déplacer",
+   "f": [
+    "Il sert à avoir une belle couleur",
+    "Il sert à faire du bruit"
+   ]
+  },
+  "qkhpv2": {
+   "r": "Il sert à se déplacer",
+   "f": [
+    "Il sert à avoir une belle couleur",
+    "Il sert à faire du bruit"
+   ]
+  },
+  "q18hfcu4": {
+   "r": "Elle fournit l'énergie électrique",
+   "f": [
+    "Elle éclaire",
+    "Elle protège les doigts"
+   ]
+  },
+  "qty9ftj": {
+   "r": "Elle fournit l'énergie électrique",
+   "f": [
+    "Elle éclaire",
+    "Elle protège les doigts"
+   ]
+  },
+  "q1vj689o": {
+   "r": "Elle sert à indiquer l'heure",
+   "f": [
+    "Elle sert à être en or",
+    "Elle sert à faire tic-tac"
+   ]
+  },
+  "q18kbx13": {
+   "r": "Elle sert à indiquer l'heure",
+   "f": [
+    "Elle sert à être en or",
+    "Elle sert à faire tic-tac"
+   ]
+  },
+  "quo5f9h": {
+   "r": "Oui, l'ordre est important",
+   "f": [
+    "Non, l'ordre n'a aucune importance"
+   ]
+  },
+  "qbtsbhi": {
+   "r": "Oui, l'ordre est important",
+   "f": [
+    "Non, l'ordre n'a aucune importance"
+   ]
+  },
+  "q19kw5p0": {
+   "r": "Elle se conserve",
+   "f": [
+    "Elle augmente",
+    "Elle diminue"
+   ]
+  },
+  "q1t5qn7d": {
+   "r": "Elle se conserve",
+   "f": [
+    "Elle augmente",
+    "Elle diminue"
+   ]
+  },
+  "qmz6faa": {
+   "r": "Elle reste la même",
+   "f": [
+    "Elle augmente aussi",
+    "Elle diminue"
+   ]
+  },
+  "qser5mj": {
+   "r": "Elle reste la même",
+   "f": [
+    "Elle augmente aussi",
+    "Elle diminue"
+   ]
+  },
+  "qplljnt": {
+   "r": "Elle ne s'allume pas",
+   "f": [
+    "Elle s'allume quand même",
+    "Elle brille plus fort"
+   ]
+  },
+  "q7qsjea": {
+   "r": "Elle ne s'allume pas",
+   "f": [
+    "Elle s'allume quand même",
+    "Elle brille plus fort"
+   ]
+  },
+  "qm1584w": {
+   "r": "Elle devient plus grande",
+   "f": [
+    "Elle devient plus petite",
+    "Elle ne change pas"
+   ]
+  },
+  "qz6zdw4": {
+   "r": "Elle devient plus grande",
+   "f": [
+    "Elle devient plus petite",
+    "Elle ne change pas"
+   ]
+  },
+  "q3nun4j": {
+   "r": "Elle augmente",
+   "f": [
+    "Elle diminue",
+    "Elle ne change pas"
+   ]
+  },
+  "q1m49yms": {
+   "r": "Elle augmente",
+   "f": [
+    "Elle diminue",
+    "Elle ne change pas"
+   ]
+  },
+  "qwxlw4v": {
+   "r": "Il faut s'échauffer progressivement",
+   "f": [
+    "Il faut courir très vite tout de suite",
+    "Il faut manger beaucoup juste avant"
+   ]
+  },
+  "q7bhdew": {
+   "r": "Il faut s'échauffer progressivement",
+   "f": [
+    "Il faut courir très vite tout de suite",
+    "Il faut manger beaucoup juste avant"
+   ]
+  },
+  "q1l8u232": {
+   "r": "Il sert à acquérir l'information",
+   "f": [
+    "Il sert à convertir l'énergie",
+    "Il sert à transmettre le mouvement"
+   ]
+  },
+  "q1ofc8se": {
+   "r": "Il sert à acquérir l'information",
+   "f": [
+    "Il sert à convertir l'énergie",
+    "Il sert à transmettre le mouvement"
+   ]
+  },
+  "q1d85nj4": {
+   "r": "Elle sert à traiter l'information",
+   "f": [
+    "Elle sert à alimenter en énergie",
+    "Elle sert à convertir l'énergie"
+   ]
+  },
+  "q1rn3rf4": {
+   "r": "Elle sert à traiter l'information",
+   "f": [
+    "Elle sert à alimenter en énergie",
+    "Elle sert à convertir l'énergie"
+   ]
+  },
+  "q16yw569": {
+   "r": "Elle sert à alimenter en énergie",
+   "f": [
+    "Elle sert à traiter l'information",
+    "Elle sert à acquérir l'information"
+   ]
+  },
+  "q7haiap": {
+   "r": "Elle sert à alimenter en énergie",
+   "f": [
+    "Elle sert à traiter l'information",
+    "Elle sert à acquérir l'information"
+   ]
+  },
+  "qlt31ps": {
+   "r": "Ils servent à transmettre le mouvement",
+   "f": [
+    "Ils servent à acquérir l'information",
+    "Ils servent à alimenter en énergie"
+   ]
+  },
+  "qg7nn9c": {
+   "r": "Ils servent à transmettre le mouvement",
+   "f": [
+    "Ils servent à acquérir l'information",
+    "Ils servent à alimenter en énergie"
+   ]
+  },
+  "q4uurtk": {
+   "r": "Il sert à communiquer une information",
+   "f": [
+    "Il sert à convertir l'énergie",
+    "Il sert à alimenter"
+   ]
+  },
+  "q1njqx2g": {
+   "r": "Il sert à communiquer une information",
+   "f": [
+    "Il sert à convertir l'énergie",
+    "Il sert à alimenter"
+   ]
+  },
+  "qi724fh": {
+   "r": "Elle reste la même",
+   "f": [
+    "Elle diminue",
+    "Elle augmente"
+   ]
+  },
+  "q16nd6qj": {
+   "r": "Elle reste la même",
+   "f": [
+    "Elle diminue",
+    "Elle augmente"
+   ]
+  },
+  "qb9u9t0": {
+   "r": "Elle est la même",
+   "f": [
+    "Elle s'additionne",
+    "Elle est nulle"
+   ]
+  },
+  "q2a1dhd": {
+   "r": "Elle est la même",
+   "f": [
+    "Elle s'additionne",
+    "Elle est nulle"
+   ]
+  },
+  "qy6a9zk": {
+   "r": "Il peut abîmer l'audition",
+   "f": [
+    "Il est sans danger",
+    "Il est inaudible"
+   ]
+  },
+  "qujx9ql": {
+   "r": "Il peut abîmer l'audition",
+   "f": [
+    "Il est sans danger",
+    "Il est inaudible"
+   ]
+  },
+  "q136uzhn": {
+   "r": "Il sert à distribuer l'énergie",
+   "f": [
+    "Il sert à convertir l'énergie",
+    "Il sert à acquérir l'information"
+   ]
+  },
+  "q1ehlxvk": {
+   "r": "Il sert à distribuer l'énergie",
+   "f": [
+    "Il sert à convertir l'énergie",
+    "Il sert à acquérir l'information"
+   ]
+  },
+  "qkio0n5": {
+   "r": "Il garde sa forme",
+   "f": [
+    "Il prend la forme du récipient",
+    "Il coule entre les doigts"
+   ]
+  },
+  "qe3ccq4": {
+   "r": "Elle s'évapore",
+   "f": [
+    "Elle gèle",
+    "Elle se condense"
+   ]
+  },
+  "q1b5h4sr": {
+   "r": "Il meurt",
+   "f": [
+    "Il ne change jamais",
+    "Il devient un objet"
+   ]
+  },
+  "q4bwmp9": {
+   "r": "Il coupe le circuit",
+   "f": [
+    "Il allume l'ampoule",
+    "Il recharge la pile"
+   ]
+  },
+  "qsg7ay4": {
+   "r": "Il se dissout",
+   "f": [
+    "Il fond",
+    "Il s'évapore"
+   ]
+  },
+  "q3jcag6": {
+   "r": "Il sert à transmettre une information",
+   "f": [
+    "Il sert à produire de l'énergie"
+   ]
+  },
+  "q1iiyx4p": {
+   "r": "Elle augmente",
+   "f": [
+    "Elle diminue",
+    "Elle ne change pas"
+   ]
+  },
+  "qnt8aa4": {
+   "r": "Elles se transforment",
+   "f": [
+    "Elles ne changent jamais",
+    "Elles disparaissent toutes"
+   ]
+  },
+  "q13giqlp": {
+   "r": "Ils se conservent",
+   "f": [
+    "Ils disparaissent",
+    "Ils se créent"
+   ]
+  },
+  "q1q6p8bm": {
+   "r": "Elles s'additionnent",
+   "f": [
+    "Elles sont égales",
+    "Elles sont nulles"
+   ]
+  },
+  "qve6p8g": {
+   "r": "Elle se conserve",
+   "f": [
+    "Elle augmente",
+    "Elle diminue"
+   ]
+  },
+  "q17os0na": {
+   "r": "Elle reste la même",
+   "f": [
+    "Elle devient six fois plus petite",
+    "Elle devient nulle"
+   ]
+  },
+  "qr3e7jf": {
+   "r": "Il agit",
+   "f": [
+    "Il dort",
+    "Il disparaît"
+   ]
+  },
+  "qzr0gvs": {
+   "r": "Il doit couper le courant",
+   "f": [
+    "Il doit allumer toutes les lampes",
+    "Il doit mouiller les câbles"
+   ]
+  },
+  "q1qvjuse": {
+   "r": "Ils permettent de plier les doigts",
+   "f": [
+    "Ils permettent de tourner la tête",
+    "Ils permettent de marcher"
+   ]
+  },
+  "qa1qbld": {
+   "r": "Il sert à allumer et éteindre",
+   "f": [
+    "Il sert à éclairer",
+    "Il sert à protéger"
+   ]
+  },
+  "q1dcge5x": {
+   "r": "Il sert à protéger",
+   "f": [
+    "Il sert à éclairer",
+    "Il sert à fournir l'énergie"
+   ]
+  },
+  "qje1vek": {
+   "r": "Cela veut dire utiliser moins d'emballages",
+   "f": [
+    "Cela veut dire jeter plus souvent",
+    "Cela veut dire brûler ses déchets"
+   ]
+  },
+  "q1qje5zd": {
+   "r": "Il faut remuer",
+   "f": [
+    "Il faut attendre sans bouger",
+    "Il faut ajouter du sable"
+   ]
+  },
+  "q1nt9xcz": {
+   "r": "Non, l'air est invisible",
+   "f": [
+    "Oui, l'air est rouge",
+    "Oui, l'air est toujours blanc"
+   ]
+  },
+  "q4qu853": {
+   "r": "Le chat est vivipare",
+   "f": [
+    "Le chat est ovipare"
+   ]
+  },
+  "q13b1t2s": {
+   "r": "Le merle est ovipare",
+   "f": [
+    "Le merle est vivipare"
+   ]
+  },
+  "q11hsbdd": {
+   "r": "Oui, il est conducteur, c'est pour cela que l'électricité est dangereuse",
+   "f": [
+    "Non, il est parfaitement isolant"
+   ]
+  },
+  "qdn21sg": {
+   "r": "Non, le bois sec est isolant",
+   "f": [
+    "Oui, le bois sec est conducteur"
+   ]
+  },
+  "qvl7ijh": {
+   "r": "Oui, les bactéries sont des êtres vivants",
+   "f": [
+    "Non, les bactéries ne sont pas vivantes"
+   ]
+  },
+  "q3vcmmq": {
+   "r": "Oui, c'est un protocole",
+   "f": [
+    "Non, c'est un capteur",
+    "Non, c'est un ordinateur"
+   ]
+  },
+  "q17cywm0": {
+   "r": "Oui, elle se produit par hasard",
+   "f": [
+    "Non, elle se produit toujours exprès",
+    "Elle se produit seulement au soleil"
+   ]
+  },
+  "q11te7ft": {
+   "r": "Oui, ce sont les mêmes atomes",
+   "f": [
+    "Non, ils changent tous",
+    "Non, ils disparaissent"
+   ]
+  },
+  "qtj8dpv": {
+   "r": "Le vinaigre est acide",
+   "f": [
+    "Le vinaigre est basique",
+    "Le vinaigre est neutre"
+   ]
+  },
+  "qb07duz": {
+   "r": "L'eau de Javel est basique",
+   "f": [
+    "L'eau de Javel est acide",
+    "L'eau de Javel est neutre"
+   ]
+  },
+  "q12jbise": {
+   "r": "Oui, il peut en subir plusieurs",
+   "f": [
+    "Non, il n'en subit qu'une seule",
+    "Seulement s'il est en bois"
+   ]
+  },
+  "q1whft4t": {
+   "r": "Oui, elle est formée d'une seule cellule",
+   "f": [
+    "Non, elle a des milliards de cellules",
+    "Non, ce n'est pas un être vivant"
+   ]
+  },
+  "q1gb25yx": {
+   "r": "Non, elle n'a pas de noyau",
+   "f": [
+    "Oui, elle en a deux",
+    "Oui, elle en a un seul"
+   ]
+  },
+  "q1ymzvwq": {
+   "r": "Oui, ce sont des vertébrés",
+   "f": [
+    "Non, ce ne sont pas des vertébrés",
+    "Seulement les grenouilles"
+   ]
+  },
+  "qw76ewa": {
+   "r": "Oui, il est conducteur, c'est pour cela que l'électricité est dangereuse",
+   "f": [
+    "Non, il est parfaitement isolant"
+   ]
+  },
+  "q1eck763": {
+   "r": "Non, le bois sec est isolant",
+   "f": [
+    "Oui, le bois sec est conducteur"
+   ]
+  },
+  "q1s74ohv": {
+   "r": "Non, elle en consomme très peu",
+   "f": [
+    "Oui, elle en consomme énormément",
+    "Elle n'en consomme pas du tout"
+   ]
+  },
+  "q1lch13": {
+   "r": "Oui, elle produit sa propre lumière",
+   "f": [
+    "Non, c'est un objet diffusant",
+    "Non, elle ne produit pas de lumière"
+   ]
+  },
+  "q1hs58zt": {
+   "r": "Oui, tous sont des vertébrés",
+   "f": [
+    "Non, pas tous",
+    "Seulement ceux qui volent"
+   ]
+  },
+  "q16tnwne": {
+   "r": "Oui, c'est un décomposeur",
+   "f": [
+    "Non, c'est un prédateur",
+    "Non, c'est une plante"
+   ]
+  },
+  "q18ggmh0": {
+   "r": "Oui, elle laisse passer le courant",
+   "f": [
+    "Non, jamais"
+   ]
+  },
+  "q1xa6o6h": {
+   "r": "Le chat est vivipare",
+   "f": [
+    "Le chat est ovipare"
+   ]
+  },
+  "q1ut3te2": {
+   "r": "Le merle est ovipare",
+   "f": [
+    "Le merle est vivipare"
+   ]
+  },
+  "q123jst0": {
+   "r": "La plupart sont vivipares",
+   "f": [
+    "La plupart sont ovipares"
+   ]
   }
  },
  "ajouts": []

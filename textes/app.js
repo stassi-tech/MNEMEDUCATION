@@ -70,7 +70,7 @@
          la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
          Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v71';
+const APP_VERSION = 'v72';
 
 
 const $ = (id) => document.getElementById(id);
@@ -393,7 +393,7 @@ function chargePronPubliee(base) {
 }
 const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /* v104 : quelques règles générales, valables pour tous les textes, avant la table des mots */
-const LETTRE_DITE = { a: 'a', b: 'bé', c: 'cé', d: 'dé', e: 'eu', é: 'é', è: 'è', ê: 'ê', f: 'èf', g: 'jé', h: 'ache', i: 'i', î: 'i', j: 'ji', k: 'ka', l: 'èl', m: 'èm', n: 'èn', o: 'o', ô: 'ô', p: 'pé', q: 'ku', r: 'èr', s: 'èss', t: 'té', u: 'u', û: 'u', v: 'vé', w: 'double vé', x: 'iks', y: 'i grec', z: 'zèd', ç: 'cé cédille', â: 'â' };
+const LETTRE_DITE = { a: 'a', b: 'bé', c: 'sé', d: 'dé', e: 'eu', é: 'é', è: 'è', ê: 'ê', f: 'èf', g: 'jé', h: 'ache', i: 'i', î: 'i', j: 'ji', k: 'ka', l: 'èl', m: 'èm', n: 'èn', o: 'o', ô: 'ô', p: 'pé', q: 'ku', r: 'èr', s: 'èss', t: 'té', u: 'u', û: 'u', v: 'vé', w: 'double vé', x: 'iks', y: 'i grec', z: 'zèd', ç: 'sé cédille', â: 'â' };
 const GENT_NOMS = new Set(['argent', 'agent', 'agents', 'urgent', 'sergent', 'régent', 'négligent', 'intelligent', 'diligent', 'indulgent', 'émergent', 'gent', 'entregent', 'contingent', 'tangent', 'convergent', 'divergent']);
 function reglesPrononciation(out) {
   /* 28 déc. 2026 (Stéphane : « certains acquis », « deux ans » lus sans liaison, « deux anes ») : liaison en z obligatoire */
@@ -465,7 +465,7 @@ const VOICE_STYLES = {
    (-oser, -tion, ad-), les crochets des sons ([è]) et les flèches, avant de lui donner le texte */
 /* 3 déc. 2026 : une lettre citée seule se dit par son nom : « on double le m. » était lu « on double le monsieur »
    (M. = monsieur). On ne touche qu'aux lettres entre guillemets ou après « le, du, un, au, double… ». */
-const NOMS_LETTRES = { b: 'bé', c: 'cé', d: 'dé', f: 'èf', g: 'gé', h: 'ache', j: 'ji', k: 'ka', l: 'èl', m: 'èm', n: 'èn', p: 'pé', q: 'ku', r: 'èr', s: 'esse', t: 'té', v: 'vé', w: 'double vé', x: 'ixe', y: 'i grec', z: 'zèd' };
+const NOMS_LETTRES = { b: 'bé', c: 'sé', d: 'dé', f: 'èf', g: 'gé', h: 'ache', j: 'ji', k: 'ka', l: 'èl', m: 'èm', n: 'èn', p: 'pé', q: 'ku', r: 'èr', s: 'esse', t: 'té', v: 'vé', w: 'double vé', x: 'ixe', y: 'i grec', z: 'zèd' };
 const nomLettre = (l) => NOMS_LETTRES[l.toLowerCase()] || l;
 /* 7 déc. 2026 : une terminaison citée (« er », « ez », « ent »…) s'épelle lettre par lettre ; « œ » se dit « o, e collés » */
 const GROUPES_EPELES = new Set(['er', 'ez', 'ent', 'nt', 'ts', 'ds', 'ss', 'rr', 'll', 'mm', 'nn', 'tt', 'pp', 'ff', 'cc', 'gg', 'gu', 'qu', 'ch', 'ph', 'th', 'sc', 'eau', 'eaux', 'aux', 'oeu', 'œu']);
