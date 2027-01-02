@@ -1,7 +1,7 @@
 {
  "app": "textes",
  "atelier": "v34",
- "maj": "2027-01-02T09:04:18.526Z",
+ "maj": "2027-01-02T09:13:09.741Z",
  "racines": [
   "TEXTES",
   "NARRATEURS",
@@ -1533,6 +1533,16 @@
    "f": [
     "Elle a écrit le plus de lettres au roi Louis XIV",
     "Elle a écrit le plus de lettres à son mari"
+   ],
+   "sansImages": [
+    "c:f:n 15 robert nanteuil portrait de la marquise de sévigné pastel musée carnavalet paris cp1477"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Marquise de sevignee.jpg",
+     "Claude Lefèbvre, \"Marie de Rabutin-Chantal, marquise de Sévigné\", 1655"
+    ]
    ]
   },
   "q5szrnp": {
@@ -7258,6 +7268,25 @@
   "qw6ptlh": {
    "sansImages": [
     "c:f:pierre auguste renoir country dance google art project"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Ballet de la nuit 1653.jpg",
+     "Henri de Gissey, \"Louis XIV dans Le Ballet de la nuit, ballet royal dansé dans la salle du Petit-Bourbon en février 1653\""
+    ]
+   ]
+  },
+  "q1epmuth": {
+   "sansImages": [
+    "c:f:n 15 robert nanteuil portrait de la marquise de sévigné pastel musée carnavalet paris cp1477"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Marquise de sevignee.jpg",
+     "Claude Lefèbvre, \"Marie de Rabutin-Chantal, marquise de Sévigné\", 1655"
+    ]
    ]
   }
  },
