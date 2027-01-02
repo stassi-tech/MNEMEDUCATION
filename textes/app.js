@@ -70,7 +70,7 @@
          la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
          Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v75';
+const APP_VERSION = 'v76';
 
 
 const $ = (id) => document.getElementById(id);
@@ -475,13 +475,14 @@ const VOICE_STYLES = {
 const NOMS_LETTRES = { b: 'bé', c: 'sé', d: 'dé', f: 'èf', g: 'gé', h: 'ache', j: 'ji', k: 'ka', l: 'èl', m: 'èm', n: 'èn', p: 'pé', q: 'ku', r: 'èr', s: 'esse', t: 'té', v: 'vé', w: 'double vé', x: 'ixe', y: 'i grec', z: 'zèd' };
 const nomLettre = (l) => NOMS_LETTRES[l.toLowerCase()] || l;
 /* 7 déc. 2026 : une terminaison citée (« er », « ez », « ent »…) s'épelle lettre par lettre ; « œ » se dit « o, e collés » */
-const GROUPES_EPELES = new Set(['er', 'ez', 'ent', 'nt', 'ts', 'ds', 'ss', 'rr', 'll', 'mm', 'nn', 'tt', 'pp', 'ff', 'cc', 'gg', 'gu', 'qu', 'ch', 'ph', 'th', 'sc', 'eau', 'eaux', 'aux', 'oeu', 'œu']);
+/* 2 janv. 2027 (Stéphane, O1248 : « quand la voix explique une terminaison, elle ne doit pas dire « est », mais « a, i, s » ») */
+const GROUPES_EPELES = new Set(['ais', 'ait', 'aient', 'ai', 'ons', 'ions', 'iez', 'er', 'ez', 'ent', 'nt', 'ts', 'ds', 'ss', 'rr', 'll', 'mm', 'nn', 'tt', 'pp', 'ff', 'cc', 'gg', 'gu', 'qu', 'ch', 'ph', 'th', 'sc', 'eau', 'eaux', 'aux', 'oeu', 'œu']);
 const NOM_LETTRE_EPELEE = (l) => ({ e: 'e', a: 'a', i: 'i', o: 'o', u: 'u', y: 'i grec', é: 'é', è: 'è' }[l] || NOMS_LETTRES[l] || l);
 function groupesEpeles(t) {
   return String(t || '')
     .replace(/«[\s\u00a0\u202f]*(?:<[^>]+>)*(œ)(?:<\/[^>]+>)*[\s\u00a0\u202f]*»/gi, '« o, e collés »')
     .replace(/(?<![\p{L}])(?:<[^>]+>)*œ(?:<\/[^>]+>)*(?![\p{L}])/gu, 'o, e collés')
-    .replace(/«[\s\u00a0\u202f]*(?:<[^>]+>)*([a-zœ]{2,4})(?:<\/[^>]+>)*[\s\u00a0\u202f]*»/gi, (m, g) => (GROUPES_EPELES.has(g.toLowerCase()) ? `« ${[...g.toLowerCase()].map(NOM_LETTRE_EPELEE).join(', ')} »` : m));
+    .replace(/«[\s\u00a0\u202f]*(?:<[^>]+>)*([a-zœ]{2,5})(?:<\/[^>]+>)*[\s\u00a0\u202f]*»/gi, (m, g) => (GROUPES_EPELES.has(g.toLowerCase()) ? `« ${[...g.toLowerCase()].map(NOM_LETTRE_EPELEE).join(', ')} »` : m));
 }
 function lettresDites(t) {
   return groupesEpeles(t)

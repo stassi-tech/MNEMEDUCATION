@@ -1,7 +1,7 @@
 {
  "app": "textes",
  "atelier": "v34",
- "maj": "2027-01-02T16:13:00.599Z",
+ "maj": "2027-01-02T21:31:03.196Z",
  "racines": [
   "TEXTES",
   "NARRATEURS",
@@ -1532,6 +1532,13 @@
    "f": [
     "Elle raconte la guerre de Troie et la colère d'Achille",
     "Elle raconte la fondation de Rome"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Auguste Leloir - Homère.jpg",
+     "Jean-Baptiste Auguste Leloir, \"Homère\", 1841"
+    ]
    ]
   },
   "q1f9j29i": {
@@ -1541,13 +1548,14 @@
     "Ils s'appelaient des comédiens"
    ],
    "sansImages": [
-    "c:f:homer herma louvre ma5053"
+    "c:f:homer herma louvre ma5053",
+    "c:f:homère déifié dit aussi l apothéose d homère jean auguste dominique ingres musée du louvre peintures inv 5417 c 196"
    ],
    "imgQ": [],
    "imgC": [
     [
-     "Homère déifié, dit aussi L'apothéose d'Homère - Jean-Auguste Dominique Ingres - Musée du Louvre Peintures INV 5417 ; C 196.jpg",
-     " Jean-Auguste-Dominique Ingres, \"L’Apothéose d’Homère\", 1827"
+     "Auguste Leloir - Homère.jpg",
+     "Jean-Baptiste Auguste Leloir, \"Homère\", 1841"
     ]
    ]
   },
@@ -1557,7 +1565,14 @@
     "C'est la force",
     "C'est la naïveté"
    ],
-   "q": "Dans « L'Odyssée », d'Homère, quelle est la principale qualité d'Ulysse ?"
+   "q": "Dans « L'Odyssée », d'Homère, quelle est la principale qualité d'Ulysse ?",
+   "imgQ": [],
+   "imgC": [
+    [
+     "Auguste Leloir - Homère.jpg",
+     "Jean-Baptiste Auguste Leloir, \"Homère\", 1841"
+    ]
+   ]
   },
   "q1f4wswb": {
    "r": "Elle a écrit le plus de lettres à sa fille",
@@ -1727,7 +1742,14 @@
     "Il en a deux",
     "Il en a trois"
    ],
-   "q": "Dans « L'Odyssée », d'Homère, combien d'yeux a le cyclope Polyphème ?"
+   "q": "Dans « L'Odyssée », d'Homère, combien d'yeux a le cyclope Polyphème ?",
+   "imgQ": [],
+   "imgC": [
+    [
+     "Auguste Leloir - Homère.jpg",
+     "Jean-Baptiste Auguste Leloir, \"Homère\", 1841"
+    ]
+   ]
   },
   "q1we5rdy": {
    "r": "C'est un monstre à tête de taureau",
@@ -2514,6 +2536,13 @@
    "f": [
     "C'est Ulysse lui-même",
     "C'est Troie"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Auguste Leloir - Homère.jpg",
+     "Jean-Baptiste Auguste Leloir, \"Homère\", 1841"
+    ]
    ]
   },
   "q1en797x": {
@@ -3669,6 +3698,13 @@
    "f": [
     "C'est Ulysse, qui dit « je »",
     "C'est la déesse Athéna"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Auguste Leloir - Homère.jpg",
+     "Jean-Baptiste Auguste Leloir, \"Homère\", 1841"
+    ]
    ]
   },
   "q1nuq2es": {
@@ -4082,6 +4118,13 @@
    "f": [
     "Ce sont des onomatopées",
     "Ce sont des didascalies"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Auguste Leloir - Homère.jpg",
+     "Jean-Baptiste Auguste Leloir, \"Homère\", 1841"
+    ]
    ]
   },
   "q16vt7x3": {
@@ -4552,6 +4595,13 @@
    "f": [
     "Il le demande à Ulysse",
     "Il le demande aux dieux de l'Olympe"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Auguste Leloir - Homère.jpg",
+     "Jean-Baptiste Auguste Leloir, \"Homère\", 1841"
+    ]
    ]
   },
   "q1978ck": {
@@ -4559,6 +4609,13 @@
    "f": [
     "Une tempête les a noyés",
     "Le Cyclope les a tous mangés"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Auguste Leloir - Homère.jpg",
+     "Jean-Baptiste Auguste Leloir, \"Homère\", 1841"
+    ]
    ]
   },
   "q1gkvoa8": {
@@ -4566,6 +4623,13 @@
    "f": [
     "C'est la magicienne Circé",
     "C'est sa femme Pénélope"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Auguste Leloir - Homère.jpg",
+     "Jean-Baptiste Auguste Leloir, \"Homère\", 1841"
+    ]
    ]
   },
   "quwwzn7": {
@@ -4580,6 +4644,13 @@
    "f": [
     "C'est un dieu de la mer",
     "C'est un navire"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Auguste Leloir - Homère.jpg",
+     "Jean-Baptiste Auguste Leloir, \"Homère\", 1841"
+    ]
    ]
   },
   "q1dowxzd": {
@@ -4593,6 +4664,10 @@
     [
      "Jakob Jordaens 009.jpg",
      "Ulysse dans la caverne de Polyphème, peint par Jacob Jordaens vers 1635"
+    ],
+    [
+     "Auguste Leloir - Homère.jpg",
+     "Jean-Baptiste Auguste Leloir, \"Homère\", 1841"
     ]
    ]
   },
@@ -4601,6 +4676,17 @@
    "f": [
     "Il veut lui faire plaisir",
     "Il veut le soigner"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Auguste Leloir - Homère.jpg",
+     "Jean-Baptiste Auguste Leloir, \"Homère\", 1841"
+    ],
+    [
+     "Constantin Hansen - Ulysses i kyklopen Polyphems hule - 1835.png",
+     "Constantin Hansen, \"Ulysse et le cyclope\", 1835"
+    ]
    ]
   },
   "qwqfcl4": {
@@ -4608,6 +4694,13 @@
    "f": [
     "C'est un trésor",
     "C'est un bateau"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Auguste Leloir - Homère.jpg",
+     "Jean-Baptiste Auguste Leloir, \"Homère\", 1841"
+    ]
    ]
   },
   "q1p9k5q9": {
@@ -4615,6 +4708,13 @@
    "f": [
     "Il le crève avec une épée",
     "Il le crève avec une lance de bronze"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Auguste Leloir - Homère.jpg",
+     "Jean-Baptiste Auguste Leloir, \"Homère\", 1841"
+    ]
    ]
   },
   "q19elajc": {
@@ -4622,6 +4722,13 @@
    "f": [
     "Il met en valeur la force",
     "Il met en valeur la beauté"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Auguste Leloir - Homère.jpg",
+     "Jean-Baptiste Auguste Leloir, \"Homère\", 1841"
+    ]
    ]
   },
   "qpkohky": {
@@ -7398,10 +7505,24 @@
    "q": "Dans le conte d'Alphonse Daudet « La Chèvre de monsieur Seguin », contre qui est-ce que la chèvre se bat ?"
   },
   "q1y5yz7m": {
-   "q": "Dans « L'Odyssée », d'Homère, quel dieu poursuit Ulysse de sa colère ?"
+   "q": "Dans « L'Odyssée », d'Homère, quel dieu poursuit Ulysse de sa colère ?",
+   "imgQ": [],
+   "imgC": [
+    [
+     "Auguste Leloir - Homère.jpg",
+     "Jean-Baptiste Auguste Leloir, \"Homère\", 1841"
+    ]
+   ]
   },
   "q155lbht": {
-   "q": "Dans « L'Odyssée », d'Homère, qui attend Ulysse pendant vingt ans ?"
+   "q": "Dans « L'Odyssée », d'Homère, qui attend Ulysse pendant vingt ans ?",
+   "imgQ": [],
+   "imgC": [
+    [
+     "Auguste Leloir - Homère.jpg",
+     "Jean-Baptiste Auguste Leloir, \"Homère\", 1841"
+    ]
+   ]
   },
   "q1kge3ao": {
    "q": "Quel grand écrivain a été le maître de Guy de Maupassant ?"
@@ -7416,7 +7537,17 @@
    "q": "Dans le tableau de Pieter Bruegel l'Ancien « Les Jeux d'enfants », quel jeu se joue les yeux bandés ?"
   },
   "q16vdm3l": {
-   "q": "Dans « L'Odyssée », d'Homère, quel nom est-ce qu'Ulysse donne au cyclope ?"
+   "q": "Dans « L'Odyssée », d'Homère, quel nom est-ce qu'Ulysse donne au cyclope ?",
+   "p": "Dans « L'Odyssée », d'Homère, Ulysse dit au Cyclope qu'il s'appelle <strong>Personne</strong>.",
+   "x": "Quand le Cyclope blessé appelle à l'aide en criant que « Personne » l'attaque, les autres cyclopes croient que tout va bien. La ruse d'Ulysse repose sur ce jeu de mots, et elle montre que l'intelligence peut vaincre la force brutale. « L'Odyssée » est une épopée attribuée au poète grec Homère, composée il y a plus de deux mille sept cents ans. Après dix ans de guerre à Troie, Ulysse, roi d'Ithaque, veut rentrer chez lui, mais il met dix ans à retrouver son île, car le dieu Poséidon le poursuit de sa colère. Il affronte le cyclope Polyphème, la magicienne Circé, les sirènes, et perd tous ses compagnons. Pendant ce temps, sa femme Pénélope résiste aux prétendants qui veulent prendre sa place. Revenu déguisé en mendiant, Ulysse les chasse et retrouve sa famille.",
+   "e": "<span class=\"mnemo-phrase\">Dans « L'Odyssée », d'Homère, Ulysse dit au Cyclope qu'il s'appelle <strong>Personne</strong>.</span> Quand le Cyclope blessé appelle à l'aide en criant que « Personne » l'attaque, les autres cyclopes croient que tout va bien. La ruse d'Ulysse repose sur ce jeu de mots, et elle montre que l'intelligence peut vaincre la force brutale. « L'Odyssée » est une épopée attribuée au poète grec Homère, composée il y a plus de deux mille sept cents ans. Après dix ans de guerre à Troie, Ulysse, roi d'Ithaque, veut rentrer chez lui, mais il met dix ans à retrouver son île, car le dieu Poséidon le poursuit de sa colère. Il affronte le cyclope Polyphème, la magicienne Circé, les sirènes, et perd tous ses compagnons. Pendant ce temps, sa femme Pénélope résiste aux prétendants qui veulent prendre sa place. Revenu déguisé en mendiant, Ulysse les chasse et retrouve sa famille.",
+   "imgQ": [],
+   "imgC": [
+    [
+     "Auguste Leloir - Homère.jpg",
+     "Jean-Baptiste Auguste Leloir, \"Homère\", 1841"
+    ]
+   ]
   },
   "qmmo81u": {
    "q": "Qui a peint le tableau « Ulysse se moquant de Polyphème » ?"
@@ -7497,6 +7628,87 @@
    "p": "Un alexandrin compte <strong>douze</strong> syllabes. C'est le vers le plus utilisé de la poésie française classique. On l'appelle ainsi à cause d'un ancien poème sur Alexandre le Grand.",
    "x": "« Demain, dès l'aube, à l'heure où blanchit la campagne » compte douze syllabes. Pour que le compte soit juste, il ne faut pas tenir compte des e muets devant voyelle (\"l'heure où\" se compte en deux syllabes) ni des e muets en fin de vers (\"campagne\" en fin de vers se compte en deux syllabes). Le rythme de l'alexandrin est un <strong>rythme 6//6</strong>, un légère pause devant marquer la séparation des deux <strong>hémistiches</strong>. « Demain, dès l'aube, à l'heure // où blanchit la campagne »",
    "e": "<span class=\"mnemo-phrase\">Un alexandrin compte <strong>douze</strong> syllabes. C'est le vers le plus utilisé de la poésie française classique. On l'appelle ainsi à cause d'un ancien poème sur Alexandre le Grand.</span> « Demain, dès l'aube, à l'heure où blanchit la campagne » compte douze syllabes. Pour que le compte soit juste, il ne faut pas tenir compte des e muets devant voyelle (\"l'heure où\" se compte en deux syllabes) ni des e muets en fin de vers (\"campagne\" en fin de vers se compte en deux syllabes). Le rythme de l'alexandrin est un <strong>rythme 6//6</strong>, un légère pause devant marquer la séparation des deux <strong>hémistiches</strong>. « Demain, dès l'aube, à l'heure // où blanchit la campagne »"
+  },
+  "qz9bcow": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Auguste Leloir - Homère.jpg",
+     "Jean-Baptiste Auguste Leloir, \"Homère\", 1841"
+    ]
+   ]
+  },
+  "q1kis4tg": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Auguste Leloir - Homère.jpg",
+     "Jean-Baptiste Auguste Leloir, \"Homère\", 1841"
+    ]
+   ]
+  },
+  "q1t23gcz": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Auguste Leloir - Homère.jpg",
+     "Jean-Baptiste Auguste Leloir, \"Homère\", 1841"
+    ]
+   ]
+  },
+  "q945v9w": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Auguste Leloir - Homère.jpg",
+     "Jean-Baptiste Auguste Leloir, \"Homère\", 1841"
+    ]
+   ]
+  },
+  "qf4zjg2": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Auguste Leloir - Homère.jpg",
+     "Jean-Baptiste Auguste Leloir, \"Homère\", 1841"
+    ]
+   ]
+  },
+  "q1tyh0ho": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Auguste Leloir - Homère.jpg",
+     "Jean-Baptiste Auguste Leloir, \"Homère\", 1841"
+    ]
+   ]
+  },
+  "q1tkh1rf": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Auguste Leloir - Homère.jpg",
+     "Jean-Baptiste Auguste Leloir, \"Homère\", 1841"
+    ]
+   ]
+  },
+  "q1ydcbjp": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Auguste Leloir - Homère.jpg",
+     "Jean-Baptiste Auguste Leloir, \"Homère\", 1841"
+    ]
+   ]
+  },
+  "q1b2802d": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Auguste Leloir - Homère.jpg",
+     "Jean-Baptiste Auguste Leloir, \"Homère\", 1841"
+    ]
+   ]
   }
  },
  "ajouts": []

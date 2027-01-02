@@ -1,7 +1,7 @@
 {
  "app": "ortho",
  "atelier": "v34",
- "maj": "2027-01-02T14:39:58.987Z",
+ "maj": "2027-01-02T16:21:35.727Z",
  "racines": [
   "B_MUETTE",
   "B_FAMILLES",
@@ -2047,7 +2047,8 @@
    "e": "C'est <strong>une leçon de français</strong>. Après la défaite de 1871, l'allemand doit être enseigné à la place. « La Dernière Classe » est un conte d'Alphonse Daudet, paru en 1873 dans les « Contes du lundi ». En 1871, après la défaite de la France contre la Prusse, l'Alsace est devenue allemande. Le petit Frantz arrive en retard à l'école, et il découvre que ce jour est le dernier cours de français, dès le lendemain, un maître allemand enseignera en allemand. Les anciens du village sont venus assister à la leçon. Monsieur Hamel, l'instituteur, parle de la beauté de la langue française, puis écrit au tableau « Vive la France ! »."
   },
   "qbio6oi": {
-   "q": "Je me<span class=\"mm-trou\">…</span> et je partis sans un mot."
+   "q": "Je me<span class=\"mm-trou\">…</span> et je partis sans un mot.",
+   "e": "Dans « Je me levai, puis je partis », ce sont des actions qui se suivent dans un récit. On emploie le passé simple. Pour les verbes en « er », le passé simple avec « je » se termine par « ai », sans « s » : je chantai, je fermai."
   },
   "qnxzc9x": {
    "p": "Il fait un gros <strong>effort</strong>.",
@@ -2569,6 +2570,51 @@
   },
   "qbkzgto": {
    "e": "L'étymologie de <strong>heure</strong> est le mot latin <em>hora</em>. Le <em>h</em> du latin est resté dans l'orthographe lexicale française, pour bien montrer qu'on passe du latin au français, comme dans les mots de la même famille : <em>horaire, horloge, horoscope</em>…"
+  },
+  "q54w3xr": {
+   "e": "Ici, il faut employer l'auxiliaire « avoir », conjugué avec ⟦Vous⟧ « vous ». Avec « vous », l'auxiliaire se termine par « ez » : vous av<strong>ez</strong> gagné."
+  },
+  "q12kr9x5": {
+   "e": "Dans « Pendant que tu jouais, je rangeais », ce sont deux actions qui durent en même temps, dans le passé. On emploie l'imparfait. Avec ⟦tu⟧ « tu », l'imparfait se termine par « ais » : tu jou<strong>ais</strong>."
+  },
+  "qtllj2d": {
+   "e": "Dans « Quand j'étais petit, je tombais souvent », c'est une habitude dans le passé. On emploie l'imparfait. Avec ⟦je⟧ « je », il se termine par « ais » : je tomb<strong>ais</strong>."
+  },
+  "q1vmwnd": {
+   "e": "Dans « Pendant les vacances, nous allions à la pêche », c'est une habitude dans le passé, à l'imparfait. Avec ⟦nous⟧ « nous », l'imparfait se termine par « ions » : nous all<strong>ions</strong>."
+  },
+  "q1lm5voy": {
+   "e": "Dans « Je fermai la porte, puis je vis le loup », ce sont des actions courtes qui se suivent dans un récit. On emploie le passé simple. Pour les verbes en « er », le passé simple avec « je » se termine par « ai », sans « s » : je chantai, je fermai."
+  },
+  "q1iw0veo": {
+   "e": "Dans « J'arrivai, puis je frappai », ce sont des actions qui se suivent dans un récit. On emploie le passé simple. Pour les verbes en « er », le passé simple avec « je » se termine par « ai », sans « s » : je chantai, je fermai."
+  },
+  "q13m3rlb": {
+   "e": "Dans « Le roi gouvernait pendant longtemps », c'est une action qui dure dans le passé. On emploie l'imparfait. Avec ⟦roi⟧ « le roi », c'est-à-dire « il », il se termine par « ait » : gouvern<strong>ait</strong>."
+  },
+  "qh8u4zo": {
+   "e": "Dans « Je lui dis, puis je partis », ce sont deux actions courtes qui se suivent dans le récit. On emploie le passé simple. Le passé simple de « dire », avec « je », s'écrit comme au présent : je di<strong>s</strong>."
+  },
+  "qfs7ypl": {
+   "e": "Dans « J'écrivis une lettre, puis je me couchai », ce sont deux actions qui se suivent. On emploie le passé simple. Le verbe « écrire » fait « j'écriv<strong>is</strong> », avec « is »."
+  },
+  "qwryglf": {
+   "e": "Dans « J'arrivai, je poussai la porte, j'entrai », ce sont des actions qui se suivent, une par une. On emploie le passé simple. Pour les verbes en « er », avec « je », il se termine par « ai » : je pouss<strong>ai</strong>."
+  },
+  "q12f1kjc": {
+   "e": "Dans « Pendant que je travaillais, il dormait », ce sont deux actions qui durent en même temps. C'est l'imparfait. À l'imparfait, avec « je », le verbe se termine par « ais »."
+  },
+  "q15ieclo": {
+   "e": "Dans « Je voulais te le dire depuis longtemps », c'est une envie qui a duré. C'est l'imparfait. À l'imparfait, avec « je », le verbe se termine par « ais »."
+  },
+  "qng4xh7": {
+   "e": "« Le soir » et « souvent » sont deux indices qui montrent que c'est une habitude du passé, qui se répétait. C'est l'imparfait. À l'imparfait, avec « je », le verbe se termine par « ais »."
+  },
+  "q1nimiqb": {
+   "e": "Dans « Je poussai la porte, et la lumière entra », c'est une action brève, au premier plan du récit. On emploie le passé simple. Avec « je », il se termine par « ai » : je pouss<strong>ai</strong>."
+  },
+  "q1m3owu6": {
+   "e": "« Pendant des années » et « chaque matin » sont deux indices qui montrent que c'est une habitude du passé. C'est l'imparfait : avec « je », il se termine par « ais »."
   }
  },
  "ajouts": []
