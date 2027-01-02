@@ -3853,14 +3853,15 @@
    ]
   },
   "q5bus9c": {
-   "p": "La face sombre de la rencontre avec l'Amérique, c'est <strong>la conquête et la mort de millions d'Amérindiens</strong>.",
-   "x": "Les Amérindiens meurent de la guerre, du travail forcé et surtout des maladies venues d'Europe. En un siècle, la population de l'Amérique s'effondre.",
-   "e": "<span class=\"mnemo-phrase\">La face sombre de la rencontre avec l'Amérique, c'est <strong>la conquête et la mort de millions d'Amérindiens</strong>.</span> Les Amérindiens meurent de la guerre, du travail forcé et surtout des maladies venues d'Europe. En un siècle, la population de l'Amérique s'effondre.",
+   "p": "La face sombre de la rencontre entre les Européens et l'Amérique des Amérindiens, c'est <strong>la conquête et la mort de millions d'Amérindiens</strong>.",
+   "x": "Après l'arrivée de Christophe Colomb, les Européens, surtout les Espagnols et les Portugais, conquièrent le continent. Les Amérindiens meurent de la guerre, du travail forcé et surtout des maladies venues d'Europe, contre lesquelles ils n'étaient pas protégés. En un siècle, la population de l'Amérique s'effondre.",
+   "e": "<span class=\"mnemo-phrase\">La face sombre de la rencontre entre les Européens et l'Amérique des Amérindiens, c'est <strong>la conquête et la mort de millions d'Amérindiens</strong>.</span> Après l'arrivée de Christophe Colomb, les Européens, surtout les Espagnols et les Portugais, conquièrent le continent. Les Amérindiens meurent de la guerre, du travail forcé et surtout des maladies venues d'Europe, contre lesquelles ils n'étaient pas protégés. En un siècle, la population de l'Amérique s'effondre.",
    "r": "C'est la conquête et la mort de millions d'Amérindiens",
    "f": [
     "C'est la disparition de toutes les caravelles de Christophe Colomb",
     "C'est la fermeture des ports européens à tout commerce"
-   ]
+   ],
+   "q": "Après l'arrivée de Christophe Colomb en 1492, quelle est la face sombre de la rencontre entre les Européens et l'Amérique des Amérindiens ?"
   },
   "q1cph35u": {
    "p": "La chrétienté se divise au XVIe siècle <strong>parce qu'avec la Réforme, les protestants se séparent de l'Église catholique</strong>.",

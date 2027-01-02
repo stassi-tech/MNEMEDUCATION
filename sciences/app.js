@@ -61,7 +61,7 @@
    v42 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v43 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v110';
+const APP_VERSION = 'v112';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -386,7 +386,7 @@ const LETTRE_DITE = { a: 'a', b: 'bé', c: 'cé', d: 'dé', e: 'eu', é: 'é', �
 const GENT_NOMS = new Set(['argent', 'agent', 'agents', 'urgent', 'sergent', 'régent', 'négligent', 'intelligent', 'diligent', 'indulgent', 'émergent', 'gent', 'entregent', 'contingent', 'tangent', 'convergent', 'divergent']);
 function reglesPrononciation(out) {
   /* 28 déc. 2026 (Stéphane : « certains acquis », « deux ans » lus sans liaison, « deux anes ») : liaison en z obligatoire */
-  out = String(out).replace(/(?<![\p{L}])(deux|trois|certains|certaines|plusieurs|quelques)\s+(?=[aeiouyàâéèêîïôûœ])/giu, (m, d) => `${({ deux: 'deu', trois: 'troi', certains: 'certain', certaines: 'certaine', plusieurs: 'plusieur', quelques: 'quelque' })[d.toLowerCase()] || d} z`);
+  out = String(out).replace(/(?<![\p{L}])(deux|trois|certains|certaines|plusieurs|quelques)\s+(?=[aeiouyàâéèêîïôûœ])(?!(?:a|à|est|était|avait|ont|eut|fut)(?![\p{L}])|a-t-|est-)/giu, (m, d) => `${({ deux: 'deu', trois: 'troi', certains: 'certain', certaines: 'certaine', plusieurs: 'plusieur', quelques: 'quelque' })[d.toLowerCase()] || d} z`);
   /* 26 déc. 2026 (Stéphane, question S33 : « il « disparaît » » se lisait « il… disparaît ») : la voix marque un silence à chaque
      guillemet. Autour d'un mot ou de quelques mots, ce silence coupe la phrase au mauvais endroit : on retire ces guillemets de ce
      qui est lu (l'écran ne change pas). Les longues citations gardent les leurs. */
@@ -3631,7 +3631,7 @@ plusCE(B_ETATS, [
   ["Lequel est un <strong>solide</strong> ?", "un livre", ["le lait", "l'huile"], "Le livre garde sa forme tout seul : c'est un <strong>solide</strong>. Le lait et l'huile coulent : ce sont des liquides.", ['classe', [e('pupitre', 50, 2.2), e('livre', 50, 1.4, {}, 150)]]],
   ["La <strong>neige</strong> est de l'eau. Dans quel état ?", "solide", ["liquide"], "La neige est faite de petits cristaux de glace : c'est de l'eau à l'état <strong>solide</strong>. Quand il fait plus chaud, elle fond.", ['neige', [e('bonhommeNeige', 50, 2)]], { n: 1 }],
   ["Qu\'est-ce qui arrive au chocolat fondu quand il refroidit ?", "redevient solide", ["reste liquide pour toujours", "devient de l'eau"], "En refroidissant, le chocolat fondu <strong>redevient solide</strong> : c'est comme ça qu'on fait des tablettes et des moulages.", [['cuisine', [e('casserole', 50, 2.6)]], ['cuisine', [e('frigo', 50, 1.8)]]], { n: 1 }],
-  ["Qu\'est-ce qui arrive à une <strong>glace à la vanille</strong> oubliée au soleil ?", "fond", ["devient plus dure", "grossit"], "La chaleur fait <strong>fondre</strong> la glace : elle devient liquide et coule.", ['plage', [e('soleil', 82, 1.2, {}, 40), e('glace', 45, 2)]]],
+  ["Qu\'est-ce qui arrive à une <strong>glace à la vanille</strong> oubliée au soleil ?", "fond", ["devient plus dure", "grossit"], "La chaleur fait <strong>fondre</strong> la glace : elle devient liquide et coule.", ['plage', [e('soleil', 82, 1.2, {}, 40), e('glace', 45, 2, { c: '#fbf0c2' })]]],
   ["Près de la flamme, qu'est-ce qui arrive à la <strong>cire</strong> d'une bougie allumée ?", "fond et coule", ["devient plus dure", "se transforme en sable"], "La chaleur de la flamme fait <strong>fondre</strong> la cire : elle devient liquide. En refroidissant, les coulures redeviennent solides.", ['maison', [e('table', 50, 2.4), e('bougie', 50, 2, {}, 131)]], { n: 1 }],
   ["On verse la même quantité d'eau dans un verre haut, puis dans une assiette. Qu'est-ce qu'on peut dire de la quantité d'eau ?", "est la même", ["est plus grande dans le verre", "est plus grande dans l'assiette"], "L'eau change de forme, mais pas de quantité : c'est <strong>la même</strong> eau. Elle paraît plus haute dans le verre parce qu'il est étroit.", ['cuisine', [e('table', 50, 2.6), e('verreEau', 36, 2, {}, 131), e('assiette', 66, 1.8, {}, 131)]], { n: 1 }],
   ["Quel instrument est-ce qu\'on utilise pour mesurer une quantité de liquide ?", "un verre doseur gradué", ["une règle", "un thermomètre"], "Le verre doseur a des <strong>graduations</strong> : on lit le niveau du liquide, en litres ou en millilitres.", ['cuisine', [e('table', 50, 2.4), e('verreEau', 50, 2, {}, 131), e('saladier', 72, 1.4, {}, 131)]], { n: 1 }],

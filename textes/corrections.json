@@ -718,7 +718,11 @@
    "f": [
     "Ils montrent qu'on pose une question",
     "Ils montrent que l'histoire est finie"
-   ]
+   ],
+   "q": "Dans un récit, que montrent les <strong>guillemets</strong> « … » ?",
+   "p": "Dans un récit, les guillemets montrent <strong>qu'un personnage parle</strong>.",
+   "x": "Les paroles des personnages sont placées entre guillemets. On les appelle le dialogue, et on trouve souvent un tiret quand un autre personnage prend la parole. Les guillemets servent aussi à écrire le titre d'un livre ou d'une œuvre.",
+   "e": "<span class=\"mnemo-phrase\">Dans un récit, les guillemets montrent <strong>qu'un personnage parle</strong>.</span> Les paroles des personnages sont placées entre guillemets. On les appelle le dialogue, et on trouve souvent un tiret quand un autre personnage prend la parole. Les guillemets servent aussi à écrire le titre d'un livre ou d'une œuvre."
   },
   "q1bold8i": {
    "r": "Il dit quelle sorte de texte c'est : conte, fable, roman policier…",

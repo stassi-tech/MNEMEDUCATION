@@ -52,7 +52,7 @@ function versLeTableau() {
    v122 : la voix traduit en phrases les « + » et les « = » des formules (voir formulesEnMots).
    v121 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation,
    fiche du joueur, scores) ; le choix droitier / gaucher est aussi dans Mes paramètres techniques.*/
-const APP_VERSION = 'v174';
+const APP_VERSION = 'v175';
 
 const $ = (id) => document.getElementById(id);
 
@@ -1006,7 +1006,7 @@ const LETTRE_DITE = { a: 'a', b: 'bé', c: 'cé', d: 'dé', e: 'eu', é: 'é', �
 const GENT_NOMS = new Set(['argent', 'agent', 'agents', 'urgent', 'sergent', 'régent', 'négligent', 'intelligent', 'diligent', 'indulgent', 'émergent', 'gent', 'entregent', 'contingent', 'tangent', 'convergent', 'divergent']);
 function reglesPrononciation(out) {
   /* 28 déc. 2026 (Stéphane : « certains acquis », « deux ans » lus sans liaison, « deux anes ») : liaison en z obligatoire */
-  out = String(out).replace(/(?<![\p{L}])(deux|trois|certains|certaines|plusieurs|quelques)\s+(?=[aeiouyàâéèêîïôûœ])/giu, (m, d) => `${({ deux: 'deu', trois: 'troi', certains: 'certain', certaines: 'certaine', plusieurs: 'plusieur', quelques: 'quelque' })[d.toLowerCase()] || d} z`);
+  out = String(out).replace(/(?<![\p{L}])(deux|trois|certains|certaines|plusieurs|quelques)\s+(?=[aeiouyàâéèêîïôûœ])(?!(?:a|à|est|était|avait|ont|eut|fut)(?![\p{L}])|a-t-|est-)/giu, (m, d) => `${({ deux: 'deu', trois: 'troi', certains: 'certain', certaines: 'certaine', plusieurs: 'plusieur', quelques: 'quelque' })[d.toLowerCase()] || d} z`);
   /* 26 déc. 2026 (Stéphane, question S33 : « il « disparaît » » se lisait « il… disparaît ») : la voix marque un silence à chaque
      guillemet. Autour d'un mot ou de quelques mots, ce silence coupe la phrase au mauvais endroit : on retire ces guillemets de ce
      qui est lu (l'écran ne change pas). Les longues citations gardent les leurs. */

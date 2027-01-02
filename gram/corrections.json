@@ -149,10 +149,10 @@
      "La Pierre de Rosette"
     ]
    ],
-   "q": "Quelle pierre a aidé Chamollion à déchiffrer les hiéroglyphes?",
+   "q": "Quelle pierre a aidé Champollion à déchiffrer les hiéroglyphes ?",
    "p": "C'est <strong>la pierre de Rosette</strong> qui l'a aidé à les déchiffrer.",
-   "x": "La pierre de Rosette porte le même texte en hiéroglyphes, en démotique et en grec. Or Champollion parlait le grec ce qui lui a permis de comprendre le sens des  hiéroglyphes ",
-   "e": "<span class=\"mnemo-phrase\">C'est <strong>la pierre de Rosette</strong> qui l'a aidé à les déchiffrer.</span> La pierre de Rosette porte le même texte en hiéroglyphes, en démotique et en grec. Or Champollion parlait le grec ce qui lui a permis de comprendre le sens des  hiéroglyphes"
+   "x": "La pierre de Rosette porte le même texte en hiéroglyphes, en démotique et en grec. Or Champollion connaissait le grec, ce qui lui a permis de comprendre le sens des hiéroglyphes.",
+   "e": "<span class=\"mnemo-phrase\">C'est <strong>la pierre de Rosette</strong> qui l'a aidé à les déchiffrer.</span> La pierre de Rosette porte le même texte en hiéroglyphes, en démotique et en grec. Or Champollion connaissait le grec, ce qui lui a permis de comprendre le sens des hiéroglyphes."
   },
   "qa93fnv": {
    "r": "Un texte composé de hiéroglyphes y a une traduction en grec",

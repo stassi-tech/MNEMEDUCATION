@@ -109,16 +109,25 @@
     }
     return false;
   };
+  const aSauter2 = (n) => { for (let e = n.parentNode; e && e.nodeType === 1; e = e.parentNode) { if (e.nodeName === 'TEXTAREA' || e.nodeName === 'INPUT' || e.isContentEditable) return true; } return false; };
   const GA = /«[\s\u00a0\u202f]*$/, GP = /^[\s\u00a0\u202f]*»/;
   /* v3 : un titre déjà en italique dans le texte de l'appli (<em>Summa</em>) est reconnu lui aussi, et mis entre guillemets */
   function traiteEm(el) {
-    if (el.classList.contains('mnemo-titre') || el.dataset.titre || el.closest('svg, button, textarea, .mnemo-titres-non, .mm-cours, .mj-livre, .mj-bloc, .hg-jaquette')) return;
+    if (el.classList.contains('mnemo-titre') || el.dataset.titre || el.closest('svg, button:not(.nature-button), textarea, .mnemo-titres-non, .mm-cours, .mj-livre, .mj-bloc, .hg-jaquette')) return;
     const t = norm(el.textContent.trim()); if (!t || !EXACT.test(t)) return;
     el.classList.add('mnemo-titre');
     const av = el.previousSibling, ap = el.nextSibling;
-    if (!(av && av.nodeType === 3 && GA.test(av.nodeValue)) && !(ap && ap.nodeType === 3 && GP.test(ap.nodeValue))) { el.before(document.createTextNode('«\u00a0')); el.after(document.createTextNode('\u00a0»')); }
+    if (!(av && av.nodeType === 3 && GA.test(av.nodeValue)) && !(ap && ap.nodeType === 3 && GP.test(ap.nodeValue))) { el.before(document.createTextNode('«\u202f')); el.after(document.createTextNode('\u202f»')); }
   }
+  /* v4 (2 janv. 2027, Stéphane : « les guillemets sont trop écartés du mot ») : dans un texte justifié, l'espace insécable
+     ordinaire s'étire comme les autres espaces ; l'espace fine insécable, elle, garde toujours la même petite largeur */
+  const FINE = /«[ \u00a0]+|[ \u00a0]+»/g;
   function traiteTexte(n) {
+    if (n.nodeValue && FINE.test(n.nodeValue) && !aSauter2(n)) { FINE.lastIndex = 0; n.nodeValue = n.nodeValue.replace(FINE, (m) => (m[0] === '«' ? '«\u202f' : '\u202f»')); }
+    FINE.lastIndex = 0;
+    /* v6 (2 janv. 2027, Stéphane, G17 : « hiéroglyphes? ») : en français, un point d'interrogation ou d'exclamation collé au mot
+       reçoit son espace fine insécable, au tableau et dans les boutons */
+    if (n.nodeValue && /\p{L}[?!]/u.test(n.nodeValue) && n.parentNode && n.parentNode.closest && n.parentNode.closest('#nat-sentence, .nature-button') && !aSauter2(n)) n.nodeValue = n.nodeValue.replace(/(\p{L})([?!])/gu, '$1\u202f$2');
     const s = n.nodeValue; if (!s || s.length < 3) return;
     RE.lastIndex = 0; if (!RE.test(s)) return;
     if (aSauter(n)) return;
@@ -130,12 +139,27 @@
       const dessin = n.parentNode.closest && n.parentNode.closest('.mj-livre, .mj-bloc, .hg-jaquette');
       const avant = frag.lastChild && frag.lastChild.nodeType === 3 ? frag.lastChild.nodeValue : s.slice(0, m.index);
       const guil = !dessin && !GA.test(avant);
-      if (guil) frag.appendChild(document.createTextNode('«\u00a0'));
+      if (guil) frag.appendChild(document.createTextNode('«\u202f'));
       frag.appendChild(em);
-      if (guil) frag.appendChild(document.createTextNode('\u00a0»'));
+      if (guil) frag.appendChild(document.createTextNode('\u202f»'));
       i = m.index + m[0].length;
     }
     if (i < s.length) frag.appendChild(document.createTextNode(s.slice(i)));
+    n.parentNode.replaceChild(frag, n);
+  }
+  /* v5 (2 janv. 2027, Stéphane, T1406 : « dans les boutons aussi, il faut mettre des guillemets, souligner les titres ») :
+     une réponse de la forme « Hamlet, de Shakespeare » ou « Le Cid, de Corneille » : le début est un titre d'œuvre. */
+  const OEUVRE_DE = /^([A-ZÀ-ÖØ-Þ0-9][^,«»]{1,70}?), (de |d['’])(?=[A-ZÀ-ÖØ-Þ])/;
+  function traiteBouton(b) {
+    if (!b || b.dataset.titreBouton) return; b.dataset.titreBouton = '1';
+    if (/\/ortho\//.test(location.pathname)) return;
+    const n = [...b.childNodes].find((x) => x.nodeType === 3 && x.nodeValue.trim());
+    if (!n || b.querySelector('.mnemo-titre')) return;
+    const m = OEUVRE_DE.exec(n.nodeValue.replace(/^\s+/, '')); if (!m) return;
+    const debut = n.nodeValue.match(/^\s*/)[0];
+    const em = document.createElement('em'); em.className = 'mnemo-titre'; em.textContent = m[1];
+    const frag = document.createDocumentFragment();
+    frag.append(document.createTextNode(`${debut}«\u202f`), em, document.createTextNode(`\u202f»${n.nodeValue.slice(debut.length + m[1].length)}`));
     n.parentNode.replaceChild(frag, n);
   }
   function parcourt(racine) {
@@ -144,6 +168,15 @@
     if (racine.nodeType !== 1 || SAUTE.has(racine.nodeName)) return;
     if (racine.matches && racine.matches('em, i, cite')) traiteEm(racine);
     if (racine.querySelectorAll) racine.querySelectorAll('em, i, cite').forEach(traiteEm);
+    if (racine.querySelectorAll) { if (racine.matches && racine.matches('.nature-button')) traiteBouton(racine); racine.querySelectorAll('.nature-button').forEach(traiteBouton); }
+    /* un bouton est une boîte « flex » : chaque morceau de texte y devient un bloc séparé par un grand écart ;
+       on regroupe le texte du bouton dans un seul morceau, pour que les guillemets restent collés au titre */
+    if (racine.querySelectorAll) [...(racine.matches && racine.matches('.nature-button') ? [racine] : []), ...racine.querySelectorAll('.nature-button')].forEach((b) => {
+      if (!b.querySelector(':scope > em.mnemo-titre')) return;
+      const sp = document.createElement('span'); sp.className = 'mm-bouton-texte';
+      while (b.firstChild) sp.appendChild(b.firstChild);
+      b.appendChild(sp);
+    });
     const w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT);
     const L2 = []; for (let n = w.nextNode(); n; n = w.nextNode()) L2.push(n);
     L2.forEach(traiteTexte);
@@ -161,11 +194,12 @@
   /* v3 (2 janv. 2027, Stéphane : « les titres, on les met maintenant entre guillemets, et on les souligne ») : partout, question,
      correction, légendes des images ; seuls les dessins de livres (jaquettes) gardent leur italique */
   st.textContent = 'em.mnemo-titre{font-style:normal !important;text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px;color:inherit !important;font-weight:inherit !important;font-family:inherit !important;}'
-    + ':is(.mj-livre,.mj-bloc,.hg-jaquette) em.mnemo-titre{font-style:italic !important;text-decoration:none}';
+    + ':is(.mj-livre,.mj-bloc,.hg-jaquette) em.mnemo-titre{font-style:italic !important;text-decoration:none}'
+    + '.nature-button em.mnemo-titre{display:inline !important}';
   (document.head || document.documentElement).appendChild(st);
   const go = () => { parcourt(document.body); obs.observe(document.body, { childList: true, subtree: true, characterData: true }); };
   if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
   /* un titre de la question (souligné par affichage.js) est aussi reconnu dans la correction et les légendes */
   const ajoute = (t) => { t = norm(String(t || '').trim()); if (t.length < 2 || t.length > 90 || EN_PLUS.has(t) || EXACT.test(t)) return; EN_PLUS.add(t); construit(); };
-  window.MNEMO_TITRES = { TITRES, ENTRE_GUILLEMETS, parcourt, ajoute, version: 'v3' };
+  window.MNEMO_TITRES = { TITRES, ENTRE_GUILLEMETS, parcourt, ajoute, version: 'v6' };
 })();

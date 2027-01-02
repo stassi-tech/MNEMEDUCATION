@@ -66,7 +66,7 @@
    v47 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v48 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v93';
+const APP_VERSION = 'v95';
 /* v66 (22 déc. 2026) : « Écris sous forme décimale : 10 puissance −4 » donnait 0 (le nombre était arrondi au millième) : on garde tous les chiffres après la virgule. */
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
@@ -389,7 +389,7 @@ const LETTRE_DITE = { a: 'a', b: 'bé', c: 'cé', d: 'dé', e: 'eu', é: 'é', �
 const GENT_NOMS = new Set(['argent', 'agent', 'agents', 'urgent', 'sergent', 'régent', 'négligent', 'intelligent', 'diligent', 'indulgent', 'émergent', 'gent', 'entregent', 'contingent', 'tangent', 'convergent', 'divergent']);
 function reglesPrononciation(out) {
   /* 28 déc. 2026 (Stéphane : « certains acquis », « deux ans » lus sans liaison, « deux anes ») : liaison en z obligatoire */
-  out = String(out).replace(/(?<![\p{L}])(deux|trois|certains|certaines|plusieurs|quelques)\s+(?=[aeiouyàâéèêîïôûœ])/giu, (m, d) => `${({ deux: 'deu', trois: 'troi', certains: 'certain', certaines: 'certaine', plusieurs: 'plusieur', quelques: 'quelque' })[d.toLowerCase()] || d} z`);
+  out = String(out).replace(/(?<![\p{L}])(deux|trois|certains|certaines|plusieurs|quelques)\s+(?=[aeiouyàâéèêîïôûœ])(?!(?:a|à|est|était|avait|ont|eut|fut)(?![\p{L}])|a-t-|est-)/giu, (m, d) => `${({ deux: 'deu', trois: 'troi', certains: 'certain', certaines: 'certaine', plusieurs: 'plusieur', quelques: 'quelque' })[d.toLowerCase()] || d} z`);
   /* 26 déc. 2026 (Stéphane, question S33 : « il « disparaît » » se lisait « il… disparaît ») : la voix marque un silence à chaque
      guillemet. Autour d'un mot ou de quelques mots, ce silence coupe la phrase au mauvais endroit : on retire ces guillemets de ce
      qui est lu (l'écran ne change pas). Les longues citations gardent les leurs. */
@@ -959,6 +959,24 @@ function figCercle(element, rot) {
   if (element === 'diametre') s += `<line x1="${Q[0]}" y1="${Q[1]}" x2="${P[0]}" y2="${P[1]}" stroke="${JAUNE}" stroke-width="5" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="3" fill="${CRAIE}"/>`;
   if (element === 'centre') s += `<circle cx="${cx}" cy="${cy}" r="8" fill="${JAUNE}"/>`;   /* 7 déc. 2026 : sans le petit trait jaune, qu'on prenait pour un rayon */
   return svgArdoise(300, 220, s, 'Un cercle');
+}
+
+/* 2 janv. 2027 (Stéphane, M584 : « il faut un schéma ») : la médiatrice d'un segment [AB] — la droite perpendiculaire
+   qui passe par le milieu I ; un point M de la médiatrice est à égale distance de A et de B (MA = MB). */
+function figMediatrice() {
+  const A = [60, 165], B = [260, 165], I = [160, 165], M = [160, 55];
+  const t = (x, y, txt, c = CRAIE, taille = 17, ancre = 'middle') => `<text x="${x}" y="${y}" text-anchor="${ancre}" dominant-baseline="middle" font-family="Comic Sans MS, Chalkboard SE, cursive" font-size="${taille}" font-weight="700" fill="${c}">${txt}</text>`;
+  const trait = (x, y) => `<line x1="${x - 4}" y1="${y + 7}" x2="${x + 4}" y2="${y - 7}" stroke="${CRAIE}" stroke-width="2.5"/>`;
+  let s = `<line x1="${I[0]}" y1="18" x2="${I[0]}" y2="205" stroke="${JAUNE}" stroke-width="4" stroke-linecap="round"/>`;
+  s += `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="${CRAIE}" stroke-width="3.5" stroke-linecap="round"/>`;
+  s += `<path d="M${I[0]} ${I[1] - 14} h14 v14" fill="none" stroke="${JAUNE}" stroke-width="2.5"/>`;   /* l'angle droit */
+  s += trait((A[0] + I[0]) / 2, A[1]) + trait((I[0] + B[0]) / 2, B[1]);   /* deux moitiés égales */
+  s += `<line x1="${M[0]}" y1="${M[1]}" x2="${A[0]}" y2="${A[1]}" stroke="${BLEU}" stroke-width="2.5" stroke-dasharray="7 6"/><line x1="${M[0]}" y1="${M[1]}" x2="${B[0]}" y2="${B[1]}" stroke="${BLEU}" stroke-width="2.5" stroke-dasharray="7 6"/>`;
+  s += `<text x="${(M[0] + A[0]) / 2 - 8}" y="${(M[1] + A[1]) / 2}" text-anchor="middle" font-size="16" fill="${BLEU}">//</text><text x="${(M[0] + B[0]) / 2 + 8}" y="${(M[1] + B[1]) / 2}" text-anchor="middle" font-size="16" fill="${BLEU}">//</text>`;
+  [A, B, I, M].forEach((p) => { s += `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="${CRAIE}"/>`; });
+  s += t(A[0] - 14, A[1], 'A') + t(B[0] + 14, B[1], 'B') + t(I[0] - 14, I[1] + 18, 'I') + t(M[0] - 16, M[1] - 4, 'M');
+  s += t(I[0] + 10, 24, 'médiatrice', JAUNE, 15, 'start');
+  return svgArdoise(320, 220, s, 'La médiatrice du segment [AB] : elle est perpendiculaire à [AB] et passe par son milieu I ; MA = MB');
 }
 
 /* --- les instruments de géométrie (pour les choix) --- */
@@ -3276,6 +3294,7 @@ function figureNotion(q) {
   const t = String(q || '').replace(/<[^>]+>/g, ' ').toLowerCase();
   const W = 320, H = 240;
   const tri = (a, b, c, L, o = {}) => figPolygone(centre(pointsTriangle(a, b, c, 34), W, H), L, o);
+  if (/médiatrice/.test(t)) return figMediatrice();
   if (/triangle équilatéral|triangles équilatéraux/.test(t)) return tri(4, 4, 4, ['4 cm', '4 cm', '4 cm'], { label: 'Un triangle équilatéral : 3 côtés de même longueur' });
   if (/triangle isocèle|triangles isocèles/.test(t)) return tri(3, 5, 5, ['5 cm', '3 cm', '5 cm'], { label: 'Un triangle isocèle : 2 côtés de même longueur' });
   if (/triangle rectangle|triangles rectangles/.test(t)) return figPolygone(centre([[0, 0], [170, 0], [0, -120]], W, H), null, { droits: [0], label: 'Un triangle rectangle : un angle droit' });
@@ -4006,6 +4025,8 @@ function repondu(juste) {
   document.querySelectorAll('#mm-zone button').forEach((b) => { b.disabled = true; if (!b.classList.contains('correct') && !b.classList.contains('wrong') && b.classList.contains('nature-button')) b.classList.add('faded'); });
   const inp = $('mm-input'); if (inp) { inp.readOnly = true; inp.classList.add(juste ? 'juste' : 'montree'); }
   $('mm-indice')?.classList.add('hidden');
+  /* 2 janv. 2027 : une question sur la médiatrice, d'où qu'elle vienne (quiz, savants, bilans), montre le schéma dans la correction */
+  if (!q.figureCorrection && !q.figure && /médiatrice/i.test(`${q.enonce || ''} ${q.rep || ''}`) && !document.querySelector('#nat-sentence svg')) q.figureCorrection = figMediatrice();
   if (q.figureCorrection) { const f = document.querySelector('#nat-sentence .mm-figure'); if (f) f.innerHTML = q.figureCorrection; else document.querySelector('#nat-sentence .mm-enonce')?.insertAdjacentHTML('afterend', `<span class="mm-figure">${q.figureCorrection}</span>`); }
   /* v12 : l'explication s'écrit sur le tableau, sous la question et la figure ; la marge garde la consigne,
      les réponses et les sorciers */

@@ -1130,6 +1130,9 @@ function sansInversion(texte) {
     /* v26 : la question (celles qui portent l'étiquette « Question de cours / de culture… ») est justifiée, avec un alinéa, comme la
        correction ; et dès que la correction s'affiche, la question prend la même taille de caractères qu'elle */
     + '.mm-enonce:has(> .mm-cours){text-align:justify;text-indent:1.6em}'
+    /* 2 janv. 2027 (Stéphane, H1673 sur téléphone : de grands trous entre les mots) : sur un écran étroit, le texte justifié
+       laisse des blancs énormes (« conquête    et    la ») ; on aligne à gauche, avec coupure des mots si besoin */
+    + '@media (max-width:699px){.mm-explic-tableau,.tx-explic,.mm-enonce:has(> .mm-cours),#nat-sentence .mm-enonce{text-align:left !important}}'
     + '.mm-enonce:has(> .mm-cours) *{text-indent:0}'
     /* v30 : l'étiquette est posée en « flottant » sur toute la largeur : la première ligne de la question est alors bien la
        première ligne du paragraphe, et l'alinéa s'y applique (avec une étiquette en bloc, le retrait tombait sur l'étiquette) */
@@ -1376,6 +1379,8 @@ function sansInversion(texte) {
     out = out.replace(/(?<![\p{L}\p{N},.\u00a0\u202f'’-])((?:\d{1,3}(?:[\u00a0\u202f ]\d{3})+|\d{1,3})|(?:[\p{L}]+-)*(?:un|deux|trois|cinq|six|sept|huit|neuf|dix|vingt|cent|cents))[ \u00a0]((?:h?)[aeiouyéèêâîôûœ][\p{L}'’-]*)/giu, (m, nb, mot) => {
       const w = mot.toLowerCase();
       if (PAS_NOM.has(w)) return m;
+      /* 2 janv. 2027 (Stéphane, H917 : « Ramsès II a-t-il » lu « Ramsès douze ») : pas de liaison collée devant un verbe */
+      if (/^(a|à|est|était|avait|ont|eut|fut|a-t-\p{L}+|est-\p{L}+)$/u.test(w)) return m;
       if (/^h/i.test(w) && !/^(heure|heures|habitant|habitants|homme|hommes|hectare|hectares|hôpital|hôpitaux|hiver|hivers|hélice|hélices|herbe|herbes|histoire|histoires|horloge|horloges)$/i.test(w)) return m;   /* h aspiré : pas de liaison */
       let lettres = nb;
       if (/\d/.test(nb)) {
@@ -1413,6 +1418,17 @@ function sansInversion(texte) {
         const r = ADJ[adj.toLowerCase()]; if (!r) return m;
         const c = adj[0] === adj[0].toUpperCase() ? r[0].toUpperCase() + r.slice(1) : r;
         return `${c}z${mot.replace(/^h/i, '')}`;
+      });
+    }
+    /* 2 janv. 2027 (Stéphane, M584 : « à égale distance des extrémités », la liaison n'est pas faite) : après les déterminants
+       au pluriel (des, les, ces, ses, mes, tes, aux), on écrit la liaison au début du mot qui suit, comme pour les adjectifs :
+       « des extrémités » → « des zextrémités ». Devant un h, seulement quand il est muet. */
+    {
+      const H_MUET2 = /^h(umain|omme|abitant|eure|istoire|iver|erbe|ôpital|ommage|onneur|uile|éritier|ôtel|abitude|ectare|orizon|ymne|uître|ypothèse|ippopotame)/i;
+      out = out.replace(/(?<![\p{L}'’-])(des|les|ces|ses|mes|tes|aux|Des|Les|Ces|Ses|Mes|Tes|Aux) ((?:h?)[aeiouyàâäéèêëîïôöùûüœæAEIOUYÀÂÉÈÊÎÔŒÆ][\p{L}'’-]*)/gu, (m, det, mot) => {
+        if (/^h/i.test(mot) && !H_MUET2.test(mot)) return m;
+        if (/^(un|une|onze|onzième|oui|ouistiti|yaourt|yoga|yeti|yéti)$/i.test(mot)) return m;
+        return `${det} z${mot.replace(/^h/i, '')}`;
       });
     }
     return out;
@@ -2085,16 +2101,19 @@ function sansInversion(texte) {
   else fetch(`${base}reglages-affichage.json`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then(pose).catch(() => {});
   const GUIL_AV = /«[\s\u00a0\u202f]*$/, GUIL_AP = /^[\s\u00a0\u202f]*»/;
   const ORTHO = /\/ortho\//.test(location.pathname);   /* en orthographe, l'italique marque le mot étudié, pas un titre */
+  const NON_TITRES = /^(le |la |l['’])?(Nautilus|Pourquoi-Pas ?\??|Titanic|Rocket|Victoria|Santa Maria|Mayflower|Beagle|Endeavour|Belem|Hermione|Homo sapiens|Homo erectus|Homo habilis|Canis lupus|Vacca|cuneus|dêmos|kratos|paries|gated community|Central Business District)$/i;
   function titres(racine) {
     if (ORTHO) return;
     (racine || document).querySelectorAll('#nat-sentence .mm-enonce em:not([data-titre]), #nat-sentence .mm-enonce i:not([data-titre]), #nat-sentence .mm-enonce cite:not([data-titre])').forEach((el) => {
       el.dataset.titre = '1';
       if (el.closest('.mm-cours, svg, button')) return;
+      /* 2 janv. 2027 (Stéphane, M666 : « le Nautilus n'est pas un titre ») : noms de bateaux, de machines, mots latins ou étrangers : l'italique reste, sans guillemets */
+      if (NON_TITRES.test(el.textContent.trim())) return;
       el.classList.add('mm-titre-q');
       try { window.MNEMO_TITRES && window.MNEMO_TITRES.ajoute(el.textContent); } catch (e) {}
       const av = el.previousSibling, ap = el.nextSibling;
       const dejaAv = av && av.nodeType === 3 && GUIL_AV.test(av.nodeValue), dejaAp = ap && ap.nodeType === 3 && GUIL_AP.test(ap.nodeValue);
-      if (!dejaAv && !dejaAp) { el.before(document.createTextNode('«\u00a0')); el.after(document.createTextNode('\u00a0»')); }
+      if (!dejaAv && !dejaAp) { el.before(document.createTextNode('«\u202f')); el.after(document.createTextNode('\u202f»')); }
     });
   }
   /* 1er janv. 2027 (Stéphane, O1386 : « la question paraît trop fine par rapport à la réponse ; question et réponse doivent

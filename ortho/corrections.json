@@ -2073,6 +2073,12 @@
      "John Ronald Reuel Tolkien — écrivain et philogiste — étudiant, janvier 1911"
     ]
    ]
+  },
+  "q1dgdzca": {
+   "q": "Que se passe-t-il si on se trompe d'une lettre dans une grille de mots croisés ?",
+   "p": "Si on se trompe d'une lettre dans une grille de mots croisés, <strong>le mot qui croise devient impossible à écrire</strong>.",
+   "x": "Dans une grille de mots croisés, chaque case appartient à deux mots, l'un horizontal et l'autre vertical. Une lettre fausse dans un mot bloque donc aussi le mot voisin, qui ne trouve plus ses lettres. C'est pourquoi il faut vérifier l'orthographe de chaque mot.",
+   "e": "<span class=\"mnemo-phrase\">Si on se trompe d'une lettre dans une grille de mots croisés, <strong>le mot qui croise devient impossible à écrire</strong>.</span> Dans une grille de mots croisés, chaque case appartient à deux mots, l'un horizontal et l'autre vertical. Une lettre fausse dans un mot bloque donc aussi le mot voisin, qui ne trouve plus ses lettres. C'est pourquoi il faut vérifier l'orthographe de chaque mot."
   }
  },
  "ajouts": []

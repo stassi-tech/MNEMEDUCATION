@@ -59,10 +59,19 @@ function pronOverrides(voice) {
   return hits.length ? Object.assign({}, ...hits.map((h) => PRON_PAR_VOIX[h])) : null;
 }
 const CLE = 'mnemo-prononciations-publiees';
+/* 2 janv. 2027 (Stéphane, H917 : « Jésus-Christ » réglé dans l'atelier phonétique, mais la voix gardait l'ancienne lecture) :
+   une écriture de l'atelier remplace celle du programme pour le même mot, même si les majuscules, l'apostrophe ou le « œ »
+   ne sont pas écrits pareil ; sinon l'ancienne écriture passait la première et le mot de l'atelier n'était plus reconnu. */
+const memeMot = (a, b) => String(a).toLowerCase().replace(/[’]/g, "'").replace(/œ/g, 'oe').replace(/æ/g, 'ae') === String(b).toLowerCase().replace(/[’]/g, "'").replace(/œ/g, 'oe').replace(/æ/g, 'ae');
 function applique(d) {
   if (!d || typeof d !== 'object') return;
+  Object.keys(d.c || {}).forEach((k) => { Object.keys(PRON_COMMUNE).forEach((k2) => { if (k2 !== k && memeMot(k, k2)) delete PRON_COMMUNE[k2]; }); });
   Object.assign(PRON_COMMUNE, d.c || {});
-  Object.entries(d.v || {}).forEach(([voix, table]) => { PRON_PAR_VOIX[voix] = Object.assign({}, PRON_PAR_VOIX[voix] || {}, table); });
+  Object.entries(d.v || {}).forEach(([voix, table]) => {
+    /* même chose pour une écriture réglée pour une seule voix : elle doit porter le même nom que le mot du programme */
+    const t2 = {}; Object.entries(table || {}).forEach(([k, v]) => { const k2 = Object.keys(PRON_COMMUNE).find((x) => memeMot(x, k)) || k; t2[k2] = v; });
+    PRON_PAR_VOIX[voix] = Object.assign({}, PRON_PAR_VOIX[voix] || {}, t2);
+  });
 }
 try { applique(JSON.parse(localStorage.getItem(CLE) || 'null')); } catch (e) {}
 delete PRON_COMMUNE['en amérique'];
@@ -160,7 +169,7 @@ function fix(text, voice) {
     return `${v} ${({ il: 'til', elle: 'telle', on: 'ton', ils: 'til', elles: 'telle' })[p]}`;
   });
   out = majAccents(inversionsDites(out, voice));
-  out = String(out).replace(/(?<![\p{L}])(deux|trois|certains|certaines|plusieurs|quelques)\s+(?=[aeiouyàâéèêîïôûœ])/giu, (m, d) => `${({ deux: 'deu', trois: 'troi', certains: 'certain', certaines: 'certaine', plusieurs: 'plusieur', quelques: 'quelque' })[d.toLowerCase()] || d} z`);
+  out = String(out).replace(/(?<![\p{L}])(deux|trois|certains|certaines|plusieurs|quelques)\s+(?=[aeiouyàâéèêîïôûœ])(?!(?:a|à|est|était|avait|ont|eut|fut)(?![\p{L}])|a-t-|est-)/giu, (m, d) => `${({ deux: 'deu', trois: 'troi', certains: 'certain', certaines: 'certaine', plusieurs: 'plusieur', quelques: 'quelque' })[d.toLowerCase()] || d} z`);
   const NB = '(?<![\\p{L}\\p{N}])', NA = '(?![\\p{L}\\p{N}])';
   const vo = pronOverrides(voice) || {};
   const keys = [...new Set([...Object.keys(PRON_COMMUNE), ...Object.keys(vo)])].sort((a, b) => b.length - a.length);
