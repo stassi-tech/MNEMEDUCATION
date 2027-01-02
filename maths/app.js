@@ -66,7 +66,7 @@
    v47 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v48 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v100';
+const APP_VERSION = 'v101';
 /* v66 (22 déc. 2026) : « Écris sous forme décimale : 10 puissance −4 » donnait 0 (le nombre était arrondi au millième) : on garde tous les chiffres après la virgule. */
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
@@ -316,7 +316,7 @@ const PRON_COMMUNE = {
   'océan indien': 'océan, Indien',
   'sœur': 'seur',
   /* 2 janv. 2027 (Stéphane, M155 : « disparaît » était lu « disaraît ») */
-  'disparaît': 'dispa-raît',
+  'disparaît': 'dispa-raît', 'disparaissent': 'dispa-raissent', 'disparaissait': 'dispa-raissait', 'disparaissaient': 'dispa-raissaient', 'disparaître': 'dispa-raître', 'disparaissant': 'dispa-raissant', 'disparu': 'dispa-ru', 'disparue': 'dispa-rue', 'disparus': 'dispa-rus', 'disparues': 'dispa-rues', 'disparition': 'dispa-rition', 'disparitions': 'dispa-ritions',
   'soeur': 'seur',
   'poisson': 'Pouasson',
   'paul': 'pol',

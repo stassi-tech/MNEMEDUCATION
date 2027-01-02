@@ -70,7 +70,7 @@
          la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
          Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v73';
+const APP_VERSION = 'v74';
 
 
 const $ = (id) => document.getElementById(id);
@@ -322,7 +322,7 @@ const PRON_COMMUNE = {
   'océan indien': 'océan, Indien',
   'sœur': 'seur',
   /* 2 janv. 2027 (Stéphane, M155 : « disparaît » était lu « disaraît ») */
-  'disparaît': 'dispa-raît',
+  'disparaît': 'dispa-raît', 'disparaissent': 'dispa-raissent', 'disparaissait': 'dispa-raissait', 'disparaissaient': 'dispa-raissaient', 'disparaître': 'dispa-raître', 'disparaissant': 'dispa-raissant', 'disparu': 'dispa-ru', 'disparue': 'dispa-rue', 'disparus': 'dispa-rus', 'disparues': 'dispa-rues', 'disparition': 'dispa-rition', 'disparitions': 'dispa-ritions',
   'soeur': 'seur',
   'poisson': 'Pouasson',
   'paul': 'pol',

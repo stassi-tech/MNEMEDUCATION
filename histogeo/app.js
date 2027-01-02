@@ -20,7 +20,7 @@
    v5 : la fiche du joueur ne s'ouvre plus toute seule ; s'il n'y en a pas encore ici, on reprend celle des autres
    applications de Mneméducation (même compte).
 */
-const APP_VERSION = 'v164';
+const APP_VERSION = 'v165';
 /* v51 (22 déc. 2026) : les questions « De quand date… » des quiz de cours (« Question de cours ») reçoivent l'explication de l'événement ; les questions de période de la frise disent ce qui ouvre et ferme la période. */
 
 const $ = (id) => document.getElementById(id);
@@ -288,7 +288,7 @@ const PRON_COMMUNE = {
   'océan indien': 'océan, Indien',
   'sœur': 'seur',
   /* 2 janv. 2027 (Stéphane, M155 : « disparaît » était lu « disaraît ») */
-  'disparaît': 'dispa-raît',
+  'disparaît': 'dispa-raît', 'disparaissent': 'dispa-raissent', 'disparaissait': 'dispa-raissait', 'disparaissaient': 'dispa-raissaient', 'disparaître': 'dispa-raître', 'disparaissant': 'dispa-raissant', 'disparu': 'dispa-ru', 'disparue': 'dispa-rue', 'disparus': 'dispa-rus', 'disparues': 'dispa-rues', 'disparition': 'dispa-rition', 'disparitions': 'dispa-ritions',
   'soeur': 'seur',
   'poisson': 'Pouasson',
   'paul': 'pol',

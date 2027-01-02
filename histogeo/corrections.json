@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v34",
- "maj": "2027-01-02T15:29:10.880Z",
+ "maj": "2027-01-02T15:40:45.761Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -8263,6 +8263,13 @@
    "f": [
     "On la détruit pour construire des stations de ski",
     "On la détruit pour creuser des polders"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Lacanja burn.JPG",
+     "La jungle brûlée pour l’agriculture dans le sud du Mexique."
+    ]
    ]
   },
   "q1wlwzz6": {
@@ -10811,14 +10818,16 @@
    "f": [
     "Il vient d'une grande ville",
     "Il vient d'une île déserte"
-   ]
+   ],
+   "e": "Il vient <strong>d'une toute petite planète</strong>, l'astéroïde B 612. Il y vit avec une rose. « Le Petit Prince » est un conte d'Antoine de Saint-Exupéry, paru en 1943. Un aviateur tombé en panne dans le désert du Sahara rencontre un petit garçon venu d'un astéroïde, où il a laissé une rose qu'il aime. Le petit prince raconte son voyage de planète en planète, où il a rencontré des adultes étranges, un roi, un vaniteux, un businessman, un allumeur de réverbères. Sur Terre, un renard lui apprend que « l'essentiel est invisible pour les yeux ». Le conte parle de l'amitié, de l'amour et de ce qui compte vraiment dans la vie."
   },
   "q1wvy98q": {
    "r": "Elle se passe dans un village d'Afrique",
    "f": [
     "Elle se passe dans une ville du Canada",
     "Elle se passe sur une île du Pacifique"
-   ]
+   ],
+   "e": "L'histoire se passe <strong>dans un village d'Afrique</strong>, menacé par la sorcière Karaba. Le film est de Michel Ocelot. « Kirikou et la sorcière » est un film d'animation de Michel Ocelot, sorti en 1998. Dans un village d'Afrique de l'Ouest, un tout petit garçon, Kirikou, naît en sachant déjà parler et marcher. La sorcière Karaba a asséché la source, volé l'or des femmes et fait disparaître les hommes du village. Kirikou, minuscule mais très malin, déjoue ses pièges l'un après l'autre. Il part voir le sage de la montagne et découvre pourquoi Karaba est si méchante. Il retire l'épine qui la faisait souffrir, et la sorcière redevient bonne."
   },
   "qn7o42s": {
    "r": "Elle vit dans les montagnes de Suisse",
@@ -10837,14 +10846,15 @@
      "Illustration pour Heidi, 1922"
     ]
    ],
-   "e": "Heidi vit <strong>dans les montagnes de Suisse</strong>, dans un chalet des Alpes. Le livre a été écrit par Johanna Spyri en 1880."
+   "e": "Heidi vit <strong>dans les montagnes de Suisse</strong>, dans un chalet des Alpes. Le livre a été écrit par Johanna Spyri en 1880. Heidi, une petite orpheline de cinq ans, est confiée à son grand-père, un vieil homme solitaire qui vit dans un chalet des Alpes. Elle l'apprivoise par sa joie de vivre et passe des jours heureux à garder les chèvres avec son ami Peter. Sa tante l'emmène pourtant à Francfort, pour tenir compagnie à Clara, une fillette riche qui ne peut pas marcher. Malade de tristesse, Heidi retrouve enfin la montagne, où Clara vient la rejoindre et réapprend à marcher."
   },
   "q19fy98g": {
    "r": "Il vit sur une île déserte",
    "f": [
     "Il vit dans une grande ville",
     "Il vit au sommet d'une montagne"
-   ]
+   ],
+   "e": "Robinson vit <strong>sur une île déserte</strong>, pendant de longues années. Il doit construire sa maison et trouver sa nourriture. « Robinson Crusoé » est un roman de l'Anglais Daniel Defoe, paru en 1719. Robinson, un jeune Anglais qui rêve d'aventures, fait naufrage et se retrouve seul sur une île déserte. Il récupère des outils sur l'épave, construit une maison, cultive du blé, élève des chèvres et tient un journal. Après des années de solitude, il sauve un homme que des cannibales voulaient manger, et il l'appelle Vendredi. Les deux hommes deviennent amis. Au bout de vingt-huit ans, un navire anglais le ramène enfin chez lui."
   },
   "qyb1w00": {
    "r": "C'est le maire ou l'un de ses adjoints",
@@ -10935,21 +10945,24 @@
    "f": [
     "Il se retrouve dans un désert d'Afrique",
     "Il se retrouve au pôle Nord"
-   ]
+   ],
+   "e": "Michael se retrouve <strong>sur une île du Pacifique</strong>, après être tombé de son bateau. Il y rencontre Kensuké, un vieux Japonais. « Le Royaume de Kensuké » est un roman de l'Anglais Michael Morpurgo, paru en 1999. Michael, onze ans, fait le tour du monde en voilier avec ses parents et sa chienne Stella. Une nuit de tempête, il tombe à la mer et se réveille sur une île du Pacifique. Il y découvre Kensuké, un vieux médecin japonais qui vit là depuis la fin de la Seconde Guerre mondiale, en protégeant les orangs-outans. D'abord méfiant, Kensuké devient son ami et lui apprend à pêcher et à peindre. Quand les parents de Michael le retrouvent, Kensuké choisit de rester sur son île."
   },
   "q1hhrg9s": {
    "r": "Il la traverse sur le dos d'une oie",
    "f": [
     "Il la traverse sur un cheval",
     "Il la traverse sur un dauphin"
-   ]
+   ],
+   "e": "Nils voyage <strong>sur le dos d'une oie</strong>, avec des oies sauvages. Selma Lagerlöf a écrit ce livre pour faire découvrir la Suède aux écoliers. « Le Merveilleux Voyage de Nils Holgersson à travers la Suède » est un roman de la Suédoise Selma Lagerlöf, paru en 1906. Nils, un garçon de quatorze ans paresseux et méchant avec les animaux, est changé en lutin minuscule par un elfe qu'il a maltraité. Il s'accroche au cou d'un jars domestique, Martin, qui s'envole avec des oies sauvages. Sur son dos, Nils traverse toute la Suède, du sud au nord, et découvre ses paysages et ses habitants. Pendant ce voyage, il apprend le courage, la bonté et le respect de la nature, et il retrouve sa taille normale."
   },
   "q1ewaocg": {
    "r": "On découvre la vie des animaux marins",
    "f": [
     "On découvre la vie des insectes",
     "On découvre l'histoire des rois de France"
-   ]
+   ],
+   "e": "On découvre <strong>la vie des animaux marins</strong>, des baleines aux méduses. Le film montre aussi que les océans sont menacés. « Océans » est un film documentaire de Jacques Perrin et Jacques Cluzaud, sorti en 2010. Pendant quatre ans, des équipes ont filmé la vie des mers dans le monde entier, grâce à des caméras spéciales qui suivent les animaux au plus près. On y voit des baleines, des dauphins, des requins, des méduses, des crabes qui se battent et des millions de poissons. Le film montre la beauté et la richesse des océans, puis les menaces qui pèsent sur eux, comme la pêche excessive et la pollution."
   },
   "qi1bsa5": {
    "r": "Il faut en parler à un adulte de confiance",
@@ -11005,21 +11018,24 @@
    "f": [
     "Elle se cache dans une grotte des Alpes",
     "Elle se cache sur un bateau"
-   ]
+   ],
+   "e": "Anne se cache <strong>dans une annexe secrète, à Amsterdam</strong>, pour échapper aux nazis. Elle y écrit son journal pendant plus de deux ans. « Le Journal d'Anne Frank » a été écrit par Anne Frank, et publié par son père en 1947. Anne Frank, une adolescente juive, reçoit un journal pour ses treize ans, en juin 1942. Quelques semaines plus tard, sa famille doit se cacher dans une annexe secrète, derrière le bureau de son père, à Amsterdam. Pendant deux ans, Anne y écrit ses peurs, ses disputes, ses rêves de devenir écrivaine et ses premiers sentiments amoureux. En août 1944, la cachette est découverte. Anne meurt du typhus au camp de Bergen-Belsen, quelques semaines avant la libération."
   },
   "q1wa1ia0": {
    "r": "Il est filmé vu du ciel, depuis un hélicoptère",
    "f": [
     "Il est filmé sous la mer, depuis un sous-marin",
     "Il est filmé depuis la Lune"
-   ]
+   ],
+   "e": "Il est filmé <strong>vu du ciel, depuis un hélicoptère</strong>, dans une cinquantaine de pays. Il montre la beauté de la Terre et les menaces qui pèsent sur elle. « Home » est un film documentaire de Yann Arthus-Bertrand, sorti en 2009. Filmé entièrement vu du ciel, dans une cinquantaine de pays, le film raconte l'histoire de la Terre et de la vie qui s'y est développée. Il montre la beauté des déserts, des forêts, des glaciers et des océans, puis l'arrivée de l'homme, qui a transformé la planète en très peu de temps. Villes géantes, forêts abattues, champs immenses et pollution menacent cet équilibre. Le film veut faire comprendre qu'il est encore temps d'agir."
   },
   "q16elefo": {
    "r": "Elle part à cause de la sécheresse et de la misère",
    "f": [
     "Elle part pour faire le tour du monde",
     "Elle part chercher de l'or en Alaska"
-   ]
+   ],
+   "e": "Elle part <strong>à cause de la sécheresse et de la misère</strong>, vers la Californie. Le roman raconte les grandes migrations des années trente aux États-Unis. « Les Raisins de la colère » est un roman de l'Américain John Steinbeck, paru en 1939. Dans les années trente, la sécheresse et les tempêtes de poussière ruinent les fermiers de l'Oklahoma, chassés de leurs terres par les banques. Tom Joad, qui sort de prison, part avec toute sa famille vers la Californie, où l'on promet du travail. Entassés dans un vieux camion, ils traversent le pays sur la route 66, et les grands-parents meurent en chemin. En Californie, ils trouvent des milliers de migrants affamés, des salaires de misère et le mépris. Tom décide de consacrer sa vie à défendre les pauvres."
   },
   "qf5379l": {
    "r": "C'est La Liberté guidant le peuple",
@@ -11096,14 +11112,16 @@
    "f": [
     "Il raconte la conquête de l'Ouest américain",
     "Il raconte la vie d'un roi du Moyen Âge"
-   ]
+   ],
+   "e": "Laurent Gaudé raconte <strong>le voyage de migrants vers l'Europe</strong>, et un commandant qui surveille la Méditerranée. Le roman est paru en 2006. Le commandant Salvatore Piracci surveille la mer au large de l'île italienne de Lampedusa, pour arrêter les bateaux de migrants. Il a déjà repêché de nombreux corps, et une femme lui demande de l'aider à retrouver l'homme qui a laissé mourir son bébé. En même temps, Soleiman, un jeune Soudanais, quitte son pays avec son frère pour rejoindre l'Europe, qu'il imagine comme un eldorado. Les deux destins se croisent, et Piracci finit par quitter son poste pour faire le chemin inverse."
   },
   "q1dk3i6q": {
    "r": "Il critique le travail à la chaîne dans les usines",
    "f": [
     "Il critique la vie des chevaliers",
     "Il critique les voyages dans l'espace"
-   ]
+   ],
+   "e": "Chaplin critique <strong>le travail à la chaîne dans les usines</strong>. Son personnage finit même avalé par une énorme machine. « Les Temps modernes » est un film de Charlie Chaplin, sorti en 1936. Charlot est ouvrier dans une usine, où il serre des boulons à la chaîne, si vite qu'il devient fou et finit avalé par la machine. Après un séjour à l'hôpital, il perd son travail, se retrouve en prison par erreur, puis rencontre une jeune orpheline. Ensemble, ils cherchent du travail et rêvent d'une petite maison. À la fin, ils partent sur la route, pauvres mais confiants."
   },
   "q1hefdmx": {
    "r": "Il montre des soldats qui fusillent des civils",
@@ -11843,6 +11861,13 @@
    "f": [
     "C'est la plantation d'arbres",
     "C'est la protection des forêts"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Lacanja burn.JPG",
+     "La jungle brûlée pour l’agriculture dans le sud du Mexique."
+    ]
    ]
   },
   "qqkgby4": {
@@ -14637,6 +14662,45 @@
   },
   "q18vlj5r": {
    "q": "Quel est l'indicateur qui mesure le développement, à partir du revenu, de la santé et de l'éducation ?"
+  },
+  "q1b1jfl": {
+   "e": "Ce sont <strong>des manchots empereurs</strong>. Ils marchent des kilomètres pour aller pondre et élever leurs petits. « La Marche de l'empereur » est un film documentaire de Luc Jacquet, sorti en 2005. Chaque année, à la fin de l'été austral, des milliers de manchots empereurs quittent l'océan et marchent des jours entiers sur la glace de l'Antarctique. Ils rejoignent le lieu où ils sont nés pour former des couples. La femelle pond un œuf, que le mâle garde sur ses pattes pendant tout l'hiver, sans manger, par des températures terribles. Quand la femelle revient de la mer, elle nourrit le poussin, puis les parents se relaient jusqu'au printemps."
+  },
+  "q1uuhpjf": {
+   "e": "Il fait découvrir <strong>les fonds marins</strong>, filmés en couleur. Le film a reçu la Palme d'or au festival de Cannes en 1956. À bord de son navire, la Calypso, le commandant Cousteau et son équipe parcourent la Méditerranée, la mer Rouge et l'océan Indien. Grâce au scaphandre autonome, qu'il a mis au point, les plongeurs filment en couleur les fonds marins, les coraux, les épaves et les poissons. Le film fait découvrir au grand public un monde inconnu. Il a reçu la Palme d'or au festival de Cannes et un Oscar."
+  },
+  "qsc6olu": {
+   "e": "Auggie <strong>a un visage déformé depuis sa naissance</strong>. À l'école, il affronte les moqueries, mais il se fait de vrais amis. « Wonder » est un roman de l'Américaine R. J. Palacio, paru en 2012. August Pullman, qu'on appelle Auggie, est né avec une grave maladie qui a déformé son visage. Après des années d'école à la maison, il entre au collège à dix ans. Il doit affronter les regards, les moqueries et la trahison d'un ami. Mais sa gentillesse et son humour finissent par changer le regard des autres, et il est applaudi par tout le collège à la fin de l'année."
+  },
+  "q1fhextp": {
+   "e": "Le berger <strong>plante des milliers d'arbres</strong> dans une région déserte de Provence. Peu à peu, la forêt, l'eau et les villages reviennent. « L'Homme qui plantait des arbres » est un récit de Jean Giono, écrit en 1953. En 1913, le narrateur traverse une région désolée de Haute-Provence, sans eau et presque sans habitants. Il rencontre un berger solitaire, Elzéard Bouffier, qui plante chaque jour cent glands, sans rien demander à personne. Il revient après la guerre, puis plusieurs fois, et découvre une immense forêt de chênes, de hêtres et de bouleaux. Grâce aux arbres, les sources ont reparu, et les villages se sont repeuplés. Un seul homme, patient et généreux, a fait revivre tout un pays."
+  },
+  "q1ioiiwz": {
+   "e": "Il veut alerter du danger du <strong>réchauffement climatique</strong>, causé par les activités humaines. Le film est sorti en 2006. L'ancien vice-président des États-Unis Al Gore parcourt le monde avec une conférence sur le climat. À l'aide de graphiques, de photos et d'images des glaciers qui fondent, il explique que la Terre se réchauffe à cause des gaz à effet de serre rejetés par les activités humaines. Il annonce les conséquences, comme la montée des mers et les tempêtes plus violentes. Le film appelle chacun à agir, et Al Gore a reçu le prix Nobel de la paix en 2007."
+  },
+  "qj3cczu": {
+   "e": "Santiago se bat pendant trois jours avec <strong>un énorme espadon</strong>, au large de Cuba. Mais les requins dévorent sa prise. « Le Vieil Homme et la Mer » est un court roman de l'Américain Ernest Hemingway, paru en 1952. Santiago, un vieux pêcheur cubain, n'a rien pris depuis quatre-vingt-quatre jours, et on dit qu'il n'a plus de chance. Il part seul très loin en mer, et un énorme espadon mord à son hameçon. Pendant trois jours, il lutte contre le poisson, qui l'entraîne au large. Il finit par le tuer et l'attache à sa barque, mais les requins le dévorent pendant le retour. Santiago rentre épuisé avec le seul squelette, vaincu mais fier de son combat."
+  },
+  "q1oz6t96": {
+   "e": "Pour le renard, l'essentiel <strong>est invisible pour les yeux</strong>. On ne voit bien qu'avec le cœur. « Le Petit Prince » est un conte d'Antoine de Saint-Exupéry, paru en 1943. Un aviateur tombé en panne dans le désert du Sahara rencontre un petit garçon venu d'un astéroïde, où il a laissé une rose qu'il aime. Le petit prince raconte son voyage de planète en planète, où il a rencontré des adultes étranges, un roi, un vaniteux, un businessman, un allumeur de réverbères. Sur Terre, un renard lui apprend que « l'essentiel est invisible pour les yeux ». Le conte parle de l'amitié, de l'amour et de ce qui compte vraiment dans la vie."
+  },
+  "qkjryph": {
+   "e": "Les deux frères <strong>voyagent à travers la France</strong>, de région en région. Ce livre a servi très longtemps à apprendre la géographie aux écoliers. « Le Tour de la France par deux enfants » est un livre de lecture de G. Bruno, le nom de plume d'Augustine Fouillée, paru en 1877. Après la guerre de 1870, l'Alsace et une partie de la Lorraine sont devenues allemandes. Deux orphelins lorrains, André, quatorze ans, et son petit frère Julien, quittent Phalsbourg pour retrouver leur oncle et rester français. Leur voyage les mène de région en région, où ils découvrent les paysages, les métiers, les produits et les grands hommes de la France. Ce livre a servi pendant des dizaines d'années à apprendre à lire et à aimer son pays."
+  },
+  "qm8pk8h": {
+   "e": "Le gouvernement impose <strong>le brun</strong>, pour les chiens, les chats, puis les journaux. Ce petit livre montre comment une dictature s'installe quand on laisse faire. « Matin brun » est une nouvelle de Franck Pavloff, parue en 1998. Le narrateur et son ami Charlie apprennent que le gouvernement a décidé que seuls les chats bruns sont autorisés. Ils font tuer leurs animaux sans protester, pour être tranquilles. Puis ce sont les chiens, les journaux, les livres et même les mots qui doivent être bruns. Un matin, on vient arrêter Charlie, puis le narrateur, parce qu'ils avaient eu autrefois un animal qui n'était pas brun. La nouvelle montre comment une dictature s'installe quand on accepte tout sans rien dire."
+  },
+  "q19qrz21": {
+   "e": "La fable nous apprend qu'<strong>il faut prévoir l'avenir</strong>. La cigale a chanté tout l'été et n'a rien gardé pour l'hiver. « La Cigale et la Fourmi » est la première fable du recueil de Jean de La Fontaine paru en 1668. La cigale a chanté tout l'été, sans penser à faire des provisions. Quand l'hiver arrive, elle n'a plus rien à manger, et elle va demander à sa voisine la fourmi de lui prêter quelques grains. La fourmi, travailleuse mais peu généreuse, lui demande ce qu'elle faisait aux beaux jours. Quand la cigale répond qu'elle chantait, la fourmi lui lance « Eh bien ! dansez maintenant »."
+  },
+  "q1kuvh96": {
+   "e": "Phileas Fogg <strong>parie qu'il fera le tour de la Terre en quatre-vingts jours</strong>. Il voyage en train, en bateau et même à dos d'éléphant. « Le Tour du monde en quatre-vingts jours » est un roman de Jules Verne, paru en 1872. À Londres, le très ponctuel Phileas Fogg parie avec les membres de son club qu'il fera le tour de la Terre en quatre-vingts jours. Il part aussitôt avec son domestique français, Passepartout. En train, en paquebot, à dos d'éléphant et même en traîneau à voile, ils traversent l'Europe, l'Inde, la Chine, le Japon et l'Amérique. En chemin, ils sauvent une jeune veuve indienne, Aouda, tout en étant poursuivis par un policier qui croit Fogg voleur. Fogg croit avoir perdu, mais il a gagné un jour en voyageant vers l'est."
+  },
+  "q1lc0o62": {
+   "e": "La Terre <strong>est couverte de déchets</strong>, et les humains l'ont quittée. Le petit robot Wall-E range et compacte les ordures. « Wall-E » est un film d'animation des studios Pixar, réalisé par Andrew Stanton et sorti en 2008. Au vingt-neuvième siècle, la Terre est couverte de déchets, et les humains l'ont quittée pour vivre dans un immense vaisseau spatial. Sur la Terre déserte, il ne reste qu'un petit robot, Wall-E, qui compacte les ordures et collectionne les objets qu'il trouve beaux. Un jour arrive Ève, un robot envoyé pour chercher une trace de vie. Wall-E en tombe amoureux et la suit jusqu'au vaisseau, où les humains, devenus paresseux, décident de revenir sur Terre pour la faire revivre."
+  },
+  "qk5krac": {
+   "e": "Il s'appelle <strong>le Nautilus</strong>. Le capitaine Nemo explore avec lui les océans du monde entier. « Vingt mille lieues sous les mers » est un roman de Jules Verne, paru en 1870. En 1866, un monstre marin attaque des navires. Le professeur Aronnax, son domestique Conseil et le harponneur Ned Land partent à sa recherche et découvrent que c'est un sous-marin, le Nautilus. Ils sont faits prisonniers par son commandant, le mystérieux capitaine Nemo, qui a rompu avec le monde des hommes. À bord, ils parcourent les océans, visitent l'Atlantide engloutie, affrontent des pieuvres géantes et atteignent le pôle Sud. Ils finissent par s'échapper pendant un terrible tourbillon."
   }
  },
  "ajouts": []

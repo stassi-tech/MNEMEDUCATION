@@ -52,7 +52,7 @@ function versLeTableau() {
    v122 : la voix traduit en phrases les « + » et les « = » des formules (voir formulesEnMots).
    v121 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation,
    fiche du joueur, scores) ; le choix droitier / gaucher est aussi dans Mes paramètres techniques.*/
-const APP_VERSION = 'v180';
+const APP_VERSION = 'v181';
 
 const $ = (id) => document.getElementById(id);
 
@@ -933,7 +933,7 @@ const PRON_COMMUNE = {
   'océan indien': 'océan, Indien',
   'sœur': 'seur',
   /* 2 janv. 2027 (Stéphane, M155 : « disparaît » était lu « disaraît ») */
-  'disparaît': 'dispa-raît',
+  'disparaît': 'dispa-raît', 'disparaissent': 'dispa-raissent', 'disparaissait': 'dispa-raissait', 'disparaissaient': 'dispa-raissaient', 'disparaître': 'dispa-raître', 'disparaissant': 'dispa-raissant', 'disparu': 'dispa-ru', 'disparue': 'dispa-rue', 'disparus': 'dispa-rus', 'disparues': 'dispa-rues', 'disparition': 'dispa-rition', 'disparitions': 'dispa-ritions',
   'soeur': 'seur',
   'poisson': 'Pouasson',
   'paul': 'pol',

@@ -2193,12 +2193,21 @@ function sansInversion(texte) {
     const z = document.getElementById('nat-sentence'); if (!z) return;
     const card = z.closest('.sentence-card');
     if (card) {
-      const lourd = [...z.querySelectorAll('img, svg, .hg-jaquette, .mj-bloc')].some((e) => !e.closest('button, .mc-dep-b, .mm-cours, .loupe, [class*="loupe"]') && (e.tagName !== 'svg' || e.getBoundingClientRect().width > 120));
+      /* 2 janv. 2027 (Stéphane, H501 : « le tableau est trop grand » pour une question courte) : seule une image VISIBLE rend le tableau « lourd » */
+      const lourd = [...z.querySelectorAll('img, svg, .hg-jaquette, .mj-bloc')].some((e) => !e.closest('button, .mc-dep-b, .mm-cours, .loupe, [class*="loupe"]') && e.getBoundingClientRect().width > (e.tagName === 'svg' ? 120 : 40));
       const leger = !lourd && window.innerWidth >= 900;
       card.classList.toggle('mm-leger', leger);
       /* le tableau fin garde au moins la hauteur de la colonne des réponses, pour que les deux s'alignent */
       const ac = document.querySelector('.answer-card');
-      if (leger && ac && ac.offsetHeight > 200) card.style.setProperty('min-height', `${ac.offsetHeight}px`, 'important'); else if (card.style.getPropertyValue('min-height')) card.style.removeProperty('min-height');
+      /* on mesure le CONTENU de la colonne des réponses, pas sa hauteur : la colonne s'étire à la hauteur du tableau, et le tableau
+         resté grand après une question à image gardait sa taille (les deux se tenaient l'un l'autre) */
+      let hc = 0;
+      if (leger && ac) {
+        const t0 = ac.getBoundingClientRect().top; let bas = 0;
+        [...ac.children].forEach((ch) => { if (ch.offsetParent !== null) bas = Math.max(bas, ch.getBoundingClientRect().bottom); });
+        if (bas) hc = Math.round(bas - t0 + (parseFloat(getComputedStyle(ac).paddingBottom) || 0));
+      }
+      if (hc > 200) card.style.setProperty('min-height', `${hc}px`, 'important'); else if (card.style.getPropertyValue('min-height')) card.style.removeProperty('min-height');
     }
     const q = z.querySelector('.mm-enonce'), c = z.querySelector('.mm-explic-tableau');
     if (q && c) {
