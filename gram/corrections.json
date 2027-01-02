@@ -1,7 +1,7 @@
 {
  "app": "gram",
- "atelier": "v33",
- "maj": "2027-01-02T00:03:56.270Z",
+ "atelier": "v34",
+ "maj": "2027-01-02T09:23:25.977Z",
  "racines": [
   "SAVANTS",
   "BILANS",
@@ -21,7 +21,10 @@
     "On cherche sa couleur",
     "On cherche son nombre de lettres"
    ],
-   "q": "Dans <em>L'Art de conjuguer</em>, que faut-il chercher pour conjuguer un verbe ?"
+   "q": "Dans <em>L'Art de conjuguer</em> de Louis-Nicolas Bescherelle, que faut-il chercher pour conjuguer un verbe ?",
+   "p": "Dans <em>L'Art de conjuguer</em> de Louis-Nicolas Bescherelle , pour conjuguer un verbe, on cherche <strong>son modèle de conjugaison</strong>,",
+   "x": "puis on conjugue le verbe de la même façon.",
+   "e": "<span class=\"mnemo-phrase\">Dans <em>L'Art de conjuguer</em> de Louis-Nicolas Bescherelle , pour conjuguer un verbe, on cherche <strong>son modèle de conjugaison</strong>,</span> puis on conjugue le verbe de la même façon."
   },
   "qaa9r4v": {
    "r": "Il l'a écrite avec son frère Henri",

@@ -2072,7 +2072,7 @@ function sansInversion(texte) {
     + `@font-face{font-family:'Mnemo Caveat';src:url('${base}polices/caveat-latin-400-normal.woff2') format('woff2');font-display:swap}`
     + `@font-face{font-family:'Mnemo Kalam';src:url('${base}polices/kalam-latin-400-normal.woff2') format('woff2');font-display:swap}`
     + `@font-face{font-family:'Mnemo Patrick';src:url('${base}polices/patrick-hand-latin-400-normal.woff2') format('woff2');font-display:swap}`
-    + '#nat-sentence .mm-enonce, .sq-question-cursive{font-family:var(--mnemo-q-police,"Mnemo Cursive"),"Mnemo Cursive",cursive !important;font-size:calc(1.1em * var(--mnemo-q-taille,1));letter-spacing:.01em}'
+    + '#nat-sentence .mm-enonce, .sq-question-cursive{font-family:var(--mnemo-q-police,"Mnemo Cursive"),"Mnemo Cursive",cursive !important;font-size:min(calc(1.1em * var(--mnemo-q-taille,1)),calc(2.4rem * var(--mnemo-q-taille,1)));letter-spacing:.01em}'
     + 'html.mnemo-c-police #nat-sentence .mm-explic-tableau{font-family:var(--mnemo-c-police) !important}'
     /* 1er janv. 2027 (Stéphane, T1246 : « tout en bleu, comme toutes les questions ») : dans la question, aucun mot en blanc ni en jaune */
     + '#nat-sentence .mm-enonce strong, #nat-sentence .mm-enonce b, #nat-sentence .mm-enonce .terme, #nat-sentence .mm-enonce .mnemo-jaune{color:inherit !important;font-weight:inherit !important}'
