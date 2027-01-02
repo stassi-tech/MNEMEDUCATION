@@ -1939,8 +1939,13 @@ function sansInversion(texte) {
     try {
       if (!span) return;
       const en = document.querySelector('#nat-sentence .mm-enonce');
-      const fe = en ? parseFloat(getComputedStyle(en).fontSize) : 0; if (!fe) return;
-      const base = Math.max(17, Math.round(fe));
+      /* 2 janv. 2027 (Stéphane, O1385 et O1691 : « beaucoup trop gros pour les quelques lignes ») : on mesure la question à sa
+         taille naturelle (sans la taille imposée après la correction, sinon question et correction se font grossir l'une
+         l'autre), et la correction ne dépasse pas 26 pixels, la taille de G33 que Stéphane trouve « parfaite » */
+      let fe = 0;
+      if (en) { const v = en.style.getPropertyValue('font-size'), pr = en.style.getPropertyPriority('font-size'); if (v) en.style.removeProperty('font-size'); fe = parseFloat(getComputedStyle(en).fontSize) || 0; if (v) en.style.setProperty('font-size', v, pr); }
+      if (!fe) return;
+      const base = Math.max(17, Math.min(26, Math.round(fe * 0.8)));
       span.style.fontSize = `${base}px`;
       const card = span.closest('.sentence-card, .nat-sentence-card') || span.parentElement;
       if (!card || span.querySelector('img, svg, .mj-bloc, .hg-carte, figure') || card.querySelector('.mm-jaq-question')) return;
@@ -1950,7 +1955,7 @@ function sansInversion(texte) {
       setTimeout(() => {
         try {
           const bas = () => { const btn = card.querySelector('[id$="listen-button"], .ecouter'); const cb = card.getBoundingClientRect().bottom - 64; return Math.min(cb, btn ? btn.getBoundingClientRect().top - 8 : cb); };
-          let f = base; const max = Math.round(fe * 1.3);
+          let f = base; const max = 26;
           while (f < max && span.getBoundingClientRect().bottom < bas() - 4 && card.scrollHeight <= card.clientHeight) { f += 1; span.style.fontSize = `${f}px`; }
           while (f > base && (span.getBoundingClientRect().bottom > bas() || card.scrollHeight > card.clientHeight)) { f -= 1; span.style.fontSize = `${f}px`; }
         } catch (e) {}
@@ -2072,7 +2077,7 @@ function sansInversion(texte) {
     + `@font-face{font-family:'Mnemo Caveat';src:url('${base}polices/caveat-latin-400-normal.woff2') format('woff2');font-display:swap}`
     + `@font-face{font-family:'Mnemo Kalam';src:url('${base}polices/kalam-latin-400-normal.woff2') format('woff2');font-display:swap}`
     + `@font-face{font-family:'Mnemo Patrick';src:url('${base}polices/patrick-hand-latin-400-normal.woff2') format('woff2');font-display:swap}`
-    + '#nat-sentence .mm-enonce, .sq-question-cursive{font-family:var(--mnemo-q-police,"Mnemo Cursive"),"Mnemo Cursive",cursive !important;font-size:min(calc(1.1em * var(--mnemo-q-taille,1)),calc(2.4rem * var(--mnemo-q-taille,1)));letter-spacing:.01em}'
+    + '#nat-sentence .mm-enonce, .sq-question-cursive{font-family:var(--mnemo-q-police,"Mnemo Cursive"),"Mnemo Cursive",cursive !important;font-size:min(calc(1.1em * var(--mnemo-q-taille,1)),calc(2.1rem * var(--mnemo-q-taille,1)));letter-spacing:.01em}'
     + 'html.mnemo-c-police #nat-sentence .mm-explic-tableau{font-family:var(--mnemo-c-police) !important}'
     /* 1er janv. 2027 (Stéphane, T1246 : « tout en bleu, comme toutes les questions ») : dans la question, aucun mot en blanc ni en jaune */
     + '#nat-sentence .mm-enonce strong, #nat-sentence .mm-enonce b, #nat-sentence .mm-enonce .terme, #nat-sentence .mm-enonce .mnemo-jaune{color:inherit !important;font-weight:inherit !important}'
