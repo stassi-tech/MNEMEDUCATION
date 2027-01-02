@@ -43,7 +43,7 @@
   .ligne.on { background:#e8d8b8; }
   .ligne .serie { display:block; font-size:.72rem; color:var(--gris); }
   .badge { display:inline-block; font-size:.68rem; padding:1px 6px; border-radius:10px; margin-left:4px; vertical-align:1px; }
-  .b-mod { background:#fde2c8; color:#9a4b00; } .b-add { background:#d6f0dc; color:#1e6b38; } .b-sup { background:#f6d0cc; color:#9b2a1f; } .b-img { background:#dce9f7; color:#244f80; }
+  .b-mod { background:#fde2c8; color:#9a4b00; } .b-add { background:#d6f0dc; color:#1e6b38; } .b-sup { background:#f6d0cc; color:#9b2a1f; } .b-img { background:#dce9f7; color:#244f80; } .b-sq { background:#1f4e3d; color:#fff; font-weight:700; letter-spacing:.04em; }
   #droite h2 { margin:0 0 4px; font-size:1.05rem; color:var(--brun); }
   #droite .serie-nom { font-size:.85rem; color:var(--gris); margin-bottom:10px; }
   label.champ { display:block; font-weight:600; font-size:.9rem; margin:12px 0 4px; }
@@ -159,7 +159,7 @@
 <iframe id="vivant" title="Application ouverte telle que l'élève la voit" aria-hidden="true"></iframe>
 <script>
 'use strict';
-const VERSION_ATELIER = 'v33';
+const VERSION_ATELIER = 'v34';
 /* v17 (25 déc. 2026, Stéphane : « aller directement dans l'application à une question, sans refaire tout le questionnaire,
    réservé à l'administrateur ») : ouvrir l'atelier fait de ce navigateur celui de l'administrateur ; les applications y montrent
    alors un petit bouton « Aller à la question n° … ». Chaque question de l'atelier a aussi son lien « Voir dans l'application ». */
@@ -394,8 +394,23 @@ async function chargeCorrections() {
    Elle sert aussi à la recherche : un mot présent dans une légende d'image, ou dans une question fabriquée par le
    programme (qu'on ne peut pas corriger ici), est retrouvé.
    ------------------------------------------------------------ */
+/* v34 (2 janv. 2027, Stéphane : « il faut que je voie celles qui sont dans le super quiz et celles qui ne le sont pas ») :
+   le sigle SQ marque les questions reprises dans le super quiz (liste des liens : superquiz/liens.js) */
+let SQ = null;
+async function chargeSQ() {
+  if (SQ) return SQ;
+  SQ = new Set();
+  try {
+    const r = await fetch('../superquiz/liens.js', { cache: 'no-cache' });
+    if (r.ok) { const t = await r.text(); const m = t.match(/SQ_LIENS\s*=\s*(\{[\s\S]*?\});/); if (m) Object.values(JSON.parse(m[1])).forEach((v) => { if (Array.isArray(v)) SQ.add(`${v[0]}:${v[1]}`); }); }
+  } catch (e) {}
+  return SQ;
+}
+const estSQ = (appId, cle) => !!(SQ && SQ.has(`${appId}:${cle}`));
+const sigleSQ = (appId, cle) => (estSQ(appId, cle) ? ' <span class="badge b-sq" title="Cette question est aussi dans le super quiz">SQ</span>' : '');
 let VUES = [], vuesParCle = new Map(), vuesLibres = [], DESSINS = {};
 async function chargeVues() {
+  await chargeSQ();
   NUMEROS = { lettre: '', n: {} };
   try { const r = await fetch(`../${app.id}/numeros.json`, { cache: 'no-cache' }); if (r.ok) NUMEROS = await r.json(); } catch (e) {}
   PHRASES = {};
@@ -515,6 +530,7 @@ async function inventaireDe(a) {
 }
 let rechercheTout = 0;
 async function chercheToutes() {
+  await chargeSQ();
   const mot = net($('cherche').value), motP = plat(mot);
   if (motP.length < 2) { alert('Tape d\'abord un mot dans la case (par exemple : Marot).'); return; }
   const n = ++rechercheTout, R = [];
@@ -527,7 +543,7 @@ async function chercheToutes() {
   }
   $('coulisse-tout').src = 'about:blank';
   $('compte').textContent = `« ${mot} » : ${R.length} question${R.length > 1 ? 's' : ''} dans toutes les applis`;
-  $('liste').innerHTML = R.slice(0, 400).map((r, i) => `<div class="ligne" data-i="${i}"><span class="serie"><b>${esc(r.a.nom)}</b> · ${esc(r.x.serie)}${r.x.ref ? `<span class="ref">n° ${esc(r.x.ref)}</span>` : ''}</span>${esc(net(r.x.q).slice(0, 110)) || '<em>(sans énoncé)</em>'}</div>`).join('')
+  $('liste').innerHTML = R.slice(0, 400).map((r, i) => `<div class="ligne" data-i="${i}"><span class="serie"><b>${esc(r.a.nom)}</b> · ${esc(r.x.serie)}${r.x.ref ? `<span class="ref">n° ${esc(r.x.ref)}</span>` : ''}</span>${esc(net(r.x.q).slice(0, 110)) || '<em>(sans énoncé)</em>'}${sigleSQ(r.a.id, r.x.cle)}</div>`).join('')
     || `<p class="vide">Aucune question ne contient « ${esc(mot)} », dans aucune appli.</p>`;
   rebrancheResultats(R);
 }
@@ -558,7 +574,7 @@ function dessineListe() {
     if (x) {
       $('compte').textContent = `Question n° ${refDe(x.q.cle)}`;
       const t = net(x.v.q).slice(0, 110), nomSerie = (inv.parConteneur.get(x.conteneur) || {}).nom || '';
-      $('liste').innerHTML = `<div class="ligne on"><span class="serie">${esc(nomSerie)}<span class="ref">n° ${esc(refDe(x.q.cle))}</span></span>${esc(t) || '<em>(sans énoncé)</em>'}</div>`;
+      $('liste').innerHTML = `<div class="ligne on"><span class="serie">${esc(nomSerie)}<span class="ref">n° ${esc(refDe(x.q.cle))}</span></span>${esc(t) || '<em>(sans énoncé)</em>'}${sigleSQ(app.id, x.q.cle)}</div>`;
       $('liste').querySelector('.ligne').addEventListener('click', () => ouvre(x));
       if (!choisie || choisie.id !== x.q.cle) ouvre(x);
       return;
@@ -593,7 +609,7 @@ function dessineListe() {
       + (x.type === 'v' ? '<span class="badge b-fab" title="Question fabriquée par le programme : on ne la change pas ici">fabriquée</span>' : '');
     const id = x.type === 'q' ? x.q.cle : x.type === 'a' ? x.a.id : `v${i}`;
     const nomSerie = x.type === 'v' ? x.vue.s.slice(0, 2).map(serieVue).join(' ; ') : (inv.parConteneur.get(x.conteneur) || {}).nom || '';
-    return `<div class="ligne${choisie && choisie.id === id ? ' on' : ''}" data-i="${i}"><span class="serie">${esc(nomSerie)}${x.type === 'q' ? `<span class="ref">n° ${esc(refDe(x.q.cle))}</span>` : ''}</span>${esc(t) || '<em>(sans énoncé)</em>'}${badges}</div>`;
+    return `<div class="ligne${choisie && choisie.id === id ? ' on' : ''}" data-i="${i}"><span class="serie">${esc(nomSerie)}${x.type === 'q' ? `<span class="ref">n° ${esc(refDe(x.q.cle))}</span>` : ''}</span>${esc(t) || '<em>(sans énoncé)</em>'}${x.type === 'q' ? sigleSQ(app.id, x.q.cle) : ''}${badges}</div>`;
   }).join('') || '<p class="vide">Aucune question ne correspond.</p>';
   $('liste').querySelectorAll('.ligne').forEach((d) => d.addEventListener('click', () => { const x = L[Number(d.dataset.i)]; ouvre(x); $('liste').querySelectorAll('.ligne').forEach((e) => e.classList.toggle('on', e === d)); }));
 }
@@ -667,7 +683,7 @@ function dessineEditeur() {
   const ch = (k) => (o && !egal(v[k], o[k]) ? ' change' : '');
   const imagesPossibles = (f === 'objet' && inv.images) || f === 'texte';
   const nombre = (o && typeof o.r === 'number') || (choisie.type === 'a' && choisie.a.nombre);
-  let h = `<h2>${choisie.type === 'a' ? 'Question ajoutée' : f === 'texte' ? 'Image d\'un texte' : 'Question'}${sup ? ' <span class="badge b-sup">supprimée</span>' : ''}${choisie.type === 'q' ? `<span class="ref">n° ${esc(refDe(choisie.q.cle))}</span> <a class="voir-app" target="_blank" rel="noopener" href="../${app.id}/index.html?voir=${encodeURIComponent(refDe(choisie.q.cle))}" title="Ouvre l'application directement sur cette question (après publication)">👁 Voir dans l'application</a>` : ''}</h2><div class="serie-nom">Série : ${esc(cont.nom)}</div>`;
+  let h = `<h2>${choisie.type === 'a' ? 'Question ajoutée' : f === 'texte' ? 'Image d\'un texte' : 'Question'}${sup ? ' <span class="badge b-sup">supprimée</span>' : ''}${choisie.type === 'q' && estSQ(app.id, choisie.q.cle) ? ' <span class="badge b-sq" title="Cette question est aussi dans le super quiz">SQ · dans le super quiz</span>' : ''}${choisie.type === 'q' ? `<span class="ref">n° ${esc(refDe(choisie.q.cle))}</span> <a class="voir-app" target="_blank" rel="noopener" href="../${app.id}/index.html?voir=${encodeURIComponent(refDe(choisie.q.cle))}" title="Ouvre l'application directement sur cette question (après publication)">👁 Voir dans l'application</a>` : ''}</h2><div class="serie-nom">Série : ${esc(cont.nom)}</div>`;
   if (f === 'texte') {
     h += `<p><strong>${esc(v.titre)}</strong></p>`;
   } else {

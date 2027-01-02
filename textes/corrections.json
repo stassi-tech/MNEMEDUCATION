@@ -1,7 +1,7 @@
 {
  "app": "textes",
- "atelier": "v32",
- "maj": "2027-01-02T00:00:18.761Z",
+ "atelier": "v33",
+ "maj": "2027-01-02T08:53:29.468Z",
  "racines": [
   "TEXTES",
   "NARRATEURS",
@@ -109,6 +109,14 @@
    "f": [
     "Il dénonce la pollution des rivières",
     "Il dénonce la paresse des soldats"
+   ],
+   "q": "Que dénonce Rimbaud dans « <u>Le Dormeur du val</u> » ?",
+   "imgQ": [],
+   "imgC": [
+    [
+     "Rimbaud.PNG",
+     "Photo de Rimbaud à l'âge de 17 ans par Etienne Carjat, 1872"
+    ]
    ]
   },
   "q1g8vjpz": {
@@ -1082,10 +1090,21 @@
    ]
   },
   "q1lzgeo7": {
-   "r": "Il la montre sans la nommer jusqu'au dernier vers",
+   "r": "Il montre un soldat mort sans le dire jusqu'au dernier vers",
    "f": [
     "Il décrit longuement une bataille victorieuse",
     "Il raconte l'histoire d'un général célèbre"
+   ],
+   "q": "Comment Rimbaud dans Le Dormeur du val dénonce-t-il la guerre ?",
+   "p": "Rimbaud dans <em>Le Dormeur du val</em> dénonce la guerre <strong>en montrant un soldat mort sans le dire jusqu'au dernier vers</strong>.",
+   "x": "Pendant tout le poème, le soldat semble dormir dans une nature paisible. Le dernier vers révèle qu'il a « deux trous rouges au côté droit ». on comprend qu'il est mort et cela choque.",
+   "e": "<span class=\"mnemo-phrase\">Rimbaud dans <em>Le Dormeur du val</em> dénonce la guerre <strong>en montrant un soldat mort sans le dire jusqu'au dernier vers</strong>.</span> Pendant tout le poème, le soldat semble dormir dans une nature paisible. Le dernier vers révèle qu'il a « deux trous rouges au côté droit ». on comprend qu'il est mort et cela choque.",
+   "imgQ": [],
+   "imgC": [
+    [
+     "Rimbaud.PNG",
+     "Photo de Rimbaud à l'âge de 17 ans par Etienne Carjat, 1872"
+    ]
    ]
   },
   "qso4mok": {
@@ -1584,6 +1603,13 @@
    "f": [
     "Il est né à Paris",
     "Il est né à Marseille"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Rimbaud.PNG",
+     "Photo de Rimbaud à l'âge de 17 ans par Etienne Carjat, 1872"
+    ]
    ]
   },
   "q442c7": {
@@ -1591,6 +1617,13 @@
    "f": [
     "Ce sont *Les Fleurs du mal*",
     "C'est *Alcools*"
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Rimbaud.PNG",
+     "Photo de Rimbaud à l'âge de 17 ans par Etienne Carjat, 1872"
+    ]
    ]
   },
   "qt5q2ex": {
@@ -7191,6 +7224,24 @@
     [
      "J. R. R. Tolkien, 1911.jpg",
      "John Ronald Reuel Tolkien — écrivain et philogiste — étudiant, janvier 1911"
+    ]
+   ]
+  },
+  "qg3xp99": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Rimbaud.PNG",
+     "Photo de Rimbaud à l'âge de 17 ans par Etienne Carjat, 1872"
+    ]
+   ]
+  },
+  "qahn7qv": {
+   "imgQ": [],
+   "imgC": [
+    [
+     "Rimbaud.PNG",
+     "Photo de Rimbaud à l'âge de 17 ans par Etienne Carjat, 1872"
     ]
    ]
   }
