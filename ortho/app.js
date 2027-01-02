@@ -86,7 +86,7 @@
    v42 : sur les boutons de l'accueil, en petit : combien de fois l'exercice a été fait et la moyenne (avec un compte)
 */
 /* v44 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v110';
+const APP_VERSION = 'v111';
 
 const $ = (id) => document.getElementById(id);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -349,7 +349,7 @@ const PRON_COMMUNE = {
   /* v104 : liaisons oubliées ou fautives signalées par Stéphane, et mots mal lus */
   'sommes allés': 'sommes zallés', 'sommes allées': 'sommes zallées',
   "s'est assis": "s'est tassis", "s'est assise": "s'est tassise",
-  'vont à': 'von ta', 'fait un': 'fai tun', 'en amérique': 'en nAmérique',
+  'vont à': 'von ta', 'fait un': 'fè tun', 'en amérique': 'en nAmérique',
   'nez orange': 'né orange', 'chacun aura': 'chacun, aura',
   'chassent': 'chasse', 'gardent': 'garde', 'montons': 'mon-tons', 'gelaient': 'jelè', 'levons': 'leuvons',
   'les os': 'lé zo', 'des os': 'dé zo', 'ses os': 'sé zo',

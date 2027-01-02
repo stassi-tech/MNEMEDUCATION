@@ -66,7 +66,7 @@
    v47 : sur tablette (écran de 600 à 900 de large), le tableau noir n'a plus de hauteur imposée : il prend la taille de ce qu'il contient, pour que la zone de réponse et la calculette restent visibles
 */
 /* v48 : quiz de culture et quiz de cours : quand une question d'un film ne nomme pas le savant, son nom est mis devant (« Brahmagupta : dans quelle ville son livre a-t-il été traduit en arabe ? »). */
-const APP_VERSION = 'v99';
+const APP_VERSION = 'v100';
 /* v66 (22 déc. 2026) : « Écris sous forme décimale : 10 puissance −4 » donnait 0 (le nombre était arrondi au millième) : on garde tous les chiffres après la virgule. */
 /* v2 à v4 : la case « Écris ta réponse » n'est plus prise pour un identifiant par le navigateur.
    v5 : les exercices du CM1 – CM2, et un quiz de cours à la fin de chaque domaine (CE et CM).
@@ -328,7 +328,7 @@ const PRON_COMMUNE = {
   /* v104 : liaisons oubliées ou fautives signalées par Stéphane, et mots mal lus */
   'sommes allés': 'sommes zallés', 'sommes allées': 'sommes zallées',
   "s'est assis": "s'est tassis", "s'est assise": "s'est tassise",
-  'vont à': 'von ta', 'fait un': 'fai tun', 'en amérique': 'en nAmérique',
+  'vont à': 'von ta', 'fait un': 'fè tun', 'en amérique': 'en nAmérique',
   'nez orange': 'né orange', 'chacun aura': 'chacun, aura',
   'chassent': 'chasse', 'gardent': 'garde', 'montons': 'mon-tons', 'gelaient': 'jelè', 'levons': 'leuvons',
   'les os': 'lé zo', 'des os': 'dé zo', 'ses os': 'sé zo',

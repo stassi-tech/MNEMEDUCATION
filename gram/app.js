@@ -52,7 +52,7 @@ function versLeTableau() {
    v122 : la voix traduit en phrases les « + » et les « = » des formules (voir formulesEnMots).
    v121 : Mon compte prend le même chemin que dans Mnemart (accueil du compte, paramètres techniques, personnalisation,
    fiche du joueur, scores) ; le choix droitier / gaucher est aussi dans Mes paramètres techniques.*/
-const APP_VERSION = 'v179';
+const APP_VERSION = 'v180';
 
 const $ = (id) => document.getElementById(id);
 
@@ -945,7 +945,7 @@ const PRON_COMMUNE = {
   /* v104 : liaisons oubliées ou fautives signalées par Stéphane, et mots mal lus */
   'sommes allés': 'sommes zallés', 'sommes allées': 'sommes zallées',
   "s'est assis": "s'est tassis", "s'est assise": "s'est tassise",
-  'vont à': 'von ta', 'fait un': 'fai tun', 'en amérique': 'en nAmérique',
+  'vont à': 'von ta', 'fait un': 'fè tun', 'en amérique': 'en nAmérique',
   'nez orange': 'né orange', 'chacun aura': 'chacun, aura',
   'chassent': 'chasse', 'gardent': 'garde', 'montons': 'mon-tons', 'gelaient': 'jelè', 'levons': 'leuvons',
   'les os': 'lé zo', 'des os': 'dé zo', 'ses os': 'sé zo',

@@ -1,7 +1,7 @@
 {
  "app": "histogeo",
  "atelier": "v34",
- "maj": "2027-01-02T14:54:27.357Z",
+ "maj": "2027-01-02T15:29:10.880Z",
  "racines": [
   "BANQUES_EXERCICES",
   "CE_TEMPS",
@@ -10825,7 +10825,19 @@
    "f": [
     "Elle vit dans un port de Bretagne",
     "Elle vit dans le désert"
-   ]
+   ],
+   "imgQ": [],
+   "imgC": [
+    [
+     "Spyri um 1890.jpg",
+     "Johanna Spyri en 1880"
+    ],
+    [
+     "Heidi.jpg",
+     "Illustration pour Heidi, 1922"
+    ]
+   ],
+   "e": "Heidi vit <strong>dans les montagnes de Suisse</strong>, dans un chalet des Alpes. Le livre a été écrit par Johanna Spyri en 1880."
   },
   "q19fy98g": {
    "r": "Il vit sur une île déserte",

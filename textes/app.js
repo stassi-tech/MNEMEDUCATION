@@ -70,7 +70,7 @@
          la phrase lue est éclairée et le texte défile au rythme de la voix ; « acte I » se dit « acte 1 ».
          Jouer une scène de théâtre (Réciter) : le joueur choisit un rôle, la voix joue les autres personnages.
 */
-const APP_VERSION = 'v72';
+const APP_VERSION = 'v73';
 
 
 const $ = (id) => document.getElementById(id);
@@ -334,7 +334,7 @@ const PRON_COMMUNE = {
   /* v104 : liaisons oubliées ou fautives signalées par Stéphane, et mots mal lus */
   'sommes allés': 'sommes zallés', 'sommes allées': 'sommes zallées',
   "s'est assis": "s'est tassis", "s'est assise": "s'est tassise",
-  'vont à': 'von ta', 'fait un': 'fai tun', 'en amérique': 'en nAmérique',
+  'vont à': 'von ta', 'fait un': 'fè tun', 'en amérique': 'en nAmérique',
   'nez orange': 'né orange', 'chacun aura': 'chacun, aura',
   'chassent': 'chasse', 'gardent': 'garde', 'montons': 'mon-tons', 'gelaient': 'jelè', 'levons': 'leuvons',
   'les os': 'lé zo', 'des os': 'dé zo', 'ses os': 'sé zo',

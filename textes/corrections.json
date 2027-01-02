@@ -28,10 +28,10 @@
  ],
  "modifs": {
   "q1ywvdei": {
-   "q": "Combien de proverbes environ est-ce que le tableau de Bruegel <em>Les Proverbes flamands</em> contient ?"
+   "q": "Combien de proverbes environ est-ce que le tableau de Pieter Bruegel l'Ancien « Les Proverbes flamands » contient ?"
   },
   "qcmom8z": {
-   "q": "Combien de jeux différents est-ce qu'on a comptés dans le tableau de Bruegel <em>Les Jeux d'enfants</em> ?"
+   "q": "Dans le tableau de Pieter Bruegel l'Ancien « Les Jeux d'enfants », combien de jeux différents est-ce qu'on a comptés ?"
   },
   "qi1z4iu": {
    "q": "Dans une histoire, pour ne pas répéter « le loup », qu'est-ce que l'auteur peut écrire ?"
@@ -48,7 +48,7 @@
    "q": "Qui a dessiné les affiches de la comédienne Sarah Bernhardt ?"
   },
   "q159htc": {
-   "q": "Dans le tableau <em>Ophélie</em>, de John Everett Millais, qu'est-ce qui entoure la jeune femme ?",
+   "q": "Dans le tableau de John Everett Millais « Ophélie », qu'est-ce qui entoure la jeune femme ?",
    "r": "Ce sont des fleurs",
    "f": [
     "Ce sont des poissons",
@@ -919,7 +919,8 @@
    "f": [
     "Il cherche à montrer un monde de fées",
     "Il cherche à montrer des héros parfaits"
-   ]
+   ],
+   "q": "Que cherche à montrer le naturalisme d'Émile Zola ?"
   },
   "q13mzjlg": {
    "r": "Elle prête des traits humains à une chose ou un animal",
@@ -1102,10 +1103,10 @@
     "Il décrit longuement une bataille victorieuse",
     "Il raconte l'histoire d'un général célèbre"
    ],
-   "q": "Comment Rimbaud dans Le Dormeur du val dénonce-t-il la guerre ?",
-   "p": "Rimbaud dans <em>Le Dormeur du val</em> dénonce la guerre <strong>en montrant un soldat mort sans le dire jusqu'au dernier vers</strong>.",
-   "x": "Pendant tout le poème, le soldat semble dormir dans une nature paisible. Le dernier vers révèle qu'il a « deux trous rouges au côté droit ». Il est mort.",
-   "e": "<span class=\"mnemo-phrase\">Rimbaud dans <em>Le Dormeur du val</em> dénonce la guerre <strong>en montrant un soldat mort sans le dire jusqu'au dernier vers</strong>.</span> Pendant tout le poème, le soldat semble dormir dans une nature paisible. Le dernier vers révèle qu'il a « deux trous rouges au côté droit ». Il est mort.",
+   "q": "Dans le poème d'Arthur Rimbaud « Le Dormeur du val », comment la guerre est-elle dénoncée ?",
+   "p": "Dans le poème d'Arthur Rimbaud « Le Dormeur du val », le poète dénonce la guerre <strong>en montrant un soldat mort sans le dire jusqu'au dernier vers</strong>.",
+   "x": "Pendant tout le poème, le jeune soldat semble dormir dans une nature lumineuse et douce, et le dernier vers révèle qu'il a « deux trous rouges au côté droit ». Ce contraste fait sentir l'absurdité de la guerre, qui fauche une jeunesse pleine de vie au milieu d'une nature indifférente. Arthur Rimbaud a écrit ce sonnet à seize ans, pendant la guerre de dix-huit cent soixante-dix, et il refuse les discours héroïques pour montrer la mort telle qu'elle est.",
+   "e": "<span class=\"mnemo-phrase\">Dans le poème d'Arthur Rimbaud « Le Dormeur du val », le poète dénonce la guerre <strong>en montrant un soldat mort sans le dire jusqu'au dernier vers</strong>.</span> Pendant tout le poème, le jeune soldat semble dormir dans une nature lumineuse et douce, et le dernier vers révèle qu'il a « deux trous rouges au côté droit ». Ce contraste fait sentir l'absurdité de la guerre, qui fauche une jeunesse pleine de vie au milieu d'une nature indifférente. Arthur Rimbaud a écrit ce sonnet à seize ans, pendant la guerre de dix-huit cent soixante-dix, et il refuse les discours héroïques pour montrer la mort telle qu'elle est.",
    "imgQ": [],
    "imgC": [
     [
@@ -1182,7 +1183,8 @@
    "f": [
     "On le dit en criant chaque vers le plus fort possible",
     "On le dit en le chantant sur un air connu"
-   ]
+   ],
+   "q": "Comment est-ce qu'on dit un poème de Paul Verlaine ?"
   },
   "qnbt0q0": {
    "r": "Il faut du rythme, une voix bien placée, et écouter son partenaire",
@@ -1231,7 +1233,8 @@
    "f": [
     "C'est un poème joyeux et sans surprise",
     "On veut que le poème dure plus longtemps"
-   ]
+   ],
+   "q": "Pourquoi est-ce qu'on dit avec calme le poème d'Arthur Rimbaud « Le Dormeur du val » ?"
   },
   "qwoabes": {
    "r": "Le contraste entre la grandeur de l'oiseau dans le ciel et sa maladresse sur le pont du navire",
@@ -1239,10 +1242,10 @@
     "Le contraste entre la mer et la montagne, entre l'été et l'hiver",
     "Le contraste entre le jour et la nuit, au-dessus de l'océan"
    ],
-   "q": "Dans le poème de Charles Baudelaire <em><em>L'Albatros</em></em> quel contraste est souligné ?",
-   "p": "Dans le poème de Charles Baudelaire <em><em>L'Albatros</em></em> l'auteur souligne le contraste entre <strong>la grandeur de l'oiseau dans le ciel et sa maladresse sur le pont du navire</strong>.",
+   "q": "Dans le poème de Charles Baudelaire « L'Albatros », quel contraste est souligné ?",
+   "p": "Dans le poème de Charles Baudelaire « L'Albatros », l'auteur souligne le contraste entre <strong>la grandeur de l'oiseau dans le ciel et sa maladresse sur le pont du navire</strong>.",
    "x": "Le poète, comme l'albatros, est <strong>exilé</strong> sur le sol, ce qui signifie que l'artiste est parfois marginalisé dans une société qui ne le comprend pas. C'est ce qu'on appelle un artiste maudit. ",
-   "e": "<span class=\"mnemo-phrase\">Dans le poème de Charles Baudelaire <em><em>L'Albatros</em></em> l'auteur souligne le contraste entre <strong>la grandeur de l'oiseau dans le ciel et sa maladresse sur le pont du navire</strong>.</span> Le poète, comme l'albatros, est <strong>exilé</strong> sur le sol, ce qui signifie que l'artiste est parfois marginalisé dans une société qui ne le comprend pas. C'est ce qu'on appelle un artiste maudit.",
+   "e": "<span class=\"mnemo-phrase\">Dans le poème de Charles Baudelaire « L'Albatros », l'auteur souligne le contraste entre <strong>la grandeur de l'oiseau dans le ciel et sa maladresse sur le pont du navire</strong>.</span> Le poète, comme l'albatros, est <strong>exilé</strong> sur le sol, ce qui signifie que l'artiste est parfois marginalisé dans une société qui ne le comprend pas. C'est ce qu'on appelle un artiste maudit.",
    "imgQ": [],
    "imgC": [
     [
@@ -1260,14 +1263,16 @@
    "f": [
     "Il doit lire tout le poème d'une seule traite, sans respirer",
     "Il doit ajouter des points à la fin de chaque vers"
-   ]
+   ],
+   "q": "Dans le poème de Guillaume Apollinaire « Le Pont Mirabeau », qui n'a aucune ponctuation, que doit faire le lecteur ?"
   },
   "qwol1cq": {
    "r": "Il doit choisir entre son amour pour Chimène et l'honneur de sa famille",
    "f": [
     "Il doit choisir entre deux royaumes à conquérir",
     "Il doit choisir entre la guerre et la paix avec l'Angleterre"
-   ]
+   ],
+   "q": "Dans la pièce de Pierre Corneille « Le Cid », quel est le dilemme de Rodrigue ?"
   },
   "qll7a5x": {
    "r": "Elle prépare à l'oral du brevet et à parler clairement devant les autres",
@@ -1288,7 +1293,8 @@
    "f": [
     "Ce sont seulement les arbres",
     "Ce sont seulement les rois"
-   ]
+   ],
+   "q": "Dans les fables de Jean de La Fontaine, qui parle comme des hommes ?"
   },
   "q1rri5so": {
    "r": "Elle s'appelle la morale",
@@ -1323,7 +1329,8 @@
    "f": [
     "Elles viennent des journaux",
     "Elles viennent des livres de science"
-   ]
+   ],
+   "q": "D'où viennent les histoires des contes de Charles Perrault ?"
   },
   "q1fc61lq": {
    "r": "Il a surtout écrit des comédies",
@@ -1337,7 +1344,8 @@
    "f": [
     "Il se moque d'un médecin",
     "Il se moque d'un roi cruel"
-   ]
+   ],
+   "q": "Dans sa comédie « L'Avare », de quoi est-ce que Molière se moque ?"
   },
   "qec8fya": {
    "r": "Il voulait corriger les défauts des hommes en les faisant rire",
@@ -1351,7 +1359,8 @@
    "f": [
     "Il l'a écrit pour le roi",
     "Il l'a écrit pour un ami marin"
-   ]
+   ],
+   "q": "Pour qui est-ce que Victor Hugo a écrit le poème « Demain, dès l'aube » ?"
   },
   "qwsu3jy": {
    "r": "Il s'opposait à Napoléon III",
@@ -1386,7 +1395,8 @@
    "f": [
     "C'est un forçat évadé",
     "C'est un roi de France"
-   ]
+   ],
+   "q": "Dans le roman de Victor Hugo « Notre-Dame de Paris », qui est Quasimodo ?"
   },
   "q1n0arto": {
    "r": "C'est *La Maison de Claudine*",
@@ -1428,28 +1438,32 @@
    "f": [
     "Elle s'appelle le Moulin",
     "Elle s'appelle le Louvre"
-   ]
+   ],
+   "q": "Comment s'appelle la maison de Jean-Henri Fabre, avec son jardin plein d'insectes ?"
   },
   "q11v90th": {
    "r": "C'est l'oncle Paul",
    "f": [
     "C'est le Chat botté",
     "C'est monsieur Seguin"
-   ]
+   ],
+   "q": "Dans le livre de Jean-Henri Fabre « Les Auxiliaires », qui explique les animaux aux enfants ?"
   },
   "qfuuggv": {
    "r": "On l'a surnommé l'Homère des insectes",
    "f": [
     "On l'a surnommé le roi des fables",
     "On l'a surnommé le père des contes"
-   ]
+   ],
+   "q": "Quel surnom est-ce qu'on a donné à Jean-Henri Fabre ?"
   },
   "q124r83h": {
    "r": "Elle se trouve dans les *Lettres de mon moulin*",
    "f": [
     "Elle se trouve dans les *Fables*",
     "Elle se trouve dans les *Contes du temps passé*"
-   ]
+   ],
+   "q": "Dans quel livre d'Alphonse Daudet se trouve « La Chèvre de monsieur Seguin » ?"
   },
   "qu1fwvu": {
    "r": "Il raconte la vie de la Provence",
@@ -1463,7 +1477,8 @@
    "f": [
     "Il s'appelle le Titanic",
     "Il s'appelle la Calypso"
-   ]
+   ],
+   "q": "Dans le roman de Jules Verne « Vingt Mille Lieues sous les mers », comment s'appelle le sous-marin du capitaine Nemo ?"
   },
   "q1b2rlif": {
    "r": "Elle s'appelle les *Voyages extraordinaires*",
@@ -1485,7 +1500,7 @@
     "Ils survivent grâce à la magie",
     "Ils survivent grâce à des pirates"
    ],
-   "q": "Dans « L'Île mystérieuse », comment est-ce que les naufragés survivent ?",
+   "q": "Dans le roman de Jules Verne « L'Île mystérieuse », comment est-ce que les naufragés survivent ?",
    "imgQ": [],
    "imgC": [
     [
@@ -1507,10 +1522,10 @@
     "Il le fait pour fuir la police",
     "Il le fait pour trouver un trésor"
    ],
-   "q": "Dans \"Le Tour du Monde en quatre-vingts jours\" de Jules Verne, pourquoi est-ce que Phileas Fogg fait le tour du monde ?",
-   "p": "Dans \"Le Tour du Monde en quatre-vingts jours\" de Jules Verne, Phileas Fogg fait le tour du monde <strong>pour gagner un pari</strong>.",
+   "q": "Dans le roman de Jules Verne « Le Tour du monde en quatre-vingts jours », pourquoi est-ce que Phileas Fogg fait le tour du monde ?",
+   "p": "Dans le roman de Jules Verne « Le Tour du monde en quatre-vingts jours », Phileas Fogg fait le tour du monde <strong>pour gagner un pari</strong>.",
    "x": "Il doit faire le tour de la Terre en quatre-vingts jours.",
-   "e": "<span class=\"mnemo-phrase\">Dans \"Le Tour du Monde en quatre-vingts jours\" de Jules Verne, Phileas Fogg fait le tour du monde <strong>pour gagner un pari</strong>.</span> Il doit faire le tour de la Terre en quatre-vingts jours."
+   "e": "<span class=\"mnemo-phrase\">Dans le roman de Jules Verne « Le Tour du monde en quatre-vingts jours », Phileas Fogg fait le tour du monde <strong>pour gagner un pari</strong>.</span> Il doit faire le tour de la Terre en quatre-vingts jours."
   },
   "q1rivboh": {
    "r": "Elle raconte le long retour d'Ulysse chez lui, après la guerre de Troie",
@@ -1541,7 +1556,8 @@
    "f": [
     "C'est la force",
     "C'est la naïveté"
-   ]
+   ],
+   "q": "Dans « L'Odyssée », d'Homère, quelle est la principale qualité d'Ulysse ?"
   },
   "q1f4wswb": {
    "r": "Elle a écrit le plus de lettres à sa fille",
@@ -1579,7 +1595,8 @@
    "f": [
     "Il a surtout écrit des fables",
     "Il a surtout écrit des épopées"
-   ]
+   ],
+   "q": "Quel genre de récits courts est-ce que Guy de Maupassant a surtout écrit ?"
   },
   "q9u2qki": {
    "r": "Il a grandi en Normandie",
@@ -1593,42 +1610,48 @@
      "Aiguille1.jpg",
      "Les falaises d'Etretat"
     ]
-   ]
+   ],
+   "q": "Dans quelle région est-ce que Guy de Maupassant a grandi ?"
   },
   "qtb0yrb": {
    "r": "Il était employé de bureau dans des ministères",
    "f": [
     "Il était marin",
     "Il était médecin"
-   ]
+   ],
+   "q": "Quel était le métier de Guy de Maupassant avant d'être écrivain ?"
   },
   "q1wq7xo3": {
    "r": "Il a défendu le capitaine Dreyfus, condamné alors qu'il était innocent",
    "f": [
     "Il a défendu un mineur en grève",
     "Il a défendu le président de la République"
-   ]
+   ],
+   "q": "Dans son article « J'accuse…! », qui est-ce qu'Émile Zola a défendu ?"
   },
   "q115ek0m": {
    "r": "Elle s'appelle les Rougon-Macquart",
    "f": [
     "Elle s'appelle les Misérables",
     "Elle s'appelle les Thénardier"
-   ]
+   ],
+   "q": "Comment s'appelle la famille dont Émile Zola raconte l'histoire en vingt romans ?"
   },
   "q1gynh0n": {
    "r": "Il a dirigé le naturalisme",
    "f": [
     "Il a dirigé le romantisme",
     "Il a dirigé le surréalisme"
-   ]
+   ],
+   "q": "Quel mouvement littéraire est-ce qu'Émile Zola a dirigé ?"
   },
   "qvt7r4l": {
    "r": "Il raconte la misère et la grève des mineurs",
    "f": [
     "Il raconte un voyage sous la mer",
     "Il raconte la vie à la cour du roi"
-   ]
+   ],
+   "q": "Que raconte « Germinal », le roman d'Émile Zola ?"
   },
   "qwh8hxd": {
    "r": "Il est né à Charleville, dans les Ardennes",
@@ -1656,35 +1679,40 @@
      "Rimbaud.PNG",
      "Photo de Rimbaud à l'âge de 17 ans par Etienne Carjat, 1872"
     ]
-   ]
+   ],
+   "q": "Quel est le seul livre qu'Arthur Rimbaud a fait imprimer lui-même ?"
   },
   "qt5q2ex": {
    "r": "Il a vécu à Harar, en Éthiopie",
    "f": [
     "Il a vécu à Londres",
     "Il a vécu à Bruxelles"
-   ]
+   ],
+   "q": "Où est-ce qu'Arthur Rimbaud a vécu comme commerçant ?"
   },
   "q1336vxc": {
    "r": "C'est la toupie",
    "f": [
     "C'est la vessie de cochon",
     "Aucun n'existe encore"
-   ]
+   ],
+   "q": "Quel jeu du tableau de Pieter Bruegel l'Ancien « Les Jeux d'enfants » existe encore aujourd'hui ?"
   },
   "q278xj": {
    "r": "Il peint des proverbes pris au pied de la lettre",
    "f": [
     "Il peint une bataille",
     "Il peint un portrait du roi"
-   ]
+   ],
+   "q": "Que peint Pieter Bruegel l'Ancien dans son tableau « Les Proverbes flamands » ?"
   },
   "q1wqtwf7": {
    "r": "Cela veut dire ne pas savoir choisir",
    "f": [
     "Cela veut dire être très fatigué",
     "Cela veut dire aimer les meubles"
-   ]
+   ],
+   "q": "Dans le tableau de Pieter Bruegel l'Ancien « Les Proverbes flamands », un homme est assis entre deux chaises. Que veut dire cette expression ?"
   },
   "q18tcr2b": {
    "r": "Cela veut dire qu'il pleut très fort",
@@ -1698,56 +1726,64 @@
    "f": [
     "Il en a deux",
     "Il en a trois"
-   ]
+   ],
+   "q": "Dans « L'Odyssée », d'Homère, combien d'yeux a le cyclope Polyphème ?"
   },
   "q1we5rdy": {
    "r": "C'est un monstre à tête de taureau",
    "f": [
     "C'est un cheval ailé",
     "C'est un géant à un œil"
-   ]
+   ],
+   "q": "Dans la légende grecque de Thésée, qu'est-ce que le Minotaure ?"
   },
   "q1lji0du": {
    "r": "Elle lui donne une pelote de fil",
    "f": [
     "Elle lui donne une épée",
     "Elle lui donne une carte"
-   ]
+   ],
+   "q": "Dans la légende grecque de Thésée, que donne Ariane au héros ?"
   },
   "q1m0y5bx": {
    "r": "Il vivait dans un labyrinthe",
    "f": [
     "Il vivait dans la mer",
     "Il vivait sur l'Olympe"
-   ]
+   ],
+   "q": "Dans la légende grecque de Thésée, où vivait le Minotaure ?"
   },
   "q1t2bbbp": {
    "r": "Il l'a montré assis, calme, après sa victoire",
    "f": [
     "Il l'a montré en plein combat",
     "Il l'a montré endormi dans son lit"
-   ]
+   ],
+   "q": "Dans sa sculpture « Thésée et le Minotaure », comment est-ce qu'Antonio Canova a montré Thésée ?"
   },
   "q1q9mcz6": {
    "r": "Elle se transforme en laurier",
    "f": [
     "Elle se transforme en chêne",
     "Elle se transforme en sapin"
-   ]
+   ],
+   "q": "Dans la sculpture du Bernin « Apollon et Daphné », en quel arbre est-ce que Daphné se transforme ?"
   },
   "q16zbq2f": {
    "r": "Ils deviennent des feuilles",
    "f": [
     "Ils deviennent des plumes",
     "Ils deviennent des pierres"
-   ]
+   ],
+   "q": "Dans la sculpture du Bernin « Apollon et Daphné », que deviennent les doigts de Daphné ?"
   },
   "q1969jyi": {
    "r": "C'est la reine",
    "f": [
     "C'est Hamlet",
     "Personne ne la raconte"
-   ]
+   ],
+   "q": "Dans la pièce de William Shakespeare « Hamlet », qui raconte la mort d'Ophélie ?"
   },
   "qmb3mt2": {
    "r": "On l'appelle souvent la nounou",
@@ -1799,7 +1835,8 @@
    ],
    "sansImages": [
     "c:f:pierre auguste renoir country dance google art project"
-   ]
+   ],
+   "q": "Comment s'appelle une pièce mêlée de musique et de danse, inventée par Molière et Jean-Baptiste Lully ?"
   },
   "q1ssk3pt": {
    "r": "On la surnomme la maison de Molière",
@@ -1841,7 +1878,8 @@
    "f": [
     "Elle a joué à l'Opéra de Sydney",
     "Elle a joué au château de Versailles"
-   ]
+   ],
+   "q": "Dans quel célèbre théâtre de Paris est-ce que Sarah Bernhardt a joué ?"
   },
   "q1p23lmv": {
    "r": "Il faut une voix qui porte, des gestes justes, et comprendre son personnage",
@@ -1862,28 +1900,32 @@
    "f": [
     "Oui, toujours, par un mariage et une fête",
     "Oui, car ils sont écrits seulement pour les tout-petits"
-   ]
+   ],
+   "q": "Est-ce que les contes de Hans Christian Andersen finissent toujours bien ?"
   },
   "qcnt1z2": {
    "r": "C'est la musique des mots",
    "f": [
     "C'est la longueur du poème",
     "Ce sont les mots les plus rares possibles"
-   ]
+   ],
+   "q": "Qu'est-ce qui compte le plus dans un poème, pour Paul Verlaine ?"
   },
   "q1o7sfgi": {
    "r": "Il l'a écrit en prison, en Belgique",
    "f": [
     "Il l'a écrit sur un bateau, en pleine mer",
     "Il l'a écrit dans un château, au bord de la Loire"
-   ]
+   ],
+   "q": "Où est-ce que Paul Verlaine a écrit le poème « Le ciel est, par-dessus le toit » ?"
   },
   "qarie5h": {
    "r": "Il faut le réciter doucement, en laissant chanter les mots",
    "f": [
     "Il faut le réciter en criant chaque vers très fort",
     "Il faut le réciter le plus vite possible, sans s'arrêter"
-   ]
+   ],
+   "q": "Comment est-ce qu'il faut réciter le poème de Paul Verlaine « Le ciel est, par-dessus le toit » ?"
   },
   "q1yufxju": {
    "r": "Ce sont les *Métamorphoses*",
@@ -1897,14 +1939,16 @@
    "f": [
     "Elle se transforme en araignée",
     "Elle se transforme en fleur"
-   ]
+   ],
+   "q": "Dans les « Métamorphoses » d'Ovide, en quoi est-ce que Daphné se transforme ?"
   },
   "q1b1eud8": {
    "r": "Elle devient une araignée",
    "f": [
     "Elle devient une étoile",
     "Elle devient une statue de pierre"
-   ]
+   ],
+   "q": "Dans les « Métamorphoses » d'Ovide, qu'est-ce qui arrive à Arachné, qui a défié la déesse Athéna ?"
   },
   "q1vxvd7k": {
    "r": "Il a été exilé à Tomis, au bord de la mer Noire",
@@ -1918,42 +1962,48 @@
    "f": [
     "Il avait perdu une bataille",
     "Son père était poète"
-   ]
+   ],
+   "q": "Pourquoi est-ce que Pierre de Ronsard s'est tourné vers la poésie ?"
   },
   "q1lvi80c": {
    "r": "C'est la Pléiade",
    "f": [
     "C'est l'Académie française",
     "C'est la Résistance"
-   ]
+   ],
+   "q": "Comment s'appelle le groupe de poètes formé par Pierre de Ronsard et Joachim du Bellay ?"
   },
   "qz94vf2": {
    "r": "Il la compare à une rose, fraîche le matin et fanée le soir",
    "f": [
     "Il la compare à une étoile qui brille pour toujours",
     "Il la compare à une montagne que rien ne peut changer"
-   ]
+   ],
+   "q": "Dans le poème « Mignonne, allons voir si la rose », à quoi est-ce que Pierre de Ronsard compare la beauté de Cassandre ?"
   },
   "qy3e31w": {
    "r": "La jeunesse passe vite, il faut en profiter",
    "f": [
     "Il faut toujours obéir à ses parents",
     "Les roses sont les plus belles fleurs du monde"
-   ]
+   ],
+   "q": "Quel est le message du poème de Pierre de Ronsard « Mignonne, allons voir si la rose » ?"
   },
   "q1jrdrvy": {
    "r": "Il les a passées au prieuré de Saint-Cosme, près de Tours",
    "f": [
     "Il les a passées au château de Versailles",
     "Il les a passées dans une île de la mer Noire"
-   ]
+   ],
+   "q": "Où est-ce que Pierre de Ronsard a passé ses dernières années ?"
   },
   "q50054u": {
    "r": "C'est la pièce où il criait ses phrases pour vérifier qu'elles sonnaient bien",
    "f": [
     "C'est le nom de son chien, qui aboyait très fort",
     "C'est un journal où il écrivait des articles en colère"
-   ]
+   ],
+   "q": "Qu'est-ce que le « gueuloir » de Gustave Flaubert ?"
   },
   "q1j1wx4t": {
    "r": "On l'accusait d'offenser la morale avec *Madame Bovary*",
@@ -1967,49 +2017,56 @@
      "Madame Bovary 1857 (hi-res).jpg",
      "Page de titre de la première édition de Madame Bovary de Gustave Flaubert (Lévy, Paris, 1857)."
     ]
-   ]
+   ],
+   "q": "Pourquoi est-ce que Gustave Flaubert a été traîné en justice ?"
   },
   "q1u0cmib": {
    "r": "Il décrivait la vie ordinaire avec précision, sans la juger",
    "f": [
     "Il racontait des histoires de fées et de magiciens",
     "Il écrivait uniquement des poèmes en vers"
-   ]
+   ],
+   "q": "Pourquoi est-ce qu'on range Gustave Flaubert parmi les réalistes ?"
   },
   "qvo3w27": {
    "r": "Il a vécu et écrit à Croisset, au bord de la Seine, près de Rouen",
    "f": [
     "Il a vécu et écrit à Paris, au sommet de la tour Eiffel",
     "Il a vécu et écrit sur l'île de Guernesey, en exil"
-   ]
+   ],
+   "q": "Où est-ce que Gustave Flaubert a vécu et écrit ses romans ?"
   },
   "q1lii3n3": {
    "r": "Il en a vu sur un navire, pendant un voyage vers l'océan Indien",
    "f": [
     "Il en a vu dans un zoo, à Paris",
     "Il en a vu au bord d'un lac, en Suisse"
-   ]
+   ],
+   "q": "Où est-ce que Charles Baudelaire a vu des albatros ?"
   },
   "q1w90os0": {
    "r": "Il le compare au poète",
    "f": [
     "Il le compare au roi de France",
     "Il le compare au capitaine du navire"
-   ]
+   ],
+   "q": "Dans son poème « L'Albatros », à qui est-ce que Charles Baudelaire compare l'oiseau ?"
   },
   "q17bf8eu": {
    "r": "Ses ailes de géant l'empêchent de marcher",
    "f": [
     "Il est malade et très âgé",
     "Il a peur de l'eau"
-   ]
+   ],
+   "q": "Dans le poème de Charles Baudelaire « L'Albatros », pourquoi est-ce que l'oiseau est maladroit sur le pont du navire ?"
   },
   "q1s41m5f": {
    "r": "Le livre a été condamné, et six poèmes interdits",
    "f": [
     "Le livre a reçu le prix Nobel de littérature",
     "Le livre a été traduit dans toutes les langues en un mois"
-   ]
+   ],
+   "q": "Qu'est-ce qui est arrivé au recueil de Charles Baudelaire « Les Fleurs du mal » à sa parution ?"
   },
   "q1yq72jp": {
    "r": "C'est un argument",
@@ -7271,7 +7328,8 @@
      "Rimbaud.PNG",
      "Photo de Rimbaud à l'âge de 17 ans par Etienne Carjat, 1872"
     ]
-   ]
+   ],
+   "q": "À quel âge est-ce qu'Arthur Rimbaud a cessé d'écrire des poèmes ?"
   },
   "qahn7qv": {
    "imgQ": [],
@@ -7280,7 +7338,8 @@
      "Rimbaud.PNG",
      "Photo de Rimbaud à l'âge de 17 ans par Etienne Carjat, 1872"
     ]
-   ]
+   ],
+   "q": "Quel poète a invité Arthur Rimbaud à venir à Paris ?"
   },
   "qw6ptlh": {
    "sansImages": [
@@ -7319,6 +7378,114 @@
     "Oui, il est très malade",
     "On ne le sait pas"
    ]
+  },
+  "q4pbi34": {
+   "q": "À quel auteur grec est-ce que Jean de La Fontaine a emprunté de vieilles histoires ?"
+  },
+  "qbie34z": {
+   "q": "Pour quel roi est-ce que Charles Perrault a travaillé, auprès du ministre Jean-Baptiste Colbert ?"
+  },
+  "qv64g5a": {
+   "q": "Dans les contes de Charles Perrault, à quel registre appartiennent la magie et les fées ?"
+  },
+  "q13sory7": {
+   "q": "Quel personnage vantard est-ce qu'Alphonse Daudet a inventé ?"
+  },
+  "ql61034": {
+   "q": "Dans quel livre est-ce qu'Alphonse Daudet raconte sa jeunesse difficile ?"
+  },
+  "q1my9bqd": {
+   "q": "Dans le conte d'Alphonse Daudet « La Chèvre de monsieur Seguin », contre qui est-ce que la chèvre se bat ?"
+  },
+  "q1y5yz7m": {
+   "q": "Dans « L'Odyssée », d'Homère, quel dieu poursuit Ulysse de sa colère ?"
+  },
+  "q155lbht": {
+   "q": "Dans « L'Odyssée », d'Homère, qui attend Ulysse pendant vingt ans ?"
+  },
+  "q1kge3ao": {
+   "q": "Quel grand écrivain a été le maître de Guy de Maupassant ?"
+  },
+  "q1ltxrqk": {
+   "q": "À quel registre appartient la nouvelle de Guy de Maupassant « Le Horla » ?"
+  },
+  "q1e6ynxr": {
+   "q": "Quel peintre était l'ami d'enfance d'Émile Zola ?"
+  },
+  "qsjiegw": {
+   "q": "Dans le tableau de Pieter Bruegel l'Ancien « Les Jeux d'enfants », quel jeu se joue les yeux bandés ?"
+  },
+  "q16vdm3l": {
+   "q": "Dans « L'Odyssée », d'Homère, quel nom est-ce qu'Ulysse donne au cyclope ?"
+  },
+  "qmmo81u": {
+   "q": "Qui a peint le tableau « Ulysse se moquant de Polyphème » ?"
+  },
+  "q1obzsy8": {
+   "q": "Quel poète latin a raconté les « Métamorphoses » ?"
+  },
+  "q19mndhk": {
+   "q": "Quel sculpteur a fait « Apollon et Daphné » ?"
+  },
+  "q1lvq8ri": {
+   "q": "De quelle pièce de théâtre vient l'Ophélie peinte par John Everett Millais ?"
+  },
+  "q86aq98": {
+   "q": "Qui a peint le tableau « Ophélie » ?"
+  },
+  "q1wlsobh": {
+   "q": "Qui a peint « La Danse à la campagne » ?"
+  },
+  "q1ibqbfs": {
+   "q": "Quel conte de Hans Christian Andersen ressemble à sa propre vie ?"
+  },
+  "q1qsc77": {
+   "q": "Quel métier est-ce que Hans Christian Andersen voulait faire d'abord ?"
+  },
+  "qo3vs48": {
+   "q": "Quel conte est de Hans Christian Andersen ?"
+  },
+  "q1kh85it": {
+   "q": "Quel poème de Paul Verlaine a servi de message secret pendant la Seconde Guerre mondiale ?"
+  },
+  "qsug535": {
+   "q": "Quel titre est-ce qu'on a donné à Paul Verlaine à la fin de sa vie ?"
+  },
+  "qmn4wq4": {
+   "q": "Quel est le premier grand roman de Gustave Flaubert ?"
+  },
+  "qxh7a72": {
+   "q": "Comment s'appelle le grand recueil de Charles Baudelaire ?"
+  },
+  "q1opnufo": {
+   "q": "Grâce à quelle invention de Johannes Gutenberg les livres sont-ils devenus beaucoup plus nombreux ?"
+  },
+  "qxtb1d7": {
+   "q": "Dans quel grand bâtiment de Paris, au plafond peint par Marc Chagall, joue-t-on des opéras et des ballets ?"
+  },
+  "qau6tq7": {
+   "q": "Quel tableau d'Eugène Delacroix montre une femme brandissant un drapeau tricolore au milieu des combattants ?"
+  },
+  "qu4adgi": {
+   "q": "Dans quelle fable de Jean de La Fontaine un animal lent gagne-t-il la course contre un animal très rapide ?"
+  },
+  "q18r3ono": {
+   "q": "Quelle technique de l'imprimerie de Johannes Gutenberg permettait de réutiliser les lettres d'un livre à l'autre ?"
+  },
+  "q1226vtp": {
+   "q": "Quel tableau de Pablo Picasso, peint en 1937, dénonce le bombardement d'une ville basque ?"
+  },
+  "qe9laaa": {
+   "q": "Quel théâtre élisabéthain de Londres, en bois et à ciel ouvert, a vu jouer les pièces de William Shakespeare ?"
+  },
+  "q1mi736a": {
+   "q": "Quel petit ours en peluche, créé par Alan Alexander Milne, adore le miel ?"
+  },
+  "q9nmqhh": {
+   "q": "Dans le conte de Charles Perrault « Le Petit Chaperon rouge », que dit le loup quand la fillette lui demande pourquoi il a de si grandes dents ?"
+  },
+  "q1w4tzx7": {
+   "q": "Dans la fable de Jean de La Fontaine « Le Corbeau et le Renard », que tient le corbeau dans son bec ?"
   }
  },
  "ajouts": []
